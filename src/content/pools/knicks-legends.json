@@ -176,7 +176,7 @@
     "season": 1984
   },
   {
-    "entryId": "j-r-smith-knicks-2013-knicks-legends",
+    "entryId": "j-r-smith-knicks-2015-knicks-legends",
     "playerId": 123,
     "name": "J.R. Smith",
     "number": 5,
@@ -191,14 +191,14 @@
       "Nuggets",
       "Cavaliers"
     ],
-    "rating": 84,
+    "rating": 83,
     "accolades": [
       "Sixth Man of the Year"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2013
+    "season": 2015
   },
   {
     "entryId": "jamal-crawford-knicks-2008-knicks-legends",
@@ -304,7 +304,7 @@
     "entryId": "marcus-camby-knicks-2001-knicks-legends",
     "playerId": 131,
     "name": "Marcus Camby",
-    "number": 21,
+    "number": 23,
     "positions": [
       "C"
     ],
@@ -451,7 +451,7 @@
     "entryId": "anthony-randolph-knicks-2011-knicks-legends",
     "playerId": 222,
     "name": "Anthony Randolph",
-    "number": 4,
+    "number": 15,
     "positions": [
       "C",
       "PF"
@@ -474,7 +474,7 @@
     "entryId": "derrick-williams-knicks-2016-knicks-legends",
     "playerId": 228,
     "name": "Derrick Williams",
-    "number": 7,
+    "number": 23,
     "positions": [
       "SF",
       "PF"
@@ -540,13 +540,13 @@
     "season": 2007
   },
   {
-    "entryId": "carmelo-anthony-knicks-2013-knicks-legends",
+    "entryId": "carmelo-anthony-knicks-2011-knicks-legends",
     "playerId": 253,
     "name": "Carmelo Anthony",
     "number": 15,
     "positions": [
-      "PF",
-      "SF"
+      "SF",
+      "PF"
     ],
     "era": "2010s",
     "team": "Knicks",
@@ -554,16 +554,15 @@
       "Knicks",
       "Nuggets"
     ],
-    "rating": 90,
+    "rating": 88,
     "accolades": [
-      "Scoring Champ",
-      "6x All-NBA",
-      "6x All-Star"
+      "4x All-NBA",
+      "4x All-Star"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": 2003,
-    "season": 2013
+    "season": 2011
   },
   {
     "entryId": "dave-debusschere-knicks-1970-knicks-legends",
@@ -595,7 +594,7 @@
     "entryId": "jerry-lucas-knicks-1972-knicks-legends",
     "playerId": 264,
     "name": "Jerry Lucas",
-    "number": 16,
+    "number": 32,
     "positions": [
       "C",
       "PF"
@@ -649,7 +648,7 @@
     "entryId": "mikal-bridges-knicks-2026-knicks-legends",
     "playerId": 278,
     "name": "Mikal Bridges",
-    "number": 1,
+    "number": 25,
     "positions": [
       "SF",
       "PF",
@@ -797,7 +796,7 @@
     "entryId": "derrick-rose-knicks-2021-knicks-legends",
     "playerId": 337,
     "name": "Derrick Rose",
-    "number": 1,
+    "number": 4,
     "positions": [
       "PG"
     ],
@@ -822,7 +821,7 @@
     "season": 2021
   },
   {
-    "entryId": "spencer-haywood-knicks-1976-knicks-legends",
+    "entryId": "spencer-haywood-knicks-1979-knicks-legends",
     "playerId": 343,
     "name": "Spencer Haywood",
     "number": 24,
@@ -837,7 +836,7 @@
       "SuperSonics",
       "Lakers"
     ],
-    "rating": 79,
+    "rating": 73,
     "accolades": [
       "ABA MVP",
       "4x All-NBA",
@@ -846,7 +845,7 @@
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1976
+    "season": 1979
   },
   {
     "entryId": "bill-bradley-knicks-1973-knicks-legends",
@@ -898,7 +897,7 @@
     "entryId": "antonio-mcdyess-knicks-2004-knicks-legends",
     "playerId": 373,
     "name": "Antonio McDyess",
-    "number": 24,
+    "number": 14,
     "positions": [
       "PF"
     ],
@@ -952,7 +951,7 @@
     "season": 2013
   },
   {
-    "entryId": "jr-smith-knicks-2013-knicks-legends",
+    "entryId": "jr-smith-knicks-2015-knicks-legends",
     "playerId": 389,
     "name": "JR Smith",
     "number": 5,
@@ -969,20 +968,20 @@
       "Cavaliers",
       "Lakers"
     ],
-    "rating": 84,
+    "rating": 83,
     "accolades": [
       "Sixth Man of the Year"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2013
+    "season": 2015
   },
   {
     "entryId": "andrea-bargnani-knicks-2015-knicks-legends",
     "playerId": 399,
     "name": "Andrea Bargnani",
-    "number": 7,
+    "number": 77,
     "positions": [
       "C",
       "PF"
@@ -1005,7 +1004,7 @@
     "entryId": "michael-beasley-knicks-2018-knicks-legends",
     "playerId": 400,
     "name": "Michael Beasley",
-    "number": 30,
+    "number": 8,
     "positions": [
       "PF",
       "SF"
@@ -1032,7 +1031,7 @@
     "entryId": "jimmer-fredette-knicks-2016-knicks-legends",
     "playerId": 401,
     "name": "Jimmer Fredette",
-    "number": 16,
+    "number": 32,
     "positions": [
       "SG",
       "SF",
@@ -1058,7 +1057,7 @@
     "entryId": "bobby-portis-knicks-2020-knicks-legends",
     "playerId": 410,
     "name": "Bobby Portis",
-    "number": 9,
+    "number": 1,
     "positions": [
       "PF",
       "C"
@@ -1132,14 +1131,14 @@
     "season": 1998
   },
   {
-    "entryId": "rod-strickland-knicks-1989-knicks-legends",
+    "entryId": "rod-strickland-knicks-1990-knicks-legends",
     "playerId": 429,
     "name": "Rod Strickland",
     "number": 1,
     "positions": [
       "PG"
     ],
-    "era": "1980s",
+    "era": "1990s",
     "team": "Knicks",
     "teams": [
       "Knicks",
@@ -1152,12 +1151,12 @@
       "Raptors",
       "Rockets"
     ],
-    "rating": 80,
+    "rating": 83,
     "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1989
+    "season": 1990
   },
   {
     "entryId": "buck-williams-knicks-1997-knicks-legends",
@@ -1190,7 +1189,7 @@
     "entryId": "xavier-mcdaniel-knicks-1992-knicks-legends",
     "playerId": 436,
     "name": "Xavier McDaniel",
-    "number": 34,
+    "number": 32,
     "positions": [
       "SF",
       "PF"
@@ -1216,7 +1215,7 @@
     "entryId": "enes-freedom-knicks-2018-knicks-legends",
     "playerId": 438,
     "name": "Enes Freedom",
-    "number": 11,
+    "number": 0,
     "positions": [
       "C"
     ],
@@ -1241,7 +1240,7 @@
     "entryId": "dennis-smith-jr-knicks-2021-knicks-legends",
     "playerId": 441,
     "name": "Dennis Smith Jr.",
-    "number": 1,
+    "number": 0,
     "positions": [
       "PG"
     ],
@@ -1423,7 +1422,7 @@
     "entryId": "antonio-davis-knicks-2006-knicks-legends",
     "playerId": 480,
     "name": "Antonio Davis",
-    "number": 33,
+    "number": 32,
     "positions": [
       "PF",
       "C"
@@ -1449,7 +1448,7 @@
     "entryId": "kenyon-martin-knicks-2014-knicks-legends",
     "playerId": 484,
     "name": "Kenyon Martin",
-    "number": 6,
+    "number": 3,
     "positions": [
       "PF",
       "C"
@@ -1476,7 +1475,7 @@
     "entryId": "chris-mills-knicks-1998-knicks-legends",
     "playerId": 498,
     "name": "Chris Mills",
-    "number": 20,
+    "number": 42,
     "positions": [
       "SF",
       "PF"

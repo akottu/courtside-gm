@@ -392,7 +392,7 @@
     "entryId": "andre-miller-76ers-2009-sixers-legends",
     "playerId": 135,
     "name": "Andre Miller",
-    "number": 24,
+    "number": 7,
     "positions": [
       "PG"
     ],
@@ -437,7 +437,7 @@
     "entryId": "buddy-hield-76ers-2024-sixers-legends",
     "playerId": 150,
     "name": "Buddy Hield",
-    "number": 24,
+    "number": 7,
     "positions": [
       "SF",
       "SG"
@@ -460,7 +460,7 @@
     "entryId": "jimmy-butler-76ers-2019-sixers-legends",
     "playerId": 174,
     "name": "Jimmy Butler",
-    "number": 22,
+    "number": 23,
     "positions": [
       "SG",
       "SF",
@@ -489,7 +489,7 @@
     "entryId": "kwame-brown-76ers-2013-sixers-legends",
     "playerId": 203,
     "name": "Kwame Brown",
-    "number": 5,
+    "number": 54,
     "positions": [
       "C",
       "PF"
@@ -538,7 +538,7 @@
     "entryId": "thomas-robinson-76ers-2015-sixers-legends",
     "playerId": 229,
     "name": "Thomas Robinson",
-    "number": 0,
+    "number": 41,
     "positions": [
       "PF",
       "C"
@@ -584,7 +584,7 @@
     "entryId": "james-michael-mcadoo-76ers-2018-sixers-legends",
     "playerId": 252,
     "name": "James Michael McAdoo",
-    "number": 20,
+    "number": 14,
     "positions": [
       "PF",
       "C"
@@ -863,7 +863,7 @@
     "entryId": "jerami-grant-76ers-2016-sixers-legends",
     "playerId": 393,
     "name": "Jerami Grant",
-    "number": 9,
+    "number": 39,
     "positions": [
       "PF",
       "SF"
@@ -990,7 +990,7 @@
     "entryId": "pat-beverley-76ers-2024-sixers-legends",
     "playerId": 411,
     "name": "Pat Beverley",
-    "number": 21,
+    "number": 22,
     "positions": [
       "PG",
       "SG"
@@ -1047,7 +1047,7 @@
     "season": 1998
   },
   {
-    "entryId": "jeff-malone-76ers-1995-sixers-legends",
+    "entryId": "jeff-malone-76ers-1994-sixers-legends",
     "playerId": 427,
     "name": "Jeff Malone",
     "number": 24,
@@ -1062,20 +1062,20 @@
       "Jazz",
       "Heat"
     ],
-    "rating": 70,
+    "rating": 54,
     "accolades": [
       "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1995
+    "season": 1994
   },
   {
     "entryId": "dana-barros-76ers-1995-sixers-legends",
     "playerId": 430,
     "name": "Dana Barros",
-    "number": 11,
+    "number": 3,
     "positions": [
       "PG",
       "SG"
@@ -1103,7 +1103,7 @@
     "entryId": "kelly-oubre-jr-76ers-2026-sixers-legends",
     "playerId": 443,
     "name": "Kelly Oubre Jr.",
-    "number": 12,
+    "number": 9,
     "positions": [
       "SF",
       "PF",
@@ -1129,7 +1129,7 @@
     "entryId": "reggie-jackson-76ers-2025-sixers-legends",
     "playerId": 449,
     "name": "Reggie Jackson",
-    "number": 1,
+    "number": 0,
     "positions": [
       "PG",
       "SG",
@@ -1210,7 +1210,7 @@
     "entryId": "t-j-mcconnell-76ers-2018-sixers-legends",
     "playerId": 459,
     "name": "T.J. McConnell",
-    "number": 9,
+    "number": 12,
     "positions": [
       "PG"
     ],
@@ -1231,7 +1231,7 @@
     "entryId": "ish-smith-76ers-2016-sixers-legends",
     "playerId": 460,
     "name": "Ish Smith",
-    "number": 14,
+    "number": 4,
     "positions": [
       "PG"
     ],
@@ -1314,7 +1314,7 @@
     "entryId": "keith-van-horn-76ers-2003-sixers-legends",
     "playerId": 485,
     "name": "Keith Van Horn",
-    "number": 44,
+    "number": 4,
     "positions": [
       "PF",
       "SF"
@@ -1338,7 +1338,7 @@
     "entryId": "tyrone-hill-76ers-2000-sixers-legends",
     "playerId": 487,
     "name": "Tyrone Hill",
-    "number": 11,
+    "number": 40,
     "positions": [
       "PF",
       "C"
@@ -1394,7 +1394,7 @@
     "entryId": "nerlens-noel-76ers-2017-sixers-legends",
     "playerId": 509,
     "name": "Nerlens Noel",
-    "number": 3,
+    "number": 4,
     "positions": [
       "C",
       "PF"

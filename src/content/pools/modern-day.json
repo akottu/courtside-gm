@@ -427,7 +427,7 @@
     "entryId": "domantas-sabonis-kings-2027-modern-day",
     "playerId": 109,
     "name": "Domantas Sabonis",
-    "number": 10,
+    "number": 11,
     "positions": [
       "C",
       "PF"
@@ -550,7 +550,7 @@
     "entryId": "buddy-hield-bulls-2027-modern-day",
     "playerId": 150,
     "name": "Buddy Hield",
-    "number": 24,
+    "number": 7,
     "positions": [
       "SG",
       "SF"
@@ -844,7 +844,7 @@
     "entryId": "devin-booker-suns-2027-modern-day",
     "playerId": 165,
     "name": "Devin Booker",
-    "number": 1,
+    "number": 15,
     "positions": [
       "SG",
       "SF"
@@ -1424,7 +1424,7 @@
     "entryId": "mikal-bridges-knicks-2027-modern-day",
     "playerId": 278,
     "name": "Mikal Bridges",
-    "number": 1,
+    "number": 25,
     "positions": [
       "SF",
       "PF",
@@ -1526,7 +1526,7 @@
     "entryId": "tyler-herro-bucks-2027-modern-day",
     "playerId": 282,
     "name": "Tyler Herro",
-    "number": 14,
+    "number": 11,
     "positions": [
       "SG",
       "PG"
@@ -1737,7 +1737,7 @@
     "entryId": "brandon-ingram-clippers-2027-modern-day",
     "playerId": 291,
     "name": "Brandon Ingram",
-    "number": 14,
+    "number": 7,
     "positions": [
       "SF",
       "PF",
@@ -1844,7 +1844,7 @@
     "entryId": "alex-caruso-thunder-2027-modern-day",
     "playerId": 295,
     "name": "Alex Caruso",
-    "number": 6,
+    "number": 9,
     "positions": [
       "SG",
       "SF",
@@ -1871,7 +1871,7 @@
     "entryId": "aaron-gordon-nuggets-2027-modern-day",
     "playerId": 296,
     "name": "Aaron Gordon",
-    "number": 50,
+    "number": 32,
     "positions": [
       "PF",
       "SF"
@@ -1918,7 +1918,7 @@
     "entryId": "herbert-jones-pelicans-2027-modern-day",
     "playerId": 298,
     "name": "Herbert Jones",
-    "number": 5,
+    "number": 2,
     "positions": [
       "SF",
       "SG",
@@ -1962,7 +1962,7 @@
     "entryId": "naz-reid-hornets-2027-modern-day",
     "playerId": 300,
     "name": "Naz Reid",
-    "number": 11,
+    "number": 0,
     "positions": [
       "C",
       "PF"
@@ -2105,7 +2105,7 @@
     "entryId": "nic-claxton-bulls-2027-modern-day",
     "playerId": 306,
     "name": "Nic Claxton",
-    "number": 33,
+    "number": 9,
     "positions": [
       "C"
     ],
@@ -2126,7 +2126,7 @@
     "entryId": "walker-kessler-lakers-2027-modern-day",
     "playerId": 307,
     "name": "Walker Kessler",
-    "number": 24,
+    "number": 14,
     "positions": [
       "C"
     ],
@@ -2191,7 +2191,7 @@
     "entryId": "dyson-daniels-hawks-2027-modern-day",
     "playerId": 310,
     "name": "Dyson Daniels",
-    "number": 0,
+    "number": 5,
     "positions": [
       "SF",
       "SG",
@@ -2236,7 +2236,7 @@
     "entryId": "deandre-ayton-wizards-2027-modern-day",
     "playerId": 312,
     "name": "Deandre Ayton",
-    "number": 2,
+    "number": 8,
     "positions": [
       "C"
     ],
@@ -2301,7 +2301,7 @@
     "entryId": "jabari-smith-jr-rockets-2027-modern-day",
     "playerId": 315,
     "name": "Jabari Smith Jr.",
-    "number": 1,
+    "number": 10,
     "positions": [
       "PF",
       "C"
@@ -2444,7 +2444,7 @@
     "entryId": "kyle-kuzma-bucks-2027-modern-day",
     "playerId": 513,
     "name": "Kyle Kuzma",
-    "number": 0,
+    "number": 18,
     "positions": [
       "PF",
       "SF"
@@ -2469,7 +2469,7 @@
     "entryId": "dillon-brooks-suns-2027-modern-day",
     "playerId": 512,
     "name": "Dillon Brooks",
-    "number": 24,
+    "number": 3,
     "positions": [
       "SF",
       "PF",
@@ -2495,7 +2495,7 @@
     "entryId": "cooper-flagg-mavericks-2027-modern-day",
     "playerId": 543,
     "name": "Cooper Flagg",
-    "number": 1,
+    "number": 32,
     "positions": [
       "SF",
       "PF"
@@ -2518,7 +2518,7 @@
     "entryId": "cameron-boozer-grizzlies-2027-modern-day",
     "playerId": 534,
     "name": "Cameron Boozer",
-    "number": 2,
+    "number": 27,
     "positions": [
       "PF",
       "C"
@@ -2539,7 +2539,7 @@
     "entryId": "dylan-harper-spurs-2027-modern-day",
     "playerId": 563,
     "name": "Dylan Harper",
-    "number": 4,
+    "number": 2,
     "positions": [
       "SG",
       "SF",
@@ -2561,7 +2561,7 @@
     "entryId": "aj-dybantsa-wizards-2027-modern-day",
     "playerId": 514,
     "name": "AJ Dybantsa",
-    "number": 11,
+    "number": 4,
     "positions": [
       "SF",
       "PF"
@@ -2606,7 +2606,7 @@
     "entryId": "brandon-miller-hornets-2027-modern-day",
     "playerId": 417,
     "name": "Brandon Miller",
-    "number": 2,
+    "number": 24,
     "positions": [
       "SF",
       "SG"
@@ -2649,7 +2649,7 @@
     "entryId": "zach-edey-grizzlies-2027-modern-day",
     "playerId": 668,
     "name": "Zach Edey",
-    "number": 15,
+    "number": 14,
     "positions": [
       "C"
     ],
@@ -2714,7 +2714,7 @@
     "entryId": "ausar-thompson-pistons-2027-modern-day",
     "playerId": 520,
     "name": "Ausar Thompson",
-    "number": 5,
+    "number": 9,
     "positions": [
       "SF",
       "PF",
@@ -2946,7 +2946,7 @@
     "entryId": "jordan-poole-pelicans-2027-modern-day",
     "playerId": 511,
     "name": "Jordan Poole",
-    "number": 13,
+    "number": 3,
     "positions": [
       "SG",
       "PG"
@@ -2971,7 +2971,7 @@
     "entryId": "bennedict-mathurin-pelicans-2027-modern-day",
     "playerId": 525,
     "name": "Bennedict Mathurin",
-    "number": 0,
+    "number": 24,
     "positions": [
       "SF",
       "SG",
@@ -2994,7 +2994,7 @@
     "entryId": "jakob-poeltl-raptors-2027-modern-day",
     "playerId": 578,
     "name": "Jakob Poeltl",
-    "number": 25,
+    "number": 19,
     "positions": [
       "C"
     ],
@@ -3038,7 +3038,7 @@
     "entryId": "jonathan-kuminga-timberwolves-2027-modern-day",
     "playerId": 415,
     "name": "Jonathan Kuminga",
-    "number": 0,
+    "number": 24,
     "positions": [
       "SF",
       "PF"
@@ -3130,7 +3130,7 @@
     "entryId": "deni-avdija-trail-blazers-2027-modern-day",
     "playerId": 552,
     "name": "Deni Avdija",
-    "number": 9,
+    "number": 8,
     "positions": [
       "SF",
       "PF"
@@ -3154,7 +3154,7 @@
     "entryId": "donovan-clingan-trail-blazers-2027-modern-day",
     "playerId": 560,
     "name": "Donovan Clingan",
-    "number": 32,
+    "number": 23,
     "positions": [
       "C"
     ],
@@ -3197,7 +3197,7 @@
     "entryId": "cameron-johnson-nuggets-2027-modern-day",
     "playerId": 535,
     "name": "Cameron Johnson",
-    "number": 2,
+    "number": 23,
     "positions": [
       "PF",
       "SF"
@@ -3220,7 +3220,7 @@
     "entryId": "al-horford-warriors-2027-modern-day",
     "playerId": 67,
     "name": "Al Horford",
-    "number": 42,
+    "number": 20,
     "positions": [
       "C"
     ],
@@ -3343,7 +3343,7 @@
     "entryId": "kelly-oubre-jr-pacers-2027-modern-day",
     "playerId": 443,
     "name": "Kelly Oubre Jr.",
-    "number": 1,
+    "number": 10,
     "positions": [
       "SF",
       "SG"
@@ -3368,7 +3368,7 @@
     "entryId": "nickeil-alexander-walker-hawks-2027-modern-day",
     "playerId": 621,
     "name": "Nickeil Alexander-Walker",
-    "number": 0,
+    "number": 7,
     "positions": [
       "SG",
       "SF",
@@ -3395,7 +3395,7 @@
     "entryId": "onyeka-okongwu-hawks-2027-modern-day",
     "playerId": 419,
     "name": "Onyeka Okongwu",
-    "number": 21,
+    "number": 17,
     "positions": [
       "C",
       "PF"
@@ -3416,7 +3416,7 @@
     "entryId": "de-andre-hunter-kings-2027-modern-day",
     "playerId": 551,
     "name": "De'Andre Hunter",
-    "number": 12,
+    "number": 15,
     "positions": [
       "SF",
       "PF"
@@ -3438,7 +3438,7 @@
     "entryId": "luguentz-dort-hawks-2027-modern-day",
     "playerId": 606,
     "name": "Luguentz Dort",
-    "number": 5,
+    "number": 0,
     "positions": [
       "PF",
       "SF",
@@ -3485,7 +3485,7 @@
     "entryId": "jusuf-nurkic-jazz-2027-modern-day",
     "playerId": 597,
     "name": "Jusuf Nurkic",
-    "number": 27,
+    "number": 30,
     "positions": [
       "C"
     ],
@@ -3508,7 +3508,7 @@
     "entryId": "davion-mitchell-heat-2027-modern-day",
     "playerId": 549,
     "name": "Davion Mitchell",
-    "number": 15,
+    "number": 2,
     "positions": [
       "PG"
     ],
@@ -3582,7 +3582,7 @@
     "entryId": "rui-hachimura-clippers-2027-modern-day",
     "playerId": 643,
     "name": "Rui Hachimura",
-    "number": 8,
+    "number": 28,
     "positions": [
       "PF",
       "SF"
@@ -3605,7 +3605,7 @@
     "entryId": "ty-jerome-grizzlies-2027-modern-day",
     "playerId": 663,
     "name": "Ty Jerome",
-    "number": 16,
+    "number": 2,
     "positions": [
       "PG",
       "SG"
@@ -3676,7 +3676,7 @@
     "entryId": "matas-buzelis-bulls-2027-modern-day",
     "playerId": 609,
     "name": "Matas Buzelis",
-    "number": 9,
+    "number": 14,
     "positions": [
       "SF",
       "PF"
@@ -3745,7 +3745,7 @@
     "entryId": "jeremiah-fears-pelicans-2027-modern-day",
     "playerId": 587,
     "name": "Jeremiah Fears",
-    "number": 3,
+    "number": 0,
     "positions": [
       "PG"
     ],
@@ -3765,7 +3765,7 @@
     "entryId": "kon-knueppel-hornets-2027-modern-day",
     "playerId": 603,
     "name": "Kon Knueppel",
-    "number": 5,
+    "number": 7,
     "positions": [
       "SF",
       "SG"
@@ -3786,7 +3786,7 @@
     "entryId": "moussa-diabate-hornets-2027-modern-day",
     "playerId": 616,
     "name": "Moussa Diabate",
-    "number": 25,
+    "number": 14,
     "positions": [
       "C",
       "PF"
@@ -3808,7 +3808,7 @@
     "entryId": "bobby-portis-heat-2027-modern-day",
     "playerId": 410,
     "name": "Bobby Portis",
-    "number": 9,
+    "number": 95,
     "positions": [
       "PF",
       "C"
@@ -3834,7 +3834,7 @@
     "entryId": "jaime-jaquez-jr-bucks-2027-modern-day",
     "playerId": 413,
     "name": "Jaime Jaquez Jr.",
-    "number": 11,
+    "number": 24,
     "positions": [
       "SF",
       "PF",
@@ -3857,7 +3857,7 @@
     "entryId": "toumani-camara-trail-blazers-2027-modern-day",
     "playerId": 659,
     "name": "Toumani Camara",
-    "number": 2,
+    "number": 33,
     "positions": [
       "PF",
       "SF"
@@ -3904,7 +3904,7 @@
     "entryId": "egor-demin-nets-2027-modern-day",
     "playerId": 564,
     "name": "Egor Demin",
-    "number": 3,
+    "number": 8,
     "positions": [
       "PG",
       "SG"
@@ -3925,7 +3925,7 @@
     "entryId": "julian-champagnie-spurs-2027-modern-day",
     "playerId": 595,
     "name": "Julian Champagnie",
-    "number": 24,
+    "number": 30,
     "positions": [
       "SF",
       "PF",
@@ -3993,7 +3993,7 @@
     "entryId": "ryan-rollins-bucks-2027-modern-day",
     "playerId": 645,
     "name": "Ryan Rollins",
-    "number": 15,
+    "number": 13,
     "positions": [
       "PG",
       "SG"
@@ -4015,7 +4015,7 @@
     "entryId": "jaylen-wells-grizzlies-2027-modern-day",
     "playerId": 585,
     "name": "Jaylen Wells",
-    "number": 6,
+    "number": 0,
     "positions": [
       "SG",
       "SF"
@@ -4079,7 +4079,7 @@
     "entryId": "mitchell-robinson-celtics-2027-modern-day",
     "playerId": 451,
     "name": "Mitchell Robinson",
-    "number": 23,
+    "number": 4,
     "positions": [
       "C"
     ],
@@ -4123,7 +4123,7 @@
     "entryId": "derik-queen-pelicans-2027-modern-day",
     "playerId": 555,
     "name": "Derik Queen",
-    "number": 14,
+    "number": 22,
     "positions": [
       "C",
       "PF"
@@ -4326,7 +4326,7 @@
     "entryId": "jaxson-hayes-jazz-2027-modern-day",
     "playerId": 583,
     "name": "Jaxson Hayes",
-    "number": 10,
+    "number": 11,
     "positions": [
       "C"
     ],
@@ -4348,7 +4348,7 @@
     "entryId": "mo-bamba-jazz-2027-modern-day",
     "playerId": 614,
     "name": "Mo Bamba",
-    "number": 5,
+    "number": 44,
     "positions": [
       "C"
     ],
@@ -4391,7 +4391,7 @@
     "entryId": "caris-levert-bucks-2027-modern-day",
     "playerId": 536,
     "name": "Caris LeVert",
-    "number": 3,
+    "number": 12,
     "positions": [
       "SG",
       "SF"
@@ -4415,7 +4415,7 @@
     "entryId": "bogdan-bogdanovic-rockets-2027-modern-day",
     "playerId": 452,
     "name": "Bogdan Bogdanovic",
-    "number": 13,
+    "number": 31,
     "positions": [
       "SG",
       "SF"
@@ -4494,7 +4494,7 @@
     "entryId": "kevon-looney-lakers-2027-modern-day",
     "playerId": 510,
     "name": "Kevon Looney",
-    "number": 5,
+    "number": 55,
     "positions": [
       "C",
       "PF"
@@ -4519,7 +4519,7 @@
     "entryId": "gradey-dick-clippers-2027-modern-day",
     "playerId": 567,
     "name": "Gradey Dick",
-    "number": 1,
+    "number": 9,
     "positions": [
       "SG",
       "SF"
@@ -4583,7 +4583,7 @@
     "entryId": "zaccharie-risacher-mavericks-2027-modern-day",
     "playerId": 667,
     "name": "Zaccharie Risacher",
-    "number": 12,
+    "number": 10,
     "positions": [
       "SF",
       "PF",
@@ -4650,7 +4650,7 @@
     "entryId": "carlton-carrington-wizards-2027-modern-day",
     "playerId": 537,
     "name": "Carlton Carrington",
-    "number": 3,
+    "number": 7,
     "positions": [
       "PG",
       "SG"
@@ -4671,7 +4671,7 @@
     "entryId": "ja-kobe-walter-raptors-2027-modern-day",
     "playerId": 574,
     "name": "Ja'Kobe Walter",
-    "number": 4,
+    "number": 14,
     "positions": [
       "SG"
     ],
@@ -4691,7 +4691,7 @@
     "entryId": "tidjane-salaun-hornets-2027-modern-day",
     "playerId": 656,
     "name": "Tidjane Salaun",
-    "number": 10,
+    "number": 31,
     "positions": [
       "PF",
       "SF"
@@ -4712,7 +4712,7 @@
     "entryId": "tristan-da-silva-magic-2027-modern-day",
     "playerId": 662,
     "name": "Tristan da Silva",
-    "number": 13,
+    "number": 23,
     "positions": [
       "SF",
       "PF"
@@ -4783,7 +4783,7 @@
     "entryId": "gary-trent-jr-bucks-2027-modern-day",
     "playerId": 445,
     "name": "Gary Trent Jr.",
-    "number": 33,
+    "number": 5,
     "positions": [
       "SG",
       "SF"
@@ -4806,7 +4806,7 @@
     "entryId": "miles-bridges-suns-2027-modern-day",
     "playerId": 446,
     "name": "Miles Bridges",
-    "number": 0,
+    "number": 22,
     "positions": [
       "PF",
       "C",
@@ -4851,7 +4851,7 @@
     "entryId": "grayson-allen-hornets-2027-modern-day",
     "playerId": 569,
     "name": "Grayson Allen",
-    "number": 7,
+    "number": 8,
     "positions": [
       "SG",
       "PG"
@@ -4949,7 +4949,7 @@
     "entryId": "jalen-smith-bulls-2027-modern-day",
     "playerId": 581,
     "name": "Jalen Smith",
-    "number": 10,
+    "number": 25,
     "positions": [
       "C",
       "PF"
@@ -5399,7 +5399,7 @@
     "entryId": "ayo-dosunmu-timberwolves-2027-modern-day",
     "playerId": 522,
     "name": "Ayo Dosunmu",
-    "number": 12,
+    "number": 13,
     "positions": [
       "SG",
       "PG"
@@ -5421,7 +5421,7 @@
     "entryId": "dorian-finney-smith-hawks-2027-modern-day",
     "playerId": 561,
     "name": "Dorian Finney-Smith",
-    "number": 28,
+    "number": 8,
     "positions": [
       "PF",
       "SF"
@@ -5446,7 +5446,7 @@
     "entryId": "naji-marshall-mavericks-2027-modern-day",
     "playerId": 617,
     "name": "Naji Marshall",
-    "number": 8,
+    "number": 3,
     "positions": [
       "SF",
       "SG",
@@ -5587,7 +5587,7 @@
     "entryId": "moritz-wagner-nets-2027-modern-day",
     "playerId": 615,
     "name": "Moritz Wagner",
-    "number": 21,
+    "number": 13,
     "positions": [
       "C",
       "PF"
@@ -5612,7 +5612,7 @@
     "entryId": "isaiah-joe-pistons-2027-modern-day",
     "playerId": 572,
     "name": "Isaiah Joe",
-    "number": 11,
+    "number": 17,
     "positions": [
       "SG",
       "PG"
@@ -5637,7 +5637,7 @@
     "entryId": "grant-williams-hornets-2027-modern-day",
     "playerId": 568,
     "name": "Grant Williams",
-    "number": 12,
+    "number": 2,
     "positions": [
       "PF",
       "SF"
@@ -5660,7 +5660,7 @@
     "entryId": "santi-aldama-mavericks-2027-modern-day",
     "playerId": 649,
     "name": "Santi Aldama",
-    "number": 7,
+    "number": 34,
     "positions": [
       "PF",
       "C"
@@ -5815,7 +5815,7 @@
     "entryId": "jake-laravia-lakers-2027-modern-day",
     "playerId": 577,
     "name": "Jake LaRavia",
-    "number": 3,
+    "number": 12,
     "positions": [
       "PF",
       "SF"
@@ -5859,7 +5859,7 @@
     "entryId": "kyshawn-george-wizards-2027-modern-day",
     "playerId": 604,
     "name": "Kyshawn George",
-    "number": 7,
+    "number": 18,
     "positions": [
       "SG",
       "SF"
@@ -5902,7 +5902,7 @@
     "entryId": "ryan-dunn-suns-2027-modern-day",
     "playerId": 644,
     "name": "Ryan Dunn",
-    "number": 13,
+    "number": 0,
     "positions": [
       "SF",
       "PF"

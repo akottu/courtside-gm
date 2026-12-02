@@ -789,7 +789,7 @@
     "entryId": "world-b-free-76ers-1987-1980s-stars",
     "playerId": 143,
     "name": "World B. Free",
-    "number": 21,
+    "number": 12,
     "positions": [
       "SG"
     ],
@@ -908,7 +908,7 @@
     "season": 1989
   },
   {
-    "entryId": "sam-bowie-trail-blazers-1985-1980s-stars",
+    "entryId": "sam-bowie-trail-blazers-1986-1980s-stars",
     "playerId": 211,
     "name": "Sam Bowie",
     "number": 31,
@@ -922,18 +922,18 @@
       "Nets",
       "Lakers"
     ],
-    "rating": 83,
+    "rating": 80,
     "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1985
+    "season": 1986
   },
   {
     "entryId": "chris-washburn-warriors-1987-1980s-stars",
     "playerId": 238,
     "name": "Chris Washburn",
-    "number": 20,
+    "number": 8,
     "positions": [
       "C"
     ],
@@ -972,7 +972,7 @@
     "season": 1987
   },
   {
-    "entryId": "nate-archibald-royals-1972-1980s-stars",
+    "entryId": "nate-archibald-kings-1975-1980s-stars",
     "playerId": 254,
     "name": "Nate Archibald",
     "number": 1,
@@ -980,25 +980,27 @@
       "PG"
     ],
     "era": "1970s",
-    "team": "Royals",
+    "team": "Kings",
     "teams": [
-      "Royals",
+      "Kings",
       "Celtics"
     ],
     "rating": 89,
     "accolades": [
-      "All-NBA"
+      "Scoring Champ",
+      "3x All-NBA",
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1972
+    "season": 1975
   },
   {
     "entryId": "elvin-hayes-rockets-1982-1980s-stars",
     "playerId": 262,
     "name": "Elvin Hayes",
-    "number": 11,
+    "number": 44,
     "positions": [
       "PF",
       "C"
@@ -1276,7 +1278,7 @@
     "entryId": "jamaal-wilkes-warriors-1976-1980s-stars",
     "playerId": 346,
     "name": "Jamaal Wilkes",
-    "number": 52,
+    "number": 41,
     "positions": [
       "SF"
     ],
@@ -1443,7 +1445,7 @@
     "entryId": "derrick-mckey-supersonics-1989-1980s-stars",
     "playerId": 375,
     "name": "Derrick McKey",
-    "number": 9,
+    "number": 31,
     "positions": [
       "SF",
       "PF"
@@ -1571,7 +1573,7 @@
     "entryId": "rod-strickland-knicks-1989-1980s-stars",
     "playerId": 429,
     "name": "Rod Strickland",
-    "number": 1,
+    "number": 11,
     "positions": [
       "PG"
     ],
@@ -1599,7 +1601,7 @@
     "entryId": "danny-manning-clippers-1989-1980s-stars",
     "playerId": 431,
     "name": "Danny Manning",
-    "number": 5,
+    "number": 25,
     "positions": [
       "PF",
       "SF"
@@ -1798,7 +1800,7 @@
     "entryId": "manute-bol-bullets-1986-1980s-stars",
     "playerId": 463,
     "name": "Manute Bol",
-    "number": 11,
+    "number": 10,
     "positions": [
       "C"
     ],

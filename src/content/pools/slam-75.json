@@ -1525,7 +1525,7 @@
     "season": 1970
   },
   {
-    "entryId": "nate-archibald-royals-1972-slam-75",
+    "entryId": "nate-archibald-kings-1975-slam-75",
     "playerId": 254,
     "name": "Nate Archibald",
     "number": 1,
@@ -1533,18 +1533,20 @@
       "PG"
     ],
     "era": "1970s",
-    "team": "Royals",
+    "team": "Kings",
     "teams": [
-      "Royals",
+      "Kings",
       "Celtics"
     ],
     "rating": 89,
     "accolades": [
-      "All-NBA"
+      "Scoring Champ",
+      "3x All-NBA",
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "season": 1972
+    "season": 1975
   },
   {
     "entryId": "walt-bellamy-knicks-1968-slam-75",
@@ -1747,7 +1749,7 @@
     "entryId": "lenny-wilkens-hawks-1968-slam-75",
     "playerId": 271,
     "name": "Lenny Wilkens",
-    "number": 19,
+    "number": 14,
     "positions": [
       "PG"
     ],

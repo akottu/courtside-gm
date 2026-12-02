@@ -1297,7 +1297,7 @@
     "season": 2020
   },
   {
-    "entryId": "lamelo-ball-hornets-2022-one-team",
+    "entryId": "lamelo-ball-hornets-2026-one-team",
     "playerId": 171,
     "name": "LaMelo Ball",
     "number": 1,
@@ -1317,7 +1317,7 @@
     "country": "USA",
     "rings": 0,
     "draftYear": 2020,
-    "season": 2022
+    "season": 2026
   },
   {
     "entryId": "bam-adebayo-heat-2020-one-team",
@@ -2272,7 +2272,7 @@
     "entryId": "jabari-smith-jr-rockets-2025-one-team",
     "playerId": 315,
     "name": "Jabari Smith Jr.",
-    "number": 1,
+    "number": 10,
     "positions": [
       "PF",
       "C"
@@ -2403,13 +2403,13 @@
     "season": 1965
   },
   {
-    "entryId": "jack-twyman-royals-1957-one-team",
+    "entryId": "jack-twyman-royals-1958-one-team",
     "playerId": 328,
     "name": "Jack Twyman",
     "number": 27,
     "positions": [
-      "SG",
-      "SF"
+      "SF",
+      "SG"
     ],
     "era": "1950s",
     "team": "Royals",
@@ -2418,12 +2418,12 @@
     ],
     "rating": 86,
     "accolades": [
-      "All-Star"
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1957
+    "season": 1958
   },
   {
     "entryId": "tom-heinsohn-celtics-1961-one-team",
@@ -2454,7 +2454,7 @@
     "entryId": "cliff-hagan-hawks-1958-one-team",
     "playerId": 330,
     "name": "Cliff Hagan",
-    "number": 9,
+    "number": 16,
     "positions": [
       "SF",
       "SG"
@@ -2597,7 +2597,7 @@
     "entryId": "bobby-wanzer-royals-1952-one-team",
     "playerId": 354,
     "name": "Bobby Wanzer",
-    "number": 6,
+    "number": 9,
     "positions": [
       "SG",
       "PG"
@@ -2688,7 +2688,7 @@
     "entryId": "herb-jones-pelicans-2024-one-team",
     "playerId": 395,
     "name": "Herb Jones",
-    "number": 4,
+    "number": 5,
     "positions": [
       "SF",
       "PF"

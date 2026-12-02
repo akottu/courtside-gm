@@ -25,7 +25,12 @@ python3 mapids.py     # player_ids.json: players.json id -> Basketball-Reference
 python3 awardcheck.py # players.json accolades that disagree with Basketball-Reference
 python3 versions.py   # versions.json: a version per season for every player who was ever
                       # a rotation player (and everyone the game has)
-python3 map_pools.py ../../..   # puts every pool entry on its best-fitting season version
+python3 jerseys.py            # numbers/: season uniform-number pages (1983 on) -> jersey_numbers.json
+python3 franchise_numbers.py  # numbers_fr/: franchise uniform-number pages, for seasons before 1983
+python3 season_numbers.py     # season_numbers.json: each version's number (season pages first, then
+                              # jg_numbers.json, every number a player wore per franchise, when he wore one)
+python3 checkasks.py          # asked-for numbers that disagree with jg_numbers.json, to re-check
+python3 map_pools.py ../../..   # puts every pool entry on its best-fitting season version, with its number
 npx tsx scripts/data/build-pool-data.ts   # then rebuild the compact pool data (from the repo root)
 ```
 

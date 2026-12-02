@@ -632,7 +632,7 @@
     "entryId": "nick-van-exel-lakers-1998-scoring-champs",
     "playerId": 366,
     "name": "Nick Van Exel",
-    "number": 31,
+    "number": 9,
     "positions": [
       "PG",
       "SG"
@@ -654,12 +654,13 @@
     "season": 1998
   },
   {
-    "entryId": "jamal-mashburn-mavericks-1995-scoring-champs",
+    "entryId": "jamal-mashburn-mavericks-1997-scoring-champs",
     "playerId": 364,
     "name": "Jamal Mashburn",
     "number": 24,
     "positions": [
       "SF",
+      "PF",
       "SG"
     ],
     "era": "1990s",
@@ -669,11 +670,11 @@
       "Heat",
       "Hornets"
     ],
-    "rating": 81,
+    "rating": 79,
     "accolades": [],
     "country": "USA",
     "rings": 0,
-    "season": 1995
+    "season": 1997
   },
   {
     "entryId": "shareef-abdur-rahim-grizzlies-2000-scoring-champs",
@@ -868,7 +869,7 @@
     "entryId": "mike-miller-magic-2002-scoring-champs",
     "playerId": 379,
     "name": "Mike Miller",
-    "number": 33,
+    "number": 50,
     "positions": [
       "SF",
       "SG"
@@ -922,7 +923,7 @@
     "entryId": "malik-monk-hornets-2021-scoring-champs",
     "playerId": 442,
     "name": "Malik Monk",
-    "number": 5,
+    "number": 1,
     "positions": [
       "SG",
       "SF",
@@ -945,7 +946,7 @@
     "entryId": "gary-trent-jr-trail-blazers-2020-scoring-champs",
     "playerId": 445,
     "name": "Gary Trent Jr.",
-    "number": 33,
+    "number": 2,
     "positions": [
       "SF",
       "SG"
@@ -1009,7 +1010,7 @@
     "entryId": "marcus-morris-suns-2014-scoring-champs",
     "playerId": 148,
     "name": "Marcus Morris",
-    "number": 13,
+    "number": 15,
     "positions": [
       "SF",
       "PF"

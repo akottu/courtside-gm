@@ -1101,7 +1101,7 @@
     "entryId": "mitch-richmond-warriors-1991-guards-only",
     "playerId": 102,
     "name": "Mitch Richmond",
-    "number": 2,
+    "number": 23,
     "positions": [
       "SG"
     ],
@@ -1317,7 +1317,7 @@
     "season": 2008
   },
   {
-    "entryId": "j-r-smith-nuggets-2009-guards-only",
+    "entryId": "j-r-smith-nuggets-2010-guards-only",
     "playerId": 123,
     "name": "J.R. Smith",
     "number": 5,
@@ -1325,19 +1325,19 @@
       "SG",
       "SF"
     ],
-    "era": "2000s",
+    "era": "2010s",
     "team": "Nuggets",
     "teams": [
       "Nuggets",
       "Knicks",
       "Cavaliers"
     ],
-    "rating": 88,
+    "rating": 82,
     "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2009
+    "season": 2010
   },
   {
     "entryId": "lou-williams-76ers-2012-guards-only",
@@ -1368,7 +1368,7 @@
     "entryId": "jamal-crawford-bulls-2004-guards-only",
     "playerId": 125,
     "name": "Jamal Crawford",
-    "number": 11,
+    "number": 1,
     "positions": [
       "SG",
       "SF",
@@ -1438,7 +1438,7 @@
     "entryId": "latrell-sprewell-warriors-1994-guards-only",
     "playerId": 129,
     "name": "Latrell Sprewell",
-    "number": 8,
+    "number": 15,
     "positions": [
       "SG",
       "SF"
@@ -1837,7 +1837,7 @@
     "entryId": "kentavious-caldwell-pope-pistons-2016-guards-only",
     "playerId": 156,
     "name": "Kentavious Caldwell-Pope",
-    "number": 1,
+    "number": 5,
     "positions": [
       "SG"
     ],
@@ -1883,7 +1883,7 @@
     "entryId": "jordan-clarkson-lakers-2015-guards-only",
     "playerId": 159,
     "name": "Jordan Clarkson",
-    "number": 0,
+    "number": 6,
     "positions": [
       "PG",
       "SG"
@@ -2088,7 +2088,7 @@
     "season": 2020
   },
   {
-    "entryId": "lamelo-ball-hornets-2022-guards-only",
+    "entryId": "lamelo-ball-hornets-2026-guards-only",
     "playerId": 171,
     "name": "LaMelo Ball",
     "number": 1,
@@ -2108,7 +2108,7 @@
     "country": "USA",
     "rings": 0,
     "draftYear": 2020,
-    "season": 2022
+    "season": 2026
   },
   {
     "entryId": "de-aaron-fox-kings-2023-guards-only",
@@ -2303,7 +2303,7 @@
     "season": 1995
   },
   {
-    "entryId": "steve-smith-heat-1994-guards-only",
+    "entryId": "steve-smith-heat-1995-guards-only",
     "playerId": 197,
     "name": "Steve Smith",
     "number": 8,
@@ -2317,12 +2317,12 @@
       "Hawks",
       "Trail Blazers"
     ],
-    "rating": 87,
+    "rating": 84,
     "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1994
+    "season": 1995
   },
   {
     "entryId": "jeff-hornacek-suns-1992-guards-only",
@@ -2416,7 +2416,7 @@
     "entryId": "marcus-banks-celtics-2005-guards-only",
     "playerId": 247,
     "name": "Marcus Banks",
-    "number": 3,
+    "number": 11,
     "positions": [
       "PG"
     ],
@@ -2439,7 +2439,7 @@
     "entryId": "trajan-langdon-cavaliers-2001-guards-only",
     "playerId": 248,
     "name": "Trajan Langdon",
-    "number": 3,
+    "number": 21,
     "positions": [
       "SG"
     ],
@@ -2459,7 +2459,7 @@
     "entryId": "luke-jackson-cavaliers-2005-guards-only",
     "playerId": 249,
     "name": "Luke Jackson",
-    "number": 32,
+    "number": 33,
     "positions": [
       "SF",
       "PF",
@@ -2498,7 +2498,7 @@
     "season": 2013
   },
   {
-    "entryId": "nate-archibald-royals-1972-guards-only",
+    "entryId": "nate-archibald-kings-1975-guards-only",
     "playerId": 254,
     "name": "Nate Archibald",
     "number": 1,
@@ -2506,19 +2506,21 @@
       "PG"
     ],
     "era": "1970s",
-    "team": "Royals",
+    "team": "Kings",
     "teams": [
-      "Royals",
+      "Kings",
       "Celtics"
     ],
     "rating": 89,
     "accolades": [
-      "All-NBA"
+      "Scoring Champ",
+      "3x All-NBA",
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1972
+    "season": 1975
   },
   {
     "entryId": "dave-bing-pistons-1971-guards-only",
@@ -2646,7 +2648,7 @@
     "entryId": "lenny-wilkens-hawks-1968-guards-only",
     "playerId": 271,
     "name": "Lenny Wilkens",
-    "number": 19,
+    "number": 14,
     "positions": [
       "PG"
     ],
@@ -2761,7 +2763,7 @@
     "entryId": "derrick-white-spurs-2019-guards-only",
     "playerId": 283,
     "name": "Derrick White",
-    "number": 9,
+    "number": 4,
     "positions": [
       "PG",
       "SG"
@@ -2918,7 +2920,7 @@
     "entryId": "alex-caruso-lakers-2020-guards-only",
     "playerId": 295,
     "name": "Alex Caruso",
-    "number": 6,
+    "number": 4,
     "positions": [
       "PG",
       "SG"
@@ -3040,7 +3042,7 @@
     "entryId": "dyson-daniels-pelicans-2024-guards-only",
     "playerId": 310,
     "name": "Dyson Daniels",
-    "number": 0,
+    "number": 11,
     "positions": [
       "PG",
       "SG"
@@ -3222,7 +3224,7 @@
     "entryId": "victor-oladipo-magic-2016-guards-only",
     "playerId": 336,
     "name": "Victor Oladipo",
-    "number": 4,
+    "number": 5,
     "positions": [
       "SG",
       "PG"
@@ -3301,7 +3303,7 @@
     "entryId": "eric-bledsoe-clippers-2013-guards-only",
     "playerId": 340,
     "name": "Eric Bledsoe",
-    "number": 2,
+    "number": 12,
     "positions": [
       "PG",
       "SG"
@@ -3419,7 +3421,7 @@
     "entryId": "bobby-wanzer-royals-1952-guards-only",
     "playerId": 354,
     "name": "Bobby Wanzer",
-    "number": 6,
+    "number": 9,
     "positions": [
       "SG",
       "PG"
@@ -3466,7 +3468,7 @@
     "entryId": "nick-van-exel-lakers-1998-guards-only",
     "playerId": 366,
     "name": "Nick Van Exel",
-    "number": 31,
+    "number": 9,
     "positions": [
       "PG",
       "SG"
@@ -3658,7 +3660,7 @@
     "entryId": "jr-smith-hornets-2006-guards-only",
     "playerId": 389,
     "name": "JR Smith",
-    "number": 5,
+    "number": 23,
     "positions": [
       "SG",
       "SF"
@@ -3710,7 +3712,7 @@
     "entryId": "nick-young-wizards-2011-guards-only",
     "playerId": 391,
     "name": "Nick Young",
-    "number": 0,
+    "number": 1,
     "positions": [
       "SG",
       "SF"
@@ -3735,7 +3737,7 @@
     "entryId": "isaiah-thomas-kings-2014-guards-only",
     "playerId": 392,
     "name": "Isaiah Thomas",
-    "number": 4,
+    "number": 22,
     "positions": [
       "PG"
     ],
@@ -3833,7 +3835,7 @@
     "entryId": "jimmer-fredette-kings-2014-guards-only",
     "playerId": 401,
     "name": "Jimmer Fredette",
-    "number": 16,
+    "number": 7,
     "positions": [
       "SG",
       "PG"
@@ -3884,7 +3886,7 @@
     "entryId": "pat-beverley-rockets-2017-guards-only",
     "playerId": 411,
     "name": "Pat Beverley",
-    "number": 21,
+    "number": 2,
     "positions": [
       "SG",
       "PG"
@@ -4001,14 +4003,14 @@
     "season": 1987
   },
   {
-    "entryId": "rod-strickland-knicks-1989-guards-only",
+    "entryId": "rod-strickland-knicks-1990-guards-only",
     "playerId": 429,
     "name": "Rod Strickland",
     "number": 1,
     "positions": [
       "PG"
     ],
-    "era": "1980s",
+    "era": "1990s",
     "team": "Knicks",
     "teams": [
       "Knicks",
@@ -4021,12 +4023,12 @@
       "Raptors",
       "Rockets"
     ],
-    "rating": 80,
+    "rating": 83,
     "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1989
+    "season": 1990
   },
   {
     "entryId": "dana-barros-supersonics-1992-guards-only",
@@ -4081,7 +4083,7 @@
     "entryId": "goran-dragic-suns-2014-guards-only",
     "playerId": 440,
     "name": "Goran Dragic",
-    "number": 7,
+    "number": 1,
     "positions": [
       "SG",
       "PG"
@@ -4137,7 +4139,7 @@
     "entryId": "malik-monk-hornets-2021-guards-only",
     "playerId": 442,
     "name": "Malik Monk",
-    "number": 5,
+    "number": 1,
     "positions": [
       "SG",
       "SF",
@@ -4186,7 +4188,7 @@
     "entryId": "gary-trent-jr-trail-blazers-2020-guards-only",
     "playerId": 445,
     "name": "Gary Trent Jr.",
-    "number": 33,
+    "number": 2,
     "positions": [
       "SF",
       "SG"
@@ -4209,7 +4211,7 @@
     "entryId": "terry-rozier-celtics-2018-guards-only",
     "playerId": 447,
     "name": "Terry Rozier",
-    "number": 3,
+    "number": 12,
     "positions": [
       "PG",
       "SG"
@@ -4232,7 +4234,7 @@
     "entryId": "reggie-jackson-thunder-2015-guards-only",
     "playerId": 449,
     "name": "Reggie Jackson",
-    "number": 1,
+    "number": 15,
     "positions": [
       "PG",
       "SG"
@@ -4257,7 +4259,7 @@
     "entryId": "bogdan-bogdanovic-kings-2020-guards-only",
     "playerId": 452,
     "name": "Bogdan Bogdanovic",
-    "number": 13,
+    "number": 8,
     "positions": [
       "SG",
       "SF"
@@ -4279,7 +4281,7 @@
     "entryId": "t-j-mcconnell-76ers-2018-guards-only",
     "playerId": 459,
     "name": "T.J. McConnell",
-    "number": 9,
+    "number": 12,
     "positions": [
       "PG"
     ],
@@ -4297,17 +4299,17 @@
     "season": 2018
   },
   {
-    "entryId": "ish-smith-rockets-2011-guards-only",
+    "entryId": "ish-smith-nuggets-2023-guards-only",
     "playerId": 460,
     "name": "Ish Smith",
     "number": 14,
     "positions": [
       "PG"
     ],
-    "era": "2010s",
-    "team": "Rockets",
+    "era": "2020s",
+    "team": "Nuggets",
     "teams": [
-      "Rockets",
+      "Nuggets",
       "Grizzlies",
       "Warriors",
       "Magic",
@@ -4319,12 +4321,14 @@
       "Hornets",
       "Pistons"
     ],
-    "rating": 54,
-    "accolades": [],
+    "rating": 50,
+    "accolades": [
+      "Champion"
+    ],
     "country": "USA",
-    "rings": 0,
+    "rings": 1,
     "draftYear": null,
-    "season": 2011
+    "season": 2023
   },
   {
     "entryId": "spud-webb-hawks-1986-guards-only",
@@ -4376,7 +4380,7 @@
     "entryId": "john-starks-warriors-1999-guards-only",
     "playerId": 467,
     "name": "John Starks",
-    "number": 3,
+    "number": 9,
     "positions": [
       "SG",
       "PG"
@@ -4508,7 +4512,7 @@
     "entryId": "robert-pack-trail-blazers-1992-guards-only",
     "playerId": 476,
     "name": "Robert Pack",
-    "number": 6,
+    "number": 14,
     "positions": [
       "PG"
     ],
@@ -4529,15 +4533,15 @@
     "season": 1992
   },
   {
-    "entryId": "lindsey-hunter-pistons-1999-guards-only",
+    "entryId": "lindsey-hunter-pistons-2004-guards-only",
     "playerId": 477,
     "name": "Lindsey Hunter",
     "number": 10,
     "positions": [
-      "PG",
-      "SG"
+      "SG",
+      "PG"
     ],
-    "era": "1990s",
+    "era": "2000s",
     "team": "Pistons",
     "teams": [
       "Pistons",
@@ -4546,18 +4550,20 @@
       "Lakers",
       "Bulls"
     ],
-    "rating": 82,
-    "accolades": [],
+    "rating": 74,
+    "accolades": [
+      "2x Champion"
+    ],
     "country": "USA",
-    "rings": 0,
+    "rings": 2,
     "draftYear": null,
-    "season": 1999
+    "season": 2004
   },
   {
     "entryId": "travis-best-pacers-2001-guards-only",
     "playerId": 481,
     "name": "Travis Best",
-    "number": 6,
+    "number": 4,
     "positions": [
       "PG"
     ],
@@ -4581,7 +4587,7 @@
     "entryId": "anthony-peeler-lakers-1996-guards-only",
     "playerId": 489,
     "name": "Anthony Peeler",
-    "number": 15,
+    "number": 1,
     "positions": [
       "SG"
     ],
@@ -4632,7 +4638,7 @@
     "entryId": "brent-barry-clippers-1996-guards-only",
     "playerId": 492,
     "name": "Brent Barry",
-    "number": 17,
+    "number": 31,
     "positions": [
       "SG",
       "SF"
@@ -4658,7 +4664,7 @@
     "entryId": "derek-anderson-cavaliers-1998-guards-only",
     "playerId": 493,
     "name": "Derek Anderson",
-    "number": 1,
+    "number": 23,
     "positions": [
       "SF",
       "SG",

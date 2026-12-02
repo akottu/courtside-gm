@@ -715,7 +715,7 @@
     "entryId": "chris-bosh-raptors-2007-all-nba",
     "playerId": 61,
     "name": "Chris Bosh",
-    "number": 1,
+    "number": 4,
     "positions": [
       "C",
       "PF"
@@ -1027,7 +1027,7 @@
     "season": 2005
   },
   {
-    "entryId": "amar-e-stoudemire-suns-2005-all-nba",
+    "entryId": "amar-e-stoudemire-suns-2007-all-nba",
     "playerId": 82,
     "name": "Amar'e Stoudemire",
     "number": 1,
@@ -1041,15 +1041,15 @@
       "Suns",
       "Knicks"
     ],
-    "rating": 90,
+    "rating": 89,
     "accolades": [
-      "All-NBA",
+      "2x All-NBA",
       "Rookie of the Year",
-      "All-Star"
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "season": 2005
+    "season": 2007
   },
   {
     "entryId": "tim-hardaway-warriors-1992-all-nba",
@@ -1308,7 +1308,7 @@
     "entryId": "lenny-wilkens-hawks-1968-all-nba",
     "playerId": 271,
     "name": "Lenny Wilkens",
-    "number": 19,
+    "number": 14,
     "positions": [
       "PG"
     ],
@@ -1426,7 +1426,7 @@
     "entryId": "isaiah-thomas-kings-2014-all-nba",
     "playerId": 392,
     "name": "Isaiah Thomas",
-    "number": 4,
+    "number": 22,
     "positions": [
       "PG"
     ],
@@ -1527,7 +1527,7 @@
     "entryId": "demarcus-cousins-kings-2015-all-nba",
     "playerId": 70,
     "name": "DeMarcus Cousins",
-    "number": 0,
+    "number": 15,
     "positions": [
       "C"
     ],
@@ -1618,7 +1618,7 @@
     "entryId": "mitch-richmond-warriors-1991-all-nba",
     "playerId": 102,
     "name": "Mitch Richmond",
-    "number": 2,
+    "number": 23,
     "positions": [
       "SG"
     ],
@@ -1783,7 +1783,7 @@
     "entryId": "al-horford-hawks-2011-all-nba",
     "playerId": 67,
     "name": "Al Horford",
-    "number": 42,
+    "number": 15,
     "positions": [
       "C",
       "PF"
@@ -1808,7 +1808,7 @@
     "entryId": "jermaine-o-neal-trail-blazers-2000-all-nba",
     "playerId": 78,
     "name": "Jermaine O'Neal",
-    "number": 7,
+    "number": 5,
     "positions": [
       "C",
       "PF"
@@ -1967,7 +1967,7 @@
     "entryId": "cliff-hagan-hawks-1958-all-nba",
     "playerId": 330,
     "name": "Cliff Hagan",
-    "number": 9,
+    "number": 16,
     "positions": [
       "SF",
       "SG"
@@ -2227,14 +2227,14 @@
     "season": 1984
   },
   {
-    "entryId": "rod-strickland-knicks-1989-all-nba",
+    "entryId": "rod-strickland-knicks-1990-all-nba",
     "playerId": 429,
     "name": "Rod Strickland",
     "number": 1,
     "positions": [
       "PG"
     ],
-    "era": "1980s",
+    "era": "1990s",
     "team": "Knicks",
     "teams": [
       "Knicks",
@@ -2247,11 +2247,11 @@
       "Raptors",
       "Rockets"
     ],
-    "rating": 80,
+    "rating": 83,
     "accolades": [],
     "country": "USA",
     "rings": 0,
-    "season": 1989
+    "season": 1990
   },
   {
     "entryId": "buck-williams-nets-1983-all-nba",
@@ -2283,7 +2283,7 @@
     "entryId": "latrell-sprewell-warriors-1994-all-nba",
     "playerId": 129,
     "name": "Latrell Sprewell",
-    "number": 8,
+    "number": 15,
     "positions": [
       "SG",
       "SF"
@@ -2465,7 +2465,7 @@
     "entryId": "larry-foust-pistons-1955-all-nba",
     "playerId": 352,
     "name": "Larry Foust",
-    "number": 10,
+    "number": 16,
     "positions": [
       "C"
     ],
@@ -2512,7 +2512,7 @@
     "entryId": "bobby-wanzer-royals-1952-all-nba",
     "playerId": 354,
     "name": "Bobby Wanzer",
-    "number": 6,
+    "number": 9,
     "positions": [
       "SG",
       "PG"

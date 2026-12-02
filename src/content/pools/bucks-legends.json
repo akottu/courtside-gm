@@ -54,7 +54,7 @@
     "entryId": "oscar-robertson-bucks-1971-bucks-legends",
     "playerId": 14,
     "name": "Oscar Robertson",
-    "number": 14,
+    "number": 1,
     "positions": [
       "PG"
     ],
@@ -253,7 +253,7 @@
     "season": 2021
   },
   {
-    "entryId": "monta-ellis-bucks-2013-bucks-legends",
+    "entryId": "monta-ellis-bucks-2012-bucks-legends",
     "playerId": 122,
     "name": "Monta Ellis",
     "number": 8,
@@ -268,14 +268,14 @@
       "Warriors",
       "Mavericks"
     ],
-    "rating": 80,
+    "rating": 79,
     "accolades": [
       "Most Improved"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2013
+    "season": 2012
   },
   {
     "entryId": "dale-ellis-bucks-1992-bucks-legends",
@@ -376,7 +376,7 @@
     "entryId": "ekpe-udoh-bucks-2012-bucks-legends",
     "playerId": 223,
     "name": "Ekpe Udoh",
-    "number": 20,
+    "number": 13,
     "positions": [
       "C",
       "PF"
@@ -399,7 +399,7 @@
     "entryId": "dragan-bender-bucks-2020-bucks-legends",
     "playerId": 226,
     "name": "Dragan Bender",
-    "number": 35,
+    "number": 17,
     "positions": [
       "PF",
       "C"
@@ -472,7 +472,7 @@
     "entryId": "jeff-teague-bucks-2021-bucks-legends",
     "playerId": 339,
     "name": "Jeff Teague",
-    "number": 0,
+    "number": 55,
     "positions": [
       "PG"
     ],
@@ -499,7 +499,7 @@
     "entryId": "eric-bledsoe-bucks-2018-bucks-legends",
     "playerId": 340,
     "name": "Eric Bledsoe",
-    "number": 2,
+    "number": 6,
     "positions": [
       "PG",
       "SG"
@@ -549,7 +549,7 @@
     "entryId": "terrell-brandon-bucks-1998-bucks-legends",
     "playerId": 370,
     "name": "Terrell Brandon",
-    "number": 1,
+    "number": 7,
     "positions": [
       "PG"
     ],
@@ -573,7 +573,7 @@
     "entryId": "caron-butler-bucks-2014-bucks-legends",
     "playerId": 377,
     "name": "Caron Butler",
-    "number": 3,
+    "number": 2,
     "positions": [
       "SF",
       "PF",
@@ -606,7 +606,7 @@
     "entryId": "corey-maggette-bucks-2011-bucks-legends",
     "playerId": 381,
     "name": "Corey Maggette",
-    "number": 50,
+    "number": 5,
     "positions": [
       "SF",
       "SG",
@@ -657,7 +657,7 @@
     "entryId": "michael-beasley-bucks-2017-bucks-legends",
     "playerId": 400,
     "name": "Michael Beasley",
-    "number": 30,
+    "number": 9,
     "positions": [
       "PF",
       "SF"
@@ -710,7 +710,7 @@
     "entryId": "pat-beverley-bucks-2024-bucks-legends",
     "playerId": 411,
     "name": "Pat Beverley",
-    "number": 21,
+    "number": 22,
     "positions": [
       "PG",
       "SG"
@@ -769,7 +769,7 @@
     "entryId": "danny-manning-bucks-2000-bucks-legends",
     "playerId": 431,
     "name": "Danny Manning",
-    "number": 5,
+    "number": 25,
     "positions": [
       "PF",
       "C",
@@ -831,7 +831,7 @@
     "entryId": "gary-trent-jr-bucks-2025-bucks-legends",
     "playerId": 445,
     "name": "Gary Trent Jr.",
-    "number": 33,
+    "number": 5,
     "positions": [
       "SG",
       "SF"
@@ -879,7 +879,7 @@
     "entryId": "ish-smith-bucks-2013-bucks-legends",
     "playerId": 460,
     "name": "Ish Smith",
-    "number": 14,
+    "number": 15,
     "positions": [
       "PG"
     ],
@@ -910,7 +910,7 @@
     "entryId": "anthony-mason-bucks-2002-bucks-legends",
     "playerId": 466,
     "name": "Anthony Mason",
-    "number": 14,
+    "number": 17,
     "positions": [
       "PF",
       "C",
@@ -940,7 +940,7 @@
     "entryId": "lindsey-hunter-bucks-2001-bucks-legends",
     "playerId": 477,
     "name": "Lindsey Hunter",
-    "number": 10,
+    "number": 11,
     "positions": [
       "PG",
       "SG"
@@ -1020,7 +1020,7 @@
     "entryId": "keith-van-horn-bucks-2004-bucks-legends",
     "playerId": 485,
     "name": "Keith Van Horn",
-    "number": 44,
+    "number": 2,
     "positions": [
       "SF",
       "PF"
@@ -1076,7 +1076,7 @@
     "entryId": "tyrone-hill-bucks-1998-bucks-legends",
     "playerId": 487,
     "name": "Tyrone Hill",
-    "number": 11,
+    "number": 42,
     "positions": [
       "PF",
       "C"
@@ -1103,7 +1103,7 @@
     "entryId": "kendall-gill-bucks-2005-bucks-legends",
     "playerId": 491,
     "name": "Kendall Gill",
-    "number": 13,
+    "number": 12,
     "positions": [
       "SG",
       "SF"
@@ -1156,7 +1156,7 @@
     "entryId": "chris-gatling-bucks-1999-bucks-legends",
     "playerId": 497,
     "name": "Chris Gatling",
-    "number": 35,
+    "number": 25,
     "positions": [
       "C",
       "PF"
@@ -1185,7 +1185,7 @@
     "entryId": "jerry-stackhouse-bucks-2010-bucks-legends",
     "playerId": 500,
     "name": "Jerry Stackhouse",
-    "number": 42,
+    "number": 24,
     "positions": [
       "SG",
       "SF"
@@ -1216,7 +1216,7 @@
     "entryId": "robin-lopez-bucks-2024-bucks-legends",
     "playerId": 508,
     "name": "Robin Lopez",
-    "number": 8,
+    "number": 42,
     "positions": [
       "C"
     ],
@@ -1363,7 +1363,7 @@
     "entryId": "tyler-herro-bucks-2027-bucks-legends",
     "playerId": 282,
     "name": "Tyler Herro",
-    "number": 14,
+    "number": 11,
     "positions": [
       "SG",
       "PG"

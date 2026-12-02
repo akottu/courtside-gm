@@ -472,7 +472,7 @@
     "entryId": "dan-issel-nuggets-1976-pre-merger",
     "playerId": 97,
     "name": "Dan Issel",
-    "number": 44,
+    "number": 25,
     "positions": [
       "C",
       "PF"
@@ -636,7 +636,7 @@
     "season": 1976
   },
   {
-    "entryId": "nate-archibald-royals-1972-pre-merger",
+    "entryId": "nate-archibald-kings-1975-pre-merger",
     "playerId": 254,
     "name": "Nate Archibald",
     "number": 1,
@@ -644,19 +644,21 @@
       "PG"
     ],
     "era": "1970s",
-    "team": "Royals",
+    "team": "Kings",
     "teams": [
-      "Royals",
+      "Kings",
       "Celtics"
     ],
     "rating": 89,
     "accolades": [
-      "All-NBA"
+      "Scoring Champ",
+      "3x All-NBA",
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1972
+    "season": 1975
   },
   {
     "entryId": "paul-arizin-warriors-1952-pre-merger",
@@ -1037,7 +1039,7 @@
     "entryId": "lenny-wilkens-hawks-1968-pre-merger",
     "playerId": 271,
     "name": "Lenny Wilkens",
-    "number": 19,
+    "number": 14,
     "positions": [
       "PG"
     ],
@@ -1300,13 +1302,13 @@
     "season": 1950
   },
   {
-    "entryId": "jack-twyman-royals-1957-pre-merger",
+    "entryId": "jack-twyman-royals-1958-pre-merger",
     "playerId": 328,
     "name": "Jack Twyman",
     "number": 27,
     "positions": [
-      "SG",
-      "SF"
+      "SF",
+      "SG"
     ],
     "era": "1950s",
     "team": "Royals",
@@ -1315,12 +1317,12 @@
     ],
     "rating": 86,
     "accolades": [
-      "All-Star"
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1957
+    "season": 1958
   },
   {
     "entryId": "tom-heinsohn-celtics-1961-pre-merger",
@@ -1351,7 +1353,7 @@
     "entryId": "cliff-hagan-hawks-1958-pre-merger",
     "playerId": 330,
     "name": "Cliff Hagan",
-    "number": 9,
+    "number": 16,
     "positions": [
       "SF",
       "SG"
@@ -1427,7 +1429,7 @@
     "entryId": "jamaal-wilkes-warriors-1976-pre-merger",
     "playerId": 346,
     "name": "Jamaal Wilkes",
-    "number": 52,
+    "number": 41,
     "positions": [
       "SF"
     ],
@@ -1572,7 +1574,7 @@
     "entryId": "larry-foust-pistons-1955-pre-merger",
     "playerId": 352,
     "name": "Larry Foust",
-    "number": 10,
+    "number": 16,
     "positions": [
       "C"
     ],
@@ -1620,7 +1622,7 @@
     "entryId": "bobby-wanzer-royals-1952-pre-merger",
     "playerId": 354,
     "name": "Bobby Wanzer",
-    "number": 6,
+    "number": 9,
     "positions": [
       "SG",
       "PG"
@@ -1645,7 +1647,7 @@
     "entryId": "bob-houbregs-hawks-1954-pre-merger",
     "playerId": 355,
     "name": "Bob Houbregs",
-    "number": 25,
+    "number": 10,
     "positions": [
       "C",
       "PF"

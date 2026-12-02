@@ -684,7 +684,7 @@
     "season": 1970
   },
   {
-    "entryId": "og-anunoby-raptors-2021-sf-only",
+    "entryId": "og-anunoby-raptors-2024-sf-only",
     "playerId": 279,
     "name": "OG Anunoby",
     "number": 8,
@@ -700,12 +700,13 @@
     ],
     "rating": 83,
     "accolades": [
-      "Champion"
+      "Champion",
+      "All-Defense"
     ],
     "country": "USA",
     "rings": 1,
     "draftYear": null,
-    "season": 2021
+    "season": 2024
   },
   {
     "entryId": "brandon-ingram-lakers-2019-sf-only",
@@ -834,7 +835,7 @@
     "entryId": "mikal-bridges-suns-2022-sf-only",
     "playerId": 278,
     "name": "Mikal Bridges",
-    "number": 1,
+    "number": 25,
     "positions": [
       "SF",
       "SG"
@@ -856,13 +857,13 @@
     "season": 2022
   },
   {
-    "entryId": "jack-twyman-royals-1957-sf-only",
+    "entryId": "jack-twyman-royals-1958-sf-only",
     "playerId": 328,
     "name": "Jack Twyman",
     "number": 27,
     "positions": [
-      "SG",
-      "SF"
+      "SF",
+      "SG"
     ],
     "era": "1950s",
     "team": "Royals",
@@ -871,18 +872,18 @@
     ],
     "rating": 86,
     "accolades": [
-      "All-Star"
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1957
+    "season": 1958
   },
   {
     "entryId": "jamaal-wilkes-warriors-1976-sf-only",
     "playerId": 346,
     "name": "Jamaal Wilkes",
-    "number": 52,
+    "number": 41,
     "positions": [
       "SF"
     ],
@@ -1022,7 +1023,7 @@
     "entryId": "cliff-hagan-hawks-1958-sf-only",
     "playerId": 330,
     "name": "Cliff Hagan",
-    "number": 9,
+    "number": 16,
     "positions": [
       "SF",
       "SG"
@@ -1273,7 +1274,7 @@
     "entryId": "caron-butler-heat-2003-sf-only",
     "playerId": 377,
     "name": "Caron Butler",
-    "number": 3,
+    "number": 4,
     "positions": [
       "SF",
       "SG"
@@ -1414,12 +1415,13 @@
     "season": 1973
   },
   {
-    "entryId": "jamal-mashburn-mavericks-1995-sf-only",
+    "entryId": "jamal-mashburn-mavericks-1997-sf-only",
     "playerId": 364,
     "name": "Jamal Mashburn",
     "number": 24,
     "positions": [
       "SF",
+      "PF",
       "SG"
     ],
     "era": "1990s",
@@ -1429,12 +1431,12 @@
       "Heat",
       "Hornets"
     ],
-    "rating": 81,
+    "rating": 79,
     "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1995
+    "season": 1997
   },
   {
     "entryId": "gerald-wallace-kings-2002-sf-only",
@@ -1614,7 +1616,7 @@
     "entryId": "metta-world-peace-bulls-2002-sf-only",
     "playerId": 132,
     "name": "Metta World Peace",
-    "number": 37,
+    "number": 15,
     "positions": [
       "SF",
       "SG"
@@ -1709,7 +1711,7 @@
     "entryId": "mike-miller-magic-2002-sf-only",
     "playerId": 379,
     "name": "Mike Miller",
-    "number": 33,
+    "number": 50,
     "positions": [
       "SF",
       "SG"
@@ -1765,7 +1767,7 @@
     "entryId": "herb-jones-pelicans-2024-sf-only",
     "playerId": 395,
     "name": "Herb Jones",
-    "number": 4,
+    "number": 5,
     "positions": [
       "SF",
       "PF"
@@ -1946,7 +1948,7 @@
     "entryId": "derrick-mckey-supersonics-1993-sf-only",
     "playerId": 375,
     "name": "Derrick McKey",
-    "number": 9,
+    "number": 31,
     "positions": [
       "SF",
       "PF"

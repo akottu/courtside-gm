@@ -45,6 +45,10 @@ export const DEV_NOTES: DevNote[] = [
         "Every player in the pools is now one of his seasons, like 2009 Kobe Bryant or 2016 LeBron James, with that season's team, rating and position and the honors he had by then. The card shows the year. A draft never deals two seasons of one player, and Franchise of the Month can list several seasons of a player, but never the same one twice in a month.",
       ],
       [
+        "The right number every season",
+        "Every player season wears the number he actually wore that season: 8 Kobe in 2001, 24 in 2009, 45 Jordan in 1995. The jersey pools now use a season he wore that number, wherever he wore it.",
+      ],
+      [
         "Live team score",
         "Every draft screen shows both teams' scores as players are won, so you can see where your team is heading before the draft ends.",
       ],

@@ -156,14 +156,14 @@
     "season": 2015
   },
   {
-    "entryId": "jason-kidd-mavericks-2008-mavs-legends",
+    "entryId": "jason-kidd-mavericks-1996-mavs-legends",
     "playerId": 74,
     "name": "Jason Kidd",
     "number": 5,
     "positions": [
       "PG"
     ],
-    "era": "2000s",
+    "era": "1990s",
     "team": "Mavericks",
     "teams": [
       "Mavericks",
@@ -171,22 +171,21 @@
       "Suns",
       "Knicks"
     ],
-    "rating": 89,
+    "rating": 88,
     "accolades": [
-      "6x All-NBA",
       "Rookie of the Year",
-      "9x All-Star"
+      "All-Star"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2008
+    "season": 1996
   },
   {
     "entryId": "shawn-marion-mavericks-2013-mavs-legends",
     "playerId": 81,
     "name": "Shawn Marion",
-    "number": 31,
+    "number": 0,
     "positions": [
       "PF",
       "SF"
@@ -213,7 +212,7 @@
     "entryId": "monta-ellis-mavericks-2015-mavs-legends",
     "playerId": 122,
     "name": "Monta Ellis",
-    "number": 8,
+    "number": 11,
     "positions": [
       "SG"
     ],
@@ -353,7 +352,7 @@
     "entryId": "jalen-brunson-mavericks-2022-mavs-legends",
     "playerId": 177,
     "name": "Jalen Brunson",
-    "number": 11,
+    "number": 13,
     "positions": [
       "SG",
       "PG"
@@ -427,7 +426,7 @@
     "entryId": "shawn-bradley-mavericks-1999-mavs-legends",
     "playerId": 230,
     "name": "Shawn Bradley",
-    "number": 76,
+    "number": 44,
     "positions": [
       "C"
     ],
@@ -473,7 +472,7 @@
     "entryId": "randy-white-mavericks-1994-mavs-legends",
     "playerId": 240,
     "name": "Randy White",
-    "number": 5,
+    "number": 52,
     "positions": [
       "PF"
     ],
@@ -512,12 +511,13 @@
     "draftYear": null
   },
   {
-    "entryId": "jamal-mashburn-mavericks-1995-mavs-legends",
+    "entryId": "jamal-mashburn-mavericks-1997-mavs-legends",
     "playerId": 364,
     "name": "Jamal Mashburn",
     "number": 24,
     "positions": [
       "SF",
+      "PF",
       "SG"
     ],
     "era": "1990s",
@@ -527,12 +527,12 @@
       "Heat",
       "Hornets"
     ],
-    "rating": 81,
+    "rating": 79,
     "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1995
+    "season": 1997
   },
   {
     "entryId": "cedric-ceballos-mavericks-2000-mavs-legends",
@@ -643,14 +643,13 @@
     "season": 2002
   },
   {
-    "entryId": "caron-butler-mavericks-2011-mavs-legends",
+    "entryId": "caron-butler-mavericks-2010-mavs-legends",
     "playerId": 377,
     "name": "Caron Butler",
     "number": 3,
     "positions": [
-      "SF",
-      "PF",
-      "SG"
+      "SG",
+      "SF"
     ],
     "era": "2010s",
     "team": "Mavericks",
@@ -665,15 +664,14 @@
       "Pistons",
       "Kings"
     ],
-    "rating": 75,
+    "rating": 77,
     "accolades": [
-      "Champion",
       "2x All-Star"
     ],
     "country": "USA",
-    "rings": 1,
+    "rings": 0,
     "draftYear": null,
-    "season": 2011
+    "season": 2010
   },
   {
     "entryId": "lamar-odom-mavericks-2012-mavs-legends",
@@ -792,7 +790,7 @@
     "entryId": "derrick-jones-jr-mavericks-2024-mavs-legends",
     "playerId": 394,
     "name": "Derrick Jones Jr.",
-    "number": 5,
+    "number": 55,
     "positions": [
       "SF",
       "PF"
@@ -918,7 +916,7 @@
     "entryId": "danny-manning-mavericks-2002-mavs-legends",
     "playerId": 431,
     "name": "Danny Manning",
-    "number": 5,
+    "number": 6,
     "positions": [
       "PF",
       "C",
@@ -997,7 +995,7 @@
     "entryId": "davis-bertans-mavericks-2023-mavs-legends",
     "playerId": 454,
     "name": "Davis Bertans",
-    "number": 42,
+    "number": 44,
     "positions": [
       "PF",
       "C"
@@ -1047,7 +1045,7 @@
     "entryId": "robert-pack-mavericks-1999-mavs-legends",
     "playerId": 476,
     "name": "Robert Pack",
-    "number": 6,
+    "number": 14,
     "positions": [
       "PG"
     ],
@@ -1099,7 +1097,7 @@
     "entryId": "travis-best-mavericks-2004-mavs-legends",
     "playerId": 481,
     "name": "Travis Best",
-    "number": 6,
+    "number": 3,
     "positions": [
       "PG"
     ],
@@ -1147,7 +1145,7 @@
     "entryId": "keith-van-horn-mavericks-2005-mavs-legends",
     "playerId": 485,
     "name": "Keith Van Horn",
-    "number": 44,
+    "number": 2,
     "positions": [
       "PF",
       "SF"
@@ -1171,7 +1169,7 @@
     "entryId": "kevin-willis-mavericks-2007-mavs-legends",
     "playerId": 486,
     "name": "Kevin Willis",
-    "number": 42,
+    "number": 45,
     "positions": [
       "PF",
       "C"
@@ -1204,7 +1202,7 @@
     "entryId": "walt-williams-mavericks-2003-mavs-legends",
     "playerId": 490,
     "name": "Walt Williams",
-    "number": 42,
+    "number": 43,
     "positions": [
       "SF",
       "PF",
@@ -1231,7 +1229,7 @@
     "entryId": "chris-gatling-mavericks-1997-mavs-legends",
     "playerId": 497,
     "name": "Chris Gatling",
-    "number": 35,
+    "number": 25,
     "positions": [
       "PF",
       "C"
@@ -1373,7 +1371,7 @@
     "entryId": "javale-mcgee-mavericks-2016-mavs-legends",
     "playerId": 507,
     "name": "JaVale McGee",
-    "number": 34,
+    "number": 11,
     "positions": [
       "C"
     ],
@@ -1426,7 +1424,7 @@
     "entryId": "cooper-flagg-mavericks-2026-mavs-legends",
     "playerId": 543,
     "name": "Cooper Flagg",
-    "number": 1,
+    "number": 32,
     "positions": [
       "SF",
       "PF"
@@ -1518,7 +1516,7 @@
     "season": 1982
   },
   {
-    "entryId": "sam-perkins-mavericks-1987-mavs-legends",
+    "entryId": "sam-perkins-mavericks-1986-mavs-legends",
     "playerId": 647,
     "name": "Sam Perkins",
     "number": 41,
@@ -1534,12 +1532,12 @@
       "SuperSonics",
       "Pacers"
     ],
-    "rating": 84,
+    "rating": 83,
     "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1987
+    "season": 1986
   },
   {
     "entryId": "p-j-washington-mavericks-2025-mavs-legends",

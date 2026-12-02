@@ -251,7 +251,7 @@
     "entryId": "mitch-richmond-warriors-1991-warriors-legends",
     "playerId": 102,
     "name": "Mitch Richmond",
-    "number": 2,
+    "number": 23,
     "positions": [
       "SG"
     ],
@@ -275,7 +275,7 @@
     "entryId": "baron-davis-warriors-2007-warriors-legends",
     "playerId": 105,
     "name": "Baron Davis",
-    "number": 1,
+    "number": 5,
     "positions": [
       "PG"
     ],
@@ -328,7 +328,7 @@
     "entryId": "david-west-warriors-2017-warriors-legends",
     "playerId": 121,
     "name": "David West",
-    "number": 30,
+    "number": 3,
     "positions": [
       "C",
       "PF"
@@ -379,7 +379,7 @@
     "entryId": "latrell-sprewell-warriors-1994-warriors-legends",
     "playerId": 129,
     "name": "Latrell Sprewell",
-    "number": 8,
+    "number": 15,
     "positions": [
       "SG",
       "SF"
@@ -406,7 +406,7 @@
     "entryId": "otto-porter-jr-warriors-2022-warriors-legends",
     "playerId": 154,
     "name": "Otto Porter Jr.",
-    "number": 22,
+    "number": 32,
     "positions": [
       "PF",
       "C",
@@ -457,7 +457,7 @@
     "entryId": "nikoloz-tskitishvili-warriors-2005-warriors-legends",
     "playerId": 212,
     "name": "Nikoloz Tskitishvili",
-    "number": 5,
+    "number": 20,
     "positions": [
       "PF",
       "C",
@@ -504,7 +504,7 @@
     "entryId": "ekpe-udoh-warriors-2012-warriors-legends",
     "playerId": 223,
     "name": "Ekpe Udoh",
-    "number": 20,
+    "number": 13,
     "positions": [
       "C",
       "PF"
@@ -527,7 +527,7 @@
     "entryId": "patrick-o-bryant-warriors-2007-warriors-legends",
     "playerId": 233,
     "name": "Patrick O'Bryant",
-    "number": 13,
+    "number": 26,
     "positions": [
       "C"
     ],
@@ -548,7 +548,7 @@
     "entryId": "chris-washburn-warriors-1987-warriors-legends",
     "playerId": 238,
     "name": "Chris Washburn",
-    "number": 20,
+    "number": 8,
     "positions": [
       "C"
     ],
@@ -641,7 +641,7 @@
     "entryId": "jerry-lucas-warriors-1971-warriors-legends",
     "playerId": 264,
     "name": "Jerry Lucas",
-    "number": 16,
+    "number": 32,
     "positions": [
       "PF",
       "C"
@@ -741,7 +741,7 @@
     "entryId": "jamaal-wilkes-warriors-1976-warriors-legends",
     "playerId": 346,
     "name": "Jamaal Wilkes",
-    "number": 52,
+    "number": 41,
     "positions": [
       "SF"
     ],
@@ -790,7 +790,7 @@
     "entryId": "nick-van-exel-warriors-2004-warriors-legends",
     "playerId": 366,
     "name": "Nick Van Exel",
-    "number": 31,
+    "number": 37,
     "positions": [
       "PG",
       "SG"
@@ -868,7 +868,7 @@
     "entryId": "nick-young-warriors-2018-warriors-legends",
     "playerId": 391,
     "name": "Nick Young",
-    "number": 0,
+    "number": 6,
     "positions": [
       "SG",
       "SF"
@@ -895,7 +895,7 @@
     "entryId": "derek-fisher-warriors-2006-warriors-legends",
     "playerId": 403,
     "name": "Derek Fisher",
-    "number": 2,
+    "number": 4,
     "positions": [
       "PG",
       "SG"
@@ -945,7 +945,7 @@
     "entryId": "terry-cummings-warriors-1999-warriors-legends",
     "playerId": 426,
     "name": "Terry Cummings",
-    "number": 34,
+    "number": 35,
     "positions": [
       "PF",
       "C",
@@ -1058,7 +1058,7 @@
     "entryId": "ish-smith-warriors-2012-warriors-legends",
     "playerId": 460,
     "name": "Ish Smith",
-    "number": 14,
+    "number": 10,
     "positions": [
       "PG"
     ],
@@ -1112,7 +1112,7 @@
     "entryId": "manute-bol-warriors-1989-warriors-legends",
     "playerId": 463,
     "name": "Manute Bol",
-    "number": 11,
+    "number": 10,
     "positions": [
       "C"
     ],
@@ -1137,7 +1137,7 @@
     "entryId": "john-starks-warriors-1999-warriors-legends",
     "playerId": 467,
     "name": "John Starks",
-    "number": 3,
+    "number": 9,
     "positions": [
       "SG",
       "PG"
@@ -1162,7 +1162,7 @@
     "season": 1999
   },
   {
-    "entryId": "b-j-armstrong-warriors-1996-warriors-legends",
+    "entryId": "b-j-armstrong-warriors-1998-warriors-legends",
     "playerId": 469,
     "name": "B.J. Armstrong",
     "number": 10,
@@ -1179,7 +1179,7 @@
       "Magic",
       "Heat"
     ],
-    "rating": 82,
+    "rating": 69,
     "accolades": [
       "3x Champion",
       "All-Star"
@@ -1187,7 +1187,7 @@
     "country": "USA",
     "rings": 3,
     "draftYear": null,
-    "season": 1996
+    "season": 1998
   },
   {
     "entryId": "dale-davis-warriors-2005-warriors-legends",
@@ -1251,7 +1251,7 @@
     "entryId": "tyrone-hill-warriors-1993-warriors-legends",
     "playerId": 487,
     "name": "Tyrone Hill",
-    "number": 11,
+    "number": 32,
     "positions": [
       "C",
       "PF"
@@ -1276,7 +1276,7 @@
     "entryId": "donyell-marshall-warriors-1999-warriors-legends",
     "playerId": 495,
     "name": "Donyell Marshall",
-    "number": 42,
+    "number": 3,
     "positions": [
       "SF",
       "PF"
@@ -1303,7 +1303,7 @@
     "entryId": "chris-gatling-warriors-1995-warriors-legends",
     "playerId": 497,
     "name": "Chris Gatling",
-    "number": 35,
+    "number": 25,
     "positions": [
       "PF",
       "C"
@@ -1330,7 +1330,7 @@
     "entryId": "chris-mills-warriors-1999-warriors-legends",
     "playerId": 498,
     "name": "Chris Mills",
-    "number": 20,
+    "number": 34,
     "positions": [
       "SF",
       "SG",
@@ -1354,7 +1354,7 @@
     "entryId": "javale-mcgee-warriors-2017-warriors-legends",
     "playerId": 507,
     "name": "JaVale McGee",
-    "number": 34,
+    "number": 1,
     "positions": [
       "C"
     ],
@@ -1486,7 +1486,7 @@
     "entryId": "kristaps-porzingis-warriors-2026-warriors-legends",
     "playerId": 181,
     "name": "Kristaps Porzingis",
-    "number": 7,
+    "number": 8,
     "positions": [
       "C",
       "PF"
@@ -1535,7 +1535,7 @@
     "entryId": "al-horford-warriors-2026-warriors-legends",
     "playerId": 67,
     "name": "Al Horford",
-    "number": 42,
+    "number": 20,
     "positions": [
       "C"
     ],
@@ -1563,7 +1563,7 @@
     "entryId": "purvis-short-warriors-1982-warriors-legends",
     "playerId": 631,
     "name": "Purvis Short",
-    "number": 23,
+    "number": 45,
     "positions": [
       "SF",
       "SG"

@@ -251,7 +251,7 @@
     "entryId": "chris-bosh-raptors-2008-all-stars",
     "playerId": 61,
     "name": "Chris Bosh",
-    "number": 1,
+    "number": 4,
     "positions": [
       "C",
       "PF"
@@ -300,7 +300,7 @@
     "entryId": "al-horford-hawks-2015-all-stars",
     "playerId": 67,
     "name": "Al Horford",
-    "number": 42,
+    "number": 15,
     "positions": [
       "C"
     ],
@@ -379,7 +379,7 @@
     "entryId": "demarcus-cousins-kings-2015-all-stars",
     "playerId": 70,
     "name": "DeMarcus Cousins",
-    "number": 0,
+    "number": 15,
     "positions": [
       "C"
     ],
@@ -526,7 +526,7 @@
     "entryId": "jermaine-o-neal-trail-blazers-2000-all-stars",
     "playerId": 78,
     "name": "Jermaine O'Neal",
-    "number": 7,
+    "number": 5,
     "positions": [
       "C",
       "PF"
@@ -619,7 +619,7 @@
     "season": 2005
   },
   {
-    "entryId": "amar-e-stoudemire-suns-2005-all-stars",
+    "entryId": "amar-e-stoudemire-suns-2007-all-stars",
     "playerId": 82,
     "name": "Amar'e Stoudemire",
     "number": 1,
@@ -633,16 +633,16 @@
       "Suns",
       "Knicks"
     ],
-    "rating": 90,
+    "rating": 89,
     "accolades": [
-      "All-NBA",
+      "2x All-NBA",
       "Rookie of the Year",
-      "All-Star"
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2005
+    "season": 2007
   },
   {
     "entryId": "tim-hardaway-warriors-1991-all-stars",
@@ -890,7 +890,7 @@
     "entryId": "mitch-richmond-warriors-1991-all-stars",
     "playerId": 102,
     "name": "Mitch Richmond",
-    "number": 2,
+    "number": 23,
     "positions": [
       "SG"
     ],
@@ -1250,7 +1250,7 @@
     "entryId": "latrell-sprewell-warriors-1994-all-stars",
     "playerId": 129,
     "name": "Latrell Sprewell",
-    "number": 8,
+    "number": 15,
     "positions": [
       "SG",
       "SF"
@@ -1702,7 +1702,7 @@
     "entryId": "lamelo-ball-hornets-2022-all-stars",
     "playerId": 171,
     "name": "LaMelo Ball",
-    "number": 1,
+    "number": 2,
     "positions": [
       "PG"
     ],
@@ -2029,7 +2029,7 @@
     "entryId": "vlade-divac-lakers-1994-all-stars",
     "playerId": 193,
     "name": "Vlade Divac",
-    "number": 21,
+    "number": 12,
     "positions": [
       "C"
     ],
@@ -2094,7 +2094,7 @@
     "season": 1995
   },
   {
-    "entryId": "steve-smith-heat-1994-all-stars",
+    "entryId": "steve-smith-heat-1995-all-stars",
     "playerId": 197,
     "name": "Steve Smith",
     "number": 8,
@@ -2108,12 +2108,12 @@
       "Hawks",
       "Trail Blazers"
     ],
-    "rating": 87,
+    "rating": 84,
     "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1994
+    "season": 1995
   },
   {
     "entryId": "larry-johnson-hornets-1993-all-stars",
@@ -2367,7 +2367,7 @@
     "entryId": "lenny-wilkens-hawks-1968-all-stars",
     "playerId": 271,
     "name": "Lenny Wilkens",
-    "number": 19,
+    "number": 14,
     "positions": [
       "PG"
     ],
@@ -2485,7 +2485,7 @@
     "entryId": "lauri-markkanen-bulls-2019-all-stars",
     "playerId": 281,
     "name": "Lauri Markkanen",
-    "number": 23,
+    "number": 24,
     "positions": [
       "PF",
       "C",
@@ -2921,13 +2921,13 @@
     "season": 1951
   },
   {
-    "entryId": "jack-twyman-royals-1957-all-stars",
+    "entryId": "jack-twyman-royals-1958-all-stars",
     "playerId": 328,
     "name": "Jack Twyman",
     "number": 27,
     "positions": [
-      "SG",
-      "SF"
+      "SF",
+      "SG"
     ],
     "era": "1950s",
     "team": "Royals",
@@ -2936,12 +2936,12 @@
     ],
     "rating": 86,
     "accolades": [
-      "All-Star"
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1957
+    "season": 1958
   },
   {
     "entryId": "tom-heinsohn-celtics-1961-all-stars",
@@ -2972,7 +2972,7 @@
     "entryId": "cliff-hagan-hawks-1958-all-stars",
     "playerId": 330,
     "name": "Cliff Hagan",
-    "number": 9,
+    "number": 16,
     "positions": [
       "SF",
       "SG"
@@ -3098,7 +3098,7 @@
     "entryId": "victor-oladipo-magic-2016-all-stars",
     "playerId": 336,
     "name": "Victor Oladipo",
-    "number": 4,
+    "number": 5,
     "positions": [
       "SG",
       "PG"
@@ -3253,7 +3253,7 @@
     "entryId": "jamaal-wilkes-warriors-1976-all-stars",
     "playerId": 346,
     "name": "Jamaal Wilkes",
-    "number": 52,
+    "number": 41,
     "positions": [
       "SF"
     ],
@@ -3377,7 +3377,7 @@
     "entryId": "larry-foust-pistons-1955-all-stars",
     "playerId": 352,
     "name": "Larry Foust",
-    "number": 10,
+    "number": 16,
     "positions": [
       "C"
     ],
@@ -3425,7 +3425,7 @@
     "entryId": "bobby-wanzer-royals-1952-all-stars",
     "playerId": 354,
     "name": "Bobby Wanzer",
-    "number": 6,
+    "number": 9,
     "positions": [
       "SG",
       "PG"
@@ -3593,12 +3593,13 @@
     "season": 1994
   },
   {
-    "entryId": "jamal-mashburn-mavericks-1995-all-stars",
+    "entryId": "jamal-mashburn-mavericks-1997-all-stars",
     "playerId": 364,
     "name": "Jamal Mashburn",
     "number": 24,
     "positions": [
       "SF",
+      "PF",
       "SG"
     ],
     "era": "1990s",
@@ -3608,12 +3609,12 @@
       "Heat",
       "Hornets"
     ],
-    "rating": 81,
+    "rating": 79,
     "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1995
+    "season": 1997
   },
   {
     "entryId": "cedric-ceballos-suns-1994-all-stars",
@@ -3641,7 +3642,7 @@
     "entryId": "nick-van-exel-lakers-1998-all-stars",
     "playerId": 366,
     "name": "Nick Van Exel",
-    "number": 31,
+    "number": 9,
     "positions": [
       "PG",
       "SG"
@@ -3844,7 +3845,7 @@
     "entryId": "caron-butler-heat-2003-all-stars",
     "playerId": 377,
     "name": "Caron Butler",
-    "number": 3,
+    "number": 4,
     "positions": [
       "SF",
       "SG"
@@ -3873,7 +3874,7 @@
     "entryId": "tyson-chandler-bulls-2005-all-stars",
     "playerId": 380,
     "name": "Tyson Chandler",
-    "number": 6,
+    "number": 3,
     "positions": [
       "C",
       "PF"
@@ -4052,7 +4053,7 @@
     "entryId": "isaiah-thomas-kings-2014-all-stars",
     "playerId": 392,
     "name": "Isaiah Thomas",
-    "number": 4,
+    "number": 22,
     "positions": [
       "PG"
     ],
@@ -4420,7 +4421,7 @@
     "entryId": "goran-dragic-suns-2014-all-stars",
     "playerId": 440,
     "name": "Goran Dragic",
-    "number": 7,
+    "number": 1,
     "positions": [
       "SG",
       "PG"
@@ -4475,7 +4476,7 @@
     "entryId": "anthony-mason-nets-1990-all-stars",
     "playerId": 466,
     "name": "Anthony Mason",
-    "number": 14,
+    "number": 42,
     "positions": [
       "PF",
       "SF"
@@ -4500,7 +4501,7 @@
     "entryId": "john-starks-warriors-1999-all-stars",
     "playerId": 467,
     "name": "John Starks",
-    "number": 3,
+    "number": 9,
     "positions": [
       "SG",
       "PG"
@@ -4693,7 +4694,7 @@
     "entryId": "tyrone-hill-warriors-1993-all-stars",
     "playerId": 487,
     "name": "Tyrone Hill",
-    "number": 11,
+    "number": 32,
     "positions": [
       "C",
       "PF"
@@ -4745,7 +4746,7 @@
     "entryId": "derek-anderson-cavaliers-1998-all-stars",
     "playerId": 493,
     "name": "Derek Anderson",
-    "number": 1,
+    "number": 23,
     "positions": [
       "SF",
       "SG",
@@ -4880,7 +4881,7 @@
     "entryId": "brad-miller-hornets-1999-all-stars",
     "playerId": 504,
     "name": "Brad Miller",
-    "number": 52,
+    "number": 40,
     "positions": [
       "C",
       "PF"

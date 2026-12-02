@@ -507,7 +507,7 @@
     "entryId": "og-anunoby-raptors-2023-all-defense",
     "playerId": 279,
     "name": "OG Anunoby",
-    "number": 8,
+    "number": 3,
     "positions": [
       "SF",
       "PF"
@@ -531,7 +531,7 @@
     "entryId": "derrick-white-spurs-2019-all-defense",
     "playerId": 283,
     "name": "Derrick White",
-    "number": 9,
+    "number": 4,
     "positions": [
       "PG",
       "SG"
@@ -552,7 +552,7 @@
     "entryId": "victor-oladipo-magic-2016-all-defense",
     "playerId": 336,
     "name": "Victor Oladipo",
-    "number": 4,
+    "number": 5,
     "positions": [
       "SG",
       "PG"
@@ -601,7 +601,7 @@
     "entryId": "mikal-bridges-suns-2022-all-defense",
     "playerId": 278,
     "name": "Mikal Bridges",
-    "number": 1,
+    "number": 25,
     "positions": [
       "SF",
       "SG"
@@ -673,7 +673,7 @@
     "entryId": "jermaine-o-neal-trail-blazers-2000-all-defense",
     "playerId": 78,
     "name": "Jermaine O'Neal",
-    "number": 7,
+    "number": 5,
     "positions": [
       "C",
       "PF"
@@ -977,7 +977,7 @@
     "entryId": "tyson-chandler-bulls-2005-all-defense",
     "playerId": 380,
     "name": "Tyson Chandler",
-    "number": 6,
+    "number": 3,
     "positions": [
       "C",
       "PF"
@@ -1075,7 +1075,7 @@
     "entryId": "dyson-daniels-pelicans-2024-all-defense",
     "playerId": 310,
     "name": "Dyson Daniels",
-    "number": 0,
+    "number": 11,
     "positions": [
       "PG",
       "SG"
@@ -1120,7 +1120,7 @@
     "entryId": "metta-world-peace-bulls-2002-all-defense",
     "playerId": 132,
     "name": "Metta World Peace",
-    "number": 37,
+    "number": 15,
     "positions": [
       "SF",
       "SG"
@@ -1143,7 +1143,7 @@
     "entryId": "alex-caruso-lakers-2020-all-defense",
     "playerId": 295,
     "name": "Alex Caruso",
-    "number": 6,
+    "number": 4,
     "positions": [
       "PG",
       "SG"
@@ -1208,7 +1208,7 @@
     "entryId": "herb-jones-pelicans-2024-all-defense",
     "playerId": 395,
     "name": "Herb Jones",
-    "number": 4,
+    "number": 5,
     "positions": [
       "SF",
       "PF"
@@ -1230,7 +1230,7 @@
     "entryId": "gary-trent-jr-trail-blazers-2020-all-defense",
     "playerId": 445,
     "name": "Gary Trent Jr.",
-    "number": 33,
+    "number": 2,
     "positions": [
       "SF",
       "SG"
@@ -1450,7 +1450,7 @@
     "entryId": "derrick-mckey-supersonics-1993-all-defense",
     "playerId": 375,
     "name": "Derrick McKey",
-    "number": 9,
+    "number": 31,
     "positions": [
       "SF",
       "PF"
@@ -1493,7 +1493,7 @@
     "entryId": "onyeka-okongwu-hawks-2025-all-defense",
     "playerId": 419,
     "name": "Onyeka Okongwu",
-    "number": 21,
+    "number": 17,
     "positions": [
       "C",
       "PF"
@@ -1510,7 +1510,7 @@
     "season": 2025
   },
   {
-    "entryId": "daniel-gafford-bulls-2020-all-defense",
+    "entryId": "daniel-gafford-bulls-2021-all-defense",
     "playerId": 423,
     "name": "Daniel Gafford",
     "number": 21,
@@ -1524,11 +1524,11 @@
       "Wizards",
       "Mavericks"
     ],
-    "rating": 67,
+    "rating": 77,
     "accolades": [],
     "country": "USA",
     "rings": 0,
-    "season": 2020
+    "season": 2021
   },
   {
     "entryId": "stacey-augmon-hawks-1994-all-defense",
@@ -1580,7 +1580,7 @@
     "entryId": "pat-beverley-rockets-2017-all-defense",
     "playerId": 411,
     "name": "Pat Beverley",
-    "number": 21,
+    "number": 2,
     "positions": [
       "SG",
       "PG"
@@ -1627,15 +1627,15 @@
     "season": 2018
   },
   {
-    "entryId": "lindsey-hunter-pistons-1999-all-defense",
+    "entryId": "lindsey-hunter-pistons-2004-all-defense",
     "playerId": 477,
     "name": "Lindsey Hunter",
     "number": 10,
     "positions": [
-      "PG",
-      "SG"
+      "SG",
+      "PG"
     ],
-    "era": "1990s",
+    "era": "2000s",
     "team": "Pistons",
     "teams": [
       "Pistons",
@@ -1644,17 +1644,19 @@
       "Lakers",
       "Bulls"
     ],
-    "rating": 82,
-    "accolades": [],
+    "rating": 74,
+    "accolades": [
+      "2x Champion"
+    ],
     "country": "USA",
-    "rings": 0,
-    "season": 1999
+    "rings": 2,
+    "season": 2004
   },
   {
     "entryId": "nerlens-noel-76ers-2017-all-defense",
     "playerId": 509,
     "name": "Nerlens Noel",
-    "number": 3,
+    "number": 4,
     "positions": [
       "C",
       "PF"
@@ -1679,7 +1681,7 @@
     "entryId": "t-j-mcconnell-76ers-2018-all-defense",
     "playerId": 459,
     "name": "T.J. McConnell",
-    "number": 9,
+    "number": 12,
     "positions": [
       "PG"
     ],
@@ -1699,7 +1701,7 @@
     "entryId": "bryon-russell-jazz-1999-all-defense",
     "playerId": 475,
     "name": "Bryon Russell",
-    "number": 7,
+    "number": 3,
     "positions": [
       "SF"
     ],
@@ -1721,7 +1723,7 @@
     "entryId": "manute-bol-bullets-1986-all-defense",
     "playerId": 463,
     "name": "Manute Bol",
-    "number": 11,
+    "number": 10,
     "positions": [
       "C"
     ],

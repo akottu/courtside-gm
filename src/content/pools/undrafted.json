@@ -27,7 +27,7 @@
     "entryId": "brad-miller-hornets-1999-undrafted",
     "playerId": 504,
     "name": "Brad Miller",
-    "number": 52,
+    "number": 40,
     "positions": [
       "C",
       "PF"
@@ -76,7 +76,7 @@
     "entryId": "fred-vanvleet-raptors-2022-undrafted",
     "playerId": 147,
     "name": "Fred VanVleet",
-    "number": 5,
+    "number": 23,
     "positions": [
       "PG",
       "SG"
@@ -164,7 +164,7 @@
     "entryId": "kent-bazemore-warriors-2021-undrafted",
     "playerId": 600,
     "name": "Kent Bazemore",
-    "number": 24,
+    "number": 26,
     "positions": [
       "SF",
       "SG",
@@ -209,7 +209,7 @@
     "entryId": "t-j-mcconnell-76ers-2018-undrafted",
     "playerId": 459,
     "name": "T.J. McConnell",
-    "number": 9,
+    "number": 12,
     "positions": [
       "PG"
     ],

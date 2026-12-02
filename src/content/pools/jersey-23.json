@@ -128,28 +128,31 @@
     "season": 2022
   },
   {
-    "entryId": "lauri-markkanen-bulls-2019-jersey-23",
+    "entryId": "lauri-markkanen-jazz-2023-jersey-23",
     "playerId": 281,
     "name": "Lauri Markkanen",
     "number": 23,
     "positions": [
       "PF",
-      "C",
-      "SF"
+      "SF",
+      "C"
     ],
-    "era": "2010s",
-    "team": "Bulls",
+    "era": "2020s",
+    "team": "Jazz",
     "teams": [
+      "Jazz",
       "Bulls",
-      "Cavaliers",
-      "Jazz"
+      "Cavaliers"
     ],
-    "rating": 79,
-    "accolades": [],
+    "rating": 89,
+    "accolades": [
+      "Most Improved",
+      "All-Star"
+    ],
     "country": "Finland",
     "rings": 0,
     "draftYear": null,
-    "season": 2019
+    "season": 2023
   },
   {
     "entryId": "calvin-murphy-rockets-1971-jersey-23",
@@ -314,7 +317,7 @@
     "season": 2019
   },
   {
-    "entryId": "jimmy-butler-bulls-2015-jersey-23",
+    "entryId": "jimmy-butler-timberwolves-2018-jersey-23",
     "playerId": 174,
     "name": "Jimmy Butler",
     "number": 23,
@@ -324,23 +327,23 @@
       "PF"
     ],
     "era": "2010s",
-    "team": "Bulls",
+    "team": "Timberwolves",
     "teams": [
-      "Bulls",
       "Timberwolves",
+      "Bulls",
       "76ers",
       "Heat"
     ],
     "rating": 91,
     "accolades": [
+      "2x All-NBA",
       "Most Improved",
-      "All-Star",
-      "2x All-Defense"
+      "4x All-Star"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2015
+    "season": 2018
   },
   {
     "entryId": "marcus-camby-nuggets-2007-jersey-23",
@@ -371,7 +374,7 @@
     "season": 2007
   },
   {
-    "entryId": "mitch-richmond-kings-1995-jersey-23",
+    "entryId": "mitch-richmond-warriors-1991-jersey-23",
     "playerId": 102,
     "name": "Mitch Richmond",
     "number": 23,
@@ -379,22 +382,20 @@
       "SG"
     ],
     "era": "1990s",
-    "team": "Kings",
+    "team": "Warriors",
     "teams": [
-      "Kings",
       "Warriors",
+      "Kings",
       "Wizards"
     ],
-    "rating": 89,
+    "rating": 84,
     "accolades": [
-      "2x All-NBA",
-      "Rookie of the Year",
-      "3x All-Star"
+      "Rookie of the Year"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1995
+    "season": 1991
   },
   {
     "entryId": "ron-artest-pacers-2004-jersey-23",
@@ -425,7 +426,7 @@
     "season": 2004
   },
   {
-    "entryId": "mark-aguirre-mavericks-1988-jersey-23",
+    "entryId": "mark-aguirre-mavericks-1989-jersey-23",
     "playerId": 425,
     "name": "Mark Aguirre",
     "number": 23,
@@ -439,20 +440,21 @@
       "Mavericks",
       "Pistons"
     ],
-    "rating": 89,
+    "rating": 83,
     "accolades": [
+      "Champion",
       "3x All-Star"
     ],
     "country": "USA",
-    "rings": 0,
+    "rings": 1,
     "draftYear": null,
-    "season": 1988
+    "season": 1989
   },
   {
     "entryId": "robert-horry-rockets-1996-jersey-23",
     "playerId": 112,
     "name": "Robert Horry",
-    "number": 23,
+    "number": 25,
     "positions": [
       "SF",
       "PF"
@@ -498,36 +500,37 @@
     "season": 2015
   },
   {
-    "entryId": "eric-gordon-rockets-2017-jersey-23",
+    "entryId": "eric-gordon-suns-2024-jersey-23",
     "playerId": 565,
     "name": "Eric Gordon",
     "number": 23,
     "positions": [
       "SG",
-      "SF"
+      "SF",
+      "PG"
     ],
-    "era": "2010s",
-    "team": "Rockets",
+    "era": "2020s",
+    "team": "Suns",
     "teams": [
-      "Rockets",
+      "Suns",
       "Clippers",
       "Pelicans",
-      "Suns"
+      "Rockets"
     ],
-    "rating": 84,
+    "rating": 67,
     "accolades": [
       "Sixth Man of the Year"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2017
+    "season": 2024
   },
   {
     "entryId": "devin-vassell-spurs-2026-jersey-23",
     "playerId": 557,
     "name": "Devin Vassell",
-    "number": 23,
+    "number": 24,
     "positions": [
       "SG",
       "SF",
@@ -549,7 +552,7 @@
     "entryId": "max-strus-cavaliers-2025-jersey-23",
     "playerId": 612,
     "name": "Max Strus",
-    "number": 23,
+    "number": 1,
     "positions": [
       "SF",
       "SG"
@@ -571,7 +574,7 @@
     "entryId": "trey-lyles-kings-2024-jersey-23",
     "playerId": 661,
     "name": "Trey Lyles",
-    "number": 23,
+    "number": 41,
     "positions": [
       "PF",
       "C"
@@ -596,7 +599,7 @@
     "entryId": "jeff-green-rockets-2020-jersey-23",
     "playerId": 586,
     "name": "Jeff Green",
-    "number": 23,
+    "number": 32,
     "positions": [
       "C",
       "PF",
@@ -621,56 +624,55 @@
     "season": 2020
   },
   {
-    "entryId": "gary-payton-ii-warriors-2022-jersey-23",
+    "entryId": "gary-payton-ii-lakers-2018-jersey-23",
     "playerId": 566,
     "name": "Gary Payton II",
     "number": 23,
     "positions": [
-      "SG",
-      "PG"
+      "PG",
+      "SG"
     ],
-    "era": "2020s",
-    "team": "Warriors",
+    "era": "2010s",
+    "team": "Lakers",
     "teams": [
+      "Lakers",
       "Warriors",
       "Trail Blazers"
     ],
-    "rating": 82,
-    "accolades": [
-      "Champion"
-    ],
+    "rating": 55,
+    "accolades": [],
     "country": "USA",
-    "rings": 1,
+    "rings": 0,
     "draftYear": null,
-    "season": 2022
+    "season": 2018
   },
   {
-    "entryId": "metta-world-peace-lakers-2010-jersey-23",
+    "entryId": "metta-world-peace-pacers-2004-jersey-23",
     "playerId": 132,
     "name": "Metta World Peace",
     "number": 23,
     "positions": [
       "SF"
     ],
-    "era": "2010s",
-    "team": "Lakers",
+    "era": "2000s",
+    "team": "Pacers",
     "teams": [
-      "Lakers",
-      "Bulls",
       "Pacers",
+      "Bulls",
       "Kings",
       "Rockets",
+      "Lakers",
       "Knicks"
     ],
-    "rating": 87,
+    "rating": 91,
     "accolades": [
-      "Champion",
       "DPOY",
-      "All-NBA"
+      "All-NBA",
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 1,
+    "rings": 0,
     "draftYear": null,
-    "season": 2010
+    "season": 2004
   }
 ]

@@ -371,28 +371,29 @@
     "season": 2025
   },
   {
-    "entryId": "jamal-crawford-bulls-2004-jersey-11",
+    "entryId": "jamal-crawford-hawks-2010-jersey-11",
     "playerId": 125,
     "name": "Jamal Crawford",
     "number": 11,
     "positions": [
       "SG",
-      "SF",
       "PG"
     ],
-    "era": "2000s",
-    "team": "Bulls",
+    "era": "2010s",
+    "team": "Hawks",
     "teams": [
+      "Hawks",
       "Bulls",
       "Knicks",
-      "Hawks",
       "Clippers"
     ],
     "rating": 84,
-    "accolades": [],
+    "accolades": [
+      "Sixth Man of the Year"
+    ],
     "country": "USA",
     "rings": 0,
-    "season": 2004
+    "season": 2010
   },
   {
     "entryId": "bob-davies-royals-1949-jersey-11",
@@ -461,7 +462,7 @@
     "season": 1992
   },
   {
-    "entryId": "enes-freedom-jazz-2015-jersey-11",
+    "entryId": "enes-freedom-thunder-2017-jersey-11",
     "playerId": 438,
     "name": "Enes Freedom",
     "number": 11,
@@ -470,26 +471,26 @@
       "PF"
     ],
     "era": "2010s",
-    "team": "Jazz",
+    "team": "Thunder",
     "teams": [
-      "Jazz",
       "Thunder",
+      "Jazz",
       "Knicks",
       "Trail Blazers",
       "Celtics",
       "Rockets"
     ],
-    "rating": 68,
+    "rating": 80,
     "accolades": [],
     "country": "Turkey",
     "rings": 0,
-    "season": 2015
+    "season": 2017
   },
   {
     "entryId": "tyrone-hill-warriors-1993-jersey-11",
     "playerId": 487,
     "name": "Tyrone Hill",
-    "number": 11,
+    "number": 32,
     "positions": [
       "C",
       "PF"
@@ -535,14 +536,14 @@
     "season": 1997
   },
   {
-    "entryId": "manute-bol-bullets-1986-jersey-11",
+    "entryId": "manute-bol-bullets-1994-jersey-11",
     "playerId": 463,
     "name": "Manute Bol",
     "number": 11,
     "positions": [
       "C"
     ],
-    "era": "1980s",
+    "era": "1990s",
     "team": "Bullets",
     "teams": [
       "Bullets",
@@ -550,13 +551,13 @@
       "76ers",
       "Heat"
     ],
-    "rating": 84,
+    "rating": 59,
     "accolades": [
       "All-Defense"
     ],
     "country": "Sudan",
     "rings": 0,
-    "season": 1986
+    "season": 1994
   },
   {
     "entryId": "joe-alexander-bucks-2009-jersey-11",

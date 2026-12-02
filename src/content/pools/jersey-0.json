@@ -194,7 +194,7 @@
     "season": 2006
   },
   {
-    "entryId": "demarcus-cousins-kings-2015-jersey-0",
+    "entryId": "demarcus-cousins-pelicans-2018-jersey-0",
     "playerId": 70,
     "name": "DeMarcus Cousins",
     "number": 0,
@@ -202,19 +202,19 @@
       "C"
     ],
     "era": "2010s",
-    "team": "Kings",
+    "team": "Pelicans",
     "teams": [
-      "Kings",
-      "Pelicans"
+      "Pelicans",
+      "Kings"
     ],
     "rating": 89,
     "accolades": [
-      "All-NBA",
-      "All-Star"
+      "2x All-NBA",
+      "4x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "season": 2015
+    "season": 2018
   },
   {
     "entryId": "coby-white-bulls-2024-jersey-0",
@@ -262,31 +262,33 @@
     "season": 2015
   },
   {
-    "entryId": "jordan-clarkson-lakers-2015-jersey-0",
+    "entryId": "jordan-clarkson-jazz-2021-jersey-0",
     "playerId": 159,
     "name": "Jordan Clarkson",
     "number": 0,
     "positions": [
-      "PG",
-      "SG"
+      "SG",
+      "PG"
     ],
-    "era": "2010s",
-    "team": "Lakers",
+    "era": "2020s",
+    "team": "Jazz",
     "teams": [
-      "Lakers",
-      "Jazz"
+      "Jazz",
+      "Lakers"
     ],
-    "rating": 75,
-    "accolades": [],
+    "rating": 81,
+    "accolades": [
+      "Sixth Man of the Year"
+    ],
     "country": "USA",
     "rings": 0,
-    "season": 2015
+    "season": 2021
   },
   {
     "entryId": "dyson-daniels-pelicans-2024-jersey-0",
     "playerId": 310,
     "name": "Dyson Daniels",
-    "number": 0,
+    "number": 11,
     "positions": [
       "PG",
       "SG"
@@ -347,7 +349,7 @@
     "season": 2024
   },
   {
-    "entryId": "nick-young-wizards-2011-jersey-0",
+    "entryId": "nick-young-lakers-2014-jersey-0",
     "playerId": 391,
     "name": "Nick Young",
     "number": 0,
@@ -356,19 +358,19 @@
       "SF"
     ],
     "era": "2010s",
-    "team": "Wizards",
+    "team": "Lakers",
     "teams": [
+      "Lakers",
       "Wizards",
       "Clippers",
-      "Lakers",
       "Warriors",
       "Nuggets"
     ],
-    "rating": 70,
+    "rating": 78,
     "accolades": [],
     "country": "USA",
     "rings": 0,
-    "season": 2011
+    "season": 2014
   },
   {
     "entryId": "scoot-henderson-trail-blazers-2026-jersey-0",

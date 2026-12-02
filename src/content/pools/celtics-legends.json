@@ -52,7 +52,7 @@
     "entryId": "kevin-garnett-celtics-2008-celtics-legends",
     "playerId": 19,
     "name": "Kevin Garnett",
-    "number": 21,
+    "number": 5,
     "positions": [
       "PF",
       "C"
@@ -78,7 +78,7 @@
     "entryId": "ray-allen-celtics-2008-celtics-legends",
     "playerId": 35,
     "name": "Ray Allen",
-    "number": 34,
+    "number": 20,
     "positions": [
       "SG"
     ],
@@ -291,7 +291,7 @@
     "entryId": "pete-maravich-celtics-1980-celtics-legends",
     "playerId": 93,
     "name": "Pete Maravich",
-    "number": 44,
+    "number": 7,
     "positions": [
       "SG",
       "PG"
@@ -342,7 +342,7 @@
     "entryId": "nate-robinson-celtics-2010-celtics-legends",
     "playerId": 126,
     "name": "Nate Robinson",
-    "number": 4,
+    "number": 2,
     "positions": [
       "PG"
     ],
@@ -388,7 +388,7 @@
     "entryId": "jason-terry-celtics-2013-celtics-legends",
     "playerId": 133,
     "name": "Jason Terry",
-    "number": 31,
+    "number": 4,
     "positions": [
       "SG",
       "PG"
@@ -537,7 +537,7 @@
     "entryId": "bill-walton-celtics-1986-celtics-legends",
     "playerId": 184,
     "name": "Bill Walton",
-    "number": 32,
+    "number": 5,
     "positions": [
       "C"
     ],
@@ -562,7 +562,7 @@
     "entryId": "kemba-walker-celtics-2020-celtics-legends",
     "playerId": 190,
     "name": "Kemba Walker",
-    "number": 15,
+    "number": 8,
     "positions": [
       "PG"
     ],
@@ -586,7 +586,7 @@
     "entryId": "darko-milicic-celtics-2013-celtics-legends",
     "playerId": 205,
     "name": "Darko Milicic",
-    "number": 31,
+    "number": 99,
     "positions": [
       "C",
       "PF"
@@ -610,7 +610,7 @@
     "season": 2013
   },
   {
-    "entryId": "michael-olowokandi-celtics-2007-celtics-legends",
+    "entryId": "michael-olowokandi-celtics-2006-celtics-legends",
     "playerId": 209,
     "name": "Michael Olowokandi",
     "number": 34,
@@ -624,12 +624,12 @@
       "Clippers",
       "Timberwolves"
     ],
-    "rating": 55,
+    "rating": 50,
     "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2007
+    "season": 2006
   },
   {
     "entryId": "patrick-o-bryant-celtics-2009-celtics-legends",
@@ -680,7 +680,7 @@
     "entryId": "sebastian-telfair-celtics-2007-celtics-legends",
     "playerId": 245,
     "name": "Sebastian Telfair",
-    "number": 31,
+    "number": 30,
     "positions": [
       "PG"
     ],
@@ -705,7 +705,7 @@
     "entryId": "marcus-banks-celtics-2005-celtics-legends",
     "playerId": 247,
     "name": "Marcus Banks",
-    "number": 3,
+    "number": 11,
     "positions": [
       "PG"
     ],
@@ -750,7 +750,7 @@
     "entryId": "nate-archibald-celtics-1981-celtics-legends",
     "playerId": 254,
     "name": "Nate Archibald",
-    "number": 1,
+    "number": 7,
     "positions": [
       "PG"
     ],
@@ -1097,7 +1097,7 @@
     "entryId": "jeff-teague-celtics-2021-celtics-legends",
     "playerId": 339,
     "name": "Jeff Teague",
-    "number": 0,
+    "number": 55,
     "positions": [
       "PG"
     ],
@@ -1149,7 +1149,7 @@
     "entryId": "andy-phillip-celtics-1957-celtics-legends",
     "playerId": 353,
     "name": "Andy Phillip",
-    "number": 7,
+    "number": 17,
     "positions": [
       "PG",
       "SG"
@@ -1201,7 +1201,7 @@
     "entryId": "tom-gugliotta-celtics-2005-celtics-legends",
     "playerId": 376,
     "name": "Tom Gugliotta",
-    "number": 24,
+    "number": 7,
     "positions": [
       "PF",
       "C",
@@ -1230,7 +1230,7 @@
     "entryId": "gerald-wallace-celtics-2014-celtics-legends",
     "playerId": 388,
     "name": "Gerald Wallace",
-    "number": 3,
+    "number": 45,
     "positions": [
       "SF",
       "SG",
@@ -1290,7 +1290,7 @@
     "entryId": "brian-scalabrine-celtics-2009-celtics-legends",
     "playerId": 402,
     "name": "Brian Scalabrine",
-    "number": 24,
+    "number": 44,
     "positions": [
       "C",
       "PF",
@@ -1388,7 +1388,7 @@
     "entryId": "xavier-mcdaniel-celtics-1993-celtics-legends",
     "playerId": 436,
     "name": "Xavier McDaniel",
-    "number": 34,
+    "number": 31,
     "positions": [
       "PF",
       "SF"
@@ -1414,7 +1414,7 @@
     "entryId": "dwight-powell-celtics-2015-celtics-legends",
     "playerId": 437,
     "name": "Dwight Powell",
-    "number": 7,
+    "number": 8,
     "positions": [
       "PF",
       "C"
@@ -1461,7 +1461,7 @@
     "entryId": "terry-rozier-celtics-2018-celtics-legends",
     "playerId": 447,
     "name": "Terry Rozier",
-    "number": 3,
+    "number": 12,
     "positions": [
       "PG",
       "SG"
@@ -1537,7 +1537,7 @@
     "entryId": "p-j-brown-celtics-2008-celtics-legends",
     "playerId": 488,
     "name": "P.J. Brown",
-    "number": 42,
+    "number": 93,
     "positions": [
       "PF",
       "C"
@@ -1565,7 +1565,7 @@
     "entryId": "michael-finley-celtics-2010-celtics-legends",
     "playerId": 502,
     "name": "Michael Finley",
-    "number": 4,
+    "number": 40,
     "positions": [
       "SF",
       "SG"
@@ -1645,7 +1645,7 @@
     "entryId": "mitchell-robinson-celtics-2027-celtics-legends",
     "playerId": 451,
     "name": "Mitchell Robinson",
-    "number": 23,
+    "number": 4,
     "positions": [
       "C"
     ],

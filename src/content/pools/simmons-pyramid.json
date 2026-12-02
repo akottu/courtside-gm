@@ -711,7 +711,7 @@
     "season": 1998
   },
   {
-    "entryId": "nate-archibald-royals-1972-simmons-pyramid",
+    "entryId": "nate-archibald-kings-1975-simmons-pyramid",
     "playerId": 254,
     "name": "Nate Archibald",
     "number": 1,
@@ -719,18 +719,20 @@
       "PG"
     ],
     "era": "1970s",
-    "team": "Royals",
+    "team": "Kings",
     "teams": [
-      "Royals",
+      "Kings",
       "Celtics"
     ],
     "rating": 89,
     "accolades": [
-      "All-NBA"
+      "Scoring Champ",
+      "3x All-NBA",
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "season": 1972
+    "season": 1975
   },
   {
     "entryId": "kevin-garnett-timberwolves-2004-simmons-pyramid",

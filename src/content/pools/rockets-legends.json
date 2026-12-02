@@ -27,7 +27,7 @@
     "entryId": "charles-barkley-rockets-1997-rockets-legends",
     "playerId": 21,
     "name": "Charles Barkley",
-    "number": 34,
+    "number": 4,
     "positions": [
       "PF",
       "SF",
@@ -110,7 +110,7 @@
     "entryId": "moses-malone-rockets-1982-rockets-legends",
     "playerId": 32,
     "name": "Moses Malone",
-    "number": 2,
+    "number": 24,
     "positions": [
       "C"
     ],
@@ -285,7 +285,7 @@
     "entryId": "robert-horry-rockets-1996-rockets-legends",
     "playerId": 112,
     "name": "Robert Horry",
-    "number": 5,
+    "number": 25,
     "positions": [
       "SF",
       "PF"
@@ -332,7 +332,7 @@
     "season": 2009
   },
   {
-    "entryId": "p-j-tucker-rockets-2018-rockets-legends",
+    "entryId": "p-j-tucker-rockets-2019-rockets-legends",
     "playerId": 115,
     "name": "P.J. Tucker",
     "number": 17,
@@ -348,12 +348,12 @@
       "Bucks",
       "Heat"
     ],
-    "rating": 84,
+    "rating": 83,
     "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2018
+    "season": 2019
   },
   {
     "entryId": "lou-williams-rockets-2017-rockets-legends",
@@ -386,7 +386,7 @@
     "entryId": "fred-vanvleet-rockets-2024-rockets-legends",
     "playerId": 147,
     "name": "Fred VanVleet",
-    "number": 23,
+    "number": 5,
     "positions": [
       "PG",
       "SG"
@@ -411,7 +411,7 @@
     "entryId": "john-wall-rockets-2021-rockets-legends",
     "playerId": 188,
     "name": "John Wall",
-    "number": 2,
+    "number": 1,
     "positions": [
       "PG"
     ],
@@ -625,7 +625,7 @@
     "entryId": "jabari-smith-jr-rockets-2025-rockets-legends",
     "playerId": 315,
     "name": "Jabari Smith Jr.",
-    "number": 1,
+    "number": 10,
     "positions": [
       "PF",
       "C"
@@ -775,7 +775,7 @@
     "entryId": "tyson-chandler-rockets-2020-rockets-legends",
     "playerId": 380,
     "name": "Tyson Chandler",
-    "number": 6,
+    "number": 19,
     "positions": [
       "C"
     ],
@@ -831,7 +831,7 @@
     "entryId": "michael-beasley-rockets-2016-rockets-legends",
     "playerId": 400,
     "name": "Michael Beasley",
-    "number": 30,
+    "number": 8,
     "positions": [
       "PF",
       "SF"
@@ -855,7 +855,7 @@
     "season": 2016
   },
   {
-    "entryId": "pj-tucker-rockets-2018-rockets-legends",
+    "entryId": "pj-tucker-rockets-2019-rockets-legends",
     "playerId": 405,
     "name": "PJ Tucker",
     "number": 17,
@@ -873,12 +873,12 @@
       "76ers",
       "Clippers"
     ],
-    "rating": 84,
+    "rating": 83,
     "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2018
+    "season": 2019
   },
   {
     "entryId": "boban-marjanovic-rockets-2023-rockets-legends",
@@ -909,7 +909,7 @@
     "entryId": "pat-beverley-rockets-2017-rockets-legends",
     "playerId": 411,
     "name": "Pat Beverley",
-    "number": 21,
+    "number": 2,
     "positions": [
       "SG",
       "PG"
@@ -1011,7 +1011,7 @@
     "entryId": "rod-strickland-rockets-2005-rockets-legends",
     "playerId": 429,
     "name": "Rod Strickland",
-    "number": 1,
+    "number": 31,
     "positions": [
       "PG"
     ],
@@ -1069,7 +1069,7 @@
     "entryId": "goran-dragic-rockets-2012-rockets-legends",
     "playerId": 440,
     "name": "Goran Dragic",
-    "number": 7,
+    "number": 3,
     "positions": [
       "PG",
       "SG"
@@ -1119,17 +1119,17 @@
     "draftYear": null
   },
   {
-    "entryId": "ish-smith-rockets-2011-rockets-legends",
+    "entryId": "ish-smith-nuggets-2023-rockets-legends",
     "playerId": 460,
     "name": "Ish Smith",
     "number": 14,
     "positions": [
       "PG"
     ],
-    "era": "2010s",
-    "team": "Rockets",
+    "era": "2020s",
+    "team": "Nuggets",
     "teams": [
-      "Rockets",
+      "Nuggets",
       "Grizzlies",
       "Warriors",
       "Magic",
@@ -1141,18 +1141,20 @@
       "Hornets",
       "Pistons"
     ],
-    "rating": 54,
-    "accolades": [],
+    "rating": 50,
+    "accolades": [
+      "Champion"
+    ],
     "country": "USA",
-    "rings": 0,
+    "rings": 1,
     "draftYear": null,
-    "season": 2011
+    "season": 2023
   },
   {
     "entryId": "charles-oakley-rockets-2004-rockets-legends",
     "playerId": 465,
     "name": "Charles Oakley",
-    "number": 34,
+    "number": 33,
     "positions": [
       "PF",
       "C"
@@ -1289,7 +1291,7 @@
     "entryId": "derek-anderson-rockets-2006-rockets-legends",
     "playerId": 493,
     "name": "Derek Anderson",
-    "number": 1,
+    "number": 8,
     "positions": [
       "SG",
       "SF",
@@ -1319,7 +1321,7 @@
     "entryId": "bobby-jackson-nuggets-1998-rockets-legends",
     "playerId": 494,
     "name": "Bobby Jackson",
-    "number": 24,
+    "number": 13,
     "positions": [
       "PG",
       "SG"
@@ -1395,7 +1397,7 @@
     "entryId": "dillon-brooks-rockets-2025-rockets-legends",
     "playerId": 512,
     "name": "Dillon Brooks",
-    "number": 24,
+    "number": 9,
     "positions": [
       "SF",
       "SG"

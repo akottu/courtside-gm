@@ -89,6 +89,15 @@ for v in V["versions"]:
     else:
         missing.append({"key": key, "name": names[v["p"]], "season": v["s"], "lg": v["lg"], "team": v["abbr"], "numbers": sorted(nums), "rot": v["rot"]})
 
+# What's left: a season page the transcription missed (by hand), then the number he wore
+# most across his known seasons among the ones he wore for that franchise.
+HAND = {"demineg01@2026": "8"}
+out.update(HAND)
+for x in amb:
+    if x["key"] in out: continue
+    pid = x["key"].split("@")[0]
+    out[x["key"]] = max(x["numbers"], key=lambda n: (worn[pid][n], -x["numbers"].index(n)))
+    src["most worn of his numbers there"] += 1
 json.dump(out, open(os.path.join(H, "season_numbers.json"), "w"))
 json.dump({"ambiguous": amb, "missing": missing}, open(os.path.join(H, "ambiguous.json"), "w"), ensure_ascii=False, indent=0)
 print(dict(src))

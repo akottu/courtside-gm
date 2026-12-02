@@ -314,7 +314,7 @@
     "entryId": "lauri-markkanen-bulls-2019-pf-only",
     "playerId": 281,
     "name": "Lauri Markkanen",
-    "number": 23,
+    "number": 24,
     "positions": [
       "PF",
       "C",
@@ -559,7 +559,7 @@
     "entryId": "chris-bosh-raptors-2008-pf-only",
     "playerId": 61,
     "name": "Chris Bosh",
-    "number": 1,
+    "number": 4,
     "positions": [
       "C",
       "PF"
@@ -736,7 +736,7 @@
     "season": 2014
   },
   {
-    "entryId": "amar-e-stoudemire-suns-2005-pf-only",
+    "entryId": "amar-e-stoudemire-suns-2007-pf-only",
     "playerId": 82,
     "name": "Amar'e Stoudemire",
     "number": 1,
@@ -750,16 +750,16 @@
       "Suns",
       "Knicks"
     ],
-    "rating": 90,
+    "rating": 89,
     "accolades": [
-      "All-NBA",
+      "2x All-NBA",
       "Rookie of the Year",
-      "All-Star"
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2005
+    "season": 2007
   },
   {
     "entryId": "dolph-schayes-nationals-1954-pf-only",
@@ -913,7 +913,7 @@
     "entryId": "jermaine-o-neal-trail-blazers-2000-pf-only",
     "playerId": 78,
     "name": "Jermaine O'Neal",
-    "number": 7,
+    "number": 5,
     "positions": [
       "C",
       "PF"
@@ -1006,7 +1006,7 @@
     "season": 1993
   },
   {
-    "entryId": "aaron-gordon-magic-2018-pf-only",
+    "entryId": "aaron-gordon-magic-2021-pf-only",
     "playerId": 296,
     "name": "Aaron Gordon",
     "number": 50,
@@ -1014,18 +1014,18 @@
       "PF",
       "SF"
     ],
-    "era": "2010s",
+    "era": "2020s",
     "team": "Magic",
     "teams": [
       "Magic",
       "Nuggets"
     ],
-    "rating": 82,
+    "rating": 77,
     "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2018
+    "season": 2021
   },
   {
     "entryId": "jalen-johnson-hawks-2026-pf-only",
@@ -1366,7 +1366,7 @@
     "entryId": "anthony-mason-nets-1990-pf-only",
     "playerId": 466,
     "name": "Anthony Mason",
-    "number": 14,
+    "number": 42,
     "positions": [
       "PF",
       "SF"
@@ -1416,7 +1416,7 @@
     "entryId": "jabari-smith-jr-rockets-2025-pf-only",
     "playerId": 315,
     "name": "Jabari Smith Jr.",
-    "number": 1,
+    "number": 10,
     "positions": [
       "PF",
       "C"
@@ -1485,7 +1485,7 @@
     "entryId": "jerami-grant-76ers-2016-pf-only",
     "playerId": 393,
     "name": "Jerami Grant",
-    "number": 9,
+    "number": 39,
     "positions": [
       "PF",
       "SF"
@@ -1668,7 +1668,7 @@
     "entryId": "boris-diaw-hawks-2005-pf-only",
     "playerId": 406,
     "name": "Boris Diaw",
-    "number": 33,
+    "number": 13,
     "positions": [
       "SG",
       "SF",
@@ -1775,7 +1775,7 @@
     "entryId": "kyle-kuzma-lakers-2018-pf-only",
     "playerId": 513,
     "name": "Kyle Kuzma",
-    "number": 33,
+    "number": 0,
     "positions": [
       "PF",
       "SF"
@@ -1822,7 +1822,7 @@
     "entryId": "larry-nance-jr-lakers-2018-pf-only",
     "playerId": 201,
     "name": "Larry Nance Jr.",
-    "number": 22,
+    "number": 7,
     "positions": [
       "C",
       "PF"
@@ -1846,7 +1846,7 @@
     "entryId": "bobby-portis-bulls-2018-pf-only",
     "playerId": 410,
     "name": "Bobby Portis",
-    "number": 9,
+    "number": 5,
     "positions": [
       "PF",
       "C"
@@ -1945,7 +1945,7 @@
     "entryId": "robert-horry-rockets-1996-pf-only",
     "playerId": 112,
     "name": "Robert Horry",
-    "number": 5,
+    "number": 25,
     "positions": [
       "SF",
       "PF"

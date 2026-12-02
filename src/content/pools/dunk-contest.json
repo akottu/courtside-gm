@@ -189,7 +189,7 @@
     "season": 2014
   },
   {
-    "entryId": "aaron-gordon-magic-2018-dunk-contest",
+    "entryId": "aaron-gordon-magic-2021-dunk-contest",
     "playerId": 296,
     "name": "Aaron Gordon",
     "number": 50,
@@ -197,17 +197,17 @@
       "PF",
       "SF"
     ],
-    "era": "2010s",
+    "era": "2020s",
     "team": "Magic",
     "teams": [
       "Magic",
       "Nuggets"
     ],
-    "rating": 82,
+    "rating": 77,
     "accolades": [],
     "country": "USA",
     "rings": 0,
-    "season": 2018
+    "season": 2021
   },
   {
     "entryId": "nate-robinson-knicks-2009-dunk-contest",

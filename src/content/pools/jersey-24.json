@@ -308,12 +308,13 @@
     "season": 1989
   },
   {
-    "entryId": "jamal-mashburn-mavericks-1995-jersey-24",
+    "entryId": "jamal-mashburn-mavericks-1997-jersey-24",
     "playerId": 364,
     "name": "Jamal Mashburn",
     "number": 24,
     "positions": [
       "SF",
+      "PF",
       "SG"
     ],
     "era": "1990s",
@@ -323,12 +324,12 @@
       "Heat",
       "Hornets"
     ],
-    "rating": 81,
+    "rating": 79,
     "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1995
+    "season": 1997
   },
   {
     "entryId": "antonio-mcdyess-nuggets-2001-jersey-24",
@@ -384,27 +385,30 @@
     "season": 1994
   },
   {
-    "entryId": "brian-scalabrine-nets-2005-jersey-24",
+    "entryId": "brian-scalabrine-bulls-2012-jersey-24",
     "playerId": 402,
     "name": "Brian Scalabrine",
     "number": 24,
     "positions": [
       "PF",
+      "C",
       "SF"
     ],
-    "era": "2000s",
-    "team": "Nets",
+    "era": "2010s",
+    "team": "Bulls",
     "teams": [
+      "Bulls",
       "Nets",
-      "Celtics",
-      "Bulls"
+      "Celtics"
     ],
-    "rating": 66,
-    "accolades": [],
+    "rating": 63,
+    "accolades": [
+      "Champion"
+    ],
     "country": "USA",
-    "rings": 0,
+    "rings": 1,
     "draftYear": null,
-    "season": 2005
+    "season": 2012
   },
   {
     "entryId": "brandon-miller-hornets-2026-jersey-24",
@@ -503,30 +507,29 @@
     "season": 2020
   },
   {
-    "entryId": "mason-plumlee-nets-2015-jersey-24",
+    "entryId": "mason-plumlee-trail-blazers-2017-jersey-24",
     "playerId": 457,
     "name": "Mason Plumlee",
     "number": 24,
     "positions": [
-      "C",
-      "PF"
+      "C"
     ],
     "era": "2010s",
-    "team": "Nets",
+    "team": "Trail Blazers",
     "teams": [
-      "Nets",
       "Trail Blazers",
+      "Nets",
       "Nuggets",
       "Pistons",
       "Hornets",
       "Clippers"
     ],
-    "rating": 75,
+    "rating": 84,
     "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2015
+    "season": 2017
   },
   {
     "entryId": "bobby-jackson-timberwolves-2000-jersey-24",
@@ -630,7 +633,7 @@
     "entryId": "lamar-odom-lakers-2010-jersey-24",
     "playerId": 378,
     "name": "Lamar Odom",
-    "number": 24,
+    "number": 7,
     "positions": [
       "PF",
       "SF"
@@ -656,7 +659,7 @@
     "entryId": "andre-iguodala-76ers-2009-jersey-24",
     "playerId": 118,
     "name": "Andre Iguodala",
-    "number": 24,
+    "number": 9,
     "positions": [
       "SF",
       "SG"
@@ -706,7 +709,7 @@
     "entryId": "julian-champagnie-spurs-2026-jersey-24",
     "playerId": 595,
     "name": "Julian Champagnie",
-    "number": 24,
+    "number": 30,
     "positions": [
       "SF",
       "PF"

@@ -197,7 +197,7 @@
     "entryId": "anthony-mason-nets-1990-sixth-men",
     "playerId": 466,
     "name": "Anthony Mason",
-    "number": 14,
+    "number": 42,
     "positions": [
       "PF",
       "SF"
@@ -320,7 +320,7 @@
     "entryId": "jordan-clarkson-lakers-2015-sixth-men",
     "playerId": 159,
     "name": "Jordan Clarkson",
-    "number": 0,
+    "number": 6,
     "positions": [
       "PG",
       "SG"
@@ -368,7 +368,7 @@
     "entryId": "jr-smith-hornets-2006-sixth-men",
     "playerId": 389,
     "name": "JR Smith",
-    "number": 5,
+    "number": 23,
     "positions": [
       "SG",
       "SF"
@@ -418,7 +418,7 @@
     "entryId": "jamal-crawford-bulls-2004-sixth-men",
     "playerId": 125,
     "name": "Jamal Crawford",
-    "number": 11,
+    "number": 1,
     "positions": [
       "SG",
       "SF",
@@ -466,7 +466,7 @@
     "entryId": "malik-monk-hornets-2021-sixth-men",
     "playerId": 442,
     "name": "Malik Monk",
-    "number": 5,
+    "number": 1,
     "positions": [
       "SG",
       "SF",
@@ -511,7 +511,7 @@
     "season": 2000
   },
   {
-    "entryId": "j-r-smith-nuggets-2009-sixth-men",
+    "entryId": "j-r-smith-nuggets-2010-sixth-men",
     "playerId": 123,
     "name": "J.R. Smith",
     "number": 5,
@@ -519,19 +519,19 @@
       "SG",
       "SF"
     ],
-    "era": "2000s",
+    "era": "2010s",
     "team": "Nuggets",
     "teams": [
       "Nuggets",
       "Knicks",
       "Cavaliers"
     ],
-    "rating": 88,
+    "rating": 82,
     "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2009
+    "season": 2010
   },
   {
     "entryId": "spencer-dinwiddie-nets-2020-sixth-men",

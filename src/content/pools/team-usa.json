@@ -626,7 +626,7 @@
     "season": 2020
   },
   {
-    "entryId": "lamelo-ball-hornets-2022-team-usa",
+    "entryId": "lamelo-ball-hornets-2026-team-usa",
     "playerId": 171,
     "name": "LaMelo Ball",
     "number": 1,
@@ -646,7 +646,7 @@
     "country": "USA",
     "rings": 0,
     "draftYear": 2020,
-    "season": 2022
+    "season": 2026
   },
   {
     "entryId": "carmelo-anthony-nuggets-2009-team-usa",
@@ -953,7 +953,7 @@
     "entryId": "chris-bosh-raptors-2008-team-usa",
     "playerId": 61,
     "name": "Chris Bosh",
-    "number": 1,
+    "number": 4,
     "positions": [
       "C",
       "PF"
@@ -1277,7 +1277,7 @@
     "season": 2005
   },
   {
-    "entryId": "amar-e-stoudemire-suns-2005-team-usa",
+    "entryId": "amar-e-stoudemire-suns-2007-team-usa",
     "playerId": 82,
     "name": "Amar'e Stoudemire",
     "number": 1,
@@ -1291,16 +1291,16 @@
       "Suns",
       "Knicks"
     ],
-    "rating": 90,
+    "rating": 89,
     "accolades": [
-      "All-NBA",
+      "2x All-NBA",
       "Rookie of the Year",
-      "All-Star"
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2005
+    "season": 2007
   },
   {
     "entryId": "tim-hardaway-warriors-1991-team-usa",
@@ -1613,7 +1613,7 @@
     "entryId": "lenny-wilkens-hawks-1968-team-usa",
     "playerId": 271,
     "name": "Lenny Wilkens",
-    "number": 19,
+    "number": 14,
     "positions": [
       "PG"
     ],
@@ -1803,7 +1803,7 @@
     "entryId": "victor-oladipo-magic-2016-team-usa",
     "playerId": 336,
     "name": "Victor Oladipo",
-    "number": 4,
+    "number": 5,
     "positions": [
       "SG",
       "PG"
@@ -1828,7 +1828,7 @@
     "entryId": "isaiah-thomas-kings-2014-team-usa",
     "playerId": 392,
     "name": "Isaiah Thomas",
-    "number": 4,
+    "number": 22,
     "positions": [
       "PG"
     ],
@@ -1905,7 +1905,7 @@
     "entryId": "demarcus-cousins-kings-2015-team-usa",
     "playerId": 70,
     "name": "DeMarcus Cousins",
-    "number": 0,
+    "number": 15,
     "positions": [
       "C"
     ],

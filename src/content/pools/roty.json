@@ -165,7 +165,7 @@
     "entryId": "lamelo-ball-hornets-2021-roty",
     "playerId": 171,
     "name": "LaMelo Ball",
-    "number": 1,
+    "number": 2,
     "positions": [
       "PG",
       "SG"
@@ -306,7 +306,7 @@
     "entryId": "amar-e-stoudemire-suns-2003-roty",
     "playerId": 82,
     "name": "Amar'e Stoudemire",
-    "number": 1,
+    "number": 32,
     "positions": [
       "PF",
       "C"
@@ -353,7 +353,7 @@
     "entryId": "mitch-richmond-warriors-1989-roty",
     "playerId": 102,
     "name": "Mitch Richmond",
-    "number": 2,
+    "number": 23,
     "positions": [
       "SG"
     ],
@@ -636,7 +636,7 @@
     "entryId": "mike-miller-magic-2001-roty",
     "playerId": 379,
     "name": "Mike Miller",
-    "number": 33,
+    "number": 50,
     "positions": [
       "SF",
       "SG"

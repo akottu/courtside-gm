@@ -325,12 +325,13 @@
     "season": 2026
   },
   {
-    "entryId": "de-aaron-fox-spurs-2026-spurs-legends",
+    "entryId": "de-aaron-fox-spurs-2025-spurs-legends",
     "playerId": 176,
     "name": "De'Aaron Fox",
     "number": 5,
     "positions": [
-      "PG"
+      "PG",
+      "SG"
     ],
     "era": "2020s",
     "team": "Spurs",
@@ -338,15 +339,15 @@
       "Spurs",
       "Kings"
     ],
-    "rating": 87,
+    "rating": 80,
     "accolades": [
       "All-NBA",
-      "2x All-Star"
+      "All-Star"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2026
+    "season": 2025
   },
   {
     "entryId": "dennis-rodman-spurs-1995-spurs-legends",
@@ -429,7 +430,7 @@
     "entryId": "derrick-white-spurs-2019-spurs-legends",
     "playerId": 283,
     "name": "Derrick White",
-    "number": 9,
+    "number": 4,
     "positions": [
       "PG",
       "SG"
@@ -547,7 +548,7 @@
     "entryId": "antonio-mcdyess-spurs-2010-spurs-legends",
     "playerId": 373,
     "name": "Antonio McDyess",
-    "number": 24,
+    "number": 34,
     "positions": [
       "PF"
     ],
@@ -627,7 +628,7 @@
     "entryId": "boban-marjanovic-spurs-2016-spurs-legends",
     "playerId": 408,
     "name": "Boban Marjanovic",
-    "number": 51,
+    "number": 40,
     "positions": [
       "C"
     ],

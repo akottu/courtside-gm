@@ -194,7 +194,7 @@
     "season": 2004
   },
   {
-    "entryId": "bogdan-bogdanovic-kings-2020-jersey-13",
+    "entryId": "bogdan-bogdanovic-hawks-2021-jersey-13",
     "playerId": 452,
     "name": "Bogdan Bogdanovic",
     "number": 13,
@@ -203,16 +203,16 @@
       "SF"
     ],
     "era": "2020s",
-    "team": "Kings",
+    "team": "Hawks",
     "teams": [
-      "Kings",
-      "Hawks"
+      "Hawks",
+      "Kings"
     ],
-    "rating": 80,
+    "rating": 85,
     "accolades": [],
     "country": "Serbia",
     "rings": 0,
-    "season": 2020
+    "season": 2021
   },
   {
     "entryId": "kendall-gill-hornets-1996-jersey-13",
@@ -241,26 +241,27 @@
     "season": 1996
   },
   {
-    "entryId": "marcus-morris-suns-2014-jersey-13",
+    "entryId": "marcus-morris-knicks-2020-jersey-13",
     "playerId": 148,
     "name": "Marcus Morris",
     "number": 13,
     "positions": [
-      "SF",
-      "PF"
+      "PF",
+      "SF"
     ],
-    "era": "2010s",
-    "team": "Suns",
+    "era": "2020s",
+    "team": "Knicks",
     "teams": [
+      "Knicks",
       "Suns",
       "Pistons",
       "Clippers"
     ],
-    "rating": 77,
+    "rating": 83,
     "accolades": [],
     "country": "USA",
     "rings": 0,
-    "season": 2014
+    "season": 2020
   },
   {
     "entryId": "luc-longley-timberwolves-1994-jersey-13",
@@ -284,23 +285,24 @@
     "season": 1994
   },
   {
-    "entryId": "patrick-o-bryant-warriors-2007-jersey-13",
+    "entryId": "patrick-o-bryant-raptors-2010-jersey-13",
     "playerId": 233,
     "name": "Patrick O'Bryant",
     "number": 13,
     "positions": [
       "C"
     ],
-    "era": "2000s",
-    "team": "Warriors",
+    "era": "2010s",
+    "team": "Raptors",
     "teams": [
+      "Raptors",
       "Warriors",
       "Celtics"
     ],
-    "rating": 62,
+    "rating": 60,
     "accolades": [],
     "country": "USA",
     "rings": 0,
-    "season": 2007
+    "season": 2010
   }
 ]

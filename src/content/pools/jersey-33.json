@@ -258,33 +258,34 @@
     "season": 2024
   },
   {
-    "entryId": "mike-miller-magic-2002-jersey-33",
+    "entryId": "mike-miller-grizzlies-2005-jersey-33",
     "playerId": 379,
     "name": "Mike Miller",
     "number": 33,
     "positions": [
       "SF",
+      "PF",
       "SG"
     ],
     "era": "2000s",
-    "team": "Magic",
+    "team": "Grizzlies",
     "teams": [
-      "Magic",
       "Grizzlies",
+      "Magic",
       "Timberwolves",
       "Wizards",
       "Heat",
       "Cavaliers",
       "Nuggets"
     ],
-    "rating": 82,
+    "rating": 85,
     "accolades": [
       "Rookie of the Year"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2002
+    "season": 2005
   },
   {
     "entryId": "danny-granger-pacers-2009-jersey-33",
@@ -314,30 +315,33 @@
     "season": 2009
   },
   {
-    "entryId": "boris-diaw-hawks-2005-jersey-33",
+    "entryId": "boris-diaw-spurs-2014-jersey-33",
     "playerId": 406,
     "name": "Boris Diaw",
     "number": 33,
     "positions": [
-      "SG",
+      "PF",
       "SF",
-      "PF"
+      "C"
     ],
-    "era": "2000s",
-    "team": "Hawks",
+    "era": "2010s",
+    "team": "Spurs",
     "teams": [
+      "Spurs",
       "Hawks",
       "Suns",
       "Bobcats",
-      "Spurs",
       "Jazz"
     ],
-    "rating": 66,
-    "accolades": [],
+    "rating": 83,
+    "accolades": [
+      "Champion",
+      "Most Improved"
+    ],
     "country": "France",
-    "rings": 0,
+    "rings": 1,
     "draftYear": null,
-    "season": 2005
+    "season": 2014
   },
   {
     "entryId": "otis-thorpe-kings-1987-jersey-33",
@@ -367,27 +371,26 @@
     "season": 1987
   },
   {
-    "entryId": "gary-trent-jr-trail-blazers-2020-jersey-33",
+    "entryId": "gary-trent-jr-raptors-2022-jersey-33",
     "playerId": 445,
     "name": "Gary Trent Jr.",
     "number": 33,
     "positions": [
-      "SF",
       "SG"
     ],
     "era": "2020s",
-    "team": "Trail Blazers",
+    "team": "Raptors",
     "teams": [
-      "Trail Blazers",
       "Raptors",
+      "Trail Blazers",
       "Bucks"
     ],
-    "rating": 68,
+    "rating": 78,
     "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2020
+    "season": 2022
   },
   {
     "entryId": "antonio-davis-pacers-1994-jersey-33",
@@ -414,7 +417,7 @@
     "season": 1994
   },
   {
-    "entryId": "kyle-kuzma-lakers-2018-jersey-33",
+    "entryId": "kyle-kuzma-wizards-2022-jersey-33",
     "playerId": 513,
     "name": "Kyle Kuzma",
     "number": 33,
@@ -422,18 +425,20 @@
       "PF",
       "SF"
     ],
-    "era": "2010s",
-    "team": "Lakers",
+    "era": "2020s",
+    "team": "Wizards",
     "teams": [
-      "Lakers",
-      "Wizards"
+      "Wizards",
+      "Lakers"
     ],
     "rating": 72,
-    "accolades": [],
+    "accolades": [
+      "Champion"
+    ],
     "country": "USA",
-    "rings": 0,
+    "rings": 1,
     "draftYear": null,
-    "season": 2018
+    "season": 2022
   },
   {
     "entryId": "shaquille-o-neal-cavaliers-2010-jersey-33",
@@ -519,7 +524,7 @@
     "entryId": "james-worthy-lakers-1988-jersey-33",
     "playerId": 272,
     "name": "James Worthy",
-    "number": 33,
+    "number": 42,
     "positions": [
       "SF",
       "PF"

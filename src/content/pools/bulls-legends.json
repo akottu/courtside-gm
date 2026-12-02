@@ -226,7 +226,7 @@
     "entryId": "jamal-crawford-bulls-2004-bulls-legends",
     "playerId": 125,
     "name": "Jamal Crawford",
-    "number": 11,
+    "number": 1,
     "positions": [
       "SG",
       "SF",
@@ -251,7 +251,7 @@
     "entryId": "nate-robinson-bulls-2013-bulls-legends",
     "playerId": 126,
     "name": "Nate Robinson",
-    "number": 4,
+    "number": 2,
     "positions": [
       "PG"
     ],
@@ -273,7 +273,7 @@
     "entryId": "metta-world-peace-bulls-2002-bulls-legends",
     "playerId": 132,
     "name": "Metta World Peace",
-    "number": 37,
+    "number": 15,
     "positions": [
       "SF",
       "SG"
@@ -343,7 +343,7 @@
     "entryId": "jimmy-butler-bulls-2015-bulls-legends",
     "playerId": 174,
     "name": "Jimmy Butler",
-    "number": 22,
+    "number": 21,
     "positions": [
       "SG",
       "SF",
@@ -470,7 +470,7 @@
     "entryId": "marcus-fizer-bulls-2003-bulls-legends",
     "playerId": 216,
     "name": "Marcus Fizer",
-    "number": 10,
+    "number": 21,
     "positions": [
       "PF",
       "C"
@@ -556,7 +556,7 @@
     "entryId": "lauri-markkanen-bulls-2019-bulls-legends",
     "playerId": 281,
     "name": "Lauri Markkanen",
-    "number": 23,
+    "number": 24,
     "positions": [
       "PF",
       "C",
@@ -749,7 +749,7 @@
     "entryId": "tyson-chandler-bulls-2005-bulls-legends",
     "playerId": 380,
     "name": "Tyson Chandler",
-    "number": 6,
+    "number": 3,
     "positions": [
       "C",
       "PF"
@@ -825,7 +825,7 @@
     "entryId": "jimmer-fredette-bulls-2014-bulls-legends",
     "playerId": 401,
     "name": "Jimmer Fredette",
-    "number": 16,
+    "number": 7,
     "positions": [
       "SG",
       "PG"
@@ -876,7 +876,7 @@
     "entryId": "bobby-portis-bulls-2018-bulls-legends",
     "playerId": 410,
     "name": "Bobby Portis",
-    "number": 9,
+    "number": 5,
     "positions": [
       "PF",
       "C"
@@ -897,7 +897,7 @@
     "season": 2018
   },
   {
-    "entryId": "daniel-gafford-bulls-2020-bulls-legends",
+    "entryId": "daniel-gafford-bulls-2021-bulls-legends",
     "playerId": 423,
     "name": "Daniel Gafford",
     "number": 21,
@@ -911,12 +911,12 @@
       "Wizards",
       "Mavericks"
     ],
-    "rating": 67,
+    "rating": 77,
     "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2020
+    "season": 2021
   },
   {
     "entryId": "bob-love-bulls-1971-bulls-legends",
@@ -1034,7 +1034,7 @@
     "entryId": "john-starks-bulls-2000-bulls-legends",
     "playerId": 467,
     "name": "John Starks",
-    "number": 3,
+    "number": 9,
     "positions": [
       "SG",
       "PG"
@@ -1114,7 +1114,7 @@
     "entryId": "lindsey-hunter-bulls-2009-bulls-legends",
     "playerId": 477,
     "name": "Lindsey Hunter",
-    "number": 10,
+    "number": 11,
     "positions": [
       "PG",
       "SG"
@@ -1169,7 +1169,7 @@
     "entryId": "antonio-davis-bulls-2005-bulls-legends",
     "playerId": 480,
     "name": "Antonio Davis",
-    "number": 33,
+    "number": 34,
     "positions": [
       "PF",
       "C"
@@ -1195,7 +1195,7 @@
     "entryId": "travis-best-bulls-2002-bulls-legends",
     "playerId": 481,
     "name": "Travis Best",
-    "number": 6,
+    "number": 4,
     "positions": [
       "PG"
     ],
@@ -1274,7 +1274,7 @@
     "entryId": "brent-barry-bulls-1999-bulls-legends",
     "playerId": 492,
     "name": "Brent Barry",
-    "number": 17,
+    "number": 31,
     "positions": [
       "SG",
       "PG",
@@ -1349,7 +1349,7 @@
     "season": 2005
   },
   {
-    "entryId": "brad-miller-bulls-2002-bulls-legends",
+    "entryId": "brad-miller-bulls-2010-bulls-legends",
     "playerId": 504,
     "name": "Brad Miller",
     "number": 52,
@@ -1357,7 +1357,7 @@
       "C",
       "PF"
     ],
-    "era": "2000s",
+    "era": "2010s",
     "team": "Bulls",
     "teams": [
       "Bulls",
@@ -1367,12 +1367,14 @@
       "Rockets",
       "Timberwolves"
     ],
-    "rating": 85,
-    "accolades": [],
+    "rating": 72,
+    "accolades": [
+      "2x All-Star"
+    ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2002
+    "season": 2010
   },
   {
     "entryId": "robin-lopez-bulls-2017-bulls-legends",
@@ -1406,7 +1408,7 @@
     "entryId": "nic-claxton-bulls-2027-bulls-legends",
     "playerId": 306,
     "name": "Nic Claxton",
-    "number": 33,
+    "number": 9,
     "positions": [
       "C"
     ],
@@ -1455,7 +1457,7 @@
     "entryId": "matas-buzelis-bulls-2026-bulls-legends",
     "playerId": 609,
     "name": "Matas Buzelis",
-    "number": 9,
+    "number": 14,
     "positions": [
       "PF",
       "SF"

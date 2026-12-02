@@ -1073,7 +1073,7 @@
     "entryId": "chris-bosh-raptors-2008-second-act",
     "playerId": 61,
     "name": "Chris Bosh",
-    "number": 1,
+    "number": 4,
     "positions": [
       "C",
       "PF"
@@ -1147,7 +1147,7 @@
     "season": 1975
   },
   {
-    "entryId": "nate-archibald-royals-1972-second-act",
+    "entryId": "nate-archibald-kings-1975-second-act",
     "playerId": 254,
     "name": "Nate Archibald",
     "number": 1,
@@ -1155,19 +1155,21 @@
       "PG"
     ],
     "era": "1970s",
-    "team": "Royals",
+    "team": "Kings",
     "teams": [
-      "Royals",
+      "Kings",
       "Celtics"
     ],
     "rating": 89,
     "accolades": [
-      "All-NBA"
+      "Scoring Champ",
+      "3x All-NBA",
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1972
+    "season": 1975
   },
   {
     "entryId": "jason-kidd-nets-2002-second-act",
@@ -1225,7 +1227,7 @@
     "entryId": "lauri-markkanen-bulls-2019-second-act",
     "playerId": 281,
     "name": "Lauri Markkanen",
-    "number": 23,
+    "number": 24,
     "positions": [
       "PF",
       "C",
@@ -1955,7 +1957,7 @@
     "season": 2005
   },
   {
-    "entryId": "amar-e-stoudemire-suns-2005-second-act",
+    "entryId": "amar-e-stoudemire-suns-2007-second-act",
     "playerId": 82,
     "name": "Amar'e Stoudemire",
     "number": 1,
@@ -1969,16 +1971,16 @@
       "Suns",
       "Knicks"
     ],
-    "rating": 90,
+    "rating": 89,
     "accolades": [
-      "All-NBA",
+      "2x All-NBA",
       "Rookie of the Year",
-      "All-Star"
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2005
+    "season": 2007
   },
   {
     "entryId": "tim-hardaway-warriors-1991-second-act",
@@ -2149,7 +2151,7 @@
     "entryId": "victor-oladipo-magic-2016-second-act",
     "playerId": 336,
     "name": "Victor Oladipo",
-    "number": 4,
+    "number": 5,
     "positions": [
       "SG",
       "PG"
@@ -2201,7 +2203,7 @@
     "entryId": "goran-dragic-suns-2014-second-act",
     "playerId": 440,
     "name": "Goran Dragic",
-    "number": 7,
+    "number": 1,
     "positions": [
       "SG",
       "PG"
@@ -2277,7 +2279,7 @@
     "entryId": "jerami-grant-76ers-2016-second-act",
     "playerId": 393,
     "name": "Jerami Grant",
-    "number": 9,
+    "number": 39,
     "positions": [
       "PF",
       "SF"
@@ -2303,7 +2305,7 @@
     "entryId": "boris-diaw-hawks-2005-second-act",
     "playerId": 406,
     "name": "Boris Diaw",
-    "number": 33,
+    "number": 13,
     "positions": [
       "SG",
       "SF",
@@ -2378,7 +2380,7 @@
     "entryId": "chris-gatling-warriors-1995-second-act",
     "playerId": 497,
     "name": "Chris Gatling",
-    "number": 35,
+    "number": 25,
     "positions": [
       "PF",
       "C"

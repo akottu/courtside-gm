@@ -143,24 +143,26 @@
     "season": 1957
   },
   {
-    "entryId": "vlade-divac-lakers-1994-jersey-21",
+    "entryId": "vlade-divac-kings-2002-jersey-21",
     "playerId": 193,
     "name": "Vlade Divac",
     "number": 21,
     "positions": [
       "C"
     ],
-    "era": "1990s",
-    "team": "Lakers",
+    "era": "2000s",
+    "team": "Kings",
     "teams": [
-      "Lakers",
-      "Kings"
+      "Kings",
+      "Lakers"
     ],
-    "rating": 86,
-    "accolades": [],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
     "country": "USA",
     "rings": 0,
-    "season": 1994
+    "season": 2002
   },
   {
     "entryId": "hassan-whiteside-heat-2016-jersey-21",
@@ -259,7 +261,7 @@
     "entryId": "onyeka-okongwu-hawks-2025-jersey-21",
     "playerId": 419,
     "name": "Onyeka Okongwu",
-    "number": 21,
+    "number": 17,
     "positions": [
       "C",
       "PF"
@@ -276,7 +278,7 @@
     "season": 2025
   },
   {
-    "entryId": "daniel-gafford-bulls-2020-jersey-21",
+    "entryId": "daniel-gafford-bulls-2021-jersey-21",
     "playerId": 423,
     "name": "Daniel Gafford",
     "number": 21,
@@ -290,37 +292,37 @@
       "Wizards",
       "Mavericks"
     ],
-    "rating": 67,
+    "rating": 77,
     "accolades": [],
     "country": "USA",
     "rings": 0,
-    "season": 2020
+    "season": 2021
   },
   {
-    "entryId": "pat-beverley-rockets-2017-jersey-21",
+    "entryId": "pat-beverley-clippers-2020-jersey-21",
     "playerId": 411,
     "name": "Pat Beverley",
     "number": 21,
     "positions": [
-      "SG",
-      "PG"
+      "PG",
+      "SG"
     ],
-    "era": "2010s",
-    "team": "Rockets",
+    "era": "2020s",
+    "team": "Clippers",
     "teams": [
-      "Rockets",
       "Clippers",
+      "Rockets",
       "Timberwolves",
       "Lakers",
       "76ers",
       "Bucks"
     ],
-    "rating": 86,
+    "rating": 87,
     "accolades": [
-      "2x All-Defense"
+      "3x All-Defense"
     ],
     "country": "USA",
     "rings": 0,
-    "season": 2017
+    "season": 2020
   }
 ]

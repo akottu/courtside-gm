@@ -617,7 +617,7 @@
     "entryId": "bogdan-bogdanovic-kings-2020-sharpshooters",
     "playerId": 452,
     "name": "Bogdan Bogdanovic",
-    "number": 13,
+    "number": 8,
     "positions": [
       "SG",
       "SF"
@@ -665,7 +665,7 @@
     "entryId": "mike-miller-magic-2002-sharpshooters",
     "playerId": 379,
     "name": "Mike Miller",
-    "number": 33,
+    "number": 50,
     "positions": [
       "SF",
       "SG"
@@ -744,7 +744,7 @@
     "entryId": "anthony-peeler-lakers-1996-sharpshooters",
     "playerId": 489,
     "name": "Anthony Peeler",
-    "number": 15,
+    "number": 1,
     "positions": [
       "SG"
     ],
@@ -816,7 +816,7 @@
     "entryId": "manute-bol-bullets-1986-sharpshooters",
     "playerId": 463,
     "name": "Manute Bol",
-    "number": 11,
+    "number": 10,
     "positions": [
       "C"
     ],

@@ -79,7 +79,7 @@
     "entryId": "kobe-bryant-lakers-1999-1990s-stars",
     "playerId": 12,
     "name": "Kobe Bryant",
-    "number": 24,
+    "number": 8,
     "positions": [
       "SG",
       "SF"
@@ -622,7 +622,7 @@
     "entryId": "jermaine-o-neal-trail-blazers-1999-1990s-stars",
     "playerId": 78,
     "name": "Jermaine O'Neal",
-    "number": 7,
+    "number": 5,
     "positions": [
       "PF",
       "C"
@@ -669,7 +669,7 @@
     "entryId": "antawn-jamison-warriors-1999-1990s-stars",
     "playerId": 80,
     "name": "Antawn Jamison",
-    "number": 33,
+    "number": 7,
     "positions": [
       "SF",
       "PF"
@@ -860,7 +860,7 @@
     "entryId": "mitch-richmond-warriors-1991-1990s-stars",
     "playerId": 102,
     "name": "Mitch Richmond",
-    "number": 2,
+    "number": 23,
     "positions": [
       "SG"
     ],
@@ -929,7 +929,7 @@
     "entryId": "robert-horry-rockets-1996-1990s-stars",
     "playerId": 112,
     "name": "Robert Horry",
-    "number": 5,
+    "number": 25,
     "positions": [
       "SF",
       "PF"
@@ -1001,7 +1001,7 @@
     "entryId": "latrell-sprewell-warriors-1994-1990s-stars",
     "playerId": 129,
     "name": "Latrell Sprewell",
-    "number": 8,
+    "number": 15,
     "positions": [
       "SG",
       "SF"
@@ -1075,7 +1075,7 @@
     "entryId": "metta-world-peace-bulls-2002-1990s-stars",
     "playerId": 132,
     "name": "Metta World Peace",
-    "number": 37,
+    "number": 15,
     "positions": [
       "SF",
       "SG"
@@ -1334,7 +1334,7 @@
     "entryId": "vlade-divac-lakers-1994-1990s-stars",
     "playerId": 193,
     "name": "Vlade Divac",
-    "number": 21,
+    "number": 12,
     "positions": [
       "C"
     ],
@@ -1420,7 +1420,7 @@
     "season": 1995
   },
   {
-    "entryId": "steve-smith-heat-1994-1990s-stars",
+    "entryId": "steve-smith-heat-1995-1990s-stars",
     "playerId": 197,
     "name": "Steve Smith",
     "number": 8,
@@ -1434,12 +1434,12 @@
       "Hawks",
       "Trail Blazers"
     ],
-    "rating": 87,
+    "rating": 84,
     "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1994
+    "season": 1995
   },
   {
     "entryId": "larry-johnson-hornets-1993-1990s-stars",
@@ -1538,7 +1538,7 @@
     "season": 1999
   },
   {
-    "entryId": "sam-bowie-trail-blazers-1985-1990s-stars",
+    "entryId": "sam-bowie-trail-blazers-1986-1990s-stars",
     "playerId": 211,
     "name": "Sam Bowie",
     "number": 31,
@@ -1552,12 +1552,12 @@
       "Nets",
       "Lakers"
     ],
-    "rating": 83,
+    "rating": 80,
     "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1985
+    "season": 1986
   },
   {
     "entryId": "frederic-weis-knicks-1990s-stars",
@@ -1629,7 +1629,7 @@
     "entryId": "randy-white-mavericks-1994-1990s-stars",
     "playerId": 240,
     "name": "Randy White",
-    "number": 5,
+    "number": 52,
     "positions": [
       "PF"
     ],
@@ -1673,7 +1673,7 @@
     "entryId": "jonathan-bender-pacers-2003-1990s-stars",
     "playerId": 242,
     "name": "Jonathan Bender",
-    "number": 38,
+    "number": 24,
     "positions": [
       "SF",
       "PF"
@@ -1694,7 +1694,7 @@
     "entryId": "korleone-young-pistons-1999-1990s-stars",
     "playerId": 243,
     "name": "Korleone Young",
-    "number": 1,
+    "number": 45,
     "positions": [
       "SF",
       "PF"
@@ -1715,7 +1715,7 @@
     "entryId": "leon-smith-hawks-2002-1990s-stars",
     "playerId": 244,
     "name": "Leon Smith",
-    "number": 22,
+    "number": 41,
     "positions": [
       "C",
       "PF"
@@ -1738,7 +1738,7 @@
     "entryId": "trajan-langdon-cavaliers-2001-1990s-stars",
     "playerId": 248,
     "name": "Trajan Langdon",
-    "number": 3,
+    "number": 21,
     "positions": [
       "SG"
     ],
@@ -2023,12 +2023,13 @@
     "season": 1993
   },
   {
-    "entryId": "jamal-mashburn-mavericks-1995-1990s-stars",
+    "entryId": "jamal-mashburn-mavericks-1997-1990s-stars",
     "playerId": 364,
     "name": "Jamal Mashburn",
     "number": 24,
     "positions": [
       "SF",
+      "PF",
       "SG"
     ],
     "era": "1990s",
@@ -2038,12 +2039,12 @@
       "Heat",
       "Hornets"
     ],
-    "rating": 81,
+    "rating": 79,
     "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1995
+    "season": 1997
   },
   {
     "entryId": "cedric-ceballos-suns-1994-1990s-stars",
@@ -2071,7 +2072,7 @@
     "entryId": "nick-van-exel-lakers-1998-1990s-stars",
     "playerId": 366,
     "name": "Nick Van Exel",
-    "number": 31,
+    "number": 9,
     "positions": [
       "PG",
       "SG"
@@ -2639,7 +2640,7 @@
     "entryId": "anthony-mason-nets-1990-1990s-stars",
     "playerId": 466,
     "name": "Anthony Mason",
-    "number": 14,
+    "number": 42,
     "positions": [
       "PF",
       "SF"
@@ -2664,7 +2665,7 @@
     "entryId": "john-starks-warriors-1999-1990s-stars",
     "playerId": 467,
     "name": "John Starks",
-    "number": 3,
+    "number": 9,
     "positions": [
       "SG",
       "PG"
@@ -2839,7 +2840,7 @@
     "entryId": "bryon-russell-jazz-1999-1990s-stars",
     "playerId": 475,
     "name": "Bryon Russell",
-    "number": 7,
+    "number": 3,
     "positions": [
       "SF"
     ],
@@ -2862,7 +2863,7 @@
     "entryId": "robert-pack-trail-blazers-1992-1990s-stars",
     "playerId": 476,
     "name": "Robert Pack",
-    "number": 6,
+    "number": 14,
     "positions": [
       "PG"
     ],
@@ -2886,7 +2887,7 @@
     "entryId": "lindsey-hunter-pistons-1999-1990s-stars",
     "playerId": 477,
     "name": "Lindsey Hunter",
-    "number": 10,
+    "number": 1,
     "positions": [
       "PG",
       "SG"
@@ -2963,7 +2964,7 @@
     "entryId": "travis-best-pacers-1997-1990s-stars",
     "playerId": 481,
     "name": "Travis Best",
-    "number": 6,
+    "number": 4,
     "positions": [
       "PG"
     ],
@@ -3059,7 +3060,7 @@
     "entryId": "tyrone-hill-warriors-1993-1990s-stars",
     "playerId": 487,
     "name": "Tyrone Hill",
-    "number": 11,
+    "number": 32,
     "positions": [
       "C",
       "PF"
@@ -3109,7 +3110,7 @@
     "entryId": "anthony-peeler-lakers-1996-1990s-stars",
     "playerId": 489,
     "name": "Anthony Peeler",
-    "number": 15,
+    "number": 1,
     "positions": [
       "SG"
     ],
@@ -3186,7 +3187,7 @@
     "entryId": "brent-barry-clippers-1996-1990s-stars",
     "playerId": 492,
     "name": "Brent Barry",
-    "number": 17,
+    "number": 31,
     "positions": [
       "SG",
       "SF"
@@ -3212,7 +3213,7 @@
     "entryId": "derek-anderson-cavaliers-1998-1990s-stars",
     "playerId": 493,
     "name": "Derek Anderson",
-    "number": 1,
+    "number": 23,
     "positions": [
       "SF",
       "SG",
@@ -3264,7 +3265,7 @@
     "entryId": "donyell-marshall-timberwolves-1995-1990s-stars",
     "playerId": 495,
     "name": "Donyell Marshall",
-    "number": 42,
+    "number": 3,
     "positions": [
       "SF",
       "PF"
@@ -3317,7 +3318,7 @@
     "entryId": "chris-gatling-warriors-1995-1990s-stars",
     "playerId": 497,
     "name": "Chris Gatling",
-    "number": 35,
+    "number": 25,
     "positions": [
       "PF",
       "C"
@@ -3344,7 +3345,7 @@
     "entryId": "chris-mills-cavaliers-1997-1990s-stars",
     "playerId": 498,
     "name": "Chris Mills",
-    "number": 20,
+    "number": 24,
     "positions": [
       "SF",
       "PF"
@@ -3469,7 +3470,7 @@
     "entryId": "brad-miller-hornets-1999-1990s-stars",
     "playerId": 504,
     "name": "Brad Miller",
-    "number": 52,
+    "number": 40,
     "positions": [
       "C",
       "PF"

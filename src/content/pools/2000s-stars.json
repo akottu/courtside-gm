@@ -345,7 +345,7 @@
     "entryId": "chris-bosh-raptors-2008-2000s-stars",
     "playerId": 61,
     "name": "Chris Bosh",
-    "number": 1,
+    "number": 4,
     "positions": [
       "C",
       "PF"
@@ -494,7 +494,7 @@
     "entryId": "jermaine-o-neal-trail-blazers-2000-2000s-stars",
     "playerId": 78,
     "name": "Jermaine O'Neal",
-    "number": 7,
+    "number": 5,
     "positions": [
       "C",
       "PF"
@@ -513,7 +513,7 @@
     "season": 2000
   },
   {
-    "entryId": "amar-e-stoudemire-suns-2005-2000s-stars",
+    "entryId": "amar-e-stoudemire-suns-2007-2000s-stars",
     "playerId": 82,
     "name": "Amar'e Stoudemire",
     "number": 1,
@@ -527,16 +527,16 @@
       "Suns",
       "Knicks"
     ],
-    "rating": 90,
+    "rating": 89,
     "accolades": [
-      "All-NBA",
+      "2x All-NBA",
       "Rookie of the Year",
-      "All-Star"
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2005
+    "season": 2007
   },
   {
     "entryId": "alonzo-mourning-hornets-1994-2000s-stars",
@@ -708,7 +708,7 @@
     "entryId": "robert-horry-rockets-1996-2000s-stars",
     "playerId": 112,
     "name": "Robert Horry",
-    "number": 5,
+    "number": 25,
     "positions": [
       "SF",
       "PF"
@@ -876,7 +876,7 @@
     "entryId": "j-r-smith-nuggets-2009-2000s-stars",
     "playerId": 123,
     "name": "J.R. Smith",
-    "number": 5,
+    "number": 1,
     "positions": [
       "SG",
       "SF"
@@ -899,7 +899,7 @@
     "entryId": "jamal-crawford-bulls-2004-2000s-stars",
     "playerId": 125,
     "name": "Jamal Crawford",
-    "number": 11,
+    "number": 1,
     "positions": [
       "SG",
       "SF",
@@ -993,7 +993,7 @@
     "entryId": "latrell-sprewell-warriors-1994-2000s-stars",
     "playerId": 129,
     "name": "Latrell Sprewell",
-    "number": 8,
+    "number": 15,
     "positions": [
       "SG",
       "SF"
@@ -1097,7 +1097,7 @@
     "entryId": "vlade-divac-lakers-2005-2000s-stars",
     "playerId": 193,
     "name": "Vlade Divac",
-    "number": 21,
+    "number": 12,
     "positions": [
       "C"
     ],
@@ -1271,7 +1271,7 @@
     "entryId": "adam-morrison-bobcats-2009-2000s-stars",
     "playerId": 208,
     "name": "Adam Morrison",
-    "number": 6,
+    "number": 35,
     "positions": [
       "SF",
       "PF"
@@ -1338,7 +1338,7 @@
     "entryId": "nikoloz-tskitishvili-nuggets-2003-2000s-stars",
     "playerId": 212,
     "name": "Nikoloz Tskitishvili",
-    "number": 5,
+    "number": 22,
     "positions": [
       "SF",
       "PF"
@@ -1381,7 +1381,7 @@
     "entryId": "yaroslav-korolev-clippers-2007-2000s-stars",
     "playerId": 214,
     "name": "Yaroslav Korolev",
-    "number": 30,
+    "number": 8,
     "positions": [
       "SF"
     ],
@@ -1423,7 +1423,7 @@
     "entryId": "marcus-fizer-bulls-2003-2000s-stars",
     "playerId": 216,
     "name": "Marcus Fizer",
-    "number": 10,
+    "number": 21,
     "positions": [
       "PF",
       "C"
@@ -1445,7 +1445,7 @@
     "entryId": "dermarr-johnson-hawks-2002-2000s-stars",
     "playerId": 217,
     "name": "DerMarr Johnson",
-    "number": 4,
+    "number": 1,
     "positions": [
       "SF",
       "SG"
@@ -1489,7 +1489,7 @@
     "entryId": "ndudi-ebi-timberwolves-2005-2000s-stars",
     "playerId": 219,
     "name": "Ndudi Ebi",
-    "number": 5,
+    "number": 44,
     "positions": [
       "SG",
       "SF"
@@ -1640,7 +1640,7 @@
     "entryId": "patrick-o-bryant-warriors-2007-2000s-stars",
     "playerId": 233,
     "name": "Patrick O'Bryant",
-    "number": 13,
+    "number": 26,
     "positions": [
       "C"
     ],
@@ -1705,7 +1705,7 @@
     "entryId": "kirk-haston-hornets-2002-2000s-stars",
     "playerId": 236,
     "name": "Kirk Haston",
-    "number": 44,
+    "number": 35,
     "positions": [
       "PF",
       "SF"
@@ -1773,7 +1773,7 @@
     "entryId": "jonathan-bender-pacers-2003-2000s-stars",
     "playerId": 242,
     "name": "Jonathan Bender",
-    "number": 38,
+    "number": 24,
     "positions": [
       "SF",
       "PF"
@@ -1841,7 +1841,7 @@
     "entryId": "marcus-banks-celtics-2005-2000s-stars",
     "playerId": 247,
     "name": "Marcus Banks",
-    "number": 3,
+    "number": 11,
     "positions": [
       "PG"
     ],
@@ -1864,7 +1864,7 @@
     "entryId": "trajan-langdon-cavaliers-2001-2000s-stars",
     "playerId": 248,
     "name": "Trajan Langdon",
-    "number": 3,
+    "number": 21,
     "positions": [
       "SG"
     ],
@@ -1884,7 +1884,7 @@
     "entryId": "luke-jackson-cavaliers-2005-2000s-stars",
     "playerId": 249,
     "name": "Luke Jackson",
-    "number": 32,
+    "number": 33,
     "positions": [
       "SF",
       "PF",
@@ -2071,12 +2071,13 @@
     "season": 1993
   },
   {
-    "entryId": "jamal-mashburn-mavericks-1995-2000s-stars",
+    "entryId": "jamal-mashburn-mavericks-1997-2000s-stars",
     "playerId": 364,
     "name": "Jamal Mashburn",
     "number": 24,
     "positions": [
       "SF",
+      "PF",
       "SG"
     ],
     "era": "1990s",
@@ -2086,18 +2087,18 @@
       "Heat",
       "Hornets"
     ],
-    "rating": 81,
+    "rating": 79,
     "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1995
+    "season": 1997
   },
   {
     "entryId": "nick-van-exel-lakers-1998-2000s-stars",
     "playerId": 366,
     "name": "Nick Van Exel",
-    "number": 31,
+    "number": 9,
     "positions": [
       "PG",
       "SG"
@@ -2320,7 +2321,7 @@
     "entryId": "derrick-mckey-supersonics-1993-2000s-stars",
     "playerId": 375,
     "name": "Derrick McKey",
-    "number": 9,
+    "number": 31,
     "positions": [
       "SF",
       "PF"
@@ -2368,7 +2369,7 @@
     "entryId": "caron-butler-heat-2003-2000s-stars",
     "playerId": 377,
     "name": "Caron Butler",
-    "number": 3,
+    "number": 4,
     "positions": [
       "SF",
       "SG"
@@ -2397,7 +2398,7 @@
     "entryId": "mike-miller-magic-2002-2000s-stars",
     "playerId": 379,
     "name": "Mike Miller",
-    "number": 33,
+    "number": 50,
     "positions": [
       "SF",
       "SG"
@@ -2426,7 +2427,7 @@
     "entryId": "tyson-chandler-bulls-2005-2000s-stars",
     "playerId": 380,
     "name": "Tyson Chandler",
-    "number": 6,
+    "number": 3,
     "positions": [
       "C",
       "PF"
@@ -2656,7 +2657,7 @@
     "entryId": "nick-young-wizards-2009-2000s-stars",
     "playerId": 391,
     "name": "Nick Young",
-    "number": 0,
+    "number": 1,
     "positions": [
       "SG",
       "SF"
@@ -2732,7 +2733,7 @@
     "entryId": "brian-scalabrine-nets-2005-2000s-stars",
     "playerId": 402,
     "name": "Brian Scalabrine",
-    "number": 24,
+    "number": 21,
     "positions": [
       "PF",
       "SF"
@@ -2755,7 +2756,7 @@
     "entryId": "boris-diaw-hawks-2005-2000s-stars",
     "playerId": 406,
     "name": "Boris Diaw",
-    "number": 33,
+    "number": 13,
     "positions": [
       "SG",
       "SF",
@@ -2781,7 +2782,7 @@
     "entryId": "matt-bonner-raptors-2006-2000s-stars",
     "playerId": 407,
     "name": "Matt Bonner",
-    "number": 15,
+    "number": 16,
     "positions": [
       "PF",
       "SF",
@@ -2828,14 +2829,14 @@
     "season": 1987
   },
   {
-    "entryId": "rod-strickland-knicks-1989-2000s-stars",
+    "entryId": "rod-strickland-knicks-1990-2000s-stars",
     "playerId": 429,
     "name": "Rod Strickland",
     "number": 1,
     "positions": [
       "PG"
     ],
-    "era": "1980s",
+    "era": "1990s",
     "team": "Knicks",
     "teams": [
       "Knicks",
@@ -2848,12 +2849,12 @@
       "Raptors",
       "Rockets"
     ],
-    "rating": 80,
+    "rating": 83,
     "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1989
+    "season": 1990
   },
   {
     "entryId": "dana-barros-supersonics-1992-2000s-stars",
@@ -2991,7 +2992,7 @@
     "entryId": "anthony-mason-nets-1990-2000s-stars",
     "playerId": 466,
     "name": "Anthony Mason",
-    "number": 14,
+    "number": 42,
     "positions": [
       "PF",
       "SF"
@@ -3016,7 +3017,7 @@
     "entryId": "john-starks-warriors-2000-2000s-stars",
     "playerId": 467,
     "name": "John Starks",
-    "number": 3,
+    "number": 9,
     "positions": [
       "SG",
       "PG"
@@ -3073,7 +3074,7 @@
     "entryId": "b-j-armstrong-bulls-2000-2000s-stars",
     "playerId": 469,
     "name": "B.J. Armstrong",
-    "number": 10,
+    "number": 11,
     "positions": [
       "PG",
       "SG"
@@ -3148,7 +3149,7 @@
     "entryId": "bryon-russell-jazz-2000-2000s-stars",
     "playerId": 475,
     "name": "Bryon Russell",
-    "number": 7,
+    "number": 3,
     "positions": [
       "SF"
     ],
@@ -3171,7 +3172,7 @@
     "entryId": "robert-pack-trail-blazers-1992-2000s-stars",
     "playerId": 476,
     "name": "Robert Pack",
-    "number": 6,
+    "number": 14,
     "positions": [
       "PG"
     ],
@@ -3244,7 +3245,7 @@
     "entryId": "travis-best-pacers-2001-2000s-stars",
     "playerId": 481,
     "name": "Travis Best",
-    "number": 6,
+    "number": 4,
     "positions": [
       "PG"
     ],
@@ -3401,7 +3402,7 @@
     "entryId": "tyrone-hill-warriors-1993-2000s-stars",
     "playerId": 487,
     "name": "Tyrone Hill",
-    "number": 11,
+    "number": 32,
     "positions": [
       "C",
       "PF"
@@ -3451,7 +3452,7 @@
     "entryId": "anthony-peeler-lakers-1996-2000s-stars",
     "playerId": 489,
     "name": "Anthony Peeler",
-    "number": 15,
+    "number": 1,
     "positions": [
       "SG"
     ],
@@ -3528,7 +3529,7 @@
     "entryId": "brent-barry-clippers-1996-2000s-stars",
     "playerId": 492,
     "name": "Brent Barry",
-    "number": 17,
+    "number": 31,
     "positions": [
       "SG",
       "SF"
@@ -3554,7 +3555,7 @@
     "entryId": "derek-anderson-cavaliers-1998-2000s-stars",
     "playerId": 493,
     "name": "Derek Anderson",
-    "number": 1,
+    "number": 23,
     "positions": [
       "SF",
       "SG",
@@ -3606,7 +3607,7 @@
     "entryId": "donyell-marshall-timberwolves-1995-2000s-stars",
     "playerId": 495,
     "name": "Donyell Marshall",
-    "number": 42,
+    "number": 3,
     "positions": [
       "SF",
       "PF"
@@ -3659,7 +3660,7 @@
     "entryId": "chris-gatling-warriors-1995-2000s-stars",
     "playerId": 497,
     "name": "Chris Gatling",
-    "number": 35,
+    "number": 25,
     "positions": [
       "PF",
       "C"
@@ -3686,7 +3687,7 @@
     "entryId": "chris-mills-cavaliers-1997-2000s-stars",
     "playerId": 498,
     "name": "Chris Mills",
-    "number": 20,
+    "number": 24,
     "positions": [
       "SF",
       "PF"

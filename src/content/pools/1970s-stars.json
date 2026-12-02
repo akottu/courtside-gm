@@ -521,7 +521,7 @@
     "season": 1977
   },
   {
-    "entryId": "nate-archibald-royals-1972-1970s-stars",
+    "entryId": "nate-archibald-kings-1975-1970s-stars",
     "playerId": 254,
     "name": "Nate Archibald",
     "number": 1,
@@ -529,19 +529,21 @@
       "PG"
     ],
     "era": "1970s",
-    "team": "Royals",
+    "team": "Kings",
     "teams": [
-      "Royals",
+      "Kings",
       "Celtics"
     ],
     "rating": 89,
     "accolades": [
-      "All-NBA"
+      "Scoring Champ",
+      "3x All-NBA",
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1972
+    "season": 1975
   },
   {
     "entryId": "dave-bing-pistons-1971-1970s-stars",
@@ -673,7 +675,7 @@
     "entryId": "jerry-lucas-royals-1970-1970s-stars",
     "playerId": 264,
     "name": "Jerry Lucas",
-    "number": 16,
+    "number": 32,
     "positions": [
       "PF",
       "C"
@@ -751,7 +753,7 @@
     "entryId": "lenny-wilkens-hawks-1968-1970s-stars",
     "playerId": 271,
     "name": "Lenny Wilkens",
-    "number": 19,
+    "number": 14,
     "positions": [
       "PG"
     ],
@@ -996,7 +998,7 @@
     "entryId": "jamaal-wilkes-warriors-1976-1970s-stars",
     "playerId": 346,
     "name": "Jamaal Wilkes",
-    "number": 52,
+    "number": 41,
     "positions": [
       "SF"
     ],

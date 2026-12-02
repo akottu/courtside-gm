@@ -653,7 +653,7 @@
     "entryId": "metta-world-peace-bulls-2002-wings",
     "playerId": 132,
     "name": "Metta World Peace",
-    "number": 37,
+    "number": 15,
     "positions": [
       "SF",
       "SG"
@@ -847,7 +847,7 @@
     "entryId": "adam-morrison-bobcats-2009-wings",
     "playerId": 208,
     "name": "Adam Morrison",
-    "number": 6,
+    "number": 35,
     "positions": [
       "SF",
       "PF"
@@ -871,7 +871,7 @@
     "entryId": "yaroslav-korolev-clippers-2007-wings",
     "playerId": 214,
     "name": "Yaroslav Korolev",
-    "number": 30,
+    "number": 8,
     "positions": [
       "SF"
     ],
@@ -891,7 +891,7 @@
     "entryId": "dermarr-johnson-hawks-2002-wings",
     "playerId": 217,
     "name": "DerMarr Johnson",
-    "number": 4,
+    "number": 1,
     "positions": [
       "SF",
       "SG"
@@ -914,7 +914,7 @@
     "entryId": "ndudi-ebi-timberwolves-2005-wings",
     "playerId": 219,
     "name": "Ndudi Ebi",
-    "number": 5,
+    "number": 44,
     "positions": [
       "SG",
       "SF"
@@ -953,14 +953,14 @@
     "season": 2009
   },
   {
-    "entryId": "bruno-caboclo-raptors-2017-wings",
+    "entryId": "bruno-caboclo-raptors-2015-wings",
     "playerId": 224,
     "name": "Bruno Caboclo",
     "number": 5,
     "positions": [
       "SF",
-      "PF",
-      "C"
+      "SG",
+      "PF"
     ],
     "era": "2010s",
     "team": "Raptors",
@@ -968,12 +968,12 @@
       "Raptors",
       "Rockets"
     ],
-    "rating": 61,
+    "rating": 53,
     "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2017
+    "season": 2015
   },
   {
     "entryId": "wesley-johnson-timberwolves-2011-wings",
@@ -1003,7 +1003,7 @@
     "entryId": "jonathan-bender-pacers-2003-wings",
     "playerId": 242,
     "name": "Jonathan Bender",
-    "number": 38,
+    "number": 24,
     "positions": [
       "SF",
       "PF"
@@ -1024,7 +1024,7 @@
     "entryId": "korleone-young-pistons-1999-wings",
     "playerId": 243,
     "name": "Korleone Young",
-    "number": 1,
+    "number": 45,
     "positions": [
       "SF",
       "PF"
@@ -1266,7 +1266,7 @@
     "entryId": "mikal-bridges-suns-2022-wings",
     "playerId": 278,
     "name": "Mikal Bridges",
-    "number": 1,
+    "number": 25,
     "positions": [
       "SF",
       "SG"
@@ -1288,7 +1288,7 @@
     "season": 2022
   },
   {
-    "entryId": "og-anunoby-raptors-2021-wings",
+    "entryId": "og-anunoby-raptors-2024-wings",
     "playerId": 279,
     "name": "OG Anunoby",
     "number": 8,
@@ -1304,18 +1304,19 @@
     ],
     "rating": 83,
     "accolades": [
-      "Champion"
+      "Champion",
+      "All-Defense"
     ],
     "country": "USA",
     "rings": 1,
     "draftYear": null,
-    "season": 2021
+    "season": 2024
   },
   {
     "entryId": "lauri-markkanen-bulls-2019-wings",
     "playerId": 281,
     "name": "Lauri Markkanen",
-    "number": 23,
+    "number": 24,
     "positions": [
       "PF",
       "C",
@@ -1453,7 +1454,7 @@
     "season": 2024
   },
   {
-    "entryId": "aaron-gordon-magic-2018-wings",
+    "entryId": "aaron-gordon-magic-2021-wings",
     "playerId": 296,
     "name": "Aaron Gordon",
     "number": 50,
@@ -1461,18 +1462,18 @@
       "PF",
       "SF"
     ],
-    "era": "2010s",
+    "era": "2020s",
     "team": "Magic",
     "teams": [
       "Magic",
       "Nuggets"
     ],
-    "rating": 82,
+    "rating": 77,
     "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2018
+    "season": 2021
   },
   {
     "entryId": "herbert-jones-pelicans-2024-wings",
@@ -1662,13 +1663,13 @@
     "season": 1963
   },
   {
-    "entryId": "jack-twyman-royals-1957-wings",
+    "entryId": "jack-twyman-royals-1958-wings",
     "playerId": 328,
     "name": "Jack Twyman",
     "number": 27,
     "positions": [
-      "SG",
-      "SF"
+      "SF",
+      "SG"
     ],
     "era": "1950s",
     "team": "Royals",
@@ -1677,12 +1678,12 @@
     ],
     "rating": 86,
     "accolades": [
-      "All-Star"
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1957
+    "season": 1958
   },
   {
     "entryId": "tom-heinsohn-celtics-1961-wings",
@@ -1713,7 +1714,7 @@
     "entryId": "cliff-hagan-hawks-1958-wings",
     "playerId": 330,
     "name": "Cliff Hagan",
-    "number": 9,
+    "number": 16,
     "positions": [
       "SF",
       "SG"
@@ -1860,7 +1861,7 @@
     "entryId": "jamaal-wilkes-warriors-1976-wings",
     "playerId": 346,
     "name": "Jamaal Wilkes",
-    "number": 52,
+    "number": 41,
     "positions": [
       "SF"
     ],
@@ -1957,12 +1958,13 @@
     "season": 1989
   },
   {
-    "entryId": "jamal-mashburn-mavericks-1995-wings",
+    "entryId": "jamal-mashburn-mavericks-1997-wings",
     "playerId": 364,
     "name": "Jamal Mashburn",
     "number": 24,
     "positions": [
       "SF",
+      "PF",
       "SG"
     ],
     "era": "1990s",
@@ -1972,12 +1974,12 @@
       "Heat",
       "Hornets"
     ],
-    "rating": 81,
+    "rating": 79,
     "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1995
+    "season": 1997
   },
   {
     "entryId": "cedric-ceballos-suns-1994-wings",
@@ -2056,7 +2058,7 @@
     "entryId": "derrick-mckey-supersonics-1993-wings",
     "playerId": 375,
     "name": "Derrick McKey",
-    "number": 9,
+    "number": 31,
     "positions": [
       "SF",
       "PF"
@@ -2104,7 +2106,7 @@
     "entryId": "caron-butler-heat-2003-wings",
     "playerId": 377,
     "name": "Caron Butler",
-    "number": 3,
+    "number": 4,
     "positions": [
       "SF",
       "SG"
@@ -2157,7 +2159,7 @@
     "entryId": "mike-miller-magic-2002-wings",
     "playerId": 379,
     "name": "Mike Miller",
-    "number": 33,
+    "number": 50,
     "positions": [
       "SF",
       "SG"
@@ -2343,7 +2345,7 @@
     "entryId": "jr-smith-hornets-2006-wings",
     "playerId": 389,
     "name": "JR Smith",
-    "number": 5,
+    "number": 23,
     "positions": [
       "SG",
       "SF"
@@ -2395,7 +2397,7 @@
     "entryId": "nick-young-wizards-2011-wings",
     "playerId": 391,
     "name": "Nick Young",
-    "number": 0,
+    "number": 1,
     "positions": [
       "SG",
       "SF"
@@ -2420,7 +2422,7 @@
     "entryId": "jerami-grant-76ers-2016-wings",
     "playerId": 393,
     "name": "Jerami Grant",
-    "number": 9,
+    "number": 39,
     "positions": [
       "PF",
       "SF"
@@ -2446,7 +2448,7 @@
     "entryId": "derrick-jones-jr-suns-2017-wings",
     "playerId": 394,
     "name": "Derrick Jones Jr.",
-    "number": 5,
+    "number": 10,
     "positions": [
       "SF",
       "SG",
@@ -2473,7 +2475,7 @@
     "entryId": "herb-jones-pelicans-2024-wings",
     "playerId": 395,
     "name": "Herb Jones",
-    "number": 4,
+    "number": 5,
     "positions": [
       "SF",
       "PF"
@@ -2524,7 +2526,7 @@
     "entryId": "brian-scalabrine-nets-2005-wings",
     "playerId": 402,
     "name": "Brian Scalabrine",
-    "number": 24,
+    "number": 21,
     "positions": [
       "PF",
       "SF"
@@ -2573,7 +2575,7 @@
     "entryId": "boris-diaw-hawks-2005-wings",
     "playerId": 406,
     "name": "Boris Diaw",
-    "number": 33,
+    "number": 13,
     "positions": [
       "SG",
       "SF",
@@ -2898,7 +2900,7 @@
     "entryId": "kelly-oubre-jr-wizards-2019-wings",
     "playerId": 443,
     "name": "Kelly Oubre Jr.",
-    "number": 12,
+    "number": 3,
     "positions": [
       "SF",
       "PF",
@@ -2994,7 +2996,7 @@
     "entryId": "bogdan-bogdanovic-kings-2020-wings",
     "playerId": 452,
     "name": "Bogdan Bogdanovic",
-    "number": 13,
+    "number": 8,
     "positions": [
       "SG",
       "SF"
@@ -3042,7 +3044,7 @@
     "entryId": "joe-ingles-jazz-2018-wings",
     "playerId": 455,
     "name": "Joe Ingles",
-    "number": 7,
+    "number": 2,
     "positions": [
       "SF",
       "PF",
@@ -3095,7 +3097,7 @@
     "entryId": "anthony-mason-nets-1990-wings",
     "playerId": 466,
     "name": "Anthony Mason",
-    "number": 14,
+    "number": 42,
     "positions": [
       "PF",
       "SF"
@@ -3169,7 +3171,7 @@
     "entryId": "bryon-russell-jazz-1999-wings",
     "playerId": 475,
     "name": "Bryon Russell",
-    "number": 7,
+    "number": 3,
     "positions": [
       "SF"
     ],
@@ -3294,7 +3296,7 @@
     "entryId": "brent-barry-clippers-1996-wings",
     "playerId": 492,
     "name": "Brent Barry",
-    "number": 17,
+    "number": 31,
     "positions": [
       "SG",
       "SF"
@@ -3320,7 +3322,7 @@
     "entryId": "donyell-marshall-timberwolves-1995-wings",
     "playerId": 495,
     "name": "Donyell Marshall",
-    "number": 42,
+    "number": 3,
     "positions": [
       "SF",
       "PF"
@@ -3373,7 +3375,7 @@
     "entryId": "chris-mills-cavaliers-1997-wings",
     "playerId": 498,
     "name": "Chris Mills",
-    "number": 20,
+    "number": 24,
     "positions": [
       "SF",
       "PF"
@@ -3575,7 +3577,7 @@
     "entryId": "kyle-kuzma-lakers-2018-wings",
     "playerId": 513,
     "name": "Kyle Kuzma",
-    "number": 33,
+    "number": 0,
     "positions": [
       "PF",
       "SF"

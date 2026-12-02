@@ -21,8 +21,12 @@ H = os.path.dirname(os.path.abspath(__file__))
 GAME = sys.argv[1]
 V = json.load(open(os.path.join(H, "versions.json")))
 ids = json.load(open(os.path.join(H, "player_ids.json")))  # game id -> bbref id
+# The number he wore that season (season_numbers.py).
+NUMS = json.load(open(os.path.join(H, "season_numbers.json"))) if os.path.exists(os.path.join(H, "season_numbers.json")) else {}
 by_person = defaultdict(list)
 for v in V["versions"]:
+    n = NUMS.get(f"{v['p']}@{v['s']}")
+    v["num"] = None if n is None else int(n)  # "00" is shown as 0 (numbers are numbers in the game)
     by_person[v["p"]].append(v)
 LAST = max(v["s"] for v in V["versions"])
 
@@ -66,22 +70,24 @@ for vs in by_person.values():
         v["_SMOY"] = count(cur, "Sixth Man") + count(cur, "Sixth Man of the Year") > count(prev, "Sixth Man") + count(prev, "Sixth Man of the Year")
         prev = cur
 
-TEAM_POOL = lambda pool: pool.endswith("-legends") or "-vs-" in pool or pool.startswith("jersey-")
+TEAM_POOL = lambda pool: pool.endswith("-legends") or "-vs-" in pool
 
 def on_team(e, v):
     """How well a season fits the entry's team: 2 his main team that season, 1 a stint there."""
     if same_franchise(e["team"], v["team"]): return 2
     return 1 if any(same_franchise(e["team"], t) for t in v.get("stints", [])) else 0
 
-# Entries for a number he wore part of his career (his seasons in it, until the jersey pass).
-NUMBER_YEARS = {"kobe-bryant-8": (8, 1997, 2006)}
+def number_wanted(pool, e):
+    """A jersey pool's number; an entry for a number he wore part of his career ("kobe-bryant-8-...")."""
+    if pool.startswith("jersey-"): return int(pool.split("-")[1])
+    m = re.match(re.escape(re.sub(r"[^a-z0-9]+", "-", e["name"].lower()).strip("-")) + r"-(\d+)-", e["entryId"])
+    return int(m.group(1)) if m else None
 
 def pick(pool, e, vs, taken):
     lo, hi = YEARS.get(pool, (0, 9999))
-    for key, (num, a, b) in NUMBER_YEARS.items():
-        if e["entryId"].startswith(key + "-"):
-            e["number"] = num
-            vs = [v for v in vs if a <= v["s"] <= b] or vs
+    want = number_wanted(pool, e)
+    if want is not None:
+        vs = [v for v in vs if v["num"] == want] or vs
     honour = HONOUR.get(pool)
     def score(v):
         return (
@@ -90,6 +96,7 @@ def pick(pool, e, vs, taken):
             lo <= v["s"] <= hi,
             bool(honour) and bool(has(v, honour)),
             v["rot"],
+            v["num"] == e["number"],  # the number the pool has him in, when it was his that season
             not v["partial"],  # this season only when nothing else fits (a player who just joined)
             same_franchise(e["team"], v["team"]),
             v["r"],
@@ -139,6 +146,8 @@ for f in sorted(glob.glob(os.path.join(GAME, "src/content/pools/*.json"))):
         e["accolades"] = v["acc"]
         e["rings"] = v["titles"]
         e["era"] = decade(v["s"])
+        if v["num"] is not None:
+            e["number"] = v["num"]
         slug = lambda s: re.sub(r"^-+|-+$", "", re.sub(r"[^a-z0-9]+", "-", s.lower()))
         e["entryId"] = f"{slug(e['name'])}-{slug(e['team'])}-{v['s']}-{pool}"
     entries = [e for e in entries if not any(e is d for d in drop)]

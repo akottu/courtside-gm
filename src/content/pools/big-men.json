@@ -553,7 +553,7 @@
     "entryId": "chris-bosh-raptors-2008-big-men",
     "playerId": 61,
     "name": "Chris Bosh",
-    "number": 1,
+    "number": 4,
     "positions": [
       "C",
       "PF"
@@ -603,7 +603,7 @@
     "entryId": "al-horford-hawks-2015-big-men",
     "playerId": 67,
     "name": "Al Horford",
-    "number": 42,
+    "number": 15,
     "positions": [
       "C"
     ],
@@ -653,7 +653,7 @@
     "entryId": "demarcus-cousins-kings-2015-big-men",
     "playerId": 70,
     "name": "DeMarcus Cousins",
-    "number": 0,
+    "number": 15,
     "positions": [
       "C"
     ],
@@ -702,7 +702,7 @@
     "entryId": "jermaine-o-neal-trail-blazers-2000-big-men",
     "playerId": 78,
     "name": "Jermaine O'Neal",
-    "number": 7,
+    "number": 5,
     "positions": [
       "C",
       "PF"
@@ -769,7 +769,7 @@
     "season": 2001
   },
   {
-    "entryId": "amar-e-stoudemire-suns-2005-big-men",
+    "entryId": "amar-e-stoudemire-suns-2007-big-men",
     "playerId": 82,
     "name": "Amar'e Stoudemire",
     "number": 1,
@@ -783,16 +783,16 @@
       "Suns",
       "Knicks"
     ],
-    "rating": 90,
+    "rating": 89,
     "accolades": [
-      "All-NBA",
+      "2x All-NBA",
       "Rookie of the Year",
-      "All-Star"
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2005
+    "season": 2007
   },
   {
     "entryId": "alonzo-mourning-hornets-1994-big-men",
@@ -1016,7 +1016,7 @@
     "entryId": "robert-horry-rockets-1996-big-men",
     "playerId": 112,
     "name": "Robert Horry",
-    "number": 5,
+    "number": 25,
     "positions": [
       "SF",
       "PF"
@@ -1232,7 +1232,7 @@
     "entryId": "marcus-morris-suns-2014-big-men",
     "playerId": 148,
     "name": "Marcus Morris",
-    "number": 13,
+    "number": 15,
     "positions": [
       "SF",
       "PF"
@@ -1724,7 +1724,7 @@
     "entryId": "vlade-divac-lakers-1994-big-men",
     "playerId": 193,
     "name": "Vlade Divac",
-    "number": 21,
+    "number": 12,
     "positions": [
       "C"
     ],
@@ -1771,7 +1771,7 @@
     "entryId": "larry-nance-jr-lakers-2018-big-men",
     "playerId": 201,
     "name": "Larry Nance Jr.",
-    "number": 22,
+    "number": 7,
     "positions": [
       "C",
       "PF"
@@ -1978,7 +1978,7 @@
     "season": 2010
   },
   {
-    "entryId": "sam-bowie-trail-blazers-1985-big-men",
+    "entryId": "sam-bowie-trail-blazers-1986-big-men",
     "playerId": 211,
     "name": "Sam Bowie",
     "number": 31,
@@ -1992,18 +1992,18 @@
       "Nets",
       "Lakers"
     ],
-    "rating": 83,
+    "rating": 80,
     "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1985
+    "season": 1986
   },
   {
     "entryId": "nikoloz-tskitishvili-nuggets-2003-big-men",
     "playerId": 212,
     "name": "Nikoloz Tskitishvili",
-    "number": 5,
+    "number": 22,
     "positions": [
       "SF",
       "PF"
@@ -2068,7 +2068,7 @@
     "entryId": "marcus-fizer-bulls-2003-big-men",
     "playerId": 216,
     "name": "Marcus Fizer",
-    "number": 10,
+    "number": 21,
     "positions": [
       "PF",
       "C"
@@ -2156,7 +2156,7 @@
     "entryId": "ekpe-udoh-warriors-2012-big-men",
     "playerId": 223,
     "name": "Ekpe Udoh",
-    "number": 20,
+    "number": 13,
     "positions": [
       "C",
       "PF"
@@ -2179,7 +2179,7 @@
     "entryId": "royce-white-kings-2014-big-men",
     "playerId": 225,
     "name": "Royce White",
-    "number": 30,
+    "number": 35,
     "positions": [
       "PF"
     ],
@@ -2315,7 +2315,7 @@
     "entryId": "patrick-o-bryant-warriors-2007-big-men",
     "playerId": 233,
     "name": "Patrick O'Bryant",
-    "number": 13,
+    "number": 26,
     "positions": [
       "C"
     ],
@@ -2360,7 +2360,7 @@
     "entryId": "kirk-haston-hornets-2002-big-men",
     "playerId": 236,
     "name": "Kirk Haston",
-    "number": 44,
+    "number": 35,
     "positions": [
       "PF",
       "SF"
@@ -2404,7 +2404,7 @@
     "entryId": "chris-washburn-warriors-1987-big-men",
     "playerId": 238,
     "name": "Chris Washburn",
-    "number": 20,
+    "number": 8,
     "positions": [
       "C"
     ],
@@ -2446,7 +2446,7 @@
     "entryId": "randy-white-mavericks-1994-big-men",
     "playerId": 240,
     "name": "Randy White",
-    "number": 5,
+    "number": 52,
     "positions": [
       "PF"
     ],
@@ -2490,7 +2490,7 @@
     "entryId": "leon-smith-hawks-2002-big-men",
     "playerId": 244,
     "name": "Leon Smith",
-    "number": 22,
+    "number": 41,
     "positions": [
       "C",
       "PF"
@@ -2809,7 +2809,7 @@
     "entryId": "lauri-markkanen-bulls-2019-big-men",
     "playerId": 281,
     "name": "Lauri Markkanen",
-    "number": 23,
+    "number": 24,
     "positions": [
       "PF",
       "C",
@@ -2879,7 +2879,7 @@
     "season": 2019
   },
   {
-    "entryId": "aaron-gordon-magic-2018-big-men",
+    "entryId": "aaron-gordon-magic-2021-big-men",
     "playerId": 296,
     "name": "Aaron Gordon",
     "number": 50,
@@ -2887,18 +2887,18 @@
       "PF",
       "SF"
     ],
-    "era": "2010s",
+    "era": "2020s",
     "team": "Magic",
     "teams": [
       "Magic",
       "Nuggets"
     ],
-    "rating": 82,
+    "rating": 77,
     "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2018
+    "season": 2021
   },
   {
     "entryId": "jarrett-allen-nets-2020-big-men",
@@ -3095,7 +3095,7 @@
     "entryId": "jabari-smith-jr-rockets-2025-big-men",
     "playerId": 315,
     "name": "Jabari Smith Jr.",
-    "number": 1,
+    "number": 10,
     "positions": [
       "PF",
       "C"
@@ -3392,7 +3392,7 @@
     "entryId": "larry-foust-pistons-1955-big-men",
     "playerId": 352,
     "name": "Larry Foust",
-    "number": 10,
+    "number": 16,
     "positions": [
       "C"
     ],
@@ -3416,7 +3416,7 @@
     "entryId": "bob-houbregs-hawks-1954-big-men",
     "playerId": 355,
     "name": "Bob Houbregs",
-    "number": 25,
+    "number": 10,
     "positions": [
       "C",
       "PF"
@@ -3734,7 +3734,7 @@
     "entryId": "tyson-chandler-bulls-2005-big-men",
     "playerId": 380,
     "name": "Tyson Chandler",
-    "number": 6,
+    "number": 3,
     "positions": [
       "C",
       "PF"
@@ -3811,7 +3811,7 @@
     "entryId": "jerami-grant-76ers-2016-big-men",
     "playerId": 393,
     "name": "Jerami Grant",
-    "number": 9,
+    "number": 39,
     "positions": [
       "PF",
       "SF"
@@ -3888,7 +3888,7 @@
     "entryId": "brian-scalabrine-nets-2005-big-men",
     "playerId": 402,
     "name": "Brian Scalabrine",
-    "number": 24,
+    "number": 21,
     "positions": [
       "PF",
       "SF"
@@ -3958,7 +3958,7 @@
     "entryId": "boris-diaw-hawks-2005-big-men",
     "playerId": 406,
     "name": "Boris Diaw",
-    "number": 33,
+    "number": 13,
     "positions": [
       "SG",
       "SF",
@@ -3984,7 +3984,7 @@
     "entryId": "matt-bonner-raptors-2006-big-men",
     "playerId": 407,
     "name": "Matt Bonner",
-    "number": 15,
+    "number": 16,
     "positions": [
       "PF",
       "SF",
@@ -4007,7 +4007,7 @@
     "entryId": "boban-marjanovic-spurs-2016-big-men",
     "playerId": 408,
     "name": "Boban Marjanovic",
-    "number": 51,
+    "number": 40,
     "positions": [
       "C"
     ],
@@ -4053,7 +4053,7 @@
     "entryId": "bobby-portis-bulls-2018-big-men",
     "playerId": 410,
     "name": "Bobby Portis",
-    "number": 9,
+    "number": 5,
     "positions": [
       "PF",
       "C"
@@ -4100,7 +4100,7 @@
     "entryId": "onyeka-okongwu-hawks-2025-big-men",
     "playerId": 419,
     "name": "Onyeka Okongwu",
-    "number": 21,
+    "number": 17,
     "positions": [
       "C",
       "PF"
@@ -4139,7 +4139,7 @@
     "season": 2022
   },
   {
-    "entryId": "daniel-gafford-bulls-2020-big-men",
+    "entryId": "daniel-gafford-bulls-2021-big-men",
     "playerId": 423,
     "name": "Daniel Gafford",
     "number": 21,
@@ -4153,12 +4153,12 @@
       "Wizards",
       "Mavericks"
     ],
-    "rating": 67,
+    "rating": 77,
     "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2020
+    "season": 2021
   },
   {
     "entryId": "terry-cummings-clippers-1983-big-men",
@@ -4347,7 +4347,7 @@
     "entryId": "dwight-powell-celtics-2015-big-men",
     "playerId": 437,
     "name": "Dwight Powell",
-    "number": 7,
+    "number": 8,
     "positions": [
       "PF",
       "C"
@@ -4369,7 +4369,7 @@
     "entryId": "enes-freedom-jazz-2015-big-men",
     "playerId": 438,
     "name": "Enes Freedom",
-    "number": 11,
+    "number": 34,
     "positions": [
       "C",
       "PF"
@@ -4509,7 +4509,7 @@
     "entryId": "mason-plumlee-nets-2015-big-men",
     "playerId": 457,
     "name": "Mason Plumlee",
-    "number": 24,
+    "number": 1,
     "positions": [
       "C",
       "PF"
@@ -4563,7 +4563,7 @@
     "entryId": "manute-bol-bullets-1986-big-men",
     "playerId": 463,
     "name": "Manute Bol",
-    "number": 11,
+    "number": 10,
     "positions": [
       "C"
     ],
@@ -4636,7 +4636,7 @@
     "entryId": "anthony-mason-nets-1990-big-men",
     "playerId": 466,
     "name": "Anthony Mason",
-    "number": 14,
+    "number": 42,
     "positions": [
       "PF",
       "SF"
@@ -4867,7 +4867,7 @@
     "entryId": "tyrone-hill-warriors-1993-big-men",
     "playerId": 487,
     "name": "Tyrone Hill",
-    "number": 11,
+    "number": 32,
     "positions": [
       "C",
       "PF"
@@ -4917,7 +4917,7 @@
     "entryId": "donyell-marshall-timberwolves-1995-big-men",
     "playerId": 495,
     "name": "Donyell Marshall",
-    "number": 42,
+    "number": 3,
     "positions": [
       "SF",
       "PF"
@@ -4944,7 +4944,7 @@
     "entryId": "chris-gatling-warriors-1995-big-men",
     "playerId": 497,
     "name": "Chris Gatling",
-    "number": 35,
+    "number": 25,
     "positions": [
       "PF",
       "C"
@@ -4971,7 +4971,7 @@
     "entryId": "brad-miller-hornets-1999-big-men",
     "playerId": 504,
     "name": "Brad Miller",
-    "number": 52,
+    "number": 40,
     "positions": [
       "C",
       "PF"
@@ -5048,7 +5048,7 @@
     "entryId": "robin-lopez-suns-2010-big-men",
     "playerId": 508,
     "name": "Robin Lopez",
-    "number": 8,
+    "number": 15,
     "positions": [
       "C"
     ],
@@ -5076,7 +5076,7 @@
     "entryId": "nerlens-noel-76ers-2017-big-men",
     "playerId": 509,
     "name": "Nerlens Noel",
-    "number": 3,
+    "number": 4,
     "positions": [
       "C",
       "PF"
@@ -5125,7 +5125,7 @@
     "entryId": "kyle-kuzma-lakers-2018-big-men",
     "playerId": 513,
     "name": "Kyle Kuzma",
-    "number": 33,
+    "number": 0,
     "positions": [
       "PF",
       "SF"

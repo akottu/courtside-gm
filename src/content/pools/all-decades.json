@@ -1512,7 +1512,7 @@
     "entryId": "chris-bosh-raptors-2008-all-decades",
     "playerId": 61,
     "name": "Chris Bosh",
-    "number": 1,
+    "number": 4,
     "positions": [
       "C",
       "PF"
@@ -1660,7 +1660,7 @@
     "entryId": "al-horford-hawks-2015-all-decades",
     "playerId": 67,
     "name": "Al Horford",
-    "number": 42,
+    "number": 15,
     "positions": [
       "C"
     ],
@@ -1739,7 +1739,7 @@
     "entryId": "demarcus-cousins-kings-2015-all-decades",
     "playerId": 70,
     "name": "DeMarcus Cousins",
-    "number": 0,
+    "number": 15,
     "positions": [
       "C"
     ],
@@ -1939,7 +1939,7 @@
     "entryId": "jermaine-o-neal-trail-blazers-2000-all-decades",
     "playerId": 78,
     "name": "Jermaine O'Neal",
-    "number": 7,
+    "number": 5,
     "positions": [
       "C",
       "PF"
@@ -2032,7 +2032,7 @@
     "season": 2005
   },
   {
-    "entryId": "amar-e-stoudemire-suns-2005-all-decades",
+    "entryId": "amar-e-stoudemire-suns-2007-all-decades",
     "playerId": 82,
     "name": "Amar'e Stoudemire",
     "number": 1,
@@ -2046,16 +2046,16 @@
       "Suns",
       "Knicks"
     ],
-    "rating": 90,
+    "rating": 89,
     "accolades": [
-      "All-NBA",
+      "2x All-NBA",
       "Rookie of the Year",
-      "All-Star"
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2005
+    "season": 2007
   },
   {
     "entryId": "tim-hardaway-warriors-1991-all-decades",
@@ -2523,7 +2523,7 @@
     "entryId": "mitch-richmond-warriors-1991-all-decades",
     "playerId": 102,
     "name": "Mitch Richmond",
-    "number": 2,
+    "number": 23,
     "positions": [
       "SG"
     ],
@@ -2761,7 +2761,7 @@
     "entryId": "robert-horry-rockets-1996-all-decades",
     "playerId": 112,
     "name": "Robert Horry",
-    "number": 5,
+    "number": 25,
     "positions": [
       "SF",
       "PF"
@@ -3021,7 +3021,7 @@
     "season": 2008
   },
   {
-    "entryId": "j-r-smith-nuggets-2009-all-decades",
+    "entryId": "j-r-smith-nuggets-2010-all-decades",
     "playerId": 123,
     "name": "J.R. Smith",
     "number": 5,
@@ -3029,19 +3029,19 @@
       "SG",
       "SF"
     ],
-    "era": "2000s",
+    "era": "2010s",
     "team": "Nuggets",
     "teams": [
       "Nuggets",
       "Knicks",
       "Cavaliers"
     ],
-    "rating": 88,
+    "rating": 82,
     "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2009
+    "season": 2010
   },
   {
     "entryId": "lou-williams-76ers-2012-all-decades",
@@ -3072,7 +3072,7 @@
     "entryId": "jamal-crawford-bulls-2004-all-decades",
     "playerId": 125,
     "name": "Jamal Crawford",
-    "number": 11,
+    "number": 1,
     "positions": [
       "SG",
       "SF",
@@ -3166,7 +3166,7 @@
     "entryId": "latrell-sprewell-warriors-1994-all-decades",
     "playerId": 129,
     "name": "Latrell Sprewell",
-    "number": 8,
+    "number": 15,
     "positions": [
       "SG",
       "SF"
@@ -3240,7 +3240,7 @@
     "entryId": "metta-world-peace-bulls-2002-all-decades",
     "playerId": 132,
     "name": "Metta World Peace",
-    "number": 37,
+    "number": 15,
     "positions": [
       "SF",
       "SG"
@@ -3614,7 +3614,7 @@
     "entryId": "marcus-morris-suns-2014-all-decades",
     "playerId": 148,
     "name": "Marcus Morris",
-    "number": 13,
+    "number": 15,
     "positions": [
       "SF",
       "PF"
@@ -3802,7 +3802,7 @@
     "entryId": "kentavious-caldwell-pope-pistons-2016-all-decades",
     "playerId": 156,
     "name": "Kentavious Caldwell-Pope",
-    "number": 1,
+    "number": 5,
     "positions": [
       "SG"
     ],
@@ -3871,7 +3871,7 @@
     "entryId": "jordan-clarkson-lakers-2015-all-decades",
     "playerId": 159,
     "name": "Jordan Clarkson",
-    "number": 0,
+    "number": 6,
     "positions": [
       "PG",
       "SG"
@@ -4145,7 +4145,7 @@
     "season": 2020
   },
   {
-    "entryId": "lamelo-ball-hornets-2022-all-decades",
+    "entryId": "lamelo-ball-hornets-2026-all-decades",
     "playerId": 171,
     "name": "LaMelo Ball",
     "number": 1,
@@ -4165,7 +4165,7 @@
     "country": "USA",
     "rings": 0,
     "draftYear": 2020,
-    "season": 2022
+    "season": 2026
   },
   {
     "entryId": "karl-anthony-towns-timberwolves-2018-all-decades",
@@ -4698,7 +4698,7 @@
     "entryId": "vlade-divac-lakers-1994-all-decades",
     "playerId": 193,
     "name": "Vlade Divac",
-    "number": 21,
+    "number": 12,
     "positions": [
       "C"
     ],
@@ -4784,7 +4784,7 @@
     "season": 1995
   },
   {
-    "entryId": "steve-smith-heat-1994-all-decades",
+    "entryId": "steve-smith-heat-1995-all-decades",
     "playerId": 197,
     "name": "Steve Smith",
     "number": 8,
@@ -4798,12 +4798,12 @@
       "Hawks",
       "Trail Blazers"
     ],
-    "rating": 87,
+    "rating": 84,
     "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1994
+    "season": 1995
   },
   {
     "entryId": "larry-johnson-hornets-1993-all-decades",
@@ -4883,7 +4883,7 @@
     "entryId": "larry-nance-jr-lakers-2018-all-decades",
     "playerId": 201,
     "name": "Larry Nance Jr.",
-    "number": 22,
+    "number": 7,
     "positions": [
       "C",
       "PF"
@@ -5050,7 +5050,7 @@
     "entryId": "adam-morrison-bobcats-2009-all-decades",
     "playerId": 208,
     "name": "Adam Morrison",
-    "number": 6,
+    "number": 35,
     "positions": [
       "SF",
       "PF"
@@ -5114,7 +5114,7 @@
     "season": 2010
   },
   {
-    "entryId": "sam-bowie-trail-blazers-1985-all-decades",
+    "entryId": "sam-bowie-trail-blazers-1986-all-decades",
     "playerId": 211,
     "name": "Sam Bowie",
     "number": 31,
@@ -5128,18 +5128,18 @@
       "Nets",
       "Lakers"
     ],
-    "rating": 83,
+    "rating": 80,
     "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1985
+    "season": 1986
   },
   {
     "entryId": "nikoloz-tskitishvili-nuggets-2003-all-decades",
     "playerId": 212,
     "name": "Nikoloz Tskitishvili",
-    "number": 5,
+    "number": 22,
     "positions": [
       "SF",
       "PF"
@@ -5182,7 +5182,7 @@
     "entryId": "yaroslav-korolev-clippers-2007-all-decades",
     "playerId": 214,
     "name": "Yaroslav Korolev",
-    "number": 30,
+    "number": 8,
     "positions": [
       "SF"
     ],
@@ -5224,7 +5224,7 @@
     "entryId": "marcus-fizer-bulls-2003-all-decades",
     "playerId": 216,
     "name": "Marcus Fizer",
-    "number": 10,
+    "number": 21,
     "positions": [
       "PF",
       "C"
@@ -5246,7 +5246,7 @@
     "entryId": "dermarr-johnson-hawks-2002-all-decades",
     "playerId": 217,
     "name": "DerMarr Johnson",
-    "number": 4,
+    "number": 1,
     "positions": [
       "SF",
       "SG"
@@ -5290,7 +5290,7 @@
     "entryId": "ndudi-ebi-timberwolves-2005-all-decades",
     "playerId": 219,
     "name": "Ndudi Ebi",
-    "number": 5,
+    "number": 44,
     "positions": [
       "SG",
       "SF"
@@ -5377,7 +5377,7 @@
     "entryId": "ekpe-udoh-warriors-2012-all-decades",
     "playerId": 223,
     "name": "Ekpe Udoh",
-    "number": 20,
+    "number": 13,
     "positions": [
       "C",
       "PF"
@@ -5397,14 +5397,14 @@
     "season": 2012
   },
   {
-    "entryId": "bruno-caboclo-raptors-2017-all-decades",
+    "entryId": "bruno-caboclo-raptors-2015-all-decades",
     "playerId": 224,
     "name": "Bruno Caboclo",
     "number": 5,
     "positions": [
       "SF",
-      "PF",
-      "C"
+      "SG",
+      "PF"
     ],
     "era": "2010s",
     "team": "Raptors",
@@ -5412,18 +5412,18 @@
       "Raptors",
       "Rockets"
     ],
-    "rating": 61,
+    "rating": 53,
     "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2017
+    "season": 2015
   },
   {
     "entryId": "royce-white-kings-2014-all-decades",
     "playerId": 225,
     "name": "Royce White",
-    "number": 30,
+    "number": 35,
     "positions": [
       "PF"
     ],
@@ -5603,7 +5603,7 @@
     "entryId": "patrick-o-bryant-warriors-2007-all-decades",
     "playerId": 233,
     "name": "Patrick O'Bryant",
-    "number": 13,
+    "number": 26,
     "positions": [
       "C"
     ],
@@ -5668,7 +5668,7 @@
     "entryId": "kirk-haston-hornets-2002-all-decades",
     "playerId": 236,
     "name": "Kirk Haston",
-    "number": 44,
+    "number": 35,
     "positions": [
       "PF",
       "SF"
@@ -5712,7 +5712,7 @@
     "entryId": "chris-washburn-warriors-1987-all-decades",
     "playerId": 238,
     "name": "Chris Washburn",
-    "number": 20,
+    "number": 8,
     "positions": [
       "C"
     ],
@@ -5754,7 +5754,7 @@
     "entryId": "randy-white-mavericks-1994-all-decades",
     "playerId": 240,
     "name": "Randy White",
-    "number": 5,
+    "number": 52,
     "positions": [
       "PF"
     ],
@@ -5798,7 +5798,7 @@
     "entryId": "jonathan-bender-pacers-2003-all-decades",
     "playerId": 242,
     "name": "Jonathan Bender",
-    "number": 38,
+    "number": 24,
     "positions": [
       "SF",
       "PF"
@@ -5819,7 +5819,7 @@
     "entryId": "korleone-young-pistons-1999-all-decades",
     "playerId": 243,
     "name": "Korleone Young",
-    "number": 1,
+    "number": 45,
     "positions": [
       "SF",
       "PF"
@@ -5840,7 +5840,7 @@
     "entryId": "leon-smith-hawks-2002-all-decades",
     "playerId": 244,
     "name": "Leon Smith",
-    "number": 22,
+    "number": 41,
     "positions": [
       "C",
       "PF"
@@ -5910,7 +5910,7 @@
     "entryId": "marcus-banks-celtics-2005-all-decades",
     "playerId": 247,
     "name": "Marcus Banks",
-    "number": 3,
+    "number": 11,
     "positions": [
       "PG"
     ],
@@ -5933,7 +5933,7 @@
     "entryId": "trajan-langdon-cavaliers-2001-all-decades",
     "playerId": 248,
     "name": "Trajan Langdon",
-    "number": 3,
+    "number": 21,
     "positions": [
       "SG"
     ],
@@ -5953,7 +5953,7 @@
     "entryId": "luke-jackson-cavaliers-2005-all-decades",
     "playerId": 249,
     "name": "Luke Jackson",
-    "number": 32,
+    "number": 33,
     "positions": [
       "SF",
       "PF",
@@ -6064,7 +6064,7 @@
     "season": 2009
   },
   {
-    "entryId": "nate-archibald-royals-1972-all-decades",
+    "entryId": "nate-archibald-kings-1975-all-decades",
     "playerId": 254,
     "name": "Nate Archibald",
     "number": 1,
@@ -6072,19 +6072,21 @@
       "PG"
     ],
     "era": "1970s",
-    "team": "Royals",
+    "team": "Kings",
     "teams": [
-      "Royals",
+      "Kings",
       "Celtics"
     ],
     "rating": 89,
     "accolades": [
-      "All-NBA"
+      "Scoring Champ",
+      "3x All-NBA",
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1972
+    "season": 1975
   },
   {
     "entryId": "paul-arizin-warriors-1952-all-decades",
@@ -6490,7 +6492,7 @@
     "entryId": "lenny-wilkens-hawks-1968-all-decades",
     "playerId": 271,
     "name": "Lenny Wilkens",
-    "number": 19,
+    "number": 14,
     "positions": [
       "PG"
     ],
@@ -6654,7 +6656,7 @@
     "entryId": "mikal-bridges-suns-2022-all-decades",
     "playerId": 278,
     "name": "Mikal Bridges",
-    "number": 1,
+    "number": 25,
     "positions": [
       "SF",
       "SG"
@@ -6676,7 +6678,7 @@
     "season": 2022
   },
   {
-    "entryId": "og-anunoby-raptors-2021-all-decades",
+    "entryId": "og-anunoby-raptors-2024-all-decades",
     "playerId": 279,
     "name": "OG Anunoby",
     "number": 8,
@@ -6692,12 +6694,13 @@
     ],
     "rating": 83,
     "accolades": [
-      "Champion"
+      "Champion",
+      "All-Defense"
     ],
     "country": "USA",
     "rings": 1,
     "draftYear": null,
-    "season": 2021
+    "season": 2024
   },
   {
     "entryId": "jaren-jackson-jr-grizzlies-2023-all-decades",
@@ -6728,7 +6731,7 @@
     "entryId": "lauri-markkanen-bulls-2019-all-decades",
     "playerId": 281,
     "name": "Lauri Markkanen",
-    "number": 23,
+    "number": 24,
     "positions": [
       "PF",
       "C",
@@ -6776,7 +6779,7 @@
     "entryId": "derrick-white-spurs-2019-all-decades",
     "playerId": 283,
     "name": "Derrick White",
-    "number": 9,
+    "number": 4,
     "positions": [
       "PG",
       "SG"
@@ -7051,7 +7054,7 @@
     "entryId": "alex-caruso-lakers-2020-all-decades",
     "playerId": 295,
     "name": "Alex Caruso",
-    "number": 6,
+    "number": 4,
     "positions": [
       "PG",
       "SG"
@@ -7073,7 +7076,7 @@
     "season": 2020
   },
   {
-    "entryId": "aaron-gordon-magic-2018-all-decades",
+    "entryId": "aaron-gordon-magic-2021-all-decades",
     "playerId": 296,
     "name": "Aaron Gordon",
     "number": 50,
@@ -7081,18 +7084,18 @@
       "PF",
       "SF"
     ],
-    "era": "2010s",
+    "era": "2020s",
     "team": "Magic",
     "teams": [
       "Magic",
       "Nuggets"
     ],
-    "rating": 82,
+    "rating": 77,
     "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2018
+    "season": 2021
   },
   {
     "entryId": "jarrett-allen-nets-2020-all-decades",
@@ -7389,7 +7392,7 @@
     "entryId": "dyson-daniels-pelicans-2024-all-decades",
     "playerId": 310,
     "name": "Dyson Daniels",
-    "number": 0,
+    "number": 11,
     "positions": [
       "PG",
       "SG"
@@ -7495,7 +7498,7 @@
     "entryId": "jabari-smith-jr-rockets-2025-all-decades",
     "playerId": 315,
     "name": "Jabari Smith Jr.",
-    "number": 1,
+    "number": 10,
     "positions": [
       "PF",
       "C"
@@ -7797,13 +7800,13 @@
     "season": 1950
   },
   {
-    "entryId": "jack-twyman-royals-1957-all-decades",
+    "entryId": "jack-twyman-royals-1958-all-decades",
     "playerId": 328,
     "name": "Jack Twyman",
     "number": 27,
     "positions": [
-      "SG",
-      "SF"
+      "SF",
+      "SG"
     ],
     "era": "1950s",
     "team": "Royals",
@@ -7812,12 +7815,12 @@
     ],
     "rating": 86,
     "accolades": [
-      "All-Star"
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1957
+    "season": 1958
   },
   {
     "entryId": "tom-heinsohn-celtics-1961-all-decades",
@@ -7848,7 +7851,7 @@
     "entryId": "cliff-hagan-hawks-1958-all-decades",
     "playerId": 330,
     "name": "Cliff Hagan",
-    "number": 9,
+    "number": 16,
     "positions": [
       "SF",
       "SG"
@@ -7997,7 +8000,7 @@
     "entryId": "victor-oladipo-magic-2016-all-decades",
     "playerId": 336,
     "name": "Victor Oladipo",
-    "number": 4,
+    "number": 5,
     "positions": [
       "SG",
       "PG"
@@ -8100,7 +8103,7 @@
     "entryId": "eric-bledsoe-clippers-2013-all-decades",
     "playerId": 340,
     "name": "Eric Bledsoe",
-    "number": 2,
+    "number": 12,
     "positions": [
       "PG",
       "SG"
@@ -8249,7 +8252,7 @@
     "entryId": "jamaal-wilkes-warriors-1976-all-decades",
     "playerId": 346,
     "name": "Jamaal Wilkes",
-    "number": 52,
+    "number": 41,
     "positions": [
       "SF"
     ],
@@ -8394,7 +8397,7 @@
     "entryId": "larry-foust-pistons-1955-all-decades",
     "playerId": 352,
     "name": "Larry Foust",
-    "number": 10,
+    "number": 16,
     "positions": [
       "C"
     ],
@@ -8442,7 +8445,7 @@
     "entryId": "bobby-wanzer-royals-1952-all-decades",
     "playerId": 354,
     "name": "Bobby Wanzer",
-    "number": 6,
+    "number": 9,
     "positions": [
       "SG",
       "PG"
@@ -8467,7 +8470,7 @@
     "entryId": "bob-houbregs-hawks-1954-all-decades",
     "playerId": 355,
     "name": "Bob Houbregs",
-    "number": 25,
+    "number": 10,
     "positions": [
       "C",
       "PF"
@@ -8675,12 +8678,13 @@
     "season": 1993
   },
   {
-    "entryId": "jamal-mashburn-mavericks-1995-all-decades",
+    "entryId": "jamal-mashburn-mavericks-1997-all-decades",
     "playerId": 364,
     "name": "Jamal Mashburn",
     "number": 24,
     "positions": [
       "SF",
+      "PF",
       "SG"
     ],
     "era": "1990s",
@@ -8690,12 +8694,12 @@
       "Heat",
       "Hornets"
     ],
-    "rating": 81,
+    "rating": 79,
     "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1995
+    "season": 1997
   },
   {
     "entryId": "cedric-ceballos-suns-1994-all-decades",
@@ -8723,7 +8727,7 @@
     "entryId": "nick-van-exel-lakers-1998-all-decades",
     "playerId": 366,
     "name": "Nick Van Exel",
-    "number": 31,
+    "number": 9,
     "positions": [
       "PG",
       "SG"
@@ -8945,7 +8949,7 @@
     "entryId": "derrick-mckey-supersonics-1993-all-decades",
     "playerId": 375,
     "name": "Derrick McKey",
-    "number": 9,
+    "number": 31,
     "positions": [
       "SF",
       "PF"
@@ -8993,7 +8997,7 @@
     "entryId": "caron-butler-heat-2003-all-decades",
     "playerId": 377,
     "name": "Caron Butler",
-    "number": 3,
+    "number": 4,
     "positions": [
       "SF",
       "SG"
@@ -9046,7 +9050,7 @@
     "entryId": "mike-miller-magic-2002-all-decades",
     "playerId": 379,
     "name": "Mike Miller",
-    "number": 33,
+    "number": 50,
     "positions": [
       "SF",
       "SG"
@@ -9075,7 +9079,7 @@
     "entryId": "tyson-chandler-bulls-2005-all-decades",
     "playerId": 380,
     "name": "Tyson Chandler",
-    "number": 6,
+    "number": 3,
     "positions": [
       "C",
       "PF"
@@ -9307,7 +9311,7 @@
     "entryId": "jr-smith-hornets-2006-all-decades",
     "playerId": 389,
     "name": "JR Smith",
-    "number": 5,
+    "number": 23,
     "positions": [
       "SG",
       "SF"
@@ -9359,7 +9363,7 @@
     "entryId": "nick-young-wizards-2011-all-decades",
     "playerId": 391,
     "name": "Nick Young",
-    "number": 0,
+    "number": 1,
     "positions": [
       "SG",
       "SF"
@@ -9384,7 +9388,7 @@
     "entryId": "isaiah-thomas-kings-2014-all-decades",
     "playerId": 392,
     "name": "Isaiah Thomas",
-    "number": 4,
+    "number": 22,
     "positions": [
       "PG"
     ],
@@ -9412,7 +9416,7 @@
     "entryId": "jerami-grant-76ers-2016-all-decades",
     "playerId": 393,
     "name": "Jerami Grant",
-    "number": 9,
+    "number": 39,
     "positions": [
       "PF",
       "SF"
@@ -9438,7 +9442,7 @@
     "entryId": "derrick-jones-jr-suns-2017-all-decades",
     "playerId": 394,
     "name": "Derrick Jones Jr.",
-    "number": 5,
+    "number": 10,
     "positions": [
       "SF",
       "SG",
@@ -9465,7 +9469,7 @@
     "entryId": "herb-jones-pelicans-2024-all-decades",
     "playerId": 395,
     "name": "Herb Jones",
-    "number": 4,
+    "number": 5,
     "positions": [
       "SF",
       "PF"
@@ -9609,7 +9613,7 @@
     "entryId": "jimmer-fredette-kings-2014-all-decades",
     "playerId": 401,
     "name": "Jimmer Fredette",
-    "number": 16,
+    "number": 7,
     "positions": [
       "SG",
       "PG"
@@ -9634,7 +9638,7 @@
     "entryId": "brian-scalabrine-nets-2005-all-decades",
     "playerId": 402,
     "name": "Brian Scalabrine",
-    "number": 24,
+    "number": 21,
     "positions": [
       "PF",
       "SF"
@@ -9730,7 +9734,7 @@
     "entryId": "boris-diaw-hawks-2005-all-decades",
     "playerId": 406,
     "name": "Boris Diaw",
-    "number": 33,
+    "number": 13,
     "positions": [
       "SG",
       "SF",
@@ -9756,7 +9760,7 @@
     "entryId": "matt-bonner-raptors-2006-all-decades",
     "playerId": 407,
     "name": "Matt Bonner",
-    "number": 15,
+    "number": 16,
     "positions": [
       "PF",
       "SF",
@@ -9779,7 +9783,7 @@
     "entryId": "boban-marjanovic-spurs-2016-all-decades",
     "playerId": 408,
     "name": "Boban Marjanovic",
-    "number": 51,
+    "number": 40,
     "positions": [
       "C"
     ],
@@ -9825,7 +9829,7 @@
     "entryId": "bobby-portis-bulls-2018-all-decades",
     "playerId": 410,
     "name": "Bobby Portis",
-    "number": 9,
+    "number": 5,
     "positions": [
       "PF",
       "C"
@@ -9849,7 +9853,7 @@
     "entryId": "pat-beverley-rockets-2017-all-decades",
     "playerId": 411,
     "name": "Pat Beverley",
-    "number": 21,
+    "number": 2,
     "positions": [
       "SG",
       "PG"
@@ -10034,7 +10038,7 @@
     "entryId": "onyeka-okongwu-hawks-2025-all-decades",
     "playerId": 419,
     "name": "Onyeka Okongwu",
-    "number": 21,
+    "number": 17,
     "positions": [
       "C",
       "PF"
@@ -10118,7 +10122,7 @@
     "season": 2022
   },
   {
-    "entryId": "daniel-gafford-bulls-2020-all-decades",
+    "entryId": "daniel-gafford-bulls-2021-all-decades",
     "playerId": 423,
     "name": "Daniel Gafford",
     "number": 21,
@@ -10132,12 +10136,12 @@
       "Wizards",
       "Mavericks"
     ],
-    "rating": 67,
+    "rating": 77,
     "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2020
+    "season": 2021
   },
   {
     "entryId": "bob-love-bulls-1971-all-decades",
@@ -10273,14 +10277,14 @@
     "season": 1987
   },
   {
-    "entryId": "rod-strickland-knicks-1989-all-decades",
+    "entryId": "rod-strickland-knicks-1990-all-decades",
     "playerId": 429,
     "name": "Rod Strickland",
     "number": 1,
     "positions": [
       "PG"
     ],
-    "era": "1980s",
+    "era": "1990s",
     "team": "Knicks",
     "teams": [
       "Knicks",
@@ -10293,12 +10297,12 @@
       "Raptors",
       "Rockets"
     ],
-    "rating": 80,
+    "rating": 83,
     "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1989
+    "season": 1990
   },
   {
     "entryId": "dana-barros-supersonics-1992-all-decades",
@@ -10482,7 +10486,7 @@
     "entryId": "dwight-powell-celtics-2015-all-decades",
     "playerId": 437,
     "name": "Dwight Powell",
-    "number": 7,
+    "number": 8,
     "positions": [
       "PF",
       "C"
@@ -10504,7 +10508,7 @@
     "entryId": "enes-freedom-jazz-2015-all-decades",
     "playerId": 438,
     "name": "Enes Freedom",
-    "number": 11,
+    "number": 34,
     "positions": [
       "C",
       "PF"
@@ -10554,7 +10558,7 @@
     "entryId": "goran-dragic-suns-2014-all-decades",
     "playerId": 440,
     "name": "Goran Dragic",
-    "number": 7,
+    "number": 1,
     "positions": [
       "SG",
       "PG"
@@ -10610,7 +10614,7 @@
     "entryId": "malik-monk-hornets-2021-all-decades",
     "playerId": 442,
     "name": "Malik Monk",
-    "number": 5,
+    "number": 1,
     "positions": [
       "SG",
       "SF",
@@ -10634,7 +10638,7 @@
     "entryId": "kelly-oubre-jr-wizards-2019-all-decades",
     "playerId": 443,
     "name": "Kelly Oubre Jr.",
-    "number": 12,
+    "number": 3,
     "positions": [
       "SF",
       "PF",
@@ -10685,7 +10689,7 @@
     "entryId": "gary-trent-jr-trail-blazers-2020-all-decades",
     "playerId": 445,
     "name": "Gary Trent Jr.",
-    "number": 33,
+    "number": 2,
     "positions": [
       "SF",
       "SG"
@@ -10729,7 +10733,7 @@
     "entryId": "terry-rozier-celtics-2018-all-decades",
     "playerId": 447,
     "name": "Terry Rozier",
-    "number": 3,
+    "number": 12,
     "positions": [
       "PG",
       "SG"
@@ -10776,7 +10780,7 @@
     "entryId": "reggie-jackson-thunder-2015-all-decades",
     "playerId": 449,
     "name": "Reggie Jackson",
-    "number": 1,
+    "number": 15,
     "positions": [
       "PG",
       "SG"
@@ -10845,7 +10849,7 @@
     "entryId": "bogdan-bogdanovic-kings-2020-all-decades",
     "playerId": 452,
     "name": "Bogdan Bogdanovic",
-    "number": 13,
+    "number": 8,
     "positions": [
       "SG",
       "SF"
@@ -10917,7 +10921,7 @@
     "entryId": "joe-ingles-jazz-2018-all-decades",
     "playerId": 455,
     "name": "Joe Ingles",
-    "number": 7,
+    "number": 2,
     "positions": [
       "SF",
       "PF",
@@ -10967,7 +10971,7 @@
     "entryId": "mason-plumlee-nets-2015-all-decades",
     "playerId": 457,
     "name": "Mason Plumlee",
-    "number": 24,
+    "number": 1,
     "positions": [
       "C",
       "PF"
@@ -11021,7 +11025,7 @@
     "entryId": "t-j-mcconnell-76ers-2018-all-decades",
     "playerId": 459,
     "name": "T.J. McConnell",
-    "number": 9,
+    "number": 12,
     "positions": [
       "PG"
     ],
@@ -11039,17 +11043,17 @@
     "season": 2018
   },
   {
-    "entryId": "ish-smith-rockets-2011-all-decades",
+    "entryId": "ish-smith-nuggets-2023-all-decades",
     "playerId": 460,
     "name": "Ish Smith",
     "number": 14,
     "positions": [
       "PG"
     ],
-    "era": "2010s",
-    "team": "Rockets",
+    "era": "2020s",
+    "team": "Nuggets",
     "teams": [
-      "Rockets",
+      "Nuggets",
       "Grizzlies",
       "Warriors",
       "Magic",
@@ -11061,12 +11065,14 @@
       "Hornets",
       "Pistons"
     ],
-    "rating": 54,
-    "accolades": [],
+    "rating": 50,
+    "accolades": [
+      "Champion"
+    ],
     "country": "USA",
-    "rings": 0,
+    "rings": 1,
     "draftYear": null,
-    "season": 2011
+    "season": 2023
   },
   {
     "entryId": "spud-webb-hawks-1986-all-decades",
@@ -11118,7 +11124,7 @@
     "entryId": "manute-bol-bullets-1986-all-decades",
     "playerId": 463,
     "name": "Manute Bol",
-    "number": 11,
+    "number": 10,
     "positions": [
       "C"
     ],
@@ -11191,7 +11197,7 @@
     "entryId": "anthony-mason-nets-1990-all-decades",
     "playerId": 466,
     "name": "Anthony Mason",
-    "number": 14,
+    "number": 42,
     "positions": [
       "PF",
       "SF"
@@ -11216,7 +11222,7 @@
     "entryId": "john-starks-warriors-1999-all-decades",
     "playerId": 467,
     "name": "John Starks",
-    "number": 3,
+    "number": 9,
     "positions": [
       "SG",
       "PG"
@@ -11419,7 +11425,7 @@
     "entryId": "bryon-russell-jazz-1999-all-decades",
     "playerId": 475,
     "name": "Bryon Russell",
-    "number": 7,
+    "number": 3,
     "positions": [
       "SF"
     ],
@@ -11442,7 +11448,7 @@
     "entryId": "robert-pack-trail-blazers-1992-all-decades",
     "playerId": 476,
     "name": "Robert Pack",
-    "number": 6,
+    "number": 14,
     "positions": [
       "PG"
     ],
@@ -11463,15 +11469,15 @@
     "season": 1992
   },
   {
-    "entryId": "lindsey-hunter-pistons-1999-all-decades",
+    "entryId": "lindsey-hunter-pistons-2004-all-decades",
     "playerId": 477,
     "name": "Lindsey Hunter",
     "number": 10,
     "positions": [
-      "PG",
-      "SG"
+      "SG",
+      "PG"
     ],
-    "era": "1990s",
+    "era": "2000s",
     "team": "Pistons",
     "teams": [
       "Pistons",
@@ -11480,12 +11486,14 @@
       "Lakers",
       "Bulls"
     ],
-    "rating": 82,
-    "accolades": [],
+    "rating": 74,
+    "accolades": [
+      "2x Champion"
+    ],
     "country": "USA",
-    "rings": 0,
+    "rings": 2,
     "draftYear": null,
-    "season": 1999
+    "season": 2004
   },
   {
     "entryId": "kurt-thomas-heat-1996-all-decades",
@@ -11568,7 +11576,7 @@
     "entryId": "travis-best-pacers-2001-all-decades",
     "playerId": 481,
     "name": "Travis Best",
-    "number": 6,
+    "number": 4,
     "positions": [
       "PG"
     ],
@@ -11724,7 +11732,7 @@
     "entryId": "tyrone-hill-warriors-1993-all-decades",
     "playerId": 487,
     "name": "Tyrone Hill",
-    "number": 11,
+    "number": 32,
     "positions": [
       "C",
       "PF"
@@ -11774,7 +11782,7 @@
     "entryId": "anthony-peeler-lakers-1996-all-decades",
     "playerId": 489,
     "name": "Anthony Peeler",
-    "number": 15,
+    "number": 1,
     "positions": [
       "SG"
     ],
@@ -11851,7 +11859,7 @@
     "entryId": "brent-barry-clippers-1996-all-decades",
     "playerId": 492,
     "name": "Brent Barry",
-    "number": 17,
+    "number": 31,
     "positions": [
       "SG",
       "SF"
@@ -11877,7 +11885,7 @@
     "entryId": "derek-anderson-cavaliers-1998-all-decades",
     "playerId": 493,
     "name": "Derek Anderson",
-    "number": 1,
+    "number": 23,
     "positions": [
       "SF",
       "SG",
@@ -11929,7 +11937,7 @@
     "entryId": "donyell-marshall-timberwolves-1995-all-decades",
     "playerId": 495,
     "name": "Donyell Marshall",
-    "number": 42,
+    "number": 3,
     "positions": [
       "SF",
       "PF"
@@ -11982,7 +11990,7 @@
     "entryId": "chris-gatling-warriors-1995-all-decades",
     "playerId": 497,
     "name": "Chris Gatling",
-    "number": 35,
+    "number": 25,
     "positions": [
       "PF",
       "C"
@@ -12009,7 +12017,7 @@
     "entryId": "chris-mills-cavaliers-1997-all-decades",
     "playerId": 498,
     "name": "Chris Mills",
-    "number": 20,
+    "number": 24,
     "positions": [
       "SF",
       "PF"
@@ -12163,7 +12171,7 @@
     "entryId": "brad-miller-hornets-1999-all-decades",
     "playerId": 504,
     "name": "Brad Miller",
-    "number": 52,
+    "number": 40,
     "positions": [
       "C",
       "PF"
@@ -12266,7 +12274,7 @@
     "entryId": "robin-lopez-suns-2010-all-decades",
     "playerId": 508,
     "name": "Robin Lopez",
-    "number": 8,
+    "number": 15,
     "positions": [
       "C"
     ],
@@ -12294,7 +12302,7 @@
     "entryId": "nerlens-noel-76ers-2017-all-decades",
     "playerId": 509,
     "name": "Nerlens Noel",
-    "number": 3,
+    "number": 4,
     "positions": [
       "C",
       "PF"
@@ -12389,7 +12397,7 @@
     "entryId": "kyle-kuzma-lakers-2018-all-decades",
     "playerId": 513,
     "name": "Kyle Kuzma",
-    "number": 33,
+    "number": 0,
     "positions": [
       "PF",
       "SF"

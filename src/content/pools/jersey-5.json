@@ -268,7 +268,7 @@
     "season": 2007
   },
   {
-    "entryId": "jr-smith-hornets-2006-jersey-5",
+    "entryId": "jr-smith-cavaliers-2016-jersey-5",
     "playerId": 389,
     "name": "JR Smith",
     "number": 5,
@@ -276,20 +276,23 @@
       "SG",
       "SF"
     ],
-    "era": "2000s",
-    "team": "Hornets",
+    "era": "2010s",
+    "team": "Cavaliers",
     "teams": [
+      "Cavaliers",
       "Hornets",
       "Nuggets",
       "Knicks",
-      "Cavaliers",
       "Lakers"
     ],
-    "rating": 69,
-    "accolades": [],
+    "rating": 84,
+    "accolades": [
+      "Champion",
+      "Sixth Man of the Year"
+    ],
     "country": "USA",
-    "rings": 0,
-    "season": 2006
+    "rings": 1,
+    "season": 2016
   },
   {
     "entryId": "herbert-jones-pelicans-2024-jersey-5",
@@ -336,7 +339,7 @@
     "entryId": "malik-monk-hornets-2021-jersey-5",
     "playerId": 442,
     "name": "Malik Monk",
-    "number": 5,
+    "number": 1,
     "positions": [
       "SG",
       "SF",
@@ -356,31 +359,31 @@
     "season": 2021
   },
   {
-    "entryId": "robert-horry-rockets-1996-jersey-5",
+    "entryId": "robert-horry-lakers-2002-jersey-5",
     "playerId": 112,
     "name": "Robert Horry",
     "number": 5,
     "positions": [
-      "SF",
-      "PF"
+      "PF",
+      "SF"
     ],
-    "era": "1990s",
-    "team": "Rockets",
+    "era": "2000s",
+    "team": "Lakers",
     "teams": [
-      "Rockets",
       "Lakers",
+      "Rockets",
       "Spurs"
     ],
     "rating": 87,
     "accolades": [
-      "2x Champion"
+      "5x Champion"
     ],
     "country": "USA",
-    "rings": 2,
-    "season": 1996
+    "rings": 5,
+    "season": 2002
   },
   {
-    "entryId": "j-r-smith-nuggets-2009-jersey-5",
+    "entryId": "j-r-smith-nuggets-2010-jersey-5",
     "playerId": 123,
     "name": "J.R. Smith",
     "number": 5,
@@ -388,18 +391,18 @@
       "SG",
       "SF"
     ],
-    "era": "2000s",
+    "era": "2010s",
     "team": "Nuggets",
     "teams": [
       "Nuggets",
       "Knicks",
       "Cavaliers"
     ],
-    "rating": 88,
+    "rating": 82,
     "accolades": [],
     "country": "USA",
     "rings": 0,
-    "season": 2009
+    "season": 2010
   },
   {
     "entryId": "kevon-looney-warriors-2023-jersey-5",
@@ -424,7 +427,7 @@
     "season": 2023
   },
   {
-    "entryId": "derrick-jones-jr-suns-2017-jersey-5",
+    "entryId": "derrick-jones-jr-suns-2018-jersey-5",
     "playerId": 394,
     "name": "Derrick Jones Jr.",
     "number": 5,
@@ -443,11 +446,11 @@
       "Mavericks",
       "Clippers"
     ],
-    "rating": 67,
+    "rating": 59,
     "accolades": [],
     "country": "USA",
     "rings": 0,
-    "season": 2017
+    "season": 2018
   },
   {
     "entryId": "kwame-brown-wizards-2004-jersey-5",
@@ -478,7 +481,7 @@
     "entryId": "nikoloz-tskitishvili-nuggets-2003-jersey-5",
     "playerId": 212,
     "name": "Nikoloz Tskitishvili",
-    "number": 5,
+    "number": 22,
     "positions": [
       "SF",
       "PF"
@@ -500,7 +503,7 @@
     "entryId": "randy-white-mavericks-1994-jersey-5",
     "playerId": 240,
     "name": "Randy White",
-    "number": 5,
+    "number": 52,
     "positions": [
       "PF"
     ],
@@ -519,7 +522,7 @@
     "entryId": "ndudi-ebi-timberwolves-2005-jersey-5",
     "playerId": 219,
     "name": "Ndudi Ebi",
-    "number": 5,
+    "number": 44,
     "positions": [
       "SG",
       "SF"
@@ -559,14 +562,14 @@
     "season": 2001
   },
   {
-    "entryId": "bruno-caboclo-raptors-2017-jersey-5",
+    "entryId": "bruno-caboclo-raptors-2015-jersey-5",
     "playerId": 224,
     "name": "Bruno Caboclo",
     "number": 5,
     "positions": [
       "SF",
-      "PF",
-      "C"
+      "SG",
+      "PF"
     ],
     "era": "2010s",
     "team": "Raptors",
@@ -574,10 +577,10 @@
       "Raptors",
       "Rockets"
     ],
-    "rating": 61,
+    "rating": 53,
     "accolades": [],
     "country": "USA",
     "rings": 0,
-    "season": 2017
+    "season": 2015
   }
 ]

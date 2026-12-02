@@ -160,7 +160,7 @@
     "entryId": "jason-kidd-suns-1999-suns-legends",
     "playerId": 74,
     "name": "Jason Kidd",
-    "number": 5,
+    "number": 32,
     "positions": [
       "PG"
     ],
@@ -261,7 +261,7 @@
     "season": 2005
   },
   {
-    "entryId": "amar-e-stoudemire-suns-2005-suns-legends",
+    "entryId": "amar-e-stoudemire-suns-2007-suns-legends",
     "playerId": 82,
     "name": "Amar'e Stoudemire",
     "number": 1,
@@ -275,16 +275,16 @@
       "Suns",
       "Knicks"
     ],
-    "rating": 90,
+    "rating": 89,
     "accolades": [
-      "All-NBA",
+      "2x All-NBA",
       "Rookie of the Year",
-      "All-Star"
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2005
+    "season": 2007
   },
   {
     "entryId": "kevin-johnson-suns-1990-suns-legends",
@@ -441,7 +441,7 @@
     "entryId": "marcus-morris-suns-2014-suns-legends",
     "playerId": 148,
     "name": "Marcus Morris",
-    "number": 13,
+    "number": 15,
     "positions": [
       "SF",
       "PF"
@@ -558,7 +558,7 @@
     "entryId": "wesley-johnson-suns-2013-suns-legends",
     "playerId": 227,
     "name": "Wesley Johnson",
-    "number": 4,
+    "number": 2,
     "positions": [
       "SF",
       "SG"
@@ -629,7 +629,7 @@
     "entryId": "marcus-banks-suns-2007-suns-legends",
     "playerId": 247,
     "name": "Marcus Banks",
-    "number": 3,
+    "number": 2,
     "positions": [
       "PG"
     ],
@@ -652,7 +652,7 @@
     "entryId": "mikal-bridges-suns-2022-suns-legends",
     "playerId": 278,
     "name": "Mikal Bridges",
-    "number": 1,
+    "number": 25,
     "positions": [
       "SF",
       "SG"
@@ -797,7 +797,7 @@
     "entryId": "antonio-mcdyess-suns-1998-suns-legends",
     "playerId": 373,
     "name": "Antonio McDyess",
-    "number": 24,
+    "number": 34,
     "positions": [
       "PF",
       "C"
@@ -851,7 +851,7 @@
     "entryId": "tyson-chandler-suns-2017-suns-legends",
     "playerId": 380,
     "name": "Tyson Chandler",
-    "number": 6,
+    "number": 4,
     "positions": [
       "C"
     ],
@@ -932,7 +932,7 @@
     "entryId": "isaiah-thomas-suns-2015-suns-legends",
     "playerId": 392,
     "name": "Isaiah Thomas",
-    "number": 4,
+    "number": 3,
     "positions": [
       "PG"
     ],
@@ -960,7 +960,7 @@
     "entryId": "derrick-jones-jr-suns-2017-suns-legends",
     "playerId": 394,
     "name": "Derrick Jones Jr.",
-    "number": 5,
+    "number": 10,
     "positions": [
       "SF",
       "SG",
@@ -987,7 +987,7 @@
     "entryId": "michael-beasley-suns-2013-suns-legends",
     "playerId": 400,
     "name": "Michael Beasley",
-    "number": 30,
+    "number": 0,
     "positions": [
       "SF",
       "PF"
@@ -1014,7 +1014,7 @@
     "entryId": "jimmer-fredette-suns-2019-suns-legends",
     "playerId": 401,
     "name": "Jimmer Fredette",
-    "number": 16,
+    "number": 32,
     "positions": [
       "SG",
       "PG",
@@ -1066,7 +1066,7 @@
     "entryId": "boris-diaw-suns-2006-suns-legends",
     "playerId": 406,
     "name": "Boris Diaw",
-    "number": 33,
+    "number": 3,
     "positions": [
       "PF",
       "C",
@@ -1094,7 +1094,7 @@
     "entryId": "danny-manning-suns-1998-suns-legends",
     "playerId": 431,
     "name": "Danny Manning",
-    "number": 5,
+    "number": 15,
     "positions": [
       "PF",
       "C",
@@ -1147,7 +1147,7 @@
     "entryId": "cliff-robinson-suns-1999-suns-legends",
     "playerId": 433,
     "name": "Cliff Robinson",
-    "number": 3,
+    "number": 30,
     "positions": [
       "SF",
       "PF"
@@ -1197,7 +1197,7 @@
     "entryId": "xavier-mcdaniel-suns-1991-suns-legends",
     "playerId": 436,
     "name": "Xavier McDaniel",
-    "number": 34,
+    "number": 35,
     "positions": [
       "SF",
       "PF"
@@ -1223,7 +1223,7 @@
     "entryId": "ricky-rubio-suns-2020-suns-legends",
     "playerId": 439,
     "name": "Ricky Rubio",
-    "number": 9,
+    "number": 11,
     "positions": [
       "PG"
     ],
@@ -1247,7 +1247,7 @@
     "entryId": "goran-dragic-suns-2014-suns-legends",
     "playerId": 440,
     "name": "Goran Dragic",
-    "number": 7,
+    "number": 1,
     "positions": [
       "SG",
       "PG"
@@ -1277,7 +1277,7 @@
     "entryId": "kelly-oubre-jr-suns-2020-suns-legends",
     "playerId": 443,
     "name": "Kelly Oubre Jr.",
-    "number": 12,
+    "number": 3,
     "positions": [
       "SF",
       "PF",
@@ -1303,7 +1303,7 @@
     "entryId": "richaun-holmes-suns-2019-suns-legends",
     "playerId": 456,
     "name": "Richaun Holmes",
-    "number": 22,
+    "number": 21,
     "positions": [
       "C",
       "PF"
@@ -1357,7 +1357,7 @@
     "entryId": "ish-smith-suns-2014-suns-legends",
     "playerId": 460,
     "name": "Ish Smith",
-    "number": 14,
+    "number": 3,
     "positions": [
       "PG"
     ],
@@ -1514,7 +1514,7 @@
     "entryId": "javale-mcgee-suns-2022-suns-legends",
     "playerId": 507,
     "name": "JaVale McGee",
-    "number": 34,
+    "number": 0,
     "positions": [
       "C"
     ],
@@ -1543,7 +1543,7 @@
     "entryId": "robin-lopez-suns-2010-suns-legends",
     "playerId": 508,
     "name": "Robin Lopez",
-    "number": 8,
+    "number": 15,
     "positions": [
       "C"
     ],
@@ -1593,7 +1593,7 @@
     "entryId": "miles-bridges-suns-2027-suns-legends",
     "playerId": 446,
     "name": "Miles Bridges",
-    "number": 0,
+    "number": 22,
     "positions": [
       "PF",
       "C",
@@ -1616,7 +1616,7 @@
     "entryId": "dillon-brooks-suns-2026-suns-legends",
     "playerId": 512,
     "name": "Dillon Brooks",
-    "number": 24,
+    "number": 3,
     "positions": [
       "SF",
       "PF",

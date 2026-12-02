@@ -886,7 +886,7 @@
     "entryId": "dwight-howard-lakers-2020-champions",
     "playerId": 57,
     "name": "Dwight Howard",
-    "number": 12,
+    "number": 39,
     "positions": [
       "C"
     ],
@@ -1804,7 +1804,7 @@
     "entryId": "lenny-wilkens-hawks-1968-champions",
     "playerId": 271,
     "name": "Lenny Wilkens",
-    "number": 19,
+    "number": 14,
     "positions": [
       "PG"
     ],
@@ -2632,7 +2632,7 @@
     "entryId": "derek-anderson-heat-2006-champions",
     "playerId": 493,
     "name": "Derek Anderson",
-    "number": 13,
+    "number": 8,
     "positions": [
       "SG",
       "SF",
@@ -2852,7 +2852,7 @@
     "entryId": "kyle-kuzma-lakers-2020-champions",
     "playerId": 513,
     "name": "Kyle Kuzma",
-    "number": 33,
+    "number": 0,
     "positions": [
       "PF",
       "SF"

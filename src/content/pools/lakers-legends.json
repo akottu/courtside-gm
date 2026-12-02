@@ -182,7 +182,7 @@
     "entryId": "karl-malone-lakers-2004-lakers-legends",
     "playerId": 22,
     "name": "Karl Malone",
-    "number": 32,
+    "number": 11,
     "positions": [
       "PF"
     ],
@@ -640,7 +640,7 @@
     "entryId": "jordan-clarkson-lakers-2015-lakers-legends",
     "playerId": 159,
     "name": "Jordan Clarkson",
-    "number": 0,
+    "number": 6,
     "positions": [
       "PG",
       "SG"
@@ -713,7 +713,7 @@
     "entryId": "marc-gasol-lakers-2021-lakers-legends",
     "playerId": 186,
     "name": "Marc Gasol",
-    "number": 33,
+    "number": 14,
     "positions": [
       "C"
     ],
@@ -739,7 +739,7 @@
     "entryId": "vlade-divac-lakers-1994-lakers-legends",
     "playerId": 193,
     "name": "Vlade Divac",
-    "number": 21,
+    "number": 12,
     "positions": [
       "C"
     ],
@@ -760,7 +760,7 @@
     "entryId": "larry-nance-jr-lakers-2018-lakers-legends",
     "playerId": 201,
     "name": "Larry Nance Jr.",
-    "number": 22,
+    "number": 7,
     "positions": [
       "C",
       "PF"
@@ -784,7 +784,7 @@
     "entryId": "kwame-brown-lakers-2007-lakers-legends",
     "playerId": 203,
     "name": "Kwame Brown",
-    "number": 5,
+    "number": 54,
     "positions": [
       "C",
       "PF"
@@ -856,7 +856,7 @@
     "entryId": "wesley-johnson-lakers-2015-lakers-legends",
     "playerId": 227,
     "name": "Wesley Johnson",
-    "number": 4,
+    "number": 11,
     "positions": [
       "SF",
       "SG"
@@ -1001,7 +1001,7 @@
     "entryId": "alex-caruso-lakers-2020-lakers-legends",
     "playerId": 295,
     "name": "Alex Caruso",
-    "number": 6,
+    "number": 4,
     "positions": [
       "PG",
       "SG"
@@ -1071,7 +1071,7 @@
     "entryId": "montrezl-harrell-lakers-2021-lakers-legends",
     "playerId": 342,
     "name": "Montrezl Harrell",
-    "number": 5,
+    "number": 15,
     "positions": [
       "C",
       "PF"
@@ -1099,7 +1099,7 @@
     "entryId": "spencer-haywood-lakers-1980-lakers-legends",
     "playerId": 343,
     "name": "Spencer Haywood",
-    "number": 24,
+    "number": 31,
     "positions": [
       "PF",
       "C"
@@ -1151,7 +1151,7 @@
     "entryId": "larry-foust-lakers-1958-lakers-legends",
     "playerId": 352,
     "name": "Larry Foust",
-    "number": 10,
+    "number": 14,
     "positions": [
       "C"
     ],
@@ -1225,7 +1225,7 @@
     "entryId": "nick-van-exel-lakers-1998-lakers-legends",
     "playerId": 366,
     "name": "Nick Van Exel",
-    "number": 31,
+    "number": 9,
     "positions": [
       "PG",
       "SG"
@@ -1278,7 +1278,7 @@
     "entryId": "caron-butler-lakers-2005-lakers-legends",
     "playerId": 377,
     "name": "Caron Butler",
-    "number": 3,
+    "number": 1,
     "positions": [
       "SF",
       "SG"
@@ -1333,7 +1333,7 @@
     "entryId": "tyson-chandler-lakers-2019-lakers-legends",
     "playerId": 380,
     "name": "Tyson Chandler",
-    "number": 6,
+    "number": 5,
     "positions": [
       "C"
     ],
@@ -1363,7 +1363,7 @@
     "entryId": "jr-smith-lakers-2020-lakers-legends",
     "playerId": 389,
     "name": "JR Smith",
-    "number": 5,
+    "number": 21,
     "positions": [
       "SG",
       "SF"
@@ -1391,7 +1391,7 @@
     "entryId": "lance-stephenson-lakers-2019-lakers-legends",
     "playerId": 390,
     "name": "Lance Stephenson",
-    "number": 1,
+    "number": 6,
     "positions": [
       "SG",
       "SF"
@@ -1440,14 +1440,14 @@
     "season": 2014
   },
   {
-    "entryId": "isaiah-thomas-lakers-2018-lakers-legends",
+    "entryId": "isaiah-thomas-lakers-2022-lakers-legends",
     "playerId": 392,
     "name": "Isaiah Thomas",
     "number": 4,
     "positions": [
       "PG"
     ],
-    "era": "2010s",
+    "era": "2020s",
     "team": "Lakers",
     "teams": [
       "Lakers",
@@ -1468,7 +1468,7 @@
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2018
+    "season": 2022
   },
   {
     "entryId": "lonzo-ball-lakers-2018-lakers-legends",
@@ -1496,7 +1496,7 @@
     "entryId": "michael-beasley-lakers-2019-lakers-legends",
     "playerId": 400,
     "name": "Michael Beasley",
-    "number": 30,
+    "number": 11,
     "positions": [
       "PF",
       "SF"
@@ -1577,7 +1577,7 @@
     "entryId": "malik-monk-lakers-2022-lakers-legends",
     "playerId": 442,
     "name": "Malik Monk",
-    "number": 5,
+    "number": 11,
     "positions": [
       "SG",
       "SF",
@@ -1601,7 +1601,7 @@
     "entryId": "bryon-russell-lakers-2004-lakers-legends",
     "playerId": 475,
     "name": "Bryon Russell",
-    "number": 7,
+    "number": 9,
     "positions": [
       "SF"
     ],
@@ -1651,7 +1651,7 @@
     "entryId": "anthony-peeler-lakers-1996-lakers-legends",
     "playerId": 489,
     "name": "Anthony Peeler",
-    "number": 15,
+    "number": 1,
     "positions": [
       "SG"
     ],
@@ -1675,7 +1675,7 @@
     "entryId": "chris-kaman-lakers-2014-lakers-legends",
     "playerId": 505,
     "name": "Chris Kaman",
-    "number": 35,
+    "number": 9,
     "positions": [
       "C"
     ],
@@ -1701,7 +1701,7 @@
     "entryId": "javale-mcgee-lakers-2019-lakers-legends",
     "playerId": 507,
     "name": "JaVale McGee",
-    "number": 34,
+    "number": 7,
     "positions": [
       "C"
     ],
@@ -1730,7 +1730,7 @@
     "entryId": "kyle-kuzma-lakers-2018-lakers-legends",
     "playerId": 513,
     "name": "Kyle Kuzma",
-    "number": 33,
+    "number": 0,
     "positions": [
       "PF",
       "SF"

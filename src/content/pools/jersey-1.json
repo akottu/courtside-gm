@@ -98,7 +98,7 @@
     "season": 2003
   },
   {
-    "entryId": "lamelo-ball-hornets-2022-jersey-1",
+    "entryId": "lamelo-ball-hornets-2026-jersey-1",
     "playerId": 171,
     "name": "LaMelo Ball",
     "number": 1,
@@ -117,7 +117,7 @@
     ],
     "country": "USA",
     "rings": 0,
-    "season": 2022
+    "season": 2026
   },
   {
     "entryId": "zion-williamson-pelicans-2021-jersey-1",
@@ -141,7 +141,7 @@
     "season": 2021
   },
   {
-    "entryId": "nate-archibald-royals-1972-jersey-1",
+    "entryId": "nate-archibald-kings-1975-jersey-1",
     "playerId": 254,
     "name": "Nate Archibald",
     "number": 1,
@@ -149,42 +149,44 @@
       "PG"
     ],
     "era": "1970s",
-    "team": "Royals",
+    "team": "Kings",
     "teams": [
-      "Royals",
+      "Kings",
       "Celtics"
     ],
     "rating": 89,
     "accolades": [
-      "All-NBA"
+      "Scoring Champ",
+      "3x All-NBA",
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "season": 1972
+    "season": 1975
   },
   {
-    "entryId": "chris-bosh-raptors-2008-jersey-1",
+    "entryId": "chris-bosh-heat-2011-jersey-1",
     "playerId": 61,
     "name": "Chris Bosh",
     "number": 1,
     "positions": [
-      "C",
-      "PF"
+      "PF",
+      "C"
     ],
-    "era": "2000s",
-    "team": "Raptors",
+    "era": "2010s",
+    "team": "Heat",
     "teams": [
-      "Raptors",
-      "Heat"
+      "Heat",
+      "Raptors"
     ],
     "rating": 89,
     "accolades": [
       "All-NBA",
-      "3x All-Star"
+      "6x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "season": 2008
+    "season": 2011
   },
   {
     "entryId": "penny-hardaway-magic-1996-jersey-1",
@@ -211,7 +213,7 @@
     "season": 1996
   },
   {
-    "entryId": "amar-e-stoudemire-suns-2005-jersey-1",
+    "entryId": "amar-e-stoudemire-suns-2007-jersey-1",
     "playerId": 82,
     "name": "Amar'e Stoudemire",
     "number": 1,
@@ -225,15 +227,15 @@
       "Suns",
       "Knicks"
     ],
-    "rating": 90,
+    "rating": 89,
     "accolades": [
-      "All-NBA",
+      "2x All-NBA",
       "Rookie of the Year",
-      "All-Star"
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "season": 2005
+    "season": 2007
   },
   {
     "entryId": "chauncey-billups-pistons-2004-jersey-1",
@@ -259,28 +261,29 @@
     "season": 2004
   },
   {
-    "entryId": "mikal-bridges-suns-2022-jersey-1",
+    "entryId": "mikal-bridges-nets-2024-jersey-1",
     "playerId": 278,
     "name": "Mikal Bridges",
     "number": 1,
     "positions": [
       "SF",
-      "SG"
+      "SG",
+      "PF"
     ],
     "era": "2020s",
-    "team": "Suns",
+    "team": "Nets",
     "teams": [
-      "Suns",
       "Nets",
+      "Suns",
       "Knicks"
     ],
-    "rating": 89,
+    "rating": 76,
     "accolades": [
       "All-Defense"
     ],
     "country": "USA",
     "rings": 0,
-    "season": 2022
+    "season": 2024
   },
   {
     "entryId": "baron-davis-hornets-2002-jersey-1",
@@ -392,14 +395,14 @@
     "season": 1996
   },
   {
-    "entryId": "rod-strickland-knicks-1989-jersey-1",
+    "entryId": "rod-strickland-knicks-1990-jersey-1",
     "playerId": 429,
     "name": "Rod Strickland",
     "number": 1,
     "positions": [
       "PG"
     ],
-    "era": "1980s",
+    "era": "1990s",
     "team": "Knicks",
     "teams": [
       "Knicks",
@@ -412,11 +415,11 @@
       "Raptors",
       "Rockets"
     ],
-    "rating": 80,
+    "rating": 83,
     "accolades": [],
     "country": "USA",
     "rings": 0,
-    "season": 1989
+    "season": 1990
   },
   {
     "entryId": "d-angelo-russell-lakers-2024-jersey-1",
@@ -442,7 +445,7 @@
     "season": 2024
   },
   {
-    "entryId": "jabari-smith-jr-rockets-2025-jersey-1",
+    "entryId": "jabari-smith-jr-rockets-2023-jersey-1",
     "playerId": 315,
     "name": "Jabari Smith Jr.",
     "number": 1,
@@ -455,14 +458,14 @@
     "teams": [
       "Rockets"
     ],
-    "rating": 76,
+    "rating": 50,
     "accolades": [],
     "country": "USA",
     "rings": 0,
-    "season": 2025
+    "season": 2023
   },
   {
-    "entryId": "kentavious-caldwell-pope-pistons-2016-jersey-1",
+    "entryId": "kentavious-caldwell-pope-lakers-2018-jersey-1",
     "playerId": 156,
     "name": "Kentavious Caldwell-Pope",
     "number": 1,
@@ -470,21 +473,21 @@
       "SG"
     ],
     "era": "2010s",
-    "team": "Pistons",
+    "team": "Lakers",
     "teams": [
-      "Pistons",
       "Lakers",
+      "Pistons",
       "Nuggets",
       "Magic"
     ],
-    "rating": 83,
+    "rating": 79,
     "accolades": [],
     "country": "USA",
     "rings": 0,
-    "season": 2016
+    "season": 2018
   },
   {
-    "entryId": "reggie-jackson-thunder-2015-jersey-1",
+    "entryId": "reggie-jackson-pistons-2016-jersey-1",
     "playerId": 449,
     "name": "Reggie Jackson",
     "number": 1,
@@ -493,46 +496,46 @@
       "SG"
     ],
     "era": "2010s",
-    "team": "Thunder",
+    "team": "Pistons",
     "teams": [
-      "Thunder",
       "Pistons",
+      "Thunder",
       "Clippers",
       "Nuggets",
       "76ers"
     ],
-    "rating": 83,
+    "rating": 85,
     "accolades": [],
     "country": "USA",
     "rings": 0,
-    "season": 2015
+    "season": 2016
   },
   {
-    "entryId": "derek-anderson-cavaliers-1998-jersey-1",
+    "entryId": "derek-anderson-spurs-2001-jersey-1",
     "playerId": 493,
     "name": "Derek Anderson",
     "number": 1,
     "positions": [
-      "SF",
       "SG",
+      "SF",
       "PG"
     ],
-    "era": "1990s",
-    "team": "Cavaliers",
+    "era": "2000s",
+    "team": "Spurs",
     "teams": [
+      "Spurs",
       "Cavaliers",
       "Clippers",
-      "Spurs",
       "Trail Blazers",
       "Rockets",
       "Heat",
       "Hornets"
     ],
-    "rating": 82,
+    "rating": 85,
     "accolades": [],
     "country": "USA",
     "rings": 0,
-    "season": 1998
+    "season": 2001
   },
   {
     "entryId": "tyus-jones-timberwolves-2018-jersey-1",
@@ -697,7 +700,7 @@
     "entryId": "korleone-young-pistons-1999-jersey-1",
     "playerId": 243,
     "name": "Korleone Young",
-    "number": 1,
+    "number": 45,
     "positions": [
       "SF",
       "PF"

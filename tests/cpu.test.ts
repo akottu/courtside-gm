@@ -324,10 +324,12 @@ function strongerShare(weak: CpuTier, strong: CpuTier, games: number): number {
 }
 
 test("drafting against each other, a stronger level usually ends with the better team", () => {
-  // Measured over 400 drafts: Rookie v Legend 89%, Starter v All-Star 70%,
-  // All-Star v All-NBA 92%. The bars leave room.
-  // These 24 seeded drafts per pair: 88%, 67% and 96%.
-  const GAMES = 24;
+  // Measured over 200 drafts (Dec 2 2026, pools of season versions, whose ratings
+  // bunch higher, so stronger levels' edge is a little smaller): Rookie v Legend 80%,
+  // Starter v All-Star 62%, All-Star v All-NBA 86%. The bars leave room.
+  // These 100 seeded drafts per pair: 80%, 60% and 86% (24 was too few: Starter v
+  // All-Star swung to 46%).
+  const GAMES = 100;
   const pairs: [CpuTier, CpuTier, number][] = [
     ["rookie", "legend", 0.7],
     ["starter", "all-star", 0.5],

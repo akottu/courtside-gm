@@ -125,7 +125,7 @@
     "entryId": "robin-lopez-suns-2010-nba-brothers",
     "playerId": 508,
     "name": "Robin Lopez",
-    "number": 8,
+    "number": 15,
     "positions": [
       "C"
     ],
@@ -172,7 +172,7 @@
     "season": 2011
   },
   {
-    "entryId": "lamelo-ball-hornets-2022-nba-brothers",
+    "entryId": "lamelo-ball-hornets-2026-nba-brothers",
     "playerId": 171,
     "name": "LaMelo Ball",
     "number": 1,
@@ -191,7 +191,7 @@
     ],
     "country": "USA",
     "rings": 0,
-    "season": 2022
+    "season": 2026
   },
   {
     "entryId": "lonzo-ball-lakers-2018-nba-brothers",
@@ -218,7 +218,7 @@
     "entryId": "marcus-morris-suns-2014-nba-brothers",
     "playerId": 148,
     "name": "Marcus Morris",
-    "number": 13,
+    "number": 15,
     "positions": [
       "SF",
       "PF"

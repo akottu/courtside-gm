@@ -1053,7 +1053,7 @@
     "season": 1969
   },
   {
-    "entryId": "nate-archibald-royals-1972-espn-100",
+    "entryId": "nate-archibald-kings-1975-espn-100",
     "playerId": 254,
     "name": "Nate Archibald",
     "number": 1,
@@ -1061,18 +1061,20 @@
       "PG"
     ],
     "era": "1970s",
-    "team": "Royals",
+    "team": "Kings",
     "teams": [
-      "Royals",
+      "Kings",
       "Celtics"
     ],
     "rating": 89,
     "accolades": [
-      "All-NBA"
+      "Scoring Champ",
+      "3x All-NBA",
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "season": 1972
+    "season": 1975
   },
   {
     "entryId": "willis-reed-knicks-1970-espn-100",
@@ -2213,7 +2215,7 @@
     "entryId": "chris-bosh-raptors-2008-espn-100",
     "playerId": 61,
     "name": "Chris Bosh",
-    "number": 1,
+    "number": 4,
     "positions": [
       "C",
       "PF"
@@ -2338,7 +2340,7 @@
     "season": 1982
   },
   {
-    "entryId": "amar-e-stoudemire-suns-2005-espn-100",
+    "entryId": "amar-e-stoudemire-suns-2007-espn-100",
     "playerId": 82,
     "name": "Amar'e Stoudemire",
     "number": 1,
@@ -2352,15 +2354,15 @@
       "Suns",
       "Knicks"
     ],
-    "rating": 90,
+    "rating": 89,
     "accolades": [
-      "All-NBA",
+      "2x All-NBA",
       "Rookie of the Year",
-      "All-Star"
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "season": 2005
+    "season": 2007
   },
   {
     "entryId": "pau-gasol-lakers-2009-espn-100",

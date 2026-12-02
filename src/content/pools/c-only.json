@@ -828,7 +828,7 @@
     "entryId": "demarcus-cousins-kings-2015-c-only",
     "playerId": 70,
     "name": "DeMarcus Cousins",
-    "number": 0,
+    "number": 15,
     "positions": [
       "C"
     ],
@@ -902,7 +902,7 @@
     "entryId": "al-horford-hawks-2015-c-only",
     "playerId": 67,
     "name": "Al Horford",
-    "number": 42,
+    "number": 15,
     "positions": [
       "C"
     ],
@@ -952,7 +952,7 @@
     "entryId": "vlade-divac-lakers-1994-c-only",
     "playerId": 193,
     "name": "Vlade Divac",
-    "number": 21,
+    "number": 12,
     "positions": [
       "C"
     ],
@@ -1086,7 +1086,7 @@
     "entryId": "brad-miller-hornets-1999-c-only",
     "playerId": 504,
     "name": "Brad Miller",
-    "number": 52,
+    "number": 40,
     "positions": [
       "C",
       "PF"
@@ -1229,7 +1229,7 @@
     "entryId": "tyson-chandler-bulls-2005-c-only",
     "playerId": 380,
     "name": "Tyson Chandler",
-    "number": 6,
+    "number": 3,
     "positions": [
       "C",
       "PF"
@@ -1430,7 +1430,7 @@
     "entryId": "larry-foust-pistons-1955-c-only",
     "playerId": 352,
     "name": "Larry Foust",
-    "number": 10,
+    "number": 16,
     "positions": [
       "C"
     ],
@@ -1478,7 +1478,7 @@
     "entryId": "bob-houbregs-hawks-1954-c-only",
     "playerId": 355,
     "name": "Bob Houbregs",
-    "number": 25,
+    "number": 10,
     "positions": [
       "C",
       "PF"
@@ -1500,7 +1500,7 @@
     "entryId": "enes-freedom-jazz-2015-c-only",
     "playerId": 438,
     "name": "Enes Freedom",
-    "number": 11,
+    "number": 34,
     "positions": [
       "C",
       "PF"
@@ -1593,7 +1593,7 @@
     "entryId": "onyeka-okongwu-hawks-2025-c-only",
     "playerId": 419,
     "name": "Onyeka Okongwu",
-    "number": 21,
+    "number": 17,
     "positions": [
       "C",
       "PF"
@@ -1611,7 +1611,7 @@
     "season": 2025
   },
   {
-    "entryId": "daniel-gafford-bulls-2020-c-only",
+    "entryId": "daniel-gafford-bulls-2021-c-only",
     "playerId": 423,
     "name": "Daniel Gafford",
     "number": 21,
@@ -1625,18 +1625,18 @@
       "Wizards",
       "Mavericks"
     ],
-    "rating": 67,
+    "rating": 77,
     "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2020
+    "season": 2021
   },
   {
     "entryId": "robin-lopez-suns-2010-c-only",
     "playerId": 508,
     "name": "Robin Lopez",
-    "number": 8,
+    "number": 15,
     "positions": [
       "C"
     ],
@@ -1739,7 +1739,7 @@
     "entryId": "nerlens-noel-76ers-2017-c-only",
     "playerId": 509,
     "name": "Nerlens Noel",
-    "number": 3,
+    "number": 4,
     "positions": [
       "C",
       "PF"
@@ -1765,7 +1765,7 @@
     "entryId": "dwight-powell-celtics-2015-c-only",
     "playerId": 437,
     "name": "Dwight Powell",
-    "number": 7,
+    "number": 8,
     "positions": [
       "PF",
       "C"
@@ -1787,7 +1787,7 @@
     "entryId": "mason-plumlee-nets-2015-c-only",
     "playerId": 457,
     "name": "Mason Plumlee",
-    "number": 24,
+    "number": 1,
     "positions": [
       "C",
       "PF"
@@ -1858,7 +1858,7 @@
     "entryId": "boban-marjanovic-spurs-2016-c-only",
     "playerId": 408,
     "name": "Boban Marjanovic",
-    "number": 51,
+    "number": 40,
     "positions": [
       "C"
     ],
@@ -1883,7 +1883,7 @@
     "entryId": "manute-bol-bullets-1986-c-only",
     "playerId": 463,
     "name": "Manute Bol",
-    "number": 11,
+    "number": 10,
     "positions": [
       "C"
     ],

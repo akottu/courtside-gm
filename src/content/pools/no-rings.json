@@ -809,12 +809,13 @@
     "season": 1993
   },
   {
-    "entryId": "jamal-mashburn-mavericks-1995-no-rings",
+    "entryId": "jamal-mashburn-mavericks-1997-no-rings",
     "playerId": 364,
     "name": "Jamal Mashburn",
     "number": 24,
     "positions": [
       "SF",
+      "PF",
       "SG"
     ],
     "era": "1990s",
@@ -824,12 +825,12 @@
       "Heat",
       "Hornets"
     ],
-    "rating": 81,
+    "rating": 79,
     "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1995
+    "season": 1997
   },
   {
     "entryId": "cedric-ceballos-suns-1994-no-rings",
@@ -857,7 +858,7 @@
     "entryId": "nick-van-exel-lakers-1998-no-rings",
     "playerId": 366,
     "name": "Nick Van Exel",
-    "number": 31,
+    "number": 9,
     "positions": [
       "PG",
       "SG"
@@ -1051,7 +1052,7 @@
     "entryId": "derrick-mckey-supersonics-1993-no-rings",
     "playerId": 375,
     "name": "Derrick McKey",
-    "number": 9,
+    "number": 31,
     "positions": [
       "SF",
       "PF"
@@ -1307,7 +1308,7 @@
     "entryId": "isaiah-thomas-kings-2014-no-rings",
     "playerId": 392,
     "name": "Isaiah Thomas",
-    "number": 4,
+    "number": 22,
     "positions": [
       "PG"
     ],
@@ -1335,7 +1336,7 @@
     "entryId": "jerami-grant-76ers-2016-no-rings",
     "playerId": 393,
     "name": "Jerami Grant",
-    "number": 9,
+    "number": 39,
     "positions": [
       "PF",
       "SF"
@@ -1361,7 +1362,7 @@
     "entryId": "derrick-jones-jr-suns-2017-no-rings",
     "playerId": 394,
     "name": "Derrick Jones Jr.",
-    "number": 5,
+    "number": 10,
     "positions": [
       "SF",
       "SG",
@@ -1388,7 +1389,7 @@
     "entryId": "herb-jones-pelicans-2024-no-rings",
     "playerId": 395,
     "name": "Herb Jones",
-    "number": 4,
+    "number": 5,
     "positions": [
       "SF",
       "PF"
@@ -1532,7 +1533,7 @@
     "entryId": "jimmer-fredette-kings-2014-no-rings",
     "playerId": 401,
     "name": "Jimmer Fredette",
-    "number": 16,
+    "number": 7,
     "positions": [
       "SG",
       "PG"
@@ -1557,7 +1558,7 @@
     "entryId": "boban-marjanovic-spurs-2016-no-rings",
     "playerId": 408,
     "name": "Boban Marjanovic",
-    "number": 51,
+    "number": 40,
     "positions": [
       "C"
     ],
@@ -1603,7 +1604,7 @@
     "entryId": "pat-beverley-rockets-2017-no-rings",
     "playerId": 411,
     "name": "Pat Beverley",
-    "number": 21,
+    "number": 2,
     "positions": [
       "SG",
       "PG"
@@ -1788,7 +1789,7 @@
     "entryId": "onyeka-okongwu-hawks-2025-no-rings",
     "playerId": 419,
     "name": "Onyeka Okongwu",
-    "number": 21,
+    "number": 17,
     "positions": [
       "C",
       "PF"
@@ -1872,7 +1873,7 @@
     "season": 2022
   },
   {
-    "entryId": "daniel-gafford-bulls-2020-no-rings",
+    "entryId": "daniel-gafford-bulls-2021-no-rings",
     "playerId": 423,
     "name": "Daniel Gafford",
     "number": 21,
@@ -1886,12 +1887,12 @@
       "Wizards",
       "Mavericks"
     ],
-    "rating": 67,
+    "rating": 77,
     "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2020
+    "season": 2021
   },
   {
     "entryId": "bob-love-bulls-1971-no-rings",
@@ -1975,14 +1976,14 @@
     "season": 1987
   },
   {
-    "entryId": "rod-strickland-knicks-1989-no-rings",
+    "entryId": "rod-strickland-knicks-1990-no-rings",
     "playerId": 429,
     "name": "Rod Strickland",
     "number": 1,
     "positions": [
       "PG"
     ],
-    "era": "1980s",
+    "era": "1990s",
     "team": "Knicks",
     "teams": [
       "Knicks",
@@ -1995,12 +1996,12 @@
       "Raptors",
       "Rockets"
     ],
-    "rating": 80,
+    "rating": 83,
     "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1989
+    "season": 1990
   },
   {
     "entryId": "dana-barros-supersonics-1992-no-rings",
@@ -2184,7 +2185,7 @@
     "entryId": "dwight-powell-celtics-2015-no-rings",
     "playerId": 437,
     "name": "Dwight Powell",
-    "number": 7,
+    "number": 8,
     "positions": [
       "PF",
       "C"
@@ -2206,7 +2207,7 @@
     "entryId": "enes-freedom-jazz-2015-no-rings",
     "playerId": 438,
     "name": "Enes Freedom",
-    "number": 11,
+    "number": 34,
     "positions": [
       "C",
       "PF"
@@ -2256,7 +2257,7 @@
     "entryId": "goran-dragic-suns-2014-no-rings",
     "playerId": 440,
     "name": "Goran Dragic",
-    "number": 7,
+    "number": 1,
     "positions": [
       "SG",
       "PG"
@@ -2312,7 +2313,7 @@
     "entryId": "malik-monk-hornets-2021-no-rings",
     "playerId": 442,
     "name": "Malik Monk",
-    "number": 5,
+    "number": 1,
     "positions": [
       "SG",
       "SF",
@@ -2336,7 +2337,7 @@
     "entryId": "kelly-oubre-jr-wizards-2019-no-rings",
     "playerId": 443,
     "name": "Kelly Oubre Jr.",
-    "number": 12,
+    "number": 3,
     "positions": [
       "SF",
       "PF",
@@ -2362,7 +2363,7 @@
     "entryId": "gary-trent-jr-trail-blazers-2020-no-rings",
     "playerId": 445,
     "name": "Gary Trent Jr.",
-    "number": 33,
+    "number": 2,
     "positions": [
       "SF",
       "SG"
@@ -2406,7 +2407,7 @@
     "entryId": "terry-rozier-celtics-2018-no-rings",
     "playerId": 447,
     "name": "Terry Rozier",
-    "number": 3,
+    "number": 12,
     "positions": [
       "PG",
       "SG"
@@ -2453,7 +2454,7 @@
     "entryId": "reggie-jackson-thunder-2015-no-rings",
     "playerId": 449,
     "name": "Reggie Jackson",
-    "number": 1,
+    "number": 15,
     "positions": [
       "PG",
       "SG"
@@ -2522,7 +2523,7 @@
     "entryId": "bogdan-bogdanovic-kings-2020-no-rings",
     "playerId": 452,
     "name": "Bogdan Bogdanovic",
-    "number": 13,
+    "number": 8,
     "positions": [
       "SG",
       "SF"
@@ -2594,7 +2595,7 @@
     "entryId": "joe-ingles-jazz-2018-no-rings",
     "playerId": 455,
     "name": "Joe Ingles",
-    "number": 7,
+    "number": 2,
     "positions": [
       "SF",
       "PF",
@@ -2644,7 +2645,7 @@
     "entryId": "mason-plumlee-nets-2015-no-rings",
     "playerId": 457,
     "name": "Mason Plumlee",
-    "number": 24,
+    "number": 1,
     "positions": [
       "C",
       "PF"
@@ -2698,7 +2699,7 @@
     "entryId": "t-j-mcconnell-76ers-2018-no-rings",
     "playerId": 459,
     "name": "T.J. McConnell",
-    "number": 9,
+    "number": 12,
     "positions": [
       "PG"
     ],
@@ -2716,17 +2717,17 @@
     "season": 2018
   },
   {
-    "entryId": "ish-smith-rockets-2011-no-rings",
+    "entryId": "ish-smith-nuggets-2023-no-rings",
     "playerId": 460,
     "name": "Ish Smith",
     "number": 14,
     "positions": [
       "PG"
     ],
-    "era": "2010s",
-    "team": "Rockets",
+    "era": "2020s",
+    "team": "Nuggets",
     "teams": [
-      "Rockets",
+      "Nuggets",
       "Grizzlies",
       "Warriors",
       "Magic",
@@ -2738,12 +2739,14 @@
       "Hornets",
       "Pistons"
     ],
-    "rating": 54,
-    "accolades": [],
+    "rating": 50,
+    "accolades": [
+      "Champion"
+    ],
     "country": "USA",
-    "rings": 0,
+    "rings": 1,
     "draftYear": null,
-    "season": 2011
+    "season": 2023
   },
   {
     "entryId": "spud-webb-hawks-1986-no-rings",
@@ -2795,7 +2798,7 @@
     "entryId": "manute-bol-bullets-1986-no-rings",
     "playerId": 463,
     "name": "Manute Bol",
-    "number": 11,
+    "number": 10,
     "positions": [
       "C"
     ],
@@ -2868,7 +2871,7 @@
     "entryId": "anthony-mason-nets-1990-no-rings",
     "playerId": 466,
     "name": "Anthony Mason",
-    "number": 14,
+    "number": 42,
     "positions": [
       "PF",
       "SF"
@@ -2893,7 +2896,7 @@
     "entryId": "john-starks-warriors-1999-no-rings",
     "playerId": 467,
     "name": "John Starks",
-    "number": 3,
+    "number": 9,
     "positions": [
       "SG",
       "PG"
@@ -2999,7 +3002,7 @@
     "entryId": "bryon-russell-jazz-1999-no-rings",
     "playerId": 475,
     "name": "Bryon Russell",
-    "number": 7,
+    "number": 3,
     "positions": [
       "SF"
     ],
@@ -3022,7 +3025,7 @@
     "entryId": "robert-pack-trail-blazers-1992-no-rings",
     "playerId": 476,
     "name": "Robert Pack",
-    "number": 6,
+    "number": 14,
     "positions": [
       "PG"
     ],
@@ -3098,7 +3101,7 @@
     "entryId": "travis-best-pacers-2001-no-rings",
     "playerId": 481,
     "name": "Travis Best",
-    "number": 6,
+    "number": 4,
     "positions": [
       "PG"
     ],
@@ -3222,7 +3225,7 @@
     "entryId": "tyrone-hill-warriors-1993-no-rings",
     "playerId": 487,
     "name": "Tyrone Hill",
-    "number": 11,
+    "number": 32,
     "positions": [
       "C",
       "PF"
@@ -3247,7 +3250,7 @@
     "entryId": "anthony-peeler-lakers-1996-no-rings",
     "playerId": 489,
     "name": "Anthony Peeler",
-    "number": 15,
+    "number": 1,
     "positions": [
       "SG"
     ],
@@ -3348,7 +3351,7 @@
     "entryId": "donyell-marshall-timberwolves-1995-no-rings",
     "playerId": 495,
     "name": "Donyell Marshall",
-    "number": 42,
+    "number": 3,
     "positions": [
       "SF",
       "PF"
@@ -3401,7 +3404,7 @@
     "entryId": "chris-gatling-warriors-1995-no-rings",
     "playerId": 497,
     "name": "Chris Gatling",
-    "number": 35,
+    "number": 25,
     "positions": [
       "PF",
       "C"
@@ -3428,7 +3431,7 @@
     "entryId": "chris-mills-cavaliers-1997-no-rings",
     "playerId": 498,
     "name": "Chris Mills",
-    "number": 20,
+    "number": 24,
     "positions": [
       "SF",
       "PF"
@@ -3504,7 +3507,7 @@
     "entryId": "brad-miller-hornets-1999-no-rings",
     "playerId": 504,
     "name": "Brad Miller",
-    "number": 52,
+    "number": 40,
     "positions": [
       "C",
       "PF"
@@ -3580,7 +3583,7 @@
     "entryId": "nerlens-noel-76ers-2017-no-rings",
     "playerId": 509,
     "name": "Nerlens Noel",
-    "number": 3,
+    "number": 4,
     "positions": [
       "C",
       "PF"

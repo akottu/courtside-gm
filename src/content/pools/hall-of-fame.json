@@ -1122,7 +1122,7 @@
     "entryId": "chris-bosh-raptors-2008-hall-of-fame",
     "playerId": 61,
     "name": "Chris Bosh",
-    "number": 1,
+    "number": 4,
     "positions": [
       "C",
       "PF"
@@ -1541,7 +1541,7 @@
     "entryId": "mitch-richmond-warriors-1991-hall-of-fame",
     "playerId": 102,
     "name": "Mitch Richmond",
-    "number": 2,
+    "number": 23,
     "positions": [
       "SG"
     ],
@@ -1669,7 +1669,7 @@
     "entryId": "vlade-divac-lakers-1994-hall-of-fame",
     "playerId": 193,
     "name": "Vlade Divac",
-    "number": 21,
+    "number": 12,
     "positions": [
       "C"
     ],
@@ -1755,7 +1755,7 @@
     "season": 2009
   },
   {
-    "entryId": "nate-archibald-royals-1972-hall-of-fame",
+    "entryId": "nate-archibald-kings-1975-hall-of-fame",
     "playerId": 254,
     "name": "Nate Archibald",
     "number": 1,
@@ -1763,19 +1763,21 @@
       "PG"
     ],
     "era": "1970s",
-    "team": "Royals",
+    "team": "Kings",
     "teams": [
-      "Royals",
+      "Kings",
       "Celtics"
     ],
     "rating": 89,
     "accolades": [
-      "All-NBA"
+      "Scoring Champ",
+      "3x All-NBA",
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1972
+    "season": 1975
   },
   {
     "entryId": "paul-arizin-warriors-1952-hall-of-fame",
@@ -2181,7 +2183,7 @@
     "entryId": "lenny-wilkens-hawks-1968-hall-of-fame",
     "playerId": 271,
     "name": "Lenny Wilkens",
-    "number": 19,
+    "number": 14,
     "positions": [
       "PG"
     ],
@@ -2469,13 +2471,13 @@
     "season": 1950
   },
   {
-    "entryId": "jack-twyman-royals-1957-hall-of-fame",
+    "entryId": "jack-twyman-royals-1958-hall-of-fame",
     "playerId": 328,
     "name": "Jack Twyman",
     "number": 27,
     "positions": [
-      "SG",
-      "SF"
+      "SF",
+      "SG"
     ],
     "era": "1950s",
     "team": "Royals",
@@ -2484,12 +2486,12 @@
     ],
     "rating": 86,
     "accolades": [
-      "All-Star"
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1957
+    "season": 1958
   },
   {
     "entryId": "tom-heinsohn-celtics-1961-hall-of-fame",
@@ -2520,7 +2522,7 @@
     "entryId": "cliff-hagan-hawks-1958-hall-of-fame",
     "playerId": 330,
     "name": "Cliff Hagan",
-    "number": 9,
+    "number": 16,
     "positions": [
       "SF",
       "SG"
@@ -2670,7 +2672,7 @@
     "entryId": "jamaal-wilkes-warriors-1976-hall-of-fame",
     "playerId": 346,
     "name": "Jamaal Wilkes",
-    "number": 52,
+    "number": 41,
     "positions": [
       "SF"
     ],
@@ -2815,7 +2817,7 @@
     "entryId": "larry-foust-pistons-1955-hall-of-fame",
     "playerId": 352,
     "name": "Larry Foust",
-    "number": 10,
+    "number": 16,
     "positions": [
       "C"
     ],
@@ -2863,7 +2865,7 @@
     "entryId": "bobby-wanzer-royals-1952-hall-of-fame",
     "playerId": 354,
     "name": "Bobby Wanzer",
-    "number": 6,
+    "number": 9,
     "positions": [
       "SG",
       "PG"
@@ -2888,7 +2890,7 @@
     "entryId": "bob-houbregs-hawks-1954-hall-of-fame",
     "playerId": 355,
     "name": "Bob Houbregs",
-    "number": 25,
+    "number": 10,
     "positions": [
       "C",
       "PF"

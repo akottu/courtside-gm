@@ -410,7 +410,7 @@
     "season": 2013
   },
   {
-    "entryId": "og-anunoby-raptors-2021-dpoy",
+    "entryId": "og-anunoby-raptors-2024-dpoy",
     "playerId": 279,
     "name": "OG Anunoby",
     "number": 8,
@@ -426,17 +426,18 @@
     ],
     "rating": 83,
     "accolades": [
-      "Champion"
+      "Champion",
+      "All-Defense"
     ],
     "country": "USA",
     "rings": 1,
-    "season": 2021
+    "season": 2024
   },
   {
     "entryId": "derrick-white-spurs-2019-dpoy",
     "playerId": 283,
     "name": "Derrick White",
-    "number": 9,
+    "number": 4,
     "positions": [
       "PG",
       "SG"
@@ -482,7 +483,7 @@
     "entryId": "mikal-bridges-suns-2022-dpoy",
     "playerId": 278,
     "name": "Mikal Bridges",
-    "number": 1,
+    "number": 25,
     "positions": [
       "SF",
       "SG"
@@ -746,7 +747,7 @@
     "entryId": "tyson-chandler-bulls-2005-dpoy",
     "playerId": 380,
     "name": "Tyson Chandler",
-    "number": 6,
+    "number": 3,
     "positions": [
       "C",
       "PF"
@@ -845,7 +846,7 @@
     "entryId": "dyson-daniels-pelicans-2024-dpoy",
     "playerId": 310,
     "name": "Dyson Daniels",
-    "number": 0,
+    "number": 11,
     "positions": [
       "PG",
       "SG"
@@ -887,7 +888,7 @@
     "entryId": "metta-world-peace-bulls-2002-dpoy",
     "playerId": 132,
     "name": "Metta World Peace",
-    "number": 37,
+    "number": 15,
     "positions": [
       "SF",
       "SG"
@@ -910,7 +911,7 @@
     "entryId": "alex-caruso-lakers-2020-dpoy",
     "playerId": 295,
     "name": "Alex Caruso",
-    "number": 6,
+    "number": 4,
     "positions": [
       "PG",
       "SG"
@@ -956,7 +957,7 @@
     "entryId": "herb-jones-pelicans-2024-dpoy",
     "playerId": 395,
     "name": "Herb Jones",
-    "number": 4,
+    "number": 5,
     "positions": [
       "SF",
       "PF"
@@ -978,7 +979,7 @@
     "entryId": "gary-trent-jr-trail-blazers-2020-dpoy",
     "playerId": 445,
     "name": "Gary Trent Jr.",
-    "number": 33,
+    "number": 2,
     "positions": [
       "SF",
       "SG"
@@ -1067,7 +1068,7 @@
     "entryId": "pat-beverley-rockets-2017-dpoy",
     "playerId": 411,
     "name": "Pat Beverley",
-    "number": 21,
+    "number": 2,
     "positions": [
       "SG",
       "PG"
@@ -1091,15 +1092,15 @@
     "season": 2017
   },
   {
-    "entryId": "lindsey-hunter-pistons-1999-dpoy",
+    "entryId": "lindsey-hunter-pistons-2004-dpoy",
     "playerId": 477,
     "name": "Lindsey Hunter",
     "number": 10,
     "positions": [
-      "PG",
-      "SG"
+      "SG",
+      "PG"
     ],
-    "era": "1990s",
+    "era": "2000s",
     "team": "Pistons",
     "teams": [
       "Pistons",
@@ -1108,10 +1109,12 @@
       "Lakers",
       "Bulls"
     ],
-    "rating": 82,
-    "accolades": [],
+    "rating": 74,
+    "accolades": [
+      "2x Champion"
+    ],
     "country": "USA",
-    "rings": 0,
-    "season": 1999
+    "rings": 2,
+    "season": 2004
   }
 ]

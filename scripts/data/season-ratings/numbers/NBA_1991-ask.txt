@@ -53,4 +53,4 @@ Steve Kerr (CLE): 5
 Tim Hardaway (GSW): 10
 Tod Murphy (MIN): 4
 Todd Lichti (DEN): 21
-William Bedford (DET): 0
+William Bedford (DET): 00

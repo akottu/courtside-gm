@@ -157,13 +157,13 @@
     "season": 2022
   },
   {
-    "entryId": "shawn-marion-heat-2009-heat-legends",
+    "entryId": "shawn-marion-heat-2008-heat-legends",
     "playerId": 81,
     "name": "Shawn Marion",
     "number": 31,
     "positions": [
-      "SF",
-      "PF"
+      "PF",
+      "SF"
     ],
     "era": "2000s",
     "team": "Heat",
@@ -172,7 +172,7 @@
       "Suns",
       "Mavericks"
     ],
-    "rating": 82,
+    "rating": 85,
     "accolades": [
       "2x All-NBA",
       "4x All-Star"
@@ -180,7 +180,7 @@
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2009
+    "season": 2008
   },
   {
     "entryId": "tim-hardaway-heat-1997-heat-legends",
@@ -335,7 +335,7 @@
     "entryId": "andre-iguodala-heat-2020-heat-legends",
     "playerId": 118,
     "name": "Andre Iguodala",
-    "number": 9,
+    "number": 28,
     "positions": [
       "SF",
       "PF",
@@ -412,7 +412,7 @@
     "season": 2000
   },
   {
-    "entryId": "kelly-olynyk-heat-2018-heat-legends",
+    "entryId": "kelly-olynyk-heat-2021-heat-legends",
     "playerId": 157,
     "name": "Kelly Olynyk",
     "number": 41,
@@ -420,19 +420,19 @@
       "PF",
       "C"
     ],
-    "era": "2010s",
+    "era": "2020s",
     "team": "Heat",
     "teams": [
       "Heat",
       "Celtics",
       "Jazz"
     ],
-    "rating": 85,
+    "rating": 81,
     "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2018
+    "season": 2021
   },
   {
     "entryId": "bam-adebayo-heat-2020-heat-legends",
@@ -488,7 +488,7 @@
     "season": 2022
   },
   {
-    "entryId": "kevin-love-heat-2024-heat-legends",
+    "entryId": "kevin-love-heat-2023-heat-legends",
     "playerId": 187,
     "name": "Kevin Love",
     "number": 0,
@@ -503,7 +503,7 @@
       "Cavaliers",
       "Timberwolves"
     ],
-    "rating": 80,
+    "rating": 79,
     "accolades": [
       "Champion",
       "2x All-NBA",
@@ -512,10 +512,10 @@
     "country": "USA",
     "rings": 1,
     "draftYear": null,
-    "season": 2024
+    "season": 2023
   },
   {
-    "entryId": "steve-smith-heat-1994-heat-legends",
+    "entryId": "steve-smith-heat-1995-heat-legends",
     "playerId": 197,
     "name": "Steve Smith",
     "number": 8,
@@ -529,18 +529,18 @@
       "Hawks",
       "Trail Blazers"
     ],
-    "rating": 87,
+    "rating": 84,
     "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1994
+    "season": 1995
   },
   {
     "entryId": "greg-oden-heat-2014-heat-legends",
     "playerId": 210,
     "name": "Greg Oden",
-    "number": 52,
+    "number": 20,
     "positions": [
       "C"
     ],
@@ -561,7 +561,7 @@
     "entryId": "marcus-banks-heat-2008-heat-legends",
     "playerId": 247,
     "name": "Marcus Banks",
-    "number": 3,
+    "number": 5,
     "positions": [
       "PG"
     ],
@@ -741,7 +741,7 @@
     "entryId": "caron-butler-heat-2003-heat-legends",
     "playerId": 377,
     "name": "Caron Butler",
-    "number": 3,
+    "number": 4,
     "positions": [
       "SF",
       "SG"
@@ -795,7 +795,7 @@
     "entryId": "mike-miller-heat-2012-heat-legends",
     "playerId": 379,
     "name": "Mike Miller",
-    "number": 33,
+    "number": 13,
     "positions": [
       "SG",
       "SF"
@@ -826,7 +826,7 @@
     "entryId": "danny-granger-heat-2015-heat-legends",
     "playerId": 385,
     "name": "Danny Granger",
-    "number": 33,
+    "number": 22,
     "positions": [
       "SF"
     ],
@@ -949,7 +949,7 @@
     "entryId": "jeff-malone-heat-1996-heat-legends",
     "playerId": 427,
     "name": "Jeff Malone",
-    "number": 24,
+    "number": 25,
     "positions": [
       "SG"
     ],
@@ -974,7 +974,7 @@
     "entryId": "otis-thorpe-heat-2000-heat-legends",
     "playerId": 428,
     "name": "Otis Thorpe",
-    "number": 33,
+    "number": 52,
     "positions": [
       "PF",
       "C"
@@ -1169,7 +1169,7 @@
     "entryId": "travis-best-heat-2003-heat-legends",
     "playerId": 481,
     "name": "Travis Best",
-    "number": 6,
+    "number": 1,
     "positions": [
       "PG"
     ],
@@ -1225,7 +1225,7 @@
     "entryId": "tyrone-hill-heat-2004-heat-legends",
     "playerId": 487,
     "name": "Tyrone Hill",
-    "number": 11,
+    "number": 32,
     "positions": [
       "PF",
       "C"
@@ -1332,7 +1332,7 @@
     "entryId": "brent-barry-heat-1998-heat-legends",
     "playerId": 492,
     "name": "Brent Barry",
-    "number": 17,
+    "number": 31,
     "positions": [
       "SG",
       "SF"
@@ -1358,7 +1358,7 @@
     "entryId": "derek-anderson-heat-2006-heat-legends",
     "playerId": 493,
     "name": "Derek Anderson",
-    "number": 1,
+    "number": 8,
     "positions": [
       "SG",
       "SF",
@@ -1388,7 +1388,7 @@
     "entryId": "wesley-person-heat-2005-heat-legends",
     "playerId": 496,
     "name": "Wesley Person",
-    "number": 11,
+    "number": 10,
     "positions": [
       "SF",
       "SG"
@@ -1414,7 +1414,7 @@
     "entryId": "chris-gatling-heat-1996-heat-legends",
     "playerId": 497,
     "name": "Chris Gatling",
-    "number": 35,
+    "number": 15,
     "positions": [
       "PF",
       "C"
@@ -1472,7 +1472,7 @@
     "entryId": "rashad-lewis-heat-2014-heat-legends",
     "playerId": 501,
     "name": "Rashad Lewis",
-    "number": 7,
+    "number": 9,
     "positions": [
       "SF",
       "PF"
@@ -1630,7 +1630,7 @@
     "entryId": "bobby-portis-heat-2027-heat-legends",
     "playerId": 410,
     "name": "Bobby Portis",
-    "number": 9,
+    "number": 95,
     "positions": [
       "PF",
       "C"

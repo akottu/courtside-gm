@@ -155,7 +155,7 @@
     "entryId": "jamal-crawford-bulls-2004-the-analysts",
     "playerId": 125,
     "name": "Jamal Crawford",
-    "number": 11,
+    "number": 1,
     "positions": [
       "SG",
       "SF",
@@ -270,7 +270,7 @@
     "season": 1997
   },
   {
-    "entryId": "steve-smith-heat-1994-the-analysts",
+    "entryId": "steve-smith-heat-1995-the-analysts",
     "playerId": 197,
     "name": "Steve Smith",
     "number": 8,
@@ -284,17 +284,17 @@
       "Hawks",
       "Trail Blazers"
     ],
-    "rating": 87,
+    "rating": 84,
     "accolades": [],
     "country": "USA",
     "rings": 0,
-    "season": 1994
+    "season": 1995
   },
   {
     "entryId": "robert-horry-rockets-1996-the-analysts",
     "playerId": 112,
     "name": "Robert Horry",
-    "number": 5,
+    "number": 25,
     "positions": [
       "SF",
       "PF"

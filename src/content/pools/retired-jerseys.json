@@ -1388,7 +1388,7 @@
     "entryId": "mitch-richmond-warriors-1991-retired-jerseys",
     "playerId": 102,
     "name": "Mitch Richmond",
-    "number": 2,
+    "number": 23,
     "positions": [
       "SG"
     ],
@@ -1566,7 +1566,7 @@
     "entryId": "vlade-divac-lakers-1994-retired-jerseys",
     "playerId": 193,
     "name": "Vlade Divac",
-    "number": 21,
+    "number": 12,
     "positions": [
       "C"
     ],
@@ -1606,7 +1606,7 @@
     "season": 1993
   },
   {
-    "entryId": "nate-archibald-royals-1972-retired-jerseys",
+    "entryId": "nate-archibald-kings-1975-retired-jerseys",
     "playerId": 254,
     "name": "Nate Archibald",
     "number": 1,
@@ -1614,19 +1614,21 @@
       "PG"
     ],
     "era": "1970s",
-    "team": "Royals",
+    "team": "Kings",
     "teams": [
-      "Royals",
+      "Kings",
       "Celtics"
     ],
     "rating": 89,
     "accolades": [
-      "All-NBA"
+      "Scoring Champ",
+      "3x All-NBA",
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 1972
+    "season": 1975
   },
   {
     "entryId": "paul-arizin-warriors-1952-retired-jerseys",
@@ -2302,7 +2304,7 @@
     "entryId": "jamaal-wilkes-warriors-1976-retired-jerseys",
     "playerId": 346,
     "name": "Jamaal Wilkes",
-    "number": 52,
+    "number": 41,
     "positions": [
       "SF"
     ],

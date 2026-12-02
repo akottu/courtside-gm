@@ -688,7 +688,7 @@
     "entryId": "chris-bosh-raptors-2010-2010s-stars",
     "playerId": 61,
     "name": "Chris Bosh",
-    "number": 1,
+    "number": 4,
     "positions": [
       "C",
       "PF"
@@ -818,7 +818,7 @@
     "entryId": "demarcus-cousins-kings-2015-2010s-stars",
     "playerId": 70,
     "name": "DeMarcus Cousins",
-    "number": 0,
+    "number": 15,
     "positions": [
       "C"
     ],
@@ -1428,7 +1428,7 @@
     "entryId": "jamal-crawford-bulls-2004-2010s-stars",
     "playerId": 125,
     "name": "Jamal Crawford",
-    "number": 11,
+    "number": 1,
     "positions": [
       "SG",
       "SF",
@@ -1453,7 +1453,7 @@
     "entryId": "nate-robinson-knicks-2010-2010s-stars",
     "playerId": 126,
     "name": "Nate Robinson",
-    "number": 4,
+    "number": 2,
     "positions": [
       "PG"
     ],
@@ -1499,7 +1499,7 @@
     "entryId": "metta-world-peace-bulls-2002-2010s-stars",
     "playerId": 132,
     "name": "Metta World Peace",
-    "number": 37,
+    "number": 15,
     "positions": [
       "SF",
       "SG"
@@ -1636,7 +1636,7 @@
     "entryId": "marcus-morris-suns-2014-2010s-stars",
     "playerId": 148,
     "name": "Marcus Morris",
-    "number": 13,
+    "number": 15,
     "positions": [
       "SF",
       "PF"
@@ -1822,7 +1822,7 @@
     "entryId": "kentavious-caldwell-pope-pistons-2016-2010s-stars",
     "playerId": 156,
     "name": "Kentavious Caldwell-Pope",
-    "number": 1,
+    "number": 5,
     "positions": [
       "SG"
     ],
@@ -1868,7 +1868,7 @@
     "entryId": "spencer-dinwiddie-nets-2018-2010s-stars",
     "playerId": 158,
     "name": "Spencer Dinwiddie",
-    "number": 26,
+    "number": 8,
     "positions": [
       "PG",
       "SG"
@@ -1891,7 +1891,7 @@
     "entryId": "jordan-clarkson-lakers-2015-2010s-stars",
     "playerId": 159,
     "name": "Jordan Clarkson",
-    "number": 0,
+    "number": 6,
     "positions": [
       "PG",
       "SG"
@@ -2351,7 +2351,7 @@
     "entryId": "larry-nance-jr-lakers-2018-2010s-stars",
     "playerId": 201,
     "name": "Larry Nance Jr.",
-    "number": 22,
+    "number": 7,
     "positions": [
       "C",
       "PF"
@@ -2562,7 +2562,7 @@
     "entryId": "ekpe-udoh-warriors-2012-2010s-stars",
     "playerId": 223,
     "name": "Ekpe Udoh",
-    "number": 20,
+    "number": 13,
     "positions": [
       "C",
       "PF"
@@ -2582,14 +2582,14 @@
     "season": 2012
   },
   {
-    "entryId": "bruno-caboclo-raptors-2017-2010s-stars",
+    "entryId": "bruno-caboclo-raptors-2015-2010s-stars",
     "playerId": 224,
     "name": "Bruno Caboclo",
     "number": 5,
     "positions": [
       "SF",
-      "PF",
-      "C"
+      "SG",
+      "PF"
     ],
     "era": "2010s",
     "team": "Raptors",
@@ -2597,18 +2597,18 @@
       "Raptors",
       "Rockets"
     ],
-    "rating": 61,
+    "rating": 53,
     "accolades": [],
     "country": "USA",
     "rings": 0,
     "draftYear": null,
-    "season": 2017
+    "season": 2015
   },
   {
     "entryId": "royce-white-kings-2014-2010s-stars",
     "playerId": 225,
     "name": "Royce White",
-    "number": 30,
+    "number": 35,
     "positions": [
       "PF"
     ],
@@ -2979,7 +2979,7 @@
     "entryId": "aaron-gordon-magic-2018-2010s-stars",
     "playerId": 296,
     "name": "Aaron Gordon",
-    "number": 50,
+    "number": 0,
     "positions": [
       "PF",
       "SF"
@@ -3071,7 +3071,7 @@
     "entryId": "victor-oladipo-magic-2016-2010s-stars",
     "playerId": 336,
     "name": "Victor Oladipo",
-    "number": 4,
+    "number": 5,
     "positions": [
       "SG",
       "PG"
@@ -3174,7 +3174,7 @@
     "entryId": "eric-bledsoe-clippers-2013-2010s-stars",
     "playerId": 340,
     "name": "Eric Bledsoe",
-    "number": 2,
+    "number": 12,
     "positions": [
       "PG",
       "SG"
@@ -3247,7 +3247,7 @@
     "entryId": "caron-butler-heat-2003-2010s-stars",
     "playerId": 377,
     "name": "Caron Butler",
-    "number": 3,
+    "number": 4,
     "positions": [
       "SF",
       "SG"
@@ -3303,7 +3303,7 @@
     "entryId": "mike-miller-magic-2002-2010s-stars",
     "playerId": 379,
     "name": "Mike Miller",
-    "number": 33,
+    "number": 50,
     "positions": [
       "SF",
       "SG"
@@ -3332,7 +3332,7 @@
     "entryId": "tyson-chandler-bulls-2005-2010s-stars",
     "playerId": 380,
     "name": "Tyson Chandler",
-    "number": 6,
+    "number": 3,
     "positions": [
       "C",
       "PF"
@@ -3567,7 +3567,7 @@
     "entryId": "nick-young-wizards-2011-2010s-stars",
     "playerId": 391,
     "name": "Nick Young",
-    "number": 0,
+    "number": 1,
     "positions": [
       "SG",
       "SF"
@@ -3592,7 +3592,7 @@
     "entryId": "isaiah-thomas-kings-2014-2010s-stars",
     "playerId": 392,
     "name": "Isaiah Thomas",
-    "number": 4,
+    "number": 22,
     "positions": [
       "PG"
     ],
@@ -3620,7 +3620,7 @@
     "entryId": "jerami-grant-76ers-2016-2010s-stars",
     "playerId": 393,
     "name": "Jerami Grant",
-    "number": 9,
+    "number": 39,
     "positions": [
       "PF",
       "SF"
@@ -3646,7 +3646,7 @@
     "entryId": "derrick-jones-jr-suns-2017-2010s-stars",
     "playerId": 394,
     "name": "Derrick Jones Jr.",
-    "number": 5,
+    "number": 10,
     "positions": [
       "SF",
       "SG",
@@ -3794,7 +3794,7 @@
     "entryId": "jimmer-fredette-kings-2014-2010s-stars",
     "playerId": 401,
     "name": "Jimmer Fredette",
-    "number": 16,
+    "number": 7,
     "positions": [
       "SG",
       "PG"
@@ -3819,7 +3819,7 @@
     "entryId": "brian-scalabrine-nets-2005-2010s-stars",
     "playerId": 402,
     "name": "Brian Scalabrine",
-    "number": 24,
+    "number": 21,
     "positions": [
       "PF",
       "SF"
@@ -3894,7 +3894,7 @@
     "entryId": "boris-diaw-hawks-2005-2010s-stars",
     "playerId": 406,
     "name": "Boris Diaw",
-    "number": 33,
+    "number": 13,
     "positions": [
       "SG",
       "SF",
@@ -3920,7 +3920,7 @@
     "entryId": "matt-bonner-raptors-2006-2010s-stars",
     "playerId": 407,
     "name": "Matt Bonner",
-    "number": 15,
+    "number": 16,
     "positions": [
       "PF",
       "SF",
@@ -3943,7 +3943,7 @@
     "entryId": "boban-marjanovic-spurs-2016-2010s-stars",
     "playerId": 408,
     "name": "Boban Marjanovic",
-    "number": 51,
+    "number": 40,
     "positions": [
       "C"
     ],
@@ -3989,7 +3989,7 @@
     "entryId": "bobby-portis-bulls-2018-2010s-stars",
     "playerId": 410,
     "name": "Bobby Portis",
-    "number": 9,
+    "number": 5,
     "positions": [
       "PF",
       "C"
@@ -4013,7 +4013,7 @@
     "entryId": "pat-beverley-rockets-2017-2010s-stars",
     "playerId": 411,
     "name": "Pat Beverley",
-    "number": 21,
+    "number": 2,
     "positions": [
       "SG",
       "PG"
@@ -4064,7 +4064,7 @@
     "entryId": "dwight-powell-celtics-2015-2010s-stars",
     "playerId": 437,
     "name": "Dwight Powell",
-    "number": 7,
+    "number": 8,
     "positions": [
       "PF",
       "C"
@@ -4086,7 +4086,7 @@
     "entryId": "enes-freedom-jazz-2015-2010s-stars",
     "playerId": 438,
     "name": "Enes Freedom",
-    "number": 11,
+    "number": 34,
     "positions": [
       "C",
       "PF"
@@ -4162,7 +4162,7 @@
     "entryId": "malik-monk-hornets-2018-2010s-stars",
     "playerId": 442,
     "name": "Malik Monk",
-    "number": 5,
+    "number": 1,
     "positions": [
       "SG",
       "PG"
@@ -4185,7 +4185,7 @@
     "entryId": "kelly-oubre-jr-wizards-2019-2010s-stars",
     "playerId": 443,
     "name": "Kelly Oubre Jr.",
-    "number": 12,
+    "number": 3,
     "positions": [
       "SF",
       "PF",
@@ -4234,7 +4234,7 @@
     "entryId": "terry-rozier-celtics-2018-2010s-stars",
     "playerId": 447,
     "name": "Terry Rozier",
-    "number": 3,
+    "number": 12,
     "positions": [
       "PG",
       "SG"
@@ -4281,7 +4281,7 @@
     "entryId": "reggie-jackson-thunder-2015-2010s-stars",
     "playerId": 449,
     "name": "Reggie Jackson",
-    "number": 1,
+    "number": 15,
     "positions": [
       "PG",
       "SG"
@@ -4330,7 +4330,7 @@
     "entryId": "bogdan-bogdanovic-kings-2019-2010s-stars",
     "playerId": 452,
     "name": "Bogdan Bogdanovic",
-    "number": 13,
+    "number": 8,
     "positions": [
       "SG",
       "SF"
@@ -4402,7 +4402,7 @@
     "entryId": "joe-ingles-jazz-2018-2010s-stars",
     "playerId": 455,
     "name": "Joe Ingles",
-    "number": 7,
+    "number": 2,
     "positions": [
       "SF",
       "PF",
@@ -4452,7 +4452,7 @@
     "entryId": "mason-plumlee-nets-2015-2010s-stars",
     "playerId": 457,
     "name": "Mason Plumlee",
-    "number": 24,
+    "number": 1,
     "positions": [
       "C",
       "PF"
@@ -4478,7 +4478,7 @@
     "entryId": "t-j-mcconnell-76ers-2018-2010s-stars",
     "playerId": 459,
     "name": "T.J. McConnell",
-    "number": 9,
+    "number": 12,
     "positions": [
       "PG"
     ],
@@ -4499,7 +4499,7 @@
     "entryId": "ish-smith-rockets-2011-2010s-stars",
     "playerId": 460,
     "name": "Ish Smith",
-    "number": 14,
+    "number": 13,
     "positions": [
       "PG"
     ],
@@ -4526,15 +4526,15 @@
     "season": 2011
   },
   {
-    "entryId": "lindsey-hunter-pistons-1999-2010s-stars",
+    "entryId": "lindsey-hunter-pistons-2004-2010s-stars",
     "playerId": 477,
     "name": "Lindsey Hunter",
     "number": 10,
     "positions": [
-      "PG",
-      "SG"
+      "SG",
+      "PG"
     ],
-    "era": "1990s",
+    "era": "2000s",
     "team": "Pistons",
     "teams": [
       "Pistons",
@@ -4543,12 +4543,14 @@
       "Lakers",
       "Bulls"
     ],
-    "rating": 82,
-    "accolades": [],
+    "rating": 74,
+    "accolades": [
+      "2x Champion"
+    ],
     "country": "USA",
-    "rings": 0,
+    "rings": 2,
     "draftYear": null,
-    "season": 1999
+    "season": 2004
   },
   {
     "entryId": "kurt-thomas-heat-1996-2010s-stars",
@@ -4711,7 +4713,7 @@
     "entryId": "brad-miller-hornets-1999-2010s-stars",
     "playerId": 504,
     "name": "Brad Miller",
-    "number": 52,
+    "number": 40,
     "positions": [
       "C",
       "PF"
@@ -4789,7 +4791,7 @@
     "entryId": "nerlens-noel-76ers-2017-2010s-stars",
     "playerId": 509,
     "name": "Nerlens Noel",
-    "number": 3,
+    "number": 4,
     "positions": [
       "C",
       "PF"
@@ -4860,7 +4862,7 @@
     "entryId": "kyle-kuzma-lakers-2018-2010s-stars",
     "playerId": 513,
     "name": "Kyle Kuzma",
-    "number": 33,
+    "number": 0,
     "positions": [
       "PF",
       "SF"
