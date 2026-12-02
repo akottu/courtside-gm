@@ -26,7 +26,7 @@ export const DEV_NOTES: DevNote[] = [
     added: [
       [
         "Save your draft as a video",
-        "After a series, tap Save video for your story: a short vertical clip of your starting five, every game of the series and the result, ready for Instagram, TikTok or Snapchat.",
+        "After a series, tap Share, then Make a video for your story: a short vertical clip of your starting five, every game of the series and the result, ready for Instagram, TikTok or Snapchat.",
       ],
       [
         "Invite friends for coins",

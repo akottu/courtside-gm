@@ -25,42 +25,57 @@ export async function recordStory(data: StoryData, onProgress: (p: number) => vo
     typeof MediaRecorder !== "undefined" && typeof canvas.captureStream === "function"
       ? TYPES.find((t) => MediaRecorder.isTypeSupported(t))
       : undefined;
-  if (!type) {
+  // The last frame as a picture, for a browser that can't record a video.
+  const still = async (): Promise<StoryFile | null> => {
     drawStoryFrame(ctx, data, length);
     const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));
     onProgress(1);
     return blob ? { file: new File([blob], "courtside-gm-draft.png", { type: "image/png" }), video: false } : null;
-  }
-
-  const stream = canvas.captureStream(STORY_FPS);
-  const recorder = new MediaRecorder(stream, { mimeType: type, videoBitsPerSecond: 6_000_000 });
-  const chunks: Blob[] = [];
-  recorder.ondataavailable = (e) => {
-    if (e.data.size > 0) chunks.push(e.data);
   };
-  const stopped = new Promise<void>((resolve) => {
-    recorder.onstop = () => resolve();
-  });
+  if (!type) return still();
 
-  drawStoryFrame(ctx, data, 0);
-  recorder.start();
-  const t0 = performance.now();
-  await new Promise<void>((resolve) => {
-    const tick = () => {
-      const t = (performance.now() - t0) / 1000;
-      drawStoryFrame(ctx, data, Math.min(t, length));
-      onProgress(Math.min(1, t / length));
-      if (t >= length) resolve();
-      else requestAnimationFrame(tick);
+  try {
+    // Safari records nothing from a canvas that isn't on the page: put it there, out of sight.
+    canvas.style.cssText = "position:fixed;left:-10000px;top:0;width:108px;height:192px;pointer-events:none;";
+    document.body.appendChild(canvas);
+
+    const stream = canvas.captureStream(STORY_FPS);
+    const recorder = new MediaRecorder(stream, { mimeType: type, videoBitsPerSecond: 6_000_000 });
+    const chunks: Blob[] = [];
+    recorder.ondataavailable = (e) => {
+      if (e.data.size > 0) chunks.push(e.data);
     };
-    requestAnimationFrame(tick);
-  });
-  recorder.stop();
-  await stopped;
-  stream.getTracks().forEach((track) => track.stop());
+    const stopped = new Promise<void>((resolve) => {
+      recorder.onstop = () => resolve();
+    });
 
-  const blobType = type.split(";")[0];
-  const ext = blobType === "video/mp4" ? "mp4" : "webm";
-  const blob = new Blob(chunks, { type: blobType });
-  return { file: new File([blob], `courtside-gm-draft.${ext}`, { type: blobType }), video: true };
+    drawStoryFrame(ctx, data, 0);
+    recorder.start(250); // in pieces, so a browser that never fires a final chunk still hands some over
+    const t0 = performance.now();
+    await new Promise<void>((resolve) => {
+      const tick = () => {
+        const t = (performance.now() - t0) / 1000;
+        drawStoryFrame(ctx, data, Math.min(t, length));
+        onProgress(Math.min(1, t / length));
+        if (t >= length) resolve();
+        else requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+    recorder.stop();
+    await stopped;
+    stream.getTracks().forEach((track) => track.stop());
+
+    const blobType = type.split(";")[0];
+    const ext = blobType === "video/mp4" ? "mp4" : "webm";
+    const blob = new Blob(chunks, { type: blobType });
+    // Recorded nothing (an older Safari): hand over the final frame as a picture instead.
+    if (blob.size === 0) return still();
+    return { file: new File([blob], `courtside-gm-draft.${ext}`, { type: blobType }), video: true };
+  } catch (err) {
+    console.warn("[story] couldn't record a video, saving a picture:", err);
+    return still();
+  } finally {
+    canvas.remove();
+  }
 }

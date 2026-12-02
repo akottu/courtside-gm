@@ -25,6 +25,7 @@ import CopyScoreBlock from "@/components/results/CopyScoreBlock";
 import ShareButton, { lineupIds } from "@/components/results/ShareButton";
 import ShareCardButton from "@/components/results/ShareCardButton";
 import StoryVideoButton from "@/components/results/StoryVideoButton";
+import ShareMenu from "@/components/results/ShareMenu";
 import type { RosterEntry } from "@/domain/types";
 import { ResultActions, ResultButton } from "@/components/draft/ModeResults";
 import { useGameOrigin } from "@/hooks/gameOrigin";
@@ -196,40 +197,43 @@ export default function ResultsPage() {
           boxScores={draftBoxScores(draft, series.games)}
         />
         <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
-          <CopyScoreBlock
-            series={series}
-            userRoster={draft.userRoster}
-            category={category}
-            challengeWeek={challengeWeek}
-          />
-          <ShareCardButton
-            roster={draft.userRoster}
-            series={series}
-            avgRating={userFinal}
-            category={category}
-            playerName={displayName ?? "GM"}
-          />
-          <StoryVideoButton
-            roster={draft.userRoster}
-            series={series}
-            teamScore={userFinal}
-            category={category}
-            gmName={displayName ?? "GM"}
-          />
-          {!challengeWeek && (
-            <ShareButton
-              gameId={savedGameId}
-              params={{
-                k: "result",
-                w: series.winner === "user" ? 1 : 0,
-                s: `${series.userWins}-${series.cpuWins}`,
-                o: "CPU",
-                c: category,
-                p: lineupIds(draft.userRoster),
-              }}
-              text={`${series.winner === "user" ? "Won" : "Lost"} ${series.userWins}-${series.cpuWins} on Courtside GM. Beat my lineup:`}
+          <ShareMenu>
+            <StoryVideoButton
+              roster={draft.userRoster}
+              series={series}
+              teamScore={userFinal}
+              category={category}
+              gmName={displayName ?? "GM"}
             />
-          )}
+            <ShareCardButton
+              roster={draft.userRoster}
+              series={series}
+              avgRating={userFinal}
+              category={category}
+              playerName={displayName ?? "GM"}
+            />
+            {!challengeWeek && (
+              <ShareButton
+                gameId={savedGameId}
+                label="Share a link"
+                params={{
+                  k: "result",
+                  w: series.winner === "user" ? 1 : 0,
+                  s: `${series.userWins}-${series.cpuWins}`,
+                  o: "CPU",
+                  c: category,
+                  p: lineupIds(draft.userRoster),
+                }}
+                text={`${series.winner === "user" ? "Won" : "Lost"} ${series.userWins}-${series.cpuWins} on Courtside GM. Beat my lineup:`}
+              />
+            )}
+            <CopyScoreBlock
+              series={series}
+              userRoster={draft.userRoster}
+              category={category}
+              challengeWeek={challengeWeek}
+            />
+          </ShareMenu>
           {user &&
             draftPool &&
             !challengeWeek &&
