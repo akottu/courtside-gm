@@ -13,7 +13,6 @@ import { dailyTheme } from "@/domain/progression/dailyThemes";
 import { supabase } from "@/data/supabase";
 import { DAILY_PRIZES } from "@/domain/progression/coins";
 import Coins from "@/components/ui/Coins";
-import PrizeLine from "./PrizeLine";
 import { readCached, useIsoLayoutEffect, writeCached } from "@/hooks/useCachedState";
 import { loadDailyBoard, type DailyEntry } from "@/data/homeLoaders";
 import { useHomeSeed } from "@/components/home/HomeSeed";
@@ -194,17 +193,10 @@ export default function DailyThemeCard({
               </button>
             ))}
           </div>
-          {/* How the board is ranked; the live board also says what it pays. */}
+          {/* How the board is ranked (each row shows its place's coins). */}
           <p className="text-2xs text-neutral-500 md:self-end">
             {past ? "Ranked" : "Live standings · ranked"} by team rating · wins only
           </p>
-          <PrizeLine
-            prizes={REWARDS}
-            when={past ? "paid" : "at midnight ET"}
-            note="AI GMs only take spots no one else has reached, and they're paid like anyone."
-            className="md:self-start"
-          />
-
           {entries === null ? (
             <div className="flex flex-col gap-1.5 md:self-start">
               {Array.from({ length: 3 }).map((_, i) => (
