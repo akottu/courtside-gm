@@ -35,6 +35,14 @@ export const COINS = {
   MONTHLY_MISSION_COMPLETE: 500,
   ALL_MONTHLY_MISSIONS_BONUS: 1000, // Extra bonus for completing all 3 monthly
 
+  // Invite links: when a friend you invited finishes their first game, you get
+  // REFERRAL_REWARD and they get REFERRAL_WELCOME. Paid for at most
+  // MAX_PAID_REFERRALS friends, and only for accounts under REFERRAL_WINDOW_DAYS old.
+  REFERRAL_REWARD: 300,
+  REFERRAL_WELCOME: 200,
+  MAX_PAID_REFERRALS: 10,
+  REFERRAL_WINDOW_DAYS: 7,
+
   // Streaks
   STREAK_DAY: 25, // Per day of streak maintained
   GAUNTLET_LEVEL: 100, // Gauntlet: each level cleared (every 5 rounds won in a row, and every 5 Legend rounds after)

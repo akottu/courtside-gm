@@ -24,6 +24,7 @@ import GameSaveIndicator from "@/components/results/GameSaveIndicator";
 import CopyScoreBlock from "@/components/results/CopyScoreBlock";
 import ShareButton, { lineupIds } from "@/components/results/ShareButton";
 import ShareCardButton from "@/components/results/ShareCardButton";
+import StoryVideoButton from "@/components/results/StoryVideoButton";
 import type { RosterEntry } from "@/domain/types";
 import { ResultActions, ResultButton } from "@/components/draft/ModeResults";
 import { useGameOrigin } from "@/hooks/gameOrigin";
@@ -207,6 +208,13 @@ export default function ResultsPage() {
             avgRating={userFinal}
             category={category}
             playerName={displayName ?? "GM"}
+          />
+          <StoryVideoButton
+            roster={draft.userRoster}
+            series={series}
+            teamScore={userFinal}
+            category={category}
+            gmName={displayName ?? "GM"}
           />
           {!challengeWeek && (
             <ShareButton

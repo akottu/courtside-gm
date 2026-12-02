@@ -18,6 +18,7 @@ import { POST as group } from "@/app/api/group/route";
 import { POST as franchise } from "@/app/api/franchise/route";
 import { POST as notifications } from "@/app/api/notifications/route";
 import { POST as rewards } from "@/app/api/games/rewards/route";
+import { POST as referral } from "@/app/api/account/referral/route";
 import { createDraft } from "@/domain/draft/draft";
 import { createGroupDraft, startGroupRounds, type GroupState } from "@/domain/pvp/groupDraft";
 import type { MatchRow } from "@/domain/pvp/pvp";
@@ -581,4 +582,48 @@ test("rewards: an old game is a 409 and pays nothing", async () => {
   backend.on("GET games", [{ id: "g1", user_id: ALICE, user_won: true, played_at: old }]);
   await expectError(await call(rewards, { gameId: "g1", flow: "cpu" }), 409);
   assert.equal(backend.writes().length, 0);
+});
+
+// ── /api/account/referral ────────────────────────────────────────────────────
+
+/** Alice's account (created `daysAgo`), and Bob, whose username is "bob". */
+function referralProfiles(daysAgo: number) {
+  backend.on("GET profiles", (c) => {
+    if (eq(c, "id") === ALICE) return [{ created_at: new Date(Date.now() - daysAgo * 24 * 3600_000).toISOString() }];
+    if (eq(c, "username") === "bob" || eq(c, "id") === BOB) return [{ id: BOB }];
+    if (eq(c, "username") === "alice") return [{ id: ALICE }];
+    return [];
+  });
+}
+
+test("referral: a new account records who invited it", async () => {
+  referralProfiles(1);
+  backend.on("POST referrals", { rows: [], status: 201 });
+  const res = await call(referral, { code: "bob" });
+  assert.equal(res.status, 200);
+  assert.deepEqual(await res.json(), { status: "recorded" });
+  assert.deepEqual(backend.calls("POST referrals")[0].body, { user_id: ALICE, referrer_id: BOB });
+});
+
+test("referral: a second invite link doesn't replace the first", async () => {
+  referralProfiles(1);
+  backend.on("POST referrals", { status: 409, error: { code: "23505", message: "duplicate key" } });
+  const res = await call(referral, { code: "bob" });
+  assert.deepEqual(await res.json(), { status: "already" });
+});
+
+test("referral: an account older than a week, your own link, or an unknown name records nothing", async () => {
+  referralProfiles(30);
+  await expectError(await call(referral, { code: "bob" }), 409);
+  referralProfiles(1);
+  await expectError(await call(referral, { code: "alice" }), 400);
+  await expectError(await call(referral, { code: "nobody" }), 404);
+  assert.equal(backend.calls("POST referrals").length, 0);
+});
+
+test("referral: a missing or oversized code is a 400 before any lookup", async () => {
+  await expectError(await call(referral, {}), 400);
+  await expectError(await call(referral, { code: 7 }), 400);
+  await expectError(await call(referral, { code: "x".repeat(65) }), 400);
+  assert.equal(calls.length, 0);
 });

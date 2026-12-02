@@ -16,6 +16,7 @@ import FriendsLeaderboard from "@/components/social/FriendsLeaderboard";
 import FriendsList from "@/components/social/FriendsList";
 import GmLabel from "@/components/ui/GmLabel";
 import NotificationPrefs from "@/components/profile/NotificationPrefs";
+import InviteFriends from "@/components/profile/InviteFriends";
 import DeleteAccount from "@/components/profile/DeleteAccount";
 import ModesTab from "@/components/modes/ModesTab";
 import PoolUnlockProgress from "@/components/progression/PoolUnlockProgress";
@@ -402,6 +403,7 @@ export default function ProfilePage() {
             ))}
 
           {/* Account setting, independent of the tabs */}
+          <InviteFriends />
           <NotificationPrefs />
           <DeleteAccount />
 

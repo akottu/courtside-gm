@@ -197,7 +197,7 @@ export function trackDraftFinished(extra: Props = {}) {
 }
 
 /** A share, copied link or invite. */
-export function trackShare(what: "card" | "score" | "challenge" | "invite" | "profile") {
+export function trackShare(what: "card" | "score" | "challenge" | "invite" | "profile" | "video") {
   if (typeof window === "undefined") return;
   track("shared", { what, place: placeOf(window.location.pathname) });
 }

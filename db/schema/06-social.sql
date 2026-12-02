@@ -285,3 +285,16 @@ drop policy if exists "Users read own notifications" on public.in_app_notificati
 create policy "Users read own notifications"
   on public.in_app_notifications for select
   using (auth.uid() = user_id);
+
+-- Who invited whom, from an invite link (courtsidegm.com/?ref=<username>).
+-- Server only: /api/account/referral records it once, for a new account;
+-- src/server/referrals.ts pays both players when the new one finishes a game.
+create table if not exists public.referrals (
+  user_id uuid primary key references public.profiles (id) on delete cascade,
+  referrer_id uuid not null references public.profiles (id) on delete cascade,
+  created_at timestamptz not null default now(),
+  check (user_id <> referrer_id)
+);
+create index if not exists referrals_referrer_id_idx on public.referrals (referrer_id);
+alter table public.referrals enable row level security;
+revoke all on public.referrals from anon, authenticated;

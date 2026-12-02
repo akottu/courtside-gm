@@ -25,6 +25,14 @@ export const DEV_NOTES: DevNote[] = [
     headline: "Coins every hour for the top rated, Standard pays double, and livelier AI GMs.",
     added: [
       [
+        "Save your draft as a video",
+        "After a series, tap Save video for your story: a short vertical clip of your starting five, every game of the series and the result, ready for Instagram, TikTok or Snapchat.",
+      ],
+      [
+        "Invite friends for coins",
+        "Your profile has an invite link. When a friend signs up from it and finishes a game, you get 300 coins and they get 200.",
+      ],
+      [
         "Unlock modes as you go",
         "Standard is open from the start; every other mode opens after 5 games in the one before it, or unlock it with coins. Each one is an achievement, and your profile has a Modes tab. Modes you'd already played stay open.",
       ],

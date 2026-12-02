@@ -68,6 +68,32 @@ async function grant(db: SupabaseClient, userId: string, source: string, ref: st
   return credit;
 }
 
+/**
+ * If this player came from a friend's invite link, pay the welcome coins to them
+ * and the invite coins to the friend (each once; the friend for at most
+ * MAX_PAID_REFERRALS players). Returns the welcome coins credited now. Never
+ * throws: a failure here mustn't cost the player the game's own coins.
+ */
+async function payReferral(db: SupabaseClient, userId: string): Promise<number> {
+  try {
+    const { data: ref } = await db.from("referrals").select("referrer_id").eq("user_id", userId).maybeSingle();
+    if (!ref) return 0;
+    const referrerId = ref.referrer_id as string;
+    const { count } = await db
+      .from("coin_awards")
+      .select("ref", { count: "exact", head: true })
+      .eq("user_id", referrerId)
+      .eq("source", "referral");
+    if ((count ?? 0) < COINS.MAX_PAID_REFERRALS) {
+      await grant(db, referrerId, "referral", userId, COINS.REFERRAL_REWARD);
+    }
+    return await grant(db, userId, "referral_welcome", userId, COINS.REFERRAL_WELCOME);
+  } catch (err) {
+    console.warn("[rewards] couldn't pay the invite coins:", err);
+    return 0;
+  }
+}
+
 /** The Gauntlet's levels, five rounds each; Legend goes on for as long as you last. */
 const GAUNTLET_LEVELS = ["Rookie", "Pro", "Starter", "All-Star", "All-NBA", "Hall of Fame"];
 
@@ -212,6 +238,9 @@ export async function rewardGame(
   const credited = await grant(db, userId, "game", gameId, coins.total);
   if (credited === coins.total) breakdown.push(...coins.breakdown);
   else add("Game", credited);
+
+  // Invited by a friend: both of you get coins once, on your first rewarded game.
+  add("Invited by a friend", await payReferral(db, userId));
 
   // Gauntlet: clearing a level (rounds 5, 10, 15… of a run) pays a bonus.
   if (game.mode === "gauntlet" && won) {

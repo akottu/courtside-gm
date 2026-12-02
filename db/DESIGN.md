@@ -111,6 +111,7 @@ Drafts for 2–8 players (Playoff Run, The Cut), with guests who play without an
 | `challenges` | "Beat my lineup": a saved draft and pool; claiming fills in the challenger's side. Creator deleted → challenge deleted; challenger deleted → unset | Browser: create, and claim (challenger columns only) | Everyone |
 | `chat_messages` | Chat inside one match or one group (exactly one parent) | Browser sends own | Everyone |
 | `global_chat` | The site-wide chat | Browser sends own | Everyone |
+| `referrals` | Who invited whom from an invite link (`?ref=<username>`): one row per new player, recorded within a week of signing up. Either player deleted → row deleted | Server (`/api/account/referral`; paid in `src/server/referrals.ts`) | Server |
 | `in_app_notifications` | The bell menu: type, title, body, same-site link, read. `type` must be one of the 8 kinds `src/server/notify.ts` sends | Server (`src/server/notify.ts`); marked read via `/api/notifications` | The player |
 
 ### 07 Economy
