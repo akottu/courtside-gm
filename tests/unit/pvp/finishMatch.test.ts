@@ -5,6 +5,7 @@ import { test } from "node:test";
 import { finishWrites, MatchRuleError } from "@/domain/pvp/pvpEngine";
 import { flipSeries, type MatchRow } from "@/domain/pvp/pvp";
 import { activeMatch, aggressive, playMatch, thrifty } from "../../helpers/pvp";
+import { deficitMatch } from "../../helpers/corePvp";
 
 const finished = (seed: string): MatchRow => playMatch(activeMatch(seed, "2010s-stars"), aggressive, thrifty);
 
@@ -79,4 +80,26 @@ test("a match with no guest can't be finished", () => {
     () => finishWrites({ ...m, guest_id: null }, m.state!, m.series!, { host: 1000, guest: 1000 }),
     MatchRuleError,
   );
+});
+
+// Deficit: the short side counts DEFICIT_ELO_PER_DOLLAR (20) weaker per dollar, so at equal
+// ratings a guest $5 short is expected to win 1 / (1 + 10^(100/1200)) ≈ 0.452.
+const deficitFinished = (seed: string): MatchRow => playMatch(deficitMatch(seed, 25, 20), aggressive, thrifty);
+
+test("Deficit: the short guest who wins gains 35 and the host drops 35 (not 32), at equal settled ratings", () => {
+  const m = deficitFinished("finish-deficit-upset");
+  const guestWins = m.series!.winner === "cpu" ? m.series! : flipSeries(m.series!);
+
+  const w = finishWrites(m, m.state!, guestWins, { host: 1000, guest: 1000 });
+
+  assert.deepEqual([w.hostRatingChange, w.guestRatingChange], [-35, 35]);
+});
+
+test("Deficit: the full-budget host who wins gains only 29, and the short guest drops only 29", () => {
+  const m = deficitFinished("finish-deficit-favourite");
+  const hostWins = m.series!.winner === "user" ? m.series! : flipSeries(m.series!);
+
+  const w = finishWrites(m, m.state!, hostWins, { host: 1000, guest: 1000 });
+
+  assert.deepEqual([w.hostRatingChange, w.guestRatingChange], [29, -29]);
 });

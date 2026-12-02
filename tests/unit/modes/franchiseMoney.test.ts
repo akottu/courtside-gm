@@ -23,3 +23,7 @@ test("money spent comes off what the GM has", () => {
 test("a GM with no days shown yet still has the starting $50 (no negative days)", () => {
   assert.equal(franchiseMoney(0, 0, 0), 50);
 });
+
+test("spending more than the GM had leaves negative money, not $0", () => {
+  assert.equal(franchiseMoney(0, 1, 60), -10);
+});

@@ -135,5 +135,14 @@ test("no level buys hints on a player already seen (passed back and up again)", 
   for (const sharpness of [BEGINNER, SHARP]) assert.deepEqual(chooseHints(again, "cpu", sharpness, always), []);
 });
 
+test("brainHints: no level buys hints with no player up or a full roster", () => {
+  const s = mysteryDraft("brain-none");
+  const full = { ...s, cpuRoster: s.pool.slice(1, 1 + ROSTER_SIZE).map((p) => entry(p)) };
+  for (const tier of ["rookie", "legend"] as const) {
+    assert.deepEqual(brainHints({ ...s, currentPlayer: null }, tier), [], `${tier}, nobody up`);
+    assert.deepEqual(brainHints(full, tier), [], `${tier}, full roster`);
+  }
+});
+
 // Invalid input: not applicable. The state comes from the draft engine and the
 // sharpness from the level table (cpuBrain); neither is player input.

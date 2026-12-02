@@ -50,3 +50,12 @@ test(
     for (const f of ["toString", "constructor", "__proto__"]) assert.equal(isModeFilter(f), false, f);
   },
 );
+
+test(
+  "modesFor: a filter it doesn't know ('nope', '', 'CPU') covers no saved modes, not every mode",
+  { todo: "violations.md: modesFor treats an unknown filter as every mode" },
+  () => {
+    // Today only the route's isModeFilter check stops this; on its own modesFor fails open.
+    for (const f of ["nope", "", "CPU"]) assert.deepEqual(modesFor(f), [], JSON.stringify(f));
+  },
+);

@@ -46,3 +46,19 @@ test("an unknown pool id deals no pairs", () => {
   assert.deepEqual(d.pool, []);
   assert.equal(d.currentPlayer, null);
 });
+
+test("a pool too small for six pairs deals as many pairs as it can", () => {
+  assert.equal(getPool("blue-chips").length, 6, "fixture: Blue Chips has six players");
+  const d = withSeed("pd-small", () => createPackageDraft("blue-chips", "starter"));
+  const all = [...(d.currentPlayer ? [d.currentPlayer] : []), ...d.queue, ...d.pool];
+  assert.equal(Object.keys(d.packages ?? {}).length, 3);
+  assert.ok(
+    all.every((p) => pairOf(d, p.id)),
+    "every player up for bid is a pair",
+  );
+});
+
+test("a draft with no pairs at all finds no pair for any id", () => {
+  assert.equal(pairOf({}, 900_000), null);
+  assert.equal(pairOf({ packages: undefined }, 900_001), null);
+});

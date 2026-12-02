@@ -24,3 +24,26 @@ test("a rating below every range (0, negative) is White", () => {
 test("a rating that isn't a number is White", () => {
   assert.equal(getTier(Number.NaN).name, "White");
 });
+
+test(
+  "a rating between two tiers' ranges (87.5, 94.5, 77.5) is in one of those two tiers, never White",
+  { todo: "violations.md: getTier puts ratings between tiers in White" },
+  () => {
+    // Ratings are whole numbers in the content today; a computed one (an average, a penalty) needn't be.
+    const cases: [number, string[]][] = [
+      [87.5, ["Silver", "Gold"]],
+      [94.5, ["Gold", "Platinum"]],
+      [77.5, ["Bronze", "Silver"]],
+    ];
+    for (const [rating, either] of cases)
+      assert.ok(either.includes(getTier(rating).name), `${rating}: ${getTier(rating).name}`);
+  },
+);
+
+test(
+  "a rating above 99 (a boosted player) is Platinum, not White",
+  { todo: "violations.md: getTier puts ratings between tiers in White" },
+  () => {
+    assert.equal(getTier(100).name, "Platinum");
+  },
+);

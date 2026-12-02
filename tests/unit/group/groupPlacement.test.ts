@@ -65,3 +65,12 @@ test("a slot that isn't offered is refused", () => {
 
   for (const slot of notOffered) assert.throws(() => placeGroupPick(s, 0, slot), /isn't an option/, `slot ${slot}`);
 });
+
+test("a seat that doesn't exist (negative or past the last GM) has nobody to place and no slot options", () => {
+  const s = withPending("place-no-seat");
+
+  for (const seat of [-1, -3, 3, 99]) {
+    assert.equal(groupToPlace(s, seat), null, String(seat));
+    assert.deepEqual(groupPlacementOptions(s, seat), [], String(seat));
+  }
+});

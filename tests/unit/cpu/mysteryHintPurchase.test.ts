@@ -62,6 +62,12 @@ test("buying no hints, or buying with no player up, changes nothing", () => {
   assert.equal(withHints(noneUp, "cpu", ["tier"]), noneUp);
 });
 
+test("only a Mystery draft counts as one: other modes and a draft with no mode don't", () => {
+  const s = mysteryDraft("buy-other");
+  for (const mode of ["sealed-list", "deficit", undefined])
+    assert.equal(isMysteryDraft({ ...s, mode }), false, String(mode));
+});
+
 // ── Invalid input ───────────────────────────────────────────────────
 
 test(

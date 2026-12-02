@@ -29,3 +29,8 @@ test("with no money left the score is the roster score, rounded to a tenth", () 
   assert.equal(score, rosterScore(roster));
   assert.equal(score, Math.round(score * 10) / 10);
 });
+
+test("negative money left builds no facilities: the score is the roster score", () => {
+  const roster = best().slice(20, 30);
+  assert.equal(franchiseScore(roster, -10), franchiseScore(roster, 0));
+});

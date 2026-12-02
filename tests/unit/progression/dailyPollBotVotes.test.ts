@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { botCounts, botVotes } from "@/domain/progression/dailyPoll";
+import { BOT_IDS } from "@/domain/pvp/bots";
 
 const DAYS = Array.from({ length: 28 }, (_, i) => `2026-12-${String(i + 1).padStart(2, "0")}`);
 
@@ -43,3 +44,9 @@ test("a time of day that isn't a real fraction (NaN, negative) counts no bot vot
 });
 // Sad path: "no bot has voted before 7 AM" above is the not-yet case. The day key comes from pollDay()
 // on the server, never a request, so a malformed day isn't tested.
+
+test("botVotes: every bot account votes, less one when there's an odd number of them so the split is even", () => {
+  const n = botVotes();
+  assert.equal(n % 2, 0, "an even number of bot votes");
+  assert.ok(n <= BOT_IDS.length && n > BOT_IDS.length - 2, `${n} of ${BOT_IDS.length} bots vote`);
+});

@@ -115,3 +115,9 @@ test("a Gauntlet from before elimination rounds (no elimination info) isn't reso
 
   assert.equal(resolveEliminationRound(legacy, opts()), null);
 });
+
+test("an out-of-range field still gets a ladder tier: more GMs alive than started is Rookie, a field of 1 Legend", () => {
+  assert.equal(eliminationTier(9, 8).difficulty, "rookie");
+  assert.equal(eliminationTier(1, 1).difficulty, "legend");
+  assert.equal(eliminationTier(0, 8).difficulty, "legend");
+});

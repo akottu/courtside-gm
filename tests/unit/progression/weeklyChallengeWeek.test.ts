@@ -76,3 +76,7 @@ test("Saturday 11:59 PM Eastern is still the old week", () => {
 test("an invalid date is refused with a RangeError rather than giving a made-up week", () => {
   assert.throws(() => currentChallenge(new Date("nope")), RangeError);
 });
+
+test("previousChallenge of an invalid date is refused with a RangeError rather than giving a made-up week", () => {
+  assert.throws(() => previousChallenge(new Date("nope")), RangeError);
+});

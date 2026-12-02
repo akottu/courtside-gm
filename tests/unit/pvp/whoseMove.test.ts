@@ -4,6 +4,7 @@ import { test } from "node:test";
 import { afterBidPatch } from "@/domain/pvp/pvpEngine";
 import { isMyMove, sidesOwing } from "@/domain/pvp/pvp";
 import { activeMatch, apply, GUEST, HOST, newMatch } from "../../helpers/pvp";
+import { nominationMatch } from "../../helpers/corePvp";
 
 test("at the start of a round both sides owe a bid", () => {
   const m = activeMatch("owe-both");
@@ -44,4 +45,19 @@ test("nobody owes a move in a match that is waiting or finished", () => {
 
 test("it's never a stranger's move", () => {
   assert.equal(isMyMove(activeMatch("owe-stranger"), "stranger"), false);
+});
+
+test("in a Nomination match, only the GM whose turn it is to nominate owes a move", () => {
+  const hostFirst = nominationMatch("owe-nominate-host", "user");
+  const guestFirst = nominationMatch("owe-nominate-guest", "cpu");
+
+  assert.deepEqual(sidesOwing(hostFirst), ["user"]);
+  assert.deepEqual(sidesOwing(guestFirst), ["cpu"]);
+  assert.ok(isMyMove(guestFirst, GUEST) && !isMyMove(guestFirst, HOST));
+});
+
+test("a match stuck in the nominating phase with no nomination record owes nobody", () => {
+  const m = nominationMatch("owe-nominate-none");
+
+  assert.deepEqual(sidesOwing({ ...m, state: { ...m.state!, nomination: undefined } }), []);
 });

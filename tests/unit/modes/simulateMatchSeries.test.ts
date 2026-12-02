@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { seatGm, simulateGmSeries } from "@/domain/modes/fullGm";
-import { createMatchDraft, simulateMatchSeries } from "@/domain/modes/modes";
+import { createMatchDraft, simulateMatchSeries, type GameModeId } from "@/domain/modes/modes";
 import { withSeed } from "@/domain/rng";
 import { SERIES_GAMES, WINS_TO_TAKE_SERIES } from "@/domain/simulation/simulation";
 import { DEFAULT_POOL } from "@/domain/types";
@@ -92,4 +92,19 @@ test("the same seed and draft play the same match", () => {
       });
     });
   assert.deepEqual(play(), play());
+});
+
+// ── Invalid input ────────────────────────────────────────────────────
+
+test("an unknown mode id is played as a Standard match", () => {
+  const play = (mode: string) =>
+    withSeed("pvp-unknown", () => {
+      const d = createMatchDraft("standard", DEFAULT_POOL);
+      return simulateMatchSeries(mode as GameModeId, {
+        ...d,
+        userRoster: rosterOf(d.pool.slice(0, 5)),
+        cpuRoster: rosterOf(d.pool.slice(5, 10)),
+      });
+    });
+  assert.deepEqual(play("pickup"), play("standard"));
 });

@@ -18,3 +18,12 @@ test("no edge is an even game", () => {
 test("a deficit is the mirror of an edge", () => {
   assert.ok(Math.abs(expectedScore(-300) + expectedScore(300) - 1) < 1e-12);
 });
+
+// ── Invalid input (out-of-range edges) ──────────────────────────────
+
+test("an impossibly large edge or deficit stays a probability: 1 and 0, never past them", () => {
+  assert.equal(expectedScore(1e6), 1);
+  assert.equal(expectedScore(-1e6), 0);
+  assert.equal(expectedScore(Infinity), 1);
+  assert.equal(expectedScore(-Infinity), 0);
+});
