@@ -166,6 +166,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const signInWithGoogle = useCallback(async () => {
     if (!supabase) return;
     setError(null);
+    // Inside another site's frame (the itch.io page), Google refuses to show its
+    // sign-in, so open the game in its own tab and sign in there.
+    if (window.self !== window.top) {
+      window.open(window.location.href, "_blank", "noopener");
+      return;
+    }
     const { error: signInError } = await supabase.auth.signInWithOAuth({
       provider: "google",
       // Back to the site root: Supabase only needs the project's Site URL in

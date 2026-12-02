@@ -153,8 +153,9 @@ function DraftPageInner() {
         return;
       }
     }
-    // Pool unlock check — skip for weekly challenges and replays (user just played this pool)
-    const isReplay = searchParams.get("replay") === "1";
+    // Pool unlock check — skip for weekly challenges, replays (user just played this pool)
+    // and shared pool links (?try=1: a creator's list, played by their audience before it's unlocked).
+    const isReplay = searchParams.get("replay") === "1" || searchParams.get("try") === "1";
     if (
       !challenge &&
       !isReplay &&

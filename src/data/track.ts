@@ -114,6 +114,17 @@ export function track(event: FunnelEvent, props: Props = {}) {
   } catch {}
 }
 
+/** Where a visit came from: a tagged link's ?utm_source= (e.g. "itch"), else the referring site. */
+function visitSource(): string | null {
+  try {
+    const utm = new URLSearchParams(window.location.search).get("utm_source");
+    if (utm && /^[a-z0-9_.-]{1,40}$/i.test(utm)) return utm.toLowerCase();
+  } catch {
+    // Fall back to the referrer below.
+  }
+  return referrerHost();
+}
+
 function referrerHost(): string | null {
   try {
     if (!document.referrer) return null;
@@ -146,7 +157,7 @@ export function trackVisit() {
     place: placeOf(window.location.pathname),
     new_visitor: isNew,
     known_before_tracking: known,
-    referrer: referrerHost(),
+    referrer: visitSource(),
   });
   if (days > 0) track("came_back", { days });
 }
