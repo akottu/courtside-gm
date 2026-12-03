@@ -99,14 +99,23 @@ export default function RosterSlot({
           <TraitChip playerId={entry.player.id} />
         </div>
         {/* Right side: bid + rating info stacked vertically, right-aligned */}
-        <div className="flex shrink-0 items-center gap-2">
-          <span className="font-mono text-xs text-brand-400">${entry.paid}</span>
+        {/* Fixed columns, always shown (dim at 0), so the price never shifts when a penalty or chemistry appears. */}
+        <div className="flex shrink-0 items-center gap-1.5">
+          <span className="w-8 text-right font-mono text-xs text-brand-400">${entry.paid}</span>
           {showRating ? (
             <div className="flex items-center gap-1">
-              {slotPenalty > 0 && <span className="text-3xs font-bold text-red-400">−{slotPenalty}</span>}
-              {hasChemistry && chemistryBonus ? (
-                <span className="text-3xs font-bold text-emerald-400">+{chemistryBonus}</span>
-              ) : null}
+              <span
+                className={`w-5 text-right text-3xs font-bold ${slotPenalty > 0 ? "text-red-400" : "text-red-400/20"}`}
+              >
+                −{slotPenalty > 0 ? slotPenalty : 0}
+              </span>
+              <span
+                className={`w-5 text-right text-3xs font-bold ${
+                  hasChemistry && chemistryBonus ? "text-emerald-400" : "text-emerald-400/20"
+                }`}
+              >
+                +{hasChemistry && chemistryBonus ? chemistryBonus : 0}
+              </span>
               <TierRating
                 rating={slotPenalty > 0 ? effectiveRating : entry.player.rating}
                 shown={
