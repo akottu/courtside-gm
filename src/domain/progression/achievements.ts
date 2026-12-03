@@ -3782,21 +3782,3 @@ export function unlockedRewards(unlocked: Map<string, string> | Set<string>) {
   }
   return { jerseys, colors, rings };
 }
-
-/**
- * Scans game records to find which team variants each player was worn with
- * across all won games. Returns a map of player ID → set of team names.
- */
-export function unlockedJerseyTeams(events: AchievementEvent[]): Map<number, Set<string>> {
-  const teams = new Map<number, Set<string>>();
-  for (const e of events) {
-    if (!isGame(e) || !e.game.user_won) continue;
-    for (const slot of roster(e.game)) {
-      if (!slot.team) continue;
-      const set = teams.get(slot.player_id) ?? new Set<string>();
-      set.add(slot.team);
-      teams.set(slot.player_id, set);
-    }
-  }
-  return teams;
-}

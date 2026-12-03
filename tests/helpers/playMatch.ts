@@ -1,0 +1,418 @@
+/**
+ * Browser journeys where real players play each other
+ * (tests/e2e/journeys/headToHead/, tests/e2e/journeys/group/): each player is
+ * a new account signed in in their own browser context, and every move goes
+ * through the real screens (/play/friends, /match/<id>, /group/<id>).
+ *
+ * The drivers play like people would: on a 1v1 round-by-round board, the
+ * bid pad (a third of what's left, or a pass, by turns, so the players don't
+ * keep tying), "Place here" when a won player needs a slot; on a sealed list,
+ * a few dollars on five players and "Lock in my list".
+ */
+import assert from "node:assert/strict";
+import type { Browser, Locator, Page } from "playwright";
+import { assertNoPageErrors, signedInPage, visitorPage, appUrl, type JourneyPage } from "./journey";
+import { settledName, uniqueAccountName } from "./journeyPages";
+import { useLocalStack } from "./localSupabase";
+
+/** Longest a 1v1 draft may take, both players moving, first screen to result. */
+const MATCH_TIMEOUT_MS = 240_000;
+/** Longest a screen may offer nothing to do (the other player's move, a server write) before the game is called stuck. */
+const STUCK_MS = 45_000;
+
+/** One person in a head-to-head journey: their page, account id and the GM name others see. */
+export interface Gm {
+  jp: JourneyPage;
+  id: string;
+  name: string;
+}
+
+/** Starting state: a new player signed in in their own browser context, their GM name settled. */
+export async function newGm(browser: Browser): Promise<Gm> {
+  const jp = await signedInPage(browser, uniqueAccountName());
+  const id = jp.player!.id;
+  return { jp, id, name: await settledName(id) };
+}
+
+async function visible(l: Locator): Promise<boolean> {
+  // A screen can change mid-check (the element detaches): that counts as not visible.
+  return l.isVisible().catch(() => false);
+}
+
+const bodyText = async (page: Page) =>
+  (
+    await page
+      .locator("body")
+      .innerText()
+      .catch(() => "")
+  ).replace(/\s+/g, " ");
+
+/** The id at the end of a /match/<id> or /group/<id> URL the page is on. */
+export function idInUrl(page: Page, kind: "match" | "group"): string {
+  const m = new URL(page.url()).pathname.match(new RegExp(`^/${kind}/([0-9a-f-]{36})$`));
+  assert.ok(m, `not on a /${kind}/<id> page: ${page.url()}`);
+  return m[1];
+}
+
+// ── Custom Game (/play/friends) ────────────────────────────────────────
+
+export type Bidding = "Round by round" | "Sealed list";
+
+/**
+ * Action: on /play/friends, the host sets up a Standard game for "Anyone with
+ * the link" with this bidding style (random pool) and creates it. Resolves on
+ * the match page the app moved them to; returns the match id.
+ */
+export async function createFriendMatch(host: Gm, bidding: Bidding): Promise<string> {
+  const { page } = host.jp;
+  await page.goto(appUrl("/play/friends"));
+  await page.getByRole("button", { name: /Standard$/ }).click();
+  await page.getByRole("button", { name: /^Anyone with the link/ }).click();
+  await page.getByRole("button", { name: new RegExp(`^${bidding}`) }).click();
+  await page.getByRole("button", { name: "Create & get invite link" }).click();
+  await page.waitForURL(/\/match\/[0-9a-f-]{36}$/);
+  await page.getByRole("heading", { level: 1, name: "Waiting for an opponent" }).waitFor();
+  return idInUrl(page, "match");
+}
+
+/**
+ * Action: on /play/friends, the host sets up a Playoff Run of `size` GMs with
+ * this bidding style in the pool named `poolName`, and creates it. Resolves
+ * on the lobby; returns the group id.
+ */
+export async function createFriendGroup(host: Gm, size: number, bidding: Bidding, poolName: string): Promise<string> {
+  const { page } = host.jp;
+  await page.goto(appUrl("/play/friends"));
+  await page.getByRole("button", { name: /Playoff Run$/ }).click();
+  await page.getByRole("button", { name: String(size), exact: true }).click();
+  await page.getByRole("button", { name: new RegExp(`^${bidding}`) }).click();
+  await pickPool(page, poolName);
+  await page.getByRole("button", { name: "Create Playoff Run & get invite link" }).click();
+  await page.waitForURL(/\/group\/[0-9a-f-]{36}$/);
+  await page.getByRole("heading", { level: 1, name: /GMs in$/ }).waitFor();
+  return idInUrl(page, "group");
+}
+
+/** Opens the pool picker and picks the pool shown under `name`. */
+async function pickPool(page: Page, name: string): Promise<void> {
+  await page.getByRole("button", { name: /Random Pool$/ }).click();
+  await page.getByRole("textbox", { name: "Search pools" }).fill(name);
+  await page.getByRole("button", { name: new RegExp(`${name}$`) }).click();
+  // The picker closes and its button now shows the pool.
+  await page.getByRole("textbox", { name: "Search pools" }).waitFor({ state: "hidden" });
+}
+
+// ── 1v1 match: round by round ──────────────────────────────────────────
+
+/** The result headline of a finished match (src/app/match/[id]/page.tsx FinishedMatch). */
+const MATCH_RESULT = /^YOU (WIN|LOSE) (\d+)-(\d+)$/;
+
+export interface MatchResultSeen {
+  headline: string;
+  won: boolean;
+  /** Winner's games first, as shown ("4-2"). */
+  score: string;
+  bids: number;
+  passes: number;
+  placements: number;
+}
+
+/**
+ * Plays one side of a round-by-round match on the match page until the
+ * result shows. `firstMove` is what this player does on their first bid
+ * ("bid" or "pass"); after that they alternate, so two players started on
+ * opposite moves rarely tie. Fails on an uncaught page error, a screen with
+ * nothing to do for STUCK_MS, or no result within MATCH_TIMEOUT_MS.
+ */
+export async function playMatchSide(gm: Gm, firstMove: "bid" | "pass", label: string): Promise<MatchResultSeen> {
+  const seen = await playRounds(
+    gm,
+    firstMove,
+    label,
+    gm.jp.page.getByRole("heading", { level: 1, name: MATCH_RESULT }),
+  );
+  const m = seen.headline.match(MATCH_RESULT)!;
+  return { ...seen, won: m[1] === "WIN", score: `${m[2]}-${m[3]}` };
+}
+
+/**
+ * Plays one seat of a round-by-round group draft (/group/<id>) until the
+ * results (the champion) show. Same moves as `playMatchSide`.
+ */
+export async function playGroupSeat(gm: Gm, firstMove: "bid" | "pass", label: string): Promise<{ bids: number }> {
+  // The results' Standings heading ("Champion" alone is also a player trait on the draft's cards).
+  const seen = await playRounds(gm, firstMove, label, gm.jp.page.getByRole("heading", { level: 2, name: "Standings" }));
+  return { bids: seen.bids };
+}
+
+/**
+ * The bidding loop under both: bids or passes by turns on the pad, places won
+ * players, until `result` shows; returns its text and the moves made. Also
+ * plays the CPU draft boards of The Cut, /gauntlet and /playoff-run.
+ */
+export async function playRounds(
+  gm: { jp: JourneyPage },
+  firstMove: "bid" | "pass",
+  label: string,
+  result: Locator,
+): Promise<MatchResultSeen> {
+  const { page } = gm.jp;
+  const bidButton = page.getByRole("button", { name: /^Bid \$\d+$/ });
+  const passButton = page.getByRole("button", { name: "Pass", exact: true });
+  const placeButton = page.getByRole("button", { name: /Place here/ }).first();
+  const seen: MatchResultSeen = { headline: "", won: false, score: "", bids: 0, passes: 0, placements: 0 };
+  let next = firstMove;
+  const deadline = Date.now() + MATCH_TIMEOUT_MS;
+  const anything = result.or(bidButton).or(placeButton);
+
+  while (Date.now() < deadline) {
+    try {
+      await anything.first().waitFor({ state: "visible", timeout: STUCK_MS });
+    } catch {
+      throw new Error(
+        `${label}: nothing to do for ${STUCK_MS / 1000}s after ${seen.bids} bids and ${seen.passes} passes.\n--- page ---\n${(await bodyText(page)).slice(0, 900)}`,
+      );
+    }
+    assertNoPageErrors(gm.jp, label);
+
+    if (await visible(result)) {
+      seen.headline = (await result.innerText()).trim();
+      return seen;
+    }
+    if (await visible(placeButton)) {
+      await placeButton.click();
+      seen.placements++;
+      await placeButton.waitFor({ state: "hidden", timeout: 15_000 }).catch(() => {
+        // Another slot may still be offered (the next placement): the loop looks again.
+      });
+      continue;
+    }
+    if (await visible(bidButton)) {
+      if (next === "pass") {
+        await passButton.click();
+        seen.passes++;
+      } else {
+        const budget = Number(
+          ((await page.getByText(/^Budget \$\d+ · Max/).textContent()) ?? "").match(/\$(\d+)/)?.[1] ?? -1,
+        );
+        const amount = Math.max(1, Math.round(budget / 3));
+        for (const d of String(amount)) await page.getByRole("button", { name: d, exact: true }).click();
+        assert.equal(
+          (await bidButton.innerText()).trim(),
+          `Bid $${amount}`,
+          `${label}: the pad didn't take $${amount}`,
+        );
+        await bidButton.click();
+        seen.bids++;
+      }
+      next = next === "bid" ? "pass" : "bid";
+      // The pad goes once the move is sent ("Locked in", or the next player once the round resolves).
+      await bidButton.waitFor({ state: "hidden", timeout: 15_000 }).catch(() => {
+        // The round resolved and a new pad is already up for the next player: the loop goes on.
+      });
+    }
+  }
+  throw new Error(`${label}: no result within ${MATCH_TIMEOUT_MS / 1000}s (${seen.bids} bids, ${seen.passes} passes).`);
+}
+
+// ── Sealed lists (1v1 match and group) ─────────────────────────────────
+
+/**
+ * Fills in a sealed list on the page: $`amount` on five players starting at
+ * row `from` (wrapping), nothing on the rest, then locks it in. Returns the
+ * names bid on.
+ */
+export async function lockInSealedList(who: { jp: JourneyPage }, from: number, amount = 5): Promise<string[]> {
+  const { page } = who.jp;
+  const inputs = page.getByRole("textbox", { name: /^Bid on / });
+  await inputs.first().waitFor();
+  const n = await inputs.count();
+  assert.ok(n >= 5, `the sealed list has ${n} players`);
+  const names: string[] = [];
+  for (let k = 0; k < 5; k++) {
+    const input = inputs.nth((from + k) % n);
+    await input.fill(String(amount));
+    names.push(((await input.getAttribute("aria-label")) ?? "").replace(/^Bid on /, ""));
+  }
+  await page.getByText(new RegExp(`^Listed \\$${5 * amount} across`)).waitFor();
+  await page.getByRole("button", { name: "Lock in my list" }).click();
+  await page.getByRole("button", { name: "Yes, lock it in" }).click();
+  return names;
+}
+
+/** Waits for a 1v1 match's result headline on this player's screen and reads it. */
+export async function matchResultOn(
+  gm: Gm,
+  timeout = 60_000,
+): Promise<{ headline: string; won: boolean; score: string }> {
+  const h = gm.jp.page.getByRole("heading", { level: 1, name: MATCH_RESULT });
+  await h.waitFor({ timeout });
+  const headline = (await h.innerText()).trim();
+  const m = headline.match(MATCH_RESULT)!;
+  return { headline, won: m[1] === "WIN", score: `${m[2]}-${m[3]}` };
+}
+
+/** The rating change a finished match shows this player ("(+16)" → 16, "(−16)" → -16). */
+export async function ratingChangeShown(gm: Gm, modeName: string): Promise<number> {
+  const line = gm.jp.page.getByText(`${modeName} rating`, { exact: true }).locator("xpath=..");
+  const text = (await line.innerText({ timeout: 30_000 })).replace(/\s+/g, " ");
+  const m = text.match(/\(([+−±])(\d+)\)/);
+  assert.ok(m, `no rating change in "${text}"`);
+  return m[1] === "−" ? -Number(m[2]) : Number(m[2]);
+}
+
+// ── Database reads (ending state) ──────────────────────────────────────
+
+export interface StoredMatch {
+  id: string;
+  status: string;
+  format: string;
+  host_id: string;
+  guest_id: string | null;
+  winner_id: string | null;
+  series: { userWins: number; cpuWins: number; winner: "user" | "cpu" } | null;
+  host_rating_change: number | null;
+  guest_rating_change: number | null;
+  host_rating_after: number | null;
+  guest_rating_after: number | null;
+}
+
+export async function storedMatch(id: string): Promise<StoredMatch> {
+  const { data, error } = await useLocalStack()
+    .admin.from("matches")
+    .select(
+      "id, status, format, host_id, guest_id, winner_id, series, host_rating_change, guest_rating_change, host_rating_after, guest_rating_after",
+    )
+    .eq("id", id)
+    .single();
+  if (error) throw new Error(`matches ${id}: ${error.message}`);
+  return data as StoredMatch;
+}
+
+/** Polls the match row until `done(row)` (the server writes the ratings just after the result). */
+export async function matchWhen(id: string, done: (m: StoredMatch) => boolean, what: string): Promise<StoredMatch> {
+  for (let i = 0; i < 100; i++) {
+    const m = await storedMatch(id);
+    if (done(m)) return m;
+    await new Promise((r) => setTimeout(r, 200));
+  }
+  throw new Error(`match ${id}: never ${what}`);
+}
+
+export async function ratingRow(userId: string, format: string) {
+  const { data, error } = await useLocalStack()
+    .admin.from("ratings")
+    .select("rating, wins, losses")
+    .eq("user_id", userId)
+    .eq("format", format)
+    .maybeSingle();
+  if (error) throw new Error(`ratings: ${error.message}`);
+  return data as { rating: number; wins: number; losses: number } | null;
+}
+
+export async function gamesOf(userId: string) {
+  const { data, error } = await useLocalStack()
+    .admin.from("games")
+    .select("id, mode, user_won, series_result")
+    .eq("user_id", userId);
+  if (error) throw new Error(`games: ${error.message}`);
+  return (data ?? []) as { id: string; mode: string; user_won: boolean; series_result: string }[];
+}
+
+/**
+ * A request the player's own browser sends, signed with their session as the
+ * app signs it (the Supabase session in localStorage): for a move the screen
+ * doesn't offer them, to check the server refuses it too.
+ */
+export async function postFromPage(
+  jp: JourneyPage,
+  path: string,
+  body: unknown,
+): Promise<{ status: number; json: unknown }> {
+  return jp.page.evaluate(
+    async ({ path, body }) => {
+      const key = Object.keys(localStorage).find((k) => /^sb-.*-auth-token$/.test(k));
+      const token = key ? (JSON.parse(localStorage.getItem(key)!) as { access_token: string }).access_token : "";
+      const res = await fetch(path, {
+        method: "POST",
+        headers: { "content-type": "application/json", authorization: `Bearer ${token}` },
+        body: JSON.stringify(body),
+      });
+      return { status: res.status, json: (await res.json()) as unknown };
+    },
+    { path, body },
+  );
+}
+
+// ── Group lobby ────────────────────────────────────────────────────────
+
+/** Action: a signed-in player opens the group link and takes a seat. Resolves once the lobby marks them. */
+export async function takeSeat(gm: Gm, groupId: string): Promise<void> {
+  const { page } = gm.jp;
+  await page.goto(appUrl(`/group/${groupId}`));
+  await page.getByRole("button", { name: "Take a seat" }).click();
+  await page.getByRole("button", { name: "Leave" }).waitFor();
+}
+
+/** A visitor who joins a group from its link by name, through the guest form. */
+export async function guestJoins(browser: Browser, groupId: string, name: string): Promise<JourneyPage> {
+  const jp = await visitorPage(browser);
+  await jp.page.goto(appUrl(`/group/${groupId}`));
+  await jp.page.getByRole("textbox", { name: "Your name" }).fill(name);
+  await jp.page.getByRole("button", { name: "Join as Guest" }).click();
+  await jp.page.getByRole("heading", { level: 1, name: /GMs in$/ }).waitFor();
+  return jp;
+}
+
+export interface GroupMemberStored {
+  user_id: string;
+  name: string;
+  cpu: boolean;
+  submitted: boolean;
+  place: number | null;
+}
+
+export async function groupMembers(id: string): Promise<GroupMemberStored[]> {
+  const { data, error } = await useLocalStack()
+    .admin.from("group_members")
+    .select("user_id, name, cpu, submitted, place")
+    .eq("match_id", id);
+  if (error) throw new Error(`group_members: ${error.message}`);
+  return (data ?? []) as GroupMemberStored[];
+}
+
+export async function groupStatus(id: string): Promise<string> {
+  const { data, error } = await useLocalStack().admin.from("group_matches").select("status").eq("id", id).single();
+  if (error) throw new Error(`group_matches: ${error.message}`);
+  return (data as { status: string }).status;
+}
+
+/**
+ * The finished group's standings as this page shows them: "1st <name>" per
+ * row, best first (src/app/group/[id]/page.tsx GroupResultsView).
+ */
+export async function standingsShown(jp: JourneyPage, label: string): Promise<string[]> {
+  const heading = jp.page.getByRole("heading", { name: "Standings" });
+  await heading.waitFor({ timeout: 60_000 }).catch(async (e: Error) => {
+    throw new Error(`${label}: no standings.\n--- page ---\n${(await bodyText(jp.page)).slice(0, 900)}\n${e.message}`);
+  });
+  const rows = heading
+    .locator("xpath=..")
+    .locator("ol > li")
+    .filter({ has: jp.page.getByRole("link") });
+  const out: string[] = [];
+  for (let i = 0; i < (await rows.count()); i++) {
+    const place = (await rows.nth(i).locator("span").first().innerText()).trim();
+    const name = (await rows.nth(i).getByRole("link").innerText()).trim();
+    out.push(`${place} ${name}`);
+  }
+  return out;
+}
+
+/** The champion line on a finished group's page ("You!" for the champion themself). */
+export async function championShown(jp: JourneyPage): Promise<string> {
+  // The banner's "Champion" label is a <p>; the same word on a player card is a trait chip.
+  const name = jp.page.locator("xpath=//p[normalize-space()='Champion']/following-sibling::p[1]").first();
+  await name.waitFor({ timeout: 60_000 });
+  return (await name.innerText()).trim();
+}

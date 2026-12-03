@@ -102,11 +102,6 @@ export function asInPool(player: Player, categoryId: CategoryId | string): Playe
   return player;
 }
 
-export function getCategoryPool(categoryId: CategoryId, players: Player[]): Player[] {
-  if (categoryId === "all-decades") return players;
-  return players.filter((p) => p.categories.includes(categoryId)).map((p) => asInPool(p, categoryId));
-}
-
 export function shuffle<T>(arr: T[], stream = "pool"): T[] {
   const copy = [...arr];
   for (let i = copy.length - 1; i > 0; i--) {
@@ -172,10 +167,5 @@ function drawBalanced(pool: Player[]): Player[] {
 
 /** Draw 10 players from a pre-filtered pool, with position balancing. */
 export function drawFromPool(pool: Player[]): Player[] {
-  return drawBalanced(pool);
-}
-
-export function drawDraftPool(categoryId: CategoryId, players: Player[]): Player[] {
-  const pool = getCategoryPool(categoryId, players);
   return drawBalanced(pool);
 }

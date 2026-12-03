@@ -27,8 +27,6 @@ export interface PlayerPair {
   players: [Player, Player];
 }
 
-export const isPairId = (id: number) => id >= PAIR_ID_BASE;
-
 /** The pair a stand-in player is for. */
 export function pairOf(state: Pick<DraftState, "packages">, playerId: number): [Player, Player] | null {
   return state.packages?.[playerId] ?? null;

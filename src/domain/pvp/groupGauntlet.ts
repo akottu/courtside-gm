@@ -60,8 +60,6 @@ export const GAUNTLET_ROUNDS = GAUNTLET_TIERS.length;
 export const GAUNTLET_HOURS_OPTIONS = [24, 48, 168] as const;
 export const DEFAULT_GAUNTLET_HOURS = 48;
 export const ONLINE_GAUNTLET_HOURS = 168;
-export const isGauntletHours = (h: unknown): h is (typeof GAUNTLET_HOURS_OPTIONS)[number] =>
-  (GAUNTLET_HOURS_OPTIONS as readonly unknown[]).includes(h);
 export const hoursLabel = (h: number) => (h === 168 ? "1 week" : h % 168 === 0 ? `${h / 168} weeks` : `${h} hours`);
 
 /** How long each elimination round stays open: Custom Game picks one; Online is a day. */

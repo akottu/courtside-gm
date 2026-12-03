@@ -1,0 +1,136 @@
+/**
+ * Journey: the group-style games against CPUs, played through their screens
+ * as far as one round: The Cut against seven CPU GMs (/the-cut, then the
+ * group page), the Gauntlet's first round (/gauntlet) and the eight-GM
+ * Playoff Run (/playoff-run, the draft and its bracket). Each shows the
+ * player's result as stored.
+ *
+ * Sad and invalid paths: n/a here. /gauntlet and /playoff-run are open to
+ * everyone and take no input; /the-cut's sign-in wall is in
+ * tests/e2e/journeys/pages/play.test.ts.
+ */
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { appUrl, assertNoPageErrors, useBrowser } from "../../../helpers/journey";
+import { useLocalStack } from "../../../helpers/localSupabase";
+import { gamesOf, idInUrl, newGm, playRounds } from "../../../helpers/playMatch";
+import type { GauntletState } from "@/domain/pvp/groupGauntlet";
+
+const browser = useBrowser();
+
+/** The Cut's stored state (a game of The Cut always has its elimination record). */
+type CutState = GauntletState & { elimination: NonNullable<GauntletState["elimination"]> };
+
+async function gauntletOf(groupId: string): Promise<CutState> {
+  const { data, error } = await useLocalStack()
+    .admin.from("group_matches")
+    .select("gauntlet")
+    .eq("id", groupId)
+    .single();
+  if (error) throw new Error(`group_matches: ${error.message}`);
+  const g = (data as { gauntlet: GauntletState }).gauntlet;
+  if (!g.elimination) throw new Error("this game of The Cut has no elimination record");
+  return g as CutState;
+}
+
+test("a player plays round 1 of The Cut against seven CPUs: the standings show their team score and whether they were cut, as stored", async () => {
+  // Starting state: a signed-in player's game of The Cut against seven CPUs, made from /the-cut.
+  const p = await newGm(browser());
+  await p.jp.page.goto(appUrl("/the-cut"));
+  await p.jp.page.getByRole("button", { name: "Play vs 7 CPUs" }).click();
+  await p.jp.page.waitForURL(/\/group\/[0-9a-f-]{36}$/);
+  const id = idInUrl(p.jp.page, "group");
+
+  // Action: they play round 1's draft through.
+  await p.jp.page.getByRole("button", { name: /Play round 1$/ }).click();
+  await playRounds(p, "bid", "The Cut round 1", p.jp.page.getByText("Round 1 locked in", { exact: true }));
+  const score = (
+    await p.jp.page.getByText("Team score", { exact: true }).locator("xpath=preceding-sibling::p[1]").innerText()
+  ).trim();
+  await p.jp.page.getByRole("button", { name: "Standings", exact: true }).click();
+
+  // Ending state: the round closes (the CPUs played it at once), and the standings show their row as stored.
+  const g = await (async () => {
+    for (let i = 0; i < 100; i++) {
+      const g = await gauntletOf(id);
+      if (g.elimination.results.some((r) => r.round === 1)) return g;
+      await new Promise((r) => setTimeout(r, 200));
+    }
+    throw new Error("round 1 never closed");
+  })();
+  const me = g.players.find((x) => x.userId === p.id)!;
+  const log = me.log.find((l) => l.round === 1)!;
+  assert.equal(score, (log.score ?? 0).toFixed(1), "the locked-in score isn't the stored one");
+  assert.equal(g.players.length, 8);
+  const row = p.jp.page
+    .getByRole("listitem")
+    .filter({ has: p.jp.page.getByText("You", { exact: true }) })
+    .filter({ has: p.jp.page.getByLabel("Team score by round") });
+  await row.getByText(me.status === "out" ? "Cut in R1" : "Your turn", { exact: true }).waitFor({ timeout: 30_000 });
+  assert.equal((await row.getByLabel("Team score by round").getByRole("button").first().innerText()).trim(), score);
+  const cut = g.elimination.results.find((r) => r.round === 1)!;
+  assert.equal(cut.out.includes(p.id), me.status === "out");
+  assertNoPageErrors(p.jp, "The Cut standings");
+  await p.jp.context.close();
+});
+
+test("a signed-in player plays the Gauntlet's first round: the result and run line agree, and the round is saved as shown", async () => {
+  // Starting state: a signed-in player on /gauntlet with no run yet.
+  const p = await newGm(browser());
+  await p.jp.page.goto(appUrl("/gauntlet"));
+
+  // Action: start a run and play round 1 to its result.
+  await p.jp.page.getByRole("button", { name: /Start a run$/ }).click();
+  const seen = await playRounds(
+    p,
+    "bid",
+    "Gauntlet round 1",
+    p.jp.page.getByRole("heading", { level: 1, name: /^(ROUND 1 CLEARED|ELIMINATED) \d+-\d+$/ }),
+  );
+
+  // Ending state: the result, the streak line that goes with it, and one saved game with that result.
+  const won = seen.headline.startsWith("ROUND 1 CLEARED");
+  const [a, b] = seen.headline
+    .match(/(\d+)-(\d+)$/)!
+    .slice(1)
+    .map(Number);
+  await p.jp.page.getByText(won ? "1 win in a row" : "Final streak: 0 wins", { exact: true }).waitFor();
+  await p.jp.page.getByText(/^✓ Game saved$/).waitFor({ timeout: 30_000 });
+  const games = await gamesOf(p.id);
+  assert.equal(games.length, 1);
+  assert.equal(games[0].mode, "gauntlet");
+  assert.equal(games[0].user_won, won);
+  assert.equal(games[0].series_result, `${Math.max(a, b)}-${Math.min(a, b)}`);
+  assertNoPageErrors(p.jp, "Gauntlet round 1");
+  await p.jp.context.close();
+});
+
+test("a signed-in player drafts the eight-GM Playoff Run and the bracket plays out: their finish is shown and saved", async () => {
+  // Starting state: a signed-in player opening /playoff-run (the draft starts on load).
+  const p = await newGm(browser());
+  await p.jp.page.goto(appUrl("/playoff-run"));
+
+  // Action: they draft against the seven CPU GMs until the bracket's result.
+  const seen = await playRounds(
+    p,
+    "bid",
+    "Playoff Run",
+    p.jp.page.getByRole("heading", { level: 1, name: /(CHAMPIONS! \d+-\d+ IN THE FINALS|^OUT IN THE \w+ \d+-\d+)$/ }),
+  );
+
+  // Ending state: the bracket is shown with their finish, and the run is saved with it.
+  const champion = seen.headline.includes("CHAMPIONS!");
+  await p.jp.page.getByRole("heading", { name: "The Bracket" }).waitFor();
+  await p.jp.page
+    .getByText(champion ? "You won the bracket!" : /^Eliminated in the (Quarterfinals|Semifinals|Finals) by /)
+    .waitFor();
+  await p.jp.page.getByText(/^✓ Game saved$/).waitFor({ timeout: 30_000 });
+  const games = await gamesOf(p.id);
+  assert.equal(games.length, 1);
+  assert.equal(games[0].mode, "playoff-run");
+  assert.equal(games[0].user_won, champion);
+  const roundsWon = champion ? 3 : ["QUARTERFINALS", "SEMIFINALS", "FINALS"].indexOf(seen.headline.split(" ")[3]);
+  assert.equal(games[0].series_result, `${roundsWon}-${champion ? 0 : 1}`);
+  assertNoPageErrors(p.jp, "Playoff Run");
+  await p.jp.context.close();
+});
