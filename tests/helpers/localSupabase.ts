@@ -10,13 +10,15 @@
  *   before(async () => ({ POST } = await import("@/app/api/purchase/route")));
  */
 import { execFileSync } from "node:child_process";
-import { randomUUID } from "node:crypto";
+import { createHmac, randomUUID } from "node:crypto";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
 export interface LocalStack {
   apiUrl: string;
   anonKey: string;
   serviceRoleKey: string;
+  /** The local stack's signing key (not a production secret: it only exists on this machine). */
+  jwtSecret: string;
   /** Full rights, for setting up starting states and reading ending states (the server's view). */
   admin: SupabaseClient;
 }
@@ -75,7 +77,13 @@ export function useLocalStack(): LocalStack {
   const admin = createClient(apiUrl, status.SERVICE_ROLE_KEY, {
     auth: { persistSession: false, autoRefreshToken: false },
   });
-  stack = { apiUrl, anonKey: status.ANON_KEY, serviceRoleKey: status.SERVICE_ROLE_KEY, admin };
+  stack = {
+    apiUrl,
+    anonKey: status.ANON_KEY,
+    serviceRoleKey: status.SERVICE_ROLE_KEY,
+    jwtSecret: status.JWT_SECRET,
+    admin,
+  };
   return stack;
 }
 
@@ -91,20 +99,37 @@ export interface TestPlayer {
  * in the local stack.
  */
 export async function newSignedInPlayer(name = "Test GM"): Promise<TestPlayer> {
-  const { admin, apiUrl, anonKey } = useLocalStack();
-  const email = `${randomUUID()}@example.test`;
-  const password = randomUUID();
-  const created = await admin.auth.admin.createUser({
-    email,
-    password,
-    email_confirm: true,
-    user_metadata: { full_name: name },
-  });
-  if (created.error || !created.data.user) throw new Error(`createUser: ${created.error?.message}`);
-  const browser = createClient(apiUrl, anonKey, { auth: { persistSession: false, autoRefreshToken: false } });
-  const signedIn = await browser.auth.signInWithPassword({ email, password });
-  if (signedIn.error || !signedIn.data.session) throw new Error(`signIn: ${signedIn.error?.message}`);
-  return { id: created.data.user.id, token: signedIn.data.session.access_token };
+  return localTokenFor(await newLocalAccount(name));
+}
+
+/**
+ * A new account (the schema's trigger makes its profile), made straight in the
+ * local database by `local_test_new_player` (supabase/local-only.sql): the
+ * sign-in service takes ~0.5 s per account and overloads when hundreds of tests
+ * start at once. The token from `localTokenFor` is checked by the real sign-in
+ * service (tests/api/setup/signIn.test.ts shows it's treated like a signed-in one).
+ */
+export async function newLocalAccount(name = "Test GM"): Promise<string> {
+  const { admin } = useLocalStack();
+  const { data, error } = await admin.rpc("local_test_new_player", { full_name: name });
+  if (error || typeof data !== "string") {
+    throw new Error(
+      `local_test_new_player: ${error?.message ?? "no id"}. If it's missing, load supabase/local-only.sql ` +
+        "(`supabase db reset`, or psql it into the running stack).",
+    );
+  }
+  return data;
+}
+
+/** A token for an existing account, signed with the local stack's key: what sign-in would return, valid 10 minutes. */
+export function localTokenFor(id: string): TestPlayer {
+  const { jwtSecret } = useLocalStack();
+  const b64 = (o: unknown) => Buffer.from(JSON.stringify(o)).toString("base64url");
+  // The real time even when a test freezes Date (mock.timers): the sign-in service checks `exp` against its own clock.
+  const now = Math.floor((performance.timeOrigin + performance.now()) / 1000);
+  const claims = { sub: id, role: "authenticated", aud: "authenticated", iat: now, exp: now + 600 };
+  const unsigned = `${b64({ alg: "HS256", typ: "JWT" })}.${b64(claims)}`;
+  return { id, token: `${unsigned}.${createHmac("sha256", jwtSecret).update(unsigned).digest("base64url")}` };
 }
 
 /** A POST to a route, as the browser sends it: JSON body, the player's token if any. */
@@ -137,9 +162,7 @@ export const uniqueTag = () => `t${randomUUID().replaceAll("-", "").slice(0, 10)
  */
 export async function localProfileNamed(display: string, username: string | null = null): Promise<string> {
   const { admin } = useLocalStack();
-  const created = await admin.auth.admin.createUser({ email: `${randomUUID()}@example.test`, email_confirm: true });
-  if (created.error || !created.data.user) throw new Error(`createUser: ${created.error?.message}`);
-  const id = created.data.user.id;
+  const id = await newLocalAccount();
   const { error } = await admin.from("profiles").update({ display_name: display, username }).eq("id", id);
   if (error) throw new Error(`profile: ${error.message}`);
   return id;

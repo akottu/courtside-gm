@@ -1,0 +1,168 @@
+/**
+ * Action: an admin opens Recent activity (GET /api/admin/activity
+ * ?who=&mode=&before=): a page of every saved game, newest first, each with
+ * its GM's name and whether they're a person, an admin or an AI GM.
+ *
+ * The feed covers every game in the database and other API files run at the
+ * same time, so each test saves its games at a random moment years in the
+ * past and asks for the page just older than them (`before`): the first rows
+ * are then the test's own. Refusing non-admins is tested in
+ * tests/api/guards/admin.test.ts.
+ */
+import { after, before, test } from "node:test";
+import assert from "node:assert/strict";
+import { DIFFICULTY_LABELS } from "@/domain/cpu/cpu";
+import { ACTIVITY_PAGE_SIZE, type ActivityPage } from "@/domain/site/activityFeed";
+import { errorOf, uniqueTag, useLocalStack, type TestPlayer } from "../../helpers/localSupabase";
+import { addGames, getAs, newAdmin, newPlayer, removeAdmins } from "../../helpers/adminCronApi";
+
+useLocalStack();
+let GET: (request: Request) => Promise<Response>;
+before(async () => {
+  ({ GET } = await import("@/app/api/admin/activity/route"));
+});
+after(removeAdmins);
+
+/** A moment no other test saves games at: a random minute between 1995 and 2005. */
+const quietMoment = () => new Date(Date.UTC(1995, 0, 1) + Math.floor(Math.random() * 5_000_000) * 60_000);
+const iso = (t: number) => new Date(t).toISOString();
+const MIN = 60_000;
+
+const activity = (admin: TestPlayer, query: string) => GET(getAs(`/api/admin/activity?${query}`, admin));
+const page = async (res: Response) => {
+  assert.equal(res.status, 200);
+  return (await res.json()) as ActivityPage;
+};
+
+test("an admin gets the saved games older than the cursor, newest first, each with its GM's name and kind", async () => {
+  const tag = uniqueTag();
+  const admin = await newAdmin(`Admin ${tag}`);
+  const person = await newPlayer(`Person ${tag}`);
+  const at = +quietMoment();
+  const [cpuGame, adminGame, h2hGame] = await addGames([
+    {
+      user_id: person.id,
+      played_at: iso(at),
+      mode: "cpu",
+      category: "modern-day",
+      cpu_tier: "starter",
+      series_result: "4-2",
+      user_won: false,
+      user_avg_rating: 81.26,
+      cpu_avg_rating: 79.04,
+      rating_change: -12,
+    },
+    { user_id: admin.id, played_at: iso(at - MIN), mode: "blacktop", category: "all-time", challenge_week: "2001-W05" },
+    { user_id: person.id, played_at: iso(at - 2 * MIN), mode: "pvp_async", opponent_name: `Rival ${tag}` },
+  ]);
+
+  const { games } = await page(await activity(admin, `before=${iso(at + 1)}`));
+
+  assert.deepEqual(games.slice(0, 3), [
+    {
+      id: cpuGame,
+      at: games[0].at,
+      userId: person.id,
+      name: `Person ${tag}`,
+      avatar: null,
+      who: "person",
+      mode: "cpu",
+      pool: "modern-day",
+      opponent: `CPU (${DIFFICULTY_LABELS.starter})`,
+      won: false,
+      score: "2-4",
+      teamRating: 81.3,
+      oppRating: 79,
+      ratingChange: -12,
+      weekly: false,
+    },
+    {
+      id: adminGame,
+      at: games[1].at,
+      userId: admin.id,
+      name: `Admin ${tag}`,
+      avatar: null,
+      who: "admin",
+      mode: "blacktop",
+      pool: "all-time",
+      opponent: "CPU",
+      won: true,
+      score: "4-2",
+      teamRating: 80,
+      oppRating: 78,
+      ratingChange: null,
+      weekly: true,
+    },
+    {
+      id: h2hGame,
+      at: games[2].at,
+      userId: person.id,
+      name: `Person ${tag}`,
+      avatar: null,
+      who: "person",
+      mode: "pvp_async",
+      pool: "modern-day",
+      opponent: `Rival ${tag}`,
+      won: true,
+      score: "4-2",
+      teamRating: 80,
+      oppRating: 78,
+      ratingChange: null,
+      weekly: false,
+    },
+  ]);
+  assert.deepEqual(
+    games.slice(0, 3).map((g) => Date.parse(g.at)),
+    [at, at - MIN, at - 2 * MIN],
+  );
+});
+
+test("mode=h2h shows only head-to-head games", async () => {
+  const admin = await newAdmin();
+  const person = await newPlayer(`Person ${uniqueTag()}`);
+  const at = +quietMoment();
+  const [, h2hGame] = await addGames([
+    { user_id: person.id, played_at: iso(at), mode: "cpu" },
+    { user_id: person.id, played_at: iso(at - MIN), mode: "pvp_live" },
+    { user_id: person.id, played_at: iso(at - 2 * MIN), mode: "deficit" },
+  ]);
+
+  const { games } = await page(await activity(admin, `mode=h2h&before=${iso(at + 1)}`));
+
+  assert.deepEqual(
+    games.filter((g) => g.userId === person.id).map((g) => g.id),
+    [h2hGame],
+  );
+});
+
+test("a full page returns the page size and points to the next page with its oldest game's time", async () => {
+  const admin = await newAdmin();
+  const person = await newPlayer(`Person ${uniqueTag()}`);
+  const at = +quietMoment();
+  const ids = await addGames(
+    Array.from({ length: ACTIVITY_PAGE_SIZE + 1 }, (_, i) => ({ user_id: person.id, played_at: iso(at - i * MIN) })),
+  );
+
+  const { games, next } = await page(await activity(admin, `who=people&before=${iso(at + 1)}`));
+
+  assert.deepEqual(
+    games.map((g) => g.id),
+    ids.slice(0, ACTIVITY_PAGE_SIZE),
+  );
+  assert.equal(Date.parse(next!), at - (ACTIVITY_PAGE_SIZE - 1) * MIN);
+});
+
+test("an unknown audience is refused (400)", async () => {
+  const admin = await newAdmin();
+  assert.deepEqual(await errorOf(await activity(admin, "who=robots")), { status: 400, error: "Unknown audience." });
+});
+
+test("an unknown mode is refused (400)", async () => {
+  const admin = await newAdmin();
+  assert.deepEqual(await errorOf(await activity(admin, "mode=quidditch")), { status: 400, error: "Unknown mode." });
+});
+
+test("a cursor that isn't a time is refused (400)", async () => {
+  const admin = await newAdmin();
+  assert.deepEqual(await errorOf(await activity(admin, "before=yesterday")), { status: 400, error: "Bad cursor." });
+});

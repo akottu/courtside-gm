@@ -14,7 +14,8 @@ process.env.ANTHROPIC_API_KEY = "sk-from-the-shell";
 const { apiUrl, anonKey } = useLocalStack();
 
 test("a request to the local stack goes through", async () => {
-  const res = await fetch(`${apiUrl}/rest/v1/`, { headers: { apikey: anonKey } });
+  // A one-row read: the data API's root builds its whole description and can be slow under load.
+  const res = await fetch(`${apiUrl}/rest/v1/profiles?select=id&limit=1`, { headers: { apikey: anonKey } });
   assert.equal(res.ok, true);
 });
 

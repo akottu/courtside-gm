@@ -8,8 +8,19 @@
  * per seat in join order, and for a started draft the state the server would
  * have drawn from that seed.
  */
-import { randomUUID } from "node:crypto";
-import { createGroupDraft, startGroupRounds, type GroupState } from "@/domain/pvp/groupDraft";
+import { createHash, randomUUID } from "node:crypto";
+import type { DraftState } from "@/domain/draft/draft";
+import { createGroupDraft, ONLINE_GROUP_SIZE, startGroupRounds, type GroupState } from "@/domain/pvp/groupDraft";
+import {
+  eliminationTier,
+  GAUNTLET_ROUNDS,
+  gauntletRoundDraft,
+  tierOf,
+  type GauntletEntry,
+  type GauntletRoundLog,
+  type GauntletRoundSpec,
+  type GauntletState,
+} from "@/domain/pvp/groupGauntlet";
 import { getPool } from "@/domain/players/pools";
 import { withSeed } from "@/domain/rng";
 import { DEFAULT_POOL, type CategoryId } from "@/domain/types";
@@ -246,4 +257,214 @@ export async function withCompetingWrite<T>(
   } finally {
     globalThis.fetch = current;
   }
+}
+
+// ── The Cut (Gauntlet groups) ─────────────────────────────────────────────────
+
+/** The seed of one Cut round: the same for every GM (roundSeed in src/server/groupGauntletServer). */
+export const cutRoundSeed = (groupSeed: string, round: number) =>
+  createHash("sha256").update(`${groupSeed}:gauntlet:${round}`).digest("hex");
+
+/** A GM's entry in a Cut that has just started: still in, nothing played. */
+export const cutEntry = (seat: Seat): GauntletEntry => ({
+  userId: seat.id,
+  name: seat.name,
+  cpu: !!seat.cpu,
+  status: "playing",
+  inRound: null,
+  log: [],
+});
+
+/** The log line of an elimination round played with this team score and money left. */
+export const cutLog = (round: number, score: number, moneyLeft = 0): GauntletRoundLog => ({
+  round,
+  won: true,
+  userWins: 0,
+  cpuWins: 0,
+  gap: 0,
+  score,
+  moneyLeft,
+});
+
+export interface CutOptions {
+  /** Seats after the host's, in join order. */
+  others?: Seat[];
+  /** When the open round closes (default: a day from now). */
+  deadline?: string;
+  status?: "waiting" | "active" | "done" | "cancelled";
+  /** Legacy (no elimination): every GM climbs the seven rounds on their own. */
+  legacy?: boolean;
+}
+
+/**
+ * Starting state: a game of The Cut hosted (and played) by a new signed-in
+ * player, started as startGauntlet leaves it: round 1 open in DEFAULT_POOL,
+ * nobody has played it.
+ */
+export async function cutWith(options: CutOptions = {}) {
+  const { admin } = useLocalStack();
+  const host = await newSignedInPlayer("Host GM");
+  const seats: Seat[] = [{ id: host.id, name: "Host GM" }, ...(options.others ?? [])];
+  const field = seats.length;
+  const deadline = options.deadline ?? new Date(Date.now() + 24 * 3600_000).toISOString();
+  const rounds = Array.from({ length: GAUNTLET_ROUNDS }, (_, i) => ({
+    category: DEFAULT_POOL as string,
+    difficulty: tierOf(i + 1).difficulty,
+  }));
+  if (!options.legacy) rounds[0] = { ...rounds[0], difficulty: eliminationTier(field, field).difficulty };
+  const gauntlet: GauntletState = {
+    rounds,
+    players: seats.map(cutEntry),
+    deadline,
+    ...(options.legacy
+      ? { hours: 48 }
+      : { elimination: { round: 1, roundHours: 24, randomPools: false, field, results: [] } }),
+  };
+  const seed = randomUUID();
+  const { data } = check(
+    await admin
+      .from("group_matches")
+      .insert({
+        code: joinCode(),
+        category: DEFAULT_POOL,
+        size: field,
+        visibility: "private",
+        pace: "async",
+        format: "rounds",
+        mode: "gauntlet",
+        status: options.status ?? "active",
+        host_id: host.id,
+        host_name: "Host GM",
+        host_plays: true,
+        gauntlet,
+        round_deadline: deadline,
+      })
+      .select("id")
+      .single(),
+    "group_matches",
+  );
+  const id = (data as { id: string }).id;
+  check(await admin.from("group_secrets").insert({ match_id: id, seed }), "group_secrets");
+  for (const seat of seats) {
+    check(
+      await admin.from("group_members").insert({ match_id: id, user_id: seat.id, name: seat.name, cpu: !!seat.cpu }),
+      "group_members",
+    );
+  }
+  return { id, host, seed, seats, gauntlet };
+}
+
+/** The opening draft of a Cut round, as the server deals it from the group's seed. */
+export const cutRoundDraft = (groupSeed: string, round: number, spec: GauntletRoundSpec) =>
+  withSeed(cutRoundSeed(groupSeed, round), () => gauntletRoundDraft(spec));
+
+/** Starting state: the stored Cut state replaced by `gauntlet`. */
+export async function storeCut(id: string, gauntlet: GauntletState) {
+  const { admin } = useLocalStack();
+  check(await admin.from("group_matches").update({ gauntlet }).eq("id", id), "group_matches");
+}
+
+/** Starting state: `userId` has this round's draft open at `version`, as gauntlet_play leaves it. */
+export async function openCutRun(id: string, userId: string, round: number, draft: DraftState | null, version = 1) {
+  const { admin } = useLocalStack();
+  check(
+    await admin.from("group_gauntlet_runs").insert({ match_id: id, user_id: userId, round, draft, version }),
+    "group_gauntlet_runs",
+  );
+}
+
+export async function cutRunOf(id: string, userId: string) {
+  const { admin } = useLocalStack();
+  const { data } = check(
+    await admin
+      .from("group_gauntlet_runs")
+      .select("round, draft, version")
+      .eq("match_id", id)
+      .eq("user_id", userId)
+      .maybeSingle(),
+    "group_gauntlet_runs",
+  );
+  return data as { round: number; draft: DraftState | null; version: number } | null;
+}
+
+export async function cutRoundsOf(id: string) {
+  const { admin } = useLocalStack();
+  const { data } = check(
+    await admin
+      .from("group_gauntlet_rounds")
+      .select("user_id, round, draft, series")
+      .eq("match_id", id)
+      .order("user_id")
+      .order("round"),
+    "group_gauntlet_rounds",
+  );
+  return data as { user_id: string; round: number; draft: DraftState; series: Record<string, unknown> }[];
+}
+
+/** The member rows' finishing places, by user id (null until the group settles). */
+export async function placesOf(id: string) {
+  const { admin } = useLocalStack();
+  const { data } = check(
+    await admin.from("group_members").select("user_id, place").eq("match_id", id),
+    "group_members",
+  );
+  return Object.fromEntries((data as { user_id: string; place: number | null }[]).map((m) => [m.user_id, m.place]));
+}
+
+// ── Online lobbies ────────────────────────────────────────────────────────────
+
+/**
+ * Starting state: an open Online lobby (public, ONLINE_GROUP_SIZE seats,
+ * waiting) for `mode`, made at `createdAt`, hosted by `hostId` (a profile)
+ * with `cpus` CPU seats after the host's. One write per table, so a full
+ * lobby is quick to make.
+ */
+export async function onlineLobbyWith(options: {
+  mode: "playoff-run" | "gauntlet";
+  hostId: string;
+  cpus: number;
+  createdAt: string;
+}): Promise<{ id: string; seats: Seat[] }> {
+  const { admin } = useLocalStack();
+  const { data } = check(
+    await admin
+      .from("group_matches")
+      .insert({
+        code: joinCode(),
+        category: DEFAULT_POOL,
+        size: ONLINE_GROUP_SIZE,
+        visibility: "public",
+        pace: "async",
+        format: options.mode === "gauntlet" ? "rounds" : "sealed",
+        mode: options.mode,
+        status: "waiting",
+        host_id: options.hostId,
+        host_name: "Lobby Host",
+        host_plays: true,
+        created_at: options.createdAt,
+      })
+      .select("id")
+      .single(),
+    "group_matches",
+  );
+  const id = (data as { id: string }).id;
+  check(await admin.from("group_secrets").insert({ match_id: id, seed: randomUUID() }), "group_secrets");
+  const seats: Seat[] = [
+    { id: options.hostId, name: "Lobby Host" },
+    ...Array.from({ length: options.cpus }, (_, i) => cpuSeat(i + 1)),
+  ];
+  const at = Date.parse(options.createdAt);
+  check(
+    await admin.from("group_members").insert(
+      seats.map((s, i) => ({
+        match_id: id,
+        user_id: s.id,
+        name: s.name,
+        cpu: !!s.cpu,
+        joined_at: new Date(at + i).toISOString(),
+      })),
+    ),
+    "group_members",
+  );
+  return { id, seats };
 }

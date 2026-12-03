@@ -7,9 +7,12 @@
  * wrapper sits on top of the local-only guard), then import the route.
  */
 import { randomUUID } from "node:crypto";
-import { DEFAULT_POOL, type CategoryId } from "@/domain/types";
-import type { MatchRow } from "@/domain/pvp/pvp";
-import { joinPatch } from "@/domain/pvp/pvpEngine";
+import { DEFAULT_POOL, type CategoryId, type Side } from "@/domain/types";
+import type { MatchRow, SealedBid } from "@/domain/pvp/pvp";
+import { afterListPatch, joinPatch, sealedPool } from "@/domain/pvp/pvpEngine";
+import type { DraftState } from "@/domain/draft/draft";
+import { redactState } from "@/domain/modes/mystery";
+import { BOTS } from "@/domain/pvp/bots";
 import { localProfileNamed, post, useLocalStack, type TestPlayer } from "./localSupabase";
 
 /** A pool every new player can play. */
@@ -278,3 +281,168 @@ export async function insertBid(matchId: string, userId: string, amount: number,
 /** A request that stores a bid for this match. */
 export const bidInsert = (matchId: string) => (req: Outgoing) =>
   req.method === "POST" && req.table === "match_bids" && (req.body as { match_id?: string })?.match_id === matchId;
+
+// ── More starting states (quick, hint, place, recap, bot_check…) ────────────
+
+/** The seed waitingMatch stores for a match (the engine needs it to replay the draft). */
+export const seedFor = (matchId: string) => `seed-${matchId}`;
+
+/** Sets columns on a match this test made, as a starting state (not version-checked). */
+export async function setMatch(matchId: string, fields: Partial<MatchRow>) {
+  must(await admin().from("matches").update(fields).eq("id", matchId).select("id"), "set match");
+}
+
+/** A time `ms` before now, as the database stores it. */
+export const agoIso = (ms: number) => new Date(Date.now() - ms).toISOString();
+
+/**
+ * Starting state: a Mystery match at its first bid, stored the way the server
+ * keeps one: the row holds the masked draft, the real one is in
+ * match_secret_states under the row's version. `edit` changes the real draft
+ * first (a budget, say). Returns the row and the real draft.
+ */
+export async function mysteryMatch(
+  hostId: string,
+  guestId: string,
+  over: Partial<MatchRow> = {},
+  edit: (s: DraftState) => DraftState = (s) => s,
+) {
+  const match = await activeMatch(hostId, guestId, { ...over, mode: "mystery" });
+  const real = edit(match.state!);
+  must(
+    await admin()
+      .from("match_secret_states")
+      .insert({ match_id: match.id, version: match.version, state: real })
+      .select("match_id"),
+    "insert hidden draft",
+  );
+  await setMatch(match.id, { state: redactState(real) });
+  return { match: { ...match, state: redactState(real) }, real };
+}
+
+/** Ending state: a Mystery match's real draft for a version (null if none is stored). */
+export async function hiddenDraft(matchId: string, version: number): Promise<DraftState | null> {
+  const rows = must(
+    await admin().from("match_secret_states").select("state").eq("match_id", matchId).eq("version", version),
+    "read hidden draft",
+  ) as { state: DraftState }[];
+  return rows[0]?.state ?? null;
+}
+
+/** A competing write to a Mystery match: the next version's hidden draft goes in first, then the row moves on. */
+export async function bumpMystery(matchId: string) {
+  const current = await storedMatch(matchId);
+  const real = await hiddenDraft(matchId, current.version);
+  must(
+    await admin()
+      .from("match_secret_states")
+      .insert({ match_id: matchId, version: current.version + 1, state: real })
+      .select("match_id"),
+    "competing hidden draft",
+  );
+  await bumpMatch(matchId);
+}
+
+/** The route's insert of a Mystery match's next hidden draft (the lock its write takes first). */
+export const hiddenDraftInsert = (matchId: string) => (req: Outgoing) =>
+  req.method === "POST" &&
+  req.table === "match_secret_states" &&
+  (req.body as { match_id?: string })?.match_id === matchId;
+
+/** Ending state: the hints a player has bought in a match, by turn. */
+export async function hintsOf(matchId: string, userId: string) {
+  return must(
+    await admin().from("match_hints").select("turn, revealed, spent").eq("match_id", matchId).eq("user_id", userId),
+    "read hints",
+  ) as { turn: number; revealed: Record<string, unknown>; spent: number }[];
+}
+
+/**
+ * A draft stored mid-placement, as matches from before automatic placement
+ * were: `side` won the player up for bid and is choosing between roster
+ * slots `options`.
+ */
+export function placingState(state: DraftState, side: Side, options: number[]): DraftState {
+  const player = state.currentPlayer!;
+  return {
+    ...state,
+    phase: "placing",
+    currentPlayer: null,
+    pendingEntry: { player, paid: 1, userBid: 1, cpuBid: 0, ...(side === "user" ? { cpuPassed: true } : {}) },
+    pendingSide: side,
+    placementOptions: options,
+    userBudget: side === "user" ? state.userBudget - 1 : state.userBudget,
+    cpuBudget: side === "cpu" ? state.cpuBudget - 1 : state.cpuBudget,
+  };
+}
+
+/**
+ * Starting state: a sealed-list match whose draft is over and series played,
+ * exactly as resolving the two lists leaves it (the real engine, with the
+ * match's own seed). The host bid $1 on every player and the guest passed on
+ * all of them, so the host's roster fills first and the rest go to the guest.
+ */
+export async function finishedMatch(hostId: string, guestId: string, over: Partial<MatchRow> = {}) {
+  const active = await activeMatch(hostId, guestId, { format: "sealed" });
+  const m = { ...active, seed: seedFor(active.id) };
+  const pool = sealedPool(m.state!);
+  const patch = afterListPatch(
+    m,
+    pool.map((p) => ({ player_id: p.id, passed: false, amount: 1 })),
+    pool.map((p) => ({ player_id: p.id, passed: true, amount: 0 })),
+  );
+  return must(
+    await admin()
+      .from("matches")
+      .update({ ...patch, ...over })
+      .eq("id", active.id)
+      .select("*")
+      .single(),
+    "finish match",
+  ) as MatchRow;
+}
+
+/** Ending state: the stored sealed lists for a match, by player. */
+export async function listsOf(matchId: string) {
+  return must(
+    await admin().from("match_bids").select("turn, user_id, list").eq("match_id", matchId).order("user_id"),
+    "read lists",
+  ) as { turn: number; user_id: string; list: SealedBid[] | null }[];
+}
+
+/** After a test: cancels the open (waiting) matches a player of this test hosts, so no later run can join them. */
+export async function closeOpenMatchesOf(hostId: string) {
+  must(
+    await admin()
+      .from("matches")
+      .update({ status: "cancelled" })
+      .eq("host_id", hostId)
+      .eq("status", "waiting")
+      .select("id"),
+    "close open matches",
+  );
+}
+
+/**
+ * The bot accounts the code names (src/domain/pvp/bots.ts), which the local
+ * stack doesn't load (db/seed/bots.sql isn't part of db/schema/). Creates the
+ * ones missing, with their fixed ids, as the seed would; never changes one
+ * that exists. Safe to run from several files at once.
+ */
+export async function ensureBotAccounts() {
+  const ids = BOTS.map((b) => b.id);
+  const have = must(await admin().from("profiles").select("id").in("id", ids), "read bots") as { id: string }[];
+  const missing = BOTS.filter((b) => !have.some((h) => h.id === b.id));
+  for (const bot of missing) {
+    const created = await admin().auth.admin.createUser({
+      id: bot.id,
+      email: `bot-${bot.name}@courtsidegm.local`,
+      email_confirm: true,
+      user_metadata: { full_name: bot.name },
+    });
+    // Another file may have created it a moment ago: that's the state we want.
+    if (created.error && !/already|exists|registered/i.test(created.error.message)) {
+      throw new Error(`create bot ${bot.name}: ${created.error.message}`);
+    }
+  }
+}

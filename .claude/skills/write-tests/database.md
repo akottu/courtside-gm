@@ -78,6 +78,8 @@ Running PostgREST on top of it (so API tests could avoid Docker) is **unproven**
 
 - `useLocalStack()` reads the address and keys from `supabase status -o json` and **refuses any address that isn't 127.0.0.1 or localhost**. Never pass production settings to a test.
 - No top-level `await` in test files (they compile as CommonJS): import routes in `before`.
-- Every test makes its own players (`newSignedInPlayer`), so tests don't share data. The local database keeps them between runs; that's harmless, and `supabase db reset` clears it.
+- Every test makes its own players (`newSignedInPlayer`), so tests don't share data. Players are made straight in the local database by `local_test_new_player` (in `supabase/local-only.sql`, server role only) and get a token signed with the local stack's key (`localTokenFor`): the sign-in service takes ~0.5 s per account and overloaded when hundreds of tests started at once. Routes still check every token with the real sign-in service; `tests/api/setup/signIn.test.ts` shows a real password sign-in is treated the same.
+- A test that freezes `Date` (`mock.timers`) still gets valid tokens: `localTokenFor` reads the real clock.
+- The local database keeps every run's players and rows (about 1,100 accounts a run). Whole-table routes (admin analytics, backfill, the bot tick) slow down as it grows: `supabase db reset` clears it (it reloads `db/schema/` and `supabase/local-only.sql`).
 - Local ports: API 54321, database 54322 (`postgresql://postgres:postgres@127.0.0.1:54322/postgres`), Studio 54323 (a web view of the local database).
 - The CLI's start output suggests an experimental "new local stack". Don't switch without asking the user (it changes `supabase/config.jsonc`).
