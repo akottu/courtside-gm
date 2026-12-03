@@ -505,8 +505,7 @@ function GroupPageInner({
         <InviteByName matchLink={link} />
 
         <p className="text-center text-xs text-neutral-500">
-          or join code{" "}
-          <span className="font-mono text-base font-bold tracking-widest text-lime-300">{match.code}</span>
+          or join code <span className="font-mono text-base font-bold tracking-widest text-lime-300">{match.code}</span>
         </p>
 
         <div className="flex flex-wrap justify-center gap-3">
@@ -944,9 +943,7 @@ function GroupResultsView({
         </p>
         <div className="mx-auto mt-3 max-w-md rounded-2xl border-2 border-lime-400 bg-lime-400/10 px-6 py-5">
           <p className="text-xs uppercase tracking-widest text-neutral-400">Champion</p>
-          <p className="mt-1 text-3xl font-extrabold text-lime-300">
-            {results.champion === me ? "You!" : champ.name}
-          </p>
+          <p className="mt-1 text-3xl font-extrabold text-lime-300">{results.champion === me ? "You!" : champ.name}</p>
           {me >= 0 && results.champion !== me && (
             <p className="mt-1 text-sm text-neutral-400">You finished {ordinal(results.place[me])}</p>
           )}

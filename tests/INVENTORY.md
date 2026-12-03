@@ -6,7 +6,7 @@ Every action a player or the server can take, read from the code, and the tests 
 - **Tests** (generated): the test files that import the rule, reach the route and name the op, visit the page, or name the database function or table. Guard tests (`api/guards/`) cover every route's refusal of callers without credentials.
 - **Happy / Sad / Invalid** (written by people): `yes` when a test in the Tests column checks that path, `missing`, or `n/a: <reason>` when the path can't happen. **Notes** (written by people): anything a reader needs, e.g. “only reached through X”.
 
-**669 actions: 623 have all three paths, 46 are missing at least one, 0 are unreviewed.**
+**670 actions: 624 have all three paths, 46 are missing at least one, 0 are unreviewed.**
 
 ## API /api/account/delete
 
@@ -137,6 +137,7 @@ Every action a player or the server can take, read from the code, and the tests 
 | `POST /api/group op=gauntlet_close` | [api/group/gauntletClose.test.ts](api/group/gauntletClose.test.ts) | yes | yes | yes | sad = before the deadline nothing changes, a finished game is left alone, a Playoff Run is refused; anyone may close by design |
 | `POST /api/group op=gauntlet_round` | [api/group/gauntletRound.test.ts](api/group/gauntletRound.test.ts) | yes | yes | yes |  |
 | `POST /api/group op=cut_vs_cpus` | [api/group/cutVsCpus.test.ts](api/group/cutVsCpus.test.ts) | yes | yes | yes | a guest calling it (500 with the database's error) and a pool id sent as a list (accepted) are todo tests (violations) |
+| `POST /api/group op=sealed_vs_cpus` | [api/group/sealedVsCpus.test.ts](api/group/sealedVsCpus.test.ts) | yes | yes | yes | CPU lists in at start; plays out and rates against the CPUs; mode locked 403; bad pool 400 |
 
 ## API /api/group/guest
 

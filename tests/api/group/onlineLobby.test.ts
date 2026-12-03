@@ -175,6 +175,21 @@ describe("online_lobby", { concurrency: false }, () => {
     for (const l of full) assert.equal((await membersOf(l.id)).length, ONLINE_GROUP_SIZE);
   });
 
+  test("Sealed List has its own lobby: a player with it open takes a seat in a public sealed-list group", async () => {
+    const player = await newSignedInPlayer();
+    await openModes(player.id, "sealed-list");
+    const res = await lobby({ mode: "sealed-list", join: true }, player);
+    assert.equal(res.status, 200);
+    const json = (await res.json()) as { id: string; member: boolean };
+    assert.equal(json.member, true);
+    const row = await groupRow(json.id);
+    assert.deepEqual(
+      [row.mode, row.format, row.visibility, row.size],
+      ["sealed-list", "sealed", "public", ONLINE_GROUP_SIZE],
+    );
+    assert.ok((await memberIds(json.id)).includes(player.id));
+  });
+
   // ── Sad path: valid request, not allowed ────────────────────────────────────
 
   test("with every open lobby full, a player who hasn't opened The Cut can't open one (403), saying how to open it", async () => {
@@ -215,13 +230,13 @@ describe("online_lobby", { concurrency: false }, () => {
 
   // ── Invalid input ───────────────────────────────────────────────────────────
 
-  test("a mode other than The Cut (a Playoff Run, an unknown one, none) is refused (400): no seat taken, no lobby opened", async () => {
+  test("a mode other than The Cut and Sealed List (a Playoff Run, an unknown one, none) is refused (400): no seat taken, no lobby opened", async () => {
     const [open, player] = await Promise.all([openLobby(0), lobbyPlayer()]);
     await openModes(player.id, "playoff-run");
     for (const mode of ["playoff-run", "bogus", undefined, 5]) {
       assert.deepEqual(
         await errorOf(await lobby({ mode, join: true }, player)),
-        { status: 400, error: "Only The Cut has an Online lobby." },
+        { status: 400, error: "Only The Cut and Sealed List have Online lobbies." },
         String(mode),
       );
     }

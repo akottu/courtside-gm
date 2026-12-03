@@ -33,6 +33,7 @@ export default function OnlinePage() {
           <section aria-labelledby="groups-h" className="flex flex-col gap-2.5">
             <SectionLabel id="groups-h">Group games · start the moment they fill</SectionLabel>
             <LobbyCard mode="gauntlet" />
+            <LobbyCard mode="sealed-list" />
           </section>
         </div>
         <div className="flex min-w-0 flex-col gap-4 lg:flex-1">

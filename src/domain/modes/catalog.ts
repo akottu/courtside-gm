@@ -179,7 +179,7 @@ const ENTRIES: Omit<ModeInfo, "color">[] = [
     href: "/sealed-list",
     tagline: "2–8 GMs hand in every bid up front · then everyone plays everyone",
     kind: "Group",
-    plays: ["Friends"],
+    plays: EVERYWHERE,
   },
   {
     id: "second-price",

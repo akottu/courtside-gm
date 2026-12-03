@@ -147,7 +147,7 @@ export interface Lobby {
 }
 
 /** The open Online lobby for a group mode, refreshed every 15s, and a way to take a seat. */
-export function useOnlineLobby(mode: "gauntlet" | "playoff-run") {
+export function useOnlineLobby(mode: "gauntlet" | "sealed-list") {
   const router = useRouter();
   const { user } = useAuth();
   const [lobby, setLobby] = useState<Lobby | null>(null);

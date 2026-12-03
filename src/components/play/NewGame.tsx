@@ -63,7 +63,7 @@ export default function NewGame() {
   function start() {
     if (needsSignIn) return void signInWithGoogle();
     if (opponent === "online") {
-      if (mode.kind === "Group") void online.joinLobby("gauntlet");
+      if (mode.kind === "Group") void online.joinLobby(mode.id === "sealed-list" ? "sealed-list" : "gauntlet");
       else void online.playOnline(mode.id);
       return;
     }

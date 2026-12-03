@@ -106,6 +106,7 @@ export type GroupBody =
   | { op: "kick"; id: string; userId: string }
   | { op: "add_cpu"; id: string; difficulty?: GroupCpuTier }
   | { op: "cut_vs_cpus"; category?: string | null }
+  | { op: "sealed_vs_cpus"; category?: string | null }
   | { op: "set_cpu_difficulty"; id: string; userId: string; difficulty: GroupCpuTier }
   | { op: "list"; id: string; bids: unknown }
   | { op: "force"; id: string }
@@ -268,10 +269,11 @@ export async function handleGroup(
 ): Promise<Record<string, unknown>> {
   switch (body.op) {
     case "online_lobby": {
-      // Only The Cut has an Online lobby (Playoff Run is played against CPUs only now).
-      if (body.mode !== "gauntlet") throw new HttpError(400, "Only The Cut has an Online lobby.");
-      const mode = "gauntlet" as const;
-      if (!trusted) await requireModeOpen(db, userId, "group-gauntlet");
+      // The Cut and Sealed List have Online lobbies (Playoff Run is played against CPUs only now).
+      if (body.mode !== "gauntlet" && body.mode !== "sealed-list")
+        throw new HttpError(400, "Only The Cut and Sealed List have Online lobbies.");
+      const mode: GroupMode = body.mode;
+      if (!trusted) await requireModeOpen(db, userId, mode === "gauntlet" ? "group-gauntlet" : "sealed-list");
       const { data: open } = await db
         .from("group_matches")
         .select("id")
@@ -757,6 +759,35 @@ export async function handleGroup(
           hostPlays: true,
         },
         trusted,
+      );
+      const id = created.id as string;
+      for (const tier of CPU_TIER_IDS) await handleGroup(db, userId, { op: "add_cpu", id, difficulty: tier });
+      await handleGroup(db, userId, { op: "start", id });
+      return { id };
+    }
+
+    // Sealed List against CPUs: you plus one CPU GM at each level, Rookie to
+    // Legend, every list handed in at once; the CPUs' lists go in at the start,
+    // so it plays out as soon as yours is in.
+    case "sealed_vs_cpus": {
+      const size = CPU_TIER_IDS.length + 1;
+      if (!trusted) await requireModeOpen(db, userId, "sealed-list");
+      // A pool the player picked has to be one they've unlocked; one picked here (big enough for 8) doesn't.
+      const pools = allPoolIds().filter((id) => getPool(id).length >= size * ROSTER_SIZE);
+      const picked = body.category ?? null;
+      const created = await handleGroup(
+        db,
+        userId,
+        {
+          op: "create",
+          mode: "sealed-list",
+          category: picked ?? pools[Math.floor(Math.random() * pools.length)],
+          size,
+          visibility: "private",
+          format: "sealed",
+          hostPlays: true,
+        },
+        trusted || picked === null,
       );
       const id = created.id as string;
       for (const tier of CPU_TIER_IDS) await handleGroup(db, userId, { op: "add_cpu", id, difficulty: tier });

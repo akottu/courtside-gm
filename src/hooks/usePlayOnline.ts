@@ -8,7 +8,8 @@ import { matchAction } from "./matchClient";
 
 /**
  * Starting an online game: a rated 1v1 (joins the oldest open game of the mode
- * or opens one) or The Cut's open lobby. Signed out, it asks to sign in.
+ * or opens one) or a group mode's open lobby (The Cut, Sealed List). Signed
+ * out, it asks to sign in.
  */
 export function usePlayOnline() {
   const { user, signInWithGoogle } = useAuth();
@@ -30,7 +31,7 @@ export function usePlayOnline() {
   );
 
   const joinLobby = useCallback(
-    async (key: "gauntlet") => {
+    async (key: "gauntlet" | "sealed-list") => {
       if (!user) return void signInWithGoogle();
       setFinding(true);
       setError(null);
