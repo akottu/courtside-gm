@@ -38,14 +38,15 @@ const STEPS = [
 export default function HomePage({ seed = null }: { seed?: HomeSeed | null }) {
   const { user, loading } = useAuth();
   const { moves, online } = useYourMoves();
-  // Side by side, the two standings open and close together so their rows line up.
+  // Two cards a row: side by side, a row's two standings open and close together so their rows line up.
   // Stacked on a phone, each card opens on its own.
-  const [open, setOpen] = useState({ weekly: false, daily: false, mode: false });
-  const toggleStandings = (which: "weekly" | "daily" | "mode") =>
+  const [open, setOpen] = useState({ weekly: false, daily: false, mode: false, franchise: false });
+  const partner = { daily: "weekly", weekly: "daily", mode: "franchise", franchise: "mode" } as const;
+  const toggleStandings = (which: keyof typeof partner) =>
     setOpen((o) => {
       const next = !o[which];
       const sideBySide = typeof window !== "undefined" && window.matchMedia("(min-width: 768px)").matches;
-      return sideBySide ? { weekly: next, daily: next, mode: next } : { ...o, [which]: next };
+      return sideBySide ? { ...o, [which]: next, [partner[which]]: next } : { ...o, [which]: next };
     });
 
   return (
@@ -104,13 +105,15 @@ export default function HomePage({ seed = null }: { seed?: HomeSeed | null }) {
           <h2 id="today-h" className="sr-only">
             Today
           </h2>
-          <div className="grid gap-4 md:grid-cols-2 md:gap-y-2.5 xl:grid-cols-3">
+          <div className="grid gap-4 md:grid-cols-2 md:gap-y-2.5">
             <DailyThemeCard expanded={open.daily} onToggle={() => toggleStandings("daily")} />
             <WeeklyChallenge expanded={open.weekly} onToggle={() => toggleStandings("weekly")} />
+          </div>
+          <div className="grid gap-4 md:grid-cols-2 md:gap-y-2.5">
             <ModeOfTheWeekCard expanded={open.mode} onToggle={() => toggleStandings("mode")} />
+            <FranchiseCard expanded={open.franchise} onToggle={() => toggleStandings("franchise")} />
           </div>
           <TodaysPuzzles />
-          <FranchiseCard />
           <StreakAndMissions />
         </section>
 

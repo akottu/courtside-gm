@@ -210,3 +210,5 @@ extension
 castle
 grid_view
 workspaces
+golf_course
+ambulance

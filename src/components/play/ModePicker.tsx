@@ -2,7 +2,7 @@
 
 import Icon from "@/components/ui/Icon";
 import { modeInfo } from "@/components/home/modeInfo";
-import { ALT_MODE_COLOR, GAME_MODES, type GameModeId } from "@/domain/modes/modes";
+import { GROUP_MODE_COLOR, GAME_MODES, type GameModeId } from "@/domain/modes/modes";
 
 /** Custom Game's group modes: a bracket of GMs, or everyone climbing the same CPU ladder. */
 export const PLAYOFF_CHOICE = "playoff-run" as const;
@@ -19,7 +19,7 @@ const GROUP_MODES = [
     id: GAUNTLET_CHOICE,
     name: "The Cut",
     emoji: "✂️",
-    color: ALT_MODE_COLOR,
+    color: GROUP_MODE_COLOR,
     tagline: "Lowest team score is cut each round · last one standing",
     available: true,
   },
@@ -27,7 +27,7 @@ const GROUP_MODES = [
     id: SEALED_CHOICE,
     name: "Sealed List",
     emoji: "📝",
-    color: ALT_MODE_COLOR,
+    color: GROUP_MODE_COLOR,
     tagline: "Everyone hands in a bid on every player · then everyone plays everyone",
     available: true,
   },

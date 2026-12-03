@@ -29,7 +29,7 @@ export default function ChallengeStandings({ rows, meId, limit = 10 }: Challenge
     return (
       <li
         key={row.user_id}
-        className={`flex min-h-[54px] items-center gap-3 rounded-xl border px-3 py-2 ${
+        className={`flex h-[54px] items-center gap-3 rounded-xl border px-3 ${
           isMe ? "border-brand-500/50 bg-brand-500/5" : "border-neutral-800 bg-neutral-900/40"
         }`}
       >
@@ -39,12 +39,12 @@ export default function ChallengeStandings({ rows, meId, limit = 10 }: Challenge
           href={`/profile/${row.user_id}`}
           className="flex min-w-0 flex-1 cursor-pointer flex-col text-left underline-offset-2 transition hover:underline"
         >
-          <span className="flex items-center gap-1.5">
-            <span className="text-sm font-semibold text-white hover:text-brand-300">{row.display_name}</span>
+          <span className="flex min-w-0 items-center gap-1.5">
+            <span className="truncate text-sm font-semibold text-white hover:text-brand-300">{row.display_name}</span>
             {isMe && <span className="text-3xs font-bold uppercase text-brand-400">you</span>}
           </span>
           {row.gm_title && (
-            <span className="text-3xs font-bold uppercase tracking-wide text-neutral-500">{row.gm_title}</span>
+            <span className="truncate text-3xs font-bold uppercase tracking-wide text-neutral-500">{row.gm_title}</span>
           )}
         </Link>
         <span className="hidden w-14 shrink-0 text-center font-mono text-xs text-neutral-400 sm:inline">

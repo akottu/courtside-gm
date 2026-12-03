@@ -91,7 +91,7 @@ function SunkCostInner() {
   }
 
   const banner = (
-    <div className="rounded-xl border border-violet-400/20 bg-violet-400/5 text-violet-200 px-4 py-2.5 text-center text-xs ">
+    <div className="rounded-xl border border-amber-400/20 bg-amber-400/5 text-amber-200 px-4 py-2.5 text-center text-xs ">
       <Icon name="money_off" /> $50 each, and a bid you lose is still spent. Ties refund both bids. Pick your fights.
     </div>
   );

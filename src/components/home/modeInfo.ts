@@ -1,5 +1,11 @@
 import type { IconName } from "@/components/ui/iconPaths";
-import { ALT_MODE_COLOR, STANDARD_MODE_COLOR } from "@/domain/modes/modes";
+import {
+  ALT_MODE_COLOR,
+  GROUP_MODE_COLOR,
+  PUZZLE_MODE_COLOR,
+  SOLO_MODE_COLOR,
+  STANDARD_MODE_COLOR,
+} from "@/domain/modes/modes";
 
 /** Name, icon and colour for every mode a game can be played in, solo runs and groups included. */
 export const MODE_INFO: Record<string, { name: string; icon: IconName; color: string }> = {
@@ -11,19 +17,19 @@ export const MODE_INFO: Record<string, { name: string; icon: IconName; color: st
   nomination: { name: "Nomination", icon: "my_location", color: ALT_MODE_COLOR },
   "sunk-cost": { name: "Sunk Cost", icon: "money_off", color: ALT_MODE_COLOR },
   xfactor: { name: "X-Factor", icon: "star_shine", color: ALT_MODE_COLOR },
-  gauntlet: { name: "Gauntlet", icon: "local_fire_department", color: ALT_MODE_COLOR },
-  "playoff-run": { name: "Playoff Run", icon: "trophy", color: ALT_MODE_COLOR },
-  career: { name: "Story Mode", icon: "auto_stories", color: ALT_MODE_COLOR },
-  cut: { name: "The Cut", icon: "content_cut", color: ALT_MODE_COLOR },
+  gauntlet: { name: "Gauntlet", icon: "local_fire_department", color: SOLO_MODE_COLOR },
+  "playoff-run": { name: "Playoff Run", icon: "trophy", color: SOLO_MODE_COLOR },
+  career: { name: "Story Mode", icon: "auto_stories", color: SOLO_MODE_COLOR },
+  cut: { name: "The Cut", icon: "content_cut", color: GROUP_MODE_COLOR },
   "second-price": { name: "Second Price", icon: "counter_2", color: ALT_MODE_COLOR },
-  "sealed-list": { name: "Sealed List", icon: "edit_note", color: ALT_MODE_COLOR },
+  "sealed-list": { name: "Sealed List", icon: "edit_note", color: GROUP_MODE_COLOR },
   "package-deal": { name: "Package Deal", icon: "link", color: ALT_MODE_COLOR },
   "falling-price": { name: "Falling Price", icon: "hourglass_bottom", color: ALT_MODE_COLOR },
   downhill: { name: "Downhill", icon: "downhill_skiing", color: ALT_MODE_COLOR },
-  "perfect-team": { name: "Perfect Team", icon: "extension", color: ALT_MODE_COLOR },
-  "higher-lower": { name: "Higher or Lower", icon: "height", color: ALT_MODE_COLOR },
-  "starting-grid": { name: "Starting Five Grid", icon: "grid_view", color: ALT_MODE_COLOR },
-  connections: { name: "Connections", icon: "workspaces", color: ALT_MODE_COLOR },
+  "perfect-team": { name: "Perfect Team", icon: "extension", color: PUZZLE_MODE_COLOR },
+  "higher-lower": { name: "Higher or Lower", icon: "height", color: PUZZLE_MODE_COLOR },
+  "starting-grid": { name: "Starting Five Grid", icon: "grid_view", color: PUZZLE_MODE_COLOR },
+  connections: { name: "Connections", icon: "workspaces", color: PUZZLE_MODE_COLOR },
 };
 
 export const modeInfo = (id: string | null | undefined) => MODE_INFO[id ?? "standard"] ?? MODE_INFO.standard;

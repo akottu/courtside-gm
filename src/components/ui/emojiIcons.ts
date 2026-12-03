@@ -21,6 +21,8 @@ const EMOJI_ICONS: Record<string, IconName> = {
   "↕️": "height",
   "🔳": "grid_view",
   "🪢": "workspaces",
+  "⛳": "golf_course",
+  "🛟": "ambulance",
   "🏰": "castle",
   "✂️": "content_cut",
   "📝": "edit_note",

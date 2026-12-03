@@ -91,7 +91,7 @@ function DownhillInner() {
     return last === null || last === undefined ? null : Math.max(0, last - 1);
   };
   const banner = (
-    <div className="rounded-xl border border-violet-400/20 bg-violet-400/5 px-4 py-2.5 text-center text-xs text-violet-200">
+    <div className="rounded-xl border border-amber-400/20 bg-amber-400/5 px-4 py-2.5 text-center text-xs text-amber-200">
       <Icon name="downhill_skiing" /> Every bid must be lower than your last one ($0 always works; passes don&rsquo;t
       count).{" "}
       <span className="font-semibold text-white">

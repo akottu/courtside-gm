@@ -1,18 +1,21 @@
 /**
- * Mode of the Week: one alternative mode against the CPU, with one pool, one
- * CPU level and one seeded draft that everyone plays. Each player's first try
- * is the one that's ranked (replays are practice); the top 5 are paid when
- * the week closes. It's free to play even if the mode is still locked.
+ * Mode of the Week: one alternative mode against the CPU all week, at one CPU
+ * level. Each day it's played on that day's Daily Draft pool, with a seeded
+ * draft that's the same for everyone that day. A player gets one ranked try a
+ * day (replays are practice) and their best day is the one on the board; the
+ * top 5 are paid when the week closes. It's free even if the mode is locked.
  *
  * A week runs from Thursday 12:00 AM Eastern (Wednesday night) to the next.
  * Its id is that Thursday's date ("2026-12-03"). The mode rotates through
- * MODE_WEEK_MODES in order; the pool and CPU level are drawn from the id.
+ * MODE_WEEK_MODES in order; the CPU level is drawn from the id.
  */
 import { CPU_TIER_IDS, type CpuTier } from "@/domain/cpu/cpu";
 import { getPool } from "@/domain/players/pools";
+import { STABLE_POOLS } from "@/domain/players/stablePools";
 import { random, withSeed } from "@/domain/rng";
 import { poolPlayersNeeded } from "@/domain/modes/poolNeeds";
 import type { GameMode } from "@/domain/modes/modeRecord";
+import { dailyTheme } from "./dailyThemes";
 import { eastern, easternMidnight } from "./weeklyChallenge";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -34,57 +37,69 @@ export const MODE_WEEK_MODES: GameMode[] = [
   "falling-price",
 ];
 
-/**
- * The pools a week can use: big, well-known ones, written out so adding a pool
- * to the game never changes a week already under way. Each mode uses the ones
- * big enough for it.
- */
-export const MODE_WEEK_POOLS = [
-  ...["modern-day", "highlight-reel", "trash-talkers", "athletic-freaks", "two-way", "floor-raisers"],
-  ...["all-stars", "hall-of-fame", "nba-75", "team-usa", "international", "mvps", "all-nba", "all-defense"],
-  ...["champions", "no-rings", "dynasty", "2020s-stars", "2010s-stars", "2000s-stars", "1990s-stars"],
-  ...["1980s-stars", "1970s-stars", "jordan-era", "spacing-era", "showtime-era", "physical-era"],
-  ...["espn-100", "slam-75", "sharpshooters", "defenders", "number-one-picks"],
-];
-
 export interface ModeWeek {
   /** The Thursday it starts, Eastern ("2026-12-03"). */
   id: string;
   mode: GameMode;
-  pool: string;
   cpu: CpuTier;
-  /** The draft's seed: the same for everyone. */
-  seed: string;
   startsAt: Date;
   endsAt: Date;
 }
 
+/** One day of a week: its pool and the draft's seed, the same for everyone that day. */
+export interface ModeWeekDay extends ModeWeek {
+  /** The Eastern day ("2026-12-05"). */
+  day: string;
+  pool: string;
+  seed: string;
+}
+
 const ID = /^(\d{4})-(\d{2})-(\d{2})$/;
 const pad = (n: number) => String(n).padStart(2, "0");
+const dateOf = (t: Date) => `${t.getUTCFullYear()}-${pad(t.getUTCMonth() + 1)}-${pad(t.getUTCDate())}`;
 
 /** The week that starts on a Thursday (as a UTC calendar date). */
 function weekOf(thursdayUtc: number): ModeWeek {
   const t = new Date(thursdayUtc);
   const next = new Date(thursdayUtc + WEEK_MS);
-  const id = `${t.getUTCFullYear()}-${pad(t.getUTCMonth() + 1)}-${pad(t.getUTCDate())}`;
+  const id = dateOf(t);
   // Weeks since 1970 (a Thursday), so the rotation never resets.
   const n = Math.round(thursdayUtc / WEEK_MS);
   const mode = MODE_WEEK_MODES[((n % MODE_WEEK_MODES.length) + MODE_WEEK_MODES.length) % MODE_WEEK_MODES.length];
-  const seed = `mode-week-${id}`;
-  const fits = MODE_WEEK_POOLS.filter((p) => getPool(p).length >= poolPlayersNeeded(mode));
-  const { pool, cpu } = withSeed(`${seed}:setup`, () => ({
-    pool: fits[Math.floor(random("mode-week-pool") * fits.length)],
-    cpu: CPU_TIER_IDS[Math.floor(random("mode-week-cpu") * CPU_TIER_IDS.length)],
-  }));
+  const cpu = withSeed(
+    `mode-week-${id}:setup`,
+    () => CPU_TIER_IDS[Math.floor(random("mode-week-cpu") * CPU_TIER_IDS.length)],
+  );
   return {
     id,
     mode,
-    pool,
     cpu,
-    seed,
     startsAt: new Date(easternMidnight(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate())),
     endsAt: new Date(easternMidnight(next.getUTCFullYear(), next.getUTCMonth(), next.getUTCDate())),
   };
+}
+
+/** The Eastern day of a moment ("2026-12-05"). */
+export function easternDay(now: Date): string {
+  const e = eastern(now.getTime());
+  return `${e.y}-${pad(e.m + 1)}-${pad(e.d)}`;
+}
+
+/**
+ * A day of a week: the Daily Draft's pool that day, or, when that pool is too
+ * small for the week's mode (Full GM needs 26), one of the big pools drawn
+ * from the day.
+ */
+export function modeWeekDay(week: ModeWeek, day: string): ModeWeekDay {
+  const noon = new Date(`${day}T17:00:00Z`); // midday Eastern, whatever the season
+  const daily = dailyTheme(noon).theme.id;
+  const needed = poolPlayersNeeded(week.mode);
+  const fits = STABLE_POOLS.filter((p) => getPool(p).length >= needed);
+  const pool =
+    getPool(daily).length >= needed
+      ? daily
+      : withSeed(`mode-week-${week.id}:${day}`, () => fits[Math.floor(random("mode-week-pool") * fits.length)]);
+  return { ...week, day, pool, seed: `mode-week-${week.id}-${day}` };
 }
 
 /** The week under way at `now`. */
@@ -93,6 +108,9 @@ export function currentModeWeek(now: Date): ModeWeek {
   const back = (e.weekday - THURSDAY + 7) % 7;
   return weekOf(Date.UTC(e.y, e.m, e.d) - back * DAY_MS);
 }
+
+/** Today in the week under way: the week, today's pool and today's seed. */
+export const currentModeWeekDay = (now: Date): ModeWeekDay => modeWeekDay(currentModeWeek(now), easternDay(now));
 
 /** The week that closed most recently. */
 export function previousModeWeek(now: Date): ModeWeek {
@@ -109,24 +127,32 @@ export function modeWeekById(id: string): ModeWeek | null {
   return weekOf(t);
 }
 
-/** The week a mode page's ?week= opens: this week's, if it's for that mode. */
-export function openModeWeek(mode: string, weekId: string | null, now: Date): ModeWeek | null {
-  if (!weekId) return null;
-  const week = currentModeWeek(now);
-  return week.id === weekId && week.mode === mode ? week : null;
+/** Whether a day ("2026-12-05") falls inside a week. */
+export function dayInWeek(week: ModeWeek, day: string): boolean {
+  if (!ID.test(day)) return false;
+  const t = Date.parse(`${day}T17:00:00Z`);
+  return t >= week.startsAt.getTime() && t < week.endsAt.getTime();
 }
 
-/** Whether a saved game is a fair try at a week: its mode and pool, finished after the try started, before it closed. */
-export function countsForWeek(
-  week: ModeWeek,
+/** What a mode page's ?week= opens: today's run of this week, if the week is for that mode. */
+export function openModeWeek(mode: string, weekId: string | null, now: Date): ModeWeekDay | null {
+  if (!weekId) return null;
+  const today = currentModeWeekDay(now);
+  return today.id === weekId && today.mode === mode ? today : null;
+}
+
+/** Whether a saved game is a fair try at a day: that day's mode and pool, finished after the try started, not long after the day ended. */
+export function countsForDay(
+  run: ModeWeekDay,
   game: { mode: string; category: string; played_at: string },
   startedAt: string,
 ): boolean {
   const played = Date.parse(game.played_at);
+  const dayEnds = Date.parse(`${run.day}T17:00:00Z`) + 12 * 3_600_000; // past midnight Eastern either season
   return (
-    game.mode === week.mode &&
-    game.category === week.pool &&
+    game.mode === run.mode &&
+    game.category === run.pool &&
     played >= Date.parse(startedAt) &&
-    played < week.endsAt.getTime() + 6 * 3_600_000 // a try started before the close may finish just after it
+    played < dayEnds + 6 * 3_600_000 // a try started before midnight may finish just after it
   );
 }

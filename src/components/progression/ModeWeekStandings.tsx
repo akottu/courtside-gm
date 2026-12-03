@@ -10,7 +10,11 @@ export function weekResult(row: Pick<ModeWeekRow, "series_result" | "user_won">)
   return row.user_won ? `W ${hi}-${lo}` : `L ${lo}-${hi}`;
 }
 
-/** A Mode of the Week board: the top `limit`, plus the viewer's own row if it's lower. */
+/**
+ * A Mode of the Week board: each player's best day, the top `limit` plus the
+ * viewer's own row if it's lower. Rows are the same height as the Daily
+ * Draft's and the Weekly Challenge's, so boards side by side line up.
+ */
 export default function ModeWeekStandings({
   rows,
   meId,
@@ -22,41 +26,66 @@ export default function ModeWeekStandings({
 }) {
   const myIndex = meId ? rows.findIndex((r) => r.user_id === meId) : -1;
   const shown = rows.slice(0, limit).map((r, i) => ({ row: r, rank: i + 1 }));
-  if (myIndex >= limit) shown.push({ row: rows[myIndex], rank: myIndex + 1 });
   return (
     <ol className="flex flex-col gap-1.5">
-      {shown.map(({ row, rank }) => {
-        const isMe = row.user_id === meId;
-        return (
-          <li
-            key={row.user_id}
-            className={`flex min-h-[50px] items-center gap-3 rounded-xl border px-3 py-2 ${
-              isMe ? "border-violet-400/50 bg-violet-400/5" : "border-neutral-800 bg-neutral-900/40"
-            }`}
-          >
-            <span className="w-5 shrink-0 text-center font-mono text-xs font-bold text-neutral-500">{rank}</span>
-            <Avatar name={row.display_name} url={row.avatar_url} size={26} />
-            <Link
-              href={`/profile/${row.user_id}`}
-              className="min-w-0 flex-1 truncate text-sm font-semibold text-white underline-offset-2 hover:underline"
-            >
-              {row.display_name}
-              {isMe && <span className="ml-1.5 text-3xs font-bold uppercase text-violet-300">you</span>}
-            </Link>
-            <span
-              className={`w-12 shrink-0 text-right font-mono text-xs font-bold ${
-                row.user_won ? "text-emerald-400" : "text-red-400"
-              }`}
-            >
-              {weekResult(row)}
-            </span>
-            <span className="flex w-14 shrink-0 flex-col items-end leading-tight" title="Final team rating">
-              <span className="font-mono text-sm font-bold text-brand-400">{row.team_rating.toFixed(1)}</span>
-              {rank <= MODE_WEEK_PRIZES.length && <Coins amount={MODE_WEEK_PRIZES[rank - 1]} className="text-3xs" />}
-            </span>
-          </li>
-        );
-      })}
+      <li
+        aria-hidden
+        className="flex items-center gap-3 px-3 text-3xs font-bold uppercase tracking-wider text-neutral-600"
+      >
+        <span className="w-5 shrink-0 text-center">#</span>
+        <span className="flex-1 pl-[38px]">GM</span>
+        <span className="hidden w-14 shrink-0 text-center sm:inline" title="Days played this week">
+          Days
+        </span>
+        <span className="w-14 shrink-0 text-right">Best</span>
+        <span className="w-14 shrink-0 text-right">Team</span>
+      </li>
+      {shown.map(({ row, rank }) => (
+        <Row key={row.user_id} row={row} rank={rank} isMe={row.user_id === meId} />
+      ))}
+      {myIndex >= limit && (
+        <>
+          <li className="text-center text-xs text-neutral-700">&middot; &middot; &middot;</li>
+          <Row row={rows[myIndex]} rank={myIndex + 1} isMe />
+        </>
+      )}
     </ol>
+  );
+}
+
+function Row({ row, rank, isMe }: { row: ModeWeekRow; rank: number; isMe: boolean }) {
+  return (
+    <li
+      className={`flex h-[54px] items-center gap-3 rounded-xl border px-3 ${
+        isMe ? "border-brand-500/50 bg-brand-500/5" : "border-neutral-800 bg-neutral-900/40"
+      }`}
+    >
+      <span className="w-5 shrink-0 text-center font-mono text-xs font-bold text-neutral-500">{rank}</span>
+      <Avatar name={row.display_name} url={row.avatar_url} size={26} />
+      <Link
+        href={`/profile/${row.user_id}`}
+        className="flex min-w-0 flex-1 flex-col text-left underline-offset-2 transition hover:underline"
+      >
+        <span className="flex min-w-0 items-center gap-1.5">
+          <span className="truncate text-sm font-semibold text-white">{row.display_name}</span>
+          {isMe && <span className="text-3xs font-bold uppercase text-brand-400">you</span>}
+        </span>
+        {row.gm_title && (
+          <span className="truncate text-3xs font-bold uppercase tracking-wide text-neutral-500">{row.gm_title}</span>
+        )}
+      </Link>
+      <span className="hidden w-14 shrink-0 text-center font-mono text-xs text-neutral-400 sm:inline">{row.days}</span>
+      <span
+        className={`w-14 shrink-0 text-right font-mono text-xs font-bold ${
+          row.user_won ? "text-emerald-400" : "text-red-400"
+        }`}
+      >
+        {weekResult(row)}
+      </span>
+      <span className="flex w-14 shrink-0 flex-col items-end leading-tight" title="Final team rating">
+        <span className="font-mono text-sm font-bold text-brand-400">{row.team_rating.toFixed(1)}</span>
+        {rank <= MODE_WEEK_PRIZES.length && <Coins amount={MODE_WEEK_PRIZES[rank - 1]} className="text-3xs" />}
+      </span>
+    </li>
   );
 }

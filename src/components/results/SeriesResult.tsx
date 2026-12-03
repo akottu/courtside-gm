@@ -115,7 +115,7 @@ function XFactorSummary({ games }: { games: XEvent[][] }) {
   const bad = all.length - good;
   return (
     <p className="mb-1 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[12px] text-neutral-400">
-      <span className="font-semibold text-violet-300">
+      <span className="font-semibold text-amber-300">
         <Icon name="star_shine" /> X-Factor this series
       </span>
       <span>

@@ -1,16 +1,19 @@
 // Which Mode of the Week is on (currentModeWeek, previousModeWeek, modeWeekById,
-// openModeWeek; src/domain/progression/modeOfTheWeek.ts): weeks turn over
-// Thursday 12:00 AM Eastern, rotate through every mode, and each week's pool
-// is big enough for its mode.
+// modeWeekDay, openModeWeek; src/domain/progression/modeOfTheWeek.ts): weeks
+// turn over Thursday 12:00 AM Eastern and rotate through every mode; each day
+// uses the Daily Draft's pool, or a big one when that's too small for the mode.
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
   currentModeWeek,
+  dayInWeek,
   MODE_WEEK_MODES,
   modeWeekById,
+  modeWeekDay,
   openModeWeek,
   previousModeWeek,
 } from "@/domain/progression/modeOfTheWeek";
+import { dailyTheme } from "@/domain/progression/dailyThemes";
 import { getPool } from "@/domain/players/pools";
 import { poolPlayersNeeded } from "@/domain/modes/poolNeeds";
 
@@ -44,19 +47,43 @@ test("the mode rotates: consecutive weeks differ and every mode comes up", () =>
   assert.equal(new Set(modes).size, MODE_WEEK_MODES.length);
 });
 
-test("every week's pool fits its mode, and its draft is the same for everyone (same id, same week)", () => {
-  const start = Date.parse("2026-12-05T12:00:00Z");
-  for (let i = 0; i < 60; i++) {
-    const w = currentModeWeek(new Date(start + i * WEEK_MS));
-    assert.ok(getPool(w.pool).length >= poolPlayersNeeded(w.mode), `${w.id} ${w.mode} ${w.pool}`);
-    assert.deepEqual(modeWeekById(w.id), w);
+test("each day uses the Daily Draft's pool when it's big enough for the mode, and every day's pool fits", () => {
+  const start = Date.parse("2026-12-05T17:00:00Z");
+  let mirrored = 0;
+  for (let i = 0; i < 120; i++) {
+    const at = new Date(start + i * 24 * 3_600_000);
+    const day = at.toISOString().slice(0, 10);
+    const run = modeWeekDay(currentModeWeek(at), day);
+    assert.ok(getPool(run.pool).length >= poolPlayersNeeded(run.mode), `${day} ${run.mode} ${run.pool}`);
+    const daily = dailyTheme(at).theme.id;
+    if (getPool(daily).length >= poolPlayersNeeded(run.mode)) {
+      assert.equal(run.pool, daily, day);
+      mirrored++;
+    }
   }
+  assert.ok(mirrored > 60);
+});
+
+test("a day's draft is the same for everyone: same week and day, same pool and seed; another day, another seed", () => {
+  const week = modeWeekById("2026-12-03")!;
+  assert.deepEqual(modeWeekDay(week, "2026-12-05"), modeWeekDay(modeWeekById("2026-12-03")!, "2026-12-05"));
+  assert.notEqual(modeWeekDay(week, "2026-12-05").seed, modeWeekDay(week, "2026-12-06").seed);
+});
+
+test("Wednesday is the week's last day and the Thursday after starts the next", () => {
+  const week = modeWeekById("2026-12-03")!;
+  assert.equal(dayInWeek(week, "2026-12-03"), true);
+  assert.equal(dayInWeek(week, "2026-12-09"), true);
+  assert.equal(dayInWeek(week, "2026-12-10"), false);
+  assert.equal(dayInWeek(week, "2026-12-02"), false);
 });
 
 test("a mode page's ?week= opens this week's run, for this week's mode only", () => {
   const now = new Date("2026-12-05T12:00:00Z");
   const w = currentModeWeek(now);
-  assert.equal(openModeWeek(w.mode, w.id, now)?.id, w.id);
+  const run = openModeWeek(w.mode, w.id, now);
+  assert.equal(run?.id, w.id);
+  assert.equal(run?.day, "2026-12-05");
   const other = MODE_WEEK_MODES.find((m) => m !== w.mode)!;
   assert.equal(openModeWeek(other, w.id, now), null);
 });

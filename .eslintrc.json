@@ -212,7 +212,6 @@
     {
       "files": [
         "src/components/home/DailyPoll.tsx",
-        "src/components/home/FranchiseCard.tsx",
         "src/components/home/GmOfTheDay.tsx",
         "src/components/home/HomePage.tsx",
         "src/components/home/HomeSeed.tsx",

@@ -163,7 +163,13 @@ export function todaysDaily(now = new Date()) {
 export interface ScoredTeam {
   id: string;
   score: number;
+  /** The top teams' GMs, for the home card's standings (the rest are only counted). */
+  name?: string;
+  avatar?: string | null;
 }
+
+/** How many of the top teams come with their GM's name and avatar. */
+export const FRANCHISE_NAMED = 10;
 
 /**
  * Every Franchise team this month, scored (with facilities), best first.
@@ -178,7 +184,7 @@ export async function loadFranchiseTable(db: SupabaseClient, month = franchiseMo
   if (error) return null;
   const shown = new Map<string, number>();
   for (const c of checkins ?? []) shown.set(c.user_id as string, (shown.get(c.user_id as string) ?? 0) + 1);
-  return (
+  const table: ScoredTeam[] = (
     (data ?? []) as {
       user_id: string;
       roster: { player_id: number; season?: number }[];
@@ -194,6 +200,19 @@ export async function loadFranchiseTable(db: SupabaseClient, month = franchiseMo
       ),
     }))
     .sort((a, b) => b.score - a.score);
+  const top = table.slice(0, FRANCHISE_NAMED).map((t) => t.id);
+  if (top.length === 0) return table;
+  const { data: profiles } = await db.from("profiles").select("id, display_name, avatar_url").in("id", top);
+  const byId = new Map((profiles ?? []).map((p) => [p.id as string, p]));
+  return table.map((t, i) =>
+    i < FRANCHISE_NAMED
+      ? {
+          ...t,
+          name: (byId.get(t.id)?.display_name as string) || "GM",
+          avatar: (byId.get(t.id)?.avatar_url as string | null) ?? null,
+        }
+      : t,
+  );
 }
 
 /** The same table from the browser, through the API (cached for a minute). */
