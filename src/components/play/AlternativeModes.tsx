@@ -192,6 +192,16 @@ const MODES: ModeInfo[] = [
     plays: ["Puzzle"],
   },
   {
+    id: "connections",
+    name: "Connections",
+    emoji: "🪢",
+    color: ALT_MODE_COLOR,
+    href: "/connections",
+    tagline: "Sixteen players, four hidden groups · a new puzzle every day",
+    kind: "Puzzle",
+    plays: ["Puzzle"],
+  },
+  {
     id: "playoff-run",
     name: "Playoff Run",
     emoji: "🏆",

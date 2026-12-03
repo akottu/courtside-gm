@@ -42,6 +42,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       "perfect-team",
       "higher-lower",
       "grid",
+      "connections",
       "playoff-run",
       "the-cut",
       "career",

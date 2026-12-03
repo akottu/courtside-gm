@@ -29,6 +29,10 @@ export const DEV_NOTES: DevNote[] = [
         "18 new team pools, so all 30 franchises now have one: Hawks, Nets, Hornets, Cavaliers, Nuggets, Pistons, Pacers, Clippers, Grizzlies, Timberwolves, Pelicans, Thunder, Magic, Trail Blazers, Kings, Raptors, Jazz and Wizards. Each covers the franchise's whole history, so the SuperSonics are in the Thunder's and the Bullets in the Wizards'. Win with 3 of a team's legends to unlock its pool.",
       ],
       [
+        "Connections",
+        "A new daily puzzle: sixteen players, four hidden groups of four. Each group is a pool: a team's legends, an era, an honor, and a kind of player or a jersey number, from easiest to hardest. Pick four and submit; three right is \"one away\"; four mistakes and it's over. Share your rows of colors, or play practice puzzles.",
+      ],
+      [
         "Starting Five Grid",
         "A new daily puzzle: three team pools down the side, three honors, eras or jersey numbers across the top. Name a player who's in both for each square, with nine guesses and each player only once. When it's over, open squares show how many players fit and the best known of them. Share your grid, or play practice grids.",
       ],

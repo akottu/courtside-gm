@@ -35,4 +35,11 @@ export const PUZZLES: PuzzleInfo[] = [
     icon: "grid_view",
     tagline: "Nine squares, nine guesses",
   },
+  {
+    id: "connections",
+    name: "Connections",
+    href: "/connections",
+    icon: "workspaces",
+    tagline: "Four groups of four",
+  },
 ];

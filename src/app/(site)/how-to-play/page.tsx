@@ -42,6 +42,7 @@ const MODES: [string, string, string][] = [
     "/perfect-team",
     "No opponent: every player has a price and you have $25. Build the best five you can.",
   ],
+  ["Connections", "/connections", "Sixteen players, four hidden groups: find which four share a pool."],
   ["Starting Five Grid", "/grid", "Name a player in both pools for each of nine squares."],
   ["Higher or Lower", "/higher-lower", "Is the next player rated higher or lower? Keep the streak going."],
   ["Playoff Run", "/playoff-run", "You and seven CPU GMs draft one pool, then play a bracket."],
