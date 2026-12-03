@@ -10,10 +10,12 @@ import {
   puzzleResult,
   puzzleStartRating,
   PUZZLES_PER_POOL,
+  cpuPuzzlePicks,
   type PuzzleRef,
   type PuzzleResult,
 } from "@/domain/modes/perfectPuzzles";
 import { bestTeam, costOf, PERFECT_BUDGET, PERFECT_ROSTER, perfectScore } from "@/domain/modes/perfectTeam";
+import { normalizeDifficulty, type CpuDifficulty } from "@/domain/cpu/cpu";
 import { viablePools } from "@/domain/players/randomPool";
 import { currentDay } from "@/domain/progression/missions";
 import { kFor, RATING_START } from "@/domain/pvp/rating";
@@ -21,7 +23,9 @@ import { HttpError } from "./apiServer";
 
 export const PUZZLE_FORMAT = "perfect-team";
 /** How many puzzles the next-puzzle pick chooses among. */
-const CANDIDATES = 24;
+const CANDIDATES = 16;
+/** How far from your own rating the next puzzle aims, either way, so it isn't always the same kind. */
+const AIM_SPREAD = 150;
 
 function refFor(id: string): PuzzleRef {
   const ref = parsePuzzleId(id, viablePools(), currentDay());
@@ -50,7 +54,7 @@ async function puzzleRatings(db: SupabaseClient, refs: PuzzleRef[]): Promise<Map
   const out = new Map<string, number>((data ?? []).map((r) => [r.puzzle_id as string, r.rating as number]));
   const fresh = refs
     .filter((r) => !out.has(r.id))
-    .map((r) => ({ puzzle_id: r.id, rating: puzzleStartRating(puzzlePlayers(r), r.category) }));
+    .map((r) => ({ puzzle_id: r.id, rating: puzzleStartRating(puzzlePlayers(r), r.category, r.id) }));
   if (fresh.length > 0) {
     for (const f of fresh) out.set(f.puzzle_id, f.rating);
     const { error: insertError } = await db
@@ -93,9 +97,10 @@ export async function nextPuzzle(db: SupabaseClient, userId: string): Promise<{ 
   const done = new Set((played ?? []).map((p) => p.puzzle_id as string));
   const open = candidates.filter((c) => !done.has(c.id));
   const ratings = await puzzleRatings(db, open.length > 0 ? open : candidates);
+  const aim = rating + (Math.random() * 2 - 1) * AIM_SPREAD;
   const pick = nearestPuzzle(
     Array.from(ratings.entries()).map(([id, r]) => ({ id, rating: r })),
-    rating,
+    aim,
   );
   if (!pick) throw new HttpError(503, "No puzzles right now.");
   return pick;
@@ -158,4 +163,22 @@ export async function attemptPuzzle(
   return rated
     ? { rated: true, score, best, result, rating: rating + change, change, puzzleRating: puzzleBefore }
     : { rated: false, score, best, result, rating, change: 0, puzzleRating: puzzleBefore };
+}
+
+/**
+ * A bot plays the next rated puzzle for it, as its CPU level would (misjudging
+ * players by that level's eye): so puzzle ratings keep settling between people.
+ */
+export async function botPlayPuzzle(db: SupabaseClient, botId: string, skill: CpuDifficulty): Promise<string> {
+  const { id } = await nextPuzzle(db, botId);
+  const ref = refFor(id);
+  const picks = cpuPuzzlePicks(puzzlePlayers(ref), ref.category, normalizeDifficulty(skill), `bot:${botId}:${id}`);
+  const out = await attemptPuzzle(
+    db,
+    botId,
+    id,
+    picks.map((p) => p.player.id),
+  );
+  const word = out.result === 1 ? "solved" : out.result === 0.5 ? "drew" : "missed";
+  return `${word} puzzle ${id} (${out.puzzleRating})`;
 }

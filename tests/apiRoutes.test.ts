@@ -697,7 +697,7 @@ test("puzzle attempt: the server scores the five, and the first try is rated aga
   assert.equal(out.rated, true);
   assert.equal(out.result, 1, "the best team is a win");
   assert.equal(out.score, best.score);
-  const start = puzzleStartRating(priced, "all-stars");
+  const start = puzzleStartRating(priced, "all-stars", PUZZLE);
   assert.equal(out.puzzleRating, start);
   assert.ok((out.change as number) > 0);
   assert.equal(out.rating, 1000 + (out.change as number));

@@ -29,6 +29,10 @@ export const DEV_NOTES: DevNote[] = [
         "18 new team pools, so all 30 franchises now have one: Hawks, Nets, Hornets, Cavaliers, Nuggets, Pistons, Pacers, Clippers, Grizzlies, Timberwolves, Pelicans, Thunder, Magic, Trail Blazers, Kings, Raptors, Jazz and Wizards. Each covers the franchise's whole history, so the SuperSonics are in the Thunder's and the Bullets in the Wizards'. Win with 3 of a team's legends to unlock its pool.",
       ],
       [
+        "Puzzle ratings from the CPUs",
+        "Every Perfect Team puzzle's first rating now comes from all seven CPU levels solving it, each misjudging players the way it does in every other mode, Rookie at 300 up to Legend at 2100. The AI GMs play rated puzzles too, so ratings keep settling. There are now 200 rated puzzles per pool, about 32,000, and Next puzzle aims a little above or below your rating so you get a mix.",
+      ],
+      [
         "Playoff Run is a solo game",
         "Playoff Run is you and seven CPU GMs now: one pool, then a bracket. Playing with friends is Sealed List's job, so Playoff Run's Online lobby and its Custom Game option are gone. Groups already under way play out as normal.",
       ],

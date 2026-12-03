@@ -8,14 +8,18 @@ import {
   PUZZLE_DRAW_MARGIN,
   PUZZLE_RATING_MAX,
   PUZZLE_RATING_MIN,
-  PUZZLE_SOLVERS,
+  cpuPuzzlePicks,
+  cpuPuzzleResults,
+  PUZZLE_CPU_TRIES,
   puzzlePlayers,
   puzzleRatingChange,
   puzzleResult,
   puzzleStartRating,
   PUZZLES_PER_POOL,
 } from "@/domain/modes/perfectPuzzles";
-import { bestTeam, pricePool } from "@/domain/modes/perfectTeam";
+import { bestTeam, perfectScore, pricePool } from "@/domain/modes/perfectTeam";
+import { CPU_TIER_IDS } from "@/domain/cpu/cpu";
+import { CPU_START_RATINGS } from "@/domain/pvp/rating";
 import { drawPool } from "@/domain/players/pools";
 import { viablePools } from "@/domain/players/randomPool";
 import { withSeed } from "@/domain/rng";
@@ -70,43 +74,49 @@ test("Puzzles: beating a harder puzzle gains more; losing to an easier one costs
   assert.equal(puzzleRatingChange(1000, 1000, 1, 32), 16);
 });
 
-test("Puzzles: a puzzle every strategy solves starts at the bottom; one every strategy loses starts at the top", () => {
-  const easy = [] as number[];
-  const hard = [] as number[];
-  for (const cat of POOLS.slice(0, 60))
-    for (let n = 1; n <= 3; n++) {
-      const ref = parsePuzzleId(poolPuzzleId(cat, n), POOLS, TODAY)!;
-      const priced = puzzlePlayers(ref);
-      const best = bestTeam(priced, ref.category).score;
-      const results = PUZZLE_SOLVERS.map((s) =>
-        puzzleResult(bestTeam(s.solve(priced, ref.category), ref.category).score, best),
-      );
-      if (results.every((r) => r === 1)) easy.push(puzzleStartRating(priced, ref.category));
-      if (results.every((r) => r === 0)) hard.push(puzzleStartRating(priced, ref.category));
-    }
-  assert.ok(easy.length > 0 && hard.length > 0, "the sample has both kinds");
-  for (const r of easy) assert.equal(r, PUZZLE_RATING_MIN);
-  for (const r of hard) assert.equal(r, PUZZLE_RATING_MAX);
+const SAMPLE = POOLS.slice(0, 50).map((cat, i) => parsePuzzleId(poolPuzzleId(cat, (i % 7) + 1), POOLS, TODAY)!);
+
+test("Puzzles: Legend reads every player right, so always builds a perfect team", () => {
+  for (const ref of SAMPLE.slice(0, 15)) {
+    const priced = puzzlePlayers(ref);
+    const best = bestTeam(priced, ref.category).score;
+    const picks = cpuPuzzlePicks(priced, ref.category, "legend", "t");
+    assert.equal(puzzleResult(perfectScore(picks, ref.category), best), 1, ref.id);
+  }
 });
 
-test("Puzzles: the more strategies a puzzle beats, the higher it starts (never lower)", () => {
-  const byPoints = new Map<number, number[]>();
-  for (const cat of POOLS.slice(0, 60))
-    for (let n = 1; n <= 3; n++) {
-      const ref = parsePuzzleId(poolPuzzleId(cat, n), POOLS, TODAY)!;
+test("Puzzles: a weaker CPU level solves fewer puzzles than a stronger one", () => {
+  const points = (tier: (typeof CPU_TIER_IDS)[number]) =>
+    SAMPLE.reduce((sum, ref) => {
       const priced = puzzlePlayers(ref);
       const best = bestTeam(priced, ref.category).score;
-      const points = PUZZLE_SOLVERS.map((s) =>
-        puzzleResult(bestTeam(s.solve(priced, ref.category), ref.category).score, best),
-      ).reduce<number>((a, b) => a + b, 0);
-      byPoints.set(points, [...(byPoints.get(points) ?? []), puzzleStartRating(priced, ref.category)]);
-    }
-  const avg = Array.from(byPoints.entries())
-    .sort((a, b) => a[0] - b[0])
-    .map(([, rs]) => rs.reduce((a, b) => a + b, 0) / rs.length);
-  for (let i = 1; i < avg.length; i++)
-    assert.ok(avg[i] <= avg[i - 1], "more points for the strategies, never a harder puzzle");
-  assert.ok(avg[avg.length - 1] < avg[0], "and the ends differ");
+      return sum + puzzleResult(perfectScore(cpuPuzzlePicks(priced, ref.category, tier, "t"), ref.category), best);
+    }, 0);
+  const rookie = points("rookie");
+  const starter = points("starter");
+  const legend = points("legend");
+  assert.ok(rookie < starter && starter < legend, `${rookie} < ${starter} < ${legend}`);
+});
+
+test("Puzzles: the better the CPU levels do on a puzzle, the lower it starts (never higher)", () => {
+  const rows = SAMPLE.map((ref) => {
+    const priced = puzzlePlayers(ref);
+    const total = cpuPuzzleResults(priced, ref.category, ref.id).reduce<number>((s, r) => s + r.result, 0);
+    return { total, rating: puzzleStartRating(priced, ref.category, ref.id) };
+  }).sort((x, y) => x.total - y.total);
+  for (let i = 1; i < rows.length; i++) assert.ok(rows[i].rating <= rows[i - 1].rating, "more solved, never harder");
+  assert.ok(rows[rows.length - 1].rating < rows[0].rating, "and the ends differ");
+  for (const r of rows) assert.ok(r.rating >= PUZZLE_RATING_MIN && r.rating <= PUZZLE_RATING_MAX);
+});
+
+test("Puzzles: every CPU level gets the same number of tries, each at its own rating", () => {
+  const ref = SAMPLE[0];
+  const results = cpuPuzzleResults(puzzlePlayers(ref), ref.category, ref.id);
+  for (const tier of CPU_TIER_IDS) {
+    const mine = results.filter((r) => r.tier === tier);
+    assert.equal(mine.length, PUZZLE_CPU_TRIES);
+    assert.ok(mine.every((r) => r.rating === CPU_START_RATINGS[tier]));
+  }
 });
 
 test("Puzzles: the next puzzle is the one rated nearest the player", () => {

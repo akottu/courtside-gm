@@ -6,30 +6,19 @@
  *   PUZZLES_PER_POOL draws of a pool (`all-stars~7`), the same for everyone.
  * - The result is a win (you hit the top score, any team that ties counts), a
  *   draw (within PUZZLE_DRAW_MARGIN of it) or a loss.
- * - A puzzle's first rating comes from a ladder of solving strategies, from
- *   "take the best players you can afford" up to "best positions, ignoring
- *   chemistry", each standing at a CPU level's rating. Real players' results
- *   then move it.
+ * - A puzzle's first rating comes from the seven CPU levels solving it, each
+ *   misjudging players the way it does in every mode, at its own rating
+ *   (Rookie 300 to Legend 2100). Bots and real players' results then move it.
  */
-import { teamStrength } from "@/domain/simulation/simulation";
+import { CPU_TIER_IDS, type CpuTier } from "@/domain/cpu/cpu";
+import { gauss, skillAt } from "@/domain/cpu/cpuBrain";
 import { drawPool } from "@/domain/players/pools";
-import { expectedScore } from "@/domain/pvp/rating";
+import { CPU_START_RATINGS, expectedScore } from "@/domain/pvp/rating";
 import { withSeed } from "@/domain/rng";
-import { ROSTER_POSITIONS } from "@/domain/types";
-import {
-  bestTeam,
-  costOf,
-  PERFECT_BUDGET,
-  PERFECT_MIN_PRICE,
-  PERFECT_ROSTER,
-  perfectRoster,
-  perfectScore,
-  pricePool,
-  type PricedPlayer,
-} from "./perfectTeam";
+import { bestTeam, perfectScore, pricePool, type PricedPlayer } from "./perfectTeam";
 
 /** How many rated draws each pool has. */
-export const PUZZLES_PER_POOL = 30;
+export const PUZZLES_PER_POOL = 200;
 /** Within this many points of perfect is a draw. */
 export const PUZZLE_DRAW_MARGIN = 1;
 /** How far one result moves a puzzle's rating (everyone plays it, so each result says little). */
@@ -96,96 +85,67 @@ export function puzzleRatingChange(solver: number, puzzle: number, result: Puzzl
   return Math.round(k * (result - expectedScore(solver - puzzle)));
 }
 
-// ── The ladder of strategies a puzzle's first rating comes from ───────────
-
-/** Greedy: the first player `rank` puts top that still leaves $1 for every open spot. */
-function greedy(priced: PricedPlayer[], rank: (p: PricedPlayer, picked: PricedPlayer[]) => number): PricedPlayer[] {
-  const picked: PricedPlayer[] = [];
-  while (picked.length < PERFECT_ROSTER) {
-    const left = PERFECT_BUDGET - costOf(picked);
-    const after = PERFECT_ROSTER - picked.length - 1;
-    const options = priced.filter((p) => !picked.includes(p) && p.price <= left - after * PERFECT_MIN_PRICE);
-    if (options.length === 0) break;
-    options.sort((a, b) => rank(b, picked) - rank(a, picked) || a.price - b.price);
-    picked.push(options[0]);
-  }
-  return picked;
-}
-
-/** The best affordable five by some measure: every combination, tried. */
-function bestBy(priced: PricedPlayer[], measure: (picks: PricedPlayer[]) => number): PricedPlayer[] {
-  let best: PricedPlayer[] = [];
-  let top = -Infinity;
-  const pick: PricedPlayer[] = [];
-  const walk = (start: number, spent: number) => {
-    if (pick.length === PERFECT_ROSTER) {
-      const m = measure(pick);
-      if (m > top) [best, top] = [[...pick], m];
-      return;
-    }
-    for (let i = start; i < priced.length; i++) {
-      if (spent + priced[i].price > PERFECT_BUDGET) continue;
-      pick.push(priced[i]);
-      walk(i + 1, spent + priced[i].price);
-      pick.pop();
-    }
-  };
-  walk(0, 0);
-  return best;
-}
-
-/** Scarce positions first: the best affordable player for C, then PF, SF, SG, PG. */
-function positionsFirst(priced: PricedPlayer[]): PricedPlayer[] {
-  const order = [...ROSTER_POSITIONS].reverse();
-  return greedy(priced, (p, picked) => {
-    const want = order[picked.length];
-    return p.player.rating + (p.player.positions.includes(want) ? 100 : 0);
-  });
-}
-
-/** Each strategy and the rating it plays at (the CPU levels' ratings, Rookie to Superstar). */
-export const PUZZLE_SOLVERS: {
-  name: string;
-  rating: number;
-  solve: (priced: PricedPlayer[], category: string) => PricedPlayer[];
-}[] = [
-  { name: "Best players first", rating: 300, solve: (p) => greedy(p, (x) => x.player.rating) },
-  {
-    name: "Spread the money",
-    rating: 600,
-    solve: (p) =>
-      greedy(p, (x, picked) => {
-        const fair = Math.ceil((PERFECT_BUDGET - costOf(picked)) / (PERFECT_ROSTER - picked.length)) + 1;
-        return x.player.rating - (x.price > fair ? 100 : 0);
-      }),
-  },
-  { name: "Fill the positions", rating: 900, solve: (p) => positionsFirst(p) },
-  {
-    name: "Best total rating",
-    rating: 1200,
-    solve: (p) => bestBy(p, (picks) => picks.reduce((s, x) => s + x.player.rating, 0)),
-  },
-  {
-    name: "Best positions, no chemistry",
-    rating: 1500,
-    solve: (p) => bestBy(p, (picks) => teamStrength(perfectRoster(picks))),
-  },
-];
+// ── The CPU levels solve every puzzle ─────────────────────────────────
 
 /**
- * A puzzle's first rating: the rating at which the ladder's results are what
- * you'd expect (each strategy scores 1, ½ or 0 against it). Every strategy
- * winning puts it at the bottom; every one losing, at the top.
+ * How sharp each CPU level is at Perfect Team, 0 to 1, the scale every mode's
+ * CPU uses (src/domain/cpu/cpuBrain skillAt): a level misjudges each player's
+ * rating by its eye's error, then builds the best team it sees. Legend sees
+ * the true ratings, so always finds a perfect team.
  */
-export function puzzleStartRating(priced: PricedPlayer[], category: string): number {
+export const PUZZLE_CPU_SKILL: Record<CpuTier, number> = {
+  rookie: 0,
+  pro: 0.3,
+  starter: 0.45,
+  "all-star": 0.6,
+  superstar: 0.72,
+  "hall-of-fame": 0.85,
+  legend: 1,
+};
+/** Tries each level gets at a puzzle when rating it (each misjudges differently). */
+export const PUZZLE_CPU_TRIES = 4;
+
+/**
+ * The five a CPU level picks: every player's rating off by its eye's fixed
+ * error for this try (`key`), then the best affordable team by those ratings.
+ * Returned as the real players.
+ */
+export function cpuPuzzlePicks(priced: PricedPlayer[], category: string, tier: CpuTier, key: string): PricedPlayer[] {
+  const eye = skillAt(PUZZLE_CPU_SKILL[tier]).eye;
+  if (eye <= 0) return bestTeam(priced, category).picks;
+  const seen = priced.map((p) => ({
+    ...p,
+    player: { ...p.player, rating: p.player.rating + eye * gauss(`${key}:${tier}:${p.player.id}`) },
+  }));
+  const picks = bestTeam(seen, category).picks;
+  return picks.map((s) => priced.find((p) => p.player.id === s.player.id)!);
+}
+
+/** How each CPU level did on a puzzle: one result per try, at that level's rating. */
+export function cpuPuzzleResults(
+  priced: PricedPlayer[],
+  category: string,
+  puzzleId: string,
+): { tier: CpuTier; rating: number; result: PuzzleResult }[] {
   const best = bestTeam(priced, category).score;
-  const results = PUZZLE_SOLVERS.map((s) => {
-    const picks = s.solve(priced, category);
-    const score = picks.length === PERFECT_ROSTER ? perfectScore(picks, category) : 0;
-    return { rating: s.rating, result: puzzleResult(score, best) };
-  });
+  return CPU_TIER_IDS.flatMap((tier) =>
+    Array.from({ length: PUZZLE_CPU_TRIES }, (_, t) => ({
+      tier,
+      rating: CPU_START_RATINGS[tier],
+      result: puzzleResult(perfectScore(cpuPuzzlePicks(priced, category, tier, `${puzzleId}#${t}`), category), best),
+    })),
+  );
+}
+
+/**
+ * A puzzle's first rating: the rating at which the CPU levels' results are what
+ * you'd expect (each try scores 1, ½ or 0 against it). Every try winning puts
+ * it at the bottom; every one but Legend's losing, near the top.
+ */
+export function puzzleStartRating(priced: PricedPlayer[], category: string, puzzleId: string): number {
+  const results = cpuPuzzleResults(priced, category, puzzleId);
   const total = results.reduce((sum, r) => sum + r.result, 0);
-  // Above the root the strategies do better than expected, below it worse.
+  // Above the root the levels do better than expected, below it worse.
   const surplus = (r: number) => total - results.reduce((sum, x) => sum + expectedScore(x.rating - r), 0);
   let lo = PUZZLE_RATING_MIN;
   let hi = PUZZLE_RATING_MAX;

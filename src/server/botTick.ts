@@ -41,6 +41,7 @@ import {
 } from "./matchServer";
 import type { GameModeId } from "@/domain/modes/modes";
 import { HOSTABLE_POLL_MODES, pollDay, pollFor, type PollMode } from "@/domain/progression/dailyPoll";
+import { botPlayPuzzle } from "./perfectPuzzles";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 /** The modes bots open games in, to get people playing them. (Not Mystery: they'd see the hidden players.) */
@@ -55,6 +56,8 @@ const PASS_BUDGET_MS = 40_000;
 
 /** Shopping errands a day across the AI GMs (at most one bot per 10-minute pass). */
 const BOT_ERRANDS_PER_DAY = 70;
+/** The chance an online bot plays a Perfect Team puzzle on a scheduled pass (every 10 minutes). */
+const BOT_PUZZLE_CHANCE = 0.5;
 /** A bot with this many coins after a purchase goes for a second one. */
 const BOT_RICH = 2_500;
 
@@ -305,6 +308,20 @@ export async function runBotTick(
           const { data: p } = await db.from("profiles").select("coins").eq("id", bot.id).single();
           if (Number(p?.coins ?? 0) < BOT_RICH) break;
         }
+        return null;
+      });
+    }
+  }
+
+  // 8c. Perfect Team puzzles: each online bot now and then plays a rated one at
+  //     its level, so puzzle ratings settle before many people have played them.
+  if (opts.schedule) {
+    const slot = Math.floor(clock.minutes / 10);
+    for (const bot of online) {
+      if (Date.now() - began > PASS_BUDGET_MS) break;
+      if (botRoll(bot.id, "puzzle", clock.day, slot) >= BOT_PUZZLE_CHANCE) continue;
+      await step(`${bot.name} puzzle`, async () => {
+        log.push(`${bot.name} ${await botPlayPuzzle(db, bot.id, bot.skill)}`);
         return null;
       });
     }
