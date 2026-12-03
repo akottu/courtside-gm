@@ -6,7 +6,7 @@ Every action a player or the server can take, read from the code, and the tests 
 - **Tests** (generated): the test files that import the rule, reach the route and name the op, visit the page, or name the database function or table. Guard tests (`api/guards/`) cover every route's refusal of callers without credentials.
 - **Happy / Sad / Invalid** (written by people): `yes` when a test in the Tests column checks that path, `missing`, or `n/a: <reason>` when the path can't happen. **Notes** (written by people): anything a reader needs, e.g. “only reached through X”.
 
-**670 actions: 624 have all three paths, 46 are missing at least one, 0 are unreviewed.**
+**675 actions: 629 have all three paths, 46 are missing at least one, 0 are unreviewed.**
 
 ## API /api/account/delete
 
@@ -182,6 +182,7 @@ Every action a player or the server can take, read from the code, and the tests 
 | `POST /api/match op=join` | [api/match/join.test.ts](api/match/join.test.ts) | yes | yes | yes | a non-UUID match id (500 leaking the db error) is a todo test (known violation) |
 | `POST /api/match op=nominate` | [api/match/nominate.test.ts](api/match/nominate.test.ts) | yes | yes | yes | nominator puts a player up with a bid or pass; wrong turn, over budget, wrong phase, outsider, 409 race; bad player id and bid amount |
 | `POST /api/match op=bid` | [api/match/bid.test.ts](api/match/bid.test.ts) | yes | yes | yes |  |
+| `POST /api/match op=grab` | [api/match/grab.test.ts](api/match/grab.test.ts) | yes | yes | yes | opening price, three ticks in; second grab 409; plain bid refused; stranger 403, signed out 401 |
 | `POST /api/match op=list` | [api/match/list.test.ts](api/match/list.test.ts) | yes | yes | yes | first list stored in pool order; second list resolves draft and ratings; second list refused; CPU-list race 409; rounds match, waiting/over match, outsider; malformed lists |
 | `POST /api/match op=place` | [api/match/place.test.ts](api/match/place.test.ts) | yes | yes | yes | starting state is a legacy mid-placement draft (new drafts auto-place); opponent's pick, nothing to place, outsider, 409 race; bad slots |
 | `POST /api/match op=forfeit` | [api/match/forfeit.test.ts](api/match/forfeit.test.ts) | yes | yes | yes | 72-hour boundary both sides, ratings in the match's mode; owes own move, quiet player, outsider, already over, 409 race |
@@ -459,6 +460,10 @@ Every action a player or the server can take, read from the code, and the tests 
 | `modes/dailyRatings.ts gridResult` | [unit/modes/dailyRatingsResults.test.ts](unit/modes/dailyRatingsResults.test.ts) | yes | yes | n/a: typed inputs |  |
 | `modes/dailyRatings.ts higherLowerResult` | [unit/modes/dailyRatingsResults.test.ts](unit/modes/dailyRatingsResults.test.ts) | yes | yes | n/a: typed inputs |  |
 | `modes/dailyRatings.ts resultWord` | [unit/modes/dailyRatingsResults.test.ts](unit/modes/dailyRatingsResults.test.ts) | yes | n/a: three words | n/a: typed inputs |  |
+| `modes/fallingPrice.ts fallingCountAt` | [unit/modes/fallingPriceClock.test.ts](unit/modes/fallingPriceClock.test.ts) | yes | n/a: every moment has a count | n/a: takes a number |  |
+| `modes/fallingPrice.ts fallingOpenPrice` | [api/match/grab.test.ts](api/match/grab.test.ts), [unit/modes/fallingPriceClock.test.ts](unit/modes/fallingPriceClock.test.ts) | yes | yes | n/a: takes numbers |  |
+| `modes/fallingPrice.ts fallingPriceAt` | [unit/modes/fallingPriceClock.test.ts](unit/modes/fallingPriceClock.test.ts) | yes | yes | n/a: takes numbers | never below $0 |
+| `modes/fallingPrice.ts fallingRoundMs` | [api/match/grab.test.ts](api/match/grab.test.ts), [unit/modes/fallingPriceClock.test.ts](unit/modes/fallingPriceClock.test.ts) | yes | n/a: a length | n/a: takes a number |  |
 | `modes/franchise.ts dayOfMonth` | [e2e/journeys/seasonal/franchiseClaim.test.ts](e2e/journeys/seasonal/franchiseClaim.test.ts), [unit/modes/franchiseDayOfMonth.test.ts](unit/modes/franchiseDayOfMonth.test.ts) | yes | yes | n/a: callers pass the server's clock (new Date()), never a player value; an Invalid Date gives NaN, not an error | franchiseDayOfMonth.test.ts: 0 on the 1st; sad: the Eastern midnight boundary in winter (05:00 UTC) and summer (04:00 UTC); passes under TZ=UTC, America/Los_Angeles, Asia/Kolkata |
 | `modes/franchise.ts daysInMonth` | [api/franchise/board.test.ts](api/franchise/board.test.ts), [api/franchise/view.test.ts](api/franchise/view.test.ts), [unit/modes/franchiseDaysInMonth.test.ts](unit/modes/franchiseDaysInMonth.test.ts) | yes | yes | yes | franchiseDaysInMonth.test.ts: 30/31; sad: February 28, leap 29, 2000 = 29, 2100 = 28; invalid: unpadded month |
 | `modes/franchise.ts fairPrice` | [unit/modes/fairPrice.test.ts](unit/modes/fairPrice.test.ts) | yes | yes | yes | fairPrice.test.ts: $3 at 76, $42 at 95, doubling every ~5 points, monotonic; sad: $1 floor; invalid: rating 0 or negative = $1 |

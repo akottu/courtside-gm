@@ -53,7 +53,8 @@ export type GameModeId =
   | "xfactor"
   | "second-price"
   | "package-deal"
-  | "downhill";
+  | "downhill"
+  | "falling-price";
 
 /** Sunk Cost: $50 each, since lost bids are spent too. */
 export const SUNK_COST_BUDGET = 50;
@@ -210,7 +211,23 @@ export const GAME_MODES: GameModeDef[] = [
     sealed: false,
     available: true,
   },
+  {
+    id: "falling-price",
+    name: "Falling Price",
+    emoji: "⌛",
+    color: ALT_MODE_COLOR,
+    tagline: "The price ticks down live · first to grab him gets him",
+    rules: "standard",
+    budget: STARTING_BUDGET,
+    poolSize: 10,
+    // A live Dutch auction: head-to-head it's played live only (src/domain/modes/fallingPrice).
+    sealed: false,
+    available: true,
+  },
 ];
+
+/** Modes played live only head-to-head (both GMs there at once). */
+export const LIVE_ONLY_MODES: GameModeId[] = ["falling-price"];
 
 export const RATED_MODE_IDS = GAME_MODES.map((m) => m.id);
 
@@ -221,11 +238,8 @@ export const GROUP_RATED_MODES = [
   { id: "sealed-list", name: "Sealed List", short: "Sealed", emoji: "📝", color: GROUP_MODE_COLOR },
 ] as const;
 
-/** Modes played only against the CPU so far: their games are rated too (src/server/cpuRating).
- *  Falling Price needs both GMs there at once (the price ticks down live). */
-export const CPU_RATED_MODES = [
-  { id: "falling-price", name: "Falling Price", short: "Falling", emoji: "⌛", color: ALT_MODE_COLOR },
-] as const;
+/** Modes played only against the CPU (none now: Falling Price is played live head-to-head too). */
+export const CPU_RATED_MODES: readonly { id: string; name: string; short: string; emoji: string; color: string }[] = [];
 
 /** Solo modes with their own rating: Gauntlet's rounds against each CPU level, and Beat the Number's daily puzzle. */
 export const SOLO_RATED_MODES = [

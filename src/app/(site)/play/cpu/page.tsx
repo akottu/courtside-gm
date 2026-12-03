@@ -45,8 +45,6 @@ const CPU_MODES: { id: string; tagline: string }[] = [
     id: m.id as string,
     tagline: m.id === "standard" ? "5 slots · $25 each · best-of-7" : m.tagline,
   })),
-  // Played only against the CPU: the price ticks down live, so it needs both GMs there at once.
-  { id: "falling-price", tagline: "The price ticks down live · first to grab him gets him" },
 ];
 type CpuModeId = (typeof CPU_MODES)[number]["id"];
 

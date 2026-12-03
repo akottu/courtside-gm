@@ -17,6 +17,7 @@ import { drawPool, isValidPoolId } from "@/domain/players/pools";
 import { pickRandomPool } from "@/domain/players/randomPool";
 import { random, seedBrowserGame } from "@/domain/rng";
 import { simulateSeries, teamStrength } from "@/domain/simulation/simulation";
+import { FALLING_COUNT_MS, FALLING_COUNTDOWN, FALLING_TICK_MS, fallingOpenPrice } from "@/domain/modes/fallingPrice";
 import { useModeDraft } from "@/hooks/useModeDraft";
 import { useModeWeekRun } from "@/hooks/useModeOfTheWeek";
 import PageSkeleton from "@/components/ui/PageSkeleton";
@@ -35,13 +36,10 @@ export default function FallingPricePage() {
   );
 }
 
-/** How often the price drops a dollar. */
-const TICK_MS = 750;
-/** Highest a player opens at. */
-const MAX_START = 15;
-/** The countdown before the price starts falling: 3, 2, 1, a beat each. */
-const COUNTDOWN = 3;
-const COUNT_MS = 800;
+// The clock's numbers, shared with head-to-head (src/domain/modes/fallingPrice).
+const TICK_MS = FALLING_TICK_MS;
+const COUNTDOWN = FALLING_COUNTDOWN;
+const COUNT_MS = FALLING_COUNT_MS;
 
 /**
  * Falling Price: the standard 5-man, $25 draft as a live Dutch auction. Each
@@ -178,7 +176,7 @@ function FallingClock({
 }) {
   const player = draft.currentPlayer;
   const round = draft.history.length;
-  const start = Math.max(0, Math.min(MAX_START, Math.max(draft.userBudget, draft.cpuBudget)));
+  const start = fallingOpenPrice(draft.userBudget, draft.cpuBudget);
   const [price, setPrice] = useState(start);
   // The countdown before the price starts to fall (0 once it's falling).
   const [count, setCount] = useState(COUNTDOWN);
