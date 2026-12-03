@@ -1,0 +1,147 @@
+/**
+ * Journey: the game-mode pages load for a visitor, set up for that mode:
+ * the CPU draft modes (/draft, /blacktop, /deficit, /downhill, /falling-price,
+ * /full-gm, /mystery, /nomination, /package-deal, /second-price, /sunk-cost,
+ * /x-factor, /sealed-list, /career) with the pool asked for, and the runs
+ * (/gauntlet, /playoff-run) at their start.
+ *
+ * Playing each mode to a result: see the play-and-save journeys.
+ * Paths here: the page loads set up for its mode (happy); /draft refuses a
+ * locked or unknown pool (sad, invalid); the other modes start with a real
+ * pool when ?category= isn't one (invalid). /gauntlet and /playoff-run read no
+ * input.
+ */
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { isPoolUnlocked, POOL_CONDITIONS } from "@/domain/progression/poolUnlocks";
+import { allPoolIds } from "@/domain/players/pools";
+import { categoryName } from "@/domain/simulation/stats";
+import { assertNoPageErrors, useBrowser } from "../../../helpers/journey";
+import { textOf, visitorOn } from "../../../helpers/journeyPages";
+
+const browser = useBrowser();
+const POOL = "modern-day";
+const POOL_NAME = categoryName(POOL);
+
+/** Each CPU draft mode: its path, the label its board shows before the pool, and a line of its rules. */
+const DRAFT_MODES: { path: string; label: string; rule: RegExp }[] = [
+  { path: "/blacktop", label: "Blacktop 3v3", rule: /Guard · Wing · Big/ },
+  { path: "/deficit", label: "Deficit", rule: /You start with \$\d+ vs the CPU’s \$\d+/ },
+  { path: "/downhill", label: "Downhill", rule: /Every bid must be lower than your last one/ },
+  { path: "/falling-price", label: "Falling Price", rule: /The price drops \$1 at a time/ },
+  { path: "/full-gm", label: "Full GM", rule: /13 players, \$100 each/ },
+  { path: "/mystery", label: "Mystery", rule: /Mystery Player/ },
+  { path: "/nomination", label: "Nomination", rule: /take turns picking who goes up for bid/ },
+  { path: "/package-deal", label: "Package Deal", rule: /Players come up in pairs/ },
+  { path: "/second-price", label: "Second Price", rule: /pays the runner-up’s bid/ },
+  { path: "/sunk-cost", label: "Sunk Cost", rule: /a bid you lose is still spent/ },
+  { path: "/x-factor", label: "X-Factor", rule: /Every player has a trait/ },
+];
+
+for (const { path, label, rule } of DRAFT_MODES) {
+  test(`${path}?category=<pool> starts a ${label} draft of that pool`, async () => {
+    const jp = await visitorOn(browser(), `${path}?category=${POOL}`);
+    await jp.page.getByRole("heading", { name: "Your roster" }).waitFor();
+    const text = await textOf(jp);
+    assert.match(text, new RegExp(`${label} · ${POOL_NAME}`));
+    assert.match(text, rule);
+    assertNoPageErrors(jp, path);
+    await jp.context.close();
+  });
+}
+
+test("/draft?category=<free pool> starts a standard draft of that pool with the bid pad", async () => {
+  const jp = await visitorOn(browser(), `/draft?category=${POOL}`);
+  await jp.page.getByRole("heading", { name: "Your roster" }).waitFor();
+  assert.match(await textOf(jp), new RegExp(`Player 1 of 10 ${POOL_NAME}`));
+  await jp.page
+    .getByRole("button", { name: /^Bid \$\d+$|^Pass/ })
+    .first()
+    .waitFor();
+  assertNoPageErrors(jp, "/draft");
+  await jp.context.close();
+});
+
+test("/draft?category=<locked pool> sends a visitor to pick a pool on /play/cpu", async () => {
+  const locked = POOL_CONDITIONS.find((c) => !isPoolUnlocked(c.poolId, 0, [], []))!.poolId;
+  const jp = await visitorOn(browser(), `/draft?category=${locked}`);
+  await jp.page.waitForURL((u) => u.pathname === "/play/cpu");
+  await jp.page.getByRole("heading", { level: 1, name: "vs CPU" }).waitFor();
+  assertNoPageErrors(jp, "/draft locked");
+  await jp.context.close();
+});
+
+test("/draft?category=<unknown pool> goes back to the home page", async () => {
+  const jp = await visitorOn(browser(), "/draft?category=no-such-pool");
+  await jp.page.waitForURL((u) => u.pathname === "/");
+  await jp.page.getByRole("heading", { level: 1, name: /Draft your squad/ }).waitFor();
+  assertNoPageErrors(jp, "/draft unknown");
+  await jp.context.close();
+});
+
+test("/sealed-list?category=<pool> deals that pool as one list to bid on", async () => {
+  const jp = await visitorOn(browser(), `/sealed-list?category=${POOL}`);
+  await jp.page.getByRole("heading", { level: 1, name: POOL_NAME }).waitFor();
+  assert.match(await textOf(jp), /Bid on everyone before it starts/);
+  assert.ok((await jp.page.getByRole("button", { name: /^Raise bid on / }).count()) >= 10);
+  assertNoPageErrors(jp, "/sealed-list");
+  await jp.context.close();
+});
+
+test("/career?category=<pool> starts Story Mode's season draft of that pool", async () => {
+  const jp = await visitorOn(browser(), `/career?category=${POOL}`);
+  await jp.page.getByRole("heading", { name: "Your roster" }).waitFor();
+  const text = await textOf(jp);
+  assert.match(text, new RegExp(`Story Mode · ${POOL_NAME}`));
+  assert.match(text, /Draft your roster for the season/);
+  assertNoPageErrors(jp, "/career");
+  await jp.context.close();
+});
+
+test("/gauntlet shows the climb and a button to start a run", async () => {
+  const jp = await visitorOn(browser(), "/gauntlet");
+  await jp.page.getByRole("heading", { level: 1, name: "How far can you go?" }).waitFor();
+  await jp.page.getByRole("heading", { name: /The climb/i }).waitFor();
+  await jp.page.getByRole("button", { name: /Start a run/ }).waitFor();
+  assertNoPageErrors(jp, "/gauntlet");
+  await jp.context.close();
+});
+
+test("/playoff-run starts the eight-GM draft: your roster against seven CPU GMs", async () => {
+  const jp = await visitorOn(browser(), "/playoff-run");
+  await jp.page.getByRole("heading", { name: "Your Roster" }).waitFor();
+  await jp.page.getByRole("heading", { name: "The Field" }).waitFor();
+  assert.match(await textOf(jp), /Playoff Run · .+ 7 CPU GMs/);
+  assertNoPageErrors(jp, "/playoff-run");
+  await jp.context.close();
+});
+
+// An unknown ?category= falls back to a real pool rather than failing.
+const POOL_NAMES = allPoolIds().map(categoryName);
+/** A pool's label is its name, sometimes after its badge (a jersey number, a position). */
+const isPoolLabel = (label: string) => POOL_NAMES.some((n) => label === n || label.endsWith(` ${n}`));
+for (const [path, label] of [
+  ...DRAFT_MODES.map((m) => [m.path, m.label] as const),
+  ["/career", "Story Mode"] as const,
+]) {
+  test(`${path}?category=<unknown pool> starts with a real pool instead`, async () => {
+    const jp = await visitorOn(browser(), `${path}?category=no-such-pool`);
+    await jp.page.getByRole("heading", { name: "Your roster" }).waitFor();
+    const text = await textOf(jp);
+    // The board's header reads "<mode> · <pool> CPU $<budget>".
+    const shown = text.match(new RegExp(`${label} · (.+?) CPU \\$`));
+    assert.ok(shown, `the board names its pool (${text.slice(0, 200)})`);
+    assert.ok(isPoolLabel(shown[1]), `"${shown[1]}" is a real pool`);
+    assert.doesNotMatch(text, /no-such-pool/);
+    assertNoPageErrors(jp, `${path} unknown pool`);
+    await jp.context.close();
+  });
+}
+
+test("/sealed-list?category=<unknown pool> deals a real pool instead", async () => {
+  const jp = await visitorOn(browser(), "/sealed-list?category=no-such-pool");
+  const title = (await jp.page.getByRole("heading", { level: 1 }).first().innerText()).replace(/\s+/g, " ").trim();
+  assert.ok(isPoolLabel(title), `"${title}" is a real pool`);
+  assertNoPageErrors(jp, "/sealed-list unknown pool");
+  await jp.context.close();
+});

@@ -24,6 +24,7 @@ npm run test:inventory # tests/INVENTORY.md lists every action and how it's test
 npm run test:coverage # tests with a coverage report for src/
 npm run test:api      # API tests against the local Supabase stack (supabase start first)
 npm run test:e2e      # browser smoke test against a running app (BASE_URL, default :3000)
+npm run test:journeys # browser journeys: starts the app on the local Supabase stack (supabase start first)
 ```
 
 CI (`.github/workflows/ci.yml`) runs lint, format check, typecheck, tests and build on every PR.

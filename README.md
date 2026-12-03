@@ -38,6 +38,7 @@ Neither is needed to run the game or `npm test`.
 | `npm run test:coverage` | Tests with a coverage report for `src/` |
 | `npm run test:api` | API tests against the local Supabase stack (`supabase start` first) |
 | `npm run test:e2e` | Browser smoke test against a running app (`BASE_URL`) |
+| `npm run test:journeys` | Browser journeys: starts the app on the local Supabase stack (`supabase start` first) |
 
 CI runs lint, the Prettier check, typecheck, tests and the build on every pull request.
 
