@@ -19,10 +19,11 @@ import {
   PUZZLE_K,
   puzzlePlayers,
   puzzleRatingChange,
+  puzzleResult,
   puzzleStartRating,
   type PuzzleRef,
 } from "@/domain/modes/perfectPuzzles";
-import { bestTeam, costOf, PERFECT_BUDGET, type PricedPlayer } from "@/domain/modes/perfectTeam";
+import { bestTeam, costOf, PERFECT_BUDGET, perfectScore, type PricedPlayer } from "@/domain/modes/perfectTeam";
 import { viablePools } from "@/domain/players/randomPool";
 import { currentDay } from "@/domain/progression/missions";
 import { kFor, RATING_START } from "@/domain/pvp/rating";
@@ -43,22 +44,58 @@ interface Puzzle {
   best: ReturnType<typeof bestTeam>;
 }
 
-/** Starting state: a day's puzzle from a random past date that has no rating row yet (nobody has played it). */
-async function freshPuzzle(): Promise<Puzzle> {
-  for (let i = 0; i < 20; i++) {
+/**
+ * Starting state: a day's puzzle from a random past date that has no rating
+ * row yet (nobody has played it), and that `fits` the test's starting state
+ * (a few dates' cheapest five draw, or their five dearest fit the budget).
+ */
+async function freshPuzzle(fits: (pz: Puzzle) => boolean = () => true): Promise<Puzzle> {
+  for (let i = 0; i < 40; i++) {
     const day = new Date(Date.UTC(1900, 0, 1) + Math.floor(Math.random() * 45_000) * 86_400_000);
     const ref = parsePuzzleId(`d~${day.toISOString().slice(0, 10)}`, viablePools(), currentDay())!;
     const { data, error } = await admin.from("puzzle_ratings").select("puzzle_id").eq("puzzle_id", ref.id);
     if (error) throw new Error(error.message);
     if (data.length > 0) continue;
     const priced = puzzlePlayers(ref);
-    return { ref, priced, best: bestTeam(priced, ref.category) };
+    const pz = { ref, priced, best: bestTeam(priced, ref.category) };
+    if (fits(pz)) return pz;
   }
-  throw new Error("no unplayed puzzle date found");
+  throw new Error("no unplayed puzzle date fits the starting state");
 }
 
-/** The cheapest five: within the budget, and (in these pools) well short of the best team. */
+/** The cheapest five: within the budget, and usually well short of the best team. */
 const cheapest = (pz: Puzzle) => [...pz.priced].sort((a, b) => a.price - b.price).slice(0, 5);
+const dearest = (pz: Puzzle) => [...pz.priced].sort((a, b) => b.price - a.price).slice(0, 5);
+/** The puzzle's cheapest five lose (they're more than the draw margin short of the best). */
+const cheapestLoses = (pz: Puzzle) => puzzleResult(perfectScore(cheapest(pz), pz.ref.category), pz.best.score) === 0;
+/** The puzzle's five dearest cost more than the budget. */
+const dearestOverBudget = (pz: Puzzle) => costOf(dearest(pz)) > PERFECT_BUDGET;
+
+/**
+ * A puzzle with a five that draws (within the margin of the best, not equal):
+ * the best five with one player swapped. Searches fresh puzzles until one has it.
+ */
+async function puzzleWithADraw(): Promise<{ pz: Puzzle; draw: PricedPlayer[] }> {
+  for (let i = 0; i < 10; i++) {
+    const pz = await freshPuzzle();
+    for (let out = 0; out < 5; out++)
+      for (const sub of pz.priced) {
+        if (pz.best.picks.includes(sub)) continue;
+        const five = pz.best.picks.map((p, j) => (j === out ? sub : p));
+        if (costOf(five) > PERFECT_BUDGET) continue;
+        if (puzzleResult(perfectScore(five, pz.ref.category), pz.best.score) === 0.5) return { pz, draw: five };
+      }
+  }
+  throw new Error("no puzzle with a drawing five found");
+}
+
+/** Starting state: the player's stored puzzle rating, with these wins and losses. */
+async function solverRated(userId: string, rating: number, wins: number, losses: number): Promise<void> {
+  const { error } = await admin
+    .from("ratings")
+    .insert({ user_id: userId, format: "perfect-team", rating, wins, losses });
+  if (error) throw new Error(error.message);
+}
 
 /** Ending state: the player's stored attempts, their puzzle rating, and the puzzle's rating row. */
 async function stored(userId: string, puzzleId: string) {
@@ -103,7 +140,7 @@ describe("perfect-team attempt", { concurrency: true }, () => {
   });
 
   test("a first try well short of the best is rated a loss: the player's rating falls and the puzzle's rises", async () => {
-    const [me, pz] = [await newSignedInPlayer(), await freshPuzzle()];
+    const [me, pz] = [await newSignedInPlayer(), await freshPuzzle(cheapestLoses)];
     const start = puzzleStartRating(pz.priced, pz.ref.category, pz.ref.id);
     const out = (await (await attempt({ puzzleId: pz.ref.id, picks: ids(cheapest(pz)) }, me)).json()) as Record<
       string,
@@ -116,7 +153,69 @@ describe("perfect-team attempt", { concurrency: true }, () => {
     assert.ok(after.puzzle.rating > start, `an unsolved puzzle's rating goes up (${start} → ${after.puzzle.rating})`);
   });
 
+  test("a first try within the draw margin of the best is rated a draw: counted on the puzzle, not as a win or loss for the player", async () => {
+    const me = await newSignedInPlayer();
+    const { pz, draw } = await puzzleWithADraw();
+    const start = puzzleStartRating(pz.priced, pz.ref.category, pz.ref.id);
+    const out = (await (await attempt({ puzzleId: pz.ref.id, picks: ids(draw) }, me)).json()) as Record<
+      string,
+      number | boolean
+    >;
+    const change = puzzleRatingChange(RATING_START, start, 0.5, kFor(0));
+    assert.deepEqual([out.rated, out.result, out.change], [true, 0.5, change]);
+    const after = await stored(me.id, pz.ref.id);
+    assert.deepEqual(after.rating, { rating: RATING_START + change, wins: 0, losses: 0 });
+    assert.deepEqual(
+      [after.attempts[0]?.result, after.puzzle?.plays, after.puzzle?.wins, after.puzzle?.losses],
+      [0.5, 1, 0, 0],
+    );
+    const { data } = await admin.from("puzzle_ratings").select("draws").eq("puzzle_id", pz.ref.id).single();
+    assert.equal(data?.draws, 1);
+  });
+
+  test("a rated player's first try at a puzzle someone has played is rated from the puzzle's stored rating, with the K for their games", async () => {
+    const [first, me, pz] = [await newSignedInPlayer(), await newSignedInPlayer(), await freshPuzzle(cheapestLoses)];
+    await attempt({ puzzleId: pz.ref.id, picks: ids(cheapest(pz)) }, first);
+    const puzzleNow = (await stored(first.id, pz.ref.id)).puzzle!;
+    await solverRated(me.id, 1300, 12, 9);
+    const out = (await (await attempt({ puzzleId: pz.ref.id, picks: ids(pz.best.picks) }, me)).json()) as Record<
+      string,
+      number | boolean
+    >;
+    const change = puzzleRatingChange(1300, puzzleNow.rating, 1, kFor(21));
+    assert.deepEqual(
+      [out.rated, out.puzzleRating, out.change, out.rating],
+      [true, puzzleNow.rating, change, 1300 + change],
+    );
+    const after = await stored(me.id, pz.ref.id);
+    assert.deepEqual(after.rating, { rating: 1300 + change, wins: 13, losses: 9 });
+    assert.deepEqual(after.puzzle, {
+      rating: puzzleNow.rating - puzzleRatingChange(1300, puzzleNow.rating, 1, PUZZLE_K),
+      plays: 2,
+      wins: 1,
+      losses: 1,
+    });
+  });
+
   // ── Sad path: valid request, not allowed ────────────────────────────────────
+
+  test("two first tries at a puzzle sent at once: only one is rated, and the ratings move once", async () => {
+    const [me, pz] = [await newSignedInPlayer(), await freshPuzzle()];
+    const res = await Promise.all([
+      attempt({ puzzleId: pz.ref.id, picks: ids(pz.best.picks) }, me),
+      attempt({ puzzleId: pz.ref.id, picks: ids(cheapest(pz)) }, me),
+    ]);
+    assert.deepEqual(
+      res.map((r) => r.status),
+      [200, 200],
+    );
+    const outs = (await Promise.all(res.map((r) => r.json()))) as { rated: boolean }[];
+    assert.deepEqual(outs.map((o) => o.rated).sort(), [false, true]);
+    const after = await stored(me.id, pz.ref.id);
+    assert.equal(after.attempts.length, 1);
+    assert.equal(after.rating!.wins + after.rating!.losses, 1);
+    assert.equal(after.puzzle!.plays, 1);
+  });
 
   test("a second try at a puzzle is scored but not rated, and changes nothing stored", async () => {
     const [me, pz] = [await newSignedInPlayer(), await freshPuzzle()];
@@ -141,11 +240,13 @@ describe("perfect-team attempt", { concurrency: true }, () => {
   // ── Invalid input ───────────────────────────────────────────────────────────
 
   test("a player from outside the puzzle, the same player twice, or a five over the budget is refused (400) and nothing is stored", async () => {
-    const [me, pz] = [await newSignedInPlayer(), await freshPuzzle()];
-    const dearest = [...pz.priced].sort((a, b) => b.price - a.price).slice(0, 5);
-    assert.ok(costOf(dearest) > PERFECT_BUDGET, "starting state: the five dearest cost more than the budget");
+    const [me, pz] = [await newSignedInPlayer(), await freshPuzzle(dearestOverBudget)];
     const five = ids(cheapest(pz));
-    for (const picks of [ids(dearest), [five[0], five[0], five[1], five[2], five[3]], [...five.slice(0, 4), 999_999]])
+    for (const picks of [
+      ids(dearest(pz)),
+      [five[0], five[0], five[1], five[2], five[3]],
+      [...five.slice(0, 4), 999_999],
+    ])
       assert.deepEqual(await errorOf(await attempt({ puzzleId: pz.ref.id, picks }, me)), {
         status: 400,
         error: "That team isn't five of this puzzle's players within the budget.",

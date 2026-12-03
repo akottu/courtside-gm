@@ -44,6 +44,18 @@ after(async () => {
   for (const id of hosts) await closeOpenMatchesOf(id);
 });
 
+/** Starting state: no waiting public game of this mode and pace for anyone to join. */
+async function noOpenPublicGames(mode: string, format: string) {
+  const { error } = await useLocalStack()
+    .admin.from("matches")
+    .update({ status: "cancelled" })
+    .eq("status", "waiting")
+    .eq("visibility", "public")
+    .eq("mode", mode)
+    .eq("format", format);
+  if (error) throw new Error(`noOpenPublicGames: ${error.message}`);
+}
+
 const quick = (body: Record<string, unknown>, player?: TestPlayer | null) =>
   POST(matchRequest({ op: "quick", ...body }, player));
 
@@ -211,6 +223,9 @@ describe('POST /api/match { op: "quick" }', { concurrency: true }, () => {
   test("a player with 20 games open can't open another (400)", async () => {
     const me = await player("deficit");
     await manyMatches(me.id, 20, "active");
+    // No open Deficit game to join: the AI GMs open public lobbies when the app's bot
+    // tick runs (a browser journey run calls it), and a joinable one would be joined.
+    await noOpenPublicGames("deficit", "rounds");
     assert.deepEqual(await errorOf(await quick({ format: "rounds", mode: "deficit" }, me)), {
       status: 400,
       error: "You have 20 open matches. Finish some first.",

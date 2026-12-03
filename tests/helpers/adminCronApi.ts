@@ -39,9 +39,17 @@ export interface StackView {
    * Other held writes are answered with an error.
    */
   answerInserts?: string[];
+  /**
+   * With holdWrites: the tables (or "rpc/<function>", called with a POST even
+   * when it only reads) whose writes still reach the database, e.g. the coin
+   * ledger and award_coins_server for a payout test; they're recorded too
+   * (`passed`). Keep them to rows the test owns (scope the reads that pick
+   * whom to pay).
+   */
+  passWrites?: string[];
 }
 
-/** A write the route asked for while writes were held. */
+/** A write the route asked for under withView: held, or let through (passWrites). */
 export interface HeldWrite {
   method: string;
   table: string;
@@ -50,6 +58,7 @@ export interface HeldWrite {
 
 let view: StackView | null = null;
 let held: HeldWrite[] = [];
+let passed: HeldWrite[] = [];
 let installed = false;
 
 /** Installs the view wrapper once per file (before importing a route). */
@@ -64,7 +73,12 @@ export function viewStack() {
     const method = (init?.method ?? (input instanceof Request ? input.method : "GET")).toUpperCase();
     const url = new URL(raw);
     const table = url.pathname.slice(new URL(rest).pathname.length);
-    if (view.holdWrites && method !== "GET" && method !== "HEAD") {
+    const write = method !== "GET" && method !== "HEAD";
+    if (write && view.passWrites?.includes(table)) {
+      const text = typeof init?.body === "string" ? init.body : null;
+      passed.push({ method, table, body: text ? JSON.parse(text) : null });
+    }
+    if (view.holdWrites && write && !view.passWrites?.includes(table)) {
       const text = typeof init?.body === "string" ? init.body : null;
       const body: unknown = text ? JSON.parse(text) : null;
       held.push({ method, table, body });
@@ -84,14 +98,18 @@ export function viewStack() {
   }) as typeof fetch;
 }
 
-/** Runs `fn` with the route seeing the database through `v`. Returns its result and the writes it held. */
-export async function withView<T>(v: StackView, fn: () => Promise<T>): Promise<{ result: T; held: HeldWrite[] }> {
+/** Runs `fn` with the route seeing the database through `v`. Returns its result, the writes it held and those it let through. */
+export async function withView<T>(
+  v: StackView,
+  fn: () => Promise<T>,
+): Promise<{ result: T; held: HeldWrite[]; passed: HeldWrite[] }> {
   if (!installed) throw new Error("withView needs viewStack() at the top of the file");
   view = v;
   held = [];
+  passed = [];
   try {
     const result = await fn();
-    return { result, held: held.slice() };
+    return { result, held: held.slice(), passed: passed.slice() };
   } finally {
     view = null;
   }
