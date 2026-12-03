@@ -196,9 +196,9 @@ const MODES: ModeInfo[] = [
     emoji: "📝",
     color: ALT_MODE_COLOR,
     href: "/sealed-list",
-    tagline: "Hand in every bid before it starts · then watch it play out",
-    kind: "1v1",
-    plays: EVERYWHERE,
+    tagline: "2–8 GMs hand in every bid up front · then everyone plays everyone",
+    kind: "Group",
+    plays: ["Friends"],
   },
   {
     id: "second-price",

@@ -71,7 +71,6 @@ export const BOT_MODES = [
   "sunk-cost",
   "xfactor",
   "second-price",
-  "sealed-list",
   "package-deal",
   "falling-price",
   "downhill",
@@ -80,14 +79,7 @@ export const BOT_MODES = [
 ] as const;
 
 /** Modes the bots play through the CPU arena's draft (both sides are CPU brains there). */
-const ARENA_BOT_MODES = [
-  "xfactor",
-  "second-price",
-  "sealed-list",
-  "package-deal",
-  "falling-price",
-  "downhill",
-] as const;
+const ARENA_BOT_MODES = ["xfactor", "second-price", "package-deal", "falling-price", "downhill"] as const;
 type ArenaBotMode = (typeof ARENA_BOT_MODES)[number];
 const isArenaBotMode = (m: string): m is ArenaBotMode => (ARENA_BOT_MODES as readonly string[]).includes(m);
 export type BotMode = (typeof BOT_MODES)[number];

@@ -1,20 +1,21 @@
 /**
- * Playoff Run on the server: playing a sealed-list draft out and settling a
- * finished bracket. Shared by the group route and the daily job that closes
+ * Playoff Run and Sealed List on the server: playing a sealed-list draft out
+ * and settling the finish (Playoff Run's bracket, Sealed List's round robin). Shared by the group route and the daily job that closes
  * groups whose clock ran out.
  */
 import "server-only";
 import {
   allPassList,
   bracketPlaces,
-  playBracket,
   resolveGroupDraft,
   type GroupLine,
   type GroupResults,
   type GroupState,
 } from "@/domain/pvp/groupDraft";
 import { GROUP_RATING_KEYS } from "@/domain/pvp/groupRatings";
+import { playGroupFinish } from "@/domain/pvp/groupRoundRobin";
 import {
+  groupModeOf,
   groupSeedOf as seedOf,
   isCpuSeat,
   settleGroup,
@@ -37,7 +38,9 @@ export async function rateGroup(
   results: GroupResults,
   cpuIds: Set<string> = new Set(),
 ): Promise<void> {
-  const fine = bracketPlaces(results);
+  const sealedList = groupModeOf(match) === "sealed-list";
+  // A round robin's places already break ties (point differential); a bracket's are by round.
+  const fine = sealedList ? { place: results.place } : bracketPlaces(results);
   await settleGroup(
     db,
     match,
@@ -49,8 +52,8 @@ export async function rateGroup(
       cpuControlled: cpuIds.has(s.userId) && !isCpuSeat(s.userId),
     })),
     {
-      ratingKey: GROUP_RATING_KEYS.playoff,
-      label: "Playoff Run",
+      ratingKey: sealedList ? GROUP_RATING_KEYS.sealed : GROUP_RATING_KEYS.playoff,
+      label: sealedList ? "Sealed List" : "Playoff Run",
       winnerName: final.seats[results.champion]?.name ?? "Someone",
     },
   );
@@ -74,7 +77,7 @@ export async function resolve(
   const seed = await seedOf(db, match.id);
   const { final, results } = withSeed(seed, () => {
     const final = resolveGroupDraft(state, lists);
-    return { final, results: playBracket(final) };
+    return { final, results: playGroupFinish(groupModeOf(match), final) };
   });
   if (!(await write(db, match, { status: "done", state: final, results }))) return; // someone else resolved it
   await rateGroup(db, match, final, results);

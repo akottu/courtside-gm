@@ -27,8 +27,8 @@ export interface GroupMatchRow {
   round_deadline: string | null;
   /** Custom deadline set by host (overrides default). */
   custom_deadline: string | null;
-  /** "playoff-run" (null on rows from before modes) or "gauntlet". */
-  mode: "playoff-run" | "gauntlet" | null;
+  /** "playoff-run" (null on rows from before modes), "gauntlet" or "sealed-list". */
+  mode: "playoff-run" | "gauntlet" | "sealed-list" | null;
   /** Playoff Run's draft. */
   state: GroupState | null;
   results: GroupResults | null;
@@ -58,7 +58,7 @@ export interface GroupMemberRow {
 export type GroupActionBody =
   | {
       op: "create";
-      mode?: "playoff-run" | "gauntlet";
+      mode?: "playoff-run" | "gauntlet" | "sealed-list";
       category: string | null;
       size: number;
       visibility?: "private" | "public";

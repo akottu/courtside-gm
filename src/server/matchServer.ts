@@ -524,11 +524,7 @@ export async function handleMatch(
         throw new HttpError(400, `${poolName(category)} is too small for ${mode.name}.`);
       if (!randomPool && !(await canUserPlayPool(db, userId, category)))
         throw new HttpError(403, "You haven't unlocked that pool yet.");
-      const format = mode.sealedOnly
-        ? "sealed"
-        : body.format === "rounds" || body.format === "live"
-          ? body.format
-          : "sealed";
+      const format = body.format === "rounds" || body.format === "live" ? body.format : "sealed";
       if (format === "sealed" && !mode.sealed) throw new HttpError(400, `${mode.name} is played round by round.`);
       if (!isBot(userId)) await requireModeOpen(db, userId, mode.id);
       const inviteeId = typeof body.inviteeId === "string" && body.inviteeId !== userId ? body.inviteeId : null;
@@ -595,8 +591,7 @@ export async function handleMatch(
       // otherwise open one. The pool is always random.
       const mode = modeOf(body.mode);
       if (!isBot(userId)) await requireModeOpen(db, userId, mode.id);
-      // Sealed List is only ever sealed lists; anything else is live or round by round.
-      const format = mode.sealedOnly ? "sealed" : body.format === "live" ? "live" : "rounds";
+      const format = body.format === "live" ? "live" : "rounds";
       const since = new Date(Date.now() - (format === "live" ? LIVE_LOBBY_MS : ASYNC_LOBBY_MS)).toISOString();
       let q = db
         .from("matches")
@@ -1156,7 +1151,7 @@ export async function botOpenMatch(
   const row: Record<string, unknown> = {
     code: makeJoinCode(),
     category: pickRandomPool(mode.poolSize),
-    format: mode.sealedOnly ? "sealed" : format,
+    format,
     visibility: "public",
     host_id: bot.id,
     host_name: bot.name,

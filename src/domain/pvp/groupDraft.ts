@@ -119,6 +119,19 @@ export interface GroupResults {
   champion: number;
   /** Finishing place per seat: 1 = champion, 2 = runner-up, 3 = semifinal loss, 5 = quarterfinal loss. */
   place: number[];
+  /** Sealed List plays a round robin instead of a bracket (src/domain/pvp/groupRoundRobin): `rounds` is
+   *  empty, every series is here, and `table` is the final standings. */
+  games?: BracketSeries[];
+  table?: RoundRobinRow[];
+}
+
+/** One GM's line in a round robin's standings. */
+export interface RoundRobinRow {
+  seat: number;
+  wins: number;
+  losses: number;
+  /** Points scored minus allowed, over every game of every series. */
+  pointDiff: number;
 }
 
 const POSITIONS = ["PG", "SG", "SF", "PF", "C"] as const;

@@ -1,4 +1,4 @@
--- 05 Groups: drafts for 2–8 players (Playoff Run, The Cut), with guests
+-- 05 Groups: drafts for 2–8 players (Playoff Run, The Cut, Sealed List), with guests
 -- who play without an account (src/server/groupServer.ts, src/server/groupOps.ts).
 --
 -- user_id is text in the member tables: an account id, or a guest id
@@ -28,7 +28,7 @@ create table if not exists public.group_matches (
   created_at timestamptz not null default now(),
   constraint group_matches_size_valid check (size between 2 and 8),
   constraint group_matches_status_valid check (status in ('waiting', 'active', 'done', 'cancelled')),
-  constraint group_matches_mode_valid check (mode in ('playoff-run', 'gauntlet')),
+  constraint group_matches_mode_valid check (mode in ('playoff-run', 'gauntlet', 'sealed-list')),
   constraint group_matches_format_valid check (format in ('sealed', 'rounds', 'live')),
   constraint group_matches_pace_valid check (pace in ('async', 'live')),
   constraint group_matches_visibility_valid check (visibility in ('private', 'public'))

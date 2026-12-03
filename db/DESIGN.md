@@ -92,11 +92,11 @@ All written by the server (`src/server/matchServer.ts`, `/api/match`). Updates a
 
 ### 05 Groups
 
-Drafts for 2–8 players (Playoff Run, The Cut), with guests who play without an account. Written by the server (`src/server/groupServer.ts`, `src/server/groupOps.ts`, `/api/group`). In the member tables `user_id` is **text**: an account id or a guest id, so it has no foreign key.
+Drafts for 2–8 players (Playoff Run, The Cut, Sealed List: `mode`), with guests who play without an account. Written by the server (`src/server/groupServer.ts`, `src/server/groupOps.ts`, `/api/group`). In the member tables `user_id` is **text**: an account id or a guest id, so it has no foreign key.
 
 | Table | Purpose | Read |
 |---|---|---|
-| `group_matches` | The group: code, mode, format, pace, size, host, state, results, The Cut's rounds, deadlines | Members (via `is_group_member`), the host, anyone if public and `waiting`, anyone once `done` |
+| `group_matches` | The group: code, mode (`playoff-run`, `gauntlet`, `sealed-list`: always sealed format, finished by a round robin), format, pace, size, host, state, results, The Cut's rounds, deadlines | Members (via `is_group_member`), the host, anyone if public and `waiting`, anyone once `done` |
 | `group_members` | Seats: name, submitted, bid turn, misses, CPU flag, place, rating change | **Everyone** (see §7) |
 | `group_lists` | Sealed format: each player's bid list | The player |
 | `group_round_bids` | Rounds format: each player's bid per turn | The player |

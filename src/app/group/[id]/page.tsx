@@ -35,6 +35,7 @@ import { cpuSeatTier, type CpuTier } from "@/domain/cpu/cpu";
 import { useTabTitle } from "@/hooks/useTabTitle";
 import GroupRounds from "@/components/group/GroupRounds";
 import VisualBracket from "@/components/group/VisualBracket";
+import RoundRobinTable from "@/components/group/RoundRobinTable";
 import { GROUP_PRIZES, groupPlaceCoins } from "@/domain/progression/coins";
 import Coins from "@/components/ui/Coins";
 import PrizeLine from "@/components/progression/PrizeLine";
@@ -105,10 +106,14 @@ function GuestRejoinCode({ code }: { code: string }) {
   );
 }
 
+/** A group game's name: The Cut, Sealed List, or Playoff Run (rows from before modes too). */
+const groupName = (mode: string | null | undefined) =>
+  mode === "gauntlet" ? "The Cut" : mode === "sealed-list" ? "Sealed List" : "Playoff Run";
+
 /** "The Cut · lobby 3/8", "Playoff Run · in progress", "The Cut · finished 2nd". */
 function groupTabTitle(match: GroupMatchRow | null, members: GroupMemberRow[], userId: string | null): string | null {
   if (!match || !userId || !members.some((m) => m.user_id === userId)) return null;
-  const mode = match.mode === "gauntlet" ? "The Cut" : "Playoff Run";
+  const mode = groupName(match.mode);
   if (match.status === "waiting") return `${mode} · lobby ${members.length}/${match.size}`;
   if (match.status === "cancelled") return `${mode} · cancelled`;
   if (match.status === "done") {
@@ -272,7 +277,11 @@ function GroupPageInner({
         <div className="flex flex-col items-center gap-5 py-12 text-center">
           <h1 className="text-2xl font-extrabold text-white">
             You&rsquo;re invited to{" "}
-            {spectatorMatch?.mode === "gauntlet" ? "The Cut" : spectatorMatch ? "a Playoff Run" : "a group game"}
+            {spectatorMatch?.mode === "gauntlet"
+              ? "The Cut"
+              : spectatorMatch
+                ? `a ${groupName(spectatorMatch.mode)}`
+                : "a group game"}
           </h1>
           <p className="text-sm text-neutral-400">Jump in with a name, or sign in to save your stats.</p>
 
@@ -372,7 +381,7 @@ function GroupPageInner({
               </>
             ) : (
               <>
-                <IconText text="🏆 Playoff Run · " />
+                <IconText text={match.mode === "sealed-list" ? "📝 Sealed List · " : "🏆 Playoff Run · "} />
                 <PoolLabel id={match.category} name={cat} />
               </>
             )}
@@ -408,8 +417,9 @@ function GroupPageInner({
                 : match.format === "live"
                   ? `Players come up one at a time, with a ${LIVE_BID_SECONDS}-second clock on each, so stay on this page.`
                   : `Players come up one at a time, with a day for everyone to bid on each. Come back whenever.`}{" "}
-              Then the teams play a seeded playoff bracket, and ratings move between the people here by how far they
-              get.
+              {match.mode === "sealed-list"
+                ? "Then every team plays every other in a best-of-7: most series won takes it, point differential breaks ties. Ratings move between the people here by where they finish."
+                : "Then the teams play a seeded playoff bracket, and ratings move between the people here by how far they get."}
             </p>
           )}
         </div>
@@ -940,7 +950,9 @@ function GroupResultsView({
           {me >= 0 && results.champion !== me && (
             <p className="mt-1 text-sm text-neutral-400">You finished {ordinal(results.place[me])}</p>
           )}
-          {rating && <RatingLine label="Playoff Run rating" change={rating.change} after={rating.after} />}
+          {rating && (
+            <RatingLine label={`${groupName(match.mode)} rating`} change={rating.change} after={rating.after} />
+          )}
         </div>
       </div>
 
@@ -966,8 +978,14 @@ function GroupResultsView({
       )}
 
       <section>
-        <h2 className="mb-3 text-center text-sm font-bold uppercase tracking-widest text-violet-400">Bracket</h2>
-        <VisualBracket results={results} state={state} mySeat={me} />
+        <h2 className="mb-3 text-center text-sm font-bold uppercase tracking-widest text-violet-400">
+          {results.table ? "Round robin" : "Bracket"}
+        </h2>
+        {results.table ? (
+          <RoundRobinTable results={results} state={state} mySeat={me} />
+        ) : (
+          <VisualBracket results={results} state={state} mySeat={me} />
+        )}
       </section>
 
       <section>
@@ -977,7 +995,7 @@ function GroupResultsView({
           <li className="flex items-center gap-3 px-4 text-4xs font-bold uppercase tracking-wider text-neutral-600">
             <span className="w-9 shrink-0">Place</span>
             <span className="flex-1">GM</span>
-            <span className="shrink-0">Seed</span>
+            <span className="shrink-0">{results.table ? "Series" : "Seed"}</span>
             <span className="w-14 shrink-0 text-right">Coins</span>
           </li>
           {standings.map((s) => {
@@ -997,7 +1015,12 @@ function GroupResultsView({
                   {s.name}
                 </Link>
                 <span className="shrink-0 font-mono text-2xs text-neutral-500">
-                  #{results.seeds.indexOf(s.seat) + 1}
+                  {results.table
+                    ? (() => {
+                        const row = results.table.find((r) => r.seat === s.seat);
+                        return row ? `${row.wins}–${row.losses}` : "";
+                      })()
+                    : `#${results.seeds.indexOf(s.seat) + 1}`}
                 </span>
                 <span className="w-14 shrink-0 text-right font-mono text-2xs text-brand-400">
                   {isCpu ? <span className="text-neutral-600">–</span> : <Coins amount={coins} />}

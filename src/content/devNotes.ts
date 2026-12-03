@@ -29,6 +29,10 @@ export const DEV_NOTES: DevNote[] = [
         "18 new team pools, so all 30 franchises now have one: Hawks, Nets, Hornets, Cavaliers, Nuggets, Pistons, Pacers, Clippers, Grizzlies, Timberwolves, Pelicans, Thunder, Magic, Trail Blazers, Kings, Raptors, Jazz and Wizards. Each covers the franchise's whole history, so the SuperSonics are in the Thunder's and the Bullets in the Wizards'. Win with 3 of a team's legends to unlock its pool.",
       ],
       [
+        "Sealed List is a group game",
+        "Sealed List is now played only in groups of 2 to 8: everyone hands in a bid on every player, the lists settle the draft, then every team plays every other in a best-of-7. Most series won takes it, point differential breaks ties. Set one up from Custom Game, invite friends or fill seats with CPU GMs. Head-to-head Sealed List is gone, along with its old games and ratings; the group game starts fresh ratings.",
+      ],
+      [
         "Perfect Team puzzles are rated",
         "Every Perfect Team puzzle now has a rating, and so do you, like a chess site's puzzle trainer. Hit the top score to win, finish within 1.0 of it for a draw. Your first try at a puzzle counts; Next puzzle finds one near your rating. A puzzle's first rating comes from how simple strategies do on it (best players first, fill the positions, ignore chemistry), then moves with everyone's results. Puzzles where even the five cheapest players didn't fit the budget are priced by rank now, so every puzzle can be solved.",
       ],

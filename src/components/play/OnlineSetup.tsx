@@ -4,7 +4,6 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Icon from "@/components/ui/Icon";
 import { modeInfo } from "@/components/home/modeInfo";
-import { type GroupModeId } from "./ModePicker";
 import { btnTeal, onlineCard } from "@/components/ui";
 import { useAuth } from "@/hooks/AuthContext";
 import { ONLINE_LIST_HOURS } from "@/domain/pvp/groupDraft";
@@ -147,7 +146,7 @@ export default function OnlineSetup() {
 }
 
 /** The open Online lobby for a group mode: seats filling up, and a button to take one. */
-export function LobbyCard({ mode }: { mode: GroupModeId }) {
+export function LobbyCard({ mode }: { mode: "gauntlet" | "playoff-run" }) {
   const { user, signInWithGoogle } = useAuth();
   const { lobby, size, joined, join, busy, error } = useOnlineLobby(mode);
   const cut = mode === "gauntlet";

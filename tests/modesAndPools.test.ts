@@ -418,7 +418,7 @@ test("Modes: the four modes that left CPU-only play head-to-head by their own ru
   const draft = (id: GameModeId) => withSeed(`h2h-${id}`, () => createMatchDraft(id, DEFAULT_POOL));
   assert.equal(draft("second-price").secondPrice, true);
   assert.deepEqual(draft("downhill").downhill, { user: null, cpu: null });
-  assert.equal(gameMode("sealed-list").sealedOnly, true, "Sealed List is only ever sealed lists");
+  assert.ok(!isGameMode("sealed-list"), "Sealed List is a group game, not head-to-head");
   assert.equal(gameMode("downhill").sealed, false, "a list can't know Downhill's cap");
   const pkg = draft("package-deal");
   assert.ok(pkg.packages && pkg.pool.every((p) => pkg.packages![p.id]?.length === 2), "every board entry is a pair");
