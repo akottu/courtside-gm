@@ -42,7 +42,7 @@ const MODES: [string, string, string][] = [
     "/perfect-team",
     "No opponent: every player has a price and you have $25. Build the best five you can.",
   ],
-  ["Playoff Run", "/playoff-run", "Eight GMs draft one pool, then play a bracket."],
+  ["Playoff Run", "/playoff-run", "You and seven CPU GMs draft one pool, then play a bracket."],
   ["The Cut", "/the-cut", "Every round, the lowest team score is cut. Play seven CPU GMs or your friends."],
   ["Franchise of the Month", "/franchise", "Build a 13-man team over a month from a live board everyone shares."],
 ];

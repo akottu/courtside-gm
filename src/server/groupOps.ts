@@ -268,8 +268,10 @@ export async function handleGroup(
 ): Promise<Record<string, unknown>> {
   switch (body.op) {
     case "online_lobby": {
-      const mode = body.mode === "gauntlet" ? "gauntlet" : "playoff-run";
-      if (!trusted) await requireModeOpen(db, userId, mode === "gauntlet" ? "group-gauntlet" : "playoff-run");
+      // Only The Cut has an Online lobby (Playoff Run is played against CPUs only now).
+      if (body.mode !== "gauntlet") throw new HttpError(400, "Only The Cut has an Online lobby.");
+      const mode = "gauntlet" as const;
+      if (!trusted) await requireModeOpen(db, userId, "group-gauntlet");
       const { data: open } = await db
         .from("group_matches")
         .select("id")
@@ -305,8 +307,10 @@ export async function handleGroup(
     }
 
     case "create": {
-      const mode: GroupMode =
-        body.mode === "gauntlet" ? "gauntlet" : body.mode === "sealed-list" ? "sealed-list" : "playoff-run";
+      // Playoff Run is played against CPUs only now (its own page); Sealed List is the group draft.
+      if (body.mode !== "gauntlet" && body.mode !== "sealed-list")
+        throw new HttpError(400, "Group games are The Cut and Sealed List.");
+      const mode: GroupMode = body.mode;
       const size = Number(body.size);
       // Gauntlet: one pool for every round, or (no category) a random pool each round.
       const category = mode === "gauntlet" && !body.category ? null : body.category;

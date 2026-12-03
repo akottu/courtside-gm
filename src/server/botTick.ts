@@ -45,7 +45,8 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 
 /** The modes bots open games in, to get people playing them. (Not Mystery: they'd see the hidden players.) */
 const PROMOTED_MODES: GameModeId[] = ["blacktop", "full-gm", "deficit", "nomination", "sunk-cost"];
-const GROUP_MODES: GroupMode[] = ["gauntlet", "playoff-run"];
+/** Playoff Run is played against CPUs only now, so it has no lobby. */
+const GROUP_MODES: GroupMode[] = ["gauntlet"];
 
 /** The one-time back pay gets this much of a pass; what's left continues next pass. */
 const BACKPAY_BUDGET_MS = 25_000;

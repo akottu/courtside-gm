@@ -11,18 +11,10 @@ export const SEALED_CHOICE = "sealed-list" as const;
 export type GroupModeId = typeof PLAYOFF_CHOICE | typeof GAUNTLET_CHOICE | typeof SEALED_CHOICE;
 export type ModeChoice = GameModeId | GroupModeId;
 
-export const isGroupChoice = (m: ModeChoice): m is GroupModeId =>
-  m === PLAYOFF_CHOICE || m === GAUNTLET_CHOICE || m === SEALED_CHOICE;
+/** Playoff Run is played against CPUs only now (its page), so it's no longer a group choice here. */
+export const isGroupChoice = (m: ModeChoice): m is GroupModeId => m === GAUNTLET_CHOICE || m === SEALED_CHOICE;
 
 const GROUP_MODES = [
-  {
-    id: PLAYOFF_CHOICE,
-    name: "Playoff Run",
-    emoji: "🏆",
-    color: ALT_MODE_COLOR,
-    tagline: "One pool · a bracket · rated by how far you go",
-    available: true,
-  },
   {
     id: GAUNTLET_CHOICE,
     name: "The Cut",

@@ -15,7 +15,7 @@ const tile = "flex min-w-0 flex-col gap-2 rounded-[14px] border border-[#1f2d2d]
 const tileBtn =
   "mt-auto min-h-10 rounded-[10px] bg-teal-900 px-3.5 text-[13px] font-bold text-teal-50 transition hover:bg-teal-800 disabled:opacity-50";
 
-function LobbyTile({ mode }: { mode: "gauntlet" | "playoff-run" }) {
+function LobbyTile({ mode }: { mode: "gauntlet" }) {
   const { lobby, size, joined, join, busy } = useOnlineLobby(mode);
   const info = modeInfo(mode === "gauntlet" ? "cut" : "playoff-run");
   return (
@@ -103,7 +103,7 @@ export default function OnlineNowCard({ urgent = 0 }: { urgent?: number }) {
   const duels = (games ?? [])
     .filter((g) => g.kind === "duel")
     .sort((a, b) => Number(inPoll(b.mode)) - Number(inPoll(a.mode)))
-    .slice(0, pollOnline ? 2 : 1);
+    .slice(0, pollOnline ? 3 : 2);
 
   return (
     <section aria-labelledby="online-h" className={`${onlineCard} flex w-full min-w-0 flex-col gap-3 p-5 sm:p-[22px]`}>
@@ -123,7 +123,6 @@ export default function OnlineNowCard({ urgent = 0 }: { urgent?: number }) {
       {user ? (
         <ul className="grid flex-1 auto-rows-fr grid-cols-2 gap-2">
           <LobbyTile mode="gauntlet" />
-          <LobbyTile mode="playoff-run" />
           {duels.map((g) => (
             <DuelTile key={g.id} g={g} busy={busy !== null} onJoin={() => void join(g)} />
           ))}

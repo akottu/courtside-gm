@@ -193,7 +193,7 @@ export default function CustomGameSetup({ aside }: { aside?: React.ReactNode } =
     const result = isGroup
       ? await groupAction({
           op: "create",
-          mode: isGauntlet ? "gauntlet" : mode === SEALED_CHOICE ? "sealed-list" : "playoff-run",
+          mode: isGauntlet ? "gauntlet" : "sealed-list",
           hours: isGauntlet ? gauntletHours : undefined,
           // Gauntlet with no pool picked: a random pool each round.
           category: isGauntlet ? pool : (pool ?? pickRandomPool(groupSize * 5)),

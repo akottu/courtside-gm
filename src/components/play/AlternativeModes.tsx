@@ -176,9 +176,9 @@ const MODES: ModeInfo[] = [
     emoji: "🏆",
     color: ALT_MODE_COLOR,
     href: "/playoff-run",
-    tagline: "8 GMs draft from one 40-player pool · then a bracket",
+    tagline: "You and 7 CPU GMs draft from one 40-player pool · then a bracket",
     kind: "Solo",
-    plays: EVERYWHERE,
+    plays: ["Solo"],
   },
   {
     id: "group-gauntlet",
@@ -342,8 +342,7 @@ function withLevel(href: string, level: CpuTier | "random"): string {
 }
 
 /** The group modes played against a whole field of CPUs, and their online lobby's key. */
-const GROUP_LOBBY: Record<string, "playoff-run" | "gauntlet"> = {
-  "playoff-run": "playoff-run",
+const GROUP_LOBBY: Record<string, "gauntlet"> = {
   "group-gauntlet": "gauntlet",
 };
 
@@ -422,8 +421,8 @@ export default function AlternativeModes() {
     router.push(`/match/${result.data.id as string}`);
   }
 
-  // Playoff Run and The Cut online: join the open lobby for that mode (or open one).
-  async function joinLobby(key: "playoff-run" | "gauntlet") {
+  // The Cut online: join its open lobby (or open one).
+  async function joinLobby(key: "gauntlet") {
     if (!user) {
       void signInWithGoogle();
       return;
