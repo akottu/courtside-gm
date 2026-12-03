@@ -21,6 +21,10 @@ import { getAdminClient } from "@/server/supabaseAdmin";
 import { POST as notifications } from "@/app/api/notifications/route";
 import { POST as rewards } from "@/app/api/games/rewards/route";
 import { POST as referral } from "@/app/api/account/referral/route";
+import { POST as puzzleAttempt } from "@/app/api/perfect-team/attempt/route";
+import { parsePuzzleId, poolPuzzleId, puzzlePlayers, puzzleStartRating } from "@/domain/modes/perfectPuzzles";
+import { bestTeam, PERFECT_BUDGET } from "@/domain/modes/perfectTeam";
+import { viablePools } from "@/domain/players/randomPool";
 import { createDraft } from "@/domain/draft/draft";
 import { createGroupDraft, startGroupRounds, type GroupState } from "@/domain/pvp/groupDraft";
 import type { MatchRow } from "@/domain/pvp/pvp";
@@ -667,5 +671,76 @@ test("referral: a missing or oversized code is a 400 before any lookup", async (
   await expectError(await call(referral, {}), 400);
   await expectError(await call(referral, { code: 7 }), 400);
   await expectError(await call(referral, { code: "x".repeat(65) }), 400);
+  assert.equal(calls.length, 0);
+});
+
+// ── /api/perfect-team/attempt ────────────────────────────────────────────────
+
+const PUZZLE = poolPuzzleId("all-stars", 3);
+const puzzleRef = () => parsePuzzleId(PUZZLE, viablePools(), "2026-12-03")!;
+
+/** Alice has no puzzle rating yet and the puzzle has never been played; the attempt is her first. */
+function freshPuzzle(firstTry = true) {
+  backend.on("GET ratings", []);
+  backend.on("GET puzzle_ratings", []);
+  backend.on("POST puzzle_ratings", { rows: [], status: 201 });
+  backend.on("POST rpc/record_puzzle_attempt", { rows: firstTry as unknown as unknown[] });
+}
+
+test("puzzle attempt: the server scores the five, and the first try is rated against the puzzle's start rating", async () => {
+  freshPuzzle();
+  const priced = puzzlePlayers(puzzleRef());
+  const best = bestTeam(priced, "all-stars");
+  const res = await call(puzzleAttempt, { puzzleId: PUZZLE, picks: best.picks.map((p) => p.player.id) });
+  assert.equal(res.status, 200);
+  const out = (await res.json()) as Record<string, number | boolean>;
+  assert.equal(out.rated, true);
+  assert.equal(out.result, 1, "the best team is a win");
+  assert.equal(out.score, best.score);
+  const start = puzzleStartRating(priced, "all-stars");
+  assert.equal(out.puzzleRating, start);
+  assert.ok((out.change as number) > 0);
+  assert.equal(out.rating, 1000 + (out.change as number));
+  const rpc = backend.calls("POST rpc/record_puzzle_attempt")[0].body as Record<string, unknown>;
+  assert.equal(rpc.p_user, ALICE, "the caller comes from the token");
+  assert.equal(rpc.p_puzzle, PUZZLE);
+  assert.equal(rpc.p_puzzle_start, start);
+  assert.ok((rpc.p_puzzle_change as number) < 0, "a solved puzzle's rating goes down");
+});
+
+test("puzzle attempt: a second try at a puzzle is scored but not rated", async () => {
+  freshPuzzle(false);
+  const priced = puzzlePlayers(puzzleRef());
+  const cheap = [...priced].sort((a, b) => a.price - b.price).slice(0, 5);
+  const res = await call(puzzleAttempt, { puzzleId: PUZZLE, picks: cheap.map((p) => p.player.id) });
+  const out = (await res.json()) as Record<string, number | boolean>;
+  assert.equal(out.rated, false);
+  assert.equal(out.change, 0);
+  assert.equal(out.rating, 1000);
+});
+
+test("puzzle attempt: players from outside the puzzle, repeats, or a team over budget are refused before anything is written", async () => {
+  const priced = puzzlePlayers(puzzleRef());
+  const byPrice = [...priced].sort((a, b) => b.price - a.price);
+  const dear = byPrice.slice(0, 5);
+  assert.ok(dear.reduce((s, p) => s + p.price, 0) > PERFECT_BUDGET);
+  const ids = priced.slice(0, 5).map((p) => p.player.id);
+  for (const picks of [
+    dear.map((p) => p.player.id),
+    [ids[0], ids[0], ids[1], ids[2], ids[3]],
+    [ids[0], ids[1], ids[2], ids[3], 999999],
+  ])
+    await expectError(await call(puzzleAttempt, { puzzleId: PUZZLE, picks }), 400);
+  assert.equal(calls.length, 0);
+});
+
+test("puzzle attempt: a puzzle id that isn't one, or a malformed team, is a 400", async () => {
+  const ids = puzzlePlayers(puzzleRef())
+    .slice(0, 5)
+    .map((p) => p.player.id);
+  await expectError(await call(puzzleAttempt, { puzzleId: "all-stars~999", picks: ids }), 400);
+  await expectError(await call(puzzleAttempt, { puzzleId: "d~2999-01-01", picks: ids }), 400);
+  await expectError(await call(puzzleAttempt, { puzzleId: PUZZLE, picks: ids.slice(0, 4) }), 400);
+  await expectError(await call(puzzleAttempt, { puzzleId: PUZZLE, picks: ["a", "b", "c", "d", "e"] }), 400);
   assert.equal(calls.length, 0);
 });

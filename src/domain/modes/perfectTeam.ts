@@ -23,19 +23,27 @@ export interface PricedPlayer {
 /**
  * Prices from each player's rating within this pool: the best player costs
  * $12, the weakest $1, curved so the stars cost a lot more than the middle.
- * Five stars never fit in $25, five of the cheapest always do.
+ * Five stars never fit in $25. When one player rated far below the rest makes
+ * everyone else dear (so even the five cheapest don't fit), prices go by rank
+ * instead, players with the same rating sharing a price.
  */
 export function pricePool(pool: Player[]): PricedPlayer[] {
   const ratings = pool.map((p) => p.rating);
   const lo = Math.min(...ratings);
   const hi = Math.max(...ratings);
   const span = PERFECT_MAX_PRICE - PERFECT_MIN_PRICE;
-  return pool
-    .map((player) => {
-      const t = hi === lo ? 0.5 : (player.rating - lo) / (hi - lo);
-      return { player, price: PERFECT_MIN_PRICE + Math.round(span * Math.pow(t, 1.4)) };
-    })
-    .sort((a, b) => b.price - a.price || b.player.rating - a.player.rating);
+  const price = (t: number) => PERFECT_MIN_PRICE + Math.round(span * Math.pow(t, 1.4));
+  const sorted = (priced: PricedPlayer[]) =>
+    priced.sort((a, b) => b.price - a.price || b.player.rating - a.player.rating);
+  const byRating = sorted(
+    pool.map((player) => ({ player, price: price(hi === lo ? 0.5 : (player.rating - lo) / (hi - lo)) })),
+  );
+  const cheapestFive = [...byRating].sort((a, b) => a.price - b.price).slice(0, PERFECT_ROSTER);
+  if (costOf(cheapestFive) <= PERFECT_BUDGET) return byRating;
+  // By rank: a player's place among the distinct ratings, weakest 0, best 1.
+  const distinct = Array.from(new Set(ratings)).sort((a, b) => a - b);
+  const top = Math.max(1, distinct.length - 1);
+  return sorted(pool.map((player) => ({ player, price: price(distinct.indexOf(player.rating) / top) })));
 }
 
 /** These picks seated in their best positions, at their prices. */

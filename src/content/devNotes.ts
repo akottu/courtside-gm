@@ -29,6 +29,10 @@ export const DEV_NOTES: DevNote[] = [
         "18 new team pools, so all 30 franchises now have one: Hawks, Nets, Hornets, Cavaliers, Nuggets, Pistons, Pacers, Clippers, Grizzlies, Timberwolves, Pelicans, Thunder, Magic, Trail Blazers, Kings, Raptors, Jazz and Wizards. Each covers the franchise's whole history, so the SuperSonics are in the Thunder's and the Bullets in the Wizards'. Win with 3 of a team's legends to unlock its pool.",
       ],
       [
+        "Perfect Team puzzles are rated",
+        "Every Perfect Team puzzle now has a rating, and so do you, like a chess site's puzzle trainer. Hit the top score to win, finish within 1.0 of it for a draw. Your first try at a puzzle counts; Next puzzle finds one near your rating. A puzzle's first rating comes from how simple strategies do on it (best players first, fill the positions, ignore chemistry), then moves with everyone's results. Puzzles where even the five cheapest players didn't fit the budget are priced by rank now, so every puzzle can be solved.",
+      ],
+      [
         "Perfect Team shows its working",
         "Your five now sit in a lineup with each player's out-of-position penalty and chemistry, and the score adds up underneath. After you lock in, a perfect team appears beside yours with a line on where the gap came from (ratings, chemistry or both). There's often more than one perfect team: the result says how many, and any of them counts.",
       ],

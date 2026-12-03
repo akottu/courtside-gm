@@ -19,7 +19,9 @@ interface Props {
   priced: PricedPlayer[];
   category: string;
   /** Called once with the result when the team is locked in. */
-  onLockIn?: (result: { score: number; best: number; percent: number }) => void;
+  onLockIn?: (result: { score: number; best: number; percent: number; picks: number[] }) => void;
+  /** A line under the result (the rating change, for a rated puzzle). */
+  ratingNote?: React.ReactNode;
   /** Buttons for after the reveal (another puzzle, another pool). */
   actions?: React.ReactNode;
 }
@@ -28,7 +30,7 @@ interface Props {
  * The Perfect Team puzzle: tap players to add or drop them, five within the
  * budget, then lock in to see the best team the money could have bought.
  */
-export default function PerfectTeamBoard({ priced, category, onLockIn, actions }: Props) {
+export default function PerfectTeamBoard({ priced, category, onLockIn, ratingNote, actions }: Props) {
   const [picked, setPicked] = useState<number[]>([]);
   const [locked, setLocked] = useState(false);
   const picks = priced.filter((p) => picked.includes(p.player.id));
@@ -51,7 +53,7 @@ export default function PerfectTeamBoard({ priced, category, onLockIn, actions }
     if (!full || score === null) return;
     setLocked(true);
     const b = bestTeam(priced, category);
-    onLockIn?.({ score, best: b.score, percent: percentOfPerfect(score, b.score) });
+    onLockIn?.({ score, best: b.score, percent: percentOfPerfect(score, b.score), picks: picked });
   }
 
   const bestBreakdown = best ? perfectBreakdown(best.picks, category) : null;
@@ -96,6 +98,7 @@ export default function PerfectTeamBoard({ priced, category, onLockIn, actions }
               </p>
             </>
           )}
+          {ratingNote}
           {actions && <div className="mt-2 flex flex-wrap justify-center gap-2">{actions}</div>}
         </div>
       )}

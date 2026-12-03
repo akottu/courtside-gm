@@ -22,8 +22,11 @@ export const RATING_HOURLY = {
 /** The coin ledger's source for these payments (not held to the daily coin cap). */
 export const RATING_PAY_SOURCE = "rating_hour";
 
-/** Playoff Run's board ranks by titles (PLAYOFF_RUNS_BOARD), so its rating isn't the one paid. */
-export const RATING_PAY_FORMATS: string[] = RATING_BOARDS.map((b) => b.id).filter((id) => id !== "playoff-run");
+/** Playoff Run's board ranks by titles (PLAYOFF_RUNS_BOARD), so its rating isn't the one paid. Puzzle
+ *  ratings aren't paid: the puzzle's answer can be worked out in the browser, so a rating there earns no coins. */
+export const RATING_PAY_FORMATS: string[] = RATING_BOARDS.map((b) => b.id).filter(
+  (id) => id !== "playoff-run" && id !== "perfect-team",
+);
 /** The boards that aren't ratings (src/domain/progression/modeBoards keeps their ids in step). */
 export const RANKED_PAY_BOARDS = ["gauntlet-streak", "playoff-runs"];
 

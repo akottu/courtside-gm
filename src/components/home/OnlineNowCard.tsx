@@ -108,17 +108,17 @@ export default function OnlineNowCard({ urgent = 0 }: { urgent?: number }) {
   return (
     <section aria-labelledby="online-h" className={`${onlineCard} flex w-full min-w-0 flex-col gap-3 p-5 sm:p-[22px]`}>
       <div className="flex items-center justify-between gap-2">
-        <h2 id="online-h" className="flex items-center gap-2 text-lg font-extrabold text-white">
+        <h2 id="online-h" className="text-xs font-bold uppercase tracking-[0.16em] text-teal-300">
           Online now
-          {urgent > 0 && (
-            <span
-              className="rounded-full bg-red-500 px-2 py-0.5 text-2xs font-bold text-white"
-              title="Games waiting on you"
-            >
-              {urgent} your move
-            </span>
-          )}
         </h2>
+        {urgent > 0 && (
+          <span
+            className="shrink-0 rounded-full bg-red-500 px-2 py-0.5 text-2xs font-bold text-white"
+            title="Games waiting on you"
+          >
+            {urgent} your move
+          </span>
+        )}
       </div>
       {user ? (
         <ul className="grid flex-1 auto-rows-fr grid-cols-2 gap-2">

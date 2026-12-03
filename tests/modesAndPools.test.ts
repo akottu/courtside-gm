@@ -49,6 +49,7 @@ import {
   startingBudgets,
   SUNK_COST_BUDGET,
   type GameModeId,
+  PUZZLE_RATED_MODES,
 } from "@/domain/modes/modes";
 import { expandPackageRoster } from "@/domain/modes/packageDeal";
 import { simulateSeries, teamStrength } from "@/domain/simulation/simulation";
@@ -376,7 +377,11 @@ test("Modes: every mode a saved game can carry is a known mode, and every rated 
   const howPlayed = new Set(["cpu", "pvp_async", "pvp_live", "career"]);
   const boards = new Set(RATING_BOARDS.map((b) => b.id));
   for (const mode of saved) assert.ok(howPlayed.has(mode) || boards.has(mode), `${mode} is not a known mode`);
-  for (const id of Array.from(boards)) if (id !== "standard") assert.ok(saved.includes(id), `${id} can't be saved`);
+  // Puzzle ratings (Perfect Team) are kept with their attempts in puzzle_attempts, not as games.
+  const puzzles = new Set<string>(PUZZLE_RATED_MODES.map((m) => m.id));
+  for (const mode of saved) assert.ok(!puzzles.has(mode), `${mode} is a puzzle, not a saved game`);
+  for (const id of Array.from(boards))
+    if (id !== "standard" && !puzzles.has(id)) assert.ok(saved.includes(id), `${id} can't be saved`);
   for (const id of RATED_MODE_IDS.filter((m) => m !== "standard")) assert.ok(isGameMode(id) && saved.includes(id));
 });
 

@@ -233,6 +233,11 @@ export const CPU_RATED_MODES = [
   { id: "falling-price", name: "Falling Price", short: "Falling", emoji: "⌛", color: ALT_MODE_COLOR },
 ] as const;
 
+/** Solo puzzles with a rating (src/domain/modes/perfectPuzzles): you against the puzzle. */
+export const PUZZLE_RATED_MODES = [
+  { id: "perfect-team", name: "Perfect Team", short: "Perfect", emoji: "🧩", color: ALT_MODE_COLOR },
+] as const;
+
 /** Short names for the rating boards, where a mode's full name is too long. */
 const SHORT_NAMES: Partial<Record<GameModeId, string>> = {
   "second-price": "2nd Price",
@@ -251,6 +256,7 @@ export const RATING_BOARDS: { id: string; name: string; short: string; emoji: st
   })),
   ...CPU_RATED_MODES,
   ...GROUP_RATED_MODES,
+  ...PUZZLE_RATED_MODES,
 ];
 
 export function isGameMode(id: unknown): id is GameModeId {
