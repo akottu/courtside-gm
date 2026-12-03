@@ -17,4 +17,5 @@ export const MODE_HREF: Record<string, string> = {
   "package-deal": "/package-deal",
   downhill: "/downhill",
   "perfect-team": "/perfect-team",
+  "higher-lower": "/higher-lower",
 };

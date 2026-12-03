@@ -22,6 +22,9 @@ import { POST as notifications } from "@/app/api/notifications/route";
 import { POST as rewards } from "@/app/api/games/rewards/route";
 import { POST as referral } from "@/app/api/account/referral/route";
 import { POST as puzzleAttempt } from "@/app/api/perfect-team/attempt/route";
+import { POST as higherLower } from "@/app/api/higher-lower/route";
+import { dailyRunSeed, higherLowerRun, type Guess } from "@/domain/modes/higherLower";
+import { currentDay } from "@/domain/progression/missions";
 import { parsePuzzleId, poolPuzzleId, puzzlePlayers, puzzleStartRating } from "@/domain/modes/perfectPuzzles";
 import { bestTeam, PERFECT_BUDGET } from "@/domain/modes/perfectTeam";
 import { viablePools } from "@/domain/players/randomPool";
@@ -742,5 +745,46 @@ test("puzzle attempt: a puzzle id that isn't one, or a malformed team, is a 400"
   await expectError(await call(puzzleAttempt, { puzzleId: "d~2999-01-01", picks: ids }), 400);
   await expectError(await call(puzzleAttempt, { puzzleId: PUZZLE, picks: ids.slice(0, 4) }), 400);
   await expectError(await call(puzzleAttempt, { puzzleId: PUZZLE, picks: ["a", "b", "c", "d", "e"] }), 400);
+  assert.equal(calls.length, 0);
+});
+
+// ── /api/higher-lower ────────────────────────────────────────────────────────
+
+/** Today's run: right guesses `streak` times, then a miss. */
+function todaysRun(streak: number): { seed: string; guesses: Guess[] } {
+  const seed = dailyRunSeed(currentDay());
+  const run = higherLowerRun(seed);
+  const right = (i: number): Guess => (run[i + 1].rating > run[i].rating ? "higher" : "lower");
+  const guesses = Array.from({ length: streak }, (_, i) => right(i));
+  guesses.push(right(streak) === "higher" ? "lower" : "higher");
+  return { seed, guesses };
+}
+
+test("higher-lower: the server replays the guesses and records the streak for the caller", async () => {
+  backend.on("POST higher_lower_runs", { rows: [], status: 201 });
+  backend.on("GET higher_lower_runs", [{ streak: 4 }]);
+  const res = await call(higherLower, todaysRun(6));
+  assert.equal(res.status, 200);
+  assert.deepEqual(await res.json(), { streak: 6, counted: true, best: 6 });
+  const row = backend.calls("POST higher_lower_runs")[0].body as Record<string, unknown>;
+  assert.equal(row.user_id, ALICE);
+  assert.equal(row.streak, 6);
+  assert.equal(row.daily, true);
+});
+
+test("higher-lower: a second try at today's run is scored but not counted", async () => {
+  backend.on("POST higher_lower_runs", { status: 409, error: { code: "23505", message: "duplicate key" } });
+  backend.on("GET higher_lower_runs", [{ streak: 9 }]);
+  const out = (await (await call(higherLower, todaysRun(2))).json()) as Record<string, unknown>;
+  assert.deepEqual(out, { streak: 2, counted: false, best: 9 });
+});
+
+test("higher-lower: another day's run, an unfinished run or a made-up seed is refused before any write", async () => {
+  const { guesses } = todaysRun(3);
+  await expectError(await call(higherLower, { seed: dailyRunSeed("2020-01-01"), guesses }), 400);
+  await expectError(await call(higherLower, { seed: todaysRun(3).seed, guesses: guesses.slice(0, 3) }), 400);
+  await expectError(await call(higherLower, { seed: "hl-nope", guesses }), 400);
+  await expectError(await call(higherLower, { seed: todaysRun(3).seed, guesses: ["up"] }), 400);
+  await expectError(await call(higherLower, { seed: todaysRun(3).seed, guesses: [] }), 400);
   assert.equal(calls.length, 0);
 });

@@ -29,6 +29,10 @@ export const DEV_NOTES: DevNote[] = [
         "18 new team pools, so all 30 franchises now have one: Hawks, Nets, Hornets, Cavaliers, Nuggets, Pistons, Pacers, Clippers, Grizzlies, Timberwolves, Pelicans, Thunder, Magic, Trail Blazers, Kings, Raptors, Jazz and Wizards. Each covers the franchise's whole history, so the SuperSonics are in the Thunder's and the Bullets in the Wizards'. Win with 3 of a team's legends to unlock its pool.",
       ],
       [
+        "Higher or Lower",
+        "A new puzzle: one player's rating is shown, is the next one rated higher or lower? One wrong guess ends the run, and the ratings get closer the longer you go. Everyone gets the same run each day (your first try counts on the board), or play endless. Share your streak as a row of squares. Perfect Team and Higher or Lower now sit under Puzzles in the modes list.",
+      ],
+      [
         "Puzzle ratings from the CPUs",
         "Every Perfect Team puzzle's first rating now comes from all seven CPU levels solving it, each misjudging players the way it does in every other mode, Rookie at 300 up to Legend at 2100. The AI GMs play rated puzzles too, so ratings keep settling. There are now 200 rated puzzles per pool, about 32,000, and Next puzzle aims a little above or below your rating so you get a mix.",
       ],

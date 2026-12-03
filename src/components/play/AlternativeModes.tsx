@@ -58,10 +58,11 @@ interface ModeInfo {
   color: string;
   href: string;
   tagline: string;
-  /** Who you play: "1v1" modes work vs the CPU and online; "Solo" runs are vs the CPU; "Group" is 3–8 GMs. */
-  kind: "1v1" | "Solo" | "Group";
+  /** Who you play: "1v1" modes work vs the CPU and online; "Solo" runs are vs the CPU; "Group" is 2–8 GMs;
+   *  "Puzzle" is quick, no draft, made to share. */
+  kind: "1v1" | "Solo" | "Group" | "Puzzle";
   /** Where it can be played, shown on the tile (many modes are more than one kind of game). */
-  plays: ("Solo" | "CPU" | "Online" | "Friends")[];
+  plays: ("Solo" | "CPU" | "Online" | "Friends" | "Puzzle")[];
   /** Not built yet: shown greyed out with a Soon tag. */
   soon?: boolean;
 }
@@ -167,8 +168,18 @@ const MODES: ModeInfo[] = [
     color: ALT_MODE_COLOR,
     href: "/perfect-team",
     tagline: "No opponent · every player has a price · build the best five for $25",
-    kind: "Solo",
-    plays: ["Solo"],
+    kind: "Puzzle",
+    plays: ["Puzzle"],
+  },
+  {
+    id: "higher-lower",
+    name: "Higher or Lower",
+    emoji: "↕️",
+    color: ALT_MODE_COLOR,
+    href: "/higher-lower",
+    tagline: "Is the next player rated higher or lower? · a new run every day",
+    kind: "Puzzle",
+    plays: ["Puzzle"],
   },
   {
     id: "playoff-run",
@@ -328,7 +339,7 @@ const GAUNTLET_COLUMNS = [{ label: "Streak", title: "Best streak" }];
 
 /** Every board has column names: its own, or Rating (Streak for Gauntlet). */
 const columnsFor = (modeId: string) =>
-  STAT_COLUMNS[modeId] ?? (modeId === "gauntlet" ? GAUNTLET_COLUMNS : RATING_COLUMNS);
+  STAT_COLUMNS[modeId] ?? (modeId === "gauntlet" || modeId === "higher-lower" ? GAUNTLET_COLUMNS : RATING_COLUMNS);
 
 /** The vs CPU page's remembered level (app/play/cpu). */
 const CPU_LEVEL_KEY = "cgm-cpu-difficulty";
@@ -349,6 +360,7 @@ const GROUP_LOBBY: Record<string, "gauntlet"> = {
 /** What each board ranks by; every other mode ranks by rating. */
 const STANDINGS_LABEL: Record<string, string> = {
   gauntlet: "best streak",
+  "higher-lower": "best streak",
   "playoff-run": "deepest runs",
 };
 
@@ -662,7 +674,7 @@ export default function AlternativeModes() {
                             {cell.text}
                           </span>
                         ))
-                      ) : mode.id === "gauntlet" && row.best_streak != null ? (
+                      ) : (mode.id === "gauntlet" || mode.id === "higher-lower") && row.best_streak != null ? (
                         <span className="w-12 shrink-0 text-center font-mono text-xs font-bold text-brand-400 sm:w-14">
                           <Icon name="local_fire_department" /> {row.best_streak}
                         </span>
@@ -807,6 +819,7 @@ function loadStandings(modeId: string, ahead = false): Promise<ModeLeaderRow[]> 
 async function fetchModeLeaderboard(modeId: string): Promise<ModeLeaderRow[]> {
   if (!supabase) return [];
   if (modeId === "gauntlet") return fetchGauntletStreaks();
+  if (modeId === "higher-lower") return fetchHigherLowerStreaks();
   // Playoff: titles, then finals, semis and runs as tiebreakers
   if (modeId === "playoff-run") return fetchPlayoffStandings();
   // The Cut is rated as "gauntlet" (group_matches.mode); the rest by their own id.
@@ -829,6 +842,23 @@ async function fetchGauntletStreaks(): Promise<ModeLeaderRow[]> {
     net_wins: r.wins - r.losses,
     best_streak: r.rank[0],
   }));
+  return withProfiles(top);
+}
+
+/** Higher or Lower's board: each GM's best streak. */
+async function fetchHigherLowerStreaks(): Promise<ModeLeaderRow[]> {
+  if (!supabase) return [];
+  const { data, error } = await supabase
+    .from("higher_lower_runs")
+    .select("user_id, streak")
+    .order("streak", { ascending: false })
+    .limit(500);
+  if (error) console.error("Higher or Lower standings:", error.message);
+  const best = new Map<string, number>();
+  for (const r of data ?? []) if (!best.has(r.user_id as string)) best.set(r.user_id as string, r.streak as number);
+  const top = Array.from(best.entries())
+    .slice(0, 10)
+    .map(([user_id, streak]) => ({ user_id, wins: 0, losses: 0, net_wins: 0, best_streak: streak }));
   return withProfiles(top);
 }
 
