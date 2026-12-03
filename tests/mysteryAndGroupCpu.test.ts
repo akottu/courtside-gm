@@ -390,7 +390,7 @@ test("A sharp CPU skips the tier when every player who could be up is rated abou
 });
 
 test("A sharp CPU pays for the exact rating only on a player in the pool's top tier", () => {
-  // #1 Picks runs from busts to ten Diamonds spread enough (95 to 99) that the tier and
+  // #1 Picks runs from busts to seven Diamonds spread enough (95 to 98) that the tier and
   // then the exact rating are worth knowing. Two spots open with $25: money for both
   // hints. (Re-picked 2026-12-02: season versions bunched most pools' top tiers too close
   // together for the exact rating to be worth $3; this one has one season per player.)
@@ -400,7 +400,10 @@ test("A sharp CPU pays for the exact rating only on a player in the pool's top t
   const s0 = mysteryDraft("m-top", "legend", category);
   const filled = pool.slice(0, 3).map((p) => entry(p));
   const s = { ...s0, cpuRoster: [...filled, null, null] };
-  const best = getTier(pool[pool.length - 1].rating).name;
+  // The pool's top tier whose ratings differ: its 99s (Galaxy) are all one rating, so the
+  // tier hint already says how good they are.
+  const ratingsIn = (name: string) => new Set(pool.filter((p) => getTier(p.rating).name === name).map((p) => p.rating));
+  const best = TIERS.find((t) => ratingsIn(t.name).size >= 2)!.name;
   let ratingBought = 0;
   for (const p of pool.slice(3)) {
     const hints = withSeed(`m-top-${p.id}`, () => chooseHints({ ...s, currentPlayer: p }, "cpu", 1, () => 0.5));

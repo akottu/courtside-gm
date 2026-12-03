@@ -1,5 +1,5 @@
 /**
- * The color band a player's rating falls in. Six metals for NBA seasons (Iron
+ * The color band a player's rating falls in. Seven metals for NBA seasons (Iron
  * for the 50s and early 60s: bench seasons, cameos), and below 50, where the
  * celebrities, rappers and movie characters sit, four plain matte colors:
  * no shine and no bright highlight, so they never look like a prize.
@@ -17,13 +17,23 @@ export interface Tier {
 }
 
 // Fewest players at the top, most in the middle. Each band is its own hue
-// family (prismatic violet, teal, gold, silver, copper, gunmetal; then matte
+// family (deep galaxy, prismatic violet, teal, gold, silver, copper, gunmetal; then matte
 // blue, green, red, pink) so no two look alike.
 export const TIERS: Tier[] = [
   {
+    // Only five players ever reach it (best seasons of Jordan, Kareem, Duncan,
+    // LeBron and Jokic), so it's saturated and dark where Diamond is pale.
+    name: "Galaxy",
+    min: 99,
+    max: 100,
+    color: "#C026D3",
+    stops: ["#2E1065", "#7C3AED", "#EC4899", "#FDE68A", "#22D3EE", "#6366F1", "#2E1065"],
+    shine: true,
+  },
+  {
     name: "Diamond",
     min: 95,
-    max: 100,
+    max: 98,
     color: "#D8B4FE",
     stops: ["#A78BFA", "#F0ABFC", "#FFFFFF", "#67E8F9", "#C4B5FD", "#A78BFA"],
     shine: true,

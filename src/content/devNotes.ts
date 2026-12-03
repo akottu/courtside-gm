@@ -95,6 +95,10 @@ export const DEV_NOTES: DevNote[] = [
     ],
     changed: [
       [
+        "Galaxy, for 99s",
+        "A 99 now has its own color, Galaxy, above Diamond (now 95 to 98). Only five players ever reach it: Michael Jordan, Kareem Abdul-Jabbar, Tim Duncan, LeBron James and Nikola Jokic, each in his best season.",
+      ],
+      [
         "More rating colors",
         "Iron now covers ratings 50 to 64, where bench seasons and cameos sit. Below 50, celebrities, rappers and movie characters get their own colors: Sapphire for 45 to 49, Jade for 40 to 44, Ruby for 35 to 39 and Quartz below that, in plain matte colors so they never look like a prize. Diamond is now prismatic so it never looks like Silver.",
       ],
