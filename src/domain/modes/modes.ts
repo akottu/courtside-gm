@@ -227,9 +227,18 @@ export const CPU_RATED_MODES = [
   { id: "falling-price", name: "Falling Price", short: "Falling", emoji: "⌛", color: ALT_MODE_COLOR },
 ] as const;
 
-/** Solo puzzles with a rating (src/domain/modes/perfectPuzzles): you against the puzzle. */
+/** Solo modes with their own rating: Gauntlet's rounds against each CPU level, and Beat the Number's daily puzzle. */
+export const SOLO_RATED_MODES = [
+  { id: "solo-gauntlet", name: "Gauntlet", short: "Gauntlet", emoji: "🔥", color: SOLO_MODE_COLOR },
+  { id: "beat-the-number", name: "Beat the Number", short: "Beat #", emoji: "⛳", color: SOLO_MODE_COLOR },
+] as const;
+
+/** Puzzles with a rating (src/domain/modes/perfectPuzzles, dailyRatings): you against each day's puzzle. */
 export const PUZZLE_RATED_MODES = [
   { id: "perfect-team", name: "Perfect Team", short: "Perfect", emoji: "🧩", color: PUZZLE_MODE_COLOR },
+  { id: "higher-lower", name: "Higher or Lower", short: "Hi/Lo", emoji: "↕️", color: PUZZLE_MODE_COLOR },
+  { id: "starting-grid", name: "Starting Five Grid", short: "Grid", emoji: "🔳", color: PUZZLE_MODE_COLOR },
+  { id: "connections", name: "Connections", short: "Connect", emoji: "🪢", color: PUZZLE_MODE_COLOR },
 ] as const;
 
 /** Short names for the rating boards, where a mode's full name is too long. */
@@ -249,6 +258,7 @@ export const RATING_BOARDS: { id: string; name: string; short: string; emoji: st
   })),
   ...CPU_RATED_MODES,
   ...GROUP_RATED_MODES,
+  ...SOLO_RATED_MODES,
   ...PUZZLE_RATED_MODES,
 ];
 

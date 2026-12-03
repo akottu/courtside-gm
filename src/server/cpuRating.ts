@@ -34,6 +34,8 @@ const RATED: Record<string, string> = {
   "package-deal": "package-deal",
   "falling-price": "falling-price",
   downhill: "downhill",
+  // Solo Gauntlet: each round is a game against that round's CPU level. ("gauntlet" is The Cut's group rating.)
+  gauntlet: "solo-gauntlet",
 };
 
 interface GameRow {
@@ -144,7 +146,8 @@ export async function rateCpuGame(
 }
 
 /** The alternative modes' game rows that count toward a rating (Standard is left as it was). */
-const ALT_RATED_MODES = Object.keys(RATED).filter((m) => m !== "cpu" && m !== "standard");
+// Not Gauntlet: its old rounds weren't all against a Starter, so they're left unrated.
+const ALT_RATED_MODES = Object.keys(RATED).filter((m) => m !== "cpu" && m !== "standard" && m !== "gauntlet");
 
 /**
  * Games in the alternative modes saved before they were rated (or by bots)

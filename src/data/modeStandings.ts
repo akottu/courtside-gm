@@ -1,7 +1,7 @@
 /**
- * Each mode's standings, read from Supabase: the top GMs by rating, or by
- * Gauntlet's longest streak, Higher or Lower's best streak and Playoff Run's
- * titles. Shown by the modes list and the New game screen.
+ * Each mode's standings, read from Supabase: the top GMs by rating (every
+ * puzzle included), or by Gauntlet's longest streak and Playoff Run's titles
+ * (the boards those two pay by). Shown by the modes list and the New game screen.
  */
 import { gauntletStreakBoard, playoffRunBoard, type BoardGame } from "@/domain/progression/modeBoards";
 import { activeSince, ratingBoard, type RatingStanding } from "@/domain/progression/ratingPay";
@@ -35,7 +35,6 @@ export interface StatCell {
 export async function fetchModeLeaderboard(modeId: string): Promise<ModeLeaderRow[]> {
   if (!supabase) return [];
   if (modeId === "gauntlet") return fetchGauntletStreaks();
-  if (modeId === "higher-lower") return fetchHigherLowerStreaks();
   // Playoff: titles, then finals, semis and runs as tiebreakers
   if (modeId === "playoff-run") return fetchPlayoffStandings();
   // The Cut is rated as "gauntlet" (group_matches.mode); the rest by their own id.
@@ -58,23 +57,6 @@ async function fetchGauntletStreaks(): Promise<ModeLeaderRow[]> {
     net_wins: r.wins - r.losses,
     best_streak: r.rank[0],
   }));
-  return withProfiles(top);
-}
-
-/** Higher or Lower's board: each GM's best streak. */
-async function fetchHigherLowerStreaks(): Promise<ModeLeaderRow[]> {
-  if (!supabase) return [];
-  const { data, error } = await supabase
-    .from("higher_lower_runs")
-    .select("user_id, streak")
-    .order("streak", { ascending: false })
-    .limit(500);
-  if (error) console.error("Higher or Lower standings:", error.message);
-  const best = new Map<string, number>();
-  for (const r of data ?? []) if (!best.has(r.user_id as string)) best.set(r.user_id as string, r.streak as number);
-  const top = Array.from(best.entries())
-    .slice(0, 10)
-    .map(([user_id, streak]) => ({ user_id, wins: 0, losses: 0, net_wins: 0, best_streak: streak }));
   return withProfiles(top);
 }
 

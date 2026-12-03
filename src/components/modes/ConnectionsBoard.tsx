@@ -6,6 +6,8 @@ import CopyFallback from "@/components/ui/CopyFallback";
 import { PoolMark } from "@/components/ui/TeamBadge";
 import { trackShare } from "@/data/track";
 import { useConnections } from "@/hooks/useConnections";
+import { useAuth } from "@/hooks/AuthContext";
+import PuzzleRatingNote from "./PuzzleRatingNote";
 import { useCopyToClipboard } from "@/hooks/useCopyToClipboard";
 import { CONNECTION_MISTAKES, connectionsShare, GROUP_SIZE, type ConnectionGroup } from "@/domain/modes/connections";
 import { playerDirectory } from "@/domain/modes/startingGrid";
@@ -17,6 +19,7 @@ const LEVEL_COLORS = ["#facc15", "#4ade80", "#60a5fa", "#c084fc"];
 /** Connections: sixteen players, pick four that share a pool, four mistakes allowed. */
 export default function ConnectionsBoard({ daily }: { daily: boolean }) {
   const c = useConnections(daily);
+  const { signInWithGoogle } = useAuth();
   const { copy, copied, failed } = useCopyToClipboard();
   const names = useMemo(() => new Map(playerDirectory().map((p) => [p.id, p.name])), []);
   if (!c.puzzle || !c.state) return <div className="min-h-[420px]" />;
@@ -87,6 +90,9 @@ export default function ConnectionsBoard({ daily }: { daily: boolean }) {
             </Link>
             .
           </p>
+          {daily && (
+            <PuzzleRatingNote attempt={c.rating} signedIn={c.signedIn} onSignIn={() => void signInWithGoogle()} />
+          )}
           <div className="flex flex-wrap justify-center gap-2">
             <button
               onClick={() => {

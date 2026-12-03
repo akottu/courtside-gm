@@ -77,7 +77,7 @@ Who writes, in the tables below: **Server** = API routes and server modules with
 |---|---|---|---|
 | `ratings` | A player's rating per mode (`format` holds the mode id), with wins and losses. PK (`user_id`, `format`) | Server, through `bump_rating()` | Everyone |
 | `cpu_ratings` | Each CPU level's rating per mode. PK (`mode`, `tier`). Starting values in `seed/` | Server, through `bump_cpu_rating()` | Everyone |
-| `puzzle_ratings` | Each Perfect Team puzzle's rating and its solvers' wins, draws and losses. PK `puzzle_id` (`d~<day>` or `<pool>~<n>`). A row appears when the puzzle is first offered or played | Server (`src/server/perfectPuzzles.ts`), through `record_puzzle_attempt()` | Server only |
+| `puzzle_ratings` | Each rated puzzle's rating (Perfect Team's, and the other daily puzzles' as `<format>:<day>`) and its solvers' wins, draws and losses. PK `puzzle_id` (`d~<day>` or `<pool>~<n>`). A row appears when the puzzle is first offered or played | Server (`src/server/perfectPuzzles.ts`), through `record_puzzle_attempt()` | Server only |
 | `puzzle_attempts` | A player's rated attempt at a puzzle (the first only): picks, score, result, rating change. PK (`user_id`, `puzzle_id`); FK `user_id` → `profiles` (cascade) | Server, through `record_puzzle_attempt()` | Server only |
 | `higher_lower_runs` | Higher or Lower's finished runs: streak, seed, whether it was the day's run (one counted a player a day). FK `user_id` → `profiles` (cascade) | Server (`/api/higher-lower`, replaying the guesses) | Everyone (the best-streak board) |
 | `beat_number_results` | Beat the Number: each player's one try at a day's puzzle (picks, cost, won, series, par). PK (`day`, `user_id`); FK `user_id` → `profiles` (cascade) | Server (`/api/beat-the-number`, replaying the picks) | Everyone, through `get_beat_number_board()` |
@@ -164,6 +164,7 @@ Server writes (`src/server/franchiseServer.ts`, `/api/franchise`); everyone read
 | `bump_rating(user, format, change, won)` | Change a player's rating in one statement | Server |
 | `bump_cpu_rating(mode, tier, change, won)` | Change a CPU level's rating in one statement | Server |
 | `record_puzzle_attempt(user, puzzle, picks, score, result, rating_before, change, puzzle_start, puzzle_before, puzzle_change)` | Record a player's first attempt at a Perfect Team puzzle and move their `perfect-team` rating and the puzzle's, together; false if they already have one | Server |
+| `record_rated_puzzle(format, user, puzzle, picks, score, result, rating_before, change, puzzle_start, puzzle_before, puzzle_change)` | The same for the other daily puzzles (Beat the Number, Starting Five Grid, Connections, Higher or Lower; ids `<format>:<day>`), moving the player's rating in `format` | Server |
 | `peek_match(id)`, `peek_group(id)` | A waiting match or group, for the join screen | Everyone |
 | `find_by_code(code)` | Join code → waiting group or match | Everyone |
 | `is_group_member(match)` | Is the caller seated in this group? (used by policies) | Everyone (answers for the caller) |

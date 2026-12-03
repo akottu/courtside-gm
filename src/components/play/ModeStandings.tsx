@@ -30,12 +30,11 @@ const GAUNTLET_COLUMNS = [{ label: "Streak", title: "Best streak" }];
 
 /** Every board has column names: its own, or Rating (Streak for Gauntlet). */
 const columnsFor = (modeId: string) =>
-  STAT_COLUMNS[modeId] ?? (modeId === "gauntlet" || modeId === "higher-lower" ? GAUNTLET_COLUMNS : RATING_COLUMNS);
+  STAT_COLUMNS[modeId] ?? (modeId === "gauntlet" ? GAUNTLET_COLUMNS : RATING_COLUMNS);
 
 /** What each board ranks by; every other mode ranks by rating. */
 export const STANDINGS_LABEL: Record<string, string> = {
   gauntlet: "best streak",
-  "higher-lower": "best streak",
   "playoff-run": "deepest runs",
 };
 
@@ -129,7 +128,7 @@ export default function ModeStandings({ modeId }: { modeId: string }) {
                         {cell.text}
                       </span>
                     ))
-                  ) : (mode.id === "gauntlet" || mode.id === "higher-lower") && row.best_streak != null ? (
+                  ) : mode.id === "gauntlet" && row.best_streak != null ? (
                     <span className="w-12 shrink-0 text-center font-mono text-xs font-bold text-brand-400 sm:w-14">
                       <Icon name="local_fire_department" /> {row.best_streak}
                     </span>

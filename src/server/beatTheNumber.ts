@@ -6,7 +6,9 @@ import "server-only";
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { dailyBeatId, makeBeatPuzzle, playBeat } from "@/domain/modes/beatTheNumber";
+import { beatResult } from "@/domain/modes/dailyRatings";
 import { HttpError } from "./apiServer";
+import { rateDailyPuzzle, type DailyRating } from "./dailyRatings";
 
 export interface BeatRecord {
   won: boolean;
@@ -15,6 +17,8 @@ export interface BeatRecord {
   seriesResult: string;
   /** False when the player had already played today: the first try is the one kept. */
   counted: boolean;
+  /** The day's puzzle as a rated game: at or under par wins, up to 3 over draws (null if rating failed). */
+  rating: DailyRating | null;
 }
 
 /** Plays the picks against today's puzzle and keeps the first try. */
@@ -37,5 +41,15 @@ export async function recordBeat(
     )
     .select("day");
   if (error) throw new Error(`beat_number_results: ${error.message}`);
-  return { won: result.won, cost: result.cost, par: puzzle.par, seriesResult, counted: (data ?? []).length > 0 };
+  const counted = (data ?? []).length > 0;
+  // The try is kept whatever happens to the rating, so a rating failure is logged, not thrown.
+  const rating = await rateDailyPuzzle(db, userId, "beat-the-number", day, {
+    picks,
+    score: result.cost,
+    result: beatResult(result.won, result.toPar),
+  }).catch((err: unknown) => {
+    console.warn("[beat-the-number] couldn't rate the try:", err);
+    return null;
+  });
+  return { won: result.won, cost: result.cost, par: puzzle.par, seriesResult, counted, rating };
 }

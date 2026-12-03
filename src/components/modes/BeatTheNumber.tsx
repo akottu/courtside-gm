@@ -11,6 +11,7 @@ import { useBeatTheNumber, type BeatBoardRow } from "@/hooks/useBeatTheNumber";
 import { useCopyToClipboard } from "@/hooks/useCopyToClipboard";
 import { beatShare, BTN_ROSTER, practiceBeatId, toParText } from "@/domain/modes/beatTheNumber";
 import BeatNumberBoard from "./BeatNumberBoard";
+import PuzzleRatingNote from "./PuzzleRatingNote";
 
 /** Beat the Number: today's puzzle (or ?p= a practice one), its result and the day's board. */
 export default function BeatTheNumber() {
@@ -57,6 +58,9 @@ export default function BeatTheNumber() {
                   .join(", ")}.`
               : `No score. Par was $${puzzle.par}: ${puzzle.parPicks.map((p) => p.player.name).join(", ")}.`}
           </p>
+          {g.daily && g.rating.status !== "idle" && (
+            <PuzzleRatingNote attempt={g.rating} signedIn={!!user} onSignIn={() => void signInWithGoogle()} />
+          )}
           {g.daily &&
             (user ? (
               <p className="text-xs text-neutral-500">

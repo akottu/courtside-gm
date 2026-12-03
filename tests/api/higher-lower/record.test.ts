@@ -51,7 +51,10 @@ describe("higher-lower", { concurrency: true }, () => {
     const me = await newSignedInPlayer();
     const res = await record(finished(today(), 6), me);
     assert.equal(res.status, 200);
-    assert.deepEqual(await res.json(), { streak: 6, counted: true, best: 6 });
+    const { rating, ...body } = (await res.json()) as { rating: { rated: boolean; result: number } };
+    assert.deepEqual(body, { streak: 6, counted: true, best: 6 });
+    // The day's run is also a rated game: 6 in a row is a draw (5 to 9).
+    assert.deepEqual([rating.rated, rating.result], [true, 0.5]);
     assert.deepEqual(await runsOf(me.id), [{ daily: true, day: currentDay(), seed: today(), streak: 6 }]);
   });
 
@@ -62,7 +65,8 @@ describe("higher-lower", { concurrency: true }, () => {
       .from("higher_lower_runs")
       .insert({ user_id: me.id, daily: false, day: "2026-01-01", seed: old, streak: 9 });
     if (error) throw new Error(error.message);
-    assert.deepEqual(await (await record(finished(today(), 4), me)).json(), { streak: 4, counted: true, best: 9 });
+    const { rating: _r, ...body } = (await (await record(finished(today(), 4), me)).json()) as { rating: unknown };
+    assert.deepEqual(body, { streak: 4, counted: true, best: 9 });
   });
 
   test("endless runs count every time, and the server scores the guesses, not anything else in the body", async () => {
@@ -101,7 +105,10 @@ describe("higher-lower", { concurrency: true }, () => {
     await record(finished(today(), 7), me);
     const res = await record(finished(today(), 2), me);
     assert.equal(res.status, 200);
-    assert.deepEqual(await res.json(), { streak: 2, counted: false, best: 7 });
+    const { rating, ...body } = (await res.json()) as { rating: { rated: boolean; change: number } };
+    assert.deepEqual(body, { streak: 2, counted: false, best: 7 });
+    // Only the first try moves the rating.
+    assert.deepEqual([rating.rated, rating.change], [false, 0]);
     assert.deepEqual(
       (await runsOf(me.id)).map((r) => r.streak),
       [7],
