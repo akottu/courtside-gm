@@ -18,6 +18,7 @@ import { pickRandomPool } from "@/domain/players/randomPool";
 import { random, seedBrowserGame } from "@/domain/rng";
 import { simulateSeries, teamStrength } from "@/domain/simulation/simulation";
 import { useModeDraft } from "@/hooks/useModeDraft";
+import { useModeWeekRun } from "@/hooks/useModeOfTheWeek";
 import PageSkeleton from "@/components/ui/PageSkeleton";
 import NewGamePerUrl from "@/components/draft/NewGamePerUrl";
 import CenteredMessage from "@/components/ui/CenteredMessage";
@@ -39,7 +40,10 @@ function DeficitInner() {
   const router = useRouter();
   const params = useSearchParams();
   // Custom games vs a CPU pass ?category= and ?diff=; random and Starter otherwise.
-  const DIFFICULTY = parseDifficulty(params.get("diff"), DEFAULT_DIFFICULTY);
+  // Mode of the Week (?week=): its pool, CPU level and seed, the same for everyone.
+  const modeWeek = useModeWeekRun("deficit");
+  const week = modeWeek?.week ?? null;
+  const DIFFICULTY = week?.cpu ?? parseDifficulty(params.get("diff"), DEFAULT_DIFFICULTY);
   const { draft, setDraft, bid, pass, place } = useModeDraft(null);
   const origin = useGameOrigin();
   // Each side's starting money: a coin flip picks who starts short.
@@ -52,8 +56,8 @@ function DeficitInner() {
   useEffect(() => {
     if (initRef.current) return;
     initRef.current = true;
-    seedBrowserGame(`deficit-${Date.now()}`);
-    const requested = params.get("category");
+    seedBrowserGame(week?.seed ?? `deficit-${Date.now()}`);
+    const requested = week?.pool ?? params.get("category");
     const poolId = requested && isValidPoolId(requested) ? requested : pickRandomPool();
     const short = 10 + Math.floor(random("deficit-budget") * 11);
     const userShort = random("deficit-side") < 0.5;
@@ -68,7 +72,7 @@ function DeficitInner() {
         mode: "deficit",
       }),
     );
-  }, [setDraft, params, DIFFICULTY]);
+  }, [week, setDraft, params, DIFFICULTY]);
 
   const done = draft?.phase === "done";
   const series = useMemo(
@@ -148,6 +152,7 @@ function DeficitInner() {
       status={banner}
       save={
         <ModeSaveIndicator
+          modeWeek={modeWeek}
           difficulty={DIFFICULTY}
           params={{
             mode: "deficit",

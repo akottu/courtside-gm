@@ -16,6 +16,7 @@ import { payRatingHour } from "./ratingPay";
 import { backpayBots } from "./botBackpay";
 import { rateOldGames } from "./cpuRating";
 import { payDailyDraft, payWeeklyChallenge } from "./leaderboardPayouts";
+import { payModeWeek } from "./modeWeek";
 import { botDue, botPlan, botRoll, botWindow, BOT_IDS, isBot, onlineBots } from "@/domain/pvp/bots";
 import {
   BOT_DUEL_MODES,
@@ -334,13 +335,18 @@ export async function runBotTick(
   });
 
   // 10. Leaderboards that have closed pay out: yesterday's Daily Draft, last
-  //     week's Weekly Challenge (once each; src/server/leaderboardPayouts).
+  //     week's Weekly Challenge and Mode of the Week (once each;
+  //     src/server/leaderboardPayouts, src/server/modeWeek).
   await step("daily payout", async () => {
     log.push(...(await payDailyDraft(db, new Date(now))));
     return null;
   });
   await step("weekly payout", async () => {
     log.push(...(await payWeeklyChallenge(db, new Date(now))));
+    return null;
+  });
+  await step("mode of the week payout", async () => {
+    log.push(...(await payModeWeek(db, new Date(now))));
     return null;
   });
 

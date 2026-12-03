@@ -1,0 +1,126 @@
+/**
+ * Mode of the Week tries (db/schema/02-games.sql): public.mode_week_entries
+ * and get_mode_week_leaderboard(p_week, p_limit). The server opens and links
+ * tries; the browser reads only its own, and everyone reads the board, which
+ * ranks wins first, then series margin, then final team score. Each test uses
+ * a week id only it uses, inside its own rolled-back transaction.
+ */
+import assert from "node:assert/strict";
+import { randomUUID } from "node:crypto";
+import { after, before, describe, test } from "node:test";
+import type { PGlite, Transaction } from "@electric-sql/pglite";
+import { asCaller, newPlayer, schemaDb } from "../../helpers/db";
+import { asOwner, attempt, insertGame, type GameRow } from "../../helpers/dbTrust/gamesRatingsFranchise";
+
+describe("games/modeWeekEntries", () => {
+  let db: PGlite;
+  before(async () => {
+    db = await schemaDb();
+  });
+  after(() => db.close());
+
+  type BoardRow = { user_id: string; series_result: string; margin: number; team_rating: string };
+  const board = async (tx: Transaction, week: string, limit = 50) =>
+    (await tx.query<BoardRow>("select * from public.get_mode_week_leaderboard($1, $2)", [week, limit])).rows;
+
+  /** A player with a try at `week`: linked to a game when `game` is given, unfinished otherwise. */
+  const tryAt = (tx: Transaction, week: string, game?: Omit<GameRow, "user_id">, player?: string) =>
+    asOwner(tx, async () => {
+      const id = player ?? (await newPlayer(tx));
+      const gameId = game ? await insertGame(tx, { mode: "blacktop", ...game, user_id: id }) : null;
+      await tx.query("insert into public.mode_week_entries (week, user_id, game_id) values ($1, $2, $3)", [
+        week,
+        id,
+        gameId,
+      ]);
+      return id;
+    });
+
+  // ── Happy path ────────────────────────────────────────────────────────────────
+
+  test("a visitor sees the week's tries: wins first, then bigger margin, then higher team score", async () => {
+    const week = `t-${randomUUID()}`;
+    const ids = await asCaller(db, { as: "visitor" }, async (tx) => {
+      const lost = await tryAt(tx, week, { series_result: "4-3", user_won: false, user_avg_rating: 99 });
+      const close = await tryAt(tx, week, { series_result: "4-3", user_won: true, user_avg_rating: 95 });
+      const sweepLow = await tryAt(tx, week, { series_result: "4-0", user_won: true, user_avg_rating: 80 });
+      const sweepHigh = await tryAt(tx, week, { series_result: "4-0", user_won: true, user_avg_rating: 85 });
+      return { lost, close, sweepLow, sweepHigh, rows: await board(tx, week) };
+    });
+    assert.deepEqual(
+      ids.rows.map((r) => [r.user_id, r.margin]),
+      [
+        [ids.sweepHigh, 4],
+        [ids.sweepLow, 4],
+        [ids.close, 1],
+        [ids.lost, -1],
+      ],
+    );
+  });
+
+  test("a player reads their own try, unfinished ones included", async () => {
+    const week = `t-${randomUUID()}`;
+    const me = await newPlayer(db);
+    const rows = await asCaller(db, { as: "player", userId: me }, async (tx) => {
+      await tryAt(tx, week, undefined, me);
+      await tryAt(tx, week.replace("t-", "u-"), { series_result: "4-1" }); // someone else's
+      return (await tx.query("select week, game_id from public.mode_week_entries")).rows;
+    });
+    assert.deepEqual(rows, [{ week, game_id: null }]);
+  });
+
+  // ── Sad path ──────────────────────────────────────────────────────────────────
+
+  test("an unfinished try and another week's try aren't on the board", async () => {
+    const week = `t-${randomUUID()}`;
+    const { finished, rows } = await asCaller(db, { as: "visitor" }, async (tx) => {
+      await tryAt(tx, week);
+      await tryAt(tx, `t-${randomUUID()}`, { series_result: "4-0" });
+      const finished = await tryAt(tx, week, { series_result: "4-2" });
+      return { finished, rows: await board(tx, week) };
+    });
+    assert.deepEqual(
+      rows.map((r) => r.user_id),
+      [finished],
+    );
+  });
+
+  test("a visitor reads no tries", async () => {
+    const week = `t-${randomUUID()}`;
+    const err = await asCaller(db, { as: "visitor" }, async (tx) => {
+      await tryAt(tx, week, { series_result: "4-1" });
+      return attempt(tx, "select week from public.mode_week_entries where week = $1", [week]);
+    });
+    assert.match(err ?? "", /permission denied/);
+  });
+
+  // ── Invalid ───────────────────────────────────────────────────────────────────
+
+  test("a player can't open, link or change a try from the browser", async () => {
+    const week = `t-${randomUUID()}`;
+    const me = await newPlayer(db);
+    const errors = await asCaller(db, { as: "player", userId: me }, async (tx) => {
+      await tryAt(tx, week, undefined, me);
+      return [
+        await attempt(tx, "insert into public.mode_week_entries (week, user_id) values ($1, $2)", [
+          `t-${randomUUID()}`,
+          me,
+        ]),
+        await attempt(tx, "update public.mode_week_entries set started_at = now() where week = $1", [week]),
+        await attempt(tx, "select token from public.mode_week_entries where week = $1", [week]),
+      ];
+    });
+    for (const e of errors) assert.match(e ?? "", /permission denied/);
+  });
+
+  test("one try per player per week", async () => {
+    const week = `t-${randomUUID()}`;
+    const err = await asCaller(db, { as: "visitor" }, async (tx) => {
+      const me = await tryAt(tx, week);
+      return asOwner(tx, () =>
+        attempt(tx, "insert into public.mode_week_entries (week, user_id) values ($1, $2)", [week, me]),
+      );
+    });
+    assert.match(err ?? "", /duplicate key/);
+  });
+});

@@ -12,6 +12,7 @@ import { saveModeGame, type ModeSaveParams } from "@/data/modeSave";
 import { supabase } from "@/data/supabase";
 import { saveLastSetup } from "@/data/lastSetup";
 import { parseDifficulty } from "@/domain/cpu/cpu";
+import type { ModeWeekRun } from "@/hooks/useModeOfTheWeek";
 
 type SaveStatus = "idle" | "saving" | "saved" | "error";
 
@@ -24,6 +25,8 @@ interface ModeSaveIndicatorProps {
   run?: RunSeries[];
   /** Gauntlet: the round this game was (for the level-cleared bonus, checked on the server). */
   gauntletRound?: number;
+  /** Mode of the Week: the try this game is (its token makes it the ranked one). */
+  modeWeek?: ModeWeekRun | null;
 }
 
 /**
@@ -31,7 +34,13 @@ interface ModeSaveIndicatorProps {
  * Saves the game, awards coins, and shows the result — same UX as the standard
  * GameSaveIndicator but without challenge/mission/tournament/streak logic.
  */
-export default function ModeSaveIndicator({ params, difficulty, run, gauntletRound }: ModeSaveIndicatorProps) {
+export default function ModeSaveIndicator({
+  params,
+  difficulty,
+  run,
+  gauntletRound,
+  modeWeek,
+}: ModeSaveIndicatorProps) {
   const { enabled, loading, user, signInWithGoogle } = useAuth();
   const [status, setStatus] = useState<SaveStatus>("idle");
   const [message, setMessage] = useState<string | null>(null);
@@ -40,6 +49,8 @@ export default function ModeSaveIndicator({ params, difficulty, run, gauntletRou
     breakdown: { label: string; amount: number }[];
   } | null>(null);
   const [rating, setRating] = useState<CpuRatingResult | null>(null);
+  // Mode of the Week: whether this game became the ranked try (null until the server says).
+  const [counted, setCounted] = useState<boolean | null>(null);
 
   const paramsRef = useRef(params);
   paramsRef.current = params;
@@ -49,6 +60,8 @@ export default function ModeSaveIndicator({ params, difficulty, run, gauntletRou
   runRef.current = run;
   const roundRef = useRef(gauntletRound);
   roundRef.current = gauntletRound;
+  const weekTokenRef = useRef(modeWeek?.token ?? null);
+  weekTokenRef.current = modeWeek?.token ?? null;
 
   // The home page's Play button repeats this set-up.
   useEffect(() => {
@@ -71,16 +84,19 @@ export default function ModeSaveIndicator({ params, difficulty, run, gauntletRou
         total: number;
         breakdown: { label: string; amount: number }[];
         rating?: CpuRatingResult | null;
+        modeWeek?: boolean;
       }>("/api/games/rewards", {
         gameId: result.id,
         flow: "mode",
         difficulty: diffRef.current,
         ...(runRef.current ? { run: runRef.current } : {}),
         ...(roundRef.current ? { gauntletRound: roundRef.current } : {}),
+        ...(weekTokenRef.current ? { modeWeekToken: weekTokenRef.current } : {}),
       }).then((r) => {
         if (r.ok) {
           setCoinsEarned({ total: r.total, breakdown: r.breakdown });
           setRating(r.rating ?? null);
+          setCounted(r.modeWeek ?? null);
         }
         setStatus("saved");
       });
@@ -169,6 +185,13 @@ export default function ModeSaveIndicator({ params, difficulty, run, gauntletRou
         </div>
       )}
       {rating && <RatingResult rating={rating} />}
+      {modeWeek && (
+        <p className="text-neutral-400">
+          {counted
+            ? "Your Mode of the Week try is in. See where you stand on the home page."
+            : "Practice run: only your first Mode of the Week try is ranked."}
+        </p>
+      )}
     </div>
   );
 }

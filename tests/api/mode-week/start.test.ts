@@ -1,0 +1,75 @@
+/**
+ * Action: a signed-in player starts this week's Mode of the Week draft
+ * (POST /api/mode-week, { week }). The first start opens their ranked try and
+ * hands back its token; any later start is practice (src/server/modeWeek.ts).
+ * Runs against the local Supabase stack: real sign-in, real database, the
+ * real route. The week is the real current one; each test makes its own player.
+ */
+import { before, describe, test } from "node:test";
+import assert from "node:assert/strict";
+import { currentModeWeek, previousModeWeek } from "@/domain/progression/modeOfTheWeek";
+import { newSignedInPlayer, post, useLocalStack, type TestPlayer } from "../../helpers/localSupabase";
+
+const { admin } = useLocalStack();
+let POST: (request: Request) => Promise<Response>;
+before(async () => {
+  ({ POST } = await import("@/app/api/mode-week/route"));
+});
+
+const start = (body: unknown, player: TestPlayer | null) => POST(post("/api/mode-week", body, player));
+const thisWeek = () => currentModeWeek(new Date()).id;
+
+/** Ending state: the player's tries. */
+async function triesOf(id: string) {
+  const { data, error } = await admin.from("mode_week_entries").select("week, token, game_id").eq("user_id", id);
+  if (error) throw new Error(error.message);
+  return data;
+}
+
+describe("mode-week start", { concurrency: true }, () => {
+  // ── Happy path ──────────────────────────────────────────────────────────────
+
+  test("the first start opens the caller's ranked try and returns its token", async () => {
+    const me = await newSignedInPlayer();
+    const res = await start({ week: thisWeek() }, me);
+    assert.equal(res.status, 200);
+    const body = (await res.json()) as { ranked: boolean; token: string };
+    assert.equal(body.ranked, true);
+    assert.deepEqual(await triesOf(me.id), [{ week: thisWeek(), token: body.token, game_id: null }]);
+  });
+
+  // ── Sad path ────────────────────────────────────────────────────────────────
+
+  test("a second start is practice: no token, and the try isn't reopened", async () => {
+    const me = await newSignedInPlayer();
+    const first = (await (await start({ week: thisWeek() }, me)).json()) as { token: string };
+    const res = await start({ week: thisWeek() }, me);
+    assert.equal(res.status, 200);
+    assert.deepEqual(await res.json(), { ranked: false, played: false });
+    assert.deepEqual(
+      (await triesOf(me.id)).map((t) => t.token),
+      [first.token],
+    );
+  });
+
+  test("last week can't be started", async () => {
+    const me = await newSignedInPlayer();
+    const res = await start({ week: previousModeWeek(new Date()).id }, me);
+    assert.equal(res.status, 409);
+    assert.deepEqual(await triesOf(me.id), []);
+  });
+
+  // ── Invalid ─────────────────────────────────────────────────────────────────
+
+  test("signed out is refused", async () => {
+    const res = await start({ week: thisWeek() }, null);
+    assert.equal(res.status, 401);
+  });
+
+  test("a body without a week string is refused", async () => {
+    const me = await newSignedInPlayer();
+    for (const body of [{}, { week: 7 }, { week: "x".repeat(40) }]) {
+      assert.equal((await start(body, me)).status, 400, JSON.stringify(body));
+    }
+  });
+});

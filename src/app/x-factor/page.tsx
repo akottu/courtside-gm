@@ -17,6 +17,7 @@ import { isValidPoolId } from "@/domain/players/pools";
 import { pickRandomPool } from "@/domain/players/randomPool";
 import { seedBrowserGame, withSeed } from "@/domain/rng";
 import { useModeDraft } from "@/hooks/useModeDraft";
+import { useModeWeekRun } from "@/hooks/useModeOfTheWeek";
 import { xfactorSeries } from "@/domain/modes/xfactorSeries";
 import PageSkeleton from "@/components/ui/PageSkeleton";
 import NewGamePerUrl from "@/components/draft/NewGamePerUrl";
@@ -40,19 +41,22 @@ export default function XFactorPage() {
 function XFactorInner() {
   const router = useRouter();
   const params = useSearchParams();
-  const difficulty = parseDifficulty(params.get("diff"), "starter");
+  // Mode of the Week (?week=): its pool, CPU level and seed, the same for everyone.
+  const modeWeek = useModeWeekRun("xfactor");
+  const week = modeWeek?.week ?? null;
+  const difficulty = week?.cpu ?? parseDifficulty(params.get("diff"), "starter");
   const { draft, setDraft, bid, pass, place } = useModeDraft(null);
   const origin = useGameOrigin();
   const seedRef = useRef<string | null>(null);
 
   useEffect(() => {
     if (seedRef.current) return;
-    seedRef.current = `xfactor-${Date.now()}`;
+    seedRef.current = week?.seed ?? `xfactor-${Date.now()}`;
     seedBrowserGame(seedRef.current);
-    const requested = params.get("category");
+    const requested = week?.pool ?? params.get("category");
     const poolId = requested && isValidPoolId(requested) ? requested : pickRandomPool(10);
     setDraft(createSoloModeDraft("xfactor", poolId, difficulty));
-  }, [difficulty, params, setDraft]);
+  }, [week, difficulty, params, setDraft]);
 
   const done = draft?.phase === "done";
   const series = useMemo(() => {
@@ -111,6 +115,7 @@ function XFactorInner() {
         status={banner}
         save={
           <ModeSaveIndicator
+            modeWeek={modeWeek}
             difficulty={difficulty}
             params={{
               mode: "xfactor",

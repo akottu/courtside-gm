@@ -32,6 +32,7 @@ describe("schema/securityRules", () => {
     "find_by_code(text)": "05-groups: a join code → the waiting group or head-to-head match it belongs to",
     "get_challenge_leaderboard(text,integer)": "02-games: weekly challenge, each player's best run of the week",
     "get_leaderboard(integer,integer)": "02-games: classic leaderboard, net wins against the CPU",
+    "get_mode_week_leaderboard(text,integer)": "02-games: Mode of the Week, each player's ranked try",
     "get_profile_by_username(text)": "01-profiles: public profile pages (/u/<username>)",
     "is_group_member(uuid)": "05-groups: the group policies call it (answers for the caller)",
     "peek_group(uuid)": "05-groups: a waiting group and its members, for the join screen",

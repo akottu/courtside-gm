@@ -1,0 +1,101 @@
+"use client";
+
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { fetchModeWeekStandings, fetchMyModeWeek, type ModeWeekRow } from "@/data/modeWeekBoard";
+import { startModeWeekTry } from "@/data/modeWeekStart";
+import { supabase } from "@/data/supabase";
+import { currentModeWeek, openModeWeek, previousModeWeek, type ModeWeek } from "@/domain/progression/modeOfTheWeek";
+import { useAuth } from "./AuthContext";
+
+export type { ModeWeekRow };
+
+/** Standings refresh this often while the week is open. */
+const REFRESH_MS = 30_000;
+
+/**
+ * The home card's state: this week and last, the board of the one shown, and
+ * whether the player has had their ranked try ("none", "started", "played").
+ */
+export function useModeWeekCard(tab: "this" | "last") {
+  const { user } = useAuth();
+  const [now, setNow] = useState(() => new Date());
+  // Ticks the countdown and rolls over to the new week Wednesday night.
+  useEffect(() => {
+    const t = setInterval(() => setNow(new Date()), 60_000);
+    return () => clearInterval(t);
+  }, []);
+  const week = useMemo(() => currentModeWeek(now), [now]);
+  const last = useMemo(() => previousModeWeek(now), [now]);
+  const shown = tab === "this" ? week : last;
+
+  const [boards, setBoards] = useState<Record<string, ModeWeekRow[]>>({});
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    if (!supabase) return;
+    const client = supabase;
+    let active = true;
+    const load = () =>
+      void fetchModeWeekStandings(client, shown.id).then((r) => {
+        if (!active) return;
+        if (r.ok) setBoards((b) => ({ ...b, [shown.id]: r.rows }));
+        setFailed(!r.ok);
+      });
+    load();
+    // A closed week can't change.
+    const t = tab === "this" ? setInterval(load, REFRESH_MS) : null;
+    return () => {
+      active = false;
+      if (t) clearInterval(t);
+    };
+  }, [shown.id, tab]);
+
+  const [mine, setMine] = useState<"none" | "started" | "played" | null>(null);
+  const uid = user?.id ?? null;
+  useEffect(() => {
+    if (!supabase || !uid) return setMine(null);
+    let active = true;
+    void fetchMyModeWeek(supabase, week.id, uid).then((r) => {
+      if (active) setMine(r.ok ? r.status : null);
+    });
+    return () => {
+      active = false;
+    };
+  }, [uid, week.id]);
+
+  return { now, week, last, shown, rows: boards[shown.id] ?? null, failed, mine };
+}
+
+export interface ModeWeekRun {
+  week: ModeWeek;
+  /** True: this draft is the ranked try. False: practice. Null: not known yet (or signed out). */
+  ranked: boolean | null;
+  /** Hand it to the save so the game counts. */
+  token: string | null;
+}
+
+/**
+ * On a mode's page: this week's Mode of the Week, when the page was opened
+ * with its ?week= (null otherwise). Starting it asks the server for the
+ * ranked try; only the first start of the week gets one.
+ */
+export function useModeWeekRun(mode: string): ModeWeekRun | null {
+  const params = useSearchParams();
+  const weekId = params.get("week");
+  // Fixed for the page's life: a draft that runs past the reset stays the week it started in.
+  const [week] = useState(() => openModeWeek(mode, weekId, new Date()));
+  const { user, loading } = useAuth();
+  const [start, setStart] = useState<{ ranked: boolean; token: string | null } | null>(null);
+  const uid = user?.id ?? null;
+  // Asked once per page: a second ask would be told the try is taken (React runs effects twice in development).
+  const asked = useRef(false);
+  useEffect(() => {
+    if (!week || loading || !uid || asked.current) return;
+    asked.current = true;
+    void startModeWeekTry(week.id).then((r) =>
+      setStart(r.ok ? { ranked: r.ranked, token: r.ranked ? r.token : null } : { ranked: false, token: null }),
+    );
+  }, [week, loading, uid]);
+  if (!week) return null;
+  return { week, ranked: start?.ranked ?? (loading || uid ? null : false), token: start?.token ?? null };
+}

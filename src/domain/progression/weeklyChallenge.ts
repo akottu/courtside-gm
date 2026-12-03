@@ -41,14 +41,15 @@ const etParts = new Intl.DateTimeFormat("en-US", {
   weekday: "short",
 });
 
-function eastern(t: number) {
+/** A moment's Eastern calendar date, hour and weekday (0 Sunday). */
+export function eastern(t: number) {
   const parts = Object.fromEntries(etParts.formatToParts(new Date(t)).map((p) => [p.type, p.value]));
   const weekday = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(parts.weekday);
   return { y: Number(parts.year), m: Number(parts.month) - 1, d: Number(parts.day), hour: Number(parts.hour), weekday };
 }
 
 /** The instant of 12:00 AM Eastern on a calendar date (EDT or EST, whichever applies). */
-function easternMidnight(y: number, m: number, d: number): number {
+export function easternMidnight(y: number, m: number, d: number): number {
   for (const offsetHours of [5, 4]) {
     const t = Date.UTC(y, m, d) + offsetHours * 3_600_000;
     const e = eastern(t);

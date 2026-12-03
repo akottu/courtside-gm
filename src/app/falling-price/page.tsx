@@ -18,6 +18,7 @@ import { pickRandomPool } from "@/domain/players/randomPool";
 import { random, seedBrowserGame } from "@/domain/rng";
 import { simulateSeries, teamStrength } from "@/domain/simulation/simulation";
 import { useModeDraft } from "@/hooks/useModeDraft";
+import { useModeWeekRun } from "@/hooks/useModeOfTheWeek";
 import PageSkeleton from "@/components/ui/PageSkeleton";
 import NewGamePerUrl from "@/components/draft/NewGamePerUrl";
 import CenteredMessage from "@/components/ui/CenteredMessage";
@@ -55,7 +56,10 @@ function FallingPriceInner() {
   const router = useRouter();
   const params = useSearchParams();
   // Custom games vs a CPU pass ?category= and ?diff=; random and Starter otherwise.
-  const DIFFICULTY = parseDifficulty(params.get("diff"), DEFAULT_DIFFICULTY);
+  // Mode of the Week (?week=): its pool, CPU level and seed, the same for everyone.
+  const modeWeek = useModeWeekRun("falling-price");
+  const week = modeWeek?.week ?? null;
+  const DIFFICULTY = week?.cpu ?? parseDifficulty(params.get("diff"), DEFAULT_DIFFICULTY);
   const { draft, setDraft, bid, pass, place } = useModeDraft(null);
   const origin = useGameOrigin();
   const initRef = useRef(false);
@@ -64,13 +68,13 @@ function FallingPriceInner() {
   useEffect(() => {
     if (initRef.current) return;
     initRef.current = true;
-    seedBrowserGame(`falling-price-${Date.now()}`);
-    const requested = params.get("category");
+    seedBrowserGame(week?.seed ?? `falling-price-${Date.now()}`);
+    const requested = week?.pool ?? params.get("category");
     const poolId = requested && isValidPoolId(requested) ? requested : pickRandomPool();
     setDraft(
       createModeDraft({ category: poolId, pool: drawPool(poolId), difficulty: DIFFICULTY, mode: "falling-price" }),
     );
-  }, [setDraft, params, DIFFICULTY]);
+  }, [week, setDraft, params, DIFFICULTY]);
 
   const done = draft?.phase === "done";
   const series = useMemo(
@@ -133,6 +137,7 @@ function FallingPriceInner() {
       status={banner}
       save={
         <ModeSaveIndicator
+          modeWeek={modeWeek}
           difficulty={DIFFICULTY}
           params={{
             mode: "falling-price",
