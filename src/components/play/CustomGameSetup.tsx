@@ -104,7 +104,8 @@ export default function CustomGameSetup({ aside }: { aside?: React.ReactNode } =
     isGauntletRoundHours(saved.gauntletHours) ? saved.gauntletHours : DEFAULT_GAUNTLET_ROUND_HOURS,
   );
   const [bidding, setBidding] = useState<Bidding>(saved.bidding ?? "rounds");
-  const [category, setCategory] = useState<string>(saved.category ?? "random");
+  // ?category= (from the New game screen) preselects the pool.
+  const [category, setCategory] = useState<string>(params.get("category") ?? saved.category ?? "random");
   const [target, setTarget] = useState<Target | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);

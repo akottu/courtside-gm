@@ -7,7 +7,7 @@ Don't fix these opportunistically inside unrelated changes; each is fixed in its
 ## Layering (architecture)
 
 - [ ] **UI calls the data layer directly.** 37 files (27 components, 10 pages; down from 47 in Phase 6) import `src/data/` (mostly the Supabase client) instead of going through a hook. They're listed as exceptions in `.eslintrc.json`, so no new ones can be added; remove each from the list as it's fixed. Phases 5–6.
-  Examples: `src/app/group/[id]/page.tsx`, `src/app/play/cpu/page.tsx`, `src/components/play/AlternativeModes.tsx`, `src/components/social/GlobalChat.tsx`, `src/components/results/GameSaveIndicator.tsx`.
+  Examples: `src/app/group/[id]/page.tsx`, `src/app/play/cpu/page.tsx`, `src/components/social/GlobalChat.tsx`, `src/components/results/GameSaveIndicator.tsx`.
 - [ ] **Hooks query Supabase themselves** instead of calling the data layer: `useFriends`, `useChat`, `useNotifications`, `usePresence`, `usePendingChallenges`, `useOnline`, `useWins`, `useCoins`, `useStreak`, `useCpuRatings`, `AuthContext`, `AchievementsContext` (12), and the `matchClient` / `groupClient` hooks. Phase 5.
 - [x] ~~`lib/` mixes every layer~~: split into `src/domain`, `src/server`, `src/data`, `src/hooks`, `src/content` (Phase 4).
 - [x] ~~Server modules without `import "server-only"`~~: every file in `src/server/` has it (Phase 4).
@@ -35,7 +35,7 @@ Don't fix these opportunistically inside unrelated changes; each is fixed in its
 
 - [ ] **Silent failures:** 39 `.catch(() => {})` / empty `catch {}`. Phase 5 (logger) and as files are touched.
 - [ ] **Unstructured logging:** 35 `console.*` calls. Phase 5.
-- [ ] **Very large files:** `src/domain/progression/achievements.ts` (3,810 lines), `src/server/matchServer.ts` (1,161), `src/app/group/[id]/page.tsx` (1,152), `src/app/match/[id]/page.tsx` (967), `src/components/play/AlternativeModes.tsx` (901), `src/server/groupOps.ts` (821), `src/domain/draft/draft.ts` (809), `src/domain/cpu/cpu.ts` (804), `src/domain/progression/missions.ts` (753), `src/app/playoff-run/page.tsx` (719), `src/app/play/cpu/page.tsx` (666), `src/domain/progression/poolUnlocks.ts` (659), `src/components/group/GroupGauntlet.tsx` (623). Phase 5.
+- [ ] **Very large files:** `src/domain/progression/achievements.ts` (3,810 lines), `src/server/matchServer.ts` (1,161), `src/app/group/[id]/page.tsx` (1,152), `src/app/match/[id]/page.tsx` (967), `src/server/groupOps.ts` (821), `src/domain/draft/draft.ts` (809), `src/domain/cpu/cpu.ts` (804), `src/domain/progression/missions.ts` (753), `src/app/playoff-run/page.tsx` (719), `src/app/play/cpu/page.tsx` (666), `src/domain/progression/poolUnlocks.ts` (659), `src/components/group/GroupGauntlet.tsx` (623). Phase 5.
 - [x] ~~Confusing names~~: `weeklyChallenge.ts`, `lineupChallenges.ts`, `draft/DraftBudgetBar.tsx` (Phase 4).
 - [ ] **Eastern-time math repeated:** 9 files compute the Eastern day themselves (`America/New_York`) instead of using `currentDay()`: `weeklyChallenge`, `dailyPoll`, `rewards`, `useStreak`, `funnelReport`, `franchise`, `homeLoaders`, `dailyThemes`, `src/app/api/tournament/route.ts`. Phase 5.
 - [x] ~~Hardcoded rule text~~ in the UI: the tutorial, onboarding, home page and mode tagline read `STARTING_BUDGET`, `ROSTER_SIZE`, `SERIES_GAMES` (Phase 6.9). Still prose: the SEO and link-preview descriptions in `layout.tsx` / `opengraph-image.tsx` ("$25", "five legends").

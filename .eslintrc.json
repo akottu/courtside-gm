@@ -218,7 +218,6 @@
         "src/components/home/HomeSeed.tsx",
         "src/components/home/OnlineNowCard.tsx",
         "src/components/home/PlayCard.tsx",
-        "src/components/play/AlternativeModes.tsx",
         "src/components/play/JoinByCode.tsx",
         "src/components/play/OpenGamesAlert.tsx",
         "src/components/profile/AvatarPicker.tsx",

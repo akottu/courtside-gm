@@ -42,7 +42,7 @@ function RecentChip({ s }: { s: Setup }) {
  * Standard draft on a random pool against a Starter CPU.
  */
 export default function PlayCard() {
-  const { user, signInWithGoogle } = useAuth();
+  const { user } = useAuth();
   const [setup, setSetup] = useState<Omit<LastSetup, "at"> | null>(null);
   const [first, setFirst] = useState(false);
   const [recent, setRecent] = useState<Setup[]>([]);
@@ -145,27 +145,10 @@ export default function PlayCard() {
           </div>
         </div>
       )}
-      <div className="mt-auto grid gap-2 sm:grid-cols-2">
-        {user ? (
-          <>
-            <Link href="/play/cpu" className={btnOutline}>
-              <Icon name="smart_toy" /> Practice vs CPU
-            </Link>
-            <Link href="/play/friends" className={btnOutline}>
-              <Icon name="tune" /> Custom game
-            </Link>
-          </>
-        ) : (
-          <>
-            <Link href="/play/cpu" className={btnOutline}>
-              <Icon name="tune" /> Pick a pool or CPU
-            </Link>
-            <button onClick={() => void signInWithGoogle()} className={btnOutline}>
-              <Icon name="login" /> Sign in to play a friend
-            </button>
-          </>
-        )}
-      </div>
+      {/* Every other way to play (another mode, a friend, online) starts on the New game screen. */}
+      <Link href="/play/new" className={`${btnOutline} mt-auto`}>
+        <Icon name="add" /> New game
+      </Link>
       {!user && (
         <p className="text-sm text-neutral-300">
           No sign-in needed. Sign in to save games, earn coins and play people.
