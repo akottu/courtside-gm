@@ -19,6 +19,7 @@ const EMOJI_ICONS: Record<string, IconName> = {
   "🔥": "local_fire_department",
   "🧩": "extension",
   "↕️": "height",
+  "🔳": "grid_view",
   "🏰": "castle",
   "✂️": "content_cut",
   "📝": "edit_note",

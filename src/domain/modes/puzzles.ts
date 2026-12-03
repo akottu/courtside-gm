@@ -28,4 +28,11 @@ export const PUZZLES: PuzzleInfo[] = [
     icon: "height",
     tagline: "How long can your streak go?",
   },
+  {
+    id: "starting-grid",
+    name: "Starting Five Grid",
+    href: "/grid",
+    icon: "grid_view",
+    tagline: "Nine squares, nine guesses",
+  },
 ];

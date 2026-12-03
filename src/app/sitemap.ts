@@ -41,6 +41,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       "gauntlet",
       "perfect-team",
       "higher-lower",
+      "grid",
       "playoff-run",
       "the-cut",
       "career",

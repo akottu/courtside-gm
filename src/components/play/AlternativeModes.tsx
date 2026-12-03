@@ -182,6 +182,16 @@ const MODES: ModeInfo[] = [
     plays: ["Puzzle"],
   },
   {
+    id: "starting-grid",
+    name: "Starting Five Grid",
+    emoji: "🔳",
+    color: ALT_MODE_COLOR,
+    href: "/grid",
+    tagline: "A player in both pools for each square · a new grid every day",
+    kind: "Puzzle",
+    plays: ["Puzzle"],
+  },
+  {
     id: "playoff-run",
     name: "Playoff Run",
     emoji: "🏆",
