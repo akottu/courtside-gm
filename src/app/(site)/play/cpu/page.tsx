@@ -45,12 +45,8 @@ const CPU_MODES: { id: string; tagline: string }[] = [
     id: m.id as string,
     tagline: m.id === "standard" ? "5 slots · $25 each · best-of-7" : m.tagline,
   })),
-  // Modes you can only play against the CPU so far.
-  { id: "second-price", tagline: "Top bid wins, but pays the runner-up's bid" },
-  { id: "sealed-list", tagline: "Hand in every bid before it starts, then watch it play out" },
-  { id: "package-deal", tagline: "One bid buys a pair · six become your best five" },
+  // Played only against the CPU: the price ticks down live, so it needs both GMs there at once.
   { id: "falling-price", tagline: "The price ticks down live · first to grab him gets him" },
-  { id: "downhill", tagline: "Every bid must be lower than your last one" },
 ];
 type CpuModeId = (typeof CPU_MODES)[number]["id"];
 

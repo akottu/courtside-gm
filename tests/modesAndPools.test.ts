@@ -48,7 +48,11 @@ import {
   simulateMatchSeries,
   startingBudgets,
   SUNK_COST_BUDGET,
+  type GameModeId,
 } from "@/domain/modes/modes";
+import { expandPackageRoster } from "@/domain/modes/packageDeal";
+import { simulateSeries, teamStrength } from "@/domain/simulation/simulation";
+import { chemistryBoost } from "@/domain/draft/chemistry";
 import { allPoolIds, drawPool, getPool, isValidPoolId, poolName, poolSize } from "@/domain/players/pools";
 import { pickRandomPool, viablePools } from "@/domain/players/randomPool";
 import { POOL_GROUPS } from "@/domain/players/poolGroups";
@@ -321,7 +325,7 @@ test("Modes: isGameMode rejects anything that isn't a rated mode id", () => {
     "pvp_live",
     "gauntlet",
     "playoff-run",
-    "second-price",
+    "falling-price",
     null,
     undefined,
     3,
@@ -390,7 +394,8 @@ test("Modes: Deficit's short budget is $10 to $20, and seeded", () => {
 test("Modes: a match draft draws the mode's pool size and budget, and Deficit shorts exactly one side", () => {
   for (const m of GAME_MODES) {
     const d = withSeed(`match-${m.id}`, () => createMatchDraft(m.id, DEFAULT_POOL));
-    assert.equal(d.pool.length, m.poolSize, m.id);
+    // Package Deal's poolSize is players; its board is those players in pairs.
+    assert.equal(d.pool.length, m.id === "package-deal" ? m.poolSize / 2 : m.poolSize, m.id);
     assert.equal(new Set(d.pool.map((p) => p.id)).size, d.pool.length, `${m.id}: no player twice`);
     assert.deepEqual(d.humans, ["user", "cpu"]);
     const budgets = startingBudgets(d);
@@ -402,6 +407,41 @@ test("Modes: a match draft draws the mode's pool size and budget, and Deficit sh
       assert.deepEqual(budgets, { user: m.budget, cpu: m.budget }, m.id);
     }
   }
+});
+
+test("Modes: the four modes that left CPU-only play head-to-head by their own rules", () => {
+  const draft = (id: GameModeId) => withSeed(`h2h-${id}`, () => createMatchDraft(id, DEFAULT_POOL));
+  assert.equal(draft("second-price").secondPrice, true);
+  assert.deepEqual(draft("downhill").downhill, { user: null, cpu: null });
+  assert.equal(gameMode("sealed-list").sealedOnly, true, "Sealed List is only ever sealed lists");
+  assert.equal(gameMode("downhill").sealed, false, "a list can't know Downhill's cap");
+  const pkg = draft("package-deal");
+  assert.ok(pkg.packages && pkg.pool.every((p) => pkg.packages![p.id]?.length === 2), "every board entry is a pair");
+  // None of the others carries another mode's rule.
+  const std = draft("standard");
+  assert.equal(std.secondPrice, undefined);
+  assert.equal(std.downhill, undefined);
+  assert.equal(std.packages, undefined);
+});
+
+test("Modes: Package Deal head-to-head plays each side's best five and rates them that way", () => {
+  const d = withSeed("h2h-pkg", () => createMatchDraft("package-deal", DEFAULT_POOL));
+  const [a, b, c, x, y, z] = d.pool;
+  const done = {
+    ...d,
+    userRoster: [entry(a, 5), entry(b, 5), entry(c, 5)],
+    cpuRoster: [entry(x, 5), entry(y, 5), entry(z, 5)],
+  };
+  const five = expandPackageRoster(done, done.userRoster).roster;
+  assert.equal(five.filter(Boolean).length, 5, "six players, the weakest fit cut");
+  assert.equal(
+    modeStrength("package-deal", done.userRoster, DEFAULT_POOL, 0, done.packages),
+    teamStrength(five) + chemistryBoost(five, DEFAULT_POOL),
+  );
+  const series = withSeed("h2h-pkg-series", () => simulateMatchSeries("package-deal", done));
+  const theirs = expandPackageRoster(done, done.cpuRoster).roster;
+  const direct = withSeed("h2h-pkg-series", () => simulateSeries(five, theirs, DEFAULT_POOL, "pvp"));
+  assert.deepEqual(series, direct, "the series is the two best fives");
 });
 
 test("Modes: a solo mode draft is the match draft against the CPU at the chosen level", () => {

@@ -188,7 +188,7 @@ const MODES: ModeInfo[] = [
     href: "/sealed-list",
     tagline: "Hand in every bid before it starts · then watch it play out",
     kind: "1v1",
-    plays: ["CPU"],
+    plays: EVERYWHERE,
   },
   {
     id: "second-price",
@@ -198,7 +198,7 @@ const MODES: ModeInfo[] = [
     href: "/second-price",
     tagline: "Top bid wins, but pays the runner-up's bid",
     kind: "1v1",
-    plays: ["CPU"],
+    plays: EVERYWHERE,
   },
   {
     id: "falling-price",
@@ -218,7 +218,7 @@ const MODES: ModeInfo[] = [
     href: "/package-deal",
     tagline: "Players come up in pairs · one bid buys both · your worst one is cut",
     kind: "1v1",
-    plays: ["CPU"],
+    plays: EVERYWHERE,
   },
   {
     id: "downhill",
@@ -228,7 +228,7 @@ const MODES: ModeInfo[] = [
     href: "/downhill",
     tagline: "Every bid must be lower than your last one",
     kind: "1v1",
-    plays: ["CPU"],
+    plays: EVERYWHERE,
   },
   // Coming soon.
   {

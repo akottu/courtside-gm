@@ -24,6 +24,8 @@ interface SealedListFormProps {
   budget?: number;
   /** Players you need (the mode's roster size). */
   rosterSize?: number;
+  /** Second Price: the winner pays the other bid, not their own. */
+  secondPrice?: boolean;
 }
 
 /**
@@ -43,6 +45,7 @@ export default function SealedListForm({
   initialBids,
   budget = STARTING_BUDGET,
   rosterSize = 5,
+  secondPrice = false,
 }: SealedListFormProps) {
   const [lines, setLines] = useState<Record<number, Line>>(() => {
     if (initialBids && initialBids.length > 0) {
@@ -84,9 +87,9 @@ export default function SealedListForm({
         ) : (
           <>
             Bid on every player at once. They come up{" "}
-            <span className="font-semibold text-neutral-200">top to bottom</span>; higher bid wins and pays their bid.
-            If a player comes up and you can&rsquo;t afford what you listed, that bid is dropped. {tieRule} You need{" "}
-            {rosterSize} players and have ${budget}.
+            <span className="font-semibold text-neutral-200">top to bottom</span>; higher bid wins and pays{" "}
+            {secondPrice ? "the other bid" : "their bid"}. If a player comes up and you can&rsquo;t afford what you
+            listed, that bid is dropped. {tieRule} You need {rosterSize} players and have ${budget}.
           </>
         )}
       </div>

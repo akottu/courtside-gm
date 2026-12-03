@@ -44,7 +44,10 @@ create table if not exists public.matches (
 -- Head-to-head modes (src/domain/modes/modes.ts GAME_MODES).
 alter table public.matches drop constraint if exists matches_mode_valid;
 alter table public.matches add constraint matches_mode_valid check (
-  mode is null or mode in ('standard', 'blacktop', 'full-gm', 'deficit', 'mystery', 'nomination', 'sunk-cost', 'xfactor')
+  mode is null or mode in (
+    'standard', 'blacktop', 'full-gm', 'deficit', 'mystery', 'nomination', 'sunk-cost', 'xfactor',
+    'sealed-list', 'second-price', 'package-deal', 'downhill'
+  )
 );
 
 create index if not exists matches_host_idx on public.matches (host_id, last_move_at desc);

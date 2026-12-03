@@ -25,6 +25,10 @@ export const DEV_NOTES: DevNote[] = [
     headline: "Coins every hour for the top rated, Standard pays double, and livelier AI GMs.",
     added: [
       [
+        "Four more modes online",
+        "Sealed List, Second Price, Package Deal and Downhill now play with friends and online, not just against the CPU, and count toward the same ratings. Falling Price stays CPU only: its price ticks down live.",
+      ],
+      [
         "Save your draft as a video",
         "After a series, tap Share, then Make a video for your story: a short vertical clip of your starting five, every game of the series and the result, ready for Instagram, TikTok or Snapchat.",
       ],

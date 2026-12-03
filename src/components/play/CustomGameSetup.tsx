@@ -147,10 +147,12 @@ export default function CustomGameSetup({ aside }: { aside?: React.ReactNode } =
   const vsCpu = !isGroup && opponent === "cpu";
   // A Playoff Run drafts every GM from one pool; Gauntlet rounds are 1v1 drafts.
   const minPlayers = isGroup && !isGauntlet ? groupSize * 5 : (def?.poolSize ?? 10);
-  const canSeal = (isGroup && !isGauntlet) || (def?.sealed ?? false);
+  // Sealed List is only ever sealed lists, so there's no bidding style to pick.
+  const sealedOnly = def?.sealedOnly ?? false;
+  const canSeal = !sealedOnly && ((isGroup && !isGauntlet) || (def?.sealed ?? false));
   // New games are always async (a day a move). Live games still work, and old
   // ones still show, but there aren't enough people on at once for a shot clock.
-  const format = !isGauntlet && canSeal ? bidding : "rounds";
+  const format = sealedOnly ? "sealed" : !isGauntlet && canSeal ? bidding : "rounds";
 
   function remember(next: Partial<Saved>) {
     try {

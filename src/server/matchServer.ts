@@ -524,7 +524,11 @@ export async function handleMatch(
         throw new HttpError(400, `${poolName(category)} is too small for ${mode.name}.`);
       if (!randomPool && !(await canUserPlayPool(db, userId, category)))
         throw new HttpError(403, "You haven't unlocked that pool yet.");
-      const format = body.format === "rounds" || body.format === "live" ? body.format : "sealed";
+      const format = mode.sealedOnly
+        ? "sealed"
+        : body.format === "rounds" || body.format === "live"
+          ? body.format
+          : "sealed";
       if (format === "sealed" && !mode.sealed) throw new HttpError(400, `${mode.name} is played round by round.`);
       if (!isBot(userId)) await requireModeOpen(db, userId, mode.id);
       const inviteeId = typeof body.inviteeId === "string" && body.inviteeId !== userId ? body.inviteeId : null;
@@ -591,7 +595,8 @@ export async function handleMatch(
       // otherwise open one. The pool is always random.
       const mode = modeOf(body.mode);
       if (!isBot(userId)) await requireModeOpen(db, userId, mode.id);
-      const format = body.format === "live" ? "live" : "rounds";
+      // Sealed List is only ever sealed lists; anything else is live or round by round.
+      const format = mode.sealedOnly ? "sealed" : body.format === "live" ? "live" : "rounds";
       const since = new Date(Date.now() - (format === "live" ? LIVE_LOBBY_MS : ASYNC_LOBBY_MS)).toISOString();
       let q = db
         .from("matches")
@@ -957,12 +962,24 @@ export async function handleMatch(
           a: {
             label: match.host_name,
             roster: a,
-            avg: modeStrength(matchMode(match), match.state.userRoster, match.category, match.state.userBudget),
+            avg: modeStrength(
+              matchMode(match),
+              match.state.userRoster,
+              match.category,
+              match.state.userBudget,
+              match.state.packages,
+            ),
           },
           b: {
             label: match.guest_name,
             roster: b,
-            avg: modeStrength(matchMode(match), match.state.cpuRoster, match.category, match.state.cpuBudget),
+            avg: modeStrength(
+              matchMode(match),
+              match.state.cpuRoster,
+              match.category,
+              match.state.cpuBudget,
+              match.state.packages,
+            ),
           },
           games: series.games.map((g) => ({ game: g.game, a: g.userScore, b: g.cpuScore })),
           aWins: series.userWins,
@@ -1139,7 +1156,7 @@ export async function botOpenMatch(
   const row: Record<string, unknown> = {
     code: makeJoinCode(),
     category: pickRandomPool(mode.poolSize),
-    format,
+    format: mode.sealedOnly ? "sealed" : format,
     visibility: "public",
     host_id: bot.id,
     host_name: bot.name,
@@ -1147,7 +1164,7 @@ export async function botOpenMatch(
     host_ready: true,
   };
   if (mode.id !== "standard") row.mode = mode.id;
-  if (format === "live") row.shot_clock = 24;
+  if (row.format === "live") row.shot_clock = 24;
   const { data, error } = await db.from("matches").insert(row).select("id").single();
   if (error || !data) return null;
   const secret = await db.from("match_secrets").insert({ match_id: data.id, seed: randomUUID() });
