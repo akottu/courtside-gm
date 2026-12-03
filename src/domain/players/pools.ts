@@ -144,3 +144,14 @@ export function allPoolIds(): string[] {
 export function poolSize(poolId: string): number {
   return getPool(poolId).length;
 }
+
+/** The shortest search that also looks through players' names (shorter ones match too much). */
+export const PLAYER_SEARCH_MIN = 3;
+
+/** Whether a player whose name contains the search (any case) is in the pool. */
+export function poolHasPlayer(poolId: string, search: string): boolean {
+  const q = search.toLowerCase().trim();
+  if (q.length < PLAYER_SEARCH_MIN) return false;
+  const ids = poolId === "legends" ? LEGENDS_POOLS : [poolId];
+  return ids.some((id) => poolEntries(id).some((e) => e.name.toLowerCase().includes(q)));
+}

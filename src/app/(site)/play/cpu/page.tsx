@@ -20,7 +20,7 @@ import {
   getPoolCondition,
   POOL_CONDITIONS,
 } from "@/domain/progression/poolUnlocks";
-import { isValidPoolId, poolSize } from "@/domain/players/pools";
+import { isValidPoolId, poolHasPlayer, poolSize } from "@/domain/players/pools";
 import PoolPlayersSheet from "@/components/draft/PoolPlayersSheet";
 import { POOL_GROUPS } from "@/domain/players/poolGroups";
 import { usePoolUnlockSync } from "@/hooks/usePoolUnlockSync";
@@ -400,7 +400,8 @@ export default function CpuPage() {
         return (
           info.name.toLowerCase().includes(searchLower) ||
           (info.description?.toLowerCase().includes(searchLower) ?? false) ||
-          poolId.includes(searchLower)
+          poolId.includes(searchLower) ||
+          poolHasPlayer(poolId, searchLower)
         );
       }),
     })).filter((cat) => cat.pools.length > 0);
@@ -624,11 +625,11 @@ export default function CpuPage() {
               </SectionLabel>
               <label className="flex min-h-11 flex-[0_1_300px] items-center gap-2 rounded-xl border border-neutral-800 bg-surface-sunken px-3.5 text-neutral-400 focus-within:border-brand-500/60">
                 <Icon name="search" />
-                <span className="sr-only">Search pools</span>
+                <span className="sr-only">Search pools or players</span>
                 <input
                   type="search"
-                  placeholder="Search pools"
-                  aria-label="Search pools"
+                  placeholder="Search pools or players"
+                  aria-label="Search pools or players"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   className="min-w-0 flex-1 bg-transparent text-[16px] text-white placeholder-neutral-500 outline-none"
@@ -677,6 +678,13 @@ export default function CpuPage() {
             {isSearching && filteredCategories.length === 0 && (
               <p className="text-sm text-neutral-400">No pools match &ldquo;{search}&rdquo;</p>
             )}
+            <p className="text-xs text-neutral-500">
+              Tap <Icon name="info" /> on a pool to see who&apos;s in it, or{" "}
+              <Link href="/pools" className="font-semibold text-neutral-300 underline hover:text-brand-400">
+                browse every pool&apos;s players
+              </Link>
+              .
+            </p>
           </section>
         </div>
 

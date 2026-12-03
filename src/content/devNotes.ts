@@ -29,6 +29,10 @@ export const DEV_NOTES: DevNote[] = [
         "18 new team pools, so all 30 franchises now have one: Hawks, Nets, Hornets, Cavaliers, Nuggets, Pistons, Pacers, Clippers, Grizzlies, Timberwolves, Pelicans, Thunder, Magic, Trail Blazers, Kings, Raptors, Jazz and Wizards. Each covers the franchise's whole history, so the SuperSonics are in the Thunder's and the Bullets in the Wizards'. Win with 3 of a team's legends to unlock its pool.",
       ],
       [
+        "See who's in any pool",
+        "Search the pool list by a player's name to find every pool he's in. The pool picker in game setup has a See the players button, and Player pools at the bottom of the home page lists every pool's players.",
+      ],
+      [
         "Six more rivalries",
         "Celtics vs Pistons, Knicks vs Pacers, Lakers vs Kings, Suns vs Spurs, Warriors vs Rockets and Heat vs Celtics, each drawn from the seasons they met in the playoffs. Win with a player from each side to unlock one.",
       ],
