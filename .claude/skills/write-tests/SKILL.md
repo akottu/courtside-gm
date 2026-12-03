@@ -25,7 +25,7 @@ All in `.claude/skills/write-tests/`. Read the one that fits the test before wri
 4. **Run it** (commands below) until it passes. Run it again in other time zones if it touches dates.
 5. **Prove each test can fail:** break the behavior it covers, watch it fail for that reason, restore the code (see "Mutation check").
 6. **Bug fix?** Write the failing test first, in the bug's own terms, then fix.
-7. **Update `tests/INVENTORY.md`** for the action (once the inventory exists).
+7. **Update `tests/INVENTORY.md`:** `npm run test:inventory -- --write` adds a new action's row and refreshes the Tests column; set its Happy / Sad / Invalid to `yes`, `missing` or `n/a: <reason>` honestly (a test that only uses the action as setup doesn't count). `npm run test:inventory` must pass.
 8. **Check** with the checklist at the end, then report honestly. **Never commit**: leave the work uncommitted for the user to review.
 
 ## Running tests
@@ -34,6 +34,9 @@ All in `.claude/skills/write-tests/`. Read the one that fits the test before wri
 |---|---|
 | Everything (unit, config, db, API) | `npm test` |
 | One file | `npx tsx --conditions=react-server --test tests/<path>.test.ts` |
+| Only tests reaching what changed since `main` | `npm run test:changed` (`-- --list` to just list; `-- --api` adds API tests) |
+| Slowest files and tests | `npm run test:timing` (times are under full parallel load, so compare, don't quote) |
+| Everything, one process per file (as CI runs) | `npm run test:isolated` |
 | Coverage for `src/` | `npm run test:coverage`; one file: add `--experimental-test-coverage --test-coverage-include="src/**"` and grep the file name |
 | Lint, typecheck, tests | `npm run check` (run before reporting) |
 | Format | `npx prettier --write <files>`; CI runs `npm run format:check` |
@@ -47,21 +50,17 @@ All in `.claude/skills/write-tests/`. Read the one that fits the test before wri
 
 ## Testing API routes
 
-Import the real handler and call it with a `Request`:
+API tests call the real route handler against the local Supabase stack (real sign-in, real database): `tests/api/<route>/<op>.test.ts`, run by `npm run test:api` (`supabase start` first). How to set one up: [database.md](database.md), "Local Supabase stack: using it"; model file `tests/api/purchase/buyPool.test.ts`.
 
-```ts
-const { POST } = await import("@/app/api/purchase/route");
-const res = await POST(new Request("http://localhost/api/purchase", {
-  method: "POST",
-  headers: { "content-type": "application/json", authorization: `Bearer ${token}` },
-  body: JSON.stringify({ kind: "pool", id: "fan-favorites" }),
-}));
-```
-
-- `getAdminClient()` (`src/server/supabaseAdmin.ts`) creates **one cached** Supabase client from `NEXT_PUBLIC_SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`. Set those env vars, and whatever replaces `fetch`, **before the first route import** in the file.
-- Errors must be exactly `{ error: string }` with a 4xx/5xx status. Check `Object.keys(json)` equals `["error"]`.
+- `useLocalStack()` must run before the first route import (routes are imported in `before`): `getAdminClient()` (`src/server/supabaseAdmin.ts`) creates **one cached** client from the env it sets.
+- After `useLocalStack()`, any request that isn't to 127.0.0.1/localhost throws, and the email, AI, cron-secret and site-address settings are cleared (`tests/api/setup/localOnly.test.ts`). A test that needs one (e.g. `CRON_SECRET`) sets it and restores it.
+- Every test makes its own players and rows; API files run in parallel against one database. Never change rows a test didn't create; never `supabase db reset` while tests run.
+- Starting state through `admin` (or the route, when that's what a player does first); ending state read back from the database, not only the response.
+- Races ("someone else wrote first → 409"): wrap the current `fetch` and make a real competing `admin` write just before the route's conditional write goes out (see `withRace` in `tests/helpers/matchApi.ts`, `raceBefore` in `tests/helpers/economyApi.ts`, `withCompetingWrite` in `tests/helpers/groupApi.ts`). Never fake PostgREST responses.
+- Guards (`tests/api/guards/`): every route is found by reading `src/app/api`; refused calls run with the database offline (`watchStack().offline` in `tests/helpers/guardsApi.ts`) and must send no write. The approved public list is read from `docs/standards/architecture-standards.md`; `KNOWN_GAPS` in `tests/helpers/guardsApi.ts` lists the tracked exceptions.
+- Errors must be exactly `{ error: string }` with a 4xx/5xx status: `errorOf(res)`.
 - Routes that read `request.nextUrl` (e.g. `/api/unsubscribe`) need a `NextRequest`, not a plain `Request`.
-- **Today** API tests use a fake Supabase (a `fetch` replacement answering sign-in and PostgREST calls; see `tests/apiRoutes.test.ts`). The standard is a real database (local Supabase, see [database.md](database.md)); new API tests move there once it's set up. `tests/apiGuards.test.ts` (every route refuses callers without credentials; reads the public list from `docs/standards/architecture-standards.md`) only needs the sign-in service faked.
+- A supabase-js read that throws is retried 3 times (1 s, 2 s, 4 s): to make the database fail, answer with an error response, don't throw.
 
 ## Database tests
 
@@ -79,10 +78,17 @@ Playwright against a production build, headless by default or in a visible Chrom
 
 ## Golden tests
 
-`tests/group.test.ts` compares a digest of 192 seeded group drafts (`tests/groupGolden.ts`) with a recorded value. When a change is meant to alter results:
+Two goldens pin seeded results. Each script in `tests/helpers/` lists its games and plays one; its games are split into four parts (game i in part i % 4, `tests/helpers/goldenDigest.ts`), one test file per part, so the parts run in parallel. The recorded part digests and their dated re-record notes live in the script. `npx tsx tests/helpers/<script>.ts` prints all four part digests and the all-games digest from one play-through:
 
-1. Confirm what changed: run a per-pool variant of `groupGolden.ts` (one digest per category) before and after (`git stash push -- src`), and check only the expected pools differ. If the change only adds a field to player objects, also hash with that key removed (a `JSON.stringify` replacer) to separate "new field" from "different results".
-2. Re-record the value and add a dated note above it saying what changed and why.
+| Test | Script | Pins |
+|---|---|---|
+| `tests/unit/group/sealedDraftGolden.part<1-4>.test.ts` | `tests/helpers/groupGolden.ts` | 192 sealed group drafts and their brackets |
+| `tests/unit/draft/cpuGameGolden.part<1-4>.test.ts` | `tests/helpers/cpuGameGolden.ts` | 480 CPU games, draft through series |
+
+When a change is meant to alter results:
+
+1. Confirm what changed: run a per-pool variant of the script (one digest per category) before and after (`git stash push -- src`), and check only the expected pools differ. If the change only adds a field to player objects, also hash with that key removed (a `JSON.stringify` replacer) to separate "new field" from "different results".
+2. Re-record all four part digests in the script and add a dated note above them saying what changed and why.
 
 ## Writing tests with the agents
 

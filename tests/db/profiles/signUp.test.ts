@@ -1,0 +1,87 @@
+/**
+ * Action: a new account is created (Supabase's sign-in service inserts into
+ * auth.users), and db/schema/01-profiles.sql's trigger makes the player's profile.
+ */
+import { test, before, after } from "node:test";
+import assert from "node:assert/strict";
+import { randomUUID } from "node:crypto";
+import type { PGlite } from "@electric-sql/pglite";
+import { asCaller, schemaDb } from "../../helpers/db";
+
+let db: PGlite;
+before(async () => {
+  db = await schemaDb();
+});
+// Close it, or a run filtered to some tests can stay open after they finish.
+after(() => db.close());
+
+/** The action: an account row, as the sign-in service writes it. Returns the new id. */
+async function signUp(meta: Record<string, string> | null, email: string | null): Promise<string> {
+  const id = randomUUID();
+  await db.query("insert into auth.users (id, email, raw_user_meta_data) values ($1, $2, $3)", [
+    id,
+    email,
+    meta === null ? null : JSON.stringify(meta),
+  ]);
+  return id;
+}
+
+async function profileOf(id: string) {
+  const r = await db.query<{ display_name: string; avatar_url: string | null }>(
+    "select display_name, avatar_url from public.profiles where id = $1",
+    [id],
+  );
+  return r.rows;
+}
+
+// ── Happy path ────────────────────────────────────────────────────────────────
+
+test("signing up with a full name makes one profile showing the first name and last initial", async () => {
+  const id = await signUp({ full_name: "Jordan Baker", avatar_url: "https://example.test/a.png" }, "j@example.test");
+  assert.deepEqual(await profileOf(id), [{ display_name: "Jordan B.", avatar_url: "https://example.test/a.png" }]);
+});
+
+test("a one-word name is shown as it is", async () => {
+  const id = await signUp({ full_name: "Shaq" }, "s@example.test");
+  assert.equal((await profileOf(id))[0].display_name, "Shaq");
+});
+
+// ── Sad path: allowed input, not allowed action ──────────────────────────────
+
+test("a signed-in player can't create a profile for another account", async () => {
+  const someoneElse = randomUUID();
+  await assert.rejects(
+    asCaller(db, { as: "player", userId: randomUUID() }, (tx) =>
+      tx.query("insert into public.profiles (id, display_name) values ($1, 'Fake')", [someoneElse]),
+    ),
+    /permission denied|row-level security/,
+  );
+  assert.deepEqual(await profileOf(someoneElse), []);
+});
+
+test("visitors and players have no permission to run the sign-up function", async () => {
+  // Ending state checked directly: a trigger function can't be called by hand anyway, so an error from
+  // calling it wouldn't prove the grant was revoked. The privilege itself must be off.
+  const r = await db.query<{ anon: boolean; authenticated: boolean }>(
+    `select has_function_privilege('anon', 'public.handle_new_user()', 'execute') as anon,
+            has_function_privilege('authenticated', 'public.handle_new_user()', 'execute') as authenticated`,
+  );
+  assert.deepEqual(r.rows[0], { anon: false, authenticated: false });
+});
+
+// ── Invalid or missing input ─────────────────────────────────────────────────
+
+test("with no name in the sign-up details, the profile uses the email's name", async () => {
+  const id = await signUp({}, "courtside.fan@example.test");
+  assert.equal((await profileOf(id))[0].display_name, "courtside.fan");
+});
+
+test("with blank name fields and no email, the profile is called GM", async () => {
+  const id = await signUp({ full_name: "", name: "" }, null);
+  assert.deepEqual(await profileOf(id), [{ display_name: "GM", avatar_url: null }]);
+});
+
+test("with no sign-up details at all, the account still gets a profile", async () => {
+  const id = await signUp(null, null);
+  assert.equal((await profileOf(id)).length, 1);
+});

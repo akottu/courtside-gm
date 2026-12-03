@@ -829,7 +829,3 @@ export function flipPerspective(state: DraftState): DraftState {
       : {}),
   };
 }
-
-export function isDraftComplete(state: DraftState): boolean {
-  return state.phase === "done";
-}

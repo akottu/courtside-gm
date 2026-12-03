@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { JERSEY_AVATAR_PREFIX, NO_AVATAR } from "@/domain/players/jerseyAvatar";
+import { NO_AVATAR } from "@/domain/players/jerseyAvatar";
 import { jerseyColors } from "@/domain/players/jerseyColors";
 
 /**
@@ -47,8 +47,6 @@ export function buildStyle(style: ProfileStyle): string | null {
   if (!style.color && !style.ring && !style.title) return style.avatar;
   return STYLE_PREFIX + JSON.stringify({ a: style.avatar ?? undefined, c: style.color, r: style.ring, t: style.title });
 }
-
-export const isJerseyAvatar = (a: string | null) => Boolean(a?.startsWith(JERSEY_AVATAR_PREFIX));
 export { NO_AVATAR };
 
 // ---------------------------------------------------------------------------

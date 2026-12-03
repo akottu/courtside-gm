@@ -1,0 +1,161 @@
+/**
+ * Action: a signed-in player buys a cosmetic (a ring, a name color or a jersey)
+ * with coins (POST /api/purchase, { kind: "cosmetic", id }). Runs against the
+ * local Supabase stack: real sign-in, real database, the real route.
+ */
+import { test, before, describe } from "node:test";
+import assert from "node:assert/strict";
+import { COINS } from "@/domain/progression/coins";
+import { NAME_COLORS, RINGS } from "@/domain/progression/cosmetics";
+import { errorOf, post, useLocalStack, type TestPlayer } from "../../helpers/localSupabase";
+import { playerWithProfile, profileOf, raceBefore, writeTo } from "../../helpers/economyApi";
+
+const { admin } = useLocalStack();
+// Imported after useLocalStack(): the route's admin client reads the local stack's settings on first use.
+let POST: (request: Request) => Promise<Response>;
+before(async () => {
+  ({ POST } = await import("@/app/api/purchase/route"));
+});
+
+const RING = "ring:bronze";
+const RING_COST = RINGS.bronze.cost;
+const COLOR = "color:ATL";
+const COLOR_COST = NAME_COLORS.ATL.cost;
+/** Michael Jordan's jersey (players.json id 1). */
+const JERSEY = "jersey:1";
+
+/** Starting state: a signed-in player with `coins` and the cosmetics they already own. */
+const playerWith = (coins: number, owned: string[] = []) => playerWithProfile({ coins, purchased_cosmetics: owned });
+
+/** Ending state: the player's coins and cosmetics, as stored. */
+async function wallet(player: TestPlayer | string) {
+  const id = typeof player === "string" ? player : player.id;
+  const row = await profileOf<{ coins: number; purchased_cosmetics: string[] }>(id, "coins, purchased_cosmetics");
+  return { coins: row.coins, cosmetics: row.purchased_cosmetics };
+}
+
+const buy = (body: unknown, player?: TestPlayer | null) => POST(post("/api/purchase", body, player));
+
+/** The route's compare-and-swap write on the player's balance. */
+const balanceWrite = (player: TestPlayer) => writeTo("profiles", "PATCH", "coins", ["id", player.id]);
+
+// The tests share no rows, so they run side by side; the race tests, which wrap fetch, run alone after them.
+describe("buying a cosmetic", { concurrency: true }, () => {
+  // ── Happy path ────────────────────────────────────────────────────────────────
+
+  test("a player who can afford a ring buys it: it's theirs and its price is taken once", async () => {
+    const player = await playerWith(RING_COST + 40);
+    const res = await buy({ kind: "cosmetic", id: RING }, player);
+    assert.equal(res.status, 200);
+    assert.deepEqual(await res.json(), { ok: true });
+    assert.deepEqual(await wallet(player), { coins: 40, cosmetics: [RING] });
+  });
+
+  test("a name color and a jersey are each charged their own price and added to what the player owns", async () => {
+    const player = await playerWith(1000, [RING]);
+    assert.equal((await buy({ kind: "cosmetic", id: COLOR }, player)).status, 200);
+    assert.deepEqual(await wallet(player), { coins: 1000 - COLOR_COST, cosmetics: [RING, COLOR] });
+    assert.equal((await buy({ kind: "cosmetic", id: JERSEY }, player)).status, 200);
+    assert.deepEqual(await wallet(player), {
+      coins: 1000 - COLOR_COST - COINS.JERSEY_COST,
+      cosmetics: [RING, COLOR, JERSEY],
+    });
+  });
+
+  test("a price, cost or userId in the body is ignored: the signed-in player pays the item's own price", async () => {
+    const buyer = await playerWith(1000);
+    const bystander = await playerWith(1000);
+    const res = await buy({ kind: "cosmetic", id: RING, price: 1, cost: 1, userId: bystander.id }, buyer);
+    assert.equal(res.status, 200);
+    assert.deepEqual(await wallet(buyer), { coins: 1000 - RING_COST, cosmetics: [RING] });
+    assert.deepEqual(await wallet(bystander), { coins: 1000, cosmetics: [] });
+  });
+
+  // ── Sad path: valid request, not allowed ──────────────────────────────────────
+
+  test("a player one coin short is refused (402) and keeps their coins", async () => {
+    const player = await playerWith(RING_COST - 1);
+    assert.deepEqual(await errorOf(await buy({ kind: "cosmetic", id: RING, price: 0 }, player)), {
+      status: 402,
+      error: "Not enough coins",
+    });
+    assert.deepEqual(await wallet(player), { coins: RING_COST - 1, cosmetics: [] });
+  });
+
+  test("buying a cosmetic the player already owns charges nothing and doesn't add it twice", async () => {
+    const player = await playerWith(1000, [RING]);
+    assert.equal((await buy({ kind: "cosmetic", id: RING }, player)).status, 200);
+    assert.deepEqual(await wallet(player), { coins: 1000, cosmetics: [RING] });
+  });
+
+  test("a signed-out visitor can't buy (401)", async () => {
+    assert.equal((await errorOf(await buy({ kind: "cosmetic", id: RING }, null))).status, 401);
+  });
+
+  // ── Invalid input ─────────────────────────────────────────────────────────────
+
+  test("a body that isn't JSON, has no id or a non-text id, or names an unknown kind is refused (400)", async () => {
+    const player = await playerWith(1000);
+    for (const body of ["{not json", { kind: "cosmetic" }, { kind: "cosmetic", id: 42 }, { kind: "coins", id: RING }]) {
+      assert.equal((await errorOf(await buy(body, player))).status, 400, JSON.stringify(body));
+    }
+    assert.deepEqual(await wallet(player), { coins: 1000, cosmetics: [] });
+  });
+
+  test("an unknown cosmetic id is refused (400) and charges nothing", async () => {
+    const player = await playerWith(1000);
+    for (const id of ["ring:no-such-ring", "color:nope", "jersey:999999999", "hat:bronze", "ring"]) {
+      assert.deepEqual(await errorOf(await buy({ kind: "cosmetic", id }, player)), {
+        status: 400,
+        error: "Unknown item.",
+      });
+    }
+    assert.deepEqual(await wallet(player), { coins: 1000, cosmetics: [] });
+  });
+});
+
+// ── Sad path: another write to the balance gets there first ────────────────────
+
+describe("buying a cosmetic while the balance changes", () => {
+  test("when the balance changes once just before the purchase is written, it's bought on the new balance", async () => {
+    const player = await playerWith(1000);
+    let competing = 0;
+    let res: Response | undefined;
+    const writes = await raceBefore(
+      balanceWrite(player),
+      async () => {
+        // Another of the player's tabs earns 7 coins first, once.
+        if (competing++ > 0) return;
+        const { error } = await admin.from("profiles").update({ coins: 1007 }).eq("id", player.id);
+        if (error) throw new Error(error.message);
+      },
+      async () => {
+        res = await buy({ kind: "cosmetic", id: RING }, player);
+      },
+    );
+    assert.equal(res!.status, 200);
+    assert.equal(writes, 2, "the first write loses the race, the second goes through");
+    assert.deepEqual(await wallet(player), { coins: 1007 - RING_COST, cosmetics: [RING] });
+  });
+
+  test("when the balance keeps changing underneath, it gives up after three tries (409) and buys nothing", async () => {
+    const player = await playerWith(1000);
+    let coins = 1000;
+    let res: Response | undefined;
+    const writes = await raceBefore(
+      balanceWrite(player),
+      async () => {
+        // Every time, another request spends a coin first.
+        coins -= 1;
+        const { error } = await admin.from("profiles").update({ coins }).eq("id", player.id);
+        if (error) throw new Error(error.message);
+      },
+      async () => {
+        res = await buy({ kind: "cosmetic", id: RING }, player);
+      },
+    );
+    assert.deepEqual(await errorOf(res!), { status: 409, error: "Your balance changed. Try again." });
+    assert.equal(writes, 3, "three tries, then stop");
+    assert.deepEqual(await wallet(player), { coins: 997, cosmetics: [] });
+  });
+});

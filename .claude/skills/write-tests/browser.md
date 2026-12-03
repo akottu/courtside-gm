@@ -10,7 +10,7 @@ Part of the `write-tests` skill. Rules: `docs/standards/testing-standards.md`.
 
 ## Running the smoke test
 
-`tests/e2e/smoke.mjs` plays a standard draft and a Blacktop game through the real screens to their results, then loads `/`, `/play/cpu`, `/pools`, `/how-to-play` and a 404. About 45 s.
+`tests/e2e/smoke/drafts.mjs` plays a standard draft and a Blacktop game through the real screens to their results, then loads `/`, `/play/cpu`, `/pools`, `/how-to-play` and a 404. About 45 s.
 
 ```bash
 npm run build
@@ -48,7 +48,20 @@ BASE_URL=http://localhost:3130 node .claude/skills/write-tests/scripts/headed.mj
   ```
 
   Port 9 refuses instantly (Chrome reports `ERR_UNSAFE_PORT`), so data calls fail fast; the Supabase client retries for a few seconds before a page shows its failure state.
-- Signed-in journeys need the local Supabase stack ([database.md](database.md)); they're not possible yet.
+- Signed-in journeys use the local Supabase stack: see "Journeys" below.
+
+## Journeys (tests/e2e/journeys/, `npm run test:journeys`)
+
+- `npm run test:journeys` (`supabase start` first) starts `next dev` on port 3140 (`JOURNEY_PORT` to change) pointed at the local stack, with every outside service's settings empty (no email, AI or production, even with a `.env.local`), warms up common pages, runs `tests/e2e/journeys/**/*.test.ts` (2 files at a time), then stops the app. `npm run test:journeys -- <file>` runs one file; `BASE_URL=http://localhost:3000 npm run test:journeys` uses an app you started yourself (with the same local settings). `HEADED=1` shows the browser.
+- Journey files are TypeScript `node:test` files using `tests/helpers/journey.ts`:
+  - `const browser = useBrowser();` once per file, then `browser()` in tests.
+  - `signedInPage(browser(), name?, { onboarded? })`: a new player, really signed in with a password on the local sign-in service, opened on the site with the session in the URL fragment, which is exactly how the app receives a Google sign-in (implicit flow). Resolves when the header's "Account menu" shows. The new-player welcome (`cgm-onboarded`) and the draft tutorial are marked seen unless `onboarded: false`.
+  - `visitorPage(browser())` for a signed-out visitor; `appUrl(path)`; `assertNoPageErrors(jp, step)`.
+  - Close each test's context (`jp.context.close()`).
+- Starting state and ending state can also be set and read with the `admin` client from `tests/helpers/localSupabase.ts` (`useLocalStack()`), e.g. give the player coins before a purchase, read the saved game after.
+- `next dev` compiles each page on its first visit, which can take many seconds: steps time out after 60 s, and the runner warms up `/`, `/pools`, `/play/cpu`, `/draft`, `/profile` first.
+- Mutation-check a journey in a git worktree (symlink `node_modules`, copy `tests/` and `scripts/`, break `src/`) with `JOURNEY_PORT=<another port> npx tsx scripts/test/journeys.ts <file>`; each `next dev` uses ~1-2 GB of memory, so run one at a time.
+
 
 ## Writing ad hoc browser checks
 

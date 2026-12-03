@@ -9,6 +9,8 @@ Supabase Postgres. What every table is for and who writes it: [DESIGN.md](DESIGN
 - `seed/`: starting data (bots, CPU ratings, admins). Never commit a real email or a real player's id.
 - `tools/`: read-only checks. Nothing in `tools/` writes.
 
+The local Supabase stack for tests (`supabase/config.jsonc`) and the PGlite test database (`tests/helpers/db.ts`) are both built from `schema/` in number order, so a schema change is tested as written. Anything in a schema script that reaches outside the database (the `pg_cron` bot-tick job in `09-site.sql` calls the production site) must be switched off for them: see `supabase/local-only.sql`.
+
 ## Making a database change
 
 1. Edit the area file in `schema/` (or add a new numbered file if it's a new area).

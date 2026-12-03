@@ -718,16 +718,3 @@ export interface UnlockTier {
   label: string;
   pools: string[];
 }
-
-/** Get the tier label for a pool (for profile display). */
-export function getPoolTier(poolId: string): UnlockTier | null {
-  const cond = CONDITIONS_MAP.get(poolId);
-  if (!cond) return null;
-  // Determine tier label from cost
-  if (cond.cost === 0) return { wins: 0, label: "Starter", pools: [poolId] };
-  if (cond.cost <= 200) return { wins: 0, label: "Rookie", pools: [poolId] };
-  if (cond.cost <= 500) return { wins: 0, label: "Veteran", pools: [poolId] };
-  if (cond.cost <= 1000) return { wins: 0, label: "All-Star", pools: [poolId] };
-  if (cond.cost <= 2000) return { wins: 0, label: "Superstar", pools: [poolId] };
-  return { wins: 0, label: "Legend", pools: [poolId] };
-}

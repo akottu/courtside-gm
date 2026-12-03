@@ -4,7 +4,6 @@
  */
 import { DIFFICULTY_LABELS } from "@/domain/cpu/cpu";
 import { dailyTheme } from "@/domain/progression/dailyThemes";
-import type { Audience } from "./analyticsReport";
 
 export const ACTIVITY_PAGE_SIZE = 50;
 
@@ -150,7 +149,3 @@ export function toActivityGame(
 export function isDailyDraft(row: Pick<ActivityRowIn, "mode" | "category" | "played_at" | "challenge_week">): boolean {
   return row.mode === "cpu" && !row.challenge_week && row.category === dailyTheme(new Date(row.played_at)).theme.id;
 }
-
-/** Whether an audience filter shows a GM. Admins count with real users. */
-export const audienceShows = (who: Audience, w: ActivityWho) =>
-  who === "all" || (who === "ai" ? w === "ai" : w !== "ai");

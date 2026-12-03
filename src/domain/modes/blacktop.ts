@@ -33,11 +33,6 @@ const STANDARD_TO_BLACKTOP: Record<string, string> = {
   C: "B",
 };
 
-/** Blacktop slot index → blacktop position. */
-export function blacktopSlotPosition(slotIndex: number): string {
-  return BLACKTOP_POSITIONS[slotIndex] ?? "G";
-}
-
 /**
  * Position penalty for a player in a blacktop slot.
  * Natural fit = 0, one step away = 2, two steps = 5.

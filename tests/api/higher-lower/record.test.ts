@@ -1,0 +1,166 @@
+/**
+ * Action: a signed-in player finishes a Higher or Lower run and the server
+ * records it (POST /api/higher-lower, { seed, guesses }). The server replays
+ * the guesses against the seed's run to get the streak; a day's run counts
+ * once a player, endless runs ("hl-x-…") every time (src/server/higherLower.ts).
+ * Returns { streak, counted, best }. Runs against the local Supabase stack:
+ * real sign-in, real database, the real route.
+ *
+ * Today is the real Eastern day (the route reads the clock); each test makes
+ * its own player, so its rows are its own.
+ */
+import { before, describe, test } from "node:test";
+import assert from "node:assert/strict";
+import { dailyRunSeed, endlessSeed, higherLowerRun, HL_RUN_LENGTH, type Guess } from "@/domain/modes/higherLower";
+import { currentDay } from "@/domain/progression/missions";
+import { errorOf, newSignedInPlayer, post, useLocalStack, type TestPlayer } from "../../helpers/localSupabase";
+
+const { admin } = useLocalStack();
+let POST: (request: Request) => Promise<Response>;
+before(async () => {
+  ({ POST } = await import("@/app/api/higher-lower/route"));
+});
+
+const record = (body: unknown, player: TestPlayer | null) => POST(post("/api/higher-lower", body, player));
+
+/** A finished run on `seed`: `streak` right guesses, then a miss. */
+function finished(seed: string, streak: number): { seed: string; guesses: Guess[] } {
+  const run = higherLowerRun(seed);
+  const right = (i: number): Guess => (run[i + 1].rating > run[i].rating ? "higher" : "lower");
+  const guesses = Array.from({ length: streak }, (_, i) => right(i));
+  guesses.push(right(streak) === "higher" ? "lower" : "higher");
+  return { seed, guesses };
+}
+const today = () => dailyRunSeed(currentDay());
+
+/** Ending state: the player's stored runs, oldest first. */
+async function runsOf(id: string) {
+  const { data, error } = await admin
+    .from("higher_lower_runs")
+    .select("daily, day, seed, streak")
+    .eq("user_id", id)
+    .order("id");
+  if (error) throw new Error(error.message);
+  return data;
+}
+
+describe("higher-lower", { concurrency: true }, () => {
+  // ── Happy path ──────────────────────────────────────────────────────────────
+
+  test("today's run is replayed on the server and its streak is recorded for the caller", async () => {
+    const me = await newSignedInPlayer();
+    const res = await record(finished(today(), 6), me);
+    assert.equal(res.status, 200);
+    assert.deepEqual(await res.json(), { streak: 6, counted: true, best: 6 });
+    assert.deepEqual(await runsOf(me.id), [{ daily: true, day: currentDay(), seed: today(), streak: 6 }]);
+  });
+
+  test("the best is the caller's best run ever, when an earlier one was longer", async () => {
+    const me = await newSignedInPlayer();
+    const old = endlessSeed(0.25);
+    const { error } = await admin
+      .from("higher_lower_runs")
+      .insert({ user_id: me.id, daily: false, day: "2026-01-01", seed: old, streak: 9 });
+    if (error) throw new Error(error.message);
+    assert.deepEqual(await (await record(finished(today(), 4), me)).json(), { streak: 4, counted: true, best: 9 });
+  });
+
+  test("endless runs count every time, and the server scores the guesses, not anything else in the body", async () => {
+    const me = await newSignedInPlayer();
+    const seed = endlessSeed(0.5);
+    for (const streak of [3, 5]) {
+      const res = await record({ ...finished(seed, streak), streak: 199, userId: "someone-else" }, me);
+      assert.deepEqual((await res.json()) as unknown, { streak, counted: true, best: streak });
+    }
+    assert.deepEqual(
+      (await runsOf(me.id)).map((r) => [r.daily, r.streak]),
+      [
+        [false, 3],
+        [false, 5],
+      ],
+    );
+  });
+
+  test("a run with every guess right to the end is finished without a miss, and its full streak is recorded", async () => {
+    const me = await newSignedInPlayer();
+    const seed = endlessSeed(0.75);
+    const run = higherLowerRun(seed);
+    const guesses = run.slice(1).map((next, i): Guess => (next.rating > run[i].rating ? "higher" : "lower"));
+    const res = await record({ seed, guesses }, me);
+    assert.deepEqual(await res.json(), { streak: run.length - 1, counted: true, best: run.length - 1 });
+    assert.deepEqual(
+      (await runsOf(me.id)).map((r) => r.streak),
+      [run.length - 1],
+    );
+  });
+
+  // ── Sad path: valid request, not allowed ────────────────────────────────────
+
+  test("a second try at today's run is scored but not counted, and only the first is stored", async () => {
+    const me = await newSignedInPlayer();
+    await record(finished(today(), 7), me);
+    const res = await record(finished(today(), 2), me);
+    assert.equal(res.status, 200);
+    assert.deepEqual(await res.json(), { streak: 2, counted: false, best: 7 });
+    assert.deepEqual(
+      (await runsOf(me.id)).map((r) => r.streak),
+      [7],
+    );
+  });
+
+  test("another day's run is refused (400) and nothing is stored", async () => {
+    const me = await newSignedInPlayer();
+    for (const day of ["2020-01-01", "2999-12-31"])
+      assert.deepEqual(await errorOf(await record(finished(dailyRunSeed(day), 3), me)), {
+        status: 400,
+        error: "That's not today's run.",
+      });
+    assert.deepEqual(await runsOf(me.id), []);
+  });
+
+  test("a signed-out visitor's run isn't recorded (401)", async () => {
+    assert.equal((await errorOf(await record(finished(today(), 3), null))).status, 401);
+  });
+
+  // ── Invalid input ───────────────────────────────────────────────────────────
+
+  test("guesses that stop before a miss, or go on after one, aren't a finished run (400); nothing is stored", async () => {
+    const me = await newSignedInPlayer();
+    const { seed, guesses } = finished(today(), 3);
+    for (const g of [guesses.slice(0, 3), [...guesses, "higher" as Guess]])
+      assert.deepEqual(await errorOf(await record({ seed, guesses: g }, me)), {
+        status: 400,
+        error: "Those guesses aren't a finished run.",
+      });
+    assert.deepEqual(await runsOf(me.id), []);
+  });
+
+  test("a made-up seed is refused (400) and nothing is stored", async () => {
+    const me = await newSignedInPlayer();
+    const { guesses } = finished(today(), 3);
+    for (const seed of ["hl-nope", "hl-x-AB", "hl-2026-1-1", `x${today()}`])
+      assert.equal((await errorOf(await record({ seed, guesses }, me))).status, 400, seed);
+    assert.deepEqual(await runsOf(me.id), []);
+  });
+
+  test("guesses that aren't 'higher' or 'lower', none, too many, no seed, or a body that isn't JSON are a 400", async () => {
+    const me = await newSignedInPlayer();
+    const seed = today();
+    const tooMany = Array.from({ length: HL_RUN_LENGTH + 1 }, () => "higher");
+    for (const body of [
+      { seed, guesses: ["up"] },
+      { seed, guesses: [] },
+      { seed, guesses: "higher" },
+      { seed, guesses: tooMany },
+      { guesses: ["higher"] },
+      { seed: 7, guesses: ["higher"] },
+      "not json",
+    ])
+      assert.deepEqual(
+        await errorOf(await record(body, me)),
+        { status: 400, error: "Bad request." },
+        JSON.stringify(body).slice(0, 60),
+      );
+    assert.deepEqual(await runsOf(me.id), []);
+  });
+});

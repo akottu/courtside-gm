@@ -167,29 +167,6 @@ function capToOpponent(
   return Math.min(amount, Math.max(0, Math.floor(opponentBudget)) + 1);
 }
 
-export function getCpuBidForEconomy(params: CpuBidParams, economy?: CpuEconomy): CpuDecision {
-  if (!economy || (economy.startingBudget === STARTING_BUDGET && economy.rosterSize === ROSTER_SIZE)) {
-    return getCpuBid(params);
-  }
-  const money = economy.startingBudget / STARTING_BUDGET;
-  const toStdSlots = (slots: number) =>
-    slots <= 1 ? slots : Math.max(2, Math.round((slots * ROSTER_SIZE) / economy.rosterSize));
-  const decision = getCpuBid({
-    ...params,
-    budget: params.budget / money,
-    opponentBudget: params.opponentBudget === undefined ? undefined : params.opponentBudget / money,
-    slotsRemaining: toStdSlots(params.slotsRemaining),
-    opponentSlotsRemaining:
-      params.opponentSlotsRemaining === undefined ? undefined : toStdSlots(params.opponentSlotsRemaining),
-  });
-  if (decision.passed) return decision;
-  const amount = Math.max(0, Math.min(params.budget, Math.round(decision.amount * money)));
-  return {
-    passed: false,
-    amount: capToOpponent(amount, params.difficulty, params.opponentBudget, params.opponentSlotsRemaining),
-  };
-}
-
 export function getCpuBid({
   player,
   budget,
@@ -709,104 +686,9 @@ export function sealedListWith(state: GroupState, seatIndex: number, style: Seal
   });
 }
 
-// ── Big-roster bidding (Full GM) ───────────────────────────────────────
-// The standard AI is tuned for five equally important slots. In a 13-man
-// draft the slots are not equal (a Star counts double, the deep bench
-// barely at all), so the CPU prices each player by the share of the
-// roster's total impact he is likely to carry, and spends its money in
-// that proportion. That keeps money back for the stars still to come
-// instead of overpaying early for bench players.
-
-/** How hard each tier bids relative to a player's fair share of its money. */
-const BIG_ROSTER_AGGRESSION: Record<string, number> = {
-  rookie: 0.55,
-  pro: 0.75,
-  starter: 0.95,
-  "all-star": 1.1,
-  superstar: 1.2,
-  "hall-of-fame": 1.3,
-  legend: 1.35,
-  easy: 0.75,
-  medium: 0.95,
-  hard: 1.2,
-};
-
 export interface BigRosterContext {
   /** Impact weight of each roster slot, starters first (Full GM: 1,1,1,1,1,0.8,…). */
   slotWeights: readonly number[];
   /** Players still to be drafted, including the one up for bid. */
   remaining: Player[];
-}
-
-/** Impact by final rank on the roster: slot weights sorted high to low, with the Star ×2 and two Co-Stars ×1.5. */
-function rankImpact(slotWeights: readonly number[]): number[] {
-  return [...slotWeights].sort((a, b) => b - a).map((w, i) => w * (i === 0 ? 2 : i <= 2 ? 1.5 : 1));
-}
-
-export function getBigRosterCpuBid(params: CpuBidParams, ctx: BigRosterContext): CpuDecision {
-  const { player, budget, slotsRemaining, opponentBudget, cpuRoster, difficulty = "starter" } = params;
-  if (slotsRemaining <= 0) return { passed: true, amount: 0 };
-  if (budget <= 0) return { passed: false, amount: 0 };
-  const r = (tag: string) => random(`cpu-big:${player.id}:${tag}`);
-
-  const impact = rankImpact(ctx.slotWeights);
-  const others = ctx.remaining.filter((p) => p.id !== player.id);
-  const mine = (cpuRoster ?? []).filter((e): e is NonNullable<typeof e> => e !== null).map((e) => e.player);
-
-  // Where a player would rank on the finished roster: behind the CPU's own
-  // better players, and about half of the better players still to come.
-  const projectedRank = (rating: number, exclude: number) =>
-    mine.filter((p) => p.id !== exclude && p.rating > rating).length +
-    Math.floor(others.filter((p) => p.id !== exclude && p.rating > rating).length / 2);
-
-  // Ranks already taken by the CPU's players; the rest are what its money is for.
-  const taken = new Set<number>();
-  for (const p of [...mine].sort((a, b) => b.rating - a.rating)) {
-    let k = Math.min(projectedRank(p.rating, p.id), impact.length - 1);
-    while (taken.has(k) && k < impact.length - 1) k++;
-    taken.add(k);
-  }
-  const open = impact.map((_, k) => k).filter((k) => !taken.has(k));
-  if (open.length === 0) return { passed: false, amount: 0 };
-  // Starter tier and up save roster spots for better players: anyone in the
-  // bottom half of what's left isn't worth a slot yet. (If neither side
-  // wants him he goes back in the queue, then to a coin flip.)
-  const betterLeft = others.filter((p) => p.rating > player.rating).length;
-  const savesSlots = difficulty !== "rookie" && difficulty !== "pro" && difficulty !== "easy";
-  if (savesSlots && slotsRemaining > 1 && betterLeft >= Math.ceil(ctx.remaining.length / 2)) {
-    return { passed: true, amount: 0 };
-  }
-
-  const want = Math.min(projectedRank(player.rating, player.id), impact.length - 1);
-  const slot = open.find((k) => k >= want) ?? open[open.length - 1];
-  const share = impact[slot] / open.reduce((sum, k) => sum + impact[k], 0);
-
-  const aggression = BIG_ROSTER_AGGRESSION[difficulty] ?? 1;
-  const spread = difficulty === "rookie" ? 0.45 : difficulty === "pro" ? 0.3 : 0.2;
-  let bid = budget * share * aggression * (1 - spread + r("v") * 2 * spread);
-
-  // Rookies sometimes lose interest in a star; everyone else wants them.
-  if (difficulty === "rookie" && slot <= 2 && r("skip") < 0.15) bid *= 0.3;
-
-  // The top tiers read your budget: never pay more than it takes to beat
-  // what you can still spend, and grab anything you can't afford for $1.
-  const reads = READS_BUDGET.has(normalizeDifficulty(difficulty));
-  if (opponentBudget !== undefined) {
-    if (opponentBudget <= 0 && bid >= 0.5) bid = 1;
-    else if (reads && bid > opponentBudget + 1) bid = opponentBudget + 1;
-  }
-
-  // Last open slot: the money has nothing else to buy.
-  if (slotsRemaining === 1)
-    bid = Math.max(bid, Math.min(budget, opponentBudget !== undefined ? opponentBudget + 1 : budget));
-
-  return {
-    passed: false,
-    amount: capToOpponent(
-      Math.max(0, Math.min(budget, Math.round(bid))),
-      difficulty,
-      opponentBudget,
-      params.opponentSlotsRemaining,
-    ),
-  };
 }

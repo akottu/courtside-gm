@@ -43,6 +43,23 @@ export function optimalAssignment(players: { positions: string[] }[]): number[] 
   if (n === 0) return [];
   if (n === 1) return [0];
 
+  // The answer depends only on the position lists, so it's cached by them: the
+  // same handful of lineups are seated thousands of times in a draft or series.
+  const key = players.map((p) => p.positions.join("/")).join("|");
+  const known = assignmentCache.get(key);
+  if (known) return [...known];
+  const best = searchAssignment(players);
+  if (assignmentCache.size >= ASSIGNMENT_CACHE_LIMIT) assignmentCache.clear();
+  assignmentCache.set(key, best);
+  return [...best];
+}
+
+const ASSIGNMENT_CACHE_LIMIT = 10_000;
+const assignmentCache = new Map<string, number[]>();
+
+function searchAssignment(players: { positions: string[] }[]): number[] {
+  const n = players.length;
+
   const slots = Array.from({ length: n }, (_, i) => i);
   let bestPerm = slots;
   let bestPenalty = Infinity;

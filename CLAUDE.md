@@ -17,8 +17,14 @@ npm run dev           # local dev server
 npm run check         # lint + typecheck + tests: run before every commit
 npm run format        # Prettier (CI fails on unformatted code)
 npm run build         # production build: run before a PR
+npm run test:changed  # only the tests that reach what changed since main (quick loop)
+npm run test:timing   # tests with per-file and per-test times, slow ones flagged
+npm run test:isolated # the same tests, one process per file (what CI runs)
+npm run test:inventory # tests/INVENTORY.md lists every action and how it's tested (--write to update)
 npm run test:coverage # tests with a coverage report for src/
+npm run test:api      # API tests against the local Supabase stack (supabase start first)
 npm run test:e2e      # browser smoke test against a running app (BASE_URL, default :3000)
+npm run test:journeys # browser journeys: starts the app on the local Supabase stack (supabase start first)
 ```
 
 CI (`.github/workflows/ci.yml`) runs lint, format check, typecheck, tests and build on every PR.

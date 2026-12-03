@@ -50,11 +50,3 @@ export function jerseyAvatarValue(player: Player, team?: string): string {
   const t = team ?? player.teams[0];
   return `${JERSEY_AVATAR_PREFIX}${player.id}:${t}`;
 }
-
-/** Extract just the player ID from a jersey avatar value. */
-export function jerseyAvatarId(url: string): number | null {
-  if (!url.startsWith(JERSEY_AVATAR_PREFIX)) return null;
-  const rest = url.slice(JERSEY_AVATAR_PREFIX.length);
-  const colonIdx = rest.indexOf(":");
-  return Number(colonIdx >= 0 ? rest.slice(0, colonIdx) : rest);
-}

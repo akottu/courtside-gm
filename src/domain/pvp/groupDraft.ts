@@ -136,11 +136,6 @@ export interface RoundRobinRow {
 
 const POSITIONS = ["PG", "SG", "SF", "PF", "C"] as const;
 
-/** Largest group a game type can host (5 players each). */
-export function maxGroupSize(category: CategoryId | string): number {
-  return Math.min(GROUP_MAX, Math.floor(getPool(category).length / ROSTER_SIZE));
-}
-
 /** Draws players x 5 with positions as even as the category allows. */
 export function drawGroupPool(category: CategoryId | string, _players: Player[], seats: number): Player[] {
   const size = seats * ROSTER_SIZE;

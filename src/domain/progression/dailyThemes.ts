@@ -463,7 +463,3 @@ export function dailyTheme(now: Date = new Date()): { theme: DailyTheme; dateLab
 
   return { theme, dateLabel, pool };
 }
-
-export function dailyThemeSeed(dateLabel: string): string {
-  return `courtside-daily-${dateLabel}`;
-}

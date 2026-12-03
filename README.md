@@ -31,8 +31,14 @@ Neither is needed to run the game or `npm test`.
 | `npm run format` | Format with Prettier |
 | `npm run build` | Production build |
 | `npm test` | Unit, configuration and database tests (no Docker needed) |
+| `npm run test:changed` | Only the tests that reach what changed since `main` |
+| `npm run test:timing` | Tests with per-file and per-test times |
+| `npm run test:isolated` | The same tests, one process per file (what CI runs) |
+| `npm run test:inventory` | Checks `tests/INVENTORY.md` lists every action and how it's tested |
 | `npm run test:coverage` | Tests with a coverage report for `src/` |
+| `npm run test:api` | API tests against the local Supabase stack (`supabase start` first) |
 | `npm run test:e2e` | Browser smoke test against a running app (`BASE_URL`) |
+| `npm run test:journeys` | Browser journeys: starts the app on the local Supabase stack (`supabase start` first) |
 
 CI runs lint, the Prettier check, typecheck, tests and the build on every pull request.
 

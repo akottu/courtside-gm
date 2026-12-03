@@ -67,7 +67,7 @@ A known bug we aren't fixing yet gets the **correct** test marked `{ todo: "viol
 
 ## 7. The test inventory
 
-`tests/INVENTORY.md` lists every action a player or the server can take, one row each, with a **happy / sad / invalid** column linking to the test file (or `missing`). The action list comes from the code: every API route operation, every page flow, every exported game rule. A check (`npm run test:inventory`) fails when the code has an action the inventory doesn't list, so a new action shows up as missing automatically. **Every PR that adds or changes an action updates its row.**
+`tests/INVENTORY.md` lists every action a player or the server can take, one row each. The action list comes from the code (`scripts/test/inventory.ts`): every API route operation, every page, every exported game rule, every database table and function. Each row has the test files that reach it (generated) and a **happy / sad / invalid** column written by people: `yes`, `missing`, or `n/a: <reason>`. A test that only uses an action as setup doesn't make its path `yes`. A check (`npm run test:inventory`, part of `npm run check` and CI) fails when the code has an action the inventory doesn't list, a row's action is gone, the generated column is stale, or a path is unclassified, so a new action shows up automatically. `npm run test:inventory -- --write` adds and removes rows. **Every PR that adds or changes an action updates its row.**
 
 ## 8. Organization
 
@@ -83,10 +83,12 @@ tests/
   INVENTORY.md                    every action and its tests
 ```
 
+- **Every test file is in a directory:** nothing directly in `tests/` (`tests/config/testLayout.test.ts` checks it, since `npm test` only runs the layout's directories).
 - **One action per file.** The file tests that action in every variety (happy, sad, invalid, edge values) so it's bulletproof. Related actions share a subdirectory.
 - **Files stay small.** Shared setup goes in `tests/helpers/`, not copied between files.
 - **Configuration tests are allowed, in `tests/config/` only.** They check that settings and data agree (every pool id in the unlock list is a real pool; the modes the code saves are the modes `db/schema` allows). They're labelled as configuration and never counted as behavior tests. A configuration test that only repeats a constant (`expect(SIZE).toBe(3)`) doesn't belong anywhere.
 - **Golden tests** (pinned simulation output) live in `tests/unit/` next to the rule they pin. An intended change re-records them in the same commit, with a dated note saying why and what changed.
+- **Tests are fast.** A test over 1 s or a file over 2 s (`npm run test:timing` flags them) needs a reason: fewer seeded runs that still fail under the mutation, results built once per file, or the work split across processes (as the golden tests are). The whole `npm test` should stay around half a minute.
 
 ## 9. Coverage
 
@@ -99,6 +101,9 @@ tests/
 | Command | Runs |
 |---|---|
 | `npm test` | unit, configuration and database tests (no Docker needed) |
+| `npm run test:changed` | only the tests that reach a file changed since `main` (the quick loop while working; `npm test` before a commit) |
+| `npm run test:timing` | `npm test` with each file's and test's time, slow ones flagged |
+| `npm run test:isolated` | the same tests, one process per file (CI runs this, so a test can't pass on another file's leftovers) |
 | `npm run test:api` | API tests against the local Supabase stack |
 | `npm run test:e2e` | browser smoke tests against a running app (`BASE_URL`) |
 | `npm run test:journeys` | browser journeys against the app and the local Supabase stack |
@@ -122,4 +127,4 @@ CI (GitHub Actions) has Docker, so the API and journey tests can run there on ev
 
 ## Status
 
-Adopted 2026-12-01. The tools are available (Docker and the Supabase CLI are part of the local setup; see the README). Not built yet: the layout, the PGlite database setup, the local Supabase configuration (`supabase init` pointed at `db/schema/`), the inventory and its check, the per-directory coverage floors, and the commands other than `test`, `test:e2e` and `test:coverage`. Until then, new tests follow §1–§6 and go in the layout above.
+Adopted 2026-12-01. Built: the PGlite database setup (`tests/helpers/db.ts`, with Supabase's real role, `auth.uid()` and default-grant definitions, proven by `tests/db/supabase/`), the local Supabase stack (`supabase/config.jsonc` loads `db/schema/`; `tests/helpers/localSupabase.ts`), `npm run test:api` and its CI job. Also built: every test in the layout (`tests/config/testLayout.test.ts`), API tests for every route operation the old suite covered, the inventory and its check (`npm run test:inventory`), `test:changed` and `test:timing`. Also built: `npm run test:journeys` and its sign-in harness (`tests/helpers/journey.ts`). Not built yet: the per-directory coverage floors, and tests for the paths the inventory lists as `missing`.
