@@ -33,6 +33,11 @@ const MODES: [string, string, string][] = [
   ["Falling Price", "/falling-price", "The price ticks down live; first to grab him gets him."],
   ["Downhill", "/downhill", "Every bid must be lower than your last."],
   ["Gauntlet", "/gauntlet", "Beat a tougher CPU every round. One loss ends the run."],
+  [
+    "Perfect Team",
+    "/perfect-team",
+    "No opponent: every player has a price and you have $25. Build the best five you can.",
+  ],
   ["Playoff Run", "/playoff-run", "Eight GMs draft one pool, then play a bracket."],
   ["The Cut", "/the-cut", "Every round, the lowest team score is cut. Play seven CPU GMs or your friends."],
   ["Franchise of the Month", "/franchise", "Build a 13-man team over a month from a live board everyone shares."],

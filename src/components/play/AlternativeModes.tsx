@@ -161,6 +161,16 @@ const MODES: ModeInfo[] = [
     plays: ["Solo"],
   },
   {
+    id: "perfect-team",
+    name: "Perfect Team",
+    emoji: "🧩",
+    color: ALT_MODE_COLOR,
+    href: "/perfect-team",
+    tagline: "No opponent · every player has a price · build the best five for $25",
+    kind: "Solo",
+    plays: ["Solo"],
+  },
+  {
     id: "playoff-run",
     name: "Playoff Run",
     emoji: "🏆",

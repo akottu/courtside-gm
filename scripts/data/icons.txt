@@ -206,3 +206,5 @@ autorenew
 record_voice_over
 auto_stories
 gavel
+extension
+castle

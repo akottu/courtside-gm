@@ -136,8 +136,9 @@ export function expandPackageRoster(
  * Up to five players in their best positions on a five-slot roster: every
  * way of seating them, keeping the least total position penalty. Works on a
  * partial roster too (two players don't have to sit at PG and SG).
+ * (Perfect Team seats its picks the same way.)
  */
-function lineup(entries: RosterEntry[]): Roster {
+export function lineup(entries: RosterEntry[]): Roster {
   const players = entries.slice(0, 5);
   let best: number[] = [];
   let bestPenalty = Infinity;
