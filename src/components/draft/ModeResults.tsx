@@ -156,7 +156,8 @@ export default function ModeResults({
     const final = mine ? userStrength : cpuStrength;
     return (
       <div className="min-w-0 rounded-[18px] border border-neutral-800 bg-surface p-3 sm:p-4">
-        <h3 className="mb-2.5 flex items-baseline justify-between gap-2 px-1">
+        {/* One fixed height, so the side whose score changed ("70.2 → 71.6") is no taller than the other. */}
+        <h3 className="mb-2.5 flex h-8 items-center justify-between gap-2 px-1">
           <span
             className={`text-xs font-bold uppercase tracking-[0.16em] ${mine ? "text-brand-400" : "text-neutral-400"}`}
           >
@@ -265,7 +266,14 @@ export default function ModeResults({
         winnerName={opponent}
       />
 
-      {historyView ?? <DraftHistory history={draft.history} opponent={historyOpponent ?? opponent} self={selfName} />}
+      {historyView ?? (
+        <DraftHistory
+          history={draft.history}
+          opponent={historyOpponent ?? opponent}
+          self={selfName}
+          packages={draft.packages}
+        />
+      )}
 
       {save}
 

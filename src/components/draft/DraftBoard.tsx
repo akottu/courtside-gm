@@ -270,7 +270,7 @@ export default function DraftBoard({
 
         {/* Every pick so far, latest first: who went where and for what, including passes and re-queues. */}
         {draft.history.length > 0 && (
-          <DraftHistory history={draft.history} opponent={opponent} defaultOpen newestFirst />
+          <DraftHistory history={draft.history} opponent={opponent} defaultOpen newestFirst packages={draft.packages} />
         )}
       </div>
     </main>

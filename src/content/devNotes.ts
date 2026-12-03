@@ -103,6 +103,14 @@ export const DEV_NOTES: DevNote[] = [
     ],
     changed: [
       [
+        "Out of money, out of say",
+        "Once you're down to $0 you have no say in any mode: the other side nominates every player and takes whoever it wants, and anyone it passes on fills your open spots. A $0 tie goes to the side with money.",
+      ],
+      [
+        "Tidier rosters",
+        "Roster rows always show the price, rating, out-of-position and chemistry columns, so nothing shifts during a draft. Package Deal's history shows both players' ratings, and the two lineup cards on the results screen are always the same height.",
+      ],
+      [
         "Galaxy, for 99s",
         "A 99 now has its own color, Galaxy, above Diamond (now 95 to 98). Only five players ever reach it: Michael Jordan, Kareem Abdul-Jabbar, Tim Duncan, LeBron James and Nikola Jokic, each in his best season.",
       ],

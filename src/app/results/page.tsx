@@ -275,7 +275,7 @@ export default function ResultsPage() {
         </h2>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <div className="min-w-0 rounded-[18px] border border-neutral-800 bg-surface p-3 sm:p-4">
-            <h3 className="mb-2.5 px-1 text-xs font-bold uppercase tracking-[0.16em] text-brand-400">
+            <h3 className="mb-2.5 flex h-6 items-center gap-1 px-1 text-xs font-bold uppercase tracking-[0.16em] text-brand-400">
               Your Squad &mdash; {userBase.toFixed(1)}
               {userFinal !== userBase && (
                 <>
@@ -308,7 +308,7 @@ export default function ResultsPage() {
             </div>
           </div>
           <div className="min-w-0 rounded-[18px] border border-neutral-800 bg-surface p-3 sm:p-4">
-            <h3 className="mb-2.5 px-1 text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">
+            <h3 className="mb-2.5 flex h-6 items-center gap-1 px-1 text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">
               CPU Squad &mdash; {cpuBase.toFixed(1)}
               {cpuFinal !== cpuBase && (
                 <>

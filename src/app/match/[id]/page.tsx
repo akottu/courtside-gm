@@ -725,7 +725,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
             </div>
           </div>
 
-          {s.history.length > 0 && <DraftHistory history={s.history} opponent={opp} />}
+          {s.history.length > 0 && <DraftHistory history={s.history} opponent={opp} packages={s.packages} />}
         </div>
       </main>
     </XFactorProvider>

@@ -2,7 +2,7 @@
 
 import Icon, { IconText } from "@/components/ui/Icon";
 import { useState } from "react";
-import type { HistoryEntry } from "@/domain/draft/draft";
+import type { DraftState, HistoryEntry } from "@/domain/draft/draft";
 import TierRating from "@/components/ui/TierRating";
 
 interface DraftHistoryProps {
@@ -15,6 +15,8 @@ interface DraftHistoryProps {
   opponent?: string;
   /** Name for the player's side ("You" by default; the owner's name on someone else's saved game). */
   self?: string;
+  /** Package Deal's pairs: a pair's row shows both players' ratings, not their average. */
+  packages?: DraftState["packages"];
 }
 
 function BidBadge({ amount, passed, dropped }: { amount?: number; passed?: boolean; dropped?: number }) {
@@ -75,6 +77,7 @@ export default function DraftHistory({
   self = "You",
   defaultOpen = false,
   newestFirst = false,
+  packages,
 }: DraftHistoryProps) {
   const [open, setOpen] = useState(defaultOpen);
   const rows = newestFirst ? [...history].reverse() : history;
@@ -126,7 +129,15 @@ export default function DraftHistory({
                   <span className="flex h-6 w-6 items-center justify-center justify-self-center rounded-full bg-neutral-700/60 text-2xs font-bold text-neutral-300">
                     {entry.round}
                   </span>
-                  <TierRating rating={entry.player.rating} className="text-center font-mono text-sm font-bold" />
+                  {packages?.[entry.player.id] ? (
+                    <span className="flex flex-col items-center leading-tight">
+                      {packages[entry.player.id].map((p) => (
+                        <TierRating key={p.id} rating={p.rating} className="font-mono text-xs font-bold" />
+                      ))}
+                    </span>
+                  ) : (
+                    <TierRating rating={entry.player.rating} className="text-center font-mono text-sm font-bold" />
+                  )}
                   <span className="truncate text-sm font-medium text-neutral-100">{entry.player.name}</span>
                   <span className="flex justify-center">
                     {entry.autoAwarded ? (
