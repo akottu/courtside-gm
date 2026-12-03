@@ -81,8 +81,11 @@ export default function RosterSlot({
           name={entry.player.name}
           className="h-9 w-9"
         />
+        {/* Two lines, so the name always gets the full width: the name, then the position and the
+            results screen's columns, always shown (dim at 0): price, rating, out of position,
+            chemistry. Nothing shifts when a penalty or chemistry appears. */}
         <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-1.5">
+          <div className="flex min-w-0 items-center gap-1.5">
             <p className="truncate text-sm font-semibold text-white">{entry.player.name}</p>
             {badge && (
               <span
@@ -94,34 +97,34 @@ export default function RosterSlot({
               </span>
             )}
           </div>
-          <p className="text-xs text-neutral-400">{entry.player.positions.join("/")}</p>
+          <div className="flex items-center justify-between gap-2">
+            <p className="min-w-0 truncate text-xs text-neutral-400">{entry.player.positions.join("/")}</p>
+            <div className="flex shrink-0 items-center gap-1.5">
+              <span className="w-7 text-right font-mono text-xs text-brand-400">${entry.paid}</span>
+              {showRating ? (
+                <>
+                  <TierRating
+                    rating={entry.player.rating}
+                    shown={entry.player.rating}
+                    className="w-6 text-right font-mono text-sm font-bold"
+                  />
+                  <span
+                    className={`w-5 text-right text-3xs font-bold ${slotPenalty > 0 ? "text-red-400" : "text-red-400/20"}`}
+                  >
+                    -{slotPenalty > 0 ? slotPenalty : 0}
+                  </span>
+                  <span
+                    className={`w-5 text-right text-3xs font-bold ${
+                      hasChemistry && chemistryBonus ? "text-emerald-400" : "text-emerald-400/20"
+                    }`}
+                  >
+                    +{hasChemistry && chemistryBonus ? chemistryBonus : 0}
+                  </span>
+                </>
+              ) : null}
+            </div>
+          </div>
           <TraitChip playerId={entry.player.id} />
-        </div>
-        {/* The results screen's columns, always shown (dim at 0): price, rating, out of
-            position, chemistry. Nothing shifts when a penalty or chemistry appears. */}
-        <div className="flex shrink-0 items-center gap-2">
-          <span className="w-8 text-right font-mono text-xs text-brand-400">${entry.paid}</span>
-          {showRating ? (
-            <>
-              <TierRating
-                rating={entry.player.rating}
-                shown={entry.player.rating}
-                className="w-7 text-right font-mono text-sm font-bold"
-              />
-              <span
-                className={`w-5 text-right text-3xs font-bold ${slotPenalty > 0 ? "text-red-400" : "text-red-400/20"}`}
-              >
-                -{slotPenalty > 0 ? slotPenalty : 0}
-              </span>
-              <span
-                className={`w-5 text-right text-3xs font-bold ${
-                  hasChemistry && chemistryBonus ? "text-emerald-400" : "text-emerald-400/20"
-                }`}
-              >
-                +{hasChemistry && chemistryBonus ? chemistryBonus : 0}
-              </span>
-            </>
-          ) : null}
         </div>
       </div>
     );
