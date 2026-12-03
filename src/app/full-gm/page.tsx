@@ -25,6 +25,7 @@ import { getPool, isValidPoolId } from "@/domain/players/pools";
 import { pickRandomPool } from "@/domain/players/randomPool";
 import { random, seedBrowserGame } from "@/domain/rng";
 import { useModeDraft } from "@/hooks/useModeDraft";
+import { useModeWeekRun } from "@/hooks/useModeOfTheWeek";
 import PageSkeleton from "@/components/ui/PageSkeleton";
 import NewGamePerUrl from "@/components/draft/NewGamePerUrl";
 import CenteredMessage from "@/components/ui/CenteredMessage";
@@ -47,7 +48,10 @@ function FullGmInner() {
   const router = useRouter();
   const params = useSearchParams();
   // Custom games vs a CPU pass ?diff=; the mode's own default otherwise.
-  const DIFFICULTY = parseDifficulty(params.get("diff"), DEFAULT_DIFFICULTY);
+  // Mode of the Week (?week=): its pool, CPU level and seed, the same for everyone.
+  const modeWeek = useModeWeekRun("full-gm");
+  const week = modeWeek?.week ?? null;
+  const DIFFICULTY = week?.cpu ?? parseDifficulty(params.get("diff"), DEFAULT_DIFFICULTY);
   const { draft, setDraft, bid, pass, place } = useModeDraft(null);
   const origin = useGameOrigin();
   const initRef = useRef(false);
@@ -56,9 +60,9 @@ function FullGmInner() {
   useEffect(() => {
     if (initRef.current) return;
     initRef.current = true;
-    const requested = params.get("category");
+    const requested = week?.pool ?? params.get("category");
     const poolId = requested && isValidPoolId(requested) ? requested : pickRandomPool(GM_POOL_SIZE);
-    seedBrowserGame(`fullgm-${Date.now()}`);
+    seedBrowserGame(week?.seed ?? `fullgm-${Date.now()}`);
     const pool = [...getPool(poolId)].sort(() => random("gm-shuffle") - 0.5).slice(0, GM_POOL_SIZE);
     if (pool.length < GM_POOL_SIZE) {
       router.replace("/full-gm?category=legends");
@@ -74,7 +78,7 @@ function FullGmInner() {
         cpuBudget: GM_BUDGET,
       }),
     );
-  }, [params, router, setDraft, DIFFICULTY]);
+  }, [week, params, router, setDraft, DIFFICULTY]);
 
   const done = draft?.phase === "done";
   const series = useMemo(
@@ -127,6 +131,7 @@ function FullGmInner() {
       status={<FullGmFrontOffice draft={draft} opponent="CPU" />}
       save={
         <ModeSaveIndicator
+          modeWeek={modeWeek}
           difficulty={DIFFICULTY}
           params={{
             mode: "full-gm",

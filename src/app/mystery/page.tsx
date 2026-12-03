@@ -21,6 +21,7 @@ import { simulateSeries, teamStrength } from "@/domain/simulation/simulation";
 import { HINT_COSTS, revealAll, type HintType } from "@/domain/modes/mystery";
 import { hintSpend } from "@/domain/cpu/mysteryBrain";
 import { useModeDraft } from "@/hooks/useModeDraft";
+import { useModeWeekRun } from "@/hooks/useModeOfTheWeek";
 import PageSkeleton from "@/components/ui/PageSkeleton";
 import NewGamePerUrl from "@/components/draft/NewGamePerUrl";
 import CenteredMessage from "@/components/ui/CenteredMessage";
@@ -44,7 +45,10 @@ function MysteryInner() {
   const router = useRouter();
   const params = useSearchParams();
   // Custom games vs a CPU pass ?diff=; the mode's own default otherwise.
-  const DIFFICULTY = parseDifficulty(params.get("diff"), DEFAULT_DIFFICULTY);
+  // Mode of the Week (?week=): its pool, CPU level and seed, the same for everyone.
+  const modeWeek = useModeWeekRun("mystery");
+  const week = modeWeek?.week ?? null;
+  const DIFFICULTY = week?.cpu ?? parseDifficulty(params.get("diff"), DEFAULT_DIFFICULTY);
   const { draft, setDraft, bid, pass, place } = useModeDraft(null);
   const origin = useGameOrigin();
   const [hints, setHints] = useState<Hints>(NO_HINTS);
@@ -54,9 +58,9 @@ function MysteryInner() {
   useEffect(() => {
     if (initRef.current) return;
     initRef.current = true;
-    const requested = params.get("category");
+    const requested = week?.pool ?? params.get("category");
     const poolId = requested && isValidPoolId(requested) ? requested : pickRandomPool();
-    seedBrowserGame(`mystery-${Date.now()}`);
+    seedBrowserGame(week?.seed ?? `mystery-${Date.now()}`);
     const pool = drawPool(poolId);
     if (pool.length < 10) {
       router.replace("/");
@@ -64,7 +68,7 @@ function MysteryInner() {
     }
     // mode: the CPU only knows what a person would, plus the hints it buys (src/domain/cpu/mysteryBrain).
     setDraft(createModeDraft({ category: poolId, pool, difficulty: DIFFICULTY, mode: "mystery" }));
-  }, [params, router, setDraft, DIFFICULTY]);
+  }, [week, params, router, setDraft, DIFFICULTY]);
 
   // Hints belong to the player up for bid: a new player starts with none.
   const currentId = draft?.currentPlayer?.id;
@@ -148,6 +152,7 @@ function MysteryInner() {
       }
       save={
         <ModeSaveIndicator
+          modeWeek={modeWeek}
           difficulty={DIFFICULTY}
           params={{
             mode: "mystery",

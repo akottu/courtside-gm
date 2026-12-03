@@ -71,6 +71,13 @@ export const COINS = {
   CHALLENGE_4TH: 150,
   CHALLENGE_5TH: 75,
 
+  // Mode of the Week leaderboard (one ranked try each: wins, then margin, then team score)
+  MODE_WEEK_1ST: 1000,
+  MODE_WEEK_2ND: 500,
+  MODE_WEEK_3RD: 300,
+  MODE_WEEK_4TH: 150,
+  MODE_WEEK_5TH: 75,
+
   // Franchise of the Month playoffs (the top 8 teams by score)
   FRANCHISE_CHAMPION: 3000,
   FRANCHISE_FINALIST: 1500,
@@ -87,6 +94,15 @@ export const CHALLENGE_PRIZES = [
   COINS.CHALLENGE_3RD,
   COINS.CHALLENGE_4TH,
   COINS.CHALLENGE_5TH,
+];
+
+/** What the Mode of the Week board pays, 1st to 5th (when the week ends). */
+export const MODE_WEEK_PRIZES = [
+  COINS.MODE_WEEK_1ST,
+  COINS.MODE_WEEK_2ND,
+  COINS.MODE_WEEK_3RD,
+  COINS.MODE_WEEK_4TH,
+  COINS.MODE_WEEK_5TH,
 ];
 
 /** A group game (Playoff Run, The Cut) pays like any game: a win's coins for 1st, a loss's for everyone else. */

@@ -16,6 +16,7 @@ import GmOfTheDay from "./GmOfTheDay";
 import DailyPoll from "./DailyPoll";
 import FranchiseCard from "./FranchiseCard";
 import TodaysPuzzles from "./TodaysPuzzles";
+import ModeOfTheWeekCard from "@/components/progression/ModeOfTheWeekCard";
 import YourMoveCard, { useYourMoves } from "./YourMoveCard";
 import { PageMain } from "@/components/ui";
 import { useAuth } from "@/hooks/AuthContext";
@@ -39,12 +40,12 @@ export default function HomePage({ seed = null }: { seed?: HomeSeed | null }) {
   const { moves, online } = useYourMoves();
   // Side by side, the two standings open and close together so their rows line up.
   // Stacked on a phone, each card opens on its own.
-  const [open, setOpen] = useState({ weekly: false, daily: false });
-  const toggleStandings = (which: "weekly" | "daily") =>
+  const [open, setOpen] = useState({ weekly: false, daily: false, mode: false });
+  const toggleStandings = (which: "weekly" | "daily" | "mode") =>
     setOpen((o) => {
       const next = !o[which];
       const sideBySide = typeof window !== "undefined" && window.matchMedia("(min-width: 768px)").matches;
-      return sideBySide ? { weekly: next, daily: next } : { ...o, [which]: next };
+      return sideBySide ? { weekly: next, daily: next, mode: next } : { ...o, [which]: next };
     });
 
   return (
@@ -103,9 +104,10 @@ export default function HomePage({ seed = null }: { seed?: HomeSeed | null }) {
           <h2 id="today-h" className="sr-only">
             Today
           </h2>
-          <div className="grid gap-4 md:grid-cols-2 md:gap-y-2.5">
+          <div className="grid gap-4 md:grid-cols-2 md:gap-y-2.5 xl:grid-cols-3">
             <DailyThemeCard expanded={open.daily} onToggle={() => toggleStandings("daily")} />
             <WeeklyChallenge expanded={open.weekly} onToggle={() => toggleStandings("weekly")} />
+            <ModeOfTheWeekCard expanded={open.mode} onToggle={() => toggleStandings("mode")} />
           </div>
           <TodaysPuzzles />
           <FranchiseCard />

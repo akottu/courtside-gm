@@ -65,9 +65,11 @@ Who writes, in the tables below: **Server** = API routes and server modules with
 | Table | Purpose | Writes | Read |
 |---|---|---|---|
 | `games` | Every finished game against the CPU, in any mode: rosters, ratings, series result, draft and series logs, recap, and (for rated games) the CPU level and rating change. FK `user_id` → `profiles` (cascade) | Browser inserts its own (see gap below); Server sets the rating columns | Everyone |
+| `mode_week_entries` | Each player's ranked try at a Mode of the Week (`week` is the Thursday it starts): when it started, its one-time token, and the game it became. FK `user_id` → `profiles` (cascade), `game_id` → `games` (set null) | Server (`/api/mode-week` opens it; `/api/games/rewards` links the game) | The player (own) |
 
 - `games_mode_valid` lists every mode a game can be saved under. A new mode must be added here and in a `changes/` script before it ships.
 - Indexes: per player by date, by category, by mode; weekly challenge by week.
+- `mode_week_entries`: one per player per week (the first try). A try that never saved a game has no `game_id` and isn't on the board.
 
 ### 03 Ratings
 
@@ -155,6 +157,7 @@ Server writes (`src/server/franchiseServer.ts`, `/api/franchise`); everyone read
 | `get_profile_by_username(uname)` | Public profile lookup | Everyone |
 | `get_leaderboard(min_games, limit)` | Net wins vs the CPU (capped at 100 rows) | Everyone |
 | `get_challenge_leaderboard(week, limit)` | Best weekly-challenge run per player (capped at 200), with the final team score (chemistry in) | Everyone |
+| `get_mode_week_leaderboard(week, limit)` | A Mode of the Week's ranked tries (capped at 200): wins, then series margin, then final team score | Everyone |
 | `get_player_title_stats(user_id)` | Stats behind a GM title | Server |
 | `bump_rating(user, format, change, won)` | Change a player's rating in one statement | Server |
 | `bump_cpu_rating(mode, tier, change, won)` | Change a CPU level's rating in one statement | Server |
