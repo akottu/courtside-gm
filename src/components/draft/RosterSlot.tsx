@@ -60,7 +60,6 @@ export default function RosterSlot({
     );
   } else {
     const slotPenalty = showRating ? slotPenaltyFn(entry.player.positions, index) : 0;
-    const effectiveRating = entry.player.rating - slotPenalty;
     const hasChemistry = chemistrySlots?.has(index) ?? false;
     const playerCountry = entry.player.country;
     const badge =
@@ -98,16 +97,21 @@ export default function RosterSlot({
           <p className="text-xs text-neutral-400">{entry.player.positions.join("/")}</p>
           <TraitChip playerId={entry.player.id} />
         </div>
-        {/* Right side: bid + rating info stacked vertically, right-aligned */}
-        {/* Fixed columns, always shown (dim at 0), so the price never shifts when a penalty or chemistry appears. */}
-        <div className="flex shrink-0 items-center gap-1.5">
+        {/* The results screen's columns, always shown (dim at 0): price, rating, out of
+            position, chemistry. Nothing shifts when a penalty or chemistry appears. */}
+        <div className="flex shrink-0 items-center gap-2">
           <span className="w-8 text-right font-mono text-xs text-brand-400">${entry.paid}</span>
           {showRating ? (
-            <div className="flex items-center gap-1">
+            <>
+              <TierRating
+                rating={entry.player.rating}
+                shown={entry.player.rating}
+                className="w-7 text-right font-mono text-sm font-bold"
+              />
               <span
                 className={`w-5 text-right text-3xs font-bold ${slotPenalty > 0 ? "text-red-400" : "text-red-400/20"}`}
               >
-                −{slotPenalty > 0 ? slotPenalty : 0}
+                -{slotPenalty > 0 ? slotPenalty : 0}
               </span>
               <span
                 className={`w-5 text-right text-3xs font-bold ${
@@ -116,16 +120,7 @@ export default function RosterSlot({
               >
                 +{hasChemistry && chemistryBonus ? chemistryBonus : 0}
               </span>
-              <TierRating
-                rating={slotPenalty > 0 ? effectiveRating : entry.player.rating}
-                shown={
-                  slotPenalty > 0 || (hasChemistry && chemistryBonus)
-                    ? effectiveRating + (chemistryBonus ?? 0)
-                    : entry.player.rating
-                }
-                className="font-mono text-sm font-bold"
-              />
-            </div>
+            </>
           ) : null}
         </div>
       </div>
