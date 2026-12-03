@@ -5,6 +5,7 @@ import { useAuth } from "./AuthContext";
 import { readDailyDone, readLocalBest, sendRun, writeDailyDone, writeLocalBest } from "@/data/higherLower";
 import { dailyRunSeed, endlessSeed, higherLowerRun, isRight, type Guess } from "@/domain/modes/higherLower";
 import { currentDay } from "@/domain/progression/missions";
+import { useRecordPuzzleDay } from "./usePuzzleDays";
 import type { Player } from "@/domain/types";
 
 export type HlPhase = "guess" | "reveal" | "over";
@@ -16,6 +17,7 @@ export type HlPhase = "guess" | "reveal" | "over";
  */
 export function useHigherLower(daily: boolean) {
   const { user } = useAuth();
+  const recordDay = useRecordPuzzleDay("higher-lower");
   const day = currentDay();
   // The endless seed is picked in the browser after load, so server and client render the same first frame.
   const [endless, setEndless] = useState<string | null>(null);
@@ -58,6 +60,7 @@ export function useHigherLower(daily: boolean) {
       if (daily) {
         writeDailyDone(day, final);
         setDoneToday(final);
+        recordDay(`${final} in a row`);
       }
       if (user && seed) {
         void sendRun(seed, all).then((res) => {
@@ -65,7 +68,7 @@ export function useHigherLower(daily: boolean) {
         });
       }
     },
-    [phase, shown, next, guesses, run, daily, day, user, seed],
+    [phase, shown, next, guesses, run, daily, day, user, seed, recordDay],
   );
 
   /** After a right guess's reveal: the next player comes up. */

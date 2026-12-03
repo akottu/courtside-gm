@@ -29,6 +29,10 @@ export const DEV_NOTES: DevNote[] = [
         "18 new team pools, so all 30 franchises now have one: Hawks, Nets, Hornets, Cavaliers, Nuggets, Pistons, Pacers, Clippers, Grizzlies, Timberwolves, Pelicans, Thunder, Magic, Trail Blazers, Kings, Raptors, Jazz and Wizards. Each covers the franchise's whole history, so the SuperSonics are in the Thunder's and the Bullets in the Wizards'. Win with 3 of a team's legends to unlock its pool.",
       ],
       [
+        "Today's puzzles on the home page",
+        "The home page has a Today's puzzles row under the Daily Draft and Weekly Challenge: Perfect Team and Higher or Lower, each marked with how you did once you've played today's.",
+      ],
+      [
         "Higher or Lower uses every season",
         "Higher or Lower now draws from every season of every well-known player (2013 LeBron and 2005 LeBron are different cards), and each card shows that season's team, position and year. Never the same player twice in a row.",
       ],
