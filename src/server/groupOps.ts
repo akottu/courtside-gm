@@ -16,7 +16,6 @@ import {
   groupOwing,
   groupToPlace,
   placeGroupPick,
-  playBracket,
   resolveGroupRound,
   startGroupRounds,
   validateGroupList,
@@ -67,6 +66,7 @@ import {
 } from "./groupServer";
 import { withSeed } from "@/domain/rng";
 import { rateGroup, resolve } from "./groupPlayoffServer";
+import { playGroupFinish } from "@/domain/pvp/groupRoundRobin";
 import { ROSTER_SIZE } from "@/domain/types";
 import { onlineBots, type Bot } from "@/domain/pvp/bots";
 import type { SupabaseClient } from "@supabase/supabase-js";
@@ -219,7 +219,7 @@ async function resolveRoundIfReady(db: SupabaseClient, id: string, firstTurn: nu
     const seed = await seedOf(db, id);
     const { next, results } = withSeed(seed, () => {
       const next = resolveGroupRound(state, actions);
-      return { next, results: next.done ? playBracket(next) : null };
+      return { next, results: next.done ? playGroupFinish(groupModeOf(match), next) : null };
     });
     if (results) {
       if (await write(db, match, { status: "done", state: next, results, round_deadline: null })) {
@@ -305,7 +305,8 @@ export async function handleGroup(
     }
 
     case "create": {
-      const mode = body.mode === "gauntlet" ? "gauntlet" : "playoff-run";
+      const mode: GroupMode =
+        body.mode === "gauntlet" ? "gauntlet" : body.mode === "sealed-list" ? "sealed-list" : "playoff-run";
       const size = Number(body.size);
       // Gauntlet: one pool for every round, or (no category) a random pool each round.
       const category = mode === "gauntlet" && !body.category ? null : body.category;
@@ -346,11 +347,12 @@ export async function handleGroup(
           : null;
       const name = await displayName(db, userId);
       const visibility = body.visibility === "public" ? "public" : "private";
-      const format = formatOf(body);
+      // Sealed List is only ever sealed lists.
+      const format = mode === "sealed-list" ? "sealed" : formatOf(body);
       const pace = format === "live" ? "live" : "async";
       const hostPlays = body.hostPlays !== false; // default true
       // Checked once the request itself is known to be good.
-      if (!trusted) await requireModeOpen(db, userId, mode === "gauntlet" ? "group-gauntlet" : "playoff-run");
+      if (!trusted) await requireModeOpen(db, userId, mode === "gauntlet" ? "group-gauntlet" : mode);
       const customDeadline = hours ? new Date(Date.now() + hours * 3600_000).toISOString() : null;
       for (let attempt = 0; attempt < 4; attempt++) {
         const { data, error } = await db
@@ -445,7 +447,7 @@ export async function handleGroup(
         notify(
           match.host_id,
           "group_invite",
-          `${joinerName} joined your ${match.mode === "gauntlet" ? "game of The Cut" : "Playoff Run"}`,
+          `${joinerName} joined your ${match.mode === "gauntlet" ? "game of The Cut" : match.mode === "sealed-list" ? "Sealed List" : "Playoff Run"}`,
           `${members.length + 1}/${match.size} GMs`,
           `/group/${match.id}`,
         );

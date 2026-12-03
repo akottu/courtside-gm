@@ -40,7 +40,6 @@ export type GameModeId =
   | "nomination"
   | "sunk-cost"
   | "xfactor"
-  | "sealed-list"
   | "second-price"
   | "package-deal"
   | "downhill";
@@ -62,8 +61,6 @@ export interface GameModeDef {
   poolSize: number;
   /** Sealed lists work for this mode (Mystery hides players, so it doesn't). */
   sealed: boolean;
-  /** Played only with sealed lists (Sealed List: the whole point is handing in every bid up front). */
-  sealedOnly?: boolean;
   /** Playable head-to-head. (Mystery's hidden players are kept server-side; see src/domain/modes/mystery.) */
   available: boolean;
 }
@@ -165,21 +162,6 @@ export const GAME_MODES: GameModeDef[] = [
     sealed: true,
     available: true,
   },
-  // Head-to-head since Dec 2 2026 (before, CPU only; their CPU games were rated
-  // under the same ids, so a rating carries over).
-  {
-    id: "sealed-list",
-    name: "Sealed List",
-    emoji: "📝",
-    color: ALT_MODE_COLOR,
-    tagline: "Hand in every bid before it starts",
-    rules: "standard",
-    budget: STARTING_BUDGET,
-    poolSize: 10,
-    sealed: true,
-    sealedOnly: true,
-    available: true,
-  },
   {
     id: "second-price",
     name: "Second Price",
@@ -225,6 +207,7 @@ export const RATED_MODE_IDS = GAME_MODES.map((m) => m.id);
 export const GROUP_RATED_MODES = [
   { id: "playoff-run", name: "Playoff Run", short: "Playoff", emoji: "🏆", color: ALT_MODE_COLOR },
   { id: "gauntlet", name: "The Cut", short: "The Cut", emoji: "✂️", color: ALT_MODE_COLOR },
+  { id: "sealed-list", name: "Sealed List", short: "Sealed", emoji: "📝", color: ALT_MODE_COLOR },
 ] as const;
 
 /** Modes played only against the CPU so far: their games are rated too (src/server/cpuRating).
@@ -241,7 +224,6 @@ export const PUZZLE_RATED_MODES = [
 /** Short names for the rating boards, where a mode's full name is too long. */
 const SHORT_NAMES: Partial<Record<GameModeId, string>> = {
   "second-price": "2nd Price",
-  "sealed-list": "Sealed",
   "package-deal": "Package",
 };
 
