@@ -22,6 +22,8 @@ export const MODE_INFO: Record<string, { name: string; icon: IconName; color: st
   downhill: { name: "Downhill", icon: "downhill_skiing", color: ALT_MODE_COLOR },
   "perfect-team": { name: "Perfect Team", icon: "extension", color: ALT_MODE_COLOR },
   "higher-lower": { name: "Higher or Lower", icon: "height", color: ALT_MODE_COLOR },
+  "starting-grid": { name: "Starting Five Grid", icon: "grid_view", color: ALT_MODE_COLOR },
+  connections: { name: "Connections", icon: "workspaces", color: ALT_MODE_COLOR },
 };
 
 export const modeInfo = (id: string | null | undefined) => MODE_INFO[id ?? "standard"] ?? MODE_INFO.standard;

@@ -1,0 +1,189 @@
+"use client";
+
+import { useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import Icon, { EmojiIcon } from "@/components/ui/Icon";
+import ModeUnlockActions from "@/components/modes/ModeUnlockActions";
+import { useAuth } from "@/hooks/AuthContext";
+import { useCpuLevelChoice } from "@/hooks/useCpuLevelChoice";
+import { useCpuRatings } from "@/hooks/useCpuRatings";
+import { useModeStatuses } from "@/hooks/useModeStatuses";
+import { usePlayOnline } from "@/hooks/usePlayOnline";
+import { CPU_TIER_IDS, DIFFICULTY_LABELS } from "@/domain/cpu/cpu";
+import { cpuStartHref, friendModeChoice, modesFor, startCopy, type Opponent } from "@/domain/modes/catalog";
+import { poolPlayersNeeded } from "@/domain/modes/poolNeeds";
+import AllModesBoard from "./AllModesBoard";
+import CpuLevelSlider from "./CpuLevelSlider";
+import ModeStandings from "./ModeStandings";
+import NewGameModeList from "./NewGameModeList";
+import OpponentPicker from "./OpponentPicker";
+import PoolPicker from "./PoolPicker";
+
+const OPPONENT_WORDS: Record<Opponent, string> = { cpu: "vs CPU", friend: "with a friend", online: "online" };
+
+const isOpponent = (v: string | null): v is Opponent => v === "cpu" || v === "friend" || v === "online";
+
+/**
+ * The New game screen: who you play (the CPU, a friend, someone online), the
+ * modes that can be played that way, the pool and CPU level, and the
+ * standings, then one button that starts it. ?vs= and ?mode= preselect.
+ */
+export default function NewGame() {
+  const params = useSearchParams();
+  const router = useRouter();
+  const { user, signInWithGoogle } = useAuth();
+  const unlocks = useModeStatuses();
+  const online = usePlayOnline();
+  const [opponent, setOpponent] = useState<Opponent>(() => {
+    const vs = params.get("vs");
+    return isOpponent(vs) ? vs : "cpu";
+  });
+  const [modeId, setModeId] = useState(params.get("mode") ?? "standard");
+  const [level, setLevel] = useCpuLevelChoice();
+  const [category, setCategory] = useState(params.get("category") ?? "random");
+  const [board, setBoard] = useState<"mode" | "all">("mode");
+
+  const modes = modesFor(opponent);
+  // A mode this opponent can't play falls back to the first one that can.
+  const mode = modes.find((m) => m.id === modeId) ?? modes[0];
+  const versusCpu = opponent === "cpu" && mode.kind === "1v1";
+  const cpuRatings = useCpuRatings(versusCpu ? mode.id : null);
+  const lockOf = (id: string) => unlocks.modes?.find((x) => x.id === id && !x.unlocked) ?? null;
+  const lock = lockOf(mode.id);
+  const showPool = mode.kind === "1v1" && opponent !== "online";
+  const { note, cta } = startCopy(opponent, mode);
+  const needsSignIn = !user && (opponent !== "cpu" || mode.kind === "Group");
+
+  function pickMode(id: string) {
+    setModeId(id);
+    setBoard("mode");
+    online.clearError();
+  }
+
+  function start() {
+    if (needsSignIn) return void signInWithGoogle();
+    if (opponent === "online") {
+      if (mode.kind === "Group") void online.joinLobby("gauntlet");
+      else void online.playOnline(mode.id);
+      return;
+    }
+    if (opponent === "friend") {
+      const pool = mode.kind === "1v1" ? `&category=${encodeURIComponent(category)}` : "";
+      return router.push(`/play/friends?mode=${friendModeChoice(mode.id)}${pool}`);
+    }
+    // A Random level is picked as you start.
+    const tier = level === "random" ? CPU_TIER_IDS[Math.floor(Math.random() * CPU_TIER_IDS.length)] : level;
+    router.push(cpuStartHref(mode, category, tier));
+  }
+
+  const summary = [
+    mode.name,
+    OPPONENT_WORDS[opponent],
+    versusCpu ? (level === "random" ? "Random level" : DIFFICULTY_LABELS[level]) : null,
+  ]
+    .filter(Boolean)
+    .join(" · ");
+
+  return (
+    <div className="flex flex-col gap-6">
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px]">
+        <div className="flex min-w-0 flex-col gap-6">
+          <Step n={1} title="Play against">
+            <OpponentPicker
+              value={opponent}
+              onChange={(o) => {
+                setOpponent(o);
+                online.clearError();
+              }}
+            />
+          </Step>
+          <Step n={2} title="Mode">
+            <NewGameModeList opponent={opponent} value={mode.id} onChange={pickMode} locked={(id) => !!lockOf(id)} />
+          </Step>
+        </div>
+
+        <div className="flex min-w-0 flex-col gap-6 lg:sticky lg:top-4 lg:self-start">
+          <Step n={3} title="Settings">
+            <div className="flex flex-col gap-3 rounded-2xl border border-neutral-800 bg-surface p-4">
+              <p className="flex items-center gap-2 text-lg font-extrabold text-white">
+                <EmojiIcon emoji={mode.emoji} style={{ color: mode.color }} />
+                {mode.name}
+              </p>
+              {lock ? (
+                <ModeUnlockActions status={lock} buy={unlocks.buy} compact />
+              ) : (
+                <>
+                  {showPool && (
+                    <PoolPicker category={category} setCategory={setCategory} minPlayers={poolPlayersNeeded(mode.id)} />
+                  )}
+                  {versusCpu && <CpuLevelSlider level={level} onChange={setLevel} ratings={cpuRatings} />}
+                  <p className="text-sm leading-relaxed text-neutral-300">{note}</p>
+                </>
+              )}
+            </div>
+          </Step>
+
+          <section aria-labelledby="standings-h" className="rounded-2xl border border-neutral-800 bg-surface p-4">
+            <div className="mb-3 flex items-center justify-between gap-3">
+              <h2 id="standings-h" className="text-sm font-extrabold text-white">
+                Standings
+              </h2>
+              <div role="tablist" className="flex rounded-full border border-neutral-800 p-0.5 text-xs font-bold">
+                {(["mode", "all"] as const).map((b) => (
+                  <button
+                    key={b}
+                    role="tab"
+                    aria-selected={board === b}
+                    onClick={() => setBoard(b)}
+                    className={`min-h-8 rounded-full px-3 transition ${
+                      board === b ? "bg-neutral-800 text-white" : "text-neutral-400 hover:text-neutral-200"
+                    }`}
+                  >
+                    {b === "mode" ? "This mode" : "All modes"}
+                  </button>
+                ))}
+              </div>
+            </div>
+            {board === "mode" ? <ModeStandings modeId={mode.id} /> : <AllModesBoard modes={modes} onPick={pickMode} />}
+          </section>
+        </div>
+      </div>
+
+      <div
+        className="sticky bottom-0 z-10 -mx-4 border-t border-neutral-800 bg-neutral-950/95 px-4 pt-3 backdrop-blur sm:mx-0 sm:rounded-2xl sm:border"
+        // Clear the phone's home bar.
+        style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom, 0px))" }}
+      >
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="min-w-0">
+            <p className="truncate text-[15px] font-bold text-white">{summary}</p>
+            {online.error && <p className="text-xs font-semibold text-red-400">{online.error}</p>}
+          </div>
+          <button
+            onClick={start}
+            disabled={!!lock || online.finding}
+            className={`inline-flex min-h-12 items-center gap-2 rounded-2xl px-7 text-[17px] font-extrabold transition disabled:opacity-50 ${
+              opponent === "online"
+                ? "bg-teal-400 text-teal-950 hover:bg-teal-300"
+                : "bg-brand-500 text-neutral-950 hover:bg-brand-400"
+            }`}
+          >
+            <Icon name={opponent === "online" ? "public" : "play_arrow"} />
+            {online.finding ? "Finding…" : needsSignIn ? "Sign in to play" : cta}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Step({ n, title, children }: { n: number; title: string; children: React.ReactNode }) {
+  return (
+    <section className="flex flex-col gap-3">
+      <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">
+        {n} · {title}
+      </h2>
+      {children}
+    </section>
+  );
+}

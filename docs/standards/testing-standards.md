@@ -88,6 +88,7 @@ tests/
 - **Files stay small.** Shared setup goes in `tests/helpers/`, not copied between files.
 - **Configuration tests are allowed, in `tests/config/` only.** They check that settings and data agree (every pool id in the unlock list is a real pool; the modes the code saves are the modes `db/schema` allows). They're labelled as configuration and never counted as behavior tests. A configuration test that only repeats a constant (`expect(SIZE).toBe(3)`) doesn't belong anywhere.
 - **Golden tests** (pinned simulation output) live in `tests/unit/` next to the rule they pin. An intended change re-records them in the same commit, with a dated note saying why and what changed.
+- **Hooks that open something go inside a `describe`.** `npm test` runs many files in one process, and there a file's top-level `before()` runs before every file's tests and its `after()` only after all of them, so every file's database (about 250 MB) would be open at once. Wrapped in one `describe` per file, they open and close around that file's tests. `tests/config/testLayout.test.ts` checks it.
 - **Tests are fast.** A test over 1 s or a file over 2 s (`npm run test:timing` flags them) needs a reason: fewer seeded runs that still fail under the mutation, results built once per file, or the work split across processes (as the golden tests are). The whole `npm test` should stay around half a minute.
 
 ## 9. Coverage

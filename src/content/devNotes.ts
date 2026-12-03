@@ -29,6 +29,22 @@ export const DEV_NOTES: DevNote[] = [
         "18 new team pools, so all 30 franchises now have one: Hawks, Nets, Hornets, Cavaliers, Nuggets, Pistons, Pacers, Clippers, Grizzlies, Timberwolves, Pelicans, Thunder, Magic, Trail Blazers, Kings, Raptors, Jazz and Wizards. Each covers the franchise's whole history, so the SuperSonics are in the Thunder's and the Bullets in the Wizards'. Win with 3 of a team's legends to unlock its pool.",
       ],
       [
+        "Connections",
+        "A new daily puzzle: sixteen players, four hidden groups of four. Each group is a pool: a team's legends, an era, an honor, and a kind of player or a jersey number, from easiest to hardest. Pick four and submit; three right is \"one away\"; four mistakes and it's over. Share your rows of colors, or play practice puzzles.",
+      ],
+      [
+        "Starting Five Grid",
+        "A new daily puzzle: three team pools down the side, three honors, eras or jersey numbers across the top. Name a player who's in both for each square, with nine guesses and each player only once. When it's over, open squares show how many players fit and the best known of them. Share your grid, or play practice grids.",
+      ],
+      [
+        "Today's puzzles on the home page",
+        "The home page has a Today's puzzles row under the Daily Draft and Weekly Challenge: Perfect Team and Higher or Lower, each marked with how you did once you've played today's.",
+      ],
+      [
+        "Higher or Lower uses every season",
+        "Higher or Lower now draws from every season of every well-known player (2013 LeBron and 2005 LeBron are different cards), and each card shows that season's team, position and year. Never the same player twice in a row.",
+      ],
+      [
         "Higher or Lower",
         "A new puzzle: one player's rating is shown, is the next one rated higher or lower? One wrong guess ends the run, and the ratings get closer the longer you go. Everyone gets the same run each day (your first try counts on the board), or play endless. Share your streak as a row of squares. Perfect Team and Higher or Lower now sit under Puzzles in the modes list.",
       ],

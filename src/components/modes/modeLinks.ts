@@ -18,4 +18,6 @@ export const MODE_HREF: Record<string, string> = {
   downhill: "/downhill",
   "perfect-team": "/perfect-team",
   "higher-lower": "/higher-lower",
+  "starting-grid": "/grid",
+  connections: "/connections",
 };

@@ -1,22 +1,24 @@
 // A Higher or Lower run's players, in order (higherLowerRun and the gap window
 // it draws from, gapFor; src/domain/modes/higherLower.ts): seeded, so a day's
-// run is the same for everyone; no repeats, never the same rating twice in a
-// row, real NBA players only, and the ratings get closer as the run goes on.
+// run is the same for everyone; no season version twice, never the same player or
+// rating twice in a row, season versions only, and the ratings get closer as the
+// run goes on.
 // Invalid input: n/a, every caller passes a seed and the shipped player list.
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
-  HL_MIN_RATING,
   HL_RUN_LENGTH,
   dailyRunSeed,
   endlessSeed,
   gapFor,
   higherLowerRun,
+  seasonVersions,
+  versionKey,
 } from "@/domain/modes/higherLower";
 import { madeUpPlayer } from "../../helpers/draft";
 
 const RUN = higherLowerRun(dailyRunSeed("2026-12-03"));
-const ids = (run: { id: number }[]) => run.map((p) => p.id);
+const ids = (run: { id: number; season?: number }[]) => run.map(versionKey);
 
 // ── Happy ────────────────────────────────────────────────────────────
 
@@ -25,7 +27,7 @@ test("a day's run is the same every time it's drawn, and the next day's is diffe
   assert.notDeepEqual(ids(higherLowerRun(dailyRunSeed("2026-12-04"))), ids(RUN));
 });
 
-test("a run is drawn out to its full length with nobody twice", () => {
+test("a run is drawn out to its full length with no season version twice", () => {
   assert.equal(RUN.length, HL_RUN_LENGTH);
   assert.equal(new Set(ids(RUN)).size, RUN.length);
 });
@@ -34,12 +36,17 @@ test("no player is rated the same as the one before him, so every guess has a ri
   for (let i = 1; i < RUN.length; i++) assert.notEqual(RUN[i].rating, RUN[i - 1].rating, `step ${i}`);
 });
 
-test("only real NBA players are drawn: nobody rated under the minimum, in a full run or 300 runs' openers", () => {
-  assert.ok(RUN.every((p) => p.rating >= HL_MIN_RATING));
-  // The first player is drawn from everyone, so many short runs reach the whole list.
+test("never the same player twice in a row, even in another season", () => {
+  for (let i = 1; i < RUN.length; i++) assert.notEqual(RUN[i].id, RUN[i - 1].id, `step ${i}`);
+});
+
+test("every card is a season version from the list, in a full run and 300 runs' openers", () => {
+  const known = new Set(seasonVersions().map(versionKey));
+  assert.ok(RUN.every((p) => p.season && known.has(versionKey(p))));
+  // The first card is drawn from everyone, so many short runs reach the whole list.
   for (let i = 0; i < 300; i++) {
     const [first] = higherLowerRun(endlessSeed(i / 300), undefined, 1);
-    assert.ok(first.rating >= HL_MIN_RATING, `${first.name} (${first.rating})`);
+    assert.ok(known.has(versionKey(first)), `${first.name} ${first.season}`);
   }
 });
 
@@ -70,6 +77,7 @@ test("with nobody in the window, the gap widens rather than ending the run", () 
   // Gaps of 30: far outside every window.
   const players = [40, 70, 100].map((r) => madeUpPlayer(r, ["PG"]));
   const run = higherLowerRun("hl-wide", players, 3);
+  assert.equal(new Set(run.map((p) => p.id)).size, 3);
   assert.equal(run.length, 3);
 });
 

@@ -1,0 +1,338 @@
+/**
+ * Every mode you can start from the modes list and the New game screen, in
+ * display order: its name, look, page, one-line pitch, what kind of game it is
+ * and who it can be played against. One list, so a new mode shows up in both.
+ */
+import { SERIES_GAMES } from "@/domain/simulation/simulation";
+import { ROSTER_SIZE, STARTING_BUDGET } from "@/domain/types";
+import { ALT_MODE_COLOR, STANDARD_MODE_COLOR } from "./modes";
+
+export interface ModeInfo {
+  /** Matches games.mode as written by saveModeGame. */
+  id: string;
+  name: string;
+  emoji: string;
+  color: string;
+  href: string;
+  tagline: string;
+  /** Who you play: "1v1" modes work vs the CPU and online; "Solo" runs are vs the CPU; "Group" is 2–8 GMs;
+   *  "Puzzle" is quick, no draft, made to share. */
+  kind: "1v1" | "Solo" | "Group" | "Puzzle";
+  /** Where it can be played, shown on the tile (many modes are more than one kind of game). */
+  plays: ("Solo" | "CPU" | "Online" | "Friends" | "Puzzle")[];
+  /** Not built yet: shown greyed out with a Soon tag. */
+  soon?: boolean;
+}
+
+export const EVERYWHERE: ModeInfo["plays"] = ["CPU", "Online", "Friends"];
+
+// 1v1 modes first (vs the CPU any time, rated online), then the solo runs, then the group mode.
+export const MODE_CATALOG: ModeInfo[] = [
+  {
+    id: "standard",
+    name: "Standard",
+    emoji: "⭐",
+    color: STANDARD_MODE_COLOR,
+    href: "/draft?category=random",
+    tagline: `${ROSTER_SIZE} slots · $${STARTING_BUDGET} each · best-of-${SERIES_GAMES}`,
+    kind: "1v1",
+    plays: EVERYWHERE,
+  },
+  {
+    id: "blacktop",
+    name: "Blacktop",
+    emoji: "🏀",
+    color: ALT_MODE_COLOR,
+    href: "/blacktop",
+    tagline: "3v3 · $15 each · one game to 21",
+    kind: "1v1",
+    plays: EVERYWHERE,
+  },
+  {
+    id: "full-gm",
+    name: "Full GM",
+    emoji: "📋",
+    color: ALT_MODE_COLOR,
+    href: "/full-gm",
+    tagline: "13-man roster · $100 · leftover money builds facilities",
+    kind: "1v1",
+    plays: EVERYWHERE,
+  },
+  {
+    id: "deficit",
+    name: "Deficit",
+    emoji: "📉",
+    color: ALT_MODE_COLOR,
+    href: "/deficit",
+    tagline: "Either GM (you or the CPU) may start $5–15 short · ratings count the gap",
+    kind: "1v1",
+    plays: EVERYWHERE,
+  },
+  {
+    id: "mystery",
+    name: "Mystery",
+    emoji: "❓",
+    color: ALT_MODE_COLOR,
+    href: "/mystery",
+    tagline: "Players hidden until they're won · buy hints",
+    kind: "1v1",
+    plays: EVERYWHERE,
+  },
+  {
+    id: "nomination",
+    name: "Nomination",
+    emoji: "🎯",
+    color: ALT_MODE_COLOR,
+    href: "/nomination",
+    tagline: "Take turns picking who's up for bid",
+    kind: "1v1",
+    plays: EVERYWHERE,
+  },
+  {
+    id: "sunk-cost",
+    name: "Sunk Cost",
+    emoji: "💸",
+    color: ALT_MODE_COLOR,
+    href: "/sunk-cost",
+    tagline: "$50 · lose a bid, still pay it",
+    kind: "1v1",
+    plays: EVERYWHERE,
+  },
+  {
+    id: "xfactor",
+    name: "X-Factor",
+    emoji: "✨",
+    color: ALT_MODE_COLOR,
+    href: "/x-factor",
+    tagline: "Every player has a trait that may swing a game",
+    kind: "1v1",
+    plays: EVERYWHERE,
+  },
+  {
+    id: "gauntlet",
+    name: "Gauntlet",
+    emoji: "🔥",
+    color: ALT_MODE_COLOR,
+    href: "/gauntlet",
+    tagline: "A tougher CPU every round · how far can you go?",
+    kind: "Solo",
+    plays: ["Solo"],
+  },
+  {
+    id: "perfect-team",
+    name: "Perfect Team",
+    emoji: "🧩",
+    color: ALT_MODE_COLOR,
+    href: "/perfect-team",
+    tagline: "No opponent · every player has a price · build the best five for $25",
+    kind: "Puzzle",
+    plays: ["Puzzle"],
+  },
+  {
+    id: "higher-lower",
+    name: "Higher or Lower",
+    emoji: "↕️",
+    color: ALT_MODE_COLOR,
+    href: "/higher-lower",
+    tagline: "Is the next player rated higher or lower? · a new run every day",
+    kind: "Puzzle",
+    plays: ["Puzzle"],
+  },
+  {
+    id: "starting-grid",
+    name: "Starting Five Grid",
+    emoji: "🔳",
+    color: ALT_MODE_COLOR,
+    href: "/grid",
+    tagline: "A player in both pools for each square · a new grid every day",
+    kind: "Puzzle",
+    plays: ["Puzzle"],
+  },
+  {
+    id: "connections",
+    name: "Connections",
+    emoji: "🪢",
+    color: ALT_MODE_COLOR,
+    href: "/connections",
+    tagline: "Sixteen players, four hidden groups · a new puzzle every day",
+    kind: "Puzzle",
+    plays: ["Puzzle"],
+  },
+  {
+    id: "playoff-run",
+    name: "Playoff Run",
+    emoji: "🏆",
+    color: ALT_MODE_COLOR,
+    href: "/playoff-run",
+    tagline: "You and 7 CPU GMs draft from one 40-player pool · then a bracket",
+    kind: "Solo",
+    plays: ["Solo"],
+  },
+  {
+    id: "group-gauntlet",
+    name: "The Cut",
+    emoji: "✂️",
+    color: ALT_MODE_COLOR,
+    href: "/the-cut",
+    tagline: "Lowest team score is cut each round · last one standing",
+    kind: "Group",
+    plays: ["CPU", "Online", "Friends"],
+  },
+  {
+    id: "sealed-list",
+    name: "Sealed List",
+    emoji: "📝",
+    color: ALT_MODE_COLOR,
+    href: "/sealed-list",
+    tagline: "2–8 GMs hand in every bid up front · then everyone plays everyone",
+    kind: "Group",
+    plays: ["Friends"],
+  },
+  {
+    id: "second-price",
+    name: "Second Price",
+    emoji: "2️⃣",
+    color: ALT_MODE_COLOR,
+    href: "/second-price",
+    tagline: "Top bid wins, but pays the runner-up's bid",
+    kind: "1v1",
+    plays: EVERYWHERE,
+  },
+  {
+    id: "falling-price",
+    name: "Falling Price",
+    emoji: "⌛",
+    color: ALT_MODE_COLOR,
+    href: "/falling-price",
+    tagline: "The price ticks down live · first GM to grab him gets him",
+    kind: "1v1",
+    plays: ["CPU"],
+  },
+  {
+    id: "package-deal",
+    name: "Package Deal",
+    emoji: "🔗",
+    color: ALT_MODE_COLOR,
+    href: "/package-deal",
+    tagline: "Players come up in pairs · one bid buys both · your worst one is cut",
+    kind: "1v1",
+    plays: EVERYWHERE,
+  },
+  {
+    id: "downhill",
+    name: "Downhill",
+    emoji: "⛷️",
+    color: ALT_MODE_COLOR,
+    href: "/downhill",
+    tagline: "Every bid must be lower than your last one",
+    kind: "1v1",
+    plays: EVERYWHERE,
+  },
+  // Coming soon.
+  {
+    id: "career",
+    name: "Story Mode",
+    emoji: "📖",
+    color: ALT_MODE_COLOR,
+    href: "#",
+    tagline: "Build one franchise over seasons · trades, contracts, rivals",
+    kind: "Solo",
+    plays: [],
+    soon: true,
+  },
+  {
+    id: "steal",
+    name: "Steal",
+    emoji: "✋",
+    color: ALT_MODE_COLOR,
+    href: "#",
+    tagline: "Once a draft, take a player the CPU just won · pay his price + $2",
+    kind: "1v1",
+    plays: [],
+    soon: true,
+  },
+  {
+    id: "open-book",
+    name: "Open Book",
+    emoji: "👀",
+    color: ALT_MODE_COLOR,
+    href: "#",
+    tagline: "See the whole pool and its order up front · plan every bid",
+    kind: "1v1",
+    plays: [],
+    soon: true,
+  },
+  {
+    id: "bidding-war",
+    name: "Bidding War",
+    emoji: "🔨",
+    color: ALT_MODE_COLOR,
+    href: "#",
+    tagline: "No blind bids · raise $1 at a time until someone drops out",
+    kind: "1v1",
+    plays: [],
+    soon: true,
+  },
+];
+
+/** Who a new game is against, on the New game screen. */
+export type Opponent = "cpu" | "friend" | "online";
+
+/** The kinds of game in the order the New game screen lists them (puzzles live on their own). */
+export const KIND_ORDER: { kind: ModeInfo["kind"]; name: string; sub: Record<Opponent, string> }[] = [
+  {
+    kind: "1v1",
+    name: "Heads up",
+    sub: { cpu: "You and one CPU GM", friend: "You and a friend", online: "You and someone online · rated" },
+  },
+  {
+    kind: "Solo",
+    name: "Solo",
+    sub: { cpu: "Just you, against a run of CPUs", friend: "", online: "" },
+  },
+  {
+    kind: "Group",
+    name: "Group",
+    sub: { cpu: "You and a field of CPU GMs", friend: "2 to 8 GMs", online: "An open lobby · starts when it's full" },
+  },
+];
+
+/** The modes that can be played against this opponent (built ones only; no puzzles). */
+export function modesFor(opponent: Opponent, catalog: ModeInfo[] = MODE_CATALOG): ModeInfo[] {
+  const plays: ModeInfo["plays"][number] = opponent === "cpu" ? "CPU" : opponent === "friend" ? "Friends" : "Online";
+  return catalog.filter(
+    (m) => !m.soon && m.kind !== "Puzzle" && (m.plays.includes(plays) || (opponent === "cpu" && m.kind === "Solo")),
+  );
+}
+
+/**
+ * Where "Play" against the CPU goes: the mode's page with the pool and the CPU
+ * level on it (a 1v1 mode), or just its page (solo runs and group fields pick
+ * their own).
+ */
+export function cpuStartHref(mode: ModeInfo, category: string, tier: string): string {
+  if (mode.kind !== "1v1") return mode.href;
+  const [path] = mode.href.split("?");
+  return `${path}?category=${encodeURIComponent(category)}&diff=${tier}`;
+}
+
+/** The Custom game setup's id for a mode (The Cut is "gauntlet" there). */
+export const friendModeChoice = (id: string) => (id === "group-gauntlet" ? "gauntlet" : id);
+
+/** What starting a game of `mode` against `opponent` does, and its button's words. */
+export function startCopy(opponent: Opponent, mode: ModeInfo): { note: string; cta: string } {
+  if (opponent === "cpu") {
+    if (mode.kind === "Solo")
+      return { note: "Just you against the CPUs. Your best run goes on the standings.", cta: "Play" };
+    if (mode.kind === "Group")
+      return { note: "You and a field of CPU GMs, one at each level from Rookie to Legend.", cta: "Play" };
+    return { note: `Starts right away. Coins and your ${mode.name} rating count.`, cta: "Play" };
+  }
+  if (opponent === "friend")
+    return mode.kind === "Group"
+      ? { note: "Next, pick how many GMs and send them the link.", cta: "Set up the game" }
+      : { note: "Next, pick how you'll bid and send your friend the link.", cta: "Set up the game" };
+  return mode.kind === "Group"
+    ? { note: "Joins the open lobby, or opens one. It starts when it's full.", cta: "Join the lobby" }
+    : { note: "Joins an open game of this mode, or opens one. A day a move, rated.", cta: "Find a game" };
+}

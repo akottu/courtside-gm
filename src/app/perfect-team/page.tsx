@@ -9,6 +9,7 @@ import PageSkeleton from "@/components/ui/PageSkeleton";
 import { PoolLabel } from "@/components/ui/TeamBadge";
 import { useAuth } from "@/hooks/AuthContext";
 import { usePuzzleRating } from "@/hooks/usePuzzleRating";
+import { useRecordPuzzleDay } from "@/hooks/usePuzzleDays";
 import {
   dailyPuzzleId,
   parsePuzzleId,
@@ -40,6 +41,7 @@ function PerfectTeamInner() {
   const router = useRouter();
   const { user, signInWithGoogle } = useAuth();
   const { attempt, submit, reset, next } = usePuzzleRating();
+  const recordDay = useRecordPuzzleDay("perfect-team");
   const today = currentDay();
   const pools = viablePools();
   const ref = useMemo(() => {
@@ -91,7 +93,8 @@ function PerfectTeamInner() {
           key={`${ref.id}-${round}`}
           priced={priced}
           category={ref.category}
-          onLockIn={({ picks }) => {
+          onLockIn={({ picks, percent }) => {
+            if (ref.daily && round === 0) recordDay(percent === 100 ? "Perfect!" : `${percent}% of perfect`);
             if (user && round === 0) void submit(ref.id, picks);
           }}
           ratingNote={

@@ -208,3 +208,5 @@ auto_stories
 gavel
 extension
 castle
+grid_view
+workspaces

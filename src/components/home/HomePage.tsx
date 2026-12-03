@@ -10,12 +10,12 @@ import MuteButton from "@/components/ui/MuteButton";
 import OnboardingOverlay from "@/components/site/OnboardingOverlay";
 import StreakAndMissions from "@/components/progression/StreakAndMissions";
 import WeeklyChallenge from "@/components/progression/WeeklyChallenge";
-import AlternativeModes from "@/components/play/AlternativeModes";
 import OnlineNowCard from "./OnlineNowCard";
 import PlayCard from "./PlayCard";
 import GmOfTheDay from "./GmOfTheDay";
 import DailyPoll from "./DailyPoll";
 import FranchiseCard from "./FranchiseCard";
+import TodaysPuzzles from "./TodaysPuzzles";
 import YourMoveCard, { useYourMoves } from "./YourMoveCard";
 import { PageMain } from "@/components/ui";
 import { useAuth } from "@/hooks/AuthContext";
@@ -107,11 +107,10 @@ export default function HomePage({ seed = null }: { seed?: HomeSeed | null }) {
             <DailyThemeCard expanded={open.daily} onToggle={() => toggleStandings("daily")} />
             <WeeklyChallenge expanded={open.weekly} onToggle={() => toggleStandings("weekly")} />
           </div>
+          <TodaysPuzzles />
           <FranchiseCard />
           <StreakAndMissions />
         </section>
-
-        <AlternativeModes />
 
         <footer className="flex flex-wrap items-center justify-between gap-3 text-[13px] text-neutral-400">
           <nav aria-label="About" className="flex flex-wrap items-center gap-x-4 gap-y-1 font-semibold">

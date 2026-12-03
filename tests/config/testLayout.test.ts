@@ -5,7 +5,7 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readdirSync, statSync } from "node:fs";
+import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 
 const ROOT = join(process.cwd(), "tests");
@@ -38,4 +38,16 @@ test("tests/helpers holds helpers only, no tests", () => {
     files(join(ROOT, "helpers")).filter((f) => /\.test\.(ts|mjs)$/.test(f)),
     [],
   );
+});
+
+// npm test runs many files in one process (scripts/test/run.ts), where a file's
+// top-level before() runs before every file's tests and its after() only after all of
+// them: every file's database would be open at once (about 250 MB each; 55 files ran a
+// 2-core machine out of memory). Inside a describe, they open and close around that
+// file's own tests.
+test("a test file that opens a database (or other heavy setup) keeps its hooks inside a describe", () => {
+  const topLevelHooks = files(ROOT)
+    .filter((f) => /^(unit|config|db)\//.test(f) && f.endsWith(".test.ts"))
+    .filter((f) => /^(before|after)\(/m.test(readFileSync(join(ROOT, f), "utf8")));
+  assert.deepEqual(topLevelHooks, []);
 });
