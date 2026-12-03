@@ -1,0 +1,1378 @@
+[
+  {
+    "entryId": "oscar-robertson-royals-1966-kings-legends",
+    "playerId": 14,
+    "name": "Oscar Robertson",
+    "number": 14,
+    "positions": [
+      "PG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Royals",
+    "teams": [
+      "Royals",
+      "Bucks"
+    ],
+    "rating": 93,
+    "accolades": [
+      "MVP",
+      "6x All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1966
+  },
+  {
+    "entryId": "chris-webber-kings-2001-kings-legends",
+    "playerId": 77,
+    "name": "Chris Webber",
+    "number": 4,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Warriors",
+      "Bullets",
+      "Wizards",
+      "76ers",
+      "Pistons"
+    ],
+    "rating": 91,
+    "accolades": [
+      "3x All-NBA",
+      "Rookie of the Year",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2001
+  },
+  {
+    "entryId": "nate-archibald-kings-1973-kings-legends",
+    "playerId": 254,
+    "name": "Nate Archibald",
+    "number": 10,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Royals",
+      "Nets",
+      "Celtics",
+      "Bucks"
+    ],
+    "rating": 91,
+    "accolades": [
+      "Scoring Champ",
+      "2x All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1973
+  },
+  {
+    "entryId": "domantas-sabonis-kings-2023-kings-legends",
+    "playerId": 109,
+    "name": "Domantas Sabonis",
+    "number": 10,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Thunder",
+      "Pacers"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "3x All-Star"
+    ],
+    "country": "Lithuania",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2023
+  },
+  {
+    "entryId": "peja-stojakovic-kings-2004-kings-legends",
+    "playerId": 503,
+    "name": "Peja Stojakovic",
+    "number": 16,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Pacers",
+      "Hornets",
+      "Mavericks"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "3x All-Star"
+    ],
+    "country": "Serbia",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2004
+  },
+  {
+    "entryId": "brad-miller-kings-2004-kings-legends",
+    "playerId": 504,
+    "name": "Brad Miller",
+    "number": 52,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Hornets",
+      "Bulls",
+      "Pacers",
+      "Rockets",
+      "Timberwolves"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2004
+  },
+  {
+    "entryId": "de-aaron-fox-kings-2023-kings-legends",
+    "playerId": 176,
+    "name": "De'Aaron Fox",
+    "number": 5,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Spurs"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2023
+  },
+  {
+    "entryId": "demarcus-cousins-kings-2017-kings-legends",
+    "playerId": 70,
+    "name": "DeMarcus Cousins",
+    "number": 15,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Pelicans",
+      "Warriors",
+      "Rockets",
+      "Bucks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2017
+  },
+  {
+    "entryId": "doug-christie-kings-2003-kings-legends",
+    "playerId": 1730,
+    "name": "Doug Christie",
+    "number": 13,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Lakers",
+      "Knicks",
+      "Raptors",
+      "Mavericks",
+      "Clippers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "3x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1992,
+    "season": 2003
+  },
+  {
+    "entryId": "jerry-lucas-royals-1966-kings-legends",
+    "playerId": 264,
+    "name": "Jerry Lucas",
+    "number": 16,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1960s-1970s",
+    "team": "Royals",
+    "teams": [
+      "Royals",
+      "Warriors",
+      "Knicks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "3x All-NBA",
+      "Rookie of the Year",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1966
+  },
+  {
+    "entryId": "mitch-richmond-kings-1998-kings-legends",
+    "playerId": 102,
+    "name": "Mitch Richmond",
+    "number": 2,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Warriors",
+      "Wizards",
+      "Lakers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "5x All-NBA",
+      "Rookie of the Year",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1998
+  },
+  {
+    "entryId": "nate-archibald-kings-1975-kings-legends",
+    "playerId": 254,
+    "name": "Nate Archibald",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Royals",
+      "Nets",
+      "Celtics",
+      "Bucks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Scoring Champ",
+      "3x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1975
+  },
+  {
+    "entryId": "otis-birdsong-kings-1981-kings-legends",
+    "playerId": 1319,
+    "name": "Otis Birdsong",
+    "number": 10,
+    "positions": [
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Nets",
+      "Celtics"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1977,
+    "season": 1981
+  },
+  {
+    "entryId": "sam-lacey-kings-1975-kings-legends",
+    "playerId": 3421,
+    "name": "Sam Lacey",
+    "number": 44,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Royals",
+      "Nets",
+      "Cavaliers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1970,
+    "season": 1975
+  },
+  {
+    "entryId": "brian-taylor-kings-1977-kings-legends",
+    "playerId": 5163,
+    "name": "Brian Taylor",
+    "number": 14,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Nets",
+      "Nuggets",
+      "Clippers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x Champion",
+      "All-ABA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 1972,
+    "season": 1977
+  },
+  {
+    "entryId": "domantas-sabonis-kings-2025-kings-legends",
+    "playerId": 109,
+    "name": "Domantas Sabonis",
+    "number": 11,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Thunder",
+      "Pacers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x All-NBA",
+      "3x All-Star"
+    ],
+    "country": "Lithuania",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2025
+  },
+  {
+    "entryId": "mike-bibby-kings-2004-kings-legends",
+    "playerId": 136,
+    "name": "Mike Bibby",
+    "number": 10,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Grizzlies",
+      "Hawks",
+      "Knicks"
+    ],
+    "rating": 88,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2004
+  },
+  {
+    "entryId": "ron-artest-kings-2007-kings-legends",
+    "playerId": 639,
+    "name": "Ron Artest",
+    "number": 93,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Bulls",
+      "Pacers",
+      "Rockets",
+      "Lakers",
+      "Knicks"
+    ],
+    "rating": 88,
+    "accolades": [
+      "DPOY",
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2007
+  },
+  {
+    "entryId": "vlade-divac-kings-2002-kings-legends",
+    "playerId": 193,
+    "name": "Vlade Divac",
+    "number": 21,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Lakers",
+      "Hornets"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "Serbia",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2002
+  },
+  {
+    "entryId": "johnny-green-royals-1971-kings-legends",
+    "playerId": 2596,
+    "name": "Johnny Green",
+    "number": 20,
+    "positions": [
+      "PF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Royals",
+    "teams": [
+      "Royals",
+      "Knicks",
+      "Bullets",
+      "Rockets",
+      "76ers",
+      "Kings"
+    ],
+    "rating": 87,
+    "accolades": [
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1959,
+    "season": 1971
+  },
+  {
+    "entryId": "phil-ford-kings-1979-kings-legends",
+    "playerId": 2352,
+    "name": "Phil Ford",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Bucks",
+      "Rockets"
+    ],
+    "rating": 87,
+    "accolades": [
+      "All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1978,
+    "season": 1979
+  },
+  {
+    "entryId": "isaiah-thomas-kings-2014-kings-legends",
+    "playerId": 392,
+    "name": "Isaiah Thomas",
+    "number": 22,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Suns",
+      "Celtics",
+      "Lakers",
+      "Nuggets",
+      "Wizards",
+      "Pelicans",
+      "Hornets"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2014
+  },
+  {
+    "entryId": "mike-woodson-kings-1983-kings-legends",
+    "playerId": 5738,
+    "name": "Mike Woodson",
+    "number": 42,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Knicks",
+      "Clippers",
+      "Rockets"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1980,
+    "season": 1983
+  },
+  {
+    "entryId": "rudy-gay-kings-2015-kings-legends",
+    "playerId": 338,
+    "name": "Rudy Gay",
+    "number": 8,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Grizzlies",
+      "Spurs",
+      "Jazz"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2015
+  },
+  {
+    "entryId": "scott-wedman-kings-1980-kings-legends",
+    "playerId": 5513,
+    "name": "Scott Wedman",
+    "number": 15,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Cavaliers",
+      "Celtics"
+    ],
+    "rating": 86,
+    "accolades": [
+      "2x All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1974,
+    "season": 1980
+  },
+  {
+    "entryId": "bobby-jackson-kings-2003-kings-legends",
+    "playerId": 494,
+    "name": "Bobby Jackson",
+    "number": 24,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Nuggets",
+      "Timberwolves",
+      "Grizzlies",
+      "Hornets"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Sixth Man of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2003
+  },
+  {
+    "entryId": "bobby-wanzer-royals-1952-kings-legends",
+    "playerId": 354,
+    "name": "Bobby Wanzer",
+    "number": 9,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1940s-1950s",
+    "team": "Royals",
+    "teams": [
+      "Royals"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1952
+  },
+  {
+    "entryId": "buddy-hield-kings-2019-kings-legends",
+    "playerId": 150,
+    "name": "Buddy Hield",
+    "number": 24,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Pacers",
+      "Warriors",
+      "Bulls"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "Bahamas",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2019
+  },
+  {
+    "entryId": "danny-ainge-kings-1990-kings-legends",
+    "playerId": 547,
+    "name": "Danny Ainge",
+    "number": 7,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Celtics",
+      "Trail Blazers",
+      "Suns"
+    ],
+    "rating": 85,
+    "accolades": [
+      "2x Champion",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1990
+  },
+  {
+    "entryId": "darren-collison-kings-2015-kings-legends",
+    "playerId": 1781,
+    "name": "Darren Collison",
+    "number": 7,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Hornets",
+      "Pacers",
+      "Mavericks",
+      "Clippers",
+      "Lakers"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2009,
+    "season": 2015
+  },
+  {
+    "entryId": "jack-twyman-royals-1962-kings-legends",
+    "playerId": 328,
+    "name": "Jack Twyman",
+    "number": 27,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Royals",
+    "teams": [
+      "Royals"
+    ],
+    "rating": 85,
+    "accolades": [
+      "2x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1962
+  },
+  {
+    "entryId": "kevin-martin-kings-2008-kings-legends",
+    "playerId": 3694,
+    "name": "Kevin Martin",
+    "number": 23,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Rockets",
+      "Thunder",
+      "Timberwolves"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2004,
+    "season": 2008
+  },
+  {
+    "entryId": "rodney-mccray-kings-1990-kings-legends",
+    "playerId": 3769,
+    "name": "Rodney McCray",
+    "number": 22,
+    "positions": [
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Rockets",
+      "Mavericks",
+      "Bulls"
+    ],
+    "rating": 85,
+    "accolades": [
+      "2x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1983,
+    "season": 1990
+  },
+  {
+    "entryId": "tyrese-haliburton-kings-2022-kings-legends",
+    "playerId": 167,
+    "name": "Tyrese Haliburton",
+    "number": 0,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Pacers"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "arnie-risen-royals-1949-kings-legends",
+    "playerId": 4597,
+    "name": "Arnie Risen",
+    "number": 14,
+    "positions": [
+      "C"
+    ],
+    "era": "1940s-1950s",
+    "team": "Royals",
+    "teams": [
+      "Royals",
+      "Celtics"
+    ],
+    "rating": 84,
+    "accolades": [
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1949
+  },
+  {
+    "entryId": "bob-davies-royals-1952-kings-legends",
+    "playerId": 351,
+    "name": "Bob Davies",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "1940s-1950s",
+    "team": "Royals",
+    "teams": [
+      "Royals"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Champion",
+      "4x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1952
+  },
+  {
+    "entryId": "clyde-lovellette-royals-1958-kings-legends",
+    "playerId": 3585,
+    "name": "Clyde Lovellette",
+    "number": 34,
+    "positions": [
+      "C"
+    ],
+    "era": "1950s-1960s",
+    "team": "Royals",
+    "teams": [
+      "Royals",
+      "Lakers",
+      "Hawks",
+      "Celtics"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1952,
+    "season": 1958
+  },
+  {
+    "entryId": "jon-barry-kings-2000-kings-legends",
+    "playerId": 1218,
+    "name": "Jon Barry",
+    "number": 20,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Bucks",
+      "Warriors",
+      "Hawks",
+      "Lakers",
+      "Pistons",
+      "Nuggets",
+      "Rockets"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1992,
+    "season": 2000
+  },
+  {
+    "entryId": "larry-drew-kings-1983-kings-legends",
+    "playerId": 2117,
+    "name": "Larry Drew",
+    "number": 22,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Pistons",
+      "Clippers",
+      "Lakers"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1980,
+    "season": 1983
+  },
+  {
+    "entryId": "maurice-stokes-royals-1958-kings-legends",
+    "playerId": 5096,
+    "name": "Maurice Stokes",
+    "number": 12,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1950s",
+    "team": "Royals",
+    "teams": [
+      "Royals"
+    ],
+    "rating": 84,
+    "accolades": [
+      "3x All-NBA",
+      "Rookie of the Year",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1955,
+    "season": 1958
+  },
+  {
+    "entryId": "reggie-king-kings-1981-kings-legends",
+    "playerId": 3329,
+    "name": "Reggie King",
+    "number": 51,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1980s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "SuperSonics"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1979,
+    "season": 1981
+  },
+  {
+    "entryId": "walt-williams-kings-1996-kings-legends",
+    "playerId": 490,
+    "name": "Walt Williams",
+    "number": 42,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Raptors",
+      "Trail Blazers",
+      "Rockets",
+      "Mavericks"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1996
+  },
+  {
+    "entryId": "harold-pressley-kings-1989-kings-legends",
+    "playerId": 4441,
+    "name": "Harold Pressley",
+    "number": 21,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Kings",
+    "teams": [
+      "Kings"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1986,
+    "season": 1989
+  },
+  {
+    "entryId": "jack-twyman-royals-1957-kings-legends",
+    "playerId": 328,
+    "name": "Jack Twyman",
+    "number": 10,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1950s-1960s",
+    "team": "Royals",
+    "teams": [
+      "Royals"
+    ],
+    "rating": 83,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1957
+  },
+  {
+    "entryId": "lionel-simmons-kings-1992-kings-legends",
+    "playerId": 4903,
+    "name": "Lionel Simmons",
+    "number": 22,
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s",
+    "team": "Kings",
+    "teams": [
+      "Kings"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1990,
+    "season": 1992
+  },
+  {
+    "entryId": "otis-thorpe-kings-1988-kings-legends",
+    "playerId": 428,
+    "name": "Otis Thorpe",
+    "number": 33,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1980s-2000s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Rockets",
+      "Trail Blazers",
+      "Pistons",
+      "Grizzlies",
+      "Wizards",
+      "Heat",
+      "Hornets"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1988
+  },
+  {
+    "entryId": "arnie-johnson-royals-1950-kings-legends",
+    "playerId": 3101,
+    "name": "Arnie Johnson",
+    "number": 12,
+    "positions": [
+      "SF"
+    ],
+    "era": "1940s-1950s",
+    "team": "Royals",
+    "teams": [
+      "Royals"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1950
+  },
+  {
+    "entryId": "reggie-theus-kings-1987-kings-legends",
+    "playerId": 5200,
+    "name": "Reggie Theus",
+    "number": 24,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1970s-1990s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Bulls",
+      "Hawks",
+      "Magic",
+      "Nets"
+    ],
+    "rating": 82,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1978,
+    "season": 1987
+  },
+  {
+    "entryId": "tyreke-evans-kings-2013-kings-legends",
+    "playerId": 2260,
+    "name": "Tyreke Evans",
+    "number": 13,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Pelicans",
+      "Grizzlies",
+      "Pacers"
+    ],
+    "rating": 82,
+    "accolades": [
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2009,
+    "season": 2013
+  },
+  {
+    "entryId": "wayne-embry-royals-1963-kings-legends",
+    "playerId": 2225,
+    "name": "Wayne Embry",
+    "number": 15,
+    "positions": [
+      "C"
+    ],
+    "era": "1950s-1960s",
+    "team": "Royals",
+    "teams": [
+      "Royals",
+      "Celtics",
+      "Bucks"
+    ],
+    "rating": 82,
+    "accolades": [
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1958,
+    "season": 1963
+  },
+  {
+    "entryId": "willie-cauley-stein-kings-2019-kings-legends",
+    "playerId": 1688,
+    "name": "Willie Cauley-Stein",
+    "number": 0,
+    "doubleZero": true,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Warriors",
+      "Mavericks"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2015,
+    "season": 2019
+  },
+  {
+    "entryId": "arnie-johnson-royals-1949-kings-legends",
+    "playerId": 3101,
+    "name": "Arnie Johnson",
+    "number": 17,
+    "positions": [
+      "SF"
+    ],
+    "era": "1940s-1950s",
+    "team": "Royals",
+    "teams": [
+      "Royals"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1949
+  },
+  {
+    "entryId": "lasalle-thompson-kings-1985-kings-legends",
+    "playerId": 5240,
+    "name": "LaSalle Thompson",
+    "number": 41,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Pacers",
+      "76ers"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1982,
+    "season": 1985
+  },
+  {
+    "entryId": "jack-coleman-royals-1954-kings-legends",
+    "playerId": 1776,
+    "name": "Jack Coleman",
+    "number": 10,
+    "positions": [
+      "PF"
+    ],
+    "era": "1950s",
+    "team": "Royals",
+    "teams": [
+      "Royals",
+      "Hawks"
+    ],
+    "rating": 80,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1954
+  },
+  {
+    "entryId": "jack-coleman-royals-1956-kings-legends",
+    "playerId": 1776,
+    "name": "Jack Coleman",
+    "number": 15,
+    "positions": [
+      "PF"
+    ],
+    "era": "1950s",
+    "team": "Royals",
+    "teams": [
+      "Royals",
+      "Hawks"
+    ],
+    "rating": 77,
+    "accolades": [
+      "Champion",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1956
+  }
+]

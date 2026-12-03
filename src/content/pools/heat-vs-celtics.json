@@ -1,0 +1,630 @@
+[
+  {
+    "entryId": "lebron-james-heat-2012-heat-vs-celtics",
+    "playerId": 2,
+    "name": "LeBron James",
+    "number": 6,
+    "positions": [
+      "SF",
+      "PF",
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Cavaliers",
+      "Lakers",
+      "76ers"
+    ],
+    "rating": 99,
+    "accolades": [
+      "3x MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2003,
+    "season": 2012
+  },
+  {
+    "entryId": "dwyane-wade-heat-2010-heat-vs-celtics",
+    "playerId": 20,
+    "name": "Dwyane Wade",
+    "number": 3,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Bulls",
+      "Cavaliers"
+    ],
+    "rating": 94,
+    "accolades": [
+      "Champion",
+      "Finals MVP",
+      "Scoring Champ"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2003,
+    "season": 2010
+  },
+  {
+    "entryId": "jayson-tatum-celtics-2022-heat-vs-celtics",
+    "playerId": 46,
+    "name": "Jayson Tatum",
+    "number": 0,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 92,
+    "accolades": [
+      "2x All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2017,
+    "season": 2022
+  },
+  {
+    "entryId": "jimmy-butler-heat-2022-heat-vs-celtics",
+    "playerId": 174,
+    "name": "Jimmy Butler",
+    "number": 22,
+    "positions": [
+      "SF",
+      "PF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Bulls",
+      "Timberwolves",
+      "76ers",
+      "Warriors"
+    ],
+    "rating": 92,
+    "accolades": [
+      "4x All-NBA",
+      "Most Improved",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "rajon-rondo-celtics-2012-heat-vs-celtics",
+    "playerId": 71,
+    "name": "Rajon Rondo",
+    "number": 9,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Kings",
+      "Bulls",
+      "Pelicans",
+      "Lakers",
+      "Clippers",
+      "Cavaliers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2012
+  },
+  {
+    "entryId": "bam-adebayo-heat-2020-heat-vs-celtics",
+    "playerId": 173,
+    "name": "Bam Adebayo",
+    "number": 13,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Heat",
+    "teams": [
+      "Heat"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "kemba-walker-celtics-2020-heat-vs-celtics",
+    "playerId": 190,
+    "name": "Kemba Walker",
+    "number": 8,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Bobcats",
+      "Hornets",
+      "Knicks",
+      "Mavericks"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "kevin-garnett-celtics-2011-heat-vs-celtics",
+    "playerId": 19,
+    "name": "Kevin Garnett",
+    "number": 5,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Timberwolves",
+      "Nets"
+    ],
+    "rating": 90,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "DPOY"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1995,
+    "season": 2011
+  },
+  {
+    "entryId": "paul-pierce-celtics-2011-heat-vs-celtics",
+    "playerId": 60,
+    "name": "Paul Pierce",
+    "number": 34,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Nets",
+      "Wizards",
+      "Clippers"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Champion",
+      "Finals MVP",
+      "4x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2011
+  },
+  {
+    "entryId": "al-horford-celtics-2022-heat-vs-celtics",
+    "playerId": 67,
+    "name": "Al Horford",
+    "number": 42,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Hawks",
+      "76ers",
+      "Thunder",
+      "Warriors"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA",
+      "5x All-Star",
+      "All-Defense"
+    ],
+    "country": "Dominican Republic",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "chris-bosh-heat-2011-heat-vs-celtics",
+    "playerId": 61,
+    "name": "Chris Bosh",
+    "number": 1,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Raptors"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2011
+  },
+  {
+    "entryId": "marcus-smart-celtics-2020-heat-vs-celtics",
+    "playerId": 116,
+    "name": "Marcus Smart",
+    "number": 36,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Grizzlies",
+      "Lakers",
+      "Rockets"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "ray-allen-celtics-2011-heat-vs-celtics",
+    "playerId": 35,
+    "name": "Ray Allen",
+    "number": 20,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Bucks",
+      "SuperSonics",
+      "Heat"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "2x All-NBA",
+      "10x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1996,
+    "season": 2011
+  },
+  {
+    "entryId": "robert-williams-celtics-2022-heat-vs-celtics",
+    "playerId": 5664,
+    "name": "Robert Williams",
+    "number": 44,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Trail Blazers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2018,
+    "season": 2022
+  },
+  {
+    "entryId": "derrick-white-celtics-2023-heat-vs-celtics",
+    "playerId": 283,
+    "name": "Derrick White",
+    "number": 9,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Spurs"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2023
+  },
+  {
+    "entryId": "jaylen-brown-celtics-2022-heat-vs-celtics",
+    "playerId": 166,
+    "name": "Jaylen Brown",
+    "number": 7,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "76ers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "duncan-robinson-heat-2020-heat-vs-celtics",
+    "playerId": 562,
+    "name": "Duncan Robinson",
+    "number": 55,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Pistons"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "gordon-hayward-celtics-2020-heat-vs-celtics",
+    "playerId": 334,
+    "name": "Gordon Hayward",
+    "number": 20,
+    "positions": [
+      "SF",
+      "PF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Jazz",
+      "Hornets",
+      "Thunder"
+    ],
+    "rating": 85,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "mario-chalmers-heat-2012-heat-vs-celtics",
+    "playerId": 1699,
+    "name": "Mario Chalmers",
+    "number": 15,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Grizzlies"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2008,
+    "season": 2012
+  },
+  {
+    "entryId": "kyle-lowry-heat-2022-heat-vs-celtics",
+    "playerId": 64,
+    "name": "Kyle Lowry",
+    "number": 7,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Grizzlies",
+      "Rockets",
+      "Raptors",
+      "76ers"
+    ],
+    "rating": 83,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "quentin-richardson-heat-2010-heat-vs-celtics",
+    "playerId": 632,
+    "name": "Quentin Richardson",
+    "number": 5,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Clippers",
+      "Suns",
+      "Knicks",
+      "Magic"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2010
+  },
+  {
+    "entryId": "tyler-herro-heat-2022-heat-vs-celtics",
+    "playerId": 282,
+    "name": "Tyler Herro",
+    "number": 14,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Bucks"
+    ],
+    "rating": 83,
+    "accolades": [
+      "Sixth Man of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "goran-dragic-heat-2020-heat-vs-celtics",
+    "playerId": 440,
+    "name": "Goran Dragic",
+    "number": 7,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Suns",
+      "Rockets",
+      "Raptors",
+      "Bulls"
+    ],
+    "rating": 81,
+    "accolades": [
+      "All-NBA",
+      "Most Improved",
+      "All-Star"
+    ],
+    "country": "Slovenia",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "shane-battier-heat-2012-heat-vs-celtics",
+    "playerId": 114,
+    "name": "Shane Battier",
+    "number": 31,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Grizzlies",
+      "Rockets"
+    ],
+    "rating": 81,
+    "accolades": [
+      "Champion",
+      "2x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2012
+  }
+]

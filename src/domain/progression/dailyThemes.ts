@@ -103,6 +103,132 @@ export const THEMES: DailyTheme[] = [
     description: "From Kareem to Giannis — Milwaukee's finest.",
     colors: ["#00471B", "#EEE1C6", "#0077C0"],
   },
+  {
+    id: "hawks-legends",
+    name: "Hawks Legends",
+    emoji: "🦅",
+    description: "From Pettit to Nique to Trae: Atlanta's best, St. Louis years included.",
+    colors: ["#E03A3E", "#C1D32F", "#FFFFFF"],
+  },
+  {
+    id: "nets-legends",
+    name: "Nets Legends",
+    emoji: "🌉",
+    description: "Dr. J's ABA champions to Brooklyn's stars.",
+    colors: ["#000000", "#FFFFFF", "#777D84"],
+  },
+  {
+    id: "hornets-legends",
+    name: "Hornets Legends",
+    emoji: "🐝",
+    description: "Charlotte's best, Hornets and Bobcats years alike.",
+    colors: ["#1D1160", "#00788C", "#A1A1A4"],
+  },
+  {
+    id: "cavs-legends",
+    name: "Cavaliers Legends",
+    emoji: "⚔️",
+    description: "LeBron, Mark Price and the best of Cleveland.",
+    colors: ["#860038", "#FDBB30", "#041E42"],
+  },
+  {
+    id: "nuggets-legends",
+    name: "Nuggets Legends",
+    emoji: "⛏️",
+    description: "Mile High's finest, from David Thompson to Jokic.",
+    colors: ["#0E2240", "#FEC524", "#8B2131"],
+  },
+  {
+    id: "pistons-legends",
+    name: "Pistons Legends",
+    emoji: "🔧",
+    description: "Bad Boys, Goin' to Work, and everyone in between.",
+    colors: ["#C8102E", "#1D42BA", "#FFFFFF"],
+  },
+  {
+    id: "pacers-legends",
+    name: "Pacers Legends",
+    emoji: "🏎️",
+    description: "Reggie, the ABA dynasty and Indiana's best.",
+    colors: ["#002D62", "#FDBB30", "#BEC0C2"],
+  },
+  {
+    id: "clippers-legends",
+    name: "Clippers Legends",
+    emoji: "⛵",
+    description: "Lob City and the Buffalo Braves before it.",
+    colors: ["#C8102E", "#1D428A", "#FFFFFF"],
+  },
+  {
+    id: "grizzlies-legends",
+    name: "Grizzlies Legends",
+    emoji: "🐻",
+    description: "Grit and grind, from Vancouver to Memphis.",
+    colors: ["#5D76A9", "#12173F", "#F5B112"],
+  },
+  {
+    id: "wolves-legends",
+    name: "Timberwolves Legends",
+    emoji: "🐺",
+    description: "KG, Ant and the best of Minnesota.",
+    colors: ["#0C2340", "#236192", "#78BE20"],
+  },
+  {
+    id: "pelicans-legends",
+    name: "Pelicans Legends",
+    emoji: "🦩",
+    description: "New Orleans' best, from CP3's Hornets to Zion.",
+    colors: ["#0C2340", "#C8102E", "#85714D"],
+  },
+  {
+    id: "thunder-legends",
+    name: "Thunder Legends",
+    emoji: "⚡",
+    description: "Thunder and SuperSonics: Seattle's legends and OKC's.",
+    colors: ["#007AC1", "#EF3B24", "#FDBB30"],
+  },
+  {
+    id: "magic-legends",
+    name: "Magic Legends",
+    emoji: "🪄",
+    description: "Shaq, Penny, T-Mac, Dwight: Orlando's best.",
+    colors: ["#0077C0", "#C4CED4", "#000000"],
+  },
+  {
+    id: "blazers-legends",
+    name: "Trail Blazers Legends",
+    emoji: "🌲",
+    description: "Rip City, from Walton to Dame.",
+    colors: ["#E03A3E", "#000000", "#FFFFFF"],
+  },
+  {
+    id: "kings-legends",
+    name: "Kings Legends",
+    emoji: "👑",
+    description: "The Big O's Royals to the Greatest Show on Court.",
+    colors: ["#5A2D81", "#63727A", "#FFFFFF"],
+  },
+  {
+    id: "raptors-legends",
+    name: "Raptors Legends",
+    emoji: "🦖",
+    description: "Vince, Lowry, Kawhi: the North's best.",
+    colors: ["#CE1141", "#000000", "#A1A1A4"],
+  },
+  {
+    id: "jazz-legends",
+    name: "Jazz Legends",
+    emoji: "🎷",
+    description: "Stockton to Malone, and the rest of Utah's best.",
+    colors: ["#002B5C", "#F9A01B", "#00471B"],
+  },
+  {
+    id: "wizards-legends",
+    name: "Wizards Legends",
+    emoji: "🧙",
+    description: "Bullets and Wizards: Unseld, Hayes and Agent Zero.",
+    colors: ["#002B5C", "#E31837", "#C4CED4"],
+  },
 
   // Accolade-based
   {
@@ -269,6 +395,28 @@ export const THEMES: DailyTheme[] = [
 ];
 
 /**
+ * New pools join the daily rotation the day after they ship (Eastern dates). The rotation shuffles
+ * the whole list, so a pool added mid-day would change a daily draft people have already played;
+ * give every new pool tomorrow's date here.
+ */
+const DAILY_FROM: Record<string, string> = Object.fromEntries(
+  [
+    ...["hawks", "nets", "hornets", "cavs", "nuggets", "pistons", "pacers", "clippers", "grizzlies"].map(
+      (t) => `${t}-legends`,
+    ),
+    ...["wolves", "pelicans", "thunder", "magic", "blazers", "kings", "raptors", "jazz", "wizards"].map(
+      (t) => `${t}-legends`,
+    ),
+    "celtics-vs-pistons",
+    "knicks-vs-pacers",
+    "lakers-vs-kings",
+    "suns-vs-spurs",
+    "warriors-vs-rockets",
+    "heat-vs-celtics",
+  ].map((id) => [id, "2026-12-03"]),
+);
+
+/**
  * Today's daily theme, keyed to the date in US Eastern time.
  * Rotates through non-decade, non-standard themes that have 10+ players.
  */
@@ -279,9 +427,9 @@ export function dailyTheme(now: Date = new Date()): { theme: DailyTheme; dateLab
   const d = eastern.getDate();
   const dateLabel = `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
 
-  // All pools with 10+ players are eligible for the daily draft
+  // All pools with 10+ players are eligible for the daily draft, from the day they join the rotation
   const viable = allPoolIds()
-    .filter((id) => getPoolEntries(id).length >= 10)
+    .filter((id) => getPoolEntries(id).length >= 10 && (DAILY_FROM[id] ?? "") <= dateLabel)
     .map((id) => {
       const info = poolDisplayInfo(id);
       const theme = THEMES.find((t) => t.id === id);

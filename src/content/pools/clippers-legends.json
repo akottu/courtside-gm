@@ -1,0 +1,1367 @@
+[
+  {
+    "entryId": "chris-paul-clippers-2015-clippers-legends",
+    "playerId": 27,
+    "name": "Chris Paul",
+    "number": 3,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Hornets",
+      "Rockets",
+      "Thunder",
+      "Suns",
+      "Warriors",
+      "Spurs"
+    ],
+    "rating": 94,
+    "accolades": [
+      "7x All-NBA",
+      "Rookie of the Year",
+      "8x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2005,
+    "season": 2015
+  },
+  {
+    "entryId": "kawhi-leonard-clippers-2020-clippers-legends",
+    "playerId": 42,
+    "name": "Kawhi Leonard",
+    "number": 2,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Spurs",
+      "Raptors"
+    ],
+    "rating": 94,
+    "accolades": [
+      "2x Champion",
+      "2x Finals MVP",
+      "2x DPOY"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 2011,
+    "season": 2020
+  },
+  {
+    "entryId": "bob-mcadoo-braves-1975-clippers-legends",
+    "playerId": 265,
+    "name": "Bob McAdoo",
+    "number": 11,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Braves",
+    "teams": [
+      "Braves",
+      "Knicks",
+      "Pistons",
+      "Nets",
+      "Lakers",
+      "76ers"
+    ],
+    "rating": 93,
+    "accolades": [
+      "MVP",
+      "2x Scoring Champ",
+      "2x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1975
+  },
+  {
+    "entryId": "blake-griffin-clippers-2015-clippers-legends",
+    "playerId": 69,
+    "name": "Blake Griffin",
+    "number": 32,
+    "positions": [
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Pistons",
+      "Nets",
+      "Celtics"
+    ],
+    "rating": 91,
+    "accolades": [
+      "4x All-NBA",
+      "Rookie of the Year",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2009,
+    "season": 2015
+  },
+  {
+    "entryId": "elton-brand-clippers-2006-clippers-legends",
+    "playerId": 79,
+    "name": "Elton Brand",
+    "number": 42,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Bulls",
+      "76ers",
+      "Mavericks",
+      "Hawks"
+    ],
+    "rating": 91,
+    "accolades": [
+      "All-NBA",
+      "Rookie of the Year",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2006
+  },
+  {
+    "entryId": "deandre-jordan-clippers-2016-clippers-legends",
+    "playerId": 191,
+    "name": "DeAndre Jordan",
+    "number": 6,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2020s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Mavericks",
+      "Nets",
+      "Lakers",
+      "Nuggets",
+      "Pelicans"
+    ],
+    "rating": 90,
+    "accolades": [
+      "2x All-NBA",
+      "2x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2016
+  },
+  {
+    "entryId": "james-harden-clippers-2025-clippers-legends",
+    "playerId": 26,
+    "name": "James Harden",
+    "number": 1,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Thunder",
+      "Rockets",
+      "Nets",
+      "76ers",
+      "Cavaliers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "MVP",
+      "3x Scoring Champ",
+      "8x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2009,
+    "season": 2025
+  },
+  {
+    "entryId": "paul-george-clippers-2021-clippers-legends",
+    "playerId": 68,
+    "name": "Paul George",
+    "number": 13,
+    "positions": [
+      "SF",
+      "SG",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Pacers",
+      "Thunder",
+      "76ers",
+      "Celtics"
+    ],
+    "rating": 89,
+    "accolades": [
+      "6x All-NBA",
+      "Most Improved",
+      "7x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2021
+  },
+  {
+    "entryId": "world-b-free-clippers-1979-clippers-legends",
+    "playerId": 143,
+    "name": "World B. Free",
+    "number": 24,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "76ers",
+      "Warriors",
+      "Cavaliers",
+      "Rockets"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1979
+  },
+  {
+    "entryId": "danny-manning-clippers-1992-clippers-legends",
+    "playerId": 431,
+    "name": "Danny Manning",
+    "number": 5,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Suns",
+      "Bucks",
+      "Jazz",
+      "Mavericks",
+      "Pistons"
+    ],
+    "rating": 88,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1992
+  },
+  {
+    "entryId": "ivica-zubac-clippers-2025-clippers-legends",
+    "playerId": 299,
+    "name": "Ivica Zubac",
+    "number": 40,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Lakers",
+      "Pacers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "Croatia",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2025
+  },
+  {
+    "entryId": "marcus-camby-clippers-2010-clippers-legends",
+    "playerId": 131,
+    "name": "Marcus Camby",
+    "number": 23,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Raptors",
+      "Knicks",
+      "Nuggets",
+      "Trail Blazers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "DPOY",
+      "4x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2010
+  },
+  {
+    "entryId": "randy-smith-braves-1976-clippers-legends",
+    "playerId": 4994,
+    "name": "Randy Smith",
+    "number": 9,
+    "positions": [
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Braves",
+    "teams": [
+      "Braves",
+      "Clippers",
+      "Cavaliers",
+      "Knicks"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1970,
+    "season": 1976
+  },
+  {
+    "entryId": "terry-cummings-clippers-1983-clippers-legends",
+    "playerId": 426,
+    "name": "Terry Cummings",
+    "number": 34,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Bucks",
+      "Spurs",
+      "SuperSonics",
+      "76ers",
+      "Warriors"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1983
+  },
+  {
+    "entryId": "billy-knight-braves-1978-clippers-legends",
+    "playerId": 3351,
+    "name": "Billy Knight",
+    "number": 25,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Braves",
+    "teams": [
+      "Braves",
+      "Pacers",
+      "Kings",
+      "Spurs"
+    ],
+    "rating": 87,
+    "accolades": [
+      "All-ABA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1974,
+    "season": 1978
+  },
+  {
+    "entryId": "bo-outlaw-clippers-1997-clippers-legends",
+    "playerId": 4233,
+    "name": "Bo Outlaw",
+    "number": 45,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Magic",
+      "Suns",
+      "Grizzlies"
+    ],
+    "rating": 87,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1997
+  },
+  {
+    "entryId": "danilo-gallinari-clippers-2019-clippers-legends",
+    "playerId": 2427,
+    "name": "Danilo Gallinari",
+    "number": 8,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Knicks",
+      "Nuggets",
+      "Thunder",
+      "Hawks",
+      "Wizards"
+    ],
+    "rating": 87,
+    "accolades": [],
+    "country": "Italy",
+    "rings": 0,
+    "draftYear": 2008,
+    "season": 2019
+  },
+  {
+    "entryId": "pat-beverley-clippers-2020-clippers-legends",
+    "playerId": 411,
+    "name": "Pat Beverley",
+    "number": 21,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Rockets",
+      "Timberwolves",
+      "Lakers",
+      "76ers"
+    ],
+    "rating": 87,
+    "accolades": [
+      "3x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "jj-redick-clippers-2016-clippers-legends",
+    "playerId": 4529,
+    "name": "JJ Redick",
+    "number": 4,
+    "positions": [
+      "SG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Magic",
+      "76ers",
+      "Pelicans"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2006,
+    "season": 2016
+  },
+  {
+    "entryId": "lamar-odom-clippers-2001-clippers-legends",
+    "playerId": 378,
+    "name": "Lamar Odom",
+    "number": 7,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Heat",
+      "Lakers",
+      "Mavericks"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2001
+  },
+  {
+    "entryId": "lou-williams-clippers-2018-clippers-legends",
+    "playerId": 124,
+    "name": "Lou Williams",
+    "number": 23,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "76ers",
+      "Hawks",
+      "Raptors",
+      "Lakers"
+    ],
+    "rating": 86,
+    "accolades": [
+      "2x Sixth Man"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2018
+  },
+  {
+    "entryId": "mark-jackson-clippers-1993-clippers-legends",
+    "playerId": 3027,
+    "name": "Mark Jackson",
+    "number": 13,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Knicks",
+      "Pacers",
+      "Nuggets",
+      "Raptors",
+      "Jazz",
+      "Rockets"
+    ],
+    "rating": 86,
+    "accolades": [
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1987,
+    "season": 1993
+  },
+  {
+    "entryId": "marques-johnson-clippers-1986-clippers-legends",
+    "playerId": 3146,
+    "name": "Marques Johnson",
+    "number": 8,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1970s-1990s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Bucks",
+      "Warriors"
+    ],
+    "rating": 86,
+    "accolades": [
+      "3x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1977,
+    "season": 1986
+  },
+  {
+    "entryId": "ron-harper-clippers-1990-clippers-legends",
+    "playerId": 640,
+    "name": "Ron Harper",
+    "number": 4,
+    "positions": [
+      "SG",
+      "SF",
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Cavaliers",
+      "Bulls",
+      "Lakers"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1990
+  },
+  {
+    "entryId": "sam-cassell-clippers-2006-clippers-legends",
+    "playerId": 196,
+    "name": "Sam Cassell",
+    "number": 19,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Rockets",
+      "Nets",
+      "Bucks",
+      "Timberwolves"
+    ],
+    "rating": 86,
+    "accolades": [
+      "2x Champion",
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 2006
+  },
+  {
+    "entryId": "adrian-dantley-braves-1977-clippers-legends",
+    "playerId": 98,
+    "name": "Adrian Dantley",
+    "number": 44,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1990s",
+    "team": "Braves",
+    "teams": [
+      "Braves",
+      "Lakers",
+      "Jazz",
+      "Pistons",
+      "Mavericks",
+      "Bucks"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1977
+  },
+  {
+    "entryId": "baron-davis-clippers-2010-clippers-legends",
+    "playerId": 105,
+    "name": "Baron Davis",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Hornets",
+      "Warriors",
+      "Knicks"
+    ],
+    "rating": 85,
+    "accolades": [
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2010
+  },
+  {
+    "entryId": "bill-walton-clippers-1984-clippers-legends",
+    "playerId": 184,
+    "name": "Bill Walton",
+    "number": 32,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Trail Blazers",
+      "Celtics"
+    ],
+    "rating": 85,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1984
+  },
+  {
+    "entryId": "brian-taylor-clippers-1981-clippers-legends",
+    "playerId": 5163,
+    "name": "Brian Taylor",
+    "number": 14,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Nets",
+      "Kings",
+      "Nuggets"
+    ],
+    "rating": 85,
+    "accolades": [
+      "2x Champion",
+      "All-ABA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 1972,
+    "season": 1981
+  },
+  {
+    "entryId": "charles-smith-clippers-1990-clippers-legends",
+    "playerId": 4956,
+    "name": "Charles Smith",
+    "number": 54,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Knicks",
+      "Spurs"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1988,
+    "season": 1990
+  },
+  {
+    "entryId": "corey-maggette-clippers-2008-clippers-legends",
+    "playerId": 381,
+    "name": "Corey Maggette",
+    "number": 50,
+    "positions": [
+      "SF",
+      "SG",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Magic",
+      "Warriors",
+      "Bucks",
+      "Bobcats",
+      "Pistons"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1999,
+    "season": 2008
+  },
+  {
+    "entryId": "eric-gordon-clippers-2011-clippers-legends",
+    "playerId": 565,
+    "name": "Eric Gordon",
+    "number": 10,
+    "positions": [
+      "SG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Hornets",
+      "Pelicans",
+      "Rockets",
+      "Suns",
+      "76ers"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2011
+  },
+  {
+    "entryId": "john-shumate-braves-1976-clippers-legends",
+    "playerId": 4879,
+    "name": "John Shumate",
+    "number": 34,
+    "positions": [
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Braves",
+    "teams": [
+      "Braves",
+      "Pistons",
+      "Spurs"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1974,
+    "season": 1976
+  },
+  {
+    "entryId": "montrezl-harrell-clippers-2020-clippers-legends",
+    "playerId": 342,
+    "name": "Montrezl Harrell",
+    "number": 5,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Rockets",
+      "Lakers",
+      "Wizards",
+      "76ers"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Sixth Man of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "nicolas-batum-clippers-2021-clippers-legends",
+    "playerId": 622,
+    "name": "Nicolas Batum",
+    "number": 33,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Trail Blazers",
+      "Hornets",
+      "76ers"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "France",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2021
+  },
+  {
+    "entryId": "bob-kauffman-braves-1971-clippers-legends",
+    "playerId": 3262,
+    "name": "Bob Kauffman",
+    "number": 44,
+    "positions": [
+      "C",
+      "PF",
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Braves",
+    "teams": [
+      "Braves",
+      "SuperSonics",
+      "Bulls",
+      "Hawks"
+    ],
+    "rating": 84,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1968,
+    "season": 1971
+  },
+  {
+    "entryId": "matt-barnes-clippers-2015-clippers-legends",
+    "playerId": 1204,
+    "name": "Matt Barnes",
+    "number": 22,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Kings",
+      "76ers",
+      "Warriors",
+      "Suns",
+      "Magic",
+      "Lakers",
+      "Grizzlies"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2002,
+    "season": 2015
+  },
+  {
+    "entryId": "quentin-richardson-clippers-2002-clippers-legends",
+    "playerId": 632,
+    "name": "Quentin Richardson",
+    "number": 3,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Suns",
+      "Knicks",
+      "Heat",
+      "Magic"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2002
+  },
+  {
+    "entryId": "tobias-harris-clippers-2019-clippers-legends",
+    "playerId": 335,
+    "name": "Tobias Harris",
+    "number": 34,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Bucks",
+      "Magic",
+      "Pistons",
+      "76ers"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2019
+  },
+  {
+    "entryId": "baron-davis-clippers-2011-clippers-legends",
+    "playerId": 105,
+    "name": "Baron Davis",
+    "number": 5,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Hornets",
+      "Warriors",
+      "Knicks"
+    ],
+    "rating": 83,
+    "accolades": [
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2011
+  },
+  {
+    "entryId": "benoit-benjamin-clippers-1990-clippers-legends",
+    "playerId": 1282,
+    "name": "Benoit Benjamin",
+    "number": 0,
+    "doubleZero": true,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-2000s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "SuperSonics",
+      "Nets",
+      "Bucks",
+      "Raptors",
+      "76ers",
+      "Cavaliers"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1985,
+    "season": 1990
+  },
+  {
+    "entryId": "brent-barry-clippers-1996-clippers-legends",
+    "playerId": 492,
+    "name": "Brent Barry",
+    "number": 31,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Bulls",
+      "SuperSonics",
+      "Spurs",
+      "Rockets"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1996
+  },
+  {
+    "entryId": "derek-smith-clippers-1985-clippers-legends",
+    "playerId": 4964,
+    "name": "Derek Smith",
+    "number": 18,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Warriors",
+      "Kings",
+      "76ers",
+      "Celtics"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1982,
+    "season": 1985
+  },
+  {
+    "entryId": "jim-mcmillian-braves-1976-clippers-legends",
+    "playerId": 3825,
+    "name": "Jim McMillian",
+    "number": 5,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s",
+    "team": "Braves",
+    "teams": [
+      "Braves",
+      "Lakers",
+      "Knicks",
+      "Trail Blazers"
+    ],
+    "rating": 83,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1970,
+    "season": 1976
+  },
+  {
+    "entryId": "norman-powell-clippers-2025-clippers-legends",
+    "playerId": 444,
+    "name": "Norman Powell",
+    "number": 24,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Raptors",
+      "Trail Blazers",
+      "Heat",
+      "Bulls"
+    ],
+    "rating": 83,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2025
+  },
+  {
+    "entryId": "jamal-crawford-clippers-2014-clippers-legends",
+    "playerId": 125,
+    "name": "Jamal Crawford",
+    "number": 11,
+    "positions": [
+      "SG",
+      "SF",
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Bulls",
+      "Knicks",
+      "Warriors",
+      "Hawks",
+      "Trail Blazers",
+      "Timberwolves",
+      "Suns",
+      "Nets"
+    ],
+    "rating": 82,
+    "accolades": [
+      "2x Sixth Man"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2014
+  },
+  {
+    "entryId": "marko-jari-clippers-2005-clippers-legends",
+    "playerId": 3065,
+    "name": "Marko Jarić",
+    "number": 20,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2000s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Timberwolves",
+      "Grizzlies"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "Serbia",
+    "rings": 0,
+    "draftYear": 2000,
+    "season": 2005
+  },
+  {
+    "entryId": "swen-nater-clippers-1981-clippers-legends",
+    "playerId": 4066,
+    "name": "Swen Nater",
+    "number": 31,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Spurs",
+      "Nets",
+      "Bucks",
+      "Braves",
+      "Lakers"
+    ],
+    "rating": 82,
+    "accolades": [
+      "2x All-ABA",
+      "Rookie of the Year",
+      "2x All-Star"
+    ],
+    "country": "Netherlands",
+    "rings": 0,
+    "draftYear": 1973,
+    "season": 1981
+  },
+  {
+    "entryId": "eric-piatkowski-clippers-2003-clippers-legends",
+    "playerId": 499,
+    "name": "Eric Piatkowski",
+    "number": 52,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Rockets",
+      "Bulls",
+      "Suns"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2003
+  },
+  {
+    "entryId": "ken-norman-clippers-1991-clippers-legends",
+    "playerId": 4139,
+    "name": "Ken Norman",
+    "number": 3,
+    "positions": [
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Bucks",
+      "Hawks"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1987,
+    "season": 1991
+  },
+  {
+    "entryId": "gary-grant-clippers-1990-clippers-legends",
+    "playerId": 2561,
+    "name": "Gary Grant",
+    "number": 23,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Knicks",
+      "Heat",
+      "Trail Blazers"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1988,
+    "season": 1990
+  },
+  {
+    "entryId": "ken-norman-clippers-1990-clippers-legends",
+    "playerId": 4139,
+    "name": "Ken Norman",
+    "number": 33,
+    "positions": [
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Bucks",
+      "Hawks"
+    ],
+    "rating": 76,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1987,
+    "season": 1990
+  }
+]

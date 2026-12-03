@@ -1,0 +1,1272 @@
+[
+  {
+    "entryId": "chris-paul-hornets-2008-pelicans-legends",
+    "playerId": 27,
+    "name": "Chris Paul",
+    "number": 3,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Clippers",
+      "Rockets",
+      "Thunder",
+      "Suns",
+      "Warriors",
+      "Spurs"
+    ],
+    "rating": 96,
+    "accolades": [
+      "All-NBA",
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2005,
+    "season": 2008
+  },
+  {
+    "entryId": "anthony-davis-pelicans-2018-pelicans-legends",
+    "playerId": 47,
+    "name": "Anthony Davis",
+    "number": 23,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pelicans",
+    "teams": [
+      "Pelicans",
+      "Hornets",
+      "Lakers",
+      "Mavericks",
+      "Wizards"
+    ],
+    "rating": 94,
+    "accolades": [
+      "3x All-NBA",
+      "5x All-Star",
+      "3x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2012,
+    "season": 2018
+  },
+  {
+    "entryId": "baron-davis-hornets-2004-pelicans-legends",
+    "playerId": 105,
+    "name": "Baron Davis",
+    "number": 1,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Warriors",
+      "Clippers",
+      "Knicks"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2004
+  },
+  {
+    "entryId": "demarcus-cousins-pelicans-2018-pelicans-legends",
+    "playerId": 70,
+    "name": "DeMarcus Cousins",
+    "number": 0,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pelicans",
+    "teams": [
+      "Pelicans",
+      "Kings",
+      "Warriors",
+      "Rockets",
+      "Bucks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2018
+  },
+  {
+    "entryId": "jrue-holiday-pelicans-2018-pelicans-legends",
+    "playerId": 65,
+    "name": "Jrue Holiday",
+    "number": 11,
+    "positions": [
+      "SG",
+      "SF",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pelicans",
+    "teams": [
+      "Pelicans",
+      "76ers",
+      "Bucks",
+      "Celtics",
+      "Trail Blazers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2018
+  },
+  {
+    "entryId": "zion-williamson-pelicans-2021-pelicans-legends",
+    "playerId": 169,
+    "name": "Zion Williamson",
+    "number": 1,
+    "positions": [
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Pelicans",
+    "teams": [
+      "Pelicans"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2019,
+    "season": 2021
+  },
+  {
+    "entryId": "david-west-hornets-2008-pelicans-legends",
+    "playerId": 121,
+    "name": "David West",
+    "number": 30,
+    "positions": [
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Pacers",
+      "Spurs",
+      "Warriors"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2008
+  },
+  {
+    "entryId": "brandon-ingram-pelicans-2020-pelicans-legends",
+    "playerId": 291,
+    "name": "Brandon Ingram",
+    "number": 14,
+    "positions": [
+      "PF",
+      "SF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pelicans",
+    "teams": [
+      "Pelicans",
+      "Lakers",
+      "Raptors",
+      "Clippers"
+    ],
+    "rating": 87,
+    "accolades": [
+      "Most Improved",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "jamal-mashburn-hornets-2003-pelicans-legends",
+    "playerId": 364,
+    "name": "Jamal Mashburn",
+    "number": 24,
+    "positions": [
+      "SF",
+      "PF",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Mavericks",
+      "Heat"
+    ],
+    "rating": 87,
+    "accolades": [
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2003
+  },
+  {
+    "entryId": "p-j-brown-hornets-2003-pelicans-legends",
+    "playerId": 488,
+    "name": "P.J. Brown",
+    "number": 42,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Nets",
+      "Heat",
+      "Bulls",
+      "Celtics"
+    ],
+    "rating": 86,
+    "accolades": [
+      "3x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2003
+  },
+  {
+    "entryId": "cj-mccollum-pelicans-2022-pelicans-legends",
+    "playerId": 151,
+    "name": "CJ McCollum",
+    "number": 3,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pelicans",
+    "teams": [
+      "Pelicans",
+      "Trail Blazers",
+      "Hawks"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Most Improved"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "peja-stojakovic-hornets-2008-pelicans-legends",
+    "playerId": 503,
+    "name": "Peja Stojakovic",
+    "number": 16,
+    "positions": [
+      "SF",
+      "PF",
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Kings",
+      "Pacers",
+      "Mavericks"
+    ],
+    "rating": 85,
+    "accolades": [
+      "All-NBA",
+      "3x All-Star"
+    ],
+    "country": "Serbia",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2008
+  },
+  {
+    "entryId": "trey-murphy-iii-pelicans-2024-pelicans-legends",
+    "playerId": 313,
+    "name": "Trey Murphy III",
+    "number": 25,
+    "positions": [
+      "SF",
+      "PF",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Pelicans",
+    "teams": [
+      "Pelicans"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2024
+  },
+  {
+    "entryId": "darrell-armstrong-hornets-2004-pelicans-legends",
+    "playerId": 1124,
+    "name": "Darrell Armstrong",
+    "number": 3,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Magic",
+      "Mavericks",
+      "Pacers",
+      "Nets"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Sixth Man of the Year",
+      "Most Improved"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2004
+  },
+  {
+    "entryId": "herb-jones-pelicans-2024-pelicans-legends",
+    "playerId": 395,
+    "name": "Herb Jones",
+    "number": 5,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Pelicans",
+    "teams": [
+      "Pelicans"
+    ],
+    "rating": 84,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2024
+  },
+  {
+    "entryId": "jonas-valanciunas-pelicans-2022-pelicans-legends",
+    "playerId": 153,
+    "name": "Jonas Valanciunas",
+    "number": 17,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pelicans",
+    "teams": [
+      "Pelicans",
+      "Raptors",
+      "Grizzlies",
+      "Wizards",
+      "Nuggets"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "Lithuania",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "lonzo-ball-pelicans-2021-pelicans-legends",
+    "playerId": 396,
+    "name": "Lonzo Ball",
+    "number": 2,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pelicans",
+    "teams": [
+      "Pelicans",
+      "Lakers",
+      "Bulls",
+      "Cavaliers"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2021
+  },
+  {
+    "entryId": "tyson-chandler-hornets-2008-pelicans-legends",
+    "playerId": 380,
+    "name": "Tyson Chandler",
+    "number": 6,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2020s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Bulls",
+      "Bobcats",
+      "Mavericks",
+      "Knicks",
+      "Suns",
+      "Lakers",
+      "Rockets"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2008
+  },
+  {
+    "entryId": "julius-randle-pelicans-2019-pelicans-legends",
+    "playerId": 292,
+    "name": "Julius Randle",
+    "number": 30,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pelicans",
+    "teams": [
+      "Pelicans",
+      "Lakers",
+      "Knicks",
+      "Timberwolves",
+      "Nets"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2019
+  },
+  {
+    "entryId": "ryan-anderson-hornets-2013-pelicans-legends",
+    "playerId": 1098,
+    "name": "Ryan Anderson",
+    "number": 33,
+    "positions": [
+      "PF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Nets",
+      "Magic",
+      "Pelicans",
+      "Rockets",
+      "Heat"
+    ],
+    "rating": 83,
+    "accolades": [
+      "Most Improved"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2008,
+    "season": 2013
+  },
+  {
+    "entryId": "larry-nance-jr-pelicans-2023-pelicans-legends",
+    "playerId": 201,
+    "name": "Larry Nance Jr.",
+    "number": 22,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pelicans",
+    "teams": [
+      "Pelicans",
+      "Lakers",
+      "Cavaliers",
+      "Trail Blazers",
+      "Hawks",
+      "Pacers"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2023
+  },
+  {
+    "entryId": "speedy-claxton-hornets-2006-pelicans-legends",
+    "playerId": 1755,
+    "name": "Speedy Claxton",
+    "number": 5,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "76ers",
+      "Spurs",
+      "Warriors",
+      "Hawks"
+    ],
+    "rating": 82,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2000,
+    "season": 2006
+  },
+  {
+    "entryId": "tyreke-evans-pelicans-2016-pelicans-legends",
+    "playerId": 2260,
+    "name": "Tyreke Evans",
+    "number": 1,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s",
+    "team": "Pelicans",
+    "teams": [
+      "Pelicans",
+      "Kings",
+      "Grizzlies",
+      "Pacers"
+    ],
+    "rating": 82,
+    "accolades": [
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2009,
+    "season": 2016
+  },
+  {
+    "entryId": "chris-andersen-hornets-2005-pelicans-legends",
+    "playerId": 1080,
+    "name": "Chris Andersen",
+    "number": 12,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Nuggets",
+      "Heat",
+      "Grizzlies",
+      "Cavaliers"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2005
+  },
+  {
+    "entryId": "derrick-favors-pelicans-2020-pelicans-legends",
+    "playerId": 450,
+    "name": "Derrick Favors",
+    "number": 22,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pelicans",
+    "teams": [
+      "Pelicans",
+      "Nets",
+      "Jazz",
+      "Thunder"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "nikola-mirotic-pelicans-2019-pelicans-legends",
+    "playerId": 202,
+    "name": "Nikola Mirotic",
+    "number": 3,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s",
+    "team": "Pelicans",
+    "teams": [
+      "Pelicans",
+      "Bulls"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "Montenegro",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2019
+  },
+  {
+    "entryId": "gustavo-ay-n-hornets-2012-pelicans-legends",
+    "playerId": 1153,
+    "name": "Gustavo Ayón",
+    "number": 15,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Magic",
+      "Hawks"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "Mexico",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2012
+  },
+  {
+    "entryId": "marcus-thornton-hornets-2010-pelicans-legends",
+    "playerId": 5253,
+    "name": "Marcus Thornton",
+    "number": 5,
+    "positions": [
+      "SG"
+    ],
+    "era": "2010s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Kings",
+      "Nets",
+      "Celtics",
+      "Rockets",
+      "Wizards"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2009,
+    "season": 2010
+  },
+  {
+    "entryId": "saddiq-bey-pelicans-2026-pelicans-legends",
+    "playerId": 1303,
+    "name": "Saddiq Bey",
+    "number": 41,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Pelicans",
+    "teams": [
+      "Pelicans",
+      "Pistons",
+      "Hawks"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2020,
+    "season": 2026
+  },
+  {
+    "entryId": "trevor-ariza-hornets-2012-pelicans-legends",
+    "playerId": 1118,
+    "name": "Trevor Ariza",
+    "number": 1,
+    "positions": [
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Knicks",
+      "Magic",
+      "Lakers",
+      "Rockets",
+      "Wizards",
+      "Trail Blazers",
+      "Heat"
+    ],
+    "rating": 80,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2004,
+    "season": 2012
+  },
+  {
+    "entryId": "bobby-jackson-hornets-2007-pelicans-legends",
+    "playerId": 494,
+    "name": "Bobby Jackson",
+    "number": 8,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Nuggets",
+      "Timberwolves",
+      "Kings",
+      "Grizzlies"
+    ],
+    "rating": 79,
+    "accolades": [
+      "Sixth Man of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2007
+  },
+  {
+    "entryId": "david-wesley-hornets-2003-pelicans-legends",
+    "playerId": 5531,
+    "name": "David Wesley",
+    "number": 4,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Nets",
+      "Celtics",
+      "Rockets",
+      "Cavaliers"
+    ],
+    "rating": 79,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2003
+  },
+  {
+    "entryId": "eric-gordon-pelicans-2016-pelicans-legends",
+    "playerId": 565,
+    "name": "Eric Gordon",
+    "number": 10,
+    "positions": [
+      "SG",
+      "PG",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Pelicans",
+    "teams": [
+      "Pelicans",
+      "Clippers",
+      "Hornets",
+      "Rockets",
+      "Suns",
+      "76ers"
+    ],
+    "rating": 79,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2016
+  },
+  {
+    "entryId": "josh-hart-pelicans-2022-pelicans-legends",
+    "playerId": 594,
+    "name": "Josh Hart",
+    "number": 3,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pelicans",
+    "teams": [
+      "Pelicans",
+      "Lakers",
+      "Trail Blazers",
+      "Knicks"
+    ],
+    "rating": 79,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "robin-lopez-hornets-2013-pelicans-legends",
+    "playerId": 508,
+    "name": "Robin Lopez",
+    "number": 15,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2020s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Suns",
+      "Trail Blazers",
+      "Knicks",
+      "Bulls",
+      "Bucks",
+      "Wizards",
+      "Magic",
+      "Cavaliers"
+    ],
+    "rating": 79,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2013
+  },
+  {
+    "entryId": "al-farouq-aminu-hornets-2013-pelicans-legends",
+    "playerId": 1074,
+    "name": "Al-Farouq Aminu",
+    "number": 0,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Clippers",
+      "Pelicans",
+      "Mavericks",
+      "Trail Blazers",
+      "Magic"
+    ],
+    "rating": 78,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2010,
+    "season": 2013
+  },
+  {
+    "entryId": "emeka-okafor-hornets-2011-pelicans-legends",
+    "playerId": 4182,
+    "name": "Emeka Okafor",
+    "number": 50,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Bobcats",
+      "Wizards",
+      "Pelicans"
+    ],
+    "rating": 78,
+    "accolades": [
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2004,
+    "season": 2011
+  },
+  {
+    "entryId": "george-lynch-hornets-2003-pelicans-legends",
+    "playerId": 3606,
+    "name": "George Lynch",
+    "number": 9,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Lakers",
+      "Grizzlies",
+      "76ers"
+    ],
+    "rating": 78,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1993,
+    "season": 2003
+  },
+  {
+    "entryId": "greivis-v-squez-hornets-2013-pelicans-legends",
+    "playerId": 5375,
+    "name": "Greivis Vásquez",
+    "number": 21,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Grizzlies",
+      "Raptors",
+      "Bucks",
+      "Nets"
+    ],
+    "rating": 78,
+    "accolades": [],
+    "country": "Venezuela",
+    "rings": 0,
+    "draftYear": 2010,
+    "season": 2013
+  },
+  {
+    "entryId": "jj-redick-pelicans-2020-pelicans-legends",
+    "playerId": 4529,
+    "name": "JJ Redick",
+    "number": 4,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Pelicans",
+    "teams": [
+      "Pelicans",
+      "Magic",
+      "Clippers",
+      "76ers"
+    ],
+    "rating": 78,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2006,
+    "season": 2020
+  },
+  {
+    "entryId": "jose-alvarado-pelicans-2022-pelicans-legends",
+    "playerId": 1070,
+    "name": "Jose Alvarado",
+    "number": 15,
+    "positions": [
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Pelicans",
+    "teams": [
+      "Pelicans",
+      "Knicks"
+    ],
+    "rating": 78,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "steven-adams-pelicans-2021-pelicans-legends",
+    "playerId": 412,
+    "name": "Steven Adams",
+    "number": 12,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pelicans",
+    "teams": [
+      "Pelicans",
+      "Thunder",
+      "Grizzlies",
+      "Rockets"
+    ],
+    "rating": 78,
+    "accolades": [],
+    "country": "New Zealand",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2021
+  },
+  {
+    "entryId": "dan-dickau-hornets-2005-pelicans-legends",
+    "playerId": 2047,
+    "name": "Dan Dickau",
+    "number": 2,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Hawks",
+      "Trail Blazers",
+      "Celtics",
+      "Clippers"
+    ],
+    "rating": 77,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2002,
+    "season": 2005
+  },
+  {
+    "entryId": "devin-brown-hornets-2007-pelicans-legends",
+    "playerId": 1498,
+    "name": "Devin Brown",
+    "number": 23,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Spurs",
+      "Jazz",
+      "Cavaliers"
+    ],
+    "rating": 77,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2007
+  },
+  {
+    "entryId": "jarrett-jack-hornets-2012-pelicans-legends",
+    "playerId": 3010,
+    "name": "Jarrett Jack",
+    "number": 2,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Trail Blazers",
+      "Pacers",
+      "Raptors",
+      "Warriors",
+      "Cavaliers",
+      "Nets",
+      "Pelicans",
+      "Knicks"
+    ],
+    "rating": 77,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2005,
+    "season": 2012
+  },
+  {
+    "entryId": "kirk-snyder-hornets-2006-pelicans-legends",
+    "playerId": 5017,
+    "name": "Kirk Snyder",
+    "number": 1,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Jazz",
+      "Rockets",
+      "Timberwolves"
+    ],
+    "rating": 77,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2004,
+    "season": 2006
+  },
+  {
+    "entryId": "e-twaun-moore-pelicans-2018-pelicans-legends",
+    "playerId": 3967,
+    "name": "E'Twaun Moore",
+    "number": 55,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pelicans",
+    "teams": [
+      "Pelicans",
+      "Celtics",
+      "Magic",
+      "Bulls",
+      "Suns"
+    ],
+    "rating": 76,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2011,
+    "season": 2018
+  },
+  {
+    "entryId": "morris-peterson-hornets-2008-pelicans-legends",
+    "playerId": 4358,
+    "name": "Morris Peterson",
+    "number": 9,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Raptors",
+      "Thunder"
+    ],
+    "rating": 76,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2000,
+    "season": 2008
+  },
+  {
+    "entryId": "dyson-daniels-pelicans-2024-pelicans-legends",
+    "playerId": 310,
+    "name": "Dyson Daniels",
+    "number": 11,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Pelicans",
+    "teams": [
+      "Pelicans",
+      "Hawks"
+    ],
+    "rating": 75,
+    "accolades": [],
+    "country": "Australia",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2024
+  },
+  {
+    "entryId": "jamaal-magloire-hornets-2004-pelicans-legends",
+    "playerId": 3634,
+    "name": "Jamaal Magloire",
+    "number": 21,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Bucks",
+      "Trail Blazers",
+      "Mavericks",
+      "Heat",
+      "Raptors"
+    ],
+    "rating": 75,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "Canada",
+    "rings": 0,
+    "draftYear": 2000,
+    "season": 2004
+  }
+]

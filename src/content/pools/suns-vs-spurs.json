@@ -1,0 +1,629 @@
+[
+  {
+    "entryId": "tim-duncan-spurs-2003-suns-vs-spurs",
+    "playerId": 10,
+    "name": "Tim Duncan",
+    "number": 21,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 99,
+    "accolades": [
+      "2x MVP",
+      "2x Champion",
+      "2x Finals MVP"
+    ],
+    "country": "U.S. Virgin Islands",
+    "rings": 2,
+    "draftYear": null,
+    "season": 2003
+  },
+  {
+    "entryId": "steve-nash-suns-2005-suns-vs-spurs",
+    "playerId": 34,
+    "name": "Steve Nash",
+    "number": 13,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Mavericks",
+      "Lakers"
+    ],
+    "rating": 94,
+    "accolades": [
+      "MVP",
+      "3x All-NBA",
+      "3x All-Star"
+    ],
+    "country": "Canada",
+    "rings": 0,
+    "draftYear": 1996,
+    "season": 2005
+  },
+  {
+    "entryId": "manu-ginobili-spurs-2005-suns-vs-spurs",
+    "playerId": 51,
+    "name": "Manu Ginobili",
+    "number": 20,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 92,
+    "accolades": [
+      "2x Champion",
+      "All-Star"
+    ],
+    "country": "Argentina",
+    "rings": 2,
+    "draftYear": null,
+    "season": 2005
+  },
+  {
+    "entryId": "tony-parker-spurs-2007-suns-vs-spurs",
+    "playerId": 52,
+    "name": "Tony Parker",
+    "number": 9,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Hornets"
+    ],
+    "rating": 91,
+    "accolades": [
+      "3x Champion",
+      "Finals MVP",
+      "2x All-Star"
+    ],
+    "country": "France",
+    "rings": 3,
+    "draftYear": null,
+    "season": 2007
+  },
+  {
+    "entryId": "amar-e-stoudemire-suns-2005-suns-vs-spurs",
+    "playerId": 82,
+    "name": "Amar'e Stoudemire",
+    "number": 32,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Knicks",
+      "Heat"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2005
+  },
+  {
+    "entryId": "shawn-marion-suns-2005-suns-vs-spurs",
+    "playerId": 81,
+    "name": "Shawn Marion",
+    "number": 31,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Heat",
+      "Mavericks",
+      "Cavaliers"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2005
+  },
+  {
+    "entryId": "boris-diaw-suns-2006-suns-vs-spurs",
+    "playerId": 406,
+    "name": "Boris Diaw",
+    "number": 3,
+    "positions": [
+      "PF",
+      "C",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Hawks",
+      "Bobcats",
+      "Spurs",
+      "Jazz"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Most Improved"
+    ],
+    "country": "France",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2006
+  },
+  {
+    "entryId": "stephon-marbury-suns-2003-suns-vs-spurs",
+    "playerId": 127,
+    "name": "Stephon Marbury",
+    "number": 3,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Timberwolves",
+      "Nets",
+      "Knicks",
+      "Celtics"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2003
+  },
+  {
+    "entryId": "bruce-bowen-spurs-2005-suns-vs-spurs",
+    "playerId": 111,
+    "name": "Bruce Bowen",
+    "number": 12,
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Heat",
+      "Celtics"
+    ],
+    "rating": 87,
+    "accolades": [
+      "2x Champion",
+      "5x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 2005
+  },
+  {
+    "entryId": "david-robinson-spurs-2003-suns-vs-spurs",
+    "playerId": 29,
+    "name": "David Robinson",
+    "number": 50,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 87,
+    "accolades": [
+      "MVP",
+      "2x Champion",
+      "DPOY"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 2003
+  },
+  {
+    "entryId": "jason-richardson-suns-2010-suns-vs-spurs",
+    "playerId": 382,
+    "name": "Jason Richardson",
+    "number": 23,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Warriors",
+      "Bobcats",
+      "Magic",
+      "76ers"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2010
+  },
+  {
+    "entryId": "joe-johnson-suns-2005-suns-vs-spurs",
+    "playerId": 73,
+    "name": "Joe Johnson",
+    "number": 2,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Celtics",
+      "Hawks",
+      "Nets",
+      "Heat",
+      "Jazz"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2005
+  },
+  {
+    "entryId": "shaquille-o-neal-suns-2009-suns-vs-spurs",
+    "playerId": 11,
+    "name": "Shaquille O'Neal",
+    "number": 32,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Magic",
+      "Lakers",
+      "Heat",
+      "Cavaliers",
+      "Celtics"
+    ],
+    "rating": 86,
+    "accolades": [
+      "MVP",
+      "4x Champion",
+      "3x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 4,
+    "draftYear": 1992,
+    "season": 2009
+  },
+  {
+    "entryId": "channing-frye-suns-2010-suns-vs-spurs",
+    "playerId": 2401,
+    "name": "Channing Frye",
+    "number": 8,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Knicks",
+      "Trail Blazers",
+      "Magic",
+      "Cavaliers"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2005,
+    "season": 2010
+  },
+  {
+    "entryId": "jared-dudley-suns-2010-suns-vs-spurs",
+    "playerId": 2129,
+    "name": "Jared Dudley",
+    "number": 3,
+    "positions": [
+      "SF",
+      "SG",
+      "PF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Bobcats",
+      "Clippers",
+      "Bucks",
+      "Wizards",
+      "Nets",
+      "Lakers"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2007,
+    "season": 2010
+  },
+  {
+    "entryId": "leandro-barbosa-suns-2007-suns-vs-spurs",
+    "playerId": 605,
+    "name": "Leandro Barbosa",
+    "number": 10,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Raptors",
+      "Celtics",
+      "Warriors"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Sixth Man of the Year"
+    ],
+    "country": "Brazil",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2007
+  },
+  {
+    "entryId": "robert-horry-spurs-2005-suns-vs-spurs",
+    "playerId": 112,
+    "name": "Robert Horry",
+    "number": 5,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Rockets",
+      "Lakers"
+    ],
+    "rating": 85,
+    "accolades": [
+      "6x Champion"
+    ],
+    "country": "USA",
+    "rings": 6,
+    "draftYear": null,
+    "season": 2005
+  },
+  {
+    "entryId": "grant-hill-suns-2008-suns-vs-spurs",
+    "playerId": 75,
+    "name": "Grant Hill",
+    "number": 33,
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s-2010s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Pistons",
+      "Magic",
+      "Clippers"
+    ],
+    "rating": 84,
+    "accolades": [
+      "5x All-NBA",
+      "Rookie of the Year",
+      "7x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2008
+  },
+  {
+    "entryId": "hedo-t-rko-lu-spurs-2004-suns-vs-spurs",
+    "playerId": 5323,
+    "name": "Hedo Türkoğlu",
+    "number": 14,
+    "positions": [
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Kings",
+      "Magic",
+      "Raptors",
+      "Clippers"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "Turkey",
+    "rings": 0,
+    "draftYear": 2000,
+    "season": 2004
+  },
+  {
+    "entryId": "matt-bonner-spurs-2009-suns-vs-spurs",
+    "playerId": 407,
+    "name": "Matt Bonner",
+    "number": 15,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Raptors"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2009
+  },
+  {
+    "entryId": "brent-barry-spurs-2005-suns-vs-spurs",
+    "playerId": 492,
+    "name": "Brent Barry",
+    "number": 17,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Clippers",
+      "Bulls",
+      "SuperSonics",
+      "Rockets"
+    ],
+    "rating": 83,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2005
+  },
+  {
+    "entryId": "george-hill-spurs-2010-suns-vs-spurs",
+    "playerId": 2861,
+    "name": "George Hill",
+    "number": 3,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Pacers",
+      "Jazz",
+      "Kings",
+      "Bucks",
+      "Thunder"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2008,
+    "season": 2010
+  },
+  {
+    "entryId": "richard-jefferson-spurs-2010-suns-vs-spurs",
+    "playerId": 637,
+    "name": "Richard Jefferson",
+    "number": 24,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Nets",
+      "Bucks",
+      "Warriors",
+      "Jazz",
+      "Mavericks",
+      "Cavaliers",
+      "Nuggets"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2010
+  },
+  {
+    "entryId": "stephen-jackson-spurs-2003-suns-vs-spurs",
+    "playerId": 651,
+    "name": "Stephen Jackson",
+    "number": 3,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Nets",
+      "Hawks",
+      "Pacers",
+      "Warriors",
+      "Bobcats",
+      "Clippers"
+    ],
+    "rating": 81,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2003
+  }
+]

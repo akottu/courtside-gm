@@ -1,0 +1,1286 @@
+[
+  {
+    "entryId": "ja-morant-grizzlies-2022-grizzlies-legends",
+    "playerId": 164,
+    "name": "Ja Morant",
+    "number": 12,
+    "positions": [
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Trail Blazers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "All-NBA",
+      "Rookie of the Year",
+      "Most Improved"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2019,
+    "season": 2022
+  },
+  {
+    "entryId": "marc-gasol-grizzlies-2015-grizzlies-legends",
+    "playerId": 186,
+    "name": "Marc Gasol",
+    "number": 33,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Raptors",
+      "Lakers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "DPOY",
+      "2x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "Spain",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2015
+  },
+  {
+    "entryId": "mike-conley-grizzlies-2017-grizzlies-legends",
+    "playerId": 66,
+    "name": "Mike Conley",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Jazz",
+      "Timberwolves",
+      "Celtics"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2017
+  },
+  {
+    "entryId": "jaren-jackson-jr-grizzlies-2023-grizzlies-legends",
+    "playerId": 280,
+    "name": "Jaren Jackson Jr.",
+    "number": 13,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Jazz"
+    ],
+    "rating": 89,
+    "accolades": [
+      "DPOY",
+      "All-Star",
+      "2x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2023
+  },
+  {
+    "entryId": "pau-gasol-grizzlies-2006-grizzlies-legends",
+    "playerId": 185,
+    "name": "Pau Gasol",
+    "number": 16,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Lakers",
+      "Bulls",
+      "Spurs"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "Spain",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2006
+  },
+  {
+    "entryId": "shane-battier-grizzlies-2005-grizzlies-legends",
+    "playerId": 114,
+    "name": "Shane Battier",
+    "number": 31,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Rockets",
+      "Heat"
+    ],
+    "rating": 88,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2005
+  },
+  {
+    "entryId": "tony-allen-grizzlies-2013-grizzlies-legends",
+    "playerId": 1061,
+    "name": "Tony Allen",
+    "number": 9,
+    "positions": [
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Celtics",
+      "Pelicans"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Champion",
+      "3x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2004,
+    "season": 2013
+  },
+  {
+    "entryId": "zach-randolph-grizzlies-2011-grizzlies-legends",
+    "playerId": 120,
+    "name": "Zach Randolph",
+    "number": 50,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Trail Blazers",
+      "Knicks",
+      "Clippers",
+      "Kings"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-NBA",
+      "Most Improved",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2011
+  },
+  {
+    "entryId": "desmond-bane-grizzlies-2023-grizzlies-legends",
+    "playerId": 277,
+    "name": "Desmond Bane",
+    "number": 22,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Magic"
+    ],
+    "rating": 87,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2023
+  },
+  {
+    "entryId": "james-posey-grizzlies-2004-grizzlies-legends",
+    "playerId": 4423,
+    "name": "James Posey",
+    "number": 41,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Nuggets",
+      "Rockets",
+      "Heat",
+      "Celtics",
+      "Hornets",
+      "Pacers"
+    ],
+    "rating": 87,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1999,
+    "season": 2004
+  },
+  {
+    "entryId": "eddie-jones-grizzlies-2006-grizzlies-legends",
+    "playerId": 367,
+    "name": "Eddie Jones",
+    "number": 6,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Lakers",
+      "Hornets",
+      "Heat",
+      "Mavericks"
+    ],
+    "rating": 86,
+    "accolades": [
+      "All-NBA",
+      "3x All-Star",
+      "3x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2006
+  },
+  {
+    "entryId": "shareef-abdur-rahim-grizzlies-2000-grizzlies-legends",
+    "playerId": 368,
+    "name": "Shareef Abdur-Rahim",
+    "number": 3,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Hawks",
+      "Trail Blazers",
+      "Kings"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2000
+  },
+  {
+    "entryId": "tyreke-evans-grizzlies-2018-grizzlies-legends",
+    "playerId": 2260,
+    "name": "Tyreke Evans",
+    "number": 12,
+    "positions": [
+      "PG",
+      "SG",
+      "SF"
+    ],
+    "era": "2010s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Kings",
+      "Pelicans",
+      "Pacers"
+    ],
+    "rating": 86,
+    "accolades": [
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2009,
+    "season": 2018
+  },
+  {
+    "entryId": "brandon-clarke-grizzlies-2022-grizzlies-legends",
+    "playerId": 1742,
+    "name": "Brandon Clarke",
+    "number": 15,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "Canada",
+    "rings": 0,
+    "draftYear": 2019,
+    "season": 2022
+  },
+  {
+    "entryId": "greg-anthony-grizzlies-1996-grizzlies-legends",
+    "playerId": 1110,
+    "name": "Greg Anthony",
+    "number": 2,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Knicks",
+      "SuperSonics",
+      "Trail Blazers",
+      "Bulls"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1991,
+    "season": 1996
+  },
+  {
+    "entryId": "jonas-valanciunas-grizzlies-2021-grizzlies-legends",
+    "playerId": 153,
+    "name": "Jonas Valanciunas",
+    "number": 17,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Raptors",
+      "Pelicans",
+      "Wizards",
+      "Nuggets"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "Lithuania",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2021
+  },
+  {
+    "entryId": "mike-miller-grizzlies-2006-grizzlies-legends",
+    "playerId": 379,
+    "name": "Mike Miller",
+    "number": 33,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Magic",
+      "Timberwolves",
+      "Wizards",
+      "Heat",
+      "Cavaliers",
+      "Nuggets"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Rookie of the Year",
+      "Sixth Man of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2006
+  },
+  {
+    "entryId": "rudy-gay-grizzlies-2011-grizzlies-legends",
+    "playerId": 338,
+    "name": "Rudy Gay",
+    "number": 22,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Kings",
+      "Spurs",
+      "Jazz"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2011
+  },
+  {
+    "entryId": "cameron-boozer-grizzlies-2027-grizzlies-legends",
+    "playerId": 534,
+    "name": "Cameron Boozer",
+    "number": 27,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2027
+  },
+  {
+    "entryId": "kyle-anderson-grizzlies-2021-grizzlies-legends",
+    "playerId": 448,
+    "name": "Kyle Anderson",
+    "number": 1,
+    "positions": [
+      "PF",
+      "C",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Spurs",
+      "Timberwolves",
+      "Warriors",
+      "Raptors"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2021
+  },
+  {
+    "entryId": "cam-spencer-grizzlies-2027-grizzlies-legends",
+    "playerId": 5042,
+    "name": "Cam Spencer",
+    "number": 24,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2024,
+    "season": 2027
+  },
+  {
+    "entryId": "santi-aldama-grizzlies-2025-grizzlies-legends",
+    "playerId": 649,
+    "name": "Santi Aldama",
+    "number": 7,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Mavericks"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "Spain",
+    "rings": 0,
+    "draftYear": 2021,
+    "season": 2025
+  },
+  {
+    "entryId": "steven-adams-grizzlies-2022-grizzlies-legends",
+    "playerId": 412,
+    "name": "Steven Adams",
+    "number": 4,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Thunder",
+      "Pelicans",
+      "Rockets"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "New Zealand",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "ty-jerome-grizzlies-2027-grizzlies-legends",
+    "playerId": 663,
+    "name": "Ty Jerome",
+    "number": 2,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Suns",
+      "Thunder",
+      "Warriors",
+      "Cavaliers"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2027
+  },
+  {
+    "entryId": "cedric-coward-grizzlies-2027-grizzlies-legends",
+    "playerId": 1862,
+    "name": "Cedric Coward",
+    "number": 23,
+    "positions": [
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2025,
+    "season": 2027
+  },
+  {
+    "entryId": "james-johnson-grizzlies-2014-grizzlies-legends",
+    "playerId": 3133,
+    "name": "James Johnson",
+    "number": 3,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Bulls",
+      "Raptors",
+      "Kings",
+      "Heat",
+      "Timberwolves",
+      "Mavericks",
+      "Nets",
+      "Pacers"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2009,
+    "season": 2014
+  },
+  {
+    "entryId": "jason-williams-grizzlies-2005-grizzlies-legends",
+    "playerId": 5631,
+    "name": "Jason Williams",
+    "number": 2,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Kings",
+      "Heat",
+      "Magic"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1998,
+    "season": 2005
+  },
+  {
+    "entryId": "de-anthony-melton-grizzlies-2021-grizzlies-legends",
+    "playerId": 3862,
+    "name": "De'Anthony Melton",
+    "number": 0,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Suns",
+      "76ers",
+      "Warriors"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2018,
+    "season": 2021
+  },
+  {
+    "entryId": "tyus-jones-grizzlies-2022-grizzlies-legends",
+    "playerId": 160,
+    "name": "Tyus Jones",
+    "number": 21,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Timberwolves",
+      "Wizards",
+      "Suns",
+      "Magic",
+      "Nuggets"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2015,
+    "season": 2022
+  },
+  {
+    "entryId": "brian-cardinal-grizzlies-2005-grizzlies-legends",
+    "playerId": 1639,
+    "name": "Brian Cardinal",
+    "number": 35,
+    "positions": [
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Pistons",
+      "Wizards",
+      "Warriors",
+      "Timberwolves",
+      "Mavericks"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2000,
+    "season": 2005
+  },
+  {
+    "entryId": "courtney-lee-grizzlies-2016-grizzlies-legends",
+    "playerId": 3487,
+    "name": "Courtney Lee",
+    "number": 5,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Magic",
+      "Nets",
+      "Rockets",
+      "Celtics",
+      "Knicks",
+      "Mavericks"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2008,
+    "season": 2016
+  },
+  {
+    "entryId": "eric-murdock-grizzlies-1996-grizzlies-legends",
+    "playerId": 4026,
+    "name": "Eric Murdock",
+    "number": 14,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Jazz",
+      "Bucks",
+      "Nuggets",
+      "Heat",
+      "Nets",
+      "Clippers"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1991,
+    "season": 1996
+  },
+  {
+    "entryId": "mario-chalmers-grizzlies-2016-grizzlies-legends",
+    "playerId": 1699,
+    "name": "Mario Chalmers",
+    "number": 6,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Heat"
+    ],
+    "rating": 80,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 2008,
+    "season": 2016
+  },
+  {
+    "entryId": "mike-bibby-grizzlies-2001-grizzlies-legends",
+    "playerId": 136,
+    "name": "Mike Bibby",
+    "number": 10,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Kings",
+      "Hawks",
+      "Knicks"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2001
+  },
+  {
+    "entryId": "bo-outlaw-grizzlies-2004-grizzlies-legends",
+    "playerId": 4233,
+    "name": "Bo Outlaw",
+    "number": 45,
+    "positions": [
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Clippers",
+      "Magic",
+      "Suns"
+    ],
+    "rating": 79,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2004
+  },
+  {
+    "entryId": "chucky-atkins-grizzlies-2007-grizzlies-legends",
+    "playerId": 1139,
+    "name": "Chucky Atkins",
+    "number": 3,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Magic",
+      "Pistons",
+      "Celtics",
+      "Lakers",
+      "Nuggets"
+    ],
+    "rating": 79,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2007
+  },
+  {
+    "entryId": "jae-crowder-grizzlies-2020-grizzlies-legends",
+    "playerId": 1894,
+    "name": "Jae Crowder",
+    "number": 99,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Mavericks",
+      "Celtics",
+      "Cavaliers",
+      "Jazz",
+      "Suns",
+      "Bucks",
+      "Kings"
+    ],
+    "rating": 79,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2012,
+    "season": 2020
+  },
+  {
+    "entryId": "vince-carter-grizzlies-2017-grizzlies-legends",
+    "playerId": 55,
+    "name": "Vince Carter",
+    "number": 15,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1990s-2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Raptors",
+      "Nets",
+      "Magic",
+      "Mavericks",
+      "Kings",
+      "Hawks"
+    ],
+    "rating": 79,
+    "accolades": [
+      "2x All-NBA",
+      "Rookie of the Year",
+      "8x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2017
+  },
+  {
+    "entryId": "earl-watson-grizzlies-2005-grizzlies-legends",
+    "playerId": 5491,
+    "name": "Earl Watson",
+    "number": 25,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "SuperSonics",
+      "Nuggets",
+      "Thunder",
+      "Pacers",
+      "Jazz",
+      "Trail Blazers"
+    ],
+    "rating": 78,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2001,
+    "season": 2005
+  },
+  {
+    "entryId": "john-konchar-grizzlies-2023-grizzlies-legends",
+    "playerId": 3373,
+    "name": "John Konchar",
+    "number": 46,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Jazz"
+    ],
+    "rating": 78,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2023
+  },
+  {
+    "entryId": "luke-kennard-grizzlies-2023-grizzlies-legends",
+    "playerId": 3287,
+    "name": "Luke Kennard",
+    "number": 10,
+    "positions": [
+      "SG",
+      "PG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Pistons",
+      "Clippers",
+      "Hawks",
+      "Suns"
+    ],
+    "rating": 78,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2017,
+    "season": 2023
+  },
+  {
+    "entryId": "o-j-mayo-grizzlies-2010-grizzlies-legends",
+    "playerId": 3729,
+    "name": "O.J. Mayo",
+    "number": 32,
+    "positions": [
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Mavericks",
+      "Bucks"
+    ],
+    "rating": 78,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2008,
+    "season": 2010
+  },
+  {
+    "entryId": "scotty-pippen-jr-grizzlies-2025-grizzlies-legends",
+    "playerId": 4390,
+    "name": "Scotty Pippen Jr.",
+    "number": 1,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Lakers"
+    ],
+    "rating": 78,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2025
+  },
+  {
+    "entryId": "wesley-person-grizzlies-2003-grizzlies-legends",
+    "playerId": 496,
+    "name": "Wesley Person",
+    "number": 1,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Suns",
+      "Cavaliers",
+      "Trail Blazers",
+      "Nuggets"
+    ],
+    "rating": 78,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2003
+  },
+  {
+    "entryId": "bobby-jackson-grizzlies-2006-grizzlies-legends",
+    "playerId": 494,
+    "name": "Bobby Jackson",
+    "number": 24,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Nuggets",
+      "Timberwolves",
+      "Kings",
+      "Hornets"
+    ],
+    "rating": 77,
+    "accolades": [
+      "Sixth Man of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2006
+  },
+  {
+    "entryId": "damon-stoudamire-grizzlies-2006-grizzlies-legends",
+    "playerId": 371,
+    "name": "Damon Stoudamire",
+    "number": 20,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Raptors",
+      "Trail Blazers"
+    ],
+    "rating": 77,
+    "accolades": [
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2006
+  },
+  {
+    "entryId": "george-lynch-grizzlies-1998-grizzlies-legends",
+    "playerId": 3606,
+    "name": "George Lynch",
+    "number": 9,
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Lakers",
+      "76ers",
+      "Hornets"
+    ],
+    "rating": 77,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1993,
+    "season": 1998
+  },
+  {
+    "entryId": "kyle-lowry-grizzlies-2008-grizzlies-legends",
+    "playerId": 64,
+    "name": "Kyle Lowry",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Rockets",
+      "Raptors",
+      "Heat",
+      "76ers"
+    ],
+    "rating": 77,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2008
+  },
+  {
+    "entryId": "michael-dickerson-grizzlies-2000-grizzlies-legends",
+    "playerId": 2053,
+    "name": "Michael Dickerson",
+    "number": 8,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Rockets"
+    ],
+    "rating": 77,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1998,
+    "season": 2000
+  },
+  {
+    "entryId": "stromile-swift-grizzlies-2004-grizzlies-legends",
+    "playerId": 5142,
+    "name": "Stromile Swift",
+    "number": 4,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2000s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Rockets",
+      "Nets"
+    ],
+    "rating": 76,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2000,
+    "season": 2004
+  },
+  {
+    "entryId": "george-lynch-grizzlies-1997-grizzlies-legends",
+    "playerId": 3606,
+    "name": "George Lynch",
+    "number": 34,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Lakers",
+      "76ers",
+      "Hornets"
+    ],
+    "rating": 74,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1993,
+    "season": 1997
+  },
+  {
+    "entryId": "chucky-atkins-grizzlies-2006-grizzlies-legends",
+    "playerId": 1139,
+    "name": "Chucky Atkins",
+    "number": 32,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Magic",
+      "Pistons",
+      "Celtics",
+      "Lakers",
+      "Nuggets"
+    ],
+    "rating": 73,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2006
+  }
+]

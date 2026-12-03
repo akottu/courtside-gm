@@ -49,6 +49,31 @@ const TEAM_POOL_MAP: Record<string, string> = {
   "bucks-legends": "Bucks",
 };
 
+/**
+ * The other 18 franchises (Dec 2026): a franchise's players went by several names (SuperSonics,
+ * Bullets, Royals, Bobcats), so these unlock from the pool's own players, not a team name.
+ */
+const FRANCHISE_POOLS: [poolId: string, team: string][] = [
+  ["hawks-legends", "Hawks"],
+  ["nets-legends", "Nets"],
+  ["hornets-legends", "Hornets"],
+  ["cavs-legends", "Cavaliers"],
+  ["nuggets-legends", "Nuggets"],
+  ["pistons-legends", "Pistons"],
+  ["pacers-legends", "Pacers"],
+  ["clippers-legends", "Clippers"],
+  ["grizzlies-legends", "Grizzlies"],
+  ["wolves-legends", "Timberwolves"],
+  ["pelicans-legends", "Pelicans"],
+  ["thunder-legends", "Thunder"],
+  ["magic-legends", "Magic"],
+  ["blazers-legends", "Trail Blazers"],
+  ["kings-legends", "Kings"],
+  ["raptors-legends", "Raptors"],
+  ["jazz-legends", "Jazz"],
+  ["wizards-legends", "Wizards"],
+];
+
 // (Category-based checks replaced with accolades/property-based checks below)
 
 /** Jersey pools: unlock by winning with a player wearing that number. */
@@ -142,6 +167,12 @@ const RIVALRY_POOL_MAP: Record<string, [string, string, string]> = {
   "warriors-vs-cavaliers": ["Warriors", "Cavaliers", "a Warrior and a Cavalier"],
   "spurs-vs-lakers": ["Spurs", "Lakers", "a Spur and a Laker"],
   "celtics-vs-sixers": ["Celtics", "76ers", "a Celtic and a Sixer"],
+  "celtics-vs-pistons": ["Celtics", "Pistons", "a Celtic and a Piston"],
+  "knicks-vs-pacers": ["Knicks", "Pacers", "a Knick and a Pacer"],
+  "lakers-vs-kings": ["Lakers", "Kings", "a Laker and a King"],
+  "suns-vs-spurs": ["Suns", "Spurs", "a Sun and a Spur"],
+  "warriors-vs-rockets": ["Warriors", "Rockets", "a Warrior and a Rocket"],
+  "heat-vs-celtics": ["Heat", "Celtics", "a Heat player and a Celtic"],
 };
 
 // The movie pools of real NBA players (the characters are in Space Jam Toons and Fictional Legends).
@@ -401,6 +432,12 @@ export const POOL_CONDITIONS: PoolUnlockCondition[] = [
     cost: 1000,
     checkWin: (ids: number[]) => countFromTeam(ids, team) >= 3,
   })),
+  ...FRANCHISE_POOLS.map(([poolId, team]) => ({
+    poolId,
+    description: `Win with 3 ${team} legends`,
+    cost: 1000,
+    checkWin: (ids: number[]) => countInPools(ids, [poolId]) >= 3,
+  })),
 
   // Era pools — 500 each, varied win requirements
   { poolId: "2020s-stars", description: "Win 3 games", cost: 500, winsRequired: 3 },
@@ -562,6 +599,15 @@ export const POOL_DISPLAY: Record<string, { name: string; description?: string }
   "warriors-vs-cavaliers": { name: "Warriors vs Cavs", description: "The modern-era Finals rivalry" },
   "spurs-vs-lakers": { name: "Spurs vs Lakers", description: "Duncan vs Kobe — a generation of battles" },
   "celtics-vs-sixers": { name: "Celtics vs Sixers", description: "East Coast rivalry since the 60s" },
+  "celtics-vs-pistons": { name: "Celtics vs Pistons", description: "Bird's Celtics against the Bad Boys, 1985–91" },
+  "knicks-vs-pacers": { name: "Knicks vs Pacers", description: "Reggie, Ewing and Spike Lee, 1993–2000" },
+  "lakers-vs-kings": { name: "Lakers vs Kings", description: "Shaq and Kobe against Webber's Kings, 2000–04" },
+  "suns-vs-spurs": { name: "Suns vs Spurs", description: "Seven Seconds or Less against the Spurs, 2003–10" },
+  "warriors-vs-rockets": {
+    name: "Warriors vs Rockets",
+    description: "Curry's Warriors against Harden's Rockets, 2015–19",
+  },
+  "heat-vs-celtics": { name: "Heat vs Celtics", description: "LeBron's Heat, then Butler's, against Boston" },
   // Movie pools
   "space-jam": { name: "Space Jam", description: "Every NBA player in both Space Jam films" },
   "space-jam-2": { name: "Space Jam Toons", description: "The Monstars, the Goon Squad and a toon squad" },

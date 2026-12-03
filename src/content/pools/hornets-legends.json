@@ -1,0 +1,1316 @@
+[
+  {
+    "entryId": "baron-davis-hornets-2002-hornets-legends",
+    "playerId": 105,
+    "name": "Baron Davis",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Warriors",
+      "Clippers",
+      "Knicks"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2002
+  },
+  {
+    "entryId": "eddie-jones-hornets-2000-hornets-legends",
+    "playerId": 367,
+    "name": "Eddie Jones",
+    "number": 6,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Lakers",
+      "Heat",
+      "Grizzlies",
+      "Mavericks"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "3x All-Star",
+      "3x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2000
+  },
+  {
+    "entryId": "gerald-wallace-bobcats-2010-hornets-legends",
+    "playerId": 388,
+    "name": "Gerald Wallace",
+    "number": 3,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Bobcats",
+    "teams": [
+      "Bobcats",
+      "Kings",
+      "Trail Blazers",
+      "Nets",
+      "Celtics"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2010
+  },
+  {
+    "entryId": "glen-rice-hornets-1997-hornets-legends",
+    "playerId": 103,
+    "name": "Glen Rice",
+    "number": 41,
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Heat",
+      "Lakers",
+      "Knicks",
+      "Rockets",
+      "Clippers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1997
+  },
+  {
+    "entryId": "kemba-walker-hornets-2019-hornets-legends",
+    "playerId": 190,
+    "name": "Kemba Walker",
+    "number": 15,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Bobcats",
+      "Celtics",
+      "Knicks",
+      "Mavericks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2019
+  },
+  {
+    "entryId": "al-jefferson-bobcats-2014-hornets-legends",
+    "playerId": 3073,
+    "name": "Al Jefferson",
+    "number": 25,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Bobcats",
+    "teams": [
+      "Bobcats",
+      "Celtics",
+      "Timberwolves",
+      "Jazz",
+      "Hornets",
+      "Pacers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2004,
+    "season": 2014
+  },
+  {
+    "entryId": "anthony-mason-hornets-1997-hornets-legends",
+    "playerId": 466,
+    "name": "Anthony Mason",
+    "number": 14,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Nets",
+      "Nuggets",
+      "Knicks",
+      "Heat",
+      "Bucks"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-NBA",
+      "Sixth Man of the Year",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1997
+  },
+  {
+    "entryId": "lamelo-ball-hornets-2026-hornets-legends",
+    "playerId": 171,
+    "name": "LaMelo Ball",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Timberwolves"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2020,
+    "season": 2026
+  },
+  {
+    "entryId": "lamelo-ball-hornets-2022-hornets-legends",
+    "playerId": 171,
+    "name": "LaMelo Ball",
+    "number": 2,
+    "positions": [
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Timberwolves"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2020,
+    "season": 2022
+  },
+  {
+    "entryId": "larry-johnson-hornets-1993-hornets-legends",
+    "playerId": 198,
+    "name": "Larry Johnson",
+    "number": 2,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Knicks"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-NBA",
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1993
+  },
+  {
+    "entryId": "alonzo-mourning-hornets-1995-hornets-legends",
+    "playerId": 85,
+    "name": "Alonzo Mourning",
+    "number": 33,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Heat",
+      "Nets"
+    ],
+    "rating": 86,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1995
+  },
+  {
+    "entryId": "jamal-mashburn-hornets-2001-hornets-legends",
+    "playerId": 364,
+    "name": "Jamal Mashburn",
+    "number": 24,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Mavericks",
+      "Heat"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2001
+  },
+  {
+    "entryId": "kenny-anderson-hornets-1996-hornets-legends",
+    "playerId": 468,
+    "name": "Kenny Anderson",
+    "number": 12,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Nets",
+      "Trail Blazers",
+      "Celtics",
+      "SuperSonics",
+      "Pacers",
+      "Hawks"
+    ],
+    "rating": 86,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1996
+  },
+  {
+    "entryId": "vlade-divac-hornets-1998-hornets-legends",
+    "playerId": 193,
+    "name": "Vlade Divac",
+    "number": 12,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Lakers",
+      "Kings"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "Serbia",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1998
+  },
+  {
+    "entryId": "david-wesley-hornets-1999-hornets-legends",
+    "playerId": 5531,
+    "name": "David Wesley",
+    "number": 4,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Nets",
+      "Celtics",
+      "Rockets",
+      "Cavaliers"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1999
+  },
+  {
+    "entryId": "dell-curry-hornets-1994-hornets-legends",
+    "playerId": 1913,
+    "name": "Dell Curry",
+    "number": 30,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Jazz",
+      "Cavaliers",
+      "Bucks",
+      "Raptors"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Sixth Man of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1986,
+    "season": 1994
+  },
+  {
+    "entryId": "hersey-hawkins-hornets-1995-hornets-legends",
+    "playerId": 570,
+    "name": "Hersey Hawkins",
+    "number": 3,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "76ers",
+      "SuperSonics",
+      "Bulls"
+    ],
+    "rating": 85,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1995
+  },
+  {
+    "entryId": "jason-richardson-bobcats-2008-hornets-legends",
+    "playerId": 382,
+    "name": "Jason Richardson",
+    "number": 23,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Bobcats",
+    "teams": [
+      "Bobcats",
+      "Warriors",
+      "Suns",
+      "Magic",
+      "76ers"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2008
+  },
+  {
+    "entryId": "kon-knueppel-hornets-2026-hornets-legends",
+    "playerId": 603,
+    "name": "Kon Knueppel",
+    "number": 7,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "miles-bridges-hornets-2022-hornets-legends",
+    "playerId": 446,
+    "name": "Miles Bridges",
+    "number": 0,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Suns"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "muggsy-bogues-hornets-1990-hornets-legends",
+    "playerId": 462,
+    "name": "Muggsy Bogues",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Bullets",
+      "Warriors",
+      "Raptors"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1990
+  },
+  {
+    "entryId": "boris-diaw-bobcats-2009-hornets-legends",
+    "playerId": 406,
+    "name": "Boris Diaw",
+    "number": 32,
+    "positions": [
+      "PF",
+      "SF",
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Bobcats",
+    "teams": [
+      "Bobcats",
+      "Hawks",
+      "Suns",
+      "Spurs",
+      "Jazz"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Most Improved"
+    ],
+    "country": "France",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2009
+  },
+  {
+    "entryId": "emeka-okafor-bobcats-2007-hornets-legends",
+    "playerId": 4182,
+    "name": "Emeka Okafor",
+    "number": 50,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Bobcats",
+    "teams": [
+      "Bobcats",
+      "Hornets",
+      "Wizards",
+      "Pelicans"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2004,
+    "season": 2007
+  },
+  {
+    "entryId": "hersey-hawkins-hornets-1994-hornets-legends",
+    "playerId": 570,
+    "name": "Hersey Hawkins",
+    "number": 32,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "76ers",
+      "SuperSonics",
+      "Bulls"
+    ],
+    "rating": 84,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1994
+  },
+  {
+    "entryId": "josh-mcroberts-bobcats-2014-hornets-legends",
+    "playerId": 3844,
+    "name": "Josh McRoberts",
+    "number": 11,
+    "positions": [
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Bobcats",
+    "teams": [
+      "Bobcats",
+      "Trail Blazers",
+      "Pacers",
+      "Lakers",
+      "Heat",
+      "Mavericks"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2007,
+    "season": 2014
+  },
+  {
+    "entryId": "marvin-williams-hornets-2016-hornets-legends",
+    "playerId": 5646,
+    "name": "Marvin Williams",
+    "number": 2,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Hawks",
+      "Jazz"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2005,
+    "season": 2016
+  },
+  {
+    "entryId": "nicolas-batum-hornets-2017-hornets-legends",
+    "playerId": 622,
+    "name": "Nicolas Batum",
+    "number": 5,
+    "positions": [
+      "SG",
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Trail Blazers",
+      "Clippers",
+      "76ers"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "France",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2017
+  },
+  {
+    "entryId": "p-j-brown-hornets-2001-hornets-legends",
+    "playerId": 488,
+    "name": "P.J. Brown",
+    "number": 42,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Nets",
+      "Heat",
+      "Bulls",
+      "Celtics"
+    ],
+    "rating": 84,
+    "accolades": [
+      "3x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2001
+  },
+  {
+    "entryId": "raymond-felton-bobcats-2010-hornets-legends",
+    "playerId": 2293,
+    "name": "Raymond Felton",
+    "number": 20,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Bobcats",
+    "teams": [
+      "Bobcats",
+      "Knicks",
+      "Trail Blazers",
+      "Mavericks",
+      "Clippers",
+      "Thunder"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2005,
+    "season": 2010
+  },
+  {
+    "entryId": "bobby-phills-hornets-1999-hornets-legends",
+    "playerId": 4370,
+    "name": "Bobby Phills",
+    "number": 13,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Cavaliers"
+    ],
+    "rating": 83,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1991,
+    "season": 1999
+  },
+  {
+    "entryId": "brandon-miller-hornets-2026-hornets-legends",
+    "playerId": 417,
+    "name": "Brandon Miller",
+    "number": 24,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "brevin-knight-bobcats-2006-hornets-legends",
+    "playerId": 3353,
+    "name": "Brevin Knight",
+    "number": 22,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Bobcats",
+    "teams": [
+      "Bobcats",
+      "Cavaliers",
+      "Hawks",
+      "Grizzlies",
+      "Bucks",
+      "Clippers",
+      "Jazz"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1997,
+    "season": 2006
+  },
+  {
+    "entryId": "gordon-hayward-hornets-2021-hornets-legends",
+    "playerId": 334,
+    "name": "Gordon Hayward",
+    "number": 20,
+    "positions": [
+      "SF",
+      "PF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Jazz",
+      "Celtics",
+      "Thunder"
+    ],
+    "rating": 83,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2021
+  },
+  {
+    "entryId": "jeremy-lamb-hornets-2019-hornets-legends",
+    "playerId": 3433,
+    "name": "Jeremy Lamb",
+    "number": 3,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Thunder",
+      "Pacers"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2012,
+    "season": 2019
+  },
+  {
+    "entryId": "kendall-gill-hornets-1996-hornets-legends",
+    "playerId": 491,
+    "name": "Kendall Gill",
+    "number": 13,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "SuperSonics",
+      "Nets",
+      "Heat",
+      "Timberwolves",
+      "Bulls",
+      "Bucks"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1996
+  },
+  {
+    "entryId": "moussa-diabate-hornets-2027-hornets-legends",
+    "playerId": 616,
+    "name": "Moussa Diabate",
+    "number": 14,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Clippers"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "France",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2027
+  },
+  {
+    "entryId": "scott-burrell-hornets-1995-hornets-legends",
+    "playerId": 1580,
+    "name": "Scott Burrell",
+    "number": 24,
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Bulls",
+      "Nets"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1993,
+    "season": 1995
+  },
+  {
+    "entryId": "terry-rozier-hornets-2022-hornets-legends",
+    "playerId": 447,
+    "name": "Terry Rozier",
+    "number": 3,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Celtics",
+      "Heat"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2015,
+    "season": 2022
+  },
+  {
+    "entryId": "cody-zeller-hornets-2017-hornets-legends",
+    "playerId": 5795,
+    "name": "Cody Zeller",
+    "number": 40,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Bobcats",
+      "Trail Blazers",
+      "Heat",
+      "Pelicans"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2013,
+    "season": 2017
+  },
+  {
+    "entryId": "devonte-graham-hornets-2021-hornets-legends",
+    "playerId": 2547,
+    "name": "Devonte' Graham",
+    "number": 4,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Pelicans",
+      "Spurs"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2018,
+    "season": 2021
+  },
+  {
+    "entryId": "mark-williams-hornets-2025-hornets-legends",
+    "playerId": 311,
+    "name": "Mark Williams",
+    "number": 5,
+    "positions": [
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Suns"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2022,
+    "season": 2025
+  },
+  {
+    "entryId": "derrick-coleman-hornets-2000-hornets-legends",
+    "playerId": 363,
+    "name": "Derrick Coleman",
+    "number": 44,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Nets",
+      "76ers",
+      "Pistons"
+    ],
+    "rating": 81,
+    "accolades": [
+      "2x All-NBA",
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2000
+  },
+  {
+    "entryId": "elden-campbell-hornets-2002-hornets-legends",
+    "playerId": 1630,
+    "name": "Elden Campbell",
+    "number": 5,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Lakers",
+      "Pistons"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1990,
+    "season": 2002
+  },
+  {
+    "entryId": "mason-plumlee-hornets-2023-hornets-legends",
+    "playerId": 457,
+    "name": "Mason Plumlee",
+    "number": 24,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Nets",
+      "Trail Blazers",
+      "Nuggets",
+      "Pistons",
+      "Clippers",
+      "Suns",
+      "Kings"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2023
+  },
+  {
+    "entryId": "grayson-allen-hornets-2027-hornets-legends",
+    "playerId": 569,
+    "name": "Grayson Allen",
+    "number": 8,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Jazz",
+      "Grizzlies",
+      "Bucks",
+      "Suns"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2027
+  },
+  {
+    "entryId": "kurt-rambis-hornets-1989-hornets-legends",
+    "playerId": 4493,
+    "name": "Kurt Rambis",
+    "number": 31,
+    "positions": [
+      "PF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Lakers",
+      "Suns",
+      "Kings"
+    ],
+    "rating": 80,
+    "accolades": [
+      "4x Champion"
+    ],
+    "country": "USA",
+    "rings": 4,
+    "draftYear": 1980,
+    "season": 1989
+  },
+  {
+    "entryId": "michael-kidd-gilchrist-hornets-2015-hornets-legends",
+    "playerId": 3306,
+    "name": "Michael Kidd-Gilchrist",
+    "number": 14,
+    "positions": [
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Bobcats"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2012,
+    "season": 2015
+  },
+  {
+    "entryId": "stephen-jackson-bobcats-2010-hornets-legends",
+    "playerId": 651,
+    "name": "Stephen Jackson",
+    "number": 1,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Bobcats",
+    "teams": [
+      "Bobcats",
+      "Nets",
+      "Spurs",
+      "Hawks",
+      "Pacers",
+      "Warriors",
+      "Clippers"
+    ],
+    "rating": 80,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2010
+  },
+  {
+    "entryId": "d-j-augustin-bobcats-2009-hornets-legends",
+    "playerId": 1142,
+    "name": "D.J. Augustin",
+    "number": 14,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Bobcats",
+    "teams": [
+      "Bobcats",
+      "Pacers",
+      "Bulls",
+      "Pistons",
+      "Nuggets",
+      "Magic",
+      "Bucks",
+      "Lakers"
+    ],
+    "rating": 79,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2008,
+    "season": 2009
+  },
+  {
+    "entryId": "eddie-robinson-hornets-2001-hornets-legends",
+    "playerId": 4627,
+    "name": "Eddie Robinson",
+    "number": 32,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2000s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Bulls"
+    ],
+    "rating": 79,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2001
+  },
+  {
+    "entryId": "kelly-tripucka-hornets-1989-hornets-legends",
+    "playerId": 5308,
+    "name": "Kelly Tripucka",
+    "number": 7,
+    "positions": [
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Pistons",
+      "Jazz"
+    ],
+    "rating": 79,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1981,
+    "season": 1989
+  },
+  {
+    "entryId": "matt-carroll-bobcats-2007-hornets-legends",
+    "playerId": 1663,
+    "name": "Matt Carroll",
+    "number": 13,
+    "positions": [
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Bobcats",
+    "teams": [
+      "Bobcats",
+      "Trail Blazers",
+      "Mavericks"
+    ],
+    "rating": 78,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2007
+  },
+  {
+    "entryId": "elden-campbell-hornets-1999-hornets-legends",
+    "playerId": 1630,
+    "name": "Elden Campbell",
+    "number": 41,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Lakers",
+      "Pistons"
+    ],
+    "rating": 77,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1990,
+    "season": 1999
+  }
+]

@@ -1,0 +1,1277 @@
+[
+  {
+    "entryId": "bill-walton-trail-blazers-1977-blazers-legends",
+    "playerId": 184,
+    "name": "Bill Walton",
+    "number": 32,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Clippers",
+      "Celtics"
+    ],
+    "rating": 95,
+    "accolades": [
+      "Champion",
+      "Finals MVP",
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1977
+  },
+  {
+    "entryId": "clyde-drexler-trail-blazers-1992-blazers-legends",
+    "playerId": 37,
+    "name": "Clyde Drexler",
+    "number": 22,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Rockets"
+    ],
+    "rating": 94,
+    "accolades": [
+      "4x All-NBA",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1992
+  },
+  {
+    "entryId": "damian-lillard-trail-blazers-2021-blazers-legends",
+    "playerId": 49,
+    "name": "Damian Lillard",
+    "number": 0,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Bucks"
+    ],
+    "rating": 91,
+    "accolades": [
+      "6x All-NBA",
+      "Rookie of the Year",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2012,
+    "season": 2021
+  },
+  {
+    "entryId": "brandon-roy-trail-blazers-2009-blazers-legends",
+    "playerId": 4694,
+    "name": "Brandon Roy",
+    "number": 7,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Timberwolves"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "Rookie of the Year",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2006,
+    "season": 2009
+  },
+  {
+    "entryId": "terry-porter-trail-blazers-1991-blazers-legends",
+    "playerId": 137,
+    "name": "Terry Porter",
+    "number": 30,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Timberwolves",
+      "Heat",
+      "Spurs"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1991
+  },
+  {
+    "entryId": "jim-paxson-trail-blazers-1983-blazers-legends",
+    "playerId": 4308,
+    "name": "Jim Paxson",
+    "number": 4,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Celtics"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1979,
+    "season": 1983
+  },
+  {
+    "entryId": "lamarcus-aldridge-trail-blazers-2015-blazers-legends",
+    "playerId": 333,
+    "name": "LaMarcus Aldridge",
+    "number": 12,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2000s-2020s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Spurs",
+      "Nets"
+    ],
+    "rating": 89,
+    "accolades": [
+      "3x All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2015
+  },
+  {
+    "entryId": "rasheed-wallace-trail-blazers-2004-blazers-legends",
+    "playerId": 87,
+    "name": "Rasheed Wallace",
+    "number": 30,
+    "positions": [
+      "PF",
+      "SF",
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Bullets",
+      "Pistons",
+      "Celtics",
+      "Knicks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2004
+  },
+  {
+    "entryId": "scottie-pippen-trail-blazers-2000-blazers-legends",
+    "playerId": 28,
+    "name": "Scottie Pippen",
+    "number": 33,
+    "positions": [
+      "SF",
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Bulls",
+      "Rockets"
+    ],
+    "rating": 89,
+    "accolades": [
+      "6x Champion",
+      "7x All-NBA",
+      "7x All-Star"
+    ],
+    "country": "USA",
+    "rings": 6,
+    "draftYear": null,
+    "season": 2000
+  },
+  {
+    "entryId": "steve-smith-trail-blazers-2000-blazers-legends",
+    "playerId": 197,
+    "name": "Steve Smith",
+    "number": 8,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Heat",
+      "Hawks",
+      "Spurs",
+      "Hornets",
+      "Bobcats"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2000
+  },
+  {
+    "entryId": "arvydas-sabonis-trail-blazers-1998-blazers-legends",
+    "playerId": 357,
+    "name": "Arvydas Sabonis",
+    "number": 11,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers"
+    ],
+    "rating": 88,
+    "accolades": [],
+    "country": "Lithuania",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1998
+  },
+  {
+    "entryId": "bob-gross-trail-blazers-1978-blazers-legends",
+    "playerId": 2632,
+    "name": "Bob Gross",
+    "number": 30,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Clippers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Champion",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1975,
+    "season": 1978
+  },
+  {
+    "entryId": "deni-avdija-trail-blazers-2026-blazers-legends",
+    "playerId": 552,
+    "name": "Deni Avdija",
+    "number": 8,
+    "positions": [
+      "SF",
+      "SG",
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Wizards"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "Israel",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "kenny-anderson-trail-blazers-1997-blazers-legends",
+    "playerId": 468,
+    "name": "Kenny Anderson",
+    "number": 7,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Nets",
+      "Hornets",
+      "Celtics",
+      "SuperSonics",
+      "Pacers",
+      "Hawks"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1997
+  },
+  {
+    "entryId": "maurice-lucas-trail-blazers-1978-blazers-legends",
+    "playerId": 610,
+    "name": "Maurice Lucas",
+    "number": 20,
+    "positions": [
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Spirits",
+      "Colonels",
+      "Nets",
+      "Knicks",
+      "Suns",
+      "Lakers",
+      "SuperSonics"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1978
+  },
+  {
+    "entryId": "nicolas-batum-trail-blazers-2014-blazers-legends",
+    "playerId": 622,
+    "name": "Nicolas Batum",
+    "number": 88,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Hornets",
+      "Clippers",
+      "76ers"
+    ],
+    "rating": 88,
+    "accolades": [],
+    "country": "France",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2014
+  },
+  {
+    "entryId": "rod-strickland-trail-blazers-1996-blazers-legends",
+    "playerId": 429,
+    "name": "Rod Strickland",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Knicks",
+      "Spurs",
+      "Bullets",
+      "Wizards",
+      "Heat",
+      "Timberwolves",
+      "Magic",
+      "Rockets"
+    ],
+    "rating": 88,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1996
+  },
+  {
+    "entryId": "sidney-wicks-trail-blazers-1975-blazers-legends",
+    "playerId": 5572,
+    "name": "Sidney Wicks",
+    "number": 21,
+    "positions": [
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Celtics",
+      "Clippers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Rookie of the Year",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1971,
+    "season": 1975
+  },
+  {
+    "entryId": "hassan-whiteside-trail-blazers-2020-blazers-legends",
+    "playerId": 341,
+    "name": "Hassan Whiteside",
+    "number": 21,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Kings",
+      "Heat",
+      "Jazz"
+    ],
+    "rating": 87,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "jerome-kersey-trail-blazers-1992-blazers-legends",
+    "playerId": 3298,
+    "name": "Jerome Kersey",
+    "number": 25,
+    "positions": [
+      "SF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Warriors",
+      "Lakers",
+      "SuperSonics",
+      "Spurs",
+      "Bucks"
+    ],
+    "rating": 87,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1984,
+    "season": 1992
+  },
+  {
+    "entryId": "kermit-washington-trail-blazers-1980-blazers-legends",
+    "playerId": 5475,
+    "name": "Kermit Washington",
+    "number": 42,
+    "positions": [
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Lakers",
+      "Celtics",
+      "Clippers",
+      "Warriors"
+    ],
+    "rating": 87,
+    "accolades": [
+      "All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1973,
+    "season": 1980
+  },
+  {
+    "entryId": "mychal-thompson-trail-blazers-1984-blazers-legends",
+    "playerId": 5241,
+    "name": "Mychal Thompson",
+    "number": 43,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1970s-1990s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Spurs",
+      "Lakers"
+    ],
+    "rating": 87,
+    "accolades": [],
+    "country": "Bahamas",
+    "rings": 0,
+    "draftYear": 1978,
+    "season": 1984
+  },
+  {
+    "entryId": "wesley-matthews-trail-blazers-2015-blazers-legends",
+    "playerId": 3718,
+    "name": "Wesley Matthews",
+    "number": 2,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Jazz",
+      "Mavericks",
+      "Bucks",
+      "Lakers",
+      "Hawks"
+    ],
+    "rating": 87,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2015
+  },
+  {
+    "entryId": "buck-williams-trail-blazers-1992-blazers-legends",
+    "playerId": 435,
+    "name": "Buck Williams",
+    "number": 52,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Nets",
+      "Knicks"
+    ],
+    "rating": 86,
+    "accolades": [
+      "All-NBA",
+      "Rookie of the Year",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1992
+  },
+  {
+    "entryId": "cj-mccollum-trail-blazers-2021-blazers-legends",
+    "playerId": 151,
+    "name": "CJ McCollum",
+    "number": 3,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Pelicans",
+      "Hawks"
+    ],
+    "rating": 86,
+    "accolades": [
+      "Most Improved"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2021
+  },
+  {
+    "entryId": "calvin-natt-trail-blazers-1984-blazers-legends",
+    "playerId": 4068,
+    "name": "Calvin Natt",
+    "number": 33,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Nets",
+      "Nuggets",
+      "Pacers"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1979,
+    "season": 1984
+  },
+  {
+    "entryId": "cliff-robinson-trail-blazers-1994-blazers-legends",
+    "playerId": 433,
+    "name": "Cliff Robinson",
+    "number": 3,
+    "positions": [
+      "C",
+      "PF",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Suns",
+      "Pistons",
+      "Warriors",
+      "Nets"
+    ],
+    "rating": 86,
+    "accolades": [
+      "Sixth Man of the Year",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1994
+  },
+  {
+    "entryId": "jusuf-nurkic-trail-blazers-2019-blazers-legends",
+    "playerId": 597,
+    "name": "Jusuf Nurkic",
+    "number": 27,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Nuggets",
+      "Suns",
+      "Hornets",
+      "Jazz"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "Bosnia and Herzegovina",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2019
+  },
+  {
+    "entryId": "tom-owens-trail-blazers-1979-blazers-legends",
+    "playerId": 4246,
+    "name": "Tom Owens",
+    "number": 25,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Cougars",
+      "Sounds",
+      "Spurs",
+      "Rockets",
+      "Pacers",
+      "Pistons"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1971,
+    "season": 1979
+  },
+  {
+    "entryId": "andre-miller-trail-blazers-2011-blazers-legends",
+    "playerId": 135,
+    "name": "Andre Miller",
+    "number": 24,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Cavaliers",
+      "Clippers",
+      "Nuggets",
+      "76ers",
+      "Wizards",
+      "Timberwolves"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2011
+  },
+  {
+    "entryId": "danny-ainge-trail-blazers-1991-blazers-legends",
+    "playerId": 547,
+    "name": "Danny Ainge",
+    "number": 9,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Celtics",
+      "Kings",
+      "Suns"
+    ],
+    "rating": 85,
+    "accolades": [
+      "2x Champion",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1991
+  },
+  {
+    "entryId": "dave-twardzik-trail-blazers-1977-blazers-legends",
+    "playerId": 5337,
+    "name": "Dave Twardzik",
+    "number": 13,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Squires"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Champion",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1972,
+    "season": 1977
+  },
+  {
+    "entryId": "derek-anderson-trail-blazers-2003-blazers-legends",
+    "playerId": 493,
+    "name": "Derek Anderson",
+    "number": 1,
+    "positions": [
+      "PG",
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Cavaliers",
+      "Clippers",
+      "Spurs",
+      "Rockets",
+      "Bobcats"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2003
+  },
+  {
+    "entryId": "donovan-clingan-trail-blazers-2027-blazers-legends",
+    "playerId": 560,
+    "name": "Donovan Clingan",
+    "number": 23,
+    "positions": [
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2027
+  },
+  {
+    "entryId": "gerald-wallace-trail-blazers-2012-blazers-legends",
+    "playerId": 388,
+    "name": "Gerald Wallace",
+    "number": 3,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Kings",
+      "Bobcats",
+      "Nets",
+      "Celtics"
+    ],
+    "rating": 85,
+    "accolades": [
+      "All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2012
+  },
+  {
+    "entryId": "josh-hart-trail-blazers-2023-blazers-legends",
+    "playerId": 594,
+    "name": "Josh Hart",
+    "number": 11,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Lakers",
+      "Pelicans",
+      "Knicks"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2023
+  },
+  {
+    "entryId": "jrue-holiday-trail-blazers-2027-blazers-legends",
+    "playerId": 65,
+    "name": "Jrue Holiday",
+    "number": 5,
+    "positions": [
+      "PG",
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "76ers",
+      "Pelicans",
+      "Bucks",
+      "Celtics"
+    ],
+    "rating": 85,
+    "accolades": [
+      "2x Champion",
+      "2x All-Star",
+      "6x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 2027
+  },
+  {
+    "entryId": "larry-steele-trail-blazers-1975-blazers-legends",
+    "playerId": 5065,
+    "name": "Larry Steele",
+    "number": 15,
+    "positions": [
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1971,
+    "season": 1975
+  },
+  {
+    "entryId": "lionel-hollins-trail-blazers-1978-blazers-legends",
+    "playerId": 2898,
+    "name": "Lionel Hollins",
+    "number": 14,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "76ers",
+      "Clippers",
+      "Pistons",
+      "Rockets"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Champion",
+      "All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1975,
+    "season": 1978
+  },
+  {
+    "entryId": "steve-blake-trail-blazers-2009-blazers-legends",
+    "playerId": 1338,
+    "name": "Steve Blake",
+    "number": 2,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Wizards",
+      "Nuggets",
+      "Lakers",
+      "Warriors",
+      "Pistons"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2003,
+    "season": 2009
+  },
+  {
+    "entryId": "bonzi-wells-trail-blazers-2002-blazers-legends",
+    "playerId": 5519,
+    "name": "Bonzi Wells",
+    "number": 6,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Grizzlies",
+      "Kings",
+      "Rockets"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1998,
+    "season": 2002
+  },
+  {
+    "entryId": "brian-grant-trail-blazers-1999-blazers-legends",
+    "playerId": 2558,
+    "name": "Brian Grant",
+    "number": 44,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Kings",
+      "Heat",
+      "Lakers",
+      "Suns"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1994,
+    "season": 1999
+  },
+  {
+    "entryId": "fat-lever-trail-blazers-1984-blazers-legends",
+    "playerId": 360,
+    "name": "Fat Lever",
+    "number": 12,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Nuggets",
+      "Mavericks"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1984
+  },
+  {
+    "entryId": "kiki-vandeweghe-trail-blazers-1987-blazers-legends",
+    "playerId": 5366,
+    "name": "Kiki Vandeweghe",
+    "number": 55,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Nuggets",
+      "Knicks",
+      "Clippers"
+    ],
+    "rating": 84,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1980,
+    "season": 1987
+  },
+  {
+    "entryId": "rudy-fern-ndez-trail-blazers-2009-blazers-legends",
+    "playerId": 2299,
+    "name": "Rudy Fernández",
+    "number": 5,
+    "positions": [
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Nuggets"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "Spain",
+    "rings": 0,
+    "draftYear": 2007,
+    "season": 2009
+  },
+  {
+    "entryId": "theo-ratliff-trail-blazers-2004-blazers-legends",
+    "playerId": 130,
+    "name": "Theo Ratliff",
+    "number": 42,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1990s-2010s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Pistons",
+      "76ers",
+      "Hawks",
+      "Celtics",
+      "Bobcats",
+      "Lakers"
+    ],
+    "rating": 84,
+    "accolades": [
+      "All-Star",
+      "2x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2004
+  },
+  {
+    "entryId": "al-farouq-aminu-trail-blazers-2016-blazers-legends",
+    "playerId": 1074,
+    "name": "Al-Farouq Aminu",
+    "number": 8,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Clippers",
+      "Hornets",
+      "Pelicans",
+      "Mavericks",
+      "Magic"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2010,
+    "season": 2016
+  },
+  {
+    "entryId": "dale-davis-trail-blazers-2002-blazers-legends",
+    "playerId": 482,
+    "name": "Dale Davis",
+    "number": 34,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Pacers",
+      "Pistons"
+    ],
+    "rating": 83,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2002
+  },
+  {
+    "entryId": "damon-stoudamire-trail-blazers-2001-blazers-legends",
+    "playerId": 371,
+    "name": "Damon Stoudamire",
+    "number": 3,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Raptors",
+      "Grizzlies"
+    ],
+    "rating": 83,
+    "accolades": [
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2001
+  },
+  {
+    "entryId": "zach-randolph-trail-blazers-2007-blazers-legends",
+    "playerId": 120,
+    "name": "Zach Randolph",
+    "number": 50,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Knicks",
+      "Clippers",
+      "Grizzlies",
+      "Kings"
+    ],
+    "rating": 83,
+    "accolades": [
+      "Most Improved"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2007
+  }
+]

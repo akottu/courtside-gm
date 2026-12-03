@@ -25,6 +25,14 @@ export const DEV_NOTES: DevNote[] = [
     headline: "Coins every hour for the top rated, Standard pays double, and livelier AI GMs.",
     added: [
       [
+        "Every team has a Legends pool",
+        "18 new team pools, so all 30 franchises now have one: Hawks, Nets, Hornets, Cavaliers, Nuggets, Pistons, Pacers, Clippers, Grizzlies, Timberwolves, Pelicans, Thunder, Magic, Trail Blazers, Kings, Raptors, Jazz and Wizards. Each covers the franchise's whole history, so the SuperSonics are in the Thunder's and the Bullets in the Wizards'. Win with 3 of a team's legends to unlock its pool.",
+      ],
+      [
+        "Six more rivalries",
+        "Celtics vs Pistons, Knicks vs Pacers, Lakers vs Kings, Suns vs Spurs, Warriors vs Rockets and Heat vs Celtics, each drawn from the seasons they met in the playoffs. Win with a player from each side to unlock one.",
+      ],
+      [
         "Perfect Team",
         "A new solo puzzle: no opponent and no bidding. Every player has a price, you have $25, and you pick the five who make the best team. Then see how close you came to the best team the money could buy. A new puzzle every day.",
       ],

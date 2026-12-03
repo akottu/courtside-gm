@@ -220,20 +220,31 @@ for f in glob.glob(os.path.join(POOLS, "jersey-*.json")):
 # Teams: the franchise's best players there, his best season there (and his best in a second number).
 TEAM_POOLS = {"lakers-legends": "LAL", "celtics-legends": "BOS", "bulls-legends": "CHI", "warriors-legends": "GSW",
               "knicks-legends": "NYK", "heat-legends": "MIA", "sixers-legends": "PHI", "rockets-legends": "HOU",
-              "suns-legends": "PHO", "mavs-legends": "DAL", "spurs-legends": "SAS", "bucks-legends": "MIL"}
+              "suns-legends": "PHO", "mavs-legends": "DAL", "spurs-legends": "SAS", "bucks-legends": "MIL",
+              # The other 18 (Dec 2026). A franchise's whole history: the Nets from the ABA on, the
+              # Clippers from Buffalo, the Thunder with the SuperSonics, the Kings from Rochester,
+              # the Wizards from the Bullets; Charlotte's Hornets and Bobcats are one franchise,
+              # New Orleans' Hornets years are the Pelicans'.
+              "hawks-legends": "ATL", "nets-legends": {"NJN", "BRK"}, "hornets-legends": {"CHH", "CHA", "CHO"},
+              "cavs-legends": "CLE", "nuggets-legends": "DEN", "pistons-legends": "DET", "pacers-legends": "IND",
+              "clippers-legends": "LAC", "grizzlies-legends": {"MEM", "VAN"}, "wolves-legends": "MIN",
+              "pelicans-legends": {"NOH", "NOK", "NOP"}, "thunder-legends": "OKC", "magic-legends": "ORL",
+              "blazers-legends": "POR", "kings-legends": "SAC", "raptors-legends": "TOR", "jazz-legends": "UTA",
+              "wizards-legends": "WAS"}
 def on(fr):
     return lambda v: v["fr"] == fr or fr in {FR.get(t, t) for t in []}
-def team_value(bb, fr):
+def team_value(bb, frs):
     """Best season there, plus a little for every rotation season there (a legend stayed)."""
-    there = [v for v in VS[bb] if v["fr"] == fr and real(v)]
+    there = [v for v in VS[bb] if v["fr"] in frs and real(v)]
     return max(v["r"] for v in there) + 0.6 * min(10, sum(v["rot"] for v in there)) if there else 0
 for pool, fr in TEAM_POOLS.items():
-    bbs = top(persons(lambda bb: any(v["fr"] == fr and real(v) for v in VS[bb])), 50, key=lambda bb: team_value(bb, fr))
+    frs = fr if isinstance(fr, set) else {fr}
+    bbs = top(persons(lambda bb: any(v["fr"] in frs and real(v) for v in VS[bb])), 50, key=lambda bb: team_value(bb, frs))
     out = []
     for bb in bbs:
-        b = best(bb, lambda v: v["fr"] == fr)
+        b = best(bb, lambda v: v["fr"] in frs)
         out.append(b)
-        other = best(bb, lambda v: v["fr"] == fr and v["num"] is not None and v["num"] != b["num"] and v["rot"])
+        other = best(bb, lambda v: v["fr"] in frs and v["num"] is not None and v["num"] != b["num"] and v["rot"])
         if other and other["r"] >= b["r"] - 6: out.append(other)
     put(pool, out)
 
@@ -242,7 +253,14 @@ RIVALS = {"lakers-vs-celtics": [("LAL", 1959, 1969), ("BOS", 1959, 1969), ("LAL"
           "heat-vs-knicks": [("MIA", 1997, 2000), ("NYK", 1997, 2000), ("MIA", 2012, 2013), ("NYK", 2012, 2013)],
           "warriors-vs-cavaliers": [("GSW", 2015, 2018), ("CLE", 2015, 2018)],
           "spurs-vs-lakers": [("SAS", 1999, 2013), ("LAL", 1999, 2013)],
-          "celtics-vs-sixers": [("BOS", 1960, 1969), ("PHI", 1960, 1969), ("BOS", 1980, 1985), ("PHI", 1980, 1985), ("BOS", 2018, 2023), ("PHI", 2018, 2023)]}
+          "celtics-vs-sixers": [("BOS", 1960, 1969), ("PHI", 1960, 1969), ("BOS", 1980, 1985), ("PHI", 1980, 1985), ("BOS", 2018, 2023), ("PHI", 2018, 2023)],
+          # Dec 2026: the years of their playoff meetings (seasons by the year they ended).
+          "celtics-vs-pistons": [("BOS", 1985, 1991), ("DET", 1985, 1991)],
+          "knicks-vs-pacers": [("NYK", 1993, 2000), ("IND", 1993, 2000)],
+          "lakers-vs-kings": [("LAL", 2000, 2004), ("SAC", 2000, 2004)],
+          "suns-vs-spurs": [("PHO", 2003, 2010), ("SAS", 2003, 2010)],
+          "warriors-vs-rockets": [("GSW", 2015, 2019), ("HOU", 2015, 2019)],
+          "heat-vs-celtics": [("MIA", 2010, 2014), ("BOS", 2010, 2014), ("MIA", 2020, 2023), ("BOS", 2020, 2023)]}
 for pool, spans in RIVALS.items():
     vs = seasons(lambda v: v["rot"] and any(v["fr"] == fr and a <= v["s"] <= b for fr, a, b in spans))
     per_team = defaultdict(dict)
