@@ -26,13 +26,13 @@ import { STARTING_BUDGET, type Roster, type Side } from "@/domain/types";
 /**
  * Each kind of game has its own colour, so a mode's colour says what kind of
  * game it is: heads up amber (Standard and every 1v1 twist), solo rose, group
- * orange, puzzles violet. None borrows teal (online), red (your move, losses)
+ * lime, puzzles violet. None borrows teal (online), red (your move, losses)
  * or the daily, weekly and monthly colours (green, sky, pink).
  */
 export const KIND_COLORS = {
   "1v1": "#f59e0b",
   Solo: "#fb7185",
-  Group: "#fb923c",
+  Group: "#a3e635",
   Puzzle: "#a78bfa",
 } as const;
 export const STANDARD_MODE_COLOR = KIND_COLORS["1v1"];
