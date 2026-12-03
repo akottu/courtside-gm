@@ -25,28 +25,6 @@ export const easternDay = (t = new Date()) => easternMidnight(t).toISOString().s
 
 // ── Drafts played today ─────────────────────────────────────────
 
-/**
- * Drafts played since midnight Eastern, by anyone (people and AI GMs), no
- * padding. A head-to-head game saves a row for each side, so those count once.
- */
-export async function loadDraftsToday(db: SupabaseClient): Promise<number | null> {
-  const since = easternMidnight(new Date()).toISOString();
-  const [solo, h2h] = await Promise.all([
-    db
-      .from("games")
-      .select("id", { count: "exact", head: true })
-      .gte("played_at", since)
-      .not("mode", "in", "(pvp_async,pvp_live)"),
-    db
-      .from("games")
-      .select("id", { count: "exact", head: true })
-      .gte("played_at", since)
-      .in("mode", ["pvp_async", "pvp_live"]),
-  ]);
-  if (solo.count === null || h2h.count === null) return null;
-  return solo.count + Math.ceil(h2h.count / 2);
-}
-
 // ── Featured GM ─────────────────────────────────────────────────
 
 export interface FeaturedGm {
@@ -234,7 +212,6 @@ export async function fetchFranchiseTable(): Promise<ScoredTeam[] | null> {
 export interface HomeSeed {
   /** The Eastern day it was built for. */
   day: string;
-  draftsToday: number | null;
   featured: FeaturedGm | null | undefined;
   daily: { themeId: string; rows: DailyEntry[] } | null;
   weekly: { week: string; rows: ChallengeStandingRow[] } | null;
@@ -248,8 +225,7 @@ export async function loadHomeSeed(db: SupabaseClient, paidDaily: number, timeou
   const daily = todaysDaily();
   const week = currentChallenge(new Date()).week;
   const month = franchiseMonth();
-  const [draftsToday, featured, dailyRows, weekly, franchise] = await Promise.all([
-    within(loadDraftsToday(db)),
+  const [featured, dailyRows, weekly, franchise] = await Promise.all([
     within(loadFeaturedGm(db)),
     within(loadDailyBoard(db, daily, paidDaily)),
     within(fetchChallengeStandings(db, week)),
@@ -257,7 +233,6 @@ export async function loadHomeSeed(db: SupabaseClient, paidDaily: number, timeou
   ]);
   return {
     day: easternDay(),
-    draftsToday: draftsToday ?? null,
     featured,
     daily: dailyRows ? { themeId: daily.themeId, rows: dailyRows } : null,
     weekly: weekly && weekly.ok ? { week, rows: weekly.rows } : null,

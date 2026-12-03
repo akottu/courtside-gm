@@ -236,8 +236,7 @@
         "src/components/site/GaInternalTag.tsx",
         "src/components/social/ActivityFeed.tsx",
         "src/components/social/FriendsLeaderboard.tsx",
-        "src/components/social/GlobalChat.tsx",
-        "src/components/social/PlayersToday.tsx"
+        "src/components/social/GlobalChat.tsx"
       ],
       "rules": {
         "@typescript-eslint/no-restricted-imports": [

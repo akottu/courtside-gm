@@ -65,8 +65,7 @@ export async function adminActivity(
     ]),
   );
 
-  // Game rows by whose they are; drafts count a head-to-head game (a row per side) once,
-  // as the home page's "drafts played today" does.
+  // Game rows by whose they are; drafts count a head-to-head game (a row per side) once.
   const counts = { people: 0, ai: 0, drafts: 0 };
   let h2h = 0;
   for (const g of latest.data ?? []) {
