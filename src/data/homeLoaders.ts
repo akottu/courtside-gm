@@ -163,6 +163,8 @@ export function todaysDaily(now = new Date()) {
 export interface ScoredTeam {
   id: string;
   score: number;
+  /** Money the GM has left to spend (what's left after showing up and buying). */
+  money?: number;
   /** The top teams' GMs, for the home card's standings (the rest are only counted). */
   name?: string;
   avatar?: string | null;
@@ -192,13 +194,17 @@ export async function loadFranchiseTable(db: SupabaseClient, month = franchiseMo
       joined_day: number;
     }[]
   )
-    .map((t) => ({
-      id: t.user_id,
-      score: franchiseScore(
-        (t.roster ?? []).map((l) => franchisePlayer(l.player_id, l.season)).filter((p): p is Player => !!p),
-        franchiseMoney(t.joined_day, shown.get(t.user_id) ?? 1, t.spent),
-      ),
-    }))
+    .map((t) => {
+      const money = franchiseMoney(t.joined_day, shown.get(t.user_id) ?? 1, t.spent);
+      return {
+        id: t.user_id,
+        score: franchiseScore(
+          (t.roster ?? []).map((l) => franchisePlayer(l.player_id, l.season)).filter((p): p is Player => !!p),
+          money,
+        ),
+        money,
+      };
+    })
     .sort((a, b) => b.score - a.score);
   const top = table.slice(0, FRANCHISE_NAMED).map((t) => t.id);
   if (top.length === 0) return table;

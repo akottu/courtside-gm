@@ -6,7 +6,7 @@ Every action a player or the server can take, read from the code, and the tests 
 - **Tests** (generated): the test files that import the rule, reach the route and name the op, visit the page, or name the database function or table. Guard tests (`api/guards/`) cover every route's refusal of callers without credentials.
 - **Happy / Sad / Invalid** (written by people): `yes` when a test in the Tests column checks that path, `missing`, or `n/a: <reason>` when the path can't happen. **Notes** (written by people): anything a reader needs, e.g. “only reached through X”.
 
-**668 actions: 622 have all three paths, 46 are missing at least one, 0 are unreviewed.**
+**669 actions: 623 have all three paths, 46 are missing at least one, 0 are unreviewed.**
 
 ## API /api/account/delete
 
@@ -664,6 +664,7 @@ Every action a player or the server can take, read from the code, and the tests 
 | `progression/ratingPay.ts hourlyCoins` | [unit/progression/hourlyRatingCoins.test.ts](unit/progression/hourlyRatingCoins.test.ts), [unit/progression/ratingHourlyPrizes.test.ts](unit/progression/ratingHourlyPrizes.test.ts) | yes | yes | yes |  |
 | `progression/ratingPay.ts hourlyPrizes` | [unit/progression/ratingHourlyPrizes.test.ts](unit/progression/ratingHourlyPrizes.test.ts) | yes | n/a: a lookup with no refusal case | yes | unit/progression/ratingHourlyPrizes.test.ts: 5 prizes biggest first, Standard bigger place for place, shown = paid (hourlyCoins); unknown/empty/wrong-case mode gets the smaller prizes. |
 | `progression/ratingPay.ts payHour` | [unit/progression/ratingPayHour.test.ts](unit/progression/ratingPayHour.test.ts) | yes | n/a: date formatting with no refusal case | yes | unit/progression/ratingPayHour.test.ts: UTC hour, same hour for any instant in it, offset times, invalid -> RangeError. |
+| `progression/ratingPay.ts placeOnBoard` | [unit/progression/placeOnBoard.test.ts](unit/progression/placeOnBoard.test.ts) | yes | yes | n/a: rows come from the ratings table | ties, unqualified rows above, too few games, inactive |
 | `progression/ratingPay.ts ratingBoard` | [unit/progression/ratingActiveSince.test.ts](unit/progression/ratingActiveSince.test.ts), [unit/progression/ratingBoard.test.ts](unit/progression/ratingBoard.test.ts) | yes | yes | yes |  |
 | `progression/ratingPay.ts ratingPayments` | [unit/progression/ratingPayments.test.ts](unit/progression/ratingPayments.test.ts) | yes | yes | yes |  |
 | `progression/referrals.ts inviteUrl` | none | missing | missing | missing |  |

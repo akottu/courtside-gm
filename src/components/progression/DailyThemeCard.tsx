@@ -4,7 +4,7 @@ import { ThemeMark } from "@/components/ui/TeamBadge";
 import Icon from "@/components/ui/Icon";
 import { btnDaily, btnOutline } from "@/components/ui";
 
-import { useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Avatar from "@/components/ui/Avatar";
@@ -16,6 +16,7 @@ import Coins from "@/components/ui/Coins";
 import { readCached, useIsoLayoutEffect, writeCached } from "@/hooks/useCachedState";
 import { loadDailyBoard, type DailyEntry } from "@/data/homeLoaders";
 import { useHomeSeed } from "@/components/home/HomeSeed";
+import UnrankedRow from "./UnrankedRow";
 
 function ordinal(n: number): string {
   const s = ["th", "st", "nd", "rd"];
@@ -56,7 +57,7 @@ export default function DailyThemeCard({
   onToggle?: () => void;
 } = {}) {
   const router = useRouter();
-  const { user } = useAuth();
+  const { user, displayName, avatarUrl } = useAuth();
   const { theme, dateLabel, pool } = useMemo(() => dailyTheme(), []);
   // Yesterday's board: the theme of the day before today's midnight ET.
   const yesterday = useMemo(() => {
@@ -128,7 +129,7 @@ export default function DailyThemeCard({
         expanded ? "md:row-span-6" : "md:row-span-3"
       }`}
     >
-      <div className="flex flex-wrap-reverse items-start justify-between gap-x-3 gap-y-1">
+      <div className="flex flex-wrap-reverse items-start justify-between gap-x-3 gap-y-1 md:self-start">
         <div className="min-w-0">
           <h2 id="daily-h" className="text-xs font-bold uppercase tracking-[0.14em] text-emerald-300">
             Daily draft{past && <span className="text-emerald-300/60"> &middot; yesterday</span>}
@@ -218,55 +219,68 @@ export default function DailyThemeCard({
                 <span className="w-14 shrink-0 text-right">Result</span>
                 <span className="w-14 shrink-0 text-right">Team</span>
               </li>
-              {entries.map((e, i) => {
+              {[
+                ...entries.map((e, i) => ({ e, i })),
+                ...(mine && myRank > PAID ? [{ e: mine, i: myRank - 1 }] : []),
+              ].map(({ e, i }) => {
                 const isMe = user?.id === e.userId;
                 return (
-                  <li
-                    key={e.gameId}
-                    onClick={(ev) => {
-                      if ((ev.target as HTMLElement).closest("a")) return;
-                      router.push(`/game/${e.gameId}`);
-                    }}
-                    className={`flex h-[54px] cursor-pointer items-center gap-3 rounded-xl border px-3 transition ${
-                      isMe
-                        ? "border-brand-500/50 bg-brand-500/5 hover:border-brand-500/40"
-                        : "border-neutral-800 bg-neutral-900/40 hover:border-brand-500/40"
-                    }`}
-                  >
-                    <span className="w-5 shrink-0 text-center font-mono text-xs font-bold text-neutral-500">
-                      {i + 1}
-                    </span>
-                    <Avatar name={e.displayName} url={e.avatarUrl} size={26} />
-                    <Link
-                      href={`/profile/${e.userId}`}
-                      className="flex min-w-0 flex-1 cursor-pointer flex-col text-left underline-offset-2 transition hover:underline"
-                    >
-                      <span className="flex min-w-0 items-center gap-1.5">
-                        <span className="truncate text-sm font-semibold text-white hover:text-brand-300">
-                          {e.displayName}
-                        </span>
-                        {isMe && <span className="text-3xs font-bold uppercase text-brand-400">you</span>}
-                      </span>
-                      {e.gmTitle && (
-                        <span className="truncate text-3xs font-bold uppercase tracking-wide text-neutral-500">
-                          {e.gmTitle}
-                        </span>
-                      )}
-                    </Link>
-                    <span
-                      className={`w-14 shrink-0 text-right font-mono text-xs font-bold ${
-                        e.userWon ? "text-emerald-400" : "text-red-400"
+                  <Fragment key={e.gameId}>
+                    {i >= PAID && <li className="text-center text-xs text-neutral-700">&middot; &middot; &middot;</li>}
+                    <li
+                      onClick={(ev) => {
+                        if ((ev.target as HTMLElement).closest("a")) return;
+                        router.push(`/game/${e.gameId}`);
+                      }}
+                      className={`flex h-[54px] cursor-pointer items-center gap-3 rounded-xl border px-3 transition ${
+                        isMe
+                          ? "border-brand-500/50 bg-brand-500/5 hover:border-brand-500/40"
+                          : "border-neutral-800 bg-neutral-900/40 hover:border-brand-500/40"
                       }`}
                     >
-                      {formatResult(e.seriesResult, e.userWon)}
-                    </span>
-                    <span className="flex w-14 shrink-0 flex-col items-end leading-tight">
-                      <span className="font-mono text-sm font-bold text-brand-400">{e.avgRating.toFixed(1)}</span>
-                      <Coins amount={REWARDS[i]} className="text-3xs" />
-                    </span>
-                  </li>
+                      <span className="w-5 shrink-0 text-center font-mono text-xs font-bold text-neutral-500">
+                        {i + 1}
+                      </span>
+                      <Avatar name={e.displayName} url={e.avatarUrl} size={26} />
+                      <Link
+                        href={`/profile/${e.userId}`}
+                        className="flex min-w-0 flex-1 cursor-pointer flex-col text-left underline-offset-2 transition hover:underline"
+                      >
+                        <span className="flex min-w-0 items-center gap-1.5">
+                          <span className="truncate text-sm font-semibold text-white hover:text-brand-300">
+                            {e.displayName}
+                          </span>
+                          {isMe && <span className="text-3xs font-bold uppercase text-brand-400">you</span>}
+                        </span>
+                        {e.gmTitle && (
+                          <span className="truncate text-3xs font-bold uppercase tracking-wide text-neutral-500">
+                            {e.gmTitle}
+                          </span>
+                        )}
+                      </Link>
+                      <span
+                        className={`w-14 shrink-0 text-right font-mono text-xs font-bold ${
+                          e.userWon ? "text-emerald-400" : "text-red-400"
+                        }`}
+                      >
+                        {formatResult(e.seriesResult, e.userWon)}
+                      </span>
+                      <span className="flex w-14 shrink-0 flex-col items-end leading-tight">
+                        <span className="font-mono text-sm font-bold text-brand-400">{e.avgRating.toFixed(1)}</span>
+                        {i < PAID && <Coins amount={REWARDS[i]} className="text-3xs" />}
+                      </span>
+                    </li>
+                  </Fragment>
                 );
               })}
+              {user && !mine && !past && (
+                <UnrankedRow
+                  name={displayName ?? "You"}
+                  avatar={avatarUrl}
+                  note="No win yet today"
+                  below={entries.length > 0}
+                />
+              )}
             </ol>
           )}
         </>

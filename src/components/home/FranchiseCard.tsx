@@ -1,23 +1,30 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo } from "react";
-import Avatar from "@/components/ui/Avatar";
+import { useEffect, useMemo, useState } from "react";
 import Icon from "@/components/ui/Icon";
 import { btnOutline } from "@/components/ui";
 import { useAuth } from "@/hooks/AuthContext";
-import { useFranchiseTable, type ScoredTeam } from "@/hooks/useFranchiseTable";
-import { FRANCHISE_PLAYOFF_TEAMS, franchiseMonth, monthEnd, monthName } from "@/domain/modes/franchise";
+import { useFranchiseTable } from "@/hooks/useFranchiseTable";
+import { FRANCHISE_PLAYOFF_TEAMS, franchiseMonth, monthEnd, monthName, previousMonth } from "@/domain/modes/franchise";
+import { FranchiseLastMonth, FranchiseRankings } from "./FranchiseStandings";
 import { useHomeSeed } from "./HomeSeed";
+import UnrankedRow from "@/components/progression/UnrankedRow";
 
 /**
  * Franchise of the Month on the home page, laid out like the cards beside it:
- * the month, where your team ranks, the way in, and the power rankings (top
- * 8 make the playoffs).
+ * the month, where your team ranks, the way in, and the standings: this
+ * month's power rankings (with each team's money left; the top 8 make the
+ * playoffs) and last month's final standings.
  */
 export default function FranchiseCard({ expanded, onToggle }: { expanded: boolean; onToggle: () => void }) {
-  const { user } = useAuth();
+  const { user, displayName, avatarUrl } = useAuth();
   const month = franchiseMonth();
+  const [tab, setTab] = useState<"this" | "last">("this");
+  // Closing the standings brings the card back to this month.
+  useEffect(() => {
+    if (!expanded) setTab("this");
+  }, [expanded]);
   const seed = useHomeSeed();
   const table = useFranchiseTable(
     month,
@@ -27,7 +34,12 @@ export default function FranchiseCard({ expanded, onToggle }: { expanded: boolea
   const standing = useMemo(() => {
     if (!table) return null;
     const i = user ? table.findIndex((t) => t.id === user.id) : -1;
-    return { teams: table.length, rank: i >= 0 ? i + 1 : null, score: i >= 0 ? table[i].score : null };
+    return {
+      teams: table.length,
+      rank: i >= 0 ? i + 1 : null,
+      score: i >= 0 ? table[i].score : null,
+      money: i >= 0 ? table[i].money : undefined,
+    };
   }, [table, user]);
 
   return (
@@ -37,7 +49,7 @@ export default function FranchiseCard({ expanded, onToggle }: { expanded: boolea
         expanded ? "md:row-span-6" : "md:row-span-3"
       }`}
     >
-      <div className="flex flex-wrap-reverse items-start justify-between gap-x-3 gap-y-1">
+      <div className="flex flex-wrap-reverse items-start justify-between gap-x-3 gap-y-1 md:self-start">
         <div className="min-w-0">
           <h2 id="franchise-h" className="text-xs font-bold uppercase tracking-[0.14em] text-fuchsia-300">
             Franchise of the month
@@ -56,6 +68,7 @@ export default function FranchiseCard({ expanded, onToggle }: { expanded: boolea
           <>
             You&rsquo;re <span className="font-bold text-fuchsia-300">#{standing.rank}</span> of {standing.teams}{" "}
             &middot; team score {standing.score?.toFixed(1)}
+            {standing.money !== undefined && <> &middot; ${standing.money} left</>}
           </>
         ) : (
           "Build a 13-man team from one live board · prices fall every hour · first to claim gets him"
@@ -76,12 +89,28 @@ export default function FranchiseCard({ expanded, onToggle }: { expanded: boolea
       {expanded && (
         <>
           <div className="mt-3 flex flex-wrap gap-1 text-xs font-semibold md:self-end">
-            <span className="rounded-full bg-neutral-800 px-3 py-1 text-white">This month</span>
+            {(["this", "last"] as const).map((t) => (
+              <button
+                key={t}
+                onClick={() => setTab(t)}
+                className={`rounded-full px-3 py-1 transition ${
+                  tab === t ? "bg-neutral-800 text-white" : "text-neutral-500 hover:text-neutral-300"
+                }`}
+              >
+                {t === "this" ? "This month" : monthName(previousMonth(month))}
+              </button>
+            ))}
           </div>
           <p className="text-2xs text-neutral-500 md:self-end">
-            Power rankings · team score with facilities · the top {FRANCHISE_PLAYOFF_TEAMS} make the playoffs
+            {tab === "this"
+              ? `Power rankings · team score with facilities · money left · the top ${FRANCHISE_PLAYOFF_TEAMS} make the playoffs`
+              : "Final standings · what the playoffs paid"}
           </p>
-          {table === null ? (
+          {tab === "last" ? (
+            <div className="min-w-0 md:self-start">
+              <FranchiseLastMonth month={previousMonth(month)} meId={user?.id ?? null} />
+            </div>
+          ) : table === null ? (
             <div className="flex flex-col gap-1.5 md:self-start">
               {[0, 1, 2].map((i) => (
                 <div key={i} className="h-[54px] animate-pulse rounded-xl bg-neutral-900/70" />
@@ -93,66 +122,16 @@ export default function FranchiseCard({ expanded, onToggle }: { expanded: boolea
             </p>
           ) : (
             <div className="min-w-0 md:self-start">
-              <Rankings table={table} meId={user?.id ?? null} />
+              <FranchiseRankings table={table} meId={user?.id ?? null} />
+              {user && !standing?.rank && (
+                <ol className="mt-1.5 flex flex-col gap-1.5">
+                  <UnrankedRow name={displayName ?? "You"} avatar={avatarUrl} note="No team yet this month" below />
+                </ol>
+              )}
             </div>
           )}
         </>
       )}
     </section>
-  );
-}
-
-/** The top five teams, plus yours if it's lower, each row the same height as the other home boards. */
-function Rankings({ table, meId }: { table: ScoredTeam[]; meId: string | null }) {
-  const SHOWN = 5;
-  const myIndex = meId ? table.findIndex((t) => t.id === meId) : -1;
-  const rows = table.slice(0, SHOWN).map((t, i) => ({ t, rank: i + 1 }));
-  return (
-    <ol className="flex flex-col gap-1.5">
-      <li
-        aria-hidden
-        className="flex items-center gap-3 px-3 text-3xs font-bold uppercase tracking-wider text-neutral-600"
-      >
-        <span className="w-5 shrink-0 text-center">#</span>
-        <span className="flex-1 pl-[38px]">GM</span>
-        <span className="w-20 shrink-0 text-right">Team</span>
-      </li>
-      {rows.map(({ t, rank }) => (
-        <TeamRow key={t.id} team={t} rank={rank} isMe={t.id === meId} />
-      ))}
-      {myIndex >= SHOWN && (
-        <>
-          <li className="text-center text-xs text-neutral-700">&middot; &middot; &middot;</li>
-          <TeamRow team={table[myIndex]} rank={myIndex + 1} isMe />
-        </>
-      )}
-    </ol>
-  );
-}
-
-function TeamRow({ team, rank, isMe }: { team: ScoredTeam; rank: number; isMe: boolean }) {
-  const name = team.name ?? (isMe ? "Your team" : "GM");
-  return (
-    <li
-      className={`flex h-[54px] items-center gap-3 rounded-xl border px-3 ${
-        isMe ? "border-brand-500/50 bg-brand-500/5" : "border-neutral-800 bg-neutral-900/40"
-      }`}
-    >
-      <span className="w-5 shrink-0 text-center font-mono text-xs font-bold text-neutral-500">{rank}</span>
-      <Avatar name={name} url={team.avatar ?? null} size={26} />
-      <Link
-        href={`/profile/${team.id}`}
-        className="flex min-w-0 flex-1 items-center gap-1.5 underline-offset-2 hover:underline"
-      >
-        <span className="truncate text-sm font-semibold text-white">{name}</span>
-        {isMe && <span className="text-3xs font-bold uppercase text-brand-400">you</span>}
-      </Link>
-      <span className="flex w-20 shrink-0 flex-col items-end leading-tight">
-        <span className="font-mono text-sm font-bold text-fuchsia-300">{team.score.toFixed(1)}</span>
-        {rank <= FRANCHISE_PLAYOFF_TEAMS && (
-          <span className="text-3xs font-bold uppercase tracking-wide text-neutral-500">Playoffs</span>
-        )}
-      </span>
-    </li>
   );
 }

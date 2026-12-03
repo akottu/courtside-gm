@@ -74,6 +74,34 @@ export function ratingBoard(rows: RatingStanding[], format: string, now: Date): 
     .slice(0, RATING_PAY_PLACES);
 }
 
+/**
+ * Where a player stands on a rating board, from the board's rows rated at
+ * least as high as theirs: their place, or null with how many more games put
+ * them on it (or that they need a game in the last RATING_ACTIVE_DAYS).
+ */
+export function placeOnBoard(
+  mine: RatingStanding,
+  above: RatingStanding[],
+  now: Date,
+): { place: number | null; gamesNeeded: number; inactive: boolean } {
+  const games = mine.wins + mine.losses;
+  const gamesNeeded = Math.max(0, RATING_BOARD_MIN_GAMES - games);
+  const inactive = Date.parse(mine.updated_at) < activeSince(now).getTime();
+  if (gamesNeeded > 0 || inactive) return { place: null, gamesNeeded, inactive };
+  const since = activeSince(now).getTime();
+  const ahead = above.filter(
+    (r) =>
+      r.user_id !== mine.user_id &&
+      r.format === mine.format &&
+      r.wins + r.losses >= RATING_BOARD_MIN_GAMES &&
+      Date.parse(r.updated_at) >= since &&
+      (r.rating > mine.rating ||
+        (r.rating === mine.rating &&
+          (r.wins + r.losses > games || (r.wins + r.losses === games && r.user_id < mine.user_id)))),
+  ).length;
+  return { place: ahead + 1, gamesNeeded: 0, inactive: false };
+}
+
 /** The hour being paid, in UTC ("2026-12-01T06"). */
 export const payHour = (now: Date) => now.toISOString().slice(0, 13);
 

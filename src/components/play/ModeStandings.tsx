@@ -6,7 +6,7 @@ import Coins from "@/components/ui/Coins";
 import Icon, { IconText } from "@/components/ui/Icon";
 import PrizeLine from "@/components/progression/PrizeLine";
 import { useAuth } from "@/hooks/AuthContext";
-import { useModeStandings } from "@/hooks/useModeStandings";
+import { useModeStandings, useMyStanding, type MyStanding } from "@/hooks/useModeStandings";
 import { GAUNTLET_STREAK_BOARD, PLAYOFF_RUNS_BOARD } from "@/domain/progression/modeBoards";
 import { hourlyCoins, hourlyPrizes, RATING_BOARD_RULE } from "@/domain/progression/ratingPay";
 
@@ -52,8 +52,9 @@ export function ratingFormatOf(modeId: string): string | null {
 
 /** One mode's standings: what it ranks by, the hourly prizes, and the top GMs. */
 export default function ModeStandings({ modeId }: { modeId: string }) {
-  const { user } = useAuth();
+  const { user, displayName, avatarUrl } = useAuth();
   const { rows, loading } = useModeStandings(modeId);
+  const mine = useMyStanding(modeId);
   const mode = { id: modeId };
   return (
     <div>
@@ -153,6 +154,57 @@ export default function ModeStandings({ modeId }: { modeId: string }) {
           })}
         </ol>
       )}
+      {!loading && user && mine && !rows?.some((r) => r.user_id === user.id) && (
+        <MyStandingRow mine={mine} name={displayName ?? "You"} avatar={avatarUrl} below={!!rows?.length} />
+      )}
+    </div>
+  );
+}
+
+/**
+ * The player's own row when they aren't in the top five: their place (or a
+ * dash while they aren't on the board, with what gets them on) and rating.
+ */
+function MyStandingRow({
+  mine,
+  name,
+  avatar,
+  below,
+}: {
+  mine: MyStanding;
+  name: string;
+  avatar: string | null;
+  /** Under a board (with the dots between), or on its own. */
+  below: boolean;
+}) {
+  const note =
+    mine.place !== null
+      ? null
+      : mine.gamesNeeded > 0
+        ? `${mine.gamesNeeded} more rated game${mine.gamesNeeded === 1 ? "" : "s"} to get on the board`
+        : mine.inactive
+          ? "Play a rated game to get back on the board"
+          : null;
+  return (
+    <div className="mt-1 flex flex-col gap-1">
+      {below && <p className="text-center text-xs text-neutral-700">&middot; &middot; &middot;</p>}
+      <div className="flex items-center gap-2.5 rounded-lg border border-brand-500/40 bg-brand-500/5 px-3 py-1.5">
+        <span className="w-4 shrink-0 text-center font-mono text-3xs font-bold text-neutral-500">
+          {mine.place ?? "–"}
+        </span>
+        <Avatar name={name} url={avatar} size={22} />
+        <span className="flex min-w-0 flex-1 flex-col">
+          <span className="truncate text-xs font-semibold text-white">
+            {name}
+            <span className="ml-1 text-4xs font-bold uppercase text-brand-400">you</span>
+          </span>
+          {note && <span className="truncate text-4xs text-neutral-500">{note}</span>}
+        </span>
+        <span className="w-12 shrink-0 text-center font-mono text-xs font-bold text-brand-400 sm:w-14">
+          {mine.rating ?? "–"}
+        </span>
+        <span className="w-14 shrink-0" />
+      </div>
     </div>
   );
 }

@@ -4,7 +4,13 @@
  * (the boards those two pay by). Shown by the modes list and the New game screen.
  */
 import { gauntletStreakBoard, playoffRunBoard, type BoardGame } from "@/domain/progression/modeBoards";
-import { activeSince, ratingBoard, type RatingStanding } from "@/domain/progression/ratingPay";
+import {
+  activeSince,
+  placeOnBoard,
+  ratingBoard,
+  RATING_BOARD_MIN_GAMES,
+  type RatingStanding,
+} from "@/domain/progression/ratingPay";
 import { supabase } from "./supabase";
 
 export interface ModeLeaderRow {
@@ -120,4 +126,45 @@ async function withProfiles<T extends { user_id: string }>(
     display_name: (byId.get(t.user_id)?.display_name as string) ?? "GM",
     avatar_url: (byId.get(t.user_id)?.avatar_url as string | null) ?? null,
   }));
+}
+
+/** Where the player stands in a mode's rating, for when they aren't in its top five. */
+export interface MyStanding {
+  /** Null before their first rated game in the mode. */
+  rating: number | null;
+  /** Their place on the board, or null while they aren't on it. */
+  place: number | null;
+  /** Rated games still needed to get on the board. */
+  gamesNeeded: number;
+  /** No rated game in the board's window (they drop off until they play). */
+  inactive: boolean;
+}
+
+/**
+ * The player's own standing in a rated mode (The Cut is rated as "gauntlet").
+ * Null for the boards that aren't ratings (Gauntlet's streak, Playoff Run's titles).
+ */
+export async function fetchMyStanding(modeId: string, userId: string): Promise<MyStanding | null> {
+  if (!supabase || modeId === "gauntlet" || modeId === "playoff-run") return null;
+  const format = modeId === "group-gauntlet" ? "gauntlet" : modeId;
+  const { data: mine, error } = await supabase
+    .from("ratings")
+    .select("user_id, format, rating, wins, losses, updated_at")
+    .eq("user_id", userId)
+    .eq("format", format)
+    .maybeSingle();
+  if (error) return null;
+  if (!mine) return { rating: null, place: null, gamesNeeded: RATING_BOARD_MIN_GAMES, inactive: false };
+  const now = new Date();
+  const { data: above } = await supabase
+    .from("ratings")
+    .select("user_id, format, rating, wins, losses, updated_at")
+    .eq("format", format)
+    .gte("rating", mine.rating as number)
+    .gte("updated_at", activeSince(now).toISOString())
+    .limit(2000);
+  return {
+    rating: mine.rating as number,
+    ...placeOnBoard(mine as RatingStanding, (above ?? []) as RatingStanding[], now),
+  };
 }

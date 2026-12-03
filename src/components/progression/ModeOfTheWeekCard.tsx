@@ -13,6 +13,7 @@ import { MODE_CATALOG } from "@/domain/modes/catalog";
 import { MODE_WEEK_PRIZES } from "@/domain/progression/coins";
 import { timeLeft } from "@/domain/progression/weeklyChallenge";
 import ModeWeekStandings, { weekResult } from "./ModeWeekStandings";
+import UnrankedRow from "./UnrankedRow";
 
 const ordinal = (n: number) => {
   const s = ["th", "st", "nd", "rd"];
@@ -30,7 +31,7 @@ const btnMode =
  * day, this week's live and last week's final.
  */
 export default function ModeOfTheWeekCard({ expanded, onToggle }: { expanded: boolean; onToggle: () => void }) {
-  const { enabled, loading, user, signInWithGoogle } = useAuth();
+  const { enabled, loading, user, signInWithGoogle, displayName, avatarUrl } = useAuth();
   const [tab, setTab] = useState<"this" | "last">("this");
   const { now, week, today, shown, rows, failed, mine } = useModeWeekCard(tab);
   // Closing the standings brings the card back to this week.
@@ -52,7 +53,7 @@ export default function ModeOfTheWeekCard({ expanded, onToggle }: { expanded: bo
         expanded ? "md:row-span-6" : "md:row-span-3"
       }`}
     >
-      <div className="flex flex-wrap-reverse items-start justify-between gap-x-3 gap-y-1">
+      <div className="flex flex-wrap-reverse items-start justify-between gap-x-3 gap-y-1 md:self-start">
         <div className="min-w-0">
           <h2 id="mode-week-h" className="text-xs font-bold uppercase tracking-[0.14em] text-sky-300">
             Mode of the week{past && <span className="text-sky-300/60"> &middot; last week</span>}
@@ -153,6 +154,16 @@ export default function ModeOfTheWeekCard({ expanded, onToggle }: { expanded: bo
           ) : (
             <div className="min-w-0 md:self-start">
               <ModeWeekStandings rows={rows} meId={user?.id ?? null} />
+              {user && !me && !past && (
+                <ol className="mt-1.5 flex flex-col gap-1.5">
+                  <UnrankedRow
+                    name={displayName ?? "You"}
+                    avatar={avatarUrl}
+                    note="No finished try yet this week"
+                    below
+                  />
+                </ol>
+              )}
             </div>
           )}
         </>
