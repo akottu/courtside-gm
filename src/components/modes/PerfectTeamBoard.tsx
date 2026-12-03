@@ -1,17 +1,17 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import PlayerCard from "@/components/draft/PlayerCard";
 import Icon from "@/components/ui/Icon";
 import { tierText } from "@/components/ui/tierStyle";
+import PerfectLineup from "./PerfectLineup";
 import {
   bestTeam,
   costOf,
   PERFECT_BUDGET,
   PERFECT_ROSTER,
-  perfectRoster,
-  perfectScore,
+  perfectBreakdown,
   percentOfPerfect,
+  type PerfectBreakdown,
   type PricedPlayer,
 } from "@/domain/modes/perfectTeam";
 
@@ -35,9 +35,12 @@ export default function PerfectTeamBoard({ priced, category, onLockIn, actions }
   const spent = costOf(picks);
   const left = PERFECT_BUDGET - spent;
   const full = picks.length === PERFECT_ROSTER;
-  const score = full ? perfectScore(picks, category) : null;
+  const mine = perfectBreakdown(picks, category);
+  const score = full ? mine.score : null;
   const best = useMemo(() => (locked ? bestTeam(priced, category) : null), [locked, priced, category]);
   const percent = best && score !== null ? percentOfPerfect(score, best.score) : null;
+  // Any team that matches the top score is perfect, not only the one we show.
+  const perfect = best !== null && score !== null && score >= best.score - 1e-9;
 
   function toggle(id: number) {
     if (locked) return;
@@ -51,7 +54,7 @@ export default function PerfectTeamBoard({ priced, category, onLockIn, actions }
     onLockIn?.({ score, best: b.score, percent: percentOfPerfect(score, b.score) });
   }
 
-  const roster = perfectRoster(picks);
+  const bestBreakdown = best ? perfectBreakdown(best.picks, category) : null;
   const bestIds = new Set(best?.picks.map((p) => p.player.id) ?? []);
 
   return (
@@ -72,30 +75,41 @@ export default function PerfectTeamBoard({ priced, category, onLockIn, actions }
       {locked && best && percent !== null && score !== null && (
         <div className="flex flex-col gap-2 rounded-2xl border border-brand-500/40 bg-brand-tint px-5 py-4 text-center">
           <p className="text-3xl font-black text-white">
-            {percent === 100 ? "Perfect team!" : `${(best.score - score).toFixed(1)} short of perfect`}
+            {perfect ? "Perfect team!" : `${(best.score - score).toFixed(1)} short of perfect`}
           </p>
           <p className="text-sm text-neutral-300">
-            You built {score.toFixed(1)}. The best ${PERFECT_BUDGET} could buy was {best.score.toFixed(1)}
-            {percent === 100 ? ", and you found it." : ` (you got ${percent}% of it), marked with a star below.`}
+            {perfect
+              ? `You built ${score.toFixed(1)}, the best $${PERFECT_BUDGET} can buy. ${
+                  best.ties > 1
+                    ? `${best.ties} different teams score that, and yours is one of them.`
+                    : "Only one team scores that, and you found it."
+                }`
+              : `You built ${score.toFixed(1)}. The best $${PERFECT_BUDGET} can buy is ${best.score.toFixed(1)} (you got ${percent}% of it).`}
           </p>
+          {bestBreakdown && !perfect && (
+            <>
+              <p className="text-sm text-neutral-400">{gapReason(mine, bestBreakdown)}</p>
+              <p className="text-sm text-neutral-400">
+                {best.ties > 1
+                  ? `${best.ties} different teams score ${best.score.toFixed(1)}. One of them is starred below; any of them counts as perfect.`
+                  : `Only one team scores ${best.score.toFixed(1)}: it's starred below.`}
+              </p>
+            </>
+          )}
           {actions && <div className="mt-2 flex flex-wrap justify-center gap-2">{actions}</div>}
         </div>
       )}
 
-      <section aria-label="Your five" className="grid grid-cols-1 gap-2 sm:grid-cols-5">
-        {roster.map((entry, i) =>
-          entry ? (
-            <PlayerCard key={entry.player.id} player={entry.player} size="row" slotIndex={i} />
-          ) : (
-            <div
-              key={i}
-              className="flex min-h-12 items-center justify-center rounded-xl border-2 border-dashed border-neutral-800 text-xs text-neutral-500"
-            >
-              Open
-            </div>
-          ),
+      <div className={`grid gap-3 ${bestBreakdown && !perfect ? "lg:grid-cols-2" : ""}`}>
+        <PerfectLineup title="Your five" breakdown={mine} />
+        {bestBreakdown && !perfect && best && (
+          <PerfectLineup
+            title={best.ties > 1 ? "One perfect team" : "The perfect team"}
+            breakdown={bestBreakdown}
+            highlight
+          />
         )}
-      </section>
+      </div>
 
       <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
         {priced.map(({ player, price }) => {
@@ -142,4 +156,16 @@ export default function PerfectTeamBoard({ priced, category, onLockIn, actions }
       )}
     </div>
   );
+}
+
+/** Where the gap came from: the ratings after position penalties, chemistry, or both. */
+function gapReason(mine: PerfectBreakdown, best: PerfectBreakdown): string {
+  const sameRatings = Math.abs(best.strength - mine.strength) < 0.05;
+  const sameChem = Math.abs(best.chemistry - mine.chemistry) < 0.05;
+  const pairs = best.groups.map((g) => `${g.names.join(" + ")} (${g.team})`).join(" and ");
+  if (sameRatings && !sameChem)
+    return `Same ratings after positions, ${mine.strength.toFixed(1)} each, so it's all chemistry: ${pairs} are teammates, worth +${best.chemistry.toFixed(1)}.`;
+  if (sameChem && !sameRatings)
+    return `Same chemistry. The perfect team's ratings after positions are ${(best.strength - mine.strength).toFixed(1)} higher.`;
+  return `Ratings after positions: ${mine.strength.toFixed(1)} vs ${best.strength.toFixed(1)}. Chemistry: +${mine.chemistry.toFixed(1)} vs +${best.chemistry.toFixed(1)}.`;
 }

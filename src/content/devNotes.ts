@@ -29,6 +29,14 @@ export const DEV_NOTES: DevNote[] = [
         "18 new team pools, so all 30 franchises now have one: Hawks, Nets, Hornets, Cavaliers, Nuggets, Pistons, Pacers, Clippers, Grizzlies, Timberwolves, Pelicans, Thunder, Magic, Trail Blazers, Kings, Raptors, Jazz and Wizards. Each covers the franchise's whole history, so the SuperSonics are in the Thunder's and the Bullets in the Wizards'. Win with 3 of a team's legends to unlock its pool.",
       ],
       [
+        "Perfect Team shows its working",
+        "Your five now sit in a lineup with each player's out-of-position penalty and chemistry, and the score adds up underneath. After you lock in, a perfect team appears beside yours with a line on where the gap came from (ratings, chemistry or both). There's often more than one perfect team: the result says how many, and any of them counts.",
+      ],
+      [
+        "Pool pages know what you've unlocked",
+        "Signed in, a pool's page now says whether you've unlocked it and takes you straight to a draft; the table's column says Year.",
+      ],
+      [
         "See who's in any pool",
         "Search the pool list by a player's name to find every pool he's in. The pool picker in game setup has a See the players button, and Player pools at the bottom of the home page lists every pool's players.",
       ],

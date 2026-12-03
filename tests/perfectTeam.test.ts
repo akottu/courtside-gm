@@ -6,6 +6,7 @@ import {
   PERFECT_BUDGET,
   PERFECT_MAX_PRICE,
   PERFECT_MIN_PRICE,
+  perfectBreakdown,
   perfectRoster,
   perfectScore,
   percentOfPerfect,
@@ -13,7 +14,7 @@ import {
   type PricedPlayer,
 } from "@/domain/modes/perfectTeam";
 import { chemistryBoost } from "@/domain/draft/chemistry";
-import { drawPool } from "@/domain/players/pools";
+import { drawPool, getPool } from "@/domain/players/pools";
 import { withSeed } from "@/domain/rng";
 import { teamStrength } from "@/domain/simulation/simulation";
 
@@ -60,6 +61,8 @@ test("Perfect Team: the best team is the top score of every affordable five, and
   assert.ok(costOf(best.picks) <= PERFECT_BUDGET);
   const top = Math.max(...everyFive(all).map((five) => perfectScore(five, POOL)));
   assert.equal(best.score, top);
+  const tied = everyFive(all).filter((five) => Math.abs(perfectScore(five, POOL) - top) < 1e-9).length;
+  assert.equal(best.ties, tied, "every five that matches the top score is counted");
 });
 
 test("Perfect Team: the best team scores 100% and anything else less", () => {
@@ -67,4 +70,27 @@ test("Perfect Team: the best team scores 100% and anything else less", () => {
   assert.equal(percentOfPerfect(81, 90), 90);
   assert.equal(percentOfPerfect(95, 90), 100, "never above 100");
   assert.equal(percentOfPerfect(50, 0), 0, "no best team, no percentage");
+});
+
+test("Perfect Team: the breakdown adds up to the score and names the teammates behind the chemistry", () => {
+  const sg = getPool("sg-only");
+  const pick = (name: string) => ({ player: sg.find((p) => p.name === name)!, price: 1 });
+  const celtics = ["Magic Johnson", "Sam Jones", "Paul Pierce", "Klay Thompson", "Dale Ellis"].map(pick);
+  const b = perfectBreakdown(celtics, "sg-only");
+  assert.equal(b.score, perfectScore(celtics, "sg-only"));
+  assert.equal(b.strength + b.chemistry, b.score);
+  assert.ok(b.chemistry > 0);
+  assert.deepEqual(
+    b.groups.map((g) => [g.team, [...g.names].sort()]),
+    [["Celtics", ["Paul Pierce", "Sam Jones"]]],
+  );
+});
+
+test("Perfect Team: five players from five teams get no chemistry and no teammate groups", () => {
+  const sg = getPool("sg-only");
+  const pick = (name: string) => ({ player: sg.find((p) => p.name === name)!, price: 1 });
+  const apart = ["Magic Johnson", "George Gervin", "Paul Pierce", "Steve Smith", "Jerry Stackhouse"].map(pick);
+  const b = perfectBreakdown(apart, "sg-only");
+  assert.equal(b.chemistry, 0);
+  assert.deepEqual(b.groups, []);
 });

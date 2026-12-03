@@ -4,7 +4,7 @@
  * best team (chemistry counted, each seated in his best position). Then you
  * see how close you got to the best team the money could buy.
  */
-import { chemistryBoost } from "@/domain/draft/chemistry";
+import { chemistryBonuses, chemistryBoost, teammatePairs } from "@/domain/draft/chemistry";
 import { teamStrength } from "@/domain/simulation/simulation";
 import { STARTING_BUDGET, type Player, type Roster, type RosterEntry } from "@/domain/types";
 import { lineup } from "./packageDeal";
@@ -50,16 +50,55 @@ export function perfectScore(picks: PricedPlayer[], category: string): number {
   return teamStrength(roster) + chemistryBoost(roster, category);
 }
 
+/** A team's score taken apart, for showing where it came from. */
+export interface PerfectBreakdown {
+  roster: Roster;
+  /** The average rating after out-of-position penalties. */
+  strength: number;
+  /** The chemistry added on top (the per-player bonuses averaged over the five). */
+  chemistry: number;
+  score: number;
+  /** Each slot's chemistry bonus. */
+  bonuses: number[];
+  /** Each group of teammates, with the names and the bonus each one gets. */
+  groups: { team: string; names: string[]; bonus: number }[];
+}
+
+export function perfectBreakdown(picks: PricedPlayer[], category: string): PerfectBreakdown {
+  const roster = perfectRoster(picks);
+  const strength = teamStrength(roster);
+  const chemistry = chemistryBoost(roster, category);
+  const bonuses = chemistryBonuses(roster, category);
+  const groups = Array.from(teammatePairs(roster, category).values())
+    .filter((g) => g.count >= 2 && g.slots.some((i) => bonuses[i] > 0))
+    .map((g) => ({
+      team: g.team,
+      names: g.slots.map((i) => roster[i]?.player.name ?? ""),
+      bonus: Math.max(...g.slots.map((i) => bonuses[i])),
+    }));
+  return { roster, strength, chemistry, score: strength + chemistry, bonuses, groups };
+}
+
 export const costOf = (picks: PricedPlayer[]) => picks.reduce((sum, p) => sum + p.price, 0);
 
-/** The best five the budget can buy, and their score: every combination, tried. */
-export function bestTeam(priced: PricedPlayer[], category: string): { picks: PricedPlayer[]; score: number } {
-  let best: { picks: PricedPlayer[]; score: number } = { picks: [], score: -Infinity };
+/** Two scores this close are the same team score (floating-point sums). */
+const SAME_SCORE = 1e-9;
+
+/**
+ * The best five the budget can buy, and their score: every combination, tried.
+ * `ties` counts every five with that same top score: there can be more than one perfect team.
+ */
+export function bestTeam(
+  priced: PricedPlayer[],
+  category: string,
+): { picks: PricedPlayer[]; score: number; ties: number } {
+  let best: { picks: PricedPlayer[]; score: number; ties: number } = { picks: [], score: -Infinity, ties: 0 };
   const pick: PricedPlayer[] = [];
   const walk = (start: number, spent: number) => {
     if (pick.length === PERFECT_ROSTER) {
       const score = perfectScore(pick, category);
-      if (score > best.score) best = { picks: [...pick], score };
+      if (score > best.score + SAME_SCORE) best = { picks: [...pick], score, ties: 1 };
+      else if (score >= best.score - SAME_SCORE) best.ties++;
       return;
     }
     for (let i = start; i < priced.length; i++) {
