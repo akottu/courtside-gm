@@ -95,14 +95,14 @@ function DeficitInner() {
   const userShort = userStart < cpuStart;
   const gap = Math.abs(cpuStart - userStart);
   const banner = (
-    <div className="rounded-xl border border-violet-400/20 bg-violet-400/5 px-4 py-2.5 text-center text-xs text-violet-200">
+    <div className="rounded-xl border border-amber-400/20 bg-amber-400/5 px-4 py-2.5 text-center text-xs text-amber-200">
       <Icon name={userShort ? "trending_down" : "trending_up"} /> You start with{" "}
       <span className={`font-bold ${userShort ? "text-red-400" : "text-emerald-400"}`}>${userStart}</span> vs the
       CPU&rsquo;s <span className="font-bold text-neutral-300">${cpuStart}</span> &mdash;{" "}
       <span className={`font-bold ${userShort ? "text-red-400" : "text-emerald-400"}`}>
         {userShort ? `$${gap} short` : `$${gap} ahead`}
       </span>
-      <span className="mt-0.5 block text-violet-300/80">
+      <span className="mt-0.5 block text-amber-300/80">
         {userShort
           ? "Starting short: a win is worth more rating than usual, and a loss costs less."
           : "Starting ahead: a win is worth less rating than usual, and a loss costs more."}

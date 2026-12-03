@@ -65,11 +65,11 @@ Who writes, in the tables below: **Server** = API routes and server modules with
 | Table | Purpose | Writes | Read |
 |---|---|---|---|
 | `games` | Every finished game against the CPU, in any mode: rosters, ratings, series result, draft and series logs, recap, and (for rated games) the CPU level and rating change. FK `user_id` → `profiles` (cascade) | Browser inserts its own (see gap below); Server sets the rating columns | Everyone |
-| `mode_week_entries` | Each player's ranked try at a Mode of the Week (`week` is the Thursday it starts): when it started, its one-time token, and the game it became. FK `user_id` → `profiles` (cascade), `game_id` → `games` (set null) | Server (`/api/mode-week` opens it; `/api/games/rewards` links the game) | The player (own) |
+| `mode_week_entries` | Each player's ranked try at each day of a Mode of the Week (`week` is the Thursday it starts, `day` the Eastern day): when it started, its one-time token, and the game it became. FK `user_id` → `profiles` (cascade), `game_id` → `games` (set null) | Server (`/api/mode-week` opens it; `/api/games/rewards` links the game) | The player (own) |
 
 - `games_mode_valid` lists every mode a game can be saved under. A new mode must be added here and in a `changes/` script before it ships.
 - Indexes: per player by date, by category, by mode; weekly challenge by week.
-- `mode_week_entries`: one per player per week (the first try). A try that never saved a game has no `game_id` and isn't on the board.
+- `mode_week_entries`: one per player per day (the first try that day). A try that never saved a game has no `game_id` and isn't on the board.
 
 ### 03 Ratings
 
@@ -80,6 +80,7 @@ Who writes, in the tables below: **Server** = API routes and server modules with
 | `puzzle_ratings` | Each Perfect Team puzzle's rating and its solvers' wins, draws and losses. PK `puzzle_id` (`d~<day>` or `<pool>~<n>`). A row appears when the puzzle is first offered or played | Server (`src/server/perfectPuzzles.ts`), through `record_puzzle_attempt()` | Server only |
 | `puzzle_attempts` | A player's rated attempt at a puzzle (the first only): picks, score, result, rating change. PK (`user_id`, `puzzle_id`); FK `user_id` → `profiles` (cascade) | Server, through `record_puzzle_attempt()` | Server only |
 | `higher_lower_runs` | Higher or Lower's finished runs: streak, seed, whether it was the day's run (one counted a player a day). FK `user_id` → `profiles` (cascade) | Server (`/api/higher-lower`, replaying the guesses) | Everyone (the best-streak board) |
+| `beat_number_results` | Beat the Number: each player's one try at a day's puzzle (picks, cost, won, series, par). PK (`day`, `user_id`); FK `user_id` → `profiles` (cascade) | Server (`/api/beat-the-number`, replaying the picks) | Everyone, through `get_beat_number_board()` |
 
 ### 04 Matches (head-to-head)
 
@@ -157,7 +158,8 @@ Server writes (`src/server/franchiseServer.ts`, `/api/franchise`); everyone read
 | `get_profile_by_username(uname)` | Public profile lookup | Everyone |
 | `get_leaderboard(min_games, limit)` | Net wins vs the CPU (capped at 100 rows) | Everyone |
 | `get_challenge_leaderboard(week, limit)` | Best weekly-challenge run per player (capped at 200), with the final team score (chemistry in) | Everyone |
-| `get_mode_week_leaderboard(week, limit)` | A Mode of the Week's ranked tries (capped at 200): wins, then series margin, then final team score | Everyone |
+| `get_mode_week_leaderboard(week, limit)` | A Mode of the Week's board: each player's best day (capped at 200), by wins, then series margin, then final team score, with days played | Everyone |
+| `get_beat_number_board(day, limit)` | A day's Beat the Number tries: winners by least spent, then the losses (capped at 200) | Everyone |
 | `get_player_title_stats(user_id)` | Stats behind a GM title | Server |
 | `bump_rating(user, format, change, won)` | Change a player's rating in one statement | Server |
 | `bump_cpu_rating(mode, tier, change, won)` | Change a CPU level's rating in one statement | Server |

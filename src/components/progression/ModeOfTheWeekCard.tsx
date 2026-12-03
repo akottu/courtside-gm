@@ -21,17 +21,18 @@ const ordinal = (n: number) => {
 };
 
 const btnMode =
-  "inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-[14px] bg-violet-400 px-5 text-[15px] font-extrabold text-violet-950 transition hover:bg-violet-300 active:scale-[0.98]";
+  "inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-[14px] bg-sky-400 px-5 text-[15px] font-extrabold text-sky-950 transition hover:bg-sky-300 active:scale-[0.98]";
 
 /**
- * Mode of the Week on the home page: this week's mode, pool and CPU level,
- * time left, a Play button (the first try is ranked; later ones are practice),
- * and the standings, this week's live and last week's final.
+ * Mode of the Week on the home page: this week's mode and CPU level, today's
+ * pool (the Daily Draft's), time left, a Play button (today's first try is
+ * ranked; later ones are practice), and the standings of each player's best
+ * day, this week's live and last week's final.
  */
 export default function ModeOfTheWeekCard({ expanded, onToggle }: { expanded: boolean; onToggle: () => void }) {
   const { enabled, loading, user, signInWithGoogle } = useAuth();
   const [tab, setTab] = useState<"this" | "last">("this");
-  const { now, week, shown, rows, failed, mine } = useModeWeekCard(tab);
+  const { now, week, today, shown, rows, failed, mine } = useModeWeekCard(tab);
   // Closing the standings brings the card back to this week.
   useEffect(() => {
     if (!expanded) setTab("this");
@@ -40,28 +41,28 @@ export default function ModeOfTheWeekCard({ expanded, onToggle }: { expanded: bo
   const mode = MODE_CATALOG.find((m) => m.id === shown.mode);
   const myRank = user && rows ? rows.findIndex((r) => r.user_id === user.id) + 1 : 0;
   const me = myRank > 0 && rows ? rows[myRank - 1] : null;
-  const href = `${MODE_CATALOG.find((m) => m.id === week.mode)?.href ?? "/"}?week=${week.id}`;
+  const href = `${MODE_CATALOG.find((m) => m.id === week.mode)?.href ?? "/"}?week=${today.id}`;
   // Ranked tries need accounts, like the Weekly Challenge.
   if (!enabled) return null;
 
   return (
     <section
       aria-labelledby="mode-week-h"
-      className={`flex w-full flex-col gap-2.5 rounded-[18px] border border-violet-900/60 bg-[#110c1a] p-5 text-left md:grid md:grid-rows-subgrid ${
+      className={`flex w-full flex-col gap-2.5 rounded-[18px] border border-sky-900/60 bg-[#08121a] p-5 text-left md:grid md:grid-rows-subgrid ${
         expanded ? "md:row-span-6" : "md:row-span-3"
       }`}
     >
       <div className="flex flex-wrap-reverse items-start justify-between gap-x-3 gap-y-1">
         <div className="min-w-0">
-          <h2 id="mode-week-h" className="text-xs font-bold uppercase tracking-[0.14em] text-violet-300">
-            Mode of the week{past && <span className="text-violet-300/60"> &middot; last week</span>}
+          <h2 id="mode-week-h" className="text-xs font-bold uppercase tracking-[0.14em] text-sky-300">
+            Mode of the week{past && <span className="text-sky-300/60"> &middot; last week</span>}
           </h2>
           <p className="mt-1.5 flex items-center gap-2 text-[22px] font-extrabold text-white">
             {mode && <EmojiIcon emoji={mode.emoji} style={{ color: mode.color }} />}
             {mode?.name ?? shown.mode}
           </p>
           <p className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-sm text-neutral-300">
-            <PoolLabel id={shown.pool} />
+            {past ? <span>A new pool each day</span> : <PoolLabel id={today.pool} />}
             <span>
               &middot; vs a{" "}
               <span className="font-semibold" style={{ color: CPU_TIER_COLORS[shown.cpu] }}>
@@ -85,8 +86,8 @@ export default function ModeOfTheWeekCard({ expanded, onToggle }: { expanded: bo
       </div>
       {me ? (
         <p className="text-[15px] text-neutral-200">
-          {past ? "You finished" : "You’re"} <span className="font-bold text-violet-300">{ordinal(myRank)}</span>{" "}
-          &middot; {weekResult(me)}, team {me.team_rating.toFixed(1)}
+          {past ? "You finished" : "You’re"} <span className="font-bold text-sky-300">{ordinal(myRank)}</span> &middot;
+          best day {weekResult(me)}, team {me.team_rating.toFixed(1)}
           {myRank <= MODE_WEEK_PRIZES.length && (
             <span className="ml-1.5">
               &middot; {past ? "won" : "on track for"} <Coins amount={MODE_WEEK_PRIZES[myRank - 1]} />
@@ -95,18 +96,18 @@ export default function ModeOfTheWeekCard({ expanded, onToggle }: { expanded: bo
         </p>
       ) : !past && mine === "started" ? (
         <p className="text-[15px] text-neutral-300">
-          You started your ranked try but didn&rsquo;t finish it. Replays are practice.
+          You started today&rsquo;s ranked try but didn&rsquo;t finish it. Replays are practice until tomorrow.
         </p>
       ) : (
         <p className="text-[15px] text-neutral-300">
-          Same draft for everyone &middot; your first try counts &middot; free even if locked &middot; 1st wins{" "}
-          <Coins amount={MODE_WEEK_PRIZES[0]} />
+          Today&rsquo;s Daily Draft pool &middot; one ranked try a day, best day counts &middot; free even if locked
+          &middot; 1st wins <Coins amount={MODE_WEEK_PRIZES[0]} />
         </p>
       )}
       <div className="mt-1 flex items-start gap-2">
         {loading ? null : user ? (
           <Link href={href} className={btnMode}>
-            {past ? "Play this week’s" : mine === "none" || mine === null ? "Play" : "Practice"}
+            {past ? "Play this week’s" : mine === "none" || mine === null ? "Play today’s" : "Practice"}
           </Link>
         ) : (
           <button onClick={() => void signInWithGoogle()} className={btnMode}>
@@ -134,7 +135,8 @@ export default function ModeOfTheWeekCard({ expanded, onToggle }: { expanded: bo
             ))}
           </div>
           <p className="text-2xs text-neutral-500 md:self-end">
-            {past ? "Ranked" : "Live standings · ranked"} by result, then series margin, then team rating
+            {past ? "Ranked" : "Live standings · ranked"} by each GM&rsquo;s best day: result, then margin, then team
+            rating
           </p>
           {failed ? (
             <p className="text-xs text-neutral-600 md:self-start">Standings are unavailable right now.</p>

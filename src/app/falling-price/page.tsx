@@ -94,7 +94,7 @@ function FallingPriceInner() {
   }
 
   const banner = (
-    <div className="rounded-xl border border-violet-400/20 bg-violet-400/5 px-4 py-2.5 text-center text-xs text-violet-200">
+    <div className="rounded-xl border border-amber-400/20 bg-amber-400/5 px-4 py-2.5 text-center text-xs text-amber-200">
       <Icon name="hourglass_bottom" /> The price drops $1 at a time. Grab a player first and he&rsquo;s yours at that
       price. Wait too long and the CPU takes him.
     </div>
@@ -274,7 +274,7 @@ function FallingClock({
               key={n}
               className={`flex h-11 w-11 items-center justify-center rounded-full border-2 font-mono text-xl font-extrabold transition ${
                 n === count
-                  ? "scale-110 border-violet-400 bg-violet-400/15 text-white"
+                  ? "scale-110 border-amber-400 bg-amber-400/15 text-white"
                   : n > count
                     ? "border-neutral-800 text-neutral-700"
                     : "border-neutral-700 text-neutral-500"
@@ -287,7 +287,7 @@ function FallingClock({
       )}
       <div className="h-2 overflow-hidden rounded-full bg-neutral-800" aria-hidden>
         <div
-          className="h-full rounded-full bg-violet-400 transition-all duration-700 ease-linear"
+          className="h-full rounded-full bg-amber-400 transition-all duration-700 ease-linear"
           style={{ width: `${start > 0 ? (price / start) * 100 : 0}%` }}
         />
       </div>

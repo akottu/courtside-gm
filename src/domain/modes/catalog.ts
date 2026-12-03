@@ -5,7 +5,7 @@
  */
 import { SERIES_GAMES } from "@/domain/simulation/simulation";
 import { ROSTER_SIZE, STARTING_BUDGET } from "@/domain/types";
-import { ALT_MODE_COLOR, STANDARD_MODE_COLOR } from "./modes";
+import { KIND_COLORS } from "./modes";
 
 export interface ModeInfo {
   /** Matches games.mode as written by saveModeGame. */
@@ -27,12 +27,11 @@ export interface ModeInfo {
 export const EVERYWHERE: ModeInfo["plays"] = ["CPU", "Online", "Friends"];
 
 // 1v1 modes first (vs the CPU any time, rated online), then the solo runs, then the group mode.
-export const MODE_CATALOG: ModeInfo[] = [
+const ENTRIES: Omit<ModeInfo, "color">[] = [
   {
     id: "standard",
     name: "Standard",
     emoji: "⭐",
-    color: STANDARD_MODE_COLOR,
     href: "/draft?category=random",
     tagline: `${ROSTER_SIZE} slots · $${STARTING_BUDGET} each · best-of-${SERIES_GAMES}`,
     kind: "1v1",
@@ -42,7 +41,6 @@ export const MODE_CATALOG: ModeInfo[] = [
     id: "blacktop",
     name: "Blacktop",
     emoji: "🏀",
-    color: ALT_MODE_COLOR,
     href: "/blacktop",
     tagline: "3v3 · $15 each · one game to 21",
     kind: "1v1",
@@ -52,7 +50,6 @@ export const MODE_CATALOG: ModeInfo[] = [
     id: "full-gm",
     name: "Full GM",
     emoji: "📋",
-    color: ALT_MODE_COLOR,
     href: "/full-gm",
     tagline: "13-man roster · $100 · leftover money builds facilities",
     kind: "1v1",
@@ -62,7 +59,6 @@ export const MODE_CATALOG: ModeInfo[] = [
     id: "deficit",
     name: "Deficit",
     emoji: "📉",
-    color: ALT_MODE_COLOR,
     href: "/deficit",
     tagline: "Either GM (you or the CPU) may start $5–15 short · ratings count the gap",
     kind: "1v1",
@@ -72,7 +68,6 @@ export const MODE_CATALOG: ModeInfo[] = [
     id: "mystery",
     name: "Mystery",
     emoji: "❓",
-    color: ALT_MODE_COLOR,
     href: "/mystery",
     tagline: "Players hidden until they're won · buy hints",
     kind: "1v1",
@@ -82,7 +77,6 @@ export const MODE_CATALOG: ModeInfo[] = [
     id: "nomination",
     name: "Nomination",
     emoji: "🎯",
-    color: ALT_MODE_COLOR,
     href: "/nomination",
     tagline: "Take turns picking who's up for bid",
     kind: "1v1",
@@ -92,7 +86,6 @@ export const MODE_CATALOG: ModeInfo[] = [
     id: "sunk-cost",
     name: "Sunk Cost",
     emoji: "💸",
-    color: ALT_MODE_COLOR,
     href: "/sunk-cost",
     tagline: "$50 · lose a bid, still pay it",
     kind: "1v1",
@@ -102,7 +95,6 @@ export const MODE_CATALOG: ModeInfo[] = [
     id: "xfactor",
     name: "X-Factor",
     emoji: "✨",
-    color: ALT_MODE_COLOR,
     href: "/x-factor",
     tagline: "Every player has a trait that may swing a game",
     kind: "1v1",
@@ -112,7 +104,6 @@ export const MODE_CATALOG: ModeInfo[] = [
     id: "gauntlet",
     name: "Gauntlet",
     emoji: "🔥",
-    color: ALT_MODE_COLOR,
     href: "/gauntlet",
     tagline: "A tougher CPU every round · how far can you go?",
     kind: "Solo",
@@ -122,7 +113,6 @@ export const MODE_CATALOG: ModeInfo[] = [
     id: "perfect-team",
     name: "Perfect Team",
     emoji: "🧩",
-    color: ALT_MODE_COLOR,
     href: "/perfect-team",
     tagline: "No opponent · every player has a price · build the best five for $25",
     kind: "Puzzle",
@@ -132,7 +122,6 @@ export const MODE_CATALOG: ModeInfo[] = [
     id: "higher-lower",
     name: "Higher or Lower",
     emoji: "↕️",
-    color: ALT_MODE_COLOR,
     href: "/higher-lower",
     tagline: "Is the next player rated higher or lower? · a new run every day",
     kind: "Puzzle",
@@ -142,7 +131,6 @@ export const MODE_CATALOG: ModeInfo[] = [
     id: "starting-grid",
     name: "Starting Five Grid",
     emoji: "🔳",
-    color: ALT_MODE_COLOR,
     href: "/grid",
     tagline: "A player in both pools for each square · a new grid every day",
     kind: "Puzzle",
@@ -152,17 +140,24 @@ export const MODE_CATALOG: ModeInfo[] = [
     id: "connections",
     name: "Connections",
     emoji: "🪢",
-    color: ALT_MODE_COLOR,
     href: "/connections",
     tagline: "Sixteen players, four hidden groups · a new puzzle every day",
     kind: "Puzzle",
     plays: ["Puzzle"],
   },
   {
+    id: "beat-the-number",
+    name: "Beat the Number",
+    emoji: "⛳",
+    href: "/beat-the-number",
+    tagline: "Five who beat the target team, as cheap as you can · golf scoring",
+    kind: "Solo",
+    plays: ["Solo"],
+  },
+  {
     id: "playoff-run",
     name: "Playoff Run",
     emoji: "🏆",
-    color: ALT_MODE_COLOR,
     href: "/playoff-run",
     tagline: "You and 7 CPU GMs draft from one 40-player pool · then a bracket",
     kind: "Solo",
@@ -172,7 +167,6 @@ export const MODE_CATALOG: ModeInfo[] = [
     id: "group-gauntlet",
     name: "The Cut",
     emoji: "✂️",
-    color: ALT_MODE_COLOR,
     href: "/the-cut",
     tagline: "Lowest team score is cut each round · last one standing",
     kind: "Group",
@@ -182,7 +176,6 @@ export const MODE_CATALOG: ModeInfo[] = [
     id: "sealed-list",
     name: "Sealed List",
     emoji: "📝",
-    color: ALT_MODE_COLOR,
     href: "/sealed-list",
     tagline: "2–8 GMs hand in every bid up front · then everyone plays everyone",
     kind: "Group",
@@ -192,7 +185,6 @@ export const MODE_CATALOG: ModeInfo[] = [
     id: "second-price",
     name: "Second Price",
     emoji: "2️⃣",
-    color: ALT_MODE_COLOR,
     href: "/second-price",
     tagline: "Top bid wins, but pays the runner-up's bid",
     kind: "1v1",
@@ -202,7 +194,6 @@ export const MODE_CATALOG: ModeInfo[] = [
     id: "falling-price",
     name: "Falling Price",
     emoji: "⌛",
-    color: ALT_MODE_COLOR,
     href: "/falling-price",
     tagline: "The price ticks down live · first GM to grab him gets him",
     kind: "1v1",
@@ -212,7 +203,6 @@ export const MODE_CATALOG: ModeInfo[] = [
     id: "package-deal",
     name: "Package Deal",
     emoji: "🔗",
-    color: ALT_MODE_COLOR,
     href: "/package-deal",
     tagline: "Players come up in pairs · one bid buys both · your worst one is cut",
     kind: "1v1",
@@ -222,7 +212,6 @@ export const MODE_CATALOG: ModeInfo[] = [
     id: "downhill",
     name: "Downhill",
     emoji: "⛷️",
-    color: ALT_MODE_COLOR,
     href: "/downhill",
     tagline: "Every bid must be lower than your last one",
     kind: "1v1",
@@ -233,7 +222,6 @@ export const MODE_CATALOG: ModeInfo[] = [
     id: "career",
     name: "Story Mode",
     emoji: "📖",
-    color: ALT_MODE_COLOR,
     href: "#",
     tagline: "Build one franchise over seasons · trades, contracts, rivals",
     kind: "Solo",
@@ -244,7 +232,6 @@ export const MODE_CATALOG: ModeInfo[] = [
     id: "steal",
     name: "Steal",
     emoji: "✋",
-    color: ALT_MODE_COLOR,
     href: "#",
     tagline: "Once a draft, take a player the CPU just won · pay his price + $2",
     kind: "1v1",
@@ -255,7 +242,6 @@ export const MODE_CATALOG: ModeInfo[] = [
     id: "open-book",
     name: "Open Book",
     emoji: "👀",
-    color: ALT_MODE_COLOR,
     href: "#",
     tagline: "See the whole pool and its order up front · plan every bid",
     kind: "1v1",
@@ -266,7 +252,6 @@ export const MODE_CATALOG: ModeInfo[] = [
     id: "bidding-war",
     name: "Bidding War",
     emoji: "🔨",
-    color: ALT_MODE_COLOR,
     href: "#",
     tagline: "No blind bids · raise $1 at a time until someone drops out",
     kind: "1v1",
@@ -274,6 +259,9 @@ export const MODE_CATALOG: ModeInfo[] = [
     soon: true,
   },
 ];
+
+/** Every mode, coloured by its kind (src/domain/modes/modes KIND_COLORS). */
+export const MODE_CATALOG: ModeInfo[] = ENTRIES.map((m) => ({ ...m, color: KIND_COLORS[m.kind] }));
 
 /** Who a new game is against, on the New game screen. */
 export type Opponent = "cpu" | "friend" | "online";

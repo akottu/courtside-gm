@@ -1,9 +1,10 @@
 /**
  * Mode of the Week tries (db/schema/02-games.sql): public.mode_week_entries
  * and get_mode_week_leaderboard(p_week, p_limit). The server opens and links
- * tries; the browser reads only its own, and everyone reads the board, which
- * ranks wins first, then series margin, then final team score. Each test uses
- * a week id only it uses, inside its own rolled-back transaction.
+ * one try a day; the browser reads only its own, and everyone reads the board,
+ * which keeps each player's best day and ranks wins first, then series margin,
+ * then final team score. Each test uses a week id only it uses, inside its own
+ * rolled-back transaction.
  */
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
@@ -19,17 +20,18 @@ describe("games/modeWeekEntries", () => {
   });
   after(() => db.close());
 
-  type BoardRow = { user_id: string; series_result: string; margin: number; team_rating: string };
+  type BoardRow = { user_id: string; series_result: string; margin: number; team_rating: string; days: number };
   const board = async (tx: Transaction, week: string, limit = 50) =>
     (await tx.query<BoardRow>("select * from public.get_mode_week_leaderboard($1, $2)", [week, limit])).rows;
 
-  /** A player with a try at `week`: linked to a game when `game` is given, unfinished otherwise. */
-  const tryAt = (tx: Transaction, week: string, game?: Omit<GameRow, "user_id">, player?: string) =>
+  /** A player with a try at `week` on `day`: linked to a game when `game` is given, unfinished otherwise. */
+  const tryAt = (tx: Transaction, week: string, game?: Omit<GameRow, "user_id">, player?: string, day = "2026-12-05") =>
     asOwner(tx, async () => {
       const id = player ?? (await newPlayer(tx));
       const gameId = game ? await insertGame(tx, { mode: "blacktop", ...game, user_id: id }) : null;
-      await tx.query("insert into public.mode_week_entries (week, user_id, game_id) values ($1, $2, $3)", [
+      await tx.query("insert into public.mode_week_entries (week, day, user_id, game_id) values ($1, $2, $3, $4)", [
         week,
+        day,
         id,
         gameId,
       ]);
@@ -64,9 +66,9 @@ describe("games/modeWeekEntries", () => {
     const rows = await asCaller(db, { as: "player", userId: me }, async (tx) => {
       await tryAt(tx, week, undefined, me);
       await tryAt(tx, week.replace("t-", "u-"), { series_result: "4-1" }); // someone else's
-      return (await tx.query("select week, game_id from public.mode_week_entries")).rows;
+      return (await tx.query("select week, day, game_id from public.mode_week_entries")).rows;
     });
-    assert.deepEqual(rows, [{ week, game_id: null }]);
+    assert.deepEqual(rows, [{ week, day: "2026-12-05", game_id: null }]);
   });
 
   // ── Sad path ──────────────────────────────────────────────────────────────────
@@ -113,12 +115,31 @@ describe("games/modeWeekEntries", () => {
     for (const e of errors) assert.match(e ?? "", /permission denied/);
   });
 
-  test("one try per player per week", async () => {
+  test("a player's best day is the one on the board, with how many days they played", async () => {
+    const week = `t-${randomUUID()}`;
+    const me = await newPlayer(db);
+    const rows = await asCaller(db, { as: "visitor" }, async (tx) => {
+      await tryAt(tx, week, { series_result: "4-3", user_won: false }, me, "2026-12-03");
+      await tryAt(tx, week, { series_result: "4-1", user_won: true }, me, "2026-12-04");
+      await tryAt(tx, week, { series_result: "4-3", user_won: true }, me, "2026-12-05");
+      return board(tx, week);
+    });
+    assert.deepEqual(
+      rows.map((r) => [r.user_id, r.series_result, r.margin, Number(r.days)]),
+      [[me, "4-1", 3, 3]],
+    );
+  });
+
+  test("one try per player per day", async () => {
     const week = `t-${randomUUID()}`;
     const err = await asCaller(db, { as: "visitor" }, async (tx) => {
       const me = await tryAt(tx, week);
       return asOwner(tx, () =>
-        attempt(tx, "insert into public.mode_week_entries (week, user_id) values ($1, $2)", [week, me]),
+        attempt(tx, "insert into public.mode_week_entries (week, day, user_id) values ($1, $2, $3)", [
+          week,
+          "2026-12-05",
+          me,
+        ]),
       );
     });
     assert.match(err ?? "", /duplicate key/);

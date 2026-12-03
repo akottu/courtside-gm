@@ -2,13 +2,13 @@
  * Action: a player saves their Mode of the Week game and claims its rewards
  * with the try's token (POST /api/games/rewards, { gameId, flow: "mode",
  * modeWeekToken }). The server links the game to the try when it's the
- * player's own game in the week's mode and pool, saved after the try opened,
- * and the try has no game yet (src/server/modeWeek.ts linkModeWeekGame).
+ * player's own game in the week's mode and that day's pool, saved after the
+ * try opened, and the try has no game yet (src/server/modeWeek.ts linkModeWeekGame).
  * Runs against the local Supabase stack; the week is the real current one.
  */
 import { before, describe, test } from "node:test";
 import assert from "node:assert/strict";
-import { currentModeWeek } from "@/domain/progression/modeOfTheWeek";
+import { currentModeWeek, currentModeWeekDay } from "@/domain/progression/modeOfTheWeek";
 import { post, useLocalStack, type TestPlayer } from "../../helpers/localSupabase";
 import { playerWithProfile, savedGame } from "../../helpers/economyApi";
 
@@ -21,6 +21,7 @@ before(async () => {
 });
 
 const week = () => currentModeWeek(new Date());
+const today = () => currentModeWeekDay(new Date());
 const claim = (body: unknown, player: TestPlayer) => POST(post("/api/games/rewards", body, player));
 
 /** Starting state: a player with an open ranked try; returns them and its token. */
@@ -32,8 +33,8 @@ async function playerWithTry(): Promise<{ me: TestPlayer; token: string }> {
 }
 const weekGame = (userId: string, over: { category?: string; mode?: string } = {}) =>
   savedGame(userId, {
-    mode: week().mode,
-    category: week().pool,
+    mode: today().mode,
+    category: today().pool,
     won: true,
     seriesResult: "4-1",
     // The browser's save is stamped by the database after the try opened; a second on keeps clocks apart.

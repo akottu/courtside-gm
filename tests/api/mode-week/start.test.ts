@@ -1,13 +1,14 @@
 /**
- * Action: a signed-in player starts this week's Mode of the Week draft
- * (POST /api/mode-week, { week }). The first start opens their ranked try and
- * hands back its token; any later start is practice (src/server/modeWeek.ts).
+ * Action: a signed-in player starts today's Mode of the Week draft
+ * (POST /api/mode-week, { week }). The first start of the day opens their
+ * ranked try and hands back its token; any later start that day is practice
+ * (src/server/modeWeek.ts).
  * Runs against the local Supabase stack: real sign-in, real database, the
  * real route. The week is the real current one; each test makes its own player.
  */
 import { before, describe, test } from "node:test";
 import assert from "node:assert/strict";
-import { currentModeWeek, previousModeWeek } from "@/domain/progression/modeOfTheWeek";
+import { currentModeWeek, easternDay, previousModeWeek } from "@/domain/progression/modeOfTheWeek";
 import { newSignedInPlayer, post, useLocalStack, type TestPlayer } from "../../helpers/localSupabase";
 
 const { admin } = useLocalStack();
@@ -21,7 +22,7 @@ const thisWeek = () => currentModeWeek(new Date()).id;
 
 /** Ending state: the player's tries. */
 async function triesOf(id: string) {
-  const { data, error } = await admin.from("mode_week_entries").select("week, token, game_id").eq("user_id", id);
+  const { data, error } = await admin.from("mode_week_entries").select("week, day, token, game_id").eq("user_id", id);
   if (error) throw new Error(error.message);
   return data;
 }
@@ -35,12 +36,14 @@ describe("mode-week start", { concurrency: true }, () => {
     assert.equal(res.status, 200);
     const body = (await res.json()) as { ranked: boolean; token: string };
     assert.equal(body.ranked, true);
-    assert.deepEqual(await triesOf(me.id), [{ week: thisWeek(), token: body.token, game_id: null }]);
+    assert.deepEqual(await triesOf(me.id), [
+      { week: thisWeek(), day: easternDay(new Date()), token: body.token, game_id: null },
+    ]);
   });
 
   // ── Sad path ────────────────────────────────────────────────────────────────
 
-  test("a second start is practice: no token, and the try isn't reopened", async () => {
+  test("a second start the same day is practice: no token, and the try isn't reopened", async () => {
     const me = await newSignedInPlayer();
     const first = (await (await start({ week: thisWeek() }, me)).json()) as { token: string };
     const res = await start({ week: thisWeek() }, me);

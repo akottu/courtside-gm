@@ -55,7 +55,16 @@ test("every team this month is ranked by its score, best first, and the table is
       { id: empty.id, score: franchiseScore([], franchiseMoney(9, 1, 0)) },
     ];
     assert.ok(expected[0].score > expected[1].score && expected[1].score > expected[2].score, "fixture order");
-    assert.deepEqual((await res.json()).table, expected);
+    const got = (await res.json()).table as { id: string; score: number; name?: unknown }[];
+    assert.deepEqual(
+      got.map(({ id, score }) => ({ id, score })),
+      expected,
+    );
+    // The top teams come with their GM's name, for the home card's rankings.
+    assert.ok(
+      got.every((t) => typeof t.name === "string" && t.name.length > 0),
+      "named",
+    );
   });
 });
 

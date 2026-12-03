@@ -366,7 +366,7 @@ export function RevealPanel({
         <>
           {reveal.tie && <p className="text-xs text-brand-400">No decision — back of the queue.</p>}
           {reveal.winner && reveal.amountPaid !== (reveal.winner === "user" ? reveal.userBid : reveal.cpuBid) ? (
-            <p className="text-xs font-semibold text-violet-300">
+            <p className="text-xs font-semibold text-amber-300">
               {reveal.winner === "user" ? "You pay" : `${opponent} pays`} ${reveal.amountPaid}
               {(reveal.winner === "user" ? reveal.cpuPassed : reveal.userPassed)
                 ? ": nobody else bid"
@@ -374,7 +374,7 @@ export function RevealPanel({
             </p>
           ) : null}
           {reveal.lostBid ? (
-            <p className="text-xs font-semibold text-violet-300">
+            <p className="text-xs font-semibold text-amber-300">
               <Icon name="money_off" /> {reveal.winner === "user" ? `${opponent} still pays` : "You still pay"} $
               {reveal.lostBid} (Sunk Cost)
             </p>

@@ -102,7 +102,7 @@ function PackageDealInner() {
   }
 
   const banner = (
-    <div className="rounded-xl border border-violet-400/20 bg-violet-400/5 px-4 py-2.5 text-center text-xs text-violet-200">
+    <div className="rounded-xl border border-amber-400/20 bg-amber-400/5 px-4 py-2.5 text-center text-xs text-amber-200">
       <Icon name="link" /> Players come up in pairs and one bid buys both. Draft three pairs; your weakest fit of the
       six is cut at the end.
     </div>
@@ -117,7 +117,7 @@ function PackageDealInner() {
           if (!pair) return <PlayerCard player={standIn} showRating size="md" />;
           return (
             <div className="flex w-full flex-col gap-2">
-              <p className="text-center text-xs font-bold uppercase tracking-[0.14em] text-violet-300">
+              <p className="text-center text-xs font-bold uppercase tracking-[0.14em] text-amber-300">
                 One bid buys both
               </p>
               {pair.map((p) => (
@@ -158,7 +158,7 @@ function PackageDealInner() {
       }
       benched={{ user: final.youCut, cpu: final.cpuCut, label: "Cut" }}
       status={
-        <div className="rounded-xl border border-violet-400/20 bg-violet-400/5 px-4 py-2.5 text-center text-xs text-violet-200">
+        <div className="rounded-xl border border-amber-400/20 bg-amber-400/5 px-4 py-2.5 text-center text-xs text-amber-200">
           <Icon name="link" /> Six players became five:{" "}
           {final.youCut ? (
             <>

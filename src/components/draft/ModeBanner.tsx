@@ -7,14 +7,14 @@ export default function ModeBanner({ modeId, draft }: { modeId: GameModeId; draf
   const box = "rounded-xl border px-4 py-2.5 text-center text-xs";
   if (modeId === "blacktop") {
     return (
-      <div className={`${box} border-violet-400/20 bg-violet-400/5 text-violet-200`}>
+      <div className={`${box} border-amber-400/20 bg-amber-400/5 text-amber-200`}>
         Guard · Wing · Big &mdash; $15 each, one game to 21. 1s inside the arc, 2s outside.
       </div>
     );
   }
   if (modeId === "nomination") {
     return (
-      <div className={`${box} border-violet-400/20 bg-violet-400/5 text-violet-200`}>
+      <div className={`${box} border-amber-400/20 bg-amber-400/5 text-amber-200`}>
         <Icon name="my_location" /> You and the CPU take turns picking who goes up for bid. Unsold players wait until
         the rest have gone up.
       </div>
@@ -22,7 +22,7 @@ export default function ModeBanner({ modeId, draft }: { modeId: GameModeId; draf
   }
   if (modeId === "sunk-cost") {
     return (
-      <div className={`${box} border-violet-400/20 bg-violet-400/5 text-violet-200`}>
+      <div className={`${box} border-amber-400/20 bg-amber-400/5 text-amber-200`}>
         <Icon name="money_off" /> $50 each, and a bid you lose is still spent. Ties refund both bids. Pick your fights.
       </div>
     );
@@ -34,7 +34,7 @@ export default function ModeBanner({ modeId, draft }: { modeId: GameModeId; draf
     const mine = start(draft.userBudget, draft.userRoster);
     const theirs = start(draft.cpuBudget, draft.cpuRoster);
     return (
-      <div className={`${box} border-violet-400/20 bg-violet-400/5 text-violet-200`}>
+      <div className={`${box} border-amber-400/20 bg-amber-400/5 text-amber-200`}>
         <Icon name="trending_down" /> You start with <span className="font-bold text-red-400">${mine}</span> vs the
         CPU&rsquo;s <span className="font-bold text-neutral-300">${theirs}</span> &mdash;{" "}
         <span className="font-bold text-red-400">${theirs - mine} deficit</span>

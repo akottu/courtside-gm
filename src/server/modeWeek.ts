@@ -4,20 +4,29 @@ import "server-only";
  * opening a player's one ranked try, linking the game it becomes, and paying
  * the board when the week closes.
  *
- * A try is opened when the player starts the week's draft. The first start
- * gets a token; any later start (a replay, or the same draft reloaded) gets
- * none, so only the first draft can be saved as the ranked one.
+ * A try is opened when the player starts the day's draft. The first start of
+ * the day gets a token; any later start that day (a replay, or the same draft
+ * reloaded) gets none, so only the first draft can be saved as the ranked one.
+ * The board keeps each player's best day.
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { MODE_WEEK_PRIZES } from "@/domain/progression/coins";
-import { countsForWeek, currentModeWeek, modeWeekById, previousModeWeek } from "@/domain/progression/modeOfTheWeek";
+import {
+  countsForDay,
+  currentModeWeek,
+  dayInWeek,
+  easternDay,
+  modeWeekById,
+  modeWeekDay,
+  previousModeWeek,
+} from "@/domain/progression/modeOfTheWeek";
 import { fetchModeWeekStandings } from "@/data/modeWeekBoard";
 import { HttpError } from "./apiServer";
 import { notify } from "./notify";
 
 export type ModeWeekStart = { ranked: true; token: string } | { ranked: false; played: boolean };
 
-/** Opens the player's try at this week's draft: a token the first time, none after. */
+/** Opens the player's try at today's draft: a token the first time today, none after. */
 export async function startModeWeek(
   db: SupabaseClient,
   userId: string,
@@ -25,9 +34,10 @@ export async function startModeWeek(
   now: Date,
 ): Promise<ModeWeekStart> {
   if (currentModeWeek(now).id !== weekId) throw new HttpError(409, "That week is over. Here's this week's.");
+  const day = easternDay(now);
   const { data, error } = await db
     .from("mode_week_entries")
-    .upsert({ week: weekId, user_id: userId }, { onConflict: "week,user_id", ignoreDuplicates: true })
+    .upsert({ week: weekId, day, user_id: userId }, { onConflict: "week,day,user_id", ignoreDuplicates: true })
     .select("token");
   if (error) throw new Error(`mode_week_entries: ${error.message}`);
   if (data && data.length > 0) return { ranked: true, token: data[0].token as string };
@@ -35,6 +45,7 @@ export async function startModeWeek(
     .from("mode_week_entries")
     .select("game_id")
     .eq("week", weekId)
+    .eq("day", day)
     .eq("user_id", userId)
     .single();
   if (readError) throw new Error(`mode_week_entries: ${readError.message}`);
@@ -43,8 +54,8 @@ export async function startModeWeek(
 
 /**
  * Links a saved game to the try whose token it carries, if it's a fair try:
- * the player's own game, in the week's mode and pool, saved after the try
- * opened, and the try has no game yet. True when it now counts.
+ * the player's own game, in the week's mode and that day's pool, saved after
+ * the try opened, and the try has no game yet. True when it now counts.
  */
 export async function linkModeWeekGame(
   db: SupabaseClient,
@@ -54,20 +65,21 @@ export async function linkModeWeekGame(
 ): Promise<boolean> {
   const { data: entry } = await db
     .from("mode_week_entries")
-    .select("week, started_at, game_id")
+    .select("week, day, started_at, game_id")
     .eq("token", token)
     .eq("user_id", userId)
     .maybeSingle();
   if (!entry || entry.game_id) return false;
   const week = modeWeekById(entry.week as string);
-  if (!week) return false;
+  if (!week || !dayInWeek(week, entry.day as string)) return false;
+  const run = modeWeekDay(week, entry.day as string);
   const { data: game } = await db
     .from("games")
     .select("mode, category, played_at")
     .eq("id", gameId)
     .eq("user_id", userId)
     .maybeSingle();
-  if (!game || !countsForWeek(week, game, entry.started_at as string)) return false;
+  if (!game || !countsForDay(run, game, entry.started_at as string)) return false;
   const { data: linked, error } = await db
     .from("mode_week_entries")
     .update({ game_id: gameId })

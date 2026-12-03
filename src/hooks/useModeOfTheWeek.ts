@@ -5,7 +5,13 @@ import { useSearchParams } from "next/navigation";
 import { fetchModeWeekStandings, fetchMyModeWeek, type ModeWeekRow } from "@/data/modeWeekBoard";
 import { startModeWeekTry } from "@/data/modeWeekStart";
 import { supabase } from "@/data/supabase";
-import { currentModeWeek, openModeWeek, previousModeWeek, type ModeWeek } from "@/domain/progression/modeOfTheWeek";
+import {
+  currentModeWeek,
+  currentModeWeekDay,
+  openModeWeek,
+  previousModeWeek,
+  type ModeWeekDay,
+} from "@/domain/progression/modeOfTheWeek";
 import { useAuth } from "./AuthContext";
 
 export type { ModeWeekRow };
@@ -14,8 +20,9 @@ export type { ModeWeekRow };
 const REFRESH_MS = 30_000;
 
 /**
- * The home card's state: this week and last, the board of the one shown, and
- * whether the player has had their ranked try ("none", "started", "played").
+ * The home card's state: this week and last, today's pool, the board of the
+ * week shown, and whether the player has had today's ranked try ("none",
+ * "started", "played").
  */
 export function useModeWeekCard(tab: "this" | "last") {
   const { user } = useAuth();
@@ -26,6 +33,7 @@ export function useModeWeekCard(tab: "this" | "last") {
     return () => clearInterval(t);
   }, []);
   const week = useMemo(() => currentModeWeek(now), [now]);
+  const today = useMemo(() => currentModeWeekDay(now), [now]);
   const last = useMemo(() => previousModeWeek(now), [now]);
   const shown = tab === "this" ? week : last;
 
@@ -55,19 +63,20 @@ export function useModeWeekCard(tab: "this" | "last") {
   useEffect(() => {
     if (!supabase || !uid) return setMine(null);
     let active = true;
-    void fetchMyModeWeek(supabase, week.id, uid).then((r) => {
+    void fetchMyModeWeek(supabase, today.id, today.day, uid).then((r) => {
       if (active) setMine(r.ok ? r.status : null);
     });
     return () => {
       active = false;
     };
-  }, [uid, week.id]);
+  }, [uid, today.id, today.day]);
 
-  return { now, week, last, shown, rows: boards[shown.id] ?? null, failed, mine };
+  return { now, week, today, last, shown, rows: boards[shown.id] ?? null, failed, mine };
 }
 
 export interface ModeWeekRun {
-  week: ModeWeek;
+  /** Today's run of the week: its mode, pool, CPU level and seed. */
+  week: ModeWeekDay;
   /** True: this draft is the ranked try. False: practice. Null: not known yet (or signed out). */
   ranked: boolean | null;
   /** Hand it to the save so the game counts. */
@@ -75,14 +84,14 @@ export interface ModeWeekRun {
 }
 
 /**
- * On a mode's page: this week's Mode of the Week, when the page was opened
- * with its ?week= (null otherwise). Starting it asks the server for the
- * ranked try; only the first start of the week gets one.
+ * On a mode's page: today's Mode of the Week, when the page was opened with
+ * its ?week= (null otherwise). Starting it asks the server for the ranked
+ * try; only the first start of the day gets one.
  */
 export function useModeWeekRun(mode: string): ModeWeekRun | null {
   const params = useSearchParams();
   const weekId = params.get("week");
-  // Fixed for the page's life: a draft that runs past the reset stays the week it started in.
+  // Fixed for the page's life: a draft that runs past midnight stays the day it started on.
   const [week] = useState(() => openModeWeek(mode, weekId, new Date()));
   const { user, loading } = useAuth();
   const [start, setStart] = useState<{ ranked: boolean; token: string | null } | null>(null);

@@ -130,21 +130,21 @@ function PlayoffHeader({
   ];
   const pct = total > 0 ? Math.round((100 * drafted) / total) : 0;
   return (
-    <div className="overflow-hidden rounded-2xl border border-violet-400/20 bg-violet-400/[0.03]">
-      <div className="grid grid-cols-3 divide-x divide-violet-400/15">
+    <div className="overflow-hidden rounded-2xl border border-rose-400/20 bg-rose-400/[0.03]">
+      <div className="grid grid-cols-3 divide-x divide-rose-400/15">
         {tiles.map((t) => (
           <div key={t.small} className="px-2 py-2.5 text-center">
-            <p className="font-mono text-sm font-bold text-violet-200 sm:text-base">
+            <p className="font-mono text-sm font-bold text-rose-200 sm:text-base">
               <IconText text={t.big} />
             </p>
             <p className="mt-0.5 text-3xs leading-tight text-neutral-500 sm:text-2xs">{t.small}</p>
           </div>
         ))}
       </div>
-      <div className="flex items-center gap-3 border-t border-violet-400/15 px-3 py-2.5 sm:px-4">
+      <div className="flex items-center gap-3 border-t border-rose-400/15 px-3 py-2.5 sm:px-4">
         <span className="shrink-0 text-3xs font-bold uppercase tracking-widest text-neutral-500">Draft</span>
         <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-neutral-800">
-          <div className="h-full rounded-full bg-violet-400 transition-all" style={{ width: `${pct}%` }} />
+          <div className="h-full rounded-full bg-rose-400 transition-all" style={{ width: `${pct}%` }} />
         </div>
         <span className="shrink-0 font-mono text-2xs text-neutral-400">
           {total - drafted} of {total} left
@@ -270,7 +270,7 @@ function GroupHistory({ state, defaultOpen = true }: { state: GroupState; defaul
         className="flex w-full items-center justify-between px-5 py-4 text-left"
         aria-expanded={open}
       >
-        <span className="text-sm font-bold uppercase tracking-widest text-violet-400">Draft History</span>
+        <span className="text-sm font-bold uppercase tracking-widest text-rose-400">Draft History</span>
         <span className="text-neutral-500">
           <Icon name={open ? "keyboard_arrow_up" : "keyboard_arrow_down"} />
         </span>

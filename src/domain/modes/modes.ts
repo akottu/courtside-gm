@@ -24,12 +24,23 @@ import { simulateSeries, teamStrength, type SeriesResult } from "@/domain/simula
 import { STARTING_BUDGET, type Roster, type Side } from "@/domain/types";
 
 /**
- * Mode colours: Standard keeps the amber it shares with the main Play button;
- * every alternative mode shares one violet, so a mode's colour says "Standard"
- * or "a twist" and never borrows teal (online), red (your move) or green (wins).
+ * Each kind of game has its own colour, so a mode's colour says what kind of
+ * game it is: heads up amber (Standard and every 1v1 twist), solo rose, group
+ * orange, puzzles violet. None borrows teal (online), red (your move, losses)
+ * or the daily, weekly and monthly colours (green, sky, pink).
  */
-export const STANDARD_MODE_COLOR = "#f59e0b";
-export const ALT_MODE_COLOR = "#a78bfa";
+export const KIND_COLORS = {
+  "1v1": "#f59e0b",
+  Solo: "#fb7185",
+  Group: "#fb923c",
+  Puzzle: "#a78bfa",
+} as const;
+export const STANDARD_MODE_COLOR = KIND_COLORS["1v1"];
+/** The heads-up alternative modes: the same amber as Standard. */
+export const ALT_MODE_COLOR = KIND_COLORS["1v1"];
+export const SOLO_MODE_COLOR = KIND_COLORS.Solo;
+export const GROUP_MODE_COLOR = KIND_COLORS.Group;
+export const PUZZLE_MODE_COLOR = KIND_COLORS.Puzzle;
 
 export type GameModeId =
   | "standard"
@@ -205,9 +216,9 @@ export const RATED_MODE_IDS = GAME_MODES.map((m) => m.id);
 
 /** The group modes, rated by finishing place among the humans in the group. */
 export const GROUP_RATED_MODES = [
-  { id: "playoff-run", name: "Playoff Run", short: "Playoff", emoji: "🏆", color: ALT_MODE_COLOR },
-  { id: "gauntlet", name: "The Cut", short: "The Cut", emoji: "✂️", color: ALT_MODE_COLOR },
-  { id: "sealed-list", name: "Sealed List", short: "Sealed", emoji: "📝", color: ALT_MODE_COLOR },
+  { id: "playoff-run", name: "Playoff Run", short: "Playoff", emoji: "🏆", color: SOLO_MODE_COLOR },
+  { id: "gauntlet", name: "The Cut", short: "The Cut", emoji: "✂️", color: GROUP_MODE_COLOR },
+  { id: "sealed-list", name: "Sealed List", short: "Sealed", emoji: "📝", color: GROUP_MODE_COLOR },
 ] as const;
 
 /** Modes played only against the CPU so far: their games are rated too (src/server/cpuRating).
@@ -218,7 +229,7 @@ export const CPU_RATED_MODES = [
 
 /** Solo puzzles with a rating (src/domain/modes/perfectPuzzles): you against the puzzle. */
 export const PUZZLE_RATED_MODES = [
-  { id: "perfect-team", name: "Perfect Team", short: "Perfect", emoji: "🧩", color: ALT_MODE_COLOR },
+  { id: "perfect-team", name: "Perfect Team", short: "Perfect", emoji: "🧩", color: PUZZLE_MODE_COLOR },
 ] as const;
 
 /** Short names for the rating boards, where a mode's full name is too long. */

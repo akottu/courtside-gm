@@ -72,7 +72,7 @@ function XFactorInner() {
     );
 
   const banner = (
-    <div className="rounded-xl border border-violet-400/20 bg-violet-400/5 text-violet-200 px-4 py-2.5 text-center text-xs ">
+    <div className="rounded-xl border border-amber-400/20 bg-amber-400/5 text-amber-200 px-4 py-2.5 text-center text-xs ">
       <Icon name="star_shine" /> Every player has a trait that may fire each game. Green helps, red hurts.
     </div>
   );

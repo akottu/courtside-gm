@@ -509,7 +509,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                     {last.coinFlip ? " (coin flip)" : ""}
                   </span>
                   {last.lostBid ? (
-                    <span className="text-violet-300">
+                    <span className="text-amber-300">
                       {" "}
                       · {last.winner === "user" ? opp : "you"} still paid ${last.lostBid}
                     </span>
@@ -550,7 +550,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                         />
                       ) : (
                         <>
-                          <p className="rounded-full border border-violet-400/30 bg-violet-400/10 px-3 py-0.5 text-2xs font-semibold text-violet-300">
+                          <p className="rounded-full border border-amber-400/30 bg-amber-400/10 px-3 py-0.5 text-2xs font-semibold text-amber-300">
                             <Icon name="my_location" /> You&rsquo;re putting up
                           </p>
                           <PlayerCard key={picked.id} player={picked} showRating size="md" />

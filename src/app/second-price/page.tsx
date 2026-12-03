@@ -87,7 +87,7 @@ function SecondPriceInner() {
   }
 
   const banner = (
-    <div className="rounded-xl border border-violet-400/20 bg-violet-400/5 px-4 py-2.5 text-center text-xs text-violet-200">
+    <div className="rounded-xl border border-amber-400/20 bg-amber-400/5 px-4 py-2.5 text-center text-xs text-amber-200">
       <Icon name="counter_2" /> The top bid wins but pays the runner-up&rsquo;s bid ($1 if they passed). Bid what a
       player is really worth to you.
     </div>
