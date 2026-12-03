@@ -20,6 +20,8 @@ import {
   opponentNamed,
   watchRequests,
 } from "../../helpers/matchApi";
+import { openModes } from "../../helpers/modes";
+import { addGames } from "../../helpers/adminCronApi";
 
 const { admin } = useLocalStack();
 watchRequests();
@@ -36,6 +38,10 @@ const TOO_SMALL_FOR_FULL_GM = allPoolIds().find((id) => getPool(id).length < FUL
 
 const create = (body: Record<string, unknown>, player?: TestPlayer | null) =>
   POST(matchRequest({ op: "create", ...body }, player));
+
+/** `n` saved Standard games against the CPU, years back (out of any day's or week's counts). */
+const standardGames = (userId: string, n: number) =>
+  Array.from({ length: n }, (_, i) => ({ user_id: userId, mode: "cpu", played_at: `2011-03-0${i + 1}T12:00:00Z` }));
 
 /** The one match the player hosts (asserting there is exactly one). */
 async function onlyMatchOf(player: TestPlayer) {
@@ -75,6 +81,7 @@ describe('POST /api/match { op: "create" }', { concurrency: true }, () => {
 
   test("a public live match in another mode keeps its mode, visibility and a shot clock from the allowed list", async () => {
     const host = await newSignedInPlayer();
+    await openModes(host.id, "blacktop");
     assert.equal(
       (
         await create(
@@ -90,6 +97,13 @@ describe('POST /api/match { op: "create" }', { concurrency: true }, () => {
       mode: "blacktop",
       shot_clock: 12,
     });
+  });
+
+  test("a host who has played 5 Standard games against the CPU can open a Blacktop match", async () => {
+    const host = await newSignedInPlayer();
+    await addGames(standardGames(host.id, 5));
+    assert.equal((await create({ category: OPEN_POOL, format: "rounds", mode: "blacktop" }, host)).status, 200);
+    assert.equal((await onlyMatchOf(host)).mode, "blacktop");
   });
 
   test("a challenge to a friend is private, names them as the invitee and notifies them", async () => {
@@ -123,6 +137,24 @@ describe('POST /api/match { op: "create" }', { concurrency: true }, () => {
   });
 
   // ── Sad path: valid request, not allowed ──────────────────────────────────────
+
+  test("a mode the host hasn't opened is refused (403), saying how to open it, and no match is stored", async () => {
+    const host = await newSignedInPlayer();
+    await openModes(host.id, "mystery"); // another mode open doesn't open this one
+    assert.deepEqual(await errorOf(await create({ category: OPEN_POOL, format: "rounds", mode: "blacktop" }, host)), {
+      status: 403,
+      error: "Blacktop is locked: play Standard to unlock it, or buy it on your profile's Modes tab.",
+    });
+    assert.deepEqual(await matchesHostedBy(host.id), []);
+  });
+
+  test("4 Standard games aren't enough to open Blacktop: refused (403) and no match is stored", async () => {
+    const host = await newSignedInPlayer();
+    await addGames(standardGames(host.id, 4));
+    const res = await create({ category: OPEN_POOL, format: "rounds", mode: "blacktop" }, host);
+    assert.equal((await errorOf(res)).status, 403);
+    assert.deepEqual(await matchesHostedBy(host.id), []);
+  });
 
   test("a pool the player hasn't unlocked is refused (403) and no match is stored", async () => {
     const host = await newSignedInPlayer();
@@ -221,6 +253,7 @@ describe('POST /api/match { op: "create" }', { concurrency: true }, () => {
 // Outside the concurrent block: it fixes Math.random's next draw, which no other test may take.
 test("with no pool given, the match gets a random pool big enough for its mode", async (t) => {
   const host = await newSignedInPlayer();
+  await openModes(host.id, "full-gm");
   // A draw that, among every pool big enough for the smallest mode, lands on one too small for Full GM:
   // a server that drew from the wrong list would pick it.
   const anySize = viablePools(Math.min(...GAME_MODES.map((m) => m.poolSize)));

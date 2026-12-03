@@ -8,10 +8,11 @@ import { withSeed } from "@/domain/rng";
 import { PLAYERS, playOut } from "../../helpers/savedGame";
 
 test("a mode's draft history is saved round for round, each field taken from that round", () => {
-  const s = withSeed("hist-1", () => playOut(createDraft("hall-of-fame", PLAYERS)));
+  const s = withSeed("hist-4", () => playOut(createDraft("hall-of-fame", PLAYERS)));
   // Starting state: a history with passes, a tie and free transfers, so a swapped field shows.
   assert.ok(
     s.history.some((h) => h.userPassed) && s.history.some((h) => h.tie) && s.history.some((h) => h.autoAwarded),
+    "fixture: a pass, a tie and a free transfer",
   );
 
   const saved = historyOf(s.history);

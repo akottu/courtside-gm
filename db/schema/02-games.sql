@@ -111,7 +111,9 @@ as $$
     select g.user_id, g.series_result, g.user_won,
       (split_part(g.series_result, '-', 1)::integer - split_part(g.series_result, '-', 2)::integer)
         * case when g.user_won then 1 else -1 end as margin,
-      g.user_avg_rating as team_rating, g.cpu_avg_rating as cpu_rating, g.played_at
+      -- The final team scores (chemistry in), as the results screen shows them.
+      coalesce(g.user_final_rating, g.user_avg_rating) as team_rating,
+      coalesce(g.cpu_final_rating, g.cpu_avg_rating) as cpu_rating, g.played_at
     from public.games g where g.challenge_week = p_week
   ),
   best as (

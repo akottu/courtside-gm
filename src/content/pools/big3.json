@@ -1,0 +1,2865 @@
+[
+  {
+    "entryId": "dwight-howard-magic-2011-big3",
+    "playerId": 57,
+    "name": "Dwight Howard",
+    "number": 12,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Lakers",
+      "Rockets",
+      "Hawks",
+      "Hornets",
+      "Wizards",
+      "76ers"
+    ],
+    "rating": 94,
+    "accolades": [
+      "3x DPOY",
+      "5x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2011
+  },
+  {
+    "entryId": "dwight-howard-magic-2010-big3",
+    "playerId": 57,
+    "name": "Dwight Howard",
+    "number": 12,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Lakers",
+      "Rockets",
+      "Hawks",
+      "Hornets",
+      "Wizards",
+      "76ers"
+    ],
+    "rating": 94,
+    "accolades": [
+      "2x DPOY",
+      "4x All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2010
+  },
+  {
+    "entryId": "baron-davis-warriors-2007-big3",
+    "playerId": 105,
+    "name": "Baron Davis",
+    "number": 5,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Hornets",
+      "Clippers",
+      "Knicks"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2007
+  },
+  {
+    "entryId": "baron-davis-hornets-2004-big3",
+    "playerId": 105,
+    "name": "Baron Davis",
+    "number": 1,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Warriors",
+      "Clippers",
+      "Knicks"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2004
+  },
+  {
+    "entryId": "paul-millsap-hawks-2016-big3",
+    "playerId": 3916,
+    "name": "Paul Millsap",
+    "number": 4,
+    "positions": [
+      "PF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Jazz",
+      "Nuggets",
+      "Nets"
+    ],
+    "rating": 90,
+    "accolades": [
+      "3x All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2006,
+    "season": 2016
+  },
+  {
+    "entryId": "rashad-lewis-magic-2009-big3",
+    "playerId": 501,
+    "name": "Rashad Lewis",
+    "number": 9,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1990s-2010s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "SuperSonics",
+      "Wizards",
+      "Heat"
+    ],
+    "rating": 90,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2009
+  },
+  {
+    "entryId": "paul-millsap-hawks-2015-big3",
+    "playerId": 3916,
+    "name": "Paul Millsap",
+    "number": 4,
+    "positions": [
+      "PF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Jazz",
+      "Nuggets",
+      "Nets"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2006,
+    "season": 2015
+  },
+  {
+    "entryId": "al-jefferson-bobcats-2014-big3",
+    "playerId": 3073,
+    "name": "Al Jefferson",
+    "number": 25,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Bobcats",
+    "teams": [
+      "Bobcats",
+      "Celtics",
+      "Timberwolves",
+      "Jazz",
+      "Hornets",
+      "Pacers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2004,
+    "season": 2014
+  },
+  {
+    "entryId": "jeff-teague-hawks-2015-big3",
+    "playerId": 339,
+    "name": "Jeff Teague",
+    "number": 0,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Pacers",
+      "Timberwolves",
+      "Celtics"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2015
+  },
+  {
+    "entryId": "joe-johnson-hawks-2010-big3",
+    "playerId": 73,
+    "name": "Joe Johnson",
+    "number": 2,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Celtics",
+      "Suns",
+      "Nets",
+      "Heat",
+      "Jazz"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2010
+  },
+  {
+    "entryId": "joe-johnson-hawks-2009-big3",
+    "playerId": 73,
+    "name": "Joe Johnson",
+    "number": 2,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Celtics",
+      "Suns",
+      "Nets",
+      "Heat",
+      "Jazz"
+    ],
+    "rating": 88,
+    "accolades": [
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2009
+  },
+  {
+    "entryId": "kenyon-martin-nets-2004-big3",
+    "playerId": 484,
+    "name": "Kenyon Martin",
+    "number": 6,
+    "positions": [
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Nuggets",
+      "Clippers",
+      "Knicks",
+      "Bucks"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2004
+  },
+  {
+    "entryId": "rashad-lewis-supersonics-2005-big3",
+    "playerId": 501,
+    "name": "Rashad Lewis",
+    "number": 7,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1990s-2010s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Magic",
+      "Wizards",
+      "Heat"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2005
+  },
+  {
+    "entryId": "al-jefferson-jazz-2012-big3",
+    "playerId": 3073,
+    "name": "Al Jefferson",
+    "number": 25,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Celtics",
+      "Timberwolves",
+      "Bobcats",
+      "Hornets",
+      "Pacers"
+    ],
+    "rating": 87,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2004,
+    "season": 2012
+  },
+  {
+    "entryId": "jason-richardson-suns-2010-big3",
+    "playerId": 382,
+    "name": "Jason Richardson",
+    "number": 23,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Warriors",
+      "Bobcats",
+      "Magic",
+      "76ers"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2010
+  },
+  {
+    "entryId": "jason-richardson-warriors-2006-big3",
+    "playerId": 382,
+    "name": "Jason Richardson",
+    "number": 23,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Bobcats",
+      "Suns",
+      "Magic",
+      "76ers"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2006
+  },
+  {
+    "entryId": "kenyon-martin-nets-2003-big3",
+    "playerId": 484,
+    "name": "Kenyon Martin",
+    "number": 6,
+    "positions": [
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Nuggets",
+      "Clippers",
+      "Knicks",
+      "Bucks"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2003
+  },
+  {
+    "entryId": "amir-johnson-raptors-2013-big3",
+    "playerId": 3098,
+    "name": "Amir Johnson",
+    "number": 15,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Pistons",
+      "Celtics",
+      "76ers"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2005,
+    "season": 2013
+  },
+  {
+    "entryId": "corey-maggette-clippers-2008-big3",
+    "playerId": 381,
+    "name": "Corey Maggette",
+    "number": 50,
+    "positions": [
+      "SF",
+      "SG",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Magic",
+      "Warriors",
+      "Bucks",
+      "Bobcats",
+      "Pistons"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1999,
+    "season": 2008
+  },
+  {
+    "entryId": "corey-maggette-clippers-2005-big3",
+    "playerId": 381,
+    "name": "Corey Maggette",
+    "number": 50,
+    "positions": [
+      "SG",
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Magic",
+      "Warriors",
+      "Bucks",
+      "Bobcats",
+      "Pistons"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1999,
+    "season": 2005
+  },
+  {
+    "entryId": "greg-monroe-bucks-2016-big3",
+    "playerId": 3955,
+    "name": "Greg Monroe",
+    "number": 15,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Pistons",
+      "Celtics",
+      "Raptors",
+      "Timberwolves"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2010,
+    "season": 2016
+  },
+  {
+    "entryId": "greg-monroe-pistons-2012-big3",
+    "playerId": 3955,
+    "name": "Greg Monroe",
+    "number": 10,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Bucks",
+      "Celtics",
+      "Raptors",
+      "Timberwolves"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2010,
+    "season": 2012
+  },
+  {
+    "entryId": "jamario-moon-raptors-2008-big3",
+    "playerId": 3963,
+    "name": "Jamario Moon",
+    "number": 33,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Cavaliers",
+      "Bobcats"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2008
+  },
+  {
+    "entryId": "james-johnson-heat-2017-big3",
+    "playerId": 3133,
+    "name": "James Johnson",
+    "number": 16,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Bulls",
+      "Raptors",
+      "Kings",
+      "Grizzlies",
+      "Timberwolves",
+      "Mavericks",
+      "Nets",
+      "Pacers"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2009,
+    "season": 2017
+  },
+  {
+    "entryId": "jeff-teague-pacers-2017-big3",
+    "playerId": 339,
+    "name": "Jeff Teague",
+    "number": 44,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Hawks",
+      "Timberwolves",
+      "Celtics"
+    ],
+    "rating": 85,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2017
+  },
+  {
+    "entryId": "leandro-barbosa-suns-2007-big3",
+    "playerId": 605,
+    "name": "Leandro Barbosa",
+    "number": 10,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Raptors",
+      "Celtics",
+      "Warriors"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Sixth Man of the Year"
+    ],
+    "country": "Brazil",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2007
+  },
+  {
+    "entryId": "mario-chalmers-heat-2012-big3",
+    "playerId": 1699,
+    "name": "Mario Chalmers",
+    "number": 15,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Grizzlies"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2008,
+    "season": 2012
+  },
+  {
+    "entryId": "montrezl-harrell-wizards-2022-big3",
+    "playerId": 342,
+    "name": "Montrezl Harrell",
+    "number": 6,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Rockets",
+      "Clippers",
+      "Lakers",
+      "76ers"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Sixth Man of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "montrezl-harrell-clippers-2020-big3",
+    "playerId": 342,
+    "name": "Montrezl Harrell",
+    "number": 5,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Rockets",
+      "Lakers",
+      "Wizards",
+      "76ers"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Sixth Man of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "cuttino-mobley-rockets-2002-big3",
+    "playerId": 545,
+    "name": "Cuttino Mobley",
+    "number": 5,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Kings",
+      "Clippers"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2002
+  },
+  {
+    "entryId": "cuttino-mobley-rockets-2001-big3",
+    "playerId": 545,
+    "name": "Cuttino Mobley",
+    "number": 5,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Kings",
+      "Clippers"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2001
+  },
+  {
+    "entryId": "jamario-moon-raptors-2009-big3",
+    "playerId": 3963,
+    "name": "Jamario Moon",
+    "number": 33,
+    "positions": [
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Cavaliers",
+      "Bobcats"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2009
+  },
+  {
+    "entryId": "jason-williams-heat-2006-big3",
+    "playerId": 5631,
+    "name": "Jason Williams",
+    "number": 55,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Kings",
+      "Grizzlies",
+      "Magic"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1998,
+    "season": 2006
+  },
+  {
+    "entryId": "mario-chalmers-heat-2013-big3",
+    "playerId": 1699,
+    "name": "Mario Chalmers",
+    "number": 15,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Grizzlies"
+    ],
+    "rating": 84,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 2008,
+    "season": 2013
+  },
+  {
+    "entryId": "quentin-richardson-clippers-2002-big3",
+    "playerId": 632,
+    "name": "Quentin Richardson",
+    "number": 3,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Suns",
+      "Knicks",
+      "Heat",
+      "Magic"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2002
+  },
+  {
+    "entryId": "chris-andersen-nuggets-2010-big3",
+    "playerId": 1080,
+    "name": "Chris Andersen",
+    "number": 11,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Hornets",
+      "Heat",
+      "Grizzlies",
+      "Cavaliers"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2010
+  },
+  {
+    "entryId": "lance-stephenson-pacers-2013-big3",
+    "playerId": 390,
+    "name": "Lance Stephenson",
+    "number": 1,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Hornets",
+      "Grizzlies",
+      "Pelicans",
+      "Lakers"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2010,
+    "season": 2013
+  },
+  {
+    "entryId": "mahmoud-abdul-rauf-nuggets-1996-big3",
+    "playerId": 1002,
+    "name": "Mahmoud Abdul-Rauf",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Kings",
+      "Grizzlies"
+    ],
+    "rating": 83,
+    "accolades": [
+      "Most Improved"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1990,
+    "season": 1996
+  },
+  {
+    "entryId": "quentin-richardson-heat-2010-big3",
+    "playerId": 632,
+    "name": "Quentin Richardson",
+    "number": 5,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Clippers",
+      "Suns",
+      "Knicks",
+      "Magic"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2010
+  },
+  {
+    "entryId": "corey-brewer-timberwolves-2014-big3",
+    "playerId": 1450,
+    "name": "Corey Brewer",
+    "number": 13,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Nuggets",
+      "Rockets",
+      "Thunder",
+      "Kings"
+    ],
+    "rating": 82,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2007,
+    "season": 2014
+  },
+  {
+    "entryId": "drew-gooden-cavaliers-2005-big3",
+    "playerId": 2529,
+    "name": "Drew Gooden",
+    "number": 90,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Magic",
+      "Bulls",
+      "Mavericks",
+      "Bucks",
+      "Wizards"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2002,
+    "season": 2005
+  },
+  {
+    "entryId": "james-johnson-grizzlies-2014-big3",
+    "playerId": 3133,
+    "name": "James Johnson",
+    "number": 3,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Bulls",
+      "Raptors",
+      "Kings",
+      "Heat",
+      "Timberwolves",
+      "Mavericks",
+      "Nets",
+      "Pacers"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2009,
+    "season": 2014
+  },
+  {
+    "entryId": "jason-williams-grizzlies-2005-big3",
+    "playerId": 5631,
+    "name": "Jason Williams",
+    "number": 2,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Kings",
+      "Heat",
+      "Magic"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1998,
+    "season": 2005
+  },
+  {
+    "entryId": "jerome-williams-raptors-2003-big3",
+    "playerId": 5634,
+    "name": "Jerome Williams",
+    "number": 13,
+    "positions": [
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Pistons",
+      "Bulls",
+      "Knicks"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1996,
+    "season": 2003
+  },
+  {
+    "entryId": "jerome-williams-raptors-2002-big3",
+    "playerId": 5634,
+    "name": "Jerome Williams",
+    "number": 13,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Pistons",
+      "Bulls",
+      "Knicks"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1996,
+    "season": 2002
+  },
+  {
+    "entryId": "lance-stephenson-pacers-2014-big3",
+    "playerId": 390,
+    "name": "Lance Stephenson",
+    "number": 1,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Hornets",
+      "Grizzlies",
+      "Pelicans",
+      "Lakers"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2010,
+    "season": 2014
+  },
+  {
+    "entryId": "mahmoud-abdul-rauf-nuggets-1995-big3",
+    "playerId": 1002,
+    "name": "Mahmoud Abdul-Rauf",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Kings",
+      "Grizzlies"
+    ],
+    "rating": 82,
+    "accolades": [
+      "Most Improved"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1990,
+    "season": 1995
+  },
+  {
+    "entryId": "stephen-jackson-warriors-2007-big3",
+    "playerId": 651,
+    "name": "Stephen Jackson",
+    "number": 1,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Nets",
+      "Spurs",
+      "Hawks",
+      "Pacers",
+      "Bobcats",
+      "Clippers"
+    ],
+    "rating": 82,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2007
+  },
+  {
+    "entryId": "stephen-jackson-pacers-2005-big3",
+    "playerId": 651,
+    "name": "Stephen Jackson",
+    "number": 1,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Nets",
+      "Spurs",
+      "Hawks",
+      "Warriors",
+      "Bobcats",
+      "Clippers"
+    ],
+    "rating": 82,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2005
+  },
+  {
+    "entryId": "chris-andersen-hornets-2005-big3",
+    "playerId": 1080,
+    "name": "Chris Andersen",
+    "number": 12,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Nuggets",
+      "Heat",
+      "Grizzlies",
+      "Cavaliers"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2005
+  },
+  {
+    "entryId": "al-harrington-knicks-2009-big3",
+    "playerId": 2740,
+    "name": "Al Harrington",
+    "number": 7,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1990s-2010s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Pacers",
+      "Hawks",
+      "Warriors",
+      "Nuggets",
+      "Magic",
+      "Wizards"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1998,
+    "season": 2009
+  },
+  {
+    "entryId": "jarrett-jack-warriors-2013-big3",
+    "playerId": 3010,
+    "name": "Jarrett Jack",
+    "number": 2,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Trail Blazers",
+      "Pacers",
+      "Raptors",
+      "Hornets",
+      "Cavaliers",
+      "Nets",
+      "Pelicans",
+      "Knicks"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2005,
+    "season": 2013
+  },
+  {
+    "entryId": "larry-sanders-bucks-2013-big3",
+    "playerId": 4743,
+    "name": "Larry Sanders",
+    "number": 8,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Cavaliers"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2010,
+    "season": 2013
+  },
+  {
+    "entryId": "al-harrington-warriors-2008-big3",
+    "playerId": 2740,
+    "name": "Al Harrington",
+    "number": 3,
+    "positions": [
+      "C",
+      "PF",
+      "SF"
+    ],
+    "era": "1990s-2010s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Pacers",
+      "Hawks",
+      "Knicks",
+      "Nuggets",
+      "Magic",
+      "Wizards"
+    ],
+    "rating": 79,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1998,
+    "season": 2008
+  },
+  {
+    "entryId": "c-j-watson-pacers-2015-big3",
+    "playerId": 5490,
+    "name": "C.J. Watson",
+    "number": 32,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Warriors",
+      "Bulls",
+      "Nets",
+      "Magic"
+    ],
+    "rating": 79,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2015
+  },
+  {
+    "entryId": "jodie-meeks-76ers-2011-big3",
+    "playerId": 3850,
+    "name": "Jodie Meeks",
+    "number": 20,
+    "positions": [
+      "SG"
+    ],
+    "era": "2010s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Lakers",
+      "Pistons",
+      "Magic",
+      "Wizards",
+      "Raptors"
+    ],
+    "rating": 79,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2009,
+    "season": 2011
+  },
+  {
+    "entryId": "c-j-watson-warriors-2010-big3",
+    "playerId": 5490,
+    "name": "C.J. Watson",
+    "number": 23,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Bulls",
+      "Nets",
+      "Pacers",
+      "Magic"
+    ],
+    "rating": 78,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2010
+  },
+  {
+    "entryId": "dermarr-johnson-nuggets-2005-big3",
+    "playerId": 217,
+    "name": "DerMarr Johnson",
+    "number": 3,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Hawks",
+      "Knicks",
+      "Spurs"
+    ],
+    "rating": 78,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2000,
+    "season": 2005
+  },
+  {
+    "entryId": "gerald-green-suns-2014-big3",
+    "playerId": 2592,
+    "name": "Gerald Green",
+    "number": 14,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Celtics",
+      "Rockets",
+      "Mavericks",
+      "Nets",
+      "Pacers",
+      "Heat"
+    ],
+    "rating": 78,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2005,
+    "season": 2014
+  },
+  {
+    "entryId": "kosta-koufos-nuggets-2013-big3",
+    "playerId": 3385,
+    "name": "Kosta Koufos",
+    "number": 41,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Jazz",
+      "Grizzlies",
+      "Kings"
+    ],
+    "rating": 78,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2008,
+    "season": 2013
+  },
+  {
+    "entryId": "nick-young-lakers-2014-big3",
+    "playerId": 391,
+    "name": "Nick Young",
+    "number": 0,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Wizards",
+      "76ers",
+      "Warriors",
+      "Nuggets"
+    ],
+    "rating": 78,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2007,
+    "season": 2014
+  },
+  {
+    "entryId": "jarrett-jack-hornets-2012-big3",
+    "playerId": 3010,
+    "name": "Jarrett Jack",
+    "number": 2,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Trail Blazers",
+      "Pacers",
+      "Raptors",
+      "Warriors",
+      "Cavaliers",
+      "Nets",
+      "Pelicans",
+      "Knicks"
+    ],
+    "rating": 77,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2005,
+    "season": 2012
+  },
+  {
+    "entryId": "rashad-mccants-timberwolves-2008-big3",
+    "playerId": 3745,
+    "name": "Rashad McCants",
+    "number": 1,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2000s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Kings"
+    ],
+    "rating": 77,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2005,
+    "season": 2008
+  },
+  {
+    "entryId": "gerald-green-nets-2012-big3",
+    "playerId": 2592,
+    "name": "Gerald Green",
+    "number": 14,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Celtics",
+      "Rockets",
+      "Mavericks",
+      "Pacers",
+      "Suns",
+      "Heat"
+    ],
+    "rating": 76,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2005,
+    "season": 2012
+  },
+  {
+    "entryId": "jason-maxiell-pistons-2008-big3",
+    "playerId": 3721,
+    "name": "Jason Maxiell",
+    "number": 54,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Magic",
+      "Hornets"
+    ],
+    "rating": 76,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2005,
+    "season": 2008
+  },
+  {
+    "entryId": "kwame-brown-wizards-2004-big3",
+    "playerId": 203,
+    "name": "Kwame Brown",
+    "number": 5,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Lakers",
+      "Pistons",
+      "Bobcats",
+      "Warriors",
+      "76ers"
+    ],
+    "rating": 76,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2001,
+    "season": 2004
+  },
+  {
+    "entryId": "alan-anderson-nets-2015-big3",
+    "playerId": 1076,
+    "name": "Alan Anderson",
+    "number": 6,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Bobcats",
+      "Raptors",
+      "Wizards",
+      "Clippers"
+    ],
+    "rating": 75,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2015
+  },
+  {
+    "entryId": "dion-glover-hawks-2003-big3",
+    "playerId": 2518,
+    "name": "Dion Glover",
+    "number": 5,
+    "positions": [
+      "SG"
+    ],
+    "era": "2000s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Spurs"
+    ],
+    "rating": 74,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1999,
+    "season": 2003
+  },
+  {
+    "entryId": "kwame-brown-lakers-2007-big3",
+    "playerId": 203,
+    "name": "Kwame Brown",
+    "number": 54,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Wizards",
+      "Pistons",
+      "Bobcats",
+      "Warriors",
+      "76ers"
+    ],
+    "rating": 74,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2001,
+    "season": 2007
+  },
+  {
+    "entryId": "wesley-johnson-clippers-2016-big3",
+    "playerId": 227,
+    "name": "Wesley Johnson",
+    "number": 33,
+    "positions": [
+      "SF",
+      "PF",
+      "SG"
+    ],
+    "era": "2010s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Timberwolves",
+      "Suns",
+      "Lakers",
+      "Pelicans"
+    ],
+    "rating": 73,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2010,
+    "season": 2016
+  },
+  {
+    "entryId": "michael-beasley-knicks-2018-big3",
+    "playerId": 400,
+    "name": "Michael Beasley",
+    "number": 8,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Heat",
+      "Timberwolves",
+      "Suns",
+      "Rockets",
+      "Bucks",
+      "Lakers"
+    ],
+    "rating": 72,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2008,
+    "season": 2018
+  },
+  {
+    "entryId": "chris-johnson-celtics-2014-big3",
+    "playerId": 3111,
+    "name": "Chris Johnson",
+    "number": 12,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2010s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Grizzlies",
+      "Jazz"
+    ],
+    "rating": 71,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2014
+  },
+  {
+    "entryId": "glen-davis-magic-2013-big3",
+    "playerId": 1960,
+    "name": "Glen Davis",
+    "number": 11,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Celtics",
+      "Clippers"
+    ],
+    "rating": 71,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2007,
+    "season": 2013
+  },
+  {
+    "entryId": "michael-beasley-timberwolves-2011-big3",
+    "playerId": 400,
+    "name": "Michael Beasley",
+    "number": 8,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Heat",
+      "Suns",
+      "Rockets",
+      "Bucks",
+      "Knicks",
+      "Lakers"
+    ],
+    "rating": 71,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2008,
+    "season": 2011
+  },
+  {
+    "entryId": "jannero-pargo-hornets-2007-big3",
+    "playerId": 4269,
+    "name": "Jannero Pargo",
+    "number": 2,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Lakers",
+      "Bulls",
+      "Hawks",
+      "Bobcats"
+    ],
+    "rating": 70,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2007
+  },
+  {
+    "entryId": "reggie-evans-nets-2013-big3",
+    "playerId": 2259,
+    "name": "Reggie Evans",
+    "number": 30,
+    "positions": [
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "SuperSonics",
+      "Nuggets",
+      "76ers",
+      "Raptors",
+      "Clippers",
+      "Kings"
+    ],
+    "rating": 70,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2013
+  },
+  {
+    "entryId": "willie-reed-heat-2017-big3",
+    "playerId": 4537,
+    "name": "Willie Reed",
+    "number": 35,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Nets",
+      "Clippers"
+    ],
+    "rating": 70,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2017
+  },
+  {
+    "entryId": "eddy-curry-bulls-2005-big3",
+    "playerId": 1914,
+    "name": "Eddy Curry",
+    "number": 2,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Knicks",
+      "Heat",
+      "Mavericks"
+    ],
+    "rating": 69,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2001,
+    "season": 2005
+  },
+  {
+    "entryId": "jannero-pargo-hawks-2012-big3",
+    "playerId": 4269,
+    "name": "Jannero Pargo",
+    "number": 7,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Lakers",
+      "Bulls",
+      "Hornets",
+      "Bobcats"
+    ],
+    "rating": 68,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2012
+  },
+  {
+    "entryId": "jordan-crawford-celtics-2014-big3",
+    "playerId": 1872,
+    "name": "Jordan Crawford",
+    "number": 27,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Wizards",
+      "Pelicans"
+    ],
+    "rating": 68,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2010,
+    "season": 2014
+  },
+  {
+    "entryId": "willie-reed-clippers-2018-big3",
+    "playerId": 4537,
+    "name": "Willie Reed",
+    "number": 35,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Nets",
+      "Heat"
+    ],
+    "rating": 68,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2018
+  },
+  {
+    "entryId": "jonathon-simmons-spurs-2017-big3",
+    "playerId": 4901,
+    "name": "Jonathon Simmons",
+    "number": 17,
+    "positions": [
+      "SG"
+    ],
+    "era": "2010s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Magic",
+      "76ers"
+    ],
+    "rating": 67,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2017
+  },
+  {
+    "entryId": "jordan-crawford-wizards-2013-big3",
+    "playerId": 1872,
+    "name": "Jordan Crawford",
+    "number": 15,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2010s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Celtics",
+      "Pelicans"
+    ],
+    "rating": 67,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2010,
+    "season": 2013
+  },
+  {
+    "entryId": "dont-greene-kings-2010-big3",
+    "playerId": 2590,
+    "name": "Donté Greene",
+    "number": 20,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Kings",
+    "teams": [
+      "Kings"
+    ],
+    "rating": 66,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2008,
+    "season": 2010
+  },
+  {
+    "entryId": "dahntay-jones-pacers-2011-big3",
+    "playerId": 3182,
+    "name": "Dahntay Jones",
+    "number": 1,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Grizzlies",
+      "Kings",
+      "Nuggets",
+      "Mavericks",
+      "Clippers",
+      "Cavaliers"
+    ],
+    "rating": 65,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2003,
+    "season": 2011
+  },
+  {
+    "entryId": "dahntay-jones-kings-2008-big3",
+    "playerId": 3182,
+    "name": "Dahntay Jones",
+    "number": 7,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Grizzlies",
+      "Nuggets",
+      "Pacers",
+      "Mavericks",
+      "Clippers",
+      "Cavaliers"
+    ],
+    "rating": 65,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2003,
+    "season": 2008
+  },
+  {
+    "entryId": "dont-greene-kings-2011-big3",
+    "playerId": 2590,
+    "name": "Donté Greene",
+    "number": 20,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Kings",
+    "teams": [
+      "Kings"
+    ],
+    "rating": 65,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2008,
+    "season": 2011
+  },
+  {
+    "entryId": "joey-dorsey-raptors-2011-big3",
+    "playerId": 2090,
+    "name": "Joey Dorsey",
+    "number": 9,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Rockets"
+    ],
+    "rating": 65,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2008,
+    "season": 2011
+  },
+  {
+    "entryId": "henry-sims-76ers-2014-big3",
+    "playerId": 4915,
+    "name": "Henry Sims",
+    "number": 35,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Hornets",
+      "Nets"
+    ],
+    "rating": 64,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2014
+  },
+  {
+    "entryId": "jeff-ayres-spurs-2014-big3",
+    "playerId": 4333,
+    "name": "Jeff Ayres",
+    "number": 11,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Trail Blazers",
+      "Pacers",
+      "Clippers"
+    ],
+    "rating": 64,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2009,
+    "season": 2014
+  },
+  {
+    "entryId": "jeff-ayres-pacers-2013-big3",
+    "playerId": 4333,
+    "name": "Jeff Ayres",
+    "number": 29,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Trail Blazers",
+      "Spurs",
+      "Clippers"
+    ],
+    "rating": 64,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2009,
+    "season": 2013
+  },
+  {
+    "entryId": "andre-emmett-nets-2012-big3",
+    "playerId": 2226,
+    "name": "Andre Emmett",
+    "number": 14,
+    "positions": [
+      "SF",
+      "PF",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Grizzlies"
+    ],
+    "rating": 62,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2004,
+    "season": 2012
+  },
+  {
+    "entryId": "mamadou-n-diaye-raptors-2003-big3",
+    "playerId": 4074,
+    "name": "Mamadou N'Diaye",
+    "number": 32,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Hawks",
+      "Clippers"
+    ],
+    "rating": 62,
+    "accolades": [],
+    "country": "Senegal",
+    "rings": 0,
+    "draftYear": 2000,
+    "season": 2003
+  },
+  {
+    "entryId": "earl-clark-lakers-2013-big3",
+    "playerId": 1745,
+    "name": "Earl Clark",
+    "number": 6,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Suns",
+      "Magic",
+      "Cavaliers",
+      "Nets"
+    ],
+    "rating": 61,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2009,
+    "season": 2013
+  },
+  {
+    "entryId": "sean-williams-nets-2008-big3",
+    "playerId": 5668,
+    "name": "Sean Williams",
+    "number": 51,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Mavericks"
+    ],
+    "rating": 61,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2007,
+    "season": 2008
+  },
+  {
+    "entryId": "devin-ebanks-lakers-2011-big3",
+    "playerId": 2166,
+    "name": "Devin Ebanks",
+    "number": 3,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 60,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2010,
+    "season": 2011
+  },
+  {
+    "entryId": "glen-rice-jr-wizards-2014-big3",
+    "playerId": 4567,
+    "name": "Glen Rice Jr.",
+    "number": 14,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards"
+    ],
+    "rating": 60,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2013,
+    "season": 2014
+  },
+  {
+    "entryId": "andre-emmett-grizzlies-2005-big3",
+    "playerId": 2226,
+    "name": "Andre Emmett",
+    "number": 14,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Nets"
+    ],
+    "rating": 59,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2004,
+    "season": 2005
+  },
+  {
+    "entryId": "darnell-jackson-kings-2011-big3",
+    "playerId": 3015,
+    "name": "Darnell Jackson",
+    "number": 41,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Cavaliers",
+      "Bucks"
+    ],
+    "rating": 57,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2008,
+    "season": 2011
+  },
+  {
+    "entryId": "patrick-mccaw-raptors-2020-big3",
+    "playerId": 3754,
+    "name": "Patrick McCaw",
+    "number": 1,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Warriors"
+    ],
+    "rating": 57,
+    "accolades": [
+      "3x Champion"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": 2016,
+    "season": 2020
+  },
+  {
+    "entryId": "royce-white-kings-2014-big3",
+    "playerId": 225,
+    "name": "Royce White",
+    "number": 35,
+    "positions": [
+      "PF"
+    ],
+    "era": "2010s",
+    "team": "Kings",
+    "teams": [
+      "Kings"
+    ],
+    "rating": 57,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2012,
+    "season": 2014
+  },
+  {
+    "entryId": "kyle-wiltjer-rockets-2017-big3",
+    "playerId": 5701,
+    "name": "Kyle Wiltjer",
+    "number": 30,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets"
+    ],
+    "rating": 56,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2017
+  },
+  {
+    "entryId": "jeremy-tyler-hawks-2013-big3",
+    "playerId": 5339,
+    "name": "Jeremy Tyler",
+    "number": 1,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Warriors",
+      "Knicks"
+    ],
+    "rating": 55,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2011,
+    "season": 2013
+  },
+  {
+    "entryId": "james-white-knicks-2013-big3",
+    "playerId": 5556,
+    "name": "James White",
+    "number": 4,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Spurs",
+      "Rockets"
+    ],
+    "rating": 54,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2006,
+    "season": 2013
+  },
+  {
+    "entryId": "josh-powell-mavericks-2006-big3",
+    "playerId": 4433,
+    "name": "Josh Powell",
+    "number": 33,
+    "positions": [
+      "PF",
+      "SF",
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Warriors",
+      "Clippers",
+      "Lakers",
+      "Hawks",
+      "Rockets"
+    ],
+    "rating": 54,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2006
+  },
+  {
+    "entryId": "quincy-miller-nuggets-2014-big3",
+    "playerId": 3912,
+    "name": "Quincy Miller",
+    "number": 30,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2010s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Kings"
+    ],
+    "rating": 54,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2012,
+    "season": 2014
+  },
+  {
+    "entryId": "jeremy-pargo-76ers-2013-big3",
+    "playerId": 4270,
+    "name": "Jeremy Pargo",
+    "number": 0,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Grizzlies",
+      "Warriors"
+    ],
+    "rating": 53,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2013
+  },
+  {
+    "entryId": "dajuan-summers-pistons-2011-big3",
+    "playerId": 5122,
+    "name": "DaJuan Summers",
+    "number": 35,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2010s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Hornets",
+      "Clippers"
+    ],
+    "rating": 52,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2009,
+    "season": 2011
+  },
+  {
+    "entryId": "dajuan-summers-pistons-2010-big3",
+    "playerId": 5122,
+    "name": "DaJuan Summers",
+    "number": 35,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2010s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Hornets",
+      "Clippers"
+    ],
+    "rating": 52,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2009,
+    "season": 2010
+  },
+  {
+    "entryId": "marquis-teague-bulls-2013-big3",
+    "playerId": 5182,
+    "name": "Marquis Teague",
+    "number": 25,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Nets",
+      "Grizzlies"
+    ],
+    "rating": 52,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2012,
+    "season": 2013
+  },
+  {
+    "entryId": "nikoloz-tskitishvili-warriors-2005-big3",
+    "playerId": 212,
+    "name": "Nikoloz Tskitishvili",
+    "number": 20,
+    "positions": [
+      "PF",
+      "C",
+      "SF"
+    ],
+    "era": "2000s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Nuggets",
+      "Suns"
+    ],
+    "rating": 52,
+    "accolades": [],
+    "country": "Georgia",
+    "rings": 0,
+    "draftYear": 2002,
+    "season": 2005
+  },
+  {
+    "entryId": "josh-powell-lakers-2010-big3",
+    "playerId": 4433,
+    "name": "Josh Powell",
+    "number": 21,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Mavericks",
+      "Warriors",
+      "Clippers",
+      "Hawks",
+      "Rockets"
+    ],
+    "rating": 51,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 2010
+  },
+  {
+    "entryId": "nikoloz-tskitishvili-nuggets-2004-big3",
+    "playerId": 212,
+    "name": "Nikoloz Tskitishvili",
+    "number": 22,
+    "positions": [
+      "PF",
+      "C",
+      "SF"
+    ],
+    "era": "2000s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Warriors",
+      "Suns"
+    ],
+    "rating": 51,
+    "accolades": [],
+    "country": "Georgia",
+    "rings": 0,
+    "draftYear": 2002,
+    "season": 2004
+  },
+  {
+    "entryId": "isaiah-briscoe-magic-2019-big3",
+    "playerId": 1463,
+    "name": "Isaiah Briscoe",
+    "number": 13,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s",
+    "team": "Magic",
+    "teams": [
+      "Magic"
+    ],
+    "rating": 50,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2019
+  },
+  {
+    "entryId": "jeremy-pargo-grizzlies-2012-big3",
+    "playerId": 4270,
+    "name": "Jeremy Pargo",
+    "number": 1,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "76ers",
+      "Warriors"
+    ],
+    "rating": 50,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2012
+  },
+  {
+    "entryId": "marquis-teague-nets-2014-big3",
+    "playerId": 5182,
+    "name": "Marquis Teague",
+    "number": 12,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2010s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Bulls",
+      "Grizzlies"
+    ],
+    "rating": 50,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2012,
+    "season": 2014
+  }
+]

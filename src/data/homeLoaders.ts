@@ -25,20 +25,6 @@ export const easternDay = (t = new Date()) => easternMidnight(t).toISOString().s
 
 // ── Drafts played today ─────────────────────────────────────────
 
-export async function loadDraftsToday(db: SupabaseClient): Promise<number | null> {
-  const now = new Date();
-  const inEastern = new Date(now.toLocaleString("en-US", { timeZone: "America/New_York" }));
-  const todayStart = easternMidnight(now);
-  const { count: total } = await db
-    .from("games")
-    .select("id", { count: "exact", head: true })
-    .gte("played_at", todayStart.toISOString());
-  if (total === null) return null;
-  // Baseline padding: starts at 35 at midnight ET, adds ~4 per hour.
-  const hourOfDay = inEastern.getHours() + inEastern.getMinutes() / 60;
-  return total + Math.round(35 + hourOfDay * 4);
-}
-
 // ── Featured GM ─────────────────────────────────────────────────
 
 export interface FeaturedGm {
@@ -63,7 +49,7 @@ export async function loadFeaturedGm(db: SupabaseClient): Promise<FeaturedGm | n
   const dailyId = dailyTheme(new Date(today.getTime() - 12 * 3600_000)).theme.id;
   const { data } = await db
     .from("games")
-    .select("user_id, user_won, user_avg_rating, category, challenge_week")
+    .select("user_id, user_won, user_avg_rating, user_final_rating, mode, category, challenge_week")
     .gte("played_at", yesterday.toISOString())
     .lt("played_at", today.toISOString())
     .limit(10000);
@@ -76,8 +62,9 @@ export async function loadFeaturedGm(db: SupabaseClient): Promise<FeaturedGm | n
     else r.losses++;
     r.best = Math.max(r.best, Number(g.user_avg_rating) || 0);
     byUser.set(uid, r);
-    if (g.user_won && !g.challenge_week && g.category === dailyId) {
-      const rating = Number(g.user_avg_rating) || 0;
+    // The Daily Draft's winner, by the same rule as its standings (loadDailyBoard).
+    if (g.user_won && !g.challenge_week && g.mode === "cpu" && g.category === dailyId) {
+      const rating = finalTeamScore(g);
       if (!dailyTop || rating > dailyTop.rating) dailyTop = { userId: uid, rating };
     }
   }
@@ -115,6 +102,9 @@ export interface DailyEntry {
   gameId: string;
 }
 
+/** A game's final team score (chemistry in), as its results screen shows it; older games saved only the average. */
+const finalTeamScore = (r: Record<string, unknown>): number => Number(r.user_final_rating ?? r.user_avg_rating) || 0;
+
 /** Every winner of one day's Daily Draft, best team first (fillers only where real GMs haven't reached). */
 export async function loadDailyBoard(
   db: SupabaseClient,
@@ -123,18 +113,28 @@ export async function loadDailyBoard(
 ): Promise<DailyEntry[]> {
   let q = db
     .from("games")
-    .select("id, user_id, user_avg_rating, series_result, user_won, profiles!inner(display_name, avatar_url, gm_title)")
+    .select(
+      "id, user_id, user_avg_rating, user_final_rating, series_result, user_won, profiles!inner(display_name, avatar_url, gm_title)",
+    )
     .eq("category", day.themeId)
+    // The Daily Draft itself, not a Gauntlet round or head-to-head game that drew the same pool.
+    .eq("mode", "cpu")
     .eq("user_won", true)
     .is("challenge_week", null)
     .gte("played_at", day.from.toISOString());
   if (day.to) q = q.lt("played_at", day.to.toISOString());
-  const { data } = await q.order("user_avg_rating", { ascending: false }).limit(40);
+  const { data } = await q
+    .order("user_final_rating", { ascending: false, nullsFirst: false })
+    .order("user_avg_rating", { ascending: false })
+    .limit(40);
   if (!data) return [];
+  // Re-sorted on the score shown, for any older game that saved only the average.
+  const rows = (data as Record<string, unknown>[])
+    .map((r) => ({ r, score: finalTeamScore(r) }))
+    .sort((a, b) => b.score - a.score);
   const seen = new Set<string>();
   const top: DailyEntry[] = [];
-  for (const row of data as unknown[]) {
-    const r = row as Record<string, unknown>;
+  for (const { r, score } of rows) {
     const uid = r.user_id as string;
     if (seen.has(uid)) continue;
     seen.add(uid);
@@ -144,7 +144,7 @@ export async function loadDailyBoard(
       displayName: cleanFillerName(uid, (profile?.display_name as string) ?? "GM"),
       avatarUrl: (profile?.avatar_url as string) ?? null,
       gmTitle: (profile?.gm_title as string) ?? null,
-      avgRating: r.user_avg_rating as number,
+      avgRating: score,
       seriesResult: r.series_result as string,
       userWon: Boolean(r.user_won),
       gameId: r.id as string,
@@ -178,11 +178,18 @@ export async function loadFranchiseTable(db: SupabaseClient, month = franchiseMo
   if (error) return null;
   const shown = new Map<string, number>();
   for (const c of checkins ?? []) shown.set(c.user_id as string, (shown.get(c.user_id as string) ?? 0) + 1);
-  return ((data ?? []) as { user_id: string; roster: { player_id: number }[]; spent: number; joined_day: number }[])
+  return (
+    (data ?? []) as {
+      user_id: string;
+      roster: { player_id: number; season?: number }[];
+      spent: number;
+      joined_day: number;
+    }[]
+  )
     .map((t) => ({
       id: t.user_id,
       score: franchiseScore(
-        (t.roster ?? []).map((l) => franchisePlayer(l.player_id)).filter((p): p is Player => !!p),
+        (t.roster ?? []).map((l) => franchisePlayer(l.player_id, l.season)).filter((p): p is Player => !!p),
         franchiseMoney(t.joined_day, shown.get(t.user_id) ?? 1, t.spent),
       ),
     }))
@@ -205,7 +212,6 @@ export async function fetchFranchiseTable(): Promise<ScoredTeam[] | null> {
 export interface HomeSeed {
   /** The Eastern day it was built for. */
   day: string;
-  draftsToday: number | null;
   featured: FeaturedGm | null | undefined;
   daily: { themeId: string; rows: DailyEntry[] } | null;
   weekly: { week: string; rows: ChallengeStandingRow[] } | null;
@@ -219,8 +225,7 @@ export async function loadHomeSeed(db: SupabaseClient, paidDaily: number, timeou
   const daily = todaysDaily();
   const week = currentChallenge(new Date()).week;
   const month = franchiseMonth();
-  const [draftsToday, featured, dailyRows, weekly, franchise] = await Promise.all([
-    within(loadDraftsToday(db)),
+  const [featured, dailyRows, weekly, franchise] = await Promise.all([
     within(loadFeaturedGm(db)),
     within(loadDailyBoard(db, daily, paidDaily)),
     within(fetchChallengeStandings(db, week)),
@@ -228,7 +233,6 @@ export async function loadHomeSeed(db: SupabaseClient, paidDaily: number, timeou
   ]);
   return {
     day: easternDay(),
-    draftsToday: draftsToday ?? null,
     featured,
     daily: dailyRows ? { themeId: daily.themeId, rows: dailyRows } : null,
     weekly: weekly && weekly.ok ? { week, rows: weekly.rows } : null,

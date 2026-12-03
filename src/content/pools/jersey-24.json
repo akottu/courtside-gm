@@ -1,6 +1,6 @@
 [
   {
-    "entryId": "kobe-bryant-lakers-jersey-24",
+    "entryId": "kobe-bryant-lakers-2009-jersey-24",
     "playerId": 12,
     "name": "Kobe Bryant",
     "number": 24,
@@ -12,18 +12,19 @@
     "teams": [
       "Lakers"
     ],
-    "rating": 95,
+    "rating": 97,
     "accolades": [
-      "5x Champion",
       "MVP",
-      "2x Finals MVP"
+      "4x Champion",
+      "Finals MVP"
     ],
     "country": "USA",
-    "rings": 5,
-    "draftYear": 1996
+    "rings": 4,
+    "draftYear": null,
+    "season": 2009
   },
   {
-    "entryId": "rick-barry-warriors-jersey-24",
+    "entryId": "rick-barry-warriors-1975-jersey-24",
     "playerId": 94,
     "name": "Rick Barry",
     "number": 24,
@@ -34,111 +35,82 @@
     "team": "Warriors",
     "teams": [
       "Warriors",
-      "Nets"
+      "Oaks",
+      "Capitols",
+      "Nets",
+      "Rockets"
     ],
-    "rating": 85,
+    "rating": 96,
+    "accolades": [
+      "2x Champion",
+      "Finals MVP",
+      "Scoring Champ"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1975
+  },
+  {
+    "entryId": "moses-malone-rockets-1982-jersey-24",
+    "playerId": 32,
+    "name": "Moses Malone",
+    "number": 24,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1990s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Stars",
+      "Spirits",
+      "76ers",
+      "Bullets",
+      "Hawks",
+      "Bucks",
+      "Spurs"
+    ],
+    "rating": 93,
+    "accolades": [
+      "2x MVP",
+      "4x All-NBA",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1982
+  },
+  {
+    "entryId": "dennis-johnson-supersonics-1979-jersey-24",
+    "playerId": 321,
+    "name": "Dennis Johnson",
+    "number": 24,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1970s-1990s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Suns",
+      "Celtics"
+    ],
+    "rating": 92,
     "accolades": [
       "Champion",
-      "Finals MVP"
+      "Finals MVP",
+      "All-Star"
     ],
     "country": "USA",
     "rings": 1,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1979
   },
   {
-    "entryId": "andre-miller-cavaliers-jersey-24",
-    "playerId": 135,
-    "name": "Andre Miller",
-    "number": 24,
-    "positions": [
-      "PG"
-    ],
-    "era": "1990s-2010s",
-    "team": "Cavaliers",
-    "teams": [
-      "Cavaliers",
-      "Clippers",
-      "Nuggets",
-      "76ers"
-    ],
-    "rating": 76,
-    "accolades": [
-      "Steady Playmaker"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "buddy-hield-kings-jersey-24",
-    "playerId": 150,
-    "name": "Buddy Hield",
-    "number": 24,
-    "positions": [
-      "SG"
-    ],
-    "era": "2010s-2020s",
-    "team": "Kings",
-    "teams": [
-      "Kings",
-      "76ers",
-      "Pacers"
-    ],
-    "rating": 77,
-    "accolades": [
-      "3PT Specialist"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "jan-vesely-wizards-jersey-24",
-    "playerId": 206,
-    "name": "Jan Vesely",
-    "number": 24,
-    "positions": [
-      "PF"
-    ],
-    "era": "2010s",
-    "team": "Wizards",
-    "teams": [
-      "Wizards",
-      "Nuggets"
-    ],
-    "rating": 48,
-    "accolades": [
-      "#6 Pick, 2011",
-      "Infamous Airball Dunk"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "tyrus-thomas-bulls-jersey-24",
-    "playerId": 232,
-    "name": "Tyrus Thomas",
-    "number": 24,
-    "positions": [
-      "PF"
-    ],
-    "era": "2000s-2010s",
-    "team": "Bulls",
-    "teams": [
-      "Bulls",
-      "Bobcats"
-    ],
-    "rating": 64,
-    "accolades": [
-      "#4 Pick, 2006"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "sam-jones-celtics-jersey-24",
+    "entryId": "sam-jones-celtics-1966-jersey-24",
     "playerId": 263,
     "name": "Sam Jones",
     "number": 24,
@@ -150,90 +122,25 @@
     "teams": [
       "Celtics"
     ],
-    "rating": 82,
+    "rating": 92,
     "accolades": [
-      "10x Champion",
-      "5x All-Star"
+      "8x Champion",
+      "2x All-NBA",
+      "4x All-Star"
     ],
     "country": "USA",
-    "rings": 10,
-    "draftYear": null
+    "rings": 8,
+    "draftYear": null,
+    "season": 1966
   },
   {
-    "entryId": "walker-kessler-jazz-jersey-24",
-    "playerId": 307,
-    "name": "Walker Kessler",
-    "number": 24,
-    "positions": [
-      "C"
-    ],
-    "era": "2020s",
-    "team": "Jazz",
-    "teams": [
-      "Jazz"
-    ],
-    "rating": 80,
-    "accolades": [
-      "Blocks Leader"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "cam-thomas-nets-jersey-24",
-    "playerId": 308,
-    "name": "Cam Thomas",
-    "number": 24,
-    "positions": [
-      "SG",
-      "PG"
-    ],
-    "era": "2020s",
-    "team": "Nets",
-    "teams": [
-      "Nets"
-    ],
-    "rating": 79,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "spencer-haywood-supersonics-jersey-24",
-    "playerId": 343,
-    "name": "Spencer Haywood",
-    "number": 24,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "1970s",
-    "team": "SuperSonics",
-    "teams": [
-      "SuperSonics",
-      "Knicks",
-      "Lakers"
-    ],
-    "rating": 83,
-    "accolades": [
-      "4x All-Star",
-      "ABA MVP",
-      "All-NBA"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null
-  },
-  {
-    "entryId": "bobby-jones-nuggets-jersey-24",
+    "entryId": "bobby-jones-nuggets-1978-jersey-24",
     "playerId": 347,
     "name": "Bobby Jones",
     "number": 24,
     "positions": [
-      "SF",
-      "PF"
+      "PF",
+      "SF"
     ],
     "era": "1970s-1980s",
     "team": "Nuggets",
@@ -241,193 +148,79 @@
       "Nuggets",
       "76ers"
     ],
-    "rating": 80,
+    "rating": 91,
     "accolades": [
-      "5x All-Star",
-      "6th Man Award",
-      "1x Champion"
+      "All-ABA",
+      "3x All-Star",
+      "4x All-Defense"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1978
   },
   {
-    "entryId": "bill-bradley-knicks-jersey-24",
-    "playerId": 349,
-    "name": "Bill Bradley",
-    "number": 24,
-    "positions": [
-      "SF"
-    ],
-    "era": "1960s-1970s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks"
-    ],
-    "rating": 78,
-    "accolades": [
-      "2x Champion",
-      "Olympic Gold"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "tom-chambers-suns-jersey-24",
-    "playerId": 359,
-    "name": "Tom Chambers",
-    "number": 24,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "1980s-1990s",
-    "team": "Suns",
-    "teams": [
-      "Suns",
-      "SuperSonics",
-      "Clippers"
-    ],
-    "rating": 80,
-    "accolades": [
-      "4x All-Star",
-      "All-Star MVP"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "jamal-mashburn-mavericks-jersey-24",
-    "playerId": 364,
-    "name": "Jamal Mashburn",
+    "entryId": "paul-george-pacers-2014-jersey-24",
+    "playerId": 68,
+    "name": "Paul George",
     "number": 24,
     "positions": [
       "SF",
-      "SG"
-    ],
-    "era": "1990s-2000s",
-    "team": "Mavericks",
-    "teams": [
-      "Mavericks",
-      "Heat",
-      "Hornets"
-    ],
-    "rating": 78,
-    "accolades": [
-      "All-Star",
-      "20+ PPG scorer"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "antonio-mcdyess-nuggets-jersey-24",
-    "playerId": 373,
-    "name": "Antonio McDyess",
-    "number": 24,
-    "positions": [
+      "SG",
       "PF"
     ],
-    "era": "1990s-2000s",
-    "team": "Nuggets",
+    "era": "2010s-2020s",
+    "team": "Pacers",
     "teams": [
-      "Nuggets",
-      "Suns",
+      "Pacers",
+      "Thunder",
+      "Clippers",
+      "76ers",
+      "Celtics"
+    ],
+    "rating": 91,
+    "accolades": [
+      "2x All-NBA",
+      "Most Improved",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2014
+  },
+  {
+    "entryId": "spencer-haywood-rockets-1970-jersey-24",
+    "playerId": 343,
+    "name": "Spencer Haywood",
+    "number": 24,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "SuperSonics",
       "Knicks",
-      "Pistons",
-      "Spurs"
-    ],
-    "rating": 79,
-    "accolades": [
-      "2x All-Star",
-      "Athletic big man"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "tom-gugliotta-bullets-jersey-24",
-    "playerId": 376,
-    "name": "Tom Gugliotta",
-    "number": 24,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "1990s-2000s",
-    "team": "Bullets",
-    "teams": [
-      "Bullets",
-      "Timberwolves",
-      "Suns",
       "Jazz",
-      "Celtics",
-      "Hawks"
+      "Lakers",
+      "Bullets"
     ],
-    "rating": 77,
+    "rating": 90,
     "accolades": [
-      "All-Star",
-      "20/10 season"
+      "ABA MVP",
+      "All-ABA",
+      "Rookie of the Year"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1970
   },
   {
-    "entryId": "brian-scalabrine-nets-jersey-24",
-    "playerId": 402,
-    "name": "Brian Scalabrine",
-    "number": 24,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "2000s-2010s",
-    "team": "Nets",
-    "teams": [
-      "Nets",
-      "Celtics",
-      "Bulls"
-    ],
-    "rating": 55,
-    "accolades": [
-      "Champion",
-      "White Mamba",
-      "GOAT of memes"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null
-  },
-  {
-    "entryId": "brandon-miller-hornets-jersey-24",
-    "playerId": 330,
-    "name": "Brandon Miller",
-    "number": 24,
-    "positions": [
-      "SF",
-      "SG"
-    ],
-    "era": "2020s",
-    "team": "Hornets",
-    "teams": [
-      "Hornets"
-    ],
-    "rating": 75,
-    "accolades": [
-      "#2 Pick 2023",
-      "Smooth scorer"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "mark-aguirre-mavericks-jersey-24",
+    "entryId": "mark-aguirre-mavericks-1988-jersey-24",
     "playerId": 425,
     "name": "Mark Aguirre",
     "number": 24,
@@ -442,172 +235,121 @@
       "Pistons",
       "Clippers"
     ],
-    "rating": 82,
+    "rating": 89,
     "accolades": [
-      "3x All-Star",
-      "2x Champion",
-      "Bad Boy Piston"
-    ],
-    "country": "USA",
-    "rings": 2,
-    "draftYear": null
-  },
-  {
-    "entryId": "jeff-malone-bullets-jersey-24",
-    "playerId": 427,
-    "name": "Jeff Malone",
-    "number": 24,
-    "positions": [
-      "SG"
-    ],
-    "era": "1980s-1990s",
-    "team": "Bullets",
-    "teams": [
-      "Bullets",
-      "Jazz",
-      "76ers",
-      "Heat"
-    ],
-    "rating": 78,
-    "accolades": [
-      "2x All-Star",
-      "Pure scorer"
+      "3x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1988
   },
   {
-    "entryId": "norman-powell-raptors-jersey-24",
-    "playerId": 377,
-    "name": "Norman Powell",
-    "number": 24,
-    "positions": [
-      "SG",
-      "SF"
-    ],
-    "era": "2010s-2020s",
-    "team": "Raptors",
-    "teams": [
-      "Raptors",
-      "Trail Blazers",
-      "Clippers"
-    ],
-    "rating": 79,
-    "accolades": [
-      "Champion",
-      "Playoff performer",
-      "Microwave scorer"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null
-  },
-  {
-    "entryId": "mason-plumlee-nets-jersey-24",
-    "playerId": 457,
-    "name": "Mason Plumlee",
-    "number": 24,
-    "positions": [
-      "C"
-    ],
-    "era": "2010s-2020s",
-    "team": "Nets",
-    "teams": [
-      "Nets",
-      "Trail Blazers",
-      "Nuggets",
-      "Pistons",
-      "Hornets",
-      "Clippers"
-    ],
-    "rating": 72,
-    "accolades": [
-      "Passing center",
-      "Plumlee brother",
-      "Surprisingly crafty"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "bobby-jackson-timberwolves-jersey-24",
-    "playerId": 494,
-    "name": "Bobby Jackson",
+    "entryId": "world-b-free-clippers-1979-jersey-24",
+    "playerId": 143,
+    "name": "World B. Free",
     "number": 24,
     "positions": [
       "PG",
       "SG"
     ],
-    "era": "1990s-2000s",
-    "team": "Timberwolves",
+    "era": "1970s-1980s",
+    "team": "Clippers",
     "teams": [
-      "Timberwolves",
-      "Kings",
-      "Rockets",
-      "Bucks"
+      "Clippers",
+      "76ers",
+      "Warriors",
+      "Cavaliers",
+      "Rockets"
     ],
-    "rating": 76,
+    "rating": 89,
     "accolades": [
-      "Sixth Man of the Year",
-      "Kings fan favorite"
+      "All-NBA"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1979
   },
   {
-    "entryId": "dillon-brooks-grizzlies-jersey-24",
-    "playerId": 324,
-    "name": "Dillon Brooks",
+    "entryId": "andre-miller-cavaliers-2002-jersey-24",
+    "playerId": 135,
+    "name": "Andre Miller",
     "number": 24,
     "positions": [
-      "SF",
-      "SG"
+      "PG"
     ],
-    "era": "2010s-2020s",
-    "team": "Grizzlies",
+    "era": "2000s-2010s",
+    "team": "Cavaliers",
     "teams": [
-      "Grizzlies",
-      "Rockets"
+      "Cavaliers",
+      "Clippers",
+      "Nuggets",
+      "76ers",
+      "Trail Blazers",
+      "Wizards",
+      "Timberwolves"
     ],
-    "rating": 75,
-    "accolades": [
-      "Villain energy",
-      "Trash talker",
-      "Physical defender"
-    ],
-    "country": "Canada",
+    "rating": 88,
+    "accolades": [],
+    "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2002
   },
   {
-    "entryId": "tom-heinsohn-celtics-jersey-24",
-    "playerId": 329,
-    "name": "Tom Heinsohn",
-    "number": 15,
+    "entryId": "paul-millsap-jazz-2012-jersey-24",
+    "playerId": 3916,
+    "name": "Paul Millsap",
+    "number": 24,
     "positions": [
       "PF"
     ],
-    "era": "1950s-1960s",
-    "team": "Celtics",
+    "era": "2000s-2020s",
+    "team": "Jazz",
     "teams": [
-      "Celtics"
+      "Jazz",
+      "Hawks",
+      "Nuggets",
+      "Nets"
     ],
-    "rating": 82,
-    "accolades": [
-      "8x Champion",
-      "6x All-Star",
-      "HOF"
-    ],
+    "rating": 88,
+    "accolades": [],
     "country": "USA",
-    "rings": 8,
-    "draftYear": null
+    "rings": 0,
+    "draftYear": 2006,
+    "season": 2012
   },
   {
-    "entryId": "richard-jefferson-nets-jersey-24",
-    "playerId": 536,
+    "entryId": "reggie-theus-bulls-1981-jersey-24",
+    "playerId": 5200,
+    "name": "Reggie Theus",
+    "number": 24,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1970s-1990s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Kings",
+      "Hawks",
+      "Magic",
+      "Nets"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1978,
+    "season": 1981
+  },
+  {
+    "entryId": "richard-jefferson-nets-2006-jersey-24",
+    "playerId": 637,
     "name": "Richard Jefferson",
     "number": 24,
     "positions": [
@@ -625,100 +367,228 @@
       "Cavaliers",
       "Nuggets"
     ],
-    "rating": 78,
-    "accolades": [
-      "Champion"
-    ],
+    "rating": 88,
+    "accolades": [],
     "country": "USA",
-    "rings": 1,
-    "draftYear": null
+    "rings": 0,
+    "draftYear": null,
+    "season": 2006
   },
   {
-    "entryId": "lamar-odom-lakers-jersey-24",
-    "playerId": 378,
-    "name": "Lamar Odom",
+    "entryId": "tom-chambers-suns-1990-jersey-24",
+    "playerId": 359,
+    "name": "Tom Chambers",
     "number": 24,
     "positions": [
-      "SF",
+      "PF",
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Clippers",
+      "SuperSonics",
+      "Jazz",
+      "Hornets",
+      "76ers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1990
+  },
+  {
+    "entryId": "antonio-mcdyess-nuggets-2001-jersey-24",
+    "playerId": 373,
+    "name": "Antonio McDyess",
+    "number": 24,
+    "positions": [
       "PF"
     ],
-    "era": "2000s",
-    "team": "Lakers",
+    "era": "1990s-2010s",
+    "team": "Nuggets",
     "teams": [
-      "Clippers",
-      "Heat",
-      "Lakers",
-      "Mavericks"
-    ],
-    "rating": 83,
-    "accolades": [
-      "2x Champion",
-      "6MOY"
-    ],
-    "country": "USA",
-    "rings": 2,
-    "draftYear": null
-  },
-  {
-    "entryId": "andre-iguodala-sixers-jersey-24",
-    "playerId": 118,
-    "name": "Andre Iguodala",
-    "number": 24,
-    "positions": [
-      "SF",
-      "SG"
-    ],
-    "era": "2000s-2010s",
-    "team": "76ers",
-    "teams": [
-      "76ers",
       "Nuggets",
-      "Warriors",
-      "Heat"
+      "Suns",
+      "Pistons",
+      "Spurs"
     ],
-    "rating": 82,
+    "rating": 87,
     "accolades": [
-      "4x Champion",
-      "Finals MVP",
+      "All-NBA",
       "All-Star"
     ],
     "country": "USA",
-    "rings": 4,
-    "draftYear": null
+    "rings": 0,
+    "draftYear": null,
+    "season": 2001
   },
   {
-    "entryId": "kent-bazemore-hawks-jersey-24",
-    "playerId": 539,
-    "name": "Kent Bazemore",
+    "entryId": "jamal-mashburn-hornets-2003-jersey-24",
+    "playerId": 364,
+    "name": "Jamal Mashburn",
+    "number": 24,
+    "positions": [
+      "SF",
+      "PF",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Mavericks",
+      "Heat"
+    ],
+    "rating": 87,
+    "accolades": [
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2003
+  },
+  {
+    "entryId": "micheal-williams-timberwolves-1993-jersey-24",
+    "playerId": 5652,
+    "name": "Micheal Williams",
+    "number": 24,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Pistons",
+      "Hornets",
+      "Pacers",
+      "Raptors"
+    ],
+    "rating": 87,
+    "accolades": [
+      "Champion",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1988,
+    "season": 1993
+  },
+  {
+    "entryId": "jay-humphries-bucks-1991-jersey-24",
+    "playerId": 2963,
+    "name": "Jay Humphries",
+    "number": 24,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Suns",
+      "Jazz",
+      "Celtics"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1984,
+    "season": 1991
+  },
+  {
+    "entryId": "bobby-jackson-kings-2003-jersey-24",
+    "playerId": 494,
+    "name": "Bobby Jackson",
+    "number": 24,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Nuggets",
+      "Timberwolves",
+      "Grizzlies",
+      "Hornets"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Sixth Man of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2003
+  },
+  {
+    "entryId": "buddy-hield-kings-2019-jersey-24",
+    "playerId": 150,
+    "name": "Buddy Hield",
     "number": 24,
     "positions": [
       "SG",
       "SF"
     ],
-    "era": "2010s",
-    "team": "Hawks",
+    "era": "2010s-2020s",
+    "team": "Kings",
     "teams": [
-      "Warriors",
-      "Hawks",
-      "Hornets",
-      "Trail Blazers",
       "Kings",
-      "Lakers"
+      "Pacers",
+      "Warriors",
+      "Bulls"
     ],
-    "rating": 73,
-    "accolades": [
-      "Hustle Player"
-    ],
-    "country": "USA",
+    "rating": 85,
+    "accolades": [],
+    "country": "Bahamas",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2019
   },
   {
-    "entryId": "julian-champagnie-spurs-jersey-24",
-    "playerId": 388,
-    "name": "Julian Champagnie",
+    "entryId": "chris-mills-cavaliers-1997-jersey-24",
+    "playerId": 498,
+    "name": "Chris Mills",
     "number": 24,
     "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Knicks",
+      "Warriors"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1997
+  },
+  {
+    "entryId": "devin-vassell-spurs-2027-jersey-24",
+    "playerId": 557,
+    "name": "Devin Vassell",
+    "number": 24,
+    "positions": [
+      "SG",
+      "PG",
       "SF"
     ],
     "era": "2020s",
@@ -726,10 +596,186 @@
     "teams": [
       "Spurs"
     ],
-    "rating": 74,
+    "rating": 85,
     "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2027
+  },
+  {
+    "entryId": "jack-marin-bullets-1972-jersey-24",
+    "playerId": 3667,
+    "name": "Jack Marin",
+    "number": 24,
+    "positions": [
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Rockets",
+      "Braves",
+      "Bulls"
+    ],
+    "rating": 85,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1966,
+    "season": 1972
+  },
+  {
+    "entryId": "pooh-richardson-timberwolves-1992-jersey-24",
+    "playerId": 4576,
+    "name": "Pooh Richardson",
+    "number": 24,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Pacers",
+      "Clippers"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1989,
+    "season": 1992
+  },
+  {
+    "entryId": "tom-gugliotta-suns-1999-jersey-24",
+    "playerId": 376,
+    "name": "Tom Gugliotta",
+    "number": 24,
+    "positions": [
+      "PF",
+      "C",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Bullets",
+      "Timberwolves",
+      "Jazz",
+      "Hawks"
+    ],
+    "rating": 85,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1999
+  },
+  {
+    "entryId": "walker-kessler-jazz-2023-jersey-24",
+    "playerId": 307,
+    "name": "Walker Kessler",
+    "number": 24,
+    "positions": [
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Lakers"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2023
+  },
+  {
+    "entryId": "bill-bradley-knicks-1973-jersey-24",
+    "playerId": 349,
+    "name": "Bill Bradley",
+    "number": 24,
+    "positions": [
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks"
+    ],
+    "rating": 84,
+    "accolades": [
+      "2x Champion",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1973
+  },
+  {
+    "entryId": "jim-jackson-mavericks-1995-jersey-24",
+    "playerId": 3023,
+    "name": "Jim Jackson",
+    "number": 24,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "76ers",
+      "Trail Blazers",
+      "Hawks",
+      "Heat",
+      "Kings",
+      "Rockets",
+      "Suns",
+      "Lakers"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1992,
+    "season": 1995
+  },
+  {
+    "entryId": "mason-plumlee-trail-blazers-2017-jersey-24",
+    "playerId": 457,
+    "name": "Mason Plumlee",
+    "number": 24,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Nets",
+      "Nuggets",
+      "Pistons",
+      "Hornets",
+      "Clippers",
+      "Suns",
+      "Kings"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2017
   }
 ]

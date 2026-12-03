@@ -49,11 +49,15 @@ export const groupDrafts: Golden<Job> = {
 // count same-country chemistry (only that pool's results changed; checked per pool).
 // Dec 2 2026: split into four parts (same drafts; together they give the earlier
 // all-drafts digest f59af4fa…6f6fac802dfc140adb76c6e96ce9780be, checked from one play-through).
+// Dec 3 2026, merge of main: every pool rebuilt from rules as season versions (fb09a4f,
+// 4b03aa0, 51a3c78 and the pool commits after) changes all 8 pools' drafts. No rule
+// change: checked per pool, the merged code on the old pool data gives the old digests.
+// All drafts: e19737a6…1dd661449.
 export const GROUP_DRAFT_DIGESTS = [
-  "f6b9835a39582787e7edb02fb1904139f4495e979aa803fb9aab7d2b69844282",
-  "0726ea6f05799f043447d946637df89a707b28d1fb9419a6afb1bf83c7fff572",
-  "cd1a924f5e82f454fbeb49b278494d277a8e66cbc846340da246d5d9aaefe0fc",
-  "ab072cdd0b5cdfaa8e6fc651616972aaf4d541ac77001d4f2fce5da7651a2a07",
+  "a9de9a3669fffd5efc5a0c44f5e2f56cb2c7fba5a2530cb9db9346b70873e5b7",
+  "3161f75f489566d4eceb36e5bfca641dd08e7b40d8b038b0e4955f5e532a21bd",
+  "1c29d706cba3d79c68590fc2a5009e633d5eb9c0639a686eb5ee97d96b23005e",
+  "f63ece33a077521439050d0ab868399ebbd12e194c2c7f06ea8ebaa97d14cde0",
 ];
 
 if (require.main === module) goldenMain(groupDrafts, "group drafts");

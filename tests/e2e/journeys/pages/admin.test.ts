@@ -30,8 +30,6 @@ async function asAdmin(path: string, body: (jp: Awaited<ReturnType<typeof signed
   }
 }
 
-const STALE = "violations.md: GET API routes serve cached database reads (Next fetch cache)";
-
 test("/admin/activity shows an admin the feed of saved games", async () => {
   await asAdmin("/admin/activity", async (jp) => {
     await jp.page.getByRole("heading", { level: 1, name: "Recent activity" }).waitFor();
@@ -40,24 +38,28 @@ test("/admin/activity shows an admin the feed of saved games", async () => {
   });
 });
 
-test("/admin/activity shows an admin the game a player just saved", { todo: STALE }, async () => {
+test("/admin/activity shows an admin the game a player just saved", async () => {
   const name = uniqueName("Active GM");
   const owner = await localProfileNamed(name);
-  // A Story Mode game, and the feed narrowed to Story Mode, so other runs'
-  // games can't push this one off the first page. Today the route's database
-  // reads are cached by URL, so the feed is whatever it was on its first load.
-  await savedGameOf(owner, { mode: "career" });
+  // A Story Mode feed, read once before the game is saved and again (Refresh)
+  // after: the second read is the same request, so it must come from the database, not
+  // from Next's fetch cache. Narrowed to Story Mode so other runs' games can't
+  // push this one off the first page.
   await asAdmin("/admin/activity", async (jp) => {
     jp.page.setDefaultTimeout(20_000);
     await jp.page.getByRole("heading", { level: 1, name: "Recent activity" }).waitFor();
-    // The first page of the feed has loaded (so the page is live) before the filter changes.
     await jp.page.getByRole("region", { name: "Games" }).getByRole("listitem").first().waitFor();
+    const storyFeed = jp.page.waitForResponse((r) => r.url().includes("/api/admin/activity") && r.ok());
     await jp.page.getByRole("combobox", { name: "Mode" }).selectOption({ label: "Story Mode" });
+    await storyFeed;
+    assert.equal(await jp.page.getByRole("region", { name: "Games" }).getByText(name).count(), 0);
+    await savedGameOf(owner, { mode: "career" });
+    await jp.page.getByRole("button", { name: "Refresh" }).click();
     await jp.page.getByRole("region", { name: "Games" }).getByText(name).waitFor();
   });
 });
 
-test("/admin/activity refuses a player once they're removed from the admins", { todo: STALE }, async () => {
+test("/admin/activity refuses a player once they're removed from the admins", async () => {
   const jp = await signedInPage(browser(), "Former Admin");
   await makeAdmin(playerId(jp));
   try {
@@ -66,7 +68,7 @@ test("/admin/activity refuses a player once they're removed from the admins", { 
   } finally {
     await removeAdmin(playerId(jp));
   }
-  // Today the admins lookup is cached, so the removed admin still gets the feed.
+  // The admins lookup is read fresh, so the removed admin is refused on the next load.
   jp.page.setDefaultTimeout(20_000);
   await jp.page.reload();
   await jp.page.getByText("Not an admin.").waitFor();

@@ -1,13 +1,13 @@
 [
   {
-    "entryId": "michael-jordan-bulls-bulls-legends",
+    "entryId": "michael-jordan-bulls-1991-bulls-legends",
     "playerId": 1,
     "name": "Michael Jordan",
     "number": 23,
     "positions": [
       "SG"
     ],
-    "era": "1980s-1990s",
+    "era": "1980s-2000s",
     "team": "Bulls",
     "teams": [
       "Bulls",
@@ -15,17 +15,17 @@
     ],
     "rating": 99,
     "accolades": [
-      "6x Champion",
-      "5x MVP",
-      "6x Finals MVP",
-      "10x Scoring Champ"
+      "2x MVP",
+      "Champion",
+      "Finals MVP"
     ],
     "country": "USA",
-    "rings": 6,
-    "draftYear": 1984
+    "rings": 1,
+    "draftYear": 1984,
+    "season": 1991
   },
   {
-    "entryId": "scottie-pippen-bulls-bulls-legends",
+    "entryId": "scottie-pippen-bulls-1996-bulls-legends",
     "playerId": 28,
     "name": "Scottie Pippen",
     "number": 33,
@@ -33,70 +33,112 @@
       "SF",
       "PG"
     ],
-    "era": "1980s-1990s",
-    "team": "Bulls",
-    "teams": [
-      "Bulls"
-    ],
-    "rating": 89,
-    "accolades": [
-      "6x Champion",
-      "Defensive POY"
-    ],
-    "country": "USA",
-    "rings": 6,
-    "draftYear": null
-  },
-  {
-    "entryId": "elton-brand-bulls-bulls-legends",
-    "playerId": 79,
-    "name": "Elton Brand",
-    "number": 42,
-    "positions": [
-      "PF"
-    ],
-    "era": "1990s-2010s",
+    "era": "1980s-2000s",
     "team": "Bulls",
     "teams": [
       "Bulls",
-      "Clippers",
-      "76ers"
+      "Rockets",
+      "Trail Blazers"
     ],
-    "rating": 80,
+    "rating": 95,
     "accolades": [
-      "2x All-Star",
+      "4x Champion",
+      "5x All-NBA",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 4,
+    "draftYear": null,
+    "season": 1996
+  },
+  {
+    "entryId": "derrick-rose-bulls-2011-bulls-legends",
+    "playerId": 337,
+    "name": "Derrick Rose",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Knicks",
+      "Cavaliers",
+      "Timberwolves",
+      "Pistons",
+      "Grizzlies"
+    ],
+    "rating": 94,
+    "accolades": [
+      "MVP",
+      "All-NBA",
       "Rookie of the Year"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": 2008,
+    "season": 2011
   },
   {
-    "entryId": "nate-thurmond-warriors-bulls-legends",
-    "playerId": 95,
-    "name": "Nate Thurmond",
-    "number": 42,
+    "entryId": "joakim-noah-bulls-2014-bulls-legends",
+    "playerId": 4127,
+    "name": "Joakim Noah",
+    "number": 13,
     "positions": [
       "C"
     ],
-    "era": "1960s-1970s",
+    "era": "2000s-2020s",
     "team": "Bulls",
     "teams": [
-      "Warriors",
       "Bulls",
-      "Cavaliers"
+      "Knicks",
+      "Grizzlies",
+      "Clippers"
     ],
-    "rating": 82,
+    "rating": 92,
     "accolades": [
-      "7x All-Star",
-      "Shot Blocker"
+      "DPOY",
+      "All-NBA",
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": 2007,
+    "season": 2014
   },
   {
-    "entryId": "artis-gilmore-bulls-bulls-legends",
+    "entryId": "jimmy-butler-bulls-2015-bulls-legends",
+    "playerId": 174,
+    "name": "Jimmy Butler",
+    "number": 21,
+    "positions": [
+      "SG",
+      "SF",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Timberwolves",
+      "76ers",
+      "Heat",
+      "Warriors"
+    ],
+    "rating": 91,
+    "accolades": [
+      "Most Improved",
+      "All-Star",
+      "2x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2015
+  },
+  {
+    "entryId": "artis-gilmore-bulls-1978-bulls-legends",
     "playerId": 96,
     "name": "Artis Gilmore",
     "number": 53,
@@ -107,602 +149,23 @@
     "team": "Bulls",
     "teams": [
       "Bulls",
-      "Spurs"
-    ],
-    "rating": 82,
-    "accolades": [
-      "11x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "demar-derozan-raptors-bulls-legends",
-    "playerId": 107,
-    "name": "DeMar DeRozan",
-    "number": 11,
-    "positions": [
-      "SG",
-      "SF"
-    ],
-    "era": "2010s-2020s",
-    "team": "Bulls",
-    "teams": [
-      "Raptors",
+      "Colonels",
       "Spurs",
-      "Bulls",
-      "Kings"
+      "Celtics"
     ],
-    "rating": 83,
-    "accolades": [
-      "6x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "zach-lavine-timberwolves-bulls-legends",
-    "playerId": 108,
-    "name": "Zach LaVine",
-    "number": 8,
-    "positions": [
-      "SG"
-    ],
-    "era": "2010s-2020s",
-    "team": "Bulls",
-    "teams": [
-      "Timberwolves",
-      "Bulls"
-    ],
-    "rating": 82,
-    "accolades": [
-      "2x All-Star",
-      "Dunk Champion"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "luol-deng-bulls-bulls-legends",
-    "playerId": 117,
-    "name": "Luol Deng",
-    "number": 9,
-    "positions": [
-      "SF"
-    ],
-    "era": "2000s-2010s",
-    "team": "Bulls",
-    "teams": [
-      "Bulls",
-      "Heat",
-      "Lakers"
-    ],
-    "rating": 76,
-    "accolades": [
-      "2x All-Star",
-      "All-Defense"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "nikola-vucevic-magic-bulls-legends",
-    "playerId": 119,
-    "name": "Nikola Vucevic",
-    "number": 9,
-    "positions": [
-      "C"
-    ],
-    "era": "2010s-2020s",
-    "team": "Bulls",
-    "teams": [
-      "Magic",
-      "Bulls"
-    ],
-    "rating": 78,
-    "accolades": [
-      "2x All-Star"
-    ],
-    "country": "Montenegro",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "jamal-crawford-bulls-bulls-legends",
-    "playerId": 125,
-    "name": "Jamal Crawford",
-    "number": 11,
-    "positions": [
-      "SG"
-    ],
-    "era": "2000s-2010s",
-    "team": "Bulls",
-    "teams": [
-      "Bulls",
-      "Knicks",
-      "Hawks",
-      "Clippers"
-    ],
-    "rating": 76,
-    "accolades": [
-      "3x 6th Man of the Year"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "nate-robinson-knicks-bulls-legends",
-    "playerId": 126,
-    "name": "Nate Robinson",
-    "number": 4,
-    "positions": [
-      "PG"
-    ],
-    "era": "2000s-2010s",
-    "team": "Bulls",
-    "teams": [
-      "Knicks",
-      "Celtics",
-      "Bulls"
-    ],
-    "rating": 73,
-    "accolades": [
-      "3x Dunk Champion"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "metta-world-peace-bulls-bulls-legends",
-    "playerId": 132,
-    "name": "Metta World Peace",
-    "number": 37,
-    "positions": [
-      "SF"
-    ],
-    "era": "1990s-2010s",
-    "team": "Bulls",
-    "teams": [
-      "Bulls",
-      "Pacers",
-      "Kings",
-      "Lakers"
-    ],
-    "rating": 76,
+    "rating": 90,
     "accolades": [
       "Champion",
-      "Defensive POY"
+      "ABA MVP",
+      "5x All-ABA"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 1978
   },
   {
-    "entryId": "ben-gordon-bulls-bulls-legends",
-    "playerId": 134,
-    "name": "Ben Gordon",
-    "number": 7,
-    "positions": [
-      "SG"
-    ],
-    "era": "2000s-2010s",
-    "team": "Bulls",
-    "teams": [
-      "Bulls",
-      "Pistons"
-    ],
-    "rating": 76,
-    "accolades": [
-      "6th Man of the Year"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "otto-porter-jr-wizards-bulls-legends",
-    "playerId": 154,
-    "name": "Otto Porter Jr.",
-    "number": 22,
-    "positions": [
-      "SF"
-    ],
-    "era": "2010s-2020s",
-    "team": "Bulls",
-    "teams": [
-      "Wizards",
-      "Bulls",
-      "Warriors"
-    ],
-    "rating": 74,
-    "accolades": [
-      "Champion",
-      "3-and-D"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "jimmy-butler-heat-bulls-legends",
-    "playerId": 174,
-    "name": "Jimmy Butler",
-    "number": 22,
-    "positions": [
-      "SF"
-    ],
-    "era": "2010s-2020s",
-    "team": "Bulls",
-    "teams": [
-      "Heat",
-      "Bulls",
-      "Timberwolves",
-      "76ers"
-    ],
-    "rating": 86,
-    "accolades": [
-      "6x All-Star",
-      "Playoff Riser"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "dennis-rodman-bulls-bulls-legends",
-    "playerId": 183,
-    "name": "Dennis Rodman",
-    "number": 91,
-    "positions": [
-      "PF"
-    ],
-    "era": "1980s-1990s",
-    "team": "Bulls",
-    "teams": [
-      "Bulls",
-      "Pistons",
-      "Spurs"
-    ],
-    "rating": 84,
-    "accolades": [
-      "5x Champion",
-      "2x Defensive POY",
-      "7x Rebounding Champ"
-    ],
-    "country": "USA",
-    "rings": 5,
-    "draftYear": null
-  },
-  {
-    "entryId": "pau-gasol-lakers-bulls-legends",
-    "playerId": 185,
-    "name": "Pau Gasol",
-    "number": 16,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "2000s-2010s",
-    "team": "Bulls",
-    "teams": [
-      "Lakers",
-      "Grizzlies",
-      "Bulls",
-      "Spurs"
-    ],
-    "rating": 82,
-    "accolades": [
-      "2x Champion",
-      "6x All-Star"
-    ],
-    "country": "Spain",
-    "rings": 2,
-    "draftYear": null
-  },
-  {
-    "entryId": "toni-kukoc-bulls-bulls-legends",
-    "playerId": 194,
-    "name": "Toni Kukoc",
-    "number": 7,
-    "positions": [
-      "SF"
-    ],
-    "era": "1990s-2000s",
-    "team": "Bulls",
-    "teams": [
-      "Bulls"
-    ],
-    "rating": 80,
-    "accolades": [
-      "3x Champion",
-      "6th Man of the Year"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "nikola-mirotic-bulls-bulls-legends",
-    "playerId": 202,
-    "name": "Nikola Mirotic",
-    "number": 44,
-    "positions": [
-      "PF"
-    ],
-    "era": "2010s-2020s",
-    "team": "Bulls",
-    "teams": [
-      "Bulls",
-      "Pelicans"
-    ],
-    "rating": 74,
-    "accolades": [
-      "Stretch Four"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "marcus-fizer-bulls-bulls-legends",
-    "playerId": 216,
-    "name": "Marcus Fizer",
-    "number": 10,
-    "positions": [
-      "PF"
-    ],
-    "era": "2000s",
-    "team": "Bulls",
-    "teams": [
-      "Bulls",
-      "Hawks"
-    ],
-    "rating": 66,
-    "accolades": [
-      "#4 Pick, 2000"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "tyrus-thomas-bulls-bulls-legends",
-    "playerId": 232,
-    "name": "Tyrus Thomas",
-    "number": 24,
-    "positions": [
-      "PF"
-    ],
-    "era": "2000s-2010s",
-    "team": "Bulls",
-    "teams": [
-      "Bulls",
-      "Bobcats"
-    ],
-    "rating": 64,
-    "accolades": [
-      "#4 Pick, 2006"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "jay-williams-bulls-bulls-legends",
-    "playerId": 235,
-    "name": "Jay Williams",
-    "number": 22,
-    "positions": [
-      "PG"
-    ],
-    "era": "2000s",
-    "team": "Bulls",
-    "teams": [
-      "Bulls"
-    ],
-    "rating": 50,
-    "accolades": [
-      "#2 Pick, 2002",
-      "Career Cut Short by Motorcycle Accident"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "kirk-haston-bulls-bulls-legends",
-    "playerId": 236,
-    "name": "Kirk Haston",
-    "number": 44,
-    "positions": [
-      "PF"
-    ],
-    "era": "2000s",
-    "team": "Bulls",
-    "teams": [
-      "Bulls"
-    ],
-    "rating": 46,
-    "accolades": [
-      "#16 Pick, 2001"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "lauri-markkanen-bulls-bulls-legends",
-    "playerId": 281,
-    "name": "Lauri Markkanen",
-    "number": 23,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "2020s",
-    "team": "Bulls",
-    "teams": [
-      "Bulls",
-      "Cavaliers",
-      "Jazz"
-    ],
-    "rating": 85,
-    "accolades": [
-      "All-Star",
-      "MIP"
-    ],
-    "country": "Finland",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "coby-white-bulls-bulls-legends",
-    "playerId": 290,
-    "name": "Coby White",
-    "number": 0,
-    "positions": [
-      "PG",
-      "SG"
-    ],
-    "era": "2020s",
-    "team": "Bulls",
-    "teams": [
-      "Bulls"
-    ],
-    "rating": 79,
-    "accolades": [
-      "MIP candidate"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "josh-giddey-thunder-bulls-legends",
-    "playerId": 294,
-    "name": "Josh Giddey",
-    "number": 3,
-    "positions": [
-      "PG",
-      "SF"
-    ],
-    "era": "2020s",
-    "team": "Bulls",
-    "teams": [
-      "Thunder",
-      "Bulls"
-    ],
-    "rating": 80,
-    "accolades": [],
-    "country": "Australia",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "alex-caruso-lakers-bulls-legends",
-    "playerId": 295,
-    "name": "Alex Caruso",
-    "number": 6,
-    "positions": [
-      "SG",
-      "PG"
-    ],
-    "era": "2020s",
-    "team": "Bulls",
-    "teams": [
-      "Lakers",
-      "Bulls",
-      "Thunder"
-    ],
-    "rating": 80,
-    "accolades": [
-      "All-Defense"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "walt-bellamy-knicks-bulls-legends",
-    "playerId": 320,
-    "name": "Walt Bellamy",
-    "number": 8,
-    "positions": [
-      "C"
-    ],
-    "era": "1960s-1970s",
-    "team": "Bulls",
-    "teams": [
-      "Knicks",
-      "Bulls"
-    ],
-    "rating": 84,
-    "accolades": [
-      "4x All-Star",
-      "ROY"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "chet-walker-76ers-bulls-legends",
-    "playerId": 332,
-    "name": "Chet Walker",
-    "number": 25,
-    "positions": [
-      "SF"
-    ],
-    "era": "1960s-1970s",
-    "team": "Bulls",
-    "teams": [
-      "76ers",
-      "Bulls"
-    ],
-    "rating": 80,
-    "accolades": [
-      "7x All-Star",
-      "Champion"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "derrick-rose-bulls-bulls-legends",
-    "playerId": 425,
-    "name": "Derrick Rose",
-    "number": 1,
-    "positions": [
-      "PG"
-    ],
-    "era": "2010s",
-    "team": "Bulls",
-    "teams": [
-      "Bulls",
-      "Knicks",
-      "Timberwolves",
-      "Pistons",
-      "Grizzlies"
-    ],
-    "rating": 91,
-    "accolades": [
-      "MVP",
-      "3x All-Star",
-      "ROY"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 2008
-  },
-  {
-    "entryId": "horace-grant-bulls-bulls-legends",
+    "entryId": "horace-grant-bulls-1992-bulls-legends",
     "playerId": 361,
     "name": "Horace Grant",
     "number": 54,
@@ -714,210 +177,25 @@
     "teams": [
       "Bulls",
       "Magic",
+      "SuperSonics",
       "Lakers"
     ],
-    "rating": 78,
+    "rating": 90,
     "accolades": [
-      "4x Champion",
-      "All-Defensive Team"
+      "2x Champion"
     ],
     "country": "USA",
-    "rings": 4,
-    "draftYear": null
+    "rings": 2,
+    "draftYear": null,
+    "season": 1992
   },
   {
-    "entryId": "tyson-chandler-bulls-bulls-legends",
-    "playerId": 380,
-    "name": "Tyson Chandler",
-    "number": 6,
-    "positions": [
-      "C"
-    ],
-    "era": "2000s-2010s",
-    "team": "Bulls",
-    "teams": [
-      "Bulls",
-      "Hornets",
-      "Mavericks",
-      "Knicks",
-      "Suns",
-      "Lakers",
-      "Rockets"
-    ],
-    "rating": 78,
-    "accolades": [
-      "Champion",
-      "DPOY",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null
-  },
-  {
-    "entryId": "derrick-jones-jr-suns-bulls-legends",
-    "playerId": 371,
-    "name": "Derrick Jones Jr.",
-    "number": 5,
-    "positions": [
-      "SF",
-      "PF"
-    ],
-    "era": "2010s-2020s",
-    "team": "Bulls",
-    "teams": [
-      "Suns",
-      "Heat",
-      "Trail Blazers",
-      "Bulls",
-      "Mavericks",
-      "Clippers"
-    ],
-    "rating": 72,
-    "accolades": [
-      "Dunk Champion",
-      "Athletic freak"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "lonzo-ball-lakers-bulls-legends",
-    "playerId": 396,
-    "name": "Lonzo Ball",
-    "number": 2,
-    "positions": [
-      "PG"
-    ],
-    "era": "2010s-2020s",
-    "team": "Bulls",
-    "teams": [
-      "Lakers",
-      "Pelicans",
-      "Bulls"
-    ],
-    "rating": 77,
-    "accolades": [
-      "Big Baller Brand",
-      "Triple-double machine",
-      "BBB"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "jimmer-fredette-kings-bulls-legends",
-    "playerId": 401,
-    "name": "Jimmer Fredette",
-    "number": 16,
-    "positions": [
-      "PG",
-      "SG"
-    ],
-    "era": "2010s",
-    "team": "Bulls",
-    "teams": [
-      "Kings",
-      "Bulls",
-      "Pelicans",
-      "Knicks",
-      "Suns"
-    ],
-    "rating": 55,
-    "accolades": [
-      "College legend",
-      "Jimmermania",
-      "Shanghai Sharks star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "brian-scalabrine-nets-bulls-legends",
-    "playerId": 402,
-    "name": "Brian Scalabrine",
-    "number": 24,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "2000s-2010s",
-    "team": "Bulls",
-    "teams": [
-      "Nets",
-      "Celtics",
-      "Bulls"
-    ],
-    "rating": 55,
-    "accolades": [
-      "Champion",
-      "White Mamba",
-      "GOAT of memes"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null
-  },
-  {
-    "entryId": "bobby-portis-bulls-bulls-legends",
-    "playerId": 383,
-    "name": "Bobby Portis",
-    "number": 9,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "2010s-2020s",
-    "team": "Bulls",
-    "teams": [
-      "Bulls",
-      "Wizards",
-      "Knicks",
-      "Bucks"
-    ],
-    "rating": 76,
-    "accolades": [
-      "Champion",
-      "Crazy Eyes",
-      "Fan favorite"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null
-  },
-  {
-    "entryId": "daniel-gafford-bulls-bulls-legends",
-    "playerId": 341,
-    "name": "Daniel Gafford",
-    "number": 21,
-    "positions": [
-      "C"
-    ],
-    "era": "2020s",
-    "team": "Bulls",
-    "teams": [
-      "Bulls",
-      "Wizards",
-      "Mavericks"
-    ],
-    "rating": 74,
-    "accolades": [
-      "Lob threat",
-      "Shot-blocker"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "bob-love-bulls-bulls-legends",
+    "entryId": "bob-love-bulls-1971-bulls-legends",
     "playerId": 424,
     "name": "Bob Love",
     "number": 10,
     "positions": [
+      "PF",
       "SF"
     ],
     "era": "1960s-1970s",
@@ -925,446 +203,99 @@
     "teams": [
       "Bulls",
       "Royals",
-      "Bulls",
-      "SuperSonics",
-      "Nets"
+      "SuperSonics"
     ],
-    "rating": 80,
+    "rating": 89,
     "accolades": [
-      "3x All-Star",
-      "Bulls legend",
-      "3x All-NBA"
+      "All-NBA",
+      "All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1971
   },
   {
-    "entryId": "goran-dragic-suns-bulls-legends",
-    "playerId": 440,
-    "name": "Goran Dragic",
-    "number": 7,
+    "entryId": "chet-walker-bulls-1974-bulls-legends",
+    "playerId": 332,
+    "name": "Chet Walker",
+    "number": 25,
     "positions": [
-      "PG",
-      "SG"
-    ],
-    "era": "2000s-2020s",
-    "team": "Bulls",
-    "teams": [
-      "Suns",
-      "Rockets",
-      "Heat",
-      "Raptors",
-      "Nets",
-      "Bucks",
-      "Bulls"
-    ],
-    "rating": 80,
-    "accolades": [
-      "All-Star",
-      "MIP",
-      "The Dragon"
-    ],
-    "country": "Slovenia",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "thaddeus-young-76ers-bulls-legends",
-    "playerId": 458,
-    "name": "Thaddeus Young",
-    "number": 21,
-    "positions": [
-      "PF",
       "SF"
     ],
-    "era": "2000s-2020s",
-    "team": "Bulls",
-    "teams": [
-      "76ers",
-      "Nets",
-      "Timberwolves",
-      "Pacers",
-      "Bulls",
-      "Spurs",
-      "Raptors",
-      "Suns"
-    ],
-    "rating": 76,
-    "accolades": [
-      "20-year career",
-      "Ironman",
-      "Swiss army knife"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "charles-oakley-bulls-bulls-legends",
-    "playerId": 465,
-    "name": "Charles Oakley",
-    "number": 34,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "1980s-2000s",
+    "era": "1960s-1970s",
     "team": "Bulls",
     "teams": [
       "Bulls",
-      "Knicks",
-      "Raptors",
-      "Wizards",
-      "Rockets"
+      "Nationals",
+      "76ers"
     ],
-    "rating": 79,
-    "accolades": [
-      "All-Star",
-      "Enforcer",
-      "MJ's bodyguard"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "john-starks-warriors-bulls-legends",
-    "playerId": 467,
-    "name": "John Starks",
-    "number": 3,
-    "positions": [
-      "SG",
-      "PG"
-    ],
-    "era": "1990s-2000s",
-    "team": "Bulls",
-    "teams": [
-      "Warriors",
-      "Knicks",
-      "Bulls",
-      "Jazz"
-    ],
-    "rating": 78,
-    "accolades": [
-      "All-Star",
-      "The Dunk",
-      "93 Finals hero"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "b-j-armstrong-bulls-bulls-legends",
-    "playerId": 469,
-    "name": "B.J. Armstrong",
-    "number": 10,
-    "positions": [
-      "PG",
-      "SG"
-    ],
-    "era": "1980s-2000s",
-    "team": "Bulls",
-    "teams": [
-      "Bulls",
-      "Warriors",
-      "Hornets",
-      "Magic",
-      "Heat"
-    ],
-    "rating": 74,
-    "accolades": [
-      "3x Champion",
-      "All-Star",
-      "Jordan's PG"
-    ],
-    "country": "USA",
-    "rings": 3,
-    "draftYear": null
-  },
-  {
-    "entryId": "luc-longley-timberwolves-bulls-legends",
-    "playerId": 471,
-    "name": "Luc Longley",
-    "number": 13,
-    "positions": [
-      "C"
-    ],
-    "era": "1990s-2000s",
-    "team": "Bulls",
-    "teams": [
-      "Timberwolves",
-      "Bulls",
-      "Suns"
-    ],
-    "rating": 72,
-    "accolades": [
-      "3x Champion",
-      "First Australian in NBA",
-      "Jordan's center"
-    ],
-    "country": "Australia",
-    "rings": 3,
-    "draftYear": null
-  },
-  {
-    "entryId": "lindsey-hunter-pistons-bulls-legends",
-    "playerId": 477,
-    "name": "Lindsey Hunter",
-    "number": 10,
-    "positions": [
-      "PG",
-      "SG"
-    ],
-    "era": "1990s-2010s",
-    "team": "Bulls",
-    "teams": [
-      "Pistons",
-      "Bucks",
-      "Raptors",
-      "Lakers",
-      "Bulls"
-    ],
-    "rating": 73,
+    "rating": 89,
     "accolades": [
       "Champion",
-      "Defensive pest",
-      "Long career"
+      "7x All-Star"
     ],
     "country": "USA",
     "rings": 1,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1974
   },
   {
-    "entryId": "kurt-thomas-heat-bulls-legends",
-    "playerId": 478,
-    "name": "Kurt Thomas",
-    "number": 40,
+    "entryId": "luol-deng-bulls-2011-bulls-legends",
+    "playerId": 117,
+    "name": "Luol Deng",
+    "number": 9,
     "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "1990s-2010s",
-    "team": "Bulls",
-    "teams": [
-      "Heat",
-      "Mavericks",
-      "Knicks",
-      "Suns",
-      "SuperSonics",
-      "Bucks",
-      "Bulls",
-      "Trail Blazers"
-    ],
-    "rating": 74,
-    "accolades": [
-      "Physical big man",
-      "Tough competitor"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "antonio-davis-pacers-bulls-legends",
-    "playerId": 480,
-    "name": "Antonio Davis",
-    "number": 33,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "1990s-2000s",
-    "team": "Bulls",
-    "teams": [
-      "Pacers",
-      "Raptors",
-      "Bulls",
-      "Knicks"
-    ],
-    "rating": 75,
-    "accolades": [
-      "All-Star",
-      "Tough big man"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "travis-best-pacers-bulls-legends",
-    "playerId": 481,
-    "name": "Travis Best",
-    "number": 6,
-    "positions": [
-      "PG"
-    ],
-    "era": "1990s-2000s",
-    "team": "Bulls",
-    "teams": [
-      "Pacers",
-      "Bulls",
-      "Heat",
-      "Mavericks",
-      "Nets"
-    ],
-    "rating": 72,
-    "accolades": [
-      "Speedy PG",
-      "Reggie's teammate"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "p-j-brown-nets-bulls-legends",
-    "playerId": 488,
-    "name": "P.J. Brown",
-    "number": 42,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "1990s-2000s",
-    "team": "Bulls",
-    "teams": [
-      "Nets",
-      "Heat",
-      "Hornets",
-      "Bulls",
-      "Celtics"
-    ],
-    "rating": 75,
-    "accolades": [
-      "Ironman",
-      "Defensive big",
-      "Champion"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null
-  },
-  {
-    "entryId": "kendall-gill-hornets-bulls-legends",
-    "playerId": 491,
-    "name": "Kendall Gill",
-    "number": 13,
-    "positions": [
-      "SG",
       "SF"
     ],
-    "era": "1990s-2000s",
+    "era": "2000s-2010s",
     "team": "Bulls",
     "teams": [
-      "Hornets",
-      "SuperSonics",
-      "Nets",
-      "Heat",
-      "Timberwolves",
       "Bulls",
-      "Bucks"
+      "Heat",
+      "Lakers",
+      "Timberwolves"
     ],
-    "rating": 76,
-    "accolades": [
-      "All-Star",
-      "Slam Dunk contestant",
-      "Athletic guard"
-    ],
-    "country": "USA",
+    "rating": 89,
+    "accolades": [],
+    "country": "United Kingdom",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2011
   },
   {
-    "entryId": "brent-barry-clippers-bulls-legends",
-    "playerId": 492,
-    "name": "Brent Barry",
-    "number": 17,
+    "entryId": "pau-gasol-bulls-2016-bulls-legends",
+    "playerId": 185,
+    "name": "Pau Gasol",
+    "number": 16,
     "positions": [
-      "SG",
-      "SF"
+      "C",
+      "PF"
     ],
-    "era": "1990s-2000s",
+    "era": "2000s-2010s",
     "team": "Bulls",
     "teams": [
-      "Clippers",
-      "Heat",
       "Bulls",
-      "SuperSonics",
-      "Spurs",
-      "Rockets"
+      "Grizzlies",
+      "Lakers",
+      "Spurs"
     ],
-    "rating": 76,
+    "rating": 89,
     "accolades": [
       "2x Champion",
-      "Dunk Champion (in sneakers)",
-      "Bones"
+      "4x All-NBA",
+      "Rookie of the Year"
     ],
-    "country": "USA",
+    "country": "Spain",
     "rings": 2,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2016
   },
   {
-    "entryId": "donyell-marshall-timberwolves-bulls-legends",
-    "playerId": 495,
-    "name": "Donyell Marshall",
-    "number": 42,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "1990s-2000s",
-    "team": "Bulls",
-    "teams": [
-      "Timberwolves",
-      "Warriors",
-      "Jazz",
-      "Bulls",
-      "Raptors",
-      "Cavaliers",
-      "Nets"
-    ],
-    "rating": 75,
-    "accolades": [
-      "12 threes in a game",
-      "Stretch four"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "eric-piatkowski-clippers-bulls-legends",
-    "playerId": 499,
-    "name": "Eric Piatkowski",
-    "number": 52,
-    "positions": [
-      "SG",
-      "SF"
-    ],
-    "era": "1990s-2000s",
-    "team": "Bulls",
-    "teams": [
-      "Clippers",
-      "Rockets",
-      "Bulls",
-      "Suns"
-    ],
-    "rating": 72,
-    "accolades": [
-      "3-point specialist",
-      "Clips legend"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "brad-miller-hornets-bulls-legends",
-    "playerId": 504,
-    "name": "Brad Miller",
-    "number": 52,
+    "entryId": "ben-wallace-bulls-2007-bulls-legends",
+    "playerId": 54,
+    "name": "Ben Wallace",
+    "number": 3,
     "positions": [
       "C",
       "PF"
@@ -1372,150 +303,234 @@
     "era": "1990s-2010s",
     "team": "Bulls",
     "teams": [
-      "Hornets",
       "Bulls",
-      "Pacers",
-      "Kings",
-      "Rockets",
-      "Timberwolves"
-    ],
-    "rating": 79,
-    "accolades": [
-      "2x All-Star",
-      "Passing center",
-      "Undrafted"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "robin-lopez-suns-bulls-legends",
-    "playerId": 508,
-    "name": "Robin Lopez",
-    "number": 8,
-    "positions": [
-      "C"
-    ],
-    "era": "2000s-2020s",
-    "team": "Bulls",
-    "teams": [
-      "Suns",
-      "Hornets",
-      "Trail Blazers",
-      "Knicks",
-      "Bulls",
-      "Bucks",
+      "Bullets",
       "Wizards",
       "Magic",
+      "Pistons",
       "Cavaliers"
     ],
-    "rating": 74,
+    "rating": 88,
     "accolades": [
       "Champion",
-      "Mascot fighter",
-      "Twin bro"
+      "4x DPOY",
+      "5x All-NBA"
     ],
     "country": "USA",
     "rings": 1,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2007
   },
   {
-    "entryId": "nic-claxton-bulls-bulls-legends",
-    "playerId": 306,
-    "name": "Nic Claxton",
-    "number": 33,
+    "entryId": "bob-boozer-bulls-1968-bulls-legends",
+    "playerId": 1382,
+    "name": "Bob Boozer",
+    "number": 19,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Royals",
+      "Knicks",
+      "Lakers",
+      "SuperSonics",
+      "Bucks"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1959,
+    "season": 1968
+  },
+  {
+    "entryId": "clifford-ray-bulls-1974-bulls-legends",
+    "playerId": 4514,
+    "name": "Clifford Ray",
+    "number": 14,
     "positions": [
       "C"
     ],
-    "era": "2020s",
+    "era": "1970s-1980s",
     "team": "Bulls",
     "teams": [
-      "Nets",
-      "Bulls"
+      "Bulls",
+      "Warriors"
     ],
-    "rating": 77,
+    "rating": 88,
     "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": 1971,
+    "season": 1974
   },
   {
-    "entryId": "norman-powell-bulls-bulls-legends",
-    "playerId": 377,
-    "name": "Norman Powell",
-    "number": 24,
+    "entryId": "demar-derozan-bulls-2022-bulls-legends",
+    "playerId": 107,
+    "name": "DeMar DeRozan",
+    "number": 11,
     "positions": [
+      "PF",
       "SG",
       "SF"
     ],
     "era": "2010s-2020s",
     "team": "Bulls",
     "teams": [
+      "Bulls",
       "Raptors",
-      "Trail Blazers",
-      "Clippers",
-      "Heat",
-      "Bulls"
+      "Spurs",
+      "Kings",
+      "Nuggets"
     ],
-    "rating": 84,
+    "rating": 88,
     "accolades": [
-      "Microwave Scorer"
+      "3x All-NBA",
+      "5x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2022
   },
   {
-    "entryId": "matas-buzelis-bulls-bulls-legends",
-    "playerId": 376,
-    "name": "Matas Buzelis",
-    "number": 9,
+    "entryId": "norm-van-lier-bulls-1974-bulls-legends",
+    "playerId": 5368,
+    "name": "Norm Van Lier",
+    "number": 2,
     "positions": [
-      "SF",
-      "PF"
+      "PG"
     ],
-    "era": "2020s",
+    "era": "1970s",
     "team": "Bulls",
     "teams": [
-      "Bulls"
+      "Bulls",
+      "Royals",
+      "Bucks"
     ],
-    "rating": 81,
-    "accolades": [],
+    "rating": 88,
+    "accolades": [
+      "All-NBA",
+      "All-Star",
+      "4x All-Defense"
+    ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": 1969,
+    "season": 1974
   },
   {
-    "entryId": "steve-kerr-bulls-bulls-legends",
-    "playerId": 628,
-    "name": "Steve Kerr",
-    "number": 25,
+    "entryId": "reggie-theus-bulls-1981-bulls-legends",
+    "playerId": 5200,
+    "name": "Reggie Theus",
+    "number": 24,
     "positions": [
-      "PG",
+      "SG",
+      "PG"
+    ],
+    "era": "1970s-1990s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Kings",
+      "Hawks",
+      "Magic",
+      "Nets"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1978,
+    "season": 1981
+  },
+  {
+    "entryId": "zach-lavine-bulls-2021-bulls-legends",
+    "playerId": 108,
+    "name": "Zach LaVine",
+    "number": 8,
+    "positions": [
+      "SG",
+      "SF",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Timberwolves",
+      "Kings"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2021
+  },
+  {
+    "entryId": "jerry-sloan-bulls-1975-bulls-legends",
+    "playerId": 4941,
+    "name": "Jerry Sloan",
+    "number": 4,
+    "positions": [
       "SG"
     ],
-    "era": "1990s-2000s",
+    "era": "1960s-1970s",
     "team": "Bulls",
     "teams": [
-      "Cavaliers",
-      "Magic",
       "Bulls",
-      "Spurs",
-      "Trail Blazers"
+      "Bullets"
     ],
-    "rating": 75,
+    "rating": 87,
     "accolades": [
-      "5x Champion",
-      "Clutch Shooter"
+      "2x All-Star",
+      "6x All-Defense"
     ],
     "country": "USA",
-    "rings": 5,
-    "draftYear": null
+    "rings": 0,
+    "draftYear": 1964,
+    "season": 1975
   },
   {
-    "entryId": "kirk-hinrich-bulls-bulls-legends",
-    "playerId": 629,
+    "entryId": "alex-caruso-bulls-2024-bulls-legends",
+    "playerId": 295,
+    "name": "Alex Caruso",
+    "number": 6,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Lakers",
+      "Thunder"
+    ],
+    "rating": 86,
+    "accolades": [
+      "Champion",
+      "2x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2024
+  },
+  {
+    "entryId": "kirk-hinrich-bulls-2007-bulls-legends",
+    "playerId": 602,
     "name": "Kirk Hinrich",
     "number": 12,
     "positions": [
@@ -1529,12 +544,750 @@
       "Wizards",
       "Hawks"
     ],
-    "rating": 77,
+    "rating": 86,
     "accolades": [
-      "Steady Guard"
+      "All-Defense"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2007
+  },
+  {
+    "entryId": "ron-artest-bulls-2002-bulls-legends",
+    "playerId": 639,
+    "name": "Ron Artest",
+    "number": 15,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Pacers",
+      "Kings",
+      "Rockets",
+      "Lakers",
+      "Knicks"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2002
+  },
+  {
+    "entryId": "ron-harper-bulls-1998-bulls-legends",
+    "playerId": 640,
+    "name": "Ron Harper",
+    "number": 9,
+    "positions": [
+      "PG",
+      "SG",
+      "SF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Cavaliers",
+      "Clippers",
+      "Lakers"
+    ],
+    "rating": 86,
+    "accolades": [
+      "3x Champion"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1998
+  },
+  {
+    "entryId": "tom-boerwinkle-bulls-1976-bulls-legends",
+    "playerId": 1357,
+    "name": "Tom Boerwinkle",
+    "number": 18,
+    "positions": [
+      "C"
+    ],
+    "era": "1960s-1970s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1968,
+    "season": 1976
+  },
+  {
+    "entryId": "toni-kukoc-bulls-1999-bulls-legends",
+    "playerId": 194,
+    "name": "Toni Kukoc",
+    "number": 7,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "76ers",
+      "Hawks",
+      "Bucks"
+    ],
+    "rating": 86,
+    "accolades": [
+      "3x Champion",
+      "Sixth Man of the Year"
+    ],
+    "country": "Croatia",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1999
+  },
+  {
+    "entryId": "ben-gordon-bulls-2007-bulls-legends",
+    "playerId": 134,
+    "name": "Ben Gordon",
+    "number": 7,
+    "positions": [
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Pistons",
+      "Bobcats",
+      "Magic"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Sixth Man of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2007
+  },
+  {
+    "entryId": "brad-miller-bulls-2002-bulls-legends",
+    "playerId": 504,
+    "name": "Brad Miller",
+    "number": 40,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1990s-2010s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Hornets",
+      "Pacers",
+      "Kings",
+      "Rockets",
+      "Timberwolves"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2002
+  },
+  {
+    "entryId": "dave-greenwood-bulls-1981-bulls-legends",
+    "playerId": 2588,
+    "name": "Dave Greenwood",
+    "number": 34,
+    "positions": [
+      "PF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Spurs",
+      "Pistons"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1979,
+    "season": 1981
+  },
+  {
+    "entryId": "dennis-rodman-bulls-1996-bulls-legends",
+    "playerId": 183,
+    "name": "Dennis Rodman",
+    "number": 91,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Pistons",
+      "Spurs",
+      "Lakers",
+      "Mavericks"
+    ],
+    "rating": 85,
+    "accolades": [
+      "3x Champion",
+      "2x DPOY",
+      "2x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1996
+  },
+  {
+    "entryId": "elton-brand-bulls-2001-bulls-legends",
+    "playerId": 79,
+    "name": "Elton Brand",
+    "number": 42,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Clippers",
+      "76ers",
+      "Mavericks",
+      "Hawks"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2001
+  },
+  {
+    "entryId": "josh-giddey-bulls-2025-bulls-legends",
+    "playerId": 294,
+    "name": "Josh Giddey",
+    "number": 3,
+    "positions": [
+      "PG",
+      "SG",
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Thunder"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "Australia",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2025
+  },
+  {
+    "entryId": "lonzo-ball-bulls-2022-bulls-legends",
+    "playerId": 396,
+    "name": "Lonzo Ball",
+    "number": 2,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Lakers",
+      "Pelicans",
+      "Cavaliers"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "nate-thurmond-bulls-1975-bulls-legends",
+    "playerId": 95,
+    "name": "Nate Thurmond",
+    "number": 42,
+    "positions": [
+      "C"
+    ],
+    "era": "1960s-1970s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Warriors",
+      "Cavaliers"
+    ],
+    "rating": 85,
+    "accolades": [
+      "7x All-Star",
+      "5x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1975
+  },
+  {
+    "entryId": "nikola-mirotic-bulls-2018-bulls-legends",
+    "playerId": 202,
+    "name": "Nikola Mirotic",
+    "number": 44,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Pelicans"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "Montenegro",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2018
+  },
+  {
+    "entryId": "orlando-woolridge-bulls-1986-bulls-legends",
+    "playerId": 5743,
+    "name": "Orlando Woolridge",
+    "number": 0,
+    "positions": [
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Nets",
+      "Lakers",
+      "Nuggets",
+      "Pistons",
+      "76ers"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1981,
+    "season": 1986
+  },
+  {
+    "entryId": "steve-kerr-bulls-1996-bulls-legends",
+    "playerId": 653,
+    "name": "Steve Kerr",
+    "number": 25,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Suns",
+      "Cavaliers",
+      "Magic",
+      "Spurs",
+      "Trail Blazers"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1996
+  },
+  {
+    "entryId": "thaddeus-young-bulls-2021-bulls-legends",
+    "playerId": 458,
+    "name": "Thaddeus Young",
+    "number": 21,
+    "positions": [
+      "PF",
+      "C",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "76ers",
+      "Nets",
+      "Pacers",
+      "Raptors"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2021
+  },
+  {
+    "entryId": "b-j-armstrong-bulls-1994-bulls-legends",
+    "playerId": 469,
+    "name": "B.J. Armstrong",
+    "number": 10,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Warriors",
+      "Hornets"
+    ],
+    "rating": 84,
+    "accolades": [
+      "3x Champion",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1994
+  },
+  {
+    "entryId": "dwyane-wade-bulls-2017-bulls-legends",
+    "playerId": 20,
+    "name": "Dwyane Wade",
+    "number": 3,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Heat",
+      "Cavaliers"
+    ],
+    "rating": 84,
+    "accolades": [
+      "3x Champion",
+      "Finals MVP",
+      "Scoring Champ"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": 2003,
+    "season": 2017
+  },
+  {
+    "entryId": "guy-rodgers-bulls-1967-bulls-legends",
+    "playerId": 4653,
+    "name": "Guy Rodgers",
+    "number": 5,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1950s-1970s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Warriors",
+      "Royals",
+      "Bucks"
+    ],
+    "rating": 84,
+    "accolades": [
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1958,
+    "season": 1967
+  },
+  {
+    "entryId": "jamal-crawford-bulls-2004-bulls-legends",
+    "playerId": 125,
+    "name": "Jamal Crawford",
+    "number": 1,
+    "positions": [
+      "SG",
+      "SF",
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Knicks",
+      "Warriors",
+      "Hawks",
+      "Trail Blazers",
+      "Clippers",
+      "Timberwolves",
+      "Suns",
+      "Nets"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2004
+  },
+  {
+    "entryId": "mickey-johnson-bulls-1977-bulls-legends",
+    "playerId": 3147,
+    "name": "Mickey Johnson",
+    "number": 8,
+    "positions": [
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Pacers",
+      "Bucks",
+      "Nets",
+      "Warriors"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1974,
+    "season": 1977
+  },
+  {
+    "entryId": "kyle-korver-bulls-2012-bulls-legends",
+    "playerId": 3380,
+    "name": "Kyle Korver",
+    "number": 26,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "76ers",
+      "Jazz",
+      "Hawks",
+      "Cavaliers",
+      "Bucks"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2003,
+    "season": 2012
+  },
+  {
+    "entryId": "nikola-vucevic-bulls-2025-bulls-legends",
+    "playerId": 119,
+    "name": "Nikola Vucevic",
+    "number": 9,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "76ers",
+      "Magic"
+    ],
+    "rating": 83,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "Montenegro",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2025
+  },
+  {
+    "entryId": "ronnie-brewer-bulls-2011-bulls-legends",
+    "playerId": 1454,
+    "name": "Ronnie Brewer",
+    "number": 11,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Jazz",
+      "Knicks",
+      "Rockets"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2006,
+    "season": 2011
+  },
+  {
+    "entryId": "taj-gibson-bulls-2014-bulls-legends",
+    "playerId": 2491,
+    "name": "Taj Gibson",
+    "number": 22,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Timberwolves",
+      "Knicks",
+      "Wizards",
+      "Hornets",
+      "Grizzlies"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2009,
+    "season": 2014
+  },
+  {
+    "entryId": "tyson-chandler-bulls-2005-bulls-legends",
+    "playerId": 380,
+    "name": "Tyson Chandler",
+    "number": 3,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Hornets",
+      "Bobcats",
+      "Mavericks",
+      "Knicks",
+      "Suns",
+      "Lakers",
+      "Rockets"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2005
+  },
+  {
+    "entryId": "carlos-boozer-bulls-2011-bulls-legends",
+    "playerId": 1383,
+    "name": "Carlos Boozer",
+    "number": 5,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Cavaliers",
+      "Jazz",
+      "Lakers"
+    ],
+    "rating": 82,
+    "accolades": [
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2002,
+    "season": 2011
+  },
+  {
+    "entryId": "wilbur-holland-bulls-1977-bulls-legends",
+    "playerId": 2896,
+    "name": "Wilbur Holland",
+    "number": 12,
+    "positions": [
+      "SG"
+    ],
+    "era": "1970s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Hawks"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1975,
+    "season": 1977
+  },
+  {
+    "entryId": "bob-weiss-bulls-1972-bulls-legends",
+    "playerId": 5517,
+    "name": "Bob Weiss",
+    "number": 8,
+    "positions": [
+      "PG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "76ers",
+      "SuperSonics",
+      "Braves",
+      "Bullets"
+    ],
+    "rating": 80,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1965,
+    "season": 1972
   }
 ]

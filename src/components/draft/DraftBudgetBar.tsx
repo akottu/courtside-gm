@@ -12,6 +12,19 @@ interface HeaderProps {
   opponent?: string;
   /** "Player 7 of 10", in place of the site name. */
   progress?: string;
+  /** Each side's team score with the players won so far (null: nobody yet). */
+  userScore?: number | null;
+  cpuScore?: number | null;
+}
+
+/** "Team score 87.4", or a dash before the side has anyone. */
+function ScoreLine({ score }: { score: number | null | undefined }) {
+  if (score === undefined) return null;
+  return (
+    <p className="text-xs text-neutral-400">
+      Team score <span className="font-mono font-bold text-white">{score === null ? "–" : score.toFixed(1)}</span>
+    </p>
+  );
 }
 
 export default function Header({
@@ -22,6 +35,8 @@ export default function Header({
   categoryName,
   opponent = "CPU",
   progress,
+  userScore,
+  cpuScore,
 }: HeaderProps) {
   return (
     <div className="sticky top-0 z-sticky border-b border-neutral-900 bg-surface-sunken/95 backdrop-blur">
@@ -32,6 +47,7 @@ export default function Header({
           <p className="text-xs text-neutral-400">
             {userSlotsOpen} slot{userSlotsOpen === 1 ? "" : "s"} open
           </p>
+          <ScoreLine score={userScore} />
         </div>
 
         <div className="min-w-0 text-center">
@@ -55,6 +71,7 @@ export default function Header({
           <p className="text-xs text-neutral-400">
             {cpuSlotsOpen} slot{cpuSlotsOpen === 1 ? "" : "s"} open
           </p>
+          <ScoreLine score={cpuScore} />
         </div>
       </div>
     </div>

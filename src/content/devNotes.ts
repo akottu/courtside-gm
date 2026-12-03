@@ -25,6 +25,66 @@ export const DEV_NOTES: DevNote[] = [
     headline: "Coins every hour for the top rated, Standard pays double, and livelier AI GMs.",
     added: [
       [
+        "Every team has a Legends pool",
+        "18 new team pools, so all 30 franchises now have one: Hawks, Nets, Hornets, Cavaliers, Nuggets, Pistons, Pacers, Clippers, Grizzlies, Timberwolves, Pelicans, Thunder, Magic, Trail Blazers, Kings, Raptors, Jazz and Wizards. Each covers the franchise's whole history, so the SuperSonics are in the Thunder's and the Bullets in the Wizards'. Win with 3 of a team's legends to unlock its pool.",
+      ],
+      [
+        "Higher or Lower",
+        "A new puzzle: one player's rating is shown, is the next one rated higher or lower? One wrong guess ends the run, and the ratings get closer the longer you go. Everyone gets the same run each day (your first try counts on the board), or play endless. Share your streak as a row of squares. Perfect Team and Higher or Lower now sit under Puzzles in the modes list.",
+      ],
+      [
+        "Puzzle ratings from the CPUs",
+        "Every Perfect Team puzzle's first rating now comes from all seven CPU levels solving it, each misjudging players the way it does in every other mode, Rookie at 300 up to Legend at 2100. The AI GMs play rated puzzles too, so ratings keep settling. There are now 200 rated puzzles per pool, about 32,000, and Next puzzle aims a little above or below your rating so you get a mix.",
+      ],
+      [
+        "Playoff Run is a solo game",
+        "Playoff Run is you and seven CPU GMs now: one pool, then a bracket. Playing with friends is Sealed List's job, so Playoff Run's Online lobby and its Custom Game option are gone. Groups already under way play out as normal.",
+      ],
+      [
+        "Sealed List is a group game",
+        "Sealed List is now played only in groups of 2 to 8: everyone hands in a bid on every player, the lists settle the draft, then every team plays every other in a best-of-7. Most series won takes it, point differential breaks ties. Set one up from Custom Game, invite friends or fill seats with CPU GMs. Head-to-head Sealed List is gone, along with its old games and ratings; the group game starts fresh ratings.",
+      ],
+      [
+        "Perfect Team puzzles are rated",
+        "Every Perfect Team puzzle now has a rating, and so do you, like a chess site's puzzle trainer. Hit the top score to win, finish within 1.0 of it for a draw. Your first try at a puzzle counts; Next puzzle finds one near your rating. A puzzle's first rating comes from how simple strategies do on it (best players first, fill the positions, ignore chemistry), then moves with everyone's results. Puzzles where even the five cheapest players didn't fit the budget are priced by rank now, so every puzzle can be solved.",
+      ],
+      [
+        "Perfect Team shows its working",
+        "Your five now sit in a lineup with each player's out-of-position penalty and chemistry, and the score adds up underneath. After you lock in, a perfect team appears beside yours with a line on where the gap came from (ratings, chemistry or both). There's often more than one perfect team: the result says how many, and any of them counts.",
+      ],
+      [
+        "Pool pages know what you've unlocked",
+        "Signed in, a pool's page now says whether you've unlocked it and takes you straight to a draft; the table's column says Year.",
+      ],
+      [
+        "See who's in any pool",
+        "Search the pool list by a player's name to find every pool he's in. The pool picker in game setup has a See the players button, and Player pools at the bottom of the home page lists every pool's players.",
+      ],
+      [
+        "Six more rivalries",
+        "Celtics vs Pistons, Knicks vs Pacers, Lakers vs Kings, Suns vs Spurs, Warriors vs Rockets and Heat vs Celtics, each drawn from the seasons they met in the playoffs. Win with a player from each side to unlock one.",
+      ],
+      [
+        "Perfect Team",
+        "A new solo puzzle: no opponent and no bidding. Every player has a price, you have $25, and you pick the five who make the best team. Then see how close you came to the best team the money could buy. A new puzzle every day.",
+      ],
+      [
+        "Four more modes online",
+        "Sealed List, Second Price, Package Deal and Downhill now play with friends and online, not just against the CPU, and count toward the same ratings. Falling Price stays CPU only: its price ticks down live.",
+      ],
+      [
+        "Save your draft as a video",
+        "After a series, tap Share, then Make a video for your story: a short vertical clip of your starting five, every game of the series and the result, ready for Instagram, TikTok or Snapchat.",
+      ],
+      [
+        "Invite friends for coins",
+        "Your profile has an invite link. When a friend signs up from it and finishes a game, you get 300 coins and they get 200.",
+      ],
+      [
+        "Unlock modes as you go",
+        "Standard is open from the start; every other mode opens after 5 games in the one before it, or unlock it with coins. Each one is an achievement, and your profile has a Modes tab. Modes you'd already played stay open.",
+      ],
+      [
         "Hourly coins for the top rated",
         "The top 5 in every mode's ratings earn coins every hour they hold their spot, most in Standard. You need 5 rated games in the mode and one in the last two weeks to make the board.",
       ],
@@ -34,18 +94,110 @@ export const DEV_NOTES: DevNote[] = [
       ],
       [
         "AI GMs dress up",
-        "The AI GMs now spend their coins on what they've earned: jerseys, name colors, rings, titles and pools. Each roots for a team.",
+        "The AI GMs now earn coins like anyone and spend them on what they've earned: jerseys, name colors, rings, titles, pools and modes. Each roots for a team.",
+      ],
+      [
+        "Player seasons",
+        "Every player in the pools is now one of his seasons, like 2009 Kobe Bryant or 2016 LeBron James, with that season's team, rating and position and the honors he had by then. The card shows the year. A draft never deals two seasons of one player, and Franchise of the Month can list several seasons of a player, but never the same one twice in a month.",
+      ],
+      [
+        "Six new pools",
+        "Celebrity MVPs (every All-Star Celebrity Game MVP, Kevin Hart four times over), Two-Sport Stars (NBA players who played pro baseball or football), Head Coaches, Player-Coaches, BIG3 and Front Office (players who became general managers). Each comes from a published record: Basketball-Reference's coach and executive indexes, Wikipedia, MLB.com.",
+      ],
+      [
+        "Researched, not remembered",
+        "Players Who Rap, Sneaker Icons, The Analysts and One-and-Done were rebuilt from published sources: rap releases named by Complex, Revolt, ESPN and others; signature shoes from ESPN's guide and HoopsHype; every network's broadcast team; and every freshman lottery pick since 2006.",
+      ],
+      [
+        "Families draft as families",
+        "NBA Brothers and Dads & Sons are now drafted as package deals of real relatives: Steph and Dell, Dell and Seth, the Gasols. One bid buys both, and you never get a stranger.",
+      ],
+      [
+        "Characters get their own pools",
+        "Movie pools now hold only the NBA players in each film. The Monstars are five players now, each with the talent, number and rating of the star he stole from; they join the Goon Squad and a toon squad in Space Jam Toons. Every other film's characters are in Fictional Legends, Uncle Drew's whole crew included. Rappers has thirty rappers with real basketball on their record, rated by it.",
+      ],
+      [
+        "Every pool has a reason",
+        "Clutch, Trash Talkers, Athletic Freaks, Highlight Reel and the Simmons Pyramid now follow published lists; Fan Favorites is every All-Star fan-vote leader; Two-Way, Dynasties, Second Act, Floor Raisers and Versatile are built from the record. Dynasties and Team USA can finally be unlocked.",
+      ],
+      [
+        "Pools you can check",
+        "Every hand-picked pool now comes from a real source. The ranking pools are the published lists (one id that had no findable source now holds Sports Illustrated's 50, another ESPN's 74, another the NBA's 50 Greatest). Movie pools hold every NBA player in the film and, separately, the characters they played, so Kyrie Irving and Uncle Drew can meet. Family, Team USA, retired numbers, 2K covers and dunk champions follow their records; Under 6 Feet, Sharpshooters and International follow the numbers. 1940s and '50s ratings come down a few points, the shallower early league no longer makes its stars the equals of today's, \"00\" shows as 00, and every player has the country he was born in or plays for.",
+      ],
+      [
+        "Fewer pool groups",
+        "The pools sit in eight groups now, so the group tabs fit on the screen without scrolling sideways, and every group fills its rows.",
+      ],
+      [
+        "Every player, every pool rebuilt",
+        "The pools now draw from every player who ever played. Team, decade, award, position, number and career pools are built from the record, so the Lakers pool is the Lakers' best 50, the MVP pool is every MVP season, and #1 Picks has every first pick. Hand-picked pools keep their players, now in their best few seasons.",
+      ],
+      [
+        "The right number every season",
+        "Every player season wears the number he actually wore that season: 8 Kobe in 2001, 24 in 2009, 45 Jordan in 1995. The jersey pools now use a season he wore that number, wherever he wore it.",
+      ],
+      [
+        "Live team score",
+        "Every draft screen shows both teams' scores as players are won, so you can see where your team is heading before the draft ends.",
       ],
     ],
     changed: [
+      [
+        "Out of money, out of say",
+        "Once you're down to $0 you have no say in any mode: the other side nominates every player and takes whoever it wants, and anyone it passes on fills your open spots. A $0 tie goes to the side with money.",
+      ],
+      [
+        "Tidier rosters",
+        "Roster rows always show the price, rating, out-of-position and chemistry columns, so nothing shifts during a draft. Package Deal's history shows both players' ratings, and the two lineup cards on the results screen are always the same height.",
+      ],
+      [
+        "Galaxy, for 99s",
+        "A 99 now has its own color, Galaxy, above Diamond (now 95 to 98). Only five players ever reach it: Michael Jordan, Kareem Abdul-Jabbar, Tim Duncan, LeBron James and Nikola Jokic, each in his best season.",
+      ],
+      [
+        "More rating colors",
+        "Iron now covers ratings 50 to 64, where bench seasons and cameos sit. Below 50, celebrities, rappers and movie characters get their own colors: Sapphire for 45 to 49, Jade for 40 to 44, Ruby for 35 to 39 and Quartz below that, in plain matte colors so they never look like a prize. Diamond is now prismatic so it never looks like Silver.",
+      ],
+      [
+        "Twelve more number pools",
+        "Jerseys #2, 4, 6, 8, 9, 10, 12, 15, 20, 22, 30 and 32: the best 30 to wear each one, in their best season in it. Win with a player wearing the number to unlock it.",
+      ],
       ["Standard pays double", "Standard games (against the CPU, the Daily, the Weekly and online) now pay twice the coins."],
       [
         "Some AI GMs are better than others",
         "The AI GMs now range from Rookie to Hall of Fame level, and their ratings show it.",
       ],
       ["Superstar is now All-NBA", "The CPU level between All-Star and Hall of Fame is called All-NBA everywhere."],
+      ["New CPU colors", "The seven CPU levels now run from yellow (Rookie) to red (Legend)."],
+      [
+        "The Cut pays by survival",
+        "Every round you survive in The Cut pays 25 coins, and the last GM standing gets 100 more.",
+      ],
+      [
+        "New rating colors",
+        "Player ratings now run Bronze, Silver, Gold, Platinum and Diamond, each a metal with a shine on the draft card, and celebrities have their own pink.",
+      ],
+      [
+        "New player ratings",
+        "Ratings now come from each season's real impact, measured against that season's league: 80 is a solid starter, the best seasons ever reach 99, and honors like MVP, Finals MVP and All-NBA count for a lot.",
+      ],
+      ["No tiers on your ratings", "Your mode ratings are just numbers now, without Bronze-to-Diamond labels."],
+      [
+        "Standings show the final team score",
+        "The Daily Draft and Weekly Challenge standings now show and rank each team by its final score, chemistry and out-of-position penalties in, the same number as the results screen. Only the Daily Draft itself counts on its board, not other games that drew the same pool.",
+      ],
     ],
-    fixed: [],
+    fixed: [
+      ["The Cut against CPUs is instant", "Bids no longer wait on the server, and the game no longer points you to Custom Game."],
+      [
+        "Players mixed up in pools",
+        "Some pool players carried another player's identity, so two different players could never come up in the same draft. Every player is himself again.",
+      ],
+      [
+        "Online games show your rating change",
+        "Your game history now shows how much each online game moved your rating, as it does for games against the CPU. AI GMs' Playoff Runs are rated like anyone's.",
+      ],
+    ],
   },
   {
     id: "2026-11-22",

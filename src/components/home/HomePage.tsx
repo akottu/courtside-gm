@@ -8,7 +8,6 @@ import DevNotesLink from "@/components/site/DevNotesLink";
 import GlobalChat from "@/components/social/GlobalChat";
 import MuteButton from "@/components/ui/MuteButton";
 import OnboardingOverlay from "@/components/site/OnboardingOverlay";
-import PlayersToday from "@/components/social/PlayersToday";
 import StreakAndMissions from "@/components/progression/StreakAndMissions";
 import WeeklyChallenge from "@/components/progression/WeeklyChallenge";
 import AlternativeModes from "@/components/play/AlternativeModes";
@@ -75,12 +74,9 @@ export default function HomePage({ seed = null }: { seed?: HomeSeed | null }) {
             </ol>
           </section>
         ) : (
-          <div className="flex flex-wrap items-baseline justify-between gap-3">
-            <h1 className="text-2xl font-extrabold tracking-tight text-white sm:text-[28px]">
-              Draft your squad. <span className="text-brand-500">Outsmart the market.</span>
-            </h1>
-            <PlayersToday />
-          </div>
+          <h1 className="text-2xl font-extrabold tracking-tight text-white sm:text-[28px]">
+            Draft your squad. <span className="text-brand-500">Outsmart the market.</span>
+          </h1>
         )}
 
         <YourMoveCard moves={moves} />
@@ -121,6 +117,9 @@ export default function HomePage({ seed = null }: { seed?: HomeSeed | null }) {
           <nav aria-label="About" className="flex flex-wrap items-center gap-x-4 gap-y-1 font-semibold">
             <Link href="/how-to-play" className="transition hover:text-brand-400">
               How to play
+            </Link>
+            <Link href="/pools" className="transition hover:text-brand-400">
+              Player pools
             </Link>
             <Link href="/privacy" className="transition hover:text-brand-400">
               Privacy

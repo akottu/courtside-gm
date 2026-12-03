@@ -1,6 +1,6 @@
 /**
  * Journey: playing Sunk Cost against the CPU: the 5-man draft as an all-pay auction: $50 each, and a losing bid is still spent.
- * A signed-in player plays to the result and the game is saved with its coins;
+ * A signed-in player, with the mode open, plays to the result and the game is saved with its coins;
  * an unknown pool in the URL starts the game on a real pool instead.
  * The signed-out visitor's game: tests/e2e/journeys/play/visitor.test.ts.
  */
@@ -11,8 +11,14 @@ import { assertSavedAsShown, playSignedIn, startsOnRealPool } from "../../../hel
 
 const browser = useBrowser();
 
-test("a signed-in player plays Sunk Cost to its result: one game saved as shown, and the coins shown added", async () => {
-  const g = await playSignedIn(browser(), appUrl("/sunk-cost?category=modern-day"), "Sunk Cost", /^✓ Game saved$/);
+test("a signed-in player who has opened Sunk Cost plays it to its result: one game saved as shown, and the coins shown added", async () => {
+  const g = await playSignedIn(
+    browser(),
+    appUrl("/sunk-cost?category=modern-day"),
+    "Sunk Cost",
+    /^✓ Game saved$/,
+    "sunk-cost",
+  );
   const game = await assertSavedAsShown(g, { mode: "sunk-cost", category: "modern-day" });
   assert.equal(game.user_roster.length, 5);
   await g.jp.context.close();

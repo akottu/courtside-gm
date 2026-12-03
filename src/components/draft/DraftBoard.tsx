@@ -16,10 +16,12 @@ import { canUserBid, downhillCap, openSlots, rulesOf, type DraftState } from "@/
 import { getDraftRules } from "@/domain/draft/draftRules";
 import type { RosterEntry } from "@/domain/types";
 import { expandPackageRoster } from "@/domain/modes/packageDeal";
+import { liveTeamScore } from "@/domain/modes/liveScore";
 import type { Player, Roster } from "@/domain/types";
 import { useScrollIntoView } from "@/hooks/useScrollIntoView";
 import GameNav from "@/components/play/GameNav";
 import type { GameOrigin } from "@/hooks/gameOrigin";
+import { jerseyNumber } from "@/domain/types";
 
 interface DraftBoardProps {
   draft: DraftState;
@@ -121,6 +123,8 @@ export default function DraftBoard({
         cpuSlotsOpen={openSlots(draft.cpuRoster) * (pkg ? 2 : 1)}
         categoryName={categoryName}
         opponent={opponent}
+        userScore={liveTeamScore(draft, "user")}
+        cpuScore={liveTeamScore(draft, "cpu")}
       />
 
       <div className="flex flex-1 flex-col gap-6 px-4 py-5 sm:px-6 sm:py-6">
@@ -266,7 +270,7 @@ export default function DraftBoard({
 
         {/* Every pick so far, latest first: who went where and for what, including passes and re-queues. */}
         {draft.history.length > 0 && (
-          <DraftHistory history={draft.history} opponent={opponent} defaultOpen newestFirst />
+          <DraftHistory history={draft.history} opponent={opponent} defaultOpen newestFirst packages={draft.packages} />
         )}
       </div>
     </main>
@@ -333,7 +337,7 @@ export function RevealPanel({
       <div className="flex items-center gap-2.5">
         <PlayerSilhouette
           teams={reveal.player.teams}
-          number={reveal.player.number}
+          number={jerseyNumber(reveal.player)}
           name={reveal.player.name}
           className="h-10 w-10"
         />

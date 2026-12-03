@@ -4,7 +4,9 @@ import { notFound } from "next/navigation";
 import { poolPage, poolPages } from "@/domain/players/poolPages";
 import { pageMeta } from "@/app/_shared/seo";
 import { SITE_URL } from "@/content/site";
-import { getTier } from "@/domain/players/tiers";
+import TierRating from "@/components/ui/TierRating";
+import PoolPlayCallout from "@/components/progression/PoolPlayCallout";
+import { eraLabel } from "@/domain/types";
 
 export const dynamicParams = false;
 
@@ -59,24 +61,12 @@ export default function PoolDetailPage({ params }: { params: { id: string } }) {
         </p>
       </header>
 
-      <section className="flex flex-col gap-3 rounded-[18px] border border-brand-700 bg-brand-tint p-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm text-neutral-200">
-          {pool.unlock.free ? (
-            <>Free to play, no sign-up needed.</>
-          ) : (
-            <>
-              <span className="font-bold text-white">Unlocks as you play:</span> {pool.unlock.how}. Modern Day is free
-              from your first game.
-            </>
-          )}
-        </p>
-        <Link
-          href={pool.unlock.free ? `/draft?category=${pool.id}` : "/draft?category=modern-day"}
-          className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-[14px] bg-brand-500 px-5 text-[15px] font-extrabold text-neutral-950 transition hover:bg-brand-400"
-        >
-          {pool.unlock.free ? `Draft ${pool.name}` : "Start with Modern Day"}
-        </Link>
-      </section>
+      <PoolPlayCallout
+        poolId={pool.id}
+        name={pool.name}
+        free={pool.unlock.free}
+        how={pool.unlock.free ? "" : pool.unlock.how}
+      />
 
       <section aria-labelledby="players-h" className="flex flex-col gap-2">
         <h2 id="players-h" className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">
@@ -89,7 +79,7 @@ export default function PoolDetailPage({ params }: { params: { id: string } }) {
                 <th className="px-3 py-2 font-bold">Player</th>
                 <th className="px-3 py-2 text-right font-bold">Rating</th>
                 <th className="px-3 py-2 font-bold">Pos</th>
-                <th className="px-3 py-2 font-bold">Era</th>
+                <th className="px-3 py-2 font-bold">{shown.every((p) => p.season) ? "Year" : "Year or era"}</th>
                 <th className="px-3 py-2 font-bold">Team</th>
               </tr>
             </thead>
@@ -97,11 +87,11 @@ export default function PoolDetailPage({ params }: { params: { id: string } }) {
               {shown.map((p) => (
                 <tr key={p.id} className="border-t border-neutral-800/70">
                   <td className="px-3 py-2 font-semibold text-white">{p.name}</td>
-                  <td className="px-3 py-2 text-right font-mono font-bold" style={{ color: getTier(p.rating).color }}>
-                    {p.rating}
+                  <td className="px-3 py-2 text-right font-mono font-bold">
+                    <TierRating rating={p.rating} />
                   </td>
                   <td className="px-3 py-2 text-neutral-400">{p.positions.join("/")}</td>
-                  <td className="px-3 py-2 text-neutral-400">{p.era}</td>
+                  <td className="px-3 py-2 text-neutral-400">{eraLabel(p)}</td>
                   <td className="px-3 py-2 text-neutral-400">{p.teams[0] ?? ""}</td>
                 </tr>
               ))}

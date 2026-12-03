@@ -18,6 +18,7 @@ import ChatPanel from "@/components/social/ChatPanel";
 import CopyScoreBlock from "@/components/results/CopyScoreBlock";
 import DraftHistory from "@/components/draft/DraftHistory";
 import Header from "@/components/draft/DraftBudgetBar";
+import { liveTeamScore } from "@/domain/modes/liveScore";
 import InviteByName from "@/components/social/InviteByName";
 import PlayerCard from "@/components/draft/PlayerCard";
 import RosterSlot from "@/components/draft/RosterSlot";
@@ -25,9 +26,11 @@ import LiveClock from "@/components/play/LiveClock";
 import SealedListForm from "@/components/draft/SealedListForm";
 import SiteHeader from "@/components/site/SiteHeader";
 import { useAuth } from "@/hooks/AuthContext";
-import { openSlots, rulesOf, type HistoryEntry } from "@/domain/draft/draft";
+import { downhillCap, openSlots, rulesOf, type HistoryEntry } from "@/domain/draft/draft";
+import ModeRuleNote from "@/components/draft/ModeRuleNote";
 import ModeResults, { ResultActions } from "@/components/draft/ModeResults";
 import { gameMode, modeStrength, seriesTitle } from "@/domain/modes/modes";
+import { expandPackageRoster } from "@/domain/modes/packageDeal";
 import { matchAction, useMatch, useMatchHints } from "@/hooks/matchClient";
 import MysteryCard, { HintShop } from "@/components/draft/MysteryCard";
 import { hintsBought, type RevealedHints } from "@/domain/modes/mystery";
@@ -336,6 +339,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
             onSubmit={(list) => void act({ op: "list", id: match.id, bids: list })}
             budget={s.userBudget}
             rosterSize={rulesOf(s).rosterSize}
+            secondPrice={Boolean(s.secondPrice)}
           />
           {errorLine}
           {canClaimForfeit(match, user.id) && (
@@ -423,6 +427,8 @@ function MatchPageInner({ params }: { params: { id: string } }) {
   const slotLabelOf = (i: number) =>
     rules.slotNotes ? `${rules.slotLabels[i]} · ${rules.slotNotes[i]}` : rules.slotLabels[i];
   const last = lastResolved(s.history);
+  // Downhill: no bid above the last one you won with.
+  const bidCap = s.downhill ? Math.min(s.userBudget, downhillCap(s, "user")) : s.userBudget;
 
   return (
     <XFactorProvider value={match.state?.xfactor}>
@@ -434,9 +440,12 @@ function MatchPageInner({ params }: { params: { id: string } }) {
           cpuSlotsOpen={openSlots(s.cpuRoster)}
           categoryName={`vs ${opp} · ${cat}${match.format === "live" ? " · Live" : ""}`}
           opponent={opp}
+          userScore={liveTeamScore(s, "user")}
+          cpuScore={liveTeamScore(s, "cpu")}
         />
         <div className="flex flex-1 flex-col gap-6 px-4 py-6">
           {matchMode(match) === "full-gm" && <FullGmDraftPanel moneyLeft={s.userBudget} />}
+          <ModeRuleNote state={s} />
           <div className="grid grid-cols-1 gap-6 md:grid-cols-[1fr_minmax(0,320px)_1fr]">
             {/* Mobile: tabbed roster switcher */}
             <div className="order-2 flex gap-1 md:hidden">
@@ -552,7 +561,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                           ) : (
                             <BidInput
                               key={`nom-${match.turn}-${picked.id}`}
-                              budget={s.userBudget}
+                              budget={bidCap}
                               opponentBudget={s.cpuBudget}
                               disabled={busy}
                               disabledReason="Sending your nomination…"
@@ -626,7 +635,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                   ) : (
                     <BidInput
                       key={`${match.turn}-${s.currentPlayer.id}`}
-                      budget={s.userBudget}
+                      budget={bidCap}
                       opponentBudget={s.cpuBudget}
                       disabled={busy}
                       disabledReason="Sending your bid…"
@@ -716,7 +725,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
             </div>
           </div>
 
-          {s.history.length > 0 && <DraftHistory history={s.history} opponent={opp} />}
+          {s.history.length > 0 && <DraftHistory history={s.history} opponent={opp} packages={s.packages} />}
         </div>
       </main>
     </XFactorProvider>
@@ -763,8 +772,16 @@ function FinishedMatch({
 
   const mode = matchMode(match);
   const moneyLeft = (side: "user" | "cpu") => (mode === "full-gm" ? (side === "user" ? s.userBudget : s.cpuBudget) : 0);
-  const userStrength = modeStrength(mode, s.userRoster, match.category, moneyLeft("user"));
-  const oppStrength = modeStrength(mode, s.cpuRoster, match.category, moneyLeft("cpu"));
+  const userStrength = modeStrength(mode, s.userRoster, match.category, moneyLeft("user"), s.packages);
+  const oppStrength = modeStrength(mode, s.cpuRoster, match.category, moneyLeft("cpu"), s.packages);
+  // Package Deal: show each side's best five, the lineup that played (its weakest fit cut).
+  const shown = s.packages
+    ? {
+        ...s,
+        userRoster: expandPackageRoster(s, s.userRoster).roster,
+        cpuRoster: expandPackageRoster(s, s.cpuRoster).roster,
+      }
+    : s;
   const series = view.series;
   const resultText =
     match.status === "forfeit"
@@ -779,7 +796,7 @@ function FinishedMatch({
     <>
       <SiteHeader />
       <ModeResults
-        draft={s}
+        draft={shown}
         series={series ?? { games: [], userWins: 0, cpuWins: 0, winner: won ? "user" : "cpu" }}
         seriesTitle={seriesTitle(mode)}
         resultText={resultText}

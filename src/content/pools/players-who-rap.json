@@ -1,6 +1,422 @@
 [
   {
-    "entryId": "damian-lillard-trail blazers-players-who-rap",
+    "entryId": "lebron-james-heat-2013-players-who-rap",
+    "playerId": 2,
+    "name": "LeBron James",
+    "number": 6,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Cavaliers",
+      "Lakers",
+      "76ers"
+    ],
+    "rating": 99,
+    "accolades": [
+      "4x MVP",
+      "2x Champion",
+      "2x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 2003,
+    "season": 2013
+  },
+  {
+    "entryId": "lebron-james-heat-2012-players-who-rap",
+    "playerId": 2,
+    "name": "LeBron James",
+    "number": 6,
+    "positions": [
+      "SF",
+      "PF",
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Cavaliers",
+      "Lakers",
+      "76ers"
+    ],
+    "rating": 99,
+    "accolades": [
+      "3x MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2003,
+    "season": 2012
+  },
+  {
+    "entryId": "shaquille-o-neal-lakers-2000-players-who-rap",
+    "playerId": 11,
+    "name": "Shaquille O'Neal",
+    "number": 34,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Magic",
+      "Heat",
+      "Suns",
+      "Cavaliers",
+      "Celtics"
+    ],
+    "rating": 98,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1992,
+    "season": 2000
+  },
+  {
+    "entryId": "kobe-bryant-lakers-2009-players-who-rap",
+    "playerId": 12,
+    "name": "Kobe Bryant",
+    "number": 24,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 97,
+    "accolades": [
+      "MVP",
+      "4x Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 4,
+    "draftYear": null,
+    "season": 2009
+  },
+  {
+    "entryId": "shaquille-o-neal-lakers-2002-players-who-rap",
+    "playerId": 11,
+    "name": "Shaquille O'Neal",
+    "number": 34,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Magic",
+      "Heat",
+      "Suns",
+      "Cavaliers",
+      "Celtics"
+    ],
+    "rating": 97,
+    "accolades": [
+      "MVP",
+      "3x Champion",
+      "3x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": 1992,
+    "season": 2002
+  },
+  {
+    "entryId": "kobe-bryant-lakers-2010-players-who-rap",
+    "playerId": 12,
+    "name": "Kobe Bryant",
+    "number": 24,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 96,
+    "accolades": [
+      "MVP",
+      "5x Champion",
+      "2x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 5,
+    "draftYear": null,
+    "season": 2010
+  },
+  {
+    "entryId": "kevin-durant-warriors-2018-players-who-rap",
+    "playerId": 16,
+    "name": "Kevin Durant",
+    "number": 35,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "SuperSonics",
+      "Thunder",
+      "Nets",
+      "Suns",
+      "Rockets"
+    ],
+    "rating": 95,
+    "accolades": [
+      "MVP",
+      "2x Champion",
+      "2x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 2007,
+    "season": 2018
+  },
+  {
+    "entryId": "kevin-durant-thunder-2014-players-who-rap",
+    "playerId": 16,
+    "name": "Kevin Durant",
+    "number": 35,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Thunder",
+    "teams": [
+      "Thunder",
+      "SuperSonics",
+      "Warriors",
+      "Nets",
+      "Suns",
+      "Rockets"
+    ],
+    "rating": 95,
+    "accolades": [
+      "MVP",
+      "4x Scoring Champ",
+      "5x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2007,
+    "season": 2014
+  },
+  {
+    "entryId": "allen-iverson-76ers-2001-players-who-rap",
+    "playerId": 33,
+    "name": "Allen Iverson",
+    "number": 3,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Nuggets",
+      "Pistons"
+    ],
+    "rating": 94,
+    "accolades": [
+      "MVP",
+      "2x Scoring Champ",
+      "3x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1996,
+    "season": 2001
+  },
+  {
+    "entryId": "jason-kidd-nets-2002-players-who-rap",
+    "playerId": 74,
+    "name": "Jason Kidd",
+    "number": 5,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Mavericks",
+      "Suns",
+      "Knicks"
+    ],
+    "rating": 94,
+    "accolades": [
+      "4x All-NBA",
+      "Rookie of the Year",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2002
+  },
+  {
+    "entryId": "gary-payton-supersonics-2000-players-who-rap",
+    "playerId": 59,
+    "name": "Gary Payton",
+    "number": 20,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Lakers",
+      "Celtics",
+      "Heat"
+    ],
+    "rating": 93,
+    "accolades": [
+      "DPOY",
+      "7x All-NBA",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2000
+  },
+  {
+    "entryId": "gary-payton-supersonics-1998-players-who-rap",
+    "playerId": 59,
+    "name": "Gary Payton",
+    "number": 20,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Lakers",
+      "Celtics",
+      "Heat"
+    ],
+    "rating": 93,
+    "accolades": [
+      "DPOY",
+      "5x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1998
+  },
+  {
+    "entryId": "jason-kidd-nets-2003-players-who-rap",
+    "playerId": 74,
+    "name": "Jason Kidd",
+    "number": 5,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Mavericks",
+      "Suns",
+      "Knicks"
+    ],
+    "rating": 92,
+    "accolades": [
+      "5x All-NBA",
+      "Rookie of the Year",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2003
+  },
+  {
+    "entryId": "allen-iverson-76ers-2005-players-who-rap",
+    "playerId": 33,
+    "name": "Allen Iverson",
+    "number": 3,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Nuggets",
+      "Pistons"
+    ],
+    "rating": 91,
+    "accolades": [
+      "MVP",
+      "4x Scoring Champ",
+      "6x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1996,
+    "season": 2005
+  },
+  {
+    "entryId": "chris-webber-kings-2001-players-who-rap",
+    "playerId": 77,
+    "name": "Chris Webber",
+    "number": 4,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Warriors",
+      "Bullets",
+      "Wizards",
+      "76ers",
+      "Pistons"
+    ],
+    "rating": 91,
+    "accolades": [
+      "3x All-NBA",
+      "Rookie of the Year",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2001
+  },
+  {
+    "entryId": "damian-lillard-trail-blazers-2021-players-who-rap",
     "playerId": 49,
     "name": "Damian Lillard",
     "number": 0,
@@ -13,152 +429,73 @@
       "Trail Blazers",
       "Bucks"
     ],
-    "rating": 89,
+    "rating": 91,
     "accolades": [
-      "7x All-Star",
-      "Logo Lillard"
+      "6x All-NBA",
+      "Rookie of the Year",
+      "6x All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "draftYear": 2012,
+    "season": 2021
   },
   {
-    "entryId": "shaquille-oneal-lakers-players-who-rap",
-    "playerId": 11,
-    "name": "Shaquille O'Neal",
-    "number": 34,
-    "positions": [
-      "C"
-    ],
-    "era": "1990s-2000s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers",
-      "Magic",
-      "Heat"
-    ],
-    "rating": 95,
-    "accolades": [
-      "4x Champion",
-      "MVP",
-      "3x Finals MVP"
-    ],
-    "country": "USA",
-    "rings": 4
-  },
-  {
-    "entryId": "allen-iverson-76ers-players-who-rap",
-    "playerId": 33,
-    "name": "Allen Iverson",
-    "number": 3,
-    "positions": [
-      "PG"
-    ],
-    "era": "1990s-2000s",
-    "team": "76ers",
-    "teams": [
-      "76ers"
-    ],
-    "rating": 89,
-    "accolades": [
-      "MVP",
-      "4x Scoring Champ"
-    ],
-    "country": "USA",
-    "rings": 0
-  },
-  {
-    "entryId": "lonzo-ball-lakers-players-who-rap",
-    "playerId": 396,
-    "name": "Lonzo Ball",
-    "number": 2,
+    "entryId": "damian-lillard-trail-blazers-2020-players-who-rap",
+    "playerId": 49,
+    "name": "Damian Lillard",
+    "number": 0,
     "positions": [
       "PG"
     ],
     "era": "2010s-2020s",
-    "team": "Lakers",
+    "team": "Trail Blazers",
     "teams": [
+      "Trail Blazers",
+      "Bucks"
+    ],
+    "rating": 91,
+    "accolades": [
+      "5x All-NBA",
+      "Rookie of the Year",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2012,
+    "season": 2020
+  },
+  {
+    "entryId": "ron-artest-pacers-2004-players-who-rap",
+    "playerId": 639,
+    "name": "Ron Artest",
+    "number": 23,
+    "positions": [
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Bulls",
+      "Kings",
+      "Rockets",
       "Lakers",
-      "Pelicans",
-      "Bulls"
+      "Knicks"
     ],
-    "rating": 77,
+    "rating": 91,
     "accolades": [
-      "Big Baller Brand",
-      "Triple-double machine",
-      "BBB"
+      "DPOY",
+      "All-NBA",
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "draftYear": null,
+    "season": 2004
   },
   {
-    "entryId": "lamelo-ball-hornets-players-who-rap",
-    "playerId": 171,
-    "name": "LaMelo Ball",
-    "number": 1,
-    "positions": [
-      "PG"
-    ],
-    "era": "2020s",
-    "team": "Hornets",
-    "teams": [
-      "Hornets"
-    ],
-    "rating": 85,
-    "accolades": [
-      "All-Star",
-      "Rookie of the Year"
-    ],
-    "country": "USA",
-    "rings": 0
-  },
-  {
-    "entryId": "kobe-bryant-lakers-players-who-rap",
-    "playerId": 12,
-    "name": "Kobe Bryant",
-    "number": 24,
-    "positions": [
-      "SG"
-    ],
-    "era": "1990s-2010s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers"
-    ],
-    "rating": 95,
-    "accolades": [
-      "5x Champion",
-      "MVP",
-      "2x Finals MVP"
-    ],
-    "country": "USA",
-    "rings": 5
-  },
-  {
-    "entryId": "chris-webber-warriors-players-who-rap",
-    "playerId": 77,
-    "name": "Chris Webber",
-    "number": 4,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "1990s-2000s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors",
-      "Bullets",
-      "Kings"
-    ],
-    "rating": 83,
-    "accolades": [
-      "5x All-Star",
-      "Rookie of the Year"
-    ],
-    "country": "USA",
-    "rings": 0
-  },
-  {
-    "entryId": "tony-parker-spurs-players-who-rap",
+    "entryId": "tony-parker-spurs-2012-players-who-rap",
     "playerId": 52,
     "name": "Tony Parker",
     "number": 9,
@@ -168,42 +505,757 @@
     "era": "2000s-2010s",
     "team": "Spurs",
     "teams": [
-      "Spurs"
+      "Spurs",
+      "Hornets"
     ],
-    "rating": 82,
+    "rating": 91,
     "accolades": [
-      "4x Champion",
-      "Finals MVP"
+      "3x Champion",
+      "Finals MVP",
+      "2x All-NBA"
     ],
     "country": "France",
-    "rings": 4
+    "rings": 3,
+    "draftYear": null,
+    "season": 2012
   },
   {
-    "entryId": "lou-williams-76ers-players-who-rap",
+    "entryId": "tony-parker-spurs-2007-players-who-rap",
+    "playerId": 52,
+    "name": "Tony Parker",
+    "number": 9,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Hornets"
+    ],
+    "rating": 91,
+    "accolades": [
+      "3x Champion",
+      "Finals MVP",
+      "2x All-Star"
+    ],
+    "country": "France",
+    "rings": 3,
+    "draftYear": null,
+    "season": 2007
+  },
+  {
+    "entryId": "baron-davis-warriors-2007-players-who-rap",
+    "playerId": 105,
+    "name": "Baron Davis",
+    "number": 5,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Hornets",
+      "Clippers",
+      "Knicks"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2007
+  },
+  {
+    "entryId": "baron-davis-hornets-2004-players-who-rap",
+    "playerId": 105,
+    "name": "Baron Davis",
+    "number": 1,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Warriors",
+      "Clippers",
+      "Knicks"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2004
+  },
+  {
+    "entryId": "chris-webber-kings-2002-players-who-rap",
+    "playerId": 77,
+    "name": "Chris Webber",
+    "number": 4,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Warriors",
+      "Bullets",
+      "Wizards",
+      "76ers",
+      "Pistons"
+    ],
+    "rating": 90,
+    "accolades": [
+      "4x All-NBA",
+      "Rookie of the Year",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2002
+  },
+  {
+    "entryId": "carlos-boozer-jazz-2007-players-who-rap",
+    "playerId": 1383,
+    "name": "Carlos Boozer",
+    "number": 5,
+    "positions": [
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Cavaliers",
+      "Bulls",
+      "Lakers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2002,
+    "season": 2007
+  },
+  {
+    "entryId": "dana-barros-76ers-1995-players-who-rap",
+    "playerId": 430,
+    "name": "Dana Barros",
+    "number": 3,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "SuperSonics",
+      "Celtics",
+      "Pistons"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Most Improved",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1995
+  },
+  {
+    "entryId": "marcus-smart-celtics-2020-players-who-rap",
+    "playerId": 116,
+    "name": "Marcus Smart",
+    "number": 36,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Grizzlies",
+      "Lakers",
+      "Rockets"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "ron-artest-pacers-2003-players-who-rap",
+    "playerId": 639,
+    "name": "Ron Artest",
+    "number": 23,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Bulls",
+      "Kings",
+      "Rockets",
+      "Lakers",
+      "Knicks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2003
+  },
+  {
+    "entryId": "steve-francis-rockets-2003-players-who-rap",
+    "playerId": 106,
+    "name": "Steve Francis",
+    "number": 3,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2000s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Magic",
+      "Knicks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Rookie of the Year",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2003
+  },
+  {
+    "entryId": "steve-francis-rockets-2001-players-who-rap",
+    "playerId": 106,
+    "name": "Steve Francis",
+    "number": 3,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2000s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Magic",
+      "Knicks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2001
+  },
+  {
+    "entryId": "andre-drummond-pistons-2016-players-who-rap",
+    "playerId": 517,
+    "name": "Andre Drummond",
+    "number": 0,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Lakers",
+      "76ers",
+      "Bulls",
+      "Knicks"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2016
+  },
+  {
+    "entryId": "marcus-smart-celtics-2022-players-who-rap",
+    "playerId": 116,
+    "name": "Marcus Smart",
+    "number": 36,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Grizzlies",
+      "Lakers",
+      "Rockets"
+    ],
+    "rating": 88,
+    "accolades": [
+      "DPOY",
+      "3x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "aaron-gordon-nuggets-2024-players-who-rap",
+    "playerId": 296,
+    "name": "Aaron Gordon",
+    "number": 50,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Magic"
+    ],
+    "rating": 87,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2024
+  },
+  {
+    "entryId": "aaron-gordon-nuggets-2023-players-who-rap",
+    "playerId": 296,
+    "name": "Aaron Gordon",
+    "number": 50,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Magic"
+    ],
+    "rating": 87,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2023
+  },
+  {
+    "entryId": "andre-drummond-pistons-2019-players-who-rap",
+    "playerId": 517,
+    "name": "Andre Drummond",
+    "number": 0,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Lakers",
+      "76ers",
+      "Bulls",
+      "Knicks"
+    ],
+    "rating": 87,
+    "accolades": [
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2019
+  },
+  {
+    "entryId": "carlos-boozer-jazz-2008-players-who-rap",
+    "playerId": 1383,
+    "name": "Carlos Boozer",
+    "number": 5,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Cavaliers",
+      "Bulls",
+      "Lakers"
+    ],
+    "rating": 87,
+    "accolades": [
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2002,
+    "season": 2008
+  },
+  {
+    "entryId": "cedric-ceballos-lakers-1996-players-who-rap",
+    "playerId": 365,
+    "name": "Cedric Ceballos",
+    "number": 23,
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Suns",
+      "Mavericks",
+      "Heat"
+    ],
+    "rating": 86,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1996
+  },
+  {
+    "entryId": "cedric-ceballos-lakers-1995-players-who-rap",
+    "playerId": 365,
+    "name": "Cedric Ceballos",
+    "number": 23,
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Suns",
+      "Mavericks",
+      "Heat"
+    ],
+    "rating": 86,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1995
+  },
+  {
+    "entryId": "dennis-scott-magic-1996-players-who-rap",
+    "playerId": 4804,
+    "name": "Dennis Scott",
+    "number": 3,
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Mavericks",
+      "Timberwolves",
+      "Grizzlies"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1990,
+    "season": 1996
+  },
+  {
+    "entryId": "lou-williams-clippers-2018-players-who-rap",
     "playerId": 124,
     "name": "Lou Williams",
     "number": 23,
     "positions": [
-      "SG"
+      "SG",
+      "PG"
     ],
     "era": "2000s-2020s",
-    "team": "76ers",
+    "team": "Clippers",
     "teams": [
+      "Clippers",
       "76ers",
       "Hawks",
-      "Rockets",
-      "Lakers",
-      "Clippers"
+      "Raptors",
+      "Lakers"
     ],
-    "rating": 76,
+    "rating": 86,
     "accolades": [
-      "3x 6th Man of the Year"
+      "2x Sixth Man"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "draftYear": null,
+    "season": 2018
   },
   {
-    "entryId": "lance-stephenson-pacers-players-who-rap",
+    "entryId": "lou-williams-lakers-2017-players-who-rap",
+    "playerId": 124,
+    "name": "Lou Williams",
+    "number": 23,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "76ers",
+      "Hawks",
+      "Raptors",
+      "Clippers"
+    ],
+    "rating": 86,
+    "accolades": [
+      "Sixth Man of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2017
+  },
+  {
+    "entryId": "chris-mills-cavaliers-1997-players-who-rap",
+    "playerId": 498,
+    "name": "Chris Mills",
+    "number": 24,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Knicks",
+      "Warriors"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1997
+  },
+  {
+    "entryId": "delonte-west-cavaliers-2009-players-who-rap",
+    "playerId": 5534,
+    "name": "Delonte West",
+    "number": 13,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Celtics",
+      "Mavericks"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2004,
+    "season": 2009
+  },
+  {
+    "entryId": "delonte-west-celtics-2006-players-who-rap",
+    "playerId": 5534,
+    "name": "Delonte West",
+    "number": 13,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Cavaliers",
+      "Mavericks"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2004,
+    "season": 2006
+  },
+  {
+    "entryId": "lonzo-ball-bulls-2022-players-who-rap",
+    "playerId": 396,
+    "name": "Lonzo Ball",
+    "number": 2,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Lakers",
+      "Pelicans",
+      "Cavaliers"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "miles-bridges-hornets-2022-players-who-rap",
+    "playerId": 446,
+    "name": "Miles Bridges",
+    "number": 0,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Suns"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "dennis-scott-magic-1995-players-who-rap",
+    "playerId": 4804,
+    "name": "Dennis Scott",
+    "number": 3,
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Mavericks",
+      "Timberwolves",
+      "Grizzlies"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1990,
+    "season": 1995
+  },
+  {
+    "entryId": "lonzo-ball-pelicans-2021-players-who-rap",
+    "playerId": 396,
+    "name": "Lonzo Ball",
+    "number": 2,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pelicans",
+    "teams": [
+      "Pelicans",
+      "Lakers",
+      "Bulls",
+      "Cavaliers"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2021
+  },
+  {
+    "entryId": "brian-shaw-celtics-1991-players-who-rap",
+    "playerId": 4858,
+    "name": "Brian Shaw",
+    "number": 20,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Heat",
+      "Magic",
+      "76ers",
+      "Trail Blazers",
+      "Lakers"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1988,
+    "season": 1991
+  },
+  {
+    "entryId": "lance-stephenson-pacers-2013-players-who-rap",
     "playerId": 390,
     "name": "Lance Stephenson",
     "number": 1,
@@ -216,19 +1268,661 @@
     "teams": [
       "Pacers",
       "Hornets",
-      "Clippers",
       "Grizzlies",
-      "Timberwolves",
-      "Lakers",
-      "Hawks"
+      "Pelicans",
+      "Lakers"
     ],
-    "rating": 73,
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2010,
+    "season": 2013
+  },
+  {
+    "entryId": "miles-bridges-hornets-2025-players-who-rap",
+    "playerId": 446,
+    "name": "Miles Bridges",
+    "number": 0,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Suns"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2025
+  },
+  {
+    "entryId": "tyrone-nesby-clippers-1999-players-who-rap",
+    "playerId": 4094,
+    "name": "Tyrone Nesby",
+    "number": 8,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Wizards"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1999
+  },
+  {
+    "entryId": "c-j-miles-pacers-2015-players-who-rap",
+    "playerId": 3892,
+    "name": "C.J. Miles",
+    "number": 0,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Jazz",
+      "Cavaliers",
+      "Raptors",
+      "Wizards",
+      "Celtics"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2005,
+    "season": 2015
+  },
+  {
+    "entryId": "lance-stephenson-pacers-2014-players-who-rap",
+    "playerId": 390,
+    "name": "Lance Stephenson",
+    "number": 1,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Hornets",
+      "Grizzlies",
+      "Pelicans",
+      "Lakers"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2010,
+    "season": 2014
+  },
+  {
+    "entryId": "stephen-jackson-warriors-2007-players-who-rap",
+    "playerId": 651,
+    "name": "Stephen Jackson",
+    "number": 1,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Nets",
+      "Spurs",
+      "Hawks",
+      "Pacers",
+      "Bobcats",
+      "Clippers"
+    ],
+    "rating": 82,
     "accolades": [
-      "Born Ready",
-      "Ear blower",
-      "Triple-double machine"
+      "Champion"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 1,
+    "draftYear": null,
+    "season": 2007
+  },
+  {
+    "entryId": "stephen-jackson-pacers-2005-players-who-rap",
+    "playerId": 651,
+    "name": "Stephen Jackson",
+    "number": 1,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Nets",
+      "Spurs",
+      "Hawks",
+      "Warriors",
+      "Bobcats",
+      "Clippers"
+    ],
+    "rating": 82,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2005
+  },
+  {
+    "entryId": "c-j-miles-cavaliers-2014-players-who-rap",
+    "playerId": 3892,
+    "name": "C.J. Miles",
+    "number": 0,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Jazz",
+      "Pacers",
+      "Raptors",
+      "Wizards",
+      "Celtics"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2005,
+    "season": 2014
+  },
+  {
+    "entryId": "malik-sealy-timberwolves-2000-players-who-rap",
+    "playerId": 4817,
+    "name": "Malik Sealy",
+    "number": 2,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Pacers",
+      "Clippers",
+      "Pistons"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1992,
+    "season": 2000
+  },
+  {
+    "entryId": "iman-shumpert-cavaliers-2015-players-who-rap",
+    "playerId": 4880,
+    "name": "Iman Shumpert",
+    "number": 4,
+    "positions": [
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Knicks",
+      "Kings",
+      "Nets"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2011,
+    "season": 2015
+  },
+  {
+    "entryId": "javale-mcgee-wizards-2011-players-who-rap",
+    "playerId": 507,
+    "name": "JaVale McGee",
+    "number": 34,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2020s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Nuggets",
+      "Mavericks",
+      "Warriors",
+      "Lakers",
+      "Cavaliers",
+      "Suns",
+      "Kings"
+    ],
+    "rating": 79,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2011
+  },
+  {
+    "entryId": "joe-smith-bucks-2004-players-who-rap",
+    "playerId": 4980,
+    "name": "Joe Smith",
+    "number": 8,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Warriors",
+      "Timberwolves",
+      "Pistons",
+      "76ers",
+      "Bulls",
+      "Cavaliers",
+      "Hawks",
+      "Lakers"
+    ],
+    "rating": 79,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1995,
+    "season": 2004
+  },
+  {
+    "entryId": "joe-smith-timberwolves-2002-players-who-rap",
+    "playerId": 4980,
+    "name": "Joe Smith",
+    "number": 32,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1990s-2010s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Warriors",
+      "Pistons",
+      "Bucks",
+      "76ers",
+      "Bulls",
+      "Cavaliers",
+      "Hawks",
+      "Lakers"
+    ],
+    "rating": 79,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1995,
+    "season": 2002
+  },
+  {
+    "entryId": "dermarr-johnson-nuggets-2005-players-who-rap",
+    "playerId": 217,
+    "name": "DerMarr Johnson",
+    "number": 3,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Hawks",
+      "Knicks",
+      "Spurs"
+    ],
+    "rating": 78,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2000,
+    "season": 2005
+  },
+  {
+    "entryId": "isaiah-rider-trail-blazers-1998-players-who-rap",
+    "playerId": 4581,
+    "name": "Isaiah Rider",
+    "number": 34,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Timberwolves",
+      "Hawks",
+      "Lakers",
+      "Nuggets"
+    ],
+    "rating": 78,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1993,
+    "season": 1998
+  },
+  {
+    "entryId": "javale-mcgee-lakers-2019-players-who-rap",
+    "playerId": 507,
+    "name": "JaVale McGee",
+    "number": 7,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2020s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Wizards",
+      "Nuggets",
+      "Mavericks",
+      "Warriors",
+      "Cavaliers",
+      "Suns",
+      "Kings"
+    ],
+    "rating": 78,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 2019
+  },
+  {
+    "entryId": "marquis-daniels-mavericks-2004-players-who-rap",
+    "playerId": 1930,
+    "name": "Marquis Daniels",
+    "number": 6,
+    "positions": [
+      "SG",
+      "PG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Pacers",
+      "Celtics",
+      "Bucks"
+    ],
+    "rating": 78,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2004
+  },
+  {
+    "entryId": "iman-shumpert-knicks-2014-players-who-rap",
+    "playerId": 4880,
+    "name": "Iman Shumpert",
+    "number": 21,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Cavaliers",
+      "Kings",
+      "Nets"
+    ],
+    "rating": 77,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2011,
+    "season": 2014
+  },
+  {
+    "entryId": "marquis-daniels-mavericks-2006-players-who-rap",
+    "playerId": 1930,
+    "name": "Marquis Daniels",
+    "number": 6,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Pacers",
+      "Celtics",
+      "Bucks"
+    ],
+    "rating": 77,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2006
+  },
+  {
+    "entryId": "rashad-mccants-timberwolves-2008-players-who-rap",
+    "playerId": 3745,
+    "name": "Rashad McCants",
+    "number": 1,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2000s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Kings"
+    ],
+    "rating": 77,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2005,
+    "season": 2008
+  },
+  {
+    "entryId": "troy-hudson-timberwolves-2003-players-who-rap",
+    "playerId": 2948,
+    "name": "Troy Hudson",
+    "number": 16,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Jazz",
+      "Clippers",
+      "Magic",
+      "Warriors"
+    ],
+    "rating": 77,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2003
+  },
+  {
+    "entryId": "isaiah-rider-hawks-2000-players-who-rap",
+    "playerId": 4581,
+    "name": "Isaiah Rider",
+    "number": 34,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Timberwolves",
+      "Trail Blazers",
+      "Lakers",
+      "Nuggets"
+    ],
+    "rating": 76,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1993,
+    "season": 2000
+  },
+  {
+    "entryId": "marvin-bagley-iii-wizards-2026-players-who-rap",
+    "playerId": 608,
+    "name": "Marvin Bagley III",
+    "number": 35,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Kings",
+      "Pistons",
+      "Nuggets"
+    ],
+    "rating": 73,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2018,
+    "season": 2026
+  },
+  {
+    "entryId": "marvin-bagley-iii-wizards-2024-players-who-rap",
+    "playerId": 608,
+    "name": "Marvin Bagley III",
+    "number": 35,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Kings",
+      "Pistons",
+      "Nuggets"
+    ],
+    "rating": 72,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2018,
+    "season": 2024
+  },
+  {
+    "entryId": "dee-brown-jazz-2007-players-who-rap",
+    "playerId": 1499,
+    "name": "Dee Brown",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Wizards"
+    ],
+    "rating": 64,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2006,
+    "season": 2007
+  },
+  {
+    "entryId": "maurice-ager-nets-2009-players-who-rap",
+    "playerId": 1027,
+    "name": "Maurice Ager",
+    "number": 13,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Mavericks",
+      "Timberwolves"
+    ],
+    "rating": 56,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2006,
+    "season": 2009
+  },
+  {
+    "entryId": "maurice-ager-nets-2008-players-who-rap",
+    "playerId": 1027,
+    "name": "Maurice Ager",
+    "number": 13,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Mavericks",
+      "Timberwolves"
+    ],
+    "rating": 53,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2006,
+    "season": 2008
   }
 ]

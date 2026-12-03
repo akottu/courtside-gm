@@ -2,8 +2,8 @@ import PlayerSilhouette from "@/components/ui/PlayerSilhouette";
 import TraitChip from "@/components/ui/TraitChip";
 import { penaltyForSlot } from "@/domain/draft/positionPenalty";
 import { teamAbbrev, countryCode } from "@/domain/draft/chemistry";
-import { getTier } from "@/domain/players/tiers";
-import { ROSTER_POSITIONS } from "@/domain/types";
+import TierRating from "@/components/ui/TierRating";
+import { ROSTER_POSITIONS, jerseyNumber } from "@/domain/types";
 import type { RosterEntry } from "@/domain/types";
 
 interface RosterSlotProps {
@@ -60,7 +60,6 @@ export default function RosterSlot({
     );
   } else {
     const slotPenalty = showRating ? slotPenaltyFn(entry.player.positions, index) : 0;
-    const effectiveRating = entry.player.rating - slotPenalty;
     const hasChemistry = chemistrySlots?.has(index) ?? false;
     const playerCountry = entry.player.country;
     const badge =
@@ -78,12 +77,15 @@ export default function RosterSlot({
       >
         <PlayerSilhouette
           teams={entry.player.teams}
-          number={entry.player.number}
+          number={jerseyNumber(entry.player)}
           name={entry.player.name}
           className="h-9 w-9"
         />
+        {/* Two lines, so the name always gets the full width: the name, then the position and the
+            results screen's columns, always shown (dim at 0): price, rating, out of position,
+            chemistry. Nothing shifts when a penalty or chemistry appears. */}
         <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-1.5">
+          <div className="flex min-w-0 items-center gap-1.5">
             <p className="truncate text-sm font-semibold text-white">{entry.player.name}</p>
             {badge && (
               <span
@@ -95,28 +97,34 @@ export default function RosterSlot({
               </span>
             )}
           </div>
-          <p className="text-xs text-neutral-400">{entry.player.positions.join("/")}</p>
-          <TraitChip playerId={entry.player.id} />
-        </div>
-        {/* Right side: bid + rating info stacked vertically, right-aligned */}
-        <div className="flex shrink-0 items-center gap-2">
-          <span className="font-mono text-xs text-brand-400">${entry.paid}</span>
-          {showRating ? (
-            <div className="flex items-center gap-1">
-              {slotPenalty > 0 && <span className="text-3xs font-bold text-red-400">−{slotPenalty}</span>}
-              {hasChemistry && chemistryBonus ? (
-                <span className="text-3xs font-bold text-emerald-400">+{chemistryBonus}</span>
+          <div className="flex items-center justify-between gap-2">
+            <p className="min-w-0 truncate text-xs text-neutral-400">{entry.player.positions.join("/")}</p>
+            <div className="flex shrink-0 items-center gap-1.5">
+              <span className="w-7 text-right font-mono text-xs text-brand-400">${entry.paid}</span>
+              {showRating ? (
+                <>
+                  <TierRating
+                    rating={entry.player.rating}
+                    shown={entry.player.rating}
+                    className="w-6 text-right font-mono text-sm font-bold"
+                  />
+                  <span
+                    className={`w-5 text-right text-3xs font-bold ${slotPenalty > 0 ? "text-red-400" : "text-red-400/20"}`}
+                  >
+                    -{slotPenalty > 0 ? slotPenalty : 0}
+                  </span>
+                  <span
+                    className={`w-5 text-right text-3xs font-bold ${
+                      hasChemistry && chemistryBonus ? "text-emerald-400" : "text-emerald-400/20"
+                    }`}
+                  >
+                    +{hasChemistry && chemistryBonus ? chemistryBonus : 0}
+                  </span>
+                </>
               ) : null}
-              <span
-                className="font-mono text-sm font-bold"
-                style={{ color: getTier(slotPenalty > 0 ? effectiveRating : entry.player.rating).color }}
-              >
-                {slotPenalty > 0 || (hasChemistry && chemistryBonus)
-                  ? effectiveRating + (chemistryBonus ?? 0)
-                  : entry.player.rating}
-              </span>
             </div>
-          ) : null}
+          </div>
+          <TraitChip playerId={entry.player.id} />
         </div>
       </div>
     );

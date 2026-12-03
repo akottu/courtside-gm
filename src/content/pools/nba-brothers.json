@@ -1,76 +1,6 @@
 [
   {
-    "entryId": "stephen-curry-warriors-nba-brothers",
-    "playerId": 17,
-    "name": "Stephen Curry",
-    "number": 30,
-    "positions": [
-      "PG"
-    ],
-    "era": "2010s-2020s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors"
-    ],
-    "rating": 93,
-    "accolades": [
-      "4x Champion",
-      "2x MVP",
-      "Greatest Shooter Ever"
-    ],
-    "country": "USA",
-    "rings": 4
-  },
-  {
-    "entryId": "pau-gasol-lakers-nba-brothers",
-    "playerId": 185,
-    "name": "Pau Gasol",
-    "number": 16,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "2000s-2010s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers",
-      "Grizzlies",
-      "Bulls",
-      "Spurs"
-    ],
-    "rating": 85,
-    "accolades": [
-      "2x Champion",
-      "6x All-Star"
-    ],
-    "country": "Spain",
-    "rings": 2
-  },
-  {
-    "entryId": "marc-gasol-grizzlies-nba-brothers",
-    "playerId": 186,
-    "name": "Marc Gasol",
-    "number": 33,
-    "positions": [
-      "C"
-    ],
-    "era": "2010s-2020s",
-    "team": "Grizzlies",
-    "teams": [
-      "Grizzlies",
-      "Raptors",
-      "Lakers"
-    ],
-    "rating": 82,
-    "accolades": [
-      "Champion",
-      "Defensive POY"
-    ],
-    "country": "Spain",
-    "rings": 1
-  },
-  {
-    "entryId": "giannis-antetokounmpo-bucks-nba-brothers",
+    "entryId": "giannis-antetokounmpo-bucks-2021-nba-brothers",
     "playerId": 9,
     "name": "Giannis Antetokounmpo",
     "number": 34,
@@ -82,95 +12,1063 @@
     "era": "2010s-2020s",
     "team": "Bucks",
     "teams": [
-      "Bucks"
+      "Bucks",
+      "Heat"
     ],
-    "rating": 95,
+    "rating": 97,
     "accolades": [
       "2x MVP",
       "Champion",
       "Finals MVP"
     ],
     "country": "Greece",
-    "rings": 1
+    "rings": 1,
+    "draftYear": null,
+    "season": 2021
   },
   {
-    "entryId": "brook-lopez-nets-nba-brothers",
+    "entryId": "stephen-curry-warriors-2015-nba-brothers",
+    "playerId": 17,
+    "name": "Stephen Curry",
+    "number": 30,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 97,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "2x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2015
+  },
+  {
+    "entryId": "giannis-antetokounmpo-bucks-2020-nba-brothers",
+    "playerId": 9,
+    "name": "Giannis Antetokounmpo",
+    "number": 34,
+    "positions": [
+      "PF",
+      "C",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Heat"
+    ],
+    "rating": 96,
+    "accolades": [
+      "2x MVP",
+      "DPOY",
+      "4x All-NBA"
+    ],
+    "country": "Greece",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "stephen-curry-warriors-2016-nba-brothers",
+    "playerId": 17,
+    "name": "Stephen Curry",
+    "number": 30,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 96,
+    "accolades": [
+      "2x MVP",
+      "Champion",
+      "Scoring Champ"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2016
+  },
+  {
+    "entryId": "bernard-king-knicks-1984-nba-brothers",
+    "playerId": 99,
+    "name": "Bernard King",
+    "number": 30,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1990s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Nets",
+      "Jazz",
+      "Warriors",
+      "Bullets"
+    ],
+    "rating": 92,
+    "accolades": [
+      "2x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1984
+  },
+  {
+    "entryId": "george-gervin-spurs-1979-nba-brothers",
+    "playerId": 36,
+    "name": "George Gervin",
+    "number": 44,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Squires",
+      "Bulls"
+    ],
+    "rating": 92,
+    "accolades": [
+      "2x Scoring Champ",
+      "3x All-NBA",
+      "2x All-ABA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1979
+  },
+  {
+    "entryId": "george-gervin-spurs-1978-nba-brothers",
+    "playerId": 36,
+    "name": "George Gervin",
+    "number": 44,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Squires",
+      "Bulls"
+    ],
+    "rating": 92,
+    "accolades": [
+      "Scoring Champ",
+      "2x All-NBA",
+      "2x All-ABA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1978
+  },
+  {
+    "entryId": "george-mikan-lakers-1951-nba-brothers",
+    "playerId": 40,
+    "name": "George Mikan",
+    "number": 99,
+    "positions": [
+      "C"
+    ],
+    "era": "1940s-1950s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 92,
+    "accolades": [
+      "2x Champion",
+      "3x Scoring Champ",
+      "3x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1951
+  },
+  {
+    "entryId": "gus-williams-supersonics-1982-nba-brothers",
+    "playerId": 5625,
+    "name": "Gus Williams",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Warriors",
+      "Bullets",
+      "Hawks"
+    ],
+    "rating": 92,
+    "accolades": [
+      "Champion",
+      "2x All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1975,
+    "season": 1982
+  },
+  {
+    "entryId": "blake-griffin-clippers-2015-nba-brothers",
+    "playerId": 69,
+    "name": "Blake Griffin",
+    "number": 32,
+    "positions": [
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Pistons",
+      "Nets",
+      "Celtics"
+    ],
+    "rating": 91,
+    "accolades": [
+      "4x All-NBA",
+      "Rookie of the Year",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2009,
+    "season": 2015
+  },
+  {
+    "entryId": "blake-griffin-clippers-2014-nba-brothers",
+    "playerId": 69,
+    "name": "Blake Griffin",
+    "number": 32,
+    "positions": [
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Pistons",
+      "Nets",
+      "Celtics"
+    ],
+    "rating": 91,
+    "accolades": [
+      "3x All-NBA",
+      "Rookie of the Year",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2009,
+    "season": 2014
+  },
+  {
+    "entryId": "dominique-wilkins-hawks-1986-nba-brothers",
+    "playerId": 38,
+    "name": "Dominique Wilkins",
+    "number": 21,
+    "positions": [
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Celtics",
+      "Spurs",
+      "Magic"
+    ],
+    "rating": 91,
+    "accolades": [
+      "Scoring Champ",
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1986
+  },
+  {
+    "entryId": "evan-mobley-cavaliers-2025-nba-brothers",
+    "playerId": 180,
+    "name": "Evan Mobley",
+    "number": 4,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "DPOY",
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2025
+  },
+  {
+    "entryId": "george-mikan-lakers-1954-nba-brothers",
+    "playerId": 40,
+    "name": "George Mikan",
+    "number": 99,
+    "positions": [
+      "C"
+    ],
+    "era": "1940s-1950s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "5x Champion",
+      "3x Scoring Champ",
+      "6x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 5,
+    "draftYear": null,
+    "season": 1954
+  },
+  {
+    "entryId": "marc-gasol-grizzlies-2015-nba-brothers",
+    "playerId": 186,
+    "name": "Marc Gasol",
+    "number": 33,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Raptors",
+      "Lakers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "DPOY",
+      "2x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "Spain",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2015
+  },
+  {
+    "entryId": "marc-gasol-grizzlies-2013-nba-brothers",
+    "playerId": 186,
+    "name": "Marc Gasol",
+    "number": 33,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Raptors",
+      "Lakers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "DPOY",
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "Spain",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2013
+  },
+  {
+    "entryId": "pau-gasol-lakers-2010-nba-brothers",
+    "playerId": 185,
+    "name": "Pau Gasol",
+    "number": 16,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Grizzlies",
+      "Bulls",
+      "Spurs"
+    ],
+    "rating": 91,
+    "accolades": [
+      "2x Champion",
+      "2x All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "Spain",
+    "rings": 2,
+    "draftYear": null,
+    "season": 2010
+  },
+  {
+    "entryId": "pau-gasol-lakers-2009-nba-brothers",
+    "playerId": 185,
+    "name": "Pau Gasol",
+    "number": 16,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Grizzlies",
+      "Bulls",
+      "Spurs"
+    ],
+    "rating": 91,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "Spain",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2009
+  },
+  {
+    "entryId": "bernard-king-knicks-1985-nba-brothers",
+    "playerId": 99,
+    "name": "Bernard King",
+    "number": 30,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1990s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Nets",
+      "Jazz",
+      "Warriors",
+      "Bullets"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Scoring Champ",
+      "3x All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1985
+  },
+  {
+    "entryId": "dominique-wilkins-hawks-1993-nba-brothers",
+    "playerId": 38,
+    "name": "Dominique Wilkins",
+    "number": 21,
+    "positions": [
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Celtics",
+      "Spurs",
+      "Magic"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Scoring Champ",
+      "6x All-NBA",
+      "8x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1993
+  },
+  {
+    "entryId": "gus-williams-supersonics-1980-nba-brothers",
+    "playerId": 5625,
+    "name": "Gus Williams",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Warriors",
+      "Bullets",
+      "Hawks"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Champion",
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1975,
+    "season": 1980
+  },
+  {
+    "entryId": "horace-grant-bulls-1992-nba-brothers",
+    "playerId": 361,
+    "name": "Horace Grant",
+    "number": 54,
+    "positions": [
+      "PF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Magic",
+      "SuperSonics",
+      "Lakers"
+    ],
+    "rating": 90,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1992
+  },
+  {
+    "entryId": "jrue-holiday-bucks-2021-nba-brothers",
+    "playerId": 65,
+    "name": "Jrue Holiday",
+    "number": 21,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "76ers",
+      "Pelicans",
+      "Celtics",
+      "Trail Blazers"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Champion",
+      "All-Star",
+      "3x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2021
+  },
+  {
+    "entryId": "klay-thompson-warriors-2016-nba-brothers",
+    "playerId": 63,
+    "name": "Klay Thompson",
+    "number": 11,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Mavericks",
+      "Heat"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Champion",
+      "2x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2016
+  },
+  {
+    "entryId": "klay-thompson-warriors-2015-nba-brothers",
+    "playerId": 63,
+    "name": "Klay Thompson",
+    "number": 11,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Mavericks",
+      "Heat"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2015
+  },
+  {
+    "entryId": "mark-price-cavaliers-1994-nba-brothers",
+    "playerId": 142,
+    "name": "Mark Price",
+    "number": 25,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Bullets",
+      "Warriors",
+      "Magic"
+    ],
+    "rating": 90,
+    "accolades": [
+      "4x All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1994
+  },
+  {
+    "entryId": "mark-price-cavaliers-1993-nba-brothers",
+    "playerId": 142,
+    "name": "Mark Price",
+    "number": 25,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Bullets",
+      "Warriors",
+      "Magic"
+    ],
+    "rating": 90,
+    "accolades": [
+      "3x All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1993
+  },
+  {
+    "entryId": "amen-thompson-rockets-2025-nba-brothers",
+    "playerId": 416,
+    "name": "Amen Thompson",
+    "number": 1,
+    "positions": [
+      "SF",
+      "PF",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2025
+  },
+  {
+    "entryId": "ausar-thompson-pistons-2026-nba-brothers",
+    "playerId": 520,
+    "name": "Ausar Thompson",
+    "number": 9,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "brook-lopez-nets-2013-nba-brothers",
     "playerId": 152,
     "name": "Brook Lopez",
     "number": 11,
     "positions": [
       "C"
     ],
-    "era": "2010s-2020s",
+    "era": "2000s-2020s",
     "team": "Nets",
     "teams": [
       "Nets",
-      "Bucks"
+      "Lakers",
+      "Bucks",
+      "Clippers"
     ],
-    "rating": 78,
+    "rating": 89,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2013
+  },
+  {
+    "entryId": "evan-mobley-cavaliers-2026-nba-brothers",
+    "playerId": 180,
+    "name": "Evan Mobley",
+    "number": 4,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "DPOY",
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "horace-grant-magic-1996-nba-brothers",
+    "playerId": 361,
+    "name": "Horace Grant",
+    "number": 54,
+    "positions": [
+      "PF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Bulls",
+      "SuperSonics",
+      "Lakers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "3x Champion",
+      "All-Star",
+      "4x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1996
+  },
+  {
+    "entryId": "jim-paxson-trail-blazers-1983-nba-brothers",
+    "playerId": 4308,
+    "name": "Jim Paxson",
+    "number": 4,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Celtics"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1979,
+    "season": 1983
+  },
+  {
+    "entryId": "jrue-holiday-bucks-2023-nba-brothers",
+    "playerId": 65,
+    "name": "Jrue Holiday",
+    "number": 21,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "76ers",
+      "Pelicans",
+      "Celtics",
+      "Trail Blazers"
+    ],
+    "rating": 89,
     "accolades": [
       "Champion",
+      "2x All-Star",
+      "5x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2023
+  },
+  {
+    "entryId": "ausar-thompson-pistons-2027-nba-brothers",
+    "playerId": 520,
+    "name": "Ausar Thompson",
+    "number": 9,
+    "positions": [
+      "SF",
+      "PF",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons"
+    ],
+    "rating": 88,
+    "accolades": [
       "All-Defense"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 0,
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "robin-lopez-suns-nba-brothers",
-    "playerId": 508,
-    "name": "Robin Lopez",
-    "number": 8,
+    "entryId": "brook-lopez-bucks-2023-nba-brothers",
+    "playerId": 152,
+    "name": "Brook Lopez",
+    "number": 11,
     "positions": [
       "C"
+    ],
+    "era": "2000s-2020s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Nets",
+      "Lakers",
+      "Clippers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Champion",
+      "All-Star",
+      "2x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2023
+  },
+  {
+    "entryId": "calvin-natt-nuggets-1985-nba-brothers",
+    "playerId": 4068,
+    "name": "Calvin Natt",
+    "number": 33,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Nets",
+      "Trail Blazers",
+      "Pacers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1979,
+    "season": 1985
+  },
+  {
+    "entryId": "goran-dragic-suns-2014-nba-brothers",
+    "playerId": 440,
+    "name": "Goran Dragic",
+    "number": 1,
+    "positions": [
+      "SG",
+      "PG"
     ],
     "era": "2000s-2020s",
     "team": "Suns",
     "teams": [
       "Suns",
-      "Hornets",
-      "Trail Blazers",
-      "Knicks",
-      "Bulls",
-      "Bucks",
-      "Wizards",
-      "Magic",
-      "Cavaliers"
+      "Rockets",
+      "Heat",
+      "Raptors",
+      "Bulls"
     ],
-    "rating": 74,
+    "rating": 88,
     "accolades": [
-      "Champion",
-      "Mascot fighter",
-      "Twin bro"
+      "All-NBA",
+      "Most Improved"
     ],
-    "country": "USA",
-    "rings": 1
+    "country": "Slovenia",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2014
   },
   {
-    "entryId": "jrue-holiday-76ers-nba-brothers",
-    "playerId": 65,
-    "name": "Jrue Holiday",
-    "number": 11,
+    "entryId": "jr-smith-nuggets-2009-nba-brothers",
+    "playerId": 389,
+    "name": "JR Smith",
+    "number": 1,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Hornets",
+      "Knicks",
+      "Cavaliers",
+      "Lakers"
+    ],
+    "rating": 88,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2009
+  },
+  {
+    "entryId": "jeff-teague-hawks-2015-nba-brothers",
+    "playerId": 339,
+    "name": "Jeff Teague",
+    "number": 0,
     "positions": [
       "PG"
     ],
-    "era": "2000s-2020s",
-    "team": "76ers",
+    "era": "2010s-2020s",
+    "team": "Hawks",
     "teams": [
-      "76ers",
-      "Pelicans",
-      "Bucks",
+      "Hawks",
+      "Pacers",
+      "Timberwolves",
       "Celtics"
     ],
-    "rating": 83,
+    "rating": 88,
     "accolades": [
-      "2x Champion",
-      "All-Defense"
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 0,
+    "draftYear": null,
+    "season": 2015
   },
   {
-    "entryId": "lamelo-ball-hornets-nba-brothers",
+    "entryId": "jim-paxson-trail-blazers-1984-nba-brothers",
+    "playerId": 4308,
+    "name": "Jim Paxson",
+    "number": 4,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Celtics"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1979,
+    "season": 1984
+  },
+  {
+    "entryId": "lamelo-ball-hornets-2026-nba-brothers",
     "playerId": 171,
     "name": "LaMelo Ball",
     "number": 1,
@@ -180,18 +1078,769 @@
     "era": "2020s",
     "team": "Hornets",
     "teams": [
-      "Hornets"
+      "Hornets",
+      "Timberwolves"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2020,
+    "season": 2026
+  },
+  {
+    "entryId": "lamelo-ball-hornets-2022-nba-brothers",
+    "playerId": 171,
+    "name": "LaMelo Ball",
+    "number": 2,
+    "positions": [
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Timberwolves"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2020,
+    "season": 2022
+  },
+  {
+    "entryId": "ray-williams-nets-1982-nba-brothers",
+    "playerId": 5658,
+    "name": "Ray Williams",
+    "number": 13,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Knicks",
+      "Kings",
+      "Celtics",
+      "Spurs"
+    ],
+    "rating": 88,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1977,
+    "season": 1982
+  },
+  {
+    "entryId": "rodney-mccray-rockets-1987-nba-brothers",
+    "playerId": 3769,
+    "name": "Rodney McCray",
+    "number": 22,
+    "positions": [
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Kings",
+      "Mavericks",
+      "Bulls"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1983,
+    "season": 1987
+  },
+  {
+    "entryId": "campy-russell-cavaliers-1979-nba-brothers",
+    "playerId": 4714,
+    "name": "Campy Russell",
+    "number": 20,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Knicks"
+    ],
+    "rating": 87,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1974,
+    "season": 1979
+  },
+  {
+    "entryId": "dick-van-arsdale-suns-1971-nba-brothers",
+    "playerId": 5359,
+    "name": "Dick Van Arsdale",
+    "number": 5,
+    "positions": [
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Knicks"
+    ],
+    "rating": 87,
+    "accolades": [
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1965,
+    "season": 1971
+  },
+  {
+    "entryId": "rodney-mccray-rockets-1986-nba-brothers",
+    "playerId": 3769,
+    "name": "Rodney McCray",
+    "number": 22,
+    "positions": [
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Kings",
+      "Mavericks",
+      "Bulls"
+    ],
+    "rating": 87,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1983,
+    "season": 1986
+  },
+  {
+    "entryId": "amen-thompson-rockets-2027-nba-brothers",
+    "playerId": 416,
+    "name": "Amen Thompson",
+    "number": 1,
+    "positions": [
+      "SF",
+      "SG",
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets"
+    ],
+    "rating": 86,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2027
+  },
+  {
+    "entryId": "brent-barry-supersonics-2002-nba-brothers",
+    "playerId": 492,
+    "name": "Brent Barry",
+    "number": 31,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Clippers",
+      "Bulls",
+      "Spurs",
+      "Rockets"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2002
+  },
+  {
+    "entryId": "calvin-natt-trail-blazers-1984-nba-brothers",
+    "playerId": 4068,
+    "name": "Calvin Natt",
+    "number": 33,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Nets",
+      "Nuggets",
+      "Pacers"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1979,
+    "season": 1984
+  },
+  {
+    "entryId": "franz-wagner-magic-2025-nba-brothers",
+    "playerId": 179,
+    "name": "Franz Wagner",
+    "number": 22,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "Germany",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2025
+  },
+  {
+    "entryId": "julian-champagnie-spurs-2026-nba-brothers",
+    "playerId": 595,
+    "name": "Julian Champagnie",
+    "number": 30,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "ray-williams-knicks-1981-nba-brothers",
+    "playerId": 5658,
+    "name": "Ray Williams",
+    "number": 13,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Nets",
+      "Kings",
+      "Celtics",
+      "Spurs"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1977,
+    "season": 1981
+  },
+  {
+    "entryId": "brent-barry-supersonics-2004-nba-brothers",
+    "playerId": 492,
+    "name": "Brent Barry",
+    "number": 31,
+    "positions": [
+      "SG",
+      "PG",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Clippers",
+      "Bulls",
+      "Spurs",
+      "Rockets"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2004
+  },
+  {
+    "entryId": "campy-russell-cavaliers-1978-nba-brothers",
+    "playerId": 4714,
+    "name": "Campy Russell",
+    "number": 20,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Knicks"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1974,
+    "season": 1978
+  },
+  {
+    "entryId": "delon-wright-raptors-2018-nba-brothers",
+    "playerId": 5755,
+    "name": "Delon Wright",
+    "number": 55,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Mavericks",
+      "Pistons",
+      "Hawks",
+      "Wizards",
+      "Knicks"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2015,
+    "season": 2018
+  },
+  {
+    "entryId": "franz-wagner-magic-2027-nba-brothers",
+    "playerId": 179,
+    "name": "Franz Wagner",
+    "number": 22,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "Germany",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2027
+  },
+  {
+    "entryId": "goran-dragic-heat-2017-nba-brothers",
+    "playerId": 440,
+    "name": "Goran Dragic",
+    "number": 7,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Suns",
+      "Rockets",
+      "Raptors",
+      "Bulls"
     ],
     "rating": 85,
     "accolades": [
-      "All-Star",
-      "Rookie of the Year"
+      "All-NBA",
+      "Most Improved"
     ],
-    "country": "USA",
-    "rings": 0
+    "country": "Slovenia",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2017
   },
   {
-    "entryId": "lonzo-ball-lakers-nba-brothers",
+    "entryId": "jeff-teague-pacers-2017-nba-brothers",
+    "playerId": 339,
+    "name": "Jeff Teague",
+    "number": 44,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Hawks",
+      "Timberwolves",
+      "Celtics"
+    ],
+    "rating": 85,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2017
+  },
+  {
+    "entryId": "jon-barry-pistons-2003-nba-brothers",
+    "playerId": 1218,
+    "name": "Jon Barry",
+    "number": 20,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Bucks",
+      "Warriors",
+      "Hawks",
+      "Lakers",
+      "Kings",
+      "Nuggets",
+      "Rockets"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1992,
+    "season": 2003
+  },
+  {
+    "entryId": "jon-barry-pistons-2002-nba-brothers",
+    "playerId": 1218,
+    "name": "Jon Barry",
+    "number": 20,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Bucks",
+      "Warriors",
+      "Hawks",
+      "Lakers",
+      "Kings",
+      "Nuggets",
+      "Rockets"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1992,
+    "season": 2002
+  },
+  {
+    "entryId": "julian-champagnie-spurs-2027-nba-brothers",
+    "playerId": 595,
+    "name": "Julian Champagnie",
+    "number": 30,
+    "positions": [
+      "SF",
+      "PF",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2027
+  },
+  {
+    "entryId": "lonzo-ball-bulls-2022-nba-brothers",
+    "playerId": 396,
+    "name": "Lonzo Ball",
+    "number": 2,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Lakers",
+      "Pelicans",
+      "Cavaliers"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "vinnie-johnson-pistons-1983-nba-brothers",
+    "playerId": 472,
+    "name": "Vinnie Johnson",
+    "number": 15,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "SuperSonics",
+      "Spurs"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1983
+  },
+  {
+    "entryId": "wesley-person-cavaliers-2002-nba-brothers",
+    "playerId": 496,
+    "name": "Wesley Person",
+    "number": 1,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Suns",
+      "Grizzlies",
+      "Trail Blazers",
+      "Nuggets"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2002
+  },
+  {
+    "entryId": "wesley-person-cavaliers-1998-nba-brothers",
+    "playerId": 496,
+    "name": "Wesley Person",
+    "number": 1,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Suns",
+      "Grizzlies",
+      "Trail Blazers",
+      "Nuggets"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1998
+  },
+  {
+    "entryId": "willie-anderson-spurs-1990-nba-brothers",
+    "playerId": 1101,
+    "name": "Willie Anderson",
+    "number": 40,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Raptors",
+      "Heat"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1988,
+    "season": 1990
+  },
+  {
+    "entryId": "brent-price-bullets-1996-nba-brothers",
+    "playerId": 4447,
+    "name": "Brent Price",
+    "number": 20,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Rockets",
+      "Grizzlies",
+      "Kings"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1992,
+    "season": 1996
+  },
+  {
+    "entryId": "delon-wright-wizards-2023-nba-brothers",
+    "playerId": 5755,
+    "name": "Delon Wright",
+    "number": 55,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Raptors",
+      "Mavericks",
+      "Pistons",
+      "Hawks",
+      "Knicks"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2015,
+    "season": 2023
+  },
+  {
+    "entryId": "derek-fisher-lakers-2002-nba-brothers",
+    "playerId": 403,
+    "name": "Derek Fisher",
+    "number": 2,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Warriors",
+      "Jazz",
+      "Thunder"
+    ],
+    "rating": 84,
+    "accolades": [
+      "3x Champion"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 2002
+  },
+  {
+    "entryId": "dick-van-arsdale-suns-1972-nba-brothers",
+    "playerId": 5359,
+    "name": "Dick Van Arsdale",
+    "number": 5,
+    "positions": [
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Knicks"
+    ],
+    "rating": 84,
+    "accolades": [
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1965,
+    "season": 1972
+  },
+  {
+    "entryId": "jim-price-bucks-1975-nba-brothers",
+    "playerId": 4448,
+    "name": "Jim Price",
+    "number": 15,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Lakers",
+      "Nuggets"
+    ],
+    "rating": 84,
+    "accolades": [
+      "All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1972,
+    "season": 1975
+  },
+  {
+    "entryId": "lonzo-ball-pelicans-2021-nba-brothers",
     "playerId": 396,
     "name": "Lonzo Ball",
     "number": 2,
@@ -199,41 +1848,4268 @@
       "PG"
     ],
     "era": "2010s-2020s",
+    "team": "Pelicans",
+    "teams": [
+      "Pelicans",
+      "Lakers",
+      "Bulls",
+      "Cavaliers"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2021
+  },
+  {
+    "entryId": "mason-plumlee-trail-blazers-2017-nba-brothers",
+    "playerId": 457,
+    "name": "Mason Plumlee",
+    "number": 24,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Nets",
+      "Nuggets",
+      "Pistons",
+      "Hornets",
+      "Clippers",
+      "Suns",
+      "Kings"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2017
+  },
+  {
+    "entryId": "vinnie-johnson-pistons-1989-nba-brothers",
+    "playerId": 472,
+    "name": "Vinnie Johnson",
+    "number": 15,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "SuperSonics",
+      "Spurs"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1989
+  },
+  {
+    "entryId": "willie-anderson-spurs-1989-nba-brothers",
+    "playerId": 1101,
+    "name": "Willie Anderson",
+    "number": 40,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Raptors",
+      "Heat"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1988,
+    "season": 1989
+  },
+  {
+    "entryId": "brad-davis-mavericks-1985-nba-brothers",
+    "playerId": 528,
+    "name": "Brad Davis",
+    "number": 15,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1990s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Lakers",
+      "Pacers",
+      "Jazz"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1985
+  },
+  {
+    "entryId": "brad-davis-mavericks-1983-nba-brothers",
+    "playerId": 528,
+    "name": "Brad Davis",
+    "number": 15,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1990s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Lakers",
+      "Pacers",
+      "Jazz"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1983
+  },
+  {
+    "entryId": "derek-fisher-lakers-2009-nba-brothers",
+    "playerId": 403,
+    "name": "Derek Fisher",
+    "number": 2,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1990s-2010s",
     "team": "Lakers",
     "teams": [
       "Lakers",
-      "Pelicans",
-      "Bulls"
+      "Warriors",
+      "Jazz",
+      "Thunder"
     ],
-    "rating": 77,
+    "rating": 83,
     "accolades": [
-      "Big Baller Brand",
-      "Triple-double machine",
-      "BBB"
+      "4x Champion"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 4,
+    "draftYear": null,
+    "season": 2009
   },
   {
-    "entryId": "marcus-morris-suns-nba-brothers",
-    "playerId": 148,
-    "name": "Marcus Morris",
+    "entryId": "don-otten-blackhawks-1950-nba-brothers",
+    "playerId": 4230,
+    "name": "Don Otten",
+    "number": 15,
+    "positions": [
+      "C"
+    ],
+    "era": "1950s",
+    "team": "Blackhawks",
+    "teams": [
+      "Blackhawks",
+      "Pistons",
+      "Hawks"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1950
+  },
+  {
+    "entryId": "gerald-wilkins-cavaliers-1994-nba-brothers",
+    "playerId": 5594,
+    "name": "Gerald Wilkins",
+    "number": 21,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Knicks",
+      "Grizzlies",
+      "Magic"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1985,
+    "season": 1994
+  },
+  {
+    "entryId": "marcus-morris-sr-knicks-2020-nba-brothers",
+    "playerId": 607,
+    "name": "Marcus Morris Sr.",
     "number": 13,
     "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Rockets",
+      "Suns",
+      "Pistons",
+      "Celtics",
+      "Clippers",
+      "76ers"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "purvis-short-warriors-1982-nba-brothers",
+    "playerId": 631,
+    "name": "Purvis Short",
+    "number": 45,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1970s-1990s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Rockets",
+      "Nets"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1982
+  },
+  {
+    "entryId": "seth-curry-mavericks-2017-nba-brothers",
+    "playerId": 1917,
+    "name": "Seth Curry",
+    "number": 30,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Cavaliers",
+      "Suns",
+      "Kings",
+      "Trail Blazers",
+      "76ers",
+      "Nets",
+      "Hornets",
+      "Warriors"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2017
+  },
+  {
+    "entryId": "chuck-person-spurs-1996-nba-brothers",
+    "playerId": 4349,
+    "name": "Chuck Person",
+    "number": 45,
+    "positions": [
+      "SF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Pacers",
+      "Timberwolves",
+      "Hornets",
+      "SuperSonics"
+    ],
+    "rating": 82,
+    "accolades": [
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1986,
+    "season": 1996
+  },
+  {
+    "entryId": "chuck-person-pacers-1987-nba-brothers",
+    "playerId": 4349,
+    "name": "Chuck Person",
+    "number": 45,
+    "positions": [
+      "SF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Timberwolves",
+      "Spurs",
+      "Hornets",
+      "SuperSonics"
+    ],
+    "rating": 82,
+    "accolades": [
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1986,
+    "season": 1987
+  },
+  {
+    "entryId": "cody-zeller-hornets-2017-nba-brothers",
+    "playerId": 5795,
+    "name": "Cody Zeller",
+    "number": 40,
+    "positions": [
+      "C",
       "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Bobcats",
+      "Trail Blazers",
+      "Heat",
+      "Pelicans"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2013,
+    "season": 2017
+  },
+  {
+    "entryId": "dick-mcguire-knicks-1952-nba-brothers",
+    "playerId": 3801,
+    "name": "Dick McGuire",
+    "number": 15,
+    "positions": [
+      "PG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Pistons"
+    ],
+    "rating": 82,
+    "accolades": [
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1952
+  },
+  {
+    "entryId": "dorell-wright-warriors-2011-nba-brothers",
+    "playerId": 5756,
+    "name": "Dorell Wright",
+    "number": 1,
+    "positions": [
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Heat",
+      "76ers",
+      "Trail Blazers"
+    ],
+    "rating": 82,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2004,
+    "season": 2011
+  },
+  {
+    "entryId": "dudley-bradley-pacers-1981-nba-brothers",
+    "playerId": 1423,
+    "name": "Dudley Bradley",
+    "number": 7,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Suns",
+      "Bulls",
+      "Bullets",
+      "Bucks",
+      "Nets",
+      "Hawks"
+    ],
+    "rating": 82,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1979,
+    "season": 1981
+  },
+  {
+    "entryId": "dudley-bradley-pacers-1980-nba-brothers",
+    "playerId": 1423,
+    "name": "Dudley Bradley",
+    "number": 7,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Suns",
+      "Bulls",
+      "Bullets",
+      "Bucks",
+      "Nets",
+      "Hawks"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1979,
+    "season": 1980
+  },
+  {
+    "entryId": "jay-vincent-mavericks-1982-nba-brothers",
+    "playerId": 584,
+    "name": "Jay Vincent",
+    "number": 31,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Bullets",
+      "Nuggets",
+      "76ers"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1982
+  },
+  {
+    "entryId": "jerami-grant-thunder-2019-nba-brothers",
+    "playerId": 393,
+    "name": "Jerami Grant",
+    "number": 9,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Thunder",
+    "teams": [
+      "Thunder",
+      "76ers",
+      "Nuggets",
+      "Pistons",
+      "Trail Blazers",
+      "Grizzlies"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2019
+  },
+  {
+    "entryId": "mason-plumlee-trail-blazers-2016-nba-brothers",
+    "playerId": 457,
+    "name": "Mason Plumlee",
+    "number": 24,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Nets",
+      "Nuggets",
+      "Pistons",
+      "Hornets",
+      "Clippers",
+      "Suns",
+      "Kings"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2016
+  },
+  {
+    "entryId": "purvis-short-warriors-1986-nba-brothers",
+    "playerId": 631,
+    "name": "Purvis Short",
+    "number": 45,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1970s-1990s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Rockets",
+      "Nets"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1986
+  },
+  {
+    "entryId": "robin-lopez-trail-blazers-2014-nba-brothers",
+    "playerId": 508,
+    "name": "Robin Lopez",
+    "number": 42,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2020s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Suns",
+      "Hornets",
+      "Knicks",
+      "Bulls",
+      "Bucks",
+      "Wizards",
+      "Magic",
+      "Cavaliers"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2014
+  },
+  {
+    "entryId": "seth-curry-76ers-2021-nba-brothers",
+    "playerId": 1917,
+    "name": "Seth Curry",
+    "number": 31,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Cavaliers",
+      "Suns",
+      "Kings",
+      "Mavericks",
+      "Trail Blazers",
+      "Nets",
+      "Hornets",
+      "Warriors"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2021
+  },
+  {
+    "entryId": "caldwell-jones-76ers-1981-nba-brothers",
+    "playerId": 3173,
+    "name": "Caldwell Jones",
+    "number": 11,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1990s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Conquistadors",
+      "Spirits",
+      "Rockets",
+      "Bulls",
+      "Trail Blazers",
+      "Spurs"
+    ],
+    "rating": 81,
+    "accolades": [
+      "All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1973,
+    "season": 1981
+  },
+  {
+    "entryId": "dick-mcguire-pistons-1959-nba-brothers",
+    "playerId": 3801,
+    "name": "Dick McGuire",
+    "number": 15,
+    "positions": [
+      "PG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Knicks"
+    ],
+    "rating": 81,
+    "accolades": [
+      "All-NBA",
+      "7x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1959
+  },
+  {
+    "entryId": "harvey-grant-bullets-1991-nba-brothers",
+    "playerId": 2563,
+    "name": "Harvey Grant",
+    "number": 44,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Trail Blazers",
+      "Wizards",
+      "76ers"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1988,
+    "season": 1991
+  },
+  {
+    "entryId": "jaden-mcdaniels-timberwolves-2027-nba-brothers",
+    "playerId": 576,
+    "name": "Jaden McDaniels",
+    "number": 3,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves"
+    ],
+    "rating": 81,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2027
+  },
+  {
+    "entryId": "jerami-grant-trail-blazers-2023-nba-brothers",
+    "playerId": 393,
+    "name": "Jerami Grant",
+    "number": 9,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "76ers",
+      "Thunder",
+      "Nuggets",
+      "Pistons",
+      "Grizzlies"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2023
+  },
+  {
+    "entryId": "markieff-morris-suns-2015-nba-brothers",
+    "playerId": 3994,
+    "name": "Markieff Morris",
+    "number": 11,
+    "positions": [
+      "PF",
+      "C"
     ],
     "era": "2010s-2020s",
     "team": "Suns",
     "teams": [
       "Suns",
+      "Wizards",
       "Pistons",
-      "Clippers"
+      "Lakers",
+      "Heat",
+      "Nets",
+      "Mavericks"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2011,
+    "season": 2015
+  },
+  {
+    "entryId": "tre-jones-bulls-2027-nba-brothers",
+    "playerId": 316,
+    "name": "Tre Jones",
+    "number": 30,
+    "positions": [
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Spurs"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2027
+  },
+  {
+    "entryId": "tre-jones-bulls-2026-nba-brothers",
+    "playerId": 316,
+    "name": "Tre Jones",
+    "number": 30,
+    "positions": [
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Spurs"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "tyus-jones-grizzlies-2022-nba-brothers",
+    "playerId": 160,
+    "name": "Tyus Jones",
+    "number": 21,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Timberwolves",
+      "Wizards",
+      "Suns",
+      "Magic",
+      "Nuggets"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2015,
+    "season": 2022
+  },
+  {
+    "entryId": "albert-king-nets-1983-nba-brothers",
+    "playerId": 3318,
+    "name": "Albert King",
+    "number": 55,
+    "positions": [
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "76ers",
+      "Spurs",
+      "Bullets"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1981,
+    "season": 1983
+  },
+  {
+    "entryId": "brandon-rush-warriors-2012-nba-brothers",
+    "playerId": 4711,
+    "name": "Brandon Rush",
+    "number": 4,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Pacers",
+      "Jazz",
+      "Timberwolves"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2008,
+    "season": 2012
+  },
+  {
+    "entryId": "caldwell-jones-76ers-1982-nba-brothers",
+    "playerId": 3173,
+    "name": "Caldwell Jones",
+    "number": 11,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1990s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Conquistadors",
+      "Spirits",
+      "Rockets",
+      "Bulls",
+      "Trail Blazers",
+      "Spurs"
+    ],
+    "rating": 80,
+    "accolades": [
+      "All-Star",
+      "2x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1973,
+    "season": 1982
+  },
+  {
+    "entryId": "caleb-martin-heat-2023-nba-brothers",
+    "playerId": 533,
+    "name": "Caleb Martin",
+    "number": 16,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Hornets",
+      "76ers",
+      "Mavericks"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2023
+  },
+  {
+    "entryId": "carl-landry-rockets-2010-nba-brothers",
+    "playerId": 3439,
+    "name": "Carl Landry",
+    "number": 14,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Kings",
+      "Hornets",
+      "Warriors",
+      "76ers"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2007,
+    "season": 2010
+  },
+  {
+    "entryId": "dorell-wright-76ers-2013-nba-brothers",
+    "playerId": 5756,
+    "name": "Dorell Wright",
+    "number": 4,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Heat",
+      "Warriors",
+      "Trail Blazers"
+    ],
+    "rating": 80,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2004,
+    "season": 2013
+  },
+  {
+    "entryId": "marcus-morris-sr-pistons-2016-nba-brothers",
+    "playerId": 607,
+    "name": "Marcus Morris Sr.",
+    "number": 13,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Rockets",
+      "Suns",
+      "Celtics",
+      "Knicks",
+      "Clippers",
+      "76ers"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2016
+  },
+  {
+    "entryId": "markieff-morris-suns-2014-nba-brothers",
+    "playerId": 3994,
+    "name": "Markieff Morris",
+    "number": 11,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Wizards",
+      "Pistons",
+      "Lakers",
+      "Heat",
+      "Nets",
+      "Mavericks"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2011,
+    "season": 2014
+  },
+  {
+    "entryId": "ron-lee-suns-1978-nba-brothers",
+    "playerId": 3499,
+    "name": "Ron Lee",
+    "number": 30,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Pistons"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1976,
+    "season": 1978
+  },
+  {
+    "entryId": "ron-lee-suns-1977-nba-brothers",
+    "playerId": 3499,
+    "name": "Ron Lee",
+    "number": 30,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Pistons"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1976,
+    "season": 1977
+  },
+  {
+    "entryId": "tom-van-arsdale-royals-1970-nba-brothers",
+    "playerId": 5360,
+    "name": "Tom Van Arsdale",
+    "number": 5,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Royals",
+    "teams": [
+      "Royals",
+      "Pistons",
+      "Kings",
+      "76ers",
+      "Hawks",
+      "Suns"
+    ],
+    "rating": 80,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1965,
+    "season": 1970
+  },
+  {
+    "entryId": "albert-king-nets-1984-nba-brothers",
+    "playerId": 3318,
+    "name": "Albert King",
+    "number": 55,
+    "positions": [
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "76ers",
+      "Spurs",
+      "Bullets"
+    ],
+    "rating": 79,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1981,
+    "season": 1984
+  },
+  {
+    "entryId": "connie-simmons-knicks-1953-nba-brothers",
+    "playerId": 4898,
+    "name": "Connie Simmons",
+    "number": 18,
+    "positions": [
+      "C"
+    ],
+    "era": "1940s-1950s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Celtics",
+      "Bullets",
+      "Nationals",
+      "Royals"
+    ],
+    "rating": 79,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1953
+  },
+  {
+    "entryId": "glen-gondrezick-nuggets-1982-nba-brothers",
+    "playerId": 2526,
+    "name": "Glen Gondrezick",
+    "number": 22,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Knicks"
+    ],
+    "rating": 79,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1977,
+    "season": 1982
+  },
+  {
+    "entryId": "glen-gondrezick-nuggets-1980-nba-brothers",
+    "playerId": 2526,
+    "name": "Glen Gondrezick",
+    "number": 22,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Knicks"
+    ],
+    "rating": 79,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1977,
+    "season": 1980
+  },
+  {
+    "entryId": "jaden-mcdaniels-timberwolves-2025-nba-brothers",
+    "playerId": 576,
+    "name": "Jaden McDaniels",
+    "number": 3,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves"
+    ],
+    "rating": 79,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2025
+  },
+  {
+    "entryId": "john-paxson-bulls-1991-nba-brothers",
+    "playerId": 4309,
+    "name": "John Paxson",
+    "number": 5,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Spurs"
+    ],
+    "rating": 79,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1983,
+    "season": 1991
+  },
+  {
+    "entryId": "justin-holiday-pacers-2020-nba-brothers",
+    "playerId": 2891,
+    "name": "Justin Holiday",
+    "number": 8,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "76ers",
+      "Warriors",
+      "Bulls",
+      "Knicks",
+      "Hawks",
+      "Nuggets"
+    ],
+    "rating": 79,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "moritz-wagner-magic-2024-nba-brothers",
+    "playerId": 615,
+    "name": "Moritz Wagner",
+    "number": 21,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Lakers",
+      "Wizards",
+      "Nets"
+    ],
+    "rating": 79,
+    "accolades": [],
+    "country": "Germany",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2024
+  },
+  {
+    "entryId": "robin-lopez-trail-blazers-2015-nba-brothers",
+    "playerId": 508,
+    "name": "Robin Lopez",
+    "number": 42,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2020s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Suns",
+      "Hornets",
+      "Knicks",
+      "Bulls",
+      "Bucks",
+      "Wizards",
+      "Magic",
+      "Cavaliers"
+    ],
+    "rating": 79,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2015
+  },
+  {
+    "entryId": "tyus-jones-grizzlies-2023-nba-brothers",
+    "playerId": 160,
+    "name": "Tyus Jones",
+    "number": 21,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Timberwolves",
+      "Wizards",
+      "Suns",
+      "Magic",
+      "Nuggets"
+    ],
+    "rating": 79,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2015,
+    "season": 2023
+  },
+  {
+    "entryId": "carl-landry-rockets-2008-nba-brothers",
+    "playerId": 3439,
+    "name": "Carl Landry",
+    "number": 14,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Kings",
+      "Hornets",
+      "Warriors",
+      "76ers"
+    ],
+    "rating": 78,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2007,
+    "season": 2008
+  },
+  {
+    "entryId": "charles-jones-bullets-1987-nba-brothers",
+    "playerId": 3175,
+    "name": "Charles Jones",
+    "number": 23,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "76ers",
+      "Pistons",
+      "Rockets"
+    ],
+    "rating": 78,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1979,
+    "season": 1987
+  },
+  {
+    "entryId": "connie-simmons-celtics-1947-nba-brothers",
+    "playerId": 4898,
+    "name": "Connie Simmons",
+    "number": 10,
+    "positions": [
+      "C"
+    ],
+    "era": "1940s-1950s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Bullets",
+      "Knicks",
+      "Nationals",
+      "Royals"
+    ],
+    "rating": 78,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1947
+  },
+  {
+    "entryId": "harvey-grant-bullets-1992-nba-brothers",
+    "playerId": 2563,
+    "name": "Harvey Grant",
+    "number": 44,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Trail Blazers",
+      "Wizards",
+      "76ers"
+    ],
+    "rating": 78,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1988,
+    "season": 1992
+  },
+  {
+    "entryId": "jason-collins-nets-2003-nba-brothers",
+    "playerId": 1788,
+    "name": "Jason Collins",
+    "number": 35,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Grizzlies",
+      "Timberwolves",
+      "Hawks",
+      "Celtics"
+    ],
+    "rating": 78,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2001,
+    "season": 2003
+  },
+  {
+    "entryId": "john-paxson-bulls-1992-nba-brothers",
+    "playerId": 4309,
+    "name": "John Paxson",
+    "number": 5,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Spurs"
+    ],
+    "rating": 78,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 1983,
+    "season": 1992
+  },
+  {
+    "entryId": "moritz-wagner-magic-2025-nba-brothers",
+    "playerId": 615,
+    "name": "Moritz Wagner",
+    "number": 21,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Lakers",
+      "Wizards",
+      "Nets"
+    ],
+    "rating": 78,
+    "accolades": [],
+    "country": "Germany",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2025
+  },
+  {
+    "entryId": "sam-vincent-magic-1990-nba-brothers",
+    "playerId": 5390,
+    "name": "Sam Vincent",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Celtics",
+      "Bulls"
+    ],
+    "rating": 78,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1985,
+    "season": 1990
+  },
+  {
+    "entryId": "tom-van-arsdale-royals-1971-nba-brothers",
+    "playerId": 5360,
+    "name": "Tom Van Arsdale",
+    "number": 5,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Royals",
+    "teams": [
+      "Royals",
+      "Pistons",
+      "Kings",
+      "76ers",
+      "Hawks",
+      "Suns"
+    ],
+    "rating": 78,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1965,
+    "season": 1971
+  },
+  {
+    "entryId": "caleb-martin-heat-2022-nba-brothers",
+    "playerId": 533,
+    "name": "Caleb Martin",
+    "number": 16,
+    "positions": [
+      "SF",
+      "PF",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Hornets",
+      "76ers",
+      "Mavericks"
+    ],
+    "rating": 77,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "jason-collins-nets-2004-nba-brothers",
+    "playerId": 1788,
+    "name": "Jason Collins",
+    "number": 35,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Grizzlies",
+      "Timberwolves",
+      "Hawks",
+      "Celtics"
+    ],
+    "rating": 77,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2001,
+    "season": 2004
+  },
+  {
+    "entryId": "mickey-davis-bucks-1973-nba-brothers",
+    "playerId": 1973,
+    "name": "Mickey Davis",
+    "number": 20,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Condors"
+    ],
+    "rating": 77,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1972,
+    "season": 1973
+  },
+  {
+    "entryId": "charles-jones-bullets-1990-nba-brothers",
+    "playerId": 3175,
+    "name": "Charles Jones",
+    "number": 23,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "76ers",
+      "Pistons",
+      "Rockets"
+    ],
+    "rating": 76,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1979,
+    "season": 1990
+  },
+  {
+    "entryId": "derrick-gervin-nets-1990-nba-brothers",
+    "playerId": 2481,
+    "name": "Derrick Gervin",
+    "number": 24,
+    "positions": [
+      "PF"
+    ],
+    "era": "1990s",
+    "team": "Nets",
+    "teams": [
+      "Nets"
+    ],
+    "rating": 76,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1985,
+    "season": 1990
+  },
+  {
+    "entryId": "mike-sojourner-hawks-1975-nba-brothers",
+    "playerId": 5021,
+    "name": "Mike Sojourner",
+    "number": 40,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks"
+    ],
+    "rating": 76,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1974,
+    "season": 1975
+  },
+  {
+    "entryId": "matt-guokas-76ers-1968-nba-brothers",
+    "playerId": 2650,
+    "name": "Matt Guokas",
+    "number": 14,
+    "positions": [
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Bulls",
+      "Royals",
+      "Kings",
+      "Rockets"
+    ],
+    "rating": 75,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1966,
+    "season": 1968
+  },
+  {
+    "entryId": "mickey-davis-bucks-1974-nba-brothers",
+    "playerId": 1973,
+    "name": "Mickey Davis",
+    "number": 20,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Condors"
+    ],
+    "rating": 75,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1972,
+    "season": 1974
+  },
+  {
+    "entryId": "steve-jones-pros-1971-nba-brothers",
+    "playerId": 3219,
+    "name": "Steve Jones",
+    "number": 23,
+    "positions": [
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Pros",
+    "teams": [
+      "Pros",
+      "Oaks",
+      "Buccaneers",
+      "Chaparrals",
+      "Cougars",
+      "Rockets",
+      "Spirits",
+      "Trail Blazers"
+    ],
+    "rating": 75,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1971
+  },
+  {
+    "entryId": "willy-hernang-mez-knicks-2017-nba-brothers",
+    "playerId": 2829,
+    "name": "Willy Hernangómez",
+    "number": 14,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Hornets",
+      "Pelicans"
+    ],
+    "rating": 75,
+    "accolades": [],
+    "country": "Spain",
+    "rings": 0,
+    "draftYear": 2015,
+    "season": 2017
+  },
+  {
+    "entryId": "charles-jones-suns-1985-nba-brothers",
+    "playerId": 3176,
+    "name": "Charles Jones",
+    "number": 34,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1980s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Trail Blazers",
+      "Bullets"
+    ],
+    "rating": 74,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1984,
+    "season": 1985
+  },
+  {
+    "entryId": "john-trapp-lakers-1972-nba-brothers",
+    "playerId": 5300,
+    "name": "John Trapp",
+    "number": 31,
+    "positions": [
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Rockets",
+      "76ers"
     ],
     "rating": 74,
     "accolades": [
-      "Solid Wing Scorer"
+      "Champion"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 1,
+    "draftYear": 1968,
+    "season": 1972
+  },
+  {
+    "entryId": "keegan-murray-kings-2024-nba-brothers",
+    "playerId": 314,
+    "name": "Keegan Murray",
+    "number": 13,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Kings",
+    "teams": [
+      "Kings"
+    ],
+    "rating": 74,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2022,
+    "season": 2024
+  },
+  {
+    "entryId": "shandon-anderson-knicks-2003-nba-brothers",
+    "playerId": 1099,
+    "name": "Shandon Anderson",
+    "number": 49,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Jazz",
+      "Rockets",
+      "Heat"
+    ],
+    "rating": 74,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1996,
+    "season": 2003
+  },
+  {
+    "entryId": "shandon-anderson-rockets-2000-nba-brothers",
+    "playerId": 1099,
+    "name": "Shandon Anderson",
+    "number": 40,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Jazz",
+      "Knicks",
+      "Heat"
+    ],
+    "rating": 74,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1996,
+    "season": 2000
+  },
+  {
+    "entryId": "tyler-zeller-celtics-2015-nba-brothers",
+    "playerId": 5800,
+    "name": "Tyler Zeller",
+    "number": 44,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Cavaliers",
+      "Nets",
+      "Grizzlies",
+      "Spurs"
+    ],
+    "rating": 74,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2012,
+    "season": 2015
+  },
+  {
+    "entryId": "bill-melchionni-nets-1972-nba-brothers",
+    "playerId": 3858,
+    "name": "Bill Melchionni",
+    "number": 25,
+    "positions": [
+      "PG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "76ers"
+    ],
+    "rating": 73,
+    "accolades": [
+      "Champion",
+      "All-ABA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1966,
+    "season": 1972
+  },
+  {
+    "entryId": "bill-melchionni-76ers-1968-nba-brothers",
+    "playerId": 3858,
+    "name": "Bill Melchionni",
+    "number": 28,
+    "positions": [
+      "PG"
+    ],
+    "era": "1960s-1970s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Nets"
+    ],
+    "rating": 73,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1966,
+    "season": 1968
+  },
+  {
+    "entryId": "john-trapp-rockets-1971-nba-brothers",
+    "playerId": 5300,
+    "name": "John Trapp",
+    "number": 31,
+    "positions": [
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Lakers",
+      "76ers"
+    ],
+    "rating": 73,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1968,
+    "season": 1971
+  },
+  {
+    "entryId": "justin-champagnie-wizards-2026-nba-brothers",
+    "playerId": 1702,
+    "name": "Justin Champagnie",
+    "number": 9,
+    "positions": [
+      "SF",
+      "PF",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Raptors"
+    ],
+    "rating": 73,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "justin-champagnie-wizards-2025-nba-brothers",
+    "playerId": 1702,
+    "name": "Justin Champagnie",
+    "number": 9,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Raptors"
+    ],
+    "rating": 73,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2025
+  },
+  {
+    "entryId": "keegan-murray-kings-2023-nba-brothers",
+    "playerId": 314,
+    "name": "Keegan Murray",
+    "number": 13,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Kings",
+    "teams": [
+      "Kings"
+    ],
+    "rating": 73,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2022,
+    "season": 2023
+  },
+  {
+    "entryId": "al-mcguire-knicks-1953-nba-brothers",
+    "playerId": 3799,
+    "name": "Al McGuire",
+    "number": 16,
+    "positions": [
+      "PG"
+    ],
+    "era": "1950s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks"
+    ],
+    "rating": 72,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1951,
+    "season": 1953
+  },
+  {
+    "entryId": "cody-martin-hornets-2022-nba-brothers",
+    "playerId": 3684,
+    "name": "Cody Martin",
+    "number": 11,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Pacers"
+    ],
+    "rating": 72,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2019,
+    "season": 2022
+  },
+  {
+    "entryId": "matt-guokas-bulls-1971-nba-brothers",
+    "playerId": 2650,
+    "name": "Matt Guokas",
+    "number": 14,
+    "positions": [
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "76ers",
+      "Royals",
+      "Kings",
+      "Rockets"
+    ],
+    "rating": 72,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1966,
+    "season": 1971
+  },
+  {
+    "entryId": "michael-wiley-clippers-1982-nba-brothers",
+    "playerId": 5586,
+    "name": "Michael Wiley",
+    "number": 21,
+    "positions": [
+      "PF"
+    ],
+    "era": "1980s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Spurs"
+    ],
+    "rating": 72,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1980,
+    "season": 1982
+  },
+  {
+    "entryId": "morlon-wiley-mavericks-1995-nba-brothers",
+    "playerId": 5587,
+    "name": "Morlon Wiley",
+    "number": 20,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Magic",
+      "Hawks",
+      "Heat"
+    ],
+    "rating": 72,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1988,
+    "season": 1995
+  },
+  {
+    "entryId": "bud-ogden-76ers-1970-nba-brothers",
+    "playerId": 4174,
+    "name": "Bud Ogden",
+    "number": 28,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s",
+    "team": "76ers",
+    "teams": [
+      "76ers"
+    ],
+    "rating": 71,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1968,
+    "season": 1970
+  },
+  {
+    "entryId": "duane-washington-nets-1988-nba-brothers",
+    "playerId": 5471,
+    "name": "Duane Washington",
+    "number": 14,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Clippers"
+    ],
+    "rating": 71,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1987,
+    "season": 1988
+  },
+  {
+    "entryId": "al-mcguire-knicks-1952-nba-brothers",
+    "playerId": 3799,
+    "name": "Al McGuire",
+    "number": 16,
+    "positions": [
+      "PG"
+    ],
+    "era": "1950s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks"
+    ],
+    "rating": 70,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1951,
+    "season": 1952
+  },
+  {
+    "entryId": "ed-mikan-warriors-1951-nba-brothers",
+    "playerId": 3887,
+    "name": "Ed Mikan",
+    "number": 15,
+    "positions": [
+      "C"
+    ],
+    "era": "1940s-1950s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Stags",
+      "Royals",
+      "Olympians",
+      "Celtics"
+    ],
+    "rating": 70,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1951
+  },
+  {
+    "entryId": "gary-melchionni-suns-1974-nba-brothers",
+    "playerId": 3859,
+    "name": "Gary Melchionni",
+    "number": 25,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1970s",
+    "team": "Suns",
+    "teams": [
+      "Suns"
+    ],
+    "rating": 70,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1973,
+    "season": 1974
+  },
+  {
+    "entryId": "jannero-pargo-hornets-2007-nba-brothers",
+    "playerId": 4269,
+    "name": "Jannero Pargo",
+    "number": 2,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Lakers",
+      "Bulls",
+      "Hawks",
+      "Bobcats"
+    ],
+    "rating": 70,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2007
+  },
+  {
+    "entryId": "jarron-collins-jazz-2006-nba-brothers",
+    "playerId": 1787,
+    "name": "Jarron Collins",
+    "number": 31,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Suns",
+      "Clippers"
+    ],
+    "rating": 70,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2001,
+    "season": 2006
+  },
+  {
+    "entryId": "jerian-grant-bulls-2017-nba-brothers",
+    "playerId": 2564,
+    "name": "Jerian Grant",
+    "number": 2,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Knicks",
+      "Magic",
+      "Wizards"
+    ],
+    "rating": 70,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2015,
+    "season": 2017
+  },
+  {
+    "entryId": "jim-paxson-royals-1958-nba-brothers",
+    "playerId": 4307,
+    "name": "Jim Paxson",
+    "number": 11,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1950s",
+    "team": "Royals",
+    "teams": [
+      "Royals",
+      "Lakers"
+    ],
+    "rating": 70,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1954,
+    "season": 1958
+  },
+  {
+    "entryId": "nick-jones-warriors-1972-nba-brothers",
+    "playerId": 3211,
+    "name": "Nick Jones",
+    "number": 15,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Rockets",
+      "Floridians",
+      "Chaparrals"
+    ],
+    "rating": 70,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1967,
+    "season": 1972
+  },
+  {
+    "entryId": "russ-lee-bucks-1973-nba-brothers",
+    "playerId": 3501,
+    "name": "Russ Lee",
+    "number": 21,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Jazz"
+    ],
+    "rating": 70,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1972,
+    "season": 1973
+  },
+  {
+    "entryId": "tyler-hansbrough-raptors-2015-nba-brothers",
+    "playerId": 2710,
+    "name": "Tyler Hansbrough",
+    "number": 50,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Pacers",
+      "Hornets"
+    ],
+    "rating": 70,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2009,
+    "season": 2015
+  },
+  {
+    "entryId": "chris-smith-timberwolves-1995-nba-brothers",
+    "playerId": 4958,
+    "name": "Chris Smith",
+    "number": 3,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1990s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves"
+    ],
+    "rating": 69,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1992,
+    "season": 1995
+  },
+  {
+    "entryId": "ed-mikan-stags-1949-nba-brothers",
+    "playerId": 3887,
+    "name": "Ed Mikan",
+    "number": 18,
+    "positions": [
+      "C"
+    ],
+    "era": "1940s-1950s",
+    "team": "Stags",
+    "teams": [
+      "Stags",
+      "Royals",
+      "Warriors",
+      "Olympians",
+      "Celtics"
+    ],
+    "rating": 69,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1949
+  },
+  {
+    "entryId": "juancho-hernang-mez-nuggets-2017-nba-brothers",
+    "playerId": 2828,
+    "name": "Juancho Hernangómez",
+    "number": 41,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Timberwolves",
+      "Jazz",
+      "Raptors"
+    ],
+    "rating": 69,
+    "accolades": [],
+    "country": "Spain",
+    "rings": 0,
+    "draftYear": 2016,
+    "season": 2017
+  },
+  {
+    "entryId": "miles-plumlee-suns-2015-nba-brothers",
+    "playerId": 4397,
+    "name": "Miles Plumlee",
+    "number": 22,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Pacers",
+      "Bucks",
+      "Hornets",
+      "Hawks"
+    ],
+    "rating": 69,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2012,
+    "season": 2015
+  },
+  {
+    "entryId": "wil-jones-pacers-1977-nba-brothers",
+    "playerId": 3224,
+    "name": "Wil Jones",
+    "number": 22,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1970s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Floridians",
+      "Pros",
+      "Tams",
+      "Colonels",
+      "Braves"
+    ],
+    "rating": 69,
+    "accolades": [
+      "Champion",
+      "All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1969,
+    "season": 1977
+  },
+  {
+    "entryId": "wil-jones-colonels-1975-nba-brothers",
+    "playerId": 3224,
+    "name": "Wil Jones",
+    "number": 22,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1970s",
+    "team": "Colonels",
+    "teams": [
+      "Colonels",
+      "Floridians",
+      "Pros",
+      "Tams",
+      "Pacers",
+      "Braves"
+    ],
+    "rating": 69,
+    "accolades": [
+      "Champion",
+      "All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1969,
+    "season": 1975
+  },
+  {
+    "entryId": "aaron-holiday-rockets-2024-nba-brothers",
+    "playerId": 2890,
+    "name": "Aaron Holiday",
+    "number": 0,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Pacers",
+      "Suns",
+      "Hawks"
+    ],
+    "rating": 68,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2018,
+    "season": 2024
+  },
+  {
+    "entryId": "frank-russell-bulls-1973-nba-brothers",
+    "playerId": 4715,
+    "name": "Frank Russell",
+    "number": 34,
+    "positions": [
+      "SG"
+    ],
+    "era": "1970s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls"
+    ],
+    "rating": 68,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1972,
+    "season": 1973
+  },
+  {
+    "entryId": "gary-melchionni-suns-1975-nba-brothers",
+    "playerId": 3859,
+    "name": "Gary Melchionni",
+    "number": 25,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1970s",
+    "team": "Suns",
+    "teams": [
+      "Suns"
+    ],
+    "rating": 68,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1973,
+    "season": 1975
+  },
+  {
+    "entryId": "george-trapp-pistons-1974-nba-brothers",
+    "playerId": 5299,
+    "name": "George Trapp",
+    "number": 31,
+    "positions": [
+      "PF"
+    ],
+    "era": "1970s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Hawks"
+    ],
+    "rating": 68,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1971,
+    "season": 1974
+  },
+  {
+    "entryId": "jannero-pargo-hawks-2012-nba-brothers",
+    "playerId": 4269,
+    "name": "Jannero Pargo",
+    "number": 7,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Lakers",
+      "Bulls",
+      "Hornets",
+      "Bobcats"
+    ],
+    "rating": 68,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2012
+  },
+  {
+    "entryId": "jerian-grant-bulls-2018-nba-brothers",
+    "playerId": 2564,
+    "name": "Jerian Grant",
+    "number": 2,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Knicks",
+      "Magic",
+      "Wizards"
+    ],
+    "rating": 68,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2015,
+    "season": 2018
+  },
+  {
+    "entryId": "kris-murray-grizzlies-2027-nba-brothers",
+    "playerId": 4039,
+    "name": "Kris Murray",
+    "number": 17,
+    "positions": [
+      "SF",
+      "PF",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Trail Blazers"
+    ],
+    "rating": 68,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2023,
+    "season": 2027
+  },
+  {
+    "entryId": "steve-scheffler-hornets-1991-nba-brothers",
+    "playerId": 4782,
+    "name": "Steve Scheffler",
+    "number": 55,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Nuggets",
+      "SuperSonics"
+    ],
+    "rating": 68,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1990,
+    "season": 1991
+  },
+  {
+    "entryId": "carl-thomas-cavaliers-1998-nba-brothers",
+    "playerId": 5209,
+    "name": "Carl Thomas",
+    "number": 30,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1990s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Kings"
+    ],
+    "rating": 67,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1998
+  },
+  {
+    "entryId": "george-pearcy-falcons-1947-nba-brothers",
+    "playerId": 4317,
+    "name": "George Pearcy",
+    "number": 34,
+    "positions": [
+      "SF"
+    ],
+    "era": "1940s",
+    "team": "Falcons",
+    "teams": [
+      "Falcons"
+    ],
+    "rating": 67,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1947
+  },
+  {
+    "entryId": "kris-murray-trail-blazers-2026-nba-brothers",
+    "playerId": 4039,
+    "name": "Kris Murray",
+    "number": 24,
+    "positions": [
+      "SF",
+      "SG",
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Grizzlies"
+    ],
+    "rating": 67,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2023,
+    "season": 2026
+  },
+  {
+    "entryId": "major-jones-rockets-1984-nba-brothers",
+    "playerId": 3207,
+    "name": "Major Jones",
+    "number": 11,
+    "positions": [
+      "PF"
+    ],
+    "era": "1980s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Pistons"
+    ],
+    "rating": 67,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1976,
+    "season": 1984
+  },
+  {
+    "entryId": "miles-plumlee-suns-2014-nba-brothers",
+    "playerId": 4397,
+    "name": "Miles Plumlee",
+    "number": 22,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Pacers",
+      "Bucks",
+      "Hornets",
+      "Hawks"
+    ],
+    "rating": 67,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2012,
+    "season": 2014
+  },
+  {
+    "entryId": "nick-jones-warriors-1971-nba-brothers",
+    "playerId": 3211,
+    "name": "Nick Jones",
+    "number": 15,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Rockets",
+      "Floridians",
+      "Chaparrals"
+    ],
+    "rating": 67,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1967,
+    "season": 1971
+  },
+  {
+    "entryId": "steve-scheffler-supersonics-1994-nba-brothers",
+    "playerId": 4782,
+    "name": "Steve Scheffler",
+    "number": 55,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Hornets",
+      "Nuggets"
+    ],
+    "rating": 67,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1990,
+    "season": 1994
+  },
+  {
+    "entryId": "aaron-holiday-rockets-2025-nba-brothers",
+    "playerId": 2890,
+    "name": "Aaron Holiday",
+    "number": 0,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Pacers",
+      "Suns",
+      "Hawks"
+    ],
+    "rating": 66,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2018,
+    "season": 2025
+  },
+  {
+    "entryId": "stephen-graham-pacers-2008-nba-brothers",
+    "playerId": 2553,
+    "name": "Stephen Graham",
+    "number": 23,
+    "positions": [
+      "SF",
+      "PF",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Cavaliers",
+      "Trail Blazers",
+      "Bobcats",
+      "Nets"
+    ],
+    "rating": 66,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2008
+  },
+  {
+    "entryId": "walker-russell-hawks-1985-nba-brothers",
+    "playerId": 4718,
+    "name": "Walker Russell",
+    "number": 2,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Pistons",
+      "Pacers"
+    ],
+    "rating": 66,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1982,
+    "season": 1985
+  },
+  {
+    "entryId": "george-trapp-hawks-1973-nba-brothers",
+    "playerId": 5299,
+    "name": "George Trapp",
+    "number": 30,
+    "positions": [
+      "PF"
+    ],
+    "era": "1970s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Pistons"
+    ],
+    "rating": 65,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1971,
+    "season": 1973
+  },
+  {
+    "entryId": "grant-gondrezick-clippers-1989-nba-brothers",
+    "playerId": 2527,
+    "name": "Grant Gondrezick",
+    "number": 3,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Suns"
+    ],
+    "rating": 65,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1986,
+    "season": 1989
+  },
+  {
+    "entryId": "kenny-rollins-stags-1950-nba-brothers",
+    "playerId": 4665,
+    "name": "Kenny Rollins",
+    "number": 16,
+    "positions": [
+      "PG"
+    ],
+    "era": "1940s-1950s",
+    "team": "Stags",
+    "teams": [
+      "Stags",
+      "Celtics"
+    ],
+    "rating": 65,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1950
+  },
+  {
+    "entryId": "mike-price-knicks-1971-nba-brothers",
+    "playerId": 4449,
+    "name": "Mike Price",
+    "number": 5,
+    "positions": [
+      "SG"
+    ],
+    "era": "1970s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Pacers",
+      "76ers"
+    ],
+    "rating": 65,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1970,
+    "season": 1971
+  },
+  {
+    "entryId": "phil-rollins-royals-1959-nba-brothers",
+    "playerId": 4666,
+    "name": "Phil Rollins",
+    "number": 11,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Royals",
+    "teams": [
+      "Royals",
+      "Knicks"
+    ],
+    "rating": 65,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1956,
+    "season": 1959
+  },
+  {
+    "entryId": "charles-o-bannon-pistons-1998-nba-brothers",
+    "playerId": 4160,
+    "name": "Charles O'Bannon",
+    "number": 5,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1990s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons"
+    ],
+    "rating": 64,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1997,
+    "season": 1998
+  },
+  {
+    "entryId": "drew-barry-hawks-1998-nba-brothers",
+    "playerId": 1217,
+    "name": "Drew Barry",
+    "number": 10,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "SuperSonics",
+      "Warriors"
+    ],
+    "rating": 64,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1996,
+    "season": 1998
+  },
+  {
+    "entryId": "joey-graham-raptors-2007-nba-brothers",
+    "playerId": 2549,
+    "name": "Joey Graham",
+    "number": 14,
+    "positions": [
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Nuggets",
+      "Cavaliers"
+    ],
+    "rating": 63,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2005,
+    "season": 2007
+  },
+  {
+    "entryId": "scooter-mccray-cavaliers-1987-nba-brothers",
+    "playerId": 3770,
+    "name": "Scooter McCray",
+    "number": 20,
+    "positions": [
+      "PF"
+    ],
+    "era": "1980s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "SuperSonics"
+    ],
+    "rating": 63,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1983,
+    "season": 1987
+  },
+  {
+    "entryId": "isaiah-mobley-76ers-2025-nba-brothers",
+    "playerId": 3942,
+    "name": "Isaiah Mobley",
+    "number": 25,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2020s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Cavaliers"
+    ],
+    "rating": 62,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2022,
+    "season": 2025
+  },
+  {
+    "entryId": "charles-bradley-celtics-1983-nba-brothers",
+    "playerId": 1422,
+    "name": "Charles Bradley",
+    "number": 35,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "SuperSonics"
+    ],
+    "rating": 61,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1981,
+    "season": 1983
+  },
+  {
+    "entryId": "johnny-simmons-celtics-1947-nba-brothers",
+    "playerId": 4900,
+    "name": "Johnny Simmons",
+    "number": 6,
+    "positions": [
+      "SF"
+    ],
+    "era": "1940s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 61,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1947
+  },
+  {
+    "entryId": "kareem-rush-pacers-2008-nba-brothers",
+    "playerId": 4712,
+    "name": "Kareem Rush",
+    "number": 21,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Lakers",
+      "Bobcats",
+      "76ers",
+      "Clippers"
+    ],
+    "rating": 61,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2002,
+    "season": 2008
+  },
+  {
+    "entryId": "sam-stith-knicks-1962-nba-brothers",
+    "playerId": 5089,
+    "name": "Sam Stith",
+    "number": 17,
+    "positions": [
+      "SG"
+    ],
+    "era": "1960s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks"
+    ],
+    "rating": 61,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1960,
+    "season": 1962
+  },
+  {
+    "entryId": "isaiah-mobley-cavaliers-2023-nba-brothers",
+    "playerId": 3942,
+    "name": "Isaiah Mobley",
+    "number": 15,
+    "positions": [
+      "PF",
+      "SF",
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "76ers"
+    ],
+    "rating": 60,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2022,
+    "season": 2023
+  },
+  {
+    "entryId": "jalen-mcdaniels-hornets-2022-nba-brothers",
+    "playerId": 3776,
+    "name": "Jalen McDaniels",
+    "number": 6,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Raptors",
+      "Wizards"
+    ],
+    "rating": 60,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2019,
+    "season": 2022
+  },
+  {
+    "entryId": "kareem-rush-76ers-2009-nba-brothers",
+    "playerId": 4712,
+    "name": "Kareem Rush",
+    "number": 4,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Lakers",
+      "Bobcats",
+      "Pacers",
+      "Clippers"
+    ],
+    "rating": 60,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2002,
+    "season": 2009
+  },
+  {
+    "entryId": "leon-douglas-pistons-1978-nba-brothers",
+    "playerId": 2099,
+    "name": "Leon Douglas",
+    "number": 13,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Kings"
+    ],
+    "rating": 60,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1976,
+    "season": 1978
+  },
+  {
+    "entryId": "ralph-ogden-warriors-1971-nba-brothers",
+    "playerId": 4175,
+    "name": "Ralph Ogden",
+    "number": 22,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 60,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1970,
+    "season": 1971
+  },
+  {
+    "entryId": "scooter-mccray-supersonics-1984-nba-brothers",
+    "playerId": 3770,
+    "name": "Scooter McCray",
+    "number": 21,
+    "positions": [
+      "PF"
+    ],
+    "era": "1980s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Cavaliers"
+    ],
+    "rating": 60,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1983,
+    "season": 1984
+  },
+  {
+    "entryId": "taylor-griffin-suns-2010-nba-brothers",
+    "playerId": 2626,
+    "name": "Taylor Griffin",
+    "number": 32,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2010s",
+    "team": "Suns",
+    "teams": [
+      "Suns"
+    ],
+    "rating": 60,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2009,
+    "season": 2010
+  },
+  {
+    "entryId": "charles-thomas-pistons-1992-nba-brothers",
+    "playerId": 5210,
+    "name": "Charles Thomas",
+    "number": 14,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons"
+    ],
+    "rating": 59,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1992
+  },
+  {
+    "entryId": "jalen-mcdaniels-hornets-2023-nba-brothers",
+    "playerId": 3776,
+    "name": "Jalen McDaniels",
+    "number": 6,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Raptors",
+      "Wizards"
+    ],
+    "rating": 59,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2019,
+    "season": 2023
+  },
+  {
+    "entryId": "john-douglas-clippers-1982-nba-brothers",
+    "playerId": 2098,
+    "name": "John Douglas",
+    "number": 13,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers"
+    ],
+    "rating": 59,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1978,
+    "season": 1982
+  },
+  {
+    "entryId": "tom-scheffler-trail-blazers-1985-nba-brothers",
+    "playerId": 4783,
+    "name": "Tom Scheffler",
+    "number": 50,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers"
+    ],
+    "rating": 59,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1977,
+    "season": 1985
+  },
+  {
+    "entryId": "charles-jones-clippers-2000-nba-brothers",
+    "playerId": 3177,
+    "name": "Charles Jones",
+    "number": 2,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Bulls"
+    ],
+    "rating": 58,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2000
+  },
+  {
+    "entryId": "eric-johnson-jazz-1990-nba-brothers",
+    "playerId": 3124,
+    "name": "Eric Johnson",
+    "number": 15,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz"
+    ],
+    "rating": 58,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1990
+  },
+  {
+    "entryId": "kenny-natt-jazz-1983-nba-brothers",
+    "playerId": 4069,
+    "name": "Kenny Natt",
+    "number": 18,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Pacers",
+      "Kings"
+    ],
+    "rating": 58,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1980,
+    "season": 1983
+  },
+  {
+    "entryId": "leon-douglas-kings-1981-nba-brothers",
+    "playerId": 2099,
+    "name": "Leon Douglas",
+    "number": 13,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Pistons"
+    ],
+    "rating": 58,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1976,
+    "season": 1981
+  },
+  {
+    "entryId": "marcus-landry-knicks-2010-nba-brothers",
+    "playerId": 3440,
+    "name": "Marcus Landry",
+    "number": 11,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2010s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks"
+    ],
+    "rating": 58,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2010
+  },
+  {
+    "entryId": "matt-guokas-warriors-1947-nba-brothers",
+    "playerId": 2649,
+    "name": "Matt Guokas",
+    "number": 14,
+    "positions": [
+      "SF"
+    ],
+    "era": "1940s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 58,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1947
+  },
+  {
+    "entryId": "sylvester-norris-spurs-1980-nba-brothers",
+    "playerId": 4143,
+    "name": "Sylvester Norris",
+    "number": 40,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 58,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1979,
+    "season": 1980
+  },
+  {
+    "entryId": "tom-stith-knicks-1963-nba-brothers",
+    "playerId": 5090,
+    "name": "Tom Stith",
+    "number": 8,
+    "positions": [
+      "SF"
+    ],
+    "era": "1960s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks"
+    ],
+    "rating": 58,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1961,
+    "season": 1963
+  },
+  {
+    "entryId": "audie-norris-trail-blazers-1985-nba-brothers",
+    "playerId": 4140,
+    "name": "Audie Norris",
+    "number": 24,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers"
+    ],
+    "rating": 57,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1982,
+    "season": 1985
+  },
+  {
+    "entryId": "audie-norris-trail-blazers-1983-nba-brothers",
+    "playerId": 4140,
+    "name": "Audie Norris",
+    "number": 24,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers"
+    ],
+    "rating": 57,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1982,
+    "season": 1983
+  },
+  {
+    "entryId": "chris-smith-knicks-2014-nba-brothers",
+    "playerId": 4960,
+    "name": "Chris Smith",
+    "number": 0,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks"
+    ],
+    "rating": 57,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2014
+  },
+  {
+    "entryId": "henry-pearcy-falcons-1947-nba-brothers",
+    "playerId": 4318,
+    "name": "Henry Pearcy",
+    "number": 44,
+    "positions": [
+      "SF"
+    ],
+    "era": "1940s",
+    "team": "Falcons",
+    "teams": [
+      "Falcons"
+    ],
+    "rating": 57,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1947
+  },
+  {
+    "entryId": "kostas-antetokounmpo-lakers-2020-nba-brothers",
+    "playerId": 1108,
+    "name": "Kostas Antetokounmpo",
+    "number": 37,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Mavericks"
+    ],
+    "rating": 57,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "Greece",
+    "rings": 1,
+    "draftYear": 2018,
+    "season": 2020
+  },
+  {
+    "entryId": "kostas-antetokounmpo-mavericks-2019-nba-brothers",
+    "playerId": 1108,
+    "name": "Kostas Antetokounmpo",
+    "number": 37,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Lakers"
+    ],
+    "rating": 57,
+    "accolades": [],
+    "country": "Greece",
+    "rings": 0,
+    "draftYear": 2018,
+    "season": 2019
+  },
+  {
+    "entryId": "luke-zeller-suns-2013-nba-brothers",
+    "playerId": 5799,
+    "name": "Luke Zeller",
+    "number": 40,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s",
+    "team": "Suns",
+    "teams": [
+      "Suns"
+    ],
+    "rating": 57,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2013
+  },
+  {
+    "entryId": "alex-antetokounmpo-bucks-2026-nba-brothers",
+    "playerId": 1107,
+    "name": "Alex Antetokounmpo",
+    "number": 29,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks"
+    ],
+    "rating": 56,
+    "accolades": [],
+    "country": "Greece",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "mychel-thompson-cavaliers-2012-nba-brothers",
+    "playerId": 5242,
+    "name": "Mychel Thompson",
+    "number": 21,
+    "positions": [
+      "SG"
+    ],
+    "era": "2010s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers"
+    ],
+    "rating": 56,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2012
+  },
+  {
+    "entryId": "thanasis-antetokounmpo-bucks-2026-nba-brothers",
+    "playerId": 1109,
+    "name": "Thanasis Antetokounmpo",
+    "number": 43,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Knicks"
+    ],
+    "rating": 56,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "Greece",
+    "rings": 1,
+    "draftYear": 2014,
+    "season": 2026
+  },
+  {
+    "entryId": "willie-sojourner-squires-1973-nba-brothers",
+    "playerId": 5022,
+    "name": "Willie Sojourner",
+    "number": 35,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s",
+    "team": "Squires",
+    "teams": [
+      "Squires",
+      "Nets"
+    ],
+    "rating": 56,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1971,
+    "season": 1973
+  },
+  {
+    "entryId": "willie-sojourner-squires-1972-nba-brothers",
+    "playerId": 5022,
+    "name": "Willie Sojourner",
+    "number": 35,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s",
+    "team": "Squires",
+    "teams": [
+      "Squires",
+      "Nets"
+    ],
+    "rating": 56,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1971,
+    "season": 1972
+  },
+  {
+    "entryId": "ben-hansbrough-pacers-2013-nba-brothers",
+    "playerId": 2709,
+    "name": "Ben Hansbrough",
+    "number": 23,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers"
+    ],
+    "rating": 55,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2013
+  },
+  {
+    "entryId": "ed-o-bannon-nets-1997-nba-brothers",
+    "playerId": 4161,
+    "name": "Ed O'Bannon",
+    "number": 31,
+    "positions": [
+      "SF",
+      "PF",
+      "SG"
+    ],
+    "era": "1990s",
+    "team": "Nets",
+    "teams": [
+      "Nets"
+    ],
+    "rating": 55,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1995,
+    "season": 1997
+  },
+  {
+    "entryId": "ed-o-bannon-nets-1996-nba-brothers",
+    "playerId": 4161,
+    "name": "Ed O'Bannon",
+    "number": 31,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s",
+    "team": "Nets",
+    "teams": [
+      "Nets"
+    ],
+    "rating": 55,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1995,
+    "season": 1996
+  },
+  {
+    "entryId": "zoran-dragi-heat-2015-nba-brothers",
+    "playerId": 2112,
+    "name": "Zoran Dragić",
+    "number": 12,
+    "positions": [
+      "SG"
+    ],
+    "era": "2010s",
+    "team": "Heat",
+    "teams": [
+      "Heat"
+    ],
+    "rating": 54,
+    "accolades": [],
+    "country": "Slovenia",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2015
+  },
+  {
+    "entryId": "jeremy-pargo-76ers-2013-nba-brothers",
+    "playerId": 4270,
+    "name": "Jeremy Pargo",
+    "number": 0,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Grizzlies",
+      "Warriors"
+    ],
+    "rating": 53,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2013
+  },
+  {
+    "entryId": "mac-otten-blackhawks-1950-nba-brothers",
+    "playerId": 4231,
+    "name": "Mac Otten",
+    "number": 20,
+    "positions": [
+      "SF"
+    ],
+    "era": "1950s",
+    "team": "Blackhawks",
+    "teams": [
+      "Blackhawks"
+    ],
+    "rating": 53,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1950
+  },
+  {
+    "entryId": "marquis-teague-bulls-2013-nba-brothers",
+    "playerId": 5182,
+    "name": "Marquis Teague",
+    "number": 25,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Nets",
+      "Grizzlies"
+    ],
+    "rating": 52,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2012,
+    "season": 2013
+  },
+  {
+    "entryId": "al-guokas-warriors-1950-nba-brothers",
+    "playerId": 2648,
+    "name": "Al Guokas",
+    "number": 11,
+    "positions": [
+      "SF"
+    ],
+    "era": "1950s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 50,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1950
+  },
+  {
+    "entryId": "jeremy-pargo-grizzlies-2012-nba-brothers",
+    "playerId": 4270,
+    "name": "Jeremy Pargo",
+    "number": 1,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "76ers",
+      "Warriors"
+    ],
+    "rating": 50,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2012
+  },
+  {
+    "entryId": "marquis-teague-nets-2014-nba-brothers",
+    "playerId": 5182,
+    "name": "Marquis Teague",
+    "number": 12,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2010s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Bulls",
+      "Grizzlies"
+    ],
+    "rating": 50,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2012,
+    "season": 2014
+  },
+  {
+    "entryId": "walker-russell-pistons-2012-nba-brothers",
+    "playerId": 4719,
+    "name": "Walker Russell",
+    "number": 23,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons"
+    ],
+    "rating": 50,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2012
+  },
+  {
+    "entryId": "bob-fitzgerald-knicks-1947-nba-brothers",
+    "playerId": 2322,
+    "name": "Bob Fitzgerald",
+    "number": 10,
+    "positions": [
+      "SF"
+    ],
+    "era": "1940s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Royals"
+    ],
+    "rating": 48,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1947
+  },
+  {
+    "entryId": "dick-fitzgerald-huskies-1947-nba-brothers",
+    "playerId": 2323,
+    "name": "Dick Fitzgerald",
+    "number": 10,
+    "positions": [
+      "SF"
+    ],
+    "era": "1940s",
+    "team": "Huskies",
+    "teams": [
+      "Huskies",
+      "Steamrollers"
+    ],
+    "rating": 46,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1947
   }
 ]

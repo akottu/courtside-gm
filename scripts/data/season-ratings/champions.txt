@@ -1,0 +1,89 @@
+NBA|2026|New York Knicks
+NBA|2025|Oklahoma City Thunder
+NBA|2024|Boston Celtics
+NBA|2023|Denver Nuggets
+NBA|2022|Golden State Warriors
+NBA|2021|Milwaukee Bucks
+NBA|2020|Los Angeles Lakers
+NBA|2019|Toronto Raptors
+NBA|2018|Golden State Warriors
+NBA|2017|Golden State Warriors
+NBA|2016|Cleveland Cavaliers
+NBA|2015|Golden State Warriors
+NBA|2014|San Antonio Spurs
+NBA|2013|Miami Heat
+NBA|2012|Miami Heat
+NBA|2011|Dallas Mavericks
+NBA|2010|Los Angeles Lakers
+NBA|2009|Los Angeles Lakers
+NBA|2008|Boston Celtics
+NBA|2007|San Antonio Spurs
+NBA|2006|Miami Heat
+NBA|2005|San Antonio Spurs
+NBA|2004|Detroit Pistons
+NBA|2003|San Antonio Spurs
+NBA|2002|Los Angeles Lakers
+NBA|2001|Los Angeles Lakers
+NBA|2000|Los Angeles Lakers
+NBA|1999|San Antonio Spurs
+NBA|1998|Chicago Bulls
+NBA|1997|Chicago Bulls
+NBA|1996|Chicago Bulls
+NBA|1995|Houston Rockets
+NBA|1994|Houston Rockets
+NBA|1993|Chicago Bulls
+NBA|1992|Chicago Bulls
+NBA|1991|Chicago Bulls
+NBA|1990|Detroit Pistons
+NBA|1989|Detroit Pistons
+NBA|1988|Los Angeles Lakers
+NBA|1987|Los Angeles Lakers
+NBA|1986|Boston Celtics
+NBA|1985|Los Angeles Lakers
+NBA|1984|Boston Celtics
+NBA|1983|Philadelphia 76ers
+NBA|1982|Los Angeles Lakers
+NBA|1981|Boston Celtics
+NBA|1980|Los Angeles Lakers
+NBA|1979|Seattle SuperSonics
+NBA|1978|Washington Bullets
+NBA|1977|Portland Trail Blazers
+NBA|1976|Boston Celtics
+ABA|1976|New York Nets
+NBA|1975|Golden State Warriors
+ABA|1975|Kentucky Colonels
+NBA|1974|Boston Celtics
+ABA|1974|New York Nets
+NBA|1973|New York Knicks
+ABA|1973|Indiana Pacers
+NBA|1972|Los Angeles Lakers
+ABA|1972|Indiana Pacers
+NBA|1971|Milwaukee Bucks
+ABA|1971|Utah Stars
+NBA|1970|New York Knicks
+ABA|1970|Indiana Pacers
+NBA|1969|Boston Celtics
+ABA|1969|Oakland Oaks
+NBA|1968|Boston Celtics
+ABA|1968|Pittsburgh Pipers
+NBA|1967|Philadelphia 76ers
+NBA|1966|Boston Celtics
+NBA|1965|Boston Celtics
+NBA|1964|Boston Celtics
+NBA|1963|Boston Celtics
+NBA|1962|Boston Celtics
+NBA|1961|Boston Celtics
+NBA|1960|Boston Celtics
+NBA|1959|Boston Celtics
+NBA|1958|St. Louis Hawks
+NBA|1957|Boston Celtics
+NBA|1956|Philadelphia Warriors
+NBA|1955|Syracuse Nationals
+NBA|1954|Minneapolis Lakers
+NBA|1953|Minneapolis Lakers
+NBA|1952|Minneapolis Lakers
+NBA|1951|Rochester Royals
+NBA|1950|Minneapolis Lakers
+BAA|1949|Minneapolis Lakers
+BAA|1948|Baltimore Bullets
+BAA|1947|Philadelphia Warriors

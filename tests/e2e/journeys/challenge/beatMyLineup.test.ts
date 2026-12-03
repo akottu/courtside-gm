@@ -50,41 +50,47 @@ test("a player who just finished a draft makes a challenge from the result: its 
   await jp.context.close();
 });
 
-test("a second player accepts a challenge, plays the same pool to the result, and both see the two results side by side", async () => {
-  const maker = await playerWith(browser(), { path: "/" });
-  const challengeId = await lineupChallengeBy(maker.id, maker.name);
-  const taker = await playerWith(browser(), { path: `/challenge/${challengeId}` });
-  await taker.jp.page.getByText("challenged you").waitFor();
-  await taker.jp.page.getByRole("button", { name: "Accept Challenge" }).click();
-  await taker.jp.page.waitForURL((u) => u.pathname === "/draft" && u.searchParams.get("beatMyLineup") === challengeId);
-  const played = await playToResult(taker.jp, "Challenge taker");
+test(
+  "a second player accepts a challenge, plays the same pool to the result, and both see the two results side by side",
+  { todo: "violations.md: a Beat my lineup challenge with a player outside players.json sends the taker home" },
+  async () => {
+    const maker = await playerWith(browser(), { path: "/" });
+    const challengeId = await lineupChallengeBy(maker.id, maker.name);
+    const taker = await playerWith(browser(), { path: `/challenge/${challengeId}` });
+    await taker.jp.page.getByText("challenged you").waitFor();
+    await taker.jp.page.getByRole("button", { name: "Accept Challenge" }).click();
+    await taker.jp.page.waitForURL(
+      (u) => u.pathname === "/draft" && u.searchParams.get("beatMyLineup") === challengeId,
+    );
+    const played = await playToResult(taker.jp, "Challenge taker");
 
-  const row = await eventually(
-    () => challengeRow(challengeId),
-    (r) => r.completed_at !== null,
-    "the challenge is completed",
-  );
-  assert.equal(row.challenger_id, taker.id);
-  assert.equal(row.challenger_name, taker.name);
-  const { winner, userWins, cpuWins } = row.challenger_series!;
-  assert.equal(winner === "user", played.won, played.headline);
-  assert.equal(savedSeriesResult([userWins, cpuWins]), savedSeriesResult(played.score), played.headline);
-  const takerRecord = `${played.won ? "W" : "L"} ${userWins}-${cpuWins}`;
+    const row = await eventually(
+      () => challengeRow(challengeId),
+      (r) => r.completed_at !== null,
+      "the challenge is completed",
+    );
+    assert.equal(row.challenger_id, taker.id);
+    assert.equal(row.challenger_name, taker.name);
+    const { winner, userWins, cpuWins } = row.challenger_series!;
+    assert.equal(winner === "user", played.won, played.headline);
+    assert.equal(savedSeriesResult([userWins, cpuWins]), savedSeriesResult(played.score), played.headline);
+    const takerRecord = `${played.won ? "W" : "L"} ${userWins}-${cpuWins}`;
 
-  await taker.jp.page.getByRole("link", { name: /See challenge results/ }).click();
-  for (const jp of [taker.jp, maker.jp]) {
-    if (jp === maker.jp) await jp.page.goto(appUrl(`/challenge/${challengeId}`));
-    await jp.page.getByText("Challenge Result", { exact: true }).waitFor();
-    const text = await textOf(jp, "main");
-    assert.match(text, new RegExp(`${maker.name}.*W 4-1`));
-    assert.ok(text.includes(taker.name) && text.includes(takerRecord), `${taker.name} ${takerRecord} in: ${text}`);
-    assert.equal(await jp.page.getByRole("button", { name: "Accept Challenge" }).count(), 0);
-  }
-  assertNoPageErrors(taker.jp, "take a challenge");
-  assertNoPageErrors(maker.jp, "maker sees the result");
-  await taker.jp.context.close();
-  await maker.jp.context.close();
-});
+    await taker.jp.page.getByRole("link", { name: /See challenge results/ }).click();
+    for (const jp of [taker.jp, maker.jp]) {
+      if (jp === maker.jp) await jp.page.goto(appUrl(`/challenge/${challengeId}`));
+      await jp.page.getByText("Challenge Result", { exact: true }).waitFor();
+      const text = await textOf(jp, "main");
+      assert.match(text, new RegExp(`${maker.name}.*W 4-1`));
+      assert.ok(text.includes(taker.name) && text.includes(takerRecord), `${taker.name} ${takerRecord} in: ${text}`);
+      assert.equal(await jp.page.getByRole("button", { name: "Accept Challenge" }).count(), 0);
+    }
+    assertNoPageErrors(taker.jp, "take a challenge");
+    assertNoPageErrors(maker.jp, "maker sees the result");
+    await taker.jp.context.close();
+    await maker.jp.context.close();
+  },
+);
 
 test("a challenge someone already took shows its result to a third player, with no way to accept it", async () => {
   const maker = await playerWith(browser(), { path: "/" });

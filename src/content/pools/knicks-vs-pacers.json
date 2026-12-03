@@ -1,0 +1,602 @@
+[
+  {
+    "entryId": "patrick-ewing-knicks-1993-knicks-vs-pacers",
+    "playerId": 30,
+    "name": "Patrick Ewing",
+    "number": 33,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-2000s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "SuperSonics",
+      "Magic"
+    ],
+    "rating": 91,
+    "accolades": [
+      "6x All-NBA",
+      "Rookie of the Year",
+      "7x All-Star"
+    ],
+    "country": "Jamaica",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1993
+  },
+  {
+    "entryId": "reggie-miller-pacers-1995-knicks-vs-pacers",
+    "playerId": 58,
+    "name": "Reggie Miller",
+    "number": 31,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1995
+  },
+  {
+    "entryId": "charles-oakley-knicks-1994-knicks-vs-pacers",
+    "playerId": 465,
+    "name": "Charles Oakley",
+    "number": 34,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1980s-2000s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Bulls",
+      "Raptors",
+      "Wizards",
+      "Rockets"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1994
+  },
+  {
+    "entryId": "john-starks-knicks-1994-knicks-vs-pacers",
+    "playerId": 467,
+    "name": "John Starks",
+    "number": 3,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Warriors",
+      "Jazz"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1994
+  },
+  {
+    "entryId": "mark-jackson-pacers-1999-knicks-vs-pacers",
+    "playerId": 3027,
+    "name": "Mark Jackson",
+    "number": 13,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Knicks",
+      "Clippers",
+      "Nuggets",
+      "Raptors",
+      "Jazz",
+      "Rockets"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1987,
+    "season": 1999
+  },
+  {
+    "entryId": "allan-houston-knicks-2000-knicks-vs-pacers",
+    "playerId": 369,
+    "name": "Allan Houston",
+    "number": 20,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Pistons"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2000
+  },
+  {
+    "entryId": "charlie-ward-knicks-1998-knicks-vs-pacers",
+    "playerId": 5451,
+    "name": "Charlie Ward",
+    "number": 21,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Rockets"
+    ],
+    "rating": 88,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1994,
+    "season": 1998
+  },
+  {
+    "entryId": "detlef-schrempf-pacers-1993-knicks-vs-pacers",
+    "playerId": 200,
+    "name": "Detlef Schrempf",
+    "number": 11,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Mavericks",
+      "SuperSonics",
+      "Trail Blazers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x Sixth Man",
+      "All-Star"
+    ],
+    "country": "Germany",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1993
+  },
+  {
+    "entryId": "anthony-mason-knicks-1996-knicks-vs-pacers",
+    "playerId": 466,
+    "name": "Anthony Mason",
+    "number": 14,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Nets",
+      "Nuggets",
+      "Hornets",
+      "Heat",
+      "Bucks"
+    ],
+    "rating": 87,
+    "accolades": [
+      "Sixth Man of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1996
+  },
+  {
+    "entryId": "derrick-mckey-pacers-1995-knicks-vs-pacers",
+    "playerId": 375,
+    "name": "Derrick McKey",
+    "number": 9,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "SuperSonics",
+      "76ers"
+    ],
+    "rating": 87,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1995
+  },
+  {
+    "entryId": "chris-mullin-pacers-1998-knicks-vs-pacers",
+    "playerId": 331,
+    "name": "Chris Mullin",
+    "number": 17,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Warriors"
+    ],
+    "rating": 86,
+    "accolades": [
+      "4x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1998
+  },
+  {
+    "entryId": "dale-davis-pacers-2000-knicks-vs-pacers",
+    "playerId": 482,
+    "name": "Dale Davis",
+    "number": 32,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Trail Blazers",
+      "Pistons"
+    ],
+    "rating": 86,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2000
+  },
+  {
+    "entryId": "doc-rivers-knicks-1993-knicks-vs-pacers",
+    "playerId": 4602,
+    "name": "Doc Rivers",
+    "number": 25,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Hawks",
+      "Clippers",
+      "Spurs"
+    ],
+    "rating": 86,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1983,
+    "season": 1993
+  },
+  {
+    "entryId": "latrell-sprewell-knicks-2000-knicks-vs-pacers",
+    "playerId": 129,
+    "name": "Latrell Sprewell",
+    "number": 8,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Warriors",
+      "Timberwolves"
+    ],
+    "rating": 86,
+    "accolades": [
+      "All-NBA",
+      "3x All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2000
+  },
+  {
+    "entryId": "larry-johnson-knicks-1999-knicks-vs-pacers",
+    "playerId": 198,
+    "name": "Larry Johnson",
+    "number": 2,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Hornets"
+    ],
+    "rating": 85,
+    "accolades": [
+      "All-NBA",
+      "Rookie of the Year",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1999
+  },
+  {
+    "entryId": "marcus-camby-knicks-2000-knicks-vs-pacers",
+    "playerId": 131,
+    "name": "Marcus Camby",
+    "number": 23,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1990s-2010s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Raptors",
+      "Nuggets",
+      "Clippers",
+      "Trail Blazers"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2000
+  },
+  {
+    "entryId": "rik-smits-pacers-1998-knicks-vs-pacers",
+    "playerId": 5010,
+    "name": "Rik Smits",
+    "number": 45,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-2000s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers"
+    ],
+    "rating": 85,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "Netherlands",
+    "rings": 0,
+    "draftYear": 1988,
+    "season": 1998
+  },
+  {
+    "entryId": "greg-anthony-knicks-1993-knicks-vs-pacers",
+    "playerId": 1110,
+    "name": "Greg Anthony",
+    "number": 50,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Grizzlies",
+      "SuperSonics",
+      "Trail Blazers",
+      "Bulls"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1991,
+    "season": 1993
+  },
+  {
+    "entryId": "jalen-rose-pacers-2000-knicks-vs-pacers",
+    "playerId": 4671,
+    "name": "Jalen Rose",
+    "number": 5,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Nuggets",
+      "Bulls",
+      "Raptors",
+      "Knicks",
+      "Suns"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Most Improved"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1994,
+    "season": 2000
+  },
+  {
+    "entryId": "derek-harper-knicks-1995-knicks-vs-pacers",
+    "playerId": 554,
+    "name": "Derek Harper",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Mavericks",
+      "Magic",
+      "Lakers"
+    ],
+    "rating": 83,
+    "accolades": [
+      "2x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1995
+  },
+  {
+    "entryId": "travis-best-pacers-2000-knicks-vs-pacers",
+    "playerId": 481,
+    "name": "Travis Best",
+    "number": 4,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Heat",
+      "Mavericks",
+      "Nets"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1995,
+    "season": 2000
+  },
+  {
+    "entryId": "austin-croshere-pacers-2000-knicks-vs-pacers",
+    "playerId": 1886,
+    "name": "Austin Croshere",
+    "number": 44,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Mavericks",
+      "Warriors",
+      "Bucks"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1997,
+    "season": 2000
+  },
+  {
+    "entryId": "haywoode-workman-pacers-1994-knicks-vs-pacers",
+    "playerId": 5744,
+    "name": "Haywoode Workman",
+    "number": 3,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Hawks",
+      "Bullets",
+      "Bucks"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1989,
+    "season": 1994
+  },
+  {
+    "entryId": "pooh-richardson-pacers-1993-knicks-vs-pacers",
+    "playerId": 4576,
+    "name": "Pooh Richardson",
+    "number": 24,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Timberwolves",
+      "Clippers"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1989,
+    "season": 1993
+  }
+]

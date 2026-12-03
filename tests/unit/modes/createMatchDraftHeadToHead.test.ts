@@ -1,0 +1,53 @@
+/**
+ * Action: a head-to-head draft for the four modes that used to be CPU-only
+ * (createMatchDraft, src/domain/modes/modes.ts): Second Price, Downhill and
+ * Package Deal each switch on their own rule, and no other mode carries it.
+ * (Split from createMatchDraft.test.ts, which another change was editing;
+ * Sealed List is a group game only, see isGameMode.)
+ */
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { createMatchDraft, GAME_MODES, type GameModeId } from "@/domain/modes/modes";
+import { pairOf } from "@/domain/modes/packageDeal";
+import { withSeed } from "@/domain/rng";
+import { DEFAULT_POOL } from "@/domain/types";
+
+const draft = (id: GameModeId, category: string = DEFAULT_POOL) =>
+  withSeed(`h2h-${id}`, () => createMatchDraft(id, category));
+
+// ── Happy path ────────────────────────────────────────────────────────────────
+
+test("a Second Price match is played second-price: the winner pays the runner-up's bid", () => {
+  assert.equal(draft("second-price").secondPrice, true);
+});
+
+test("a Downhill match starts with no cap on either side", () => {
+  assert.deepEqual(draft("downhill").downhill, { user: null, cpu: null });
+});
+
+test("a Package Deal match's board is pairs: every entry stands for two different players", () => {
+  const d = draft("package-deal");
+  assert.ok(d.pool.length > 0);
+  for (const p of d.pool) {
+    const pair = pairOf(d, p.id);
+    assert.equal(pair?.length, 2, `${p.name} is a pair`);
+    assert.notEqual(pair![0].id, pair![1].id);
+  }
+});
+
+// ── Sad path ──────────────────────────────────────────────────────────────────
+
+test("no other mode carries Second Price's, Downhill's or Package Deal's rule", () => {
+  for (const m of GAME_MODES) {
+    const d = draft(m.id);
+    if (m.id !== "second-price") assert.equal(d.secondPrice, undefined, `${m.id}: second price`);
+    if (m.id !== "downhill") assert.equal(d.downhill, undefined, `${m.id}: downhill`);
+    if (m.id !== "package-deal") assert.equal(d.packages, undefined, `${m.id}: pairs`);
+  }
+});
+
+// ── Invalid input ─────────────────────────────────────────────────────────────
+
+test("a Package Deal match on an unknown pool is refused: too few players to pair", () => {
+  assert.throws(() => draft("package-deal", "no-such-pool"), /too few players/);
+});

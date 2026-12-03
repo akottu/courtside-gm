@@ -1,6 +1,7 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { COINS, gameCoins } from "@/domain/progression/coins";
+import { isBot } from "@/domain/pvp/bots";
 import { RATING_PAY_SOURCE } from "@/domain/progression/ratingPay";
 import {
   checkMissions,
@@ -65,6 +66,32 @@ async function grant(db: SupabaseClient, userId: string, source: string, ref: st
   const { error: rpcError } = await db.rpc("award_coins_server", { uid: userId, amount: credit });
   if (rpcError) throw new Error(`award_coins_server: ${rpcError.message}`);
   return credit;
+}
+
+/**
+ * If this player came from a friend's invite link, pay the welcome coins to them
+ * and the invite coins to the friend (each once; the friend for at most
+ * MAX_PAID_REFERRALS players). Returns the welcome coins credited now. Never
+ * throws: a failure here mustn't cost the player the game's own coins.
+ */
+async function payReferral(db: SupabaseClient, userId: string): Promise<number> {
+  try {
+    const { data: ref } = await db.from("referrals").select("referrer_id").eq("user_id", userId).maybeSingle();
+    if (!ref) return 0;
+    const referrerId = ref.referrer_id as string;
+    const { count } = await db
+      .from("coin_awards")
+      .select("ref", { count: "exact", head: true })
+      .eq("user_id", referrerId)
+      .eq("source", "referral");
+    if ((count ?? 0) < COINS.MAX_PAID_REFERRALS) {
+      await grant(db, referrerId, "referral", userId, COINS.REFERRAL_REWARD);
+    }
+    return await grant(db, userId, "referral_welcome", userId, COINS.REFERRAL_WELCOME);
+  } catch (err) {
+    console.warn("[rewards] couldn't pay the invite coins:", err);
+    return 0;
+  }
 }
 
 /** The Gauntlet's levels, five rounds each; Legend goes on for as long as you last. */
@@ -166,6 +193,12 @@ export async function rewardGame(
   run?: RunSeries[],
   /** Gauntlet: the round this game was, as the browser counts it (checked in gauntletLevelCleared). */
   gauntletRound?: number,
+  /**
+   * moveCpu false: only the player's rating moves. aiGm: an AI GM's game the
+   * server itself just played (src/server/botGames); it may be stamped earlier
+   * in the day, so the browser's time limit doesn't apply.
+   */
+  { moveCpu = true, aiGm = false }: { moveCpu?: boolean; aiGm?: boolean } = {},
 ): Promise<{ total: number; breakdown: Breakdown; rating: CpuRatingResult | null }> {
   const { data: game } = await db
     .from("games")
@@ -173,14 +206,15 @@ export async function rewardGame(
     .eq("id", gameId)
     .maybeSingle();
   if (!game || game.user_id !== userId) throw new HttpError(404, "Game not found.");
-  if (Date.now() - new Date(game.played_at as string).getTime() > REWARD_WINDOW_MS) {
+  if (aiGm && !isBot(userId)) throw new HttpError(403, "Not an AI GM.");
+  if (!aiGm && Date.now() - new Date(game.played_at as string).getTime() > REWARD_WINDOW_MS) {
     throw new HttpError(409, "This game is too old to reward.");
   }
 
   // The game's rating result against this CPU level (rated once; null when not rated).
   // Started now and collected at the end, so it runs alongside the coins.
   const ratingPromise = (
-    run ? ratePlayoffRun(db, userId, gameId, run) : rateCpuGame(db, userId, gameId, difficulty)
+    run ? ratePlayoffRun(db, userId, gameId, run) : rateCpuGame(db, userId, gameId, difficulty, { moveCpu })
   ).catch((err) => {
     console.warn("[rewards] couldn't rate the game:", err);
     return null;
@@ -204,6 +238,9 @@ export async function rewardGame(
   const credited = await grant(db, userId, "game", gameId, coins.total);
   if (credited === coins.total) breakdown.push(...coins.breakdown);
   else add("Game", credited);
+
+  // Invited by a friend: both of you get coins once, on your first rewarded game.
+  add("Invited by a friend", await payReferral(db, userId));
 
   // Gauntlet: clearing a level (rounds 5, 10, 15… of a run) pays a bonus.
   if (game.mode === "gauntlet" && won) {

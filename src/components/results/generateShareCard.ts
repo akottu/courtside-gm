@@ -1,8 +1,9 @@
 import type { Roster } from "@/domain/types";
 import type { SeriesResult } from "@/domain/simulation/simulation";
 import { penaltyForSlot } from "@/domain/draft/positionPenalty";
-import { ROSTER_POSITIONS } from "@/domain/types";
+import { eraLabel, ROSTER_POSITIONS } from "@/domain/types";
 import { getTier } from "@/domain/players/tiers";
+import { jerseyNumber } from "@/domain/types";
 
 /**
  * Generates a shareable PNG image of the user's draft result using Canvas.
@@ -92,7 +93,7 @@ export async function generateShareCard(opts: {
     ctx.fill();
 
     // Tier-colored left accent bar
-    ctx.fillStyle = tier.color;
+    ctx.fillStyle = metal(ctx, tier.stops, rowPadX, y, rowPadX + 6, y + rowH - 12);
     roundRect(ctx, rowPadX, y, 6, rowH - 12, 3);
     ctx.fill();
 
@@ -112,7 +113,7 @@ export async function generateShareCard(opts: {
     ctx.font = "bold 24px system-ui, sans-serif";
     ctx.fillStyle = "#e8e8ec";
     ctx.textAlign = "center";
-    ctx.fillText(String(player.number), circleX, circleY + 8);
+    ctx.fillText(jerseyNumber(player), circleX, circleY + 8);
 
     // Player name
     ctx.textAlign = "left";
@@ -123,7 +124,7 @@ export async function generateShareCard(opts: {
     // Position + era
     ctx.font = "500 20px system-ui, sans-serif";
     ctx.fillStyle = "#6b6b78";
-    ctx.fillText(`${player.positions.join("/")}  ·  ${player.era}`, rowPadX + 170, y + 72);
+    ctx.fillText(`${player.positions.join("/")}  ·  ${eraLabel(player)}`, rowPadX + 170, y + 72);
 
     // Accolades (first 3)
     const accolades = player.accolades.slice(0, 3);
@@ -143,7 +144,7 @@ export async function generateShareCard(opts: {
     // Rating on the right
     ctx.textAlign = "right";
     ctx.font = "bold 44px system-ui, sans-serif";
-    ctx.fillStyle = tier.color;
+    ctx.fillStyle = metal(ctx, tier.stops, W - rowPadX - 110, y + 15, W - rowPadX - 24, y + 60);
     ctx.fillText(String(player.rating), W - rowPadX - 24, y + 55);
 
     if (penalty > 0) {
@@ -179,4 +180,11 @@ function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: numbe
   ctx.lineTo(x, y + r);
   ctx.quadraticCurveTo(x, y, x + r, y);
   ctx.closePath();
+}
+
+/** A tier's metal as a canvas gradient across a box (src/domain/players/tiers.ts). */
+function metal(ctx: CanvasRenderingContext2D, stops: string[], x0: number, y0: number, x1: number, y1: number) {
+  const g = ctx.createLinearGradient(x0, y0, x1, y1);
+  stops.forEach((c, i) => g.addColorStop(i / (stops.length - 1), c));
+  return g;
 }

@@ -1,7 +1,8 @@
 /**
  * Action: a saved games row becomes one line on /admin/activity
  * (toActivityGame, called by src/server/adminActivity.ts): who played, the
- * opponent, the score from the GM's side, ratings and the weekly flag.
+ * opponent, the score from the GM's side, ratings (the final team scores when
+ * saved, else the averages) and the weekly flag.
  */
 import assert from "node:assert/strict";
 import { test } from "node:test";
@@ -48,6 +49,17 @@ test("team ratings are rounded to one decimal, from text or number", () => {
   assert.deepEqual([g.teamRating, g.oppRating], [88.4, 90.1]);
 });
 
+test("the team ratings shown are the final team scores (chemistry in) when the game saved them", () => {
+  const row = savedGameRow({
+    user_avg_rating: 85,
+    cpu_avg_rating: 84,
+    user_final_rating: "86.84",
+    cpu_final_rating: 84.5,
+  });
+  const g = toActivityGame(row, ANN, "ai");
+  assert.deepEqual([g.teamRating, g.oppRating], [86.8, 84.5]);
+});
+
 test("the opponent is another GM's name when one was saved", () => {
   const row = savedGameRow({ mode: "pvp_async", opponent_name: "kajusk", cpu_tier: null });
   assert.equal(toActivityGame(row, ANN, "person").opponent, "kajusk");
@@ -88,6 +100,17 @@ test("a CPU level with no display name is shown by its id", () => {
     toActivityGame(savedGameRow({ cpu_tier: "mystery-tier" }), ANN, "person").opponent,
     "CPU (mystery-tier)",
   );
+});
+
+test("a game saved before final scores were stored (null) shows its average ratings", () => {
+  const row = savedGameRow({
+    user_avg_rating: 85,
+    cpu_avg_rating: 84,
+    user_final_rating: null,
+    cpu_final_rating: null,
+  });
+  const g = toActivityGame(row, ANN, "ai");
+  assert.deepEqual([g.teamRating, g.oppRating], [85, 84]);
 });
 
 test("a series result that isn't two numbers is shown as stored", () => {

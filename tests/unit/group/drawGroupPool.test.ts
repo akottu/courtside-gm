@@ -6,16 +6,17 @@ import { test } from "node:test";
 import { drawGroupPool } from "@/domain/pvp/groupDraft";
 import { getPool } from "@/domain/players/pools";
 import { withSeed } from "@/domain/rng";
-import type { Player } from "@/domain/types";
-import { PLAYERS } from "../../helpers/pvp";
+import { PLAYERS, byPrimaryPosition, poolTooSmall, poolWhere } from "../../helpers/pvp";
 
 const draw = (seed: string, category: string, seats: number) =>
   withSeed(seed, () => drawGroupPool(category, PLAYERS, seats));
-const byPosition = (pool: Player[]) => {
-  const n: Record<string, number> = {};
-  for (const p of pool) n[p.positions[0]] = (n[p.positions[0]] ?? 0) + 1;
-  return n;
-};
+const byPosition = byPrimaryPosition;
+const OTHERS = ["PG", "SG", "SF", "PF"];
+/** 3 GMs, and a game type with fewer centers than that (but some), and at least 3 at every other position. */
+const SHORT_OF_CENTERS = poolWhere("short of centers", (players) => {
+  const n = byPosition(players);
+  return n.C >= 1 && n.C < 3 && OTHERS.every((pos) => n[pos] >= 3) && players.length >= 15;
+});
 
 // ── Happy ───────────────────────────────────────────────────────────
 
@@ -55,37 +56,43 @@ test("the pool isn't served by position: the first five aren't always PG, SG, SF
 
 // ── Sad: a game type that can't balance positions ───────────────────
 
-test("Clutch has one center: 3 GMs get him plus 14 others, at least 3 at every other position", () => {
-  const pool = draw("pool-clutch", "clutch", 3);
-  const n = byPosition(pool);
+test("a game type with fewer centers than GMs: 3 GMs get every center, at least 3 at every other position, 15 in all", () => {
+  const centers = byPosition(getPool(SHORT_OF_CENTERS)).C;
+  for (const seed of ["pool-short-c1", "pool-short-c2", "pool-short-c3", "pool-short-c4", "pool-short-c5"]) {
+    const pool = draw(seed, SHORT_OF_CENTERS, 3);
+    const n = byPosition(pool);
 
-  assert.equal(pool.length, 15);
-  assert.equal(new Set(pool.map((p) => p.id)).size, 15);
-  assert.equal(n.C, 1);
-  for (const pos of ["PG", "SG", "SF", "PF"]) assert.ok(n[pos] >= 3, `${pos}: ${n[pos]}`);
+    assert.equal(pool.length, 15, seed);
+    assert.equal(new Set(pool.map((p) => p.id)).size, 15, seed);
+    assert.equal(n.C, centers, `${seed}: every center in ${SHORT_OF_CENTERS}`);
+    for (const pos of OTHERS) assert.ok(n[pos] >= 3, `${seed}: ${pos}: ${n[pos]}`);
+  }
 });
 
 test("the spots the missing centers leave go to drawn positions, not always the first listed (PG)", () => {
   const extras = ["x1", "x2", "x3", "x4", "x5", "x6"].map((s) =>
-    JSON.stringify(Object.entries(byPosition(draw(`pool-extra-${s}`, "clutch", 3))).sort()),
+    JSON.stringify(Object.entries(byPosition(draw(`pool-extra-${s}`, SHORT_OF_CENTERS, 3))).sort()),
   );
 
   assert.ok(new Set(extras).size > 1, extras.join(" "));
 });
 
-test("a game type of only point guards still fills the pool, with point guards", () => {
-  const pool = draw("pool-pg", "under-six-feet", 2);
+test("a game type of a single position still fills the pool, with that position", () => {
+  const single = poolWhere("of one position", (players) => Object.keys(byPosition(players)).length === 1);
+  const [pos] = Object.keys(byPosition(getPool(single)));
+
+  const pool = draw("pool-one-pos", single, 2);
 
   assert.equal(pool.length, 10);
-  assert.deepEqual(byPosition(pool), { PG: 10 });
+  assert.deepEqual(byPosition(pool), { [pos]: 10 });
 });
 
 // ── Invalid input ───────────────────────────────────────────────────
 
 test("more GMs than the game type has players for is refused: not enough players", () => {
-  // Space Jam: A New Legacy has 6 players; 2 GMs need 10.
-  assert.throws(() => draw("pool-small", "space-jam-2", 2), {
-    message: "Not enough players in this game type for 2 GMs.",
+  const { pool, seats } = poolTooSmall();
+  assert.throws(() => draw("pool-small", pool, seats), {
+    message: `Not enough players in this game type for ${seats} GMs.`,
   });
 });
 

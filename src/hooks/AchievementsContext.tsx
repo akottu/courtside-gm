@@ -16,6 +16,7 @@ import { jerseyAvatarValue } from "@/domain/players/jerseyAvatar";
 import { supabase } from "@/data/supabase";
 import type { Player } from "@/domain/types";
 import playersData from "@/content/players.json";
+import { jerseyNumber } from "@/domain/types";
 
 /** Fire after a series or group draft finishes, so new unlocks show right away. */
 export const PLAYED_EVENT = "courtside:played";
@@ -195,7 +196,7 @@ export function rewardLabel(reward: Reward): string {
   if (reward.kind === "jersey") {
     const p = PLAYERS.get(reward.playerId);
     const team = reward.team ?? p?.teams[0];
-    return p ? `${p.name}'s ${team} #${p.number} jersey` : "A jersey";
+    return p ? `${p.name}'s ${team} #${jerseyNumber(p)} jersey` : "A jersey";
   }
   if (reward.kind === "color") return `${NAME_COLORS[reward.id]?.label ?? reward.id} name color`;
   return `${RINGS[reward.id]?.label ?? reward.id} ring`;

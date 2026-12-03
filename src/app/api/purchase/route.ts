@@ -3,14 +3,19 @@ import { authedUser, HttpError } from "@/server/apiServer";
 import { getAdminClient } from "@/server/supabaseAdmin";
 import { buyItem, cosmeticCost, type BuyResult } from "@/server/shop";
 import { getPoolCost, isPoolTierUnlocked } from "@/domain/progression/poolUnlocks";
+import { modeItem, modeUnlock } from "@/domain/progression/modeUnlocks";
+import { modeStatusFor } from "@/server/modeUnlocks";
+
+// Every database read here is fresh: Next would otherwise keep a fetch whose URL repeats.
+export const fetchCache = "force-no-store";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-type Body = { kind: "pool"; id: string } | { kind: "cosmetic"; id: string };
+type Body = { kind: "pool"; id: string } | { kind: "cosmetic"; id: string } | { kind: "mode"; id: string };
 
 /**
- * Buy a pool or cosmetic with coins. The price is looked up here; the
+ * Buy a pool, cosmetic or mode with coins. The price is looked up here; the
  * browser only says what it wants to buy.
  */
 export async function POST(request: Request) {
@@ -37,6 +42,13 @@ export async function POST(request: Request) {
       const cost = cosmeticCost(body.id);
       if (cost === null) throw new HttpError(400, "Unknown item.");
       result = await buyItem(db, user.id, "purchased_cosmetics", body.id, cost);
+    } else if (body.kind === "mode") {
+      // A mode not yet opened by play (src/domain/progression/modeUnlocks).
+      const mode = modeUnlock(body.id);
+      if (!mode || !mode.after) throw new HttpError(400, "That mode isn't for sale.");
+      const status = (await modeStatusFor(db, user.id)).find((m) => m.id === body.id);
+      if (status?.unlocked) throw new HttpError(409, `${mode.name} is already open.`);
+      result = await buyItem(db, user.id, "purchased_cosmetics", modeItem(body.id), mode.cost);
     } else {
       throw new HttpError(400, "Bad request.");
     }

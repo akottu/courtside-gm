@@ -41,17 +41,19 @@ import {
   type DraftState,
 } from "@/domain/draft/draft";
 import { drawPool } from "@/domain/players/pools";
+import { withSeed } from "@/domain/rng";
+import { CPU_TIER_COLORS } from "@/domain/cpu/cpu";
 import { simulateSeries, teamStrength, type SeriesResult } from "@/domain/simulation/simulation";
 import type { Roster } from "@/domain/types";
 
 export const GAUNTLET_TIERS: { difficulty: CpuDifficulty; name: string; emoji: string; color: string }[] = [
-  { difficulty: "rookie", name: "Rookie", emoji: "🌱", color: "#4ade80" },
-  { difficulty: "pro", name: "Pro", emoji: "⚡", color: "#86efac" },
-  { difficulty: "starter", name: "Starter", emoji: "🏀", color: "#fbbf24" },
-  { difficulty: "all-star", name: "All-Star", emoji: "⭐", color: "#fcd34d" },
-  { difficulty: "superstar", name: "All-NBA", emoji: "💫", color: "#f87171" },
-  { difficulty: "hall-of-fame", name: "Hall of Fame", emoji: "🏛️", color: "#ef4444" },
-  { difficulty: "legend", name: "Legend", emoji: "👑", color: "#c084fc" },
+  { difficulty: "rookie", name: "Rookie", emoji: "🌱", color: CPU_TIER_COLORS["rookie"] },
+  { difficulty: "pro", name: "Pro", emoji: "⚡", color: CPU_TIER_COLORS["pro"] },
+  { difficulty: "starter", name: "Starter", emoji: "🏀", color: CPU_TIER_COLORS["starter"] },
+  { difficulty: "all-star", name: "All-Star", emoji: "⭐", color: CPU_TIER_COLORS["all-star"] },
+  { difficulty: "superstar", name: "All-NBA", emoji: "💫", color: CPU_TIER_COLORS["superstar"] },
+  { difficulty: "hall-of-fame", name: "Hall of Fame", emoji: "🏛️", color: CPU_TIER_COLORS["hall-of-fame"] },
+  { difficulty: "legend", name: "Legend", emoji: "👑", color: CPU_TIER_COLORS["legend"] },
 ];
 
 export const GAUNTLET_ROUNDS = GAUNTLET_TIERS.length;
@@ -201,6 +203,18 @@ export function applyGauntletMove(state: DraftState, move: GauntletMove): DraftS
   }
   return [s, ...stepsToDecision(s)];
 }
+
+/**
+ * A move under its round's seed. The server runs exactly this, and so does the
+ * browser in The Cut against CPUs (it plays each move at once and the server
+ * checks it behind), so both get the same frames.
+ */
+export const gauntletMoveSeeded = (roundSeed: string, state: DraftState, move: GauntletMove): DraftState[] =>
+  withSeed(roundSeed, () => applyGauntletMove(state, move));
+
+/** Every other seat is a CPU: The Cut against CPUs, started from its own page. */
+export const soloVsCpus = (g: { players: { cpu: boolean }[] } | null | undefined): boolean =>
+  Boolean(g && g.players.length > 1 && g.players.filter((p) => !p.cpu).length === 1);
 
 export const isGauntletMove = (m: unknown): m is GauntletMove => {
   if (!m || typeof m !== "object") return false;
@@ -439,6 +453,16 @@ export function eliminationStandings(
     out.push({ ...e, place: tied ? prev.place : i + 1 });
   });
   return out;
+}
+
+/**
+ * Rounds of The Cut a GM got through: every closed round for the last one
+ * standing (or anyone still in), every round before the one he went out in
+ * otherwise. A round that ended in a dead-even tie (nobody out) counts.
+ */
+export function cutRoundsSurvived(g: GauntletState, e: GauntletEntry): number {
+  const closed = g.elimination?.results.length ?? 0;
+  return e.status === "out" ? Math.max(0, (e.outRound ?? 1) - 1) : closed;
 }
 
 /** Standings for either format. */

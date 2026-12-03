@@ -50,7 +50,11 @@ function assertRostersMatch(rebuilt: DraftState, played: DraftState, labels: str
       assert.equal(r.player.name, entry!.player.name);
       assert.equal(r.player.rating, entry!.player.rating, "the rating as it was in that game");
       assert.equal(r.player.teams[0], entry!.player.teams[0]);
-      assert.deepEqual(r.player.positions, LIVE.get(entry!.player.id)!.positions);
+      // A season version keeps that season's positions (older games: the player's today).
+      assert.deepEqual(
+        r.player.positions,
+        entry!.player.season ? entry!.player.positions : LIVE.get(entry!.player.id)!.positions,
+      );
       assert.equal(r.paid, entry!.paid, `${side} slot ${labels[i]}: same price`);
     });
   }

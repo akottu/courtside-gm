@@ -3,12 +3,13 @@
  * reached through colorsForPlayer and jerseyColors). A franchise's move or
  * rename ("SuperSonics/Thunder") takes the first name's colors.
  *
- * Sad path: a team with no colors gets the neutral slate. Invalid input: no
+ * Sad path: a team in the player data with no colors gets the neutral slate. Invalid input: no
  * team or an empty name.
  */
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { colorsForTeam, DEFAULT_TEAM_COLORS, TEAM_COLORS } from "@/domain/players/teamColors";
+import { uncoloredTeam } from "../../helpers/players";
 
 // ── Happy path ────────────────────────────────────────────────────────────────
 
@@ -28,8 +29,8 @@ test("spaces around a team name are ignored", () => {
 
 // ── Sad path ──────────────────────────────────────────────────────────────────
 
-test("a team with no colors (a movie team) gets the neutral slate", () => {
-  assert.deepEqual(colorsForTeam("Flint Tropics"), DEFAULT_TEAM_COLORS);
+test("a team in the player data with no colors gets the neutral slate", () => {
+  assert.deepEqual(colorsForTeam(uncoloredTeam()), DEFAULT_TEAM_COLORS);
 });
 
 // ── Invalid input ─────────────────────────────────────────────────────────────

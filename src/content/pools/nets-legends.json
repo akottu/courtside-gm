@@ -1,0 +1,1292 @@
+[
+  {
+    "entryId": "julius-erving-nets-1976-nets-legends",
+    "playerId": 25,
+    "name": "Julius Erving",
+    "number": 32,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Squires",
+      "76ers"
+    ],
+    "rating": 97,
+    "accolades": [
+      "2x Champion",
+      "3x ABA MVP",
+      "5x All-ABA"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1976
+  },
+  {
+    "entryId": "jason-kidd-nets-2002-nets-legends",
+    "playerId": 74,
+    "name": "Jason Kidd",
+    "number": 5,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Mavericks",
+      "Suns",
+      "Knicks"
+    ],
+    "rating": 94,
+    "accolades": [
+      "4x All-NBA",
+      "Rookie of the Year",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2002
+  },
+  {
+    "entryId": "james-harden-nets-2021-nets-legends",
+    "playerId": 26,
+    "name": "James Harden",
+    "number": 13,
+    "positions": [
+      "PG",
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Thunder",
+      "Rockets",
+      "76ers",
+      "Clippers",
+      "Cavaliers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "MVP",
+      "3x Scoring Champ",
+      "7x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2009,
+    "season": 2021
+  },
+  {
+    "entryId": "kevin-durant-nets-2022-nets-legends",
+    "playerId": 16,
+    "name": "Kevin Durant",
+    "number": 7,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "SuperSonics",
+      "Thunder",
+      "Warriors",
+      "Suns",
+      "Rockets"
+    ],
+    "rating": 91,
+    "accolades": [
+      "MVP",
+      "2x Champion",
+      "2x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 2007,
+    "season": 2022
+  },
+  {
+    "entryId": "vince-carter-nets-2006-nets-legends",
+    "playerId": 55,
+    "name": "Vince Carter",
+    "number": 15,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2020s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Raptors",
+      "Magic",
+      "Mavericks",
+      "Grizzlies",
+      "Kings",
+      "Hawks"
+    ],
+    "rating": 91,
+    "accolades": [
+      "2x All-NBA",
+      "Rookie of the Year",
+      "7x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2006
+  },
+  {
+    "entryId": "brook-lopez-nets-2013-nets-legends",
+    "playerId": 152,
+    "name": "Brook Lopez",
+    "number": 11,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2020s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Lakers",
+      "Bucks",
+      "Clippers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2013
+  },
+  {
+    "entryId": "derrick-coleman-nets-1994-nets-legends",
+    "playerId": 363,
+    "name": "Derrick Coleman",
+    "number": 44,
+    "positions": [
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "76ers",
+      "Hornets",
+      "Pistons"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x All-NBA",
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1994
+  },
+  {
+    "entryId": "kyrie-irving-nets-2021-nets-legends",
+    "playerId": 50,
+    "name": "Kyrie Irving",
+    "number": 11,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Cavaliers",
+      "Celtics",
+      "Mavericks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "3x All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2011,
+    "season": 2021
+  },
+  {
+    "entryId": "stephon-marbury-nets-2001-nets-legends",
+    "playerId": 127,
+    "name": "Stephon Marbury",
+    "number": 33,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Timberwolves",
+      "Suns",
+      "Knicks",
+      "Celtics"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2001
+  },
+  {
+    "entryId": "buck-williams-nets-1983-nets-legends",
+    "playerId": 435,
+    "name": "Buck Williams",
+    "number": 52,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Trail Blazers",
+      "Knicks"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-NBA",
+      "Rookie of the Year",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1983
+  },
+  {
+    "entryId": "deron-williams-nets-2013-nets-legends",
+    "playerId": 72,
+    "name": "Deron Williams",
+    "number": 8,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Jazz",
+      "Mavericks"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2013
+  },
+  {
+    "entryId": "devin-harris-nets-2009-nets-legends",
+    "playerId": 2749,
+    "name": "Devin Harris",
+    "number": 34,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Mavericks",
+      "Jazz",
+      "Hawks"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2004,
+    "season": 2009
+  },
+  {
+    "entryId": "kenny-anderson-nets-1994-nets-legends",
+    "playerId": 468,
+    "name": "Kenny Anderson",
+    "number": 7,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Hornets",
+      "Trail Blazers",
+      "Celtics",
+      "SuperSonics",
+      "Pacers",
+      "Hawks"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1994
+  },
+  {
+    "entryId": "kenyon-martin-nets-2004-nets-legends",
+    "playerId": 484,
+    "name": "Kenyon Martin",
+    "number": 6,
+    "positions": [
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Nuggets",
+      "Clippers",
+      "Knicks",
+      "Bucks"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2004
+  },
+  {
+    "entryId": "michael-ray-richardson-nets-1985-nets-legends",
+    "playerId": 4574,
+    "name": "Michael Ray Richardson",
+    "number": 20,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Knicks"
+    ],
+    "rating": 88,
+    "accolades": [
+      "4x All-Star",
+      "2x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1978,
+    "season": 1985
+  },
+  {
+    "entryId": "ray-williams-nets-1982-nets-legends",
+    "playerId": 5658,
+    "name": "Ray Williams",
+    "number": 13,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Knicks",
+      "Kings",
+      "Celtics",
+      "Spurs"
+    ],
+    "rating": 88,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1977,
+    "season": 1982
+  },
+  {
+    "entryId": "richard-jefferson-nets-2006-nets-legends",
+    "playerId": 637,
+    "name": "Richard Jefferson",
+    "number": 24,
+    "positions": [
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Bucks",
+      "Spurs",
+      "Warriors",
+      "Jazz",
+      "Mavericks",
+      "Cavaliers",
+      "Nuggets"
+    ],
+    "rating": 88,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2006
+  },
+  {
+    "entryId": "rick-barry-nets-1971-nets-legends",
+    "playerId": 94,
+    "name": "Rick Barry",
+    "number": 24,
+    "positions": [
+      "SF"
+    ],
+    "era": "1960s-1980s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Warriors",
+      "Oaks",
+      "Capitols",
+      "Rockets"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Champion",
+      "Scoring Champ",
+      "2x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1971
+  },
+  {
+    "entryId": "kendall-gill-nets-1997-nets-legends",
+    "playerId": 491,
+    "name": "Kendall Gill",
+    "number": 13,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Hornets",
+      "SuperSonics",
+      "Heat",
+      "Timberwolves",
+      "Bulls",
+      "Bucks"
+    ],
+    "rating": 87,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1997
+  },
+  {
+    "entryId": "chris-morris-nets-1993-nets-legends",
+    "playerId": 3988,
+    "name": "Chris Morris",
+    "number": 34,
+    "positions": [
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Jazz",
+      "Suns"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1988,
+    "season": 1993
+  },
+  {
+    "entryId": "d-angelo-russell-nets-2019-nets-legends",
+    "playerId": 149,
+    "name": "D'Angelo Russell",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Lakers",
+      "Warriors",
+      "Timberwolves",
+      "Mavericks"
+    ],
+    "rating": 86,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2019
+  },
+  {
+    "entryId": "jarrett-allen-nets-2020-nets-legends",
+    "playerId": 297,
+    "name": "Jarrett Allen",
+    "number": 31,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Cavaliers"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "joe-johnson-nets-2014-nets-legends",
+    "playerId": 73,
+    "name": "Joe Johnson",
+    "number": 7,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Celtics",
+      "Suns",
+      "Hawks",
+      "Heat",
+      "Jazz"
+    ],
+    "rating": 86,
+    "accolades": [
+      "All-NBA",
+      "7x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2014
+  },
+  {
+    "entryId": "kerry-kittles-nets-2004-nets-legends",
+    "playerId": 372,
+    "name": "Kerry Kittles",
+    "number": 30,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Clippers"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2004
+  },
+  {
+    "entryId": "nic-claxton-nets-2023-nets-legends",
+    "playerId": 306,
+    "name": "Nic Claxton",
+    "number": 33,
+    "positions": [
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Bulls"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2023
+  },
+  {
+    "entryId": "sam-cassell-nets-1998-nets-legends",
+    "playerId": 196,
+    "name": "Sam Cassell",
+    "number": 10,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Rockets",
+      "Bucks",
+      "Timberwolves",
+      "Clippers"
+    ],
+    "rating": 86,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1998
+  },
+  {
+    "entryId": "cameron-johnson-nets-2025-nets-legends",
+    "playerId": 535,
+    "name": "Cameron Johnson",
+    "number": 2,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Suns",
+      "Nuggets"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2025
+  },
+  {
+    "entryId": "michael-porter-jr-nets-2026-nets-legends",
+    "playerId": 305,
+    "name": "Michael Porter Jr.",
+    "number": 17,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Nuggets"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "mike-gminski-nets-1986-nets-legends",
+    "playerId": 2520,
+    "name": "Mike Gminski",
+    "number": 42,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "76ers",
+      "Hornets"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1980,
+    "season": 1986
+  },
+  {
+    "entryId": "orlando-woolridge-nets-1987-nets-legends",
+    "playerId": 5743,
+    "name": "Orlando Woolridge",
+    "number": 0,
+    "positions": [
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Bulls",
+      "Lakers",
+      "Nuggets",
+      "Pistons",
+      "76ers"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1981,
+    "season": 1987
+  },
+  {
+    "entryId": "paul-pierce-nets-2014-nets-legends",
+    "playerId": 60,
+    "name": "Paul Pierce",
+    "number": 34,
+    "positions": [
+      "SF",
+      "PF",
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Celtics",
+      "Wizards",
+      "Clippers"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Champion",
+      "Finals MVP",
+      "4x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2014
+  },
+  {
+    "entryId": "brian-taylor-nets-1975-nets-legends",
+    "playerId": 5163,
+    "name": "Brian Taylor",
+    "number": 14,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Kings",
+      "Nuggets",
+      "Clippers"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Champion",
+      "All-ABA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1972,
+    "season": 1975
+  },
+  {
+    "entryId": "darwin-cook-nets-1983-nets-legends",
+    "playerId": 1821,
+    "name": "Darwin Cook",
+    "number": 12,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1980s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Bullets",
+      "Spurs"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1980,
+    "season": 1983
+  },
+  {
+    "entryId": "drazen-petrovic-nets-1993-nets-legends",
+    "playerId": 195,
+    "name": "Drazen Petrovic",
+    "number": 3,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Trail Blazers"
+    ],
+    "rating": 84,
+    "accolades": [
+      "All-NBA"
+    ],
+    "country": "Croatia",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1993
+  },
+  {
+    "entryId": "lester-conner-nets-1989-nets-legends",
+    "playerId": 1813,
+    "name": "Lester Conner",
+    "number": 15,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Warriors",
+      "Rockets",
+      "Bucks",
+      "Clippers",
+      "Pacers",
+      "Lakers"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1982,
+    "season": 1989
+  },
+  {
+    "entryId": "mookie-blaylock-nets-1992-nets-legends",
+    "playerId": 141,
+    "name": "Mookie Blaylock",
+    "number": 10,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Hawks",
+      "Warriors"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1992
+  },
+  {
+    "entryId": "nate-archibald-nets-1977-nets-legends",
+    "playerId": 254,
+    "name": "Nate Archibald",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Royals",
+      "Kings",
+      "Celtics",
+      "Bucks"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Scoring Champ",
+      "4x All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1977
+  },
+  {
+    "entryId": "otis-birdsong-nets-1984-nets-legends",
+    "playerId": 1319,
+    "name": "Otis Birdsong",
+    "number": 10,
+    "positions": [
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Kings",
+      "Celtics"
+    ],
+    "rating": 84,
+    "accolades": [
+      "All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1977,
+    "season": 1984
+  },
+  {
+    "entryId": "spencer-dinwiddie-nets-2020-nets-legends",
+    "playerId": 158,
+    "name": "Spencer Dinwiddie",
+    "number": 26,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Pistons",
+      "Mavericks"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "bernard-king-nets-1979-nets-legends",
+    "playerId": 99,
+    "name": "Bernard King",
+    "number": 22,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1990s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Jazz",
+      "Warriors",
+      "Knicks",
+      "Bullets"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1979
+  },
+  {
+    "entryId": "jayson-williams-nets-1998-nets-legends",
+    "playerId": 5630,
+    "name": "Jayson Williams",
+    "number": 55,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1990s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "76ers"
+    ],
+    "rating": 83,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1990,
+    "season": 1998
+  },
+  {
+    "entryId": "mike-newlin-nets-1980-nets-legends",
+    "playerId": 4106,
+    "name": "Mike Newlin",
+    "number": 14,
+    "positions": [
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Rockets",
+      "Knicks"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1971,
+    "season": 1980
+  },
+  {
+    "entryId": "chris-childs-nets-1996-nets-legends",
+    "playerId": 1719,
+    "name": "Chris Childs",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Knicks",
+      "Raptors"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1996
+  },
+  {
+    "entryId": "darryl-dawkins-nets-1984-nets-legends",
+    "playerId": 1989,
+    "name": "Darryl Dawkins",
+    "number": 53,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "76ers",
+      "Pistons"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1975,
+    "season": 1984
+  },
+  {
+    "entryId": "gerald-wallace-nets-2013-nets-legends",
+    "playerId": 388,
+    "name": "Gerald Wallace",
+    "number": 45,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Kings",
+      "Bobcats",
+      "Trail Blazers",
+      "Celtics"
+    ],
+    "rating": 82,
+    "accolades": [
+      "All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2013
+  },
+  {
+    "entryId": "keith-van-horn-nets-2002-nets-legends",
+    "playerId": 485,
+    "name": "Keith Van Horn",
+    "number": 44,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "76ers",
+      "Knicks",
+      "Mavericks"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1997,
+    "season": 2002
+  },
+  {
+    "entryId": "thaddeus-young-nets-2016-nets-legends",
+    "playerId": 458,
+    "name": "Thaddeus Young",
+    "number": 30,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "76ers",
+      "Pacers",
+      "Bulls",
+      "Raptors"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2016
+  },
+  {
+    "entryId": "armen-gilliam-nets-1996-nets-legends",
+    "playerId": 2504,
+    "name": "Armen Gilliam",
+    "number": 43,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Suns",
+      "Hornets",
+      "76ers",
+      "Bucks",
+      "Jazz"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1987,
+    "season": 1996
+  },
+  {
+    "entryId": "spencer-dinwiddie-nets-2018-nets-legends",
+    "playerId": 158,
+    "name": "Spencer Dinwiddie",
+    "number": 8,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Pistons",
+      "Mavericks"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2018
+  },
+  {
+    "entryId": "albert-king-nets-1983-nets-legends",
+    "playerId": 3318,
+    "name": "Albert King",
+    "number": 55,
+    "positions": [
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "76ers",
+      "Spurs",
+      "Bullets"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1981,
+    "season": 1983
+  },
+  {
+    "entryId": "lucious-harris-nets-2002-nets-legends",
+    "playerId": 2756,
+    "name": "Lucious Harris",
+    "number": 12,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Mavericks",
+      "76ers",
+      "Cavaliers"
+    ],
+    "rating": 79,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1993,
+    "season": 2002
+  }
+]

@@ -1,0 +1,732 @@
+[
+  {
+    "entryId": "stephen-curry-warriors-2015-jersey-30",
+    "playerId": 17,
+    "name": "Stephen Curry",
+    "number": 30,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 97,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "2x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2015
+  },
+  {
+    "entryId": "bernard-king-knicks-1984-jersey-30",
+    "playerId": 99,
+    "name": "Bernard King",
+    "number": 30,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1990s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Nets",
+      "Jazz",
+      "Warriors",
+      "Bullets"
+    ],
+    "rating": 92,
+    "accolades": [
+      "2x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1984
+  },
+  {
+    "entryId": "george-mcginnis-pacers-1975-jersey-30",
+    "playerId": 3793,
+    "name": "George McGinnis",
+    "number": 30,
+    "positions": [
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "76ers",
+      "Nuggets"
+    ],
+    "rating": 92,
+    "accolades": [
+      "2x Champion",
+      "ABA MVP",
+      "3x All-ABA"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 1973,
+    "season": 1975
+  },
+  {
+    "entryId": "terry-porter-trail-blazers-1991-jersey-30",
+    "playerId": 137,
+    "name": "Terry Porter",
+    "number": 30,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Timberwolves",
+      "Heat",
+      "Spurs"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1991
+  },
+  {
+    "entryId": "julius-randle-knicks-2021-jersey-30",
+    "playerId": 292,
+    "name": "Julius Randle",
+    "number": 30,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Lakers",
+      "Pelicans",
+      "Timberwolves",
+      "Nets"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA",
+      "Most Improved",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2021
+  },
+  {
+    "entryId": "rasheed-wallace-trail-blazers-2004-jersey-30",
+    "playerId": 87,
+    "name": "Rasheed Wallace",
+    "number": 30,
+    "positions": [
+      "PF",
+      "SF",
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Bullets",
+      "Pistons",
+      "Celtics",
+      "Knicks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2004
+  },
+  {
+    "entryId": "bob-gross-trail-blazers-1978-jersey-30",
+    "playerId": 2632,
+    "name": "Bob Gross",
+    "number": 30,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Clippers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Champion",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1975,
+    "season": 1978
+  },
+  {
+    "entryId": "david-west-hornets-2008-jersey-30",
+    "playerId": 121,
+    "name": "David West",
+    "number": 30,
+    "positions": [
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Pacers",
+      "Spurs",
+      "Warriors"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2008
+  },
+  {
+    "entryId": "tree-rollins-hawks-1983-jersey-30",
+    "playerId": 4667,
+    "name": "Tree Rollins",
+    "number": 30,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1990s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Cavaliers",
+      "Pistons",
+      "Rockets",
+      "Magic"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1977,
+    "season": 1983
+  },
+  {
+    "entryId": "cliff-robinson-suns-2000-jersey-30",
+    "playerId": 433,
+    "name": "Cliff Robinson",
+    "number": 30,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Trail Blazers",
+      "Pistons",
+      "Warriors",
+      "Nets"
+    ],
+    "rating": 87,
+    "accolades": [
+      "Sixth Man of the Year",
+      "All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2000
+  },
+  {
+    "entryId": "kenny-smith-rockets-1991-jersey-30",
+    "playerId": 598,
+    "name": "Kenny Smith",
+    "number": 30,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Kings",
+      "Nuggets"
+    ],
+    "rating": 87,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1991
+  },
+  {
+    "entryId": "cedric-maxwell-celtics-1979-jersey-30",
+    "playerId": 539,
+    "name": "Cedric Maxwell",
+    "number": 30,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Clippers",
+      "Rockets"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1979
+  },
+  {
+    "entryId": "julian-champagnie-spurs-2026-jersey-30",
+    "playerId": 595,
+    "name": "Julian Champagnie",
+    "number": 30,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "kerry-kittles-nets-2004-jersey-30",
+    "playerId": 372,
+    "name": "Kerry Kittles",
+    "number": 30,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Clippers"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2004
+  },
+  {
+    "entryId": "allen-leavell-rockets-1982-jersey-30",
+    "playerId": 3480,
+    "name": "Allen Leavell",
+    "number": 30,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1980s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1979,
+    "season": 1982
+  },
+  {
+    "entryId": "dell-curry-hornets-1994-jersey-30",
+    "playerId": 1913,
+    "name": "Dell Curry",
+    "number": 30,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Jazz",
+      "Cavaliers",
+      "Bucks",
+      "Raptors"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Sixth Man of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1986,
+    "season": 1994
+  },
+  {
+    "entryId": "m-l-carr-pistons-1979-jersey-30",
+    "playerId": 1661,
+    "name": "M.L. Carr",
+    "number": 30,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Spirits",
+      "Celtics"
+    ],
+    "rating": 85,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1973,
+    "season": 1979
+  },
+  {
+    "entryId": "ben-wallace-wizards-1999-jersey-30",
+    "playerId": 54,
+    "name": "Ben Wallace",
+    "number": 30,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1990s-2010s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Bullets",
+      "Magic",
+      "Pistons",
+      "Bulls",
+      "Cavaliers"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1999
+  },
+  {
+    "entryId": "mike-mitchell-cavaliers-1980-jersey-30",
+    "playerId": 3932,
+    "name": "Mike Mitchell",
+    "number": 30,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Spurs"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1978,
+    "season": 1980
+  },
+  {
+    "entryId": "sam-bowie-trail-blazers-1985-jersey-30",
+    "playerId": 211,
+    "name": "Sam Bowie",
+    "number": 30,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Nets",
+      "Lakers"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1984,
+    "season": 1985
+  },
+  {
+    "entryId": "seth-curry-mavericks-2017-jersey-30",
+    "playerId": 1917,
+    "name": "Seth Curry",
+    "number": 30,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Cavaliers",
+      "Suns",
+      "Kings",
+      "Trail Blazers",
+      "76ers",
+      "Nets",
+      "Hornets",
+      "Warriors"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2017
+  },
+  {
+    "entryId": "billy-owens-warriors-1993-jersey-30",
+    "playerId": 4238,
+    "name": "Billy Owens",
+    "number": 30,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Heat",
+      "Kings",
+      "SuperSonics",
+      "76ers",
+      "Pistons"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1991,
+    "season": 1993
+  },
+  {
+    "entryId": "paul-griffin-spurs-1981-jersey-30",
+    "playerId": 2625,
+    "name": "Paul Griffin",
+    "number": 30,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Jazz"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1976,
+    "season": 1981
+  },
+  {
+    "entryId": "thaddeus-young-nets-2016-jersey-30",
+    "playerId": 458,
+    "name": "Thaddeus Young",
+    "number": 30,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "76ers",
+      "Pacers",
+      "Bulls",
+      "Raptors"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2016
+  },
+  {
+    "entryId": "lamond-murray-cavaliers-2002-jersey-30",
+    "playerId": 4040,
+    "name": "Lamond Murray",
+    "number": 30,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Clippers",
+      "Raptors",
+      "Nets"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1994,
+    "season": 2002
+  },
+  {
+    "entryId": "sam-hauser-celtics-2024-jersey-30",
+    "playerId": 646,
+    "name": "Sam Hauser",
+    "number": 30,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 81,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2024
+  },
+  {
+    "entryId": "tre-jones-bulls-2027-jersey-30",
+    "playerId": 316,
+    "name": "Tre Jones",
+    "number": 30,
+    "positions": [
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Spurs"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2027
+  },
+  {
+    "entryId": "ron-lee-suns-1978-jersey-30",
+    "playerId": 3499,
+    "name": "Ron Lee",
+    "number": 30,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Pistons"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1976,
+    "season": 1978
+  },
+  {
+    "entryId": "allan-bristow-spurs-1979-jersey-30",
+    "playerId": 1466,
+    "name": "Allan Bristow",
+    "number": 30,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "76ers",
+      "Jazz",
+      "Mavericks"
+    ],
+    "rating": 79,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1973,
+    "season": 1979
+  },
+  {
+    "entryId": "gary-bradds-oaks-1969-jersey-30",
+    "playerId": 1417,
+    "name": "Gary Bradds",
+    "number": 30,
+    "positions": [
+      "PF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Oaks",
+    "teams": [
+      "Oaks",
+      "Bullets",
+      "Capitols",
+      "Chaparrals"
+    ],
+    "rating": 79,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1964,
+    "season": 1969
+  }
+]

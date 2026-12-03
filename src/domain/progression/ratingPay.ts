@@ -1,6 +1,8 @@
 /**
- * Coins for being good: every hour, the top 5 GMs in each mode's ratings
- * (the "Top rated" board) are paid by place. Standard pays the most.
+ * Coins for being good: every hour, the top 5 GMs on each mode's board are
+ * paid by place. Standard pays the most. Most modes rank by rating; Gauntlet
+ * ranks by best streak and Playoff Run by titles (src/domain/progression/
+ * modeBoards), and those boards are what's paid for those two modes.
  *
  * To be on a board (and paid) a GM needs RATING_BOARD_MIN_GAMES rated games
  * in that mode and a rated game there in the last RATING_ACTIVE_DAYS days, so
@@ -20,7 +22,13 @@ export const RATING_HOURLY = {
 /** The coin ledger's source for these payments (not held to the daily coin cap). */
 export const RATING_PAY_SOURCE = "rating_hour";
 
-export const RATING_PAY_FORMATS: string[] = RATING_BOARDS.map((b) => b.id);
+/** Playoff Run's board ranks by titles (PLAYOFF_RUNS_BOARD), so its rating isn't the one paid. Puzzle
+ *  ratings aren't paid: the puzzle's answer can be worked out in the browser, so a rating there earns no coins. */
+export const RATING_PAY_FORMATS: string[] = RATING_BOARDS.map((b) => b.id).filter(
+  (id) => id !== "playoff-run" && id !== "perfect-team",
+);
+/** The boards that aren't ratings (src/domain/progression/modeBoards keeps their ids in step). */
+export const RANKED_PAY_BOARDS = ["gauntlet-streak", "playoff-runs"];
 
 export interface RatingStanding {
   user_id: string;
@@ -32,9 +40,13 @@ export interface RatingStanding {
   updated_at: string;
 }
 
-/** A mode's coins an hour, 1st to 5th. */
+/** A board's coins an hour, 1st to 5th (none for a rating that isn't paid). */
 export const hourlyPrizes = (format: string): readonly number[] =>
-  format === "standard" ? RATING_HOURLY.standard : RATING_HOURLY.other;
+  format === "standard"
+    ? RATING_HOURLY.standard
+    : RATING_PAY_FORMATS.includes(format) || RANKED_PAY_BOARDS.includes(format)
+      ? RATING_HOURLY.other
+      : [];
 
 /** Coins an hour for a place (1-based) on a mode's board. */
 export function hourlyCoins(format: string, place: number): number {
@@ -42,7 +54,7 @@ export function hourlyCoins(format: string, place: number): number {
 }
 
 /** Who can be on a board, said for the page. */
-export const RATING_BOARD_RULE = `On the board: ${RATING_BOARD_MIN_GAMES} rated games in the mode and one in the last ${RATING_ACTIVE_DAYS} days. AI GMs count and get paid too.`;
+export const RATING_BOARD_RULE = `On the board: ${RATING_BOARD_MIN_GAMES} games in the mode and one in the last ${RATING_ACTIVE_DAYS} days. AI GMs count and get paid too.`;
 
 /** The earliest last game that still counts as active. */
 export const activeSince = (now: Date) => new Date(now.getTime() - RATING_ACTIVE_DAYS * 86_400_000);
@@ -72,16 +84,31 @@ export interface RatingPayment {
   ref: string;
 }
 
-/** Everyone to pay for `now`'s hour, across every mode's board. */
-export function ratingPayments(rows: RatingStanding[], now: Date): RatingPayment[] {
+/**
+ * Everyone to pay for `now`'s hour: every rating board, plus `ranked`, the
+ * boards ranked by something else, already worked out (best first).
+ */
+export function ratingPayments(
+  rows: RatingStanding[],
+  now: Date,
+  ranked: { board: string; userIds: string[] }[] = [],
+): RatingPayment[] {
   const hour = payHour(now);
-  return RATING_PAY_FORMATS.flatMap((format) =>
-    ratingBoard(rows, format, now).map((r, i) => ({
-      userId: r.user_id,
+  const pay = (format: string, ids: string[]) =>
+    ids.slice(0, RATING_PAY_PLACES).map((userId, i) => ({
+      userId,
       format,
       place: i + 1,
       amount: hourlyCoins(format, i + 1),
       ref: `${format}@${hour}`,
-    })),
-  );
+    }));
+  return [
+    ...RATING_PAY_FORMATS.flatMap((format) =>
+      pay(
+        format,
+        ratingBoard(rows, format, now).map((r) => r.user_id),
+      ),
+    ),
+    ...ranked.filter((r) => RANKED_PAY_BOARDS.includes(r.board)).flatMap((r) => pay(r.board, r.userIds)),
+  ];
 }

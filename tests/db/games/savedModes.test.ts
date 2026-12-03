@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import { before, test, after } from "node:test";
 import type { PGlite } from "@electric-sql/pglite";
 import type { GameMode } from "@/domain/modes/modeRecord";
-import { RATING_BOARDS } from "@/domain/modes/modes";
+import { PUZZLE_RATED_MODES, RATING_BOARDS } from "@/domain/modes/modes";
 import { asCaller, newPlayer, schemaDb } from "../../helpers/db";
 
 /**
@@ -32,8 +32,13 @@ const MODE_RECORD_MODES: Record<GameMode, true> = {
 };
 /** Standard games are saved by how they were played (src/domain/gameRecord.ts). */
 const STANDARD_SAVES = ["cpu", "pvp_async", "pvp_live"];
-/** Every rated board but Standard is saved under its own id. */
-const RATED = RATING_BOARDS.map((b) => b.id).filter((id) => id !== "standard");
+/**
+ * Every rated board but Standard and the puzzles is saved under its own id. A
+ * puzzle (Perfect Team) is never a game: its attempts go to puzzle_attempts
+ * (db/schema/03-ratings.sql, record_puzzle_attempt).
+ */
+const PUZZLES: string[] = PUZZLE_RATED_MODES.map((m) => m.id);
+const RATED = RATING_BOARDS.map((b) => b.id).filter((id) => id !== "standard" && !PUZZLES.includes(id));
 
 const SAVED_MODES = Array.from(new Set([...STANDARD_SAVES, ...Object.keys(MODE_RECORD_MODES), ...RATED]));
 

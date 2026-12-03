@@ -2,9 +2,10 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { seatGm, simulateGmSeries } from "@/domain/modes/fullGm";
+import { expandPackageRoster } from "@/domain/modes/packageDeal";
 import { createMatchDraft, simulateMatchSeries, type GameModeId } from "@/domain/modes/modes";
 import { withSeed } from "@/domain/rng";
-import { SERIES_GAMES, WINS_TO_TAKE_SERIES } from "@/domain/simulation/simulation";
+import { SERIES_GAMES, WINS_TO_TAKE_SERIES, simulateSeries } from "@/domain/simulation/simulation";
 import { DEFAULT_POOL } from "@/domain/types";
 import { rosterOf, traitsFor } from "../../helpers/draft";
 
@@ -50,6 +51,18 @@ test("in a Full GM match each side's money left builds its facilities", () => {
   );
   assert.deepEqual(played.games, withFacilities.games);
   assert.notDeepEqual(withFacilities.games, without.games, "facilities change this series");
+});
+
+test("a Package Deal match is a best-of-7 between each side's best five from its three pairs", () => {
+  const d = withSeed("h2h-pkg", () => createMatchDraft("package-deal", DEFAULT_POOL));
+  const done = { ...d, userRoster: rosterOf(d.pool.slice(0, 3), 5), cpuRoster: rosterOf(d.pool.slice(3, 6), 5) };
+  const mine = expandPackageRoster(done, done.userRoster).roster;
+  const theirs = expandPackageRoster(done, done.cpuRoster).roster;
+  assert.equal(mine.filter(Boolean).length, 5, "starting state: six players, one cut");
+  const series = withSeed("h2h-pkg-series", () => simulateMatchSeries("package-deal", done));
+  const direct = withSeed("h2h-pkg-series", () => simulateSeries(mine, theirs, DEFAULT_POOL, "pvp"));
+  assert.deepEqual(series, direct);
+  assert.equal(Math.max(series.userWins, series.cpuWins), WINS_TO_TAKE_SERIES);
 });
 
 test("a Standard match is a best-of-7 with home court", () => {

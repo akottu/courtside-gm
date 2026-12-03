@@ -3,6 +3,9 @@ import { HttpError } from "@/server/apiServer";
 import { authedUserOrGuest, handleGroup, type GroupBody } from "@/server/groupOps";
 import { getAdminClient } from "@/server/supabaseAdmin";
 
+// Every database read here is fresh: Next would otherwise keep a fetch whose URL repeats.
+export const fetchCache = "force-no-store";
+
 // Group moves; the logic lives in src/server/groupOps.
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";

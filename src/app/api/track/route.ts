@@ -1,6 +1,9 @@
 import { NextResponse } from "next/server";
 import { getAdminClient } from "@/server/supabaseAdmin";
 
+// Every database read here is fresh: Next would otherwise keep a fetch whose URL repeats.
+export const fetchCache = "force-no-store";
+
 /**
  * Funnel events from src/data/track. Anonymous: a random browser id, the event,
  * the page and a few small properties. Written with the service role into

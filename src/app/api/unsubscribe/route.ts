@@ -2,6 +2,9 @@ import { NextRequest, NextResponse } from "next/server";
 import { getAdminClient } from "@/server/supabaseAdmin";
 import { verifyUnsubscribe } from "@/server/unsubscribe";
 
+// Every database read here is fresh: Next would otherwise keep a fetch whose URL repeats.
+export const fetchCache = "force-no-store";
+
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 

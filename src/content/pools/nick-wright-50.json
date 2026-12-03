@@ -1,30 +1,538 @@
 [
   {
-    "entryId": "lebron-james-cavaliers-nick-wright-50",
+    "entryId": "kareem-abdul-jabbar-bucks-1971-nick-wright-50",
+    "playerId": 3,
+    "name": "Kareem Abdul-Jabbar",
+    "number": 33,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Lakers"
+    ],
+    "rating": 99,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1971
+  },
+  {
+    "entryId": "lebron-james-heat-2013-nick-wright-50",
     "playerId": 2,
     "name": "LeBron James",
-    "number": 23,
+    "number": 6,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Cavaliers",
+      "Lakers",
+      "76ers"
+    ],
+    "rating": 99,
+    "accolades": [
+      "4x MVP",
+      "2x Champion",
+      "2x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 2003,
+    "season": 2013
+  },
+  {
+    "entryId": "lebron-james-heat-2012-nick-wright-50",
+    "playerId": 2,
+    "name": "LeBron James",
+    "number": 6,
     "positions": [
       "SF",
       "PF",
       "PG"
     ],
-    "era": "2000s",
-    "team": "Cavaliers",
+    "era": "2000s-2020s",
+    "team": "Heat",
     "teams": [
-      "Cavaliers"
+      "Heat",
+      "Cavaliers",
+      "Lakers",
+      "76ers"
+    ],
+    "rating": 99,
+    "accolades": [
+      "3x MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2003,
+    "season": 2012
+  },
+  {
+    "entryId": "michael-jordan-bulls-1991-nick-wright-50",
+    "playerId": 1,
+    "name": "Michael Jordan",
+    "number": 23,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Wizards"
+    ],
+    "rating": 99,
+    "accolades": [
+      "2x MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1984,
+    "season": 1991
+  },
+  {
+    "entryId": "tim-duncan-spurs-2003-nick-wright-50",
+    "playerId": 10,
+    "name": "Tim Duncan",
+    "number": 21,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 99,
+    "accolades": [
+      "2x MVP",
+      "2x Champion",
+      "2x Finals MVP"
+    ],
+    "country": "U.S. Virgin Islands",
+    "rings": 2,
+    "draftYear": null,
+    "season": 2003
+  },
+  {
+    "entryId": "larry-bird-celtics-1986-nick-wright-50",
+    "playerId": 7,
+    "name": "Larry Bird",
+    "number": 33,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
     ],
     "rating": 98,
     "accolades": [
-      "2x MVP",
-      "All-Star",
-      "Scoring Champ"
+      "3x MVP",
+      "3x Champion",
+      "2x Finals MVP"
     ],
     "country": "USA",
-    "rings": 4
+    "rings": 3,
+    "draftYear": null,
+    "season": 1986
   },
   {
-    "entryId": "kareem-abdul-jabbar-lakers-nick-wright-50",
+    "entryId": "larry-bird-celtics-1984-nick-wright-50",
+    "playerId": 7,
+    "name": "Larry Bird",
+    "number": 33,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 98,
+    "accolades": [
+      "MVP",
+      "2x Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1984
+  },
+  {
+    "entryId": "michael-jordan-bulls-1998-nick-wright-50",
+    "playerId": 1,
+    "name": "Michael Jordan",
+    "number": 23,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Wizards"
+    ],
+    "rating": 98,
+    "accolades": [
+      "5x MVP",
+      "6x Champion",
+      "6x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 6,
+    "draftYear": 1984,
+    "season": 1998
+  },
+  {
+    "entryId": "shaquille-o-neal-lakers-2000-nick-wright-50",
+    "playerId": 11,
+    "name": "Shaquille O'Neal",
+    "number": 34,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Magic",
+      "Heat",
+      "Suns",
+      "Cavaliers",
+      "Celtics"
+    ],
+    "rating": 98,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1992,
+    "season": 2000
+  },
+  {
+    "entryId": "giannis-antetokounmpo-bucks-2021-nick-wright-50",
+    "playerId": 9,
+    "name": "Giannis Antetokounmpo",
+    "number": 34,
+    "positions": [
+      "PF",
+      "SF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Heat"
+    ],
+    "rating": 97,
+    "accolades": [
+      "2x MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "Greece",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2021
+  },
+  {
+    "entryId": "hakeem-olajuwon-rockets-1994-nick-wright-50",
+    "playerId": 13,
+    "name": "Hakeem Olajuwon",
+    "number": 34,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-2000s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Raptors"
+    ],
+    "rating": 97,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "Nigeria",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1994
+  },
+  {
+    "entryId": "julius-erving-nets-1976-nick-wright-50",
+    "playerId": 25,
+    "name": "Julius Erving",
+    "number": 32,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Squires",
+      "76ers"
+    ],
+    "rating": 97,
+    "accolades": [
+      "2x Champion",
+      "3x ABA MVP",
+      "5x All-ABA"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1976
+  },
+  {
+    "entryId": "kobe-bryant-lakers-2009-nick-wright-50",
+    "playerId": 12,
+    "name": "Kobe Bryant",
+    "number": 24,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 97,
+    "accolades": [
+      "MVP",
+      "4x Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 4,
+    "draftYear": null,
+    "season": 2009
+  },
+  {
+    "entryId": "magic-johnson-lakers-1987-nick-wright-50",
+    "playerId": 6,
+    "name": "Magic Johnson",
+    "number": 32,
+    "positions": [
+      "PG",
+      "SF",
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 97,
+    "accolades": [
+      "MVP",
+      "4x Champion",
+      "3x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 4,
+    "draftYear": null,
+    "season": 1987
+  },
+  {
+    "entryId": "moses-malone-76ers-1983-nick-wright-50",
+    "playerId": 32,
+    "name": "Moses Malone",
+    "number": 2,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1990s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Stars",
+      "Spirits",
+      "Rockets",
+      "Bullets",
+      "Hawks",
+      "Bucks",
+      "Spurs"
+    ],
+    "rating": 97,
+    "accolades": [
+      "3x MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1983
+  },
+  {
+    "entryId": "shaquille-o-neal-lakers-2002-nick-wright-50",
+    "playerId": 11,
+    "name": "Shaquille O'Neal",
+    "number": 34,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Magic",
+      "Heat",
+      "Suns",
+      "Cavaliers",
+      "Celtics"
+    ],
+    "rating": 97,
+    "accolades": [
+      "MVP",
+      "3x Champion",
+      "3x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": 1992,
+    "season": 2002
+  },
+  {
+    "entryId": "stephen-curry-warriors-2015-nick-wright-50",
+    "playerId": 17,
+    "name": "Stephen Curry",
+    "number": 30,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 97,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "2x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2015
+  },
+  {
+    "entryId": "chris-paul-hornets-2008-nick-wright-50",
+    "playerId": 27,
+    "name": "Chris Paul",
+    "number": 3,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Clippers",
+      "Rockets",
+      "Thunder",
+      "Suns",
+      "Warriors",
+      "Spurs"
+    ],
+    "rating": 96,
+    "accolades": [
+      "All-NBA",
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2005,
+    "season": 2008
+  },
+  {
+    "entryId": "dwyane-wade-heat-2006-nick-wright-50",
+    "playerId": 20,
+    "name": "Dwyane Wade",
+    "number": 3,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Bulls",
+      "Cavaliers"
+    ],
+    "rating": 96,
+    "accolades": [
+      "Champion",
+      "Finals MVP",
+      "2x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2003,
+    "season": 2006
+  },
+  {
+    "entryId": "giannis-antetokounmpo-bucks-2020-nick-wright-50",
+    "playerId": 9,
+    "name": "Giannis Antetokounmpo",
+    "number": 34,
+    "positions": [
+      "PF",
+      "C",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Heat"
+    ],
+    "rating": 96,
+    "accolades": [
+      "2x MVP",
+      "DPOY",
+      "4x All-NBA"
+    ],
+    "country": "Greece",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "kareem-abdul-jabbar-lakers-1980-nick-wright-50",
     "playerId": 3,
     "name": "Kareem Abdul-Jabbar",
     "number": 33,
@@ -37,176 +545,152 @@
       "Lakers",
       "Bucks"
     ],
-    "rating": 97,
+    "rating": 96,
     "accolades": [
       "6x MVP",
-      "6x Champion",
-      "Former All-Time Scoring Leader"
+      "2x Champion",
+      "Finals MVP"
     ],
     "country": "USA",
-    "rings": 6
+    "rings": 2,
+    "draftYear": null,
+    "season": 1980
   },
   {
-    "entryId": "michael-jordan-bulls-nick-wright-50",
-    "playerId": 1,
-    "name": "Michael Jordan",
-    "number": 23,
+    "entryId": "kevin-garnett-celtics-2008-nick-wright-50",
+    "playerId": 19,
+    "name": "Kevin Garnett",
+    "number": 5,
     "positions": [
-      "SG"
+      "PF",
+      "C"
     ],
-    "era": "1980s-1990s",
-    "team": "Bulls",
+    "era": "1990s-2010s",
+    "team": "Celtics",
     "teams": [
-      "Bulls",
-      "Wizards"
-    ],
-    "rating": 99,
-    "accolades": [
-      "6x Champion",
-      "5x MVP",
-      "6x Finals MVP",
-      "10x Scoring Champ"
-    ],
-    "country": "USA",
-    "rings": 6
-  },
-  {
-    "entryId": "magic-johnson-lakers-nick-wright-50",
-    "playerId": 6,
-    "name": "Magic Johnson",
-    "number": 32,
-    "positions": [
-      "PG",
-      "SF"
-    ],
-    "era": "1980s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers"
+      "Celtics",
+      "Timberwolves",
+      "Nets"
     ],
     "rating": 96,
     "accolades": [
-      "5x Champion",
-      "3x MVP",
-      "Rookie Finals MVP"
+      "MVP",
+      "Champion",
+      "DPOY"
     ],
     "country": "USA",
-    "rings": 5
+    "rings": 1,
+    "draftYear": 1995,
+    "season": 2008
   },
   {
-    "entryId": "tim-duncan-spurs-nick-wright-50",
-    "playerId": 10,
-    "name": "Tim Duncan",
+    "entryId": "kevin-garnett-timberwolves-2004-nick-wright-50",
+    "playerId": 19,
+    "name": "Kevin Garnett",
     "number": 21,
     "positions": [
-      "PF"
+      "PF",
+      "C"
     ],
     "era": "1990s-2010s",
-    "team": "Spurs",
+    "team": "Timberwolves",
     "teams": [
-      "Spurs"
+      "Timberwolves",
+      "Celtics",
+      "Nets"
     ],
-    "rating": 95,
+    "rating": 96,
     "accolades": [
-      "5x Champion",
-      "2x MVP",
-      "The Big Fundamental"
+      "MVP",
+      "6x All-NBA",
+      "7x All-Star"
     ],
-    "country": "U.S. Virgin Islands",
-    "rings": 5
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1995,
+    "season": 2004
   },
   {
-    "entryId": "kobe-bryant-lakers-nick-wright-50",
+    "entryId": "kobe-bryant-lakers-2010-nick-wright-50",
     "playerId": 12,
     "name": "Kobe Bryant",
     "number": 24,
     "positions": [
-      "SG"
+      "SG",
+      "SF"
     ],
     "era": "1990s-2010s",
     "team": "Lakers",
     "teams": [
       "Lakers"
     ],
-    "rating": 95,
+    "rating": 96,
     "accolades": [
-      "5x Champion",
       "MVP",
+      "5x Champion",
       "2x Finals MVP"
     ],
     "country": "USA",
-    "rings": 5
+    "rings": 5,
+    "draftYear": null,
+    "season": 2010
   },
   {
-    "entryId": "larry-bird-celtics-nick-wright-50",
-    "playerId": 7,
-    "name": "Larry Bird",
-    "number": 33,
+    "entryId": "magic-johnson-lakers-1982-nick-wright-50",
+    "playerId": 6,
+    "name": "Magic Johnson",
+    "number": 32,
     "positions": [
-      "SF",
-      "PF"
-    ],
-    "era": "1980s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics"
-    ],
-    "rating": 96,
-    "accolades": [
-      "3x Champion",
-      "3x MVP"
-    ],
-    "country": "USA",
-    "rings": 3
-  },
-  {
-    "entryId": "hakeem-olajuwon-rockets-nick-wright-50",
-    "playerId": 13,
-    "name": "Hakeem Olajuwon",
-    "number": 34,
-    "positions": [
-      "C"
+      "SG",
+      "PG",
+      "SF"
     ],
     "era": "1980s-1990s",
-    "team": "Rockets",
-    "teams": [
-      "Rockets"
-    ],
-    "rating": 95,
-    "accolades": [
-      "2x Champion",
-      "MVP",
-      "2x Defensive POY"
-    ],
-    "country": "Nigeria",
-    "rings": 2
-  },
-  {
-    "entryId": "shaquille-oneal-lakers-nick-wright-50",
-    "playerId": 11,
-    "name": "Shaquille O'Neal",
-    "number": 34,
-    "positions": [
-      "C"
-    ],
-    "era": "1990s-2000s",
     "team": "Lakers",
     "teams": [
-      "Lakers",
-      "Magic",
-      "Heat"
+      "Lakers"
     ],
     "rating": 96,
     "accolades": [
-      "4x Champion",
-      "MVP",
-      "3x Finals MVP"
+      "2x Champion",
+      "2x Finals MVP",
+      "All-NBA"
     ],
     "country": "USA",
-    "rings": 4
+    "rings": 2,
+    "draftYear": null,
+    "season": 1982
   },
   {
-    "entryId": "stephen-curry-warriors-nick-wright-50",
+    "entryId": "rick-barry-warriors-1975-nick-wright-50",
+    "playerId": 94,
+    "name": "Rick Barry",
+    "number": 24,
+    "positions": [
+      "SF"
+    ],
+    "era": "1960s-1980s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Oaks",
+      "Capitols",
+      "Nets",
+      "Rockets"
+    ],
+    "rating": 96,
+    "accolades": [
+      "2x Champion",
+      "Finals MVP",
+      "Scoring Champ"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1975
+  },
+  {
+    "entryId": "stephen-curry-warriors-2016-nick-wright-50",
     "playerId": 17,
     "name": "Stephen Curry",
     "number": 30,
@@ -218,130 +702,123 @@
     "teams": [
       "Warriors"
     ],
-    "rating": 95,
-    "accolades": [
-      "4x Champion",
-      "2x MVP",
-      "Greatest Shooter Ever"
-    ],
-    "country": "USA",
-    "rings": 4
-  },
-  {
-    "entryId": "julius-erving-sixers-nick-wright-50",
-    "playerId": 25,
-    "name": "Julius Erving",
-    "number": 6,
-    "positions": [
-      "SF"
-    ],
-    "era": "1970s-1980s",
-    "team": "76ers",
-    "teams": [
-      "76ers",
-      "Nets"
-    ],
-    "rating": 93,
-    "accolades": [
-      "MVP",
-      "Champion",
-      "Dr. J"
-    ],
-    "country": "USA",
-    "rings": 1
-  },
-  {
-    "entryId": "moses-malone-sixers-nick-wright-50",
-    "playerId": 32,
-    "name": "Moses Malone",
-    "number": 2,
-    "positions": [
-      "C"
-    ],
-    "era": "1970s-1980s",
-    "team": "76ers",
-    "teams": [
-      "76ers",
-      "Rockets"
-    ],
-    "rating": 92,
-    "accolades": [
-      "3x MVP",
-      "Champion"
-    ],
-    "country": "USA",
-    "rings": 1
-  },
-  {
-    "entryId": "kevin-durant-thunder-nick-wright-50",
-    "playerId": 16,
-    "name": "Kevin Durant",
-    "number": 35,
-    "positions": [
-      "SF",
-      "PF"
-    ],
-    "era": "2000s-2010s",
-    "team": "Thunder",
-    "teams": [
-      "Thunder"
-    ],
-    "rating": 95,
-    "accolades": [
-      "MVP",
-      "4x Scoring Champ",
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 2
-  },
-  {
-    "entryId": "giannis-antetokounmpo-bucks-nick-wright-50",
-    "playerId": 9,
-    "name": "Giannis Antetokounmpo",
-    "number": 34,
-    "positions": [
-      "PF",
-      "SF",
-      "C"
-    ],
-    "era": "2010s-2020s",
-    "team": "Bucks",
-    "teams": [
-      "Bucks"
-    ],
     "rating": 96,
     "accolades": [
       "2x MVP",
       "Champion",
-      "Finals MVP"
-    ],
-    "country": "Greece",
-    "rings": 1
-  },
-  {
-    "entryId": "isiah-thomas-pistons-nick-wright-50",
-    "playerId": 24,
-    "name": "Isiah Thomas",
-    "number": 11,
-    "positions": [
-      "PG"
-    ],
-    "era": "1980s-1990s",
-    "team": "Pistons",
-    "teams": [
-      "Pistons"
-    ],
-    "rating": 92,
-    "accolades": [
-      "2x Champion",
-      "Finals MVP"
+      "Scoring Champ"
     ],
     "country": "USA",
-    "rings": 2
+    "rings": 1,
+    "draftYear": null,
+    "season": 2016
   },
   {
-    "entryId": "dirk-nowitzki-mavericks-nick-wright-50",
+    "entryId": "tim-duncan-spurs-2005-nick-wright-50",
+    "playerId": 10,
+    "name": "Tim Duncan",
+    "number": 21,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 96,
+    "accolades": [
+      "2x MVP",
+      "3x Champion",
+      "3x Finals MVP"
+    ],
+    "country": "U.S. Virgin Islands",
+    "rings": 3,
+    "draftYear": null,
+    "season": 2005
+  },
+  {
+    "entryId": "anthony-davis-lakers-2020-nick-wright-50",
+    "playerId": 47,
+    "name": "Anthony Davis",
+    "number": 3,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Hornets",
+      "Pelicans",
+      "Mavericks",
+      "Wizards"
+    ],
+    "rating": 95,
+    "accolades": [
+      "Champion",
+      "4x All-NBA",
+      "7x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2012,
+    "season": 2020
+  },
+  {
+    "entryId": "bill-walton-trail-blazers-1977-nick-wright-50",
+    "playerId": 184,
+    "name": "Bill Walton",
+    "number": 32,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Clippers",
+      "Celtics"
+    ],
+    "rating": 95,
+    "accolades": [
+      "Champion",
+      "Finals MVP",
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1977
+  },
+  {
+    "entryId": "david-robinson-spurs-1995-nick-wright-50",
+    "playerId": 29,
+    "name": "David Robinson",
+    "number": 50,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 95,
+    "accolades": [
+      "MVP",
+      "DPOY",
+      "Scoring Champ"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1995
+  },
+  {
+    "entryId": "dirk-nowitzki-mavericks-2011-nick-wright-50",
     "playerId": 18,
     "name": "Dirk Nowitzki",
     "number": 41,
@@ -349,68 +826,24 @@
       "PF",
       "C"
     ],
-    "era": "2000s-2010s",
+    "era": "1990s-2010s",
     "team": "Mavericks",
     "teams": [
       "Mavericks"
     ],
-    "rating": 92,
+    "rating": 95,
     "accolades": [
-      "Champion",
       "MVP",
+      "Champion",
       "Finals MVP"
     ],
     "country": "Germany",
-    "rings": 1
+    "rings": 1,
+    "draftYear": null,
+    "season": 2011
   },
   {
-    "entryId": "karl-malone-jazz-nick-wright-50",
-    "playerId": 22,
-    "name": "Karl Malone",
-    "number": 32,
-    "positions": [
-      "PF"
-    ],
-    "era": "1980s-2000s",
-    "team": "Jazz",
-    "teams": [
-      "Jazz",
-      "Lakers"
-    ],
-    "rating": 92,
-    "accolades": [
-      "2x MVP",
-      "The Mailman"
-    ],
-    "country": "USA",
-    "rings": 0
-  },
-  {
-    "entryId": "charles-barkley-sixers-nick-wright-50",
-    "playerId": 21,
-    "name": "Charles Barkley",
-    "number": 34,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "1980s-1990s",
-    "team": "76ers",
-    "teams": [
-      "76ers",
-      "Suns",
-      "Rockets"
-    ],
-    "rating": 92,
-    "accolades": [
-      "MVP",
-      "11x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0
-  },
-  {
-    "entryId": "dwyane-wade-heat-nick-wright-50",
+    "entryId": "dwyane-wade-heat-2009-nick-wright-50",
     "playerId": 20,
     "name": "Dwyane Wade",
     "number": 3,
@@ -421,18 +854,248 @@
     "era": "2000s-2010s",
     "team": "Heat",
     "teams": [
-      "Heat"
+      "Heat",
+      "Bulls",
+      "Cavaliers"
     ],
-    "rating": 94,
+    "rating": 95,
     "accolades": [
-      "3x Champion",
-      "Finals MVP"
+      "Champion",
+      "Finals MVP",
+      "Scoring Champ"
     ],
     "country": "USA",
-    "rings": 3
+    "rings": 1,
+    "draftYear": 2003,
+    "season": 2009
   },
   {
-    "entryId": "luka-doncic-mavericks-nick-wright-50",
+    "entryId": "hakeem-olajuwon-rockets-1993-nick-wright-50",
+    "playerId": 13,
+    "name": "Hakeem Olajuwon",
+    "number": 34,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-2000s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Raptors"
+    ],
+    "rating": 95,
+    "accolades": [
+      "DPOY",
+      "7x All-NBA",
+      "8x All-Star"
+    ],
+    "country": "Nigeria",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1993
+  },
+  {
+    "entryId": "james-harden-rockets-2019-nick-wright-50",
+    "playerId": 26,
+    "name": "James Harden",
+    "number": 13,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Thunder",
+      "Nets",
+      "76ers",
+      "Clippers",
+      "Cavaliers"
+    ],
+    "rating": 95,
+    "accolades": [
+      "MVP",
+      "2x Scoring Champ",
+      "6x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2009,
+    "season": 2019
+  },
+  {
+    "entryId": "james-harden-rockets-2018-nick-wright-50",
+    "playerId": 26,
+    "name": "James Harden",
+    "number": 13,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Thunder",
+      "Nets",
+      "76ers",
+      "Clippers",
+      "Cavaliers"
+    ],
+    "rating": 95,
+    "accolades": [
+      "MVP",
+      "Scoring Champ",
+      "5x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2009,
+    "season": 2018
+  },
+  {
+    "entryId": "julius-erving-76ers-1981-nick-wright-50",
+    "playerId": 25,
+    "name": "Julius Erving",
+    "number": 6,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Squires",
+      "Nets"
+    ],
+    "rating": 95,
+    "accolades": [
+      "MVP",
+      "2x Champion",
+      "3x ABA MVP"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1981
+  },
+  {
+    "entryId": "kawhi-leonard-raptors-2019-nick-wright-50",
+    "playerId": 42,
+    "name": "Kawhi Leonard",
+    "number": 2,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Spurs",
+      "Clippers"
+    ],
+    "rating": 95,
+    "accolades": [
+      "2x Champion",
+      "2x Finals MVP",
+      "2x DPOY"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 2011,
+    "season": 2019
+  },
+  {
+    "entryId": "kawhi-leonard-spurs-2017-nick-wright-50",
+    "playerId": 42,
+    "name": "Kawhi Leonard",
+    "number": 2,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Raptors",
+      "Clippers"
+    ],
+    "rating": 95,
+    "accolades": [
+      "Champion",
+      "Finals MVP",
+      "2x DPOY"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2011,
+    "season": 2017
+  },
+  {
+    "entryId": "kevin-durant-warriors-2018-nick-wright-50",
+    "playerId": 16,
+    "name": "Kevin Durant",
+    "number": 35,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "SuperSonics",
+      "Thunder",
+      "Nets",
+      "Suns",
+      "Rockets"
+    ],
+    "rating": 95,
+    "accolades": [
+      "MVP",
+      "2x Champion",
+      "2x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 2007,
+    "season": 2018
+  },
+  {
+    "entryId": "kevin-durant-thunder-2014-nick-wright-50",
+    "playerId": 16,
+    "name": "Kevin Durant",
+    "number": 35,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Thunder",
+    "teams": [
+      "Thunder",
+      "SuperSonics",
+      "Warriors",
+      "Nets",
+      "Suns",
+      "Rockets"
+    ],
+    "rating": 95,
+    "accolades": [
+      "MVP",
+      "4x Scoring Champ",
+      "5x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2007,
+    "season": 2014
+  },
+  {
+    "entryId": "luka-doncic-mavericks-2024-nick-wright-50",
     "playerId": 43,
     "name": "Luka Doncic",
     "number": 77,
@@ -449,151 +1112,347 @@
     "rating": 95,
     "accolades": [
       "Scoring Champ",
-      "5x All-NBA First Team"
+      "5x All-NBA",
+      "Rookie of the Year"
     ],
     "country": "Slovenia",
-    "rings": 0
+    "rings": 0,
+    "draftYear": 2018,
+    "season": 2024
   },
   {
-    "entryId": "chris-paul-hornets-nick-wright-50",
-    "playerId": 399,
+    "entryId": "russell-westbrook-thunder-2017-nick-wright-50",
+    "playerId": 48,
+    "name": "Russell Westbrook",
+    "number": 0,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Thunder",
+    "teams": [
+      "Thunder",
+      "Rockets",
+      "Wizards",
+      "Lakers",
+      "Clippers",
+      "Nuggets",
+      "Kings"
+    ],
+    "rating": 95,
+    "accolades": [
+      "MVP",
+      "2x Scoring Champ",
+      "6x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2008,
+    "season": 2017
+  },
+  {
+    "entryId": "scottie-pippen-bulls-1996-nick-wright-50",
+    "playerId": 28,
+    "name": "Scottie Pippen",
+    "number": 33,
+    "positions": [
+      "SF",
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Rockets",
+      "Trail Blazers"
+    ],
+    "rating": 95,
+    "accolades": [
+      "4x Champion",
+      "5x All-NBA",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 4,
+    "draftYear": null,
+    "season": 1996
+  },
+  {
+    "entryId": "allen-iverson-76ers-2001-nick-wright-50",
+    "playerId": 33,
+    "name": "Allen Iverson",
+    "number": 3,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Nuggets",
+      "Pistons"
+    ],
+    "rating": 94,
+    "accolades": [
+      "MVP",
+      "2x Scoring Champ",
+      "3x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1996,
+    "season": 2001
+  },
+  {
+    "entryId": "anthony-davis-pelicans-2018-nick-wright-50",
+    "playerId": 47,
+    "name": "Anthony Davis",
+    "number": 23,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pelicans",
+    "teams": [
+      "Pelicans",
+      "Hornets",
+      "Lakers",
+      "Mavericks",
+      "Wizards"
+    ],
+    "rating": 94,
+    "accolades": [
+      "3x All-NBA",
+      "5x All-Star",
+      "3x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2012,
+    "season": 2018
+  },
+  {
+    "entryId": "bill-walton-trail-blazers-1978-nick-wright-50",
+    "playerId": 184,
+    "name": "Bill Walton",
+    "number": 32,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Clippers",
+      "Celtics"
+    ],
+    "rating": 94,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1978
+  },
+  {
+    "entryId": "charles-barkley-suns-1993-nick-wright-50",
+    "playerId": 21,
+    "name": "Charles Barkley",
+    "number": 34,
+    "positions": [
+      "PF",
+      "C",
+      "SF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "76ers",
+      "Rockets"
+    ],
+    "rating": 94,
+    "accolades": [
+      "MVP",
+      "8x All-NBA",
+      "7x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1984,
+    "season": 1993
+  },
+  {
+    "entryId": "chris-paul-clippers-2015-nick-wright-50",
+    "playerId": 27,
     "name": "Chris Paul",
     "number": 3,
     "positions": [
       "PG"
     ],
     "era": "2000s-2020s",
-    "team": "Hornets",
+    "team": "Clippers",
     "teams": [
-      "Hornets",
       "Clippers",
+      "Hornets",
       "Rockets",
-      "Suns"
+      "Thunder",
+      "Suns",
+      "Warriors",
+      "Spurs"
     ],
-    "rating": 92,
+    "rating": 94,
     "accolades": [
-      "Assists Leader",
-      "Steals Leader"
+      "7x All-NBA",
+      "Rookie of the Year",
+      "8x All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "draftYear": 2005,
+    "season": 2015
   },
   {
-    "entryId": "kevin-garnett-timberwolves-nick-wright-50",
-    "playerId": 19,
-    "name": "Kevin Garnett",
-    "number": 21,
+    "entryId": "clyde-drexler-trail-blazers-1992-nick-wright-50",
+    "playerId": 37,
+    "name": "Clyde Drexler",
+    "number": 22,
     "positions": [
-      "PF",
-      "C"
+      "SG"
     ],
-    "era": "1990s-2010s",
-    "team": "Timberwolves",
+    "era": "1980s-1990s",
+    "team": "Trail Blazers",
     "teams": [
-      "Timberwolves",
-      "Celtics"
+      "Trail Blazers",
+      "Rockets"
     ],
-    "rating": 92,
+    "rating": 94,
     "accolades": [
-      "Champion",
-      "MVP",
-      "Defensive POY"
+      "4x All-NBA",
+      "6x All-Star"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 0,
+    "draftYear": null,
+    "season": 1992
   },
   {
-    "entryId": "david-robinson-spurs-nick-wright-50",
+    "entryId": "david-robinson-spurs-1996-nick-wright-50",
     "playerId": 29,
     "name": "David Robinson",
     "number": 50,
     "positions": [
       "C"
     ],
-    "era": "1980s-1990s",
+    "era": "1990s-2000s",
     "team": "Spurs",
     "teams": [
       "Spurs"
     ],
-    "rating": 92,
+    "rating": 94,
     "accolades": [
       "MVP",
-      "2x Champion",
-      "Defensive POY"
+      "DPOY",
+      "Scoring Champ"
     ],
     "country": "USA",
-    "rings": 2
+    "rings": 0,
+    "draftYear": null,
+    "season": 1996
   },
   {
-    "entryId": "john-stockton-jazz-nick-wright-50",
-    "playerId": 23,
-    "name": "John Stockton",
-    "number": 12,
+    "entryId": "dirk-nowitzki-mavericks-2007-nick-wright-50",
+    "playerId": 18,
+    "name": "Dirk Nowitzki",
+    "number": 41,
     "positions": [
-      "PG"
+      "PF",
+      "C"
     ],
-    "era": "1980s-2000s",
-    "team": "Jazz",
+    "era": "1990s-2010s",
+    "team": "Mavericks",
     "teams": [
-      "Jazz"
-    ],
-    "rating": 88,
-    "accolades": [
-      "All-Time Assists Leader",
-      "All-Time Steals Leader"
-    ],
-    "country": "USA",
-    "rings": 0
-  },
-  {
-    "entryId": "james-harden-rockets-nick-wright-50",
-    "playerId": 26,
-    "name": "James Harden",
-    "number": 13,
-    "positions": [
-      "SG",
-      "PG"
-    ],
-    "era": "2010s-2020s",
-    "team": "Rockets",
-    "teams": [
-      "Rockets",
-      "Thunder",
-      "76ers",
-      "Clippers"
+      "Mavericks"
     ],
     "rating": 94,
     "accolades": [
       "MVP",
-      "3x Scoring Champ"
+      "7x All-NBA",
+      "6x All-Star"
     ],
-    "country": "USA",
-    "rings": 0
+    "country": "Germany",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2007
   },
   {
-    "entryId": "rick-barry-warriors-nick-wright-50",
-    "playerId": 94,
-    "name": "Rick Barry",
-    "number": 24,
+    "entryId": "dwight-howard-magic-2011-nick-wright-50",
+    "playerId": 57,
+    "name": "Dwight Howard",
+    "number": 12,
     "positions": [
-      "SF"
+      "C"
     ],
-    "era": "1960s-1980s",
-    "team": "Warriors",
+    "era": "2000s-2020s",
+    "team": "Magic",
     "teams": [
-      "Warriors",
-      "Nets"
+      "Magic",
+      "Lakers",
+      "Rockets",
+      "Hawks",
+      "Hornets",
+      "Wizards",
+      "76ers"
     ],
-    "rating": 85,
+    "rating": 94,
     "accolades": [
-      "Champion",
-      "Finals MVP"
+      "3x DPOY",
+      "5x All-NBA",
+      "5x All-Star"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 0,
+    "draftYear": null,
+    "season": 2011
   },
   {
-    "entryId": "jason-kidd-nets-nick-wright-50",
+    "entryId": "dwight-howard-magic-2010-nick-wright-50",
+    "playerId": 57,
+    "name": "Dwight Howard",
+    "number": 12,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Lakers",
+      "Rockets",
+      "Hawks",
+      "Hornets",
+      "Wizards",
+      "76ers"
+    ],
+    "rating": 94,
+    "accolades": [
+      "2x DPOY",
+      "4x All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2010
+  },
+  {
+    "entryId": "jason-kidd-nets-2002-nick-wright-50",
     "playerId": 74,
     "name": "Jason Kidd",
     "number": 5,
@@ -608,171 +1467,73 @@
       "Suns",
       "Knicks"
     ],
-    "rating": 85,
+    "rating": 94,
     "accolades": [
-      "Champion",
-      "Assists Leader"
+      "4x All-NBA",
+      "Rookie of the Year",
+      "5x All-Star"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 0,
+    "draftYear": null,
+    "season": 2002
   },
   {
-    "entryId": "patrick-ewing-knicks-nick-wright-50",
-    "playerId": 30,
-    "name": "Patrick Ewing",
-    "number": 33,
-    "positions": [
-      "C"
-    ],
-    "era": "1980s-1990s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks"
-    ],
-    "rating": 90,
-    "accolades": [
-      "11x All-Star",
-      "Rookie of the Year"
-    ],
-    "country": "Jamaica",
-    "rings": 0
-  },
-  {
-    "entryId": "walt-frazier-knicks-nick-wright-50",
-    "playerId": 89,
-    "name": "Walt Frazier",
-    "number": 10,
-    "positions": [
-      "PG"
-    ],
-    "era": "1960s-1970s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks"
-    ],
-    "rating": 88,
-    "accolades": [
-      "2x Champion",
-      "Clyde"
-    ],
-    "country": "USA",
-    "rings": 2
-  },
-  {
-    "entryId": "allen-iverson-sixers-nick-wright-50",
-    "playerId": 33,
-    "name": "Allen Iverson",
-    "number": 3,
-    "positions": [
-      "PG"
-    ],
-    "era": "1990s-2000s",
-    "team": "76ers",
-    "teams": [
-      "76ers"
-    ],
-    "rating": 92,
-    "accolades": [
-      "MVP",
-      "4x Scoring Champ"
-    ],
-    "country": "USA",
-    "rings": 0
-  },
-  {
-    "entryId": "elvin-hayes-rockets-nick-wright-50",
-    "playerId": 262,
-    "name": "Elvin Hayes",
-    "number": 11,
+    "entryId": "karl-malone-jazz-1998-nick-wright-50",
+    "playerId": 22,
+    "name": "Karl Malone",
+    "number": 32,
     "positions": [
       "PF",
+      "SF",
       "C"
     ],
-    "era": "1960s-1980s",
-    "team": "Rockets",
+    "era": "1980s-2000s",
+    "team": "Jazz",
     "teams": [
-      "Rockets",
-      "Bullets"
+      "Jazz",
+      "Lakers"
     ],
-    "rating": 88,
+    "rating": 94,
     "accolades": [
-      "Champion",
-      "12x All-Star"
+      "MVP",
+      "11x All-NBA",
+      "11x All-Star"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 0,
+    "draftYear": null,
+    "season": 1998
   },
   {
-    "entryId": "kawhi-leonard-spurs-nick-wright-50",
-    "playerId": 42,
-    "name": "Kawhi Leonard",
-    "number": 2,
-    "positions": [
-      "SF",
-      "SG"
-    ],
-    "era": "2010s-2020s",
-    "team": "Spurs",
-    "teams": [
-      "Spurs",
-      "Raptors",
-      "Clippers"
-    ],
-    "rating": 92,
-    "accolades": [
-      "2x Champion",
-      "2x Finals MVP"
-    ],
-    "country": "USA",
-    "rings": 2
-  },
-  {
-    "entryId": "scottie-pippen-bulls-nick-wright-50",
-    "playerId": 28,
-    "name": "Scottie Pippen",
-    "number": 33,
-    "positions": [
-      "SF",
-      "PG"
-    ],
-    "era": "1980s-1990s",
-    "team": "Bulls",
-    "teams": [
-      "Bulls"
-    ],
-    "rating": 89,
-    "accolades": [
-      "6x Champion",
-      "Defensive POY"
-    ],
-    "country": "USA",
-    "rings": 6
-  },
-  {
-    "entryId": "kevin-mchale-celtics-nick-wright-50",
-    "playerId": 266,
-    "name": "Kevin McHale",
+    "entryId": "karl-malone-jazz-1997-nick-wright-50",
+    "playerId": 22,
+    "name": "Karl Malone",
     "number": 32,
     "positions": [
       "PF",
       "C"
     ],
-    "era": "1980s-1990s",
-    "team": "Celtics",
+    "era": "1980s-2000s",
+    "team": "Jazz",
     "teams": [
-      "Celtics"
+      "Jazz",
+      "Lakers"
     ],
-    "rating": 86,
+    "rating": 94,
     "accolades": [
-      "3x Champion",
-      "2x Sixth Man of the Year"
+      "MVP",
+      "10x All-NBA",
+      "10x All-Star"
     ],
     "country": "USA",
-    "rings": 3
+    "rings": 0,
+    "draftYear": null,
+    "season": 1997
   },
   {
-    "entryId": "russell-westbrook-thunder-nick-wright-50",
-    "playerId": 398,
+    "entryId": "russell-westbrook-thunder-2016-nick-wright-50",
+    "playerId": 48,
     "name": "Russell Westbrook",
     "number": 0,
     "positions": [
@@ -783,63 +1544,52 @@
     "team": "Thunder",
     "teams": [
       "Thunder",
+      "Rockets",
       "Wizards",
       "Lakers",
-      "Clippers"
+      "Clippers",
+      "Nuggets",
+      "Kings"
     ],
-    "rating": 92,
+    "rating": 94,
+    "accolades": [
+      "Scoring Champ",
+      "5x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2008,
+    "season": 2016
+  },
+  {
+    "entryId": "steve-nash-suns-2005-nick-wright-50",
+    "playerId": 34,
+    "name": "Steve Nash",
+    "number": 13,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Mavericks",
+      "Lakers"
+    ],
+    "rating": 94,
     "accolades": [
       "MVP",
-      "Triple-Double Machine"
+      "3x All-NBA",
+      "3x All-Star"
     ],
-    "country": "USA",
-    "rings": 0
+    "country": "Canada",
+    "rings": 0,
+    "draftYear": 1996,
+    "season": 2005
   },
   {
-    "entryId": "george-gervin-spurs-nick-wright-50",
-    "playerId": 36,
-    "name": "George Gervin",
-    "number": 44,
-    "positions": [
-      "SG"
-    ],
-    "era": "1970s-1980s",
-    "team": "Spurs",
-    "teams": [
-      "Spurs"
-    ],
-    "rating": 89,
-    "accolades": [
-      "4x Scoring Champ",
-      "Iceman"
-    ],
-    "country": "USA",
-    "rings": 0
-  },
-  {
-    "entryId": "clyde-drexler-trail-blazers-nick-wright-50",
-    "playerId": 37,
-    "name": "Clyde Drexler",
-    "number": 22,
-    "positions": [
-      "SG"
-    ],
-    "era": "1980s-1990s",
-    "team": "Trail Blazers",
-    "teams": [
-      "Trail Blazers",
-      "Rockets"
-    ],
-    "rating": 91,
-    "accolades": [
-      "Champion",
-      "10x All-Star"
-    ],
-    "country": "USA",
-    "rings": 1
-  },
-  {
-    "entryId": "bob-mcadoo-braves-nick-wright-50",
+    "entryId": "bob-mcadoo-braves-1975-nick-wright-50",
     "playerId": 265,
     "name": "Bob McAdoo",
     "number": 11,
@@ -852,42 +1602,184 @@
     "teams": [
       "Braves",
       "Knicks",
-      "Lakers"
+      "Pistons",
+      "Nets",
+      "Lakers",
+      "76ers"
     ],
-    "rating": 86,
+    "rating": 93,
     "accolades": [
       "MVP",
-      "3x Scoring Champ",
-      "2x Champion"
+      "2x Scoring Champ",
+      "2x All-NBA"
     ],
     "country": "USA",
-    "rings": 2
+    "rings": 0,
+    "draftYear": null,
+    "season": 1975
   },
   {
-    "entryId": "bill-walton-trail-blazers-nick-wright-50",
-    "playerId": 184,
-    "name": "Bill Walton",
-    "number": 32,
+    "entryId": "charles-barkley-76ers-1991-nick-wright-50",
+    "playerId": 21,
+    "name": "Charles Barkley",
+    "number": 34,
     "positions": [
+      "SF",
+      "PF",
       "C"
     ],
-    "era": "1970s-1980s",
-    "team": "Trail Blazers",
+    "era": "1980s-2000s",
+    "team": "76ers",
     "teams": [
-      "Trail Blazers",
-      "Celtics"
+      "76ers",
+      "Suns",
+      "Rockets"
     ],
-    "rating": 88,
+    "rating": 93,
     "accolades": [
-      "MVP",
-      "Champion",
-      "6th Man of the Year"
+      "6x All-NBA",
+      "5x All-Star"
     ],
     "country": "USA",
-    "rings": 2
+    "rings": 0,
+    "draftYear": 1984,
+    "season": 1991
   },
   {
-    "entryId": "steve-nash-suns-nick-wright-50",
+    "entryId": "gary-payton-supersonics-2000-nick-wright-50",
+    "playerId": 59,
+    "name": "Gary Payton",
+    "number": 20,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Lakers",
+      "Celtics",
+      "Heat"
+    ],
+    "rating": 93,
+    "accolades": [
+      "DPOY",
+      "7x All-NBA",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2000
+  },
+  {
+    "entryId": "gary-payton-supersonics-1998-nick-wright-50",
+    "playerId": 59,
+    "name": "Gary Payton",
+    "number": 20,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Lakers",
+      "Celtics",
+      "Heat"
+    ],
+    "rating": 93,
+    "accolades": [
+      "DPOY",
+      "5x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1998
+  },
+  {
+    "entryId": "luka-doncic-lakers-2026-nick-wright-50",
+    "playerId": 43,
+    "name": "Luka Doncic",
+    "number": 77,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Mavericks"
+    ],
+    "rating": 93,
+    "accolades": [
+      "2x Scoring Champ",
+      "6x All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "Slovenia",
+    "rings": 0,
+    "draftYear": 2018,
+    "season": 2026
+  },
+  {
+    "entryId": "scottie-pippen-bulls-1995-nick-wright-50",
+    "playerId": 28,
+    "name": "Scottie Pippen",
+    "number": 33,
+    "positions": [
+      "SF",
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Rockets",
+      "Trail Blazers"
+    ],
+    "rating": 93,
+    "accolades": [
+      "3x Champion",
+      "4x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1995
+  },
+  {
+    "entryId": "sidney-moncrief-bucks-1983-nick-wright-50",
+    "playerId": 100,
+    "name": "Sidney Moncrief",
+    "number": 4,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Hawks"
+    ],
+    "rating": 93,
+    "accolades": [
+      "DPOY",
+      "2x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1983
+  },
+  {
+    "entryId": "steve-nash-suns-2007-nick-wright-50",
     "playerId": 34,
     "name": "Steve Nash",
     "number": 13,
@@ -898,105 +1790,435 @@
     "team": "Suns",
     "teams": [
       "Suns",
-      "Mavericks"
+      "Mavericks",
+      "Lakers"
     ],
-    "rating": 89,
+    "rating": 93,
     "accolades": [
       "2x MVP",
-      "Assists Leader"
+      "5x All-NBA",
+      "5x All-Star"
     ],
     "country": "Canada",
-    "rings": 0
+    "rings": 0,
+    "draftYear": 1996,
+    "season": 2007
   },
   {
-    "entryId": "gary-payton-supersonics-nick-wright-50",
-    "playerId": 59,
-    "name": "Gary Payton",
-    "number": 20,
+    "entryId": "walt-frazier-knicks-1970-nick-wright-50",
+    "playerId": 89,
+    "name": "Walt Frazier",
+    "number": 10,
     "positions": [
       "PG"
     ],
-    "era": "1990s-2000s",
-    "team": "SuperSonics",
+    "era": "1960s-1980s",
+    "team": "Knicks",
     "teams": [
-      "SuperSonics"
+      "Knicks",
+      "Cavaliers"
     ],
-    "rating": 90,
+    "rating": 93,
     "accolades": [
-      "Defensive POY",
-      "The Glove"
+      "Champion",
+      "All-NBA",
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 1,
+    "draftYear": null,
+    "season": 1970
   },
   {
-    "entryId": "anthony-davis-pelicans-nick-wright-50",
-    "playerId": 320,
-    "name": "Anthony Davis",
-    "number": 23,
+    "entryId": "bernard-king-knicks-1984-nick-wright-50",
+    "playerId": 99,
+    "name": "Bernard King",
+    "number": 30,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1990s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Nets",
+      "Jazz",
+      "Warriors",
+      "Bullets"
+    ],
+    "rating": 92,
+    "accolades": [
+      "2x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1984
+  },
+  {
+    "entryId": "clyde-drexler-trail-blazers-1991-nick-wright-50",
+    "playerId": 37,
+    "name": "Clyde Drexler",
+    "number": 22,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Rockets"
+    ],
+    "rating": 92,
+    "accolades": [
+      "3x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1991
+  },
+  {
+    "entryId": "elvin-hayes-bullets-1975-nick-wright-50",
+    "playerId": 262,
+    "name": "Elvin Hayes",
+    "number": 11,
     "positions": [
       "PF",
       "C"
     ],
-    "era": "2010s-2020s",
-    "team": "Pelicans",
+    "era": "1960s-1980s",
+    "team": "Bullets",
     "teams": [
-      "Lakers",
-      "Hornets/Pelicans"
-    ],
-    "rating": 91,
-    "accolades": [
-      "Champion",
-      "Defensive POY"
-    ],
-    "country": "USA",
-    "rings": 1
-  },
-  {
-    "entryId": "dwight-howard-magic-nick-wright-50",
-    "playerId": 57,
-    "name": "Dwight Howard",
-    "number": 12,
-    "positions": [
-      "C"
-    ],
-    "era": "2000s-2010s",
-    "team": "Magic",
-    "teams": [
-      "Magic",
-      "Lakers",
+      "Bullets",
       "Rockets"
     ],
-    "rating": 91,
+    "rating": 92,
     "accolades": [
-      "Champion",
-      "3x Defensive POY"
+      "Scoring Champ",
+      "3x All-NBA",
+      "7x All-Star"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 0,
+    "draftYear": null,
+    "season": 1975
   },
   {
-    "entryId": "sidney-moncrief-bucks-nick-wright-50",
+    "entryId": "george-gervin-spurs-1979-nick-wright-50",
+    "playerId": 36,
+    "name": "George Gervin",
+    "number": 44,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Squires",
+      "Bulls"
+    ],
+    "rating": 92,
+    "accolades": [
+      "2x Scoring Champ",
+      "3x All-NBA",
+      "2x All-ABA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1979
+  },
+  {
+    "entryId": "george-gervin-spurs-1978-nick-wright-50",
+    "playerId": 36,
+    "name": "George Gervin",
+    "number": 44,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Squires",
+      "Bulls"
+    ],
+    "rating": 92,
+    "accolades": [
+      "Scoring Champ",
+      "2x All-NBA",
+      "2x All-ABA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1978
+  },
+  {
+    "entryId": "isiah-thomas-pistons-1990-nick-wright-50",
+    "playerId": 24,
+    "name": "Isiah Thomas",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons"
+    ],
+    "rating": 92,
+    "accolades": [
+      "2x Champion",
+      "Finals MVP",
+      "5x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1990
+  },
+  {
+    "entryId": "isiah-thomas-pistons-1985-nick-wright-50",
+    "playerId": 24,
+    "name": "Isiah Thomas",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons"
+    ],
+    "rating": 92,
+    "accolades": [
+      "3x All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1985
+  },
+  {
+    "entryId": "jason-kidd-nets-2003-nick-wright-50",
+    "playerId": 74,
+    "name": "Jason Kidd",
+    "number": 5,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Mavericks",
+      "Suns",
+      "Knicks"
+    ],
+    "rating": 92,
+    "accolades": [
+      "5x All-NBA",
+      "Rookie of the Year",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2003
+  },
+  {
+    "entryId": "john-stockton-jazz-1996-nick-wright-50",
+    "playerId": 23,
+    "name": "John Stockton",
+    "number": 12,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz"
+    ],
+    "rating": 92,
+    "accolades": [
+      "9x All-NBA",
+      "8x All-Star",
+      "4x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1996
+  },
+  {
+    "entryId": "john-stockton-jazz-1995-nick-wright-50",
+    "playerId": 23,
+    "name": "John Stockton",
+    "number": 12,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz"
+    ],
+    "rating": 92,
+    "accolades": [
+      "8x All-NBA",
+      "7x All-Star",
+      "4x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1995
+  },
+  {
+    "entryId": "sidney-moncrief-bucks-1984-nick-wright-50",
     "playerId": 100,
     "name": "Sidney Moncrief",
     "number": 4,
     "positions": [
-      "SG"
+      "SG",
+      "PG"
     ],
-    "era": "1980s",
+    "era": "1980s-1990s",
     "team": "Bucks",
     "teams": [
-      "Bucks"
+      "Bucks",
+      "Hawks"
     ],
-    "rating": 80,
+    "rating": 92,
     "accolades": [
-      "2x Defensive POY"
+      "2x DPOY",
+      "3x All-NBA",
+      "3x All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "draftYear": null,
+    "season": 1984
   },
   {
-    "entryId": "james-worthy-lakers-nick-wright-50",
+    "entryId": "walt-frazier-knicks-1974-nick-wright-50",
+    "playerId": 89,
+    "name": "Walt Frazier",
+    "number": 10,
+    "positions": [
+      "PG"
+    ],
+    "era": "1960s-1980s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Cavaliers"
+    ],
+    "rating": 92,
+    "accolades": [
+      "2x Champion",
+      "5x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1974
+  },
+  {
+    "entryId": "allen-iverson-76ers-2005-nick-wright-50",
+    "playerId": 33,
+    "name": "Allen Iverson",
+    "number": 3,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Nuggets",
+      "Pistons"
+    ],
+    "rating": 91,
+    "accolades": [
+      "MVP",
+      "4x Scoring Champ",
+      "6x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1996,
+    "season": 2005
+  },
+  {
+    "entryId": "bob-mcadoo-braves-1974-nick-wright-50",
+    "playerId": 265,
+    "name": "Bob McAdoo",
+    "number": 11,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Braves",
+    "teams": [
+      "Braves",
+      "Knicks",
+      "Pistons",
+      "Nets",
+      "Lakers",
+      "76ers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "Scoring Champ",
+      "All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1974
+  },
+  {
+    "entryId": "dominique-wilkins-hawks-1986-nick-wright-50",
+    "playerId": 38,
+    "name": "Dominique Wilkins",
+    "number": 21,
+    "positions": [
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Celtics",
+      "Spurs",
+      "Magic"
+    ],
+    "rating": 91,
+    "accolades": [
+      "Scoring Champ",
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1986
+  },
+  {
+    "entryId": "james-worthy-lakers-1988-nick-wright-50",
     "playerId": 272,
     "name": "James Worthy",
     "number": 42,
@@ -1009,17 +2231,182 @@
     "teams": [
       "Lakers"
     ],
-    "rating": 86,
+    "rating": 91,
     "accolades": [
       "3x Champion",
       "Finals MVP",
-      "Big Game James"
+      "3x All-Star"
     ],
     "country": "USA",
-    "rings": 3
+    "rings": 3,
+    "draftYear": null,
+    "season": 1988
   },
   {
-    "entryId": "dominique-wilkins-hawks-nick-wright-50",
+    "entryId": "kevin-mchale-celtics-1987-nick-wright-50",
+    "playerId": 266,
+    "name": "Kevin McHale",
+    "number": 32,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 91,
+    "accolades": [
+      "3x Champion",
+      "All-NBA",
+      "2x Sixth Man"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1987
+  },
+  {
+    "entryId": "nate-archibald-kings-1973-nick-wright-50",
+    "playerId": 254,
+    "name": "Nate Archibald",
+    "number": 10,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Royals",
+      "Nets",
+      "Celtics",
+      "Bucks"
+    ],
+    "rating": 91,
+    "accolades": [
+      "Scoring Champ",
+      "2x All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1973
+  },
+  {
+    "entryId": "patrick-ewing-knicks-1993-nick-wright-50",
+    "playerId": 30,
+    "name": "Patrick Ewing",
+    "number": 33,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-2000s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "SuperSonics",
+      "Magic"
+    ],
+    "rating": 91,
+    "accolades": [
+      "6x All-NBA",
+      "Rookie of the Year",
+      "7x All-Star"
+    ],
+    "country": "Jamaica",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1993
+  },
+  {
+    "entryId": "patrick-ewing-knicks-1992-nick-wright-50",
+    "playerId": 30,
+    "name": "Patrick Ewing",
+    "number": 33,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-2000s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "SuperSonics",
+      "Magic"
+    ],
+    "rating": 91,
+    "accolades": [
+      "5x All-NBA",
+      "Rookie of the Year",
+      "6x All-Star"
+    ],
+    "country": "Jamaica",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1992
+  },
+  {
+    "entryId": "bernard-king-knicks-1985-nick-wright-50",
+    "playerId": 99,
+    "name": "Bernard King",
+    "number": 30,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1990s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Nets",
+      "Jazz",
+      "Warriors",
+      "Bullets"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Scoring Champ",
+      "3x All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1985
+  },
+  {
+    "entryId": "carmelo-anthony-knicks-2013-nick-wright-50",
+    "playerId": 253,
+    "name": "Carmelo Anthony",
+    "number": 7,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Nuggets",
+      "Thunder",
+      "Rockets",
+      "Trail Blazers",
+      "Lakers"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Scoring Champ",
+      "6x All-NBA",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2003,
+    "season": 2013
+  },
+  {
+    "entryId": "dominique-wilkins-hawks-1993-nick-wright-50",
     "playerId": 38,
     "name": "Dominique Wilkins",
     "number": 21,
@@ -1029,42 +2416,188 @@
     "era": "1980s-1990s",
     "team": "Hawks",
     "teams": [
-      "Hawks"
+      "Hawks",
+      "Celtics",
+      "Spurs",
+      "Magic"
     ],
-    "rating": 88,
+    "rating": 90,
     "accolades": [
       "Scoring Champ",
-      "Human Highlight Film"
+      "6x All-NBA",
+      "8x All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "draftYear": null,
+    "season": 1993
   },
   {
-    "entryId": "dennis-rodman-bulls-nick-wright-50",
+    "entryId": "elvin-hayes-bullets-1979-nick-wright-50",
+    "playerId": 262,
+    "name": "Elvin Hayes",
+    "number": 11,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1960s-1980s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Rockets"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Champion",
+      "Scoring Champ",
+      "6x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1979
+  },
+  {
+    "entryId": "kevin-mchale-celtics-1988-nick-wright-50",
+    "playerId": 266,
+    "name": "Kevin McHale",
+    "number": 32,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 90,
+    "accolades": [
+      "3x Champion",
+      "All-NBA",
+      "2x Sixth Man"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1988
+  },
+  {
+    "entryId": "carmelo-anthony-knicks-2014-nick-wright-50",
+    "playerId": 253,
+    "name": "Carmelo Anthony",
+    "number": 7,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Nuggets",
+      "Thunder",
+      "Rockets",
+      "Trail Blazers",
+      "Lakers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Scoring Champ",
+      "6x All-NBA",
+      "7x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2003,
+    "season": 2014
+  },
+  {
+    "entryId": "dennis-rodman-pistons-1992-nick-wright-50",
     "playerId": 183,
     "name": "Dennis Rodman",
-    "number": 91,
+    "number": 10,
     "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Spurs",
+      "Bulls",
+      "Lakers",
+      "Mavericks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x Champion",
+      "2x DPOY",
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1992
+  },
+  {
+    "entryId": "dennis-rodman-pistons-1990-nick-wright-50",
+    "playerId": 183,
+    "name": "Dennis Rodman",
+    "number": 10,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Spurs",
+      "Bulls",
+      "Lakers",
+      "Mavericks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x Champion",
+      "DPOY",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1990
+  },
+  {
+    "entryId": "james-worthy-lakers-1989-nick-wright-50",
+    "playerId": 272,
+    "name": "James Worthy",
+    "number": 42,
+    "positions": [
+      "SF",
       "PF"
     ],
     "era": "1980s-1990s",
-    "team": "Bulls",
+    "team": "Lakers",
     "teams": [
-      "Bulls",
-      "Pistons",
-      "Spurs"
+      "Lakers"
     ],
-    "rating": 84,
+    "rating": 89,
     "accolades": [
-      "5x Champion",
-      "2x Defensive POY",
-      "7x Rebounding Champ"
+      "3x Champion",
+      "Finals MVP",
+      "4x All-Star"
     ],
     "country": "USA",
-    "rings": 5
+    "rings": 3,
+    "draftYear": null,
+    "season": 1989
   },
   {
-    "entryId": "nate-archibald-royals-nick-wright-50",
+    "entryId": "nate-archibald-kings-1975-nick-wright-50",
     "playerId": 254,
     "name": "Nate Archibald",
     "number": 1,
@@ -1072,62 +2605,23 @@
       "PG"
     ],
     "era": "1970s-1980s",
-    "team": "Royals",
+    "team": "Kings",
     "teams": [
+      "Kings",
       "Royals",
-      "Celtics"
-    ],
-    "rating": 86,
-    "accolades": [
-      "Champion",
-      "Led NBA in Points & Assists"
-    ],
-    "country": "USA",
-    "rings": 1
-  },
-  {
-    "entryId": "carmelo-anthony-nuggets-nick-wright-50",
-    "playerId": 253,
-    "name": "Carmelo Anthony",
-    "number": 15,
-    "positions": [
-      "SF",
-      "PF"
-    ],
-    "era": "2000s-2010s",
-    "team": "Nuggets",
-    "teams": [
-      "Nuggets",
-      "Knicks"
+      "Nets",
+      "Celtics",
+      "Bucks"
     ],
     "rating": 89,
     "accolades": [
-      "10x All-Star",
       "Scoring Champ",
-      "3x Olympic Gold"
+      "3x All-NBA",
+      "2x All-Star"
     ],
     "country": "USA",
-    "rings": 0
-  },
-  {
-    "entryId": "bernard-king-knicks-nick-wright-50",
-    "playerId": 99,
-    "name": "Bernard King",
-    "number": 30,
-    "positions": [
-      "SF"
-    ],
-    "era": "1980s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks"
-    ],
-    "rating": 82,
-    "accolades": [
-      "Scoring Champ",
-      "Comeback Legend"
-    ],
-    "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "draftYear": null,
+    "season": 1975
   }
 ]

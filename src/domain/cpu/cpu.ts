@@ -85,18 +85,26 @@ export const DIFFICULTY_LABELS: Record<string, string> = {
   hard: "Hard",
 };
 
-export const DIFFICULTY_COLORS: Record<string, string> = {
-  rookie: "text-green-400",
-  pro: "text-green-300",
-  starter: "text-amber-400",
-  "all-star": "text-amber-300",
-  superstar: "text-red-400",
-  "hall-of-fame": "text-red-500",
-  legend: "text-purple-400",
-  easy: "text-green-400",
-  medium: "text-amber-400",
-  hard: "text-red-400",
+/**
+ * The CPU levels' colours, one gradient from yellow (Rookie) to red (Legend),
+ * used wherever a level is shown: the slider, the Gauntlet ladders, badges.
+ */
+export const CPU_TIER_COLORS: Record<CpuTier, string> = {
+  rookie: "#fde047",
+  pro: "#facc15",
+  starter: "#fbbf24",
+  "all-star": "#fb923c",
+  superstar: "#f97316",
+  "hall-of-fame": "#f4511e",
+  legend: "#ef4444",
 };
+
+/** A level's colour by id (also the old easy/medium/hard), grey if unknown. */
+export function cpuTierColor(id: string | null | undefined): string {
+  const legacy: Record<string, CpuTier> = { easy: "rookie", medium: "starter", hard: "superstar" };
+  const tier = (id && (id in CPU_TIER_COLORS ? id : legacy[id])) as CpuTier | undefined;
+  return tier ? CPU_TIER_COLORS[tier] : "#a3a3a3";
+}
 
 interface CpuBidParams {
   player: Player;

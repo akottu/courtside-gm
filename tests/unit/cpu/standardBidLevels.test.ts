@@ -145,8 +145,9 @@ function strongerShare(weak: CpuTier, strong: CpuTier, games: number): number {
 }
 
 test("bidding with getCpuBid on the two-seat group engine, Legend beats Rookie and All-NBA beats All-Star in most of 24 seeded drafts", () => {
-  // Measured over 400 drafts: Rookie v Legend 89%, All-Star v All-NBA 92%.
-  // (Starter v All-Star is left out: at 24 drafts it can't be told from two equal levels.)
+  // Measured over 100 drafts (Dec 3 2026, pools of season versions): Rookie v Legend 88%,
+  // All-Star v All-NBA 91%; these 24 seeded drafts: 83% and 88%.
+  // (Starter v All-Star is left out: 62% over 100 drafts, too close to even for 24.)
   const GAMES = 24;
   const pairs: [CpuTier, CpuTier, number][] = [
     ["rookie", "legend", 0.7],

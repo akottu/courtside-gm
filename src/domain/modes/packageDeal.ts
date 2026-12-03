@@ -11,6 +11,7 @@
 import { chemistryBoost } from "@/domain/draft/chemistry";
 import { createModeDraft, type DraftState } from "@/domain/draft/draft";
 import { penaltyForSlot } from "@/domain/draft/positionPenalty";
+import { familyPairs, isFamilyPool } from "@/domain/players/families";
 import { getPool } from "@/domain/players/pools";
 import { random } from "@/domain/rng";
 import { teamStrength } from "@/domain/simulation/simulation";
@@ -47,8 +48,10 @@ function standIn(id: number, [a, b]: [Player, Player]): Player {
   };
 }
 
-/** Shuffles a pool (seeded) and pairs it up at random: stars with stars, or with role players. */
+/** Shuffles a pool (seeded) and pairs it up at random: stars with stars, or with role players. A
+ *  family pool pairs relatives only, no one twice. */
 export function drawPairs(poolId: string): PlayerPair[] {
+  if (isFamilyPool(poolId)) return drawFamilyPairs(poolId);
   const all = [...getPool(poolId)];
   for (let i = all.length - 1; i > 0; i--) {
     const j = Math.floor(random(`package-shuffle:${poolId}:${i}`) * (i + 1));
@@ -61,9 +64,31 @@ export function drawPairs(poolId: string): PlayerPair[] {
   }));
 }
 
-/** A new Package Deal draft against the CPU. */
+function drawFamilyPairs(poolId: string): PlayerPair[] {
+  const byId = new Map(getPool(poolId).map((p) => [p.id, p]));
+  const pairs = familyPairs(poolId).filter(([a, b]) => byId.has(a) && byId.has(b));
+  for (let i = pairs.length - 1; i > 0; i--) {
+    const j = Math.floor(random(`package-family:${poolId}:${i}`) * (i + 1));
+    [pairs[i], pairs[j]] = [pairs[j], pairs[i]];
+  }
+  const used = new Set<number>();
+  const out: PlayerPair[] = [];
+  for (const [a, b] of pairs) {
+    if (out.length >= PACKAGE_PAIRS) break;
+    if (used.has(a) || used.has(b)) continue;
+    used.add(a);
+    used.add(b);
+    out.push({ id: PAIR_ID_BASE + out.length, players: [byId.get(a)!, byId.get(b)!] });
+  }
+  return out;
+}
+
+/** A new Package Deal draft against the CPU. The pool needs PACKAGE_PAIRS × 2 players. */
 export function createPackageDraft(poolId: string, difficulty: CpuDifficulty): DraftState {
   const pairs = drawPairs(poolId);
+  if (pairs.length < PACKAGE_PAIRS) {
+    throw new Error(`${poolId} has too few players for Package Deal (${PACKAGE_PAIRS * 2} needed).`);
+  }
   const draft = createModeDraft({
     category: poolId,
     pool: pairs.map((p) => standIn(p.id, p.players)),
@@ -109,8 +134,9 @@ export function expandPackageRoster(
  * Up to five players in their best positions on a five-slot roster: every
  * way of seating them, keeping the least total position penalty. Works on a
  * partial roster too (two players don't have to sit at PG and SG).
+ * (Perfect Team seats its picks the same way.)
  */
-function lineup(entries: RosterEntry[]): Roster {
+export function lineup(entries: RosterEntry[]): Roster {
   const players = entries.slice(0, 5);
   let best: number[] = [];
   let bestPenalty = Infinity;

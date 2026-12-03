@@ -1,7 +1,6 @@
 /**
  * drawPairs (src/domain/modes/packageDeal.ts): a Package Deal pool shuffled
- * (seeded) and paired up: six pairs of different players, fewer when the
- * pool is too small.
+ * (seeded) and paired up: six pairs of different players.
  */
 import assert from "node:assert/strict";
 import { test } from "node:test";
@@ -34,13 +33,9 @@ test("the same seed draws the same pairs, and another seed different ones", () =
 });
 
 // ── Sad ──────────────────────────────────────────────────────────────
-
-test("a pool of six players makes three pairs", () => {
-  assert.equal(getPool("blue-chips").length, 6, "fixture: Blue Chips has six players");
-  const pairs = withSeed("dp-small", () => drawPairs("blue-chips"));
-  assert.equal(pairs.length, 3);
-  assert.equal(new Set(pairs.flatMap((p) => p.players.map((x) => x.id))).size, 6);
-});
+// n/a here: every pool has at least twelve players, so no real pool comes up
+// short (an unknown one is the invalid case below; createPackageDraft refuses
+// fewer than six pairs). A family pool's pairs: drawFamilyPairs.test.ts.
 
 // ── Invalid input ────────────────────────────────────────────────────
 

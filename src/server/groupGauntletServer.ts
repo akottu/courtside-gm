@@ -17,8 +17,10 @@ import { normalizeDifficulty, type CpuDifficulty } from "@/domain/cpu/cpu";
 import type { DraftState } from "@/domain/draft/draft";
 import {
   aliveEntries,
-  applyGauntletMove,
+  gauntletMoveSeeded,
+  soloVsCpus,
   closeEntry,
+  cutRoundsSurvived,
   DEFAULT_GAUNTLET_HOURS,
   eliminationStandings,
   eliminationTier,
@@ -38,6 +40,7 @@ import {
   withRound,
   type EliminationInfo,
   type GauntletEntry,
+  type GauntletMove,
   type GauntletRoundLog,
   type GauntletRoundSpec,
   type GauntletState,
@@ -54,6 +57,7 @@ import {
   type MemberRow,
 } from "./groupServer";
 import { withSeed } from "@/domain/rng";
+import { cutCoins } from "@/domain/progression/coins";
 import { viablePools } from "@/domain/players/randomPool";
 import type { SeriesResult } from "@/domain/simulation/simulation";
 import type { SupabaseClient } from "@supabase/supabase-js";
@@ -221,7 +225,12 @@ export async function advanceElimination(db: SupabaseClient, id: string): Promis
       await settleGroup(
         db,
         match,
-        standings.map((s) => ({ userId: s.userId, place: s.place, played: s.log.some((l) => !l.forfeit) })),
+        standings.map((s) => ({
+          userId: s.userId,
+          place: s.place,
+          played: s.log.some((l) => !l.forfeit),
+          coins: cutCoins(cutRoundsSurvived(resolved.gauntlet, s), s.status === "cleared"),
+        })),
         {
           ratingKey: GROUP_RATING_KEYS.gauntlet,
           label: "The Cut",
@@ -348,10 +357,12 @@ async function playable(db: SupabaseClient, id: string, userId: string) {
 /** Opens (or resumes) the viewer's draft for their next round. */
 export async function gauntletPlay(db: SupabaseClient, userId: string, id: string) {
   const { match, g, entry, round } = await playable(db, id, userId);
-  const run = await loadRun(db, match.id, userId);
-  if (run && run.round === round && run.draft) return { round, draft: run.draft, version: run.version };
+  const [run, seed] = await Promise.all([loadRun(db, match.id, userId), groupSeedOf(db, match.id)]);
+  // Against CPUs only, the browser gets the round's seed and plays each move at once, sending it here
+  // behind (no wait on every bid). Never with other people in the group: the seed shows the CPU's bids.
+  const local = soloVsCpus(g) ? { seed: roundSeed(seed, round) } : {};
+  if (run && run.round === round && run.draft) return { round, draft: run.draft, version: run.version, ...local };
 
-  const seed = await groupSeedOf(db, match.id);
   const draft = withSeed(roundSeed(seed, round), () => gauntletRoundDraft(g.rounds[round - 1]));
   const version = (run?.version ?? 0) + 1;
   const { error } = await db
@@ -362,7 +373,7 @@ export async function gauntletPlay(db: SupabaseClient, userId: string, id: strin
     );
   if (error) throw new HttpError(500, error.message);
   if (entry.inRound !== round) await updateEntry(db, id, userId, (e) => ({ ...e, inRound: round }));
-  return { round, draft, version };
+  return { round, draft, version, ...local };
 }
 
 /**
@@ -377,14 +388,13 @@ export async function gauntletMove(
   if (!isGauntletMove(body.move)) throw new HttpError(400, "Bad move.");
   const { match, round } = await playable(db, body.id, userId);
   if (Number(body.round) !== round) throw new HttpError(409, "That round is already over. Reload.");
-  const run = await loadRun(db, match.id, userId);
+  const [run, seed] = await Promise.all([loadRun(db, match.id, userId), groupSeedOf(db, match.id)]);
   if (!run || run.round !== round || !run.draft) throw new HttpError(409, "Start the round first.");
   if (Number(body.version) !== run.version) throw new HttpError(409, "Your draft is out of date. Reload.");
 
-  const seed = await groupSeedOf(db, match.id);
   let frames: DraftState[];
   try {
-    frames = withSeed(roundSeed(seed, round), () => applyGauntletMove(run.draft!, body.move as never));
+    frames = gauntletMoveSeeded(roundSeed(seed, round), run.draft, body.move as GauntletMove);
   } catch (err) {
     throw new HttpError(400, (err as Error).message);
   }

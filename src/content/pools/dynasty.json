@@ -1,13 +1,13 @@
 [
   {
-    "entryId": "michael-jordan-bulls-dynasty",
+    "entryId": "michael-jordan-bulls-1991-dynasty",
     "playerId": 1,
     "name": "Michael Jordan",
     "number": 23,
     "positions": [
       "SG"
     ],
-    "era": "1980s-1990s",
+    "era": "1980s-2000s",
     "team": "Bulls",
     "teams": [
       "Bulls",
@@ -15,68 +15,175 @@
     ],
     "rating": 99,
     "accolades": [
-      "6x Champion",
-      "5x MVP",
-      "6x Finals MVP",
-      "10x Scoring Champ"
+      "2x MVP",
+      "Champion",
+      "Finals MVP"
     ],
     "country": "USA",
-    "rings": 6,
-    "draftYear": 1984
+    "rings": 1,
+    "draftYear": 1984,
+    "season": 1991
   },
   {
-    "entryId": "lebron-james-cavaliers-dynasty",
-    "playerId": 2,
-    "name": "LeBron James",
+    "entryId": "tim-duncan-spurs-2003-dynasty",
+    "playerId": 10,
+    "name": "Tim Duncan",
+    "number": 21,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 99,
+    "accolades": [
+      "2x MVP",
+      "2x Champion",
+      "2x Finals MVP"
+    ],
+    "country": "U.S. Virgin Islands",
+    "rings": 2,
+    "draftYear": null,
+    "season": 2003
+  },
+  {
+    "entryId": "michael-jordan-bulls-1992-dynasty",
+    "playerId": 1,
+    "name": "Michael Jordan",
     "number": 23,
     "positions": [
-      "SF",
-      "PF",
-      "PG"
+      "SG"
     ],
-    "era": "2000s-2020s",
-    "team": "Cavaliers",
+    "era": "1980s-2000s",
+    "team": "Bulls",
     "teams": [
-      "Cavaliers",
-      "Heat",
-      "Lakers"
+      "Bulls",
+      "Wizards"
     ],
     "rating": 98,
     "accolades": [
-      "4x MVP",
-      "4x Champion",
-      "All-Time Leading Scorer"
+      "3x MVP",
+      "2x Champion",
+      "2x Finals MVP"
     ],
     "country": "USA",
-    "rings": 4,
-    "draftYear": 2003
+    "rings": 2,
+    "draftYear": 1984,
+    "season": 1992
   },
   {
-    "entryId": "kareem-abdul-jabbar-lakers-dynasty",
-    "playerId": 3,
-    "name": "Kareem Abdul-Jabbar",
-    "number": 33,
+    "entryId": "shaquille-o-neal-lakers-2000-dynasty",
+    "playerId": 11,
+    "name": "Shaquille O'Neal",
+    "number": 34,
     "positions": [
       "C"
     ],
-    "era": "1970s-1980s",
+    "era": "1990s-2010s",
     "team": "Lakers",
     "teams": [
       "Lakers",
-      "Bucks"
+      "Magic",
+      "Heat",
+      "Suns",
+      "Cavaliers",
+      "Celtics"
+    ],
+    "rating": 98,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1992,
+    "season": 2000
+  },
+  {
+    "entryId": "magic-johnson-lakers-1987-dynasty",
+    "playerId": 6,
+    "name": "Magic Johnson",
+    "number": 32,
+    "positions": [
+      "PG",
+      "SF",
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
     ],
     "rating": 97,
     "accolades": [
-      "6x MVP",
-      "6x Champion",
-      "Former All-Time Scoring Leader"
+      "MVP",
+      "4x Champion",
+      "3x Finals MVP"
     ],
     "country": "USA",
-    "rings": 6,
-    "draftYear": null
+    "rings": 4,
+    "draftYear": null,
+    "season": 1987
   },
   {
-    "entryId": "bill-russell-celtics-dynasty",
+    "entryId": "shaquille-o-neal-lakers-2001-dynasty",
+    "playerId": 11,
+    "name": "Shaquille O'Neal",
+    "number": 34,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Magic",
+      "Heat",
+      "Suns",
+      "Cavaliers",
+      "Celtics"
+    ],
+    "rating": 97,
+    "accolades": [
+      "MVP",
+      "2x Champion",
+      "2x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 1992,
+    "season": 2001
+  },
+  {
+    "entryId": "stephen-curry-warriors-2015-dynasty",
+    "playerId": 17,
+    "name": "Stephen Curry",
+    "number": 30,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 97,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "2x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2015
+  },
+  {
+    "entryId": "bill-russell-celtics-1965-dynasty",
     "playerId": 5,
     "name": "Bill Russell",
     "number": 6,
@@ -90,133 +197,181 @@
     ],
     "rating": 96,
     "accolades": [
-      "11x Champion",
-      "5x MVP"
+      "5x MVP",
+      "8x Champion",
+      "8x All-NBA"
     ],
     "country": "USA",
-    "rings": 11,
-    "draftYear": null
+    "rings": 8,
+    "draftYear": null,
+    "season": 1965
   },
   {
-    "entryId": "magic-johnson-lakers-dynasty",
-    "playerId": 6,
-    "name": "Magic Johnson",
-    "number": 32,
-    "positions": [
-      "PG",
-      "SF"
-    ],
-    "era": "1980s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers"
-    ],
-    "rating": 96,
-    "accolades": [
-      "5x Champion",
-      "3x MVP",
-      "Rookie Finals MVP"
-    ],
-    "country": "USA",
-    "rings": 5,
-    "draftYear": 1979
-  },
-  {
-    "entryId": "larry-bird-celtics-dynasty",
-    "playerId": 7,
-    "name": "Larry Bird",
-    "number": 33,
-    "positions": [
-      "SF",
-      "PF"
-    ],
-    "era": "1980s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics"
-    ],
-    "rating": 96,
-    "accolades": [
-      "3x Champion",
-      "3x MVP"
-    ],
-    "country": "USA",
-    "rings": 3,
-    "draftYear": 1978
-  },
-  {
-    "entryId": "tim-duncan-spurs-dynasty",
+    "entryId": "tim-duncan-spurs-2005-dynasty",
     "playerId": 10,
     "name": "Tim Duncan",
     "number": 21,
     "positions": [
-      "PF"
+      "PF",
+      "C"
     ],
     "era": "1990s-2010s",
     "team": "Spurs",
     "teams": [
       "Spurs"
     ],
-    "rating": 95,
-    "accolades": [
-      "5x Champion",
-      "2x MVP",
-      "The Big Fundamental"
-    ],
-    "country": "U.S. Virgin Islands",
-    "rings": 5,
-    "draftYear": 1997
-  },
-  {
-    "entryId": "shaquille-o-neal-lakers-dynasty",
-    "playerId": 11,
-    "name": "Shaquille O'Neal",
-    "number": 34,
-    "positions": [
-      "C"
-    ],
-    "era": "1990s-2000s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers",
-      "Magic",
-      "Heat"
-    ],
     "rating": 96,
     "accolades": [
-      "4x Champion",
-      "MVP",
+      "2x MVP",
+      "3x Champion",
       "3x Finals MVP"
+    ],
+    "country": "U.S. Virgin Islands",
+    "rings": 3,
+    "draftYear": null,
+    "season": 2005
+  },
+  {
+    "entryId": "kevin-durant-warriors-2018-dynasty",
+    "playerId": 16,
+    "name": "Kevin Durant",
+    "number": 35,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "SuperSonics",
+      "Thunder",
+      "Nets",
+      "Suns",
+      "Rockets"
+    ],
+    "rating": 95,
+    "accolades": [
+      "MVP",
+      "2x Champion",
+      "2x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 2007,
+    "season": 2018
+  },
+  {
+    "entryId": "scottie-pippen-bulls-1996-dynasty",
+    "playerId": 28,
+    "name": "Scottie Pippen",
+    "number": 33,
+    "positions": [
+      "SF",
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Rockets",
+      "Trail Blazers"
+    ],
+    "rating": 95,
+    "accolades": [
+      "4x Champion",
+      "5x All-NBA",
+      "6x All-Star"
     ],
     "country": "USA",
     "rings": 4,
-    "draftYear": 1992
+    "draftYear": null,
+    "season": 1996
   },
   {
-    "entryId": "kobe-bryant-lakers-dynasty",
-    "playerId": 12,
-    "name": "Kobe Bryant",
-    "number": 24,
+    "entryId": "kareem-abdul-jabbar-lakers-1985-dynasty",
+    "playerId": 3,
+    "name": "Kareem Abdul-Jabbar",
+    "number": 33,
     "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Bucks"
+    ],
+    "rating": 94,
+    "accolades": [
+      "6x MVP",
+      "4x Champion",
+      "2x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 4,
+    "draftYear": null,
+    "season": 1985
+  },
+  {
+    "entryId": "kevin-durant-warriors-2017-dynasty",
+    "playerId": 16,
+    "name": "Kevin Durant",
+    "number": 35,
+    "positions": [
+      "PF",
+      "C",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "SuperSonics",
+      "Thunder",
+      "Nets",
+      "Suns",
+      "Rockets"
+    ],
+    "rating": 94,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2007,
+    "season": 2017
+  },
+  {
+    "entryId": "magic-johnson-lakers-1985-dynasty",
+    "playerId": 6,
+    "name": "Magic Johnson",
+    "number": 32,
+    "positions": [
+      "PG",
+      "SF",
       "SG"
     ],
-    "era": "1990s-2010s",
+    "era": "1980s-1990s",
     "team": "Lakers",
     "teams": [
       "Lakers"
     ],
-    "rating": 95,
+    "rating": 94,
     "accolades": [
-      "5x Champion",
-      "MVP",
-      "2x Finals MVP"
+      "3x Champion",
+      "2x Finals MVP",
+      "4x All-NBA"
     ],
     "country": "USA",
-    "rings": 5,
-    "draftYear": 1996
+    "rings": 3,
+    "draftYear": null,
+    "season": 1985
   },
   {
-    "entryId": "stephen-curry-warriors-dynasty",
+    "entryId": "stephen-curry-warriors-2017-dynasty",
     "playerId": 17,
     "name": "Stephen Curry",
     "number": 30,
@@ -228,41 +383,94 @@
     "teams": [
       "Warriors"
     ],
-    "rating": 95,
-    "accolades": [
-      "4x Champion",
-      "2x MVP",
-      "Greatest Shooter Ever"
-    ],
-    "country": "USA",
-    "rings": 4,
-    "draftYear": 2009
-  },
-  {
-    "entryId": "dwyane-wade-heat-dynasty",
-    "playerId": 20,
-    "name": "Dwyane Wade",
-    "number": 3,
-    "positions": [
-      "SG",
-      "PG"
-    ],
-    "era": "2000s-2010s",
-    "team": "Heat",
-    "teams": [
-      "Heat"
-    ],
     "rating": 94,
     "accolades": [
-      "3x Champion",
-      "Finals MVP"
+      "2x MVP",
+      "2x Champion",
+      "Scoring Champ"
     ],
     "country": "USA",
-    "rings": 3,
-    "draftYear": 2003
+    "rings": 2,
+    "draftYear": null,
+    "season": 2017
   },
   {
-    "entryId": "scottie-pippen-bulls-dynasty",
+    "entryId": "bill-russell-celtics-1962-dynasty",
+    "playerId": 5,
+    "name": "Bill Russell",
+    "number": 6,
+    "positions": [
+      "C"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 93,
+    "accolades": [
+      "3x MVP",
+      "5x Champion",
+      "5x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 5,
+    "draftYear": null,
+    "season": 1962
+  },
+  {
+    "entryId": "draymond-green-warriors-2017-dynasty",
+    "playerId": 62,
+    "name": "Draymond Green",
+    "number": 23,
+    "positions": [
+      "PF",
+      "SF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 93,
+    "accolades": [
+      "2x Champion",
+      "DPOY",
+      "2x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 2017
+  },
+  {
+    "entryId": "kobe-bryant-lakers-2001-dynasty",
+    "playerId": 12,
+    "name": "Kobe Bryant",
+    "number": 8,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 93,
+    "accolades": [
+      "2x Champion",
+      "3x All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 2001
+  },
+  {
+    "entryId": "scottie-pippen-bulls-1992-dynasty",
     "playerId": 28,
     "name": "Scottie Pippen",
     "number": 33,
@@ -270,89 +478,27 @@
       "SF",
       "PG"
     ],
-    "era": "1980s-1990s",
+    "era": "1980s-2000s",
     "team": "Bulls",
     "teams": [
-      "Bulls"
+      "Bulls",
+      "Rockets",
+      "Trail Blazers"
     ],
-    "rating": 89,
+    "rating": 93,
     "accolades": [
-      "6x Champion",
-      "Defensive POY"
+      "2x Champion",
+      "All-NBA",
+      "2x All-Star"
     ],
     "country": "USA",
-    "rings": 6,
-    "draftYear": null
+    "rings": 2,
+    "draftYear": null,
+    "season": 1992
   },
   {
-    "entryId": "george-mikan-lakers-dynasty",
-    "playerId": 40,
-    "name": "George Mikan",
-    "number": 99,
-    "positions": [
-      "C"
-    ],
-    "era": "1940s-1950s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers"
-    ],
-    "rating": 88,
-    "accolades": [
-      "5x Champion",
-      "Mr. Basketball"
-    ],
-    "country": "USA",
-    "rings": 5,
-    "draftYear": null
-  },
-  {
-    "entryId": "manu-ginobili-spurs-dynasty",
-    "playerId": 51,
-    "name": "Manu Ginobili",
-    "number": 20,
-    "positions": [
-      "SG"
-    ],
-    "era": "2000s-2010s",
-    "team": "Spurs",
-    "teams": [
-      "Spurs"
-    ],
-    "rating": 87,
-    "accolades": [
-      "4x Champion",
-      "Sixth Man of the Year"
-    ],
-    "country": "Argentina",
-    "rings": 4,
-    "draftYear": null
-  },
-  {
-    "entryId": "tony-parker-spurs-dynasty",
-    "playerId": 52,
-    "name": "Tony Parker",
-    "number": 9,
-    "positions": [
-      "PG"
-    ],
-    "era": "2000s-2010s",
-    "team": "Spurs",
-    "teams": [
-      "Spurs"
-    ],
-    "rating": 88,
-    "accolades": [
-      "4x Champion",
-      "Finals MVP"
-    ],
-    "country": "France",
-    "rings": 4,
-    "draftYear": null
-  },
-  {
-    "entryId": "draymond-green-warriors-dynasty",
-    "playerId": 321,
+    "entryId": "draymond-green-warriors-2015-dynasty",
+    "playerId": 62,
     "name": "Draymond Green",
     "number": 23,
     "positions": [
@@ -364,112 +510,66 @@
     "teams": [
       "Warriors"
     ],
-    "rating": 84,
+    "rating": 92,
     "accolades": [
-      "4x Champion",
-      "Defensive POY"
+      "Champion",
+      "All-Defense"
     ],
     "country": "USA",
-    "rings": 4,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 2015
   },
   {
-    "entryId": "klay-thompson-warriors-dynasty",
-    "playerId": 370,
-    "name": "Klay Thompson",
-    "number": 11,
+    "entryId": "kobe-bryant-lakers-2000-dynasty",
+    "playerId": 12,
+    "name": "Kobe Bryant",
+    "number": 8,
     "positions": [
       "SG"
     ],
-    "era": "2010s-2020s",
-    "team": "Warriors",
+    "era": "1990s-2010s",
+    "team": "Lakers",
     "teams": [
-      "Warriors",
-      "Mavericks"
+      "Lakers"
     ],
-    "rating": 88,
+    "rating": 92,
     "accolades": [
-      "4x Champion",
-      "Splash Brother"
+      "Champion",
+      "2x All-NBA",
+      "2x All-Star"
     ],
     "country": "USA",
-    "rings": 4,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 2000
   },
   {
-    "entryId": "dennis-rodman-bulls-dynasty",
-    "playerId": 183,
-    "name": "Dennis Rodman",
-    "number": 91,
+    "entryId": "manu-ginobili-spurs-2005-dynasty",
+    "playerId": 51,
+    "name": "Manu Ginobili",
+    "number": 20,
     "positions": [
-      "PF"
+      "SG",
+      "SF"
     ],
-    "era": "1980s-1990s",
-    "team": "Bulls",
+    "era": "2000s-2010s",
+    "team": "Spurs",
     "teams": [
-      "Bulls",
-      "Pistons",
       "Spurs"
     ],
-    "rating": 84,
+    "rating": 92,
     "accolades": [
-      "5x Champion",
-      "2x Defensive POY",
-      "7x Rebounding Champ"
+      "2x Champion",
+      "All-Star"
     ],
-    "country": "USA",
-    "rings": 5,
-    "draftYear": null
+    "country": "Argentina",
+    "rings": 2,
+    "draftYear": null,
+    "season": 2005
   },
   {
-    "entryId": "bob-cousy-celtics-dynasty",
-    "playerId": 257,
-    "name": "Bob Cousy",
-    "number": 14,
-    "positions": [
-      "PG"
-    ],
-    "era": "1950s-1960s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics"
-    ],
-    "rating": 87,
-    "accolades": [
-      "6x Champion",
-      "MVP",
-      "8x Assists Leader"
-    ],
-    "country": "USA",
-    "rings": 6,
-    "draftYear": null
-  },
-  {
-    "entryId": "john-havlicek-celtics-dynasty",
-    "playerId": 261,
-    "name": "John Havlicek",
-    "number": 17,
-    "positions": [
-      "SF",
-      "SG"
-    ],
-    "era": "1960s-1970s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics"
-    ],
-    "rating": 88,
-    "accolades": [
-      "8x Champion",
-      "Finals MVP",
-      "13x All-Star"
-    ],
-    "country": "USA",
-    "rings": 8,
-    "draftYear": null
-  },
-  {
-    "entryId": "sam-jones-celtics-dynasty",
+    "entryId": "sam-jones-celtics-1965-dynasty",
     "playerId": 263,
     "name": "Sam Jones",
     "number": 24,
@@ -481,66 +581,22 @@
     "teams": [
       "Celtics"
     ],
-    "rating": 82,
+    "rating": 92,
     "accolades": [
-      "10x Champion",
-      "5x All-Star"
+      "7x Champion",
+      "All-NBA",
+      "3x All-Star"
     ],
     "country": "USA",
-    "rings": 10,
-    "draftYear": null
+    "rings": 7,
+    "draftYear": null,
+    "season": 1965
   },
   {
-    "entryId": "kevin-mchale-celtics-dynasty",
-    "playerId": 266,
-    "name": "Kevin McHale",
-    "number": 32,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "1980s-1990s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics"
-    ],
-    "rating": 86,
-    "accolades": [
-      "3x Champion",
-      "2x Sixth Man of the Year"
-    ],
-    "country": "USA",
-    "rings": 3,
-    "draftYear": null
-  },
-  {
-    "entryId": "robert-parish-celtics-dynasty",
-    "playerId": 267,
-    "name": "Robert Parish",
-    "number": 0,
-    "positions": [
-      "C"
-    ],
-    "era": "1970s-1990s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
-      "Warriors"
-    ],
-    "rating": 84,
-    "accolades": [
-      "4x Champion",
-      "9x All-Star"
-    ],
-    "country": "USA",
-    "rings": 4,
-    "draftYear": null
-  },
-  {
-    "entryId": "bill-sharman-celtics-dynasty",
-    "playerId": 269,
-    "name": "Bill Sharman",
-    "number": 21,
+    "entryId": "sam-jones-celtics-1966-dynasty",
+    "playerId": 263,
+    "name": "Sam Jones",
+    "number": 24,
     "positions": [
       "SG"
     ],
@@ -549,17 +605,67 @@
     "teams": [
       "Celtics"
     ],
-    "rating": 81,
+    "rating": 92,
     "accolades": [
-      "4x Champion",
-      "7x Free-Throw Leader"
+      "8x Champion",
+      "2x All-NBA",
+      "4x All-Star"
     ],
     "country": "USA",
-    "rings": 4,
-    "draftYear": null
+    "rings": 8,
+    "draftYear": null,
+    "season": 1966
   },
   {
-    "entryId": "james-worthy-lakers-dynasty",
+    "entryId": "george-mikan-lakers-1949-dynasty",
+    "playerId": 40,
+    "name": "George Mikan",
+    "number": 99,
+    "positions": [
+      "C"
+    ],
+    "era": "1940s-1950s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "Champion",
+      "Scoring Champ",
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1949
+  },
+  {
+    "entryId": "george-mikan-lakers-1950-dynasty",
+    "playerId": 40,
+    "name": "George Mikan",
+    "number": 99,
+    "positions": [
+      "C"
+    ],
+    "era": "1940s-1950s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "2x Champion",
+      "2x Scoring Champ",
+      "2x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1950
+  },
+  {
+    "entryId": "james-worthy-lakers-1988-dynasty",
     "playerId": 272,
     "name": "James Worthy",
     "number": 42,
@@ -572,18 +678,122 @@
     "teams": [
       "Lakers"
     ],
-    "rating": 86,
+    "rating": 91,
     "accolades": [
       "3x Champion",
       "Finals MVP",
-      "Big Game James"
+      "3x All-Star"
     ],
     "country": "USA",
     "rings": 3,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1988
   },
   {
-    "entryId": "horace-grant-bulls-dynasty",
+    "entryId": "manu-ginobili-spurs-2007-dynasty",
+    "playerId": 51,
+    "name": "Manu Ginobili",
+    "number": 20,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 91,
+    "accolades": [
+      "3x Champion",
+      "All-Star"
+    ],
+    "country": "Argentina",
+    "rings": 3,
+    "draftYear": null,
+    "season": 2007
+  },
+  {
+    "entryId": "tony-parker-spurs-2007-dynasty",
+    "playerId": 52,
+    "name": "Tony Parker",
+    "number": 9,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Hornets"
+    ],
+    "rating": 91,
+    "accolades": [
+      "3x Champion",
+      "Finals MVP",
+      "2x All-Star"
+    ],
+    "country": "France",
+    "rings": 3,
+    "draftYear": null,
+    "season": 2007
+  },
+  {
+    "entryId": "andre-iguodala-warriors-2015-dynasty",
+    "playerId": 118,
+    "name": "Andre Iguodala",
+    "number": 9,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "76ers",
+      "Nuggets",
+      "Heat"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Champion",
+      "Finals MVP",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2015
+  },
+  {
+    "entryId": "george-mcginnis-pacers-1973-dynasty",
+    "playerId": 3793,
+    "name": "George McGinnis",
+    "number": 30,
+    "positions": [
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "76ers",
+      "Nuggets"
+    ],
+    "rating": 90,
+    "accolades": [
+      "2x Champion",
+      "All-ABA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 1973,
+    "season": 1973
+  },
+  {
+    "entryId": "horace-grant-bulls-1992-dynasty",
     "playerId": 361,
     "name": "Horace Grant",
     "number": 54,
@@ -595,24 +805,1120 @@
     "teams": [
       "Bulls",
       "Magic",
+      "SuperSonics",
       "Lakers"
     ],
-    "rating": 78,
+    "rating": 90,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1992
+  },
+  {
+    "entryId": "john-havlicek-celtics-1968-dynasty",
+    "playerId": 261,
+    "name": "John Havlicek",
+    "number": 17,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 90,
+    "accolades": [
+      "5x Champion",
+      "3x All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 5,
+    "draftYear": null,
+    "season": 1968
+  },
+  {
+    "entryId": "john-havlicek-celtics-1969-dynasty",
+    "playerId": 261,
+    "name": "John Havlicek",
+    "number": 17,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 90,
+    "accolades": [
+      "6x Champion",
+      "4x All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 6,
+    "draftYear": null,
+    "season": 1969
+  },
+  {
+    "entryId": "klay-thompson-warriors-2015-dynasty",
+    "playerId": 63,
+    "name": "Klay Thompson",
+    "number": 11,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Mavericks",
+      "Heat"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2015
+  },
+  {
+    "entryId": "byron-scott-lakers-1988-dynasty",
+    "playerId": 532,
+    "name": "Byron Scott",
+    "number": 4,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Pacers",
+      "Grizzlies"
+    ],
+    "rating": 89,
+    "accolades": [
+      "3x Champion"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1988
+  },
+  {
+    "entryId": "horace-grant-bulls-1991-dynasty",
+    "playerId": 361,
+    "name": "Horace Grant",
+    "number": 54,
+    "positions": [
+      "PF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Magic",
+      "SuperSonics",
+      "Lakers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1991
+  },
+  {
+    "entryId": "james-worthy-lakers-1987-dynasty",
+    "playerId": 272,
+    "name": "James Worthy",
+    "number": 42,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x Champion",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1987
+  },
+  {
+    "entryId": "michael-cooper-lakers-1987-dynasty",
+    "playerId": 613,
+    "name": "Michael Cooper",
+    "number": 21,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1970s-1990s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 89,
     "accolades": [
       "4x Champion",
-      "All-Defensive Team"
+      "DPOY",
+      "7x All-Defense"
     ],
     "country": "USA",
     "rings": 4,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1987
   },
   {
-    "entryId": "derek-fisher-lakers-dynasty",
+    "entryId": "roger-brown-pacers-1970-dynasty",
+    "playerId": 1527,
+    "name": "Roger Brown",
+    "number": 35,
+    "positions": [
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Stars"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "2x All-ABA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1970
+  },
+  {
+    "entryId": "tom-heinsohn-celtics-1962-dynasty",
+    "playerId": 329,
+    "name": "Tom Heinsohn",
+    "number": 15,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 89,
+    "accolades": [
+      "5x Champion",
+      "2x All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 5,
+    "draftYear": null,
+    "season": 1962
+  },
+  {
+    "entryId": "tom-heinsohn-celtics-1963-dynasty",
+    "playerId": 329,
+    "name": "Tom Heinsohn",
+    "number": 15,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 89,
+    "accolades": [
+      "6x Champion",
+      "3x All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 6,
+    "draftYear": null,
+    "season": 1963
+  },
+  {
+    "entryId": "bob-cousy-celtics-1961-dynasty",
+    "playerId": 257,
+    "name": "Bob Cousy",
+    "number": 14,
+    "positions": [
+      "PG"
+    ],
+    "era": "1950s-1970s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Royals"
+    ],
+    "rating": 88,
+    "accolades": [
+      "MVP",
+      "4x Champion",
+      "10x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 4,
+    "draftYear": null,
+    "season": 1961
+  },
+  {
+    "entryId": "kareem-abdul-jabbar-lakers-1987-dynasty",
+    "playerId": 3,
+    "name": "Kareem Abdul-Jabbar",
+    "number": 33,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Bucks"
+    ],
+    "rating": 88,
+    "accolades": [
+      "6x MVP",
+      "5x Champion",
+      "2x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 5,
+    "draftYear": null,
+    "season": 1987
+  },
+  {
+    "entryId": "klay-thompson-warriors-2017-dynasty",
+    "playerId": 63,
+    "name": "Klay Thompson",
+    "number": 11,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Mavericks",
+      "Heat"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x Champion",
+      "2x All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 2017
+  },
+  {
+    "entryId": "bill-sharman-celtics-1957-dynasty",
+    "playerId": 269,
+    "name": "Bill Sharman",
+    "number": 21,
+    "positions": [
+      "SG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Capitols"
+    ],
+    "rating": 87,
+    "accolades": [
+      "Champion",
+      "4x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1957
+  },
+  {
+    "entryId": "bill-sharman-celtics-1959-dynasty",
+    "playerId": 269,
+    "name": "Bill Sharman",
+    "number": 21,
+    "positions": [
+      "SG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Capitols"
+    ],
+    "rating": 87,
+    "accolades": [
+      "2x Champion",
+      "6x All-NBA",
+      "7x All-Star"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1959
+  },
+  {
+    "entryId": "bob-cousy-celtics-1957-dynasty",
+    "playerId": 257,
+    "name": "Bob Cousy",
+    "number": 14,
+    "positions": [
+      "PG"
+    ],
+    "era": "1950s-1970s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Royals"
+    ],
+    "rating": 87,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "6x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1957
+  },
+  {
+    "entryId": "bruce-bowen-spurs-2005-dynasty",
+    "playerId": 111,
+    "name": "Bruce Bowen",
+    "number": 12,
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Heat",
+      "Celtics"
+    ],
+    "rating": 87,
+    "accolades": [
+      "2x Champion",
+      "5x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 2005
+  },
+  {
+    "entryId": "david-robinson-spurs-2003-dynasty",
+    "playerId": 29,
+    "name": "David Robinson",
+    "number": 50,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 87,
+    "accolades": [
+      "MVP",
+      "2x Champion",
+      "DPOY"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 2003
+  },
+  {
+    "entryId": "mel-daniels-pacers-1970-dynasty",
+    "playerId": 1931,
+    "name": "Mel Daniels",
+    "number": 34,
+    "positions": [
+      "C"
+    ],
+    "era": "1960s-1970s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Muskies",
+      "Sounds",
+      "Nets"
+    ],
+    "rating": 87,
+    "accolades": [
+      "Champion",
+      "ABA MVP",
+      "3x All-ABA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1967,
+    "season": 1970
+  },
+  {
+    "entryId": "michael-cooper-lakers-1985-dynasty",
+    "playerId": 613,
+    "name": "Michael Cooper",
+    "number": 21,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1970s-1990s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 87,
+    "accolades": [
+      "3x Champion",
+      "5x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1985
+  },
+  {
+    "entryId": "robert-horry-lakers-2002-dynasty",
+    "playerId": 112,
+    "name": "Robert Horry",
+    "number": 5,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Rockets",
+      "Spurs"
+    ],
+    "rating": 87,
+    "accolades": [
+      "5x Champion"
+    ],
+    "country": "USA",
+    "rings": 5,
+    "draftYear": null,
+    "season": 2002
+  },
+  {
+    "entryId": "vern-mikkelsen-lakers-1952-dynasty",
+    "playerId": 3889,
+    "name": "Vern Mikkelsen",
+    "number": 19,
+    "positions": [
+      "PF"
+    ],
+    "era": "1950s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 87,
+    "accolades": [
+      "2x Champion",
+      "2x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1952
+  },
+  {
+    "entryId": "andrew-bogut-warriors-2015-dynasty",
+    "playerId": 518,
+    "name": "Andrew Bogut",
+    "number": 12,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Bucks",
+      "Mavericks",
+      "Lakers"
+    ],
+    "rating": 86,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "All-Defense"
+    ],
+    "country": "Australia",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2015
+  },
+  {
+    "entryId": "bailey-howell-celtics-1968-dynasty",
+    "playerId": 325,
+    "name": "Bailey Howell",
+    "number": 18,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Pistons",
+      "Bullets",
+      "76ers"
+    ],
+    "rating": 86,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1968
+  },
+  {
+    "entryId": "bailey-howell-celtics-1969-dynasty",
+    "playerId": 325,
+    "name": "Bailey Howell",
+    "number": 18,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Pistons",
+      "Bullets",
+      "76ers"
+    ],
+    "rating": 86,
+    "accolades": [
+      "2x Champion",
+      "All-NBA",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1969
+  },
+  {
+    "entryId": "bruce-bowen-spurs-2003-dynasty",
+    "playerId": 111,
+    "name": "Bruce Bowen",
+    "number": 12,
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Heat",
+      "Celtics"
+    ],
+    "rating": 86,
+    "accolades": [
+      "Champion",
+      "3x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2003
+  },
+  {
+    "entryId": "don-nelson-celtics-1969-dynasty",
+    "playerId": 559,
+    "name": "Don Nelson",
+    "number": 19,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Zephyrs",
+      "Lakers"
+    ],
+    "rating": 86,
+    "accolades": [
+      "3x Champion"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1969
+  },
+  {
+    "entryId": "ron-harper-bulls-1998-dynasty",
+    "playerId": 640,
+    "name": "Ron Harper",
+    "number": 9,
+    "positions": [
+      "PG",
+      "SG",
+      "SF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Cavaliers",
+      "Clippers",
+      "Lakers"
+    ],
+    "rating": 86,
+    "accolades": [
+      "3x Champion"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1998
+  },
+  {
+    "entryId": "tom-sanders-celtics-1965-dynasty",
+    "playerId": 4746,
+    "name": "Tom Sanders",
+    "number": 16,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 86,
+    "accolades": [
+      "5x Champion"
+    ],
+    "country": "USA",
+    "rings": 5,
+    "draftYear": 1960,
+    "season": 1965
+  },
+  {
+    "entryId": "toni-kukoc-bulls-1996-dynasty",
+    "playerId": 194,
+    "name": "Toni Kukoc",
+    "number": 7,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "76ers",
+      "Hawks",
+      "Bucks"
+    ],
+    "rating": 86,
+    "accolades": [
+      "Champion",
+      "Sixth Man of the Year"
+    ],
+    "country": "Croatia",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1996
+  },
+  {
+    "entryId": "toni-kukoc-bulls-1997-dynasty",
+    "playerId": 194,
+    "name": "Toni Kukoc",
+    "number": 7,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "76ers",
+      "Hawks",
+      "Bucks"
+    ],
+    "rating": 86,
+    "accolades": [
+      "2x Champion",
+      "Sixth Man of the Year"
+    ],
+    "country": "Croatia",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1997
+  },
+  {
+    "entryId": "tony-parker-spurs-2005-dynasty",
+    "playerId": 52,
+    "name": "Tony Parker",
+    "number": 9,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Hornets"
+    ],
+    "rating": 86,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "France",
+    "rings": 2,
+    "draftYear": null,
+    "season": 2005
+  },
+  {
+    "entryId": "vern-mikkelsen-lakers-1953-dynasty",
+    "playerId": 3889,
+    "name": "Vern Mikkelsen",
+    "number": 19,
+    "positions": [
+      "PF"
+    ],
+    "era": "1950s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 86,
+    "accolades": [
+      "3x Champion",
+      "3x All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1953
+  },
+  {
+    "entryId": "andre-iguodala-warriors-2017-dynasty",
+    "playerId": 118,
+    "name": "Andre Iguodala",
+    "number": 9,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "76ers",
+      "Nuggets",
+      "Heat"
+    ],
+    "rating": 85,
+    "accolades": [
+      "2x Champion",
+      "Finals MVP",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 2017
+  },
+  {
+    "entryId": "byron-scott-lakers-1987-dynasty",
+    "playerId": 532,
+    "name": "Byron Scott",
+    "number": 4,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Pacers",
+      "Grizzlies"
+    ],
+    "rating": 85,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1987
+  },
+  {
+    "entryId": "dennis-rodman-bulls-1996-dynasty",
+    "playerId": 183,
+    "name": "Dennis Rodman",
+    "number": 91,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Pistons",
+      "Spurs",
+      "Lakers",
+      "Mavericks"
+    ],
+    "rating": 85,
+    "accolades": [
+      "3x Champion",
+      "2x DPOY",
+      "2x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1996
+  },
+  {
+    "entryId": "don-nelson-celtics-1966-dynasty",
+    "playerId": 559,
+    "name": "Don Nelson",
+    "number": 19,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Zephyrs",
+      "Lakers"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1966
+  },
+  {
+    "entryId": "larry-siegfried-celtics-1966-dynasty",
+    "playerId": 4887,
+    "name": "Larry Siegfried",
+    "number": 20,
+    "positions": [
+      "PG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Rockets"
+    ],
+    "rating": 85,
+    "accolades": [
+      "3x Champion"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": 1961,
+    "season": 1966
+  },
+  {
+    "entryId": "mel-daniels-pacers-1973-dynasty",
+    "playerId": 1931,
+    "name": "Mel Daniels",
+    "number": 34,
+    "positions": [
+      "C"
+    ],
+    "era": "1960s-1970s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Muskies",
+      "Sounds",
+      "Nets"
+    ],
+    "rating": 85,
+    "accolades": [
+      "3x Champion",
+      "2x ABA MVP",
+      "5x All-ABA"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": 1967,
+    "season": 1973
+  },
+  {
+    "entryId": "robert-horry-lakers-2000-dynasty",
+    "playerId": 112,
+    "name": "Robert Horry",
+    "number": 5,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Rockets",
+      "Spurs"
+    ],
+    "rating": 85,
+    "accolades": [
+      "3x Champion"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 2000
+  },
+  {
+    "entryId": "ron-harper-bulls-1996-dynasty",
+    "playerId": 640,
+    "name": "Ron Harper",
+    "number": 9,
+    "positions": [
+      "PG",
+      "SG",
+      "SF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Cavaliers",
+      "Clippers",
+      "Lakers"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1996
+  },
+  {
+    "entryId": "steve-kerr-bulls-1996-dynasty",
+    "playerId": 653,
+    "name": "Steve Kerr",
+    "number": 25,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Suns",
+      "Cavaliers",
+      "Magic",
+      "Spurs",
+      "Trail Blazers"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1996
+  },
+  {
+    "entryId": "tom-sanders-celtics-1966-dynasty",
+    "playerId": 4746,
+    "name": "Tom Sanders",
+    "number": 16,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 85,
+    "accolades": [
+      "6x Champion"
+    ],
+    "country": "USA",
+    "rings": 6,
+    "draftYear": 1960,
+    "season": 1966
+  },
+  {
+    "entryId": "derek-fisher-lakers-2002-dynasty",
     "playerId": 403,
     "name": "Derek Fisher",
     "number": 2,
     "positions": [
-      "PG"
+      "PG",
+      "SG"
     ],
     "era": "1990s-2010s",
     "team": "Lakers",
@@ -622,46 +1928,160 @@
       "Jazz",
       "Thunder"
     ],
-    "rating": 76,
+    "rating": 84,
     "accolades": [
-      "5x Champion",
-      "0.4 seconds",
-      "Clutch"
-    ],
-    "country": "USA",
-    "rings": 5,
-    "draftYear": null
-  },
-  {
-    "entryId": "udonis-haslem-heat-dynasty",
-    "playerId": 404,
-    "name": "Udonis Haslem",
-    "number": 40,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "2000s-2020s",
-    "team": "Heat",
-    "teams": [
-      "Heat"
-    ],
-    "rating": 72,
-    "accolades": [
-      "3x Champion",
-      "Heat lifer",
-      "Mr. 305",
-      "20 NBA seasons"
+      "3x Champion"
     ],
     "country": "USA",
     "rings": 3,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2002
   },
   {
-    "entryId": "b-j-armstrong-bulls-dynasty",
-    "playerId": 469,
-    "name": "B.J. Armstrong",
-    "number": 10,
+    "entryId": "frank-ramsey-celtics-1962-dynasty",
+    "playerId": 4496,
+    "name": "Frank Ramsey",
+    "number": 23,
+    "positions": [
+      "SG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 84,
+    "accolades": [
+      "5x Champion"
+    ],
+    "country": "USA",
+    "rings": 5,
+    "draftYear": 1953,
+    "season": 1962
+  },
+  {
+    "entryId": "jim-pollard-lakers-1949-dynasty",
+    "playerId": 4403,
+    "name": "Jim Pollard",
+    "number": 17,
+    "positions": [
+      "SF"
+    ],
+    "era": "1940s-1950s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Champion",
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1949
+  },
+  {
+    "entryId": "jim-pollard-lakers-1952-dynasty",
+    "playerId": 4403,
+    "name": "Jim Pollard",
+    "number": 17,
+    "positions": [
+      "SF"
+    ],
+    "era": "1940s-1950s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 84,
+    "accolades": [
+      "3x Champion",
+      "3x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1952
+  },
+  {
+    "entryId": "k-c-jones-celtics-1965-dynasty",
+    "playerId": 326,
+    "name": "K.C. Jones",
+    "number": 25,
+    "positions": [
+      "PG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 84,
+    "accolades": [
+      "7x Champion"
+    ],
+    "country": "USA",
+    "rings": 7,
+    "draftYear": null,
+    "season": 1965
+  },
+  {
+    "entryId": "mel-counts-celtics-1966-dynasty",
+    "playerId": 1857,
+    "name": "Mel Counts",
+    "number": 11,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Lakers",
+      "Suns",
+      "Jazz"
+    ],
+    "rating": 84,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 1964,
+    "season": 1966
+  },
+  {
+    "entryId": "rick-fox-lakers-2001-dynasty",
+    "playerId": 2375,
+    "name": "Rick Fox",
+    "number": 17,
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Celtics"
+    ],
+    "rating": 84,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "Canada",
+    "rings": 2,
+    "draftYear": 1991,
+    "season": 2001
+  },
+  {
+    "entryId": "steve-kerr-bulls-1997-dynasty",
+    "playerId": 653,
+    "name": "Steve Kerr",
+    "number": 25,
     "positions": [
       "PG",
       "SG"
@@ -670,249 +2090,1006 @@
     "team": "Bulls",
     "teams": [
       "Bulls",
-      "Warriors",
-      "Hornets",
-      "Magic",
-      "Heat"
-    ],
-    "rating": 74,
-    "accolades": [
-      "3x Champion",
-      "All-Star",
-      "Jordan's PG"
-    ],
-    "country": "USA",
-    "rings": 3,
-    "draftYear": null
-  },
-  {
-    "entryId": "luc-longley-timberwolves-dynasty",
-    "playerId": 471,
-    "name": "Luc Longley",
-    "number": 13,
-    "positions": [
-      "C"
-    ],
-    "era": "1990s-2000s",
-    "team": "Timberwolves",
-    "teams": [
-      "Timberwolves",
-      "Bulls",
-      "Suns"
-    ],
-    "rating": 72,
-    "accolades": [
-      "3x Champion",
-      "First Australian in NBA",
-      "Jordan's center"
-    ],
-    "country": "Australia",
-    "rings": 3,
-    "draftYear": null
-  },
-  {
-    "entryId": "javale-mcgee-wizards-dynasty",
-    "playerId": 507,
-    "name": "JaVale McGee",
-    "number": 34,
-    "positions": [
-      "C"
-    ],
-    "era": "2000s-2020s",
-    "team": "Wizards",
-    "teams": [
-      "Wizards",
-      "Nuggets",
-      "Mavericks",
-      "Warriors",
-      "Lakers",
-      "Cavaliers",
       "Suns",
-      "Kings"
+      "Cavaliers",
+      "Magic",
+      "Spurs",
+      "Trail Blazers"
     ],
-    "rating": 73,
+    "rating": 84,
     "accolades": [
-      "3x Champion",
-      "Shaqtin' MVP",
-      "From meme to ring collector"
+      "2x Champion"
     ],
     "country": "USA",
-    "rings": 3,
-    "draftYear": null
+    "rings": 2,
+    "draftYear": null,
+    "season": 1997
   },
   {
-    "entryId": "kevon-looney-warriors-dynasty",
-    "playerId": 412,
-    "name": "Kevon Looney",
-    "number": 5,
+    "entryId": "a-c-green-lakers-1987-dynasty",
+    "playerId": 2586,
+    "name": "A.C. Green",
+    "number": 45,
     "positions": [
-      "PF",
-      "C"
+      "PF"
     ],
-    "era": "2010s-2020s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors"
-    ],
-    "rating": 74,
-    "accolades": [
-      "4x Champion",
-      "Warriors lifer",
-      "22-rebound Finals game"
-    ],
-    "country": "USA",
-    "rings": 4,
-    "draftYear": null
-  },
-  {
-    "playerId": 12,
-    "name": "Kobe Bryant",
-    "number": 24,
-    "positions": [
-      "SG"
-    ],
-    "era": "1990s-2000s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers"
-    ],
-    "accolades": [
-      "3x Champion",
-      "All-Star",
-      "Scoring Champ"
-    ],
-    "country": "USA",
-    "rings": 5,
-    "draftYear": 1996,
-    "entryId": "kobe-bryant-8-dynasty",
-    "rating": 95
-  },
-  {
-    "playerId": 2,
-    "name": "LeBron James",
-    "number": 6,
-    "positions": [
-      "SF",
-      "PF",
-      "PG"
-    ],
-    "era": "2010s",
-    "team": "Heat",
-    "teams": [
-      "Heat"
-    ],
-    "accolades": [
-      "2x Champion",
-      "2x Finals MVP",
-      "4x MVP"
-    ],
-    "country": "USA",
-    "rings": 4,
-    "draftYear": 2003,
-    "entryId": "lebron-james-heat-dynasty",
-    "rating": 98
-  },
-  {
-    "entryId": "byron-scott-lakers-dynasty",
-    "playerId": 545,
-    "name": "Byron Scott",
-    "number": 4,
-    "positions": [
-      "SG"
-    ],
-    "era": "1980s",
+    "era": "1980s-2000s",
     "team": "Lakers",
     "teams": [
       "Lakers",
-      "Pacers"
-    ],
-    "rating": 80,
-    "accolades": [
-      "3x Champion"
-    ],
-    "country": "USA",
-    "rings": 3,
-    "draftYear": null
-  },
-  {
-    "entryId": "andre-iguodala-warriors-dynasty",
-    "playerId": 118,
-    "name": "Andre Iguodala",
-    "number": 9,
-    "positions": [
-      "SF",
-      "SG"
-    ],
-    "era": "2010s",
-    "team": "Warriors",
-    "teams": [
-      "76ers",
-      "Nuggets",
-      "Warriors",
+      "Suns",
+      "Mavericks",
       "Heat"
     ],
-    "rating": 80,
+    "rating": 83,
     "accolades": [
-      "4x Champion",
-      "Finals MVP"
+      "Champion"
     ],
     "country": "USA",
-    "rings": 4,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": 1985,
+    "season": 1987
   },
   {
-    "entryId": "danny-green-spurs-dynasty",
-    "playerId": 113,
-    "name": "Danny Green",
-    "number": 14,
+    "entryId": "a-c-green-lakers-1988-dynasty",
+    "playerId": 2586,
+    "name": "A.C. Green",
+    "number": 45,
+    "positions": [
+      "PF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Suns",
+      "Mavericks",
+      "Heat"
+    ],
+    "rating": 83,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 1985,
+    "season": 1988
+  },
+  {
+    "entryId": "brent-barry-spurs-2005-dynasty",
+    "playerId": 492,
+    "name": "Brent Barry",
+    "number": 17,
     "positions": [
       "SG",
       "SF"
     ],
-    "era": "2010s",
+    "era": "1990s-2000s",
     "team": "Spurs",
     "teams": [
-      "Cavaliers",
       "Spurs",
-      "Raptors",
-      "Lakers",
-      "76ers"
+      "Clippers",
+      "Bulls",
+      "SuperSonics",
+      "Rockets"
     ],
-    "rating": 76,
+    "rating": 83,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2005
+  },
+  {
+    "entryId": "brent-barry-spurs-2007-dynasty",
+    "playerId": 492,
+    "name": "Brent Barry",
+    "number": 17,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Clippers",
+      "Bulls",
+      "SuperSonics",
+      "Rockets"
+    ],
+    "rating": 83,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 2007
+  },
+  {
+    "entryId": "dennis-rodman-bulls-1997-dynasty",
+    "playerId": 183,
+    "name": "Dennis Rodman",
+    "number": 91,
+    "positions": [
+      "PF",
+      "C",
+      "SF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Pistons",
+      "Spurs",
+      "Lakers",
+      "Mavericks"
+    ],
+    "rating": 83,
+    "accolades": [
+      "4x Champion",
+      "2x DPOY",
+      "2x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 4,
+    "draftYear": null,
+    "season": 1997
+  },
+  {
+    "entryId": "derek-fisher-lakers-2001-dynasty",
+    "playerId": 403,
+    "name": "Derek Fisher",
+    "number": 2,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Warriors",
+      "Jazz",
+      "Thunder"
+    ],
+    "rating": 83,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 2001
+  },
+  {
+    "entryId": "frank-ramsey-celtics-1959-dynasty",
+    "playerId": 4496,
+    "name": "Frank Ramsey",
+    "number": 23,
+    "positions": [
+      "SG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 83,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 1953,
+    "season": 1959
+  },
+  {
+    "entryId": "glen-rice-lakers-2000-dynasty",
+    "playerId": 103,
+    "name": "Glen Rice",
+    "number": 41,
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Heat",
+      "Hornets",
+      "Knicks",
+      "Rockets",
+      "Clippers"
+    ],
+    "rating": 83,
+    "accolades": [
+      "Champion",
+      "2x All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2000
+  },
+  {
+    "entryId": "larry-siegfried-celtics-1968-dynasty",
+    "playerId": 4887,
+    "name": "Larry Siegfried",
+    "number": 20,
+    "positions": [
+      "PG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Rockets"
+    ],
+    "rating": 83,
+    "accolades": [
+      "4x Champion"
+    ],
+    "country": "USA",
+    "rings": 4,
+    "draftYear": 1961,
+    "season": 1968
+  },
+  {
+    "entryId": "willie-naulls-celtics-1964-dynasty",
+    "playerId": 4070,
+    "name": "Willie Naulls",
+    "number": 12,
+    "positions": [
+      "SF"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Hawks",
+      "Knicks",
+      "Warriors"
+    ],
+    "rating": 83,
+    "accolades": [
+      "Champion",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1956,
+    "season": 1964
+  },
+  {
+    "entryId": "b-j-armstrong-bulls-1993-dynasty",
+    "playerId": 469,
+    "name": "B.J. Armstrong",
+    "number": 10,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Warriors",
+      "Hornets"
+    ],
+    "rating": 82,
     "accolades": [
       "3x Champion"
     ],
     "country": "USA",
     "rings": 3,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1993
   },
   {
-    "entryId": "kc-jones-celtics-dynasty",
+    "entryId": "herm-schaefer-lakers-1949-dynasty",
+    "playerId": 4774,
+    "name": "Herm Schaefer",
+    "number": 24,
+    "positions": [
+      "SF"
+    ],
+    "era": "1940s-1950s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 82,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1949
+  },
+  {
+    "entryId": "k-c-jones-celtics-1964-dynasty",
     "playerId": 326,
     "name": "K.C. Jones",
     "number": 25,
     "positions": [
       "PG"
     ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 82,
+    "accolades": [
+      "6x Champion"
+    ],
+    "country": "USA",
+    "rings": 6,
+    "draftYear": null,
+    "season": 1964
+  },
+  {
+    "entryId": "willie-naulls-celtics-1965-dynasty",
+    "playerId": 4070,
+    "name": "Willie Naulls",
+    "number": 12,
+    "positions": [
+      "SF"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Hawks",
+      "Knicks",
+      "Warriors"
+    ],
+    "rating": 82,
+    "accolades": [
+      "2x Champion",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 1956,
+    "season": 1965
+  },
+  {
+    "entryId": "clyde-lovellette-lakers-1954-dynasty",
+    "playerId": 3585,
+    "name": "Clyde Lovellette",
+    "number": 34,
+    "positions": [
+      "C"
+    ],
+    "era": "1950s-1960s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Royals",
+      "Hawks",
+      "Celtics"
+    ],
+    "rating": 81,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1952,
+    "season": 1954
+  },
+  {
+    "entryId": "clyde-lovellette-celtics-1964-dynasty",
+    "playerId": 3585,
+    "name": "Clyde Lovellette",
+    "number": 34,
+    "positions": [
+      "C"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Lakers",
+      "Royals",
+      "Hawks"
+    ],
+    "rating": 81,
+    "accolades": [
+      "3x Champion",
+      "All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": 1952,
+    "season": 1964
+  },
+  {
+    "entryId": "mel-counts-celtics-1965-dynasty",
+    "playerId": 1857,
+    "name": "Mel Counts",
+    "number": 11,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Lakers",
+      "Suns",
+      "Jazz"
+    ],
+    "rating": 81,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1964,
+    "season": 1965
+  },
+  {
+    "entryId": "ron-bonham-celtics-1965-dynasty",
+    "playerId": 1372,
+    "name": "Ron Bonham",
+    "number": 21,
+    "positions": [
+      "SF",
+      "SG"
+    ],
     "era": "1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Pacers"
+    ],
+    "rating": 81,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1964,
+    "season": 1965
+  },
+  {
+    "entryId": "stephen-jackson-spurs-2003-dynasty",
+    "playerId": 651,
+    "name": "Stephen Jackson",
+    "number": 3,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Nets",
+      "Hawks",
+      "Pacers",
+      "Warriors",
+      "Bobcats",
+      "Clippers"
+    ],
+    "rating": 81,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2003
+  },
+  {
+    "entryId": "bob-netolicky-pacers-1970-dynasty",
+    "playerId": 4097,
+    "name": "Bob Netolicky",
+    "number": 24,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1960s-1970s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Chaparrals"
+    ],
+    "rating": 80,
+    "accolades": [
+      "Champion",
+      "All-ABA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1967,
+    "season": 1970
+  },
+  {
+    "entryId": "herm-schaefer-lakers-1950-dynasty",
+    "playerId": 4774,
+    "name": "Herm Schaefer",
+    "number": 10,
+    "positions": [
+      "SF"
+    ],
+    "era": "1940s-1950s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 80,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1950
+  },
+  {
+    "entryId": "roger-brown-pacers-1972-dynasty",
+    "playerId": 1527,
+    "name": "Roger Brown",
+    "number": 35,
+    "positions": [
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Stars"
+    ],
+    "rating": 80,
+    "accolades": [
+      "2x Champion",
+      "3x All-ABA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1972
+  },
+  {
+    "entryId": "slater-martin-lakers-1953-dynasty",
+    "playerId": 3701,
+    "name": "Slater Martin",
+    "number": 22,
+    "positions": [
+      "PG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Hawks"
+    ],
+    "rating": 80,
+    "accolades": [
+      "3x Champion",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1953
+  },
+  {
+    "entryId": "arnie-risen-celtics-1957-dynasty",
+    "playerId": 4597,
+    "name": "Arnie Risen",
+    "number": 19,
+    "positions": [
+      "C"
+    ],
+    "era": "1940s-1950s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Royals"
+    ],
+    "rating": 79,
+    "accolades": [
+      "2x Champion",
+      "All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1957
+  },
+  {
+    "entryId": "harrison-barnes-warriors-2015-dynasty",
+    "playerId": 155,
+    "name": "Harrison Barnes",
+    "number": 40,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Mavericks",
+      "Kings",
+      "Spurs"
+    ],
+    "rating": 79,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2015
+  },
+  {
+    "entryId": "john-paxson-bulls-1991-dynasty",
+    "playerId": 4309,
+    "name": "John Paxson",
+    "number": 5,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Spurs"
+    ],
+    "rating": 79,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1983,
+    "season": 1991
+  },
+  {
+    "entryId": "jordan-bell-warriors-2018-dynasty",
+    "playerId": 1274,
+    "name": "Jordan Bell",
+    "number": 2,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Timberwolves",
+      "Wizards",
+      "Bulls"
+    ],
+    "rating": 79,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2017,
+    "season": 2018
+  },
+  {
+    "entryId": "rick-fox-lakers-2002-dynasty",
+    "playerId": 2375,
+    "name": "Rick Fox",
+    "number": 17,
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Celtics"
+    ],
+    "rating": 79,
+    "accolades": [
+      "3x Champion"
+    ],
+    "country": "Canada",
+    "rings": 3,
+    "draftYear": 1991,
+    "season": 2002
+  },
+  {
+    "entryId": "scott-burrell-bulls-1998-dynasty",
+    "playerId": 1580,
+    "name": "Scott Burrell",
+    "number": 24,
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Hornets",
+      "Nets"
+    ],
+    "rating": 79,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1993,
+    "season": 1998
+  },
+  {
+    "entryId": "slater-martin-lakers-1954-dynasty",
+    "playerId": 3701,
+    "name": "Slater Martin",
+    "number": 22,
+    "positions": [
+      "PG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Hawks"
+    ],
+    "rating": 79,
+    "accolades": [
+      "4x Champion",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 4,
+    "draftYear": null,
+    "season": 1954
+  },
+  {
+    "entryId": "zaza-pachulia-warriors-2017-dynasty",
+    "playerId": 4250,
+    "name": "Zaza Pachulia",
+    "number": 27,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Magic",
+      "Bucks",
+      "Hawks",
+      "Mavericks",
+      "Pistons"
+    ],
+    "rating": 79,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "Georgia",
+    "rings": 1,
+    "draftYear": 2003,
+    "season": 2017
+  },
+  {
+    "entryId": "bennie-swain-celtics-1959-dynasty",
+    "playerId": 5134,
+    "name": "Bennie Swain",
+    "number": 16,
+    "positions": [
+      "PF"
+    ],
+    "era": "1950s",
     "team": "Celtics",
     "teams": [
       "Celtics"
     ],
     "rating": 78,
     "accolades": [
-      "8x Champion",
-      "HOF"
+      "Champion"
     ],
     "country": "USA",
-    "rings": 8,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": 1958,
+    "season": 1959
   },
   {
-    "entryId": "tom-heinsohn-celtics-dynasty",
-    "playerId": 329,
-    "name": "Tom Heinsohn",
-    "number": 15,
+    "entryId": "david-west-warriors-2017-dynasty",
+    "playerId": 121,
+    "name": "David West",
+    "number": 3,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Hornets",
+      "Pacers",
+      "Spurs"
+    ],
+    "rating": 78,
+    "accolades": [
+      "Champion",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2017
+  },
+  {
+    "entryId": "david-west-warriors-2018-dynasty",
+    "playerId": 121,
+    "name": "David West",
+    "number": 3,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Hornets",
+      "Pacers",
+      "Spurs"
+    ],
+    "rating": 78,
+    "accolades": [
+      "2x Champion",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 2018
+  },
+  {
+    "entryId": "devean-george-lakers-2002-dynasty",
+    "playerId": 2476,
+    "name": "Devean George",
+    "number": 3,
+    "positions": [
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Mavericks",
+      "Warriors"
+    ],
+    "rating": 78,
+    "accolades": [
+      "3x Champion"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": 1999,
+    "season": 2002
+  },
+  {
+    "entryId": "freddie-lewis-pacers-1972-dynasty",
+    "playerId": 3526,
+    "name": "Freddie Lewis",
+    "number": 14,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Royals",
+      "Spirits"
+    ],
+    "rating": 78,
+    "accolades": [
+      "2x Champion",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 1966,
+    "season": 1972
+  },
+  {
+    "entryId": "gene-conley-celtics-1961-dynasty",
+    "playerId": 1807,
+    "name": "Gene Conley",
+    "number": 17,
+    "positions": [
+      "PF"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Knicks"
+    ],
+    "rating": 78,
+    "accolades": [
+      "3x Champion"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": 1952,
+    "season": 1961
+  },
+  {
+    "entryId": "jim-barnes-celtics-1969-dynasty",
+    "playerId": 1201,
+    "name": "Jim Barnes",
+    "number": 28,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Knicks",
+      "Bullets",
+      "Lakers",
+      "Bulls"
+    ],
+    "rating": 78,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1964,
+    "season": 1969
+  },
+  {
+    "entryId": "john-paxson-bulls-1992-dynasty",
+    "playerId": 4309,
+    "name": "John Paxson",
+    "number": 5,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Spurs"
+    ],
+    "rating": 78,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 1983,
+    "season": 1992
+  },
+  {
+    "entryId": "john-thompson-celtics-1965-dynasty",
+    "playerId": 5238,
+    "name": "John Thompson",
+    "number": 18,
     "positions": [
       "PF"
     ],
@@ -921,62 +3098,1977 @@
     "teams": [
       "Celtics"
     ],
-    "rating": 82,
+    "rating": 78,
     "accolades": [
-      "8x Champion",
-      "ROY",
-      "HOF"
+      "Champion"
     ],
     "country": "USA",
-    "rings": 8,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": 1964,
+    "season": 1965
   },
   {
-    "entryId": "ron-harper-bulls-dynasty",
-    "playerId": 550,
-    "name": "Ron Harper",
-    "number": 9,
+    "entryId": "rasho-nesterovi-spurs-2005-dynasty",
+    "playerId": 4096,
+    "name": "Rasho Nesterović",
+    "number": 8,
     "positions": [
-      "SG",
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Timberwolves",
+      "Raptors",
+      "Pacers"
+    ],
+    "rating": 78,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "Slovenia",
+    "rings": 1,
+    "draftYear": 1998,
+    "season": 2005
+  },
+  {
+    "entryId": "b-j-armstrong-bulls-1991-dynasty",
+    "playerId": 469,
+    "name": "B.J. Armstrong",
+    "number": 10,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Warriors",
+      "Hornets"
+    ],
+    "rating": 77,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1991
+  },
+  {
+    "entryId": "dan-swartz-celtics-1963-dynasty",
+    "playerId": 5138,
+    "name": "Dan Swartz",
+    "number": 12,
+    "positions": [
+      "SF"
+    ],
+    "era": "1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 77,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1956,
+    "season": 1963
+  },
+  {
+    "entryId": "dick-hemric-celtics-1957-dynasty",
+    "playerId": 2798,
+    "name": "Dick Hemric",
+    "number": 20,
+    "positions": [
+      "PF"
+    ],
+    "era": "1950s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 77,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1955,
+    "season": 1957
+  },
+  {
+    "entryId": "gene-conley-celtics-1960-dynasty",
+    "playerId": 1807,
+    "name": "Gene Conley",
+    "number": 17,
+    "positions": [
+      "PF"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Knicks"
+    ],
+    "rating": 77,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 1952,
+    "season": 1960
+  },
+  {
+    "entryId": "jack-nichols-celtics-1957-dynasty",
+    "playerId": 4116,
+    "name": "Jack Nichols",
+    "number": 16,
+    "positions": [
+      "PF"
+    ],
+    "era": "1940s-1950s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Capitols",
+      "Blackhawks",
+      "Hawks"
+    ],
+    "rating": 77,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1948,
+    "season": 1957
+  },
+  {
+    "entryId": "kurt-rambis-lakers-1985-dynasty",
+    "playerId": 4493,
+    "name": "Kurt Rambis",
+    "number": 31,
+    "positions": [
+      "PF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Hornets",
+      "Suns",
+      "Kings"
+    ],
+    "rating": 77,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 1980,
+    "season": 1985
+  },
+  {
+    "entryId": "michael-finley-spurs-2007-dynasty",
+    "playerId": 502,
+    "name": "Michael Finley",
+    "number": 4,
+    "positions": [
+      "SF",
+      "PF",
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Suns",
+      "Mavericks",
+      "Celtics"
+    ],
+    "rating": 77,
+    "accolades": [
+      "Champion",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2007
+  },
+  {
+    "entryId": "gene-guarilia-celtics-1962-dynasty",
+    "playerId": 2638,
+    "name": "Gene Guarilia",
+    "number": 20,
+    "positions": [
+      "SF"
+    ],
+    "era": "1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 76,
+    "accolades": [
+      "3x Champion"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": 1959,
+    "season": 1962
+  },
+  {
+    "entryId": "kurt-rambis-lakers-1987-dynasty",
+    "playerId": 4493,
+    "name": "Kurt Rambis",
+    "number": 31,
+    "positions": [
+      "PF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Hornets",
+      "Suns",
+      "Kings"
+    ],
+    "rating": 76,
+    "accolades": [
+      "3x Champion"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": 1980,
+    "season": 1987
+  },
+  {
+    "entryId": "lew-hitch-lakers-1952-dynasty",
+    "playerId": 2875,
+    "name": "Lew Hitch",
+    "number": 11,
+    "positions": [
+      "PF"
+    ],
+    "era": "1950s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Hawks",
+      "Royals"
+    ],
+    "rating": 76,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1951,
+    "season": 1952
+  },
+  {
+    "entryId": "luc-longley-bulls-1998-dynasty",
+    "playerId": 471,
+    "name": "Luc Longley",
+    "number": 13,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Timberwolves",
+      "Suns",
+      "Knicks"
+    ],
+    "rating": 76,
+    "accolades": [
+      "3x Champion"
+    ],
+    "country": "Australia",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1998
+  },
+  {
+    "entryId": "malik-rose-spurs-2003-dynasty",
+    "playerId": 4672,
+    "name": "Malik Rose",
+    "number": 31,
+    "positions": [
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Hornets",
+      "Knicks",
+      "Thunder"
+    ],
+    "rating": 76,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 1996,
+    "season": 2003
+  },
+  {
+    "entryId": "david-lee-warriors-2015-dynasty",
+    "playerId": 3489,
+    "name": "David Lee",
+    "number": 10,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Knicks",
+      "Mavericks",
+      "Spurs"
+    ],
+    "rating": 75,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2005,
+    "season": 2015
+  },
+  {
+    "entryId": "javale-mcgee-warriors-2017-dynasty",
+    "playerId": 507,
+    "name": "JaVale McGee",
+    "number": 1,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Wizards",
+      "Nuggets",
+      "Mavericks",
+      "Lakers",
+      "Cavaliers",
+      "Suns",
+      "Kings"
+    ],
+    "rating": 75,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2017
+  },
+  {
+    "entryId": "jud-buechler-bulls-1996-dynasty",
+    "playerId": 1558,
+    "name": "Jud Buechler",
+    "number": 30,
+    "positions": [
       "SF"
     ],
     "era": "1990s-2000s",
     "team": "Bulls",
     "teams": [
-      "Cavaliers",
-      "Clippers",
       "Bulls",
-      "Lakers"
+      "Nets",
+      "Spurs",
+      "Warriors",
+      "Pistons",
+      "Magic"
     ],
-    "rating": 78,
+    "rating": 75,
     "accolades": [
-      "5x Champion"
+      "Champion"
     ],
     "country": "USA",
-    "rings": 5,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": 1990,
+    "season": 1996
   },
   {
-    "entryId": "michael-cooper-lakers-dynasty",
-    "playerId": 551,
-    "name": "Michael Cooper",
+    "entryId": "speedy-claxton-spurs-2003-dynasty",
+    "playerId": 1755,
+    "name": "Speedy Claxton",
+    "number": 10,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "76ers",
+      "Warriors",
+      "Hornets",
+      "Hawks"
+    ],
+    "rating": 75,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2000,
+    "season": 2003
+  },
+  {
+    "entryId": "trent-tucker-bulls-1993-dynasty",
+    "playerId": 5320,
+    "name": "Trent Tucker",
+    "number": 6,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Knicks",
+      "Spurs"
+    ],
+    "rating": 75,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1982,
+    "season": 1993
+  },
+  {
+    "entryId": "beno-udrih-spurs-2005-dynasty",
+    "playerId": 5346,
+    "name": "Beno Udrih",
+    "number": 14,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Kings",
+      "Bucks",
+      "Magic",
+      "Knicks",
+      "Grizzlies",
+      "Heat",
+      "Pistons"
+    ],
+    "rating": 74,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "Slovenia",
+    "rings": 1,
+    "draftYear": 2004,
+    "season": 2005
+  },
+  {
+    "entryId": "carl-braun-celtics-1962-dynasty",
+    "playerId": 1441,
+    "name": "Carl Braun",
+    "number": 4,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1940s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Knicks"
+    ],
+    "rating": 74,
+    "accolades": [
+      "Champion",
+      "2x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1962
+  },
+  {
+    "entryId": "dick-schnittker-lakers-1954-dynasty",
+    "playerId": 4790,
+    "name": "Dick Schnittker",
+    "number": 15,
+    "positions": [
+      "SF"
+    ],
+    "era": "1950s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Capitols"
+    ],
+    "rating": 74,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1950,
+    "season": 1954
+  },
+  {
+    "entryId": "wayne-embry-celtics-1968-dynasty",
+    "playerId": 2225,
+    "name": "Wayne Embry",
+    "number": 28,
+    "positions": [
+      "C"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Royals",
+      "Bucks"
+    ],
+    "rating": 74,
+    "accolades": [
+      "Champion",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1958,
+    "season": 1968
+  },
+  {
+    "entryId": "brian-shaw-lakers-2001-dynasty",
+    "playerId": 4858,
+    "name": "Brian Shaw",
+    "number": 20,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Celtics",
+      "Heat",
+      "Magic",
+      "76ers",
+      "Trail Blazers"
+    ],
+    "rating": 73,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 1988,
+    "season": 2001
+  },
+  {
+    "entryId": "devin-brown-spurs-2005-dynasty",
+    "playerId": 1498,
+    "name": "Devin Brown",
+    "number": 23,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Jazz",
+      "Hornets",
+      "Cavaliers"
+    ],
+    "rating": 73,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2005
+  },
+  {
+    "entryId": "gene-guarilia-celtics-1961-dynasty",
+    "playerId": 2638,
+    "name": "Gene Guarilia",
+    "number": 20,
+    "positions": [
+      "SF"
+    ],
+    "era": "1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 73,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 1959,
+    "season": 1961
+  },
+  {
+    "entryId": "howie-schultz-lakers-1952-dynasty",
+    "playerId": 4796,
+    "name": "Howie Schultz",
+    "number": 12,
+    "positions": [
+      "PF"
+    ],
+    "era": "1950s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Packers"
+    ],
+    "rating": 73,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1952
+  },
+  {
+    "entryId": "john-richter-celtics-1960-dynasty",
+    "playerId": 4579,
+    "name": "John Richter",
+    "number": 16,
+    "positions": [
+      "C"
+    ],
+    "era": "1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 73,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1959,
+    "season": 1960
+  },
+  {
+    "entryId": "kevon-looney-warriors-2018-dynasty",
+    "playerId": 510,
+    "name": "Kevon Looney",
+    "number": 5,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Pelicans",
+      "Lakers"
+    ],
+    "rating": 73,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 2018
+  },
+  {
+    "entryId": "lew-hitch-lakers-1953-dynasty",
+    "playerId": 2875,
+    "name": "Lew Hitch",
+    "number": 11,
+    "positions": [
+      "PF"
+    ],
+    "era": "1950s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Hawks",
+      "Royals"
+    ],
+    "rating": 73,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 1951,
+    "season": 1953
+  },
+  {
+    "entryId": "luc-longley-bulls-1997-dynasty",
+    "playerId": 471,
+    "name": "Luc Longley",
+    "number": 13,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Timberwolves",
+      "Suns",
+      "Knicks"
+    ],
+    "rating": 73,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "Australia",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1997
+  },
+  {
+    "entryId": "pep-saul-lakers-1952-dynasty",
+    "playerId": 4763,
+    "name": "Pep Saul",
+    "number": 18,
+    "positions": [
+      "SG"
+    ],
+    "era": "1950s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Royals",
+      "Hawks"
+    ],
+    "rating": 73,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1952
+  },
+  {
+    "entryId": "pep-saul-lakers-1953-dynasty",
+    "playerId": 4763,
+    "name": "Pep Saul",
+    "number": 18,
+    "positions": [
+      "SG"
+    ],
+    "era": "1950s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Royals",
+      "Hawks"
+    ],
+    "rating": 73,
+    "accolades": [
+      "3x Champion"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1953
+  },
+  {
+    "entryId": "randy-brown-bulls-1997-dynasty",
+    "playerId": 1525,
+    "name": "Randy Brown",
+    "number": 1,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Kings",
+      "Celtics",
+      "Suns"
+    ],
+    "rating": 73,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 1991,
+    "season": 1997
+  },
+  {
+    "entryId": "ron-bonham-celtics-1966-dynasty",
+    "playerId": 1372,
+    "name": "Ron Bonham",
     "number": 21,
     "positions": [
       "SG",
       "SF"
     ],
-    "era": "1980s",
+    "era": "1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Pacers"
+    ],
+    "rating": 73,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 1964,
+    "season": 1966
+  },
+  {
+    "entryId": "whitey-skoog-lakers-1954-dynasty",
+    "playerId": 4933,
+    "name": "Whitey Skoog",
+    "number": 20,
+    "positions": [
+      "SG"
+    ],
+    "era": "1950s",
     "team": "Lakers",
     "teams": [
       "Lakers"
     ],
-    "rating": 80,
+    "rating": 73,
     "accolades": [
-      "5x Champion",
-      "DPOY"
+      "3x Champion"
     ],
     "country": "USA",
-    "rings": 5,
-    "draftYear": null
+    "rings": 3,
+    "draftYear": 1951,
+    "season": 1954
+  },
+  {
+    "entryId": "zaza-pachulia-warriors-2018-dynasty",
+    "playerId": 4250,
+    "name": "Zaza Pachulia",
+    "number": 27,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Magic",
+      "Bucks",
+      "Hawks",
+      "Mavericks",
+      "Pistons"
+    ],
+    "rating": 73,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "Georgia",
+    "rings": 2,
+    "draftYear": 2003,
+    "season": 2018
+  },
+  {
+    "entryId": "andy-phillip-celtics-1957-dynasty",
+    "playerId": 353,
+    "name": "Andy Phillip",
+    "number": 17,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1940s-1950s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Stags",
+      "Warriors",
+      "Pistons"
+    ],
+    "rating": 72,
+    "accolades": [
+      "Champion",
+      "2x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1957
+  },
+  {
+    "entryId": "brian-shaw-lakers-2000-dynasty",
+    "playerId": 4858,
+    "name": "Brian Shaw",
+    "number": 20,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Celtics",
+      "Heat",
+      "Magic",
+      "76ers",
+      "Trail Blazers"
+    ],
+    "rating": 72,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1988,
+    "season": 2000
+  },
+  {
+    "entryId": "cliff-levingston-bulls-1992-dynasty",
+    "playerId": 3522,
+    "name": "Cliff Levingston",
+    "number": 53,
+    "positions": [
+      "PF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Pistons",
+      "Hawks",
+      "Nuggets"
+    ],
+    "rating": 72,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 1982,
+    "season": 1992
+  },
+  {
+    "entryId": "fabricio-oberto-spurs-2007-dynasty",
+    "playerId": 4162,
+    "name": "Fabricio Oberto",
+    "number": 7,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Wizards",
+      "Trail Blazers"
+    ],
+    "rating": 72,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "Argentina",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2007
+  },
+  {
+    "entryId": "javale-mcgee-warriors-2018-dynasty",
+    "playerId": 507,
+    "name": "JaVale McGee",
+    "number": 1,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Wizards",
+      "Nuggets",
+      "Mavericks",
+      "Lakers",
+      "Cavaliers",
+      "Suns",
+      "Kings"
+    ],
+    "rating": 72,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 2018
+  },
+  {
+    "entryId": "johnny-mccarthy-celtics-1964-dynasty",
+    "playerId": 3748,
+    "name": "Johnny McCarthy",
+    "number": 21,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Royals",
+      "Hawks"
+    ],
+    "rating": 72,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1956,
+    "season": 1964
+  },
+  {
+    "entryId": "jud-buechler-bulls-1998-dynasty",
+    "playerId": 1558,
+    "name": "Jud Buechler",
+    "number": 30,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Nets",
+      "Spurs",
+      "Warriors",
+      "Pistons",
+      "Magic"
+    ],
+    "rating": 72,
+    "accolades": [
+      "3x Champion"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": 1990,
+    "season": 1998
+  },
+  {
+    "entryId": "randy-brown-bulls-1996-dynasty",
+    "playerId": 1525,
+    "name": "Randy Brown",
+    "number": 0,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Kings",
+      "Celtics",
+      "Suns"
+    ],
+    "rating": 72,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1991,
+    "season": 1996
+  },
+  {
+    "entryId": "arnie-ferrin-lakers-1949-dynasty",
+    "playerId": 2305,
+    "name": "Arnie Ferrin",
+    "number": 18,
+    "positions": [
+      "SF"
+    ],
+    "era": "1940s-1950s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 71,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1948,
+    "season": 1949
+  },
+  {
+    "entryId": "bob-harrison-lakers-1950-dynasty",
+    "playerId": 2746,
+    "name": "Bob Harrison",
+    "number": 16,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1950s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Hawks",
+      "Nationals"
+    ],
+    "rating": 71,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1950
+  },
+  {
+    "entryId": "bob-harrison-lakers-1952-dynasty",
+    "playerId": 2746,
+    "name": "Bob Harrison",
+    "number": 16,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1950s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Hawks",
+      "Nationals"
+    ],
+    "rating": 71,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1952
+  },
+  {
+    "entryId": "don-carlson-lakers-1949-dynasty",
+    "playerId": 1649,
+    "name": "Don Carlson",
+    "number": 15,
+    "positions": [
+      "SF"
+    ],
+    "era": "1940s-1950s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Stags",
+      "Bullets"
+    ],
+    "rating": 71,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1949
+  },
+  {
+    "entryId": "em-bryant-celtics-1969-dynasty",
+    "playerId": 1542,
+    "name": "Em Bryant",
+    "number": 7,
+    "positions": [
+      "PG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Knicks",
+      "Braves"
+    ],
+    "rating": 71,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1964,
+    "season": 1969
+  },
+  {
+    "entryId": "jim-loscutoff-celtics-1964-dynasty",
+    "playerId": 3580,
+    "name": "Jim Loscutoff",
+    "number": 18,
+    "positions": [
+      "SF"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 71,
+    "accolades": [
+      "7x Champion"
+    ],
+    "country": "USA",
+    "rings": 7,
+    "draftYear": 1955,
+    "season": 1964
+  },
+  {
+    "entryId": "scott-williams-bulls-1992-dynasty",
+    "playerId": 5667,
+    "name": "Scott Williams",
+    "number": 42,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "76ers",
+      "Bucks",
+      "Nuggets",
+      "Suns",
+      "Cavaliers"
+    ],
+    "rating": 71,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1992
+  },
+  {
+    "entryId": "scott-williams-bulls-1993-dynasty",
+    "playerId": 5667,
+    "name": "Scott Williams",
+    "number": 42,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "76ers",
+      "Bucks",
+      "Nuggets",
+      "Suns",
+      "Cavaliers"
+    ],
+    "rating": 71,
+    "accolades": [
+      "3x Champion"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1993
+  },
+  {
+    "entryId": "george-mcginnis-pacers-1972-dynasty",
+    "playerId": 3793,
+    "name": "George McGinnis",
+    "number": 30,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "76ers",
+      "Nuggets"
+    ],
+    "rating": 70,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1973,
+    "season": 1972
+  },
+  {
+    "entryId": "jim-holstein-lakers-1953-dynasty",
+    "playerId": 2903,
+    "name": "Jim Holstein",
+    "number": 12,
+    "positions": [
+      "SF"
+    ],
+    "era": "1950s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Pistons"
+    ],
+    "rating": 70,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1952,
+    "season": 1953
+  },
+  {
+    "entryId": "mike-mcgee-lakers-1985-dynasty",
+    "playerId": 3791,
+    "name": "Mike McGee",
+    "number": 40,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Hawks",
+      "Kings",
+      "Nets",
+      "Suns"
+    ],
+    "rating": 70,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 1981,
+    "season": 1985
+  },
+  {
+    "entryId": "rich-johnson-celtics-1969-dynasty",
+    "playerId": 3158,
+    "name": "Rich Johnson",
+    "number": 26,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Cougars"
+    ],
+    "rating": 70,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1968,
+    "season": 1969
+  },
+  {
+    "entryId": "shaun-livingston-warriors-2015-dynasty",
+    "playerId": 3551,
+    "name": "Shaun Livingston",
+    "number": 34,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Clippers",
+      "Thunder",
+      "Wizards",
+      "Bobcats",
+      "Bucks",
+      "Cavaliers",
+      "Nets"
+    ],
+    "rating": 70,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2004,
+    "season": 2015
+  },
+  {
+    "entryId": "steve-smith-spurs-2003-dynasty",
+    "playerId": 197,
+    "name": "Steve Smith",
+    "number": 8,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Heat",
+      "Hawks",
+      "Trail Blazers",
+      "Hornets",
+      "Bobcats"
+    ],
+    "rating": 70,
+    "accolades": [
+      "Champion",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2003
+  },
+  {
+    "entryId": "will-perdue-bulls-1992-dynasty",
+    "playerId": 4337,
+    "name": "Will Perdue",
+    "number": 32,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Spurs",
+      "Trail Blazers"
+    ],
+    "rating": 70,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 1988,
+    "season": 1992
+  },
+  {
+    "entryId": "arnie-ferrin-lakers-1950-dynasty",
+    "playerId": 2305,
+    "name": "Arnie Ferrin",
+    "number": 18,
+    "positions": [
+      "SF"
+    ],
+    "era": "1940s-1950s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 69,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 1948,
+    "season": 1950
+  },
+  {
+    "entryId": "joe-hutton-lakers-1952-dynasty",
+    "playerId": 2984,
+    "name": "Joe Hutton",
+    "number": 4,
+    "positions": [
+      "SG"
+    ],
+    "era": "1950s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 69,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1950,
+    "season": 1952
+  },
+  {
+    "entryId": "mychal-thompson-lakers-1988-dynasty",
+    "playerId": 5241,
+    "name": "Mychal Thompson",
+    "number": 43,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1970s-1990s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Trail Blazers",
+      "Spurs"
+    ],
+    "rating": 69,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "Bahamas",
+    "rings": 2,
+    "draftYear": 1978,
+    "season": 1988
+  },
+  {
+    "entryId": "whitey-skoog-lakers-1953-dynasty",
+    "playerId": 4933,
+    "name": "Whitey Skoog",
+    "number": 20,
+    "positions": [
+      "SG"
+    ],
+    "era": "1950s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 69,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 1951,
+    "season": 1953
+  },
+  {
+    "entryId": "cliff-levingston-bulls-1991-dynasty",
+    "playerId": 3522,
+    "name": "Cliff Levingston",
+    "number": 53,
+    "positions": [
+      "PF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Pistons",
+      "Hawks",
+      "Nuggets"
+    ],
+    "rating": 68,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1982,
+    "season": 1991
+  },
+  {
+    "entryId": "craig-hodges-bulls-1991-dynasty",
+    "playerId": 2879,
+    "name": "Craig Hodges",
+    "number": 14,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Clippers",
+      "Bucks"
+    ],
+    "rating": 68,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1982,
+    "season": 1991
+  },
+  {
+    "entryId": "don-carlson-lakers-1950-dynasty",
+    "playerId": 1649,
+    "name": "Don Carlson",
+    "number": 15,
+    "positions": [
+      "SF"
+    ],
+    "era": "1940s-1950s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Stags",
+      "Bullets"
+    ],
+    "rating": 68,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1950
+  },
+  {
+    "entryId": "jim-loscutoff-celtics-1963-dynasty",
+    "playerId": 3580,
+    "name": "Jim Loscutoff",
+    "number": 18,
+    "positions": [
+      "SF"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 68,
+    "accolades": [
+      "6x Champion"
+    ],
+    "country": "USA",
+    "rings": 6,
+    "draftYear": 1955,
+    "season": 1963
+  },
+  {
+    "entryId": "matt-bonner-spurs-2007-dynasty",
+    "playerId": 407,
+    "name": "Matt Bonner",
+    "number": 15,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Raptors"
+    ],
+    "rating": 68,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2007
+  },
+  {
+    "entryId": "samaki-walker-lakers-2002-dynasty",
+    "playerId": 5432,
+    "name": "Samaki Walker",
+    "number": 52,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Mavericks",
+      "Spurs",
+      "Heat",
+      "Wizards",
+      "Pacers"
+    ],
+    "rating": 68,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1996,
+    "season": 2002
+  },
+  {
+    "entryId": "tony-jaros-lakers-1949-dynasty",
+    "playerId": 3066,
+    "name": "Tony Jaros",
+    "number": 13,
+    "positions": [
+      "SF"
+    ],
+    "era": "1940s-1950s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Stags"
+    ],
+    "rating": 68,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1949
+  },
+  {
+    "entryId": "will-perdue-bulls-1993-dynasty",
+    "playerId": 4337,
+    "name": "Will Perdue",
+    "number": 32,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Spurs",
+      "Trail Blazers"
+    ],
+    "rating": 68,
+    "accolades": [
+      "3x Champion"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": 1988,
+    "season": 1993
+  },
+  {
+    "entryId": "bill-cartwright-bulls-1991-dynasty",
+    "playerId": 1677,
+    "name": "Bill Cartwright",
+    "number": 24,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Knicks",
+      "SuperSonics"
+    ],
+    "rating": 67,
+    "accolades": [
+      "Champion",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1979,
+    "season": 1991
+  },
+  {
+    "entryId": "gary-phillips-celtics-1962-dynasty",
+    "playerId": 4372,
+    "name": "Gary Phillips",
+    "number": 21,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Warriors"
+    ],
+    "rating": 67,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1961,
+    "season": 1962
+  },
+  {
+    "entryId": "lou-tsioropoulos-celtics-1957-dynasty",
+    "playerId": 5314,
+    "name": "Lou Tsioropoulos",
+    "number": 29,
+    "positions": [
+      "SF"
+    ],
+    "era": "1950s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 67,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1953,
+    "season": 1957
+  },
+  {
+    "entryId": "mal-graham-celtics-1968-dynasty",
+    "playerId": 2550,
+    "name": "Mal Graham",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 67,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1967,
+    "season": 1968
+  },
+  {
+    "entryId": "howie-schultz-lakers-1953-dynasty",
+    "playerId": 4796,
+    "name": "Howie Schultz",
+    "number": 15,
+    "positions": [
+      "PF"
+    ],
+    "era": "1950s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Packers"
+    ],
+    "rating": 66,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1953
+  },
+  {
+    "entryId": "stacey-king-bulls-1992-dynasty",
+    "playerId": 3332,
+    "name": "Stacey King",
+    "number": 21,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Timberwolves",
+      "Heat",
+      "Celtics"
+    ],
+    "rating": 66,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 1989,
+    "season": 1992
+  },
+  {
+    "entryId": "tom-thacker-celtics-1968-dynasty",
+    "playerId": 5197,
+    "name": "Tom Thacker",
+    "number": 12,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Royals",
+      "Pacers"
+    ],
+    "rating": 66,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1963,
+    "season": 1968
+  },
+  {
+    "entryId": "tony-jaros-lakers-1950-dynasty",
+    "playerId": 3066,
+    "name": "Tony Jaros",
+    "number": 13,
+    "positions": [
+      "SF"
+    ],
+    "era": "1940s-1950s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Stags"
+    ],
+    "rating": 60,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1950
   }
 ]

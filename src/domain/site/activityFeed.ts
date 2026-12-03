@@ -3,6 +3,7 @@
  * first, from real users, the site's AI GMs and the admins.
  */
 import { DIFFICULTY_LABELS } from "@/domain/cpu/cpu";
+import { dailyTheme } from "@/domain/progression/dailyThemes";
 
 export const ACTIVITY_PAGE_SIZE = 50;
 
@@ -68,14 +69,19 @@ export interface ActivityGame {
   oppRating: number;
   ratingChange: number | null;
   weekly: boolean;
+  /** That day's Daily Draft (not rated, like anyone's). */
+  daily: boolean;
 }
 
 export interface ActivityPage {
   games: ActivityGame[];
   /** Pass back as `before` for the next page; null at the end. */
   next: string | null;
-  /** Games in the filter today (Eastern), from real users and from AI GMs. */
-  today: { people: number; ai: number };
+  /**
+   * Today (Eastern) in the filter: game rows from real users and from AI GMs,
+   * and drafts (a head-to-head game saves a row for each side but is one draft).
+   */
+  today: { people: number; ai: number; drafts: number };
 }
 
 /** A games row as the server reads it. */
@@ -91,6 +97,9 @@ export interface ActivityRowIn {
   user_won: boolean;
   user_avg_rating: number | string;
   cpu_avg_rating: number | string;
+  /** The final team scores (chemistry in); older games saved only the averages. */
+  user_final_rating?: number | string | null;
+  cpu_final_rating?: number | string | null;
   rating_change: number | null;
   challenge_week: string | null;
 }
@@ -128,9 +137,15 @@ export function toActivityGame(
     opponent: opponentOf(row),
     won: row.user_won,
     score: scoreFor(row.series_result, row.user_won),
-    teamRating: Math.round(Number(row.user_avg_rating) * 10) / 10,
-    oppRating: Math.round(Number(row.cpu_avg_rating) * 10) / 10,
+    teamRating: Math.round(Number(row.user_final_rating ?? row.user_avg_rating) * 10) / 10,
+    oppRating: Math.round(Number(row.cpu_final_rating ?? row.cpu_avg_rating) * 10) / 10,
     ratingChange: row.rating_change,
     weekly: Boolean(row.challenge_week),
+    daily: isDailyDraft(row),
   };
+}
+
+/** A Standard game on its day's Daily Draft pool: the Daily Draft (src/data/homeLoaders loadDailyBoard). */
+export function isDailyDraft(row: Pick<ActivityRowIn, "mode" | "category" | "played_at" | "challenge_week">): boolean {
+  return row.mode === "cpu" && !row.challenge_week && row.category === dailyTheme(new Date(row.played_at)).theme.id;
 }

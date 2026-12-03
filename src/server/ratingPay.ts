@@ -2,6 +2,13 @@ import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { currentDay } from "@/domain/progression/missions";
 import {
+  GAUNTLET_STREAK_BOARD,
+  gauntletStreakBoard,
+  PLAYOFF_RUNS_BOARD,
+  playoffRunBoard,
+  type BoardGame,
+} from "@/domain/progression/modeBoards";
+import {
   activeSince,
   payHour,
   RATING_PAY_FORMATS,
@@ -33,7 +40,18 @@ export async function payRatingHour(db: SupabaseClient, now = new Date()): Promi
     .in("format", RATING_PAY_FORMATS)
     .gte("updated_at", activeSince(now).toISOString());
   if (error) throw new Error(`ratings: ${error.message}`);
-  const payments = ratingPayments((data ?? []) as RatingStanding[], now);
+  // Gauntlet and Playoff Run are ranked by their games, not a rating.
+  const { data: runs, error: runsError } = await db
+    .from("games")
+    .select("user_id, user_won, series_result, played_at, mode")
+    .in("mode", ["gauntlet", "playoff-run"])
+    .limit(50_000);
+  if (runsError) throw new Error(`runs: ${runsError.message}`);
+  const of = (mode: string) => ((runs ?? []) as (BoardGame & { mode: string })[]).filter((g) => g.mode === mode);
+  const payments = ratingPayments((data ?? []) as RatingStanding[], now, [
+    { board: GAUNTLET_STREAK_BOARD, userIds: gauntletStreakBoard(of("gauntlet"), now).map((r) => r.user_id) },
+    { board: PLAYOFF_RUNS_BOARD, userIds: playoffRunBoard(of("playoff-run"), now).map((r) => r.user_id) },
+  ]);
   if (payments.length === 0) return null;
 
   const day = currentDay();

@@ -3,12 +3,12 @@
  * playable, the result screen asks them to sign in to save, and nothing is
  * saved: no game insert and no rewards request leaves the page.
  *
- * Three pages, not all thirteen: the standard draft (/draft → /results, saved
- * by GameSaveIndicator), Blacktop (the quickest game saved by
- * ModeSaveIndicator, which every alternative mode uses the same way) and
- * Sealed List (the one mode with its own screens instead of the draft board).
- * The other modes differ from Blacktop only in the draft, which their own
- * files play signed in.
+ * Two pages, not all twelve: the standard draft (/draft → /results, saved
+ * by GameSaveIndicator) and Blacktop (the quickest game saved by
+ * ModeSaveIndicator, which every alternative mode uses the same way; locked
+ * for a new account, open to a visitor: play/modeGate.test.ts). The other
+ * modes differ from Blacktop only in the draft, which their own files play
+ * signed in. (Sealed List is a group game now: no CPU game to play here.)
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -51,9 +51,4 @@ test("a visitor plays a standard draft to /results, is asked to sign in to save,
 
 test("a visitor plays Blacktop to its result, is asked to sign in to save, and nothing is saved", async () => {
   await visitorPlays(appUrl("/blacktop?category=modern-day"), "Visitor Blacktop");
-});
-
-test("a visitor plays Sealed List to its result, is asked to sign in to save, and nothing is saved", async () => {
-  const played = await visitorPlays(appUrl("/sealed-list?category=modern-day"), "Visitor Sealed List");
-  assert.ok(played.sealedListLockedIn);
 });

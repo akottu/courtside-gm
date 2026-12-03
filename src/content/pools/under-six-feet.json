@@ -1,6 +1,306 @@
 [
   {
-    "entryId": "muggsy-bogues-bullets-under-six-feet",
+    "entryId": "isaiah-thomas-celtics-2017-under-six-feet",
+    "playerId": 392,
+    "name": "Isaiah Thomas",
+    "number": 4,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Kings",
+      "Suns",
+      "Lakers",
+      "Nuggets",
+      "Wizards",
+      "Pelicans",
+      "Hornets"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2017
+  },
+  {
+    "entryId": "terrell-brandon-cavaliers-1996-under-six-feet",
+    "playerId": 370,
+    "name": "Terrell Brandon",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Bucks",
+      "Timberwolves"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1996
+  },
+  {
+    "entryId": "dana-barros-76ers-1995-under-six-feet",
+    "playerId": 430,
+    "name": "Dana Barros",
+    "number": 3,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "SuperSonics",
+      "Celtics",
+      "Pistons"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Most Improved",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1995
+  },
+  {
+    "entryId": "terrell-brandon-timberwolves-2000-under-six-feet",
+    "playerId": 370,
+    "name": "Terrell Brandon",
+    "number": 7,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Cavaliers",
+      "Bucks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2000
+  },
+  {
+    "entryId": "brevin-knight-cavaliers-1998-under-six-feet",
+    "playerId": 3353,
+    "name": "Brevin Knight",
+    "number": 12,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Hawks",
+      "Grizzlies",
+      "Bucks",
+      "Bobcats",
+      "Clippers",
+      "Jazz"
+    ],
+    "rating": 88,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1997,
+    "season": 1998
+  },
+  {
+    "entryId": "isaiah-thomas-celtics-2016-under-six-feet",
+    "playerId": 392,
+    "name": "Isaiah Thomas",
+    "number": 4,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Kings",
+      "Suns",
+      "Lakers",
+      "Nuggets",
+      "Wizards",
+      "Pelicans",
+      "Hornets"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2016
+  },
+  {
+    "entryId": "michael-adams-nuggets-1991-under-six-feet",
+    "playerId": 1020,
+    "name": "Michael Adams",
+    "number": 14,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Kings",
+      "Bullets",
+      "Hornets"
+    ],
+    "rating": 88,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1985,
+    "season": 1991
+  },
+  {
+    "entryId": "michael-adams-bullets-1992-under-six-feet",
+    "playerId": 1020,
+    "name": "Michael Adams",
+    "number": 10,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Kings",
+      "Nuggets",
+      "Hornets"
+    ],
+    "rating": 87,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1985,
+    "season": 1992
+  },
+  {
+    "entryId": "calvin-murphy-rockets-1971-under-six-feet",
+    "playerId": 322,
+    "name": "Calvin Murphy",
+    "number": 23,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1971
+  },
+  {
+    "entryId": "avery-johnson-spurs-1996-under-six-feet",
+    "playerId": 521,
+    "name": "Avery Johnson",
+    "number": 6,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "SuperSonics",
+      "Rockets",
+      "Warriors",
+      "Nuggets",
+      "Mavericks"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1996
+  },
+  {
+    "entryId": "avery-johnson-spurs-1995-under-six-feet",
+    "playerId": 521,
+    "name": "Avery Johnson",
+    "number": 6,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "SuperSonics",
+      "Rockets",
+      "Warriors",
+      "Nuggets",
+      "Mavericks"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1995
+  },
+  {
+    "entryId": "calvin-murphy-rockets-1977-under-six-feet",
+    "playerId": 322,
+    "name": "Calvin Murphy",
+    "number": 23,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1977
+  },
+  {
+    "entryId": "muggsy-bogues-hornets-1990-under-six-feet",
     "playerId": 462,
     "name": "Muggsy Bogues",
     "number": 1,
@@ -8,48 +308,22 @@
       "PG"
     ],
     "era": "1980s-2000s",
-    "team": "Bullets",
+    "team": "Hornets",
     "teams": [
-      "Bullets",
       "Hornets",
+      "Bullets",
       "Warriors",
       "Raptors"
     ],
-    "rating": 75,
-    "accolades": [
-      "5'3\" NBA player",
-      "Hornets legend",
-      "Blocked Ewing"
-    ],
+    "rating": 85,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "draftYear": null,
+    "season": 1990
   },
   {
-    "entryId": "spud-webb-hawks-under-six-feet",
-    "playerId": 461,
-    "name": "Spud Webb",
-    "number": 4,
-    "positions": [
-      "PG"
-    ],
-    "era": "1980s-1990s",
-    "team": "Hawks",
-    "teams": [
-      "Hawks",
-      "Kings",
-      "Timberwolves",
-      "Magic"
-    ],
-    "rating": 74,
-    "accolades": [
-      "Slam Dunk Champion at 5'7\"",
-      "Tiny but mighty"
-    ],
-    "country": "USA",
-    "rings": 0
-  },
-  {
-    "entryId": "nate-robinson-knicks-under-six-feet",
+    "entryId": "nate-robinson-knicks-2009-under-six-feet",
     "playerId": 126,
     "name": "Nate Robinson",
     "number": 4,
@@ -61,135 +335,180 @@
     "teams": [
       "Knicks",
       "Celtics",
-      "Bulls"
+      "Warriors",
+      "Bulls",
+      "Nuggets",
+      "Pelicans"
     ],
-    "rating": 73,
-    "accolades": [
-      "3x Dunk Champion"
-    ],
+    "rating": 85,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "draftYear": null,
+    "season": 2009
   },
   {
-    "entryId": "isaiah-thomas-kings-under-six-feet",
-    "playerId": 392,
-    "name": "Isaiah Thomas",
+    "entryId": "travis-best-pacers-2001-under-six-feet",
+    "playerId": 481,
+    "name": "Travis Best",
     "number": 4,
     "positions": [
       "PG"
     ],
-    "era": "2010s-2020s",
-    "team": "Kings",
+    "era": "1990s-2000s",
+    "team": "Pacers",
     "teams": [
-      "Kings",
-      "Suns",
-      "Celtics",
-      "Cavaliers",
-      "Lakers",
-      "Nuggets",
-      "Wizards",
-      "Hornets",
-      "Mavericks"
+      "Pacers",
+      "Heat",
+      "Mavericks",
+      "Nets"
     ],
-    "rating": 82,
-    "accolades": [
-      "2x All-Star",
-      "All-NBA",
-      "5'9\" legend",
-      "IT4"
-    ],
+    "rating": 85,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "draftYear": 1995,
+    "season": 2001
   },
   {
-    "entryId": "allen-iverson-76ers-under-six-feet",
-    "playerId": 33,
-    "name": "Allen Iverson",
+    "entryId": "ty-lawson-nuggets-2015-under-six-feet",
+    "playerId": 3473,
+    "name": "Ty Lawson",
+    "number": 3,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Pacers",
+      "Kings"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2009,
+    "season": 2015
+  },
+  {
+    "entryId": "ty-lawson-nuggets-2014-under-six-feet",
+    "playerId": 3473,
+    "name": "Ty Lawson",
+    "number": 3,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Pacers",
+      "Kings"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2009,
+    "season": 2014
+  },
+  {
+    "entryId": "al-cervi-nationals-1950-under-six-feet",
+    "playerId": 1697,
+    "name": "Al Cervi",
+    "number": 15,
+    "positions": [
+      "PG"
+    ],
+    "era": "1950s",
+    "team": "Nationals",
+    "teams": [
+      "Nationals"
+    ],
+    "rating": 84,
+    "accolades": [
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1950
+  },
+  {
+    "entryId": "buddy-jeannette-bullets-1948-under-six-feet",
+    "playerId": 3071,
+    "name": "Buddy Jeannette",
+    "number": 26,
+    "positions": [
+      "SF"
+    ],
+    "era": "1940s-1950s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Champion",
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1948
+  },
+  {
+    "entryId": "muggsy-bogues-hornets-1993-under-six-feet",
+    "playerId": 462,
+    "name": "Muggsy Bogues",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Bullets",
+      "Warriors",
+      "Raptors"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1993
+  },
+  {
+    "entryId": "damon-stoudamire-trail-blazers-2001-under-six-feet",
+    "playerId": 371,
+    "name": "Damon Stoudamire",
     "number": 3,
     "positions": [
       "PG"
     ],
     "era": "1990s-2000s",
-    "team": "76ers",
+    "team": "Trail Blazers",
     "teams": [
-      "76ers"
+      "Trail Blazers",
+      "Raptors",
+      "Grizzlies"
     ],
-    "rating": 89,
+    "rating": 83,
     "accolades": [
-      "MVP",
-      "4x Scoring Champ"
+      "Rookie of the Year"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "draftYear": null,
+    "season": 2001
   },
   {
-    "entryId": "chris-paul-hornets-under-six-feet",
-    "playerId": 27,
-    "name": "Chris Paul",
-    "number": 3,
-    "positions": [
-      "PG"
-    ],
-    "era": "2000s-2020s",
-    "team": "Hornets",
-    "teams": [
-      "Hornets",
-      "Clippers",
-      "Rockets",
-      "Suns"
-    ],
-    "rating": 89,
-    "accolades": [
-      "Assists Leader",
-      "Steals Leader"
-    ],
-    "country": "USA",
-    "rings": 0
-  },
-  {
-    "entryId": "isiah-thomas-pistons-under-six-feet",
-    "playerId": 24,
-    "name": "Isiah Thomas",
-    "number": 11,
-    "positions": [
-      "PG"
-    ],
-    "era": "1980s-1990s",
-    "team": "Pistons",
-    "teams": [
-      "Pistons"
-    ],
-    "rating": 90,
-    "accolades": [
-      "2x Champion",
-      "Finals MVP"
-    ],
-    "country": "USA",
-    "rings": 2
-  },
-  {
-    "entryId": "calvin-murphy-rockets-under-six-feet",
-    "playerId": 322,
-    "name": "Calvin Murphy",
-    "number": 23,
-    "positions": [
-      "PG"
-    ],
-    "era": "1970s-1980s",
-    "team": "Rockets",
-    "teams": [
-      "Rockets"
-    ],
-    "rating": 80,
-    "accolades": [
-      "All-Star",
-      "Free Throw King"
-    ],
-    "country": "USA",
-    "rings": 0
-  },
-  {
-    "entryId": "damon-stoudamire-raptors-under-six-feet",
+    "entryId": "damon-stoudamire-raptors-1997-under-six-feet",
     "playerId": 371,
     "name": "Damon Stoudamire",
     "number": 20,
@@ -203,55 +522,996 @@
       "Trail Blazers",
       "Grizzlies"
     ],
-    "rating": 77,
+    "rating": 83,
     "accolades": [
-      "ROY 1996",
-      "First Raptor"
+      "Rookie of the Year"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "draftYear": null,
+    "season": 1997
   },
   {
-    "entryId": "nate-archibald-royals-under-six-feet",
-    "playerId": 254,
-    "name": "Nate Archibald",
+    "entryId": "ralph-beard-olympians-1951-under-six-feet",
+    "playerId": 1253,
+    "name": "Ralph Beard",
+    "number": 12,
+    "positions": [
+      "SF"
+    ],
+    "era": "1950s",
+    "team": "Olympians",
+    "teams": [
+      "Olympians"
+    ],
+    "rating": 83,
+    "accolades": [
+      "2x All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1951
+  },
+  {
+    "entryId": "fred-scolari-capitols-1947-under-six-feet",
+    "playerId": 4799,
+    "name": "Fred Scolari",
+    "number": 14,
+    "positions": [
+      "PG"
+    ],
+    "era": "1940s-1950s",
+    "team": "Capitols",
+    "teams": [
+      "Capitols",
+      "Bullets",
+      "Pistons",
+      "Celtics"
+    ],
+    "rating": 82,
+    "accolades": [
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1947
+  },
+  {
+    "entryId": "nate-robinson-bulls-2013-under-six-feet",
+    "playerId": 126,
+    "name": "Nate Robinson",
+    "number": 2,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Knicks",
+      "Celtics",
+      "Warriors",
+      "Nuggets",
+      "Pelicans"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2013
+  },
+  {
+    "entryId": "speedy-claxton-hornets-2006-under-six-feet",
+    "playerId": 1755,
+    "name": "Speedy Claxton",
+    "number": 5,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "76ers",
+      "Spurs",
+      "Warriors",
+      "Hawks"
+    ],
+    "rating": 82,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2000,
+    "season": 2006
+  },
+  {
+    "entryId": "speedy-claxton-warriors-2004-under-six-feet",
+    "playerId": 1755,
+    "name": "Speedy Claxton",
+    "number": 10,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "76ers",
+      "Spurs",
+      "Hornets",
+      "Hawks"
+    ],
+    "rating": 82,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2000,
+    "season": 2004
+  },
+  {
+    "entryId": "spud-webb-hawks-1991-under-six-feet",
+    "playerId": 461,
+    "name": "Spud Webb",
+    "number": 4,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Kings",
+      "Magic"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1991
+  },
+  {
+    "entryId": "spud-webb-hawks-1986-under-six-feet",
+    "playerId": 461,
+    "name": "Spud Webb",
+    "number": 4,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Kings",
+      "Magic"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1986
+  },
+  {
+    "entryId": "d-j-augustin-magic-2019-under-six-feet",
+    "playerId": 1142,
+    "name": "D.J. Augustin",
+    "number": 14,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Bobcats",
+      "Pacers",
+      "Bulls",
+      "Pistons",
+      "Nuggets",
+      "Bucks",
+      "Lakers"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2008,
+    "season": 2019
+  },
+  {
+    "entryId": "fred-scolari-capitols-1948-under-six-feet",
+    "playerId": 4799,
+    "name": "Fred Scolari",
+    "number": 20,
+    "positions": [
+      "PG"
+    ],
+    "era": "1940s-1950s",
+    "team": "Capitols",
+    "teams": [
+      "Capitols",
+      "Bullets",
+      "Pistons",
+      "Celtics"
+    ],
+    "rating": 81,
+    "accolades": [
+      "2x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1948
+  },
+  {
+    "entryId": "j-j-barea-mavericks-2018-under-six-feet",
+    "playerId": 1194,
+    "name": "J.J. Barea",
+    "number": 5,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Timberwolves"
+    ],
+    "rating": 81,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "Puerto Rico",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2018
+  },
+  {
+    "entryId": "ralph-beard-olympians-1950-under-six-feet",
+    "playerId": 1253,
+    "name": "Ralph Beard",
+    "number": 12,
+    "positions": [
+      "SF"
+    ],
+    "era": "1950s",
+    "team": "Olympians",
+    "teams": [
+      "Olympians"
+    ],
+    "rating": 81,
+    "accolades": [
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1950
+  },
+  {
+    "entryId": "earl-boykins-nuggets-2004-under-six-feet",
+    "playerId": 1411,
+    "name": "Earl Boykins",
+    "number": 11,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Nets",
+      "Cavaliers",
+      "Clippers",
+      "Warriors",
+      "Bobcats",
+      "Wizards",
+      "Bucks",
+      "Rockets"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2004
+  },
+  {
+    "entryId": "earl-shannon-steamrollers-1947-under-six-feet",
+    "playerId": 4849,
+    "name": "Earl Shannon",
+    "number": 12,
+    "positions": [
+      "SF"
+    ],
+    "era": "1940s",
+    "team": "Steamrollers",
+    "teams": [
+      "Steamrollers"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1947
+  },
+  {
+    "entryId": "ernie-calverley-steamrollers-1947-under-six-feet",
+    "playerId": 1626,
+    "name": "Ernie Calverley",
+    "number": 3,
+    "positions": [
+      "SF"
+    ],
+    "era": "1940s",
+    "team": "Steamrollers",
+    "teams": [
+      "Steamrollers"
+    ],
+    "rating": 80,
+    "accolades": [
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1947
+  },
+  {
+    "entryId": "j-j-barea-mavericks-2017-under-six-feet",
+    "playerId": 1194,
+    "name": "J.J. Barea",
+    "number": 5,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Timberwolves"
+    ],
+    "rating": 80,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "Puerto Rico",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2017
+  },
+  {
+    "entryId": "keith-jennings-warriors-1995-under-six-feet",
+    "playerId": 3087,
+    "name": "Keith Jennings",
+    "number": 2,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1995
+  },
+  {
+    "entryId": "kenny-sailors-steamrollers-1949-under-six-feet",
+    "playerId": 4724,
+    "name": "Kenny Sailors",
+    "number": 4,
+    "positions": [
+      "SF"
+    ],
+    "era": "1940s-1950s",
+    "team": "Steamrollers",
+    "teams": [
+      "Steamrollers",
+      "Rebels",
+      "Nuggets",
+      "Bullets"
+    ],
+    "rating": 80,
+    "accolades": [
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1949
+  },
+  {
+    "entryId": "slater-martin-lakers-1955-under-six-feet",
+    "playerId": 3701,
+    "name": "Slater Martin",
+    "number": 22,
+    "positions": [
+      "PG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Hawks"
+    ],
+    "rating": 80,
+    "accolades": [
+      "4x Champion",
+      "All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 4,
+    "draftYear": null,
+    "season": 1955
+  },
+  {
+    "entryId": "slater-martin-lakers-1953-under-six-feet",
+    "playerId": 3701,
+    "name": "Slater Martin",
+    "number": 22,
+    "positions": [
+      "PG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Hawks"
+    ],
+    "rating": 80,
+    "accolades": [
+      "3x Champion",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1953
+  },
+  {
+    "entryId": "willie-somerset-mavericks-1968-under-six-feet",
+    "playerId": 5024,
+    "name": "Willie Somerset",
+    "number": 12,
+    "positions": [
+      "PG"
+    ],
+    "era": "1960s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Bullets"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1965,
+    "season": 1968
+  },
+  {
+    "entryId": "chick-reiser-bullets-1948-under-six-feet",
+    "playerId": 4552,
+    "name": "Chick Reiser",
+    "number": 27,
+    "positions": [
+      "SF"
+    ],
+    "era": "1940s-1950s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Capitols"
+    ],
+    "rating": 79,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1948
+  },
+  {
+    "entryId": "chucky-atkins-grizzlies-2007-under-six-feet",
+    "playerId": 1139,
+    "name": "Chucky Atkins",
+    "number": 3,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Magic",
+      "Pistons",
+      "Celtics",
+      "Lakers",
+      "Nuggets"
+    ],
+    "rating": 79,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2007
+  },
+  {
+    "entryId": "d-j-augustin-bulls-2014-under-six-feet",
+    "playerId": 1142,
+    "name": "D.J. Augustin",
+    "number": 14,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Bobcats",
+      "Pacers",
+      "Pistons",
+      "Nuggets",
+      "Magic",
+      "Bucks",
+      "Lakers"
+    ],
+    "rating": 79,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2008,
+    "season": 2014
+  },
+  {
+    "entryId": "earl-boykins-nuggets-2005-under-six-feet",
+    "playerId": 1411,
+    "name": "Earl Boykins",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Nets",
+      "Cavaliers",
+      "Clippers",
+      "Warriors",
+      "Bobcats",
+      "Wizards",
+      "Bucks",
+      "Rockets"
+    ],
+    "rating": 79,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2005
+  },
+  {
+    "entryId": "frankie-baumholtz-rebels-1947-under-six-feet",
+    "playerId": 1242,
+    "name": "Frankie Baumholtz",
+    "number": 5,
+    "positions": [
+      "SF"
+    ],
+    "era": "1940s",
+    "team": "Rebels",
+    "teams": [
+      "Rebels"
+    ],
+    "rating": 79,
+    "accolades": [
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1947
+  },
+  {
+    "entryId": "scott-brooks-76ers-1989-under-six-feet",
+    "playerId": 1485,
+    "name": "Scott Brooks",
     "number": 1,
     "positions": [
       "PG"
     ],
-    "era": "1970s-1980s",
-    "team": "Royals",
+    "era": "1980s-1990s",
+    "team": "76ers",
     "teams": [
-      "Royals",
-      "Celtics"
+      "76ers",
+      "Timberwolves",
+      "Rockets",
+      "Mavericks",
+      "Knicks",
+      "Cavaliers"
     ],
-    "rating": 84,
-    "accolades": [
-      "Champion",
-      "Led NBA in Points & Assists"
-    ],
+    "rating": 79,
+    "accolades": [],
     "country": "USA",
-    "rings": 1
+    "rings": 0,
+    "draftYear": null,
+    "season": 1989
   },
   {
-    "entryId": "kemba-walker-bobcats/hornets-under-six-feet",
-    "playerId": 190,
-    "name": "Kemba Walker",
+    "entryId": "scott-brooks-timberwolves-1992-under-six-feet",
+    "playerId": 1485,
+    "name": "Scott Brooks",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "76ers",
+      "Rockets",
+      "Mavericks",
+      "Knicks",
+      "Cavaliers"
+    ],
+    "rating": 78,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1992
+  },
+  {
+    "entryId": "jim-les-kings-1993-under-six-feet",
+    "playerId": 3516,
+    "name": "Jim Les",
+    "number": 33,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Jazz",
+      "Clippers",
+      "Hawks"
+    ],
+    "rating": 77,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1986,
+    "season": 1993
+  },
+  {
+    "entryId": "john-lucas-iii-bulls-2012-under-six-feet",
+    "playerId": 3593,
+    "name": "John Lucas III",
     "number": 15,
     "positions": [
       "PG"
     ],
-    "era": "2010s-2020s",
-    "team": "Bobcats/Hornets",
+    "era": "2000s-2010s",
+    "team": "Bulls",
     "teams": [
-      "Bobcats/Hornets",
+      "Bulls",
+      "Rockets",
+      "Raptors",
+      "Jazz",
+      "Pistons",
+      "Timberwolves"
+    ],
+    "rating": 77,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2012
+  },
+  {
+    "entryId": "keith-jennings-warriors-1994-under-six-feet",
+    "playerId": 3087,
+    "name": "Keith Jennings",
+    "number": 2,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 77,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1994
+  },
+  {
+    "entryId": "charlie-criss-hawks-1978-under-six-feet",
+    "playerId": 1878,
+    "name": "Charlie Criss",
+    "number": 14,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Clippers",
+      "Bucks"
+    ],
+    "rating": 76,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1978
+  },
+  {
+    "entryId": "chucky-atkins-lakers-2005-under-six-feet",
+    "playerId": 1139,
+    "name": "Chucky Atkins",
+    "number": 9,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Magic",
+      "Pistons",
+      "Celtics",
+      "Grizzlies",
+      "Nuggets"
+    ],
+    "rating": 76,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2005
+  },
+  {
+    "entryId": "dick-groat-pistons-1953-under-six-feet",
+    "playerId": 2631,
+    "name": "Dick Groat",
+    "number": 5,
+    "positions": [
+      "PG"
+    ],
+    "era": "1950s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons"
+    ],
+    "rating": 76,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1952,
+    "season": 1953
+  },
+  {
+    "entryId": "jim-les-kings-1991-under-six-feet",
+    "playerId": 3516,
+    "name": "Jim Les",
+    "number": 33,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Jazz",
+      "Clippers",
+      "Hawks"
+    ],
+    "rating": 76,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1986,
+    "season": 1991
+  },
+  {
+    "entryId": "jordan-mclaughlin-timberwolves-2024-under-six-feet",
+    "playerId": 3819,
+    "name": "Jordan McLaughlin",
+    "number": 6,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Spurs"
+    ],
+    "rating": 76,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2024
+  },
+  {
+    "entryId": "darrick-martin-clippers-1997-under-six-feet",
+    "playerId": 3686,
+    "name": "Darrick Martin",
+    "number": 15,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Timberwolves",
+      "Grizzlies",
+      "Kings",
+      "Mavericks",
+      "Raptors"
+    ],
+    "rating": 75,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1997
+  },
+  {
+    "entryId": "mike-mccarron-huskies-1947-under-six-feet",
+    "playerId": 3750,
+    "name": "Mike McCarron",
+    "number": 14,
+    "positions": [
+      "SF"
+    ],
+    "era": "1940s-1950s",
+    "team": "Huskies",
+    "teams": [
+      "Huskies",
+      "Bullets"
+    ],
+    "rating": 75,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1947
+  },
+  {
+    "entryId": "tyus-edney-celtics-1998-under-six-feet",
+    "playerId": 2179,
+    "name": "Tyus Edney",
+    "number": 20,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Kings",
+      "Pacers"
+    ],
+    "rating": 75,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1995,
+    "season": 1998
+  },
+  {
+    "entryId": "mel-riebe-rebels-1947-under-six-feet",
+    "playerId": 4584,
+    "name": "Mel Riebe",
+    "number": 3,
+    "positions": [
+      "SF"
+    ],
+    "era": "1940s",
+    "team": "Rebels",
+    "teams": [
+      "Rebels",
       "Celtics"
     ],
-    "rating": 80,
-    "accolades": [
-      "4x All-Star"
-    ],
+    "rating": 74,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "draftYear": null,
+    "season": 1947
+  },
+  {
+    "entryId": "charlie-criss-bucks-1983-under-six-feet",
+    "playerId": 1878,
+    "name": "Charlie Criss",
+    "number": 15,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Hawks",
+      "Clippers"
+    ],
+    "rating": 73,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1983
+  },
+  {
+    "entryId": "jordan-mclaughlin-timberwolves-2023-under-six-feet",
+    "playerId": 3819,
+    "name": "Jordan McLaughlin",
+    "number": 6,
+    "positions": [
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Spurs"
+    ],
+    "rating": 73,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2023
+  },
+  {
+    "entryId": "mel-riebe-celtics-1948-under-six-feet",
+    "playerId": 4584,
+    "name": "Mel Riebe",
+    "number": 7,
+    "positions": [
+      "SF"
+    ],
+    "era": "1940s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Rebels"
+    ],
+    "rating": 71,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1948
   }
 ]

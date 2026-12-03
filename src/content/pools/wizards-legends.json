@@ -1,0 +1,1396 @@
+[
+  {
+    "entryId": "elvin-hayes-bullets-1975-wizards-legends",
+    "playerId": 262,
+    "name": "Elvin Hayes",
+    "number": 11,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1960s-1980s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Rockets"
+    ],
+    "rating": 92,
+    "accolades": [
+      "Scoring Champ",
+      "3x All-NBA",
+      "7x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1975
+  },
+  {
+    "entryId": "bob-dandridge-bullets-1979-wizards-legends",
+    "playerId": 323,
+    "name": "Bob Dandridge",
+    "number": 10,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Bucks"
+    ],
+    "rating": 91,
+    "accolades": [
+      "2x Champion",
+      "All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1979
+  },
+  {
+    "entryId": "wes-unseld-bullets-1969-wizards-legends",
+    "playerId": 270,
+    "name": "Wes Unseld",
+    "number": 41,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1960s-1980s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets"
+    ],
+    "rating": 91,
+    "accolades": [
+      "MVP",
+      "All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1969
+  },
+  {
+    "entryId": "gilbert-arenas-wizards-2007-wizards-legends",
+    "playerId": 104,
+    "name": "Gilbert Arenas",
+    "number": 0,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Warriors",
+      "Grizzlies"
+    ],
+    "rating": 90,
+    "accolades": [
+      "3x All-NBA",
+      "Most Improved",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2007
+  },
+  {
+    "entryId": "phil-chenier-bullets-1975-wizards-legends",
+    "playerId": 1715,
+    "name": "Phil Chenier",
+    "number": 45,
+    "positions": [
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Warriors"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1975
+  },
+  {
+    "entryId": "archie-clark-bullets-1972-wizards-legends",
+    "playerId": 1741,
+    "name": "Archie Clark",
+    "number": 21,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Lakers",
+      "76ers",
+      "SuperSonics",
+      "Pistons"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1966,
+    "season": 1972
+  },
+  {
+    "entryId": "chris-webber-bullets-1997-wizards-legends",
+    "playerId": 77,
+    "name": "Chris Webber",
+    "number": 4,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Warriors",
+      "Wizards",
+      "Kings",
+      "76ers",
+      "Pistons"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1997
+  },
+  {
+    "entryId": "earl-monroe-bullets-1969-wizards-legends",
+    "playerId": 90,
+    "name": "Earl Monroe",
+    "number": 10,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1960s-1980s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Knicks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA",
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1969
+  },
+  {
+    "entryId": "gus-johnson-bullets-1971-wizards-legends",
+    "playerId": 3130,
+    "name": "Gus Johnson",
+    "number": 25,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Suns",
+      "Pacers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "4x All-NBA",
+      "5x All-Star",
+      "2x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1963,
+    "season": 1971
+  },
+  {
+    "entryId": "john-wall-wizards-2018-wizards-legends",
+    "playerId": 188,
+    "name": "John Wall",
+    "number": 2,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Rockets",
+      "Clippers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA",
+      "5x All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2018
+  },
+  {
+    "entryId": "antawn-jamison-wizards-2008-wizards-legends",
+    "playerId": 80,
+    "name": "Antawn Jamison",
+    "number": 4,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1990s-2010s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Warriors",
+      "Mavericks",
+      "Cavaliers",
+      "Lakers",
+      "Clippers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Sixth Man of the Year",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2008
+  },
+  {
+    "entryId": "bailey-howell-bullets-1966-wizards-legends",
+    "playerId": 325,
+    "name": "Bailey Howell",
+    "number": 15,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Pistons",
+      "Celtics",
+      "76ers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1966
+  },
+  {
+    "entryId": "bradley-beal-wizards-2021-wizards-legends",
+    "playerId": 189,
+    "name": "Bradley Beal",
+    "number": 3,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Suns",
+      "Clippers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2021
+  },
+  {
+    "entryId": "caron-butler-wizards-2008-wizards-legends",
+    "playerId": 377,
+    "name": "Caron Butler",
+    "number": 3,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Heat",
+      "Lakers",
+      "Mavericks",
+      "Clippers",
+      "Thunder",
+      "Pistons",
+      "Kings"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2008
+  },
+  {
+    "entryId": "jeff-ruland-bullets-1984-wizards-legends",
+    "playerId": 4706,
+    "name": "Jeff Ruland",
+    "number": 43,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "76ers",
+      "Pistons"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1980,
+    "season": 1984
+  },
+  {
+    "entryId": "kristaps-porzingis-wizards-2023-wizards-legends",
+    "playerId": 181,
+    "name": "Kristaps Porzingis",
+    "number": 6,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Knicks",
+      "Mavericks",
+      "Celtics",
+      "Hawks"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "Latvia",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2023
+  },
+  {
+    "entryId": "larry-hughes-wizards-2005-wizards-legends",
+    "playerId": 2956,
+    "name": "Larry Hughes",
+    "number": 20,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "76ers",
+      "Warriors",
+      "Cavaliers",
+      "Bulls",
+      "Knicks",
+      "Magic"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1998,
+    "season": 2005
+  },
+  {
+    "entryId": "michael-jordan-wizards-2002-wizards-legends",
+    "playerId": 1,
+    "name": "Michael Jordan",
+    "number": 23,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Bulls"
+    ],
+    "rating": 88,
+    "accolades": [
+      "5x MVP",
+      "6x Champion",
+      "6x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 6,
+    "draftYear": 1984,
+    "season": 2002
+  },
+  {
+    "entryId": "moses-malone-bullets-1988-wizards-legends",
+    "playerId": 32,
+    "name": "Moses Malone",
+    "number": 4,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1990s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Stars",
+      "Spirits",
+      "Rockets",
+      "76ers",
+      "Hawks",
+      "Bucks",
+      "Spurs"
+    ],
+    "rating": 88,
+    "accolades": [
+      "3x MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1988
+  },
+  {
+    "entryId": "rod-strickland-wizards-1998-wizards-legends",
+    "playerId": 429,
+    "name": "Rod Strickland",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Knicks",
+      "Spurs",
+      "Trail Blazers",
+      "Bullets",
+      "Heat",
+      "Timberwolves",
+      "Magic",
+      "Rockets"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1998
+  },
+  {
+    "entryId": "trevor-ariza-wizards-2014-wizards-legends",
+    "playerId": 1118,
+    "name": "Trevor Ariza",
+    "number": 1,
+    "positions": [
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Knicks",
+      "Magic",
+      "Lakers",
+      "Rockets",
+      "Hornets",
+      "Trail Blazers",
+      "Heat"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2004,
+    "season": 2014
+  },
+  {
+    "entryId": "bernard-king-bullets-1991-wizards-legends",
+    "playerId": 99,
+    "name": "Bernard King",
+    "number": 30,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1990s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Nets",
+      "Jazz",
+      "Warriors",
+      "Knicks"
+    ],
+    "rating": 87,
+    "accolades": [
+      "Scoring Champ",
+      "4x All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1991
+  },
+  {
+    "entryId": "michael-adams-bullets-1992-wizards-legends",
+    "playerId": 1020,
+    "name": "Michael Adams",
+    "number": 10,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Kings",
+      "Nuggets",
+      "Hornets"
+    ],
+    "rating": 87,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1985,
+    "season": 1992
+  },
+  {
+    "entryId": "russell-westbrook-wizards-2021-wizards-legends",
+    "playerId": 48,
+    "name": "Russell Westbrook",
+    "number": 4,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Thunder",
+      "Rockets",
+      "Lakers",
+      "Clippers",
+      "Nuggets",
+      "Kings"
+    ],
+    "rating": 87,
+    "accolades": [
+      "MVP",
+      "2x Scoring Champ",
+      "9x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2008,
+    "season": 2021
+  },
+  {
+    "entryId": "walt-bellamy-zephyrs-1963-wizards-legends",
+    "playerId": 320,
+    "name": "Walt Bellamy",
+    "number": 8,
+    "positions": [
+      "C"
+    ],
+    "era": "1960s-1970s",
+    "team": "Zephyrs",
+    "teams": [
+      "Zephyrs",
+      "Packers",
+      "Bullets",
+      "Knicks",
+      "Pistons",
+      "Hawks",
+      "Jazz"
+    ],
+    "rating": 87,
+    "accolades": [
+      "Rookie of the Year",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1963
+  },
+  {
+    "entryId": "chris-webber-bullets-1995-wizards-legends",
+    "playerId": 77,
+    "name": "Chris Webber",
+    "number": 2,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Warriors",
+      "Wizards",
+      "Kings",
+      "76ers",
+      "Pistons"
+    ],
+    "rating": 86,
+    "accolades": [
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1995
+  },
+  {
+    "entryId": "greg-ballard-bullets-1983-wizards-legends",
+    "playerId": 1183,
+    "name": "Greg Ballard",
+    "number": 42,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Warriors",
+      "SuperSonics"
+    ],
+    "rating": 86,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1977,
+    "season": 1983
+  },
+  {
+    "entryId": "john-williams-bullets-1989-wizards-legends",
+    "playerId": 5637,
+    "name": "John Williams",
+    "number": 34,
+    "positions": [
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Clippers",
+      "Pacers"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1986,
+    "season": 1989
+  },
+  {
+    "entryId": "otto-porter-jr-wizards-2018-wizards-legends",
+    "playerId": 154,
+    "name": "Otto Porter Jr.",
+    "number": 22,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Bulls",
+      "Warriors",
+      "Raptors"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2018
+  },
+  {
+    "entryId": "pervis-ellison-bullets-1992-wizards-legends",
+    "playerId": 2220,
+    "name": "Pervis Ellison",
+    "number": 43,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Kings",
+      "Celtics",
+      "SuperSonics"
+    ],
+    "rating": 86,
+    "accolades": [
+      "Most Improved"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1989,
+    "season": 1992
+  },
+  {
+    "entryId": "terry-dischinger-bullets-1964-wizards-legends",
+    "playerId": 2073,
+    "name": "Terry Dischinger",
+    "number": 43,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Zephyrs",
+      "Pistons",
+      "Trail Blazers"
+    ],
+    "rating": 86,
+    "accolades": [
+      "Rookie of the Year",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1962,
+    "season": 1964
+  },
+  {
+    "entryId": "daniel-gafford-wizards-2024-wizards-legends",
+    "playerId": 423,
+    "name": "Daniel Gafford",
+    "number": 21,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Bulls",
+      "Mavericks"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2024
+  },
+  {
+    "entryId": "darrell-walker-bullets-1990-wizards-legends",
+    "playerId": 5423,
+    "name": "Darrell Walker",
+    "number": 5,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Knicks",
+      "Nuggets",
+      "Pistons",
+      "Bulls"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1983,
+    "season": 1990
+  },
+  {
+    "entryId": "earl-monroe-bullets-1968-wizards-legends",
+    "playerId": 90,
+    "name": "Earl Monroe",
+    "number": 33,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1960s-1980s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Knicks"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1968
+  },
+  {
+    "entryId": "gus-williams-bullets-1985-wizards-legends",
+    "playerId": 5625,
+    "name": "Gus Williams",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Warriors",
+      "SuperSonics",
+      "Hawks"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Champion",
+      "2x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1975,
+    "season": 1985
+  },
+  {
+    "entryId": "jack-marin-bullets-1972-wizards-legends",
+    "playerId": 3667,
+    "name": "Jack Marin",
+    "number": 24,
+    "positions": [
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Rockets",
+      "Braves",
+      "Bulls"
+    ],
+    "rating": 85,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1966,
+    "season": 1972
+  },
+  {
+    "entryId": "kevin-porter-bullets-1981-wizards-legends",
+    "playerId": 4419,
+    "name": "Kevin Porter",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Pistons",
+      "Nets"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1972,
+    "season": 1981
+  },
+  {
+    "entryId": "marcin-gortat-wizards-2015-wizards-legends",
+    "playerId": 2538,
+    "name": "Marcin Gortat",
+    "number": 4,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Magic",
+      "Suns",
+      "Clippers"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "Poland",
+    "rings": 0,
+    "draftYear": 2005,
+    "season": 2015
+  },
+  {
+    "entryId": "montrezl-harrell-wizards-2022-wizards-legends",
+    "playerId": 342,
+    "name": "Montrezl Harrell",
+    "number": 6,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Rockets",
+      "Clippers",
+      "Lakers",
+      "76ers"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Sixth Man of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "ben-wallace-wizards-1999-wizards-legends",
+    "playerId": 54,
+    "name": "Ben Wallace",
+    "number": 30,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1990s-2010s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Bullets",
+      "Magic",
+      "Pistons",
+      "Bulls",
+      "Cavaliers"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1999
+  },
+  {
+    "entryId": "brendan-haywood-wizards-2005-wizards-legends",
+    "playerId": 2789,
+    "name": "Brendan Haywood",
+    "number": 33,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Mavericks",
+      "Bobcats",
+      "Cavaliers"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2001,
+    "season": 2005
+  },
+  {
+    "entryId": "brent-price-bullets-1996-wizards-legends",
+    "playerId": 4447,
+    "name": "Brent Price",
+    "number": 20,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Rockets",
+      "Grizzlies",
+      "Kings"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1992,
+    "season": 1996
+  },
+  {
+    "entryId": "davis-bertans-wizards-2020-wizards-legends",
+    "playerId": 454,
+    "name": "Davis Bertans",
+    "number": 42,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Spurs",
+      "Mavericks",
+      "Hornets"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "Latvia",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "delon-wright-wizards-2023-wizards-legends",
+    "playerId": 5755,
+    "name": "Delon Wright",
+    "number": 55,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Raptors",
+      "Mavericks",
+      "Pistons",
+      "Hawks",
+      "Knicks"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2015,
+    "season": 2023
+  },
+  {
+    "entryId": "john-lucas-bullets-1982-wizards-legends",
+    "playerId": 3592,
+    "name": "John Lucas",
+    "number": 5,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1990s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Rockets",
+      "Warriors",
+      "Spurs",
+      "Bucks",
+      "SuperSonics"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1976,
+    "season": 1982
+  },
+  {
+    "entryId": "manute-bol-bullets-1986-wizards-legends",
+    "playerId": 463,
+    "name": "Manute Bol",
+    "number": 10,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Warriors",
+      "76ers"
+    ],
+    "rating": 84,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "South Sudan",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1986
+  },
+  {
+    "entryId": "mike-riordan-bullets-1973-wizards-legends",
+    "playerId": 4596,
+    "name": "Mike Riordan",
+    "number": 6,
+    "positions": [
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Knicks"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Champion",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1967,
+    "season": 1973
+  },
+  {
+    "entryId": "tom-gugliotta-bullets-1994-wizards-legends",
+    "playerId": 376,
+    "name": "Tom Gugliotta",
+    "number": 24,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Timberwolves",
+      "Suns",
+      "Jazz",
+      "Hawks"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1994
+  },
+  {
+    "entryId": "christian-laettner-wizards-2003-wizards-legends",
+    "playerId": 3425,
+    "name": "Christian Laettner",
+    "number": 44,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Timberwolves",
+      "Hawks",
+      "Pistons",
+      "Mavericks",
+      "Heat"
+    ],
+    "rating": 83,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1992,
+    "season": 2003
+  },
+  {
+    "entryId": "nen-wizards-2013-wizards-legends",
+    "playerId": 2857,
+    "name": "Nenê",
+    "number": 42,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Nuggets",
+      "Rockets"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "Brazil",
+    "rings": 0,
+    "draftYear": 2002,
+    "season": 2013
+  },
+  {
+    "entryId": "kevin-porter-bullets-1975-wizards-legends",
+    "playerId": 4419,
+    "name": "Kevin Porter",
+    "number": 10,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Pistons",
+      "Nets"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1972,
+    "season": 1975
+  },
+  {
+    "entryId": "marcin-gortat-wizards-2017-wizards-legends",
+    "playerId": 2538,
+    "name": "Marcin Gortat",
+    "number": 13,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Magic",
+      "Suns",
+      "Clippers"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "Poland",
+    "rings": 0,
+    "draftYear": 2005,
+    "season": 2017
+  },
+  {
+    "entryId": "harvey-grant-bullets-1991-wizards-legends",
+    "playerId": 2563,
+    "name": "Harvey Grant",
+    "number": 44,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Trail Blazers",
+      "Wizards",
+      "76ers"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1988,
+    "season": 1991
+  },
+  {
+    "entryId": "jeff-malone-bullets-1987-wizards-legends",
+    "playerId": 427,
+    "name": "Jeff Malone",
+    "number": 24,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Jazz",
+      "76ers",
+      "Heat"
+    ],
+    "rating": 81,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1987
+  }
+]

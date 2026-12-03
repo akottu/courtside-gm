@@ -3,6 +3,7 @@
 import Icon from "@/components/ui/Icon";
 import { PoolLabel } from "@/components/ui/TeamBadge";
 import { useState } from "react";
+import PoolPlayersSheet from "@/components/draft/PoolPlayersSheet";
 import { useCoins } from "@/hooks/useCoins";
 import { useWins } from "@/hooks/useWins";
 import { POOL_GROUPS } from "@/domain/players/poolGroups";
@@ -31,6 +32,7 @@ export default function PoolPicker({
   const { purchasedPools, unlockedPools } = useCoins();
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState("");
+  const [showPlayers, setShowPlayers] = useState(false);
 
   const searchLower = search.toLowerCase().trim();
 
@@ -62,6 +64,16 @@ export default function PoolPicker({
           <Icon name={open ? "keyboard_arrow_up" : "keyboard_arrow_down"} />
         </span>
       </button>
+      {category !== "random" && (
+        <button
+          type="button"
+          onClick={() => setShowPlayers(true)}
+          className="mt-1.5 flex min-h-8 items-center gap-1 text-xs font-semibold text-neutral-400 transition hover:text-brand-400"
+        >
+          <Icon name="groups" /> See the {poolSize(category)} players in {poolDisplayInfo(category).name}
+        </button>
+      )}
+      {showPlayers && <PoolPlayersSheet poolId={category} locked={false} onClose={() => setShowPlayers(false)} />}
 
       {open && (
         <div className="mt-2 rounded-xl border border-neutral-800 bg-neutral-900/80 p-3">

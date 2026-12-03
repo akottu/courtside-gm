@@ -75,6 +75,9 @@ Who writes, in the tables below: **Server** = API routes and server modules with
 |---|---|---|---|
 | `ratings` | A player's rating per mode (`format` holds the mode id), with wins and losses. PK (`user_id`, `format`) | Server, through `bump_rating()` | Everyone |
 | `cpu_ratings` | Each CPU level's rating per mode. PK (`mode`, `tier`). Starting values in `seed/` | Server, through `bump_cpu_rating()` | Everyone |
+| `puzzle_ratings` | Each Perfect Team puzzle's rating and its solvers' wins, draws and losses. PK `puzzle_id` (`d~<day>` or `<pool>~<n>`). A row appears when the puzzle is first offered or played | Server (`src/server/perfectPuzzles.ts`), through `record_puzzle_attempt()` | Server only |
+| `puzzle_attempts` | A player's rated attempt at a puzzle (the first only): picks, score, result, rating change. PK (`user_id`, `puzzle_id`); FK `user_id` → `profiles` (cascade) | Server, through `record_puzzle_attempt()` | Server only |
+| `higher_lower_runs` | Higher or Lower's finished runs: streak, seed, whether it was the day's run (one counted a player a day). FK `user_id` → `profiles` (cascade) | Server (`/api/higher-lower`, replaying the guesses) | Everyone (the best-streak board) |
 
 ### 04 Matches (head-to-head)
 
@@ -90,11 +93,11 @@ All written by the server (`src/server/matchServer.ts`, `/api/match`). Updates a
 
 ### 05 Groups
 
-Drafts for 2–8 players (Playoff Run, The Cut), with guests who play without an account. Written by the server (`src/server/groupServer.ts`, `src/server/groupOps.ts`, `/api/group`). In the member tables `user_id` is **text**: an account id or a guest id, so it has no foreign key.
+Drafts for 2–8 players (Playoff Run, The Cut, Sealed List: `mode`), with guests who play without an account. Written by the server (`src/server/groupServer.ts`, `src/server/groupOps.ts`, `/api/group`). In the member tables `user_id` is **text**: an account id or a guest id, so it has no foreign key.
 
 | Table | Purpose | Read |
 |---|---|---|
-| `group_matches` | The group: code, mode, format, pace, size, host, state, results, The Cut's rounds, deadlines | Members (via `is_group_member`), the host, anyone if public and `waiting`, anyone once `done` |
+| `group_matches` | The group: code, mode (`playoff-run`, `gauntlet`, `sealed-list`: always sealed format, finished by a round robin), format, pace, size, host, state, results, The Cut's rounds, deadlines | Members (via `is_group_member`), the host, anyone if public and `waiting`, anyone once `done` |
 | `group_members` | Seats: name, submitted, bid turn, misses, CPU flag, place, rating change | **Everyone** (see §7) |
 | `group_lists` | Sealed format: each player's bid list | The player |
 | `group_round_bids` | Rounds format: each player's bid per turn | The player |
@@ -111,6 +114,7 @@ Drafts for 2–8 players (Playoff Run, The Cut), with guests who play without an
 | `challenges` | "Beat my lineup": a saved draft and pool; claiming fills in the challenger's side. Creator deleted → challenge deleted; challenger deleted → unset | Browser: create, and claim (challenger columns only) | Everyone |
 | `chat_messages` | Chat inside one match or one group (exactly one parent) | Browser sends own | Everyone |
 | `global_chat` | The site-wide chat | Browser sends own | Everyone |
+| `referrals` | Who invited whom from an invite link (`?ref=<username>`): one row per new player, recorded within a week of signing up. Either player deleted → row deleted | Server (`/api/account/referral`; paid in `src/server/referrals.ts`) | Server |
 | `in_app_notifications` | The bell menu: type, title, body, same-site link, read. `type` must be one of the 8 kinds `src/server/notify.ts` sends | Server (`src/server/notify.ts`); marked read via `/api/notifications` | The player |
 
 ### 07 Economy
@@ -130,7 +134,7 @@ Server writes (`src/server/franchiseServer.ts`, `/api/franchise`); everyone read
 |---|---|
 | `franchise_teams` | One team per GM per month: roster, spent, version |
 | `franchise_checkins` | Each day a GM opened the board (only the GM reads their own) |
-| `franchise_lots` | Every lot ever on a month's board; a unique index allows one open lot per slot, which stops two servers refilling the same slot |
+| `franchise_lots` | Every lot ever on a month's board, each a player's season version (`season`); a unique index allows one open lot per slot, which stops two servers refilling the same slot |
 | `franchise_results` | A finished month's standings and bracket |
 
 ### 09 Site
@@ -150,10 +154,11 @@ Server writes (`src/server/franchiseServer.ts`, `/api/franchise`); everyone read
 | `handle_new_user()` | Signup trigger: creates the profile | Trigger only |
 | `get_profile_by_username(uname)` | Public profile lookup | Everyone |
 | `get_leaderboard(min_games, limit)` | Net wins vs the CPU (capped at 100 rows) | Everyone |
-| `get_challenge_leaderboard(week, limit)` | Best weekly-challenge run per player (capped at 200) | Everyone |
+| `get_challenge_leaderboard(week, limit)` | Best weekly-challenge run per player (capped at 200), with the final team score (chemistry in) | Everyone |
 | `get_player_title_stats(user_id)` | Stats behind a GM title | Server |
 | `bump_rating(user, format, change, won)` | Change a player's rating in one statement | Server |
 | `bump_cpu_rating(mode, tier, change, won)` | Change a CPU level's rating in one statement | Server |
+| `record_puzzle_attempt(user, puzzle, picks, score, result, rating_before, change, puzzle_start, puzzle_before, puzzle_change)` | Record a player's first attempt at a Perfect Team puzzle and move their `perfect-team` rating and the puzzle's, together; false if they already have one | Server |
 | `peek_match(id)`, `peek_group(id)` | A waiting match or group, for the join screen | Everyone |
 | `find_by_code(code)` | Join code → waiting group or match | Everyone |
 | `is_group_member(match)` | Is the caller seated in this group? (used by policies) | Everyone (answers for the caller) |

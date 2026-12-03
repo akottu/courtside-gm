@@ -23,6 +23,7 @@ import { penaltyForSlot } from "@/domain/draft/positionPenalty";
 import { useScrollIntoView } from "@/hooks/useScrollIntoView";
 import { ASYNC_MOVE_HOURS, missesToTakeover } from "@/domain/pvp/pvp";
 import { categoryName } from "@/domain/simulation/stats";
+import { rosterLiveScore } from "@/domain/modes/liveScore";
 import { describeRound } from "./describeRound";
 
 function Shell({ children }: { children: React.ReactNode }) {
@@ -103,6 +104,13 @@ export default function GroupRounds({
         <div className="order-2 md:order-1">
           <h2 className="mb-2 text-sm font-semibold text-neutral-400">
             Your roster <span className="text-neutral-600">&middot; ${mine?.budget ?? 0} left</span>
+            {mine && rosterLiveScore(mine.roster, match.category) !== null && (
+              <span className="text-neutral-600">
+                {" "}
+                &middot; team score{" "}
+                <span className="font-mono text-white">{rosterLiveScore(mine.roster, match.category)!.toFixed(1)}</span>
+              </span>
+            )}
           </h2>
           <div className="flex flex-col gap-2">
             {mine?.roster.map((entry, i) => (
@@ -259,6 +267,9 @@ export default function GroupRounds({
                   </div>
                   <p className="mt-0.5 font-mono text-2xs text-neutral-500">
                     ${seat.budget} left &middot; {filled(i)}/5
+                    {rosterLiveScore(seat.roster, match.category) !== null && (
+                      <> &middot; score {rosterLiveScore(seat.roster, match.category)!.toFixed(1)}</>
+                    )}
                     {seat.pending?.length ? (
                       <span className="font-sans text-brand-400/80"> &middot; {seat.pending.length} to place</span>
                     ) : null}

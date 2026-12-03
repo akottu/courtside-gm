@@ -11,16 +11,24 @@ import { supabase } from "@/data/supabase";
 import { ALT_MODE_COLOR, STANDARD_MODE_COLOR } from "@/domain/modes/modes";
 import { CPU_TIER_IDS, type CpuTier } from "@/domain/cpu/cpu";
 import {
+  GAUNTLET_STREAK_BOARD,
+  gauntletStreakBoard,
+  PLAYOFF_RUNS_BOARD,
+  playoffRunBoard,
+  type BoardGame,
+} from "@/domain/progression/modeBoards";
+import {
   activeSince,
   hourlyCoins,
   hourlyPrizes,
   RATING_BOARD_RULE,
-  RATING_PAY_FORMATS,
   ratingBoard,
   type RatingStanding,
 } from "@/domain/progression/ratingPay";
 import Coins from "@/components/ui/Coins";
 import PrizeLine from "@/components/progression/PrizeLine";
+import ModeUnlockActions from "@/components/modes/ModeUnlockActions";
+import { useModeStatuses } from "@/hooks/useModeStatuses";
 import { matchAction } from "@/hooks/matchClient";
 import { groupAction } from "@/hooks/groupClient";
 import { useCpuRatings } from "@/hooks/useCpuRatings";
@@ -50,10 +58,11 @@ interface ModeInfo {
   color: string;
   href: string;
   tagline: string;
-  /** Who you play: "1v1" modes work vs the CPU and online; "Solo" runs are vs the CPU; "Group" is 3–8 GMs. */
-  kind: "1v1" | "Solo" | "Group";
+  /** Who you play: "1v1" modes work vs the CPU and online; "Solo" runs are vs the CPU; "Group" is 2–8 GMs;
+   *  "Puzzle" is quick, no draft, made to share. */
+  kind: "1v1" | "Solo" | "Group" | "Puzzle";
   /** Where it can be played, shown on the tile (many modes are more than one kind of game). */
-  plays: ("Solo" | "CPU" | "Online" | "Friends")[];
+  plays: ("Solo" | "CPU" | "Online" | "Friends" | "Puzzle")[];
   /** Not built yet: shown greyed out with a Soon tag. */
   soon?: boolean;
 }
@@ -98,7 +107,7 @@ const MODES: ModeInfo[] = [
     emoji: "📉",
     color: ALT_MODE_COLOR,
     href: "/deficit",
-    tagline: "One GM starts $5–15 short",
+    tagline: "Either GM (you or the CPU) may start $5–15 short · ratings count the gap",
     kind: "1v1",
     plays: EVERYWHERE,
   },
@@ -153,14 +162,34 @@ const MODES: ModeInfo[] = [
     plays: ["Solo"],
   },
   {
+    id: "perfect-team",
+    name: "Perfect Team",
+    emoji: "🧩",
+    color: ALT_MODE_COLOR,
+    href: "/perfect-team",
+    tagline: "No opponent · every player has a price · build the best five for $25",
+    kind: "Puzzle",
+    plays: ["Puzzle"],
+  },
+  {
+    id: "higher-lower",
+    name: "Higher or Lower",
+    emoji: "↕️",
+    color: ALT_MODE_COLOR,
+    href: "/higher-lower",
+    tagline: "Is the next player rated higher or lower? · a new run every day",
+    kind: "Puzzle",
+    plays: ["Puzzle"],
+  },
+  {
     id: "playoff-run",
     name: "Playoff Run",
     emoji: "🏆",
     color: ALT_MODE_COLOR,
     href: "/playoff-run",
-    tagline: "8 GMs draft from one 40-player pool · then a bracket",
+    tagline: "You and 7 CPU GMs draft from one 40-player pool · then a bracket",
     kind: "Solo",
-    plays: EVERYWHERE,
+    plays: ["Solo"],
   },
   {
     id: "group-gauntlet",
@@ -178,9 +207,9 @@ const MODES: ModeInfo[] = [
     emoji: "📝",
     color: ALT_MODE_COLOR,
     href: "/sealed-list",
-    tagline: "Hand in every bid before it starts · then watch it play out",
-    kind: "1v1",
-    plays: ["CPU"],
+    tagline: "2–8 GMs hand in every bid up front · then everyone plays everyone",
+    kind: "Group",
+    plays: ["Friends"],
   },
   {
     id: "second-price",
@@ -190,7 +219,7 @@ const MODES: ModeInfo[] = [
     href: "/second-price",
     tagline: "Top bid wins, but pays the runner-up's bid",
     kind: "1v1",
-    plays: ["CPU"],
+    plays: EVERYWHERE,
   },
   {
     id: "falling-price",
@@ -210,7 +239,7 @@ const MODES: ModeInfo[] = [
     href: "/package-deal",
     tagline: "Players come up in pairs · one bid buys both · your worst one is cut",
     kind: "1v1",
-    plays: ["CPU"],
+    plays: EVERYWHERE,
   },
   {
     id: "downhill",
@@ -220,7 +249,7 @@ const MODES: ModeInfo[] = [
     href: "/downhill",
     tagline: "Every bid must be lower than your last one",
     kind: "1v1",
-    plays: ["CPU"],
+    plays: EVERYWHERE,
   },
   // Coming soon.
   {
@@ -269,8 +298,6 @@ const MODES: ModeInfo[] = [
   },
 ];
 
-const TOP_N = 5;
-
 interface ModeLeaderRow {
   user_id: string;
   display_name: string;
@@ -312,7 +339,7 @@ const GAUNTLET_COLUMNS = [{ label: "Streak", title: "Best streak" }];
 
 /** Every board has column names: its own, or Rating (Streak for Gauntlet). */
 const columnsFor = (modeId: string) =>
-  STAT_COLUMNS[modeId] ?? (modeId === "gauntlet" ? GAUNTLET_COLUMNS : RATING_COLUMNS);
+  STAT_COLUMNS[modeId] ?? (modeId === "gauntlet" || modeId === "higher-lower" ? GAUNTLET_COLUMNS : RATING_COLUMNS);
 
 /** The vs CPU page's remembered level (app/play/cpu). */
 const CPU_LEVEL_KEY = "cgm-cpu-difficulty";
@@ -326,29 +353,37 @@ function withLevel(href: string, level: CpuTier | "random"): string {
 }
 
 /** The group modes played against a whole field of CPUs, and their online lobby's key. */
-const GROUP_LOBBY: Record<string, "playoff-run" | "gauntlet"> = {
-  "playoff-run": "playoff-run",
+const GROUP_LOBBY: Record<string, "gauntlet"> = {
   "group-gauntlet": "gauntlet",
 };
 
 /** What each board ranks by; every other mode ranks by rating. */
 const STANDINGS_LABEL: Record<string, string> = {
   gauntlet: "best streak",
+  "higher-lower": "best streak",
   "playoff-run": "deepest runs",
 };
 
 /**
- * The paid rating a mode's board shows (The Cut is rated as "gauntlet"), or
- * null if the board ranks by something else or its rating isn't paid.
+ * The hourly-paid board a mode's standings are: its rating (The Cut is rated
+ * as "gauntlet"), or Gauntlet's streak and Playoff Run's titles boards
+ * (src/domain/progression/modeBoards). Null for a mode that isn't paid.
  */
 function ratingFormatOf(modeId: string): string | null {
-  if (modeId in STANDINGS_LABEL) return null;
+  if (modeId === "gauntlet") return GAUNTLET_STREAK_BOARD;
+  if (modeId === "playoff-run") return PLAYOFF_RUNS_BOARD;
   const format = modeId === "group-gauntlet" ? "gauntlet" : modeId;
-  return RATING_PAY_FORMATS.includes(format) ? format : null;
+  return hourlyPrizes(format).length > 0 ? format : null;
 }
 
 export default function AlternativeModes() {
   const { user, signInWithGoogle } = useAuth();
+  const unlocks = useModeStatuses();
+  /** A signed-in player's status for a locked mode (null when it's open, or signed out). */
+  const lockOf = (id: string) => {
+    const st = unlocks.modes?.find((x) => x.id === id);
+    return st && !st.unlocked ? st : null;
+  };
   const modes = MODES;
   // Nothing open until the player taps a mode; tapping it again closes it.
   const [modeId, setModeId] = useState<string | null>(null);
@@ -398,8 +433,8 @@ export default function AlternativeModes() {
     router.push(`/match/${result.data.id as string}`);
   }
 
-  // Playoff Run and The Cut online: join the open lobby for that mode (or open one).
-  async function joinLobby(key: "playoff-run" | "gauntlet") {
+  // The Cut online: join its open lobby (or open one).
+  async function joinLobby(key: "gauntlet") {
     if (!user) {
       void signInWithGoogle();
       return;
@@ -453,6 +488,23 @@ export default function AlternativeModes() {
   const panelAfter = openIndex < 0 ? -1 : Math.min(modes.length - 1, Math.floor(openIndex / cols) * cols + cols - 1);
 
   const panel = (mode: ModeInfo) => {
+    const locked = lockOf(mode.id);
+    if (locked) {
+      return (
+        <div
+          className="rounded-[18px] border p-4 sm:p-5"
+          style={{ borderColor: `${mode.color}55`, background: "#121212" }}
+        >
+          <h3 className="flex items-center gap-2 text-lg font-extrabold text-white">
+            <EmojiIcon emoji={mode.emoji} style={{ color: mode.color }} />
+            {mode.name}
+            <Icon name="lock" className="text-[18px] text-neutral-400" />
+          </h3>
+          <p className="mb-3 mt-0.5 text-sm text-neutral-400">{mode.tagline}</p>
+          <ModeUnlockActions status={locked} buy={unlocks.buy} compact />
+        </div>
+      );
+    }
     const versus = mode.kind === "1v1";
     const online = versus && mode.plays.includes("Online");
     // Playoff Run and The Cut: against all seven CPU levels at once (no level to pick), or online.
@@ -563,14 +615,7 @@ export default function AlternativeModes() {
               className="mb-2"
             />
           ) : (
-            <PrizeLine
-              note={
-                mode.id in STANDINGS_LABEL
-                  ? "Its top 5 by rating earn coins every hour: see Top rated on the Online page."
-                  : undefined
-              }
-              className="mb-2"
-            />
+            <PrizeLine className="mb-2" />
           )}
           {loading ? (
             <div className="flex flex-col gap-1.5">
@@ -629,7 +674,7 @@ export default function AlternativeModes() {
                             {cell.text}
                           </span>
                         ))
-                      ) : mode.id === "gauntlet" && row.best_streak != null ? (
+                      ) : (mode.id === "gauntlet" || mode.id === "higher-lower") && row.best_streak != null ? (
                         <span className="w-12 shrink-0 text-center font-mono text-xs font-bold text-brand-400 sm:w-14">
                           <Icon name="local_fire_department" /> {row.best_streak}
                         </span>
@@ -710,6 +755,9 @@ export default function AlternativeModes() {
                   >
                     {m.name}
                   </span>
+                  {!m.soon && lockOf(m.id) && (
+                    <Icon name="lock" className="shrink-0 text-[16px] text-neutral-500" aria-label="Locked" />
+                  )}
                 </span>
                 <span className="text-xs leading-snug text-neutral-400 sm:text-[13px]">{m.tagline}</span>
                 {m.soon && (
@@ -771,141 +819,66 @@ function loadStandings(modeId: string, ahead = false): Promise<ModeLeaderRow[]> 
 async function fetchModeLeaderboard(modeId: string): Promise<ModeLeaderRow[]> {
   if (!supabase) return [];
   if (modeId === "gauntlet") return fetchGauntletStreaks();
+  if (modeId === "higher-lower") return fetchHigherLowerStreaks();
   // Playoff: titles, then finals, semis and runs as tiebreakers
   if (modeId === "playoff-run") return fetchPlayoffStandings();
   // The Cut is rated as "gauntlet" (group_matches.mode); the rest by their own id.
   return fetchRatingStandings(modeId === "group-gauntlet" ? "gauntlet" : modeId);
 }
 
-/** Gauntlet leaderboard: longest consecutive win streak per user. */
+/** Gauntlet's board: longest run of straight wins (the board that's paid hourly). */
 async function fetchGauntletStreaks(): Promise<ModeLeaderRow[]> {
   if (!supabase) return [];
-
-  // Fetch all gauntlet games ordered by time so we can compute streaks
   const { data: games, error } = await supabase
     .from("games")
-    .select("user_id, user_won, played_at")
+    .select("user_id, user_won, series_result, played_at")
     .eq("mode", "gauntlet")
-    .order("played_at", { ascending: true })
-    .limit(10000);
+    .limit(20000);
   if (error) console.error("Gauntlet standings:", error.message);
-  if (!games || games.length === 0) return [];
-
-  // Group games by user in chronological order, compute longest streak
-  const byUser = new Map<string, { wins: number; losses: number; bestStreak: number; currentStreak: number }>();
-  for (const g of games as { user_id: string; user_won: boolean }[]) {
-    const rec = byUser.get(g.user_id) ?? { wins: 0, losses: 0, bestStreak: 0, currentStreak: 0 };
-    if (g.user_won) {
-      rec.wins++;
-      rec.currentStreak++;
-      if (rec.currentStreak > rec.bestStreak) rec.bestStreak = rec.currentStreak;
-    } else {
-      rec.losses++;
-      rec.currentStreak = 0;
-    }
-    byUser.set(g.user_id, rec);
-  }
-
-  const top = Array.from(byUser.entries())
-    .map(([user_id, r]) => ({
-      user_id,
-      wins: r.wins,
-      losses: r.losses,
-      net_wins: r.wins - r.losses,
-      best_streak: r.bestStreak,
-    }))
-    .sort((a, b) => b.best_streak - a.best_streak || b.wins - a.wins)
-    .slice(0, TOP_N);
-
-  const { data: profiles } = await supabase
-    .from("profiles")
-    .select("id, display_name, avatar_url")
-    .in(
-      "id",
-      top.map((t) => t.user_id),
-    );
-  const byId = new Map((profiles ?? []).map((p) => [p.id as string, p]));
-
-  return top.map((t) => ({
-    ...t,
-    display_name: (byId.get(t.user_id)?.display_name as string) ?? "GM",
-    avatar_url: (byId.get(t.user_id)?.avatar_url as string | null) ?? null,
+  const top = gauntletStreakBoard((games ?? []) as BoardGame[], new Date()).map((r) => ({
+    user_id: r.user_id,
+    wins: r.wins,
+    losses: r.losses,
+    net_wins: r.wins - r.losses,
+    best_streak: r.rank[0],
   }));
+  return withProfiles(top);
 }
 
-/**
- * How many rounds a saved Playoff run won (0 = out in the quarterfinals,
- * 3 = champion). Bracket saves store "roundsWon-lost" (e.g. "2-1" lost the
- * Finals, "3-0" won it); the very first version stored a 7-game series score
- * ("4-2"), which only tells us whether the run ended in a title.
- */
-function playoffRoundsWon(seriesResult: string | null, won: boolean): number {
-  if (won) return 3;
-  const [a, b] = (seriesResult ?? "").split("-").map(Number);
-  if (!Number.isFinite(a) || !Number.isFinite(b) || a + b > 3) return 0;
-  return Math.min(Math.max(a, 0), 2);
+/** Higher or Lower's board: each GM's best streak. */
+async function fetchHigherLowerStreaks(): Promise<ModeLeaderRow[]> {
+  if (!supabase) return [];
+  const { data, error } = await supabase
+    .from("higher_lower_runs")
+    .select("user_id, streak")
+    .order("streak", { ascending: false })
+    .limit(500);
+  if (error) console.error("Higher or Lower standings:", error.message);
+  const best = new Map<string, number>();
+  for (const r of data ?? []) if (!best.has(r.user_id as string)) best.set(r.user_id as string, r.streak as number);
+  const top = Array.from(best.entries())
+    .slice(0, 10)
+    .map(([user_id, streak]) => ({ user_id, wins: 0, losses: 0, net_wins: 0, best_streak: streak }));
+  return withProfiles(top);
 }
 
-/** Playoff leaderboard: titles, then finals, semis and total runs as tiebreakers. */
+/** Playoff Run's board: titles, then finals, semis and runs (the board that's paid hourly). */
 async function fetchPlayoffStandings(): Promise<ModeLeaderRow[]> {
   if (!supabase) return [];
-
   const { data: games, error } = await supabase
     .from("games")
-    .select("user_id, user_won, series_result")
+    .select("user_id, user_won, series_result, played_at")
     .eq("mode", "playoff-run")
-    .limit(10000);
+    .limit(20000);
   if (error) console.error("Playoff standings:", error.message);
-  if (!games || games.length === 0) return [];
-
-  const byUser = new Map<
-    string,
-    { titles: number; finals: number; semis: number; runs: number; wins: number; losses: number }
-  >();
-  for (const g of games as { user_id: string; user_won: boolean; series_result: string | null }[]) {
-    const rec = byUser.get(g.user_id) ?? { titles: 0, finals: 0, semis: 0, runs: 0, wins: 0, losses: 0 };
-    const rounds = playoffRoundsWon(g.series_result, g.user_won);
-    rec.runs++;
-    if (rounds >= 1) rec.semis++;
-    if (rounds >= 2) rec.finals++;
-    if (rounds >= 3) rec.titles++;
-    if (g.user_won) rec.wins++;
-    else rec.losses++;
-    byUser.set(g.user_id, rec);
-  }
-
-  const top = Array.from(byUser.entries())
-    .map(([user_id, r]) => ({
-      user_id,
-      wins: r.wins,
-      losses: r.losses,
-      net_wins: r.wins - r.losses,
-      rank: [r.titles, r.finals, r.semis, r.runs],
-    }))
-    .sort((a, b) => compareRank(a.rank, b.rank))
-    .slice(0, TOP_N)
-    .map(({ rank, ...t }) => ({ ...t, stats: rank.map((n) => ({ text: String(n), empty: n === 0 })) }));
-
-  const { data: profiles } = await supabase
-    .from("profiles")
-    .select("id, display_name, avatar_url")
-    .in(
-      "id",
-      top.map((t) => t.user_id),
-    );
-  const byId = new Map((profiles ?? []).map((p) => [p.id as string, p]));
-
-  return top.map((t) => ({
-    ...t,
-    display_name: (byId.get(t.user_id)?.display_name as string) ?? "GM",
-    avatar_url: (byId.get(t.user_id)?.avatar_url as string | null) ?? null,
+  const top = playoffRunBoard((games ?? []) as BoardGame[], new Date()).map((r) => ({
+    user_id: r.user_id,
+    wins: r.wins,
+    losses: r.losses,
+    net_wins: r.wins - r.losses,
+    stats: r.rank.map((n) => ({ text: String(n), empty: n === 0 })),
   }));
-}
-
-/** Higher wins in each column, left to right. */
-function compareRank(a: number[], b: number[]): number {
-  for (let i = 0; i < a.length; i++) if (b[i] !== a[i]) return b[i] - a[i];
-  return 0;
+  return withProfiles(top);
 }
 
 /** A mode's top GMs by rating (at least one rated game in it). */

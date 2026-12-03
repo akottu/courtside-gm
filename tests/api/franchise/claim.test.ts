@@ -127,6 +127,31 @@ describe("claiming a player off the board", { concurrency: true }, () => {
     assert.equal(team.spent, GM_ROSTER_SIZE + 30);
   });
 
+  test("players the team already had keep what they cost, including one signed before seasons were stored; only the new one costs today's price", async () => {
+    const gm = await newSignedInPlayer();
+    const [old, signed] = FRANCHISE_STARS.filter(
+      (p, i, all) => p.id !== STAR.id && all.findIndex((q) => q.id === p.id) === i,
+    );
+    assert.ok(signed.season, "starting state: a player signed with his season");
+    const roster = [
+      { player_id: old.id, paid: 46, at: AT.toISOString() }, // no season: signed before seasons were stored
+      { player_id: signed.id, season: signed.season, paid: 9, at: AT.toISOString() },
+    ];
+    await insertTeam(MONTH, gm.id, { joined_day: DAY, roster, spent: 55 });
+    const lotId = await lot({ startPrice: 30 });
+    assert.equal((await claim({ action: "claim", lotId }, gm)).status, 200);
+    const team = (await teamOf(MONTH, gm.id))!;
+    assert.deepEqual(
+      new Map(team.roster.map((l) => [l.player_id, l.paid])),
+      new Map([
+        [old.id, 46],
+        [signed.id, 9],
+        [STAR.id, 30],
+      ]),
+    );
+    assert.equal(team.spent, 55 + 30);
+  });
+
   // ── Sad path: valid request, not allowed ──────────────────────────────────────
 
   test("a lot someone else already claimed, or one dropped from the board, can't be claimed (409)", async () => {

@@ -2,12 +2,13 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { fetchAdminActivity } from "@/data/adminActivity";
+import { useOnReturn } from "./useOnReturn";
 import type { ActivityGame, ModeFilter } from "@/domain/site/activityFeed";
 import type { Audience } from "@/domain/site/analyticsReport";
 
 export interface AdminActivityState {
   games: ActivityGame[];
-  today: { people: number; ai: number } | null;
+  today: { people: number; ai: number; drafts: number } | null;
   loading: boolean;
   error: string | null;
   /** More games older than these. */
@@ -56,6 +57,9 @@ export function useAdminActivity(who: Audience, mode: ModeFilter, enabled: boole
     setNext(null);
     if (enabled) load(null);
   }, [enabled, load, attempt]);
+
+  // Back on a page left open: start again from the newest games.
+  useOnReturn(() => setAttempt((n) => n + 1));
 
   return {
     games,

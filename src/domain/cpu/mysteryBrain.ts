@@ -20,7 +20,7 @@
 import type { DraftState } from "@/domain/draft/draft";
 import { HINT_COSTS, revealHint, type HintType } from "@/domain/modes/mystery";
 import { getPool } from "@/domain/players/pools";
-import { getTier } from "@/domain/players/tiers";
+import { getTier, TIERS } from "@/domain/players/tiers";
 import type { Player, RosterEntry, Side } from "@/domain/types";
 
 /** One side's hints in a Mystery draft: on which player, and what it has spent on hints so far. */
@@ -149,6 +149,8 @@ export const HINT_POLICY = {
   keepPerSlot: 4,
   /** Buy the exact rating once the tier says he's in the pool's top tier. */
   ratingAtTop: true,
+  /** ...and only when the players he could be spread at least this much (one standard deviation). */
+  ratingSpread: 1,
   /** Buy the tier only on players up while at least this share of the budget is left. */
   minBudgetShare: 0,
 };
@@ -195,13 +197,27 @@ export function chooseHints(s: DraftState, side: Side, sharpness: number, roll: 
   )
     buy("tier");
   if (HINT_POLICY.ratingAtTop && held.has("tier")) {
-    // In the pool's top tier: worth paying to know exactly how good.
-    const best = getTier(Math.max(...cands.map((p) => p.rating))).name;
+    // In the pool's top tier: worth paying to know exactly how good. A top tier whose
+    // players all share one rating (the 99s, in Galaxy) is already exact from the tier
+    // hint, so the top tier that counts is the highest one whose ratings differ.
+    const best = topVariedTier(cands.map((p) => p.rating));
     const tier = getTier(real.rating).name;
     const fits = matching(cands, real, Array.from(held));
-    if (tier === best && spread(fits.map((p) => p.rating)) >= 1.5 && can("rating", keep + 2)) buy("rating");
+    if (tier === best && spread(fits.map((p) => p.rating)) >= HINT_POLICY.ratingSpread && can("rating", keep + 2))
+      buy("rating");
   }
   return bought;
+}
+
+/** The highest tier holding two or more different ratings (else the highest tier there is). */
+function topVariedTier(ratings: number[]): string {
+  const seen = new Map<string, Set<number>>();
+  for (const r of ratings) {
+    const name = getTier(r).name;
+    seen.set(name, (seen.get(name) ?? new Set<number>()).add(r));
+  }
+  const varied = TIERS.find((t) => (seen.get(t.name)?.size ?? 0) >= 2);
+  return varied?.name ?? getTier(Math.max(...ratings)).name;
 }
 
 /** Pays for the hints and records them (they belong to this player only). */

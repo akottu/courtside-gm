@@ -1,0 +1,763 @@
+[
+  {
+    "entryId": "bob-pettit-hawks-1963-jersey-9",
+    "playerId": 39,
+    "name": "Bob Pettit",
+    "number": 9,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1950s-1960s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks"
+    ],
+    "rating": 91,
+    "accolades": [
+      "2x MVP",
+      "Champion",
+      "2x Scoring Champ"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1963
+  },
+  {
+    "entryId": "rajon-rondo-celtics-2012-jersey-9",
+    "playerId": 71,
+    "name": "Rajon Rondo",
+    "number": 9,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Kings",
+      "Bulls",
+      "Pelicans",
+      "Lakers",
+      "Clippers",
+      "Cavaliers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2012
+  },
+  {
+    "entryId": "tony-parker-spurs-2012-jersey-9",
+    "playerId": 52,
+    "name": "Tony Parker",
+    "number": 9,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Hornets"
+    ],
+    "rating": 91,
+    "accolades": [
+      "3x Champion",
+      "Finals MVP",
+      "2x All-NBA"
+    ],
+    "country": "France",
+    "rings": 3,
+    "draftYear": null,
+    "season": 2012
+  },
+  {
+    "entryId": "andre-iguodala-warriors-2015-jersey-9",
+    "playerId": 118,
+    "name": "Andre Iguodala",
+    "number": 9,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "76ers",
+      "Nuggets",
+      "Heat"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Champion",
+      "Finals MVP",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2015
+  },
+  {
+    "entryId": "derrick-white-celtics-2024-jersey-9",
+    "playerId": 283,
+    "name": "Derrick White",
+    "number": 9,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Spurs"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Champion",
+      "2x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2024
+  },
+  {
+    "entryId": "rashad-lewis-magic-2009-jersey-9",
+    "playerId": 501,
+    "name": "Rashad Lewis",
+    "number": 9,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1990s-2010s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "SuperSonics",
+      "Wizards",
+      "Heat"
+    ],
+    "rating": 90,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2009
+  },
+  {
+    "entryId": "ausar-thompson-pistons-2026-jersey-9",
+    "playerId": 520,
+    "name": "Ausar Thompson",
+    "number": 9,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "dan-majerle-suns-1993-jersey-9",
+    "playerId": 140,
+    "name": "Dan Majerle",
+    "number": 9,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Cavaliers",
+      "Heat"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x All-Star",
+      "2x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1993
+  },
+  {
+    "entryId": "luol-deng-bulls-2011-jersey-9",
+    "playerId": 117,
+    "name": "Luol Deng",
+    "number": 9,
+    "positions": [
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Heat",
+      "Lakers",
+      "Timberwolves"
+    ],
+    "rating": 89,
+    "accolades": [],
+    "country": "United Kingdom",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2011
+  },
+  {
+    "entryId": "nikola-vucevic-magic-2019-jersey-9",
+    "playerId": 119,
+    "name": "Nikola Vucevic",
+    "number": 9,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "76ers",
+      "Bulls"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "Montenegro",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2019
+  },
+  {
+    "entryId": "serge-ibaka-thunder-2014-jersey-9",
+    "playerId": 192,
+    "name": "Serge Ibaka",
+    "number": 9,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Thunder",
+    "teams": [
+      "Thunder",
+      "Magic",
+      "Raptors",
+      "Clippers",
+      "Bucks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "3x All-Defense"
+    ],
+    "country": "Republic of the Congo",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2014
+  },
+  {
+    "entryId": "randy-smith-braves-1976-jersey-9",
+    "playerId": 4994,
+    "name": "Randy Smith",
+    "number": 9,
+    "positions": [
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Braves",
+    "teams": [
+      "Braves",
+      "Clippers",
+      "Cavaliers",
+      "Knicks"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1970,
+    "season": 1976
+  },
+  {
+    "entryId": "tony-allen-grizzlies-2013-jersey-9",
+    "playerId": 1061,
+    "name": "Tony Allen",
+    "number": 9,
+    "positions": [
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Celtics",
+      "Pelicans"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Champion",
+      "3x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2004,
+    "season": 2013
+  },
+  {
+    "entryId": "derrick-mckey-pacers-1995-jersey-9",
+    "playerId": 375,
+    "name": "Derrick McKey",
+    "number": 9,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "SuperSonics",
+      "76ers"
+    ],
+    "rating": 87,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1995
+  },
+  {
+    "entryId": "richie-guerin-knicks-1962-jersey-9",
+    "playerId": 2641,
+    "name": "Richie Guerin",
+    "number": 9,
+    "positions": [
+      "SG"
+    ],
+    "era": "1950s-1970s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Hawks"
+    ],
+    "rating": 86,
+    "accolades": [
+      "3x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1954,
+    "season": 1962
+  },
+  {
+    "entryId": "ricky-rubio-timberwolves-2016-jersey-9",
+    "playerId": 439,
+    "name": "Ricky Rubio",
+    "number": 9,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Jazz",
+      "Suns",
+      "Cavaliers"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "Spain",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2016
+  },
+  {
+    "entryId": "ron-harper-bulls-1998-jersey-9",
+    "playerId": 640,
+    "name": "Ron Harper",
+    "number": 9,
+    "positions": [
+      "PG",
+      "SG",
+      "SF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Cavaliers",
+      "Clippers",
+      "Lakers"
+    ],
+    "rating": 86,
+    "accolades": [
+      "3x Champion"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1998
+  },
+  {
+    "entryId": "alex-caruso-thunder-2025-jersey-9",
+    "playerId": 295,
+    "name": "Alex Caruso",
+    "number": 9,
+    "positions": [
+      "SG",
+      "PG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Thunder",
+    "teams": [
+      "Thunder",
+      "Lakers",
+      "Bulls"
+    ],
+    "rating": 85,
+    "accolades": [
+      "2x Champion",
+      "2x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 2025
+  },
+  {
+    "entryId": "bobby-wanzer-royals-1952-jersey-9",
+    "playerId": 354,
+    "name": "Bobby Wanzer",
+    "number": 9,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1940s-1950s",
+    "team": "Royals",
+    "teams": [
+      "Royals"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1952
+  },
+  {
+    "entryId": "danny-ainge-trail-blazers-1991-jersey-9",
+    "playerId": 547,
+    "name": "Danny Ainge",
+    "number": 9,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Celtics",
+      "Kings",
+      "Suns"
+    ],
+    "rating": 85,
+    "accolades": [
+      "2x Champion",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1991
+  },
+  {
+    "entryId": "kelly-olynyk-heat-2018-jersey-9",
+    "playerId": 157,
+    "name": "Kelly Olynyk",
+    "number": 9,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Celtics",
+      "Rockets",
+      "Pistons",
+      "Jazz",
+      "Raptors",
+      "Spurs"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "Canada",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2018
+  },
+  {
+    "entryId": "nick-van-exel-lakers-1998-jersey-9",
+    "playerId": 366,
+    "name": "Nick Van Exel",
+    "number": 9,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Nuggets",
+      "Mavericks",
+      "Warriors",
+      "Trail Blazers",
+      "Spurs"
+    ],
+    "rating": 85,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1998
+  },
+  {
+    "entryId": "ronnie-brewer-jazz-2008-jersey-9",
+    "playerId": 1454,
+    "name": "Ronnie Brewer",
+    "number": 9,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Bulls",
+      "Knicks",
+      "Rockets"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2006,
+    "season": 2008
+  },
+  {
+    "entryId": "dario-ari-76ers-2018-jersey-9",
+    "playerId": 4755,
+    "name": "Dario Šarić",
+    "number": 9,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Timberwolves",
+      "Suns",
+      "Warriors",
+      "Nuggets",
+      "Kings"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "Croatia",
+    "rings": 0,
+    "draftYear": 2014,
+    "season": 2018
+  },
+  {
+    "entryId": "george-lynch-76ers-2000-jersey-9",
+    "playerId": 3606,
+    "name": "George Lynch",
+    "number": 9,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Lakers",
+      "Grizzlies",
+      "Hornets"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1993,
+    "season": 2000
+  },
+  {
+    "entryId": "jerami-grant-thunder-2019-jersey-9",
+    "playerId": 393,
+    "name": "Jerami Grant",
+    "number": 9,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Thunder",
+    "teams": [
+      "Thunder",
+      "76ers",
+      "Nuggets",
+      "Pistons",
+      "Trail Blazers",
+      "Grizzlies"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2019
+  },
+  {
+    "entryId": "kyle-o-quinn-knicks-2018-jersey-9",
+    "playerId": 4216,
+    "name": "Kyle O'Quinn",
+    "number": 9,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Magic",
+      "Pacers",
+      "76ers"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2012,
+    "season": 2018
+  },
+  {
+    "entryId": "t-j-mcconnell-pacers-2024-jersey-9",
+    "playerId": 459,
+    "name": "T.J. McConnell",
+    "number": 9,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "76ers"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2024
+  },
+  {
+    "entryId": "dave-stallworth-knicks-1970-jersey-9",
+    "playerId": 5058,
+    "name": "Dave Stallworth",
+    "number": 9,
+    "positions": [
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Bullets"
+    ],
+    "rating": 81,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1965,
+    "season": 1970
+  },
+  {
+    "entryId": "john-starks-warriors-1999-jersey-9",
+    "playerId": 467,
+    "name": "John Starks",
+    "number": 9,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Knicks",
+      "Jazz"
+    ],
+    "rating": 81,
+    "accolades": [
+      "Sixth Man of the Year",
+      "All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1999
+  }
+]

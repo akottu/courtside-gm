@@ -41,21 +41,8 @@ test("a player id that isn't a pair has no pair", () => {
   assert.equal(pairOf(d, getPool("modern-day")[0].id), null);
 });
 
-test("an unknown pool id deals no pairs", () => {
-  const d = withSeed("pd-bad", () => createPackageDraft("no-such-pool", "starter"));
-  assert.deepEqual(d.pool, []);
-  assert.equal(d.currentPlayer, null);
-});
-
-test("a pool too small for six pairs deals as many pairs as it can", () => {
-  assert.equal(getPool("blue-chips").length, 6, "fixture: Blue Chips has six players");
-  const d = withSeed("pd-small", () => createPackageDraft("blue-chips", "starter"));
-  const all = [...(d.currentPlayer ? [d.currentPlayer] : []), ...d.queue, ...d.pool];
-  assert.equal(Object.keys(d.packages ?? {}).length, 3);
-  assert.ok(
-    all.every((p) => pairOf(d, p.id)),
-    "every player up for bid is a pair",
-  );
+test("an unknown pool id is refused: too few players for Package Deal", () => {
+  assert.throws(() => withSeed("pd-bad", () => createPackageDraft("no-such-pool", "starter")), /too few players/);
 });
 
 test("a draft with no pairs at all finds no pair for any id", () => {

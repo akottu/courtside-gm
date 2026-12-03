@@ -32,8 +32,9 @@ import {
   type GauntletRoundLog,
   type GauntletState,
 } from "@/domain/pvp/groupGauntlet";
+import { allPoolIds, getPool, getPoolEntries } from "@/domain/players/pools";
 import { withSeed } from "@/domain/rng";
-import type { CategoryId, Player } from "@/domain/types";
+import { ROSTER_SIZE, type CategoryId, type Player } from "@/domain/types";
 
 export const PLAYERS = playersData as Player[];
 
@@ -134,6 +135,35 @@ export const spentPlusLeft = (roster: DraftState["userRoster"], left: number) =>
   roster.reduce((t, e) => t + (e?.paid ?? 0), 0) + left;
 
 // ── Group drafts ──────────────────────────────────────────────────
+
+/** Players per primary position (the first listed). */
+export const byPrimaryPosition = (pool: Player[]): Record<string, number> => {
+  const n: Record<string, number> = {};
+  for (const p of pool) n[p.positions[0]] = (n[p.positions[0]] ?? 0) + 1;
+  return n;
+};
+
+/**
+ * The first pool whose players fit `fits`, found in the pool data so a test
+ * doesn't pin one pool's contents (they're rebuilt from sources). Only pools
+ * with one entry per player count: getPool picks one of a player's versions at
+ * random, so another pool's positions can change from call to call. Throws if
+ * none fits, so a lost fixture fails loudly.
+ */
+export function poolWhere(what: string, fits: (players: Player[]) => boolean): string {
+  const id = allPoolIds().find((pool) => {
+    const entries = getPoolEntries(pool);
+    return new Set(entries.map((e) => e.playerId)).size === entries.length && fits(getPool(pool));
+  });
+  if (!id) throw new Error(`fixture: no pool ${what}`);
+  return id;
+}
+
+/** The smallest pool and the fewest GMs it can't seat (five players each). */
+export function poolTooSmall(): { pool: string; seats: number } {
+  const [pool] = [...allPoolIds()].sort((a, b) => getPool(a).length - getPool(b).length);
+  return { pool, seats: Math.floor(getPool(pool).length / ROSTER_SIZE) + 1 };
+}
 
 export const members = (n: number) => Array.from({ length: n }, (_, i) => ({ userId: `u${i}`, name: `GM ${i}` }));
 

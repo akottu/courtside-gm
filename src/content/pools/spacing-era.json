@@ -1,6 +1,6 @@
 [
   {
-    "entryId": "nikola-jokic-nuggets-spacing-era",
+    "entryId": "nikola-jokic-nuggets-2023-spacing-era",
     "playerId": 8,
     "name": "Nikola Jokic",
     "number": 15,
@@ -12,17 +12,321 @@
     "teams": [
       "Nuggets"
     ],
-    "rating": 97,
+    "rating": 99,
     "accolades": [
-      "3x MVP",
+      "2x MVP",
       "Champion",
       "Finals MVP"
     ],
     "country": "Serbia",
-    "rings": 1
+    "rings": 1,
+    "draftYear": null,
+    "season": 2023
   },
   {
-    "entryId": "luka-doncic-mavericks-spacing-era",
+    "entryId": "lebron-james-cavaliers-2016-spacing-era",
+    "playerId": 2,
+    "name": "LeBron James",
+    "number": 23,
+    "positions": [
+      "SF",
+      "PF",
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Heat",
+      "Lakers",
+      "76ers"
+    ],
+    "rating": 98,
+    "accolades": [
+      "4x MVP",
+      "3x Champion",
+      "3x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": 2003,
+    "season": 2016
+  },
+  {
+    "entryId": "lebron-james-lakers-2020-spacing-era",
+    "playerId": 2,
+    "name": "LeBron James",
+    "number": 23,
+    "positions": [
+      "PG",
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Cavaliers",
+      "Heat",
+      "76ers"
+    ],
+    "rating": 98,
+    "accolades": [
+      "4x MVP",
+      "4x Champion",
+      "4x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 4,
+    "draftYear": 2003,
+    "season": 2020
+  },
+  {
+    "entryId": "shai-gilgeous-alexander-thunder-2025-spacing-era",
+    "playerId": 44,
+    "name": "Shai Gilgeous-Alexander",
+    "number": 2,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Thunder",
+    "teams": [
+      "Thunder",
+      "Clippers"
+    ],
+    "rating": 98,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "Canada",
+    "rings": 1,
+    "draftYear": 2018,
+    "season": 2025
+  },
+  {
+    "entryId": "giannis-antetokounmpo-bucks-2021-spacing-era",
+    "playerId": 9,
+    "name": "Giannis Antetokounmpo",
+    "number": 34,
+    "positions": [
+      "PF",
+      "SF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Heat"
+    ],
+    "rating": 97,
+    "accolades": [
+      "2x MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "Greece",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2021
+  },
+  {
+    "entryId": "stephen-curry-warriors-2015-spacing-era",
+    "playerId": 17,
+    "name": "Stephen Curry",
+    "number": 30,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 97,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "2x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2015
+  },
+  {
+    "entryId": "victor-wembanyama-spurs-2026-spacing-era",
+    "playerId": 162,
+    "name": "Victor Wembanyama",
+    "number": 1,
+    "positions": [
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 96,
+    "accolades": [
+      "DPOY",
+      "All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "France",
+    "rings": 0,
+    "draftYear": 2023,
+    "season": 2026
+  },
+  {
+    "entryId": "anthony-davis-lakers-2020-spacing-era",
+    "playerId": 47,
+    "name": "Anthony Davis",
+    "number": 3,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Hornets",
+      "Pelicans",
+      "Mavericks",
+      "Wizards"
+    ],
+    "rating": 95,
+    "accolades": [
+      "Champion",
+      "4x All-NBA",
+      "7x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2012,
+    "season": 2020
+  },
+  {
+    "entryId": "james-harden-rockets-2018-spacing-era",
+    "playerId": 26,
+    "name": "James Harden",
+    "number": 13,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Thunder",
+      "Nets",
+      "76ers",
+      "Clippers",
+      "Cavaliers"
+    ],
+    "rating": 95,
+    "accolades": [
+      "MVP",
+      "Scoring Champ",
+      "5x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2009,
+    "season": 2018
+  },
+  {
+    "entryId": "kawhi-leonard-spurs-2016-spacing-era",
+    "playerId": 42,
+    "name": "Kawhi Leonard",
+    "number": 2,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Raptors",
+      "Clippers"
+    ],
+    "rating": 95,
+    "accolades": [
+      "Champion",
+      "Finals MVP",
+      "2x DPOY"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2011,
+    "season": 2016
+  },
+  {
+    "entryId": "kawhi-leonard-raptors-2019-spacing-era",
+    "playerId": 42,
+    "name": "Kawhi Leonard",
+    "number": 2,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Spurs",
+      "Clippers"
+    ],
+    "rating": 95,
+    "accolades": [
+      "2x Champion",
+      "2x Finals MVP",
+      "2x DPOY"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 2011,
+    "season": 2019
+  },
+  {
+    "entryId": "kevin-durant-warriors-2018-spacing-era",
+    "playerId": 16,
+    "name": "Kevin Durant",
+    "number": 35,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "SuperSonics",
+      "Thunder",
+      "Nets",
+      "Suns",
+      "Rockets"
+    ],
+    "rating": 95,
+    "accolades": [
+      "MVP",
+      "2x Champion",
+      "2x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 2007,
+    "season": 2018
+  },
+  {
+    "entryId": "luka-doncic-mavericks-2024-spacing-era",
     "playerId": 43,
     "name": "Luka Doncic",
     "number": 77,
@@ -39,105 +343,131 @@
     "rating": 95,
     "accolades": [
       "Scoring Champ",
-      "5x All-NBA First Team"
+      "5x All-NBA",
+      "Rookie of the Year"
     ],
     "country": "Slovenia",
-    "rings": 0
+    "rings": 0,
+    "draftYear": 2018,
+    "season": 2024
   },
   {
-    "entryId": "giannis-antetokounmpo-bucks-spacing-era",
-    "playerId": 9,
-    "name": "Giannis Antetokounmpo",
-    "number": 34,
+    "entryId": "russell-westbrook-thunder-2017-spacing-era",
+    "playerId": 48,
+    "name": "Russell Westbrook",
+    "number": 0,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Thunder",
+    "teams": [
+      "Thunder",
+      "Rockets",
+      "Wizards",
+      "Lakers",
+      "Clippers",
+      "Nuggets",
+      "Kings"
+    ],
+    "rating": 95,
+    "accolades": [
+      "MVP",
+      "2x Scoring Champ",
+      "6x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2008,
+    "season": 2017
+  },
+  {
+    "entryId": "anthony-davis-pelicans-2018-spacing-era",
+    "playerId": 47,
+    "name": "Anthony Davis",
+    "number": 23,
     "positions": [
       "PF",
-      "SF",
       "C"
     ],
     "era": "2010s-2020s",
-    "team": "Bucks",
+    "team": "Pelicans",
     "teams": [
-      "Bucks"
-    ],
-    "rating": 95,
-    "accolades": [
-      "2x MVP",
-      "Champion",
-      "Finals MVP"
-    ],
-    "country": "Greece",
-    "rings": 1
-  },
-  {
-    "entryId": "shai-gilgeous-alexander-thunder-spacing-era",
-    "playerId": 44,
-    "name": "Shai Gilgeous-Alexander",
-    "number": 2,
-    "positions": [
-      "PG"
-    ],
-    "era": "2010s-2020s",
-    "team": "Thunder",
-    "teams": [
-      "Thunder"
-    ],
-    "rating": 95,
-    "accolades": [
-      "MVP",
-      "Scoring Champ"
-    ],
-    "country": "Canada",
-    "rings": 0
-  },
-  {
-    "entryId": "kevin-durant-supersonics/thunder-spacing-era",
-    "playerId": 16,
-    "name": "Kevin Durant",
-    "number": 35,
-    "positions": [
-      "SF",
-      "PF"
-    ],
-    "era": "2000s-2020s",
-    "team": "SuperSonics/Thunder",
-    "teams": [
-      "SuperSonics/Thunder",
-      "Warriors",
-      "Suns"
+      "Pelicans",
+      "Hornets",
+      "Lakers",
+      "Mavericks",
+      "Wizards"
     ],
     "rating": 94,
     "accolades": [
-      "2x Champion",
-      "MVP",
-      "2x Finals MVP"
+      "3x All-NBA",
+      "5x All-Star",
+      "3x All-Defense"
     ],
     "country": "USA",
-    "rings": 2
+    "rings": 0,
+    "draftYear": 2012,
+    "season": 2018
   },
   {
-    "entryId": "stephen-curry-warriors-spacing-era",
-    "playerId": 17,
-    "name": "Stephen Curry",
-    "number": 30,
+    "entryId": "chris-paul-clippers-2015-spacing-era",
+    "playerId": 27,
+    "name": "Chris Paul",
+    "number": 3,
     "positions": [
       "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Hornets",
+      "Rockets",
+      "Thunder",
+      "Suns",
+      "Warriors",
+      "Spurs"
+    ],
+    "rating": 94,
+    "accolades": [
+      "7x All-NBA",
+      "Rookie of the Year",
+      "8x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2005,
+    "season": 2015
+  },
+  {
+    "entryId": "draymond-green-warriors-2016-spacing-era",
+    "playerId": 62,
+    "name": "Draymond Green",
+    "number": 23,
+    "positions": [
+      "PF",
+      "C"
     ],
     "era": "2010s-2020s",
     "team": "Warriors",
     "teams": [
       "Warriors"
     ],
-    "rating": 93,
+    "rating": 94,
     "accolades": [
-      "4x Champion",
-      "2x MVP",
-      "Greatest Shooter Ever"
+      "Champion",
+      "All-NBA",
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 4
+    "rings": 1,
+    "draftYear": null,
+    "season": 2016
   },
   {
-    "entryId": "joel-embiid-76ers-spacing-era",
+    "entryId": "joel-embiid-76ers-2023-spacing-era",
     "playerId": 45,
     "name": "Joel Embiid",
     "number": 21,
@@ -149,65 +479,100 @@
     "teams": [
       "76ers"
     ],
-    "rating": 92,
+    "rating": 94,
     "accolades": [
       "MVP",
-      "Scoring Champ"
+      "2x Scoring Champ",
+      "5x All-NBA"
     ],
-    "country": "USA",
-    "rings": 0
+    "country": "Cameroon",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2023
   },
   {
-    "entryId": "kawhi-leonard-spurs-spacing-era",
-    "playerId": 42,
-    "name": "Kawhi Leonard",
-    "number": 2,
+    "entryId": "paul-george-thunder-2019-spacing-era",
+    "playerId": 68,
+    "name": "Paul George",
+    "number": 13,
     "positions": [
       "SF",
+      "SG",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Thunder",
+    "teams": [
+      "Thunder",
+      "Pacers",
+      "Clippers",
+      "76ers",
+      "Celtics"
+    ],
+    "rating": 94,
+    "accolades": [
+      "5x All-NBA",
+      "Most Improved",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2019
+  },
+  {
+    "entryId": "luka-doncic-lakers-2026-spacing-era",
+    "playerId": 43,
+    "name": "Luka Doncic",
+    "number": 77,
+    "positions": [
+      "PG",
       "SG"
     ],
     "era": "2010s-2020s",
-    "team": "Spurs",
+    "team": "Lakers",
     "teams": [
-      "Spurs",
-      "Raptors",
-      "Clippers"
+      "Lakers",
+      "Mavericks"
     ],
-    "rating": 91,
+    "rating": 93,
     "accolades": [
-      "2x Champion",
-      "2x Finals MVP"
+      "2x Scoring Champ",
+      "6x All-NBA",
+      "Rookie of the Year"
     ],
-    "country": "USA",
-    "rings": 2
+    "country": "Slovenia",
+    "rings": 0,
+    "draftYear": 2018,
+    "season": 2026
   },
   {
-    "entryId": "james-harden-rockets-spacing-era",
-    "playerId": 26,
-    "name": "James Harden",
-    "number": 13,
+    "entryId": "jalen-brunson-knicks-2026-spacing-era",
+    "playerId": 177,
+    "name": "Jalen Brunson",
+    "number": 11,
     "positions": [
-      "SG",
       "PG"
     ],
     "era": "2010s-2020s",
-    "team": "Rockets",
+    "team": "Knicks",
     "teams": [
-      "Rockets",
-      "Thunder",
-      "76ers",
-      "Clippers"
+      "Knicks",
+      "Mavericks"
     ],
-    "rating": 90,
+    "rating": 92,
     "accolades": [
-      "MVP",
-      "3x Scoring Champ"
+      "Champion",
+      "Finals MVP",
+      "3x All-NBA"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 1,
+    "draftYear": null,
+    "season": 2026
   },
   {
-    "entryId": "jayson-tatum-celtics-spacing-era",
+    "entryId": "jayson-tatum-celtics-2022-spacing-era",
     "playerId": 46,
     "name": "Jayson Tatum",
     "number": 0,
@@ -220,151 +585,25 @@
     "teams": [
       "Celtics"
     ],
-    "rating": 90,
+    "rating": 92,
     "accolades": [
-      "Champion",
-      "Finals MVP"
+      "2x All-NBA",
+      "3x All-Star"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 0,
+    "draftYear": 2017,
+    "season": 2022
   },
   {
-    "entryId": "anthony-edwards-timberwolves-spacing-era",
-    "playerId": 163,
-    "name": "Anthony Edwards",
-    "number": 5,
-    "positions": [
-      "SG"
-    ],
-    "era": "2020s",
-    "team": "Timberwolves",
-    "teams": [
-      "Timberwolves"
-    ],
-    "rating": 90,
-    "accolades": [
-      "All-Star",
-      "Explosive Scorer"
-    ],
-    "country": "USA",
-    "rings": 0
-  },
-  {
-    "entryId": "devin-booker-suns-spacing-era",
-    "playerId": 165,
-    "name": "Devin Booker",
-    "number": 1,
-    "positions": [
-      "SG"
-    ],
-    "era": "2020s",
-    "team": "Suns",
-    "teams": [
-      "Suns"
-    ],
-    "rating": 90,
-    "accolades": [
-      "3x All-Star",
-      "Elite Scorer"
-    ],
-    "country": "USA",
-    "rings": 0
-  },
-  {
-    "entryId": "victor-wembanyama-spurs-spacing-era",
-    "playerId": 162,
-    "name": "Victor Wembanyama",
-    "number": 1,
-    "positions": [
-      "C"
-    ],
-    "era": "2020s",
-    "team": "Spurs",
-    "teams": [
-      "Spurs"
-    ],
-    "rating": 90,
-    "accolades": [
-      "Rookie of the Year",
-      "Unicorn Talent"
-    ],
-    "country": "France",
-    "rings": 0
-  },
-  {
-    "entryId": "anthony-davis-lakers-spacing-era",
-    "playerId": 47,
-    "name": "Anthony Davis",
-    "number": 3,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "2010s-2020s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers",
-      "Hornets/Pelicans"
-    ],
-    "rating": 90,
-    "accolades": [
-      "Champion",
-      "Defensive POY"
-    ],
-    "country": "USA",
-    "rings": 1
-  },
-  {
-    "entryId": "damian-lillard-trail-blazers-spacing-era",
-    "playerId": 49,
-    "name": "Damian Lillard",
-    "number": 0,
-    "positions": [
-      "PG"
-    ],
-    "era": "2010s-2020s",
-    "team": "Trail Blazers",
-    "teams": [
-      "Trail Blazers",
-      "Bucks"
-    ],
-    "rating": 89,
-    "accolades": [
-      "7x All-Star",
-      "Logo Lillard"
-    ],
-    "country": "USA",
-    "rings": 0
-  },
-  {
-    "entryId": "donovan-mitchell-jazz-spacing-era",
-    "playerId": 182,
-    "name": "Donovan Mitchell",
-    "number": 45,
-    "positions": [
-      "SG"
-    ],
-    "era": "2010s-2020s",
-    "team": "Jazz",
-    "teams": [
-      "Jazz",
-      "Cavaliers"
-    ],
-    "rating": 89,
-    "accolades": [
-      "4x All-Star",
-      "Spida"
-    ],
-    "country": "USA",
-    "rings": 0
-  },
-  {
-    "entryId": "jimmy-butler-heat-spacing-era",
+    "entryId": "jimmy-butler-heat-2022-spacing-era",
     "playerId": 174,
     "name": "Jimmy Butler",
     "number": 22,
     "positions": [
-      "SF"
+      "SF",
+      "PF",
+      "SG"
     ],
     "era": "2010s-2020s",
     "team": "Heat",
@@ -372,196 +611,58 @@
       "Heat",
       "Bulls",
       "Timberwolves",
-      "76ers"
+      "76ers",
+      "Warriors"
     ],
-    "rating": 89,
+    "rating": 92,
     "accolades": [
-      "6x All-Star",
-      "Playoff Riser"
+      "4x All-NBA",
+      "Most Improved",
+      "6x All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
   },
   {
-    "entryId": "kyrie-irving-mavericks-spacing-era",
-    "playerId": 50,
-    "name": "Kyrie Irving",
-    "number": 11,
+    "entryId": "kevin-durant-thunder-2016-spacing-era",
+    "playerId": 16,
+    "name": "Kevin Durant",
+    "number": 35,
     "positions": [
-      "PG"
+      "SF",
+      "PF"
     ],
-    "era": "2010s-2020s",
-    "team": "Mavericks",
+    "era": "2000s-2020s",
+    "team": "Thunder",
     "teams": [
-      "Mavericks",
-      "Cavaliers",
-      "Celtics",
-      "Nets"
+      "Thunder",
+      "SuperSonics",
+      "Warriors",
+      "Nets",
+      "Suns",
+      "Rockets"
     ],
-    "rating": 89,
+    "rating": 92,
     "accolades": [
-      "Champion",
-      "Iconic Handles"
+      "MVP",
+      "4x Scoring Champ",
+      "6x All-NBA"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 0,
+    "draftYear": 2007,
+    "season": 2016
   },
   {
-    "entryId": "ja-morant-grizzlies-spacing-era",
-    "playerId": 164,
-    "name": "Ja Morant",
-    "number": 12,
-    "positions": [
-      "PG"
-    ],
-    "era": "2020s",
-    "team": "Grizzlies",
-    "teams": [
-      "Grizzlies"
-    ],
-    "rating": 87,
-    "accolades": [
-      "2x All-Star",
-      "Highlight Machine"
-    ],
-    "country": "USA",
-    "rings": 0
-  },
-  {
-    "entryId": "karl-anthony-towns-timberwolves-spacing-era",
-    "playerId": 172,
-    "name": "Karl-Anthony Towns",
-    "number": 32,
-    "positions": [
-      "C"
-    ],
-    "era": "2010s-2020s",
-    "team": "Timberwolves",
-    "teams": [
-      "Timberwolves",
-      "Knicks"
-    ],
-    "rating": 87,
-    "accolades": [
-      "4x All-Star",
-      "Stretch Big"
-    ],
-    "country": "USA",
-    "rings": 0
-  },
-  {
-    "entryId": "bam-adebayo-heat-spacing-era",
-    "playerId": 173,
-    "name": "Bam Adebayo",
-    "number": 13,
-    "positions": [
-      "C"
-    ],
-    "era": "2010s-2020s",
-    "team": "Heat",
-    "teams": [
-      "Heat"
-    ],
-    "rating": 87,
-    "accolades": [
-      "All-Star",
-      "Defensive Anchor"
-    ],
-    "country": "USA",
-    "rings": 0
-  },
-  {
-    "entryId": "deaaron-fox-kings-spacing-era",
-    "playerId": 176,
-    "name": "De'Aaron Fox",
-    "number": 5,
-    "positions": [
-      "PG"
-    ],
-    "era": "2010s-2020s",
-    "team": "Kings",
-    "teams": [
-      "Kings",
-      "Spurs"
-    ],
-    "rating": 87,
-    "accolades": [
-      "All-Star",
-      "Elite Speed"
-    ],
-    "country": "USA",
-    "rings": 0
-  },
-  {
-    "entryId": "tyrese-haliburton-pacers-spacing-era",
-    "playerId": 167,
-    "name": "Tyrese Haliburton",
-    "number": 0,
-    "positions": [
-      "PG"
-    ],
-    "era": "2020s",
-    "team": "Pacers",
-    "teams": [
-      "Pacers"
-    ],
-    "rating": 87,
-    "accolades": [
-      "All-Star",
-      "Elite Passer"
-    ],
-    "country": "USA",
-    "rings": 0
-  },
-  {
-    "entryId": "rudy-gobert-jazz-spacing-era",
-    "playerId": 175,
-    "name": "Rudy Gobert",
-    "number": 27,
-    "positions": [
-      "C"
-    ],
-    "era": "2010s-2020s",
-    "team": "Jazz",
-    "teams": [
-      "Jazz",
-      "Timberwolves"
-    ],
-    "rating": 86,
-    "accolades": [
-      "4x Defensive POY"
-    ],
-    "country": "France",
-    "rings": 0
-  },
-  {
-    "entryId": "trae-young-hawks-spacing-era",
-    "playerId": 170,
-    "name": "Trae Young",
-    "number": 11,
-    "positions": [
-      "PG"
-    ],
-    "era": "2020s",
-    "team": "Hawks",
-    "teams": [
-      "Hawks"
-    ],
-    "rating": 85,
-    "accolades": [
-      "2x All-Star",
-      "Deep Range Shooter"
-    ],
-    "country": "USA",
-    "rings": 0
-  },
-  {
-    "entryId": "paul-george-pacers-spacing-era",
+    "entryId": "paul-george-pacers-2016-spacing-era",
     "playerId": 68,
     "name": "Paul George",
     "number": 13,
     "positions": [
       "SF",
+      "PF",
       "SG"
     ],
     "era": "2010s-2020s",
@@ -570,60 +671,101 @@
       "Pacers",
       "Thunder",
       "Clippers",
-      "76ers"
+      "76ers",
+      "Celtics"
     ],
-    "rating": 85,
+    "rating": 92,
     "accolades": [
-      "All-NBA First Team",
-      "9x All-Star"
+      "3x All-NBA",
+      "Most Improved",
+      "3x All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "draftYear": null,
+    "season": 2016
   },
   {
-    "entryId": "lamelo-ball-hornets-spacing-era",
-    "playerId": 171,
-    "name": "LaMelo Ball",
-    "number": 1,
+    "entryId": "victor-oladipo-pacers-2018-spacing-era",
+    "playerId": 336,
+    "name": "Victor Oladipo",
+    "number": 4,
     "positions": [
+      "SG",
       "PG"
     ],
-    "era": "2020s",
-    "team": "Hornets",
+    "era": "2010s-2020s",
+    "team": "Pacers",
     "teams": [
-      "Hornets"
+      "Pacers",
+      "Magic",
+      "Thunder",
+      "Heat"
     ],
-    "rating": 85,
+    "rating": 92,
     "accolades": [
-      "All-Star",
-      "Rookie of the Year"
+      "All-NBA",
+      "Most Improved",
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "draftYear": null,
+    "season": 2018
   },
   {
-    "entryId": "zion-williamson-pelicans-spacing-era",
-    "playerId": 169,
-    "name": "Zion Williamson",
-    "number": 1,
+    "entryId": "anthony-edwards-timberwolves-2024-spacing-era",
+    "playerId": 163,
+    "name": "Anthony Edwards",
+    "number": 5,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves"
+    ],
+    "rating": 91,
+    "accolades": [
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2020,
+    "season": 2024
+  },
+  {
+    "entryId": "blake-griffin-clippers-2015-spacing-era",
+    "playerId": 69,
+    "name": "Blake Griffin",
+    "number": 32,
     "positions": [
       "PF"
     ],
-    "era": "2020s",
-    "team": "Pelicans",
+    "era": "2010s-2020s",
+    "team": "Clippers",
     "teams": [
-      "Pelicans"
+      "Clippers",
+      "Pistons",
+      "Nets",
+      "Celtics"
     ],
-    "rating": 84,
+    "rating": 91,
     "accolades": [
-      "All-Star",
-      "Explosive Finisher"
+      "4x All-NBA",
+      "Rookie of the Year",
+      "5x All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "draftYear": 2009,
+    "season": 2015
   },
   {
-    "entryId": "cade-cunningham-pistons-spacing-era",
+    "entryId": "cade-cunningham-pistons-2026-spacing-era",
     "playerId": 301,
     "name": "Cade Cunningham",
     "number": 2,
@@ -636,53 +778,1832 @@
     "teams": [
       "Pistons"
     ],
-    "rating": 84,
+    "rating": 91,
     "accolades": [
+      "2x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "chris-paul-rockets-2018-spacing-era",
+    "playerId": 27,
+    "name": "Chris Paul",
+    "number": 3,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Hornets",
+      "Clippers",
+      "Thunder",
+      "Suns",
+      "Warriors",
+      "Spurs"
+    ],
+    "rating": 91,
+    "accolades": [
+      "8x All-NBA",
+      "Rookie of the Year",
+      "9x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2005,
+    "season": 2018
+  },
+  {
+    "entryId": "damian-lillard-trail-blazers-2018-spacing-era",
+    "playerId": 49,
+    "name": "Damian Lillard",
+    "number": 0,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Bucks"
+    ],
+    "rating": 91,
+    "accolades": [
+      "3x All-NBA",
+      "Rookie of the Year",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2012,
+    "season": 2018
+  },
+  {
+    "entryId": "donovan-mitchell-cavaliers-2025-spacing-era",
+    "playerId": 182,
+    "name": "Donovan Mitchell",
+    "number": 45,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Jazz"
+    ],
+    "rating": 91,
+    "accolades": [
+      "2x All-NBA",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2017,
+    "season": 2025
+  },
+  {
+    "entryId": "evan-mobley-cavaliers-2025-spacing-era",
+    "playerId": 180,
+    "name": "Evan Mobley",
+    "number": 4,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "DPOY",
+      "All-NBA",
       "All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "draftYear": null,
+    "season": 2025
   },
   {
-    "entryId": "paolo-banchero-magic-spacing-era",
-    "playerId": 168,
-    "name": "Paolo Banchero",
-    "number": 5,
+    "entryId": "ja-morant-grizzlies-2022-spacing-era",
+    "playerId": 164,
+    "name": "Ja Morant",
+    "number": 12,
     "positions": [
-      "PF"
+      "PG"
     ],
     "era": "2020s",
-    "team": "Magic",
+    "team": "Grizzlies",
     "teams": [
-      "Magic"
+      "Grizzlies",
+      "Trail Blazers"
     ],
-    "rating": 84,
+    "rating": 91,
     "accolades": [
+      "All-NBA",
+      "Rookie of the Year",
+      "Most Improved"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2019,
+    "season": 2022
+  },
+  {
+    "entryId": "james-harden-nets-2021-spacing-era",
+    "playerId": 26,
+    "name": "James Harden",
+    "number": 13,
+    "positions": [
+      "PG",
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Thunder",
+      "Rockets",
+      "76ers",
+      "Clippers",
+      "Cavaliers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "MVP",
+      "3x Scoring Champ",
+      "7x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2009,
+    "season": 2021
+  },
+  {
+    "entryId": "jimmy-butler-bulls-2015-spacing-era",
+    "playerId": 174,
+    "name": "Jimmy Butler",
+    "number": 21,
+    "positions": [
+      "SG",
+      "SF",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Timberwolves",
+      "76ers",
+      "Heat",
+      "Warriors"
+    ],
+    "rating": 91,
+    "accolades": [
+      "Most Improved",
+      "All-Star",
+      "2x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2015
+  },
+  {
+    "entryId": "karl-anthony-towns-knicks-2026-spacing-era",
+    "playerId": 172,
+    "name": "Karl-Anthony Towns",
+    "number": 32,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Timberwolves"
+    ],
+    "rating": 91,
+    "accolades": [
+      "Champion",
+      "3x All-NBA",
       "Rookie of the Year"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 1,
+    "draftYear": 2015,
+    "season": 2026
   },
   {
-    "entryId": "klay-thompson-warriors-spacing-era",
+    "entryId": "kyle-lowry-raptors-2016-spacing-era",
+    "playerId": 64,
+    "name": "Kyle Lowry",
+    "number": 7,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Grizzlies",
+      "Rockets",
+      "Heat",
+      "76ers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2016
+  },
+  {
+    "entryId": "marc-gasol-grizzlies-2015-spacing-era",
+    "playerId": 186,
+    "name": "Marc Gasol",
+    "number": 33,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Raptors",
+      "Lakers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "DPOY",
+      "2x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "Spain",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2015
+  },
+  {
+    "entryId": "rudy-gobert-jazz-2017-spacing-era",
+    "playerId": 175,
+    "name": "Rudy Gobert",
+    "number": 27,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Timberwolves"
+    ],
+    "rating": 91,
+    "accolades": [
+      "All-NBA",
+      "All-Defense"
+    ],
+    "country": "France",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2017
+  },
+  {
+    "entryId": "al-horford-celtics-2018-spacing-era",
+    "playerId": 67,
+    "name": "Al Horford",
+    "number": 42,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Hawks",
+      "76ers",
+      "Thunder",
+      "Warriors"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "5x All-Star",
+      "All-Defense"
+    ],
+    "country": "Dominican Republic",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2018
+  },
+  {
+    "entryId": "andre-iguodala-warriors-2015-spacing-era",
+    "playerId": 118,
+    "name": "Andre Iguodala",
+    "number": 9,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "76ers",
+      "Nuggets",
+      "Heat"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Champion",
+      "Finals MVP",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2015
+  },
+  {
+    "entryId": "bam-adebayo-heat-2020-spacing-era",
+    "playerId": 173,
+    "name": "Bam Adebayo",
+    "number": 13,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Heat",
+    "teams": [
+      "Heat"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "ben-simmons-76ers-2021-spacing-era",
+    "playerId": 397,
+    "name": "Ben Simmons",
+    "number": 25,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Nets"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "Rookie of the Year",
+      "3x All-Star"
+    ],
+    "country": "Australia",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2021
+  },
+  {
+    "entryId": "deandre-jordan-clippers-2015-spacing-era",
+    "playerId": 191,
+    "name": "DeAndre Jordan",
+    "number": 6,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2020s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Mavericks",
+      "Nets",
+      "Lakers",
+      "Nuggets",
+      "Pelicans"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2015
+  },
+  {
+    "entryId": "derrick-white-celtics-2024-spacing-era",
+    "playerId": 283,
+    "name": "Derrick White",
+    "number": 9,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Spurs"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Champion",
+      "2x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2024
+  },
+  {
+    "entryId": "devin-booker-suns-2022-spacing-era",
+    "playerId": 165,
+    "name": "Devin Booker",
+    "number": 1,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Suns",
+    "teams": [
+      "Suns"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "domantas-sabonis-kings-2023-spacing-era",
+    "playerId": 109,
+    "name": "Domantas Sabonis",
+    "number": 10,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Thunder",
+      "Pacers"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "3x All-Star"
+    ],
+    "country": "Lithuania",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2023
+  },
+  {
+    "entryId": "isaiah-thomas-celtics-2017-spacing-era",
+    "playerId": 392,
+    "name": "Isaiah Thomas",
+    "number": 4,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Kings",
+      "Suns",
+      "Lakers",
+      "Nuggets",
+      "Wizards",
+      "Pelicans",
+      "Hornets"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2017
+  },
+  {
+    "entryId": "jalen-williams-thunder-2025-spacing-era",
+    "playerId": 302,
+    "name": "Jalen Williams",
+    "number": 8,
+    "positions": [
+      "SG",
+      "SF",
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Thunder",
+    "teams": [
+      "Thunder"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2025
+  },
+  {
+    "entryId": "jaylen-brown-celtics-2024-spacing-era",
+    "playerId": 166,
+    "name": "Jaylen Brown",
+    "number": 7,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "76ers"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Champion",
+      "Finals MVP",
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2024
+  },
+  {
+    "entryId": "jrue-holiday-bucks-2021-spacing-era",
+    "playerId": 65,
+    "name": "Jrue Holiday",
+    "number": 21,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "76ers",
+      "Pelicans",
+      "Celtics",
+      "Trail Blazers"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Champion",
+      "All-Star",
+      "3x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2021
+  },
+  {
+    "entryId": "kemba-walker-celtics-2020-spacing-era",
+    "playerId": 190,
+    "name": "Kemba Walker",
+    "number": 8,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Bobcats",
+      "Hornets",
+      "Knicks",
+      "Mavericks"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "klay-thompson-warriors-2015-spacing-era",
     "playerId": 63,
     "name": "Klay Thompson",
     "number": 11,
     "positions": [
-      "SG"
+      "SG",
+      "SF"
     ],
     "era": "2010s-2020s",
     "team": "Warriors",
     "teams": [
       "Warriors",
-      "Mavericks"
+      "Mavericks",
+      "Heat"
     ],
-    "rating": 83,
+    "rating": 90,
     "accolades": [
-      "4x Champion",
-      "Splash Brother"
+      "Champion",
+      "All-NBA",
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 4
+    "rings": 1,
+    "draftYear": null,
+    "season": 2015
+  },
+  {
+    "entryId": "kyrie-irving-celtics-2018-spacing-era",
+    "playerId": 50,
+    "name": "Kyrie Irving",
+    "number": 11,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Cavaliers",
+      "Nets",
+      "Mavericks"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2011,
+    "season": 2018
+  },
+  {
+    "entryId": "mike-conley-grizzlies-2017-spacing-era",
+    "playerId": 66,
+    "name": "Mike Conley",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Jazz",
+      "Timberwolves",
+      "Celtics"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2017
+  },
+  {
+    "entryId": "og-anunoby-knicks-2026-spacing-era",
+    "playerId": 279,
+    "name": "OG Anunoby",
+    "number": 8,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Raptors"
+    ],
+    "rating": 90,
+    "accolades": [
+      "2x Champion",
+      "2x All-Defense"
+    ],
+    "country": "United Kingdom",
+    "rings": 2,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "paul-millsap-hawks-2016-spacing-era",
+    "playerId": 3916,
+    "name": "Paul Millsap",
+    "number": 4,
+    "positions": [
+      "PF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Jazz",
+      "Nuggets",
+      "Nets"
+    ],
+    "rating": 90,
+    "accolades": [
+      "3x All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2006,
+    "season": 2016
+  },
+  {
+    "entryId": "scottie-barnes-raptors-2026-spacing-era",
+    "playerId": 273,
+    "name": "Scottie Barnes",
+    "number": 4,
+    "positions": [
+      "PF",
+      "C",
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Rookie of the Year",
+      "2x All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "tim-duncan-spurs-2015-spacing-era",
+    "playerId": 10,
+    "name": "Tim Duncan",
+    "number": 21,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1990s-2010s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 90,
+    "accolades": [
+      "2x MVP",
+      "5x Champion",
+      "3x Finals MVP"
+    ],
+    "country": "U.S. Virgin Islands",
+    "rings": 5,
+    "draftYear": null,
+    "season": 2015
+  },
+  {
+    "entryId": "tyrese-haliburton-pacers-2024-spacing-era",
+    "playerId": 167,
+    "name": "Tyrese Haliburton",
+    "number": 0,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Kings"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2024
+  },
+  {
+    "entryId": "tyrese-maxey-76ers-2026-spacing-era",
+    "playerId": 274,
+    "name": "Tyrese Maxey",
+    "number": 0,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "76ers",
+    "teams": [
+      "76ers"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "Most Improved",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "al-horford-hawks-2015-spacing-era",
+    "playerId": 67,
+    "name": "Al Horford",
+    "number": 15,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2020s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Celtics",
+      "76ers",
+      "Thunder",
+      "Warriors"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA",
+      "3x All-Star"
+    ],
+    "country": "Dominican Republic",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2015
+  },
+  {
+    "entryId": "alperen-sengun-rockets-2025-spacing-era",
+    "playerId": 275,
+    "name": "Alperen Sengun",
+    "number": 28,
+    "positions": [
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "Turkey",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2025
+  },
+  {
+    "entryId": "amen-thompson-rockets-2025-spacing-era",
+    "playerId": 416,
+    "name": "Amen Thompson",
+    "number": 1,
+    "positions": [
+      "SF",
+      "PF",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2025
+  },
+  {
+    "entryId": "ausar-thompson-pistons-2026-spacing-era",
+    "playerId": 520,
+    "name": "Ausar Thompson",
+    "number": 9,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "blake-griffin-pistons-2019-spacing-era",
+    "playerId": 69,
+    "name": "Blake Griffin",
+    "number": 23,
+    "positions": [
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Clippers",
+      "Nets",
+      "Celtics"
+    ],
+    "rating": 89,
+    "accolades": [
+      "5x All-NBA",
+      "Rookie of the Year",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2009,
+    "season": 2019
+  },
+  {
+    "entryId": "chet-holmgren-thunder-2026-spacing-era",
+    "playerId": 178,
+    "name": "Chet Holmgren",
+    "number": 7,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Thunder",
+    "teams": [
+      "Thunder"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2022,
+    "season": 2026
+  },
+  {
+    "entryId": "danny-green-spurs-2015-spacing-era",
+    "playerId": 113,
+    "name": "Danny Green",
+    "number": 14,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Cavaliers",
+      "Raptors",
+      "Lakers",
+      "76ers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2015
+  },
+  {
+    "entryId": "de-aaron-fox-kings-2023-spacing-era",
+    "playerId": 176,
+    "name": "De'Aaron Fox",
+    "number": 5,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Spurs"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2023
+  },
+  {
+    "entryId": "demarcus-cousins-kings-2015-spacing-era",
+    "playerId": 70,
+    "name": "DeMarcus Cousins",
+    "number": 15,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Pelicans",
+      "Warriors",
+      "Rockets",
+      "Bucks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2015
+  },
+  {
+    "entryId": "demarcus-cousins-pelicans-2018-spacing-era",
+    "playerId": 70,
+    "name": "DeMarcus Cousins",
+    "number": 0,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pelicans",
+    "teams": [
+      "Pelicans",
+      "Kings",
+      "Warriors",
+      "Rockets",
+      "Bucks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2018
+  },
+  {
+    "entryId": "dejounte-murray-spurs-2022-spacing-era",
+    "playerId": 286,
+    "name": "Dejounte Murray",
+    "number": 5,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Hawks",
+      "Pelicans"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "donovan-mitchell-jazz-2020-spacing-era",
+    "playerId": 182,
+    "name": "Donovan Mitchell",
+    "number": 45,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Cavaliers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2017,
+    "season": 2020
+  },
+  {
+    "entryId": "hassan-whiteside-heat-2016-spacing-era",
+    "playerId": 341,
+    "name": "Hassan Whiteside",
+    "number": 21,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Kings",
+      "Trail Blazers",
+      "Jazz"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2016
+  },
+  {
+    "entryId": "jalen-johnson-hawks-2026-spacing-era",
+    "playerId": 309,
+    "name": "Jalen Johnson",
+    "number": 1,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "jamal-murray-nuggets-2026-spacing-era",
+    "playerId": 304,
+    "name": "Jamal Murray",
+    "number": 27,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "Canada",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "jaren-jackson-jr-grizzlies-2023-spacing-era",
+    "playerId": 280,
+    "name": "Jaren Jackson Jr.",
+    "number": 13,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Jazz"
+    ],
+    "rating": 89,
+    "accolades": [
+      "DPOY",
+      "All-Star",
+      "2x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2023
+  },
+  {
+    "entryId": "john-wall-wizards-2015-spacing-era",
+    "playerId": 188,
+    "name": "John Wall",
+    "number": 2,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Rockets",
+      "Clippers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2015
+  },
+  {
+    "entryId": "jrue-holiday-pelicans-2018-spacing-era",
+    "playerId": 65,
+    "name": "Jrue Holiday",
+    "number": 11,
+    "positions": [
+      "SG",
+      "SF",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pelicans",
+    "teams": [
+      "Pelicans",
+      "76ers",
+      "Bucks",
+      "Celtics",
+      "Trail Blazers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2018
+  },
+  {
+    "entryId": "julius-randle-knicks-2021-spacing-era",
+    "playerId": 292,
+    "name": "Julius Randle",
+    "number": 30,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Lakers",
+      "Pelicans",
+      "Timberwolves",
+      "Nets"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA",
+      "Most Improved",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2021
+  },
+  {
+    "entryId": "karl-anthony-towns-timberwolves-2018-spacing-era",
+    "playerId": 172,
+    "name": "Karl-Anthony Towns",
+    "number": 32,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Knicks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA",
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2015,
+    "season": 2018
+  },
+  {
+    "entryId": "kemba-walker-hornets-2017-spacing-era",
+    "playerId": 190,
+    "name": "Kemba Walker",
+    "number": 15,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Bobcats",
+      "Celtics",
+      "Knicks",
+      "Mavericks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2017
+  },
+  {
+    "entryId": "kevin-love-cavaliers-2017-spacing-era",
+    "playerId": 187,
+    "name": "Kevin Love",
+    "number": 0,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2000s-2020s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Timberwolves",
+      "Heat",
+      "Jazz"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "2x All-NBA",
+      "Most Improved"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2017
+  },
+  {
+    "entryId": "khris-middleton-bucks-2020-spacing-era",
+    "playerId": 110,
+    "name": "Khris Middleton",
+    "number": 22,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Pistons",
+      "Wizards"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "kyrie-irving-cavaliers-2015-spacing-era",
+    "playerId": 50,
+    "name": "Kyrie Irving",
+    "number": 2,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Celtics",
+      "Nets",
+      "Mavericks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA",
+      "Rookie of the Year",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2011,
+    "season": 2015
+  },
+  {
+    "entryId": "lamarcus-aldridge-trail-blazers-2015-spacing-era",
+    "playerId": 333,
+    "name": "LaMarcus Aldridge",
+    "number": 12,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2000s-2020s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Spurs",
+      "Nets"
+    ],
+    "rating": 89,
+    "accolades": [
+      "3x All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2015
+  },
+  {
+    "entryId": "lamarcus-aldridge-spurs-2018-spacing-era",
+    "playerId": 333,
+    "name": "LaMarcus Aldridge",
+    "number": 12,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Trail Blazers",
+      "Nets"
+    ],
+    "rating": 89,
+    "accolades": [
+      "5x All-NBA",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2018
+  },
+  {
+    "entryId": "lauri-markkanen-jazz-2023-spacing-era",
+    "playerId": 281,
+    "name": "Lauri Markkanen",
+    "number": 23,
+    "positions": [
+      "PF",
+      "SF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Bulls",
+      "Cavaliers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Most Improved",
+      "All-Star"
+    ],
+    "country": "Finland",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2023
+  },
+  {
+    "entryId": "marcus-smart-celtics-2020-spacing-era",
+    "playerId": 116,
+    "name": "Marcus Smart",
+    "number": 36,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Grizzlies",
+      "Lakers",
+      "Rockets"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "mikal-bridges-suns-2022-spacing-era",
+    "playerId": 278,
+    "name": "Mikal Bridges",
+    "number": 25,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Nets",
+      "Knicks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "nikola-vucevic-magic-2019-spacing-era",
+    "playerId": 119,
+    "name": "Nikola Vucevic",
+    "number": 9,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "76ers",
+      "Bulls"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "Montenegro",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2019
+  },
+  {
+    "entryId": "pascal-siakam-raptors-2019-spacing-era",
+    "playerId": 293,
+    "name": "Pascal Siakam",
+    "number": 43,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Pacers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "Most Improved"
+    ],
+    "country": "Cameroon",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2019
+  },
+  {
+    "entryId": "pascal-siakam-pacers-2025-spacing-era",
+    "playerId": 293,
+    "name": "Pascal Siakam",
+    "number": 43,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Raptors"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "2x All-NBA",
+      "Most Improved"
+    ],
+    "country": "Cameroon",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2025
+  },
+  {
+    "entryId": "pau-gasol-bulls-2015-spacing-era",
+    "playerId": 185,
+    "name": "Pau Gasol",
+    "number": 16,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Grizzlies",
+      "Lakers",
+      "Spurs"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x Champion",
+      "4x All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "Spain",
+    "rings": 2,
+    "draftYear": null,
+    "season": 2015
+  },
+  {
+    "entryId": "robert-williams-celtics-2022-spacing-era",
+    "playerId": 5664,
+    "name": "Robert Williams",
+    "number": 44,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Trail Blazers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2018,
+    "season": 2022
+  },
+  {
+    "entryId": "rudy-gobert-timberwolves-2024-spacing-era",
+    "playerId": 175,
+    "name": "Rudy Gobert",
+    "number": 27,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Jazz"
+    ],
+    "rating": 89,
+    "accolades": [
+      "4x DPOY",
+      "4x All-NBA",
+      "3x All-Star"
+    ],
+    "country": "France",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2024
+  },
+  {
+    "entryId": "trae-young-hawks-2020-spacing-era",
+    "playerId": 170,
+    "name": "Trae Young",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Wizards"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "zion-williamson-pelicans-2021-spacing-era",
+    "playerId": 169,
+    "name": "Zion Williamson",
+    "number": 1,
+    "positions": [
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Pelicans",
+    "teams": [
+      "Pelicans"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2019,
+    "season": 2021
   }
 ]

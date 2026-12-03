@@ -1,0 +1,344 @@
+[
+  {
+    "entryId": "arne-duncan-celebrity-celebrity-mvps",
+    "playerId": 90140,
+    "name": "Arne Duncan",
+    "number": 14,
+    "positions": [
+      "SF"
+    ],
+    "era": "2010s",
+    "team": "Celebrity",
+    "teams": [
+      "Celebrity"
+    ],
+    "rating": 56,
+    "accolades": [
+      "Celebrity Game MVP 2014",
+      "Harvard; pro in Australia"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "terrell-owens-celebrity-celebrity-mvps",
+    "playerId": 90141,
+    "name": "Terrell Owens",
+    "number": 81,
+    "positions": [
+      "SF"
+    ],
+    "era": "2000s",
+    "team": "Celebrity",
+    "teams": [
+      "Celebrity"
+    ],
+    "rating": 50,
+    "accolades": [
+      "Celebrity Game MVP 2008, 2009",
+      "UT Chattanooga basketball"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "dk-metcalf-celebrity-celebrity-mvps",
+    "playerId": 90142,
+    "name": "DK Metcalf",
+    "number": 14,
+    "positions": [
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Celebrity",
+    "teams": [
+      "Celebrity"
+    ],
+    "rating": 47,
+    "accolades": [
+      "Celebrity Game MVP 2023"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "micah-parsons-celebrity-celebrity-mvps",
+    "playerId": 90143,
+    "name": "Micah Parsons",
+    "number": 11,
+    "positions": [
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Celebrity",
+    "teams": [
+      "Celebrity"
+    ],
+    "rating": 47,
+    "accolades": [
+      "Celebrity Game MVP 2024"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "rome-flynn-celebrity-celebrity-mvps",
+    "playerId": 90144,
+    "name": "Rome Flynn",
+    "number": 7,
+    "positions": [
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Celebrity",
+    "teams": [
+      "Celebrity"
+    ],
+    "rating": 46,
+    "accolades": [
+      "Celebrity Game MVP 2025, 2026"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "quavo-hawks-celebrity-mvps",
+    "playerId": 90105,
+    "name": "Quavo",
+    "number": 11,
+    "positions": [
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks"
+    ],
+    "rating": 45,
+    "accolades": [
+      "Celebrity Game MVP 2018"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "brandon-armstrong-celebrity-celebrity-mvps",
+    "playerId": 90145,
+    "name": "Brandon Armstrong",
+    "number": 23,
+    "positions": [
+      "SG"
+    ],
+    "era": "2010s",
+    "team": "Celebrity",
+    "teams": [
+      "Celebrity"
+    ],
+    "rating": 44,
+    "accolades": [
+      "Celebrity Game MVP 2017"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "common-celebrity-celebrity-mvps",
+    "playerId": 90113,
+    "name": "Common",
+    "number": 23,
+    "positions": [
+      "SF"
+    ],
+    "era": "2010s",
+    "team": "Celebrity",
+    "teams": [
+      "Celebrity"
+    ],
+    "rating": 44,
+    "accolades": [
+      "Celebrity Game MVP 2020"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "famous-los-celebrity-celebrity-mvps",
+    "playerId": 90146,
+    "name": "Famous Los",
+    "number": 32,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s",
+    "team": "Celebrity",
+    "teams": [
+      "Celebrity"
+    ],
+    "rating": 44,
+    "accolades": [
+      "Celebrity Game MVP 2019"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "nelly-celebrity-celebrity-mvps",
+    "playerId": 90112,
+    "name": "Nelly",
+    "number": 1,
+    "positions": [
+      "SG"
+    ],
+    "era": "2000s",
+    "team": "Celebrity",
+    "teams": [
+      "Celebrity"
+    ],
+    "rating": 44,
+    "accolades": [
+      "Celebrity Game MVP 2006"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "alex-toussaint-celebrity-celebrity-mvps",
+    "playerId": 90149,
+    "name": "Alex Toussaint",
+    "number": 8,
+    "positions": [
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Celebrity",
+    "teams": [
+      "Celebrity"
+    ],
+    "rating": 42,
+    "accolades": [
+      "Celebrity Game MVP 2022"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "kevin-hart-celebrity-celebrity-mvps",
+    "playerId": 90147,
+    "name": "Kevin Hart",
+    "number": 3,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s",
+    "team": "Celebrity",
+    "teams": [
+      "Celebrity"
+    ],
+    "rating": 42,
+    "accolades": [
+      "Celebrity Game MVP 2012, 2013, 2014, 2015"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "win-butler-celebrity-celebrity-mvps",
+    "playerId": 90148,
+    "name": "Win Butler",
+    "number": 10,
+    "positions": [
+      "SF"
+    ],
+    "era": "2010s",
+    "team": "Celebrity",
+    "teams": [
+      "Celebrity"
+    ],
+    "rating": 42,
+    "accolades": [
+      "Celebrity Game MVP 2016"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "brian-mcknight-celebrity-celebrity-mvps",
+    "playerId": 90150,
+    "name": "Brian McKnight",
+    "number": 4,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s",
+    "team": "Celebrity",
+    "teams": [
+      "Celebrity"
+    ],
+    "rating": 40,
+    "accolades": [
+      "Celebrity Game MVP 2005"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "justin-bieber-celebrity-celebrity-mvps",
+    "playerId": 90151,
+    "name": "Justin Bieber",
+    "number": 6,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s",
+    "team": "Celebrity",
+    "teams": [
+      "Celebrity"
+    ],
+    "rating": 38,
+    "accolades": [
+      "Celebrity Game MVP 2011"
+    ],
+    "country": "Canada",
+    "rings": 0
+  },
+  {
+    "entryId": "michael-rapaport-celebrity-celebrity-mvps",
+    "playerId": 90152,
+    "name": "Michael Rapaport",
+    "number": 9,
+    "positions": [
+      "SG"
+    ],
+    "era": "2010s",
+    "team": "Celebrity",
+    "teams": [
+      "Celebrity"
+    ],
+    "rating": 36,
+    "accolades": [
+      "Celebrity Game MVP 2010"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "tony-potts-celebrity-celebrity-mvps",
+    "playerId": 90153,
+    "name": "Tony Potts",
+    "number": 5,
+    "positions": [
+      "SG"
+    ],
+    "era": "2000s",
+    "team": "Celebrity",
+    "teams": [
+      "Celebrity"
+    ],
+    "rating": 36,
+    "accolades": [
+      "Celebrity Game MVP 2007"
+    ],
+    "country": "USA",
+    "rings": 0
+  }
+]

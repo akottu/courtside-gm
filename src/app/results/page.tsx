@@ -24,6 +24,8 @@ import GameSaveIndicator from "@/components/results/GameSaveIndicator";
 import CopyScoreBlock from "@/components/results/CopyScoreBlock";
 import ShareButton, { lineupIds } from "@/components/results/ShareButton";
 import ShareCardButton from "@/components/results/ShareCardButton";
+import StoryVideoButton from "@/components/results/StoryVideoButton";
+import ShareMenu from "@/components/results/ShareMenu";
 import type { RosterEntry } from "@/domain/types";
 import { ResultActions, ResultButton } from "@/components/draft/ModeResults";
 import { useGameOrigin } from "@/hooks/gameOrigin";
@@ -195,33 +197,43 @@ export default function ResultsPage() {
           boxScores={draftBoxScores(draft, series.games)}
         />
         <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
-          <CopyScoreBlock
-            series={series}
-            userRoster={draft.userRoster}
-            category={category}
-            challengeWeek={challengeWeek}
-          />
-          <ShareCardButton
-            roster={draft.userRoster}
-            series={series}
-            avgRating={userFinal}
-            category={category}
-            playerName={displayName ?? "GM"}
-          />
-          {!challengeWeek && (
-            <ShareButton
-              gameId={savedGameId}
-              params={{
-                k: "result",
-                w: series.winner === "user" ? 1 : 0,
-                s: `${series.userWins}-${series.cpuWins}`,
-                o: "CPU",
-                c: category,
-                p: lineupIds(draft.userRoster),
-              }}
-              text={`${series.winner === "user" ? "Won" : "Lost"} ${series.userWins}-${series.cpuWins} on Courtside GM. Beat my lineup:`}
+          <ShareMenu>
+            <StoryVideoButton
+              roster={draft.userRoster}
+              series={series}
+              teamScore={userFinal}
+              category={category}
+              gmName={displayName ?? "GM"}
             />
-          )}
+            <ShareCardButton
+              roster={draft.userRoster}
+              series={series}
+              avgRating={userFinal}
+              category={category}
+              playerName={displayName ?? "GM"}
+            />
+            {!challengeWeek && (
+              <ShareButton
+                gameId={savedGameId}
+                label="Share a link"
+                params={{
+                  k: "result",
+                  w: series.winner === "user" ? 1 : 0,
+                  s: `${series.userWins}-${series.cpuWins}`,
+                  o: "CPU",
+                  c: category,
+                  p: lineupIds(draft.userRoster),
+                }}
+                text={`${series.winner === "user" ? "Won" : "Lost"} ${series.userWins}-${series.cpuWins} on Courtside GM. Beat my lineup:`}
+              />
+            )}
+            <CopyScoreBlock
+              series={series}
+              userRoster={draft.userRoster}
+              category={category}
+              challengeWeek={challengeWeek}
+            />
+          </ShareMenu>
           {user &&
             draftPool &&
             !challengeWeek &&
@@ -263,7 +275,7 @@ export default function ResultsPage() {
         </h2>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <div className="min-w-0 rounded-[18px] border border-neutral-800 bg-surface p-3 sm:p-4">
-            <h3 className="mb-2.5 px-1 text-xs font-bold uppercase tracking-[0.16em] text-brand-400">
+            <h3 className="mb-2.5 flex h-6 items-center gap-1 px-1 text-xs font-bold uppercase tracking-[0.16em] text-brand-400">
               Your Squad &mdash; {userBase.toFixed(1)}
               {userFinal !== userBase && (
                 <>
@@ -296,7 +308,7 @@ export default function ResultsPage() {
             </div>
           </div>
           <div className="min-w-0 rounded-[18px] border border-neutral-800 bg-surface p-3 sm:p-4">
-            <h3 className="mb-2.5 px-1 text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">
+            <h3 className="mb-2.5 flex h-6 items-center gap-1 px-1 text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">
               CPU Squad &mdash; {cpuBase.toFixed(1)}
               {cpuFinal !== cpuBase && (
                 <>

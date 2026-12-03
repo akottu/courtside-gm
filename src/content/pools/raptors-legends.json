@@ -1,0 +1,1335 @@
+[
+  {
+    "entryId": "kawhi-leonard-raptors-2019-raptors-legends",
+    "playerId": 42,
+    "name": "Kawhi Leonard",
+    "number": 2,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Spurs",
+      "Clippers"
+    ],
+    "rating": 95,
+    "accolades": [
+      "2x Champion",
+      "2x Finals MVP",
+      "2x DPOY"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 2011,
+    "season": 2019
+  },
+  {
+    "entryId": "vince-carter-raptors-2001-raptors-legends",
+    "playerId": 55,
+    "name": "Vince Carter",
+    "number": 15,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1990s-2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Nets",
+      "Magic",
+      "Mavericks",
+      "Grizzlies",
+      "Kings",
+      "Hawks"
+    ],
+    "rating": 92,
+    "accolades": [
+      "2x All-NBA",
+      "Rookie of the Year",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2001
+  },
+  {
+    "entryId": "kyle-lowry-raptors-2016-raptors-legends",
+    "playerId": 64,
+    "name": "Kyle Lowry",
+    "number": 7,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Grizzlies",
+      "Rockets",
+      "Heat",
+      "76ers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2016
+  },
+  {
+    "entryId": "scottie-barnes-raptors-2026-raptors-legends",
+    "playerId": 273,
+    "name": "Scottie Barnes",
+    "number": 4,
+    "positions": [
+      "PF",
+      "C",
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Rookie of the Year",
+      "2x All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "chris-bosh-raptors-2010-raptors-legends",
+    "playerId": 61,
+    "name": "Chris Bosh",
+    "number": 4,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Heat"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2010
+  },
+  {
+    "entryId": "pascal-siakam-raptors-2019-raptors-legends",
+    "playerId": 293,
+    "name": "Pascal Siakam",
+    "number": 43,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Pacers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "Most Improved"
+    ],
+    "country": "Cameroon",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2019
+  },
+  {
+    "entryId": "danny-green-raptors-2019-raptors-legends",
+    "playerId": 113,
+    "name": "Danny Green",
+    "number": 14,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Cavaliers",
+      "Spurs",
+      "Lakers",
+      "76ers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x Champion",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 2019
+  },
+  {
+    "entryId": "demar-derozan-raptors-2018-raptors-legends",
+    "playerId": 107,
+    "name": "DeMar DeRozan",
+    "number": 10,
+    "positions": [
+      "SG",
+      "SF",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Spurs",
+      "Bulls",
+      "Kings",
+      "Nuggets"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2018
+  },
+  {
+    "entryId": "fred-vanvleet-raptors-2022-raptors-legends",
+    "playerId": 147,
+    "name": "Fred VanVleet",
+    "number": 23,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Rockets"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Champion",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "tracy-mcgrady-raptors-2000-raptors-legends",
+    "playerId": 56,
+    "name": "Tracy McGrady",
+    "number": 1,
+    "positions": [
+      "SF",
+      "PF",
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Magic",
+      "Rockets",
+      "Knicks",
+      "Pistons",
+      "Hawks"
+    ],
+    "rating": 88,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2000
+  },
+  {
+    "entryId": "anthony-parker-raptors-2007-raptors-legends",
+    "playerId": 4272,
+    "name": "Anthony Parker",
+    "number": 18,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2010s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "76ers",
+      "Magic",
+      "Cavaliers"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1997,
+    "season": 2007
+  },
+  {
+    "entryId": "donyell-marshall-raptors-2005-raptors-legends",
+    "playerId": 495,
+    "name": "Donyell Marshall",
+    "number": 42,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Warriors",
+      "Jazz",
+      "Bulls",
+      "Cavaliers",
+      "SuperSonics",
+      "76ers"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2005
+  },
+  {
+    "entryId": "jos-calder-n-raptors-2008-raptors-legends",
+    "playerId": 1617,
+    "name": "José Calderón",
+    "number": 8,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Mavericks",
+      "Knicks",
+      "Hawks",
+      "Cavaliers",
+      "Pistons"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "Spain",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2008
+  },
+  {
+    "entryId": "kyle-lowry-raptors-2013-raptors-legends",
+    "playerId": 64,
+    "name": "Kyle Lowry",
+    "number": 3,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Grizzlies",
+      "Rockets",
+      "Heat",
+      "76ers"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2013
+  },
+  {
+    "entryId": "amir-johnson-raptors-2013-raptors-legends",
+    "playerId": 3098,
+    "name": "Amir Johnson",
+    "number": 15,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Pistons",
+      "Celtics",
+      "76ers"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2005,
+    "season": 2013
+  },
+  {
+    "entryId": "delon-wright-raptors-2018-raptors-legends",
+    "playerId": 5755,
+    "name": "Delon Wright",
+    "number": 55,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Mavericks",
+      "Pistons",
+      "Hawks",
+      "Wizards",
+      "Knicks"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2015,
+    "season": 2018
+  },
+  {
+    "entryId": "jamario-moon-raptors-2008-raptors-legends",
+    "playerId": 3963,
+    "name": "Jamario Moon",
+    "number": 33,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Cavaliers",
+      "Bobcats"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2008
+  },
+  {
+    "entryId": "lou-williams-raptors-2015-raptors-legends",
+    "playerId": 124,
+    "name": "Lou Williams",
+    "number": 23,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "76ers",
+      "Hawks",
+      "Lakers",
+      "Clippers"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Sixth Man of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2015
+  },
+  {
+    "entryId": "antonio-davis-raptors-2001-raptors-legends",
+    "playerId": 480,
+    "name": "Antonio Davis",
+    "number": 33,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Pacers",
+      "Bulls",
+      "Knicks"
+    ],
+    "rating": 84,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2001
+  },
+  {
+    "entryId": "chris-boucher-raptors-2021-raptors-legends",
+    "playerId": 1393,
+    "name": "Chris Boucher",
+    "number": 25,
+    "positions": [
+      "C",
+      "PF",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Warriors",
+      "Celtics"
+    ],
+    "rating": 84,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "Saint Lucia",
+    "rings": 2,
+    "draftYear": null,
+    "season": 2021
+  },
+  {
+    "entryId": "doug-christie-raptors-1997-raptors-legends",
+    "playerId": 1730,
+    "name": "Doug Christie",
+    "number": 13,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Lakers",
+      "Knicks",
+      "Kings",
+      "Mavericks",
+      "Clippers"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1992,
+    "season": 1997
+  },
+  {
+    "entryId": "immanuel-quickley-raptors-2027-raptors-legends",
+    "playerId": 289,
+    "name": "Immanuel Quickley",
+    "number": 5,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Knicks"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2027
+  },
+  {
+    "entryId": "jonas-valanciunas-raptors-2018-raptors-legends",
+    "playerId": 153,
+    "name": "Jonas Valanciunas",
+    "number": 17,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Grizzlies",
+      "Pelicans",
+      "Wizards",
+      "Nuggets"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "Lithuania",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2018
+  },
+  {
+    "entryId": "mike-james-raptors-2006-raptors-legends",
+    "playerId": 3058,
+    "name": "Mike James",
+    "number": 13,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Heat",
+      "Celtics",
+      "Rockets",
+      "Timberwolves",
+      "Hornets",
+      "Wizards",
+      "Bulls",
+      "Mavericks"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2006
+  },
+  {
+    "entryId": "patrick-patterson-raptors-2015-raptors-legends",
+    "playerId": 4296,
+    "name": "Patrick Patterson",
+    "number": 54,
+    "positions": [
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Rockets",
+      "Thunder",
+      "Clippers"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2010,
+    "season": 2015
+  },
+  {
+    "entryId": "damon-stoudamire-raptors-1997-raptors-legends",
+    "playerId": 371,
+    "name": "Damon Stoudamire",
+    "number": 20,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Trail Blazers",
+      "Grizzlies"
+    ],
+    "rating": 83,
+    "accolades": [
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1997
+  },
+  {
+    "entryId": "jakob-poeltl-raptors-2025-raptors-legends",
+    "playerId": 578,
+    "name": "Jakob Poeltl",
+    "number": 19,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Spurs"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "Austria",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2025
+  },
+  {
+    "entryId": "og-anunoby-raptors-2023-raptors-legends",
+    "playerId": 279,
+    "name": "OG Anunoby",
+    "number": 3,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Knicks"
+    ],
+    "rating": 83,
+    "accolades": [
+      "Champion",
+      "All-Defense"
+    ],
+    "country": "United Kingdom",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2023
+  },
+  {
+    "entryId": "walt-williams-raptors-1997-raptors-legends",
+    "playerId": 490,
+    "name": "Walt Williams",
+    "number": 42,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Kings",
+      "Trail Blazers",
+      "Rockets",
+      "Mavericks"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1997
+  },
+  {
+    "entryId": "jerome-williams-raptors-2003-raptors-legends",
+    "playerId": 5634,
+    "name": "Jerome Williams",
+    "number": 13,
+    "positions": [
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Pistons",
+      "Bulls",
+      "Knicks"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1996,
+    "season": 2003
+  },
+  {
+    "entryId": "marc-gasol-raptors-2020-raptors-legends",
+    "playerId": 186,
+    "name": "Marc Gasol",
+    "number": 33,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Grizzlies",
+      "Lakers"
+    ],
+    "rating": 82,
+    "accolades": [
+      "Champion",
+      "DPOY",
+      "2x All-NBA"
+    ],
+    "country": "Spain",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "sandro-mamukelashvili-raptors-2026-raptors-legends",
+    "playerId": 648,
+    "name": "Sandro Mamukelashvili",
+    "number": 54,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Bucks",
+      "Spurs",
+      "Lakers"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "Georgia",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "t-j-ford-raptors-2007-raptors-legends",
+    "playerId": 2355,
+    "name": "T.J. Ford",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Bucks",
+      "Pacers",
+      "Spurs"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2003,
+    "season": 2007
+  },
+  {
+    "entryId": "alvin-williams-raptors-2003-raptors-legends",
+    "playerId": 5599,
+    "name": "Alvin Williams",
+    "number": 20,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Trail Blazers",
+      "Clippers"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1997,
+    "season": 2003
+  },
+  {
+    "entryId": "demarre-carroll-raptors-2016-raptors-legends",
+    "playerId": 1662,
+    "name": "DeMarre Carroll",
+    "number": 5,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Grizzlies",
+      "Jazz",
+      "Hawks",
+      "Nets",
+      "Rockets"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2009,
+    "season": 2016
+  },
+  {
+    "entryId": "james-johnson-raptors-2015-raptors-legends",
+    "playerId": 3133,
+    "name": "James Johnson",
+    "number": 3,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Bulls",
+      "Kings",
+      "Grizzlies",
+      "Heat",
+      "Timberwolves",
+      "Mavericks",
+      "Nets",
+      "Pacers"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2009,
+    "season": 2015
+  },
+  {
+    "entryId": "lucas-nogueira-raptors-2017-raptors-legends",
+    "playerId": 4132,
+    "name": "Lucas Nogueira",
+    "number": 92,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "Brazil",
+    "rings": 0,
+    "draftYear": 2013,
+    "season": 2017
+  },
+  {
+    "entryId": "mark-jackson-raptors-2001-raptors-legends",
+    "playerId": 3027,
+    "name": "Mark Jackson",
+    "number": 13,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Knicks",
+      "Clippers",
+      "Pacers",
+      "Nuggets",
+      "Jazz",
+      "Rockets"
+    ],
+    "rating": 81,
+    "accolades": [
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1987,
+    "season": 2001
+  },
+  {
+    "entryId": "rafer-alston-raptors-2005-raptors-legends",
+    "playerId": 1068,
+    "name": "Rafer Alston",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Bucks",
+      "Heat",
+      "Rockets"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1998,
+    "season": 2005
+  },
+  {
+    "entryId": "serge-ibaka-raptors-2019-raptors-legends",
+    "playerId": 192,
+    "name": "Serge Ibaka",
+    "number": 9,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Thunder",
+      "Magic",
+      "Clippers",
+      "Bucks"
+    ],
+    "rating": 81,
+    "accolades": [
+      "Champion",
+      "3x All-Defense"
+    ],
+    "country": "Republic of the Congo",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2019
+  },
+  {
+    "entryId": "dee-brown-raptors-1999-raptors-legends",
+    "playerId": 1497,
+    "name": "Dee Brown",
+    "number": 7,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Celtics",
+      "Magic"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1990,
+    "season": 1999
+  },
+  {
+    "entryId": "jorge-garbajosa-raptors-2007-raptors-legends",
+    "playerId": 2432,
+    "name": "Jorge Garbajosa",
+    "number": 15,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2000s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "Spain",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2007
+  },
+  {
+    "entryId": "marcus-camby-raptors-1997-raptors-legends",
+    "playerId": 131,
+    "name": "Marcus Camby",
+    "number": 21,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1990s-2010s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Knicks",
+      "Nuggets",
+      "Clippers",
+      "Trail Blazers"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1997
+  },
+  {
+    "entryId": "morris-peterson-raptors-2006-raptors-legends",
+    "playerId": 4358,
+    "name": "Morris Peterson",
+    "number": 24,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Hornets",
+      "Thunder"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2000,
+    "season": 2006
+  },
+  {
+    "entryId": "norman-powell-raptors-2021-raptors-legends",
+    "playerId": 444,
+    "name": "Norman Powell",
+    "number": 24,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Trail Blazers",
+      "Clippers",
+      "Heat",
+      "Bulls"
+    ],
+    "rating": 80,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2021
+  },
+  {
+    "entryId": "greivis-v-squez-raptors-2014-raptors-legends",
+    "playerId": 5375,
+    "name": "Greivis Vásquez",
+    "number": 21,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Grizzlies",
+      "Hornets",
+      "Bucks",
+      "Nets"
+    ],
+    "rating": 79,
+    "accolades": [],
+    "country": "Venezuela",
+    "rings": 0,
+    "draftYear": 2010,
+    "season": 2014
+  },
+  {
+    "entryId": "hedo-t-rko-lu-raptors-2010-raptors-legends",
+    "playerId": 5323,
+    "name": "Hedo Türkoğlu",
+    "number": 26,
+    "positions": [
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Kings",
+      "Spurs",
+      "Magic",
+      "Clippers"
+    ],
+    "rating": 79,
+    "accolades": [
+      "Most Improved"
+    ],
+    "country": "Turkey",
+    "rings": 0,
+    "draftYear": 2000,
+    "season": 2010
+  },
+  {
+    "entryId": "oliver-miller-raptors-1996-raptors-legends",
+    "playerId": 3911,
+    "name": "Oliver Miller",
+    "number": 30,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Suns",
+      "Pistons",
+      "Kings",
+      "Timberwolves"
+    ],
+    "rating": 79,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1992,
+    "season": 1996
+  },
+  {
+    "entryId": "rj-barrett-raptors-2026-raptors-legends",
+    "playerId": 287,
+    "name": "RJ Barrett",
+    "number": 9,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Knicks"
+    ],
+    "rating": 79,
+    "accolades": [],
+    "country": "Canada",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "andrea-bargnani-raptors-2012-raptors-legends",
+    "playerId": 399,
+    "name": "Andrea Bargnani",
+    "number": 7,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Knicks",
+      "Nets"
+    ],
+    "rating": 78,
+    "accolades": [],
+    "country": "Italy",
+    "rings": 0,
+    "draftYear": 2006,
+    "season": 2012
+  },
+  {
+    "entryId": "terrence-ross-raptors-2017-raptors-legends",
+    "playerId": 4679,
+    "name": "Terrence Ross",
+    "number": 31,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Magic",
+      "Suns"
+    ],
+    "rating": 78,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2012,
+    "season": 2017
+  },
+  {
+    "entryId": "james-johnson-raptors-2012-raptors-legends",
+    "playerId": 3133,
+    "name": "James Johnson",
+    "number": 2,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Bulls",
+      "Kings",
+      "Grizzlies",
+      "Heat",
+      "Timberwolves",
+      "Mavericks",
+      "Nets",
+      "Pacers"
+    ],
+    "rating": 77,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2009,
+    "season": 2012
+  },
+  {
+    "entryId": "oliver-miller-raptors-1997-raptors-legends",
+    "playerId": 3911,
+    "name": "Oliver Miller",
+    "number": 2,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Suns",
+      "Pistons",
+      "Kings",
+      "Timberwolves"
+    ],
+    "rating": 74,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1992,
+    "season": 1997
+  }
+]

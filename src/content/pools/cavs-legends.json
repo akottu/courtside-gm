@@ -1,0 +1,1280 @@
+[
+  {
+    "entryId": "lebron-james-cavaliers-2016-cavs-legends",
+    "playerId": 2,
+    "name": "LeBron James",
+    "number": 23,
+    "positions": [
+      "SF",
+      "PF",
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Heat",
+      "Lakers",
+      "76ers"
+    ],
+    "rating": 98,
+    "accolades": [
+      "4x MVP",
+      "3x Champion",
+      "3x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": 2003,
+    "season": 2016
+  },
+  {
+    "entryId": "donovan-mitchell-cavaliers-2025-cavs-legends",
+    "playerId": 182,
+    "name": "Donovan Mitchell",
+    "number": 45,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Jazz"
+    ],
+    "rating": 91,
+    "accolades": [
+      "2x All-NBA",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2017,
+    "season": 2025
+  },
+  {
+    "entryId": "evan-mobley-cavaliers-2025-cavs-legends",
+    "playerId": 180,
+    "name": "Evan Mobley",
+    "number": 4,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "DPOY",
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2025
+  },
+  {
+    "entryId": "mark-price-cavaliers-1994-cavs-legends",
+    "playerId": 142,
+    "name": "Mark Price",
+    "number": 25,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Bullets",
+      "Warriors",
+      "Magic"
+    ],
+    "rating": 90,
+    "accolades": [
+      "4x All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1994
+  },
+  {
+    "entryId": "terrell-brandon-cavaliers-1996-cavs-legends",
+    "playerId": 370,
+    "name": "Terrell Brandon",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Bucks",
+      "Timberwolves"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1996
+  },
+  {
+    "entryId": "brad-daugherty-cavaliers-1993-cavs-legends",
+    "playerId": 1944,
+    "name": "Brad Daugherty",
+    "number": 43,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1986,
+    "season": 1993
+  },
+  {
+    "entryId": "kevin-love-cavaliers-2017-cavs-legends",
+    "playerId": 187,
+    "name": "Kevin Love",
+    "number": 0,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2000s-2020s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Timberwolves",
+      "Heat",
+      "Jazz"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "2x All-NBA",
+      "Most Improved"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2017
+  },
+  {
+    "entryId": "kyrie-irving-cavaliers-2017-cavs-legends",
+    "playerId": 50,
+    "name": "Kyrie Irving",
+    "number": 2,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Celtics",
+      "Nets",
+      "Mavericks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2011,
+    "season": 2017
+  },
+  {
+    "entryId": "larry-nance-cavaliers-1993-cavs-legends",
+    "playerId": 432,
+    "name": "Larry Nance",
+    "number": 22,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Suns"
+    ],
+    "rating": 89,
+    "accolades": [
+      "3x All-Star",
+      "3x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1993
+  },
+  {
+    "entryId": "ron-harper-cavaliers-1989-cavs-legends",
+    "playerId": 640,
+    "name": "Ron Harper",
+    "number": 4,
+    "positions": [
+      "SG",
+      "SF",
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Clippers",
+      "Bulls",
+      "Lakers"
+    ],
+    "rating": 89,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1989
+  },
+  {
+    "entryId": "andre-miller-cavaliers-2002-cavs-legends",
+    "playerId": 135,
+    "name": "Andre Miller",
+    "number": 24,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Clippers",
+      "Nuggets",
+      "76ers",
+      "Trail Blazers",
+      "Wizards",
+      "Timberwolves"
+    ],
+    "rating": 88,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2002
+  },
+  {
+    "entryId": "brevin-knight-cavaliers-1998-cavs-legends",
+    "playerId": 3353,
+    "name": "Brevin Knight",
+    "number": 12,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Hawks",
+      "Grizzlies",
+      "Bucks",
+      "Bobcats",
+      "Clippers",
+      "Jazz"
+    ],
+    "rating": 88,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1997,
+    "season": 1998
+  },
+  {
+    "entryId": "darius-garland-cavaliers-2022-cavs-legends",
+    "playerId": 276,
+    "name": "Darius Garland",
+    "number": 10,
+    "positions": [
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Clippers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "jarrett-allen-cavaliers-2025-cavs-legends",
+    "playerId": 297,
+    "name": "Jarrett Allen",
+    "number": 31,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Nets"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2025
+  },
+  {
+    "entryId": "mo-williams-cavaliers-2009-cavs-legends",
+    "playerId": 5645,
+    "name": "Mo Williams",
+    "number": 2,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Jazz",
+      "Bucks",
+      "Clippers",
+      "Trail Blazers",
+      "Hornets"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2003,
+    "season": 2009
+  },
+  {
+    "entryId": "shawn-kemp-cavaliers-1999-cavs-legends",
+    "playerId": 358,
+    "name": "Shawn Kemp",
+    "number": 4,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "SuperSonics",
+      "Trail Blazers",
+      "Magic"
+    ],
+    "rating": 88,
+    "accolades": [
+      "3x All-NBA",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1999
+  },
+  {
+    "entryId": "world-b-free-cavaliers-1985-cavs-legends",
+    "playerId": 143,
+    "name": "World B. Free",
+    "number": 21,
+    "positions": [
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "76ers",
+      "Clippers",
+      "Warriors",
+      "Rockets"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1985
+  },
+  {
+    "entryId": "campy-russell-cavaliers-1979-cavs-legends",
+    "playerId": 4714,
+    "name": "Campy Russell",
+    "number": 20,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Knicks"
+    ],
+    "rating": 87,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1974,
+    "season": 1979
+  },
+  {
+    "entryId": "jim-brewer-cavaliers-1976-cavs-legends",
+    "playerId": 1452,
+    "name": "Jim Brewer",
+    "number": 52,
+    "positions": [
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Trail Blazers",
+      "Lakers"
+    ],
+    "rating": 87,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1973,
+    "season": 1976
+  },
+  {
+    "entryId": "lenny-wilkens-cavaliers-1973-cavs-legends",
+    "playerId": 271,
+    "name": "Lenny Wilkens",
+    "number": 19,
+    "positions": [
+      "PG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Hawks",
+      "SuperSonics",
+      "Trail Blazers"
+    ],
+    "rating": 87,
+    "accolades": [
+      "9x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1973
+  },
+  {
+    "entryId": "terrell-brandon-cavaliers-1995-cavs-legends",
+    "playerId": 370,
+    "name": "Terrell Brandon",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Bucks",
+      "Timberwolves"
+    ],
+    "rating": 87,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1995
+  },
+  {
+    "entryId": "anderson-varej-o-cavaliers-2010-cavs-legends",
+    "playerId": 5373,
+    "name": "Anderson Varejão",
+    "number": 17,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2000s-2020s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Warriors"
+    ],
+    "rating": 86,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "Brazil",
+    "rings": 0,
+    "draftYear": 2004,
+    "season": 2010
+  },
+  {
+    "entryId": "carlos-boozer-cavaliers-2004-cavs-legends",
+    "playerId": 1383,
+    "name": "Carlos Boozer",
+    "number": 1,
+    "positions": [
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Jazz",
+      "Bulls",
+      "Lakers"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2002,
+    "season": 2004
+  },
+  {
+    "entryId": "hot-rod-williams-cavaliers-1992-cavs-legends",
+    "playerId": 5629,
+    "name": "Hot Rod Williams",
+    "number": 18,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Suns",
+      "Mavericks"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1985,
+    "season": 1992
+  },
+  {
+    "entryId": "chris-mills-cavaliers-1997-cavs-legends",
+    "playerId": 498,
+    "name": "Chris Mills",
+    "number": 24,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Knicks",
+      "Warriors"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1997
+  },
+  {
+    "entryId": "dan-majerle-cavaliers-1996-cavs-legends",
+    "playerId": 140,
+    "name": "Dan Majerle",
+    "number": 9,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Suns",
+      "Heat"
+    ],
+    "rating": 85,
+    "accolades": [
+      "3x All-Star",
+      "2x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1996
+  },
+  {
+    "entryId": "dave-robisch-cavaliers-1980-cavs-legends",
+    "playerId": 4646,
+    "name": "Dave Robisch",
+    "number": 25,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Rockets",
+      "Nuggets",
+      "Pacers",
+      "Lakers",
+      "Kings"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1971,
+    "season": 1980
+  },
+  {
+    "entryId": "delonte-west-cavaliers-2009-cavs-legends",
+    "playerId": 5534,
+    "name": "Delonte West",
+    "number": 13,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Celtics",
+      "Mavericks"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2004,
+    "season": 2009
+  },
+  {
+    "entryId": "foots-walker-cavaliers-1980-cavs-legends",
+    "playerId": 5424,
+    "name": "Foots Walker",
+    "number": 14,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Nets"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1974,
+    "season": 1980
+  },
+  {
+    "entryId": "james-harden-cavaliers-2027-cavs-legends",
+    "playerId": 26,
+    "name": "James Harden",
+    "number": 1,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Thunder",
+      "Rockets",
+      "Nets",
+      "76ers",
+      "Clippers"
+    ],
+    "rating": 85,
+    "accolades": [
+      "MVP",
+      "3x Scoring Champ",
+      "8x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2009,
+    "season": 2027
+  },
+  {
+    "entryId": "jim-cleamons-cavaliers-1976-cavs-legends",
+    "playerId": 1757,
+    "name": "Jim Cleamons",
+    "number": 35,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Lakers",
+      "Knicks",
+      "Bullets"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Champion",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1971,
+    "season": 1976
+  },
+  {
+    "entryId": "larry-nance-jr-cavaliers-2019-cavs-legends",
+    "playerId": 201,
+    "name": "Larry Nance Jr.",
+    "number": 22,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Lakers",
+      "Trail Blazers",
+      "Pelicans",
+      "Hawks",
+      "Pacers"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2019
+  },
+  {
+    "entryId": "wesley-person-cavaliers-2002-cavs-legends",
+    "playerId": 496,
+    "name": "Wesley Person",
+    "number": 1,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Suns",
+      "Grizzlies",
+      "Trail Blazers",
+      "Nuggets"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2002
+  },
+  {
+    "entryId": "craig-ehlo-cavaliers-1993-cavs-legends",
+    "playerId": 474,
+    "name": "Craig Ehlo",
+    "number": 3,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Rockets",
+      "Hawks",
+      "SuperSonics"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1993
+  },
+  {
+    "entryId": "jr-smith-cavaliers-2016-cavs-legends",
+    "playerId": 389,
+    "name": "JR Smith",
+    "number": 5,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Hornets",
+      "Nuggets",
+      "Knicks",
+      "Lakers"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Champion",
+      "Sixth Man of the Year"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2016
+  },
+  {
+    "entryId": "mike-mitchell-cavaliers-1980-cavs-legends",
+    "playerId": 3932,
+    "name": "Mike Mitchell",
+    "number": 30,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Spurs"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1978,
+    "season": 1980
+  },
+  {
+    "entryId": "tristan-thompson-cavaliers-2016-cavs-legends",
+    "playerId": 5245,
+    "name": "Tristan Thompson",
+    "number": 13,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Celtics",
+      "Bulls"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "Canada",
+    "rings": 1,
+    "draftYear": 2011,
+    "season": 2016
+  },
+  {
+    "entryId": "walt-frazier-cavaliers-1978-cavs-legends",
+    "playerId": 89,
+    "name": "Walt Frazier",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "1960s-1980s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Knicks"
+    ],
+    "rating": 84,
+    "accolades": [
+      "2x Champion",
+      "6x All-NBA",
+      "7x All-Star"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1978
+  },
+  {
+    "entryId": "zydrunas-ilgauskas-cavaliers-2005-cavs-legends",
+    "playerId": 2990,
+    "name": "Zydrunas Ilgauskas",
+    "number": 11,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Heat"
+    ],
+    "rating": 84,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "Lithuania",
+    "rings": 0,
+    "draftYear": 1996,
+    "season": 2005
+  },
+  {
+    "entryId": "austin-carr-cavaliers-1975-cavs-legends",
+    "playerId": 1654,
+    "name": "Austin Carr",
+    "number": 34,
+    "positions": [
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Bullets"
+    ],
+    "rating": 83,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1971,
+    "season": 1975
+  },
+  {
+    "entryId": "bobby-phills-cavaliers-1997-cavs-legends",
+    "playerId": 4370,
+    "name": "Bobby Phills",
+    "number": 14,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Hornets"
+    ],
+    "rating": 83,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1991,
+    "season": 1997
+  },
+  {
+    "entryId": "gerald-wilkins-cavaliers-1994-cavs-legends",
+    "playerId": 5594,
+    "name": "Gerald Wilkins",
+    "number": 21,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Knicks",
+      "Grizzlies",
+      "Magic"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1985,
+    "season": 1994
+  },
+  {
+    "entryId": "john-bagley-cavaliers-1985-cavs-legends",
+    "playerId": 1165,
+    "name": "John Bagley",
+    "number": 5,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Nets",
+      "Celtics",
+      "Hawks"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1982,
+    "season": 1985
+  },
+  {
+    "entryId": "bingo-smith-cavaliers-1975-cavs-legends",
+    "playerId": 4953,
+    "name": "Bingo Smith",
+    "number": 7,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Rockets",
+      "Clippers"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1969,
+    "season": 1975
+  },
+  {
+    "entryId": "dick-snyder-cavaliers-1976-cavs-legends",
+    "playerId": 5016,
+    "name": "Dick Snyder",
+    "number": 10,
+    "positions": [
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Hawks",
+      "Suns",
+      "SuperSonics"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1966,
+    "season": 1976
+  },
+  {
+    "entryId": "drew-gooden-cavaliers-2005-cavs-legends",
+    "playerId": 2529,
+    "name": "Drew Gooden",
+    "number": 90,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Magic",
+      "Bulls",
+      "Mavericks",
+      "Bucks",
+      "Wizards"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2002,
+    "season": 2005
+  },
+  {
+    "entryId": "jim-chones-cavaliers-1975-cavs-legends",
+    "playerId": 1725,
+    "name": "Jim Chones",
+    "number": 22,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Nets",
+      "Cougars",
+      "Lakers",
+      "Bullets"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1973,
+    "season": 1975
+  },
+  {
+    "entryId": "tyrone-hill-cavaliers-1997-cavs-legends",
+    "playerId": 487,
+    "name": "Tyrone Hill",
+    "number": 32,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Warriors",
+      "Bucks",
+      "76ers",
+      "Heat"
+    ],
+    "rating": 82,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1997
+  },
+  {
+    "entryId": "bob-sura-cavaliers-1997-cavs-legends",
+    "playerId": 5128,
+    "name": "Bob Sura",
+    "number": 3,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Warriors",
+      "Hawks",
+      "Rockets"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1995,
+    "season": 1997
+  },
+  {
+    "entryId": "campy-russell-cavaliers-1980-cavs-legends",
+    "playerId": 4714,
+    "name": "Campy Russell",
+    "number": 21,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Knicks"
+    ],
+    "rating": 81,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1974,
+    "season": 1980
+  },
+  {
+    "entryId": "daniel-gibson-cavaliers-2008-cavs-legends",
+    "playerId": 2485,
+    "name": "Daniel Gibson",
+    "number": 1,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2006,
+    "season": 2008
+  },
+  {
+    "entryId": "danny-ferry-cavaliers-1995-cavs-legends",
+    "playerId": 2307,
+    "name": "Danny Ferry",
+    "number": 35,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Spurs"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1989,
+    "season": 1995
+  }
+]

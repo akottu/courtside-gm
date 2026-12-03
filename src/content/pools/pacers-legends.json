@@ -1,0 +1,1299 @@
+[
+  {
+    "entryId": "george-mcginnis-pacers-1975-pacers-legends",
+    "playerId": 3793,
+    "name": "George McGinnis",
+    "number": 30,
+    "positions": [
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "76ers",
+      "Nuggets"
+    ],
+    "rating": 92,
+    "accolades": [
+      "2x Champion",
+      "ABA MVP",
+      "3x All-ABA"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 1973,
+    "season": 1975
+  },
+  {
+    "entryId": "paul-george-pacers-2016-pacers-legends",
+    "playerId": 68,
+    "name": "Paul George",
+    "number": 13,
+    "positions": [
+      "SF",
+      "PF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Thunder",
+      "Clippers",
+      "76ers",
+      "Celtics"
+    ],
+    "rating": 92,
+    "accolades": [
+      "3x All-NBA",
+      "Most Improved",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2016
+  },
+  {
+    "entryId": "victor-oladipo-pacers-2018-pacers-legends",
+    "playerId": 336,
+    "name": "Victor Oladipo",
+    "number": 4,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Magic",
+      "Thunder",
+      "Heat"
+    ],
+    "rating": 92,
+    "accolades": [
+      "All-NBA",
+      "Most Improved",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2018
+  },
+  {
+    "entryId": "paul-george-pacers-2014-pacers-legends",
+    "playerId": 68,
+    "name": "Paul George",
+    "number": 24,
+    "positions": [
+      "SF",
+      "SG",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Thunder",
+      "Clippers",
+      "76ers",
+      "Celtics"
+    ],
+    "rating": 91,
+    "accolades": [
+      "2x All-NBA",
+      "Most Improved",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2014
+  },
+  {
+    "entryId": "reggie-miller-pacers-1995-pacers-legends",
+    "playerId": 58,
+    "name": "Reggie Miller",
+    "number": 31,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1995
+  },
+  {
+    "entryId": "ron-artest-pacers-2004-pacers-legends",
+    "playerId": 639,
+    "name": "Ron Artest",
+    "number": 23,
+    "positions": [
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Bulls",
+      "Kings",
+      "Rockets",
+      "Lakers",
+      "Knicks"
+    ],
+    "rating": 91,
+    "accolades": [
+      "DPOY",
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2004
+  },
+  {
+    "entryId": "jermaine-o-neal-pacers-2004-pacers-legends",
+    "playerId": 78,
+    "name": "Jermaine O'Neal",
+    "number": 7,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Trail Blazers",
+      "Raptors",
+      "Heat",
+      "Celtics",
+      "Suns",
+      "Warriors"
+    ],
+    "rating": 90,
+    "accolades": [
+      "3x All-NBA",
+      "Most Improved",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2004
+  },
+  {
+    "entryId": "tyrese-haliburton-pacers-2025-pacers-legends",
+    "playerId": 167,
+    "name": "Tyrese Haliburton",
+    "number": 0,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Kings"
+    ],
+    "rating": 90,
+    "accolades": [
+      "2x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2025
+  },
+  {
+    "entryId": "danny-granger-pacers-2009-pacers-legends",
+    "playerId": 385,
+    "name": "Danny Granger",
+    "number": 33,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Heat"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Most Improved",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2009
+  },
+  {
+    "entryId": "george-hill-pacers-2013-pacers-legends",
+    "playerId": 2861,
+    "name": "George Hill",
+    "number": 3,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Spurs",
+      "Jazz",
+      "Kings",
+      "Bucks",
+      "Thunder"
+    ],
+    "rating": 89,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2008,
+    "season": 2013
+  },
+  {
+    "entryId": "mark-jackson-pacers-1999-pacers-legends",
+    "playerId": 3027,
+    "name": "Mark Jackson",
+    "number": 13,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Knicks",
+      "Clippers",
+      "Nuggets",
+      "Raptors",
+      "Jazz",
+      "Rockets"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1987,
+    "season": 1999
+  },
+  {
+    "entryId": "mel-daniels-pacers-1971-pacers-legends",
+    "playerId": 1931,
+    "name": "Mel Daniels",
+    "number": 34,
+    "positions": [
+      "C"
+    ],
+    "era": "1960s-1970s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Muskies",
+      "Sounds",
+      "Nets"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "2x ABA MVP",
+      "4x All-ABA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1967,
+    "season": 1971
+  },
+  {
+    "entryId": "pascal-siakam-pacers-2025-pacers-legends",
+    "playerId": 293,
+    "name": "Pascal Siakam",
+    "number": 43,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Raptors"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "2x All-NBA",
+      "Most Improved"
+    ],
+    "country": "Cameroon",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2025
+  },
+  {
+    "entryId": "roger-brown-pacers-1970-pacers-legends",
+    "playerId": 1527,
+    "name": "Roger Brown",
+    "number": 35,
+    "positions": [
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Stars"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "2x All-ABA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1970
+  },
+  {
+    "entryId": "billy-knight-pacers-1977-pacers-legends",
+    "playerId": 3351,
+    "name": "Billy Knight",
+    "number": 25,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Braves",
+      "Kings",
+      "Spurs"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-ABA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1974,
+    "season": 1977
+  },
+  {
+    "entryId": "brad-miller-pacers-2003-pacers-legends",
+    "playerId": 504,
+    "name": "Brad Miller",
+    "number": 52,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1990s-2010s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Hornets",
+      "Bulls",
+      "Kings",
+      "Rockets",
+      "Timberwolves"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2003
+  },
+  {
+    "entryId": "david-west-pacers-2014-pacers-legends",
+    "playerId": 121,
+    "name": "David West",
+    "number": 21,
+    "positions": [
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Hornets",
+      "Spurs",
+      "Warriors"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2014
+  },
+  {
+    "entryId": "detlef-schrempf-pacers-1993-pacers-legends",
+    "playerId": 200,
+    "name": "Detlef Schrempf",
+    "number": 11,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Mavericks",
+      "SuperSonics",
+      "Trail Blazers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x Sixth Man",
+      "All-Star"
+    ],
+    "country": "Germany",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1993
+  },
+  {
+    "entryId": "domantas-sabonis-pacers-2021-pacers-legends",
+    "playerId": 109,
+    "name": "Domantas Sabonis",
+    "number": 11,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Thunder",
+      "Kings"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "Lithuania",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2021
+  },
+  {
+    "entryId": "don-buse-pacers-1977-pacers-legends",
+    "playerId": 1590,
+    "name": "Don Buse",
+    "number": 10,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Suns",
+      "Trail Blazers",
+      "Kings"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Champion",
+      "All-ABA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1972,
+    "season": 1977
+  },
+  {
+    "entryId": "micheal-williams-pacers-1992-pacers-legends",
+    "playerId": 5652,
+    "name": "Micheal Williams",
+    "number": 4,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Pistons",
+      "Hornets",
+      "Timberwolves",
+      "Raptors"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Champion",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1988,
+    "season": 1992
+  },
+  {
+    "entryId": "derrick-mckey-pacers-1995-pacers-legends",
+    "playerId": 375,
+    "name": "Derrick McKey",
+    "number": 9,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "SuperSonics",
+      "76ers"
+    ],
+    "rating": 87,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1995
+  },
+  {
+    "entryId": "chris-mullin-pacers-1998-pacers-legends",
+    "playerId": 331,
+    "name": "Chris Mullin",
+    "number": 17,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Warriors"
+    ],
+    "rating": 86,
+    "accolades": [
+      "4x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1998
+  },
+  {
+    "entryId": "dale-davis-pacers-2000-pacers-legends",
+    "playerId": 482,
+    "name": "Dale Davis",
+    "number": 32,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Trail Blazers",
+      "Pistons"
+    ],
+    "rating": 86,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2000
+  },
+  {
+    "entryId": "jamaal-tinsley-pacers-2004-pacers-legends",
+    "playerId": 5267,
+    "name": "Jamaal Tinsley",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Grizzlies",
+      "Jazz"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2001,
+    "season": 2004
+  },
+  {
+    "entryId": "roy-hibbert-pacers-2013-pacers-legends",
+    "playerId": 2842,
+    "name": "Roy Hibbert",
+    "number": 55,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Lakers",
+      "Hornets"
+    ],
+    "rating": 86,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2008,
+    "season": 2013
+  },
+  {
+    "entryId": "alex-english-pacers-1979-pacers-legends",
+    "playerId": 101,
+    "name": "Alex English",
+    "number": 22,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1990s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Bucks",
+      "Nuggets",
+      "Mavericks"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1979
+  },
+  {
+    "entryId": "clark-kellogg-pacers-1985-pacers-legends",
+    "playerId": 3277,
+    "name": "Clark Kellogg",
+    "number": 33,
+    "positions": [
+      "PF"
+    ],
+    "era": "1980s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1982,
+    "season": 1985
+  },
+  {
+    "entryId": "dan-roundfield-pacers-1978-pacers-legends",
+    "playerId": 4684,
+    "name": "Dan Roundfield",
+    "number": 32,
+    "positions": [
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Hawks",
+      "Pistons",
+      "Bullets"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1975,
+    "season": 1978
+  },
+  {
+    "entryId": "darren-collison-pacers-2018-pacers-legends",
+    "playerId": 1781,
+    "name": "Darren Collison",
+    "number": 2,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Hornets",
+      "Mavericks",
+      "Clippers",
+      "Kings",
+      "Lakers"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2009,
+    "season": 2018
+  },
+  {
+    "entryId": "jeff-foster-pacers-2004-pacers-legends",
+    "playerId": 2365,
+    "name": "Jeff Foster",
+    "number": 10,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1999,
+    "season": 2004
+  },
+  {
+    "entryId": "jeff-teague-pacers-2017-pacers-legends",
+    "playerId": 339,
+    "name": "Jeff Teague",
+    "number": 44,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Hawks",
+      "Timberwolves",
+      "Celtics"
+    ],
+    "rating": 85,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2017
+  },
+  {
+    "entryId": "mickey-johnson-pacers-1980-pacers-legends",
+    "playerId": 3147,
+    "name": "Mickey Johnson",
+    "number": 8,
+    "positions": [
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Bulls",
+      "Bucks",
+      "Nets",
+      "Warriors"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1974,
+    "season": 1980
+  },
+  {
+    "entryId": "mike-dunleavy-pacers-2008-pacers-legends",
+    "playerId": 2142,
+    "name": "Mike Dunleavy",
+    "number": 17,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Warriors",
+      "Bucks",
+      "Bulls",
+      "Hawks"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2002,
+    "season": 2008
+  },
+  {
+    "entryId": "myles-turner-pacers-2019-pacers-legends",
+    "playerId": 303,
+    "name": "Myles Turner",
+    "number": 33,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Bucks"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2019
+  },
+  {
+    "entryId": "rik-smits-pacers-1998-pacers-legends",
+    "playerId": 5010,
+    "name": "Rik Smits",
+    "number": 45,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-2000s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers"
+    ],
+    "rating": 85,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "Netherlands",
+    "rings": 0,
+    "draftYear": 1988,
+    "season": 1998
+  },
+  {
+    "entryId": "steve-stipanovich-pacers-1987-pacers-legends",
+    "playerId": 5086,
+    "name": "Steve Stipanovich",
+    "number": 40,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1983,
+    "season": 1987
+  },
+  {
+    "entryId": "travis-best-pacers-2001-pacers-legends",
+    "playerId": 481,
+    "name": "Travis Best",
+    "number": 4,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Heat",
+      "Mavericks",
+      "Nets"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1995,
+    "season": 2001
+  },
+  {
+    "entryId": "troy-murphy-pacers-2009-pacers-legends",
+    "playerId": 4036,
+    "name": "Troy Murphy",
+    "number": 3,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Warriors",
+      "Celtics",
+      "Lakers",
+      "Mavericks"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2001,
+    "season": 2009
+  },
+  {
+    "entryId": "vern-fleming-pacers-1988-pacers-legends",
+    "playerId": 2330,
+    "name": "Vern Fleming",
+    "number": 10,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Nets"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1984,
+    "season": 1988
+  },
+  {
+    "entryId": "jalen-rose-pacers-2000-pacers-legends",
+    "playerId": 4671,
+    "name": "Jalen Rose",
+    "number": 5,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Nuggets",
+      "Bulls",
+      "Raptors",
+      "Knicks",
+      "Suns"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Most Improved"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1994,
+    "season": 2000
+  },
+  {
+    "entryId": "malcolm-brogdon-pacers-2022-pacers-legends",
+    "playerId": 1475,
+    "name": "Malcolm Brogdon",
+    "number": 7,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Bucks",
+      "Celtics",
+      "Trail Blazers",
+      "Wizards"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2016,
+    "season": 2022
+  },
+  {
+    "entryId": "peja-stojakovic-pacers-2006-pacers-legends",
+    "playerId": 503,
+    "name": "Peja Stojakovic",
+    "number": 16,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Kings",
+      "Hornets",
+      "Mavericks"
+    ],
+    "rating": 84,
+    "accolades": [
+      "All-NBA",
+      "3x All-Star"
+    ],
+    "country": "Serbia",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2006
+  },
+  {
+    "entryId": "thaddeus-young-pacers-2019-pacers-legends",
+    "playerId": 458,
+    "name": "Thaddeus Young",
+    "number": 21,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "76ers",
+      "Nets",
+      "Bulls",
+      "Raptors"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2019
+  },
+  {
+    "entryId": "buddy-hield-pacers-2023-pacers-legends",
+    "playerId": 150,
+    "name": "Buddy Hield",
+    "number": 24,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Kings",
+      "Warriors",
+      "Bulls"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "Bahamas",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2023
+  },
+  {
+    "entryId": "herb-williams-pacers-1986-pacers-legends",
+    "playerId": 5628,
+    "name": "Herb Williams",
+    "number": 32,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Mavericks",
+      "Knicks"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1981,
+    "season": 1986
+  },
+  {
+    "entryId": "lance-stephenson-pacers-2013-pacers-legends",
+    "playerId": 390,
+    "name": "Lance Stephenson",
+    "number": 1,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Hornets",
+      "Grizzlies",
+      "Pelicans",
+      "Lakers"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2010,
+    "season": 2013
+  },
+  {
+    "entryId": "anthony-johnson-pacers-2006-pacers-legends",
+    "playerId": 3100,
+    "name": "Anthony Johnson",
+    "number": 8,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Kings",
+      "Hawks",
+      "Magic",
+      "Nets",
+      "Mavericks"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1997,
+    "season": 2006
+  },
+  {
+    "entryId": "chuck-person-pacers-1987-pacers-legends",
+    "playerId": 4349,
+    "name": "Chuck Person",
+    "number": 45,
+    "positions": [
+      "SF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Timberwolves",
+      "Spurs",
+      "Hornets",
+      "SuperSonics"
+    ],
+    "rating": 82,
+    "accolades": [
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1986,
+    "season": 1987
+  },
+  {
+    "entryId": "t-j-mcconnell-pacers-2024-pacers-legends",
+    "playerId": 459,
+    "name": "T.J. McConnell",
+    "number": 9,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "76ers"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2024
+  },
+  {
+    "entryId": "austin-croshere-pacers-2006-pacers-legends",
+    "playerId": 1886,
+    "name": "Austin Croshere",
+    "number": 44,
+    "positions": [
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Mavericks",
+      "Warriors",
+      "Bucks"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1997,
+    "season": 2006
+  },
+  {
+    "entryId": "rik-smits-pacers-1990-pacers-legends",
+    "playerId": 5010,
+    "name": "Rik Smits",
+    "number": 24,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-2000s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "Netherlands",
+    "rings": 0,
+    "draftYear": 1988,
+    "season": 1990
+  }
+]

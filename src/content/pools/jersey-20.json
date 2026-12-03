@@ -1,0 +1,758 @@
+[
+  {
+    "entryId": "gary-payton-supersonics-2000-jersey-20",
+    "playerId": 59,
+    "name": "Gary Payton",
+    "number": 20,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Lakers",
+      "Celtics",
+      "Heat"
+    ],
+    "rating": 93,
+    "accolades": [
+      "DPOY",
+      "7x All-NBA",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2000
+  },
+  {
+    "entryId": "manu-ginobili-spurs-2005-jersey-20",
+    "playerId": 51,
+    "name": "Manu Ginobili",
+    "number": 20,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 92,
+    "accolades": [
+      "2x Champion",
+      "All-Star"
+    ],
+    "country": "Argentina",
+    "rings": 2,
+    "draftYear": null,
+    "season": 2005
+  },
+  {
+    "entryId": "michael-ray-richardson-knicks-1981-jersey-20",
+    "playerId": 4574,
+    "name": "Michael Ray Richardson",
+    "number": 20,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Nets"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x All-Star",
+      "2x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1978,
+    "season": 1981
+  },
+  {
+    "entryId": "phil-smith-warriors-1976-jersey-20",
+    "playerId": 4993,
+    "name": "Phil Smith",
+    "number": 20,
+    "positions": [
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Clippers",
+      "SuperSonics"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1974,
+    "season": 1976
+  },
+  {
+    "entryId": "ray-allen-celtics-2011-jersey-20",
+    "playerId": 35,
+    "name": "Ray Allen",
+    "number": 20,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Bucks",
+      "SuperSonics",
+      "Heat"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "2x All-NBA",
+      "10x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1996,
+    "season": 2011
+  },
+  {
+    "entryId": "allan-houston-knicks-2000-jersey-20",
+    "playerId": 369,
+    "name": "Allan Houston",
+    "number": 20,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Pistons"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2000
+  },
+  {
+    "entryId": "gordon-hayward-jazz-2017-jersey-20",
+    "playerId": 334,
+    "name": "Gordon Hayward",
+    "number": 20,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Celtics",
+      "Hornets",
+      "Thunder"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2017
+  },
+  {
+    "entryId": "larry-hughes-wizards-2005-jersey-20",
+    "playerId": 2956,
+    "name": "Larry Hughes",
+    "number": 20,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "76ers",
+      "Warriors",
+      "Cavaliers",
+      "Bulls",
+      "Knicks",
+      "Magic"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1998,
+    "season": 2005
+  },
+  {
+    "entryId": "maurice-lucas-trail-blazers-1978-jersey-20",
+    "playerId": 610,
+    "name": "Maurice Lucas",
+    "number": 20,
+    "positions": [
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Spirits",
+      "Colonels",
+      "Nets",
+      "Knicks",
+      "Suns",
+      "Lakers",
+      "SuperSonics"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1978
+  },
+  {
+    "entryId": "campy-russell-cavaliers-1979-jersey-20",
+    "playerId": 4714,
+    "name": "Campy Russell",
+    "number": 20,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Knicks"
+    ],
+    "rating": 87,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1974,
+    "season": 1979
+  },
+  {
+    "entryId": "doug-collins-76ers-1977-jersey-20",
+    "playerId": 1782,
+    "name": "Doug Collins",
+    "number": 20,
+    "positions": [
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "76ers",
+    "teams": [
+      "76ers"
+    ],
+    "rating": 87,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1973,
+    "season": 1977
+  },
+  {
+    "entryId": "johnny-green-royals-1971-jersey-20",
+    "playerId": 2596,
+    "name": "Johnny Green",
+    "number": 20,
+    "positions": [
+      "PF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Royals",
+    "teams": [
+      "Royals",
+      "Knicks",
+      "Bullets",
+      "Rockets",
+      "76ers",
+      "Kings"
+    ],
+    "rating": 87,
+    "accolades": [
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1959,
+    "season": 1971
+  },
+  {
+    "entryId": "john-collins-hawks-2020-jersey-20",
+    "playerId": 590,
+    "name": "John Collins",
+    "number": 20,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Jazz",
+      "Clippers",
+      "Pistons"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "donnie-freeman-chaparrals-1972-jersey-20",
+    "playerId": 2391,
+    "name": "Donnie Freeman",
+    "number": 20,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Chaparrals",
+    "teams": [
+      "Chaparrals",
+      "Muskies",
+      "Floridians",
+      "Pacers",
+      "Spurs",
+      "Lakers"
+    ],
+    "rating": 85,
+    "accolades": [
+      "4x All-ABA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1966,
+    "season": 1972
+  },
+  {
+    "entryId": "jon-barry-pistons-2003-jersey-20",
+    "playerId": 1218,
+    "name": "Jon Barry",
+    "number": 20,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Bucks",
+      "Warriors",
+      "Hawks",
+      "Lakers",
+      "Kings",
+      "Nuggets",
+      "Rockets"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1992,
+    "season": 2003
+  },
+  {
+    "entryId": "larry-siegfried-celtics-1967-jersey-20",
+    "playerId": 4887,
+    "name": "Larry Siegfried",
+    "number": 20,
+    "positions": [
+      "PG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Rockets"
+    ],
+    "rating": 85,
+    "accolades": [
+      "3x Champion"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": 1961,
+    "season": 1967
+  },
+  {
+    "entryId": "brent-price-bullets-1996-jersey-20",
+    "playerId": 4447,
+    "name": "Brent Price",
+    "number": 20,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Rockets",
+      "Grizzlies",
+      "Kings"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1992,
+    "season": 1996
+  },
+  {
+    "entryId": "gene-banks-spurs-1984-jersey-20",
+    "playerId": 1186,
+    "name": "Gene Banks",
+    "number": 20,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1980s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Bulls"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1981,
+    "season": 1984
+  },
+  {
+    "entryId": "jusuf-nurkic-suns-2024-jersey-20",
+    "playerId": 597,
+    "name": "Jusuf Nurkic",
+    "number": 20,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Nuggets",
+      "Trail Blazers",
+      "Hornets",
+      "Jazz"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "Bosnia and Herzegovina",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2024
+  },
+  {
+    "entryId": "raymond-felton-bobcats-2010-jersey-20",
+    "playerId": 2293,
+    "name": "Raymond Felton",
+    "number": 20,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Bobcats",
+    "teams": [
+      "Bobcats",
+      "Knicks",
+      "Trail Blazers",
+      "Mavericks",
+      "Clippers",
+      "Thunder"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2005,
+    "season": 2010
+  },
+  {
+    "entryId": "brian-shaw-celtics-1991-jersey-20",
+    "playerId": 4858,
+    "name": "Brian Shaw",
+    "number": 20,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Heat",
+      "Magic",
+      "76ers",
+      "Trail Blazers",
+      "Lakers"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1988,
+    "season": 1991
+  },
+  {
+    "entryId": "damon-stoudamire-raptors-1997-jersey-20",
+    "playerId": 371,
+    "name": "Damon Stoudamire",
+    "number": 20,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Trail Blazers",
+      "Grizzlies"
+    ],
+    "rating": 83,
+    "accolades": [
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1997
+  },
+  {
+    "entryId": "eric-snow-76ers-2003-jersey-20",
+    "playerId": 5015,
+    "name": "Eric Snow",
+    "number": 20,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "SuperSonics",
+      "Cavaliers"
+    ],
+    "rating": 83,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1995,
+    "season": 2003
+  },
+  {
+    "entryId": "mack-calvin-nuggets-1975-jersey-20",
+    "playerId": 1627,
+    "name": "Mack Calvin",
+    "number": 20,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Stars",
+      "Floridians",
+      "Cougars",
+      "Squires",
+      "Jazz",
+      "Cavaliers"
+    ],
+    "rating": 83,
+    "accolades": [
+      "4x All-ABA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1969,
+    "season": 1975
+  },
+  {
+    "entryId": "dave-gambee-nationals-1962-jersey-20",
+    "playerId": 2429,
+    "name": "Dave Gambee",
+    "number": 20,
+    "positions": [
+      "SF"
+    ],
+    "era": "1950s-1970s",
+    "team": "Nationals",
+    "teams": [
+      "Nationals",
+      "Hawks",
+      "76ers",
+      "Rockets",
+      "Bucks",
+      "Warriors"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1958,
+    "season": 1962
+  },
+  {
+    "entryId": "ed-macauley-hawks-1957-jersey-20",
+    "playerId": 350,
+    "name": "Ed Macauley",
+    "number": 20,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1950s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Bombers",
+      "Celtics"
+    ],
+    "rating": 82,
+    "accolades": [
+      "4x All-NBA",
+      "7x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1957
+  },
+  {
+    "entryId": "erick-strickland-mavericks-2000-jersey-20",
+    "playerId": 5109,
+    "name": "Erick Strickland",
+    "number": 20,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Grizzlies",
+      "Celtics",
+      "Pacers",
+      "Bucks"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2000
+  },
+  {
+    "entryId": "ernie-grunfeld-kings-1982-jersey-20",
+    "playerId": 2637,
+    "name": "Ernie Grunfeld",
+    "number": 20,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Bucks",
+      "Knicks"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1977,
+    "season": 1982
+  },
+  {
+    "entryId": "laphonso-ellis-nuggets-1994-jersey-20",
+    "playerId": 2217,
+    "name": "LaPhonso Ellis",
+    "number": 20,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Hawks",
+      "Timberwolves",
+      "Heat"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1992,
+    "season": 1994
+  },
+  {
+    "entryId": "marko-jari-clippers-2005-jersey-20",
+    "playerId": 3065,
+    "name": "Marko Jarić",
+    "number": 20,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2000s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Timberwolves",
+      "Grizzlies"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "Serbia",
+    "rings": 0,
+    "draftYear": 2000,
+    "season": 2005
+  }
+]

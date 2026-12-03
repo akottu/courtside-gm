@@ -4,8 +4,8 @@ import { trackDraftStarted } from "@/data/track";
 import { useState } from "react";
 import PlayerSilhouette from "@/components/ui/PlayerSilhouette";
 import type { SealedBid } from "@/domain/pvp/pvp";
-import { getTier } from "@/domain/players/tiers";
-import { STARTING_BUDGET, type Player } from "@/domain/types";
+import TierRating from "@/components/ui/TierRating";
+import { eraLabel, STARTING_BUDGET, type Player, jerseyNumber } from "@/domain/types";
 
 type Line = { passed: boolean; amount: number };
 
@@ -24,6 +24,8 @@ interface SealedListFormProps {
   budget?: number;
   /** Players you need (the mode's roster size). */
   rosterSize?: number;
+  /** Second Price: the winner pays the other bid, not their own. */
+  secondPrice?: boolean;
 }
 
 /**
@@ -43,6 +45,7 @@ export default function SealedListForm({
   initialBids,
   budget = STARTING_BUDGET,
   rosterSize = 5,
+  secondPrice = false,
 }: SealedListFormProps) {
   const [lines, setLines] = useState<Record<number, Line>>(() => {
     if (initialBids && initialBids.length > 0) {
@@ -84,9 +87,9 @@ export default function SealedListForm({
         ) : (
           <>
             Bid on every player at once. They come up{" "}
-            <span className="font-semibold text-neutral-200">top to bottom</span>; higher bid wins and pays their bid.
-            If a player comes up and you can&rsquo;t afford what you listed, that bid is dropped. {tieRule} You need{" "}
-            {rosterSize} players and have ${budget}.
+            <span className="font-semibold text-neutral-200">top to bottom</span>; higher bid wins and pays{" "}
+            {secondPrice ? "the other bid" : "their bid"}. If a player comes up and you can&rsquo;t afford what you
+            listed, that bid is dropped. {tieRule} You need {rosterSize} players and have ${budget}.
           </>
         )}
       </div>
@@ -102,16 +105,14 @@ export default function SealedListForm({
               }`}
             >
               <span className="w-5 shrink-0 text-center font-mono text-xs font-bold text-neutral-600">{i + 1}</span>
-              <PlayerSilhouette teams={p.teams} number={p.number} name={p.name} className="h-9 w-9" />
+              <PlayerSilhouette teams={p.teams} number={jerseyNumber(p)} name={p.name} className="h-9 w-9" />
               <span className="min-w-[9rem] flex-1">
                 <span className="block truncate text-sm font-bold text-white">{p.name}</span>
                 <span className="block truncate text-2xs text-neutral-500">
-                  {p.positions.join("/")} &middot; {p.era}
+                  {p.positions.join("/")} &middot; {eraLabel(p)}
                 </span>
               </span>
-              <span className="shrink-0 text-xs font-bold" style={{ color: getTier(p.rating).color }}>
-                {p.rating}
-              </span>
+              <TierRating rating={p.rating} className="shrink-0 text-xs font-bold" />
               {locked ? (
                 <span className="w-16 shrink-0 text-right font-mono text-sm font-bold text-brand-400">
                   {line.passed ? "Pass" : `$${line.amount}`}

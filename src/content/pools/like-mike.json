@@ -1,72 +1,6 @@
 [
   {
-    "entryId": "like-mike-33",
-    "playerId": 33,
-    "name": "Allen Iverson",
-    "number": 3,
-    "positions": [
-      "PG"
-    ],
-    "era": "1990s-2000s",
-    "team": "76ers",
-    "teams": [
-      "76ers"
-    ],
-    "rating": 89,
-    "accolades": [
-      "MVP",
-      "4x Scoring Champ"
-    ],
-    "country": "USA",
-    "rings": 0
-  },
-  {
-    "entryId": "like-mike-56",
-    "playerId": 56,
-    "name": "Tracy McGrady",
-    "number": 1,
-    "positions": [
-      "SG"
-    ],
-    "era": "1990s-2010s",
-    "team": "Magic",
-    "teams": [
-      "Magic",
-      "Rockets"
-    ],
-    "rating": 85,
-    "accolades": [
-      "7x All-Star",
-      "2x Scoring Champ"
-    ],
-    "country": "USA",
-    "rings": 0
-  },
-  {
-    "entryId": "like-mike-55",
-    "playerId": 55,
-    "name": "Vince Carter",
-    "number": 15,
-    "positions": [
-      "SG"
-    ],
-    "era": "1990s-2010s",
-    "team": "Raptors",
-    "teams": [
-      "Raptors",
-      "Nets",
-      "Suns"
-    ],
-    "rating": 83,
-    "accolades": [
-      "8x All-Star",
-      "Dunk Legend"
-    ],
-    "country": "USA",
-    "rings": 0
-  },
-  {
-    "entryId": "like-mike-74",
+    "entryId": "jason-kidd-nets-2002-like-mike",
     "playerId": 74,
     "name": "Jason Kidd",
     "number": 5,
@@ -81,149 +15,100 @@
       "Suns",
       "Knicks"
     ],
-    "rating": 85,
+    "rating": 94,
     "accolades": [
-      "Champion",
-      "Assists Leader"
+      "4x All-NBA",
+      "Rookie of the Year",
+      "5x All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "draftYear": null,
+    "season": 2002
   },
   {
-    "entryId": "like-mike-34",
-    "playerId": 34,
-    "name": "Steve Nash",
-    "number": 13,
+    "entryId": "tracy-mcgrady-magic-2002-like-mike",
+    "playerId": 56,
+    "name": "Tracy McGrady",
+    "number": 1,
     "positions": [
-      "PG"
+      "SG",
+      "SF"
     ],
     "era": "1990s-2010s",
-    "team": "Suns",
+    "team": "Magic",
     "teams": [
-      "Suns",
-      "Mavericks"
+      "Magic",
+      "Raptors",
+      "Rockets",
+      "Knicks",
+      "Pistons",
+      "Hawks"
     ],
-    "rating": 89,
+    "rating": 93,
     "accolades": [
-      "2x MVP",
-      "Assists Leader"
+      "2x All-NBA",
+      "Most Improved",
+      "2x All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "draftYear": null,
+    "season": 2002
   },
   {
-    "entryId": "like-mike-18",
+    "entryId": "dirk-nowitzki-mavericks-2002-like-mike",
     "playerId": 18,
     "name": "Dirk Nowitzki",
     "number": 41,
     "positions": [
-      "PF",
-      "C"
+      "C",
+      "PF"
     ],
-    "era": "2000s-2010s",
+    "era": "1990s-2010s",
     "team": "Mavericks",
     "teams": [
       "Mavericks"
     ],
-    "rating": 92,
+    "rating": 91,
     "accolades": [
-      "Champion",
-      "MVP",
-      "Finals MVP"
+      "2x All-NBA",
+      "All-Star"
     ],
-    "country": "USA",
-    "rings": 0
+    "country": "Germany",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2002
   },
   {
-    "entryId": "like-mike-59",
-    "playerId": 59,
-    "name": "Gary Payton",
-    "number": 20,
+    "entryId": "allen-iverson-76ers-2002-like-mike",
+    "playerId": 33,
+    "name": "Allen Iverson",
+    "number": 3,
     "positions": [
+      "SG",
       "PG"
     ],
-    "era": "1990s-2000s",
-    "team": "SuperSonics",
+    "era": "1990s-2010s",
+    "team": "76ers",
     "teams": [
-      "SuperSonics"
-    ],
-    "rating": 85,
-    "accolades": [
-      "Defensive POY",
-      "The Glove"
-    ],
-    "country": "USA",
-    "rings": 0
-  },
-  {
-    "entryId": "like-mike-29",
-    "playerId": 29,
-    "name": "David Robinson",
-    "number": 50,
-    "positions": [
-      "C"
-    ],
-    "era": "1980s-1990s",
-    "team": "Spurs",
-    "teams": [
-      "Spurs"
+      "76ers",
+      "Nuggets",
+      "Pistons"
     ],
     "rating": 90,
     "accolades": [
       "MVP",
-      "2x Champion",
-      "Defensive POY"
+      "3x Scoring Champ",
+      "4x All-NBA"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "draftYear": 1996,
+    "season": 2002
   },
   {
-    "entryId": "like-mike-85",
-    "playerId": 85,
-    "name": "Alonzo Mourning",
-    "number": 33,
-    "positions": [
-      "C"
-    ],
-    "era": "1990s-2000s",
-    "team": "Hornets",
-    "teams": [
-      "Hornets",
-      "Heat"
-    ],
-    "rating": 83,
-    "accolades": [
-      "Champion",
-      "2x Defensive POY"
-    ],
-    "country": "USA",
-    "rings": 0
-  },
-  {
-    "entryId": "like-mike-87",
-    "playerId": 87,
-    "name": "Rasheed Wallace",
-    "number": 30,
-    "positions": [
-      "PF"
-    ],
-    "era": "1990s-2010s",
-    "team": "Trail Blazers",
-    "teams": [
-      "Trail Blazers",
-      "Pistons",
-      "Celtics"
-    ],
-    "rating": 81,
-    "accolades": [
-      "Champion",
-      "4x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0
-  },
-  {
-    "entryId": "like-mike-77",
+    "entryId": "chris-webber-kings-2002-like-mike",
     "playerId": 77,
     "name": "Chris Webber",
     "number": 4,
@@ -232,18 +117,363 @@
       "C"
     ],
     "era": "1990s-2000s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Warriors",
+      "Bullets",
+      "Wizards",
+      "76ers",
+      "Pistons"
+    ],
+    "rating": 90,
+    "accolades": [
+      "4x All-NBA",
+      "Rookie of the Year",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2002
+  },
+  {
+    "entryId": "gary-payton-supersonics-2002-like-mike",
+    "playerId": 59,
+    "name": "Gary Payton",
+    "number": 20,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Lakers",
+      "Celtics",
+      "Heat"
+    ],
+    "rating": 90,
+    "accolades": [
+      "DPOY",
+      "9x All-NBA",
+      "8x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2002
+  },
+  {
+    "entryId": "steve-nash-mavericks-2002-like-mike",
+    "playerId": 34,
+    "name": "Steve Nash",
+    "number": 13,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Suns",
+      "Lakers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "Canada",
+    "rings": 0,
+    "draftYear": 1996,
+    "season": 2002
+  },
+  {
+    "entryId": "vince-carter-raptors-2002-like-mike",
+    "playerId": 55,
+    "name": "Vince Carter",
+    "number": 15,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Nets",
+      "Magic",
+      "Mavericks",
+      "Grizzlies",
+      "Kings",
+      "Hawks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x All-NBA",
+      "Rookie of the Year",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2002
+  },
+  {
+    "entryId": "david-robinson-spurs-2002-like-mike",
+    "playerId": 29,
+    "name": "David Robinson",
+    "number": 50,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 88,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "DPOY"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2002
+  },
+  {
+    "entryId": "rasheed-wallace-trail-blazers-2002-like-mike",
+    "playerId": 87,
+    "name": "Rasheed Wallace",
+    "number": 30,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Bullets",
+      "Pistons",
+      "Celtics",
+      "Knicks"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2002
+  },
+  {
+    "entryId": "reggie-theus-bulls-1981-like-mike",
+    "playerId": 5200,
+    "name": "Reggie Theus",
+    "number": 24,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1970s-1990s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Kings",
+      "Hawks",
+      "Magic",
+      "Nets"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1978,
+    "season": 1981
+  },
+  {
+    "entryId": "steve-francis-rockets-2002-like-mike",
+    "playerId": 106,
+    "name": "Steve Francis",
+    "number": 3,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2000s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Magic",
+      "Knicks"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2002
+  },
+  {
+    "entryId": "alonzo-mourning-heat-2002-like-mike",
+    "playerId": 85,
+    "name": "Alonzo Mourning",
+    "number": 33,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Hornets",
+      "Nets"
+    ],
+    "rating": 87,
+    "accolades": [
+      "2x DPOY",
+      "2x All-NBA",
+      "7x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2002
+  },
+  {
+    "entryId": "michael-finley-mavericks-2002-like-mike",
+    "playerId": 502,
+    "name": "Michael Finley",
+    "number": 4,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Suns",
+      "Spurs",
+      "Celtics"
+    ],
+    "rating": 85,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2002
+  },
+  {
+    "entryId": "jason-richardson-warriors-2002-like-mike",
+    "playerId": 382,
+    "name": "Jason Richardson",
+    "number": 23,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
     "team": "Warriors",
     "teams": [
       "Warriors",
-      "Bullets",
+      "Bobcats",
+      "Suns",
+      "Magic",
+      "76ers"
+    ],
+    "rating": 75,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2002
+  },
+  {
+    "entryId": "desmond-mason-supersonics-2002-like-mike",
+    "playerId": 3706,
+    "name": "Desmond Mason",
+    "number": 24,
+    "positions": [
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Bucks",
+      "Hornets",
+      "Thunder",
       "Kings"
     ],
-    "rating": 83,
-    "accolades": [
-      "5x All-Star",
-      "Rookie of the Year"
-    ],
+    "rating": 74,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "draftYear": 2000,
+    "season": 2002
+  },
+  {
+    "entryId": "gerald-wallace-kings-2002-like-mike",
+    "playerId": 388,
+    "name": "Gerald Wallace",
+    "number": 3,
+    "positions": [
+      "SF",
+      "SG",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Bobcats",
+      "Trail Blazers",
+      "Nets",
+      "Celtics"
+    ],
+    "rating": 61,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2002
+  },
+  {
+    "entryId": "tom-tolbert-magic-1993-like-mike",
+    "playerId": 5272,
+    "name": "Tom Tolbert",
+    "number": 40,
+    "positions": [
+      "PF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Hornets",
+      "Warriors",
+      "Clippers"
+    ],
+    "rating": 59,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1988,
+    "season": 1993
   }
 ]

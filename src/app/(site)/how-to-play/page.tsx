@@ -3,7 +3,7 @@ import Link from "next/link";
 import LegalPage, { LegalSection } from "@/components/site/LegalPage";
 import { pageMeta } from "@/app/_shared/seo";
 import { SITE_NAME } from "@/content/site";
-import { COINS } from "@/domain/progression/coins";
+import { COINS, CUT_ROUND_COINS, CUT_WIN_COINS } from "@/domain/progression/coins";
 import { RATING_HOURLY, RATING_PAY_PLACES } from "@/domain/progression/ratingPay";
 
 export const metadata: Metadata = pageMeta({
@@ -28,12 +28,22 @@ const MODES: [string, string, string][] = [
   ["Sunk Cost", "/sunk-cost", "$50 each, and a bid you lose is still spent."],
   ["X-Factor", "/x-factor", "Every player carries a trait that might swing a game."],
   ["Second Price", "/second-price", "The top bid wins but pays the runner-up's bid."],
-  ["Sealed List", "/sealed-list", "Hand in a bid on every player before the draft starts."],
+  [
+    "Sealed List",
+    "/sealed-list",
+    "A group game: everyone hands in a bid on every player, then everyone plays everyone.",
+  ],
   ["Package Deal", "/package-deal", "Players come in pairs; one bid buys both."],
   ["Falling Price", "/falling-price", "The price ticks down live; first to grab him gets him."],
   ["Downhill", "/downhill", "Every bid must be lower than your last."],
   ["Gauntlet", "/gauntlet", "Beat a tougher CPU every round. One loss ends the run."],
-  ["Playoff Run", "/playoff-run", "Eight GMs draft one pool, then play a bracket."],
+  [
+    "Perfect Team",
+    "/perfect-team",
+    "No opponent: every player has a price and you have $25. Build the best five you can.",
+  ],
+  ["Higher or Lower", "/higher-lower", "Is the next player rated higher or lower? Keep the streak going."],
+  ["Playoff Run", "/playoff-run", "You and seven CPU GMs draft one pool, then play a bracket."],
   ["The Cut", "/the-cut", "Every round, the lowest team score is cut. Play seven CPU GMs or your friends."],
   ["Franchise of the Month", "/franchise", "Build a 13-man team over a month from a live board everyone shares."],
 ];
@@ -62,7 +72,7 @@ const FAQ: [string, string][] = [
   ],
   [
     "What are coins for?",
-    `Unlocking player pools, and jerseys, name colors and rings for your profile. Every game pays coins: ${COINS.CPU_WIN} for a win and ${COINS.CPU_LOSS} for a loss in the other modes, ${COINS.STANDARD_MULTIPLIER} times that in Standard, the same against anyone, plus ${COINS.GAUNTLET_LEVEL} for each Gauntlet level you clear. Daily, weekly and monthly missions and the Daily Draft and Weekly Challenge leaderboards pay too, and the top ${RATING_PAY_PLACES} in each mode's ratings earn coins every hour (${RATING_HOURLY.standard.join(", ")} an hour in Standard, ${RATING_HOURLY.other.join(", ")} in the others). Coins can't be bought.`,
+    `Unlocking player pools, and jerseys, name colors and rings for your profile. Every game pays coins: ${COINS.CPU_WIN} for a win and ${COINS.CPU_LOSS} for a loss in the other modes, ${COINS.STANDARD_MULTIPLIER} times that in Standard, the same against anyone, plus ${COINS.GAUNTLET_LEVEL} for each Gauntlet level you clear, and in The Cut ${CUT_ROUND_COINS} for every round you survive and ${CUT_WIN_COINS} more for being the last GM standing. Daily, weekly and monthly missions and the Daily Draft and Weekly Challenge leaderboards pay too, and the top ${RATING_PAY_PLACES} in each mode's ratings earn coins every hour (${RATING_HOURLY.standard.join(", ")} an hour in Standard, ${RATING_HOURLY.other.join(", ")} in the others). Coins can't be bought.`,
   ],
   [
     "What are the Daily Draft and Weekly Challenge?",

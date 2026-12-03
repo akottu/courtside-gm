@@ -15,7 +15,7 @@ const tile = "flex min-w-0 flex-col gap-2 rounded-[14px] border border-[#1f2d2d]
 const tileBtn =
   "mt-auto min-h-10 rounded-[10px] bg-teal-900 px-3.5 text-[13px] font-bold text-teal-50 transition hover:bg-teal-800 disabled:opacity-50";
 
-function LobbyTile({ mode }: { mode: "gauntlet" | "playoff-run" }) {
+function LobbyTile({ mode }: { mode: "gauntlet" }) {
   const { lobby, size, joined, join, busy } = useOnlineLobby(mode);
   const info = modeInfo(mode === "gauntlet" ? "cut" : "playoff-run");
   return (
@@ -103,27 +103,26 @@ export default function OnlineNowCard({ urgent = 0 }: { urgent?: number }) {
   const duels = (games ?? [])
     .filter((g) => g.kind === "duel")
     .sort((a, b) => Number(inPoll(b.mode)) - Number(inPoll(a.mode)))
-    .slice(0, pollOnline ? 2 : 1);
+    .slice(0, pollOnline ? 3 : 2);
 
   return (
     <section aria-labelledby="online-h" className={`${onlineCard} flex w-full min-w-0 flex-col gap-3 p-5 sm:p-[22px]`}>
       <div className="flex items-center justify-between gap-2">
-        <h2 id="online-h" className="flex items-center gap-2 text-lg font-extrabold text-white">
+        <h2 id="online-h" className="text-xs font-bold uppercase tracking-[0.16em] text-teal-300">
           Online now
-          {urgent > 0 && (
-            <span
-              className="rounded-full bg-red-500 px-2 py-0.5 text-2xs font-bold text-white"
-              title="Games waiting on you"
-            >
-              {urgent} your move
-            </span>
-          )}
         </h2>
+        {urgent > 0 && (
+          <span
+            className="shrink-0 rounded-full bg-red-500 px-2 py-0.5 text-2xs font-bold text-white"
+            title="Games waiting on you"
+          >
+            {urgent} your move
+          </span>
+        )}
       </div>
       {user ? (
         <ul className="grid flex-1 auto-rows-fr grid-cols-2 gap-2">
           <LobbyTile mode="gauntlet" />
-          <LobbyTile mode="playoff-run" />
           {duels.map((g) => (
             <DuelTile key={g.id} g={g} busy={busy !== null} onJoin={() => void join(g)} />
           ))}

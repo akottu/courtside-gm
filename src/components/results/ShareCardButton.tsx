@@ -13,9 +13,10 @@ interface Props {
   avgRating: number;
   category: string;
   playerName: string;
+  className?: string;
 }
 
-export default function ShareCardButton({ roster, series, avgRating, category, playerName }: Props) {
+export default function ShareCardButton({ roster, series, avgRating, category, playerName, className = "" }: Props) {
   const [generating, setGenerating] = useState(false);
 
   async function handleShare() {
@@ -66,7 +67,7 @@ export default function ShareCardButton({ roster, series, avgRating, category, p
     <button
       onClick={() => void handleShare()}
       disabled={generating}
-      className="flex items-center gap-2 rounded-xl border border-brand-500/50 bg-brand-500/10 px-4 py-2.5 text-sm font-bold text-brand-300 transition hover:bg-brand-500/20 disabled:opacity-50"
+      className={`flex items-center justify-center gap-2 rounded-xl border border-brand-500/50 bg-brand-500/10 px-4 py-2.5 text-sm font-bold text-brand-300 transition hover:bg-brand-500/20 disabled:opacity-50 ${className}`}
     >
       <svg
         width="16"
@@ -83,7 +84,7 @@ export default function ShareCardButton({ roster, series, avgRating, category, p
         <circle cx="8.5" cy="8.5" r="1.5" />
         <polyline points="21 15 16 10 5 21" />
       </svg>
-      {generating ? "Generating..." : "Share Card"}
+      {generating ? "Making the picture…" : "Share a picture"}
     </button>
   );
 }

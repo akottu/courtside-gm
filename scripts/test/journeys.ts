@@ -1,7 +1,11 @@
 // Browser journeys: `npm run test:journeys` (`supabase start` first).
 //
-// Starts the app (next dev) pointed at the LOCAL Supabase stack, waits until it
-// answers, runs tests/e2e/journeys/**/*.test.ts against it (BASE_URL), then stops it.
+// Builds the app (into .next-journeys, so the dev server's .next is untouched) and
+// starts it (next start) pointed at the LOCAL Supabase stack, waits until it answers,
+// runs tests/e2e/journeys/**/*.test.ts against it (BASE_URL), then stops it.
+// A production build: pages don't compile mid-run, and memory stays flat (next dev
+// grows past its limit over a full run and restarts, breaking whatever page is open).
+// `--dev` uses next dev instead: no build, so quicker for a file or two.
 // The app gets only the local stack's address and keys: every outside service's
 // settings are set empty, so nothing can send email, call the AI or reach production,
 // even if a .env.local with real keys exists (values already in the environment win
@@ -9,6 +13,7 @@
 //
 //   npm run test:journeys
 //   npm run test:journeys -- tests/e2e/journeys/signIn.test.ts   # one file
+//   npm run test:journeys -- --dev tests/e2e/journeys/signIn.test.ts   # one file, no build
 //   BASE_URL=http://localhost:3000 npm run test:journeys          # use an app you started yourself
 import { execFileSync, spawn, spawnSync } from "node:child_process";
 import { closeSync, existsSync, openSync, readFileSync, readdirSync, statSync } from "node:fs";
@@ -17,6 +22,8 @@ import { join } from "node:path";
 
 const ROOT = join(__dirname, "../..");
 const PORT = Number(process.env.JOURNEY_PORT ?? 3140);
+const DEV = process.argv.includes("--dev");
+const DIST_DIR = ".next-journeys";
 
 function walk(dir: string): string[] {
   if (!existsSync(join(ROOT, dir))) return [];
@@ -61,6 +68,7 @@ const appEnv: NodeJS.ProcessEnv = {
   NEXT_PUBLIC_SITE_URL: "",
   NEXT_PUBLIC_GA_ID: "",
   NEXT_TELEMETRY_DISABLED: "1",
+  NEXT_DIST_DIR: DIST_DIR,
 };
 
 async function answers(url: string): Promise<boolean> {
@@ -75,6 +83,7 @@ async function answers(url: string): Promise<boolean> {
 void (async () => {
   let baseUrl = process.env.BASE_URL?.replace(/\/$/, "");
   let app: ReturnType<typeof spawn> | null = null;
+  const logPath = join(tmpdir(), `courtside-gm-journeys-${PORT}.log`);
   if (!baseUrl) {
     baseUrl = `http://localhost:${PORT}`;
     if (await answers(baseUrl)) {
@@ -82,9 +91,20 @@ void (async () => {
       process.exit(1);
     }
     // The app's output goes to a file: a pipe nobody reads while the tests run fills up and freezes the app.
-    const logPath = join(tmpdir(), `courtside-gm-journeys-${PORT}.log`);
     const logFd = openSync(logPath, "w");
-    app = spawn(join(ROOT, "node_modules/.bin/next"), ["dev", "-p", String(PORT)], {
+    if (!DEV) {
+      console.log(`Building the app into ${DIST_DIR} (a few minutes)...`);
+      const build = spawnSync(join(ROOT, "node_modules/.bin/next"), ["build", "--no-lint"], {
+        cwd: ROOT,
+        env: appEnv,
+        stdio: ["ignore", logFd, logFd],
+      });
+      if (build.status !== 0) {
+        console.error(`The build failed:\n${readFileSync(logPath, "utf8").slice(-3000)}`);
+        process.exit(1);
+      }
+    }
+    app = spawn(join(ROOT, "node_modules/.bin/next"), [DEV ? "dev" : "start", "-p", String(PORT)], {
       cwd: ROOT,
       env: appEnv,
       stdio: ["ignore", logFd, logFd],
@@ -102,14 +122,23 @@ void (async () => {
     }
   }
   // Warm up: next dev compiles each page on first visit; do the common ones before the clock starts.
-  if (app) for (const path of ["/", "/pools", "/play/cpu", "/draft", "/profile"]) await answers(`${baseUrl}${path}`);
+  // /results: a finished standard draft moves there, and its first compile (25 s under load) plus a
+  // rebuild for another test's page outlasted the play driver's 30 s stuck limit.
+  if (app && DEV) {
+    for (const path of ["/", "/pools", "/play/cpu", "/draft", "/results", "/profile"])
+      await answers(`${baseUrl}${path}`);
+  }
   const run = spawnSync(
     join(ROOT, "node_modules/.bin/tsx"),
     ["--conditions=react-server", "--test", "--test-concurrency=2", ...files],
     {
       cwd: ROOT,
       stdio: "inherit",
-      env: { ...process.env, BASE_URL: baseUrl, LOCAL_SUPABASE_STATUS: JSON.stringify(status) },
+      env: {
+        ...process.env,
+        BASE_URL: baseUrl,
+        LOCAL_SUPABASE_STATUS: JSON.stringify(status),
+      },
     },
   );
   app?.kill();

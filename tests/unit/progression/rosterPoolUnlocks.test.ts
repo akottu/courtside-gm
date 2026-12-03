@@ -9,6 +9,10 @@ import { PLAYERS, playerIds } from "../../helpers/progression";
 const rosterPools = POOL_CONDITIONS.filter((c) => c.checkWin !== undefined);
 const winCountPools = POOL_CONDITIONS.filter((c) => c.winsRequired !== undefined);
 const lefties = new Set(poolEntries("left-handed").map((e) => e.playerId));
+/** Players in a pool (any of their seasons), read from the pool itself. */
+const inPool = (pool: string) => new Set(poolEntries(pool).map((e) => e.playerId));
+const dynasty = inPool("dynasty");
+const teamUsa = inPool("team-usa");
 const isChampion = (p: { accolades: string[] }) => p.accolades.some((a) => /\bChampion\b/.test(a));
 
 // ── Happy ────────────────────────────────────────────────────────────
@@ -72,6 +76,18 @@ test(
   },
 );
 
+test("winning with 3 of the Dynasties pool's players unlocks Dynasties", () => {
+  const three = playerIds(3, (p) => dynasty.has(p.id));
+  const others = playerIds(2, (p) => !dynasty.has(p.id));
+  assert.ok(checkPoolUnlocks([...three, ...others], []).includes("dynasty"));
+});
+
+test("winning with 3 of the Team USA pool's players unlocks Team USA", () => {
+  const three = playerIds(3, (p) => teamUsa.has(p.id));
+  const others = playerIds(2, (p) => !teamUsa.has(p.id));
+  assert.ok(checkPoolUnlocks([...three, ...others], []).includes("team-usa"));
+});
+
 // ── Sad ──────────────────────────────────────────────────────────────
 
 test("winning with 1 lefty does not unlock Left-Handed", () => {
@@ -132,6 +148,14 @@ test("win-count pools are never unlocked by a roster check, even with the top-ra
   const found = checkPoolUnlocks(best, []);
   assert.ok(found.length > 0, "the fixture roster earns something");
   for (const c of winCountPools) assert.ok(!found.includes(c.poolId), c.poolId);
+});
+
+test("winning with 2 Dynasties players, or 2 Team USA players, unlocks neither", () => {
+  const two = playerIds(2, (p) => dynasty.has(p.id) && !teamUsa.has(p.id));
+  const twoUsa = playerIds(2, (p) => teamUsa.has(p.id) && !dynasty.has(p.id));
+  const neither = playerIds(1, (p) => !dynasty.has(p.id) && !teamUsa.has(p.id));
+  const found = checkPoolUnlocks([...two, ...twoUsa, ...neither], []);
+  assert.ok(!found.includes("dynasty") && !found.includes("team-usa"), found.join());
 });
 
 // ── Invalid input ────────────────────────────────────────────────────

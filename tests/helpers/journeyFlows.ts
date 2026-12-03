@@ -97,6 +97,8 @@ export interface GameRow {
   user_won: boolean;
   series_result: string;
   user_avg_rating: number;
+  /** The final team score (chemistry in), as the results screen and the daily board show it; null on older games. */
+  user_final_rating: number | null;
 }
 
 /** Ending state: every game the player has saved. */
@@ -104,7 +106,7 @@ export async function gamesOf(id: string): Promise<GameRow[]> {
   return must(
     await admin()
       .from("games")
-      .select("id, category, challenge_week, user_won, series_result, user_avg_rating")
+      .select("id, category, challenge_week, user_won, series_result, user_avg_rating, user_final_rating")
       .eq("user_id", id),
     "games",
   ) as GameRow[];

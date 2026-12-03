@@ -1,0 +1,1252 @@
+[
+  {
+    "entryId": "dwight-howard-magic-2011-magic-legends",
+    "playerId": 57,
+    "name": "Dwight Howard",
+    "number": 12,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Lakers",
+      "Rockets",
+      "Hawks",
+      "Hornets",
+      "Wizards",
+      "76ers"
+    ],
+    "rating": 94,
+    "accolades": [
+      "3x DPOY",
+      "5x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2011
+  },
+  {
+    "entryId": "tracy-mcgrady-magic-2003-magic-legends",
+    "playerId": 56,
+    "name": "Tracy McGrady",
+    "number": 1,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2010s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Raptors",
+      "Rockets",
+      "Knicks",
+      "Pistons",
+      "Hawks"
+    ],
+    "rating": 94,
+    "accolades": [
+      "Scoring Champ",
+      "3x All-NBA",
+      "Most Improved"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2003
+  },
+  {
+    "entryId": "penny-hardaway-magic-1996-magic-legends",
+    "playerId": 76,
+    "name": "Penny Hardaway",
+    "number": 1,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Suns",
+      "Knicks",
+      "Heat"
+    ],
+    "rating": 93,
+    "accolades": [
+      "2x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1996
+  },
+  {
+    "entryId": "shaquille-o-neal-magic-1995-magic-legends",
+    "playerId": 11,
+    "name": "Shaquille O'Neal",
+    "number": 32,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Lakers",
+      "Heat",
+      "Suns",
+      "Cavaliers",
+      "Celtics"
+    ],
+    "rating": 92,
+    "accolades": [
+      "Scoring Champ",
+      "2x All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1992,
+    "season": 1995
+  },
+  {
+    "entryId": "rashad-lewis-magic-2009-magic-legends",
+    "playerId": 501,
+    "name": "Rashad Lewis",
+    "number": 9,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1990s-2010s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "SuperSonics",
+      "Wizards",
+      "Heat"
+    ],
+    "rating": 90,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2009
+  },
+  {
+    "entryId": "darrell-armstrong-magic-1999-magic-legends",
+    "playerId": 1124,
+    "name": "Darrell Armstrong",
+    "number": 10,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Hornets",
+      "Mavericks",
+      "Pacers",
+      "Nets"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Sixth Man of the Year",
+      "Most Improved"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1999
+  },
+  {
+    "entryId": "horace-grant-magic-1996-magic-legends",
+    "playerId": 361,
+    "name": "Horace Grant",
+    "number": 54,
+    "positions": [
+      "PF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Bulls",
+      "SuperSonics",
+      "Lakers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "3x Champion",
+      "All-Star",
+      "4x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1996
+  },
+  {
+    "entryId": "nick-anderson-magic-1995-magic-legends",
+    "playerId": 1095,
+    "name": "Nick Anderson",
+    "number": 25,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Kings",
+      "Grizzlies"
+    ],
+    "rating": 89,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1989,
+    "season": 1995
+  },
+  {
+    "entryId": "nikola-vucevic-magic-2019-magic-legends",
+    "playerId": 119,
+    "name": "Nikola Vucevic",
+    "number": 9,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "76ers",
+      "Bulls"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "Montenegro",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2019
+  },
+  {
+    "entryId": "bo-outlaw-magic-2001-magic-legends",
+    "playerId": 4233,
+    "name": "Bo Outlaw",
+    "number": 45,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Clippers",
+      "Suns",
+      "Grizzlies"
+    ],
+    "rating": 88,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2001
+  },
+  {
+    "entryId": "grant-hill-magic-2005-magic-legends",
+    "playerId": 75,
+    "name": "Grant Hill",
+    "number": 33,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Pistons",
+      "Suns",
+      "Clippers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "5x All-NBA",
+      "Rookie of the Year",
+      "7x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2005
+  },
+  {
+    "entryId": "jameer-nelson-magic-2009-magic-legends",
+    "playerId": 4087,
+    "name": "Jameer Nelson",
+    "number": 14,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Nuggets",
+      "Pelicans"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2004,
+    "season": 2009
+  },
+  {
+    "entryId": "hedo-t-rko-lu-magic-2009-magic-legends",
+    "playerId": 5323,
+    "name": "Hedo Türkoğlu",
+    "number": 15,
+    "positions": [
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Kings",
+      "Spurs",
+      "Raptors",
+      "Clippers"
+    ],
+    "rating": 87,
+    "accolades": [
+      "Most Improved"
+    ],
+    "country": "Turkey",
+    "rings": 0,
+    "draftYear": 2000,
+    "season": 2009
+  },
+  {
+    "entryId": "dennis-scott-magic-1996-magic-legends",
+    "playerId": 4804,
+    "name": "Dennis Scott",
+    "number": 3,
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Mavericks",
+      "Timberwolves",
+      "Grizzlies"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1990,
+    "season": 1996
+  },
+  {
+    "entryId": "franz-wagner-magic-2025-magic-legends",
+    "playerId": 179,
+    "name": "Franz Wagner",
+    "number": 22,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "Germany",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2025
+  },
+  {
+    "entryId": "ryan-anderson-magic-2012-magic-legends",
+    "playerId": 1098,
+    "name": "Ryan Anderson",
+    "number": 33,
+    "positions": [
+      "PF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Nets",
+      "Hornets",
+      "Pelicans",
+      "Rockets",
+      "Heat"
+    ],
+    "rating": 86,
+    "accolades": [
+      "Most Improved"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2008,
+    "season": 2012
+  },
+  {
+    "entryId": "vince-carter-magic-2010-magic-legends",
+    "playerId": 55,
+    "name": "Vince Carter",
+    "number": 15,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Raptors",
+      "Nets",
+      "Mavericks",
+      "Grizzlies",
+      "Kings",
+      "Hawks"
+    ],
+    "rating": 86,
+    "accolades": [
+      "2x All-NBA",
+      "Rookie of the Year",
+      "8x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2010
+  },
+  {
+    "entryId": "paolo-banchero-magic-2026-magic-legends",
+    "playerId": 168,
+    "name": "Paolo Banchero",
+    "number": 5,
+    "positions": [
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2022,
+    "season": 2026
+  },
+  {
+    "entryId": "steve-francis-magic-2005-magic-legends",
+    "playerId": 106,
+    "name": "Steve Francis",
+    "number": 3,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2000s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Rockets",
+      "Knicks"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Rookie of the Year",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2005
+  },
+  {
+    "entryId": "desmond-bane-magic-2026-magic-legends",
+    "playerId": 277,
+    "name": "Desmond Bane",
+    "number": 3,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Grizzlies"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "elfrid-payton-magic-2017-magic-legends",
+    "playerId": 4315,
+    "name": "Elfrid Payton",
+    "number": 4,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Pelicans",
+      "Knicks",
+      "Suns",
+      "Hornets"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2014,
+    "season": 2017
+  },
+  {
+    "entryId": "jason-richardson-magic-2011-magic-legends",
+    "playerId": 382,
+    "name": "Jason Richardson",
+    "number": 23,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Warriors",
+      "Bobcats",
+      "Suns",
+      "76ers"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2011
+  },
+  {
+    "entryId": "matt-barnes-magic-2010-magic-legends",
+    "playerId": 1204,
+    "name": "Matt Barnes",
+    "number": 22,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Clippers",
+      "Kings",
+      "76ers",
+      "Warriors",
+      "Suns",
+      "Lakers",
+      "Grizzlies"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2002,
+    "season": 2010
+  },
+  {
+    "entryId": "scott-skiles-magic-1991-magic-legends",
+    "playerId": 4929,
+    "name": "Scott Skiles",
+    "number": 4,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Bucks",
+      "Pacers",
+      "Bullets",
+      "76ers"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Most Improved"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1986,
+    "season": 1991
+  },
+  {
+    "entryId": "tobias-harris-magic-2016-magic-legends",
+    "playerId": 335,
+    "name": "Tobias Harris",
+    "number": 12,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Bucks",
+      "Pistons",
+      "Clippers",
+      "76ers"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2016
+  },
+  {
+    "entryId": "victor-oladipo-magic-2016-magic-legends",
+    "playerId": 336,
+    "name": "Victor Oladipo",
+    "number": 5,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Thunder",
+      "Pacers",
+      "Heat"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2016
+  },
+  {
+    "entryId": "wendell-carter-jr-magic-2022-magic-legends",
+    "playerId": 665,
+    "name": "Wendell Carter Jr.",
+    "number": 34,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Bulls"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "ben-wallace-magic-2000-magic-legends",
+    "playerId": 54,
+    "name": "Ben Wallace",
+    "number": 4,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Bullets",
+      "Wizards",
+      "Pistons",
+      "Bulls",
+      "Cavaliers"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2000
+  },
+  {
+    "entryId": "jalen-suggs-magic-2026-magic-legends",
+    "playerId": 414,
+    "name": "Jalen Suggs",
+    "number": 4,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic"
+    ],
+    "rating": 83,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "jonathan-isaac-magic-2020-magic-legends",
+    "playerId": 3002,
+    "name": "Jonathan Isaac",
+    "number": 1,
+    "positions": [
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2017,
+    "season": 2020
+  },
+  {
+    "entryId": "aaron-gordon-magic-2018-magic-legends",
+    "playerId": 296,
+    "name": "Aaron Gordon",
+    "number": 0,
+    "doubleZero": true,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Nuggets"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2018
+  },
+  {
+    "entryId": "jerry-reynolds-magic-1991-magic-legends",
+    "playerId": 4562,
+    "name": "Jerry Reynolds",
+    "number": 35,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Bucks",
+      "SuperSonics"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1985,
+    "season": 1991
+  },
+  {
+    "entryId": "mike-miller-magic-2002-magic-legends",
+    "playerId": 379,
+    "name": "Mike Miller",
+    "number": 50,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Grizzlies",
+      "Timberwolves",
+      "Wizards",
+      "Heat",
+      "Cavaliers",
+      "Nuggets"
+    ],
+    "rating": 82,
+    "accolades": [
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2002
+  },
+  {
+    "entryId": "otis-smith-magic-1990-magic-legends",
+    "playerId": 4991,
+    "name": "Otis Smith",
+    "number": 32,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Nuggets",
+      "Warriors"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1986,
+    "season": 1990
+  },
+  {
+    "entryId": "anthony-bowie-magic-1992-magic-legends",
+    "playerId": 1402,
+    "name": "Anthony Bowie",
+    "number": 14,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Spurs",
+      "Rockets",
+      "Knicks"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1986,
+    "season": 1992
+  },
+  {
+    "entryId": "cole-anthony-magic-2023-magic-legends",
+    "playerId": 541,
+    "name": "Cole Anthony",
+    "number": 50,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Bucks"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2020,
+    "season": 2023
+  },
+  {
+    "entryId": "d-j-augustin-magic-2019-magic-legends",
+    "playerId": 1142,
+    "name": "D.J. Augustin",
+    "number": 14,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Bobcats",
+      "Pacers",
+      "Bulls",
+      "Pistons",
+      "Nuggets",
+      "Bucks",
+      "Lakers"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2008,
+    "season": 2019
+  },
+  {
+    "entryId": "goga-bitadze-magic-2025-magic-legends",
+    "playerId": 1321,
+    "name": "Goga Bitadze",
+    "number": 35,
+    "positions": [
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Pacers"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "Georgia",
+    "rings": 0,
+    "draftYear": 2019,
+    "season": 2025
+  },
+  {
+    "entryId": "keith-bogans-magic-2008-magic-legends",
+    "playerId": 1358,
+    "name": "Keith Bogans",
+    "number": 10,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Bobcats",
+      "Rockets",
+      "Spurs",
+      "Bulls",
+      "Nets",
+      "Celtics"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2003,
+    "season": 2008
+  },
+  {
+    "entryId": "channing-frye-magic-2016-magic-legends",
+    "playerId": 2401,
+    "name": "Channing Frye",
+    "number": 8,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Knicks",
+      "Trail Blazers",
+      "Suns",
+      "Cavaliers"
+    ],
+    "rating": 80,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2005,
+    "season": 2016
+  },
+  {
+    "entryId": "evan-fournier-magic-2021-magic-legends",
+    "playerId": 2369,
+    "name": "Evan Fournier",
+    "number": 10,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Nuggets",
+      "Knicks",
+      "Pistons"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "France",
+    "rings": 0,
+    "draftYear": 2012,
+    "season": 2021
+  },
+  {
+    "entryId": "jj-redick-magic-2012-magic-legends",
+    "playerId": 4529,
+    "name": "JJ Redick",
+    "number": 7,
+    "positions": [
+      "SG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Clippers",
+      "76ers",
+      "Pelicans"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2006,
+    "season": 2012
+  },
+  {
+    "entryId": "kelvin-cato-magic-2005-magic-legends",
+    "playerId": 1686,
+    "name": "Kelvin Cato",
+    "number": 13,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Trail Blazers",
+      "Rockets",
+      "Knicks"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1997,
+    "season": 2005
+  },
+  {
+    "entryId": "micka-l-pi-trus-magic-2009-magic-legends",
+    "playerId": 4382,
+    "name": "Mickaël Piétrus",
+    "number": 20,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Warriors",
+      "Celtics",
+      "Raptors"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "Guadeloupe",
+    "rings": 0,
+    "draftYear": 2003,
+    "season": 2009
+  },
+  {
+    "entryId": "moritz-wagner-magic-2024-magic-legends",
+    "playerId": 615,
+    "name": "Moritz Wagner",
+    "number": 21,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Lakers",
+      "Wizards",
+      "Nets"
+    ],
+    "rating": 79,
+    "accolades": [],
+    "country": "Germany",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2024
+  },
+  {
+    "entryId": "trevor-ariza-magic-2007-magic-legends",
+    "playerId": 1118,
+    "name": "Trevor Ariza",
+    "number": 1,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Knicks",
+      "Lakers",
+      "Rockets",
+      "Hornets",
+      "Wizards",
+      "Trail Blazers",
+      "Heat"
+    ],
+    "rating": 79,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2004,
+    "season": 2007
+  },
+  {
+    "entryId": "maurice-evans-magic-2008-magic-legends",
+    "playerId": 2257,
+    "name": "Maurice Evans",
+    "number": 1,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Timberwolves",
+      "Kings",
+      "Pistons",
+      "Lakers",
+      "Hawks",
+      "Wizards"
+    ],
+    "rating": 78,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2008
+  },
+  {
+    "entryId": "pat-garrity-magic-2002-magic-legends",
+    "playerId": 2461,
+    "name": "Pat Garrity",
+    "number": 8,
+    "positions": [
+      "PF",
+      "C",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Suns"
+    ],
+    "rating": 78,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1998,
+    "season": 2002
+  },
+  {
+    "entryId": "sam-vincent-magic-1990-magic-legends",
+    "playerId": 5390,
+    "name": "Sam Vincent",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Celtics",
+      "Bulls"
+    ],
+    "rating": 78,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1985,
+    "season": 1990
+  },
+  {
+    "entryId": "terrence-ross-magic-2019-magic-legends",
+    "playerId": 4679,
+    "name": "Terrence Ross",
+    "number": 31,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Raptors",
+      "Suns"
+    ],
+    "rating": 78,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2012,
+    "season": 2019
+  }
+]

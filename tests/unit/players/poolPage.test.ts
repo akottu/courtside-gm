@@ -1,10 +1,10 @@
 /** poolPage: one public pool page by id (/pools/[id]). */
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { POOL_GROUPS } from "@/domain/players/poolGroups";
 import { poolPage } from "@/domain/players/poolPages";
 import { getPool } from "@/domain/players/pools";
 import { DEFAULT_POOL } from "@/domain/types";
+import { MOVIE_POOLS } from "../../helpers/players";
 
 test("a real-NBA pool's page has its id and all its players", () => {
   const page = poolPage(DEFAULT_POOL);
@@ -13,8 +13,7 @@ test("a real-NBA pool's page has its id and all its players", () => {
 });
 
 test("a movie pool has no page", () => {
-  const movie = POOL_GROUPS.find((g) => g.label === "Movies")!.pools[0];
-  assert.equal(poolPage(movie), null);
+  assert.equal(poolPage(MOVIE_POOLS[0]), null);
 });
 
 test("an unknown or empty id has no page", () => {

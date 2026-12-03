@@ -7,34 +7,26 @@ import "server-only";
  * Eastern; its top 5 get CHALLENGE_1ST..5TH. Each prize is one coin_awards
  * row (user, source, ref), so a board can only ever be paid once however
  * often this runs. Prizes aren't held to the daily coin cap (they're the
- * point of the board). Places are as the board showed them: an AI GM holding
- * a place takes that place's prize off the table, nobody moves up.
+ * point of the board). Places are as the board showed them, and AI GMs are
+ * paid for theirs like anyone.
  * (Franchise of the Month pays out in src/server/franchiseServer finishMonth.)
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { previousChallenge } from "@/domain/progression/weeklyChallenge";
-import { COINS } from "@/domain/progression/coins";
+import { CHALLENGE_PRIZES, DAILY_PRIZES } from "@/domain/progression/coins";
 import { dailyTheme } from "@/domain/progression/dailyThemes";
-import { isFiller } from "@/domain/pvp/fillers";
 import { fetchChallengeStandings } from "@/data/gameRecords";
 import { easternMidnight, loadDailyBoard } from "@/data/homeLoaders";
 import { isBot } from "@/domain/pvp/bots";
 import { notify } from "./notify";
 
-const DAILY_PRIZES = [COINS.DAILY_1ST, COINS.DAILY_2ND, COINS.DAILY_3RD, COINS.DAILY_4TH, COINS.DAILY_5TH];
-const WEEKLY_PRIZES = [
-  COINS.CHALLENGE_1ST,
-  COINS.CHALLENGE_2ND,
-  COINS.CHALLENGE_3RD,
-  COINS.CHALLENGE_4TH,
-  COINS.CHALLENGE_5TH,
-];
+const WEEKLY_PRIZES = CHALLENGE_PRIZES;
 
 const ordinal = (n: number) => ["1st", "2nd", "3rd", "4th", "5th"][n - 1] ?? `${n}th`;
 
-/** Pays one prize once. True when it was paid now (false if already paid or not a person). */
+/** Pays one prize once. True when it was paid now (false if it was paid already). */
 async function pay(db: SupabaseClient, userId: string, source: string, ref: string, amount: number): Promise<boolean> {
-  if (amount <= 0 || isFiller(userId) || isBot(userId)) return false;
+  if (amount <= 0) return false;
   const { error } = await db
     .from("coin_awards")
     .insert({ user_id: userId, source, ref, amount, day: new Date().toISOString().slice(0, 10) });
@@ -62,24 +54,42 @@ export async function payDailyDraft(db: SupabaseClient, now = new Date()): Promi
   const todayStart = easternMidnight(now);
   const yesterdayAt = new Date(todayStart.getTime() - 12 * 3600_000);
   const from = easternMidnight(yesterdayAt);
+  if (await paidAlready(db, "daily_place", from.toISOString().slice(0, 10))) return [];
+  return payDailyBoard(db, yesterdayAt);
+}
+
+/**
+ * Pays the Daily Draft of the Eastern day containing `at` (anyone not paid
+ * for their place yet: each prize is paid once). Also used to pay places
+ * that went unpaid before (src/server/botBackpay).
+ */
+export async function payDailyBoard(
+  db: SupabaseClient,
+  at: Date,
+  /** Back pay: only AI GMs' places (people were paid, or prizes didn't exist yet). */
+  { onlyBots = false }: { onlyBots?: boolean } = {},
+): Promise<string[]> {
+  const from = easternMidnight(at);
+  const to = easternMidnight(new Date(from.getTime() + 36 * 3600_000));
   const ref = from.toISOString().slice(0, 10);
-  if (await paidAlready(db, "daily_place", ref)) return [];
-  const { theme } = dailyTheme(yesterdayAt);
-  const board = (await loadDailyBoard(db, { themeId: theme.id, from, to: todayStart }, DAILY_PRIZES.length)).slice(
+  const { theme } = dailyTheme(at);
+  const board = (await loadDailyBoard(db, { themeId: theme.id, from, to }, DAILY_PRIZES.length)).slice(
     0,
     DAILY_PRIZES.length,
   );
   const log: string[] = [];
   for (let i = 0; i < board.length; i++) {
     const row = board[i];
+    if (onlyBots && !isBot(row.userId)) continue;
     if (await pay(db, row.userId, "daily_place", ref, DAILY_PRIZES[i])) {
-      notify(
-        row.userId,
-        "coins",
-        `${ordinal(i + 1)} in yesterday's Daily Draft: +${DAILY_PRIZES[i]} coins`,
-        `${theme.name}, team rating ${Number(row.avgRating).toFixed(1)}.`,
-        "/profile",
-      );
+      if (!isBot(row.userId))
+        notify(
+          row.userId,
+          "coins",
+          `${ordinal(i + 1)} in yesterday's Daily Draft: +${DAILY_PRIZES[i]} coins`,
+          `${theme.name}, team rating ${Number(row.avgRating).toFixed(1)}.`,
+          "/profile",
+        );
       log.push(`daily ${ref}: ${ordinal(i + 1)} ${row.displayName} +${DAILY_PRIZES[i]}`);
     }
   }
@@ -91,21 +101,32 @@ export async function payWeeklyChallenge(db: SupabaseClient, now = new Date()): 
   const week = previousChallenge(now);
   if (week.endsAt.getTime() > now.getTime()) return [];
   if (await paidAlready(db, "weekly_place", week.week)) return [];
-  const result = await fetchChallengeStandings(db, week.week);
-  if (!result.ok) return [`weekly ${week.week}: ${result.error}`];
+  return payWeeklyBoard(db, week.week);
+}
+
+/** Pays a closed Weekly Challenge's places (anyone not paid yet; also for src/server/botBackpay). */
+export async function payWeeklyBoard(
+  db: SupabaseClient,
+  week: string,
+  { onlyBots = false }: { onlyBots?: boolean } = {},
+): Promise<string[]> {
+  const result = await fetchChallengeStandings(db, week);
+  if (!result.ok) return [`weekly ${week}: ${result.error}`];
   const board = result.rows.slice(0, WEEKLY_PRIZES.length);
   const log: string[] = [];
   for (let i = 0; i < board.length; i++) {
     const row = board[i];
-    if (await pay(db, row.user_id, "weekly_place", week.week, WEEKLY_PRIZES[i])) {
-      notify(
-        row.user_id,
-        "coins",
-        `${ordinal(i + 1)} in last week's Weekly Challenge: +${WEEKLY_PRIZES[i]} coins`,
-        `${row.series_result} with a ${Number(row.team_rating).toFixed(1)} team.`,
-        "/profile",
-      );
-      log.push(`weekly ${week.week}: ${ordinal(i + 1)} ${row.display_name} +${WEEKLY_PRIZES[i]}`);
+    if (onlyBots && !isBot(row.user_id)) continue;
+    if (await pay(db, row.user_id, "weekly_place", week, WEEKLY_PRIZES[i])) {
+      if (!isBot(row.user_id))
+        notify(
+          row.user_id,
+          "coins",
+          `${ordinal(i + 1)} in last week's Weekly Challenge: +${WEEKLY_PRIZES[i]} coins`,
+          `${row.series_result} with a ${Number(row.team_rating).toFixed(1)} team.`,
+          "/profile",
+        );
+      log.push(`weekly ${week}: ${ordinal(i + 1)} ${row.display_name} +${WEEKLY_PRIZES[i]}`);
     }
   }
   return log;

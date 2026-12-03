@@ -1,4 +1,4 @@
-// Coins an hour for a place on a mode's rating board (hourlyCoins), as the ratings page shows the prizes.
+// Coins an hour for a place on a mode's board (hourlyCoins), as the ratings page shows the prizes.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { RATING_HOURLY, hourlyCoins } from "@/domain/progression/ratingPay";
@@ -10,14 +10,21 @@ test("places 1 to 5 on the Standard board pay the Standard prizes, in order", ()
   );
 });
 
-test("places 1 to 5 on any other mode's board pay the other-mode prizes, in order", () => {
-  for (const mode of ["blacktop", "playoff-run"]) {
+test("places 1 to 5 on any other paid board pay the other-mode prizes, in order", () => {
+  for (const board of ["blacktop", "gauntlet-streak", "playoff-runs"]) {
     assert.deepEqual(
-      [1, 2, 3, 4, 5].map((p) => hourlyCoins(mode, p)),
+      [1, 2, 3, 4, 5].map((p) => hourlyCoins(board, p)),
       [...RATING_HOURLY.other],
-      mode,
+      board,
     );
   }
+});
+
+test("no place on a rating that isn't paid (Playoff Run's rating, ranked by titles instead) pays anything", () => {
+  assert.deepEqual(
+    [1, 2, 3, 4, 5].map((p) => hourlyCoins("playoff-run", p)),
+    [0, 0, 0, 0, 0],
+  );
 });
 
 test("6th place and below pay nothing", () => {

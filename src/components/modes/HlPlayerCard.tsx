@@ -1,0 +1,48 @@
+import PlayerSilhouette from "@/components/ui/PlayerSilhouette";
+import { tierText } from "@/components/ui/tierStyle";
+import { eraLabel, jerseyNumber, type Player } from "@/domain/types";
+
+interface Props {
+  player: Player;
+  /** Show the rating, or a "?" until the guess is in. */
+  revealed: boolean;
+  /** After a guess: green for right, red for wrong. */
+  verdict?: "right" | "wrong" | null;
+  label: string;
+}
+
+/** One side of Higher or Lower: who he is, and his rating once it's known. */
+export default function HlPlayerCard({ player, revealed, verdict = null, label }: Props) {
+  const rating = tierText(player.rating, true);
+  const ring =
+    verdict === "right" ? "border-emerald-400" : verdict === "wrong" ? "border-red-400" : "border-neutral-800";
+  return (
+    <div
+      className={`flex min-w-0 flex-1 flex-row items-center gap-3 rounded-3xl border-2 bg-surface px-4 py-4 text-left transition sm:flex-col sm:py-6 sm:text-center ${ring}`}
+    >
+      <PlayerSilhouette
+        teams={player.teams}
+        number={jerseyNumber(player)}
+        name={player.name}
+        className="h-14 w-14 sm:order-2 sm:h-24 sm:w-24"
+      />
+      <div className="min-w-0 flex-1 sm:order-3 sm:flex-none">
+        <p className="text-2xs font-bold uppercase tracking-[0.16em] text-neutral-500 sm:hidden">{label}</p>
+        <p className="text-lg font-extrabold text-white sm:text-2xl" style={{ textWrap: "balance" }}>
+          {player.name}
+        </p>
+        <p className="mt-0.5 text-xs text-neutral-400 sm:text-sm">
+          {player.positions.join("/")} · {player.teams[0] ?? ""} · {eraLabel(player)}
+        </p>
+      </div>
+      <p className="order-1 hidden text-2xs font-bold uppercase tracking-[0.16em] text-neutral-500 sm:block">{label}</p>
+      <p
+        className={`shrink-0 text-4xl font-black tabular-nums sm:order-4 sm:text-5xl ${revealed ? rating.className : "text-neutral-600"}`}
+        style={revealed ? rating.style : undefined}
+        aria-live="polite"
+      >
+        {revealed ? player.rating : "?"}
+      </p>
+    </div>
+  );
+}

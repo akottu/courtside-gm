@@ -8,6 +8,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { colorsForPlayer, DEFAULT_TEAM_COLORS, TEAM_COLORS } from "@/domain/players/teamColors";
+import { uncoloredTeam } from "../../helpers/players";
 
 // ── Happy path ────────────────────────────────────────────────────────────────
 
@@ -18,7 +19,7 @@ test("a player's colors are his first team's", () => {
 // ── Sad path ──────────────────────────────────────────────────────────────────
 
 test("a first team with no colors gives the neutral slate, not a later team's colors", () => {
-  assert.deepEqual(colorsForPlayer(["Flint Tropics", "Lakers"]), DEFAULT_TEAM_COLORS);
+  assert.deepEqual(colorsForPlayer([uncoloredTeam(), "Lakers"]), DEFAULT_TEAM_COLORS);
 });
 
 // ── Invalid input ─────────────────────────────────────────────────────────────

@@ -1,0 +1,23 @@
+# season|kind|player   kind: ABA_PO_MVP, CF_MVP, CUP_MVP, CHAMP lines are in champions.txt
+1976|ABA_PO_MVP|Julius Erving
+1975|ABA_PO_MVP|Artis Gilmore
+1974|ABA_PO_MVP|Julius Erving
+1973|ABA_PO_MVP|George McGinnis
+1972|ABA_PO_MVP|Freddie Lewis
+1971|ABA_PO_MVP|Zelmo Beaty
+1970|ABA_PO_MVP|Roger Brown
+1969|ABA_PO_MVP|Warren Jabali
+1968|ABA_PO_MVP|Connie Hawkins
+2026|CF_MVP|Victor Wembanyama
+2025|CF_MVP|Shai Gilgeous-Alexander
+2024|CF_MVP|Luka Dončić
+2023|CF_MVP|Nikola Jokić
+2022|CF_MVP|Stephen Curry
+2026|CF_MVP|Jalen Brunson
+2025|CF_MVP|Pascal Siakam
+2024|CF_MVP|Jaylen Brown
+2023|CF_MVP|Jimmy Butler
+2022|CF_MVP|Jayson Tatum
+2026|CUP_MVP|Jalen Brunson
+2025|CUP_MVP|Giannis Antetokounmpo
+2024|CUP_MVP|LeBron James

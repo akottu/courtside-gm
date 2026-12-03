@@ -1,13 +1,66 @@
 [
   {
-    "entryId": "michael-jordan-bulls-floor-raisers",
+    "entryId": "kareem-abdul-jabbar-bucks-1971-floor-raisers",
+    "playerId": 3,
+    "name": "Kareem Abdul-Jabbar",
+    "number": 33,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Lakers"
+    ],
+    "rating": 99,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1971
+  },
+  {
+    "entryId": "lebron-james-heat-2013-floor-raisers",
+    "playerId": 2,
+    "name": "LeBron James",
+    "number": 6,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Cavaliers",
+      "Lakers",
+      "76ers"
+    ],
+    "rating": 99,
+    "accolades": [
+      "4x MVP",
+      "2x Champion",
+      "2x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 2003,
+    "season": 2013
+  },
+  {
+    "entryId": "michael-jordan-bulls-1991-floor-raisers",
     "playerId": 1,
     "name": "Michael Jordan",
     "number": 23,
     "positions": [
       "SG"
     ],
-    "era": "1980s-1990s",
+    "era": "1980s-2000s",
     "team": "Bulls",
     "teams": [
       "Bulls",
@@ -15,15 +68,116 @@
     ],
     "rating": 99,
     "accolades": [
-      "6x Champion",
-      "5x MVP",
-      "6x Finals MVP"
+      "2x MVP",
+      "Champion",
+      "Finals MVP"
     ],
     "country": "USA",
-    "rings": 6
+    "rings": 1,
+    "draftYear": 1984,
+    "season": 1991
   },
   {
-    "entryId": "lebron-james-cavaliers-floor-raisers",
+    "entryId": "nikola-jokic-nuggets-2023-floor-raisers",
+    "playerId": 8,
+    "name": "Nikola Jokic",
+    "number": 15,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets"
+    ],
+    "rating": 99,
+    "accolades": [
+      "2x MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "Serbia",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2023
+  },
+  {
+    "entryId": "tim-duncan-spurs-2003-floor-raisers",
+    "playerId": 10,
+    "name": "Tim Duncan",
+    "number": 21,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 99,
+    "accolades": [
+      "2x MVP",
+      "2x Champion",
+      "2x Finals MVP"
+    ],
+    "country": "U.S. Virgin Islands",
+    "rings": 2,
+    "draftYear": null,
+    "season": 2003
+  },
+  {
+    "entryId": "larry-bird-celtics-1984-floor-raisers",
+    "playerId": 7,
+    "name": "Larry Bird",
+    "number": 33,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 98,
+    "accolades": [
+      "MVP",
+      "2x Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1984
+  },
+  {
+    "entryId": "larry-bird-celtics-1986-floor-raisers",
+    "playerId": 7,
+    "name": "Larry Bird",
+    "number": 33,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 98,
+    "accolades": [
+      "3x MVP",
+      "3x Champion",
+      "2x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1986
+  },
+  {
+    "entryId": "lebron-james-cavaliers-2016-floor-raisers",
     "playerId": 2,
     "name": "LeBron James",
     "number": 23,
@@ -37,19 +191,125 @@
     "teams": [
       "Cavaliers",
       "Heat",
-      "Lakers"
+      "Lakers",
+      "76ers"
     ],
     "rating": 98,
     "accolades": [
       "4x MVP",
-      "4x Champion",
-      "All-Time Leading Scorer"
+      "3x Champion",
+      "3x Finals MVP"
     ],
     "country": "USA",
-    "rings": 4
+    "rings": 3,
+    "draftYear": 2003,
+    "season": 2016
   },
   {
-    "entryId": "nikola-jokic-nuggets-floor-raisers",
+    "entryId": "shai-gilgeous-alexander-thunder-2025-floor-raisers",
+    "playerId": 44,
+    "name": "Shai Gilgeous-Alexander",
+    "number": 2,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Thunder",
+    "teams": [
+      "Thunder",
+      "Clippers"
+    ],
+    "rating": 98,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "Canada",
+    "rings": 1,
+    "draftYear": 2018,
+    "season": 2025
+  },
+  {
+    "entryId": "hakeem-olajuwon-rockets-1994-floor-raisers",
+    "playerId": 13,
+    "name": "Hakeem Olajuwon",
+    "number": 34,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-2000s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Raptors"
+    ],
+    "rating": 97,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "Nigeria",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1994
+  },
+  {
+    "entryId": "julius-erving-nets-1976-floor-raisers",
+    "playerId": 25,
+    "name": "Julius Erving",
+    "number": 32,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Squires",
+      "76ers"
+    ],
+    "rating": 97,
+    "accolades": [
+      "2x Champion",
+      "3x ABA MVP",
+      "5x All-ABA"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1976
+  },
+  {
+    "entryId": "magic-johnson-lakers-1987-floor-raisers",
+    "playerId": 6,
+    "name": "Magic Johnson",
+    "number": 32,
+    "positions": [
+      "PG",
+      "SF",
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 97,
+    "accolades": [
+      "MVP",
+      "4x Champion",
+      "3x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 4,
+    "draftYear": null,
+    "season": 1987
+  },
+  {
+    "entryId": "nikola-jokic-nuggets-2025-floor-raisers",
     "playerId": 8,
     "name": "Nikola Jokic",
     "number": 15,
@@ -68,10 +328,12 @@
       "Finals MVP"
     ],
     "country": "Serbia",
-    "rings": 1
+    "rings": 1,
+    "draftYear": null,
+    "season": 2025
   },
   {
-    "entryId": "wilt-chamberlain-warriors-floor-raisers",
+    "entryId": "wilt-chamberlain-76ers-1967-floor-raisers",
     "playerId": 4,
     "name": "Wilt Chamberlain",
     "number": 13,
@@ -79,92 +341,290 @@
       "C"
     ],
     "era": "1960s-1970s",
-    "team": "Warriors",
+    "team": "76ers",
     "teams": [
-      "Warriors",
       "76ers",
+      "Warriors",
       "Lakers"
     ],
     "rating": 97,
     "accolades": [
-      "4x MVP",
-      "100-Point Game",
-      "2x Champion"
+      "3x MVP",
+      "Champion",
+      "7x Scoring Champ"
     ],
     "country": "USA",
-    "rings": 2
+    "rings": 1,
+    "draftYear": null,
+    "season": 1967
   },
   {
-    "entryId": "hakeem-olajuwon-rockets-floor-raisers",
+    "entryId": "chris-paul-hornets-2008-floor-raisers",
+    "playerId": 27,
+    "name": "Chris Paul",
+    "number": 3,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Clippers",
+      "Rockets",
+      "Thunder",
+      "Suns",
+      "Warriors",
+      "Spurs"
+    ],
+    "rating": 96,
+    "accolades": [
+      "All-NBA",
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2005,
+    "season": 2008
+  },
+  {
+    "entryId": "giannis-antetokounmpo-bucks-2019-floor-raisers",
+    "playerId": 9,
+    "name": "Giannis Antetokounmpo",
+    "number": 34,
+    "positions": [
+      "PF",
+      "C",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Heat"
+    ],
+    "rating": 96,
+    "accolades": [
+      "MVP",
+      "3x All-NBA",
+      "Most Improved"
+    ],
+    "country": "Greece",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2019
+  },
+  {
+    "entryId": "kareem-abdul-jabbar-lakers-1977-floor-raisers",
+    "playerId": 3,
+    "name": "Kareem Abdul-Jabbar",
+    "number": 33,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Bucks"
+    ],
+    "rating": 96,
+    "accolades": [
+      "5x MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1977
+  },
+  {
+    "entryId": "michael-jordan-bulls-1988-floor-raisers",
+    "playerId": 1,
+    "name": "Michael Jordan",
+    "number": 23,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Wizards"
+    ],
+    "rating": 96,
+    "accolades": [
+      "MVP",
+      "DPOY",
+      "2x Scoring Champ"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1984,
+    "season": 1988
+  },
+  {
+    "entryId": "rick-barry-warriors-1975-floor-raisers",
+    "playerId": 94,
+    "name": "Rick Barry",
+    "number": 24,
+    "positions": [
+      "SF"
+    ],
+    "era": "1960s-1980s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Oaks",
+      "Capitols",
+      "Nets",
+      "Rockets"
+    ],
+    "rating": 96,
+    "accolades": [
+      "2x Champion",
+      "Finals MVP",
+      "Scoring Champ"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1975
+  },
+  {
+    "entryId": "victor-wembanyama-spurs-2026-floor-raisers",
+    "playerId": 162,
+    "name": "Victor Wembanyama",
+    "number": 1,
+    "positions": [
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 96,
+    "accolades": [
+      "DPOY",
+      "All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "France",
+    "rings": 0,
+    "draftYear": 2023,
+    "season": 2026
+  },
+  {
+    "entryId": "dwyane-wade-heat-2009-floor-raisers",
+    "playerId": 20,
+    "name": "Dwyane Wade",
+    "number": 3,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Bulls",
+      "Cavaliers"
+    ],
+    "rating": 95,
+    "accolades": [
+      "Champion",
+      "Finals MVP",
+      "Scoring Champ"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2003,
+    "season": 2009
+  },
+  {
+    "entryId": "hakeem-olajuwon-rockets-1993-floor-raisers",
     "playerId": 13,
     "name": "Hakeem Olajuwon",
     "number": 34,
     "positions": [
       "C"
     ],
-    "era": "1980s-1990s",
+    "era": "1980s-2000s",
     "team": "Rockets",
     "teams": [
-      "Rockets"
+      "Rockets",
+      "Raptors"
     ],
     "rating": 95,
     "accolades": [
-      "2x Champion",
-      "MVP",
-      "2x Defensive POY"
+      "DPOY",
+      "7x All-NBA",
+      "8x All-Star"
     ],
     "country": "Nigeria",
-    "rings": 2
+    "rings": 0,
+    "draftYear": null,
+    "season": 1993
   },
   {
-    "entryId": "giannis-antetokounmpo-bucks-floor-raisers",
-    "playerId": 9,
-    "name": "Giannis Antetokounmpo",
-    "number": 34,
+    "entryId": "kawhi-leonard-spurs-2017-floor-raisers",
+    "playerId": 42,
+    "name": "Kawhi Leonard",
+    "number": 2,
     "positions": [
-      "PF",
       "SF",
-      "C"
+      "SG"
     ],
     "era": "2010s-2020s",
-    "team": "Bucks",
+    "team": "Spurs",
     "teams": [
-      "Bucks"
+      "Spurs",
+      "Raptors",
+      "Clippers"
     ],
     "rating": 95,
     "accolades": [
-      "2x MVP",
       "Champion",
-      "Finals MVP"
-    ],
-    "country": "Greece",
-    "rings": 1
-  },
-  {
-    "entryId": "oscar-robertson-royals-floor-raisers",
-    "playerId": 14,
-    "name": "Oscar Robertson",
-    "number": 14,
-    "positions": [
-      "PG"
-    ],
-    "era": "1960s-1970s",
-    "team": "Royals",
-    "teams": [
-      "Royals",
-      "Bucks"
-    ],
-    "rating": 95,
-    "accolades": [
-      "MVP",
-      "Champion",
-      "Triple-Double Season"
+      "Finals MVP",
+      "2x DPOY"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 1,
+    "draftYear": 2011,
+    "season": 2017
   },
   {
-    "entryId": "luka-doncic-mavericks-floor-raisers",
+    "entryId": "kevin-garnett-timberwolves-2003-floor-raisers",
+    "playerId": 19,
+    "name": "Kevin Garnett",
+    "number": 21,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Celtics",
+      "Nets"
+    ],
+    "rating": 95,
+    "accolades": [
+      "5x All-NBA",
+      "6x All-Star",
+      "4x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1995,
+    "season": 2003
+  },
+  {
+    "entryId": "luka-doncic-mavericks-2024-floor-raisers",
     "playerId": 43,
     "name": "Luka Doncic",
     "number": 77,
@@ -181,237 +641,16 @@
     "rating": 95,
     "accolades": [
       "Scoring Champ",
-      "5x All-NBA First Team"
+      "5x All-NBA",
+      "Rookie of the Year"
     ],
     "country": "Slovenia",
-    "rings": 0
+    "rings": 0,
+    "draftYear": 2018,
+    "season": 2024
   },
   {
-    "entryId": "kobe-bryant-lakers-floor-raisers",
-    "playerId": 12,
-    "name": "Kobe Bryant",
-    "number": 24,
-    "positions": [
-      "SG"
-    ],
-    "era": "1990s-2010s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers"
-    ],
-    "rating": 95,
-    "accolades": [
-      "5x Champion",
-      "MVP",
-      "2x Finals MVP"
-    ],
-    "country": "USA",
-    "rings": 5
-  },
-  {
-    "entryId": "shai-gilgeous-alexander-thunder-floor-raisers",
-    "playerId": 44,
-    "name": "Shai Gilgeous-Alexander",
-    "number": 2,
-    "positions": [
-      "PG"
-    ],
-    "era": "2010s-2020s",
-    "team": "Thunder",
-    "teams": [
-      "Thunder"
-    ],
-    "rating": 95,
-    "accolades": [
-      "MVP",
-      "Scoring Champ"
-    ],
-    "country": "Canada",
-    "rings": 0
-  },
-  {
-    "entryId": "karl-malone-jazz-floor-raisers",
-    "playerId": 22,
-    "name": "Karl Malone",
-    "number": 32,
-    "positions": [
-      "PF"
-    ],
-    "era": "1980s-2000s",
-    "team": "Jazz",
-    "teams": [
-      "Jazz",
-      "Lakers"
-    ],
-    "rating": 92,
-    "accolades": [
-      "2x MVP",
-      "The Mailman"
-    ],
-    "country": "USA",
-    "rings": 0
-  },
-  {
-    "entryId": "julius-erving-76ers-floor-raisers",
-    "playerId": 25,
-    "name": "Julius Erving",
-    "number": 6,
-    "positions": [
-      "SF"
-    ],
-    "era": "1970s-1980s",
-    "team": "76ers",
-    "teams": [
-      "76ers",
-      "Nets"
-    ],
-    "rating": 92,
-    "accolades": [
-      "MVP",
-      "Champion",
-      "Dr. J"
-    ],
-    "country": "USA",
-    "rings": 1
-  },
-  {
-    "entryId": "charles-barkley-76ers-floor-raisers",
-    "playerId": 21,
-    "name": "Charles Barkley",
-    "number": 34,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "1980s-1990s",
-    "team": "76ers",
-    "teams": [
-      "76ers",
-      "Suns",
-      "Rockets"
-    ],
-    "rating": 91,
-    "accolades": [
-      "MVP",
-      "11x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0
-  },
-  {
-    "entryId": "kevin-garnett-timberwolves-floor-raisers",
-    "playerId": 19,
-    "name": "Kevin Garnett",
-    "number": 21,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "1990s-2010s",
-    "team": "Timberwolves",
-    "teams": [
-      "Timberwolves",
-      "Celtics"
-    ],
-    "rating": 91,
-    "accolades": [
-      "Champion",
-      "MVP",
-      "Defensive POY"
-    ],
-    "country": "USA",
-    "rings": 1
-  },
-  {
-    "entryId": "anthony-edwards-timberwolves-floor-raisers",
-    "playerId": 163,
-    "name": "Anthony Edwards",
-    "number": 5,
-    "positions": [
-      "SG"
-    ],
-    "era": "2020s",
-    "team": "Timberwolves",
-    "teams": [
-      "Timberwolves"
-    ],
-    "rating": 90,
-    "accolades": [
-      "All-Star",
-      "Explosive Scorer"
-    ],
-    "country": "USA",
-    "rings": 0
-  },
-  {
-    "entryId": "james-harden-rockets-floor-raisers",
-    "playerId": 26,
-    "name": "James Harden",
-    "number": 13,
-    "positions": [
-      "SG",
-      "PG"
-    ],
-    "era": "2010s-2020s",
-    "team": "Rockets",
-    "teams": [
-      "Rockets",
-      "Thunder",
-      "76ers",
-      "Clippers"
-    ],
-    "rating": 90,
-    "accolades": [
-      "MVP",
-      "3x Scoring Champ"
-    ],
-    "country": "USA",
-    "rings": 0
-  },
-  {
-    "entryId": "devin-booker-suns-floor-raisers",
-    "playerId": 165,
-    "name": "Devin Booker",
-    "number": 1,
-    "positions": [
-      "SG"
-    ],
-    "era": "2020s",
-    "team": "Suns",
-    "teams": [
-      "Suns"
-    ],
-    "rating": 90,
-    "accolades": [
-      "3x All-Star",
-      "Elite Scorer"
-    ],
-    "country": "USA",
-    "rings": 0
-  },
-  {
-    "entryId": "allen-iverson-76ers-floor-raisers",
-    "playerId": 33,
-    "name": "Allen Iverson",
-    "number": 3,
-    "positions": [
-      "PG"
-    ],
-    "era": "1990s-2000s",
-    "team": "76ers",
-    "teams": [
-      "76ers"
-    ],
-    "rating": 89,
-    "accolades": [
-      "MVP",
-      "4x Scoring Champ"
-    ],
-    "country": "USA",
-    "rings": 0
-  },
-  {
-    "entryId": "russell-westbrook-thunder-floor-raisers",
+    "entryId": "russell-westbrook-thunder-2017-floor-raisers",
     "playerId": 48,
     "name": "Russell Westbrook",
     "number": 0,
@@ -423,63 +662,490 @@
     "team": "Thunder",
     "teams": [
       "Thunder",
+      "Rockets",
       "Wizards",
       "Lakers",
-      "Clippers"
+      "Clippers",
+      "Nuggets",
+      "Kings"
     ],
-    "rating": 89,
+    "rating": 95,
     "accolades": [
       "MVP",
-      "Triple-Double Machine"
+      "2x Scoring Champ",
+      "6x All-NBA"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "draftYear": 2008,
+    "season": 2017
   },
   {
-    "entryId": "damian-lillard-trail-blazers-floor-raisers",
-    "playerId": 49,
-    "name": "Damian Lillard",
-    "number": 0,
+    "entryId": "shai-gilgeous-alexander-thunder-2024-floor-raisers",
+    "playerId": 44,
+    "name": "Shai Gilgeous-Alexander",
+    "number": 2,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Thunder",
+    "teams": [
+      "Thunder",
+      "Clippers"
+    ],
+    "rating": 95,
+    "accolades": [
+      "2x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "Canada",
+    "rings": 0,
+    "draftYear": 2018,
+    "season": 2024
+  },
+  {
+    "entryId": "wilt-chamberlain-warriors-1964-floor-raisers",
+    "playerId": 4,
+    "name": "Wilt Chamberlain",
+    "number": 13,
+    "positions": [
+      "C"
+    ],
+    "era": "1960s-1970s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "76ers",
+      "Lakers"
+    ],
+    "rating": 95,
+    "accolades": [
+      "MVP",
+      "5x Scoring Champ",
+      "5x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1964
+  },
+  {
+    "entryId": "allen-iverson-76ers-2001-floor-raisers",
+    "playerId": 33,
+    "name": "Allen Iverson",
+    "number": 3,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Nuggets",
+      "Pistons"
+    ],
+    "rating": 94,
+    "accolades": [
+      "MVP",
+      "2x Scoring Champ",
+      "3x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1996,
+    "season": 2001
+  },
+  {
+    "entryId": "connie-hawkins-pipers-1968-floor-raisers",
+    "playerId": 145,
+    "name": "Connie Hawkins",
+    "number": 42,
+    "positions": [
+      "C",
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Pipers",
+    "teams": [
+      "Pipers",
+      "Suns",
+      "Lakers",
+      "Hawks"
+    ],
+    "rating": 94,
+    "accolades": [
+      "Champion",
+      "ABA MVP",
+      "All-ABA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1968
+  },
+  {
+    "entryId": "david-robinson-spurs-1991-floor-raisers",
+    "playerId": 29,
+    "name": "David Robinson",
+    "number": 50,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 94,
+    "accolades": [
+      "2x All-NBA",
+      "Rookie of the Year",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1991
+  },
+  {
+    "entryId": "david-robinson-spurs-1992-floor-raisers",
+    "playerId": 29,
+    "name": "David Robinson",
+    "number": 50,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 94,
+    "accolades": [
+      "DPOY",
+      "3x All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1992
+  },
+  {
+    "entryId": "dwight-howard-magic-2011-floor-raisers",
+    "playerId": 57,
+    "name": "Dwight Howard",
+    "number": 12,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Lakers",
+      "Rockets",
+      "Hawks",
+      "Hornets",
+      "Wizards",
+      "76ers"
+    ],
+    "rating": 94,
+    "accolades": [
+      "3x DPOY",
+      "5x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2011
+  },
+  {
+    "entryId": "dwight-howard-magic-2010-floor-raisers",
+    "playerId": 57,
+    "name": "Dwight Howard",
+    "number": 12,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Lakers",
+      "Rockets",
+      "Hawks",
+      "Hornets",
+      "Wizards",
+      "76ers"
+    ],
+    "rating": 94,
+    "accolades": [
+      "2x DPOY",
+      "4x All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2010
+  },
+  {
+    "entryId": "dwyane-wade-heat-2010-floor-raisers",
+    "playerId": 20,
+    "name": "Dwyane Wade",
+    "number": 3,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Bulls",
+      "Cavaliers"
+    ],
+    "rating": 94,
+    "accolades": [
+      "Champion",
+      "Finals MVP",
+      "Scoring Champ"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2003,
+    "season": 2010
+  },
+  {
+    "entryId": "james-harden-rockets-2017-floor-raisers",
+    "playerId": 26,
+    "name": "James Harden",
+    "number": 13,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Thunder",
+      "Nets",
+      "76ers",
+      "Clippers",
+      "Cavaliers"
+    ],
+    "rating": 94,
+    "accolades": [
+      "4x All-NBA",
+      "Sixth Man of the Year",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2009,
+    "season": 2017
+  },
+  {
+    "entryId": "jason-kidd-nets-2002-floor-raisers",
+    "playerId": 74,
+    "name": "Jason Kidd",
+    "number": 5,
     "positions": [
       "PG"
     ],
-    "era": "2010s-2020s",
-    "team": "Trail Blazers",
+    "era": "1990s-2010s",
+    "team": "Nets",
     "teams": [
-      "Trail Blazers",
-      "Bucks"
+      "Nets",
+      "Mavericks",
+      "Suns",
+      "Knicks"
     ],
-    "rating": 89,
+    "rating": 94,
     "accolades": [
-      "7x All-Star",
-      "Logo Lillard"
+      "4x All-NBA",
+      "Rookie of the Year",
+      "5x All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "draftYear": null,
+    "season": 2002
   },
   {
-    "entryId": "elgin-baylor-lakers-floor-raisers",
-    "playerId": 31,
-    "name": "Elgin Baylor",
-    "number": 22,
+    "entryId": "jerry-west-lakers-1966-floor-raisers",
+    "playerId": 15,
+    "name": "Jerry West",
+    "number": 44,
     "positions": [
-      "SF"
+      "SG",
+      "PG"
     ],
-    "era": "1950s-1960s",
+    "era": "1960s-1970s",
     "team": "Lakers",
     "teams": [
       "Lakers"
     ],
-    "rating": 89,
+    "rating": 94,
     "accolades": [
-      "11x All-Star",
-      "Rookie of the Year"
+      "5x All-NBA",
+      "6x All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "draftYear": null,
+    "season": 1966
   },
   {
-    "entryId": "chris-paul-hornets-floor-raisers",
+    "entryId": "julius-erving-nets-1974-floor-raisers",
+    "playerId": 25,
+    "name": "Julius Erving",
+    "number": 32,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Squires",
+      "76ers"
+    ],
+    "rating": 94,
+    "accolades": [
+      "Champion",
+      "ABA MVP",
+      "3x All-ABA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1974
+  },
+  {
+    "entryId": "tracy-mcgrady-magic-2003-floor-raisers",
+    "playerId": 56,
+    "name": "Tracy McGrady",
+    "number": 1,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2010s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Raptors",
+      "Rockets",
+      "Knicks",
+      "Pistons",
+      "Hawks"
+    ],
+    "rating": 94,
+    "accolades": [
+      "Scoring Champ",
+      "3x All-NBA",
+      "Most Improved"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2003
+  },
+  {
+    "entryId": "anthony-davis-pelicans-2015-floor-raisers",
+    "playerId": 47,
+    "name": "Anthony Davis",
+    "number": 23,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pelicans",
+    "teams": [
+      "Pelicans",
+      "Hornets",
+      "Lakers",
+      "Mavericks",
+      "Wizards"
+    ],
+    "rating": 93,
+    "accolades": [
+      "All-NBA",
+      "2x All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2012,
+    "season": 2015
+  },
+  {
+    "entryId": "bob-mcadoo-braves-1975-floor-raisers",
+    "playerId": 265,
+    "name": "Bob McAdoo",
+    "number": 11,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Braves",
+    "teams": [
+      "Braves",
+      "Knicks",
+      "Pistons",
+      "Nets",
+      "Lakers",
+      "76ers"
+    ],
+    "rating": 93,
+    "accolades": [
+      "MVP",
+      "2x Scoring Champ",
+      "2x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1975
+  },
+  {
+    "entryId": "charles-barkley-76ers-1990-floor-raisers",
+    "playerId": 21,
+    "name": "Charles Barkley",
+    "number": 34,
+    "positions": [
+      "SF",
+      "PF",
+      "C"
+    ],
+    "era": "1980s-2000s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Suns",
+      "Rockets"
+    ],
+    "rating": 93,
+    "accolades": [
+      "5x All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1984,
+    "season": 1990
+  },
+  {
+    "entryId": "chris-paul-hornets-2009-floor-raisers",
     "playerId": 27,
     "name": "Chris Paul",
     "number": 3,
@@ -492,193 +1158,463 @@
       "Hornets",
       "Clippers",
       "Rockets",
-      "Suns"
+      "Thunder",
+      "Suns",
+      "Warriors",
+      "Spurs"
     ],
-    "rating": 89,
+    "rating": 93,
     "accolades": [
-      "Assists Leader",
-      "Steals Leader"
+      "2x All-NBA",
+      "Rookie of the Year",
+      "2x All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "draftYear": 2005,
+    "season": 2009
   },
   {
-    "entryId": "george-gervin-spurs-floor-raisers",
+    "entryId": "gary-payton-supersonics-2000-floor-raisers",
+    "playerId": 59,
+    "name": "Gary Payton",
+    "number": 20,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Lakers",
+      "Celtics",
+      "Heat"
+    ],
+    "rating": 93,
+    "accolades": [
+      "DPOY",
+      "7x All-NBA",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2000
+  },
+  {
+    "entryId": "joel-embiid-76ers-2022-floor-raisers",
+    "playerId": 45,
+    "name": "Joel Embiid",
+    "number": 21,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "76ers",
+    "teams": [
+      "76ers"
+    ],
+    "rating": 93,
+    "accolades": [
+      "Scoring Champ",
+      "4x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "Cameroon",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "kevin-garnett-timberwolves-2005-floor-raisers",
+    "playerId": 19,
+    "name": "Kevin Garnett",
+    "number": 21,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Celtics",
+      "Nets"
+    ],
+    "rating": 93,
+    "accolades": [
+      "MVP",
+      "7x All-NBA",
+      "8x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1995,
+    "season": 2005
+  },
+  {
+    "entryId": "moses-malone-rockets-1982-floor-raisers",
+    "playerId": 32,
+    "name": "Moses Malone",
+    "number": 24,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1990s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Stars",
+      "Spirits",
+      "76ers",
+      "Bullets",
+      "Hawks",
+      "Bucks",
+      "Spurs"
+    ],
+    "rating": 93,
+    "accolades": [
+      "2x MVP",
+      "4x All-NBA",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1982
+  },
+  {
+    "entryId": "zelmo-beaty-stars-1971-floor-raisers",
+    "playerId": 1258,
+    "name": "Zelmo Beaty",
+    "number": 31,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Stars",
+    "teams": [
+      "Stars",
+      "Hawks",
+      "Lakers"
+    ],
+    "rating": 93,
+    "accolades": [
+      "Champion",
+      "All-ABA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1962,
+    "season": 1971
+  },
+  {
+    "entryId": "artis-gilmore-colonels-1975-floor-raisers",
+    "playerId": 96,
+    "name": "Artis Gilmore",
+    "number": 53,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Colonels",
+    "teams": [
+      "Colonels",
+      "Bulls",
+      "Spurs",
+      "Celtics"
+    ],
+    "rating": 92,
+    "accolades": [
+      "Champion",
+      "ABA MVP",
+      "4x All-ABA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1975
+  },
+  {
+    "entryId": "george-mcginnis-pacers-1975-floor-raisers",
+    "playerId": 3793,
+    "name": "George McGinnis",
+    "number": 30,
+    "positions": [
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "76ers",
+      "Nuggets"
+    ],
+    "rating": 92,
+    "accolades": [
+      "2x Champion",
+      "ABA MVP",
+      "3x All-ABA"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 1973,
+    "season": 1975
+  },
+  {
+    "entryId": "kobe-bryant-lakers-2007-floor-raisers",
+    "playerId": 12,
+    "name": "Kobe Bryant",
+    "number": 24,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 92,
+    "accolades": [
+      "3x Champion",
+      "2x Scoring Champ",
+      "9x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 2007
+  },
+  {
+    "entryId": "luka-doncic-mavericks-2023-floor-raisers",
+    "playerId": 43,
+    "name": "Luka Doncic",
+    "number": 77,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Lakers"
+    ],
+    "rating": 92,
+    "accolades": [
+      "4x All-NBA",
+      "Rookie of the Year",
+      "4x All-Star"
+    ],
+    "country": "Slovenia",
+    "rings": 0,
+    "draftYear": 2018,
+    "season": 2023
+  },
+  {
+    "entryId": "moses-malone-rockets-1979-floor-raisers",
+    "playerId": 32,
+    "name": "Moses Malone",
+    "number": 24,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1990s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Stars",
+      "Spirits",
+      "76ers",
+      "Bullets",
+      "Hawks",
+      "Bucks",
+      "Spurs"
+    ],
+    "rating": 92,
+    "accolades": [
+      "MVP",
+      "All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1979
+  },
+  {
+    "entryId": "vince-carter-raptors-2001-floor-raisers",
+    "playerId": 55,
+    "name": "Vince Carter",
+    "number": 15,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1990s-2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Nets",
+      "Magic",
+      "Mavericks",
+      "Grizzlies",
+      "Kings",
+      "Hawks"
+    ],
+    "rating": 92,
+    "accolades": [
+      "2x All-NBA",
+      "Rookie of the Year",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2001
+  },
+  {
+    "entryId": "connie-hawkins-pipers-1969-floor-raisers",
+    "playerId": 145,
+    "name": "Connie Hawkins",
+    "number": 42,
+    "positions": [
+      "C",
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Pipers",
+    "teams": [
+      "Pipers",
+      "Suns",
+      "Lakers",
+      "Hawks"
+    ],
+    "rating": 91,
+    "accolades": [
+      "Champion",
+      "ABA MVP",
+      "2x All-ABA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1969
+  },
+  {
+    "entryId": "george-gervin-spurs-1980-floor-raisers",
     "playerId": 36,
     "name": "George Gervin",
     "number": 44,
     "positions": [
-      "SG"
+      "SG",
+      "SF"
     ],
     "era": "1970s-1980s",
     "team": "Spurs",
     "teams": [
-      "Spurs"
+      "Spurs",
+      "Squires",
+      "Bulls"
     ],
-    "rating": 89,
+    "rating": 91,
     "accolades": [
-      "4x Scoring Champ",
-      "Iceman"
+      "3x Scoring Champ",
+      "4x All-NBA",
+      "2x All-ABA"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "draftYear": null,
+    "season": 1980
   },
   {
-    "entryId": "derrick-rose-bulls-floor-raisers",
-    "playerId": 337,
-    "name": "Derrick Rose",
-    "number": 1,
+    "entryId": "nate-archibald-kings-1973-floor-raisers",
+    "playerId": 254,
+    "name": "Nate Archibald",
+    "number": 10,
     "positions": [
       "PG"
     ],
-    "era": "2010s",
-    "team": "Bulls",
+    "era": "1970s-1980s",
+    "team": "Kings",
     "teams": [
-      "Bulls",
-      "Knicks",
-      "Timberwolves",
-      "Pistons",
-      "Grizzlies"
+      "Kings",
+      "Royals",
+      "Nets",
+      "Celtics",
+      "Bucks"
     ],
-    "rating": 88,
+    "rating": 91,
     "accolades": [
-      "MVP",
-      "3x All-Star",
-      "ROY"
+      "Scoring Champ",
+      "2x All-NBA",
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "draftYear": null,
+    "season": 1973
   },
   {
-    "entryId": "dominique-wilkins-hawks-floor-raisers",
-    "playerId": 38,
-    "name": "Dominique Wilkins",
-    "number": 21,
+    "entryId": "rick-barry-oaks-1969-floor-raisers",
+    "playerId": 94,
+    "name": "Rick Barry",
+    "number": 24,
     "positions": [
       "SF"
     ],
-    "era": "1980s-1990s",
-    "team": "Hawks",
+    "era": "1960s-1980s",
+    "team": "Oaks",
     "teams": [
-      "Hawks"
+      "Oaks",
+      "Warriors",
+      "Capitols",
+      "Nets",
+      "Rockets"
     ],
-    "rating": 88,
+    "rating": 91,
     "accolades": [
+      "Champion",
       "Scoring Champ",
-      "Human Highlight Film"
+      "2x All-NBA"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 1,
+    "draftYear": null,
+    "season": 1969
   },
   {
-    "entryId": "patrick-ewing-knicks-floor-raisers",
-    "playerId": 30,
-    "name": "Patrick Ewing",
-    "number": 33,
-    "positions": [
-      "C"
-    ],
-    "era": "1980s-1990s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks"
-    ],
-    "rating": 88,
-    "accolades": [
-      "11x All-Star",
-      "Rookie of the Year"
-    ],
-    "country": "Jamaica",
-    "rings": 0
-  },
-  {
-    "entryId": "tracy-mcgrady-magic-floor-raisers",
+    "entryId": "tracy-mcgrady-magic-2004-floor-raisers",
     "playerId": 56,
     "name": "Tracy McGrady",
     "number": 1,
     "positions": [
-      "SG"
+      "SG",
+      "SF"
     ],
     "era": "1990s-2010s",
     "team": "Magic",
     "teams": [
       "Magic",
-      "Rockets"
-    ],
-    "rating": 85,
-    "accolades": [
-      "7x All-Star",
-      "2x Scoring Champ"
-    ],
-    "country": "USA",
-    "rings": 0
-  },
-  {
-    "entryId": "carmelo-anthony-nuggets-floor-raisers",
-    "playerId": 253,
-    "name": "Carmelo Anthony",
-    "number": 15,
-    "positions": [
-      "SF",
-      "PF"
-    ],
-    "era": "2000s-2010s",
-    "team": "Nuggets",
-    "teams": [
-      "Nuggets",
-      "Knicks"
-    ],
-    "rating": 85,
-    "accolades": [
-      "10x All-Star",
-      "Scoring Champ",
-      "3x Olympic Gold"
-    ],
-    "country": "USA",
-    "rings": 0
-  },
-  {
-    "entryId": "trae-young-hawks-floor-raisers",
-    "playerId": 170,
-    "name": "Trae Young",
-    "number": 11,
-    "positions": [
-      "PG"
-    ],
-    "era": "2020s",
-    "team": "Hawks",
-    "teams": [
+      "Raptors",
+      "Rockets",
+      "Knicks",
+      "Pistons",
       "Hawks"
     ],
-    "rating": 85,
+    "rating": 91,
     "accolades": [
-      "2x All-Star",
-      "Deep Range Shooter"
+      "2x Scoring Champ",
+      "4x All-NBA",
+      "Most Improved"
     ],
     "country": "USA",
-    "rings": 0
-  },
-  {
-    "entryId": "vince-carter-raptors-floor-raisers",
-    "playerId": 55,
-    "name": "Vince Carter",
-    "number": 15,
-    "positions": [
-      "SG"
-    ],
-    "era": "1990s-2010s",
-    "team": "Raptors",
-    "teams": [
-      "Raptors",
-      "Nets",
-      "Suns"
-    ],
-    "rating": 83,
-    "accolades": [
-      "8x All-Star",
-      "Dunk Legend"
-    ],
-    "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "draftYear": null,
+    "season": 2004
   }
 ]

@@ -1,6 +1,6 @@
 /**
  * Journey: playing Falling Price against the CPU: the standard 5-man draft as a live Dutch auction: the price drops and the first GM to grab a player pays it.
- * A signed-in player plays to the result and the game is saved with its coins;
+ * A signed-in player, with the mode open, plays to the result and the game is saved with its coins;
  * an unknown pool in the URL starts the game on a real pool instead.
  * The signed-out visitor's game: tests/e2e/journeys/play/visitor.test.ts.
  */
@@ -11,12 +11,13 @@ import { assertSavedAsShown, playSignedIn, startsOnRealPool } from "../../../hel
 
 const browser = useBrowser();
 
-test("a signed-in player plays Falling Price to its result: one game saved as shown, and the coins shown added", async () => {
+test("a signed-in player who has opened Falling Price plays it to its result: one game saved as shown, and the coins shown added", async () => {
   const g = await playSignedIn(
     browser(),
     appUrl("/falling-price?category=modern-day"),
     "Falling Price",
     /^✓ Game saved$/,
+    "falling-price",
   );
   // The first player is grabbed in the countdown, at the opening price: someone on the roster was paid for.
   assert.ok(g.played.grabs > 0, "the player never grabbed anyone");

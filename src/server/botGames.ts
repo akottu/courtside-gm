@@ -23,7 +23,8 @@ import { isMysteryDraft, withHints } from "@/domain/cpu/mysteryBrain";
 import { modeStrength } from "@/domain/modes/modes";
 import { expandPackageRoster } from "@/domain/modes/packageDeal";
 import { xfactorSeries } from "@/domain/modes/xfactorSeries";
-import { rateCpuGame } from "./cpuRating";
+import { runAgainstOneLevel } from "@/domain/cpu/cpuRating";
+import { rewardGame } from "./rewards";
 import type { Bot } from "@/domain/pvp/bots";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import {
@@ -70,7 +71,6 @@ export const BOT_MODES = [
   "sunk-cost",
   "xfactor",
   "second-price",
-  "sealed-list",
   "package-deal",
   "falling-price",
   "downhill",
@@ -79,19 +79,15 @@ export const BOT_MODES = [
 ] as const;
 
 /** Modes the bots play through the CPU arena's draft (both sides are CPU brains there). */
-const ARENA_BOT_MODES = [
-  "xfactor",
-  "second-price",
-  "sealed-list",
-  "package-deal",
-  "falling-price",
-  "downhill",
-] as const;
+const ARENA_BOT_MODES = ["xfactor", "second-price", "package-deal", "falling-price", "downhill"] as const;
 type ArenaBotMode = (typeof ARENA_BOT_MODES)[number];
 const isArenaBotMode = (m: string): m is ArenaBotMode => (ARENA_BOT_MODES as readonly string[]).includes(m);
 export type BotMode = (typeof BOT_MODES)[number];
 
 /** Gauntlet ladder, as on app/gauntlet: five rounds per tier, Legend forever. */
+/** The CPU level an AI GM's Playoff Run plays every round against. */
+const BOT_RUN_TIER: CpuTier = "all-star";
+
 const GAUNTLET_TIERS: CpuDifficulty[] = ["rookie", "pro", "starter", "all-star", "superstar", "hall-of-fame", "legend"];
 const gauntletTier = (round: number): CpuDifficulty =>
   GAUNTLET_TIERS[Math.min(Math.floor((round - 1) / 5), GAUNTLET_TIERS.length - 1)];
@@ -324,7 +320,7 @@ function playSeededBotGame(
   const startBudget = mode === "deficit" ? (botShort ? deficitShort : 25) : sunk ? 50 : undefined;
   const cpuStart = mode === "deficit" ? (botShort ? 25 : deficitShort) : sunk ? 50 : 25;
   const cpuDifficulty: CpuDifficulty =
-    mode === "gauntlet" ? gauntletTier(gauntletRound) : mode === "playoff-run" ? "all-star" : (opponent ?? "starter");
+    mode === "gauntlet" ? gauntletTier(gauntletRound) : mode === "playoff-run" ? BOT_RUN_TIER : (opponent ?? "starter");
   const created = createModeDraft({
     category: poolId,
     pool: drawPool(poolId),
@@ -508,8 +504,22 @@ export async function playAndSaveBotGame(
     .select("id")
     .single();
   if (error || !data) return `${bot.name} ${mode}: ${error?.message ?? "not saved"}`;
-  const rated = await rateCpuGame(db, bot.id, data.id as string, opponent, { moveCpu: false }).catch(() => null);
+  // Paid and rated like anyone's game: game coins, Gauntlet levels, streak and
+  // missions (src/server/rewards). Its rating moves; the CPU's doesn't.
+  const reward = await rewardGame(
+    db,
+    bot.id,
+    data.id as string,
+    mode === "standard" ? "cpu" : "mode",
+    opponent,
+    // A Playoff Run is rated series by series, as a person's is; the bot's rounds are all against an All-Star CPU.
+    mode === "playoff-run" ? runAgainstOneLevel(game.series_result, game.user_won, BOT_RUN_TIER) : undefined,
+    mode === "gauntlet" ? round : undefined,
+    { moveCpu: false, aiGm: true },
+  ).catch((e: Error) => e);
+  if (reward instanceof Error) return `${bot.name} ${mode}: saved, not rewarded (${reward.message})`;
+  const rated = reward.rating;
   return `${bot.name} ${mode} vs ${opponent}: ${game.user_won ? "won" : "lost"} ${game.series_result}${
     rated ? ` (${rated.change >= 0 ? "+" : ""}${rated.change})` : ""
-  }`;
+  } +${reward.total}c`;
 }

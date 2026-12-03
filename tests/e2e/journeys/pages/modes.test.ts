@@ -2,14 +2,16 @@
  * Journey: the game-mode pages load for a visitor, set up for that mode:
  * the CPU draft modes (/draft, /blacktop, /deficit, /downhill, /falling-price,
  * /full-gm, /mystery, /nomination, /package-deal, /second-price, /sunk-cost,
- * /x-factor, /sealed-list, /career) with the pool asked for, and the runs
- * (/gauntlet, /playoff-run) at their start.
+ * /x-factor, /career) with the pool asked for, the runs (/gauntlet,
+ * /playoff-run) at their start, and /sealed-list, a group game only, which
+ * explains itself and sends the player to set one up.
  *
  * Playing each mode to a result: see the play-and-save journeys.
  * Paths here: the page loads set up for its mode (happy); /draft refuses a
  * locked or unknown pool (sad, invalid); the other modes start with a real
- * pool when ?category= isn't one (invalid). /gauntlet and /playoff-run read no
- * input.
+ * pool when ?category= isn't one (invalid). /gauntlet, /playoff-run and
+ * /sealed-list read no input. Every page here is a visitor's: a signed-in
+ * player needs the mode open first (play/modeGate.test.ts).
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -79,11 +81,17 @@ test("/draft?category=<unknown pool> goes back to the home page", async () => {
   await jp.context.close();
 });
 
-test("/sealed-list?category=<pool> deals that pool as one list to bid on", async () => {
+test("/sealed-list explains the group game and links to setting one up with friends", async () => {
   const jp = await visitorOn(browser(), `/sealed-list?category=${POOL}`);
-  await jp.page.getByRole("heading", { level: 1, name: POOL_NAME }).waitFor();
-  assert.match(await textOf(jp), /Bid on everyone before it starts/);
-  assert.ok((await jp.page.getByRole("button", { name: /^Raise bid on / }).count()) >= 10);
+  await jp.page.getByRole("heading", { level: 1, name: "Sealed List" }).waitFor();
+  const text = await textOf(jp, "main");
+  assert.match(text, /Group game · \d+–\d+ GMs/i);
+  assert.match(text, /Hand in your list/);
+  const setUp = jp.page.getByRole("link", { name: "Set up a Sealed List" });
+  assert.equal(await setUp.getAttribute("href"), "/play/friends?mode=sealed-list");
+  // No CPU game is dealt: no bid list, no draft board.
+  assert.equal(await jp.page.getByRole("textbox", { name: /^Bid on / }).count(), 0);
+  assert.equal(await jp.page.getByRole("heading", { name: "Your roster" }).count(), 0);
   assertNoPageErrors(jp, "/sealed-list");
   await jp.context.close();
 });
@@ -137,11 +145,3 @@ for (const [path, label] of [
     await jp.context.close();
   });
 }
-
-test("/sealed-list?category=<unknown pool> deals a real pool instead", async () => {
-  const jp = await visitorOn(browser(), "/sealed-list?category=no-such-pool");
-  const title = (await jp.page.getByRole("heading", { level: 1 }).first().innerText()).replace(/\s+/g, " ").trim();
-  assert.ok(isPoolLabel(title), `"${title}" is a real pool`);
-  assertNoPageErrors(jp, "/sealed-list unknown pool");
-  await jp.context.close();
-});

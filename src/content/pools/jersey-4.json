@@ -1,0 +1,788 @@
+[
+  {
+    "entryId": "sidney-moncrief-bucks-1983-jersey-4",
+    "playerId": 100,
+    "name": "Sidney Moncrief",
+    "number": 4,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Hawks"
+    ],
+    "rating": 93,
+    "accolades": [
+      "DPOY",
+      "2x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1983
+  },
+  {
+    "entryId": "victor-oladipo-pacers-2018-jersey-4",
+    "playerId": 336,
+    "name": "Victor Oladipo",
+    "number": 4,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Magic",
+      "Thunder",
+      "Heat"
+    ],
+    "rating": 92,
+    "accolades": [
+      "All-NBA",
+      "Most Improved",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2018
+  },
+  {
+    "entryId": "chris-webber-kings-2001-jersey-4",
+    "playerId": 77,
+    "name": "Chris Webber",
+    "number": 4,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Warriors",
+      "Bullets",
+      "Wizards",
+      "76ers",
+      "Pistons"
+    ],
+    "rating": 91,
+    "accolades": [
+      "3x All-NBA",
+      "Rookie of the Year",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2001
+  },
+  {
+    "entryId": "evan-mobley-cavaliers-2025-jersey-4",
+    "playerId": 180,
+    "name": "Evan Mobley",
+    "number": 4,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "DPOY",
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2025
+  },
+  {
+    "entryId": "joe-dumars-pistons-1989-jersey-4",
+    "playerId": 344,
+    "name": "Joe Dumars",
+    "number": 4,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons"
+    ],
+    "rating": 91,
+    "accolades": [
+      "Champion",
+      "Finals MVP",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1989
+  },
+  {
+    "entryId": "adrian-dantley-jazz-1984-jersey-4",
+    "playerId": 98,
+    "name": "Adrian Dantley",
+    "number": 4,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1990s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Braves",
+      "Lakers",
+      "Pistons",
+      "Mavericks",
+      "Bucks"
+    ],
+    "rating": 90,
+    "accolades": [
+      "2x Scoring Champ",
+      "2x All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1984
+  },
+  {
+    "entryId": "isaiah-thomas-celtics-2017-jersey-4",
+    "playerId": 392,
+    "name": "Isaiah Thomas",
+    "number": 4,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Kings",
+      "Suns",
+      "Lakers",
+      "Nuggets",
+      "Wizards",
+      "Pelicans",
+      "Hornets"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2017
+  },
+  {
+    "entryId": "paul-millsap-hawks-2016-jersey-4",
+    "playerId": 3916,
+    "name": "Paul Millsap",
+    "number": 4,
+    "positions": [
+      "PF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Jazz",
+      "Nuggets",
+      "Nets"
+    ],
+    "rating": 90,
+    "accolades": [
+      "3x All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2006,
+    "season": 2016
+  },
+  {
+    "entryId": "scottie-barnes-raptors-2026-jersey-4",
+    "playerId": 273,
+    "name": "Scottie Barnes",
+    "number": 4,
+    "positions": [
+      "PF",
+      "C",
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Rookie of the Year",
+      "2x All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "byron-scott-lakers-1988-jersey-4",
+    "playerId": 532,
+    "name": "Byron Scott",
+    "number": 4,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Pacers",
+      "Grizzlies"
+    ],
+    "rating": 89,
+    "accolades": [
+      "3x Champion"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1988
+  },
+  {
+    "entryId": "charles-barkley-rockets-1999-jersey-4",
+    "playerId": 21,
+    "name": "Charles Barkley",
+    "number": 4,
+    "positions": [
+      "PF",
+      "C",
+      "SF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "76ers",
+      "Suns"
+    ],
+    "rating": 89,
+    "accolades": [
+      "MVP",
+      "11x All-NBA",
+      "11x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1984,
+    "season": 1999
+  },
+  {
+    "entryId": "chris-bosh-raptors-2010-jersey-4",
+    "playerId": 61,
+    "name": "Chris Bosh",
+    "number": 4,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Heat"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2010
+  },
+  {
+    "entryId": "dolph-schayes-nationals-1958-jersey-4",
+    "playerId": 268,
+    "name": "Dolph Schayes",
+    "number": 4,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1950s-1960s",
+    "team": "Nationals",
+    "teams": [
+      "Nationals",
+      "76ers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "9x All-NBA",
+      "8x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1958
+  },
+  {
+    "entryId": "jim-paxson-trail-blazers-1983-jersey-4",
+    "playerId": 4308,
+    "name": "Jim Paxson",
+    "number": 4,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Celtics"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1979,
+    "season": 1983
+  },
+  {
+    "entryId": "michael-finley-mavericks-2003-jersey-4",
+    "playerId": 502,
+    "name": "Michael Finley",
+    "number": 4,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Suns",
+      "Spurs",
+      "Celtics"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2003
+  },
+  {
+    "entryId": "ron-harper-cavaliers-1989-jersey-4",
+    "playerId": 640,
+    "name": "Ron Harper",
+    "number": 4,
+    "positions": [
+      "SG",
+      "SF",
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Clippers",
+      "Bulls",
+      "Lakers"
+    ],
+    "rating": 89,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1989
+  },
+  {
+    "entryId": "antawn-jamison-wizards-2008-jersey-4",
+    "playerId": 80,
+    "name": "Antawn Jamison",
+    "number": 4,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1990s-2010s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Warriors",
+      "Mavericks",
+      "Cavaliers",
+      "Lakers",
+      "Clippers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Sixth Man of the Year",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2008
+  },
+  {
+    "entryId": "micheal-williams-pacers-1992-jersey-4",
+    "playerId": 5652,
+    "name": "Micheal Williams",
+    "number": 4,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Pistons",
+      "Hornets",
+      "Timberwolves",
+      "Raptors"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Champion",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1988,
+    "season": 1992
+  },
+  {
+    "entryId": "moses-malone-bullets-1988-jersey-4",
+    "playerId": 32,
+    "name": "Moses Malone",
+    "number": 4,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1990s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Stars",
+      "Spirits",
+      "Rockets",
+      "76ers",
+      "Hawks",
+      "Bucks",
+      "Spurs"
+    ],
+    "rating": 88,
+    "accolades": [
+      "3x MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1988
+  },
+  {
+    "entryId": "shawn-kemp-cavaliers-1999-jersey-4",
+    "playerId": 358,
+    "name": "Shawn Kemp",
+    "number": 4,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "SuperSonics",
+      "Trail Blazers",
+      "Magic"
+    ],
+    "rating": 88,
+    "accolades": [
+      "3x All-NBA",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1999
+  },
+  {
+    "entryId": "danny-green-spurs-2014-jersey-4",
+    "playerId": 113,
+    "name": "Danny Green",
+    "number": 4,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Cavaliers",
+      "Raptors",
+      "Lakers",
+      "76ers"
+    ],
+    "rating": 87,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2014
+  },
+  {
+    "entryId": "de-aaron-fox-spurs-2026-jersey-4",
+    "playerId": 176,
+    "name": "De'Aaron Fox",
+    "number": 4,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Kings"
+    ],
+    "rating": 87,
+    "accolades": [
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "jerry-sloan-bulls-1975-jersey-4",
+    "playerId": 4941,
+    "name": "Jerry Sloan",
+    "number": 4,
+    "positions": [
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Bullets"
+    ],
+    "rating": 87,
+    "accolades": [
+      "2x All-Star",
+      "6x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1964,
+    "season": 1975
+  },
+  {
+    "entryId": "jrue-holiday-celtics-2024-jersey-4",
+    "playerId": 65,
+    "name": "Jrue Holiday",
+    "number": 4,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "76ers",
+      "Pelicans",
+      "Bucks",
+      "Trail Blazers"
+    ],
+    "rating": 87,
+    "accolades": [
+      "2x Champion",
+      "2x All-Star",
+      "6x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 2024
+  },
+  {
+    "entryId": "russell-westbrook-wizards-2021-jersey-4",
+    "playerId": 48,
+    "name": "Russell Westbrook",
+    "number": 4,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Thunder",
+      "Rockets",
+      "Lakers",
+      "Clippers",
+      "Nuggets",
+      "Kings"
+    ],
+    "rating": 87,
+    "accolades": [
+      "MVP",
+      "2x Scoring Champ",
+      "9x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2008,
+    "season": 2021
+  },
+  {
+    "entryId": "jj-redick-clippers-2016-jersey-4",
+    "playerId": 4529,
+    "name": "JJ Redick",
+    "number": 4,
+    "positions": [
+      "SG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Magic",
+      "76ers",
+      "Pelicans"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2006,
+    "season": 2016
+  },
+  {
+    "entryId": "marcin-gortat-suns-2012-jersey-4",
+    "playerId": 2538,
+    "name": "Marcin Gortat",
+    "number": 4,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Magic",
+      "Wizards",
+      "Clippers"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "Poland",
+    "rings": 0,
+    "draftYear": 2005,
+    "season": 2012
+  },
+  {
+    "entryId": "david-wesley-hornets-1999-jersey-4",
+    "playerId": 5531,
+    "name": "David Wesley",
+    "number": 4,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Nets",
+      "Celtics",
+      "Rockets",
+      "Cavaliers"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1999
+  },
+  {
+    "entryId": "kyle-macy-suns-1982-jersey-4",
+    "playerId": 3626,
+    "name": "Kyle Macy",
+    "number": 4,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Bulls",
+      "Pacers"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1979,
+    "season": 1982
+  },
+  {
+    "entryId": "travis-best-pacers-2001-jersey-4",
+    "playerId": 481,
+    "name": "Travis Best",
+    "number": 4,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Heat",
+      "Mavericks",
+      "Nets"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1995,
+    "season": 2001
+  }
+]

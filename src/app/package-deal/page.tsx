@@ -15,7 +15,8 @@ import { rulesOf } from "@/domain/draft/draft";
 import PlayerCard from "@/components/draft/PlayerCard";
 import { createPackageDraft, expandPackageRoster, pairOf } from "@/domain/modes/packageDeal";
 import { historyOf, serializeModeRoster, seriesLogOf } from "@/domain/modes/modeRecord";
-import { isValidPoolId } from "@/domain/players/pools";
+import { isValidPoolId, poolSize } from "@/domain/players/pools";
+import { poolPlayersNeeded } from "@/domain/modes/poolNeeds";
 import { pickRandomPool } from "@/domain/players/randomPool";
 import { seedBrowserGame } from "@/domain/rng";
 import { simulateSeries, teamStrength } from "@/domain/simulation/simulation";
@@ -56,7 +57,10 @@ function PackageDealInner() {
     initRef.current = true;
     seedBrowserGame(`package-deal-${Date.now()}`);
     const requested = params.get("category");
-    const poolId = requested && isValidPoolId(requested) ? requested : pickRandomPool();
+    // Six pairs need twelve players: a smaller pool (asked for or not) gives way to a random one that fits.
+    const needed = poolPlayersNeeded("package-deal");
+    const poolId =
+      requested && isValidPoolId(requested) && poolSize(requested) >= needed ? requested : pickRandomPool(needed);
     setDraft(createPackageDraft(poolId, DIFFICULTY));
   }, [setDraft, params, DIFFICULTY]);
 

@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState, ty
 import type { Session, User } from "@supabase/supabase-js";
 import { shortName } from "@/domain/account/gmName";
 import { isSupabaseConfigured, supabase } from "@/data/supabase";
+import { claimStoredReferral, rememberReferralParam } from "@/data/referral";
 
 export interface Profile {
   id: string;
@@ -112,6 +113,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
+    // Before anything else: an invite link's ?ref= is gone after the Google sign-in round trip.
+    rememberReferralParam();
     if (!supabase) return;
     let active = true;
 
@@ -122,6 +125,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setLoading(false);
       if (nextUser) {
         void loadProfile(nextUser);
+        // An invite link followed before signing in (src/data/referral). Fails quietly:
+        // the code stays stored and is tried again on the next visit.
+        void claimStoredReferral().catch(() => {});
       } else {
         setProfile(null);
         backfilledFor.current = null;
@@ -160,6 +166,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const signInWithGoogle = useCallback(async () => {
     if (!supabase) return;
     setError(null);
+    // Inside another site's frame (the itch.io page), Google refuses to show its
+    // sign-in, so open the game in its own tab and sign in there.
+    if (window.self !== window.top) {
+      window.open(window.location.href, "_blank", "noopener");
+      return;
+    }
     const { error: signInError } = await supabase.auth.signInWithOAuth({
       provider: "google",
       // Back to the site root: Supabase only needs the project's Site URL in

@@ -12,6 +12,7 @@
 import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
 import { DIFFICULTY_LABELS } from "@/domain/cpu/cpu";
+import { dailyTheme } from "@/domain/progression/dailyThemes";
 import { ACTIVITY_PAGE_SIZE, type ActivityPage } from "@/domain/site/activityFeed";
 import { errorOf, uniqueTag, useLocalStack, type TestPlayer } from "../../helpers/localSupabase";
 import { addGames, getAs, newAdmin, newPlayer, removeAdmins } from "../../helpers/adminCronApi";
@@ -26,6 +27,8 @@ after(removeAdmins);
 /** A moment no other test saves games at: a random minute between 1995 and 2005. */
 const quietMoment = () => new Date(Date.UTC(1995, 0, 1) + Math.floor(Math.random() * 5_000_000) * 60_000);
 const iso = (t: number) => new Date(t).toISOString();
+/** The day's Daily Draft pool (Eastern) at a moment. */
+const dailyPoolAt = (t: number) => dailyTheme(new Date(t)).theme.id;
 const MIN = 60_000;
 
 const activity = (admin: TestPlayer, query: string) => GET(getAs(`/api/admin/activity?${query}`, admin));
@@ -38,7 +41,9 @@ test("an admin gets the saved games older than the cursor, newest first, each wi
   const tag = uniqueTag();
   const admin = await newAdmin(`Admin ${tag}`);
   const person = await newPlayer(`Person ${tag}`);
-  const at = +quietMoment();
+  // A day whose Daily Draft isn't Modern Day, so the Standard game below isn't that day's Daily Draft.
+  let at = +quietMoment();
+  while (dailyPoolAt(at) === "modern-day") at = +quietMoment();
   const [cpuGame, adminGame, h2hGame] = await addGames([
     {
       user_id: person.id,
@@ -75,6 +80,7 @@ test("an admin gets the saved games older than the cursor, newest first, each wi
       oppRating: 79,
       ratingChange: -12,
       weekly: false,
+      daily: false,
     },
     {
       id: adminGame,
@@ -92,6 +98,7 @@ test("an admin gets the saved games older than the cursor, newest first, each wi
       oppRating: 78,
       ratingChange: null,
       weekly: true,
+      daily: false,
     },
     {
       id: h2hGame,
@@ -109,11 +116,35 @@ test("an admin gets the saved games older than the cursor, newest first, each wi
       oppRating: 78,
       ratingChange: null,
       weekly: false,
+      daily: false,
     },
   ]);
   assert.deepEqual(
     games.slice(0, 3).map((g) => Date.parse(g.at)),
     [at, at - MIN, at - 2 * MIN],
+  );
+});
+
+test("a Standard game on that day's Daily Draft pool is marked daily; a weekly or other-mode game on it isn't", async () => {
+  const admin = await newAdmin();
+  const person = await newPlayer(`Person ${uniqueTag()}`);
+  const at = +quietMoment();
+  const pool = dailyPoolAt(at);
+  const [daily, weekly, blacktop] = await addGames([
+    { user_id: person.id, played_at: iso(at), mode: "cpu", category: pool },
+    { user_id: person.id, played_at: iso(at - MIN), mode: "cpu", category: pool, challenge_week: "2001-W05" },
+    { user_id: person.id, played_at: iso(at - 2 * MIN), mode: "blacktop", category: pool },
+  ]);
+
+  const { games } = await page(await activity(admin, `before=${iso(at + 1)}`));
+
+  assert.deepEqual(
+    games.slice(0, 3).map((g) => [g.id, g.daily]),
+    [
+      [daily, true],
+      [weekly, false],
+      [blacktop, false],
+    ],
   );
 });
 

@@ -35,6 +35,14 @@ export const COINS = {
   MONTHLY_MISSION_COMPLETE: 500,
   ALL_MONTHLY_MISSIONS_BONUS: 1000, // Extra bonus for completing all 3 monthly
 
+  // Invite links: when a friend you invited finishes their first game, you get
+  // REFERRAL_REWARD and they get REFERRAL_WELCOME. Paid for at most
+  // MAX_PAID_REFERRALS friends, and only for accounts under REFERRAL_WINDOW_DAYS old.
+  REFERRAL_REWARD: 300,
+  REFERRAL_WELCOME: 200,
+  MAX_PAID_REFERRALS: 10,
+  REFERRAL_WINDOW_DAYS: 7,
+
   // Streaks
   STREAK_DAY: 25, // Per day of streak maintained
   GAUNTLET_LEVEL: 100, // Gauntlet: each level cleared (every 5 rounds won in a row, and every 5 Legend rounds after)
@@ -70,9 +78,9 @@ export const COINS = {
   FRANCHISE_QUARTERFINAL: 300,
 } as const;
 
-/** What the Daily Draft board pays, 1st to 5th (the day after; AI GMs' places aren't paid). */
+/** What the Daily Draft board pays, 1st to 5th (the day after). */
 export const DAILY_PRIZES = [COINS.DAILY_1ST, COINS.DAILY_2ND, COINS.DAILY_3RD, COINS.DAILY_4TH, COINS.DAILY_5TH];
-/** What the Weekly Challenge board pays, 1st to 5th (when the week ends; AI GMs' places aren't paid). */
+/** What the Weekly Challenge board pays, 1st to 5th (when the week ends). */
 export const CHALLENGE_PRIZES = [
   COINS.CHALLENGE_1ST,
   COINS.CHALLENGE_2ND,
@@ -87,6 +95,18 @@ export const groupPlaceCoins = (place: number) => (place === 1 ? COINS.CPU_WIN :
 export const GROUP_PRIZES = [
   { label: "1st", coins: COINS.CPU_WIN },
   { label: "Everyone else", coins: COINS.CPU_LOSS },
+];
+
+/** The Cut pays by survival instead: this much for every round you're still in after... */
+export const CUT_ROUND_COINS = 25;
+/** ...and this on top for the last GM standing. */
+export const CUT_WIN_COINS = 100;
+export const cutCoins = (roundsSurvived: number, won: boolean) =>
+  CUT_ROUND_COINS * Math.max(0, roundsSurvived) + (won ? CUT_WIN_COINS : 0);
+/** The same, as a board's prize list. */
+export const CUT_PRIZES = [
+  { label: "Each round survived", coins: CUT_ROUND_COINS },
+  { label: "Last one standing, on top", coins: CUT_WIN_COINS },
 ];
 
 // ── Pool costs by tier ─────────────────────────────────────────────

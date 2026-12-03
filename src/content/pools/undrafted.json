@@ -1,142 +1,2996 @@
 [
   {
-    "entryId": "ben-wallace-pistons-undrafted",
+    "entryId": "connie-hawkins-pipers-1968-undrafted",
+    "playerId": 145,
+    "name": "Connie Hawkins",
+    "number": 42,
+    "positions": [
+      "C",
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Pipers",
+    "teams": [
+      "Pipers",
+      "Suns",
+      "Lakers",
+      "Hawks"
+    ],
+    "rating": 94,
+    "accolades": [
+      "Champion",
+      "ABA MVP",
+      "All-ABA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1968
+  },
+  {
+    "entryId": "ben-wallace-pistons-2004-undrafted",
     "playerId": 54,
     "name": "Ben Wallace",
     "number": 3,
-    "positions": ["C", "PF"],
-    "era": "1990s-2000s",
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1990s-2010s",
     "team": "Pistons",
-    "teams": ["Pistons"],
-    "rating": 80,
-    "accolades": ["4x DPOY", "Champion", "4x All-Star", "Undrafted"],
+    "teams": [
+      "Pistons",
+      "Bullets",
+      "Wizards",
+      "Magic",
+      "Bulls",
+      "Cavaliers"
+    ],
+    "rating": 93,
+    "accolades": [
+      "Champion",
+      "2x DPOY",
+      "3x All-NBA"
+    ],
     "country": "USA",
-    "rings": 1
+    "rings": 1,
+    "draftYear": null,
+    "season": 2004
   },
   {
-    "entryId": "brad-miller-hornets-undrafted",
+    "entryId": "ben-wallace-pistons-2003-undrafted",
+    "playerId": 54,
+    "name": "Ben Wallace",
+    "number": 3,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1990s-2010s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Bullets",
+      "Wizards",
+      "Magic",
+      "Bulls",
+      "Cavaliers"
+    ],
+    "rating": 93,
+    "accolades": [
+      "2x DPOY",
+      "2x All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2003
+  },
+  {
+    "entryId": "connie-hawkins-pipers-1969-undrafted",
+    "playerId": 145,
+    "name": "Connie Hawkins",
+    "number": 42,
+    "positions": [
+      "C",
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Pipers",
+    "teams": [
+      "Pipers",
+      "Suns",
+      "Lakers",
+      "Hawks"
+    ],
+    "rating": 91,
+    "accolades": [
+      "Champion",
+      "ABA MVP",
+      "2x All-ABA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1969
+  },
+  {
+    "entryId": "brad-miller-kings-2004-undrafted",
     "playerId": 504,
     "name": "Brad Miller",
     "number": 52,
-    "positions": ["C", "PF"],
+    "positions": [
+      "PF",
+      "C"
+    ],
     "era": "1990s-2010s",
-    "team": "Hornets",
-    "teams": ["Hornets", "Bulls", "Pacers", "Kings"],
-    "rating": 79,
-    "accolades": ["2x All-Star", "Passing center", "Undrafted"],
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Hornets",
+      "Bulls",
+      "Pacers",
+      "Rockets",
+      "Timberwolves"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x All-Star"
+    ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "draftYear": null,
+    "season": 2004
   },
   {
-    "entryId": "john-starks-knicks-undrafted",
+    "entryId": "darrell-armstrong-magic-1999-undrafted",
+    "playerId": 1124,
+    "name": "Darrell Armstrong",
+    "number": 10,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Hornets",
+      "Mavericks",
+      "Pacers",
+      "Nets"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Sixth Man of the Year",
+      "Most Improved"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1999
+  },
+  {
+    "entryId": "john-starks-knicks-1994-undrafted",
     "playerId": 467,
     "name": "John Starks",
     "number": 3,
-    "positions": ["SG", "PG"],
-    "era": "1990s-2000s",
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1980s-2000s",
     "team": "Knicks",
-    "teams": ["Warriors", "Knicks", "Bulls", "Jazz"],
-    "rating": 78,
-    "accolades": ["All-Star", "6th Man of the Year", "Undrafted"],
+    "teams": [
+      "Knicks",
+      "Warriors",
+      "Jazz"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Star",
+      "All-Defense"
+    ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "draftYear": null,
+    "season": 1994
   },
   {
-    "entryId": "fred-vanvleet-raptors-undrafted",
+    "entryId": "bo-outlaw-magic-2001-undrafted",
+    "playerId": 4233,
+    "name": "Bo Outlaw",
+    "number": 45,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Clippers",
+      "Suns",
+      "Grizzlies"
+    ],
+    "rating": 88,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2001
+  },
+  {
+    "entryId": "bo-outlaw-magic-2000-undrafted",
+    "playerId": 4233,
+    "name": "Bo Outlaw",
+    "number": 45,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Clippers",
+      "Suns",
+      "Grizzlies"
+    ],
+    "rating": 88,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2000
+  },
+  {
+    "entryId": "brad-miller-kings-2005-undrafted",
+    "playerId": 504,
+    "name": "Brad Miller",
+    "number": 52,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1990s-2010s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Hornets",
+      "Bulls",
+      "Pacers",
+      "Rockets",
+      "Timberwolves"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2005
+  },
+  {
+    "entryId": "darrell-armstrong-magic-2001-undrafted",
+    "playerId": 1124,
+    "name": "Darrell Armstrong",
+    "number": 10,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Hornets",
+      "Mavericks",
+      "Pacers",
+      "Nets"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Sixth Man of the Year",
+      "Most Improved"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2001
+  },
+  {
+    "entryId": "fred-vanvleet-raptors-2022-undrafted",
     "playerId": 147,
     "name": "Fred VanVleet",
-    "number": 5,
-    "positions": ["PG"],
+    "number": 23,
+    "positions": [
+      "PG",
+      "SG"
+    ],
     "era": "2010s-2020s",
     "team": "Raptors",
-    "teams": ["Raptors", "Rockets"],
-    "rating": 77,
-    "accolades": ["Champion", "All-Star", "Undrafted"],
+    "teams": [
+      "Raptors",
+      "Rockets"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Champion",
+      "All-Star"
+    ],
     "country": "USA",
-    "rings": 1
+    "rings": 1,
+    "draftYear": null,
+    "season": 2022
   },
   {
-    "entryId": "avery-johnson-spurs-undrafted",
-    "playerId": 567,
-    "name": "Avery Johnson",
-    "number": 6,
-    "positions": ["PG"],
-    "era": "1990s-2000s",
-    "team": "Spurs",
-    "teams": ["SuperSonics", "Nuggets", "Spurs", "Mavericks", "Warriors"],
-    "rating": 76,
-    "accolades": ["Champion", "Undrafted floor general"],
-    "country": "USA",
-    "rings": 1
-  },
-  {
-    "entryId": "mitchell-robinson-knicks-undrafted",
-    "playerId": 395,
-    "name": "Mitchell Robinson",
-    "number": 23,
-    "positions": ["C"],
-    "era": "2020s",
+    "entryId": "john-starks-knicks-1993-undrafted",
+    "playerId": 467,
+    "name": "John Starks",
+    "number": 3,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1980s-2000s",
     "team": "Knicks",
-    "teams": ["Knicks"],
-    "rating": 75,
-    "accolades": ["Shot-blocking machine", "Lob threat", "Undrafted"],
+    "teams": [
+      "Knicks",
+      "Warriors",
+      "Jazz"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Defense"
+    ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "draftYear": null,
+    "season": 1993
   },
   {
-    "entryId": "bruce-bowen-spurs-undrafted",
+    "entryId": "neil-johnston-warriors-1956-undrafted",
+    "playerId": 3150,
+    "name": "Neil Johnston",
+    "number": 6,
+    "positions": [
+      "C"
+    ],
+    "era": "1950s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Champion",
+      "3x Scoring Champ",
+      "4x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1956
+  },
+  {
+    "entryId": "neil-johnston-warriors-1955-undrafted",
+    "playerId": 3150,
+    "name": "Neil Johnston",
+    "number": 6,
+    "positions": [
+      "C"
+    ],
+    "era": "1950s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 88,
+    "accolades": [
+      "3x Scoring Champ",
+      "3x All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1955
+  },
+  {
+    "entryId": "robert-covington-76ers-2018-undrafted",
+    "playerId": 1861,
+    "name": "Robert Covington",
+    "number": 33,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Rockets",
+      "Timberwolves",
+      "Trail Blazers",
+      "Clippers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2018
+  },
+  {
+    "entryId": "bruce-bowen-spurs-2006-undrafted",
     "playerId": 111,
     "name": "Bruce Bowen",
     "number": 12,
-    "positions": ["SF"],
+    "positions": [
+      "SF"
+    ],
     "era": "1990s-2000s",
     "team": "Spurs",
-    "teams": ["Spurs"],
-    "rating": 74,
-    "accolades": ["3x Champion", "5x All-Defense", "Undrafted"],
+    "teams": [
+      "Spurs",
+      "Heat",
+      "Celtics"
+    ],
+    "rating": 87,
+    "accolades": [
+      "2x Champion",
+      "6x All-Defense"
+    ],
     "country": "USA",
-    "rings": 3
+    "rings": 2,
+    "draftYear": null,
+    "season": 2006
   },
   {
-    "entryId": "kent-bazemore-warriors-undrafted",
-    "playerId": 539,
-    "name": "Kent Bazemore",
-    "number": 24,
-    "positions": ["SG", "SF"],
-    "era": "2010s",
-    "team": "Warriors",
-    "teams": ["Warriors", "Hawks", "Trail Blazers", "Kings", "Lakers"],
-    "rating": 73,
-    "accolades": ["Undrafted hustle player", "Bench energy"],
+    "entryId": "bruce-bowen-spurs-2005-undrafted",
+    "playerId": 111,
+    "name": "Bruce Bowen",
+    "number": 12,
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Heat",
+      "Celtics"
+    ],
+    "rating": 87,
+    "accolades": [
+      "2x Champion",
+      "5x All-Defense"
+    ],
     "country": "USA",
-    "rings": 0
+    "rings": 2,
+    "draftYear": null,
+    "season": 2005
   },
   {
-    "entryId": "udonis-haslem-heat-undrafted",
-    "playerId": 404,
-    "name": "Udonis Haslem",
-    "number": 40,
-    "positions": ["PF", "C"],
-    "era": "2000s-2020s",
+    "entryId": "fred-vanvleet-raptors-2021-undrafted",
+    "playerId": 147,
+    "name": "Fred VanVleet",
+    "number": 23,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Rockets"
+    ],
+    "rating": 87,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2021
+  },
+  {
+    "entryId": "wesley-matthews-trail-blazers-2015-undrafted",
+    "playerId": 3718,
+    "name": "Wesley Matthews",
+    "number": 2,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Jazz",
+      "Mavericks",
+      "Bucks",
+      "Lakers",
+      "Hawks"
+    ],
+    "rating": 87,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2015
+  },
+  {
+    "entryId": "alex-caruso-bulls-2024-undrafted",
+    "playerId": 295,
+    "name": "Alex Caruso",
+    "number": 6,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Lakers",
+      "Thunder"
+    ],
+    "rating": 86,
+    "accolades": [
+      "Champion",
+      "2x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2024
+  },
+  {
+    "entryId": "damon-jones-heat-2005-undrafted",
+    "playerId": 3181,
+    "name": "Damon Jones",
+    "number": 19,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
     "team": "Heat",
-    "teams": ["Heat"],
-    "rating": 72,
-    "accolades": ["3x Champion", "Heat lifer", "Undrafted"],
+    "teams": [
+      "Heat",
+      "Celtics",
+      "Mavericks",
+      "Grizzlies",
+      "Pistons",
+      "Kings",
+      "Bucks",
+      "Cavaliers"
+    ],
+    "rating": 86,
+    "accolades": [],
     "country": "USA",
-    "rings": 3
+    "rings": 0,
+    "draftYear": null,
+    "season": 2005
   },
   {
-    "entryId": "tj-mcconnell-sixers-undrafted",
+    "entryId": "joe-ingles-jazz-2021-undrafted",
+    "playerId": 455,
+    "name": "Joe Ingles",
+    "number": 2,
+    "positions": [
+      "SF",
+      "PF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Bucks",
+      "Magic",
+      "Timberwolves"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "Australia",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2021
+  },
+  {
+    "entryId": "joe-ingles-jazz-2018-undrafted",
+    "playerId": 455,
+    "name": "Joe Ingles",
+    "number": 2,
+    "positions": [
+      "SF",
+      "PF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Bucks",
+      "Magic",
+      "Timberwolves"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "Australia",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2018
+  },
+  {
+    "entryId": "jos-calder-n-raptors-2008-undrafted",
+    "playerId": 1617,
+    "name": "José Calderón",
+    "number": 8,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Mavericks",
+      "Knicks",
+      "Hawks",
+      "Cavaliers",
+      "Pistons"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "Spain",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2008
+  },
+  {
+    "entryId": "julian-champagnie-spurs-2026-undrafted",
+    "playerId": 595,
+    "name": "Julian Champagnie",
+    "number": 30,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "alex-caruso-thunder-2025-undrafted",
+    "playerId": 295,
+    "name": "Alex Caruso",
+    "number": 9,
+    "positions": [
+      "SG",
+      "PG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Thunder",
+    "teams": [
+      "Thunder",
+      "Lakers",
+      "Bulls"
+    ],
+    "rating": 85,
+    "accolades": [
+      "2x Champion",
+      "2x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 2025
+  },
+  {
+    "entryId": "austin-reaves-lakers-2027-undrafted",
+    "playerId": 285,
+    "name": "Austin Reaves",
+    "number": 15,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2027
+  },
+  {
+    "entryId": "austin-reaves-lakers-2026-undrafted",
+    "playerId": 285,
+    "name": "Austin Reaves",
+    "number": 15,
+    "positions": [
+      "SG",
+      "SF",
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "avery-johnson-spurs-1996-undrafted",
+    "playerId": 521,
+    "name": "Avery Johnson",
+    "number": 6,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "SuperSonics",
+      "Rockets",
+      "Warriors",
+      "Nuggets",
+      "Mavericks"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1996
+  },
+  {
+    "entryId": "avery-johnson-spurs-1995-undrafted",
+    "playerId": 521,
+    "name": "Avery Johnson",
+    "number": 6,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "SuperSonics",
+      "Rockets",
+      "Warriors",
+      "Nuggets",
+      "Mavericks"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1995
+  },
+  {
+    "entryId": "christian-wood-pistons-2020-undrafted",
+    "playerId": 5733,
+    "name": "Christian Wood",
+    "number": 35,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "76ers",
+      "Hornets",
+      "Pelicans",
+      "Rockets",
+      "Mavericks",
+      "Lakers"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "chuck-hayes-rockets-2011-undrafted",
+    "playerId": 2782,
+    "name": "Chuck Hayes",
+    "number": 44,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Kings",
+      "Raptors"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2011
+  },
+  {
+    "entryId": "collin-gillespie-suns-2026-undrafted",
+    "playerId": 2498,
+    "name": "Collin Gillespie",
+    "number": 12,
+    "positions": [
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Nuggets"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "david-wesley-hornets-1999-undrafted",
+    "playerId": 5531,
+    "name": "David Wesley",
+    "number": 4,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Nets",
+      "Celtics",
+      "Rockets",
+      "Cavaliers"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1999
+  },
+  {
+    "entryId": "duncan-robinson-heat-2020-undrafted",
+    "playerId": 562,
+    "name": "Duncan Robinson",
+    "number": 55,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Pistons"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "jamario-moon-raptors-2008-undrafted",
+    "playerId": 3963,
+    "name": "Jamario Moon",
+    "number": 33,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Cavaliers",
+      "Bobcats"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2008
+  },
+  {
+    "entryId": "jos-calder-n-raptors-2009-undrafted",
+    "playerId": 1617,
+    "name": "José Calderón",
+    "number": 8,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Mavericks",
+      "Knicks",
+      "Hawks",
+      "Cavaliers",
+      "Pistons"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "Spain",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2009
+  },
+  {
+    "entryId": "julian-champagnie-spurs-2027-undrafted",
+    "playerId": 595,
+    "name": "Julian Champagnie",
+    "number": 30,
+    "positions": [
+      "SF",
+      "PF",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2027
+  },
+  {
+    "entryId": "royce-o-neale-jazz-2021-undrafted",
+    "playerId": 642,
+    "name": "Royce O'Neale",
+    "number": 23,
+    "positions": [
+      "SF",
+      "SG",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Nets",
+      "Suns",
+      "Hornets"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2021
+  },
+  {
+    "entryId": "slick-watts-supersonics-1976-undrafted",
+    "playerId": 5496,
+    "name": "Slick Watts",
+    "number": 13,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Jazz",
+      "Rockets"
+    ],
+    "rating": 85,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1976
+  },
+  {
+    "entryId": "wesley-matthews-trail-blazers-2014-undrafted",
+    "playerId": 3718,
+    "name": "Wesley Matthews",
+    "number": 2,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Jazz",
+      "Mavericks",
+      "Bucks",
+      "Lakers",
+      "Hawks"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2014
+  },
+  {
+    "entryId": "al-cervi-nationals-1950-undrafted",
+    "playerId": 1697,
+    "name": "Al Cervi",
+    "number": 15,
+    "positions": [
+      "PG"
+    ],
+    "era": "1950s",
+    "team": "Nationals",
+    "teams": [
+      "Nationals"
+    ],
+    "rating": 84,
+    "accolades": [
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1950
+  },
+  {
+    "entryId": "chris-boucher-raptors-2021-undrafted",
+    "playerId": 1393,
+    "name": "Chris Boucher",
+    "number": 25,
+    "positions": [
+      "C",
+      "PF",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Warriors",
+      "Celtics"
+    ],
+    "rating": 84,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "Saint Lucia",
+    "rings": 2,
+    "draftYear": null,
+    "season": 2021
+  },
+  {
+    "entryId": "christian-wood-rockets-2021-undrafted",
+    "playerId": 5733,
+    "name": "Christian Wood",
+    "number": 35,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "76ers",
+      "Hornets",
+      "Pelicans",
+      "Pistons",
+      "Mavericks",
+      "Lakers"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2021
+  },
+  {
+    "entryId": "collin-gillespie-suns-2027-undrafted",
+    "playerId": 2498,
+    "name": "Collin Gillespie",
+    "number": 12,
+    "positions": [
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Nuggets"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2027
+  },
+  {
+    "entryId": "david-wesley-celtics-1996-undrafted",
+    "playerId": 5531,
+    "name": "David Wesley",
+    "number": 4,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Nets",
+      "Hornets",
+      "Rockets",
+      "Cavaliers"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1996
+  },
+  {
+    "entryId": "dorian-finney-smith-mavericks-2022-undrafted",
+    "playerId": 561,
+    "name": "Dorian Finney-Smith",
+    "number": 10,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Nets",
+      "Lakers",
+      "Rockets",
+      "Hawks"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "frankie-brian-packers-1950-undrafted",
+    "playerId": 1456,
+    "name": "Frankie Brian",
+    "number": 8,
+    "positions": [
+      "SG"
+    ],
+    "era": "1950s",
+    "team": "Packers",
+    "teams": [
+      "Packers",
+      "Blackhawks",
+      "Pistons"
+    ],
+    "rating": 84,
+    "accolades": [
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1950
+  },
+  {
+    "entryId": "jamario-moon-raptors-2009-undrafted",
+    "playerId": 3963,
+    "name": "Jamario Moon",
+    "number": 33,
+    "positions": [
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Cavaliers",
+      "Bobcats"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2009
+  },
+  {
+    "entryId": "jeremy-lin-knicks-2012-undrafted",
+    "playerId": 3542,
+    "name": "Jeremy Lin",
+    "number": 17,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Warriors",
+      "Rockets",
+      "Lakers",
+      "Hornets",
+      "Nets",
+      "Hawks"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2012
+  },
+  {
+    "entryId": "luguentz-dort-thunder-2025-undrafted",
+    "playerId": 606,
+    "name": "Luguentz Dort",
+    "number": 5,
+    "positions": [
+      "SF",
+      "PF",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Thunder",
+    "teams": [
+      "Thunder",
+      "Hawks"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Champion",
+      "All-Defense"
+    ],
+    "country": "Canada",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2025
+  },
+  {
+    "entryId": "mike-james-raptors-2006-undrafted",
+    "playerId": 3058,
+    "name": "Mike James",
+    "number": 13,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Heat",
+      "Celtics",
+      "Rockets",
+      "Timberwolves",
+      "Hornets",
+      "Wizards",
+      "Bulls",
+      "Mavericks"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2006
+  },
+  {
+    "entryId": "naz-reid-timberwolves-2025-undrafted",
+    "playerId": 300,
+    "name": "Naz Reid",
+    "number": 11,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Hornets"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Sixth Man of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2025
+  },
+  {
+    "entryId": "chris-andersen-nuggets-2010-undrafted",
+    "playerId": 1080,
+    "name": "Chris Andersen",
+    "number": 11,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Hornets",
+      "Heat",
+      "Grizzlies",
+      "Cavaliers"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2010
+  },
+  {
+    "entryId": "don-otten-blackhawks-1950-undrafted",
+    "playerId": 4230,
+    "name": "Don Otten",
+    "number": 15,
+    "positions": [
+      "C"
+    ],
+    "era": "1950s",
+    "team": "Blackhawks",
+    "teams": [
+      "Blackhawks",
+      "Pistons",
+      "Hawks"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1950
+  },
+  {
+    "entryId": "john-hargis-packers-1950-undrafted",
+    "playerId": 2726,
+    "name": "John Hargis",
+    "number": 6,
+    "positions": [
+      "SF"
+    ],
+    "era": "1950s",
+    "team": "Packers",
+    "teams": [
+      "Packers",
+      "Pistons"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1950
+  },
+  {
+    "entryId": "luke-kornet-celtics-2025-undrafted",
+    "playerId": 3379,
+    "name": "Luke Kornet",
+    "number": 40,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Knicks",
+      "Bulls",
+      "Spurs"
+    ],
+    "rating": 83,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2025
+  },
+  {
+    "entryId": "mike-james-rockets-2005-undrafted",
+    "playerId": 3058,
+    "name": "Mike James",
+    "number": 13,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Heat",
+      "Celtics",
+      "Raptors",
+      "Timberwolves",
+      "Hornets",
+      "Wizards",
+      "Bulls",
+      "Mavericks"
+    ],
+    "rating": 83,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2005
+  },
+  {
+    "entryId": "naz-reid-timberwolves-2024-undrafted",
+    "playerId": 300,
+    "name": "Naz Reid",
+    "number": 11,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Hornets"
+    ],
+    "rating": 83,
+    "accolades": [
+      "Sixth Man of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2024
+  },
+  {
+    "entryId": "raja-bell-suns-2007-undrafted",
+    "playerId": 1275,
+    "name": "Raja Bell",
+    "number": 19,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "76ers",
+      "Mavericks",
+      "Jazz",
+      "Bobcats"
+    ],
+    "rating": 83,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "U.S. Virgin Islands",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2007
+  },
+  {
+    "entryId": "raja-bell-suns-2006-undrafted",
+    "playerId": 1275,
+    "name": "Raja Bell",
+    "number": 19,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "76ers",
+      "Mavericks",
+      "Jazz",
+      "Bobcats"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "U.S. Virgin Islands",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2006
+  },
+  {
+    "entryId": "seth-curry-mavericks-2017-undrafted",
+    "playerId": 1917,
+    "name": "Seth Curry",
+    "number": 30,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Cavaliers",
+      "Suns",
+      "Kings",
+      "Trail Blazers",
+      "76ers",
+      "Nets",
+      "Hornets",
+      "Warriors"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2017
+  },
+  {
+    "entryId": "tim-legler-bullets-1996-undrafted",
+    "playerId": 3504,
+    "name": "Tim Legler",
+    "number": 23,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Suns",
+      "Nuggets",
+      "Mavericks",
+      "Warriors",
+      "Wizards"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1996
+  },
+  {
+    "entryId": "tyler-johnson-heat-2017-undrafted",
+    "playerId": 3166,
+    "name": "Tyler Johnson",
+    "number": 8,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Nets",
+      "76ers"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2017
+  },
+  {
+    "entryId": "tyrone-nesby-clippers-1999-undrafted",
+    "playerId": 4094,
+    "name": "Tyrone Nesby",
+    "number": 8,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Wizards"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1999
+  },
+  {
+    "entryId": "adrian-griffin-mavericks-2006-undrafted",
+    "playerId": 2620,
+    "name": "Adrian Griffin",
+    "number": 44,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Celtics",
+      "Rockets",
+      "Bulls"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2006
+  },
+  {
+    "entryId": "anthony-morrow-thunder-2015-undrafted",
+    "playerId": 4000,
+    "name": "Anthony Morrow",
+    "number": 2,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Thunder",
+    "teams": [
+      "Thunder",
+      "Warriors",
+      "Nets",
+      "Hawks",
+      "Pelicans"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2015
+  },
+  {
+    "entryId": "chris-childs-nets-1996-undrafted",
+    "playerId": 1719,
+    "name": "Chris Childs",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Knicks",
+      "Raptors"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1996
+  },
+  {
+    "entryId": "daniel-theis-celtics-2020-undrafted",
+    "playerId": 5199,
+    "name": "Daniel Theis",
+    "number": 27,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Pacers",
+      "Clippers",
+      "Pelicans"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "Germany",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "duncan-robinson-pistons-2027-undrafted",
+    "playerId": 562,
+    "name": "Duncan Robinson",
+    "number": 55,
+    "positions": [
+      "SF",
+      "PF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Heat"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2027
+  },
+  {
+    "entryId": "erick-strickland-mavericks-2000-undrafted",
+    "playerId": 5109,
+    "name": "Erick Strickland",
+    "number": 20,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Grizzlies",
+      "Celtics",
+      "Pacers",
+      "Bucks"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2000
+  },
+  {
+    "entryId": "frankie-brian-blackhawks-1951-undrafted",
+    "playerId": 1456,
+    "name": "Frankie Brian",
+    "number": 13,
+    "positions": [
+      "SG"
+    ],
+    "era": "1950s",
+    "team": "Blackhawks",
+    "teams": [
+      "Blackhawks",
+      "Packers",
+      "Pistons"
+    ],
+    "rating": 82,
+    "accolades": [
+      "2x All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1951
+  },
+  {
+    "entryId": "gary-payton-ii-warriors-2022-undrafted",
+    "playerId": 566,
+    "name": "Gary Payton II",
+    "number": 0,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Bucks",
+      "Lakers",
+      "Wizards",
+      "Trail Blazers"
+    ],
+    "rating": 82,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "jordan-goodwin-suns-2027-undrafted",
+    "playerId": 2533,
+    "name": "Jordan Goodwin",
+    "number": 23,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Wizards",
+      "Lakers"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2027
+  },
+  {
+    "entryId": "keon-ellis-kings-2025-undrafted",
+    "playerId": 2216,
+    "name": "Keon Ellis",
+    "number": 23,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Cavaliers",
+      "Nets"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2025
+  },
+  {
+    "entryId": "luke-kornet-spurs-2026-undrafted",
+    "playerId": 3379,
+    "name": "Luke Kornet",
+    "number": 7,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Knicks",
+      "Bulls",
+      "Celtics"
+    ],
+    "rating": 82,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "robert-pack-bullets-1996-undrafted",
+    "playerId": 476,
+    "name": "Robert Pack",
+    "number": 14,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Trail Blazers",
+      "Nuggets",
+      "Nets",
+      "Mavericks",
+      "Timberwolves",
+      "Hornets"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1996
+  },
+  {
+    "entryId": "royce-o-neale-jazz-2020-undrafted",
+    "playerId": 642,
+    "name": "Royce O'Neale",
+    "number": 23,
+    "positions": [
+      "SF",
+      "SG",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Nets",
+      "Suns",
+      "Hornets"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "seth-curry-76ers-2021-undrafted",
+    "playerId": 1917,
+    "name": "Seth Curry",
+    "number": 31,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Cavaliers",
+      "Suns",
+      "Kings",
+      "Mavericks",
+      "Trail Blazers",
+      "Nets",
+      "Hornets",
+      "Warriors"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2021
+  },
+  {
+    "entryId": "slick-watts-supersonics-1977-undrafted",
+    "playerId": 5496,
+    "name": "Slick Watts",
+    "number": 13,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Jazz",
+      "Rockets"
+    ],
+    "rating": 82,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1977
+  },
+  {
+    "entryId": "t-j-mcconnell-pacers-2024-undrafted",
     "playerId": 459,
     "name": "T.J. McConnell",
     "number": 9,
-    "positions": ["PG"],
+    "positions": [
+      "PG"
+    ],
     "era": "2010s-2020s",
-    "team": "76ers",
-    "teams": ["76ers", "Pacers"],
-    "rating": 72,
-    "accolades": ["Undrafted hustler", "Triple-double off bench", "Steals machine"],
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "76ers"
+    ],
+    "rating": 82,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "draftYear": null,
+    "season": 2024
+  },
+  {
+    "entryId": "t-j-mcconnell-pacers-2021-undrafted",
+    "playerId": 459,
+    "name": "T.J. McConnell",
+    "number": 9,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "76ers"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2021
+  },
+  {
+    "entryId": "timofey-mozgov-cavaliers-2015-undrafted",
+    "playerId": 4012,
+    "name": "Timofey Mozgov",
+    "number": 20,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Knicks",
+      "Nuggets",
+      "Lakers",
+      "Nets"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "Russia",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2015
+  },
+  {
+    "entryId": "udonis-haslem-heat-2006-undrafted",
+    "playerId": 404,
+    "name": "Udonis Haslem",
+    "number": 40,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2000s-2020s",
+    "team": "Heat",
+    "teams": [
+      "Heat"
+    ],
+    "rating": 82,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2006
+  },
+  {
+    "entryId": "udonis-haslem-heat-2005-undrafted",
+    "playerId": 404,
+    "name": "Udonis Haslem",
+    "number": 40,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2000s-2020s",
+    "team": "Heat",
+    "teams": [
+      "Heat"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2005
+  },
+  {
+    "entryId": "andr-s-nocioni-bulls-2006-undrafted",
+    "playerId": 4129,
+    "name": "Andrés Nocioni",
+    "number": 5,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Kings",
+      "76ers"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "Argentina",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2006
+  },
+  {
+    "entryId": "chris-andersen-hornets-2005-undrafted",
+    "playerId": 1080,
+    "name": "Chris Andersen",
+    "number": 12,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Nuggets",
+      "Heat",
+      "Grizzlies",
+      "Cavaliers"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2005
+  },
+  {
+    "entryId": "chris-childs-knicks-1997-undrafted",
+    "playerId": 1719,
+    "name": "Chris Childs",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Nets",
+      "Raptors"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1997
+  },
+  {
+    "entryId": "dorian-finney-smith-mavericks-2021-undrafted",
+    "playerId": 561,
+    "name": "Dorian Finney-Smith",
+    "number": 10,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Nets",
+      "Lakers",
+      "Rockets",
+      "Hawks"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2021
+  },
+  {
+    "entryId": "ed-stanczak-packers-1950-undrafted",
+    "playerId": 5059,
+    "name": "Ed Stanczak",
+    "number": 10,
+    "positions": [
+      "SF"
+    ],
+    "era": "1950s",
+    "team": "Packers",
+    "teams": [
+      "Packers",
+      "Celtics"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1950
+  },
+  {
+    "entryId": "george-ratkovicz-nationals-1951-undrafted",
+    "playerId": 4508,
+    "name": "George Ratkovicz",
+    "number": 6,
+    "positions": [
+      "PF"
+    ],
+    "era": "1950s",
+    "team": "Nationals",
+    "teams": [
+      "Nationals",
+      "Hawks"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1951
+  },
+  {
+    "entryId": "george-ratkovicz-nationals-1950-undrafted",
+    "playerId": 4508,
+    "name": "George Ratkovicz",
+    "number": 6,
+    "positions": [
+      "PF"
+    ],
+    "era": "1950s",
+    "team": "Nationals",
+    "teams": [
+      "Nationals",
+      "Hawks"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1950
+  },
+  {
+    "entryId": "j-j-barea-mavericks-2018-undrafted",
+    "playerId": 1194,
+    "name": "J.J. Barea",
+    "number": 5,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Timberwolves"
+    ],
+    "rating": 81,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "Puerto Rico",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2018
+  },
+  {
+    "entryId": "jeremy-lin-nets-2017-undrafted",
+    "playerId": 3542,
+    "name": "Jeremy Lin",
+    "number": 7,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Warriors",
+      "Knicks",
+      "Rockets",
+      "Lakers",
+      "Hornets",
+      "Hawks"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2017
+  },
+  {
+    "entryId": "jordan-goodwin-suns-2026-undrafted",
+    "playerId": 2533,
+    "name": "Jordan Goodwin",
+    "number": 23,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Wizards",
+      "Lakers"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "robert-pack-nuggets-1995-undrafted",
+    "playerId": 476,
+    "name": "Robert Pack",
+    "number": 14,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Trail Blazers",
+      "Bullets",
+      "Nets",
+      "Mavericks",
+      "Timberwolves",
+      "Hornets"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1995
+  },
+  {
+    "entryId": "sam-hauser-celtics-2024-undrafted",
+    "playerId": 646,
+    "name": "Sam Hauser",
+    "number": 30,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 81,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2024
+  },
+  {
+    "entryId": "art-williams-celtics-1972-undrafted",
+    "playerId": 5603,
+    "name": "Art Williams",
+    "number": 7,
+    "positions": [
+      "PG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Rockets",
+      "Conquistadors"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1972
+  },
+  {
+    "entryId": "caleb-martin-heat-2023-undrafted",
+    "playerId": 533,
+    "name": "Caleb Martin",
+    "number": 16,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Hornets",
+      "76ers",
+      "Mavericks"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2023
+  },
+  {
+    "entryId": "earl-boykins-nuggets-2004-undrafted",
+    "playerId": 1411,
+    "name": "Earl Boykins",
+    "number": 11,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Nets",
+      "Cavaliers",
+      "Clippers",
+      "Warriors",
+      "Bobcats",
+      "Wizards",
+      "Bucks",
+      "Rockets"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2004
+  },
+  {
+    "entryId": "gustavo-ay-n-hornets-2012-undrafted",
+    "playerId": 1153,
+    "name": "Gustavo Ayón",
+    "number": 15,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Magic",
+      "Hawks"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "Mexico",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2012
+  },
+  {
+    "entryId": "ime-udoka-trail-blazers-2007-undrafted",
+    "playerId": 5345,
+    "name": "Ime Udoka",
+    "number": 5,
+    "positions": [
+      "SF",
+      "SG",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Lakers",
+      "Knicks",
+      "Spurs",
+      "Kings"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2007
+  },
+  {
+    "entryId": "ish-smith-pistons-2017-undrafted",
+    "playerId": 460,
+    "name": "Ish Smith",
+    "number": 14,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Rockets",
+      "Magic",
+      "Bucks",
+      "Suns",
+      "Thunder",
+      "Pelicans",
+      "Wizards",
+      "Nuggets",
+      "Hornets"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2017
+  },
+  {
+    "entryId": "j-j-barea-mavericks-2017-undrafted",
+    "playerId": 1194,
+    "name": "J.J. Barea",
+    "number": 5,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Timberwolves"
+    ],
+    "rating": 80,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "Puerto Rico",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2017
+  },
+  {
+    "entryId": "jaren-jackson-spurs-1999-undrafted",
+    "playerId": 3021,
+    "name": "Jaren Jackson",
+    "number": 2,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Nets",
+      "Warriors",
+      "Clippers",
+      "Trail Blazers",
+      "76ers",
+      "Rockets",
+      "Bullets",
+      "Magic"
+    ],
+    "rating": 80,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1999
+  },
+  {
+    "entryId": "jorge-garbajosa-raptors-2007-undrafted",
+    "playerId": 2432,
+    "name": "Jorge Garbajosa",
+    "number": 15,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2000s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "Spain",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2007
+  },
+  {
+    "entryId": "keith-askins-heat-1996-undrafted",
+    "playerId": 1136,
+    "name": "Keith Askins",
+    "number": 2,
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s",
+    "team": "Heat",
+    "teams": [
+      "Heat"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1996
+  },
+  {
+    "entryId": "keith-jennings-warriors-1995-undrafted",
+    "playerId": 3087,
+    "name": "Keith Jennings",
+    "number": 2,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1995
+  },
+  {
+    "entryId": "matt-maloney-rockets-1997-undrafted",
+    "playerId": 3645,
+    "name": "Matt Maloney",
+    "number": 12,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Bulls",
+      "Hawks"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1997
+  },
+  {
+    "entryId": "max-strus-cavaliers-2025-undrafted",
+    "playerId": 612,
+    "name": "Max Strus",
+    "number": 1,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Bulls",
+      "Heat",
+      "Clippers"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2025
+  },
+  {
+    "entryId": "sam-hauser-celtics-2027-undrafted",
+    "playerId": 646,
+    "name": "Sam Hauser",
+    "number": 30,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 80,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2027
+  },
+  {
+    "entryId": "vince-boryla-knicks-1951-undrafted",
+    "playerId": 1388,
+    "name": "Vince Boryla",
+    "number": 12,
+    "positions": [
+      "SF"
+    ],
+    "era": "1950s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks"
+    ],
+    "rating": 80,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1951
+  },
+  {
+    "entryId": "earl-boykins-nuggets-2005-undrafted",
+    "playerId": 1411,
+    "name": "Earl Boykins",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Nets",
+      "Cavaliers",
+      "Clippers",
+      "Warriors",
+      "Bobcats",
+      "Wizards",
+      "Bucks",
+      "Rockets"
+    ],
+    "rating": 79,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2005
+  },
+  {
+    "entryId": "art-williams-celtics-1973-undrafted",
+    "playerId": 5603,
+    "name": "Art Williams",
+    "number": 7,
+    "positions": [
+      "PG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Rockets",
+      "Conquistadors"
+    ],
+    "rating": 78,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1973
+  },
+  {
+    "entryId": "ime-udoka-spurs-2008-undrafted",
+    "playerId": 5345,
+    "name": "Ime Udoka",
+    "number": 5,
+    "positions": [
+      "PF",
+      "SF",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Lakers",
+      "Knicks",
+      "Trail Blazers",
+      "Kings"
+    ],
+    "rating": 78,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2008
+  },
+  {
+    "entryId": "jaren-jackson-spurs-1998-undrafted",
+    "playerId": 3021,
+    "name": "Jaren Jackson",
+    "number": 2,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Nets",
+      "Warriors",
+      "Clippers",
+      "Trail Blazers",
+      "76ers",
+      "Rockets",
+      "Bullets",
+      "Magic"
+    ],
+    "rating": 78,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1998
+  },
+  {
+    "entryId": "keith-askins-heat-1997-undrafted",
+    "playerId": 1136,
+    "name": "Keith Askins",
+    "number": 2,
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s",
+    "team": "Heat",
+    "teams": [
+      "Heat"
+    ],
+    "rating": 78,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1997
+  },
+  {
+    "entryId": "max-strus-cavaliers-2024-undrafted",
+    "playerId": 612,
+    "name": "Max Strus",
+    "number": 1,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Bulls",
+      "Heat",
+      "Clippers"
+    ],
+    "rating": 78,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2024
+  },
+  {
+    "entryId": "caleb-martin-heat-2022-undrafted",
+    "playerId": 533,
+    "name": "Caleb Martin",
+    "number": 16,
+    "positions": [
+      "SF",
+      "PF",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Hornets",
+      "76ers",
+      "Mavericks"
+    ],
+    "rating": 77,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "ish-smith-pistons-2018-undrafted",
+    "playerId": 460,
+    "name": "Ish Smith",
+    "number": 14,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Rockets",
+      "Magic",
+      "Bucks",
+      "Suns",
+      "Thunder",
+      "Pelicans",
+      "Wizards",
+      "Nuggets",
+      "Hornets"
+    ],
+    "rating": 77,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2018
+  },
+  {
+    "entryId": "keith-jennings-warriors-1994-undrafted",
+    "playerId": 3087,
+    "name": "Keith Jennings",
+    "number": 2,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 77,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1994
   }
 ]

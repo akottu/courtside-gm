@@ -58,11 +58,18 @@ export const cpuGames: Golden<{ seed: string; cat: string; policy: number }> = {
 // (src/domain/cpu/cpuBrain) and luck that depends on the players dealt (src/domain/simulation/luck).
 // Dec 2 2026: split into four parts (same games; together they give the earlier
 // all-games digest a18e04da…f54ff2d8d, checked from one play-through).
+// Dec 3 2026, merge of main: every pool rebuilt from rules as season versions
+// (fb09a4f, 4b03aa0, 51a3c78 and the pool commits after), which changes all 8 pools'
+// games. The one rule change that reaches these games, a side with $0 has no say
+// (6630073), changed Champions, NBA 75 and Modern Day on the old data and nothing else
+// (checked per pool: the merged code on the old data with that rule switched off gives
+// the old digests for every pool); on the new data no game here reaches it (same
+// digests with it switched off). All games: 5631d880…4e164bdfaa.
 export const CPU_GAME_DIGESTS = [
-  "391a15c27f44a588279e04512223d45a1812bf5d55a723a34a9a40efe43539cf",
-  "2c20d79b1abc30b146b0fe97e34ff19ec345add73f579a3bcb3b0a3394947b19",
-  "5db19f6fc95ad8bf63ecc928abf0b67667d5ef7cb05c36ce4e99487199833b84",
-  "84d59153be367bd7fb3aa69215504901b61b8b5eccb1ad4dda8a8e64adf9f4d6",
+  "4c76f568adca4b7d86df1c7376099cb0142aa6895c283d052994bbf72a3a2ac2",
+  "202ae1e2c83ee9b47042851798f823e6216ad6281f7e646c81ed4e8564e11b85",
+  "7401e4e1665c2315643623a83b7870e82248e5f0b51fe24b5c7c0a628ece767d",
+  "3e479e68f05a3c41d40e6c2ceadf970ffaa65cc4fcc8dd809d3846824ae61216",
 ];
 
 if (require.main === module) goldenMain(cpuGames, "games");

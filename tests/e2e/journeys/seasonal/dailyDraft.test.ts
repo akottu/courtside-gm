@@ -42,8 +42,10 @@ test("a player plays today's Daily Draft from the home page: saved as today's da
   await jp.page.goto(appUrl("/"));
   const card = dailyCard(jp);
   if (played.won) {
-    // On the board: "You're <place> · team <rating>", and the button offers another go.
-    await card.getByText(new RegExp(`You’re \\d+(st|nd|rd|th) · team ${game.user_avg_rating.toFixed(1)}`)).waitFor();
+    // On the board: "You're <place> · team <score>" (the final team score, chemistry in, as the results
+    // screen shows it), and the button offers another go.
+    const score = Number(game.user_final_rating ?? game.user_avg_rating).toFixed(1);
+    await card.getByText(new RegExp(`You’re \\d+(st|nd|rd|th) · team ${score}`)).waitFor();
     await card.getByRole("link", { name: "Try again" }).waitFor();
   } else {
     // Only wins count on the daily board.
@@ -57,16 +59,19 @@ test("a player plays today's Daily Draft from the home page: saved as today's da
 test("a player already on today's board is offered Try again, which starts a fresh draft of today's theme", async () => {
   const today = todaysDaily();
   const { jp, id } = await playerWith(browser(), { path: "/" });
-  // Starting state: a win in today's Daily Draft, saved just now.
-  await savedGameOf(id, { category: today.themeId, user_avg_rating: 70 });
+  // Starting state: a win in today's Daily Draft, saved just now, on the board by its final team score
+  // (chemistry in: 71.5), not the plain average (70).
+  await savedGameOf(id, { category: today.themeId, user_avg_rating: 70, user_final_rating: 71.5 });
   await jp.page.reload();
   const card = dailyCard(jp);
-  await card.getByText(/You’re \d+(st|nd|rd|th) · team 70\.0/).waitFor();
+  await card.getByText(/You’re \d+(st|nd|rd|th) · team 71\.5/).waitFor();
   await card.getByRole("link", { name: "Try again" }).click();
 
   await jp.page.waitForURL((u) => u.pathname === "/draft" && u.searchParams.get("daily") === today.date);
   await jp.page.getByRole("heading", { name: "Your roster" }).waitFor();
-  assert.match(await textOf(jp), new RegExp(`Player 1 of \\d+ ${today.themeName}`));
+  // The theme's name follows the progress line, after its mark (a jersey or position mark shows as text, e.g. "20").
+  const themeName = today.themeName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  assert.match(await textOf(jp), new RegExp(`Player 1 of \\d+ (?:\\S+ )?${themeName}`));
   await jp.page
     .getByRole("button", { name: /^Bid \$\d+$|^Pass/ })
     .first()

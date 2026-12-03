@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { getDraftRules } from "@/domain/draft/draftRules";
 import { GAME_MODES, createMatchDraft, startingBudgets } from "@/domain/modes/modes";
+import { pairOf } from "@/domain/modes/packageDeal";
 import { getPool } from "@/domain/players/pools";
 import { withSeed } from "@/domain/rng";
 import { DEFAULT_POOL } from "@/domain/types";
@@ -11,10 +12,12 @@ test("every mode draws its own pool size of distinct players, from the chosen po
   const inPool = new Set(getPool(DEFAULT_POOL).map((p) => p.id));
   for (const m of GAME_MODES) {
     const d = withSeed(`match-${m.id}`, () => createMatchDraft(m.id, DEFAULT_POOL));
-    assert.equal(d.pool.length, m.poolSize, m.id);
-    assert.equal(new Set(d.pool.map((p) => p.id)).size, d.pool.length, `${m.id}: no player twice`);
+    // Package Deal's board holds pairs: each stand-in is two of the pool's players.
+    const players = m.id === "package-deal" ? d.pool.flatMap((p) => pairOf(d, p.id) ?? []) : d.pool;
+    assert.equal(players.length, m.poolSize, m.id);
+    assert.equal(new Set(players.map((p) => p.id)).size, players.length, `${m.id}: no player twice`);
     assert.ok(
-      d.pool.every((p) => inPool.has(p.id)),
+      players.every((p) => inPool.has(p.id)),
       `${m.id}: players come from the pool`,
     );
     assert.deepEqual(d.humans, ["user", "cpu"]);

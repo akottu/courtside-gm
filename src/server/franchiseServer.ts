@@ -27,6 +27,7 @@ import {
   openingPrice,
   pickLotPlayer,
   planClaim,
+  versionKey,
   previousMonth,
   FRANCHISE_PLAYOFF_TEAMS,
   franchisePrize,
@@ -37,7 +38,7 @@ import {
 } from "@/domain/modes/franchise";
 import { GM_ROSTER_SIZE, seatGm, simulateGmSeries } from "@/domain/modes/fullGm";
 import { withSeed } from "@/domain/rng";
-import type { Player } from "@/domain/types";
+import { eraLabel, type Player } from "@/domain/types";
 
 interface LotRow {
   id: string;
@@ -45,6 +46,8 @@ interface LotRow {
   slot: number;
   tier: LotTier;
   player_id: number;
+  /** The version's season; null on lots from before seasons (and before db/changes/2026-12-02-2). */
+  season?: number | null;
   start_price: number;
   listed_at: string;
   claimed_by: string | null;
@@ -53,6 +56,7 @@ interface LotRow {
 
 interface RosterLine {
   player_id: number;
+  season?: number;
   paid: number;
   at: string;
 }
@@ -69,24 +73,25 @@ interface TeamRow {
 /** A player as the page needs him. */
 const publicPlayer = (p: Player) => ({
   id: p.id,
+  ...(p.season ? { season: p.season } : {}),
   name: p.name,
   rating: p.rating,
   positions: p.positions,
   teams: p.teams.slice(0, 1),
   number: p.number,
-  era: p.era,
+  era: eraLabel(p),
 });
 export type PublicPlayer = ReturnType<typeof publicPlayer>;
 
 const rosterPlayers = (team: Pick<TeamRow, "roster">): Player[] =>
-  (team.roster ?? []).map((l) => franchisePlayer(l.player_id)).filter((p): p is Player => !!p);
+  (team.roster ?? []).map((l) => franchisePlayer(l.player_id, l.season)).filter((p): p is Player => !!p);
 
 // ── The board ──────────────────────────────────────────────────────
 
 async function openLots(db: SupabaseClient, month: string): Promise<LotRow[]> {
   const { data, error } = await db
     .from("franchise_lots")
-    .select("id, month, slot, tier, player_id, start_price, listed_at, claimed_by, dropped_at")
+    .select("*")
     .eq("month", month)
     .is("claimed_by", null)
     .is("dropped_at", null);
@@ -94,19 +99,25 @@ async function openLots(db: SupabaseClient, month: string): Promise<LotRow[]> {
   return (data ?? []) as LotRow[];
 }
 
+/** Every version listed this month (claimed, dropped or open): none comes back. */
+async function listedThisMonth(db: SupabaseClient, month: string): Promise<Set<string>> {
+  const { data } = await db.from("franchise_lots").select("*").eq("month", month).limit(20000);
+  return new Set(((data ?? []) as LotRow[]).map((l) => versionKey({ id: l.player_id, season: l.season })));
+}
+
 /** Puts a new player of `tier` in an empty spot (another server may beat us to it; that's fine). */
-async function fillSlot(db: SupabaseClient, month: string, slot: number, onBoard: Set<number>): Promise<void> {
+async function fillSlot(db: SupabaseClient, month: string, slot: number, listed: Set<string>): Promise<void> {
   const tier = BOARD[slot];
-  const player = pickLotPlayer(tier, onBoard);
+  const player = pickLotPlayer(tier, listed);
   if (!player) return;
-  onBoard.add(player.id);
-  await db.from("franchise_lots").insert({
-    month,
-    slot,
-    tier,
-    player_id: player.id,
-    start_price: openingPrice(player),
-  });
+  listed.add(versionKey(player));
+  const lot = { month, slot, tier, player_id: player.id, start_price: openingPrice(player) };
+  const { error } = await db.from("franchise_lots").insert({ ...lot, season: player.season ?? null });
+  if (error && /season/.test(error.message)) {
+    // The season column comes with db/changes/2026-12-02-2-franchise-versions.sql; until it's run, list him without it.
+    console.warn("[franchise] lots have no season column yet:", error.message);
+    await db.from("franchise_lots").insert(lot);
+  }
 }
 
 /** Drops lots past their free day and fills every empty spot. Returns the board. */
@@ -123,10 +134,10 @@ export async function tidyBoard(db: SupabaseClient, month: string, now = Date.no
       .is("dropped_at", null);
   }
   lots = lots.filter((l) => !expired.includes(l));
-  const onBoard = new Set(lots.map((l) => l.player_id));
   const missing = BOARD.map((_, slot) => slot).filter((slot) => !lots.some((l) => l.slot === slot));
   if (missing.length > 0) {
-    for (const slot of missing) await fillSlot(db, month, slot, onBoard);
+    const listed = await listedThisMonth(db, month);
+    for (const slot of missing) await fillSlot(db, month, slot, listed);
     lots = await openLots(db, month);
   }
   return lots.sort((a, b) => a.slot - b.slot);
@@ -182,7 +193,7 @@ export async function myFranchise(db: SupabaseClient, team: TeamRow) {
     score: franchiseScore(players, franchiseMoney(team.joined_day, shown, team.spent)),
     roster: team.roster
       .map((l) => {
-        const p = franchisePlayer(l.player_id);
+        const p = franchisePlayer(l.player_id, l.season);
         return p ? { ...publicPlayer(p), paid: l.paid } : null;
       })
       .filter(Boolean),
@@ -194,17 +205,13 @@ export async function myFranchise(db: SupabaseClient, team: TeamRow) {
 export async function claimLot(db: SupabaseClient, userId: string, lotId: string, now = new Date()) {
   const month = franchiseMonth(now);
   const team = await showUp(db, userId, now);
-  const { data: lot } = await db
-    .from("franchise_lots")
-    .select("id, month, slot, tier, player_id, start_price, listed_at, claimed_by, dropped_at")
-    .eq("id", lotId)
-    .maybeSingle();
+  const { data: lot } = await db.from("franchise_lots").select("*").eq("id", lotId).maybeSingle();
   const l = lot as LotRow | null;
   if (!l || l.month !== month) throw new HttpError(404, "That player isn't on the board.");
   if (l.claimed_by || l.dropped_at || lotExpired(l.listed_at, now.getTime())) {
     throw new HttpError(409, "Someone just claimed him. The board has a new player.");
   }
-  const player = franchisePlayer(l.player_id);
+  const player = franchisePlayer(l.player_id, l.season);
   if (!player) throw new HttpError(404, "That player isn't on the board.");
 
   const price = lotPrice(l.start_price, l.listed_at, now.getTime());
@@ -224,10 +231,15 @@ export async function claimLot(db: SupabaseClient, userId: string, lotId: string
     .select("id");
   if (!took || took.length !== 1) throw new HttpError(409, "Someone just claimed him. The board has a new player.");
 
-  const kept = new Map(team.roster.map((line) => [line.player_id, line]));
-  const roster: RosterLine[] = plan.roster.map(
-    (p) => kept.get(p.id) ?? { player_id: p.id, paid: price, at: now.toISOString() },
-  );
+  // Players already on the team keep what they cost. A line signed before seasons were
+  // stored has no season, but rosterPlayers gave him one, so match it by player id too.
+  const kept = new Map(team.roster.map((line) => [versionKey({ id: line.player_id, season: line.season }), line]));
+  const keptNoSeason = new Map(team.roster.filter((line) => !line.season).map((line) => [line.player_id, line]));
+  const roster: RosterLine[] = plan.roster.map((p) => {
+    const line = kept.get(versionKey(p)) ?? keptNoSeason.get(p.id);
+    if (line) return line;
+    return { player_id: p.id, ...(p.season ? { season: p.season } : {}), paid: price, at: now.toISOString() };
+  });
   const { data: saved } = await db
     .from("franchise_teams")
     .update({ roster, spent: team.spent + price, version: team.version + 1 })
@@ -292,7 +304,7 @@ export async function league(db: SupabaseClient, month: string) {
         money,
         roster: t.roster
           .map((l) => {
-            const p = franchisePlayer(l.player_id);
+            const p = franchisePlayer(l.player_id, l.season);
             return p ? { ...publicPlayer(p), paid: l.paid } : null;
           })
           .filter(Boolean),
@@ -304,7 +316,7 @@ export async function league(db: SupabaseClient, month: string) {
 export function boardView(lots: LotRow[]) {
   return lots
     .map((l) => {
-      const p = franchisePlayer(l.player_id);
+      const p = franchisePlayer(l.player_id, l.season);
       return p
         ? {
             id: l.id,
@@ -331,7 +343,7 @@ export async function finishMonth(db: SupabaseClient, month: string): Promise<vo
   const rosterOf = (id: string) =>
     seatGm(
       (table.find((t) => t.userId === id)?.roster ?? [])
-        .map((p) => franchisePlayer((p as { id: number }).id))
+        .map((p) => franchisePlayer((p as { id: number; season?: number }).id, (p as { season?: number }).season))
         .filter((p): p is Player => !!p),
     );
 
@@ -401,10 +413,9 @@ export async function finishMonth(db: SupabaseClient, month: string): Promise<vo
       .select("month");
     if (!wrote || wrote.length === 0) return; // someone else finished it
 
-    // Prizes for the people in the playoffs (bots don't collect).
+    // Prizes for everyone in the playoffs, AI GMs included.
     const prize = (id: string) => franchisePrize(id, bracket, champion);
     for (const s of seeds) {
-      if (s.bot) continue;
       // The ledger row makes the prize happen once.
       const { error } = await db
         .from("coin_awards")
@@ -491,7 +502,7 @@ export async function franchiseBots(db: SupabaseClient, now = new Date()): Promi
       const most = spots > 1 ? Math.max(1, Math.floor((money / spots) * 2.5)) : money;
       let best: { lot: LotRow; gain: number; price: number } | null = null;
       for (const lot of lots) {
-        const p = franchisePlayer(lot.player_id);
+        const p = franchisePlayer(lot.player_id, lot.season);
         if (!p) continue;
         const price = lotPrice(lot.start_price, lot.listed_at, now.getTime());
         if (price > money || price > most || price > fairPrice(p.rating) * appetite) continue;

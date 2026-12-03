@@ -1,6 +1,30 @@
 [
   {
-    "entryId": "nikola-jokic-nuggets-2nd-rounder",
+    "entryId": "nikola-jokic-nuggets-2023-second-rounders",
+    "playerId": 8,
+    "name": "Nikola Jokic",
+    "number": 15,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets"
+    ],
+    "rating": 99,
+    "accolades": [
+      "2x MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "Serbia",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2023
+  },
+  {
+    "entryId": "nikola-jokic-nuggets-2025-second-rounders",
     "playerId": 8,
     "name": "Nikola Jokic",
     "number": 15,
@@ -19,34 +43,37 @@
       "Finals MVP"
     ],
     "country": "Serbia",
-    "rings": 1
+    "rings": 1,
+    "draftYear": null,
+    "season": 2025
   },
   {
-    "entryId": "dennis-rodman-bulls-2nd-rounder",
-    "playerId": 183,
-    "name": "Dennis Rodman",
-    "number": 91,
+    "entryId": "willis-reed-knicks-1970-second-rounders",
+    "playerId": 91,
+    "name": "Willis Reed",
+    "number": 19,
     "positions": [
+      "C",
       "PF"
     ],
-    "era": "1980s-1990s",
-    "team": "Bulls",
+    "era": "1960s-1970s",
+    "team": "Knicks",
     "teams": [
-      "Bulls",
-      "Pistons",
-      "Spurs"
+      "Knicks"
     ],
-    "rating": 86,
+    "rating": 96,
     "accolades": [
-      "5x Champion",
-      "2x Defensive POY",
-      "7x Rebounding Champ"
+      "MVP",
+      "Champion",
+      "Finals MVP"
     ],
     "country": "USA",
-    "rings": 5
+    "rings": 1,
+    "draftYear": null,
+    "season": 1970
   },
   {
-    "entryId": "draymond-green-warriors-2nd-rounder",
+    "entryId": "draymond-green-warriors-2016-second-rounders",
     "playerId": 62,
     "name": "Draymond Green",
     "number": 23,
@@ -59,60 +86,825 @@
     "teams": [
       "Warriors"
     ],
-    "rating": 84,
+    "rating": 94,
     "accolades": [
-      "4x Champion",
-      "Defensive POY"
+      "Champion",
+      "All-NBA",
+      "All-Star"
     ],
     "country": "USA",
-    "rings": 4
+    "rings": 1,
+    "draftYear": null,
+    "season": 2016
   },
   {
-    "entryId": "wes-unseld-bullets-2nd-rounder",
-    "playerId": 270,
-    "name": "Wes Unseld",
-    "number": 41,
+    "entryId": "draymond-green-warriors-2017-second-rounders",
+    "playerId": 62,
+    "name": "Draymond Green",
+    "number": 23,
     "positions": [
-      "C",
+      "PF",
+      "SF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 93,
+    "accolades": [
+      "2x Champion",
+      "DPOY",
+      "2x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 2017
+  },
+  {
+    "entryId": "artis-gilmore-colonels-1975-second-rounders",
+    "playerId": 96,
+    "name": "Artis Gilmore",
+    "number": 53,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Colonels",
+    "teams": [
+      "Colonels",
+      "Bulls",
+      "Spurs",
+      "Celtics"
+    ],
+    "rating": 92,
+    "accolades": [
+      "Champion",
+      "ABA MVP",
+      "4x All-ABA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1975
+  },
+  {
+    "entryId": "dennis-johnson-supersonics-1979-second-rounders",
+    "playerId": 321,
+    "name": "Dennis Johnson",
+    "number": 24,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1970s-1990s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Suns",
+      "Celtics"
+    ],
+    "rating": 92,
+    "accolades": [
+      "Champion",
+      "Finals MVP",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1979
+  },
+  {
+    "entryId": "george-gervin-spurs-1979-second-rounders",
+    "playerId": 36,
+    "name": "George Gervin",
+    "number": 44,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Squires",
+      "Bulls"
+    ],
+    "rating": 92,
+    "accolades": [
+      "2x Scoring Champ",
+      "3x All-NBA",
+      "2x All-ABA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1979
+  },
+  {
+    "entryId": "george-gervin-spurs-1978-second-rounders",
+    "playerId": 36,
+    "name": "George Gervin",
+    "number": 44,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Squires",
+      "Bulls"
+    ],
+    "rating": 92,
+    "accolades": [
+      "Scoring Champ",
+      "2x All-NBA",
+      "2x All-ABA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1978
+  },
+  {
+    "entryId": "george-mcginnis-pacers-1975-second-rounders",
+    "playerId": 3793,
+    "name": "George McGinnis",
+    "number": 30,
+    "positions": [
       "PF"
     ],
-    "era": "1960s-1980s",
-    "team": "Bullets",
+    "era": "1970s-1980s",
+    "team": "Pacers",
     "teams": [
-      "Bullets"
+      "Pacers",
+      "76ers",
+      "Nuggets"
     ],
-    "rating": 84,
+    "rating": 92,
     "accolades": [
-      "MVP",
-      "Champion",
-      "Finals MVP"
+      "2x Champion",
+      "ABA MVP",
+      "3x All-ABA"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 2,
+    "draftYear": 1973,
+    "season": 1975
   },
   {
-    "entryId": "manu-ginobili-spurs-2nd-rounder",
+    "entryId": "gus-williams-supersonics-1982-second-rounders",
+    "playerId": 5625,
+    "name": "Gus Williams",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Warriors",
+      "Bullets",
+      "Hawks"
+    ],
+    "rating": 92,
+    "accolades": [
+      "Champion",
+      "2x All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1975,
+    "season": 1982
+  },
+  {
+    "entryId": "jalen-brunson-knicks-2026-second-rounders",
+    "playerId": 177,
+    "name": "Jalen Brunson",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Mavericks"
+    ],
+    "rating": 92,
+    "accolades": [
+      "Champion",
+      "Finals MVP",
+      "3x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "manu-ginobili-spurs-2005-second-rounders",
     "playerId": 51,
     "name": "Manu Ginobili",
     "number": 20,
     "positions": [
-      "SG"
+      "SG",
+      "SF"
     ],
     "era": "2000s-2010s",
     "team": "Spurs",
     "teams": [
       "Spurs"
     ],
-    "rating": 83,
+    "rating": 92,
     "accolades": [
-      "4x Champion",
-      "Sixth Man of the Year"
+      "2x Champion",
+      "All-Star"
     ],
     "country": "Argentina",
-    "rings": 4
+    "rings": 2,
+    "draftYear": null,
+    "season": 2005
   },
   {
-    "entryId": "isaiah-thomas-kings-2nd-rounder",
+    "entryId": "sam-jones-celtics-1966-second-rounders",
+    "playerId": 263,
+    "name": "Sam Jones",
+    "number": 24,
+    "positions": [
+      "SG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 92,
+    "accolades": [
+      "8x Champion",
+      "2x All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 8,
+    "draftYear": null,
+    "season": 1966
+  },
+  {
+    "entryId": "sam-jones-celtics-1965-second-rounders",
+    "playerId": 263,
+    "name": "Sam Jones",
+    "number": 24,
+    "positions": [
+      "SG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 92,
+    "accolades": [
+      "7x Champion",
+      "All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 7,
+    "draftYear": null,
+    "season": 1965
+  },
+  {
+    "entryId": "artis-gilmore-colonels-1973-second-rounders",
+    "playerId": 96,
+    "name": "Artis Gilmore",
+    "number": 53,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Colonels",
+    "teams": [
+      "Colonels",
+      "Bulls",
+      "Spurs",
+      "Celtics"
+    ],
+    "rating": 91,
+    "accolades": [
+      "ABA MVP",
+      "2x All-ABA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1973
+  },
+  {
+    "entryId": "bob-dandridge-bullets-1979-second-rounders",
+    "playerId": 323,
+    "name": "Bob Dandridge",
+    "number": 10,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Bucks"
+    ],
+    "rating": 91,
+    "accolades": [
+      "2x Champion",
+      "All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1979
+  },
+  {
+    "entryId": "elgin-baylor-lakers-1968-second-rounders",
+    "playerId": 31,
+    "name": "Elgin Baylor",
+    "number": 22,
+    "positions": [
+      "SF"
+    ],
+    "era": "1950s-1970s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "9x All-NBA",
+      "Rookie of the Year",
+      "9x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1968
+  },
+  {
+    "entryId": "elgin-baylor-lakers-1963-second-rounders",
+    "playerId": 31,
+    "name": "Elgin Baylor",
+    "number": 22,
+    "positions": [
+      "SF"
+    ],
+    "era": "1950s-1970s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "5x All-NBA",
+      "Rookie of the Year",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1963
+  },
+  {
+    "entryId": "jalen-brunson-knicks-2024-second-rounders",
+    "playerId": 177,
+    "name": "Jalen Brunson",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Mavericks"
+    ],
+    "rating": 91,
+    "accolades": [
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2024
+  },
+  {
+    "entryId": "manu-ginobili-spurs-2007-second-rounders",
+    "playerId": 51,
+    "name": "Manu Ginobili",
+    "number": 20,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 91,
+    "accolades": [
+      "3x Champion",
+      "All-Star"
+    ],
+    "country": "Argentina",
+    "rings": 3,
+    "draftYear": null,
+    "season": 2007
+  },
+  {
+    "entryId": "marc-gasol-grizzlies-2015-second-rounders",
+    "playerId": 186,
+    "name": "Marc Gasol",
+    "number": 33,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Raptors",
+      "Lakers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "DPOY",
+      "2x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "Spain",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2015
+  },
+  {
+    "entryId": "marc-gasol-grizzlies-2013-second-rounders",
+    "playerId": 186,
+    "name": "Marc Gasol",
+    "number": 33,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Raptors",
+      "Lakers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "DPOY",
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "Spain",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2013
+  },
+  {
+    "entryId": "maurice-cheeks-76ers-1983-second-rounders",
+    "playerId": 348,
+    "name": "Maurice Cheeks",
+    "number": 10,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1990s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Spurs",
+      "Knicks",
+      "Hawks",
+      "Nets"
+    ],
+    "rating": 91,
+    "accolades": [
+      "Champion",
+      "All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1983
+  },
+  {
+    "entryId": "nate-archibald-kings-1973-second-rounders",
+    "playerId": 254,
+    "name": "Nate Archibald",
+    "number": 10,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Royals",
+      "Nets",
+      "Celtics",
+      "Bucks"
+    ],
+    "rating": 91,
+    "accolades": [
+      "Scoring Champ",
+      "2x All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1973
+  },
+  {
+    "entryId": "alex-english-nuggets-1983-second-rounders",
+    "playerId": 101,
+    "name": "Alex English",
+    "number": 2,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1990s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Bucks",
+      "Pacers",
+      "Mavericks"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Scoring Champ",
+      "2x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1983
+  },
+  {
+    "entryId": "alex-english-nuggets-1982-second-rounders",
+    "playerId": 101,
+    "name": "Alex English",
+    "number": 2,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1990s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Bucks",
+      "Pacers",
+      "Mavericks"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1982
+  },
+  {
+    "entryId": "deandre-jordan-clippers-2016-second-rounders",
+    "playerId": 191,
+    "name": "DeAndre Jordan",
+    "number": 6,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2020s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Mavericks",
+      "Nets",
+      "Lakers",
+      "Nuggets",
+      "Pelicans"
+    ],
+    "rating": 90,
+    "accolades": [
+      "2x All-NBA",
+      "2x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2016
+  },
+  {
+    "entryId": "deandre-jordan-clippers-2015-second-rounders",
+    "playerId": 191,
+    "name": "DeAndre Jordan",
+    "number": 6,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2020s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Mavericks",
+      "Nets",
+      "Lakers",
+      "Nuggets",
+      "Pelicans"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2015
+  },
+  {
+    "entryId": "dennis-johnson-suns-1981-second-rounders",
+    "playerId": 321,
+    "name": "Dennis Johnson",
+    "number": 24,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1970s-1990s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "SuperSonics",
+      "Celtics"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Champion",
+      "Finals MVP",
+      "2x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1981
+  },
+  {
+    "entryId": "doc-rivers-hawks-1988-second-rounders",
+    "playerId": 4602,
+    "name": "Doc Rivers",
+    "number": 25,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Clippers",
+      "Knicks",
+      "Spurs"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1983,
+    "season": 1988
+  },
+  {
+    "entryId": "george-mcginnis-76ers-1976-second-rounders",
+    "playerId": 3793,
+    "name": "George McGinnis",
+    "number": 30,
+    "positions": [
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Pacers",
+      "Nuggets"
+    ],
+    "rating": 90,
+    "accolades": [
+      "2x Champion",
+      "ABA MVP",
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 1973,
+    "season": 1976
+  },
+  {
+    "entryId": "gilbert-arenas-wizards-2007-second-rounders",
+    "playerId": 104,
+    "name": "Gilbert Arenas",
+    "number": 0,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Warriors",
+      "Grizzlies"
+    ],
+    "rating": 90,
+    "accolades": [
+      "3x All-NBA",
+      "Most Improved",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2007
+  },
+  {
+    "entryId": "gilbert-arenas-wizards-2006-second-rounders",
+    "playerId": 104,
+    "name": "Gilbert Arenas",
+    "number": 0,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Warriors",
+      "Grizzlies"
+    ],
+    "rating": 90,
+    "accolades": [
+      "2x All-NBA",
+      "Most Improved",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2006
+  },
+  {
+    "entryId": "gus-williams-supersonics-1980-second-rounders",
+    "playerId": 5625,
+    "name": "Gus Williams",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Warriors",
+      "Bullets",
+      "Hawks"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Champion",
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1975,
+    "season": 1980
+  },
+  {
+    "entryId": "isaiah-thomas-celtics-2017-second-rounders",
     "playerId": 392,
     "name": "Isaiah Thomas",
     "number": 4,
@@ -120,182 +912,4497 @@
       "PG"
     ],
     "era": "2010s-2020s",
-    "team": "Kings",
+    "team": "Celtics",
     "teams": [
+      "Celtics",
       "Kings",
       "Suns",
-      "Celtics",
-      "Cavaliers",
       "Lakers",
       "Nuggets",
       "Wizards",
-      "Hornets",
-      "Mavericks"
+      "Pelicans",
+      "Hornets"
     ],
-    "rating": 82,
+    "rating": 90,
     "accolades": [
-      "2x All-Star",
       "All-NBA",
-      "5'9\" legend"
+      "2x All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "draftYear": null,
+    "season": 2017
   },
   {
-    "entryId": "marc-gasol-grizzlies-2nd-rounder",
-    "playerId": 186,
-    "name": "Marc Gasol",
-    "number": 33,
-    "positions": [
-      "C"
-    ],
-    "era": "2010s-2020s",
-    "team": "Grizzlies",
-    "teams": [
-      "Grizzlies",
-      "Raptors",
-      "Lakers"
-    ],
-    "rating": 82,
-    "accolades": [
-      "Champion",
-      "Defensive POY"
-    ],
-    "country": "Spain",
-    "rings": 1
-  },
-  {
-    "entryId": "gilbert-arenas-wizards-2nd-rounder",
-    "playerId": 104,
-    "name": "Gilbert Arenas",
-    "number": 0,
+    "entryId": "mark-price-cavaliers-1994-second-rounders",
+    "playerId": 142,
+    "name": "Mark Price",
+    "number": 25,
     "positions": [
       "PG"
     ],
-    "era": "2000s",
-    "team": "Wizards",
+    "era": "1980s-1990s",
+    "team": "Cavaliers",
     "teams": [
-      "Wizards"
+      "Cavaliers",
+      "Bullets",
+      "Warriors",
+      "Magic"
     ],
-    "rating": 82,
+    "rating": 90,
     "accolades": [
-      "3x All-Star",
-      "Agent Zero"
+      "4x All-NBA",
+      "4x All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "draftYear": null,
+    "season": 1994
   },
   {
-    "entryId": "khris-middleton-bucks-2nd-rounder",
-    "playerId": 110,
-    "name": "Khris Middleton",
-    "number": 22,
+    "entryId": "mark-price-cavaliers-1993-second-rounders",
+    "playerId": 142,
+    "name": "Mark Price",
+    "number": 25,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Bullets",
+      "Warriors",
+      "Magic"
+    ],
+    "rating": 90,
+    "accolades": [
+      "3x All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1993
+  },
+  {
+    "entryId": "maurice-cheeks-76ers-1986-second-rounders",
+    "playerId": 348,
+    "name": "Maurice Cheeks",
+    "number": 10,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1990s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Spurs",
+      "Knicks",
+      "Hawks",
+      "Nets"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Champion",
+      "2x All-Star",
+      "4x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1986
+  },
+  {
+    "entryId": "paul-millsap-hawks-2016-second-rounders",
+    "playerId": 3916,
+    "name": "Paul Millsap",
+    "number": 4,
+    "positions": [
+      "PF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Jazz",
+      "Nuggets",
+      "Nets"
+    ],
+    "rating": 90,
+    "accolades": [
+      "3x All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2006,
+    "season": 2016
+  },
+  {
+    "entryId": "rashad-lewis-magic-2009-second-rounders",
+    "playerId": 501,
+    "name": "Rashad Lewis",
+    "number": 9,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1990s-2010s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "SuperSonics",
+      "Wizards",
+      "Heat"
+    ],
+    "rating": 90,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2009
+  },
+  {
+    "entryId": "spencer-haywood-rockets-1970-second-rounders",
+    "playerId": 343,
+    "name": "Spencer Haywood",
+    "number": 24,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "SuperSonics",
+      "Knicks",
+      "Jazz",
+      "Lakers",
+      "Bullets"
+    ],
+    "rating": 90,
+    "accolades": [
+      "ABA MVP",
+      "All-ABA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1970
+  },
+  {
+    "entryId": "archie-clark-bullets-1972-second-rounders",
+    "playerId": 1741,
+    "name": "Archie Clark",
+    "number": 21,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Lakers",
+      "76ers",
+      "SuperSonics",
+      "Pistons"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1966,
+    "season": 1972
+  },
+  {
+    "entryId": "bob-love-bulls-1971-second-rounders",
+    "playerId": 424,
+    "name": "Bob Love",
+    "number": 10,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Royals",
+      "SuperSonics"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1971
+  },
+  {
+    "entryId": "carlos-boozer-jazz-2007-second-rounders",
+    "playerId": 1383,
+    "name": "Carlos Boozer",
+    "number": 5,
+    "positions": [
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Cavaliers",
+      "Bulls",
+      "Lakers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2002,
+    "season": 2007
+  },
+  {
+    "entryId": "chet-walker-bulls-1974-second-rounders",
+    "playerId": 332,
+    "name": "Chet Walker",
+    "number": 25,
     "positions": [
       "SF"
     ],
-    "era": "2010s-2020s",
-    "team": "Bucks",
+    "era": "1960s-1970s",
+    "team": "Bulls",
     "teams": [
-      "Bucks"
+      "Bulls",
+      "Nationals",
+      "76ers"
     ],
-    "rating": 82,
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "7x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1974
+  },
+  {
+    "entryId": "chet-walker-76ers-1967-second-rounders",
+    "playerId": 332,
+    "name": "Chet Walker",
+    "number": 25,
+    "positions": [
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Nationals",
+      "Bulls"
+    ],
+    "rating": 89,
     "accolades": [
       "Champion",
       "3x All-Star"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 1,
+    "draftYear": null,
+    "season": 1967
   },
   {
-    "entryId": "alex-english-nuggets-2nd-rounder",
-    "playerId": 101,
-    "name": "Alex English",
-    "number": 2,
+    "entryId": "dan-issel-colonels-1973-second-rounders",
+    "playerId": 97,
+    "name": "Dan Issel",
+    "number": 44,
     "positions": [
-      "SF"
+      "PF",
+      "C"
     ],
-    "era": "1980s",
-    "team": "Nuggets",
+    "era": "1970s-1980s",
+    "team": "Colonels",
     "teams": [
+      "Colonels",
       "Nuggets"
     ],
-    "rating": 81,
+    "rating": 89,
     "accolades": [
-      "8x All-Star",
-      "Scoring Machine"
+      "3x All-ABA",
+      "Rookie of the Year",
+      "3x All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "draftYear": null,
+    "season": 1973
   },
   {
-    "entryId": "michael-redd-bucks-2nd-rounder",
-    "playerId": 383,
-    "name": "Michael Redd",
-    "number": 22,
+    "entryId": "dan-roundfield-hawks-1981-second-rounders",
+    "playerId": 4684,
+    "name": "Dan Roundfield",
+    "number": 32,
     "positions": [
-      "SG"
+      "PF"
     ],
-    "era": "2000s",
-    "team": "Bucks",
+    "era": "1970s-1980s",
+    "team": "Hawks",
     "teams": [
-      "Bucks"
-    ],
-    "rating": 81,
-    "accolades": [
-      "All-Star",
-      "All-NBA",
-      "Olympic Gold 2008"
-    ],
-    "country": "USA",
-    "rings": 0
-  },
-  {
-    "entryId": "dejounte-murray-spurs-2nd-rounder",
-    "playerId": 286,
-    "name": "Dejounte Murray",
-    "number": 5,
-    "positions": [
-      "PG",
-      "SG"
-    ],
-    "era": "2020s",
-    "team": "Spurs",
-    "teams": [
-      "Spurs",
       "Hawks",
-      "Pelicans"
+      "Pacers",
+      "Pistons",
+      "Bullets"
     ],
-    "rating": 81,
+    "rating": 89,
     "accolades": [
+      "All-NBA",
+      "2x All-Star",
+      "2x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1975,
+    "season": 1981
+  },
+  {
+    "entryId": "dan-roundfield-hawks-1980-second-rounders",
+    "playerId": 4684,
+    "name": "Dan Roundfield",
+    "number": 32,
+    "positions": [
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Pacers",
+      "Pistons",
+      "Bullets"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA",
       "All-Star",
       "All-Defense"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "draftYear": 1975,
+    "season": 1980
   },
   {
-    "entryId": "nikola-vucevic-magic-2nd-rounder",
-    "playerId": 119,
-    "name": "Nikola Vucevic",
-    "number": 9,
+    "entryId": "danny-green-spurs-2015-second-rounders",
+    "playerId": 113,
+    "name": "Danny Green",
+    "number": 14,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Cavaliers",
+      "Raptors",
+      "Lakers",
+      "76ers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2015
+  },
+  {
+    "entryId": "dennis-rodman-pistons-1992-second-rounders",
+    "playerId": 183,
+    "name": "Dennis Rodman",
+    "number": 10,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Spurs",
+      "Bulls",
+      "Lakers",
+      "Mavericks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x Champion",
+      "2x DPOY",
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1992
+  },
+  {
+    "entryId": "dennis-rodman-pistons-1990-second-rounders",
+    "playerId": 183,
+    "name": "Dennis Rodman",
+    "number": 10,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Spurs",
+      "Bulls",
+      "Lakers",
+      "Mavericks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x Champion",
+      "DPOY",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1990
+  },
+  {
+    "entryId": "gus-johnson-bullets-1971-second-rounders",
+    "playerId": 3130,
+    "name": "Gus Johnson",
+    "number": 25,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Suns",
+      "Pacers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "4x All-NBA",
+      "5x All-Star",
+      "2x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1963,
+    "season": 1971
+  },
+  {
+    "entryId": "gus-johnson-bullets-1970-second-rounders",
+    "playerId": 3130,
+    "name": "Gus Johnson",
+    "number": 25,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Suns",
+      "Pacers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "3x All-NBA",
+      "4x All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1963,
+    "season": 1970
+  },
+  {
+    "entryId": "hal-greer-76ers-1968-second-rounders",
+    "playerId": 260,
+    "name": "Hal Greer",
+    "number": 15,
+    "positions": [
+      "SG"
+    ],
+    "era": "1950s-1970s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Nationals"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "6x All-NBA",
+      "8x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1968
+  },
+  {
+    "entryId": "hassan-whiteside-heat-2016-second-rounders",
+    "playerId": 341,
+    "name": "Hassan Whiteside",
+    "number": 21,
     "positions": [
       "C"
     ],
     "era": "2010s-2020s",
-    "team": "Magic",
+    "team": "Heat",
     "teams": [
-      "Magic",
-      "Bulls"
+      "Heat",
+      "Kings",
+      "Trail Blazers",
+      "Jazz"
     ],
-    "rating": 78,
+    "rating": 89,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2016
+  },
+  {
+    "entryId": "jeff-hornacek-suns-1992-second-rounders",
+    "playerId": 199,
+    "name": "Jeff Hornacek",
+    "number": 14,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "76ers",
+      "Jazz"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1992
+  },
+  {
+    "entryId": "jimmy-jones-buccaneers-1969-second-rounders",
+    "playerId": 3200,
+    "name": "Jimmy Jones",
+    "number": 15,
+    "positions": [
+      "PG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Buccaneers",
+    "teams": [
+      "Buccaneers",
+      "Pros",
+      "Stars",
+      "Bullets"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-ABA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1967,
+    "season": 1969
+  },
+  {
+    "entryId": "john-drew-hawks-1976-second-rounders",
+    "playerId": 2116,
+    "name": "John Drew",
+    "number": 22,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Jazz"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1974,
+    "season": 1976
+  },
+  {
+    "entryId": "khris-middleton-bucks-2020-second-rounders",
+    "playerId": 110,
+    "name": "Khris Middleton",
+    "number": 22,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Pistons",
+      "Wizards"
+    ],
+    "rating": 89,
     "accolades": [
       "2x All-Star"
     ],
-    "country": "Montenegro",
-    "rings": 0
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
   },
   {
-    "entryId": "mehmet-okur-pistons-2nd-rounder",
+    "entryId": "michael-cooper-lakers-1987-second-rounders",
+    "playerId": 613,
+    "name": "Michael Cooper",
+    "number": 21,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1970s-1990s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "4x Champion",
+      "DPOY",
+      "7x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 4,
+    "draftYear": null,
+    "season": 1987
+  },
+  {
+    "entryId": "nate-archibald-kings-1975-second-rounders",
+    "playerId": 254,
+    "name": "Nate Archibald",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Royals",
+      "Nets",
+      "Celtics",
+      "Bucks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Scoring Champ",
+      "3x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1975
+  },
+  {
+    "entryId": "nate-mcmillan-supersonics-1993-second-rounders",
+    "playerId": 3826,
+    "name": "Nate McMillan",
+    "number": 10,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics"
+    ],
+    "rating": 89,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1986,
+    "season": 1993
+  },
+  {
+    "entryId": "paul-millsap-hawks-2015-second-rounders",
+    "playerId": 3916,
+    "name": "Paul Millsap",
+    "number": 4,
+    "positions": [
+      "PF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Jazz",
+      "Nuggets",
+      "Nets"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2006,
+    "season": 2015
+  },
+  {
+    "entryId": "paul-silas-suns-1972-second-rounders",
+    "playerId": 4890,
+    "name": "Paul Silas",
+    "number": 29,
+    "positions": [
+      "PF"
+    ],
+    "era": "1960s-1980s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Hawks",
+      "Celtics",
+      "Nuggets",
+      "SuperSonics"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Star",
+      "2x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1964,
+    "season": 1972
+  },
+  {
+    "entryId": "phil-smith-warriors-1976-second-rounders",
+    "playerId": 4993,
+    "name": "Phil Smith",
+    "number": 20,
+    "positions": [
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Clippers",
+      "SuperSonics"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1974,
+    "season": 1976
+  },
+  {
+    "entryId": "spencer-haywood-supersonics-1974-second-rounders",
+    "playerId": 343,
+    "name": "Spencer Haywood",
+    "number": 24,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Rockets",
+      "Knicks",
+      "Jazz",
+      "Lakers",
+      "Bullets"
+    ],
+    "rating": 89,
+    "accolades": [
+      "ABA MVP",
+      "3x All-NBA",
+      "All-ABA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1974
+  },
+  {
+    "entryId": "world-b-free-clippers-1979-second-rounders",
+    "playerId": 143,
+    "name": "World B. Free",
+    "number": 24,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "76ers",
+      "Warriors",
+      "Cavaliers",
+      "Rockets"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1979
+  },
+  {
+    "entryId": "anthony-mason-hornets-1997-second-rounders",
+    "playerId": 466,
+    "name": "Anthony Mason",
+    "number": 14,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Nets",
+      "Nuggets",
+      "Knicks",
+      "Heat",
+      "Bucks"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-NBA",
+      "Sixth Man of the Year",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1997
+  },
+  {
+    "entryId": "arvydas-sabonis-trail-blazers-1998-second-rounders",
+    "playerId": 357,
+    "name": "Arvydas Sabonis",
+    "number": 11,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers"
+    ],
+    "rating": 88,
+    "accolades": [],
+    "country": "Lithuania",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1998
+  },
+  {
+    "entryId": "bill-laimbeer-pistons-1987-second-rounders",
+    "playerId": 356,
+    "name": "Bill Laimbeer",
+    "number": 40,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Cavaliers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1987
+  },
+  {
+    "entryId": "bill-laimbeer-pistons-1984-second-rounders",
+    "playerId": 356,
+    "name": "Bill Laimbeer",
+    "number": 40,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Cavaliers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1984
+  },
+  {
+    "entryId": "billy-knight-pacers-1977-second-rounders",
+    "playerId": 3351,
+    "name": "Billy Knight",
+    "number": 25,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Braves",
+      "Kings",
+      "Spurs"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-ABA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1974,
+    "season": 1977
+  },
+  {
+    "entryId": "bob-gross-trail-blazers-1978-second-rounders",
+    "playerId": 2632,
+    "name": "Bob Gross",
+    "number": 30,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Clippers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Champion",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1975,
+    "season": 1978
+  },
+  {
+    "entryId": "bob-love-bulls-1972-second-rounders",
+    "playerId": 424,
+    "name": "Bob Love",
+    "number": 10,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Royals",
+      "SuperSonics"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x All-NBA",
+      "2x All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1972
+  },
+  {
+    "entryId": "brian-taylor-kings-1977-second-rounders",
+    "playerId": 5163,
+    "name": "Brian Taylor",
+    "number": 14,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Nets",
+      "Nuggets",
+      "Clippers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x Champion",
+      "All-ABA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 1972,
+    "season": 1977
+  },
+  {
+    "entryId": "bryon-russell-jazz-1999-second-rounders",
+    "playerId": 475,
+    "name": "Bryon Russell",
+    "number": 3,
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Wizards",
+      "Lakers",
+      "Nuggets"
+    ],
+    "rating": 88,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1999
+  },
+  {
+    "entryId": "cliff-hagan-hawks-1958-second-rounders",
+    "playerId": 330,
+    "name": "Cliff Hagan",
+    "number": 16,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1950s-1970s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Chaparrals"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1958
+  },
+  {
+    "entryId": "clifford-ray-bulls-1974-second-rounders",
+    "playerId": 4514,
+    "name": "Clifford Ray",
+    "number": 14,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Warriors"
+    ],
+    "rating": 88,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1971,
+    "season": 1974
+  },
+  {
+    "entryId": "dan-issel-nuggets-1977-second-rounders",
+    "playerId": 97,
+    "name": "Dan Issel",
+    "number": 44,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Colonels"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Champion",
+      "5x All-ABA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1977
+  },
+  {
+    "entryId": "danny-ainge-celtics-1988-second-rounders",
+    "playerId": 547,
+    "name": "Danny Ainge",
+    "number": 44,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Kings",
+      "Trail Blazers",
+      "Suns"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x Champion",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1988
+  },
+  {
+    "entryId": "danny-green-raptors-2019-second-rounders",
+    "playerId": 113,
+    "name": "Danny Green",
+    "number": 14,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Cavaliers",
+      "Spurs",
+      "Lakers",
+      "76ers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x Champion",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 2019
+  },
+  {
+    "entryId": "doc-rivers-hawks-1989-second-rounders",
+    "playerId": 4602,
+    "name": "Doc Rivers",
+    "number": 25,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Clippers",
+      "Knicks",
+      "Spurs"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1983,
+    "season": 1989
+  },
+  {
+    "entryId": "don-buse-pacers-1977-second-rounders",
+    "playerId": 1590,
+    "name": "Don Buse",
+    "number": 10,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Suns",
+      "Trail Blazers",
+      "Kings"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Champion",
+      "All-ABA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1972,
+    "season": 1977
+  },
+  {
+    "entryId": "doug-moe-buccaneers-1968-second-rounders",
+    "playerId": 3943,
+    "name": "Doug Moe",
+    "number": 34,
+    "positions": [
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Buccaneers",
+    "teams": [
+      "Buccaneers",
+      "Oaks",
+      "Cougars",
+      "Squires"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-ABA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1960,
+    "season": 1968
+  },
+  {
+    "entryId": "eddie-johnson-hawks-1980-second-rounders",
+    "playerId": 3122,
+    "name": "Eddie Johnson",
+    "number": 3,
+    "positions": [
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "SuperSonics"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star",
+      "2x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1977,
+    "season": 1980
+  },
+  {
+    "entryId": "goran-dragic-suns-2014-second-rounders",
+    "playerId": 440,
+    "name": "Goran Dragic",
+    "number": 1,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Rockets",
+      "Heat",
+      "Raptors",
+      "Bulls"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-NBA",
+      "Most Improved"
+    ],
+    "country": "Slovenia",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2014
+  },
+  {
+    "entryId": "isaiah-thomas-celtics-2016-second-rounders",
+    "playerId": 392,
+    "name": "Isaiah Thomas",
+    "number": 4,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Kings",
+      "Suns",
+      "Lakers",
+      "Nuggets",
+      "Wizards",
+      "Pelicans",
+      "Hornets"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2016
+  },
+  {
+    "entryId": "ivica-zubac-clippers-2025-second-rounders",
+    "playerId": 299,
+    "name": "Ivica Zubac",
+    "number": 40,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Lakers",
+      "Pacers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "Croatia",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2025
+  },
+  {
+    "entryId": "jeff-hornacek-jazz-1998-second-rounders",
+    "playerId": 199,
+    "name": "Jeff Hornacek",
+    "number": 14,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Suns",
+      "76ers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1998
+  },
+  {
+    "entryId": "jeff-ruland-bullets-1984-second-rounders",
+    "playerId": 4706,
+    "name": "Jeff Ruland",
+    "number": 43,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "76ers",
+      "Pistons"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1980,
+    "season": 1984
+  },
+  {
+    "entryId": "jeff-ruland-bullets-1983-second-rounders",
+    "playerId": 4706,
+    "name": "Jeff Ruland",
+    "number": 43,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "76ers",
+      "Pistons"
+    ],
+    "rating": 88,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1980,
+    "season": 1983
+  },
+  {
+    "entryId": "kyle-korver-hawks-2015-second-rounders",
+    "playerId": 3380,
+    "name": "Kyle Korver",
+    "number": 26,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "76ers",
+      "Jazz",
+      "Bulls",
+      "Cavaliers",
+      "Bucks"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2003,
+    "season": 2015
+  },
+  {
+    "entryId": "larry-jones-rockets-1969-second-rounders",
+    "playerId": 3206,
+    "name": "Larry Jones",
+    "number": 32,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "76ers",
+      "Floridians",
+      "Chaparrals"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x All-ABA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1963,
+    "season": 1969
+  },
+  {
+    "entryId": "larry-jones-rockets-1968-second-rounders",
+    "playerId": 3206,
+    "name": "Larry Jones",
+    "number": 32,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "76ers",
+      "Floridians",
+      "Chaparrals"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-ABA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1963,
+    "season": 1968
+  },
+  {
+    "entryId": "larry-kenon-spurs-1979-second-rounders",
+    "playerId": 3292,
+    "name": "Larry Kenon",
+    "number": 35,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Nets",
+      "Bulls",
+      "Cavaliers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Champion",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1973,
+    "season": 1979
+  },
+  {
+    "entryId": "mark-eaton-jazz-1985-second-rounders",
+    "playerId": 2164,
+    "name": "Mark Eaton",
+    "number": 53,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz"
+    ],
+    "rating": 88,
+    "accolades": [
+      "DPOY",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1979,
+    "season": 1985
+  },
+  {
+    "entryId": "michael-adams-nuggets-1991-second-rounders",
+    "playerId": 1020,
+    "name": "Michael Adams",
+    "number": 14,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Kings",
+      "Bullets",
+      "Hornets"
+    ],
+    "rating": 88,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1985,
+    "season": 1991
+  },
+  {
+    "entryId": "michael-cooper-lakers-1984-second-rounders",
+    "playerId": 613,
+    "name": "Michael Cooper",
+    "number": 21,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1970s-1990s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x Champion",
+      "4x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1984
+  },
+  {
+    "entryId": "micheal-williams-pacers-1992-second-rounders",
+    "playerId": 5652,
+    "name": "Micheal Williams",
+    "number": 4,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Pistons",
+      "Hornets",
+      "Timberwolves",
+      "Raptors"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Champion",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1988,
+    "season": 1992
+  },
+  {
+    "entryId": "mo-williams-cavaliers-2009-second-rounders",
+    "playerId": 5645,
+    "name": "Mo Williams",
+    "number": 2,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Jazz",
+      "Bucks",
+      "Clippers",
+      "Trail Blazers",
+      "Hornets"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2003,
+    "season": 2009
+  },
+  {
+    "entryId": "nate-mcmillan-supersonics-1995-second-rounders",
+    "playerId": 3826,
+    "name": "Nate McMillan",
+    "number": 10,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1986,
+    "season": 1995
+  },
+  {
+    "entryId": "norm-van-lier-bulls-1974-second-rounders",
+    "playerId": 5368,
+    "name": "Norm Van Lier",
+    "number": 2,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Royals",
+      "Bucks"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-NBA",
+      "All-Star",
+      "4x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1969,
+    "season": 1974
+  },
+  {
+    "entryId": "paul-silas-celtics-1975-second-rounders",
+    "playerId": 4890,
+    "name": "Paul Silas",
+    "number": 35,
+    "positions": [
+      "PF"
+    ],
+    "era": "1960s-1980s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Hawks",
+      "Suns",
+      "Nuggets",
+      "SuperSonics"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Champion",
+      "2x All-Star",
+      "4x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1964,
+    "season": 1975
+  },
+  {
+    "entryId": "randy-smith-braves-1976-second-rounders",
+    "playerId": 4994,
+    "name": "Randy Smith",
+    "number": 9,
+    "positions": [
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Braves",
+    "teams": [
+      "Braves",
+      "Clippers",
+      "Cavaliers",
+      "Knicks"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1970,
+    "season": 1976
+  },
+  {
+    "entryId": "rashad-lewis-supersonics-2005-second-rounders",
+    "playerId": 501,
+    "name": "Rashad Lewis",
+    "number": 7,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1990s-2010s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Magic",
+      "Wizards",
+      "Heat"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2005
+  },
+  {
+    "entryId": "redd-bucks-2006-second-rounders",
+    "playerId": 633,
+    "name": "Michael Redd",
+    "number": 22,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Suns"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2006
+  },
+  {
+    "entryId": "terry-dischinger-pistons-1965-second-rounders",
+    "playerId": 2073,
+    "name": "Terry Dischinger",
+    "number": 18,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Zephyrs",
+      "Bullets",
+      "Trail Blazers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Rookie of the Year",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1962,
+    "season": 1965
+  },
+  {
+    "entryId": "trevor-ariza-rockets-2015-second-rounders",
+    "playerId": 1118,
+    "name": "Trevor Ariza",
+    "number": 1,
+    "positions": [
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Knicks",
+      "Magic",
+      "Lakers",
+      "Hornets",
+      "Wizards",
+      "Trail Blazers",
+      "Heat"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2004,
+    "season": 2015
+  },
+  {
+    "entryId": "trevor-ariza-wizards-2014-second-rounders",
+    "playerId": 1118,
+    "name": "Trevor Ariza",
+    "number": 1,
+    "positions": [
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Knicks",
+      "Magic",
+      "Lakers",
+      "Rockets",
+      "Hornets",
+      "Trail Blazers",
+      "Heat"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2004,
+    "season": 2014
+  },
+  {
+    "entryId": "world-b-free-cavaliers-1985-second-rounders",
+    "playerId": 143,
+    "name": "World B. Free",
+    "number": 21,
+    "positions": [
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "76ers",
+      "Clippers",
+      "Warriors",
+      "Rockets"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1985
+  },
+  {
+    "entryId": "anthony-mason-knicks-1996-second-rounders",
+    "playerId": 466,
+    "name": "Anthony Mason",
+    "number": 14,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Nets",
+      "Nuggets",
+      "Hornets",
+      "Heat",
+      "Bucks"
+    ],
+    "rating": 87,
+    "accolades": [
+      "Sixth Man of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1996
+  },
+  {
+    "entryId": "arvydas-sabonis-trail-blazers-2000-second-rounders",
+    "playerId": 357,
+    "name": "Arvydas Sabonis",
+    "number": 11,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers"
+    ],
+    "rating": 87,
+    "accolades": [],
+    "country": "Lithuania",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2000
+  },
+  {
+    "entryId": "bill-sharman-celtics-1959-second-rounders",
+    "playerId": 269,
+    "name": "Bill Sharman",
+    "number": 21,
+    "positions": [
+      "SG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Capitols"
+    ],
+    "rating": 87,
+    "accolades": [
+      "2x Champion",
+      "6x All-NBA",
+      "7x All-Star"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1959
+  },
+  {
+    "entryId": "bill-sharman-celtics-1958-second-rounders",
+    "playerId": 269,
+    "name": "Bill Sharman",
+    "number": 21,
+    "positions": [
+      "SG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Capitols"
+    ],
+    "rating": 87,
+    "accolades": [
+      "Champion",
+      "5x All-NBA",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1958
+  },
+  {
+    "entryId": "billy-knight-braves-1978-second-rounders",
+    "playerId": 3351,
+    "name": "Billy Knight",
+    "number": 25,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Braves",
+    "teams": [
+      "Braves",
+      "Pacers",
+      "Kings",
+      "Spurs"
+    ],
+    "rating": 87,
+    "accolades": [
+      "All-ABA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1974,
+    "season": 1978
+  },
+  {
+    "entryId": "carlos-boozer-jazz-2008-second-rounders",
+    "playerId": 1383,
+    "name": "Carlos Boozer",
+    "number": 5,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Cavaliers",
+      "Bulls",
+      "Lakers"
+    ],
+    "rating": 87,
+    "accolades": [
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2002,
+    "season": 2008
+  },
+  {
+    "entryId": "cliff-hagan-hawks-1959-second-rounders",
+    "playerId": 330,
+    "name": "Cliff Hagan",
+    "number": 16,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1950s-1970s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Chaparrals"
+    ],
+    "rating": 87,
+    "accolades": [
+      "Champion",
+      "2x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1959
+  },
+  {
+    "entryId": "cliff-robinson-suns-2000-second-rounders",
+    "playerId": 433,
+    "name": "Cliff Robinson",
+    "number": 30,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Trail Blazers",
+      "Pistons",
+      "Warriors",
+      "Nets"
+    ],
+    "rating": 87,
+    "accolades": [
+      "Sixth Man of the Year",
+      "All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2000
+  },
+  {
+    "entryId": "cliff-robinson-suns-1999-second-rounders",
+    "playerId": 433,
+    "name": "Cliff Robinson",
+    "number": 30,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Trail Blazers",
+      "Pistons",
+      "Warriors",
+      "Nets"
+    ],
+    "rating": 87,
+    "accolades": [
+      "Sixth Man of the Year",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1999
+  },
+  {
+    "entryId": "dick-van-arsdale-suns-1971-second-rounders",
+    "playerId": 5359,
+    "name": "Dick Van Arsdale",
+    "number": 5,
+    "positions": [
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Knicks"
+    ],
+    "rating": 87,
+    "accolades": [
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1965,
+    "season": 1971
+  },
+  {
+    "entryId": "don-buse-pacers-1976-second-rounders",
+    "playerId": 1590,
+    "name": "Don Buse",
+    "number": 10,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Suns",
+      "Trail Blazers",
+      "Kings"
+    ],
+    "rating": 87,
+    "accolades": [
+      "Champion",
+      "All-ABA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1972,
+    "season": 1976
+  },
+  {
+    "entryId": "eddie-johnson-hawks-1981-second-rounders",
+    "playerId": 3122,
+    "name": "Eddie Johnson",
+    "number": 3,
+    "positions": [
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "SuperSonics"
+    ],
+    "rating": 87,
+    "accolades": [
+      "2x All-Star",
+      "2x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1977,
+    "season": 1981
+  },
+  {
+    "entryId": "flynn-robinson-bucks-1970-second-rounders",
+    "playerId": 4628,
+    "name": "Flynn Robinson",
+    "number": 21,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Royals",
+      "Bulls",
+      "Lakers",
+      "Bullets",
+      "Conquistadors"
+    ],
+    "rating": 87,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1965,
+    "season": 1970
+  },
+  {
+    "entryId": "hal-greer-76ers-1969-second-rounders",
+    "playerId": 260,
+    "name": "Hal Greer",
+    "number": 15,
+    "positions": [
+      "SG"
+    ],
+    "era": "1950s-1970s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Nationals"
+    ],
+    "rating": 87,
+    "accolades": [
+      "Champion",
+      "7x All-NBA",
+      "9x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1969
+  },
+  {
+    "entryId": "hassan-whiteside-trail-blazers-2020-second-rounders",
+    "playerId": 341,
+    "name": "Hassan Whiteside",
+    "number": 21,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Kings",
+      "Heat",
+      "Jazz"
+    ],
+    "rating": 87,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "jae-crowder-celtics-2017-second-rounders",
+    "playerId": 1894,
+    "name": "Jae Crowder",
+    "number": 99,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Mavericks",
+      "Cavaliers",
+      "Jazz",
+      "Grizzlies",
+      "Suns",
+      "Bucks",
+      "Kings"
+    ],
+    "rating": 87,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2012,
+    "season": 2017
+  },
+  {
+    "entryId": "jerome-kersey-trail-blazers-1992-second-rounders",
+    "playerId": 3298,
+    "name": "Jerome Kersey",
+    "number": 25,
+    "positions": [
+      "SF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Warriors",
+      "Lakers",
+      "SuperSonics",
+      "Spurs",
+      "Bucks"
+    ],
+    "rating": 87,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1984,
+    "season": 1992
+  },
+  {
+    "entryId": "jerome-kersey-trail-blazers-1991-second-rounders",
+    "playerId": 3298,
+    "name": "Jerome Kersey",
+    "number": 25,
+    "positions": [
+      "SF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Warriors",
+      "Lakers",
+      "SuperSonics",
+      "Spurs",
+      "Bucks"
+    ],
+    "rating": 87,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1984,
+    "season": 1991
+  },
+  {
+    "entryId": "jerry-sloan-bulls-1975-second-rounders",
+    "playerId": 4941,
+    "name": "Jerry Sloan",
+    "number": 4,
+    "positions": [
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Bullets"
+    ],
+    "rating": 87,
+    "accolades": [
+      "2x All-Star",
+      "6x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1964,
+    "season": 1975
+  },
+  {
+    "entryId": "khris-middleton-bucks-2022-second-rounders",
+    "playerId": 110,
+    "name": "Khris Middleton",
+    "number": 22,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Pistons",
+      "Wizards"
+    ],
+    "rating": 87,
+    "accolades": [
+      "Champion",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "michael-adams-bullets-1992-second-rounders",
+    "playerId": 1020,
+    "name": "Michael Adams",
+    "number": 10,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Kings",
+      "Nuggets",
+      "Hornets"
+    ],
+    "rating": 87,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1985,
+    "season": 1992
+  },
+  {
+    "entryId": "micheal-williams-timberwolves-1993-second-rounders",
+    "playerId": 5652,
+    "name": "Micheal Williams",
+    "number": 24,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Pistons",
+      "Hornets",
+      "Pacers",
+      "Raptors"
+    ],
+    "rating": 87,
+    "accolades": [
+      "Champion",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1988,
+    "season": 1993
+  },
+  {
+    "entryId": "pat-beverley-clippers-2020-second-rounders",
+    "playerId": 411,
+    "name": "Pat Beverley",
+    "number": 21,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Rockets",
+      "Timberwolves",
+      "Lakers",
+      "76ers"
+    ],
+    "rating": 87,
+    "accolades": [
+      "3x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "randy-smith-braves-1978-second-rounders",
+    "playerId": 4994,
+    "name": "Randy Smith",
+    "number": 9,
+    "positions": [
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Braves",
+    "teams": [
+      "Braves",
+      "Clippers",
+      "Cavaliers",
+      "Knicks"
+    ],
+    "rating": 87,
+    "accolades": [
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1970,
+    "season": 1978
+  },
+  {
+    "entryId": "redd-bucks-2007-second-rounders",
+    "playerId": 633,
+    "name": "Michael Redd",
+    "number": 22,
+    "positions": [
+      "SF",
+      "PF",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Suns"
+    ],
+    "rating": 87,
+    "accolades": [
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2007
+  },
+  {
+    "entryId": "steve-mix-76ers-1975-second-rounders",
+    "playerId": 3939,
+    "name": "Steve Mix",
+    "number": 50,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Pistons",
+      "Rockets",
+      "Bucks"
+    ],
+    "rating": 87,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1969,
+    "season": 1975
+  },
+  {
+    "entryId": "truck-robinson-jazz-1978-second-rounders",
+    "playerId": 4643,
+    "name": "Truck Robinson",
+    "number": 21,
+    "positions": [
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Bullets",
+      "Hawks",
+      "Suns",
+      "Knicks"
+    ],
+    "rating": 87,
+    "accolades": [
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1974,
+    "season": 1978
+  },
+  {
+    "entryId": "anderson-varej-o-cavaliers-2010-second-rounders",
+    "playerId": 5373,
+    "name": "Anderson Varejão",
+    "number": 17,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2000s-2020s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Warriors"
+    ],
+    "rating": 86,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "Brazil",
+    "rings": 0,
+    "draftYear": 2004,
+    "season": 2010
+  },
+  {
+    "entryId": "archie-clark-76ers-1971-second-rounders",
+    "playerId": 1741,
+    "name": "Archie Clark",
+    "number": 21,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Lakers",
+      "Bullets",
+      "SuperSonics",
+      "Pistons"
+    ],
+    "rating": 86,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1966,
+    "season": 1971
+  },
+  {
+    "entryId": "billy-paultz-spurs-1978-second-rounders",
+    "playerId": 4305,
+    "name": "Billy Paultz",
+    "number": 5,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Nets",
+      "Rockets",
+      "Hawks",
+      "Jazz"
+    ],
+    "rating": 86,
+    "accolades": [
+      "Champion",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1970,
+    "season": 1978
+  },
+  {
+    "entryId": "bob-gross-trail-blazers-1977-second-rounders",
+    "playerId": 2632,
+    "name": "Bob Gross",
+    "number": 30,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Clippers"
+    ],
+    "rating": 86,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1975,
+    "season": 1977
+  },
+  {
+    "entryId": "bryon-russell-jazz-2000-second-rounders",
+    "playerId": 475,
+    "name": "Bryon Russell",
+    "number": 3,
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Wizards",
+      "Lakers",
+      "Nuggets"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2000
+  },
+  {
+    "entryId": "calvin-murphy-rockets-1971-second-rounders",
+    "playerId": 322,
+    "name": "Calvin Murphy",
+    "number": 23,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1971
+  },
+  {
+    "entryId": "cedric-ceballos-lakers-1996-second-rounders",
+    "playerId": 365,
+    "name": "Cedric Ceballos",
+    "number": 23,
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Suns",
+      "Mavericks",
+      "Heat"
+    ],
+    "rating": 86,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1996
+  },
+  {
+    "entryId": "cedric-ceballos-lakers-1995-second-rounders",
+    "playerId": 365,
+    "name": "Cedric Ceballos",
+    "number": 23,
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Suns",
+      "Mavericks",
+      "Heat"
+    ],
+    "rating": 86,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1995
+  },
+  {
+    "entryId": "clifford-ray-warriors-1975-second-rounders",
+    "playerId": 4514,
+    "name": "Clifford Ray",
+    "number": 44,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Bulls"
+    ],
+    "rating": 86,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1971,
+    "season": 1975
+  },
+  {
+    "entryId": "danny-ainge-celtics-1989-second-rounders",
+    "playerId": 547,
+    "name": "Danny Ainge",
+    "number": 44,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Kings",
+      "Trail Blazers",
+      "Suns"
+    ],
+    "rating": 86,
+    "accolades": [
+      "2x Champion",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1989
+  },
+  {
+    "entryId": "don-nelson-celtics-1972-second-rounders",
+    "playerId": 559,
+    "name": "Don Nelson",
+    "number": 19,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Zephyrs",
+      "Lakers"
+    ],
+    "rating": 86,
+    "accolades": [
+      "3x Champion"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1972
+  },
+  {
+    "entryId": "don-nelson-celtics-1970-second-rounders",
+    "playerId": 559,
+    "name": "Don Nelson",
+    "number": 19,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Zephyrs",
+      "Lakers"
+    ],
+    "rating": 86,
+    "accolades": [
+      "3x Champion"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1970
+  },
+  {
+    "entryId": "happy-hairston-lakers-1973-second-rounders",
+    "playerId": 2663,
+    "name": "Happy Hairston",
+    "number": 52,
+    "positions": [
+      "PF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Royals",
+      "Pistons"
+    ],
+    "rating": 86,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1964,
+    "season": 1973
+  },
+  {
+    "entryId": "happy-hairston-lakers-1972-second-rounders",
+    "playerId": 2663,
+    "name": "Happy Hairston",
+    "number": 52,
+    "positions": [
+      "PF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Royals",
+      "Pistons"
+    ],
+    "rating": 86,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1964,
+    "season": 1972
+  },
+  {
+    "entryId": "harry-gallatin-knicks-1954-second-rounders",
+    "playerId": 2426,
+    "name": "Harry Gallatin",
+    "number": 11,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1940s-1950s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Pistons"
+    ],
+    "rating": 86,
+    "accolades": [
+      "All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1954
+  },
+  {
+    "entryId": "hot-rod-williams-cavaliers-1992-second-rounders",
+    "playerId": 5629,
+    "name": "Hot Rod Williams",
+    "number": 18,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Suns",
+      "Mavericks"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1985,
+    "season": 1992
+  },
+  {
+    "entryId": "hot-rod-williams-cavaliers-1990-second-rounders",
+    "playerId": 5629,
+    "name": "Hot Rod Williams",
+    "number": 18,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Suns",
+      "Mavericks"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1985,
+    "season": 1990
+  },
+  {
+    "entryId": "isaiah-hartenstein-thunder-2025-second-rounders",
+    "playerId": 571,
+    "name": "Isaiah Hartenstein",
+    "number": 55,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Thunder",
+    "teams": [
+      "Thunder",
+      "Rockets",
+      "Cavaliers",
+      "Clippers",
+      "Knicks"
+    ],
+    "rating": 86,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2025
+  },
+  {
+    "entryId": "john-drew-hawks-1978-second-rounders",
+    "playerId": 2116,
+    "name": "John Drew",
+    "number": 22,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Jazz"
+    ],
+    "rating": 86,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1974,
+    "season": 1978
+  },
+  {
+    "entryId": "johnny-moore-spurs-1985-second-rounders",
+    "playerId": 3970,
+    "name": "Johnny Moore",
+    "number": 0,
+    "doubleZero": true,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1979,
+    "season": 1985
+  },
+  {
+    "entryId": "johnny-moore-spurs-1984-second-rounders",
+    "playerId": 3970,
+    "name": "Johnny Moore",
+    "number": 0,
+    "doubleZero": true,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1979,
+    "season": 1984
+  },
+  {
+    "entryId": "kenny-sears-knicks-1959-second-rounders",
+    "playerId": 4819,
+    "name": "Kenny Sears",
+    "number": 12,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1950s-1960s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Warriors"
+    ],
+    "rating": 86,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1953,
+    "season": 1959
+  },
+  {
+    "entryId": "lou-williams-clippers-2018-second-rounders",
+    "playerId": 124,
+    "name": "Lou Williams",
+    "number": 23,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "76ers",
+      "Hawks",
+      "Raptors",
+      "Lakers"
+    ],
+    "rating": 86,
+    "accolades": [
+      "2x Sixth Man"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2018
+  },
+  {
+    "entryId": "lou-williams-lakers-2017-second-rounders",
+    "playerId": 124,
+    "name": "Lou Williams",
+    "number": 23,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "76ers",
+      "Hawks",
+      "Raptors",
+      "Clippers"
+    ],
+    "rating": 86,
+    "accolades": [
+      "Sixth Man of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2017
+  },
+  {
+    "entryId": "malcolm-brogdon-bucks-2019-second-rounders",
+    "playerId": 1475,
+    "name": "Malcolm Brogdon",
+    "number": 13,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Pacers",
+      "Celtics",
+      "Trail Blazers",
+      "Wizards"
+    ],
+    "rating": 86,
+    "accolades": [
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2016,
+    "season": 2019
+  },
+  {
+    "entryId": "marcin-gortat-suns-2012-second-rounders",
+    "playerId": 2538,
+    "name": "Marcin Gortat",
+    "number": 4,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Magic",
+      "Wizards",
+      "Clippers"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "Poland",
+    "rings": 0,
+    "draftYear": 2005,
+    "season": 2012
+  },
+  {
+    "entryId": "mark-eaton-jazz-1989-second-rounders",
+    "playerId": 2164,
+    "name": "Mark Eaton",
+    "number": 53,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz"
+    ],
+    "rating": 86,
+    "accolades": [
+      "2x DPOY",
+      "All-Star",
+      "5x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1979,
+    "season": 1989
+  },
+  {
+    "entryId": "nic-claxton-nets-2023-second-rounders",
+    "playerId": 306,
+    "name": "Nic Claxton",
+    "number": 33,
+    "positions": [
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Bulls"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2023
+  },
+  {
+    "entryId": "p-j-brown-hornets-2003-second-rounders",
+    "playerId": 488,
+    "name": "P.J. Brown",
+    "number": 42,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Nets",
+      "Heat",
+      "Bulls",
+      "Celtics"
+    ],
+    "rating": 86,
+    "accolades": [
+      "3x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2003
+  },
+  {
+    "entryId": "pat-beverley-rockets-2017-second-rounders",
+    "playerId": 411,
+    "name": "Pat Beverley",
+    "number": 2,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Clippers",
+      "Timberwolves",
+      "Lakers",
+      "76ers"
+    ],
+    "rating": 86,
+    "accolades": [
+      "2x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2017
+  },
+  {
+    "entryId": "red-robbins-buccaneers-1968-second-rounders",
+    "playerId": 4605,
+    "name": "Red Robbins",
+    "number": 21,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Buccaneers",
+    "teams": [
+      "Buccaneers",
+      "Stars",
+      "Conquistadors",
+      "Squires"
+    ],
+    "rating": 86,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1966,
+    "season": 1968
+  },
+  {
+    "entryId": "richie-guerin-knicks-1962-second-rounders",
+    "playerId": 2641,
+    "name": "Richie Guerin",
+    "number": 9,
+    "positions": [
+      "SG"
+    ],
+    "era": "1950s-1970s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Hawks"
+    ],
+    "rating": 86,
+    "accolades": [
+      "3x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1954,
+    "season": 1962
+  },
+  {
+    "entryId": "robert-reid-rockets-1981-second-rounders",
+    "playerId": 4549,
+    "name": "Robert Reid",
+    "number": 50,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1990s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Hornets",
+      "Trail Blazers",
+      "76ers"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1977,
+    "season": 1981
+  },
+  {
+    "entryId": "rudy-larusso-warriors-1969-second-rounders",
+    "playerId": 3456,
+    "name": "Rudy LaRusso",
+    "number": 35,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1960s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Lakers"
+    ],
+    "rating": 86,
+    "accolades": [
+      "5x All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1959,
+    "season": 1969
+  },
+  {
+    "entryId": "rudy-larusso-lakers-1966-second-rounders",
+    "playerId": 3456,
+    "name": "Rudy LaRusso",
+    "number": 35,
+    "positions": [
+      "PF"
+    ],
+    "era": "1960s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Warriors"
+    ],
+    "rating": 86,
+    "accolades": [
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1959,
+    "season": 1966
+  },
+  {
+    "entryId": "steve-mix-76ers-1976-second-rounders",
+    "playerId": 3939,
+    "name": "Steve Mix",
+    "number": 50,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Pistons",
+      "Rockets",
+      "Bucks"
+    ],
+    "rating": 86,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1969,
+    "season": 1976
+  },
+  {
+    "entryId": "terry-dischinger-bullets-1964-second-rounders",
+    "playerId": 2073,
+    "name": "Terry Dischinger",
+    "number": 43,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Zephyrs",
+      "Pistons",
+      "Trail Blazers"
+    ],
+    "rating": 86,
+    "accolades": [
+      "Rookie of the Year",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1962,
+    "season": 1964
+  },
+  {
+    "entryId": "tom-owens-trail-blazers-1979-second-rounders",
+    "playerId": 4246,
+    "name": "Tom Owens",
+    "number": 25,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Cougars",
+      "Sounds",
+      "Spurs",
+      "Rockets",
+      "Pacers",
+      "Pistons"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1971,
+    "season": 1979
+  },
+  {
+    "entryId": "toni-kukoc-bucks-2003-second-rounders",
+    "playerId": 194,
+    "name": "Toni Kukoc",
+    "number": 7,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Bulls",
+      "76ers",
+      "Hawks"
+    ],
+    "rating": 86,
+    "accolades": [
+      "3x Champion",
+      "Sixth Man of the Year"
+    ],
+    "country": "Croatia",
+    "rings": 3,
+    "draftYear": null,
+    "season": 2003
+  },
+  {
+    "entryId": "toni-kukoc-bulls-1999-second-rounders",
+    "playerId": 194,
+    "name": "Toni Kukoc",
+    "number": 7,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "76ers",
+      "Hawks",
+      "Bucks"
+    ],
+    "rating": 86,
+    "accolades": [
+      "3x Champion",
+      "Sixth Man of the Year"
+    ],
+    "country": "Croatia",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1999
+  },
+  {
+    "entryId": "allen-leavell-rockets-1982-second-rounders",
+    "playerId": 3480,
+    "name": "Allen Leavell",
+    "number": 30,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1980s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1979,
+    "season": 1982
+  },
+  {
+    "entryId": "amir-johnson-raptors-2013-second-rounders",
+    "playerId": 3098,
+    "name": "Amir Johnson",
+    "number": 15,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Pistons",
+      "Celtics",
+      "76ers"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2005,
+    "season": 2013
+  },
+  {
+    "entryId": "anderson-varej-o-cavaliers-2013-second-rounders",
+    "playerId": 5373,
+    "name": "Anderson Varejão",
+    "number": 17,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Warriors"
+    ],
+    "rating": 85,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "Brazil",
+    "rings": 0,
+    "draftYear": 2004,
+    "season": 2013
+  },
+  {
+    "entryId": "brian-taylor-clippers-1981-second-rounders",
+    "playerId": 5163,
+    "name": "Brian Taylor",
+    "number": 14,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Nets",
+      "Kings",
+      "Nuggets"
+    ],
+    "rating": 85,
+    "accolades": [
+      "2x Champion",
+      "All-ABA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 1972,
+    "season": 1981
+  },
+  {
+    "entryId": "calvin-murphy-rockets-1977-second-rounders",
+    "playerId": 322,
+    "name": "Calvin Murphy",
+    "number": 23,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1977
+  },
+  {
+    "entryId": "chris-ford-celtics-1980-second-rounders",
+    "playerId": 2348,
+    "name": "Chris Ford",
+    "number": 42,
+    "positions": [
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Pistons"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1972,
+    "season": 1980
+  },
+  {
+    "entryId": "craig-ehlo-hawks-1994-second-rounders",
+    "playerId": 474,
+    "name": "Craig Ehlo",
+    "number": 3,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Rockets",
+      "Cavaliers",
+      "SuperSonics"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1994
+  },
+  {
+    "entryId": "curtis-perry-suns-1975-second-rounders",
+    "playerId": 4344,
+    "name": "Curtis Perry",
+    "number": 18,
+    "positions": [
+      "PF"
+    ],
+    "era": "1970s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Rockets",
+      "Bucks"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1970,
+    "season": 1975
+  },
+  {
+    "entryId": "daniel-gafford-wizards-2024-second-rounders",
+    "playerId": 423,
+    "name": "Daniel Gafford",
+    "number": 21,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Bulls",
+      "Mavericks"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2024
+  },
+  {
+    "entryId": "dave-robisch-cavaliers-1980-second-rounders",
+    "playerId": 4646,
+    "name": "Dave Robisch",
+    "number": 25,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Rockets",
+      "Nuggets",
+      "Pacers",
+      "Lakers",
+      "Kings"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1971,
+    "season": 1980
+  },
+  {
+    "entryId": "dave-twardzik-trail-blazers-1977-second-rounders",
+    "playerId": 5337,
+    "name": "Dave Twardzik",
+    "number": 13,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Squires"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Champion",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1972,
+    "season": 1977
+  },
+  {
+    "entryId": "don-kojis-rockets-1969-second-rounders",
+    "playerId": 3366,
+    "name": "Don Kojis",
+    "number": 44,
+    "positions": [
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Bullets",
+      "Pistons",
+      "Bulls",
+      "SuperSonics",
+      "Kings"
+    ],
+    "rating": 85,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1961,
+    "season": 1969
+  },
+  {
+    "entryId": "donnie-freeman-chaparrals-1972-second-rounders",
+    "playerId": 2391,
+    "name": "Donnie Freeman",
+    "number": 20,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Chaparrals",
+    "teams": [
+      "Chaparrals",
+      "Muskies",
+      "Floridians",
+      "Pacers",
+      "Spurs",
+      "Lakers"
+    ],
+    "rating": 85,
+    "accolades": [
+      "4x All-ABA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1966,
+    "season": 1972
+  },
+  {
+    "entryId": "foots-walker-cavaliers-1980-second-rounders",
+    "playerId": 5424,
+    "name": "Foots Walker",
+    "number": 14,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Nets"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1974,
+    "season": 1980
+  },
+  {
+    "entryId": "goran-dragic-heat-2017-second-rounders",
+    "playerId": 440,
+    "name": "Goran Dragic",
+    "number": 7,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Suns",
+      "Rockets",
+      "Raptors",
+      "Bulls"
+    ],
+    "rating": 85,
+    "accolades": [
+      "All-NBA",
+      "Most Improved"
+    ],
+    "country": "Slovenia",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2017
+  },
+  {
+    "entryId": "harry-gallatin-knicks-1953-second-rounders",
+    "playerId": 2426,
+    "name": "Harry Gallatin",
+    "number": 11,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1940s-1950s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Pistons"
+    ],
+    "rating": 85,
+    "accolades": [
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1953
+  },
+  {
+    "entryId": "isaiah-hartenstein-thunder-2026-second-rounders",
+    "playerId": 571,
+    "name": "Isaiah Hartenstein",
+    "number": 55,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Thunder",
+    "teams": [
+      "Thunder",
+      "Rockets",
+      "Cavaliers",
+      "Clippers",
+      "Knicks"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "jack-twyman-royals-1962-second-rounders",
+    "playerId": 328,
+    "name": "Jack Twyman",
+    "number": 27,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Royals",
+    "teams": [
+      "Royals"
+    ],
+    "rating": 85,
+    "accolades": [
+      "2x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1962
+  },
+  {
+    "entryId": "jae-crowder-celtics-2016-second-rounders",
+    "playerId": 1894,
+    "name": "Jae Crowder",
+    "number": 99,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Mavericks",
+      "Cavaliers",
+      "Jazz",
+      "Grizzlies",
+      "Suns",
+      "Bucks",
+      "Kings"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2012,
+    "season": 2016
+  },
+  {
+    "entryId": "james-silas-spurs-1976-second-rounders",
+    "playerId": 4889,
+    "name": "James Silas",
+    "number": 13,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Chaparrals",
+      "Cavaliers"
+    ],
+    "rating": 85,
+    "accolades": [
+      "2x All-ABA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1972,
+    "season": 1976
+  },
+  {
+    "entryId": "jon-mcglocklin-bucks-1971-second-rounders",
+    "playerId": 591,
+    "name": "Jon McGlocklin",
+    "number": 14,
+    "positions": [
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Royals",
+      "Rockets"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Champion",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1971
+  },
+  {
+    "entryId": "kevin-porter-bullets-1981-second-rounders",
+    "playerId": 4419,
+    "name": "Kevin Porter",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Pistons",
+      "Nets"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1972,
+    "season": 1981
+  },
+  {
+    "entryId": "kyle-korver-hawks-2014-second-rounders",
+    "playerId": 3380,
+    "name": "Kyle Korver",
+    "number": 26,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "76ers",
+      "Jazz",
+      "Bulls",
+      "Cavaliers",
+      "Bucks"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2003,
+    "season": 2014
+  },
+  {
+    "entryId": "larry-costello-nationals-1961-second-rounders",
+    "playerId": 1850,
+    "name": "Larry Costello",
+    "number": 21,
+    "positions": [
+      "PG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Nationals",
+    "teams": [
+      "Nationals",
+      "Warriors",
+      "76ers"
+    ],
+    "rating": 85,
+    "accolades": [
+      "All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1954,
+    "season": 1961
+  },
+  {
+    "entryId": "larry-kenon-spurs-1978-second-rounders",
+    "playerId": 3292,
+    "name": "Larry Kenon",
+    "number": 35,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Nets",
+      "Bulls",
+      "Cavaliers"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Champion",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1973,
+    "season": 1978
+  },
+  {
+    "entryId": "larry-steele-trail-blazers-1975-second-rounders",
+    "playerId": 5065,
+    "name": "Larry Steele",
+    "number": 15,
+    "positions": [
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1971,
+    "season": 1975
+  },
+  {
+    "entryId": "m-l-carr-pistons-1979-second-rounders",
+    "playerId": 1661,
+    "name": "M.L. Carr",
+    "number": 30,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Spirits",
+      "Celtics"
+    ],
+    "rating": 85,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1973,
+    "season": 1979
+  },
+  {
+    "entryId": "malcolm-brogdon-celtics-2023-second-rounders",
+    "playerId": 1475,
+    "name": "Malcolm Brogdon",
+    "number": 13,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Bucks",
+      "Pacers",
+      "Trail Blazers",
+      "Wizards"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Rookie of the Year",
+      "Sixth Man of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2016,
+    "season": 2023
+  },
+  {
+    "entryId": "marcin-gortat-wizards-2015-second-rounders",
+    "playerId": 2538,
+    "name": "Marcin Gortat",
+    "number": 4,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Magic",
+      "Suns",
+      "Clippers"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "Poland",
+    "rings": 0,
+    "draftYear": 2005,
+    "season": 2015
+  },
+  {
+    "entryId": "mario-chalmers-heat-2012-second-rounders",
+    "playerId": 1699,
+    "name": "Mario Chalmers",
+    "number": 15,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Grizzlies"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2008,
+    "season": 2012
+  },
+  {
+    "entryId": "mario-elie-spurs-1999-second-rounders",
+    "playerId": 2205,
+    "name": "Mario Elie",
+    "number": 17,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Warriors",
+      "Trail Blazers",
+      "Rockets",
+      "Suns"
+    ],
+    "rating": 85,
+    "accolades": [
+      "3x Champion"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": 1985,
+    "season": 1999
+  },
+  {
+    "entryId": "mario-elie-rockets-1997-second-rounders",
+    "playerId": 2205,
+    "name": "Mario Elie",
+    "number": 17,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Warriors",
+      "Trail Blazers",
+      "Spurs",
+      "Suns"
+    ],
+    "rating": 85,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 1985,
+    "season": 1997
+  },
+  {
+    "entryId": "mark-west-suns-1990-second-rounders",
+    "playerId": 5536,
+    "name": "Mark West",
+    "number": 41,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-2000s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Mavericks",
+      "Cavaliers",
+      "Pistons",
+      "Pacers",
+      "Hawks"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1983,
+    "season": 1990
+  },
+  {
+    "entryId": "mehmet-okur-jazz-2007-second-rounders",
     "playerId": 387,
     "name": "Mehmet Okur",
     "number": 13,
@@ -304,143 +5411,2691 @@
       "PF"
     ],
     "era": "2000s-2010s",
-    "team": "Pistons",
+    "team": "Jazz",
     "teams": [
+      "Jazz",
       "Pistons",
-      "Jazz"
+      "Nets"
     ],
-    "rating": 78,
+    "rating": 85,
     "accolades": [
-      "All-Star",
       "Champion",
-      "Stretch-five pioneer"
+      "All-Star"
     ],
     "country": "Turkey",
-    "rings": 1
+    "rings": 1,
+    "draftYear": null,
+    "season": 2007
   },
   {
-    "entryId": "boris-diaw-hawks-2nd-rounder",
-    "playerId": 406,
-    "name": "Boris Diaw",
-    "number": 33,
+    "entryId": "mehmet-okur-jazz-2006-second-rounders",
+    "playerId": 387,
+    "name": "Mehmet Okur",
+    "number": 13,
     "positions": [
       "PF",
-      "SF",
       "C"
     ],
     "era": "2000s-2010s",
-    "team": "Hawks",
+    "team": "Jazz",
     "teams": [
-      "Hawks",
-      "Suns",
-      "Bobcats",
-      "Spurs",
-      "Jazz"
+      "Jazz",
+      "Pistons",
+      "Nets"
     ],
-    "rating": 77,
+    "rating": 85,
     "accolades": [
-      "Champion",
-      "MIP",
-      "Espresso connoisseur"
+      "Champion"
     ],
-    "country": "France",
-    "rings": 1
+    "country": "Turkey",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2006
   },
   {
-    "entryId": "jordan-clarkson-lakers-2nd-rounder",
-    "playerId": 159,
-    "name": "Jordan Clarkson",
-    "number": 0,
+    "entryId": "mickey-johnson-pacers-1980-second-rounders",
+    "playerId": 3147,
+    "name": "Mickey Johnson",
+    "number": 8,
     "positions": [
-      "SG"
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Bulls",
+      "Bucks",
+      "Nets",
+      "Warriors"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1974,
+    "season": 1980
+  },
+  {
+    "entryId": "mitchell-robinson-knicks-2020-second-rounders",
+    "playerId": 451,
+    "name": "Mitchell Robinson",
+    "number": 23,
+    "positions": [
+      "C"
     ],
     "era": "2010s-2020s",
-    "team": "Lakers",
+    "team": "Knicks",
     "teams": [
-      "Lakers",
-      "Jazz"
+      "Knicks",
+      "Celtics"
     ],
-    "rating": 77,
-    "accolades": [
-      "6th Man of the Year"
-    ],
+    "rating": 85,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
   },
   {
-    "entryId": "montrezl-harrell-rockets-2nd-rounder",
+    "entryId": "montrezl-harrell-wizards-2022-second-rounders",
+    "playerId": 342,
+    "name": "Montrezl Harrell",
+    "number": 6,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Rockets",
+      "Clippers",
+      "Lakers",
+      "76ers"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Sixth Man of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "montrezl-harrell-clippers-2020-second-rounders",
     "playerId": 342,
     "name": "Montrezl Harrell",
     "number": 5,
     "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Rockets",
+      "Lakers",
+      "Wizards",
+      "76ers"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Sixth Man of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "neemias-queta-celtics-2027-second-rounders",
+    "playerId": 619,
+    "name": "Neemias Queta",
+    "number": 88,
+    "positions": [
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Kings"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "Portugal",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2027
+  },
+  {
+    "entryId": "neemias-queta-celtics-2026-second-rounders",
+    "playerId": 619,
+    "name": "Neemias Queta",
+    "number": 88,
+    "positions": [
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Kings"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "Portugal",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "nick-van-exel-nuggets-2001-second-rounders",
+    "playerId": 366,
+    "name": "Nick Van Exel",
+    "number": 31,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Lakers",
+      "Mavericks",
+      "Warriors",
+      "Trail Blazers",
+      "Spurs"
+    ],
+    "rating": 85,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2001
+  },
+  {
+    "entryId": "nick-van-exel-lakers-1998-second-rounders",
+    "playerId": 366,
+    "name": "Nick Van Exel",
+    "number": 9,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Nuggets",
+      "Mavericks",
+      "Warriors",
+      "Trail Blazers",
+      "Spurs"
+    ],
+    "rating": 85,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1998
+  },
+  {
+    "entryId": "p-j-brown-heat-1999-second-rounders",
+    "playerId": 488,
+    "name": "P.J. Brown",
+    "number": 42,
+    "positions": [
       "PF",
       "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Nets",
+      "Hornets",
+      "Bulls",
+      "Celtics"
+    ],
+    "rating": 85,
+    "accolades": [
+      "2x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1999
+  },
+  {
+    "entryId": "patty-mills-spurs-2014-second-rounders",
+    "playerId": 627,
+    "name": "Patty Mills",
+    "number": 8,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Trail Blazers",
+      "Nets",
+      "Heat",
+      "Clippers"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "Australia",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2014
+  },
+  {
+    "entryId": "robert-reid-rockets-1980-second-rounders",
+    "playerId": 4549,
+    "name": "Robert Reid",
+    "number": 50,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1990s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Hornets",
+      "Trail Blazers",
+      "76ers"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1977,
+    "season": 1980
+  },
+  {
+    "entryId": "ruben-patterson-supersonics-2001-second-rounders",
+    "playerId": 4297,
+    "name": "Ruben Patterson",
+    "number": 21,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Lakers",
+      "Trail Blazers",
+      "Nuggets",
+      "Bucks",
+      "Clippers"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1998,
+    "season": 2001
+  },
+  {
+    "entryId": "sherman-douglas-heat-1991-second-rounders",
+    "playerId": 2100,
+    "name": "Sherman Douglas",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Celtics",
+      "Bucks",
+      "Nets",
+      "Clippers"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1989,
+    "season": 1991
+  },
+  {
+    "entryId": "steve-blake-trail-blazers-2009-second-rounders",
+    "playerId": 1338,
+    "name": "Steve Blake",
+    "number": 2,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Wizards",
+      "Nuggets",
+      "Lakers",
+      "Warriors",
+      "Pistons"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2003,
+    "season": 2009
+  },
+  {
+    "entryId": "steve-kerr-bulls-1996-second-rounders",
+    "playerId": 653,
+    "name": "Steve Kerr",
+    "number": 25,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Suns",
+      "Cavaliers",
+      "Magic",
+      "Spurs",
+      "Trail Blazers"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1996
+  },
+  {
+    "entryId": "stu-lantz-rockets-1971-second-rounders",
+    "playerId": 3450,
+    "name": "Stu Lantz",
+    "number": 22,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Pistons",
+      "Lakers"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1968,
+    "season": 1971
+  },
+  {
+    "entryId": "terry-tyler-pistons-1982-second-rounders",
+    "playerId": 5340,
+    "name": "Terry Tyler",
+    "number": 41,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Kings",
+      "Mavericks"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1978,
+    "season": 1982
+  },
+  {
+    "entryId": "terry-tyler-pistons-1981-second-rounders",
+    "playerId": 5340,
+    "name": "Terry Tyler",
+    "number": 41,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Kings",
+      "Mavericks"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1978,
+    "season": 1981
+  },
+  {
+    "entryId": "voshon-lenard-heat-1997-second-rounders",
+    "playerId": 3509,
+    "name": "Voshon Lenard",
+    "number": 21,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Nuggets",
+      "Raptors"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1994,
+    "season": 1997
+  },
+  {
+    "entryId": "warren-jabali-rockets-1973-second-rounders",
+    "playerId": 3009,
+    "name": "Warren Jabali",
+    "number": 12,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Oaks",
+      "Capitols",
+      "Pacers",
+      "Floridians",
+      "Conquistadors"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Champion",
+      "All-ABA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1968,
+    "season": 1973
+  },
+  {
+    "entryId": "ar-nas-mar-iulionis-warriors-1992-second-rounders",
+    "playerId": 3665,
+    "name": "Šarūnas Marčiulionis",
+    "number": 13,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "SuperSonics",
+      "Kings",
+      "Nuggets"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "Lithuania",
+    "rings": 0,
+    "draftYear": 1987,
+    "season": 1992
+  },
+  {
+    "entryId": "andy-phillip-warriors-1951-second-rounders",
+    "playerId": 353,
+    "name": "Andy Phillip",
+    "number": 7,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1940s-1950s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Stags",
+      "Pistons",
+      "Celtics"
+    ],
+    "rating": 84,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1951
+  },
+  {
+    "entryId": "antonio-davis-raptors-2001-second-rounders",
+    "playerId": 480,
+    "name": "Antonio Davis",
+    "number": 33,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Pacers",
+      "Bulls",
+      "Knicks"
+    ],
+    "rating": 84,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2001
+  },
+  {
+    "entryId": "bill-bridges-hawks-1968-second-rounders",
+    "playerId": 1458,
+    "name": "Bill Bridges",
+    "number": 32,
+    "positions": [
+      "PF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "76ers",
+      "Lakers"
+    ],
+    "rating": 84,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1961,
+    "season": 1968
+  },
+  {
+    "entryId": "bill-bridges-hawks-1967-second-rounders",
+    "playerId": 1458,
+    "name": "Bill Bridges",
+    "number": 32,
+    "positions": [
+      "PF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "76ers",
+      "Lakers"
+    ],
+    "rating": 84,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1961,
+    "season": 1967
+  },
+  {
+    "entryId": "brent-price-bullets-1996-second-rounders",
+    "playerId": 4447,
+    "name": "Brent Price",
+    "number": 20,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Rockets",
+      "Grizzlies",
+      "Kings"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1992,
+    "season": 1996
+  },
+  {
+    "entryId": "brian-cardinal-warriors-2004-second-rounders",
+    "playerId": 1639,
+    "name": "Brian Cardinal",
+    "number": 35,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Pistons",
+      "Wizards",
+      "Grizzlies",
+      "Timberwolves",
+      "Mavericks"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2000,
+    "season": 2004
+  },
+  {
+    "entryId": "chandler-parsons-rockets-2014-second-rounders",
+    "playerId": 4285,
+    "name": "Chandler Parsons",
+    "number": 25,
+    "positions": [
+      "SF"
     ],
     "era": "2010s-2020s",
     "team": "Rockets",
     "teams": [
       "Rockets",
-      "Clippers",
-      "Lakers",
-      "Wizards",
-      "Hornets",
-      "76ers"
+      "Mavericks",
+      "Grizzlies",
+      "Hawks"
     ],
-    "rating": 77,
-    "accolades": [
-      "6MOY"
-    ],
+    "rating": 84,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "draftYear": 2011,
+    "season": 2014
   },
   {
-    "entryId": "jeff-hornacek-suns-2nd-rounder",
-    "playerId": 199,
-    "name": "Jeff Hornacek",
-    "number": 14,
+    "entryId": "charlie-scott-suns-1974-second-rounders",
+    "playerId": 4803,
+    "name": "Charlie Scott",
+    "number": 33,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Squires",
+      "Celtics",
+      "Lakers",
+      "Nuggets"
+    ],
+    "rating": 84,
+    "accolades": [
+      "3x All-ABA",
+      "Rookie of the Year",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1970,
+    "season": 1974
+  },
+  {
+    "entryId": "craig-ehlo-cavaliers-1993-second-rounders",
+    "playerId": 474,
+    "name": "Craig Ehlo",
+    "number": 3,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Rockets",
+      "Hawks",
+      "SuperSonics"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1993
+  },
+  {
+    "entryId": "craig-hodges-bucks-1986-second-rounders",
+    "playerId": 2879,
+    "name": "Craig Hodges",
+    "number": 15,
     "positions": [
       "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Clippers",
+      "Bulls"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1982,
+    "season": 1986
+  },
+  {
+    "entryId": "cuttino-mobley-rockets-2002-second-rounders",
+    "playerId": 545,
+    "name": "Cuttino Mobley",
+    "number": 5,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Kings",
+      "Clippers"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2002
+  },
+  {
+    "entryId": "cuttino-mobley-rockets-2001-second-rounders",
+    "playerId": 545,
+    "name": "Cuttino Mobley",
+    "number": 5,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Kings",
+      "Clippers"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2001
+  },
+  {
+    "entryId": "darwin-cook-nets-1983-second-rounders",
+    "playerId": 1821,
+    "name": "Darwin Cook",
+    "number": 12,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1980s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Bullets",
+      "Spurs"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1980,
+    "season": 1983
+  },
+  {
+    "entryId": "davis-bertans-wizards-2020-second-rounders",
+    "playerId": 454,
+    "name": "Davis Bertans",
+    "number": 42,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Spurs",
+      "Mavericks",
+      "Hornets"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "Latvia",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "dick-snyder-supersonics-1971-second-rounders",
+    "playerId": 5016,
+    "name": "Dick Snyder",
+    "number": 10,
+    "positions": [
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Hawks",
+      "Suns",
+      "Cavaliers"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1966,
+    "season": 1971
+  },
+  {
+    "entryId": "dick-van-arsdale-suns-1972-second-rounders",
+    "playerId": 5359,
+    "name": "Dick Van Arsdale",
+    "number": 5,
+    "positions": [
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Knicks"
+    ],
+    "rating": 84,
+    "accolades": [
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1965,
+    "season": 1972
+  },
+  {
+    "entryId": "donnie-freeman-floridians-1969-second-rounders",
+    "playerId": 2391,
+    "name": "Donnie Freeman",
+    "number": 20,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Floridians",
+    "teams": [
+      "Floridians",
+      "Muskies",
+      "Chaparrals",
+      "Pacers",
+      "Spurs",
+      "Lakers"
+    ],
+    "rating": 84,
+    "accolades": [
+      "All-ABA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1966,
+    "season": 1969
+  },
+  {
+    "entryId": "drazen-petrovic-nets-1993-second-rounders",
+    "playerId": 195,
+    "name": "Drazen Petrovic",
+    "number": 3,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Trail Blazers"
+    ],
+    "rating": 84,
+    "accolades": [
+      "All-NBA"
+    ],
+    "country": "Croatia",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1993
+  },
+  {
+    "entryId": "dwight-powell-mavericks-2019-second-rounders",
+    "playerId": 437,
+    "name": "Dwight Powell",
+    "number": 7,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "Canada",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2019
+  },
+  {
+    "entryId": "eddie-johnson-suns-1989-second-rounders",
+    "playerId": 3123,
+    "name": "Eddie Johnson",
+    "number": 8,
+    "positions": [
+      "SF"
     ],
     "era": "1980s-1990s",
     "team": "Suns",
     "teams": [
       "Suns",
-      "Jazz"
+      "Kings",
+      "SuperSonics",
+      "Hornets",
+      "Pacers",
+      "Rockets"
     ],
-    "rating": 77,
+    "rating": 84,
     "accolades": [
-      "Sharpshooter"
+      "Sixth Man of the Year"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "draftYear": 1981,
+    "season": 1989
   },
   {
-    "entryId": "lance-stephenson-pacers-2nd-rounder",
-    "playerId": 390,
-    "name": "Lance Stephenson",
-    "number": 1,
+    "entryId": "flynn-robinson-bucks-1969-second-rounders",
+    "playerId": 4628,
+    "name": "Flynn Robinson",
+    "number": 21,
     "positions": [
-      "SG",
+      "PG",
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Royals",
+      "Bulls",
+      "Lakers",
+      "Bullets",
+      "Conquistadors"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1965,
+    "season": 1969
+  },
+  {
+    "entryId": "foots-walker-cavaliers-1979-second-rounders",
+    "playerId": 5424,
+    "name": "Foots Walker",
+    "number": 14,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Nets"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1974,
+    "season": 1979
+  },
+  {
+    "entryId": "fred-hoiberg-timberwolves-2005-second-rounders",
+    "playerId": 2887,
+    "name": "Fred Hoiberg",
+    "number": 32,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Pacers",
+      "Bulls"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1995,
+    "season": 2005
+  },
+  {
+    "entryId": "gene-banks-spurs-1984-second-rounders",
+    "playerId": 1186,
+    "name": "Gene Banks",
+    "number": 20,
+    "positions": [
+      "PF",
       "SF"
     ],
+    "era": "1980s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Bulls"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1981,
+    "season": 1984
+  },
+  {
+    "entryId": "gene-banks-spurs-1983-second-rounders",
+    "playerId": 1186,
+    "name": "Gene Banks",
+    "number": 20,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1980s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Bulls"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1981,
+    "season": 1983
+  },
+  {
+    "entryId": "greg-smith-bucks-1971-second-rounders",
+    "playerId": 4973,
+    "name": "Greg Smith",
+    "number": 4,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Rockets",
+      "Trail Blazers"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1968,
+    "season": 1971
+  },
+  {
+    "entryId": "herb-jones-pelicans-2024-second-rounders",
+    "playerId": 395,
+    "name": "Herb Jones",
+    "number": 5,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Pelicans",
+    "teams": [
+      "Pelicans"
+    ],
+    "rating": 84,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2024
+  },
+  {
+    "entryId": "james-donaldson-mavericks-1987-second-rounders",
+    "playerId": 2083,
+    "name": "James Donaldson",
+    "number": 40,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "SuperSonics",
+      "Clippers",
+      "Jazz"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "United Kingdom",
+    "rings": 0,
+    "draftYear": 1979,
+    "season": 1987
+  },
+  {
+    "entryId": "jerry-sloan-bulls-1974-second-rounders",
+    "playerId": 4941,
+    "name": "Jerry Sloan",
+    "number": 4,
+    "positions": [
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Bullets"
+    ],
+    "rating": 84,
+    "accolades": [
+      "2x All-Star",
+      "5x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1964,
+    "season": 1974
+  },
+  {
+    "entryId": "jim-pollard-lakers-1952-second-rounders",
+    "playerId": 4403,
+    "name": "Jim Pollard",
+    "number": 17,
+    "positions": [
+      "SF"
+    ],
+    "era": "1940s-1950s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 84,
+    "accolades": [
+      "3x Champion",
+      "3x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1952
+  },
+  {
+    "entryId": "jim-pollard-lakers-1949-second-rounders",
+    "playerId": 4403,
+    "name": "Jim Pollard",
+    "number": 17,
+    "positions": [
+      "SF"
+    ],
+    "era": "1940s-1950s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Champion",
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1949
+  },
+  {
+    "entryId": "jim-price-bucks-1975-second-rounders",
+    "playerId": 4448,
+    "name": "Jim Price",
+    "number": 15,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Lakers",
+      "Nuggets"
+    ],
+    "rating": 84,
+    "accolades": [
+      "All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1972,
+    "season": 1975
+  },
+  {
+    "entryId": "josh-mcroberts-bobcats-2014-second-rounders",
+    "playerId": 3844,
+    "name": "Josh McRoberts",
+    "number": 11,
+    "positions": [
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Bobcats",
+    "teams": [
+      "Bobcats",
+      "Trail Blazers",
+      "Pacers",
+      "Lakers",
+      "Heat",
+      "Mavericks"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2007,
+    "season": 2014
+  },
+  {
+    "entryId": "k-c-jones-celtics-1965-second-rounders",
+    "playerId": 326,
+    "name": "K.C. Jones",
+    "number": 25,
+    "positions": [
+      "PG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 84,
+    "accolades": [
+      "7x Champion"
+    ],
+    "country": "USA",
+    "rings": 7,
+    "draftYear": null,
+    "season": 1965
+  },
+  {
+    "entryId": "lonnie-shelton-supersonics-1980-second-rounders",
+    "playerId": 4865,
+    "name": "Lonnie Shelton",
+    "number": 8,
+    "positions": [
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Knicks",
+      "Cavaliers"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1976,
+    "season": 1980
+  },
+  {
+    "entryId": "manute-bol-bullets-1986-second-rounders",
+    "playerId": 463,
+    "name": "Manute Bol",
+    "number": 10,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Warriors",
+      "76ers"
+    ],
+    "rating": 84,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "South Sudan",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1986
+  },
+  {
+    "entryId": "mario-chalmers-heat-2013-second-rounders",
+    "playerId": 1699,
+    "name": "Mario Chalmers",
+    "number": 15,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Grizzlies"
+    ],
+    "rating": 84,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 2008,
+    "season": 2013
+  },
+  {
+    "entryId": "matt-barnes-clippers-2015-second-rounders",
+    "playerId": 1204,
+    "name": "Matt Barnes",
+    "number": 22,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Kings",
+      "76ers",
+      "Warriors",
+      "Suns",
+      "Magic",
+      "Lakers",
+      "Grizzlies"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2002,
+    "season": 2015
+  },
+  {
+    "entryId": "matt-barnes-magic-2010-second-rounders",
+    "playerId": 1204,
+    "name": "Matt Barnes",
+    "number": 22,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Clippers",
+      "Kings",
+      "76ers",
+      "Warriors",
+      "Suns",
+      "Lakers",
+      "Grizzlies"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2002,
+    "season": 2010
+  },
+  {
+    "entryId": "matt-bonner-spurs-2009-second-rounders",
+    "playerId": 407,
+    "name": "Matt Bonner",
+    "number": 15,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Raptors"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2009
+  },
+  {
+    "entryId": "mickey-johnson-bucks-1982-second-rounders",
+    "playerId": 3147,
+    "name": "Mickey Johnson",
+    "number": 43,
+    "positions": [
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Bulls",
+      "Pacers",
+      "Nets",
+      "Warriors"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1974,
+    "season": 1982
+  },
+  {
+    "entryId": "mike-riordan-bullets-1973-second-rounders",
+    "playerId": 4596,
+    "name": "Mike Riordan",
+    "number": 6,
+    "positions": [
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Knicks"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Champion",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1967,
+    "season": 1973
+  },
+  {
+    "entryId": "mitchell-robinson-knicks-2023-second-rounders",
+    "playerId": 451,
+    "name": "Mitchell Robinson",
+    "number": 23,
+    "positions": [
+      "C"
+    ],
     "era": "2010s-2020s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Celtics"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2023
+  },
+  {
+    "entryId": "pj-tucker-rockets-2018-second-rounders",
+    "playerId": 405,
+    "name": "PJ Tucker",
+    "number": 4,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Raptors",
+      "Suns",
+      "Bucks",
+      "Heat",
+      "76ers",
+      "Clippers",
+      "Knicks"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2018
+  },
+  {
+    "entryId": "rafer-alston-rockets-2008-second-rounders",
+    "playerId": 1068,
+    "name": "Rafer Alston",
+    "number": 12,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Bucks",
+      "Raptors",
+      "Heat"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1998,
+    "season": 2008
+  },
+  {
+    "entryId": "rafer-alston-rockets-2007-second-rounders",
+    "playerId": 1068,
+    "name": "Rafer Alston",
+    "number": 12,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Bucks",
+      "Raptors",
+      "Heat"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1998,
+    "season": 2007
+  },
+  {
+    "entryId": "richie-guerin-hawks-1966-second-rounders",
+    "playerId": 2641,
+    "name": "Richie Guerin",
+    "number": 15,
+    "positions": [
+      "SG"
+    ],
+    "era": "1950s-1970s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Knicks"
+    ],
+    "rating": 84,
+    "accolades": [
+      "3x All-NBA",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1954,
+    "season": 1966
+  },
+  {
+    "entryId": "sherman-douglas-heat-1990-second-rounders",
+    "playerId": 2100,
+    "name": "Sherman Douglas",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Celtics",
+      "Bucks",
+      "Nets",
+      "Clippers"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1989,
+    "season": 1990
+  },
+  {
+    "entryId": "spencer-dinwiddie-nets-2020-second-rounders",
+    "playerId": 158,
+    "name": "Spencer Dinwiddie",
+    "number": 26,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Pistons",
+      "Mavericks"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "steve-hawes-hawks-1980-second-rounders",
+    "playerId": 2775,
+    "name": "Steve Hawes",
+    "number": 10,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Rockets",
+      "Trail Blazers",
+      "SuperSonics"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1972,
+    "season": 1980
+  },
+  {
+    "entryId": "steve-hawes-hawks-1979-second-rounders",
+    "playerId": 2775,
+    "name": "Steve Hawes",
+    "number": 10,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Rockets",
+      "Trail Blazers",
+      "SuperSonics"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1972,
+    "season": 1979
+  },
+  {
+    "entryId": "steve-kerr-bulls-1997-second-rounders",
+    "playerId": 653,
+    "name": "Steve Kerr",
+    "number": 25,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Suns",
+      "Cavaliers",
+      "Magic",
+      "Spurs",
+      "Trail Blazers"
+    ],
+    "rating": 84,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1997
+  },
+  {
+    "entryId": "tom-owens-trail-blazers-1980-second-rounders",
+    "playerId": 4246,
+    "name": "Tom Owens",
+    "number": 25,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Cougars",
+      "Sounds",
+      "Spurs",
+      "Rockets",
+      "Pacers",
+      "Pistons"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1971,
+    "season": 1980
+  },
+  {
+    "entryId": "willie-wise-stars-1974-second-rounders",
+    "playerId": 5718,
+    "name": "Willie Wise",
+    "number": 42,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s",
+    "team": "Stars",
+    "teams": [
+      "Stars",
+      "Squires",
+      "Nuggets",
+      "SuperSonics"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Champion",
+      "2x All-ABA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1969,
+    "season": 1974
+  },
+  {
+    "entryId": "allen-leavell-rockets-1983-second-rounders",
+    "playerId": 3480,
+    "name": "Allen Leavell",
+    "number": 30,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1980s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1979,
+    "season": 1983
+  },
+  {
+    "entryId": "andy-phillip-stags-1950-second-rounders",
+    "playerId": 353,
+    "name": "Andy Phillip",
+    "number": 19,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1940s-1950s",
+    "team": "Stags",
+    "teams": [
+      "Stags",
+      "Warriors",
+      "Pistons",
+      "Celtics"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1950
+  },
+  {
+    "entryId": "billy-paultz-spurs-1977-second-rounders",
+    "playerId": 4305,
+    "name": "Billy Paultz",
+    "number": 5,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Nets",
+      "Rockets",
+      "Hawks",
+      "Jazz"
+    ],
+    "rating": 83,
+    "accolades": [
+      "Champion",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1970,
+    "season": 1977
+  },
+  {
+    "entryId": "chandler-parsons-mavericks-2016-second-rounders",
+    "playerId": 4285,
+    "name": "Chandler Parsons",
+    "number": 25,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Rockets",
+      "Grizzlies",
+      "Hawks"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2011,
+    "season": 2016
+  },
+  {
+    "entryId": "charlie-scott-suns-1975-second-rounders",
+    "playerId": 4803,
+    "name": "Charlie Scott",
+    "number": 33,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Squires",
+      "Celtics",
+      "Lakers",
+      "Nuggets"
+    ],
+    "rating": 83,
+    "accolades": [
+      "3x All-ABA",
+      "Rookie of the Year",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1970,
+    "season": 1975
+  },
+  {
+    "entryId": "chris-ford-pistons-1977-second-rounders",
+    "playerId": 2348,
+    "name": "Chris Ford",
+    "number": 42,
+    "positions": [
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Celtics"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1972,
+    "season": 1977
+  },
+  {
+    "entryId": "daniel-gafford-mavericks-2025-second-rounders",
+    "playerId": 423,
+    "name": "Daniel Gafford",
+    "number": 21,
+    "positions": [
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Bulls",
+      "Wizards"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2025
+  },
+  {
+    "entryId": "dave-twardzik-trail-blazers-1978-second-rounders",
+    "playerId": 5337,
+    "name": "Dave Twardzik",
+    "number": 13,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Squires"
+    ],
+    "rating": 83,
+    "accolades": [
+      "Champion",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1972,
+    "season": 1978
+  },
+  {
+    "entryId": "dick-snyder-supersonics-1972-second-rounders",
+    "playerId": 5016,
+    "name": "Dick Snyder",
+    "number": 10,
+    "positions": [
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Hawks",
+      "Suns",
+      "Cavaliers"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1966,
+    "season": 1972
+  },
+  {
+    "entryId": "dwight-powell-mavericks-2018-second-rounders",
+    "playerId": 437,
+    "name": "Dwight Powell",
+    "number": 7,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "Canada",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2018
+  },
+  {
+    "entryId": "jack-twyman-royals-1963-second-rounders",
+    "playerId": 328,
+    "name": "Jack Twyman",
+    "number": 27,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Royals",
+    "teams": [
+      "Royals"
+    ],
+    "rating": 83,
+    "accolades": [
+      "2x All-NBA",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1963
+  },
+  {
+    "entryId": "james-donaldson-mavericks-1988-second-rounders",
+    "playerId": 2083,
+    "name": "James Donaldson",
+    "number": 40,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "SuperSonics",
+      "Clippers",
+      "Jazz"
+    ],
+    "rating": 83,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "United Kingdom",
+    "rings": 0,
+    "draftYear": 1979,
+    "season": 1988
+  },
+  {
+    "entryId": "kevin-porter-pistons-1979-second-rounders",
+    "playerId": 4419,
+    "name": "Kevin Porter",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Bullets",
+      "Nets"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1972,
+    "season": 1979
+  },
+  {
+    "entryId": "larry-costello-nationals-1962-second-rounders",
+    "playerId": 1850,
+    "name": "Larry Costello",
+    "number": 21,
+    "positions": [
+      "PG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Nationals",
+    "teams": [
+      "Nationals",
+      "Warriors",
+      "76ers"
+    ],
+    "rating": 83,
+    "accolades": [
+      "All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1954,
+    "season": 1962
+  },
+  {
+    "entryId": "lonnie-shelton-supersonics-1979-second-rounders",
+    "playerId": 4865,
+    "name": "Lonnie Shelton",
+    "number": 8,
+    "positions": [
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Knicks",
+      "Cavaliers"
+    ],
+    "rating": 83,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1976,
+    "season": 1979
+  },
+  {
+    "entryId": "m-l-carr-pistons-1977-second-rounders",
+    "playerId": 1661,
+    "name": "M.L. Carr",
+    "number": 30,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Spirits",
+      "Celtics"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1973,
+    "season": 1977
+  },
+  {
+    "entryId": "pj-tucker-rockets-2019-second-rounders",
+    "playerId": 405,
+    "name": "PJ Tucker",
+    "number": 17,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Raptors",
+      "Suns",
+      "Bucks",
+      "Heat",
+      "76ers",
+      "Clippers",
+      "Knicks"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2019
+  },
+  {
+    "entryId": "red-robbins-buccaneers-1970-second-rounders",
+    "playerId": 4605,
+    "name": "Red Robbins",
+    "number": 21,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1960s-1970s",
+    "team": "Buccaneers",
+    "teams": [
+      "Buccaneers",
+      "Stars",
+      "Conquistadors",
+      "Squires"
+    ],
+    "rating": 83,
+    "accolades": [
+      "2x All-ABA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1966,
+    "season": 1970
+  },
+  {
+    "entryId": "ruben-patterson-bucks-2007-second-rounders",
+    "playerId": 4297,
+    "name": "Ruben Patterson",
+    "number": 23,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Lakers",
+      "SuperSonics",
+      "Trail Blazers",
+      "Nuggets",
+      "Clippers"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1998,
+    "season": 2007
+  },
+  {
+    "entryId": "voshon-lenard-heat-1998-second-rounders",
+    "playerId": 3509,
+    "name": "Voshon Lenard",
+    "number": 21,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Nuggets",
+      "Raptors"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1994,
+    "season": 1998
+  },
+  {
+    "entryId": "willie-wise-stars-1973-second-rounders",
+    "playerId": 5718,
+    "name": "Willie Wise",
+    "number": 42,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s",
+    "team": "Stars",
+    "teams": [
+      "Stars",
+      "Squires",
+      "Nuggets",
+      "SuperSonics"
+    ],
+    "rating": 83,
+    "accolades": [
+      "Champion",
+      "All-ABA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1969,
+    "season": 1973
+  },
+  {
+    "entryId": "ar-nas-mar-iulionis-warriors-1993-second-rounders",
+    "playerId": 3665,
+    "name": "Šarūnas Marčiulionis",
+    "number": 13,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1990s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "SuperSonics",
+      "Kings",
+      "Nuggets"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "Lithuania",
+    "rings": 0,
+    "draftYear": 1987,
+    "season": 1993
+  },
+  {
+    "entryId": "curtis-perry-bucks-1973-second-rounders",
+    "playerId": 4344,
+    "name": "Curtis Perry",
+    "number": 18,
+    "positions": [
+      "PF"
+    ],
+    "era": "1970s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Rockets",
+      "Suns"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1970,
+    "season": 1973
+  },
+  {
+    "entryId": "darwin-cook-nets-1984-second-rounders",
+    "playerId": 1821,
+    "name": "Darwin Cook",
+    "number": 12,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1980s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Bullets",
+      "Spurs"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1980,
+    "season": 1984
+  },
+  {
+    "entryId": "dave-robisch-rockets-1973-second-rounders",
+    "playerId": 4646,
+    "name": "Dave Robisch",
+    "number": 25,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Nuggets",
+      "Pacers",
+      "Lakers",
+      "Cavaliers",
+      "Kings"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1971,
+    "season": 1973
+  },
+  {
+    "entryId": "davis-bertans-spurs-2019-second-rounders",
+    "playerId": 454,
+    "name": "Davis Bertans",
+    "number": 42,
+    "positions": [
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Wizards",
+      "Mavericks",
+      "Hornets"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "Latvia",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2019
+  },
+  {
+    "entryId": "fred-hoiberg-timberwolves-2004-second-rounders",
+    "playerId": 2887,
+    "name": "Fred Hoiberg",
+    "number": 32,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Pacers",
+      "Bulls"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1995,
+    "season": 2004
+  },
+  {
+    "entryId": "jon-mcglocklin-bucks-1972-second-rounders",
+    "playerId": 591,
+    "name": "Jon McGlocklin",
+    "number": 14,
+    "positions": [
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Royals",
+      "Rockets"
+    ],
+    "rating": 82,
+    "accolades": [
+      "Champion",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1972
+  },
+  {
+    "entryId": "josh-mcroberts-pacers-2011-second-rounders",
+    "playerId": 3844,
+    "name": "Josh McRoberts",
+    "number": 32,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2000s-2010s",
     "team": "Pacers",
     "teams": [
       "Pacers",
-      "Hornets",
-      "Clippers",
-      "Grizzlies",
-      "Timberwolves",
+      "Trail Blazers",
       "Lakers",
-      "Hawks"
+      "Bobcats",
+      "Heat",
+      "Mavericks"
     ],
-    "rating": 73,
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2007,
+    "season": 2011
+  },
+  {
+    "entryId": "k-c-jones-celtics-1966-second-rounders",
+    "playerId": 326,
+    "name": "K.C. Jones",
+    "number": 25,
+    "positions": [
+      "PG"
+    ],
+    "era": "1950s-1960s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 82,
     "accolades": [
-      "Born Ready",
-      "Ear blower",
-      "Triple-double machine"
+      "8x Champion"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 8,
+    "draftYear": null,
+    "season": 1966
+  },
+  {
+    "entryId": "matt-bonner-spurs-2012-second-rounders",
+    "playerId": 407,
+    "name": "Matt Bonner",
+    "number": 15,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Raptors"
+    ],
+    "rating": 82,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2012
+  },
+  {
+    "entryId": "patty-mills-spurs-2017-second-rounders",
+    "playerId": 627,
+    "name": "Patty Mills",
+    "number": 8,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Trail Blazers",
+      "Nets",
+      "Heat",
+      "Clippers"
+    ],
+    "rating": 82,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "Australia",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2017
+  },
+  {
+    "entryId": "drazen-petrovic-nets-1992-second-rounders",
+    "playerId": 195,
+    "name": "Drazen Petrovic",
+    "number": 3,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Trail Blazers"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "Croatia",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1992
+  },
+  {
+    "entryId": "spencer-dinwiddie-nets-2018-second-rounders",
+    "playerId": 158,
+    "name": "Spencer Dinwiddie",
+    "number": 8,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Pistons",
+      "Mavericks"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2018
   }
 ]

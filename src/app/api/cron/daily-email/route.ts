@@ -7,6 +7,9 @@ import { notifyMany } from "@/server/notify";
 import { dailyThemeEmail } from "@/server/emailTemplates";
 import { currentChallenge, timeLeft } from "@/domain/progression/weeklyChallenge";
 
+// Every database read here is fresh: Next would otherwise keep a fetch whose URL repeats.
+export const fetchCache = "force-no-store";
+
 // Must run on Node, not Edge — uses Resend SDK + Supabase service role.
 export const runtime = "nodejs";
 

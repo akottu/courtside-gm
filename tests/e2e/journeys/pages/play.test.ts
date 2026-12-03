@@ -13,6 +13,7 @@ import { isPoolUnlocked, POOL_CONDITIONS } from "@/domain/progression/poolUnlock
 import { localProfileNamed, useLocalStack } from "../../../helpers/localSupabase";
 import { appUrl, assertNoPageErrors, signedInPage, useBrowser } from "../../../helpers/journey";
 import { playerId, setProfile, textOf, uniqueName, visitorOn } from "../../../helpers/journeyPages";
+import { openModes } from "../../../helpers/modes";
 
 const browser = useBrowser();
 const unlockedLine = (n: number) => new RegExp(`All pools · ${n} of ${POOL_CONDITIONS.length} unlocked`, "i");
@@ -118,8 +119,9 @@ test("/franchise shows a visitor the board but asks them to sign in for a front 
   await jp.context.close();
 });
 
-test("/the-cut offers a signed-in player a run against seven CPUs", async () => {
+test("/the-cut offers a signed-in player who has opened The Cut a run against seven CPUs", async () => {
   const jp = await signedInPage(browser(), "Cut GM");
+  await openModes(playerId(jp), "group-gauntlet");
   await jp.page.goto(appUrl("/the-cut"));
   await jp.page.getByRole("heading", { level: 1, name: "The Cut" }).waitFor();
   await jp.page.getByRole("button", { name: "Play vs 7 CPUs" }).waitFor();

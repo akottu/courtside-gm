@@ -2,6 +2,7 @@
  * Action: a player starts a game of The Cut against the CPUs (POST /api/group,
  * { op: "cut_vs_cpus", category? }): them plus one CPU GM at each level,
  * Rookie to Legend, started at once, the CPUs playing each round as it opens.
+ * The player needs The Cut open (played into or bought).
  * Runs against the local Supabase stack: real sign-in, real database, the
  * real route.
  */
@@ -21,6 +22,7 @@ import {
   guestPost,
   membersOf,
 } from "../../helpers/groupApi";
+import { openModes } from "../../helpers/modes";
 
 useLocalStack();
 let POST: (request: Request) => Promise<Response>;
@@ -34,13 +36,20 @@ const cutVsCpus = (body: Record<string, unknown>, player: TestPlayer | null) =>
 /** A pool sold for coins that needs no wins: locked for a new player until bought (as create.test.ts uses). */
 const LOCKED = POOL_CONDITIONS.find((c) => getPoolCost(c.poolId) > 0 && !c.winsRequired && !c.checkWin)!.poolId;
 
+/** A new signed-in player with The Cut open (bought). */
+async function cutPlayer(name?: string) {
+  const player = await newSignedInPlayer(name);
+  await openModes(player.id, "group-gauntlet");
+  return player;
+}
+
 const UUID = "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}";
 
 describe("cut_vs_cpus", { concurrency: true }, () => {
   // ── Happy path ──────────────────────────────────────────────────────────────
 
   test("a player starts The Cut against one CPU per level: it's running, the CPUs have played round 1, the player hasn't", async () => {
-    const player = await newSignedInPlayer("Solo");
+    const player = await cutPlayer("Solo");
     const res = await cutVsCpus({}, player);
     assert.equal(res.status, 200);
     const { id } = (await res.json()) as { id: string };
@@ -73,7 +82,7 @@ describe("cut_vs_cpus", { concurrency: true }, () => {
   });
 
   test("with a pool chosen, every round is drafted from that pool", async () => {
-    const player = await newSignedInPlayer();
+    const player = await cutPlayer();
     const res = await cutVsCpus({ category: DEFAULT_POOL }, player);
     assert.equal(res.status, 200);
     const g = (await groupRow(((await res.json()) as { id: string }).id)).gauntlet as GauntletState;
@@ -82,8 +91,18 @@ describe("cut_vs_cpus", { concurrency: true }, () => {
 
   // ── Sad path: valid request, not allowed ────────────────────────────────────
 
-  test("a pool the player hasn't unlocked is refused (403) and no game is made", async () => {
+  test("a player who hasn't opened The Cut is refused (403), saying how to open it, and no game is made", async () => {
     const player = await newSignedInPlayer();
+    await openModes(player.id, "playoff-run"); // the mode before it, open, isn't enough
+    assert.deepEqual(await errorOf(await cutVsCpus({}, player)), {
+      status: 403,
+      error: "The Cut is locked: play Playoff Run to unlock it, or buy it on your profile's Modes tab.",
+    });
+    assert.deepEqual(await groupsHostedBy(player.id), []);
+  });
+
+  test("a pool the player hasn't unlocked is refused (403) and no game is made", async () => {
+    const player = await cutPlayer();
     assert.deepEqual(await errorOf(await cutVsCpus({ category: LOCKED }, player)), {
       status: 403,
       error: "You haven't unlocked that pool yet.",
@@ -111,7 +130,7 @@ describe("cut_vs_cpus", { concurrency: true }, () => {
   // ── Invalid input ───────────────────────────────────────────────────────────
 
   test("a pool that doesn't exist is refused (400) and no game is made", async () => {
-    const player = await newSignedInPlayer();
+    const player = await cutPlayer();
     for (const category of ["no-such-pool", 5, true, { id: DEFAULT_POOL }]) {
       assert.deepEqual(
         await errorOf(await cutVsCpus({ category }, player)),
@@ -126,7 +145,7 @@ describe("cut_vs_cpus", { concurrency: true }, () => {
     "a pool id sent as a list is refused (400) and no game is made",
     { todo: 'violations.md: a pool id sent as a one-item list is accepted and stored as the text ["modern-day"]' },
     async () => {
-      const player = await newSignedInPlayer();
+      const player = await cutPlayer();
       assert.deepEqual(await errorOf(await cutVsCpus({ category: [DEFAULT_POOL] }, player)), {
         status: 400,
         error: "Unknown game type.",

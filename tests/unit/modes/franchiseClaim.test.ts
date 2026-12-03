@@ -5,7 +5,13 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { franchisePlayers, planClaim, rosterScore } from "@/domain/modes/franchise";
 
-const byRating = () => [...franchisePlayers()].sort((a, b) => b.rating - a.rating);
+/** One version per player (his best), best first: a team has one version of a player at most. */
+const byRating = () => {
+  const seen = new Set<number>();
+  return [...franchisePlayers()]
+    .sort((a, b) => b.rating - a.rating)
+    .filter((p) => !seen.has(p.id) && Boolean(seen.add(p.id)));
+};
 
 test("with an open spot, a claimed player is added and nobody is cut", () => {
   const all = byRating();

@@ -7,26 +7,28 @@ import { ALT_MODE_COLOR, GAME_MODES, type GameModeId } from "@/domain/modes/mode
 /** Custom Game's group modes: a bracket of GMs, or everyone climbing the same CPU ladder. */
 export const PLAYOFF_CHOICE = "playoff-run" as const;
 export const GAUNTLET_CHOICE = "gauntlet" as const;
-export type GroupModeId = typeof PLAYOFF_CHOICE | typeof GAUNTLET_CHOICE;
+export const SEALED_CHOICE = "sealed-list" as const;
+export type GroupModeId = typeof PLAYOFF_CHOICE | typeof GAUNTLET_CHOICE | typeof SEALED_CHOICE;
 export type ModeChoice = GameModeId | GroupModeId;
 
-export const isGroupChoice = (m: ModeChoice): m is GroupModeId => m === PLAYOFF_CHOICE || m === GAUNTLET_CHOICE;
+/** Playoff Run is played against CPUs only now (its page), so it's no longer a group choice here. */
+export const isGroupChoice = (m: ModeChoice): m is GroupModeId => m === GAUNTLET_CHOICE || m === SEALED_CHOICE;
 
 const GROUP_MODES = [
-  {
-    id: PLAYOFF_CHOICE,
-    name: "Playoff Run",
-    emoji: "🏆",
-    color: ALT_MODE_COLOR,
-    tagline: "One pool · a bracket · rated by how far you go",
-    available: true,
-  },
   {
     id: GAUNTLET_CHOICE,
     name: "The Cut",
     emoji: "✂️",
     color: ALT_MODE_COLOR,
     tagline: "Lowest team score is cut each round · last one standing",
+    available: true,
+  },
+  {
+    id: SEALED_CHOICE,
+    name: "Sealed List",
+    emoji: "📝",
+    color: ALT_MODE_COLOR,
+    tagline: "Everyone hands in a bid on every player · then everyone plays everyone",
     available: true,
   },
 ];

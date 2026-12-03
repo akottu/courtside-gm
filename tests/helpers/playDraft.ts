@@ -13,6 +13,7 @@ import type { Browser, Locator } from "playwright";
 import { allPoolIds, poolName } from "@/domain/players/pools";
 import { assertNoPageErrors, signedInPage, visitorPage, type JourneyPage } from "./journey";
 import { useLocalStack } from "./localSupabase";
+import { openModes } from "./modes";
 
 /** Longest one game may take, first screen to result (Full GM drafts 26 players at ~2 s each). */
 const GAME_TIMEOUT_MS = 240_000;
@@ -211,8 +212,10 @@ async function coinsOf(id: string): Promise<number> {
 }
 
 /**
- * Starting state: a new signed-in player (and their coins). Action: opens `url`
- * and plays the game to its result. Then waits for the save indicator to say the
+ * Starting state: a new signed-in player (and their coins), with `openMode`
+ * open as buying it leaves it (every mode but Standard is locked for a new
+ * account: tests/e2e/journeys/play/modeGate.test.ts). Action: opens `url` and
+ * plays the game to its result. Then waits for the save indicator to say the
  * game is saved (`savedText`) and reads the coins it shows, the player's games
  * and their coins from the database.
  */
@@ -221,9 +224,11 @@ export async function playSignedIn(
   url: string,
   label: string,
   savedText: RegExp,
+  openMode?: string,
 ): Promise<SignedInGame> {
   const jp = await signedInPage(browser, `${label} GM`);
   const player = jp.player!;
+  if (openMode) await openModes(player.id, openMode);
   const coinsBefore = await coinsOf(player.id);
 
   // What the rewards route answered, to say why when the coins don't show.

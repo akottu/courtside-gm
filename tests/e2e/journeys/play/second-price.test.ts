@@ -1,6 +1,6 @@
 /**
  * Journey: playing Second Price against the CPU: the standard 5-man draft as a Vickrey auction: the top bid wins and pays the runner-up's bid.
- * A signed-in player plays to the result and the game is saved with its coins;
+ * A signed-in player, with the mode open, plays to the result and the game is saved with its coins;
  * an unknown pool in the URL starts the game on a real pool instead.
  * The signed-out visitor's game: tests/e2e/journeys/play/visitor.test.ts.
  */
@@ -11,12 +11,13 @@ import { assertSavedAsShown, playSignedIn, startsOnRealPool } from "../../../hel
 
 const browser = useBrowser();
 
-test("a signed-in player plays Second Price to its result: one game saved as shown, and the coins shown added", async () => {
+test("a signed-in player who has opened Second Price plays it to its result: one game saved as shown, and the coins shown added", async () => {
   const g = await playSignedIn(
     browser(),
     appUrl("/second-price?category=modern-day"),
     "Second Price",
     /^✓ Game saved$/,
+    "second-price",
   );
   const game = await assertSavedAsShown(g, { mode: "second-price", category: "modern-day" });
   assert.equal(game.user_roster.length, 5);

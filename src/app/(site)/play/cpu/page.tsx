@@ -20,12 +20,12 @@ import {
   getPoolCondition,
   POOL_CONDITIONS,
 } from "@/domain/progression/poolUnlocks";
-import { isValidPoolId, poolSize } from "@/domain/players/pools";
+import { isValidPoolId, poolHasPlayer, poolSize } from "@/domain/players/pools";
 import PoolPlayersSheet from "@/components/draft/PoolPlayersSheet";
 import { POOL_GROUPS } from "@/domain/players/poolGroups";
 import { usePoolUnlockSync } from "@/hooks/usePoolUnlockSync";
 import { dailyTheme } from "@/domain/progression/dailyThemes";
-import type { CpuDifficulty } from "@/domain/cpu/cpu";
+import { CPU_TIER_COLORS, type CpuDifficulty } from "@/domain/cpu/cpu";
 import { CPU_START_RATINGS } from "@/domain/pvp/rating";
 import { useCpuRatings } from "@/hooks/useCpuRatings";
 import { viablePools } from "@/domain/players/randomPool";
@@ -33,6 +33,7 @@ import { setupHref } from "@/data/lastSetup";
 import { GAME_MODES } from "@/domain/modes/modes";
 import { modeInfo } from "@/components/home/modeInfo";
 import { DEFAULT_POOL } from "@/domain/types";
+import { poolPlayersNeeded } from "@/domain/modes/poolNeeds";
 
 const CPU_DIFF_KEY = "cgm-cpu-difficulty";
 const CPU_RANDOM_KEY = "cgm-cpu-random";
@@ -44,12 +45,8 @@ const CPU_MODES: { id: string; tagline: string }[] = [
     id: m.id as string,
     tagline: m.id === "standard" ? "5 slots · $25 each · best-of-7" : m.tagline,
   })),
-  // Modes you can only play against the CPU so far.
-  { id: "second-price", tagline: "Top bid wins, but pays the runner-up's bid" },
-  { id: "sealed-list", tagline: "Hand in every bid before it starts, then watch it play out" },
-  { id: "package-deal", tagline: "One bid buys a pair · six become your best five" },
+  // Played only against the CPU: the price ticks down live, so it needs both GMs there at once.
   { id: "falling-price", tagline: "The price ticks down live · first to grab him gets him" },
-  { id: "downhill", tagline: "Every bid must be lower than your last one" },
 ];
 type CpuModeId = (typeof CPU_MODES)[number]["id"];
 
@@ -66,49 +63,49 @@ const CPU_TIERS: { value: CpuDifficulty; label: string; full: string; color: str
     value: "rookie",
     label: "Rookie",
     full: "Rookie",
-    color: "#4ade80",
+    color: CPU_TIER_COLORS["rookie"],
     desc: "A beginner: misjudges players and spends too much on whoever comes up first.",
   },
   {
     value: "pro",
     label: "Pro",
     full: "Pro",
-    color: "#86efac",
+    color: CPU_TIER_COLORS["pro"],
     desc: "Knows the basics, but its reads are loose and its bids wander.",
   },
   {
     value: "starter",
     label: "Starter",
     full: "Starter",
-    color: "#fbbf24",
+    color: CPU_TIER_COLORS["starter"],
     desc: "A fair opponent: sensible prices, and it starts thinking ahead.",
   },
   {
     value: "all-star",
     label: "All-Star",
     full: "All-Star",
-    color: "#fcd34d",
+    color: CPU_TIER_COLORS["all-star"],
     desc: "Guesses what you'll bid and plays the rest of the draft out before it bids.",
   },
   {
     value: "superstar",
     label: "All-NBA",
     full: "All-NBA",
-    color: "#f87171",
+    color: CPU_TIER_COLORS["superstar"],
     desc: "Sharp reads on every player, and it rarely wastes money.",
   },
   {
     value: "hall-of-fame",
     label: "HOF",
     full: "Hall of Fame",
-    color: "#ef4444",
+    color: CPU_TIER_COLORS["hall-of-fame"],
     desc: "Plays the draft out many ways before every bid.",
   },
   {
     value: "legend",
     label: "Legend",
     full: "Legend",
-    color: "#c084fc",
+    color: CPU_TIER_COLORS["legend"],
     desc: "As sharp as the CPU gets: sees every player as he is and plans each bid to the end.",
   },
 ];
@@ -185,6 +182,7 @@ function PoolCardBody({
   hrefFor,
   fullWidth,
   onPurchase,
+  tooSmallFor,
 }: {
   poolId: string;
   wins: number;
@@ -195,6 +193,8 @@ function PoolCardBody({
   hrefFor: (poolId: string) => string;
   fullWidth?: boolean;
   onPurchase?: (poolId: string, cost: number) => void;
+  /** The chosen mode needs more players than this pool has: shown, not playable. */
+  tooSmallFor?: string | null;
 }) {
   const info = poolDisplayInfo(poolId);
   const cond = getPoolCondition(poolId);
@@ -243,6 +243,20 @@ function PoolCardBody({
           {canAfford ? `Unlock for ${cost.toLocaleString()}` : `${cost.toLocaleString()} to unlock`}
         </span>
       </button>
+    );
+  }
+
+  // Owned, but too few players for the chosen mode.
+  if (tooSmallFor) {
+    return (
+      <div
+        className={`flex min-h-[76px] flex-col gap-1.5 rounded-[18px] border border-neutral-900 bg-surface-sunken p-3.5 pr-10 ${fw}`}
+      >
+        <PoolLabel id={poolId} name={info.name} className="text-[15px] font-bold text-neutral-400" />
+        <span className="text-xs text-neutral-500">
+          {poolSize(poolId)} players · too few for {tooSmallFor}
+        </span>
+      </div>
     );
   }
 
@@ -318,6 +332,12 @@ export default function CpuPage() {
   const levelForGame = (): CpuDifficulty =>
     randomLevel ? CPU_TIERS[Math.floor(Math.random() * CPU_TIERS.length)].value : cpuDiff;
   const hrefFor = (poolId: string) => setupHref({ mode, category: poolId, difficulty: levelForGame() });
+  /** The chosen mode's name when this pool is too small for it (src/domain/modes/poolNeeds). */
+  //  Only the modes that need more than the usual ten are checked here.
+  const tooSmallFor = (poolId: string) =>
+    poolPlayersNeeded(mode) > 10 && poolSize(poolId) < poolPlayersNeeded(mode)
+      ? (modeInfo(mode)?.name ?? "this mode")
+      : null;
 
   // Load saved difficulty on mount
   useEffect(() => {
@@ -380,7 +400,8 @@ export default function CpuPage() {
         return (
           info.name.toLowerCase().includes(searchLower) ||
           (info.description?.toLowerCase().includes(searchLower) ?? false) ||
-          poolId.includes(searchLower)
+          poolId.includes(searchLower) ||
+          poolHasPlayer(poolId, searchLower)
         );
       }),
     })).filter((cat) => cat.pools.length > 0);
@@ -540,7 +561,7 @@ export default function CpuPage() {
                   <button
                     onClick={() => {
                       // Only pools you've unlocked (a locked one would bounce you straight back here).
-                      const open = viablePools(mode === "full-gm" ? 26 : 10).filter((id) =>
+                      const open = viablePools(poolPlayersNeeded(mode)).filter((id) =>
                         isPoolUnlocked(id, wins, purchasedPools, unlockedPools),
                       );
                       router.push(hrefFor(open[Math.floor(Math.random() * open.length)] ?? starterPool));
@@ -604,11 +625,11 @@ export default function CpuPage() {
               </SectionLabel>
               <label className="flex min-h-11 flex-[0_1_300px] items-center gap-2 rounded-xl border border-neutral-800 bg-surface-sunken px-3.5 text-neutral-400 focus-within:border-brand-500/60">
                 <Icon name="search" />
-                <span className="sr-only">Search pools</span>
+                <span className="sr-only">Search pools or players</span>
                 <input
                   type="search"
-                  placeholder="Search pools"
-                  aria-label="Search pools"
+                  placeholder="Search pools or players"
+                  aria-label="Search pools or players"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   className="min-w-0 flex-1 bg-transparent text-[16px] text-white placeholder-neutral-500 outline-none"
@@ -616,14 +637,14 @@ export default function CpuPage() {
               </label>
             </div>
             {!isSearching && (
-              <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1" role="tablist" aria-label="Pool groups">
+              <div className="grid grid-cols-4 gap-2 sm:flex sm:flex-wrap" role="tablist" aria-label="Pool groups">
                 {POOL_CATEGORIES.map((g) => (
                   <button
                     key={g.label}
                     role="tab"
                     aria-selected={g.label === group}
                     onClick={() => pickGroup(g.label)}
-                    className={`min-h-10 shrink-0 whitespace-nowrap rounded-full border px-3.5 text-[13px] font-semibold transition ${
+                    className={`min-h-10 whitespace-nowrap rounded-full border px-2 text-[13px] font-semibold transition sm:px-3.5 ${
                       g.label === group
                         ? "border-brand-500 bg-brand-selected text-brand-400"
                         : "border-neutral-800 text-neutral-300 hover:border-neutral-600"
@@ -647,6 +668,7 @@ export default function CpuPage() {
                       purchasedPools={purchasedPools}
                       unlockedPools={unlockedPools}
                       hrefFor={hrefFor}
+                      tooSmallFor={tooSmallFor(poolId)}
                       onPurchase={handlePurchase}
                     />
                   ))}
@@ -656,6 +678,13 @@ export default function CpuPage() {
             {isSearching && filteredCategories.length === 0 && (
               <p className="text-sm text-neutral-400">No pools match &ldquo;{search}&rdquo;</p>
             )}
+            <p className="text-xs text-neutral-500">
+              Tap <Icon name="info" /> on a pool to see who&apos;s in it, or{" "}
+              <Link href="/pools" className="font-semibold text-neutral-300 underline hover:text-brand-400">
+                browse every pool&apos;s players
+              </Link>
+              .
+            </p>
           </section>
         </div>
 

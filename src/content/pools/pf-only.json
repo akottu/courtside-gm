@@ -1,6 +1,84 @@
 [
   {
-    "entryId": "giannis-antetokounmpo-bucks-pf-only",
+    "entryId": "lebron-james-heat-2013-pf-only",
+    "playerId": 2,
+    "name": "LeBron James",
+    "number": 6,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Cavaliers",
+      "Lakers",
+      "76ers"
+    ],
+    "rating": 99,
+    "accolades": [
+      "4x MVP",
+      "2x Champion",
+      "2x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 2003,
+    "season": 2013
+  },
+  {
+    "entryId": "tim-duncan-spurs-2003-pf-only",
+    "playerId": 10,
+    "name": "Tim Duncan",
+    "number": 21,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 99,
+    "accolades": [
+      "2x MVP",
+      "2x Champion",
+      "2x Finals MVP"
+    ],
+    "country": "U.S. Virgin Islands",
+    "rings": 2,
+    "draftYear": null,
+    "season": 2003
+  },
+  {
+    "entryId": "larry-bird-celtics-1984-pf-only",
+    "playerId": 7,
+    "name": "Larry Bird",
+    "number": 33,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 98,
+    "accolades": [
+      "MVP",
+      "2x Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1984
+  },
+  {
+    "entryId": "giannis-antetokounmpo-bucks-2021-pf-only",
     "playerId": 9,
     "name": "Giannis Antetokounmpo",
     "number": 34,
@@ -12,9 +90,10 @@
     "era": "2010s-2020s",
     "team": "Bucks",
     "teams": [
-      "Bucks"
+      "Bucks",
+      "Heat"
     ],
-    "rating": 96,
+    "rating": 97,
     "accolades": [
       "2x MVP",
       "Champion",
@@ -22,131 +101,39 @@
     ],
     "country": "Greece",
     "rings": 1,
-    "draftYear": 2013
+    "draftYear": null,
+    "season": 2021
   },
   {
-    "entryId": "tim-duncan-spurs-pf-only",
-    "playerId": 10,
-    "name": "Tim Duncan",
-    "number": 21,
-    "positions": [
-      "PF"
-    ],
-    "era": "1990s-2010s",
-    "team": "Spurs",
-    "teams": [
-      "Spurs"
-    ],
-    "rating": 95,
-    "accolades": [
-      "5x Champion",
-      "2x MVP",
-      "The Big Fundamental"
-    ],
-    "country": "U.S. Virgin Islands",
-    "rings": 5,
-    "draftYear": 1997
-  },
-  {
-    "entryId": "dirk-nowitzki-mavericks-pf-only",
-    "playerId": 18,
-    "name": "Dirk Nowitzki",
-    "number": 41,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "2000s-2010s",
-    "team": "Mavericks",
-    "teams": [
-      "Mavericks"
-    ],
-    "rating": 92,
-    "accolades": [
-      "Champion",
-      "MVP",
-      "Finals MVP"
-    ],
-    "country": "Germany",
-    "rings": 1,
-    "draftYear": 1998
-  },
-  {
-    "entryId": "karl-malone-jazz-pf-only",
-    "playerId": 22,
-    "name": "Karl Malone",
-    "number": 32,
-    "positions": [
-      "PF"
-    ],
-    "era": "1980s-2000s",
-    "team": "Jazz",
-    "teams": [
-      "Jazz",
-      "Lakers"
-    ],
-    "rating": 92,
-    "accolades": [
-      "2x MVP",
-      "The Mailman"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "kevin-garnett-timberwolves-pf-only",
+    "entryId": "kevin-garnett-celtics-2008-pf-only",
     "playerId": 19,
     "name": "Kevin Garnett",
-    "number": 21,
+    "number": 5,
     "positions": [
       "PF",
       "C"
     ],
     "era": "1990s-2010s",
-    "team": "Timberwolves",
+    "team": "Celtics",
     "teams": [
+      "Celtics",
       "Timberwolves",
-      "Celtics"
+      "Nets"
     ],
-    "rating": 92,
+    "rating": 96,
     "accolades": [
-      "Champion",
       "MVP",
-      "Defensive POY"
+      "Champion",
+      "DPOY"
     ],
     "country": "USA",
     "rings": 1,
-    "draftYear": 1995
+    "draftYear": 1995,
+    "season": 2008
   },
   {
-    "entryId": "charles-barkley-sixers-pf-only",
-    "playerId": 21,
-    "name": "Charles Barkley",
-    "number": 34,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "1980s-1990s",
-    "team": "76ers",
-    "teams": [
-      "76ers",
-      "Suns",
-      "Rockets"
-    ],
-    "rating": 92,
-    "accolades": [
-      "MVP",
-      "11x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 1984
-  },
-  {
-    "entryId": "anthony-davis-lakers-pf-only",
-    "playerId": 320,
+    "entryId": "anthony-davis-lakers-2020-pf-only",
+    "playerId": 47,
     "name": "Anthony Davis",
     "number": 3,
     "positions": [
@@ -157,66 +144,160 @@
     "team": "Lakers",
     "teams": [
       "Lakers",
-      "Hornets/Pelicans"
+      "Hornets",
+      "Pelicans",
+      "Mavericks",
+      "Wizards"
     ],
-    "rating": 91,
+    "rating": 95,
     "accolades": [
       "Champion",
-      "Defensive POY"
+      "4x All-NBA",
+      "7x All-Star"
     ],
     "country": "USA",
     "rings": 1,
-    "draftYear": 2012
+    "draftYear": 2012,
+    "season": 2020
   },
   {
-    "entryId": "bob-pettit-hawks-pf-only",
-    "playerId": 39,
-    "name": "Bob Pettit",
-    "number": 9,
+    "entryId": "dirk-nowitzki-mavericks-2011-pf-only",
+    "playerId": 18,
+    "name": "Dirk Nowitzki",
+    "number": 41,
     "positions": [
-      "PF"
+      "PF",
+      "C"
     ],
-    "era": "1950s-1960s",
-    "team": "Hawks",
+    "era": "1990s-2010s",
+    "team": "Mavericks",
     "teams": [
-      "Hawks"
+      "Mavericks"
     ],
-    "rating": 90,
+    "rating": 95,
     "accolades": [
-      "2x MVP",
-      "Champion"
+      "MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "Germany",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2011
+  },
+  {
+    "entryId": "charles-barkley-suns-1993-pf-only",
+    "playerId": 21,
+    "name": "Charles Barkley",
+    "number": 34,
+    "positions": [
+      "PF",
+      "C",
+      "SF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "76ers",
+      "Rockets"
+    ],
+    "rating": 94,
+    "accolades": [
+      "MVP",
+      "8x All-NBA",
+      "7x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1984,
+    "season": 1993
+  },
+  {
+    "entryId": "draymond-green-warriors-2016-pf-only",
+    "playerId": 62,
+    "name": "Draymond Green",
+    "number": 23,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 94,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "All-Star"
     ],
     "country": "USA",
     "rings": 1,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2016
   },
   {
-    "entryId": "dennis-rodman-bulls-pf-only",
-    "playerId": 183,
-    "name": "Dennis Rodman",
-    "number": 91,
+    "entryId": "karl-malone-jazz-1998-pf-only",
+    "playerId": 22,
+    "name": "Karl Malone",
+    "number": 32,
     "positions": [
-      "PF"
+      "PF",
+      "SF",
+      "C"
     ],
-    "era": "1980s-1990s",
-    "team": "Bulls",
+    "era": "1980s-2000s",
+    "team": "Jazz",
     "teams": [
-      "Bulls",
-      "Pistons",
-      "Spurs"
+      "Jazz",
+      "Lakers"
     ],
-    "rating": 84,
+    "rating": 94,
     "accolades": [
-      "5x Champion",
-      "2x Defensive POY",
-      "7x Rebounding Champ"
+      "MVP",
+      "11x All-NBA",
+      "11x All-Star"
     ],
     "country": "USA",
-    "rings": 5,
-    "draftYear": null
+    "rings": 0,
+    "draftYear": null,
+    "season": 1998
   },
   {
-    "entryId": "elvin-hayes-rockets-pf-only",
+    "entryId": "kevin-durant-warriors-2017-pf-only",
+    "playerId": 16,
+    "name": "Kevin Durant",
+    "number": 35,
+    "positions": [
+      "PF",
+      "C",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "SuperSonics",
+      "Thunder",
+      "Nets",
+      "Suns",
+      "Rockets"
+    ],
+    "rating": 94,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2007,
+    "season": 2017
+  },
+  {
+    "entryId": "elvin-hayes-bullets-1975-pf-only",
     "playerId": 262,
     "name": "Elvin Hayes",
     "number": 11,
@@ -225,22 +306,321 @@
       "C"
     ],
     "era": "1960s-1980s",
-    "team": "Rockets",
+    "team": "Bullets",
     "teams": [
-      "Rockets",
-      "Bullets"
+      "Bullets",
+      "Rockets"
     ],
-    "rating": 88,
+    "rating": 92,
+    "accolades": [
+      "Scoring Champ",
+      "3x All-NBA",
+      "7x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1975
+  },
+  {
+    "entryId": "george-mcginnis-pacers-1975-pf-only",
+    "playerId": 3793,
+    "name": "George McGinnis",
+    "number": 30,
+    "positions": [
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "76ers",
+      "Nuggets"
+    ],
+    "rating": 92,
+    "accolades": [
+      "2x Champion",
+      "ABA MVP",
+      "3x All-ABA"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 1973,
+    "season": 1975
+  },
+  {
+    "entryId": "jayson-tatum-celtics-2025-pf-only",
+    "playerId": 46,
+    "name": "Jayson Tatum",
+    "number": 0,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 92,
     "accolades": [
       "Champion",
-      "12x All-Star"
+      "5x All-NBA",
+      "6x All-Star"
     ],
     "country": "USA",
     "rings": 1,
-    "draftYear": null
+    "draftYear": 2017,
+    "season": 2025
   },
   {
-    "entryId": "kevin-mchale-celtics-pf-only",
+    "entryId": "andrei-kirilenko-jazz-2004-pf-only",
+    "playerId": 506,
+    "name": "Andrei Kirilenko",
+    "number": 47,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Timberwolves",
+      "Nets"
+    ],
+    "rating": 91,
+    "accolades": [
+      "All-Star",
+      "All-Defense"
+    ],
+    "country": "Russia",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2004
+  },
+  {
+    "entryId": "blake-griffin-clippers-2015-pf-only",
+    "playerId": 69,
+    "name": "Blake Griffin",
+    "number": 32,
+    "positions": [
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Pistons",
+      "Nets",
+      "Celtics"
+    ],
+    "rating": 91,
+    "accolades": [
+      "4x All-NBA",
+      "Rookie of the Year",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2009,
+    "season": 2015
+  },
+  {
+    "entryId": "bob-pettit-hawks-1963-pf-only",
+    "playerId": 39,
+    "name": "Bob Pettit",
+    "number": 9,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1950s-1960s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks"
+    ],
+    "rating": 91,
+    "accolades": [
+      "2x MVP",
+      "Champion",
+      "2x Scoring Champ"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1963
+  },
+  {
+    "entryId": "bobby-jones-nuggets-1978-pf-only",
+    "playerId": 347,
+    "name": "Bobby Jones",
+    "number": 24,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "76ers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "All-ABA",
+      "3x All-Star",
+      "4x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1978
+  },
+  {
+    "entryId": "chris-webber-kings-2001-pf-only",
+    "playerId": 77,
+    "name": "Chris Webber",
+    "number": 4,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Warriors",
+      "Bullets",
+      "Wizards",
+      "76ers",
+      "Pistons"
+    ],
+    "rating": 91,
+    "accolades": [
+      "3x All-NBA",
+      "Rookie of the Year",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2001
+  },
+  {
+    "entryId": "elton-brand-clippers-2006-pf-only",
+    "playerId": 79,
+    "name": "Elton Brand",
+    "number": 42,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Bulls",
+      "76ers",
+      "Mavericks",
+      "Hawks"
+    ],
+    "rating": 91,
+    "accolades": [
+      "All-NBA",
+      "Rookie of the Year",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2006
+  },
+  {
+    "entryId": "evan-mobley-cavaliers-2025-pf-only",
+    "playerId": 180,
+    "name": "Evan Mobley",
+    "number": 4,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "DPOY",
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2025
+  },
+  {
+    "entryId": "jimmy-butler-heat-2023-pf-only",
+    "playerId": 174,
+    "name": "Jimmy Butler",
+    "number": 22,
+    "positions": [
+      "PF",
+      "SF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Bulls",
+      "Timberwolves",
+      "76ers",
+      "Warriors"
+    ],
+    "rating": 91,
+    "accolades": [
+      "5x All-NBA",
+      "Most Improved",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2023
+  },
+  {
+    "entryId": "kevin-love-timberwolves-2014-pf-only",
+    "playerId": 187,
+    "name": "Kevin Love",
+    "number": 42,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2000s-2020s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Cavaliers",
+      "Heat",
+      "Jazz"
+    ],
+    "rating": 91,
+    "accolades": [
+      "2x All-NBA",
+      "Most Improved",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2014
+  },
+  {
+    "entryId": "kevin-mchale-celtics-1987-pf-only",
     "playerId": 266,
     "name": "Kevin McHale",
     "number": 32,
@@ -253,68 +633,743 @@
     "teams": [
       "Celtics"
     ],
-    "rating": 86,
+    "rating": 91,
     "accolades": [
       "3x Champion",
-      "2x Sixth Man of the Year"
+      "All-NBA",
+      "2x Sixth Man"
     ],
     "country": "USA",
     "rings": 3,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1987
   },
   {
-    "entryId": "pau-gasol-lakers-pf-only",
-    "playerId": 185,
-    "name": "Pau Gasol",
-    "number": 16,
+    "entryId": "bam-adebayo-heat-2020-pf-only",
+    "playerId": 173,
+    "name": "Bam Adebayo",
+    "number": 13,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Heat",
+    "teams": [
+      "Heat"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "carmelo-anthony-knicks-2013-pf-only",
+    "playerId": 253,
+    "name": "Carmelo Anthony",
+    "number": 7,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Nuggets",
+      "Thunder",
+      "Rockets",
+      "Trail Blazers",
+      "Lakers"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Scoring Champ",
+      "6x All-NBA",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2003,
+    "season": 2013
+  },
+  {
+    "entryId": "horace-grant-bulls-1992-pf-only",
+    "playerId": 361,
+    "name": "Horace Grant",
+    "number": 54,
+    "positions": [
+      "PF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Magic",
+      "SuperSonics",
+      "Lakers"
+    ],
+    "rating": 90,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1992
+  },
+  {
+    "entryId": "jermaine-o-neal-pacers-2004-pf-only",
+    "playerId": 78,
+    "name": "Jermaine O'Neal",
+    "number": 7,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Trail Blazers",
+      "Raptors",
+      "Heat",
+      "Celtics",
+      "Suns",
+      "Warriors"
+    ],
+    "rating": 90,
+    "accolades": [
+      "3x All-NBA",
+      "Most Improved",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2004
+  },
+  {
+    "entryId": "og-anunoby-knicks-2026-pf-only",
+    "playerId": 279,
+    "name": "OG Anunoby",
+    "number": 8,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Raptors"
+    ],
+    "rating": 90,
+    "accolades": [
+      "2x Champion",
+      "2x All-Defense"
+    ],
+    "country": "United Kingdom",
+    "rings": 2,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "paul-millsap-hawks-2016-pf-only",
+    "playerId": 3916,
+    "name": "Paul Millsap",
+    "number": 4,
+    "positions": [
+      "PF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Jazz",
+      "Nuggets",
+      "Nets"
+    ],
+    "rating": 90,
+    "accolades": [
+      "3x All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2006,
+    "season": 2016
+  },
+  {
+    "entryId": "rashad-lewis-magic-2009-pf-only",
+    "playerId": 501,
+    "name": "Rashad Lewis",
+    "number": 9,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1990s-2010s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "SuperSonics",
+      "Wizards",
+      "Heat"
+    ],
+    "rating": 90,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2009
+  },
+  {
+    "entryId": "scottie-barnes-raptors-2026-pf-only",
+    "playerId": 273,
+    "name": "Scottie Barnes",
+    "number": 4,
+    "positions": [
+      "PF",
+      "C",
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Rookie of the Year",
+      "2x All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "shawn-kemp-supersonics-1996-pf-only",
+    "playerId": 358,
+    "name": "Shawn Kemp",
+    "number": 40,
+    "positions": [
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Cavaliers",
+      "Trail Blazers",
+      "Magic"
+    ],
+    "rating": 90,
+    "accolades": [
+      "3x All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1996
+  },
+  {
+    "entryId": "shawn-marion-suns-2006-pf-only",
+    "playerId": 81,
+    "name": "Shawn Marion",
+    "number": 31,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Heat",
+      "Mavericks",
+      "Cavaliers"
+    ],
+    "rating": 90,
+    "accolades": [
+      "2x All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2006
+  },
+  {
+    "entryId": "terry-cummings-bucks-1985-pf-only",
+    "playerId": 426,
+    "name": "Terry Cummings",
+    "number": 34,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Clippers",
+      "Spurs",
+      "SuperSonics",
+      "76ers",
+      "Warriors"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1985
+  },
+  {
+    "entryId": "billy-cunningham-cougars-1973-pf-only",
+    "playerId": 258,
+    "name": "Billy Cunningham",
+    "number": 32,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Cougars",
+    "teams": [
+      "Cougars",
+      "76ers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "ABA MVP",
+      "4x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1973
+  },
+  {
+    "entryId": "bob-love-bulls-1971-pf-only",
+    "playerId": 424,
+    "name": "Bob Love",
+    "number": 10,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Royals",
+      "SuperSonics"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1971
+  },
+  {
+    "entryId": "brad-miller-kings-2004-pf-only",
+    "playerId": 504,
+    "name": "Brad Miller",
+    "number": 52,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Hornets",
+      "Bulls",
+      "Pacers",
+      "Rockets",
+      "Timberwolves"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2004
+  },
+  {
+    "entryId": "carlos-boozer-jazz-2007-pf-only",
+    "playerId": 1383,
+    "name": "Carlos Boozer",
+    "number": 5,
+    "positions": [
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Cavaliers",
+      "Bulls",
+      "Lakers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2002,
+    "season": 2007
+  },
+  {
+    "entryId": "charles-oakley-knicks-1994-pf-only",
+    "playerId": 465,
+    "name": "Charles Oakley",
+    "number": 34,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1980s-2000s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Bulls",
+      "Raptors",
+      "Wizards",
+      "Rockets"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1994
+  },
+  {
+    "entryId": "chet-holmgren-thunder-2026-pf-only",
+    "playerId": 178,
+    "name": "Chet Holmgren",
+    "number": 7,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Thunder",
+    "teams": [
+      "Thunder"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2022,
+    "season": 2026
+  },
+  {
+    "entryId": "chris-bosh-heat-2011-pf-only",
+    "playerId": 61,
+    "name": "Chris Bosh",
+    "number": 1,
     "positions": [
       "PF",
       "C"
     ],
     "era": "2000s-2010s",
-    "team": "Lakers",
+    "team": "Heat",
     "teams": [
-      "Lakers",
-      "Grizzlies",
-      "Bulls",
-      "Spurs"
+      "Heat",
+      "Raptors"
     ],
     "rating": 89,
     "accolades": [
-      "2x Champion",
+      "All-NBA",
       "6x All-Star"
     ],
-    "country": "Spain",
-    "rings": 2,
-    "draftYear": null
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2011
   },
   {
-    "entryId": "lauri-markkanen-bulls-pf-only",
-    "playerId": 281,
-    "name": "Lauri Markkanen",
-    "number": 23,
+    "entryId": "dan-issel-colonels-1973-pf-only",
+    "playerId": 97,
+    "name": "Dan Issel",
+    "number": 44,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Colonels",
+    "teams": [
+      "Colonels",
+      "Nuggets"
+    ],
+    "rating": 89,
+    "accolades": [
+      "3x All-ABA",
+      "Rookie of the Year",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1973
+  },
+  {
+    "entryId": "dan-roundfield-hawks-1981-pf-only",
+    "playerId": 4684,
+    "name": "Dan Roundfield",
+    "number": 32,
+    "positions": [
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Pacers",
+      "Pistons",
+      "Bullets"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA",
+      "2x All-Star",
+      "2x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1975,
+    "season": 1981
+  },
+  {
+    "entryId": "dennis-rodman-pistons-1992-pf-only",
+    "playerId": 183,
+    "name": "Dennis Rodman",
+    "number": 10,
     "positions": [
       "PF",
       "SF"
     ],
-    "era": "2020s",
-    "team": "Bulls",
+    "era": "1980s-2000s",
+    "team": "Pistons",
     "teams": [
+      "Pistons",
+      "Spurs",
       "Bulls",
-      "Cavaliers",
-      "Jazz"
+      "Lakers",
+      "Mavericks"
     ],
-    "rating": 85,
+    "rating": 89,
     "accolades": [
-      "All-Star",
-      "MIP"
+      "2x Champion",
+      "2x DPOY",
+      "All-NBA"
     ],
-    "country": "Finland",
-    "rings": 0,
-    "draftYear": null
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1992
   },
   {
-    "entryId": "lamarcus-aldridge-trail-blazers-pf-only",
+    "entryId": "derrick-coleman-nets-1994-pf-only",
+    "playerId": 363,
+    "name": "Derrick Coleman",
+    "number": 44,
+    "positions": [
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "76ers",
+      "Hornets",
+      "Pistons"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x All-NBA",
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1994
+  },
+  {
+    "entryId": "dolph-schayes-nationals-1958-pf-only",
+    "playerId": 268,
+    "name": "Dolph Schayes",
+    "number": 4,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1950s-1960s",
+    "team": "Nationals",
+    "teams": [
+      "Nationals",
+      "76ers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "9x All-NBA",
+      "8x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1958
+  },
+  {
+    "entryId": "gus-johnson-bullets-1971-pf-only",
+    "playerId": 3130,
+    "name": "Gus Johnson",
+    "number": 25,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Suns",
+      "Pacers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "4x All-NBA",
+      "5x All-Star",
+      "2x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1963,
+    "season": 1971
+  },
+  {
+    "entryId": "jerry-lucas-warriors-1971-pf-only",
+    "playerId": 264,
+    "name": "Jerry Lucas",
+    "number": 32,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1960s-1970s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Royals",
+      "Knicks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "5x All-NBA",
+      "Rookie of the Year",
+      "7x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1971
+  },
+  {
+    "entryId": "josh-smith-hawks-2010-pf-only",
+    "playerId": 384,
+    "name": "Josh Smith",
+    "number": 5,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Pistons",
+      "Rockets",
+      "Clippers",
+      "Pelicans"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2010
+  },
+  {
+    "entryId": "julius-randle-knicks-2021-pf-only",
+    "playerId": 292,
+    "name": "Julius Randle",
+    "number": 30,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Lakers",
+      "Pelicans",
+      "Timberwolves",
+      "Nets"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA",
+      "Most Improved",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2021
+  },
+  {
+    "entryId": "lamarcus-aldridge-trail-blazers-2015-pf-only",
     "playerId": 333,
     "name": "LaMarcus Aldridge",
     "number": 12,
@@ -329,176 +1384,96 @@
       "Spurs",
       "Nets"
     ],
-    "rating": 85,
+    "rating": 89,
     "accolades": [
-      "7x All-Star",
-      "All-NBA"
+      "3x All-NBA",
+      "4x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2015
   },
   {
-    "entryId": "draymond-green-warriors-pf-only",
-    "playerId": 321,
-    "name": "Draymond Green",
+    "entryId": "lamar-odom-lakers-2010-pf-only",
+    "playerId": 378,
+    "name": "Lamar Odom",
+    "number": 7,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Clippers",
+      "Heat",
+      "Mavericks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 2010
+  },
+  {
+    "entryId": "larry-nance-cavaliers-1993-pf-only",
+    "playerId": 432,
+    "name": "Larry Nance",
+    "number": 22,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Suns"
+    ],
+    "rating": 89,
+    "accolades": [
+      "3x All-Star",
+      "3x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1993
+  },
+  {
+    "entryId": "lauri-markkanen-jazz-2023-pf-only",
+    "playerId": 281,
+    "name": "Lauri Markkanen",
     "number": 23,
     "positions": [
       "PF",
+      "SF",
       "C"
     ],
     "era": "2010s-2020s",
-    "team": "Warriors",
+    "team": "Jazz",
     "teams": [
-      "Warriors"
-    ],
-    "rating": 84,
-    "accolades": [
-      "4x Champion",
-      "Defensive POY"
-    ],
-    "country": "USA",
-    "rings": 4,
-    "draftYear": null
-  },
-  {
-    "entryId": "domantas-sabonis-pacers-pf-only",
-    "playerId": 109,
-    "name": "Domantas Sabonis",
-    "number": 11,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "2010s-2020s",
-    "team": "Pacers",
-    "teams": [
-      "Pacers",
-      "Kings"
-    ],
-    "rating": 85,
-    "accolades": [
-      "4x All-Star"
-    ],
-    "country": "Lithuania",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "paolo-banchero-magic-pf-only",
-    "playerId": 168,
-    "name": "Paolo Banchero",
-    "number": 5,
-    "positions": [
-      "PF"
-    ],
-    "era": "2020s",
-    "team": "Magic",
-    "teams": [
-      "Magic"
-    ],
-    "rating": 87,
-    "accolades": [
-      "Rookie of the Year"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 2022
-  },
-  {
-    "entryId": "zion-williamson-pelicans-pf-only",
-    "playerId": 169,
-    "name": "Zion Williamson",
-    "number": 1,
-    "positions": [
-      "PF"
-    ],
-    "era": "2020s",
-    "team": "Pelicans",
-    "teams": [
-      "Pelicans"
-    ],
-    "rating": 85,
-    "accolades": [
-      "All-Star",
-      "Explosive Finisher"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 2019
-  },
-  {
-    "entryId": "evan-mobley-cavaliers-pf-only",
-    "playerId": 180,
-    "name": "Evan Mobley",
-    "number": 4,
-    "positions": [
-      "PF"
-    ],
-    "era": "2020s",
-    "team": "Cavaliers",
-    "teams": [
+      "Jazz",
+      "Bulls",
       "Cavaliers"
     ],
-    "rating": 87,
+    "rating": 89,
     "accolades": [
-      "Defensive POY"
+      "Most Improved",
+      "All-Star"
     ],
-    "country": "USA",
+    "country": "Finland",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2023
   },
   {
-    "entryId": "kristaps-porzingis-knicks-pf-only",
-    "playerId": 181,
-    "name": "Kristaps Porzingis",
-    "number": 6,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "2010s-2020s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks",
-      "Mavericks",
-      "Wizards",
-      "Celtics"
-    ],
-    "rating": 85,
-    "accolades": [
-      "Champion",
-      "Unicorn"
-    ],
-    "country": "Latvia",
-    "rings": 1,
-    "draftYear": null
-  },
-  {
-    "entryId": "jaren-jackson-jr-grizzlies-pf-only",
-    "playerId": 280,
-    "name": "Jaren Jackson Jr.",
-    "number": 13,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "2020s",
-    "team": "Grizzlies",
-    "teams": [
-      "Grizzlies"
-    ],
-    "rating": 86,
-    "accolades": [
-      "DPOY",
-      "All-Defense"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "pascal-siakam-raptors-pf-only",
+    "entryId": "pascal-siakam-pacers-2025-pf-only",
     "playerId": 293,
     "name": "Pascal Siakam",
     "number": 43,
@@ -507,120 +1482,134 @@
       "SF"
     ],
     "era": "2010s-2020s",
-    "team": "Raptors",
+    "team": "Pacers",
     "teams": [
-      "Raptors",
-      "Pacers"
+      "Pacers",
+      "Raptors"
     ],
-    "rating": 87,
+    "rating": 89,
     "accolades": [
       "Champion",
-      "All-Star",
-      "MIP"
+      "2x All-NBA",
+      "Most Improved"
     ],
     "country": "Cameroon",
-    "rings": 0,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 2025
   },
   {
-    "entryId": "chris-bosh-raptors-pf-only",
-    "playerId": 61,
-    "name": "Chris Bosh",
-    "number": 1,
-    "positions": [
-      "PF"
-    ],
-    "era": "2000s-2010s",
-    "team": "Raptors",
-    "teams": [
-      "Raptors",
-      "Heat"
-    ],
-    "rating": 87,
-    "accolades": [
-      "2x Champion",
-      "11x All-Star"
-    ],
-    "country": "USA",
-    "rings": 2,
-    "draftYear": null
-  },
-  {
-    "entryId": "chris-webber-warriors-pf-only",
-    "playerId": 77,
-    "name": "Chris Webber",
-    "number": 4,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "1990s-2000s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors",
-      "Bullets",
-      "Kings"
-    ],
-    "rating": 83,
-    "accolades": [
-      "5x All-Star",
-      "Rookie of the Year"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "kevin-love-cavaliers-pf-only",
-    "playerId": 187,
-    "name": "Kevin Love",
-    "number": 0,
-    "positions": [
-      "PF"
-    ],
-    "era": "2010s-2020s",
-    "team": "Cavaliers",
-    "teams": [
-      "Cavaliers",
-      "Timberwolves",
-      "Heat"
-    ],
-    "rating": 83,
-    "accolades": [
-      "Champion",
-      "5x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "jerry-lucas-royals-pf-only",
-    "playerId": 264,
-    "name": "Jerry Lucas",
+    "entryId": "pau-gasol-bulls-2015-pf-only",
+    "playerId": 185,
+    "name": "Pau Gasol",
     "number": 16,
     "positions": [
       "PF",
       "C"
     ],
-    "era": "1960s-1970s",
-    "team": "Royals",
+    "era": "2000s-2010s",
+    "team": "Bulls",
     "teams": [
-      "Royals",
-      "Warriors",
+      "Bulls",
+      "Grizzlies",
+      "Lakers",
+      "Spurs"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x Champion",
+      "4x All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "Spain",
+    "rings": 2,
+    "draftYear": null,
+    "season": 2015
+  },
+  {
+    "entryId": "paul-silas-suns-1972-pf-only",
+    "playerId": 4890,
+    "name": "Paul Silas",
+    "number": 29,
+    "positions": [
+      "PF"
+    ],
+    "era": "1960s-1980s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Hawks",
+      "Celtics",
+      "Nuggets",
+      "SuperSonics"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Star",
+      "2x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1964,
+    "season": 1972
+  },
+  {
+    "entryId": "rasheed-wallace-pistons-2005-pf-only",
+    "playerId": 87,
+    "name": "Rasheed Wallace",
+    "number": 36,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Bullets",
+      "Trail Blazers",
+      "Celtics",
       "Knicks"
     ],
-    "rating": 83,
+    "rating": 89,
     "accolades": [
       "Champion",
-      "Rookie of the Year"
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 1,
-    "draftYear": null
+    "draftYear": null,
+    "season": 2005
   },
   {
-    "entryId": "spencer-haywood-supersonics-pf-only",
+    "entryId": "serge-ibaka-thunder-2014-pf-only",
+    "playerId": 192,
+    "name": "Serge Ibaka",
+    "number": 9,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Thunder",
+    "teams": [
+      "Thunder",
+      "Magic",
+      "Raptors",
+      "Clippers",
+      "Bucks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "3x All-Defense"
+    ],
+    "country": "Republic of the Congo",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2014
+  },
+  {
+    "entryId": "spencer-haywood-supersonics-1974-pf-only",
     "playerId": 343,
     "name": "Spencer Haywood",
     "number": 24,
@@ -628,144 +1617,29 @@
       "PF",
       "C"
     ],
-    "era": "1970s",
+    "era": "1970s-1980s",
     "team": "SuperSonics",
     "teams": [
       "SuperSonics",
+      "Rockets",
       "Knicks",
-      "Lakers"
-    ],
-    "rating": 83,
-    "accolades": [
-      "4x All-Star",
-      "ABA MVP",
-      "All-NBA"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null
-  },
-  {
-    "entryId": "shawn-kemp-supersonics-pf-only",
-    "playerId": 358,
-    "name": "Shawn Kemp",
-    "number": 40,
-    "positions": [
-      "PF"
-    ],
-    "era": "1990s-2000s",
-    "team": "SuperSonics",
-    "teams": [
-      "SuperSonics",
-      "Cavaliers"
-    ],
-    "rating": 83,
-    "accolades": [
-      "6x All-Star",
-      "Reign Man"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "blake-griffin-clippers-pf-only",
-    "playerId": 69,
-    "name": "Blake Griffin",
-    "number": 32,
-    "positions": [
-      "PF"
-    ],
-    "era": "2010s-2020s",
-    "team": "Clippers",
-    "teams": [
-      "Clippers",
-      "Pistons"
-    ],
-    "rating": 82,
-    "accolades": [
-      "6x All-Star",
-      "Dunk Champion"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": 2009
-  },
-  {
-    "entryId": "amare-stoudemire-suns-pf-only",
-    "playerId": 82,
-    "name": "Amar'e Stoudemire",
-    "number": 1,
-    "positions": [
-      "PF"
-    ],
-    "era": "2000s-2010s",
-    "team": "Suns",
-    "teams": [
-      "Suns",
-      "Knicks"
-    ],
-    "rating": 82,
-    "accolades": [
-      "6x All-Star",
-      "Rookie of the Year"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "dolph-schayes-nationals-pf-only",
-    "playerId": 268,
-    "name": "Dolph Schayes",
-    "number": 4,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "1950s-1960s",
-    "team": "Nationals",
-    "teams": [
-      "Nationals"
-    ],
-    "rating": 82,
-    "accolades": [
-      "Champion",
-      "12x All-Star"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null
-  },
-  {
-    "entryId": "julius-randle-lakers-pf-only",
-    "playerId": 292,
-    "name": "Julius Randle",
-    "number": 30,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "2010s-2020s",
-    "team": "Lakers",
-    "teams": [
+      "Jazz",
       "Lakers",
-      "Pelicans",
-      "Knicks",
-      "Timberwolves"
+      "Bullets"
     ],
-    "rating": 83,
+    "rating": 89,
     "accolades": [
-      "All-Star",
-      "All-NBA",
-      "MIP"
+      "ABA MVP",
+      "3x All-NBA",
+      "All-ABA"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1974
   },
   {
-    "entryId": "tom-heinsohn-celtics-pf-only",
+    "entryId": "tom-heinsohn-celtics-1963-pf-only",
     "playerId": 329,
     "name": "Tom Heinsohn",
     "number": 15,
@@ -778,494 +1652,151 @@
     "teams": [
       "Celtics"
     ],
-    "rating": 82,
+    "rating": 89,
     "accolades": [
-      "6x All-Star",
-      "8x Champion",
-      "ROY"
+      "6x Champion",
+      "3x All-NBA",
+      "Rookie of the Year"
     ],
     "country": "USA",
-    "rings": 8,
-    "draftYear": null
+    "rings": 6,
+    "draftYear": null,
+    "season": 1963
   },
   {
-    "entryId": "rasheed-wallace-trail-blazers-pf-only",
-    "playerId": 87,
-    "name": "Rasheed Wallace",
-    "number": 30,
+    "entryId": "willis-reed-knicks-1968-pf-only",
+    "playerId": 91,
+    "name": "Willis Reed",
+    "number": 19,
     "positions": [
-      "PF"
+      "PF",
+      "C"
     ],
-    "era": "1990s-2010s",
-    "team": "Trail Blazers",
+    "era": "1960s-1970s",
+    "team": "Knicks",
     "teams": [
-      "Trail Blazers",
-      "Pistons",
-      "Celtics"
+      "Knicks"
     ],
-    "rating": 81,
+    "rating": 89,
     "accolades": [
-      "Champion",
+      "2x All-NBA",
+      "Rookie of the Year",
       "4x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1968
   },
   {
-    "entryId": "dave-debusschere-knicks-pf-only",
-    "playerId": 259,
-    "name": "Dave DeBusschere",
-    "number": 22,
+    "entryId": "zion-williamson-pelicans-2021-pf-only",
+    "playerId": 169,
+    "name": "Zion Williamson",
+    "number": 1,
+    "positions": [
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Pelicans",
+    "teams": [
+      "Pelicans"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2019,
+    "season": 2021
+  },
+  {
+    "entryId": "anthony-mason-hornets-1997-pf-only",
+    "playerId": 466,
+    "name": "Anthony Mason",
+    "number": 14,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Nets",
+      "Nuggets",
+      "Knicks",
+      "Heat",
+      "Bucks"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-NBA",
+      "Sixth Man of the Year",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1997
+  },
+  {
+    "entryId": "bailey-howell-celtics-1967-pf-only",
+    "playerId": 325,
+    "name": "Bailey Howell",
+    "number": 18,
     "positions": [
       "PF",
       "SF"
     ],
     "era": "1960s-1970s",
-    "team": "Knicks",
+    "team": "Celtics",
     "teams": [
-      "Knicks",
-      "Pistons"
+      "Celtics",
+      "Pistons",
+      "Bullets",
+      "76ers"
     ],
-    "rating": 81,
+    "rating": 88,
     "accolades": [
-      "2x Champion",
-      "6x All-Defensive"
+      "All-NBA",
+      "6x All-Star"
     ],
     "country": "USA",
-    "rings": 2,
-    "draftYear": null
+    "rings": 0,
+    "draftYear": null,
+    "season": 1967
   },
   {
-    "entryId": "lamar-odom-clippers-pf-only",
-    "playerId": 378,
-    "name": "Lamar Odom",
-    "number": 7,
+    "entryId": "bob-boozer-bulls-1968-pf-only",
+    "playerId": 1382,
+    "name": "Bob Boozer",
+    "number": 19,
     "positions": [
       "PF",
       "SF"
     ],
-    "era": "1990s-2010s",
-    "team": "Clippers",
-    "teams": [
-      "Clippers",
-      "Heat",
-      "Lakers",
-      "Mavericks"
-    ],
-    "rating": 80,
-    "accolades": [
-      "2x Champion",
-      "Sixth Man of the Year",
-      "Versatile forward"
-    ],
-    "country": "USA",
-    "rings": 2,
-    "draftYear": null
-  },
-  {
-    "entryId": "jermaine-oneal-trail-blazers-pf-only",
-    "playerId": 78,
-    "name": "Jermaine O'Neal",
-    "number": 7,
-    "positions": [
-      "PF"
-    ],
-    "era": "1990s-2000s",
-    "team": "Trail Blazers",
-    "teams": [
-      "Trail Blazers",
-      "Pacers"
-    ],
-    "rating": 80,
-    "accolades": [
-      "6x All-Star",
-      "Shot Blocker"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "elton-brand-bulls-pf-only",
-    "playerId": 79,
-    "name": "Elton Brand",
-    "number": 42,
-    "positions": [
-      "PF"
-    ],
-    "era": "1990s-2010s",
+    "era": "1960s-1970s",
     "team": "Bulls",
     "teams": [
       "Bulls",
-      "Clippers",
-      "76ers"
-    ],
-    "rating": 80,
-    "accolades": [
-      "2x All-Star",
-      "Rookie of the Year"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "antawn-jamison-warriors-pf-only",
-    "playerId": 80,
-    "name": "Antawn Jamison",
-    "number": 33,
-    "positions": [
-      "PF"
-    ],
-    "era": "1990s-2010s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors",
-      "Wizards",
-      "Cavaliers"
-    ],
-    "rating": 80,
-    "accolades": [
-      "2x All-Star",
-      "6th Man of the Year"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "larry-johnson-hornets-pf-only",
-    "playerId": 198,
-    "name": "Larry Johnson",
-    "number": 2,
-    "positions": [
-      "PF"
-    ],
-    "era": "1990s",
-    "team": "Hornets",
-    "teams": [
-      "Hornets",
-      "Knicks"
-    ],
-    "rating": 80,
-    "accolades": [
-      "2x All-Star",
-      "Rookie of the Year"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "aaron-gordon-magic-pf-only",
-    "playerId": 296,
-    "name": "Aaron Gordon",
-    "number": 50,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "2010s-2020s",
-    "team": "Magic",
-    "teams": [
-      "Magic",
-      "Nuggets"
-    ],
-    "rating": 80,
-    "accolades": [
-      "Champion"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "jalen-johnson-hawks-pf-only",
-    "playerId": 309,
-    "name": "Jalen Johnson",
-    "number": 1,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "2020s",
-    "team": "Hawks",
-    "teams": [
-      "Hawks"
-    ],
-    "rating": 86,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "tom-chambers-suns-pf-only",
-    "playerId": 359,
-    "name": "Tom Chambers",
-    "number": 24,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "1980s-1990s",
-    "team": "Suns",
-    "teams": [
-      "Suns",
-      "SuperSonics",
-      "Clippers"
-    ],
-    "rating": 80,
-    "accolades": [
-      "4x All-Star",
-      "All-Star MVP"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "vin-baker-bucks-pf-only",
-    "playerId": 362,
-    "name": "Vin Baker",
-    "number": 42,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "1990s-2000s",
-    "team": "Bucks",
-    "teams": [
-      "Bucks",
-      "SuperSonics",
-      "Celtics"
-    ],
-    "rating": 80,
-    "accolades": [
-      "4x All-Star",
-      "All-NBA Third Team"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "terry-cummings-clippers-pf-only",
-    "playerId": 426,
-    "name": "Terry Cummings",
-    "number": 34,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "1980s-1990s",
-    "team": "Clippers",
-    "teams": [
-      "Clippers",
-      "Bucks",
-      "Spurs",
-      "SuperSonics",
-      "76ers",
-      "Warriors",
-      "Knicks"
-    ],
-    "rating": 80,
-    "accolades": [
-      "2x All-Star",
-      "ROY 1983",
-      "20/10 player"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "larry-nance-suns-pf-only",
-    "playerId": 432,
-    "name": "Larry Nance",
-    "number": 22,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "1980s-1990s",
-    "team": "Suns",
-    "teams": [
-      "Suns",
-      "Cavaliers"
-    ],
-    "rating": 80,
-    "accolades": [
-      "3x All-Star",
-      "First Dunk Champion",
-      "All-Defensive"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "kenyon-martin-nets-pf-only",
-    "playerId": 484,
-    "name": "Kenyon Martin",
-    "number": 6,
-    "positions": [
-      "PF"
-    ],
-    "era": "2000s-2010s",
-    "team": "Nets",
-    "teams": [
-      "Nets",
-      "Nuggets",
-      "Clippers",
+      "Royals",
       "Knicks",
+      "Lakers",
+      "SuperSonics",
       "Bucks"
     ],
-    "rating": 80,
+    "rating": 88,
     "accolades": [
-      "All-Star",
-      "#1 Pick 2000",
-      "K-Mart",
-      "Alley-oop finisher"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "tobias-harris-magic-pf-only",
-    "playerId": 358,
-    "name": "Tobias Harris",
-    "number": 12,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "2010s-2020s",
-    "team": "Magic",
-    "teams": [
-      "Magic",
-      "Pistons",
-      "Clippers",
-      "76ers",
-      "Pistons"
-    ],
-    "rating": 79,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "derrick-coleman-nets-pf-only",
-    "playerId": 363,
-    "name": "Derrick Coleman",
-    "number": 44,
-    "positions": [
-      "PF"
-    ],
-    "era": "1990s-2000s",
-    "team": "Nets",
-    "teams": [
-      "Nets",
-      "76ers",
-      "Hornets"
-    ],
-    "rating": 79,
-    "accolades": [
-      "ROY 1991",
       "All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": 1959,
+    "season": 1968
   },
   {
-    "entryId": "antonio-mcdyess-nuggets-pf-only",
-    "playerId": 373,
-    "name": "Antonio McDyess",
-    "number": 24,
-    "positions": [
-      "PF"
-    ],
-    "era": "1990s-2000s",
-    "team": "Nuggets",
-    "teams": [
-      "Nuggets",
-      "Suns",
-      "Knicks",
-      "Pistons",
-      "Spurs"
-    ],
-    "rating": 79,
-    "accolades": [
-      "2x All-Star",
-      "Athletic big man"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "josh-smith-hawks-pf-only",
-    "playerId": 384,
-    "name": "Josh Smith",
-    "number": 5,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "2000s-2010s",
-    "team": "Hawks",
-    "teams": [
-      "Hawks",
-      "Pistons",
-      "Rockets",
-      "Clippers"
-    ],
-    "rating": 79,
-    "accolades": [
-      "All-Star",
-      "Shot-blocking wing",
-      "Shot-selection issues"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "danny-manning-clippers-pf-only",
-    "playerId": 431,
-    "name": "Danny Manning",
-    "number": 5,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "1980s-2000s",
-    "team": "Clippers",
-    "teams": [
-      "Clippers",
-      "Hawks",
-      "Suns",
-      "Bucks",
-      "Jazz",
-      "Mavericks",
-      "Pistons"
-    ],
-    "rating": 79,
-    "accolades": [
-      "#1 Pick 1988",
-      "All-Star",
-      "NCAA champion"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "buck-williams-nets-pf-only",
+    "entryId": "buck-williams-nets-1983-pf-only",
     "playerId": 435,
     "name": "Buck Williams",
     "number": 52,
@@ -1280,726 +1811,331 @@
       "Trail Blazers",
       "Knicks"
     ],
-    "rating": 79,
+    "rating": 88,
     "accolades": [
-      "3x All-Star",
-      "ROY 1982",
-      "All-Defensive"
+      "All-NBA",
+      "Rookie of the Year",
+      "2x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1983
   },
   {
-    "entryId": "charles-oakley-bulls-pf-only",
-    "playerId": 465,
-    "name": "Charles Oakley",
-    "number": 34,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "1980s-2000s",
-    "team": "Bulls",
-    "teams": [
-      "Bulls",
-      "Knicks",
-      "Raptors",
-      "Wizards",
-      "Rockets"
-    ],
-    "rating": 79,
-    "accolades": [
-      "All-Star",
-      "Enforcer",
-      "MJ's bodyguard"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "anthony-mason-nets-pf-only",
-    "playerId": 466,
-    "name": "Anthony Mason",
-    "number": 14,
+    "entryId": "calvin-natt-nuggets-1985-pf-only",
+    "playerId": 4068,
+    "name": "Calvin Natt",
+    "number": 33,
     "positions": [
       "PF",
       "SF"
     ],
-    "era": "1990s-2000s",
-    "team": "Nets",
+    "era": "1980s-1990s",
+    "team": "Nuggets",
     "teams": [
-      "Nets",
       "Nuggets",
-      "Knicks",
-      "Hornets",
-      "Bucks"
+      "Nets",
+      "Trail Blazers",
+      "Pacers"
     ],
-    "rating": 79,
+    "rating": 88,
     "accolades": [
-      "All-Star",
-      "Sixth Man of the Year",
-      "Tough Knick"
+      "All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": 1979,
+    "season": 1985
   },
   {
-    "entryId": "serge-ibaka-thunder-pf-only",
-    "playerId": 192,
-    "name": "Serge Ibaka",
-    "number": 9,
-    "positions": [
-      "PF"
-    ],
-    "era": "2010s-2020s",
-    "team": "Thunder",
-    "teams": [
-      "Thunder",
-      "Raptors",
-      "Clippers"
-    ],
-    "rating": 78,
-    "accolades": [
-      "Champion",
-      "Shot Blocker"
-    ],
-    "country": "Congo",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "jabari-smith-jr-rockets-pf-only",
-    "playerId": 315,
-    "name": "Jabari Smith Jr.",
-    "number": 1,
+    "entryId": "danny-manning-clippers-1992-pf-only",
+    "playerId": 431,
+    "name": "Danny Manning",
+    "number": 5,
     "positions": [
       "PF",
-      "C"
+      "SF"
     ],
-    "era": "2020s",
-    "team": "Rockets",
+    "era": "1980s-2000s",
+    "team": "Clippers",
     "teams": [
-      "Rockets"
+      "Clippers",
+      "Suns",
+      "Bucks",
+      "Jazz",
+      "Mavericks",
+      "Pistons"
     ],
-    "rating": 78,
+    "rating": 88,
     "accolades": [],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1992
   },
   {
-    "entryId": "horace-grant-bulls-pf-only",
-    "playerId": 361,
-    "name": "Horace Grant",
-    "number": 54,
-    "positions": [
-      "PF"
-    ],
-    "era": "1980s-2000s",
-    "team": "Bulls",
-    "teams": [
-      "Bulls",
-      "Magic",
-      "Lakers"
-    ],
-    "rating": 78,
-    "accolades": [
-      "4x Champion",
-      "All-Defensive Team"
-    ],
-    "country": "USA",
-    "rings": 4,
-    "draftYear": null
-  },
-  {
-    "entryId": "shareef-abdur-rahim-grizzlies-pf-only",
-    "playerId": 368,
-    "name": "Shareef Abdur-Rahim",
-    "number": 3,
+    "entryId": "dave-debusschere-knicks-1974-pf-only",
+    "playerId": 259,
+    "name": "Dave DeBusschere",
+    "number": 22,
     "positions": [
       "PF",
       "SF"
     ],
-    "era": "1990s-2000s",
-    "team": "Grizzlies",
+    "era": "1960s-1970s",
+    "team": "Knicks",
     "teams": [
-      "Grizzlies",
-      "Hawks",
-      "Trail Blazers",
-      "Kings"
+      "Knicks",
+      "Pistons"
     ],
-    "rating": 78,
+    "rating": 88,
     "accolades": [
-      "All-Star",
-      "20+ PPG scorer"
+      "2x Champion",
+      "All-NBA",
+      "8x All-Star"
     ],
     "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "rings": 2,
+    "draftYear": null,
+    "season": 1974
   },
   {
-    "entryId": "jerami-grant-sixers-pf-only",
-    "playerId": 393,
-    "name": "Jerami Grant",
-    "number": 9,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "2010s-2020s",
-    "team": "76ers",
-    "teams": [
-      "76ers",
-      "Thunder",
-      "Nuggets",
-      "Pistons",
-      "Trail Blazers",
-      "Cavaliers"
-    ],
-    "rating": 78,
-    "accolades": [
-      "MIP candidate",
-      "Two-way forward"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "cliff-robinson-trail-blazers-pf-only",
-    "playerId": 433,
-    "name": "Cliff Robinson",
-    "number": 3,
+    "entryId": "detlef-schrempf-pacers-1993-pf-only",
+    "playerId": 200,
+    "name": "Detlef Schrempf",
+    "number": 11,
     "positions": [
       "PF",
       "SF"
     ],
     "era": "1980s-2000s",
-    "team": "Trail Blazers",
+    "team": "Pacers",
     "teams": [
-      "Trail Blazers",
-      "Suns",
-      "Pistons",
-      "Warriors",
-      "Nets"
-    ],
-    "rating": 78,
-    "accolades": [
-      "All-Star",
-      "Sixth Man of the Year",
-      "Uncle Cliffy"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "zach-randolph-trail-blazers-pf-only",
-    "playerId": 120,
-    "name": "Zach Randolph",
-    "number": 50,
-    "positions": [
-      "PF"
-    ],
-    "era": "2000s-2010s",
-    "team": "Trail Blazers",
-    "teams": [
-      "Trail Blazers",
-      "Grizzlies"
-    ],
-    "rating": 77,
-    "accolades": [
-      "2x All-Star",
-      "Grit and Grind"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "antoine-walker-celtics-pf-only",
-    "playerId": 128,
-    "name": "Antoine Walker",
-    "number": 8,
-    "positions": [
-      "PF"
-    ],
-    "era": "1990s-2000s",
-    "team": "Celtics",
-    "teams": [
-      "Celtics",
+      "Pacers",
       "Mavericks",
-      "Heat"
+      "SuperSonics",
+      "Trail Blazers"
     ],
-    "rating": 77,
+    "rating": 88,
+    "accolades": [
+      "2x Sixth Man",
+      "All-Star"
+    ],
+    "country": "Germany",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1993
+  },
+  {
+    "entryId": "joe-fulks-warriors-1947-pf-only",
+    "playerId": 2406,
+    "name": "Joe Fulks",
+    "number": 10,
+    "positions": [
+      "PF"
+    ],
+    "era": "1940s-1950s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 88,
     "accolades": [
       "Champion",
-      "3x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "montrezl-harrell-rockets-pf-only",
-    "playerId": 401,
-    "name": "Montrezl Harrell",
-    "number": 5,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "2010s-2020s",
-    "team": "Rockets",
-    "teams": [
-      "Rockets",
-      "Clippers",
-      "Lakers",
-      "Wizards",
-      "Hornets",
-      "76ers"
-    ],
-    "rating": 77,
-    "accolades": [
-      "6MOY"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "juwan-howard-bullets/wizards-pf-only",
-    "playerId": 374,
-    "name": "Juwan Howard",
-    "number": 5,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "1990s-2000s",
-    "team": "Bullets/Wizards",
-    "teams": [
-      "Bullets/Wizards",
-      "Mavericks",
-      "Nuggets",
-      "Rockets",
-      "Heat"
-    ],
-    "rating": 77,
-    "accolades": [
-      "All-Star",
-      "Michigan Fab Five",
-      "Champion"
+      "Scoring Champ",
+      "All-NBA"
     ],
     "country": "USA",
     "rings": 1,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1947
   },
   {
-    "entryId": "tom-gugliotta-bullets-pf-only",
-    "playerId": 376,
-    "name": "Tom Gugliotta",
+    "entryId": "kiki-vandeweghe-nuggets-1984-pf-only",
+    "playerId": 5366,
+    "name": "Kiki Vandeweghe",
+    "number": 55,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Trail Blazers",
+      "Knicks",
+      "Clippers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1980,
+    "season": 1984
+  },
+  {
+    "entryId": "larry-kenon-spurs-1979-pf-only",
+    "playerId": 3292,
+    "name": "Larry Kenon",
+    "number": 35,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Nets",
+      "Bulls",
+      "Cavaliers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Champion",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1973,
+    "season": 1979
+  },
+  {
+    "entryId": "magic-johnson-lakers-1996-pf-only",
+    "playerId": 6,
+    "name": "Magic Johnson",
+    "number": 32,
+    "positions": [
+      "PF",
+      "SF",
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "3x MVP",
+      "5x Champion",
+      "3x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 5,
+    "draftYear": null,
+    "season": 1996
+  },
+  {
+    "entryId": "maurice-lucas-trail-blazers-1978-pf-only",
+    "playerId": 610,
+    "name": "Maurice Lucas",
+    "number": 20,
+    "positions": [
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Spirits",
+      "Colonels",
+      "Nets",
+      "Knicks",
+      "Suns",
+      "Lakers",
+      "SuperSonics"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1978
+  },
+  {
+    "entryId": "rudy-tomjanovich-rockets-1975-pf-only",
+    "playerId": 5275,
+    "name": "Rudy Tomjanovich",
+    "number": 45,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1970,
+    "season": 1975
+  },
+  {
+    "entryId": "sidney-wicks-trail-blazers-1975-pf-only",
+    "playerId": 5572,
+    "name": "Sidney Wicks",
+    "number": 21,
+    "positions": [
+      "PF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Celtics",
+      "Clippers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Rookie of the Year",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1971,
+    "season": 1975
+  },
+  {
+    "entryId": "tom-chambers-suns-1990-pf-only",
+    "playerId": 359,
+    "name": "Tom Chambers",
     "number": 24,
     "positions": [
       "PF",
       "SF"
     ],
-    "era": "1990s-2000s",
-    "team": "Bullets",
-    "teams": [
-      "Bullets",
-      "Timberwolves",
-      "Suns",
-      "Jazz",
-      "Celtics",
-      "Hawks"
-    ],
-    "rating": 77,
-    "accolades": [
-      "All-Star",
-      "20/10 season"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "boris-diaw-hawks-pf-only",
-    "playerId": 406,
-    "name": "Boris Diaw",
-    "number": 33,
-    "positions": [
-      "PF",
-      "SF",
-      "C"
-    ],
-    "era": "2000s-2010s",
-    "team": "Hawks",
-    "teams": [
-      "Hawks",
-      "Suns",
-      "Bobcats",
-      "Spurs",
-      "Jazz"
-    ],
-    "rating": 77,
-    "accolades": [
-      "Champion",
-      "MIP",
-      "Espresso connoisseur",
-      "Point-center"
-    ],
-    "country": "France",
-    "rings": 1,
-    "draftYear": null
-  },
-  {
-    "entryId": "otis-thorpe-kings-pf-only",
-    "playerId": 428,
-    "name": "Otis Thorpe",
-    "number": 33,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "1980s-2000s",
-    "team": "Kings",
-    "teams": [
-      "Kings",
-      "Rockets",
-      "Trail Blazers",
-      "Pistons",
-      "Wizards",
-      "Heat",
-      "Hornets"
-    ],
-    "rating": 77,
-    "accolades": [
-      "All-Star",
-      "Champion",
-      "Ironman"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null
-  },
-  {
-    "entryId": "wayman-tisdale-pacers-pf-only",
-    "playerId": 434,
-    "name": "Wayman Tisdale",
-    "number": 23,
-    "positions": [
-      "PF"
-    ],
     "era": "1980s-1990s",
-    "team": "Pacers",
+    "team": "Suns",
     "teams": [
-      "Pacers",
-      "Kings",
-      "Suns"
-    ],
-    "rating": 77,
-    "accolades": [
-      "All-Star",
-      "Smooth jazz musician",
-      "Olympic gold"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "kevin-willis-hawks-pf-only",
-    "playerId": 486,
-    "name": "Kevin Willis",
-    "number": 42,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "1980s-2000s",
-    "team": "Hawks",
-    "teams": [
-      "Hawks",
-      "Heat",
-      "Warriors",
-      "Rockets",
-      "Raptors",
-      "Nuggets",
-      "Spurs",
-      "Bucks",
-      "Mavericks"
-    ],
-    "rating": 77,
-    "accolades": [
-      "All-Star",
-      "Champion",
-      "23-year career"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null
-  },
-  {
-    "entryId": "kyle-kuzma-lakers-pf-only",
-    "playerId": 323,
-    "name": "Kyle Kuzma",
-    "number": 33,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "2010s-2020s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers",
-      "Wizards"
-    ],
-    "rating": 77,
-    "accolades": [
-      "Champion",
-      "Fashion icon",
-      "Kuz Control"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null
-  },
-  {
-    "entryId": "david-west-hornets-pf-only",
-    "playerId": 121,
-    "name": "David West",
-    "number": 30,
-    "positions": [
-      "PF"
-    ],
-    "era": "2000s-2010s",
-    "team": "Hornets",
-    "teams": [
-      "Hornets",
-      "Pacers",
-      "Spurs",
-      "Warriors"
-    ],
-    "rating": 76,
-    "accolades": [
-      "2x All-Star",
-      "2x Champion"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "larry-nance-jr-lakers-pf-only",
-    "playerId": 201,
-    "name": "Larry Nance Jr.",
-    "number": 22,
-    "positions": [
-      "PF"
-    ],
-    "era": "2010s-2020s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers",
-      "Cavaliers",
-      "Pelicans",
-      "Hawks"
-    ],
-    "rating": 76,
-    "accolades": [
-      "Athletic Big"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "bobby-portis-bulls-pf-only",
-    "playerId": 383,
-    "name": "Bobby Portis",
-    "number": 9,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "2010s-2020s",
-    "team": "Bulls",
-    "teams": [
-      "Bulls",
-      "Wizards",
-      "Knicks",
-      "Bucks"
-    ],
-    "rating": 76,
-    "accolades": [
-      "Champion",
-      "Crazy Eyes",
-      "Fan favorite"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null
-  },
-  {
-    "entryId": "miles-bridges-hornets-pf-only",
-    "playerId": 427,
-    "name": "Miles Bridges",
-    "number": 0,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "2020s",
-    "team": "Hornets",
-    "teams": [
-      "Hornets"
-    ],
-    "rating": 76,
-    "accolades": [
-      "Dunk Contest finalist",
-      "Athletic forward",
-      "Controversial"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "thaddeus-young-sixers-pf-only",
-    "playerId": 458,
-    "name": "Thaddeus Young",
-    "number": 21,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "2000s-2020s",
-    "team": "76ers",
-    "teams": [
-      "76ers",
-      "Nets",
-      "Timberwolves",
-      "Pacers",
-      "Bulls",
-      "Spurs",
-      "Raptors",
-      "Suns"
-    ],
-    "rating": 76,
-    "accolades": [
-      "20-year career",
-      "Ironman",
-      "Swiss army knife"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "dale-davis-pacers-pf-only",
-    "playerId": 482,
-    "name": "Dale Davis",
-    "number": 32,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "1990s-2000s",
-    "team": "Pacers",
-    "teams": [
-      "Pacers",
-      "Trail Blazers",
-      "Warriors",
-      "Pistons"
-    ],
-    "rating": 76,
-    "accolades": [
-      "All-Star",
-      "Defensive anchor",
-      "Ironman center"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "robert-horry-rockets-pf-only",
-    "playerId": 112,
-    "name": "Robert Horry",
-    "number": 5,
-    "positions": [
-      "PF"
-    ],
-    "era": "1990s-2000s",
-    "team": "Rockets",
-    "teams": [
-      "Rockets",
-      "Lakers",
-      "Spurs"
-    ],
-    "rating": 75,
-    "accolades": [
-      "7x Champion",
-      "Big Shot Bob"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "derrick-favors-jazz-pf-only",
-    "playerId": 450,
-    "name": "Derrick Favors",
-    "number": 15,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "2010s-2020s",
-    "team": "Jazz",
-    "teams": [
+      "Suns",
+      "Clippers",
+      "SuperSonics",
       "Jazz",
-      "Pelicans",
-      "Thunder",
-      "Rockets"
+      "Hornets",
+      "76ers"
     ],
-    "rating": 75,
+    "rating": 88,
     "accolades": [
-      "20/10 potential",
-      "Underrated big"
+      "2x All-NBA",
+      "3x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "antonio-davis-pacers-pf-only",
-    "playerId": 480,
-    "name": "Antonio Davis",
-    "number": 33,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "1990s-2000s",
-    "team": "Pacers",
-    "teams": [
-      "Pacers",
-      "Raptors",
-      "Bulls",
-      "Knicks"
-    ],
-    "rating": 75,
-    "accolades": [
-      "All-Star",
-      "Tough big man"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1990
   }
 ]

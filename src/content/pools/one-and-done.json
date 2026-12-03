@@ -1,31 +1,32 @@
 [
   {
-    "entryId": "kevin-durant-supersonics/thunder-one-and-done",
-    "playerId": 16,
-    "name": "Kevin Durant",
-    "number": 35,
+    "entryId": "shai-gilgeous-alexander-thunder-2025-one-and-done",
+    "playerId": 44,
+    "name": "Shai Gilgeous-Alexander",
+    "number": 2,
     "positions": [
-      "SF",
-      "PF"
+      "PG",
+      "SG"
     ],
-    "era": "2000s-2020s",
-    "team": "SuperSonics/Thunder",
+    "era": "2010s-2020s",
+    "team": "Thunder",
     "teams": [
-      "SuperSonics/Thunder",
-      "Warriors",
-      "Suns"
+      "Thunder",
+      "Clippers"
     ],
-    "rating": 94,
+    "rating": 98,
     "accolades": [
-      "2x Champion",
       "MVP",
-      "2x Finals MVP"
+      "Champion",
+      "Finals MVP"
     ],
-    "country": "USA",
-    "rings": 2
+    "country": "Canada",
+    "rings": 1,
+    "draftYear": 2018,
+    "season": 2025
   },
   {
-    "entryId": "anthony-davis-lakers-one-and-done",
+    "entryId": "anthony-davis-lakers-2020-one-and-done",
     "playerId": 47,
     "name": "Anthony Davis",
     "number": 3,
@@ -37,89 +38,950 @@
     "team": "Lakers",
     "teams": [
       "Lakers",
-      "Hornets/Pelicans"
-    ],
-    "rating": 90,
-    "accolades": [
-      "Champion",
-      "Defensive POY"
-    ],
-    "country": "USA",
-    "rings": 1
-  },
-  {
-    "entryId": "kyrie-irving-mavericks-one-and-done",
-    "playerId": 50,
-    "name": "Kyrie Irving",
-    "number": 11,
-    "positions": [
-      "PG"
-    ],
-    "era": "2010s-2020s",
-    "team": "Mavericks",
-    "teams": [
+      "Hornets",
+      "Pelicans",
       "Mavericks",
-      "Cavaliers",
-      "Celtics",
-      "Nets"
+      "Wizards"
     ],
-    "rating": 89,
+    "rating": 95,
     "accolades": [
       "Champion",
-      "Iconic Handles"
+      "4x All-NBA",
+      "7x All-Star"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 1,
+    "draftYear": 2012,
+    "season": 2020
   },
   {
-    "entryId": "zion-williamson-pelicans-one-and-done",
-    "playerId": 169,
-    "name": "Zion Williamson",
-    "number": 1,
+    "entryId": "kevin-durant-warriors-2018-one-and-done",
+    "playerId": 16,
+    "name": "Kevin Durant",
+    "number": 35,
     "positions": [
+      "SF",
       "PF"
     ],
-    "era": "2020s",
-    "team": "Pelicans",
+    "era": "2000s-2020s",
+    "team": "Warriors",
     "teams": [
-      "Pelicans"
+      "Warriors",
+      "SuperSonics",
+      "Thunder",
+      "Nets",
+      "Suns",
+      "Rockets"
     ],
-    "rating": 84,
+    "rating": 95,
     "accolades": [
-      "All-Star",
-      "Explosive Finisher"
+      "MVP",
+      "2x Champion",
+      "2x Finals MVP"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 2,
+    "draftYear": 2007,
+    "season": 2018
   },
   {
-    "entryId": "derrick-rose-bulls-one-and-done",
+    "entryId": "kevin-durant-thunder-2014-one-and-done",
+    "playerId": 16,
+    "name": "Kevin Durant",
+    "number": 35,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Thunder",
+    "teams": [
+      "Thunder",
+      "SuperSonics",
+      "Warriors",
+      "Nets",
+      "Suns",
+      "Rockets"
+    ],
+    "rating": 95,
+    "accolades": [
+      "MVP",
+      "4x Scoring Champ",
+      "5x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2007,
+    "season": 2014
+  },
+  {
+    "entryId": "shai-gilgeous-alexander-thunder-2026-one-and-done",
+    "playerId": 44,
+    "name": "Shai Gilgeous-Alexander",
+    "number": 2,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Thunder",
+    "teams": [
+      "Thunder",
+      "Clippers"
+    ],
+    "rating": 95,
+    "accolades": [
+      "2x MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "Canada",
+    "rings": 1,
+    "draftYear": 2018,
+    "season": 2026
+  },
+  {
+    "entryId": "anthony-davis-pelicans-2018-one-and-done",
+    "playerId": 47,
+    "name": "Anthony Davis",
+    "number": 23,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pelicans",
+    "teams": [
+      "Pelicans",
+      "Hornets",
+      "Lakers",
+      "Mavericks",
+      "Wizards"
+    ],
+    "rating": 94,
+    "accolades": [
+      "3x All-NBA",
+      "5x All-Star",
+      "3x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2012,
+    "season": 2018
+  },
+  {
+    "entryId": "derrick-rose-bulls-2011-one-and-done",
     "playerId": 337,
     "name": "Derrick Rose",
     "number": 1,
     "positions": [
       "PG"
     ],
-    "era": "2010s",
+    "era": "2000s-2020s",
     "team": "Bulls",
     "teams": [
       "Bulls",
       "Knicks",
+      "Cavaliers",
       "Timberwolves",
       "Pistons",
       "Grizzlies"
     ],
-    "rating": 88,
+    "rating": 94,
     "accolades": [
       "MVP",
-      "3x All-Star",
-      "ROY"
+      "All-NBA",
+      "Rookie of the Year"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "draftYear": 2008,
+    "season": 2011
   },
   {
-    "entryId": "john-wall-wizards-one-and-done",
+    "entryId": "joel-embiid-76ers-2023-one-and-done",
+    "playerId": 45,
+    "name": "Joel Embiid",
+    "number": 21,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "76ers",
+    "teams": [
+      "76ers"
+    ],
+    "rating": 94,
+    "accolades": [
+      "MVP",
+      "2x Scoring Champ",
+      "5x All-NBA"
+    ],
+    "country": "Cameroon",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2023
+  },
+  {
+    "entryId": "joel-embiid-76ers-2022-one-and-done",
+    "playerId": 45,
+    "name": "Joel Embiid",
+    "number": 21,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "76ers",
+    "teams": [
+      "76ers"
+    ],
+    "rating": 93,
+    "accolades": [
+      "Scoring Champ",
+      "4x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "Cameroon",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "jayson-tatum-celtics-2025-one-and-done",
+    "playerId": 46,
+    "name": "Jayson Tatum",
+    "number": 0,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 92,
+    "accolades": [
+      "Champion",
+      "5x All-NBA",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2017,
+    "season": 2025
+  },
+  {
+    "entryId": "jayson-tatum-celtics-2024-one-and-done",
+    "playerId": 46,
+    "name": "Jayson Tatum",
+    "number": 0,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 92,
+    "accolades": [
+      "Champion",
+      "4x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2017,
+    "season": 2024
+  },
+  {
+    "entryId": "anthony-edwards-timberwolves-2025-one-and-done",
+    "playerId": 163,
+    "name": "Anthony Edwards",
+    "number": 5,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves"
+    ],
+    "rating": 91,
+    "accolades": [
+      "2x All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2020,
+    "season": 2025
+  },
+  {
+    "entryId": "anthony-edwards-timberwolves-2024-one-and-done",
+    "playerId": 163,
+    "name": "Anthony Edwards",
+    "number": 5,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves"
+    ],
+    "rating": 91,
+    "accolades": [
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2020,
+    "season": 2024
+  },
+  {
+    "entryId": "cade-cunningham-pistons-2026-one-and-done",
+    "playerId": 301,
+    "name": "Cade Cunningham",
+    "number": 2,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons"
+    ],
+    "rating": 91,
+    "accolades": [
+      "2x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "evan-mobley-cavaliers-2025-one-and-done",
+    "playerId": 180,
+    "name": "Evan Mobley",
+    "number": 4,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "DPOY",
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2025
+  },
+  {
+    "entryId": "karl-anthony-towns-knicks-2026-one-and-done",
+    "playerId": 172,
+    "name": "Karl-Anthony Towns",
+    "number": 32,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Timberwolves"
+    ],
+    "rating": 91,
+    "accolades": [
+      "Champion",
+      "3x All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2015,
+    "season": 2026
+  },
+  {
+    "entryId": "kevin-love-timberwolves-2014-one-and-done",
+    "playerId": 187,
+    "name": "Kevin Love",
+    "number": 42,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2000s-2020s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Cavaliers",
+      "Heat",
+      "Jazz"
+    ],
+    "rating": 91,
+    "accolades": [
+      "2x All-NBA",
+      "Most Improved",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2014
+  },
+  {
+    "entryId": "bam-adebayo-heat-2020-one-and-done",
+    "playerId": 173,
+    "name": "Bam Adebayo",
+    "number": 13,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Heat",
+    "teams": [
+      "Heat"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "ben-simmons-76ers-2021-one-and-done",
+    "playerId": 397,
+    "name": "Ben Simmons",
+    "number": 25,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Nets"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "Rookie of the Year",
+      "3x All-Star"
+    ],
+    "country": "Australia",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2021
+  },
+  {
+    "entryId": "cade-cunningham-pistons-2027-one-and-done",
+    "playerId": 301,
+    "name": "Cade Cunningham",
+    "number": 2,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons"
+    ],
+    "rating": 90,
+    "accolades": [
+      "2x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2027
+  },
+  {
+    "entryId": "devin-booker-suns-2023-one-and-done",
+    "playerId": 165,
+    "name": "Devin Booker",
+    "number": 1,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Suns",
+    "teams": [
+      "Suns"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2023
+  },
+  {
+    "entryId": "devin-booker-suns-2022-one-and-done",
+    "playerId": 165,
+    "name": "Devin Booker",
+    "number": 1,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Suns",
+    "teams": [
+      "Suns"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "jaylen-brown-celtics-2024-one-and-done",
+    "playerId": 166,
+    "name": "Jaylen Brown",
+    "number": 7,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "76ers"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Champion",
+      "Finals MVP",
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2024
+  },
+  {
+    "entryId": "kevin-love-timberwolves-2012-one-and-done",
+    "playerId": 187,
+    "name": "Kevin Love",
+    "number": 42,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2000s-2020s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Cavaliers",
+      "Heat",
+      "Jazz"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "Most Improved",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2012
+  },
+  {
+    "entryId": "kyrie-irving-celtics-2018-one-and-done",
+    "playerId": 50,
+    "name": "Kyrie Irving",
+    "number": 11,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Cavaliers",
+      "Nets",
+      "Mavericks"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2011,
+    "season": 2018
+  },
+  {
+    "entryId": "mike-conley-grizzlies-2017-one-and-done",
+    "playerId": 66,
+    "name": "Mike Conley",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Jazz",
+      "Timberwolves",
+      "Celtics"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2017
+  },
+  {
+    "entryId": "mike-conley-grizzlies-2013-one-and-done",
+    "playerId": 66,
+    "name": "Mike Conley",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Jazz",
+      "Timberwolves",
+      "Celtics"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2013
+  },
+  {
+    "entryId": "scottie-barnes-raptors-2026-one-and-done",
+    "playerId": 273,
+    "name": "Scottie Barnes",
+    "number": 4,
+    "positions": [
+      "PF",
+      "C",
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Rookie of the Year",
+      "2x All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "bam-adebayo-heat-2022-one-and-done",
+    "playerId": 173,
+    "name": "Bam Adebayo",
+    "number": 13,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Heat",
+    "teams": [
+      "Heat"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Star",
+      "3x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "ben-simmons-76ers-2020-one-and-done",
+    "playerId": 397,
+    "name": "Ben Simmons",
+    "number": 25,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Nets"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA",
+      "Rookie of the Year",
+      "2x All-Star"
+    ],
+    "country": "Australia",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "chet-holmgren-thunder-2026-one-and-done",
+    "playerId": 178,
+    "name": "Chet Holmgren",
+    "number": 7,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Thunder",
+    "teams": [
+      "Thunder"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2022,
+    "season": 2026
+  },
+  {
+    "entryId": "de-aaron-fox-kings-2023-one-and-done",
+    "playerId": 176,
+    "name": "De'Aaron Fox",
+    "number": 5,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Spurs"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2023
+  },
+  {
+    "entryId": "demarcus-cousins-pelicans-2018-one-and-done",
+    "playerId": 70,
+    "name": "DeMarcus Cousins",
+    "number": 0,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pelicans",
+    "teams": [
+      "Pelicans",
+      "Kings",
+      "Warriors",
+      "Rockets",
+      "Bucks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2018
+  },
+  {
+    "entryId": "demarcus-cousins-kings-2017-one-and-done",
+    "playerId": 70,
+    "name": "DeMarcus Cousins",
+    "number": 15,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Pelicans",
+      "Warriors",
+      "Rockets",
+      "Bucks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2017
+  },
+  {
+    "entryId": "evan-mobley-cavaliers-2026-one-and-done",
+    "playerId": 180,
+    "name": "Evan Mobley",
+    "number": 4,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "DPOY",
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "jamal-murray-nuggets-2026-one-and-done",
+    "playerId": 304,
+    "name": "Jamal Murray",
+    "number": 27,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "Canada",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "jaren-jackson-jr-grizzlies-2023-one-and-done",
+    "playerId": 280,
+    "name": "Jaren Jackson Jr.",
+    "number": 13,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Jazz"
+    ],
+    "rating": 89,
+    "accolades": [
+      "DPOY",
+      "All-Star",
+      "2x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2023
+  },
+  {
+    "entryId": "jaylen-brown-celtics-2026-one-and-done",
+    "playerId": 166,
+    "name": "Jaylen Brown",
+    "number": 7,
+    "positions": [
+      "SF",
+      "PF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "76ers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "Finals MVP",
+      "2x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "john-wall-wizards-2018-one-and-done",
     "playerId": 188,
     "name": "John Wall",
     "number": 2,
@@ -133,39 +995,74 @@
       "Rockets",
       "Clippers"
     ],
-    "rating": 81,
+    "rating": 89,
     "accolades": [
-      "5x All-Star"
+      "All-NBA",
+      "5x All-Star",
+      "All-Defense"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "draftYear": null,
+    "season": 2018
   },
   {
-    "entryId": "ben-simmons-76ers-one-and-done",
-    "playerId": 397,
-    "name": "Ben Simmons",
-    "number": 25,
+    "entryId": "john-wall-wizards-2017-one-and-done",
+    "playerId": 188,
+    "name": "John Wall",
+    "number": 2,
     "positions": [
-      "PG",
-      "PF"
+      "PG"
     ],
     "era": "2010s-2020s",
-    "team": "76ers",
+    "team": "Wizards",
     "teams": [
-      "76ers",
-      "Nets"
+      "Wizards",
+      "Rockets",
+      "Clippers"
     ],
-    "rating": 80,
+    "rating": 89,
     "accolades": [
-      "ROY 2018",
-      "3x All-Star",
-      "DPOY candidate"
+      "All-NBA",
+      "4x All-Star",
+      "All-Defense"
     ],
-    "country": "Australia",
-    "rings": 0
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2017
   },
   {
-    "entryId": "karl-anthony-towns-timberwolves-one-and-done",
+    "entryId": "julius-randle-knicks-2021-one-and-done",
+    "playerId": 292,
+    "name": "Julius Randle",
+    "number": 30,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Lakers",
+      "Pelicans",
+      "Timberwolves",
+      "Nets"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA",
+      "Most Improved",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2021
+  },
+  {
+    "entryId": "karl-anthony-towns-knicks-2027-one-and-done",
     "playerId": 172,
     "name": "Karl-Anthony Towns",
     "number": 32,
@@ -173,47 +1070,1036 @@
       "C"
     ],
     "era": "2010s-2020s",
-    "team": "Timberwolves",
+    "team": "Knicks",
     "teams": [
-      "Timberwolves",
-      "Knicks"
+      "Knicks",
+      "Timberwolves"
     ],
-    "rating": 87,
+    "rating": 89,
     "accolades": [
-      "4x All-Star",
-      "Stretch Big"
+      "Champion",
+      "3x All-NBA",
+      "Rookie of the Year"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 1,
+    "draftYear": 2015,
+    "season": 2027
   },
   {
-    "entryId": "ja-morant-grizzlies-one-and-done",
-    "playerId": 164,
-    "name": "Ja Morant",
-    "number": 12,
+    "entryId": "kyrie-irving-nets-2021-one-and-done",
+    "playerId": 50,
+    "name": "Kyrie Irving",
+    "number": 11,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Cavaliers",
+      "Celtics",
+      "Mavericks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "3x All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2011,
+    "season": 2021
+  },
+  {
+    "entryId": "lauri-markkanen-jazz-2023-one-and-done",
+    "playerId": 281,
+    "name": "Lauri Markkanen",
+    "number": 23,
+    "positions": [
+      "PF",
+      "SF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Bulls",
+      "Cavaliers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Most Improved",
+      "All-Star"
+    ],
+    "country": "Finland",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2023
+  },
+  {
+    "entryId": "scottie-barnes-raptors-2027-one-and-done",
+    "playerId": 273,
+    "name": "Scottie Barnes",
+    "number": 4,
+    "positions": [
+      "PF",
+      "C",
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Rookie of the Year",
+      "2x All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2027
+  },
+  {
+    "entryId": "trae-young-hawks-2022-one-and-done",
+    "playerId": 170,
+    "name": "Trae Young",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Wizards"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "trae-young-hawks-2021-one-and-done",
+    "playerId": 170,
+    "name": "Trae Young",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Wizards"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2021
+  },
+  {
+    "entryId": "zion-williamson-pelicans-2021-one-and-done",
+    "playerId": 169,
+    "name": "Zion Williamson",
+    "number": 1,
+    "positions": [
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Pelicans",
+    "teams": [
+      "Pelicans"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2019,
+    "season": 2021
+  },
+  {
+    "entryId": "andre-drummond-pistons-2016-one-and-done",
+    "playerId": 517,
+    "name": "Andre Drummond",
+    "number": 0,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Lakers",
+      "76ers",
+      "Bulls",
+      "Knicks"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2016
+  },
+  {
+    "entryId": "bradley-beal-wizards-2021-one-and-done",
+    "playerId": 189,
+    "name": "Bradley Beal",
+    "number": 3,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Suns",
+      "Clippers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2021
+  },
+  {
+    "entryId": "bradley-beal-wizards-2020-one-and-done",
+    "playerId": 189,
+    "name": "Bradley Beal",
+    "number": 3,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Suns",
+      "Clippers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "darius-garland-cavaliers-2022-one-and-done",
+    "playerId": 276,
+    "name": "Darius Garland",
+    "number": 10,
     "positions": [
       "PG"
     ],
     "era": "2020s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Clippers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "demar-derozan-bulls-2022-one-and-done",
+    "playerId": 107,
+    "name": "DeMar DeRozan",
+    "number": 11,
+    "positions": [
+      "PF",
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Raptors",
+      "Spurs",
+      "Kings",
+      "Nuggets"
+    ],
+    "rating": 88,
+    "accolades": [
+      "3x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "demar-derozan-raptors-2018-one-and-done",
+    "playerId": 107,
+    "name": "DeMar DeRozan",
+    "number": 10,
+    "positions": [
+      "SG",
+      "SF",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Spurs",
+      "Bulls",
+      "Kings",
+      "Nuggets"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2018
+  },
+  {
+    "entryId": "jalen-duren-pistons-2026-one-and-done",
+    "playerId": 579,
+    "name": "Jalen Duren",
+    "number": 0,
+    "positions": [
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "jamal-murray-nuggets-2027-one-and-done",
+    "playerId": 304,
+    "name": "Jamal Murray",
+    "number": 27,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets"
+    ],
+    "rating": 88,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "Canada",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2027
+  },
+  {
+    "entryId": "jaren-jackson-jr-grizzlies-2025-one-and-done",
+    "playerId": 280,
+    "name": "Jaren Jackson Jr.",
+    "number": 13,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
     "team": "Grizzlies",
     "teams": [
-      "Grizzlies"
+      "Grizzlies",
+      "Jazz"
+    ],
+    "rating": 88,
+    "accolades": [
+      "DPOY",
+      "2x All-Star",
+      "3x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2025
+  },
+  {
+    "entryId": "julius-randle-knicks-2023-one-and-done",
+    "playerId": 292,
+    "name": "Julius Randle",
+    "number": 30,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Lakers",
+      "Pelicans",
+      "Timberwolves",
+      "Nets"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x All-NBA",
+      "Most Improved",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2023
+  },
+  {
+    "entryId": "zach-lavine-bulls-2021-one-and-done",
+    "playerId": 108,
+    "name": "Zach LaVine",
+    "number": 8,
+    "positions": [
+      "SG",
+      "SF",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Timberwolves",
+      "Kings"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2021
+  },
+  {
+    "entryId": "zion-williamson-pelicans-2023-one-and-done",
+    "playerId": 169,
+    "name": "Zion Williamson",
+    "number": 1,
+    "positions": [
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Pelicans",
+    "teams": [
+      "Pelicans"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2019,
+    "season": 2023
+  },
+  {
+    "entryId": "aaron-gordon-nuggets-2024-one-and-done",
+    "playerId": 296,
+    "name": "Aaron Gordon",
+    "number": 50,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Magic"
     ],
     "rating": 87,
     "accolades": [
-      "2x All-Star",
-      "Highlight Machine"
+      "Champion"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 1,
+    "draftYear": null,
+    "season": 2024
   },
   {
-    "entryId": "lamelo-ball-hornets-one-and-done",
-    "playerId": 171,
-    "name": "LaMelo Ball",
+    "entryId": "aaron-gordon-nuggets-2023-one-and-done",
+    "playerId": 296,
+    "name": "Aaron Gordon",
+    "number": 50,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Magic"
+    ],
+    "rating": 87,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2023
+  },
+  {
+    "entryId": "andre-drummond-pistons-2019-one-and-done",
+    "playerId": 517,
+    "name": "Andre Drummond",
+    "number": 0,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Lakers",
+      "76ers",
+      "Bulls",
+      "Knicks"
+    ],
+    "rating": 87,
+    "accolades": [
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2019
+  },
+  {
+    "entryId": "brandon-ingram-pelicans-2020-one-and-done",
+    "playerId": 291,
+    "name": "Brandon Ingram",
+    "number": 14,
+    "positions": [
+      "PF",
+      "SF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pelicans",
+    "teams": [
+      "Pelicans",
+      "Lakers",
+      "Raptors",
+      "Clippers"
+    ],
+    "rating": 87,
+    "accolades": [
+      "Most Improved",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "chet-holmgren-thunder-2024-one-and-done",
+    "playerId": 178,
+    "name": "Chet Holmgren",
+    "number": 7,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Thunder",
+    "teams": [
+      "Thunder"
+    ],
+    "rating": 87,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2022,
+    "season": 2024
+  },
+  {
+    "entryId": "darius-garland-cavaliers-2025-one-and-done",
+    "playerId": 276,
+    "name": "Darius Garland",
+    "number": 10,
+    "positions": [
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Clippers"
+    ],
+    "rating": 87,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2025
+  },
+  {
+    "entryId": "de-aaron-fox-spurs-2026-one-and-done",
+    "playerId": 176,
+    "name": "De'Aaron Fox",
+    "number": 4,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Kings"
+    ],
+    "rating": 87,
+    "accolades": [
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "tyler-herro-heat-2025-one-and-done",
+    "playerId": 282,
+    "name": "Tyler Herro",
+    "number": 14,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Bucks"
+    ],
+    "rating": 87,
+    "accolades": [
+      "Sixth Man of the Year",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2025
+  },
+  {
+    "entryId": "zach-lavine-bulls-2022-one-and-done",
+    "playerId": 108,
+    "name": "Zach LaVine",
+    "number": 8,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Timberwolves",
+      "Kings"
+    ],
+    "rating": 87,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "andrew-wiggins-warriors-2022-one-and-done",
+    "playerId": 284,
+    "name": "Andrew Wiggins",
+    "number": 22,
+    "positions": [
+      "SF",
+      "PF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Timberwolves",
+      "Heat"
+    ],
+    "rating": 86,
+    "accolades": [
+      "Champion",
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "Canada",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "cason-wallace-thunder-2026-one-and-done",
+    "playerId": 538,
+    "name": "Cason Wallace",
+    "number": 22,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Thunder",
+    "teams": [
+      "Thunder"
+    ],
+    "rating": 86,
+    "accolades": [
+      "Champion",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "d-angelo-russell-nets-2019-one-and-done",
+    "playerId": 149,
+    "name": "D'Angelo Russell",
     "number": 1,
     "positions": [
       "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Lakers",
+      "Warriors",
+      "Timberwolves",
+      "Mavericks"
+    ],
+    "rating": 86,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2019
+  },
+  {
+    "entryId": "deandre-ayton-suns-2022-one-and-done",
+    "playerId": 312,
+    "name": "Deandre Ayton",
+    "number": 22,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Trail Blazers",
+      "Lakers",
+      "Wizards"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "Bahamas",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "derrick-favors-jazz-2019-one-and-done",
+    "playerId": 450,
+    "name": "Derrick Favors",
+    "number": 15,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Nets",
+      "Pelicans",
+      "Thunder"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2019
+  },
+  {
+    "entryId": "derrick-favors-jazz-2016-one-and-done",
+    "playerId": 450,
+    "name": "Derrick Favors",
+    "number": 15,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Nets",
+      "Pelicans",
+      "Thunder"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2016
+  },
+  {
+    "entryId": "lauri-markkanen-jazz-2024-one-and-done",
+    "playerId": 281,
+    "name": "Lauri Markkanen",
+    "number": 23,
+    "positions": [
+      "PF",
+      "C",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Bulls",
+      "Cavaliers"
+    ],
+    "rating": 86,
+    "accolades": [
+      "Most Improved",
+      "All-Star"
+    ],
+    "country": "Finland",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2024
+  },
+  {
+    "entryId": "steven-adams-thunder-2020-one-and-done",
+    "playerId": 412,
+    "name": "Steven Adams",
+    "number": 12,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Thunder",
+    "teams": [
+      "Thunder",
+      "Pelicans",
+      "Grizzlies",
+      "Rockets"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "New Zealand",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "steven-adams-thunder-2018-one-and-done",
+    "playerId": 412,
+    "name": "Steven Adams",
+    "number": 12,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Thunder",
+    "teams": [
+      "Thunder",
+      "Pelicans",
+      "Grizzlies",
+      "Rockets"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "New Zealand",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2018
+  },
+  {
+    "entryId": "tyreke-evans-grizzlies-2018-one-and-done",
+    "playerId": 2260,
+    "name": "Tyreke Evans",
+    "number": 12,
+    "positions": [
+      "PG",
+      "SG",
+      "SF"
+    ],
+    "era": "2010s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Kings",
+      "Pelicans",
+      "Pacers"
+    ],
+    "rating": 86,
+    "accolades": [
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2009,
+    "season": 2018
+  },
+  {
+    "entryId": "brandon-ingram-pelicans-2022-one-and-done",
+    "playerId": 291,
+    "name": "Brandon Ingram",
+    "number": 14,
+    "positions": [
+      "SF",
+      "SG",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pelicans",
+    "teams": [
+      "Pelicans",
+      "Lakers",
+      "Raptors",
+      "Clippers"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Most Improved",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "deandre-ayton-suns-2021-one-and-done",
+    "playerId": 312,
+    "name": "Deandre Ayton",
+    "number": 22,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Trail Blazers",
+      "Lakers",
+      "Wizards"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "Bahamas",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2021
+  },
+  {
+    "entryId": "eric-gordon-clippers-2011-one-and-done",
+    "playerId": 565,
+    "name": "Eric Gordon",
+    "number": 10,
+    "positions": [
+      "SG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Hornets",
+      "Pelicans",
+      "Rockets",
+      "Suns",
+      "76ers"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2011
+  },
+  {
+    "entryId": "kon-knueppel-hornets-2026-one-and-done",
+    "playerId": 603,
+    "name": "Kon Knueppel",
+    "number": 7,
+    "positions": [
+      "SF",
+      "SG"
     ],
     "era": "2020s",
     "team": "Hornets",
@@ -221,122 +2107,3289 @@
       "Hornets"
     ],
     "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "lonzo-ball-bulls-2022-one-and-done",
+    "playerId": 396,
+    "name": "Lonzo Ball",
+    "number": 2,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Lakers",
+      "Pelicans",
+      "Cavaliers"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "michael-porter-jr-nets-2026-one-and-done",
+    "playerId": 305,
+    "name": "Michael Porter Jr.",
+    "number": 17,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Nuggets"
+    ],
+    "rating": 85,
     "accolades": [
-      "All-Star",
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "michael-porter-jr-nuggets-2021-one-and-done",
+    "playerId": 305,
+    "name": "Michael Porter Jr.",
+    "number": 1,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Nets"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2021
+  },
+  {
+    "entryId": "myles-turner-pacers-2019-one-and-done",
+    "playerId": 303,
+    "name": "Myles Turner",
+    "number": 33,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Bucks"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2019
+  },
+  {
+    "entryId": "myles-turner-pacers-2017-one-and-done",
+    "playerId": 303,
+    "name": "Myles Turner",
+    "number": 33,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Bucks"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2017
+  },
+  {
+    "entryId": "paolo-banchero-magic-2026-one-and-done",
+    "playerId": 168,
+    "name": "Paolo Banchero",
+    "number": 5,
+    "positions": [
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2022,
+    "season": 2026
+  },
+  {
+    "entryId": "paolo-banchero-magic-2025-one-and-done",
+    "playerId": 168,
+    "name": "Paolo Banchero",
+    "number": 5,
+    "positions": [
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2022,
+    "season": 2025
+  },
+  {
+    "entryId": "stephon-castle-spurs-2027-one-and-done",
+    "playerId": 652,
+    "name": "Stephon Castle",
+    "number": 5,
+    "positions": [
+      "SG",
+      "SF",
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 85,
+    "accolades": [
       "Rookie of the Year"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "draftYear": null,
+    "season": 2027
   },
   {
-    "entryId": "brandon-ingram-lakers-one-and-done",
-    "playerId": 291,
-    "name": "Brandon Ingram",
-    "number": 14,
+    "entryId": "stephon-castle-spurs-2026-one-and-done",
+    "playerId": 652,
+    "name": "Stephon Castle",
+    "number": 5,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "thaddeus-young-bulls-2021-one-and-done",
+    "playerId": 458,
+    "name": "Thaddeus Young",
+    "number": 21,
+    "positions": [
+      "PF",
+      "C",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "76ers",
+      "Nets",
+      "Pacers",
+      "Raptors"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2021
+  },
+  {
+    "entryId": "thaddeus-young-76ers-2013-one-and-done",
+    "playerId": 458,
+    "name": "Thaddeus Young",
+    "number": 21,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Nets",
+      "Pacers",
+      "Bulls",
+      "Raptors"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2013
+  },
+  {
+    "entryId": "cameron-boozer-grizzlies-2027-one-and-done",
+    "playerId": 534,
+    "name": "Cameron Boozer",
+    "number": 27,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2027
+  },
+  {
+    "entryId": "cooper-flagg-mavericks-2027-one-and-done",
+    "playerId": 543,
+    "name": "Cooper Flagg",
+    "number": 32,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2027
+  },
+  {
+    "entryId": "d-angelo-russell-warriors-2020-one-and-done",
+    "playerId": 149,
+    "name": "D'Angelo Russell",
+    "number": 0,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Lakers",
+      "Nets",
+      "Timberwolves",
+      "Mavericks"
+    ],
+    "rating": 84,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2020
+  },
+  {
+    "entryId": "dylan-harper-spurs-2027-one-and-done",
+    "playerId": 563,
+    "name": "Dylan Harper",
+    "number": 2,
+    "positions": [
+      "SG",
+      "SF",
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2027
+  },
+  {
+    "entryId": "eric-gordon-rockets-2017-one-and-done",
+    "playerId": 565,
+    "name": "Eric Gordon",
+    "number": 10,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Clippers",
+      "Hornets",
+      "Pelicans",
+      "Suns",
+      "76ers"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Sixth Man of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2017
+  },
+  {
+    "entryId": "lonzo-ball-pelicans-2021-one-and-done",
+    "playerId": 396,
+    "name": "Lonzo Ball",
+    "number": 2,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pelicans",
+    "teams": [
+      "Pelicans",
+      "Lakers",
+      "Bulls",
+      "Cavaliers"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2021
+  },
+  {
+    "entryId": "tristan-thompson-cavaliers-2016-one-and-done",
+    "playerId": 5245,
+    "name": "Tristan Thompson",
+    "number": 13,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Celtics",
+      "Bulls"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "Canada",
+    "rings": 1,
+    "draftYear": 2011,
+    "season": 2016
+  },
+  {
+    "entryId": "wendell-carter-jr-magic-2022-one-and-done",
+    "playerId": 665,
+    "name": "Wendell Carter Jr.",
+    "number": 34,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Bulls"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "brandan-wright-mavericks-2014-one-and-done",
+    "playerId": 5752,
+    "name": "Brandan Wright",
+    "number": 34,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Warriors",
+      "Suns",
+      "Grizzlies"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2007,
+    "season": 2014
+  },
+  {
+    "entryId": "brandon-miller-hornets-2026-one-and-done",
+    "playerId": 417,
+    "name": "Brandon Miller",
+    "number": 24,
     "positions": [
       "SF",
       "SG"
     ],
-    "era": "2010s-2020s",
-    "team": "Lakers",
+    "era": "2020s",
+    "team": "Hornets",
     "teams": [
-      "Lakers",
-      "Pelicans"
+      "Hornets"
     ],
-    "rating": 82,
-    "accolades": [
-      "All-Star",
-      "MIP"
-    ],
+    "rating": 83,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "draftYear": null,
+    "season": 2026
   },
   {
-    "entryId": "deandre-ayton-suns-one-and-done",
-    "playerId": 312,
-    "name": "Deandre Ayton",
-    "number": 22,
+    "entryId": "collin-sexton-jazz-2024-one-and-done",
+    "playerId": 542,
+    "name": "Collin Sexton",
+    "number": 2,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Cavaliers",
+      "Hornets",
+      "Lakers"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2018,
+    "season": 2024
+  },
+  {
+    "entryId": "cooper-flagg-mavericks-2026-one-and-done",
+    "playerId": 543,
+    "name": "Cooper Flagg",
+    "number": 32,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks"
+    ],
+    "rating": 83,
+    "accolades": [
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "dylan-harper-spurs-2026-one-and-done",
+    "playerId": 563,
+    "name": "Dylan Harper",
+    "number": 2,
+    "positions": [
+      "SG",
+      "SF",
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "enes-freedom-knicks-2018-one-and-done",
+    "playerId": 438,
+    "name": "Enes Freedom",
+    "number": 0,
+    "doubleZero": true,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Jazz",
+      "Thunder",
+      "Celtics",
+      "Trail Blazers"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "Turkey",
+    "rings": 0,
+    "draftYear": 2011,
+    "season": 2018
+  },
+  {
+    "entryId": "jalen-suggs-magic-2026-one-and-done",
+    "playerId": 414,
+    "name": "Jalen Suggs",
+    "number": 4,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic"
+    ],
+    "rating": 83,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "jonathan-isaac-magic-2020-one-and-done",
+    "playerId": 3002,
+    "name": "Jonathan Isaac",
+    "number": 1,
+    "positions": [
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2017,
+    "season": 2020
+  },
+  {
+    "entryId": "brandan-wright-suns-2015-one-and-done",
+    "playerId": 5752,
+    "name": "Brandan Wright",
+    "number": 32,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Warriors",
+      "Mavericks",
+      "Grizzlies"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2007,
+    "season": 2015
+  },
+  {
+    "entryId": "dereck-lively-ii-mavericks-2025-one-and-done",
+    "playerId": 553,
+    "name": "Dereck Lively II",
+    "number": 2,
     "positions": [
       "C"
     ],
     "era": "2020s",
-    "team": "Suns",
+    "team": "Mavericks",
     "teams": [
-      "Suns",
-      "Trail Blazers"
+      "Mavericks"
     ],
-    "rating": 79,
-    "accolades": [
-      "Finals appearance"
-    ],
+    "rating": 82,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "draftYear": null,
+    "season": 2025
   },
   {
-    "entryId": "jayson-tatum-celtics-one-and-done",
-    "playerId": 46,
-    "name": "Jayson Tatum",
+    "entryId": "dereck-lively-ii-mavericks-2024-one-and-done",
+    "playerId": 553,
+    "name": "Dereck Lively II",
+    "number": 2,
+    "positions": [
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2024
+  },
+  {
+    "entryId": "enes-freedom-knicks-2019-one-and-done",
+    "playerId": 438,
+    "name": "Enes Freedom",
     "number": 0,
+    "doubleZero": true,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Jazz",
+      "Thunder",
+      "Celtics",
+      "Trail Blazers"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "Turkey",
+    "rings": 0,
+    "draftYear": 2011,
+    "season": 2019
+  },
+  {
+    "entryId": "jalen-suggs-magic-2024-one-and-done",
+    "playerId": 414,
+    "name": "Jalen Suggs",
+    "number": 4,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic"
+    ],
+    "rating": 82,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2024
+  },
+  {
+    "entryId": "jonathan-isaac-magic-2024-one-and-done",
+    "playerId": 3002,
+    "name": "Jonathan Isaac",
+    "number": 1,
+    "positions": [
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2017,
+    "season": 2024
+  },
+  {
+    "entryId": "brandon-knight-bucks-2015-one-and-done",
+    "playerId": 3355,
+    "name": "Brandon Knight",
+    "number": 11,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Pistons",
+      "Suns",
+      "Cavaliers",
+      "Mavericks"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2011,
+    "season": 2015
+  },
+  {
+    "entryId": "greg-oden-trail-blazers-2010-one-and-done",
+    "playerId": 210,
+    "name": "Greg Oden",
+    "number": 52,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Heat"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2010
+  },
+  {
+    "entryId": "nerlens-noel-76ers-2017-one-and-done",
+    "playerId": 509,
+    "name": "Nerlens Noel",
+    "number": 4,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Mavericks",
+      "Thunder",
+      "Knicks",
+      "Pistons"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2013,
+    "season": 2017
+  },
+  {
+    "entryId": "onyeka-okongwu-hawks-2025-one-and-done",
+    "playerId": 419,
+    "name": "Onyeka Okongwu",
+    "number": 17,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2025
+  },
+  {
+    "entryId": "trey-lyles-timberwolves-2027-one-and-done",
+    "playerId": 661,
+    "name": "Trey Lyles",
+    "number": 41,
+    "positions": [
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Jazz",
+      "Nuggets",
+      "Spurs",
+      "Pistons",
+      "Kings"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "Canada",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2027
+  },
+  {
+    "entryId": "tristan-thompson-cavaliers-2017-one-and-done",
+    "playerId": 5245,
+    "name": "Tristan Thompson",
+    "number": 13,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Celtics",
+      "Bulls"
+    ],
+    "rating": 81,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "Canada",
+    "rings": 1,
+    "draftYear": 2011,
+    "season": 2017
+  },
+  {
+    "entryId": "vj-edgecombe-76ers-2027-one-and-done",
+    "playerId": 2176,
+    "name": "VJ Edgecombe",
+    "number": 77,
+    "positions": [
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "76ers",
+    "teams": [
+      "76ers"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "Bahamas",
+    "rings": 0,
+    "draftYear": 2025,
+    "season": 2027
+  },
+  {
+    "entryId": "wendell-carter-jr-magic-2023-one-and-done",
+    "playerId": 665,
+    "name": "Wendell Carter Jr.",
+    "number": 34,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Bulls"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2023
+  },
+  {
+    "entryId": "michael-kidd-gilchrist-hornets-2015-one-and-done",
+    "playerId": 3306,
+    "name": "Michael Kidd-Gilchrist",
+    "number": 14,
+    "positions": [
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Bobcats"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2012,
+    "season": 2015
+  },
+  {
+    "entryId": "onyeka-okongwu-hawks-2027-one-and-done",
+    "playerId": 419,
+    "name": "Onyeka Okongwu",
+    "number": 17,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2027
+  },
+  {
+    "entryId": "reed-sheppard-rockets-2026-one-and-done",
+    "playerId": 634,
+    "name": "Reed Sheppard",
+    "number": 15,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "jabari-smith-jr-rockets-2027-one-and-done",
+    "playerId": 315,
+    "name": "Jabari Smith Jr.",
+    "number": 10,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets"
+    ],
+    "rating": 79,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2027
+  },
+  {
+    "entryId": "nerlens-noel-thunder-2020-one-and-done",
+    "playerId": 509,
+    "name": "Nerlens Noel",
+    "number": 9,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Thunder",
+    "teams": [
+      "Thunder",
+      "76ers",
+      "Mavericks",
+      "Knicks",
+      "Pistons"
+    ],
+    "rating": 79,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2013,
+    "season": 2020
+  },
+  {
+    "entryId": "rj-barrett-raptors-2026-one-and-done",
+    "playerId": 287,
+    "name": "RJ Barrett",
+    "number": 9,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Knicks"
+    ],
+    "rating": 79,
+    "accolades": [],
+    "country": "Canada",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "rj-barrett-raptors-2025-one-and-done",
+    "playerId": 287,
+    "name": "RJ Barrett",
+    "number": 9,
+    "positions": [
+      "SF",
+      "PF",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Knicks"
+    ],
+    "rating": 79,
+    "accolades": [],
+    "country": "Canada",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2025
+  },
+  {
+    "entryId": "reed-sheppard-rockets-2027-one-and-done",
+    "playerId": 634,
+    "name": "Reed Sheppard",
+    "number": 15,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets"
+    ],
+    "rating": 79,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2027
+  },
+  {
+    "entryId": "vj-edgecombe-76ers-2026-one-and-done",
+    "playerId": 2176,
+    "name": "VJ Edgecombe",
+    "number": 77,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "76ers",
+    "teams": [
+      "76ers"
+    ],
+    "rating": 79,
+    "accolades": [],
+    "country": "Bahamas",
+    "rings": 0,
+    "draftYear": 2025,
+    "season": 2026
+  },
+  {
+    "entryId": "justise-winslow-heat-2019-one-and-done",
+    "playerId": 5711,
+    "name": "Justise Winslow",
+    "number": 20,
     "positions": [
       "SF",
       "PF"
     ],
     "era": "2010s-2020s",
-    "team": "Celtics",
+    "team": "Heat",
     "teams": [
-      "Celtics"
+      "Heat",
+      "Grizzlies",
+      "Clippers",
+      "Trail Blazers"
     ],
-    "rating": 90,
-    "accolades": [
-      "Champion",
-      "Finals MVP"
-    ],
+    "rating": 78,
+    "accolades": [],
     "country": "USA",
-    "rings": 1
+    "rings": 0,
+    "draftYear": 2015,
+    "season": 2019
   },
   {
-    "entryId": "deaaron-fox-kings-one-and-done",
-    "playerId": 176,
-    "name": "De'Aaron Fox",
-    "number": 5,
+    "entryId": "malik-monk-kings-2024-one-and-done",
+    "playerId": 442,
+    "name": "Malik Monk",
+    "number": 0,
     "positions": [
+      "SG",
       "PG"
     ],
     "era": "2010s-2020s",
     "team": "Kings",
     "teams": [
       "Kings",
-      "Spurs"
+      "Hornets",
+      "Lakers"
     ],
-    "rating": 87,
-    "accolades": [
-      "All-Star",
-      "Elite Speed"
-    ],
+    "rating": 78,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "draftYear": 2017,
+    "season": 2024
   },
   {
-    "entryId": "andrew-wiggins-timberwolves-one-and-done",
-    "playerId": 284,
-    "name": "Andrew Wiggins",
-    "number": 22,
+    "entryId": "o-j-mayo-grizzlies-2010-one-and-done",
+    "playerId": 3729,
+    "name": "O.J. Mayo",
+    "number": 32,
+    "positions": [
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Mavericks",
+      "Bucks"
+    ],
+    "rating": 78,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2008,
+    "season": 2010
+  },
+  {
+    "entryId": "jabari-parker-bucks-2017-one-and-done",
+    "playerId": 4273,
+    "name": "Jabari Parker",
+    "number": 12,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Wizards",
+      "Hawks",
+      "Celtics"
+    ],
+    "rating": 77,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2014,
+    "season": 2017
+  },
+  {
+    "entryId": "jerryd-bayless-raptors-2012-one-and-done",
+    "playerId": 1245,
+    "name": "Jerryd Bayless",
+    "number": 5,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Trail Blazers",
+      "Grizzlies",
+      "Celtics",
+      "Bucks",
+      "76ers",
+      "Timberwolves"
+    ],
+    "rating": 77,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2008,
+    "season": 2012
+  },
+  {
+    "entryId": "malik-monk-lakers-2022-one-and-done",
+    "playerId": 442,
+    "name": "Malik Monk",
+    "number": 11,
+    "positions": [
+      "SG",
+      "SF",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Hornets",
+      "Kings"
+    ],
+    "rating": 77,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2017,
+    "season": 2022
+  },
+  {
+    "entryId": "markelle-fultz-magic-2023-one-and-done",
+    "playerId": 398,
+    "name": "Markelle Fultz",
+    "number": 20,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "76ers",
+      "Kings",
+      "Raptors"
+    ],
+    "rating": 77,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2023
+  },
+  {
+    "entryId": "michael-kidd-gilchrist-hornets-2017-one-and-done",
+    "playerId": 3306,
+    "name": "Michael Kidd-Gilchrist",
+    "number": 14,
+    "positions": [
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Bobcats"
+    ],
+    "rating": 77,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2012,
+    "season": 2017
+  },
+  {
+    "entryId": "moses-moody-warriors-2026-one-and-done",
+    "playerId": 3960,
+    "name": "Moses Moody",
+    "number": 4,
+    "positions": [
+      "SG",
+      "SF",
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 77,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2021,
+    "season": 2026
+  },
+  {
+    "entryId": "spencer-hawes-76ers-2014-one-and-done",
+    "playerId": 2774,
+    "name": "Spencer Hawes",
+    "number": 0,
+    "doubleZero": true,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Kings",
+      "Clippers",
+      "Hornets"
+    ],
+    "rating": 77,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2007,
+    "season": 2014
+  },
+  {
+    "entryId": "tyrus-thomas-bulls-2010-one-and-done",
+    "playerId": 232,
+    "name": "Tyrus Thomas",
+    "number": 24,
+    "positions": [
+      "C",
+      "PF",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Bobcats",
+      "Grizzlies"
+    ],
+    "rating": 77,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2006,
+    "season": 2010
+  },
+  {
+    "entryId": "coby-white-bulls-2024-one-and-done",
+    "playerId": 290,
+    "name": "Coby White",
+    "number": 0,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Hornets"
+    ],
+    "rating": 76,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2024
+  },
+  {
+    "entryId": "jabari-smith-jr-rockets-2026-one-and-done",
+    "playerId": 315,
+    "name": "Jabari Smith Jr.",
+    "number": 10,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets"
+    ],
+    "rating": 76,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "mo-bamba-magic-2022-one-and-done",
+    "playerId": 614,
+    "name": "Mo Bamba",
+    "number": 5,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "76ers",
+      "Clippers",
+      "Jazz"
+    ],
+    "rating": 76,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "o-j-mayo-grizzlies-2011-one-and-done",
+    "playerId": 3729,
+    "name": "O.J. Mayo",
+    "number": 32,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Mavericks",
+      "Bucks"
+    ],
+    "rating": 76,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2008,
+    "season": 2011
+  },
+  {
+    "entryId": "spencer-hawes-76ers-2013-one-and-done",
+    "playerId": 2774,
+    "name": "Spencer Hawes",
+    "number": 0,
+    "doubleZero": true,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Kings",
+      "Clippers",
+      "Hornets"
+    ],
+    "rating": 76,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2007,
+    "season": 2013
+  },
+  {
+    "entryId": "coby-white-bulls-2023-one-and-done",
+    "playerId": 290,
+    "name": "Coby White",
+    "number": 0,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Hornets"
+    ],
+    "rating": 75,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2023
+  },
+  {
+    "entryId": "jabari-parker-hawks-2020-one-and-done",
+    "playerId": 4273,
+    "name": "Jabari Parker",
+    "number": 5,
+    "positions": [
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Bucks",
+      "Wizards",
+      "Celtics"
+    ],
+    "rating": 75,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2014,
+    "season": 2020
+  },
+  {
+    "entryId": "justise-winslow-heat-2018-one-and-done",
+    "playerId": 5711,
+    "name": "Justise Winslow",
+    "number": 20,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Grizzlies",
+      "Clippers",
+      "Trail Blazers"
+    ],
+    "rating": 75,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2015,
+    "season": 2018
+  },
+  {
+    "entryId": "zach-collins-spurs-2023-one-and-done",
+    "playerId": 1795,
+    "name": "Zach Collins",
+    "number": 23,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Trail Blazers",
+      "Bulls"
+    ],
+    "rating": 75,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2017,
+    "season": 2023
+  },
+  {
+    "entryId": "ben-mclemore-rockets-2020-one-and-done",
+    "playerId": 524,
+    "name": "Ben McLemore",
+    "number": 16,
     "positions": [
       "SF",
       "SG"
     ],
     "era": "2010s-2020s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Kings",
+      "Grizzlies",
+      "Lakers",
+      "Trail Blazers"
+    ],
+    "rating": 74,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2013,
+    "season": 2020
+  },
+  {
+    "entryId": "isaac-okoro-cavaliers-2023-one-and-done",
+    "playerId": 4192,
+    "name": "Isaac Okoro",
+    "number": 35,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Bulls"
+    ],
+    "rating": 74,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2020,
+    "season": 2023
+  },
+  {
+    "entryId": "jaxson-hayes-jazz-2027-one-and-done",
+    "playerId": 583,
+    "name": "Jaxson Hayes",
+    "number": 11,
+    "positions": [
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Pelicans",
+      "Lakers"
+    ],
+    "rating": 74,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2027
+  },
+  {
+    "entryId": "jaxson-hayes-lakers-2026-one-and-done",
+    "playerId": 583,
+    "name": "Jaxson Hayes",
+    "number": 11,
+    "positions": [
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Pelicans",
+      "Jazz"
+    ],
+    "rating": 74,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "noah-vonleh-knicks-2019-one-and-done",
+    "playerId": 5397,
+    "name": "Noah Vonleh",
+    "number": 32,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Hornets",
+      "Trail Blazers",
+      "Timberwolves",
+      "Nets",
+      "Celtics"
+    ],
+    "rating": 74,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2014,
+    "season": 2019
+  },
+  {
+    "entryId": "shabazz-muhammad-timberwolves-2015-one-and-done",
+    "playerId": 4016,
+    "name": "Shabazz Muhammad",
+    "number": 15,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s",
     "team": "Timberwolves",
     "teams": [
       "Timberwolves",
+      "Bucks"
+    ],
+    "rating": 74,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2013,
+    "season": 2015
+  },
+  {
+    "entryId": "tyrus-thomas-bulls-2009-one-and-done",
+    "playerId": 232,
+    "name": "Tyrus Thomas",
+    "number": 24,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Bobcats",
+      "Grizzlies"
+    ],
+    "rating": 74,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2006,
+    "season": 2009
+  },
+  {
+    "entryId": "anthony-black-magic-2027-one-and-done",
+    "playerId": 1327,
+    "name": "Anthony Black",
+    "number": 0,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic"
+    ],
+    "rating": 73,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2023,
+    "season": 2027
+  },
+  {
+    "entryId": "marvin-bagley-iii-wizards-2026-one-and-done",
+    "playerId": 608,
+    "name": "Marvin Bagley III",
+    "number": 35,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Kings",
+      "Pistons",
+      "Nuggets"
+    ],
+    "rating": 73,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2018,
+    "season": 2026
+  },
+  {
+    "entryId": "mo-bamba-magic-2023-one-and-done",
+    "playerId": 614,
+    "name": "Mo Bamba",
+    "number": 11,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "76ers",
+      "Clippers",
+      "Jazz"
+    ],
+    "rating": 73,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2023
+  },
+  {
+    "entryId": "anthony-black-magic-2026-one-and-done",
+    "playerId": 1327,
+    "name": "Anthony Black",
+    "number": 0,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic"
+    ],
+    "rating": 72,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2023,
+    "season": 2026
+  },
+  {
+    "entryId": "brayden-burries-bucks-2027-one-and-done",
+    "playerId": 1582,
+    "name": "Brayden Burries",
+    "number": 0,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks"
+    ],
+    "rating": 72,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2026,
+    "season": 2027
+  },
+  {
+    "entryId": "marquese-chriss-warriors-2020-one-and-done",
+    "playerId": 1733,
+    "name": "Marquese Chriss",
+    "number": 32,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Suns",
+      "Cavaliers",
+      "Mavericks"
+    ],
+    "rating": 72,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2016,
+    "season": 2020
+  },
+  {
+    "entryId": "marvin-bagley-iii-wizards-2024-one-and-done",
+    "playerId": 608,
+    "name": "Marvin Bagley III",
+    "number": 35,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Kings",
+      "Pistons",
+      "Nuggets"
+    ],
+    "rating": 72,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2018,
+    "season": 2024
+  },
+  {
+    "entryId": "michael-beasley-knicks-2018-one-and-done",
+    "playerId": 400,
+    "name": "Michael Beasley",
+    "number": 8,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Heat",
+      "Timberwolves",
+      "Suns",
+      "Rockets",
+      "Bucks",
+      "Lakers"
+    ],
+    "rating": 72,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2008,
+    "season": 2018
+  },
+  {
+    "entryId": "ben-mclemore-kings-2015-one-and-done",
+    "playerId": 524,
+    "name": "Ben McLemore",
+    "number": 23,
+    "positions": [
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Grizzlies",
+      "Rockets",
+      "Lakers",
+      "Trail Blazers"
+    ],
+    "rating": 71,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2013,
+    "season": 2015
+  },
+  {
+    "entryId": "darryn-peterson-jazz-2027-one-and-done",
+    "playerId": 4352,
+    "name": "Darryn Peterson",
+    "number": 22,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz"
+    ],
+    "rating": 71,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2026,
+    "season": 2027
+  },
+  {
+    "entryId": "dennis-smith-jr-nets-2024-one-and-done",
+    "playerId": 441,
+    "name": "Dennis Smith Jr.",
+    "number": 4,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Mavericks",
+      "Knicks",
+      "Pistons",
+      "Trail Blazers",
+      "Hornets"
+    ],
+    "rating": 71,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2017,
+    "season": 2024
+  },
+  {
+    "entryId": "michael-beasley-timberwolves-2011-one-and-done",
+    "playerId": 400,
+    "name": "Michael Beasley",
+    "number": 8,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Heat",
+      "Suns",
+      "Rockets",
+      "Bucks",
+      "Knicks",
+      "Lakers"
+    ],
+    "rating": 71,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2008,
+    "season": 2011
+  },
+  {
+    "entryId": "anthony-randolph-warriors-2010-one-and-done",
+    "playerId": 222,
+    "name": "Anthony Randolph",
+    "number": 4,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Timberwolves",
+      "Nuggets"
+    ],
+    "rating": 70,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2008,
+    "season": 2010
+  },
+  {
+    "entryId": "dennis-smith-jr-hornets-2023-one-and-done",
+    "playerId": 441,
+    "name": "Dennis Smith Jr.",
+    "number": 8,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Mavericks",
+      "Knicks",
+      "Pistons",
+      "Trail Blazers",
+      "Nets"
+    ],
+    "rating": 69,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2017,
+    "season": 2023
+  },
+  {
+    "entryId": "derik-queen-pelicans-2027-one-and-done",
+    "playerId": 555,
+    "name": "Derik Queen",
+    "number": 22,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Pelicans",
+    "teams": [
+      "Pelicans"
+    ],
+    "rating": 67,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2027
+  },
+  {
+    "entryId": "egor-demin-nets-2026-one-and-done",
+    "playerId": 564,
+    "name": "Egor Demin",
+    "number": 8,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Nets",
+    "teams": [
+      "Nets"
+    ],
+    "rating": 67,
+    "accolades": [],
+    "country": "Russia",
+    "rings": 0,
+    "draftYear": 2025,
+    "season": 2026
+  },
+  {
+    "entryId": "josh-jackson-grizzlies-2020-one-and-done",
+    "playerId": 3024,
+    "name": "Josh Jackson",
+    "number": 20,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Suns",
+      "Pistons"
+    ],
+    "rating": 67,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2017,
+    "season": 2020
+  },
+  {
+    "entryId": "shaedon-sharpe-trail-blazers-2025-one-and-done",
+    "playerId": 4854,
+    "name": "Shaedon Sharpe",
+    "number": 17,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers"
+    ],
+    "rating": 67,
+    "accolades": [],
+    "country": "Canada",
+    "rings": 0,
+    "draftYear": 2022,
+    "season": 2025
+  },
+  {
+    "entryId": "darius-acuff-jr-kings-2027-one-and-done",
+    "playerId": 1013,
+    "name": "Darius Acuff Jr.",
+    "number": 5,
+    "positions": [
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Kings",
+    "teams": [
+      "Kings"
+    ],
+    "rating": 66,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2026,
+    "season": 2027
+  },
+  {
+    "entryId": "stanley-johnson-spurs-2023-one-and-done",
+    "playerId": 3163,
+    "name": "Stanley Johnson",
+    "number": 34,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Pistons",
+      "Raptors",
+      "Lakers"
+    ],
+    "rating": 66,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2015,
+    "season": 2023
+  },
+  {
+    "entryId": "ziaire-williams-lakers-2027-one-and-done",
+    "playerId": 669,
+    "name": "Ziaire Williams",
+    "number": 11,
+    "positions": [
+      "SF",
+      "PF",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Grizzlies",
+      "Nets"
+    ],
+    "rating": 66,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2027
+  },
+  {
+    "entryId": "derik-queen-pelicans-2026-one-and-done",
+    "playerId": 555,
+    "name": "Derik Queen",
+    "number": 22,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Pelicans",
+    "teams": [
+      "Pelicans"
+    ],
+    "rating": 65,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "jarace-walker-pacers-2024-one-and-done",
+    "playerId": 5426,
+    "name": "Jarace Walker",
+    "number": 5,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers"
+    ],
+    "rating": 65,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2023,
+    "season": 2024
+  },
+  {
+    "entryId": "jeremy-sochan-spurs-2025-one-and-done",
+    "playerId": 588,
+    "name": "Jeremy Sochan",
+    "number": 10,
+    "positions": [
+      "PF",
+      "C",
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 65,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2022,
+    "season": 2025
+  },
+  {
+    "entryId": "anthony-bennett-nets-2017-one-and-done",
+    "playerId": 204,
+    "name": "Anthony Bennett",
+    "number": 13,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Cavaliers",
+      "Timberwolves",
+      "Raptors"
+    ],
+    "rating": 64,
+    "accolades": [],
+    "country": "Canada",
+    "rings": 0,
+    "draftYear": 2013,
+    "season": 2017
+  },
+  {
+    "entryId": "egor-demin-nets-2027-one-and-done",
+    "playerId": 564,
+    "name": "Egor Demin",
+    "number": 8,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Nets",
+    "teams": [
+      "Nets"
+    ],
+    "rating": 64,
+    "accolades": [],
+    "country": "Russia",
+    "rings": 0,
+    "draftYear": 2025,
+    "season": 2027
+  },
+  {
+    "entryId": "jahlil-okafor-pelicans-2020-one-and-done",
+    "playerId": 4183,
+    "name": "Jahlil Okafor",
+    "number": 8,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pelicans",
+    "teams": [
+      "Pelicans",
+      "76ers",
+      "Nets",
+      "Pistons",
+      "Pacers"
+    ],
+    "rating": 64,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2015,
+    "season": 2020
+  },
+  {
+    "entryId": "shaedon-sharpe-trail-blazers-2026-one-and-done",
+    "playerId": 4854,
+    "name": "Shaedon Sharpe",
+    "number": 17,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers"
+    ],
+    "rating": 64,
+    "accolades": [],
+    "country": "Canada",
+    "rings": 0,
+    "draftYear": 2022,
+    "season": 2026
+  },
+  {
+    "entryId": "ziaire-williams-nets-2026-one-and-done",
+    "playerId": 669,
+    "name": "Ziaire Williams",
+    "number": 1,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Grizzlies",
+      "Lakers"
+    ],
+    "rating": 64,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "caleb-wilson-bulls-2027-one-and-done",
+    "playerId": 5686,
+    "name": "Caleb Wilson",
+    "number": 8,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls"
+    ],
+    "rating": 63,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2026,
+    "season": 2027
+  },
+  {
+    "entryId": "taylor-hendricks-jazz-2024-one-and-done",
+    "playerId": 2810,
+    "name": "Taylor Hendricks",
+    "number": 0,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Grizzlies"
+    ],
+    "rating": 63,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2023,
+    "season": 2024
+  },
+  {
+    "entryId": "austin-rivers-clippers-2018-one-and-done",
+    "playerId": 4600,
+    "name": "Austin Rivers",
+    "number": 25,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Hornets",
+      "Pelicans",
+      "Rockets",
+      "Nuggets",
+      "Timberwolves"
+    ],
+    "rating": 62,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2012,
+    "season": 2018
+  },
+  {
+    "entryId": "jahlil-okafor-pelicans-2019-one-and-done",
+    "playerId": 4183,
+    "name": "Jahlil Okafor",
+    "number": 8,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pelicans",
+    "teams": [
+      "Pelicans",
+      "76ers",
+      "Nets",
+      "Pistons",
+      "Pacers"
+    ],
+    "rating": 61,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2015,
+    "season": 2019
+  },
+  {
+    "entryId": "xavier-henry-lakers-2014-one-and-done",
+    "playerId": 2820,
+    "name": "Xavier Henry",
+    "number": 7,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Grizzlies",
+      "Hornets"
+    ],
+    "rating": 61,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2010,
+    "season": 2014
+  },
+  {
+    "entryId": "patrick-williams-bulls-2024-one-and-done",
+    "playerId": 626,
+    "name": "Patrick Williams",
+    "number": 44,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls"
+    ],
+    "rating": 60,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2024
+  },
+  {
+    "entryId": "patrick-williams-bulls-2023-one-and-done",
+    "playerId": 626,
+    "name": "Patrick Williams",
+    "number": 44,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls"
+    ],
+    "rating": 59,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2023
+  },
+  {
+    "entryId": "hannes-steinbach-hornets-2027-one-and-done",
+    "playerId": 5067,
+    "name": "Hannes Steinbach",
+    "number": 22,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets"
+    ],
+    "rating": 57,
+    "accolades": [],
+    "country": "Germany",
+    "rings": 0,
+    "draftYear": 2026,
+    "season": 2027
+  },
+  {
+    "entryId": "kevin-knox-knicks-2021-one-and-done",
+    "playerId": 3364,
+    "name": "Kevin Knox",
+    "number": 20,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Pistons",
       "Warriors"
     ],
-    "rating": 79,
-    "accolades": [
-      "Champion",
-      "All-Star"
+    "rating": 57,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2018,
+    "season": 2021
+  },
+  {
+    "entryId": "ace-bailey-jazz-2027-one-and-done",
+    "playerId": 1167,
+    "name": "Ace Bailey",
+    "number": 19,
+    "positions": [
+      "SF",
+      "PF"
     ],
+    "era": "2020s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz"
+    ],
+    "rating": 56,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2025,
+    "season": 2027
+  },
+  {
+    "entryId": "romeo-langford-celtics-2022-one-and-done",
+    "playerId": 3446,
+    "name": "Romeo Langford",
+    "number": 45,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Spurs"
+    ],
+    "rating": 56,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2019,
+    "season": 2022
+  },
+  {
+    "entryId": "keaton-wagler-clippers-2027-one-and-done",
+    "playerId": 5411,
+    "name": "Keaton Wagler",
+    "number": 1,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers"
+    ],
+    "rating": 55,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2026,
+    "season": 2027
+  },
+  {
+    "entryId": "khaman-maluach-suns-2027-one-and-done",
+    "playerId": 3648,
+    "name": "Khaman Maluach",
+    "number": 10,
+    "positions": [
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Suns",
+    "teams": [
+      "Suns"
+    ],
+    "rating": 54,
+    "accolades": [],
+    "country": "South Sudan",
+    "rings": 0,
+    "draftYear": 2025,
+    "season": 2027
+  },
+  {
+    "entryId": "gradey-dick-clippers-2027-one-and-done",
+    "playerId": 567,
+    "name": "Gradey Dick",
+    "number": 9,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Raptors"
+    ],
+    "rating": 52,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2023,
+    "season": 2027
+  },
+  {
+    "entryId": "khaman-maluach-suns-2026-one-and-done",
+    "playerId": 3648,
+    "name": "Khaman Maluach",
+    "number": 10,
+    "positions": [
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Suns",
+    "teams": [
+      "Suns"
+    ],
+    "rating": 52,
+    "accolades": [],
+    "country": "South Sudan",
+    "rings": 0,
+    "draftYear": 2025,
+    "season": 2026
+  },
+  {
+    "entryId": "james-wiseman-knicks-2027-one-and-done",
+    "playerId": 582,
+    "name": "James Wiseman",
+    "number": 35,
+    "positions": [
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Warriors",
+      "Pistons",
+      "Pacers"
+    ],
+    "rating": 51,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2020,
+    "season": 2027
+  },
+  {
+    "entryId": "aj-dybantsa-wizards-2027-one-and-done",
+    "playerId": 514,
+    "name": "AJ Dybantsa",
+    "number": 4,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards"
+    ],
+    "rating": 50,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2026,
+    "season": 2027
+  },
+  {
+    "entryId": "cam-reddish-lakers-2025-one-and-done",
+    "playerId": 4527,
+    "name": "Cam Reddish",
+    "number": 5,
+    "positions": [
+      "SF",
+      "PF",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Hawks",
+      "Knicks"
+    ],
+    "rating": 50,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2019,
+    "season": 2025
+  },
+  {
+    "entryId": "cam-reddish-lakers-2024-one-and-done",
+    "playerId": 4527,
+    "name": "Cam Reddish",
+    "number": 5,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Hawks",
+      "Knicks"
+    ],
+    "rating": 50,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2019,
+    "season": 2024
+  },
+  {
+    "entryId": "carlton-carrington-wizards-2027-one-and-done",
+    "playerId": 537,
+    "name": "Carlton Carrington",
+    "number": 7,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards"
+    ],
+    "rating": 50,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2024,
+    "season": 2027
+  },
+  {
+    "entryId": "carlton-carrington-wizards-2026-one-and-done",
+    "playerId": 537,
+    "name": "Carlton Carrington",
+    "number": 7,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards"
+    ],
+    "rating": 50,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2024,
+    "season": 2026
+  },
+  {
+    "entryId": "carter-bryant-spurs-2027-one-and-done",
+    "playerId": 1540,
+    "name": "Carter Bryant",
+    "number": 11,
+    "positions": [
+      "PF",
+      "SF",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 50,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2025,
+    "season": 2027
+  },
+  {
+    "entryId": "carter-bryant-spurs-2026-one-and-done",
+    "playerId": 1540,
+    "name": "Carter Bryant",
+    "number": 11,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 50,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2025,
+    "season": 2026
+  },
+  {
+    "entryId": "cody-williams-timberwolves-2027-one-and-done",
+    "playerId": 5615,
+    "name": "Cody Williams",
+    "number": 9,
+    "positions": [
+      "SG",
+      "PF",
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Jazz"
+    ],
+    "rating": 50,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2024,
+    "season": 2027
+  },
+  {
+    "entryId": "cody-williams-jazz-2026-one-and-done",
+    "playerId": 5615,
+    "name": "Cody Williams",
+    "number": 5,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Timberwolves"
+    ],
+    "rating": 50,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2024,
+    "season": 2026
+  },
+  {
+    "entryId": "gradey-dick-raptors-2026-one-and-done",
+    "playerId": 567,
+    "name": "Gradey Dick",
+    "number": 1,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Clippers"
+    ],
+    "rating": 50,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2023,
+    "season": 2026
+  },
+  {
+    "entryId": "james-wiseman-pistons-2024-one-and-done",
+    "playerId": 582,
+    "name": "James Wiseman",
+    "number": 13,
+    "positions": [
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Warriors",
+      "Pacers",
+      "Knicks"
+    ],
+    "rating": 50,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2020,
+    "season": 2024
+  },
+  {
+    "entryId": "jeremiah-fears-pelicans-2027-one-and-done",
+    "playerId": 587,
+    "name": "Jeremiah Fears",
+    "number": 0,
+    "positions": [
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Pelicans",
+    "teams": [
+      "Pelicans"
+    ],
+    "rating": 50,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2025,
+    "season": 2027
+  },
+  {
+    "entryId": "jeremiah-fears-pelicans-2026-one-and-done",
+    "playerId": 587,
+    "name": "Jeremiah Fears",
+    "number": 0,
+    "positions": [
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Pelicans",
+    "teams": [
+      "Pelicans"
+    ],
+    "rating": 50,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2025,
+    "season": 2026
+  },
+  {
+    "entryId": "jett-howard-magic-2026-one-and-done",
+    "playerId": 2937,
+    "name": "Jett Howard",
+    "number": 13,
+    "positions": [
+      "SF",
+      "PF",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Mavericks"
+    ],
+    "rating": 50,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2023,
+    "season": 2026
+  },
+  {
+    "entryId": "jett-howard-magic-2025-one-and-done",
+    "playerId": 2937,
+    "name": "Jett Howard",
+    "number": 13,
+    "positions": [
+      "SF",
+      "SG",
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Mavericks"
+    ],
+    "rating": 50,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2023,
+    "season": 2025
+  },
+  {
+    "entryId": "joshua-primo-spurs-2022-one-and-done",
+    "playerId": 4454,
+    "name": "Joshua Primo",
+    "number": 11,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Clippers"
+    ],
+    "rating": 50,
+    "accolades": [],
     "country": "Canada",
-    "rings": 0
+    "rings": 0,
+    "draftYear": 2021,
+    "season": 2022
+  },
+  {
+    "entryId": "kingston-flemings-hawks-2027-one-and-done",
+    "playerId": 2328,
+    "name": "Kingston Flemings",
+    "number": 4,
+    "positions": [
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks"
+    ],
+    "rating": 50,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2026,
+    "season": 2027
+  },
+  {
+    "entryId": "mikel-brown-jr-nets-2027-one-and-done",
+    "playerId": 1521,
+    "name": "Mikel Brown Jr.",
+    "number": 0,
+    "positions": [
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Nets",
+    "teams": [
+      "Nets"
+    ],
+    "rating": 50,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2026,
+    "season": 2027
+  },
+  {
+    "entryId": "nate-ament-bucks-2027-one-and-done",
+    "playerId": 1073,
+    "name": "Nate Ament",
+    "number": 15,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks"
+    ],
+    "rating": 50,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2026,
+    "season": 2027
+  },
+  {
+    "entryId": "rob-dillingham-timberwolves-2026-one-and-done",
+    "playerId": 638,
+    "name": "Rob Dillingham",
+    "number": 4,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves"
+    ],
+    "rating": 50,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2024,
+    "season": 2026
+  },
+  {
+    "entryId": "rob-dillingham-timberwolves-2025-one-and-done",
+    "playerId": 638,
+    "name": "Rob Dillingham",
+    "number": 4,
+    "positions": [
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves"
+    ],
+    "rating": 50,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2024,
+    "season": 2025
+  },
+  {
+    "entryId": "tre-johnson-wizards-2027-one-and-done",
+    "playerId": 3165,
+    "name": "Tre Johnson",
+    "number": 12,
+    "positions": [
+      "SG",
+      "PG",
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards"
+    ],
+    "rating": 50,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2025,
+    "season": 2027
+  },
+  {
+    "entryId": "tre-johnson-wizards-2026-one-and-done",
+    "playerId": 3165,
+    "name": "Tre Johnson",
+    "number": 12,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards"
+    ],
+    "rating": 50,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2025,
+    "season": 2026
   }
 ]

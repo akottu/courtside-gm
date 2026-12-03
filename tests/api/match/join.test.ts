@@ -68,6 +68,16 @@ describe('POST /api/match { op: "join" }', { concurrency: true }, () => {
     assert.deepEqual(seats(await storedMatch(match.id)), { status: "active", guest_id: invitee.id, version: 1 });
   });
 
+  // Only the host needs the mode unlocked (docs/standards/violations.md, "Only the host needs the unlocks").
+  test("a player who hasn't opened the match's mode can still join it", async () => {
+    const host = await opponentNamed("Host");
+    const guest = await newSignedInPlayer();
+    const match = await waitingMatch(host, { mode: "downhill" });
+    const res = await join({ id: match.id }, guest);
+    assert.equal(res.status, 200);
+    assert.deepEqual(seats(await storedMatch(match.id)), { status: "active", guest_id: guest.id, version: 1 });
+  });
+
   test("joining a match you're already the guest of changes nothing and tells nobody", async () => {
     const host = await opponentNamed("Host");
     const guest = await newSignedInPlayer();

@@ -6,7 +6,7 @@ import { PoolLabel } from "@/components/ui/TeamBadge";
 import RatingLine from "@/components/results/RatingLine";
 import Coins from "@/components/ui/Coins";
 import PrizeLine from "@/components/progression/PrizeLine";
-import { GROUP_PRIZES, groupPlaceCoins } from "@/domain/progression/coins";
+import { CUT_PRIZES, cutCoins } from "@/domain/progression/coins";
 import { backTargetOf } from "@/components/play/BackButton";
 import { btnTeal, card, PageHeader, PageMain, SectionLabel } from "@/components/ui";
 import DraftBoard from "@/components/draft/DraftBoard";
@@ -20,9 +20,11 @@ import type { DraftState } from "@/domain/draft/draft";
 import { groupAction, type GroupMatchRow, type GroupMemberRow } from "@/hooks/groupClient";
 import {
   aliveEntries,
+  cutRoundsSurvived,
   eliminationRoundTier,
   eliminationStandings,
   GAUNTLET_TIERS,
+  gauntletMoveSeeded,
   gauntletStrength,
   isElimination,
   roundToPlay,
@@ -56,6 +58,9 @@ function frameDelay(s: DraftState): number {
 }
 
 type Props = { match: GroupMatchRow; members: GroupMemberRow[]; userId: string; refresh: () => void };
+type ActionResult = Awaited<ReturnType<typeof groupAction>>;
+/** An open round. `seed` only in The Cut against CPUs: the browser plays moves itself (the server checks behind). */
+type Playing = { round: number; draft: DraftState; version: number; seed?: string };
 
 /** Group Gauntlet: the elimination format, or the old ladder for groups started before it. */
 export default function GroupGauntlet(props: Props) {
@@ -74,11 +79,13 @@ type G = GauntletState & { elimination: EliminationInfo };
 function EliminationGauntlet({ match, members, userId, refresh }: Props) {
   const g = match.gauntlet as G;
   const me = g.players.find((p) => p.userId === userId) ?? null;
-  const [playing, setPlaying] = useState<{ round: number; draft: DraftState; version: number } | null>(null);
+  const [playing, setPlaying] = useState<Playing | null>(null);
   const [finished, setFinished] = useState<{ round: number; draft: DraftState; log: GauntletRoundLog } | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const busyRef = useRef(false);
+  // Against CPUs the board moves at once and each move goes to the server behind it, one at a time.
+  const sendQueue = useRef<Promise<ActionResult | null>>(Promise.resolve(null));
 
   useEffect(() => {
     if (match.status === "done") announcePlayed();
@@ -87,6 +94,7 @@ function EliminationGauntlet({ match, members, userId, refresh }: Props) {
   const open = useCallback(async () => {
     setError(null);
     setBusy(true);
+    sendQueue.current = Promise.resolve(null);
     const res = await groupAction({ op: "gauntlet_play", id: match.id });
     setBusy(false);
     if (!res.ok) {
@@ -95,7 +103,7 @@ function EliminationGauntlet({ match, members, userId, refresh }: Props) {
       return;
     }
     setFinished(null);
-    setPlaying(res.data as unknown as { round: number; draft: DraftState; version: number });
+    setPlaying(res.data as unknown as Playing);
     window.scrollTo(0, 0);
   }, [match.id, refresh]);
 
@@ -104,29 +112,56 @@ function EliminationGauntlet({ match, members, userId, refresh }: Props) {
       if (!playing || busyRef.current) return;
       busyRef.current = true;
       setError(null);
-      const res = await groupAction({
-        op: "gauntlet_move",
-        id: match.id,
-        round: playing.round,
-        version: playing.version,
-        move: m,
-      });
-      if (!res.ok) {
+      const send = (version: number) =>
+        groupAction({ op: "gauntlet_move", id: match.id, round: playing.round, version, move: m });
+      const failed = (error: string) => {
         busyRef.current = false;
-        setError(res.error);
-        if (/out of date|Start the round|Reload/.test(res.error)) void open();
-        return;
+        setError(error);
+        if (/out of date|Start the round|Reload/.test(error)) void open();
+      };
+
+      let data: { frames: DraftState[]; version: number; log?: GauntletRoundLog };
+      let pending: Promise<ActionResult | null> | null = null;
+      if (playing.seed) {
+        // The same move, under the same seed, as the server will play it: the board doesn't wait.
+        let frames: DraftState[];
+        try {
+          frames = gauntletMoveSeeded(playing.seed, playing.draft, m);
+        } catch (err) {
+          failed(err instanceof Error ? err.message : String(err));
+          return;
+        }
+        const version = playing.version;
+        pending = sendQueue.current.then((prev) => (prev && !prev.ok ? prev : send(version)));
+        sendQueue.current = pending;
+        data = { frames, version: version + 1 };
+        if (frames[frames.length - 1].phase !== "done") {
+          // Mid-round: only a failure needs anything (the server's copy is the real one; reload it).
+          void pending.then((res) => {
+            if (res && !res.ok) failed(res.error);
+          });
+          pending = null;
+        }
+      } else {
+        const res = await send(playing.version);
+        if (!res.ok) return failed(res.error);
+        data = res.data as typeof data;
       }
-      const data = res.data as { frames: DraftState[]; version: number; log?: GauntletRoundLog };
       for (let i = 0; i < data.frames.length; i++) {
         const frame = data.frames[i];
-        setPlaying({ round: playing.round, draft: frame, version: data.version });
+        setPlaying({ ...playing, draft: frame, version: data.version });
         if (frame.phase === "revealing" && frame.reveal) {
           const sounds = await import("@/components/ui/sounds").catch(() => null);
           if (frame.reveal.winner === "user") sounds?.playBidWin();
           else if (frame.reveal.winner === "cpu") sounds?.playBidLoss();
         }
         if (i < data.frames.length - 1) await sleep(frameDelay(frame));
+      }
+      if (pending) {
+        // The round's last move: the server scores it and cuts the field, so this one is waited on.
+        const res = await pending;
+        if (!res || !res.ok) return failed(res?.error ?? "Couldn't save the round. Reload.");
+        data = res.data as typeof data;
       }
       busyRef.current = false;
       if (data.log) {
@@ -438,7 +473,7 @@ function Hub({
             <SectionLabel id="st-h">Standings</SectionLabel>
             <p className="text-[13px] text-neutral-400">Team score each round · tap one to see the team</p>
           </div>
-          <PrizeLine prizes={GROUP_PRIZES} when={done ? "paid" : "at the end"} note="CPU seats don't collect." />
+          <PrizeLine prizes={CUT_PRIZES} when={done ? "paid" : "at the end"} note="CPU seats don't collect." />
           <ol className="m-0 flex list-none flex-col gap-2 p-0">
             {standings.map((s) => {
               const delta = done && !s.cpu ? change(s.userId) : null;
@@ -469,7 +504,12 @@ function Hub({
                         {delta === null ? "" : `${delta >= 0 ? "+" : ""}${delta}`}
                       </span>
                     )}
-                    {done && !s.cpu && <Coins amount={groupPlaceCoins(s.place)} className="text-[13px]" />}
+                    {done && !s.cpu && (
+                      <Coins
+                        amount={cutCoins(cutRoundsSurvived(g, s), s.status === "cleared")}
+                        className="text-[13px]"
+                      />
+                    )}
                   </div>
                   <div aria-label="Team score by round" className="flex gap-1.5 pl-[44px]">
                     {Array.from({ length: rounds }, (_, i) => {

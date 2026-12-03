@@ -1,0 +1,624 @@
+[
+  {
+    "entryId": "shaquille-o-neal-lakers-2000-lakers-vs-kings",
+    "playerId": 11,
+    "name": "Shaquille O'Neal",
+    "number": 34,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Magic",
+      "Heat",
+      "Suns",
+      "Cavaliers",
+      "Celtics"
+    ],
+    "rating": 98,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1992,
+    "season": 2000
+  },
+  {
+    "entryId": "kobe-bryant-lakers-2001-lakers-vs-kings",
+    "playerId": 12,
+    "name": "Kobe Bryant",
+    "number": 8,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 93,
+    "accolades": [
+      "2x Champion",
+      "3x All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 2001
+  },
+  {
+    "entryId": "chris-webber-kings-2001-lakers-vs-kings",
+    "playerId": 77,
+    "name": "Chris Webber",
+    "number": 4,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Warriors",
+      "Bullets",
+      "Wizards",
+      "76ers",
+      "Pistons"
+    ],
+    "rating": 91,
+    "accolades": [
+      "3x All-NBA",
+      "Rookie of the Year",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2001
+  },
+  {
+    "entryId": "peja-stojakovic-kings-2004-lakers-vs-kings",
+    "playerId": 503,
+    "name": "Peja Stojakovic",
+    "number": 16,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Pacers",
+      "Hornets",
+      "Mavericks"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "3x All-Star"
+    ],
+    "country": "Serbia",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2004
+  },
+  {
+    "entryId": "brad-miller-kings-2004-lakers-vs-kings",
+    "playerId": 504,
+    "name": "Brad Miller",
+    "number": 52,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Hornets",
+      "Bulls",
+      "Pacers",
+      "Rockets",
+      "Timberwolves"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2004
+  },
+  {
+    "entryId": "doug-christie-kings-2002-lakers-vs-kings",
+    "playerId": 1730,
+    "name": "Doug Christie",
+    "number": 13,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Lakers",
+      "Knicks",
+      "Raptors",
+      "Mavericks",
+      "Clippers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1992,
+    "season": 2002
+  },
+  {
+    "entryId": "mike-bibby-kings-2004-lakers-vs-kings",
+    "playerId": 136,
+    "name": "Mike Bibby",
+    "number": 10,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Grizzlies",
+      "Hawks",
+      "Knicks"
+    ],
+    "rating": 88,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2004
+  },
+  {
+    "entryId": "vlade-divac-kings-2002-lakers-vs-kings",
+    "playerId": 193,
+    "name": "Vlade Divac",
+    "number": 21,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Lakers",
+      "Hornets"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "Serbia",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2002
+  },
+  {
+    "entryId": "gary-payton-lakers-2004-lakers-vs-kings",
+    "playerId": 59,
+    "name": "Gary Payton",
+    "number": 20,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "SuperSonics",
+      "Celtics",
+      "Heat"
+    ],
+    "rating": 87,
+    "accolades": [
+      "DPOY",
+      "9x All-NBA",
+      "9x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2004
+  },
+  {
+    "entryId": "robert-horry-lakers-2002-lakers-vs-kings",
+    "playerId": 112,
+    "name": "Robert Horry",
+    "number": 5,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Rockets",
+      "Spurs"
+    ],
+    "rating": 87,
+    "accolades": [
+      "5x Champion"
+    ],
+    "country": "USA",
+    "rings": 5,
+    "draftYear": null,
+    "season": 2002
+  },
+  {
+    "entryId": "bobby-jackson-kings-2003-lakers-vs-kings",
+    "playerId": 494,
+    "name": "Bobby Jackson",
+    "number": 24,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Nuggets",
+      "Timberwolves",
+      "Grizzlies",
+      "Hornets"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Sixth Man of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2003
+  },
+  {
+    "entryId": "karl-malone-lakers-2004-lakers-vs-kings",
+    "playerId": 22,
+    "name": "Karl Malone",
+    "number": 11,
+    "positions": [
+      "PF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Jazz"
+    ],
+    "rating": 85,
+    "accolades": [
+      "2x MVP",
+      "14x All-NBA",
+      "14x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2004
+  },
+  {
+    "entryId": "derek-fisher-lakers-2002-lakers-vs-kings",
+    "playerId": 403,
+    "name": "Derek Fisher",
+    "number": 2,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Warriors",
+      "Jazz",
+      "Thunder"
+    ],
+    "rating": 84,
+    "accolades": [
+      "3x Champion"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 2002
+  },
+  {
+    "entryId": "jon-barry-kings-2000-lakers-vs-kings",
+    "playerId": 1218,
+    "name": "Jon Barry",
+    "number": 20,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Bucks",
+      "Warriors",
+      "Hawks",
+      "Lakers",
+      "Pistons",
+      "Nuggets",
+      "Rockets"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1992,
+    "season": 2000
+  },
+  {
+    "entryId": "rick-fox-lakers-2001-lakers-vs-kings",
+    "playerId": 2375,
+    "name": "Rick Fox",
+    "number": 17,
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Celtics"
+    ],
+    "rating": 84,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "Canada",
+    "rings": 2,
+    "draftYear": 1991,
+    "season": 2001
+  },
+  {
+    "entryId": "glen-rice-lakers-2000-lakers-vs-kings",
+    "playerId": 103,
+    "name": "Glen Rice",
+    "number": 41,
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Heat",
+      "Hornets",
+      "Knicks",
+      "Rockets",
+      "Clippers"
+    ],
+    "rating": 83,
+    "accolades": [
+      "Champion",
+      "2x All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2000
+  },
+  {
+    "entryId": "horace-grant-lakers-2001-lakers-vs-kings",
+    "playerId": 361,
+    "name": "Horace Grant",
+    "number": 54,
+    "positions": [
+      "PF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Bulls",
+      "Magic",
+      "SuperSonics"
+    ],
+    "rating": 83,
+    "accolades": [
+      "4x Champion",
+      "All-Star",
+      "4x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 4,
+    "draftYear": null,
+    "season": 2001
+  },
+  {
+    "entryId": "ron-harper-lakers-2000-lakers-vs-kings",
+    "playerId": 640,
+    "name": "Ron Harper",
+    "number": 4,
+    "positions": [
+      "PG",
+      "SG",
+      "SF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Cavaliers",
+      "Clippers",
+      "Bulls"
+    ],
+    "rating": 81,
+    "accolades": [
+      "4x Champion"
+    ],
+    "country": "USA",
+    "rings": 4,
+    "draftYear": null,
+    "season": 2000
+  },
+  {
+    "entryId": "hedo-t-rko-lu-kings-2002-lakers-vs-kings",
+    "playerId": 5323,
+    "name": "Hedo Türkoğlu",
+    "number": 5,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Spurs",
+      "Magic",
+      "Raptors",
+      "Clippers"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "Turkey",
+    "rings": 0,
+    "draftYear": 2000,
+    "season": 2002
+  },
+  {
+    "entryId": "scot-pollard-kings-2001-lakers-vs-kings",
+    "playerId": 4404,
+    "name": "Scot Pollard",
+    "number": 31,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Pistons",
+      "Pacers",
+      "Cavaliers",
+      "Celtics"
+    ],
+    "rating": 79,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1997,
+    "season": 2001
+  },
+  {
+    "entryId": "devean-george-lakers-2002-lakers-vs-kings",
+    "playerId": 2476,
+    "name": "Devean George",
+    "number": 3,
+    "positions": [
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Mavericks",
+      "Warriors"
+    ],
+    "rating": 78,
+    "accolades": [
+      "3x Champion"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": 1999,
+    "season": 2002
+  },
+  {
+    "entryId": "a-c-green-lakers-2000-lakers-vs-kings",
+    "playerId": 2586,
+    "name": "A.C. Green",
+    "number": 45,
+    "positions": [
+      "PF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Suns",
+      "Mavericks",
+      "Heat"
+    ],
+    "rating": 74,
+    "accolades": [
+      "3x Champion",
+      "All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": 1985,
+    "season": 2000
+  },
+  {
+    "entryId": "jason-williams-kings-2001-lakers-vs-kings",
+    "playerId": 5631,
+    "name": "Jason Williams",
+    "number": 55,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Grizzlies",
+      "Heat",
+      "Magic"
+    ],
+    "rating": 74,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1998,
+    "season": 2001
+  },
+  {
+    "entryId": "nick-anderson-kings-2000-lakers-vs-kings",
+    "playerId": 1095,
+    "name": "Nick Anderson",
+    "number": 25,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Magic",
+      "Grizzlies"
+    ],
+    "rating": 74,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1989,
+    "season": 2000
+  }
+]

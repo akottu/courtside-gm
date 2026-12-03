@@ -1,6 +1,27 @@
 [
   {
-    "entryId": "rappers-90101",
+    "entryId": "master-p-hornets-rappers",
+    "playerId": 90103,
+    "name": "Master P",
+    "number": 15,
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets"
+    ],
+    "rating": 54,
+    "accolades": [
+      "Hornets and Raptors preseason",
+      "Celebrity Game 2008, 2017"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "j-cole-scarborough-shooting-stars-rappers",
     "playerId": 90101,
     "name": "J. Cole",
     "number": 15,
@@ -13,19 +34,20 @@
     "teams": [
       "Scarborough Shooting Stars"
     ],
-    "rating": 72,
+    "rating": 52,
     "accolades": [
-      "CEBL Player",
-      "Platinum Artist"
+      "Rwanda Patriots (BAL), 2021",
+      "Scarborough Shooting Stars (CEBL), 2022",
+      "Celebrity Game 2012"
     ],
     "country": "USA",
     "rings": 0
   },
   {
-    "entryId": "rappers-90102",
+    "entryId": "2-chainz-alabama-state-rappers",
     "playerId": 90102,
     "name": "2 Chainz",
-    "number": 4,
+    "number": 2,
     "positions": [
       "PF"
     ],
@@ -34,58 +56,16 @@
     "teams": [
       "Alabama State"
     ],
-    "rating": 68,
+    "rating": 46,
     "accolades": [
-      "D1 College Player",
-      "Rapper"
+      "Alabama State (D1)",
+      "Celebrity Game 2025"
     ],
     "country": "USA",
     "rings": 0
   },
   {
-    "entryId": "rappers-90103",
-    "playerId": 90103,
-    "name": "Master P",
-    "number": 96,
-    "positions": [
-      "SF"
-    ],
-    "era": "1990s",
-    "team": "Hornets",
-    "teams": [
-      "Hornets"
-    ],
-    "rating": 60,
-    "accolades": [
-      "NBA Preseason",
-      "No Limit Soldier"
-    ],
-    "country": "USA",
-    "rings": 0
-  },
-  {
-    "entryId": "rappers-90104",
-    "playerId": 90104,
-    "name": "Drake",
-    "number": 6,
-    "positions": [
-      "PG"
-    ],
-    "era": "2010s",
-    "team": "Raptors",
-    "teams": [
-      "Raptors"
-    ],
-    "rating": 55,
-    "accolades": [
-      "Celebrity Game",
-      "Raptors Ambassador"
-    ],
-    "country": "USA",
-    "rings": 0
-  },
-  {
-    "entryId": "rappers-90105",
+    "entryId": "quavo-hawks-rappers",
     "playerId": 90105,
     "name": "Quavo",
     "number": 11,
@@ -97,37 +77,76 @@
     "teams": [
       "Hawks"
     ],
-    "rating": 58,
+    "rating": 45,
     "accolades": [
-      "Celebrity Game MVP",
-      "Migos"
+      "Celebrity Game MVP 2018"
     ],
     "country": "USA",
     "rings": 0
   },
   {
-    "entryId": "rappers-90106",
-    "playerId": 90106,
-    "name": "Jack Harlow",
-    "number": 5,
+    "entryId": "romeo-miller-usc-rappers",
+    "playerId": 90111,
+    "name": "Romeo Miller",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s",
+    "team": "USC",
+    "teams": [
+      "USC"
+    ],
+    "rating": 45,
+    "accolades": [
+      "USC Trojans"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "common-celebrity-rappers",
+    "playerId": 90113,
+    "name": "Common",
+    "number": 23,
     "positions": [
       "SF"
     ],
-    "era": "2020s",
-    "team": "Louisville",
+    "era": "2010s",
+    "team": "Celebrity",
     "teams": [
-      "Louisville"
+      "Celebrity"
     ],
-    "rating": 50,
+    "rating": 44,
     "accolades": [
-      "Celebrity Game",
-      "White Men Can't Jump Reboot"
+      "Celebrity Game MVP 2020",
+      "Eight Celebrity Games"
     ],
     "country": "USA",
     "rings": 0
   },
   {
-    "entryId": "rappers-90107",
+    "entryId": "nelly-celebrity-rappers",
+    "playerId": 90112,
+    "name": "Nelly",
+    "number": 1,
+    "positions": [
+      "SG"
+    ],
+    "era": "2000s",
+    "team": "Celebrity",
+    "teams": [
+      "Celebrity"
+    ],
+    "rating": 44,
+    "accolades": [
+      "Celebrity Game MVP 2006"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "bad-bunny-celebrity-rappers",
     "playerId": 90107,
     "name": "Bad Bunny",
     "number": 10,
@@ -139,37 +158,76 @@
     "teams": [
       "Celebrity"
     ],
-    "rating": 45,
+    "rating": 40,
     "accolades": [
-      "Celebrity Game",
-      "El Conejo"
+      "Celebrity Game 2019, 2020"
     ],
-    "country": "USA",
+    "country": "Puerto Rico",
     "rings": 0
   },
   {
-    "entryId": "rappers-90108",
-    "playerId": 90108,
-    "name": "Lil Dicky",
-    "number": 69,
+    "entryId": "bow-wow-celebrity-rappers",
+    "playerId": 90114,
+    "name": "Bow Wow",
+    "number": 6,
     "positions": [
-      "SG"
+      "PG"
     ],
-    "era": "2020s",
+    "era": "2000s",
     "team": "Celebrity",
     "teams": [
       "Celebrity"
     ],
-    "rating": 40,
+    "rating": 38,
     "accolades": [
-      "Celebrity Game",
-      "Dave"
+      "Celebrity Game 2006, 2007"
     ],
     "country": "USA",
     "rings": 0
   },
   {
-    "entryId": "rappers-90109",
+    "entryId": "chance-the-rapper-chicago-rappers",
+    "playerId": 90110,
+    "name": "Chance the Rapper",
+    "number": 3,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Chicago",
+    "teams": [
+      "Chicago"
+    ],
+    "rating": 38,
+    "accolades": [
+      "Celebrity Game 2020"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "jack-harlow-louisville-rappers",
+    "playerId": 90106,
+    "name": "Jack Harlow",
+    "number": 5,
+    "positions": [
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Louisville",
+    "teams": [
+      "Louisville"
+    ],
+    "rating": 38,
+    "accolades": [
+      "Celebrity Game 2022"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "offset-celebrity-rappers",
     "playerId": 90109,
     "name": "Offset",
     "number": 14,
@@ -181,32 +239,370 @@
     "teams": [
       "Celebrity"
     ],
-    "rating": 55,
+    "rating": 38,
     "accolades": [
-      "Celebrity Game",
-      "Migos"
+      "Celebrity Game 2018"
     ],
     "country": "USA",
     "rings": 0
   },
   {
-    "entryId": "rappers-90110",
-    "playerId": 90110,
-    "name": "Chance the Rapper",
+    "entryId": "cordae-celebrity-rappers",
+    "playerId": 90116,
+    "name": "Cordae",
+    "number": 7,
+    "positions": [
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Celebrity",
+    "teams": [
+      "Celebrity"
+    ],
+    "rating": 37,
+    "accolades": [
+      "Celebrity Game 2023"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "machine-gun-kelly-celebrity-rappers",
+    "playerId": 90115,
+    "name": "Machine Gun Kelly",
+    "number": 4,
+    "positions": [
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Celebrity",
+    "teams": [
+      "Celebrity"
+    ],
+    "rating": 37,
+    "accolades": [
+      "Celebrity Game 2022"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "21-savage-celebrity-rappers",
+    "playerId": 90120,
+    "name": "21 Savage",
+    "number": 21,
+    "positions": [
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Celebrity",
+    "teams": [
+      "Celebrity"
+    ],
+    "rating": 36,
+    "accolades": [
+      "Celebrity Game 2023"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "anuel-aa-celebrity-rappers",
+    "playerId": 90121,
+    "name": "Anuel AA",
+    "number": 12,
+    "positions": [
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Celebrity",
+    "teams": [
+      "Celebrity"
+    ],
+    "rating": 36,
+    "accolades": [
+      "Celebrity Game 2022, 2024"
+    ],
+    "country": "Puerto Rico",
+    "rings": 0
+  },
+  {
+    "entryId": "drake-raptors-rappers",
+    "playerId": 90104,
+    "name": "Drake",
+    "number": 6,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors"
+    ],
+    "rating": 36,
+    "accolades": [
+      "Celebrity Game 2010, 2016"
+    ],
+    "country": "Canada",
+    "rings": 0
+  },
+  {
+    "entryId": "ice-cube-celebrity-rappers",
+    "playerId": 90117,
+    "name": "Ice Cube",
     "number": 3,
     "positions": [
-      "PG",
+      "SF"
+    ],
+    "era": "2000s",
+    "team": "Celebrity",
+    "teams": [
+      "Celebrity"
+    ],
+    "rating": 36,
+    "accolades": [
+      "Celebrity Game 2003, 2005",
+      "BIG3 founder"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "taylor-bennett-celebrity-rappers",
+    "playerId": 90119,
+    "name": "Taylor Bennett",
+    "number": 9,
+    "positions": [
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Celebrity",
+    "teams": [
+      "Celebrity"
+    ],
+    "rating": 36,
+    "accolades": [
+      "Celebrity Game 2020"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "wale-celebrity-rappers",
+    "playerId": 90118,
+    "name": "Wale",
+    "number": 8,
+    "positions": [
       "SG"
     ],
     "era": "2010s",
-    "team": "Chicago",
+    "team": "Celebrity",
     "teams": [
-      "Chicago"
+      "Celebrity"
     ],
-    "rating": 48,
+    "rating": 36,
     "accolades": [
-      "Celebrity Game",
-      "Acid Rap"
+      "Celebrity Game 2014"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "50-cent-celebrity-rappers",
+    "playerId": 90123,
+    "name": "50 Cent",
+    "number": 50,
+    "positions": [
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Celebrity",
+    "teams": [
+      "Celebrity"
+    ],
+    "rating": 35,
+    "accolades": [
+      "Celebrity Game 2024"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "jidenna-celebrity-rappers",
+    "playerId": 90122,
+    "name": "Jidenna",
+    "number": 13,
+    "positions": [
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Celebrity",
+    "teams": [
+      "Celebrity"
+    ],
+    "rating": 35,
+    "accolades": [
+      "Celebrity Game 2020"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "glorilla-celebrity-rappers",
+    "playerId": 90126,
+    "name": "GloRilla",
+    "number": 17,
+    "positions": [
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Celebrity",
+    "teams": [
+      "Celebrity"
+    ],
+    "rating": 34,
+    "accolades": [
+      "Celebrity Game 2026"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "nick-cannon-celebrity-rappers",
+    "playerId": 90124,
+    "name": "Nick Cannon",
+    "number": 16,
+    "positions": [
+      "SF"
+    ],
+    "era": "2000s",
+    "team": "Celebrity",
+    "teams": [
+      "Celebrity"
+    ],
+    "rating": 34,
+    "accolades": [
+      "Celebrity Game 2006"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "snoop-dogg-celebrity-rappers",
+    "playerId": 90125,
+    "name": "Snoop Dogg",
+    "number": 20,
+    "positions": [
+      "SF"
+    ],
+    "era": "2010s",
+    "team": "Celebrity",
+    "teams": [
+      "Celebrity"
+    ],
+    "rating": 34,
+    "accolades": [
+      "Celebrity Game 2014"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "lil-wayne-celebrity-rappers",
+    "playerId": 90128,
+    "name": "Lil Wayne",
+    "number": 24,
+    "positions": [
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Celebrity",
+    "teams": [
+      "Celebrity"
+    ],
+    "rating": 33,
+    "accolades": [
+      "Celebrity Game 2024"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "rapsody-celebrity-rappers",
+    "playerId": 90127,
+    "name": "Rapsody",
+    "number": 18,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s",
+    "team": "Celebrity",
+    "teams": [
+      "Celebrity"
+    ],
+    "rating": 33,
+    "accolades": [
+      "Celebrity Game 2019"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "diddy-celebrity-rappers",
+    "playerId": 90130,
+    "name": "Diddy",
+    "number": 25,
+    "positions": [
+      "SG"
+    ],
+    "era": "2000s",
+    "team": "Celebrity",
+    "teams": [
+      "Celebrity"
+    ],
+    "rating": 32,
+    "accolades": [
+      "Celebrity Game 2004"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "jermaine-dupri-celebrity-rappers",
+    "playerId": 90129,
+    "name": "Jermaine Dupri",
+    "number": 19,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s",
+    "team": "Celebrity",
+    "teams": [
+      "Celebrity"
+    ],
+    "rating": 32,
+    "accolades": [
+      "Celebrity Game 2005"
+    ],
+    "country": "USA",
+    "rings": 0
+  },
+  {
+    "entryId": "fat-joe-celebrity-rappers",
+    "playerId": 90131,
+    "name": "Fat Joe",
+    "number": 26,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s",
+    "team": "Celebrity",
+    "teams": [
+      "Celebrity"
+    ],
+    "rating": 30,
+    "accolades": [
+      "Celebrity Game 2017, 2023"
     ],
     "country": "USA",
     "rings": 0

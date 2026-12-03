@@ -142,12 +142,19 @@ test("without Sunk Cost the side that was outbid keeps its money", () => {
   assert.equal(s.reveal?.lostBid, undefined);
 });
 
-test("a broke side can't pass: its pass counts as a $0 bid, so a $0 against it is a tie", () => {
+test("a broke side can't pass and has no say: its pass counts as a $0 bid, and the side with money takes the player for $0", () => {
   const s = resolveRound({ ...freshDraft("rr-broke"), userBudget: 0 }, PASS, bid(0));
   assert.deepEqual(
-    { userPassed: s.reveal?.userPassed, userBid: s.reveal?.userBid, tie: s.reveal?.tie },
-    { userPassed: false, userBid: 0, tie: true },
+    {
+      userPassed: s.reveal?.userPassed,
+      userBid: s.reveal?.userBid,
+      tie: s.reveal?.tie,
+      winner: s.reveal?.winner,
+      paid: s.reveal?.amountPaid,
+    },
+    { userPassed: false, userBid: 0, tie: false, winner: "cpu", paid: 0 },
   );
+  assert.equal(s.cpuBudget, STARTING_BUDGET);
 });
 
 test("outside the bidding phase nothing happens: the same state comes back", () => {

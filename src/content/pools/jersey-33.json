@@ -1,6 +1,6 @@
 [
   {
-    "entryId": "kareem-abdul-jabbar-lakers-jersey-33",
+    "entryId": "kareem-abdul-jabbar-bucks-1971-jersey-33",
     "playerId": 3,
     "name": "Kareem Abdul-Jabbar",
     "number": 33,
@@ -8,23 +8,24 @@
       "C"
     ],
     "era": "1970s-1980s",
-    "team": "Lakers",
+    "team": "Bucks",
     "teams": [
-      "Lakers",
-      "Bucks"
+      "Bucks",
+      "Lakers"
     ],
-    "rating": 97,
+    "rating": 99,
     "accolades": [
-      "6x MVP",
-      "6x Champion",
-      "Former All-Time Scoring Leader"
+      "MVP",
+      "Champion",
+      "Finals MVP"
     ],
     "country": "USA",
-    "rings": 6,
-    "draftYear": null
+    "rings": 1,
+    "draftYear": null,
+    "season": 1971
   },
   {
-    "entryId": "larry-bird-celtics-jersey-33",
+    "entryId": "larry-bird-celtics-1986-jersey-33",
     "playerId": 7,
     "name": "Larry Bird",
     "number": 33,
@@ -32,22 +33,24 @@
       "SF",
       "PF"
     ],
-    "era": "1980s",
+    "era": "1980s-1990s",
     "team": "Celtics",
     "teams": [
       "Celtics"
     ],
-    "rating": 96,
+    "rating": 98,
     "accolades": [
+      "3x MVP",
       "3x Champion",
-      "3x MVP"
+      "2x Finals MVP"
     ],
     "country": "USA",
     "rings": 3,
-    "draftYear": 1978
+    "draftYear": null,
+    "season": 1986
   },
   {
-    "entryId": "scottie-pippen-bulls-jersey-33",
+    "entryId": "scottie-pippen-bulls-1996-jersey-33",
     "playerId": 28,
     "name": "Scottie Pippen",
     "number": 33,
@@ -55,92 +58,26 @@
       "SF",
       "PG"
     ],
-    "era": "1980s-1990s",
+    "era": "1980s-2000s",
     "team": "Bulls",
     "teams": [
-      "Bulls"
+      "Bulls",
+      "Rockets",
+      "Trail Blazers"
     ],
-    "rating": 89,
+    "rating": 95,
     "accolades": [
-      "6x Champion",
-      "Defensive POY"
+      "4x Champion",
+      "5x All-NBA",
+      "6x All-Star"
     ],
     "country": "USA",
-    "rings": 6,
-    "draftYear": null
+    "rings": 4,
+    "draftYear": null,
+    "season": 1996
   },
   {
-    "entryId": "patrick-ewing-knicks-jersey-33",
-    "playerId": 30,
-    "name": "Patrick Ewing",
-    "number": 33,
-    "positions": [
-      "C"
-    ],
-    "era": "1980s-1990s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks"
-    ],
-    "rating": 90,
-    "accolades": [
-      "11x All-Star",
-      "Rookie of the Year"
-    ],
-    "country": "Jamaica",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "grant-hill-pistons-jersey-33",
-    "playerId": 75,
-    "name": "Grant Hill",
-    "number": 33,
-    "positions": [
-      "SF"
-    ],
-    "era": "1990s-2000s",
-    "team": "Pistons",
-    "teams": [
-      "Pistons",
-      "Magic",
-      "Suns"
-    ],
-    "rating": 83,
-    "accolades": [
-      "7x All-Star",
-      "Rookie of the Year"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "antawn-jamison-warriors-jersey-33",
-    "playerId": 80,
-    "name": "Antawn Jamison",
-    "number": 33,
-    "positions": [
-      "PF"
-    ],
-    "era": "1990s-2010s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors",
-      "Wizards",
-      "Cavaliers"
-    ],
-    "rating": 80,
-    "accolades": [
-      "2x All-Star",
-      "6th Man of the Year"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "alonzo-mourning-hornets-jersey-33",
+    "entryId": "alonzo-mourning-heat-1999-jersey-33",
     "playerId": 85,
     "name": "Alonzo Mourning",
     "number": 33,
@@ -148,327 +85,26 @@
       "C"
     ],
     "era": "1990s-2000s",
-    "team": "Hornets",
+    "team": "Heat",
     "teams": [
+      "Heat",
       "Hornets",
-      "Heat"
-    ],
-    "rating": 83,
-    "accolades": [
-      "Champion",
-      "2x Defensive POY"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null
-  },
-  {
-    "entryId": "marc-gasol-grizzlies-jersey-33",
-    "playerId": 186,
-    "name": "Marc Gasol",
-    "number": 33,
-    "positions": [
-      "C"
-    ],
-    "era": "2010s-2020s",
-    "team": "Grizzlies",
-    "teams": [
-      "Grizzlies",
-      "Raptors",
-      "Lakers"
-    ],
-    "rating": 82,
-    "accolades": [
-      "Champion",
-      "Defensive POY"
-    ],
-    "country": "Spain",
-    "rings": 1,
-    "draftYear": null
-  },
-  {
-    "entryId": "myles-turner-pacers-jersey-33",
-    "playerId": 303,
-    "name": "Myles Turner",
-    "number": 33,
-    "positions": [
-      "C",
-      "PF"
-    ],
-    "era": "2010s-2020s",
-    "team": "Pacers",
-    "teams": [
-      "Pacers"
-    ],
-    "rating": 79,
-    "accolades": [
-      "Blocks Leader"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "nic-claxton-nets-jersey-33",
-    "playerId": 306,
-    "name": "Nic Claxton",
-    "number": 33,
-    "positions": [
-      "C"
-    ],
-    "era": "2020s",
-    "team": "Nets",
-    "teams": [
       "Nets"
     ],
-    "rating": 77,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "tre-jones-spurs-jersey-33",
-    "playerId": 316,
-    "name": "Tre Jones",
-    "number": 33,
-    "positions": [
-      "PG"
-    ],
-    "era": "2020s",
-    "team": "Spurs",
-    "teams": [
-      "Spurs"
-    ],
-    "rating": 73,
-    "accolades": [],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "mike-miller-magic-jersey-33",
-    "playerId": 379,
-    "name": "Mike Miller",
-    "number": 33,
-    "positions": [
-      "SF",
-      "SG"
-    ],
-    "era": "2000s-2010s",
-    "team": "Magic",
-    "teams": [
-      "Magic",
-      "Grizzlies",
-      "Timberwolves",
-      "Wizards",
-      "Heat",
-      "Cavaliers",
-      "Nuggets"
-    ],
-    "rating": 76,
+    "rating": 93,
     "accolades": [
-      "ROY 2001",
-      "2x Champion",
-      "Sharpshooter"
-    ],
-    "country": "USA",
-    "rings": 2,
-    "draftYear": null
-  },
-  {
-    "entryId": "danny-granger-pacers-jersey-33",
-    "playerId": 385,
-    "name": "Danny Granger",
-    "number": 33,
-    "positions": [
-      "SF"
-    ],
-    "era": "2000s-2010s",
-    "team": "Pacers",
-    "teams": [
-      "Pacers",
-      "Clippers",
-      "Heat",
-      "Suns"
-    ],
-    "rating": 80,
-    "accolades": [
-      "All-Star",
-      "MIP",
-      "25+ PPG scorer"
+      "DPOY",
+      "All-NBA",
+      "4x All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1999
   },
   {
-    "entryId": "boris-diaw-hawks-jersey-33",
-    "playerId": 406,
-    "name": "Boris Diaw",
-    "number": 33,
-    "positions": [
-      "PF",
-      "SF",
-      "C"
-    ],
-    "era": "2000s-2010s",
-    "team": "Hawks",
-    "teams": [
-      "Hawks",
-      "Suns",
-      "Bobcats",
-      "Spurs",
-      "Jazz"
-    ],
-    "rating": 77,
-    "accolades": [
-      "Champion",
-      "MIP",
-      "Espresso connoisseur",
-      "Point-center"
-    ],
-    "country": "France",
-    "rings": 1,
-    "draftYear": null
-  },
-  {
-    "entryId": "otis-thorpe-kings-jersey-33",
-    "playerId": 428,
-    "name": "Otis Thorpe",
-    "number": 33,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "1980s-2000s",
-    "team": "Kings",
-    "teams": [
-      "Kings",
-      "Rockets",
-      "Trail Blazers",
-      "Pistons",
-      "Wizards",
-      "Heat",
-      "Hornets"
-    ],
-    "rating": 77,
-    "accolades": [
-      "All-Star",
-      "Champion",
-      "Ironman"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null
-  },
-  {
-    "entryId": "gary-trent-jr-trail-blazers-jersey-33",
-    "playerId": 426,
-    "name": "Gary Trent Jr.",
-    "number": 33,
-    "positions": [
-      "SG"
-    ],
-    "era": "2020s",
-    "team": "Trail Blazers",
-    "teams": [
-      "Trail Blazers",
-      "Raptors",
-      "Bucks"
-    ],
-    "rating": 76,
-    "accolades": [
-      "20+ PPG scorer",
-      "Defensive pest",
-      "GTJ"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "antonio-davis-pacers-jersey-33",
-    "playerId": 480,
-    "name": "Antonio Davis",
-    "number": 33,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "1990s-2000s",
-    "team": "Pacers",
-    "teams": [
-      "Pacers",
-      "Raptors",
-      "Bulls",
-      "Knicks"
-    ],
-    "rating": 75,
-    "accolades": [
-      "All-Star",
-      "Tough big man"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "kyle-kuzma-lakers-jersey-33",
-    "playerId": 323,
-    "name": "Kyle Kuzma",
-    "number": 33,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "2010s-2020s",
-    "team": "Lakers",
-    "teams": [
-      "Lakers",
-      "Wizards"
-    ],
-    "rating": 77,
-    "accolades": [
-      "Champion",
-      "Fashion icon",
-      "Kuz Control"
-    ],
-    "country": "USA",
-    "rings": 1,
-    "draftYear": null
-  },
-  {
-    "entryId": "shaquille-oneal-cavaliers-jersey-33",
-    "playerId": 11,
-    "name": "Shaquille O'Neal",
-    "number": 33,
-    "positions": [
-      "C"
-    ],
-    "era": "2000s",
-    "team": "Cavaliers",
-    "teams": [
-      "Magic",
-      "Lakers",
-      "Heat",
-      "Suns",
-      "Cavaliers",
-      "Celtics"
-    ],
-    "rating": 82,
-    "accolades": [
-      "4x Champion",
-      "MVP",
-      "HOF"
-    ],
-    "country": "USA",
-    "rings": 4,
-    "draftYear": null
-  },
-  {
-    "entryId": "david-thompson-nuggets-jersey-33",
-    "playerId": 531,
+    "entryId": "david-thompson-nuggets-1978-jersey-33",
+    "playerId": 548,
     "name": "David Thompson",
     "number": 33,
     "positions": [
@@ -481,67 +117,99 @@
       "Nuggets",
       "SuperSonics"
     ],
-    "rating": 87,
+    "rating": 91,
     "accolades": [
-      "4x All-Star",
-      "HOF",
-      "Skywalker"
+      "2x All-NBA",
+      "All-ABA",
+      "Rookie of the Year"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1978
   },
   {
-    "entryId": "hersey-hawkins-sixers-jersey-33",
-    "playerId": 612,
-    "name": "Hersey Hawkins",
-    "number": 33,
-    "positions": [
-      "SG"
-    ],
-    "era": "1990s",
-    "team": "76ers",
-    "teams": [
-      "76ers",
-      "Hornets",
-      "SuperSonics",
-      "Bulls"
-    ],
-    "rating": 79,
-    "accolades": [
-      "All-Star"
-    ],
-    "country": "USA",
-    "rings": 0,
-    "draftYear": null
-  },
-  {
-    "entryId": "james-worthy-lakers-jersey-33",
-    "playerId": 272,
-    "name": "James Worthy",
+    "entryId": "grant-hill-pistons-1999-jersey-33",
+    "playerId": 75,
+    "name": "Grant Hill",
     "number": 33,
     "positions": [
       "SF"
     ],
-    "era": "1980s",
-    "team": "Lakers",
+    "era": "1990s-2010s",
+    "team": "Pistons",
     "teams": [
-      "Lakers"
+      "Pistons",
+      "Magic",
+      "Suns",
+      "Clippers"
     ],
-    "rating": 88,
+    "rating": 91,
     "accolades": [
-      "3x Champion",
-      "Finals MVP",
-      "HOF",
-      "Big Game James"
+      "4x All-NBA",
+      "Rookie of the Year",
+      "4x All-Star"
     ],
     "country": "USA",
-    "rings": 3,
-    "draftYear": null
+    "rings": 0,
+    "draftYear": null,
+    "season": 1999
   },
   {
-    "entryId": "alvan-adams-suns-jersey-33",
-    "playerId": 534,
+    "entryId": "marc-gasol-grizzlies-2015-jersey-33",
+    "playerId": 186,
+    "name": "Marc Gasol",
+    "number": 33,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Raptors",
+      "Lakers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "DPOY",
+      "2x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "Spain",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2015
+  },
+  {
+    "entryId": "patrick-ewing-knicks-1993-jersey-33",
+    "playerId": 30,
+    "name": "Patrick Ewing",
+    "number": 33,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-2000s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "SuperSonics",
+      "Magic"
+    ],
+    "rating": 91,
+    "accolades": [
+      "6x All-NBA",
+      "Rookie of the Year",
+      "7x All-Star"
+    ],
+    "country": "Jamaica",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1993
+  },
+  {
+    "entryId": "alvan-adams-suns-1976-jersey-33",
+    "playerId": 516,
     "name": "Alvan Adams",
     "number": 33,
     "positions": [
@@ -553,13 +221,548 @@
     "teams": [
       "Suns"
     ],
-    "rating": 78,
+    "rating": 90,
     "accolades": [
-      "All-Star",
-      "ROY"
+      "Rookie of the Year",
+      "All-Star"
     ],
     "country": "USA",
     "rings": 0,
-    "draftYear": null
+    "draftYear": null,
+    "season": 1976
+  },
+  {
+    "entryId": "danny-granger-pacers-2009-jersey-33",
+    "playerId": 385,
+    "name": "Danny Granger",
+    "number": 33,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Heat"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Most Improved",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2009
+  },
+  {
+    "entryId": "hersey-hawkins-supersonics-1998-jersey-33",
+    "playerId": 570,
+    "name": "Hersey Hawkins",
+    "number": 33,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "76ers",
+      "Hornets",
+      "Bulls"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1998
+  },
+  {
+    "entryId": "stephon-marbury-nets-2001-jersey-33",
+    "playerId": 127,
+    "name": "Stephon Marbury",
+    "number": 33,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Timberwolves",
+      "Suns",
+      "Knicks",
+      "Celtics"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2001
+  },
+  {
+    "entryId": "calvin-natt-nuggets-1985-jersey-33",
+    "playerId": 4068,
+    "name": "Calvin Natt",
+    "number": 33,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Nets",
+      "Trail Blazers",
+      "Pacers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1979,
+    "season": 1985
+  },
+  {
+    "entryId": "robert-covington-76ers-2018-jersey-33",
+    "playerId": 1861,
+    "name": "Robert Covington",
+    "number": 33,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Rockets",
+      "Timberwolves",
+      "Trail Blazers",
+      "Clippers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2018
+  },
+  {
+    "entryId": "nic-claxton-nets-2023-jersey-33",
+    "playerId": 306,
+    "name": "Nic Claxton",
+    "number": 33,
+    "positions": [
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Bulls"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2023
+  },
+  {
+    "entryId": "ryan-anderson-magic-2012-jersey-33",
+    "playerId": 1098,
+    "name": "Ryan Anderson",
+    "number": 33,
+    "positions": [
+      "PF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Nets",
+      "Hornets",
+      "Pelicans",
+      "Rockets",
+      "Heat"
+    ],
+    "rating": 86,
+    "accolades": [
+      "Most Improved"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2008,
+    "season": 2012
+  },
+  {
+    "entryId": "antawn-jamison-mavericks-2004-jersey-33",
+    "playerId": 80,
+    "name": "Antawn Jamison",
+    "number": 33,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1990s-2010s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Warriors",
+      "Wizards",
+      "Cavaliers",
+      "Lakers",
+      "Clippers"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Sixth Man of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2004
+  },
+  {
+    "entryId": "antonio-daniels-supersonics-2005-jersey-33",
+    "playerId": 1927,
+    "name": "Antonio Daniels",
+    "number": 33,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Grizzlies",
+      "Spurs",
+      "Trail Blazers",
+      "Wizards",
+      "Hornets",
+      "76ers"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1997,
+    "season": 2005
+  },
+  {
+    "entryId": "clark-kellogg-pacers-1985-jersey-33",
+    "playerId": 3277,
+    "name": "Clark Kellogg",
+    "number": 33,
+    "positions": [
+      "PF"
+    ],
+    "era": "1980s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1982,
+    "season": 1985
+  },
+  {
+    "entryId": "earl-monroe-bullets-1968-jersey-33",
+    "playerId": 90,
+    "name": "Earl Monroe",
+    "number": 33,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1960s-1980s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Knicks"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1968
+  },
+  {
+    "entryId": "jamario-moon-raptors-2008-jersey-33",
+    "playerId": 3963,
+    "name": "Jamario Moon",
+    "number": 33,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Cavaliers",
+      "Bobcats"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2008
+  },
+  {
+    "entryId": "mike-miller-grizzlies-2006-jersey-33",
+    "playerId": 379,
+    "name": "Mike Miller",
+    "number": 33,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Magic",
+      "Timberwolves",
+      "Wizards",
+      "Heat",
+      "Cavaliers",
+      "Nuggets"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Rookie of the Year",
+      "Sixth Man of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2006
+  },
+  {
+    "entryId": "myles-turner-pacers-2019-jersey-33",
+    "playerId": 303,
+    "name": "Myles Turner",
+    "number": 33,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Bucks"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2019
+  },
+  {
+    "entryId": "nicolas-batum-clippers-2021-jersey-33",
+    "playerId": 622,
+    "name": "Nicolas Batum",
+    "number": 33,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Trail Blazers",
+      "Hornets",
+      "76ers"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "France",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2021
+  },
+  {
+    "entryId": "sly-williams-knicks-1982-jersey-33",
+    "playerId": 5672,
+    "name": "Sly Williams",
+    "number": 33,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1980s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Hawks",
+      "Celtics"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1979,
+    "season": 1982
+  },
+  {
+    "entryId": "antonio-davis-raptors-2001-jersey-33",
+    "playerId": 480,
+    "name": "Antonio Davis",
+    "number": 33,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Pacers",
+      "Bulls",
+      "Knicks"
+    ],
+    "rating": 84,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2001
+  },
+  {
+    "entryId": "brendan-haywood-wizards-2005-jersey-33",
+    "playerId": 2789,
+    "name": "Brendan Haywood",
+    "number": 33,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Mavericks",
+      "Bobcats",
+      "Cavaliers"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2001,
+    "season": 2005
+  },
+  {
+    "entryId": "cazzie-russell-knicks-1970-jersey-33",
+    "playerId": 4713,
+    "name": "Cazzie Russell",
+    "number": 33,
+    "positions": [
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Warriors",
+      "Lakers",
+      "Bulls"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1966,
+    "season": 1970
+  },
+  {
+    "entryId": "charlie-scott-suns-1974-jersey-33",
+    "playerId": 4803,
+    "name": "Charlie Scott",
+    "number": 33,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Squires",
+      "Celtics",
+      "Lakers",
+      "Nuggets"
+    ],
+    "rating": 84,
+    "accolades": [
+      "3x All-ABA",
+      "Rookie of the Year",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1970,
+    "season": 1974
+  },
+  {
+    "entryId": "otis-thorpe-rockets-1992-jersey-33",
+    "playerId": 428,
+    "name": "Otis Thorpe",
+    "number": 33,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1980s-2000s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Kings",
+      "Trail Blazers",
+      "Pistons",
+      "Grizzlies",
+      "Wizards",
+      "Heat",
+      "Hornets"
+    ],
+    "rating": 84,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1992
   }
 ]

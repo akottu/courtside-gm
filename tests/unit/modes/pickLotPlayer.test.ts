@@ -1,10 +1,12 @@
 /**
- * pickLotPlayer (src/domain/modes/franchise.ts): someone new for a Franchise
- * board spot of this tier, rated 72 or more, not anyone already on the board.
+ * pickLotPlayer (src/domain/modes/franchise.ts): someone for a Franchise board
+ * spot of this tier, rated 72 or more, and no player version ("2013 LeBron
+ * James") already listed this month. Other versions of a listed player:
+ * pickLotPlayerVersions.test.ts.
  */
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { franchisePlayers, pickLotPlayer, tierOf, type LotTier } from "@/domain/modes/franchise";
+import { franchisePlayers, pickLotPlayer, tierOf, versionKey, type LotTier } from "@/domain/modes/franchise";
 
 const of = (tier: LotTier) => franchisePlayers().filter((p) => tierOf(p.rating) === tier && p.rating >= 72);
 
@@ -27,10 +29,12 @@ test("every tier's pick is a player of that tier", () => {
 
 // ── Sad ──────────────────────────────────────────────────────────────
 
-test("a player already on the board is never picked again", () => {
+test("a version already listed this month is never picked again", () => {
   const stars = of("star");
-  const onBoard = new Set([stars[0].id]);
-  assert.equal(pickLotPlayer("star", onBoard, () => 0)?.id, stars[1].id);
+  const listed = new Set([versionKey(stars[0])]);
+  const p = pickLotPlayer("star", listed, () => 0);
+  assert.ok(p);
+  assert.equal(versionKey(p), versionKey(stars[1]));
 });
 
 test("a bench pick is never rated under 72", () => {
@@ -47,9 +51,9 @@ test("a bench pick is never rated under 72", () => {
 });
 
 test("with every player of the tier on the board, there's no one to pick", () => {
-  const onBoard = new Set(of("star").map((p) => p.id));
+  const listed = new Set(of("star").map(versionKey));
   assert.equal(
-    pickLotPlayer("star", onBoard, () => 0.5),
+    pickLotPlayer("star", listed, () => 0.5),
     null,
   );
 });

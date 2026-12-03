@@ -14,6 +14,12 @@
  * reaching it, and each write is recorded). What a pass asked to write is
  * what's checked, not stored rows. The clock is frozen (Date only) at 18:00
  * Eastern, a later day for each test, so the throttle starts clear.
+ *
+ * A bot plays only modes it has opened, so playing the day's games starts by
+ * reading each due bot's games and ratings; offline, that read fails and no
+ * game is saved. What shows the scheduled games were played is the pass's
+ * log: one line from the duels step and one from the solo step (each says
+ * what stopped it), which a pass outside the schedule doesn't have.
  */
 import { before, mock, test } from "node:test";
 import assert from "node:assert/strict";
@@ -53,6 +59,9 @@ const onlineLine = (at: Date) =>
     .map((b) => b.name)
     .join(" + ")}`;
 const savesGames = (writes: string[]) => writes.includes("POST /rest/v1/games");
+/** The log lines of the scheduled games' two steps (bot duels, bots against the CPU). */
+const scheduledSteps = (log: string[] | undefined) =>
+  (log ?? []).filter((line) => /^(duels|solo)\b/.test(line)).map((line) => line.split(":")[0]);
 
 test("a pass runs and answers its log, starting with the bots online now, without playing the scheduled games", async () => {
   const at = nextEvening();
@@ -63,20 +72,17 @@ test("a pass runs and answers its log, starting with the bots online now, withou
   assert.equal(body.ok, true);
   assert.equal(body.log?.[0], onlineLine(at));
   assert.equal(savesGames(stack.writes()), false, "no bot game saved outside the scheduled call");
+  assert.deepEqual(scheduledSteps(body.log), [], "the scheduled games aren't played");
 });
 
-test("the scheduled call (?schedule=1) also plays the day's due games: bot games saved and bot duels started", async () => {
+test("the scheduled call (?schedule=1) also plays the day's due games: the duels and solo games steps run", async () => {
   const at = nextEvening();
   stack.reset();
 
   const body = await offlineAt(at, async () => bodyOf(await GET(tick("?schedule=1"))));
 
   assert.equal(body.log?.[0], onlineLine(at));
-  assert.ok(savesGames(stack.writes()), `asked to save bot games: ${stack.writes().join(", ")}`);
-  assert.ok(
-    body.log!.some((line) => line.startsWith("duel ")),
-    `a duel was started: ${body.log!.join(" | ")}`,
-  );
+  assert.deepEqual(scheduledSteps(body.log), ["duels", "solo"], body.log?.join(" | "));
 });
 
 test("a call within a minute of the last pass is skipped (ran recently) and asks nothing of the database", async () => {
@@ -111,7 +117,7 @@ test("the scheduled call right after a pass isn't throttled", async () => {
   });
 
   assert.ok(body.log, `ran a pass: ${JSON.stringify(body)}`);
-  assert.ok(savesGames(stack.writes()));
+  assert.deepEqual(scheduledSteps(body.log), ["duels", "solo"], "and played the scheduled games");
 });
 
 test("a call while a pass is still running is skipped (already running)", async () => {

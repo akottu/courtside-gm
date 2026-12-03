@@ -17,6 +17,7 @@ import { facilityFor, GM_BUDGET, GM_POOL_SIZE, gmTeamStrength, simulateGmSeries 
 import { drawPool, getPool } from "@/domain/players/pools";
 import type { CpuDifficulty } from "@/domain/cpu/cpu";
 import { random } from "@/domain/rng";
+import { createPackageDraft, expandPackageRoster, PACKAGE_PAIRS } from "./packageDeal";
 import { withXFactor } from "./xfactor";
 import { xfactorSeries } from "./xfactorSeries";
 import { simulateSeries, teamStrength, type SeriesResult } from "@/domain/simulation/simulation";
@@ -31,7 +32,17 @@ export const STANDARD_MODE_COLOR = "#f59e0b";
 export const ALT_MODE_COLOR = "#a78bfa";
 
 export type GameModeId =
-  "standard" | "blacktop" | "full-gm" | "deficit" | "mystery" | "nomination" | "sunk-cost" | "xfactor";
+  | "standard"
+  | "blacktop"
+  | "full-gm"
+  | "deficit"
+  | "mystery"
+  | "nomination"
+  | "sunk-cost"
+  | "xfactor"
+  | "second-price"
+  | "package-deal"
+  | "downhill";
 
 /** Sunk Cost: $50 each, since lost bids are spent too. */
 export const SUNK_COST_BUDGET = 50;
@@ -96,7 +107,7 @@ export const GAME_MODES: GameModeDef[] = [
     name: "Deficit",
     emoji: "📉",
     color: ALT_MODE_COLOR,
-    tagline: "One GM starts $5–15 short",
+    tagline: "Either GM (you or the CPU) may start $5–15 short · ratings count the gap",
     rules: "standard",
     budget: STARTING_BUDGET,
     poolSize: 10,
@@ -151,6 +162,43 @@ export const GAME_MODES: GameModeDef[] = [
     sealed: true,
     available: true,
   },
+  {
+    id: "second-price",
+    name: "Second Price",
+    emoji: "2️⃣",
+    color: ALT_MODE_COLOR,
+    tagline: "Top bid wins, but pays the runner-up's bid",
+    rules: "standard",
+    budget: STARTING_BUDGET,
+    poolSize: 10,
+    sealed: true,
+    available: true,
+  },
+  {
+    id: "package-deal",
+    name: "Package Deal",
+    emoji: "🔗",
+    color: ALT_MODE_COLOR,
+    tagline: "Players come up in pairs · one bid buys both · your worst one is cut",
+    rules: "package",
+    budget: STARTING_BUDGET,
+    poolSize: PACKAGE_PAIRS * 2,
+    sealed: false,
+    available: true,
+  },
+  {
+    id: "downhill",
+    name: "Downhill",
+    emoji: "⛷️",
+    color: ALT_MODE_COLOR,
+    tagline: "Every bid must be lower than your last one",
+    rules: "standard",
+    budget: STARTING_BUDGET,
+    poolSize: 10,
+    // Each bid is capped by the last one you won with, which a list written up front can't know.
+    sealed: false,
+    available: true,
+  },
 ];
 
 export const RATED_MODE_IDS = GAME_MODES.map((m) => m.id);
@@ -159,28 +207,38 @@ export const RATED_MODE_IDS = GAME_MODES.map((m) => m.id);
 export const GROUP_RATED_MODES = [
   { id: "playoff-run", name: "Playoff Run", short: "Playoff", emoji: "🏆", color: ALT_MODE_COLOR },
   { id: "gauntlet", name: "The Cut", short: "The Cut", emoji: "✂️", color: ALT_MODE_COLOR },
+  { id: "sealed-list", name: "Sealed List", short: "Sealed", emoji: "📝", color: ALT_MODE_COLOR },
 ] as const;
 
-/** Modes played only against the CPU so far: their games are rated too (src/server/cpuRating). */
+/** Modes played only against the CPU so far: their games are rated too (src/server/cpuRating).
+ *  Falling Price needs both GMs there at once (the price ticks down live). */
 export const CPU_RATED_MODES = [
-  { id: "second-price", name: "Second Price", short: "2nd Price", emoji: "2️⃣", color: ALT_MODE_COLOR },
-  { id: "sealed-list", name: "Sealed List", short: "Sealed", emoji: "📝", color: ALT_MODE_COLOR },
-  { id: "package-deal", name: "Package Deal", short: "Package", emoji: "🔗", color: ALT_MODE_COLOR },
   { id: "falling-price", name: "Falling Price", short: "Falling", emoji: "⌛", color: ALT_MODE_COLOR },
-  { id: "downhill", name: "Downhill", short: "Downhill", emoji: "⛷️", color: ALT_MODE_COLOR },
 ] as const;
+
+/** Solo puzzles with a rating (src/domain/modes/perfectPuzzles): you against the puzzle. */
+export const PUZZLE_RATED_MODES = [
+  { id: "perfect-team", name: "Perfect Team", short: "Perfect", emoji: "🧩", color: ALT_MODE_COLOR },
+] as const;
+
+/** Short names for the rating boards, where a mode's full name is too long. */
+const SHORT_NAMES: Partial<Record<GameModeId, string>> = {
+  "second-price": "2nd Price",
+  "package-deal": "Package",
+};
 
 /** Every rating a player has: the 1v1 modes, the CPU-only modes, then the two group modes. Keys match ratings.format. */
 export const RATING_BOARDS: { id: string; name: string; short: string; emoji: string; color: string }[] = [
   ...GAME_MODES.filter((m) => m.available).map((m) => ({
     id: m.id,
     name: m.name,
-    short: m.name,
+    short: SHORT_NAMES[m.id] ?? m.name,
     emoji: m.emoji,
     color: m.color,
   })),
   ...CPU_RATED_MODES,
   ...GROUP_RATED_MODES,
+  ...PUZZLE_RATED_MODES,
 ];
 
 export function isGameMode(id: unknown): id is GameModeId {
@@ -212,6 +270,11 @@ export const DEFICIT_ELO_PER_DOLLAR = 20;
  */
 export function createMatchDraft(modeId: GameModeId, category: string, xfactor = false): DraftState {
   const mode = gameMode(modeId);
+  if (mode.id === "package-deal") {
+    // Pairs stand in for players (src/domain/modes/packageDeal); both GMs are people.
+    const draft = createPackageDraft(category, "starter");
+    return { ...draft, mode: mode.id, economyBudget: mode.budget, humans: ["user", "cpu"] };
+  }
   const pool =
     mode.id === "blacktop" || mode.id === "full-gm"
       ? [...getPool(category)].sort(() => random("pvp-pool") - 0.5).slice(0, mode.poolSize)
@@ -236,7 +299,13 @@ export function createMatchDraft(modeId: GameModeId, category: string, xfactor =
   // Nomination: a coin flip decides who puts the first player up.
   const draft =
     mode.id === "nomination" ? startNomination(fresh, random("nominate-first") < 0.5 ? "user" : "cpu") : fresh;
-  const full: DraftState = { ...draft, humans: ["user", "cpu"], ...(mode.id === "sunk-cost" ? { allPay: true } : {}) };
+  const full: DraftState = {
+    ...draft,
+    humans: ["user", "cpu"],
+    ...(mode.id === "sunk-cost" ? { allPay: true } : {}),
+    ...(mode.id === "second-price" ? { secondPrice: true } : {}),
+    ...(mode.id === "downhill" ? { downhill: { user: null, cpu: null } } : {}),
+  };
   // X-Factor: every pool player gets a trait. Its own mode since Nov 25 2026;
   // `xfactor` is for matches from before, when it was a setting on any mode.
   return xfactor || mode.id === "xfactor" ? withXFactor(full) : full;
@@ -263,9 +332,22 @@ export function startingBudgets(state: DraftState): Record<Side, number> {
   return { user: state.userBudget + spent("user"), cpu: state.cpuBudget + spent("cpu") };
 }
 
-/** Team strength as the mode's sim sees it (chemistry, Full GM weights and facilities). */
-export function modeStrength(modeId: GameModeId, roster: Roster, category: string, moneyLeft = 0): number {
+/**
+ * Team strength as the mode's sim sees it (chemistry, Full GM weights and facilities).
+ * Package Deal needs the draft's `packages` to turn its pairs into the best five.
+ */
+export function modeStrength(
+  modeId: GameModeId,
+  roster: Roster,
+  category: string,
+  moneyLeft = 0,
+  packages?: DraftState["packages"],
+): number {
   const mode = gameMode(modeId);
+  if (mode.id === "package-deal" && packages) {
+    const five = expandPackageRoster({ packages, category }, roster).roster;
+    return teamStrength(five) + chemistryBoost(five, category);
+  }
   if (mode.id === "blacktop") return blacktopTeamStrength(roster, category);
   if (mode.id === "full-gm") return gmTeamStrength(roster, category) + facilityFor(moneyLeft).bonus;
   return teamStrength(roster) + chemistryBoost(roster, category);
@@ -285,6 +367,12 @@ export function simulateMatchSeries(modeId: GameModeId, state: DraftState): Seri
       user: state.userBudget,
       cpu: state.cpuBudget,
     });
+  }
+  if (mode.id === "package-deal") {
+    // Each side's three pairs become its best five (its weakest fit cut), as against the CPU.
+    const user = expandPackageRoster(state, state.userRoster).roster;
+    const cpu = expandPackageRoster(state, state.cpuRoster).roster;
+    return simulateSeries(user, cpu, state.category, "pvp");
   }
   return simulateSeries(state.userRoster, state.cpuRoster, state.category, "pvp");
 }

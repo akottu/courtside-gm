@@ -4,6 +4,9 @@ import { buildFunnelReport, type FunnelRow } from "@/domain/site/funnelReport";
 import { getAdminClient } from "@/server/supabaseAdmin";
 import { pollFor } from "@/domain/progression/dailyPoll";
 
+// Every database read here is fresh: Next would otherwise keep a fetch whose URL repeats.
+export const fetchCache = "force-no-store";
+
 export const dynamic = "force-dynamic";
 
 /** The funnel report for /admin/funnel. Only for accounts in the admins table. */

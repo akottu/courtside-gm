@@ -44,6 +44,8 @@ export interface GroupOptions {
   format?: "sealed" | "rounds" | "live";
   visibility?: "private" | "public";
   category?: CategoryId;
+  /** Default "playoff-run": a group made before Playoff Run became CPU-only (those still play out). */
+  mode?: "playoff-run" | "sealed-list" | "gauntlet";
 }
 
 function check<T extends { error: { message: string } | null }>(res: T, what: string): T {
@@ -99,7 +101,7 @@ export async function groupWith(
         visibility: options.visibility ?? "private",
         pace: format === "live" ? "live" : "async",
         format,
-        mode: "playoff-run",
+        mode: options.mode ?? "playoff-run",
         status,
         host_id: host.id,
         host_name: "Host GM",

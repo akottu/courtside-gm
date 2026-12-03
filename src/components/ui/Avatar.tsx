@@ -1,6 +1,7 @@
 import PlayerSilhouette from "./PlayerSilhouette";
 import { parseStyle, RINGS } from "@/domain/progression/cosmetics";
 import { jerseyAvatarPlayer, NO_AVATAR } from "@/domain/players/jerseyAvatar";
+import { jerseyNumber } from "@/domain/types";
 
 function initials(name: string): string {
   const parts = name.trim().split(/\s+/).filter(Boolean);
@@ -62,9 +63,14 @@ function Picture({
       <span
         style={dimension}
         className={`inline-block shrink-0 ${className}`}
-        title={`${label} · ${legend.name} #${legend.number}`}
+        title={`${label} · ${legend.name} #${jerseyNumber(legend)}`}
       >
-        <PlayerSilhouette teams={legend.teams} number={legend.number} name={legend.name} className="h-full w-full" />
+        <PlayerSilhouette
+          teams={legend.teams}
+          number={jerseyNumber(legend)}
+          name={legend.name}
+          className="h-full w-full"
+        />
       </span>
     );
   }

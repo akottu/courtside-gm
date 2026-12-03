@@ -9,6 +9,7 @@ import { before, describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import type { GauntletState } from "@/domain/pvp/groupGauntlet";
+import { CUT_ROUND_COINS, CUT_WIN_COINS } from "@/domain/progression/coins";
 import { errorOf, newSignedInPlayer, post, useLocalStack, type TestPlayer } from "../../helpers/localSupabase";
 import {
   cpuSeat,
@@ -23,7 +24,7 @@ import {
   storeCut,
 } from "../../helpers/groupApi";
 
-useLocalStack();
+const { admin } = useLocalStack();
 let POST: (request: Request) => Promise<Response>;
 before(async () => {
   ({ POST } = await import("@/app/api/group/route"));
@@ -47,6 +48,22 @@ async function halfPlayed(deadline: string, opts: { legacy?: boolean } = {}) {
   return { ...cut, second, gauntlet: g };
 }
 
+async function coinsOf(id: string): Promise<number> {
+  const { data, error } = await admin.from("profiles").select("coins").eq("id", id).single();
+  if (error) throw new Error(error.message);
+  return data.coins as number;
+}
+
+/** The coins are paid after the answer (best effort): waits up to 3 s for `id`'s balance to reach `want`. */
+async function coinsReach(id: string, want: number): Promise<number> {
+  let coins = await coinsOf(id);
+  for (let i = 0; i < 30 && coins !== want; i++) {
+    await new Promise((r) => setTimeout(r, 100));
+    coins = await coinsOf(id);
+  }
+  return coins;
+}
+
 describe("gauntlet_close", { concurrency: true }, () => {
   // ── Happy path ──────────────────────────────────────────────────────────────
 
@@ -64,6 +81,16 @@ describe("gauntlet_close", { concurrency: true }, () => {
       ["out", "cleared"],
     );
     assert.deepEqual(await placesOf(cut.id), { [cut.host.id]: 2, [cut.second.id]: 1 });
+  });
+
+  test("when it settles, the last one standing is paid for each round survived and the winner's coins on top; the GM cut in round 1 gets nothing", async () => {
+    const cut = await halfPlayed(ago(60_000));
+    const [hostBefore, secondBefore] = [await coinsOf(cut.host.id), await coinsOf(cut.second.id)];
+    assert.equal((await close(cut.id, cut.second.player)).status, 200);
+    // One round closed: the second GM survived it and is the last one standing.
+    const want = secondBefore + CUT_ROUND_COINS + CUT_WIN_COINS;
+    assert.equal(await coinsReach(cut.second.id, want), want);
+    assert.equal(await coinsOf(cut.host.id), hostBefore);
   });
 
   test("anyone may close an expired game, even a player who isn't in it", async () => {

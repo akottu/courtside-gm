@@ -16,6 +16,9 @@ import { THEMES } from "@/domain/progression/dailyThemes";
 import { CATEGORIES } from "@/domain/players/categories";
 import { STARTING_BUDGET, type CategoryId, type Player } from "@/domain/types";
 
+// Every database read here is fresh: Next would otherwise keep a fetch whose URL repeats.
+export const fetchCache = "force-no-store";
+
 export const runtime = "nodejs";
 
 const MAX_ENTRIES = 8;
@@ -381,6 +384,7 @@ export async function GET() {
     positions: p.positions,
     teams: p.teams,
     era: p.era,
+    ...(p.season ? { season: p.season } : {}),
   }));
 
   // Last week

@@ -6,7 +6,7 @@ import { btnPrimary } from "@/components/ui";
 import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Avatar from "@/components/ui/Avatar";
-import ModePicker, { GAUNTLET_CHOICE, isGroupChoice, type ModeChoice } from "./ModePicker";
+import ModePicker, { GAUNTLET_CHOICE, isGroupChoice, SEALED_CHOICE, type ModeChoice } from "./ModePicker";
 import PoolPicker from "./PoolPicker";
 import { Chips, Choice, Label } from "./SetupControls";
 import { useAuth } from "@/hooks/AuthContext";
@@ -143,14 +143,17 @@ export default function CustomGameSetup({ aside }: { aside?: React.ReactNode } =
 
   const isGroup = isGroupChoice(mode);
   const isGauntlet = mode === GAUNTLET_CHOICE;
+  const groupName = isGauntlet ? "The Cut" : mode === SEALED_CHOICE ? "Sealed List" : "Playoff Run";
   const def = isGroup ? null : gameMode(mode);
   const vsCpu = !isGroup && opponent === "cpu";
   // A Playoff Run drafts every GM from one pool; Gauntlet rounds are 1v1 drafts.
   const minPlayers = isGroup && !isGauntlet ? groupSize * 5 : (def?.poolSize ?? 10);
-  const canSeal = (isGroup && !isGauntlet) || (def?.sealed ?? false);
+  // Sealed List (a group game) is only ever sealed lists, so there's no bidding style to pick.
+  const sealedOnly = mode === SEALED_CHOICE;
+  const canSeal = !sealedOnly && ((isGroup && !isGauntlet) || (def?.sealed ?? false));
   // New games are always async (a day a move). Live games still work, and old
   // ones still show, but there aren't enough people on at once for a shot clock.
-  const format = !isGauntlet && canSeal ? bidding : "rounds";
+  const format = sealedOnly ? "sealed" : !isGauntlet && canSeal ? bidding : "rounds";
 
   function remember(next: Partial<Saved>) {
     try {
@@ -190,7 +193,7 @@ export default function CustomGameSetup({ aside }: { aside?: React.ReactNode } =
     const result = isGroup
       ? await groupAction({
           op: "create",
-          mode: isGauntlet ? "gauntlet" : "playoff-run",
+          mode: isGauntlet ? "gauntlet" : "sealed-list",
           hours: isGauntlet ? gauntletHours : undefined,
           // Gauntlet with no pool picked: a random pool each round.
           category: isGauntlet ? pool : (pool ?? pickRandomPool(groupSize * 5)),
@@ -216,7 +219,7 @@ export default function CustomGameSetup({ aside }: { aside?: React.ReactNode } =
   }
 
   const ratedNote = isGroup
-    ? `Rated as ${isGauntlet ? "The Cut" : "Playoff Run"} by where you finish among the people in it · fill empty seats with CPUs from the lobby`
+    ? `Rated as ${groupName} by where you finish among the people in it · fill empty seats with CPUs from the lobby`
     : vsCpu
       ? "Practice against the CPU · not rated"
       : `Rated as ${def!.name}`;
@@ -224,7 +227,7 @@ export default function CustomGameSetup({ aside }: { aside?: React.ReactNode } =
   const cta = busy
     ? "Creating…"
     : isGroup
-      ? `Create ${isGauntlet ? "The Cut" : "Playoff Run"} & get invite link`
+      ? `Create ${groupName} & get invite link`
       : vsCpu
         ? `Play vs ${TIER_NAMES[difficulty]} CPU`
         : opponent === "player"
@@ -233,7 +236,7 @@ export default function CustomGameSetup({ aside }: { aside?: React.ReactNode } =
             : "Send challenge"
           : "Create & get invite link";
 
-  const modeName = isGroup ? (isGauntlet ? "The Cut" : "Playoff Run") : def!.name;
+  const modeName = isGroup ? groupName : def!.name;
   const summary: [string, React.ReactNode][] = [
     ["Mode", modeName],
     isGroup

@@ -7,8 +7,10 @@ import { brainHints } from "@/domain/cpu/cpuBrain";
 import { HINT_POLICY, chooseHints, withHints } from "@/domain/cpu/mysteryBrain";
 import { resolveRound, settle } from "@/domain/draft/draft";
 import { HINT_COSTS } from "@/domain/modes/mystery";
+import { poolEntries, poolIds } from "@/domain/players/poolData";
 import { getPool } from "@/domain/players/pools";
-import { getTier } from "@/domain/players/tiers";
+import { getTier, TIERS } from "@/domain/players/tiers";
+import type { Player } from "@/domain/types";
 import { withSeed } from "@/domain/rng";
 import { ROSTER_SIZE } from "@/domain/types";
 import { entry, mysteryDraft } from "../../helpers/cpu";
@@ -18,6 +20,44 @@ const SHARP = 1;
 const always = () => 0;
 const never = () => 0.999;
 const middling = () => 0.5;
+
+const sd = (xs: number[]) => {
+  const m = xs.reduce((a, b) => a + b, 0) / xs.length;
+  return Math.sqrt(xs.reduce((a, x) => a + (x - m) ** 2, 0) / xs.length);
+};
+
+/**
+ * Every pool with one version per player (so who could be up doesn't depend on a version
+ * drawn at random), each with its three lowest-rated players already on the CPU's roster and
+ * two spots open with $25: money for the tier and the rating. `rest` is who could be up.
+ */
+type Spot = { id: string; rest: Player[]; hints: (p: Player) => ReturnType<typeof chooseHints> };
+let spots: Spot[] | null = null;
+function lowThreeSeen(): Spot[] {
+  spots ??= poolIds()
+    .filter((id) => {
+      const ids = poolEntries(id).map((e) => e.playerId);
+      return ids.length >= 15 && new Set(ids).size === ids.length;
+    })
+    .map((id) => {
+      const pool = [...getPool(id)].sort((a, b) => a.rating - b.rating);
+      const s = {
+        ...mysteryDraft(`choose-pools:${id}`, "legend", id),
+        cpuRoster: [...pool.slice(0, 3).map((p) => entry(p)), null, null],
+      };
+      return {
+        id,
+        rest: pool.slice(3),
+        hints: (p: Player) => chooseHints({ ...s, currentPlayer: p }, "cpu", SHARP, middling),
+      };
+    });
+  return spots;
+}
+
+/** The highest tier among these ratings that holds two different ones. */
+function topVariedTier(ratings: number[]): string | undefined {
+  return TIERS.find((t) => new Set(ratings.filter((r) => getTier(r).name === t.name)).size >= 2)?.name;
+}
 
 // ── Happy ───────────────────────────────────────────────────────────
 
@@ -32,24 +72,31 @@ test("a beginner whose whim comes up buys one cheap hint: position, era or team"
   assert.equal(HINT_COSTS[hints[0]], 1);
 });
 
-test("a sharp CPU buys the exact rating, always after the tier, and only on players in the pool's top tier", () => {
-  // Knicks Legends tops out at Gold. Two spots open with $25: money for both hints.
-  const category = "knicks-legends";
-  const pool = [...getPool(category)].sort((a, b) => a.rating - b.rating);
-  const s = {
-    ...mysteryDraft("choose-top", "legend", category),
-    cpuRoster: [...pool.slice(0, 3).map((p) => entry(p)), null, null],
-  };
-  const best = getTier(pool[pool.length - 1].rating).name;
+test("a sharp CPU buys the exact rating, always after the tier, and only on players in the highest tier whose ratings differ", () => {
   let ratingBought = 0;
-  for (const p of pool.slice(3)) {
-    const hints = chooseHints({ ...s, currentPlayer: p }, "cpu", SHARP, middling);
-    if (!hints.includes("rating")) continue;
-    ratingBought++;
-    assert.ok(hints.indexOf("tier") >= 0 && hints.indexOf("tier") < hints.indexOf("rating"), hints.join());
-    assert.equal(getTier(p.rating).name, best, `${p.name} is in the top tier`);
+  for (const { id, rest, hints: hintsOn } of lowThreeSeen()) {
+    const best = topVariedTier(rest.map((p) => p.rating));
+    for (const p of rest) {
+      const hints = hintsOn(p);
+      if (!hints.includes("rating")) continue;
+      ratingBought++;
+      assert.ok(hints.indexOf("tier") >= 0 && hints.indexOf("tier") < hints.indexOf("rating"), `${id} ${hints.join()}`);
+      assert.equal(getTier(p.rating).name, best, `${id}: ${p.name} is in the top varied tier`);
+    }
   }
   assert.ok(ratingBought > 0, "it does buy the rating on top-tier players");
+});
+
+test("when the pool's top tier holds a single rating (a lone 99), the exact rating is bought in the tier below it", () => {
+  // The tier hint alone already says who a lone-rating top tier is.
+  let below = 0;
+  for (const { rest, hints: hintsOn } of lowThreeSeen()) {
+    const ratings = rest.map((p) => p.rating);
+    const top = getTier(Math.max(...ratings)).name;
+    if (new Set(ratings.filter((r) => getTier(r).name === top)).size !== 1) continue;
+    below += rest.filter((p) => getTier(p.rating).name !== top && hintsOn(p).includes("rating")).length;
+  }
+  assert.ok(below > 0, "it buys the rating below a lone-rating top tier");
 });
 
 test("a Rookie's hints for a moment of the draft are the same every time, whatever seed is set around it", () => {
@@ -101,17 +148,13 @@ test("choosing for the user's side reads the user's money: with $0 it buys nothi
   assert.deepEqual(chooseHints({ ...s, userBudget: 0 }, "user", SHARP, middling), []);
 });
 
-test("a sharp CPU skips the tier when everyone who could be up is rated about the same", () => {
-  // Fan Favorites is mostly Gold and Platinum. Once its lowest-rated players are
-  // seen (on the CPU's roster), everyone left is close enough that the tier tells it too little.
-  const pool = [...getPool("fan-favorites")].sort((a, b) => a.rating - b.rating);
-  const s = {
-    ...mysteryDraft("choose-flat", "legend", "fan-favorites"),
-    cpuRoster: [...pool.slice(0, 3).map((p) => entry(p)), null, null],
-  };
-  for (const p of pool.slice(3)) {
-    assert.deepEqual(chooseHints({ ...s, currentPlayer: p }, "cpu", SHARP, middling), [], p.name);
-  }
+test("a sharp CPU buys nothing when everyone who could be up is rated about the same", () => {
+  // Pools whose players left, once the lowest-rated three are seen, spread less than the tier
+  // policy's threshold: the tier would tell it too little.
+  const flat = lowThreeSeen().filter(({ rest }) => sd(rest.map((p) => p.rating)) < HINT_POLICY.tierSpread);
+  assert.ok(flat.length > 0, "some pool is that flat");
+  for (const { id, rest, hints: hintsOn } of flat)
+    for (const p of rest) assert.deepEqual(hintsOn(p), [], `${id}: ${p.name}`);
 });
 
 test("no level buys hints once its roster is full", () => {

@@ -7,7 +7,7 @@ insert into public.cpu_ratings (mode, tier, rating)
 select m.mode, t.tier, t.rating
 from (values
   ('standard'), ('blacktop'), ('full-gm'), ('deficit'), ('mystery'), ('nomination'), ('sunk-cost'),
-  ('xfactor'), ('second-price'), ('sealed-list'), ('package-deal'), ('falling-price'), ('downhill')
+  ('xfactor'), ('second-price'), ('package-deal'), ('falling-price'), ('downhill')
 ) as m(mode)
 cross join (values
   ('rookie', 300), ('pro', 600), ('starter', 900), ('all-star', 1200),

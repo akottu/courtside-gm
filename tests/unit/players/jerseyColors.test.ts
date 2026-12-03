@@ -4,13 +4,21 @@
  * team decides the look: a hand-picked look for teams that have one, otherwise
  * a rule over the team's colors that keeps the trim and number readable.
  *
- * Sad path: a team with no colors gets the neutral jersey. Invalid input: no
+ * Sad path: a team in the player data with no colors gets the neutral jersey. Invalid input: no
  * team list, or an empty one.
  */
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { jerseyColors } from "@/domain/players/jerseyColors";
 import { DEFAULT_TEAM_COLORS, TEAM_COLORS } from "@/domain/players/teamColors";
+import { uncoloredTeam } from "../../helpers/players";
+
+const NEUTRAL = {
+  body: DEFAULT_TEAM_COLORS.primary,
+  trim: "#FFFFFF",
+  number: "#FFFFFF",
+  inner: DEFAULT_TEAM_COLORS.secondary,
+};
 
 // ── Happy path ────────────────────────────────────────────────────────────────
 
@@ -51,19 +59,13 @@ test("a very dark main color is lifted off the card's near-black", () => {
 
 // ── Sad path ──────────────────────────────────────────────────────────────────
 
-test("a team with no colors (a movie team) wears the neutral jersey with white trim", () => {
-  assert.deepEqual(jerseyColors(["Flint Tropics"]), {
-    body: DEFAULT_TEAM_COLORS.primary,
-    trim: "#FFFFFF",
-    number: "#FFFFFF",
-    inner: DEFAULT_TEAM_COLORS.secondary,
-  });
+test("a team in the player data with no colors wears the neutral jersey with white trim", () => {
+  assert.deepEqual(jerseyColors([uncoloredTeam()]), NEUTRAL);
 });
 
 // ── Invalid input ─────────────────────────────────────────────────────────────
 
 test("no team list, or an empty one, wears the same neutral jersey", () => {
-  const neutral = jerseyColors(["Flint Tropics"]);
-  assert.deepEqual(jerseyColors(undefined), neutral);
-  assert.deepEqual(jerseyColors([]), neutral);
+  assert.deepEqual(jerseyColors(undefined), NEUTRAL);
+  assert.deepEqual(jerseyColors([]), NEUTRAL);
 });

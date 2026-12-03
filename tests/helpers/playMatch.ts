@@ -4,10 +4,11 @@
  * a new account signed in in their own browser context, and every move goes
  * through the real screens (/play/friends, /match/<id>, /group/<id>).
  *
- * The drivers play like people would: on a 1v1 round-by-round board, the
- * bid pad (a third of what's left, or a pass, by turns, so the players don't
- * keep tying), "Place here" when a won player needs a slot; on a sealed list,
- * a few dollars on five players and "Lock in my list".
+ * The drivers play like people would: on a round-by-round board, the bid pad
+ * (a third of what's left, or a pass, by turns, so the players don't keep
+ * tying), "Place here" when a won player needs a slot; on a sealed list, a few
+ * dollars on five players and "Lock in my list"; in The Cut, every round they
+ * are still in, until the game is over.
  */
 import assert from "node:assert/strict";
 import type { Browser, Locator, Page } from "playwright";
@@ -59,14 +60,16 @@ export function idInUrl(page: Page, kind: "match" | "group"): string {
 export type Bidding = "Round by round" | "Sealed list";
 
 /**
- * Action: on /play/friends, the host sets up a Standard game for "Anyone with
- * the link" with this bidding style (random pool) and creates it. Resolves on
- * the match page the app moved them to; returns the match id.
+ * Action: on /play/friends, the host sets up a game of `mode` (Standard unless
+ * named) for "Anyone with the link" with this bidding style (random pool) and
+ * creates it. Resolves on the match page the app moved them to; returns the
+ * match id. A mode other than Standard must be open for the host
+ * (`openModes` in tests/helpers/modes.ts) or the server refuses it.
  */
-export async function createFriendMatch(host: Gm, bidding: Bidding): Promise<string> {
+export async function createFriendMatch(host: Gm, bidding: Bidding, mode = "Standard"): Promise<string> {
   const { page } = host.jp;
   await page.goto(appUrl("/play/friends"));
-  await page.getByRole("button", { name: /Standard$/ }).click();
+  await page.getByRole("button", { name: new RegExp(`${mode}$`) }).click();
   await page.getByRole("button", { name: /^Anyone with the link/ }).click();
   await page.getByRole("button", { name: new RegExp(`^${bidding}`) }).click();
   await page.getByRole("button", { name: "Create & get invite link" }).click();
@@ -75,26 +78,29 @@ export async function createFriendMatch(host: Gm, bidding: Bidding): Promise<str
   return idInUrl(page, "match");
 }
 
+/** Custom Game's group games: Sealed List (sealed lists, then a round robin) and The Cut (a CPU ladder, lowest score cut). */
+export type GroupMode = "Sealed List" | "The Cut";
+
 /**
- * Action: on /play/friends, the host sets up a Playoff Run of `size` GMs with
- * this bidding style in the pool named `poolName`, and creates it. Resolves
- * on the lobby; returns the group id.
+ * Action: on /play/friends, the host sets up a group game of `mode` for
+ * `size` GMs in the pool named `poolName`, and creates it. Resolves on the
+ * lobby; returns the group id. The mode must be open for the host
+ * (`openModes(id, "sealed-list" | "group-gauntlet")`) or the server refuses it.
  */
-export async function createFriendGroup(host: Gm, size: number, bidding: Bidding, poolName: string): Promise<string> {
+export async function createFriendGroup(host: Gm, size: number, mode: GroupMode, poolName: string): Promise<string> {
   const { page } = host.jp;
   await page.goto(appUrl("/play/friends"));
-  await page.getByRole("button", { name: /Playoff Run$/ }).click();
+  await page.getByRole("button", { name: new RegExp(`${mode}$`) }).click();
   await page.getByRole("button", { name: String(size), exact: true }).click();
-  await page.getByRole("button", { name: new RegExp(`^${bidding}`) }).click();
   await pickPool(page, poolName);
-  await page.getByRole("button", { name: "Create Playoff Run & get invite link" }).click();
+  await page.getByRole("button", { name: `Create ${mode} & get invite link` }).click();
   await page.waitForURL(/\/group\/[0-9a-f-]{36}$/);
   await page.getByRole("heading", { level: 1, name: /GMs in$/ }).waitFor();
   return idInUrl(page, "group");
 }
 
 /** Opens the pool picker and picks the pool shown under `name`. */
-async function pickPool(page: Page, name: string): Promise<void> {
+export async function pickPool(page: Page, name: string): Promise<void> {
   await page.getByRole("button", { name: /Random Pool$/ }).click();
   await page.getByRole("textbox", { name: "Search pools" }).fill(name);
   await page.getByRole("button", { name: new RegExp(`${name}$`) }).click();
@@ -136,19 +142,9 @@ export async function playMatchSide(gm: Gm, firstMove: "bid" | "pass", label: st
 }
 
 /**
- * Plays one seat of a round-by-round group draft (/group/<id>) until the
- * results (the champion) show. Same moves as `playMatchSide`.
- */
-export async function playGroupSeat(gm: Gm, firstMove: "bid" | "pass", label: string): Promise<{ bids: number }> {
-  // The results' Standings heading ("Champion" alone is also a player trait on the draft's cards).
-  const seen = await playRounds(gm, firstMove, label, gm.jp.page.getByRole("heading", { level: 2, name: "Standings" }));
-  return { bids: seen.bids };
-}
-
-/**
- * The bidding loop under both: bids or passes by turns on the pad, places won
- * players, until `result` shows; returns its text and the moves made. Also
- * plays the CPU draft boards of The Cut, /gauntlet and /playoff-run.
+ * The bidding loop under `playMatchSide`: bids or passes by turns on the pad,
+ * places won players, until `result` shows; returns its text and the moves
+ * made. Also plays the CPU draft boards of The Cut, /gauntlet and /playoff-run.
  */
 export async function playRounds(
   gm: { jp: JourneyPage },
@@ -319,6 +315,16 @@ export async function gamesOf(userId: string) {
   return (data ?? []) as { id: string; mode: string; user_won: boolean; series_result: string }[];
 }
 
+/** The player's own browser reads `path` (GET), signed with their session as the app signs it. */
+export async function getFromPage(jp: JourneyPage, path: string): Promise<{ status: number; json: unknown }> {
+  return jp.page.evaluate(async (path) => {
+    const key = Object.keys(localStorage).find((k) => /^sb-.*-auth-token$/.test(k));
+    const token = key ? (JSON.parse(localStorage.getItem(key)!) as { access_token: string }).access_token : "";
+    const res = await fetch(path, { headers: { authorization: `Bearer ${token}` } });
+    return { status: res.status, json: (await res.json()) as unknown };
+  }, path);
+}
+
 /**
  * A request the player's own browser sends, signed with their session as the
  * app signs it (the Supabase session in localStorage): for a move the screen
@@ -415,4 +421,92 @@ export async function championShown(jp: JourneyPage): Promise<string> {
   const name = jp.page.locator("xpath=//p[normalize-space()='Champion']/following-sibling::p[1]").first();
   await name.waitFor({ timeout: 60_000 });
   return (await name.innerText()).trim();
+}
+
+// ── The Cut between people (/group/<id>, mode "gauntlet") ───────────────
+
+/** More rounds than a small game of The Cut needs: past this, the seats are tying every round. */
+const CUT_MAX_ROUNDS = 8;
+
+/** The heading over a finished game of The Cut: "Last one standing", then the winner ("You!" for the winner themself). */
+const cutWinner = (page: Page) =>
+  page.locator("xpath=//p[normalize-space()='Last one standing']/following-sibling::h1[1]");
+
+/**
+ * Plays one seat of The Cut on the group page: each round they're still in,
+ * "Play round N", the draft against that round's CPU to "Round N locked in",
+ * then back to the standings; until they're cut or the game is over. Returns
+ * the rounds they played. Every GM in a round drafts the same pool against
+ * the same CPU, so two seats making the same moves tie every round and nobody
+ * is ever cut: give each seat a different `firstMove` (bids and passes
+ * alternate from it, as in `playMatchSide`). Fails on a page error, a screen with nothing to do
+ * for STUCK_MS in a draft, or no next round or result within MATCH_TIMEOUT_MS.
+ */
+export async function playCutSeat(gm: Gm, firstMove: "bid" | "pass", label: string): Promise<{ rounds: number }> {
+  const { page } = gm.jp;
+  const play = page.getByRole("button", { name: /(Play|Resume) round \d+$/ });
+  const cut = page.getByRole("heading", { level: 1, name: /^You were cut · / });
+  const over = cutWinner(page);
+  let rounds = 0;
+  for (;;) {
+    try {
+      // Between rounds the others may still be drafting: as long as a whole round may take.
+      await play.or(cut).or(over).first().waitFor({ timeout: MATCH_TIMEOUT_MS });
+    } catch {
+      throw new Error(
+        `${label}: no round to play and no result after ${rounds} rounds.\n--- page ---\n${(await bodyText(page)).slice(0, 900)}`,
+      );
+    }
+    assertNoPageErrors(gm.jp, label);
+    if ((await visible(over)) || (await visible(cut))) return { rounds };
+    if (rounds >= CUT_MAX_ROUNDS)
+      throw new Error(`${label}: still playing after ${rounds} rounds (every round a tie?).`);
+    const round = Number(((await play.innerText()).match(/(\d+)$/) ?? [])[1]);
+    await play.click();
+    await playRounds(
+      gm,
+      firstMove,
+      `${label} round ${round}`,
+      page.getByText(`Round ${round} locked in`, { exact: true }),
+    );
+    rounds++;
+    await page.getByRole("button", { name: "Standings", exact: true }).click();
+  }
+}
+
+/** The winner a finished game of The Cut shows on this page ("You!" for the winner themself). */
+export async function cutWinnerShown(jp: JourneyPage, label: string): Promise<string> {
+  const h = cutWinner(jp.page);
+  await h.waitFor({ timeout: 120_000 }).catch(async (e: Error) => {
+    throw new Error(
+      `${label}: The Cut never finished.\n--- page ---\n${(await bodyText(jp.page)).slice(0, 900)}\n${e.message}`,
+    );
+  });
+  return (await h.innerText()).trim();
+}
+
+/**
+ * The Cut's standings as this page shows them, best first: "<place> <name>"
+ * per row, with the viewer's own row ("You") under `ownName` and a CPU seat's
+ * "CPU" tag dropped (src/components/group/GroupGauntlet.tsx Hub).
+ */
+export async function cutStandingsShown(jp: JourneyPage, ownName: string | null): Promise<string[]> {
+  const rows = jp.page.getByRole("listitem").filter({ has: jp.page.getByLabel("Team score by round") });
+  await rows.first().waitFor();
+  const out: string[] = [];
+  for (let i = 0; i < (await rows.count()); i++) {
+    const spans = rows.nth(i).locator("div").first().locator(":scope > span");
+    const place = (await spans.nth(0).innerText()).trim();
+    // The name is the span's own text; a CPU seat's "CPU" tag is a nested span.
+    const name = (
+      await spans.nth(1).evaluate((el) =>
+        Array.from(el.childNodes)
+          .filter((n) => n.nodeType === Node.TEXT_NODE)
+          .map((n) => n.textContent)
+          .join(""),
+      )
+    ).trim();
+    out.push(`${place} ${name === "You" && ownName ? ownName : name}`);
+  }
+  return out;
 }

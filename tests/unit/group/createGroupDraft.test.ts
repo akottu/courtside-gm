@@ -6,7 +6,7 @@ import { test } from "node:test";
 import { createGroupDraft } from "@/domain/pvp/groupDraft";
 import { withSeed } from "@/domain/rng";
 import { ROSTER_SIZE, STARTING_BUDGET, type CategoryId } from "@/domain/types";
-import { members, PLAYERS } from "../../helpers/pvp";
+import { members, PLAYERS, poolTooSmall } from "../../helpers/pvp";
 
 const create = (seed: string, category: string, n: number) =>
   withSeed(seed, () => createGroupDraft(category as CategoryId, PLAYERS, members(n)));
@@ -47,8 +47,9 @@ test("the same seed makes the same draft (the server can rebuild it)", () => {
 // ── Sad ─────────────────────────────────────────────────────────────
 
 test("a game type too small for the group is refused: not enough players", () => {
-  assert.throws(() => create("create-small", "space-jam-2", 3), {
-    message: "Not enough players in this game type for 3 GMs.",
+  const { pool, seats } = poolTooSmall();
+  assert.throws(() => create("create-small", pool, seats), {
+    message: `Not enough players in this game type for ${seats} GMs.`,
   });
 });
 

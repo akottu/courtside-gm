@@ -32,10 +32,7 @@ export default function OnlinePage() {
           <OpenGames />
           <section aria-labelledby="groups-h" className="flex flex-col gap-2.5">
             <SectionLabel id="groups-h">Group games · start the moment they fill</SectionLabel>
-            <div className="grid gap-3 md:grid-cols-2">
-              <LobbyCard mode="gauntlet" />
-              <LobbyCard mode="playoff-run" />
-            </div>
+            <LobbyCard mode="gauntlet" />
           </section>
         </div>
         <div className="flex min-w-0 flex-col gap-4 lg:flex-1">

@@ -1,8 +1,10 @@
 // The hourly rating pay (ratingPayments): who the cron pays for this hour, across every mode's board,
-// with a ledger ref that makes it one payment per person, mode and hour.
+// with a ledger ref that makes it one payment per person, mode and hour. Gauntlet and Playoff Run are
+// paid by their own boards (streaks and titles, src/domain/progression/modeBoards), passed in ranked.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { RATING_HOURLY, ratingPayments } from "@/domain/progression/ratingPay";
+import { GAUNTLET_STREAK_BOARD, PLAYOFF_RUNS_BOARD } from "@/domain/progression/modeBoards";
+import { RATING_HOURLY, RATING_PAY_PLACES, ratingPayments } from "@/domain/progression/ratingPay";
 import { standing } from "../../helpers/progression";
 
 const NOW = new Date("2026-12-01T06:40:00Z");
@@ -32,6 +34,30 @@ test("any time within the same UTC hour gives the same refs (so a second run pay
   assert.deepEqual(refs("2026-12-01T06:00:00Z"), refs("2026-12-01T06:59:59.999Z"));
 });
 
+test("the Gauntlet streak and Playoff Run title boards are paid by place, each with its own board@hour ref", () => {
+  const pay = ratingPayments([], NOW, [
+    { board: GAUNTLET_STREAK_BOARD, userIds: ["a", "b"] },
+    { board: PLAYOFF_RUNS_BOARD, userIds: ["y"] },
+  ]);
+  assert.deepEqual(
+    pay.map((p) => [p.userId, p.format, p.place, p.amount, p.ref]),
+    [
+      ["a", "gauntlet-streak", 1, RATING_HOURLY.other[0], "gauntlet-streak@2026-12-01T06"],
+      ["b", "gauntlet-streak", 2, RATING_HOURLY.other[1], "gauntlet-streak@2026-12-01T06"],
+      ["y", "playoff-runs", 1, RATING_HOURLY.other[0], "playoff-runs@2026-12-01T06"],
+    ],
+  );
+});
+
+test(`a ranked board longer than ${RATING_PAY_PLACES} pays only its top ${RATING_PAY_PLACES}`, () => {
+  const ids = Array.from({ length: RATING_PAY_PLACES + 3 }, (_, i) => `gm${i}`);
+  const pay = ratingPayments([], NOW, [{ board: GAUNTLET_STREAK_BOARD, userIds: ids }]);
+  assert.deepEqual(
+    pay.map((p) => p.userId),
+    ids.slice(0, RATING_PAY_PLACES),
+  );
+});
+
 // ── Sad ──────────────────────────────────────────────────────────────
 
 test("the next hour gets new refs, so it is paid again", () => {
@@ -46,6 +72,14 @@ test("with nobody qualified on any board, nobody is paid", () => {
   assert.deepEqual(ratingPayments([], NOW), []);
 });
 
+test("a Playoff Run rating isn't paid: the run's title board is what pays, so nobody is paid twice for it", () => {
+  assert.deepEqual(ratingPayments([standing("playoff-run", 2500, RECENT, 10, "a")], NOW), []);
+});
+
+test("a Perfect Team puzzle rating isn't paid (a puzzle's answer can be worked out in the browser)", () => {
+  assert.deepEqual(ratingPayments([standing("perfect-team", 2500, RECENT, 10, "a")], NOW), []);
+});
+
 // ── Invalid input ────────────────────────────────────────────────────
 
 test("rows for a mode that has no rating board are not paid", () => {
@@ -54,4 +88,8 @@ test("rows for a mode that has no rating board are not paid", () => {
 
 test("an invalid time is refused with a RangeError rather than paying under a made-up hour", () => {
   assert.throws(() => ratingPayments([standing("standard", 1500, RECENT)], new Date("nope")), RangeError);
+});
+
+test("a ranked board that isn't one of the paid boards pays nobody", () => {
+  assert.deepEqual(ratingPayments([], NOW, [{ board: "made-up", userIds: ["z"] }]), []);
 });

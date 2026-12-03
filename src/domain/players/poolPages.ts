@@ -9,7 +9,16 @@ import { getPoolCondition, getPoolCost, poolDisplayInfo } from "@/domain/progres
 import type { Player } from "@/domain/types";
 import { COINS } from "@/domain/progression/coins";
 
-const SKIP_GROUPS = new Set(["Movies", "Fictional"]);
+const SKIP_POOLS = new Set([
+  "space-jam",
+  "space-jam-2",
+  "uncle-drew",
+  "like-mike",
+  "hustle",
+  "blue-chips",
+  "fictional-legends",
+  "rappers",
+]);
 
 export interface PoolPage {
   id: string;
@@ -29,9 +38,8 @@ export function poolPages(): PoolPage[] {
   const out: PoolPage[] = [];
   const seen = new Set<string>();
   for (const g of POOL_GROUPS) {
-    if (SKIP_GROUPS.has(g.label)) continue;
     for (const id of g.pools) {
-      if (seen.has(id) || !isValidPoolId(id)) continue;
+      if (SKIP_POOLS.has(id) || seen.has(id) || !isValidPoolId(id)) continue;
       const players = getPool(id);
       if (!realOnly(players)) continue;
       seen.add(id);

@@ -387,7 +387,10 @@ function resolveBids(state: DraftState, userAction: BidAction, cpuAction: BidAct
   let tieCounts = state.tieCounts;
   let amountPaid = 0;
 
-  if (userPassed && cpuPassed) {
+  if (userPassed && cpuPassed && brokeSide(state)) {
+    // The side with money passed on him, so he's the broke side's (it can't refuse).
+    winner = brokeSide(state)!;
+  } else if (userPassed && cpuPassed) {
     // Neither side wants this player right now — a deadlock exactly like a
     // tied bid, so it follows the same rule: back of the queue, and forced
     // to a coin flip if the same deadlock happens again (so the draft can
@@ -407,6 +410,11 @@ function resolveBids(state: DraftState, userAction: BidAction, cpuAction: BidAct
   } else if (cpuPassed) {
     winner = "user";
     amountPaid = userBid;
+  } else if (userBid === 0 && cpuBid === 0 && brokeSide(state)) {
+    // One side is out of money: it has no say. The side with money decides,
+    // so its $0 bid takes him (a pass would have left him to the broke side).
+    winner = brokeSide(state) === "user" ? "cpu" : "user";
+    amountPaid = 0;
   } else if (userBid === cpuBid) {
     // Includes $0/$0 — a genuine tie, not an automatic pass, since both
     // sides were still willing to take the player for free.
@@ -625,7 +633,7 @@ function drawNextPlayer(state: DraftState): DraftState {
       pendingEntry: null,
       placementOptions: null,
       autoAward: null,
-      nomination: { ...state.nomination, by: null, hold },
+      nomination: { ...state.nomination, next: nominatorAfter(state, state.nomination.next), by: null, hold },
     };
   }
 
@@ -640,6 +648,24 @@ function drawNextPlayer(state: DraftState): DraftState {
     placementOptions: null,
     autoAward: null,
   };
+}
+
+/**
+ * The side that's out of money while the other still has some, if one is.
+ * A broke side has no say in any mode: it can't bid (it bids $0 for it), it
+ * never nominates, and the side with money takes whoever it wants, the rest
+ * filling the broke side's open spots.
+ */
+export function brokeSide(state: Pick<DraftState, "userBudget" | "cpuBudget">): Side | null {
+  const userBroke = state.userBudget <= 0;
+  const cpuBroke = state.cpuBudget <= 0;
+  if (userBroke === cpuBroke) return null;
+  return userBroke ? "user" : "cpu";
+}
+
+/** Who nominates next: `next` by turn, unless that side is out of money and the other isn't. */
+function nominatorAfter(state: DraftState, next: Side): Side {
+  return brokeSide(state) === next ? (next === "user" ? "cpu" : "user") : next;
 }
 
 // ── Nomination mode ────────────────────────────────────────────────

@@ -69,11 +69,26 @@ describe("gauntlet_play", { concurrency: true }, () => {
     const midway = withSeed(cutRoundSeed(cut.seed, 1), () => applyGauntletMove(fresh, { pass: true })).at(-1)!;
     await openCutRun(cut.id, cut.host.id, 1, midway, 2);
     const res = await play(cut.id, cut.host);
-    assert.deepEqual(await res.json(), { round: 1, draft: midway, version: 2 });
+    assert.deepEqual(await res.json(), { round: 1, draft: midway, version: 2, seed: cutRoundSeed(cut.seed, 1) });
     assert.deepEqual(await cutRunOf(cut.id, cut.host.id), { round: 1, draft: midway, version: 2 });
   });
 
+  test("against CPUs only, the GM also gets the round's seed, so the browser can play each move at once", async () => {
+    const cut = await cutWith({ others: [cpuSeat(1, "rookie"), cpuSeat(2, "legend")] });
+    const res = await play(cut.id, cut.host);
+    assert.equal(res.status, 200);
+    const draft = cutRoundDraft(cut.seed, 1, cut.gauntlet.rounds[0]);
+    assert.deepEqual(await res.json(), { round: 1, draft, version: 1, seed: cutRoundSeed(cut.seed, 1) });
+  });
+
   // ── Sad path: valid request, not allowed ────────────────────────────────────
+
+  test("with another person at the table, the round's seed is never sent (it would show the CPUs' bids)", async () => {
+    const cut = await cutWith({ others: [await playerSeat("Second"), cpuSeat()] });
+    const res = await play(cut.id, cut.host);
+    assert.equal(res.status, 200);
+    assert.ok(!("seed" in (await res.json())), "no seed in the answer");
+  });
 
   test("a player who isn't in the game can't open a round (403) and no run is kept for them", async () => {
     const cut = await cutWith({ others: [cpuSeat()] });

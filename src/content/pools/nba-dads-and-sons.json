@@ -1,32 +1,87 @@
 [
   {
-    "entryId": "lebron-james-cavaliers-nba-dads-and-sons",
+    "entryId": "lebron-james-heat-2013-nba-dads-and-sons",
     "playerId": 2,
     "name": "LeBron James",
-    "number": 23,
+    "number": 6,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Cavaliers",
+      "Lakers",
+      "76ers"
+    ],
+    "rating": 99,
+    "accolades": [
+      "4x MVP",
+      "2x Champion",
+      "2x Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 2003,
+    "season": 2013
+  },
+  {
+    "entryId": "lebron-james-heat-2012-nba-dads-and-sons",
+    "playerId": 2,
+    "name": "LeBron James",
+    "number": 6,
     "positions": [
       "SF",
       "PF",
       "PG"
     ],
     "era": "2000s-2020s",
-    "team": "Cavaliers",
+    "team": "Heat",
     "teams": [
-      "Cavaliers",
       "Heat",
-      "Lakers"
+      "Cavaliers",
+      "Lakers",
+      "76ers"
     ],
-    "rating": 98,
+    "rating": 99,
     "accolades": [
-      "4x MVP",
-      "4x Champion",
-      "All-Time Leading Scorer"
+      "3x MVP",
+      "Champion",
+      "Finals MVP"
     ],
     "country": "USA",
-    "rings": 4
+    "rings": 1,
+    "draftYear": 2003,
+    "season": 2012
   },
   {
-    "entryId": "stephen-curry-warriors-nba-dads-and-sons",
+    "entryId": "kobe-bryant-lakers-2009-nba-dads-and-sons",
+    "playerId": 12,
+    "name": "Kobe Bryant",
+    "number": 24,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 97,
+    "accolades": [
+      "MVP",
+      "4x Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 4,
+    "draftYear": null,
+    "season": 2009
+  },
+  {
+    "entryId": "stephen-curry-warriors-2015-nba-dads-and-sons",
     "playerId": 17,
     "name": "Stephen Curry",
     "number": 30,
@@ -38,150 +93,44 @@
     "teams": [
       "Warriors"
     ],
-    "rating": 93,
+    "rating": 97,
     "accolades": [
-      "4x Champion",
-      "2x MVP",
-      "Greatest Shooter Ever"
+      "MVP",
+      "Champion",
+      "2x All-NBA"
     ],
     "country": "USA",
-    "rings": 4
+    "rings": 1,
+    "draftYear": null,
+    "season": 2015
   },
   {
-    "entryId": "klay-thompson-warriors-nba-dads-and-sons",
-    "playerId": 63,
-    "name": "Klay Thompson",
-    "number": 11,
+    "entryId": "kobe-bryant-lakers-2010-nba-dads-and-sons",
+    "playerId": 12,
+    "name": "Kobe Bryant",
+    "number": 24,
     "positions": [
-      "SG"
+      "SG",
+      "SF"
     ],
-    "era": "2010s-2020s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors",
-      "Mavericks"
-    ],
-    "rating": 83,
-    "accolades": [
-      "4x Champion",
-      "Splash Brother"
-    ],
-    "country": "USA",
-    "rings": 4
-  },
-  {
-    "entryId": "tim-hardaway-warriors-nba-dads-and-sons",
-    "playerId": 83,
-    "name": "Tim Hardaway",
-    "number": 10,
-    "positions": [
-      "PG"
-    ],
-    "era": "1980s-1990s",
-    "team": "Warriors",
-    "teams": [
-      "Warriors",
-      "Heat"
-    ],
-    "rating": 82,
-    "accolades": [
-      "5x All-Star",
-      "Killer Crossover"
-    ],
-    "country": "USA",
-    "rings": 0
-  },
-  {
-    "entryId": "gary-payton-supersonics-nba-dads-and-sons",
-    "playerId": 59,
-    "name": "Gary Payton",
-    "number": 20,
-    "positions": [
-      "PG"
-    ],
-    "era": "1990s-2000s",
-    "team": "SuperSonics",
-    "teams": [
-      "SuperSonics"
-    ],
-    "rating": 85,
-    "accolades": [
-      "Defensive POY",
-      "The Glove"
-    ],
-    "country": "USA",
-    "rings": 1
-  },
-  {
-    "entryId": "patrick-ewing-knicks-nba-dads-and-sons",
-    "playerId": 30,
-    "name": "Patrick Ewing",
-    "number": 33,
-    "positions": [
-      "C"
-    ],
-    "era": "1980s-1990s",
-    "team": "Knicks",
-    "teams": [
-      "Knicks"
-    ],
-    "rating": 88,
-    "accolades": [
-      "11x All-Star",
-      "Rookie of the Year"
-    ],
-    "country": "Jamaica",
-    "rings": 0
-  },
-  {
-    "entryId": "larry-nance-suns-nba-dads-and-sons",
-    "playerId": 432,
-    "name": "Larry Nance",
-    "number": 22,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "1980s-1990s",
-    "team": "Suns",
-    "teams": [
-      "Suns",
-      "Cavaliers"
-    ],
-    "rating": 80,
-    "accolades": [
-      "3x All-Star",
-      "First Dunk Champion",
-      "All-Defensive"
-    ],
-    "country": "USA",
-    "rings": 0
-  },
-  {
-    "entryId": "larry-nance-jr-lakers-nba-dads-and-sons",
-    "playerId": 201,
-    "name": "Larry Nance Jr.",
-    "number": 22,
-    "positions": [
-      "PF"
-    ],
-    "era": "2010s-2020s",
+    "era": "1990s-2010s",
     "team": "Lakers",
     "teams": [
-      "Lakers",
-      "Cavaliers",
-      "Pelicans",
-      "Hawks"
+      "Lakers"
     ],
-    "rating": 76,
+    "rating": 96,
     "accolades": [
-      "Athletic Big"
+      "MVP",
+      "5x Champion",
+      "2x Finals MVP"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 5,
+    "draftYear": null,
+    "season": 2010
   },
   {
-    "entryId": "rick-barry-warriors-nba-dads-and-sons",
+    "entryId": "rick-barry-warriors-1975-nba-dads-and-sons",
     "playerId": 94,
     "name": "Rick Barry",
     "number": 24,
@@ -192,46 +141,1030 @@
     "team": "Warriors",
     "teams": [
       "Warriors",
-      "Nets"
+      "Oaks",
+      "Capitols",
+      "Nets",
+      "Rockets"
     ],
-    "rating": 85,
+    "rating": 96,
     "accolades": [
+      "2x Champion",
+      "Finals MVP",
+      "Scoring Champ"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1975
+  },
+  {
+    "entryId": "stephen-curry-warriors-2016-nba-dads-and-sons",
+    "playerId": 17,
+    "name": "Stephen Curry",
+    "number": 30,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 96,
+    "accolades": [
+      "2x MVP",
+      "Champion",
+      "Scoring Champ"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2016
+  },
+  {
+    "entryId": "bill-walton-trail-blazers-1977-nba-dads-and-sons",
+    "playerId": 184,
+    "name": "Bill Walton",
+    "number": 32,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Clippers",
+      "Celtics"
+    ],
+    "rating": 95,
+    "accolades": [
+      "Champion",
+      "Finals MVP",
+      "All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1977
+  },
+  {
+    "entryId": "scottie-pippen-bulls-1996-nba-dads-and-sons",
+    "playerId": 28,
+    "name": "Scottie Pippen",
+    "number": 33,
+    "positions": [
+      "SF",
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Rockets",
+      "Trail Blazers"
+    ],
+    "rating": 95,
+    "accolades": [
+      "4x Champion",
+      "5x All-NBA",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 4,
+    "draftYear": null,
+    "season": 1996
+  },
+  {
+    "entryId": "bill-walton-trail-blazers-1978-nba-dads-and-sons",
+    "playerId": 184,
+    "name": "Bill Walton",
+    "number": 32,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s-1980s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Clippers",
+      "Celtics"
+    ],
+    "rating": 94,
+    "accolades": [
+      "MVP",
       "Champion",
       "Finals MVP"
     ],
     "country": "USA",
-    "rings": 1
+    "rings": 1,
+    "draftYear": null,
+    "season": 1978
   },
   {
-    "entryId": "brent-barry-clippers-nba-dads-and-sons",
-    "playerId": 492,
-    "name": "Brent Barry",
-    "number": 17,
+    "entryId": "gary-payton-supersonics-2000-nba-dads-and-sons",
+    "playerId": 59,
+    "name": "Gary Payton",
+    "number": 20,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Lakers",
+      "Celtics",
+      "Heat"
+    ],
+    "rating": 93,
+    "accolades": [
+      "DPOY",
+      "7x All-NBA",
+      "6x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2000
+  },
+  {
+    "entryId": "gary-payton-supersonics-1998-nba-dads-and-sons",
+    "playerId": 59,
+    "name": "Gary Payton",
+    "number": 20,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Lakers",
+      "Celtics",
+      "Heat"
+    ],
+    "rating": 93,
+    "accolades": [
+      "DPOY",
+      "5x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1998
+  },
+  {
+    "entryId": "scottie-pippen-bulls-1995-nba-dads-and-sons",
+    "playerId": 28,
+    "name": "Scottie Pippen",
+    "number": 33,
+    "positions": [
+      "SF",
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Rockets",
+      "Trail Blazers"
+    ],
+    "rating": 93,
+    "accolades": [
+      "3x Champion",
+      "4x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1995
+  },
+  {
+    "entryId": "george-mikan-lakers-1951-nba-dads-and-sons",
+    "playerId": 40,
+    "name": "George Mikan",
+    "number": 99,
+    "positions": [
+      "C"
+    ],
+    "era": "1940s-1950s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 92,
+    "accolades": [
+      "2x Champion",
+      "3x Scoring Champ",
+      "3x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1951
+  },
+  {
+    "entryId": "jalen-brunson-knicks-2026-nba-dads-and-sons",
+    "playerId": 177,
+    "name": "Jalen Brunson",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Mavericks"
+    ],
+    "rating": 92,
+    "accolades": [
+      "Champion",
+      "Finals MVP",
+      "3x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "john-stockton-jazz-1996-nba-dads-and-sons",
+    "playerId": 23,
+    "name": "John Stockton",
+    "number": 12,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz"
+    ],
+    "rating": 92,
+    "accolades": [
+      "9x All-NBA",
+      "8x All-Star",
+      "4x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1996
+  },
+  {
+    "entryId": "john-stockton-jazz-1995-nba-dads-and-sons",
+    "playerId": 23,
+    "name": "John Stockton",
+    "number": 12,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz"
+    ],
+    "rating": 92,
+    "accolades": [
+      "8x All-NBA",
+      "7x All-Star",
+      "4x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1995
+  },
+  {
+    "entryId": "george-mikan-lakers-1954-nba-dads-and-sons",
+    "playerId": 40,
+    "name": "George Mikan",
+    "number": 99,
+    "positions": [
+      "C"
+    ],
+    "era": "1940s-1950s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "5x Champion",
+      "3x Scoring Champ",
+      "6x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 5,
+    "draftYear": null,
+    "season": 1954
+  },
+  {
+    "entryId": "jalen-brunson-knicks-2024-nba-dads-and-sons",
+    "playerId": 177,
+    "name": "Jalen Brunson",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Mavericks"
+    ],
+    "rating": 91,
+    "accolades": [
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2024
+  },
+  {
+    "entryId": "kevin-love-timberwolves-2014-nba-dads-and-sons",
+    "playerId": 187,
+    "name": "Kevin Love",
+    "number": 42,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2000s-2020s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Cavaliers",
+      "Heat",
+      "Jazz"
+    ],
+    "rating": 91,
+    "accolades": [
+      "2x All-NBA",
+      "Most Improved",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2014
+  },
+  {
+    "entryId": "patrick-ewing-knicks-1993-nba-dads-and-sons",
+    "playerId": 30,
+    "name": "Patrick Ewing",
+    "number": 33,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-2000s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "SuperSonics",
+      "Magic"
+    ],
+    "rating": 91,
+    "accolades": [
+      "6x All-NBA",
+      "Rookie of the Year",
+      "7x All-Star"
+    ],
+    "country": "Jamaica",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1993
+  },
+  {
+    "entryId": "patrick-ewing-knicks-1992-nba-dads-and-sons",
+    "playerId": 30,
+    "name": "Patrick Ewing",
+    "number": 33,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-2000s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "SuperSonics",
+      "Magic"
+    ],
+    "rating": 91,
+    "accolades": [
+      "5x All-NBA",
+      "Rookie of the Year",
+      "6x All-Star"
+    ],
+    "country": "Jamaica",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1992
+  },
+  {
+    "entryId": "tim-hardaway-heat-1998-nba-dads-and-sons",
+    "playerId": 83,
+    "name": "Tim Hardaway",
+    "number": 10,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Warriors",
+      "Mavericks",
+      "Pacers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "4x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1998
+  },
+  {
+    "entryId": "tim-hardaway-heat-1997-nba-dads-and-sons",
+    "playerId": 83,
+    "name": "Tim Hardaway",
+    "number": 10,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Warriors",
+      "Mavericks",
+      "Pacers"
+    ],
+    "rating": 91,
+    "accolades": [
+      "3x All-NBA",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1997
+  },
+  {
+    "entryId": "al-horford-celtics-2018-nba-dads-and-sons",
+    "playerId": 67,
+    "name": "Al Horford",
+    "number": 42,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2000s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Hawks",
+      "76ers",
+      "Thunder",
+      "Warriors"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "5x All-Star",
+      "All-Defense"
+    ],
+    "country": "Dominican Republic",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2018
+  },
+  {
+    "entryId": "devin-booker-suns-2023-nba-dads-and-sons",
+    "playerId": 165,
+    "name": "Devin Booker",
+    "number": 1,
     "positions": [
       "SG",
       "SF"
     ],
-    "era": "1990s-2000s",
-    "team": "Clippers",
+    "era": "2010s-2020s",
+    "team": "Suns",
     "teams": [
-      "Clippers",
-      "Heat",
-      "Bulls",
-      "SuperSonics",
-      "Spurs",
-      "Rockets"
+      "Suns"
     ],
-    "rating": 76,
+    "rating": 90,
     "accolades": [
-      "2x Champion",
-      "Dunk Champion (in sneakers)",
-      "Bones"
+      "All-NBA",
+      "3x All-Star"
     ],
     "country": "USA",
-    "rings": 2
+    "rings": 0,
+    "draftYear": null,
+    "season": 2023
   },
   {
-    "entryId": "arvydas-sabonis-trail blazers-nba-dads-and-sons",
+    "entryId": "devin-booker-suns-2022-nba-dads-and-sons",
+    "playerId": 165,
+    "name": "Devin Booker",
+    "number": 1,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Suns",
+    "teams": [
+      "Suns"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "doc-rivers-hawks-1988-nba-dads-and-sons",
+    "playerId": 4602,
+    "name": "Doc Rivers",
+    "number": 25,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Clippers",
+      "Knicks",
+      "Spurs"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1983,
+    "season": 1988
+  },
+  {
+    "entryId": "domantas-sabonis-kings-2023-nba-dads-and-sons",
+    "playerId": 109,
+    "name": "Domantas Sabonis",
+    "number": 10,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Thunder",
+      "Pacers"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "3x All-Star"
+    ],
+    "country": "Lithuania",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2023
+  },
+  {
+    "entryId": "kevin-love-timberwolves-2012-nba-dads-and-sons",
+    "playerId": 187,
+    "name": "Kevin Love",
+    "number": 42,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2000s-2020s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Cavaliers",
+      "Heat",
+      "Jazz"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-NBA",
+      "Most Improved",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2012
+  },
+  {
+    "entryId": "klay-thompson-warriors-2016-nba-dads-and-sons",
+    "playerId": 63,
+    "name": "Klay Thompson",
+    "number": 11,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Mavericks",
+      "Heat"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Champion",
+      "2x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2016
+  },
+  {
+    "entryId": "klay-thompson-warriors-2015-nba-dads-and-sons",
+    "playerId": 63,
+    "name": "Klay Thompson",
+    "number": 11,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Mavericks",
+      "Heat"
+    ],
+    "rating": 90,
+    "accolades": [
+      "Champion",
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2015
+  },
+  {
+    "entryId": "al-horford-celtics-2022-nba-dads-and-sons",
+    "playerId": 67,
+    "name": "Al Horford",
+    "number": 42,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Hawks",
+      "76ers",
+      "Thunder",
+      "Warriors"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA",
+      "5x All-Star",
+      "All-Defense"
+    ],
+    "country": "Dominican Republic",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "dolph-schayes-nationals-1958-nba-dads-and-sons",
+    "playerId": 268,
+    "name": "Dolph Schayes",
+    "number": 4,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1950s-1960s",
+    "team": "Nationals",
+    "teams": [
+      "Nationals",
+      "76ers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "9x All-NBA",
+      "8x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1958
+  },
+  {
+    "entryId": "dolph-schayes-nationals-1955-nba-dads-and-sons",
+    "playerId": 268,
+    "name": "Dolph Schayes",
+    "number": 4,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1950s-1960s",
+    "team": "Nationals",
+    "teams": [
+      "Nationals",
+      "76ers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Champion",
+      "6x All-NBA",
+      "5x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1955
+  },
+  {
+    "entryId": "domantas-sabonis-kings-2024-nba-dads-and-sons",
+    "playerId": 109,
+    "name": "Domantas Sabonis",
+    "number": 10,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Thunder",
+      "Pacers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x All-NBA",
+      "3x All-Star"
+    ],
+    "country": "Lithuania",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2024
+  },
+  {
+    "entryId": "glen-rice-hornets-1997-nba-dads-and-sons",
+    "playerId": 103,
+    "name": "Glen Rice",
+    "number": 41,
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Heat",
+      "Lakers",
+      "Knicks",
+      "Rockets",
+      "Clippers"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1997
+  },
+  {
+    "entryId": "jaren-jackson-jr-grizzlies-2023-nba-dads-and-sons",
+    "playerId": 280,
+    "name": "Jaren Jackson Jr.",
+    "number": 13,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Jazz"
+    ],
+    "rating": 89,
+    "accolades": [
+      "DPOY",
+      "All-Star",
+      "2x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2023
+  },
+  {
+    "entryId": "jim-paxson-trail-blazers-1983-nba-dads-and-sons",
+    "playerId": 4308,
+    "name": "Jim Paxson",
+    "number": 4,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Celtics"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1979,
+    "season": 1983
+  },
+  {
+    "entryId": "larry-nance-cavaliers-1993-nba-dads-and-sons",
+    "playerId": 432,
+    "name": "Larry Nance",
+    "number": 22,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Suns"
+    ],
+    "rating": 89,
+    "accolades": [
+      "3x All-Star",
+      "3x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1993
+  },
+  {
+    "entryId": "larry-nance-cavaliers-1992-nba-dads-and-sons",
+    "playerId": 432,
+    "name": "Larry Nance",
+    "number": 22,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Suns"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x All-Star",
+      "2x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1992
+  },
+  {
+    "entryId": "paul-pressey-bucks-1987-nba-dads-and-sons",
+    "playerId": 4442,
+    "name": "Paul Pressey",
+    "number": 25,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Spurs",
+      "Warriors"
+    ],
+    "rating": 89,
+    "accolades": [
+      "3x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1982,
+    "season": 1987
+  },
+  {
+    "entryId": "paul-pressey-bucks-1986-nba-dads-and-sons",
+    "playerId": 4442,
+    "name": "Paul Pressey",
+    "number": 25,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Spurs",
+      "Warriors"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1982,
+    "season": 1986
+  },
+  {
+    "entryId": "pete-maravich-jazz-1977-nba-dads-and-sons",
+    "playerId": 93,
+    "name": "Pete Maravich",
+    "number": 7,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Hawks",
+      "Celtics"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Scoring Champ",
+      "3x All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1977
+  },
+  {
+    "entryId": "ron-harper-cavaliers-1989-nba-dads-and-sons",
+    "playerId": 640,
+    "name": "Ron Harper",
+    "number": 4,
+    "positions": [
+      "SG",
+      "SF",
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Clippers",
+      "Bulls",
+      "Lakers"
+    ],
+    "rating": 89,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1989
+  },
+  {
+    "entryId": "arvydas-sabonis-trail-blazers-1998-nba-dads-and-sons",
     "playerId": 357,
     "name": "Arvydas Sabonis",
     "number": 11,
@@ -243,57 +1176,6528 @@
     "teams": [
       "Trail Blazers"
     ],
-    "rating": 82,
-    "accolades": [
-      "Olympic Gold",
-      "Euroleague MVP"
-    ],
+    "rating": 88,
+    "accolades": [],
     "country": "Lithuania",
-    "rings": 0
+    "rings": 0,
+    "draftYear": null,
+    "season": 1998
   },
   {
-    "entryId": "domantas-sabonis-pacers-nba-dads-and-sons",
-    "playerId": 109,
-    "name": "Domantas Sabonis",
-    "number": 11,
+    "entryId": "danny-manning-clippers-1992-nba-dads-and-sons",
+    "playerId": 431,
+    "name": "Danny Manning",
+    "number": 5,
     "positions": [
       "PF",
-      "C"
+      "SF"
     ],
-    "era": "2010s-2020s",
-    "team": "Pacers",
+    "era": "1980s-2000s",
+    "team": "Clippers",
     "teams": [
-      "Pacers",
-      "Kings"
+      "Clippers",
+      "Suns",
+      "Bucks",
+      "Jazz",
+      "Mavericks",
+      "Pistons"
     ],
-    "rating": 84,
-    "accolades": [
-      "4x All-Star"
-    ],
-    "country": "Lithuania",
-    "rings": 0
+    "rating": 88,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1992
   },
   {
-    "entryId": "bill-walton-trail blazers-nba-dads-and-sons",
-    "playerId": 184,
-    "name": "Bill Walton",
-    "number": 32,
+    "entryId": "darius-garland-cavaliers-2022-nba-dads-and-sons",
+    "playerId": 276,
+    "name": "Darius Garland",
+    "number": 10,
     "positions": [
-      "C"
+      "PG"
     ],
-    "era": "1970s-1980s",
+    "era": "2020s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Clippers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "doc-rivers-hawks-1989-nba-dads-and-sons",
+    "playerId": 4602,
+    "name": "Doc Rivers",
+    "number": 25,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Clippers",
+      "Knicks",
+      "Spurs"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1983,
+    "season": 1989
+  },
+  {
+    "entryId": "glen-rice-heat-1995-nba-dads-and-sons",
+    "playerId": 103,
+    "name": "Glen Rice",
+    "number": 41,
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Hornets",
+      "Lakers",
+      "Knicks",
+      "Rockets",
+      "Clippers"
+    ],
+    "rating": 88,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1995
+  },
+  {
+    "entryId": "jaren-jackson-jr-grizzlies-2025-nba-dads-and-sons",
+    "playerId": 280,
+    "name": "Jaren Jackson Jr.",
+    "number": 13,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Jazz"
+    ],
+    "rating": 88,
+    "accolades": [
+      "DPOY",
+      "2x All-Star",
+      "3x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2025
+  },
+  {
+    "entryId": "jim-paxson-trail-blazers-1984-nba-dads-and-sons",
+    "playerId": 4308,
+    "name": "Jim Paxson",
+    "number": 4,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
     "team": "Trail Blazers",
     "teams": [
       "Trail Blazers",
       "Celtics"
     ],
-    "rating": 84,
+    "rating": 88,
     "accolades": [
-      "MVP",
-      "Champion",
-      "6th Man of the Year"
+      "All-NBA",
+      "2x All-Star"
     ],
     "country": "USA",
-    "rings": 2
+    "rings": 0,
+    "draftYear": 1979,
+    "season": 1984
+  },
+  {
+    "entryId": "kenyon-martin-nets-2004-nba-dads-and-sons",
+    "playerId": 484,
+    "name": "Kenyon Martin",
+    "number": 6,
+    "positions": [
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Nuggets",
+      "Clippers",
+      "Knicks",
+      "Bucks"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2004
+  },
+  {
+    "entryId": "kiki-vandeweghe-nuggets-1984-nba-dads-and-sons",
+    "playerId": 5366,
+    "name": "Kiki Vandeweghe",
+    "number": 55,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Trail Blazers",
+      "Knicks",
+      "Clippers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1980,
+    "season": 1984
+  },
+  {
+    "entryId": "kiki-vandeweghe-nuggets-1983-nba-dads-and-sons",
+    "playerId": 5366,
+    "name": "Kiki Vandeweghe",
+    "number": 55,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Trail Blazers",
+      "Knicks",
+      "Clippers"
+    ],
+    "rating": 88,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1980,
+    "season": 1983
+  },
+  {
+    "entryId": "mike-bibby-kings-2004-nba-dads-and-sons",
+    "playerId": 136,
+    "name": "Mike Bibby",
+    "number": 10,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Grizzlies",
+      "Hawks",
+      "Knicks"
+    ],
+    "rating": 88,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2004
+  },
+  {
+    "entryId": "pete-maravich-jazz-1976-nba-dads-and-sons",
+    "playerId": 93,
+    "name": "Pete Maravich",
+    "number": 7,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Hawks",
+      "Celtics"
+    ],
+    "rating": 88,
+    "accolades": [
+      "2x All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1976
+  },
+  {
+    "entryId": "arvydas-sabonis-trail-blazers-2000-nba-dads-and-sons",
+    "playerId": 357,
+    "name": "Arvydas Sabonis",
+    "number": 11,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers"
+    ],
+    "rating": 87,
+    "accolades": [],
+    "country": "Lithuania",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2000
+  },
+  {
+    "entryId": "danny-manning-clippers-1993-nba-dads-and-sons",
+    "playerId": 431,
+    "name": "Danny Manning",
+    "number": 5,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Suns",
+      "Bucks",
+      "Jazz",
+      "Mavericks",
+      "Pistons"
+    ],
+    "rating": 87,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1993
+  },
+  {
+    "entryId": "darius-garland-cavaliers-2025-nba-dads-and-sons",
+    "playerId": 276,
+    "name": "Darius Garland",
+    "number": 10,
+    "positions": [
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Clippers"
+    ],
+    "rating": 87,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2025
+  },
+  {
+    "entryId": "jae-crowder-celtics-2017-nba-dads-and-sons",
+    "playerId": 1894,
+    "name": "Jae Crowder",
+    "number": 99,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Mavericks",
+      "Cavaliers",
+      "Jazz",
+      "Grizzlies",
+      "Suns",
+      "Bucks",
+      "Kings"
+    ],
+    "rating": 87,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2012,
+    "season": 2017
+  },
+  {
+    "entryId": "mike-bibby-kings-2005-nba-dads-and-sons",
+    "playerId": 136,
+    "name": "Mike Bibby",
+    "number": 10,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Grizzlies",
+      "Hawks",
+      "Knicks"
+    ],
+    "rating": 87,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2005
+  },
+  {
+    "entryId": "mychal-thompson-trail-blazers-1984-nba-dads-and-sons",
+    "playerId": 5241,
+    "name": "Mychal Thompson",
+    "number": 43,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1970s-1990s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Spurs",
+      "Lakers"
+    ],
+    "rating": 87,
+    "accolades": [],
+    "country": "Bahamas",
+    "rings": 0,
+    "draftYear": 1978,
+    "season": 1984
+  },
+  {
+    "entryId": "mychal-thompson-trail-blazers-1982-nba-dads-and-sons",
+    "playerId": 5241,
+    "name": "Mychal Thompson",
+    "number": 43,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1970s-1990s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Spurs",
+      "Lakers"
+    ],
+    "rating": 87,
+    "accolades": [],
+    "country": "Bahamas",
+    "rings": 0,
+    "draftYear": 1978,
+    "season": 1982
+  },
+  {
+    "entryId": "wesley-matthews-trail-blazers-2015-nba-dads-and-sons",
+    "playerId": 3718,
+    "name": "Wesley Matthews",
+    "number": 2,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Jazz",
+      "Mavericks",
+      "Bucks",
+      "Lakers",
+      "Hawks"
+    ],
+    "rating": 87,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2015
+  },
+  {
+    "entryId": "andrew-wiggins-warriors-2022-nba-dads-and-sons",
+    "playerId": 284,
+    "name": "Andrew Wiggins",
+    "number": 22,
+    "positions": [
+      "SF",
+      "PF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Timberwolves",
+      "Heat"
+    ],
+    "rating": 86,
+    "accolades": [
+      "Champion",
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "Canada",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "brent-barry-supersonics-2002-nba-dads-and-sons",
+    "playerId": 492,
+    "name": "Brent Barry",
+    "number": 31,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Clippers",
+      "Bulls",
+      "Spurs",
+      "Rockets"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2002
+  },
+  {
+    "entryId": "dale-davis-pacers-2000-nba-dads-and-sons",
+    "playerId": 482,
+    "name": "Dale Davis",
+    "number": 32,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Trail Blazers",
+      "Pistons"
+    ],
+    "rating": 86,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2000
+  },
+  {
+    "entryId": "glenn-robinson-bucks-1999-nba-dads-and-sons",
+    "playerId": 4629,
+    "name": "Glenn Robinson",
+    "number": 13,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Hawks",
+      "76ers",
+      "Spurs"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1994,
+    "season": 1999
+  },
+  {
+    "entryId": "jason-richardson-suns-2010-nba-dads-and-sons",
+    "playerId": 382,
+    "name": "Jason Richardson",
+    "number": 23,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Warriors",
+      "Bobcats",
+      "Magic",
+      "76ers"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2010
+  },
+  {
+    "entryId": "jason-richardson-warriors-2006-nba-dads-and-sons",
+    "playerId": 382,
+    "name": "Jason Richardson",
+    "number": 23,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Bobcats",
+      "Suns",
+      "Magic",
+      "76ers"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2006
+  },
+  {
+    "entryId": "john-lucas-bucks-1987-nba-dads-and-sons",
+    "playerId": 3592,
+    "name": "John Lucas",
+    "number": 10,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1990s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Rockets",
+      "Warriors",
+      "Bullets",
+      "Spurs",
+      "SuperSonics"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1976,
+    "season": 1987
+  },
+  {
+    "entryId": "kenyon-martin-nets-2003-nba-dads-and-sons",
+    "playerId": 484,
+    "name": "Kenyon Martin",
+    "number": 6,
+    "positions": [
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Nuggets",
+      "Clippers",
+      "Knicks",
+      "Bucks"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2003
+  },
+  {
+    "entryId": "nic-claxton-nets-2023-nba-dads-and-sons",
+    "playerId": 306,
+    "name": "Nic Claxton",
+    "number": 33,
+    "positions": [
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Bulls"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2023
+  },
+  {
+    "entryId": "ron-harper-bulls-1998-nba-dads-and-sons",
+    "playerId": 640,
+    "name": "Ron Harper",
+    "number": 9,
+    "positions": [
+      "PG",
+      "SG",
+      "SF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Cavaliers",
+      "Clippers",
+      "Lakers"
+    ],
+    "rating": 86,
+    "accolades": [
+      "3x Champion"
+    ],
+    "country": "USA",
+    "rings": 3,
+    "draftYear": null,
+    "season": 1998
+  },
+  {
+    "entryId": "wally-szczerbiak-timberwolves-2002-nba-dads-and-sons",
+    "playerId": 5151,
+    "name": "Wally Szczerbiak",
+    "number": 10,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2000s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Celtics",
+      "SuperSonics",
+      "Cavaliers"
+    ],
+    "rating": 86,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1999,
+    "season": 2002
+  },
+  {
+    "entryId": "brent-barry-supersonics-2004-nba-dads-and-sons",
+    "playerId": 492,
+    "name": "Brent Barry",
+    "number": 31,
+    "positions": [
+      "SG",
+      "PG",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Clippers",
+      "Bulls",
+      "Spurs",
+      "Rockets"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2004
+  },
+  {
+    "entryId": "curtis-perry-suns-1975-nba-dads-and-sons",
+    "playerId": 4344,
+    "name": "Curtis Perry",
+    "number": 18,
+    "positions": [
+      "PF"
+    ],
+    "era": "1970s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Rockets",
+      "Bucks"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1970,
+    "season": 1975
+  },
+  {
+    "entryId": "dale-davis-pacers-1994-nba-dads-and-sons",
+    "playerId": 482,
+    "name": "Dale Davis",
+    "number": 32,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Trail Blazers",
+      "Pistons"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1994
+  },
+  {
+    "entryId": "dell-curry-hornets-1994-nba-dads-and-sons",
+    "playerId": 1913,
+    "name": "Dell Curry",
+    "number": 30,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Jazz",
+      "Cavaliers",
+      "Bucks",
+      "Raptors"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Sixth Man of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1986,
+    "season": 1994
+  },
+  {
+    "entryId": "glenn-robinson-bucks-2001-nba-dads-and-sons",
+    "playerId": 4629,
+    "name": "Glenn Robinson",
+    "number": 13,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Hawks",
+      "76ers",
+      "Spurs"
+    ],
+    "rating": 85,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1994,
+    "season": 2001
+  },
+  {
+    "entryId": "greg-anthony-grizzlies-1996-nba-dads-and-sons",
+    "playerId": 1110,
+    "name": "Greg Anthony",
+    "number": 2,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Knicks",
+      "SuperSonics",
+      "Trail Blazers",
+      "Bulls"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1991,
+    "season": 1996
+  },
+  {
+    "entryId": "jae-crowder-celtics-2016-nba-dads-and-sons",
+    "playerId": 1894,
+    "name": "Jae Crowder",
+    "number": 99,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Mavericks",
+      "Cavaliers",
+      "Jazz",
+      "Grizzlies",
+      "Suns",
+      "Bucks",
+      "Kings"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2012,
+    "season": 2016
+  },
+  {
+    "entryId": "james-silas-spurs-1976-nba-dads-and-sons",
+    "playerId": 4889,
+    "name": "James Silas",
+    "number": 13,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Chaparrals",
+      "Cavaliers"
+    ],
+    "rating": 85,
+    "accolades": [
+      "2x All-ABA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1972,
+    "season": 1976
+  },
+  {
+    "entryId": "john-lucas-rockets-1986-nba-dads-and-sons",
+    "playerId": 3592,
+    "name": "John Lucas",
+    "number": 5,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1990s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Warriors",
+      "Bullets",
+      "Spurs",
+      "Bucks",
+      "SuperSonics"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1976,
+    "season": 1986
+  },
+  {
+    "entryId": "jon-barry-pistons-2003-nba-dads-and-sons",
+    "playerId": 1218,
+    "name": "Jon Barry",
+    "number": 20,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Bucks",
+      "Warriors",
+      "Hawks",
+      "Lakers",
+      "Kings",
+      "Nuggets",
+      "Rockets"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1992,
+    "season": 2003
+  },
+  {
+    "entryId": "jon-barry-pistons-2002-nba-dads-and-sons",
+    "playerId": 1218,
+    "name": "Jon Barry",
+    "number": 20,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Bucks",
+      "Warriors",
+      "Hawks",
+      "Lakers",
+      "Kings",
+      "Nuggets",
+      "Rockets"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1992,
+    "season": 2002
+  },
+  {
+    "entryId": "larry-nance-jr-cavaliers-2019-nba-dads-and-sons",
+    "playerId": 201,
+    "name": "Larry Nance Jr.",
+    "number": 22,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Lakers",
+      "Trail Blazers",
+      "Pelicans",
+      "Hawks",
+      "Pacers"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2019
+  },
+  {
+    "entryId": "mike-dunleavy-pacers-2008-nba-dads-and-sons",
+    "playerId": 2142,
+    "name": "Mike Dunleavy",
+    "number": 17,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Warriors",
+      "Bucks",
+      "Bulls",
+      "Hawks"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2002,
+    "season": 2008
+  },
+  {
+    "entryId": "ronnie-brewer-jazz-2008-nba-dads-and-sons",
+    "playerId": 1454,
+    "name": "Ronnie Brewer",
+    "number": 9,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Bulls",
+      "Knicks",
+      "Rockets"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2006,
+    "season": 2008
+  },
+  {
+    "entryId": "sonny-parker-warriors-1980-nba-dads-and-sons",
+    "playerId": 4275,
+    "name": "Sonny Parker",
+    "number": 22,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1976,
+    "season": 1980
+  },
+  {
+    "entryId": "sonny-parker-warriors-1979-nba-dads-and-sons",
+    "playerId": 4275,
+    "name": "Sonny Parker",
+    "number": 22,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1976,
+    "season": 1979
+  },
+  {
+    "entryId": "wally-szczerbiak-timberwolves-2001-nba-dads-and-sons",
+    "playerId": 5151,
+    "name": "Wally Szczerbiak",
+    "number": 10,
+    "positions": [
+      "SF"
+    ],
+    "era": "2000s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Celtics",
+      "SuperSonics",
+      "Cavaliers"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1999,
+    "season": 2001
+  },
+  {
+    "entryId": "wesley-matthews-trail-blazers-2014-nba-dads-and-sons",
+    "playerId": 3718,
+    "name": "Wesley Matthews",
+    "number": 2,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Jazz",
+      "Mavericks",
+      "Bucks",
+      "Lakers",
+      "Hawks"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2014
+  },
+  {
+    "entryId": "dell-curry-hornets-1996-nba-dads-and-sons",
+    "playerId": 1913,
+    "name": "Dell Curry",
+    "number": 30,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Jazz",
+      "Cavaliers",
+      "Bucks",
+      "Raptors"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Sixth Man of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1986,
+    "season": 1996
+  },
+  {
+    "entryId": "dylan-harper-spurs-2027-nba-dads-and-sons",
+    "playerId": 563,
+    "name": "Dylan Harper",
+    "number": 2,
+    "positions": [
+      "SG",
+      "SF",
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2027
+  },
+  {
+    "entryId": "greg-anthony-knicks-1993-nba-dads-and-sons",
+    "playerId": 1110,
+    "name": "Greg Anthony",
+    "number": 50,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Grizzlies",
+      "SuperSonics",
+      "Trail Blazers",
+      "Bulls"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1991,
+    "season": 1993
+  },
+  {
+    "entryId": "jalen-rose-pacers-2000-nba-dads-and-sons",
+    "playerId": 4671,
+    "name": "Jalen Rose",
+    "number": 5,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Nuggets",
+      "Bulls",
+      "Raptors",
+      "Knicks",
+      "Suns"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Most Improved"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1994,
+    "season": 2000
+  },
+  {
+    "entryId": "larry-drew-kings-1983-nba-dads-and-sons",
+    "playerId": 2117,
+    "name": "Larry Drew",
+    "number": 22,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Pistons",
+      "Clippers",
+      "Lakers"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1980,
+    "season": 1983
+  },
+  {
+    "entryId": "larry-nance-jr-lakers-2018-nba-dads-and-sons",
+    "playerId": 201,
+    "name": "Larry Nance Jr.",
+    "number": 7,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Cavaliers",
+      "Trail Blazers",
+      "Pelicans",
+      "Hawks",
+      "Pacers"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2018
+  },
+  {
+    "entryId": "manute-bol-bullets-1986-nba-dads-and-sons",
+    "playerId": 463,
+    "name": "Manute Bol",
+    "number": 10,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Warriors",
+      "76ers"
+    ],
+    "rating": 84,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "South Sudan",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1986
+  },
+  {
+    "entryId": "mike-dunleavy-pacers-2011-nba-dads-and-sons",
+    "playerId": 2142,
+    "name": "Mike Dunleavy",
+    "number": 17,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Warriors",
+      "Bucks",
+      "Bulls",
+      "Hawks"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2002,
+    "season": 2011
+  },
+  {
+    "entryId": "derek-smith-clippers-1985-nba-dads-and-sons",
+    "playerId": 4964,
+    "name": "Derek Smith",
+    "number": 18,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Warriors",
+      "Kings",
+      "76ers",
+      "Celtics"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1982,
+    "season": 1985
+  },
+  {
+    "entryId": "dylan-harper-spurs-2026-nba-dads-and-sons",
+    "playerId": 563,
+    "name": "Dylan Harper",
+    "number": 2,
+    "positions": [
+      "SG",
+      "SF",
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "gerald-henderson-celtics-1984-nba-dads-and-sons",
+    "playerId": 2803,
+    "name": "Gerald Henderson",
+    "number": 43,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "SuperSonics",
+      "Knicks",
+      "76ers",
+      "Pistons"
+    ],
+    "rating": 83,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 1978,
+    "season": 1984
+  },
+  {
+    "entryId": "gerald-wilkins-cavaliers-1994-nba-dads-and-sons",
+    "playerId": 5594,
+    "name": "Gerald Wilkins",
+    "number": 21,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Knicks",
+      "Grizzlies",
+      "Magic"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1985,
+    "season": 1994
+  },
+  {
+    "entryId": "luke-kornet-celtics-2025-nba-dads-and-sons",
+    "playerId": 3379,
+    "name": "Luke Kornet",
+    "number": 40,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Knicks",
+      "Bulls",
+      "Spurs"
+    ],
+    "rating": 83,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2025
+  },
+  {
+    "entryId": "richard-dumas-suns-1993-nba-dads-and-sons",
+    "playerId": 2138,
+    "name": "Richard Dumas",
+    "number": 21,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1990s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "76ers"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1991,
+    "season": 1993
+  },
+  {
+    "entryId": "ronnie-brewer-bulls-2011-nba-dads-and-sons",
+    "playerId": 1454,
+    "name": "Ronnie Brewer",
+    "number": 11,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Jazz",
+      "Knicks",
+      "Rockets"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2006,
+    "season": 2011
+  },
+  {
+    "entryId": "seth-curry-mavericks-2017-nba-dads-and-sons",
+    "playerId": 1917,
+    "name": "Seth Curry",
+    "number": 30,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Cavaliers",
+      "Suns",
+      "Kings",
+      "Trail Blazers",
+      "76ers",
+      "Nets",
+      "Hornets",
+      "Warriors"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2017
+  },
+  {
+    "entryId": "adrian-griffin-mavericks-2006-nba-dads-and-sons",
+    "playerId": 2620,
+    "name": "Adrian Griffin",
+    "number": 44,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2000s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Celtics",
+      "Rockets",
+      "Bulls"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2006
+  },
+  {
+    "entryId": "curtis-perry-bucks-1973-nba-dads-and-sons",
+    "playerId": 4344,
+    "name": "Curtis Perry",
+    "number": 18,
+    "positions": [
+      "PF"
+    ],
+    "era": "1970s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Rockets",
+      "Suns"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1970,
+    "season": 1973
+  },
+  {
+    "entryId": "gary-payton-ii-warriors-2022-nba-dads-and-sons",
+    "playerId": 566,
+    "name": "Gary Payton II",
+    "number": 0,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Bucks",
+      "Lakers",
+      "Wizards",
+      "Trail Blazers"
+    ],
+    "rating": 82,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "gerald-henderson-supersonics-1986-nba-dads-and-sons",
+    "playerId": 2803,
+    "name": "Gerald Henderson",
+    "number": 15,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Celtics",
+      "Knicks",
+      "76ers",
+      "Pistons"
+    ],
+    "rating": 82,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 1978,
+    "season": 1986
+  },
+  {
+    "entryId": "jalen-rose-pacers-2001-nba-dads-and-sons",
+    "playerId": 4671,
+    "name": "Jalen Rose",
+    "number": 5,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Nuggets",
+      "Bulls",
+      "Raptors",
+      "Knicks",
+      "Suns"
+    ],
+    "rating": 82,
+    "accolades": [
+      "Most Improved"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1994,
+    "season": 2001
+  },
+  {
+    "entryId": "jerami-grant-thunder-2019-nba-dads-and-sons",
+    "playerId": 393,
+    "name": "Jerami Grant",
+    "number": 9,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Thunder",
+    "teams": [
+      "Thunder",
+      "76ers",
+      "Nuggets",
+      "Pistons",
+      "Trail Blazers",
+      "Grizzlies"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2019
+  },
+  {
+    "entryId": "luke-kornet-spurs-2026-nba-dads-and-sons",
+    "playerId": 3379,
+    "name": "Luke Kornet",
+    "number": 7,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Knicks",
+      "Bulls",
+      "Celtics"
+    ],
+    "rating": 82,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "rod-higgins-warriors-1989-nba-dads-and-sons",
+    "playerId": 2851,
+    "name": "Rod Higgins",
+    "number": 22,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Bulls",
+      "Spurs",
+      "Kings",
+      "Cavaliers"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1982,
+    "season": 1989
+  },
+  {
+    "entryId": "rod-higgins-warriors-1988-nba-dads-and-sons",
+    "playerId": 2851,
+    "name": "Rod Higgins",
+    "number": 22,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Bulls",
+      "Spurs",
+      "Kings",
+      "Cavaliers"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1982,
+    "season": 1988
+  },
+  {
+    "entryId": "seth-curry-76ers-2021-nba-dads-and-sons",
+    "playerId": 1917,
+    "name": "Seth Curry",
+    "number": 31,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Cavaliers",
+      "Suns",
+      "Kings",
+      "Mavericks",
+      "Trail Blazers",
+      "Nets",
+      "Hornets",
+      "Warriors"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2021
+  },
+  {
+    "entryId": "cole-anthony-magic-2023-nba-dads-and-sons",
+    "playerId": 541,
+    "name": "Cole Anthony",
+    "number": 50,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Bucks"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2020,
+    "season": 2023
+  },
+  {
+    "entryId": "danny-schayes-nuggets-1988-nba-dads-and-sons",
+    "playerId": 4780,
+    "name": "Danny Schayes",
+    "number": 34,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Jazz",
+      "Bucks",
+      "Suns",
+      "Heat",
+      "Magic"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1981,
+    "season": 1988
+  },
+  {
+    "entryId": "eric-piatkowski-clippers-2003-nba-dads-and-sons",
+    "playerId": 499,
+    "name": "Eric Piatkowski",
+    "number": 52,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Rockets",
+      "Bulls",
+      "Suns"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2003
+  },
+  {
+    "entryId": "gary-trent-mavericks-1999-nba-dads-and-sons",
+    "playerId": 5303,
+    "name": "Gary Trent",
+    "number": 33,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Trail Blazers",
+      "Timberwolves"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1995,
+    "season": 1999
+  },
+  {
+    "entryId": "harvey-grant-bullets-1991-nba-dads-and-sons",
+    "playerId": 2563,
+    "name": "Harvey Grant",
+    "number": 44,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Trail Blazers",
+      "Wizards",
+      "76ers"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1988,
+    "season": 1991
+  },
+  {
+    "entryId": "jerami-grant-trail-blazers-2023-nba-dads-and-sons",
+    "playerId": 393,
+    "name": "Jerami Grant",
+    "number": 9,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "76ers",
+      "Thunder",
+      "Nuggets",
+      "Pistons",
+      "Grizzlies"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2023
+  },
+  {
+    "entryId": "juwan-howard-bullets-1996-nba-dads-and-sons",
+    "playerId": 374,
+    "name": "Juwan Howard",
+    "number": 5,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Wizards",
+      "Mavericks",
+      "Nuggets",
+      "Magic",
+      "Rockets",
+      "Bobcats",
+      "Trail Blazers",
+      "Heat"
+    ],
+    "rating": 81,
+    "accolades": [
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1996
+  },
+  {
+    "entryId": "larry-drew-kings-1984-nba-dads-and-sons",
+    "playerId": 2117,
+    "name": "Larry Drew",
+    "number": 22,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Pistons",
+      "Clippers",
+      "Lakers"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1980,
+    "season": 1984
+  },
+  {
+    "entryId": "rex-chapman-heat-1996-nba-dads-and-sons",
+    "playerId": 636,
+    "name": "Rex Chapman",
+    "number": 7,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Hornets",
+      "Bullets",
+      "Suns"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1996
+  },
+  {
+    "entryId": "ron-brewer-trail-blazers-1979-nba-dads-and-sons",
+    "playerId": 1453,
+    "name": "Ron Brewer",
+    "number": 10,
+    "positions": [
+      "SG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Spurs",
+      "Warriors",
+      "Nets",
+      "Cavaliers"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1978,
+    "season": 1979
+  },
+  {
+    "entryId": "danny-ferry-cavaliers-1995-nba-dads-and-sons",
+    "playerId": 2307,
+    "name": "Danny Ferry",
+    "number": 35,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Spurs"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1989,
+    "season": 1995
+  },
+  {
+    "entryId": "ed-davis-lakers-2015-nba-dads-and-sons",
+    "playerId": 1958,
+    "name": "Ed Davis",
+    "number": 21,
+    "positions": [
+      "PF",
+      "SF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Raptors",
+      "Grizzlies",
+      "Trail Blazers",
+      "Nets",
+      "Jazz",
+      "Timberwolves",
+      "Cavaliers"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2010,
+    "season": 2015
+  },
+  {
+    "entryId": "eric-piatkowski-clippers-2001-nba-dads-and-sons",
+    "playerId": 499,
+    "name": "Eric Piatkowski",
+    "number": 52,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Rockets",
+      "Bulls",
+      "Suns"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2001
+  },
+  {
+    "entryId": "ernie-vandeweghe-knicks-1953-nba-dads-and-sons",
+    "playerId": 5364,
+    "name": "Ernie Vandeweghe",
+    "number": 9,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1950s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1953
+  },
+  {
+    "entryId": "jaren-jackson-spurs-1999-nba-dads-and-sons",
+    "playerId": 3021,
+    "name": "Jaren Jackson",
+    "number": 2,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Nets",
+      "Warriors",
+      "Clippers",
+      "Trail Blazers",
+      "76ers",
+      "Rockets",
+      "Bullets",
+      "Magic"
+    ],
+    "rating": 80,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1999
+  },
+  {
+    "entryId": "jimmy-walker-pistons-1970-nba-dads-and-sons",
+    "playerId": 5427,
+    "name": "Jimmy Walker",
+    "number": 24,
+    "positions": [
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Rockets",
+      "Kings"
+    ],
+    "rating": 80,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1967,
+    "season": 1970
+  },
+  {
+    "entryId": "johnny-davis-hawks-1983-nba-dads-and-sons",
+    "playerId": 1965,
+    "name": "Johnny Davis",
+    "number": 16,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Trail Blazers",
+      "Pacers",
+      "Cavaliers"
+    ],
+    "rating": 80,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1976,
+    "season": 1983
+  },
+  {
+    "entryId": "leroy-ellis-76ers-1974-nba-dads-and-sons",
+    "playerId": 2218,
+    "name": "Leroy Ellis",
+    "number": 25,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1960s-1970s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Lakers",
+      "Bullets",
+      "Trail Blazers"
+    ],
+    "rating": 80,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1962,
+    "season": 1974
+  },
+  {
+    "entryId": "leroy-ellis-bullets-1969-nba-dads-and-sons",
+    "playerId": 2218,
+    "name": "Leroy Ellis",
+    "number": 23,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Lakers",
+      "Trail Blazers",
+      "76ers"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1962,
+    "season": 1969
+  },
+  {
+    "entryId": "reed-sheppard-rockets-2026-nba-dads-and-sons",
+    "playerId": 634,
+    "name": "Reed Sheppard",
+    "number": 15,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "rex-chapman-suns-1997-nba-dads-and-sons",
+    "playerId": 636,
+    "name": "Rex Chapman",
+    "number": 3,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Hornets",
+      "Bullets",
+      "Heat"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1997
+  },
+  {
+    "entryId": "bob-ferry-pistons-1962-nba-dads-and-sons",
+    "playerId": 2306,
+    "name": "Bob Ferry",
+    "number": 16,
+    "positions": [
+      "C"
+    ],
+    "era": "1960s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Hawks",
+      "Bullets"
+    ],
+    "rating": 79,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1959,
+    "season": 1962
+  },
+  {
+    "entryId": "danny-ferry-spurs-2001-nba-dads-and-sons",
+    "playerId": 2307,
+    "name": "Danny Ferry",
+    "number": 35,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Cavaliers"
+    ],
+    "rating": 79,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1989,
+    "season": 2001
+  },
+  {
+    "entryId": "darren-daye-bullets-1985-nba-dads-and-sons",
+    "playerId": 1997,
+    "name": "Darren Daye",
+    "number": 25,
+    "positions": [
+      "SF"
+    ],
+    "era": "1980s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Celtics"
+    ],
+    "rating": 79,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1983,
+    "season": 1985
+  },
+  {
+    "entryId": "jabari-smith-jr-rockets-2027-nba-dads-and-sons",
+    "playerId": 315,
+    "name": "Jabari Smith Jr.",
+    "number": 10,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets"
+    ],
+    "rating": 79,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2027
+  },
+  {
+    "entryId": "jimmy-walker-pistons-1972-nba-dads-and-sons",
+    "playerId": 5427,
+    "name": "Jimmy Walker",
+    "number": 24,
+    "positions": [
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Rockets",
+      "Kings"
+    ],
+    "rating": 79,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1967,
+    "season": 1972
+  },
+  {
+    "entryId": "john-paxson-bulls-1991-nba-dads-and-sons",
+    "playerId": 4309,
+    "name": "John Paxson",
+    "number": 5,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Spurs"
+    ],
+    "rating": 79,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1983,
+    "season": 1991
+  },
+  {
+    "entryId": "juwan-howard-nuggets-2003-nba-dads-and-sons",
+    "playerId": 374,
+    "name": "Juwan Howard",
+    "number": 5,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Bullets",
+      "Wizards",
+      "Mavericks",
+      "Magic",
+      "Rockets",
+      "Bobcats",
+      "Trail Blazers",
+      "Heat"
+    ],
+    "rating": 79,
+    "accolades": [
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2003
+  },
+  {
+    "entryId": "luke-walton-lakers-2007-nba-dads-and-sons",
+    "playerId": 5448,
+    "name": "Luke Walton",
+    "number": 4,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Cavaliers"
+    ],
+    "rating": 79,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2003,
+    "season": 2007
+  },
+  {
+    "entryId": "mitchell-wiggins-rockets-1990-nba-dads-and-sons",
+    "playerId": 5579,
+    "name": "Mitchell Wiggins",
+    "number": 15,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Bulls",
+      "76ers"
+    ],
+    "rating": 79,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1983,
+    "season": 1990
+  },
+  {
+    "entryId": "reed-sheppard-rockets-2027-nba-dads-and-sons",
+    "playerId": 634,
+    "name": "Reed Sheppard",
+    "number": 15,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets"
+    ],
+    "rating": 79,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2027
+  },
+  {
+    "entryId": "tim-hardaway-jr-hawks-2017-nba-dads-and-sons",
+    "playerId": 657,
+    "name": "Tim Hardaway Jr.",
+    "number": 10,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Knicks",
+      "Mavericks",
+      "Pistons",
+      "Nuggets",
+      "Heat"
+    ],
+    "rating": 79,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2013,
+    "season": 2017
+  },
+  {
+    "entryId": "trayce-jackson-davis-warriors-2024-nba-dads-and-sons",
+    "playerId": 3042,
+    "name": "Trayce Jackson-Davis",
+    "number": 32,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Raptors"
+    ],
+    "rating": 79,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2023,
+    "season": 2024
+  },
+  {
+    "entryId": "ed-davis-trail-blazers-2016-nba-dads-and-sons",
+    "playerId": 1958,
+    "name": "Ed Davis",
+    "number": 17,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "Raptors",
+      "Grizzlies",
+      "Lakers",
+      "Nets",
+      "Jazz",
+      "Timberwolves",
+      "Cavaliers"
+    ],
+    "rating": 78,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2010,
+    "season": 2016
+  },
+  {
+    "entryId": "ernie-vandeweghe-knicks-1952-nba-dads-and-sons",
+    "playerId": 5364,
+    "name": "Ernie Vandeweghe",
+    "number": 9,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1950s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks"
+    ],
+    "rating": 78,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1952
+  },
+  {
+    "entryId": "gary-trent-jr-raptors-2022-nba-dads-and-sons",
+    "playerId": 445,
+    "name": "Gary Trent Jr.",
+    "number": 33,
+    "positions": [
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Trail Blazers",
+      "Bucks"
+    ],
+    "rating": 78,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2018,
+    "season": 2022
+  },
+  {
+    "entryId": "harvey-grant-bullets-1992-nba-dads-and-sons",
+    "playerId": 2563,
+    "name": "Harvey Grant",
+    "number": 44,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Trail Blazers",
+      "Wizards",
+      "76ers"
+    ],
+    "rating": 78,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1988,
+    "season": 1992
+  },
+  {
+    "entryId": "jaren-jackson-spurs-1998-nba-dads-and-sons",
+    "playerId": 3021,
+    "name": "Jaren Jackson",
+    "number": 2,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Nets",
+      "Warriors",
+      "Clippers",
+      "Trail Blazers",
+      "76ers",
+      "Rockets",
+      "Bullets",
+      "Magic"
+    ],
+    "rating": 78,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1998
+  },
+  {
+    "entryId": "john-paxson-bulls-1992-nba-dads-and-sons",
+    "playerId": 4309,
+    "name": "John Paxson",
+    "number": 5,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Spurs"
+    ],
+    "rating": 78,
+    "accolades": [
+      "2x Champion"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": 1983,
+    "season": 1992
+  },
+  {
+    "entryId": "justise-winslow-heat-2019-nba-dads-and-sons",
+    "playerId": 5711,
+    "name": "Justise Winslow",
+    "number": 20,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Grizzlies",
+      "Clippers",
+      "Trail Blazers"
+    ],
+    "rating": 78,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2015,
+    "season": 2019
+  },
+  {
+    "entryId": "scott-may-bucks-1982-nba-dads-and-sons",
+    "playerId": 3730,
+    "name": "Scott May",
+    "number": 7,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Bulls",
+      "Pistons"
+    ],
+    "rating": 78,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1976,
+    "season": 1982
+  },
+  {
+    "entryId": "scotty-pippen-jr-grizzlies-2025-nba-dads-and-sons",
+    "playerId": 4390,
+    "name": "Scotty Pippen Jr.",
+    "number": 1,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Lakers"
+    ],
+    "rating": 78,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2025
+  },
+  {
+    "entryId": "sean-may-bobcats-2007-nba-dads-and-sons",
+    "playerId": 220,
+    "name": "Sean May",
+    "number": 42,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Bobcats",
+    "teams": [
+      "Bobcats",
+      "Kings"
+    ],
+    "rating": 78,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2005,
+    "season": 2007
+  },
+  {
+    "entryId": "jabari-parker-bucks-2017-nba-dads-and-sons",
+    "playerId": 4273,
+    "name": "Jabari Parker",
+    "number": 12,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Wizards",
+      "Hawks",
+      "Celtics"
+    ],
+    "rating": 77,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2014,
+    "season": 2017
+  },
+  {
+    "entryId": "jan-van-breda-kolff-nets-1979-nba-dads-and-sons",
+    "playerId": 5362,
+    "name": "Jan van Breda Kolff",
+    "number": 20,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Nuggets",
+      "Colonels"
+    ],
+    "rating": 77,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1974,
+    "season": 1979
+  },
+  {
+    "entryId": "john-lucas-iii-bulls-2012-nba-dads-and-sons",
+    "playerId": 3593,
+    "name": "John Lucas III",
+    "number": 15,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Rockets",
+      "Raptors",
+      "Jazz",
+      "Pistons",
+      "Timberwolves"
+    ],
+    "rating": 77,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2012
+  },
+  {
+    "entryId": "johnny-davis-pacers-1982-nba-dads-and-sons",
+    "playerId": 1965,
+    "name": "Johnny Davis",
+    "number": 16,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Trail Blazers",
+      "Hawks",
+      "Cavaliers"
+    ],
+    "rating": 77,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1976,
+    "season": 1982
+  },
+  {
+    "entryId": "luke-walton-lakers-2008-nba-dads-and-sons",
+    "playerId": 5448,
+    "name": "Luke Walton",
+    "number": 4,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Cavaliers"
+    ],
+    "rating": 77,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2003,
+    "season": 2008
+  },
+  {
+    "entryId": "scott-may-bulls-1977-nba-dads-and-sons",
+    "playerId": 3730,
+    "name": "Scott May",
+    "number": 17,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Bucks",
+      "Pistons"
+    ],
+    "rating": 77,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1976,
+    "season": 1977
+  },
+  {
+    "entryId": "stan-love-bullets-1973-nba-dads-and-sons",
+    "playerId": 3587,
+    "name": "Stan Love",
+    "number": 13,
+    "positions": [
+      "PF"
+    ],
+    "era": "1970s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Lakers",
+      "Spurs"
+    ],
+    "rating": 77,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1971,
+    "season": 1973
+  },
+  {
+    "entryId": "tim-hardaway-jr-mavericks-2021-nba-dads-and-sons",
+    "playerId": 657,
+    "name": "Tim Hardaway Jr.",
+    "number": 11,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Knicks",
+      "Hawks",
+      "Pistons",
+      "Nuggets",
+      "Heat"
+    ],
+    "rating": 77,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2013,
+    "season": 2021
+  },
+  {
+    "entryId": "wali-jones-76ers-1967-nba-dads-and-sons",
+    "playerId": 3222,
+    "name": "Wali Jones",
+    "number": 24,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Bullets",
+      "Bucks",
+      "Stars"
+    ],
+    "rating": 77,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1964,
+    "season": 1967
+  },
+  {
+    "entryId": "winston-garland-warriors-1989-nba-dads-and-sons",
+    "playerId": 2446,
+    "name": "Winston Garland",
+    "number": 12,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Clippers",
+      "Nuggets",
+      "Rockets",
+      "Timberwolves"
+    ],
+    "rating": 77,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1987,
+    "season": 1989
+  },
+  {
+    "entryId": "brian-cook-lakers-2006-nba-dads-and-sons",
+    "playerId": 1820,
+    "name": "Brian Cook",
+    "number": 43,
+    "positions": [
+      "PF",
+      "SF",
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Magic",
+      "Rockets",
+      "Clippers",
+      "Wizards"
+    ],
+    "rating": 76,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2003,
+    "season": 2006
+  },
+  {
+    "entryId": "jabari-smith-jr-rockets-2026-nba-dads-and-sons",
+    "playerId": 315,
+    "name": "Jabari Smith Jr.",
+    "number": 10,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets"
+    ],
+    "rating": 76,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "jan-van-breda-kolff-nets-1977-nba-dads-and-sons",
+    "playerId": 5362,
+    "name": "Jan van Breda Kolff",
+    "number": 20,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Nuggets",
+      "Colonels"
+    ],
+    "rating": 76,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1974,
+    "season": 1977
+  },
+  {
+    "entryId": "mike-dunleavy-rockets-1979-nba-dads-and-sons",
+    "playerId": 2141,
+    "name": "Mike Dunleavy",
+    "number": 10,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1970s-1990s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "76ers",
+      "Spurs",
+      "Bucks"
+    ],
+    "rating": 76,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1976,
+    "season": 1979
+  },
+  {
+    "entryId": "wes-matthews-spurs-1986-nba-dads-and-sons",
+    "playerId": 3717,
+    "name": "Wes Matthews",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Hawks",
+      "Bulls",
+      "Lakers"
+    ],
+    "rating": 76,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1980,
+    "season": 1986
+  },
+  {
+    "entryId": "butch-van-breda-kolff-knicks-1949-nba-dads-and-sons",
+    "playerId": 5361,
+    "name": "Butch van Breda Kolff",
+    "number": 17,
+    "positions": [
+      "SF"
+    ],
+    "era": "1940s-1950s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks"
+    ],
+    "rating": 75,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1949
+  },
+  {
+    "entryId": "gary-trent-jr-raptors-2023-nba-dads-and-sons",
+    "playerId": 445,
+    "name": "Gary Trent Jr.",
+    "number": 33,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Trail Blazers",
+      "Bucks"
+    ],
+    "rating": 75,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2018,
+    "season": 2023
+  },
+  {
+    "entryId": "gerald-henderson-hornets-2015-nba-dads-and-sons",
+    "playerId": 2804,
+    "name": "Gerald Henderson",
+    "number": 9,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Bobcats",
+      "Trail Blazers",
+      "76ers"
+    ],
+    "rating": 75,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2009,
+    "season": 2015
+  },
+  {
+    "entryId": "henry-bibby-76ers-1978-nba-dads-and-sons",
+    "playerId": 1309,
+    "name": "Henry Bibby",
+    "number": 14,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Knicks",
+      "Jazz",
+      "Clippers"
+    ],
+    "rating": 75,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1972,
+    "season": 1978
+  },
+  {
+    "entryId": "henry-bibby-knicks-1973-nba-dads-and-sons",
+    "playerId": 1309,
+    "name": "Henry Bibby",
+    "number": 17,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1980s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks",
+      "Jazz",
+      "76ers",
+      "Clippers"
+    ],
+    "rating": 75,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1972,
+    "season": 1973
+  },
+  {
+    "entryId": "jabari-parker-hawks-2020-nba-dads-and-sons",
+    "playerId": 4273,
+    "name": "Jabari Parker",
+    "number": 5,
+    "positions": [
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Bucks",
+      "Wizards",
+      "Celtics"
+    ],
+    "rating": 75,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2014,
+    "season": 2020
+  },
+  {
+    "entryId": "justise-winslow-heat-2018-nba-dads-and-sons",
+    "playerId": 5711,
+    "name": "Justise Winslow",
+    "number": 20,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Heat",
+    "teams": [
+      "Heat",
+      "Grizzlies",
+      "Clippers",
+      "Trail Blazers"
+    ],
+    "rating": 75,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2015,
+    "season": 2018
+  },
+  {
+    "entryId": "matt-guokas-76ers-1968-nba-dads-and-sons",
+    "playerId": 2650,
+    "name": "Matt Guokas",
+    "number": 14,
+    "positions": [
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Bulls",
+      "Royals",
+      "Kings",
+      "Rockets"
+    ],
+    "rating": 75,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1966,
+    "season": 1968
+  },
+  {
+    "entryId": "mike-dunleavy-spurs-1983-nba-dads-and-sons",
+    "playerId": 2141,
+    "name": "Mike Dunleavy",
+    "number": 10,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1970s-1990s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "76ers",
+      "Rockets",
+      "Bucks"
+    ],
+    "rating": 75,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1976,
+    "season": 1983
+  },
+  {
+    "entryId": "scotty-pippen-jr-grizzlies-2024-nba-dads-and-sons",
+    "playerId": 4390,
+    "name": "Scotty Pippen Jr.",
+    "number": 1,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Lakers"
+    ],
+    "rating": 75,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2024
+  },
+  {
+    "entryId": "stan-love-bullets-1972-nba-dads-and-sons",
+    "playerId": 3587,
+    "name": "Stan Love",
+    "number": 13,
+    "positions": [
+      "PF"
+    ],
+    "era": "1970s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Lakers",
+      "Spurs"
+    ],
+    "rating": 75,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1971,
+    "season": 1972
+  },
+  {
+    "entryId": "brian-cook-lakers-2005-nba-dads-and-sons",
+    "playerId": 1820,
+    "name": "Brian Cook",
+    "number": 43,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Magic",
+      "Rockets",
+      "Clippers",
+      "Wizards"
+    ],
+    "rating": 74,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2003,
+    "season": 2005
+  },
+  {
+    "entryId": "butch-van-breda-kolff-knicks-1948-nba-dads-and-sons",
+    "playerId": 5361,
+    "name": "Butch van Breda Kolff",
+    "number": 17,
+    "positions": [
+      "SF"
+    ],
+    "era": "1940s-1950s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks"
+    ],
+    "rating": 74,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1948
+  },
+  {
+    "entryId": "wali-jones-76ers-1970-nba-dads-and-sons",
+    "playerId": 3222,
+    "name": "Wali Jones",
+    "number": 24,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Bullets",
+      "Bucks",
+      "Stars"
+    ],
+    "rating": 74,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1964,
+    "season": 1970
+  },
+  {
+    "entryId": "anthony-carter-nuggets-2008-nba-dads-and-sons",
+    "playerId": 1665,
+    "name": "Anthony Carter",
+    "number": 25,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Heat",
+      "Spurs",
+      "Timberwolves",
+      "Knicks",
+      "Raptors"
+    ],
+    "rating": 73,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2008
+  },
+  {
+    "entryId": "ed-manning-bullets-1969-nba-dads-and-sons",
+    "playerId": 3653,
+    "name": "Ed Manning",
+    "number": 35,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Trail Blazers",
+      "Cougars",
+      "Nets",
+      "Pacers"
+    ],
+    "rating": 73,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1967,
+    "season": 1969
+  },
+  {
+    "entryId": "a-j-price-wizards-2013-nba-dads-and-sons",
+    "playerId": 4446,
+    "name": "A.J. Price",
+    "number": 12,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Pacers",
+      "Timberwolves"
+    ],
+    "rating": 72,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2009,
+    "season": 2013
+  },
+  {
+    "entryId": "a-j-price-pacers-2010-nba-dads-and-sons",
+    "playerId": 4446,
+    "name": "A.J. Price",
+    "number": 22,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Wizards",
+      "Timberwolves"
+    ],
+    "rating": 72,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2009,
+    "season": 2010
+  },
+  {
+    "entryId": "al-mcguire-knicks-1953-nba-dads-and-sons",
+    "playerId": 3799,
+    "name": "Al McGuire",
+    "number": 16,
+    "positions": [
+      "PG"
+    ],
+    "era": "1950s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks"
+    ],
+    "rating": 72,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1951,
+    "season": 1953
+  },
+  {
+    "entryId": "matt-guokas-bulls-1971-nba-dads-and-sons",
+    "playerId": 2650,
+    "name": "Matt Guokas",
+    "number": 14,
+    "positions": [
+      "SG"
+    ],
+    "era": "1960s-1970s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "76ers",
+      "Royals",
+      "Kings",
+      "Rockets"
+    ],
+    "rating": 72,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1966,
+    "season": 1971
+  },
+  {
+    "entryId": "michael-young-clippers-1990-nba-dads-and-sons",
+    "playerId": 5787,
+    "name": "Michael Young",
+    "number": 42,
+    "positions": [
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Suns",
+      "76ers"
+    ],
+    "rating": 72,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1984,
+    "season": 1990
+  },
+  {
+    "entryId": "rick-brunson-clippers-2005-nba-dads-and-sons",
+    "playerId": 1538,
+    "name": "Rick Brunson",
+    "number": 9,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Trail Blazers",
+      "Knicks",
+      "Bulls",
+      "SuperSonics"
+    ],
+    "rating": 72,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2005
+  },
+  {
+    "entryId": "anthony-carter-nuggets-2009-nba-dads-and-sons",
+    "playerId": 1665,
+    "name": "Anthony Carter",
+    "number": 25,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets",
+      "Heat",
+      "Spurs",
+      "Timberwolves",
+      "Knicks",
+      "Raptors"
+    ],
+    "rating": 71,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2009
+  },
+  {
+    "entryId": "duane-washington-nets-1988-nba-dads-and-sons",
+    "playerId": 5471,
+    "name": "Duane Washington",
+    "number": 14,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Clippers"
+    ],
+    "rating": 71,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1987,
+    "season": 1988
+  },
+  {
+    "entryId": "ed-manning-bullets-1968-nba-dads-and-sons",
+    "playerId": 3653,
+    "name": "Ed Manning",
+    "number": 35,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Trail Blazers",
+      "Cougars",
+      "Nets",
+      "Pacers"
+    ],
+    "rating": 71,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1967,
+    "season": 1968
+  },
+  {
+    "entryId": "garrett-temple-kings-2017-nba-dads-and-sons",
+    "playerId": 5186,
+    "name": "Garrett Temple",
+    "number": 17,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Spurs",
+      "Bucks",
+      "Wizards",
+      "Grizzlies",
+      "Nets",
+      "Bulls",
+      "Pelicans",
+      "Raptors"
+    ],
+    "rating": 71,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2017
+  },
+  {
+    "entryId": "glenn-robinson-iii-pacers-2017-nba-dads-and-sons",
+    "playerId": 4630,
+    "name": "Glenn Robinson III",
+    "number": 40,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "76ers",
+      "Pistons",
+      "Warriors",
+      "Kings"
+    ],
+    "rating": 71,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2014,
+    "season": 2017
+  },
+  {
+    "entryId": "aj-griffin-hawks-2023-nba-dads-and-sons",
+    "playerId": 2621,
+    "name": "AJ Griffin",
+    "number": 14,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks"
+    ],
+    "rating": 70,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2022,
+    "season": 2023
+  },
+  {
+    "entryId": "al-mcguire-knicks-1952-nba-dads-and-sons",
+    "playerId": 3799,
+    "name": "Al McGuire",
+    "number": 16,
+    "positions": [
+      "PG"
+    ],
+    "era": "1950s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks"
+    ],
+    "rating": 70,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1951,
+    "season": 1952
+  },
+  {
+    "entryId": "bol-bol-suns-2024-nba-dads-and-sons",
+    "playerId": 527,
+    "name": "Bol Bol",
+    "number": 11,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Nuggets",
+      "Magic"
+    ],
+    "rating": 70,
+    "accolades": [],
+    "country": "Sudan",
+    "rings": 0,
+    "draftYear": 2019,
+    "season": 2024
+  },
+  {
+    "entryId": "damien-wilkins-timberwolves-2010-nba-dads-and-sons",
+    "playerId": 5592,
+    "name": "Damien Wilkins",
+    "number": 3,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "SuperSonics",
+      "Thunder",
+      "Hawks",
+      "Pistons",
+      "76ers",
+      "Pacers"
+    ],
+    "rating": 70,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2010
+  },
+  {
+    "entryId": "jerian-grant-bulls-2017-nba-dads-and-sons",
+    "playerId": 2564,
+    "name": "Jerian Grant",
+    "number": 2,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Knicks",
+      "Magic",
+      "Wizards"
+    ],
+    "rating": 70,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2015,
+    "season": 2017
+  },
+  {
+    "entryId": "jim-paxson-royals-1958-nba-dads-and-sons",
+    "playerId": 4307,
+    "name": "Jim Paxson",
+    "number": 11,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1950s",
+    "team": "Royals",
+    "teams": [
+      "Royals",
+      "Lakers"
+    ],
+    "rating": 70,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1954,
+    "season": 1958
+  },
+  {
+    "entryId": "austin-daye-grizzlies-2013-nba-dads-and-sons",
+    "playerId": 1996,
+    "name": "Austin Daye",
+    "number": 5,
+    "positions": [
+      "SF"
+    ],
+    "era": "2010s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies",
+      "Pistons",
+      "Spurs",
+      "Hawks"
+    ],
+    "rating": 69,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2009,
+    "season": 2013
+  },
+  {
+    "entryId": "bol-bol-magic-2023-nba-dads-and-sons",
+    "playerId": 527,
+    "name": "Bol Bol",
+    "number": 10,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Nuggets",
+      "Suns"
+    ],
+    "rating": 69,
+    "accolades": [],
+    "country": "Sudan",
+    "rings": 0,
+    "draftYear": 2019,
+    "season": 2023
+  },
+  {
+    "entryId": "joe-bryant-76ers-1978-nba-dads-and-sons",
+    "playerId": 1543,
+    "name": "Joe Bryant",
+    "number": 23,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Clippers",
+      "Rockets"
+    ],
+    "rating": 69,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1975,
+    "season": 1978
+  },
+  {
+    "entryId": "mark-davis-bucks-1989-nba-dads-and-sons",
+    "playerId": 1969,
+    "name": "Mark Davis",
+    "number": 23,
+    "positions": [
+      "SF"
+    ],
+    "era": "1980s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks"
+    ],
+    "rating": 69,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1985,
+    "season": 1989
+  },
+  {
+    "entryId": "mark-davis-76ers-1997-nba-dads-and-sons",
+    "playerId": 1970,
+    "name": "Mark Davis",
+    "number": 7,
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Timberwolves",
+      "Heat",
+      "Warriors"
+    ],
+    "rating": 69,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1995,
+    "season": 1997
+  },
+  {
+    "entryId": "rick-brunson-bulls-2004-nba-dads-and-sons",
+    "playerId": 1538,
+    "name": "Rick Brunson",
+    "number": 9,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Trail Blazers",
+      "Knicks",
+      "Clippers",
+      "SuperSonics"
+    ],
+    "rating": 69,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2004
+  },
+  {
+    "entryId": "amir-coffey-clippers-2022-nba-dads-and-sons",
+    "playerId": 1770,
+    "name": "Amir Coffey",
+    "number": 7,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Suns"
+    ],
+    "rating": 68,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "damien-wilkins-supersonics-2005-nba-dads-and-sons",
+    "playerId": 5592,
+    "name": "Damien Wilkins",
+    "number": 12,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "SuperSonics",
+    "teams": [
+      "SuperSonics",
+      "Thunder",
+      "Timberwolves",
+      "Hawks",
+      "Pistons",
+      "76ers",
+      "Pacers"
+    ],
+    "rating": 68,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2005
+  },
+  {
+    "entryId": "garrett-temple-wizards-2015-nba-dads-and-sons",
+    "playerId": 5186,
+    "name": "Garrett Temple",
+    "number": 17,
+    "positions": [
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Spurs",
+      "Bucks",
+      "Kings",
+      "Grizzlies",
+      "Nets",
+      "Bulls",
+      "Pelicans",
+      "Raptors"
+    ],
+    "rating": 68,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2015
+  },
+  {
+    "entryId": "jerian-grant-bulls-2018-nba-dads-and-sons",
+    "playerId": 2564,
+    "name": "Jerian Grant",
+    "number": 2,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls",
+      "Knicks",
+      "Magic",
+      "Wizards"
+    ],
+    "rating": 68,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2015,
+    "season": 2018
+  },
+  {
+    "entryId": "joe-bryant-76ers-1977-nba-dads-and-sons",
+    "playerId": 1543,
+    "name": "Joe Bryant",
+    "number": 23,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Clippers",
+      "Rockets"
+    ],
+    "rating": 68,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1975,
+    "season": 1977
+  },
+  {
+    "entryId": "ruben-nembhard-jazz-1997-nba-dads-and-sons",
+    "playerId": 4091,
+    "name": "Ruben Nembhard",
+    "number": 30,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1990s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz"
+    ],
+    "rating": 68,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1997
+  },
+  {
+    "entryId": "samaki-walker-lakers-2002-nba-dads-and-sons",
+    "playerId": 5432,
+    "name": "Samaki Walker",
+    "number": 52,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Mavericks",
+      "Spurs",
+      "Heat",
+      "Wizards",
+      "Pacers"
+    ],
+    "rating": 68,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1996,
+    "season": 2002
+  },
+  {
+    "entryId": "pace-mannion-jazz-1985-nba-dads-and-sons",
+    "playerId": 3656,
+    "name": "Pace Mannion",
+    "number": 18,
+    "positions": [
+      "SF"
+    ],
+    "era": "1980s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Warriors",
+      "Nets",
+      "Bucks",
+      "Pistons"
+    ],
+    "rating": 67,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1983,
+    "season": 1985
+  },
+  {
+    "entryId": "sidney-green-pistons-1987-nba-dads-and-sons",
+    "playerId": 2608,
+    "name": "Sidney Green",
+    "number": 12,
+    "positions": [
+      "PF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Bulls",
+      "Knicks",
+      "Magic",
+      "Spurs"
+    ],
+    "rating": 67,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1983,
+    "season": 1987
+  },
+  {
+    "entryId": "austin-daye-pistons-2011-nba-dads-and-sons",
+    "playerId": 1996,
+    "name": "Austin Daye",
+    "number": 5,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2010s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons",
+      "Grizzlies",
+      "Spurs",
+      "Hawks"
+    ],
+    "rating": 66,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2009,
+    "season": 2011
+  },
+  {
+    "entryId": "jeff-sheppard-hawks-1999-nba-dads-and-sons",
+    "playerId": 4869,
+    "name": "Jeff Sheppard",
+    "number": 15,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks"
+    ],
+    "rating": 66,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1999
+  },
+  {
+    "entryId": "walker-russell-hawks-1985-nba-dads-and-sons",
+    "playerId": 4718,
+    "name": "Walker Russell",
+    "number": 2,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Pistons",
+      "Pacers"
+    ],
+    "rating": 66,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1982,
+    "season": 1985
+  },
+  {
+    "entryId": "leron-ellis-hornets-1994-nba-dads-and-sons",
+    "playerId": 2219,
+    "name": "LeRon Ellis",
+    "number": 43,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Clippers",
+      "Heat"
+    ],
+    "rating": 65,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1991,
+    "season": 1994
+  },
+  {
+    "entryId": "pace-mannion-nets-1987-nba-dads-and-sons",
+    "playerId": 3656,
+    "name": "Pace Mannion",
+    "number": 20,
+    "positions": [
+      "SF"
+    ],
+    "era": "1980s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Warriors",
+      "Jazz",
+      "Bucks",
+      "Pistons"
+    ],
+    "rating": 65,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1983,
+    "season": 1987
+  },
+  {
+    "entryId": "phil-pressey-celtics-2015-nba-dads-and-sons",
+    "playerId": 4443,
+    "name": "Phil Pressey",
+    "number": 26,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "76ers"
+    ],
+    "rating": 65,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2015
+  },
+  {
+    "entryId": "terry-davis-wizards-1999-nba-dads-and-sons",
+    "playerId": 1981,
+    "name": "Terry Davis",
+    "number": 52,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards",
+      "Heat",
+      "Mavericks",
+      "Nuggets"
+    ],
+    "rating": 65,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1999
+  },
+  {
+    "entryId": "allie-mcguire-knicks-1974-nba-dads-and-sons",
+    "playerId": 3800,
+    "name": "Allie McGuire",
+    "number": 16,
+    "positions": [
+      "SG"
+    ],
+    "era": "1970s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks"
+    ],
+    "rating": 64,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1973,
+    "season": 1974
+  },
+  {
+    "entryId": "charles-claxton-celtics-1996-nba-dads-and-sons",
+    "playerId": 1754,
+    "name": "Charles Claxton",
+    "number": 51,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics"
+    ],
+    "rating": 64,
+    "accolades": [],
+    "country": "U.S. Virgin Islands",
+    "rings": 0,
+    "draftYear": 1994,
+    "season": 1996
+  },
+  {
+    "entryId": "coby-karl-lakers-2008-nba-dads-and-sons",
+    "playerId": 3257,
+    "name": "Coby Karl",
+    "number": 11,
+    "positions": [
+      "SG",
+      "SF",
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Warriors"
+    ],
+    "rating": 64,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2008
+  },
+  {
+    "entryId": "drew-barry-hawks-1998-nba-dads-and-sons",
+    "playerId": 1217,
+    "name": "Drew Barry",
+    "number": 10,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "SuperSonics",
+      "Warriors"
+    ],
+    "rating": 64,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1996,
+    "season": 1998
+  },
+  {
+    "entryId": "jabari-smith-76ers-2002-nba-dads-and-sons",
+    "playerId": 4975,
+    "name": "Jabari Smith",
+    "number": 41,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2000s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Kings",
+      "Nets"
+    ],
+    "rating": 64,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2000,
+    "season": 2002
+  },
+  {
+    "entryId": "jabari-walker-trail-blazers-2025-nba-dads-and-sons",
+    "playerId": 575,
+    "name": "Jabari Walker",
+    "number": 34,
+    "positions": [
+      "SF",
+      "PF",
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers",
+      "76ers"
+    ],
+    "rating": 64,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2025
+  },
+  {
+    "entryId": "stephen-thompson-kings-1992-nba-dads-and-sons",
+    "playerId": 5244,
+    "name": "Stephen Thompson",
+    "number": 5,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s",
+    "team": "Kings",
+    "teams": [
+      "Kings"
+    ],
+    "rating": 64,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1992
+  },
+  {
+    "entryId": "tony-price-clippers-1981-nba-dads-and-sons",
+    "playerId": 4451,
+    "name": "Tony Price",
+    "number": 34,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers"
+    ],
+    "rating": 64,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1979,
+    "season": 1981
+  },
+  {
+    "entryId": "carl-henry-kings-1986-nba-dads-and-sons",
+    "playerId": 2816,
+    "name": "Carl Henry",
+    "number": 11,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s",
+    "team": "Kings",
+    "teams": [
+      "Kings"
+    ],
+    "rating": 63,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1984,
+    "season": 1986
+  },
+  {
+    "entryId": "dick-garrett-lakers-1970-nba-dads-and-sons",
+    "playerId": 2455,
+    "name": "Dick Garrett",
+    "number": 20,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1970s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Braves",
+      "Bucks"
+    ],
+    "rating": 63,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1969,
+    "season": 1970
+  },
+  {
+    "entryId": "ron-harper-jr-celtics-2027-nba-dads-and-sons",
+    "playerId": 2735,
+    "name": "Ron Harper Jr.",
+    "number": 8,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Raptors",
+      "Pistons"
+    ],
+    "rating": 63,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2027
+  },
+  {
+    "entryId": "ron-harper-jr-celtics-2026-nba-dads-and-sons",
+    "playerId": 2735,
+    "name": "Ron Harper Jr.",
+    "number": 13,
+    "positions": [
+      "SF",
+      "PF",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Raptors",
+      "Pistons"
+    ],
+    "rating": 63,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "austin-rivers-clippers-2018-nba-dads-and-sons",
+    "playerId": 4600,
+    "name": "Austin Rivers",
+    "number": 25,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Clippers",
+    "teams": [
+      "Clippers",
+      "Hornets",
+      "Pelicans",
+      "Rockets",
+      "Nuggets",
+      "Timberwolves"
+    ],
+    "rating": 62,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2012,
+    "season": 2018
+  },
+  {
+    "entryId": "brett-vroman-jazz-1981-nba-dads-and-sons",
+    "playerId": 5403,
+    "name": "Brett Vroman",
+    "number": 52,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz"
+    ],
+    "rating": 62,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1978,
+    "season": 1981
+  },
+  {
+    "entryId": "byron-houston-kings-1996-nba-dads-and-sons",
+    "playerId": 2932,
+    "name": "Byron Houston",
+    "number": 35,
+    "positions": [
+      "PF"
+    ],
+    "era": "1990s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Warriors",
+      "SuperSonics"
+    ],
+    "rating": 62,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1992,
+    "season": 1996
+  },
+  {
+    "entryId": "david-stockton-kings-2015-nba-dads-and-sons",
+    "playerId": 5092,
+    "name": "David Stockton",
+    "number": 9,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Jazz"
+    ],
+    "rating": 62,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2015
+  },
+  {
+    "entryId": "jay-murphy-bullets-1987-nba-dads-and-sons",
+    "playerId": 4031,
+    "name": "Jay Murphy",
+    "number": 42,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1980s",
+    "team": "Bullets",
+    "teams": [
+      "Bullets",
+      "Clippers"
+    ],
+    "rating": 62,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1984,
+    "season": 1987
+  },
+  {
+    "entryId": "leo-rautins-76ers-1984-nba-dads-and-sons",
+    "playerId": 4512,
+    "name": "Leo Rautins",
+    "number": 11,
+    "positions": [
+      "SF"
+    ],
+    "era": "1980s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Hawks"
+    ],
+    "rating": 61,
+    "accolades": [],
+    "country": "Canada",
+    "rings": 0,
+    "draftYear": 1983,
+    "season": 1984
+  },
+  {
+    "entryId": "norm-cook-celtics-1977-nba-dads-and-sons",
+    "playerId": 1828,
+    "name": "Norm Cook",
+    "number": 52,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "Nuggets"
+    ],
+    "rating": 61,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1976,
+    "season": 1977
+  },
+  {
+    "entryId": "xavier-henry-lakers-2014-nba-dads-and-sons",
+    "playerId": 2820,
+    "name": "Xavier Henry",
+    "number": 7,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Grizzlies",
+      "Hornets"
+    ],
+    "rating": 61,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2010,
+    "season": 2014
+  },
+  {
+    "entryId": "corey-crowder-jazz-1992-nba-dads-and-sons",
+    "playerId": 1893,
+    "name": "Corey Crowder",
+    "number": 15,
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Spurs"
+    ],
+    "rating": 60,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1992
+  },
+  {
+    "entryId": "glen-rice-jr-wizards-2014-nba-dads-and-sons",
+    "playerId": 4567,
+    "name": "Glen Rice Jr.",
+    "number": 14,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards"
+    ],
+    "rating": 60,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2013,
+    "season": 2014
+  },
+  {
+    "entryId": "patrick-ewing-hornets-2011-nba-dads-and-sons",
+    "playerId": 2263,
+    "name": "Patrick Ewing",
+    "number": 22,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2010s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets"
+    ],
+    "rating": 60,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2008,
+    "season": 2011
+  },
+  {
+    "entryId": "roy-marble-hawks-1990-nba-dads-and-sons",
+    "playerId": 3664,
+    "name": "Roy Marble",
+    "number": 22,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Nuggets"
+    ],
+    "rating": 60,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1989,
+    "season": 1990
+  },
+  {
+    "entryId": "taurean-green-nuggets-2008-nba-dads-and-sons",
+    "playerId": 2610,
+    "name": "Taurean Green",
+    "number": 0,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2000s",
+    "team": "Nuggets",
+    "teams": [
+      "Nuggets"
+    ],
+    "rating": 60,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2007,
+    "season": 2008
+  },
+  {
+    "entryId": "andy-rautins-knicks-2011-nba-dads-and-sons",
+    "playerId": 4511,
+    "name": "Andy Rautins",
+    "number": 11,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2010s",
+    "team": "Knicks",
+    "teams": [
+      "Knicks"
+    ],
+    "rating": 59,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2010,
+    "season": 2011
+  },
+  {
+    "entryId": "kevin-salvadori-kings-1997-nba-dads-and-sons",
+    "playerId": 4729,
+    "name": "Kevin Salvadori",
+    "number": 32,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s",
+    "team": "Kings",
+    "teams": [
+      "Kings"
+    ],
+    "rating": 59,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1997
+  },
+  {
+    "entryId": "rickie-winslow-bucks-1988-nba-dads-and-sons",
+    "playerId": 5712,
+    "name": "Rickie Winslow",
+    "number": 31,
+    "positions": [
+      "SF"
+    ],
+    "era": "1980s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks"
+    ],
+    "rating": 59,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1987,
+    "season": 1988
+  },
+  {
+    "entryId": "vince-edwards-rockets-2019-nba-dads-and-sons",
+    "playerId": 2195,
+    "name": "Vince Edwards",
+    "number": 12,
+    "positions": [
+      "SF"
+    ],
+    "era": "2010s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets"
+    ],
+    "rating": 59,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2018,
+    "season": 2019
+  },
+  {
+    "entryId": "devin-carter-kings-2026-nba-dads-and-sons",
+    "playerId": 556,
+    "name": "Devin Carter",
+    "number": 22,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Celtics"
+    ],
+    "rating": 58,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2024,
+    "season": 2026
+  },
+  {
+    "entryId": "frank-kornet-bucks-1991-nba-dads-and-sons",
+    "playerId": 3378,
+    "name": "Frank Kornet",
+    "number": 8,
+    "positions": [
+      "PF"
+    ],
+    "era": "1990s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks"
+    ],
+    "rating": 58,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1989,
+    "season": 1991
+  },
+  {
+    "entryId": "jeff-taylor-rockets-1983-nba-dads-and-sons",
+    "playerId": 5169,
+    "name": "Jeff Taylor",
+    "number": 13,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Pistons"
+    ],
+    "rating": 58,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1982,
+    "season": 1983
+  },
+  {
+    "entryId": "matt-guokas-warriors-1947-nba-dads-and-sons",
+    "playerId": 2649,
+    "name": "Matt Guokas",
+    "number": 14,
+    "positions": [
+      "SF"
+    ],
+    "era": "1940s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 58,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1947
+  },
+  {
+    "entryId": "pete-nance-bucks-2026-nba-dads-and-sons",
+    "playerId": 4061,
+    "name": "Pete Nance",
+    "number": 35,
+    "positions": [
+      "PF",
+      "SF",
+      "C"
+    ],
+    "era": "2020s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Cavaliers"
+    ],
+    "rating": 58,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "chris-washburn-hawks-1988-nba-dads-and-sons",
+    "playerId": 238,
+    "name": "Chris Washburn",
+    "number": 50,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Warriors"
+    ],
+    "rating": 57,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1986,
+    "season": 1988
+  },
+  {
+    "entryId": "frank-kornet-bucks-1990-nba-dads-and-sons",
+    "playerId": 3378,
+    "name": "Frank Kornet",
+    "number": 8,
+    "positions": [
+      "PF"
+    ],
+    "era": "1990s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks"
+    ],
+    "rating": 57,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1989,
+    "season": 1990
+  },
+  {
+    "entryId": "george-karl-spurs-1977-nba-dads-and-sons",
+    "playerId": 3258,
+    "name": "George Karl",
+    "number": 22,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 57,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1973,
+    "season": 1977
+  },
+  {
+    "entryId": "melvin-booker-warriors-1997-nba-dads-and-sons",
+    "playerId": 1376,
+    "name": "Melvin Booker",
+    "number": 5,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors",
+      "Rockets"
+    ],
+    "rating": 57,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1997
+  },
+  {
+    "entryId": "milt-wagner-lakers-1988-nba-dads-and-sons",
+    "playerId": 5414,
+    "name": "Milt Wagner",
+    "number": 20,
+    "positions": [
+      "SG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Heat"
+    ],
+    "rating": 57,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1986,
+    "season": 1988
+  },
+  {
+    "entryId": "rich-dumas-mavericks-1969-nba-dads-and-sons",
+    "playerId": 2137,
+    "name": "Rich Dumas",
+    "number": 25,
+    "positions": [
+      "SF"
+    ],
+    "era": "1960s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks"
+    ],
+    "rating": 57,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1968,
+    "season": 1969
+  },
+  {
+    "entryId": "sean-higgins-magic-1992-nba-dads-and-sons",
+    "playerId": 2852,
+    "name": "Sean Higgins",
+    "number": 15,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1990s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Spurs",
+      "Warriors",
+      "Nets",
+      "76ers",
+      "Trail Blazers"
+    ],
+    "rating": 57,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1990,
+    "season": 1992
+  },
+  {
+    "entryId": "tito-horford-bucks-1989-nba-dads-and-sons",
+    "playerId": 2924,
+    "name": "Tito Horford",
+    "number": 50,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Bullets"
+    ],
+    "rating": 57,
+    "accolades": [],
+    "country": "Dominican Republic",
+    "rings": 0,
+    "draftYear": 1988,
+    "season": 1989
+  },
+  {
+    "entryId": "walt-piatkowski-rockets-1970-nba-dads-and-sons",
+    "playerId": 4376,
+    "name": "Walt Piatkowski",
+    "number": 34,
+    "positions": [
+      "PF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Floridians"
+    ],
+    "rating": 57,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1968,
+    "season": 1970
+  },
+  {
+    "entryId": "walt-piatkowski-rockets-1969-nba-dads-and-sons",
+    "playerId": 4376,
+    "name": "Walt Piatkowski",
+    "number": 34,
+    "positions": [
+      "PF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Floridians"
+    ],
+    "rating": 57,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1968,
+    "season": 1969
+  },
+  {
+    "entryId": "wayne-chapman-colonels-1970-nba-dads-and-sons",
+    "playerId": 1708,
+    "name": "Wayne Chapman",
+    "number": 32,
+    "positions": [
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Colonels",
+    "teams": [
+      "Colonels",
+      "Pacers"
+    ],
+    "rating": 57,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1967,
+    "season": 1970
+  },
+  {
+    "entryId": "wayne-chapman-colonels-1969-nba-dads-and-sons",
+    "playerId": 1708,
+    "name": "Wayne Chapman",
+    "number": 32,
+    "positions": [
+      "SF"
+    ],
+    "era": "1960s-1970s",
+    "team": "Colonels",
+    "teams": [
+      "Colonels",
+      "Pacers"
+    ],
+    "rating": 57,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1967,
+    "season": 1969
+  },
+  {
+    "entryId": "al-salvadori-oaks-1968-nba-dads-and-sons",
+    "playerId": 4728,
+    "name": "Al Salvadori",
+    "number": 15,
+    "positions": [
+      "SF"
+    ],
+    "era": "1960s",
+    "team": "Oaks",
+    "teams": [
+      "Oaks"
+    ],
+    "rating": 56,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1967,
+    "season": 1968
+  },
+  {
+    "entryId": "askia-jones-timberwolves-1995-nba-dads-and-sons",
+    "playerId": 3170,
+    "name": "Askia Jones",
+    "number": 2,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves"
+    ],
+    "rating": 56,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1995
+  },
+  {
+    "entryId": "devin-carter-kings-2025-nba-dads-and-sons",
+    "playerId": 556,
+    "name": "Devin Carter",
+    "number": 22,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Kings",
+    "teams": [
+      "Kings",
+      "Celtics"
+    ],
+    "rating": 56,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2024,
+    "season": 2025
+  },
+  {
+    "entryId": "larry-mikan-cavaliers-1971-nba-dads-and-sons",
+    "playerId": 3888,
+    "name": "Larry Mikan",
+    "number": 30,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers"
+    ],
+    "rating": 56,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1970,
+    "season": 1971
+  },
+  {
+    "entryId": "mychel-thompson-cavaliers-2012-nba-dads-and-sons",
+    "playerId": 5242,
+    "name": "Mychel Thompson",
+    "number": 21,
+    "positions": [
+      "SG"
+    ],
+    "era": "2010s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers"
+    ],
+    "rating": 56,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2012
+  },
+  {
+    "entryId": "richard-coffey-timberwolves-1991-nba-dads-and-sons",
+    "playerId": 1771,
+    "name": "Richard Coffey",
+    "number": 33,
+    "positions": [
+      "SF"
+    ],
+    "era": "1990s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves"
+    ],
+    "rating": 56,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1991
+  },
+  {
+    "entryId": "tito-horford-bucks-1990-nba-dads-and-sons",
+    "playerId": 2924,
+    "name": "Tito Horford",
+    "number": 50,
+    "positions": [
+      "C"
+    ],
+    "era": "1980s-1990s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Bullets"
+    ],
+    "rating": 56,
+    "accolades": [],
+    "country": "Dominican Republic",
+    "rings": 0,
+    "draftYear": 1988,
+    "season": 1990
+  },
+  {
+    "entryId": "walt-szczerbiak-condors-1972-nba-dads-and-sons",
+    "playerId": 5150,
+    "name": "Walt Szczerbiak",
+    "number": 21,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s",
+    "team": "Condors",
+    "teams": [
+      "Condors"
+    ],
+    "rating": 56,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1971,
+    "season": 1972
+  },
+  {
+    "entryId": "xavier-silas-celtics-2018-nba-dads-and-sons",
+    "playerId": 4891,
+    "name": "Xavier Silas",
+    "number": 9,
+    "positions": [
+      "SG"
+    ],
+    "era": "2010s",
+    "team": "Celtics",
+    "teams": [
+      "Celtics",
+      "76ers"
+    ],
+    "rating": 56,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2018
+  },
+  {
+    "entryId": "bill-edwards-76ers-1994-nba-dads-and-sons",
+    "playerId": 2180,
+    "name": "Bill Edwards",
+    "number": 40,
+    "positions": [
+      "PF"
+    ],
+    "era": "1990s",
+    "team": "76ers",
+    "teams": [
+      "76ers"
+    ],
+    "rating": 55,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1994
+  },
+  {
+    "entryId": "collis-temple-spurs-1975-nba-dads-and-sons",
+    "playerId": 5185,
+    "name": "Collis Temple",
+    "number": 40,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 55,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1974,
+    "season": 1975
+  },
+  {
+    "entryId": "david-vaughn-squires-1975-nba-dads-and-sons",
+    "playerId": 5377,
+    "name": "David Vaughn",
+    "number": 45,
+    "positions": [
+      "C"
+    ],
+    "era": "1970s",
+    "team": "Squires",
+    "teams": [
+      "Squires"
+    ],
+    "rating": 55,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1975,
+    "season": 1975
+  },
+  {
+    "entryId": "earle-higgins-pacers-1971-nba-dads-and-sons",
+    "playerId": 2849,
+    "name": "Earle Higgins",
+    "number": 23,
+    "positions": [
+      "PF"
+    ],
+    "era": "1970s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers"
+    ],
+    "rating": 55,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1970,
+    "season": 1971
+  },
+  {
+    "entryId": "erik-murphy-bulls-2014-nba-dads-and-sons",
+    "playerId": 4030,
+    "name": "Erik Murphy",
+    "number": 31,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s",
+    "team": "Bulls",
+    "teams": [
+      "Bulls"
+    ],
+    "rating": 55,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2013,
+    "season": 2014
+  },
+  {
+    "entryId": "george-karl-spurs-1975-nba-dads-and-sons",
+    "playerId": 3258,
+    "name": "George Karl",
+    "number": 22,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs"
+    ],
+    "rating": 55,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1973,
+    "season": 1975
+  },
+  {
+    "entryId": "david-vaughn-magic-1997-nba-dads-and-sons",
+    "playerId": 5378,
+    "name": "David Vaughn",
+    "number": 42,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Nets"
+    ],
+    "rating": 54,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1995,
+    "season": 1997
+  },
+  {
+    "entryId": "jackson-vroman-hornets-2006-nba-dads-and-sons",
+    "playerId": 5404,
+    "name": "Jackson Vroman",
+    "number": 4,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2000s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Suns"
+    ],
+    "rating": 54,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2004,
+    "season": 2006
+  },
+  {
+    "entryId": "johnny-davis-wizards-2025-nba-dads-and-sons",
+    "playerId": 1967,
+    "name": "Johnny Davis",
+    "number": 1,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Wizards",
+    "teams": [
+      "Wizards"
+    ],
+    "rating": 54,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2022,
+    "season": 2025
+  },
+  {
+    "entryId": "sean-higgins-76ers-1996-nba-dads-and-sons",
+    "playerId": 2852,
+    "name": "Sean Higgins",
+    "number": 9,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1990s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Spurs",
+      "Magic",
+      "Warriors",
+      "Nets",
+      "Trail Blazers"
+    ],
+    "rating": 54,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1990,
+    "season": 1996
+  },
+  {
+    "entryId": "xavier-silas-76ers-2012-nba-dads-and-sons",
+    "playerId": 4891,
+    "name": "Xavier Silas",
+    "number": 25,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2010s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Celtics"
+    ],
+    "rating": 54,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2012
+  },
+  {
+    "entryId": "david-vaughn-nets-1998-nba-dads-and-sons",
+    "playerId": 5378,
+    "name": "David Vaughn",
+    "number": 42,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "1990s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Magic"
+    ],
+    "rating": 53,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1995,
+    "season": 1998
+  },
+  {
+    "entryId": "jeff-taylor-bobcats-2013-nba-dads-and-sons",
+    "playerId": 5171,
+    "name": "Jeff Taylor",
+    "number": 44,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2010s",
+    "team": "Bobcats",
+    "teams": [
+      "Bobcats",
+      "Hornets"
+    ],
+    "rating": 53,
+    "accolades": [],
+    "country": "Sweden",
+    "rings": 0,
+    "draftYear": 2012,
+    "season": 2013
+  },
+  {
+    "entryId": "joe-young-pacers-2017-nba-dads-and-sons",
+    "playerId": 5786,
+    "name": "Joe Young",
+    "number": 1,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers"
+    ],
+    "rating": 53,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2015,
+    "season": 2017
+  },
+  {
+    "entryId": "devyn-marble-magic-2016-nba-dads-and-sons",
+    "playerId": 3663,
+    "name": "Devyn Marble",
+    "number": 11,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2010s",
+    "team": "Magic",
+    "teams": [
+      "Magic"
+    ],
+    "rating": 52,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2014,
+    "season": 2016
+  },
+  {
+    "entryId": "jackson-vroman-suns-2005-nba-dads-and-sons",
+    "playerId": 5404,
+    "name": "Jackson Vroman",
+    "number": 4,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2000s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Hornets"
+    ],
+    "rating": 52,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2004,
+    "season": 2005
+  },
+  {
+    "entryId": "jase-richardson-magic-2027-nba-dads-and-sons",
+    "playerId": 4570,
+    "name": "Jase Richardson",
+    "number": 11,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic"
+    ],
+    "rating": 52,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2025,
+    "season": 2027
+  },
+  {
+    "entryId": "jase-richardson-magic-2026-nba-dads-and-sons",
+    "playerId": 4570,
+    "name": "Jase Richardson",
+    "number": 11,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic"
+    ],
+    "rating": 52,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2025,
+    "season": 2026
+  },
+  {
+    "entryId": "nolan-smith-trail-blazers-2013-nba-dads-and-sons",
+    "playerId": 4990,
+    "name": "Nolan Smith",
+    "number": 4,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers"
+    ],
+    "rating": 52,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2011,
+    "season": 2013
+  },
+  {
+    "entryId": "dajuan-wagner-cavaliers-2003-nba-dads-and-sons",
+    "playerId": 5413,
+    "name": "Dajuan Wagner",
+    "number": 2,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2000s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Warriors"
+    ],
+    "rating": 51,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2002,
+    "season": 2003
+  },
+  {
+    "entryId": "joe-young-pacers-2016-nba-dads-and-sons",
+    "playerId": 5786,
+    "name": "Joe Young",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers"
+    ],
+    "rating": 51,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2015,
+    "season": 2016
+  },
+  {
+    "entryId": "bronny-james-lakers-2026-nba-dads-and-sons",
+    "playerId": 3052,
+    "name": "Bronny James",
+    "number": 9,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 50,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2024,
+    "season": 2026
+  },
+  {
+    "entryId": "bronny-james-lakers-2025-nba-dads-and-sons",
+    "playerId": 3052,
+    "name": "Bronny James",
+    "number": 9,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers"
+    ],
+    "rating": 50,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2024,
+    "season": 2025
+  },
+  {
+    "entryId": "cory-higgins-bobcats-2012-nba-dads-and-sons",
+    "playerId": 2848,
+    "name": "Cory Higgins",
+    "number": 11,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s",
+    "team": "Bobcats",
+    "teams": [
+      "Bobcats"
+    ],
+    "rating": 50,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2012
+  },
+  {
+    "entryId": "dajuan-wagner-cavaliers-2004-nba-dads-and-sons",
+    "playerId": 5413,
+    "name": "Dajuan Wagner",
+    "number": 2,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2000s",
+    "team": "Cavaliers",
+    "teams": [
+      "Cavaliers",
+      "Warriors"
+    ],
+    "rating": 50,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2002,
+    "season": 2004
+  },
+  {
+    "entryId": "diante-garrett-jazz-2014-nba-dads-and-sons",
+    "playerId": 2456,
+    "name": "Diante Garrett",
+    "number": 8,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Suns"
+    ],
+    "rating": 50,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2014
+  },
+  {
+    "entryId": "duane-washington-jr-suns-2023-nba-dads-and-sons",
+    "playerId": 5472,
+    "name": "Duane Washington Jr.",
+    "number": 4,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Pacers"
+    ],
+    "rating": 50,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2023
+  },
+  {
+    "entryId": "duane-washington-jr-pacers-2022-nba-dads-and-sons",
+    "playerId": 5472,
+    "name": "Duane Washington Jr.",
+    "number": 4,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Suns"
+    ],
+    "rating": 50,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "ethan-thompson-pacers-2026-nba-dads-and-sons",
+    "playerId": 5233,
+    "name": "Ethan Thompson",
+    "number": 55,
+    "positions": [
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers"
+    ],
+    "rating": 50,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2026
+  },
+  {
+    "entryId": "jeff-taylor-hornets-2015-nba-dads-and-sons",
+    "playerId": 5171,
+    "name": "Jeff Taylor",
+    "number": 44,
+    "positions": [
+      "SF"
+    ],
+    "era": "2010s",
+    "team": "Hornets",
+    "teams": [
+      "Hornets",
+      "Bobcats"
+    ],
+    "rating": 50,
+    "accolades": [],
+    "country": "Sweden",
+    "rings": 0,
+    "draftYear": 2012,
+    "season": 2015
+  },
+  {
+    "entryId": "jett-howard-magic-2026-nba-dads-and-sons",
+    "playerId": 2937,
+    "name": "Jett Howard",
+    "number": 13,
+    "positions": [
+      "SF",
+      "PF",
+      "SG"
+    ],
+    "era": "2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Mavericks"
+    ],
+    "rating": 50,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2023,
+    "season": 2026
+  },
+  {
+    "entryId": "jett-howard-magic-2025-nba-dads-and-sons",
+    "playerId": 2937,
+    "name": "Jett Howard",
+    "number": 13,
+    "positions": [
+      "SF",
+      "SG",
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Mavericks"
+    ],
+    "rating": 50,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2023,
+    "season": 2025
+  },
+  {
+    "entryId": "julian-washburn-grizzlies-2019-nba-dads-and-sons",
+    "playerId": 5467,
+    "name": "Julian Washburn",
+    "number": 4,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2010s",
+    "team": "Grizzlies",
+    "teams": [
+      "Grizzlies"
+    ],
+    "rating": 50,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2019
+  },
+  {
+    "entryId": "larry-drew-ii-pelicans-2018-nba-dads-and-sons",
+    "playerId": 2118,
+    "name": "Larry Drew II",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s",
+    "team": "Pelicans",
+    "teams": [
+      "Pelicans",
+      "76ers"
+    ],
+    "rating": 50,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2018
+  },
+  {
+    "entryId": "larry-drew-ii-76ers-2015-nba-dads-and-sons",
+    "playerId": 2118,
+    "name": "Larry Drew II",
+    "number": 27,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Pelicans"
+    ],
+    "rating": 50,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2015
+  },
+  {
+    "entryId": "nico-mannion-warriors-2021-nba-dads-and-sons",
+    "playerId": 3655,
+    "name": "Nico Mannion",
+    "number": 2,
+    "positions": [
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Warriors",
+    "teams": [
+      "Warriors"
+    ],
+    "rating": 50,
+    "accolades": [],
+    "country": "Italy",
+    "rings": 0,
+    "draftYear": 2020,
+    "season": 2021
+  },
+  {
+    "entryId": "nolan-smith-trail-blazers-2012-nba-dads-and-sons",
+    "playerId": 4990,
+    "name": "Nolan Smith",
+    "number": 4,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s",
+    "team": "Trail Blazers",
+    "teams": [
+      "Trail Blazers"
+    ],
+    "rating": 50,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2011,
+    "season": 2012
+  },
+  {
+    "entryId": "walker-russell-pistons-2012-nba-dads-and-sons",
+    "playerId": 4719,
+    "name": "Walker Russell",
+    "number": 23,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s",
+    "team": "Pistons",
+    "teams": [
+      "Pistons"
+    ],
+    "rating": 50,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2012
+  },
+  {
+    "entryId": "press-maravich-ironmen-1947-nba-dads-and-sons",
+    "playerId": 3662,
+    "name": "Press Maravich",
+    "number": 12,
+    "positions": [
+      "SF"
+    ],
+    "era": "1940s",
+    "team": "Ironmen",
+    "teams": [
+      "Ironmen"
+    ],
+    "rating": 46,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1947
   }
 ]

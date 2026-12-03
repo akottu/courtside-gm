@@ -1,6 +1,6 @@
 /**
  * Journey: playing Package Deal against the CPU: players come up in pairs and one bid buys both; the weakest of your six is cut.
- * A signed-in player plays to the result and the game is saved with its coins;
+ * A signed-in player, with the mode open, plays to the result and the game is saved with its coins;
  * an unknown pool in the URL starts the game on a real pool instead.
  * The signed-out visitor's game: tests/e2e/journeys/play/visitor.test.ts.
  */
@@ -11,12 +11,13 @@ import { assertSavedAsShown, playSignedIn, startsOnRealPool } from "../../../hel
 
 const browser = useBrowser();
 
-test("a signed-in player plays Package Deal to its result: one game saved as shown, and the coins shown added", async () => {
+test("a signed-in player who has opened Package Deal plays it to its result: one game saved as shown, and the coins shown added", async () => {
   const g = await playSignedIn(
     browser(),
     appUrl("/package-deal?category=modern-day"),
     "Package Deal",
     /^✓ Game saved$/,
+    "package-deal",
   );
   const game = await assertSavedAsShown(g, { mode: "package-deal", category: "modern-day" });
   assert.equal(game.user_roster.length, 5);

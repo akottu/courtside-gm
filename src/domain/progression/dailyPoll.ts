@@ -119,4 +119,4 @@ export const HOSTABLE_POLL_MODES: readonly PollMode[] = [
   "xfactor",
 ];
 /** Poll modes that are group lobbies, which are always open online. */
-export const LOBBY_POLL_MODES: readonly PollMode[] = ["cut", "playoff-run"];
+export const LOBBY_POLL_MODES: readonly PollMode[] = ["cut"];

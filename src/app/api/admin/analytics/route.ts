@@ -5,6 +5,9 @@ import { getAdminClient } from "@/server/supabaseAdmin";
 import { currentDay } from "@/domain/progression/missions";
 import { dayRange } from "@/domain/site/analyticsReport";
 
+// Every database read here is fresh: Next would otherwise keep a fetch whose URL repeats.
+export const fetchCache = "force-no-store";
+
 export const dynamic = "force-dynamic";
 
 const DAY = /^\d{4}-\d{2}-\d{2}$/;

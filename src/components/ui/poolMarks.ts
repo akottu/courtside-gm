@@ -29,6 +29,10 @@ const TEAM_COLORS: Record<string, Colors> = {
   cavaliers: ["#860038", "#FDBB30", "#041E42"],
   spurs: ["#000000", "#C4CED4", "#FFFFFF"],
   sixers: ["#006BB6", "#ED174C", "#FFFFFF"],
+  pacers: ["#002D62", "#FDBB30", "#BEC0C2"],
+  kings: ["#5A2D81", "#63727A", "#FFFFFF"],
+  suns: ["#1D1160", "#E56020", "#F9AD1B"],
+  rockets: ["#CE1141", "#C4CED4", "#000000"],
 };
 
 const RIVALRIES: Record<string, [string, string]> = {
@@ -38,6 +42,12 @@ const RIVALRIES: Record<string, [string, string]> = {
   "warriors-vs-cavaliers": ["warriors", "cavaliers"],
   "spurs-vs-lakers": ["spurs", "lakers"],
   "celtics-vs-sixers": ["celtics", "sixers"],
+  "celtics-vs-pistons": ["celtics", "pistons"],
+  "knicks-vs-pacers": ["knicks", "pacers"],
+  "lakers-vs-kings": ["lakers", "kings"],
+  "suns-vs-spurs": ["suns", "spurs"],
+  "warriors-vs-rockets": ["warriors", "rockets"],
+  "heat-vs-celtics": ["heat", "celtics"],
 };
 
 const POSITIONS: Record<string, string> = {
@@ -135,6 +145,12 @@ export const POOL_ICONS: Record<string, IconName> = {
   "sneaker-icons": "steps",
   "players-who-rap": "lyrics",
   rappers: "mic_external_on",
+  "celebrity-mvps": "theater_comedy",
+  "two-sport": "sports_baseball",
+  "head-coaches": "sports",
+  "player-coaches": "assignment_ind",
+  big3: "looks_3",
+  "front-office": "business_center",
   "dunk-contest": "keyboard_double_arrow_up",
   "2k-covers": "sports_esports",
   // Family and quirks

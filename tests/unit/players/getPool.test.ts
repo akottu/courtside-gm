@@ -5,21 +5,35 @@ import { getPool } from "@/domain/players/pools";
 import { poolEntries } from "@/domain/players/poolData";
 import { withSeed } from "@/domain/rng";
 
-test("a pool's players carry their entry's rating and country", () => {
-  const [first] = poolEntries("international");
-  const player = getPool("international").find((p) => p.id === first.playerId)!;
-  assert.equal(player.name, first.name);
-  assert.equal(player.rating, first.rating);
-  assert.equal(player.country, first.country);
+/** A pool's entries whose player has no other version in that pool (so getPool must use exactly that entry). */
+const singleVersion = (poolId: string) => {
+  const entries = poolEntries(poolId);
+  return entries.filter((e) => entries.filter((o) => o.playerId === e.playerId).length === 1);
+};
+
+test("a pool's players carry their entry's rating, country and season", () => {
+  const entries = singleVersion("international");
+  assert.ok(entries.length > 0, "the pool has a player with one version");
+  const players = getPool("international");
+  for (const e of entries) {
+    const player = players.find((p) => p.id === e.playerId)!;
+    assert.equal(player.name, e.name);
+    assert.equal(player.rating, e.rating, e.name);
+    assert.equal(player.country, e.country, e.name);
+    assert.equal(player.season, e.season, e.name);
+  }
 });
 
-test("a player's card team comes first, ahead of his career's first team, and isn't listed twice", () => {
-  // Modern Day cards put players on teams other than their first, e.g. a 76ers LeBron James.
-  const card = poolEntries("modern-day").find((e) => e.teams[0] !== e.team && e.teams.includes(e.team))!;
-  assert.ok(card, "the pool has a card on a team the player had later");
-  const player = getPool("modern-day").find((p) => p.id === card.playerId)!;
-  assert.equal(player.teams[0], card.team);
-  assert.equal(new Set(player.teams).size, player.teams.length);
+test("a player's teams start with his card's team, and no team is listed twice", () => {
+  // Every card today already lists its own team first; getPool must keep it there and not add it again.
+  const entries = singleVersion("modern-day");
+  const players = getPool("modern-day");
+  for (const e of entries) {
+    const player = players.find((p) => p.id === e.playerId)!;
+    assert.equal(player.teams[0], e.team, e.name);
+    assert.equal(new Set(player.teams).size, player.teams.length, e.name);
+    assert.deepEqual(new Set(player.teams), new Set([e.team, ...e.teams]), e.name);
+  }
 });
 
 test("a player with two versions in a pool (Thunder KD and Warriors KD) appears once", () => {

@@ -1,48 +1,498 @@
 [
   {
-    "entryId": "hustle-163",
+    "entryId": "shaquille-o-neal-lakers-2000-hustle",
+    "playerId": 11,
+    "name": "Shaquille O'Neal",
+    "number": 34,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Lakers",
+    "teams": [
+      "Lakers",
+      "Magic",
+      "Heat",
+      "Suns",
+      "Cavaliers",
+      "Celtics"
+    ],
+    "rating": 98,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1992,
+    "season": 2000
+  },
+  {
+    "entryId": "julius-erving-nets-1976-hustle",
+    "playerId": 25,
+    "name": "Julius Erving",
+    "number": 32,
+    "positions": [
+      "SF"
+    ],
+    "era": "1970s-1980s",
+    "team": "Nets",
+    "teams": [
+      "Nets",
+      "Squires",
+      "76ers"
+    ],
+    "rating": 97,
+    "accolades": [
+      "2x Champion",
+      "3x ABA MVP",
+      "5x All-ABA"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 1976
+  },
+  {
+    "entryId": "dirk-nowitzki-mavericks-2011-hustle",
+    "playerId": 18,
+    "name": "Dirk Nowitzki",
+    "number": 41,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks"
+    ],
+    "rating": 95,
+    "accolades": [
+      "MVP",
+      "Champion",
+      "Finals MVP"
+    ],
+    "country": "Germany",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2011
+  },
+  {
+    "entryId": "allen-iverson-76ers-2001-hustle",
+    "playerId": 33,
+    "name": "Allen Iverson",
+    "number": 3,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Nuggets",
+      "Pistons"
+    ],
+    "rating": 94,
+    "accolades": [
+      "MVP",
+      "2x Scoring Champ",
+      "3x All-NBA"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1996,
+    "season": 2001
+  },
+  {
+    "entryId": "charles-barkley-suns-1993-hustle",
+    "playerId": 21,
+    "name": "Charles Barkley",
+    "number": 34,
+    "positions": [
+      "PF",
+      "C",
+      "SF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "76ers",
+      "Rockets"
+    ],
+    "rating": 94,
+    "accolades": [
+      "MVP",
+      "8x All-NBA",
+      "7x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1984,
+    "season": 1993
+  },
+  {
+    "entryId": "luka-doncic-mavericks-2022-hustle",
+    "playerId": 43,
+    "name": "Luka Doncic",
+    "number": 77,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Mavericks",
+    "teams": [
+      "Mavericks",
+      "Lakers"
+    ],
+    "rating": 92,
+    "accolades": [
+      "3x All-NBA",
+      "Rookie of the Year",
+      "3x All-Star"
+    ],
+    "country": "Slovenia",
+    "rings": 0,
+    "draftYear": 2018,
+    "season": 2022
+  },
+  {
+    "entryId": "maurice-cheeks-76ers-1983-hustle",
+    "playerId": 348,
+    "name": "Maurice Cheeks",
+    "number": 10,
+    "positions": [
+      "PG"
+    ],
+    "era": "1970s-1990s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Spurs",
+      "Knicks",
+      "Hawks",
+      "Nets"
+    ],
+    "rating": 91,
+    "accolades": [
+      "Champion",
+      "All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 1983
+  },
+  {
+    "entryId": "doc-rivers-hawks-1988-hustle",
+    "playerId": 4602,
+    "name": "Doc Rivers",
+    "number": 25,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Clippers",
+      "Knicks",
+      "Spurs"
+    ],
+    "rating": 90,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1983,
+    "season": 1988
+  },
+  {
+    "entryId": "mark-jackson-pacers-1999-hustle",
+    "playerId": 3027,
+    "name": "Mark Jackson",
+    "number": 13,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Pacers",
+    "teams": [
+      "Pacers",
+      "Knicks",
+      "Clippers",
+      "Nuggets",
+      "Raptors",
+      "Jazz",
+      "Rockets"
+    ],
+    "rating": 89,
+    "accolades": [
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1987,
+    "season": 1999
+  },
+  {
+    "entryId": "trae-young-hawks-2022-hustle",
+    "playerId": 170,
+    "name": "Trae Young",
+    "number": 11,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Hawks",
+    "teams": [
+      "Hawks",
+      "Wizards"
+    ],
+    "rating": 89,
+    "accolades": [
+      "All-NBA",
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "kenny-smith-rockets-1991-hustle",
+    "playerId": 598,
+    "name": "Kenny Smith",
+    "number": 30,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Rockets",
+    "teams": [
+      "Rockets",
+      "Kings",
+      "Nuggets"
+    ],
+    "rating": 87,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1991
+  },
+  {
+    "entryId": "khris-middleton-bucks-2022-hustle",
+    "playerId": 110,
+    "name": "Khris Middleton",
+    "number": 22,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Bucks",
+    "teams": [
+      "Bucks",
+      "Pistons",
+      "Wizards"
+    ],
+    "rating": 87,
+    "accolades": [
+      "Champion",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "aaron-mckie-76ers-2001-hustle",
+    "playerId": 3812,
+    "name": "Aaron McKie",
+    "number": 8,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Trail Blazers",
+      "Pistons",
+      "Lakers"
+    ],
+    "rating": 86,
+    "accolades": [
+      "Sixth Man of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1994,
+    "season": 2001
+  },
+  {
+    "entryId": "jos-calder-n-raptors-2008-hustle",
+    "playerId": 1617,
+    "name": "José Calderón",
+    "number": 8,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Raptors",
+    "teams": [
+      "Raptors",
+      "Mavericks",
+      "Knicks",
+      "Hawks",
+      "Cavaliers",
+      "Pistons"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "Spain",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2008
+  },
+  {
+    "entryId": "leandro-barbosa-suns-2007-hustle",
+    "playerId": 605,
+    "name": "Leandro Barbosa",
+    "number": 10,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Raptors",
+      "Celtics",
+      "Warriors"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Sixth Man of the Year"
+    ],
+    "country": "Brazil",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2007
+  },
+  {
+    "entryId": "emeka-okafor-bobcats-2007-hustle",
+    "playerId": 4182,
+    "name": "Emeka Okafor",
+    "number": 50,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Bobcats",
+    "teams": [
+      "Bobcats",
+      "Hornets",
+      "Wizards",
+      "Pelicans"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2004,
+    "season": 2007
+  },
+  {
+    "entryId": "tobias-harris-76ers-2022-hustle",
+    "playerId": 335,
+    "name": "Tobias Harris",
+    "number": 12,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Bucks",
+      "Magic",
+      "Pistons",
+      "Clippers"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "anthony-edwards-timberwolves-2022-hustle",
     "playerId": 163,
     "name": "Anthony Edwards",
-    "number": 5,
+    "number": 1,
     "positions": [
-      "SG"
+      "SG",
+      "SF"
     ],
     "era": "2020s",
     "team": "Timberwolves",
     "teams": [
       "Timberwolves"
     ],
-    "rating": 90,
-    "accolades": [
-      "All-Star",
-      "Explosive Scorer"
-    ],
+    "rating": 83,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "draftYear": 2020,
+    "season": 2022
   },
   {
-    "entryId": "hustle-170",
-    "playerId": 170,
-    "name": "Trae Young",
-    "number": 3,
+    "entryId": "kyle-lowry-heat-2022-hustle",
+    "playerId": 64,
+    "name": "Kyle Lowry",
+    "number": 7,
     "positions": [
       "PG"
     ],
-    "era": "2020s",
-    "team": "Wizards",
+    "era": "2000s-2020s",
+    "team": "Heat",
     "teams": [
-      "Hawks"
+      "Heat",
+      "Grizzlies",
+      "Rockets",
+      "Raptors",
+      "76ers"
     ],
-    "rating": 85,
+    "rating": 83,
     "accolades": [
-      "2x All-Star",
-      "Deep Range Shooter"
+      "Champion",
+      "All-NBA",
+      "6x All-Star"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 1,
+    "draftYear": null,
+    "season": 2022
   },
   {
-    "entryId": "hustle-296",
+    "entryId": "aaron-gordon-nuggets-2022-hustle",
     "playerId": 296,
     "name": "Aaron Gordon",
     "number": 50,
@@ -53,157 +503,43 @@
     "era": "2010s-2020s",
     "team": "Nuggets",
     "teams": [
-      "Magic",
-      "Nuggets"
+      "Nuggets",
+      "Magic"
     ],
-    "rating": 80,
-    "accolades": [
-      "Champion"
-    ],
-    "country": "USA",
-    "rings": 0
-  },
-  {
-    "entryId": "hustle-335",
-    "playerId": 335,
-    "name": "Tobias Harris",
-    "number": 12,
-    "positions": [
-      "PF",
-      "SF"
-    ],
-    "era": "2010s-2020s",
-    "team": "Magic",
-    "teams": [
-      "Magic",
-      "Pistons",
-      "Clippers",
-      "76ers",
-      "Pistons"
-    ],
-    "rating": 79,
+    "rating": 82,
     "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
   },
   {
-    "entryId": "hustle-25",
-    "playerId": 25,
-    "name": "Julius Erving",
-    "number": 6,
+    "entryId": "matisse-thybulle-76ers-2022-hustle",
+    "playerId": 5258,
+    "name": "Matisse Thybulle",
+    "number": 22,
     "positions": [
+      "SG",
       "SF"
     ],
-    "era": "1970s-1980s",
+    "era": "2020s",
     "team": "76ers",
     "teams": [
       "76ers",
-      "Nets"
+      "Trail Blazers",
+      "Lakers"
     ],
-    "rating": 92,
+    "rating": 82,
     "accolades": [
-      "MVP",
-      "Champion",
-      "Dr. J"
+      "2x All-Defense"
     ],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "draftYear": 2019,
+    "season": 2022
   },
   {
-    "entryId": "hustle-408",
-    "playerId": 408,
-    "name": "Boban Marjanovic",
-    "number": 51,
-    "positions": [
-      "C"
-    ],
-    "era": "2010s-2020s",
-    "team": "Spurs",
-    "teams": [
-      "Spurs",
-      "Pistons",
-      "Clippers",
-      "76ers",
-      "Mavericks",
-      "Rockets"
-    ],
-    "rating": 68,
-    "accolades": [
-      "7'4\" gentle giant",
-      "Fan favorite",
-      "John Wick actor"
-    ],
-    "country": "USA",
-    "rings": 0
-  },
-  {
-    "entryId": "hustle-18",
-    "playerId": 18,
-    "name": "Dirk Nowitzki",
-    "number": 41,
-    "positions": [
-      "PF",
-      "C"
-    ],
-    "era": "2000s-2010s",
-    "team": "Mavericks",
-    "teams": [
-      "Mavericks"
-    ],
-    "rating": 92,
-    "accolades": [
-      "Champion",
-      "MVP",
-      "Finals MVP"
-    ],
-    "country": "USA",
-    "rings": 0
-  },
-  {
-    "entryId": "hustle-33",
-    "playerId": 33,
-    "name": "Allen Iverson",
-    "number": 3,
-    "positions": [
-      "PG"
-    ],
-    "era": "1990s-2000s",
-    "team": "76ers",
-    "teams": [
-      "76ers"
-    ],
-    "rating": 89,
-    "accolades": [
-      "MVP",
-      "4x Scoring Champ"
-    ],
-    "country": "USA",
-    "rings": 0
-  },
-  {
-    "entryId": "hustle-64",
-    "playerId": 64,
-    "name": "Kyle Lowry",
-    "number": 7,
-    "positions": [
-      "PG"
-    ],
-    "era": "2000s-2020s",
-    "team": "Raptors",
-    "teams": [
-      "Raptors",
-      "Heat"
-    ],
-    "rating": 81,
-    "accolades": [
-      "Champion",
-      "6x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0
-  },
-  {
-    "entryId": "hustle-274",
+    "entryId": "tyrese-maxey-76ers-2022-hustle",
     "playerId": 274,
     "name": "Tyrese Maxey",
     "number": 0,
@@ -216,125 +552,223 @@
     "teams": [
       "76ers"
     ],
-    "rating": 87,
-    "accolades": [
-      "All-Star",
-      "MIP"
-    ],
+    "rating": 82,
+    "accolades": [],
     "country": "USA",
-    "rings": 0
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
   },
   {
-    "entryId": "hustle-11",
-    "playerId": 11,
-    "name": "Shaquille O'Neal",
-    "number": 34,
+    "entryId": "jordan-clarkson-jazz-2022-hustle",
+    "playerId": 159,
+    "name": "Jordan Clarkson",
+    "number": 0,
+    "doubleZero": true,
+    "positions": [
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Jazz",
+    "teams": [
+      "Jazz",
+      "Lakers",
+      "Cavaliers",
+      "Knicks"
+    ],
+    "rating": 76,
+    "accolades": [
+      "Sixth Man of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "seth-curry-76ers-2022-hustle",
+    "playerId": 1917,
+    "name": "Seth Curry",
+    "number": 31,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "76ers",
+    "teams": [
+      "76ers",
+      "Cavaliers",
+      "Suns",
+      "Kings",
+      "Mavericks",
+      "Trail Blazers",
+      "Nets",
+      "Hornets",
+      "Warriors"
+    ],
+    "rating": 74,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "moritz-wagner-magic-2022-hustle",
+    "playerId": 615,
+    "name": "Moritz Wagner",
+    "number": 21,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Magic",
+    "teams": [
+      "Magic",
+      "Lakers",
+      "Wizards",
+      "Nets"
+    ],
+    "rating": 73,
+    "accolades": [],
+    "country": "Germany",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "willy-hernang-mez-pelicans-2022-hustle",
+    "playerId": 2829,
+    "name": "Willy Hernangómez",
+    "number": 9,
     "positions": [
       "C"
     ],
-    "era": "1990s-2000s",
-    "team": "Lakers",
+    "era": "2010s-2020s",
+    "team": "Pelicans",
     "teams": [
-      "Lakers",
-      "Magic",
-      "Heat"
+      "Pelicans",
+      "Knicks",
+      "Hornets"
     ],
-    "rating": 95,
-    "accolades": [
-      "4x Champion",
-      "MVP",
-      "3x Finals MVP"
-    ],
-    "country": "USA",
-    "rings": 0
+    "rating": 71,
+    "accolades": [],
+    "country": "Spain",
+    "rings": 0,
+    "draftYear": 2015,
+    "season": 2022
   },
   {
-    "entryId": "hustle-21",
-    "playerId": 21,
-    "name": "Charles Barkley",
-    "number": 34,
+    "entryId": "mike-james-suns-2018-hustle",
+    "playerId": 3059,
+    "name": "Mike James",
+    "number": 55,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Suns",
+    "teams": [
+      "Suns",
+      "Nets"
+    ],
+    "rating": 69,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2018
+  },
+  {
+    "entryId": "dell-demps-spurs-1996-hustle",
+    "playerId": 2024,
+    "name": "Dell Demps",
+    "number": 5,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s",
+    "team": "Spurs",
+    "teams": [
+      "Spurs",
+      "Warriors",
+      "Magic"
+    ],
+    "rating": 65,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1996
+  },
+  {
+    "entryId": "lex-abrines-thunder-2018-hustle",
+    "playerId": 1008,
+    "name": "Álex Abrines",
+    "number": 8,
+    "positions": [
+      "SG"
+    ],
+    "era": "2010s",
+    "team": "Thunder",
+    "teams": [
+      "Thunder"
+    ],
+    "rating": 63,
+    "accolades": [],
+    "country": "Spain",
+    "rings": 0,
+    "draftYear": 2013,
+    "season": 2018
+  },
+  {
+    "entryId": "juancho-hernang-mez-jazz-2022-hustle",
+    "playerId": 2828,
+    "name": "Juancho Hernangómez",
+    "number": 41,
     "positions": [
       "PF",
       "C"
     ],
-    "era": "1980s-1990s",
-    "team": "76ers",
+    "era": "2010s-2020s",
+    "team": "Jazz",
     "teams": [
-      "76ers",
-      "Suns",
-      "Rockets"
+      "Jazz",
+      "Nuggets",
+      "Timberwolves",
+      "Raptors"
     ],
-    "rating": 91,
-    "accolades": [
-      "MVP",
-      "11x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0
+    "rating": 62,
+    "accolades": [],
+    "country": "Spain",
+    "rings": 0,
+    "draftYear": 2016,
+    "season": 2022
   },
   {
-    "entryId": "hustle-43",
-    "playerId": 43,
-    "name": "Luka Doncic",
-    "number": 77,
+    "entryId": "boban-marjanovic-mavericks-2022-hustle",
+    "playerId": 408,
+    "name": "Boban Marjanovic",
+    "number": 51,
     "positions": [
-      "PG",
-      "SG"
+      "C"
     ],
     "era": "2010s-2020s",
-    "team": "Lakers",
+    "team": "Mavericks",
     "teams": [
       "Mavericks",
-      "Lakers"
+      "Spurs",
+      "Pistons",
+      "Clippers",
+      "Rockets"
     ],
-    "rating": 95,
-    "accolades": [
-      "Scoring Champ",
-      "5x All-NBA First Team"
-    ],
-    "country": "USA",
-    "rings": 0
-  },
-  {
-    "entryId": "hustle-110",
-    "playerId": 110,
-    "name": "Khris Middleton",
-    "number": 22,
-    "positions": [
-      "SF"
-    ],
-    "era": "2010s-2020s",
-    "team": "Bucks",
-    "teams": [
-      "Bucks"
-    ],
-    "rating": 82,
-    "accolades": [
-      "Champion",
-      "3x All-Star"
-    ],
-    "country": "USA",
-    "rings": 0
-  },
-  {
-    "entryId": "hustle-159",
-    "playerId": 159,
-    "name": "Jordan Clarkson",
-    "number": 0,
-    "positions": [
-      "SG"
-    ],
-    "era": "2010s-2020s",
-    "team": "Knicks",
-    "teams": [
-      "Lakers",
-      "Jazz"
-    ],
-    "rating": 77,
-    "accolades": [
-      "6th Man of the Year"
-    ],
-    "country": "USA",
-    "rings": 0
+    "rating": 57,
+    "accolades": [],
+    "country": "Serbia",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
   }
 ]

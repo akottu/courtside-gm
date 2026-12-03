@@ -3,6 +3,7 @@
 import { PoolLabel } from "@/components/ui/TeamBadge";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { isFamilyPool } from "@/domain/players/families";
 import { canUserBid } from "@/domain/draft/draft";
 import { useGame } from "@/hooks/GameContext";
 import DraftBoard from "@/components/draft/DraftBoard";
@@ -140,6 +141,11 @@ function DraftPageInner() {
       router.replace("/");
       return;
     }
+    // Brothers and fathers-and-sons are drafted as family package deals.
+    if (!challenge && isFamilyPool(validCategory)) {
+      router.replace(`/package-deal?${searchParams.toString()}`);
+      return;
+    }
     if (challenge) {
       if (authLoading) return;
       if (!user) {
@@ -147,8 +153,9 @@ function DraftPageInner() {
         return;
       }
     }
-    // Pool unlock check — skip for weekly challenges and replays (user just played this pool)
-    const isReplay = searchParams.get("replay") === "1";
+    // Pool unlock check — skip for weekly challenges, replays (user just played this pool)
+    // and shared pool links (?try=1: a creator's list, played by their audience before it's unlocked).
+    const isReplay = searchParams.get("replay") === "1" || searchParams.get("try") === "1";
     if (
       !challenge &&
       !isReplay &&

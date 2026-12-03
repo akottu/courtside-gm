@@ -12,9 +12,7 @@ import { useAuth } from "@/hooks/AuthContext";
 import { dailyTheme } from "@/domain/progression/dailyThemes";
 import { supabase } from "@/data/supabase";
 import { DAILY_PRIZES } from "@/domain/progression/coins";
-import { isBot } from "@/domain/pvp/bots";
 import Coins from "@/components/ui/Coins";
-import PrizeLine from "./PrizeLine";
 import { readCached, useIsoLayoutEffect, writeCached } from "@/hooks/useCachedState";
 import { loadDailyBoard, type DailyEntry } from "@/data/homeLoaders";
 import { useHomeSeed } from "@/components/home/HomeSeed";
@@ -195,17 +193,10 @@ export default function DailyThemeCard({
               </button>
             ))}
           </div>
-          {/* How the board is ranked; the live board also says what it pays. */}
+          {/* How the board is ranked (each row shows its place's coins). */}
           <p className="text-2xs text-neutral-500 md:self-end">
             {past ? "Ranked" : "Live standings · ranked"} by team rating · wins only
           </p>
-          <PrizeLine
-            prizes={REWARDS}
-            when={past ? "paid" : "at midnight ET"}
-            note="AI GMs only fill empty spots, and their places aren't paid."
-            className="md:self-start"
-          />
-
           {entries === null ? (
             <div className="flex flex-col gap-1.5 md:self-start">
               {Array.from({ length: 3 }).map((_, i) => (
@@ -267,11 +258,7 @@ export default function DailyThemeCard({
                     </span>
                     <span className="flex w-14 shrink-0 flex-col items-end leading-tight">
                       <span className="font-mono text-sm font-bold text-brand-400">{e.avgRating.toFixed(1)}</span>
-                      {isBot(e.userId) ? (
-                        <span className="text-3xs text-neutral-500">no coins</span>
-                      ) : (
-                        <Coins amount={REWARDS[i]} className="text-3xs" />
-                      )}
+                      <Coins amount={REWARDS[i]} className="text-3xs" />
                     </span>
                   </li>
                 );

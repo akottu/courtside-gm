@@ -8,9 +8,12 @@
  */
 import "server-only";
 import { finishLastMonthIfNeeded, franchiseBots } from "./franchiseServer";
-import { BOT_MODES, playAndSaveBotGame } from "./botGames";
+import { BOT_MODES, playAndSaveBotGame, type BotMode } from "./botGames";
+import { keepPlayedModes, modeStatusFor } from "./modeUnlocks";
+import { openModeFor } from "@/domain/progression/modeUnlocks";
 import { botShop } from "./botWardrobe";
 import { payRatingHour } from "./ratingPay";
+import { backpayBots } from "./botBackpay";
 import { rateOldGames } from "./cpuRating";
 import { payDailyDraft, payWeeklyChallenge } from "./leaderboardPayouts";
 import { botDue, botPlan, botRoll, botWindow, BOT_IDS, isBot, onlineBots } from "@/domain/pvp/bots";
@@ -38,19 +41,25 @@ import {
 } from "./matchServer";
 import type { GameModeId } from "@/domain/modes/modes";
 import { HOSTABLE_POLL_MODES, pollDay, pollFor, type PollMode } from "@/domain/progression/dailyPoll";
+import { botPlayPuzzle } from "./perfectPuzzles";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 /** The modes bots open games in, to get people playing them. (Not Mystery: they'd see the hidden players.) */
 const PROMOTED_MODES: GameModeId[] = ["blacktop", "full-gm", "deficit", "nomination", "sunk-cost"];
-const GROUP_MODES: GroupMode[] = ["gauntlet", "playoff-run"];
+/** Playoff Run is played against CPUs only now, so it has no lobby. */
+const GROUP_MODES: GroupMode[] = ["gauntlet"];
 
+/** The one-time back pay gets this much of a pass; what's left continues next pass. */
+const BACKPAY_BUDGET_MS = 25_000;
 /** A pass stops starting games after this long, to finish inside the route's minute. */
 const PASS_BUDGET_MS = 40_000;
 
-/** How long after its planned moment a bot's shopping errand can still run. */
-const SHOP_SLOT_MS = 35 * 60 * 1000;
-/** Errands this server has run (bot:window), so a busy window doesn't repeat one. */
-const shopped = new Set<string>();
+/** Shopping errands a day across the AI GMs (at most one bot per 10-minute pass). */
+const BOT_ERRANDS_PER_DAY = 70;
+/** The chance an online bot plays a Perfect Team puzzle on a scheduled pass (every 10 minutes). */
+const BOT_PUZZLE_CHANCE = 0.5;
+/** A bot with this many coins after a purchase goes for a second one. */
+const BOT_RICH = 2_500;
 
 export async function runBotTick(
   db: SupabaseClient,
@@ -81,6 +90,20 @@ export async function runBotTick(
     if (paid) log.push(paid);
     return null;
   });
+
+  // 0b. Once: pay the AI GMs for what they did before they were paid like people.
+  if (opts.schedule)
+    await step("backpay", async () => {
+      log.push(...(await backpayBots(db, began + BACKPAY_BUDGET_MS)));
+      return null;
+    });
+
+  // 0c. Once: everyone keeps the modes they'd played before modes had to be unlocked.
+  if (opts.schedule)
+    await step("keep played modes", async () => {
+      log.push(...(await keepPlayedModes(db, began + BACKPAY_BUDGET_MS)));
+      return null;
+    });
 
   // 1. 1v1 games. A bot's own unjoined game closes when it goes offline;
   //    anyone else's that has waited long enough gets one of the online bots.
@@ -130,7 +153,8 @@ export async function runBotTick(
       while (n < duelsDueBy(clock.minutes) && live < BOT_MAX_LIVE_DUELS && Date.now() - began < PASS_BUDGET_MS) {
         const host = botForSlot(clock.day, `duel-${n}`, online);
         const guest = botForSlot(clock.day, `duel-${n}`, online, host);
-        const mode = modeForSlot(clock.day, `duel-${n}`, BOT_DUEL_MODES);
+        const open = openModeFor(await modeStatusFor(db, host.id), modeForSlot(clock.day, `duel-${n}`, BOT_DUEL_MODES));
+        const mode = (BOT_DUEL_MODES as string[]).includes(open) ? (open as GameModeId) : "standard";
         const id = await botOpenMatch(db, host, mode, "rounds");
         if (!id || !(await botJoinMatch(db, guest, id))) {
           log.push(`duel ${host.name} v ${guest.name} (${mode}): couldn't start`);
@@ -163,7 +187,10 @@ export async function runBotTick(
         }
         const slot = played + k;
         const bot = botForSlot(clock.day, `solo-${slot}`, online);
-        const mode = modeForSlot(clock.day, `solo-${slot}`, BOT_MODES);
+        // A mode it hasn't opened yet: it plays the one before it, as a person would.
+        const wanted = modeForSlot(clock.day, `solo-${slot}`, BOT_MODES);
+        const open = openModeFor(await modeStatusFor(db, bot.id), wanted);
+        const mode = (BOT_MODES as readonly string[]).includes(open) ? (open as BotMode) : "standard";
         log.push(await playAndSaveBotGame(db, bot, mode, `solo-${clock.day}-${slot}-${bot.id}`));
       }
       return null;
@@ -264,30 +291,40 @@ export async function runBotTick(
     log.push(`franchise: ${(e as Error).message}`);
   }
 
-  // 8b. Online bots go shopping now and then: buy and wear what they've earned
-  //     (jerseys, name colors, rings, titles, pools). At most one errand a window.
-  //     Only in the half hour after its planned moment (the tick runs at least
-  //     that often), and once per server: an errand loads the bot's games.
-  //     A bot still without a picture goes every window until it has one.
-  const { data: looks } = await db
-    .from("profiles")
-    .select("id, avatar_url")
-    .in(
-      "id",
-      online.map((b) => b.id),
-    );
-  const bare = new Set((looks ?? []).filter((p) => !p.avatar_url).map((p) => p.id as string));
-  for (const bot of online) {
-    const at = botPlan(bot, "shop", bare.has(bot.id) ? 1 : 0.6, 0.9, now);
-    const key = `${bot.id}:${win.index}`;
-    if (at === null || now < at || now > at + SHOP_SLOT_MS || shopped.has(key)) continue;
-    if (shopped.size > 200) shopped.clear();
-    shopped.add(key);
-    await step(`${bot.name} shopping`, async () => {
-      const did = await botShop(db, bot, win.index);
-      if (did) log.push(did);
-      return null;
-    });
+  // 8b. Shopping: on each scheduled pass (every 10 minutes) one bot, often an
+  //     online one, may run an errand: buy and wear what it has earned (jerseys,
+  //     name colors, rings, titles, pools, modes). A bot with coins to spare runs
+  //     two. About BOT_ERRANDS_PER_DAY a day across the bots.
+  if (opts.schedule) {
+    const slot = Math.floor(clock.minutes / 10);
+    if (botRoll("errand", clock.day, slot) < BOT_ERRANDS_PER_DAY / 144) {
+      const bot = botForSlot(clock.day, `errand-${slot}`, online);
+      await step(`${bot.name} shopping`, async () => {
+        for (let k = 0; k < 2 && Date.now() - began < PASS_BUDGET_MS; k++) {
+          const did = await botShop(db, bot, slot * 2 + k + Number(clock.day.replace(/-/g, "")) * 1000);
+          if (!did) break;
+          log.push(did);
+          if (!did.includes("bought") || k > 0) break;
+          const { data: p } = await db.from("profiles").select("coins").eq("id", bot.id).single();
+          if (Number(p?.coins ?? 0) < BOT_RICH) break;
+        }
+        return null;
+      });
+    }
+  }
+
+  // 8c. Perfect Team puzzles: each online bot now and then plays a rated one at
+  //     its level, so puzzle ratings settle before many people have played them.
+  if (opts.schedule) {
+    const slot = Math.floor(clock.minutes / 10);
+    for (const bot of online) {
+      if (Date.now() - began > PASS_BUDGET_MS) break;
+      if (botRoll(bot.id, "puzzle", clock.day, slot) >= BOT_PUZZLE_CHANCE) continue;
+      await step(`${bot.name} puzzle`, async () => {
+        log.push(`${bot.name} ${await botPlayPuzzle(db, bot.id, bot.skill)}`);
+        return null;
+      });
+    }
   }
 
   // 9. Older alternative-mode games that were saved before they were rated.

@@ -5,6 +5,9 @@ import { Resend } from "resend";
 import { createServiceClient } from "@/server/supabaseServer";
 import { streakReminderEmail } from "@/server/emailTemplates";
 
+// Every database read here is fresh: Next would otherwise keep a fetch whose URL repeats.
+export const fetchCache = "force-no-store";
+
 export const runtime = "nodejs";
 
 /**

@@ -1,19 +1,11 @@
 "use client";
 
 import Icon from "@/components/ui/Icon";
-import { CPU_TIER_IDS, DIFFICULTY_LABELS, type CpuTier } from "@/domain/cpu/cpu";
+import { CPU_TIER_COLORS, CPU_TIER_IDS, DIFFICULTY_LABELS, type CpuTier } from "@/domain/cpu/cpu";
 import { CPU_START_RATINGS } from "@/domain/pvp/rating";
 
-/** The ladder's colours, Rookie green up to Legend violet (as on the vs CPU page). */
-export const CPU_TIER_COLORS: Record<CpuTier, string> = {
-  rookie: "#4ade80",
-  pro: "#86efac",
-  starter: "#fbbf24",
-  "all-star": "#fcd34d",
-  superstar: "#f87171",
-  "hall-of-fame": "#ef4444",
-  legend: "#c084fc",
-};
+/** The ladder's colours (src/domain/cpu/cpu): Rookie yellow up to Legend red. */
+export { CPU_TIER_COLORS };
 
 const RANDOM_COLOR = "#a3a3a3";
 

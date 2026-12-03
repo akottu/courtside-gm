@@ -41,10 +41,33 @@ export function bestEntries(): PoolEntry[] {
   const d = load();
   const best = new Map<number, { pool: string; i: number; rating: number }>();
   for (const id of d.order) {
-    d.pools[id].forEach(([playerId, , rating], i) => {
+    d.pools[id].forEach(([key, , rating], i) => {
+      const playerId = typeof key === "number" ? key : Number(key.split("@")[0]);
       const had = best.get(playerId);
       if (!had || rating > had.rating) best.set(playerId, { pool: id, i, rating });
     });
   }
   return Array.from(best.values()).map(({ pool, i }) => decodeEntry(d, pool, d.pools[pool][i]));
+}
+
+/**
+ * Every distinct player version across every pool, once each at its highest-rated
+ * entry: each season version ("2009 Kobe Bryant") is its own, and a player with
+ * no season version anywhere is there once as himself.
+ */
+export function versionEntries(): PoolEntry[] {
+  const d = load();
+  const best = new Map<string, { pool: string; i: number; rating: number }>();
+  const versioned = new Set<number>();
+  for (const id of d.order) {
+    d.pools[id].forEach(([key, , rating], i) => {
+      const k = String(key);
+      if (typeof key === "string") versioned.add(Number(k.split("@")[0]));
+      const had = best.get(k);
+      if (!had || rating > had.rating) best.set(k, { pool: id, i, rating });
+    });
+  }
+  return Array.from(best.entries())
+    .filter(([k]) => k.includes("@") || !versioned.has(Number(k)))
+    .map(([, { pool, i }]) => decodeEntry(d, pool, d.pools[pool][i]));
 }

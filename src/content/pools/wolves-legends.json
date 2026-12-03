@@ -1,0 +1,1351 @@
+[
+  {
+    "entryId": "kevin-garnett-timberwolves-2004-wolves-legends",
+    "playerId": 19,
+    "name": "Kevin Garnett",
+    "number": 21,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2010s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Celtics",
+      "Nets"
+    ],
+    "rating": 96,
+    "accolades": [
+      "MVP",
+      "6x All-NBA",
+      "7x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1995,
+    "season": 2004
+  },
+  {
+    "entryId": "anthony-edwards-timberwolves-2025-wolves-legends",
+    "playerId": 163,
+    "name": "Anthony Edwards",
+    "number": 5,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves"
+    ],
+    "rating": 91,
+    "accolades": [
+      "2x All-NBA",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2020,
+    "season": 2025
+  },
+  {
+    "entryId": "jimmy-butler-timberwolves-2018-wolves-legends",
+    "playerId": 174,
+    "name": "Jimmy Butler",
+    "number": 23,
+    "positions": [
+      "SG",
+      "SF",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Bulls",
+      "76ers",
+      "Heat",
+      "Warriors"
+    ],
+    "rating": 91,
+    "accolades": [
+      "2x All-NBA",
+      "Most Improved",
+      "4x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2018
+  },
+  {
+    "entryId": "kevin-love-timberwolves-2014-wolves-legends",
+    "playerId": 187,
+    "name": "Kevin Love",
+    "number": 42,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2000s-2020s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Cavaliers",
+      "Heat",
+      "Jazz"
+    ],
+    "rating": 91,
+    "accolades": [
+      "2x All-NBA",
+      "Most Improved",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2014
+  },
+  {
+    "entryId": "sam-cassell-timberwolves-2004-wolves-legends",
+    "playerId": 196,
+    "name": "Sam Cassell",
+    "number": 19,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Rockets",
+      "Nets",
+      "Bucks",
+      "Clippers"
+    ],
+    "rating": 90,
+    "accolades": [
+      "2x Champion",
+      "All-NBA",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 2,
+    "draftYear": null,
+    "season": 2004
+  },
+  {
+    "entryId": "karl-anthony-towns-timberwolves-2022-wolves-legends",
+    "playerId": 172,
+    "name": "Karl-Anthony Towns",
+    "number": 32,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Knicks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x All-NBA",
+      "Rookie of the Year",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2015,
+    "season": 2022
+  },
+  {
+    "entryId": "rudy-gobert-timberwolves-2024-wolves-legends",
+    "playerId": 175,
+    "name": "Rudy Gobert",
+    "number": 27,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Jazz"
+    ],
+    "rating": 89,
+    "accolades": [
+      "4x DPOY",
+      "4x All-NBA",
+      "3x All-Star"
+    ],
+    "country": "France",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2024
+  },
+  {
+    "entryId": "terrell-brandon-timberwolves-2000-wolves-legends",
+    "playerId": 370,
+    "name": "Terrell Brandon",
+    "number": 7,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Cavaliers",
+      "Bucks"
+    ],
+    "rating": 89,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2000
+  },
+  {
+    "entryId": "andrei-kirilenko-timberwolves-2013-wolves-legends",
+    "playerId": 506,
+    "name": "Andrei Kirilenko",
+    "number": 47,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2000s-2010s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Jazz",
+      "Nets"
+    ],
+    "rating": 87,
+    "accolades": [
+      "All-Star",
+      "3x All-Defense"
+    ],
+    "country": "Russia",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2013
+  },
+  {
+    "entryId": "lamelo-ball-timberwolves-2027-wolves-legends",
+    "playerId": 171,
+    "name": "LaMelo Ball",
+    "number": 1,
+    "positions": [
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Hornets"
+    ],
+    "rating": 87,
+    "accolades": [
+      "Rookie of the Year",
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2020,
+    "season": 2027
+  },
+  {
+    "entryId": "micheal-williams-timberwolves-1993-wolves-legends",
+    "playerId": 5652,
+    "name": "Micheal Williams",
+    "number": 24,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Pistons",
+      "Hornets",
+      "Pacers",
+      "Raptors"
+    ],
+    "rating": 87,
+    "accolades": [
+      "Champion",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1988,
+    "season": 1993
+  },
+  {
+    "entryId": "anthony-edwards-timberwolves-2023-wolves-legends",
+    "playerId": 163,
+    "name": "Anthony Edwards",
+    "number": 1,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves"
+    ],
+    "rating": 86,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2020,
+    "season": 2023
+  },
+  {
+    "entryId": "ricky-rubio-timberwolves-2016-wolves-legends",
+    "playerId": 439,
+    "name": "Ricky Rubio",
+    "number": 9,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Jazz",
+      "Suns",
+      "Cavaliers"
+    ],
+    "rating": 86,
+    "accolades": [],
+    "country": "Spain",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2016
+  },
+  {
+    "entryId": "wally-szczerbiak-timberwolves-2002-wolves-legends",
+    "playerId": 5151,
+    "name": "Wally Szczerbiak",
+    "number": 10,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2000s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Celtics",
+      "SuperSonics",
+      "Cavaliers"
+    ],
+    "rating": 86,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1999,
+    "season": 2002
+  },
+  {
+    "entryId": "al-jefferson-timberwolves-2009-wolves-legends",
+    "playerId": 3073,
+    "name": "Al Jefferson",
+    "number": 25,
+    "positions": [
+      "C"
+    ],
+    "era": "2000s-2010s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Celtics",
+      "Jazz",
+      "Bobcats",
+      "Hornets",
+      "Pacers"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2004,
+    "season": 2009
+  },
+  {
+    "entryId": "kyle-anderson-timberwolves-2023-wolves-legends",
+    "playerId": 448,
+    "name": "Kyle Anderson",
+    "number": 5,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Spurs",
+      "Grizzlies",
+      "Warriors",
+      "Raptors"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2023
+  },
+  {
+    "entryId": "micheal-williams-timberwolves-1994-wolves-legends",
+    "playerId": 5652,
+    "name": "Micheal Williams",
+    "number": 4,
+    "positions": [
+      "PG"
+    ],
+    "era": "1980s-1990s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Pistons",
+      "Hornets",
+      "Pacers",
+      "Raptors"
+    ],
+    "rating": 85,
+    "accolades": [
+      "Champion",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1988,
+    "season": 1994
+  },
+  {
+    "entryId": "mike-conley-timberwolves-2024-wolves-legends",
+    "playerId": 66,
+    "name": "Mike Conley",
+    "number": 10,
+    "positions": [
+      "PG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Grizzlies",
+      "Jazz",
+      "Celtics"
+    ],
+    "rating": 85,
+    "accolades": [
+      "All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2024
+  },
+  {
+    "entryId": "pooh-richardson-timberwolves-1992-wolves-legends",
+    "playerId": 4576,
+    "name": "Pooh Richardson",
+    "number": 24,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Pacers",
+      "Clippers"
+    ],
+    "rating": 85,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1989,
+    "season": 1992
+  },
+  {
+    "entryId": "tom-gugliotta-timberwolves-1998-wolves-legends",
+    "playerId": 376,
+    "name": "Tom Gugliotta",
+    "number": 24,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Bullets",
+      "Suns",
+      "Jazz",
+      "Hawks"
+    ],
+    "rating": 85,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1998
+  },
+  {
+    "entryId": "chauncey-billups-timberwolves-2002-wolves-legends",
+    "playerId": 53,
+    "name": "Chauncey Billups",
+    "number": 4,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Celtics",
+      "Nuggets",
+      "Pistons",
+      "Clippers"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2002
+  },
+  {
+    "entryId": "donte-divincenzo-timberwolves-2026-wolves-legends",
+    "playerId": 2075,
+    "name": "Donte DiVincenzo",
+    "number": 0,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Bucks",
+      "Kings",
+      "Warriors",
+      "Knicks"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2018,
+    "season": 2026
+  },
+  {
+    "entryId": "fred-hoiberg-timberwolves-2005-wolves-legends",
+    "playerId": 2887,
+    "name": "Fred Hoiberg",
+    "number": 32,
+    "positions": [
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Pacers",
+      "Bulls"
+    ],
+    "rating": 84,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1995,
+    "season": 2005
+  },
+  {
+    "entryId": "julius-randle-timberwolves-2025-wolves-legends",
+    "playerId": 292,
+    "name": "Julius Randle",
+    "number": 30,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Lakers",
+      "Pelicans",
+      "Knicks",
+      "Nets"
+    ],
+    "rating": 84,
+    "accolades": [
+      "2x All-NBA",
+      "Most Improved",
+      "3x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2025
+  },
+  {
+    "entryId": "naz-reid-timberwolves-2025-wolves-legends",
+    "playerId": 300,
+    "name": "Naz Reid",
+    "number": 11,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2020s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Hornets"
+    ],
+    "rating": 84,
+    "accolades": [
+      "Sixth Man of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2025
+  },
+  {
+    "entryId": "robert-covington-timberwolves-2019-wolves-legends",
+    "playerId": 1861,
+    "name": "Robert Covington",
+    "number": 33,
+    "positions": [
+      "SF",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Rockets",
+      "76ers",
+      "Trail Blazers",
+      "Clippers"
+    ],
+    "rating": 84,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2019
+  },
+  {
+    "entryId": "ayo-dosunmu-timberwolves-2027-wolves-legends",
+    "playerId": 522,
+    "name": "Ayo Dosunmu",
+    "number": 13,
+    "positions": [
+      "SG",
+      "PG"
+    ],
+    "era": "2020s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Bulls"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2027
+  },
+  {
+    "entryId": "christian-laettner-timberwolves-1994-wolves-legends",
+    "playerId": 3425,
+    "name": "Christian Laettner",
+    "number": 32,
+    "positions": [
+      "PF",
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Hawks",
+      "Pistons",
+      "Mavericks",
+      "Wizards",
+      "Heat"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1992,
+    "season": 1994
+  },
+  {
+    "entryId": "gorgui-dieng-timberwolves-2016-wolves-legends",
+    "playerId": 2057,
+    "name": "Gorgui Dieng",
+    "number": 5,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Grizzlies",
+      "Hawks",
+      "Spurs"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "Senegal",
+    "rings": 0,
+    "draftYear": 2013,
+    "season": 2016
+  },
+  {
+    "entryId": "latrell-sprewell-timberwolves-2004-wolves-legends",
+    "playerId": 129,
+    "name": "Latrell Sprewell",
+    "number": 8,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Warriors",
+      "Knicks"
+    ],
+    "rating": 83,
+    "accolades": [
+      "All-NBA",
+      "4x All-Star",
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2004
+  },
+  {
+    "entryId": "terry-porter-timberwolves-1998-wolves-legends",
+    "playerId": 137,
+    "name": "Terry Porter",
+    "number": 30,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "1980s-2000s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Trail Blazers",
+      "Heat",
+      "Spurs"
+    ],
+    "rating": 83,
+    "accolades": [
+      "2x All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1998
+  },
+  {
+    "entryId": "tyrone-corbin-timberwolves-1991-wolves-legends",
+    "playerId": 1844,
+    "name": "Tyrone Corbin",
+    "number": 23,
+    "positions": [
+      "SF"
+    ],
+    "era": "1980s-2000s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Spurs",
+      "Cavaliers",
+      "Suns",
+      "Jazz",
+      "Hawks",
+      "Kings",
+      "Raptors"
+    ],
+    "rating": 83,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1985,
+    "season": 1991
+  },
+  {
+    "entryId": "anthony-peeler-timberwolves-1998-wolves-legends",
+    "playerId": 489,
+    "name": "Anthony Peeler",
+    "number": 1,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1990s-2000s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Lakers",
+      "Grizzlies",
+      "Kings",
+      "Wizards"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1992,
+    "season": 1998
+  },
+  {
+    "entryId": "corey-brewer-timberwolves-2014-wolves-legends",
+    "playerId": 1450,
+    "name": "Corey Brewer",
+    "number": 13,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Nuggets",
+      "Rockets",
+      "Thunder",
+      "Kings"
+    ],
+    "rating": 82,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 2007,
+    "season": 2014
+  },
+  {
+    "entryId": "d-angelo-russell-timberwolves-2023-wolves-legends",
+    "playerId": 149,
+    "name": "D'Angelo Russell",
+    "number": 0,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Lakers",
+      "Nets",
+      "Warriors",
+      "Mavericks"
+    ],
+    "rating": 82,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2023
+  },
+  {
+    "entryId": "mike-miller-timberwolves-2009-wolves-legends",
+    "playerId": 379,
+    "name": "Mike Miller",
+    "number": 33,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Magic",
+      "Grizzlies",
+      "Wizards",
+      "Heat",
+      "Cavaliers",
+      "Nuggets"
+    ],
+    "rating": 82,
+    "accolades": [
+      "Rookie of the Year",
+      "Sixth Man of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2009
+  },
+  {
+    "entryId": "nikola-pekovi-timberwolves-2014-wolves-legends",
+    "playerId": 4326,
+    "name": "Nikola Peković",
+    "number": 14,
+    "positions": [
+      "C"
+    ],
+    "era": "2010s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves"
+    ],
+    "rating": 82,
+    "accolades": [],
+    "country": "Montenegro",
+    "rings": 0,
+    "draftYear": 2008,
+    "season": 2014
+  },
+  {
+    "entryId": "pat-beverley-timberwolves-2022-wolves-legends",
+    "playerId": 411,
+    "name": "Pat Beverley",
+    "number": 22,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Rockets",
+      "Clippers",
+      "Lakers",
+      "76ers"
+    ],
+    "rating": 82,
+    "accolades": [
+      "3x All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2022
+  },
+  {
+    "entryId": "jaden-mcdaniels-timberwolves-2027-wolves-legends",
+    "playerId": 576,
+    "name": "Jaden McDaniels",
+    "number": 3,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2020s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves"
+    ],
+    "rating": 81,
+    "accolades": [
+      "All-Defense"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2027
+  },
+  {
+    "entryId": "malik-sealy-timberwolves-2000-wolves-legends",
+    "playerId": 4817,
+    "name": "Malik Sealy",
+    "number": 2,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Pacers",
+      "Clippers",
+      "Pistons"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1992,
+    "season": 2000
+  },
+  {
+    "entryId": "taj-gibson-timberwolves-2018-wolves-legends",
+    "playerId": 2491,
+    "name": "Taj Gibson",
+    "number": 67,
+    "positions": [
+      "PF",
+      "SF",
+      "C"
+    ],
+    "era": "2010s-2020s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Bulls",
+      "Knicks",
+      "Wizards",
+      "Hornets",
+      "Grizzlies"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2009,
+    "season": 2018
+  },
+  {
+    "entryId": "trey-lyles-timberwolves-2027-wolves-legends",
+    "playerId": 661,
+    "name": "Trey Lyles",
+    "number": 41,
+    "positions": [
+      "PF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Jazz",
+      "Nuggets",
+      "Spurs",
+      "Pistons",
+      "Kings"
+    ],
+    "rating": 81,
+    "accolades": [],
+    "country": "Canada",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2027
+  },
+  {
+    "entryId": "derrick-rose-timberwolves-2019-wolves-legends",
+    "playerId": 337,
+    "name": "Derrick Rose",
+    "number": 25,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2000s-2020s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Bulls",
+      "Knicks",
+      "Cavaliers",
+      "Pistons",
+      "Grizzlies"
+    ],
+    "rating": 80,
+    "accolades": [
+      "MVP",
+      "All-NBA",
+      "Rookie of the Year"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2008,
+    "season": 2019
+  },
+  {
+    "entryId": "kevin-martin-timberwolves-2014-wolves-legends",
+    "playerId": 3694,
+    "name": "Kevin Martin",
+    "number": 23,
+    "positions": [
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Kings",
+      "Rockets",
+      "Thunder"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2004,
+    "season": 2014
+  },
+  {
+    "entryId": "luke-ridnour-timberwolves-2011-wolves-legends",
+    "playerId": 4583,
+    "name": "Luke Ridnour",
+    "number": 13,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2000s-2010s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "SuperSonics",
+      "Bucks",
+      "Bobcats",
+      "Magic"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 2003,
+    "season": 2011
+  },
+  {
+    "entryId": "ricky-davis-timberwolves-2007-wolves-legends",
+    "playerId": 1979,
+    "name": "Ricky Davis",
+    "number": 31,
+    "positions": [
+      "SF",
+      "SG"
+    ],
+    "era": "1990s-2010s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Hornets",
+      "Heat",
+      "Cavaliers",
+      "Celtics",
+      "Clippers"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1998,
+    "season": 2007
+  },
+  {
+    "entryId": "stephon-marbury-timberwolves-1998-wolves-legends",
+    "playerId": 127,
+    "name": "Stephon Marbury",
+    "number": 3,
+    "positions": [
+      "PG"
+    ],
+    "era": "1990s-2000s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Nets",
+      "Suns",
+      "Knicks",
+      "Celtics"
+    ],
+    "rating": 80,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 1998
+  },
+  {
+    "entryId": "tony-campbell-timberwolves-1990-wolves-legends",
+    "playerId": 1631,
+    "name": "Tony Campbell",
+    "number": 19,
+    "positions": [
+      "SG",
+      "SF"
+    ],
+    "era": "1980s-1990s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Pistons",
+      "Lakers",
+      "Knicks",
+      "Cavaliers"
+    ],
+    "rating": 80,
+    "accolades": [
+      "Champion"
+    ],
+    "country": "USA",
+    "rings": 1,
+    "draftYear": 1984,
+    "season": 1990
+  },
+  {
+    "entryId": "dean-garrett-timberwolves-1997-wolves-legends",
+    "playerId": 2454,
+    "name": "Dean Garrett",
+    "number": 22,
+    "positions": [
+      "C"
+    ],
+    "era": "1990s-2000s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Nuggets"
+    ],
+    "rating": 79,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1988,
+    "season": 1997
+  },
+  {
+    "entryId": "jeff-teague-timberwolves-2018-wolves-legends",
+    "playerId": 339,
+    "name": "Jeff Teague",
+    "number": 0,
+    "positions": [
+      "PG"
+    ],
+    "era": "2010s-2020s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Hawks",
+      "Pacers",
+      "Celtics"
+    ],
+    "rating": 79,
+    "accolades": [
+      "All-Star"
+    ],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2018
+  },
+  {
+    "entryId": "joe-smith-timberwolves-2002-wolves-legends",
+    "playerId": 4980,
+    "name": "Joe Smith",
+    "number": 32,
+    "positions": [
+      "C",
+      "PF"
+    ],
+    "era": "1990s-2010s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Warriors",
+      "Pistons",
+      "Bucks",
+      "76ers",
+      "Bulls",
+      "Cavaliers",
+      "Hawks",
+      "Lakers"
+    ],
+    "rating": 79,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": 1995,
+    "season": 2002
+  },
+  {
+    "entryId": "kyle-anderson-timberwolves-2024-wolves-legends",
+    "playerId": 448,
+    "name": "Kyle Anderson",
+    "number": 1,
+    "positions": [
+      "PF",
+      "SF"
+    ],
+    "era": "2010s-2020s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Spurs",
+      "Grizzlies",
+      "Warriors",
+      "Raptors"
+    ],
+    "rating": 79,
+    "accolades": [],
+    "country": "USA",
+    "rings": 0,
+    "draftYear": null,
+    "season": 2024
+  },
+  {
+    "entryId": "marko-jari-timberwolves-2006-wolves-legends",
+    "playerId": 3065,
+    "name": "Marko Jarić",
+    "number": 55,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "era": "2000s",
+    "team": "Timberwolves",
+    "teams": [
+      "Timberwolves",
+      "Clippers",
+      "Grizzlies"
+    ],
+    "rating": 79,
+    "accolades": [],
+    "country": "Serbia",
+    "rings": 0,
+    "draftYear": 2000,
+    "season": 2006
+  }
+]

@@ -5,16 +5,22 @@
 // Sad path: n/a, every finished draft gets a log line. Invalid input: n/a, it takes only the server's finished draft.
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { chemistryBoost } from "@/domain/draft/chemistry";
 import { gauntletStrength, scoreEliminationRound } from "@/domain/pvp/groupGauntlet";
 import { playGauntletRound, spentPlusLeft } from "../../helpers/pvp";
 import { STARTING_BUDGET } from "@/domain/types";
 
-// Seeds picked so both teams have chemistry (seed "e": +0.8 each) and so the raw
-// score has float noise (seed "a": 70.6 + 0.8 = 71.39999999999999).
-const { draft } = playGauntletRound("e", 2, "all-decades", "all-star");
-const noisy = playGauntletRound("a", 2, "all-decades", "all-star").draft;
+// Seeds picked so both teams have chemistry (seed "e30": +0.8 each) and so the raw
+// score has float noise (seed "h": 89.39999999999999). Re-picked 2026-12-03 after
+// main rebuilt the pool data.
+const { draft } = playGauntletRound("e30", 2, "all-decades", "all-star");
+const noisy = playGauntletRound("h", 2, "all-decades", "all-star").draft;
 
 test("a finished round logs the team score with chemistry, the edge over the CPU's (chemistry too), and the money left", () => {
+  assert.ok(
+    chemistryBoost(draft.userRoster, "all-decades") > 0 && chemistryBoost(draft.cpuRoster, "all-decades") > 0,
+    "fixture: both teams have chemistry",
+  );
   const log = scoreEliminationRound(draft, 2);
 
   assert.equal(log.round, 2);
@@ -24,8 +30,9 @@ test("a finished round logs the team score with chemistry, the edge over the CPU
   assert.equal(spentPlusLeft(draft.userRoster, log.moneyLeft!), STARTING_BUDGET);
 });
 
-test("the score is stored rounded to cents, without float noise: 71.4, not 71.39999999999999", () => {
-  assert.equal(scoreEliminationRound(noisy, 2).score, 71.4);
+test("the score is stored rounded to cents, without float noise: 89.4, not 89.39999999999999", () => {
+  assert.equal(gauntletStrength(noisy.userRoster, "all-decades"), 89.39999999999999, "fixture: the raw score is noisy");
+  assert.equal(scoreEliminationRound(noisy, 2).score, 89.4);
 });
 
 test("the log line counts as playing the round, with no series (0-0), even for a team weaker than the CPU's", () => {

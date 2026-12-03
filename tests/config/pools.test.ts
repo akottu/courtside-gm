@@ -46,6 +46,14 @@ test("config: pool group labels are unique and no group is empty", () => {
   for (const g of POOL_GROUPS) assert.ok(g.pools.length > 0, g.label);
 });
 
+test("config: each pool group holds a multiple of six pools, so the pickers' rows of three (or two) come out full", () => {
+  for (const g of POOL_GROUPS) assert.equal(g.pools.length % 6, 0, `${g.label}: ${g.pools.length} pools`);
+});
+
+test("config: there are at most eight pool groups, so the group tabs fit in two rows of four", () => {
+  assert.ok(POOL_GROUPS.length <= 8, `${POOL_GROUPS.length} groups`);
+});
+
 test("config: every pool id has a declared name in CATEGORIES, THEMES or POOL_DISPLAY (not the title-cased fallback)", () => {
   for (const id of allPoolIds()) {
     const declared =

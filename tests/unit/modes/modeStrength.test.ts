@@ -3,7 +3,9 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { blacktopTeamStrength } from "@/domain/modes/blacktop";
 import { gmTeamStrength } from "@/domain/modes/fullGm";
-import { GAME_MODES, modeStrength } from "@/domain/modes/modes";
+import { createMatchDraft, GAME_MODES, modeStrength } from "@/domain/modes/modes";
+import { expandPackageRoster } from "@/domain/modes/packageDeal";
+import { withSeed } from "@/domain/rng";
 import { chemistryBoost } from "@/domain/draft/chemistry";
 import { teamStrength } from "@/domain/simulation/simulation";
 import { DEFAULT_POOL } from "@/domain/types";
@@ -41,6 +43,24 @@ test("every five-man mode adds chemistry to the standard strength", () => {
     assert.equal(modeStrength(m.id, team, "hall-of-fame"), expected, m.id);
   }
   assert.ok(chemistryBoost(team, "hall-of-fame") > 0, "the team has chemistry to add");
+});
+
+test("Package Deal's strength is the best five from its three pairs (the weakest fit cut), chemistry in", () => {
+  // This seed's best five has chemistry, so leaving it out would show.
+  const d = withSeed("h2h-pkg-2", () => createMatchDraft("package-deal", DEFAULT_POOL));
+  const roster = rosterOf(d.pool.slice(0, 3), 5);
+  const five = expandPackageRoster(d, roster).roster;
+  assert.equal(five.filter(Boolean).length, 5, "starting state: six players, one cut");
+  assert.ok(chemistryBoost(five, DEFAULT_POOL) > 0, "starting state: the five have chemistry");
+  assert.equal(
+    modeStrength("package-deal", roster, DEFAULT_POOL, 0, d.packages),
+    teamStrength(five) + chemistryBoost(five, DEFAULT_POOL),
+  );
+  assert.notEqual(
+    modeStrength("package-deal", roster, DEFAULT_POOL, 0, d.packages),
+    modeStrength("standard", roster, DEFAULT_POOL),
+    "not the pairs' stand-ins as three players",
+  );
 });
 
 test("a player out of position lowers a five-man team's strength", () => {

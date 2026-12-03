@@ -16,7 +16,7 @@ import PlayerSilhouette from "@/components/ui/PlayerSilhouette";
 import RosterSlot from "@/components/draft/RosterSlot";
 import { chemistryBoost, chemistryBonuses, teammatePairs } from "@/domain/draft/chemistry";
 import {
-  DIFFICULTY_COLORS,
+  cpuTierColor,
   DIFFICULTY_LABELS,
   normalizeDifficulty,
   type CpuDifficulty,
@@ -41,12 +41,13 @@ import {
   type GroupResults,
   type GroupState,
 } from "@/domain/pvp/groupDraft";
+import { jerseyNumber } from "@/domain/types";
 import { historyOf, serializeModeRoster, seriesLogOf } from "@/domain/modes/modeRecord";
 import { getPool } from "@/domain/players/pools";
 import { pickRandomPool } from "@/domain/players/randomPool";
 import { seedBrowserGame } from "@/domain/rng";
 import { teamStrength, type SeriesResult } from "@/domain/simulation/simulation";
-import { getTier } from "@/domain/players/tiers";
+import TierRating from "@/components/ui/TierRating";
 import type { CategoryId } from "@/domain/types";
 import { useScrollIntoView } from "@/hooks/useScrollIntoView";
 import PageSkeleton from "@/components/ui/PageSkeleton";
@@ -211,7 +212,12 @@ function RoundReveal({ h, state }: { h: GroupHistoryEntry; state: GroupState }) 
   return (
     <div className="flex w-full animate-pop flex-col items-center gap-3 rounded-2xl border border-neutral-800 bg-neutral-900 p-5 text-center">
       <div className="flex items-center gap-2.5">
-        <PlayerSilhouette teams={h.player.teams} number={h.player.number} name={h.player.name} className="h-10 w-10" />
+        <PlayerSilhouette
+          teams={h.player.teams}
+          number={jerseyNumber(h.player)}
+          name={h.player.name}
+          className="h-10 w-10"
+        />
         <p className="text-sm text-neutral-400">{h.player.name}</p>
       </div>
       <div className="grid w-full grid-cols-2 gap-x-4 gap-y-1 text-sm">
@@ -304,12 +310,7 @@ function GroupHistory({ state, defaultOpen = true }: { state: GroupState; defaul
                   <span className="flex h-6 w-6 items-center justify-center justify-self-center rounded-full bg-neutral-700/60 text-2xs font-bold text-neutral-300">
                     {h.round}
                   </span>
-                  <span
-                    className="text-center font-mono text-sm font-bold"
-                    style={{ color: getTier(h.player.rating).color }}
-                  >
-                    {h.player.rating}
-                  </span>
+                  <TierRating rating={h.player.rating} className="text-center font-mono text-sm font-bold" />
                   <span className="truncate text-sm font-medium text-neutral-100">{h.player.name}</span>
                   <span className="flex justify-center">
                     {h.how === "free" || !mine ? (
@@ -360,9 +361,7 @@ function FieldPanel({ state }: { state: GroupState }) {
           <div key={gm.name} className="rounded-xl border border-neutral-800 bg-neutral-900/60 px-3 py-2">
             <div className="flex items-center justify-between gap-2">
               <span className="truncate text-sm font-semibold text-white">{gm.name}</span>
-              <span
-                className={`shrink-0 text-3xs font-bold uppercase ${DIFFICULTY_COLORS[gm.difficulty] ?? "text-neutral-400"}`}
-              >
+              <span className="shrink-0 text-3xs font-bold uppercase" style={{ color: cpuTierColor(gm.difficulty) }}>
                 {DIFFICULTY_LABELS[gm.difficulty]}
               </span>
             </div>
@@ -374,8 +373,7 @@ function FieldPanel({ state }: { state: GroupState }) {
               <p className="mt-1 truncate text-2xs text-neutral-400">
                 {players.map((e, j) => (
                   <span key={j} className="mr-1.5">
-                    {e!.player.name.split(" ").pop()}{" "}
-                    <span style={{ color: getTier(e!.player.rating).color }}>{e!.player.rating}</span>
+                    {e!.player.name.split(" ").pop()} <TierRating rating={e!.player.rating} />
                   </span>
                 ))}
               </p>

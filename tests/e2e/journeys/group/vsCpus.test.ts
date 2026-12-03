@@ -5,14 +5,17 @@
  * Playoff Run (/playoff-run, the draft and its bracket). Each shows the
  * player's result as stored.
  *
- * Sad and invalid paths: n/a here. /gauntlet and /playoff-run are open to
- * everyone and take no input; /the-cut's sign-in wall is in
- * tests/e2e/journeys/pages/play.test.ts.
+ * Each mode opens from the one before it (or is bought), so each player
+ * here starts with the mode open (`openModes`, as a purchase leaves them).
+ * Sad and invalid paths: n/a here. The pages take no input; a player without
+ * the mode gets the locked-mode screen instead (not covered here), and
+ * /the-cut's sign-in wall is in tests/e2e/journeys/pages/play.test.ts.
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { appUrl, assertNoPageErrors, useBrowser } from "../../../helpers/journey";
 import { useLocalStack } from "../../../helpers/localSupabase";
+import { openModes } from "../../../helpers/modes";
 import { gamesOf, idInUrl, newGm, playRounds } from "../../../helpers/playMatch";
 import type { GauntletState } from "@/domain/pvp/groupGauntlet";
 
@@ -34,8 +37,9 @@ async function gauntletOf(groupId: string): Promise<CutState> {
 }
 
 test("a player plays round 1 of The Cut against seven CPUs: the standings show their team score and whether they were cut, as stored", async () => {
-  // Starting state: a signed-in player's game of The Cut against seven CPUs, made from /the-cut.
+  // Starting state: a signed-in player with The Cut open, and their game of it against seven CPUs, made from /the-cut.
   const p = await newGm(browser());
+  await openModes(p.id, "group-gauntlet");
   await p.jp.page.goto(appUrl("/the-cut"));
   await p.jp.page.getByRole("button", { name: "Play vs 7 CPUs" }).click();
   await p.jp.page.waitForURL(/\/group\/[0-9a-f-]{36}$/);
@@ -75,8 +79,9 @@ test("a player plays round 1 of The Cut against seven CPUs: the standings show t
 });
 
 test("a signed-in player plays the Gauntlet's first round: the result and run line agree, and the round is saved as shown", async () => {
-  // Starting state: a signed-in player on /gauntlet with no run yet.
+  // Starting state: a signed-in player with the Gauntlet open, on /gauntlet with no run yet.
   const p = await newGm(browser());
+  await openModes(p.id, "gauntlet");
   await p.jp.page.goto(appUrl("/gauntlet"));
 
   // Action: start a run and play round 1 to its result.
@@ -106,8 +111,9 @@ test("a signed-in player plays the Gauntlet's first round: the result and run li
 });
 
 test("a signed-in player drafts the eight-GM Playoff Run and the bracket plays out: their finish is shown and saved", async () => {
-  // Starting state: a signed-in player opening /playoff-run (the draft starts on load).
+  // Starting state: a signed-in player with Playoff Run open, opening /playoff-run (the draft starts on load).
   const p = await newGm(browser());
+  await openModes(p.id, "playoff-run");
   await p.jp.page.goto(appUrl("/playoff-run"));
 
   // Action: they draft against the seven CPU GMs until the bracket's result.

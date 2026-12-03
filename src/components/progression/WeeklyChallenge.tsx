@@ -16,7 +16,6 @@ import { useAuth } from "@/hooks/AuthContext";
 import { currentChallenge, previousChallenge, timeLeft } from "@/domain/progression/weeklyChallenge";
 import { CHALLENGE_PRIZES } from "@/domain/progression/coins";
 import Coins from "@/components/ui/Coins";
-import PrizeLine from "./PrizeLine";
 import { fetchChallengeStandings, type ChallengeStandingRow } from "@/data/gameRecords";
 import { isSupabaseConfigured, supabase } from "@/data/supabase";
 import { readCached, useIsoLayoutEffect, writeCached } from "@/hooks/useCachedState";
@@ -189,13 +188,6 @@ export default function WeeklyChallenge({
           <p className="text-2xs text-neutral-500 md:self-end">
             {past ? "Ranked" : "Live standings · ranked"} by series result, then team rating, then fewest tries
           </p>
-          <PrizeLine
-            prizes={REWARDS}
-            when={past ? "paid" : "when the week ends"}
-            note="AI GMs only fill empty spots, and their places aren't paid."
-            className="md:self-start"
-          />
-
           {failed ? (
             <p className="text-xs text-neutral-600 md:self-start">Standings are unavailable right now.</p>
           ) : rows === null ? (
