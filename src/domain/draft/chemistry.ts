@@ -22,8 +22,8 @@ function bonusForCount(count: number): number {
 
 const singleFranchise = new Map<string, boolean>();
 
-/** True when one franchise makes up nearly all of a pool (e.g. Lakers Legends). */
-function isSingleFranchisePool(category?: string): boolean {
+/** True when one franchise makes up nearly all of a pool (e.g. Lakers Legends): chemistry is off there. */
+export function isSingleFranchisePool(category?: string): boolean {
   if (!category) return false;
   const known = singleFranchise.get(category);
   if (known !== undefined) return known;

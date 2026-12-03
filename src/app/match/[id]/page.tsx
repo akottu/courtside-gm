@@ -18,6 +18,8 @@ import ChatPanel from "@/components/social/ChatPanel";
 import CopyScoreBlock from "@/components/results/CopyScoreBlock";
 import DraftHistory from "@/components/draft/DraftHistory";
 import Header from "@/components/draft/DraftBudgetBar";
+import ChemistryOffNote from "@/components/draft/ChemistryOffNote";
+import RosterTabs from "@/components/draft/RosterTabs";
 import { liveTeamScore } from "@/domain/modes/liveScore";
 import InviteByName from "@/components/social/InviteByName";
 import PlayerCard from "@/components/draft/PlayerCard";
@@ -427,6 +429,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
   const slotLabelOf = (i: number) =>
     rules.slotNotes ? `${rules.slotLabels[i]} · ${rules.slotNotes[i]}` : rules.slotLabels[i];
   const last = lastResolved(s.history);
+  const filledCount = (roster: typeof s.userRoster) => roster.filter(Boolean).length;
   // Downhill: no bid above the last one you won with.
   const bidCap = s.downhill ? Math.min(s.userBudget, downhillCap(s, "user")) : s.userBudget;
 
@@ -436,8 +439,6 @@ function MatchPageInner({ params }: { params: { id: string } }) {
         <Header
           userBudget={s.userBudget}
           cpuBudget={s.cpuBudget}
-          userSlotsOpen={openSlots(s.userRoster)}
-          cpuSlotsOpen={openSlots(s.cpuRoster)}
           categoryName={`vs ${opp} · ${cat}${match.format === "live" ? " · Live" : ""}`}
           opponent={opp}
           userScore={liveTeamScore(s, "user")}
@@ -446,28 +447,35 @@ function MatchPageInner({ params }: { params: { id: string } }) {
         <div className="flex flex-1 flex-col gap-6 px-4 py-6">
           {matchMode(match) === "full-gm" && <FullGmDraftPanel moneyLeft={s.userBudget} />}
           <ModeRuleNote state={s} />
+          <ChemistryOffNote category={s.category} />
           <div className="grid grid-cols-1 gap-6 md:grid-cols-[1fr_minmax(0,320px)_1fr]">
-            {/* Mobile: tabbed roster switcher */}
-            <div className="order-2 flex gap-1 md:hidden">
-              <button
-                onClick={() => setRosterTab("mine")}
-                className={`flex-1 rounded-lg py-1.5 text-xs font-bold transition ${
-                  rosterTab === "mine" ? "bg-brand-500/15 text-brand-400" : "text-neutral-500 hover:text-neutral-300"
-                }`}
-              >
-                Your Roster
-              </button>
-              <button
-                onClick={() => setRosterTab("opp")}
-                className={`flex-1 rounded-lg py-1.5 text-xs font-bold transition ${
-                  rosterTab === "opp" ? "bg-neutral-800 text-neutral-200" : "text-neutral-500 hover:text-neutral-300"
-                }`}
-              >
-                {opp}&rsquo;s Roster
-              </button>
-            </div>
+            {/* Mobile: one roster at a time, with how full each is */}
+            <RosterTabs
+              className="order-2"
+              value={rosterTab}
+              onChange={setRosterTab}
+              tabs={[
+                {
+                  id: "mine",
+                  label: "Your Roster",
+                  meta: `${filledCount(s.userRoster)}/${s.userRoster.length}`,
+                  activeClass: "bg-brand-500/15 text-brand-400",
+                },
+                {
+                  id: "opp",
+                  label: `${opp}\u2019s Roster`,
+                  meta: `${filledCount(s.cpuRoster)}/${s.cpuRoster.length}`,
+                  activeClass: "bg-neutral-800 text-neutral-200",
+                },
+              ]}
+            />
             <div className={`order-3 min-w-0 md:order-1 ${rosterTab !== "mine" ? "hidden md:block" : ""}`}>
-              <h2 className="mb-2 hidden text-sm font-semibold text-neutral-400 md:block">Your Roster</h2>
+              <h2 className="mb-2 hidden text-sm font-semibold text-neutral-400 md:block">
+                Your Roster{" "}
+                <span className="font-mono text-xs text-neutral-500">
+                  {filledCount(s.userRoster)}/{s.userRoster.length}
+                </span>
+              </h2>
               <div className="flex flex-col gap-2">
                 {s.userRoster.map((entry, i) => (
                   <RosterSlot
@@ -715,7 +723,10 @@ function MatchPageInner({ params }: { params: { id: string } }) {
 
             <div className={`order-4 min-w-0 md:order-3 ${rosterTab !== "opp" ? "hidden md:block" : ""}`}>
               <h2 className="mb-2 hidden truncate text-sm font-semibold text-neutral-400 md:block">
-                {opp}&rsquo;s Roster
+                {opp}&rsquo;s Roster{" "}
+                <span className="font-mono text-xs text-neutral-500">
+                  {filledCount(s.cpuRoster)}/{s.cpuRoster.length}
+                </span>
               </h2>
               <div className="flex flex-col gap-2">
                 {s.cpuRoster.map((entry, i) => (

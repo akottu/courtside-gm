@@ -6,6 +6,7 @@ import BidInput from "./BidInput";
 import CoinFlipAnimation from "./CoinFlipAnimation";
 import DraftHistory from "./DraftHistory";
 import Header from "./DraftBudgetBar";
+import ChemistryOffNote from "./ChemistryOffNote";
 import PlayerCard from "./PlayerCard";
 import PlayerSilhouette from "@/components/ui/PlayerSilhouette";
 import RosterSlot from "./RosterSlot";
@@ -119,8 +120,6 @@ export default function DraftBoard({
         progress={progress}
         userBudget={draft.userBudget}
         cpuBudget={draft.cpuBudget}
-        userSlotsOpen={openSlots(draft.userRoster) * (pkg ? 2 : 1)}
-        cpuSlotsOpen={openSlots(draft.cpuRoster) * (pkg ? 2 : 1)}
         categoryName={categoryName}
         opponent={opponent}
         userScore={liveTeamScore(draft, "user")}
@@ -129,6 +128,7 @@ export default function DraftBoard({
 
       <div className="flex flex-1 flex-col gap-6 px-4 py-5 sm:px-6 sm:py-6">
         {top}
+        <ChemistryOffNote category={draft.category} />
 
         <div className="grid grid-cols-1 gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_minmax(0,1fr)]">
           {/* Mobile: one roster at a time, switched with tabs */}
@@ -156,7 +156,10 @@ export default function DraftBoard({
 
           <div className={`order-3 min-w-0 md:order-1 ${rosterTab !== "mine" ? "hidden md:block" : ""}`}>
             <h2 className="mb-2.5 hidden text-xs font-bold uppercase tracking-[0.16em] text-neutral-400 md:block">
-              Your roster
+              Your roster{" "}
+              <span className="font-mono normal-case tracking-normal text-neutral-500">
+                {pkg ? `${filled(draft.userRoster) * 2}/6` : `${filled(draft.userRoster)}/${draft.userRoster.length}`}
+              </span>
             </h2>
             <div className="flex flex-col gap-2">
               {userShown.map((entry, i) => (
@@ -244,7 +247,10 @@ export default function DraftBoard({
 
           <div className={`order-4 min-w-0 md:order-3 ${rosterTab !== "opp" ? "hidden md:block" : ""}`}>
             <h2 className="mb-2.5 hidden text-xs font-bold uppercase tracking-[0.16em] text-neutral-400 md:block">
-              {oppRosterName}
+              {oppRosterName}{" "}
+              <span className="font-mono normal-case tracking-normal text-neutral-500">
+                {pkg ? `${filled(draft.cpuRoster) * 2}/6` : `${filled(draft.cpuRoster)}/${draft.cpuRoster.length}`}
+              </span>
             </h2>
             <div className="flex flex-col gap-2">
               {cpuShown.map((entry, i) => (

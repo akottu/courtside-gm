@@ -124,7 +124,7 @@ export default function DailyThemeCard({
   return (
     <section
       aria-labelledby="daily-h"
-      className={`flex w-full flex-col gap-2.5 rounded-[18px] border border-emerald-900/60 bg-[#08140f] p-5 text-left md:grid md:grid-rows-subgrid ${
+      className={`flex w-full min-w-0 flex-col gap-2.5 rounded-[18px] border border-emerald-900/60 bg-[#08140f] p-5 text-left md:grid md:grid-rows-subgrid ${
         expanded ? "md:row-span-6" : "md:row-span-3"
       }`}
     >
