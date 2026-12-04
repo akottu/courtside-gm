@@ -2,13 +2,12 @@
 
 import Link from "next/link";
 import Avatar from "@/components/ui/Avatar";
-import Coins from "@/components/ui/Coins";
 import Icon, { IconText } from "@/components/ui/Icon";
 import PrizeLine from "@/components/progression/PrizeLine";
 import { useAuth } from "@/hooks/AuthContext";
 import { useModeStandings, useMyStanding, type MyStanding } from "@/hooks/useModeStandings";
 import { GAUNTLET_STREAK_BOARD, PLAYOFF_RUNS_BOARD } from "@/domain/progression/modeBoards";
-import { hourlyCoins, hourlyPrizes, RATING_BOARD_RULE } from "@/domain/progression/ratingPay";
+import { hourlyPrizes, RATING_BOARD_RULE } from "@/domain/progression/ratingPay";
 
 /**
  * Column-table standings, left to right in ranking order: each column breaks
@@ -90,11 +89,6 @@ export default function ModeStandings({ modeId }: { modeId: string }) {
                 <IconText text={c.label} />
               </span>
             ))}
-            {ratingFormatOf(mode.id) && (
-              <span title="Coins an hour for this place" className="w-14 shrink-0 text-right">
-                Coins
-              </span>
-            )}
           </li>
           {rows.map((row, i) => {
             const isMe = user?.id === row.user_id;
@@ -141,11 +135,6 @@ export default function ModeStandings({ modeId }: { modeId: string }) {
                     >
                       {row.net_wins > 0 ? "+" : ""}
                       {row.net_wins}
-                    </span>
-                  )}
-                  {ratingFormatOf(mode.id) && (
-                    <span className="w-14 shrink-0 text-right text-2xs sm:text-xs">
-                      <Coins amount={hourlyCoins(ratingFormatOf(mode.id)!, i + 1)} per="hr" />
                     </span>
                   )}
                 </Link>
