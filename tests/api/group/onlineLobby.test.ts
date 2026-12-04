@@ -240,13 +240,13 @@ describe("online_lobby", { concurrency: false }, () => {
 
   // ── Invalid input ───────────────────────────────────────────────────────────
 
-  test("a mode other than The Cut, Sealed List and Read the Room (a Playoff Run, an unknown one, none) is refused (400): no seat taken, no lobby opened", async () => {
+  test("a mode other than The Cut, Sealed List, Read the Room and Tag Team (a Playoff Run, an unknown one, none) is refused (400): no seat taken, no lobby opened", async () => {
     const [open, player] = await Promise.all([openLobby(0), lobbyPlayer()]);
     await openModes(player.id, "playoff-run");
     for (const mode of ["playoff-run", "bogus", undefined, 5]) {
       assert.deepEqual(
         await errorOf(await lobby({ mode, join: true }, player)),
-        { status: 400, error: "Only The Cut, Sealed List and Read the Room have Online lobbies." },
+        { status: 400, error: "Only The Cut, Sealed List, Read the Room and Tag Team have Online lobbies." },
         String(mode),
       );
     }

@@ -46,6 +46,11 @@ const MODES: [string, string, string][] = [
     "/read-the-room",
     "A group game of sealed lists where the median bid wins each player, not the highest.",
   ],
+  [
+    "Tag Team",
+    "/tag-team",
+    "Two teams of GMs draft one shared roster each, bidding together from the team's money, with a team chat.",
+  ],
   ["Package Deal", "/package-deal", "Players come in pairs; one bid buys both."],
   ["Falling Price", "/falling-price", "The price ticks down live; first to grab him gets him."],
   ["Downhill", "/downhill", "Every bid must be lower than your last."],

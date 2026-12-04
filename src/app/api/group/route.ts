@@ -22,7 +22,9 @@ export async function POST(request: Request) {
     // Guests can only join/leave/bid/list/place — not create, start, cancel, kick or play the CPUs
     if (
       userId.startsWith("guest-") &&
-      ["create", "online_lobby", "start", "cancel", "kick", "cut_vs_cpus", "sealed_vs_cpus"].includes(body.op)
+      ["create", "online_lobby", "start", "cancel", "kick", "cut_vs_cpus", "sealed_vs_cpus", "tag_vs_cpus"].includes(
+        body.op,
+      )
     ) {
       throw new HttpError(403, "Guests can't do that. Sign in to create or manage games.");
     }

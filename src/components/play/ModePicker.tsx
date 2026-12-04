@@ -9,12 +9,14 @@ export const PLAYOFF_CHOICE = "playoff-run" as const;
 export const GAUNTLET_CHOICE = "gauntlet" as const;
 export const SEALED_CHOICE = "sealed-list" as const;
 export const ROOM_CHOICE = "read-the-room" as const;
-export type GroupModeId = typeof PLAYOFF_CHOICE | typeof GAUNTLET_CHOICE | typeof SEALED_CHOICE | typeof ROOM_CHOICE;
+export const TAG_CHOICE = "tag-team" as const;
+export type GroupModeId =
+  typeof PLAYOFF_CHOICE | typeof GAUNTLET_CHOICE | typeof SEALED_CHOICE | typeof ROOM_CHOICE | typeof TAG_CHOICE;
 export type ModeChoice = GameModeId | GroupModeId;
 
 /** Playoff Run is played against CPUs only now (its page), so it's no longer a group choice here. */
 export const isGroupChoice = (m: ModeChoice): m is GroupModeId =>
-  m === GAUNTLET_CHOICE || m === SEALED_CHOICE || m === ROOM_CHOICE;
+  m === GAUNTLET_CHOICE || m === SEALED_CHOICE || m === ROOM_CHOICE || m === TAG_CHOICE;
 
 const GROUP_MODES = [
   {
@@ -39,6 +41,14 @@ const GROUP_MODES = [
     emoji: "🎯",
     color: GROUP_MODE_COLOR,
     tagline: "Sealed lists, but the median bid wins · 3–8 GMs",
+    available: true,
+  },
+  {
+    id: TAG_CHOICE,
+    name: "Tag Team",
+    emoji: "🤝",
+    color: GROUP_MODE_COLOR,
+    tagline: "Two teams of GMs · shared roster and budget · team chat",
     available: true,
   },
 ];

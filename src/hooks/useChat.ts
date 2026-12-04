@@ -14,6 +14,8 @@ export interface ChatMessage {
 interface UseChatOptions {
   matchId?: string | null;
   groupId?: string | null;
+  /** Tag Team: this team's own chat (0 or 1) instead of the whole group's. */
+  team?: number | null;
   userId: string | null;
   displayName: string | null;
 }
@@ -51,7 +53,7 @@ export function filterProfanity(text: string): string {
   });
 }
 
-export function useChat({ matchId, groupId, userId, displayName }: UseChatOptions) {
+export function useChat({ matchId, groupId, team = null, userId, displayName }: UseChatOptions) {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [sending, setSending] = useState(false);
   const channelRef = useRef<ReturnType<NonNullable<typeof supabase>["channel"]> | null>(null);
@@ -66,10 +68,12 @@ export function useChat({ matchId, groupId, userId, displayName }: UseChatOption
 
     // Fetch existing messages (silently skip if table doesn't exist)
     const col = roomType === "match" ? "match_id" : "group_id";
-    void client
+    const base = client
       .from("chat_messages")
-      .select("id, user_id, display_name, body, created_at")
-      .eq(col, roomId)
+      .select("id, user_id, display_name, body, created_at, team")
+      .eq(col, roomId);
+    // A team chat shows its team's messages; the group chat, the messages for everyone.
+    void (team === null ? base.is("team", null) : base.eq("team", team))
       .order("created_at", { ascending: true })
       .limit(200)
       .then(({ data, error: fetchErr }) => {
@@ -81,7 +85,7 @@ export function useChat({ matchId, groupId, userId, displayName }: UseChatOption
     let channel: ReturnType<typeof client.channel> | null = null;
     try {
       channel = client
-        .channel(`chat-${roomType}-${roomId}-${Date.now()}`)
+        .channel(`chat-${roomType}-${roomId}-${team ?? "all"}-${Date.now()}`)
         .on(
           "postgres_changes",
           {
@@ -91,7 +95,8 @@ export function useChat({ matchId, groupId, userId, displayName }: UseChatOption
             filter: `${col}=eq.${roomId}`,
           },
           (payload) => {
-            const msg = payload.new as ChatMessage;
+            const msg = payload.new as ChatMessage & { team?: number | null };
+            if ((msg.team ?? null) !== team) return; // the other room's message
             setMessages((prev) => {
               if (prev.some((m) => m.id === msg.id)) return prev;
               // Replace the optimistic temp message from the same user with same body
@@ -112,7 +117,7 @@ export function useChat({ matchId, groupId, userId, displayName }: UseChatOption
       if (channel) void client.removeChannel(channel);
       channelRef.current = null;
     };
-  }, [roomId, roomType]);
+  }, [roomId, roomType, team]);
 
   const sendMessage = useCallback(
     async (body: string) => {
@@ -126,6 +131,7 @@ export function useChat({ matchId, groupId, userId, displayName }: UseChatOption
         user_id: userId,
         display_name: displayName,
         body: trimmed,
+        ...(team !== null ? { team } : {}),
       };
 
       // Optimistic insert
@@ -145,7 +151,7 @@ export function useChat({ matchId, groupId, userId, displayName }: UseChatOption
       }
       setSending(false);
     },
-    [roomId, roomType, userId, displayName],
+    [roomId, roomType, team, userId, displayName],
   );
 
   return { messages, sendMessage, sending };

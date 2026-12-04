@@ -57,6 +57,7 @@ export const MODE_UNLOCKS: ModeUnlock[] = [
   mode("second-price", "Second Price", "nomination", 3),
   mode("sealed-list", "Sealed List", "nomination", 3),
   mode("read-the-room", "Read the Room", "sealed-list", 4),
+  mode("tag-team", "Tag Team", "sealed-list", 4),
   mode("falling-price", "Falling Price", "sunk-cost", 3),
   mode("luxury-tax", "Luxury Tax", "sunk-cost", 3),
   // Tier 4

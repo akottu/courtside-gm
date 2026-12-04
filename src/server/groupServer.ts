@@ -19,7 +19,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 
 export const MAX_RETRIES = 5;
 
-export type GroupMode = "playoff-run" | "gauntlet" | "sealed-list" | "read-the-room";
+export type GroupMode = "playoff-run" | "gauntlet" | "sealed-list" | "read-the-room" | "tag-team";
 
 /** The group modes played from sealed lists into a round robin: Sealed List, and Read the Room (median bid wins). */
 export const SEALED_GROUP_MODES = ["sealed-list", "read-the-room"] as const;
@@ -60,10 +60,14 @@ export interface MemberRow {
   /** A CPU seat, or the CPU bidding for a GM until they bid again. */
   cpu: boolean;
   joined_at: string;
+  /** Tag Team: the GM's team (0 or 1); null in other modes. */
+  team: number | null;
 }
 
 export const groupModeOf = (m: Pick<GroupRow, "mode">): GroupMode =>
-  m.mode === "gauntlet" || m.mode === "sealed-list" || m.mode === "read-the-room" ? m.mode : "playoff-run";
+  m.mode === "gauntlet" || m.mode === "sealed-list" || m.mode === "read-the-room" || m.mode === "tag-team"
+    ? m.mode
+    : "playoff-run";
 
 /** The tiers a group's CPU seat can play at, weakest first (the same seven as the CPU game). */
 export type GroupCpuTier = CpuTier;
@@ -86,7 +90,7 @@ export async function loadGroup(db: SupabaseClient, id: string) {
   if (!data) throw new HttpError(404, "Match not found.");
   const { data: members } = await db
     .from("group_members")
-    .select("user_id, name, submitted, bid_turn, misses, cpu, joined_at")
+    .select("user_id, name, submitted, bid_turn, misses, cpu, joined_at, team")
     .eq("match_id", id)
     .order("joined_at", { ascending: true });
   return { match: data as GroupRow, members: (members ?? []) as MemberRow[] };

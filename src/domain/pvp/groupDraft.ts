@@ -106,6 +106,12 @@ export interface GroupState {
   passedOnce?: number[];
   /** Read the Room: the median bid wins, not the highest (bidOnce). */
   rule?: "median";
+  /**
+   * Tag Team (src/domain/pvp/tagTeam): each seat's team. Teammates share one
+   * roster (every seat on a team holds the same copy), bid from their own
+   * share of the team's money, and the team's bid is the total of theirs.
+   */
+  teams?: number[];
 }
 
 export interface BracketSeries {
@@ -237,6 +243,8 @@ interface Ctx {
   defer: boolean;
   /** Read the Room: the median bid wins. */
   median: boolean;
+  /** Tag Team: each seat's team. */
+  teams?: number[];
   seats: GroupSeat[];
   priority: number[];
   queue: Player[];
@@ -279,6 +287,18 @@ function dropToBottom(ctx: Ctx, seat: number) {
 function settleFree(ctx: Ctx): boolean {
   const active = activeSeats(ctx);
   if (active.length === 0 || ctx.queue.length === 0) return true;
+  if (ctx.teams) {
+    // Tag Team: once only one team still has room, the rest of the pool is theirs for free.
+    const teams = new Set(active.map((seat) => ctx.teams![seat]));
+    if (teams.size > 1) return false;
+    const team = Array.from(teams)[0];
+    while (ctx.queue.length > 0 && seatOpen(ctx.seats[active[0]]) > 0) {
+      const player = ctx.queue.shift() as Player;
+      awardTeam(ctx, team, player, []);
+      log(ctx, { player, bids: [], winner: active[0], amountPaid: 0, how: "free" });
+    }
+    return true;
+  }
   if (active.length > 1) return false;
   const seat = active[0];
   while (ctx.queue.length > 0 && seatOpen(ctx.seats[seat]) > 0) {
@@ -289,8 +309,66 @@ function settleFree(ctx: Ctx): boolean {
   return true;
 }
 
+/**
+ * Tag Team: puts a won player in the team's roster (every teammate holds the
+ * same copy) and takes each teammate's own bid out of their own money.
+ */
+function awardTeam(ctx: Ctx, team: number, player: Player, bids: GroupBid[]) {
+  const seats = ctx.seats.map((_, i) => i).filter((i) => ctx.teams![i] === team);
+  const paid = (seat: number) => {
+    const b = bids.find((x) => x.seat === seat);
+    return b && !b.passed ? b.amount : 0;
+  };
+  const roster = [...ctx.seats[seats[0]].roster];
+  roster[bestSlotForPosition(player.positions, roster)] = entryOf(
+    player,
+    seats.reduce((sum, seat) => sum + paid(seat), 0),
+  );
+  for (const seat of seats)
+    ctx.seats[seat] = { ...ctx.seats[seat], roster: [...roster], budget: ctx.seats[seat].budget - paid(seat) };
+}
+
+/** Tag Team: each team's bid is the total of its GMs' bids; the higher total wins (ties to the priority list). */
+function teamBidOnce(ctx: Ctx, bidFor: BidFor) {
+  const teams = ctx.teams!;
+  const active = activeSeats(ctx);
+  const player = ctx.queue.shift() as Player;
+  const bids: GroupBid[] = active.map((seat) => {
+    const budget = ctx.seats[seat].budget;
+    if (budget <= 0) return { seat, passed: false, amount: 0 };
+    return bidFor(seat, player, budget);
+  });
+  const totals = new Map<number, number>();
+  for (const b of bids) if (!b.passed) totals.set(teams[b.seat], (totals.get(teams[b.seat]) ?? 0) + b.amount);
+  if (totals.size === 0) {
+    if (!ctx.passedOnce.has(player.id)) {
+      ctx.passedOnce.add(player.id);
+      ctx.queue.push(player);
+      log(ctx, { player, bids, winner: null, amountPaid: 0, how: "requeued" });
+      return;
+    }
+    const seat = ctx.priority.find((s) => active.includes(s)) as number;
+    awardTeam(ctx, teams[seat], player, []);
+    dropToBottom(ctx, seat);
+    log(ctx, { player, bids, winner: seat, amountPaid: 0, how: "priority" });
+    return;
+  }
+  const top = Math.max(...Array.from(totals.values()));
+  const tied = Array.from(totals.entries())
+    .filter(([, t]) => t === top)
+    .map(([team]) => team);
+  const seat =
+    tied.length === 1
+      ? (active.find((s) => teams[s] === tied[0]) as number)
+      : (ctx.priority.find((s) => active.includes(s) && tied.includes(teams[s])) as number);
+  awardTeam(ctx, teams[seat], player, bids);
+  if (tied.length > 1) dropToBottom(ctx, seat);
+  log(ctx, { player, bids, winner: seat, amountPaid: top, how: tied.length > 1 ? "priority" : "bid" });
+}
+
 /** Resolves the player at the head of the queue among the GMs still drafting. */
 function bidOnce(ctx: Ctx, bidFor: BidFor) {
+  if (ctx.teams) return teamBidOnce(ctx, bidFor);
   const active = activeSeats(ctx);
   const player = ctx.queue.shift() as Player;
   const bids: GroupBid[] = active.map((seat) => {
@@ -335,6 +413,7 @@ function ctxOf(state: GroupState, queue: Player[], passedOnce: number[], defer =
   return {
     defer,
     median: state.rule === "median",
+    ...(state.teams ? { teams: state.teams } : {}),
     seats: state.seats.map((s) => ({ ...s, roster: [...s.roster], ...(s.pending ? { pending: [...s.pending] } : {}) })),
     priority: [...state.priority],
     queue: [...queue],

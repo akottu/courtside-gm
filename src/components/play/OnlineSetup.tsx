@@ -164,7 +164,9 @@ export function LobbyCard({ mode }: { mode: GroupLobbyMode }) {
                 ? "Lowest team score is cut each round"
                 : mode === "read-the-room"
                   ? "One pool, sealed lists, the median bid wins each player"
-                  : "One pool, sealed lists, then everyone plays everyone"}
+                  : mode === "tag-team"
+                    ? "2v2: you and a partner share a budget and a roster"
+                    : "One pool, sealed lists, then everyone plays everyone"}
             </p>
           </div>
         </div>
@@ -187,7 +189,9 @@ export function LobbyCard({ mode }: { mode: GroupLobbyMode }) {
       <p className="text-[13px] text-neutral-300">
         {cut
           ? `${cap(roundHoursLabel(ONLINE_GAUNTLET_ROUND_HOURS))} per round · a random pool each round · starts the moment it fills`
-          : `${hoursLabel(ONLINE_LIST_HOURS)} to send your list · rated by where you finish · starts the moment it fills`}
+          : mode === "tag-team"
+            ? "One player at a time · team chat · starts the moment four GMs are in"
+            : `${hoursLabel(ONLINE_LIST_HOURS)} to send your list · rated by where you finish · starts the moment it fills`}
       </p>
       {user ? (
         <button onClick={() => void join()} disabled={busy} className={btnTeal}>

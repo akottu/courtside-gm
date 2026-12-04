@@ -57,6 +57,8 @@ export interface GroupMemberRow {
   /** The rating this member ended on (db/schema/05-groups.sql; absent on older games). */
   rating_after?: number | null;
   joined_at: string;
+  /** Tag Team: the member's team (0 or 1); null in other modes. */
+  team?: number | null;
 }
 
 export type GroupActionBody =
@@ -72,12 +74,14 @@ export type GroupActionBody =
       hours?: number;
     }
   | { op: "online_lobby"; mode: GroupLobbyMode; join?: boolean }
-  | { op: "join"; id: string }
+  | { op: "join"; id: string; team?: number }
   | { op: "leave"; id: string }
   | { op: "start"; id: string }
   | { op: "cancel"; id: string }
   | { op: "kick"; id: string; userId: string }
-  | { op: "add_cpu"; id: string; difficulty?: CpuTier }
+  | { op: "add_cpu"; id: string; difficulty?: CpuTier; team?: number }
+  | { op: "team"; id: string; team: number; userId?: string }
+  | { op: "tag_vs_cpus"; category?: string | null; difficulty?: CpuTier }
   | { op: "cut_vs_cpus"; category?: string | null }
   | { op: "sealed_vs_cpus"; category?: string | null; mode?: "sealed-list" | "read-the-room" }
   | { op: "set_cpu_difficulty"; id: string; userId: string; difficulty: CpuTier }

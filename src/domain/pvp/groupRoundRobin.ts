@@ -3,6 +3,7 @@
  * and the standings decide it. Series won first, then the point differential
  * over every game, then the better team rating. Place 1 is the champion.
  */
+import { playTeamSeries } from "./tagTeam";
 import { chemistryBoost } from "@/domain/draft/chemistry";
 import { simulateSeries, teamStrength } from "@/domain/simulation/simulation";
 import { playBracket, type BracketSeries, type GroupResults, type GroupState, type RoundRobinRow } from "./groupDraft";
@@ -44,5 +45,6 @@ export function playRoundRobin(state: GroupState): GroupResults {
 
 /** How a group game's finished draft is played out: Sealed List's and Read the Room's round robin, or the bracket. */
 export function playGroupFinish(mode: string, state: GroupState): GroupResults {
+  if (state.teams) return playTeamSeries(state); // Tag Team: the two teams' best-of-7
   return mode === "sealed-list" || mode === "read-the-room" ? playRoundRobin(state) : playBracket(state);
 }

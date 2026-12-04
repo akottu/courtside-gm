@@ -28,7 +28,7 @@ create table if not exists public.group_matches (
   created_at timestamptz not null default now(),
   constraint group_matches_size_valid check (size between 2 and 8),
   constraint group_matches_status_valid check (status in ('waiting', 'active', 'done', 'cancelled')),
-  constraint group_matches_mode_valid check (mode in ('playoff-run', 'gauntlet', 'sealed-list', 'read-the-room')),
+  constraint group_matches_mode_valid check (mode in ('playoff-run', 'gauntlet', 'sealed-list', 'read-the-room', 'tag-team')),
   constraint group_matches_format_valid check (format in ('sealed', 'rounds', 'live')),
   constraint group_matches_pace_valid check (pace in ('async', 'live')),
   constraint group_matches_visibility_valid check (visibility in ('private', 'public'))
@@ -47,7 +47,9 @@ create table if not exists public.group_members (
   rating_change integer,
   rating_after integer,
   joined_at timestamptz not null default now(),
-  primary key (match_id, user_id)
+  team smallint,                       -- Tag Team: which team (0 or 1); null in other modes
+  primary key (match_id, user_id),
+  constraint group_members_team_valid check (team is null or team in (0, 1))
 );
 create index if not exists group_members_user_idx on public.group_members (user_id, joined_at desc);
 
@@ -65,6 +67,22 @@ as $$
 $$;
 revoke all on function public.is_group_member(uuid) from public, anon, authenticated;
 grant execute on function public.is_group_member(uuid) to anon, authenticated;
+
+-- Tag Team: whether the caller is on this team in this group (its team chat).
+create or replace function public.is_group_team_member(p_match uuid, p_team smallint)
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select exists (
+    select 1 from public.group_members m
+    where m.match_id = p_match and m.user_id = (auth.uid())::text and m.team = p_team
+  );
+$$;
+revoke all on function public.is_group_team_member(uuid, smallint) from public, anon, authenticated;
+grant execute on function public.is_group_team_member(uuid, smallint) to anon, authenticated;
 
 alter table public.group_matches enable row level security;
 revoke all on public.group_matches from anon, authenticated;

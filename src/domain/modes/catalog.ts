@@ -200,6 +200,15 @@ const ENTRIES: Omit<ModeInfo, "color">[] = [
     plays: EVERYWHERE,
   },
   {
+    id: "tag-team",
+    name: "Tag Team",
+    emoji: "🤝",
+    href: "/tag-team",
+    tagline: "Two teams of GMs · one shared roster and budget per team · team chat",
+    kind: "Group",
+    plays: EVERYWHERE,
+  },
+  {
     id: "second-price",
     name: "Second Price",
     emoji: "2️⃣",

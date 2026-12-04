@@ -293,10 +293,11 @@ export const GROUP_RATED_MODES = [
   { id: "gauntlet", name: "The Cut", short: "The Cut", emoji: "✂️", color: GROUP_MODE_COLOR },
   { id: "sealed-list", name: "Sealed List", short: "Sealed", emoji: "📝", color: GROUP_MODE_COLOR },
   { id: "read-the-room", name: "Read the Room", short: "Room", emoji: "🎯", color: GROUP_MODE_COLOR },
+  { id: "tag-team", name: "Tag Team", short: "Tag Team", emoji: "🤝", color: GROUP_MODE_COLOR },
 ] as const;
 
 /** The group modes with an Online lobby. */
-export type GroupLobbyMode = "gauntlet" | "sealed-list" | "read-the-room";
+export type GroupLobbyMode = "gauntlet" | "sealed-list" | "read-the-room" | "tag-team";
 
 /** Modes played only against the CPU (none now: every 1v1 mode is played head-to-head too). */
 export const CPU_RATED_MODES: readonly { id: string; name: string; short: string; emoji: string; color: string }[] = [];

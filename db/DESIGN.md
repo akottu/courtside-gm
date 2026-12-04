@@ -101,8 +101,8 @@ Drafts for 2–8 players (Playoff Run, The Cut, Sealed List: `mode`), with guest
 
 | Table | Purpose | Read |
 |---|---|---|
-| `group_matches` | The group: code, mode (`playoff-run`, `gauntlet`, `sealed-list` and `read-the-room`: always sealed format, finished by a round robin; Read the Room's median bid wins, 3 GMs at least), format, pace, size, host, state, results, The Cut's rounds, deadlines | Members (via `is_group_member`), the host, anyone if public and `waiting`, anyone once `done` |
-| `group_members` | Seats: name, submitted, bid turn, misses, CPU flag, place, rating change | Whoever can read the group (members, the host, public lobbies, finished games); guests through the server |
+| `group_matches` | The group: code, mode (`playoff-run`, `gauntlet`, `sealed-list` and `read-the-room`: always sealed format, finished by a round robin; Read the Room's median bid wins, 3 GMs at least; `tag-team`: two teams, one player at a time, finished by one series), format, pace, size, host, state, results, The Cut's rounds, deadlines | Members (via `is_group_member`), the host, anyone if public and `waiting`, anyone once `done` |
+| `group_members` | Seats: name, submitted, bid turn, misses, CPU flag, place, rating change, and in Tag Team the seat's team (0 or 1) | Whoever can read the group (members, the host, public lobbies, finished games); guests through the server |
 | `group_lists` | Sealed format: each player's bid list | The player |
 | `group_round_bids` | Rounds format: each player's bid per turn | The player |
 | `group_secrets` | The group's seed | Server |
@@ -116,7 +116,7 @@ Drafts for 2–8 players (Playoff Run, The Cut, Sealed List: `mode`), with guest
 |---|---|---|---|
 | `friendships` | One row per pair (unique either way round): requester, addressee, status | Only the friend functions | The two players |
 | `challenges` | "Beat my lineup": a saved draft and pool; claiming fills in the challenger's side. Creator deleted → challenge deleted; challenger deleted → unset | Browser: create (unclaimed: challenger columns empty), and claim (challenger columns only) | Everyone |
-| `chat_messages` | Chat inside one match or one group (exactly one parent). `display_name` is set from the sender's profile by `chat_name_from_profile()` | Browser sends own, in a match or group they play in (or host) | Everyone |
+| `chat_messages` | Chat inside one match or one group (exactly one parent). `display_name` is set from the sender's profile by `chat_name_from_profile()`. `team` (Tag Team) makes a message its team's only | Browser sends own, in a match or group they play in (or host); a team message only to their own team | Everyone, except a team message: that team's GMs only |
 | `global_chat` | The site-wide chat. `user_name` is set from the sender's profile by `chat_name_from_profile()` | Browser sends own | Everyone |
 | `referrals` | Who invited whom from an invite link (`?ref=<username>`): one row per new player, recorded within a week of signing up. Either player deleted → row deleted | Server (`/api/account/referral`; paid in `src/server/referrals.ts`) | Server |
 | `in_app_notifications` | The bell menu: type, title, body, same-site link, read. `type` must be one of the 8 kinds `src/server/notify.ts` sends | Server (`src/server/notify.ts`); marked read via `/api/notifications` | The player |
@@ -172,6 +172,7 @@ Server writes (`src/server/franchiseServer.ts`, `/api/franchise`); everyone read
 | `peek_match(id)`, `peek_group(id)` | A waiting match or group, for the join screen | Everyone |
 | `find_by_code(code)` | Join code → waiting group or match | Everyone |
 | `is_group_member(match)` | Is the caller seated in this group? (used by policies) | Everyone (answers for the caller) |
+| `is_group_team_member(match, team)` | Is the caller on this team in this Tag Team group? (team chat policies) | Everyone (answers for the caller) |
 | `send_friend_request`, `accept_friend_request`, `decline_friend_request`, `remove_friend` | Friendship changes, checked against the caller | Signed-in |
 | `get_friends(for_user)` | The caller's friends and requests (`for_user` is ignored) | Signed-in |
 | `award_coins_server(uid, amount)` | Add coins to a balance (refuses a negative amount) | Server |

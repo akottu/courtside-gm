@@ -183,7 +183,7 @@ export async function membersOf(id: string) {
   const { data } = check(
     await admin
       .from("group_members")
-      .select("user_id, name, submitted, bid_turn, misses, cpu")
+      .select("user_id, name, submitted, bid_turn, misses, cpu, team")
       .eq("match_id", id)
       .order("joined_at", { ascending: true }),
     "group_members",
@@ -195,6 +195,8 @@ export async function membersOf(id: string) {
     bid_turn: number | null;
     misses: number;
     cpu: boolean;
+    /** Tag Team: the member's team (0 or 1). */
+    team: number | null;
   }[];
 }
 

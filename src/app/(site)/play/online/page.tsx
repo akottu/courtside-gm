@@ -35,6 +35,7 @@ export default function OnlinePage() {
             <LobbyCard mode="gauntlet" />
             <LobbyCard mode="sealed-list" />
             <LobbyCard mode="read-the-room" />
+            <LobbyCard mode="tag-team" />
           </section>
         </div>
         <div className="flex min-w-0 flex-col gap-4 lg:flex-1">

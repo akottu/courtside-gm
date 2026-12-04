@@ -67,6 +67,7 @@ import {
   type MemberRow,
 } from "./groupServer";
 import { withSeed } from "@/domain/rng";
+import { createTagTeamDraft, TAG_ONLINE_SIZE, TAG_TEAM_COUNT, teamCpuBid, validTeams } from "@/domain/pvp/tagTeam";
 import { rateGroup, resolve } from "./groupPlayoffServer";
 import { playGroupFinish } from "@/domain/pvp/groupRoundRobin";
 import { ROSTER_SIZE } from "@/domain/types";
@@ -100,12 +101,14 @@ export type GroupBody =
       hours?: number;
     }
   | { op: "online_lobby"; mode: string; join?: boolean }
-  | { op: "join"; id: string }
+  | { op: "join"; id: string; team?: number }
   | { op: "leave"; id: string }
   | { op: "start"; id: string }
   | { op: "cancel"; id: string }
   | { op: "kick"; id: string; userId: string }
-  | { op: "add_cpu"; id: string; difficulty?: GroupCpuTier }
+  | { op: "add_cpu"; id: string; difficulty?: GroupCpuTier; team?: number }
+  | { op: "team"; id: string; team: number; userId?: string }
+  | { op: "tag_vs_cpus"; category?: string | null; difficulty?: GroupCpuTier }
   | { op: "cut_vs_cpus"; category?: string | null }
   | { op: "sealed_vs_cpus"; category?: string | null; mode?: SealedGroupMode }
   | { op: "set_cpu_difficulty"; id: string; userId: string; difficulty: GroupCpuTier }
@@ -144,13 +147,21 @@ async function startDraft(db: SupabaseClient, match: GroupRow, members: MemberRo
   if (groupModeOf(match) === "gauntlet") return startGauntlet(db, match, members);
   const seed = await seedOf(db, match.id);
   const rounds = match.format !== "sealed";
+  const tag = groupModeOf(match) === "tag-team";
+  if (tag && !validTeams(members.map((m) => m.team ?? -1))) return false;
   const state = withSeed(seed, () => {
-    const draft = createGroupDraft(
-      match.category,
-      getPool(match.category),
-      members.map((m) => ({ userId: m.user_id, name: m.name })),
-      groupModeOf(match) === "read-the-room" ? "median" : undefined,
-    );
+    const draft = tag
+      ? createTagTeamDraft(
+          match.category,
+          getPool(match.category),
+          members.map((m) => ({ userId: m.user_id, name: m.name, team: m.team as number })),
+        )
+      : createGroupDraft(
+          match.category,
+          getPool(match.category),
+          members.map((m) => ({ userId: m.user_id, name: m.name })),
+          groupModeOf(match) === "read-the-room" ? "median" : undefined,
+        );
     return rounds ? startGroupRounds(draft) : draft;
   });
   if (rounds)
@@ -214,8 +225,11 @@ async function resolveRoundIfReady(db: SupabaseClient, id: string, firstTurn: nu
       const b = (rows ?? []).find((r) => r.user_id === s.userId);
       if (b) actions[seat] = { passed: b.passed as boolean, amount: b.amount as number };
       else if (cpuIds.has(s.userId) && player) {
-        // The CPU bids for a GM who went quiet (src/domain/cpu/groupBrain).
-        actions[seat] = groupBrainBid(state, seat, cpuDifficultyOf(s.userId));
+        // The CPU bids for a GM who went quiet (src/domain/cpu/groupBrain); in Tag Team, its share of the team's bid.
+        const tier = cpuDifficultyOf(s.userId);
+        actions[seat] = state.teams
+          ? teamCpuBid(state, seat, (view, team) => groupBrainBid(view, team, tier))
+          : groupBrainBid(state, seat, tier);
       }
     }
     if (!late && groupOwing(state).some((seat) => !actions[seat])) return;
@@ -238,6 +252,13 @@ async function resolveRoundIfReady(db: SupabaseClient, id: string, firstTurn: nu
     turn = next.history.length;
     late = false;
   }
+}
+
+/** Tag Team: the team a new GM takes, the one asked for if it's 0 or 1, else whichever has fewer. */
+function teamToJoin(members: MemberRow[], asked: unknown): number {
+  if (asked === 0 || asked === 1) return asked;
+  const on = (t: number) => members.filter((m) => m.team === t).length;
+  return on(1) < on(0) ? 1 : 0;
 }
 
 /** Online lobbies run themselves: no host starting, cancelling, kicking or adding CPUs. */
@@ -274,8 +295,8 @@ export async function handleGroup(
   switch (body.op) {
     case "online_lobby": {
       // The Cut, Sealed List and Read the Room have Online lobbies (Playoff Run is played against CPUs only now).
-      if (body.mode !== "gauntlet" && !isSealedGroupMode(body.mode))
-        throw new HttpError(400, "Only The Cut, Sealed List and Read the Room have Online lobbies.");
+      if (body.mode !== "gauntlet" && body.mode !== "tag-team" && !isSealedGroupMode(body.mode))
+        throw new HttpError(400, "Only The Cut, Sealed List, Read the Room and Tag Team have Online lobbies.");
       const mode: GroupMode = body.mode;
       const { data: open } = await db
         .from("group_matches")
@@ -283,8 +304,8 @@ export async function handleGroup(
         .eq("status", "waiting")
         .eq("visibility", "public")
         .eq("mode", mode)
-        .eq("size", ONLINE_GROUP_SIZE)
-        .eq("format", mode === "gauntlet" ? "rounds" : "sealed")
+        .eq("size", mode === "tag-team" ? TAG_ONLINE_SIZE : ONLINE_GROUP_SIZE)
+        .eq("format", mode === "gauntlet" || mode === "tag-team" ? "rounds" : "sealed")
         .order("created_at", { ascending: true })
         .limit(5);
       const ids = (open ?? []).map((r) => r.id as string);
@@ -296,7 +317,13 @@ export async function handleGroup(
       if (!body.join) {
         return ids[0]
           ? lobbyStatus(db, userId, ids[0])
-          : { id: null, joined: 0, size: ONLINE_GROUP_SIZE, member: false, started: false };
+          : {
+              id: null,
+              joined: 0,
+              size: mode === "tag-team" ? TAG_ONLINE_SIZE : ONLINE_GROUP_SIZE,
+              member: false,
+              started: false,
+            };
       }
       for (const id of ids) {
         try {
@@ -314,8 +341,8 @@ export async function handleGroup(
 
     case "create": {
       // Playoff Run is played against CPUs only now (its own page); Sealed List and Read the Room are the group drafts.
-      if (body.mode !== "gauntlet" && !isSealedGroupMode(body.mode))
-        throw new HttpError(400, "Group games are The Cut, Sealed List and Read the Room.");
+      if (body.mode !== "gauntlet" && body.mode !== "tag-team" && !isSealedGroupMode(body.mode))
+        throw new HttpError(400, "Group games are The Cut, Sealed List, Read the Room and Tag Team.");
       const mode: GroupMode = body.mode;
       const size = Number(body.size);
       // Gauntlet: one pool for every round, or (no category) a random pool each round.
@@ -326,8 +353,11 @@ export async function handleGroup(
           throw new HttpError(403, "You haven't unlocked that pool yet.");
       }
       // A Playoff Run drafts everyone from one pool (5 players each); a Gauntlet's rounds are 1v1.
+      // Tag Team draws one pool for two teams, whatever their size.
       const cap =
-        mode === "gauntlet" ? GROUP_MAX : Math.min(GROUP_MAX, Math.floor(getPool(category!).length / ROSTER_SIZE));
+        mode === "gauntlet" || mode === "tag-team"
+          ? GROUP_MAX
+          : Math.min(GROUP_MAX, Math.floor(getPool(category!).length / ROSTER_SIZE));
       const least = mode === "read-the-room" ? ROOM_MIN : GROUP_MIN;
       if (!Number.isInteger(size) || size < least || size > cap) {
         throw new HttpError(
@@ -359,7 +389,12 @@ export async function handleGroup(
       const name = await displayName(db, userId);
       const visibility = body.visibility === "public" ? "public" : "private";
       // Sealed List and Read the Room are only ever sealed lists.
-      const format = isSealedGroupMode(mode) ? "sealed" : formatOf(body);
+      // Tag Team is always one player at a time (teammates talk each one over).
+      const format = isSealedGroupMode(mode)
+        ? "sealed"
+        : mode === "tag-team" && formatOf(body) === "sealed"
+          ? "rounds"
+          : formatOf(body);
       const pace = format === "live" ? "live" : "async";
       const hostPlays = body.hostPlays !== false; // default true
       // Checked once the request itself is known to be good.
@@ -394,7 +429,9 @@ export async function handleGroup(
         }
         // Only add the host as a member if they're playing
         if (hostPlays) {
-          const member = await db.from("group_members").insert({ match_id: data.id, user_id: userId, name });
+          const member = await db
+            .from("group_members")
+            .insert({ match_id: data.id, user_id: userId, name, ...(mode === "tag-team" ? { team: 0 } : {}) });
           if (member.error) {
             await db.from("group_matches").delete().eq("id", data.id);
             throw new HttpError(500, member.error.message);
@@ -411,14 +448,17 @@ export async function handleGroup(
       if (match.status !== "waiting") throw new HttpError(400, "This draft has already started.");
       if (members.length >= match.size) throw new HttpError(400, "This match is full.");
       const joinerName = await displayName(db, userId);
-      const ins = await db.from("group_members").insert({ match_id: match.id, user_id: userId, name: joinerName });
+      const team = groupModeOf(match) === "tag-team" ? teamToJoin(members, body.team) : undefined;
+      const ins = await db
+        .from("group_members")
+        .insert({ match_id: match.id, user_id: userId, name: joinerName, ...(team !== undefined ? { team } : {}) });
       if (ins.error && ins.error.code !== "23505") throw new HttpError(500, ins.error.message);
       // Notify the host that someone joined their group
       if (match.host_id && match.host_id !== userId) {
         notify(
           match.host_id,
           "group_invite",
-          `${joinerName} joined your ${match.mode === "gauntlet" ? "game of The Cut" : match.mode === "sealed-list" ? "Sealed List" : match.mode === "read-the-room" ? "Read the Room" : "Playoff Run"}`,
+          `${joinerName} joined your ${match.mode === "gauntlet" ? "game of The Cut" : match.mode === "sealed-list" ? "Sealed List" : match.mode === "read-the-room" ? "Read the Room" : match.mode === "tag-team" ? "Tag Team" : "Playoff Run"}`,
           `${members.length + 1}/${match.size} GMs`,
           `/group/${match.id}`,
         );
@@ -476,6 +516,8 @@ export async function handleGroup(
       hostRun(match);
       if (match.status !== "waiting") throw new HttpError(400, "This draft has already started.");
       if (members.length < GROUP_MIN) throw new HttpError(400, `You need at least ${GROUP_MIN} GMs to start.`);
+      if (groupModeOf(match) === "tag-team" && !validTeams(members.map((m) => m.team ?? -1)))
+        throw new HttpError(400, "Each team needs at least one GM.");
       if (!(await start(db, match, members))) throw new HttpError(409, "Someone just joined. Try again.");
       return { ok: true };
     }
@@ -502,11 +544,60 @@ export async function handleGroup(
       // Numbered past the highest CPU here, so a kicked seat's number isn't reused.
       const num = Math.max(0, ...members.map((m) => Number(m.cpu ? (m.name.match(/^CPU (\d+)/)?.[1] ?? 0) : 0))) + 1;
       const cpuId = `cpu-${tier}-${randomUUID()}`;
-      await db
-        .from("group_members")
-        .insert({ match_id: match.id, user_id: cpuId, name: cpuName(num, tier), cpu: true });
+      const team = groupModeOf(match) === "tag-team" ? teamToJoin(members, body.team) : undefined;
+      await db.from("group_members").insert({
+        match_id: match.id,
+        user_id: cpuId,
+        name: cpuName(num, tier),
+        cpu: true,
+        ...(team !== undefined ? { team } : {}),
+      });
       await write(db, match, {});
       return { ok: true };
+    }
+
+    // Tag Team: before the draft, a GM moves to the other team (the host can move a CPU seat).
+    case "team": {
+      const { match, members } = await load(db, body.id);
+      if (groupModeOf(match) !== "tag-team") throw new HttpError(400, "Only Tag Team has teams.");
+      if (match.status !== "waiting") throw new HttpError(400, "Teams are set once the draft starts.");
+      if (body.team !== 0 && body.team !== 1) throw new HttpError(400, "Pick team 1 or team 2.");
+      const who = body.userId ?? userId;
+      const member = members.find((m) => m.user_id === who);
+      if (!member) throw new HttpError(404, "That player isn't in this match.");
+      if (who !== userId && !(match.host_id === userId && member.cpu))
+        throw new HttpError(403, "You can only move yourself (or, as host, a CPU).");
+      await db.from("group_members").update({ team: body.team }).eq("match_id", match.id).eq("user_id", who);
+      await write(db, match, {});
+      return { ok: true };
+    }
+
+    // Tag Team against the CPU: you and a CPU partner against two CPU GMs, all at one level.
+    case "tag_vs_cpus": {
+      if (!trusted) await requireModeOpen(db, userId, "tag-team");
+      const tier = body.difficulty === undefined ? DEFAULT_GROUP_CPU_TIER : body.difficulty;
+      if (!isGroupCpuTier(tier)) throw new HttpError(400, "Unknown CPU level.");
+      const pools = allPoolIds().filter((id) => getPool(id).length >= TAG_TEAM_COUNT * ROSTER_SIZE);
+      const picked = body.category ?? null;
+      const created = await handleGroup(
+        db,
+        userId,
+        {
+          op: "create",
+          mode: "tag-team",
+          category: picked ?? pools[Math.floor(Math.random() * pools.length)],
+          size: 4,
+          visibility: "private",
+          format: "rounds",
+          hostPlays: true,
+        },
+        trusted || picked === null,
+        true,
+      );
+      const id = created.id as string;
+      for (const team of [0, 1, 1]) await handleGroup(db, userId, { op: "add_cpu", id, difficulty: tier, team });
+      await handleGroup(db, userId, { op: "start", id });
+      return { id };
     }
 
     case "set_cpu_difficulty": {
@@ -807,9 +898,9 @@ export async function openOnlineLobby(db: SupabaseClient, mode: GroupMode, hostI
       op: "create",
       mode,
       category: mode === "gauntlet" ? null : pools[Math.floor(Math.random() * pools.length)],
-      size: ONLINE_GROUP_SIZE,
+      size: mode === "tag-team" ? TAG_ONLINE_SIZE : ONLINE_GROUP_SIZE,
       visibility: "public",
-      format: mode === "gauntlet" ? "rounds" : "sealed",
+      format: mode === "gauntlet" || mode === "tag-team" ? "rounds" : "sealed",
       hostPlays: true,
       hours: ONLINE_GAUNTLET_ROUND_HOURS,
     },

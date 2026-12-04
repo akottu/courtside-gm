@@ -46,6 +46,7 @@ const MODE_LABELS: Record<string, string> = {
   "bidding-war": "🔨 Bidding War",
   "sealed-list": "📝 Sealed List",
   "read-the-room": "🎯 Read the Room",
+  "tag-team": "🤝 Tag Team",
   "package-deal": "🔗 Package Deal",
   "falling-price": "⌛ Falling Price",
   downhill: "⛷️ Downhill",

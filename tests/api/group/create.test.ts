@@ -333,13 +333,13 @@ describe("create", { concurrency: true }, () => {
     assert.deepEqual(await groupsHostedBy(other.id), []);
   });
 
-  test("a mode other than The Cut, Sealed List or Read the Room (a Playoff Run, an unknown one, none) is refused (400) and no group is created", async () => {
+  test("a mode other than The Cut, Sealed List, Read the Room or Tag Team (a Playoff Run, an unknown one, none) is refused (400) and no group is created", async () => {
     const player = await host();
     await openModes(player.id, "playoff-run");
     for (const mode of ["playoff-run", "battle-royale", 5, undefined]) {
       assert.deepEqual(
         await errorOf(await create({ mode, category: DEFAULT_POOL, size: 2 }, player)),
-        { status: 400, error: "Group games are The Cut, Sealed List and Read the Room." },
+        { status: 400, error: "Group games are The Cut, Sealed List, Read the Room and Tag Team." },
         String(mode),
       );
     }

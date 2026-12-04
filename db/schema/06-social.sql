@@ -225,6 +225,8 @@ create table if not exists public.chat_messages (
   display_name text not null,
   body text not null check (char_length(body) between 1 and 500),
   created_at timestamptz not null default now(),
+  team smallint,                       -- Tag Team: a team-only message (0 or 1); null for everyone
+  constraint chat_team_valid check (team is null or (group_id is not null and team in (0, 1))),
   constraint chat_one_parent check (
     (match_id is not null and group_id is null) or (match_id is null and group_id is not null)
   )
@@ -240,7 +242,8 @@ grant insert on public.chat_messages to authenticated;
 drop policy if exists "Anyone can read chat" on public.chat_messages;
 create policy "Anyone can read chat"
   on public.chat_messages for select
-  using (true);
+  -- A Tag Team's team chat is for that team only.
+  using (team is null or public.is_group_team_member(group_id, team));
 drop policy if exists "Users can send chat" on public.chat_messages;
 drop policy if exists "Players send chat in their own games" on public.chat_messages;
 create policy "Players send chat in their own games"
@@ -258,6 +261,7 @@ create policy "Players send chat in their own games"
         or exists (select 1 from public.group_matches g where g.id = group_id and g.host_id = auth.uid())
       ))
     )
+    and (team is null or public.is_group_team_member(group_id, team))
   );
 
 -- The site-wide chat. user_name is the sender's GM name, set here (chat_name_from_profile).

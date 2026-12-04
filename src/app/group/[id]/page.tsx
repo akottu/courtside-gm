@@ -41,6 +41,8 @@ import Coins from "@/components/ui/Coins";
 import PrizeLine from "@/components/progression/PrizeLine";
 import { chemistryBonuses, chemistryBoost } from "@/domain/draft/chemistry";
 import { teamStrength } from "@/domain/simulation/simulation";
+import TagTeamLobby from "@/components/group/TagTeamLobby";
+import { TAG_TEAM_BUDGET } from "@/domain/pvp/tagTeam";
 
 const primaryBtn =
   "rounded-xl bg-lime-400 px-5 py-2.5 font-bold text-black transition hover:bg-lime-300 active:scale-[0.98] disabled:opacity-50";
@@ -74,8 +76,17 @@ export default function GroupPage({ params }: { params: { id: string } }) {
 
   const effectiveUserId = chatUser?.id ?? guestSession?.guestId ?? null;
   const effectiveName = chatUser ? chatName : (guestSession?.name ?? "Guest");
-  const { match: chatMatch, rejoinCode } = useGroup(params.id, chatUser?.id ?? null, !chatUser ? guestSession : null);
+  const {
+    match: chatMatch,
+    members: chatMembers,
+    rejoinCode,
+  } = useGroup(params.id, chatUser?.id ?? null, !chatUser ? guestSession : null);
   const showChat = Boolean(chatMatch && effectiveUserId);
+  // Tag Team: once the draft is on, your chat is your team's own.
+  const myTeam =
+    chatMatch?.mode === "tag-team" && chatMatch.status !== "waiting"
+      ? (chatMembers.find((m) => m.user_id === effectiveUserId)?.team ?? null)
+      : null;
 
   return (
     <>
@@ -87,6 +98,7 @@ export default function GroupPage({ params }: { params: { id: string } }) {
           userId={effectiveUserId!}
           displayName={effectiveName}
           isPublic={chatMatch!.visibility === "public"}
+          team={myTeam}
         />
       )}
     </>
@@ -114,7 +126,9 @@ const groupName = (mode: string | null | undefined) =>
       ? "Sealed List"
       : mode === "read-the-room"
         ? "Read the Room"
-        : "Playoff Run";
+        : mode === "tag-team"
+          ? "Tag Team"
+          : "Playoff Run";
 
 /** "The Cut · lobby 3/8", "Playoff Run · in progress", "The Cut · finished 2nd". */
 function groupTabTitle(match: GroupMatchRow | null, members: GroupMemberRow[], userId: string | null): string | null {
@@ -393,7 +407,9 @@ function GroupPageInner({
                       ? "📝 Sealed List · "
                       : match.mode === "read-the-room"
                         ? "🎯 Read the Room · "
-                        : "🏆 Playoff Run · "
+                        : match.mode === "tag-team"
+                          ? "🤝 Tag Team · "
+                          : "🏆 Playoff Run · "
                   }
                 />
                 <PoolLabel id={match.category} name={cat} />
@@ -423,7 +439,16 @@ function GroupPageInner({
             </p>
           ) : (
             <p className="mt-1 text-sm text-neutral-400">
-              One shared pool of {match.size * 5}.{" "}
+              {match.mode === "tag-team" ? (
+                <>
+                  Two teams, one shared 5-man roster each. Every team gets ${TAG_TEAM_BUDGET}, split evenly between its
+                  GMs. Players come up one at a time: each GM bids from their own share, the team&rsquo;s bid is the
+                  total, and the higher total wins. Talk it over in your team&rsquo;s chat, then the teams play a
+                  best-of-7.
+                </>
+              ) : (
+                <>One shared pool of {match.size * 5}. </>
+              )}{" "}
               {match.format === "sealed"
                 ? match.pace === "live"
                   ? `Everyone submits a sealed list, with ${LIVE_LIST_MINUTES} minutes to lock in once it starts, so stay on this page.`
@@ -434,90 +459,108 @@ function GroupPageInner({
               {match.mode === "read-the-room"
                 ? "Each player goes to the median bid, not the highest (the lower middle one on an even count); a tie there goes to whoever has more money left. "
                 : ""}
-              {match.mode === "sealed-list" || match.mode === "read-the-room"
-                ? "Then every team plays every other in a best-of-7: most series won takes it, point differential breaks ties. Ratings move between the people here by where they finish."
-                : "Then the teams play a seeded playoff bracket, and ratings move between the people here by how far they get."}
+              {match.mode === "tag-team"
+                ? ""
+                : match.mode === "sealed-list" || match.mode === "read-the-room"
+                  ? "Then every team plays every other in a best-of-7: most series won takes it, point differential breaks ties. Ratings move between the people here by where they finish."
+                  : "Then the teams play a seeded playoff bracket, and ratings move between the people here by how far they get."}
             </p>
           )}
         </div>
 
-        <ul className="flex flex-col gap-1.5">
-          {Array.from({ length: match.size }).map((_, i) => {
-            const m = members[i];
-            if (m) {
-              const tier = m.cpu ? cpuSeatTier(m.user_id) : null;
-              const tierInfo = GAUNTLET_TIERS.find((t) => t.difficulty === tier);
+        {match.mode === "tag-team" ? (
+          <TagTeamLobby
+            matchId={match.id}
+            members={members}
+            size={match.size}
+            userId={effectiveUserId}
+            host={runs}
+            busy={busy}
+            act={(body) => void act(body)}
+          />
+        ) : (
+          <ul className="flex flex-col gap-1.5">
+            {Array.from({ length: match.size }).map((_, i) => {
+              const m = members[i];
+              if (m) {
+                const tier = m.cpu ? cpuSeatTier(m.user_id) : null;
+                const tierInfo = GAUNTLET_TIERS.find((t) => t.difficulty === tier);
+                return (
+                  <li
+                    key={m.user_id}
+                    className="flex items-center justify-between gap-2 rounded-xl border border-neutral-800 bg-neutral-900/50 px-4 py-2.5 text-sm text-white"
+                  >
+                    <span className="min-w-0 truncate font-semibold">
+                      {/* The host picks the level beside the name, so it isn't repeated in it. */}
+                      {m.cpu && runs ? m.name.replace(/\s*\(.*\)$/, "") : m.name}
+                      {m.user_id === effectiveUserId && (
+                        <span className="ml-1.5 text-3xs font-bold uppercase text-brand-400">you</span>
+                      )}
+                    </span>
+                    <span className="flex shrink-0 items-center gap-2">
+                      {!online && m.user_id === match.host_id && (
+                        <span className="text-2xs text-neutral-500">host</span>
+                      )}
+                      {m.cpu && runs && tier && (
+                        <label className="relative flex items-center">
+                          <span className="sr-only">{m.name.replace(/\s*\(.*\)$/, "")} level</span>
+                          <select
+                            value={tier}
+                            disabled={busy}
+                            onChange={(e) =>
+                              void act({
+                                op: "set_cpu_difficulty",
+                                id: match.id,
+                                userId: m.user_id,
+                                difficulty: e.target.value as CpuTier,
+                              })
+                            }
+                            style={{ color: tierInfo?.color }}
+                            className="cursor-pointer appearance-none rounded-lg border border-neutral-700 bg-neutral-800/80 py-1 pl-2 pr-6 text-xs font-bold outline-none transition hover:border-neutral-500 focus-visible:border-lime-400 disabled:opacity-60"
+                          >
+                            {GAUNTLET_TIERS.map((t) => (
+                              <option key={t.difficulty} value={t.difficulty} className="bg-neutral-900 text-white">
+                                {t.emoji} {t.name}
+                              </option>
+                            ))}
+                          </select>
+                          <Icon
+                            name="keyboard_arrow_down"
+                            className="pointer-events-none absolute right-1.5 text-sm text-neutral-500"
+                          />
+                        </label>
+                      )}
+                      {runs && m.user_id !== effectiveUserId && (
+                        <button
+                          onClick={() => void act({ op: "kick", id: match.id, userId: m.user_id })}
+                          disabled={busy}
+                          className="text-3xs font-semibold text-red-400/70 hover:text-red-400 transition"
+                        >
+                          kick
+                        </button>
+                      )}
+                    </span>
+                  </li>
+                );
+              }
+              // Empty seat — only the FIRST empty slot is clickable to add a CPU
+              const isNextEmpty = i === members.length;
               return (
                 <li
-                  key={m.user_id}
-                  className="flex items-center justify-between gap-2 rounded-xl border border-neutral-800 bg-neutral-900/50 px-4 py-2.5 text-sm text-white"
+                  key={`empty-${i}`}
+                  className={`flex items-center justify-between rounded-xl border border-dashed border-neutral-800 px-4 py-2.5 text-sm text-neutral-600 ${
+                    runs && isNextEmpty
+                      ? "cursor-pointer hover:border-neutral-600 hover:text-neutral-400 transition"
+                      : ""
+                  }`}
+                  onClick={runs && isNextEmpty ? () => void act({ op: "add_cpu", id: match.id }) : undefined}
                 >
-                  <span className="min-w-0 truncate font-semibold">
-                    {/* The host picks the level beside the name, so it isn't repeated in it. */}
-                    {m.cpu && runs ? m.name.replace(/\s*\(.*\)$/, "") : m.name}
-                    {m.user_id === effectiveUserId && (
-                      <span className="ml-1.5 text-3xs font-bold uppercase text-brand-400">you</span>
-                    )}
-                  </span>
-                  <span className="flex shrink-0 items-center gap-2">
-                    {!online && m.user_id === match.host_id && <span className="text-2xs text-neutral-500">host</span>}
-                    {m.cpu && runs && tier && (
-                      <label className="relative flex items-center">
-                        <span className="sr-only">{m.name.replace(/\s*\(.*\)$/, "")} level</span>
-                        <select
-                          value={tier}
-                          disabled={busy}
-                          onChange={(e) =>
-                            void act({
-                              op: "set_cpu_difficulty",
-                              id: match.id,
-                              userId: m.user_id,
-                              difficulty: e.target.value as CpuTier,
-                            })
-                          }
-                          style={{ color: tierInfo?.color }}
-                          className="cursor-pointer appearance-none rounded-lg border border-neutral-700 bg-neutral-800/80 py-1 pl-2 pr-6 text-xs font-bold outline-none transition hover:border-neutral-500 focus-visible:border-lime-400 disabled:opacity-60"
-                        >
-                          {GAUNTLET_TIERS.map((t) => (
-                            <option key={t.difficulty} value={t.difficulty} className="bg-neutral-900 text-white">
-                              {t.emoji} {t.name}
-                            </option>
-                          ))}
-                        </select>
-                        <Icon
-                          name="keyboard_arrow_down"
-                          className="pointer-events-none absolute right-1.5 text-sm text-neutral-500"
-                        />
-                      </label>
-                    )}
-                    {runs && m.user_id !== effectiveUserId && (
-                      <button
-                        onClick={() => void act({ op: "kick", id: match.id, userId: m.user_id })}
-                        disabled={busy}
-                        className="text-3xs font-semibold text-red-400/70 hover:text-red-400 transition"
-                      >
-                        kick
-                      </button>
-                    )}
-                  </span>
+                  <span className="font-semibold">{runs && isNextEmpty ? "+ Add CPU" : "Open seat"}</span>
                 </li>
               );
-            }
-            // Empty seat — only the FIRST empty slot is clickable to add a CPU
-            const isNextEmpty = i === members.length;
-            return (
-              <li
-                key={`empty-${i}`}
-                className={`flex items-center justify-between rounded-xl border border-dashed border-neutral-800 px-4 py-2.5 text-sm text-neutral-600 ${
-                  runs && isNextEmpty ? "cursor-pointer hover:border-neutral-600 hover:text-neutral-400 transition" : ""
-                }`}
-                onClick={runs && isNextEmpty ? () => void act({ op: "add_cpu", id: match.id }) : undefined}
-              >
-                <span className="font-semibold">{runs && isNextEmpty ? "+ Add CPU" : "Open seat"}</span>
-              </li>
-            );
-          })}
-        </ul>
+            })}
+          </ul>
+        )}
 
         <InviteByName matchLink={link} />
 
@@ -965,7 +1008,22 @@ function GroupResultsView({
         </p>
         <div className="mx-auto mt-3 max-w-md rounded-2xl border-2 border-lime-400 bg-lime-400/10 px-6 py-5">
           <p className="text-xs uppercase tracking-widest text-neutral-400">Champion</p>
-          <p className="mt-1 text-3xl font-extrabold text-lime-300">{results.champion === me ? "You!" : champ.name}</p>
+          <p className="mt-1 text-3xl font-extrabold text-lime-300">
+            {state.teams
+              ? // Tag Team: the winning team, and who was on it.
+                `Team ${state.teams[results.champion] + 1}${me >= 0 && state.teams[me] === state.teams[results.champion] ? " (you!)" : ""}`
+              : results.champion === me
+                ? "You!"
+                : champ.name}
+          </p>
+          {state.teams && (
+            <p className="mt-1 text-sm text-neutral-300">
+              {state.seats
+                .filter((_, seat) => state.teams![seat] === state.teams![results.champion])
+                .map((s) => s.name)
+                .join(" & ")}
+            </p>
+          )}
           {me >= 0 && results.champion !== me && (
             <p className="mt-1 text-sm text-neutral-400">You finished {ordinal(results.place[me])}</p>
           )}
