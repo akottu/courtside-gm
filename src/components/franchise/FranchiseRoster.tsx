@@ -14,6 +14,9 @@ export const asFranchisePlayer = (p: FranchisePlayerView): Player =>
  * are marked, with what was paid for each player; open spots play as
  * minimum contracts.
  */
+/** Spots in the first of the two columns: the starters and the 6th man. */
+const FIRST_COLUMN = 6;
+
 export default function FranchiseRoster({
   players,
   paid,
@@ -27,37 +30,43 @@ export default function FranchiseRoster({
   const seated = seatGm(players);
   const stars = designateStars(seated);
   const cost = new Map(paid.map((p) => [p.id, p.paid ?? 0]));
+  const spot = (i: number) => {
+    const e = seated[i];
+    return (
+      <li key={e ? e.player.id : `open-${i}`} className="min-w-0">
+        {e ? (
+          <PlayerCard
+            player={e.player}
+            showRating
+            yourBid={cost.get(e.player.id) ?? 0}
+            slotIndex={i}
+            positionLabel={GM_POSITIONS[i]}
+            penalty={gmPenalty(e.player.positions, i)}
+            note={
+              i === stars.starIndex
+                ? { text: "★", tone: "star" }
+                : stars.coStarIndices.includes(i)
+                  ? { text: "☆", tone: "costar" }
+                  : undefined
+            }
+            size="row"
+          />
+        ) : (
+          <div className="flex h-full min-h-[52px] items-center gap-2 rounded-xl border-2 border-dashed border-neutral-800 px-3 text-xs">
+            <span className="w-8 shrink-0 font-mono font-bold text-neutral-600">{GM_POSITIONS[i]}</span>
+            <span className="min-w-0 flex-1 truncate italic text-neutral-600">Open · minimum contract</span>
+            <span className="font-mono text-sm font-bold text-neutral-600">{fillerRating(month)}</span>
+          </div>
+        )}
+      </li>
+    );
+  };
+  const slots = seated.map((_, i) => i);
+  // Two columns on wide screens: the five starters and the 6th man, then the other seven.
   return (
-    // Down the columns on wide screens: the starters and first bench spots, then the rest.
-    <ul className="grid min-w-0 grid-cols-1 gap-1.5 md:grid-flow-col md:grid-cols-2 md:grid-rows-7">
-      {seated.map((e, i) => (
-        <li key={e ? e.player.id : `open-${i}`} className="min-w-0">
-          {e ? (
-            <PlayerCard
-              player={e.player}
-              showRating
-              yourBid={cost.get(e.player.id) ?? 0}
-              slotIndex={i}
-              positionLabel={GM_POSITIONS[i]}
-              penalty={gmPenalty(e.player.positions, i)}
-              note={
-                i === stars.starIndex
-                  ? { text: "★", tone: "star" }
-                  : stars.coStarIndices.includes(i)
-                    ? { text: "☆", tone: "costar" }
-                    : undefined
-              }
-              size="row"
-            />
-          ) : (
-            <div className="flex h-full min-h-[52px] items-center gap-2 rounded-xl border-2 border-dashed border-neutral-800 px-3 text-xs">
-              <span className="w-8 shrink-0 font-mono font-bold text-neutral-600">{GM_POSITIONS[i]}</span>
-              <span className="min-w-0 flex-1 truncate italic text-neutral-600">Open · minimum contract</span>
-              <span className="font-mono text-sm font-bold text-neutral-600">{fillerRating(month)}</span>
-            </div>
-          )}
-        </li>
-      ))}
-    </ul>
+    <div className="grid min-w-0 grid-cols-1 gap-1.5 md:grid-cols-2 md:items-start">
+      <ul className="flex min-w-0 flex-col gap-1.5">{slots.slice(0, FIRST_COLUMN).map(spot)}</ul>
+      <ul className="flex min-w-0 flex-col gap-1.5">{slots.slice(FIRST_COLUMN).map(spot)}</ul>
+    </div>
   );
 }
