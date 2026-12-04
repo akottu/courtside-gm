@@ -2,7 +2,7 @@
 
 import Avatar from "@/components/ui/Avatar";
 import { EmojiIcon } from "@/components/ui/Icon";
-import type { ModeInfo } from "@/domain/modes/catalog";
+import { KIND_ORDER, type ModeInfo } from "@/domain/modes/catalog";
 import type { ModeLeaderRow } from "@/hooks/useModeStandings";
 import { useModeLeaders } from "@/hooks/useModeLeaders";
 
@@ -16,33 +16,47 @@ export default function AllModesBoard({ modes, onPick }: { modes: ModeInfo[]; on
   return (
     <div>
       <p className="mb-2 text-xs text-neutral-500">Who leads each mode. Tap one to pick it.</p>
-      <ul className="flex flex-col gap-1">
-        {modes.map((m) => {
-          const top = leaders?.[m.id];
+      {/* In the picker's order: Heads up, Solo, then Group. */}
+      <div className="flex flex-col gap-3">
+        {KIND_ORDER.map((group) => {
+          const inGroup = modes.filter((m) => m.kind === group.kind);
+          if (inGroup.length === 0) return null;
           return (
-            <li key={m.id}>
-              <button
-                onClick={() => onPick(m.id)}
-                className="flex min-h-11 w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-left transition hover:bg-white/5"
-              >
-                <EmojiIcon emoji={m.emoji} className="shrink-0 text-[17px]" style={{ color: m.color }} />
-                <span className="w-28 shrink-0 truncate text-sm font-bold text-white sm:w-32">{m.name}</span>
-                {!leaders ? (
-                  <span className="h-4 flex-1 animate-pulse rounded bg-neutral-900" />
-                ) : top ? (
-                  <>
-                    <Avatar name={top.display_name} url={top.avatar_url} size={20} />
-                    <span className="min-w-0 flex-1 truncate text-xs text-neutral-300">{top.display_name}</span>
-                    <span className="shrink-0 font-mono text-xs font-bold text-brand-400">{leaderValue(top)}</span>
-                  </>
-                ) : (
-                  <span className="flex-1 text-xs text-neutral-600">No one yet</span>
-                )}
-              </button>
-            </li>
+            <section key={group.kind} aria-label={group.name}>
+              <h3 className="mb-1 px-2 text-3xs font-bold uppercase tracking-widest text-neutral-500">{group.name}</h3>
+              <ul className="flex flex-col gap-1">
+                {inGroup.map((m) => {
+                  const top = leaders?.[m.id];
+                  return (
+                    <li key={m.id}>
+                      <button
+                        onClick={() => onPick(m.id)}
+                        className="flex min-h-11 w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-left transition hover:bg-white/5"
+                      >
+                        <EmojiIcon emoji={m.emoji} className="shrink-0 text-[17px]" style={{ color: m.color }} />
+                        <span className="w-28 shrink-0 truncate text-sm font-bold text-white sm:w-32">{m.name}</span>
+                        {!leaders ? (
+                          <span className="h-4 flex-1 animate-pulse rounded bg-neutral-900" />
+                        ) : top ? (
+                          <>
+                            <Avatar name={top.display_name} url={top.avatar_url} size={20} />
+                            <span className="min-w-0 flex-1 truncate text-xs text-neutral-300">{top.display_name}</span>
+                            <span className="shrink-0 font-mono text-xs font-bold text-brand-400">
+                              {leaderValue(top)}
+                            </span>
+                          </>
+                        ) : (
+                          <span className="flex-1 text-xs text-neutral-600">No one yet</span>
+                        )}
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
           );
         })}
-      </ul>
+      </div>
     </div>
   );
 }

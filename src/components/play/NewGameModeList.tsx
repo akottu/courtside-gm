@@ -30,7 +30,8 @@ export default function NewGameModeList({
               <span className="text-sm font-extrabold text-white">{group.name}</span>
               <span className="text-xs text-neutral-500">{group.sub[opponent]}</span>
             </p>
-            <div className="grid gap-2 sm:grid-cols-2">
+            {/* Every tile in a group the same height: the tallest one's. */}
+            <div className="grid auto-rows-fr gap-2 sm:grid-cols-2">
               {inGroup.map((m) => (
                 <ModeTile
                   key={m.id}
