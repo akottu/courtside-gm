@@ -11,7 +11,7 @@
 import assert from "node:assert/strict";
 import type { Browser, Locator } from "playwright";
 import { allPoolIds, poolName } from "@/domain/players/pools";
-import { assertNoPageErrors, signedInPage, visitorPage, type JourneyPage } from "./journey";
+import { assertNoPageErrors, signedInPage, visitorPage, waitSkippingPauses, type JourneyPage } from "./journey";
 import { uniqueTag, useLocalStack } from "./localSupabase";
 import { openModes } from "./modes";
 
@@ -77,11 +77,8 @@ export async function playToResult(jp: JourneyPage, label: string): Promise<Play
   };
   const deadline = Date.now() + GAME_TIMEOUT_MS;
   const anything = result.or(bidButton).or(placeButton).or(grabButton).or(nominationHelp).or(lockIn).or(skip);
-
   while (Date.now() < deadline) {
-    try {
-      await anything.first().waitFor({ state: "visible", timeout: STUCK_MS });
-    } catch {
+    if (!(await waitSkippingPauses(page, anything, STUCK_MS))) {
       const body = (
         await page
           .locator("body")
@@ -89,7 +86,8 @@ export async function playToResult(jp: JourneyPage, label: string): Promise<Play
           .catch(() => "")
       ).slice(0, 800);
       throw new Error(
-        `${label}: nothing to do for ${STUCK_MS / 1000}s after ${played.bids} bids.\n--- page ---\n${body}`,
+        `${label}: nothing to do for ${STUCK_MS / 1000}s after ${played.bids} bids.\n--- page ---\n${body}` +
+          (jp.pageErrors.length > 0 ? `\n--- page errors ---\n${jp.pageErrors.join("\n")}` : ""),
       );
     }
     assertNoPageErrors(jp, label);

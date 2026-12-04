@@ -47,7 +47,9 @@ test("a player plays round 1 of The Cut against seven CPUs: the standings show t
 
   // Action: they play round 1's draft through.
   await p.jp.page.getByRole("button", { name: /Play round 1$/ }).click();
-  await playRounds(p, "bid", "The Cut round 1", p.jp.page.getByText("Round 1 locked in", { exact: true }));
+  await playRounds(p, "bid", "The Cut round 1", p.jp.page.getByText("Round 1 locked in", { exact: true }), {
+    vsCpu: true,
+  });
   const score = (
     await p.jp.page.getByText("Team score", { exact: true }).locator("xpath=preceding-sibling::p[1]").innerText()
   ).trim();
@@ -91,6 +93,7 @@ test("a signed-in player plays the Gauntlet's first round: the result and run li
     "bid",
     "Gauntlet round 1",
     p.jp.page.getByRole("heading", { level: 1, name: /^(ROUND 1 CLEARED|ELIMINATED) \d+-\d+$/ }),
+    { vsCpu: true },
   );
 
   // Ending state: the result, the streak line that goes with it, and one saved game with that result.
@@ -122,6 +125,7 @@ test("a signed-in player drafts the eight-GM Playoff Run and the bracket plays o
     "bid",
     "Playoff Run",
     p.jp.page.getByRole("heading", { level: 1, name: /(CHAMPIONS! \d+-\d+ IN THE FINALS|^OUT IN THE \w+ \d+-\d+)$/ }),
+    { vsCpu: true },
   );
 
   // Ending state: the bracket is shown with their finish, and the run is saved with it.

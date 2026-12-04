@@ -12,7 +12,7 @@
  */
 import assert from "node:assert/strict";
 import type { Browser, Locator, Page } from "playwright";
-import { assertNoPageErrors, signedInPage, visitorPage, appUrl, type JourneyPage } from "./journey";
+import { assertNoPageErrors, signedInPage, visitorPage, appUrl, waitSkippingPauses, type JourneyPage } from "./journey";
 import { settledName, uniqueAccountName } from "./journeyPages";
 import { useLocalStack } from "./localSupabase";
 
@@ -145,12 +145,15 @@ export async function playMatchSide(gm: Gm, firstMove: "bid" | "pass", label: st
  * The bidding loop under `playMatchSide`: bids or passes by turns on the pad,
  * places won players, until `result` shows; returns its text and the moves
  * made. Also plays the CPU draft boards of The Cut, /gauntlet and /playoff-run.
+ * `vsCpu`: nobody else moves on this board, so its pauses are skipped
+ * (waitSkippingPauses); never on a head-to-head board, whose countdowns would run out.
  */
 export async function playRounds(
   gm: { jp: JourneyPage },
   firstMove: "bid" | "pass",
   label: string,
   result: Locator,
+  { vsCpu = false }: { vsCpu?: boolean } = {},
 ): Promise<MatchResultSeen> {
   const { page } = gm.jp;
   const bidButton = page.getByRole("button", { name: /^Bid \$\d+$/ });
@@ -162,9 +165,14 @@ export async function playRounds(
   const anything = result.or(bidButton).or(placeButton);
 
   while (Date.now() < deadline) {
-    try {
-      await anything.first().waitFor({ state: "visible", timeout: STUCK_MS });
-    } catch {
+    const shown = vsCpu
+      ? await waitSkippingPauses(page, anything, STUCK_MS)
+      : await anything
+          .first()
+          .waitFor({ state: "visible", timeout: STUCK_MS })
+          .then(() => true)
+          .catch(() => false);
+    if (!shown) {
       throw new Error(
         `${label}: nothing to do for ${STUCK_MS / 1000}s after ${seen.bids} bids and ${seen.passes} passes.\n--- page ---\n${(await bodyText(page)).slice(0, 900)}`,
       );
@@ -468,6 +476,7 @@ export async function playCutSeat(gm: Gm, firstMove: "bid" | "pass", label: stri
       firstMove,
       `${label} round ${round}`,
       page.getByText(`Round ${round} locked in`, { exact: true }),
+      { vsCpu: true },
     );
     rounds++;
     await page.getByRole("button", { name: "Standings", exact: true }).click();
