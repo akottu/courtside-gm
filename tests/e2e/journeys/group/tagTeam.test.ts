@@ -28,7 +28,8 @@ test("a player plays Tag Team with a CPU partner: they bid each player through, 
   const id = idInUrl(p.jp.page, "group");
 
   // Action: $1 on every player that comes up (or $0 once broke), until the result shows.
-  const champion = p.jp.page.getByText("Champion", { exact: true });
+  // The result box (a player's accolades can say "Champion" too).
+  const champion = p.jp.page.getByRole("region", { name: "Champion" });
   const bid = p.jp.page.getByRole("button", { name: /^Bid \$\d+$/ });
   let bids = 0;
   for (let i = 0; i < 80 && !(await champion.isVisible().catch(() => false)); i++) {
@@ -45,7 +46,7 @@ test("a player plays Tag Team with a CPU partner: they bid each player through, 
   assert.ok(bids > 0, "bid on at least one player");
 
   // Ending state: the winning team shown is the stored one, from a team draft.
-  const shown = (await champion.locator("xpath=following-sibling::p[1]").innerText()).trim();
+  const shown = (await champion.locator("p").nth(1).innerText()).trim();
   const { data, error } = await useLocalStack()
     .admin.from("group_matches")
     .select("mode, status, state, results")
