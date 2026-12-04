@@ -27,14 +27,24 @@ export async function rateDailyPuzzle(
   { picks = [], score, result }: { picks?: number[]; score: number; result: PuzzleResult },
 ): Promise<DailyRating> {
   const puzzleId = dailyRatedId(format, day);
-  const [{ data: mine, error }, { data: puzzle, error: puzzleError }] = await Promise.all([
+  // The ratings row keeps only wins and losses; draws count as games too, so they're
+  // counted from the player's rated tries at this puzzle ("<format>:<day>").
+  const [{ data: mine, error }, { data: puzzle, error: puzzleError }, drawn] = await Promise.all([
     db.from("ratings").select("rating, wins, losses").eq("user_id", userId).eq("format", format).maybeSingle(),
     db.from("puzzle_ratings").select("rating").eq("puzzle_id", puzzleId).maybeSingle(),
+    db
+      .from("puzzle_attempts")
+      .select("puzzle_id", { count: "exact", head: true })
+      .eq("user_id", userId)
+      .eq("result", 0.5)
+      .like("puzzle_id", `${format}:%`),
   ]);
   if (error) throw new Error(`ratings: ${error.message}`);
   if (puzzleError) throw new Error(`puzzle_ratings: ${puzzleError.message}`);
+  if (drawn.error) throw new Error(`puzzle_attempts: ${drawn.error.message}`);
   const rating = (mine?.rating as number | undefined) ?? RATING_START;
-  const games = ((mine?.wins as number | undefined) ?? 0) + ((mine?.losses as number | undefined) ?? 0);
+  const games =
+    ((mine?.wins as number | undefined) ?? 0) + ((mine?.losses as number | undefined) ?? 0) + (drawn.count ?? 0);
   const puzzleBefore = (puzzle?.rating as number | undefined) ?? DAILY_PUZZLE_START;
   const change = puzzleRatingChange(rating, puzzleBefore, result, kFor(games));
   const puzzleChange = -puzzleRatingChange(rating, puzzleBefore, result, PUZZLE_K);

@@ -12,6 +12,7 @@ import { CPU_TIER_IDS } from "@/domain/cpu/cpu";
 import { getPoolCost, POOL_CONDITIONS } from "@/domain/progression/poolUnlocks";
 import type { GauntletState } from "@/domain/pvp/groupGauntlet";
 import { DEFAULT_POOL } from "@/domain/types";
+import { MAX_WAITING_GAMES } from "@/domain/pvp/pvp";
 import { errorOf, newSignedInPlayer, post, useLocalStack, type TestPlayer } from "../../helpers/localSupabase";
 import {
   cutRoundsOf,
@@ -19,6 +20,7 @@ import {
   groupsHostedBy,
   groupWith,
   guestJoins,
+  manyGroups,
   guestPost,
   membersOf,
 } from "../../helpers/groupApi";
@@ -87,6 +89,14 @@ describe("cut_vs_cpus", { concurrency: true }, () => {
     assert.equal(res.status, 200);
     const g = (await groupRow(((await res.json()) as { id: string }).id)).gauntlet as GauntletState;
     assert.deepEqual(new Set(g.rounds.map((r) => r.category)), new Set([DEFAULT_POOL]));
+  });
+
+  test(`a player hosting ${MAX_WAITING_GAMES} waiting games can still play the CPUs: that game never waits`, async () => {
+    const player = await cutPlayer();
+    await manyGroups(player.id, MAX_WAITING_GAMES, "waiting");
+    const res = await cutVsCpus({}, player);
+    assert.equal(res.status, 200);
+    assert.equal((await groupRow(((await res.json()) as { id: string }).id)).status, "active");
   });
 
   // ── Sad path: valid request, not allowed ────────────────────────────────────

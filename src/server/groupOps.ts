@@ -1,4 +1,5 @@
 import "server-only";
+import { requireRoomForWaitingGame } from "./openGames";
 import { requireModeOpen } from "./modeUnlocks";
 import { randomUUID } from "crypto";
 import { CPU_TIER_IDS } from "@/domain/cpu/cpu";
@@ -266,6 +267,8 @@ export async function handleGroup(
   userId: string,
   body: GroupBody,
   trusted = false,
+  /** Set by cut_vs_cpus and sealed_vs_cpus: the game starts at once, so it never waits for players. */
+  vsCpus = false,
 ): Promise<Record<string, unknown>> {
   switch (body.op) {
     case "online_lobby": {
@@ -359,6 +362,7 @@ export async function handleGroup(
       const hostPlays = body.hostPlays !== false; // default true
       // Checked once the request itself is known to be good.
       if (!trusted) await requireModeOpen(db, userId, mode === "gauntlet" ? "group-gauntlet" : mode);
+      if (!vsCpus) await requireRoomForWaitingGame(db, userId);
       const customDeadline = hours ? new Date(Date.now() + hours * 3600_000).toISOString() : null;
       for (let attempt = 0; attempt < 4; attempt++) {
         const { data, error } = await db
@@ -764,6 +768,7 @@ export async function handleGroup(
           hostPlays: true,
         },
         trusted,
+        true,
       );
       const id = created.id as string;
       for (const tier of CPU_TIER_IDS) await handleGroup(db, userId, { op: "add_cpu", id, difficulty: tier });
@@ -793,6 +798,7 @@ export async function handleGroup(
           hostPlays: true,
         },
         trusted || picked === null,
+        true,
       );
       const id = created.id as string;
       for (const tier of CPU_TIER_IDS) await handleGroup(db, userId, { op: "add_cpu", id, difficulty: tier });

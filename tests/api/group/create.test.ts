@@ -12,7 +12,17 @@ import { GAUNTLET_ROUNDS } from "@/domain/pvp/groupGauntlet";
 import { POOL_CONDITIONS, getPoolCost } from "@/domain/progression/poolUnlocks";
 import { DEFAULT_POOL } from "@/domain/types";
 import { errorOf, newSignedInPlayer, post, useLocalStack, type TestPlayer } from "../../helpers/localSupabase";
-import { groupRow, groupsHostedBy, groupWith, guestJoins, guestPost, membersOf } from "../../helpers/groupApi";
+import {
+  groupRow,
+  groupsHostedBy,
+  groupWith,
+  guestJoins,
+  guestPost,
+  manyGroups,
+  membersOf,
+} from "../../helpers/groupApi";
+import { manyMatches } from "../../helpers/matchApi";
+import { MAX_WAITING_GAMES } from "@/domain/pvp/pvp";
 import { openModes } from "../../helpers/modes";
 import { addGames } from "../../helpers/adminCronApi";
 
@@ -157,6 +167,23 @@ describe("create", { concurrency: true }, () => {
   });
 
   // ── Sad path: valid request, not allowed ────────────────────────────────────
+
+  test(`a host with ${MAX_WAITING_GAMES} games waiting for players (lobbies and 1v1s together) can't open another (400)`, async () => {
+    const player = await host();
+    await manyGroups(player.id, MAX_WAITING_GAMES - 3, "waiting");
+    await manyMatches(player.id, 3, "waiting");
+    assert.deepEqual(await errorOf(await create({ mode: "sealed-list", category: DEFAULT_POOL, size: 4 }, player)), {
+      status: 400,
+      error: `You have ${MAX_WAITING_GAMES} games waiting for players. Cancel one to open another.`,
+    });
+    assert.equal((await groupsHostedBy(player.id)).length, MAX_WAITING_GAMES - 3);
+  });
+
+  test("lobbies already under way don't count: a host with many running groups opens another", async () => {
+    const player = await host();
+    await manyGroups(player.id, MAX_WAITING_GAMES, "active");
+    assert.equal((await create({ mode: "sealed-list", category: DEFAULT_POOL, size: 4 }, player)).status, 200);
+  });
 
   for (const [mode, modeId, name, after] of [
     ["sealed-list", "sealed-list", "Sealed List", "Nomination"],

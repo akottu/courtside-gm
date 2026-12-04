@@ -18,6 +18,7 @@ import {
   BOARD,
   daysInMonth,
   franchiseMonth,
+  franchisePlayer,
   monthEnd,
   previousMonth,
   type BracketSeries,
@@ -87,6 +88,35 @@ test("the front page shows this month, a full board (as stored) and the league w
       [[gm.id, await nameOf(gm.id), 10]],
     );
   });
+});
+
+test("a lot whose player can't be found any more is taken off and its spot refilled: the board stays full", async () => {
+  const at = midMonth();
+  const month = franchiseMonth(at);
+  // A real-player id that no pool has (a player since removed from the data).
+  const gone = Array.from({ length: 1000 }, (_, i) => 89_999 - i).find((id) => !franchisePlayer(id))!;
+  const slot = 3;
+  const lost = check(
+    await admin
+      .from("franchise_lots")
+      .insert({ month, slot, tier: BOARD[slot], player_id: gone, start_price: 10, listed_at: at.toISOString() })
+      .select("id")
+      .single(),
+    "lot",
+  ) as { id: string };
+  await frozenAt(at, async () => {
+    const json = await (await GET(getReq("/api/franchise"))).json();
+    assert.deepEqual(
+      json.board.map((l: { slot: number }) => l.slot),
+      BOARD.map((_, i) => i),
+      "all ten spots are shown",
+    );
+    assert.notEqual(json.board[slot].id, lost.id);
+  });
+  const row = check(await admin.from("franchise_lots").select("dropped_at").eq("id", lost.id).single(), "lost lot") as {
+    dropped_at: string | null;
+  };
+  assert.notEqual(row.dropped_at, null, "the lost lot is dropped");
 });
 
 test("the first visit in a new month finishes last month: standings, a final, a champion and the playoff prizes", async () => {
