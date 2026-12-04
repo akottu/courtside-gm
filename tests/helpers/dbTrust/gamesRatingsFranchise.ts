@@ -23,6 +23,8 @@ export interface GameRow {
   user_won?: boolean;
   played_at?: string;
   recap_source?: string | null;
+  /** The games played, as saved ([] when left out). */
+  series_log?: { game: number; user_score: number; cpu_score: number; user_win: boolean }[];
 }
 
 /** Inserts one game (as whoever `db` is running as) and returns its id. */
@@ -30,8 +32,8 @@ export async function insertGame(db: Db, row: GameRow): Promise<string> {
   const r = await db.query<{ id: string }>(
     `insert into public.games
        (user_id, mode, category, challenge_week, user_roster, cpu_roster, user_avg_rating, cpu_avg_rating,
-        series_result, user_won, played_at, recap_source)
-     values ($1, $2, $3, $4, '[]', '[]', $5, $6, $7, $8, coalesce($9::timestamptz, now()), $10)
+        series_result, user_won, played_at, recap_source, series_log)
+     values ($1, $2, $3, $4, '[]', '[]', $5, $6, $7, $8, coalesce($9::timestamptz, now()), $10, $11::jsonb)
      returning id`,
     [
       row.user_id,
@@ -44,6 +46,7 @@ export async function insertGame(db: Db, row: GameRow): Promise<string> {
       row.user_won ?? true,
       row.played_at ?? null,
       row.recap_source ?? null,
+      JSON.stringify(row.series_log ?? []),
     ],
   );
   return r.rows[0].id;

@@ -2,7 +2,8 @@
 
 import { PoolLabel } from "@/components/ui/TeamBadge";
 import Icon from "@/components/ui/Icon";
-import { card, PageHeader, PageMain, SectionLabel } from "@/components/ui";
+import { card, PageMain, SectionLabel } from "@/components/ui";
+import SiteHeader from "@/components/site/SiteHeader";
 import { useTabTitle } from "@/hooks/useTabTitle";
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -231,76 +232,79 @@ function GauntletHub({ run, onPlay, onNewRun }: { run: SavedRun; onPlay: () => v
   const streak = run.round - 1;
   const recent = [...run.results].reverse().slice(0, 5);
   return (
-    <PageMain className="max-w-[1040px]">
-      <PageHeader title={null} />
-      <section className="flex flex-wrap items-center gap-5 rounded-[24px] border border-rose-900 bg-[#110b1a] p-6">
-        <div className="min-w-0 flex-[1_1_380px]">
-          <p className="inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.14em] text-rose-300">
-            <Icon name="local_fire_department" className="text-rose-400" /> Gauntlet{streak > 0 ? " · your run" : ""}
-          </p>
-          <h1 className="mt-2 text-[34px] font-extrabold tracking-tight text-white sm:text-[40px]">
-            {streak > 0 ? (
-              <>
-                <span className="font-mono text-rose-300">{streak}</span> {streak === 1 ? "win" : "wins"} in a row
-              </>
-            ) : (
-              "How far can you go?"
-            )}
-          </h1>
-          <p className="mt-1.5 text-[15px] text-neutral-200">
-            {streak > 0
-              ? `Next: round ${run.round} vs ${aOrAn(DIFFICULTY_LABELS[tier.difficulty] ?? tier.name)} CPU`
-              : "A fresh draft every round against a tougher CPU. Lose one series and the run is over."}
-            {best > 0 && ` · best ever: ${best}`}
-          </p>
-        </div>
-        <div className="flex min-w-0 flex-[1_1_260px] flex-col gap-2">
-          <button
-            onClick={onPlay}
-            className="inline-flex min-h-[60px] items-center justify-center gap-2.5 rounded-2xl bg-rose-400 text-xl font-extrabold text-neutral-950 transition hover:bg-rose-300 active:scale-[0.98]"
-          >
-            <Icon name="play_arrow" className="text-2xl" /> {streak > 0 ? `Play round ${run.round}` : "Start a run"}
-          </button>
-          <p className="text-center text-[13px] text-neutral-300">Random pool · one series lost ends the run</p>
-          {onNewRun && (
-            <button onClick={onNewRun} className="min-h-10 text-sm font-semibold text-neutral-400 hover:text-white">
-              Start over from round 1
-            </button>
-          )}
-        </div>
-      </section>
-
-      <section aria-labelledby="climb-h" className="flex flex-col gap-2.5">
-        <SectionLabel id="climb-h">The climb</SectionLabel>
-        <Climb round={run.round} />
-      </section>
-
-      <div className="flex flex-wrap items-start gap-5">
-        {recent.length > 0 && (
-          <section aria-labelledby="log-h" className={`${card} min-w-0 flex-[1_1_420px] p-[18px]`}>
-            <div className="flex items-baseline justify-between">
-              <SectionLabel id="log-h">Run so far</SectionLabel>
-              {run.results.length > recent.length && (
-                <span className="text-[13px] text-neutral-400">
-                  last {recent.length} of {run.results.length}
-                </span>
+    <>
+      {/* The header's title is the way home (the draft screens hide it). */}
+      <SiteHeader />
+      <PageMain className="max-w-[1040px]">
+        <section className="flex flex-wrap items-center gap-5 rounded-[24px] border border-rose-900 bg-[#110b1a] p-6">
+          <div className="min-w-0 flex-[1_1_380px]">
+            <p className="inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.14em] text-rose-300">
+              <Icon name="local_fire_department" className="text-rose-400" /> Gauntlet{streak > 0 ? " · your run" : ""}
+            </p>
+            <h1 className="mt-2 text-[34px] font-extrabold tracking-tight text-white sm:text-[40px]">
+              {streak > 0 ? (
+                <>
+                  <span className="font-mono text-rose-300">{streak}</span> {streak === 1 ? "win" : "wins"} in a row
+                </>
+              ) : (
+                "How far can you go?"
               )}
-            </div>
-            <RunLog results={recent} />
-          </section>
-        )}
-        <section aria-labelledby="odds-h" className={`${card} flex min-w-0 flex-[1_1_280px] flex-col gap-2 p-[18px]`}>
-          <SectionLabel id="odds-h">How it&rsquo;s decided</SectionLabel>
-          <p className="text-sm leading-relaxed text-neutral-300">
-            Each round is a 7-game series. The better-drafted team usually wins: 2 points of team score is about an 83%
-            series, 4 points about 95%.
-          </p>
-          <p className="text-sm leading-relaxed text-neutral-300">
-            Five rounds per tier, then Legend for as long as you last.
-          </p>
+            </h1>
+            <p className="mt-1.5 text-[15px] text-neutral-200">
+              {streak > 0
+                ? `Next: round ${run.round} vs ${aOrAn(DIFFICULTY_LABELS[tier.difficulty] ?? tier.name)} CPU`
+                : "A fresh draft every round against a tougher CPU. Lose one series and the run is over."}
+              {best > 0 && ` · best ever: ${best}`}
+            </p>
+          </div>
+          <div className="flex min-w-0 flex-[1_1_260px] flex-col gap-2">
+            <button
+              onClick={onPlay}
+              className="inline-flex min-h-[60px] items-center justify-center gap-2.5 rounded-2xl bg-rose-400 text-xl font-extrabold text-neutral-950 transition hover:bg-rose-300 active:scale-[0.98]"
+            >
+              <Icon name="play_arrow" className="text-2xl" /> {streak > 0 ? `Play round ${run.round}` : "Start a run"}
+            </button>
+            <p className="text-center text-[13px] text-neutral-300">Random pool · one series lost ends the run</p>
+            {onNewRun && (
+              <button onClick={onNewRun} className="min-h-10 text-sm font-semibold text-neutral-400 hover:text-white">
+                Start over from round 1
+              </button>
+            )}
+          </div>
         </section>
-      </div>
-    </PageMain>
+
+        <section aria-labelledby="climb-h" className="flex flex-col gap-2.5">
+          <SectionLabel id="climb-h">The climb</SectionLabel>
+          <Climb round={run.round} />
+        </section>
+
+        <div className="flex flex-wrap items-start gap-5">
+          {recent.length > 0 && (
+            <section aria-labelledby="log-h" className={`${card} min-w-0 flex-[1_1_420px] p-[18px]`}>
+              <div className="flex items-baseline justify-between">
+                <SectionLabel id="log-h">Run so far</SectionLabel>
+                {run.results.length > recent.length && (
+                  <span className="text-[13px] text-neutral-400">
+                    last {recent.length} of {run.results.length}
+                  </span>
+                )}
+              </div>
+              <RunLog results={recent} />
+            </section>
+          )}
+          <section aria-labelledby="odds-h" className={`${card} flex min-w-0 flex-[1_1_280px] flex-col gap-2 p-[18px]`}>
+            <SectionLabel id="odds-h">How it&rsquo;s decided</SectionLabel>
+            <p className="text-sm leading-relaxed text-neutral-300">
+              Each round is a 7-game series. The better-drafted team usually wins: 2 points of team score is about an
+              83% series, 4 points about 95%.
+            </p>
+            <p className="text-sm leading-relaxed text-neutral-300">
+              Five rounds per tier, then Legend for as long as you last.
+            </p>
+          </section>
+        </div>
+      </PageMain>
+    </>
   );
 }
 
