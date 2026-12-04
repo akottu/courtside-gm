@@ -16,7 +16,7 @@ export default function AllModesBoard({ modes, onPick }: { modes: ModeInfo[]; on
   return (
     <div>
       <p className="mb-2 text-xs text-neutral-500">Who leads each mode. Tap one to pick it.</p>
-      {/* In the picker's order: Heads up, Solo, then Group. */}
+      {/* In the picker's order: Solo, Heads up, then Group. */}
       <div className="flex flex-col gap-3">
         {KIND_ORDER.map((group) => {
           const inGroup = modes.filter((m) => m.kind === group.kind);

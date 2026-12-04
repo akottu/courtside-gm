@@ -4,7 +4,7 @@ import Icon, { EmojiIcon } from "@/components/ui/Icon";
 import { KIND_ORDER, modesFor, type ModeInfo, type Opponent } from "@/domain/modes/catalog";
 import { useLoadStandingsAhead } from "@/hooks/useModeStandings";
 
-/** Step 2 of a new game: the modes this opponent can play, under Heads up, Solo and Group. */
+/** Step 2 of a new game: the modes this opponent can play, under Solo, Heads up and Group. */
 export default function NewGameModeList({
   opponent,
   value,

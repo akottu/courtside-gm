@@ -299,17 +299,17 @@ export const MODE_CATALOG: ModeInfo[] = ENTRIES.map((m) => ({ ...m, color: KIND_
 /** Who a new game is against, on the New game screen. */
 export type Opponent = "cpu" | "friend" | "online";
 
-/** The kinds of game in the order the New game screen lists them (puzzles live on their own). */
+/** The kinds of game in the order the New game screen lists them: Solo, Heads up, Group (puzzles live on their own). */
 export const KIND_ORDER: { kind: ModeInfo["kind"]; name: string; sub: Record<Opponent, string> }[] = [
-  {
-    kind: "1v1",
-    name: "Heads up",
-    sub: { cpu: "You and one CPU GM", friend: "You and a friend", online: "You and someone online · rated" },
-  },
   {
     kind: "Solo",
     name: "Solo",
     sub: { cpu: "Just you, against a run of CPUs", friend: "", online: "" },
+  },
+  {
+    kind: "1v1",
+    name: "Heads up",
+    sub: { cpu: "You and one CPU GM", friend: "You and a friend", online: "You and someone online · rated" },
   },
   {
     kind: "Group",
