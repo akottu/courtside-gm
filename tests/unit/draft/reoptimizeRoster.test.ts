@@ -1,7 +1,7 @@
 // Re-seating a finished roster: reoptimizeRoster (src/domain/draft/draft.ts).
 // Placement during the draft is greedy, so the end of the draft re-seats every
 // player for the least total position penalty (the standard game, group
-// drafts, the career page's CPU roster).
+// drafts).
 // Invalid input: n/a, the roster comes from the draft engine.
 import assert from "node:assert/strict";
 import { test } from "node:test";
@@ -51,12 +51,18 @@ test("one player or none: nothing to re-seat", () => {
   assert.equal(reoptimizeRoster(none), none);
 });
 
-test(
-  "a partial roster keeps each player in a slot that fits him: a center stays at C",
-  { todo: "violations.md: reoptimizeRoster packs a partial roster into the first slots" },
-  () => {
-    // A draft that ends short (a short pool) re-seats two players into slots 0 and 1.
-    const roster: Roster = [won(p(["PG"])), null, null, null, won(p(["C"]))];
-    assert.deepEqual(pos(reoptimizeRoster(roster)), ["PG", null, null, null, "C"]);
-  },
-);
+test("a partial roster keeps each player in a slot that fits him: a center stays at C", () => {
+  // A draft that ends short (a short pool) used to re-seat two players into slots 0 and 1.
+  const roster: Roster = [won(p(["PG"])), null, null, null, won(p(["C"]))];
+  assert.deepEqual(pos(reoptimizeRoster(roster)), ["PG", null, null, null, "C"]);
+});
+
+test("a partial roster moves a player to an open slot that fits him: a center at PG goes to C", () => {
+  const roster: Roster = [won(p(["C"])), won(p(["SG"])), null, null, null];
+  assert.deepEqual(pos(reoptimizeRoster(roster)), [null, "SG", null, null, "C"]);
+});
+
+test("a partial Blacktop roster seats its big at Big, not at Wing", () => {
+  const roster: Roster = [won(p(["C"])), won(p(["PG"])), null];
+  assert.deepEqual(pos(reoptimizeRoster(roster, getDraftRules("blacktop"))), ["PG", null, "C"]);
+});

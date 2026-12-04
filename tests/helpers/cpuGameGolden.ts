@@ -65,11 +65,16 @@ export const cpuGames: Golden<{ seed: string; cat: string; policy: number }> = {
 // (checked per pool: the merged code on the old data with that rule switched off gives
 // the old digests for every pool); on the new data no game here reaches it (same
 // digests with it switched off). All games: 5631d880…4e164bdfaa.
+// Dec 4 2026: two gameplay fixes. normalQuantile (cpuBrain) had the wrong sign in
+// its tails, so the CPU look-ahead's jitters change (parts 1 and 2 change with it
+// alone); close teams' series odds now follow the luck curve instead of ~0.54 for
+// the user (luckyStrengths; parts 1, 2 and 4 change with it alone). With both
+// reverted the old digests come back, so nothing else here moved. All games: 054b36cc…a79f754c.
 export const CPU_GAME_DIGESTS = [
-  "4c76f568adca4b7d86df1c7376099cb0142aa6895c283d052994bbf72a3a2ac2",
-  "202ae1e2c83ee9b47042851798f823e6216ad6281f7e646c81ed4e8564e11b85",
-  "7401e4e1665c2315643623a83b7870e82248e5f0b51fe24b5c7c0a628ece767d",
-  "3e479e68f05a3c41d40e6c2ceadf970ffaa65cc4fcc8dd809d3846824ae61216",
+  "845bb0e6dadd576c15c1a8d72b10a1e067deced95d1fc13ee05c890303b504cf",
+  "f1d2c3fc1aa0f07010eab91176674c38c9a2589882a5ab111db0e5b9726f4a95",
+  "2cef7d818aa91061b58731c25a415299bb2e0f603b36bc3638da38a14dde3b62",
+  "8a62fd35b0b36d5ce11b0feffee4f6e041f3e0fefff59888fc0e33a6076621e0",
 ];
 
 if (require.main === module) goldenMain(cpuGames, "games");

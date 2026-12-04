@@ -22,7 +22,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/play/cpu", 0.8),
     page("/play/friends", 0.7),
     page("/franchise", 0.8, "daily"),
-    page("/tournament", 0.6, "daily"),
 
     // Modes
     ...[
@@ -53,7 +52,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       "beat-the-number",
       "rescue-job",
       "the-cut",
-      "career",
     ].map((m) => page(`/${m}`, 0.7)),
 
     // Player pools

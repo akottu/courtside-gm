@@ -20,14 +20,10 @@ test("in the middle it is symmetric and rising", () => {
   assert.ok(normalQuantile(0.3) < normalQuantile(0.31));
 });
 
-test(
-  "in the tails (under 2.425% or over 97.575%) the sign is right: 0.1% is -3.09 and 99.9% is +3.09",
-  { todo: "violations.md: normalQuantile has the wrong sign in the tails" },
-  () => {
-    close(normalQuantile(0.001), -3.090232);
-    close(normalQuantile(0.999), 3.090232);
-    close(normalQuantile(0.01), -2.326348);
-    // Rising across the branch boundary.
-    assert.ok(normalQuantile(0.0242) < normalQuantile(0.0243));
-  },
-);
+test("in the tails (under 2.425% or over 97.575%) the sign is right: 0.1% is -3.09 and 99.9% is +3.09", () => {
+  close(normalQuantile(0.001), -3.090232);
+  close(normalQuantile(0.999), 3.090232);
+  close(normalQuantile(0.01), -2.326348);
+  // Rising across the branch boundary.
+  assert.ok(normalQuantile(0.0242) < normalQuantile(0.0243));
+});

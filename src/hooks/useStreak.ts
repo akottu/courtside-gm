@@ -30,10 +30,10 @@ export function useStreak(): StreakData {
     }
     let cancelled = false;
     (async () => {
+      // The last day played and best streak are private: only get_my_profile() returns them.
       const { data: profile } = await supabase
-        .from("profiles")
+        .rpc("get_my_profile")
         .select("streak_count, streak_last_date, best_streak")
-        .eq("id", user.id)
         .single();
       if (!cancelled && profile) {
         // Check if streak is still active (last played yesterday or today in Eastern)

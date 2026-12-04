@@ -23,21 +23,16 @@ test("the weaker user's series odds match the luck curve's target too", () => {
   assert.ok(Math.abs(odds - luckWinProbability(-3, 7)) < 0.002, `${odds}`);
 });
 
-test(
-  "equal strengths play an even series",
-  {
-    todo: "violations.md: Close teams' series odds ignore the luck curve",
-  },
-  () => {
-    assert.ok(Math.abs(luckySeriesOdds(80, 80, 9) - 0.5) < 0.002, `${luckySeriesOdds(80, 80, 9)}`);
-  },
-);
+test("equal strengths play an even series", () => {
+  assert.ok(Math.abs(luckySeriesOdds(80, 80, 9) - 0.5) < 0.002, `${luckySeriesOdds(80, 80, 9)}`);
+});
 
-test(
-  "a user stronger by 0.2 wins as often as the luck curve says",
-  { todo: "violations.md: Close teams' series odds ignore the luck curve" },
-  () => {
-    const odds = luckySeriesOdds(80.2, 80, 9);
-    assert.ok(Math.abs(odds - luckWinProbability(0.2, 9)) < 0.002, `${odds} vs ${luckWinProbability(0.2, 9)}`);
-  },
-);
+test("a user stronger by 0.2 wins as often as the luck curve says", () => {
+  const odds = luckySeriesOdds(80.2, 80, 9);
+  assert.ok(Math.abs(odds - luckWinProbability(0.2, 9)) < 0.002, `${odds} vs ${luckWinProbability(0.2, 9)}`);
+});
+
+test("a user weaker by 0.001 is not the favourite", () => {
+  const odds = luckySeriesOdds(79.999, 80, 9);
+  assert.ok(odds < 0.5 && Math.abs(odds - luckWinProbability(-0.001, 9)) < 0.002, `${odds}`);
+});

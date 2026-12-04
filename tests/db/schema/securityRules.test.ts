@@ -50,6 +50,7 @@ describe("schema/securityRules", () => {
       "06-social: friendships change only through these functions, which check the caller",
     "remove_friend(uuid)": "06-social: friendships change only through these functions, which check the caller",
     "get_friends(uuid)": "06-social: the signed-in player's friends and requests",
+    "get_my_profile()": "01-profiles: the signed-in player's own whole row",
   };
 
   type DefinerFn = { sig: string; config: string[] | null; anon: boolean; authenticated: boolean; public: boolean };

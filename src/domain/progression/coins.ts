@@ -50,12 +50,6 @@ export const COINS = {
   // Cosmetic costs
   JERSEY_COST: 150, // Per jersey avatar
 
-  // Tournament placement
-  TOURNAMENT_1ST: 500,
-  TOURNAMENT_2ND: 300,
-  TOURNAMENT_3RD: 150, // 3rd-4th
-  TOURNAMENT_5TH: 50, // 5th-8th
-
   // Daily draft leaderboard (top 5 by team rating, wins only)
   // Big incentive to play dailies and compete for the top spot
   DAILY_1ST: 500,

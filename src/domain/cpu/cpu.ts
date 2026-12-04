@@ -42,9 +42,14 @@ export function cpuSeatTier(userId: string): CpuTier {
   return normalizeDifficulty((tier as CpuDifficulty | undefined) ?? "starter");
 }
 
-/** A difficulty from a URL parameter, or the fallback when it's missing or unknown. */
+/**
+ * A difficulty from a URL parameter, or the fallback when it's missing or
+ * unknown. The old ids (easy, medium, hard) are read as their tiers, as
+ * cpuSeatTier reads them.
+ */
 export function parseDifficulty(value: string | null | undefined, fallback: CpuDifficulty): CpuDifficulty {
-  return (CPU_TIER_IDS as readonly string[]).includes(value ?? "") ? (value as CpuDifficulty) : fallback;
+  const known = [...CPU_TIER_IDS, "easy", "medium", "hard"] as string[];
+  return known.includes(value ?? "") ? normalizeDifficulty(value as CpuDifficulty) : fallback;
 }
 
 /** Normalize legacy difficulty names to new tier names. */
@@ -386,8 +391,8 @@ export function getCpuBid({
     // ── ROOKIE: genuinely bad at drafting ──────────────────────────
     // Overbids on low players, passes on stars, no position/chemistry awareness.
     bid *= 0.4 + r() * 0.5; // wildly inaccurate bids
-    // Passes on good players by mistake
-    if (player.rating >= 85 && r() < 0.2) {
+    // Passes on good players by mistake (never on the last slot)
+    if (slotsRemaining > 1 && player.rating >= 85 && r() < 0.2) {
       return { passed: true, amount: 0 };
     }
     // Overbids on bad players
@@ -397,7 +402,7 @@ export function getCpuBid({
   } else if (level <= 1) {
     // ── PRO: loose, underbids, basic awareness ─────────────────────
     bid *= 0.6 + r() * 0.25;
-    if (player.rating >= 80 && player.rating < 90 && r() < 0.12) {
+    if (slotsRemaining > 1 && player.rating >= 80 && player.rating < 90 && r() < 0.12) {
       return { passed: true, amount: 0 };
     }
   } else if (level <= 2) {

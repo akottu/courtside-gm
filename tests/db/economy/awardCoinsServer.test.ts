@@ -1,7 +1,7 @@
 /**
  * Action: the server credits coins with award_coins_server(uid, amount)
  * (src/server/rewards.ts after the ledger insert; also rating pay, payouts,
- * tournaments, head-to-head and group results).
+ * head-to-head and group results).
  *
  * db/schema/07-economy.sql: `update profiles set coins = coins + amount`, run
  * only by service_role (revoked from public, anon and authenticated).
