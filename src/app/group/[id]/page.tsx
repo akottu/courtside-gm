@@ -1006,8 +1006,13 @@ function GroupResultsView({
           Group draft &middot; <PoolLabel id={match.category} name={categoryName(match.category)} /> &middot;{" "}
           {state.seats.length} GMs
         </p>
-        <div className="mx-auto mt-3 max-w-md rounded-2xl border-2 border-lime-400 bg-lime-400/10 px-6 py-5">
-          <p className="text-xs uppercase tracking-widest text-neutral-400">Champion</p>
+        <section
+          aria-labelledby="champion-h"
+          className="mx-auto mt-3 max-w-md rounded-2xl border-2 border-lime-400 bg-lime-400/10 px-6 py-5"
+        >
+          <p id="champion-h" className="text-xs uppercase tracking-widest text-neutral-400">
+            Champion
+          </p>
           <p className="mt-1 text-3xl font-extrabold text-lime-300">
             {state.teams
               ? // Tag Team: the winning team, and who was on it.
@@ -1030,7 +1035,7 @@ function GroupResultsView({
           {rating && (
             <RatingLine label={`${groupName(match.mode)} rating`} change={rating.change} after={rating.after} />
           )}
-        </div>
+        </section>
       </div>
 
       {me >= 0 && (
