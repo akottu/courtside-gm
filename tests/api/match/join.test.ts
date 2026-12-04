@@ -184,15 +184,11 @@ describe('POST /api/match { op: "join" }', { concurrency: true }, () => {
     }
   });
 
-  test(
-    "a match id that isn't a uuid is refused as a bad id (400), not a server error",
-    { todo: "violations.md: a malformed match id is a 500 that leaks the database error" },
-    async () => {
-      const player = await newSignedInPlayer();
-      assert.deepEqual(await errorOf(await join({ id: "not-a-uuid" }, player)), {
-        status: 400,
-        error: "Bad match id.",
-      });
-    },
-  );
+  test("a match id that isn't a uuid is refused as a bad id (400), not a server error", async () => {
+    const player = await newSignedInPlayer();
+    assert.deepEqual(await errorOf(await join({ id: "not-a-uuid" }, player)), {
+      status: 400,
+      error: "Bad match id.",
+    });
+  });
 });

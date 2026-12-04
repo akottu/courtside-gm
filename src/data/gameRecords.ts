@@ -1,6 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { cleanFillerName, isFiller, trimFillers } from "@/domain/pvp/fillers";
 import type { GameRecord, NewGameRecord } from "@/domain/gameRecord";
+import { isUuid } from "@/domain/ids";
 import { postAsUser } from "./getAccessToken";
 
 export type SaveResult = { ok: true; id: string } | { ok: false; error: string };
@@ -126,6 +127,8 @@ export async function fetchGameWithOwner(
   client: SupabaseClient,
   id: string,
 ): Promise<{ game: GameRecord; ownerName: string } | null> {
+  // A link that can't be a game id (cut short, mistyped) is no such game, not a failed load.
+  if (!isUuid(id)) return null;
   const { data, error } = await client
     .from("games")
     .select("*, profiles!inner(display_name)")

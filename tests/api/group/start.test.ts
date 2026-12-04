@@ -136,17 +136,13 @@ describe("start", { concurrency: true }, () => {
     assert.equal((await groupRow(group.id)).status, "waiting");
   });
 
-  test(
-    "a group id that isn't a UUID is refused (400) without the database's error",
-    { todo: "violations.md: a group id that isn't a UUID is a 500 with the database's error" },
-    async () => {
-      const group = await groupWith({ others: [await playerSeat()] });
-      for (const id of ["abc", "not-a-group-id"]) {
-        assert.deepEqual(await errorOf(await start(id, group.host)), { status: 400, error: "Bad match id." }, id);
-      }
-      assert.equal((await groupRow(group.id)).status, "waiting");
-    },
-  );
+  test("a group id that isn't a UUID is refused (400) without the database's error", async () => {
+    const group = await groupWith({ others: [await playerSeat()] });
+    for (const id of ["abc", "not-a-group-id"]) {
+      assert.deepEqual(await errorOf(await start(id, group.host)), { status: 400, error: "Bad match id." }, id);
+    }
+    assert.equal((await groupRow(group.id)).status, "waiting");
+  });
 
   test("a group that doesn't exist is not found (404)", async () => {
     const group = await groupWith();

@@ -37,18 +37,27 @@ export default function PoolUnlockProgress() {
   const { wins } = useWins();
   const { coins, unlockedPools, purchasedPools, refresh } = useCoins();
   const [buying, setBuying] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   async function handlePurchase(poolId: string) {
     if (!supabase || buying) return;
     setBuying(true);
+    setError(null);
     const res = await postAsUser("/api/purchase", { kind: "pool", id: poolId });
-    if (res.ok) refresh();
+    // Either way the balance may have moved (a refusal means it was spent elsewhere).
+    refresh();
+    if (!res.ok) setError(res.error);
     setBuying(false);
   }
 
   return (
     <div className="w-full">
       <h2 className="mb-3 text-xs font-bold uppercase tracking-widest text-neutral-500">Pool Unlocks</h2>
+      {error && (
+        <p role="alert" className="mb-3 text-xs text-red-400">
+          {error}
+        </p>
+      )}
       <div className="flex flex-col gap-3">
         {DISPLAY_GROUPS.map((group) => {
           const conditions = group.poolIds

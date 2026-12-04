@@ -11,14 +11,12 @@ import DraftTutorial from "@/components/draft/DraftTutorial";
 import { useAuth } from "@/hooks/AuthContext";
 import { currentChallenge } from "@/domain/progression/weeklyChallenge";
 import { fetchChallenge } from "@/data/lineupChallenges";
-import { isValidPoolId } from "@/domain/players/pools";
+import { isValidPoolId, playersByIds } from "@/domain/players/pools";
 import { dailyTheme } from "@/domain/progression/dailyThemes";
 import { isPoolUnlocked } from "@/domain/progression/poolUnlocks";
 import { viablePools } from "@/domain/players/randomPool";
 import { useCoins } from "@/hooks/useCoins";
 import { useWins } from "@/hooks/useWins";
-import playersData from "@/content/players.json";
-import type { Player } from "@/domain/types";
 import type { CpuDifficulty } from "@/domain/cpu/cpu";
 import PageSkeleton from "@/components/ui/PageSkeleton";
 import CenteredMessage from "@/components/ui/CenteredMessage";
@@ -103,9 +101,7 @@ function DraftPageInner() {
           router.replace("/");
           return;
         }
-        const allPlayers = playersData as Player[];
-        const playerMap = new Map(allPlayers.map((p) => [p.id, p]));
-        const pool = (r.challenge.pool as number[]).map((id) => playerMap.get(id)).filter(Boolean) as Player[];
+        const pool = playersByIds(r.challenge.category, r.challenge.pool as number[]);
         if (pool.length < 10) {
           router.replace("/");
           return;

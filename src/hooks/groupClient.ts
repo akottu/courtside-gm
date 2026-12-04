@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { groupOwing, type GroupLine, type GroupResults, type GroupState } from "@/domain/pvp/groupDraft";
+import { isUuid } from "@/domain/ids";
 import { roundToPlay, type GauntletMove, type GauntletState } from "@/domain/pvp/groupGauntlet";
 import type { CpuTier } from "@/domain/cpu/cpu";
 import type { MatchFormat } from "@/domain/pvp/pvp";
@@ -305,9 +306,16 @@ export function useGroup(
     setMyList((list?.list as GroupLine[] | undefined) ?? null);
   }, [id, userId]);
 
-  const refresh = useCallback(() => {
+  const refresh = useCallback(async () => {
+    // A link that isn't a group id (cut short, mistyped) is simply not found.
+    if (id && !isUuid(id)) {
+      setLoading(false);
+      setError("not_found");
+      setMatch(null);
+      return;
+    }
     return isGuest ? refreshAsGuest() : refreshAsUser();
-  }, [isGuest, refreshAsGuest, refreshAsUser]);
+  }, [id, isGuest, refreshAsGuest, refreshAsUser]);
 
   useEffect(() => {
     if (!id || !effectiveUserId) return;

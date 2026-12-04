@@ -32,5 +32,5 @@ async function seed(): Promise<HomeSeed | null> {
 }
 
 export default async function Page() {
-  return <HomePage seed={await seed()} />;
+  return <HomePage seed={await seed()} builtAt={Date.now()} />;
 }

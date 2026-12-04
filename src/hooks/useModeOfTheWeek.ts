@@ -24,11 +24,13 @@ const REFRESH_MS = 30_000;
  * week shown, and whether the player has had today's ranked try ("none",
  * "started", "played").
  */
-export function useModeWeekCard(tab: "this" | "last") {
+export function useModeWeekCard(tab: "this" | "last", startAt?: Date) {
   const { user } = useAuth();
-  const [now, setNow] = useState(() => new Date());
+  // Starts at `startAt` (the cached home page's build time), so the first render matches the server's.
+  const [now, setNow] = useState(() => startAt ?? new Date());
   // Ticks the countdown and rolls over to the new week Wednesday night.
   useEffect(() => {
+    setNow(new Date());
     const t = setInterval(() => setNow(new Date()), 60_000);
     return () => clearInterval(t);
   }, []);

@@ -15,7 +15,7 @@ import { DAILY_PRIZES } from "@/domain/progression/coins";
 import Coins from "@/components/ui/Coins";
 import { readCached, useIsoLayoutEffect, writeCached } from "@/hooks/useCachedState";
 import { loadDailyBoard, type DailyEntry } from "@/data/homeLoaders";
-import { useHomeSeed } from "@/components/home/HomeSeed";
+import { useHomeNow, useHomeSeed } from "@/components/home/HomeSeed";
 import UnrankedRow from "./UnrankedRow";
 
 function ordinal(n: number): string {
@@ -58,12 +58,11 @@ export default function DailyThemeCard({
 } = {}) {
   const router = useRouter();
   const { user, displayName, avatarUrl } = useAuth();
-  const { theme, dateLabel, pool } = useMemo(() => dailyTheme(), []);
+  // Today: midnight ET of the day the home page says it is (when it was built, until the browser takes over).
+  const dayStart = easternDayStart(useHomeNow()).getTime();
+  const { theme, dateLabel, pool } = useMemo(() => dailyTheme(new Date(dayStart + 12 * 3600_000)), [dayStart]);
   // Yesterday's board: the theme of the day before today's midnight ET.
-  const yesterday = useMemo(() => {
-    const todayStart = easternDayStart(new Date());
-    return { todayStart, theme: dailyTheme(new Date(todayStart.getTime() - 12 * 3600_000)).theme };
-  }, []);
+  const yesterday = useMemo(() => ({ theme: dailyTheme(new Date(dayStart - 12 * 3600_000)).theme }), [dayStart]);
   const [tab, setTab] = useState<Tab>("today");
   // Every winner of each day's board, best first (today's loads on mount for "You're 3rd").
   // The home page arrives with today's board filled in (src/data/homeLoaders).
@@ -71,6 +70,12 @@ export default function DailyThemeCard({
   const [boards, setBoards] = useState<Partial<Record<Tab, LeaderboardEntry[]>>>(() =>
     seed?.daily && seed.daily.themeId === theme.id ? { today: seed.daily.rows } : {},
   );
+  // A new day (the page was built yesterday): yesterday's rows aren't today's.
+  const [boardsFor, setBoardsFor] = useState(theme.id);
+  if (boardsFor !== theme.id) {
+    setBoardsFor(theme.id);
+    setBoards({});
+  }
   const ranked = boards[tab] ?? null;
   const entries = ranked ? ranked.slice(0, PAID) : null;
   const [ownExpanded, setOwnExpanded] = useState(false);

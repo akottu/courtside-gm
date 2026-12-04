@@ -8,7 +8,7 @@ import { card } from "@/components/ui";
 import { supabase } from "@/data/supabase";
 import { useCachedState } from "@/hooks/useCachedState";
 import { easternDay, loadFeaturedGm, type FeaturedGm } from "@/data/homeLoaders";
-import { useHomeSeed } from "./HomeSeed";
+import { useHomeNow, useHomeSeed } from "./HomeSeed";
 
 type Gm = FeaturedGm;
 
@@ -19,7 +19,7 @@ type Gm = FeaturedGm;
  */
 export default function GmOfTheDay() {
   const seed = useHomeSeed();
-  const day = easternDay();
+  const day = easternDay(useHomeNow());
   // The page arrives with it (or last visit's shows) while a fresh one loads.
   const [gm, setGm] = useCachedState<Gm | null>(
     `gotd:${day}`,

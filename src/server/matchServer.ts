@@ -1,5 +1,6 @@
 import "server-only";
 import { gameCoins } from "@/domain/progression/coins";
+import { isUuid } from "@/domain/ids";
 import { randomUUID } from "crypto";
 import { kFor } from "@/domain/pvp/rating";
 import { notify } from "./notify";
@@ -103,7 +104,7 @@ export type MatchBody =
   | { op: "nominate"; id: string; playerId: number; passed: boolean; amount?: number };
 
 async function loadMatch(db: SupabaseClient, id: string): Promise<MatchRow> {
-  if (typeof id !== "string" || id.length > 64) throw new HttpError(400, "Bad match id.");
+  if (!isUuid(id)) throw new HttpError(400, "Bad match id.");
   const { data, error } = await db.from("matches").select("*").eq("id", id).maybeSingle();
   if (error) throw new HttpError(500, error.message);
   if (!data) throw new HttpError(404, "Match not found.");

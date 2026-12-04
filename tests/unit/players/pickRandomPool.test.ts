@@ -34,6 +34,21 @@ test("every pick a random draw can make for Full GM is a pool with at least 26 p
   });
 });
 
+test("with a can-play rule, every pick a draw can make is one it allows (a player's unlocked pools)", () => {
+  const allowed = new Set(viablePools().slice(0, 3));
+  const canPlay = (id: string) => allowed.has(id);
+  for (const r of [0, 0.25, 0.5, 0.75, 0.999]) {
+    assert.ok(allowed.has(withRandom(r, () => pickRandomPool(10, canPlay))), String(r));
+  }
+});
+
+test("when the rule allows no pool big enough, it falls back to the default pool", () => {
+  assert.equal(
+    pickRandomPool(10, () => false),
+    DEFAULT_POOL,
+  );
+});
+
 test("when no pool is big enough, it falls back to the default pool", () => {
   assert.equal(pickRandomPool(100_000), DEFAULT_POOL);
 });

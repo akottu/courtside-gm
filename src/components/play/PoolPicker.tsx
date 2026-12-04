@@ -8,7 +8,7 @@ import { useCoins } from "@/hooks/useCoins";
 import { useWins } from "@/hooks/useWins";
 import { POOL_GROUPS } from "@/domain/players/poolGroups";
 import { isPoolUnlocked, POOL_CONDITIONS, poolDisplayInfo } from "@/domain/progression/poolUnlocks";
-import { poolSize } from "@/domain/players/pools";
+import { poolSize, searchText } from "@/domain/players/pools";
 
 /**
  * Pool dropdown for Custom Game: 🎲 Random on top, then every pool you've
@@ -34,7 +34,7 @@ export default function PoolPicker({
   const [search, setSearch] = useState("");
   const [showPlayers, setShowPlayers] = useState(false);
 
-  const searchLower = search.toLowerCase().trim();
+  const searchLower = searchText(search);
 
   // Build list of playable pools
   const playable = POOL_CONDITIONS.filter((c) => isPoolUnlocked(c.poolId, wins, purchasedPools, unlockedPools)).map(
@@ -111,7 +111,7 @@ export default function PoolPicker({
               if (!playableSet.has(id)) return false;
               if (minPlayers > 0 && poolSize(id) < minPlayers) return false;
               if (!searchLower) return true;
-              return poolDisplayInfo(id).name.toLowerCase().includes(searchLower) || id.includes(searchLower);
+              return searchText(poolDisplayInfo(id).name).includes(searchLower) || id.includes(searchLower);
             });
             if (available.length === 0) return null;
             return (

@@ -148,39 +148,35 @@ test("two friends and a CPU play The Cut to the last one standing, drafting ever
   for (const p of [host.jp, a.jp, b.jp]) await p.context.close();
 });
 
-test(
-  "a new player who leaves the pool on Random creates a Sealed List on a pool they can play",
-  { todo: "violations.md: Custom Game's random group pool can be one the player hasn't unlocked" },
-  async () => {
-    // Starting state: a new player (one pool unlocked) with Sealed List open, on Custom Game, the page's random
-    // draw fixed, so the pick is the same every run (CustomGameSetup draws with pickRandomPool → Math.random).
-    const host = await sealedListHost();
-    await host.jp.page.addInitScript(() => {
-      Math.random = () => 0.5;
-    });
-    await host.jp.page.goto(appUrl("/play/friends"));
-    await host.jp.page.getByRole("button", { name: /Sealed List$/ }).click();
-    await host.jp.page.getByRole("button", { name: "4", exact: true }).click();
+test("a new player who leaves the pool on Random creates a Sealed List on a pool they can play", async () => {
+  // Starting state: a new player (one pool unlocked) with Sealed List open, on Custom Game, the page's random
+  // draw fixed, so the pick is the same every run (CustomGameSetup draws with pickRandomPool → Math.random).
+  const host = await sealedListHost();
+  await host.jp.page.addInitScript(() => {
+    Math.random = () => 0.5;
+  });
+  await host.jp.page.goto(appUrl("/play/friends"));
+  await host.jp.page.getByRole("button", { name: /Sealed List$/ }).click();
+  await host.jp.page.getByRole("button", { name: "4", exact: true }).click();
 
-    // Action: create it with the pool left on Random.
-    await host.jp.page.getByRole("button", { name: "Create Sealed List & get invite link" }).click();
+  // Action: create it with the pool left on Random.
+  await host.jp.page.getByRole("button", { name: "Create Sealed List & get invite link" }).click();
 
-    // Ending state: the lobby of a new group, not an error.
-    try {
-      const outcome = await Promise.race([
-        host.jp.page.waitForURL(/\/group\/[0-9a-f-]{36}$/).then(() => "lobby"),
-        host.jp.page
-          .getByText("You haven't unlocked that pool yet.", { exact: true })
-          .waitFor()
-          .then(() => "refused: You haven't unlocked that pool yet."),
-      ]);
-      assert.equal(outcome, "lobby");
-      await host.jp.page.getByRole("heading", { level: 1, name: "0 of 4 GMs in" }).waitFor();
-    } finally {
-      await host.jp.context.close();
-    }
-  },
-);
+  // Ending state: the lobby of a new group, not an error.
+  try {
+    const outcome = await Promise.race([
+      host.jp.page.waitForURL(/\/group\/[0-9a-f-]{36}$/).then(() => "lobby"),
+      host.jp.page
+        .getByText("You haven't unlocked that pool yet.", { exact: true })
+        .waitFor()
+        .then(() => "refused: You haven't unlocked that pool yet."),
+    ]);
+    assert.equal(outcome, "lobby");
+    await host.jp.page.getByRole("heading", { level: 1, name: "0 of 4 GMs in" }).waitFor();
+  } finally {
+    await host.jp.context.close();
+  }
+});
 
 test("a seated player who isn't the host can't start the draft: no Start on their lobby, the server refuses it, the group keeps waiting", async () => {
   // Starting state: a lobby with two friends seated; the host is offered Start.
@@ -290,23 +286,19 @@ test("a friend who opens a broken group link (cut short) is told the match isn't
   await a.jp.context.close();
 });
 
-test(
-  "a broken group link says the match isn't found without the database's error",
-  { todo: "violations.md: a malformed /match or /group link shows the database's error" },
-  async () => {
-    const host = await sealedListHost();
-    const a = await newGm(browser());
-    const id = await createFriendGroup(host, 4, "Sealed List", POOL);
-    try {
-      // Action: the link missing its last character.
-      await a.jp.page.goto(appUrl(`/group/${id.slice(0, -1)}`));
+test("a broken group link says the match isn't found without the database's error", async () => {
+  const host = await sealedListHost();
+  const a = await newGm(browser());
+  const id = await createFriendGroup(host, 4, "Sealed List", POOL);
+  try {
+    // Action: the link missing its last character.
+    await a.jp.page.goto(appUrl(`/group/${id.slice(0, -1)}`));
 
-      // Ending state: not found, and nothing from the database on the page.
-      await a.jp.page.getByRole("heading", { level: 1, name: "Match not found" }).waitFor();
-      assert.doesNotMatch(await a.jp.page.locator("main").innerText(), /invalid input syntax|uuid/i);
-    } finally {
-      await host.jp.context.close();
-      await a.jp.context.close();
-    }
-  },
-);
+    // Ending state: not found, and nothing from the database on the page.
+    await a.jp.page.getByRole("heading", { level: 1, name: "Match not found" }).waitFor();
+    assert.doesNotMatch(await a.jp.page.locator("main").innerText(), /invalid input syntax|uuid/i);
+  } finally {
+    await host.jp.context.close();
+    await a.jp.context.close();
+  }
+});

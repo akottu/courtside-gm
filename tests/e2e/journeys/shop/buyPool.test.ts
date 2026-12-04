@@ -61,26 +61,22 @@ test("a player with enough coins buys a pool: the price comes off, the tile link
   await jp.context.close();
 });
 
-test(
-  "after buying a pool, the header shows the balance less the price without a reload",
-  { todo: "violations.md: the header coin balance doesn't update after a purchase" },
-  async () => {
-    const { jp, id } = await playerWith(browser(), { profile: { coins: PRICE + 150 }, path: "/play/cpu" });
-    await headerCoinsShow(jp, PRICE + 150);
-    await tileOf(jp, NAME);
-    await jp.page.getByRole("button", { name: new RegExp(`${NAME}.*Unlock for ${PRICE}`) }).click();
-    await eventually(
-      () => profileRow<Wallet>(id, "coins, purchased_pools"),
-      (w) => w?.coins === 150,
-      "the price is taken",
-    );
-    try {
-      await headerCoinsShow(jp, 150);
-    } finally {
-      await jp.context.close();
-    }
-  },
-);
+test("after buying a pool, the header shows the balance less the price without a reload", async () => {
+  const { jp, id } = await playerWith(browser(), { profile: { coins: PRICE + 150 }, path: "/play/cpu" });
+  await headerCoinsShow(jp, PRICE + 150);
+  await tileOf(jp, NAME);
+  await jp.page.getByRole("button", { name: new RegExp(`${NAME}.*Unlock for ${PRICE}`) }).click();
+  await eventually(
+    () => profileRow<Wallet>(id, "coins, purchased_pools"),
+    (w) => w?.coins === 150,
+    "the price is taken",
+  );
+  try {
+    await headerCoinsShow(jp, 150);
+  } finally {
+    await jp.context.close();
+  }
+});
 
 test("a player short of the price can't buy the pool: the tile says what it costs, is disabled, and nothing is spent", async () => {
   const { jp, id } = await playerWith(browser(), { profile: { coins: PRICE - 1 }, path: "/play/cpu" });
@@ -97,30 +93,26 @@ test("a player short of the price can't buy the pool: the tile says what it cost
   await jp.context.close();
 });
 
-test(
-  "when the server refuses a purchase (the coins were spent elsewhere), the page says so and the pool stays unbought",
-  { todo: "violations.md: a refused pool purchase on /play/cpu shows nothing" },
-  async () => {
-    const { jp, id } = await playerWith(browser(), { profile: { coins: PRICE + 150 }, path: "/play/cpu" });
-    await tileOf(jp, NAME);
-    const buy = jp.page.getByRole("button", { name: new RegExp(`${NAME}.*Unlock for ${PRICE}`) });
-    await buy.waitFor();
-    // The page still thinks the player can afford it; the server knows better.
-    await setProfile(id, { coins: PRICE - 1 });
-    const refused = jp.page.waitForResponse((r) => r.url().endsWith("/api/purchase"));
-    await buy.click();
-    assert.equal((await refused).status(), 402);
-    try {
-      assert.deepEqual(await profileRow<Wallet>(id, "coins, purchased_pools"), {
-        coins: PRICE - 1,
-        purchased_pools: [],
-      });
-      await jp.page.getByText(/Not enough coins/i).waitFor({ timeout: 5_000 });
-    } finally {
-      await jp.context.close();
-    }
-  },
-);
+test("when the server refuses a purchase (the coins were spent elsewhere), the page says so and the pool stays unbought", async () => {
+  const { jp, id } = await playerWith(browser(), { profile: { coins: PRICE + 150 }, path: "/play/cpu" });
+  await tileOf(jp, NAME);
+  const buy = jp.page.getByRole("button", { name: new RegExp(`${NAME}.*Unlock for ${PRICE}`) });
+  await buy.waitFor();
+  // The page still thinks the player can afford it; the server knows better.
+  await setProfile(id, { coins: PRICE - 1 });
+  const refused = jp.page.waitForResponse((r) => r.url().endsWith("/api/purchase"));
+  await buy.click();
+  assert.equal((await refused).status(), 402);
+  try {
+    assert.deepEqual(await profileRow<Wallet>(id, "coins, purchased_pools"), {
+      coins: PRICE - 1,
+      purchased_pools: [],
+    });
+    await jp.page.getByText(/Not enough coins/i).waitFor({ timeout: 5_000 });
+  } finally {
+    await jp.context.close();
+  }
+});
 
 test("a pool still locked behind wins shows what unlocks it and offers no way to buy, even with coins to spare", async () => {
   const lockedName = poolDisplayInfo(LOCKED).name;

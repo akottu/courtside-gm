@@ -27,7 +27,7 @@ Pure TypeScript: the draft, CPU bidding, the simulation, chemistry, modes, ratin
 | `progression/` | Achievements, missions, coins, cosmetics, pool unlocks, daily themes, weekly challenge, daily poll |
 | `recap/` | Series narratives and recap templates |
 | `account/`, `site/` | GM names; the funnel report |
-| `types.ts`, `gameRecord.ts`, `rng.ts` | Shared types, the saved-game shape, seeded randomness |
+| `types.ts`, `gameRecord.ts`, `rng.ts`, `ids.ts` | Shared types, the saved-game shape, seeded randomness, the row-id (UUID) check |
 
 ## Example (illustrative)
 
