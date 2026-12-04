@@ -53,6 +53,7 @@ import {
 } from "@/domain/modes/fullGm";
 import { historyOf, serializeModeRoster, seriesLogOf, type GameMode } from "@/domain/modes/modeRecord";
 import { challengeSeed } from "@/domain/progression/weeklyChallenge";
+import { currentModeWeek, easternDay, modeWeekDay } from "@/domain/progression/modeOfTheWeek";
 import { dailyTheme } from "@/domain/progression/dailyThemes";
 import { buildGameRecord, type NewGameRecord } from "@/domain/gameRecord";
 import { drawPool, getPool } from "@/domain/players/pools";
@@ -256,9 +257,11 @@ export function playBotGame(
   gauntletRound = 1,
   /** The CPU level it plays (the 1v1 modes; runs pick their own). */
   opponent?: CpuDifficulty,
+  /** The pool to draft from (Mode of the Week's day); a random one that fits otherwise. */
+  pool?: string,
 ): BotGameRow | null {
-  if (isArenaBotMode(mode)) return playArenaBotGame(mode, botId, botSkill, seed, opponent ?? "starter");
-  return withSeed(seed, () => playSeededBotGame(mode, botId, botSkill, seed, gauntletRound, opponent));
+  if (isArenaBotMode(mode)) return playArenaBotGame(mode, botId, botSkill, seed, opponent ?? "starter", pool);
+  return withSeed(seed, () => playSeededBotGame(mode, botId, botSkill, seed, gauntletRound, opponent, pool));
 }
 
 /** playBotGame inside its seed: every pick, pool and series draw comes from it. */
@@ -269,9 +272,10 @@ function playSeededBotGame(
   seed: string,
   gauntletRound: number,
   opponent?: CpuDifficulty,
+  wantPool?: string,
 ): BotGameRow | null {
   if (mode === "blacktop") {
-    const poolId = pickRandomPool(BLACKTOP_POOL_SIZE);
+    const poolId = wantPool ?? pickRandomPool(BLACKTOP_POOL_SIZE);
     const pool = shuffled(getPool(poolId), "bt-shuffle").slice(0, BLACKTOP_POOL_SIZE);
     if (pool.length < BLACKTOP_POOL_SIZE) return null;
     const d = playBotDraft(
@@ -302,7 +306,7 @@ function playSeededBotGame(
   }
 
   if (mode === "full-gm") {
-    const poolId = pickRandomPool(GM_POOL_SIZE);
+    const poolId = wantPool ?? pickRandomPool(GM_POOL_SIZE);
     const pool = shuffled(getPool(poolId), "gm-shuffle").slice(0, GM_POOL_SIZE);
     if (pool.length < GM_POOL_SIZE) return null;
     const d = playBotDraft(
@@ -327,7 +331,7 @@ function playSeededBotGame(
   }
 
   // The rest are standard 5-man drafts.
-  const poolId = pickRandomPool();
+  const poolId = wantPool ?? pickRandomPool();
   const sunk = mode === "sunk-cost";
   // Deficit: a coin flip picks the side that starts with $10-20 against $25.
   const deficitShort = mode === "deficit" ? 10 + Math.floor(random("deficit-budget") * 11) : 0;
@@ -397,8 +401,9 @@ function playArenaBotGame(
   botSkill: CpuDifficulty,
   seed: string,
   opponent: CpuDifficulty,
+  pool?: string,
 ): BotGameRow | null {
-  const poolId = mode === "package-deal" ? pickRandomPool(12) : pickRandomPool(10);
+  const poolId = pool ?? (mode === "package-deal" ? pickRandomPool(12) : pickRandomPool(10));
   let d = duelDraft(
     mode,
     normalizeDifficulty(botSkill) as CpuTier,
@@ -507,13 +512,15 @@ export async function playAndSaveBotGame(
   mode: BotMode | "standard",
   seed: string,
   playedAt?: string,
+  /** Mode of the Week: the day's pool and CPU level, and the try the game counts as. */
+  week?: { id: string; day: string; pool: string; cpu: CpuDifficulty },
 ): Promise<string> {
-  const opponent = opponentFor(bot.skill, random(`${seed}:opponent`));
+  const opponent = week?.cpu ?? opponentFor(bot.skill, random(`${seed}:opponent`));
   const round = mode === "gauntlet" ? await nextGauntletRound(db, bot.id) : 1;
   const game =
     mode === "standard"
       ? playBotStandardGame(bot.id, bot.skill, seed, opponent)
-      : playBotGame(mode, bot.id, bot.skill, seed, round, opponent);
+      : playBotGame(mode, bot.id, bot.skill, seed, round, opponent, week?.pool);
   if (!game) return `${bot.name} ${mode}: no pool fit`;
   if (playedAt) game.played_at = playedAt;
   const { data, error } = await db
@@ -522,6 +529,16 @@ export async function playAndSaveBotGame(
     .select("id")
     .single();
   if (error || !data) return `${bot.name} ${mode}: ${error?.message ?? "not saved"}`;
+  if (week) {
+    // The bot's one ranked try today, already played: it goes on the week's board like anyone's.
+    const entry = await db
+      .from("mode_week_entries")
+      .upsert(
+        { week: week.id, day: week.day, user_id: bot.id, game_id: data.id },
+        { onConflict: "week,day,user_id", ignoreDuplicates: true },
+      );
+    if (entry.error) return `${bot.name} ${mode}: saved, not on the week's board (${entry.error.message})`;
+  }
   // Paid and rated like anyone's game: game coins, Gauntlet levels, streak and
   // missions (src/server/rewards). Its rating moves; the CPU's doesn't.
   const reward = await rewardGame(
@@ -540,4 +557,33 @@ export async function playAndSaveBotGame(
   return `${bot.name} ${mode} vs ${opponent}: ${game.user_won ? "won" : "lost"} ${game.series_result}${
     rated ? ` (${rated.change >= 0 ? "+" : ""}${rated.change})` : ""
   } +${reward.total}c`;
+}
+
+const isBotMode = (m: string): m is BotMode => (BOT_MODES as readonly string[]).includes(m);
+
+/**
+ * A bot's try at today's Mode of the Week, once a day: the day's mode, pool
+ * and CPU level, saved and put on the week's board like a person's ranked try.
+ * Null when it has already played today (or the week's mode isn't one bots play).
+ */
+export async function botPlayModeWeek(db: SupabaseClient, bot: Bot, now: Date): Promise<string | null> {
+  const week = currentModeWeek(now);
+  const run = modeWeekDay(week, easternDay(now));
+  if (!isBotMode(run.mode)) return null;
+  const { data: had, error } = await db
+    .from("mode_week_entries")
+    .select("game_id")
+    .eq("week", week.id)
+    .eq("day", run.day)
+    .eq("user_id", bot.id)
+    .maybeSingle();
+  if (error) return `${bot.name} mode of the week: ${error.message}`;
+  if (had) return null;
+  const line = await playAndSaveBotGame(db, bot, run.mode, `${run.seed}:${bot.id}`, now.toISOString(), {
+    id: week.id,
+    day: run.day,
+    pool: run.pool,
+    cpu: run.cpu,
+  });
+  return `mode of the week: ${line}`;
 }

@@ -2,7 +2,8 @@
  * Action: the nightly backfill (GET /api/cron/backfill, Vercel Cron with the
  * cron secret). Until 5 GMs have won today's Daily Draft and this week's
  * Weekly Challenge, the AI GMs play those boards' real drafts; every
- * alternative mode gets one game a day from that day's bot; then the bot tick
+ * alternative mode gets one game a day from that day's bot; until 5 GMs have
+ * played today's Mode of the Week, bots play its ranked try; then the bot tick
  * runs and expired group games close.
  *
  * Isolation: the job acts on everyone, other API files run at the same time,
@@ -23,6 +24,7 @@ import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { dailyTheme } from "@/domain/progression/dailyThemes";
 import { currentChallenge } from "@/domain/progression/weeklyChallenge";
+import { currentModeWeek, easternDay, modeWeekDay } from "@/domain/progression/modeOfTheWeek";
 import { BOT_MODES } from "@/server/botGames";
 import { BOT_IDS, BOTS } from "@/domain/pvp/bots";
 import { useLocalStack, type TestPlayer } from "../../helpers/localSupabase";
@@ -163,7 +165,10 @@ test("with 5 GMs on each board, no bot plays either board, and each alternative 
     [],
   );
   const dayNumber = Math.floor(at.getTime() / 86_400_000);
-  const alt = saved.filter((g) => (BOT_MODES as readonly string[]).includes(g.mode));
+  // Mode of the Week's tries are played now; the day's alternative-mode games earlier in the day.
+  const alt = saved.filter(
+    (g) => (BOT_MODES as readonly string[]).includes(g.mode) && Date.parse(g.played_at) < at.getTime(),
+  );
   assert.deepEqual(
     alt.map((g) => [g.mode, g.user_id]),
     BOT_MODES.map((mode, m) => [mode, BOTS[(dayNumber + m) % BOTS.length].id]),
@@ -172,4 +177,20 @@ test("with 5 GMs on each board, no bot plays either board, and each alternative 
     const t = Date.parse(g.played_at);
     assert.ok(t >= at.getTime() - 19 * HOUR && t <= at.getTime() - HOUR, `spread over the day: ${g.played_at}`);
   }
+});
+
+test("with nobody on today's Mode of the Week, five bots play its ranked try: the day's mode and pool, played now", async () => {
+  const at = farOffEvening(2093);
+  const run = modeWeekDay(currentModeWeek(at), easternDay(at));
+
+  const { body, saved } = await runJob(at, []);
+
+  const log = body.results.join(" | ");
+  const tries = saved.filter((g) => Date.parse(g.played_at) === at.getTime());
+  assert.equal(tries.length, 5, log);
+  assert.ok(
+    tries.every((g) => g.mode === run.mode && g.category === run.pool && isBot(g.user_id)),
+    log,
+  );
+  assert.equal(new Set(tries.map((g) => g.user_id)).size, 5, "five different bots");
 });

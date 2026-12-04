@@ -8,7 +8,7 @@
  */
 import "server-only";
 import { finishLastMonthIfNeeded, franchiseBots } from "./franchiseServer";
-import { BOT_MODES, playAndSaveBotGame, type BotMode } from "./botGames";
+import { BOT_MODES, botPlayModeWeek, playAndSaveBotGame, type BotMode } from "./botGames";
 import { keepPlayedModes, modeStatusFor } from "./modeUnlocks";
 import { openModeFor } from "@/domain/progression/modeUnlocks";
 import { botShop } from "./botWardrobe";
@@ -61,6 +61,9 @@ const BOT_ERRANDS_PER_DAY = 70;
 const BOT_PUZZLE_CHANCE = 0.5;
 /** A bot with this many coins after a purchase goes for a second one. */
 const BOT_RICH = 2_500;
+/** The window (minutes after midnight, Eastern) in which each online bot plays its Mode of the Week try. */
+const BOT_MODE_WEEK_FROM = 9 * 60;
+const BOT_MODE_WEEK_TO = 21 * 60;
 
 export async function runBotTick(
   db: SupabaseClient,
@@ -323,6 +326,24 @@ export async function runBotTick(
       if (botRoll(bot.id, "puzzle", clock.day, slot) >= BOT_PUZZLE_CHANCE) continue;
       await step(`${bot.name} puzzle`, async () => {
         log.push(`${bot.name} ${await botPlayPuzzle(db, bot.id, bot.skill)}`);
+        return null;
+      });
+    }
+  }
+
+  // 8d. Mode of the Week: each online bot plays the day's ranked try once, at
+  //     its own time of day (between BOT_MODE_WEEK_FROM and BOT_MODE_WEEK_TO
+  //     Eastern), so the week's board has company before the evening.
+  if (opts.schedule) {
+    for (const bot of online) {
+      if (Date.now() - began > PASS_BUDGET_MS) break;
+      const at =
+        BOT_MODE_WEEK_FROM +
+        Math.floor(botRoll(bot.id, "mode-week", clock.day) * (BOT_MODE_WEEK_TO - BOT_MODE_WEEK_FROM));
+      if (clock.minutes < at) continue;
+      await step(`${bot.name} mode of the week`, async () => {
+        const did = await botPlayModeWeek(db, bot, new Date(now));
+        if (did) log.push(did);
         return null;
       });
     }
