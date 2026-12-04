@@ -6,7 +6,7 @@ Every action a player or the server can take, read from the code, and the tests 
 - **Tests** (generated): the test files that import the rule, reach the route and name the op, visit the page, or name the database function or table. Guard tests (`api/guards/`) cover every route's refusal of callers without credentials.
 - **Happy / Sad / Invalid** (written by people): `yes` when a test in the Tests column checks that path, `missing`, or `n/a: <reason>` when the path can't happen. **Notes** (written by people): anything a reader needs, e.g. “only reached through X”.
 
-**726 actions: 708 have all three paths, 18 are missing at least one, 0 are unreviewed.**
+**727 actions: 709 have all three paths, 18 are missing at least one, 0 are unreviewed.**
 
 ## API /api/account/delete
 
@@ -659,6 +659,7 @@ Every action a player or the server can take, read from the code, and the tests 
 
 | Action | Tests | Happy | Sad | Invalid | Notes |
 |---|---|---|---|---|---|
+| `progression/achievements.ts achievementsToShow` | [unit/progression/achievementToasts.test.ts](unit/progression/achievementToasts.test.ts) | yes | yes | n/a: takes the device's stored id list (unreadable storage is read as null by AchievementsContext) and evaluateAchievements' ids | happy: a newly unlocked achievement toasts once; the first check sums up in one summary; sad: what a device has shown is never forgotten, even when not in this check's list (the beatMyLineup journey flake) |
 | `progression/achievements.ts evaluateAchievements` | [unit/progression/achievementUnlocks.test.ts](unit/progression/achievementUnlocks.test.ts) | yes | yes | yes |  |
 | `progression/achievements.ts unlockedRewards` | [unit/progression/achievementRewards.test.ts](unit/progression/achievementRewards.test.ts) | yes | yes | yes |  |
 | `progression/coins.ts cutCoins` | [unit/progression/cutCoins.test.ts](unit/progression/cutCoins.test.ts) | yes | yes | yes | unit/progression/cutCoins: 7 rounds + win, 4 rounds; sad: out in round 1 -> 0; invalid: negative rounds pay none (winner bonus kept). |
