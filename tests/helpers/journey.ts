@@ -139,6 +139,20 @@ export async function waitSkippingPauses(page: Page, target: Locator, stuckMs: n
   return false;
 }
 
+/**
+ * Clears the achievement toasts if they're up: a new player's first win can
+ * unlock twenty at once, and their overlay takes the clicks meant for the page.
+ */
+export async function dismissToasts(page: Page): Promise<void> {
+  const all = page.getByRole("button", { name: /^Dismiss all/ });
+  if (await all.isVisible().catch(() => false)) {
+    await all.click();
+    await all.waitFor({ state: "hidden", timeout: 5_000 }).catch(() => {
+      // The overlay can fade out a moment late; the click that follows retries on its own.
+    });
+  }
+}
+
 /** Throws if the page has had an uncaught error. Call at the end of each step that matters. */
 export function assertNoPageErrors(jp: JourneyPage, step: string): void {
   if (jp.pageErrors.length > 0) throw new Error(`${step}: uncaught page error(s):\n  ${jp.pageErrors.join("\n  ")}`);

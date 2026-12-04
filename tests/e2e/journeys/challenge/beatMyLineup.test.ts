@@ -11,7 +11,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { DEFAULT_POOL } from "@/domain/types";
-import { appUrl, assertNoPageErrors, BASE_URL, useBrowser } from "../../../helpers/journey";
+import { appUrl, assertNoPageErrors, BASE_URL, useBrowser, dismissToasts } from "../../../helpers/journey";
 import { textOf } from "../../../helpers/journeyPages";
 import { playToResult, savedSeriesResult } from "../../../helpers/playDraft";
 import { challengeRow, challengesBy, lineupChallengeBy, playerWith, eventually } from "../../../helpers/journeyFlows";
@@ -71,6 +71,8 @@ test("a second player accepts a challenge, plays the same pool to the result, an
   assert.equal(savedSeriesResult([userWins, cpuWins]), savedSeriesResult(played.score), played.headline);
   const takerRecord = `${played.won ? "W" : "L"} ${userWins}-${cpuWins}`;
 
+  // A first win can unlock a pile of achievements; their toasts cover the link.
+  await dismissToasts(taker.jp.page);
   await taker.jp.page.getByRole("link", { name: /See challenge results/ }).click();
   for (const jp of [taker.jp, maker.jp]) {
     if (jp === maker.jp) await jp.page.goto(appUrl(`/challenge/${challengeId}`));
