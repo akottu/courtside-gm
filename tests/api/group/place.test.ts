@@ -147,23 +147,19 @@ describe("place", { concurrency: true }, () => {
     assert.deepEqual([row.version, row.state], [0, group.state]);
   });
 
-  test(
-    "a place with no slot (null or empty) is refused (400), even when slot 0 is open",
-    { todo: 'violations.md: a group place with no slot (null or "") puts the player in slot 0' },
-    async () => {
-      const group = await groupWith({ others: [await playerSeat()], status: "active", format: "rounds" });
-      // A won player who may go in slot 0.
-      const fromEnd = group.state!.pool.findIndex((_, i) =>
-        groupPlacementOptions(withPending(group.state!, 0, i + 1), 0).includes(0),
-      );
-      const state = withPending(group.state!, 0, fromEnd + 1);
-      await admin.from("group_matches").update({ state }).eq("id", group.id);
-      for (const slot of [null, ""]) {
-        assert.equal((await errorOf(await place(group.id, slot, group.host))).status, 400, JSON.stringify(slot));
-      }
-      assert.deepEqual((await groupRow(group.id)).state, state);
-    },
-  );
+  test("a place with no slot (null or empty) is refused (400), even when slot 0 is open", async () => {
+    const group = await groupWith({ others: [await playerSeat()], status: "active", format: "rounds" });
+    // A won player who may go in slot 0.
+    const fromEnd = group.state!.pool.findIndex((_, i) =>
+      groupPlacementOptions(withPending(group.state!, 0, i + 1), 0).includes(0),
+    );
+    const state = withPending(group.state!, 0, fromEnd + 1);
+    await admin.from("group_matches").update({ state }).eq("id", group.id);
+    for (const slot of [null, ""]) {
+      assert.equal((await errorOf(await place(group.id, slot, group.host))).status, 400, JSON.stringify(slot));
+    }
+    assert.deepEqual((await groupRow(group.id)).state, state);
+  });
 
   test("a group id that isn't text up to 64 characters is refused (400), and an unknown group is not found (404)", async () => {
     const player = await newSignedInPlayer();

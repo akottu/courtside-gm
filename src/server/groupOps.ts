@@ -668,6 +668,11 @@ export async function handleGroup(
 
     case "place": {
       // Round by round: slot a player you won. Nobody else waits on this.
+      // A missing slot (null, "") must not become slot 0 through Number().
+      if (typeof body.slot !== "number" || !Number.isInteger(body.slot)) {
+        throw new HttpError(400, "That slot isn't an option.");
+      }
+      const slot = body.slot;
       for (let i = 0; i < MAX_RETRIES; i++) {
         const { match, members } = await load(db, body.id);
         if (!members.some((m) => m.user_id === userId)) throw new HttpError(403, "You're not in this match.");
@@ -678,7 +683,7 @@ export async function handleGroup(
         const seat = state.seats.findIndex((s) => s.userId === userId);
         let next: GroupState;
         try {
-          next = placeGroupPick(state, seat, Number(body.slot));
+          next = placeGroupPick(state, seat, slot);
         } catch (err) {
           throw new HttpError(400, (err as Error).message);
         }

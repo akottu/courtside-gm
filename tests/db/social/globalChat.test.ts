@@ -59,6 +59,21 @@ describe("social/globalChat", () => {
 
   // ── Sad path ─────────────────────────────────────────────────────────────────
 
+  // The name comes from the trigger function chat_name_from_profile().
+  test("a message sent under someone else's name is stored under the sender's own GM name", async () => {
+    const me = await newPlayer(db);
+    await db.query("update public.profiles set display_name = 'Real Me' where id = $1", [me]);
+    const stored = await asCaller(db, player(me), async (tx) => {
+      await tx.query("insert into public.global_chat (user_id, user_name, message) values ($1, 'The Admin', 'hi')", [
+        me,
+      ]);
+      return (
+        await tx.query<{ user_name: string }>("select user_name from public.global_chat where user_id = $1", [me])
+      ).rows;
+    });
+    assert.deepEqual(stored, [{ user_name: "Real Me" }]);
+  });
+
   test("a player can't send a message as someone else", async () => {
     const [me, victim] = [await newPlayer(db), await newPlayer(db)];
     assert.match((await failureOf(db, player(me), SEND, [victim, "fake"])) ?? "", /row-level security/);

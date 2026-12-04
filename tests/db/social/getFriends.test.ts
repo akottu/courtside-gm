@@ -63,15 +63,11 @@ describe("social/getFriends", () => {
     await assert.rejects(rpc(db, visitor, "get_friends", null), /permission denied/);
   });
 
-  test(
-    "passing another player's id doesn't reveal that player's friends",
-    { todo: "violations.md: Low-risk database items deferred from Phase 0 (get_friends(for_user))" },
-    async () => {
-      const [me, other, theirFriend] = [await newPlayer(db), await newPlayer(db), await newPlayer(db)];
-      await newFriendship(db, other, theirFriend, "accepted");
-      assert.deepEqual(await friendsOf(me, other), []);
-    },
-  );
+  test("passing another player's id doesn't reveal that player's friends", async () => {
+    const [me, other, theirFriend] = [await newPlayer(db), await newPlayer(db), await newPlayer(db)];
+    await newFriendship(db, other, theirFriend, "accepted");
+    assert.deepEqual(await friendsOf(me, other), []);
+  });
 
-  // Invalid input: n/a. The only argument is for_user, which the app never passes (see the todo above).
+  // Invalid input: n/a. The only argument is for_user, which is ignored (the test above).
 });

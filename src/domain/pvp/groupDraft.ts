@@ -546,7 +546,8 @@ export function validateGroupList(state: GroupState, list: unknown): GroupLine[]
   for (const raw of list as Record<string, unknown>[]) {
     const id = Number(raw?.player_id);
     const passed = raw?.passed === true;
-    const amount = passed ? 0 : Number(raw?.amount);
+    // A real number only: Number() would read null as $0 and "3" as $3.
+    const amount = passed ? 0 : typeof raw?.amount === "number" ? raw.amount : Number.NaN;
     if (!state.pool.some((p) => p.id === id)) throw new Error("Your list has a player who isn't in this pool.");
     if (byId.has(id)) throw new Error("Your list has a player twice.");
     if (!passed && (!Number.isInteger(amount) || amount < 0 || amount > STARTING_BUDGET)) {

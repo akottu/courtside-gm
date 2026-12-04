@@ -121,8 +121,8 @@ begin
 end;
 $$;
 
--- The signed-in player's friends and requests, with names and titles.
--- Known gap: for_user lets a caller read anyone's list (the app never passes it).
+-- The signed-in player's friends and requests, with names and titles. Always the
+-- caller's own list: for_user is ignored (kept so the function's signature doesn't change).
 create or replace function public.get_friends(for_user uuid default null)
 returns json
 language plpgsql
@@ -130,7 +130,7 @@ security definer
 set search_path = public
 as $$
 declare
-  uid uuid := coalesce(for_user, auth.uid());
+  uid uuid := auth.uid();
   result json;
 begin
   select json_agg(row_to_json(t)) into result from (
@@ -198,7 +198,17 @@ create policy "Anyone can read challenges"
 drop policy if exists "Signed-in users can create challenges" on public.challenges;
 create policy "Signed-in users can create challenges"
   on public.challenges for insert
-  with check (auth.uid() = creator_id);
+  -- A new challenge is unclaimed: nobody can be put down as having taken (and lost) it.
+  with check (
+    auth.uid() = creator_id
+    and challenger_id is null
+    and challenger_name is null
+    and challenger_avatar is null
+    and challenger_roster is null
+    and challenger_series is null
+    and challenger_team_rating is null
+    and completed_at is null
+  );
 drop policy if exists "Signed-in users can claim unclaimed challenges" on public.challenges;
 create policy "Signed-in users can claim unclaimed challenges"
   on public.challenges for update
@@ -206,7 +216,7 @@ create policy "Signed-in users can claim unclaimed challenges"
   with check (auth.uid() = challenger_id);
 
 -- Chat inside a head-to-head match or a group.
--- Known gap: display_name comes from the browser.
+-- display_name is the sender's GM name, set here (chat_name_from_profile), whatever the browser sends.
 create table if not exists public.chat_messages (
   id uuid primary key default gen_random_uuid(),
   match_id uuid references public.matches (id) on delete cascade,
@@ -232,11 +242,25 @@ create policy "Anyone can read chat"
   on public.chat_messages for select
   using (true);
 drop policy if exists "Users can send chat" on public.chat_messages;
-create policy "Users can send chat"
+drop policy if exists "Players send chat in their own games" on public.chat_messages;
+create policy "Players send chat in their own games"
   on public.chat_messages for insert
-  with check (auth.uid() = user_id);
+  to authenticated
+  -- Anyone can read a game's chat; only its players (and a group's host) can write in it.
+  with check (
+    auth.uid() = user_id
+    and (
+      (match_id is not null and exists (
+        select 1 from public.matches m where m.id = match_id and auth.uid() in (m.host_id, m.guest_id)
+      ))
+      or (group_id is not null and (
+        public.is_group_member(group_id)
+        or exists (select 1 from public.group_matches g where g.id = group_id and g.host_id = auth.uid())
+      ))
+    )
+  );
 
--- The site-wide chat. Known gap: user_name comes from the browser.
+-- The site-wide chat. user_name is the sender's GM name, set here (chat_name_from_profile).
 create table if not exists public.global_chat (
   id bigint generated always as identity primary key,
   user_id uuid not null references auth.users (id) on delete cascade,
@@ -259,6 +283,35 @@ drop policy if exists "Users can send messages" on public.global_chat;
 create policy "Users can send messages"
   on public.global_chat for insert
   with check (auth.uid() = user_id);
+
+-- A chat message carries its sender's GM name from their profile, not the name the browser
+-- sent: nobody can post as someone else. Runs as a trigger only (no execute grants).
+create or replace function public.chat_name_from_profile()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  gm_name text := (select p.display_name from public.profiles p where p.id = new.user_id);
+begin
+  if tg_table_name = 'global_chat' then
+    new.user_name := coalesce(gm_name, 'Anonymous');
+  else
+    new.display_name := coalesce(gm_name, 'GM');
+  end if;
+  return new;
+end;
+$$;
+revoke all on function public.chat_name_from_profile() from public, anon, authenticated;
+drop trigger if exists chat_messages_name_from_profile on public.chat_messages;
+create trigger chat_messages_name_from_profile
+  before insert on public.chat_messages
+  for each row execute function public.chat_name_from_profile();
+drop trigger if exists global_chat_name_from_profile on public.global_chat;
+create trigger global_chat_name_from_profile
+  before insert on public.global_chat
+  for each row execute function public.chat_name_from_profile();
 
 -- The bell menu. Written by the server (src/server/notify.ts); marked read through
 -- /api/notifications. Players read their own.

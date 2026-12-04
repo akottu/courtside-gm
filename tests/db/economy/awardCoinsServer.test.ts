@@ -83,13 +83,9 @@ describe("economy/awardCoinsServer", () => {
     assert.equal(await errorCodeOf(award({ as: "server" }, id, null)), "23502");
   });
 
-  test(
-    "a negative award is refused",
-    { todo: "violations.md: award_coins_server takes a negative amount" },
-    async () => {
-      // Zero is left alone: callers pass a game's total, which can be 0 for a loss.
-      const id = await playerWith(db, { coins: 200 });
-      assert.notEqual(await errorCodeOf(award({ as: "server" }, id, -500)), null);
-    },
-  );
+  test("a negative award is refused", async () => {
+    // Zero is left alone: callers pass a game's total, which can be 0 for a loss.
+    const id = await playerWith(db, { coins: 200 });
+    assert.notEqual(await errorCodeOf(award({ as: "server" }, id, -500)), null);
+  });
 });
