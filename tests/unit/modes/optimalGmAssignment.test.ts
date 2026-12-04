@@ -47,7 +47,8 @@ test("fewer than five players take their own spots, not just the first ones (ope
   const slots = optimalGmAssignment(three);
   assert.equal(slots[0], 0);
   assert.deepEqual([slots[1], slots[2]], [-1, -1]);
-  assert.deepEqual(new Set([slots[3], slots[4]]), new Set([1, 2]));
+  // Two centres, one spot: the better one (the 99) plays C, the other takes the PF penalty.
+  assert.deepEqual([slots[3], slots[4]], [2, 1]);
 });
 
 // ── Invalid input ────────────────────────────────────────────────────

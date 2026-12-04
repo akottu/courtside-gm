@@ -206,7 +206,7 @@ export async function myFranchise(db: SupabaseClient, team: TeamRow) {
     daysShown: shown,
     spent: team.spent,
     money: franchiseMoney(team.joined_day, shown, team.spent),
-    score: franchiseScore(players, franchiseMoney(team.joined_day, shown, team.spent)),
+    score: franchiseScore(players, franchiseMoney(team.joined_day, shown, team.spent), team.month),
     roster: team.roster
       .map((l) => {
         const p = franchisePlayer(l.player_id, l.season);
@@ -234,7 +234,7 @@ export async function claimLot(db: SupabaseClient, userId: string, lotId: string
   const shown = await daysShown(db, month, userId);
   const money = franchiseMoney(team.joined_day, shown, team.spent);
   if (money < price) throw new HttpError(400, `He costs $${price} and you have $${money}.`);
-  const plan = planClaim(rosterPlayers(team), player);
+  const plan = planClaim(rosterPlayers(team), player, month);
   if (!plan) throw new HttpError(400, "He wouldn't make your team any better.");
 
   // First come, first served: only one claim can take the lot.
@@ -315,7 +315,7 @@ export async function league(db: SupabaseClient, month: string) {
         name: names.get(t.user_id)?.name ?? "GM",
         avatar: names.get(t.user_id)?.avatar ?? null,
         bot: isBot(t.user_id),
-        score: franchiseScore(players, money),
+        score: franchiseScore(players, money, month),
         spent: t.spent,
         money,
         roster: t.roster
@@ -522,7 +522,7 @@ export async function franchiseBots(db: SupabaseClient, now = new Date()): Promi
         if (!p) continue;
         const price = lotPrice(lot.start_price, lot.listed_at, now.getTime());
         if (price > money || price > most || price > fairPrice(p.rating) * appetite) continue;
-        const plan = planClaim(rosterPlayers(team), p);
+        const plan = planClaim(rosterPlayers(team), p, month);
         if (!plan) continue;
         const gain = (plan.after - plan.before) / Math.max(1, price);
         if (!best || gain > best.gain) best = { lot, gain, price };

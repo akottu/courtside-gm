@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { fetchModeLeaderboard, fetchMyStanding, type ModeLeaderRow, type MyStanding } from "@/data/modeStandings";
 import { useAuth } from "./AuthContext";
 import { readCached, writeCached } from "./useCachedState";
@@ -108,4 +108,20 @@ export function useMyStanding(modeId: string | null): MyStanding | null {
     };
   }, [modeId, uid]);
   return mine;
+}
+
+/**
+ * Loads a mode's standings and your own row ahead (on hover), so both are
+ * there on the tap.
+ */
+export function useLoadStandingsAhead(): (modeId: string) => void {
+  const { user } = useAuth();
+  const uid = user?.id ?? null;
+  return useCallback(
+    (modeId: string) => {
+      void loadStandings(modeId, true);
+      if (uid) void loadMyStanding(modeId, uid);
+    },
+    [uid],
+  );
 }

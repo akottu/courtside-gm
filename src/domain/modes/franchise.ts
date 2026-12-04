@@ -192,9 +192,18 @@ export function openingPrice(p: Player, rnd: () => number = Math.random): number
 
 // ── Team score ─────────────────────────────────────────────────────
 
-/** A minimum-salary filler for an empty spot. */
+/** What an empty spot plays as (a minimum contract): 65 through December 2026. */
 export const FILLER_RATING = 65;
-function filler(i: number): Player {
+/** From January 2027 an empty spot plays as a 60, so a cheap bench signing is worth more. */
+export const FILLER_RATING_LOWER = 60;
+export const FILLER_LOWER_FROM = "2027-01";
+
+/** What an empty spot plays as in this Franchise month ("2027-01"); with no month, the original 65. */
+export function fillerRating(month?: string): number {
+  return month && month >= FILLER_LOWER_FROM ? FILLER_RATING_LOWER : FILLER_RATING;
+}
+
+function filler(i: number, rating: number): Player {
   return {
     id: -1000 - i,
     name: "Minimum contract",
@@ -202,22 +211,22 @@ function filler(i: number): Player {
     positions: ["PG", "SG", "SF", "PF", "C"],
     era: "",
     teams: [],
-    rating: FILLER_RATING,
+    rating,
     accolades: [],
     categories: [],
   } as Player;
 }
 
-/** A roster's Full GM strength on its own, empty spots played by fillers. */
-export function rosterScore(players: Player[]): number {
+/** A roster's Full GM strength on its own, empty spots played by fillers (as rated in `month`). */
+export function rosterScore(players: Player[], month?: string): number {
   const full = [...players];
-  for (let i = full.length; i < GM_ROSTER_SIZE; i++) full.push(filler(i));
+  for (let i = full.length; i < GM_ROSTER_SIZE; i++) full.push(filler(i, fillerRating(month)));
   return Math.round(gmTeamStrength(seatGm(full)) * 10) / 10;
 }
 
 /** A team's score: its roster plus the facilities its unspent money builds. */
-export function franchiseScore(players: Player[], moneyLeft = 0): number {
-  return Math.round((rosterScore(players) + facilityFor(moneyLeft).bonus) * 10) / 10;
+export function franchiseScore(players: Player[], moneyLeft = 0, month?: string): number {
+  return Math.round((rosterScore(players, month) + facilityFor(moneyLeft).bonus) * 10) / 10;
 }
 
 /** The facilities this much money builds, and the next tier up (null at the top). */
@@ -240,17 +249,17 @@ export interface ClaimPlan {
  * What claiming `p` does to this roster: added to an open spot, or swapped
  * for whoever the team misses least. Null when it wouldn't make the team better.
  */
-export function planClaim(roster: Player[], p: Player): ClaimPlan | null {
+export function planClaim(roster: Player[], p: Player, month?: string): ClaimPlan | null {
   if (roster.some((q) => q.id === p.id)) return null;
-  const before = rosterScore(roster);
+  const before = rosterScore(roster, month);
   if (roster.length < GM_ROSTER_SIZE) {
-    const after = rosterScore([...roster, p]);
+    const after = rosterScore([...roster, p], month);
     return after > before ? { roster: [...roster, p], cut: null, before, after } : null;
   }
   let best: ClaimPlan | null = null;
   roster.forEach((q, i) => {
     const next = [...roster.slice(0, i), p, ...roster.slice(i + 1)];
-    const after = rosterScore(next);
+    const after = rosterScore(next, month);
     if (!best || after > best.after) best = { roster: next, cut: q, before, after };
   });
   const plan = best as ClaimPlan | null;

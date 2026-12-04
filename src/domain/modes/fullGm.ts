@@ -168,6 +168,18 @@ export function gmPenalty(playerPositions: string[], slotIndex: number): number 
 }
 
 /**
+ * How much a player gives in a starting spot: his rating less the spot's
+ * penalty. Only to break ties, a penalty counts a hair more on a better
+ * player (far too little to change any other choice), so of two equal
+ * seatings the better player plays his own position (Kareem at C, Embiid at
+ * PF), which is also what the Star, counted double, wants.
+ */
+const seatScore = (p: Player, slot: number) => {
+  const penalty = gmPenalty(p.positions, slot);
+  return p.rating - penalty - (penalty * p.rating) / 1e6;
+};
+
+/**
  * Find optimal assignment of players to GM roster slots.
  * For 13 players, brute force is impossible (13! permutations).
  * Use greedy: assign starters optimally (5! = 120 perms), then fill bench by rating.
@@ -195,7 +207,7 @@ export function optimalGmAssignment(players: Player[]): number[] {
     let score = 0;
     for (let slot = 0; slot < 5; slot++) {
       const player = starterCandidates[perm[slot]].player;
-      score += player.rating - gmPenalty(player.positions, slot);
+      score += seatScore(player, slot);
     }
     if (score > bestScore) {
       bestScore = score;
@@ -233,7 +245,7 @@ function optimalSmall(players: Player[], n: number): number[] {
   for (const perm of permutations(slots)) {
     const chosen = perm.slice(0, n);
     let score = 0;
-    chosen.forEach((slot, i) => (score += players[i].rating - gmPenalty(players[i].positions, slot)));
+    chosen.forEach((slot, i) => (score += seatScore(players[i], slot)));
     if (score > bestScore) {
       bestScore = score;
       best = slots.map((slot) => chosen.indexOf(slot));

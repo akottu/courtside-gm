@@ -233,7 +233,7 @@ export default function FranchisePage() {
                 <Stat
                   label="Team score"
                   value={me.score.toFixed(1)}
-                  sub={`roster ${rosterScore(myPlayers).toFixed(1)} + facilities ${facility.now.bonus}`}
+                  sub={`roster ${rosterScore(myPlayers, data?.month).toFixed(1)} + facilities ${facility.now.bonus}`}
                 />
                 <Stat
                   label="Facilities"
@@ -280,6 +280,7 @@ export default function FranchisePage() {
                     now={now}
                     me={me}
                     myPlayers={myPlayers}
+                    month={data?.month}
                     busy={busy === lot.id}
                     signedIn={!!user}
                     onClaim={() => void claim(lot)}
@@ -291,7 +292,7 @@ export default function FranchisePage() {
             </div>
           </section>
 
-          {me && <RosterCard players={myPlayers} paid={me.roster} />}
+          {me && <RosterCard players={myPlayers} paid={me.roster} month={data?.month} />}
 
           {/* The league */}
           <section aria-labelledby="league-h" className={`${card} flex flex-col gap-2 p-4 sm:p-5`}>
@@ -337,7 +338,7 @@ export default function FranchisePage() {
                     />
                   </button>
                   {open === t.userId && (
-                    <div className="pb-3 pl-10">
+                    <div className="pb-3 sm:pl-10">
                       {t.roster.length === 0 ? (
                         <p className="text-xs text-neutral-500">No signings yet.</p>
                       ) : (
@@ -382,6 +383,7 @@ function LotCard({
   now,
   me,
   myPlayers,
+  month,
   busy,
   signedIn,
   onClaim,
@@ -390,6 +392,8 @@ function LotCard({
   now: number;
   me: Me | null;
   myPlayers: Player[];
+  /** The Franchise month, for what an open spot plays as. */
+  month: string | undefined;
   busy: boolean;
   signedIn: boolean;
   onClaim: () => void;
@@ -398,7 +402,7 @@ function LotCard({
   const hours = Math.max(0, (now - new Date(lot.listedAt).getTime()) / HOUR);
   const daysGone = Math.min(LOT_DAYS, Math.floor(hours / 24));
   const free = hours >= FREE_AT_HOURS;
-  const plan = me ? planClaim(myPlayers, asPlayer(lot.player)) : null;
+  const plan = me ? planClaim(myPlayers, asPlayer(lot.player), month) : null;
   const short = me ? price > me.money : false;
   // Spending money can knock your facilities down a tier.
   const facilityLoss =
@@ -412,7 +416,7 @@ function LotCard({
     <article className={`${card} flex flex-col gap-2.5 p-3.5`} style={{ borderColor: `${color}55` }}>
       <div className="flex items-center justify-between gap-2">
         <span className="text-2xs font-bold uppercase tracking-[0.12em]" style={{ color }}>
-          {free ? "Free today" : `${LOT_DAYS - daysGone}d to free`}
+          {free ? "Free today" : `${LOT_DAYS - daysGone}d left`}
         </span>
         <span
           className="flex gap-0.5"
@@ -471,17 +475,17 @@ function LotCard({
   );
 }
 
-function RosterCard({ players, paid }: { players: Player[]; paid: FPlayer[] }) {
+function RosterCard({ players, paid, month }: { players: Player[]; paid: FPlayer[]; month: string | undefined }) {
   return (
     <section aria-labelledby="roster-h" className={`${card} flex flex-col gap-3 p-4 sm:p-5`}>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <SectionLabel id="roster-h">Your roster</SectionLabel>
         <p className="text-xs text-neutral-400">
-          {players.length} of 13 signed · roster {rosterScore(players).toFixed(1)} · ★ Star counts double, ☆ Co-Stars
-          1.5×
+          {players.length} of 13 signed · roster {rosterScore(players, month).toFixed(1)} · ★ Star counts double, ☆
+          Co-Stars 1.5×
         </p>
       </div>
-      <FranchiseRoster players={players} paid={paid} />
+      <FranchiseRoster players={players} paid={paid} month={month} />
     </section>
   );
 }
