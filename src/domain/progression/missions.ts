@@ -42,6 +42,7 @@ const ALT_MODES = new Set([
   ,
   "second-price",
   "open-book",
+  "luxury-tax",
   "sealed-list",
   "package-deal",
   "falling-price",

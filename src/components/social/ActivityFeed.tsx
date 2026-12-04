@@ -131,6 +131,7 @@ export default function ActivityFeed() {
         if (g.mode === "xfactor") return "X-Factor";
         if (g.mode === "second-price") return "Second Price";
         if (g.mode === "open-book") return "Open Book";
+        if (g.mode === "luxury-tax") return "Luxury Tax";
         if (g.mode === "sealed-list") return "Sealed List";
         if (g.mode === "package-deal") return "Package Deal";
         if (g.mode === "falling-price") return "Falling Price";

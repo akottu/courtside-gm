@@ -24,6 +24,7 @@ export const SAVED_MODE_NAMES: Record<string, string> = {
   xfactor: "X-Factor",
   "second-price": "Second Price",
   "open-book": "Open Book",
+  "luxury-tax": "Luxury Tax",
   "sealed-list": "Sealed List",
   "package-deal": "Package Deal",
   "falling-price": "Falling Price",

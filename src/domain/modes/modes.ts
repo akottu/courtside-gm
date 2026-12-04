@@ -9,6 +9,7 @@
  * rated too, by where each person finishes among the people in the group
  * (src/domain/pvp/groupRatings); RATING_BOARDS lists all seven.
  */
+import { LUX_HARD_CAP, LUX_SOFT_CAP, luxuryTax, luxuryTaxes, spentOn } from "./luxuryTax";
 import { blacktopTeamStrength, BLACKTOP_BUDGET, BLACKTOP_POOL_SIZE, simulateBlacktopSeries } from "./blacktop";
 import { chemistryBoost } from "@/domain/draft/chemistry";
 import { createModeDraft, startNomination, type DraftState } from "@/domain/draft/draft";
@@ -53,6 +54,7 @@ export type GameModeId =
   | "xfactor"
   | "second-price"
   | "open-book"
+  | "luxury-tax"
   | "package-deal"
   | "downhill"
   | "falling-price";
@@ -195,6 +197,18 @@ export const GAME_MODES: GameModeDef[] = [
     tagline: "See the whole pool and its order up front · plan every bid",
     rules: "standard",
     budget: STARTING_BUDGET,
+    poolSize: 10,
+    sealed: true,
+    available: true,
+  },
+  {
+    id: "luxury-tax",
+    name: "Luxury Tax",
+    emoji: "💎",
+    color: ALT_MODE_COLOR,
+    tagline: "Spend past $25 up to $50 · every dollar over costs team score, more each time",
+    rules: "standard",
+    budget: LUX_HARD_CAP,
     poolSize: 10,
     sealed: true,
     available: true,
@@ -353,6 +367,8 @@ export function createMatchDraft(modeId: GameModeId, category: string, xfactor =
     humans: ["user", "cpu"],
     ...(mode.id === "sunk-cost" ? { allPay: true } : {}),
     ...(mode.id === "second-price" ? { secondPrice: true } : {}),
+    // Luxury Tax: $50 each to the hard cap, but the money that counts is the $25 soft cap.
+    ...(mode.id === "luxury-tax" ? { luxuryTax: true, economyBudget: LUX_SOFT_CAP } : {}),
     ...(mode.id === "downhill" ? { downhill: { user: null, cpu: null } } : {}),
   };
   // X-Factor: every pool player gets a trait. Its own mode since Nov 25 2026;
@@ -399,6 +415,8 @@ export function modeStrength(
   }
   if (mode.id === "blacktop") return blacktopTeamStrength(roster, category);
   if (mode.id === "full-gm") return gmTeamStrength(roster, category) + facilityFor(moneyLeft).bonus;
+  if (mode.id === "luxury-tax")
+    return teamStrength(roster) + chemistryBoost(roster, category) - luxuryTax(spentOn(roster));
   return teamStrength(roster) + chemistryBoost(roster, category);
 }
 
@@ -422,6 +440,12 @@ export function simulateMatchSeries(modeId: GameModeId, state: DraftState): Seri
     const user = expandPackageRoster(state, state.userRoster).roster;
     const cpu = expandPackageRoster(state, state.cpuRoster).roster;
     return simulateSeries(user, cpu, state.category, "pvp");
+  }
+  if (mode.id === "luxury-tax") {
+    const tax = luxuryTaxes(state);
+    return simulateSeries(state.userRoster, state.cpuRoster, state.category, "pvp", {
+      adjust: { user: -tax.user, cpu: -tax.cpu },
+    });
   }
   return simulateSeries(state.userRoster, state.cpuRoster, state.category, "pvp");
 }

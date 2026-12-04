@@ -1,4 +1,5 @@
 import { TRAIT_KIND, type XFactorState } from "@/domain/modes/xfactor";
+import { luxuryView } from "@/domain/modes/luxuryTax";
 import { drawFromPool } from "@/domain/players/categories";
 import { brainBid, brainHints, brainNomination } from "@/domain/cpu/cpuBrain";
 import { isMysteryDraft, withHints, type MysteryHints } from "@/domain/cpu/mysteryBrain";
@@ -115,6 +116,11 @@ export interface DraftState {
    * runner-up's bid. Winning against a pass costs $1 (or nothing on a $0 bid).
    */
   secondPrice?: boolean;
+  /**
+   * Luxury Tax (src/domain/modes/luxuryTax): budgets go to the hard cap, and
+   * every dollar past the soft cap costs team score at the end.
+   */
+  luxuryTax?: boolean;
   /**
    * Downhill: every bid must be lower than that side's last bid ($0 is always
    * allowed; passing doesn't count). Holds each side's last bid, null before
@@ -320,7 +326,11 @@ function normalizeAction(action: BidAction, budget: number): { passed: boolean; 
  */
 export function cpuActionFor(state: DraftState, difficulty: CpuDifficulty | undefined = state.difficulty): BidAction {
   if (!state.currentPlayer) return { passed: true };
-  const action = brainBid(state, difficulty);
+  // Luxury Tax: the CPU bids from the money it's willing to spend, not all it could.
+  const level = difficulty ?? "medium";
+  const action = state.luxuryTax
+    ? clampTo(brainBid(luxuryView(state, "cpu", level), difficulty), state.cpuBudget)
+    : brainBid(state, difficulty);
   if (action.passed) return action;
   // X-Factor: a likely buff makes a player worth a bit more, a likely nerf less.
   const trait = state.xfactor?.traits[state.currentPlayer.id];
@@ -329,6 +339,9 @@ export function cpuActionFor(state: DraftState, difficulty: CpuDifficulty | unde
   const factor = kind === "buff" ? 1 + trait.chance * 0.004 : kind === "nerf" ? 1 - trait.chance * 0.006 : 1;
   return { passed: false, amount: Math.max(0, Math.min(state.cpuBudget, Math.round(action.amount * factor))) };
 }
+
+const clampTo = (a: BidAction, most: number): BidAction =>
+  a.passed ? a : { passed: false, amount: Math.max(0, Math.min(most, a.amount)) };
 
 // The CPU game: the user's action against the CPU bidder.
 export function submitUserAction(state: DraftState, action: BidAction): DraftState {

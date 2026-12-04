@@ -29,6 +29,12 @@ test("an Open Book match is the standard draft, named Open Book (both GMs see th
   assert.equal(cpuModeOf(d), "open-book");
 });
 
+test("a Luxury Tax match: $50 each to the hard cap, $25 the money that counts, the tax rule on", () => {
+  const d = draft("luxury-tax");
+  assert.deepEqual([d.userBudget, d.cpuBudget, d.economyBudget, d.luxuryTax], [50, 50, 25, true]);
+  assert.equal(cpuModeOf(d), "luxury-tax");
+});
+
 test("a Downhill match starts with no cap on either side", () => {
   assert.deepEqual(draft("downhill").downhill, { user: null, cpu: null });
 });
@@ -51,6 +57,7 @@ test("no other mode carries Second Price's, Downhill's or Package Deal's rule", 
     if (m.id !== "second-price") assert.equal(d.secondPrice, undefined, `${m.id}: second price`);
     if (m.id !== "downhill") assert.equal(d.downhill, undefined, `${m.id}: downhill`);
     if (m.id !== "package-deal") assert.equal(d.packages, undefined, `${m.id}: pairs`);
+    if (m.id !== "luxury-tax") assert.equal(d.luxuryTax, undefined, `${m.id}: luxury tax`);
   }
 });
 

@@ -209,6 +209,15 @@ const ENTRIES: Omit<ModeInfo, "color">[] = [
     plays: EVERYWHERE,
   },
   {
+    id: "luxury-tax",
+    name: "Luxury Tax",
+    emoji: "💎",
+    href: "/luxury-tax",
+    tagline: "Spend past $25 up to $50 · every dollar over costs team score, more each time",
+    kind: "1v1",
+    plays: EVERYWHERE,
+  },
+  {
     id: "falling-price",
     name: "Falling Price",
     emoji: "⌛",

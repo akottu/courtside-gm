@@ -41,6 +41,7 @@ export const ARENA_MODES = [
   "xfactor",
   "second-price",
   "open-book",
+  "luxury-tax",
   "sealed-list",
   "package-deal",
   "falling-price",
@@ -113,6 +114,12 @@ function newDraft(mode: ArenaMode, poolId: string, seed: string): DraftState {
       break;
     case "second-price":
       s = { ...createModeDraft({ ...base, pool: drawPool(poolId) }), secondPrice: true };
+      break;
+    case "luxury-tax":
+      s = {
+        ...createModeDraft({ ...base, pool: drawPool(poolId), userBudget: 50, cpuBudget: 50, economyBudget: 25 }),
+        luxuryTax: true,
+      };
       break;
     case "downhill":
       s = { ...createModeDraft({ ...base, pool: drawPool(poolId) }), downhill: { user: null, cpu: null } };

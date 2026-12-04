@@ -26,6 +26,7 @@
  * (withSeed in src/domain/rng), so thinking never changes the real draft's draws, and
  * the same position always gets the same decision.
  */
+import { luxuryTaxes } from "@/domain/modes/luxuryTax";
 import { blacktopSpread, blacktopTeamStrength } from "@/domain/modes/blacktop";
 import { chemistryBoost } from "@/domain/draft/chemistry";
 import { normalizeDifficulty, type CpuDifficulty, type CpuTier } from "./cpu";
@@ -62,6 +63,7 @@ export const BRAIN_MODES = [
   "xfactor",
   "second-price",
   "open-book",
+  "luxury-tax",
   "sealed-list",
   "package-deal",
   "falling-price",
@@ -78,6 +80,7 @@ export function cpuModeOf(state: DraftState): BrainMode {
   if (rules === "full-gm") return "full-gm";
   if (state.allPay) return "sunk-cost";
   if (state.secondPrice) return "second-price";
+  if (state.luxuryTax) return "luxury-tax";
   if (state.downhill) return "downhill";
   if (state.nomination) return "nomination";
   if (state.xfactor) return "xfactor";
@@ -243,8 +246,13 @@ export function cpuWinChance(state: DraftState): number {
     user = expandPackageRoster(state, user).roster;
     cpu = expandPackageRoster(state, cpu).roster;
   }
+  // Luxury Tax: each side's tax comes off its team score.
+  const tax = state.luxuryTax ? luxuryTaxes(state) : { user: 0, cpu: 0 };
   const gap =
-    teamStrength(cpu) + chemistryBoost(cpu, state.category) - teamStrength(user) - chemistryBoost(user, state.category);
+    teamStrength(cpu) +
+    chemistryBoost(cpu, state.category) -
+    tax.cpu -
+    (teamStrength(user) + chemistryBoost(user, state.category) - tax.user);
   return luckWinProbability(gap, standardSpread(user, cpu));
 }
 

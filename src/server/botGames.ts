@@ -58,6 +58,7 @@ import { buildGameRecord, type NewGameRecord } from "@/domain/gameRecord";
 import { drawPool, getPool } from "@/domain/players/pools";
 import { pickRandomPool } from "@/domain/players/randomPool";
 import { random, withSeed } from "@/domain/rng";
+import { luxuryTaxes } from "@/domain/modes/luxuryTax";
 import { simulateSeries, teamStrength } from "@/domain/simulation/simulation";
 import type { Player } from "@/domain/types";
 
@@ -72,6 +73,7 @@ export const BOT_MODES = [
   "xfactor",
   "second-price",
   "open-book",
+  "luxury-tax",
   "package-deal",
   "falling-price",
   "downhill",
@@ -80,7 +82,15 @@ export const BOT_MODES = [
 ] as const;
 
 /** Modes the bots play through the CPU arena's draft (both sides are CPU brains there). */
-const ARENA_BOT_MODES = ["xfactor", "second-price", "open-book", "package-deal", "falling-price", "downhill"] as const;
+const ARENA_BOT_MODES = [
+  "xfactor",
+  "second-price",
+  "open-book",
+  "luxury-tax",
+  "package-deal",
+  "falling-price",
+  "downhill",
+] as const;
 type ArenaBotMode = (typeof ARENA_BOT_MODES)[number];
 const isArenaBotMode = (m: string): m is ArenaBotMode => (ARENA_BOT_MODES as readonly string[]).includes(m);
 export type BotMode = (typeof BOT_MODES)[number];
@@ -403,12 +413,15 @@ function playArenaBotGame(
         cpuRoster: expandPackageRoster(d, d.cpuRoster).roster,
       };
     }
+    const tax = mode === "luxury-tax" ? luxuryTaxes(d) : null;
     const series =
       mode === "xfactor"
         ? xfactorSeries(d, `bot-xf-${seed}`)
-        : simulateSeries(d.userRoster, d.cpuRoster, d.category, `bot-${mode}-${seed}`);
+        : simulateSeries(d.userRoster, d.cpuRoster, d.category, `bot-${mode}-${seed}`, {
+            ...(tax ? { adjust: { user: -tax.user, cpu: -tax.cpu } } : {}),
+          });
     const strength = (side: "userRoster" | "cpuRoster") =>
-      mode === "xfactor" ? modeStrength("xfactor", d[side], d.category) : standardStrength(d, side);
+      mode === "xfactor" || mode === "luxury-tax" ? modeStrength(mode, d[side], d.category) : standardStrength(d, side);
     const labels = [...rulesOf(d).slotLabels] as string[];
     return row(
       botId,

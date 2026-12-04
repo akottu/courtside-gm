@@ -29,6 +29,7 @@ describe("games/savedModes", () => {
     xfactor: true,
     "second-price": true,
     "open-book": true,
+    "luxury-tax": true,
     "sealed-list": true,
     "package-deal": true,
     "falling-price": true,

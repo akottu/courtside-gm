@@ -43,7 +43,9 @@ export const MODE_WEEK_MODES: GameMode[] = [
  * has started (or one already played). `from` must be a Thursday still to
  * come when the change ships.
  */
-export const MODE_WEEK_JOINERS: { from: string; modes: GameMode[] }[] = [{ from: "2026-12-17", modes: ["open-book"] }];
+export const MODE_WEEK_JOINERS: { from: string; modes: GameMode[] }[] = [
+  { from: "2026-12-17", modes: ["open-book", "luxury-tax"] },
+];
 
 /** The rotation as it stands in the week starting on this Thursday ("2026-12-17"). */
 export function modeWeekRotation(weekId: string): GameMode[] {

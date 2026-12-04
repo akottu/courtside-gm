@@ -28,6 +28,7 @@ export const POLL_MODES = [
   "cut",
   "second-price",
   "open-book",
+  "luxury-tax",
   "sealed-list",
   "package-deal",
   "falling-price",
@@ -39,7 +40,11 @@ export type PollMode = (typeof POLL_MODES)[number];
  * Modes added after the poll went live, and the first day they can come up.
  * A day's pair can't change once people have voted on it.
  */
-const ADDED: Partial<Record<PollMode, string>> = { downhill: "2026-11-27", "open-book": "2026-12-17" };
+const ADDED: Partial<Record<PollMode, string>> = {
+  downhill: "2026-11-27",
+  "open-book": "2026-12-17",
+  "luxury-tax": "2026-12-17",
+};
 
 export interface DailyPoll {
   /** The poll's key: its Eastern day, like "2026-11-26". */
