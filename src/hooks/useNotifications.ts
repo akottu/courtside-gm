@@ -1,5 +1,6 @@
 "use client";
 
+import { pollWhileVisible } from "./pollWhileVisible";
 import type { RealtimeChannel } from "@supabase/supabase-js";
 import { useCallback, useEffect, useState } from "react";
 import { useAuth } from "./AuthContext";
@@ -58,7 +59,7 @@ export function useNotifications() {
       return;
     }
     void refresh();
-    const poll = setInterval(() => void refresh(), 30_000);
+    const stopPolling = pollWhileVisible(() => void refresh(), 60_000);
 
     // Realtime: listen for new notifications
     let channel: RealtimeChannel | null = null;
@@ -78,7 +79,7 @@ export function useNotifications() {
     }
 
     return () => {
-      clearInterval(poll);
+      stopPolling();
       if (channel && supabase) void supabase.removeChannel(channel);
     };
   }, [user, refresh]);

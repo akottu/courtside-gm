@@ -1,5 +1,6 @@
 "use client";
 
+import { pollWhileVisible } from "./pollWhileVisible";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { groupOwing, type GroupLine, type GroupResults, type GroupState } from "@/domain/pvp/groupDraft";
 import { isUuid } from "@/domain/ids";
@@ -323,8 +324,7 @@ export function useGroup(
 
     // Guests: poll only (no Supabase realtime)
     if (isGuest) {
-      const poll = setInterval(() => void refresh(), 5_000);
-      return () => clearInterval(poll);
+      return pollWhileVisible(() => void refresh(), 5_000);
     }
 
     // Authenticated: realtime + fallback polling
@@ -348,9 +348,9 @@ export function useGroup(
     } catch {
       // Realtime failed — polling still works
     }
-    const poll = setInterval(() => void refresh(), 15_000);
+    const stopPolling = pollWhileVisible(() => void refresh(), 15_000);
     return () => {
-      clearInterval(poll);
+      stopPolling();
       if (channel) void client.removeChannel(channel);
     };
   }, [id, effectiveUserId, isGuest, refresh]);
@@ -396,8 +396,7 @@ export function useMyGroups(userId: string | null, { activeOnly = false }: { act
       return;
     }
     void refresh();
-    const t = setInterval(() => void refresh(), 30_000);
-    return () => clearInterval(t);
+    return pollWhileVisible(() => void refresh(), 30_000);
   }, [userId, refresh]);
 
   return { groups, refresh };

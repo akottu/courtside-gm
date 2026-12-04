@@ -1,5 +1,6 @@
 "use client";
 
+import { pollWhileVisible } from "@/hooks/pollWhileVisible";
 import Avatar from "@/components/ui/Avatar";
 import Icon from "@/components/ui/Icon";
 import PlayerSilhouette from "@/components/ui/PlayerSilhouette";
@@ -114,8 +115,7 @@ export default function FranchisePage() {
   useEffect(() => {
     if (loading) return;
     void load();
-    const poll = setInterval(() => void load(), 30_000);
-    return () => clearInterval(poll);
+    return pollWhileVisible(() => void load(), 30_000);
   }, [loading, load]);
 
   useEffect(() => {
