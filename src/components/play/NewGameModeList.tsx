@@ -2,7 +2,7 @@
 
 import Icon, { EmojiIcon } from "@/components/ui/Icon";
 import { KIND_ORDER, modesFor, type ModeInfo, type Opponent } from "@/domain/modes/catalog";
-import { loadStandings } from "@/hooks/useModeStandings";
+import { useLoadStandingsAhead } from "@/hooks/useModeStandings";
 
 /** Step 2 of a new game: the modes this opponent can play, under Heads up, Solo and Group. */
 export default function NewGameModeList({
@@ -18,6 +18,7 @@ export default function NewGameModeList({
   locked: (id: string) => boolean;
 }) {
   const modes = modesFor(opponent);
+  const ahead = useLoadStandingsAhead();
   return (
     <div className="flex flex-col gap-5">
       {KIND_ORDER.map((group) => {
@@ -31,7 +32,14 @@ export default function NewGameModeList({
             </p>
             <div className="grid gap-2 sm:grid-cols-2">
               {inGroup.map((m) => (
-                <ModeTile key={m.id} mode={m} on={m.id === value} locked={locked(m.id)} pick={() => onChange(m.id)} />
+                <ModeTile
+                  key={m.id}
+                  mode={m}
+                  on={m.id === value}
+                  locked={locked(m.id)}
+                  pick={() => onChange(m.id)}
+                  ahead={ahead}
+                />
               ))}
             </div>
           </div>
@@ -41,14 +49,26 @@ export default function NewGameModeList({
   );
 }
 
-function ModeTile({ mode, on, locked, pick }: { mode: ModeInfo; on: boolean; locked: boolean; pick: () => void }) {
+function ModeTile({
+  mode,
+  on,
+  locked,
+  pick,
+  ahead,
+}: {
+  mode: ModeInfo;
+  on: boolean;
+  locked: boolean;
+  pick: () => void;
+  ahead: (modeId: string) => void;
+}) {
   return (
     <button
       role="radio"
       aria-checked={on}
       onClick={pick}
       // Start loading its standings as the pointer arrives, so they're there on the tap.
-      onPointerEnter={() => void loadStandings(mode.id, true)}
+      onPointerEnter={() => ahead(mode.id)}
       className={`flex min-h-[64px] min-w-0 items-start gap-3 rounded-xl border px-3 py-2.5 text-left transition ${
         on ? "" : "border-neutral-800 bg-surface hover:border-neutral-600"
       }`}

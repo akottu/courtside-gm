@@ -132,6 +132,17 @@ export function serializeDraftHistory(history: HistoryEntry[]): SavedDraftRound[
   }));
 }
 
+/**
+ * A saved game's result as shown, winner first: the series ("4-2"), or for a
+ * one-game mode (Blacktop) that game's score ("21-14") rather than "1-0".
+ */
+export function shownResult(game: Pick<GameRecord, "series_result" | "series_log">): string {
+  const log = game.series_log ?? [];
+  if (log.length !== 1) return game.series_result;
+  const { user_score, cpu_score } = log[0];
+  return `${Math.max(user_score, cpu_score)}-${Math.min(user_score, cpu_score)}`;
+}
+
 export function serializeSeriesLog(series: SeriesResult): SavedSeriesGame[] {
   return series.games.map((g) => ({
     game: g.game,
