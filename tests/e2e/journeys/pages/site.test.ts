@@ -49,7 +49,7 @@ const HOUR = 60 * 60 * 1000;
 /** Opens / with the browser's clock `ahead` ms past the server's (the cached page was built now). */
 async function homeOpenedLater(ahead: number, what: string) {
   const jp = await visitorPage(browser());
-  await jp.page.clock.install({ time: new Date(Date.now() + ahead) });
+  await jp.page.clock.setSystemTime(new Date(Date.now() + ahead));
   await jp.page.goto(appUrl("/"));
   await jp.page.getByRole("heading", { level: 1, name: /Draft your squad\.\s*Outsmart the market\./ }).waitFor();
   await jp.page.waitForLoadState("networkidle");

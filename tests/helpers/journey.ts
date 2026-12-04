@@ -11,7 +11,7 @@
 import { randomUUID } from "node:crypto";
 import { after, before } from "node:test";
 import { createClient } from "@supabase/supabase-js";
-import { chromium, type Browser, type BrowserContext, type Page } from "playwright";
+import { chromium, type Browser, type BrowserContext, type Locator, type Page } from "playwright";
 import { uniqueTag, useLocalStack } from "./localSupabase";
 
 export const BASE_URL = (process.env.BASE_URL ?? "").replace(/\/$/, "");
@@ -60,6 +60,9 @@ async function freshPage(browser: Browser, { onboarded = true } = {}): Promise<J
     if (onboarded) localStorage.setItem("cgm-onboarded", "1");
   }, onboarded);
   const page = await context.newPage();
+  // The page's clock is a fake one from the first script on (it keeps the real pace), so a
+  // game can skip its pauses (waitSkippingPauses) without swapping clocks mid-session.
+  await page.clock.install();
   // next dev compiles a page on its first visit, which can take many seconds.
   page.setDefaultTimeout(60_000);
   const pageErrors: string[] = [];
@@ -109,6 +112,31 @@ export async function signedInPage(
   await jp.page.goto(`${appUrl("/")}#${fragment}`);
   await jp.page.getByRole("button", { name: "Account menu" }).waitFor({ state: "visible" });
   return { ...jp, player: { id: created.data.user.id, email } };
+}
+
+/** How long to look for the next thing to do before skipping the page's clock ahead. */
+const LOOK_MS = 250;
+/** How far one skip moves the page's clock: past one reveal, free transfer or game (1.1-3.2 s), never two. */
+const SKIP_MS = 1_000;
+
+/**
+ * Waits until `target` shows, for up to `stuckMs` of real time, and says whether it did.
+ * A game against the CPU pauses between steps on timers (each reveal, coin flip, free
+ * transfer, game of the series): while nothing shows, this skips the page's clock ahead
+ * past them instead of sitting through them. Only for screens where nobody else is
+ * moving: a head-to-head screen's countdowns would run out early.
+ */
+export async function waitSkippingPauses(page: Page, target: Locator, stuckMs: number): Promise<boolean> {
+  const stuckAt = Date.now() + stuckMs;
+  while (Date.now() < stuckAt) {
+    try {
+      await target.first().waitFor({ state: "visible", timeout: LOOK_MS });
+      return true;
+    } catch {
+      await page.clock.fastForward(SKIP_MS);
+    }
+  }
+  return false;
 }
 
 /** Throws if the page has had an uncaught error. Call at the end of each step that matters. */

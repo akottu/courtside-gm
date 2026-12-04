@@ -9,7 +9,14 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { appUrl, assertNoPageErrors, useBrowser, visitorPage, type JourneyPage } from "../../../helpers/journey";
+import {
+  appUrl,
+  assertNoPageErrors,
+  useBrowser,
+  visitorPage,
+  waitSkippingPauses,
+  type JourneyPage,
+} from "../../../helpers/journey";
 
 const browser = useBrowser();
 /** Longest a draft plus a season may take. */
@@ -45,7 +52,7 @@ async function playSeason(jp: JourneyPage): Promise<{ headline: string; series: 
   let series = 0;
   const deadline = Date.now() + SEASON_TIMEOUT_MS;
   while (Date.now() < deadline) {
-    await anything.first().waitFor({ state: "visible", timeout: 30_000 });
+    if (!(await waitSkippingPauses(page, anything, 30_000))) throw new Error("Story Mode: nothing to do for 30s.");
     assertNoPageErrors(jp, "Story Mode");
     if (await over.isVisible().catch(() => false)) {
       return { headline: (await over.innerText()).trim(), series };
