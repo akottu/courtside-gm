@@ -21,7 +21,7 @@ test("a signed-in player who has opened Bidding War plays it to its result, rais
   );
   const game = await assertSavedAsShown(g, { mode: "bidding-war", category: "modern-day" });
   assert.equal(game.user_roster.length, 5);
-  assert.ok(g.played.raises > 0, "raised in the auctions");
+  assert.ok(g.played.raises > 0, `raised in the auctions (raise buttons read: ${g.played.raiseLabels.join(" | ")})`);
   await g.jp.context.close();
 });
 

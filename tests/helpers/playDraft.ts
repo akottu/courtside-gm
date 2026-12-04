@@ -40,8 +40,9 @@ export interface PlayedGame {
   sealedListLockedIn: boolean;
   /** Steal: players taken off the CPU. */
   steals: number;
-  /** Bidding War: dollars raised. */
+  /** Bidding War: dollars raised, and what the first few raise buttons said (to explain a run with none). */
   raises: number;
+  raiseLabels: string[];
 }
 
 /** The number a pad bid should be: a third of what may be spent ($1 at least, $0 when nothing is left). */
@@ -83,6 +84,7 @@ export async function playToResult(jp: JourneyPage, label: string): Promise<Play
     sealedListLockedIn: false,
     steals: 0,
     raises: 0,
+    raiseLabels: [],
   };
   const deadline = Date.now() + GAME_TIMEOUT_MS;
   const anything = result
@@ -149,8 +151,9 @@ export async function playToResult(jp: JourneyPage, label: string): Promise<Play
     if (await visible(dropButton)) {
       // Bidding War: raise up to $4 on each player, then drop out. The CPU can
       // answer between our check and the click; the loop reads the new state.
-      const label = (await raiseButton.innerText().catch(() => "")) || "";
-      const next = Number(label.replace(/\D/g, ""));
+      const label = (await raiseButton.innerText().catch((e: Error) => `(${e.message.split("\n")[0]})`)) || "";
+      if (played.raiseLabels.length < 3) played.raiseLabels.push(label);
+      const next = Number(label.match(/\$(\d+)/)?.[1] ?? 0);
       const raise = next > 0 && next <= 4 && (await raiseButton.isEnabled().catch(() => false));
       await (raise ? raiseButton : dropButton).click({ timeout: 2_000 }).catch(() => {
         // The turn passed to the CPU (or the auction ended) before the click; nothing to do.
