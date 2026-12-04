@@ -120,6 +120,16 @@ export const CPU_SKILL: Record<string, SkillTable> = {
     "hall-of-fame": 0.693,
     legend: 1,
   },
+  // Bidding War: Standard's levels until its own arena tuning.
+  "bidding-war": {
+    rookie: 0,
+    pro: 0.211,
+    starter: 0.352,
+    "all-star": 0.461,
+    superstar: 0.605,
+    "hall-of-fame": 0.693,
+    legend: 1,
+  },
   // Luxury Tax: Standard's levels (each level's reach past the cap is in src/domain/modes/luxuryTax).
   "luxury-tax": {
     rookie: 0,

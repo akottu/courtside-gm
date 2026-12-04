@@ -38,6 +38,7 @@ const GATED: { path: string; id: string }[] = [
   { path: "/open-book", id: "open-book" },
   { path: "/luxury-tax", id: "luxury-tax" },
   { path: "/steal", id: "steal" },
+  { path: "/bidding-war", id: "bidding-war" },
   { path: "/sealed-list", id: "sealed-list" },
   { path: "/falling-price", id: "falling-price" },
   { path: "/the-cut", id: "group-gauntlet" },

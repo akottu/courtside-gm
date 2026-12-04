@@ -1,5 +1,6 @@
 import { TRAIT_KIND, type XFactorState } from "@/domain/modes/xfactor";
 import { luxuryView } from "@/domain/modes/luxuryTax";
+import type { WarState } from "@/domain/modes/biddingWar";
 import { STEAL_CPU_BAR, stealPrice, type StealOffer, type StealState } from "@/domain/modes/steal";
 import { drawFromPool } from "@/domain/players/categories";
 import { brainBid, brainHints, brainNomination } from "@/domain/cpu/cpuBrain";
@@ -134,6 +135,8 @@ export interface DraftState {
   luxuryTax?: boolean;
   /** Steal (src/domain/modes/steal): steals left, the one on offer and the last one made. */
   steal?: StealState;
+  /** Bidding War (src/domain/modes/biddingWar): the open auction for the player up, null between players. */
+  war?: WarState | null;
   /**
    * Downhill: every bid must be lower than that side's last bid ($0 is always
    * allowed; passing doesn't count). Holds each side's last bid, null before

@@ -8,7 +8,7 @@ select m.mode, t.tier, t.rating
 from (values
   ('standard'), ('blacktop'), ('full-gm'), ('deficit'), ('mystery'), ('nomination'), ('sunk-cost'),
   ('xfactor'), ('second-price'), ('package-deal'), ('falling-price'), ('downhill'), ('solo-gauntlet'),
-  ('open-book'), ('luxury-tax'), ('steal')
+  ('open-book'), ('luxury-tax'), ('steal'), ('bidding-war')
 ) as m(mode)
 cross join (values
   ('rookie', 300), ('pro', 600), ('starter', 900), ('all-star', 1200),

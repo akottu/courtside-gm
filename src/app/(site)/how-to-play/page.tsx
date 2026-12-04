@@ -32,6 +32,11 @@ const MODES: [string, string, string][] = [
   ["Luxury Tax", "/luxury-tax", "Spend past $25, up to $50, but every dollar over costs team score."],
   ["Steal", "/steal", "Twice a draft, take a player the other side just won by paying his price plus half."],
   [
+    "Bidding War",
+    "/bidding-war",
+    "No blind bids: you and the CPU raise $1 at a time on a short clock until one drops out.",
+  ],
+  [
     "Sealed List",
     "/sealed-list",
     "A group game: everyone hands in a bid on every player, then everyone plays everyone.",

@@ -34,6 +34,7 @@ const RATED: Record<string, string> = {
   "open-book": "open-book",
   "luxury-tax": "luxury-tax",
   steal: "steal",
+  "bidding-war": "bidding-war",
   "package-deal": "package-deal",
   "falling-price": "falling-price",
   downhill: "downhill",

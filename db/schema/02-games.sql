@@ -42,7 +42,7 @@ alter table public.games add constraint games_mode_valid check (mode in (
   'cpu', 'pvp_async', 'pvp_live',
   'blacktop', 'full-gm', 'gauntlet', 'playoff-run', 'career', 'mystery', 'deficit', 'nomination', 'sunk-cost',
   'xfactor', 'second-price', 'sealed-list', 'package-deal', 'falling-price', 'downhill',
-  'open-book', 'luxury-tax', 'steal'
+  'open-book', 'luxury-tax', 'steal', 'bidding-war'
 ));
 
 create index if not exists games_user_played_at_idx on public.games (user_id, played_at desc);

@@ -279,8 +279,10 @@ export const GROUP_RATED_MODES = [
   { id: "sealed-list", name: "Sealed List", short: "Sealed", emoji: "📝", color: GROUP_MODE_COLOR },
 ] as const;
 
-/** Modes played only against the CPU (none now: Falling Price is played live head-to-head too). */
-export const CPU_RATED_MODES: readonly { id: string; name: string; short: string; emoji: string; color: string }[] = [];
+/** Modes played only against the CPU: Bidding War's open auction needs a bidder who answers at once. */
+export const CPU_RATED_MODES: readonly { id: string; name: string; short: string; emoji: string; color: string }[] = [
+  { id: "bidding-war", name: "Bidding War", short: "Bid War", emoji: "🔨", color: ALT_MODE_COLOR },
+];
 
 /** Solo modes with their own rating: Gauntlet's rounds against each CPU level, and the daily Beat the Number and Rescue Job. */
 export const SOLO_RATED_MODES = [
