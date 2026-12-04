@@ -53,6 +53,40 @@ function filled(roster: Roster): RosterEntry[] {
   return roster.filter((e): e is RosterEntry => e !== null);
 }
 
+/**
+ * Seats a partial roster (a draft that ended short) for the least total
+ * penalty, choosing among every slot, not only the first ones. Ties keep the
+ * first seating found. At most 5·4·3·2 seatings, so brute force is fine.
+ */
+function seatPartial(entries: RosterEntry[], size: number, penalty: DraftRules["penalty"]): Roster {
+  let best: number[] = [];
+  let bestPenalty = Infinity;
+  const seats: number[] = [];
+  const used = new Set<number>();
+  const search = (i: number, total: number) => {
+    if (total >= bestPenalty) return;
+    if (i === entries.length) {
+      best = [...seats];
+      bestPenalty = total;
+      return;
+    }
+    for (let slot = 0; slot < size; slot++) {
+      if (used.has(slot)) continue;
+      used.add(slot);
+      seats.push(slot);
+      search(i + 1, total + penalty(entries[i].player.positions, slot));
+      seats.pop();
+      used.delete(slot);
+    }
+  };
+  search(0, 0);
+  const next: Roster = Array(size).fill(null);
+  entries.forEach((entry, i) => {
+    next[best[i]] = entry;
+  });
+  return next;
+}
+
 const STANDARD: DraftRules = {
   id: "standard",
   rosterSize: ROSTER_SIZE,
@@ -62,6 +96,7 @@ const STANDARD: DraftRules = {
   reoptimize(roster) {
     const entries = filled(roster);
     if (entries.length <= 1) return roster;
+    if (entries.length < ROSTER_SIZE) return seatPartial(entries, ROSTER_SIZE, penaltyForSlot);
     // optimalAssignment returns player index → slot.
     const playerToSlot = optimalAssignment(entries.map((e) => ({ positions: e.player.positions })));
     const next: Roster = roster.map(() => null);
@@ -81,6 +116,7 @@ const BLACKTOP: DraftRules = {
   reoptimize(roster) {
     const entries = filled(roster);
     if (entries.length <= 1) return roster;
+    if (entries.length < BLACKTOP_ROSTER_SIZE) return seatPartial(entries, BLACKTOP_ROSTER_SIZE, blacktopPenalty);
     // optimalBlacktopAssignment returns slot → player index.
     return placeBySlot(
       BLACKTOP_ROSTER_SIZE,

@@ -174,9 +174,9 @@ export function normalQuantile(p: number): number {
     x =
       ((((((a[0] * t + a[1]) * t + a[2]) * t + a[3]) * t + a[4]) * t + a[5]) * r) /
       (((((b[0] * t + b[1]) * t + b[2]) * t + b[3]) * t + b[4]) * t + 1);
-    return p < 0.5 ? x : -x;
   }
-  return p < 0.5 ? -x : x;
+  // Both branches give the lower-tail value for q, so flip it for the upper half.
+  return p < 0.5 ? x : -x;
 }
 
 /** A key for this draft that stays the same all draft long. */

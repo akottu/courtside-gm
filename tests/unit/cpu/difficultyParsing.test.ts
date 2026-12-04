@@ -25,12 +25,8 @@ test("an unknown, wrongly cased or padded id gives the fallback", () => {
   }
 });
 
-test(
-  "the old ids easy, medium and hard are read as Pro, Starter and All-NBA, not the fallback",
-  { todo: "violations.md: CPU comment vs code (parseDifficulty doesn't map old ids while cpuSeatTier does)" },
-  () => {
-    assert.equal(normalizeDifficulty(parseDifficulty("easy", "legend")), "pro");
-    assert.equal(normalizeDifficulty(parseDifficulty("medium", "legend")), "starter");
-    assert.equal(normalizeDifficulty(parseDifficulty("hard", "rookie")), "superstar");
-  },
-);
+test("the old ids easy, medium and hard are read as Pro, Starter and All-NBA, not the fallback", () => {
+  assert.equal(normalizeDifficulty(parseDifficulty("easy", "legend")), "pro");
+  assert.equal(normalizeDifficulty(parseDifficulty("medium", "legend")), "starter");
+  assert.equal(normalizeDifficulty(parseDifficulty("hard", "rookie")), "superstar");
+});

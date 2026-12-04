@@ -53,11 +53,14 @@ export const groupDrafts: Golden<Job> = {
 // 4b03aa0, 51a3c78 and the pool commits after) changes all 8 pools' drafts. No rule
 // change: checked per pool, the merged code on the old pool data gives the old digests.
 // All drafts: e19737a6…1dd661449.
+// Dec 4 2026: close teams' series odds now follow the luck curve instead of ~0.54
+// for the side with home court (luckyStrengths), so bracket series change. Only that:
+// with the old luckyStrengths the old digests come back. All drafts: 5a161937…50cf8ac3.
 export const GROUP_DRAFT_DIGESTS = [
-  "a9de9a3669fffd5efc5a0c44f5e2f56cb2c7fba5a2530cb9db9346b70873e5b7",
-  "3161f75f489566d4eceb36e5bfca641dd08e7b40d8b038b0e4955f5e532a21bd",
-  "1c29d706cba3d79c68590fc2a5009e633d5eb9c0639a686eb5ee97d96b23005e",
-  "f63ece33a077521439050d0ab868399ebbd12e194c2c7f06ea8ebaa97d14cde0",
+  "53e8db601eaa0ca9e1f63edfb166f8677c289212bf2e8276338f4279da268d40",
+  "f13fd5ad07b64c6375d3b57ee0e08d2fe74a2b268412e95ab8658d215214ff1c",
+  "090d5ec54d103a8ac448749e52803518184a756e8e4c7e9e0b0ec8968e47204e",
+  "ffc45406e8a01056ae94267dd550311661a2d548cf6d80dd32b3c1038c001e8e",
 ];
 
 if (require.main === module) goldenMain(groupDrafts, "group drafts");
