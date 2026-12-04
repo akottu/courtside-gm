@@ -22,6 +22,8 @@ import {
 } from "../../helpers/matchApi";
 import { openModes } from "../../helpers/modes";
 import { addGames } from "../../helpers/adminCronApi";
+import { manyGroups } from "../../helpers/groupApi";
+import { MAX_WAITING_GAMES } from "@/domain/pvp/pvp";
 
 const { admin } = useLocalStack();
 watchRequests();
@@ -129,11 +131,21 @@ describe('POST /api/match { op: "create" }', { concurrency: true }, () => {
     ]);
   });
 
-  test("a player with 19 open matches can still open one more", async () => {
+  test(`a player hosting ${MAX_WAITING_GAMES - 1} games still waiting for players can open one more`, async () => {
     const host = await newSignedInPlayer();
-    await manyMatches(host.id, 19, "active");
+    await manyMatches(host.id, MAX_WAITING_GAMES - 1, "waiting");
     assert.equal((await create({ category: OPEN_POOL, format: "rounds" }, host)).status, 200);
-    assert.equal((await matchesHostedBy(host.id)).length, 20);
+    assert.equal((await matchesHostedBy(host.id)).length, MAX_WAITING_GAMES);
+  });
+
+  test("games under way and games the player joined don't count toward the limit", async () => {
+    const host = await newSignedInPlayer();
+    const other = await newSignedInPlayer();
+    await manyMatches(host.id, MAX_WAITING_GAMES, "active");
+    await manyMatches(other.id, MAX_WAITING_GAMES, "active");
+    await admin.from("matches").update({ guest_id: host.id }).eq("host_id", other.id);
+    assert.equal((await create({ category: OPEN_POOL, format: "rounds" }, host)).status, 200);
+    assert.equal((await matchesHostedBy(host.id)).filter((m) => m.status === "waiting").length, 1);
   });
 
   test("finished and cancelled matches don't count toward the open-match limit", async () => {
@@ -192,14 +204,25 @@ describe('POST /api/match { op: "create" }', { concurrency: true }, () => {
     assert.deepEqual(await matchesHostedBy(host.id), []);
   });
 
-  test("a player with 20 open matches can't open another (400)", async () => {
+  test(`a player hosting ${MAX_WAITING_GAMES} waiting games can't open another (400) until one goes`, async () => {
     const host = await newSignedInPlayer();
-    await manyMatches(host.id, 10, "waiting");
-    await manyMatches(host.id, 10, "active");
-    const { status, error } = await errorOf(await create({ category: OPEN_POOL, format: "rounds" }, host));
-    assert.equal(status, 400);
-    assert.match(error, /20 open matches/);
-    assert.equal((await matchesHostedBy(host.id)).length, 20);
+    await manyMatches(host.id, MAX_WAITING_GAMES, "waiting");
+    assert.deepEqual(await errorOf(await create({ category: OPEN_POOL, format: "rounds" }, host)), {
+      status: 400,
+      error: `You have ${MAX_WAITING_GAMES} games waiting for players. Cancel one to open another.`,
+    });
+    assert.equal((await matchesHostedBy(host.id)).length, MAX_WAITING_GAMES);
+    const [first] = await matchesHostedBy(host.id);
+    await admin.from("matches").update({ status: "cancelled" }).eq("id", first.id);
+    assert.equal((await create({ category: OPEN_POOL, format: "rounds" }, host)).status, 200);
+  });
+
+  test("waiting group lobbies the player hosts count toward the same limit (400)", async () => {
+    const host = await newSignedInPlayer();
+    await manyMatches(host.id, MAX_WAITING_GAMES - 4, "waiting");
+    await manyGroups(host.id, 4, "waiting");
+    assert.equal((await errorOf(await create({ category: OPEN_POOL, format: "rounds" }, host))).status, 400);
+    assert.equal((await matchesHostedBy(host.id)).length, MAX_WAITING_GAMES - 4);
   });
 
   test("a sealed-list match in a round-by-round-only mode is refused (400)", async () => {
