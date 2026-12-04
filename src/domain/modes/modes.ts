@@ -241,10 +241,11 @@ export const GROUP_RATED_MODES = [
 /** Modes played only against the CPU (none now: Falling Price is played live head-to-head too). */
 export const CPU_RATED_MODES: readonly { id: string; name: string; short: string; emoji: string; color: string }[] = [];
 
-/** Solo modes with their own rating: Gauntlet's rounds against each CPU level, and Beat the Number's daily puzzle. */
+/** Solo modes with their own rating: Gauntlet's rounds against each CPU level, and the daily Beat the Number and Rescue Job. */
 export const SOLO_RATED_MODES = [
   { id: "solo-gauntlet", name: "Gauntlet", short: "Gauntlet", emoji: "🔥", color: SOLO_MODE_COLOR },
   { id: "beat-the-number", name: "Beat the Number", short: "Beat #", emoji: "⛳", color: SOLO_MODE_COLOR },
+  { id: "rescue-job", name: "Rescue Job", short: "Rescue", emoji: "🛟", color: SOLO_MODE_COLOR },
 ] as const;
 
 /** Puzzles with a rating (src/domain/modes/perfectPuzzles, dailyRatings): you against each day's puzzle. */

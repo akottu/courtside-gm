@@ -155,6 +155,15 @@ const ENTRIES: Omit<ModeInfo, "color">[] = [
     plays: ["Solo"],
   },
   {
+    id: "rescue-job",
+    name: "Rescue Job",
+    emoji: "🛟",
+    href: "/rescue-job",
+    tagline: "Take over a bad draft halfway · weak players, a few dollars · win the series",
+    kind: "Solo",
+    plays: ["Solo"],
+  },
+  {
     id: "playoff-run",
     name: "Playoff Run",
     emoji: "🏆",

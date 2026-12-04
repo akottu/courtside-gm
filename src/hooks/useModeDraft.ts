@@ -9,8 +9,24 @@ import {
   nominate as nominatePlayer,
   placeUserPick,
   submitUserAction,
+  type BidAction,
   type DraftState,
 } from "@/domain/draft/draft";
+
+/**
+ * How a draft takes a step: your bid or pass against the CPU's, and each step
+ * that needs no one. A mode that seeds every step itself (Rescue Job, so the
+ * server can replay it) passes its own; it must be a stable object.
+ */
+export interface DraftSteps {
+  act: (draft: DraftState, action: BidAction) => DraftState;
+  advance: (draft: DraftState) => DraftState;
+}
+
+const SHARED_STEPS: DraftSteps = {
+  act: submitUserAction,
+  advance: (d) => (d.phase === "auto-awarding" ? awardNextFreePlayer(d) : advanceAfterReveal(d)),
+};
 
 // Same pacing as the standard draft page (app/draft/page.tsx).
 const REVEAL_MS = 1700;
@@ -24,16 +40,19 @@ const CPU_NOMINATE_MS = 1100;
  * win/loss sounds, and the automatic $0 bid once you're out of money.
  * Pair it with <DraftBoard>.
  */
-export function useModeDraft(initial: DraftState | null | (() => DraftState | null)) {
+export function useModeDraft(initial: DraftState | null | (() => DraftState | null), steps: DraftSteps = SHARED_STEPS) {
   const [draft, setDraft] = useState<DraftState | null>(initial);
 
-  const bid = useCallback((amount: number) => {
-    setDraft((d) => (d ? submitUserAction(d, { passed: false, amount }) : d));
-  }, []);
+  const bid = useCallback(
+    (amount: number) => {
+      setDraft((d) => (d ? steps.act(d, { passed: false, amount }) : d));
+    },
+    [steps],
+  );
 
   const pass = useCallback(() => {
-    setDraft((d) => (d ? submitUserAction(d, { passed: true }) : d));
-  }, []);
+    setDraft((d) => (d ? steps.act(d, { passed: true }) : d));
+  }, [steps]);
 
   const place = useCallback((slotIndex: number) => {
     setDraft((d) => (d ? placeUserPick(d, slotIndex) : d));
@@ -65,17 +84,17 @@ export function useModeDraft(initial: DraftState | null | (() => DraftState | nu
     if (reveal.winner === "user") import("@/components/ui/sounds").then((s) => s.playBidWin()).catch(() => {});
     else if (reveal.winner === "cpu") import("@/components/ui/sounds").then((s) => s.playBidLoss()).catch(() => {});
     const t = setTimeout(
-      () => setDraft((d) => (d ? advanceAfterReveal(d) : d)),
+      () => setDraft((d) => (d?.phase === "revealing" ? steps.advance(d) : d)),
       reveal.coinFlip ? COIN_FLIP_MS : REVEAL_MS,
     );
     return () => clearTimeout(t);
-  }, [phase, reveal]);
+  }, [phase, reveal, steps]);
 
   useEffect(() => {
     if (phase !== "auto-awarding") return;
-    const t = setTimeout(() => setDraft((d) => (d ? awardNextFreePlayer(d) : d)), FREE_AWARD_MS);
+    const t = setTimeout(() => setDraft((d) => (d?.phase === "auto-awarding" ? steps.advance(d) : d)), FREE_AWARD_MS);
     return () => clearTimeout(t);
-  }, [phase, autoAward]);
+  }, [phase, autoAward, steps]);
 
   // Out of money: no choice to make, so bid $0 automatically (an uncontested
   // player can still be won for free).

@@ -30,6 +30,7 @@ describe("schema/securityRules", () => {
    */
   const VISITORS_MAY_RUN: Record<string, string> = {
     "get_beat_number_board(text,integer)": "03-ratings: Beat the Number, each player's try at the day's puzzle",
+    "get_rescue_job_board(text,integer)": "03-ratings: Rescue Job, each player's try at the day's rescue",
     "find_by_code(text)": "05-groups: a join code → the waiting group or head-to-head match it belongs to",
     "get_challenge_leaderboard(text,integer)": "02-games: weekly challenge, each player's best run of the week",
     "get_leaderboard(integer,integer)": "02-games: classic leaderboard, net wins against the CPU",
