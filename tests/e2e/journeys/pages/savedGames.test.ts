@@ -7,7 +7,7 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { localProfileNamed } from "../../../helpers/localSupabase";
+import { localProfileNamed, uniqueTag } from "../../../helpers/localSupabase";
 import { appUrl, assertNoPageErrors, signedInPage, useBrowser, visitorPage } from "../../../helpers/journey";
 import {
   challengeBy,
@@ -24,7 +24,7 @@ import {
 const browser = useBrowser();
 
 test("/game/<id> shows its owner their saved result, their lineup and Run it back", async () => {
-  const jp = await signedInPage(browser(), "Saver GM");
+  const jp = await signedInPage(browser(), `${uniqueTag()} Saver GM`);
   const id = await savedGameOf(playerId(jp));
   await jp.page.goto(appUrl(`/game/${id}`));
   await jp.page.getByText(/^YOU WIN THE SERIES 4-2!?$/).waitFor();

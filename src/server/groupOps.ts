@@ -273,7 +273,6 @@ export async function handleGroup(
       if (body.mode !== "gauntlet" && body.mode !== "sealed-list")
         throw new HttpError(400, "Only The Cut and Sealed List have Online lobbies.");
       const mode: GroupMode = body.mode;
-      if (!trusted) await requireModeOpen(db, userId, mode === "gauntlet" ? "group-gauntlet" : "sealed-list");
       const { data: open } = await db
         .from("group_matches")
         .select("id")
@@ -303,7 +302,8 @@ export async function handleGroup(
           // Filled up a moment ago; try the next one.
         }
       }
-      // None open: this player opens the next one.
+      // None open: this player opens the next one. Only the host needs the mode open.
+      if (!trusted) await requireModeOpen(db, userId, mode === "gauntlet" ? "group-gauntlet" : "sealed-list");
       const created = await openOnlineLobby(db, mode, userId);
       return lobbyStatus(db, userId, created);
     }

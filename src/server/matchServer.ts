@@ -608,9 +608,9 @@ export async function handleMatch(
 
     case "quick": {
       // Online: join the oldest open public game of this mode and pace;
-      // otherwise open one. The pool is always random.
+      // otherwise open one. The pool is always random. Only the host needs the
+      // mode open: anyone may join, and opening one (create) checks it.
       const mode = modeOf(body.mode);
-      if (!isBot(userId)) await requireModeOpen(db, userId, mode.id);
       const format = body.format === "live" || LIVE_ONLY_MODES.includes(mode.id) ? "live" : "rounds";
       const since = new Date(Date.now() - (format === "live" ? LIVE_LOBBY_MS : ASYNC_LOBBY_MS)).toISOString();
       let q = db

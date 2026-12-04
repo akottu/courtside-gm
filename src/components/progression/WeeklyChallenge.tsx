@@ -14,6 +14,7 @@ import Link from "next/link";
 import ChallengeStandings from "./ChallengeStandings";
 import UnrankedRow from "./UnrankedRow";
 import { useAuth } from "@/hooks/AuthContext";
+import { useMounted } from "@/hooks/useMounted";
 import { currentChallenge, previousChallenge, timeLeft } from "@/domain/progression/weeklyChallenge";
 import { CHALLENGE_PRIZES } from "@/domain/progression/coins";
 import Coins from "@/components/ui/Coins";
@@ -60,6 +61,8 @@ export default function WeeklyChallenge({
     if (!expanded) setTab("this");
   }, [expanded]);
   const [now, setNow] = useState(() => new Date());
+  // The time left waits for the browser: the cached page may be from an earlier hour.
+  const mounted = useMounted();
 
   const thisWeek = useMemo(() => currentChallenge(now), [now]);
   const lastWeek = useMemo(() => previousChallenge(now), [now]);
@@ -131,7 +134,7 @@ export default function WeeklyChallenge({
             </>
           ) : (
             <>
-              <Icon name="schedule" /> {timeLeft(thisWeek.endsAt, now)}
+              <Icon name="schedule" /> {mounted ? timeLeft(thisWeek.endsAt, now) : null}
             </>
           )}
         </span>

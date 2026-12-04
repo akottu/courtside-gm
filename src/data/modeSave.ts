@@ -5,13 +5,13 @@
  * everything through the standard 5v5 buildGameRecord.
  *
  * The row still lands in public.games with mode = 'blacktop' | 'full-gm' etc.,
- * and counts toward coins, activity feed, draft tickers, and profiles.
+ * and counts toward coins, activity feed, draft tickers, and profiles. The
+ * server saves it (src/app/api/games), refusing a mode the player hasn't opened.
  */
-import type { SupabaseClient } from "@supabase/supabase-js";
+import { postAsUser } from "./getAccessToken";
 import type { GameMode, ModeRosterSlot } from "@/domain/modes/modeRecord";
 
 export interface ModeSaveParams {
-  userId: string;
   mode: GameMode;
   category: string;
   userRoster: ModeRosterSlot[];
@@ -28,9 +28,8 @@ export interface ModeSaveParams {
 
 export type ModeSaveResult = { ok: true; id: string } | { ok: false; error: string };
 
-export async function saveModeGame(client: SupabaseClient, params: ModeSaveParams): Promise<ModeSaveResult> {
+export async function saveModeGame(params: ModeSaveParams): Promise<ModeSaveResult> {
   const row: Record<string, unknown> = {
-    user_id: params.userId,
     mode: params.mode,
     category: params.category,
     user_roster: params.userRoster,
@@ -45,14 +44,6 @@ export async function saveModeGame(client: SupabaseClient, params: ModeSaveParam
     recap_source: null,
   };
   if (params.startBudget !== undefined) row.start_budget = params.startBudget;
-
-  let { data, error } = await client.from("games").insert(row).select("id").single();
-  // Before db/schema/02-games.sql has run the column doesn't exist; save without it.
-  if (error && "start_budget" in row && /start_budget/.test(error.message)) {
-    delete row.start_budget;
-    ({ data, error } = await client.from("games").insert(row).select("id").single());
-  }
-
-  if (error || !data) return { ok: false, error: error?.message ?? "No data returned" };
-  return { ok: true, id: data.id };
+  const res = await postAsUser<{ id: string }>("/api/games", row);
+  return res.ok ? { ok: true, id: res.id } : { ok: false, error: res.error };
 }

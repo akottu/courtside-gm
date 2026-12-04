@@ -1,5 +1,7 @@
 // Claiming a win from an opponent who abandoned a head-to-head match
-// (canClaimForfeit, src/domain/pvp/pvp.ts): 72 hours without their move.
+// (canClaimForfeit, src/domain/pvp/pvp.ts): 72 hours without their move. When both
+// owe a move, the first player back after the 72 hours may claim (decided 2026-12-03):
+// otherwise a match where neither moves could never be ended.
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { afterBidPatch } from "@/domain/pvp/pvpEngine";
@@ -29,10 +31,18 @@ test("the player who owes the move can't claim, however long it's been", () => {
   assert.equal(canClaimForfeit(guestOwes("forfeit-late-one", 200), GUEST, NOW), false);
 });
 
-test("when both sides owe a bid, neither can claim", () => {
-  const m = { ...activeMatch("forfeit-both"), last_move_at: new Date(NOW - 100 * HOUR_MS).toISOString() };
+test("when both sides owe a bid and 72 hours have passed, either player (the first back) can claim", () => {
+  const m = { ...activeMatch("forfeit-both"), last_move_at: new Date(NOW - 72 * HOUR_MS).toISOString() };
+
+  assert.equal(canClaimForfeit(m, HOST, NOW), true);
+  assert.equal(canClaimForfeit(m, GUEST, NOW), true);
+});
+
+test("when both sides owe a bid, nobody can claim before 72 hours", () => {
+  const m = { ...activeMatch("forfeit-both-early"), last_move_at: new Date(NOW - 72 * HOUR_MS + 60_000).toISOString() };
 
   assert.equal(canClaimForfeit(m, HOST, NOW), false);
+  assert.equal(canClaimForfeit(m, GUEST, NOW), false);
 });
 
 test("a finished match, or someone not in it, can't claim", () => {

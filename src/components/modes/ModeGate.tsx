@@ -5,21 +5,17 @@ import { useSearchParams } from "next/navigation";
 import CenteredMessage from "@/components/ui/CenteredMessage";
 import { useModeStatuses } from "@/hooks/useModeStatuses";
 import { openModeWeek } from "@/domain/progression/modeOfTheWeek";
+import { poolOpensMode } from "@/domain/progression/modeUnlocks";
 import ModeUnlockActions from "./ModeUnlockActions";
 
 /**
  * Wraps a mode's page: a signed-in player who hasn't opened the mode sees how
  * to (src/domain/progression/modeUnlocks) instead of the game. Signed-out
  * visitors can try any mode. A pool that is always played in this mode
- * (`openForPools`, as ?category=) opens it regardless, and so does this
+ * (`poolOpensMode`, as ?category=) opens it regardless, and so does this
  * week's Mode of the Week (?week=), which is free to everyone.
  */
-export default function ModeGate(props: {
-  mode: string;
-  fullScreen?: boolean;
-  openForPools?: string[];
-  children: React.ReactNode;
-}) {
+export default function ModeGate(props: { mode: string; fullScreen?: boolean; children: React.ReactNode }) {
   return (
     <Suspense fallback={<CenteredMessage busy fullScreen={props.fullScreen ?? true} title="Loading…" />}>
       <ModeGateInner {...props} />
@@ -30,18 +26,16 @@ export default function ModeGate(props: {
 function ModeGateInner({
   mode,
   fullScreen = true,
-  openForPools,
   children,
 }: {
   mode: string;
   fullScreen?: boolean;
-  openForPools?: string[];
   children: React.ReactNode;
 }) {
   const params = useSearchParams();
   const category = params.get("category");
   const { modes, loading, buy } = useModeStatuses();
-  if (category && openForPools?.includes(category)) return <>{children}</>;
+  if (poolOpensMode(mode, category)) return <>{children}</>;
   if (openModeWeek(mode, params.get("week"), new Date())) return <>{children}</>;
   if (loading) return <CenteredMessage busy fullScreen={fullScreen} title="Loading…" />;
   const status = modes?.find((m) => m.id === mode);

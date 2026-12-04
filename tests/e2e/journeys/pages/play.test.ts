@@ -10,7 +10,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { isPoolUnlocked, POOL_CONDITIONS } from "@/domain/progression/poolUnlocks";
-import { localProfileNamed, useLocalStack } from "../../../helpers/localSupabase";
+import { localProfileNamed, useLocalStack, uniqueTag } from "../../../helpers/localSupabase";
 import { appUrl, assertNoPageErrors, signedInPage, useBrowser } from "../../../helpers/journey";
 import { playerId, setProfile, textOf, uniqueName, visitorOn } from "../../../helpers/journeyPages";
 import { openModes } from "../../../helpers/modes";
@@ -22,7 +22,7 @@ test("/play/cpu counts a pool the player bought among their unlocked pools", asy
   const bought = POOL_CONDITIONS.find((c) => !isPoolUnlocked(c.poolId, 0, [], []))!.poolId;
   const expected = POOL_CONDITIONS.filter((c) => isPoolUnlocked(c.poolId, 0, [bought], [])).length;
   assert.ok(expected > 1);
-  const jp = await signedInPage(browser(), "Buyer GM");
+  const jp = await signedInPage(browser(), `${uniqueTag()} Buyer GM`);
   await setProfile(playerId(jp), { purchased_pools: [bought] });
   await jp.page.goto(appUrl("/play/cpu"));
   await jp.page.getByRole("heading", { level: 1, name: "vs CPU" }).waitFor();
@@ -47,7 +47,7 @@ test("/play/cpu shows a visitor every mode but only the free pools unlocked", as
 test("/play/friends from a GM's Challenge button sets up a game against that GM", async () => {
   const name = uniqueName("Target GM");
   const target = await localProfileNamed(name);
-  const jp = await signedInPage(browser(), "Setup GM");
+  const jp = await signedInPage(browser(), `${uniqueTag()} Setup GM`);
   await jp.page.goto(appUrl(`/play/friends?challenge=${target}`));
   await jp.page.getByRole("heading", { level: 1, name: "Custom Game" }).waitFor();
   await jp.page.getByText(name).first().waitFor();
@@ -65,7 +65,7 @@ test("/play/friends asks a visitor to sign in and offers the CPU instead", async
 });
 
 test("/play/friends with an unknown mode and a malformed challenge id starts a plain Standard setup", async () => {
-  const jp = await signedInPage(browser(), "Odd Link GM");
+  const jp = await signedInPage(browser(), `${uniqueTag()} Odd Link GM`);
   await jp.page.goto(appUrl("/play/friends?mode=no-such-mode&challenge=not-a-uuid"));
   await jp.page.getByRole("heading", { level: 1, name: "Custom Game" }).waitFor();
   await jp.page.getByRole("button", { name: /Create & get invite link/ }).waitFor();
@@ -75,7 +75,7 @@ test("/play/friends with an unknown mode and a malformed challenge id starts a p
 });
 
 test("/play/online shows a signed-in player their own rating in each mode they've played", async () => {
-  const jp = await signedInPage(browser(), "Rated GM");
+  const jp = await signedInPage(browser(), `${uniqueTag()} Rated GM`);
   const { error } = await useLocalStack()
     .admin.from("ratings")
     .insert({ user_id: playerId(jp), format: "blacktop", rating: 1437, wins: 3, losses: 2 });
@@ -98,7 +98,7 @@ test("/play/online asks a visitor to sign in and offers no 1v1 search", async ()
 });
 
 test("/franchise shows a signed-in player their own front office and roster", async () => {
-  const jp = await signedInPage(browser(), "Owner GM");
+  const jp = await signedInPage(browser(), `${uniqueTag()} Owner GM`);
   await jp.page.goto(appUrl("/franchise"));
   await jp.page.getByRole("heading", { level: 1, name: "Franchise of the Month" }).waitFor();
   const office = jp.page.getByRole("region", { name: "Your front office" });
@@ -120,7 +120,7 @@ test("/franchise shows a visitor the board but asks them to sign in for a front 
 });
 
 test("/the-cut offers a signed-in player who has opened The Cut a run against seven CPUs", async () => {
-  const jp = await signedInPage(browser(), "Cut GM");
+  const jp = await signedInPage(browser(), `${uniqueTag()} Cut GM`);
   await openModes(playerId(jp), "group-gauntlet");
   await jp.page.goto(appUrl("/the-cut"));
   await jp.page.getByRole("heading", { level: 1, name: "The Cut" }).waitFor();
@@ -139,7 +139,7 @@ test("/the-cut asks a visitor to sign in before playing", async () => {
 });
 
 test("/tournament gives a signed-in player this week's sealed list to bid on", async () => {
-  const jp = await signedInPage(browser(), "Entrant GM");
+  const jp = await signedInPage(browser(), `${uniqueTag()} Entrant GM`);
   await jp.page.goto(appUrl("/tournament"));
   await jp.page.getByRole("heading", { level: 1, name: "Weekly Tournament" }).waitFor();
   await jp.page.getByText("Bid on every player at once.").waitFor();

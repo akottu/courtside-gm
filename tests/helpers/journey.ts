@@ -12,7 +12,7 @@ import { randomUUID } from "node:crypto";
 import { after, before } from "node:test";
 import { createClient } from "@supabase/supabase-js";
 import { chromium, type Browser, type BrowserContext, type Page } from "playwright";
-import { useLocalStack } from "./localSupabase";
+import { uniqueTag, useLocalStack } from "./localSupabase";
 
 export const BASE_URL = (process.env.BASE_URL ?? "").replace(/\/$/, "");
 if (!BASE_URL) throw new Error("BASE_URL isn't set: run journeys with `npm run test:journeys`.");
@@ -73,11 +73,13 @@ export const visitorPage = (browser: Browser) => freshPage(browser);
 /**
  * Starting state: a new player (real account on the local stack, signed in with
  * a password) whose browser has the session, as after coming back from Google.
- * Resolves once the header shows them signed in.
+ * Resolves once the header shows them signed in. The name starts with a unique
+ * tag: a new player's GM name is its first word and last initial, and one another
+ * account already has makes the app ask them to choose a name (ChooseGmName).
  */
 export async function signedInPage(
   browser: Browser,
-  name = "Journey GM",
+  name = `${uniqueTag()} GM`,
   options: { onboarded?: boolean } = {},
 ): Promise<JourneyPage> {
   const { admin, apiUrl, anonKey } = useLocalStack();

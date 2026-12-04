@@ -17,8 +17,8 @@ import type { ModeWeekRun } from "@/hooks/useModeOfTheWeek";
 type SaveStatus = "idle" | "saving" | "saved" | "error";
 
 interface ModeSaveIndicatorProps {
-  /** Pre-built save params (minus userId, which we pull from auth). */
-  params: Omit<ModeSaveParams, "userId">;
+  /** Pre-built save params (the server saves it as the signed-in player). */
+  params: ModeSaveParams;
   /** The CPU level (for its rating; coins are the same at every level). */
   difficulty?: string;
   /** Playoff Run vs CPUs: each series played, for its rating. */
@@ -70,13 +70,13 @@ export default function ModeSaveIndicator({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const save = useCallback(async (userId: string) => {
+  const save = useCallback(async () => {
     if (!supabase) return;
     setStatus("saving");
     setMessage(null);
 
     const p = paramsRef.current;
-    const result = await saveModeGame(supabase, { ...p, userId });
+    const result = await saveModeGame(p);
 
     if (result.ok) {
       // Coins and the daily streak are decided on the server; "saved" waits for them.
@@ -112,14 +112,14 @@ export default function ModeSaveIndicator({
     if (!supabase || loading || !user) return;
     if (savedFor.current === user.id) return;
     savedFor.current = user.id;
-    void save(user.id);
+    void save();
   }, [loading, user, save]);
 
   // The way out of the recap waits until the game, its coins and its rating are all in.
   useHoldRecap(enabled && (loading || (!!user && (status === "idle" || status === "saving"))));
 
   const retry = useCallback(() => {
-    if (user) void save(user.id);
+    if (user) void save();
   }, [user, save]);
 
   if (!enabled) return null;

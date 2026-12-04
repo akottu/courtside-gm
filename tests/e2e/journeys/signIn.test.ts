@@ -7,6 +7,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { appUrl, assertNoPageErrors, signedInPage, useBrowser, visitorPage } from "../../helpers/journey";
+import { uniqueTag } from "../../helpers/localSupabase";
 import { settledName, uniqueAccountName } from "../../helpers/journeyPages";
 
 const browser = useBrowser();
@@ -46,7 +47,7 @@ test("signing out from the account menu leaves a visitor, also after a reload", 
 });
 
 test("a brand-new player is welcomed once: they can skip the welcome, and it doesn't come back", async () => {
-  const jp = await signedInPage(browser(), "New GM", { onboarded: false });
+  const jp = await signedInPage(browser(), `${uniqueTag()} New GM`, { onboarded: false });
   const welcome = jp.page.getByRole("dialog");
   await welcome.getByRole("button", { name: /Skip/ }).click();
   await welcome.waitFor({ state: "hidden" });

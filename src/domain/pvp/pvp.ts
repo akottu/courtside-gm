@@ -146,16 +146,16 @@ export function canCallTime(match: MatchRow, userId: string, now = Date.now()): 
   return match.format === "live" || !owing.includes(side);
 }
 
+/**
+ * Whether `userId` may claim the win: their opponent owes a move and 72 hours
+ * have passed since the last one. If both owe a move, the first player back may
+ * claim (decided 2026-12-03), so a match where neither moves can still end.
+ */
 export function canClaimForfeit(match: MatchRow, userId: string, now = Date.now()): boolean {
   const side = sideOf(match, userId);
   if (!side || match.status !== "active") return false;
-  const owing = sidesOwing(match);
   const opponent: Side = side === "user" ? "cpu" : "user";
-  return (
-    owing.includes(opponent) &&
-    !owing.includes(side) &&
-    now - new Date(match.last_move_at).getTime() >= FORFEIT_AFTER_MS
-  );
+  return sidesOwing(match).includes(opponent) && now - new Date(match.last_move_at).getTime() >= FORFEIT_AFTER_MS;
 }
 
 /**

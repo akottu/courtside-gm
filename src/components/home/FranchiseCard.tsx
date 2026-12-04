@@ -6,6 +6,7 @@ import Icon from "@/components/ui/Icon";
 import { btnOutline } from "@/components/ui";
 import { useAuth } from "@/hooks/AuthContext";
 import { useFranchiseTable } from "@/hooks/useFranchiseTable";
+import { useMounted } from "@/hooks/useMounted";
 import { FRANCHISE_PLAYOFF_TEAMS, franchiseMonth, monthEnd, monthName, previousMonth } from "@/domain/modes/franchise";
 import { FranchiseLastMonth, FranchiseRankings } from "./FranchiseStandings";
 import { useHomeSeed } from "./HomeSeed";
@@ -30,6 +31,8 @@ export default function FranchiseCard({ expanded, onToggle }: { expanded: boolea
     month,
     seed?.franchise && seed.franchise.month === month ? seed.franchise.table : undefined,
   );
+  // The days left wait for the browser: the cached page may be from an earlier day.
+  const mounted = useMounted();
   const daysLeft = Math.max(0, Math.ceil((monthEnd(month).getTime() - Date.now()) / 86_400_000));
   const standing = useMemo(() => {
     if (!table) return null;
@@ -60,7 +63,7 @@ export default function FranchiseCard({ expanded, onToggle }: { expanded: boolea
           </p>
         </div>
         <span className="inline-flex shrink-0 items-center gap-1 text-xs text-neutral-400">
-          <Icon name="schedule" /> {daysLeft} day{daysLeft === 1 ? "" : "s"} left
+          <Icon name="schedule" /> {mounted ? `${daysLeft} day${daysLeft === 1 ? "" : "s"} left` : null}
         </span>
       </div>
       <p className="text-[15px] text-neutral-300">

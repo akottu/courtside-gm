@@ -54,10 +54,10 @@ describe("games/savedModes", () => {
   // Close it, or a run filtered to some tests can stay open after they finish.
   after(() => db.close());
 
-  /** A player saves one finished game under `mode`, the way the browser does. Resolves to the error, or null. */
+  /** The server saves one finished game under `mode` (POST /api/games). Resolves to the error, or null. */
   async function saveGame(mode: string): Promise<string | null> {
     const userId = await newPlayer(db);
-    return asCaller(db, { as: "player", userId }, async (tx) => {
+    return asCaller(db, { as: "server" }, async (tx) => {
       try {
         await tx.query(
           `insert into public.games

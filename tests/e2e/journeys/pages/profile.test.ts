@@ -47,7 +47,7 @@ test("/profile for a visitor asks them to sign in and shows no profile or accoun
 });
 
 test("/profile/<id> shows another player's public card and record, but not their coins or account settings", async () => {
-  const viewer = await signedInPage(browser(), "Viewer GM");
+  const viewer = await signedInPage(browser(), `${uniqueTag()} Viewer GM`);
   const name = uniqueName("Public GM");
   const other = await localProfileNamed(name);
   await setProfile(other, { coins: 9876 });
