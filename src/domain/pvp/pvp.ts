@@ -42,6 +42,8 @@ export const ASYNC_MOVE_MS = ASYNC_MOVE_HOURS * 60 * 60 * 1000;
 export const LIVE_LOBBY_MS = 15 * 60 * 1000;
 /** Open async games stay listed this long. */
 export const ASYNC_LOBBY_MS = 14 * 24 * 60 * 60 * 1000;
+/** Games a player may have open and waiting for players at once (head-to-head and group, hosted). */
+export const MAX_WAITING_GAMES = 10;
 
 /** One line of a sealed list. */
 export interface SealedBid {

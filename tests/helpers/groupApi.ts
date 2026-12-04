@@ -213,6 +213,24 @@ export async function roundBidsOf(id: string) {
   return data as { user_id: string; turn: number; passed: boolean; amount: number }[];
 }
 
+/** Starting state: `n` groups hosted by `hostId` in `status` (to fill up the open-games limit). */
+export async function manyGroups(hostId: string, n: number, status: "waiting" | "active" | "done" | "cancelled") {
+  const { admin } = useLocalStack();
+  const rows = Array.from({ length: n }, () => ({
+    code: joinCode(),
+    category: DEFAULT_POOL,
+    size: 4,
+    visibility: "private",
+    pace: "async",
+    format: "sealed",
+    mode: "sealed-list",
+    status,
+    host_id: hostId,
+    host_name: "Host GM",
+  }));
+  check(await admin.from("group_matches").insert(rows).select("id"), "group_matches");
+}
+
 /** The groups a player hosts (to check a refused create stored nothing). */
 export async function groupsHostedBy(hostId: string) {
   const { admin } = useLocalStack();

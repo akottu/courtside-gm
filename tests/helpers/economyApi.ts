@@ -171,7 +171,7 @@ export async function lotOf(id: string): Promise<LotRowRead> {
 
 export interface TeamRowRead {
   joined_day: number;
-  roster: { player_id: number; paid: number; at: string }[];
+  roster: { player_id: number; season?: number; paid: number; at: string }[];
   spent: number;
   version: number;
 }

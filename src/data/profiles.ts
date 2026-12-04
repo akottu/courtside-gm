@@ -54,10 +54,15 @@ export const MIN_SEARCH_LENGTH = 2;
  * The PostgREST `or` filter for "display name or username contains `query`".
  * Typed text is escaped twice: for LIKE (`%`, `_` and `\` match literally) and
  * for PostgREST (the value is double-quoted, so commas, dots and parentheses
- * can't break the filter or add conditions to it).
+ * can't break the filter or add conditions to it). PostgREST reads every `*` as
+ * `%`, escaped or not, so a `*` is sent as `_` (any one character) and
+ * searchProfiles keeps only the names that really contain it.
  */
 export function profileSearchFilter(query: string): string {
-  const like = `%${query.trim().replace(/[\\%_]/g, (c) => `\\${c}`)}%`;
+  const like = `%${query
+    .trim()
+    .replace(/[\\%_]/g, (c) => `\\${c}`)
+    .replace(/\*/g, "_")}%`;
   const quoted = `"${like.replace(/["\\]/g, (c) => `\\${c}`)}"`;
   return `display_name.ilike.${quoted},username.ilike.${quoted}`;
 }
@@ -77,7 +82,11 @@ export async function searchProfiles(
   if (excludeId) q = q.neq("id", excludeId);
   const { data, error } = await q;
   if (error) throw new Error(error.message);
-  return (data ?? []) as ProfileMatch[];
+  const rows = (data ?? []) as ProfileMatch[];
+  if (!query.includes("*")) return rows;
+  // The filter matched any character for each `*` (profileSearchFilter): keep the real matches.
+  const text = query.trim().toLowerCase();
+  return rows.filter((r) => `${r.display_name}\n${r.username ?? ""}`.toLowerCase().includes(text));
 }
 
 /** Whether the player gets the daily email (`profiles.email_notifications`, on unless turned off). */

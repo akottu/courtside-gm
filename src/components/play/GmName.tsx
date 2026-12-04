@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useAuth } from "@/hooks/AuthContext";
+import { GM_NAME_MAX } from "@/domain/account/gmName";
 
 /** "You appear as Anish K." with an inline rename: the name strangers and friends see. */
 export default function GmName({ prompt = "You appear as" }: { prompt?: string }) {
@@ -31,7 +32,7 @@ export default function GmName({ prompt = "You appear as" }: { prompt?: string }
             autoFocus
             aria-label="GM name"
             value={value}
-            maxLength={24}
+            maxLength={GM_NAME_MAX}
             onChange={(e) => setValue(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && void save()}
             className="w-40 rounded-lg border border-neutral-700 bg-neutral-950 px-2 py-1 text-sm text-white focus:border-brand-500 focus:outline-none"

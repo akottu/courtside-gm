@@ -59,6 +59,7 @@ import {
 import type { SealedBid } from "@/domain/pvp/pvp";
 import { bidAmountOf, displayName, HttpError } from "./apiServer";
 import { requireModeOpen } from "./modeUnlocks";
+import { requireRoomForWaitingGame } from "./openGames";
 import { buildPrompt as buildRecapPrompt, recapPlayers, SYSTEM_HEAD_TO_HEAD, writeRecap } from "./recapAI";
 import { RECAP_FORMATS, recapFormatOf } from "@/domain/recap/recapShared";
 import { draftBoxScores } from "@/domain/simulation/draftBoxScores";
@@ -74,7 +75,6 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 // resolve the same round twice.
 // The recap op waits on the model (up to ~15s); everything else is quick.
 
-const MAX_OPEN_MATCHES = 20;
 const MAX_RETRIES = 5;
 
 export type MatchBody =
@@ -565,13 +565,7 @@ export async function handleMatch(
       if (format === "sealed" && !mode.sealed) throw new HttpError(400, `${mode.name} is played round by round.`);
       if (!isBot(userId)) await requireModeOpen(db, userId, mode.id);
       const inviteeId = typeof body.inviteeId === "string" && body.inviteeId !== userId ? body.inviteeId : null;
-      const { count } = await db
-        .from("matches")
-        .select("id", { count: "exact", head: true })
-        .or(`host_id.eq.${userId},guest_id.eq.${userId}`)
-        .in("status", ["waiting", "active"]);
-      if ((count ?? 0) >= MAX_OPEN_MATCHES)
-        throw new HttpError(400, `You have ${MAX_OPEN_MATCHES} open matches. Finish some first.`);
+      await requireRoomForWaitingGame(db, userId);
       const name = await displayName(db, userId);
       const visibility = inviteeId ? "private" : body.visibility === "public" ? "public" : "private";
       const shotClock =

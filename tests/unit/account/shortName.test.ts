@@ -1,4 +1,7 @@
-/** shortName: a new player's default GM name: first name plus last initial, lower-case. */
+/**
+ * shortName: a new player's default GM name (and username): first name plus last initial,
+ * lower-case letters and digits, 2 to 24 characters (the profile rules in db/schema/01-profiles.sql).
+ */
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { shortName } from "@/domain/account/gmName";
@@ -29,18 +32,20 @@ test("a blank name becomes 'gm'", () => {
   assert.equal(shortName("   "), "gm");
 });
 
-test(
-  "a last name starting with punctuation uses its first letter as the initial",
-  { todo: "violations.md: shortName leaves odd characters in the last initial" },
-  () => {
-    assert.equal(shortName("Jane (Doe)"), "janed");
-  },
-);
+test("a last name starting with punctuation uses its first letter as the initial", () => {
+  assert.equal(shortName("Jane (Doe)"), "janed");
+});
 
-test(
-  "a name with no Latin letters still gets a name, not an empty string",
-  { todo: 'violations.md: shortName returns "" for a non-Latin name' },
-  () => {
-    assert.ok(shortName("李小龙").length > 0);
-  },
-);
+test("a name with no Latin letters still gets a name, not an empty string", () => {
+  assert.equal(shortName("李小龙"), "gm");
+});
+
+test("a one-letter name is padded to two characters or more", () => {
+  assert.equal(shortName("X"), "xgm");
+});
+
+test("a very long first name is cut so the name fits 24 characters, last initial kept", () => {
+  const name = shortName("Bartholomewchristophersonsmith Jones");
+  assert.equal(name, "bartholomewchristophersj");
+  assert.ok(name.length <= 24);
+});

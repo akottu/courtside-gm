@@ -68,20 +68,14 @@ test("a bid over the starting budget, fractional, negative or not a number is re
   }
 });
 
-test(
-  'a list line whose amount isn\'t a real number (null, "3") is refused',
-  { todo: "violations.md: Sealed lists accept `null` and text amounts" },
-  () => {
-    const start = newGroup("glist-null-text", "hall-of-fame", 3);
+test('a list line whose amount isn\'t a real number (null, "3") is refused', () => {
+  const start = newGroup("glist-null-text", "hall-of-fame", 3);
 
-    for (const amount of [null, "3"]) {
-      const bad = groupListFor(start, 0, () => 2).map((l, i) =>
-        i ? l : { ...l, amount: amount as unknown as number },
-      );
-      assert.throws(() => validateGroupList(start, bad), /whole number/, `amount ${JSON.stringify(amount)}`);
-    }
-  },
-);
+  for (const amount of [null, "3"]) {
+    const bad = groupListFor(start, 0, () => 2).map((l, i) => (i ? l : { ...l, amount: amount as unknown as number }));
+    assert.throws(() => validateGroupList(start, bad), /whole number/, `amount ${JSON.stringify(amount)}`);
+  }
+});
 
 test("a list that isn't an array is refused", () => {
   const start = newGroup("glist-shape", "hall-of-fame", 3);

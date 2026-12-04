@@ -13,6 +13,9 @@ import { before, describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { dailyRunSeed, endlessSeed, higherLowerRun, HL_RUN_LENGTH, type Guess } from "@/domain/modes/higherLower";
 import { currentDay } from "@/domain/progression/missions";
+import { DAILY_PUZZLE_START, higherLowerResult } from "@/domain/modes/dailyRatings";
+import { puzzleRatingChange } from "@/domain/modes/perfectPuzzles";
+import { kFor } from "@/domain/pvp/rating";
 import { errorOf, newSignedInPlayer, post, useLocalStack, type TestPlayer } from "../../helpers/localSupabase";
 
 const { admin } = useLocalStack();
@@ -98,6 +101,33 @@ describe("higher-lower", { concurrency: true }, () => {
     );
   });
 
+  test("a drawn day counts as a game: after 19 wins and losses and a draw, today's run is rated with the K for 20 games", async () => {
+    const me = await newSignedInPlayer();
+    const ratings = await admin
+      .from("ratings")
+      .insert({ user_id: me.id, format: "higher-lower", rating: 1300, wins: 10, losses: 9 });
+    if (ratings.error) throw new Error(ratings.error.message);
+    // An earlier day's rated try that drew (5 to 9 in a row).
+    const drew = await admin.from("puzzle_attempts").insert({
+      user_id: me.id,
+      puzzle_id: "higher-lower:2000-01-01",
+      picks: [],
+      score: 6,
+      result: 0.5,
+      rating_before: 1300,
+      rating_change: 0,
+      puzzle_rating_before: DAILY_PUZZLE_START,
+    });
+    if (drew.error) throw new Error(drew.error.message);
+    const res = await record(finished(today(), 12), me);
+    const { rating } = (await res.json()) as { rating: { rated: boolean; change: number; puzzleRating: number } };
+    assert.notEqual(kFor(20), kFor(19), "20 games is past the provisional K");
+    assert.deepEqual(
+      [rating.rated, rating.change],
+      [true, puzzleRatingChange(1300, rating.puzzleRating, higherLowerResult(12), kFor(20))],
+    );
+  });
+
   // ── Sad path: valid request, not allowed ────────────────────────────────────
 
   test("a second try at today's run is scored but not counted, and only the first is stored", async () => {
@@ -115,13 +145,14 @@ describe("higher-lower", { concurrency: true }, () => {
     );
   });
 
-  test("a second try at today's run that goes further still isn't counted: the first, shorter streak stays", async () => {
+  test("a second try at today's run that goes further still isn't counted: the first, shorter streak stays, and so does the best", async () => {
     const me = await newSignedInPlayer();
     await record(finished(today(), 2), me);
     const res = await record(finished(today(), 8), me);
     assert.equal(res.status, 200);
-    const out = (await res.json()) as { streak: number; counted: boolean };
-    assert.deepEqual([out.streak, out.counted], [8, false]);
+    const out = (await res.json()) as { streak: number; counted: boolean; best: number };
+    // The best counts saved runs only: the uncounted 8 doesn't raise it.
+    assert.deepEqual([out.streak, out.counted, out.best], [8, false, 2]);
     assert.deepEqual(await runsOf(me.id), [{ daily: true, day: currentDay(), seed: today(), streak: 2 }]);
   });
 
