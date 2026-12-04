@@ -3736,6 +3736,25 @@ export const ACHIEVEMENTS: AchievementInfo[] = A.map(({ test: _test, ...info }) 
 export const ACHIEVEMENT_COUNT = A.length;
 export const achievementById = new Map(ACHIEVEMENTS.map((a) => [a.id, a]));
 
+/**
+ * After a check: which unlocked achievements to toast on this device, and the ids the
+ * device then remembers as shown. `seen` is what the device remembered (null the first
+ * time: everything already earned is summed up in one summary instead of toasts).
+ */
+export function achievementsToShow(
+  seen: readonly string[] | null,
+  unlocked: readonly string[],
+): { fresh: string[]; summary: number | null; shown: string[] } {
+  if (seen === null) return { fresh: [], summary: unlocked.length > 0 ? unlocked.length : null, shown: [...unlocked] };
+  const before = new Set(seen);
+  // Keep everything shown before: once shown on this device, never toasted again.
+  return {
+    fresh: unlocked.filter((id) => !before.has(id)),
+    summary: null,
+    shown: Array.from(new Set([...seen, ...unlocked])),
+  };
+}
+
 // Weekly challenge first tries are found in a pre-pass over all games.
 let firstTryWin = new Set<string>();
 

@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   achievementById,
+  achievementsToShow,
   evaluateAchievements,
   unlockedRewards,
   type AchievementEvent,
@@ -98,25 +99,20 @@ export function AchievementsProvider({ children }: { children: ReactNode }) {
       setUnlocked(next);
       // Toast only what this device hasn't shown yet. The very first time,
       // everything already earned is summed up in one toast instead.
-      let seen: Set<string> | null = null;
+      let seen: string[] | null = null;
       try {
         const raw = localStorage.getItem(seenKey(uid));
-        seen = raw ? new Set(JSON.parse(raw) as string[]) : null;
+        const parsed: unknown = raw ? JSON.parse(raw) : null;
+        seen = Array.isArray(parsed) ? parsed.filter((id): id is string => typeof id === "string") : null;
       } catch {
         seen = null;
       }
-      const ids = Array.from(next.keys());
-      if (seen === null) {
-        if (ids.length > 0) setSummary(ids.length);
-      } else {
-        const fresh = ids
-          .filter((id) => !seen!.has(id))
-          .map((id) => achievementById.get(id)!)
-          .filter(Boolean);
-        if (fresh.length) setToasts((t) => [...t, ...fresh]);
-      }
+      const { fresh, summary: earned, shown } = achievementsToShow(seen, Array.from(next.keys()));
+      if (earned !== null) setSummary(earned);
+      const newlyUnlocked = fresh.map((id) => achievementById.get(id)).filter((a): a is AchievementInfo => !!a);
+      if (newlyUnlocked.length) setToasts((t) => [...t, ...newlyUnlocked]);
       try {
-        localStorage.setItem(seenKey(uid), JSON.stringify(ids));
+        localStorage.setItem(seenKey(uid), JSON.stringify(shown));
       } catch {
         // Private mode: toasts may repeat on this device; harmless.
       }
