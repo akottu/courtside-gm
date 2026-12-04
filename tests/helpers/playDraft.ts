@@ -38,6 +38,11 @@ export interface PlayedGame {
   nominations: number;
   hints: number;
   sealedListLockedIn: boolean;
+  /** Steal: players taken off the CPU. */
+  steals: number;
+  /** Bidding War: dollars raised, and what the first few raise buttons said (to explain a run with none). */
+  raises: number;
+  raiseLabels: string[];
 }
 
 /** The number a pad bid should be: a third of what may be spent ($1 at least, $0 when nothing is left). */
@@ -63,6 +68,9 @@ export async function playToResult(jp: JourneyPage, label: string): Promise<Play
   const lockIn = page.getByRole("button", { name: "Lock in my list" });
   const skip = page.getByRole("button", { name: "Skip to the result" });
   const positionHint = page.getByRole("button", { name: /^position/i });
+  const stealButton = page.getByRole("button", { name: /^Steal for \$\d+$/ });
+  const raiseButton = page.getByRole("button", { name: /^Raise to \$\d+$/ });
+  const dropButton = page.getByRole("button", { name: "Drop out" });
 
   const played: PlayedGame = {
     headline: "",
@@ -74,9 +82,20 @@ export async function playToResult(jp: JourneyPage, label: string): Promise<Play
     nominations: 0,
     hints: 0,
     sealedListLockedIn: false,
+    steals: 0,
+    raises: 0,
+    raiseLabels: [],
   };
   const deadline = Date.now() + GAME_TIMEOUT_MS;
-  const anything = result.or(bidButton).or(placeButton).or(grabButton).or(nominationHelp).or(lockIn).or(skip);
+  const anything = result
+    .or(bidButton)
+    .or(placeButton)
+    .or(grabButton)
+    .or(nominationHelp)
+    .or(lockIn)
+    .or(skip)
+    .or(stealButton)
+    .or(dropButton);
   while (Date.now() < deadline) {
     if (!(await waitSkippingPauses(page, anything, STUCK_MS))) {
       const body = (
@@ -127,6 +146,28 @@ export async function playToResult(jp: JourneyPage, label: string): Promise<Play
       await picker.getByRole("button").first().click();
       await nominationHelp.waitFor({ state: "hidden", timeout: 10_000 });
       played.nominations++;
+      continue;
+    }
+
+    if (await visible(dropButton)) {
+      // Bidding War: raise up to $4 on each player, then drop out. The CPU can
+      // answer between our check and the click; the loop reads the new state.
+      const label = (await raiseButton.innerText().catch((e: Error) => `(${e.message.split("\n")[0]})`)) || "";
+      if (played.raiseLabels.length < 3) played.raiseLabels.push(label);
+      const next = Number(label.match(/\$(\d+)/)?.[1] ?? 0);
+      const raise = next > 0 && next <= 4 && (await raiseButton.isEnabled().catch(() => false));
+      await (raise ? raiseButton : dropButton).click({ timeout: 2_000 }).catch(() => {
+        // The turn passed to the CPU (or the auction ended) before the click; nothing to do.
+      });
+      if (raise) played.raises++;
+      continue;
+    }
+
+    if (await visible(stealButton)) {
+      // Steal: take every player on offer (the draft stops offering once the steals are used).
+      await stealButton.click();
+      played.steals++;
+      await stealButton.waitFor({ state: "hidden", timeout: 10_000 });
       continue;
     }
 

@@ -6,8 +6,8 @@ import { useAuth } from "@/hooks/AuthContext";
 import { groupAction } from "@/hooks/groupClient";
 import { GROUP_MODE_COLOR } from "@/domain/modes/modes";
 
-/** Starts a Sealed List against seven CPU GMs, one at each level (sign-in needed: it's a saved group game). */
-export default function SealedVsCpusButton() {
+/** Starts a Sealed List (or Read the Room) against seven CPU GMs, one at each level (sign-in needed: it's a saved group game). */
+export default function SealedVsCpusButton({ mode = "sealed-list" }: { mode?: "sealed-list" | "read-the-room" }) {
   const { user, signInWithGoogle } = useAuth();
   const router = useRouter();
   const [busy, setBusy] = useState(false);
@@ -17,7 +17,7 @@ export default function SealedVsCpusButton() {
     if (!user) return void signInWithGoogle();
     setBusy(true);
     setError(null);
-    const res = await groupAction({ op: "sealed_vs_cpus", category: null });
+    const res = await groupAction({ op: "sealed_vs_cpus", category: null, mode });
     if (!res.ok) {
       setError(res.error);
       setBusy(false);

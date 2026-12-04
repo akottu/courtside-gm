@@ -56,9 +56,11 @@ export function useYourMoves(): { moves: Move[]; online: number } {
         ? "The Cut · your round is up"
         : g.mode === "sealed-list"
           ? "Sealed List · group draft"
-          : "Playoff Run · group draft",
+          : g.mode === "read-the-room"
+            ? "Read the Room · group draft"
+            : "Playoff Run · group draft",
       sub: cut ? "Play it before the round closes" : g.format === "sealed" ? "Your list is due" : "Your bid is due",
-      mode: cut ? "cut" : g.mode === "sealed-list" ? "sealed-list" : "playoff-run",
+      mode: cut ? "cut" : g.mode === "sealed-list" || g.mode === "read-the-room" ? g.mode : "playoff-run",
       live: g.pace === "live",
     });
   }

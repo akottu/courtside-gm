@@ -7,8 +7,10 @@ import { test } from "node:test";
 import {
   currentModeWeek,
   dayInWeek,
+  MODE_WEEK_JOINERS,
   MODE_WEEK_MODES,
   modeWeekById,
+  modeWeekRotation,
   modeWeekDay,
   openModeWeek,
   previousModeWeek,
@@ -41,10 +43,29 @@ test("a week ends where the next starts, and the previous week is the one before
   assert.equal(previousModeWeek(new Date("2026-12-05T12:00:00Z")).id, "2026-11-26");
 });
 
-test("the mode rotates: consecutive weeks differ and every mode comes up", () => {
-  const start = Date.parse("2026-12-05T12:00:00Z");
-  const modes = MODE_WEEK_MODES.map((_, i) => currentModeWeek(new Date(start + i * WEEK_MS)).mode);
-  assert.equal(new Set(modes).size, MODE_WEEK_MODES.length);
+test("the mode rotates: consecutive weeks differ and every mode comes up, new ones included", () => {
+  const last = MODE_WEEK_JOINERS.map((j) => j.from)
+    .sort()
+    .at(-1)!;
+  const start = Date.parse(`${last}T12:00:00Z`);
+  const rotation = modeWeekRotation(last);
+  const modes = rotation.map((_, i) => currentModeWeek(new Date(start + i * WEEK_MS)).mode);
+  assert.equal(new Set(modes).size, rotation.length);
+});
+
+test("modes joining later never change a week before they join (this week and last keep theirs)", () => {
+  const before = (id: string) => {
+    const n = Math.round(Date.parse(`${id}T00:00:00Z`) / WEEK_MS);
+    return MODE_WEEK_MODES[n % MODE_WEEK_MODES.length];
+  };
+  for (const id of ["2026-11-26", "2026-12-03", "2026-12-10"]) assert.equal(modeWeekById(id)!.mode, before(id), id);
+  for (const j of MODE_WEEK_JOINERS) {
+    assert.equal(new Date(`${j.from}T12:00:00Z`).getUTCDay(), 4, `${j.from} is a Thursday`);
+    for (const m of j.modes) {
+      assert.ok(!modeWeekRotation("2026-12-10").includes(m), `${m} not before ${j.from}`);
+      assert.ok(modeWeekRotation(j.from).includes(m), `${m} from ${j.from}`);
+    }
+  }
 });
 
 test("each day uses the Daily Draft's pool when it's big enough for the mode, and every day's pool fits", () => {

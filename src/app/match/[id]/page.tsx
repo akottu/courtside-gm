@@ -20,6 +20,10 @@ import DraftHistory from "@/components/draft/DraftHistory";
 import Header from "@/components/draft/DraftBudgetBar";
 import ChemistryOffNote from "@/components/draft/ChemistryOffNote";
 import FallingMatchClock from "@/components/draft/FallingMatchClock";
+import UpNext from "@/components/draft/UpNext";
+import LuxuryTaxMeter from "@/components/draft/LuxuryTaxMeter";
+import StealStatus from "@/components/draft/StealStatus";
+import StealOfferPanel from "@/components/draft/StealOfferPanel";
 import RosterTabs from "@/components/draft/RosterTabs";
 import { liveTeamScore } from "@/domain/modes/liveScore";
 import InviteByName from "@/components/social/InviteByName";
@@ -450,6 +454,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
         <div className="flex flex-1 flex-col gap-6 px-4 py-6">
           {matchMode(match) === "full-gm" && <FullGmDraftPanel moneyLeft={s.userBudget} />}
           <ModeRuleNote state={s} />
+          {s.steal && <StealStatus draft={s} opponent={opp} />}
           <ChemistryOffNote category={s.category} />
           <div className="grid grid-cols-1 gap-6 md:grid-cols-[1fr_minmax(0,320px)_1fr]">
             {/* Mobile: one roster at a time, with how full each is */}
@@ -519,6 +524,12 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                         : "tie, back in the pool"}
                     {last.coinFlip ? " (coin flip)" : ""}
                   </span>
+                  {last.stolen ? (
+                    <span className="text-amber-300">
+                      {" "}
+                      · stolen by {last.stolen.by === "user" ? "you" : opp} for ${last.stolen.price}
+                    </span>
+                  ) : null}
                   {last.lostBid ? (
                     <span className="text-amber-300">
                       {" "}
@@ -645,6 +656,9 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                   ) : (
                     <PlayerCard key={s.currentPlayer.id} player={s.currentPlayer} showRating size="md" />
                   )}
+                  {/* Open Book: both GMs see every player still to come, in order. */}
+                  {matchMode(match) === "open-book" && <UpNext draft={s} />}
+                  {matchMode(match) === "luxury-tax" && <LuxuryTaxMeter draft={s} opponent={opp} />}
                   {s.userBudget < 1 ? (
                     <p className="w-full rounded-xl border border-neutral-800 bg-neutral-900 px-4 py-3 text-center text-sm text-neutral-400">
                       You&rsquo;re out of budget, so you bid $0 automatically &mdash; you still get anyone {opp} passes
@@ -727,6 +741,38 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                     {opp} won {s.pendingEntry.player.name} and is choosing a slot&hellip;
                   </p>
                 ))}
+
+              {s.phase === "stealing" && s.steal?.offer && (
+                <>
+                  {match.round_deadline &&
+                    (match.format === "live" ? (
+                      <LiveClock
+                        key={match.round_deadline}
+                        label={s.pendingSide === "user" ? "Time to decide" : `${opp} is deciding`}
+                        deadline={match.round_deadline}
+                        onExpire={() => void matchAction({ op: "timeout", id: match.id }).then(() => void refresh())}
+                      />
+                    ) : (
+                      <AsyncClock
+                        match={match}
+                        userId={user.id}
+                        label={s.pendingSide === "user" ? "Time to decide" : `${opp} is deciding`}
+                        onTimeout={refresh}
+                      />
+                    ))}
+                  <StealOfferPanel
+                    draft={s}
+                    opponent={opp}
+                    disabled={busy}
+                    onDecide={(take) => void act({ op: "steal", id: match.id, take })}
+                  />
+                  <p className="text-2xs text-neutral-600">
+                    {match.format === "live"
+                      ? "Run out of time and he stays where he is."
+                      : `You have a day. Run out and ${opp} can call time: he stays where he is.`}
+                  </p>
+                </>
+              )}
 
               {errorLine}
 

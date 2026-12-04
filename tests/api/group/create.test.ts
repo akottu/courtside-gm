@@ -38,10 +38,10 @@ const LOCKED = POOL_CONDITIONS.find((c) => getPoolCost(c.poolId) > 0 && !c.winsR
 const create = (body: Record<string, unknown>, player: TestPlayer) =>
   POST(post("/api/group", { op: "create", ...body }, player));
 
-/** A new signed-in player with Sealed List and The Cut open (bought). */
+/** A new signed-in player with Sealed List, Read the Room and The Cut open (bought). */
 async function host(name?: string) {
   const player = await newSignedInPlayer(name);
-  await openModes(player.id, "sealed-list", "group-gauntlet");
+  await openModes(player.id, "sealed-list", "read-the-room", "group-gauntlet");
   return player;
 }
 
@@ -105,6 +105,14 @@ describe("create", { concurrency: true }, () => {
       [[player.id, name]],
     );
     assert.ok(await seedOf(json.id), "a seed is stored for the draft");
+  });
+
+  test("a player creates Read the Room for 3 GMs, its smallest size: sealed lists, waiting for players", async () => {
+    const player = await host();
+    const res = await create({ mode: "read-the-room", category: DEFAULT_POOL, size: 3, format: "rounds" }, player);
+    assert.equal(res.status, 200);
+    const row = await groupRow(((await res.json()) as { id: string }).id);
+    assert.deepEqual([row.mode, row.format, row.size, row.status], ["read-the-room", "sealed", 3, "waiting"]);
   });
 
   test("a host who doesn't play gets no seat, and the smallest size (2) is accepted", async () => {
@@ -268,6 +276,14 @@ describe("create", { concurrency: true }, () => {
         `Sealed List, ${size}`,
       );
     }
+    // Read the Room needs three: with two, the median is just the lower bid.
+    for (const size of [2, 9]) {
+      assert.deepEqual(
+        await errorOf(await create({ mode: "read-the-room", category: DEFAULT_POOL, size }, player)),
+        { status: 400, error: "This pool supports 3 to 8 GMs." },
+        `Read the Room, ${size}`,
+      );
+    }
     assert.deepEqual(await groupsHostedBy(player.id), []);
   });
 
@@ -305,13 +321,13 @@ describe("create", { concurrency: true }, () => {
     assert.deepEqual(await groupsHostedBy(other.id), []);
   });
 
-  test("a mode other than The Cut or Sealed List (a Playoff Run, an unknown one, none) is refused (400) and no group is created", async () => {
+  test("a mode other than The Cut, Sealed List or Read the Room (a Playoff Run, an unknown one, none) is refused (400) and no group is created", async () => {
     const player = await host();
     await openModes(player.id, "playoff-run");
     for (const mode of ["playoff-run", "battle-royale", 5, undefined]) {
       assert.deepEqual(
         await errorOf(await create({ mode, category: DEFAULT_POOL, size: 2 }, player)),
-        { status: 400, error: "Group games are The Cut and Sealed List." },
+        { status: 400, error: "Group games are The Cut, Sealed List and Read the Room." },
         String(mode),
       );
     }

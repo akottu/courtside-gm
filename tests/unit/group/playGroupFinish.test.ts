@@ -1,6 +1,6 @@
 // How a group game's finished draft is played out (playGroupFinish,
-// src/domain/pvp/groupRoundRobin.ts): Sealed List plays a round robin, every
-// other group mode a bracket.
+// src/domain/pvp/groupRoundRobin.ts): Sealed List and Read the Room play a
+// round robin, every other group mode a bracket.
 // Invalid input: an unknown mode gets the bracket (below).
 import assert from "node:assert/strict";
 import { test } from "node:test";
@@ -18,11 +18,13 @@ const STATE = drafted("finish", 4);
 
 // ── Happy ────────────────────────────────────────────────────────────
 
-test("Sealed List gets a round robin: standings and every pairing, no bracket rounds", () => {
-  const r = withSeed("finish-sl", () => playGroupFinish("sealed-list", STATE));
-  assert.equal(r.table?.length, 4);
-  assert.equal(r.games?.length, 6);
-  assert.deepEqual(r.rounds, []);
+test("Sealed List and Read the Room get a round robin: standings and every pairing, no bracket rounds", () => {
+  for (const mode of ["sealed-list", "read-the-room"]) {
+    const r = withSeed("finish-sl", () => playGroupFinish(mode, STATE));
+    assert.equal(r.table?.length, 4, mode);
+    assert.equal(r.games?.length, 6, mode);
+    assert.deepEqual(r.rounds, [], mode);
+  }
 });
 
 // ── Sad ──────────────────────────────────────────────────────────────
