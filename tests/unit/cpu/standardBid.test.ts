@@ -123,19 +123,15 @@ test("Starter and every level above it bid on whoever comes up for their last op
   }
 });
 
-test(
-  "Rookie and Pro bid on whoever comes up for their last open slot",
-  { todo: "violations.md: CPU comment vs code (Rookie and Pro can pass on their last slot)" },
-  () => {
-    for (const difficulty of ["rookie", "pro"] as const) {
-      for (let k = 0; k < 150; k++) {
-        for (const rating of [62, 72, 78, 85, 95]) {
-          assert.equal(lastSlotBid(difficulty, rating, k).passed, false, `${difficulty} passed on a ${rating}`);
-        }
+test("Rookie and Pro bid on whoever comes up for their last open slot", () => {
+  for (const difficulty of ["rookie", "pro"] as const) {
+    for (let k = 0; k < 150; k++) {
+      for (const rating of [62, 72, 78, 85, 95]) {
+        assert.equal(lastSlotBid(difficulty, rating, k).passed, false, `${difficulty} passed on a ${rating}`);
       }
     }
-  },
-);
+  }
+});
 
 // ── Invalid input ───────────────────────────────────────────────────
 

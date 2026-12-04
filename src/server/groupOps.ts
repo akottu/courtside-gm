@@ -26,12 +26,10 @@ import {
   type GroupState,
 } from "@/domain/pvp/groupDraft";
 import {
-  ASYNC_LOBBY_MS,
   ASYNC_MOVE_MS,
   FORFEIT_AFTER_MS,
   LIVE_BID_SECONDS,
   LIVE_LIST_MINUTES,
-  LIVE_LOBBY_MS,
   makeJoinCode,
   missesToTakeover,
   type MatchFormat,
@@ -102,7 +100,6 @@ export type GroupBody =
       hours?: number;
     }
   | { op: "online_lobby"; mode: string; join?: boolean }
-  | { op: "quick"; category?: string | null; size: number; format?: string; pace?: string }
   | { op: "join"; id: string }
   | { op: "leave"; id: string }
   | { op: "start"; id: string }
@@ -406,47 +403,6 @@ export async function handleGroup(
         return { id: data.id, code: data.code, hostPlays };
       }
       throw new HttpError(500, "Couldn't create the match. Try again.");
-    }
-
-    case "quick": {
-      const format = formatOf(body);
-      const pace = format === "live" ? "live" : "async";
-      const size = Number(body.size);
-      if (body.category && !isValidPoolId(body.category)) throw new HttpError(400, "Unknown game type.");
-      const since = new Date(Date.now() - (pace === "live" ? LIVE_LOBBY_MS : ASYNC_LOBBY_MS)).toISOString();
-      let q = db
-        .from("group_matches")
-        .select("id")
-        .eq("status", "waiting")
-        .eq("visibility", "public")
-        .eq("format", format)
-        .eq("size", size)
-        .neq("host_id", userId)
-        .gte("created_at", since)
-        .order("created_at", { ascending: true })
-        .limit(5);
-      if (body.category) q = q.eq("category", body.category);
-      const { data: open } = await q;
-      for (const row of open ?? []) {
-        try {
-          const joined = await handleGroup(db, userId, { op: "join", id: row.id as string });
-          return { ...joined, joined: true };
-        } catch {
-          // Full or started by now; try the next one.
-        }
-      }
-      const pools = allPoolIds().filter((id) => {
-        const p = getPool(id);
-        return Math.floor(p.length / ROSTER_SIZE) >= size;
-      });
-      const category = body.category ?? pools[Math.floor(Math.random() * pools.length)];
-      const created = await handleGroup(
-        db,
-        userId,
-        { op: "create", category: category ?? null, size, visibility: "public", format },
-        !body.category,
-      );
-      return { ...created, joined: false };
     }
 
     case "join": {

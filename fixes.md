@@ -26,7 +26,7 @@ Source: a full read-only codebase review done on 2026-11-21: UI layer, applicati
 - [ ] **Do Phase 0 (security) first?** Strongly recommended.
 - [ ] **Production database:** confirm the actual production schema, policies and grants. Production may differ from the scripts.
 - [ ] **Is the repository public?** If yes, the admin email hardcoded in `app/api/admin/regen-titles/route.ts` is already exposed.
-- [ ] **`/career` and `/tournament` pages:** keep or remove? `/career` has no links to it. `/tournament` appears only in `app/sitemap.ts`.
+- [x] **`/career` and `/tournament` pages:** removed (2026-12-04), with `/api/tournament` and the unused group Quick Match op. The database tables they used (`daily_tournaments`) are kept, not dropped; whether to drop them is a later decision.
 
 ---
 
@@ -131,7 +131,7 @@ These are live risks today, independent of the restructure. Verify each one agai
 - [x] **0.11 A host who also plays can see sealed bids.** **Status:** Done: the view is refused and hidden while the host is playing.
   - Problem: `app/api/group/host-view/route.ts:36` checks only `host_id`. When `host_plays` is set (`group/route.ts:94`), the host can read all bids and then resubmit their own list, because the list is upserted (`group/route.ts:538`).
   - Fix: reject the request when the host is seated, or until all lists are in.
-- [ ] **0.12 Database policy holes.** **Status:** lockdown written in `db/schema/phase0-lockdown.sql` from the 2026-11-25 production audit; run it after deploy. It covers tournaments, challenges (column grants), friendships, profile columns, and a new finding: production let anyone read live round-by-round group bids. Deferred, low risk: public read of profiles and games (coins and email setting visible), chat display-name spoofing, and `get_friends(for_user)`.
+- [ ] **0.12 Database policy holes.** **Status:** lockdown written in `db/schema/phase0-lockdown.sql` from the 2026-11-25 production audit; run it after deploy. It covers tournaments, challenges (column grants), friendships, profile columns, and a new finding: production let anyone read live round-by-round group bids. Deferred, low risk: public read of profiles and games (coins and email setting visible), chat display-name spoofing, and `get_friends(for_user)`. (All three now fixed: chat names and `get_friends` in trust-security, the profile and `group_members` reads in public-reads.)
   - `daily-tournament.sql:26-32`: any authenticated user can UPDATE any tournament, and INSERT is `with check (true)`. Fix: drop both policies; the server uses the service role.
   - `challenges.sql:39-42`: the claimer can rewrite any column. Fix: claim through an RPC, or limit the columns.
   - `friendships.sql:33`: the UPDATE policy has no WITH CHECK, so a requester can accept their own request. Fix: add a WITH CHECK. Also, `get_friends(for_user)` returns anyone's friend list.

@@ -1,10 +1,10 @@
 /**
  * Starting states, requests and outside-service fakes for the site API tests
- * (tests/api/poll, track, recap, unsubscribe, client-error, tournament,
+ * (tests/api/poll, track, recap, unsubscribe, client-error,
  * franchise board/results/table, leaderboard-alert, pools, account), against
  * the local Supabase stack.
  *
- * Shared singletons (today's poll, this week's tournament and challenge, the
+ * Shared singletons (today's poll, this week's challenge, the
  * franchise month) are keyed by the clock. A test that touches one freezes the
  * clock (Date only) at `farOffInstant()`: a moment in a random year between
  * 2200 and 9999, so the day, week or month it reads is one no other test, and

@@ -1,8 +1,8 @@
 /**
  * luckyStrengths: the strengths a series is actually played at, the gap
  * stretched (or shrunk) around its midpoint until the best-of-7 odds match
- * the luck curve. Its odds are checked in luckySeriesOdds.test.ts (including
- * the known gap-0 bug); this checks the strengths themselves.
+ * the luck curve. Its odds are checked in luckySeriesOdds.test.ts; this
+ * checks the strengths themselves.
  *
  * No invalid-input path beyond equal strengths (tested): it takes two
  * strengths and a spread from the strength code.
@@ -37,6 +37,9 @@ test("a wide spread shrinks a 3-point edge", () => {
 
 // ── Invalid input ────────────────────────────────────────────────────
 
-test("equal strengths are played as they are", () => {
-  assert.deepEqual(luckyStrengths(80, 80, 9), [80, 80]);
+test("equal strengths are played around the same midpoint, the user a little weaker to cancel home court", () => {
+  const [u, c] = luckyStrengths(80, 80, 9);
+  assert.ok(Math.abs((u + c) / 2 - 80) < 1e-9, `${u}, ${c}`);
+  assert.ok(u < c && c - u < 1, `${u}, ${c}`);
+  assert.ok(Math.abs(seriesWinProbability(u, c) - 0.5) < 0.002);
 });

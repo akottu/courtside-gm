@@ -5,8 +5,9 @@
  * Each must still be open; once one refuses, it's fixed and comes off the list
  * (and off violations.md).
  *
- * Called with the database offline, so a gap that writes (GET /api/tournament
- * seeds the week's tournament) writes nothing to the shared test database.
+ * Called with the database offline, so a gap that writes writes nothing to
+ * the shared test database. The list is empty now: this file runs no tests
+ * until a gap is added.
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";

@@ -10,7 +10,7 @@ import { isValidPoolId } from "@/domain/players/pools";
  * never drops anyone straight into a rated game.
  */
 export interface LastSetup {
-  /** A solo mode id: "standard", "blacktop", "full-gm", "deficit", "mystery", "nomination", "sunk-cost", "xfactor", "gauntlet", "playoff-run", "career". */
+  /** A solo mode id: "standard", "blacktop", "full-gm", "deficit", "mystery", "nomination", "sunk-cost", "xfactor", "gauntlet", "playoff-run". */
   mode: string;
   category: string | null;
   difficulty: CpuDifficulty;
@@ -21,6 +21,10 @@ const KEY = "cgm:last-setup";
 /** The last few different set-ups, newest first, for the home page's Recent row. */
 const RECENT_KEY = "cgm:recent-setups";
 const RECENT_MAX = 6;
+
+/** Modes that no longer have a page (Story Mode's /career, removed 2026-12-04): a set-up in one isn't offered again. */
+const REMOVED_MODES: ReadonlySet<string> = new Set(["career"]);
+export const isReplayableMode = (mode: string) => !REMOVED_MODES.has(mode);
 
 export const sameSetup = (a: Omit<LastSetup, "at">, b: Omit<LastSetup, "at">) =>
   a.mode === b.mode && (a.category ?? null) === (b.category ?? null) && a.difficulty === b.difficulty;
@@ -41,7 +45,7 @@ export function loadRecentSetups(): LastSetup[] {
     const raw = JSON.parse(localStorage.getItem(RECENT_KEY) ?? "[]") as LastSetup[];
     if (!Array.isArray(raw)) return [];
     return raw
-      .filter((s) => s && typeof s.mode === "string")
+      .filter((s) => s && typeof s.mode === "string" && isReplayableMode(s.mode))
       .map((s) => ({
         ...s,
         difficulty: parseDifficulty(s.difficulty, "starter"),
@@ -57,7 +61,7 @@ export function loadLastSetup(): LastSetup | null {
     const raw = localStorage.getItem(KEY);
     if (!raw) return null;
     const s = JSON.parse(raw) as LastSetup;
-    if (typeof s.mode !== "string") return null;
+    if (typeof s.mode !== "string" || !isReplayableMode(s.mode)) return null;
     return {
       ...s,
       difficulty: parseDifficulty(s.difficulty, "starter"),
@@ -90,7 +94,6 @@ export function setupHref(s: Pick<LastSetup, "mode" | "category" | "difficulty">
       return `/x-factor${qs}`;
     case "gauntlet":
     case "playoff-run":
-    case "career":
       return `/${s.mode}`;
     default:
       return `/${s.mode}${qs}`;

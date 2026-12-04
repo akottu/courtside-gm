@@ -52,7 +52,11 @@ describe("profiles/profileWrites", () => {
          username = $2, email_notifications = false where id = $1`,
         [id, `hoop${id.slice(0, 8)}`],
       );
-      return profileOf(tx, id, "display_name, avatar_url, username, email_notifications");
+      // The email setting is private: a player reads their own row through get_my_profile().
+      const r = await tx.query(
+        "select display_name, avatar_url, username, email_notifications from public.get_my_profile()",
+      );
+      return r.rows[0];
     });
     assert.deepEqual(row, {
       display_name: "Hoop Head",
@@ -106,6 +110,8 @@ describe("profiles/profileWrites", () => {
         "update public.profiles set display_name = 'Hijacked', email_notifications = false where id = $1",
         [them],
       );
+      // Read back as the database owner: another player's email setting isn't the caller's to read.
+      await tx.exec("reset role");
       return { updated: r.affectedRows, row: await profileOf(tx, them, "display_name, email_notifications") };
     });
     assert.deepEqual(result, { updated: 0, row: { display_name: "Their Name", email_notifications: true } });

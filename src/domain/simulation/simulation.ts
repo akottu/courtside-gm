@@ -137,30 +137,37 @@ export function seriesWinProbability(userStrength: number, cpuStrength: number):
   return userTakesIt;
 }
 
+/** How far past the stretched gap luckyStrengths looks, enough to cancel home court (about 0.4). */
+const HOME_COURT_REACH = 2;
+
 /**
  * The strengths a series is actually played at, so the better team's chance
  * comes out as src/domain/simulation/luck says for this set of players: the gap between the
  * two is stretched (or shrunk) around their midpoint until the best-of-7
  * odds match. Scores stay centred on the real strengths, so a lopsided
  * matchup reads as a lopsided box score.
+ *
+ * The played gap may cross zero: the user has home court in games 1, 2, 5
+ * and 7 (worth about 0.4 of strength), so equal teams play with the user a
+ * little weaker, which makes the series even, as the curve says.
  */
 export function luckyStrengths(userStrength: number, cpuStrength: number, spread: number): [number, number] {
   const gap = userStrength - cpuStrength;
-  if (gap === 0) return [userStrength, cpuStrength];
   const target = luckWinProbability(gap, spread);
   const mid = (userStrength + cpuStrength) / 2;
-  const odds = (m: number) => seriesWinProbability(mid + (gap * m) / 2, mid - (gap * m) / 2);
-  // Odds move with m in the gap's direction, so search for the m that hits the target.
-  let lo = 0;
-  let hi = 40;
-  const up = gap > 0;
+  const odds = (played: number) => seriesWinProbability(mid + played / 2, mid - played / 2);
+  // Odds rise with the played gap, so search for the gap that hits the target:
+  // up to 40 times the real gap, plus room to cancel home court either way.
+  const reach = 40 * Math.abs(gap) + HOME_COURT_REACH;
+  let lo = -reach;
+  let hi = reach;
   for (let i = 0; i < 50; i++) {
-    const m = (lo + hi) / 2;
-    if (odds(m) < target === up) lo = m;
-    else hi = m;
+    const played = (lo + hi) / 2;
+    if (odds(played) < target) lo = played;
+    else hi = played;
   }
-  const m = (lo + hi) / 2;
-  return [mid + (gap * m) / 2, mid - (gap * m) / 2];
+  const played = (lo + hi) / 2;
+  return [mid + played / 2, mid - played / 2];
 }
 
 /** The chance the user wins a series between these strengths, with this set's luck. */
