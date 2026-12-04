@@ -101,7 +101,7 @@ Drafts for 2–8 players (Playoff Run, The Cut, Sealed List: `mode`), with guest
 
 | Table | Purpose | Read |
 |---|---|---|
-| `group_matches` | The group: code, mode (`playoff-run`, `gauntlet`, `sealed-list`: always sealed format, finished by a round robin), format, pace, size, host, state, results, The Cut's rounds, deadlines | Members (via `is_group_member`), the host, anyone if public and `waiting`, anyone once `done` |
+| `group_matches` | The group: code, mode (`playoff-run`, `gauntlet`, `sealed-list` and `read-the-room`: always sealed format, finished by a round robin; Read the Room's median bid wins, 3 GMs at least), format, pace, size, host, state, results, The Cut's rounds, deadlines | Members (via `is_group_member`), the host, anyone if public and `waiting`, anyone once `done` |
 | `group_members` | Seats: name, submitted, bid turn, misses, CPU flag, place, rating change | **Everyone** (see §7) |
 | `group_lists` | Sealed format: each player's bid list | The player |
 | `group_round_bids` | Rounds format: each player's bid per turn | The player |

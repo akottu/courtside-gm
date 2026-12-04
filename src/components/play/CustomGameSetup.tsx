@@ -6,7 +6,7 @@ import { btnPrimary } from "@/components/ui";
 import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Avatar from "@/components/ui/Avatar";
-import ModePicker, { GAUNTLET_CHOICE, isGroupChoice, SEALED_CHOICE, type ModeChoice } from "./ModePicker";
+import ModePicker, { GAUNTLET_CHOICE, isGroupChoice, ROOM_CHOICE, SEALED_CHOICE, type ModeChoice } from "./ModePicker";
 import PoolPicker from "./PoolPicker";
 import { Chips, Choice, Label } from "./SetupControls";
 import { useAuth } from "@/hooks/AuthContext";
@@ -20,6 +20,7 @@ import {
   roundHoursLabel,
 } from "@/domain/pvp/groupGauntlet";
 import { gameMode, isGameMode } from "@/domain/modes/modes";
+import { GROUP_MIN, ROOM_MIN } from "@/domain/pvp/groupDraft";
 import { pickRandomPool } from "@/domain/players/randomPool";
 import { isPoolUnlocked } from "@/domain/progression/poolUnlocks";
 import { useCoins } from "@/hooks/useCoins";
@@ -104,7 +105,7 @@ export default function CustomGameSetup({ aside }: { aside?: React.ReactNode } =
     params.get("opponent") === "cpu" ? "cpu" : (saved.opponent ?? "link"),
   );
   const [difficulty, setDifficulty] = useState<CpuDifficulty>(saved.difficulty ?? "starter");
-  const [groupSize, setGroupSize] = useState(saved.groupSize ?? 4);
+  const [chosenSize, setGroupSize] = useState(saved.groupSize ?? 4);
   const [gauntletHours, setGauntletHours] = useState<number>(
     isGauntletRoundHours(saved.gauntletHours) ? saved.gauntletHours : DEFAULT_GAUNTLET_ROUND_HOURS,
   );
@@ -148,14 +149,22 @@ export default function CustomGameSetup({ aside }: { aside?: React.ReactNode } =
   }
 
   const isGroup = isGroupChoice(mode);
+  // Read the Room needs 3 GMs at least: a smaller size chosen for another mode counts as 3 here.
+  const groupSize = mode === ROOM_CHOICE ? Math.max(ROOM_MIN, chosenSize) : chosenSize;
   const isGauntlet = mode === GAUNTLET_CHOICE;
-  const groupName = isGauntlet ? "The Cut" : mode === SEALED_CHOICE ? "Sealed List" : "Playoff Run";
+  const groupName = isGauntlet
+    ? "The Cut"
+    : mode === SEALED_CHOICE
+      ? "Sealed List"
+      : mode === ROOM_CHOICE
+        ? "Read the Room"
+        : "Playoff Run";
   const def = isGroup ? null : gameMode(mode);
   const vsCpu = !isGroup && opponent === "cpu";
   // A Playoff Run drafts every GM from one pool; Gauntlet rounds are 1v1 drafts.
   const minPlayers = isGroup && !isGauntlet ? groupSize * 5 : (def?.poolSize ?? 10);
   // Sealed List (a group game) is only ever sealed lists, so there's no bidding style to pick.
-  const sealedOnly = mode === SEALED_CHOICE;
+  const sealedOnly = mode === SEALED_CHOICE || mode === ROOM_CHOICE;
   const canSeal = !sealedOnly && ((isGroup && !isGauntlet) || (def?.sealed ?? false));
   // New games are always async (a day a move). Live games still work, and old
   // ones still show, but there aren't enough people on at once for a shot clock.
@@ -202,7 +211,7 @@ export default function CustomGameSetup({ aside }: { aside?: React.ReactNode } =
     const result = isGroup
       ? await groupAction({
           op: "create",
-          mode: isGauntlet ? "gauntlet" : "sealed-list",
+          mode: isGauntlet ? "gauntlet" : mode === ROOM_CHOICE ? ROOM_CHOICE : SEALED_CHOICE,
           hours: isGauntlet ? gauntletHours : undefined,
           // Gauntlet with no pool picked: a random pool each round.
           category: isGauntlet ? pool : (pool ?? pickRandomPool(groupSize * 5, canPlay)),
@@ -311,7 +320,7 @@ export default function CustomGameSetup({ aside }: { aside?: React.ReactNode } =
               <Chips
                 label={isGauntlet ? "How many GMs" : `How many GMs · pool of ${groupSize * 5}`}
                 value={groupSize}
-                options={[2, 3, 4, 5, 6, 7, 8]}
+                options={[2, 3, 4, 5, 6, 7, 8].filter((n) => n >= (mode === ROOM_CHOICE ? ROOM_MIN : GROUP_MIN))}
                 onChange={(n) => {
                   setGroupSize(n);
                   remember({ groupSize: n });

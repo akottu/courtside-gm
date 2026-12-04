@@ -26,6 +26,8 @@ interface SealedListFormProps {
   rosterSize?: number;
   /** Second Price: the winner pays the other bid, not their own. */
   secondPrice?: boolean;
+  /** Read the Room: the median bid wins, not the highest. */
+  median?: boolean;
 }
 
 /**
@@ -46,6 +48,7 @@ export default function SealedListForm({
   budget = STARTING_BUDGET,
   rosterSize = 5,
   secondPrice = false,
+  median = false,
 }: SealedListFormProps) {
   const [lines, setLines] = useState<Record<number, Line>>(() => {
     if (initialBids && initialBids.length > 0) {
@@ -87,9 +90,17 @@ export default function SealedListForm({
         ) : (
           <>
             Bid on every player at once. They come up{" "}
-            <span className="font-semibold text-neutral-200">top to bottom</span>; higher bid wins and pays{" "}
-            {secondPrice ? "the other bid" : "their bid"}. If a player comes up and you can&rsquo;t afford what you
-            listed, that bid is dropped. {tieRule} You need {rosterSize} players and have ${budget}.
+            <span className="font-semibold text-neutral-200">top to bottom</span>;{" "}
+            {median ? (
+              <>
+                the <span className="font-semibold text-neutral-200">median</span> bid wins (the lower middle one on an
+                even count) and pays it.
+              </>
+            ) : (
+              <>higher bid wins and pays {secondPrice ? "the other bid" : "their bid"}.</>
+            )}{" "}
+            If a player comes up and you can&rsquo;t afford what you listed, that bid is dropped. {tieRule} You need{" "}
+            {rosterSize} players and have ${budget}.
           </>
         )}
       </div>

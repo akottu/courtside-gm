@@ -193,7 +193,11 @@ export function simulateSeries(
   cpuRoster: Roster,
   category?: string,
   streamPrefix?: string,
-  opts: { noiseScale?: number } = {},
+  opts: {
+    noiseScale?: number;
+    /** Added to each side's team score before the series (Luxury Tax takes its tax off here). */
+    adjust?: { user: number; cpu: number };
+  } = {},
 ): SeriesResult {
   const prefix = streamPrefix ?? "sim";
   if (!streamPrefix) {
@@ -202,8 +206,8 @@ export function simulateSeries(
     restartStreams("sim:");
   }
   const [userStrength, cpuStrength] = luckyStrengths(
-    teamStrength(userRoster) + chemistryBoost(userRoster, category),
-    teamStrength(cpuRoster) + chemistryBoost(cpuRoster, category),
+    teamStrength(userRoster) + chemistryBoost(userRoster, category) + (opts.adjust?.user ?? 0),
+    teamStrength(cpuRoster) + chemistryBoost(cpuRoster, category) + (opts.adjust?.cpu ?? 0),
     standardSpread(userRoster, cpuRoster),
   );
 

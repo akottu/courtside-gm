@@ -36,6 +36,13 @@ test("Blacktop is scored as threes on its own rules, not as a five-man lineup", 
   assert.notEqual(p, cpuWinChance({ ...s, rules: undefined }));
 });
 
+test("Luxury Tax counts the tax: equal fives, the user's cost $45, the CPU's $25, so the CPU is the favorite", () => {
+  const players = ["PG", "SG", "SF", "PF", "C"].map((pos) => madeUpPlayer(85, [pos]));
+  const d: DraftState = { ...finishedDraft(rosterOf(players, 9), rosterOf(players, 5)), luxuryTax: true };
+  assert.ok(cpuWinChance(d) > 0.9, `${cpuWinChance(d)}`);
+  assert.ok(near(cpuWinChance({ ...d, luxuryTax: undefined }), 0.5));
+});
+
 test("Full GM counts facilities: equal rosters, the CPU's $40 left over makes it the favorite", () => {
   const s = finishedDraft(gmTeam(85), gmTeam(85), { rules: "full-gm", budgets: { user: 0, cpu: 40 } });
   assert.ok(cpuWinChance(s) > 0.5);

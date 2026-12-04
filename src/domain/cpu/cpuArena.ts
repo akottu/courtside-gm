@@ -30,6 +30,8 @@ import { drawPool, getPool } from "@/domain/players/pools";
 import { resolveSealed } from "@/domain/pvp/pvpEngine";
 import { random, withSeed } from "@/domain/rng";
 import { withXFactor } from "@/domain/modes/xfactor";
+import { freshSteals } from "@/domain/modes/steal";
+import { warOpener, warOutcome } from "@/domain/modes/biddingWar";
 
 export const ARENA_MODES = [
   "standard",
@@ -40,6 +42,10 @@ export const ARENA_MODES = [
   "sunk-cost",
   "xfactor",
   "second-price",
+  "open-book",
+  "luxury-tax",
+  "steal",
+  "bidding-war",
   "sealed-list",
   "package-deal",
   "falling-price",
@@ -113,6 +119,15 @@ function newDraft(mode: ArenaMode, poolId: string, seed: string): DraftState {
     case "second-price":
       s = { ...createModeDraft({ ...base, pool: drawPool(poolId) }), secondPrice: true };
       break;
+    case "steal":
+      s = { ...createModeDraft({ ...base, pool: drawPool(poolId) }), steal: freshSteals() };
+      break;
+    case "luxury-tax":
+      s = {
+        ...createModeDraft({ ...base, pool: drawPool(poolId), userBudget: 50, cpuBudget: 50, economyBudget: 25 }),
+        luxuryTax: true,
+      };
+      break;
     case "downhill":
       s = { ...createModeDraft({ ...base, pool: drawPool(poolId) }), downhill: { user: null, cpu: null } };
       break;
@@ -151,6 +166,20 @@ function fallingRound(s: DraftState, a: Contender, b: Contender, seed: string): 
     : resolveRound(s, pass, { passed: false, amount: cb });
 }
 
+/** Bidding War between two CPUs: each raises $1 in turns up to its own bid on him (src/domain/modes/biddingWar). */
+function warRound(s: DraftState, a: Contender, b: Contender): DraftState {
+  const limit = (side: "user" | "cpu", who: Contender) => {
+    const act = actionFor(s, side, who);
+    return act.passed ? 0 : Math.min(act.amount, side === "user" ? s.userBudget : s.cpuBudget);
+  };
+  const { winner, price } = warOutcome({ user: limit("user", a), cpu: limit("cpu", b) }, warOpener(s));
+  const pass = { passed: true as const };
+  if (!winner) return resolveRound(s, pass, pass);
+  const won = { passed: false as const, amount: price };
+  const lost = price > 1 ? { passed: false as const, amount: price - 1 } : pass;
+  return winner === "user" ? resolveRound(s, won, lost) : resolveRound(s, lost, won);
+}
+
 function sealedList(s: DraftState, side: "user" | "cpu", who: Contender) {
   const view = side === "cpu" ? s : flipPerspective(s);
   return play(who, (tier) => brainSealedList({ ...view, difficulty: tier }, tier, resolveSealed));
@@ -184,7 +213,9 @@ export function duelDraft(mode: ArenaMode, a: Contender, b: Contender, seed: str
           s =
             mode === "falling-price"
               ? fallingRound(s, a, b, seed)
-              : resolveRound(s, actionFor(s, "user", a), actionFor(s, "cpu", b));
+              : mode === "bidding-war"
+                ? warRound(s, a, b)
+                : resolveRound(s, actionFor(s, "user", a), actionFor(s, "cpu", b));
         }
         s = settle(s);
         if (s.phase === "placing") break; // shouldn't happen with no humans

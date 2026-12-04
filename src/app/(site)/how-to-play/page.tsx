@@ -28,10 +28,23 @@ const MODES: [string, string, string][] = [
   ["Sunk Cost", "/sunk-cost", "$50 each, and a bid you lose is still spent."],
   ["X-Factor", "/x-factor", "Every player carries a trait that might swing a game."],
   ["Second Price", "/second-price", "The top bid wins but pays the runner-up's bid."],
+  ["Open Book", "/open-book", "See every player and the order they come up in, then plan your bids."],
+  ["Luxury Tax", "/luxury-tax", "Spend past $25, up to $50, but every dollar over costs team score."],
+  ["Steal", "/steal", "Twice a draft, take a player the other side just won by paying his price plus half."],
+  [
+    "Bidding War",
+    "/bidding-war",
+    "No blind bids: you and the CPU raise $1 at a time on a short clock until one drops out.",
+  ],
   [
     "Sealed List",
     "/sealed-list",
     "A group game: everyone hands in a bid on every player, then everyone plays everyone.",
+  ],
+  [
+    "Read the Room",
+    "/read-the-room",
+    "A group game of sealed lists where the median bid wins each player, not the highest.",
   ],
   ["Package Deal", "/package-deal", "Players come in pairs; one bid buys both."],
   ["Falling Price", "/falling-price", "The price ticks down live; first to grab him gets him."],
