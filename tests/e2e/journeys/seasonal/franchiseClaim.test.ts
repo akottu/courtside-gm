@@ -17,7 +17,7 @@
  */
 import { after, test } from "node:test";
 import assert from "node:assert/strict";
-import { dayOfMonth, franchiseMonth, franchisePlayers } from "@/domain/modes/franchise";
+import { dayOfMonth, franchiseMonth, franchisePlayers, planClaim } from "@/domain/modes/franchise";
 import { GM_ROSTER_SIZE } from "@/domain/modes/fullGm";
 import { newLocalAccount, useLocalStack } from "../../../helpers/localSupabase";
 import { appUrl, assertNoPageErrors, useBrowser, type JourneyPage } from "../../../helpers/journey";
@@ -93,10 +93,13 @@ test("a player whose full roster a weak player wouldn't improve sees 'Wouldn't h
   const { jp, id } = await playerWith(browser());
   const month = franchiseMonth();
   const best = [...franchisePlayers()].sort((a, b) => b.rating - a.rating).slice(0, GM_ROSTER_SIZE);
-  const roster = best.map((p) => ({ player_id: p.id, paid: 1, at: new Date().toISOString() }));
+  // With their seasons, as claims store them: without, three LeBron versions read as one LeBron three times,
+  // and a weak small forward would then help.
+  const roster = best.map((p) => ({ player_id: p.id, season: p.season, paid: 1, at: new Date().toISOString() }));
   await insertTeam(month, id, { joined_day: dayOfMonth(), roster, spent: GM_ROSTER_SIZE });
   const { lotId, player } = await lotOnBoard(lots, {
-    pick: (ps) => ps.filter((p) => p.rating < 60).reverse(),
+    // Only players this roster really doesn't want (the page's own rule), so the pick can't land on one it does.
+    pick: (ps) => ps.filter((p) => p.rating < 60 && !planClaim(best, p)).reverse(),
     startPrice: 1,
     tier: "bench",
   });
