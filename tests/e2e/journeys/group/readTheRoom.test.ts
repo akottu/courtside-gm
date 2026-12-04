@@ -39,10 +39,10 @@ test("a player plays Read the Room against seven CPUs: their list in, the median
   await p.jp.page.getByRole("button", { name: "Yes, lock it in" }).click();
 
   // Ending state: the champion on screen is the stored one, and the stored draft is a median draft.
-  await p.jp.page.getByText("Champion", { exact: true }).waitFor({ timeout: 30_000 });
-  const shown = (
-    await p.jp.page.getByText("Champion", { exact: true }).locator("xpath=following-sibling::p[1]").innerText()
-  ).trim();
+  // The result box (a player's accolades can say "Champion" too).
+  const champion = p.jp.page.getByRole("region", { name: "Champion" });
+  await champion.waitFor({ timeout: 30_000 });
+  const shown = (await champion.locator("p").nth(1).innerText()).trim();
   const { data, error } = await useLocalStack()
     .admin.from("group_matches")
     .select("mode, status, state, results")
