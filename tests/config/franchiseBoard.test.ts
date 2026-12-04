@@ -1,29 +1,27 @@
-// Configuration: the Franchise board's tiers agree with the player data.
-// Every tier the board has spots for has more players than spots under
-// pickLotPlayer's own rule (no version listed twice in a month), so a claimed
-// or dropped lot can always be refilled.
+// Configuration: the Franchise board agrees with the player data. A full
+// board of BOARD_SIZE, every version on it a different player, still leaves
+// someone new under pickLotPlayer's rules for a whole month of refills, so the
+// board always has BOARD_SIZE lots.
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { BOARD, pickLotPlayer, tierOf, versionKey, type LotTier } from "@/domain/modes/franchise";
+import { BOARD_SIZE, pickLotPlayer, versionKey } from "@/domain/modes/franchise";
 import { random, withSeed } from "@/domain/rng";
 
-test("with every spot of a tier filled, there is still someone new for that tier", () => {
-  const tiers = Array.from(new Set(BOARD)) as LotTier[];
-  for (const tier of tiers) {
-    const spots = BOARD.filter((t) => t === tier).length;
-    withSeed(`board-${tier}`, () => {
-      const rnd = () => random("lot");
-      const listed = new Set<string>();
-      for (let i = 0; i < spots; i++) {
-        const p = pickLotPlayer(tier, listed, rnd);
-        assert.ok(p, `${tier}: spot ${i + 1} filled`);
-        listed.add(versionKey(p));
-      }
+/** More than a month can list: every spot refilled every day for 31 days. */
+const MONTH_OF_LOTS = BOARD_SIZE * 31;
 
-      const next = pickLotPlayer(tier, listed, rnd);
-
-      assert.ok(next, `${tier}: a refill exists`);
-      assert.ok(!listed.has(versionKey(next)) && tierOf(next.rating) === tier);
-    });
-  }
+test("a month of refills never runs out, and the board never holds two versions of one player", () => {
+  withSeed("franchise-board", () => {
+    const rnd = () => random("lot");
+    const listed = new Set<string>();
+    const board: number[] = [];
+    for (let i = 0; i < MONTH_OF_LOTS; i++) {
+      if (board.length === BOARD_SIZE) board.splice(Math.floor(rnd() * BOARD_SIZE), 1); // a lot claimed or dropped
+      const p = pickLotPlayer(listed, new Set(board), rnd);
+      assert.ok(p, `lot ${i + 1} filled`);
+      assert.ok(!board.includes(p.id), `${p.name}: a second version on the board`);
+      listed.add(versionKey(p));
+      board.push(p.id);
+    }
+  });
 });
