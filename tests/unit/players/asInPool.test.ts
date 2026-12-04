@@ -103,11 +103,7 @@ test("an unknown or empty pool id leaves him as he is", () => {
   assert.deepEqual(asInPool(p, ""), p);
 });
 
-test(
-  "a pool id that is a name every object has (toString, constructor) leaves him as he is",
-  { todo: "violations.md: Object built-in names pass as ids" },
-  () => {
-    const p = player({ poolRatings: { champions: 93 }, poolJerseys: { champions: { team: second, number: 13 } } });
-    for (const id of ["toString", "constructor"]) assert.deepEqual(asInPool(p, id), p, id);
-  },
-);
+test("a pool id that is a name every object has (toString, constructor) leaves him as he is", () => {
+  const p = player({ poolRatings: { champions: 93 }, poolJerseys: { champions: { team: second, number: 13 } } });
+  for (const id of ["toString", "constructor"]) assert.deepEqual(asInPool(p, id), p, id);
+});

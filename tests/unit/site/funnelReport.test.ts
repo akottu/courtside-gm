@@ -122,21 +122,17 @@ test("a visitor first seen before the window is a visitor in it, but not a new a
   assert.equal(r.funnel.started, 0);
 });
 
-test(
-  "on the night after clocks spring forward, the daily rows still include the day before",
-  { todo: "violations.md: Funnel report skips a day after clocks spring forward" },
-  () => {
-    // 2026-03-09T04:30Z is 12:30 AM on Mar 9 in New York (EDT since Mar 8, 2 AM).
-    const now = Date.parse("2026-03-09T04:30:00Z");
-    const rows = [funnelRow("a", "draft_started", "2026-03-08T15:00:00Z", { place: "cpu" })];
-    const r = buildFunnelReport(rows, 3, now);
-    assert.deepEqual(
-      r.daily.map((d) => d.day),
-      ["2026-03-09", "2026-03-08", "2026-03-07", "2026-03-06"],
-    );
-    assert.equal(r.daily.find((d) => d.day === "2026-03-08")?.started, 1);
-  },
-);
+test("on the night after clocks spring forward, the daily rows still include the day before", () => {
+  // 2026-03-09T04:30Z is 12:30 AM on Mar 9 in New York (EDT since Mar 8, 2 AM).
+  const now = Date.parse("2026-03-09T04:30:00Z");
+  const rows = [funnelRow("a", "draft_started", "2026-03-08T15:00:00Z", { place: "cpu" })];
+  const r = buildFunnelReport(rows, 3, now);
+  assert.deepEqual(
+    r.daily.map((d) => d.day),
+    ["2026-03-09", "2026-03-08", "2026-03-07", "2026-03-06"],
+  );
+  assert.equal(r.daily.find((d) => d.day === "2026-03-08")?.started, 1);
+});
 
 // ── Invalid input: empty, unknown or malformed rows ───────────────────────────
 

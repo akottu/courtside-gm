@@ -50,7 +50,7 @@ function deduplicateByPlayerId(entries: PoolEntry[]): PoolEntry[] {
 
 /** All valid pool IDs: anything in POOL_DATA + "legends" meta-pool. */
 export function isValidPoolId(id: string): boolean {
-  return id === "legends" || hasPool(id);
+  return typeof id === "string" && (id === "legends" || hasPool(id));
 }
 
 /** Human-readable name for any pool ID. */

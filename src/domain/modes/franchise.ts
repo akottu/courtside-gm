@@ -166,7 +166,12 @@ export function franchisePlayers(): Player[] {
   if (!everyone) {
     everyone = versionEntries().map(poolEntryToPlayer).filter(isRealPlayer);
     byKey = new Map(everyone.map((p) => [versionKey(p), p]));
-    bestOf = new Map(bestEntries().map((e) => [e.playerId, poolEntryToPlayer(e)]));
+    bestOf = new Map(
+      bestEntries()
+        .map(poolEntryToPlayer)
+        .filter(isRealPlayer)
+        .map((p) => [p.id, p]),
+    );
   }
   return everyone;
 }

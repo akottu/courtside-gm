@@ -76,11 +76,14 @@ const TEAM_THEME_MAP: Record<string, string> = {
  * Per-pool rating overrides (poolRatings) are always applied.
  */
 export function asInPool(player: Player, categoryId: CategoryId | string): Player {
-  const poolRating = player.poolRatings?.[categoryId];
+  // Own keys only: an id like "toString" names something on every object, not a pool.
+  const own = <T>(map: Record<string, T> | undefined): T | undefined =>
+    map && Object.hasOwn(map, categoryId) ? map[categoryId] : undefined;
+  const poolRating = own(player.poolRatings);
   const ratingOverride = poolRating !== undefined ? { rating: poolRating } : {};
 
   // 1. Explicit per-pool jersey override
-  const poolJersey = player.poolJerseys?.[categoryId];
+  const poolJersey = own(player.poolJerseys);
   if (poolJersey) {
     const { team, number } = poolJersey;
     return { ...player, ...ratingOverride, number, teams: [team, ...player.teams.filter((t) => t !== team)] };
@@ -93,7 +96,7 @@ export function asInPool(player: Player, categoryId: CategoryId | string): Playe
   }
 
   // 3. Team-legend daily themes → wear that team's jersey
-  const themeTeam = TEAM_THEME_MAP[categoryId];
+  const themeTeam = own(TEAM_THEME_MAP);
   if (themeTeam && player.teams.includes(themeTeam)) {
     return { ...player, ...ratingOverride, teams: [themeTeam, ...player.teams.filter((t) => t !== themeTeam)] };
   }
