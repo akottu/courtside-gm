@@ -45,6 +45,16 @@ test("every five-man mode adds chemistry to the standard strength", () => {
   assert.ok(chemistryBoost(team, "hall-of-fame") > 0, "the team has chemistry to add");
 });
 
+test("Luxury Tax takes the tax off: a five that cost $40 plays 3.6 under the same five at $25", () => {
+  const players = namedRoster("Magic Johnson", "Kobe Bryant", "Kevin Durant", "Kevin Garnett", "Hakeem Olajuwon").map(
+    (e) => e!.player,
+  );
+  const cheap = rosterOf(players, 5);
+  const dear = rosterOf(players, 8);
+  const gap = modeStrength("luxury-tax", cheap, MIXED) - modeStrength("luxury-tax", dear, MIXED);
+  assert.equal(Math.round(gap * 10) / 10, 3.6);
+});
+
 test("Package Deal's strength is the best five from its three pairs (the weakest fit cut), chemistry in", () => {
   // This seed's best five has chemistry, so leaving it out would show.
   const d = withSeed("h2h-pkg-2", () => createMatchDraft("package-deal", DEFAULT_POOL));

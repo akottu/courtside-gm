@@ -8,8 +8,8 @@
  * Legend and it drops a lot; it has to win many games to earn that back.
  *
  * Not rated: the Daily Draft and the weekly challenge (the same CPU and pool
- * for everyone, played again and again), and runs (Gauntlet, Playoff Run,
- * Career), which have their own ratings or none.
+ * for everyone, played again and again), and runs (Gauntlet, Playoff Run),
+ * which have their own ratings or none.
  */
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
@@ -31,6 +31,10 @@ const RATED: Record<string, string> = {
   "sunk-cost": "sunk-cost",
   xfactor: "xfactor",
   "second-price": "second-price",
+  "open-book": "open-book",
+  "luxury-tax": "luxury-tax",
+  steal: "steal",
+  "bidding-war": "bidding-war",
   "package-deal": "package-deal",
   "falling-price": "falling-price",
   downhill: "downhill",

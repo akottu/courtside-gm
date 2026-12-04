@@ -40,7 +40,12 @@ const MODE_LABELS: Record<string, string> = {
   "sunk-cost": "💸 Sunk Cost",
   xfactor: "✨ X-Factor",
   "second-price": "2️⃣ Second Price",
+  "open-book": "👀 Open Book",
+  "luxury-tax": "💎 Luxury Tax",
+  steal: "✋ Steal",
+  "bidding-war": "🔨 Bidding War",
   "sealed-list": "📝 Sealed List",
+  "read-the-room": "🎯 Read the Room",
   "package-deal": "🔗 Package Deal",
   "falling-price": "⌛ Falling Price",
   downhill: "⛷️ Downhill",
@@ -58,7 +63,12 @@ function playAgainHref(game: GameRecord): string | null {
       "nomination",
       "sunk-cost",
       "second-price",
+      "open-book",
+      "luxury-tax",
+      "steal",
+      "bidding-war",
       "sealed-list",
+      "read-the-room",
       "package-deal",
       "falling-price",
       "downhill",
@@ -67,7 +77,7 @@ function playAgainHref(game: GameRecord): string | null {
     return `/${mode}?category=${game.category}`;
   if (mode === "xfactor") return `/x-factor?category=${game.category}`;
   if (mode === "gauntlet") return "/gauntlet";
-  if (mode === "deficit" || mode === "playoff-run" || mode === "career") return `/${mode}`;
+  if (mode === "deficit" || mode === "playoff-run") return `/${mode}`;
   return null;
 }
 
@@ -137,6 +147,7 @@ export default function GamePage({ params }: { params: { id: string } }) {
       ? "🏆 CHAMPIONS!"
       : `ELIMINATED · ${game.series_result.split("-")[0]} ROUND${game.series_result.startsWith("1-") ? "" : "S"} WON`;
   } else if (mode === "career") {
+    // Story Mode games saved before /career was removed (2026-12-04).
     seriesTitle = "Season";
     resultText = game.user_won ? `🏆 CHAMPIONS · ${game.series_result} SEASON` : `SEASON OVER · ${game.series_result}`;
   }

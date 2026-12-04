@@ -52,7 +52,7 @@ Who writes, in the tables below: **Server** = API routes and server modules with
 
 | Table | Purpose | Writes | Read |
 |---|---|---|---|
-| `profiles` | One row per account: name, username, avatar, GM title, coins, purchases, pool unlocks, streak, email setting. PK `id` → `auth.users` (cascade) | Signup trigger; Browser: `display_name`, `avatar_url`, `username`, `email_notifications` only; Server: everything else. Checks: GM name 2–24 characters, username 2–24 lowercase letters and digits, coins never below zero | Everyone |
+| `profiles` | One row per account: name, username, avatar, GM title, coins, purchases, pool unlocks, streak, email setting. PK `id` → `auth.users` (cascade) | Signup trigger; Browser: `display_name`, `avatar_url`, `username`, `email_notifications` only; Server: everything else. Checks: GM name 2–24 characters, username 2–24 lowercase letters and digits, coins never below zero | Everyone: `id`, `display_name`, `avatar_url`, `username`, `gm_title`, `gm_title_reason`, `streak_count`. The player: their whole row, through `get_my_profile()` |
 | `admins` | Accounts that may open `/admin` (`requireAdmin`) | SQL Editor (`seed/admins.sql`) | Server |
 | `notifiable_users` (view) | Players with email on and an address: `id`, `display_name`, `email` | — | Server (`src/server/sendEmail.ts`, email crons) |
 
@@ -67,7 +67,7 @@ Who writes, in the tables below: **Server** = API routes and server modules with
 | `games` | Every finished game against the CPU, in any mode: rosters, ratings, series result, draft and series logs, recap, and (for rated games) the CPU level and rating change. FK `user_id` → `profiles` (cascade) | Server: `/api/games` saves a player's CPU game (refused in a mode they haven't opened) and `/api/games/rewards` sets the rating columns; head-to-head and group engines save theirs | Everyone |
 | `mode_week_entries` | Each player's ranked try at each day of a Mode of the Week (`week` is the Thursday it starts, `day` the Eastern day): when it started, its one-time token, and the game it became. FK `user_id` → `profiles` (cascade), `game_id` → `games` (set null) | Server (`/api/mode-week` opens it; `/api/games/rewards` links the game) | The player (own) |
 
-- `games_mode_valid` lists every mode a game can be saved under. A new mode must be added here and in a `changes/` script before it ships.
+- `games_mode_valid` lists every mode a game can be saved under. A new mode must be added here and in a `changes/` script before it ships. It still allows `career` (Story Mode, whose `/career` page was removed 2026-12-04): old games keep that mode, but `/api/games` no longer saves new ones.
 - Indexes: per player by date, by category, by mode; weekly challenge by week.
 - `mode_week_entries`: one per player per day (the first try that day). A try that never saved a game has no `game_id` and isn't on the board.
 
@@ -101,8 +101,8 @@ Drafts for 2–8 players (Playoff Run, The Cut, Sealed List: `mode`), with guest
 
 | Table | Purpose | Read |
 |---|---|---|
-| `group_matches` | The group: code, mode (`playoff-run`, `gauntlet`, `sealed-list`: always sealed format, finished by a round robin), format, pace, size, host, state, results, The Cut's rounds, deadlines | Members (via `is_group_member`), the host, anyone if public and `waiting`, anyone once `done` |
-| `group_members` | Seats: name, submitted, bid turn, misses, CPU flag, place, rating change | **Everyone** (see §7) |
+| `group_matches` | The group: code, mode (`playoff-run`, `gauntlet`, `sealed-list` and `read-the-room`: always sealed format, finished by a round robin; Read the Room's median bid wins, 3 GMs at least), format, pace, size, host, state, results, The Cut's rounds, deadlines | Members (via `is_group_member`), the host, anyone if public and `waiting`, anyone once `done` |
+| `group_members` | Seats: name, submitted, bid turn, misses, CPU flag, place, rating change | Whoever can read the group (members, the host, public lobbies, finished games); guests through the server |
 | `group_lists` | Sealed format: each player's bid list | The player |
 | `group_round_bids` | Rounds format: each player's bid per turn | The player |
 | `group_secrets` | The group's seed | Server |
@@ -145,7 +145,7 @@ Server writes (`src/server/franchiseServer.ts`, `/api/franchise`); everyone read
 
 | Table | Purpose | Writes | Read |
 |---|---|---|---|
-| `daily_tournaments` | The weekly tournament (hidden until it ships). `date` holds a week string like `2026-W48` | Server | Everyone |
+| `daily_tournaments` | The weekly tournament. `date` holds a week string like `2026-W48`. **Unused:** no code reads or writes it since `/tournament` and `/api/tournament` were removed (2026-12-04); kept, not dropped, until the owner decides | Server (none now) | Everyone |
 | `poll_votes` | Daily poll votes: one per account or browser id per day, final | Server (`/api/poll`) | Server |
 | `funnel_events` | Anonymous visitor funnel | Server (`/api/track`) | Server (`/admin/funnel`) |
 
@@ -158,9 +158,10 @@ Server writes (`src/server/franchiseServer.ts`, `/api/franchise`); everyone read
 | `handle_new_user()` | Signup trigger: creates the profile | Trigger only |
 | `chat_name_from_profile()` | Chat triggers: a message carries its sender's GM name, not the browser's | Trigger only |
 | `get_profile_by_username(uname)` | Public profile lookup | Everyone |
+| `get_my_profile()` | The caller's own whole profile row (coins, purchases, streak, email setting) | Signed-in players |
 | `get_leaderboard(min_games, limit)` | Net wins vs the CPU (capped at 100 rows) | Everyone |
 | `get_challenge_leaderboard(week, limit)` | Best weekly-challenge run per player (capped at 200), with the final team score (chemistry in) | Everyone |
-| `get_mode_week_leaderboard(week, limit)` | A Mode of the Week's board: each player's best day (capped at 200), by wins, then series margin, then final team score, with days played | Everyone |
+| `get_mode_week_leaderboard(week, limit)` | A Mode of the Week's board: each player's best day (capped at 200), by wins, then series margin (a one-game mode's points margin, shown as its score), then final team score, with days played | Everyone |
 | `get_beat_number_board(day, limit)` | A day's Beat the Number tries: winners by least spent, then the losses (capped at 200) | Everyone |
 | `get_rescue_job_board(day, limit)` | A day's Rescue Job tries: wins first, then by team score (capped at 200) | Everyone |
 | `get_player_title_stats(user_id)` | Stats behind a GM title | Server |
@@ -189,9 +190,7 @@ Changes to these tables are pushed to browsers (each row still filtered by its s
 Tracked in [docs/standards/violations.md](../docs/standards/violations.md); listed here so nobody mistakes them for intent.
 
 - **`games` results come from the browser:** the server saves them (`/api/games`) and checks their shape and mode, but not that the draft and series really happened, so a player can post a fake result (coins are decided on the server and capped). Phase 5.1.
-- **`group_members` is readable by everyone** (production policy `using (true)`): names, seats, guest ids and places. Guest ids alone don't let anyone act as a guest (that needs the token), but it's wider than needed. Review with the group pages in Phase 5.
-- **`profiles` is fully public,** including coins and the email setting.
-- **`daily_tournaments.winner_id` is a uuid but a CPU can win** with an id like `cpu-3`, so saving a CPU win fails. Fix before tournaments ship.
+- **`daily_tournaments.winner_id` is a uuid but a CPU can win** with an id like `cpu-3`, so saving a CPU win fails. Moot while the table is unused (`/tournament` was removed 2026-12-04); fix if tournaments ever come back.
 - **`in_app_notifications_type_valid`** is `not valid` in production: checked for new rows only.
 
 ## 8. Checking for drift

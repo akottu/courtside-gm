@@ -49,17 +49,22 @@ export const MODE_UNLOCKS: ModeUnlock[] = [
   mode("full-gm", "Full GM", "blacktop", 2),
   mode("gauntlet", "Gauntlet", "blacktop", 2),
   mode("nomination", "Nomination", "mystery", 2),
+  mode("open-book", "Open Book", "mystery", 2),
   mode("sunk-cost", "Sunk Cost", "deficit", 2),
   // Tier 3
   mode("xfactor", "X-Factor", "full-gm", 3),
   mode("playoff-run", "Playoff Run", "gauntlet", 3),
   mode("second-price", "Second Price", "nomination", 3),
   mode("sealed-list", "Sealed List", "nomination", 3),
+  mode("read-the-room", "Read the Room", "sealed-list", 4),
   mode("falling-price", "Falling Price", "sunk-cost", 3),
+  mode("luxury-tax", "Luxury Tax", "sunk-cost", 3),
   // Tier 4
   mode("group-gauntlet", "The Cut", "playoff-run", 4, false),
   mode("package-deal", "Package Deal", "falling-price", 4),
   mode("downhill", "Downhill", "falling-price", 4),
+  mode("steal", "Steal", "second-price", 4),
+  mode("bidding-war", "Bidding War", "falling-price", 4),
 ];
 
 const BY_ID = new Map(MODE_UNLOCKS.map((m) => [m.id, m]));

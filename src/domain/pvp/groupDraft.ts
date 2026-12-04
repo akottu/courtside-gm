@@ -1,5 +1,4 @@
 import { shuffle } from "@/domain/players/categories";
-import { expectedScore } from "./rating";
 import { getPool } from "@/domain/players/pools";
 import { bestSlotForPosition, openSlotIndexes, optimalOpenSlots, reoptimizeRoster } from "@/domain/draft/draft";
 import { simulateSeries, teamStrength, type SeriesResult } from "@/domain/simulation/simulation";
@@ -26,6 +25,10 @@ import {
  * the pool is theirs for free. A bid you can no longer afford when its player
  * comes up is dropped; a GM with $0 left bids $0 on everything.
  *
+ * Read the Room (`rule: "median"`) changes who wins: the median of the bids
+ * made (the lower middle one on an even count), paying that bid; a tie there
+ * goes to whoever has the most money left, then the priority list.
+ *
  * Afterwards the teams are seeded by team rating into a playoff bracket (4
  * or 8 spots; top seeds get any byes) and every round is a 7-game series.
  *
@@ -35,6 +38,8 @@ import {
  */
 
 export const GROUP_MIN = 2;
+/** Read the Room needs at least this many GMs: with two, the median is just the lower bid. */
+export const ROOM_MIN = 3;
 export const GROUP_MAX = 8;
 
 /**
@@ -99,6 +104,8 @@ export interface GroupState {
   queue?: Player[];
   /** Round by round only: player ids everyone has passed on once already. */
   passedOnce?: number[];
+  /** Read the Room: the median bid wins, not the highest (bidOnce). */
+  rule?: "median";
 }
 
 export interface BracketSeries {
@@ -156,9 +163,11 @@ export function createGroupDraft(
   category: CategoryId,
   players: Player[],
   members: { userId: string; name: string }[],
+  rule?: "median",
 ): GroupState {
   const pool = drawGroupPool(category, players, members.length);
   return {
+    ...(rule ? { rule } : {}),
     category,
     pool,
     seats: members.map((m) => ({ ...m, budget: STARTING_BUDGET, roster: Array(ROSTER_SIZE).fill(null) })),
@@ -226,6 +235,8 @@ function placeAllPending(seat: GroupSeat): GroupSeat {
 interface Ctx {
   /** Round by round: winners place players themselves, later. */
   defer: boolean;
+  /** Read the Room: the median bid wins. */
+  median: boolean;
   seats: GroupSeat[];
   priority: number[];
   queue: Player[];
@@ -304,8 +315,16 @@ function bidOnce(ctx: Ctx, bidFor: BidFor) {
     return;
   }
 
-  const top = Math.max(...live.map((b) => b.amount));
-  const tied = live.filter((b) => b.amount === top).map((b) => b.seat);
+  // The winning bid: the highest, or in Read the Room the median of the bids
+  // made (the lower of the middle two on an even count).
+  const amounts = live.map((b) => b.amount).sort((x, y) => x - y);
+  const top = ctx.median ? amounts[Math.floor((amounts.length - 1) / 2)] : amounts[amounts.length - 1];
+  let tied = live.filter((b) => b.amount === top).map((b) => b.seat);
+  // Read the Room: a tie at the median goes to whoever has the most money left.
+  if (ctx.median && tied.length > 1) {
+    const most = Math.max(...tied.map((seat) => ctx.seats[seat].budget));
+    tied = tied.filter((seat) => ctx.seats[seat].budget === most);
+  }
   const winner = tied.length === 1 ? tied[0] : (ctx.priority.find((s) => tied.includes(s)) as number);
   award(ctx, winner, player, top);
   if (tied.length > 1) dropToBottom(ctx, winner);
@@ -315,6 +334,7 @@ function bidOnce(ctx: Ctx, bidFor: BidFor) {
 function ctxOf(state: GroupState, queue: Player[], passedOnce: number[], defer = false): Ctx {
   return {
     defer,
+    median: state.rule === "median",
     seats: state.seats.map((s) => ({ ...s, roster: [...s.roster], ...(s.pending ? { pending: [...s.pending] } : {}) })),
     priority: [...state.priority],
     queue: [...queue],
@@ -519,24 +539,6 @@ export function bracketPlaces(results: GroupResults): { place: number[]; pointDi
     place[seat] = i > 0 && better(prev, seat) === 0 ? place[prev] : i + 1;
   });
   return { place, pointDiff };
-}
-
-/** One rating change per seat: every series played is an Elo game between its two GMs. (Old groups.) */
-export function groupRatingChanges(results: GroupResults, ratingOf: (seat: number) => number, k = 48): number[] {
-  const out = results.place.map(() => 0);
-  for (const round of results.rounds) {
-    for (const s of round) {
-      if (s.b === null) continue;
-      const ra = ratingOf(s.a);
-      const rb = ratingOf(s.b);
-      const expectedA = expectedScore(ra - rb);
-      const scoreA = s.winner === s.a ? 1 : 0;
-      const delta = Math.round(k * (scoreA - expectedA));
-      out[s.a] += delta;
-      out[s.b] -= delta;
-    }
-  }
-  return out;
 }
 
 /** Validates one GM's list against the pool, returning it in pool order. */

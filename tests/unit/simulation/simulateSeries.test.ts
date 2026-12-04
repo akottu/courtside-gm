@@ -70,6 +70,17 @@ test("a five 3 points better wins as often as the luck curve says (within 0.05 o
   assert.ok(Math.abs(rate - expected) < 0.05, `won ${rate}, curve says ${expected}`);
 });
 
+test("an adjustment comes off a side's team score: equal fives, the user 3 down, wins as the curve says", () => {
+  const five = naturalFive(83);
+  const expected = luckWinProbability(-3, 5);
+  const rate = winRate(
+    seeds("ss-adjust", 300).map((s) =>
+      withSeed(s, () => simulateSeries(five, five, undefined, undefined, { adjust: { user: -3, cpu: 0 } })),
+    ),
+  );
+  assert.ok(Math.abs(rate - expected) < 0.06, `won ${rate}, curve says ${expected}`);
+});
+
 test("the Gauntlet's smaller swings make a five 2 points better win clearly more often", () => {
   const user = naturalFive(82);
   const cpu = naturalFive(80);

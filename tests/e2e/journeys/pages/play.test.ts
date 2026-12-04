@@ -1,7 +1,7 @@
 /**
  * Journey: the pages for choosing a game (/play/cpu, /play/friends,
- * /play/online) and the standing competitions (/franchise, /the-cut,
- * /tournament). Each shows a signed-in player their own options and data;
+ * /play/online) and the standing competitions (/franchise, /the-cut).
+ * Each shows a signed-in player their own options and data;
  * each keeps sign-in-only parts from a visitor.
  *
  * Starting and playing a game from these pages: see the play-and-save
@@ -135,24 +135,5 @@ test("/the-cut asks a visitor to sign in before playing", async () => {
   await jp.page.getByRole("button", { name: "Sign in to play" }).waitFor();
   assert.equal(await jp.page.getByRole("button", { name: "Play vs 7 CPUs" }).count(), 0);
   assertNoPageErrors(jp, "/the-cut visitor");
-  await jp.context.close();
-});
-
-test("/tournament gives a signed-in player this week's sealed list to bid on", async () => {
-  const jp = await signedInPage(browser(), `${uniqueTag()} Entrant GM`);
-  await jp.page.goto(appUrl("/tournament"));
-  await jp.page.getByRole("heading", { level: 1, name: "Weekly Tournament" }).waitFor();
-  await jp.page.getByText("Bid on every player at once.").waitFor();
-  assert.ok((await jp.page.getByRole("button", { name: "PASS" }).count()) >= 5, "a row per player");
-  assertNoPageErrors(jp, "/tournament");
-  await jp.context.close();
-});
-
-test("/tournament asks a visitor to sign in to enter, with no bid list", async () => {
-  const jp = await visitorOn(browser(), "/tournament");
-  await jp.page.getByRole("heading", { level: 1, name: "Weekly Tournament" }).waitFor();
-  await jp.page.getByText("Sign in to enter the tournament").waitFor();
-  assert.equal(await jp.page.getByText("Bid on every player at once.").count(), 0);
-  assertNoPageErrors(jp, "/tournament visitor");
   await jp.context.close();
 });

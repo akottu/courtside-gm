@@ -8,12 +8,20 @@ import { btnOutline, playCard } from "@/components/ui";
 import { modeInfo } from "./modeInfo";
 import { useAuth } from "@/hooks/AuthContext";
 import { DIFFICULTY_LABELS } from "@/domain/cpu/cpu";
-import { loadLastSetup, loadRecentSetups, sameSetup, setupHref, soloModeOf, type LastSetup } from "@/data/lastSetup";
+import {
+  isReplayableMode,
+  loadLastSetup,
+  loadRecentSetups,
+  sameSetup,
+  setupHref,
+  soloModeOf,
+  type LastSetup,
+} from "@/data/lastSetup";
 import { isValidPoolId } from "@/domain/players/pools";
 import { supabase } from "@/data/supabase";
 
 /** Runs that pick their own pools and CPUs each round. */
-const RUNS = new Set(["gauntlet", "playoff-run", "career"]);
+const RUNS = new Set(["gauntlet", "playoff-run"]);
 
 type Setup = Omit<LastSetup, "at">;
 
@@ -74,6 +82,7 @@ export default function PlayCard() {
         for (const g of data ?? []) {
           const category = typeof g.category === "string" && isValidPoolId(g.category) ? g.category : null;
           const one: Setup = { mode: soloModeOf(g.mode as string), category, difficulty: "starter" };
+          if (!isReplayableMode(one.mode)) continue;
           if (!fromGames.some((r) => sameSetup(r, one))) fromGames.push(one);
         }
         if (!saved) {

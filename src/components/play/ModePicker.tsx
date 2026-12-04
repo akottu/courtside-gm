@@ -8,11 +8,13 @@ import { GROUP_MODE_COLOR, GAME_MODES, type GameModeId } from "@/domain/modes/mo
 export const PLAYOFF_CHOICE = "playoff-run" as const;
 export const GAUNTLET_CHOICE = "gauntlet" as const;
 export const SEALED_CHOICE = "sealed-list" as const;
-export type GroupModeId = typeof PLAYOFF_CHOICE | typeof GAUNTLET_CHOICE | typeof SEALED_CHOICE;
+export const ROOM_CHOICE = "read-the-room" as const;
+export type GroupModeId = typeof PLAYOFF_CHOICE | typeof GAUNTLET_CHOICE | typeof SEALED_CHOICE | typeof ROOM_CHOICE;
 export type ModeChoice = GameModeId | GroupModeId;
 
 /** Playoff Run is played against CPUs only now (its page), so it's no longer a group choice here. */
-export const isGroupChoice = (m: ModeChoice): m is GroupModeId => m === GAUNTLET_CHOICE || m === SEALED_CHOICE;
+export const isGroupChoice = (m: ModeChoice): m is GroupModeId =>
+  m === GAUNTLET_CHOICE || m === SEALED_CHOICE || m === ROOM_CHOICE;
 
 const GROUP_MODES = [
   {
@@ -29,6 +31,14 @@ const GROUP_MODES = [
     emoji: "📝",
     color: GROUP_MODE_COLOR,
     tagline: "Everyone hands in a bid on every player · then everyone plays everyone",
+    available: true,
+  },
+  {
+    id: ROOM_CHOICE,
+    name: "Read the Room",
+    emoji: "🎯",
+    color: GROUP_MODE_COLOR,
+    tagline: "Sealed lists, but the median bid wins · 3–8 GMs",
     available: true,
   },
 ];

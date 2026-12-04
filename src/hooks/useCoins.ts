@@ -68,10 +68,10 @@ export function useCoins(): CoinState {
       setLoading(false);
       return;
     }
+    // Coins and purchases are private: only get_my_profile() returns them.
     const { data } = await supabase
-      .from("profiles")
+      .rpc("get_my_profile")
       .select("coins, purchased_pools, purchased_cosmetics, unlocked_pools")
-      .eq("id", user.id)
       .single();
 
     if (data) {

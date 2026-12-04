@@ -28,7 +28,7 @@ create table if not exists public.group_matches (
   created_at timestamptz not null default now(),
   constraint group_matches_size_valid check (size between 2 and 8),
   constraint group_matches_status_valid check (status in ('waiting', 'active', 'done', 'cancelled')),
-  constraint group_matches_mode_valid check (mode in ('playoff-run', 'gauntlet', 'sealed-list')),
+  constraint group_matches_mode_valid check (mode in ('playoff-run', 'gauntlet', 'sealed-list', 'read-the-room')),
   constraint group_matches_format_valid check (format in ('sealed', 'rounds', 'live')),
   constraint group_matches_pace_valid check (pace in ('async', 'live')),
   constraint group_matches_visibility_valid check (visibility in ('private', 'public'))
@@ -86,16 +86,15 @@ create policy "Anyone can view finished group matches"
 alter table public.group_members enable row level security;
 revoke all on public.group_members from anon, authenticated;
 grant select on public.group_members to anon, authenticated;
--- Open to everyone in production (names, seats, places). Guests and
--- spectators follow the lobby live through it. See db/DESIGN.md.
+-- A group's seats are readable by whoever can read the group (the policies on
+-- group_matches above decide). Guests read through the server, and a private
+-- lobby's join screen through peek_group.
 drop policy if exists "Members read the member list" on public.group_members;
-create policy "Members read the member list"
-  on public.group_members for select
-  using (true);
 drop policy if exists "Anyone can view finished match members" on public.group_members;
-create policy "Anyone can view finished match members"
+drop policy if exists "Readers of a group read its seats" on public.group_members;
+create policy "Readers of a group read its seats"
   on public.group_members for select
-  using (exists (select 1 from public.group_matches g where g.id = match_id and g.status = 'done'));
+  using (exists (select 1 from public.group_matches g where g.id = match_id));
 
 -- Sealed format: each player's whole bid list.
 create table if not exists public.group_lists (

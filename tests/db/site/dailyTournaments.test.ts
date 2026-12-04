@@ -1,7 +1,9 @@
 /**
- * Table public.daily_tournaments (db/schema/09-site.sql): the weekly tournament
- * (src/app/api/tournament). Everyone reads; only the server writes. One
- * tournament per week (`date` holds a week like 2026-W48).
+ * Table public.daily_tournaments (db/schema/09-site.sql): the weekly tournament.
+ * Everyone reads; only the server writes. One tournament per week (`date` holds
+ * a week like 2026-W48). No code uses the table since /tournament and
+ * /api/tournament were removed (2026-12-04); it's kept until the owner decides
+ * whether to drop it, so its rules are still tested here.
  */
 import { after, before, describe, test } from "node:test";
 import assert from "node:assert/strict";
@@ -80,21 +82,6 @@ describe("site/dailyTournaments", () => {
     const w = await storedTournament();
     assert.match((await failureOf(db, server, CREATE, [w, "open"])) ?? "", /unique/);
   });
-
-  test(
-    "the server can record a CPU as the tournament's winner",
-    { todo: "violations.md: Tournament CPU winners can't be saved" },
-    async () => {
-      const w = await storedTournament();
-      const err = await failureOf(
-        db,
-        server,
-        "update public.daily_tournaments set winner_id = 'cpu-3', winner_name = 'CPU', status = 'resolved' where date = $1",
-        [w],
-      );
-      assert.equal(err, null);
-    },
-  );
 
   // ── Invalid input ────────────────────────────────────────────────────────────
 

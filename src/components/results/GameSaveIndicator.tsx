@@ -41,8 +41,6 @@ interface GameSaveIndicatorProps {
   challengeWeek?: string | null;
   /** The CPU level (for its rating; coins are the same at every level). */
   difficulty?: string;
-  /** Set when this game is a tournament entry. */
-  tournamentEntry?: boolean;
   /** Called with the saved game ID once the game is persisted. */
   onSaved?: (gameId: string) => void;
 }
@@ -55,9 +53,9 @@ type SaveStatus = "idle" | "saving" | "saved" | "error";
  * finishing the series is the save.
  */
 export default function GameSaveIndicator(props: GameSaveIndicatorProps) {
-  // The home page's Play button repeats this set-up (not a weekly challenge or tournament entry).
+  // The home page's Play button repeats this set-up (not a weekly challenge).
   useEffect(() => {
-    if (props.challengeWeek || props.tournamentEntry) return;
+    if (props.challengeWeek) return;
     saveLastSetup({
       mode: "standard",
       category: props.category,
@@ -121,27 +119,6 @@ export default function GameSaveIndicator(props: GameSaveIndicatorProps) {
         }
         setStatus("saved");
       });
-      // Fire-and-forget: enter tournament if this is a tournament game.
-      if (payload.tournamentEntry) {
-        const { getAccessToken } = await import("@/data/getAccessToken");
-        const accessToken = await getAccessToken();
-        if (accessToken) {
-          void fetch("/api/tournament", {
-            method: "POST",
-            headers: { "Content-Type": "application/json", Authorization: `Bearer ${accessToken}` },
-            body: JSON.stringify({
-              roster: payload.userRoster,
-              teamRating: Number(
-                (await import("@/domain/simulation/simulation")).teamStrength(payload.userRoster).toFixed(1),
-              ),
-            }),
-          })
-            .then(async (res) => {
-              if (res.ok) setMessage("Entered this week's tournament!");
-            })
-            .catch(() => {});
-        }
-      }
       if (payload.challengeWeek) {
         const standings = await fetchChallengeStandings(supabase, payload.challengeWeek);
         if (standings.ok) {

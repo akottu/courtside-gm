@@ -1,5 +1,7 @@
 "use client";
 
+import type { GroupLobbyMode } from "@/domain/modes/modes";
+
 import { pollWhileVisible } from "./pollWhileVisible";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { groupOwing, type GroupLine, type GroupResults, type GroupState } from "@/domain/pvp/groupDraft";
@@ -29,8 +31,8 @@ export interface GroupMatchRow {
   round_deadline: string | null;
   /** Custom deadline set by host (overrides default). */
   custom_deadline: string | null;
-  /** "playoff-run" (null on rows from before modes), "gauntlet" or "sealed-list". */
-  mode: "playoff-run" | "gauntlet" | "sealed-list" | null;
+  /** "playoff-run" (null on rows from before modes), "gauntlet", "sealed-list" or "read-the-room". */
+  mode: "playoff-run" | GroupLobbyMode | null;
   /** Playoff Run's draft. */
   state: GroupState | null;
   results: GroupResults | null;
@@ -60,7 +62,7 @@ export interface GroupMemberRow {
 export type GroupActionBody =
   | {
       op: "create";
-      mode?: "playoff-run" | "gauntlet" | "sealed-list";
+      mode?: "playoff-run" | GroupLobbyMode;
       category: string | null;
       size: number;
       visibility?: "private" | "public";
@@ -69,8 +71,7 @@ export type GroupActionBody =
       customDeadlineHours?: number;
       hours?: number;
     }
-  | { op: "online_lobby"; mode: "gauntlet" | "sealed-list"; join?: boolean }
-  | { op: "quick"; category?: string | null; size: number; format: MatchFormat }
+  | { op: "online_lobby"; mode: GroupLobbyMode; join?: boolean }
   | { op: "join"; id: string }
   | { op: "leave"; id: string }
   | { op: "start"; id: string }
@@ -78,7 +79,7 @@ export type GroupActionBody =
   | { op: "kick"; id: string; userId: string }
   | { op: "add_cpu"; id: string; difficulty?: CpuTier }
   | { op: "cut_vs_cpus"; category?: string | null }
-  | { op: "sealed_vs_cpus"; category?: string | null }
+  | { op: "sealed_vs_cpus"; category?: string | null; mode?: "sealed-list" | "read-the-room" }
   | { op: "set_cpu_difficulty"; id: string; userId: string; difficulty: CpuTier }
   | { op: "list"; id: string; bids: GroupLine[] }
   | { op: "force"; id: string }

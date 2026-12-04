@@ -7,10 +7,7 @@ import { useAsync } from "./useAsync";
 
 /** The signed-in player's daily-email setting: null until it loads; `toggle` saves the change. */
 export function useEmailNotifications(userId: string | null) {
-  const loaded = useAsync(
-    async () => (supabase && userId ? fetchEmailNotifications(supabase, userId) : null),
-    [userId],
-  );
+  const loaded = useAsync(async () => (supabase && userId ? fetchEmailNotifications(supabase) : null), [userId]);
   const [enabled, setEnabled] = useState<boolean | null>(null);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);

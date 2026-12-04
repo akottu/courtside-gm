@@ -1,4 +1,7 @@
 import { TRAIT_KIND, type XFactorState } from "@/domain/modes/xfactor";
+import { luxuryView } from "@/domain/modes/luxuryTax";
+import type { WarState } from "@/domain/modes/biddingWar";
+import { STEAL_CPU_BAR, stealPrice, type StealOffer, type StealState } from "@/domain/modes/steal";
 import { drawFromPool } from "@/domain/players/categories";
 import { brainBid, brainHints, brainNomination } from "@/domain/cpu/cpuBrain";
 import { isMysteryDraft, withHints, type MysteryHints } from "@/domain/cpu/mysteryBrain";
@@ -7,7 +10,15 @@ import { getDraftRules, type DraftRules, type DraftRulesId } from "./draftRules"
 import { CategoryId, Player, ROSTER_SIZE, Roster, RosterEntry, STARTING_BUDGET, Side } from "@/domain/types";
 import { random } from "@/domain/rng";
 
-export type DraftPhase = "nominating" | "bidding" | "revealing" | "placing" | "auto-awarding" | "done";
+export type DraftPhase =
+  | "nominating"
+  | "bidding"
+  | "revealing"
+  | "placing"
+  // Steal: the side that lost a player decides whether to take him (state.steal.offer).
+  | "stealing"
+  | "auto-awarding"
+  | "done";
 
 // A bid submission is either a dollar amount, or an explicit pass. Passing
 // means "I don't want this player at all," which is stronger than bidding
@@ -41,6 +52,8 @@ export interface RevealInfo {
 export interface HistoryEntry extends RevealInfo {
   round: number;
   autoAwarded: boolean;
+  /** Steal: the other side took him off the winner, for this price. */
+  stolen?: { by: Side; price: number };
 }
 
 // The free transfer currently being shown. Once one side's roster fills up,
@@ -115,6 +128,15 @@ export interface DraftState {
    * runner-up's bid. Winning against a pass costs $1 (or nothing on a $0 bid).
    */
   secondPrice?: boolean;
+  /**
+   * Luxury Tax (src/domain/modes/luxuryTax): budgets go to the hard cap, and
+   * every dollar past the soft cap costs team score at the end.
+   */
+  luxuryTax?: boolean;
+  /** Steal (src/domain/modes/steal): steals left, the one on offer and the last one made. */
+  steal?: StealState;
+  /** Bidding War (src/domain/modes/biddingWar): the open auction for the player up, null between players. */
+  war?: WarState | null;
   /**
    * Downhill: every bid must be lower than that side's last bid ($0 is always
    * allowed; passing doesn't count). Holds each side's last bid, null before
@@ -320,7 +342,11 @@ function normalizeAction(action: BidAction, budget: number): { passed: boolean; 
  */
 export function cpuActionFor(state: DraftState, difficulty: CpuDifficulty | undefined = state.difficulty): BidAction {
   if (!state.currentPlayer) return { passed: true };
-  const action = brainBid(state, difficulty);
+  // Luxury Tax: the CPU bids from the money it's willing to spend, not all it could.
+  const level = difficulty ?? "medium";
+  const action = state.luxuryTax
+    ? clampTo(brainBid(luxuryView(state, "cpu", level), difficulty), state.cpuBudget)
+    : brainBid(state, difficulty);
   if (action.passed) return action;
   // X-Factor: a likely buff makes a player worth a bit more, a likely nerf less.
   const trait = state.xfactor?.traits[state.currentPlayer.id];
@@ -329,6 +355,9 @@ export function cpuActionFor(state: DraftState, difficulty: CpuDifficulty | unde
   const factor = kind === "buff" ? 1 + trait.chance * 0.004 : kind === "nerf" ? 1 - trait.chance * 0.006 : 1;
   return { passed: false, amount: Math.max(0, Math.min(state.cpuBudget, Math.round(action.amount * factor))) };
 }
+
+const clampTo = (a: BidAction, most: number): BidAction =>
+  a.passed ? a : { passed: false, amount: Math.max(0, Math.min(most, a.amount)) };
 
 // The CPU game: the user's action against the CPU bidder.
 export function submitUserAction(state: DraftState, action: BidAction): DraftState {
@@ -737,7 +766,88 @@ export function advanceAfterReveal(state: DraftState): DraftState {
     }
     return { ...state, phase: "placing" };
   }
+  // Steal: the side that lost him may take him. A CPU side decides now; a person gets the choice.
+  const offer = stealOfferAfter(state);
+  if (offer) {
+    const thief = otherSide(offer.from);
+    if (!state.humans.includes(thief)) return resolveSteal(state, offer, cpuWantsSteal(state, offer));
+    return { ...state, phase: "stealing", pendingSide: thief, steal: { ...state.steal!, offer } };
+  }
   return drawNextPlayer(state);
+}
+
+const otherSide = (side: Side): Side => (side === "user" ? "cpu" : "user");
+
+/** Steal: the steal on offer for the player just won, or null (src/domain/modes/steal). */
+export function stealOfferAfter(state: DraftState): StealOffer | null {
+  const r = state.reveal;
+  if (!state.steal || state.phase !== "revealing" || !r || r.winner === null || r.tie || r.coinFlip) return null;
+  const thief = otherSide(r.winner);
+  const money = thief === "user" ? state.userBudget : state.cpuBudget;
+  const price = stealPrice(r.amountPaid);
+  if (state.steal.left[thief] <= 0 || money < price) return null;
+  if (openSlots(thief === "user" ? state.userRoster : state.cpuRoster) === 0) return null;
+  return { player: r.player, from: r.winner, price };
+}
+
+/** Whether a CPU side takes the steal on offer: it would bid near the price on him right now. */
+export function cpuWantsSteal(state: DraftState, offer: StealOffer): boolean {
+  const thief = otherSide(offer.from);
+  const view = { ...state, currentPlayer: offer.player, phase: "bidding" as const, steal: undefined };
+  const seen = thief === "cpu" ? view : flipPerspective(view);
+  const a = brainBid(seen, state.difficulty);
+  return !a.passed && a.amount >= offer.price * STEAL_CPU_BAR;
+}
+
+/** The side on offer takes the player (or lets him go), and the draft moves on. */
+export function decideSteal(state: DraftState, side: Side, take: boolean): DraftState {
+  const offer = state.steal?.offer;
+  if (state.phase !== "stealing" || !offer || state.pendingSide !== side) return state;
+  return resolveSteal(state, offer, take);
+}
+
+function resolveSteal(state: DraftState, offer: StealOffer, take: boolean): DraftState {
+  const thief = otherSide(offer.from);
+  const steal = { ...state.steal!, offer: null };
+  const base: DraftState = { ...state, phase: "revealing", pendingSide: null, steal };
+  if (!take) return drawNextPlayer(base);
+  const rules = rulesOf(state);
+  const fromRoster = offer.from === "user" ? state.userRoster : state.cpuRoster;
+  const was = fromRoster.find((e) => e?.player.id === offer.player.id) ?? null;
+  // The winner gets his money back; the thief pays the steal price.
+  const refund = was?.paid ?? 0;
+  const left = reoptimizeRoster(
+    fromRoster.map((e) => (e?.player.id === offer.player.id ? null : e)),
+    rules,
+  );
+  const thiefRoster = [...(thief === "user" ? state.userRoster : state.cpuRoster)];
+  thiefRoster[bestSlotForPosition(offer.player.positions, thiefRoster, rules)] = {
+    player: offer.player,
+    paid: offer.price,
+    userBid: was?.userBid ?? 0,
+    cpuBid: was?.cpuBid ?? 0,
+  };
+  const history = state.history.map((h, i) =>
+    i === state.history.length - 1 && h.player.id === offer.player.id
+      ? { ...h, stolen: { by: thief, price: offer.price } }
+      : h,
+  );
+  const budgets =
+    thief === "user"
+      ? { userBudget: state.userBudget - offer.price, cpuBudget: state.cpuBudget + refund }
+      : { userBudget: state.userBudget + refund, cpuBudget: state.cpuBudget - offer.price };
+  return drawNextPlayer({
+    ...base,
+    ...budgets,
+    userRoster: thief === "user" ? thiefRoster : left,
+    cpuRoster: thief === "cpu" ? thiefRoster : left,
+    history,
+    steal: {
+      left: { ...steal.left, [thief]: steal.left[thief] - 1 },
+      offer: null,
+      last: { ...offer, by: thief },
+    },
+  });
 }
 
 // Called once the current free transfer has been on screen long enough.
@@ -818,8 +928,26 @@ export function flipPerspective(state: DraftState): DraftState {
     pendingEntry: entry(state.pendingEntry),
     pendingSide: side(state.pendingSide),
     autoAward: state.autoAward ? { ...state.autoAward, side: side(state.autoAward.side) as Side } : null,
-    history: state.history.map(reveal),
+    history: state.history.map((h) => {
+      const r = reveal(h);
+      return h.stolen ? { ...r, stolen: { ...h.stolen, by: side(h.stolen.by) as Side } } : r;
+    }),
     humans: state.humans.map((h) => side(h) as Side),
+    ...(state.steal
+      ? {
+          steal: {
+            left: { user: state.steal.left.cpu, cpu: state.steal.left.user },
+            offer: state.steal.offer ? { ...state.steal.offer, from: side(state.steal.offer.from) as Side } : null,
+            last: state.steal.last
+              ? {
+                  ...state.steal.last,
+                  from: side(state.steal.last.from) as Side,
+                  by: side(state.steal.last.by) as Side,
+                }
+              : null,
+          },
+        }
+      : {}),
     ...(state.downhill ? { downhill: { user: state.downhill.cpu, cpu: state.downhill.user } } : {}),
     ...(state.mysteryHints ? { mysteryHints: { user: state.mysteryHints.cpu, cpu: state.mysteryHints.user } } : {}),
     ...(state.nomination
