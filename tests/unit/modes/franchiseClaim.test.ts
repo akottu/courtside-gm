@@ -1,6 +1,7 @@
 // Claiming a Franchise lot (planClaim, src/domain/modes/franchise.ts): the
 // player fills an open spot, or with 13 replaces whoever the team misses
-// least; a claim that wouldn't make the team better is refused.
+// least; a claim that wouldn't make the team better is refused. A roster over
+// 13 (which the server never stores) only ever swaps, never grows.
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { franchisePlayers, planClaim, rosterScore } from "@/domain/modes/franchise";
@@ -83,4 +84,18 @@ test("with an open spot, a player worse than a minimum-contract filler is refuse
   const scrub = { ...roster[0], id: 999_001, name: "Scrub", teams: [], country: undefined, rating: 40 };
 
   assert.equal(planClaim(roster, scrub), null);
+});
+
+// ── Invalid input: a roster over 13 (the server never stores one) ─────────────
+
+test("with 14 already, a better player is swapped in for someone: the roster never grows past what it had", () => {
+  const all = byRating();
+  const roster = all.slice(40, 54);
+  const star = all[0];
+
+  const plan = planClaim(roster, star)!;
+
+  assert.equal(plan.roster.length, 14);
+  assert.ok(plan.cut && !plan.roster.some((p) => p.id === plan.cut!.id));
+  assert.ok(plan.roster.some((p) => p.id === star.id));
 });

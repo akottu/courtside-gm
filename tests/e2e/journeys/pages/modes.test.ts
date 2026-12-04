@@ -87,8 +87,10 @@ test("/sealed-list explains the group game and links to setting one up with frie
   const text = await textOf(jp, "main");
   assert.match(text, /Group game · \d+–\d+ GMs/i);
   assert.match(text, /Hand in your list/);
-  const setUp = jp.page.getByRole("link", { name: "Set up a Sealed List" });
+  const setUp = jp.page.getByRole("link", { name: "Set up with friends" });
   assert.equal(await setUp.getAttribute("href"), "/play/friends?mode=sealed-list");
+  // A game against seven CPU GMs is saved, so a visitor is asked to sign in first.
+  await jp.page.getByRole("button", { name: "Sign in to play" }).waitFor();
   // No CPU game is dealt: no bid list, no draft board.
   assert.equal(await jp.page.getByRole("textbox", { name: /^Bid on / }).count(), 0);
   assert.equal(await jp.page.getByRole("heading", { name: "Your roster" }).count(), 0);

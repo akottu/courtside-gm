@@ -115,6 +115,16 @@ describe("higher-lower", { concurrency: true }, () => {
     );
   });
 
+  test("a second try at today's run that goes further still isn't counted: the first, shorter streak stays", async () => {
+    const me = await newSignedInPlayer();
+    await record(finished(today(), 2), me);
+    const res = await record(finished(today(), 8), me);
+    assert.equal(res.status, 200);
+    const out = (await res.json()) as { streak: number; counted: boolean };
+    assert.deepEqual([out.streak, out.counted], [8, false]);
+    assert.deepEqual(await runsOf(me.id), [{ daily: true, day: currentDay(), seed: today(), streak: 2 }]);
+  });
+
   test("another day's run is refused (400) and nothing is stored", async () => {
     const me = await newSignedInPlayer();
     for (const day of ["2020-01-01", "2999-12-31"])

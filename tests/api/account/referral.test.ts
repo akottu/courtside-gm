@@ -2,8 +2,9 @@
  * Action: a signed-in player who arrived from an invite link records who
  * invited them (POST /api/account/referral, { code }: the inviter's username
  * or profile id). Only an account under REFERRAL_WINDOW_DAYS old, only once,
- * never your own link (src/server/referrals.ts). The coins are paid later, when
- * the new player finishes a game (src/server/rewards.ts, not tested here).
+ * never your own link or an AI GM's (src/server/referrals.ts). The coins are
+ * paid later, when the new player finishes a game (src/server/rewards.ts,
+ * tested in tests/api/rewards/referralCoins.test.ts).
  * Runs against the local Supabase stack: real sign-in, real database, the real
  * route.
  */
@@ -11,6 +12,7 @@ import { before, describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { COINS } from "@/domain/progression/coins";
+import { BOTS } from "@/domain/pvp/bots";
 import {
   errorOf,
   localProfileNamed,
@@ -20,6 +22,7 @@ import {
   useLocalStack,
   type TestPlayer,
 } from "../../helpers/localSupabase";
+import { ensureBotAccounts } from "../../helpers/matchApi";
 
 const { admin } = useLocalStack();
 let POST: (request: Request) => Promise<Response>;
@@ -114,6 +117,16 @@ describe("account referral", { concurrency: true }, () => {
     const me = await newcomer();
     for (const code of [uniqueTag(), randomUUID()])
       assert.equal((await errorOf(await claim({ code }, me))).status, 404, code);
+    assert.equal(await referrerOf(me.id), null);
+  });
+
+  test("an AI GM's invite link is refused (400) and nothing is recorded", async () => {
+    await ensureBotAccounts(); // the AI GMs' accounts, as production has them
+    const me = await newcomer();
+    assert.deepEqual(await errorOf(await claim({ code: BOTS[0].id }, me)), {
+      status: 400,
+      error: "That invite link isn't valid.",
+    });
     assert.equal(await referrerOf(me.id), null);
   });
 

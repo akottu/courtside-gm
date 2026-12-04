@@ -14,6 +14,7 @@ import { DEFAULT_POOL } from "@/domain/types";
 import { errorOf, newSignedInPlayer, post, useLocalStack, type TestPlayer } from "../../helpers/localSupabase";
 import { groupRow, groupsHostedBy, groupWith, guestJoins, guestPost, membersOf } from "../../helpers/groupApi";
 import { openModes } from "../../helpers/modes";
+import { addGames } from "../../helpers/adminCronApi";
 
 const { admin } = useLocalStack();
 let POST: (request: Request) => Promise<Response>;
@@ -175,6 +176,25 @@ describe("create", { concurrency: true }, () => {
 
   test("a pool the player hasn't unlocked is refused (403) and no group is created", async () => {
     const player = await host();
+    assert.deepEqual(await errorOf(await create({ mode: "sealed-list", category: LOCKED, size: 2 }, player)), {
+      status: 403,
+      error: "You haven't unlocked that pool yet.",
+    });
+    assert.deepEqual(await groupsHostedBy(player.id), []);
+  });
+
+  test("a pool the host has played and won in from a shared link, but never bought, is still refused (403)", async () => {
+    const player = await host();
+    // What playing a shared link (/draft?category=<pool>&try=1) to the end leaves behind: saved wins in it, nothing bought.
+    await addGames(
+      Array.from({ length: 3 }, (_, i) => ({
+        user_id: player.id,
+        mode: "cpu",
+        category: LOCKED,
+        user_won: true,
+        played_at: `2011-06-0${i + 1}T12:00:00Z`,
+      })),
+    );
     assert.deepEqual(await errorOf(await create({ mode: "sealed-list", category: LOCKED, size: 2 }, player)), {
       status: 403,
       error: "You haven't unlocked that pool yet.",

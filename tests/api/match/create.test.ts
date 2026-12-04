@@ -8,7 +8,7 @@ import assert from "node:assert/strict";
 import { allPoolIds, getPool, isValidPoolId } from "@/domain/players/pools";
 import { GAME_MODES, gameMode } from "@/domain/modes/modes";
 import { viablePools } from "@/domain/players/randomPool";
-import { isPoolUnlocked } from "@/domain/progression/poolUnlocks";
+import { POOL_CONDITIONS, getPoolCost, isPoolUnlocked } from "@/domain/progression/poolUnlocks";
 import { errorOf, newSignedInPlayer, useLocalStack, type TestPlayer } from "../../helpers/localSupabase";
 import {
   OPEN_POOL,
@@ -32,6 +32,14 @@ before(async () => {
 
 /** A pool a brand-new player hasn't unlocked, big enough for any 10-player mode. */
 const LOCKED_POOL = allPoolIds().find((id) => !isPoolUnlocked(id, 0, [], []) && getPool(id).length >= 10)!;
+/**
+ * A pool sold for coins with no wins needed, big enough for a Standard draft: the
+ * kind a shared or creator link (/draft?category=<pool>&try=1) lets a player try
+ * before they've bought it (violations.md, "Shared pool links open locked pools").
+ */
+const SHARED_POOL = POOL_CONDITIONS.find(
+  (c) => getPoolCost(c.poolId) > 0 && !c.winsRequired && !c.checkWin && getPool(c.poolId).length >= 10,
+)!.poolId;
 /** A pool too small for Full GM's draft. */
 const FULL_GM = gameMode("full-gm");
 const TOO_SMALL_FOR_FULL_GM = allPoolIds().find((id) => getPool(id).length < FULL_GM.poolSize)!;
@@ -159,6 +167,25 @@ describe('POST /api/match { op: "create" }', { concurrency: true }, () => {
   test("a pool the player hasn't unlocked is refused (403) and no match is stored", async () => {
     const host = await newSignedInPlayer();
     assert.deepEqual(await errorOf(await create({ category: LOCKED_POOL, format: "rounds" }, host)), {
+      status: 403,
+      error: "You haven't unlocked that pool yet.",
+    });
+    assert.deepEqual(await matchesHostedBy(host.id), []);
+  });
+
+  test("a pool the player has played and won in from a shared link, but never bought, is still refused (403)", async () => {
+    const host = await newSignedInPlayer();
+    // What playing a shared link to the end leaves behind: saved wins in that pool, nothing bought.
+    await addGames(
+      Array.from({ length: 3 }, (_, i) => ({
+        user_id: host.id,
+        mode: "cpu",
+        category: SHARED_POOL,
+        user_won: true,
+        played_at: `2011-06-0${i + 1}T12:00:00Z`,
+      })),
+    );
+    assert.deepEqual(await errorOf(await create({ category: SHARED_POOL, format: "rounds" }, host)), {
       status: 403,
       error: "You haven't unlocked that pool yet.",
     });

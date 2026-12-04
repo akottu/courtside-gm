@@ -5,8 +5,9 @@
  */
 import { test, before } from "node:test";
 import assert from "node:assert/strict";
-import { POOL_CONDITIONS, getPoolCost } from "@/domain/progression/poolUnlocks";
+import { POOL_CONDITIONS, getPoolCondition, getPoolCost } from "@/domain/progression/poolUnlocks";
 import { errorOf, newSignedInPlayer, post, useLocalStack, type TestPlayer } from "../../helpers/localSupabase";
+import { addGames } from "../../helpers/adminCronApi";
 
 const { admin } = useLocalStack();
 // Imported after useLocalStack(): the route's admin client reads the local stack's settings on first use.
@@ -66,6 +67,26 @@ test("a player one coin short is refused (402) and keeps their coins", async () 
 test("a pool that still needs wins can't be bought (403), however many coins the player has", async () => {
   const player = await playerWith(1_000_000);
   assert.equal((await errorOf(await buy({ kind: "pool", id: NEEDS_WINS }, player))).status, 403);
+  assert.deepEqual(await wallet(player), { coins: 1_000_000, pools: [] });
+});
+
+test("a pool still locked behind wins can't be bought (403) after playing it from a shared link: games in it aren't wins", async () => {
+  const player = await playerWith(1_000_000);
+  // What playing a shared link (/draft?category=<pool>&try=1) leaves behind: games in the pool, here as many as it
+  // needs wins, all lost.
+  await addGames(
+    Array.from({ length: getPoolCondition(NEEDS_WINS)!.winsRequired! }, (_, i) => ({
+      user_id: player.id,
+      mode: "cpu",
+      category: NEEDS_WINS,
+      user_won: false,
+      played_at: new Date(Date.UTC(2011, 6, 1 + i, 12)).toISOString(),
+    })),
+  );
+  assert.deepEqual(await errorOf(await buy({ kind: "pool", id: NEEDS_WINS }, player)), {
+    status: 403,
+    error: "That pool is still locked.",
+  });
   assert.deepEqual(await wallet(player), { coins: 1_000_000, pools: [] });
 });
 
