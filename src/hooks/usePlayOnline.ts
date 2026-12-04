@@ -1,5 +1,7 @@
 "use client";
 
+import type { GroupLobbyMode } from "@/domain/modes/modes";
+
 import { useCallback, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "./AuthContext";
@@ -31,7 +33,7 @@ export function usePlayOnline() {
   );
 
   const joinLobby = useCallback(
-    async (key: "gauntlet" | "sealed-list") => {
+    async (key: GroupLobbyMode) => {
       if (!user) return void signInWithGoogle();
       setFinding(true);
       setError(null);

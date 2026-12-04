@@ -28,7 +28,7 @@ create table if not exists public.group_matches (
   created_at timestamptz not null default now(),
   constraint group_matches_size_valid check (size between 2 and 8),
   constraint group_matches_status_valid check (status in ('waiting', 'active', 'done', 'cancelled')),
-  constraint group_matches_mode_valid check (mode in ('playoff-run', 'gauntlet', 'sealed-list')),
+  constraint group_matches_mode_valid check (mode in ('playoff-run', 'gauntlet', 'sealed-list', 'read-the-room')),
   constraint group_matches_format_valid check (format in ('sealed', 'rounds', 'live')),
   constraint group_matches_pace_valid check (pace in ('async', 'live')),
   constraint group_matches_visibility_valid check (visibility in ('private', 'public'))

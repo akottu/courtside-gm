@@ -34,6 +34,7 @@ export default function OnlinePage() {
             <SectionLabel id="groups-h">Group games · start the moment they fill</SectionLabel>
             <LobbyCard mode="gauntlet" />
             <LobbyCard mode="sealed-list" />
+            <LobbyCard mode="read-the-room" />
           </section>
         </div>
         <div className="flex min-w-0 flex-col gap-4 lg:flex-1">
