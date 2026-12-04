@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { HttpError } from "@/server/apiServer";
 import { getAdminClient } from "@/server/supabaseAdmin";
 import { checkRejoinCode, rejoinCode } from "@/server/guestCode";
+import { isUuid } from "@/domain/ids";
 
 // Every database read here is fresh: Next would otherwise keep a fetch whose URL repeats.
 export const fetchCache = "force-no-store";
@@ -31,58 +32,67 @@ export async function POST(request: Request) {
 
   try {
     const body = (await request.json().catch(() => null)) as {
-      matchId?: string;
-      guestName?: string;
-      rejoinCode?: string;
+      matchId?: unknown;
+      guestName?: unknown;
+      rejoinCode?: unknown;
     } | null;
     if (!body?.matchId || !body?.guestName) throw new HttpError(400, "Match ID and name are required.");
+    if (typeof body.guestName !== "string") throw new HttpError(400, "Your name must be text.");
 
     const name = body.guestName.trim().slice(0, 20);
     if (name.length < 2) throw new HttpError(400, "Name must be at least 2 characters.");
 
-    // Load the match
-    const { data: match } = await db.from("group_matches").select("id, status, size").eq("id", body.matchId).single();
+    // Load the match (an id that can't be one is simply not found).
+    if (!isUuid(body.matchId)) throw new HttpError(404, "Match not found.");
+    const { data: match, error: matchErr } = await db
+      .from("group_matches")
+      .select("id, status, size")
+      .eq("id", body.matchId)
+      .maybeSingle();
+    if (matchErr) throw new HttpError(500, matchErr.message);
     if (!match) throw new HttpError(404, "Match not found.");
 
     // ── Rejoin: name + rejoin code ──────────────────────────────
-    const { data: existingToken } = await db
+    // A name can have several tokens (a guest left and another took the name):
+    // the one that counts is the guest still seated under it.
+    const { data: tokens, error: tokensErr } = await db
       .from("guest_tokens")
       .select("guest_id, token, name")
       .eq("match_id", match.id)
-      .eq("name", name)
-      .maybeSingle();
+      .eq("name", name);
+    if (tokensErr) throw new HttpError(500, tokensErr.message);
+    const { data: seated, error: seatedErr } = await db
+      .from("group_members")
+      .select("user_id")
+      .eq("match_id", match.id)
+      .in(
+        "user_id",
+        (tokens ?? []).map((t) => t.guest_id as string),
+      );
+    if (seatedErr) throw new HttpError(500, seatedErr.message);
+    const existingToken = (tokens ?? []).find((t) => (seated ?? []).some((m) => m.user_id === t.guest_id));
 
     if (existingToken) {
-      // Verify there's still a matching group_members row
-      const { data: existingMember } = await db
-        .from("group_members")
-        .select("user_id")
-        .eq("match_id", match.id)
-        .eq("user_id", existingToken.guest_id)
-        .maybeSingle();
-
-      if (existingMember) {
-        const entered = typeof body.rejoinCode === "string" ? body.rejoinCode : "";
-        if (!entered) {
-          return NextResponse.json(
-            {
-              error: "That name is taken in this game. Enter your rejoin code, or pick another name.",
-              needsCode: true,
-            },
-            { status: 409 },
-          );
-        }
-        if (!checkRejoinCode(existingToken.guest_id, entered)) {
-          return NextResponse.json({ error: "That rejoin code doesn't match.", needsCode: true }, { status: 403 });
-        }
-        return NextResponse.json({
-          rejoinCode: rejoinCode(existingToken.guest_id),
-          guestId: existingToken.guest_id,
-          guestToken: existingToken.token,
-          name: existingToken.name,
-          rejoined: true,
-        });
+      const entered = typeof body.rejoinCode === "string" ? body.rejoinCode : "";
+      if (!entered) {
+        return NextResponse.json(
+          {
+            error: "That name is taken in this game. Enter your rejoin code, or pick another name.",
+            needsCode: true,
+          },
+          { status: 409 },
+        );
       }
+      if (!checkRejoinCode(existingToken.guest_id, entered)) {
+        return NextResponse.json({ error: "That rejoin code doesn't match.", needsCode: true }, { status: 403 });
+      }
+      return NextResponse.json({
+        rejoinCode: rejoinCode(existingToken.guest_id),
+        guestId: existingToken.guest_id,
+        guestToken: existingToken.token,
+        name: existingToken.name,
+        rejoined: true,
+      });
     }
 
     // ── New guest join ──────────────────────────────────────────

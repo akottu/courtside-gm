@@ -140,22 +140,18 @@ describe("guest join", { concurrency: true }, () => {
     assert.equal((await membersOf(group.id)).length, 2);
   });
 
-  test(
-    "after a guest leaves and a new guest takes the name, a third can't take it without the new guest's code (409)",
-    { todo: "violations.md: two guest tokens with one name in a group turn off the guest name check" },
-    async () => {
-      const group = await groupWith({ size: 6 });
-      const gone = await joined({ matchId: group.id, guestName: "Sam" });
-      await admin.from("group_members").delete().eq("match_id", group.id).eq("user_id", gone.guestId); // left
-      const sam = await joined({ matchId: group.id, guestName: "Sam" });
-      const res = await guest({ matchId: group.id, guestName: "Sam" });
-      assert.deepEqual([res.status, await res.json()], [409, NAME_TAKEN]);
-      assert.deepEqual(
-        (await membersOf(group.id)).map((m) => m.user_id),
-        [group.host.id, sam.guestId],
-      );
-    },
-  );
+  test("after a guest leaves and a new guest takes the name, a third can't take it without the new guest's code (409)", async () => {
+    const group = await groupWith({ size: 6 });
+    const gone = await joined({ matchId: group.id, guestName: "Sam" });
+    await admin.from("group_members").delete().eq("match_id", group.id).eq("user_id", gone.guestId); // left
+    const sam = await joined({ matchId: group.id, guestName: "Sam" });
+    const res = await guest({ matchId: group.id, guestName: "Sam" });
+    assert.deepEqual([res.status, await res.json()], [409, NAME_TAKEN]);
+    assert.deepEqual(
+      (await membersOf(group.id)).map((m) => m.user_id),
+      [group.host.id, sam.guestId],
+    );
+  });
 
   // ── Invalid input ───────────────────────────────────────────────────────────
 
@@ -186,19 +182,15 @@ describe("guest join", { concurrency: true }, () => {
     }
   });
 
-  test(
-    "a name that isn't text is refused (400) and no seat is made",
-    { todo: "violations.md: a guest name that isn't text is a 500" },
-    async () => {
-      const group = await groupWith({ size: 4 });
-      for (const guestName of [12345, ["Visitor"], { name: "Visitor" }]) {
-        assert.equal(
-          (await errorOf(await guest({ matchId: group.id, guestName }))).status,
-          400,
-          JSON.stringify(guestName),
-        );
-      }
-      assert.equal((await membersOf(group.id)).length, 1);
-    },
-  );
+  test("a name that isn't text is refused (400) and no seat is made", async () => {
+    const group = await groupWith({ size: 4 });
+    for (const guestName of [12345, ["Visitor"], { name: "Visitor" }]) {
+      assert.equal(
+        (await errorOf(await guest({ matchId: group.id, guestName }))).status,
+        400,
+        JSON.stringify(guestName),
+      );
+    }
+    assert.equal((await membersOf(group.id)).length, 1);
+  });
 });

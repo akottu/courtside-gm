@@ -117,18 +117,14 @@ test("a bid over budget, fractional, negative or not a number is refused", () =>
   }
 });
 
-test(
-  'a list line whose amount isn\'t a real number (null, "3") is refused',
-  { todo: "violations.md: Sealed lists accept `null` and text amounts" },
-  () => {
-    const m = sealedMatch("list-null-text");
+test('a list line whose amount isn\'t a real number (null, "3") is refused', () => {
+  const m = sealedMatch("list-null-text");
 
-    for (const amount of [null, "3"]) {
-      const bad = listOf(m, () => 2).map((b, i) => (i === 0 ? { ...b, amount: amount as unknown as number } : b));
-      assert.throws(() => validateList(m, HOST, bad), MatchRuleError, `amount ${JSON.stringify(amount)}`);
-    }
-  },
-);
+  for (const amount of [null, "3"]) {
+    const bad = listOf(m, () => 2).map((b, i) => (i === 0 ? { ...b, amount: amount as unknown as number } : b));
+    assert.throws(() => validateList(m, HOST, bad), MatchRuleError, `amount ${JSON.stringify(amount)}`);
+  }
+});
 
 test("a list that isn't an array is refused", () => {
   const m = sealedMatch("list-shape");

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { authedUser, HttpError } from "@/server/apiServer";
 import { getAdminClient } from "@/server/supabaseAdmin";
+import { isUuid } from "@/domain/ids";
 
 // Every database read here is fresh: Next would otherwise keep a fetch whose URL repeats.
 export const fetchCache = "force-no-store";
@@ -58,10 +59,23 @@ export async function POST(request: Request) {
       }
 
       case "mark_read": {
+        if (body.all !== undefined && typeof body.all !== "boolean")
+          throw new HttpError(400, "all must be true or false.");
+        if (body.id !== undefined && !isUuid(body.id)) throw new HttpError(400, "Bad notification id.");
         if (body.all) {
-          await db.from("in_app_notifications").update({ read: true }).eq("user_id", user.id).eq("read", false);
+          const { error } = await db
+            .from("in_app_notifications")
+            .update({ read: true })
+            .eq("user_id", user.id)
+            .eq("read", false);
+          if (error) throw new HttpError(500, error.message);
         } else if (body.id) {
-          await db.from("in_app_notifications").update({ read: true }).eq("id", body.id).eq("user_id", user.id);
+          const { error } = await db
+            .from("in_app_notifications")
+            .update({ read: true })
+            .eq("id", body.id)
+            .eq("user_id", user.id);
+          if (error) throw new HttpError(500, error.message);
         }
         return NextResponse.json({ ok: true });
       }

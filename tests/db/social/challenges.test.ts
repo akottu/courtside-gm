@@ -130,22 +130,18 @@ describe("social/challenges", () => {
     assert.ok(await challenge(id));
   });
 
-  test(
-    "a new challenge can't arrive already claimed by another player",
-    { todo: "violations.md: a new challenge can name its own challenger" },
-    async () => {
-      const [me, victim] = [await newPlayer(db), await newPlayer(db)];
-      const err = await failureOf(
-        db,
-        player(me),
-        `insert into public.challenges (creator_id, creator_name, category, pool, creator_roster, creator_series,
+  test("a new challenge can't arrive already claimed by another player", async () => {
+    const [me, victim] = [await newPlayer(db), await newPlayer(db)];
+    const err = await failureOf(
+      db,
+      player(me),
+      `insert into public.challenges (creator_id, creator_name, category, pool, creator_roster, creator_series,
          creator_team_rating, challenger_id, challenger_team_rating, completed_at)
        values ($1, 'Me', 'modern-day', '[]', '[]', '{}', 99, $2, 10, now())`,
-        [me, victim],
-      );
-      assert.notEqual(err, null, "the forged, already-claimed challenge was stored");
-    },
-  );
+      [me, victim],
+    );
+    assert.notEqual(err, null, "the forged, already-claimed challenge was stored");
+  });
 
   // ── Invalid input ────────────────────────────────────────────────────────────
 

@@ -111,15 +111,42 @@ describe("social/chatMessages", () => {
     assert.deepEqual(await matchChat(match), ["original"]);
   });
 
-  test(
-    "a player who isn't in a match can't post in its chat",
-    { todo: "violations.md: any signed-in player can post in any match or group chat" },
-    async () => {
-      const [host, guest, outsider] = [await newPlayer(db), await newPlayer(db), await newPlayer(db)];
-      const match = await newMatch(db, host, guest);
-      assert.match((await sendToMatch(outsider, match, "spam")) ?? "", /row-level security/);
-    },
-  );
+  // The name comes from the trigger function chat_name_from_profile().
+  test("a message sent under someone else's name is stored under the sender's own GM name", async () => {
+    const [host, guest] = [await newPlayer(db), await newPlayer(db)];
+    await db.query("update public.profiles set display_name = 'Real Guest' where id = $1", [guest]);
+    const match = await newMatch(db, host, guest);
+    const stored = await asCaller(db, player(guest), async (tx) => {
+      await tx.query(
+        "insert into public.chat_messages (match_id, user_id, display_name, body) values ($1, $2, 'The Host', 'gg')",
+        [match, guest],
+      );
+      return (
+        await tx.query<{ display_name: string }>("select display_name from public.chat_messages where match_id = $1", [
+          match,
+        ])
+      ).rows;
+    });
+    assert.deepEqual(stored, [{ display_name: "Real Guest" }]);
+  });
+
+  test("a player who isn't in a match can't post in its chat", async () => {
+    const [host, guest, outsider] = [await newPlayer(db), await newPlayer(db), await newPlayer(db)];
+    const match = await newMatch(db, host, guest);
+    assert.match((await sendToMatch(outsider, match, "spam")) ?? "", /row-level security/);
+  });
+
+  test("a player who isn't in a group (nor its host) can't post in its chat", async () => {
+    const [host, outsider] = [await newPlayer(db), await newPlayer(db)];
+    const group = await newGroup(db, host);
+    const err = await failureOf(
+      db,
+      player(outsider),
+      "insert into public.chat_messages (group_id, user_id, display_name, body) values ($1, $2, 'GM', 'spam')",
+      [group, outsider],
+    );
+    assert.match(err ?? "", /row-level security/);
+  });
 
   // ── Invalid input ────────────────────────────────────────────────────────────
 

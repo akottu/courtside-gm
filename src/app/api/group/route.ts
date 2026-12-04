@@ -19,10 +19,10 @@ export async function POST(request: Request) {
     if (!body || typeof body !== "object" || typeof (body as { op?: unknown }).op !== "string") {
       throw new HttpError(400, "Bad request.");
     }
-    // Guests can only join/leave/bid/list/place — not create/start/cancel/kick
+    // Guests can only join/leave/bid/list/place — not create, start, cancel, kick or play the CPUs
     if (
       userId.startsWith("guest-") &&
-      ["create", "quick", "online_lobby", "start", "cancel", "kick"].includes(body.op)
+      ["create", "quick", "online_lobby", "start", "cancel", "kick", "cut_vs_cpus", "sealed_vs_cpus"].includes(body.op)
     ) {
       throw new HttpError(403, "Guests can't do that. Sign in to create or manage games.");
     }
