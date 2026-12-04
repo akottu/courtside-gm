@@ -52,7 +52,7 @@ export function modesFor(filter: ModeFilter): string[] | null {
 }
 
 export const isModeFilter = (v: string): v is ModeFilter =>
-  v === "all" || v === "vs-cpu" || v === "h2h" || v === "alt" || v in SAVED_MODE_NAMES;
+  v === "all" || v === "vs-cpu" || v === "h2h" || v === "alt" || Object.hasOwn(SAVED_MODE_NAMES, v);
 
 export type ActivityWho = "person" | "ai" | "admin";
 

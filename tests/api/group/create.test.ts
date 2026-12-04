@@ -262,6 +262,18 @@ describe("create", { concurrency: true }, () => {
     assert.deepEqual(await groupsHostedBy(player.id), []);
   });
 
+  test("a pool id sent as a list, or a name every object has, is refused (400) and no group is created", async () => {
+    const player = await host();
+    for (const category of [[DEFAULT_POOL], "constructor", "toString"]) {
+      assert.deepEqual(
+        await errorOf(await create({ mode: "sealed-list", category, size: 2 }, player)),
+        { status: 400, error: "Unknown game type." },
+        JSON.stringify(category),
+      );
+    }
+    assert.deepEqual(await groupsHostedBy(player.id), []);
+  });
+
   test("a size that isn't a whole number from 2 to 8 is refused (400) and no group is created", async () => {
     const player = await host();
     for (const size of [0, 1, 9, 99, 2.5, "four", null]) {

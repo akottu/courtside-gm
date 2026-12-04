@@ -250,35 +250,27 @@ test("a Full GM game rebuilds with all thirteen slots in order, the seven-game s
   assert.equal(rebuilt.cpuStrength, Number(cpuStrength.toFixed(2)));
 });
 
-test(
-  "a Full GM game rebuilds with the money each side had left",
-  { todo: "violations.md: Saved games lose two fields on rebuild (Full GM money left)" },
-  () => {
-    // This seed's CPU finishes with $98 unspent.
-    const { s, record } = fullGmGame("rt-fullgm");
-    assert.ok(s.cpuBudget > 0, "starting state: money was left");
+test("a Full GM game rebuilds with the money each side had left", () => {
+  // This seed's CPU finishes with $98 unspent.
+  const { s, record } = fullGmGame("rt-fullgm");
+  assert.ok(s.cpuBudget > 0, "starting state: money was left");
 
-    const rebuilt = rebuildSavedGame(record);
+  const rebuilt = rebuildSavedGame(record);
 
-    assert.equal(rebuilt.draft.userBudget, s.userBudget);
-    assert.equal(rebuilt.draft.cpuBudget, s.cpuBudget);
-  },
-);
+  assert.equal(rebuilt.draft.userBudget, s.userBudget);
+  assert.equal(rebuilt.draft.cpuBudget, s.cpuBudget);
+});
 
-test(
-  "each rebuilt series game says whether the user had home court",
-  { todo: "violations.md: Saved games lose two fields on rebuild (each game's home court)" },
-  () => {
-    const { series, record } = standardGame("rt-home-court");
+test("each rebuilt series game says whether the user had home court", () => {
+  const { series, record } = standardGame("rt-home-court");
 
-    const rebuilt = rebuildSavedGame(record);
+  const rebuilt = rebuildSavedGame(record);
 
-    assert.deepEqual(
-      rebuilt.series.games.map((g) => (g as { userHomeCourt?: boolean }).userHomeCourt),
-      series.games.map((g) => g.userHomeCourt),
-    );
-  },
-);
+  assert.deepEqual(
+    rebuilt.series.games.map((g) => (g as { userHomeCourt?: boolean }).userHomeCourt),
+    series.games.map((g) => g.userHomeCourt),
+  );
+});
 
 // ── Older and partial rows ────────────────────────────────────────
 

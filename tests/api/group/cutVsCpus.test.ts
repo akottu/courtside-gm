@@ -147,16 +147,12 @@ describe("cut_vs_cpus", { concurrency: true }, () => {
     assert.deepEqual(await groupsHostedBy(player.id), []);
   });
 
-  test(
-    "a pool id sent as a list is refused (400) and no game is made",
-    { todo: 'violations.md: a pool id sent as a one-item list is accepted and stored as the text ["modern-day"]' },
-    async () => {
-      const player = await cutPlayer();
-      assert.deepEqual(await errorOf(await cutVsCpus({ category: [DEFAULT_POOL] }, player)), {
-        status: 400,
-        error: "Unknown game type.",
-      });
-      assert.deepEqual(await groupsHostedBy(player.id), []);
-    },
-  );
+  test("a pool id sent as a list is refused (400) and no game is made", async () => {
+    const player = await cutPlayer();
+    assert.deepEqual(await errorOf(await cutVsCpus({ category: [DEFAULT_POOL] }, player)), {
+      status: 400,
+      error: "Unknown game type.",
+    });
+    assert.deepEqual(await groupsHostedBy(player.id), []);
+  });
 });

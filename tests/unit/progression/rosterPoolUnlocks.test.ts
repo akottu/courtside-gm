@@ -166,11 +166,7 @@ test("player ids that aren't real players don't count toward a roster condition"
   assert.ok(!found.includes("lakers-legends"));
 });
 
-test(
-  "a roster with no real players unlocks nothing",
-  { todo: "violations.md: An empty or all-unknown roster unlocks No Rings" },
-  () => {
-    assert.deepEqual(checkPoolUnlocks([], []), []);
-    assert.deepEqual(checkPoolUnlocks([-1, -2, 99_999_999], []), []);
-  },
-);
+test("a roster with no real players unlocks nothing", () => {
+  assert.deepEqual(checkPoolUnlocks([], []), []);
+  assert.deepEqual(checkPoolUnlocks([-1, -2, 99_999_999], []), []);
+});

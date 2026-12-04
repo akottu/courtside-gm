@@ -73,3 +73,9 @@ test("ids that aren't puzzle ids are refused", () => {
   ])
     assert.equal(parsePuzzleId(id, POOLS, TODAY), null, id);
 });
+
+test("a day's puzzle for a date that isn't on the calendar is refused", () => {
+  for (const day of ["2025-02-30", "2025-13-01", "2025-00-10", "2025-04-31", "2025-06-00", "0000-00-00", "2023-02-29"])
+    assert.equal(parsePuzzleId(dailyPuzzleId(day), POOLS, TODAY), null, day);
+  assert.ok(parsePuzzleId(dailyPuzzleId("2024-02-29"), POOLS, TODAY), "a leap day is a real date");
+});

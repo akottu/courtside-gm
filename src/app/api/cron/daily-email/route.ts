@@ -62,6 +62,17 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: fetchError.message }, { status: 500 });
   }
 
+  // --- In-app notifications for all active users (email on or off) ---
+  const allActiveIds: string[] = [];
+  activeIds.forEach((id) => allActiveIds.push(id));
+  notifyMany(
+    allActiveIds,
+    "challenge_available",
+    `Today's Daily Draft: ${daily.theme.emoji} ${daily.theme.name}`,
+    daily.theme.description,
+    "/",
+  );
+
   if (!users || users.length === 0) {
     return NextResponse.json({ sent: 0, message: "No opted-in users." });
   }
@@ -77,17 +88,6 @@ export async function GET(request: Request) {
       rankByUser.set(row.user_id, i + 1);
     });
   }
-
-  // --- In-app notifications for all active users ---
-  const allActiveIds: string[] = [];
-  activeIds.forEach((id) => allActiveIds.push(id));
-  notifyMany(
-    allActiveIds,
-    "challenge_available",
-    `Today's Daily Draft: ${daily.theme.emoji} ${daily.theme.name}`,
-    daily.theme.description,
-    "/",
-  );
 
   // --- Send emails ---
 

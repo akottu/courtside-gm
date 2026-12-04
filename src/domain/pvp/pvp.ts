@@ -258,12 +258,8 @@ export function viewFor(match: MatchRow, userId: string) {
 
 /** The template recap says "the CPU"; in a match it should say who you played. */
 export function personalizeRecap(text: string, opponentName: string): string {
-  return text
-    .replace(/\bThe CPU's\b/g, `${opponentName}'s`)
-    .replace(/\bthe CPU's\b/g, `${opponentName}'s`)
-    .replace(/\bThe CPU\b/g, opponentName)
-    .replace(/\bthe CPU\b/g, opponentName)
-    .replace(/\bCPU\b/g, opponentName);
+  // One pass, with a function so the name is never read as a pattern ($&, $$) or searched again.
+  return text.replace(/\b(?:[Tt]he )?CPU\b/g, () => opponentName);
 }
 
 // Unambiguous characters only (no 0/O, 1/I/L).
