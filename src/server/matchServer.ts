@@ -90,7 +90,7 @@ export type MatchBody =
   | { op: "list"; id: string; bids: unknown }
   | { op: "join"; id: string }
   | { op: "bid"; id: string; passed: boolean; amount?: number }
-  | { op: "grab"; id: string }
+  | { op: "grab"; id: string; turn?: unknown }
   | { op: "place"; id: string; slot: number }
   | { op: "forfeit"; id: string }
   | { op: "cancel"; id: string }
@@ -884,6 +884,9 @@ export async function handleMatch(
       if (!isFalling(match)) throw new HttpError(400, "Only Falling Price has a clock to grab on.");
       const side = sideOf(match, userId);
       if (!side) throw new HttpError(403, "You're not in this match.");
+      if (!Number.isInteger(body.turn)) throw new HttpError(400, "Say which player you're grabbing (the turn).");
+      // A grab for a player who's already gone (the other side was first) mustn't take the next one.
+      if (body.turn !== match.turn) throw new HttpError(409, "Too late: they grabbed him first.");
       const s = match.state;
       if (match.status !== "active" || !s || s.phase !== "bidding" || !s.currentPlayer || !match.round_deadline)
         throw new HttpError(400, "Nobody's up right now.");

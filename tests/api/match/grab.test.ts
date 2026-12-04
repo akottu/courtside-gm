@@ -3,7 +3,9 @@
  * /api/match, { op: "grab", id }). The server works out the price from its
  * own clock (how long since the player came up: the round's deadline minus
  * its length, src/domain/modes/fallingPrice) and the first grab wins: it
- * passes for the other side, so a later grab finds its seat taken (409).
+ * passes for the other side, so a later grab finds its seat taken (409). A
+ * grab names the turn it's for, so one that lands after the round has moved
+ * on can't take the next player.
  * Runs against the local Supabase stack.
  */
 import { before, describe, test } from "node:test";
@@ -25,7 +27,7 @@ before(async () => {
   ({ POST } = await import("@/app/api/match/route"));
 });
 
-const grab = (id: string, player: TestPlayer | null) => POST(matchRequest({ op: "grab", id }, player));
+const grab = (id: string, player: TestPlayer | null, turn = 0) => POST(matchRequest({ op: "grab", id, turn }, player));
 const START = fallingOpenPrice(STARTING_BUDGET, STARTING_BUDGET);
 
 /** Starting state: two signed-in players at the first player of a live Falling Price match, `msIn` after he came up. */
@@ -80,6 +82,15 @@ describe("grab", { concurrency: true }, () => {
     assert.equal((await bidsOf(match.id)).filter((b) => !b.passed).length, 1);
   });
 
+  test("a grab for a turn that's already over is too late, and doesn't take the next player", async () => {
+    const { host, match } = await fallingAt(0);
+    assert.deepEqual(await errorOf(await grab(match.id, host, 5)), {
+      status: 409,
+      error: "Too late: they grabbed him first.",
+    });
+    assert.deepEqual(await bidsOf(match.id), []);
+  });
+
   test("a plain bid is refused in Falling Price: you grab on the clock", async () => {
     const { host, match } = await fallingAt(0);
     const res = await POST(matchRequest({ op: "bid", id: match.id, passed: false, amount: 1 }, host));
@@ -94,6 +105,15 @@ describe("grab", { concurrency: true }, () => {
     const stranger = await newSignedInPlayer();
     assert.equal((await errorOf(await grab(match.id, stranger))).status, 403);
     assert.equal((await errorOf(await grab(match.id, null))).status, 401);
+    assert.deepEqual(await bidsOf(match.id), []);
+  });
+
+  test("a grab that doesn't say which turn it's for is refused (400)", async () => {
+    const { host, match } = await fallingAt(0);
+    for (const turn of [undefined, "0", 0.5]) {
+      const res = await POST(matchRequest({ op: "grab", id: match.id, turn }, host));
+      assert.equal((await errorOf(res)).status, 400, String(turn));
+    }
     assert.deepEqual(await bidsOf(match.id), []);
   });
 });

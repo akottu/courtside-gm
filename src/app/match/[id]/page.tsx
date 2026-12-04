@@ -573,7 +573,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                                 myBudget={s.userBudget}
                                 theirBudget={s.cpuBudget}
                                 disabled={busy}
-                                onGrab={() => void act({ op: "grab", id: match.id })}
+                                onGrab={() => void act({ op: "grab", id: match.id, turn: match.turn })}
                                 onExpire={() =>
                                   void matchAction({ op: "timeout", id: match.id }).then(() => void refresh())
                                 }
