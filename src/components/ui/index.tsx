@@ -48,11 +48,15 @@ export function SectionLabel({
   );
 }
 
-/** The top of a page: a way back, the title, a line under it, and anything on the right. */
+/**
+ * The top of a page: the title, a line under it, and anything on the right.
+ * No way back by default: the header's Courtside GM title is always the way
+ * home. `back` adds a link only to somewhere else (New Game, Online…).
+ */
 export function PageHeader({
   title,
   subtitle,
-  back = { href: "/", label: "Home" },
+  back = null,
   right,
 }: {
   title: React.ReactNode;

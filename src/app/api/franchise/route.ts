@@ -92,11 +92,14 @@ export async function POST(request: Request) {
       if (typeof body.lotId !== "string") throw new HttpError(400, "Bad request.");
       const claimed = await claimLot(db, user.id, body.lotId);
       const team = await showUp(db, user.id);
-      return NextResponse.json({ claimed, me: await myFranchise(db, team), ...(await overview(db)) });
+      // Your team and the board at once (the page waits on both).
+      const [me, board] = await Promise.all([myFranchise(db, team), overview(db)]);
+      return NextResponse.json({ claimed, me, ...board });
     }
     if (body?.action === "view") {
       const team = await showUp(db, user.id);
-      return NextResponse.json({ me: await myFranchise(db, team), ...(await overview(db)) });
+      const [me, board] = await Promise.all([myFranchise(db, team), overview(db)]);
+      return NextResponse.json({ me, ...board });
     }
     throw new HttpError(400, "Bad request.");
   } catch (err) {

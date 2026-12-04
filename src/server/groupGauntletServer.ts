@@ -386,9 +386,20 @@ export async function gauntletMove(
   body: { id: string; round: unknown; version: unknown; move: unknown },
 ): Promise<Record<string, unknown>> {
   if (!isGauntletMove(body.move)) throw new HttpError(400, "Bad move.");
+  // All three at once (every bid waits on this): one trip to the database rather than two.
+  // The game's own checks still answer first, so an unknown or closed game says so.
+  const later = <T>(p: Promise<T>) =>
+    p.then(
+      (value) => () => value,
+      (err: unknown) => (): T => {
+        throw err;
+      },
+    );
+  const runP = later(loadRun(db, body.id, userId));
+  const seedP = later(groupSeedOf(db, body.id));
   const { match, round } = await playable(db, body.id, userId);
   if (Number(body.round) !== round) throw new HttpError(409, "That round is already over. Reload.");
-  const [run, seed] = await Promise.all([loadRun(db, match.id, userId), groupSeedOf(db, match.id)]);
+  const [run, seed] = [(await runP)(), (await seedP)()];
   if (!run || run.round !== round || !run.draft) throw new HttpError(409, "Start the round first.");
   if (Number(body.version) !== run.version) throw new HttpError(409, "Your draft is out of date. Reload.");
 

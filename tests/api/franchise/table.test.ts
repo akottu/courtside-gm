@@ -50,9 +50,9 @@ test("every team this month is ranked by its score, best first, and the table is
     assert.equal(res.status, 200);
     assert.equal(res.headers.get("cache-control"), "public, s-maxage=60, stale-while-revalidate=300");
     const expected = [
-      { id: star.id, score: franchiseScore(players(STARS), franchiseMoney(0, 1, 50)) },
-      { id: middling.id, score: franchiseScore(players([STARS[0]]), franchiseMoney(0, 3, 45)) },
-      { id: empty.id, score: franchiseScore([], franchiseMoney(9, 1, 0)) },
+      { id: star.id, score: franchiseScore(players(STARS), franchiseMoney(0, 1, 50), month) },
+      { id: middling.id, score: franchiseScore(players([STARS[0]]), franchiseMoney(0, 3, 45), month) },
+      { id: empty.id, score: franchiseScore([], franchiseMoney(9, 1, 0), month) },
     ];
     assert.ok(expected[0].score > expected[1].score && expected[1].score > expected[2].score, "fixture order");
     const got = (await res.json()).table as { id: string; score: number; name?: unknown }[];
