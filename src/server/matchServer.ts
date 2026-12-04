@@ -40,6 +40,9 @@ import {
   afterListPatch,
   autoNominatePatch,
   autoPlacePatch,
+  autoStealPatch,
+  cpuStealFor,
+  stealPatch,
   cpuNominationIdFor,
   nominatePatch,
   cpuActionFor,
@@ -93,6 +96,7 @@ export type MatchBody =
   | { op: "bid"; id: string; passed: boolean; amount?: number }
   | { op: "grab"; id: string; turn?: unknown }
   | { op: "place"; id: string; slot: number }
+  | { op: "steal"; id: string; take: boolean }
   | { op: "forfeit"; id: string }
   | { op: "cancel"; id: string }
   | { op: "ready"; id: string }
@@ -145,14 +149,14 @@ function withClock(match: MatchRow, patch: MatchPatch): Record<string, unknown> 
   const phase = patch.state.phase;
   const open =
     (patch.status ?? match.status) === "active" &&
-    (phase === "bidding" || phase === "placing" || phase === "nominating");
+    (phase === "bidding" || phase === "placing" || phase === "nominating" || phase === "stealing");
   // A live match doesn't start its clock until both players say they're ready.
   const ready =
     match.format !== "live" || ((patch.host_ready ?? match.host_ready) && (patch.guest_ready ?? match.guest_ready));
   const ms =
     match.format !== "live"
       ? ASYNC_MOVE_MS
-      : phase === "placing"
+      : phase === "placing" || phase === "stealing"
         ? LIVE_PLACE_SECONDS * 1000
         : isFalling(match)
           ? // Falling Price: the player is up until the price has run down to $0 (src/domain/modes/fallingPrice).
@@ -473,6 +477,18 @@ async function playCpuSeats(db: SupabaseClient, id: string): Promise<void> {
       }
       continue;
     }
+    if (s.phase === "stealing") {
+      // A CPU or bot seat decides on a steal at its own level.
+      if (!s.pendingSide || !cpu.includes(s.pendingSide)) return;
+      const thief = m[seat(s.pendingSide).id];
+      if (!seatReady(m, thief)) return;
+      const patch = stealPatch(m, thief as string, cpuStealFor(m, botOf(thief ?? "")?.skill ?? "all-star"));
+      if (await writeMatch(db, m, patch)) {
+        await finishMatch(db, m, patch);
+        tellOpponent(m, thief);
+      }
+      continue;
+    }
     const owed = sidesOwing(m).filter((side) => cpu.includes(side) && seatReady(m, m[seat(side).id]));
     if (s.phase !== "bidding" || owed.length === 0) return;
     for (const side of owed) {
@@ -724,13 +740,19 @@ export async function handleMatch(
       for (let i = 0; i < MAX_RETRIES; i++) {
         const match = await loadMatch(db, body.id);
         const phase = match.state?.phase;
-        if (match.status !== "active" || (phase !== "bidding" && phase !== "placing" && phase !== "nominating"))
+        if (
+          match.status !== "active" ||
+          (phase !== "bidding" && phase !== "placing" && phase !== "nominating" && phase !== "stealing")
+        )
           return { ok: true };
         if (!sideOf(match, userId)) throw new HttpError(403, "You're not in this match.");
         if (!canCallTime(match, userId)) throw new HttpError(400, "The clock hasn't run out yet.");
         let patch: MatchPatch;
         if (phase === "placing") {
           patch = autoPlacePatch(match);
+        } else if (phase === "stealing") {
+          // Out of time on a steal: he stays with whoever won him.
+          patch = autoStealPatch(match);
         } else if (phase === "nominating") {
           // Out of time to nominate: the best player left goes up; the bidding clock starts fresh.
           patch = autoNominatePatch(match);
@@ -941,6 +963,25 @@ export async function handleMatch(
         const f = side ? seat(side) : null;
         const patch: MatchPatch = {
           ...placePatch(match, userId, Number(body.slot)),
+          ...(f ? { [f.cpu]: false, [f.misses]: 0 } : {}),
+        };
+        if (await writeMatch(db, match, patch)) {
+          await finishMatch(db, match, patch);
+          await playCpuSeats(db, match.id);
+          return { ok: true };
+        }
+      }
+      throw new HttpError(409, "The match changed. Refresh and try again.");
+    }
+
+    case "steal": {
+      if (typeof body.take !== "boolean") throw new HttpError(400, "Say whether to steal him.");
+      for (let i = 0; i < MAX_RETRIES; i++) {
+        const match = await loadMatch(db, body.id);
+        const side = sideOf(match, userId);
+        const f = side ? seat(side) : null;
+        const patch: MatchPatch = {
+          ...stealPatch(match, userId, body.take),
           ...(f ? { [f.cpu]: false, [f.misses]: 0 } : {}),
         };
         if (await writeMatch(db, match, patch)) {

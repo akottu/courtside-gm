@@ -74,6 +74,7 @@ export const BOT_MODES = [
   "second-price",
   "open-book",
   "luxury-tax",
+  "steal",
   "package-deal",
   "falling-price",
   "downhill",

@@ -38,6 +38,8 @@ export interface PlayedGame {
   nominations: number;
   hints: number;
   sealedListLockedIn: boolean;
+  /** Steal: players taken off the CPU. */
+  steals: number;
 }
 
 /** The number a pad bid should be: a third of what may be spent ($1 at least, $0 when nothing is left). */
@@ -63,6 +65,7 @@ export async function playToResult(jp: JourneyPage, label: string): Promise<Play
   const lockIn = page.getByRole("button", { name: "Lock in my list" });
   const skip = page.getByRole("button", { name: "Skip to the result" });
   const positionHint = page.getByRole("button", { name: /^position/i });
+  const stealButton = page.getByRole("button", { name: /^Steal for \$\d+$/ });
 
   const played: PlayedGame = {
     headline: "",
@@ -74,9 +77,17 @@ export async function playToResult(jp: JourneyPage, label: string): Promise<Play
     nominations: 0,
     hints: 0,
     sealedListLockedIn: false,
+    steals: 0,
   };
   const deadline = Date.now() + GAME_TIMEOUT_MS;
-  const anything = result.or(bidButton).or(placeButton).or(grabButton).or(nominationHelp).or(lockIn).or(skip);
+  const anything = result
+    .or(bidButton)
+    .or(placeButton)
+    .or(grabButton)
+    .or(nominationHelp)
+    .or(lockIn)
+    .or(skip)
+    .or(stealButton);
   while (Date.now() < deadline) {
     if (!(await waitSkippingPauses(page, anything, STUCK_MS))) {
       const body = (
@@ -127,6 +138,14 @@ export async function playToResult(jp: JourneyPage, label: string): Promise<Play
       await picker.getByRole("button").first().click();
       await nominationHelp.waitFor({ state: "hidden", timeout: 10_000 });
       played.nominations++;
+      continue;
+    }
+
+    if (await visible(stealButton)) {
+      // Steal: take every player on offer (the draft stops offering once the steals are used).
+      await stealButton.click();
+      played.steals++;
+      await stealButton.waitFor({ state: "hidden", timeout: 10_000 });
       continue;
     }
 

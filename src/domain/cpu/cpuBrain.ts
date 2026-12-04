@@ -64,6 +64,7 @@ export const BRAIN_MODES = [
   "second-price",
   "open-book",
   "luxury-tax",
+  "steal",
   "sealed-list",
   "package-deal",
   "falling-price",
@@ -81,6 +82,7 @@ export function cpuModeOf(state: DraftState): BrainMode {
   if (state.allPay) return "sunk-cost";
   if (state.secondPrice) return "second-price";
   if (state.luxuryTax) return "luxury-tax";
+  if (state.steal) return "steal";
   if (state.downhill) return "downhill";
   if (state.nomination) return "nomination";
   if (state.xfactor) return "xfactor";

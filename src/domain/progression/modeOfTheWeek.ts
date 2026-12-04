@@ -44,7 +44,7 @@ export const MODE_WEEK_MODES: GameMode[] = [
  * come when the change ships.
  */
 export const MODE_WEEK_JOINERS: { from: string; modes: GameMode[] }[] = [
-  { from: "2026-12-17", modes: ["open-book", "luxury-tax"] },
+  { from: "2026-12-17", modes: ["open-book", "luxury-tax", "steal"] },
 ];
 
 /** The rotation as it stands in the week starting on this Thursday ("2026-12-17"). */

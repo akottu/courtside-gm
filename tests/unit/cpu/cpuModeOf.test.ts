@@ -23,6 +23,7 @@ test("without a name, the draft's own rules and flags say which mode it is", () 
     [{ allPay: true }, "sunk-cost"],
     [{ secondPrice: true }, "second-price"],
     [{ downhill: { user: null, cpu: null } }, "downhill"],
+    [{ steal: { left: { user: 2, cpu: 2 }, offer: null, last: null } }, "steal"],
     [{ nomination: { next: "cpu", by: null, hold: [] } }, "nomination"],
     [{ xfactor: { traits: {} } }, "xfactor"],
   ];

@@ -62,6 +62,7 @@ export const MODE_UNLOCKS: ModeUnlock[] = [
   mode("group-gauntlet", "The Cut", "playoff-run", 4, false),
   mode("package-deal", "Package Deal", "falling-price", 4),
   mode("downhill", "Downhill", "falling-price", 4),
+  mode("steal", "Steal", "second-price", 4),
 ];
 
 const BY_ID = new Map(MODE_UNLOCKS.map((m) => [m.id, m]));

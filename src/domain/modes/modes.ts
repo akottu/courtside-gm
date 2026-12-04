@@ -9,6 +9,7 @@
  * rated too, by where each person finishes among the people in the group
  * (src/domain/pvp/groupRatings); RATING_BOARDS lists all seven.
  */
+import { freshSteals } from "./steal";
 import { LUX_HARD_CAP, LUX_SOFT_CAP, luxuryTax, luxuryTaxes, spentOn } from "./luxuryTax";
 import { blacktopTeamStrength, BLACKTOP_BUDGET, BLACKTOP_POOL_SIZE, simulateBlacktopSeries } from "./blacktop";
 import { chemistryBoost } from "@/domain/draft/chemistry";
@@ -55,6 +56,7 @@ export type GameModeId =
   | "second-price"
   | "open-book"
   | "luxury-tax"
+  | "steal"
   | "package-deal"
   | "downhill"
   | "falling-price";
@@ -214,6 +216,18 @@ export const GAME_MODES: GameModeDef[] = [
     available: true,
   },
   {
+    id: "steal",
+    name: "Steal",
+    emoji: "✋",
+    color: ALT_MODE_COLOR,
+    tagline: "Twice a draft, take a player they just won · pay his price + 50%",
+    rules: "standard",
+    budget: STARTING_BUDGET,
+    poolSize: 10,
+    sealed: false,
+    available: true,
+  },
+  {
     id: "package-deal",
     name: "Package Deal",
     emoji: "🔗",
@@ -369,6 +383,7 @@ export function createMatchDraft(modeId: GameModeId, category: string, xfactor =
     ...(mode.id === "second-price" ? { secondPrice: true } : {}),
     // Luxury Tax: $50 each to the hard cap, but the money that counts is the $25 soft cap.
     ...(mode.id === "luxury-tax" ? { luxuryTax: true, economyBudget: LUX_SOFT_CAP } : {}),
+    ...(mode.id === "steal" ? { steal: freshSteals() } : {}),
     ...(mode.id === "downhill" ? { downhill: { user: null, cpu: null } } : {}),
   };
   // X-Factor: every pool player gets a trait. Its own mode since Nov 25 2026;

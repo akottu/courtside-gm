@@ -12,6 +12,7 @@ import PlayerSilhouette from "@/components/ui/PlayerSilhouette";
 import RosterSlot from "./RosterSlot";
 import NominationPicker, { NominatedBy, NominationWaiting } from "./NominationPicker";
 import RosterTabs from "./RosterTabs";
+import StealOfferPanel from "./StealOfferPanel";
 import { chemistryBonuses, teammatePairs } from "@/domain/draft/chemistry";
 import { canUserBid, downhillCap, openSlots, rulesOf, type DraftState } from "@/domain/draft/draft";
 import { getDraftRules } from "@/domain/draft/draftRules";
@@ -45,6 +46,8 @@ interface DraftBoardProps {
   onNominate?: (playerId: number) => void;
   /** Where the game came from, for the buttons under the bid pad; solo games read it from the URL. */
   origin?: GameOrigin;
+  /** Steal: take (or let go) the player the other side just won. */
+  onSteal?: (take: boolean) => void;
 }
 
 function chemistryFor(roster: Roster, category: string) {
@@ -76,6 +79,7 @@ export default function DraftBoard({
   opponent = "CPU",
   onNominate,
   origin,
+  onSteal,
 }: DraftBoardProps) {
   const rules = rulesOf(draft);
   // After a bid resolves, keep the result (and the slot prompt) on screen.
@@ -200,6 +204,11 @@ export default function DraftBoard({
               <FreeAwardPanel autoAward={draft.autoAward} opponent={opponent} />
             ) : draft.phase === "revealing" && draft.reveal ? (
               <RevealPanel reveal={draft.reveal} opponent={opponent} />
+            ) : draft.phase === "stealing" && draft.reveal ? (
+              <>
+                <RevealPanel reveal={draft.reveal} opponent={opponent} compact />
+                <StealOfferPanel draft={draft} opponent={opponent} onDecide={onSteal} />
+              </>
             ) : draft.phase === "placing" && draft.reveal ? (
               // Keep the bids in view while you pick a slot, compact so the
               // roster sits right underneath on a phone.

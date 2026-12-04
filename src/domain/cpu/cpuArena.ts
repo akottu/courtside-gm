@@ -30,6 +30,7 @@ import { drawPool, getPool } from "@/domain/players/pools";
 import { resolveSealed } from "@/domain/pvp/pvpEngine";
 import { random, withSeed } from "@/domain/rng";
 import { withXFactor } from "@/domain/modes/xfactor";
+import { freshSteals } from "@/domain/modes/steal";
 
 export const ARENA_MODES = [
   "standard",
@@ -42,6 +43,7 @@ export const ARENA_MODES = [
   "second-price",
   "open-book",
   "luxury-tax",
+  "steal",
   "sealed-list",
   "package-deal",
   "falling-price",
@@ -114,6 +116,9 @@ function newDraft(mode: ArenaMode, poolId: string, seed: string): DraftState {
       break;
     case "second-price":
       s = { ...createModeDraft({ ...base, pool: drawPool(poolId) }), secondPrice: true };
+      break;
+    case "steal":
+      s = { ...createModeDraft({ ...base, pool: drawPool(poolId) }), steal: freshSteals() };
       break;
     case "luxury-tax":
       s = {

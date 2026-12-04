@@ -23,6 +23,7 @@ export const SAVED_GAME_MODES = [
   "second-price",
   "open-book",
   "luxury-tax",
+  "steal",
   "sealed-list",
   "package-deal",
   "falling-price",

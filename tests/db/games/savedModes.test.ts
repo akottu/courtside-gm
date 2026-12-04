@@ -30,6 +30,7 @@ describe("games/savedModes", () => {
     "second-price": true,
     "open-book": true,
     "luxury-tax": true,
+    steal: true,
     "sealed-list": true,
     "package-deal": true,
     "falling-price": true,

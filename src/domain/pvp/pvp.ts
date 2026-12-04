@@ -121,7 +121,8 @@ export function sidesOwing(match: Pick<MatchRow, "status" | "state" | "host_bid_
     if (!match.guest_bid_in && match.state.cpuBudget > 0) owing.push("cpu");
     return owing;
   }
-  if (match.state.phase === "placing" && match.state.pendingSide) return [match.state.pendingSide];
+  if ((match.state.phase === "placing" || match.state.phase === "stealing") && match.state.pendingSide)
+    return [match.state.pendingSide];
   // Nomination: whoever's turn it is to put a player up.
   if (match.state.phase === "nominating" && match.state.nomination) return [match.state.nomination.next];
   return [];

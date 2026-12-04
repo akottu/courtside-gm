@@ -4,6 +4,8 @@ import {
   autoNomination,
   cpuActionFor as engineCpuAction,
   cpuNominationFor,
+  cpuWantsSteal,
+  decideSteal,
   flipPerspective,
   nominate,
   pickSlotFromOptions,
@@ -182,6 +184,33 @@ export function autoPlacePatch(match: MatchRow): MatchPatch {
       settle(placeUserPick(state, pickSlotFromOptions(entry.player.positions, options, rulesOf(state)))),
     ),
   );
+}
+
+/** Steal: this player takes (or lets go) the player the other side just won. */
+export function stealPatch(match: MatchRow, userId: string, take: boolean): MatchPatch {
+  const side = sideOf(match, userId);
+  const state = match.state;
+  if (!side || !state) throw new MatchRuleError("You're not in this match.");
+  if (match.status !== "active" || state.phase !== "stealing") throw new MatchRuleError("There's no steal on offer.");
+  if (state.pendingSide !== side) throw new MatchRuleError("It's your opponent's call.");
+  return withSeed(seedOf(match), () => progressPatch(match, settle(decideSteal(state, side, take))));
+}
+
+/** Out of time to decide on a steal: the player stays where he is. */
+export function autoStealPatch(match: MatchRow): MatchPatch {
+  const state = match.state;
+  if (!state || state.phase !== "stealing" || !state.pendingSide)
+    throw new MatchRuleError("There's no steal on offer.");
+  const side = state.pendingSide;
+  return withSeed(seedOf(match), () => progressPatch(match, settle(decideSteal(state, side, false))));
+}
+
+/** Whether a CPU or bot seat takes the steal on offer, at its own level. */
+export function cpuStealFor(match: MatchRow, skill: CpuDifficulty = "all-star"): boolean {
+  const s = match.state;
+  const offer = s?.steal?.offer;
+  if (!s || s.phase !== "stealing" || !offer) return false;
+  return withSeed(seedOf(match), () => cpuWantsSteal({ ...s, difficulty: skill }, offer));
 }
 
 const ZERO_BID: BidAction = { passed: false, amount: 0 };
