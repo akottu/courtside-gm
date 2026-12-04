@@ -43,3 +43,25 @@ jobs:
       - run: npm ci
       - run: supabase start -x studio
       - run: npm run test:api
+
+  # Browser journeys (Playwright) against the app on the same kind of local
+  # stack, on pull requests only: pushes to main stay as fast as before.
+  journeys:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 3.5.0
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: supabase start -x studio
+      - run: npm run test:journeys
+      - name: The app's log, if a journey failed
+        if: failure()
+        run: tail -n 300 /tmp/courtside-gm-journeys-*.log || true

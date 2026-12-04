@@ -27,7 +27,13 @@ npm run test:e2e      # browser smoke test against a running app (BASE_URL, defa
 npm run test:journeys # browser journeys: starts the app on the local Supabase stack (supabase start first)
 ```
 
-CI (`.github/workflows/ci.yml`) runs lint, format check, typecheck, tests and build on every PR.
+CI (`.github/workflows/ci.yml`) runs lint, format check, typecheck, tests, build and the API tests on every push and PR, and the full browser journeys on PRs.
+
+## What to run before pushing
+
+- **Always:** `npm run check`. Also `npm run build` when pages or routes changed.
+- **Journeys:** only the files for the flows you changed (`npm run test:journeys -- --dev <file>`), never the full suite: CI runs every journey on pull requests. Run one locally with `HEADED=1` to debug a journey that failed in CI.
+- **Mutation-check a journey** only when you've just written a new one.
 
 After changing any `src/content/pools/*.json`, run `npx tsx scripts/data/build-pool-data.ts` to regenerate `src/domain/players/poolData.generated.ts` (never edit it by hand; a test fails if it's stale).
 
