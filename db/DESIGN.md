@@ -52,7 +52,7 @@ Who writes, in the tables below: **Server** = API routes and server modules with
 
 | Table | Purpose | Writes | Read |
 |---|---|---|---|
-| `profiles` | One row per account: name, username, avatar, GM title, coins, purchases, pool unlocks, streak, email setting. PK `id` → `auth.users` (cascade) | Signup trigger; Browser: `display_name`, `avatar_url`, `username`, `email_notifications` only; Server: everything else. Checks: GM name 2–24 characters, username 2–24 lowercase letters and digits, coins never below zero | Everyone |
+| `profiles` | One row per account: name, username, avatar, GM title, coins, purchases, pool unlocks, streak, email setting. PK `id` → `auth.users` (cascade) | Signup trigger; Browser: `display_name`, `avatar_url`, `username`, `email_notifications` only; Server: everything else. Checks: GM name 2–24 characters, username 2–24 lowercase letters and digits, coins never below zero | Everyone: `id`, `display_name`, `avatar_url`, `username`, `gm_title`, `gm_title_reason`, `streak_count`. The player: their whole row, through `get_my_profile()` |
 | `admins` | Accounts that may open `/admin` (`requireAdmin`) | SQL Editor (`seed/admins.sql`) | Server |
 | `notifiable_users` (view) | Players with email on and an address: `id`, `display_name`, `email` | — | Server (`src/server/sendEmail.ts`, email crons) |
 
@@ -102,7 +102,7 @@ Drafts for 2–8 players (Playoff Run, The Cut, Sealed List: `mode`), with guest
 | Table | Purpose | Read |
 |---|---|---|
 | `group_matches` | The group: code, mode (`playoff-run`, `gauntlet`, `sealed-list`: always sealed format, finished by a round robin), format, pace, size, host, state, results, The Cut's rounds, deadlines | Members (via `is_group_member`), the host, anyone if public and `waiting`, anyone once `done` |
-| `group_members` | Seats: name, submitted, bid turn, misses, CPU flag, place, rating change | **Everyone** (see §7) |
+| `group_members` | Seats: name, submitted, bid turn, misses, CPU flag, place, rating change | Whoever can read the group (members, the host, public lobbies, finished games); guests through the server |
 | `group_lists` | Sealed format: each player's bid list | The player |
 | `group_round_bids` | Rounds format: each player's bid per turn | The player |
 | `group_secrets` | The group's seed | Server |
@@ -158,6 +158,7 @@ Server writes (`src/server/franchiseServer.ts`, `/api/franchise`); everyone read
 | `handle_new_user()` | Signup trigger: creates the profile | Trigger only |
 | `chat_name_from_profile()` | Chat triggers: a message carries its sender's GM name, not the browser's | Trigger only |
 | `get_profile_by_username(uname)` | Public profile lookup | Everyone |
+| `get_my_profile()` | The caller's own whole profile row (coins, purchases, streak, email setting) | Signed-in players |
 | `get_leaderboard(min_games, limit)` | Net wins vs the CPU (capped at 100 rows) | Everyone |
 | `get_challenge_leaderboard(week, limit)` | Best weekly-challenge run per player (capped at 200), with the final team score (chemistry in) | Everyone |
 | `get_mode_week_leaderboard(week, limit)` | A Mode of the Week's board: each player's best day (capped at 200), by wins, then series margin, then final team score, with days played | Everyone |
@@ -189,8 +190,6 @@ Changes to these tables are pushed to browsers (each row still filtered by its s
 Tracked in [docs/standards/violations.md](../docs/standards/violations.md); listed here so nobody mistakes them for intent.
 
 - **`games` results come from the browser:** the server saves them (`/api/games`) and checks their shape and mode, but not that the draft and series really happened, so a player can post a fake result (coins are decided on the server and capped). Phase 5.1.
-- **`group_members` is readable by everyone** (production policy `using (true)`): names, seats, guest ids and places. Guest ids alone don't let anyone act as a guest (that needs the token), but it's wider than needed. Review with the group pages in Phase 5.
-- **`profiles` is fully public,** including coins and the email setting.
 - **`daily_tournaments.winner_id` is a uuid but a CPU can win** with an id like `cpu-3`, so saving a CPU win fails. Fix before tournaments ship.
 - **`in_app_notifications_type_valid`** is `not valid` in production: checked for new rows only.
 
