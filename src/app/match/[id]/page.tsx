@@ -24,6 +24,8 @@ import UpNext from "@/components/draft/UpNext";
 import LuxuryTaxMeter from "@/components/draft/LuxuryTaxMeter";
 import StealStatus from "@/components/draft/StealStatus";
 import StealOfferPanel from "@/components/draft/StealOfferPanel";
+import BiddingWarPanel from "@/components/draft/BiddingWarPanel";
+import { WAR_LIVE_SECONDS } from "@/domain/modes/biddingWar";
 import RosterTabs from "@/components/draft/RosterTabs";
 import { liveTeamScore } from "@/domain/modes/liveScore";
 import InviteByName from "@/components/social/InviteByName";
@@ -659,7 +661,18 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                   {/* Open Book: both GMs see every player still to come, in order. */}
                   {matchMode(match) === "open-book" && <UpNext draft={s} />}
                   {matchMode(match) === "luxury-tax" && <LuxuryTaxMeter draft={s} opponent={opp} />}
-                  {s.userBudget < 1 ? (
+                  {s.war ? (
+                    // Bidding War: raise $1 or drop out on your turn, on the server's clock.
+                    <BiddingWarPanel
+                      draft={s}
+                      opponent={opp}
+                      seconds={WAR_LIVE_SECONDS}
+                      deadline={match.round_deadline ? new Date(match.round_deadline).getTime() : null}
+                      disabled={busy}
+                      onRaise={() => void act({ op: "raise", id: match.id, price: s.war!.price })}
+                      onDrop={() => void act({ op: "drop", id: match.id, price: s.war!.price })}
+                    />
+                  ) : s.userBudget < 1 ? (
                     <p className="w-full rounded-xl border border-neutral-800 bg-neutral-900 px-4 py-3 text-center text-sm text-neutral-400">
                       You&rsquo;re out of budget, so you bid $0 automatically &mdash; you still get anyone {opp} passes
                       on.
@@ -688,7 +701,9 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                     />
                   )}
                   <p className="text-xs text-neutral-500">
-                    {!falling && <IconText text={view.opponentBidIn ? `✓ ${opp} has bid` : `${opp} hasn't bid yet`} />}
+                    {!falling && !s.war && (
+                      <IconText text={view.opponentBidIn ? `✓ ${opp} has bid` : `${opp} hasn't bid yet`} />
+                    )}
                     {match.format === "live" && (
                       <span className="ml-2">
                         {here.size > 1 ? (
@@ -699,7 +714,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                       </span>
                     )}
                   </p>
-                  {!view.myBidIn && !falling && (
+                  {!view.myBidIn && !falling && !s.war && (
                     <p className="-mt-2 text-2xs text-neutral-600">
                       {match.format === "live"
                         ? "If the clock runs out before you bid, you pass."

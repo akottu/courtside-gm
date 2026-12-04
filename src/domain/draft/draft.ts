@@ -933,6 +933,16 @@ export function flipPerspective(state: DraftState): DraftState {
       return h.stolen ? { ...r, stolen: { ...h.stolen, by: side(h.stolen.by) as Side } } : r;
     }),
     humans: state.humans.map((h) => side(h) as Side),
+    ...(state.war
+      ? {
+          war: {
+            ...state.war,
+            leader: side(state.war.leader),
+            turn: side(state.war.turn) as Side,
+            out: { user: state.war.out.cpu, cpu: state.war.out.user },
+          },
+        }
+      : {}),
     ...(state.steal
       ? {
           steal: {
