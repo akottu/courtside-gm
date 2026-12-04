@@ -131,7 +131,8 @@ function balancedPositionTargets(): Record<string, number> {
   return targets;
 }
 
-function drawBalanced(pool: Player[]): Player[] {
+function drawBalanced(all: Player[]): Player[] {
+  const pool = onePerPlayer(all);
   const byPosition: Record<string, Player[]> = Object.fromEntries(
     POSITIONS.map((p) => [p, shuffle(pool.filter((pl) => pl.positions[0] === p))]),
   );
@@ -165,7 +166,20 @@ function drawBalanced(pool: Player[]): Player[] {
   return shuffle(result).slice(0, DRAFT_POOL_SIZE);
 }
 
-/** Draw 10 players from a pre-filtered pool, with position balancing. */
+/**
+ * One version of each player: a pool can list a player for several seasons
+ * (the Dunk Contest has 2010 and 2011 Dwight Howard), but a draft never deals
+ * the same person twice. Which version stays is drawn at random.
+ */
+export function onePerPlayer(pool: Player[]): Player[] {
+  // No repeats (most pools): unchanged, drawing nothing, so seeded draws stay as they were.
+  if (new Set(pool.map((p) => p.id)).size === pool.length) return pool;
+  const seen = new Set<number>();
+  const kept = new Set(shuffle(pool, "one-per-player").filter((p) => !seen.has(p.id) && Boolean(seen.add(p.id))));
+  return pool.filter((p) => kept.has(p));
+}
+
+/** Draw 10 players from a pre-filtered pool, with position balancing (never the same player twice). */
 export function drawFromPool(pool: Player[]): Player[] {
   return drawBalanced(pool);
 }

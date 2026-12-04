@@ -18,6 +18,12 @@ Every push to `main` deploys to production. Every push to `dev` (or any
 non-main branch) deploys to a Vercel Preview URL. Each environment reads its
 own Supabase credentials from Vercel's per-environment env vars.
 
+**Region:** the production database is in Supabase's `us-west-2` (Oregon), so
+the server code runs in Vercel's `pdx1` (Portland), set by `regions` in
+`vercel.json`. Every API route and server-built page talks to the database
+several times in a row; across the country each of those took 100-250 ms. A new
+Supabase project should be in the same region (or `regions` changed to match).
+
 ## Step 1: Create a Dev Supabase Project
 
 1. Go to [supabase.com/dashboard](https://supabase.com/dashboard)

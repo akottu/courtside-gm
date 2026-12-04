@@ -420,6 +420,9 @@ const DAILY_FROM: Record<string, string> = Object.fromEntries(
  * Today's daily theme, keyed to the date in US Eastern time.
  * Rotates through non-decade, non-standard themes that have 10+ players.
  */
+/** How many different players a pool has (a player listed for several seasons counts once). */
+const distinctPlayers = (id: string) => new Set(getPoolEntries(id).map((e) => e.playerId)).size;
+
 export function dailyTheme(now: Date = new Date()): { theme: DailyTheme; dateLabel: string; pool: Player[] } {
   const eastern = new Date(now.toLocaleString("en-US", { timeZone: "America/New_York" }));
   const y = eastern.getFullYear();
@@ -429,7 +432,7 @@ export function dailyTheme(now: Date = new Date()): { theme: DailyTheme; dateLab
 
   // All pools with 10+ players are eligible for the daily draft, from the day they join the rotation
   const viable = allPoolIds()
-    .filter((id) => getPoolEntries(id).length >= 10 && (DAILY_FROM[id] ?? "") <= dateLabel)
+    .filter((id) => distinctPlayers(id) >= 10 && (DAILY_FROM[id] ?? "") <= dateLabel)
     .map((id) => {
       const info = poolDisplayInfo(id);
       const theme = THEMES.find((t) => t.id === id);
