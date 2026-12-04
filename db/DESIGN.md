@@ -52,11 +52,11 @@ Who writes, in the tables below: **Server** = API routes and server modules with
 
 | Table | Purpose | Writes | Read |
 |---|---|---|---|
-| `profiles` | One row per account: name, username, avatar, GM title, coins, purchases, pool unlocks, streak, email setting. PK `id` → `auth.users` (cascade) | Signup trigger; Browser: `display_name`, `avatar_url`, `username`, `email_notifications` only; Server: everything else | Everyone |
+| `profiles` | One row per account: name, username, avatar, GM title, coins, purchases, pool unlocks, streak, email setting. PK `id` → `auth.users` (cascade) | Signup trigger; Browser: `display_name`, `avatar_url`, `username`, `email_notifications` only; Server: everything else. Checks: GM name 2–24 characters, username 2–24 lowercase letters and digits, coins never below zero | Everyone |
 | `admins` | Accounts that may open `/admin` (`requireAdmin`) | SQL Editor (`seed/admins.sql`) | Server |
 | `notifiable_users` (view) | Players with email on and an address: `id`, `display_name`, `email` | — | Server (`src/server/sendEmail.ts`, email crons) |
 
-- Signup: trigger `on_auth_user_created` on `auth.users` runs `handle_new_user()`, which inserts a profile named "First L.". The browser (`src/hooks/AuthContext.tsx`) then sets the short GM name and username.
+- Signup: trigger `on_auth_user_created` on `auth.users` runs `handle_new_user()`, which inserts a profile named "First L." (cut to 24 characters; "GM" when the name is under 2). The browser (`src/hooks/AuthContext.tsx`) then sets the short GM name and username.
 - `email_notifications` defaults to **true**. Unsubscribe links set it to false.
 - `username` is unique.
 
@@ -115,9 +115,9 @@ Drafts for 2–8 players (Playoff Run, The Cut, Sealed List: `mode`), with guest
 | Table | Purpose | Writes | Read |
 |---|---|---|---|
 | `friendships` | One row per pair (unique either way round): requester, addressee, status | Only the friend functions | The two players |
-| `challenges` | "Beat my lineup": a saved draft and pool; claiming fills in the challenger's side. Creator deleted → challenge deleted; challenger deleted → unset | Browser: create, and claim (challenger columns only) | Everyone |
-| `chat_messages` | Chat inside one match or one group (exactly one parent) | Browser sends own | Everyone |
-| `global_chat` | The site-wide chat | Browser sends own | Everyone |
+| `challenges` | "Beat my lineup": a saved draft and pool; claiming fills in the challenger's side. Creator deleted → challenge deleted; challenger deleted → unset | Browser: create (unclaimed: challenger columns empty), and claim (challenger columns only) | Everyone |
+| `chat_messages` | Chat inside one match or one group (exactly one parent). `display_name` is set from the sender's profile by `chat_name_from_profile()` | Browser sends own, in a match or group they play in (or host) | Everyone |
+| `global_chat` | The site-wide chat. `user_name` is set from the sender's profile by `chat_name_from_profile()` | Browser sends own | Everyone |
 | `referrals` | Who invited whom from an invite link (`?ref=<username>`): one row per new player, recorded within a week of signing up. Either player deleted → row deleted | Server (`/api/account/referral`; paid in `src/server/referrals.ts`) | Server |
 | `in_app_notifications` | The bell menu: type, title, body, same-site link, read. `type` must be one of the 8 kinds `src/server/notify.ts` sends | Server (`src/server/notify.ts`); marked read via `/api/notifications` | The player |
 
@@ -156,6 +156,7 @@ Server writes (`src/server/franchiseServer.ts`, `/api/franchise`); everyone read
 | Function | Does | Callable by |
 |---|---|---|
 | `handle_new_user()` | Signup trigger: creates the profile | Trigger only |
+| `chat_name_from_profile()` | Chat triggers: a message carries its sender's GM name, not the browser's | Trigger only |
 | `get_profile_by_username(uname)` | Public profile lookup | Everyone |
 | `get_leaderboard(min_games, limit)` | Net wins vs the CPU (capped at 100 rows) | Everyone |
 | `get_challenge_leaderboard(week, limit)` | Best weekly-challenge run per player (capped at 200), with the final team score (chemistry in) | Everyone |
@@ -171,8 +172,8 @@ Server writes (`src/server/franchiseServer.ts`, `/api/franchise`); everyone read
 | `find_by_code(code)` | Join code → waiting group or match | Everyone |
 | `is_group_member(match)` | Is the caller seated in this group? (used by policies) | Everyone (answers for the caller) |
 | `send_friend_request`, `accept_friend_request`, `decline_friend_request`, `remove_friend` | Friendship changes, checked against the caller | Signed-in |
-| `get_friends(for_user)` | The caller's friends and requests | Signed-in |
-| `award_coins_server(uid, amount)` | Add coins to a balance | Server |
+| `get_friends(for_user)` | The caller's friends and requests (`for_user` is ignored) | Signed-in |
+| `award_coins_server(uid, amount)` | Add coins to a balance (refuses a negative amount) | Server |
 | `update_daily_streak(user_id)` | Count today (Eastern) toward the streak | Server |
 
 Scheduled job (`schema/09-site.sql`, pg_cron + pg_net): `bot-tick` calls `/api/bots/tick` every 10 minutes, so the AI GMs play the day's schedule whether or not anyone has the site open.
@@ -189,8 +190,6 @@ Tracked in [docs/standards/violations.md](../docs/standards/violations.md); list
 
 - **`games` results come from the browser:** the server saves them (`/api/games`) and checks their shape and mode, but not that the draft and series really happened, so a player can post a fake result (coins are decided on the server and capped). Phase 5.1.
 - **`group_members` is readable by everyone** (production policy `using (true)`): names, seats, guest ids and places. Guest ids alone don't let anyone act as a guest (that needs the token), but it's wider than needed. Review with the group pages in Phase 5.
-- **Chat names come from the browser** (`chat_messages.display_name`, `global_chat.user_name`).
-- **`get_friends(for_user)`** returns any player's list when given an id. The app never passes one.
 - **`profiles` is fully public,** including coins and the email setting.
 - **`daily_tournaments.winner_id` is a uuid but a CPU can win** with an id like `cpu-3`, so saving a CPU win fails. Fix before tournaments ship.
 - **`in_app_notifications_type_valid`** is `not valid` in production: checked for new rows only.

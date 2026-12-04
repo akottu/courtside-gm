@@ -39,6 +39,10 @@ test("text that is only wildcards is escaped, not a match-everything pattern", (
   assert.equal(profileSearchFilter("%%"), onBothColumns(String.raw`%\\%\\%%`));
 });
 
+test("an asterisk (PostgREST's wildcard, escaped or not) is sent as one-character `_`, never `*`", () => {
+  assert.equal(profileSearchFilter("**"), onBothColumns("%__%"));
+});
+
 test("a double quote can't end the quoted value", () => {
   assert.equal(profileSearchFilter('a"b'), onBothColumns(String.raw`%a\"b%`));
 });

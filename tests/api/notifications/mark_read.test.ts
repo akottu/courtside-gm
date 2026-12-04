@@ -77,27 +77,19 @@ describe("mark_read", { concurrency: true }, () => {
     assert.deepEqual(await unreadOf(player.id), ids);
   });
 
-  test(
-    "an id that isn't a notification id is refused (400)",
-    { todo: "violations.md: mark_read ignores bad input and database errors" },
-    async () => {
-      const { player, ids } = await playerWithUnread();
-      for (const id of ["not-a-uuid", 5, { id: ids[0] }]) {
-        assert.equal((await errorOf(await markRead({ id }, player))).status, 400, JSON.stringify(id));
-      }
-      assert.deepEqual(await unreadOf(player.id), ids);
-    },
-  );
+  test("an id that isn't a notification id is refused (400)", async () => {
+    const { player, ids } = await playerWithUnread();
+    for (const id of ["not-a-uuid", 5, { id: ids[0] }]) {
+      assert.equal((await errorOf(await markRead({ id }, player))).status, 400, JSON.stringify(id));
+    }
+    assert.deepEqual(await unreadOf(player.id), ids);
+  });
 
-  test(
-    "an `all` that isn't true is refused (400) and marks nothing",
-    { todo: "violations.md: mark_read ignores bad input and database errors" },
-    async () => {
-      const { player, ids } = await playerWithUnread();
-      for (const all of ["false", 1, "yes"]) {
-        assert.equal((await errorOf(await markRead({ all }, player))).status, 400, JSON.stringify(all));
-      }
-      assert.deepEqual(await unreadOf(player.id), ids);
-    },
-  );
+  test("an `all` that isn't true is refused (400) and marks nothing", async () => {
+    const { player, ids } = await playerWithUnread();
+    for (const all of ["false", 1, "yes"]) {
+      assert.equal((await errorOf(await markRead({ all }, player))).status, 400, JSON.stringify(all));
+    }
+    assert.deepEqual(await unreadOf(player.id), ids);
+  });
 });

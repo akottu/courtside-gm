@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Modal from "@/components/ui/Modal";
 import { useAuth } from "@/hooks/AuthContext";
+import { GM_NAME_MAX } from "@/domain/account/gmName";
 
 /**
  * Asks a new player to choose a GM name when the one made from their sign-in
@@ -36,7 +37,7 @@ export default function ChooseGmName() {
           autoFocus
           aria-label="GM name"
           value={value}
-          maxLength={24}
+          maxLength={GM_NAME_MAX}
           onChange={(e) => setValue(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && void save()}
           className="rounded-lg border border-neutral-700 bg-neutral-950 px-3 py-2 text-sm text-white focus:border-brand-500 focus:outline-none"

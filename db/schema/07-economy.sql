@@ -36,6 +36,10 @@ security definer
 set search_path = public
 as $$
 begin
+  -- Awards only add: a negative amount is a server bug, never a way to take coins.
+  if amount < 0 then
+    raise exception 'award_coins_server: amount must not be negative (got %)', amount using errcode = '22023';
+  end if;
   update profiles set coins = coins + amount where id = uid;
 end;
 $$;

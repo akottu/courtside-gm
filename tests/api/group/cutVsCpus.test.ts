@@ -110,18 +110,14 @@ describe("cut_vs_cpus", { concurrency: true }, () => {
     assert.deepEqual(await groupsHostedBy(player.id), []);
   });
 
-  test(
-    "a guest can't start The Cut against the CPUs (403)",
-    { todo: "violations.md: a guest starting The Cut against the CPUs gets a 500 with the database's error" },
-    async () => {
-      const lobby = await groupWith({ size: 4 });
-      const guest = await guestJoins(lobby.id);
-      assert.deepEqual(await errorOf(await POST(guestPost({ op: "cut_vs_cpus" }, guest))), {
-        status: 403,
-        error: "Guests can't do that. Sign in to create or manage games.",
-      });
-    },
-  );
+  test("a guest can't start The Cut against the CPUs (403)", async () => {
+    const lobby = await groupWith({ size: 4 });
+    const guest = await guestJoins(lobby.id);
+    assert.deepEqual(await errorOf(await POST(guestPost({ op: "cut_vs_cpus" }, guest))), {
+      status: 403,
+      error: "Guests can't do that. Sign in to create or manage games.",
+    });
+  });
 
   test("a signed-out visitor can't start one (401)", async () => {
     assert.equal((await errorOf(await cutVsCpus({}, null))).status, 401);
