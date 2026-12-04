@@ -94,7 +94,8 @@ export async function playToResult(jp: JourneyPage, label: string): Promise<Play
     .or(nominationHelp)
     .or(lockIn)
     .or(skip)
-    .or(stealButton);
+    .or(stealButton)
+    .or(dropButton);
   while (Date.now() < deadline) {
     if (!(await waitSkippingPauses(page, anything, STUCK_MS))) {
       const body = (
