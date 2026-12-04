@@ -23,6 +23,7 @@ export type MatchActionBody =
   | { op: "list"; id: string; bids: { player_id: number; passed: boolean; amount: number }[] }
   | { op: "join"; id: string }
   | { op: "bid"; id: string; passed: boolean; amount?: number }
+  | { op: "grab"; id: string; turn: number }
   | { op: "place"; id: string; slot: number }
   | { op: "forfeit"; id: string }
   | { op: "cancel"; id: string }

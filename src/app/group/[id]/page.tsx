@@ -43,7 +43,7 @@ import { chemistryBonuses, chemistryBoost } from "@/domain/draft/chemistry";
 import { teamStrength } from "@/domain/simulation/simulation";
 
 const primaryBtn =
-  "rounded-xl bg-orange-400 px-5 py-2.5 font-bold text-black transition hover:bg-orange-300 active:scale-[0.98] disabled:opacity-50";
+  "rounded-xl bg-lime-400 px-5 py-2.5 font-bold text-black transition hover:bg-lime-300 active:scale-[0.98] disabled:opacity-50";
 const secondaryBtn =
   "rounded-xl border border-neutral-700 bg-neutral-800 px-5 py-2.5 font-bold text-neutral-300 transition hover:bg-neutral-700 disabled:opacity-50";
 
@@ -101,7 +101,7 @@ function GuestRejoinCode({ code }: { code: string }) {
       title="To rejoin from another device, enter your name and this code"
     >
       <p className="text-3xs font-bold uppercase tracking-widest text-neutral-500">Rejoin code</p>
-      <p className="font-mono text-sm font-bold tracking-[0.2em] text-orange-300">{code}</p>
+      <p className="font-mono text-sm font-bold tracking-[0.2em] text-lime-300">{code}</p>
     </div>
   );
 }
@@ -295,7 +295,7 @@ function GroupPageInner({
               placeholder="Enter your name"
               aria-label="Your name"
               maxLength={20}
-              className="rounded-xl border border-neutral-700 bg-neutral-900 px-4 py-3 text-center text-[16px] font-semibold text-white placeholder-neutral-600 focus:border-orange-400 focus:outline-none"
+              className="rounded-xl border border-neutral-700 bg-neutral-900 px-4 py-3 text-center text-[16px] font-semibold text-white placeholder-neutral-600 focus:border-lime-400 focus:outline-none"
             />
             {needsCode && (
               <input
@@ -307,7 +307,7 @@ function GroupPageInner({
                 placeholder="Rejoin code"
                 maxLength={8}
                 autoCapitalize="characters"
-                className="rounded-xl border border-neutral-700 bg-neutral-900 px-4 py-3 text-center font-mono text-[16px] font-semibold uppercase tracking-[0.2em] text-white placeholder-neutral-600 focus:border-orange-400 focus:outline-none"
+                className="rounded-xl border border-neutral-700 bg-neutral-900 px-4 py-3 text-center font-mono text-[16px] font-semibold uppercase tracking-[0.2em] text-white placeholder-neutral-600 focus:border-lime-400 focus:outline-none"
               />
             )}
             <button
@@ -369,7 +369,7 @@ function GroupPageInner({
     return (
       <Shell>
         <div className="text-center">
-          <p className={`text-xs font-bold uppercase tracking-widest text-orange-400`}>
+          <p className={`text-xs font-bold uppercase tracking-widest text-lime-400`}>
             {gauntlet ? (
               <>
                 <IconText text="✂️ The Cut · " />
@@ -459,7 +459,7 @@ function GroupPageInner({
                             })
                           }
                           style={{ color: tierInfo?.color }}
-                          className="cursor-pointer appearance-none rounded-lg border border-neutral-700 bg-neutral-800/80 py-1 pl-2 pr-6 text-xs font-bold outline-none transition hover:border-neutral-500 focus-visible:border-orange-400 disabled:opacity-60"
+                          className="cursor-pointer appearance-none rounded-lg border border-neutral-700 bg-neutral-800/80 py-1 pl-2 pr-6 text-xs font-bold outline-none transition hover:border-neutral-500 focus-visible:border-lime-400 disabled:opacity-60"
                         >
                           {GAUNTLET_TIERS.map((t) => (
                             <option key={t.difficulty} value={t.difficulty} className="bg-neutral-900 text-white">
@@ -505,8 +505,7 @@ function GroupPageInner({
         <InviteByName matchLink={link} />
 
         <p className="text-center text-xs text-neutral-500">
-          or join code{" "}
-          <span className="font-mono text-base font-bold tracking-widest text-orange-300">{match.code}</span>
+          or join code <span className="font-mono text-base font-bold tracking-widest text-lime-300">{match.code}</span>
         </p>
 
         <div className="flex flex-wrap justify-center gap-3">
@@ -587,7 +586,7 @@ function GroupPageInner({
     return (
       <Shell wide>
         <div className="text-center">
-          <p className="text-xs font-bold uppercase tracking-widest text-orange-400">
+          <p className="text-xs font-bold uppercase tracking-widest text-lime-400">
             Group draft &middot; <PoolLabel id={match.category} name={cat} /> &middot; {match.size} GMs &middot;
             you&rsquo;re hosting
           </p>
@@ -634,7 +633,7 @@ function GroupPageInner({
         {errorLine}
         {sealed && clockOut && waiting.length > 0 && (
           <button
-            className="mx-auto rounded-xl bg-orange-400 px-4 py-2 text-sm font-bold text-black transition hover:bg-orange-300 disabled:opacity-50"
+            className="mx-auto rounded-xl bg-lime-400 px-4 py-2 text-sm font-bold text-black transition hover:bg-lime-300 disabled:opacity-50"
             disabled={busy}
             onClick={() => void act({ op: "force", id: match.id })}
           >
@@ -692,7 +691,7 @@ function GroupPageInner({
   return (
     <Shell>
       <div className="text-center">
-        <p className="text-xs font-bold uppercase tracking-widest text-orange-400">
+        <p className="text-xs font-bold uppercase tracking-widest text-lime-400">
           Group draft &middot; <PoolLabel id={match.category} name={cat} /> &middot; {match.size} GMs
         </p>
         <h1 className="mt-1 text-2xl font-extrabold text-white">Submit your sealed list</h1>
@@ -788,7 +787,7 @@ function GroupPageInner({
       {errorLine}
       {canForce && (
         <button
-          className="mx-auto text-xs font-semibold text-neutral-500 underline underline-offset-2 hover:text-orange-300"
+          className="mx-auto text-xs font-semibold text-neutral-500 underline underline-offset-2 hover:text-lime-300"
           disabled={busy}
           onClick={() => void act({ op: "force", id: match.id })}
         >
@@ -841,14 +840,14 @@ function HostBidView({ matchId }: { matchId: string }) {
   return (
     <section className="rounded-2xl border border-neutral-800 bg-neutral-900/60">
       <button onClick={handleToggle} className="flex w-full items-center justify-between px-5 py-4 text-left">
-        <span className="text-sm font-bold uppercase tracking-widest text-orange-400">Commissioner View</span>
+        <span className="text-sm font-bold uppercase tracking-widest text-lime-400">Commissioner View</span>
         <div className="flex items-center gap-2">
           <button
             onClick={(e) => {
               e.stopPropagation();
               void load();
             }}
-            className="text-3xs text-neutral-500 hover:text-orange-300 transition"
+            className="text-3xs text-neutral-500 hover:text-lime-300 transition"
           >
             <Icon name="refresh" /> Refresh
           </button>
@@ -938,15 +937,13 @@ function GroupResultsView({
   return (
     <Shell wide>
       <div className="text-center">
-        <p className="text-xs font-bold uppercase tracking-widest text-orange-400">
+        <p className="text-xs font-bold uppercase tracking-widest text-lime-400">
           Group draft &middot; <PoolLabel id={match.category} name={categoryName(match.category)} /> &middot;{" "}
           {state.seats.length} GMs
         </p>
-        <div className="mx-auto mt-3 max-w-md rounded-2xl border-2 border-orange-400 bg-orange-400/10 px-6 py-5">
+        <div className="mx-auto mt-3 max-w-md rounded-2xl border-2 border-lime-400 bg-lime-400/10 px-6 py-5">
           <p className="text-xs uppercase tracking-widest text-neutral-400">Champion</p>
-          <p className="mt-1 text-3xl font-extrabold text-orange-300">
-            {results.champion === me ? "You!" : champ.name}
-          </p>
+          <p className="mt-1 text-3xl font-extrabold text-lime-300">{results.champion === me ? "You!" : champ.name}</p>
           {me >= 0 && results.champion !== me && (
             <p className="mt-1 text-sm text-neutral-400">You finished {ordinal(results.place[me])}</p>
           )}
@@ -978,7 +975,7 @@ function GroupResultsView({
       )}
 
       <section>
-        <h2 className="mb-3 text-center text-sm font-bold uppercase tracking-widest text-orange-400">
+        <h2 className="mb-3 text-center text-sm font-bold uppercase tracking-widest text-lime-400">
           {results.table ? "Round robin" : "Bracket"}
         </h2>
         {results.table ? (
@@ -989,7 +986,7 @@ function GroupResultsView({
       </section>
 
       <section>
-        <h2 className="mb-1 text-center text-sm font-bold uppercase tracking-widest text-orange-400">Standings</h2>
+        <h2 className="mb-1 text-center text-sm font-bold uppercase tracking-widest text-lime-400">Standings</h2>
         <PrizeLine prizes={GROUP_PRIZES} note="CPU seats don't collect." className="mb-3 items-center text-center" />
         <ol className="flex flex-col gap-1.5">
           <li className="flex items-center gap-3 px-4 text-4xs font-bold uppercase tracking-wider text-neutral-600">
@@ -1010,7 +1007,7 @@ function GroupResultsView({
                 <span className="w-9 shrink-0 font-mono text-xs font-bold text-neutral-500">{ordinal(s.place)}</span>
                 <Link
                   href={`/profile/${s.userId}`}
-                  className="min-w-0 flex-1 truncate text-sm font-semibold text-white hover:text-orange-300 transition"
+                  className="min-w-0 flex-1 truncate text-sm font-semibold text-white hover:text-lime-300 transition"
                 >
                   {s.name}
                 </Link>
@@ -1032,7 +1029,7 @@ function GroupResultsView({
       </section>
 
       <section>
-        <h2 className="mb-3 text-center text-sm font-bold uppercase tracking-widest text-orange-400">Teams</h2>
+        <h2 className="mb-3 text-center text-sm font-bold uppercase tracking-widest text-lime-400">Teams</h2>
         <div className="grid gap-5 overflow-hidden sm:grid-cols-2">
           {[...standings]
             .sort((a, b) => (a.seat === me ? -1 : b.seat === me ? 1 : 0))
@@ -1103,7 +1100,7 @@ function DraftHistorySection({ state, me }: { state: GroupState; me: number }) {
         onClick={() => setOpen((v) => !v)}
         className="flex w-full items-center justify-between px-5 py-4 text-left"
       >
-        <span className="text-sm font-bold uppercase tracking-widest text-orange-400">Draft history</span>
+        <span className="text-sm font-bold uppercase tracking-widest text-lime-400">Draft history</span>
         <span className="text-neutral-500">
           <Icon name={open ? "keyboard_arrow_up" : "keyboard_arrow_down"} />
         </span>

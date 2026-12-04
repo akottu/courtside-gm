@@ -8,8 +8,9 @@ import { CPU_TIER_COLORS } from "@/components/play/CpuLevelSlider";
 import { useAuth } from "@/hooks/AuthContext";
 import { CPU_TIER_IDS, DIFFICULTY_LABELS } from "@/domain/cpu/cpu";
 import { groupAction } from "@/hooks/groupClient";
+import { GROUP_MODE_COLOR } from "@/domain/modes/modes";
 
-const CUT_COLOR = "#a78bfa";
+const CUT_COLOR = GROUP_MODE_COLOR;
 
 /**
  * The Cut against CPUs: you and seven CPU GMs, one at each level from Rookie

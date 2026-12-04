@@ -95,7 +95,7 @@ export default function HomePage({ seed = null }: { seed?: HomeSeed | null }) {
 
           {/* Featured GM and the daily poll: under Play on a phone, moved above it on a wide
               screen with CSS order (rendered once, so each loads its data once). */}
-          <div className="grid gap-4 md:order-first md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 md:order-first md:grid-cols-2">
             <GmOfTheDay />
             <DailyPoll />
           </div>
@@ -105,11 +105,11 @@ export default function HomePage({ seed = null }: { seed?: HomeSeed | null }) {
           <h2 id="today-h" className="sr-only">
             Today
           </h2>
-          <div className="grid gap-4 md:grid-cols-2 md:gap-y-2.5">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-y-2.5">
             <DailyThemeCard expanded={open.daily} onToggle={() => toggleStandings("daily")} />
             <WeeklyChallenge expanded={open.weekly} onToggle={() => toggleStandings("weekly")} />
           </div>
-          <div className="grid gap-4 md:grid-cols-2 md:gap-y-2.5">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-y-2.5">
             <ModeOfTheWeekCard expanded={open.mode} onToggle={() => toggleStandings("mode")} />
             <FranchiseCard expanded={open.franchise} onToggle={() => toggleStandings("franchise")} />
           </div>

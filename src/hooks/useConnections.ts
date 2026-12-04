@@ -10,6 +10,9 @@ import {
   playConnections,
 } from "@/domain/modes/connections";
 import { currentDay } from "@/domain/progression/missions";
+import { sendConnectionsTry } from "@/data/dailyRatings";
+import { useAuth } from "./AuthContext";
+import { useDailyRating } from "./useDailyRating";
 import { useRecordPuzzleDay } from "./usePuzzleDays";
 
 /** One Connections puzzle: today's (kept across reloads) or a practice one. */
@@ -42,6 +45,14 @@ export function useConnections(daily: boolean) {
     if (state?.over && daily && guesses.length > 0)
       recordDay(state.won ? `solved · ${state.mistakes} ${state.mistakes === 1 ? "mistake" : "mistakes"}` : "missed");
   }, [state?.over, state?.won, state?.mistakes, daily, guesses.length, recordDay]);
+
+  // Today's puzzle, finished and signed in: rated on the server (0-1 mistakes wins, more draws).
+  const { user } = useAuth();
+  const rating = useDailyRating();
+  const sendRating = rating.send;
+  useEffect(() => {
+    if (state?.over && daily && user && guesses.length > 0) void sendRating(() => sendConnectionsTry(day, guesses));
+  }, [state?.over, daily, user, guesses, day, sendRating]);
 
   const toggle = useCallback(
     (id: number) => {
@@ -96,6 +107,8 @@ export function useConnections(daily: boolean) {
     shuffle,
     deselect: () => setPicked([]),
     newPractice,
+    rating: rating.state,
+    signedIn: !!user,
   };
 }
 

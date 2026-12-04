@@ -12,6 +12,7 @@ import type { GauntletState } from "@/domain/pvp/groupGauntlet";
 import { isRatedId, placementRatingChanges } from "@/domain/pvp/groupRatings";
 import { notify } from "./notify";
 import { ELO_START, type MatchFormat } from "@/domain/pvp/pvp";
+import { CPU_START_RATINGS } from "@/domain/pvp/rating";
 import type { CategoryId } from "@/domain/types";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
@@ -123,8 +124,9 @@ export interface Finisher {
 const ordinal = (n: number) => (n === 1 ? "1st" : n === 2 ? "2nd" : n === 3 ? "3rd" : `${n}th`);
 
 /**
- * Settles a finished group, once: rates the humans against each other by
- * place (CPU seats and guests aren't rated), records everyone's place and
+ * Settles a finished group, once: rates the people by place, against each
+ * other and against any CPU seats (each at its level's rating in the mode;
+ * CPU seats and guests aren't rated themselves), records everyone's place and
  * change, pays coins and tells everyone how they did.
  */
 export async function settleGroup(
@@ -134,6 +136,9 @@ export async function settleGroup(
   opts: { ratingKey: string; label: string; winnerName: string },
 ): Promise<void> {
   const humans = finishers.filter((f) => isRatedId(f.userId));
+  // CPU seats count as opponents at their level's rating in this mode (people's ratings move against them;
+  // theirs don't), so a game against CPUs is rated too.
+  const cpus = finishers.filter((f) => isCpuSeat(f.userId));
   const { data: current } = humans.length
     ? await db
         .from("ratings")
@@ -144,15 +149,27 @@ export async function settleGroup(
           humans.map((h) => h.userId),
         )
     : { data: [] };
+  const { data: cpuRows } =
+    humans.length && cpus.length
+      ? await db.from("cpu_ratings").select("tier, rating").eq("mode", opts.ratingKey)
+      : { data: [] };
+  const cpuRating = (id: string) => {
+    const tier = cpuSeatTier(id);
+    return ((cpuRows ?? []).find((r) => r.tier === tier)?.rating as number | undefined) ?? CPU_START_RATINGS[tier];
+  };
   const cur = (id: string) =>
     (current ?? []).find((r) => r.user_id === id) ?? { rating: ELO_START, wins: 0, losses: 0 };
-  const changes = placementRatingChanges(
-    humans.map((h) => ({ rating: cur(h.userId).rating as number, place: h.place })),
-  ).map((c, i) => (humans[i].cpuControlled ? Math.min(0, c) : c));
+  const field = [
+    ...humans.map((h) => ({ rating: cur(h.userId).rating as number, place: h.place })),
+    ...cpus.map((c) => ({ rating: cpuRating(c.userId), place: c.place })),
+  ];
+  const changes = placementRatingChanges(field)
+    .slice(0, humans.length)
+    .map((c, i) => (humans[i].cpuControlled ? Math.min(0, c) : c));
   const change = new Map(humans.map((h, i) => [h.userId, changes[i]]));
 
-  if (humans.length >= 2) {
-    const best = Math.min(...humans.map((h) => h.place));
+  if (humans.length >= 1 && field.length >= 2) {
+    const best = Math.min(...field.map((f) => f.place));
     const upserts = humans.map((h, i) => {
       const c = cur(h.userId);
       const won = h.place === best;

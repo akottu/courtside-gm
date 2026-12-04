@@ -146,11 +146,11 @@ export default function OnlineSetup() {
 }
 
 /** The open Online lobby for a group mode: seats filling up, and a button to take one. */
-export function LobbyCard({ mode }: { mode: "gauntlet" | "playoff-run" }) {
+export function LobbyCard({ mode }: { mode: "gauntlet" | "sealed-list" }) {
   const { user, signInWithGoogle } = useAuth();
   const { lobby, size, joined, join, busy, error } = useOnlineLobby(mode);
   const cut = mode === "gauntlet";
-  const info = modeInfo(cut ? "cut" : "playoff-run");
+  const info = modeInfo(cut ? "cut" : "sealed-list");
   return (
     <article className={`${onlineCard} flex flex-col gap-3 p-[18px]`}>
       <div className="flex items-start justify-between gap-2.5">
@@ -159,7 +159,7 @@ export function LobbyCard({ mode }: { mode: "gauntlet" | "playoff-run" }) {
           <div>
             <h3 className="text-lg font-extrabold text-white">{info.name} lobby</h3>
             <p className="text-[13px] text-neutral-400">
-              {cut ? "Lowest team score is cut each round" : "One pool, sealed lists, then a bracket"}
+              {cut ? "Lowest team score is cut each round" : "One pool, sealed lists, then everyone plays everyone"}
             </p>
           </div>
         </div>

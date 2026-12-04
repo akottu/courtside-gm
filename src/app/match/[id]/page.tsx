@@ -18,6 +18,9 @@ import ChatPanel from "@/components/social/ChatPanel";
 import CopyScoreBlock from "@/components/results/CopyScoreBlock";
 import DraftHistory from "@/components/draft/DraftHistory";
 import Header from "@/components/draft/DraftBudgetBar";
+import ChemistryOffNote from "@/components/draft/ChemistryOffNote";
+import FallingMatchClock from "@/components/draft/FallingMatchClock";
+import RosterTabs from "@/components/draft/RosterTabs";
 import { liveTeamScore } from "@/domain/modes/liveScore";
 import InviteByName from "@/components/social/InviteByName";
 import PlayerCard from "@/components/draft/PlayerCard";
@@ -424,9 +427,12 @@ function MatchPageInner({ params }: { params: { id: string } }) {
   const penaltyMode = myPlacement && s.placementOptions!.length === openSlots(s.userRoster);
   // The mode's roster rules: slot names (and Full GM's weights), penalties.
   const rules = rulesOf(s);
+  // Falling Price: a live Dutch auction, grabbed on the server's clock (src/domain/modes/fallingPrice).
+  const falling = matchMode(match) === "falling-price";
   const slotLabelOf = (i: number) =>
     rules.slotNotes ? `${rules.slotLabels[i]} · ${rules.slotNotes[i]}` : rules.slotLabels[i];
   const last = lastResolved(s.history);
+  const filledCount = (roster: typeof s.userRoster) => roster.filter(Boolean).length;
   // Downhill: no bid above the last one you won with.
   const bidCap = s.downhill ? Math.min(s.userBudget, downhillCap(s, "user")) : s.userBudget;
 
@@ -436,8 +442,6 @@ function MatchPageInner({ params }: { params: { id: string } }) {
         <Header
           userBudget={s.userBudget}
           cpuBudget={s.cpuBudget}
-          userSlotsOpen={openSlots(s.userRoster)}
-          cpuSlotsOpen={openSlots(s.cpuRoster)}
           categoryName={`vs ${opp} · ${cat}${match.format === "live" ? " · Live" : ""}`}
           opponent={opp}
           userScore={liveTeamScore(s, "user")}
@@ -446,28 +450,35 @@ function MatchPageInner({ params }: { params: { id: string } }) {
         <div className="flex flex-1 flex-col gap-6 px-4 py-6">
           {matchMode(match) === "full-gm" && <FullGmDraftPanel moneyLeft={s.userBudget} />}
           <ModeRuleNote state={s} />
+          <ChemistryOffNote category={s.category} />
           <div className="grid grid-cols-1 gap-6 md:grid-cols-[1fr_minmax(0,320px)_1fr]">
-            {/* Mobile: tabbed roster switcher */}
-            <div className="order-2 flex gap-1 md:hidden">
-              <button
-                onClick={() => setRosterTab("mine")}
-                className={`flex-1 rounded-lg py-1.5 text-xs font-bold transition ${
-                  rosterTab === "mine" ? "bg-brand-500/15 text-brand-400" : "text-neutral-500 hover:text-neutral-300"
-                }`}
-              >
-                Your Roster
-              </button>
-              <button
-                onClick={() => setRosterTab("opp")}
-                className={`flex-1 rounded-lg py-1.5 text-xs font-bold transition ${
-                  rosterTab === "opp" ? "bg-neutral-800 text-neutral-200" : "text-neutral-500 hover:text-neutral-300"
-                }`}
-              >
-                {opp}&rsquo;s Roster
-              </button>
-            </div>
+            {/* Mobile: one roster at a time, with how full each is */}
+            <RosterTabs
+              className="order-2"
+              value={rosterTab}
+              onChange={setRosterTab}
+              tabs={[
+                {
+                  id: "mine",
+                  label: "Your Roster",
+                  meta: `${filledCount(s.userRoster)}/${s.userRoster.length}`,
+                  activeClass: "bg-brand-500/15 text-brand-400",
+                },
+                {
+                  id: "opp",
+                  label: `${opp}\u2019s Roster`,
+                  meta: `${filledCount(s.cpuRoster)}/${s.cpuRoster.length}`,
+                  activeClass: "bg-neutral-800 text-neutral-200",
+                },
+              ]}
+            />
             <div className={`order-3 min-w-0 md:order-1 ${rosterTab !== "mine" ? "hidden md:block" : ""}`}>
-              <h2 className="mb-2 hidden text-sm font-semibold text-neutral-400 md:block">Your Roster</h2>
+              <h2 className="mb-2 hidden text-sm font-semibold text-neutral-400 md:block">
+                Your Roster{" "}
+                <span className="font-mono text-xs text-neutral-500">
+                  {filledCount(s.userRoster)}/{s.userRoster.length}
+                </span>
+              </h2>
               <div className="flex flex-col gap-2">
                 {s.userRoster.map((entry, i) => (
                   <RosterSlot
@@ -554,7 +565,25 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                             <Icon name="my_location" /> You&rsquo;re putting up
                           </p>
                           <PlayerCard key={picked.id} player={picked} showRating size="md" />
-                          {s.userBudget < 1 ? (
+                          {falling ? (
+                            match.round_deadline ? (
+                              <FallingMatchClock
+                                key={match.round_deadline}
+                                deadline={match.round_deadline}
+                                myBudget={s.userBudget}
+                                theirBudget={s.cpuBudget}
+                                disabled={busy}
+                                onGrab={() => void act({ op: "grab", id: match.id, turn: match.turn })}
+                                onExpire={() =>
+                                  void matchAction({ op: "timeout", id: match.id }).then(() => void refresh())
+                                }
+                              />
+                            ) : (
+                              <p className="w-full rounded-xl border border-neutral-800 bg-neutral-900 px-4 py-3 text-center text-sm text-neutral-400">
+                                The clock starts once you&rsquo;re both here and ready.
+                              </p>
+                            )
+                          ) : s.userBudget < 1 ? (
                             <button className={primaryBtn} disabled={busy} onClick={() => send(false, 0)}>
                               Put {picked.name} up (you bid $0)
                             </button>
@@ -593,7 +622,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
               {s.phase === "bidding" && s.currentPlayer && (
                 <>
                   <NominatedBy draft={s} opponent={opp} />
-                  {match.format === "live" ? (
+                  {falling ? null : match.format === "live" ? (
                     <LiveClock
                       key={match.round_deadline ?? "none"}
                       deadline={match.round_deadline}
@@ -645,7 +674,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                     />
                   )}
                   <p className="text-xs text-neutral-500">
-                    <IconText text={view.opponentBidIn ? `✓ ${opp} has bid` : `${opp} hasn't bid yet`} />
+                    {!falling && <IconText text={view.opponentBidIn ? `✓ ${opp} has bid` : `${opp} hasn't bid yet`} />}
                     {match.format === "live" && (
                       <span className="ml-2">
                         {here.size > 1 ? (
@@ -656,7 +685,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                       </span>
                     )}
                   </p>
-                  {!view.myBidIn && (
+                  {!view.myBidIn && !falling && (
                     <p className="-mt-2 text-2xs text-neutral-600">
                       {match.format === "live"
                         ? "If the clock runs out before you bid, you pass."
@@ -715,7 +744,10 @@ function MatchPageInner({ params }: { params: { id: string } }) {
 
             <div className={`order-4 min-w-0 md:order-3 ${rosterTab !== "opp" ? "hidden md:block" : ""}`}>
               <h2 className="mb-2 hidden truncate text-sm font-semibold text-neutral-400 md:block">
-                {opp}&rsquo;s Roster
+                {opp}&rsquo;s Roster{" "}
+                <span className="font-mono text-xs text-neutral-500">
+                  {filledCount(s.cpuRoster)}/{s.cpuRoster.length}
+                </span>
               </h2>
               <div className="flex flex-col gap-2">
                 {s.cpuRoster.map((entry, i) => (

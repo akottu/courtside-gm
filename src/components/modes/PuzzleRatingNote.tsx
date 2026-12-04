@@ -1,14 +1,15 @@
-import type { PuzzleAttemptState } from "@/hooks/usePuzzleRating";
+import type { RatedAttemptState } from "@/hooks/useDailyRating";
 
 interface Props {
-  attempt: PuzzleAttemptState;
+  /** Perfect Team's attempt, or any daily puzzle's rated try (the same shape). */
+  attempt: RatedAttemptState;
   signedIn: boolean;
   onSignIn: () => void;
 }
 
 const RESULT = { 1: "Win", 0.5: "Draw", 0: "Loss" } as const;
 
-/** Under a rated puzzle's result: win, draw or loss, and how the ratings moved. */
+/** Under a rated puzzle's result (Perfect Team, and each daily puzzle): win, draw or loss, and how the ratings moved. */
 export default function PuzzleRatingNote({ attempt, signedIn, onSignIn }: Props) {
   if (!signedIn)
     return (
@@ -20,14 +21,14 @@ export default function PuzzleRatingNote({ attempt, signedIn, onSignIn }: Props)
       </p>
     );
   if (attempt.status === "idle" || attempt.status === "sending")
-    return <p className="text-sm text-neutral-500">Rating your team…</p>;
+    return <p className="text-sm text-neutral-500">Rating your try…</p>;
   if (attempt.status === "failed")
     return <p className="text-sm text-red-300">Couldn&apos;t rate this one: {attempt.error}.</p>;
   const o = attempt.outcome;
   if (!o.rated)
     return (
       <p className="text-sm text-neutral-400">
-        Only your first try at a puzzle is rated. This one is rated {o.puzzleRating}.
+        Only your first try at a puzzle is rated (your rating is {o.rating}). This one is rated {o.puzzleRating}.
       </p>
     );
   const tone = o.result === 1 ? "text-emerald-400" : o.result === 0.5 ? "text-brand-300" : "text-red-400";

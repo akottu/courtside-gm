@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { fetchModeLeaderboard, type ModeLeaderRow } from "@/data/modeStandings";
+import { fetchModeLeaderboard, fetchMyStanding, type ModeLeaderRow, type MyStanding } from "@/data/modeStandings";
+import { useAuth } from "./AuthContext";
 import { readCached, writeCached } from "./useCachedState";
 
-export type { ModeLeaderRow };
+export type { ModeLeaderRow, MyStanding };
 
 /**
  * Standings, kept for this visit and remembered in the browser: a mode's
@@ -57,4 +58,23 @@ export function useModeStandings(modeId: string | null): { rows: ModeLeaderRow[]
     };
   }, [modeId]);
   return { rows, loading };
+}
+
+/** The signed-in player's own standing in a rated mode (for below the top five); null otherwise. */
+export function useMyStanding(modeId: string | null): MyStanding | null {
+  const { user } = useAuth();
+  const uid = user?.id ?? null;
+  const [mine, setMine] = useState<MyStanding | null>(null);
+  useEffect(() => {
+    setMine(null);
+    if (!modeId || !uid) return;
+    let active = true;
+    void fetchMyStanding(modeId, uid).then((m) => {
+      if (active) setMine(m);
+    });
+    return () => {
+      active = false;
+    };
+  }, [modeId, uid]);
+  return mine;
 }

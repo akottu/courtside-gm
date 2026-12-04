@@ -9,6 +9,7 @@ import { useCopyToClipboard } from "@/hooks/useCopyToClipboard";
 import { useHigherLower } from "@/hooks/useHigherLower";
 import { shareLine } from "@/domain/modes/higherLower";
 import HlPlayerCard from "./HlPlayerCard";
+import PuzzleRatingNote from "./PuzzleRatingNote";
 
 /** How long a right guess stays up before the next player comes in. */
 const REVEAL_MS = 1100;
@@ -51,6 +52,7 @@ export default function HigherLowerBoard({ daily }: { daily: boolean }) {
         copied={copied}
         failed={failed}
         again={null}
+        rating={null}
       />
     );
   }
@@ -97,6 +99,15 @@ export default function HigherLowerBoard({ daily }: { daily: boolean }) {
           copied={copied}
           failed={failed}
           again={daily ? null : hl.restart}
+          rating={
+            daily && hl.signedIn ? (
+              <PuzzleRatingNote
+                attempt={hl.board?.rating ? { status: "done", outcome: hl.board.rating } : { status: "sending" }}
+                signedIn
+                onSignIn={() => undefined}
+              />
+            ) : null
+          }
         />
       ) : (
         <div className="flex gap-3">
@@ -128,7 +139,10 @@ function Finished({
   copied,
   failed,
   again,
+  rating,
 }: {
+  /** The day's run as a rated game (10+ in a row wins, 5 to 9 draws). */
+  rating: React.ReactNode;
   streak: number;
   best: number;
   note: string;
@@ -143,6 +157,7 @@ function Finished({
       <p className="text-4xl font-black text-white">{streak} in a row</p>
       <p className="text-sm text-neutral-300">Your best: {best}</p>
       <p className="text-sm text-neutral-400">{note}</p>
+      {rating}
       <div className="mt-1 flex flex-wrap justify-center gap-2">
         <button
           onClick={share}

@@ -4,8 +4,6 @@ import Link from "next/link";
 interface HeaderProps {
   userBudget: number;
   cpuBudget: number;
-  userSlotsOpen: number;
-  cpuSlotsOpen: number;
   /** A string (its emoji drawn as icons) or your own markup. */
   categoryName?: React.ReactNode;
   /** Who the other side is; "CPU" unless this is a head-to-head match. */
@@ -17,12 +15,12 @@ interface HeaderProps {
   cpuScore?: number | null;
 }
 
-/** "Team score 87.4", or a dash before the side has anyone. */
+/** "Team 87.4" on one line, or a dash before the side has anyone. (Open slots are on the roster tabs.) */
 function ScoreLine({ score }: { score: number | null | undefined }) {
   if (score === undefined) return null;
   return (
-    <p className="text-xs text-neutral-400">
-      Team score <span className="font-mono font-bold text-white">{score === null ? "–" : score.toFixed(1)}</span>
+    <p className="whitespace-nowrap text-xs text-neutral-400">
+      Team <span className="font-mono font-bold text-white">{score === null ? "–" : score.toFixed(1)}</span>
     </p>
   );
 }
@@ -30,8 +28,6 @@ function ScoreLine({ score }: { score: number | null | undefined }) {
 export default function Header({
   userBudget,
   cpuBudget,
-  userSlotsOpen,
-  cpuSlotsOpen,
   categoryName,
   opponent = "CPU",
   progress,
@@ -40,13 +36,10 @@ export default function Header({
 }: HeaderProps) {
   return (
     <div className="sticky top-0 z-sticky border-b border-neutral-900 bg-surface-sunken/95 backdrop-blur">
-      <div className="mx-auto grid max-w-[1180px] grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 py-2.5 sm:px-6 sm:py-3">
+      <div className="mx-auto grid max-w-[1180px] grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-4 py-2.5 sm:px-6 sm:py-3">
         <div className="min-w-0">
           <p className="text-2xs font-bold uppercase tracking-[0.14em] text-neutral-400">You</p>
           <p className="font-mono text-[22px] font-bold leading-tight text-brand-400 sm:text-[28px]">${userBudget}</p>
-          <p className="text-xs text-neutral-400">
-            {userSlotsOpen} slot{userSlotsOpen === 1 ? "" : "s"} open
-          </p>
           <ScoreLine score={userScore} />
         </div>
 
@@ -59,7 +52,7 @@ export default function Header({
             </Link>
           )}
           {categoryName && (
-            <p className="mt-0.5 truncate text-xs text-neutral-400 sm:text-[13px]">
+            <p className="mt-0.5 line-clamp-2 text-xs text-neutral-400 sm:truncate sm:text-[13px]">
               {typeof categoryName === "string" ? <IconText text={categoryName} /> : categoryName}
             </p>
           )}
@@ -68,9 +61,6 @@ export default function Header({
         <div className="min-w-0 text-right">
           <p className="truncate text-2xs font-bold uppercase tracking-[0.14em] text-neutral-400">{opponent}</p>
           <p className="font-mono text-[22px] font-bold leading-tight text-neutral-100 sm:text-[28px]">${cpuBudget}</p>
-          <p className="text-xs text-neutral-400">
-            {cpuSlotsOpen} slot{cpuSlotsOpen === 1 ? "" : "s"} open
-          </p>
           <ScoreLine score={cpuScore} />
         </div>
       </div>

@@ -107,7 +107,11 @@ test("a puzzle the player has already tried is scored but not rated: the page sa
   await lockIn(jp, pz, pz.best);
 
   await jp.page.getByText("Perfect team!").waitFor();
-  await jp.page.getByText(`Only your first try at a puzzle is rated. This one is rated ${pz.start}.`).waitFor();
+  await jp.page
+    .getByText(
+      `Only your first try at a puzzle is rated (your rating is ${before.rating?.rating}). This one is rated ${pz.start}.`,
+    )
+    .waitFor();
   const after = await puzzleState(me, pz.ref.id);
   assert.deepEqual([after.attempts, after.rating], [before.attempts, before.rating]);
   assert.equal(after.puzzle?.plays ?? 0, 0, "the puzzle wasn't played again");

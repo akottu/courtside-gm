@@ -9,7 +9,7 @@
  * a rating nobody defends stops earning. AI GMs are on the boards like
  * anyone, and are paid like anyone.
  */
-import { RATING_BOARDS } from "@/domain/modes/modes";
+import { PUZZLE_RATED_MODES, RATING_BOARDS, SOLO_RATED_MODES } from "@/domain/modes/modes";
 
 export const RATING_PAY_PLACES = 5;
 export const RATING_BOARD_MIN_GAMES = 5;
@@ -22,10 +22,12 @@ export const RATING_HOURLY = {
 /** The coin ledger's source for these payments (not held to the daily coin cap). */
 export const RATING_PAY_SOURCE = "rating_hour";
 
-/** Playoff Run's board ranks by titles (PLAYOFF_RUNS_BOARD), so its rating isn't the one paid. Puzzle
- *  ratings aren't paid: the puzzle's answer can be worked out in the browser, so a rating there earns no coins. */
+/** Playoff Run's board ranks by titles (PLAYOFF_RUNS_BOARD), and Gauntlet's by its streak, so their ratings
+ *  aren't the ones paid. Puzzle ratings (Beat the Number's too) aren't paid: a puzzle's answer can be worked
+ *  out in the browser, so a rating there earns no coins. */
 export const RATING_PAY_FORMATS: string[] = RATING_BOARDS.map((b) => b.id).filter(
-  (id) => id !== "playoff-run" && id !== "perfect-team",
+  (id) =>
+    id !== "playoff-run" && !SOLO_RATED_MODES.some((m) => m.id === id) && !PUZZLE_RATED_MODES.some((m) => m.id === id),
 );
 /** The boards that aren't ratings (src/domain/progression/modeBoards keeps their ids in step). */
 export const RANKED_PAY_BOARDS = ["gauntlet-streak", "playoff-runs"];
@@ -70,6 +72,34 @@ export function ratingBoard(rows: RatingStanding[], format: string, now: Date): 
       (a, b) => b.rating - a.rating || b.wins + b.losses - (a.wins + a.losses) || a.user_id.localeCompare(b.user_id),
     )
     .slice(0, RATING_PAY_PLACES);
+}
+
+/**
+ * Where a player stands on a rating board, from the board's rows rated at
+ * least as high as theirs: their place, or null with how many more games put
+ * them on it (or that they need a game in the last RATING_ACTIVE_DAYS).
+ */
+export function placeOnBoard(
+  mine: RatingStanding,
+  above: RatingStanding[],
+  now: Date,
+): { place: number | null; gamesNeeded: number; inactive: boolean } {
+  const games = mine.wins + mine.losses;
+  const gamesNeeded = Math.max(0, RATING_BOARD_MIN_GAMES - games);
+  const inactive = Date.parse(mine.updated_at) < activeSince(now).getTime();
+  if (gamesNeeded > 0 || inactive) return { place: null, gamesNeeded, inactive };
+  const since = activeSince(now).getTime();
+  const ahead = above.filter(
+    (r) =>
+      r.user_id !== mine.user_id &&
+      r.format === mine.format &&
+      r.wins + r.losses >= RATING_BOARD_MIN_GAMES &&
+      Date.parse(r.updated_at) >= since &&
+      (r.rating > mine.rating ||
+        (r.rating === mine.rating &&
+          (r.wins + r.losses > games || (r.wins + r.losses === games && r.user_id < mine.user_id)))),
+  ).length;
+  return { place: ahead + 1, gamesNeeded: 0, inactive: false };
 }
 
 /** The hour being paid, in UTC ("2026-12-01T06"). */

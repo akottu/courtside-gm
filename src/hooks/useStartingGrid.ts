@@ -11,6 +11,9 @@ import {
   type GridGuess,
 } from "@/domain/modes/startingGrid";
 import { currentDay } from "@/domain/progression/missions";
+import { sendGridTry } from "@/data/dailyRatings";
+import { useAuth } from "./AuthContext";
+import { useDailyRating } from "./useDailyRating";
 import { useRecordPuzzleDay } from "./usePuzzleDays";
 
 /**
@@ -45,6 +48,14 @@ export function useStartingGrid(daily: boolean) {
     if (over && daily && guesses.length > 0) recordDay(`${right}/${GRID_SIZE * GRID_SIZE}`);
   }, [over, daily, guesses.length, right, recordDay]);
 
+  // Today's grid, finished and signed in: rated on the server (all nine wins, seven or eight draws).
+  const { user } = useAuth();
+  const rating = useDailyRating();
+  const sendRating = rating.send;
+  useEffect(() => {
+    if (over && daily && user && guesses.length > 0) void sendRating(() => sendGridTry(day, guesses));
+  }, [over, daily, user, guesses, day, sendRating]);
+
   /** Names a player for a square; true if he fits. */
   const guess = useCallback(
     (row: number, col: number, playerId: number): boolean => {
@@ -78,5 +89,7 @@ export function useStartingGrid(daily: boolean) {
     guess,
     giveUp: () => setGaveUp(true),
     newPractice,
+    rating: rating.state,
+    signedIn: !!user,
   };
 }

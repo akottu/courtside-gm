@@ -2,12 +2,12 @@
 -- Run after db/schema/03-ratings.sql, then db/seed/cpu-ratings-tuned.sql.
 -- Only adds missing rows; ratings already moving are left alone.
 
--- Every head-to-head mode starts at the level's target (Rookie 300 … Legend 2100).
+-- Every head-to-head mode, and solo Gauntlet's rounds, start at the level's target (Rookie 300 … Legend 2100).
 insert into public.cpu_ratings (mode, tier, rating)
 select m.mode, t.tier, t.rating
 from (values
   ('standard'), ('blacktop'), ('full-gm'), ('deficit'), ('mystery'), ('nomination'), ('sunk-cost'),
-  ('xfactor'), ('second-price'), ('package-deal'), ('falling-price'), ('downhill')
+  ('xfactor'), ('second-price'), ('package-deal'), ('falling-price'), ('downhill'), ('solo-gauntlet')
 ) as m(mode)
 cross join (values
   ('rookie', 300), ('pro', 600), ('starter', 900), ('all-star', 1200),

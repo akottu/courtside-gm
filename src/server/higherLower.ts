@@ -1,14 +1,18 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { dailyRunSeed, isRunSeed, replayRun, type Guess } from "@/domain/modes/higherLower";
+import { higherLowerResult } from "@/domain/modes/dailyRatings";
 import { currentDay } from "@/domain/progression/missions";
 import { HttpError } from "./apiServer";
+import { rateDailyPuzzle, type DailyRating } from "./dailyRatings";
 
 export interface RunOutcome {
   streak: number;
   /** False for a second try at the day's run: only the first counts. */
   counted: boolean;
   best: number;
+  /** The day's run as a rated game (10+ wins, 5 to 9 draws); none for endless runs. */
+  rating?: DailyRating;
 }
 
 /**
@@ -39,5 +43,15 @@ export async function recordRun(
     .order("streak", { ascending: false })
     .limit(1);
   if (bestError) throw new Error(`higher_lower_runs: ${bestError.message}`);
-  return { streak: replay.streak, counted, best: Math.max(replay.streak, (top?.[0]?.streak as number) ?? 0) };
+  const best = Math.max(replay.streak, (top?.[0]?.streak as number) ?? 0);
+  if (!daily) return { streak: replay.streak, counted, best };
+  // The run is kept whatever happens to the rating, so a rating failure is logged, not thrown.
+  const rating = await rateDailyPuzzle(db, userId, "higher-lower", day, {
+    score: replay.streak,
+    result: higherLowerResult(replay.streak),
+  }).catch((err: unknown) => {
+    console.warn("[higher-lower] couldn't rate the run:", err);
+    return null;
+  });
+  return { streak: replay.streak, counted, best, ...(rating ? { rating } : {}) };
 }

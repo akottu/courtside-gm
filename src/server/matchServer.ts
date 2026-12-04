@@ -5,7 +5,8 @@ import { kFor } from "@/domain/pvp/rating";
 import { notify } from "./notify";
 import { getPool, isValidPoolId, poolName } from "@/domain/players/pools";
 import { pickRandomPool } from "@/domain/players/randomPool";
-import { gameMode, isGameMode, modeStrength, type GameModeId } from "@/domain/modes/modes";
+import { gameMode, isGameMode, LIVE_ONLY_MODES, modeStrength, type GameModeId } from "@/domain/modes/modes";
+import { fallingOpenPrice, fallingPriceAt, fallingRoundMs } from "@/domain/modes/fallingPrice";
 import { HINT_COSTS, isHintType, redactState, revealHint, type RevealedHints } from "@/domain/modes/mystery";
 import { canUserPlayPool } from "./serverPoolCheck";
 import { sendEmailToUser } from "./sendEmail";
@@ -89,6 +90,7 @@ export type MatchBody =
   | { op: "list"; id: string; bids: unknown }
   | { op: "join"; id: string }
   | { op: "bid"; id: string; passed: boolean; amount?: number }
+  | { op: "grab"; id: string; turn?: unknown }
   | { op: "place"; id: string; slot: number }
   | { op: "forfeit"; id: string }
   | { op: "cancel"; id: string }
@@ -123,6 +125,7 @@ async function loadMatch(db: SupabaseClient, id: string): Promise<MatchRow> {
 }
 
 const isMystery = (match: Pick<MatchRow, "mode">) => match.mode === "mystery";
+const isFalling = (match: Pick<MatchRow, "mode">) => match.mode === "falling-price";
 
 /**
  * Whenever a write opens a new move (a bidding round, or the sealed lists),
@@ -150,7 +153,10 @@ function withClock(match: MatchRow, patch: MatchPatch): Record<string, unknown> 
       ? ASYNC_MOVE_MS
       : phase === "placing"
         ? LIVE_PLACE_SECONDS * 1000
-        : shotClockOf(match) * 1000;
+        : isFalling(match)
+          ? // Falling Price: the player is up until the price has run down to $0 (src/domain/modes/fallingPrice).
+            fallingRoundMs(fallingOpenPrice(patch.state.userBudget, patch.state.cpuBudget))
+          : shotClockOf(match) * 1000;
   return { ...patch, round_deadline: open && ready ? new Date(Date.now() + ms).toISOString() : null };
 }
 
@@ -472,13 +478,22 @@ async function playCpuSeats(db: SupabaseClient, id: string): Promise<void> {
       const uid = m[seat(side).id];
       // A bot plays at its own skill; the CPU covering for an absent player, at All-Star.
       const skill = botOf(uid ?? "")?.skill ?? "all-star";
-      const row =
+      const row: Record<string, unknown> =
         m.format === "sealed"
           ? { match_id: m.id, turn: m.turn, user_id: uid, passed: false, amount: 0, list: cpuListFor(m, side, skill) }
-          : (() => {
-              const a = cpuActionFor(m, side, skill);
-              return { match_id: m.id, turn: m.turn, user_id: uid, passed: a.passed, amount: a.passed ? 0 : a.amount };
-            })();
+          : isFalling(m)
+            ? // Falling Price runs on a live clock: a seat the CPU covers lets the clock run (passes).
+              { match_id: m.id, turn: m.turn, user_id: uid, passed: true, amount: 0 }
+            : (() => {
+                const a = cpuActionFor(m, side, skill);
+                return {
+                  match_id: m.id,
+                  turn: m.turn,
+                  user_id: uid,
+                  passed: a.passed,
+                  amount: a.passed ? 0 : a.amount,
+                };
+              })();
       const ins = await db.from("match_bids").insert(row);
       if (ins.error && ins.error.code !== "23505") throw new HttpError(500, ins.error.message);
       if (!ins.error) tellOpponent(m, uid);
@@ -524,7 +539,12 @@ export async function handleMatch(
         throw new HttpError(400, `${poolName(category)} is too small for ${mode.name}.`);
       if (!randomPool && !(await canUserPlayPool(db, userId, category)))
         throw new HttpError(403, "You haven't unlocked that pool yet.");
-      const format = body.format === "rounds" || body.format === "live" ? body.format : "sealed";
+      // Falling Price is a live auction: played live, whatever was asked for.
+      const format = LIVE_ONLY_MODES.includes(mode.id)
+        ? "live"
+        : body.format === "rounds" || body.format === "live"
+          ? body.format
+          : "sealed";
       if (format === "sealed" && !mode.sealed) throw new HttpError(400, `${mode.name} is played round by round.`);
       if (!isBot(userId)) await requireModeOpen(db, userId, mode.id);
       const inviteeId = typeof body.inviteeId === "string" && body.inviteeId !== userId ? body.inviteeId : null;
@@ -591,7 +611,7 @@ export async function handleMatch(
       // otherwise open one. The pool is always random.
       const mode = modeOf(body.mode);
       if (!isBot(userId)) await requireModeOpen(db, userId, mode.id);
-      const format = body.format === "live" ? "live" : "rounds";
+      const format = body.format === "live" || LIVE_ONLY_MODES.includes(mode.id) ? "live" : "rounds";
       const since = new Date(Date.now() - (format === "live" ? LIVE_LOBBY_MS : ASYNC_LOBBY_MS)).toISOString();
       let q = db
         .from("matches")
@@ -737,7 +757,8 @@ export async function handleMatch(
         }
         // Count the miss against whoever ran out of time; enough in a row
         // and the CPU plays their seat until they come back.
-        for (const side of sidesOwing(match)) {
+        // (In Falling Price nobody grabbing is part of the game, not a miss.)
+        for (const side of isFalling(match) && phase === "bidding" ? [] : sidesOwing(match)) {
           const f = seat(side);
           const misses = (match[f.misses] ?? 0) + 1;
           patch = {
@@ -820,6 +841,7 @@ export async function handleMatch(
     case "bid": {
       const action: BidAction = body.passed ? { passed: true } : { passed: false, amount: bidAmountOf(body.amount) };
       const match = await loadMatch(db, body.id);
+      if (isFalling(match)) throw new HttpError(400, "In Falling Price you grab on the clock.");
       validateBid(match, userId, action);
       const turn = match.turn;
       const ins = await db.from("match_bids").insert({
@@ -853,6 +875,41 @@ export async function handleMatch(
       await resolveBids(db, match.id, turn);
       await playCpuSeats(db, match.id);
       return { ok: true };
+    }
+
+    case "grab": {
+      // Falling Price: take the player up at the price on the server's clock. The first grab
+      // wins: it passes for the other side, so a grab that comes second finds its own seat taken.
+      const match = await loadMatch(db, body.id);
+      if (!isFalling(match)) throw new HttpError(400, "Only Falling Price has a clock to grab on.");
+      const side = sideOf(match, userId);
+      if (!side) throw new HttpError(403, "You're not in this match.");
+      if (!Number.isInteger(body.turn)) throw new HttpError(400, "Say which player you're grabbing (the turn).");
+      // A grab for a player who's already gone (the other side was first) mustn't take the next one.
+      if (body.turn !== match.turn) throw new HttpError(409, "Too late: they grabbed him first.");
+      const s = match.state;
+      if (match.status !== "active" || !s || s.phase !== "bidding" || !s.currentPlayer || !match.round_deadline)
+        throw new HttpError(400, "Nobody's up right now.");
+      const start = fallingOpenPrice(s.userBudget, s.cpuBudget);
+      const upSince = new Date(match.round_deadline).getTime() - fallingRoundMs(start);
+      const price = fallingPriceAt(Date.now() - upSince, start);
+      const budget = side === "user" ? s.userBudget : s.cpuBudget;
+      if (price > budget) throw new HttpError(400, `He's at $${price} and you have $${budget}: wait for it.`);
+      const turn = match.turn;
+      const mine = await db
+        .from("match_bids")
+        .insert({ match_id: match.id, turn, user_id: userId, passed: false, amount: price });
+      if (mine.error?.code === "23505") throw new HttpError(409, "Too late: they grabbed him first.");
+      if (mine.error) throw new HttpError(500, mine.error.message);
+      const otherId = side === "user" ? match.guest_id : match.host_id;
+      const theirs = await db
+        .from("match_bids")
+        .insert({ match_id: match.id, turn, user_id: otherId, passed: true, amount: 0 });
+      if (theirs.error && theirs.error.code !== "23505") throw new HttpError(500, theirs.error.message);
+      await backInControl(db, match.id, userId);
+      await resolveBids(db, match.id, turn);
+      await playCpuSeats(db, match.id);
+      return { ok: true, price };
     }
 
     case "list": {

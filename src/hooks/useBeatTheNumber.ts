@@ -7,6 +7,7 @@ import { dailyBeatId, isBeatId, makeBeatPuzzle, playBeat, type BeatResult } from
 import { currentDay } from "@/domain/progression/missions";
 import { useAuth } from "./AuthContext";
 import { readCached, writeCached } from "./useCachedState";
+import type { RatedAttemptState } from "./useDailyRating";
 
 export type { BeatBoardRow };
 
@@ -26,6 +27,8 @@ export function useBeatTheNumber(practiceId: string | null) {
   const [result, setResult] = useState<BeatResult | null>(null);
   const [counted, setCounted] = useState<boolean | null>(null);
   const [error, setError] = useState<string | null>(null);
+  // Today's try as a rated game against the day's puzzle (at or under par wins, up to 3 over draws).
+  const [rating, setRating] = useState<RatedAttemptState>({ status: "idle" });
 
   // Today's try, if this browser played it already.
   useEffect(() => {
@@ -65,11 +68,17 @@ export function useBeatTheNumber(practiceId: string | null) {
     if (!daily) return;
     writeCached(`beat:${id}`, picked);
     if (!user) return;
+    setRating({ status: "sending" });
     const sent = await submitBeat(day, picked);
-    if (sent.ok) setCounted(sent.counted);
-    else setError(sent.error);
+    if (sent.ok) {
+      setCounted(sent.counted);
+      setRating(sent.rating ? { status: "done", outcome: sent.rating } : { status: "failed", error: "not rated" });
+    } else {
+      setError(sent.error);
+      setRating({ status: "failed", error: sent.error });
+    }
     setBoardTick((t) => t + 1);
   }
 
-  return { puzzle, daily, day, picked, toggle, play, result, counted, error, board };
+  return { puzzle, daily, day, picked, toggle, play, result, counted, error, board, rating };
 }

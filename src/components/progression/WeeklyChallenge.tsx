@@ -12,6 +12,7 @@ import { btnOutline, btnWeekly } from "@/components/ui";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import ChallengeStandings from "./ChallengeStandings";
+import UnrankedRow from "./UnrankedRow";
 import { useAuth } from "@/hooks/AuthContext";
 import { currentChallenge, previousChallenge, timeLeft } from "@/domain/progression/weeklyChallenge";
 import { CHALLENGE_PRIZES } from "@/domain/progression/coins";
@@ -41,7 +42,7 @@ export default function WeeklyChallenge({
   expanded?: boolean;
   onToggle?: () => void;
 } = {}) {
-  const { enabled, loading, user, signInWithGoogle } = useAuth();
+  const { enabled, loading, user, signInWithGoogle, displayName, avatarUrl } = useAuth();
   const [tab, setTab] = useState<Tab>("this");
   // Each week's standings, kept so flipping tabs doesn't blank the card.
   // The home page arrives with this week's standings filled in (src/data/homeLoaders).
@@ -110,11 +111,11 @@ export default function WeeklyChallenge({
   return (
     <section
       aria-labelledby="weekly-h"
-      className={`flex w-full flex-col gap-2.5 rounded-[18px] border border-sky-900/60 bg-[#08121a] p-5 text-left md:grid md:grid-rows-subgrid ${
+      className={`flex w-full min-w-0 flex-col gap-2.5 rounded-[18px] border border-sky-900/60 bg-[#08121a] p-5 text-left md:grid md:grid-rows-subgrid ${
         expanded ? "md:row-span-6" : "md:row-span-3"
       }`}
     >
-      <div className="flex flex-wrap-reverse items-start justify-between gap-x-3 gap-y-1">
+      <div className="flex flex-wrap-reverse items-start justify-between gap-x-3 gap-y-1 md:self-start">
         <div className="min-w-0">
           <h2 id="weekly-h" className="text-xs font-bold uppercase tracking-[0.14em] text-sky-300">
             Weekly challenge{past && <span className="text-sky-300/60"> &middot; last week</span>}
@@ -203,6 +204,11 @@ export default function WeeklyChallenge({
           ) : (
             <div className="min-w-0 md:self-start">
               <ChallengeStandings rows={rows} meId={user?.id ?? null} limit={5} />
+              {user && !mine && !past && (
+                <ol className="mt-1.5 flex flex-col gap-1.5">
+                  <UnrankedRow name={displayName ?? "You"} avatar={avatarUrl} note="No try yet this week" below />
+                </ol>
+              )}
             </div>
           )}
         </>

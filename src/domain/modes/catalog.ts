@@ -5,7 +5,7 @@
  */
 import { SERIES_GAMES } from "@/domain/simulation/simulation";
 import { ROSTER_SIZE, STARTING_BUDGET } from "@/domain/types";
-import { KIND_COLORS } from "./modes";
+import { KIND_COLORS, LIVE_ONLY_MODES, type GameModeId } from "./modes";
 
 export interface ModeInfo {
   /** Matches games.mode as written by saveModeGame. */
@@ -179,7 +179,7 @@ const ENTRIES: Omit<ModeInfo, "color">[] = [
     href: "/sealed-list",
     tagline: "2–8 GMs hand in every bid up front · then everyone plays everyone",
     kind: "Group",
-    plays: ["Friends"],
+    plays: EVERYWHERE,
   },
   {
     id: "second-price",
@@ -197,7 +197,7 @@ const ENTRIES: Omit<ModeInfo, "color">[] = [
     href: "/falling-price",
     tagline: "The price ticks down live · first GM to grab him gets him",
     kind: "1v1",
-    plays: ["CPU"],
+    plays: EVERYWHERE,
   },
   {
     id: "package-deal",
@@ -316,6 +316,16 @@ export function startCopy(opponent: Opponent, mode: ModeInfo): { note: string; c
       return { note: "You and a field of CPU GMs, one at each level from Rookie to Legend.", cta: "Play" };
     return { note: `Starts right away. Coins and your ${mode.name} rating count.`, cta: "Play" };
   }
+  if (LIVE_ONLY_MODES.includes(mode.id as GameModeId))
+    return opponent === "friend"
+      ? {
+          note: "Played live: send your friend the link, and the clock starts once you're both in.",
+          cta: "Set up the game",
+        }
+      : {
+          note: "Played live: matches you with someone online now; the clock starts once you're both in.",
+          cta: "Find a game",
+        };
   if (opponent === "friend")
     return mode.kind === "Group"
       ? { note: "Next, pick how many GMs and send them the link.", cta: "Set up the game" }

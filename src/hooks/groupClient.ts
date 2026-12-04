@@ -67,7 +67,7 @@ export type GroupActionBody =
       customDeadlineHours?: number;
       hours?: number;
     }
-  | { op: "online_lobby"; mode: "playoff-run" | "gauntlet"; join?: boolean }
+  | { op: "online_lobby"; mode: "gauntlet" | "sealed-list"; join?: boolean }
   | { op: "quick"; category?: string | null; size: number; format: MatchFormat }
   | { op: "join"; id: string }
   | { op: "leave"; id: string }
@@ -76,6 +76,7 @@ export type GroupActionBody =
   | { op: "kick"; id: string; userId: string }
   | { op: "add_cpu"; id: string; difficulty?: CpuTier }
   | { op: "cut_vs_cpus"; category?: string | null }
+  | { op: "sealed_vs_cpus"; category?: string | null }
   | { op: "set_cpu_difficulty"; id: string; userId: string; difficulty: CpuTier }
   | { op: "list"; id: string; bids: GroupLine[] }
   | { op: "force"; id: string }

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Icon from "@/components/ui/Icon";
+import SealedVsCpusButton from "@/components/group/SealedVsCpusButton";
 import { GROUP_MODE_COLOR } from "@/domain/modes/modes";
 import { GROUP_MAX, GROUP_MIN } from "@/domain/pvp/groupDraft";
 import { STARTING_BUDGET } from "@/domain/types";
@@ -7,8 +8,8 @@ import { STARTING_BUDGET } from "@/domain/types";
 /**
  * Sealed List, a group game: everyone hands in a bid on every player up front,
  * the lists settle the draft, then a round robin (src/domain/pvp/groupRoundRobin)
- * decides it. Games are set up in Custom Game, where the host invites people
- * or fills seats with CPU GMs.
+ * decides it. Played against seven CPU GMs, in the Online lobby, or set up in
+ * Custom Game, where the host invites people or fills seats with CPU GMs.
  */
 export default function SealedListPage() {
   const steps = [
@@ -58,17 +59,22 @@ export default function SealedListPage() {
         ))}
       </ol>
 
-      <div className="flex flex-col gap-2 rounded-[18px] border border-neutral-800 bg-surface p-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 rounded-[18px] border border-neutral-800 bg-surface p-4 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm text-neutral-300">
-          Invite friends, or fill the empty seats with CPU GMs from the lobby. Rated by where you finish among the
-          people in it.
+          Against seven CPU GMs, one at each level from Rookie to Legend: it plays out as soon as your list is in.
+        </p>
+        <SealedVsCpusButton />
+      </div>
+      <div className="flex flex-col gap-3 rounded-[18px] border border-neutral-800 bg-surface p-4 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-sm text-neutral-300">
+          Or invite friends (fill any empty seats with CPU GMs), or join the Online lobby from New game. Rated by where
+          you finish, against the people and CPU GMs in it.
         </p>
         <Link
           href="/play/friends?mode=sealed-list"
-          className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-[14px] px-5 text-[15px] font-extrabold text-neutral-950 transition hover:opacity-90"
-          style={{ background: GROUP_MODE_COLOR }}
+          className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-[14px] border border-neutral-700 px-5 text-[15px] font-extrabold text-neutral-100 transition hover:bg-white/5"
         >
-          Set up a Sealed List
+          Set up with friends
         </Link>
       </div>
     </main>

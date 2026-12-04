@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useAuth } from "./AuthContext";
+import type { RatedOutcome } from "./useDailyRating";
 import { readDailyDone, readLocalBest, sendRun, writeDailyDone, writeLocalBest } from "@/data/higherLower";
 import { dailyRunSeed, endlessSeed, higherLowerRun, isRight, type Guess } from "@/domain/modes/higherLower";
 import { currentDay } from "@/domain/progression/missions";
@@ -30,7 +31,8 @@ export function useHigherLower(daily: boolean) {
   const [phase, setPhase] = useState<HlPhase>("guess");
   const [best, setBest] = useState(0);
   const [doneToday, setDoneToday] = useState<number | null>(null);
-  const [board, setBoard] = useState<{ counted: boolean; best: number } | null>(null);
+  // The server's answer: whether it's on the board, the best, and (the day's run) how the rating moved.
+  const [board, setBoard] = useState<{ counted: boolean; best: number; rating?: RatedOutcome } | null>(null);
   useEffect(() => {
     setBest(readLocalBest());
     setDoneToday(readDailyDone(day));
@@ -64,7 +66,7 @@ export function useHigherLower(daily: boolean) {
       }
       if (user && seed) {
         void sendRun(seed, all).then((res) => {
-          if (res.ok) setBoard({ counted: res.counted, best: res.best });
+          if (res.ok) setBoard({ counted: res.counted, best: res.best, rating: res.rating });
         });
       }
     },

@@ -10,6 +10,8 @@ import { useCopyToClipboard } from "@/hooks/useCopyToClipboard";
 import { useStartingGrid } from "@/hooks/useStartingGrid";
 import { GRID_SIZE, gridShare, playerDirectory, squareAnswers } from "@/domain/modes/startingGrid";
 import GridPicker from "./GridPicker";
+import PuzzleRatingNote from "./PuzzleRatingNote";
+import { useAuth } from "@/hooks/AuthContext";
 
 /** How many answers to show under a square at the end. */
 const SHOWN_ANSWERS = 3;
@@ -17,6 +19,7 @@ const SHOWN_ANSWERS = 3;
 /** The Starting Five Grid: pools down the side and across the top, a square for each pair. */
 export default function GridBoard({ daily }: { daily: boolean }) {
   const g = useStartingGrid(daily);
+  const { signInWithGoogle } = useAuth();
   const [open, setOpen] = useState<{ row: number; col: number } | null>(null);
   const [miss, setMiss] = useState<string | null>(null);
   const { copy, copied, failed } = useCopyToClipboard();
@@ -105,6 +108,9 @@ export default function GridBoard({ daily }: { daily: boolean }) {
           <p className="text-3xl font-black text-white">
             {g.right === GRID_SIZE * GRID_SIZE ? "Perfect grid!" : `${g.right} of ${GRID_SIZE * GRID_SIZE}`}
           </p>
+          {daily && (
+            <PuzzleRatingNote attempt={g.rating} signedIn={g.signedIn} onSignIn={() => void signInWithGoogle()} />
+          )}
           <p className="text-sm text-neutral-400">
             Open squares show how many players fit and the best known of them. Every pool&apos;s players are on{" "}
             <Link href="/pools" className="font-semibold text-neutral-200 underline">

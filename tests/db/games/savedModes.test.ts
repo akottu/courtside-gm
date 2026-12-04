@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import { after, before, describe, test } from "node:test";
 import type { PGlite } from "@electric-sql/pglite";
 import type { GameMode } from "@/domain/modes/modeRecord";
-import { PUZZLE_RATED_MODES, RATING_BOARDS } from "@/domain/modes/modes";
+import { PUZZLE_RATED_MODES, SOLO_RATED_MODES, RATING_BOARDS } from "@/domain/modes/modes";
 import { asCaller, newPlayer, schemaDb } from "../../helpers/db";
 
 // One describe per file, so its before/after open and close its database around
@@ -36,11 +36,13 @@ describe("games/savedModes", () => {
   /** Standard games are saved by how they were played (src/domain/gameRecord.ts). */
   const STANDARD_SAVES = ["cpu", "pvp_async", "pvp_live"];
   /**
-   * Every rated board but Standard and the puzzles is saved under its own id. A
-   * puzzle (Perfect Team) is never a game: its attempts go to puzzle_attempts
-   * (db/schema/03-ratings.sql, record_puzzle_attempt).
+   * Every rated board but Standard, the puzzles and the solo ratings is saved
+   * under its own id. A puzzle is never a game: its attempts go to
+   * puzzle_attempts (db/schema/03-ratings.sql). The solo ratings are kept
+   * under other names: solo Gauntlet's rounds are 'gauntlet' games, and Beat
+   * the Number's tries are beat_number_results.
    */
-  const PUZZLES: string[] = PUZZLE_RATED_MODES.map((m) => m.id);
+  const PUZZLES: string[] = [...PUZZLE_RATED_MODES, ...SOLO_RATED_MODES].map((m) => m.id);
   const RATED = RATING_BOARDS.map((b) => b.id).filter((id) => id !== "standard" && !PUZZLES.includes(id));
 
   const SAVED_MODES = Array.from(new Set([...STANDARD_SAVES, ...Object.keys(MODE_RECORD_MODES), ...RATED]));
