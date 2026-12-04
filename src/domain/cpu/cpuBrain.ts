@@ -61,6 +61,7 @@ export const BRAIN_MODES = [
   "sunk-cost",
   "xfactor",
   "second-price",
+  "open-book",
   "sealed-list",
   "package-deal",
   "falling-price",

@@ -21,6 +21,7 @@ export const SAVED_GAME_MODES = [
   "sunk-cost",
   "xfactor",
   "second-price",
+  "open-book",
   "sealed-list",
   "package-deal",
   "falling-price",

@@ -12,6 +12,7 @@ export const MODE_HREF: Record<string, string> = {
   "playoff-run": "/playoff-run",
   "group-gauntlet": "/the-cut",
   "second-price": "/second-price",
+  "open-book": "/open-book",
   "sealed-list": "/sealed-list",
   "falling-price": "/falling-price",
   "package-deal": "/package-deal",

@@ -34,6 +34,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       "sunk-cost",
       "x-factor",
       "second-price",
+      "open-book",
       "sealed-list",
       "package-deal",
       "falling-price",

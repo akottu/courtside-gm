@@ -52,6 +52,7 @@ export type GameModeId =
   | "sunk-cost"
   | "xfactor"
   | "second-price"
+  | "open-book"
   | "package-deal"
   | "downhill"
   | "falling-price";
@@ -180,6 +181,18 @@ export const GAME_MODES: GameModeDef[] = [
     emoji: "2️⃣",
     color: ALT_MODE_COLOR,
     tagline: "Top bid wins, but pays the runner-up's bid",
+    rules: "standard",
+    budget: STARTING_BUDGET,
+    poolSize: 10,
+    sealed: true,
+    available: true,
+  },
+  {
+    id: "open-book",
+    name: "Open Book",
+    emoji: "👀",
+    color: ALT_MODE_COLOR,
+    tagline: "See the whole pool and its order up front · plan every bid",
     rules: "standard",
     budget: STARTING_BUDGET,
     poolSize: 10,

@@ -41,6 +41,7 @@ const ALT_MODES = new Set([
   "career",
   ,
   "second-price",
+  "open-book",
   "sealed-list",
   "package-deal",
   "falling-price",

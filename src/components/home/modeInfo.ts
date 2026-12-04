@@ -22,6 +22,7 @@ export const MODE_INFO: Record<string, { name: string; icon: IconName; color: st
   career: { name: "Story Mode", icon: "auto_stories", color: SOLO_MODE_COLOR },
   cut: { name: "The Cut", icon: "content_cut", color: GROUP_MODE_COLOR },
   "second-price": { name: "Second Price", icon: "counter_2", color: ALT_MODE_COLOR },
+  "open-book": { name: "Open Book", icon: "visibility", color: ALT_MODE_COLOR },
   "sealed-list": { name: "Sealed List", icon: "edit_note", color: GROUP_MODE_COLOR },
   "package-deal": { name: "Package Deal", icon: "link", color: ALT_MODE_COLOR },
   "falling-price": { name: "Falling Price", icon: "hourglass_bottom", color: ALT_MODE_COLOR },

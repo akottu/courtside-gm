@@ -1,7 +1,7 @@
 /**
  * Journey: the game-mode pages load for a visitor, set up for that mode:
  * the CPU draft modes (/draft, /blacktop, /deficit, /downhill, /falling-price,
- * /full-gm, /mystery, /nomination, /package-deal, /second-price, /sunk-cost,
+ * /full-gm, /mystery, /nomination, /open-book, /package-deal, /second-price, /sunk-cost,
  * /x-factor, /career) with the pool asked for, the runs (/gauntlet,
  * /playoff-run) at their start, and /sealed-list, a group game only, which
  * explains itself and sends the player to set one up.
@@ -34,6 +34,7 @@ const DRAFT_MODES: { path: string; label: string; rule: RegExp }[] = [
   { path: "/full-gm", label: "Full GM", rule: /13 players, \$100 each/ },
   { path: "/mystery", label: "Mystery", rule: /Mystery Player/ },
   { path: "/nomination", label: "Nomination", rule: /take turns picking who goes up for bid/ },
+  { path: "/open-book", label: "Open Book", rule: /every player still to come/ },
   { path: "/package-deal", label: "Package Deal", rule: /Players come up in pairs/ },
   { path: "/second-price", label: "Second Price", rule: /pays the runner-up’s bid/ },
   { path: "/sunk-cost", label: "Sunk Cost", rule: /a bid you lose is still spent/ },

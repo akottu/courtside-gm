@@ -40,6 +40,7 @@ export const ARENA_MODES = [
   "sunk-cost",
   "xfactor",
   "second-price",
+  "open-book",
   "sealed-list",
   "package-deal",
   "falling-price",

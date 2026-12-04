@@ -100,6 +100,16 @@ export const CPU_SKILL: Record<string, SkillTable> = {
     "hall-of-fame": 0.693,
     legend: 1,
   },
+  // Open Book plays like Standard: the CPU always saw the order; now you do too.
+  "open-book": {
+    rookie: 0,
+    pro: 0.211,
+    starter: 0.352,
+    "all-star": 0.461,
+    superstar: 0.605,
+    "hall-of-fame": 0.693,
+    legend: 1,
+  },
   "sunk-cost": {
     rookie: 0,
     pro: 0.232,

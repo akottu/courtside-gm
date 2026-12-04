@@ -20,6 +20,7 @@ import DraftHistory from "@/components/draft/DraftHistory";
 import Header from "@/components/draft/DraftBudgetBar";
 import ChemistryOffNote from "@/components/draft/ChemistryOffNote";
 import FallingMatchClock from "@/components/draft/FallingMatchClock";
+import UpNext from "@/components/draft/UpNext";
 import RosterTabs from "@/components/draft/RosterTabs";
 import { liveTeamScore } from "@/domain/modes/liveScore";
 import InviteByName from "@/components/social/InviteByName";
@@ -645,6 +646,8 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                   ) : (
                     <PlayerCard key={s.currentPlayer.id} player={s.currentPlayer} showRating size="md" />
                   )}
+                  {/* Open Book: both GMs see every player still to come, in order. */}
+                  {matchMode(match) === "open-book" && <UpNext draft={s} />}
                   {s.userBudget < 1 ? (
                     <p className="w-full rounded-xl border border-neutral-800 bg-neutral-900 px-4 py-3 text-center text-sm text-neutral-400">
                       You&rsquo;re out of budget, so you bid $0 automatically &mdash; you still get anyone {opp} passes

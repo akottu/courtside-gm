@@ -28,6 +28,7 @@ const MODES: [string, string, string][] = [
   ["Sunk Cost", "/sunk-cost", "$50 each, and a bid you lose is still spent."],
   ["X-Factor", "/x-factor", "Every player carries a trait that might swing a game."],
   ["Second Price", "/second-price", "The top bid wins but pays the runner-up's bid."],
+  ["Open Book", "/open-book", "See every player and the order they come up in, then plan your bids."],
   [
     "Sealed List",
     "/sealed-list",

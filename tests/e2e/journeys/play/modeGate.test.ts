@@ -35,6 +35,7 @@ const GATED: { path: string; id: string }[] = [
   { path: "/x-factor", id: "xfactor" },
   { path: "/playoff-run", id: "playoff-run" },
   { path: "/second-price", id: "second-price" },
+  { path: "/open-book", id: "open-book" },
   { path: "/sealed-list", id: "sealed-list" },
   { path: "/falling-price", id: "falling-price" },
   { path: "/the-cut", id: "group-gauntlet" },
