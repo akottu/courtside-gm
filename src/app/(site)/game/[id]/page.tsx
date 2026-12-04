@@ -67,7 +67,7 @@ function playAgainHref(game: GameRecord): string | null {
     return `/${mode}?category=${game.category}`;
   if (mode === "xfactor") return `/x-factor?category=${game.category}`;
   if (mode === "gauntlet") return "/gauntlet";
-  if (mode === "deficit" || mode === "playoff-run" || mode === "career") return `/${mode}`;
+  if (mode === "deficit" || mode === "playoff-run") return `/${mode}`;
   return null;
 }
 
@@ -137,6 +137,7 @@ export default function GamePage({ params }: { params: { id: string } }) {
       ? "🏆 CHAMPIONS!"
       : `ELIMINATED · ${game.series_result.split("-")[0]} ROUND${game.series_result.startsWith("1-") ? "" : "S"} WON`;
   } else if (mode === "career") {
+    // Story Mode games saved before /career was removed (2026-12-04).
     seriesTitle = "Season";
     resultText = game.user_won ? `🏆 CHAMPIONS · ${game.series_result} SEASON` : `SEASON OVER · ${game.series_result}`;
   }

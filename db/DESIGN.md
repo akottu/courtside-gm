@@ -67,7 +67,7 @@ Who writes, in the tables below: **Server** = API routes and server modules with
 | `games` | Every finished game against the CPU, in any mode: rosters, ratings, series result, draft and series logs, recap, and (for rated games) the CPU level and rating change. FK `user_id` → `profiles` (cascade) | Server: `/api/games` saves a player's CPU game (refused in a mode they haven't opened) and `/api/games/rewards` sets the rating columns; head-to-head and group engines save theirs | Everyone |
 | `mode_week_entries` | Each player's ranked try at each day of a Mode of the Week (`week` is the Thursday it starts, `day` the Eastern day): when it started, its one-time token, and the game it became. FK `user_id` → `profiles` (cascade), `game_id` → `games` (set null) | Server (`/api/mode-week` opens it; `/api/games/rewards` links the game) | The player (own) |
 
-- `games_mode_valid` lists every mode a game can be saved under. A new mode must be added here and in a `changes/` script before it ships.
+- `games_mode_valid` lists every mode a game can be saved under. A new mode must be added here and in a `changes/` script before it ships. It still allows `career` (Story Mode, whose `/career` page was removed 2026-12-04): old games keep that mode, but `/api/games` no longer saves new ones.
 - Indexes: per player by date, by category, by mode; weekly challenge by week.
 - `mode_week_entries`: one per player per day (the first try that day). A try that never saved a game has no `game_id` and isn't on the board.
 
@@ -145,7 +145,7 @@ Server writes (`src/server/franchiseServer.ts`, `/api/franchise`); everyone read
 
 | Table | Purpose | Writes | Read |
 |---|---|---|---|
-| `daily_tournaments` | The weekly tournament (hidden until it ships). `date` holds a week string like `2026-W48` | Server | Everyone |
+| `daily_tournaments` | The weekly tournament. `date` holds a week string like `2026-W48`. **Unused:** no code reads or writes it since `/tournament` and `/api/tournament` were removed (2026-12-04); kept, not dropped, until the owner decides | Server (none now) | Everyone |
 | `poll_votes` | Daily poll votes: one per account or browser id per day, final | Server (`/api/poll`) | Server |
 | `funnel_events` | Anonymous visitor funnel | Server (`/api/track`) | Server (`/admin/funnel`) |
 
@@ -191,7 +191,7 @@ Tracked in [docs/standards/violations.md](../docs/standards/violations.md); list
 - **`games` results come from the browser:** the server saves them (`/api/games`) and checks their shape and mode, but not that the draft and series really happened, so a player can post a fake result (coins are decided on the server and capped). Phase 5.1.
 - **`group_members` is readable by everyone** (production policy `using (true)`): names, seats, guest ids and places. Guest ids alone don't let anyone act as a guest (that needs the token), but it's wider than needed. Review with the group pages in Phase 5.
 - **`profiles` is fully public,** including coins and the email setting.
-- **`daily_tournaments.winner_id` is a uuid but a CPU can win** with an id like `cpu-3`, so saving a CPU win fails. Fix before tournaments ship.
+- **`daily_tournaments.winner_id` is a uuid but a CPU can win** with an id like `cpu-3`, so saving a CPU win fails. Moot while the table is unused (`/tournament` was removed 2026-12-04); fix if tournaments ever come back.
 - **`in_app_notifications_type_valid`** is `not valid` in production: checked for new rows only.
 
 ## 8. Checking for drift

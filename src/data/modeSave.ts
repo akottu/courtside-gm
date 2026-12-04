@@ -1,6 +1,6 @@
 /**
  * Lightweight game-save helper for the new modes (Blacktop, Full GM, Gauntlet,
- * Playoff Run, Career, Mystery). These modes have different roster sizes and
+ * Playoff Run, Mystery). These modes have different roster sizes and
  * series formats, so we store a simplified record rather than forcing
  * everything through the standard 5v5 buildGameRecord.
  *

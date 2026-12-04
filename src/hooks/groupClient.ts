@@ -70,7 +70,6 @@ export type GroupActionBody =
       hours?: number;
     }
   | { op: "online_lobby"; mode: "gauntlet" | "sealed-list"; join?: boolean }
-  | { op: "quick"; category?: string | null; size: number; format: MatchFormat }
   | { op: "join"; id: string }
   | { op: "leave"; id: string }
   | { op: "start"; id: string }

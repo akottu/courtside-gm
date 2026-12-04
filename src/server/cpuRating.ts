@@ -8,8 +8,8 @@
  * Legend and it drops a lot; it has to win many games to earn that back.
  *
  * Not rated: the Daily Draft and the weekly challenge (the same CPU and pool
- * for everyone, played again and again), and runs (Gauntlet, Playoff Run,
- * Career), which have their own ratings or none.
+ * for everyone, played again and again), and runs (Gauntlet, Playoff Run),
+ * which have their own ratings or none.
  */
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
