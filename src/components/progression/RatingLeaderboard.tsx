@@ -6,11 +6,9 @@ import Avatar from "@/components/ui/Avatar";
 import { useAuth } from "@/hooks/AuthContext";
 import { supabase } from "@/data/supabase";
 import { RATING_BOARDS } from "@/domain/modes/modes";
-import Coins from "@/components/ui/Coins";
 import PrizeLine from "./PrizeLine";
 import {
   activeSince,
-  hourlyCoins,
   hourlyPrizes,
   RATING_BOARD_RULE,
   RATING_PAY_PLACES,
@@ -151,7 +149,6 @@ export default function RatingLeaderboard() {
               <span className="w-5 shrink-0" />
               <span className="w-6 shrink-0" />
               <span className="flex-1">GM</span>
-              <span className="w-16 text-right">Coins</span>
               <span className="w-12 text-right">Rating</span>
             </div>,
             ...rows.map((r, i) => {
@@ -172,13 +169,6 @@ export default function RatingLeaderboard() {
                       {isMe && <span className="ml-1 text-4xs text-brand-400/60">you</span>}
                     </span>
                   </div>
-                  <span className="w-16 text-right text-xs">
-                    {hourlyCoins(tab, i + 1) > 0 ? (
-                      <Coins amount={hourlyCoins(tab, i + 1)} per="hr" />
-                    ) : (
-                      <span className="text-neutral-600">–</span>
-                    )}
-                  </span>
                   <span className="w-12 text-right font-mono text-sm font-bold text-teal-300">{r.rating}</span>
                 </Link>
               );

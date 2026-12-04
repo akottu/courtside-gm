@@ -4,7 +4,7 @@ import Icon, { EmojiIcon } from "@/components/ui/Icon";
 import { KIND_ORDER, modesFor, type ModeInfo, type Opponent } from "@/domain/modes/catalog";
 import { useLoadStandingsAhead } from "@/hooks/useModeStandings";
 
-/** Step 2 of a new game: the modes this opponent can play, under Heads up, Solo and Group. */
+/** Step 2 of a new game: the modes this opponent can play, under Solo, Heads up and Group. */
 export default function NewGameModeList({
   opponent,
   value,
@@ -30,7 +30,8 @@ export default function NewGameModeList({
               <span className="text-sm font-extrabold text-white">{group.name}</span>
               <span className="text-xs text-neutral-500">{group.sub[opponent]}</span>
             </p>
-            <div className="grid gap-2 sm:grid-cols-2">
+            {/* Side by side, every tile in a group is as tall as the tallest one. */}
+            <div className="grid gap-2 sm:auto-rows-fr sm:grid-cols-2">
               {inGroup.map((m) => (
                 <ModeTile
                   key={m.id}
