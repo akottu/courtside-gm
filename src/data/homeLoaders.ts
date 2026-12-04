@@ -201,6 +201,7 @@ export async function loadFranchiseTable(db: SupabaseClient, month = franchiseMo
         score: franchiseScore(
           (t.roster ?? []).map((l) => franchisePlayer(l.player_id, l.season)).filter((p): p is Player => !!p),
           money,
+          month,
         ),
         money,
       };

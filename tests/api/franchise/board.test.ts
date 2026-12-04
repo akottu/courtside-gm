@@ -15,7 +15,9 @@
 import { before, test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  BOARD,
+  BOARD_SIZE,
+  LOT_MIN_RATING,
+  tierOf,
   daysInMonth,
   franchiseMonth,
   franchisePlayer,
@@ -75,8 +77,8 @@ test("the front page shows this month, a full board (as stored) and the league w
       "lots",
     ) as { id: string; slot: number; tier: string }[];
     assert.deepEqual(
-      stored.map((l) => l.tier),
-      BOARD,
+      stored.map((l) => l.slot),
+      Array.from({ length: BOARD_SIZE }, (_, slot) => slot),
       "every spot on the board is filled and stored",
     );
     assert.deepEqual(
@@ -99,7 +101,14 @@ test("a lot whose player can't be found any more is taken off and its spot refil
   const lost = check(
     await admin
       .from("franchise_lots")
-      .insert({ month, slot, tier: BOARD[slot], player_id: gone, start_price: 10, listed_at: at.toISOString() })
+      .insert({
+        month,
+        slot,
+        tier: tierOf(LOT_MIN_RATING),
+        player_id: gone,
+        start_price: 10,
+        listed_at: at.toISOString(),
+      })
       .select("id")
       .single(),
     "lot",
@@ -108,7 +117,7 @@ test("a lot whose player can't be found any more is taken off and its spot refil
     const json = await (await GET(getReq("/api/franchise"))).json();
     assert.deepEqual(
       json.board.map((l: { slot: number }) => l.slot),
-      BOARD.map((_, i) => i),
+      Array.from({ length: BOARD_SIZE }, (_, i) => i),
       "all ten spots are shown",
     );
     assert.notEqual(json.board[slot].id, lost.id);
@@ -179,7 +188,7 @@ test("an unknown view is read as the front page", async () => {
     assert.equal(res.status, 200);
     const json = await res.json();
     assert.equal(json.month, month);
-    assert.equal(json.board.length, BOARD.length);
+    assert.equal(json.board.length, BOARD_SIZE);
     assert.deepEqual(json.league, []);
   });
 });

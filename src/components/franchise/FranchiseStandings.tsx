@@ -49,7 +49,7 @@ export default function FranchiseStandings({ result, meId }: { result: MonthResu
               <Icon name={isOpen ? "keyboard_arrow_up" : "keyboard_arrow_down"} className="text-neutral-500" />
             </button>
             {isOpen && (
-              <div className="flex flex-col gap-2 pb-3 pl-10">
+              <div className="flex flex-col gap-2 pb-3 sm:pl-10">
                 {typeof t.money === "number" && (
                   <p className="text-xs text-neutral-400">
                     ${t.spent ?? 0} spent · ${t.money} left · {facilityFor(t.money).name}
