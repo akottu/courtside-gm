@@ -25,6 +25,7 @@ import { ASYNC_MOVE_HOURS, missesToTakeover } from "@/domain/pvp/pvp";
 import { categoryName } from "@/domain/simulation/stats";
 import { rosterLiveScore } from "@/domain/modes/liveScore";
 import { describeRound } from "./describeRound";
+import { teamMoney, teamSeats } from "@/domain/pvp/tagTeam";
 
 function Shell({ children }: { children: React.ReactNode }) {
   return (
@@ -85,13 +86,22 @@ export default function GroupRounds({
   // No zero-penalty fit: every open slot is offered, each with its penalty.
   const penaltyMode = Boolean(toPlace) && options.length === openCount;
   const name = (seat: number) => (seat === me ? "You" : state.seats[seat].name);
+  // Tag Team: you bid your share, your team's bid is its GMs' total, and the roster is the team's.
+  const teams = state.teams;
+  const myTeam = teams && me >= 0 ? teams[me] : null;
+  const theirMoney =
+    myTeam !== null
+      ? teamMoney(state, 1 - myTeam)
+      : Math.max(...state.seats.filter((_, i) => i !== me).map((s) => s.budget));
 
   return (
     <Shell>
       <div className="text-center">
         <p className="text-xs font-bold uppercase tracking-widest text-brand-400">
-          Group draft &middot; <PoolLabel id={match.category} name={categoryName(match.category)} /> &middot;{" "}
-          {state.seats.length} GMs &middot; {live ? "Live" : "Round by round"}
+          {teams ? "Tag Team" : "Group draft"} &middot;{" "}
+          <PoolLabel id={match.category} name={categoryName(match.category)} /> &middot;{" "}
+          {teams ? `${teamSeats(state, 0).length}v${teamSeats(state, 1).length}` : `${state.seats.length} GMs`} &middot;{" "}
+          {live ? "Live" : "Round by round"}
         </p>
         <h1 className="mt-1 text-2xl font-extrabold text-white">
           {player
@@ -103,7 +113,11 @@ export default function GroupRounds({
       <div className="grid grid-cols-1 gap-6 md:grid-cols-[1fr_minmax(0,320px)_1fr]">
         <div className="order-2 md:order-1">
           <h2 className="mb-2 text-sm font-semibold text-neutral-400">
-            Your roster <span className="text-neutral-600">&middot; ${mine?.budget ?? 0} left</span>
+            {myTeam !== null ? `Team ${myTeam + 1}'s roster` : "Your roster"}{" "}
+            <span className="text-neutral-600">
+              &middot; ${mine?.budget ?? 0} left
+              {myTeam !== null && <> (team ${teamMoney(state, myTeam)})</>}
+            </span>
             {mine && rosterLiveScore(mine.roster, match.category) !== null && (
               <span className="text-neutral-600">
                 {" "}
@@ -205,13 +219,18 @@ export default function GroupRounds({
                 <BidInput
                   key={`${state.history.length}-${player.id}`}
                   budget={mine.budget}
-                  opponentBudget={Math.max(...state.seats.filter((_, i) => i !== me).map((s) => s.budget))}
+                  opponentBudget={theirMoney}
                   disabled={busy}
                   disabledReason="Sending your bid…"
                   timed={false}
                   onSubmit={(amount) => onBid(false, amount)}
                   onPass={() => onBid(true)}
                 />
+              )}
+              {myTeam !== null && iOwe && (
+                <p className="text-center text-2xs text-neutral-500">
+                  Your team&rsquo;s bid is what you and your teammates put in together. Talk it over in team chat.
+                </p>
               )}
               <p className="text-center text-2xs text-neutral-600">
                 {iOwe
@@ -229,7 +248,9 @@ export default function GroupRounds({
         </div>
 
         <div className="order-3">
-          <h2 className="mb-2 text-sm font-semibold text-neutral-400">The table</h2>
+          <h2 className="mb-2 text-sm font-semibold text-neutral-400">
+            {teams ? `Team ${2 - (myTeam ?? 0)} has $${teamMoney(state, 1 - (myTeam ?? 0))}` : "The table"}
+          </h2>
           <ul className="flex flex-col gap-1.5">
             {state.seats.map((seat, i) => {
               const m = memberOf(i);
@@ -250,7 +271,10 @@ export default function GroupRounds({
                   className={`rounded-xl border px-3 py-2 ${i === me ? "border-brand-500/50 bg-brand-500/5" : "border-neutral-800 bg-neutral-900/40"}`}
                 >
                   <div className="flex items-center justify-between gap-2 text-sm">
-                    <span className="min-w-0 truncate font-semibold text-white">{name(i)}</span>
+                    <span className="min-w-0 truncate font-semibold text-white">
+                      {teams && <span className="mr-1 text-2xs font-bold text-neutral-500">T{teams[i] + 1}</span>}
+                      {name(i)}
+                    </span>
                     <span
                       className={`shrink-0 text-2xs font-semibold ${
                         status === "✓ in"

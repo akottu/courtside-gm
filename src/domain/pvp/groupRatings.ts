@@ -19,6 +19,7 @@ export const GROUP_RATING_KEYS = {
   gauntlet: "gauntlet",
   sealed: "sealed-list",
   room: "read-the-room",
+  tag: "tag-team",
 } as const;
 
 /** Real accounts only: not CPU seats or guests. */

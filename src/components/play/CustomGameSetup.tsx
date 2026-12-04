@@ -6,7 +6,14 @@ import { btnPrimary } from "@/components/ui";
 import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Avatar from "@/components/ui/Avatar";
-import ModePicker, { GAUNTLET_CHOICE, isGroupChoice, ROOM_CHOICE, SEALED_CHOICE, type ModeChoice } from "./ModePicker";
+import ModePicker, {
+  GAUNTLET_CHOICE,
+  isGroupChoice,
+  ROOM_CHOICE,
+  SEALED_CHOICE,
+  TAG_CHOICE,
+  type ModeChoice,
+} from "./ModePicker";
 import PoolPicker from "./PoolPicker";
 import { Chips, Choice, Label } from "./SetupControls";
 import { useAuth } from "@/hooks/AuthContext";
@@ -21,6 +28,7 @@ import {
 } from "@/domain/pvp/groupGauntlet";
 import { gameMode, isGameMode } from "@/domain/modes/modes";
 import { GROUP_MIN, ROOM_MIN } from "@/domain/pvp/groupDraft";
+import { TAG_TEAM_COUNT } from "@/domain/pvp/tagTeam";
 import { pickRandomPool } from "@/domain/players/randomPool";
 import { isPoolUnlocked } from "@/domain/progression/poolUnlocks";
 import { useCoins } from "@/hooks/useCoins";
@@ -158,14 +166,20 @@ export default function CustomGameSetup({ aside }: { aside?: React.ReactNode } =
       ? "Sealed List"
       : mode === ROOM_CHOICE
         ? "Read the Room"
-        : "Playoff Run";
+        : mode === TAG_CHOICE
+          ? "Tag Team"
+          : "Playoff Run";
   const def = isGroup ? null : gameMode(mode);
   const vsCpu = !isGroup && opponent === "cpu";
   // A Playoff Run drafts every GM from one pool; Gauntlet rounds are 1v1 drafts.
-  const minPlayers = isGroup && !isGauntlet ? groupSize * 5 : (def?.poolSize ?? 10);
+  // Tag Team draws one pool for two teams, however many GMs are on them.
+  const tag = mode === TAG_CHOICE;
+  const poolFor = tag ? TAG_TEAM_COUNT * 5 : groupSize * 5;
+  const minPlayers = isGroup && !isGauntlet ? poolFor : (def?.poolSize ?? 10);
   // Sealed List (a group game) is only ever sealed lists, so there's no bidding style to pick.
   const sealedOnly = mode === SEALED_CHOICE || mode === ROOM_CHOICE;
-  const canSeal = !sealedOnly && ((isGroup && !isGauntlet) || (def?.sealed ?? false));
+  // Tag Team is one player at a time, so teammates can talk each one over.
+  const canSeal = !sealedOnly && !tag && ((isGroup && !isGauntlet) || (def?.sealed ?? false));
   // New games are always async (a day a move). Live games still work, and old
   // ones still show, but there aren't enough people on at once for a shot clock.
   const format = sealedOnly ? "sealed" : !isGauntlet && canSeal ? bidding : "rounds";
@@ -211,10 +225,10 @@ export default function CustomGameSetup({ aside }: { aside?: React.ReactNode } =
     const result = isGroup
       ? await groupAction({
           op: "create",
-          mode: isGauntlet ? "gauntlet" : mode === ROOM_CHOICE ? ROOM_CHOICE : SEALED_CHOICE,
+          mode: isGauntlet ? "gauntlet" : mode === ROOM_CHOICE || mode === TAG_CHOICE ? mode : SEALED_CHOICE,
           hours: isGauntlet ? gauntletHours : undefined,
           // Gauntlet with no pool picked: a random pool each round.
-          category: isGauntlet ? pool : (pool ?? pickRandomPool(groupSize * 5, canPlay)),
+          category: isGauntlet ? pool : (pool ?? pickRandomPool(poolFor, canPlay)),
           size: groupSize,
           visibility: "private",
           format,
@@ -318,7 +332,13 @@ export default function CustomGameSetup({ aside }: { aside?: React.ReactNode } =
           isGroup ? (
             <>
               <Chips
-                label={isGauntlet ? "How many GMs" : `How many GMs · pool of ${groupSize * 5}`}
+                label={
+                  isGauntlet
+                    ? "How many GMs"
+                    : tag
+                      ? "How many GMs · split into two teams in the lobby"
+                      : `How many GMs · pool of ${groupSize * 5}`
+                }
                 value={groupSize}
                 options={[2, 3, 4, 5, 6, 7, 8].filter((n) => n >= (mode === ROOM_CHOICE ? ROOM_MIN : GROUP_MIN))}
                 onChange={(n) => {

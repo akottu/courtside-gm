@@ -11,10 +11,19 @@ interface ChatPanelProps {
   displayName: string | null;
   /** Public lobbies filter profanity; private lobbies don't. */
   isPublic?: boolean;
+  /** Tag Team: this team's own chat (0 or 1), which only its GMs see. */
+  team?: number | null;
 }
 
-export default function ChatPanel({ matchId, groupId, userId, displayName, isPublic = false }: ChatPanelProps) {
-  const { messages, sendMessage, sending } = useChat({ matchId, groupId, userId, displayName });
+export default function ChatPanel({
+  matchId,
+  groupId,
+  userId,
+  displayName,
+  isPublic = false,
+  team = null,
+}: ChatPanelProps) {
+  const { messages, sendMessage, sending } = useChat({ matchId, groupId, team, userId, displayName });
   const [input, setInput] = useState("");
   const [open, setOpen] = useState(false);
   const bottomRef = useRef<HTMLDivElement>(null);
@@ -55,7 +64,9 @@ export default function ChatPanel({ matchId, groupId, userId, displayName, isPub
         <div className="flex h-80 w-72 flex-col overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-900/95 shadow-2xl backdrop-blur sm:w-80">
           {/* Header */}
           <div className="flex items-center justify-between border-b border-neutral-800 px-4 py-2">
-            <span className="text-xs font-bold uppercase tracking-widest text-brand-400">Chat</span>
+            <span className="text-xs font-bold uppercase tracking-widest text-brand-400">
+              {team === null ? "Chat" : "Team chat"}
+            </span>
             <button onClick={() => setOpen(false)} className="text-neutral-500 hover:text-white" aria-label="Close">
               <Icon name="close" />
             </button>

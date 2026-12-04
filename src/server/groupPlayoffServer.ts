@@ -40,7 +40,8 @@ export async function rateGroup(
   cpuIds: Set<string> = new Set(),
 ): Promise<void> {
   const mode = groupModeOf(match);
-  const roundRobin = isSealedGroupMode(mode);
+  // A round robin's or Tag Team's places are final as they are (Tag Team: winners 1st, the rest 2nd).
+  const roundRobin = isSealedGroupMode(mode) || mode === "tag-team";
   // A round robin's places already break ties (point differential); a bracket's are by round.
   const fine = roundRobin ? { place: results.place } : bracketPlaces(results);
   await settleGroup(
@@ -55,13 +56,28 @@ export async function rateGroup(
     })),
     {
       ratingKey:
-        mode === "read-the-room"
-          ? GROUP_RATING_KEYS.room
-          : mode === "sealed-list"
-            ? GROUP_RATING_KEYS.sealed
-            : GROUP_RATING_KEYS.playoff,
-      label: mode === "read-the-room" ? "Read the Room" : mode === "sealed-list" ? "Sealed List" : "Playoff Run",
-      winnerName: final.seats[results.champion]?.name ?? "Someone",
+        mode === "tag-team"
+          ? GROUP_RATING_KEYS.tag
+          : mode === "read-the-room"
+            ? GROUP_RATING_KEYS.room
+            : mode === "sealed-list"
+              ? GROUP_RATING_KEYS.sealed
+              : GROUP_RATING_KEYS.playoff,
+      label:
+        mode === "tag-team"
+          ? "Tag Team"
+          : mode === "read-the-room"
+            ? "Read the Room"
+            : mode === "sealed-list"
+              ? "Sealed List"
+              : "Playoff Run",
+      winnerName:
+        mode === "tag-team" && final.teams
+          ? final.seats
+              .filter((_, seat) => final.teams![seat] === final.teams![results.champion])
+              .map((s) => s.name)
+              .join(" & ")
+          : (final.seats[results.champion]?.name ?? "Someone"),
     },
   );
 }
