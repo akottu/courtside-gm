@@ -11,7 +11,7 @@ const s = freshDraft("cmo");
 // ── Happy ───────────────────────────────────────────────────────────
 
 test("a named mode the brain knows is played as that mode", () => {
-  for (const mode of ["deficit", "falling-price", "sealed-list", "sunk-cost"])
+  for (const mode of ["deficit", "falling-price", "sealed-list", "sunk-cost", "open-book"])
     assert.equal(cpuModeOf({ ...s, mode }), mode);
 });
 

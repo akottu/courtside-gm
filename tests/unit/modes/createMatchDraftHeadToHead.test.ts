@@ -6,6 +6,7 @@
  * Sealed List is a group game only, see isGameMode.)
  */
 import assert from "node:assert/strict";
+import { cpuModeOf } from "@/domain/cpu/cpuBrain";
 import { test } from "node:test";
 import { createMatchDraft, GAME_MODES, type GameModeId } from "@/domain/modes/modes";
 import { pairOf } from "@/domain/modes/packageDeal";
@@ -19,6 +20,13 @@ const draft = (id: GameModeId, category: string = DEFAULT_POOL) =>
 
 test("a Second Price match is played second-price: the winner pays the runner-up's bid", () => {
   assert.equal(draft("second-price").secondPrice, true);
+});
+
+test("an Open Book match is the standard draft, named Open Book (both GMs see the queue), so its CPU plays Open Book", () => {
+  const d = draft("open-book");
+  assert.equal(d.mode, "open-book");
+  assert.equal(d.queue.length + 1, d.pool.length);
+  assert.equal(cpuModeOf(d), "open-book");
 });
 
 test("a Downhill match starts with no cap on either side", () => {
