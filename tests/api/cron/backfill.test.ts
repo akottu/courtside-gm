@@ -6,12 +6,13 @@
  * runs and expired group games close.
  *
  * Isolation: the job acts on everyone, other API files run at the same time,
- * and the local stack has no bot accounts (their games can't be stored). So
- * each test
+ * and the bot tests (tests/api/bots) create the bot accounts and store their
+ * games while they run. So each test
  *  - freezes the clock (Date only) on a fixed day far in the future, whose Daily
  *    Draft and Weekly Challenge only the test's own players have played;
- *  - lets the job see only its players' and the bots' games, and no matches
- *    or group games (withView scopes them; the database still answers);
+ *  - lets the job see only its players' and the bots' games up to its frozen
+ *    moment (other bot tests store future-dated bot games as they run), and no
+ *    matches or group games (withView scopes them; the database still answers);
  *  - holds every write (answered with an error, recorded): what the job asked
  *    to save is the ending state checked;
  *  - removes its own games afterwards.
@@ -69,6 +70,8 @@ async function runJob(at: Date, players: TestPlayer[]) {
           group_matches: ["id", nothing],
           group_members: ["match_id", nothing],
         },
+        // Nothing after the job's moment: bot tests in other files store future-dated bot games as they run.
+        until: { games: ["played_at", at.toISOString()] },
       },
       () => atTime(at, () => GET(cronRequest("/api/cron/backfill", SECRET))),
     ),
