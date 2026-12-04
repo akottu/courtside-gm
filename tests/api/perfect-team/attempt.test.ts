@@ -209,11 +209,16 @@ describe("perfect-team attempt", { concurrency: true }, () => {
       res.map((r) => r.status),
       [200, 200],
     );
-    const outs = (await Promise.all(res.map((r) => r.json()))) as { rated: boolean }[];
+    const outs = (await Promise.all(res.map((r) => r.json()))) as { rated: boolean; change: number; rating: number }[];
     assert.deepEqual(outs.map((o) => o.rated).sort(), [false, true]);
+    const rated = outs.find((o) => o.rated)!;
     const after = await stored(me.id, pz.ref.id);
     assert.equal(after.attempts.length, 1);
-    assert.equal(after.rating!.wins + after.rating!.losses, 1);
+    // The player's rating moved once, by the rated try's change. (Counted by rating, not
+    // wins + losses: whichever try wins the race is rated, and the cheapest five can draw,
+    // which the player's row doesn't count as a game.)
+    assert.equal(after.rating!.rating, RATING_START + rated.change);
+    assert.equal(rated.rating, after.rating!.rating);
     assert.equal(after.puzzle!.plays, 1);
   });
 

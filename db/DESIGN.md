@@ -64,7 +64,7 @@ Who writes, in the tables below: **Server** = API routes and server modules with
 
 | Table | Purpose | Writes | Read |
 |---|---|---|---|
-| `games` | Every finished game against the CPU, in any mode: rosters, ratings, series result, draft and series logs, recap, and (for rated games) the CPU level and rating change. FK `user_id` → `profiles` (cascade) | Browser inserts its own (see gap below); Server sets the rating columns | Everyone |
+| `games` | Every finished game against the CPU, in any mode: rosters, ratings, series result, draft and series logs, recap, and (for rated games) the CPU level and rating change. FK `user_id` → `profiles` (cascade) | Server: `/api/games` saves a player's CPU game (refused in a mode they haven't opened) and `/api/games/rewards` sets the rating columns; head-to-head and group engines save theirs | Everyone |
 | `mode_week_entries` | Each player's ranked try at each day of a Mode of the Week (`week` is the Thursday it starts, `day` the Eastern day): when it started, its one-time token, and the game it became. FK `user_id` → `profiles` (cascade), `game_id` → `games` (set null) | Server (`/api/mode-week` opens it; `/api/games/rewards` links the game) | The player (own) |
 
 - `games_mode_valid` lists every mode a game can be saved under. A new mode must be added here and in a `changes/` script before it ships.
@@ -89,7 +89,7 @@ All written by the server (`src/server/matchServer.ts`, `/api/match`). Updates a
 
 | Table | Purpose | Read |
 |---|---|---|
-| `matches` | A head-to-head game: code, mode, format, both players, draft state, series, turn, version, ready/bid/miss flags, deadlines, winner and rating changes. `winner_id` is set null if that account is deleted | Its two players, its invitee, and anyone while `waiting` |
+| `matches` | A head-to-head game: code, mode, format, both players, draft state, series, turn, version, ready/bid/miss flags, deadlines, winner and rating changes. `winner_id` is set null if that account is deleted | Its two players, its invitee, and any signed-in player while a public one is `waiting` (a private one is joined by code or link through `peek_match`) |
 | `match_secrets` | The match's seed (pool and dice) | Server |
 | `match_secret_states` | Mystery: the real draft per version while `matches.state` shows a masked one. Inserting the next version is the lock | Server |
 | `match_bids` | Each player's sealed bid per turn | The bidder |
@@ -187,7 +187,7 @@ Changes to these tables are pushed to browsers (each row still filtered by its s
 
 Tracked in [docs/standards/violations.md](../docs/standards/violations.md); listed here so nobody mistakes them for intent.
 
-- **`games` rows come from the browser,** so a player can insert a fake result (coins are decided on the server and capped). Phase 5.1.
+- **`games` results come from the browser:** the server saves them (`/api/games`) and checks their shape and mode, but not that the draft and series really happened, so a player can post a fake result (coins are decided on the server and capped). Phase 5.1.
 - **`group_members` is readable by everyone** (production policy `using (true)`): names, seats, guest ids and places. Guest ids alone don't let anyone act as a guest (that needs the token), but it's wider than needed. Review with the group pages in Phase 5.
 - **Chat names come from the browser** (`chat_messages.display_name`, `global_chat.user_name`).
 - **`get_friends(for_user)`** returns any player's list when given an id. The app never passes one.

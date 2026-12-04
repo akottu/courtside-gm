@@ -108,17 +108,13 @@ describe("online_lobby", { concurrency: false }, () => {
     assert.deepEqual([row.status, row.version], ["waiting", 1]);
   });
 
-  test(
-    "a player who hasn't opened The Cut still takes a seat in the oldest open lobby",
-    { todo: "violations.md: Only the host needs the unlocks" },
-    async () => {
-      const [open, player] = await Promise.all([openLobby(1), lobbyPlayer(false)]);
-      const res = await lobby({ mode: "gauntlet", join: true }, player);
-      assert.equal(res.status, 200);
-      assert.equal(((await res.json()) as { member: boolean }).member, true);
-      assert.deepEqual(await memberIds(open.id), [...open.seats.map((s) => s.id), player.id]);
-    },
-  );
+  test("a player who hasn't opened The Cut still takes a seat in the oldest open lobby", async () => {
+    const [open, player] = await Promise.all([openLobby(1), lobbyPlayer(false)]);
+    const res = await lobby({ mode: "gauntlet", join: true }, player);
+    assert.equal(res.status, 200);
+    assert.equal(((await res.json()) as { member: boolean }).member, true);
+    assert.deepEqual(await memberIds(open.id), [...open.seats.map((s) => s.id), player.id]);
+  });
 
   test("without join, a player sees the oldest open lobby and takes no seat", async () => {
     const [open, player] = await Promise.all([openLobby(2), lobbyPlayer()]);

@@ -9,6 +9,7 @@
  * reads no input, only the game in progress); its happy path, reaching it at
  * the end of a draft, is in the play-and-save journeys.
  */
+import { uniqueTag } from "../../../helpers/localSupabase";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import playersData from "@/content/players.json";
@@ -35,26 +36,22 @@ test("/ shows a visitor the pitch, a way to play, and today's Daily Draft pool",
 });
 
 test("/ shows a signed-in player their own missions", async () => {
-  const jp = await signedInPage(browser(), "Home GM");
+  const jp = await signedInPage(browser(), `${uniqueTag()} Home GM`);
   await jp.page.getByRole("heading", { name: /Missions/i }).waitFor();
   assertNoPageErrors(jp, "/ signed in");
   await jp.context.close();
 });
 
-test(
-  "/ built in an earlier hour than the browser opens it takes over without an error",
-  { todo: "violations.md: the home page fails to hydrate when it was built in an earlier hour" },
-  async () => {
-    // Starting state: the cached page was built now; the browser's clock is an hour on.
-    const jp = await visitorPage(browser());
-    await jp.page.clock.install({ time: new Date(Date.now() + 60 * 60 * 1000) });
-    await jp.page.goto(appUrl("/"));
-    await jp.page.getByRole("heading", { level: 1, name: /Draft your squad\.\s*Outsmart the market\./ }).waitFor();
-    await jp.page.waitForLoadState("networkidle");
-    assertNoPageErrors(jp, "home page an hour after it was built");
-    await jp.context.close();
-  },
-);
+test("/ built in an earlier hour than the browser opens it takes over without an error", async () => {
+  // Starting state: the cached page was built now; the browser's clock is an hour on.
+  const jp = await visitorPage(browser());
+  await jp.page.clock.install({ time: new Date(Date.now() + 60 * 60 * 1000) });
+  await jp.page.goto(appUrl("/"));
+  await jp.page.getByRole("heading", { level: 1, name: /Draft your squad\.\s*Outsmart the market\./ }).waitFor();
+  await jp.page.waitForLoadState("networkidle");
+  assertNoPageErrors(jp, "home page an hour after it was built");
+  await jp.context.close();
+});
 
 test("/share shows a shared result: the score, the pool, the opponent and the lineup", async () => {
   const lineup = PLAYERS.slice(0, 5);

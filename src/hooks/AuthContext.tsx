@@ -32,6 +32,13 @@ interface AuthContextValue {
   setAvatar: (value: string) => Promise<string | null>;
   /** The photo from the sign-in provider, to switch back to. */
   providerAvatarUrl: string | null;
+  /**
+   * The short GM name a new player was given that another player already has
+   * (so they have no username yet): they're asked to choose one. Null otherwise.
+   */
+  takenName: string | null;
+  /** "Later": stop asking until the next visit. */
+  dismissTakenName: () => void;
   error: string | null;
 }
 
@@ -57,6 +64,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [takenName, setTakenName] = useState<string | null>(null);
   // Profiles are normally created by the on_auth_user_created trigger; this
   // guard keeps the client-side backfill below to one attempt per user.
   const backfilledFor = useRef<string | null>(null);
@@ -80,6 +88,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         if (!upErr) {
           p.display_name = gmName;
           p.username = gmName;
+        } else if (upErr.code === "23505") {
+          // Another player has that username: ask this one to choose a name.
+          setTakenName(gmName);
+        } else {
+          setError(upErr.message);
         }
       }
       setProfile(p);
@@ -202,6 +215,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
       if (updateError) return updateError.message;
       if (data) setProfile(data as Profile);
+      setTakenName(null);
       return null;
     },
     [user],
@@ -245,6 +259,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setDisplayName,
         setAvatar,
         providerAvatarUrl: user ? avatarFromUser(user) : null,
+        takenName,
+        dismissTakenName: () => setTakenName(null),
         error,
       }}
     >

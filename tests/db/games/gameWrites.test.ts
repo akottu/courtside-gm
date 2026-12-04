@@ -3,8 +3,8 @@
  * table's checks on a saved row (db/schema/02-games.sql). The modes check
  * (games_mode_valid) is in savedModes.test.ts.
  *
- * Known gap (violations.md "CPU and mode game results come from the browser"):
- * a player inserts their own result. These tests pin what stays closed around it.
+ * Games are written only by the server (POST /api/games for a player's CPU game,
+ * the head-to-head and group engines for theirs); the browser only reads them.
  */
 import assert from "node:assert/strict";
 import { after, before, describe, test } from "node:test";
@@ -30,12 +30,10 @@ describe("games/gameWrites", () => {
 
   // ── Happy path ────────────────────────────────────────────────────────────────
 
-  test("a signed-in player saves their own finished game and it is stored as sent", async () => {
+  test("the server saves a player's finished game and it is stored as sent", async () => {
     const me = await newPlayer(db);
-    const stored = await asCaller(db, { as: "player", userId: me }, async (tx) => {
-      const id = await insertGame(tx, { user_id: me, series_result: "4-3", user_won: false });
-      return storedGame(tx, id);
-    });
+    const id = await insertGame(db, { user_id: me, series_result: "4-3", user_won: false });
+    const stored = await asCaller(db, { as: "player", userId: me }, (tx) => storedGame(tx, id));
     assert.deepEqual(stored, [{ user_won: false, series_result: "4-3", rating_change: null }]);
   });
 
@@ -50,19 +48,21 @@ describe("games/gameWrites", () => {
 
   // ── Sad path: allowed input, not allowed action ──────────────────────────────
 
-  test("a player can't save a game under another player's id: refused by row-level security, nothing stored", async () => {
+  test("a player can't save a game directly, their own or another player's: permission denied, nothing stored", async () => {
     const [me, someoneElse] = [await newPlayer(db), await newPlayer(db)];
-    const { error, stored } = await asCaller(db, { as: "player", userId: me }, async (tx) => ({
-      error: await attempt(
-        tx,
-        `insert into public.games (user_id, category, user_roster, cpu_roster, user_avg_rating, cpu_avg_rating,
-         series_result, user_won) values ($1, 'modern-day', '[]', '[]', 99, 60, '4-0', true)`,
-        [someoneElse],
-      ),
-      stored: await gamesOf(tx, someoneElse),
-    }));
-    assert.match(error ?? "", /row-level security/);
-    assert.deepEqual(stored, []);
+    for (const owner of [me, someoneElse]) {
+      const { error, stored } = await asCaller(db, { as: "player", userId: me }, async (tx) => ({
+        error: await attempt(
+          tx,
+          `insert into public.games (user_id, category, user_roster, cpu_roster, user_avg_rating, cpu_avg_rating,
+           series_result, user_won) values ($1, 'modern-day', '[]', '[]', 99, 60, '4-0', true)`,
+          [owner],
+        ),
+        stored: await gamesOf(tx, owner),
+      }));
+      assert.match(error ?? "", /permission denied/, owner === me ? "own" : "another's");
+      assert.deepEqual(stored, []);
+    }
   });
 
   test("a visitor can't save a game: refused, nothing stored", async () => {
@@ -114,36 +114,28 @@ describe("games/gameWrites", () => {
     assert.equal(left.length, 2);
   });
 
-  test(
-    "a player can't save a new game with the server's rating columns already filled in",
-    { todo: "violations.md: players can preset a game's rating columns" },
-    async () => {
-      const me = await newPlayer(db);
-      const { error, stored } = await asCaller(db, { as: "player", userId: me }, async (tx) => ({
-        error: await attempt(
-          tx,
-          `insert into public.games (user_id, category, user_roster, cpu_roster, user_avg_rating, cpu_avg_rating,
-           series_result, user_won, cpu_tier, cpu_rating, rating_change, rating_after)
+  test("a player can't save a new game with the server's rating columns already filled in: permission denied", async () => {
+    const me = await newPlayer(db);
+    const { error, stored } = await asCaller(db, { as: "player", userId: me }, async (tx) => ({
+      error: await attempt(
+        tx,
+        `insert into public.games (user_id, category, user_roster, cpu_roster, user_avg_rating, cpu_avg_rating,
+         series_result, user_won, cpu_tier, cpu_rating, rating_change, rating_after)
          values ($1, 'modern-day', '[]', '[]', 80, 78, '4-2', true, 'legend', 1800, 400, 1400)`,
-          [me],
-        ),
-        stored: await readAsOwner<{ rating_change: number | null }>(
-          tx,
-          "select rating_change from public.games where user_id = $1",
-          [me],
-        ),
-      }));
-      // Either refused outright, or stored without the server's columns.
-      assert.ok(error !== null || stored.every((g) => g.rating_change === null), "the preset rating change was stored");
-    },
-  );
+        [me],
+      ),
+      stored: await gamesOf(tx, me),
+    }));
+    assert.match(error ?? "", /permission denied/);
+    assert.deepEqual(stored, []);
+  });
 
   // ── Invalid input ─────────────────────────────────────────────────────────────
 
   test("a series result that isn't '<wins>-<wins>' in digits is refused by games_series_result_format", async () => {
     const me = await newPlayer(db);
     for (const result of ["four-two", "4–2", "4-", "", "4-2 OT"]) {
-      const error = await asCaller(db, { as: "player", userId: me }, (tx) =>
+      const error = await asCaller(db, { as: "server" }, (tx) =>
         attempt(
           tx,
           `insert into public.games (user_id, category, user_roster, cpu_roster, user_avg_rating, cpu_avg_rating,
@@ -157,7 +149,7 @@ describe("games/gameWrites", () => {
 
   test("a recap source other than 'ai' or 'template' is refused by games_recap_source_valid", async () => {
     const me = await newPlayer(db);
-    const error = await asCaller(db, { as: "player", userId: me }, (tx) =>
+    const error = await asCaller(db, { as: "server" }, (tx) =>
       attempt(
         tx,
         `insert into public.games (user_id, category, user_roster, cpu_roster, user_avg_rating, cpu_avg_rating,
@@ -173,7 +165,7 @@ describe("games/gameWrites", () => {
     const full: Record<string, string> = { user_roster: "'[]'", cpu_roster: "'[]'", user_won: "true" };
     for (const missing of Object.keys(full)) {
       const cols = Object.keys(full).filter((c) => c !== missing);
-      const error = await asCaller(db, { as: "player", userId: me }, (tx) =>
+      const error = await asCaller(db, { as: "server" }, (tx) =>
         attempt(
           tx,
           `insert into public.games (user_id, category, user_avg_rating, cpu_avg_rating, series_result, ${cols.join(", ")})

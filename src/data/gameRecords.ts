@@ -1,13 +1,14 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { cleanFillerName, isFiller, trimFillers } from "@/domain/pvp/fillers";
 import type { GameRecord, NewGameRecord } from "@/domain/gameRecord";
+import { postAsUser } from "./getAccessToken";
 
 export type SaveResult = { ok: true; id: string } | { ok: false; error: string };
 
-export async function saveGameRecord(client: SupabaseClient, record: NewGameRecord): Promise<SaveResult> {
-  const { data, error } = await client.from("games").insert(record).select("id").single();
-  if (error || !data) return { ok: false, error: error?.message ?? "No data returned" };
-  return { ok: true, id: data.id };
+/** Saves a finished CPU game; the server checks it (src/app/api/games) and owns its rating columns. */
+export async function saveGameRecord(record: NewGameRecord): Promise<SaveResult> {
+  const res = await postAsUser<{ id: string }>("/api/games", record);
+  return res.ok ? { ok: true, id: res.id } : { ok: false, error: res.error };
 }
 
 /** Fetch a single game by ID (for share pages). */

@@ -63,7 +63,12 @@ drop policy if exists "Players read own matches" on public.matches;
 create policy "Players read own matches"
   on public.matches for select
   to authenticated
-  using (auth.uid() = host_id or auth.uid() = guest_id or auth.uid() = invitee_id or status = 'waiting');
+  using (
+    auth.uid() = host_id or auth.uid() = guest_id or auth.uid() = invitee_id
+    -- The open-games list. A waiting private match is only its host's and invitee's;
+    -- joining one by code or link goes through peek_match.
+    or (status = 'waiting' and visibility = 'public')
+  );
 
 -- The seed that makes a match's pool and dice. Server only.
 create table if not exists public.match_secrets (

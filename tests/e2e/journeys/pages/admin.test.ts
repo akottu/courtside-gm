@@ -10,7 +10,7 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { localProfileNamed } from "../../../helpers/localSupabase";
+import { localProfileNamed, uniqueTag } from "../../../helpers/localSupabase";
 import { appUrl, assertNoPageErrors, signedInPage, useBrowser } from "../../../helpers/journey";
 import { makeAdmin, playerId, removeAdmin, savedGameOf, uniqueName, visitorOn } from "../../../helpers/journeyPages";
 
@@ -18,7 +18,7 @@ const browser = useBrowser();
 
 /** Runs `body` on a page signed in as a new admin; the admin row is removed afterwards. */
 async function asAdmin(path: string, body: (jp: Awaited<ReturnType<typeof signedInPage>>) => Promise<void>) {
-  const jp = await signedInPage(browser(), "Admin GM");
+  const jp = await signedInPage(browser(), `${uniqueTag()} Admin GM`);
   await makeAdmin(playerId(jp));
   try {
     await jp.page.goto(appUrl(path));
@@ -60,7 +60,7 @@ test("/admin/activity shows an admin the game a player just saved", async () => 
 });
 
 test("/admin/activity refuses a player once they're removed from the admins", async () => {
-  const jp = await signedInPage(browser(), "Former Admin");
+  const jp = await signedInPage(browser(), `${uniqueTag()} Former Admin`);
   await makeAdmin(playerId(jp));
   try {
     await jp.page.goto(appUrl("/admin/activity"));
@@ -100,7 +100,7 @@ for (const [path, reportText] of [
   test(`${path} refuses a signed-in player who isn't an admin`, async () => {
     const name = uniqueName("Hidden GM");
     if (path === "/admin/activity") await savedGameOf(await localProfileNamed(name));
-    const jp = await signedInPage(browser(), "Not Admin");
+    const jp = await signedInPage(browser(), `${uniqueTag()} Not Admin`);
     await jp.page.goto(appUrl(path));
     await jp.page.getByText("Not an admin.").waitFor();
     assert.equal(await jp.page.getByText(reportText ?? name).count(), 0);

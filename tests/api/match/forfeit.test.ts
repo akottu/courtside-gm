@@ -93,11 +93,20 @@ describe('POST /api/match { op: "forfeit" }', { concurrency: true }, () => {
     assert.deepEqual([await ratingsOf(host.id), await ratingsOf(guest)], [[], []]);
   });
 
-  test("a player who still owes their own move can't claim (400), however long it's been", async () => {
+  test("when neither has moved for 72 hours, the first player back claims the win", async () => {
     const host = await newSignedInPlayer();
     const guest = await opponentNamed("Guest");
-    // Neither has bid: the host owes a move too.
-    const match = await activeMatch(host.id, guest, { last_move_at: agoIso(FORFEIT_AFTER_MS * 2) });
+    // Neither has bid: both owe a move.
+    const match = await activeMatch(host.id, guest, { last_move_at: agoIso(FORFEIT_AFTER_MS + MINUTE) });
+    const res = await forfeit({ id: match.id }, host);
+    assert.equal(res.status, 200);
+    assert.deepEqual(result(await storedMatch(match.id)), { status: "forfeit", winner_id: host.id, version: 2 });
+  });
+
+  test("when neither has moved, nobody can claim before 72 hours (400)", async () => {
+    const host = await newSignedInPlayer();
+    const guest = await opponentNamed("Guest");
+    const match = await activeMatch(host.id, guest, { last_move_at: agoIso(FORFEIT_AFTER_MS - MINUTE) });
     assert.deepEqual(await errorOf(await forfeit({ id: match.id }, host)), TOO_SOON);
     assert.equal((await storedMatch(match.id)).status, "active");
   });

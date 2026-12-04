@@ -19,7 +19,7 @@ import type { Locator } from "playwright";
 import { getPool } from "@/domain/players/pools";
 import { POOL_GROUPS } from "@/domain/players/poolGroups";
 import { poolDisplayInfo } from "@/domain/progression/poolUnlocks";
-import { useLocalStack } from "../../../helpers/localSupabase";
+import { useLocalStack, uniqueTag } from "../../../helpers/localSupabase";
 import { appUrl, assertNoPageErrors, signedInPage, useBrowser, type JourneyPage } from "../../../helpers/journey";
 import { playerId, setProfile, textOf, visitorOn } from "../../../helpers/journeyPages";
 
@@ -145,7 +145,7 @@ const BOUGHT_NAME = poolDisplayInfo(BOUGHT).name;
  * offers two pools before any search.
  */
 async function pickerPlayer() {
-  const jp = await signedInPage(browser(), "Picker GM");
+  const jp = await signedInPage(browser(), `${uniqueTag()} Picker GM`);
   await setProfile(playerId(jp), { purchased_pools: [BOUGHT] });
   return jp;
 }

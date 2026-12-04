@@ -88,7 +88,6 @@ export default function GameSaveIndicator(props: GameSaveIndicatorProps) {
     setMessage(null);
     const payload = payloadRef.current;
     const result = await saveGameRecord(
-      supabase,
       buildGameRecord({
         userId,
         category: payload.category,

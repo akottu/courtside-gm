@@ -10,6 +10,8 @@
  * people had already played before this came in were kept open for them.
  */
 
+import { FAMILY_POOLS } from "@/domain/players/families";
+
 export const MODE_UNLOCK_GAMES = 5;
 
 export interface ModeUnlock {
@@ -62,6 +64,13 @@ export const MODE_UNLOCKS: ModeUnlock[] = [
 
 const BY_ID = new Map(MODE_UNLOCKS.map((m) => [m.id, m]));
 export const modeUnlock = (id: string) => BY_ID.get(id);
+/**
+ * A pool always played in one mode opens that mode for anyone: family pools
+ * (brothers, fathers and sons) are drafted as package deals.
+ */
+export function poolOpensMode(mode: string, category: string | null): boolean {
+  return mode === "package-deal" && category !== null && FAMILY_POOLS.has(category);
+}
 /** The purchased_cosmetics item for owning a mode. */
 export const modeItem = (id: string) => `mode:${id}`;
 

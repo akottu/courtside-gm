@@ -18,7 +18,7 @@ import { FAMILY_POOLS } from "@/domain/players/families";
 import { MODE_UNLOCK_GAMES, modeItem, modeUnlock } from "@/domain/progression/modeUnlocks";
 import { appUrl, assertNoPageErrors, signedInPage, useBrowser, type JourneyPage } from "../../../helpers/journey";
 import { playerId, savedGameOf, setProfile, textOf, visitorOn } from "../../../helpers/journeyPages";
-import { useLocalStack } from "../../../helpers/localSupabase";
+import { useLocalStack, uniqueTag } from "../../../helpers/localSupabase";
 
 const browser = useBrowser();
 const BLACKTOP = modeUnlock("blacktop")!;
@@ -62,7 +62,7 @@ async function gateText(jp: JourneyPage): Promise<string> {
 const board = (jp: JourneyPage) => jp.page.getByRole("heading", { name: "Your roster" });
 
 test("a signed-in player one Standard game short sees Blacktop's gate: their progress, the way to open it, and no game", async () => {
-  const jp = await signedInPage(browser(), "Gated GM");
+  const jp = await signedInPage(browser(), `${uniqueTag()} Gated GM`);
   const id = playerId(jp);
   for (let i = 0; i < MODE_UNLOCK_GAMES - 1; i++) await savedGameOf(id);
   const { coins } = await profileOf(id);
@@ -88,7 +88,7 @@ test("a signed-in player one Standard game short sees Blacktop's gate: their pro
 });
 
 test(`a signed-in player with ${MODE_UNLOCK_GAMES} Standard games saved finds Blacktop open: the draft starts`, async () => {
-  const jp = await signedInPage(browser(), "Played GM");
+  const jp = await signedInPage(browser(), `${uniqueTag()} Played GM`);
   const id = playerId(jp);
   for (let i = 0; i < MODE_UNLOCK_GAMES; i++) await savedGameOf(id);
   await jp.page.goto(appUrl("/blacktop?category=modern-day"));
@@ -100,7 +100,7 @@ test(`a signed-in player with ${MODE_UNLOCK_GAMES} Standard games saved finds Bl
 });
 
 test("a signed-in player with the coins unlocks Blacktop on its gate: the price comes off and the draft starts", async () => {
-  const jp = await signedInPage(browser(), "Buyer GM");
+  const jp = await signedInPage(browser(), `${uniqueTag()} Buyer GM`);
   const id = playerId(jp);
   await setProfile(id, { coins: BLACKTOP.cost + 50 });
   await jp.page.goto(appUrl("/blacktop?category=modern-day"));
@@ -117,7 +117,7 @@ test("a signed-in player with the coins unlocks Blacktop on its gate: the price 
 });
 
 test("when the coins were spent elsewhere before the click, the gate shows the refusal and Blacktop stays locked", async () => {
-  const jp = await signedInPage(browser(), "Spent GM");
+  const jp = await signedInPage(browser(), `${uniqueTag()} Spent GM`);
   const id = playerId(jp);
   await setProfile(id, { coins: BLACKTOP.cost });
   await jp.page.goto(appUrl("/blacktop?category=modern-day"));
@@ -147,7 +147,7 @@ test("a visitor can try Blacktop, locked for a new account: the draft starts wit
 });
 
 test("an unknown pool in the URL doesn't get a signed-in player past Blacktop's gate", async () => {
-  const jp = await signedInPage(browser(), "Unknown Pool GM");
+  const jp = await signedInPage(browser(), `${uniqueTag()} Unknown Pool GM`);
   await jp.page.goto(appUrl("/blacktop?category=no-such-pool"));
   await gateText(jp);
   assert.equal(await board(jp).count(), 0);
@@ -158,7 +158,7 @@ test("an unknown pool in the URL doesn't get a signed-in player past Blacktop's 
 test("a family pool, always drafted in pairs, opens Package Deal for a signed-in player who hasn't opened it", async () => {
   const family = Array.from(FAMILY_POOLS)[0];
   assert.ok(family, "there are no family pools");
-  const jp = await signedInPage(browser(), "Family GM");
+  const jp = await signedInPage(browser(), `${uniqueTag()} Family GM`);
   await jp.page.goto(appUrl(`/package-deal?category=${family}`));
   await board(jp).waitFor();
   assert.match(await textOf(jp), /Package Deal · /);
@@ -171,7 +171,7 @@ for (const { path, id } of GATED) {
   const m = modeUnlock(id)!;
   const after = modeUnlock(m.after!)!;
   test(`${path} shows a new signed-in player ${m.name}'s gate, opening from ${after.name}`, async () => {
-    const jp = await signedInPage(browser(), "New GM");
+    const jp = await signedInPage(browser(), `${uniqueTag()} New GM`);
     await jp.page.goto(appUrl(path));
     const text = await gateText(jp);
     await jp.page.getByRole("heading", { level: 1, name: m.name, exact: true }).waitFor();

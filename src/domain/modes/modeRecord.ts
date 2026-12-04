@@ -8,22 +8,26 @@ import type { HistoryEntry } from "@/domain/draft/draft";
 import { serializeDraftHistory, type SavedSeriesGame } from "@/domain/gameRecord";
 import type { RosterEntry } from "@/domain/types";
 
-export type GameMode =
-  | "blacktop"
-  | "full-gm"
-  | "gauntlet"
-  | "playoff-run"
-  | "career"
-  | "mystery"
-  | "deficit"
-  | "nomination"
-  | "sunk-cost"
-  | "xfactor"
-  | "second-price"
-  | "sealed-list"
-  | "package-deal"
-  | "falling-price"
-  | "downhill";
+/** The alternative modes a game against the CPU is saved in (games.mode; a Standard game is "cpu"). */
+export const SAVED_GAME_MODES = [
+  "blacktop",
+  "full-gm",
+  "gauntlet",
+  "playoff-run",
+  "career",
+  "mystery",
+  "deficit",
+  "nomination",
+  "sunk-cost",
+  "xfactor",
+  "second-price",
+  "sealed-list",
+  "package-deal",
+  "falling-price",
+  "downhill",
+] as const;
+
+export type GameMode = (typeof SAVED_GAME_MODES)[number];
 
 /** Minimal roster slot that any mode can produce. */
 export interface ModeRosterSlot {

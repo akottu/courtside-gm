@@ -4,7 +4,9 @@
  * visibility and mode.
  *
  * Readers (db/DESIGN.md): its two players, its invitee, and any signed-in
- * player while it's `waiting` (the open-games list). Visitors use peek_match.
+ * player while a public one is `waiting` (the open-games list). A waiting
+ * private match is only its host's and invitee's (decided 2026-12-03): joining
+ * one by its code or link goes through peek_match, as visitors do.
  */
 import { after, before, describe, test } from "node:test";
 import assert from "node:assert/strict";
@@ -41,11 +43,22 @@ describe("matches/matches", () => {
     assert.equal(rows.length, 1);
   });
 
-  test("any signed-in player reads a waiting match (the open-games list)", async () => {
+  test("any signed-in player reads a waiting public match (the open-games list)", async () => {
     const m = await newMatch(db, { status: "waiting", guest: null, visibility: "public" });
     const stranger = await newPlayer(db);
     const rows = await rowsAs(db, { as: "player", userId: stranger }, READ_MATCH, [m.id]);
     assert.equal(rows.length, 1);
+  });
+
+  test("the host and the invited player read a waiting private match, join code included", async () => {
+    const invitee = await newPlayer(db);
+    const m = await newMatch(db, { status: "waiting", guest: null, visibility: "private", invitee });
+    for (const userId of [m.host, invitee]) {
+      const rows = await rowsAs(db, { as: "player", userId }, "select id, code from public.matches where id = $1", [
+        m.id,
+      ]);
+      assert.deepEqual(rows, [{ id: m.id, code: m.code }], userId === m.host ? "host" : "invitee");
+    }
   });
 
   // ── Sad path: allowed input, not allowed action ──────────────────────────────
@@ -57,6 +70,21 @@ describe("matches/matches", () => {
       assert.deepEqual(await rowsAs(db, { as: "player", userId: stranger }, READ_MATCH, [m.id]), []);
     });
   }
+
+  test("a signed-in player outside a waiting private match can't read it or its join code", async () => {
+    const invitee = await newPlayer(db);
+    const m = await newMatch(db, { status: "waiting", guest: null, visibility: "private", invitee });
+    const stranger = await newPlayer(db);
+    assert.deepEqual(
+      await rowsAs(db, { as: "player", userId: stranger }, "select id, code from public.matches where id = $1", [m.id]),
+      [],
+    );
+    assert.deepEqual(
+      await rowsAs(db, { as: "player", userId: stranger }, "select id from public.matches where code = $1", [m.code]),
+      [],
+      "nor find it by its code",
+    );
+  });
 
   test("a visitor reads no match at all, not even a waiting public one", async () => {
     const waiting = await newMatch(db, { status: "waiting", guest: null, visibility: "public" });

@@ -12,7 +12,7 @@ import assert from "node:assert/strict";
 import type { Browser, Locator } from "playwright";
 import { allPoolIds, poolName } from "@/domain/players/pools";
 import { assertNoPageErrors, signedInPage, visitorPage, type JourneyPage } from "./journey";
-import { useLocalStack } from "./localSupabase";
+import { uniqueTag, useLocalStack } from "./localSupabase";
 import { openModes } from "./modes";
 
 /** Longest one game may take, first screen to result (Full GM drafts 26 players at ~2 s each). */
@@ -226,7 +226,7 @@ export async function playSignedIn(
   savedText: RegExp,
   openMode?: string,
 ): Promise<SignedInGame> {
-  const jp = await signedInPage(browser, `${label} GM`);
+  const jp = await signedInPage(browser, `${uniqueTag()} ${label} GM`);
   const player = jp.player!;
   if (openMode) await openModes(player.id, openMode);
   const coinsBefore = await coinsOf(player.id);

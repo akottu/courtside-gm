@@ -133,18 +133,15 @@ describe('POST /api/match { op: "quick" }', { concurrency: true }, () => {
     assert.ok(isValidPoolId(mine.category), `${mine.category} is a real pool`);
   });
 
-  test(
-    "a player who hasn't opened the mode still joins the oldest open game of it",
-    { todo: "violations.md: Only the host needs the unlocks" },
-    async () => {
-      const game = await openGame({ format: "live", mode: "second-price" }, MINUTE);
-      const me = await player();
-      const res = await quick({ format: "live", mode: "second-price" }, me);
-      assert.equal(res.status, 200);
-      assert.deepEqual(await res.json(), { id: game.id, joined: true });
-      assert.equal((await storedMatch(game.id)).guest_id, me.id);
-    },
-  );
+  test("a player who hasn't opened the mode still joins the oldest open game of it", async () => {
+    await noOpenPublicGames("second-price", "live");
+    const game = await openGame({ format: "live", mode: "second-price" }, MINUTE);
+    const me = await player();
+    const res = await quick({ format: "live", mode: "second-price" }, me);
+    assert.equal(res.status, 200);
+    assert.deepEqual(await res.json(), { id: game.id, joined: true });
+    assert.equal((await storedMatch(game.id)).guest_id, me.id);
+  });
 
   // ── Sad path: valid request, not allowed or nothing to join ─────────────────
 

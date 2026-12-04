@@ -50,18 +50,17 @@ create index if not exists games_mode_user_idx on public.games (mode, user_id);
 create index if not exists games_challenge_week_idx on public.games (challenge_week, user_id) where challenge_week is not null;
 
 alter table public.games enable row level security;
+-- Read by anyone; written only by the server (POST /api/games checks the mode is
+-- open and keeps the rating columns for itself; head-to-head and group games are
+-- saved by their engines).
 revoke all on public.games from anon, authenticated;
 grant select on public.games to anon, authenticated;
-grant insert on public.games to authenticated;
 
 drop policy if exists "Anyone can read games" on public.games;
 create policy "Anyone can read games"
   on public.games for select
   using (true);
 drop policy if exists "Users can insert own games" on public.games;
-create policy "Users can insert own games"
-  on public.games for insert
-  with check (auth.uid() = user_id);
 
 -- Classic leaderboard: net wins against the CPU, at least p_min_games.
 create or replace function public.get_leaderboard(p_min_games integer default 5, p_limit integer default 10)

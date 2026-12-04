@@ -7,6 +7,7 @@ import Icon, { EmojiIcon } from "@/components/ui/Icon";
 import { PoolLabel } from "@/components/ui/TeamBadge";
 import { btnOutline } from "@/components/ui";
 import { useAuth } from "@/hooks/AuthContext";
+import { useMounted } from "@/hooks/useMounted";
 import { useModeWeekCard } from "@/hooks/useModeOfTheWeek";
 import { CPU_TIER_COLORS, DIFFICULTY_LABELS } from "@/domain/cpu/cpu";
 import { MODE_CATALOG } from "@/domain/modes/catalog";
@@ -34,6 +35,8 @@ export default function ModeOfTheWeekCard({ expanded, onToggle }: { expanded: bo
   const { enabled, loading, user, signInWithGoogle, displayName, avatarUrl } = useAuth();
   const [tab, setTab] = useState<"this" | "last">("this");
   const { now, week, today, shown, rows, failed, mine } = useModeWeekCard(tab);
+  // The time left waits for the browser: the cached page may be from an earlier hour.
+  const mounted = useMounted();
   // Closing the standings brings the card back to this week.
   useEffect(() => {
     if (!expanded) setTab("this");
@@ -80,7 +83,7 @@ export default function ModeOfTheWeekCard({ expanded, onToggle }: { expanded: bo
             </>
           ) : (
             <>
-              <Icon name="schedule" /> {timeLeft(week.endsAt, now)}
+              <Icon name="schedule" /> {mounted ? timeLeft(week.endsAt, now) : null}
             </>
           )}
         </span>
