@@ -32,7 +32,8 @@ export async function generateMetadata({ searchParams }: { searchParams: Search 
   const description = "A blind-bid NBA draft: $25, five legends, then a 7-game series. Think you can beat this lineup?";
   const image = `/share/og?${q.toString()}`;
   return {
-    title,
+    // Each title already names the site; the root template would add " | Courtside GM" again.
+    title: { absolute: title },
     description,
     openGraph: { title, description, images: [{ url: image, width: 1200, height: 630 }] },
     twitter: { card: "summary_large_image", title, description, images: [image] },

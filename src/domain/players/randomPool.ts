@@ -22,9 +22,12 @@ export function viablePools(minPlayers = 10): string[] {
   return pools;
 }
 
-/** Pick a random pool ID. Uses Math.random (not seeded RNG) for true randomness. */
-export function pickRandomPool(minPlayers = 10): string {
-  const pools = viablePools(minPlayers);
+/**
+ * Pick a random pool ID, from those `canPlay` allows (default: all). Uses Math.random
+ * (not seeded RNG) for true randomness.
+ */
+export function pickRandomPool(minPlayers = 10, canPlay: (poolId: string) => boolean = () => true): string {
+  const pools = viablePools(minPlayers).filter(canPlay);
   if (pools.length === 0) return DEFAULT_POOL;
   return pools[Math.floor(Math.random() * pools.length)];
 }

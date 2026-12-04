@@ -21,6 +21,9 @@ import {
 } from "@/domain/pvp/groupGauntlet";
 import { gameMode, isGameMode } from "@/domain/modes/modes";
 import { pickRandomPool } from "@/domain/players/randomPool";
+import { isPoolUnlocked } from "@/domain/progression/poolUnlocks";
+import { useCoins } from "@/hooks/useCoins";
+import { useWins } from "@/hooks/useWins";
 import PlayerSearch from "@/components/social/PlayerSearch";
 import { useProfileSummary } from "@/hooks/usePublicProfile";
 
@@ -84,6 +87,8 @@ export default function CustomGameSetup({ aside }: { aside?: React.ReactNode } =
   const router = useRouter();
   const params = useSearchParams();
   const { loading, user, signInWithGoogle } = useAuth();
+  const { wins } = useWins();
+  const { purchasedPools, unlockedPools } = useCoins();
   const [saved] = useState(load);
   const savedMode =
     (saved.mode && isGroupChoice(saved.mode)) || (isGameMode(saved.mode) && gameMode(saved.mode).available)
@@ -176,6 +181,9 @@ export default function CustomGameSetup({ aside }: { aside?: React.ReactNode } =
     }
   }
 
+  // A random pool is one this player can play (the server refuses the others).
+  const canPlay = (poolId: string) => isPoolUnlocked(poolId, wins, purchasedPools, unlockedPools);
+
   async function create() {
     setError(null);
     if (!isGroup && opponent === "player" && !target) {
@@ -186,7 +194,7 @@ export default function CustomGameSetup({ aside }: { aside?: React.ReactNode } =
 
     // vs CPU: the single-player screen for the mode, with your pool and tier.
     if (vsCpu && def) {
-      router.push(cpuRoute(def.id, pool ?? pickRandomPool(def.poolSize), difficulty));
+      router.push(cpuRoute(def.id, pool ?? pickRandomPool(def.poolSize, canPlay), difficulty));
       return;
     }
 
@@ -197,7 +205,7 @@ export default function CustomGameSetup({ aside }: { aside?: React.ReactNode } =
           mode: isGauntlet ? "gauntlet" : "sealed-list",
           hours: isGauntlet ? gauntletHours : undefined,
           // Gauntlet with no pool picked: a random pool each round.
-          category: isGauntlet ? pool : (pool ?? pickRandomPool(groupSize * 5)),
+          category: isGauntlet ? pool : (pool ?? pickRandomPool(groupSize * 5, canPlay)),
           size: groupSize,
           visibility: "private",
           format,

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import type { MatchRow, SealedBid } from "@/domain/pvp/pvp";
+import { isUuid } from "@/domain/ids";
 import { supabase } from "@/data/supabase";
 
 export type MatchActionBody =
@@ -72,6 +73,13 @@ export function useMatch(id: string | null, userId: string | null) {
 
   const refresh = useCallback(async () => {
     if (!supabase || !id || !userId) return;
+    // A link that isn't a match id (cut short, mistyped) is simply not found.
+    if (!isUuid(id)) {
+      setLoading(false);
+      setError("not_found");
+      setMatch(null);
+      return;
+    }
     const res = await supabase.from("matches").select("*").eq("id", id).maybeSingle();
     const err = res.error;
     let data = res.data;

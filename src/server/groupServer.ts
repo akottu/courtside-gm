@@ -5,6 +5,7 @@
  */
 import "server-only";
 import { groupPlaceCoins } from "@/domain/progression/coins";
+import { isUuid } from "@/domain/ids";
 import { HttpError } from "./apiServer";
 import { cpuSeatTier, CPU_TIER_IDS, type CpuDifficulty, type CpuTier } from "@/domain/cpu/cpu";
 import type { GroupState } from "@/domain/pvp/groupDraft";
@@ -73,7 +74,7 @@ export const cpuSeatUuid = (userId: string) =>
 export const isCpuSeat = (userId: string) => userId.startsWith("cpu-");
 
 export async function loadGroup(db: SupabaseClient, id: string) {
-  if (typeof id !== "string" || id.length > 64) throw new HttpError(400, "Bad match id.");
+  if (!isUuid(id)) throw new HttpError(400, "Bad match id.");
   const { data, error } = await db.from("group_matches").select("*").eq("id", id).maybeSingle();
   if (error) throw new HttpError(500, error.message);
   if (!data) throw new HttpError(404, "Match not found.");

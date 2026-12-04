@@ -1,6 +1,6 @@
 "use client";
 
-import { HomeSeedProvider } from "./HomeSeed";
+import { HomeBuiltAtProvider, HomeSeedProvider } from "./HomeSeed";
 import type { HomeSeed } from "@/data/homeLoaders";
 import Link from "next/link";
 import DailyThemeCard from "@/components/progression/DailyThemeCard";
@@ -35,7 +35,14 @@ const STEPS = [
  * online, today's challenges, and every mode. Anything waiting on you sits
  * on top.
  */
-export default function HomePage({ seed = null }: { seed?: HomeSeed | null }) {
+export default function HomePage({
+  seed = null,
+  builtAt = null,
+}: {
+  seed?: HomeSeed | null;
+  /** When the server built this page (ms): the cards' "today" until the browser takes over. */
+  builtAt?: number | null;
+}) {
   const { user, loading } = useAuth();
   const { moves, online } = useYourMoves();
   // Two cards a row: side by side, a row's two standings open and close together so their rows line up.
@@ -51,94 +58,96 @@ export default function HomePage({ seed = null }: { seed?: HomeSeed | null }) {
 
   return (
     <HomeSeedProvider value={seed}>
-      <OnboardingOverlay />
-      <PageMain className="gap-7 pt-7">
-        {!loading && !user ? (
-          <section className="flex flex-col gap-4">
-            <h1 className="text-[34px] font-extrabold leading-tight tracking-tight text-white sm:text-[44px]">
-              Draft your squad.
-              <br />
-              <span className="text-brand-500">Outsmart the market.</span>
+      <HomeBuiltAtProvider value={builtAt}>
+        <OnboardingOverlay />
+        <PageMain className="gap-7 pt-7">
+          {!loading && !user ? (
+            <section className="flex flex-col gap-4">
+              <h1 className="text-[34px] font-extrabold leading-tight tracking-tight text-white sm:text-[44px]">
+                Draft your squad.
+                <br />
+                <span className="text-brand-500">Outsmart the market.</span>
+              </h1>
+              <p className="max-w-[60ch] text-base text-neutral-300">
+                Blind-bid on NBA legends with a ${STARTING_BUDGET} budget, build a {ROSTER_SIZE}-man roster, then sim a
+                best-of-{SERIES_GAMES} series. A draft takes about five minutes.
+              </p>
+              <ol className="grid gap-2.5 sm:grid-cols-3">
+                {STEPS.map(([title, text], i) => (
+                  <li key={title} className="rounded-2xl border border-neutral-800 bg-surface px-4 py-3">
+                    <p className="text-sm font-bold text-white">
+                      <span className="font-mono text-brand-400">{i + 1}</span> · {title}
+                    </p>
+                    <p className="mt-0.5 text-[13px] text-neutral-400">{text}</p>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          ) : (
+            <h1 className="text-2xl font-extrabold tracking-tight text-white sm:text-[28px]">
+              Draft your squad. <span className="text-brand-500">Outsmart the market.</span>
             </h1>
-            <p className="max-w-[60ch] text-base text-neutral-300">
-              Blind-bid on NBA legends with a ${STARTING_BUDGET} budget, build a {ROSTER_SIZE}-man roster, then sim a
-              best-of-{SERIES_GAMES} series. A draft takes about five minutes.
-            </p>
-            <ol className="grid gap-2.5 sm:grid-cols-3">
-              {STEPS.map(([title, text], i) => (
-                <li key={title} className="rounded-2xl border border-neutral-800 bg-surface px-4 py-3">
-                  <p className="text-sm font-bold text-white">
-                    <span className="font-mono text-brand-400">{i + 1}</span> · {title}
-                  </p>
-                  <p className="mt-0.5 text-[13px] text-neutral-400">{text}</p>
-                </li>
-              ))}
-            </ol>
-          </section>
-        ) : (
-          <h1 className="text-2xl font-extrabold tracking-tight text-white sm:text-[28px]">
-            Draft your squad. <span className="text-brand-500">Outsmart the market.</span>
-          </h1>
-        )}
+          )}
 
-        <YourMoveCard moves={moves} />
+          <YourMoveCard moves={moves} />
 
-        <div className="flex flex-col gap-7">
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-stretch">
-            <div className="flex min-w-0 lg:flex-[1.45]">
-              <PlayCard />
+          <div className="flex flex-col gap-7">
+            <div className="flex flex-col gap-4 lg:flex-row lg:items-stretch">
+              <div className="flex min-w-0 lg:flex-[1.45]">
+                <PlayCard />
+              </div>
+              <div className="flex min-w-0 lg:flex-1">
+                <OnlineNowCard urgent={online} />
+              </div>
             </div>
-            <div className="flex min-w-0 lg:flex-1">
-              <OnlineNowCard urgent={online} />
-            </div>
-          </div>
 
-          {/* Featured GM and the daily poll: under Play on a phone, moved above it on a wide
+            {/* Featured GM and the daily poll: under Play on a phone, moved above it on a wide
               screen with CSS order (rendered once, so each loads its data once). */}
-          <div className="grid grid-cols-1 gap-4 md:order-first md:grid-cols-2">
-            <GmOfTheDay />
-            <DailyPoll />
+            <div className="grid grid-cols-1 gap-4 md:order-first md:grid-cols-2">
+              <GmOfTheDay />
+              <DailyPoll />
+            </div>
           </div>
-        </div>
 
-        <section aria-labelledby="today-h" className="flex flex-col gap-3">
-          <h2 id="today-h" className="sr-only">
-            Today
-          </h2>
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-y-2.5">
-            <DailyThemeCard expanded={open.daily} onToggle={() => toggleStandings("daily")} />
-            <WeeklyChallenge expanded={open.weekly} onToggle={() => toggleStandings("weekly")} />
-          </div>
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-y-2.5">
-            <ModeOfTheWeekCard expanded={open.mode} onToggle={() => toggleStandings("mode")} />
-            <FranchiseCard expanded={open.franchise} onToggle={() => toggleStandings("franchise")} />
-          </div>
-          <TodaysPuzzles />
-          <StreakAndMissions />
-        </section>
+          <section aria-labelledby="today-h" className="flex flex-col gap-3">
+            <h2 id="today-h" className="sr-only">
+              Today
+            </h2>
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-y-2.5">
+              <DailyThemeCard expanded={open.daily} onToggle={() => toggleStandings("daily")} />
+              <WeeklyChallenge expanded={open.weekly} onToggle={() => toggleStandings("weekly")} />
+            </div>
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-y-2.5">
+              <ModeOfTheWeekCard expanded={open.mode} onToggle={() => toggleStandings("mode")} />
+              <FranchiseCard expanded={open.franchise} onToggle={() => toggleStandings("franchise")} />
+            </div>
+            <TodaysPuzzles />
+            <StreakAndMissions />
+          </section>
 
-        <footer className="flex flex-wrap items-center justify-between gap-3 text-[13px] text-neutral-400">
-          <nav aria-label="About" className="flex flex-wrap items-center gap-x-4 gap-y-1 font-semibold">
-            <Link href="/how-to-play" className="transition hover:text-brand-400">
-              How to play
-            </Link>
-            <Link href="/pools" className="transition hover:text-brand-400">
-              Player pools
-            </Link>
-            <Link href="/privacy" className="transition hover:text-brand-400">
-              Privacy
-            </Link>
-            <Link href="/terms" className="transition hover:text-brand-400">
-              Terms
-            </Link>
-          </nav>
-          <span className="flex items-center gap-2">
-            <MuteButton />
-            <DevNotesLink />
-          </span>
-        </footer>
-      </PageMain>
-      <GlobalChat />
+          <footer className="flex flex-wrap items-center justify-between gap-3 text-[13px] text-neutral-400">
+            <nav aria-label="About" className="flex flex-wrap items-center gap-x-4 gap-y-1 font-semibold">
+              <Link href="/how-to-play" className="transition hover:text-brand-400">
+                How to play
+              </Link>
+              <Link href="/pools" className="transition hover:text-brand-400">
+                Player pools
+              </Link>
+              <Link href="/privacy" className="transition hover:text-brand-400">
+                Privacy
+              </Link>
+              <Link href="/terms" className="transition hover:text-brand-400">
+                Terms
+              </Link>
+            </nav>
+            <span className="flex items-center gap-2">
+              <MuteButton />
+              <DevNotesLink />
+            </span>
+          </footer>
+        </PageMain>
+        <GlobalChat />
+      </HomeBuiltAtProvider>
     </HomeSeedProvider>
   );
 }

@@ -42,16 +42,33 @@ test("/ shows a signed-in player their own missions", async () => {
   await jp.context.close();
 });
 
-test("/ built in an earlier hour than the browser opens it takes over without an error", async () => {
-  // Starting state: the cached page was built now; the browser's clock is an hour on.
+/** The Eastern day of a moment ("2026-12-03"). */
+const easternDay = (t: Date) => t.toLocaleDateString("en-CA", { timeZone: "America/New_York" });
+const HOUR = 60 * 60 * 1000;
+
+/** Opens / with the browser's clock `ahead` ms past the server's (the cached page was built now). */
+async function homeOpenedLater(ahead: number, what: string) {
   const jp = await visitorPage(browser());
-  await jp.page.clock.install({ time: new Date(Date.now() + 60 * 60 * 1000) });
+  await jp.page.clock.install({ time: new Date(Date.now() + ahead) });
   await jp.page.goto(appUrl("/"));
   await jp.page.getByRole("heading", { level: 1, name: /Draft your squad\.\s*Outsmart the market\./ }).waitFor();
   await jp.page.waitForLoadState("networkidle");
-  assertNoPageErrors(jp, "home page an hour after it was built");
+  assertNoPageErrors(jp, what);
   await jp.context.close();
-});
+}
+
+test(
+  "/ built in an earlier hour of the same day than the browser opens it takes over without an error",
+  {
+    skip:
+      easternDay(new Date(Date.now() + HOUR)) !== easternDay(new Date()) &&
+      "an hour from now is tomorrow: that's the next test",
+  },
+  () => homeOpenedLater(HOUR, "home page an hour after it was built"),
+);
+
+test("/ built on an earlier day than the browser opens it takes over without an error", () =>
+  homeOpenedLater(24 * HOUR, "home page a day after it was built"));
 
 test("/share shows a shared result: the score, the pool, the opponent and the lineup", async () => {
   const lineup = PLAYERS.slice(0, 5);
@@ -62,7 +79,7 @@ test("/share shows a shared result: the score, the pool, the opponent and the li
   const text = await textOf(jp, "main");
   assert.match(text, new RegExp(`${categoryName("modern-day")} · vs CPU`, "i"));
   for (const p of lineup) assert.ok(text.includes(p.name.split(" ").slice(-1)[0]), `lineup shows ${p.name}`);
-  assert.match(await jp.page.title(), /Won 4-1 vs CPU on Courtside GM/);
+  assert.equal(await jp.page.title(), "Won 4-1 vs CPU on Courtside GM");
   await jp.page.getByRole("heading", { name: "Think you can beat that?" }).waitFor();
   assertNoPageErrors(jp, "/share");
   await jp.context.close();
@@ -77,16 +94,12 @@ test("/share with made-up player ids and no kind shows the plain invite, with no
   await jp.context.close();
 });
 
-test(
-  "/share with no result to show has the site's name as its title, once",
-  { todo: "violations.md: /share's plain title reads 'Courtside GM | Courtside GM'" },
-  async () => {
-    const jp = await visitorOn(browser(), "/share?k=nonsense");
-    await jp.page.getByRole("heading", { name: "Think you can beat that?" }).waitFor();
-    assert.equal(await jp.page.title(), "Courtside GM");
-    await jp.context.close();
-  },
-);
+test("/share with no result to show has the site's name as its title, once", async () => {
+  const jp = await visitorOn(browser(), "/share?k=nonsense");
+  await jp.page.getByRole("heading", { name: "Think you can beat that?" }).waitFor();
+  assert.equal(await jp.page.title(), "Courtside GM");
+  await jp.context.close();
+});
 
 test("/share with made-up player ids in a result leaves them out of the lineup", async () => {
   const real = PLAYERS[0];

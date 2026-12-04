@@ -54,20 +54,14 @@ test("/game/<unknown id> says the game isn't found", async () => {
   await jp.context.close();
 });
 
-test(
-  "/game/<malformed id> says the game isn't found, not that the connection failed",
-  { todo: "violations.md: a malformed /game/<id> reads as a connection failure" },
-  async () => {
-    const jp = await visitorPage(browser());
-    // Today the database refuses "not-a-uuid" as a uuid, and the page shows
-    // "Couldn't load this game · Check your connection" instead.
-    jp.page.setDefaultTimeout(15_000);
-    await jp.page.goto(appUrl("/game/not-a-uuid"));
-    await jp.page.getByRole("heading", { name: "Game not found" }).waitFor();
-    assertNoPageErrors(jp, "/game/<malformed>");
-    await jp.context.close();
-  },
-);
+test("/game/<malformed id> says the game isn't found, not that the connection failed", async () => {
+  const jp = await visitorPage(browser());
+  jp.page.setDefaultTimeout(15_000);
+  await jp.page.goto(appUrl("/game/not-a-uuid"));
+  await jp.page.getByRole("heading", { name: "Game not found" }).waitFor();
+  assertNoPageErrors(jp, "/game/<malformed>");
+  await jp.context.close();
+});
 
 test("/challenge/<id> shows a visitor who challenged them, their result, and Accept Challenge", async () => {
   const creator = uniqueName("Challenger GM");

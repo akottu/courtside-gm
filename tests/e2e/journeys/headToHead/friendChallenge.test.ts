@@ -149,25 +149,21 @@ test("a friend who opens a broken invite link (cut short) is told the match isn'
   await friend.jp.context.close();
 });
 
-test(
-  "a broken invite link explains the match may be cancelled or between others, not the database's error",
-  { todo: "violations.md: a malformed /match or /group link shows the database's error" },
-  async () => {
-    const host = await newGm(browser());
-    const friend = await newGm(browser());
-    const id = await createFriendMatch(host, "Round by round");
-    try {
-      // Action: the link missing its last character.
-      await friend.jp.page.goto(appUrl(`/match/${id.slice(0, -1)}`));
+test("a broken invite link explains the match may be cancelled or between others, not the database's error", async () => {
+  const host = await newGm(browser());
+  const friend = await newGm(browser());
+  const id = await createFriendMatch(host, "Round by round");
+  try {
+    // Action: the link missing its last character.
+    await friend.jp.page.goto(appUrl(`/match/${id.slice(0, -1)}`));
 
-      // Ending state: the usual explanation, and nothing from the database.
-      await friend.jp.page.getByRole("heading", { level: 1, name: "Match not found" }).waitFor();
-      const text = await friend.jp.page.locator("main").innerText();
-      assert.doesNotMatch(text, /invalid input syntax|uuid/i);
-      assert.match(text, /It may have been cancelled, or it's between two other players\./);
-    } finally {
-      await host.jp.context.close();
-      await friend.jp.context.close();
-    }
-  },
-);
+    // Ending state: the usual explanation, and nothing from the database.
+    await friend.jp.page.getByRole("heading", { level: 1, name: "Match not found" }).waitFor();
+    const text = await friend.jp.page.locator("main").innerText();
+    assert.doesNotMatch(text, /invalid input syntax|uuid/i);
+    assert.match(text, /It may have been cancelled, or it's between two other players\./);
+  } finally {
+    await host.jp.context.close();
+    await friend.jp.context.close();
+  }
+});

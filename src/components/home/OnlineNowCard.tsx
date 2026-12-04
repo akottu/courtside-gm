@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useMemo } from "react";
+import { useHomeNow } from "./HomeSeed";
 import { HOSTABLE_POLL_MODES, LOBBY_POLL_MODES, pollDay, pollFor } from "@/domain/progression/dailyPoll";
 import { setupHref } from "@/data/lastSetup";
 import Icon, { EmojiIcon } from "@/components/ui/Icon";
@@ -97,7 +98,8 @@ export default function OnlineNowCard({ urgent = 0 }: { urgent?: number }) {
   // opponent (one in today's poll modes first: the bots keep one open), with
   // "Start a game" in any empty spot. If neither poll mode can be played
   // online yet, a spot offers it against the CPU.
-  const poll = useMemo(() => pollFor(pollDay()), []);
+  const day = pollDay(useHomeNow());
+  const poll = useMemo(() => pollFor(day), [day]);
   const inPoll = (mode: string) => (poll.options as readonly string[]).includes(mode);
   const pollOnline = poll.options.some((m) => HOSTABLE_POLL_MODES.includes(m) || LOBBY_POLL_MODES.includes(m));
   const duels = (games ?? [])

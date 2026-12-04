@@ -20,7 +20,7 @@ import {
   getPoolCondition,
   POOL_CONDITIONS,
 } from "@/domain/progression/poolUnlocks";
-import { isValidPoolId, poolHasPlayer, poolSize } from "@/domain/players/pools";
+import { isValidPoolId, poolHasPlayer, poolSize, searchText } from "@/domain/players/pools";
 import PoolPlayersSheet from "@/components/draft/PoolPlayersSheet";
 import { POOL_GROUPS } from "@/domain/players/poolGroups";
 import { usePoolUnlockSync } from "@/hooks/usePoolUnlockSync";
@@ -292,6 +292,7 @@ export default function CpuPage() {
   const [search, setSearch] = useState("");
   const [lastPlayed, setLastPlayed] = useState<string | null>(null);
   const [purchasing, setPurchasing] = useState(false);
+  const [purchaseError, setPurchaseError] = useState<string | null>(null);
   const { user } = useAuth();
   const { wins } = useWins();
   const { coins, purchasedPools, unlockedPools, refresh: refreshCoins } = useCoins();
@@ -349,10 +350,11 @@ export default function CpuPage() {
   async function handlePurchase(poolId: string) {
     if (!supabase || !user || purchasing) return;
     setPurchasing(true);
+    setPurchaseError(null);
     const res = await postAsUser("/api/purchase", { kind: "pool", id: poolId });
-    if (res.ok) {
-      refreshCoins();
-    }
+    // Either way the balance may have moved (a refusal means it was spent elsewhere).
+    refreshCoins();
+    if (!res.ok) setPurchaseError(res.error);
     setPurchasing(false);
   }
 
@@ -388,7 +390,7 @@ export default function CpuPage() {
   }, [user, daily?.theme.id]);
 
   // Search filtering
-  const searchLower = search.toLowerCase().trim();
+  const searchLower = searchText(search);
   const filteredCategories = useMemo(() => {
     if (!searchLower) return POOL_CATEGORIES;
     return POOL_CATEGORIES.map((cat) => ({
@@ -396,8 +398,8 @@ export default function CpuPage() {
       pools: cat.pools.filter((poolId) => {
         const info = poolDisplayInfo(poolId);
         return (
-          info.name.toLowerCase().includes(searchLower) ||
-          (info.description?.toLowerCase().includes(searchLower) ?? false) ||
+          searchText(info.name).includes(searchLower) ||
+          (info.description !== undefined && searchText(info.description).includes(searchLower)) ||
           poolId.includes(searchLower) ||
           poolHasPlayer(poolId, searchLower)
         );
@@ -652,6 +654,11 @@ export default function CpuPage() {
                   </button>
                 ))}
               </div>
+            )}
+            {purchaseError && (
+              <p role="alert" className="text-sm text-red-400">
+                {purchaseError}
+              </p>
             )}
             {shownGroups.map((cat) => (
               <div key={cat.label} className="flex flex-col gap-2">

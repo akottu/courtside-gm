@@ -115,24 +115,20 @@ test("/play/cpu: punctuation is searched as text: a pattern like .* matches noth
   await jp.context.close();
 });
 
-test(
-  "/play/cpu: a phone keyboard's curly apostrophe (De’Aaron) finds the same pools as a straight one",
-  { todo: "violations.md: pool search doesn't match a curly apostrophe" },
-  async () => {
-    const jp = await visitorOn(browser(), "/play/cpu");
-    try {
-      const section = await searchCpu(jp, "De'Aaron");
-      const straight = await tileNames(section);
-      assert.ok(straight.length > 0, "starting state: the straight apostrophe finds pools");
+test("/play/cpu: a phone keyboard's curly apostrophe (De’Aaron) finds the same pools as a straight one", async () => {
+  const jp = await visitorOn(browser(), "/play/cpu");
+  try {
+    const section = await searchCpu(jp, "De'Aaron");
+    const straight = await tileNames(section);
+    assert.ok(straight.length > 0, "starting state: the straight apostrophe finds pools");
 
-      await section.getByRole("searchbox", { name: "Search pools or players" }).fill("De’Aaron");
+    await section.getByRole("searchbox", { name: "Search pools or players" }).fill("De’Aaron");
 
-      assert.deepEqual(await tileNames(section), straight);
-    } finally {
-      await jp.context.close();
-    }
-  },
-);
+    assert.deepEqual(await tileNames(section), straight);
+  } finally {
+    await jp.context.close();
+  }
+});
 
 // ── Custom Game's pool picker (/play/friends) ───────────────────────────────
 

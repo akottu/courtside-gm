@@ -9,6 +9,7 @@ import { btnOutline } from "@/components/ui";
 import { useAuth } from "@/hooks/AuthContext";
 import { useMounted } from "@/hooks/useMounted";
 import { useModeWeekCard } from "@/hooks/useModeOfTheWeek";
+import { useHomeNow } from "@/components/home/HomeSeed";
 import { CPU_TIER_COLORS, DIFFICULTY_LABELS } from "@/domain/cpu/cpu";
 import { MODE_CATALOG } from "@/domain/modes/catalog";
 import { MODE_WEEK_PRIZES } from "@/domain/progression/coins";
@@ -34,7 +35,7 @@ const btnMode =
 export default function ModeOfTheWeekCard({ expanded, onToggle }: { expanded: boolean; onToggle: () => void }) {
   const { enabled, loading, user, signInWithGoogle, displayName, avatarUrl } = useAuth();
   const [tab, setTab] = useState<"this" | "last">("this");
-  const { now, week, today, shown, rows, failed, mine } = useModeWeekCard(tab);
+  const { now, week, today, shown, rows, failed, mine } = useModeWeekCard(tab, useHomeNow());
   // The time left waits for the browser: the cached page may be from an earlier hour.
   const mounted = useMounted();
   // Closing the standings brings the card back to this week.

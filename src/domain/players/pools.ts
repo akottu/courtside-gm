@@ -3,6 +3,7 @@
  * Each pool file is an array of self-contained PoolEntry objects.
  * Players with the same playerId are deduplicated during draft draw.
  */
+import playersData from "@/content/players.json";
 import { CATEGORIES } from "./categories";
 import { drawFromPool } from "./categories";
 import { THEMES } from "@/domain/progression/dailyThemes";
@@ -122,6 +123,20 @@ export function getPool(poolId: string): Player[] {
 }
 
 /**
+ * The players with these ids, as the pool has them (the version a draw from it gets),
+ * in the order given. An id the pool doesn't have falls back to players.json; an id
+ * found in neither is left out. Used to rebuild a stored draft pool (Beat my lineup).
+ */
+export function playersByIds(poolId: string, ids: readonly number[]): Player[] {
+  const inPool = new Map(getPool(poolId).map((p) => [p.id, p]));
+  const everyone = new Map((playersData as Player[]).map((p) => [p.id, p]));
+  return ids.flatMap((id) => {
+    const p = inPool.get(id) ?? everyone.get(id);
+    return p ? [p] : [];
+  });
+}
+
+/**
  * Get the raw pool entries (before dedup) — useful when you need multi-version data.
  */
 export function getPoolEntries(poolId: string): PoolEntry[] {
@@ -148,10 +163,21 @@ export function poolSize(poolId: string): number {
 /** The shortest search that also looks through players' names (shorter ones match too much). */
 export const PLAYER_SEARCH_MIN = 3;
 
+/**
+ * Text as search compares it: lowercase, trimmed, curly apostrophes (’ ‘, what phone
+ * keyboards type) made straight. Use it on both the search and what it's matched against.
+ */
+export function searchText(s: string): string {
+  return s
+    .toLowerCase()
+    .trim()
+    .replace(/[\u2018\u2019]/g, "'");
+}
+
 /** Whether a player whose name contains the search (any case) is in the pool. */
 export function poolHasPlayer(poolId: string, search: string): boolean {
-  const q = search.toLowerCase().trim();
+  const q = searchText(search);
   if (q.length < PLAYER_SEARCH_MIN) return false;
   const ids = poolId === "legends" ? LEGENDS_POOLS : [poolId];
-  return ids.some((id) => poolEntries(id).some((e) => e.name.toLowerCase().includes(q)));
+  return ids.some((id) => poolEntries(id).some((e) => searchText(e.name).includes(q)));
 }

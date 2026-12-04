@@ -21,7 +21,7 @@ import Coins from "@/components/ui/Coins";
 import { fetchChallengeStandings, type ChallengeStandingRow } from "@/data/gameRecords";
 import { isSupabaseConfigured, supabase } from "@/data/supabase";
 import { readCached, useIsoLayoutEffect, writeCached } from "@/hooks/useCachedState";
-import { useHomeSeed } from "@/components/home/HomeSeed";
+import { useHomeNow, useHomeSeed } from "@/components/home/HomeSeed";
 
 // Standings are live: everyone can see where they stand and keep trying.
 const REFRESH_MS = 20_000;
@@ -48,8 +48,9 @@ export default function WeeklyChallenge({
   // Each week's standings, kept so flipping tabs doesn't blank the card.
   // The home page arrives with this week's standings filled in (src/data/homeLoaders).
   const seed = useHomeSeed();
+  const homeNow = useHomeNow();
   const [boards, setBoards] = useState<Partial<Record<Tab, ChallengeStandingRow[]>>>(() =>
-    seed?.weekly && seed.weekly.week === currentChallenge(new Date()).week ? { this: seed.weekly.rows } : {},
+    seed?.weekly && seed.weekly.week === currentChallenge(homeNow).week ? { this: seed.weekly.rows } : {},
   );
   const rows = boards[tab] ?? null;
   const [failed, setFailed] = useState(false);
@@ -60,7 +61,8 @@ export default function WeeklyChallenge({
   useEffect(() => {
     if (!expanded) setTab("this");
   }, [expanded]);
-  const [now, setNow] = useState(() => new Date());
+  // Starts at the home page's "now" (when it was built), so the first render matches it.
+  const [now, setNow] = useState(homeNow);
   // The time left waits for the browser: the cached page may be from an earlier hour.
   const mounted = useMounted();
 
@@ -70,6 +72,7 @@ export default function WeeklyChallenge({
 
   // Ticks the countdown, and rolls the card over to the new week on Sunday.
   useEffect(() => {
+    setNow(new Date());
     const t = setInterval(() => setNow(new Date()), 60_000);
     return () => clearInterval(t);
   }, []);

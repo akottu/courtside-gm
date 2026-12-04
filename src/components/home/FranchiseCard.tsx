@@ -9,7 +9,7 @@ import { useFranchiseTable } from "@/hooks/useFranchiseTable";
 import { useMounted } from "@/hooks/useMounted";
 import { FRANCHISE_PLAYOFF_TEAMS, franchiseMonth, monthEnd, monthName, previousMonth } from "@/domain/modes/franchise";
 import { FranchiseLastMonth, FranchiseRankings } from "./FranchiseStandings";
-import { useHomeSeed } from "./HomeSeed";
+import { useHomeNow, useHomeSeed } from "./HomeSeed";
 import UnrankedRow from "@/components/progression/UnrankedRow";
 
 /**
@@ -20,7 +20,7 @@ import UnrankedRow from "@/components/progression/UnrankedRow";
  */
 export default function FranchiseCard({ expanded, onToggle }: { expanded: boolean; onToggle: () => void }) {
   const { user, displayName, avatarUrl } = useAuth();
-  const month = franchiseMonth();
+  const month = franchiseMonth(useHomeNow());
   const [tab, setTab] = useState<"this" | "last">("this");
   // Closing the standings brings the card back to this month.
   useEffect(() => {
