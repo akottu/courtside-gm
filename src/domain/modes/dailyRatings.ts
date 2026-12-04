@@ -7,7 +7,13 @@
 import type { PuzzleResult } from "./perfectPuzzles";
 
 /** The rated daily puzzles, by the format of the rating they move. */
-export const DAILY_RATED_FORMATS = ["beat-the-number", "starting-grid", "connections", "higher-lower"] as const;
+export const DAILY_RATED_FORMATS = [
+  "beat-the-number",
+  "starting-grid",
+  "connections",
+  "higher-lower",
+  "rescue-job",
+] as const;
 export type DailyRatedFormat = (typeof DAILY_RATED_FORMATS)[number];
 
 /** A day's puzzle in the shared puzzle ratings table: "connections:2026-12-03". */
@@ -42,6 +48,9 @@ export const HL_DRAW_STREAK = 5;
 export function higherLowerResult(streak: number): PuzzleResult {
   return streak >= HL_WIN_STREAK ? 1 : streak >= HL_DRAW_STREAK ? 0.5 : 0;
 }
+
+/** Rescue Job: win the series and you win; lose it and you lose. */
+export const rescueResult = (won: boolean): PuzzleResult => (won ? 1 : 0);
 
 /** "Win", "Draw" or "Loss". */
 export const resultWord = (r: PuzzleResult) => (r === 1 ? "Win" : r === 0.5 ? "Draw" : "Loss");

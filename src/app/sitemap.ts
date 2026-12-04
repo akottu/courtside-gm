@@ -44,6 +44,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       "grid",
       "connections",
       "playoff-run",
+      "beat-the-number",
+      "rescue-job",
       "the-cut",
       "career",
     ].map((m) => page(`/${m}`, 0.7)),

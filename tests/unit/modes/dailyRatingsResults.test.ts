@@ -1,5 +1,6 @@
 // What counts as a win, a draw or a loss against a day's puzzle (beatResult,
-// gridResult, connectionsResult, higherLowerResult, dailyRatedId, resultWord;
+// gridResult, connectionsResult, higherLowerResult, rescueResult, dailyRatedId,
+// resultWord;
 // src/domain/modes/dailyRatings.ts).
 import assert from "node:assert/strict";
 import { test } from "node:test";
@@ -9,6 +10,7 @@ import {
   dailyRatedId,
   gridResult,
   higherLowerResult,
+  rescueResult,
   resultWord,
 } from "@/domain/modes/dailyRatings";
 
@@ -37,6 +39,10 @@ test("Connections: solved with 0-1 mistakes wins, with 2-3 draws", () => {
 
 test("Higher or Lower: 10 in a row wins, 5 to 9 draws, under 5 loses", () => {
   assert.deepEqual([25, 10, 9, 5, 4, 0].map(higherLowerResult), [1, 1, 0.5, 0.5, 0, 0]);
+});
+
+test("Rescue Job: winning the series wins, losing it loses (no draws)", () => {
+  assert.deepEqual([rescueResult(true), rescueResult(false)], [1, 0]);
 });
 
 test("a day's puzzle id and the result words", () => {

@@ -39,8 +39,8 @@ describe("games/savedModes", () => {
    * Every rated board but Standard, the puzzles and the solo ratings is saved
    * under its own id. A puzzle is never a game: its attempts go to
    * puzzle_attempts (db/schema/03-ratings.sql). The solo ratings are kept
-   * under other names: solo Gauntlet's rounds are 'gauntlet' games, and Beat
-   * the Number's tries are beat_number_results.
+   * under other names: solo Gauntlet's rounds are 'gauntlet' games, Beat the
+   * Number's tries are beat_number_results and Rescue Job's rescue_job_results.
    */
   const PUZZLES: string[] = [...PUZZLE_RATED_MODES, ...SOLO_RATED_MODES].map((m) => m.id);
   const RATED = RATING_BOARDS.map((b) => b.id).filter((id) => id !== "standard" && !PUZZLES.includes(id));

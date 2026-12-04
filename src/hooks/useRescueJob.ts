@@ -1,0 +1,126 @@
+"use client";
+
+import { useEffect, useMemo, useRef, useState } from "react";
+import { fetchRescueBoard, submitRescue, type RescueBoardRow } from "@/data/rescueJob";
+import { supabase } from "@/data/supabase";
+import type { DraftState } from "@/domain/draft/draft";
+import { dailyPuzzleId, isDailyPuzzleId, isPuzzleId } from "@/domain/modes/puzzleIds";
+import {
+  makeRescuePuzzle,
+  rescueAdvance,
+  rescueBid,
+  rescueMoves,
+  rescueReplay,
+  rescueSeries,
+  rescueTeamScore,
+  RESCUE_PASS,
+  type RescueMove,
+} from "@/domain/modes/rescueJob";
+import { currentDay } from "@/domain/progression/missions";
+import { useAuth } from "./AuthContext";
+import { readCached, writeCached } from "./useCachedState";
+import type { RatedAttemptState } from "./useDailyRating";
+import { useModeDraft, type DraftSteps } from "./useModeDraft";
+
+export type { RescueBoardRow };
+
+/**
+ * A Rescue Job: today's (no id) or a practice one. The draft runs on the
+ * shared draft screen, every step seeded by the puzzle (so the server can
+ * replay it). For today's: the try is sent once the draft is done (the first
+ * one counts), remembered in this browser so coming back shows it, and the
+ * day's board.
+ */
+export function useRescueJob(practiceId: string | null) {
+  const { user } = useAuth();
+  const day = currentDay();
+  const id = practiceId && isPuzzleId(practiceId, day) ? practiceId : dailyPuzzleId(day);
+  const daily = isDailyPuzzleId(id);
+  const puzzle = useMemo(() => makeRescuePuzzle(id), [id]);
+  const steps = useMemo<DraftSteps>(
+    () => ({
+      act: (d, action) => {
+        const move: RescueMove = action.passed
+          ? RESCUE_PASS
+          : Math.max(0, Math.min(Math.round(action.amount), Math.max(0, d.userBudget)));
+        return rescueBid(puzzle, d, move) ?? d;
+      },
+      advance: (d) => rescueAdvance(puzzle, d),
+    }),
+    [puzzle],
+  );
+  const { draft, setDraft, bid, pass, place } = useModeDraft(null, steps);
+  const cacheKey = `rescue:${id}`;
+
+  // A fresh draft, or today's finished one if this browser played it already.
+  useEffect(() => {
+    const saved = daily ? readCached<RescueMove[]>(cacheKey) : null;
+    setDraft((saved && rescueReplay(puzzle, saved)) || puzzle.start);
+  }, [puzzle, daily, cacheKey, setDraft]);
+
+  const done = draft?.phase === "done";
+  const series = useMemo(() => (draft && done ? rescueSeries(puzzle, draft) : null), [draft, done, puzzle]);
+  const scores = useMemo(
+    () =>
+      draft && done
+        ? { user: rescueTeamScore(draft.userRoster, puzzle.pool), cpu: rescueTeamScore(draft.cpuRoster, puzzle.pool) }
+        : null,
+    [draft, done, puzzle],
+  );
+
+  const [counted, setCounted] = useState<boolean | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  // Today's try as a rated game against the day's rescue (win the series and you win).
+  const [rating, setRating] = useState<RatedAttemptState>({ status: "idle" });
+  const [boardTick, setBoardTick] = useState(0);
+  const sentFor = useRef<string | null>(null);
+
+  // Today's try goes to the server once, when the draft ends.
+  useEffect(() => {
+    if (!daily || !done || !draft || sentFor.current === id) return;
+    sentFor.current = id;
+    const moves = rescueMoves(draft);
+    writeCached(cacheKey, moves);
+    if (!user) return;
+    setRating({ status: "sending" });
+    void submitRescue(day, moves).then((sent) => {
+      if (sent.ok) {
+        setCounted(sent.counted);
+        setRating(sent.rating ? { status: "done", outcome: sent.rating } : { status: "failed", error: "not rated" });
+      } else {
+        setError(sent.error);
+        setRating({ status: "failed", error: sent.error });
+      }
+      setBoardTick((t) => t + 1);
+    });
+  }, [daily, done, draft, id, cacheKey, user, day]);
+
+  const [board, setBoard] = useState<RescueBoardRow[] | null>(null);
+  useEffect(() => {
+    if (!daily || !supabase) return;
+    let active = true;
+    void fetchRescueBoard(supabase, day).then((r) => {
+      if (active) setBoard(r.ok ? r.rows : []);
+    });
+    return () => {
+      active = false;
+    };
+  }, [daily, day, boardTick]);
+
+  return {
+    puzzle,
+    daily,
+    day,
+    draft: draft as DraftState | null,
+    bid,
+    pass,
+    place,
+    series,
+    scores,
+    counted,
+    error,
+    rating,
+    board,
+    signedIn: !!user,
+  };
+}

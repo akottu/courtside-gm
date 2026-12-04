@@ -18,6 +18,7 @@ import { simulateSeries, type SeriesResult } from "@/domain/simulation/simulatio
 import type { Player, Roster } from "@/domain/types";
 import { lineup } from "./packageDeal";
 import { playerDirectory } from "./startingGrid";
+import { dailyPuzzleId, isPuzzleId, practicePuzzleId } from "./puzzleIds";
 import { costOf, perfectRoster, perfectScore, pricePool, type PricedPlayer } from "./perfectTeam";
 
 export const BTN_ROSTER = 5;
@@ -44,23 +45,10 @@ export interface BeatPuzzle {
   parPicks: PricedPlayer[];
 }
 
-const DATE = /^\d{4}-\d{2}-\d{2}$/;
-const PRACTICE = /^[a-z0-9]{6,16}$/;
-
-export const dailyBeatId = (day: string) => `d~${day}`;
-/** A fresh practice puzzle's id, from a random number the caller supplies. */
-export const practiceBeatId = (r: number) =>
-  `x~${Math.floor(r * 36 ** 8)
-    .toString(36)
-    .padStart(8, "0")}`;
-
-/** Whether an id is a puzzle: today's or an earlier day's (never a future one), or a practice one. */
-export function isBeatId(id: string, today: string): boolean {
-  const [kind, tail, extra] = id.split("~");
-  if (extra !== undefined || !tail) return false;
-  if (kind === "d") return DATE.test(tail) && tail <= today;
-  return kind === "x" && PRACTICE.test(tail);
-}
+/** A day's puzzle, a practice one, and whether an id is one (src/domain/modes/puzzleIds). */
+export const dailyBeatId = dailyPuzzleId;
+export const practiceBeatId = practicePuzzleId;
+export const isBeatId = isPuzzleId;
 
 /** The series these picks play against the target: the puzzle's own dice, whoever is playing. */
 export function beatSeries(puzzle: Pick<BeatPuzzle, "id" | "pool" | "target">, picks: PricedPlayer[]): SeriesResult {

@@ -81,6 +81,7 @@ Who writes, in the tables below: **Server** = API routes and server modules with
 | `puzzle_attempts` | A player's rated attempt at a puzzle (the first only): picks, score, result, rating change. PK (`user_id`, `puzzle_id`); FK `user_id` → `profiles` (cascade) | Server, through `record_puzzle_attempt()` | Server only |
 | `higher_lower_runs` | Higher or Lower's finished runs: streak, seed, whether it was the day's run (one counted a player a day). FK `user_id` → `profiles` (cascade) | Server (`/api/higher-lower`, replaying the guesses) | Everyone (the best-streak board) |
 | `beat_number_results` | Beat the Number: each player's one try at a day's puzzle (picks, cost, won, series, par). PK (`day`, `user_id`); FK `user_id` → `profiles` (cascade) | Server (`/api/beat-the-number`, replaying the picks) | Everyone, through `get_beat_number_board()` |
+| `rescue_job_results` | Rescue Job: each player's one try at a day's rescue (their bids, won, series, team scores). PK (`day`, `user_id`); FK `user_id` → `profiles` (cascade) | Server (`/api/rescue-job`, replaying the bids) | Everyone, through `get_rescue_job_board()` |
 
 ### 04 Matches (head-to-head)
 
@@ -160,6 +161,7 @@ Server writes (`src/server/franchiseServer.ts`, `/api/franchise`); everyone read
 | `get_challenge_leaderboard(week, limit)` | Best weekly-challenge run per player (capped at 200), with the final team score (chemistry in) | Everyone |
 | `get_mode_week_leaderboard(week, limit)` | A Mode of the Week's board: each player's best day (capped at 200), by wins, then series margin, then final team score, with days played | Everyone |
 | `get_beat_number_board(day, limit)` | A day's Beat the Number tries: winners by least spent, then the losses (capped at 200) | Everyone |
+| `get_rescue_job_board(day, limit)` | A day's Rescue Job tries: wins first, then by team score (capped at 200) | Everyone |
 | `get_player_title_stats(user_id)` | Stats behind a GM title | Server |
 | `bump_rating(user, format, change, won)` | Change a player's rating in one statement | Server |
 | `bump_cpu_rating(mode, tier, change, won)` | Change a CPU level's rating in one statement | Server |

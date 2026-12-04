@@ -44,7 +44,11 @@ after(async () => {
   for (const id of hosts) await closeOpenMatchesOf(id);
 });
 
-/** Starting state: no waiting public game of this mode and pace for anyone to join. */
+/**
+ * Starting state: no waiting public game of this mode and pace for anyone to join.
+ * The AI GMs open public lobbies when the app's bot tick runs (a browser journey run
+ * calls it), so a test that expects nothing to join clears its own mode and pace first.
+ */
 async function noOpenPublicGames(mode: string, format: string) {
   const { error } = await useLocalStack()
     .admin.from("matches")
@@ -94,6 +98,7 @@ describe('POST /api/match { op: "quick" }', { concurrency: true }, () => {
   // ── Happy path ──────────────────────────────────────────────────────────────
 
   test("with open games of the mode and pace, the player joins the oldest one", async () => {
+    await noOpenPublicGames("sunk-cost", "live");
     const newer = await openGame({ format: "live", mode: "sunk-cost" }, 2 * MINUTE);
     const oldest = await openGame({ format: "live", mode: "sunk-cost" }, 5 * MINUTE);
     const me = await player("sunk-cost");
@@ -109,6 +114,7 @@ describe('POST /api/match { op: "quick" }', { concurrency: true }, () => {
   });
 
   test("with no open game of the mode and pace, the player opens a public one in a random pool, with their shot clock", async () => {
+    await noOpenPublicGames("nomination", "live");
     const me = await player("nomination");
     const res = await quick({ format: "live", mode: "nomination", shotClock: 12 }, me);
     assert.equal(res.status, 200);
@@ -143,6 +149,7 @@ describe('POST /api/match { op: "quick" }', { concurrency: true }, () => {
   // ── Sad path: valid request, not allowed or nothing to join ─────────────────
 
   test("with no open game to join, a player who hasn't opened the mode is refused (403) and opens nothing", async () => {
+    await noOpenPublicGames("downhill", "rounds");
     const me = await player("sunk-cost"); // another mode open doesn't open this one
     assert.deepEqual(await errorOf(await quick({ format: "rounds", mode: "downhill" }, me)), {
       status: 403,
@@ -152,6 +159,7 @@ describe('POST /api/match { op: "quick" }', { concurrency: true }, () => {
   });
 
   test("a player's own open game isn't joined: they open another", async () => {
+    await noOpenPublicGames("deficit", "live");
     const me = await player("deficit");
     const mine = await waitingMatch(me.id, {
       visibility: "public",
@@ -170,6 +178,7 @@ describe('POST /api/match { op: "quick" }', { concurrency: true }, () => {
   });
 
   test("a private open game of the mode and pace isn't joined: the player opens a public one", async () => {
+    await noOpenPublicGames("nomination", "rounds");
     const hidden = await openGame({ format: "rounds", mode: "nomination", visibility: "private" }, MINUTE);
     const me = await player("nomination");
     const body = (await (await quick({ format: "rounds", mode: "nomination" }, me)).json()) as { joined: boolean };
@@ -182,6 +191,7 @@ describe('POST /api/match { op: "quick" }', { concurrency: true }, () => {
   });
 
   test("an open game of another mode isn't joined: the player opens one of their own mode", async () => {
+    await noOpenPublicGames("blacktop", "rounds");
     const other = await openGame({ format: "rounds", mode: "standard" }, MINUTE);
     const me = await player("blacktop");
     const body = (await (await quick({ format: "rounds", mode: "blacktop" }, me)).json()) as { joined: boolean };
@@ -194,6 +204,7 @@ describe('POST /api/match { op: "quick" }', { concurrency: true }, () => {
   });
 
   test("a live game that has sat in the lobby past 15 minutes isn't joined: the player opens their own", async () => {
+    await noOpenPublicGames("full-gm", "live");
     const stale = await openGame({ format: "live", mode: "full-gm" }, LIVE_LOBBY_MS + MINUTE);
     const me = await player("full-gm");
     const body = (await (await quick({ format: "live", mode: "full-gm" }, me)).json()) as { joined: boolean };
@@ -203,6 +214,7 @@ describe('POST /api/match { op: "quick" }', { concurrency: true }, () => {
   });
 
   test("when someone else fills the open game first, the player opens their own instead", async () => {
+    await noOpenPublicGames("xfactor", "live");
     const game = await openGame({ format: "live", mode: "xfactor" }, MINUTE);
     const rival = await opponentNamed("Rival");
     const me = await player("xfactor");
@@ -223,8 +235,6 @@ describe('POST /api/match { op: "quick" }', { concurrency: true }, () => {
   test("a player with 20 games open can't open another (400)", async () => {
     const me = await player("deficit");
     await manyMatches(me.id, 20, "active");
-    // No open Deficit game to join: the AI GMs open public lobbies when the app's bot
-    // tick runs (a browser journey run calls it), and a joinable one would be joined.
     await noOpenPublicGames("deficit", "rounds");
     assert.deepEqual(await errorOf(await quick({ format: "rounds", mode: "deficit" }, me)), {
       status: 400,
@@ -243,6 +253,7 @@ describe('POST /api/match { op: "quick" }', { concurrency: true }, () => {
   // ── Invalid input ───────────────────────────────────────────────────────────
 
   test("a shot clock that isn't one of the choices is dropped: the game gets the default", async () => {
+    await noOpenPublicGames("mystery", "live");
     const me = await player("mystery");
     for (const shotClock of [99, "24", -12, null]) {
       assert.equal((await quick({ format: "live", mode: "mystery", shotClock }, me)).status, 200);
@@ -260,6 +271,7 @@ describe('POST /api/match { op: "quick" }', { concurrency: true }, () => {
   });
 
   test("a pace that isn't live is played round by round", async () => {
+    await noOpenPublicGames("sunk-cost", "rounds");
     const me = await player("sunk-cost");
     for (const format of ["sealed", "LIVE", 7]) {
       assert.equal((await quick({ format, mode: "sunk-cost" }, me)).status, 200);
