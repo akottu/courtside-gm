@@ -17,6 +17,7 @@ import { playGroupFinish } from "@/domain/pvp/groupRoundRobin";
 import {
   groupModeOf,
   groupSeedOf as seedOf,
+  isSealedGroupMode,
   isCpuSeat,
   settleGroup,
   writeGroup as write,
@@ -38,9 +39,10 @@ export async function rateGroup(
   results: GroupResults,
   cpuIds: Set<string> = new Set(),
 ): Promise<void> {
-  const sealedList = groupModeOf(match) === "sealed-list";
+  const mode = groupModeOf(match);
+  const roundRobin = isSealedGroupMode(mode);
   // A round robin's places already break ties (point differential); a bracket's are by round.
-  const fine = sealedList ? { place: results.place } : bracketPlaces(results);
+  const fine = roundRobin ? { place: results.place } : bracketPlaces(results);
   await settleGroup(
     db,
     match,
@@ -52,8 +54,13 @@ export async function rateGroup(
       cpuControlled: cpuIds.has(s.userId) && !isCpuSeat(s.userId),
     })),
     {
-      ratingKey: sealedList ? GROUP_RATING_KEYS.sealed : GROUP_RATING_KEYS.playoff,
-      label: sealedList ? "Sealed List" : "Playoff Run",
+      ratingKey:
+        mode === "read-the-room"
+          ? GROUP_RATING_KEYS.room
+          : mode === "sealed-list"
+            ? GROUP_RATING_KEYS.sealed
+            : GROUP_RATING_KEYS.playoff,
+      label: mode === "read-the-room" ? "Read the Room" : mode === "sealed-list" ? "Sealed List" : "Playoff Run",
       winnerName: final.seats[results.champion]?.name ?? "Someone",
     },
   );

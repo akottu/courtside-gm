@@ -11,7 +11,7 @@ const s = freshDraft("cmo");
 // ── Happy ───────────────────────────────────────────────────────────
 
 test("a named mode the brain knows is played as that mode", () => {
-  for (const mode of ["deficit", "falling-price", "sealed-list", "sunk-cost"])
+  for (const mode of ["deficit", "falling-price", "sealed-list", "sunk-cost", "open-book"])
     assert.equal(cpuModeOf({ ...s, mode }), mode);
 });
 
@@ -23,6 +23,7 @@ test("without a name, the draft's own rules and flags say which mode it is", () 
     [{ allPay: true }, "sunk-cost"],
     [{ secondPrice: true }, "second-price"],
     [{ downhill: { user: null, cpu: null } }, "downhill"],
+    [{ steal: { left: { user: 2, cpu: 2 }, offer: null, last: null } }, "steal"],
     [{ nomination: { next: "cpu", by: null, hold: [] } }, "nomination"],
     [{ xfactor: { traits: {} } }, "xfactor"],
   ];

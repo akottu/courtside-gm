@@ -14,7 +14,12 @@ import { RATING_K, expectedScore } from "./rating";
  */
 export const GROUP_K = RATING_K;
 
-export const GROUP_RATING_KEYS = { playoff: "playoff-run", gauntlet: "gauntlet", sealed: "sealed-list" } as const;
+export const GROUP_RATING_KEYS = {
+  playoff: "playoff-run",
+  gauntlet: "gauntlet",
+  sealed: "sealed-list",
+  room: "read-the-room",
+} as const;
 
 /** Real accounts only: not CPU seats or guests. */
 export const isRatedId = (id: string) => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id);

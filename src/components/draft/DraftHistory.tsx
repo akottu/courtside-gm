@@ -55,6 +55,15 @@ function outcome(entry: HistoryEntry, opp: string, self: string): { short: strin
       cls: `font-semibold ${won ? "text-green-400" : "text-red-400"}`,
     };
   }
+  // Steal: the side that lost him took him afterwards, so he ended up with them.
+  if (entry.stolen) {
+    const mine = entry.stolen.by === "user";
+    return {
+      short: "✋",
+      long: `✋ Stolen → ${mine ? self : opp}`,
+      cls: `font-semibold ${mine ? "text-green-400" : "text-red-400"}`,
+    };
+  }
   if (entry.tie) return { short: "↩", long: "↩ Re-queued", cls: "text-yellow-500" };
   if (entry.winner === "user")
     return {

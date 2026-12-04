@@ -2,7 +2,7 @@
 -- its coins, purchases, unlocks, streak and email setting through it from now on.
 --
 -- Run BEFORE the deploy: the new code calls it. It changes nothing the old code uses.
--- 2026-12-04-4-public-reads.sql then runs after the deploy.
+-- 2026-12-04-5-public-reads.sql then runs after the deploy.
 
 begin;
 

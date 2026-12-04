@@ -37,6 +37,21 @@ export const MODE_WEEK_MODES: GameMode[] = [
   "falling-price",
 ];
 
+/**
+ * Modes that join the rotation from a week on. A week's mode is picked from
+ * the list as it stood that week, so adding modes never changes a week that
+ * has started (or one already played). `from` must be a Thursday still to
+ * come when the change ships.
+ */
+export const MODE_WEEK_JOINERS: { from: string; modes: GameMode[] }[] = [
+  { from: "2026-12-17", modes: ["open-book", "luxury-tax", "steal", "bidding-war"] },
+];
+
+/** The rotation as it stands in the week starting on this Thursday ("2026-12-17"). */
+export function modeWeekRotation(weekId: string): GameMode[] {
+  return [...MODE_WEEK_MODES, ...MODE_WEEK_JOINERS.filter((j) => j.from <= weekId).flatMap((j) => j.modes)];
+}
+
 export interface ModeWeek {
   /** The Thursday it starts, Eastern ("2026-12-03"). */
   id: string;
@@ -65,7 +80,8 @@ function weekOf(thursdayUtc: number): ModeWeek {
   const id = dateOf(t);
   // Weeks since 1970 (a Thursday), so the rotation never resets.
   const n = Math.round(thursdayUtc / WEEK_MS);
-  const mode = MODE_WEEK_MODES[((n % MODE_WEEK_MODES.length) + MODE_WEEK_MODES.length) % MODE_WEEK_MODES.length];
+  const rotation = modeWeekRotation(id);
+  const mode = rotation[((n % rotation.length) + rotation.length) % rotation.length];
   const cpu = withSeed(
     `mode-week-${id}:setup`,
     () => CPU_TIER_IDS[Math.floor(random("mode-week-cpu") * CPU_TIER_IDS.length)],

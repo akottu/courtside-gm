@@ -1,5 +1,7 @@
 "use client";
 
+import type { GroupLobbyMode } from "@/domain/modes/modes";
+
 import { pollWhileVisible } from "./pollWhileVisible";
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -147,7 +149,7 @@ export interface Lobby {
 }
 
 /** The open Online lobby for a group mode, refreshed every 15s, and a way to take a seat. */
-export function useOnlineLobby(mode: "gauntlet" | "sealed-list") {
+export function useOnlineLobby(mode: GroupLobbyMode) {
   const router = useRouter();
   const { user } = useAuth();
   const [lobby, setLobby] = useState<Lobby | null>(null);

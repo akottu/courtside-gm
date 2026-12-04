@@ -130,7 +130,12 @@ export default function ActivityFeed() {
         if (g.mode === "sunk-cost") return "Sunk Cost";
         if (g.mode === "xfactor") return "X-Factor";
         if (g.mode === "second-price") return "Second Price";
+        if (g.mode === "open-book") return "Open Book";
+        if (g.mode === "luxury-tax") return "Luxury Tax";
+        if (g.mode === "steal") return "Steal";
+        if (g.mode === "bidding-war") return "Bidding War";
         if (g.mode === "sealed-list") return "Sealed List";
+        if (g.mode === "read-the-room") return "Read the Room";
         if (g.mode === "package-deal") return "Package Deal";
         if (g.mode === "falling-price") return "Falling Price";
         if (g.mode === "downhill") return "Downhill";

@@ -11,6 +11,7 @@ import {
   createGroupDraft,
   GROUP_MAX,
   GROUP_MIN,
+  ROOM_MIN,
   ONLINE_GROUP_SIZE,
   ONLINE_LIST_HOURS,
   groupCurrentPlayer,
@@ -58,6 +59,8 @@ import {
   type GroupCpuTier,
   groupModeOf,
   type GroupMode,
+  isSealedGroupMode,
+  type SealedGroupMode,
   groupSeedOf as seedOf,
   loadGroup as load,
   MAX_RETRIES,
@@ -107,7 +110,7 @@ export type GroupBody =
   | { op: "kick"; id: string; userId: string }
   | { op: "add_cpu"; id: string; difficulty?: GroupCpuTier }
   | { op: "cut_vs_cpus"; category?: string | null }
-  | { op: "sealed_vs_cpus"; category?: string | null }
+  | { op: "sealed_vs_cpus"; category?: string | null; mode?: SealedGroupMode }
   | { op: "set_cpu_difficulty"; id: string; userId: string; difficulty: GroupCpuTier }
   | { op: "list"; id: string; bids: unknown }
   | { op: "force"; id: string }
@@ -149,6 +152,7 @@ async function startDraft(db: SupabaseClient, match: GroupRow, members: MemberRo
       match.category,
       getPool(match.category),
       members.map((m) => ({ userId: m.user_id, name: m.name })),
+      groupModeOf(match) === "read-the-room" ? "median" : undefined,
     );
     return rounds ? startGroupRounds(draft) : draft;
   });
@@ -272,9 +276,9 @@ export async function handleGroup(
 ): Promise<Record<string, unknown>> {
   switch (body.op) {
     case "online_lobby": {
-      // The Cut and Sealed List have Online lobbies (Playoff Run is played against CPUs only now).
-      if (body.mode !== "gauntlet" && body.mode !== "sealed-list")
-        throw new HttpError(400, "Only The Cut and Sealed List have Online lobbies.");
+      // The Cut, Sealed List and Read the Room have Online lobbies (Playoff Run is played against CPUs only now).
+      if (body.mode !== "gauntlet" && !isSealedGroupMode(body.mode))
+        throw new HttpError(400, "Only The Cut, Sealed List and Read the Room have Online lobbies.");
       const mode: GroupMode = body.mode;
       const { data: open } = await db
         .from("group_matches")
@@ -306,15 +310,15 @@ export async function handleGroup(
         }
       }
       // None open: this player opens the next one. Only the host needs the mode open.
-      if (!trusted) await requireModeOpen(db, userId, mode === "gauntlet" ? "group-gauntlet" : "sealed-list");
+      if (!trusted) await requireModeOpen(db, userId, mode === "gauntlet" ? "group-gauntlet" : mode);
       const created = await openOnlineLobby(db, mode, userId);
       return lobbyStatus(db, userId, created);
     }
 
     case "create": {
-      // Playoff Run is played against CPUs only now (its own page); Sealed List is the group draft.
-      if (body.mode !== "gauntlet" && body.mode !== "sealed-list")
-        throw new HttpError(400, "Group games are The Cut and Sealed List.");
+      // Playoff Run is played against CPUs only now (its own page); Sealed List and Read the Room are the group drafts.
+      if (body.mode !== "gauntlet" && !isSealedGroupMode(body.mode))
+        throw new HttpError(400, "Group games are The Cut, Sealed List and Read the Room.");
       const mode: GroupMode = body.mode;
       const size = Number(body.size);
       // Gauntlet: one pool for every round, or (no category) a random pool each round.
@@ -327,12 +331,13 @@ export async function handleGroup(
       // A Playoff Run drafts everyone from one pool (5 players each); a Gauntlet's rounds are 1v1.
       const cap =
         mode === "gauntlet" ? GROUP_MAX : Math.min(GROUP_MAX, Math.floor(getPool(category!).length / ROSTER_SIZE));
-      if (!Number.isInteger(size) || size < GROUP_MIN || size > cap) {
+      const least = mode === "read-the-room" ? ROOM_MIN : GROUP_MIN;
+      if (!Number.isInteger(size) || size < least || size > cap) {
         throw new HttpError(
           400,
           mode === "gauntlet"
             ? `The Cut takes ${GROUP_MIN} to ${GROUP_MAX} GMs.`
-            : `This pool supports ${GROUP_MIN} to ${cap} GMs.`,
+            : `This pool supports ${least} to ${cap} GMs.`,
         );
       }
       const hours = body.customDeadlineHours;
@@ -356,8 +361,8 @@ export async function handleGroup(
           : null;
       const name = await displayName(db, userId);
       const visibility = body.visibility === "public" ? "public" : "private";
-      // Sealed List is only ever sealed lists.
-      const format = mode === "sealed-list" ? "sealed" : formatOf(body);
+      // Sealed List and Read the Room are only ever sealed lists.
+      const format = isSealedGroupMode(mode) ? "sealed" : formatOf(body);
       const pace = format === "live" ? "live" : "async";
       const hostPlays = body.hostPlays !== false; // default true
       // Checked once the request itself is known to be good.
@@ -457,7 +462,7 @@ export async function handleGroup(
         notify(
           match.host_id,
           "group_invite",
-          `${joinerName} joined your ${match.mode === "gauntlet" ? "game of The Cut" : match.mode === "sealed-list" ? "Sealed List" : "Playoff Run"}`,
+          `${joinerName} joined your ${match.mode === "gauntlet" ? "game of The Cut" : match.mode === "sealed-list" ? "Sealed List" : match.mode === "read-the-room" ? "Read the Room" : "Playoff Run"}`,
           `${members.length + 1}/${match.size} GMs`,
           `/group/${match.id}`,
         );
@@ -776,12 +781,14 @@ export async function handleGroup(
       return { id };
     }
 
-    // Sealed List against CPUs: you plus one CPU GM at each level, Rookie to
-    // Legend, every list handed in at once; the CPUs' lists go in at the start,
-    // so it plays out as soon as yours is in.
+    // Sealed List (or Read the Room) against CPUs: you plus one CPU GM at each
+    // level, Rookie to Legend, every list handed in at once; the CPUs' lists go
+    // in at the start, so it plays out as soon as yours is in.
     case "sealed_vs_cpus": {
       const size = CPU_TIER_IDS.length + 1;
-      if (!trusted) await requireModeOpen(db, userId, "sealed-list");
+      if (body.mode !== undefined && !isSealedGroupMode(body.mode)) throw new HttpError(400, "Unknown group mode.");
+      const sealedMode: SealedGroupMode = body.mode ?? "sealed-list";
+      if (!trusted) await requireModeOpen(db, userId, sealedMode);
       // A pool the player picked has to be one they've unlocked; one picked here (big enough for 8) doesn't.
       const pools = allPoolIds().filter((id) => getPool(id).length >= size * ROSTER_SIZE);
       const picked = body.category ?? null;
@@ -790,7 +797,7 @@ export async function handleGroup(
         userId,
         {
           op: "create",
-          mode: "sealed-list",
+          mode: sealedMode,
           category: picked ?? pools[Math.floor(Math.random() * pools.length)],
           size,
           visibility: "private",

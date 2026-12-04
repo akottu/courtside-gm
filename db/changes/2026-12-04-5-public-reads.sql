@@ -1,13 +1,13 @@
 -- Public reads narrowed:
 --   * profiles: everyone reads only name, avatar, username, title and streak. Coins,
 --     purchases, unlocks, the email setting and the rest come only through
---     get_my_profile() (2026-12-04-3), for the player's own row.
+--     get_my_profile() (2026-12-04-4), for the player's own row.
 --   * group_members: a group's seats are readable by whoever can read the group
 --     (its members, its host, players browsing public lobbies, everyone once it's
 --     finished), not by everyone.
 --
 -- Run right AFTER the deploy: the old code reads the player's own row with
--- `select *` from profiles, which this stops. 2026-12-04-3-get-my-profile.sql must
+-- `select *` from profiles, which this stops. 2026-12-04-4-get-my-profile.sql must
 -- have run first.
 
 begin;
