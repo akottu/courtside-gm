@@ -481,8 +481,8 @@ function RosterCard({ players, paid, month }: { players: Player[]; paid: FPlayer
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <SectionLabel id="roster-h">Your roster</SectionLabel>
         <p className="text-xs text-neutral-400">
-          {players.length} of 13 signed · roster {rosterScore(players, month).toFixed(1)} · ★ Star counts double, ☆
-          Co-Stars 1.5×
+          {players.length} of 13 signed · roster {rosterScore(players, month).toFixed(1)} · each spot&rsquo;s weight
+          shown: ⭐ Star ×2, 🌟 Co-Stars ×1.5
         </p>
       </div>
       <FranchiseRoster players={players} paid={paid} month={month} />

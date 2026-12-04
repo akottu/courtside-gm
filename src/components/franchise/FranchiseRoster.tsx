@@ -1,5 +1,5 @@
 import PlayerCard from "@/components/draft/PlayerCard";
-import { designateStars, GM_POSITIONS, gmPenalty, seatGm } from "@/domain/modes/fullGm";
+import { designateStars, GM_POSITIONS, gmImpact, gmPenalty, seatGm } from "@/domain/modes/fullGm";
 import { fillerRating, type FranchisePlayerView } from "@/domain/modes/franchise";
 import type { Player } from "@/domain/types";
 
@@ -10,9 +10,9 @@ export const asFranchisePlayer = (p: FranchisePlayerView): Player =>
 /**
  * A 13-man Franchise roster as the lineup it will actually play: every claim
  * re-seats it in its best spots (src/domain/modes/fullGm seatGm), shown with
- * the same cards as a game's final lineups. The Star (★) and Co-Stars (☆)
- * are marked, with what was paid for each player; open spots play as
- * minimum contracts.
+ * the same cards as a game's final lineups, each spot with its weight in the
+ * team score (the Star ⭐ ×2, Co-Stars 🌟 ×1.5) and what was paid for each
+ * player; open spots play as minimum contracts.
  */
 /** Spots in the first of the two columns: the starters and the 6th man. */
 const FIRST_COLUMN = 6;
@@ -30,6 +30,14 @@ export default function FranchiseRoster({
   const seated = seatGm(players);
   const stars = designateStars(seated);
   const cost = new Map(paid.map((p) => [p.id, p.paid ?? 0]));
+  // Each spot's weight in the team score, as on a Full GM result: the Star ×2, Co-Stars ×1.5.
+  const impactNote = (i: number): { text: string; tone: "star" | "costar" | "plain" | "dim" } => {
+    const { multiplier, role } = gmImpact(i, stars);
+    return {
+      text: `${role === "star" ? "⭐ " : role === "costar" ? "🌟 " : ""}×${+multiplier.toFixed(2)}`,
+      tone: role === "star" ? "star" : role === "costar" ? "costar" : multiplier >= 0.6 ? "plain" : "dim",
+    };
+  };
   const spot = (i: number) => {
     const e = seated[i];
     return (
@@ -42,19 +50,14 @@ export default function FranchiseRoster({
             slotIndex={i}
             positionLabel={GM_POSITIONS[i]}
             penalty={gmPenalty(e.player.positions, i)}
-            note={
-              i === stars.starIndex
-                ? { text: "★", tone: "star" }
-                : stars.coStarIndices.includes(i)
-                  ? { text: "☆", tone: "costar" }
-                  : undefined
-            }
+            note={impactNote(i)}
             size="row"
           />
         ) : (
           <div className="flex h-full min-h-[52px] items-center gap-2 rounded-xl border-2 border-dashed border-neutral-800 px-3 text-xs">
             <span className="w-8 shrink-0 font-mono font-bold text-neutral-600">{GM_POSITIONS[i]}</span>
             <span className="min-w-0 flex-1 truncate italic text-neutral-600">Open · minimum contract</span>
+            <span className="font-mono text-2xs text-neutral-600">×{+gmImpact(i, stars).multiplier.toFixed(2)}</span>
             <span className="font-mono text-sm font-bold text-neutral-600">{fillerRating(month)}</span>
           </div>
         )}
