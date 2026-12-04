@@ -72,7 +72,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const loadProfile = useCallback(async (current: User) => {
     if (!supabase) return;
 
-    const { data, error: selectError } = await supabase.from("profiles").select("*").eq("id", current.id).maybeSingle();
+    // Others see only a profile's public columns; the player's whole row comes from get_my_profile().
+    const { data, error: selectError } = await supabase.rpc("get_my_profile").maybeSingle();
 
     if (data) {
       const p = data as Profile;
@@ -204,18 +205,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       let username = clean.toLowerCase().replace(/[^a-z0-9]/g, "");
       if (username.length < 3) username = username + "gm";
       // Try to update with derived username
-      const { data, error: updateError } = await supabase
+      const { error: updateError } = await supabase
         .from("profiles")
         .update({ display_name: clean, username })
-        .eq("id", user.id)
-        .select()
-        .maybeSingle();
+        .eq("id", user.id);
       if (updateError?.code === "23505") {
         // Username taken — tell the user
         return `${username} already exists! Please try a different username :)`;
       }
       if (updateError) return updateError.message;
-      if (data) setProfile(data as Profile);
+      setProfile((p) => (p ? { ...p, display_name: clean, username } : p));
       setTakenName(null);
       return null;
     },
@@ -226,14 +225,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     async (value: string): Promise<string | null> => {
       if (!supabase || !user) return "Sign in first.";
       if (value.length > 500) return "That picture link is too long.";
-      const { data, error: updateError } = await supabase
-        .from("profiles")
-        .update({ avatar_url: value })
-        .eq("id", user.id)
-        .select()
-        .maybeSingle();
+      const { error: updateError } = await supabase.from("profiles").update({ avatar_url: value }).eq("id", user.id);
       if (updateError) return updateError.message;
-      if (data) setProfile(data as Profile);
+      setProfile((p) => (p ? { ...p, avatar_url: value } : p));
       return null;
     },
     [user],
