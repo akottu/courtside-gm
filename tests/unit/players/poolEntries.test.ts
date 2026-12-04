@@ -39,10 +39,6 @@ test("an empty or wrong-case id has no entries", () => {
   assert.deepEqual(poolEntries("CLUTCH"), []);
 });
 
-test(
-  "names every object has (toString, constructor) have no entries rather than crashing",
-  { todo: "violations.md: Object built-in names pass as ids" },
-  () => {
-    for (const id of ["toString", "constructor"]) assert.deepEqual(poolEntries(id), [], id);
-  },
-);
+test("names every object has (toString, constructor) have no entries rather than crashing", () => {
+  for (const id of ["toString", "constructor"]) assert.deepEqual(poolEntries(id), [], id);
+});

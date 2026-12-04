@@ -292,7 +292,8 @@ export const POOL_CONDITIONS: PoolUnlockCondition[] = [
     poolId: "no-rings",
     description: "Win with 0 champions",
     cost: 500,
-    checkWin: (ids) => countByAccolade(ids, /\bChampion\b/) === 0,
+    // A roster with no known player has nobody to judge, so it doesn't count.
+    checkWin: (ids) => ids.some((id) => ALL_PLAYERS.has(id)) && countByAccolade(ids, /\bChampion\b/) === 0,
   },
   {
     poolId: "dynasty",

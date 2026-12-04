@@ -31,6 +31,12 @@ function check<T>(result: { data: T; error: { message: string } | null }, what: 
 export interface StackView {
   /** table → [column, ids]: the route sees and updates only these rows of the table. */
   scope?: Record<string, [string, string[]]>;
+  /**
+   * table → [column, time]: the route sees only rows up to that time. For a job run on a
+   * frozen far-off day: other files store future-dated rows while they run (production has
+   * none), and a job that reads "since" a moment would otherwise see them.
+   */
+  until?: Record<string, [string, string]>;
   /** Every write (anything but GET/HEAD to the data API) is held: recorded and never sent to the database. */
   holdWrites?: boolean;
   /**
@@ -90,8 +96,10 @@ export function viewStack() {
       return Response.json({ message: "The test held this write.", code: "TEST" }, { status: 400 });
     }
     const scope = view.scope?.[table];
-    if (scope && method !== "POST") {
-      url.searchParams.append(scope[0], `in.(${scope[1].join(",")})`);
+    const until = view.until?.[table];
+    if ((scope || until) && method !== "POST") {
+      if (scope) url.searchParams.append(scope[0], `in.(${scope[1].join(",")})`);
+      if (until) url.searchParams.append(until[0], `lte.${until[1]}`);
       return input instanceof Request ? inner(new Request(url, input), init) : inner(url.toString(), init);
     }
     return inner(input, init);

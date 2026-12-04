@@ -92,8 +92,11 @@ export function buildFunnelReport(rows: FunnelRow[], days: number, now = Date.no
     string,
     { v: Set<string>; n: Set<string>; ret: Set<string>; started: number; finished: number; shared: number }
   >();
-  for (let t = now; t >= since; t -= 86_400_000)
-    byDay.set(dayKey(new Date(t).toISOString()), {
+  // Count back calendar days from today's Eastern date: stepping back 24 hours at a time
+  // skips a day when a clock change makes one 23 hours long.
+  const [y, m, d] = dayKey(new Date(now).toISOString()).split("-").map(Number);
+  for (let i = 0; i <= days; i++)
+    byDay.set(new Date(Date.UTC(y, m - 1, d - i)).toISOString().slice(0, 10), {
       v: new Set(),
       n: new Set(),
       ret: new Set(),

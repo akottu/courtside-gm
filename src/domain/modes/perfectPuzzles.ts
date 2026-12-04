@@ -48,6 +48,13 @@ function hash(s: string): number {
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
+/** A YYYY-MM-DD that names a real day (no 2025-02-30, no month 13, no year 0000). */
+function isCalendarDate(day: string): boolean {
+  if (!DATE.test(day)) return false;
+  const [y, m, d] = day.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d)).toISOString().slice(0, 10) === day;
+}
+
 export const dailyPuzzleId = (day: string) => `d~${day}`;
 export const poolPuzzleId = (category: string, n: number) => `${category}~${n}`;
 
@@ -60,7 +67,7 @@ export function parsePuzzleId(id: string, pools: string[], today: string): Puzzl
   const [head, tail, extra] = id.split("~");
   if (!head || !tail || extra !== undefined || pools.length === 0) return null;
   if (head === "d") {
-    if (!DATE.test(tail) || tail > today) return null;
+    if (!isCalendarDate(tail) || tail > today) return null;
     return { id, category: pools[hash(`perfect-${tail}`) % pools.length], seed: `perfect-team-${tail}`, daily: true };
   }
   const n = Number(tail);

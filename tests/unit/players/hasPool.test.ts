@@ -28,10 +28,6 @@ test("an empty id and a wrong-case id are not there", () => {
   for (const id of ["", "MODERN-DAY", " modern-day"]) assert.equal(hasPool(id), false, JSON.stringify(id));
 });
 
-test(
-  "names every object has (toString, constructor, __proto__) are not pools",
-  { todo: "violations.md: Object built-in names pass as ids" },
-  () => {
-    for (const id of ["toString", "constructor", "__proto__"]) assert.equal(hasPool(id), false, id);
-  },
-);
+test("names every object has (toString, constructor, __proto__) are not pools", () => {
+  for (const id of ["toString", "constructor", "__proto__"]) assert.equal(hasPool(id), false, id);
+});

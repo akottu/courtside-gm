@@ -29,19 +29,11 @@ test("CPU inside a longer word is not replaced", () => {
 
 // ── Invalid input ────────────────────────────────────────────────────
 
-test(
-  "an opponent whose name contains CPU appears once, as written",
-  { todo: "violations.md: Head-to-head recaps mangle some opponent names" },
-  () => {
-    assert.equal(personalizeRecap("The CPU took Game 1.", "CPU Slayer"), "CPU Slayer took Game 1.");
-  },
-);
+test("an opponent whose name contains CPU appears once, as written", () => {
+  assert.equal(personalizeRecap("The CPU took Game 1.", "CPU Slayer"), "CPU Slayer took Game 1.");
+});
 
-test(
-  "an opponent name with $ characters is inserted exactly as written",
-  { todo: "violations.md: Head-to-head recaps mangle some opponent names" },
-  () => {
-    assert.equal(personalizeRecap("The CPU took Game 1.", "Cash $$ Money"), "Cash $$ Money took Game 1.");
-    assert.equal(personalizeRecap("The CPU took Game 1.", "Big $& Energy"), "Big $& Energy took Game 1.");
-  },
-);
+test("an opponent name with $ characters is inserted exactly as written", () => {
+  assert.equal(personalizeRecap("The CPU took Game 1.", "Cash $$ Money"), "Cash $$ Money took Game 1.");
+  assert.equal(personalizeRecap("The CPU took Game 1.", "Big $& Energy"), "Big $& Energy took Game 1.");
+});

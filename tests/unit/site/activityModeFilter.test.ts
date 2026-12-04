@@ -43,13 +43,9 @@ test("an unknown mode, an empty one, or the wrong case is refused", () => {
   for (const f of ["nope", "", "CPU", "Gauntlet", " cpu"]) assert.equal(isModeFilter(f), false, JSON.stringify(f));
 });
 
-test(
-  "names inherited from Object ('toString', 'constructor', '__proto__') are refused as modes",
-  { todo: "violations.md: Object built-in names pass as ids" },
-  () => {
-    for (const f of ["toString", "constructor", "__proto__"]) assert.equal(isModeFilter(f), false, f);
-  },
-);
+test("names inherited from Object ('toString', 'constructor', '__proto__') are refused as modes", () => {
+  for (const f of ["toString", "constructor", "__proto__"]) assert.equal(isModeFilter(f), false, f);
+});
 
 test(
   "modesFor: a filter it doesn't know ('nope', '', 'CPU') covers no saved modes, not every mode",

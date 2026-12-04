@@ -26,7 +26,7 @@ const STANDARD_SLOTS = ["PG", "SG", "SF", "PF", "C"];
 export interface RebuiltGame {
   draft: DraftState;
   series: {
-    games: { game: number; userScore: number; cpuScore: number; userWin: boolean }[];
+    games: { game: number; userScore: number; cpuScore: number; userWin: boolean; userHomeCourt?: boolean }[];
     userWins: number;
     cpuWins: number;
     winner: Side;
@@ -161,15 +161,23 @@ export function rebuildSavedGame(game: GameRecord): RebuiltGame {
       };
     });
 
+  const economyBudget = rules === "full-gm" ? 100 : rules === "blacktop" ? 15 : 25;
+  const userRoster = toRoster(game.user_roster ?? [], userPlayers);
+  const cpuRoster = toRoster(game.cpu_roster ?? [], cpuPlayers);
+  // Full GM's money left sets each side's facilities. The row doesn't store it, but every
+  // dollar a side spent is a player's price, so it's the budget less what the roster cost.
+  const moneyLeft = (roster: Roster) =>
+    rules === "full-gm" ? Math.max(0, economyBudget - roster.reduce((sum, e) => sum + (e?.paid ?? 0), 0)) : 0;
+
   const draft: DraftState = {
     category: game.category,
     pool: [],
     queue: [],
     currentPlayer: null,
-    userBudget: 0,
-    cpuBudget: 0,
-    userRoster: toRoster(game.user_roster ?? [], userPlayers),
-    cpuRoster: toRoster(game.cpu_roster ?? [], cpuPlayers),
+    userBudget: moneyLeft(userRoster),
+    cpuBudget: moneyLeft(cpuRoster),
+    userRoster,
+    cpuRoster,
     phase: "done",
     reveal: null,
     pendingEntry: null,
@@ -181,11 +189,18 @@ export function rebuildSavedGame(game: GameRecord): RebuiltGame {
     pendingSide: null,
     difficulty: "starter",
     rules,
-    economyBudget: rules === "full-gm" ? 100 : rules === "blacktop" ? 15 : 25,
+    economyBudget,
   };
 
   const log: SavedSeriesGame[] = Array.isArray(game.series_log) ? game.series_log : [];
-  const games = log.map((g) => ({ game: g.game, userScore: g.user_score, cpuScore: g.cpu_score, userWin: g.user_win }));
+  const games = log.map((g) => ({
+    game: g.game,
+    userScore: g.user_score,
+    cpuScore: g.cpu_score,
+    userWin: g.user_win,
+    // Older rows may not say; leave it unknown rather than guess.
+    ...(typeof g.user_home_court === "boolean" ? { userHomeCourt: g.user_home_court } : {}),
+  }));
   const [hi = 0, lo = 0] = (game.series_result ?? "").split("-").map(Number);
   const userWins = games.length ? games.filter((g) => g.userWin).length : game.user_won ? hi : lo;
   const cpuWins = games.length ? games.filter((g) => !g.userWin).length : game.user_won ? lo : hi;

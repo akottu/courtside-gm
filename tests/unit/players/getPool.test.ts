@@ -75,11 +75,7 @@ test("an unknown pool id has no players", () => {
   assert.deepEqual(getPool(""), []);
 });
 
-test(
-  "a name every object has (toString, constructor) is an unknown pool with no players",
-  { todo: "violations.md: Object built-in names pass as ids" },
-  () => {
-    assert.deepEqual(getPool("toString"), []);
-    assert.deepEqual(getPool("constructor"), []);
-  },
-);
+test("a name every object has (toString, constructor) is an unknown pool with no players", () => {
+  assert.deepEqual(getPool("toString"), []);
+  assert.deepEqual(getPool("constructor"), []);
+});

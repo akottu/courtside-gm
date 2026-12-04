@@ -10,6 +10,7 @@
  * overnight, like the people who play.
  */
 import { botRoll, BOTS, type Bot } from "./bots";
+import { dayStartUtc } from "@/domain/progression/missions";
 import type { GameModeId } from "@/domain/modes/modes";
 
 export const BOT_SOLO_PER_DAY = 170;
@@ -65,7 +66,9 @@ const EASTERN = new Intl.DateTimeFormat("en-US", {
 export function easternClock(now: number): { day: string; minutes: number; midnight: number } {
   const p = Object.fromEntries(EASTERN.formatToParts(new Date(now)).map((x) => [x.type, x.value]));
   const secs = (Number(p.hour) % 24) * 3600 + Number(p.minute) * 60 + Number(p.second);
-  const midnight = Math.floor(now / 1000) * 1000 - secs * 1000;
+  // Read from the calendar day, not "now less the wall-clock time": on the days the clocks
+  // change, the day's length so far isn't its wall-clock time.
+  const midnight = dayStartUtc(new Date(now)).getTime();
   return { day: `${p.year}-${p.month}-${p.day}`, minutes: secs / 60, midnight };
 }
 

@@ -11,6 +11,7 @@
 import { before, describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { errorOf, newSignedInPlayer, useLocalStack, type TestPlayer } from "../../helpers/localSupabase";
+import { frozenAt } from "../../helpers/siteApi";
 import { activeMatch, bidsOf, matchRequest, storedMatch } from "../../helpers/matchApi";
 import {
   FALLING_COUNT_MS,
@@ -30,10 +31,15 @@ before(async () => {
 const grab = (id: string, player: TestPlayer | null, turn = 0) => POST(matchRequest({ op: "grab", id, turn }, player));
 const START = fallingOpenPrice(STARTING_BUDGET, STARTING_BUDGET);
 
-/** Starting state: two signed-in players at the first player of a live Falling Price match, `msIn` after he came up. */
+/**
+ * Starting state: two signed-in players at the first player of a live Falling Price match,
+ * `msIn` after he came up as of `at`. A price test grabs with the clock frozen at `at`
+ * (grabAt), so the price is exactly the one for `msIn`, however long the setup took.
+ */
 async function fallingAt(msIn: number) {
   const [host, guest] = await Promise.all([newSignedInPlayer(), newSignedInPlayer()]);
-  const deadline = new Date(Date.now() - msIn + fallingRoundMs(START)).toISOString();
+  const at = new Date();
+  const deadline = new Date(at.getTime() - msIn + fallingRoundMs(START)).toISOString();
   const match = await activeMatch(host.id, guest.id, {
     format: "live",
     mode: "falling-price",
@@ -41,15 +47,18 @@ async function fallingAt(msIn: number) {
     guest_ready: true,
     round_deadline: deadline,
   });
-  return { host, guest, match };
+  return { host, guest, match, at };
 }
 
-describe("grab", { concurrency: true }, () => {
-  // ── Happy path ──────────────────────────────────────────────────────────────
+/** A grab with the server's clock frozen at `at` (Date only). */
+const grabAt = (at: Date, id: string, player: TestPlayer) => frozenAt(at, () => grab(id, player));
 
+// ── Happy path ──────────────────────────────────────────────────────────────
+// The price tests freeze the process's clock, so they run one at a time, on their own.
+describe("grab: the price", () => {
   test("grabbing during the countdown takes him at the opening price; the other side passes", async () => {
-    const { host, match } = await fallingAt(0);
-    const res = await grab(match.id, host);
+    const { host, match, at } = await fallingAt(0);
+    const res = await grabAt(at, match.id, host);
     assert.equal(res.status, 200);
     assert.deepEqual(await res.json(), { ok: true, price: START });
     assert.deepEqual(
@@ -65,11 +74,13 @@ describe("grab", { concurrency: true }, () => {
 
   test("three ticks into the fall, he costs three dollars less", async () => {
     const msIn = FALLING_LEAD_IN_MS + 3 * FALLING_COUNT_MS + 3 * FALLING_TICK_MS + FALLING_TICK_MS / 2;
-    const { guest, match } = await fallingAt(msIn);
-    const res = await grab(match.id, guest);
+    const { guest, match, at } = await fallingAt(msIn);
+    const res = await grabAt(at, match.id, guest);
     assert.deepEqual(await res.json(), { ok: true, price: START - 3 });
   });
+});
 
+describe("grab", { concurrency: true }, () => {
   // ── Sad path ────────────────────────────────────────────────────────────────
 
   test("the second grab is too late (409), and the first stands", async () => {

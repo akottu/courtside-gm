@@ -41,10 +41,6 @@ test("no id (null, undefined or empty) is grey", () => {
   assert.match(GREY, /^#[0-9a-f]{6}$/);
 });
 
-test(
-  "names every object has ('toString', 'constructor') are grey, not a function",
-  { todo: "violations.md: Object built-in names pass as ids" },
-  () => {
-    for (const id of ["toString", "constructor"]) assert.equal(cpuTierColor(id), GREY, id);
-  },
-);
+test("names every object has ('toString', 'constructor') are grey, not a function", () => {
+  for (const id of ["toString", "constructor"]) assert.equal(cpuTierColor(id), GREY, id);
+});
