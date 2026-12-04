@@ -1,68 +1,62 @@
 /**
- * pickLotPlayer (src/domain/modes/franchise.ts): someone for a Franchise board
- * spot of this tier, rated 72 or more, and no player version ("2013 LeBron
- * James") already listed this month. Other versions of a listed player:
- * pickLotPlayerVersions.test.ts.
+ * pickLotPlayer (src/domain/modes/franchise.ts): someone for an empty
+ * Franchise board spot, of any quality rated LOT_MIN_RATING or more; never a
+ * player version ("2013 LeBron James") already listed this month, and never a
+ * player with another version on the board right now (`onBoard`). Other
+ * versions of a listed player: pickLotPlayerVersions.test.ts.
  */
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { franchisePlayers, pickLotPlayer, tierOf, versionKey, type LotTier } from "@/domain/modes/franchise";
+import { franchisePlayers, LOT_MIN_RATING, pickLotPlayer, versionKey } from "@/domain/modes/franchise";
 
-const of = (tier: LotTier) => franchisePlayers().filter((p) => tierOf(p.rating) === tier && p.rating >= 72);
+const eligible = franchisePlayers().filter((p) => p.rating >= LOT_MIN_RATING);
+const none = () => new Set<number>();
 
 // ── Happy ────────────────────────────────────────────────────────────
 
-test("the draw picks among the tier's players: the lowest draw the first, the highest the last", () => {
-  const stars = of("star");
-  assert.equal(pickLotPlayer("star", new Set(), () => 0)?.id, stars[0].id);
-  assert.equal(pickLotPlayer("star", new Set(), () => 0.999999)?.id, stars[stars.length - 1].id);
+test("the draw picks among everyone eligible: the lowest draw the first, the highest the last", () => {
+  assert.equal(pickLotPlayer(new Set(), none(), () => 0)?.id, eligible[0].id);
+  assert.equal(pickLotPlayer(new Set(), none(), () => 0.999999)?.id, eligible[eligible.length - 1].id);
 });
 
-test("every tier's pick is a player of that tier", () => {
-  for (const tier of ["star", "starter", "role", "bench"] as LotTier[])
-    for (const r of [0, 0.3, 0.7, 0.99]) {
-      const p = pickLotPlayer(tier, new Set(), () => r);
-      assert.ok(p, `${tier} at ${r}`);
-      assert.equal(tierOf(p.rating), tier, `${p.name} (${p.rating}) for ${tier}`);
-    }
+test("any quality can come up: stars and bench players alike", () => {
+  const picks = Array.from({ length: 200 }, (_, i) => pickLotPlayer(new Set(), none(), () => i / 200)!.rating);
+  assert.ok(Math.max(...picks) >= 95, `best ${Math.max(...picks)}`);
+  assert.ok(Math.min(...picks) < 80, `worst ${Math.min(...picks)}`);
 });
 
 // ── Sad ──────────────────────────────────────────────────────────────
 
 test("a version already listed this month is never picked again", () => {
-  const stars = of("star");
-  const listed = new Set([versionKey(stars[0])]);
-  const p = pickLotPlayer("star", listed, () => 0);
+  const listed = new Set([versionKey(eligible[0])]);
+  const p = pickLotPlayer(listed, none(), () => 0);
   assert.ok(p);
-  assert.equal(versionKey(p), versionKey(stars[1]));
+  assert.equal(versionKey(p), versionKey(eligible[1]));
 });
 
-test("a bench pick is never rated under 72", () => {
-  const bench = of("bench");
-  const all = franchisePlayers().filter((p) => tierOf(p.rating) === "bench");
-  assert.ok(
-    all.some((p) => p.rating < 72),
-    "fixture: some real players are rated under 72",
-  );
-  for (let i = 0; i < bench.length; i++) {
-    const p = pickLotPlayer("bench", new Set(), () => i / bench.length);
-    assert.ok(p && p.rating >= 72, `${p?.name} ${p?.rating}`);
+test("a player with a version on the board isn't picked again, in any season", () => {
+  const multi = eligible.find((p) => eligible.filter((q) => q.id === p.id).length > 1)!;
+  assert.ok(multi, "fixture: someone has several versions");
+  const onBoard = new Set([multi.id]);
+  for (let i = 0; i < 400; i++) {
+    const p = pickLotPlayer(new Set(), onBoard, () => i / 400);
+    assert.notEqual(p?.id, multi.id, `draw ${i}`);
   }
 });
 
-test("with every player of the tier on the board, there's no one to pick", () => {
-  const listed = new Set(of("star").map(versionKey));
-  assert.equal(
-    pickLotPlayer("star", listed, () => 0.5),
-    null,
+test("nobody under LOT_MIN_RATING", () => {
+  assert.ok(
+    franchisePlayers().some((p) => p.rating < LOT_MIN_RATING),
+    "fixture: some real players are rated lower",
   );
+  for (let i = 0; i < 300; i++) assert.ok(pickLotPlayer(new Set(), none(), () => i / 300)!.rating >= LOT_MIN_RATING);
 });
 
 // ── Invalid input ────────────────────────────────────────────────────
 
-test("a tier that doesn't exist has no one to pick", () => {
+test("with everyone already listed, there's no one to pick", () => {
   assert.equal(
-    pickLotPlayer("legend" as LotTier, new Set(), () => 0.5),
+    pickLotPlayer(new Set(eligible.map(versionKey)), none(), () => 0.5),
     null,
   );
 });

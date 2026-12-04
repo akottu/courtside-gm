@@ -60,6 +60,29 @@ describe("games/modeWeekEntries", () => {
     );
   });
 
+  test("a one-game week (Blacktop) shows each best day's score, ranked by its points margin", async () => {
+    const week = `t-${randomUUID()}`;
+    const game = (user_score: number, cpu_score: number) => ({
+      series_result: "1-0",
+      user_won: user_score > cpu_score,
+      series_log: [{ game: 1, user_score, cpu_score, user_win: user_score > cpu_score }],
+    });
+    const ids = await asCaller(db, { as: "visitor" }, async (tx) => {
+      const close = await tryAt(tx, week, game(21, 20));
+      const blowout = await tryAt(tx, week, game(21, 9));
+      const lost = await tryAt(tx, week, game(18, 22));
+      return { close, blowout, lost, rows: await board(tx, week) };
+    });
+    assert.deepEqual(
+      ids.rows.map((r) => [r.user_id, r.series_result, r.margin]),
+      [
+        [ids.blowout, "21-9", 12],
+        [ids.close, "21-20", 1],
+        [ids.lost, "22-18", -4],
+      ],
+    );
+  });
+
   test("a player reads their own try, unfinished ones included", async () => {
     const week = `t-${randomUUID()}`;
     const me = await newPlayer(db);

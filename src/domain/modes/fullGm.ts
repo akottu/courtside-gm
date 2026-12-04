@@ -168,6 +168,18 @@ export function gmPenalty(playerPositions: string[], slotIndex: number): number 
 }
 
 /**
+ * How much a player gives in a starting spot: his rating less the spot's
+ * penalty. Only to break ties, a penalty counts a hair more on a better
+ * player (far too little to change any other choice), so of two equal
+ * seatings the better player plays his own position (Kareem at C, Embiid at
+ * PF), which is also what the Star, counted double, wants.
+ */
+const seatScore = (p: Player, slot: number) => {
+  const penalty = gmPenalty(p.positions, slot);
+  return p.rating - penalty - (penalty * p.rating) / 1e6;
+};
+
+/**
  * Find optimal assignment of players to GM roster slots.
  * For 13 players, brute force is impossible (13! permutations).
  * Use greedy: assign starters optimally (5! = 120 perms), then fill bench by rating.
@@ -195,7 +207,7 @@ export function optimalGmAssignment(players: Player[]): number[] {
     let score = 0;
     for (let slot = 0; slot < 5; slot++) {
       const player = starterCandidates[perm[slot]].player;
-      score += player.rating - gmPenalty(player.positions, slot);
+      score += seatScore(player, slot);
     }
     if (score > bestScore) {
       bestScore = score;
@@ -219,19 +231,24 @@ export function optimalGmAssignment(players: Player[]): number[] {
   return assignment;
 }
 
+/**
+ * Five or fewer players: the best spots among the five starting ones (not
+ * just the first few), so three players are a PG, a PF and a C if that's what
+ * they are. assignment[slot] is the player's index, or -1 for an open spot.
+ */
 function optimalSmall(players: Player[], n: number): number[] {
-  const indices = Array.from({ length: n }, (_, i) => i);
-  const perms = permutations(indices);
-  let best = perms[0];
+  if (n === 0) return [];
+  const slots = [0, 1, 2, 3, 4];
+  let best: number[] = slots.map(() => -1);
   let bestScore = -Infinity;
-  for (const perm of perms) {
+  // Every way to give the n players n of the five spots, in order.
+  for (const perm of permutations(slots)) {
+    const chosen = perm.slice(0, n);
     let score = 0;
-    for (let slot = 0; slot < n; slot++) {
-      score += players[perm[slot]].rating - gmPenalty(players[perm[slot]].positions, slot);
-    }
+    chosen.forEach((slot, i) => (score += seatScore(players[i], slot)));
     if (score > bestScore) {
       bestScore = score;
-      best = perm;
+      best = slots.map((slot) => chosen.indexOf(slot));
     }
   }
   return best;

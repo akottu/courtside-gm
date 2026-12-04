@@ -161,7 +161,7 @@ Server writes (`src/server/franchiseServer.ts`, `/api/franchise`); everyone read
 | `get_my_profile()` | The caller's own whole profile row (coins, purchases, streak, email setting) | Signed-in players |
 | `get_leaderboard(min_games, limit)` | Net wins vs the CPU (capped at 100 rows) | Everyone |
 | `get_challenge_leaderboard(week, limit)` | Best weekly-challenge run per player (capped at 200), with the final team score (chemistry in) | Everyone |
-| `get_mode_week_leaderboard(week, limit)` | A Mode of the Week's board: each player's best day (capped at 200), by wins, then series margin, then final team score, with days played | Everyone |
+| `get_mode_week_leaderboard(week, limit)` | A Mode of the Week's board: each player's best day (capped at 200), by wins, then series margin (a one-game mode's points margin, shown as its score), then final team score, with days played | Everyone |
 | `get_beat_number_board(day, limit)` | A day's Beat the Number tries: winners by least spent, then the losses (capped at 200) | Everyone |
 | `get_rescue_job_board(day, limit)` | A day's Rescue Job tries: wins first, then by team score (capped at 200) | Everyone |
 | `get_player_title_stats(user_id)` | Stats behind a GM title | Server |
