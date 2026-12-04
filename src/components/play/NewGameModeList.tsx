@@ -10,12 +10,15 @@ export default function NewGameModeList({
   value,
   onChange,
   locked,
+  aside,
 }: {
   opponent: Opponent;
   value: string;
   onChange: (id: string) => void;
   /** Whether a mode is locked for this player (signed out: never). */
   locked: (id: string) => boolean;
+  /** Something to show at a tile's right, such as the player's rating in that mode. */
+  aside?: (mode: ModeInfo) => React.ReactNode;
 }) {
   const modes = modesFor(opponent);
   const ahead = useLoadStandingsAhead();
@@ -40,6 +43,7 @@ export default function NewGameModeList({
                   locked={locked(m.id)}
                   pick={() => onChange(m.id)}
                   ahead={ahead}
+                  aside={aside?.(m)}
                 />
               ))}
             </div>
@@ -56,12 +60,14 @@ function ModeTile({
   locked,
   pick,
   ahead,
+  aside,
 }: {
   mode: ModeInfo;
   on: boolean;
   locked: boolean;
   pick: () => void;
   ahead: (modeId: string) => void;
+  aside?: React.ReactNode;
 }) {
   return (
     <button
@@ -83,6 +89,7 @@ function ModeTile({
         </span>
         <span className="text-xs leading-snug text-neutral-400">{mode.tagline}</span>
       </span>
+      {aside != null && <span className="ml-auto shrink-0 self-center pl-1">{aside}</span>}
     </button>
   );
 }

@@ -6,7 +6,7 @@ Every action a player or the server can take, read from the code, and the tests 
 - **Tests** (generated): the test files that import the rule, reach the route and name the op, visit the page, or name the database function or table. Guard tests (`api/guards/`) cover every route's refusal of callers without credentials.
 - **Happy / Sad / Invalid** (written by people): `yes` when a test in the Tests column checks that path, `missing`, or `n/a: <reason>` when the path can't happen. **Notes** (written by people): anything a reader needs, e.g. “only reached through X”.
 
-**746 actions: 729 have all three paths, 17 are missing at least one, 0 are unreviewed.**
+**748 actions: 731 have all three paths, 17 are missing at least one, 0 are unreviewed.**
 
 ## API /api/account/delete
 
@@ -471,7 +471,9 @@ Every action a player or the server can take, read from the code, and the tests 
 | `modes/blacktop.ts simulateBlacktopSeries` | [unit/modes/blacktopSeries.test.ts](unit/modes/blacktopSeries.test.ts), [unit/recap/gameNarrative.test.ts](unit/recap/gameNarrative.test.ts), [unit/savedGame/rebuild.test.ts](unit/savedGame/rebuild.test.ts), [unit/simulation/xfactorSeries.test.ts](unit/simulation/xfactorSeries.test.ts) | yes | n/a: a series sim refuses nothing | yes | invalid: two empty rosters still play one game; the odds test compares against luckWinProbability(blacktopSpread), whose value is now checked directly in blacktopSpread.test.ts |
 | `modes/catalog.ts cpuStartHref` | [unit/modes/newGameStart.test.ts](unit/modes/newGameStart.test.ts) | yes | n/a: every mode has a link | yes | Odd pool ids are escaped |
 | `modes/catalog.ts friendModeChoice` | [unit/modes/newGameStart.test.ts](unit/modes/newGameStart.test.ts) | yes | n/a: a lookup with a fallthrough | n/a: any id passes through |  |
-| `modes/catalog.ts modesFor` | [unit/modes/newGameModes.test.ts](unit/modes/newGameModes.test.ts) | yes | yes | n/a: the opponent is a typed union | Puzzles and Soon modes never offered |
+| `modes/catalog.ts modesFor` | [unit/modes/newGameModes.test.ts](unit/modes/newGameModes.test.ts), [unit/modes/onlineModes.test.ts](unit/modes/onlineModes.test.ts) | yes | yes | n/a: the opponent is a typed union | Puzzles and Soon modes never offered |
+| `modes/catalog.ts onlineLobbyOf` | [unit/modes/onlineModes.test.ts](unit/modes/onlineModes.test.ts) | yes | yes | yes |  |
+| `modes/catalog.ts onlineRatingFormat` | [unit/modes/onlineModes.test.ts](unit/modes/onlineModes.test.ts) | yes | n/a: every id maps to a rating; only The Cut is renamed | n/a: any id passes through |  |
 | `modes/catalog.ts startCopy` | [unit/modes/newGameStart.test.ts](unit/modes/newGameStart.test.ts) | yes | n/a: copy for every case | n/a: typed inputs |  |
 | `modes/connections.ts connectionsShare` | [unit/modes/connectionsPlay.test.ts](unit/modes/connectionsPlay.test.ts) | yes | n/a: any played puzzle shares | n/a: takes the game's own tries | unit/modes/connectionsPlay: a row per counted guess colored by group; no day on practice. |
 | `modes/connections.ts dailyConnectionsSeed` | [api/connections/rate.test.ts](api/connections/rate.test.ts), [unit/modes/connectionsMake.test.ts](unit/modes/connectionsMake.test.ts) | yes | n/a: any day string makes a seed | n/a: any day string makes a seed | unit/modes/connectionsMake: the same day gives the same puzzle. |

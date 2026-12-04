@@ -5,7 +5,7 @@
  */
 import { SERIES_GAMES } from "@/domain/simulation/simulation";
 import { ROSTER_SIZE, STARTING_BUDGET } from "@/domain/types";
-import { KIND_COLORS, LIVE_ONLY_MODES, type GameModeId } from "./modes";
+import { KIND_COLORS, LIVE_ONLY_MODES, type GameModeId, type GroupLobbyMode } from "./modes";
 
 export interface ModeInfo {
   /** Matches games.mode as written by saveModeGame. */
@@ -366,4 +366,16 @@ export function startCopy(opponent: Opponent, mode: ModeInfo): { note: string; c
   return mode.kind === "Group"
     ? { note: "Joins the open lobby, or opens one. It starts when it's full.", cta: "Join the lobby" }
     : { note: "Joins an open game of this mode, or opens one. A day a move, rated.", cta: "Find a game" };
+}
+
+/** New game with Online picked: where "Online" links go. */
+export const ONLINE_HREF = "/play/new?vs=online";
+
+/** The rating a mode's Online games move (The Cut is rated as "gauntlet"). */
+export const onlineRatingFormat = (id: string): string => (id === "group-gauntlet" ? "gauntlet" : id);
+
+/** A group mode's Online lobby, or null for a mode played 1v1. */
+export function onlineLobbyOf(id: string): GroupLobbyMode | null {
+  if (id === "group-gauntlet") return "gauntlet";
+  return id === "sealed-list" || id === "read-the-room" || id === "tag-team" ? id : null;
 }

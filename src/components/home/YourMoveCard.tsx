@@ -8,6 +8,7 @@ import { useMyGroups } from "@/hooks/groupClient";
 import { useMyMatches } from "@/hooks/matchClient";
 import { isMyMove, matchMode, viewFor } from "@/domain/pvp/pvp";
 import { useCachedState } from "@/hooks/useCachedState";
+import { ONLINE_HREF } from "@/domain/modes/catalog";
 
 interface Move {
   key: string;
@@ -97,7 +98,7 @@ export default function YourMoveCard({ moves }: { moves: Move[] }) {
       <div className="flex shrink-0 gap-2">
         {moves.length > 1 && (
           <Link
-            href="/play/online"
+            href={ONLINE_HREF}
             className="inline-flex min-h-12 items-center rounded-[14px] border border-neutral-700 px-4 text-sm font-semibold text-neutral-200 hover:border-neutral-500"
           >
             All {moves.length}

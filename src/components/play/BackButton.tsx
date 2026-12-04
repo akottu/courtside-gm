@@ -1,9 +1,10 @@
 import Icon from "@/components/ui/Icon";
 import Link from "next/link";
 import { soloVsCpus } from "@/domain/pvp/groupGauntlet";
+import { ONLINE_HREF } from "@/domain/modes/catalog";
 
 const TARGETS = {
-  online: { href: "/play/online", label: "Back to Online" },
+  online: { href: ONLINE_HREF, label: "Back to Online" },
   custom: { href: "/play/friends", label: "Back to Custom Game" },
   home: { href: "/", label: "Back to home" },
 } as const;
