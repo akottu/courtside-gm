@@ -2,7 +2,8 @@
  * optimalGmAssignment (src/domain/modes/fullGm.ts): which player goes in
  * each Full GM slot (result[slot] = index in the list): the five best by
  * rating start, in the positions that cost them least, and the bench follows
- * by rating. Up to five players are seated by trying every order.
+ * by rating. Up to five players are seated by trying every way to give them
+ * the five starting spots (open spots are -1).
  */
 import assert from "node:assert/strict";
 import { test } from "node:test";
@@ -38,9 +39,16 @@ test("a better player out of position still starts over a worse one in position"
   assert.equal(slots.length, 6);
 });
 
-test("fewer than five players fill the first slots, each as close to his position as can be", () => {
+test("fewer than five players take their own spots, not just the first ones (open spots are -1)", () => {
   const players = [madeUpPlayer(80, ["SG"]), madeUpPlayer(80, ["PG"])];
-  assert.deepEqual(optimalGmAssignment(players), [1, 0]);
+  assert.deepEqual(optimalGmAssignment(players), [1, 0, -1, -1, -1]);
+  // Franchise: a PG and two centres seat at PG, PF and C, not PG, SG and SF.
+  const three = [madeUpPlayer(91, ["PG", "SG"]), madeUpPlayer(99, ["C"]), madeUpPlayer(94, ["C"])];
+  const slots = optimalGmAssignment(three);
+  assert.equal(slots[0], 0);
+  assert.deepEqual([slots[1], slots[2]], [-1, -1]);
+  // Two centres, one spot: the better one (the 99) plays C, the other takes the PF penalty.
+  assert.deepEqual([slots[3], slots[4]], [2, 1]);
 });
 
 // ── Invalid input ────────────────────────────────────────────────────

@@ -396,7 +396,8 @@ function Hub({
     <>
       <SiteHeader />
       <PageMain className="max-w-[1040px]">
-        <PageHeader title={null} back={back} />
+        {/* Home is the header title; only another way back gets a link. */}
+        <PageHeader title={null} back={back.href === "/" ? null : back} />
         <section className="flex flex-wrap items-center gap-6 rounded-[24px] border border-lime-900 bg-[#110b1a] p-6">
           <div className="flex min-w-0 flex-[1_1_380px] flex-col gap-2">
             <p className="inline-flex flex-wrap items-center gap-x-2 text-[13px] font-bold uppercase tracking-[0.14em] text-lime-400">
