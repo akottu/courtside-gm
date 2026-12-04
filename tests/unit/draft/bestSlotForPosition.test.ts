@@ -1,8 +1,7 @@
 // Where a won player is seated: bestSlotForPosition (src/domain/draft/draft.ts).
 // Every pick and free transfer is auto-placed in the open slot that costs him
 // the least position penalty; a tie is broken at random (seeded) in the
-// standard game and by the lowest slot in Full GM. Also used by group drafts
-// and the career page.
+// standard game and by the lowest slot in Full GM. Also used by group drafts.
 // Invalid input: n/a, positions come from player data and the roster from the engine.
 import assert from "node:assert/strict";
 import { test } from "node:test";

@@ -2,7 +2,7 @@
  * Journey: the game-mode pages load for a visitor, set up for that mode:
  * the CPU draft modes (/draft, /blacktop, /deficit, /downhill, /falling-price,
  * /bidding-war, /full-gm, /luxury-tax, /mystery, /nomination, /open-book, /package-deal, /second-price, /steal, /sunk-cost,
- * /x-factor, /career) with the pool asked for, the runs (/gauntlet,
+ * /x-factor) with the pool asked for, the runs (/gauntlet,
  * /playoff-run) at their start, and /sealed-list and /read-the-room, group games only, which
  * explains itself and sends the player to set one up.
  *
@@ -119,16 +119,6 @@ test("/read-the-room explains the median rule and links to setting one up with f
   await jp.context.close();
 });
 
-test("/career?category=<pool> starts Story Mode's season draft of that pool", async () => {
-  const jp = await visitorOn(browser(), `/career?category=${POOL}`);
-  await jp.page.getByRole("heading", { name: "Your roster" }).waitFor();
-  const text = await textOf(jp);
-  assert.match(text, new RegExp(`Story Mode · ${POOL_NAME}`));
-  assert.match(text, /Draft your roster for the season/);
-  assertNoPageErrors(jp, "/career");
-  await jp.context.close();
-});
-
 test("/gauntlet shows the climb and a button to start a run", async () => {
   const jp = await visitorOn(browser(), "/gauntlet");
   await jp.page.getByRole("heading", { level: 1, name: "How far can you go?" }).waitFor();
@@ -151,10 +141,7 @@ test("/playoff-run starts the eight-GM draft: your roster against seven CPU GMs"
 const POOL_NAMES = allPoolIds().map(categoryName);
 /** A pool's label is its name, sometimes after its badge (a jersey number, a position). */
 const isPoolLabel = (label: string) => POOL_NAMES.some((n) => label === n || label.endsWith(` ${n}`));
-for (const [path, label] of [
-  ...DRAFT_MODES.map((m) => [m.path, m.label] as const),
-  ["/career", "Story Mode"] as const,
-]) {
+for (const [path, label] of DRAFT_MODES.map((m) => [m.path, m.label] as const)) {
   test(`${path}?category=<unknown pool> starts with a real pool instead`, async () => {
     const jp = await visitorOn(browser(), `${path}?category=no-such-pool`);
     await jp.page.getByRole("heading", { name: "Your roster" }).waitFor();

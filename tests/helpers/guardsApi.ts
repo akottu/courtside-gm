@@ -58,7 +58,7 @@ export function approvedPublic(): Map<string, Method[] | "all"> {
  * callers without credentials but aren't on the approved public list. Remove an
  * entry when it's fixed (tests/api/guards/knownGaps.test.ts fails until you do).
  */
-export const KNOWN_GAPS = new Set(["GET /api/tournament"]); // public and writes; decided in Phase 5.6
+export const KNOWN_GAPS = new Set<string>([]); // none open (GET /api/tournament was removed with /tournament)
 
 const sources = new Map<string, string>();
 /** A file's text, read once per process (the scans below read each route several times). */

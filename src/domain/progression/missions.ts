@@ -38,7 +38,6 @@ const ALT_MODES = new Set([
   "xfactor",
   "gauntlet",
   "playoff-run",
-  "career",
   "second-price",
   "open-book",
   "luxury-tax",
