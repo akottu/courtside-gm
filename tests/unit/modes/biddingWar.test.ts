@@ -4,7 +4,17 @@
 // hands him to whoever holds the price, at that price.
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { canRaise, cpuWarLimit, cpuWarMove, startWar, warDrop, warOpener, warRaise } from "@/domain/modes/biddingWar";
+import {
+  canRaise,
+  cpuWarLimit,
+  cpuWarMove,
+  openMatchWar,
+  seatWarRaises,
+  startWar,
+  warDrop,
+  warOpener,
+  warRaise,
+} from "@/domain/modes/biddingWar";
 import type { DraftState } from "@/domain/draft/draft";
 import { withSeed } from "@/domain/rng";
 import { freshDraft } from "../../helpers/coreCpu";
@@ -58,6 +68,18 @@ test("the CPU's limit is its standard bid on him, never past its money", () => {
   );
 });
 
+test("head-to-head, the auction opens the same way but carries no CPU limit", () => {
+  const s = withSeed("war-match-open", () => openMatchWar({ ...freshDraft("war-match-open"), mode: "bidding-war" }));
+  assert.deepEqual([s.war!.price, s.war!.turn, s.war!.cpuLimit], [0, "user", 0]);
+});
+
+test("a seat raises while the next dollar is within its limit, and not past it", () => {
+  const s = withLimit(opened("war-seat"), 0);
+  assert.equal(seatWarRaises(s, 3), true);
+  const at3 = { ...s, war: { ...s.war!, price: 3 } };
+  assert.equal(seatWarRaises(at3, 3), false);
+});
+
 // ── Sad ──────────────────────────────────────────────────────────────
 
 test("you drop before anyone bids: the CPU can take him for $1", () => {
@@ -82,6 +104,11 @@ test("with no money you can't raise, and opening broke drops you at once", () =>
 });
 
 // ── Invalid ──────────────────────────────────────────────────────────
+
+test("a seat with no auction open, or without the money, doesn't raise", () => {
+  assert.equal(seatWarRaises(freshDraft("war-seat-none"), 10), false);
+  assert.equal(seatWarRaises({ ...opened("war-seat-broke"), userBudget: 0 }, 10), false);
+});
 
 test("moving out of turn changes nothing", () => {
   const s = opened("war-out-of-turn");

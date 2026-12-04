@@ -30,6 +30,7 @@ import {
   type SealedBid,
 } from "./pvp";
 import { withSeed } from "@/domain/rng";
+import { canRaise, openMatchWar, seatWarRaises, warDrop, warRaise } from "@/domain/modes/biddingWar";
 import { type SeriesResult } from "@/domain/simulation/simulation";
 import { type Player, type Side } from "@/domain/types";
 
@@ -75,10 +76,12 @@ export function joinPatch(match: MatchRow, userId: string, displayName: string):
   // The mode's own draft: roster size, budgets (Deficit picks a short side
   // by coin flip), pool size. Players are placed in their best open slot.
   const humans: Side[] = match.format === "sealed" ? [] : ["user", "cpu"];
-  const state = withSeed(seedOf(match), () => ({
-    ...createMatchDraft(matchMode(match), match.category, Boolean(match.xfactor)),
-    humans,
-  }));
+  const state = withSeed(seedOf(match), () =>
+    openWar(match, {
+      ...createMatchDraft(matchMode(match), match.category, Boolean(match.xfactor)),
+      humans,
+    }),
+  );
   return {
     status: "active",
     guest_id: userId,
@@ -260,9 +263,57 @@ export function cpuNominationIdFor(match: MatchRow, side: Side, skill: CpuDiffic
   return withSeed(seedOf(match), () => cpuNominationFor(view, skill)?.id ?? null);
 }
 
+/** Bidding War: the player up gets his open auction (src/domain/modes/biddingWar). Other modes: unchanged. */
+function openWar(match: MatchRow, state: DraftState): DraftState {
+  return matchMode(match) === "bidding-war" ? openMatchWar(state) : state;
+}
+
+/**
+ * Bidding War: this player raises the price $1 or drops out, on their turn.
+ * When the auction ends the round resolves as any bid does, and the next
+ * player's auction opens.
+ */
+export function warPatch(match: MatchRow, userId: string, raise: boolean): MatchPatch {
+  const side = sideOf(match, userId);
+  const s = match.state;
+  if (!side || !s) throw new MatchRuleError("You're not in this match.");
+  if (matchMode(match) !== "bidding-war") throw new MatchRuleError("Only Bidding War raises a dollar at a time.");
+  if (match.status !== "active" || s.phase !== "bidding" || !s.war) throw new MatchRuleError("Nobody's up right now.");
+  if (s.war.turn !== side) throw new MatchRuleError("It's your opponent's turn.");
+  if (raise && !canRaise(s, side)) throw new MatchRuleError("You can't afford the next dollar.");
+  return withSeed(seedOf(match), () => warStep(match, raise ? warRaise(s, side) : warDrop(s, side)));
+}
+
+/** Out of time on your turn in Bidding War: you drop out. */
+export function warTimeoutPatch(match: MatchRow): MatchPatch {
+  const s = match.state;
+  if (!s || s.phase !== "bidding" || !s.war) throw new MatchRuleError("Nobody's up right now.");
+  const turn = s.war.turn;
+  return withSeed(seedOf(match), () => warStep(match, warDrop(s, turn)));
+}
+
+/** Whether a CPU or bot seat raises on its turn: while the next dollar is within its bid on him, at its level. */
+export function cpuWarRaises(match: MatchRow, skill: CpuDifficulty = "all-star"): boolean {
+  const s = match.state;
+  if (!s?.war || s.phase !== "bidding") return false;
+  const side = s.war.turn;
+  const limit = withSeed(`${seedOf(match)}:war:${s.history.length}`, () => {
+    const a = cpuActionFor({ ...match, state: s }, side, skill);
+    return a.passed ? 0 : a.amount;
+  });
+  return seatWarRaises(s, limit);
+}
+
+// A raise that keeps the auction going is just the new state; one that ends it plays on to the next
+// decision. Runs inside withSeed (a coin flip on a second mutual pass, the series).
+function warStep(match: MatchRow, next: DraftState): MatchPatch {
+  if (next.phase === "bidding" && next.war) return { state: next };
+  return { ...progressPatch(match, settle(next)), turn: match.turn + 1 };
+}
+
 // Must run inside withSeed: the series draws from the match's sim streams.
 function progressPatch(match: MatchRow, settled: DraftState): MatchPatch {
-  const next = playIdleRounds(settled);
+  const next = openWar(match, playIdleRounds(settled));
   if (next.phase !== "done") return { state: next };
   const series = simulateMatchSeries(matchMode(match), next);
   return {

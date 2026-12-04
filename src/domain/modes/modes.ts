@@ -57,6 +57,7 @@ export type GameModeId =
   | "open-book"
   | "luxury-tax"
   | "steal"
+  | "bidding-war"
   | "package-deal"
   | "downhill"
   | "falling-price";
@@ -265,10 +266,24 @@ export const GAME_MODES: GameModeDef[] = [
     sealed: false,
     available: true,
   },
+  {
+    id: "bidding-war",
+    name: "Bidding War",
+    emoji: "🔨",
+    color: ALT_MODE_COLOR,
+    tagline: "No blind bids · raise $1 at a time until someone drops out",
+    rules: "standard",
+    budget: STARTING_BUDGET,
+    poolSize: 10,
+    // An open ascending auction, turn by turn on a short clock: head-to-head it's played live only
+    // (src/domain/modes/biddingWar).
+    sealed: false,
+    available: true,
+  },
 ];
 
 /** Modes played live only head-to-head (both GMs there at once). */
-export const LIVE_ONLY_MODES: GameModeId[] = ["falling-price"];
+export const LIVE_ONLY_MODES: GameModeId[] = ["falling-price", "bidding-war"];
 
 export const RATED_MODE_IDS = GAME_MODES.map((m) => m.id);
 
@@ -283,10 +298,8 @@ export const GROUP_RATED_MODES = [
 /** The group modes with an Online lobby. */
 export type GroupLobbyMode = "gauntlet" | "sealed-list" | "read-the-room";
 
-/** Modes played only against the CPU: Bidding War's open auction needs a bidder who answers at once. */
-export const CPU_RATED_MODES: readonly { id: string; name: string; short: string; emoji: string; color: string }[] = [
-  { id: "bidding-war", name: "Bidding War", short: "Bid War", emoji: "🔨", color: ALT_MODE_COLOR },
-];
+/** Modes played only against the CPU (none now: every 1v1 mode is played head-to-head too). */
+export const CPU_RATED_MODES: readonly { id: string; name: string; short: string; emoji: string; color: string }[] = [];
 
 /** Solo modes with their own rating: Gauntlet's rounds against each CPU level, and the daily Beat the Number and Rescue Job. */
 export const SOLO_RATED_MODES = [
@@ -307,6 +320,7 @@ export const PUZZLE_RATED_MODES = [
 const SHORT_NAMES: Partial<Record<GameModeId, string>> = {
   "second-price": "2nd Price",
   "package-deal": "Package",
+  "bidding-war": "Bid War",
 };
 
 /** Every rating a player has: the 1v1 modes, the CPU-only modes, then the two group modes. Keys match ratings.format. */
