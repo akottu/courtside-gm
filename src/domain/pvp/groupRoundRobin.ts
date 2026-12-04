@@ -42,7 +42,7 @@ export function playRoundRobin(state: GroupState): GroupResults {
   return { seeds, teamRatings: ratings, rounds: [], champion: order[0].seat, place, games, table: order };
 }
 
-/** How a group game's finished draft is played out: Sealed List's round robin, or the bracket. */
+/** How a group game's finished draft is played out: Sealed List's and Read the Room's round robin, or the bracket. */
 export function playGroupFinish(mode: string, state: GroupState): GroupResults {
-  return mode === "sealed-list" ? playRoundRobin(state) : playBracket(state);
+  return mode === "sealed-list" || mode === "read-the-room" ? playRoundRobin(state) : playBracket(state);
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import type { GroupLobbyMode } from "@/domain/modes/modes";
 import Link from "next/link";
 import { useMemo } from "react";
 import { useHomeNow } from "./HomeSeed";
@@ -16,9 +17,9 @@ const tile = "flex min-w-0 flex-col gap-2 rounded-[14px] border border-[#1f2d2d]
 const tileBtn =
   "mt-auto min-h-10 rounded-[10px] bg-teal-900 px-3.5 text-[13px] font-bold text-teal-50 transition hover:bg-teal-800 disabled:opacity-50";
 
-function LobbyTile({ mode }: { mode: "gauntlet" | "sealed-list" }) {
+function LobbyTile({ mode }: { mode: GroupLobbyMode }) {
   const { lobby, size, joined, join, busy } = useOnlineLobby(mode);
-  const info = modeInfo(mode === "gauntlet" ? "cut" : "sealed-list");
+  const info = modeInfo(mode === "gauntlet" ? "cut" : mode);
   return (
     <li className={tile}>
       <Icon name={info.icon} className="text-[22px]" style={{ color: info.color }} />

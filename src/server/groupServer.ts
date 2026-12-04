@@ -19,7 +19,13 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 
 export const MAX_RETRIES = 5;
 
-export type GroupMode = "playoff-run" | "gauntlet" | "sealed-list";
+export type GroupMode = "playoff-run" | "gauntlet" | "sealed-list" | "read-the-room";
+
+/** The group modes played from sealed lists into a round robin: Sealed List, and Read the Room (median bid wins). */
+export const SEALED_GROUP_MODES = ["sealed-list", "read-the-room"] as const;
+export type SealedGroupMode = (typeof SEALED_GROUP_MODES)[number];
+export const isSealedGroupMode = (m: unknown): m is SealedGroupMode =>
+  (SEALED_GROUP_MODES as readonly unknown[]).includes(m);
 
 export interface GroupRow {
   id: string;
@@ -57,7 +63,7 @@ export interface MemberRow {
 }
 
 export const groupModeOf = (m: Pick<GroupRow, "mode">): GroupMode =>
-  m.mode === "gauntlet" ? "gauntlet" : m.mode === "sealed-list" ? "sealed-list" : "playoff-run";
+  m.mode === "gauntlet" || m.mode === "sealed-list" || m.mode === "read-the-room" ? m.mode : "playoff-run";
 
 /** The tiers a group's CPU seat can play at, weakest first (the same seven as the CPU game). */
 export type GroupCpuTier = CpuTier;

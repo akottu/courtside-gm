@@ -9,6 +9,8 @@
  * rated too, by where each person finishes among the people in the group
  * (src/domain/pvp/groupRatings); RATING_BOARDS lists all seven.
  */
+import { freshSteals } from "./steal";
+import { LUX_HARD_CAP, LUX_SOFT_CAP, luxuryTax, luxuryTaxes, spentOn } from "./luxuryTax";
 import { blacktopTeamStrength, BLACKTOP_BUDGET, BLACKTOP_POOL_SIZE, simulateBlacktopSeries } from "./blacktop";
 import { chemistryBoost } from "@/domain/draft/chemistry";
 import { createModeDraft, startNomination, type DraftState } from "@/domain/draft/draft";
@@ -52,6 +54,9 @@ export type GameModeId =
   | "sunk-cost"
   | "xfactor"
   | "second-price"
+  | "open-book"
+  | "luxury-tax"
+  | "steal"
   | "package-deal"
   | "downhill"
   | "falling-price";
@@ -187,6 +192,42 @@ export const GAME_MODES: GameModeDef[] = [
     available: true,
   },
   {
+    id: "open-book",
+    name: "Open Book",
+    emoji: "👀",
+    color: ALT_MODE_COLOR,
+    tagline: "See the whole pool and its order up front · plan every bid",
+    rules: "standard",
+    budget: STARTING_BUDGET,
+    poolSize: 10,
+    sealed: true,
+    available: true,
+  },
+  {
+    id: "luxury-tax",
+    name: "Luxury Tax",
+    emoji: "💎",
+    color: ALT_MODE_COLOR,
+    tagline: "Spend past $25 up to $50 · every dollar over costs team score, more each time",
+    rules: "standard",
+    budget: LUX_HARD_CAP,
+    poolSize: 10,
+    sealed: true,
+    available: true,
+  },
+  {
+    id: "steal",
+    name: "Steal",
+    emoji: "✋",
+    color: ALT_MODE_COLOR,
+    tagline: "Twice a draft, take a player they just won · pay his price + 50%",
+    rules: "standard",
+    budget: STARTING_BUDGET,
+    poolSize: 10,
+    sealed: false,
+    available: true,
+  },
+  {
     id: "package-deal",
     name: "Package Deal",
     emoji: "🔗",
@@ -236,10 +277,16 @@ export const GROUP_RATED_MODES = [
   { id: "playoff-run", name: "Playoff Run", short: "Playoff", emoji: "🏆", color: SOLO_MODE_COLOR },
   { id: "gauntlet", name: "The Cut", short: "The Cut", emoji: "✂️", color: GROUP_MODE_COLOR },
   { id: "sealed-list", name: "Sealed List", short: "Sealed", emoji: "📝", color: GROUP_MODE_COLOR },
+  { id: "read-the-room", name: "Read the Room", short: "Room", emoji: "🎯", color: GROUP_MODE_COLOR },
 ] as const;
 
-/** Modes played only against the CPU (none now: Falling Price is played live head-to-head too). */
-export const CPU_RATED_MODES: readonly { id: string; name: string; short: string; emoji: string; color: string }[] = [];
+/** The group modes with an Online lobby. */
+export type GroupLobbyMode = "gauntlet" | "sealed-list" | "read-the-room";
+
+/** Modes played only against the CPU: Bidding War's open auction needs a bidder who answers at once. */
+export const CPU_RATED_MODES: readonly { id: string; name: string; short: string; emoji: string; color: string }[] = [
+  { id: "bidding-war", name: "Bidding War", short: "Bid War", emoji: "🔨", color: ALT_MODE_COLOR },
+];
 
 /** Solo modes with their own rating: Gauntlet's rounds against each CPU level, and the daily Beat the Number and Rescue Job. */
 export const SOLO_RATED_MODES = [
@@ -340,6 +387,9 @@ export function createMatchDraft(modeId: GameModeId, category: string, xfactor =
     humans: ["user", "cpu"],
     ...(mode.id === "sunk-cost" ? { allPay: true } : {}),
     ...(mode.id === "second-price" ? { secondPrice: true } : {}),
+    // Luxury Tax: $50 each to the hard cap, but the money that counts is the $25 soft cap.
+    ...(mode.id === "luxury-tax" ? { luxuryTax: true, economyBudget: LUX_SOFT_CAP } : {}),
+    ...(mode.id === "steal" ? { steal: freshSteals() } : {}),
     ...(mode.id === "downhill" ? { downhill: { user: null, cpu: null } } : {}),
   };
   // X-Factor: every pool player gets a trait. Its own mode since Nov 25 2026;
@@ -386,6 +436,8 @@ export function modeStrength(
   }
   if (mode.id === "blacktop") return blacktopTeamStrength(roster, category);
   if (mode.id === "full-gm") return gmTeamStrength(roster, category) + facilityFor(moneyLeft).bonus;
+  if (mode.id === "luxury-tax")
+    return teamStrength(roster) + chemistryBoost(roster, category) - luxuryTax(spentOn(roster));
   return teamStrength(roster) + chemistryBoost(roster, category);
 }
 
@@ -409,6 +461,12 @@ export function simulateMatchSeries(modeId: GameModeId, state: DraftState): Seri
     const user = expandPackageRoster(state, state.userRoster).roster;
     const cpu = expandPackageRoster(state, state.cpuRoster).roster;
     return simulateSeries(user, cpu, state.category, "pvp");
+  }
+  if (mode.id === "luxury-tax") {
+    const tax = luxuryTaxes(state);
+    return simulateSeries(state.userRoster, state.cpuRoster, state.category, "pvp", {
+      adjust: { user: -tax.user, cpu: -tax.cpu },
+    });
   }
   return simulateSeries(state.userRoster, state.cpuRoster, state.category, "pvp");
 }

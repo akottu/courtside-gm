@@ -10,6 +10,7 @@ import { ONLINE_LIST_HOURS } from "@/domain/pvp/groupDraft";
 import { hoursLabel, ONLINE_GAUNTLET_ROUND_HOURS, roundHoursLabel } from "@/domain/pvp/groupGauntlet";
 import { matchAction } from "@/hooks/matchClient";
 import { GAME_MODES, gameMode, isGameMode, type GameModeId } from "@/domain/modes/modes";
+import type { GroupLobbyMode } from "@/domain/modes/modes";
 import { useOnlineLobby } from "@/hooks/useOnline";
 import { useModeStatuses } from "@/hooks/useModeStatuses";
 import ModeUnlockActions from "@/components/modes/ModeUnlockActions";
@@ -146,11 +147,11 @@ export default function OnlineSetup() {
 }
 
 /** The open Online lobby for a group mode: seats filling up, and a button to take one. */
-export function LobbyCard({ mode }: { mode: "gauntlet" | "sealed-list" }) {
+export function LobbyCard({ mode }: { mode: GroupLobbyMode }) {
   const { user, signInWithGoogle } = useAuth();
   const { lobby, size, joined, join, busy, error } = useOnlineLobby(mode);
   const cut = mode === "gauntlet";
-  const info = modeInfo(cut ? "cut" : "sealed-list");
+  const info = modeInfo(cut ? "cut" : mode);
   return (
     <article className={`${onlineCard} flex flex-col gap-3 p-[18px]`}>
       <div className="flex items-start justify-between gap-2.5">
@@ -159,7 +160,11 @@ export function LobbyCard({ mode }: { mode: "gauntlet" | "sealed-list" }) {
           <div>
             <h3 className="text-lg font-extrabold text-white">{info.name} lobby</h3>
             <p className="text-[13px] text-neutral-400">
-              {cut ? "Lowest team score is cut each round" : "One pool, sealed lists, then everyone plays everyone"}
+              {cut
+                ? "Lowest team score is cut each round"
+                : mode === "read-the-room"
+                  ? "One pool, sealed lists, the median bid wins each player"
+                  : "One pool, sealed lists, then everyone plays everyone"}
             </p>
           </div>
         </div>

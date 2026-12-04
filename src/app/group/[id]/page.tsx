@@ -106,9 +106,15 @@ function GuestRejoinCode({ code }: { code: string }) {
   );
 }
 
-/** A group game's name: The Cut, Sealed List, or Playoff Run (rows from before modes too). */
+/** A group game's name: The Cut, Sealed List, Read the Room, or Playoff Run (rows from before modes too). */
 const groupName = (mode: string | null | undefined) =>
-  mode === "gauntlet" ? "The Cut" : mode === "sealed-list" ? "Sealed List" : "Playoff Run";
+  mode === "gauntlet"
+    ? "The Cut"
+    : mode === "sealed-list"
+      ? "Sealed List"
+      : mode === "read-the-room"
+        ? "Read the Room"
+        : "Playoff Run";
 
 /** "The Cut · lobby 3/8", "Playoff Run · in progress", "The Cut · finished 2nd". */
 function groupTabTitle(match: GroupMatchRow | null, members: GroupMemberRow[], userId: string | null): string | null {
@@ -381,7 +387,15 @@ function GroupPageInner({
               </>
             ) : (
               <>
-                <IconText text={match.mode === "sealed-list" ? "📝 Sealed List · " : "🏆 Playoff Run · "} />
+                <IconText
+                  text={
+                    match.mode === "sealed-list"
+                      ? "📝 Sealed List · "
+                      : match.mode === "read-the-room"
+                        ? "🎯 Read the Room · "
+                        : "🏆 Playoff Run · "
+                  }
+                />
                 <PoolLabel id={match.category} name={cat} />
               </>
             )}
@@ -417,7 +431,10 @@ function GroupPageInner({
                 : match.format === "live"
                   ? `Players come up one at a time, with a ${LIVE_BID_SECONDS}-second clock on each, so stay on this page.`
                   : `Players come up one at a time, with a day for everyone to bid on each. Come back whenever.`}{" "}
-              {match.mode === "sealed-list"
+              {match.mode === "read-the-room"
+                ? "Each player goes to the median bid, not the highest (the lower middle one on an even count); a tie there goes to whoever has more money left. "
+                : ""}
+              {match.mode === "sealed-list" || match.mode === "read-the-room"
                 ? "Then every team plays every other in a best-of-7: most series won takes it, point differential breaks ties. Ratings move between the people here by where they finish."
                 : "Then the teams play a seeded playoff bracket, and ratings move between the people here by how far they get."}
             </p>
@@ -781,7 +798,12 @@ function GroupPageInner({
             setAdjusting(false);
             void act({ op: "list", id: match.id, bids: list });
           }}
-          tieRule="A tie goes to whoever is highest on the tie priority list, who then drops to the bottom of it."
+          tieRule={
+            match.mode === "read-the-room"
+              ? "A tie at the median goes to whoever has more money left, then the tie priority list."
+              : "A tie goes to whoever is highest on the tie priority list, who then drops to the bottom of it."
+          }
+          median={match.mode === "read-the-room"}
         />
       )}
       {errorLine}

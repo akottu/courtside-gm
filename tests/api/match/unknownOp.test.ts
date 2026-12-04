@@ -66,7 +66,7 @@ describe("POST /api/match with no real op", { concurrency: true }, () => {
 
   test("an op the route doesn't have is refused (400) and the match is untouched", async () => {
     const { host, match } = await hostInMatch();
-    for (const op of ["steal", "RESIGN", ""]) {
+    for (const op of ["swap", "RESIGN", ""]) {
       assert.deepEqual(
         await errorOf(await send({ op, id: match.id }, host)),
         { status: 400, error: "Unknown action." },
