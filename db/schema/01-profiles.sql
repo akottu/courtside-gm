@@ -20,6 +20,17 @@ create table if not exists public.profiles (
   best_streak integer not null default 0,
   created_at timestamptz not null default now()
 );
+-- The app's name rules (src/domain/account/gmName.ts), so a direct write can't break them:
+-- a GM name has 2-24 characters; a username, which /u/<username> looks up lowercased,
+-- is 2-24 lowercase letters and digits. Coins never go below zero.
+alter table public.profiles drop constraint if exists profiles_display_name_length;
+alter table public.profiles add constraint profiles_display_name_length
+  check (char_length(display_name) between 2 and 24);
+alter table public.profiles drop constraint if exists profiles_username_format;
+alter table public.profiles add constraint profiles_username_format
+  check (username ~ '^[a-z0-9]{2,24}$');
+alter table public.profiles drop constraint if exists profiles_coins_not_negative;
+alter table public.profiles add constraint profiles_coins_not_negative check (coins >= 0);
 comment on column public.profiles.email_notifications is
   'Daily and reminder emails. Defaults to true in production; unsubscribe links set it to false.';
 
@@ -40,7 +51,8 @@ create policy "Users can update own profile"
   using (auth.uid() = id)
   with check (auth.uid() = id);
 
--- Signup: a profile named "First L." from the Google account.
+-- Signup: a profile named "First L." from the Google account, cut to fit the name rule
+-- ("GM" when there's too little), so a long or odd name never blocks a sign-up.
 -- (src/hooks/AuthContext.tsx then sets the short GM name, e.g. "anishk".)
 create or replace function public.handle_new_user()
 returns trigger
@@ -55,13 +67,17 @@ declare
     nullif(split_part(coalesce(new.email, ''), '@', 1), ''),
     'GM'
   );
-  first_part text := split_part(full_name, ' ', 1);
-  last_part text := nullif(regexp_replace(full_name, '^\S+\s*', ''), '');
+  first_part text := split_part(btrim(full_name), ' ', 1);
+  last_part text := nullif(regexp_replace(btrim(full_name), '^\S+\s*', ''), '');
+  display text := case
+    when last_part is null then left(first_part, 24)
+    else left(first_part, 21) || ' ' || upper(left(last_part, 1)) || '.'
+  end;
 begin
   insert into public.profiles (id, display_name, avatar_url)
   values (
     new.id,
-    case when last_part is null then first_part else first_part || ' ' || upper(left(last_part, 1)) || '.' end,
+    case when char_length(display) < 2 then 'GM' else display end,
     nullif(new.raw_user_meta_data ->> 'avatar_url', '')
   )
   on conflict (id) do nothing;

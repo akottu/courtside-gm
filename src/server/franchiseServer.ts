@@ -129,15 +129,24 @@ async function fillSlot(
   if (error && /season/.test(error.message)) {
     // The season column comes with db/changes/2026-12-02-2-franchise-versions.sql; until it's run, list him without it.
     console.warn("[franchise] lots have no season column yet:", error.message);
-    await db.from("franchise_lots").insert(lot);
+    const retry = await db.from("franchise_lots").insert(lot);
+    if (retry.error && retry.error.code !== "23505")
+      console.error("[franchise] couldn't fill a spot:", retry.error.message);
+  } else if (error && error.code !== "23505") {
+    // 23505: another server filled this spot first. Anything else leaves it empty until the next visit.
+    console.error("[franchise] couldn't fill a spot:", error.message);
   }
 }
 
 /** Drops lots past their free day and fills every empty spot, so the board always has BOARD_SIZE. Returns the board. */
 export async function tidyBoard(db: SupabaseClient, month: string, now = Date.now()): Promise<LotRow[]> {
   let lots = await openLots(db, month);
-  // Past their free day, or not a real NBA player (from before the board left those out).
-  const expired = lots.filter((l) => lotExpired(l.listed_at, now) || !isRealPlayer({ id: l.player_id }));
+  // Past their free day, not a real NBA player (from before the board left those out), or a
+  // player no pool has any more: the page can't show him, so his spot would stay empty.
+  const expired = lots.filter(
+    (l) =>
+      lotExpired(l.listed_at, now) || !isRealPlayer({ id: l.player_id }) || !franchisePlayer(l.player_id, l.season),
+  );
   for (const l of expired) {
     await db
       .from("franchise_lots")

@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import type { Session, User } from "@supabase/supabase-js";
-import { shortName } from "@/domain/account/gmName";
+import { GM_NAME_MAX, GM_NAME_MIN, shortName } from "@/domain/account/gmName";
 import { isSupabaseConfigured, supabase } from "@/data/supabase";
 import { claimStoredReferral, rememberReferralParam } from "@/data/referral";
 
@@ -198,7 +198,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     async (name: string): Promise<string | null> => {
       if (!supabase || !user) return "Sign in first.";
       const clean = name.trim().replace(/\s+/g, " ");
-      if (clean.length < 2 || clean.length > 24) return "Pick a name between 2 and 24 characters.";
+      if (clean.length < GM_NAME_MIN || clean.length > GM_NAME_MAX)
+        return `Pick a name between ${GM_NAME_MIN} and ${GM_NAME_MAX} characters.`;
       // Derive username from display name
       let username = clean.toLowerCase().replace(/[^a-z0-9]/g, "");
       if (username.length < 3) username = username + "gm";

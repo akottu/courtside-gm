@@ -88,4 +88,23 @@ describe("profiles/signUp", () => {
     const id = await signUp(null, null);
     assert.equal((await profileOf(id)).length, 1);
   });
+
+  test("a name too long for the 24-character rule is cut, keeping the last initial, and the sign-up goes through", async () => {
+    const id = await signUp({ full_name: "Bartholomewchristophersonsmith Jones" }, "b@example.test");
+    const [profile] = await profileOf(id);
+    assert.equal(profile.display_name, "Bartholomewchristophe J.");
+    assert.ok(profile.display_name.length <= 24);
+  });
+
+  test("an email name too long for the rule is cut to 24 characters", async () => {
+    const id = await signUp({}, `${"a".repeat(40)}@example.test`);
+    assert.equal((await profileOf(id))[0].display_name, "a".repeat(24));
+  });
+
+  test("a name of spaces or one letter becomes GM rather than blocking the sign-up", async () => {
+    const blank = await signUp({ full_name: "   " }, null);
+    const oneLetter = await signUp({ full_name: "X" }, "x@example.test");
+    assert.equal((await profileOf(blank))[0].display_name, "GM");
+    assert.equal((await profileOf(oneLetter))[0].display_name, "GM");
+  });
 });

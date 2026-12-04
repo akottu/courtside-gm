@@ -153,37 +153,36 @@ describe("profiles/profileWrites", () => {
     assert.equal(code, "23502");
   });
 
-  test(
-    "a display name the app refuses (blank or over 24 characters) is refused by the database",
-    { todo: "violations.md: profile name and username rules are only checked in the browser" },
-    async () => {
-      const id = await playerWith(db);
-      const codes = [];
-      for (const name of ["", "x".repeat(5000)]) {
-        codes.push(
-          await errorCodeOf(
-            asCaller(db, { as: "player", userId: id }, (tx) =>
-              tx.query("update public.profiles set display_name = $2 where id = $1", [id, name]),
-            ),
+  test("a display name the app refuses (blank or over 24 characters) is refused by the database", async () => {
+    const id = await playerWith(db);
+    const codes = [];
+    for (const name of ["", "x".repeat(5000)]) {
+      codes.push(
+        await errorCodeOf(
+          asCaller(db, { as: "player", userId: id }, (tx) =>
+            tx.query("update public.profiles set display_name = $2 where id = $1", [id, name]),
           ),
-        );
-      }
-      // Refused by a check constraint (23514), whatever its name.
-      assert.deepEqual(codes, ["23514", "23514"]);
-    },
-  );
-
-  test(
-    "a username /u/<username> can't find (capitals, spaces) is refused by the database",
-    { todo: "violations.md: profile name and username rules are only checked in the browser" },
-    async () => {
-      const id = await playerWith(db);
-      const code = await errorCodeOf(
-        asCaller(db, { as: "player", userId: id }, (tx) =>
-          tx.query("update public.profiles set username = $2 where id = $1", [id, `Big Fan ${id.slice(0, 6)}`]),
         ),
       );
-      assert.equal(code, "23514");
-    },
-  );
+    }
+    // Refused by a check constraint (23514), whatever its name.
+    assert.deepEqual(codes, ["23514", "23514"]);
+  });
+
+  test("a username /u/<username> can't find (capitals, spaces) is refused by the database", async () => {
+    const id = await playerWith(db);
+    const code = await errorCodeOf(
+      asCaller(db, { as: "player", userId: id }, (tx) =>
+        tx.query("update public.profiles set username = $2 where id = $1", [id, `Big Fan ${id.slice(0, 6)}`]),
+      ),
+    );
+    assert.equal(code, "23514");
+  });
+
+  test("coins can't go below zero, even from the server", async () => {
+    const id = await playerWith(db, { coins: 100 });
+    const code = await errorCodeOf(db.query("update public.profiles set coins = coins - 101 where id = $1", [id]));
+    assert.equal(code, "23514");
+    assert.equal((await profileOf<{ coins: number }>(db, id, "coins"))?.coins, 100);
+  });
 });

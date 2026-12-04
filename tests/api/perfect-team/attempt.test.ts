@@ -197,6 +197,22 @@ describe("perfect-team attempt", { concurrency: true }, () => {
     });
   });
 
+  test("a draw counts as a game: after 19 wins and losses and a draw, the next try is rated with the K for 20 games", async () => {
+    const me = await newSignedInPlayer();
+    await solverRated(me.id, 1300, 10, 9);
+    const { pz: drawn, draw } = await puzzleWithADraw();
+    assert.equal((await attempt({ puzzleId: drawn.ref.id, picks: ids(draw) }, me)).status, 200);
+    const ratingNow = (await stored(me.id, drawn.ref.id)).rating!.rating;
+    const pz = await freshPuzzle();
+    const start = puzzleStartRating(pz.priced, pz.ref.category, pz.ref.id);
+    const out = (await (await attempt({ puzzleId: pz.ref.id, picks: ids(pz.best.picks) }, me)).json()) as Record<
+      string,
+      number | boolean
+    >;
+    assert.notEqual(kFor(20), kFor(19), "20 games is past the provisional K");
+    assert.deepEqual([out.rated, out.change], [true, puzzleRatingChange(ratingNow, start, 1, kFor(20))]);
+  });
+
   // ── Sad path: valid request, not allowed ────────────────────────────────────
 
   test("two first tries at a puzzle sent at once: only one is rated, and the ratings move once", async () => {
@@ -216,7 +232,7 @@ describe("perfect-team attempt", { concurrency: true }, () => {
     assert.equal(after.attempts.length, 1);
     // The player's rating moved once, by the rated try's change. (Counted by rating, not
     // wins + losses: whichever try wins the race is rated, and the cheapest five can draw,
-    // which the player's row doesn't count as a game.)
+    // which the player's row doesn't record.)
     assert.equal(after.rating!.rating, RATING_START + rated.change);
     assert.equal(rated.rating, after.rating!.rating);
     assert.equal(after.puzzle!.plays, 1);

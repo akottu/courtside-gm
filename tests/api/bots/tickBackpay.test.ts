@@ -48,8 +48,12 @@ const games: string[] = [];
 async function cleanUp() {
   const rows = await ledgerOf([BOT], YEAR);
   if (rows.length) {
-    const { error: rpcError } = await admin.rpc("award_coins_server", { uid: BOT, amount: -ledgerTotal(rows) });
-    if (rpcError) throw new Error(`take back coins: ${rpcError.message}`);
+    // Awards only add (award_coins_server refuses a negative amount), so the coins come off the balance directly.
+    const { data, error: readError } = await admin.from("profiles").select("coins").eq("id", BOT).single();
+    if (readError) throw new Error(`read coins: ${readError.message}`);
+    const coins = Math.max(0, (data as { coins: number }).coins - ledgerTotal(rows));
+    const { error: takeError } = await admin.from("profiles").update({ coins }).eq("id", BOT);
+    if (takeError) throw new Error(`take back coins: ${takeError.message}`);
   }
   const { error } = await admin.from("coin_awards").delete().eq("user_id", BOT).like("day", `${YEAR}-%`);
   if (error) throw new Error(`clean up ledger: ${error.message}`);

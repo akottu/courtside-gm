@@ -4,7 +4,14 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { useAuth } from "./AuthContext";
 import type { RatedOutcome } from "./useDailyRating";
 import { readDailyDone, readLocalBest, sendRun, writeDailyDone, writeLocalBest } from "@/data/higherLower";
-import { dailyRunSeed, endlessSeed, higherLowerRun, isRight, type Guess } from "@/domain/modes/higherLower";
+import {
+  countsTowardBest,
+  dailyRunSeed,
+  endlessSeed,
+  higherLowerRun,
+  isRight,
+  type Guess,
+} from "@/domain/modes/higherLower";
 import { currentDay } from "@/domain/progression/missions";
 import { useRecordPuzzleDay } from "./usePuzzleDays";
 import type { Player } from "@/domain/types";
@@ -55,10 +62,13 @@ export function useHigherLower(daily: boolean) {
       setPhase(finished ? "over" : "reveal");
       if (!finished) return;
       const final = all.filter((x, i) => isRight(run[i], run[i + 1], x)).length;
-      if (final > readLocalBest()) {
+      const finishedHereBefore = daily && readDailyDone(day) !== null;
+      // The best counts saved runs only: a retry at the day's run never raises it.
+      const keepBest = (serverCounted: boolean | null) => {
+        if (!countsTowardBest(daily, finishedHereBefore, serverCounted) || final <= readLocalBest()) return;
         writeLocalBest(final);
         setBest(final);
-      }
+      };
       if (daily) {
         writeDailyDone(day, final);
         setDoneToday(final);
@@ -66,8 +76,11 @@ export function useHigherLower(daily: boolean) {
       }
       if (user && seed) {
         void sendRun(seed, all).then((res) => {
+          keepBest(res.ok ? res.counted : null);
           if (res.ok) setBoard({ counted: res.counted, best: res.best, rating: res.rating });
         });
+      } else {
+        keepBest(null);
       }
     },
     [phase, shown, next, guesses, run, daily, day, user, seed, recordDay],

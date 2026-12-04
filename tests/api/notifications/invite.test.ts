@@ -6,6 +6,7 @@
  */
 import { before, describe, test } from "node:test";
 import assert from "node:assert/strict";
+import { GM_NAME_MAX } from "@/domain/account/gmName";
 import { randomUUID } from "node:crypto";
 import {
   errorOf,
@@ -89,16 +90,11 @@ describe("invite", { concurrency: true }, () => {
     assert.deepEqual(await inbox(inviteeId), invitation("Hoops Host", `/match/${matchId}`));
   });
 
-  test("a sender's name longer than 40 characters is cut to 40", async () => {
-    const { sender, matchId, inviteeId } = await hostAndInvitee("L".repeat(60));
+  // (A name over 40 characters, or an empty one, can't be stored any more: GM names have 2-24.)
+  test("a sender with the longest GM name (24 characters) is named in full", async () => {
+    const { sender, matchId, inviteeId } = await hostAndInvitee("L".repeat(GM_NAME_MAX));
     await invite({ targetId: inviteeId, path: `/match/${matchId}` }, sender);
-    assert.deepEqual(await inbox(inviteeId), invitation("L".repeat(40), `/match/${matchId}`));
-  });
-
-  test("a sender with an empty name is called 'Someone'", async () => {
-    const { sender, matchId, inviteeId } = await hostAndInvitee("");
-    await invite({ targetId: inviteeId, path: `/match/${matchId}` }, sender);
-    assert.deepEqual(await inbox(inviteeId), invitation("Someone", `/match/${matchId}`));
+    assert.deepEqual(await inbox(inviteeId), invitation("L".repeat(GM_NAME_MAX), `/match/${matchId}`));
   });
 
   // ── Sad path ──────────────────────────────────────────────────────────────────

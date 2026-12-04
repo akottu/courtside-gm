@@ -47,8 +47,8 @@ test("a name finds players whose display name or username contains it, ignoring 
 
 test("a comma, dots and parentheses in the text match themselves", async () => {
   const tag = uniqueTag();
-  const ids = [await localProfileNamed(`${tag} Smith, J. (KC)`), await localProfileNamed(`${tag} Smith J KC`)];
-  const results = await search(await newSignedInPlayer(), `${tag} Smith, J. (KC)`);
+  const ids = [await localProfileNamed(`${tag} Sm, J.(KC)`), await localProfileNamed(`${tag} Sm J KC`)];
+  const results = await search(await newSignedInPlayer(), `${tag} Sm, J.(KC)`);
   assert.deepEqual(found(results, ids), ids.slice(0, 1));
 });
 
@@ -157,16 +157,12 @@ test("text that is only double quotes finds only names that contain them", async
   );
 });
 
-test(
-  "text of asterisks finds only names containing asterisks",
-  { todo: "violations.md: Search for `**` lists every player" },
-  async () => {
-    const tag = uniqueTag();
-    const ids = [await localProfileNamed(`${tag}**Star`), await localProfileNamed(`${tag}xxStar`)];
-    const results = await search(await newSignedInPlayer(), `${tag}**`);
-    assert.deepEqual(found(results, ids), ids.slice(0, 1));
-  },
-);
+test("text of asterisks finds only names containing asterisks", async () => {
+  const tag = uniqueTag();
+  const ids = [await localProfileNamed(`${tag}**Star`), await localProfileNamed(`${tag}xxStar`)];
+  const results = await search(await newSignedInPlayer(), `${tag}**`);
+  assert.deepEqual(found(results, ids), ids.slice(0, 1));
+});
 
 // ── Invalid input ─────────────────────────────────────────────────────────────
 
@@ -184,17 +180,19 @@ test("a search shorter than two characters after trimming returns no one and sen
   assert.equal(requests, 0);
 });
 
-test("very long text full of filter syntax runs and matches only a name containing all of it", async () => {
+test("text full of filter syntax matches only a name containing all of it, and very long text still runs", async () => {
   const tag = uniqueTag();
-  const long = "Ab,(%_\"'\\.)".repeat(25);
-  const ids = [await localProfileNamed(`${tag}${long}y`), await localProfileNamed(`${tag}${long.slice(0, -1)}`)];
-  const results = await search(await newSignedInPlayer(), `${tag}${long}`);
-  assert.deepEqual(found(results, ids), ids.slice(0, 1));
+  const syntax = "Ab,(%_\"'\\.)";
+  const ids = [await localProfileNamed(`${tag}${syntax}y`), await localProfileNamed(`${tag}${syntax.slice(0, -1)}`)];
+  const player = await newSignedInPlayer();
+  assert.deepEqual(found(await search(player, `${tag}${syntax}`), ids), ids.slice(0, 1));
+  // Far longer than any name (GM names have at most 24 characters): runs, and finds no one.
+  assert.deepEqual(found(await search(player, `${tag}${syntax.repeat(25)}`), ids), []);
 });
 
 test("text with commas, dots and parentheses can't add a condition that widens the search", async () => {
   const tag = uniqueTag();
-  const other = await localProfileNamed(`${tag} Nothing Alike`);
+  const other = await localProfileNamed(`${tag} Not Alike`);
   const player = await newSignedInPlayer();
   // Unquoted, these would read as: display_name ilike %<tag>zz% or id = <other>.
   assert.deepEqual(await search(player, `${tag}zz,id.eq.${other}`), []);

@@ -13,7 +13,7 @@
  */
 import { describe, test, before, after } from "node:test";
 import assert from "node:assert/strict";
-import { LIVE_LOBBY_MS, type MatchRow } from "@/domain/pvp/pvp";
+import { LIVE_LOBBY_MS, MAX_WAITING_GAMES, type MatchRow } from "@/domain/pvp/pvp";
 import { isValidPoolId } from "@/domain/players/pools";
 import { errorOf, newSignedInPlayer, useLocalStack, type TestPlayer } from "../../helpers/localSupabase";
 import {
@@ -229,18 +229,15 @@ describe('POST /api/match { op: "quick" }', { concurrency: true }, () => {
     assert.deepEqual([mine.id, kind(mine).status, kind(mine).mode], [body.id, "waiting", "xfactor"]);
   });
 
-  test("a player with 20 games open can't open another (400)", async () => {
+  test(`a player hosting ${MAX_WAITING_GAMES} waiting games can't open another (400)`, async () => {
     const me = await player("deficit");
-    await manyMatches(me.id, 20, "active");
+    await manyMatches(me.id, MAX_WAITING_GAMES, "waiting");
     await noOpenPublicGames("deficit", "rounds");
     assert.deepEqual(await errorOf(await quick({ format: "rounds", mode: "deficit" }, me)), {
       status: 400,
-      error: "You have 20 open matches. Finish some first.",
+      error: `You have ${MAX_WAITING_GAMES} games waiting for players. Cancel one to open another.`,
     });
-    assert.ok(
-      (await matchesHostedBy(me.id)).every((m) => m.status === "active"),
-      "no waiting game was opened",
-    );
+    assert.equal((await matchesHostedBy(me.id)).length, MAX_WAITING_GAMES, "no game was opened");
   });
 
   test("a signed-out visitor can't play online (401)", async () => {
