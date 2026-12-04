@@ -89,9 +89,12 @@ export async function searchProfiles(
   return rows.filter((r) => `${r.display_name}\n${r.username ?? ""}`.toLowerCase().includes(text));
 }
 
-/** Whether the player gets the daily email (`profiles.email_notifications`, on unless turned off). */
-export async function fetchEmailNotifications(client: SupabaseClient, userId: string): Promise<boolean> {
-  const { data, error } = await client.from("profiles").select("email_notifications").eq("id", userId).maybeSingle();
+/**
+ * Whether the signed-in player gets the daily email (`profiles.email_notifications`,
+ * on unless turned off). Private, so it comes through get_my_profile().
+ */
+export async function fetchEmailNotifications(client: SupabaseClient): Promise<boolean> {
+  const { data, error } = await client.rpc("get_my_profile").select("email_notifications").maybeSingle();
   if (error) throw new Error(error.message);
   return typeof data?.email_notifications === "boolean" ? data.email_notifications : true;
 }
