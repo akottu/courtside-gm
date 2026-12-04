@@ -24,8 +24,8 @@ Don't fix these opportunistically inside unrelated changes; each is fixed in its
 
 - [ ] **CPU and mode game results come from the browser** (`gameRecords.ts`, `modeSave.ts` insert client-computed results). Coin caps limit the damage. Phase 5.1.
 - [ ] **Cosmetic purchases** check price on the server but achievement eligibility only in the browser. Phase 5.1.
-- [ ] Low-risk database item deferred from Phase 0: public read of profile coins and email setting. See [db/DESIGN.md](../../db/DESIGN.md) §7. (Chat names now come from the profile and `get_friends` ignores `for_user`: fixed in the trust-security change.)
-- [ ] **`group_members` is readable by everyone** in production (names, seats, guest ids). Review with the group pages. Phase 5.
+- [x] ~~Public read of profile coins and email setting~~: others read only a profile's public columns; the player reads their own row through `get_my_profile()` (public-reads change). (Chat names now come from the profile and `get_friends` ignores `for_user`: fixed in the trust-security change.)
+- [x] ~~`group_members` is readable by everyone~~: a group's seats are readable only by whoever can read the group (public-reads change).
 - [x] **Tournament CPU winners can't be saved:** `daily_tournaments.winner_id` is a uuid but CPU ids look like `cpu-3`. Fix before tournaments ship. Removed: /tournament is gone.
 - [x] **One route builds its own admin client:** `src/app/api/tournament/route.ts` calls `createClient` instead of `getAdminClient()`. Phase 5. Removed: /tournament is gone.
 - [ ] **Environment variables read outside a config module:** 20 files. Phase 5.

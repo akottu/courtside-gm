@@ -36,7 +36,11 @@ comment on column public.profiles.email_notifications is
 
 alter table public.profiles enable row level security;
 revoke all on public.profiles from anon, authenticated;
-grant select on public.profiles to anon, authenticated;
+-- Everyone reads what other pages show: name, avatar, username, title, streak.
+-- Coins, purchases, unlocks, the email setting and the rest are the player's
+-- own: they read them through get_my_profile() below.
+grant select (id, display_name, avatar_url, username, gm_title, gm_title_reason, streak_count)
+  on public.profiles to anon, authenticated;
 -- Players edit only their name, avatar, username and email setting. Coins,
 -- purchases, unlocks, streaks and titles change only on the server.
 grant update (display_name, avatar_url, username, email_notifications) on public.profiles to authenticated;
@@ -50,6 +54,19 @@ create policy "Users can update own profile"
   on public.profiles for update
   using (auth.uid() = id)
   with check (auth.uid() = id);
+
+-- The signed-in player's own whole row (the table grants others only the public columns).
+create or replace function public.get_my_profile()
+returns setof public.profiles
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select * from public.profiles where id = auth.uid();
+$$;
+revoke all on function public.get_my_profile() from public, anon, authenticated;
+grant execute on function public.get_my_profile() to authenticated;
 
 -- Signup: a profile named "First L." from the Google account, cut to fit the name rule
 -- ("GM" when there's too little), so a long or odd name never blocks a sign-up.
