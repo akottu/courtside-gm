@@ -1,5 +1,4 @@
 import { shuffle } from "@/domain/players/categories";
-import { expectedScore } from "./rating";
 import { getPool } from "@/domain/players/pools";
 import { bestSlotForPosition, openSlotIndexes, optimalOpenSlots, reoptimizeRoster } from "@/domain/draft/draft";
 import { simulateSeries, teamStrength, type SeriesResult } from "@/domain/simulation/simulation";
@@ -540,24 +539,6 @@ export function bracketPlaces(results: GroupResults): { place: number[]; pointDi
     place[seat] = i > 0 && better(prev, seat) === 0 ? place[prev] : i + 1;
   });
   return { place, pointDiff };
-}
-
-/** One rating change per seat: every series played is an Elo game between its two GMs. (Old groups.) */
-export function groupRatingChanges(results: GroupResults, ratingOf: (seat: number) => number, k = 48): number[] {
-  const out = results.place.map(() => 0);
-  for (const round of results.rounds) {
-    for (const s of round) {
-      if (s.b === null) continue;
-      const ra = ratingOf(s.a);
-      const rb = ratingOf(s.b);
-      const expectedA = expectedScore(ra - rb);
-      const scoreA = s.winner === s.a ? 1 : 0;
-      const delta = Math.round(k * (scoreA - expectedA));
-      out[s.a] += delta;
-      out[s.b] -= delta;
-    }
-  }
-  return out;
 }
 
 /** Validates one GM's list against the pool, returning it in pool order. */

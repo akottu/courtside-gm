@@ -26,7 +26,7 @@ Source: a full read-only codebase review done on 2026-11-21: UI layer, applicati
 - [ ] **Do Phase 0 (security) first?** Strongly recommended.
 - [ ] **Production database:** confirm the actual production schema, policies and grants. Production may differ from the scripts.
 - [ ] **Is the repository public?** If yes, the admin email hardcoded in `app/api/admin/regen-titles/route.ts` is already exposed.
-- [ ] **`/career` and `/tournament` pages:** keep or remove? `/career` has no links to it. `/tournament` appears only in `app/sitemap.ts`.
+- [x] **`/career` and `/tournament` pages:** removed (2026-12-04), with `/api/tournament` and the unused group Quick Match op. The database tables they used (`daily_tournaments`) are kept, not dropped; whether to drop them is a later decision.
 
 ---
 

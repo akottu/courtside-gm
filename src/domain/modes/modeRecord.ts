@@ -14,7 +14,6 @@ export const SAVED_GAME_MODES = [
   "full-gm",
   "gauntlet",
   "playoff-run",
-  "career",
   "mystery",
   "deficit",
   "nomination",
