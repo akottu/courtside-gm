@@ -1,7 +1,7 @@
 // Re-seating a finished roster: reoptimizeRoster (src/domain/draft/draft.ts).
 // Placement during the draft is greedy, so the end of the draft re-seats every
 // player for the least total position penalty (the standard game, group
-// drafts, the career page's CPU roster).
+// drafts).
 // Invalid input: n/a, the roster comes from the draft engine.
 import assert from "node:assert/strict";
 import { test } from "node:test";

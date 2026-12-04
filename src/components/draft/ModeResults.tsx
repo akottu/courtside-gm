@@ -67,7 +67,7 @@ interface ModeResultsProps {
   historyView?: ReactNode;
   /**
    * False when the opponent's roster was built rather than drafted (Playoff
-   * Run, Career): their rows show no bids.
+   * Run): their rows show no bids.
    */
   opponentDrafted?: boolean;
   /** A player each side drafted who doesn't play (Package Deal's cut), shown under its lineup. */

@@ -16,7 +16,7 @@ export function notify(userId: string, type: string, title: string, body?: strin
 }
 
 /**
- * Notify multiple users at once (e.g. all tournament entrants).
+ * Notify multiple users at once (e.g. every GM in a group game).
  */
 export function notifyMany(
   userIds: string[],

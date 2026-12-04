@@ -53,7 +53,6 @@ export default function ResultsPage() {
   const origin = useGameOrigin();
   const { user, displayName, avatarUrl } = useAuth();
   const { draft, series, challengeWeek, dailyDate, beatMyLineupId, draftPool, resetGame } = useGame();
-  const isTournament = false; // Tournament now uses its own /tournament page
   const [challengeUrl, setChallengeUrl] = useState<string | null>(null);
   const [challengeCreating, setChallengeCreating] = useState(false);
   const [challengeSubmitted, setChallengeSubmitted] = useState(false);
@@ -357,7 +356,6 @@ export default function ResultsPage() {
         recapSource={recap.source}
         recapSettled={recap.settled}
         challengeWeek={challengeWeek}
-        tournamentEntry={isTournament}
         difficulty={draft.difficulty}
         onSaved={setSavedGameId}
       />

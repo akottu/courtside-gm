@@ -32,7 +32,7 @@ interface ModeSaveIndicatorProps {
 /**
  * Lightweight save indicator for the new game modes (Blacktop, Full GM, etc.).
  * Saves the game, awards coins, and shows the result — same UX as the standard
- * GameSaveIndicator but without challenge/mission/tournament/streak logic.
+ * GameSaveIndicator but without challenge/mission/streak logic.
  */
 export default function ModeSaveIndicator({
   params,

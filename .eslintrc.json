@@ -268,8 +268,7 @@
         "src/app/match/\\[id\\]/page.tsx",
         "src/app/\\(site\\)/page.tsx",
         "src/app/\\(site\\)/play/cpu/page.tsx",
-        "src/app/results/page.tsx",
-        "src/app/\\(site\\)/tournament/page.tsx"
+        "src/app/results/page.tsx"
       ],
       "rules": {
         "@typescript-eslint/no-restricted-imports": [
