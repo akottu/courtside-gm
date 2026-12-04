@@ -6,7 +6,7 @@ import { splitRecap } from "@/domain/recap/recapShared";
 import { useState } from "react";
 import PlayerSilhouette from "@/components/ui/PlayerSilhouette";
 import RecapBadge from "./RecapBadge";
-import type { GameRecord, SavedRosterSlot } from "@/domain/gameRecord";
+import { shownResult, type GameRecord, type SavedRosterSlot } from "@/domain/gameRecord";
 import { categoryName } from "@/domain/simulation/stats";
 
 function formatDate(iso: string): string {
@@ -87,7 +87,7 @@ export default function SavedGameCard({ game }: { game: GameRecord }) {
         </span>
 
         <span className="shrink-0 text-right">
-          <span className="block font-mono text-sm font-bold text-neutral-200">{game.series_result}</span>
+          <span className="block font-mono text-sm font-bold text-neutral-200">{shownResult(game)}</span>
           <span className="block text-2xs text-neutral-500">avg {Number(game.user_avg_rating).toFixed(1)}</span>
         </span>
 
