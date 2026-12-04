@@ -12,7 +12,8 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { HttpError } from "./apiServer";
 import { BOTS, botRoll, isBot } from "@/domain/pvp/bots";
 import {
-  BOARD,
+  BOARD_SIZE,
+  FRANCHISE_HISTORY_MONTHS,
   BRACKET_ORDER,
   dayOfMonth,
   fairPrice,
@@ -26,6 +27,7 @@ import {
   lotPrice,
   openingPrice,
   pickLotPlayer,
+  tierOf,
   planClaim,
   versionKey,
   previousMonth,
@@ -105,13 +107,24 @@ async function listedThisMonth(db: SupabaseClient, month: string): Promise<Set<s
   return new Set(((data ?? []) as LotRow[]).map((l) => versionKey({ id: l.player_id, season: l.season })));
 }
 
-/** Puts a new player of `tier` in an empty spot (another server may beat us to it; that's fine). */
-async function fillSlot(db: SupabaseClient, month: string, slot: number, listed: Set<string>): Promise<void> {
-  const tier = BOARD[slot];
-  const player = pickLotPlayer(tier, listed);
+/**
+ * Puts a new player in an empty spot (another server may beat us to it;
+ * that's fine). `onBoard`: the ids of the players on the board now, so no
+ * player has two versions up at once.
+ */
+async function fillSlot(
+  db: SupabaseClient,
+  month: string,
+  slot: number,
+  listed: Set<string>,
+  onBoard: Set<number>,
+): Promise<void> {
+  const player = pickLotPlayer(listed, onBoard);
   if (!player) return;
   listed.add(versionKey(player));
-  const lot = { month, slot, tier, player_id: player.id, start_price: openingPrice(player) };
+  onBoard.add(player.id);
+  // The tier is kept for older pages; the board no longer has spots by tier.
+  const lot = { month, slot, tier: tierOf(player.rating), player_id: player.id, start_price: openingPrice(player) };
   const { error } = await db.from("franchise_lots").insert({ ...lot, season: player.season ?? null });
   if (error && /season/.test(error.message)) {
     // The season column comes with db/changes/2026-12-02-2-franchise-versions.sql; until it's run, list him without it.
@@ -120,7 +133,7 @@ async function fillSlot(db: SupabaseClient, month: string, slot: number, listed:
   }
 }
 
-/** Drops lots past their free day and fills every empty spot. Returns the board. */
+/** Drops lots past their free day and fills every empty spot, so the board always has BOARD_SIZE. Returns the board. */
 export async function tidyBoard(db: SupabaseClient, month: string, now = Date.now()): Promise<LotRow[]> {
   let lots = await openLots(db, month);
   // Past their free day, or not a real NBA player (from before the board left those out).
@@ -134,10 +147,13 @@ export async function tidyBoard(db: SupabaseClient, month: string, now = Date.no
       .is("dropped_at", null);
   }
   lots = lots.filter((l) => !expired.includes(l));
-  const missing = BOARD.map((_, slot) => slot).filter((slot) => !lots.some((l) => l.slot === slot));
+  const missing = Array.from({ length: BOARD_SIZE }, (_, slot) => slot).filter(
+    (slot) => !lots.some((l) => l.slot === slot),
+  );
   if (missing.length > 0) {
     const listed = await listedThisMonth(db, month);
-    for (const slot of missing) await fillSlot(db, month, slot, listed);
+    const onBoard = new Set(lots.map((l) => l.player_id));
+    for (const slot of missing) await fillSlot(db, month, slot, listed, onBoard);
     lots = await openLots(db, month);
   }
   return lots.sort((a, b) => a.slot - b.slot);
@@ -441,13 +457,13 @@ export async function monthResult(db: SupabaseClient, month: string): Promise<Mo
   return (data as MonthResult | null) ?? null;
 }
 
-/** Every finished month, newest first, with its champion's name. */
+/** The last year of finished months, newest first, with each champion's name. */
 export async function finishedMonths(db: SupabaseClient): Promise<{ month: string; champion: string | null }[]> {
   const { data, error } = await db
     .from("franchise_results")
     .select("month, standings, champion")
     .order("month", { ascending: false })
-    .limit(36);
+    .limit(FRANCHISE_HISTORY_MONTHS);
   if (error) throw new Error(`franchise months: ${error.message}`);
   return ((data ?? []) as Pick<MonthResult, "month" | "standings" | "champion">[]).map((r) => ({
     month: r.month,

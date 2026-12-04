@@ -2,12 +2,13 @@
  * Franchise of the Month: every GM builds one 13-man Full GM roster over a
  * calendar month, from one live board everybody shares.
  *
- * - The board has 10 lots: 2 stars, 3 starters, 3 role players, 2 bench
- *   players. Each lot opens at its own price, a little above or below what
- *   the player is worth, and the price falls every hour: whatever it opened
- *   at, it reaches $0 after LOT_DAYS days. A player still unclaimed after a
- *   free day is dropped. Whenever a lot is claimed or dropped, a new player
- *   of the same tier takes the spot with a fresh price.
+ * - The board always has 10 lots, each any player at all: a board can be
+ *   full of stars or full of bench guys (they expire anyway). Each lot opens
+ *   at its own price, a little above or below what the player is worth, and
+ *   the price falls every hour: whatever it opened at, it reaches $0 after
+ *   LOT_DAYS days. A player still unclaimed after a free day is dropped.
+ *   Whenever a lot is claimed or dropped, a new player takes the spot with a
+ *   fresh price.
  * - First come, first served: claiming a lot pays its price right now.
  *   Claim as many as you can afford, any time.
  * - Money: $50 the day you join, plus $10 every other day you show up (open
@@ -21,8 +22,10 @@
  *   ($5 a Practice Gym, +1, up to $40 an Elite Campus, +5), added to your
  *   team score and played in the playoffs.
  * - Players are season versions ("2009 Kobe Bryant"). Several versions of one
- *   player can come up in a month, but a version listed once (claimed or
- *   dropped) never comes back that month. A team has one version of a player at most.
+ *   player can come up in a month (only in Franchise), but never two on the
+ *   board at once: 2011 Dwight Howard can come up only once 2010 Dwight is
+ *   off the board. A version listed once (claimed or dropped) never comes back
+ *   that month. A team has one version of a player at most.
  * - Power rankings are team score, straight up. When the month ends, the top
  *   8 play a bracket of simulated best-of-seven series.
  */
@@ -51,25 +54,10 @@ export const DAILY_MONEY = 10;
 export const LATE_MONEY = 5;
 
 export type LotTier = "star" | "starter" | "role" | "bench";
-/** The board's ten spots, in order. */
-export const BOARD: LotTier[] = [
-  "star",
-  "star",
-  "starter",
-  "starter",
-  "starter",
-  "role",
-  "role",
-  "role",
-  "bench",
-  "bench",
-];
-export const TIER_LABEL: Record<LotTier, string> = {
-  star: "Star",
-  starter: "Starter",
-  role: "Role",
-  bench: "Bench",
-};
+/** Spots on the board. */
+export const BOARD_SIZE = 10;
+/** The least rating a lot can have: anyone lower never beats a minimum contract by enough to matter. */
+export const LOT_MIN_RATING = 72;
 
 export function tierOf(rating: number): LotTier {
   if (rating >= 91) return "star";
@@ -180,10 +168,18 @@ export function franchisePlayer(id: number, season?: number | null): Player | nu
   return (season ? byKey?.get(`${id}@${season}`) : undefined) ?? byKey?.get(String(id)) ?? bestOf?.get(id) ?? null;
 }
 
-/** Someone for a spot of this tier: no version already listed this month. */
-export function pickLotPlayer(tier: LotTier, listed: Set<string>, rnd: () => number = Math.random): Player | null {
+/**
+ * Someone for an empty spot, of any quality: no version already listed this
+ * month, and nobody with another version on the board right now (`onBoard`:
+ * the player ids there).
+ */
+export function pickLotPlayer(
+  listed: Set<string>,
+  onBoard: Set<number>,
+  rnd: () => number = Math.random,
+): Player | null {
   const options = franchisePlayers().filter(
-    (p) => tierOf(p.rating) === tier && p.rating >= 72 && !listed.has(versionKey(p)),
+    (p) => p.rating >= LOT_MIN_RATING && !listed.has(versionKey(p)) && !onBoard.has(p.id),
   );
   if (options.length === 0) return null;
   return options[Math.floor(rnd() * options.length)];
@@ -197,7 +193,7 @@ export function openingPrice(p: Player, rnd: () => number = Math.random): number
 // ── Team score ─────────────────────────────────────────────────────
 
 /** A minimum-salary filler for an empty spot. */
-const FILLER_RATING = 65;
+export const FILLER_RATING = 65;
 function filler(i: number): Player {
   return {
     id: -1000 - i,
@@ -273,6 +269,8 @@ export const BRACKET_ORDER: [number, number][] = [
 
 /** How many teams make the month-end playoffs. */
 export const FRANCHISE_PLAYOFF_TEAMS = 8;
+/** How many finished months the Franchise page lists (a year). */
+export const FRANCHISE_HISTORY_MONTHS = 12;
 
 /** A player as the Franchise pages show him. */
 export interface FranchisePlayerView {

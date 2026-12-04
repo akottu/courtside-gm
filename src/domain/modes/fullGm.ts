@@ -219,19 +219,24 @@ export function optimalGmAssignment(players: Player[]): number[] {
   return assignment;
 }
 
+/**
+ * Five or fewer players: the best spots among the five starting ones (not
+ * just the first few), so three players are a PG, a PF and a C if that's what
+ * they are. assignment[slot] is the player's index, or -1 for an open spot.
+ */
 function optimalSmall(players: Player[], n: number): number[] {
-  const indices = Array.from({ length: n }, (_, i) => i);
-  const perms = permutations(indices);
-  let best = perms[0];
+  if (n === 0) return [];
+  const slots = [0, 1, 2, 3, 4];
+  let best: number[] = slots.map(() => -1);
   let bestScore = -Infinity;
-  for (const perm of perms) {
+  // Every way to give the n players n of the five spots, in order.
+  for (const perm of permutations(slots)) {
+    const chosen = perm.slice(0, n);
     let score = 0;
-    for (let slot = 0; slot < n; slot++) {
-      score += players[perm[slot]].rating - gmPenalty(players[perm[slot]].positions, slot);
-    }
+    chosen.forEach((slot, i) => (score += players[i].rating - gmPenalty(players[i].positions, slot)));
     if (score > bestScore) {
       bestScore = score;
-      best = perm;
+      best = slots.map((slot) => chosen.indexOf(slot));
     }
   }
   return best;

@@ -60,16 +60,47 @@ export function useModeStandings(modeId: string | null): { rows: ModeLeaderRow[]
   return { rows, loading };
 }
 
-/** The signed-in player's own standing in a rated mode (for below the top five); null otherwise. */
+/** Your own standing per mode and player, kept like the standings (a row loads once, shows at once after). */
+const mineCache = new Map<string, { at: number; mine: MyStanding | null }>();
+const mineLoading = new Map<string, Promise<MyStanding | null>>();
+const mineKey = (modeId: string, uid: string) => `my-standing:${modeId}:${uid}`;
+
+/** Your standing in a mode: from the cache if fresh, else loaded once at a time (also used to load it ahead). */
+export function loadMyStanding(modeId: string, uid: string): Promise<MyStanding | null> {
+  const key = mineKey(modeId, uid);
+  const hit = mineCache.get(key);
+  if (hit && Date.now() - hit.at < STANDINGS_FRESH_MS) return Promise.resolve(hit.mine);
+  const pending = mineLoading.get(key);
+  if (pending) return pending;
+  const p = fetchMyStanding(modeId, uid)
+    .then((mine) => {
+      mineCache.set(key, { at: Date.now(), mine });
+      writeCached(key, mine);
+      return mine;
+    })
+    .finally(() => mineLoading.delete(key));
+  mineLoading.set(key, p);
+  return p;
+}
+
+/**
+ * The signed-in player's own standing in a rated mode (for below the top
+ * five); null otherwise. Shows the last one known at once, with the board,
+ * then the fresh one.
+ */
 export function useMyStanding(modeId: string | null): MyStanding | null {
   const { user } = useAuth();
   const uid = user?.id ?? null;
   const [mine, setMine] = useState<MyStanding | null>(null);
   useEffect(() => {
-    setMine(null);
-    if (!modeId || !uid) return;
+    if (!modeId || !uid) {
+      setMine(null);
+      return;
+    }
+    const key = mineKey(modeId, uid);
+    setMine(mineCache.get(key)?.mine ?? readCached<MyStanding | null>(key) ?? null);
     let active = true;
-    void fetchMyStanding(modeId, uid).then((m) => {
+    void loadMyStanding(modeId, uid).then((m) => {
       if (active) setMine(m);
     });
     return () => {

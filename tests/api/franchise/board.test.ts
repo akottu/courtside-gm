@@ -15,7 +15,7 @@
 import { before, test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  BOARD,
+  BOARD_SIZE,
   daysInMonth,
   franchiseMonth,
   monthEnd,
@@ -74,8 +74,8 @@ test("the front page shows this month, a full board (as stored) and the league w
       "lots",
     ) as { id: string; slot: number; tier: string }[];
     assert.deepEqual(
-      stored.map((l) => l.tier),
-      BOARD,
+      stored.map((l) => l.slot),
+      Array.from({ length: BOARD_SIZE }, (_, slot) => slot),
       "every spot on the board is filled and stored",
     );
     assert.deepEqual(
@@ -149,7 +149,7 @@ test("an unknown view is read as the front page", async () => {
     assert.equal(res.status, 200);
     const json = await res.json();
     assert.equal(json.month, month);
-    assert.equal(json.board.length, BOARD.length);
+    assert.equal(json.board.length, BOARD_SIZE);
     assert.deepEqual(json.league, []);
   });
 });

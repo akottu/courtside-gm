@@ -1,6 +1,7 @@
 "use client";
 
 import { pollWhileVisible } from "@/hooks/pollWhileVisible";
+import { readCached, useIsoLayoutEffect, writeCached } from "@/hooks/useCachedState";
 import Avatar from "@/components/ui/Avatar";
 import Icon from "@/components/ui/Icon";
 import PlayerSilhouette from "@/components/ui/PlayerSilhouette";
@@ -12,8 +13,9 @@ import {
   FRANCHISE_PLAYOFF_TEAMS,
   FRANCHISE_PRIZES,
   LOT_DAYS,
-  TIER_LABEL,
+  tierOf,
   franchiseFacility,
+  franchiseMonth,
   rosterScore,
   lotPrice,
   planClaim,
@@ -71,6 +73,7 @@ interface Overview {
   me?: Me;
 }
 
+/** A lot's colour by how good the player is (the board itself has no tiers). */
 const TIER_COLOR: Record<LotTier, string> = {
   star: "#f59e0b",
   starter: "#38bdf8",
@@ -94,6 +97,15 @@ export default function FranchisePage() {
   /** A finished month to look back at, or null for this month, live. */
   const [past, setPast] = useState<string | null>(null);
 
+  // Last visit's board and team show at once (this browser, this month); the fresh ones replace them.
+  const cacheKey = user ? `franchise:${user.id}` : "franchise:public";
+  useIsoLayoutEffect(() => {
+    const cached = readCached<Overview>(cacheKey);
+    if (!cached || cached.month !== franchiseMonth()) return;
+    setData((d) => d ?? cached);
+    setMe((m) => m ?? cached.me ?? null);
+  }, [cacheKey]);
+
   const load = useCallback(async () => {
     if (user) {
       const r = await postAsUser<Overview>("/api/franchise", { action: "view" });
@@ -101,6 +113,7 @@ export default function FranchisePage() {
         setData(r);
         setMe(r.me ?? null);
         setError(null);
+        writeCached(`franchise:${user.id}`, r);
       } else setError(r.error);
       return;
     }
@@ -109,6 +122,7 @@ export default function FranchisePage() {
     if (res?.ok && body) {
       setData(body as Overview);
       setError(null);
+      writeCached("franchise:public", body as Overview);
     } else setError((body as { error?: string } | null)?.error ?? "Couldn't load the board.");
   }, [user]);
 
@@ -389,7 +403,7 @@ function LotCard({
   // Spending money can knock your facilities down a tier.
   const facilityLoss =
     me && !short ? facilityFor(me.money).bonus - facilityFor(Math.max(0, me.money - (free ? 0 : price))).bonus : 0;
-  const color = TIER_COLOR[lot.tier];
+  const color = TIER_COLOR[tierOf(lot.player.rating)];
   let action = "Claim";
   if (!signedIn) action = "Sign in to claim";
   else if (me && !plan) action = myPlayers.some((p) => p.id === lot.player.id) ? "On your team" : "Wouldn't help";
@@ -398,7 +412,7 @@ function LotCard({
     <article className={`${card} flex flex-col gap-2.5 p-3.5`} style={{ borderColor: `${color}55` }}>
       <div className="flex items-center justify-between gap-2">
         <span className="text-2xs font-bold uppercase tracking-[0.12em]" style={{ color }}>
-          {TIER_LABEL[lot.tier]}
+          {free ? "Free today" : `${LOT_DAYS - daysGone}d to free`}
         </span>
         <span
           className="flex gap-0.5"
