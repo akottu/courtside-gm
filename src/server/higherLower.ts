@@ -10,6 +10,7 @@ export interface RunOutcome {
   streak: number;
   /** False for a second try at the day's run: only the first counts. */
   counted: boolean;
+  /** The caller's longest saved run (an uncounted retry doesn't count). */
   best: number;
   /** The day's run as a rated game (10+ wins, 5 to 9 draws); none for endless runs. */
   rating?: DailyRating;
@@ -43,7 +44,8 @@ export async function recordRun(
     .order("streak", { ascending: false })
     .limit(1);
   if (bestError) throw new Error(`higher_lower_runs: ${bestError.message}`);
-  const best = Math.max(replay.streak, (top?.[0]?.streak as number) ?? 0);
+  // The best counts saved runs only: an uncounted retry at the day's run never raises it.
+  const best = Math.max(counted ? replay.streak : 0, (top?.[0]?.streak as number) ?? 0);
   if (!daily) return { streak: replay.streak, counted, best };
   // The run is kept whatever happens to the rating, so a rating failure is logged, not thrown.
   const rating = await rateDailyPuzzle(db, userId, "higher-lower", day, {

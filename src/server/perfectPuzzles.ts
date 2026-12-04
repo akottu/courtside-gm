@@ -33,17 +33,26 @@ function refFor(id: string): PuzzleRef {
   return ref;
 }
 
-/** The player's puzzle rating and how many rated puzzles they've played. */
+/**
+ * The player's puzzle rating and how many rated puzzles they've played: wins,
+ * losses and draws. The ratings row keeps only wins and losses, so draws are
+ * counted from their rated attempts (Perfect Team puzzle ids have a "~").
+ */
 async function solverRating(db: SupabaseClient, userId: string): Promise<{ rating: number; games: number }> {
-  const { data, error } = await db
-    .from("ratings")
-    .select("rating, wins, losses")
-    .eq("user_id", userId)
-    .eq("format", PUZZLE_FORMAT)
-    .maybeSingle();
-  if (error) throw new Error(`ratings: ${error.message}`);
-  if (!data) return { rating: RATING_START, games: 0 };
-  return { rating: data.rating as number, games: (data.wins as number) + (data.losses as number) };
+  const [row, drawn] = await Promise.all([
+    db.from("ratings").select("rating, wins, losses").eq("user_id", userId).eq("format", PUZZLE_FORMAT).maybeSingle(),
+    db
+      .from("puzzle_attempts")
+      .select("puzzle_id", { count: "exact", head: true })
+      .eq("user_id", userId)
+      .eq("result", 0.5)
+      .like("puzzle_id", "%~%"),
+  ]);
+  if (row.error) throw new Error(`ratings: ${row.error.message}`);
+  if (drawn.error) throw new Error(`puzzle_attempts: ${drawn.error.message}`);
+  if (!row.data) return { rating: RATING_START, games: 0 };
+  const { rating, wins, losses } = row.data as { rating: number; wins: number; losses: number };
+  return { rating, games: wins + losses + (drawn.count ?? 0) };
 }
 
 /** Stored ratings for these puzzles; the ones never offered get their start rating, stored now. */

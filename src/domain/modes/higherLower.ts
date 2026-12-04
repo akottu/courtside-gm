@@ -91,6 +91,17 @@ export function isRight(shown: Player, next: Player, guess: Guess): boolean {
 /** The seed for a day's run (the same for everyone). */
 export const dailyRunSeed = (day: string) => `hl-${day}`;
 
+/**
+ * Whether a finished run counts toward the player's best. Only saved runs count:
+ * every endless run, and the first try at the day's run. When the server has
+ * answered, its `counted` decides (it knows about tries in other browsers);
+ * otherwise a day's run counts only if this browser hadn't finished it already.
+ */
+export function countsTowardBest(daily: boolean, finishedHereBefore: boolean, serverCounted: boolean | null): boolean {
+  if (serverCounted !== null) return serverCounted;
+  return !daily || !finishedHereBefore;
+}
+
 /** A share line: the streak, and a 🟩 per right guess then 🟥 for the miss (capped so it fits). */
 export function shareLine(streak: number, daily: boolean, day: string): string {
   const shown = Math.min(streak, 20);
