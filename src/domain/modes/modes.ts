@@ -277,7 +277,11 @@ export const GROUP_RATED_MODES = [
   { id: "playoff-run", name: "Playoff Run", short: "Playoff", emoji: "🏆", color: SOLO_MODE_COLOR },
   { id: "gauntlet", name: "The Cut", short: "The Cut", emoji: "✂️", color: GROUP_MODE_COLOR },
   { id: "sealed-list", name: "Sealed List", short: "Sealed", emoji: "📝", color: GROUP_MODE_COLOR },
+  { id: "read-the-room", name: "Read the Room", short: "Room", emoji: "🎯", color: GROUP_MODE_COLOR },
 ] as const;
+
+/** The group modes with an Online lobby. */
+export type GroupLobbyMode = "gauntlet" | "sealed-list" | "read-the-room";
 
 /** Modes played only against the CPU: Bidding War's open auction needs a bidder who answers at once. */
 export const CPU_RATED_MODES: readonly { id: string; name: string; short: string; emoji: string; color: string }[] = [

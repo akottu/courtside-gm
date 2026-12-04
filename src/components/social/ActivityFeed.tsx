@@ -135,6 +135,7 @@ export default function ActivityFeed() {
         if (g.mode === "steal") return "Steal";
         if (g.mode === "bidding-war") return "Bidding War";
         if (g.mode === "sealed-list") return "Sealed List";
+        if (g.mode === "read-the-room") return "Read the Room";
         if (g.mode === "package-deal") return "Package Deal";
         if (g.mode === "falling-price") return "Falling Price";
         if (g.mode === "downhill") return "Downhill";

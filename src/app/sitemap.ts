@@ -39,6 +39,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       "steal",
       "bidding-war",
       "sealed-list",
+      "read-the-room",
       "package-deal",
       "falling-price",
       "downhill",

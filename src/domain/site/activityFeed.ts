@@ -28,6 +28,7 @@ export const SAVED_MODE_NAMES: Record<string, string> = {
   steal: "Steal",
   "bidding-war": "Bidding War",
   "sealed-list": "Sealed List",
+  "read-the-room": "Read the Room",
   "package-deal": "Package Deal",
   "falling-price": "Falling Price",
   downhill: "Downhill",

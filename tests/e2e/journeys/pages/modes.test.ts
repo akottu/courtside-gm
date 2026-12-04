@@ -3,7 +3,7 @@
  * the CPU draft modes (/draft, /blacktop, /deficit, /downhill, /falling-price,
  * /bidding-war, /full-gm, /luxury-tax, /mystery, /nomination, /open-book, /package-deal, /second-price, /steal, /sunk-cost,
  * /x-factor, /career) with the pool asked for, the runs (/gauntlet,
- * /playoff-run) at their start, and /sealed-list, a group game only, which
+ * /playoff-run) at their start, and /sealed-list and /read-the-room, group games only, which
  * explains itself and sends the player to set one up.
  *
  * Playing each mode to a result: see the play-and-save journeys.
@@ -99,6 +99,23 @@ test("/sealed-list explains the group game and links to setting one up with frie
   assert.equal(await jp.page.getByRole("textbox", { name: /^Bid on / }).count(), 0);
   assert.equal(await jp.page.getByRole("heading", { name: "Your roster" }).count(), 0);
   assertNoPageErrors(jp, "/sealed-list");
+  await jp.context.close();
+});
+
+test("/read-the-room explains the median rule and links to setting one up with friends", async () => {
+  const jp = await visitorOn(browser(), `/read-the-room?category=${POOL}`);
+  await jp.page.getByRole("heading", { level: 1, name: "Read the Room" }).waitFor();
+  const text = await textOf(jp, "main");
+  assert.match(text, /Group game · \d+–\d+ GMs/i);
+  assert.match(text, /The median bid wins/);
+  const setUp = jp.page.getByRole("link", { name: "Set up with friends" });
+  assert.equal(await setUp.getAttribute("href"), "/play/friends?mode=read-the-room");
+  // A game against seven CPU GMs is saved, so a visitor is asked to sign in first.
+  await jp.page.getByRole("button", { name: "Sign in to play" }).waitFor();
+  // No CPU game is dealt: no bid list, no draft board.
+  assert.equal(await jp.page.getByRole("textbox", { name: /^Bid on / }).count(), 0);
+  assert.equal(await jp.page.getByRole("heading", { name: "Your roster" }).count(), 0);
+  assertNoPageErrors(jp, "/read-the-room");
   await jp.context.close();
 });
 

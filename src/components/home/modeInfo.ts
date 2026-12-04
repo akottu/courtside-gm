@@ -27,6 +27,7 @@ export const MODE_INFO: Record<string, { name: string; icon: IconName; color: st
   steal: { name: "Steal", icon: "back_hand", color: ALT_MODE_COLOR },
   "bidding-war": { name: "Bidding War", icon: "gavel", color: ALT_MODE_COLOR },
   "sealed-list": { name: "Sealed List", icon: "edit_note", color: GROUP_MODE_COLOR },
+  "read-the-room": { name: "Read the Room", icon: "my_location", color: GROUP_MODE_COLOR },
   "package-deal": { name: "Package Deal", icon: "link", color: ALT_MODE_COLOR },
   "falling-price": { name: "Falling Price", icon: "hourglass_bottom", color: ALT_MODE_COLOR },
   downhill: { name: "Downhill", icon: "downhill_skiing", color: ALT_MODE_COLOR },

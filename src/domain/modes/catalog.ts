@@ -191,6 +191,15 @@ const ENTRIES: Omit<ModeInfo, "color">[] = [
     plays: EVERYWHERE,
   },
   {
+    id: "read-the-room",
+    name: "Read the Room",
+    emoji: "🎯",
+    href: "/read-the-room",
+    tagline: "3–8 GMs hand in sealed lists · the median bid wins, not the highest",
+    kind: "Group",
+    plays: EVERYWHERE,
+  },
+  {
     id: "second-price",
     name: "Second Price",
     emoji: "2️⃣",
