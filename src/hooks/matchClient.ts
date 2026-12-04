@@ -1,5 +1,6 @@
 "use client";
 
+import { pollWhileVisible } from "./pollWhileVisible";
 import { useCallback, useEffect, useState } from "react";
 import type { MatchRow, SealedBid } from "@/domain/pvp/pvp";
 import { isUuid } from "@/domain/ids";
@@ -123,9 +124,9 @@ export function useMatch(id: string | null, userId: string | null) {
     } catch {
       // Realtime subscription failed — polling will still work
     }
-    const poll = setInterval(() => void refresh(), POLL_MS);
+    const stopPolling = pollWhileVisible(() => void refresh(), POLL_MS);
     return () => {
-      clearInterval(poll);
+      stopPolling();
       if (channel) void client.removeChannel(channel);
     };
   }, [id, userId, refresh]);
@@ -165,8 +166,7 @@ export function useMyMatches(userId: string | null, { activeOnly = false }: { ac
       return;
     }
     void refresh();
-    const t = setInterval(() => void refresh(), 30_000);
-    return () => clearInterval(t);
+    return pollWhileVisible(() => void refresh(), 30_000);
   }, [userId, refresh]);
 
   return { matches, failed, refresh };

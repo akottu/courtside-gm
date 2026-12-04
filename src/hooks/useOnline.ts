@@ -1,5 +1,6 @@
 "use client";
 
+import { pollWhileVisible } from "./pollWhileVisible";
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "./AuthContext";
@@ -47,8 +48,8 @@ export function useOpenGames() {
     const [duels, groups] = await Promise.all([
       supabase
         .from("matches")
-        // "*" rather than a column list: works before and after the modes migration.
-        .select("*")
+        // Only what the list shows: each row's draft state is most of its size.
+        .select("id, host_id, host_name, category, format, mode, shot_clock, created_at")
         .eq("status", "waiting")
         .eq("visibility", "public")
         .gte("created_at", since)
@@ -56,7 +57,7 @@ export function useOpenGames() {
         .limit(40),
       supabase
         .from("group_matches")
-        .select("*")
+        .select("id, host_id, host_name, category, mode, size, format, pace, created_at")
         .eq("status", "waiting")
         .eq("visibility", "public")
         .order("created_at", { ascending: false })
@@ -116,8 +117,7 @@ export function useOpenGames() {
 
   useEffect(() => {
     void load();
-    const t = setInterval(() => void load(), 15_000);
-    return () => clearInterval(t);
+    return pollWhileVisible(() => void load(), 15_000);
   }, [load]);
 
   async function join(g: OpenGame) {
@@ -163,8 +163,7 @@ export function useOnlineLobby(mode: "gauntlet" | "sealed-list") {
   useEffect(() => {
     setLobby(null);
     void load();
-    const t = setInterval(() => void load(), 15_000);
-    return () => clearInterval(t);
+    return pollWhileVisible(() => void load(), 15_000);
   }, [load]);
 
   async function join() {

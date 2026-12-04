@@ -11,10 +11,11 @@ export const metadata: Metadata = { alternates: { canonical: "/" } };
 /**
  * Built on the server with the public cards already filled in (drafts today,
  * featured GM, Daily Draft and Weekly Challenge standings, Franchise), and
- * rebuilt at most once a minute, so every visitor, even a first-time one,
- * gets a page that's already populated. The browser then freshens each card.
+ * rebuilt at most every five minutes, so every visitor, even a first-time
+ * one, gets a page that's already populated. The browser then freshens each
+ * card (each rebuild reads yesterday's games and every board, so not more).
  */
-export const revalidate = 60;
+export const revalidate = 300;
 
 const DAILY_PAID = [COINS.DAILY_1ST, COINS.DAILY_2ND, COINS.DAILY_3RD, COINS.DAILY_4TH, COINS.DAILY_5TH].length;
 

@@ -6,6 +6,7 @@ function ordinal(n: number): string {
   return n + (s[(v - 20) % 10] || s[v] || s[0]);
 }
 
+import { pollWhileVisible } from "@/hooks/pollWhileVisible";
 import { PoolLabel } from "@/components/ui/TeamBadge";
 import Icon from "@/components/ui/Icon";
 import { btnOutline, btnWeekly } from "@/components/ui";
@@ -24,7 +25,7 @@ import { readCached, useIsoLayoutEffect, writeCached } from "@/hooks/useCachedSt
 import { useHomeNow, useHomeSeed } from "@/components/home/HomeSeed";
 
 // Standings are live: everyone can see where they stand and keep trying.
-const REFRESH_MS = 20_000;
+const REFRESH_MS = 60_000;
 
 type Tab = "this" | "last";
 
@@ -101,10 +102,10 @@ export default function WeeklyChallenge({
       });
     load();
     // A closed week can't change, so only this week's standings poll.
-    const t = tab === "this" ? setInterval(load, REFRESH_MS) : null;
+    const stopPolling = tab === "this" ? pollWhileVisible(load, REFRESH_MS) : null;
     return () => {
       active = false;
-      if (t) clearInterval(t);
+      stopPolling?.();
     };
   }, [shownWeek.week, tab]);
 
