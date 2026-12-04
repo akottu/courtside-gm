@@ -154,16 +154,12 @@ test("without a Resend key the job fails (500): no email, no notification", asyn
   assert.deepEqual(await dailyDraftNotes(player, 0), []);
 });
 
-test(
-  "an active player with email off still gets the in-app notification when nobody is emailed",
-  { todo: "violations.md: daily-email skips in-app notifications when nobody has email on" },
-  async () => {
-    const quiet = await gm(`Quiet ${uniqueTag()}`, { signedUpDaysAgo: 30, playedDaysAgo: 2, email: false });
+test("an active player with email off still gets the in-app notification when nobody is emailed", async () => {
+  const quiet = await gm(`Quiet ${uniqueTag()}`, { signedUpDaysAgo: 30, playedDaysAgo: 2, email: false });
 
-    const { result: res, emails } = await withFakeResend(() => runJob([quiet]));
+  const { result: res, emails } = await withFakeResend(() => runJob([quiet]));
 
-    assert.equal(res.status, 200);
-    assert.deepEqual(emails, []);
-    assert.equal((await dailyDraftNotes(quiet)).length, 1);
-  },
-);
+  assert.equal(res.status, 200);
+  assert.deepEqual(emails, []);
+  assert.equal((await dailyDraftNotes(quiet)).length, 1);
+});

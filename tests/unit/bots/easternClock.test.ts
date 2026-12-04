@@ -47,16 +47,12 @@ test("a minute after Eastern midnight is the new Eastern day, one minute in", ()
   assert.equal(iso(c.midnight), "2026-12-02T05:00:00.000Z");
 });
 
-test(
-  "on the days the clocks change, midnight is when that Eastern day really began",
-  { todo: "violations.md: Bot schedule midnight an hour off on clock-change days" },
-  () => {
-    // 2026-03-08: clocks go forward at 2am; the day began at 00:00 EST = 05:00 UTC.
-    assert.equal(iso(at("2026-03-08T16:00:00Z").midnight), "2026-03-08T05:00:00.000Z");
-    // 2026-11-01: clocks go back at 2am; the day began at 00:00 EDT = 04:00 UTC.
-    assert.equal(iso(at("2026-11-01T16:00:00Z").midnight), "2026-11-01T04:00:00.000Z");
-  },
-);
+test("on the days the clocks change, midnight is when that Eastern day really began", () => {
+  // 2026-03-08: clocks go forward at 2am; the day began at 00:00 EST = 05:00 UTC.
+  assert.equal(iso(at("2026-03-08T16:00:00Z").midnight), "2026-03-08T05:00:00.000Z");
+  // 2026-11-01: clocks go back at 2am; the day began at 00:00 EDT = 04:00 UTC.
+  assert.equal(iso(at("2026-11-01T16:00:00Z").midnight), "2026-11-01T04:00:00.000Z");
+});
 
 // Invalid input: not applicable. The bot tick passes Date.now(), a number of
 // milliseconds; there is no outside input.

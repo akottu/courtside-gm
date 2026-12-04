@@ -291,27 +291,21 @@ describe("perfect-team attempt", { concurrency: true }, () => {
     assert.deepEqual((await stored(me.id, pz.ref.id)).attempts, []);
   });
 
-  test(
-    "a day's puzzle for a date that doesn't exist is refused (400) and nothing is stored",
-    { todo: "violations.md: Perfect Team takes made-up dates as day's puzzles" },
-    async () => {
-      const me = await newSignedInPlayer();
-      // A random past year, so a run where the bug is still there leaves rows nobody else reads.
-      const year = String(1000 + Math.floor(Math.random() * 1000));
-      for (const puzzleId of [`d~${year}-13-01`, `d~${year}-02-30`, `d~${year}-00-00`]) {
-        const ref = parsePuzzleId(puzzleId, viablePools(), currentDay());
-        const picks = ref
-          ? ids([...puzzlePlayers(ref)].sort((a, b) => a.price - b.price).slice(0, 5))
-          : [1, 2, 3, 4, 5];
-        assert.deepEqual(
-          await errorOf(await attempt({ puzzleId, picks }, me)),
-          { status: 400, error: "That isn't a puzzle." },
-          puzzleId,
-        );
-      }
-      assert.deepEqual((await stored(me.id, "")).attempts, []);
-    },
-  );
+  test("a day's puzzle for a date that doesn't exist is refused (400) and nothing is stored", async () => {
+    const me = await newSignedInPlayer();
+    // A random past year, so a run where the bug is still there leaves rows nobody else reads.
+    const year = String(1000 + Math.floor(Math.random() * 1000));
+    for (const puzzleId of [`d~${year}-13-01`, `d~${year}-02-30`, `d~${year}-00-00`]) {
+      const ref = parsePuzzleId(puzzleId, viablePools(), currentDay());
+      const picks = ref ? ids([...puzzlePlayers(ref)].sort((a, b) => a.price - b.price).slice(0, 5)) : [1, 2, 3, 4, 5];
+      assert.deepEqual(
+        await errorOf(await attempt({ puzzleId, picks }, me)),
+        { status: 400, error: "That isn't a puzzle." },
+        puzzleId,
+      );
+    }
+    assert.deepEqual((await stored(me.id, "")).attempts, []);
+  });
 
   test("four picks, six, picks that aren't whole numbers, no puzzle id, or a body that isn't JSON are a 400", async () => {
     const [me, pz] = [await newSignedInPlayer(), await freshPuzzle()];

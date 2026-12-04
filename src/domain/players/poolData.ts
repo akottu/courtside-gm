@@ -20,7 +20,8 @@ export function poolIds(): string[] {
 }
 
 export function hasPool(id: string): boolean {
-  return id in load().pools;
+  // Own keys only: "toString" or "constructor" are on every object, and a list isn't an id.
+  return typeof id === "string" && Object.hasOwn(load().pools, id);
 }
 
 /** A pool's entries, exactly as in src/content/pools/<id>.json ([] for an unknown id). */
