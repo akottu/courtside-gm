@@ -2,6 +2,8 @@
 -- game score ('21-14', margin 7) instead of '1-0'. Replaces the function only;
 -- run any time (before or after the deploy: the app reads it the same way).
 
+begin;
+
 -- A week's board: each player's best day, wins first, then the series margin,
 -- then the final team score (chemistry in), then who finished first; with how
 -- many days they've played and the pool of their best day. A one-game mode
@@ -45,3 +47,5 @@ as $$
 $$;
 revoke all on function public.get_mode_week_leaderboard(text, integer) from public, anon, authenticated;
 grant execute on function public.get_mode_week_leaderboard(text, integer) to anon, authenticated;
+
+commit;
