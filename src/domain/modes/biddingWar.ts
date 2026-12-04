@@ -13,8 +13,10 @@
 import { cpuActionFor, resolveRound, type BidAction, type DraftState } from "@/domain/draft/draft";
 import type { Side } from "@/domain/types";
 
-/** Seconds you have for each raise; run out and you drop. */
+/** Seconds you have for each raise against the CPU; run out and you drop. */
 export const WAR_SECONDS = 6;
+/** Head-to-head, a little longer, for the round trip to the server. */
+export const WAR_LIVE_SECONDS = 8;
 /** How long the CPU takes over its raise, so the auction reads as one. */
 export const WAR_CPU_MS = 700;
 
@@ -57,6 +59,21 @@ export function startWar(state: DraftState): DraftState {
       cpuLimit: cpuWarLimit(state),
     },
   });
+}
+
+/**
+ * Head-to-head: opens the auction for the player up, with no CPU limit in it
+ * (each side is a person, or a CPU seat that works out its own at its turn).
+ */
+export function openMatchWar(state: DraftState): DraftState {
+  const s = startWar({ ...state, war: state.war ?? null });
+  return s.war && s.war.cpuLimit !== 0 ? { ...s, war: { ...s.war, cpuLimit: 0 } } : s;
+}
+
+/** A CPU seat's move on its turn in a head-to-head auction: raise while the next dollar is within its bid on him. */
+export function seatWarRaises(state: DraftState, limit: number): boolean {
+  const w = state.war;
+  return Boolean(w && w.price + 1 <= limit && canRaise(state, w.turn));
 }
 
 /** Whether `side` may raise now: its turn, still in, and it can afford the next dollar. */

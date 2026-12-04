@@ -116,6 +116,11 @@ export function sideOf(match: Pick<MatchRow, "host_id" | "guest_id">, userId: st
 /** Which sides still owe a move right now. */
 export function sidesOwing(match: Pick<MatchRow, "status" | "state" | "host_bid_in" | "guest_bid_in">): Side[] {
   if (match.status !== "active" || !match.state) return [];
+  // Bidding War: whoever's turn it is in the auction.
+  if (match.state.phase === "bidding" && match.state.war) {
+    const w = match.state.war;
+    return w.out[w.turn] ? [] : [w.turn];
+  }
   if (match.state.phase === "bidding") {
     // A side with no money left bids $0 automatically, so it never owes a bid.
     const owing: Side[] = [];

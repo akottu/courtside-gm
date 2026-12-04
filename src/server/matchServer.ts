@@ -8,6 +8,7 @@ import { getPool, isValidPoolId, poolName } from "@/domain/players/pools";
 import { pickRandomPool } from "@/domain/players/randomPool";
 import { gameMode, isGameMode, LIVE_ONLY_MODES, modeStrength, type GameModeId } from "@/domain/modes/modes";
 import { fallingOpenPrice, fallingPriceAt, fallingRoundMs } from "@/domain/modes/fallingPrice";
+import { WAR_LIVE_SECONDS } from "@/domain/modes/biddingWar";
 import { HINT_COSTS, isHintType, redactState, revealHint, type RevealedHints } from "@/domain/modes/mystery";
 import { canUserPlayPool } from "./serverPoolCheck";
 import { sendEmailToUser } from "./sendEmail";
@@ -43,6 +44,9 @@ import {
   autoStealPatch,
   cpuStealFor,
   stealPatch,
+  cpuWarRaises,
+  warPatch,
+  warTimeoutPatch,
   cpuNominationIdFor,
   nominatePatch,
   cpuActionFor,
@@ -97,6 +101,7 @@ export type MatchBody =
   | { op: "grab"; id: string; turn?: unknown }
   | { op: "place"; id: string; slot: number }
   | { op: "steal"; id: string; take: boolean }
+  | { op: "raise" | "drop"; id: string; price?: number }
   | { op: "forfeit"; id: string }
   | { op: "cancel"; id: string }
   | { op: "ready"; id: string }
@@ -131,6 +136,7 @@ async function loadMatch(db: SupabaseClient, id: string): Promise<MatchRow> {
 
 const isMystery = (match: Pick<MatchRow, "mode">) => match.mode === "mystery";
 const isFalling = (match: Pick<MatchRow, "mode">) => match.mode === "falling-price";
+const isWar = (match: Pick<MatchRow, "mode">) => match.mode === "bidding-war";
 
 /**
  * Whenever a write opens a new move (a bidding round, or the sealed lists),
@@ -161,7 +167,10 @@ function withClock(match: MatchRow, patch: MatchPatch): Record<string, unknown> 
         : isFalling(match)
           ? // Falling Price: the player is up until the price has run down to $0 (src/domain/modes/fallingPrice).
             fallingRoundMs(fallingOpenPrice(patch.state.userBudget, patch.state.cpuBudget))
-          : shotClockOf(match) * 1000;
+          : isWar(match) && phase === "bidding"
+            ? // Bidding War: each turn in the auction gets its own short clock.
+              WAR_LIVE_SECONDS * 1000
+            : shotClockOf(match) * 1000;
   return { ...patch, round_deadline: open && ready ? new Date(Date.now() + ms).toISOString() : null };
 }
 
@@ -489,6 +498,18 @@ async function playCpuSeats(db: SupabaseClient, id: string): Promise<void> {
       }
       continue;
     }
+    if (s.phase === "bidding" && s.war) {
+      // Bidding War: a CPU or bot seat on its turn raises within its bid on him, or drops out.
+      if (!cpu.includes(s.war.turn)) return;
+      const uid = m[seat(s.war.turn).id];
+      if (!seatReady(m, uid)) return;
+      const patch = warPatch(m, uid as string, cpuWarRaises(m, botOf(uid ?? "")?.skill ?? "all-star"));
+      if (await writeMatch(db, m, patch)) {
+        await finishMatch(db, m, patch);
+        tellOpponent(m, uid);
+      }
+      continue;
+    }
     const owed = sidesOwing(m).filter((side) => cpu.includes(side) && seatReady(m, m[seat(side).id]));
     if (s.phase !== "bidding" || owed.length === 0) return;
     for (const side of owed) {
@@ -747,6 +768,9 @@ export async function handleMatch(
         } else if (phase === "stealing") {
           // Out of time on a steal: he stays with whoever won him.
           patch = autoStealPatch(match);
+        } else if (phase === "bidding" && match.state?.war) {
+          // Bidding War: out of time on your turn, you drop out.
+          patch = warTimeoutPatch(match);
         } else if (phase === "nominating") {
           // Out of time to nominate: the best player left goes up; the bidding clock starts fresh.
           patch = autoNominatePatch(match);
@@ -859,6 +883,7 @@ export async function handleMatch(
       const action: BidAction = body.passed ? { passed: true } : { passed: false, amount: bidAmountOf(body.amount) };
       const match = await loadMatch(db, body.id);
       if (isFalling(match)) throw new HttpError(400, "In Falling Price you grab on the clock.");
+      if (isWar(match)) throw new HttpError(400, "In Bidding War you raise or drop out on your turn.");
       validateBid(match, userId, action);
       const turn = match.turn;
       const ins = await db.from("match_bids").insert({
@@ -957,6 +982,31 @@ export async function handleMatch(
         const f = side ? seat(side) : null;
         const patch: MatchPatch = {
           ...placePatch(match, userId, Number(body.slot)),
+          ...(f ? { [f.cpu]: false, [f.misses]: 0 } : {}),
+        };
+        if (await writeMatch(db, match, patch)) {
+          await finishMatch(db, match, patch);
+          await playCpuSeats(db, match.id);
+          return { ok: true };
+        }
+      }
+      throw new HttpError(409, "The match changed. Refresh and try again.");
+    }
+
+    case "raise":
+    case "drop": {
+      // Bidding War: your turn in the auction, raise $1 or drop out. A raise for a price that's
+      // already moved (the clock or the other side got there first) is refused, not applied twice.
+      if (body.price !== undefined && !Number.isInteger(body.price))
+        throw new HttpError(400, "Say which price you're answering.");
+      for (let i = 0; i < MAX_RETRIES; i++) {
+        const match = await loadMatch(db, body.id);
+        if (body.price !== undefined && match.state?.war && match.state.war.price !== body.price)
+          throw new HttpError(409, "The price moved: look again.");
+        const side = sideOf(match, userId);
+        const f = side ? seat(side) : null;
+        const patch: MatchPatch = {
+          ...warPatch(match, userId, body.op === "raise"),
           ...(f ? { [f.cpu]: false, [f.misses]: 0 } : {}),
         };
         if (await writeMatch(db, match, patch)) {

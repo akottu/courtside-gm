@@ -251,7 +251,7 @@ const ENTRIES: Omit<ModeInfo, "color">[] = [
     href: "/bidding-war",
     tagline: "No blind bids · raise $1 at a time until someone drops out",
     kind: "1v1",
-    plays: ["CPU"],
+    plays: EVERYWHERE,
   },
   {
     id: "falling-price",

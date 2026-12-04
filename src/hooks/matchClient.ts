@@ -28,6 +28,7 @@ export type MatchActionBody =
   | { op: "grab"; id: string; turn: number }
   | { op: "place"; id: string; slot: number }
   | { op: "steal"; id: string; take: boolean }
+  | { op: "raise" | "drop"; id: string; price?: number }
   | { op: "forfeit"; id: string }
   | { op: "cancel"; id: string }
   | { op: "ready"; id: string }
