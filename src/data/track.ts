@@ -1,6 +1,7 @@
 "use client";
 
 import { track as vercelTrack } from "@vercel/analytics";
+import { getAccessToken } from "./getAccessToken";
 
 /**
  * Funnel tracking: does a visitor start a draft, finish it, share it, and
@@ -220,4 +221,21 @@ export function applyOptOutParam() {
     if (v === "1") set(OPT_OUT_KEY, "1");
     if (v === "0") set(OPT_OUT_KEY, null);
   } catch {}
+}
+
+/**
+ * Whether the signed-in player is an admin (asked of the server, so no email
+ * lives in the code). False when signed out or the server can't say.
+ */
+export async function fetchIsAdmin(): Promise<boolean> {
+  const token = await getAccessToken();
+  if (!token) return false;
+  try {
+    const res = await fetch("/api/account/admin", { headers: { authorization: `Bearer ${token}` } });
+    const body = (await res.json().catch(() => null)) as { admin?: unknown } | null;
+    return res.ok && body?.admin === true;
+  } catch {
+    // Offline or the server is down: treat as a player; at worst one admin visit is counted.
+    return false;
+  }
 }

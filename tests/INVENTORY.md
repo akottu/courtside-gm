@@ -6,7 +6,13 @@ Every action a player or the server can take, read from the code, and the tests 
 - **Tests** (generated): the test files that import the rule, reach the route and name the op, visit the page, or name the database function or table. Guard tests (`api/guards/`) cover every route's refusal of callers without credentials.
 - **Happy / Sad / Invalid** (written by people): `yes` when a test in the Tests column checks that path, `missing`, or `n/a: <reason>` when the path can't happen. **Notes** (written by people): anything a reader needs, e.g. “only reached through X”.
 
-**747 actions: 730 have all three paths, 17 are missing at least one, 0 are unreviewed.**
+**748 actions: 731 have all three paths, 17 are missing at least one, 0 are unreviewed.**
+
+## API /api/account/admin
+
+| Action | Tests | Happy | Sad | Invalid | Notes |
+|---|---|---|---|---|---|
+| `GET /api/account/admin` | [api/account/admin.test.ts](api/account/admin.test.ts), [api/guards/badToken.test.ts](api/guards/badToken.test.ts), [api/guards/noCredentials.test.ts](api/guards/noCredentials.test.ts) | yes | yes | yes |  |
 
 ## API /api/account/delete
 
