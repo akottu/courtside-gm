@@ -64,6 +64,7 @@ import { useTabTitle } from "@/hooks/useTabTitle";
 import { saveLastSetup } from "@/data/lastSetup";
 import { announcePlayed } from "@/hooks/AchievementsContext";
 import ShareButton, { lineupIds } from "@/components/results/ShareButton";
+import { ONLINE_HREF } from "@/domain/modes/catalog";
 
 function Shell({ children }: { children: React.ReactNode }) {
   return (
@@ -407,7 +408,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
               disabled={busy}
               onClick={() =>
                 void act({ op: "leave", id: match.id }, () =>
-                  router.push(backTargetOf(match) === "online" ? "/play/online" : "/play/friends"),
+                  router.push(backTargetOf(match) === "online" ? ONLINE_HREF : "/play/friends"),
                 )
               }
             >

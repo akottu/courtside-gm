@@ -9,6 +9,7 @@ import { useAuth } from "@/hooks/AuthContext";
 import { CPU_TIER_IDS, DIFFICULTY_LABELS } from "@/domain/cpu/cpu";
 import { groupAction } from "@/hooks/groupClient";
 import { GROUP_MODE_COLOR } from "@/domain/modes/modes";
+import { ONLINE_HREF } from "@/domain/modes/catalog";
 
 const CUT_COLOR = GROUP_MODE_COLOR;
 
@@ -105,7 +106,7 @@ export default function TheCutPage() {
           Make a game for friends
         </Link>{" "}
         (any empty seats can be CPUs), or join one on{" "}
-        <Link href="/play/online" className="font-semibold text-brand-400">
+        <Link href={ONLINE_HREF} className="font-semibold text-brand-400">
           Online
         </Link>
         .

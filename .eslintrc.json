@@ -226,7 +226,6 @@
         "src/components/progression/DailyThemeCard.tsx",
         "src/components/progression/Leaderboard.tsx",
         "src/components/progression/PoolUnlockProgress.tsx",
-        "src/components/progression/RatingLeaderboard.tsx",
         "src/components/progression/StreakAndMissions.tsx",
         "src/components/progression/WeeklyChallenge.tsx",
         "src/components/results/GameSaveIndicator.tsx",

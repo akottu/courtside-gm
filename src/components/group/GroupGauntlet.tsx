@@ -34,6 +34,7 @@ import {
   type GauntletRoundLog,
   type GauntletState,
 } from "@/domain/pvp/groupGauntlet";
+import { ONLINE_HREF } from "@/domain/modes/catalog";
 
 // Same pacing as the single-player screens (src/hooks/useModeDraft).
 const REVEAL_MS = 1700;
@@ -42,7 +43,7 @@ const FREE_AWARD_MS = 1600;
 const AUTO_BID_MS = 500;
 
 const BACK = {
-  online: { href: "/play/online", label: "Online" },
+  online: { href: ONLINE_HREF, label: "Online" },
   custom: { href: "/play/friends", label: "Custom Game" },
   home: { href: "/", label: "Home" },
 } as const;

@@ -1,6 +1,6 @@
 /**
  * Action: the hourly prizes a mode's board shows, 1st to 5th (hourlyPrizes:
- * RatingLeaderboard and ModeStandings, and what hourlyCoins pays).
+ * ModeStandings, and what hourlyCoins pays).
  * Standard pays the most; every other paid board (the mode ratings, The Cut's
  * best streaks, Playoff Run's titles) pays the same smaller prizes.
  *
