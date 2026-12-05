@@ -7,17 +7,30 @@ import ModeUnlockActions from "@/components/modes/ModeUnlockActions";
 import { useAuth } from "@/hooks/AuthContext";
 import { useCpuLevelChoice } from "@/hooks/useCpuLevelChoice";
 import { useCpuRatings } from "@/hooks/useCpuRatings";
+import { useModeRatings } from "@/hooks/useModeRatings";
 import { useModeStatuses } from "@/hooks/useModeStatuses";
 import { usePlayOnline } from "@/hooks/usePlayOnline";
 import { CPU_TIER_IDS, DIFFICULTY_LABELS } from "@/domain/cpu/cpu";
-import { cpuStartHref, friendModeChoice, modesFor, startCopy, type Opponent } from "@/domain/modes/catalog";
+import {
+  cpuStartHref,
+  friendModeChoice,
+  modesFor,
+  onlineLobbyOf,
+  startCopy,
+  type Opponent,
+} from "@/domain/modes/catalog";
 import { poolPlayersNeeded } from "@/domain/modes/poolNeeds";
 import AllModesBoard from "./AllModesBoard";
 import CpuLevelSlider from "./CpuLevelSlider";
 import ModeStandings from "./ModeStandings";
 import NewGameModeList from "./NewGameModeList";
+import OnlineSettings from "./OnlineSettings";
+import OnlineTileRating from "./OnlineTileRating";
+import OpenGames from "./OpenGames";
 import OpponentPicker from "./OpponentPicker";
+import PendingChallenges from "./PendingChallenges";
 import PoolPicker from "./PoolPicker";
+import YourGames from "./YourGames";
 
 const OPPONENT_WORDS: Record<Opponent, string> = { cpu: "vs CPU", friend: "with a friend", online: "online" };
 
@@ -27,6 +40,8 @@ const isOpponent = (v: string | null): v is Opponent => v === "cpu" || v === "fr
  * The New game screen: who you play (the CPU, a friend, someone online), the
  * modes that can be played that way, the pool and CPU level, and the
  * standings, then one button that starts it. ?vs= and ?mode= preselect.
+ * Online also shows your games, challenges for you, open games to join and
+ * your rating in each mode (this is the Online page: /play/online comes here).
  */
 export default function NewGame() {
   const params = useSearchParams();
@@ -42,6 +57,7 @@ export default function NewGame() {
   const [level, setLevel] = useCpuLevelChoice();
   const [category, setCategory] = useState(params.get("category") ?? "random");
   const [board, setBoard] = useState<"mode" | "all">("mode");
+  const ratings = useModeRatings(opponent === "online" ? (user?.id ?? null) : null);
 
   const modes = modesFor(opponent);
   // A mode this opponent can't play falls back to the first one that can.
@@ -63,10 +79,8 @@ export default function NewGame() {
   function start() {
     if (needsSignIn) return void signInWithGoogle();
     if (opponent === "online") {
-      if (mode.kind === "Group")
-        void online.joinLobby(
-          mode.id === "sealed-list" || mode.id === "read-the-room" || mode.id === "tag-team" ? mode.id : "gauntlet",
-        );
+      const lobby = onlineLobbyOf(mode.id);
+      if (lobby) void online.joinLobby(lobby);
       else void online.playOnline(mode.id);
       return;
     }
@@ -89,6 +103,12 @@ export default function NewGame() {
 
   return (
     <div className="flex flex-col gap-6">
+      {opponent === "online" && (
+        <>
+          <PendingChallenges />
+          <YourGames scope="all" hideWhenEmpty />
+        </>
+      )}
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px]">
         <div className="flex min-w-0 flex-col gap-6">
           <Step n={1} title="Play against">
@@ -97,12 +117,27 @@ export default function NewGame() {
               onChange={(o) => {
                 setOpponent(o);
                 online.clearError();
+                // Kept in the address, so going back (from a game, say) returns to the same view.
+                const next = new URLSearchParams(params.toString());
+                next.set("vs", o);
+                router.replace(`?${next.toString()}`, { scroll: false });
               }}
             />
           </Step>
           <Step n={2} title="Mode">
-            <NewGameModeList opponent={opponent} value={mode.id} onChange={pickMode} locked={(id) => !!lockOf(id)} />
+            <NewGameModeList
+              opponent={opponent}
+              value={mode.id}
+              onChange={pickMode}
+              locked={(id) => !!lockOf(id)}
+              aside={
+                opponent === "online" && ratings
+                  ? (m) => <OnlineTileRating ratings={ratings} modeId={m.id} />
+                  : undefined
+              }
+            />
           </Step>
+          {opponent === "online" && <OpenGames />}
         </div>
 
         <div className="flex min-w-0 flex-col gap-6 lg:sticky lg:top-4 lg:self-start">
@@ -121,6 +156,7 @@ export default function NewGame() {
                   )}
                   {versusCpu && <CpuLevelSlider level={level} onChange={setLevel} ratings={cpuRatings} />}
                   <p className="text-sm leading-relaxed text-neutral-300">{note}</p>
+                  {opponent === "online" && <OnlineSettings mode={mode} ratings={ratings} />}
                 </>
               )}
             </div>

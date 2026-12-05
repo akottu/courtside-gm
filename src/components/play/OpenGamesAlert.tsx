@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useAuth } from "@/hooks/AuthContext";
 import { supabase } from "@/data/supabase";
+import { ONLINE_HREF } from "@/domain/modes/catalog";
 
 export default function OpenGamesAlert() {
   const { user, loading: authLoading } = useAuth();
@@ -50,7 +51,7 @@ export default function OpenGamesAlert() {
 
   return (
     <Link
-      href="/play/online"
+      href={ONLINE_HREF}
       className="flex w-full items-center justify-between rounded-xl border border-green-500/30 bg-green-500/5 px-4 py-3 transition hover:bg-green-500/10"
     >
       <div className="flex items-center gap-2.5">

@@ -12,6 +12,7 @@ import { onlineCard } from "@/components/ui";
 import { modeInfo } from "./modeInfo";
 import { useAuth } from "@/hooks/AuthContext";
 import { ago, useOnlineLobby, useOpenGames, type OpenGame } from "@/hooks/useOnline";
+import { ONLINE_HREF } from "@/domain/modes/catalog";
 
 const tile = "flex min-w-0 flex-col gap-2 rounded-[14px] border border-[#1f2d2d] bg-[#111a1a] p-3";
 const tileBtn =
@@ -84,7 +85,7 @@ function StartTile() {
         <span className="block truncate text-sm font-bold text-white">Start a game</span>
         <span className="block truncate text-xs text-neutral-400">Any mode · someone joins</span>
       </span>
-      <Link href="/play/online" className={`${tileBtn} inline-flex items-center justify-center`}>
+      <Link href={ONLINE_HREF} className={`${tileBtn} inline-flex items-center justify-center`}>
         Start
       </Link>
     </li>
@@ -141,7 +142,7 @@ export default function OnlineNowCard({ urgent = 0 }: { urgent?: number }) {
       )}
       {user ? (
         <Link
-          href="/play/online"
+          href={ONLINE_HREF}
           className="mt-auto flex min-h-12 items-center justify-center gap-2 rounded-[14px] border border-teal-400 text-[15px] font-bold text-teal-200 transition hover:bg-teal-400/10"
         >
           Find a rated game <Icon name="arrow_forward" />

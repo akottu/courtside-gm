@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ONLINE_HREF } from "@/domain/modes/catalog";
 
 /**
  * Where a game was started: Custom Game, Online, or straight from home (the
@@ -18,7 +19,7 @@ const KEY = "cgm-origin";
 
 export const ORIGIN_LINKS: Record<GameOrigin, { href: string; label: string }> = {
   custom: { href: "/play/friends", label: "New Custom Game" },
-  online: { href: "/play/online", label: "Back to Online" },
+  online: { href: ONLINE_HREF, label: "Back to Online" },
   home: { href: "/", label: "Home" },
 };
 

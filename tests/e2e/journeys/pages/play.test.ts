@@ -1,6 +1,6 @@
 /**
  * Journey: the pages for choosing a game (/play/cpu, /play/friends,
- * /play/online) and the standing competitions (/franchise, /the-cut).
+ * /play/online, now New game with Online picked) and the standing competitions (/franchise, /the-cut).
  * Each shows a signed-in player their own options and data;
  * each keeps sign-in-only parts from a visitor.
  *
@@ -74,25 +74,32 @@ test("/play/friends with an unknown mode and a malformed challenge id starts a p
   await jp.context.close();
 });
 
-test("/play/online shows a signed-in player their own rating in each mode they've played", async () => {
+test("/play/online opens New game with Online picked, each mode showing the player's own rating", async () => {
   const jp = await signedInPage(browser(), `${uniqueTag()} Rated GM`);
   const { error } = await useLocalStack()
     .admin.from("ratings")
     .insert({ user_id: playerId(jp), format: "blacktop", rating: 1437, wins: 3, losses: 2 });
   assert.equal(error, null);
   await jp.page.goto(appUrl("/play/online"));
-  await jp.page.getByRole("heading", { level: 1, name: "Online" }).waitFor();
-  await jp.page.getByRole("heading", { name: "Find a 1v1" }).waitFor();
-  await jp.page.getByRole("complementary", { name: "Your ratings" }).getByText("1437").waitFor();
+  await jp.page.getByRole("heading", { level: 1, name: "New game" }).waitFor();
+  assert.match(jp.page.url(), /\/play\/new\?vs=online$/);
+  assert.equal(await jp.page.getByRole("radio", { name: /^Online/ }).getAttribute("aria-checked"), "true");
+  // The rating sits on its mode's tile, and in the settings once the mode is picked.
+  const blacktop = jp.page.getByRole("radio", { name: /^Blacktop/ });
+  await blacktop.getByText("1437").waitFor();
+  await blacktop.click();
+  await jp.page.getByText("Your Blacktop rating").waitFor();
+  await jp.page.getByRole("button", { name: "Open a new game instead" }).waitFor();
   assertNoPageErrors(jp, "/play/online");
   await jp.context.close();
 });
 
-test("/play/online asks a visitor to sign in and offers no 1v1 search", async () => {
+test("/play/online for a visitor is New game with Online picked, asking to sign in before any search", async () => {
   const jp = await visitorOn(browser(), "/play/online");
-  await jp.page.getByRole("heading", { level: 1, name: "Online" }).waitFor();
-  await jp.page.getByText("Sign in to play online").waitFor();
-  assert.equal(await jp.page.getByRole("heading", { name: "Find a 1v1" }).count(), 0);
+  await jp.page.getByRole("heading", { level: 1, name: "New game" }).waitFor();
+  assert.equal(await jp.page.getByRole("radio", { name: /^Online/ }).getAttribute("aria-checked"), "true");
+  await jp.page.getByRole("button", { name: "Sign in to play" }).waitFor();
+  assert.equal(await jp.page.getByRole("button", { name: "Open a new game instead" }).count(), 0);
   assertNoPageErrors(jp, "/play/online visitor");
   await jp.context.close();
 });

@@ -1,7 +1,7 @@
 /**
  * Action: the earliest last rated game that still keeps a GM on a rating board
  * (activeSince: the boards' database query in server/ratingPay.ts,
- * RatingLeaderboard and ModeStandings): exactly RATING_ACTIVE_DAYS (14) days
+ * ModeStandings): exactly RATING_ACTIVE_DAYS (14) days
  * before now, to the millisecond, whatever the clocks did in between.
  *
  * Sad path: none, date arithmetic with no refusal. Invalid input: none, `now`
