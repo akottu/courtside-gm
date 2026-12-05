@@ -30,9 +30,15 @@ export async function authedUser(db: SupabaseClient, request: Request) {
 /** Signed in AND listed in the `admins` table, or a 401/403 HttpError. */
 export async function requireAdmin(db: SupabaseClient, request: Request) {
   const user = await authedUser(db, request);
-  const { data: admin } = await db.from("admins").select("user_id").eq("user_id", user.id).maybeSingle();
-  if (!admin) throw new HttpError(403, "Not an admin.");
+  if (!(await isAdminUser(db, user.id))) throw new HttpError(403, "Not an admin.");
   return user;
+}
+
+/** Whether this account is in the `admins` table. */
+export async function isAdminUser(db: SupabaseClient, userId: string): Promise<boolean> {
+  const { data, error } = await db.from("admins").select("user_id").eq("user_id", userId).maybeSingle();
+  if (error) throw error;
+  return Boolean(data);
 }
 
 /**

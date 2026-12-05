@@ -2,13 +2,11 @@
 
 import { useEffect, useState } from "react";
 import { supabase } from "@/data/supabase";
-import { applyOptOutParam, markAdminSession, setTrackingSignedIn, trackVisit } from "@/data/track";
-
-const ADMIN_EMAIL = "akottu@gmail.com";
+import { applyOptOutParam, fetchIsAdmin, markAdminSession, setTrackingSignedIn, trackVisit } from "@/data/track";
 
 /**
  * Tags the current session with traffic_type=internal when the logged-in user
- * is the admin.  GA4's "Internal Traffic" data filter (set to Active) will
+ * is an admin (the server says so: /api/account/admin).  GA4's "Internal Traffic" data filter (set to Active) will
  * then exclude these events from reports.
  *
  * The same check keeps the admin out of the funnel tracking (src/data/track), and
@@ -29,13 +27,14 @@ export default function GaInternalTag() {
     }
     void supabase.auth
       .getUser()
-      .then(({ data }) => {
+      .then(async ({ data }) => {
         setTrackingSignedIn(Boolean(data.user));
-        if (data.user?.email === ADMIN_EMAIL) {
+        if (data.user && (await fetchIsAdmin())) {
           setIsAdmin(true);
           markAdminSession();
         }
       })
+      // Signed-in state unknown: count the visit as a player's (the finally below still runs).
       .catch(() => {})
       .finally(() => trackVisit());
   }, []);
