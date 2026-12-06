@@ -4,10 +4,12 @@ import { trackDraftFinished, trackShare } from "@/data/track";
 import { PoolLabel } from "@/components/ui/TeamBadge";
 import Icon, { IconText } from "@/components/ui/Icon";
 import RatingLine from "@/components/results/RatingLine";
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useRef, useState, useCallback } from "react";
 import Link from "next/link";
 import BackButton, { backTargetOf, NEW_GAME_VS } from "@/components/play/BackButton";
 import { ResultActions } from "@/components/draft/ModeResults";
+import ModeRulesButton, { GroupModeContext } from "@/components/group/ModeRulesButton";
+import GroupSeriesView from "@/components/group/GroupSeriesView";
 import ChatPanel from "@/components/social/ChatPanel";
 import InviteByName from "@/components/social/InviteByName";
 import LiveClock from "@/components/play/LiveClock";
@@ -25,7 +27,7 @@ import {
   type GroupMatchRow,
   type GroupMemberRow,
 } from "@/hooks/groupClient";
-import type { GroupResults, GroupState } from "@/domain/pvp/groupDraft";
+import type { BracketSeries, GroupResults, GroupState } from "@/domain/pvp/groupDraft";
 import { FORFEIT_AFTER_MS, LIVE_BID_SECONDS, LIVE_LIST_MINUTES } from "@/domain/pvp/pvp";
 import { categoryName } from "@/domain/simulation/stats";
 import { supabase } from "@/data/supabase";
@@ -55,6 +57,7 @@ function Shell({ children, wide = false }: { children: React.ReactNode; wide?: b
     <>
       <SiteHeader />
       <main className={`mx-auto flex min-h-[70vh] ${wide ? "max-w-4xl" : "max-w-xl"} flex-col gap-5 px-4 py-10`}>
+        <ModeRulesButton />
         {children}
       </main>
     </>
@@ -91,7 +94,9 @@ export default function GroupPage({ params }: { params: { id: string } }) {
 
   return (
     <>
-      <GroupPageInner params={params} guestSession={guestSession} onGuestJoined={setGuestSession} />
+      <GroupModeContext.Provider value={chatMatch?.mode ?? null}>
+        <GroupPageInner params={params} guestSession={guestSession} onGuestJoined={setGuestSession} />
+      </GroupModeContext.Provider>
       {!chatUser && guestSession && rejoinCode && <GuestRejoinCode code={rejoinCode} />}
       {showChat && (
         <ChatPanel
@@ -996,6 +1001,14 @@ function GroupResultsView({
 
   const me = state.seats.findIndex((s) => s.userId === userId);
   const champ = state.seats[results.champion];
+  // A round robin's series on show at the top: your first one to start, any one picked below.
+  const played = (results.table ? (results.games ?? []) : []).filter((g) => g.b !== null && g.series);
+  const [picked, setPicked] = useState<BracketSeries | null>(null);
+  const seriesRef = useRef<HTMLElement>(null);
+  const shownSeries =
+    state.teams || !results.table
+      ? null
+      : (picked ?? played.find((g) => g.a === me || g.b === me) ?? played[0] ?? null);
   const standings = state.seats
     .map((s, seat) => ({ seat, ...s, place: results.place[seat], rating: results.teamRatings[seat] }))
     .sort((a, b) => a.place - b.place || results.seeds.indexOf(a.seat) - results.seeds.indexOf(b.seat));
@@ -1060,12 +1073,32 @@ function GroupResultsView({
         </div>
       )}
 
+      {shownSeries && (
+        <section ref={seriesRef} aria-label="The series on show" className="scroll-mt-20">
+          <GroupSeriesView state={state} series={shownSeries} me={me} strengths={results.teamRatings} />
+        </section>
+      )}
+
       <section>
-        <h2 className="mb-3 text-center text-sm font-bold uppercase tracking-widest text-lime-400">
+        <h2 className="mb-1 text-center text-sm font-bold uppercase tracking-widest text-lime-400">
           {results.table ? "Round robin" : "Bracket"}
         </h2>
+        {results.table && (
+          <p className="mb-3 text-center text-xs text-neutral-500">
+            Every series is its own best-of-7 · tap one to see its games and box scores
+          </p>
+        )}
         {results.table ? (
-          <RoundRobinTable results={results} state={state} mySeat={me} />
+          <RoundRobinTable
+            results={results}
+            state={state}
+            mySeat={me}
+            selected={shownSeries}
+            onSelect={(s) => {
+              setPicked(s);
+              seriesRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+            }}
+          />
         ) : (
           <VisualBracket results={results} state={state} mySeat={me} />
         )}

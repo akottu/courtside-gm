@@ -131,6 +131,18 @@ export function saveGuestSession(matchId: string, session: { guestId: string; gu
   } catch {}
 }
 
+/**
+ * The action that starts a group mode against CPU GMs straight away (New
+ * game's Play vs the CPU), or null for a mode that isn't a group game.
+ */
+export function vsCpusAction(modeId: string): GroupActionBody | null {
+  if (modeId === "group-gauntlet") return { op: "cut_vs_cpus", category: null };
+  if (modeId === "tag-team") return { op: "tag_vs_cpus", category: null };
+  if (modeId === "sealed-list" || modeId === "read-the-room")
+    return { op: "sealed_vs_cpus", category: null, mode: modeId };
+  return null;
+}
+
 export async function groupAction(
   body: GroupActionBody,
 ): Promise<{ ok: true; data: Record<string, unknown> } | { ok: false; error: string }> {

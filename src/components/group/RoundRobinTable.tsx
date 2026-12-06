@@ -1,13 +1,19 @@
-import type { GroupResults, GroupState } from "@/domain/pvp/groupDraft";
+import type { BracketSeries, GroupResults, GroupState } from "@/domain/pvp/groupDraft";
 
 interface Props {
   results: GroupResults;
   state: GroupState;
   mySeat: number;
+  /** The series on show above; every series is a button that shows it. */
+  selected?: BracketSeries | null;
+  onSelect?: (s: BracketSeries) => void;
 }
 
-/** Sealed List's finish: the round robin's standings, then every series it was decided by. */
-export default function RoundRobinTable({ results, state, mySeat }: Props) {
+/**
+ * Sealed List's finish: the round robin's standings, then every series it was
+ * decided by, one per row (GM, the score, GM), each a button that shows it.
+ */
+export default function RoundRobinTable({ results, state, mySeat, selected, onSelect }: Props) {
   const table = results.table ?? [];
   const games = results.games ?? [];
   const name = (seat: number) => (seat === mySeat ? "You" : (state.seats[seat]?.name ?? "GM"));
@@ -45,29 +51,44 @@ export default function RoundRobinTable({ results, state, mySeat }: Props) {
           </tbody>
         </table>
       </div>
-      <ul className="grid gap-1.5 sm:grid-cols-2">
+      <ul className="grid gap-1.5 lg:grid-cols-2">
         {games.map((g) => {
           if (g.b === null || !g.series) return null;
           const aWins = g.series.userWins;
           const bWins = g.series.cpuWins;
+          const on = selected === g;
+          const mine = g.a === mySeat || g.b === mySeat;
           return (
-            <li
-              key={`${g.a}-${g.b}`}
-              className={`flex items-center justify-between gap-2 rounded-lg border px-3 py-2 text-sm ${
-                g.a === mySeat || g.b === mySeat ? "border-brand-500/40" : "border-neutral-800"
-              }`}
-            >
-              <span className={`min-w-0 truncate ${g.winner === g.a ? "font-bold text-white" : "text-neutral-400"}`}>
-                {name(g.a)}
-              </span>
-              <span className="shrink-0 font-mono text-xs text-neutral-300">
-                {aWins}–{bWins}
-              </span>
-              <span
-                className={`min-w-0 truncate text-right ${g.winner === g.b ? "font-bold text-white" : "text-neutral-400"}`}
+            <li key={`${g.a}-${g.b}`}>
+              <button
+                type="button"
+                onClick={() => onSelect?.(g)}
+                aria-pressed={on}
+                aria-label={`${name(g.a)} ${aWins}, ${name(g.b)} ${bWins}: see the series`}
+                className={`grid w-full grid-cols-[minmax(0,1fr)_5.5rem_minmax(0,1fr)] items-center gap-2 rounded-lg border px-3 py-2.5 text-sm transition hover:border-neutral-500 ${
+                  on
+                    ? "border-brand-400 bg-brand-selected ring-2 ring-brand-400/40"
+                    : mine
+                      ? "border-brand-500/40"
+                      : "border-neutral-800"
+                }`}
               >
-                {name(g.b)}
-              </span>
+                <span
+                  className={`min-w-0 truncate text-left ${g.winner === g.a ? "font-bold text-white" : "text-neutral-400"}`}
+                >
+                  {name(g.a)}
+                </span>
+                <span className="flex items-center justify-center font-mono text-neutral-300">
+                  <span className={`w-6 text-right ${g.winner === g.a ? "font-bold text-white" : ""}`}>{aWins}</span>
+                  <span className="w-5 text-center text-neutral-600">–</span>
+                  <span className={`w-6 text-left ${g.winner === g.b ? "font-bold text-white" : ""}`}>{bWins}</span>
+                </span>
+                <span
+                  className={`min-w-0 truncate text-right ${g.winner === g.b ? "font-bold text-white" : "text-neutral-400"}`}
+                >
+                  {name(g.b)}
+                </span>
+              </button>
             </li>
           );
         })}

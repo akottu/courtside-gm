@@ -11,6 +11,7 @@ import { useModeRatings } from "@/hooks/useModeRatings";
 import { usePuzzleDays } from "@/hooks/usePuzzleDays";
 import { useModeStatuses } from "@/hooks/useModeStatuses";
 import { usePlayOnline } from "@/hooks/usePlayOnline";
+import { groupAction, vsCpusAction } from "@/hooks/groupClient";
 import { CPU_TIER_IDS, DIFFICULTY_LABELS } from "@/domain/cpu/cpu";
 import {
   cpuStartHref,
@@ -69,6 +70,9 @@ export default function NewGame() {
   const [level, setLevel] = useCpuLevelChoice();
   const [category, setCategory] = useState(params.get("category") ?? "random");
   const [board, setBoard] = useState<"mode" | "all">("mode");
+  // A group game vs CPUs is made on the server before it opens.
+  const [starting, setStarting] = useState(false);
+  const [startError, setStartError] = useState<string | null>(null);
   // One rating per mode, moved the same by every game of it: shown whoever you play.
   const ratings = useModeRatings(user?.id ?? null);
   const tone = OPPONENT_TONE[opponent].text;
@@ -108,9 +112,24 @@ export default function NewGame() {
       const vs = challenge ? `&challenge=${encodeURIComponent(challenge)}` : "";
       return router.push(`/play/friends?mode=${friendModeChoice(mode.id)}${pool}${vs}`);
     }
+    // Group modes vs CPUs start straight away, no rules page first.
+    const vsCpus = vsCpusAction(mode.id);
+    if (vsCpus) return void startVsCpus(vsCpus);
     // A Random level is picked as you start.
     const tier = level === "random" ? CPU_TIER_IDS[Math.floor(Math.random() * CPU_TIER_IDS.length)] : level;
     router.push(cpuStartHref(mode, category, tier));
+  }
+
+  async function startVsCpus(body: NonNullable<ReturnType<typeof vsCpusAction>>) {
+    setStarting(true);
+    setStartError(null);
+    const res = await groupAction(body);
+    if (!res.ok) {
+      setStartError(res.error);
+      setStarting(false);
+      return;
+    }
+    router.push(`/group/${res.data.id as string}`);
   }
 
   const summary = [
@@ -230,11 +249,13 @@ export default function NewGame() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="min-w-0">
             <p className="truncate text-[15px] font-bold text-white">{summary}</p>
-            {online.error && <p className="text-xs font-semibold text-red-400">{online.error}</p>}
+            {(online.error ?? startError) && (
+              <p className="text-xs font-semibold text-red-400">{online.error ?? startError}</p>
+            )}
           </div>
           <button
             onClick={start}
-            disabled={!!lock || online.finding}
+            disabled={!!lock || online.finding || starting}
             className={`inline-flex min-h-12 items-center gap-2 rounded-2xl px-7 text-[17px] font-extrabold transition disabled:opacity-50 ${
               opponent === "online"
                 ? "bg-teal-400 text-teal-950 hover:bg-teal-300"
@@ -242,7 +263,15 @@ export default function NewGame() {
             }`}
           >
             <Icon name={opponent === "online" ? "public" : "play_arrow"} />
-            {online.finding ? "Finding…" : needsSignIn ? "Sign in to play" : puzzleDone ? "See today's puzzle" : cta}
+            {online.finding
+              ? "Finding…"
+              : starting
+                ? "Starting…"
+                : needsSignIn
+                  ? "Sign in to play"
+                  : puzzleDone
+                    ? "See today's puzzle"
+                    : cta}
           </button>
         </div>
       </div>

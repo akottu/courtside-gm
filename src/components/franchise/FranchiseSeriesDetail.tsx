@@ -17,15 +17,33 @@ export default function FranchiseSeriesDetail({ result, series }: { result: Mont
       </p>
 
       {series.games?.length ? (
-        <ol className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
+        <ol className="flex flex-col gap-1.5">
           {series.games.map((g, i) => (
-            <li key={i} className="rounded-lg border border-neutral-800 px-2.5 py-1.5 text-xs">
-              <p className="text-2xs font-bold uppercase tracking-[0.12em] text-neutral-500">Game {i + 1}</p>
-              <p className="font-mono">
-                <span className={g.a > g.b ? "font-bold text-white" : "text-neutral-500"}>{g.a}</span>
+            <li
+              key={i}
+              className="grid grid-cols-[1.75rem_minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 rounded-lg border border-neutral-800 px-3 py-2 text-sm sm:grid-cols-[4.5rem_minmax(0,1fr)_auto_minmax(0,1fr)]"
+            >
+              <span className="text-xs font-semibold text-neutral-500">
+                <span className="sm:hidden">G{i + 1}</span>
+                <span className="hidden sm:inline">Game {i + 1}</span>
+              </span>
+              <span className={`truncate text-right ${g.a > g.b ? "font-bold text-white" : "text-neutral-400"}`}>
+                {name(a)}
+              </span>
+              <span className="whitespace-nowrap text-center font-mono">
+                <span
+                  className={`inline-block w-8 text-right ${g.a > g.b ? "font-bold text-white" : "text-neutral-500"}`}
+                >
+                  {g.a}
+                </span>
                 <span className="text-neutral-600"> – </span>
-                <span className={g.b > g.a ? "font-bold text-white" : "text-neutral-500"}>{g.b}</span>
-              </p>
+                <span
+                  className={`inline-block w-8 text-left ${g.b > g.a ? "font-bold text-white" : "text-neutral-500"}`}
+                >
+                  {g.b}
+                </span>
+              </span>
+              <span className={`truncate ${g.b > g.a ? "font-bold text-white" : "text-neutral-400"}`}>{name(b)}</span>
             </li>
           ))}
         </ol>
@@ -41,7 +59,7 @@ export default function FranchiseSeriesDetail({ result, series }: { result: Mont
                 <span className="font-bold text-white">{t.name}</span> · #{t.rank} · score {t.score.toFixed(1)}
                 {typeof t.money === "number" && ` · $${t.money} left (${facilityFor(t.money).name})`}
               </p>
-              <FranchiseRoster players={t.roster.map(asFranchisePlayer)} paid={t.roster} />
+              <FranchiseRoster players={t.roster.map(asFranchisePlayer)} paid={t.roster} oneColumn />
             </div>
           ) : (
             <p key={i} className="text-xs text-neutral-500">
