@@ -64,6 +64,26 @@ function Shell({ children, wide = false }: { children: React.ReactNode; wide?: b
   );
 }
 
+/** A seat's rating move: "1097 → 1111 +14", or just the change when the end rating wasn't kept. */
+function RatingMove({ member }: { member?: GroupMemberRow }) {
+  const change = member?.rating_change;
+  if (change == null) return <span className="w-28 shrink-0 text-right font-mono text-2xs text-neutral-600">–</span>;
+  const after = member?.rating_after;
+  return (
+    <span className="w-28 shrink-0 whitespace-nowrap text-right font-mono text-2xs text-neutral-400">
+      {after != null && (
+        <>
+          {after - change} → <span className="text-neutral-200">{after}</span>{" "}
+        </>
+      )}
+      <span className={change > 0 ? "text-emerald-400" : change < 0 ? "text-red-400" : "text-neutral-400"}>
+        {change > 0 ? "+" : ""}
+        {change}
+      </span>
+    </span>
+  );
+}
+
 const ordinal = (n: number) => (n === 1 ? "1st" : n === 2 ? "2nd" : n === 3 ? "3rd" : `${n}th`);
 
 export default function GroupPage({ params }: { params: { id: string } }) {
@@ -641,6 +661,7 @@ function GroupPageInner({
         results={match.results}
         userId={effectiveUserId ?? "spectator"}
         rating={mine?.rating_change != null ? { change: mine.rating_change, after: mine.rating_after } : null}
+        members={members}
       />
     );
   }
@@ -986,11 +1007,14 @@ function GroupResultsView({
   results,
   userId,
   rating = null,
+  members = [],
 }: {
   match: GroupMatchRow;
   state: GroupState;
   results: GroupResults;
   userId: string;
+  /** Every seat's place and rating move (CPU levels' too), when the viewer can see the members. */
+  members?: GroupMemberRow[];
   /** Your Playoff Run rating change, if this game was rated. */
   rating?: { change: number; after?: number | null } | null;
 }) {
@@ -1001,6 +1025,8 @@ function GroupResultsView({
 
   const me = state.seats.findIndex((s) => s.userId === userId);
   const champ = state.seats[results.champion];
+  // Rating moves per seat, CPU levels included (src/server/groupServer settleGroup).
+  const rated = members.some((m) => m.rating_change != null);
   // A round robin's series on show at the top: your first one to start, any one picked below.
   const played = (results.table ? (results.games ?? []) : []).filter((g) => g.b !== null && g.series);
   const [picked, setPicked] = useState<BracketSeries | null>(null);
@@ -1112,6 +1138,7 @@ function GroupResultsView({
             <span className="w-9 shrink-0">Place</span>
             <span className="flex-1">GM</span>
             <span className="shrink-0">{results.table ? "Series" : "Seed"}</span>
+            {rated && <span className="w-28 shrink-0 text-right">Rating</span>}
             <span className="w-14 shrink-0 text-right">Coins</span>
           </li>
           {standings.map((s) => {
@@ -1138,6 +1165,7 @@ function GroupResultsView({
                       })()
                     : `#${results.seeds.indexOf(s.seat) + 1}`}
                 </span>
+                {rated && <RatingMove member={members.find((m) => m.user_id === s.userId)} />}
                 <span className="w-14 shrink-0 text-right font-mono text-2xs text-brand-400">
                   {isCpu ? <span className="text-neutral-600">–</span> : <Coins amount={coins} />}
                 </span>

@@ -10,7 +10,7 @@ import { HttpError } from "./apiServer";
 import { cpuSeatTier, CPU_TIER_IDS, type CpuDifficulty, type CpuTier } from "@/domain/cpu/cpu";
 import type { GroupState } from "@/domain/pvp/groupDraft";
 import type { GauntletState } from "@/domain/pvp/groupGauntlet";
-import { isRatedId, placementRatingChanges } from "@/domain/pvp/groupRatings";
+import { isRatedId, placementRatingChanges, strictByPlace } from "@/domain/pvp/groupRatings";
 import { notify } from "./notify";
 import { ELO_START, type MatchFormat } from "@/domain/pvp/pvp";
 import { CPU_START_RATINGS } from "@/domain/pvp/rating";
@@ -135,10 +135,11 @@ export interface Finisher {
 const ordinal = (n: number) => (n === 1 ? "1st" : n === 2 ? "2nd" : n === 3 ? "3rd" : `${n}th`);
 
 /**
- * Settles a finished group, once: rates the people by place, against each
- * other and against any CPU seats (each at its level's rating in the mode;
- * CPU seats and guests aren't rated themselves), records everyone's place and
- * change, pays coins and tells everyone how they did.
+ * Settles a finished group, once: rates everyone by place, the people against
+ * each other and against any CPU seats (each at its level's rating in the
+ * mode), a better place always moving by more (strictByPlace). The CPU
+ * levels' own ratings in the mode move too (guests aren't rated). Records
+ * everyone's place and change, pays coins and tells everyone how they did.
  */
 export async function settleGroup(
   db: SupabaseClient,
@@ -147,8 +148,7 @@ export async function settleGroup(
   opts: { ratingKey: string; label: string; winnerName: string },
 ): Promise<void> {
   const humans = finishers.filter((f) => isRatedId(f.userId));
-  // CPU seats count as opponents at their level's rating in this mode (people's ratings move against them;
-  // theirs don't), so a game against CPUs is rated too.
+  // CPU seats count as opponents at their level's rating in this mode, so a game against CPUs is rated too.
   const cpus = finishers.filter((f) => isCpuSeat(f.userId));
   const { data: current } = humans.length
     ? await db
@@ -174,9 +174,13 @@ export async function settleGroup(
     ...humans.map((h) => ({ rating: cur(h.userId).rating as number, place: h.place })),
     ...cpus.map((c) => ({ rating: cpuRating(c.userId), place: c.place })),
   ];
-  const changes = placementRatingChanges(field)
-    .slice(0, humans.length)
-    .map((c, i) => (humans[i].cpuControlled ? Math.min(0, c) : c));
+  // Every place moves by its own amount, a better place always by more (strictByPlace).
+  const all = strictByPlace(
+    placementRatingChanges(field),
+    field.map((f) => f.place),
+  );
+  const changes = all.slice(0, humans.length).map((c, i) => (humans[i].cpuControlled ? Math.min(0, c) : c));
+  const cpuChanges = all.slice(humans.length);
   const change = new Map(humans.map((h, i) => [h.userId, changes[i]]));
 
   if (humans.length >= 1 && field.length >= 2) {
@@ -197,10 +201,33 @@ export async function settleGroup(
     if (error) console.warn("[group] couldn't update ratings:", error.message);
   }
 
+  // The CPU levels' own ratings in this mode move with their places too, when a person was in the game.
+  const cpuAfter = new Map<string, { change: number; after: number }>();
+  if (humans.length >= 1 && field.length >= 2) {
+    const best = Math.min(...field.map((f) => f.place));
+    for (let i = 0; i < cpus.length; i++) {
+      const c = cpus[i];
+      const before = cpuRating(c.userId);
+      cpuAfter.set(c.userId, { change: cpuChanges[i], after: before + cpuChanges[i] });
+      const { error } = await db.rpc("bump_cpu_rating", {
+        p_mode: opts.ratingKey,
+        p_tier: cpuSeatTier(c.userId),
+        p_change: cpuChanges[i],
+        p_won: c.place === best,
+      });
+      if (error) console.warn("[group] couldn't move a CPU level's rating:", error.message);
+    }
+  }
+
   for (const f of finishers) {
+    const cpu = cpuAfter.get(f.userId);
     await db
       .from("group_members")
-      .update({ place: f.shownPlace ?? f.place, rating_change: change.get(f.userId) ?? null })
+      .update({
+        place: f.shownPlace ?? f.place,
+        rating_change: change.get(f.userId) ?? cpu?.change ?? null,
+        ...(cpu ? { rating_after: cpu.after } : {}),
+      })
       .eq("match_id", match.id)
       .eq("user_id", f.userId);
   }
