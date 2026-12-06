@@ -1,5 +1,6 @@
 "use client";
 
+import { ResultActions } from "@/components/draft/ModeResults";
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import CopyFallback from "@/components/ui/CopyFallback";
@@ -143,6 +144,9 @@ export default function GridBoard({ daily }: { daily: boolean }) {
                 New grid
               </button>
             )}
+          </div>
+          <div className="w-full max-w-sm">
+            <ResultActions origin="home" mode="starting-grid" />
           </div>
           {failed && <CopyFallback text={failed} />}
         </div>

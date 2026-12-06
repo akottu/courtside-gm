@@ -6,7 +6,8 @@ import Icon, { IconText } from "@/components/ui/Icon";
 import RatingLine from "@/components/results/RatingLine";
 import { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
-import BackButton, { backTargetOf } from "@/components/play/BackButton";
+import BackButton, { backTargetOf, NEW_GAME_VS } from "@/components/play/BackButton";
+import { ResultActions } from "@/components/draft/ModeResults";
 import ChatPanel from "@/components/social/ChatPanel";
 import InviteByName from "@/components/social/InviteByName";
 import LiveClock from "@/components/play/LiveClock";
@@ -1166,7 +1167,11 @@ function GroupResultsView({
 
       <DraftHistorySection state={state} me={me} />
 
-      <BackButton to={backTargetOf(match)} className="mx-auto" />
+      <ResultActions
+        origin="home"
+        mode={match.mode === "gauntlet" ? "group-gauntlet" : (match.mode ?? "playoff-run")}
+        vs={NEW_GAME_VS[backTargetOf(match)]}
+      />
     </Shell>
   );
 }

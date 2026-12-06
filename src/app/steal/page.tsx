@@ -144,13 +144,7 @@ function StealInner() {
           }}
         />
       }
-      actions={
-        <ResultActions
-          origin={origin}
-          onRunItBack={() => router.push(rerunUrl(draft.category))}
-          onNewPool={() => router.push(rerunUrl(null))}
-        />
-      }
+      actions={<ResultActions origin={origin} mode="steal" onRunItBack={() => router.push(rerunUrl(draft.category))} />}
     />
   );
 }

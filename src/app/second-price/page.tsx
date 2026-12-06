@@ -146,11 +146,7 @@ function SecondPriceInner() {
         />
       }
       actions={
-        <ResultActions
-          origin={origin}
-          onRunItBack={() => router.push(rerunUrl(draft.category))}
-          onNewPool={() => router.push(rerunUrl(null))}
-        />
+        <ResultActions origin={origin} mode="second-price" onRunItBack={() => router.push(rerunUrl(draft.category))} />
       }
     />
   );

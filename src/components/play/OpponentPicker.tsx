@@ -3,6 +3,7 @@
 import Icon from "@/components/ui/Icon";
 import type { IconName } from "@/components/ui/Icon";
 import type { Opponent } from "@/domain/modes/catalog";
+import { OPPONENT_TONE } from "./opponentTone";
 
 const OPPONENTS: { id: Opponent; name: string; sub: string; icon: IconName }[] = [
   { id: "solo", name: "Solo", sub: "Runs · daily puzzles", icon: "person" },
@@ -17,7 +18,7 @@ export default function OpponentPicker({ value, onChange }: { value: Opponent; o
     <div role="radiogroup" aria-label="Play against" className="grid grid-cols-2 gap-2 sm:grid-cols-4">
       {OPPONENTS.map((o) => {
         const on = o.id === value;
-        const online = o.id === "online";
+        const tone = OPPONENT_TONE[o.id];
         return (
           <button
             key={o.id}
@@ -25,15 +26,11 @@ export default function OpponentPicker({ value, onChange }: { value: Opponent; o
             aria-checked={on}
             onClick={() => onChange(o.id)}
             className={`flex min-h-[84px] min-w-0 flex-col items-start justify-center gap-1 rounded-2xl border px-3 py-3 text-left transition sm:px-4 ${
-              on
-                ? online
-                  ? "border-teal-400 bg-teal-400/10"
-                  : "border-brand-500 bg-brand-500/10"
-                : "border-neutral-800 bg-surface hover:border-neutral-600"
+              on ? tone.picked : "border-neutral-800 bg-surface hover:border-neutral-600"
             }`}
           >
             <span className="flex items-center gap-2 text-[15px] font-extrabold text-white sm:text-base">
-              <Icon name={o.icon} className={on ? (online ? "text-teal-300" : "text-brand-400") : "text-neutral-400"} />
+              <Icon name={o.icon} className={on ? tone.text : "text-neutral-400"} />
               {o.name}
             </span>
             <span className="text-xs leading-snug text-neutral-400">{o.sub}</span>

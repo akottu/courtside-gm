@@ -1,5 +1,6 @@
 "use client";
 
+import { ResultActions } from "@/components/draft/ModeResults";
 import { useEffect } from "react";
 import Link from "next/link";
 import CopyFallback from "@/components/ui/CopyFallback";
@@ -180,6 +181,9 @@ function Finished({
             Play endless
           </Link>
         )}
+      </div>
+      <div className="w-full max-w-sm">
+        <ResultActions origin="home" mode="higher-lower" />
       </div>
       {failed && <CopyFallback text={failed} />}
     </div>

@@ -196,11 +196,7 @@ function PackageDealInner() {
         />
       }
       actions={
-        <ResultActions
-          origin={origin}
-          onRunItBack={() => router.push(rerunUrl(end.category))}
-          onNewPool={() => router.push(rerunUrl(null))}
-        />
+        <ResultActions origin={origin} mode="package-deal" onRunItBack={() => router.push(rerunUrl(end.category))} />
       }
     />
   );

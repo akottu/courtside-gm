@@ -27,6 +27,9 @@ export const backTargetOf = (
         ? "home" // The Cut against CPUs starts from its own page
         : "custom";
 
+/** Who New game opens on after a group game: Online's games online, private ones with a friend, CPU-only ones vs the CPU. */
+export const NEW_GAME_VS = { online: "online", custom: "friend", home: "cpu" } as const;
+
 /** The link back to Online, New game or home. */
 export default function BackButton({ to, className = "" }: { to: BackTarget; className?: string }) {
   const t = TARGETS[to];

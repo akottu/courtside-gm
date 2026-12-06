@@ -942,7 +942,13 @@ function FinishedMatch({
               </div>
             )}
             {errorLine}
-            <ResultActions origin={backTargetOf(match)} onRunItBack={onRematch} disabled={busy} />
+            <ResultActions
+              origin={backTargetOf(match)}
+              mode={match.xfactor ? "xfactor" : matchMode(match)}
+              vs={backTargetOf(match) === "custom" ? "friend" : undefined}
+              onRunItBack={onRematch}
+              disabled={busy}
+            />
           </>
         }
       />

@@ -1,5 +1,6 @@
 "use client";
 
+import { ResultActions } from "@/components/draft/ModeResults";
 import { useMemo } from "react";
 import Link from "next/link";
 import CopyFallback from "@/components/ui/CopyFallback";
@@ -112,6 +113,9 @@ export default function ConnectionsBoard({ daily }: { daily: boolean }) {
                 New puzzle
               </button>
             )}
+          </div>
+          <div className="w-full max-w-sm">
+            <ResultActions origin="home" mode="connections" />
           </div>
           {failed && <CopyFallback text={failed} />}
         </div>

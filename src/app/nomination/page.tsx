@@ -143,11 +143,7 @@ function NominationInner() {
         />
       }
       actions={
-        <ResultActions
-          origin={origin}
-          onRunItBack={() => router.push(rerunUrl(draft.category))}
-          onNewPool={() => router.push(rerunUrl(null))}
-        />
+        <ResultActions origin={origin} mode="nomination" onRunItBack={() => router.push(rerunUrl(draft.category))} />
       }
     />
   );
