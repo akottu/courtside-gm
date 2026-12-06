@@ -92,7 +92,7 @@ test("/sealed-list explains the group game and links to setting one up with frie
   assert.match(text, /Group game · \d+–\d+ GMs/i);
   assert.match(text, /Hand in your list/);
   const setUp = jp.page.getByRole("link", { name: "Set up with friends" });
-  assert.equal(await setUp.getAttribute("href"), "/play/friends?mode=sealed-list");
+  assert.equal(await setUp.getAttribute("href"), "/play/new?vs=friend&mode=sealed-list");
   // A game against seven CPU GMs is saved, so a visitor is asked to sign in first.
   await jp.page.getByRole("button", { name: "Sign in to play" }).waitFor();
   // No CPU game is dealt: no bid list, no draft board.
@@ -109,7 +109,7 @@ test("/read-the-room explains the median rule and links to setting one up with f
   assert.match(text, /Group game · \d+–\d+ GMs/i);
   assert.match(text, /The median bid wins/);
   const setUp = jp.page.getByRole("link", { name: "Set up with friends" });
-  assert.equal(await setUp.getAttribute("href"), "/play/friends?mode=read-the-room");
+  assert.equal(await setUp.getAttribute("href"), "/play/new?vs=friend&mode=read-the-room");
   // A game against seven CPU GMs is saved, so a visitor is asked to sign in first.
   await jp.page.getByRole("button", { name: "Sign in to play" }).waitFor();
   // No CPU game is dealt: no bid list, no draft board.
@@ -126,7 +126,7 @@ test("/tag-team explains the shared budget and links to setting one up with frie
   assert.match(text, /Group game · \d+–\d+ GMs/i);
   assert.match(text, /Bid together/);
   const setUp = jp.page.getByRole("link", { name: "Set up with friends" });
-  assert.equal(await setUp.getAttribute("href"), "/play/friends?mode=tag-team");
+  assert.equal(await setUp.getAttribute("href"), "/play/new?vs=friend&mode=tag-team");
   // A game against seven CPU GMs is saved, so a visitor is asked to sign in first.
   await jp.page.getByRole("button", { name: "Sign in to play" }).waitFor();
   // No CPU game is dealt: no bid list, no draft board.
