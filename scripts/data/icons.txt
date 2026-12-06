@@ -212,3 +212,5 @@ grid_view
 workspaces
 golf_course
 ambulance
+wand_stars
+candle
