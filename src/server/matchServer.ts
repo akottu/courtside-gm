@@ -1,6 +1,7 @@
 import "server-only";
 import { gameCoins } from "@/domain/progression/coins";
 import { isUuid } from "@/domain/ids";
+import { FRIEND_HREF } from "@/domain/modes/catalog";
 import { randomUUID } from "crypto";
 import { kFor } from "@/domain/pvp/rating";
 import { notify } from "./notify";
@@ -740,7 +741,7 @@ export async function handleMatch(
         "match_complete",
         `${name} declined your challenge`,
         `${gameMode(matchMode(match)).name} · ${poolName(match.category)}`,
-        "/play/friends",
+        FRIEND_HREF,
       );
       return { ok: true };
     }

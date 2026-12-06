@@ -313,7 +313,7 @@ export function ResultButton({
 
 /**
  * The buttons under every results screen, in one row: Run it back, the way
- * back to where the game started (New Custom Game, Back to Online; New pool
+ * back to where the game started (New game, Back to Online; New pool
  * for games started from home), and Home.
  */
 export function ResultActions({

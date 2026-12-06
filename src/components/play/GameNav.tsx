@@ -5,7 +5,7 @@ import { ORIGIN_LINKS, useGameOrigin, type GameOrigin } from "@/hooks/gameOrigin
 
 /**
  * Under the bid pad during a draft: back to where the game came from (Online
- * or Custom Game) and Exit game (home). Leaving doesn't end the game.
+ * or New game) and Exit game (home). Leaving doesn't end the game.
  * Head-to-head and group games pass their origin; solo games read it.
  */
 export default function GameNav({ origin }: { origin?: GameOrigin }) {

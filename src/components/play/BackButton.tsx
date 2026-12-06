@@ -1,11 +1,11 @@
 import Icon from "@/components/ui/Icon";
 import Link from "next/link";
 import { soloVsCpus } from "@/domain/pvp/groupGauntlet";
-import { ONLINE_HREF } from "@/domain/modes/catalog";
+import { FRIEND_HREF, ONLINE_HREF } from "@/domain/modes/catalog";
 
 const TARGETS = {
   online: { href: ONLINE_HREF, label: "Back to Online" },
-  custom: { href: "/play/friends", label: "Back to Custom Game" },
+  custom: { href: FRIEND_HREF, label: "New game" },
   home: { href: "/", label: "Back to home" },
 } as const;
 
@@ -13,9 +13,8 @@ export type BackTarget = keyof typeof TARGETS;
 
 /**
  * Where a game came from: games listed for anyone are Online's, private ones
- * (invite links, challenges, groups) are Custom Game's, and The Cut against
- * CPUs (private, but nobody else in it) goes home. The two flows stay
- * separate, so each game leads back to its own.
+ * (invite links, challenges, groups) lead to New game with "a friend" picked,
+ * and The Cut against CPUs (private, but nobody else in it) goes home.
  */
 export const backTargetOf = (
   game: { visibility?: string | null; gauntlet?: unknown } | null | undefined,
@@ -25,10 +24,10 @@ export const backTargetOf = (
     : game.visibility === "public"
       ? "online"
       : soloVsCpus(game.gauntlet as Parameters<typeof soloVsCpus>[0])
-        ? "home" // The Cut against CPUs starts from its own page, not Custom Game
+        ? "home" // The Cut against CPUs starts from its own page
         : "custom";
 
-/** The link back to Online, Custom Game or home. */
+/** The link back to Online, New game or home. */
 export default function BackButton({ to, className = "" }: { to: BackTarget; className?: string }) {
   const t = TARGETS[to];
   return (

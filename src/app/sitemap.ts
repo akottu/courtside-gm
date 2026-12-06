@@ -20,7 +20,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/how-to-play", 0.9, "monthly"),
     page("/play/new", 0.8, "daily"),
     page("/play/cpu", 0.8),
-    page("/play/friends", 0.7),
     page("/franchise", 0.8, "daily"),
 
     // Modes
