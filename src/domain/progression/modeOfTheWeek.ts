@@ -10,7 +10,7 @@
  * MODE_WEEK_MODES in order; the CPU level is drawn from the id.
  */
 import { CPU_TIER_IDS, type CpuTier } from "@/domain/cpu/cpu";
-import { getPool } from "@/domain/players/pools";
+import { poolSize } from "@/domain/players/pools";
 import { STABLE_POOLS } from "@/domain/players/stablePools";
 import { random, withSeed } from "@/domain/rng";
 import { poolPlayersNeeded } from "@/domain/modes/poolNeeds";
@@ -110,9 +110,9 @@ export function modeWeekDay(week: ModeWeek, day: string): ModeWeekDay {
   const noon = new Date(`${day}T17:00:00Z`); // midday Eastern, whatever the season
   const daily = dailyTheme(noon).theme.id;
   const needed = poolPlayersNeeded(week.mode);
-  const fits = STABLE_POOLS.filter((p) => getPool(p).length >= needed);
+  const fits = STABLE_POOLS.filter((p) => poolSize(p) >= needed);
   const pool =
-    getPool(daily).length >= needed
+    poolSize(daily) >= needed
       ? daily
       : withSeed(`mode-week-${week.id}:${day}`, () => fits[Math.floor(random("mode-week-pool") * fits.length)]);
   return { ...week, day, pool, seed: `mode-week-${week.id}-${day}` };

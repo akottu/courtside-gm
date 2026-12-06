@@ -3,7 +3,7 @@
  * Used by Quick Play, Blacktop, Gauntlet, and other modes that
  * don't let the user choose a specific pool.
  */
-import { allPoolIds, getPool } from "./pools";
+import { allPoolIds, poolSize } from "./pools";
 import { DEFAULT_POOL } from "@/domain/types";
 
 let _viablePools: string[] | null = null;
@@ -13,7 +13,7 @@ export function viablePools(minPlayers = 10): string[] {
   if (_viablePools && minPlayers === 10) return _viablePools;
   const pools = allPoolIds().filter((id) => {
     try {
-      return getPool(id).length >= minPlayers;
+      return poolSize(id) >= minPlayers;
     } catch {
       return false;
     }

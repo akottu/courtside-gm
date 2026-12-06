@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/app/_shared/seo";
+import PoolDataGate from "@/components/players/PoolDataGate";
 
 export const metadata: Metadata = pageMeta({
   path: "/grid",
@@ -9,5 +10,5 @@ export const metadata: Metadata = pageMeta({
 });
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return children;
+  return <PoolDataGate>{children}</PoolDataGate>;
 }

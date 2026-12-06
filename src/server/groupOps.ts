@@ -5,7 +5,7 @@ import { randomUUID } from "crypto";
 import { CPU_TIER_IDS } from "@/domain/cpu/cpu";
 import { authedUser, bidAmountOf, displayName, HttpError } from "./apiServer";
 import { notify } from "./notify";
-import { allPoolIds, isValidPoolId, getPool } from "@/domain/players/pools";
+import { allPoolIds, getPool, isValidPoolId, poolSize } from "@/domain/players/pools";
 import { canUserPlayPool } from "./serverPoolCheck";
 import {
   createGroupDraft,
@@ -357,7 +357,7 @@ export async function handleGroup(
       const cap =
         mode === "gauntlet" || mode === "tag-team"
           ? GROUP_MAX
-          : Math.min(GROUP_MAX, Math.floor(getPool(category!).length / ROSTER_SIZE));
+          : Math.min(GROUP_MAX, Math.floor(poolSize(category!) / ROSTER_SIZE));
       const least = mode === "read-the-room" ? ROOM_MIN : GROUP_MIN;
       if (!Number.isInteger(size) || size < least || size > cap) {
         throw new HttpError(
@@ -577,7 +577,7 @@ export async function handleGroup(
       if (!trusted) await requireModeOpen(db, userId, "tag-team");
       const tier = body.difficulty === undefined ? DEFAULT_GROUP_CPU_TIER : body.difficulty;
       if (!isGroupCpuTier(tier)) throw new HttpError(400, "Unknown CPU level.");
-      const pools = allPoolIds().filter((id) => getPool(id).length >= TAG_TEAM_COUNT * ROSTER_SIZE);
+      const pools = allPoolIds().filter((id) => poolSize(id) >= TAG_TEAM_COUNT * ROSTER_SIZE);
       const picked = body.category ?? null;
       const created = await handleGroup(
         db,
@@ -837,7 +837,7 @@ export async function handleGroup(
       const sealedMode: SealedGroupMode = body.mode ?? "sealed-list";
       if (!trusted) await requireModeOpen(db, userId, sealedMode);
       // A pool the player picked has to be one they've unlocked; one picked here (big enough for 8) doesn't.
-      const pools = allPoolIds().filter((id) => getPool(id).length >= size * ROSTER_SIZE);
+      const pools = allPoolIds().filter((id) => poolSize(id) >= size * ROSTER_SIZE);
       const picked = body.category ?? null;
       const created = await handleGroup(
         db,
@@ -890,7 +890,7 @@ export async function authedUserOrGuest(db: SupabaseClient, request: Request): P
 /** Opens a new Online lobby for a mode, with `hostId` (default: one of the online bots) in the first seat. */
 export async function openOnlineLobby(db: SupabaseClient, mode: GroupMode, hostId?: string): Promise<string> {
   const host = hostId ?? onlineBots()[Math.floor(Math.random() * 2)].id;
-  const pools = allPoolIds().filter((id) => getPool(id).length >= ONLINE_GROUP_SIZE * ROSTER_SIZE);
+  const pools = allPoolIds().filter((id) => poolSize(id) >= ONLINE_GROUP_SIZE * ROSTER_SIZE);
   const created = await handleGroup(
     db,
     host,

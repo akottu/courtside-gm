@@ -1,6 +1,6 @@
 import type { Player } from "@/domain/types";
 import { poolEntryToPlayer } from "@/domain/types";
-import { allPoolIds, getPoolEntries } from "@/domain/players/pools";
+import { allPoolIds, getPoolEntries, poolSize } from "@/domain/players/pools";
 import { poolDisplayInfo } from "./poolUnlocks";
 
 export interface DailyTheme {
@@ -421,7 +421,6 @@ const DAILY_FROM: Record<string, string> = Object.fromEntries(
  * Rotates through non-decade, non-standard themes that have 10+ players.
  */
 /** How many different players a pool has (a player listed for several seasons counts once). */
-const distinctPlayers = (id: string) => new Set(getPoolEntries(id).map((e) => e.playerId)).size;
 
 export function dailyTheme(now: Date = new Date()): { theme: DailyTheme; dateLabel: string; pool: Player[] } {
   const eastern = new Date(now.toLocaleString("en-US", { timeZone: "America/New_York" }));
@@ -432,7 +431,7 @@ export function dailyTheme(now: Date = new Date()): { theme: DailyTheme; dateLab
 
   // All pools with 10+ players are eligible for the daily draft, from the day they join the rotation
   const viable = allPoolIds()
-    .filter((id) => distinctPlayers(id) >= 10 && (DAILY_FROM[id] ?? "") <= dateLabel)
+    .filter((id) => poolSize(id) >= 10 && (DAILY_FROM[id] ?? "") <= dateLabel)
     .map((id) => {
       const info = poolDisplayInfo(id);
       const theme = THEMES.find((t) => t.id === id);
@@ -461,8 +460,14 @@ export function dailyTheme(now: Date = new Date()): { theme: DailyTheme; dateLab
     description: pick.description,
   };
 
-  const entries = getPoolEntries(theme.id);
-  const pool = entries.map(poolEntryToPlayer);
-
-  return { theme, dateLabel, pool };
+  let pool: Player[] | null = null;
+  return {
+    theme,
+    dateLabel,
+    // Read when first used: picking the theme needs no player data (pool sizes are in the index).
+    get pool() {
+      pool ??= getPoolEntries(theme.id).map(poolEntryToPlayer);
+      return pool;
+    },
+  };
 }

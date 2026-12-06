@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import PoolDataGate from "@/components/players/PoolDataGate";
 
 export const metadata: Metadata = {
   robots: { index: false, follow: true },
@@ -18,5 +19,5 @@ export const metadata: Metadata = {
 };
 
 export default function ChallengeLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  return <PoolDataGate>{children}</PoolDataGate>;
 }

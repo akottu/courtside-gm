@@ -4,7 +4,7 @@ import { isUuid } from "@/domain/ids";
 import { randomUUID } from "crypto";
 import { kFor } from "@/domain/pvp/rating";
 import { notify } from "./notify";
-import { getPool, isValidPoolId, poolName } from "@/domain/players/pools";
+import { isValidPoolId, poolName, poolSize } from "@/domain/players/pools";
 import { pickRandomPool } from "@/domain/players/randomPool";
 import { gameMode, isGameMode, LIVE_ONLY_MODES, modeStrength, type GameModeId } from "@/domain/modes/modes";
 import { fallingOpenPrice, fallingPriceAt, fallingRoundMs } from "@/domain/modes/fallingPrice";
@@ -573,7 +573,7 @@ export async function handleMatch(
       const randomPool = !body.category;
       const category = body.category ?? pickRandomPool(mode.poolSize);
       if (!isValidPoolId(category)) throw new HttpError(400, "Unknown pool.");
-      if (getPool(category).length < mode.poolSize)
+      if (poolSize(category) < mode.poolSize)
         throw new HttpError(400, `${poolName(category)} is too small for ${mode.name}.`);
       if (!randomPool && !(await canUserPlayPool(db, userId, category)))
         throw new HttpError(403, "You haven't unlocked that pool yet.");

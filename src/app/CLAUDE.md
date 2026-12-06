@@ -11,6 +11,7 @@ Next.js App Router. A folder is a URL: `app/profile/page.tsx` is `/profile`; `ap
 **Never:** other `data/` files (pages listed in `.eslintrc.json` still do; Phases 5–6), other pages (shared content becomes a component).
 
 - Pages are thin: assemble components, export `metadata` (via `app/_shared/seo.ts`).
+- **A page that uses players** (drafts, puzzles, results) is wrapped in `<PoolDataGate>` in its layout: the pool data loads as a file, not with the page's JavaScript. In development, a page that reads players without it logs `[pool data] … wrap it in <PoolDataGate>`.
 - Prefer server components; add `"use client"` only where the page needs state.
 - See [docs/standards/react-standards.md](../../docs/standards/react-standards.md).
 
