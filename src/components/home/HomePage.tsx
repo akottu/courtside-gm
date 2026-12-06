@@ -84,7 +84,8 @@ export default function HomePage({
               </ol>
             </section>
           ) : (
-            <h1 className="text-2xl font-extrabold tracking-tight text-white sm:text-[28px]">
+            // One line on a phone too: the size follows the screen's width up to the desktop size.
+            <h1 className="whitespace-nowrap text-[4.7vw] font-extrabold tracking-tight text-white sm:text-[28px]">
               Draft your squad. <span className="text-brand-500">Outsmart the market.</span>
             </h1>
           )}
