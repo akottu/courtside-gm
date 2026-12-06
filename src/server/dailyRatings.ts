@@ -8,6 +8,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { DAILY_PUZZLE_START, dailyRatedId, type DailyRatedFormat } from "@/domain/modes/dailyRatings";
 import { PUZZLE_K, puzzleRatingChange, type PuzzleResult } from "@/domain/modes/perfectPuzzles";
 import { kFor, RATING_START } from "@/domain/pvp/rating";
+import { rewardPuzzle } from "./rewards";
 
 export interface DailyRating {
   /** False when the player already had a rated try at this day's puzzle (nothing moved). */
@@ -16,6 +17,8 @@ export interface DailyRating {
   rating: number;
   change: number;
   puzzleRating: number;
+  /** Coins this try earned (the first try at the day's puzzle only). */
+  coins?: number;
 }
 
 /** Rates a try at a day's puzzle: the first one counts, later ones say what the rating is. */
@@ -63,6 +66,13 @@ export async function rateDailyPuzzle(
   });
   if (rpcError) throw new Error(`record_rated_puzzle: ${rpcError.message}`);
   return rated
-    ? { rated: true, result, rating: rating + change, change, puzzleRating: puzzleBefore }
+    ? {
+        rated: true,
+        result,
+        rating: rating + change,
+        change,
+        puzzleRating: puzzleBefore,
+        coins: await rewardPuzzle(db, userId, puzzleId, result),
+      }
     : { rated: false, result, rating, change: 0, puzzleRating: puzzleBefore };
 }

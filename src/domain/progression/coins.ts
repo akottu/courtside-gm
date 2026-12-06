@@ -17,6 +17,9 @@ export const COINS = {
   // The same as against a CPU: what you play only changes how far your rating moves.
   PVP_WIN: 100,
   PVP_LOSS: 25,
+  /** A day's puzzle (Perfect Team, Higher or Lower, the Grid, Connections, Beat the Number, Rescue Job), first try:
+   *  a win's coins for beating it, a loss's for trying, and between them for a draw. */
+  PUZZLE_DRAW: 50,
 
   /** Standard is the main game: its game coins (win, loss and bonuses) are worth this many times more. */
   STANDARD_MULTIPLIER: 2,
@@ -161,3 +164,7 @@ export function gameCoins(opts: {
   const total = breakdown.reduce((sum, b) => sum + b.amount, 0);
   return { total, breakdown };
 }
+
+/** What a day's puzzle pays for its first try: like a game, a win's coins or a loss's, a draw between. */
+export const puzzleCoins = (result: 1 | 0.5 | 0) =>
+  result === 1 ? COINS.CPU_WIN : result === 0.5 ? COINS.PUZZLE_DRAW : COINS.CPU_LOSS;

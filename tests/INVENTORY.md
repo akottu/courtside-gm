@@ -6,7 +6,7 @@ Every action a player or the server can take, read from the code, and the tests 
 - **Tests** (generated): the test files that import the rule, reach the route and name the op, visit the page, or name the database function or table. Guard tests (`api/guards/`) cover every route's refusal of callers without credentials.
 - **Happy / Sad / Invalid** (written by people): `yes` when a test in the Tests column checks that path, `missing`, or `n/a: <reason>` when the path can't happen. **Notes** (written by people): anything a reader needs, e.g. “only reached through X”.
 
-**759 actions: 742 have all three paths, 17 are missing at least one, 0 are unreviewed.**
+**760 actions: 743 have all three paths, 17 are missing at least one, 0 are unreviewed.**
 
 ## API /api/account/admin
 
@@ -688,6 +688,7 @@ Every action a player or the server can take, read from the code, and the tests 
 | `progression/coins.ts cutCoins` | [unit/progression/cutCoins.test.ts](unit/progression/cutCoins.test.ts) | yes | yes | yes | unit/progression/cutCoins: 7 rounds + win, 4 rounds; sad: out in round 1 -> 0; invalid: negative rounds pay none (winner bonus kept). |
 | `progression/coins.ts gameCoins` | [unit/progression/gameCoins.test.ts](unit/progression/gameCoins.test.ts), [unit/progression/groupPlaceCoins.test.ts](unit/progression/groupPlaceCoins.test.ts) | yes | yes | yes |  |
 | `progression/coins.ts groupPlaceCoins` | [unit/progression/groupPlaceCoins.test.ts](unit/progression/groupPlaceCoins.test.ts) | yes | yes | yes | unit/progression/groupPlaceCoins.test.ts: 1st = a non-Standard win's coins, 2nd-8th = a loss's, 0/negative/fractional/NaN never get the winner's coins. GROUP_PRIZES agreeing with it is a configuration check (not written). |
+| `progression/coins.ts puzzleCoins` | [api/connections/rate.test.ts](api/connections/rate.test.ts), [unit/progression/puzzleCoins.test.ts](unit/progression/puzzleCoins.test.ts) | yes | yes | yes |  |
 | `progression/cosmetics.ts buildStyle` | [unit/progression/profileStyle.test.ts](unit/progression/profileStyle.test.ts) | yes | yes | n/a: takes a ProfileStyle built by the avatar picker / bot wardrobe from known ids; parseStyle drops unknown values on read (tested) |  |
 | `progression/cosmetics.ts franchiseOf` | [unit/progression/franchiseOf.test.ts](unit/progression/franchiseOf.test.ts) | yes | yes | yes | unit/progression/franchiseOf.test.ts: every current team, old names, 'A/B' names, defunct/movie teams null, null/empty/wrong case/Object built-ins null. |
 | `progression/cosmetics.ts nameStyle` | [unit/progression/nameStyle.test.ts](unit/progression/nameStyle.test.ts) | yes | yes | yes | unit/progression/nameStyle.test.ts. nameStyle("toString") gives { color: undefined } (renders as no style, harmless); parseStyle accepts c:"toString" for the same reason as the Object built-in names entry. |

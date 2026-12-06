@@ -1,6 +1,6 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { COINS, gameCoins } from "@/domain/progression/coins";
+import { COINS, gameCoins, puzzleCoins } from "@/domain/progression/coins";
 import { isBot } from "@/domain/pvp/bots";
 import { RATING_PAY_SOURCE } from "@/domain/progression/ratingPay";
 import {
@@ -66,6 +66,25 @@ async function grant(db: SupabaseClient, userId: string, source: string, ref: st
   const { error: rpcError } = await db.rpc("award_coins_server", { uid: userId, amount: credit });
   if (rpcError) throw new Error(`award_coins_server: ${rpcError.message}`);
   return credit;
+}
+
+/**
+ * Coins for the first try at a day's puzzle (each puzzle and day once, held to
+ * the daily cap). Never throws: a failed award mustn't cost the player the
+ * rating their try just earned. Returns the coins credited.
+ */
+export async function rewardPuzzle(
+  db: SupabaseClient,
+  userId: string,
+  puzzle: string,
+  result: 1 | 0.5 | 0,
+): Promise<number> {
+  try {
+    return await grant(db, userId, "puzzle", puzzle, puzzleCoins(result));
+  } catch (err) {
+    console.warn("[rewards] puzzle coins:", err instanceof Error ? err.message : err);
+    return 0;
+  }
 }
 
 /**

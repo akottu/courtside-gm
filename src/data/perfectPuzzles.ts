@@ -9,6 +9,8 @@ export interface PuzzleAttemptOutcome {
   rating: number;
   change: number;
   puzzleRating: number;
+  /** Coins the first try at the day's puzzle earned. */
+  coins?: number;
 }
 
 /** Sends a finished Perfect Team puzzle to be scored (and rated, the first time). */

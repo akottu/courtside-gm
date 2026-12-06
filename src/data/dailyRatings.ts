@@ -9,6 +9,8 @@ export interface RatedOutcome {
   rating: number;
   change: number;
   puzzleRating: number;
+  /** Coins the first try at the day's puzzle earned. */
+  coins?: number;
 }
 
 /** Today's Starting Five Grid, replayed and rated on the server. */
