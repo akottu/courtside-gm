@@ -44,7 +44,7 @@ export default function HomePage({
   builtAt?: number | null;
 }) {
   const { user, loading } = useAuth();
-  const { moves, online } = useYourMoves();
+  const { moves } = useYourMoves();
   // Two cards a row: side by side, a row's two standings open and close together so their rows line up.
   // Stacked on a phone, each card opens on its own.
   const [open, setOpen] = useState({ weekly: false, daily: false, mode: false, franchise: false });
@@ -91,19 +91,11 @@ export default function HomePage({
 
           <YourMoveCard moves={moves} />
 
-          <div className="flex flex-col gap-7">
-            <div className="flex flex-col gap-4 lg:flex-row lg:items-stretch">
-              <div className="flex min-w-0 lg:flex-[1.45]">
-                <PlayCard />
-              </div>
-              <div className="flex min-w-0 lg:flex-1">
-                <OnlineNowCard urgent={online} />
-              </div>
-            </div>
-
-            {/* Featured GM and the daily poll: under Play on a phone, moved above it on a wide
-              screen with CSS order (rendered once, so each loads its data once). */}
-            <div className="grid grid-cols-1 gap-4 md:order-first md:grid-cols-2">
+          {/* Play again, then anything to jump into online (only when there is), then the featured GM and the poll. */}
+          <div className="flex flex-col gap-3">
+            <PlayCard />
+            <OnlineNowCard />
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
               <GmOfTheDay />
               <DailyPoll />
             </div>
