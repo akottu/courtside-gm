@@ -113,18 +113,21 @@ test("a signed-in player plays the Gauntlet's first round: the result and run li
   await p.jp.context.close();
 });
 
-test("a signed-in player drafts the eight-GM Playoff Run and the bracket plays out: their finish is shown and saved", async () => {
+test("a signed-in player drafts the sixteen-GM Playoff Run and the bracket plays out: their finish is shown and saved", async () => {
   // Starting state: a signed-in player with Playoff Run open, opening /playoff-run (the draft starts on load).
   const p = await newGm(browser());
   await openModes(p.id, "playoff-run");
   await p.jp.page.goto(appUrl("/playoff-run"));
 
-  // Action: they draft against the seven CPU GMs until the bracket's result.
+  // Action: they draft against the fifteen CPU GMs until the bracket's result.
   const seen = await playRounds(
     p,
     "bid",
     "Playoff Run",
-    p.jp.page.getByRole("heading", { level: 1, name: /(CHAMPIONS! \d+-\d+ IN THE FINALS|^OUT IN THE \w+ \d+-\d+)$/ }),
+    p.jp.page.getByRole("heading", {
+      level: 1,
+      name: /(CHAMPIONS! \d+-\d+ IN THE FINALS|^OUT IN THE [A-Z0-9 ]+ \d+-\d+)$/,
+    }),
     { vsCpu: true },
   );
 
@@ -132,14 +135,17 @@ test("a signed-in player drafts the eight-GM Playoff Run and the bracket plays o
   const champion = seen.headline.includes("CHAMPIONS!");
   await p.jp.page.getByRole("heading", { name: "The Bracket" }).waitFor();
   await p.jp.page
-    .getByText(champion ? "You won the bracket!" : /^Eliminated in the (Quarterfinals|Semifinals|Finals) by /)
+    .getByText(
+      champion ? "You won the bracket!" : /^Eliminated in the (Round of 16|Quarterfinals|Semifinals|Finals) by /,
+    )
     .waitFor();
   await p.jp.page.getByText(/^✓ Game saved$/).waitFor({ timeout: 30_000 });
   const games = await gamesOf(p.id);
   assert.equal(games.length, 1);
   assert.equal(games[0].mode, "playoff-run");
   assert.equal(games[0].user_won, champion);
-  const roundsWon = champion ? 3 : ["QUARTERFINALS", "SEMIFINALS", "FINALS"].indexOf(seen.headline.split(" ")[3]);
+  const outIn = seen.headline.replace(/^OUT IN THE /, "").replace(/ \d+-\d+$/, "");
+  const roundsWon = champion ? 4 : ["ROUND OF 16", "QUARTERFINALS", "SEMIFINALS", "FINALS"].indexOf(outIn);
   assert.equal(games[0].series_result, `${roundsWon}-${champion ? 0 : 1}`);
   assertNoPageErrors(p.jp, "Playoff Run");
   await p.jp.context.close();
