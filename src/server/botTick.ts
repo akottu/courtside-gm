@@ -3,7 +3,7 @@
  * anyone likes: everything a bot does is planned for a set moment in its
  * online window, and a pass only does what's due and not done yet.
  *
- * Runs from GitHub Actions every 10 minutes (scripts/bots/tick.ts,
+ * Runs from GitHub Actions every 20 minutes (scripts/bots/tick.ts,
  * .github/workflows/bots.yml), off the site; /api/bots/tick runs it by hand.
  */
 import "server-only";
@@ -57,7 +57,7 @@ const PASS_BUDGET_MS = 40_000;
 
 /** Shopping errands a day across the AI GMs (at most one bot per 10-minute pass). */
 const BOT_ERRANDS_PER_DAY = 70;
-/** The chance an online bot plays a Perfect Team puzzle on a scheduled pass (every 10 minutes). */
+/** The chance an online bot plays a Perfect Team puzzle on a scheduled pass (every 20 minutes). */
 const BOT_PUZZLE_CHANCE = 0.5;
 /** A bot with this many coins after a purchase goes for a second one. */
 const BOT_RICH = 2_500;
@@ -295,7 +295,7 @@ export async function runBotTick(
     log.push(`franchise: ${(e as Error).message}`);
   }
 
-  // 8b. Shopping: on each scheduled pass (every 10 minutes) one bot, often an
+  // 8b. Shopping: on each scheduled pass (every 20 minutes) one bot, often an
   //     online one, may run an errand: buy and wear what it has earned (jerseys,
   //     name colors, rings, titles, pools, modes). A bot with coins to spare runs
   //     two. About BOT_ERRANDS_PER_DAY a day across the bots.

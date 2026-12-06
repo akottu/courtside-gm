@@ -21,6 +21,7 @@ Next.js App Router. A folder is a URL: `app/profile/page.tsx` is `/profile`; `ap
 
 - Authenticate first (`authedUser`, `requireAdmin`, `cronAuthError`, or the guest token), then validate every input, call `server/`, respond.
 - Errors are `{ error }` with a real HTTP status.
+- **Light and on demand** (root CLAUDE.md "Free-plan limits"): a route answers one request; no route is called on a timer, by a cron or by a database job. Vercel's CPU allowance is small, and going over it pauses the site.
 - A route that needs no sign-in must be listed, with its reason, in docs/standards/architecture-standards.md §2.
 
 ```ts

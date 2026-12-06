@@ -13,10 +13,11 @@ import { botRoll, BOTS, type Bot } from "./bots";
 import { dayStartUtc } from "@/domain/progression/missions";
 import type { GameModeId } from "@/domain/modes/modes";
 
-export const BOT_SOLO_PER_DAY = 170;
-export const BOT_DUELS_PER_DAY = 40;
+// Kept small: every game is Supabase rows and GitHub Actions time (CLAUDE.md "Free-plan limits").
+export const BOT_SOLO_PER_DAY = 50;
+export const BOT_DUELS_PER_DAY = 12;
 /** Most games one pass plays, so it stays within its time. */
-export const BOT_MAX_SOLO_PER_PASS = 6;
+export const BOT_MAX_SOLO_PER_PASS = 3;
 /** Most bot-vs-bot games going at once (each moves along with every pass). */
 export const BOT_MAX_LIVE_DUELS = 3;
 /** Share of solo games and duels that are Standard, the main game. */
