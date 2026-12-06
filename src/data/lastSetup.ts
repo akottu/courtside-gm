@@ -94,6 +94,8 @@ export function setupHref(s: Pick<LastSetup, "mode" | "category" | "difficulty">
       return `/x-factor${qs}`;
     case "gauntlet":
     case "playoff-run":
+    case "cinderella":
+    case "survivor":
       return `/${s.mode}`;
     default:
       return `/${s.mode}${qs}`;

@@ -41,6 +41,9 @@ const RATED: Record<string, string> = {
   downhill: "downhill",
   // Solo Gauntlet: each round is a game against that round's CPU level. ("gauntlet" is The Cut's group rating.)
   gauntlet: "solo-gauntlet",
+  // Cinderella and Survivor: each round is a game against that round's CPU level.
+  cinderella: "cinderella",
+  survivor: "survivor",
 };
 
 interface GameRow {
