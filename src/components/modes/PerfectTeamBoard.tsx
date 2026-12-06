@@ -1,5 +1,6 @@
 "use client";
 
+import { ResultActions } from "@/components/draft/ModeResults";
 import { useMemo, useState } from "react";
 import Icon from "@/components/ui/Icon";
 import { tierText } from "@/components/ui/tierStyle";
@@ -100,6 +101,9 @@ export default function PerfectTeamBoard({ priced, category, onLockIn, ratingNot
           )}
           {ratingNote}
           {actions && <div className="mt-2 flex flex-wrap justify-center gap-2">{actions}</div>}
+          <div className="mx-auto mt-1 w-full max-w-sm">
+            <ResultActions origin="home" mode="perfect-team" />
+          </div>
         </div>
       )}
 

@@ -1,0 +1,9 @@
+import type { Opponent } from "@/domain/modes/catalog";
+
+/** Each opponent's color on New game: its button when picked, and the ratings shown with it. */
+export const OPPONENT_TONE: Record<Opponent, { picked: string; text: string }> = {
+  solo: { picked: "border-rose-400 bg-rose-400/10", text: "text-rose-300" },
+  cpu: { picked: "border-sky-400 bg-sky-400/10", text: "text-sky-300" },
+  friend: { picked: "border-violet-400 bg-violet-400/10", text: "text-violet-300" },
+  online: { picked: "border-teal-400 bg-teal-400/10", text: "text-teal-300" },
+};

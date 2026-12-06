@@ -391,6 +391,10 @@ export function startCopy(opponent: Opponent, mode: ModeInfo): { note: string; c
     : { note: "Joins an open game of this mode, or opens one. A day a move, rated.", cta: "Find a game" };
 }
 
+/** New game with `vs` (and `mode`, when given) picked: the "New game" button after a game. */
+export const newGameHref = (vs: Opponent, mode?: string): string =>
+  `/play/new?vs=${vs}${mode ? `&mode=${encodeURIComponent(mode)}` : ""}`;
+
 /** New game with Online picked: where "Online" links go. */
 export const ONLINE_HREF = "/play/new?vs=online";
 
@@ -401,8 +405,12 @@ export const ONLINE_HREF = "/play/new?vs=online";
  */
 export const FRIEND_HREF = "/play/new?vs=friend";
 
-/** The rating a mode's Online games move (The Cut is rated as "gauntlet"). */
-export const onlineRatingFormat = (id: string): string => (id === "group-gauntlet" ? "gauntlet" : id);
+/**
+ * The rating a mode's games move, whoever they're against: the mode's id, but
+ * The Cut is rated as "gauntlet" and the solo Gauntlet as "solo-gauntlet".
+ */
+export const modeRatingFormat = (id: string): string =>
+  id === "group-gauntlet" ? "gauntlet" : id === "gauntlet" ? "solo-gauntlet" : id;
 
 /** A group mode's Online lobby, or null for a mode played 1v1. */
 export function onlineLobbyOf(id: string): GroupLobbyMode | null {

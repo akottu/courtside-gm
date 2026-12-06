@@ -149,11 +149,7 @@ function BiddingWarInner() {
         />
       }
       actions={
-        <ResultActions
-          origin={origin}
-          onRunItBack={() => router.push(rerunUrl(draft.category))}
-          onNewPool={() => router.push(rerunUrl(null))}
-        />
+        <ResultActions origin={origin} mode="bidding-war" onRunItBack={() => router.push(rerunUrl(draft.category))} />
       }
     />
   );

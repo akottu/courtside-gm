@@ -6,7 +6,7 @@ import { useMemo } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import CenteredMessage from "@/components/ui/CenteredMessage";
-import ModeResults, { ResultButton } from "@/components/draft/ModeResults";
+import ModeResults, { ResultActions } from "@/components/draft/ModeResults";
 import { useAuth } from "@/hooks/AuthContext";
 import { rebuildSavedGame } from "@/domain/modes/savedGame";
 import { categoryName } from "@/domain/simulation/stats";
@@ -181,12 +181,11 @@ export default function GamePage({ params }: { params: { id: string } }) {
         </div>
       }
       actions={
-        <>
-          {mine && again && <ResultButton onClick={() => router.push(again)}>Run it back</ResultButton>}
-          <ResultButton variant="quiet" onClick={() => router.push("/")}>
-            Home
-          </ResultButton>
-        </>
+        <ResultActions
+          origin="home"
+          mode={mode === "cpu" ? "standard" : mode}
+          onRunItBack={mine && again ? () => router.push(again) : undefined}
+        />
       }
     />
   );

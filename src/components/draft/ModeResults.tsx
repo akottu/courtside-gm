@@ -17,7 +17,8 @@ import type { SeriesResult as SimSeries } from "@/domain/simulation/simulation";
 import type { RosterEntry, Side } from "@/domain/types";
 import { useSeriesRecap } from "@/hooks/useSeriesRecap";
 import { type RecapSource } from "@/domain/recap/recapShared";
-import { ORIGIN_LINKS, type GameOrigin } from "@/hooks/gameOrigin";
+import type { GameOrigin } from "@/hooks/gameOrigin";
+import { defaultOpponentFor, MODE_CATALOG, newGameHref, type Opponent } from "@/domain/modes/catalog";
 
 export type PlayerNote = { text: string; tone: "star" | "costar" | "plain" | "dim" };
 
@@ -312,19 +313,23 @@ export function ResultButton({
 }
 
 /**
- * The buttons under every results screen, in one row: Run it back, the way
- * back to where the game started (New game, Back to Online; New pool
- * for games started from home), and Home.
+ * The buttons under every results screen, in one row: Run it back (the same
+ * game again, when there is one), New game (with this mode and the same kind
+ * of opponent picked) and Home.
  */
 export function ResultActions({
   onRunItBack,
-  onNewPool,
   origin,
+  mode,
+  vs,
   disabled = false,
 }: {
-  onRunItBack: () => void;
-  onNewPool?: () => void;
+  onRunItBack?: () => void;
   origin: GameOrigin;
+  /** This game's mode, picked on New game. */
+  mode?: string;
+  /** Who New game opens on: Online for games from Online, otherwise the mode's usual opponent. */
+  vs?: Opponent;
   disabled?: boolean;
 }) {
   // Held while the game is saved and its coins and rating come in (src/hooks/recapLock).
@@ -332,38 +337,25 @@ export function ResultActions({
   const off = disabled || busy;
   const router = useRouter();
   const go = (href: string) => () => router.push(href);
-  const middle =
-    origin !== "home"
-      ? { label: ORIGIN_LINKS[origin].label, onClick: go(ORIGIN_LINKS[origin].href) }
-      : onNewPool
-        ? { label: "New pool", onClick: onNewPool }
-        : null;
+  const opponent = vs ?? (origin === "online" ? "online" : defaultOpponentFor(MODE_CATALOG.find((m) => m.id === mode)));
   const base =
     "flex min-h-14 items-center justify-center gap-2 rounded-[14px] px-2 text-sm font-bold leading-tight transition active:scale-[0.98] disabled:opacity-50 sm:text-[15px]";
+  const outline = `${base} border border-neutral-700 text-neutral-100 hover:border-neutral-500`;
   return (
-    <div className={`grid gap-2.5 ${middle ? "grid-cols-[2fr_2fr_1fr]" : "grid-cols-[3fr_1fr]"}`}>
-      <button
-        onClick={onRunItBack}
-        disabled={off}
-        className={`${base} bg-brand-500 font-extrabold text-neutral-950 hover:bg-brand-400`}
-      >
-        <Icon name="replay" /> Run it back
-      </button>
-      {middle && (
+    <div className={`grid gap-2.5 ${onRunItBack ? "grid-cols-[2fr_2fr_1fr]" : "grid-cols-[3fr_1fr]"}`}>
+      {onRunItBack && (
         <button
-          onClick={middle.onClick}
+          onClick={onRunItBack}
           disabled={off}
-          className={`${base} border border-neutral-700 text-neutral-100 hover:border-neutral-500`}
+          className={`${base} bg-brand-500 font-extrabold text-neutral-950 hover:bg-brand-400`}
         >
-          {middle.label}
+          <Icon name="replay" /> Run it back
         </button>
       )}
-      <button
-        onClick={go("/")}
-        disabled={off}
-        aria-label="Home"
-        className={`${base} border border-neutral-700 text-neutral-100 hover:border-neutral-500`}
-      >
+      <button onClick={go(newGameHref(opponent, mode))} disabled={off} className={outline}>
+        <Icon name="add" /> New game
+      </button>
+      <button onClick={go("/")} disabled={off} aria-label="Home" className={outline}>
         <Icon name="home" /> <span className="hidden sm:inline">Home</span>
       </button>
     </div>

@@ -8,7 +8,7 @@ import { useTabTitle } from "@/hooks/useTabTitle";
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import DraftBoard from "@/components/draft/DraftBoard";
-import ModeResults, { ResultButton } from "@/components/draft/ModeResults";
+import ModeResults, { ResultActions, ResultButton } from "@/components/draft/ModeResults";
 import ModeSaveIndicator from "@/components/results/ModeSaveIndicator";
 import { chemistryBoost } from "@/domain/draft/chemistry";
 import { cpuTierColor, DIFFICULTY_LABELS, type CpuDifficulty } from "@/domain/cpu/cpu";
@@ -515,30 +515,25 @@ function GauntletInner() {
         />
       }
       actions={
-        <>
-          {won ? (
+        won ? (
+          <>
             <ResultButton onClick={() => startRound(run.round + 1, run.results)}>
               Next Round <Icon name="arrow_forward" />
             </ResultButton>
-          ) : (
-            <ResultButton
-              onClick={() => {
-                clearRun();
-                startRound(1, []);
-              }}
-            >
-              Run it back
+            <ResultButton variant="quiet" onClick={() => router.push("/")}>
+              Home
             </ResultButton>
-          )}
-          {!won && (
-            <ResultButton variant="quiet" onClick={() => setHub({ run: { round: 1, results: [] }, resumed: false })}>
-              The climb
-            </ResultButton>
-          )}
-          <ResultButton variant="quiet" onClick={() => router.push("/")}>
-            Home
-          </ResultButton>
-        </>
+          </>
+        ) : (
+          <ResultActions
+            origin="home"
+            mode="gauntlet"
+            onRunItBack={() => {
+              clearRun();
+              startRound(1, []);
+            }}
+          />
+        )
       }
     >
       {run.results.length > 1 && (

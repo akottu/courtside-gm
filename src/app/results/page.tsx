@@ -27,7 +27,7 @@ import ShareCardButton from "@/components/results/ShareCardButton";
 import StoryVideoButton from "@/components/results/StoryVideoButton";
 import ShareMenu from "@/components/results/ShareMenu";
 import type { RosterEntry } from "@/domain/types";
-import { ResultActions, ResultButton } from "@/components/draft/ModeResults";
+import { ResultActions } from "@/components/draft/ModeResults";
 import { useGameOrigin } from "@/hooks/gameOrigin";
 
 function SignInNudge() {
@@ -52,7 +52,7 @@ export default function ResultsPage() {
   const clipboard = useCopyToClipboard();
   const origin = useGameOrigin();
   const { user, displayName, avatarUrl } = useAuth();
-  const { draft, series, challengeWeek, dailyDate, beatMyLineupId, draftPool, resetGame } = useGame();
+  const { draft, series, challengeWeek, dailyDate, beatMyLineupId, draftPool } = useGame();
   const [challengeUrl, setChallengeUrl] = useState<string | null>(null);
   const [challengeCreating, setChallengeCreating] = useState(false);
   const [challengeSubmitted, setChallengeSubmitted] = useState(false);
@@ -140,11 +140,6 @@ export default function ResultsPage() {
       window.location.href = `/draft?category=${category}&replay=1&diff=${draft?.difficulty ?? "starter"}${origin === "custom" ? "&from=custom" : ""}&t=${t}`;
   }
 
-  function handleHome() {
-    resetGame();
-    router.push("/");
-  }
-
   const userAvg = teamStrength(draft.userRoster);
   const cpuAvg = teamStrength(draft.cpuRoster);
   const userChem = chemistryBoost(draft.userRoster, category);
@@ -163,14 +158,6 @@ export default function ResultsPage() {
 
   // Draft highlights
   const userPlayers = draft.userRoster.filter(Boolean).map((e) => e!);
-
-  // Random new pool for "Try a new pool" button
-  function handleNewPool() {
-    // A random pool you've unlocked (the draft page picks it), against the same CPU level.
-    // Full navigation for the same reason as handlePlayAgain.
-    const t = Date.now();
-    window.location.href = `/draft?category=random&diff=${draft?.difficulty ?? "starter"}&t=${t}`;
-  }
 
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-[1040px] flex-col gap-8 px-4 py-6 sm:px-6 sm:py-8">
@@ -371,16 +358,11 @@ export default function ResultsPage() {
 
       {/* Action buttons */}
       <div className="flex w-full flex-col gap-2 border-t border-neutral-900 pt-5">
-        {challengeWeek || dailyDate ? (
-          <>
-            <ResultButton onClick={handlePlayAgain}>Run it back</ResultButton>
-            <ResultButton variant="quiet" onClick={handleHome}>
-              Home
-            </ResultButton>
-          </>
-        ) : (
-          <ResultActions origin={origin} onRunItBack={handlePlayAgain} onNewPool={handleNewPool} />
-        )}
+        <ResultActions
+          origin={challengeWeek || dailyDate ? "home" : origin}
+          mode="standard"
+          onRunItBack={handlePlayAgain}
+        />
       </div>
     </main>
   );

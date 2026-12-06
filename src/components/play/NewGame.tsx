@@ -28,7 +28,9 @@ import CpuLevelSlider from "./CpuLevelSlider";
 import ModeStandings from "./ModeStandings";
 import NewGameModeList from "./NewGameModeList";
 import OnlineSettings from "./OnlineSettings";
-import OnlineTileRating from "./OnlineTileRating";
+import ModeRatingLine from "./ModeRatingLine";
+import ModeTileRating from "./ModeTileRating";
+import { OPPONENT_TONE } from "./opponentTone";
 import OpenGames from "./OpenGames";
 import OpponentPicker from "./OpponentPicker";
 import PendingChallenges from "./PendingChallenges";
@@ -67,7 +69,9 @@ export default function NewGame() {
   const [level, setLevel] = useCpuLevelChoice();
   const [category, setCategory] = useState(params.get("category") ?? "random");
   const [board, setBoard] = useState<"mode" | "all">("mode");
-  const ratings = useModeRatings(opponent === "online" ? (user?.id ?? null) : null);
+  // One rating per mode, moved the same by every game of it: shown whoever you play.
+  const ratings = useModeRatings(user?.id ?? null);
+  const tone = OPPONENT_TONE[opponent].text;
 
   const modes = modesFor(opponent);
   // A mode this opponent can't play falls back to the first one that can.
@@ -148,13 +152,12 @@ export default function NewGame() {
               value={mode.id}
               onChange={pickMode}
               locked={(id) => !!lockOf(id)}
-              aside={
-                opponent === "online" && ratings
-                  ? (m) => <OnlineTileRating ratings={ratings} modeId={m.id} />
-                  : opponent === "solo"
-                    ? (m) => (puzzleDays[m.id] ? <PuzzleDoneMark /> : null)
-                    : undefined
-              }
+              aside={(m) => (
+                <>
+                  {opponent === "solo" && puzzleDays[m.id] && <PuzzleDoneMark />}
+                  {ratings && <ModeTileRating ratings={ratings} modeId={m.id} tone={tone} />}
+                </>
+              )}
             />
           </Step>
           {opponent === "online" && <OpenGames />}
@@ -186,7 +189,8 @@ export default function NewGame() {
                       <span className="font-bold text-white">{puzzleDone}</span>
                     </p>
                   )}
-                  {opponent === "online" && <OnlineSettings mode={mode} ratings={ratings} />}
+                  {user && <ModeRatingLine mode={mode} ratings={ratings} tone={tone} />}
+                  {opponent === "online" && <OnlineSettings mode={mode} />}
                 </>
               )}
             </div>

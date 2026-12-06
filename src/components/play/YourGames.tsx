@@ -127,6 +127,9 @@ function groupItem(g: GroupMatchRow & { myMove: boolean }, userId: string): Item
  * The viewer's head-to-head and group games, things waiting on them first.
  * `scope` keeps friends' games and online games on their own pages.
  */
+/** Games listed before "Show all". */
+const SHOWN = 3;
+
 export default function YourGames({
   scope,
   title = "Your games",
@@ -197,7 +200,7 @@ export default function YourGames({
         </p>
       ) : (
         <ul className="flex flex-col gap-1.5">
-          {(showAll ? shown : shown.slice(0, 5)).map((i) => (
+          {(showAll ? shown : shown.slice(0, SHOWN)).map((i) => (
             <li key={i.key}>
               <Link
                 href={i.href}
@@ -222,7 +225,7 @@ export default function YourGames({
           ))}
         </ul>
       )}
-      {shown.length > 5 && (
+      {shown.length > SHOWN && (
         <button
           onClick={() => setShowAll((v) => !v)}
           className="mt-1.5 w-full text-center text-xs font-semibold text-neutral-500 hover:text-brand-400 transition"

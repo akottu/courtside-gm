@@ -3,7 +3,7 @@
 import { useMemo } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import DraftBoard from "@/components/draft/DraftBoard";
-import ModeResults, { ResultButton } from "@/components/draft/ModeResults";
+import ModeResults, { ResultActions, ResultButton } from "@/components/draft/ModeResults";
 import CenteredMessage from "@/components/ui/CenteredMessage";
 import CopyFallback from "@/components/ui/CopyFallback";
 import Icon, { IconText } from "@/components/ui/Icon";
@@ -95,6 +95,7 @@ export default function RescueJob() {
         <div className="flex flex-col gap-2.5">
           <div className="flex gap-2.5">
             <ResultButton
+              variant="secondary"
               onClick={() => {
                 trackShare("score");
                 void copy(rescueShare(puzzle, series, scores.user));
@@ -102,20 +103,8 @@ export default function RescueJob() {
             >
               <Icon name="share" /> {copied ? "Copied!" : "Share"}
             </ResultButton>
-            <ResultButton onClick={newPractice} variant="secondary">
-              {g.daily ? "Practice rescue" : "New rescue"}
-            </ResultButton>
           </div>
-          <div className="flex gap-2.5">
-            {!g.daily && (
-              <ResultButton onClick={() => router.push("/rescue-job")} variant="quiet">
-                Today&apos;s rescue
-              </ResultButton>
-            )}
-            <ResultButton onClick={() => router.push("/")} variant="quiet">
-              Home
-            </ResultButton>
-          </div>
+          <ResultActions origin="home" mode="rescue-job" onRunItBack={newPractice} />
           {failed && <CopyFallback text={failed} />}
         </div>
       }

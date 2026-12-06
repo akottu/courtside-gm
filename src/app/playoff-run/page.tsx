@@ -4,10 +4,9 @@ import { PoolLabel } from "@/components/ui/TeamBadge";
 import Icon, { IconText } from "@/components/ui/Icon";
 import RosterTabs from "@/components/draft/RosterTabs";
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
 import Link from "next/link";
 import BidInput from "@/components/draft/BidInput";
-import ModeResults, { ResultButton } from "@/components/draft/ModeResults";
+import ModeResults, { ResultActions } from "@/components/draft/ModeResults";
 import GameNav from "@/components/play/GameNav";
 import VisualBracket from "@/components/group/VisualBracket";
 import ModeSaveIndicator from "@/components/results/ModeSaveIndicator";
@@ -386,7 +385,6 @@ function FieldPanel({ state }: { state: GroupState }) {
 }
 
 function PlayoffRunInner() {
-  const router = useRouter();
   const [state, setState] = useState<GroupState | null>(null);
   const [reveal, setReveal] = useState<GroupHistoryEntry | null>(null);
   const [results, setResults] = useState<GroupResults | null>(null);
@@ -715,14 +713,7 @@ function PlayoffRunInner() {
           }}
         />
       }
-      actions={
-        <>
-          <ResultButton onClick={start}>Run it back</ResultButton>
-          <ResultButton variant="quiet" onClick={() => router.push("/")}>
-            Home
-          </ResultButton>
-        </>
-      }
+      actions={<ResultActions origin="home" mode="playoff-run" onRunItBack={start} />}
     ></ModeResults>
   );
 }

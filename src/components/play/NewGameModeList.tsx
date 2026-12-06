@@ -89,7 +89,9 @@ function ModeTile({
         </span>
         <span className="text-xs leading-snug text-neutral-400">{mode.tagline}</span>
       </span>
-      {aside != null && <span className="ml-auto shrink-0 self-center pl-1">{aside}</span>}
+      {aside != null && (
+        <span className="ml-auto inline-flex shrink-0 items-center gap-2 self-center pl-1">{aside}</span>
+      )}
     </button>
   );
 }

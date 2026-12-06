@@ -132,11 +132,7 @@ function XFactorInner() {
           />
         }
         actions={
-          <ResultActions
-            origin={origin}
-            onRunItBack={() => router.push(rerunUrl(draft.category))}
-            onNewPool={() => router.push(rerunUrl(null))}
-          />
+          <ResultActions origin={origin} mode="xfactor" onRunItBack={() => router.push(rerunUrl(draft.category))} />
         }
       />
     </XFactorProvider>

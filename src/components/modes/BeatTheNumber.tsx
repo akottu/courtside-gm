@@ -1,5 +1,6 @@
 "use client";
 
+import { ResultActions } from "@/components/draft/ModeResults";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import Avatar from "@/components/ui/Avatar";
@@ -104,6 +105,9 @@ export default function BeatTheNumber() {
                 Today&apos;s puzzle
               </Link>
             )}
+          </div>
+          <div className="w-full max-w-sm">
+            <ResultActions origin="home" mode="beat-the-number" />
           </div>
           {failed && <CopyFallback text={failed} />}
         </div>

@@ -7,7 +7,8 @@ import RatingLine from "@/components/results/RatingLine";
 import Coins from "@/components/ui/Coins";
 import PrizeLine from "@/components/progression/PrizeLine";
 import { CUT_PRIZES, cutCoins } from "@/domain/progression/coins";
-import { backTargetOf } from "@/components/play/BackButton";
+import { backTargetOf, NEW_GAME_VS } from "@/components/play/BackButton";
+import { ResultActions } from "@/components/draft/ModeResults";
 import { btnTeal, card, PageHeader, PageMain, SectionLabel } from "@/components/ui";
 import DraftBoard from "@/components/draft/DraftBoard";
 import LiveClock from "@/components/play/LiveClock";
@@ -429,6 +430,11 @@ function Hub({
               </>
             )}
           </div>
+          {done && (
+            <div className="min-w-0 flex-[1_1_280px]">
+              <ResultActions origin="home" mode="group-gauntlet" vs={NEW_GAME_VS[backTargetOf(match)]} />
+            </div>
+          )}
           {!done && (
             <div className="flex min-w-0 flex-[1_1_280px] flex-col items-stretch gap-2.5">
               {g.deadline && (
