@@ -8,20 +8,25 @@
  *   npx tsx scripts/cpu/luxury-tax-tune.ts [games] [baseline]
  */
 import { cpuActionFor, flipPerspective, resolveRound, settle, type DraftState } from "@/domain/draft/draft";
-import { cpuWinChance } from "@/domain/cpu/cpuBrain";
+import { cpuWinChance, setTestSkill, skillAt } from "@/domain/cpu/cpuBrain";
 import { createModeDraft } from "@/domain/draft/draft";
-import { LUX_CPU_REACH, luxuryTaxes, spentOn } from "@/domain/modes/luxuryTax";
+import { LUX_REACH_SHARPEST, luxuryTaxes, spentOn } from "@/domain/modes/luxuryTax";
 import { drawPool } from "@/domain/players/pools";
 import { random, withSeed } from "@/domain/rng";
 
 const POOLS = ["modern-day", "all-stars", "hall-of-fame", "espn-100", "fan-favorites", "athletic-freaks"];
 const games = Number(process.argv[2] ?? 200);
-const baseline = Number(process.argv[3] ?? LUX_CPU_REACH.legend);
+const baseline = Number(process.argv[3] ?? LUX_REACH_SHARPEST);
 
 function act(s: DraftState, side: "user" | "cpu", reach: number) {
-  LUX_CPU_REACH.legend = reach;
-  const view = side === "cpu" ? s : flipPerspective(s);
-  return cpuActionFor({ ...view, difficulty: "legend" }, "legend");
+  // A Legend's habits with this reach.
+  setTestSkill({ ...skillAt(1), reach });
+  try {
+    const view = side === "cpu" ? s : flipPerspective(s);
+    return cpuActionFor({ ...view, difficulty: "legend" }, "legend");
+  } finally {
+    setTestSkill(null);
+  }
 }
 
 /** The chance `reach` beats the baseline in one draft (it plays the user side). */

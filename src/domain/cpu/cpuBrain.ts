@@ -26,7 +26,7 @@
  * (withSeed in src/domain/rng), so thinking never changes the real draft's draws, and
  * the same position always gets the same decision.
  */
-import { luxuryTaxes } from "@/domain/modes/luxuryTax";
+import { LUX_REACH_LOOSEST, LUX_REACH_SHARPEST, luxuryTaxes } from "@/domain/modes/luxuryTax";
 import { blacktopSpread, blacktopTeamStrength } from "@/domain/modes/blacktop";
 import { chemistryBoost } from "@/domain/draft/chemistry";
 import { normalizeDifficulty, type CpuDifficulty, type CpuTier } from "./cpu";
@@ -103,6 +103,8 @@ export interface Skill {
   rush: number;
   /** How widely it expects the opponent's bid to vary around its own quick estimate (log scale). */
   guess?: number;
+  /** Luxury Tax: dollars past the soft cap it will reach for a player worth it. */
+  reach?: number;
 }
 
 /** A tier's sharpness, 0 (hopeless) to 1 (as sharp as the brain gets), as a set of habits. */
@@ -113,7 +115,13 @@ export function skillAt(sharpness: number): Skill {
     waste: 1.1 * (1 - x) ** 1.3,
     samples: x < 0.35 ? 0 : Math.round(4 + (12 * (x - 0.35)) / 0.65),
     rush: x < 0.35 ? (1.6 * (0.35 - x)) / 0.35 : 0,
+    reach: Math.round(LUX_REACH_SHARPEST + (LUX_REACH_LOOSEST - LUX_REACH_SHARPEST) * (1 - x)),
   };
+}
+
+/** Luxury Tax: how far past the soft cap a level reaches, from its sharpness there (the arena's test skill when one is set). */
+export function luxuryReachOf(difficulty: CpuDifficulty): number {
+  return skillFor("luxury-tax", normalizeDifficulty(difficulty) as CpuTier).reach ?? LUX_REACH_LOOSEST;
 }
 
 export function sharpnessOf(mode: BrainMode, tier: CpuTier): number {

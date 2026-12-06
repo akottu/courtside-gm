@@ -2,10 +2,12 @@
 // luxuryView; src/domain/modes/luxuryTax.ts): no tax up to the $25 soft cap,
 // then 0.25 × (1.2^dollars over − 1) off the team score; the CPU bids from
 // what's left under the cap plus its level's reach, never past its money.
+import { luxuryReachOf } from "@/domain/cpu/cpuBrain";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
-  LUX_CPU_REACH,
+  LUX_REACH_LOOSEST,
+  LUX_REACH_SHARPEST,
   LUX_HARD_CAP,
   LUX_SOFT_CAP,
   luxuryTax,
@@ -38,8 +40,9 @@ test("each side's tax comes from what its roster cost", () => {
 
 test("the CPU sees what's left under the cap plus its level's reach", () => {
   const d = { ...freshDraft("lux-view"), cpuBudget: 40, cpuRoster: [...paid(10), null, null, null, null] };
-  assert.equal(luxuryView(d, "cpu", "legend").cpuBudget, LUX_SOFT_CAP - 10 + LUX_CPU_REACH.legend);
-  assert.ok(luxuryView(d, "cpu", "rookie").cpuBudget > luxuryView(d, "cpu", "legend").cpuBudget);
+  assert.equal(luxuryView(d, "cpu", 4).cpuBudget, LUX_SOFT_CAP - 10 + 4);
+  assert.ok(luxuryView(d, "cpu", 16).cpuBudget > luxuryView(d, "cpu", 4).cpuBudget);
+  assert.ok(luxuryReachOf("rookie") > luxuryReachOf("legend"), "a Rookie reaches further than a Legend");
 });
 
 test("a Legend CPU never bids past the cap by more than its reach, though it has $50", () => {
@@ -49,7 +52,7 @@ test("a Legend CPU never bids past the cap by more than its reach, though it has
       luxuryTax: true,
     };
     const a = withSeed(`lux-bid-${i}`, () => cpuActionFor(d, "legend"));
-    if (!a.passed) assert.ok(a.amount <= LUX_SOFT_CAP + LUX_CPU_REACH.legend, `bid ${a.amount}`);
+    if (!a.passed) assert.ok(a.amount <= LUX_SOFT_CAP + luxuryReachOf("legend"), `bid ${a.amount}`);
   }
 });
 
@@ -57,19 +60,26 @@ test("a Legend CPU never bids past the cap by more than its reach, though it has
 
 test("the CPU's view is never more than it really has, nor below zero", () => {
   const broke = { ...freshDraft("lux-broke"), cpuBudget: 3, cpuRoster: [...paid(40), null, null, null, null] };
-  assert.equal(luxuryView(broke, "cpu", "legend").cpuBudget, 0);
+  assert.equal(luxuryView(broke, "cpu", 4).cpuBudget, 0);
   const rich = { ...freshDraft("lux-rich"), cpuBudget: 2 };
-  assert.equal(luxuryView(rich, "cpu", "rookie").cpuBudget, 2);
+  assert.equal(luxuryView(rich, "cpu", 16).cpuBudget, 2);
 });
 
 test("the user side's view changes only the user's money", () => {
   const d = { ...freshDraft("lux-user"), userBudget: LUX_HARD_CAP, cpuBudget: LUX_HARD_CAP };
-  const v = luxuryView(d, "user", "legend");
+  const v = luxuryView(d, "user", 4);
   assert.equal(v.cpuBudget, LUX_HARD_CAP);
-  assert.equal(v.userBudget, LUX_SOFT_CAP + LUX_CPU_REACH.legend);
+  assert.equal(v.userBudget, LUX_SOFT_CAP + 4);
 });
 
 // ── Invalid ──────────────────────────────────────────────────────────
+
+test("an old difficulty name (easy, hard) reaches as its level does, within the loosest and sharpest reach", () => {
+  for (const d of ["easy", "medium", "hard"] as const) {
+    const r = luxuryReachOf(d);
+    assert.ok(r >= LUX_REACH_SHARPEST && r <= LUX_REACH_LOOSEST, `${d}: ${r}`);
+  }
+});
 
 test("an empty roster spent nothing and pays no tax", () => {
   assert.equal(spentOn([null, null, null, null, null]), 0);

@@ -6,7 +6,7 @@ Every action a player or the server can take, read from the code, and the tests 
 - **Tests** (generated): the test files that import the rule, reach the route and name the op, visit the page, or name the database function or table. Guard tests (`api/guards/`) cover every route's refusal of callers without credentials.
 - **Happy / Sad / Invalid** (written by people): `yes` when a test in the Tests column checks that path, `missing`, or `n/a: <reason>` when the path can't happen. **Notes** (written by people): anything a reader needs, e.g. “only reached through X”.
 
-**759 actions: 742 have all three paths, 17 are missing at least one, 0 are unreviewed.**
+**760 actions: 743 have all three paths, 17 are missing at least one, 0 are unreviewed.**
 
 ## API /api/account/admin
 
@@ -384,6 +384,7 @@ Every action a player or the server can take, read from the code, and the tests 
 | `cpu/cpuBrain.ts cpuWinChance` | [unit/cpu/brainSealedList.test.ts](unit/cpu/brainSealedList.test.ts), [unit/cpu/cpuWinChance.test.ts](unit/cpu/cpuWinChance.test.ts) | yes | yes | n/a: takes the draft engine's own state, never player input | cpuWinChance.test: stronger five favoured and symmetric, chemistry, Blacktop, Full GM facilities, Package Deal best five; identical rosters 0.5. Removing the Full GM branch makes the test hang (standard spread over 26 players), not fail fast. |
 | `cpu/cpuBrain.ts gauss` | [unit/cpu/brainRandom.test.ts](unit/cpu/brainRandom.test.ts) | yes | n/a: pure math helper, nothing is refused | n/a: keys are built by the brain itself | brainRandom.test: fixed per key, mean ~0, sd ~1. Helper used by cpuBrain and groupBrain only. |
 | `cpu/cpuBrain.ts hash` | [unit/cpu/brainRandom.test.ts](unit/cpu/brainRandom.test.ts) | yes | n/a: pure hash, nothing is refused | n/a: keys are built by the brain itself | brainRandom.test: FNV-1a known values. |
+| `cpu/cpuBrain.ts luxuryReachOf` | [unit/modes/luxuryTax.test.ts](unit/modes/luxuryTax.test.ts) | yes | n/a: every level has a reach | yes |  |
 | `cpu/cpuBrain.ts normalQuantile` | [unit/cpu/normalQuantile.test.ts](unit/cpu/normalQuantile.test.ts) | yes | n/a: pure math helper, nothing is refused | n/a: every caller clamps p into (0, 1) | normalQuantile.test: middle values and symmetry; the tails (p < 0.02425 or > 0.97575) have the right sign and keep rising across the branch boundary. |
 | `cpu/cpuBrain.ts setTestSkill` | [unit/cpu/brainSealedList.test.ts](unit/cpu/brainSealedList.test.ts), [unit/cpu/setTestSkill.test.ts](unit/cpu/setTestSkill.test.ts) | yes | n/a: plain setter | n/a: only cpuArena calls it, with a Skill or null | setTestSkill.test: a set skill overrides every level; null restores them. Only caller is cpuArena (tuning). |
 | `cpu/cpuBrain.ts sharpnessOf` | [unit/cpu/mysteryDraft.test.ts](unit/cpu/mysteryDraft.test.ts), [unit/cpu/sharpnessOf.test.ts](unit/cpu/sharpnessOf.test.ts) | yes | yes | n/a: mode and tier are typed unions from code | sharpnessOf.test: each mode's row; a mode with no row falls back to standard. Used by groupBrain and in-file. |
