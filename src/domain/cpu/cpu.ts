@@ -612,9 +612,9 @@ export interface SealedStyle {
 }
 
 /**
- * The seven tiers. Measured over seeded 8-GM sealed drafts, each tier wins
- * more often than the one below it (scratch sims, not shipped): buying
- * scrubs and spending early lose, leaning money onto the stars wins.
+ * The seven tiers' first, hand-made list styles: where the self-play
+ * learning starts (scripts/cpu/sealed-learn.ts). Lists now use each mode's
+ * learned style by level (sealedStyleFor); Rookie's here is the beginner's end.
  */
 export const SEALED_STYLES: Record<Exclude<CpuDifficulty, "easy" | "medium" | "hard">, SealedStyle> = {
   rookie: { star: 1, role: 1.3, scrubBid: 3 },
@@ -656,15 +656,30 @@ export const SEALED_LEARNED: Record<"sealed-list" | "read-the-room", Required<Pi
   "read-the-room": { star: 2.16, role: 1.23, scale: 1.79, passBelow: 1 },
 };
 
-/** How far each level has come from a beginner's habits to the learned style (0 to 1). */
-export const SEALED_LEVEL_MIX: Record<CpuTier, number> = {
-  rookie: 0,
-  pro: 0.2,
-  starter: 0.35,
-  "all-star": 0.5,
-  superstar: 0.65,
-  "hall-of-fame": 0.8,
-  legend: 1,
+/**
+ * How far each level has come from a beginner's habits to its mode's learned
+ * style (0 to 1), set so the levels are evenly spread in strength from Rookie
+ * to Legend in that mode (scripts/cpu/sealed-tune.ts, tuning/sealed/tune-<mode>.json).
+ */
+export const SEALED_LEVEL_MIX: Record<"sealed-list" | "read-the-room", Record<CpuTier, number>> = {
+  "sealed-list": {
+    rookie: 0,
+    pro: 0.446,
+    starter: 0.61,
+    "all-star": 0.656,
+    superstar: 0.705,
+    "hall-of-fame": 0.819,
+    legend: 1,
+  },
+  "read-the-room": {
+    rookie: 0,
+    pro: 0.099,
+    starter: 0.343,
+    "all-star": 0.529,
+    superstar: 0.575,
+    "hall-of-fame": 0.757,
+    legend: 1,
+  },
 };
 
 /**
@@ -674,7 +689,7 @@ export const SEALED_LEVEL_MIX: Record<CpuTier, number> = {
  */
 export function sealedStyleFor(mode: "sealed-list" | "read-the-room", difficulty: CpuDifficulty): SealedStyle {
   const tier = normalizeDifficulty(difficulty) as CpuTier;
-  const x = SEALED_LEVEL_MIX[tier];
+  const x = SEALED_LEVEL_MIX[mode][tier];
   const from = { star: 1, role: 1.3, scale: 1, passBelow: 8 };
   const to = SEALED_LEARNED[mode];
   const mix = (k: keyof typeof from) => from[k] + (to[k] - from[k]) * x;

@@ -1,0 +1,85 @@
+{
+  "mode": "bidding-war",
+  "games": 32,
+  "scale": 1200,
+  "grid": [
+    {
+      "sharpness": 0,
+      "rating": 1384
+    },
+    {
+      "sharpness": 0.1,
+      "rating": 1460
+    },
+    {
+      "sharpness": 0.2,
+      "rating": 1475
+    },
+    {
+      "sharpness": 0.3,
+      "rating": 1555
+    },
+    {
+      "sharpness": 0.4,
+      "rating": 1555
+    },
+    {
+      "sharpness": 0.5,
+      "rating": 1736
+    },
+    {
+      "sharpness": 0.6,
+      "rating": 1849
+    },
+    {
+      "sharpness": 0.7,
+      "rating": 2011
+    },
+    {
+      "sharpness": 0.8,
+      "rating": 2100
+    },
+    {
+      "sharpness": 0.9,
+      "rating": 2100
+    },
+    {
+      "sharpness": 1,
+      "rating": 2100
+    }
+  ],
+  "sharpness": {
+    "rookie": 0,
+    "pro": 0,
+    "starter": 0,
+    "all-star": 0,
+    "superstar": 0.231,
+    "hall-of-fame": 0.556,
+    "legend": 1
+  },
+  "elo": {
+    "rookie": 1482,
+    "pro": 1529,
+    "starter": 1498,
+    "all-star": 1434,
+    "superstar": 1762,
+    "hall-of-fame": 1996,
+    "legend": 2100
+  },
+  "beatsNextUp": {
+    "rookie": 44,
+    "pro": 49.8,
+    "starter": 55.6,
+    "all-star": 28.1,
+    "superstar": 35.2,
+    "hall-of-fame": 38.8
+  },
+  "legendBeatsRookie": 76.9,
+  "notes": [
+    "rookie: can't get down to 300; the weakest setting rates 1384",
+    "pro: can't get down to 600; the weakest setting rates 1384",
+    "starter: can't get down to 900; the weakest setting rates 1384",
+    "all-star: can't get down to 1200; the weakest setting rates 1384"
+  ],
+  "seconds": 127
+}

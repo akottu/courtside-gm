@@ -1,6 +1,6 @@
 /**
- * Where should each CPU level's Playoff Run rating start? Plays Playoff Run
- * drafts with all seven CPU GMs plus an eighth Starter seat, scores every
+ * Where should each CPU level's Playoff Run rating start? Plays 16-GM Playoff
+ * Run drafts with its fifteen CPU GMs plus a Starter seat for you, scores every
  * pair of seats by who finished higher (the bracket, ties as draws), and
  * fits Elo ratings (RATING_SCALE) anchored at the Starter.
  *
@@ -27,7 +27,8 @@ import { RATING_SCALE } from "@/domain/pvp/rating";
 import { withSeed } from "@/domain/rng";
 import type { CategoryId } from "@/domain/types";
 
-const SEATS: CpuTier[] = ["starter", ...CPU_TIER_IDS];
+// You (a Starter's play, the anchor) and Playoff Run's fifteen CPU GMs: two at each level and a third Legend.
+const SEATS: CpuTier[] = ["starter", ...CPU_TIER_IDS.flatMap((t) => (t === "legend" ? [t, t, t] : [t, t]))];
 const N = Number(process.env.N ?? 30);
 
 function placeAll(state: GroupState): GroupState {
@@ -46,7 +47,7 @@ function placeAll(state: GroupState): GroupState {
 const score = SEATS.map(() => SEATS.map(() => 0));
 for (let g = 0; g < N; g++) {
   const results = withSeed(`prr-${process.env.SEED ?? ""}-${g}`, () => {
-    const category = pickRandomPool(40) as CategoryId;
+    const category = pickRandomPool(SEATS.length * 5) as CategoryId;
     const members = SEATS.map((t, i) => ({ userId: `s${i}`, name: t }));
     let s = placeAll(startGroupRounds(createGroupDraft(category, getPool(category), members)));
     for (let guard = 0; guard < 400 && !s.done; guard++) {
@@ -86,7 +87,7 @@ for (let it = 0; it < 4000; it++) {
       grad[i] += score[i][j] / N - p;
     }
   for (let i = 0; i < SEATS.length; i++) r[i] += 40 * grad[i];
-  const anchor = r[1 + CPU_TIER_IDS.indexOf("starter")];
+  const anchor = r[0];
   for (let i = 0; i < SEATS.length; i++) r[i] -= anchor;
 }
 for (let i = 1; i < SEATS.length; i++) {

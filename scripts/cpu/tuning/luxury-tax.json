@@ -5,35 +5,35 @@
   "grid": [
     {
       "sharpness": 0,
-      "rating": 1389
+      "rating": 944
     },
     {
       "sharpness": 0.1,
-      "rating": 1429
+      "rating": 1089
     },
     {
       "sharpness": 0.2,
-      "rating": 1462
+      "rating": 1232
     },
     {
       "sharpness": 0.3,
-      "rating": 1562
+      "rating": 1492
     },
     {
       "sharpness": 0.4,
-      "rating": 1824
+      "rating": 1797
     },
     {
       "sharpness": 0.5,
-      "rating": 1874
+      "rating": 1823
     },
     {
       "sharpness": 0.6,
-      "rating": 1950
+      "rating": 1949
     },
     {
       "sharpness": 0.7,
-      "rating": 2062
+      "rating": 2050
     },
     {
       "sharpness": 0.8,
@@ -52,34 +52,33 @@
     "rookie": 0,
     "pro": 0,
     "starter": 0,
-    "all-star": 0,
-    "superstar": 0.238,
-    "hall-of-fame": 0.391,
+    "all-star": 0.177,
+    "superstar": 0.303,
+    "hall-of-fame": 0.41,
     "legend": 1
   },
   "elo": {
-    "rookie": 1398,
-    "pro": 1355,
-    "starter": 1337,
-    "all-star": 1393,
-    "superstar": 1591,
-    "hall-of-fame": 1857,
+    "rookie": 865,
+    "pro": 831,
+    "starter": 846,
+    "all-star": 1282,
+    "superstar": 1570,
+    "hall-of-fame": 1802,
     "legend": 2100
   },
   "beatsNextUp": {
-    "rookie": 54,
-    "pro": 47.5,
-    "starter": 45.5,
-    "all-star": 31.7,
-    "superstar": 40.6,
-    "hall-of-fame": 33.7
+    "rookie": 55.9,
+    "pro": 45.1,
+    "starter": 23.7,
+    "all-star": 25.8,
+    "superstar": 27.6,
+    "hall-of-fame": 23.6
   },
-  "legendBeatsRookie": 82.3,
+  "legendBeatsRookie": 86.9,
   "notes": [
-    "rookie: can't get down to 300; the weakest setting rates 1389",
-    "pro: can't get down to 600; the weakest setting rates 1389",
-    "starter: can't get down to 900; the weakest setting rates 1389",
-    "all-star: can't get down to 1200; the weakest setting rates 1389"
+    "rookie: can't get down to 300; the weakest setting rates 944",
+    "pro: can't get down to 600; the weakest setting rates 944",
+    "starter: can't get down to 900; the weakest setting rates 944"
   ],
-  "seconds": 98
+  "seconds": 128
 }

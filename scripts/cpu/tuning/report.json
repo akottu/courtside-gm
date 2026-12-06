@@ -250,5 +250,89 @@
       "legend": 65.3
     },
     "legendBeatsRookie": 96.5
+  },
+  "open-book": {
+    "games": 40,
+    "rating": {
+      "rookie": 616,
+      "pro": 1011,
+      "starter": 1250,
+      "all-star": 1335,
+      "superstar": 1660,
+      "hall-of-fame": 1829,
+      "legend": 2100
+    },
+    "beatsLevelBelow": {
+      "pro": 67.6,
+      "starter": 59.9,
+      "all-star": 58.2,
+      "superstar": 65,
+      "hall-of-fame": 62,
+      "legend": 67.7
+    },
+    "legendBeatsRookie": 97.4
+  },
+  "luxury-tax": {
+    "games": 40,
+    "rating": {
+      "rookie": 818,
+      "pro": 1207,
+      "starter": 1505,
+      "all-star": 1554,
+      "superstar": 1836,
+      "hall-of-fame": 1985,
+      "legend": 2100
+    },
+    "beatsLevelBelow": {
+      "pro": 70.9,
+      "starter": 70.7,
+      "all-star": 50.3,
+      "superstar": 57.8,
+      "hall-of-fame": 64.1,
+      "legend": 62.9
+    },
+    "legendBeatsRookie": 93.4
+  },
+  "bidding-war": {
+    "games": 40,
+    "rating": {
+      "rookie": 1458,
+      "pro": 1671,
+      "starter": 1583,
+      "all-star": 1619,
+      "superstar": 1765,
+      "hall-of-fame": 1817,
+      "legend": 2100
+    },
+    "beatsLevelBelow": {
+      "pro": 62.7,
+      "starter": 46.8,
+      "all-star": 61.3,
+      "superstar": 68.7,
+      "hall-of-fame": 54.1,
+      "legend": 66.9
+    },
+    "legendBeatsRookie": 69.3
+  },
+  "steal": {
+    "games": 16,
+    "rating": {
+      "rookie": 774,
+      "pro": 1016,
+      "starter": 1436,
+      "all-star": 1382,
+      "superstar": 1521,
+      "hall-of-fame": 1823,
+      "legend": 2100
+    },
+    "beatsLevelBelow": {
+      "pro": 72.3,
+      "starter": 65.4,
+      "all-star": 50.4,
+      "superstar": 60.9,
+      "hall-of-fame": 74.2,
+      "legend": 52.9
+    },
+    "legendBeatsRookie": 95.5
   }
 }

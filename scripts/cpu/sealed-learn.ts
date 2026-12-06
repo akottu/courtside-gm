@@ -10,7 +10,7 @@
  * GROUPS seeded groups drafted the mode's real way (highest bid in Sealed
  * List, median bid in Read the Room), and keeps the nudge when that seat's
  * team scores higher among the eight on average. The result is the mode's sharpest style;
- * scripts/cpu/tuning/sealed-<mode>.json keeps it with the levels between a
+ * scripts/cpu/tuning/sealed/learn-<mode>.json keeps it with the levels between a
  * beginner's style and it.
  */
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -82,6 +82,6 @@ for (const mode of modes) {
   const rookie = SEALED_STYLES.rookie;
   const beginner: Knobs = { star: rookie.star, role: rookie.role, scale: rookie.scale ?? 1, passBelow: rookie.passBelow ?? 8 };
   const out = { mode, learned: best, beginner, minutes: (Date.now() - t0) / 60000 };
-  writeFileSync(`scripts/cpu/tuning/sealed-${mode}.json`, JSON.stringify(out, null, 2) + "\n");
+  writeFileSync(`scripts/cpu/tuning/sealed/learn-${mode}.json`, JSON.stringify(out, null, 2) + "\n");
   console.log(JSON.stringify(out));
 }

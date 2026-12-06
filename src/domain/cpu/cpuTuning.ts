@@ -10,6 +10,15 @@ import type { CpuTier } from "./cpu";
 export type SkillTable = Record<CpuTier, number>;
 
 export const CPU_SKILL: Record<string, SkillTable> = {
+  "bidding-war": {
+    rookie: 0,
+    pro: 0.235,
+    starter: 0.437,
+    "all-star": 0.505,
+    superstar: 0.608,
+    "hall-of-fame": 0.681,
+    legend: 1,
+  },
   blacktop: {
     rookie: 0,
     pro: 0.321,
@@ -55,6 +64,15 @@ export const CPU_SKILL: Record<string, SkillTable> = {
     "hall-of-fame": 0.563,
     legend: 1,
   },
+  "luxury-tax": {
+    rookie: 0,
+    pro: 0.133,
+    starter: 0.237,
+    "all-star": 0.31,
+    superstar: 0.373,
+    "hall-of-fame": 0.567,
+    legend: 1,
+  },
   nomination: {
     rookie: 0,
     pro: 0.305,
@@ -62,6 +80,15 @@ export const CPU_SKILL: Record<string, SkillTable> = {
     "all-star": 0.475,
     superstar: 0.603,
     "hall-of-fame": 0.684,
+    legend: 1,
+  },
+  "open-book": {
+    rookie: 0,
+    pro: 0.307,
+    starter: 0.368,
+    "all-star": 0.467,
+    superstar: 0.616,
+    "hall-of-fame": 0.728,
     legend: 1,
   },
   "package-deal": {
@@ -100,44 +127,13 @@ export const CPU_SKILL: Record<string, SkillTable> = {
     "hall-of-fame": 0.693,
     legend: 1,
   },
-  // Open Book plays like Standard: the CPU always saw the order; now you do too.
-  "open-book": {
-    rookie: 0,
-    pro: 0.211,
-    starter: 0.352,
-    "all-star": 0.461,
-    superstar: 0.605,
-    "hall-of-fame": 0.693,
-    legend: 1,
-  },
-  // Steal: Standard's levels until its own arena tuning.
   steal: {
     rookie: 0,
-    pro: 0.211,
-    starter: 0.352,
-    "all-star": 0.461,
-    superstar: 0.605,
-    "hall-of-fame": 0.693,
-    legend: 1,
-  },
-  // Bidding War: Standard's levels until its own arena tuning.
-  "bidding-war": {
-    rookie: 0,
-    pro: 0.211,
-    starter: 0.352,
-    "all-star": 0.461,
-    superstar: 0.605,
-    "hall-of-fame": 0.693,
-    legend: 1,
-  },
-  // Luxury Tax: Standard's levels (each level's reach past the cap is in src/domain/modes/luxuryTax).
-  "luxury-tax": {
-    rookie: 0,
-    pro: 0.211,
-    starter: 0.352,
-    "all-star": 0.461,
-    superstar: 0.605,
-    "hall-of-fame": 0.693,
+    pro: 0.173,
+    starter: 0.416,
+    "all-star": 0.47,
+    superstar: 0.556,
+    "hall-of-fame": 0.751,
     legend: 1,
   },
   "sunk-cost": {
