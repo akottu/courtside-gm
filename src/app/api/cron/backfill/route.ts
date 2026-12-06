@@ -155,7 +155,7 @@ export async function GET(request: Request) {
     results.push(`mode of the week error: ${(e as Error).message}`);
   }
 
-  // ── The bots' activity (also run all day by /api/bots/tick) ──────
+  // ── The bots' activity (also run all day by scripts/bots/tick.ts) ──────
   try {
     results.push(...(await runBotTick(sb)));
   } catch (e) {

@@ -60,15 +60,5 @@ create index if not exists funnel_events_vid_idx on public.funnel_events (vid, a
 alter table public.funnel_events enable row level security;
 revoke all on public.funnel_events from anon, authenticated;
 
--- The AI GMs' heartbeat: every 10 minutes the database calls the bot tick
--- (src/app/api/bots/tick, src/server/botTick), which plays whatever games
--- the day's schedule says are due (src/domain/pvp/botSchedule). The tick
--- takes no secret: a pass only does what's already due. Re-running this
--- replaces the job of the same name.
-create extension if not exists pg_cron;
-create extension if not exists pg_net with schema extensions;
-select cron.schedule(
-  'bot-tick',
-  '*/10 * * * *',
-  $$ select net.http_get(url := 'https://www.courtsidegm.com/api/bots/tick?schedule=1', timeout_milliseconds := 60000); $$
-);
+-- The AI GMs run from GitHub Actions (.github/workflows/bots.yml), not from a
+-- database job calling the site: nothing here schedules anything.

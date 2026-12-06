@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { cronAuthError } from "@/server/apiServer";
 import { runBotTick } from "@/server/botTick";
 import { getAdminClient } from "@/server/supabaseAdmin";
 
@@ -6,12 +7,10 @@ import { getAdminClient } from "@/server/supabaseAdmin";
 export const fetchCache = "force-no-store";
 
 /**
- * Runs the bots (src/server/botTick). Anyone may call it: a pass only does what the
- * bots had planned for a moment that's already come, so calling it more
- * often can't make them do more, only sooner. Visitors' browsers ping it
- * (src/components/play/BotPulse), the database calls it every 10 minutes with
- * ?schedule=1 (which also plays the day's scheduled games), and a GitHub
- * Action is a backstop.
+ * Runs the bots (src/server/botTick), with the cron secret. The bots normally run
+ * from GitHub Actions (scripts/bots/tick.ts), not here: on the site their CPU time
+ * counts against the host's allowance. This route stays for a manual pass.
+ * ?schedule=1 also plays the day's scheduled games.
  */
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -23,10 +22,11 @@ let last = 0;
 let running: Promise<string[]> | null = null;
 
 export async function GET(request: Request) {
+  const denied = cronAuthError(request);
+  if (denied) return denied;
   const db = getAdminClient();
   if (!db) return NextResponse.json({ error: "Not set up." }, { status: 503 });
-  // ?schedule=1 is the database's 10-minute call (db/schema/09-site.sql): only it plays the
-  // day's scheduled games, so two passes never play the same one. It's never throttled.
+  // ?schedule=1 plays the day's scheduled games. It's never throttled.
   const schedule = new URL(request.url).searchParams.get("schedule") === "1";
   if (running) return NextResponse.json({ ok: true, skipped: "already running" });
   if (!schedule && Date.now() - last < MIN_GAP_MS) return NextResponse.json({ ok: true, skipped: "ran recently" });

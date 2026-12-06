@@ -1,10 +1,11 @@
 /**
- * Action: something pings the bot tick (GET or POST /api/bots/tick; public by
- * decision). It runs one pass of the AI GMs' activity (src/server/botTick) and
+ * Action: a manual pass of the bot tick (GET or POST /api/bots/tick, with the
+ * cron secret; the bots normally run from GitHub Actions, scripts/bots/tick.ts).
+ * It runs one pass of the AI GMs' activity (src/server/botTick) and
  * answers its log, at most once a minute per server instance; a call while a
  * pass is running, or within a minute of the last one, is skipped. The
- * database's 10-minute call (?schedule=1) is never throttled and is the only
- * one that also plays the day's scheduled bot games.
+ * scheduled call (?schedule=1) is never throttled and is the only one that
+ * also plays the day's scheduled bot games.
  *
  * A pass acts on everyone: it joins other players' waiting games, pays the
  * rating and leaderboard coins, closes expired groups. Other API files run at
@@ -25,14 +26,17 @@ import { before, mock, test } from "node:test";
 import assert from "node:assert/strict";
 import { onlineBots } from "@/domain/pvp/bots";
 import { useLocalStack } from "../../helpers/localSupabase";
-import { watchStack } from "../../helpers/guardsApi";
+import { watchStack, withCronSecret } from "../../helpers/guardsApi";
 
 useLocalStack();
 const stack = watchStack();
 let GET: (request: Request) => Promise<Response>;
 let POST: (request: Request) => Promise<Response>;
+const SECRET = "tick-test-secret";
 before(async () => {
-  ({ GET, POST } = await import("@/app/api/bots/tick/route"));
+  const route = await import("@/app/api/bots/tick/route");
+  GET = (request) => withCronSecret(SECRET, () => route.GET(request));
+  POST = (request) => withCronSecret(SECRET, () => route.POST(request));
 });
 
 /** 18:00 Eastern (EST), a day later on every call: never within a minute of an earlier test's pass. */
@@ -49,7 +53,8 @@ async function offlineAt<T>(at: Date, fn: () => Promise<T>): Promise<T> {
   }
 }
 
-const tick = (query = "") => new Request(`http://localhost/api/bots/tick${query}`);
+const tick = (query = "") =>
+  new Request(`http://localhost/api/bots/tick${query}`, { headers: { authorization: `Bearer ${SECRET}` } });
 const bodyOf = async (res: Response) => {
   assert.equal(res.status, 200);
   return (await res.json()) as { ok: boolean; log?: string[]; skipped?: string };

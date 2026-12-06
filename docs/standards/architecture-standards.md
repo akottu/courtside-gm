@@ -80,7 +80,6 @@ Known remaining gap: CPU and mode game results are still computed in the browser
 
 | Endpoint | Why it's public | What limits abuse |
 |---|---|---|
-| `/api/bots/tick` | Keeps bot games moving | Only runs moves the bots already scheduled |
 | `/api/track` | Anonymous funnel events | Writes to a server-only table; fixed event shape |
 | `/api/client-error` | Browser crash reports | 4 KB body cap; only writes to the server log |
 | `/api/poll` | Signed-out visitors can vote in the daily poll | One vote per account or browser id. A browser id is self-chosen, so votes can be stuffed; acceptable for a fun poll, not for anything that grants value |
