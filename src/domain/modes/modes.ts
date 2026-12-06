@@ -305,6 +305,8 @@ export const CPU_RATED_MODES: readonly { id: string; name: string; short: string
 /** Solo modes with their own rating: Gauntlet's rounds against each CPU level, and the daily Beat the Number and Rescue Job. */
 export const SOLO_RATED_MODES = [
   { id: "solo-gauntlet", name: "Gauntlet", short: "Gauntlet", emoji: "🔥", color: SOLO_MODE_COLOR },
+  { id: "cinderella", name: "Cinderella", short: "Cinderella", emoji: "👠", color: SOLO_MODE_COLOR },
+  { id: "survivor", name: "Survivor", short: "Survivor", emoji: "🏝️", color: SOLO_MODE_COLOR },
 ] as const;
 
 /** Puzzles with a rating (src/domain/modes/perfectPuzzles, dailyRatings): you against each day's puzzle. */

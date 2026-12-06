@@ -54,6 +54,7 @@ export const MODE_UNLOCKS: ModeUnlock[] = [
   // Tier 3
   mode("xfactor", "X-Factor", "full-gm", 3),
   mode("playoff-run", "Playoff Run", "gauntlet", 3),
+  mode("cinderella", "Cinderella", "gauntlet", 3),
   mode("second-price", "Second Price", "nomination", 3),
   mode("sealed-list", "Sealed List", "nomination", 3),
   mode("read-the-room", "Read the Room", "sealed-list", 4),
@@ -62,6 +63,7 @@ export const MODE_UNLOCKS: ModeUnlock[] = [
   mode("luxury-tax", "Luxury Tax", "sunk-cost", 3),
   // Tier 4
   mode("group-gauntlet", "The Cut", "playoff-run", 4, false),
+  mode("survivor", "Survivor", "playoff-run", 4),
   mode("package-deal", "Package Deal", "falling-price", 4),
   mode("downhill", "Downhill", "falling-price", 4),
   mode("steal", "Steal", "second-price", 4),

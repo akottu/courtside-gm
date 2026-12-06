@@ -78,6 +78,7 @@ function playAgainHref(game: GameRecord): string | null {
     return `/${mode}?category=${game.category}`;
   if (mode === "xfactor") return `/x-factor?category=${game.category}`;
   if (mode === "gauntlet") return "/gauntlet";
+  if (mode === "cinderella" || mode === "survivor") return `/${mode}`;
   if (mode === "deficit" || mode === "playoff-run") return `/${mode}`;
   return null;
 }
