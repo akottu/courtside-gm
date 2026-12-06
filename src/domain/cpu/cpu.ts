@@ -641,7 +641,51 @@ export function generateCpuSealedList(
   seatIndex: number,
   difficulty: CpuDifficulty = "medium",
 ): GroupLine[] {
-  return sealedListWith(state, seatIndex, SEALED_STYLES[normalizeDifficulty(difficulty)]);
+  return sealedListWith(state, seatIndex, sealedStyleFor(state.rule === "median" ? "read-the-room" : "sealed-list", difficulty));
+}
+
+/**
+ * The sharpest list style each sealed group mode's CPUs learned by self-play
+ * (scripts/cpu/sealed-learn.ts, scripts/cpu/tuning/sealed-<mode>.json). In
+ * Sealed List the highest bid wins and is paid, so it leans its money onto
+ * the stars and bids little on everyone else; in Read the Room the median bid
+ * wins, so it bids high on everyone it wants.
+ */
+export const SEALED_LEARNED: Record<"sealed-list" | "read-the-room", Required<Pick<SealedStyle, "star" | "role" | "scale" | "passBelow">>> = {
+  "sealed-list": { star: 2.32, role: 0.23, scale: 0.53, passBelow: 0 },
+  "read-the-room": { star: 2.16, role: 1.23, scale: 1.79, passBelow: 1 },
+};
+
+/** How far each level has come from a beginner's habits to the learned style (0 to 1). */
+export const SEALED_LEVEL_MIX: Record<CpuTier, number> = {
+  rookie: 0,
+  pro: 0.2,
+  starter: 0.35,
+  "all-star": 0.5,
+  superstar: 0.65,
+  "hall-of-fame": 0.8,
+  legend: 1,
+};
+
+/**
+ * A level's list style in a sealed group mode: a mix of the beginner's
+ * (Rookie's old style: even bids, role players overpaid) and the mode's
+ * learned one; the two lowest levels still buy scrubs, the two highest bid steadily.
+ */
+export function sealedStyleFor(mode: "sealed-list" | "read-the-room", difficulty: CpuDifficulty): SealedStyle {
+  const tier = normalizeDifficulty(difficulty) as CpuTier;
+  const x = SEALED_LEVEL_MIX[tier];
+  const from = { star: 1, role: 1.3, scale: 1, passBelow: 8 };
+  const to = SEALED_LEARNED[mode];
+  const mix = (k: keyof typeof from) => from[k] + (to[k] - from[k]) * x;
+  return {
+    star: mix("star"),
+    role: mix("role"),
+    scale: mix("scale"),
+    passBelow: mix("passBelow"),
+    steady: x >= 0.8,
+    ...(tier === "rookie" ? { scrubBid: 3 } : tier === "pro" ? { scrubBid: 2 } : {}),
+  };
 }
 
 export function sealedListWith(state: GroupState, seatIndex: number, style: SealedStyle): GroupLine[] {
