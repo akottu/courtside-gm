@@ -916,7 +916,7 @@ export async function openOnlineLobbies(db: SupabaseClient) {
     .select("id, mode, created_at")
     .eq("status", "waiting")
     .eq("visibility", "public")
-    .eq("size", ONLINE_GROUP_SIZE)
+    .in("size", [ONLINE_GROUP_SIZE, TAG_ONLINE_SIZE])
     .order("created_at", { ascending: true });
   const out: { id: string; mode: GroupMode; createdAt: string; memberIds: string[] }[] = [];
   for (const row of data ?? []) {
