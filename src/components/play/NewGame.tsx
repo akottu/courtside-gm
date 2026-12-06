@@ -8,11 +8,14 @@ import { useAuth } from "@/hooks/AuthContext";
 import { useCpuLevelChoice } from "@/hooks/useCpuLevelChoice";
 import { useCpuRatings } from "@/hooks/useCpuRatings";
 import { useModeRatings } from "@/hooks/useModeRatings";
+import { usePuzzleDays } from "@/hooks/usePuzzleDays";
 import { useModeStatuses } from "@/hooks/useModeStatuses";
 import { usePlayOnline } from "@/hooks/usePlayOnline";
 import { CPU_TIER_IDS, DIFFICULTY_LABELS } from "@/domain/cpu/cpu";
 import {
   cpuStartHref,
+  defaultOpponentFor,
+  MODE_CATALOG,
   friendModeChoice,
   modesFor,
   onlineLobbyOf,
@@ -30,15 +33,21 @@ import OpenGames from "./OpenGames";
 import OpponentPicker from "./OpponentPicker";
 import PendingChallenges from "./PendingChallenges";
 import PoolPicker from "./PoolPicker";
+import PuzzleDoneMark from "./PuzzleDoneMark";
 import YourGames from "./YourGames";
 
-const OPPONENT_WORDS: Record<Opponent, string> = { cpu: "vs CPU", friend: "with a friend", online: "online" };
+const OPPONENT_WORDS: Record<Opponent, string> = {
+  solo: "solo",
+  cpu: "vs CPU",
+  friend: "with a friend",
+  online: "online",
+};
 
-const isOpponent = (v: string | null): v is Opponent => v === "cpu" || v === "friend" || v === "online";
+const isOpponent = (v: string | null): v is Opponent => v === "solo" || v === "cpu" || v === "friend" || v === "online";
 
 /**
- * The New game screen: who you play (the CPU, a friend, someone online), the
- * modes that can be played that way, the pool and CPU level, and the
+ * The New game screen: who you play (Solo, the CPU, a friend, someone online), the
+ * modes that can be played that way (Solo: the runs and the daily puzzles), the pool and CPU level, and the
  * standings, then one button that starts it. ?vs= and ?mode= preselect.
  * Online also shows your games, challenges for you, open games to join and
  * your rating in each mode (this is the Online page: /play/online comes here).
@@ -51,7 +60,8 @@ export default function NewGame() {
   const online = usePlayOnline();
   const [opponent, setOpponent] = useState<Opponent>(() => {
     const vs = params.get("vs");
-    return isOpponent(vs) ? vs : "cpu";
+    // Without ?vs=, a ?mode= that's a run or a puzzle opens Solo.
+    return isOpponent(vs) ? vs : defaultOpponentFor(MODE_CATALOG.find((m) => m.id === params.get("mode")));
   });
   const [modeId, setModeId] = useState(params.get("mode") ?? "standard");
   const [level, setLevel] = useCpuLevelChoice();
@@ -68,7 +78,9 @@ export default function NewGame() {
   const lock = lockOf(mode.id);
   const showPool = mode.kind === "1v1" && opponent !== "online";
   const { note, cta } = startCopy(opponent, mode);
-  const needsSignIn = !user && (opponent !== "cpu" || mode.kind === "Group");
+  const needsSignIn = !user && (opponent === "friend" || opponent === "online" || mode.kind === "Group");
+  const puzzleDays = usePuzzleDays();
+  const puzzleDone = mode.kind === "Puzzle" ? puzzleDays[mode.id] : null;
 
   function pickMode(id: string) {
     setModeId(id);
@@ -84,6 +96,7 @@ export default function NewGame() {
       else void online.playOnline(mode.id);
       return;
     }
+    if (opponent === "solo") return router.push(mode.href);
     if (opponent === "friend") {
       const pool = mode.kind === "1v1" ? `&category=${encodeURIComponent(category)}` : "";
       return router.push(`/play/friends?mode=${friendModeChoice(mode.id)}${pool}`);
@@ -135,7 +148,9 @@ export default function NewGame() {
               aside={
                 opponent === "online" && ratings
                   ? (m) => <OnlineTileRating ratings={ratings} modeId={m.id} />
-                  : undefined
+                  : opponent === "solo"
+                    ? (m) => (puzzleDays[m.id] ? <PuzzleDoneMark /> : null)
+                    : undefined
               }
             />
           </Step>
@@ -162,6 +177,12 @@ export default function NewGame() {
                   )}
                   {versusCpu && <CpuLevelSlider level={level} onChange={setLevel} ratings={cpuRatings} />}
                   <p className="text-sm leading-relaxed text-neutral-300">{note}</p>
+                  {puzzleDone && (
+                    <p className="rounded-xl border border-neutral-800 bg-neutral-900/40 px-3 py-2 text-sm text-neutral-300">
+                      <Icon name="check" className="text-lime-400" /> Done today:{" "}
+                      <span className="font-bold text-white">{puzzleDone}</span>
+                    </p>
+                  )}
                   {opponent === "online" && <OnlineSettings mode={mode} ratings={ratings} />}
                 </>
               )}
@@ -214,7 +235,7 @@ export default function NewGame() {
             }`}
           >
             <Icon name={opponent === "online" ? "public" : "play_arrow"} />
-            {online.finding ? "Finding…" : needsSignIn ? "Sign in to play" : cta}
+            {online.finding ? "Finding…" : needsSignIn ? "Sign in to play" : puzzleDone ? "See today's puzzle" : cta}
           </button>
         </div>
       </div>

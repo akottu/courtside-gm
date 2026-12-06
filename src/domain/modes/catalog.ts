@@ -296,34 +296,51 @@ const ENTRIES: Omit<ModeInfo, "color">[] = [
 /** Every mode, coloured by its kind (src/domain/modes/modes KIND_COLORS). */
 export const MODE_CATALOG: ModeInfo[] = ENTRIES.map((m) => ({ ...m, color: KIND_COLORS[m.kind] }));
 
-/** Who a new game is against, on the New game screen. */
-export type Opponent = "cpu" | "friend" | "online";
+/** Who a new game is against, on the New game screen ("solo": runs and daily puzzles, no opponent GM). */
+export type Opponent = "solo" | "cpu" | "friend" | "online";
 
-/** The kinds of game in the order the New game screen lists them: Solo, Heads up, Group (puzzles live on their own). */
+/** The opponent that plays a mode by default: solo runs and puzzles are Solo, everything else the CPU. */
+export const defaultOpponentFor = (mode: Pick<ModeInfo, "kind"> | undefined): Opponent =>
+  mode?.kind === "Solo" || mode?.kind === "Puzzle" ? "solo" : "cpu";
+
+/** The kinds of game in the order the New game screen lists them: Runs and Daily puzzles (Solo), then Heads up and Group. */
 export const KIND_ORDER: { kind: ModeInfo["kind"]; name: string; sub: Record<Opponent, string> }[] = [
   {
     kind: "Solo",
-    name: "Solo",
-    sub: { cpu: "Just you, against a run of CPUs", friend: "", online: "" },
+    name: "Runs",
+    sub: { solo: "Just you, against a run of CPUs", cpu: "", friend: "", online: "" },
+  },
+  {
+    kind: "Puzzle",
+    name: "Daily puzzles",
+    sub: { solo: "A new one every day · no draft", cpu: "", friend: "", online: "" },
   },
   {
     kind: "1v1",
     name: "Heads up",
-    sub: { cpu: "You and one CPU GM", friend: "You and a friend", online: "You and someone online · rated" },
+    sub: { solo: "", cpu: "You and one CPU GM", friend: "You and a friend", online: "You and someone online · rated" },
   },
   {
     kind: "Group",
     name: "Group",
-    sub: { cpu: "You and a field of CPU GMs", friend: "2 to 8 GMs", online: "An open lobby · starts when it's full" },
+    sub: {
+      solo: "",
+      cpu: "You and a field of CPU GMs",
+      friend: "2 to 8 GMs",
+      online: "An open lobby · starts when it's full",
+    },
   },
 ];
 
-/** The modes that can be played against this opponent (built ones only; no puzzles). */
+/**
+ * The modes that can be played against this opponent (built ones only): Solo
+ * is the runs and the daily puzzles; the CPU, a friend and online are the
+ * 1v1 and group modes playable that way.
+ */
 export function modesFor(opponent: Opponent, catalog: ModeInfo[] = MODE_CATALOG): ModeInfo[] {
+  if (opponent === "solo") return catalog.filter((m) => !m.soon && (m.kind === "Solo" || m.kind === "Puzzle"));
   const plays: ModeInfo["plays"][number] = opponent === "cpu" ? "CPU" : opponent === "friend" ? "Friends" : "Online";
-  return catalog.filter(
-    (m) => !m.soon && m.kind !== "Puzzle" && (m.plays.includes(plays) || (opponent === "cpu" && m.kind === "Solo")),
-  );
+  return catalog.filter((m) => !m.soon && (m.kind === "1v1" || m.kind === "Group") && m.plays.includes(plays));
 }
 
 /**
@@ -342,9 +359,15 @@ export const friendModeChoice = (id: string) => (id === "group-gauntlet" ? "gaun
 
 /** What starting a game of `mode` against `opponent` does, and its button's words. */
 export function startCopy(opponent: Opponent, mode: ModeInfo): { note: string; cta: string } {
+  if (opponent === "solo") {
+    if (mode.kind === "Puzzle")
+      return {
+        note: "Everyone gets the same puzzle today. Your result moves your puzzle rating.",
+        cta: "Play today's puzzle",
+      };
+    return { note: "Just you against the CPUs. Your best run goes on the standings.", cta: "Play" };
+  }
   if (opponent === "cpu") {
-    if (mode.kind === "Solo")
-      return { note: "Just you against the CPUs. Your best run goes on the standings.", cta: "Play" };
     if (mode.kind === "Group")
       return { note: "You and a field of CPU GMs, one at each level from Rookie to Legend.", cta: "Play" };
     return { note: `Starts right away. Coins and your ${mode.name} rating count.`, cta: "Play" };
