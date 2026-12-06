@@ -10,6 +10,9 @@ const nextConfig = {
       // remember; sending both here (and not reusing /xfactor) avoids a loop.
       { source: "/xfactor", destination: "/x-factor", permanent: false },
       { source: "/cpu-game", destination: "/x-factor", permanent: false },
+      // Starting Five Grid and Connections were retired on Dec 6 2026: old links land on Solo.
+      { source: "/grid", destination: "/play/new?vs=solo", permanent: false },
+      { source: "/connections", destination: "/play/new?vs=solo", permanent: false },
       // /survival was the solo Gauntlet's name for an hour on Nov 25 2026, with a
       // permanent /gauntlet → /survival redirect that browsers may remember, so
       // /survival shows the Gauntlet page in place (see rewrites; a redirect back would loop).

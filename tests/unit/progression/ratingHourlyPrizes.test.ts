@@ -44,7 +44,7 @@ test("every paid board other than Standard, ratings and ranked boards alike, sho
 });
 
 test("every puzzle and solo mode's board is paid too", () => {
-  for (const mode of ["perfect-team", "higher-lower", "starting-grid", "connections", "beat-the-number", "rescue-job"])
+  for (const mode of ["perfect-team", "higher-lower", "beat-the-number", "rescue-job"])
     assert.deepEqual(hourlyPrizes(mode), hourlyPrizes("blacktop"), mode);
 });
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { useRecordPuzzleDay } from "./usePuzzleDays";
 import { useEffect, useMemo, useState } from "react";
 import { fetchBeatBoard, submitBeat, type BeatBoardRow } from "@/data/beatTheNumber";
 import { supabase } from "@/data/supabase";
@@ -22,6 +23,7 @@ export function useBeatTheNumber(practiceId: string | null) {
   const day = currentDay();
   const id = practiceId && isBeatId(practiceId, day) ? practiceId : dailyBeatId(day);
   const daily = id.startsWith("d~");
+  const recordDay = useRecordPuzzleDay("beat-the-number");
   const puzzle = useMemo(() => makeBeatPuzzle(id), [id]);
   const [picked, setPicked] = useState<number[]>([]);
   const [result, setResult] = useState<BeatResult | null>(null);
@@ -67,6 +69,9 @@ export function useBeatTheNumber(practiceId: string | null) {
     setResult(r);
     if (!daily) return;
     writeCached(`beat:${id}`, picked);
+    recordDay(
+      r.toPar === null ? "Lost the series" : r.toPar === 0 ? "Even par" : `${r.toPar > 0 ? "+" : ""}${r.toPar} to par`,
+    );
     if (!user) return;
     setRating({ status: "sending" });
     const sent = await submitBeat(day, picked);

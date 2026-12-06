@@ -1,3 +1,4 @@
+import Coins from "@/components/ui/Coins";
 import type { RatedAttemptState } from "@/hooks/useDailyRating";
 
 interface Props {
@@ -40,6 +41,12 @@ export default function PuzzleRatingNote({ attempt, signedIn, onSignIn }: Props)
         ({o.change >= 0 ? "+" : ""}
         {o.change})
       </span>
+      {!!o.coins && (
+        <>
+          {" "}
+          · <Coins amount={o.coins} />
+        </>
+      )}
     </p>
   );
 }
