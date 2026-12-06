@@ -1,5 +1,6 @@
 "use client";
 
+import { useRecordPuzzleDay } from "./usePuzzleDays";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { fetchRescueBoard, submitRescue, type RescueBoardRow } from "@/data/rescueJob";
 import { supabase } from "@/data/supabase";
@@ -36,6 +37,7 @@ export function useRescueJob(practiceId: string | null) {
   const day = currentDay();
   const id = practiceId && isPuzzleId(practiceId, day) ? practiceId : dailyPuzzleId(day);
   const daily = isDailyPuzzleId(id);
+  const recordDay = useRecordPuzzleDay("rescue-job");
   const puzzle = useMemo(() => makeRescuePuzzle(id), [id]);
   const steps = useMemo<DraftSteps>(
     () => ({
@@ -79,6 +81,12 @@ export function useRescueJob(practiceId: string | null) {
   useEffect(() => {
     if (!daily || !done || !draft || sentFor.current === id) return;
     sentFor.current = id;
+    if (series)
+      recordDay(
+        series.winner === "user"
+          ? `Rescued ${series.userWins}-${series.cpuWins}`
+          : `Lost ${series.userWins}-${series.cpuWins}`,
+      );
     const moves = rescueMoves(draft);
     writeCached(cacheKey, moves);
     if (!user) return;
@@ -93,7 +101,7 @@ export function useRescueJob(practiceId: string | null) {
       }
       setBoardTick((t) => t + 1);
     });
-  }, [daily, done, draft, id, cacheKey, user, day]);
+  }, [daily, done, draft, id, cacheKey, user, day, series, recordDay]);
 
   const [board, setBoard] = useState<RescueBoardRow[] | null>(null);
   useEffect(() => {

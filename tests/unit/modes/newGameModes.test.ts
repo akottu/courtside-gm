@@ -53,20 +53,20 @@ test("the real catalog offers Standard and The Cut every way but Solo, and the r
     assert.ok(ids(modesFor(o)).includes("standard"), o);
     assert.ok(ids(modesFor(o)).includes("group-gauntlet"), o);
     assert.ok(!ids(modesFor(o)).includes("playoff-run"), o);
-    assert.ok(!ids(modesFor(o)).includes("connections"), o);
+    assert.ok(!ids(modesFor(o)).includes("higher-lower"), o);
   }
   assert.deepEqual(
     ids(modesFor("solo")),
     MODE_CATALOG.filter((m) => !m.soon && (m.kind === "Solo" || m.kind === "Puzzle")).map((m) => m.id),
   );
   assert.ok(ids(modesFor("solo")).includes("playoff-run"));
-  assert.ok(ids(modesFor("solo")).includes("connections"));
+  assert.ok(ids(modesFor("solo")).includes("rescue-job"));
   assert.ok(!ids(modesFor("solo")).includes("standard"));
 });
 
 test("a run or a puzzle opens Solo by default; any other mode, or none, the CPU", () => {
   assert.equal(defaultOpponentFor(MODE_CATALOG.find((m) => m.id === "gauntlet")), "solo");
-  assert.equal(defaultOpponentFor(MODE_CATALOG.find((m) => m.id === "connections")), "solo");
+  assert.equal(defaultOpponentFor(MODE_CATALOG.find((m) => m.id === "beat-the-number")), "solo");
   assert.equal(defaultOpponentFor(MODE_CATALOG.find((m) => m.id === "blacktop")), "cpu");
   assert.equal(defaultOpponentFor(undefined), "cpu");
 });
