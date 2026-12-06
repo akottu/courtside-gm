@@ -20,7 +20,11 @@ const REPORT = "scripts/cpu/tuning/report.json";
 const CHANGE = process.env.CHANGE ?? "2026-12-06-3-cpu-calibration";
 
 const key = (t: string) => (/^[a-z]+$/.test(t) ? t : `"${t}"`);
-const files = existsSync(DIR) ? readdirSync(DIR).filter((f) => f.endsWith(".json")).sort() : [];
+const files = existsSync(DIR)
+  ? readdirSync(DIR)
+      .filter((f) => f.endsWith(".json"))
+      .sort()
+  : [];
 const drafts: string[] = [];
 const sealed: string[] = [];
 const group: string[] = [];
@@ -31,7 +35,7 @@ for (const f of files) {
     // Tag Team's teams bid with the same round-by-round brain: they play what Playoff Run's levels learned.
     for (const mode of data.mode === "playoff-run" ? ["playoff-run", "tag-team"] : [data.mode])
       group.push(`  "${mode}": {\n${rows.join("\n")}\n  },`);
-  } else if (f.startsWith("sealed-")) {
+  } else if (data.styles) {
     const rows = CPU_TIER_IDS.map((t) => `    ${key(t)}: ${JSON.stringify(data.styles[t])},`);
     sealed.push(`  "${data.mode}": {\n${rows.join("\n")}\n  },`);
   } else {
@@ -71,21 +75,54 @@ ${group.join("\n")}
 };
 `,
 );
-console.log(`wrote src/domain/cpu/cpuStrategies.ts (${drafts.length} draft modes, ${sealed.length} sealed modes, ${group.length} group modes)`);
+console.log(
+  `wrote src/domain/cpu/cpuStrategies.ts (${drafts.length} draft modes, ${sealed.length} sealed modes, ${group.length} group modes)`,
+);
 
 if (!existsSync(REPORT)) {
   console.log("no report.json yet: run the rating fits first");
   process.exit(0);
 }
-const report = JSON.parse(readFileSync(REPORT, "utf8")) as Record<string, { rating: Record<string, number>; note?: string }>;
+const report = JSON.parse(readFileSync(REPORT, "utf8")) as Record<
+  string,
+  { rating: Record<string, number>; note?: string }
+>;
+/**
+ * A mode's ratings in level order. Where a level came out below the one under
+ * it (two levels within the fit's noise of each other), the two are pooled to
+ * their average and set 25 apart, so a higher level never starts lower.
+ */
+function inOrder(r: Record<string, number>): number[] {
+  const blocks: { sum: number; n: number }[] = [];
+  const mean = (b: { sum: number; n: number }) => b.sum / b.n;
+  for (const t of CPU_TIER_IDS) {
+    blocks.push({ sum: r[t], n: 1 });
+    while (blocks.length > 1 && mean(blocks[blocks.length - 2]) > mean(blocks[blocks.length - 1])) {
+      const last = blocks.pop()!;
+      blocks[blocks.length - 1].sum += last.sum;
+      blocks[blocks.length - 1].n += last.n;
+    }
+  }
+  return blocks.flatMap((b) => Array.from({ length: b.n }, (_, j) => Math.round(mean(b) + 25 * (j - (b.n - 1) / 2))));
+}
+
+// The fits written to their own files (CPU_REPORT=scripts/cpu/tuning/report-*.json) join the rest.
+for (const f of readdirSync("scripts/cpu/tuning").filter((x) => /^report-.+\.json$/.test(x)))
+  Object.assign(report, JSON.parse(readFileSync(`scripts/cpu/tuning/${f}`, "utf8")));
 const modes = Object.keys(report).sort();
-const rows = modes.flatMap((mode) => CPU_TIER_IDS.map((t) => `  ('${mode}', '${t}', ${Math.round(report[mode].rating[t])})`));
+const rows = modes.flatMap((mode) => {
+  const r = inOrder(report[mode].rating);
+  return CPU_TIER_IDS.map((t, i) => `  ('${mode}', '${t}', ${r[i]})`);
+});
 writeFileSync(
   `db/changes/${CHANGE}.sql`,
   `-- Every CPU level's rating in every mode, from the levels playing each other
 -- with the strategies each learned by self-play (scripts/cpu/cpu-tuning-apply.ts:
 -- ${modes.length} modes). Each level's rating is set to what it earned there
--- (Legend at 2100); wins and losses are kept. Modes with no rows yet get them.
+-- (Legend at 2100; in Cinderella and Survivor, which you play against one CPU
+-- at a time, rated against your side as in Standard). Where two levels came out
+-- within the fit's noise in the wrong order they're pooled, 25 apart. Wins and
+-- losses are kept; modes with no rows yet get them.
 --
 -- Run AFTER the deploy (the CPUs play the new strategies from the deploy on;
 -- until this runs they keep their old ratings). Safe to run again.
@@ -101,3 +138,17 @@ commit;
 `,
 );
 console.log(`wrote db/changes/${CHANGE}.sql (${rows.length} rows)`);
+
+// A fresh database gets the same ratings (db/DESIGN.md: after seed/cpu-ratings.sql).
+writeFileSync(
+  "db/seed/cpu-ratings-tuned.sql",
+  `-- Each CPU level's rating in each mode, from the levels playing each other with
+-- the strategies each learned by self-play (scripts/cpu/cpu-tuning-apply.ts).
+-- Run after db/seed/cpu-ratings.sql. Safe to run again.
+insert into public.cpu_ratings (mode, tier, rating)
+values
+${rows.join(",\n")}
+on conflict (mode, tier) do update set rating = excluded.rating, updated_at = now();
+`,
+);
+console.log("wrote db/seed/cpu-ratings-tuned.sql");

@@ -2,7 +2,8 @@
 // luxuryView; src/domain/modes/luxuryTax.ts): no tax up to the $25 soft cap,
 // then 0.25 × (1.2^dollars over − 1) off the team score; the CPU bids from
 // what's left under the cap plus its level's reach, never past its money.
-import { luxuryReachOf } from "@/domain/cpu/cpuBrain";
+import { luxuryReachOf, skillAt, strategyFor } from "@/domain/cpu/cpuBrain";
+import { CPU_LADDER, CPU_TIER_IDS } from "@/domain/cpu/cpu";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
@@ -42,7 +43,9 @@ test("the CPU sees what's left under the cap plus its level's reach", () => {
   const d = { ...freshDraft("lux-view"), cpuBudget: 40, cpuRoster: [...paid(10), null, null, null, null] };
   assert.equal(luxuryView(d, "cpu", 4).cpuBudget, LUX_SOFT_CAP - 10 + 4);
   assert.ok(luxuryView(d, "cpu", 16).cpuBudget > luxuryView(d, "cpu", 4).cpuBudget);
-  assert.ok(luxuryReachOf("rookie") > luxuryReachOf("legend"), "a Rookie reaches further than a Legend");
+  // Each level reaches as far as its learned Luxury Tax strategy says (its sharpness's habit if it has none).
+  for (const tier of CPU_TIER_IDS)
+    assert.equal(luxuryReachOf(tier), strategyFor("luxury-tax", tier).reach ?? skillAt(CPU_LADDER[tier]).reach, tier);
 });
 
 test("a Legend CPU never bids past the cap by more than its reach, though it has $50", () => {

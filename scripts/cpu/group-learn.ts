@@ -84,9 +84,7 @@ function averageRank(tier: CpuTier, mine: GroupStrategy, field: Record<CpuTier, 
         s = placeAll(resolveGroupRound(s, actions));
       }
       const score = s.seats.map((x) => teamStrength(x.roster) + chemistryBoost(x.roster, category));
-      return order.flatMap((t, seat) =>
-        t === tier ? [1 + score.filter((y) => y > score[seat]).length] : [],
-      );
+      return order.flatMap((t, seat) => (t === tier ? [1 + score.filter((y) => y > score[seat]).length] : []));
     });
     for (const r of ranks) {
       total += r;
@@ -134,6 +132,9 @@ for (let r = firstRound; r < firstRound + ROUNDS; r++) {
       `${MODE} r${r} ${tier.padEnd(12)} ${before.toFixed(2)} -> ${after.toFixed(2)} ${kept ? "kept" : ""}  (${((Date.now() - t0) / 1000).toFixed(0)}s)\n`,
     );
   }
-  writeFileSync(file, JSON.stringify({ mode: MODE, groups: GROUPS, rounds: r + 1, strategies: field, history }, null, 2));
+  writeFileSync(
+    file,
+    JSON.stringify({ mode: MODE, groups: GROUPS, rounds: r + 1, strategies: field, history }, null, 2),
+  );
 }
 console.log(`${MODE}: ${JSON.stringify(field)}`);

@@ -246,12 +246,15 @@ function draftKey(state: DraftState): string {
 /** The draft as this CPU sees it: every player's rating off by its own fixed misjudgment. */
 function perceive(state: DraftState, eye: number, key: string): DraftState {
   if (eye <= 0) return state;
-  const seen = new Map<number, Player>();
+  // Keyed by the player object, not his id: in Mystery the upcoming players are
+  // stand-ins that share the real players' ids, and looking them up by id would
+  // swap the real (secret) player back in.
+  const seen = new Map<Player, Player>();
   const see = (p: Player): Player => {
-    let q = seen.get(p.id);
+    let q = seen.get(p);
     if (!q) {
       q = { ...p, rating: p.rating + eye * gauss(`${key}:eye:${p.id}`) };
-      seen.set(p.id, q);
+      seen.set(p, q);
     }
     return q;
   };
@@ -588,10 +591,15 @@ export interface BrainSealedLine {
 type Resolve = (s: DraftState, user: BrainSealedLine[], cpu: BrainSealedLine[]) => DraftState;
 
 /** A quick list: each player's quick bid as if he were up first. */
-function quickList(s: DraftState, side: Side, jitter: (id: number) => number = () => 1): BrainSealedLine[] {
+function quickList(
+  s: DraftState,
+  side: Side,
+  jitter: (id: number) => number = () => 1,
+  strat: Strategy = DEFAULT_STRATEGY,
+): BrainSealedLine[] {
   const pool = s.currentPlayer ? [s.currentPlayer, ...s.queue] : s.queue;
   return pool.map((p) => {
-    const a = quickBid({ ...s, currentPlayer: p, queue: pool.filter((q) => q !== p) }, side, jitter(p.id));
+    const a = quickBid({ ...s, currentPlayer: p, queue: pool.filter((q) => q !== p) }, side, jitter(p.id), true, strat);
     return { player_id: p.id, passed: a.passed, amount: a.passed ? 0 : a.amount };
   });
 }
@@ -608,10 +616,11 @@ export function brainSealedList(
 ): BrainSealedLine[] {
   const tier = tierOf(difficulty);
   const skill = skillFor("sealed-list", tier);
+  const strat = strategyFor("sealed-list", tier);
   const key = `${tier}:${draftKey(state)}`;
   const seen = perceive({ ...state, humans: [] }, skill.eye, key);
   const list = withSeed(`${key}:sealed`, () => {
-    let mine = quickList(seen, "cpu");
+    let mine = quickList(seen, "cpu", () => 1, strat);
     if (skill.samples === 0) return mine;
     const theirs = Array.from({ length: skill.samples }, (_, k) =>
       quickList(seen, "user", (id) =>

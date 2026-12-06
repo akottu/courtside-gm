@@ -1,10 +1,11 @@
-// The CPU tuner's override: setTestSkill (src/domain/cpu/cpuBrain.ts). While a
+// The CPU arena's override: setTestSkill (src/domain/cpu/cpuBrain.ts). While a
 // skill is set every CPU plays with it, whatever its level; null puts the
-// levels back. Only the CPU arena (tuning scripts) calls it.
+// levels back. Only the CPU arena (the learning scripts) calls it. Each level
+// also has its own learned strategy, so the test sets one strategy for both too.
 // Sad / invalid: n/a, a plain setter taking a Skill or null.
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { brainBid, setTestSkill, type Skill } from "@/domain/cpu/cpuBrain";
+import { brainBid, DEFAULT_STRATEGY, setTestSkill, setTestStrategy, type Skill } from "@/domain/cpu/cpuBrain";
 import { freshDraft } from "../../helpers/coreCpu";
 
 // No misjudgment, no wandering bids, no look-ahead and no rush: nothing random, so nothing that
@@ -16,6 +17,7 @@ test("while a skill is set every level bids with it; set back to null, each leve
   const ownRookie = brainBid(s, "rookie");
   const ownLegend = brainBid(s, "legend");
   setTestSkill(PLAIN);
+  setTestStrategy(DEFAULT_STRATEGY);
   let rookieAsPlain;
   let legendAsPlain;
   try {
@@ -23,6 +25,7 @@ test("while a skill is set every level bids with it; set back to null, each leve
     legendAsPlain = brainBid(s, "legend");
   } finally {
     setTestSkill(null);
+    setTestStrategy(null);
   }
   assert.notDeepEqual(ownRookie, ownLegend, "the levels differ here");
   assert.deepEqual(rookieAsPlain, legendAsPlain, "both levels bid with the skill set");

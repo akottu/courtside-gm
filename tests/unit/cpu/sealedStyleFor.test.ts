@@ -16,7 +16,8 @@ test("each level plays its own learned style in each mode, with its own eye", ()
     for (const tier of CPU_TIER_IDS) {
       const style = sealedStyleFor(mode, tier);
       const learned = SEALED_STRATEGY[mode]?.[tier] ?? SEALED_DEFAULT;
-      for (const k of ["star", "role", "scale", "passBelow"] as const) assert.equal(style[k], learned[k], `${mode} ${tier} ${k}`);
+      for (const k of ["star", "role", "scale", "passBelow"] as const)
+        assert.equal(style[k], learned[k], `${mode} ${tier} ${k}`);
       assert.equal(style.eye, eyeAt(CPU_LADDER[tier]));
     }
 });

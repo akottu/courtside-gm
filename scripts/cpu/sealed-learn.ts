@@ -12,6 +12,8 @@
  * over NGROUPS seeded groups drafted the mode's real way (highest bid in
  * Sealed List, median bid in Read the Room), on the same draws as its current
  * style, and keeps it when its team finishes higher among the eight on average.
+ * With POLISH=1 each level then tries every other level's style and keeps one
+ * that does better than its own.
  * Writes scripts/cpu/strategies/sealed-<mode>.json (read by cpu-tuning-apply.ts).
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -58,7 +60,12 @@ function averagePlace(mode: string, tier: CpuTier, mine: Knobs, field: Record<Cp
     total += withSeed(`learn:${mode}:${tag}:${g}`, () => {
       const category = pickRandomPool(SEATS.length * 5) as CategoryId;
       const members = SEATS.map((t, i) => ({ userId: `s${i}`, name: t }));
-      const start = createGroupDraft(category, getPool(category), members, mode === "read-the-room" ? "median" : undefined);
+      const start = createGroupDraft(
+        category,
+        getPool(category),
+        members,
+        mode === "read-the-room" ? "median" : undefined,
+      );
       // Seats rotate, so no level always has the same draft priority.
       const seatOf = (i: number) => (i + g) % SEATS.length;
       const lists = start.seats.map((_, seat) => {
@@ -94,9 +101,10 @@ mkdirSync(OUT, { recursive: true });
 for (const mode of modes) {
   const file = `${OUT}/sealed-${mode}.json`;
   const prev = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : null;
-  const field = Object.fromEntries(
-    CPU_TIER_IDS.map((t) => [t, prev?.styles?.[t] ?? { ...SEALED_DEFAULT }]),
-  ) as Record<CpuTier, Knobs>;
+  const field = Object.fromEntries(CPU_TIER_IDS.map((t) => [t, prev?.styles?.[t] ?? { ...SEALED_DEFAULT }])) as Record<
+    CpuTier,
+    Knobs
+  >;
   const history: unknown[] = prev?.history ?? [];
   const firstRound = (prev?.rounds ?? 0) as number;
   const t0 = Date.now();
@@ -113,6 +121,27 @@ for (const mode of modes) {
       process.stderr.write(
         `${mode} r${r} ${tier.padEnd(12)} ${before.toFixed(2)} -> ${after.toFixed(2)} ${kept ? "kept" : ""}  (${((Date.now() - t0) / 1000).toFixed(0)}s)\n`,
       );
+    }
+    writeFileSync(file, JSON.stringify({ mode, groups: GROUPS, rounds: r + 1, styles: field, history }, null, 2));
+  }
+  if (process.env.POLISH) {
+    // Sharing what was learned: each level tries every other level's style and keeps
+    // one that places it higher than its own, so none is stuck with a worse idea.
+    const r = firstRound + ROUNDS;
+    for (const tier of CPU_TIER_IDS) {
+      const tag = `polish${r}:${tier}`;
+      let best = field[tier];
+      let bestPlace = averagePlace(mode, tier, best, field, tag);
+      for (const other of CPU_TIER_IDS) {
+        if (other === tier) continue;
+        const v = averagePlace(mode, tier, field[other], field, tag);
+        if (v < bestPlace) {
+          bestPlace = v;
+          best = field[other];
+        }
+      }
+      if (best !== field[tier]) process.stderr.write(`${mode} polish ${tier}: copied (${bestPlace.toFixed(2)})\n`);
+      field[tier] = best;
     }
     writeFileSync(file, JSON.stringify({ mode, groups: GROUPS, rounds: r + 1, styles: field, history }, null, 2));
   }

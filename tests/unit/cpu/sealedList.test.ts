@@ -2,7 +2,15 @@
 // src/domain/cpu/cpu.ts; written by src/server/groupOps.ts for CPU seats and bots).
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { CPU_TIER_IDS, generateCpuSealedList, sealedListWith, sealedStyleFor, type CpuDifficulty } from "@/domain/cpu/cpu";
+import {
+  CPU_TIER_IDS,
+  generateCpuSealedList,
+  refineSealedList,
+  SEALED_LOOKS,
+  sealedListWith,
+  sealedStyleFor,
+  type CpuDifficulty,
+} from "@/domain/cpu/cpu";
 import { CATEGORIES } from "@/domain/players/categories";
 import { createGroupDraft } from "@/domain/pvp/groupDraft";
 import { withSeed } from "@/domain/rng";
@@ -44,13 +52,29 @@ test("two seats at the same level in the same draft write different lists", () =
   assert.notDeepEqual(a, b);
 });
 
-test("each level writes the list its own learned style would, through its own eye", () => {
+test("each level writes the list its own learned style would, through its own eye, tested as far as its level looks", () => {
   const state = withSeed("sealed-style", () => sealedDraft(2));
   for (const tier of CPU_TIER_IDS) {
     const mine = withSeed("sealed-style:list", () => generateCpuSealedList(state, 1, tier));
-    const styled = withSeed("sealed-style:list", () => sealedListWith(state, 1, sealedStyleFor("sealed-list", tier)));
+    const style = sealedStyleFor("sealed-list", tier);
+    const styled = withSeed("sealed-style:list", () =>
+      refineSealedList(state, 1, sealedListWith(state, 1, style), SEALED_LOOKS[tier], style.eye),
+    );
     assert.deepEqual(mine, styled, tier);
   }
+});
+
+test("a refined list is still one legal line per pool player; with no looks it's the list unchanged", () => {
+  const state = withSeed("sealed-refine", () => sealedDraft(4));
+  const list = withSeed("sealed-refine:list", () => sealedListWith(state, 0, sealedStyleFor("sealed-list", "legend")));
+  const refined = withSeed("sealed-refine:look", () => refineSealedList(state, 0, list, 4));
+  assert.deepEqual(
+    refined.map((l) => l.player_id),
+    list.map((l) => l.player_id),
+  );
+  for (const l of refined) assert.ok(l.amount >= 0 && l.amount <= STARTING_BUDGET && (!l.passed || l.amount === 0));
+  assert.equal(refineSealedList(state, 0, list, 0), list);
+  assert.equal(refineSealedList(state, 0, list, -3), list, "a negative number of looks is none");
 });
 
 // ── Sad ─────────────────────────────────────────────────────────────

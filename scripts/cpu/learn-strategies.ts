@@ -11,6 +11,10 @@
  * opponent with sides swapped, on the same draws as its current strategy, and
  * keeps the nudge when it wins more. Nudges shrink as the rounds go on.
  *
+ * With POLISH=1 it then shares what was learned: each level tries every other
+ * level's strategy in turn and keeps one that wins it more than its own, so no
+ * level is stuck with a worse idea than one another level found.
+ *
  * What a level learns depends on how well it plays: a Rookie who misjudges
  * players may do best not to chase stars. The ratings come afterwards, from
  * the levels playing each other with what they learned (scripts/cpu/cpu-elo.ts).
@@ -104,6 +108,32 @@ for (const mode of modes) {
       process.stderr.write(
         `${mode} r${r} ${tier.padEnd(12)} ${before.toFixed(3)} -> ${after.toFixed(3)} ${kept ? "kept" : ""}  (${((Date.now() - t0) / 1000).toFixed(0)}s)\n`,
       );
+    }
+    writeFileSync(
+      file,
+      JSON.stringify({ mode, ladder: LADDER, rounds: r + 1, drafts: M, strategies: field, history }, null, 2),
+    );
+  }
+  if (process.env.POLISH) {
+    const r = firstRound + ROUNDS;
+    for (const tier of CPU_TIER_IDS) {
+      const tag = `polish${r}:${tier}`;
+      let best = field[tier];
+      let bestScore = score(mode, tier, best, field, tag);
+      const base = bestScore;
+      for (const other of CPU_TIER_IDS) {
+        if (other === tier || JSON.stringify(field[other]) === JSON.stringify(best)) continue;
+        const tried = field[other];
+        const v = score(mode, tier, tried, field, tag);
+        if (v > bestScore) {
+          bestScore = v;
+          best = tried;
+        }
+      }
+      const kept = best !== field[tier];
+      history.push({ round: r, tier, before: round3(base), after: round3(bestScore), kept });
+      field[tier] = best;
+      process.stderr.write(`${mode} polish ${tier.padEnd(12)} -> ${bestScore.toFixed(3)} ${kept ? "copied" : ""}\n`);
     }
     writeFileSync(
       file,

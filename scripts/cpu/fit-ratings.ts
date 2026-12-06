@@ -55,7 +55,7 @@ import type { CategoryId, Roster } from "@/domain/types";
 import { playBotDraft } from "@/server/botGames";
 
 const N = Number(process.env.N ?? 40);
-const REPORT = "scripts/cpu/tuning/report.json";
+const REPORT = process.env.CPU_REPORT ?? "scripts/cpu/tuning/report.json";
 const report: Record<string, { rating: Record<string, number>; games?: number; note?: string }> = existsSync(REPORT)
   ? JSON.parse(readFileSync(REPORT, "utf8"))
   : {};
@@ -86,7 +86,10 @@ function fitLevels(results: { a: number[]; b: number[]; score: number }[]): Reco
     for (let i = 0; i < r.length; i++) if (weight[i]) r[i] += (300 * grad[i]) / weight[i];
   }
   const top = r[r.length - 1];
-  return Object.fromEntries(CPU_TIER_IDS.map((t, i) => [t, Math.round(r[i] - top + LEGEND)])) as Record<CpuTier, number>;
+  return Object.fromEntries(CPU_TIER_IDS.map((t, i) => [t, Math.round(r[i] - top + LEGEND)])) as Record<
+    CpuTier,
+    number
+  >;
 }
 
 /** Every pair of seats, scored by who placed higher (lower place number; ties half). */
@@ -123,7 +126,12 @@ function sealedGroups(mode: "sealed-list" | "read-the-room") {
         const levels = EIGHT.map((_, i) => EIGHT[(i + g) % EIGHT.length]);
         const category = pickRandomPool(levels.length * 5) as CategoryId;
         const members = levels.map((t, i) => ({ userId: `s${i}`, name: t }));
-        const start = createGroupDraft(category, getPool(category), members, mode === "read-the-room" ? "median" : undefined);
+        const start = createGroupDraft(
+          category,
+          getPool(category),
+          members,
+          mode === "read-the-room" ? "median" : undefined,
+        );
         const lists = start.seats.map((_, seat) => generateCpuSealedList(start, seat, levels[seat]));
         return pairsFromPlaces(levels, playGroupFinish(mode, resolveGroupDraft(start, lists)).place);
       }),
@@ -153,7 +161,12 @@ function cut() {
       alive = alive.filter((s) => s !== cutSeat);
     }
     lasted[alive[0]] += 1;
-    out.push(...pairsFromPlaces(levels, lasted.map((x) => -x)));
+    out.push(
+      ...pairsFromPlaces(
+        levels,
+        lasted.map((x) => -x),
+      ),
+    );
     process.stderr.write(`cut ${g + 1}/${N}\r`);
   }
   return out;
@@ -182,7 +195,10 @@ function playoffRun() {
           }),
         );
         if (results.champion !== null) rounds[results.champion] += 1;
-        return pairsFromPlaces(levels, rounds.map((x) => -x));
+        return pairsFromPlaces(
+          levels,
+          rounds.map((x) => -x),
+        );
       }),
     );
     process.stderr.write(`playoff-run ${g + 1}/${N}\r`);
@@ -207,7 +223,11 @@ function tagTeam() {
           s = placeAll(resolveGroupRound(s, actions));
         }
         const won = playTeamSeries(s).place[0] === 1;
-        return { a: [tierIndex(levels[0]), tierIndex(levels[1])], b: [tierIndex(levels[2]), tierIndex(levels[3])], score: won ? 1 : 0 };
+        return {
+          a: [tierIndex(levels[0]), tierIndex(levels[1])],
+          b: [tierIndex(levels[2]), tierIndex(levels[3])],
+          score: won ? 1 : 0,
+        };
       }),
     );
   return out;

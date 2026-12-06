@@ -1,8 +1,10 @@
 import { ROSTER_SIZE, STARTING_BUDGET, type Player, type Roster } from "@/domain/types";
 import type { GroupLine, GroupState } from "@/domain/pvp/groupDraft";
-import { wouldCreateChemistry } from "@/domain/draft/chemistry";
+import { chemistryBoost, wouldCreateChemistry } from "@/domain/draft/chemistry";
 import { penaltyForSlot } from "@/domain/draft/positionPenalty";
-import { random } from "@/domain/rng";
+import { random, withSeed } from "@/domain/rng";
+import { resolveGroupDraft } from "@/domain/pvp/groupDraft";
+import { teamStrength } from "@/domain/simulation/simulation";
 import { SEALED_STRATEGY } from "./cpuStrategies";
 
 /**
@@ -630,6 +632,13 @@ export interface SealedStyle {
   passBelow?: number;
   /** How far off it judges each player (rating points, one standard deviation): its level's eye. */
   eye?: number;
+  /**
+   * How much its prices wander, 0 (exact) to 1 (a beginner's): sets the
+   * spread of its random price factor (±0.05 to ±0.4 around 1.1x) and how
+   * often it splurges on a star or lowballs a role player on a whim. Without
+   * it, `steady` decides (0.2 steady, 1 not).
+   */
+  wobble?: number;
 }
 
 /**
@@ -662,7 +671,98 @@ export function generateCpuSealedList(
   seatIndex: number,
   difficulty: CpuDifficulty = "medium",
 ): GroupLine[] {
-  return sealedListWith(state, seatIndex, sealedStyleFor(state.rule === "median" ? "read-the-room" : "sealed-list", difficulty));
+  const tier = normalizeDifficulty(difficulty) as CpuTier;
+  const mode = state.rule === "median" ? "read-the-room" : "sealed-list";
+  const style = sealedStyleFor(mode, tier);
+  const list = sealedListWith(state, seatIndex, style);
+  const looks = SEALED_LOOKS[tier];
+  return looks > 0 ? refineSealedList(state, seatIndex, list, looks, style.eye ?? 0) : list;
+}
+
+/**
+ * How many imagined tables of rivals a level tests its list against before
+ * handing it in (a Rookie none): the sharper it is, the more it checks how its
+ * bids would play out, and it judges the teams it would end up with by its own eye.
+ */
+export const SEALED_LOOKS: Record<CpuTier, number> = {
+  rookie: 0,
+  pro: 1,
+  starter: 1,
+  "all-star": 2,
+  superstar: 2,
+  "hall-of-fame": 3,
+  legend: 4,
+};
+
+/** How a CPU imagines its rivals' lists: plain styles, judged a little off. */
+const RIVAL_STYLE: SealedStyle = { star: 1, role: 1, scale: 1, passBelow: 8, eye: 4, wobble: 0.5 };
+/** The players (the pool's best) whose bids a refining level reconsiders. */
+const REFINE_TOP = 20;
+
+/**
+ * A sharp level's list, tested before it's handed in: it imagines `looks`
+ * tables of rivals' lists, settles the draft against each, and for each of
+ * the pool's best players tries passing, bidding less and bidding more,
+ * keeping any change that gives it a stronger team on average, as its eye
+ * (rating points off, one standard deviation) judges the players.
+ */
+export function refineSealedList(
+  state: GroupState,
+  seat: number,
+  list: GroupLine[],
+  looks: number,
+  eye = 0,
+): GroupLine[] {
+  const seenRating = new Map(
+    state.pool.map((p) => {
+      const u = Math.max(random(`sealed:${seat}:eye-u:${p.id}`), 1e-9);
+      const z = Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * random(`sealed:${seat}:eye-v:${p.id}`));
+      return [p.id, p.rating + eye * z];
+    }),
+  );
+  const judged = (roster: Roster): Roster =>
+    roster.map((e) =>
+      e ? { ...e, player: { ...e.player, rating: seenRating.get(e.player.id) ?? e.player.rating } } : e,
+    );
+  const poolKey = state.pool.map((p) => p.id).join(".");
+  if (!(looks > 0)) return list;
+  const tables = Array.from({ length: Math.floor(looks) }, (_, k) =>
+    withSeed(`sealed-look:${seat}:${k}:${poolKey}`, () =>
+      state.seats.map((_, s) => (s === seat ? [] : sealedListWith(state, s, RIVAL_STYLE))),
+    ),
+  );
+  const score = (mine: GroupLine[]) =>
+    tables.reduce((sum, t) => {
+      const done = resolveGroupDraft(
+        state,
+        t.map((l, s) => (s === seat ? mine : l)),
+      );
+      const roster = judged(done.seats[seat].roster);
+      return sum + teamStrength(roster) + chemistryBoost(roster, state.category);
+    }, 0) / tables.length;
+  let best = list;
+  let bestScore = score(best);
+  const top = [...state.pool].sort((a, b) => b.rating - a.rating).slice(0, REFINE_TOP);
+  for (const player of top) {
+    const i = best.findIndex((l) => l.player_id === player.id);
+    if (i < 0) continue;
+    const now = best[i];
+    const base = now.passed ? 0 : now.amount;
+    const tries = new Set([-1, Math.round(base * 0.6), Math.round(base * 1.5) + 1, base - 2, base + 2]);
+    for (const amount of Array.from(tries)) {
+      if (amount < -1 || amount > STARTING_BUDGET) continue;
+      if (amount === -1 ? now.passed : !now.passed && amount === now.amount) continue;
+      const next = best.map((l, j) =>
+        j === i ? (amount === -1 ? { ...l, passed: true, amount: 0 } : { ...l, passed: false, amount }) : l,
+      );
+      const v = score(next);
+      if (v > bestScore + 1e-9) {
+        bestScore = v;
+        best = next;
+      }
+    }
+  }
+  return best;
 }
 
 /** The plain list style, where a level's learning starts (scripts/cpu/sealed-learn.ts). */
@@ -681,7 +781,7 @@ export const SEALED_DEFAULT: Required<Pick<SealedStyle, "star" | "role" | "scale
 export function sealedStyleFor(mode: "sealed-list" | "read-the-room", difficulty: CpuDifficulty): SealedStyle {
   const tier = normalizeDifficulty(difficulty) as CpuTier;
   const x = CPU_LADDER[tier];
-  return { ...(SEALED_STRATEGY[mode]?.[tier] ?? SEALED_DEFAULT), eye: eyeAt(x), steady: x >= 0.6 };
+  return { ...(SEALED_STRATEGY[mode]?.[tier] ?? SEALED_DEFAULT), eye: eyeAt(x), steady: x >= 0.6, wobble: 1 - x };
 }
 
 export function sealedListWith(state: GroupState, seatIndex: number, style: SealedStyle): GroupLine[] {
@@ -693,6 +793,7 @@ export function sealedListWith(state: GroupState, seatIndex: number, style: Seal
 
   const VALUE_MUL = (STARTING_BUDGET / ROSTER_SIZE) * 1.667;
   const { star, role, steady = false, scrubBid, scale = 1, passBelow = 8, eye = 0 } = style;
+  const wobble = Math.max(0, Math.min(1, style.wobble ?? (steady ? 0.2 : 1)));
   // Its read of each player: the rating, give or take its eye.
   const seenOf = (player: Player) => {
     if (eye <= 0) return player.rating;
@@ -708,7 +809,8 @@ export function sealedListWith(state: GroupState, seatIndex: number, style: Seal
     const player = { ...actual, rating: seenOf(actual) };
     // Base value from rating
     const trueValue = (player.rating / 100) * VALUE_MUL;
-    const variance = steady ? 1 + (r(`v:${player.id}`) * 0.4 - 0.1) : 1 + (r(`v:${player.id}`) * 0.8 - 0.3); // 0.9x to 1.3x, else 0.7x to 1.5x
+    // 1.1x give or take (±0.05 for an exact pricer, ±0.4 for a beginner).
+    const variance = 1.1 + (2 * r(`v:${player.id}`) - 1) * (0.05 + 0.35 * wobble);
     let bid = trueValue * variance;
 
     // Pool-quality awareness: bid more on players above average
@@ -728,9 +830,9 @@ export function sealedListWith(state: GroupState, seatIndex: number, style: Seal
     bid *= (aboveAvg > 0.5 ? star : role) * scale;
 
     // Personality variance: occasional splurge or lowball
-    if (player.rating >= 92 && r(`splurge:${player.id}`) < 0.2) {
+    if (player.rating >= 92 && r(`splurge:${player.id}`) < 0.2 * wobble) {
       bid *= 1.4 + r(`splurge2:${player.id}`) * 0.5; // superstar splurge
-    } else if (!steady && player.rating < 80 && r(`low:${player.id}`) < 0.15) {
+    } else if (player.rating < 80 && r(`low:${player.id}`) < 0.15 * wobble) {
       bid *= 0.4; // meh, lowball
     }
 

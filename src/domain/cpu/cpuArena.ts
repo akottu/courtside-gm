@@ -10,7 +10,16 @@
  * far fewer games.
  */
 import { CPU_TIER_IDS, type CpuTier } from "./cpu";
-import { brainHints, brainSealedList, cpuWinChance, setTestSkill, setTestStrategy, type BrainMode, type Skill, type Strategy } from "./cpuBrain";
+import {
+  brainHints,
+  brainSealedList,
+  cpuWinChance,
+  setTestSkill,
+  setTestStrategy,
+  type BrainMode,
+  type Skill,
+  type Strategy,
+} from "./cpuBrain";
 import {
   cpuActionFor,
   cpuNominationFor,
@@ -199,9 +208,19 @@ export function duel(mode: ArenaMode, a: Contender, b: Contender, seed: string):
 
 /** Mystery: both sides buy the hints they want on the player up (the "user" side on a flipped view). */
 function buyHints(s: DraftState, a: Contender, b: Contender): DraftState {
-  let next = withHints(s, "cpu", play(b, (tier) => brainHints(s, tier)));
+  let next = withHints(
+    s,
+    "cpu",
+    play(b, (tier) => brainHints(s, tier)),
+  );
   const flipped = flipPerspective(next);
-  next = flipPerspective(withHints(flipped, "cpu", play(a, (tier) => brainHints(flipped, tier))));
+  next = flipPerspective(
+    withHints(
+      flipped,
+      "cpu",
+      play(a, (tier) => brainHints(flipped, tier)),
+    ),
+  );
   return next;
 }
 

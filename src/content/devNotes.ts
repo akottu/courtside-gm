@@ -37,8 +37,18 @@ export const DEV_NOTES: DevNote[] = [
         "After everyone plays everyone, the top four play it off: 1st v 4th, 2nd v 3rd, then the final. The final's winner is the champion, and your place and rating count both the standings and the playoffs. Tap any playoff series to see its games.",
       ],
     ],
-    changed: [],
-    fixed: [],
+    changed: [
+      [
+        "Every CPU level learned its own game, mode by mode",
+        "The seven CPU levels are now seven different players. How well each plays is the same everywhere (a Rookie misjudges players and bids sloppily; a Legend sees clearly and looks ahead), but what each tries to do is its own in every mode: stars or depth, spending early or saving, how far past the cap in Luxury Tax, how it writes a sealed list. Each one learned that by playing the others thousands of times, and its rating is what it earned doing it, so a Rookie in Open Book and a Rookie in Bidding War are rated differently.",
+      ],
+    ],
+    fixed: [
+      [
+        "Mystery CPUs could tell who was coming up",
+        "Most CPU levels in Mystery could read the real rating of a player still to come. They now know only what you would.",
+      ],
+    ],
   },
   {
     id: "2026-11-29",
