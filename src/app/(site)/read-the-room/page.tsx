@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { FRIEND_HREF } from "@/domain/modes/catalog";
 import Icon from "@/components/ui/Icon";
+import { groupRules } from "@/domain/modes/groupRules";
 import SealedVsCpusButton from "@/components/group/SealedVsCpusButton";
 import { GROUP_MODE_COLOR } from "@/domain/modes/modes";
 import { GROUP_MAX, ROOM_MIN } from "@/domain/pvp/groupDraft";
-import { STARTING_BUDGET } from "@/domain/types";
 
 /**
  * Read the Room, a group game: Sealed List's lists, but each player goes to the
@@ -13,21 +13,7 @@ import { STARTING_BUDGET } from "@/domain/types";
  * in Custom Game.
  */
 export default function ReadTheRoomPage() {
-  const steps = [
-    ["Everyone gets the same pool", `One shared pool, five players per GM, and $${STARTING_BUDGET} each.`],
-    [
-      "Hand in your list",
-      "A bid on every player, or a pass, before anyone sees anything. Nothing changes once it's in.",
-    ],
-    [
-      "The median bid wins",
-      "When the last list is in, players come up in pool order and each goes to the middle bid of those made (the lower middle one on an even count), at that price. A tie there goes to whoever has more money left.",
-    ],
-    [
-      "Everyone plays everyone",
-      "Every team plays every other in a best-of-7. Most series won takes it; point differential breaks ties.",
-    ],
-  ];
+  const steps = groupRules("read-the-room") ?? [];
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-col gap-6 px-4 pb-16 pt-6">
       <header className="flex flex-col gap-2">
@@ -44,7 +30,7 @@ export default function ReadTheRoomPage() {
       </header>
 
       <ol className="flex flex-col gap-2">
-        {steps.map(([title, text], i) => (
+        {steps.map(({ title, text }, i) => (
           <li key={title} className="flex gap-3 rounded-2xl border border-neutral-800 bg-surface p-4">
             <span
               className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-sm font-black text-neutral-950"

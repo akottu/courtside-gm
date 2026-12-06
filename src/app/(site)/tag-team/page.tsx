@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { FRIEND_HREF } from "@/domain/modes/catalog";
 import Icon from "@/components/ui/Icon";
+import { groupRules } from "@/domain/modes/groupRules";
 import TagVsCpusButton from "@/components/group/TagVsCpusButton";
 import { GROUP_MODE_COLOR } from "@/domain/modes/modes";
 import { GROUP_MAX, GROUP_MIN } from "@/domain/pvp/groupDraft";
-import { TAG_TEAM_BUDGET, teamShares } from "@/domain/pvp/tagTeam";
 
 /**
  * Tag Team, a group game: two teams of GMs each draft one shared roster from
@@ -13,18 +13,7 @@ import { TAG_TEAM_BUDGET, teamShares } from "@/domain/pvp/tagTeam";
  * up in Custom Game with any split.
  */
 export default function TagTeamPage() {
-  const steps = [
-    [
-      "Pick your sides",
-      `Two teams, 2v2, 3v4 or any split. Each team gets $${TAG_TEAM_BUDGET}, split evenly: two GMs get $${teamShares(2)[0]} each, four get $${teamShares(4)[0]}.`,
-    ],
-    [
-      "Bid together",
-      "Players come up one at a time. Every GM bids from their own share, your team's bid is the total, and the higher total wins. Each GM pays what they put in.",
-    ],
-    ["Talk it over", "Your team has its own chat that the other team can't see. Plan who to chase and who chips in."],
-    ["One roster, one series", "Each team fills one shared starting five, then the two teams play a best-of-7."],
-  ];
+  const steps = groupRules("tag-team") ?? [];
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-col gap-6 px-4 pb-16 pt-6">
       <header className="flex flex-col gap-2">
@@ -40,7 +29,7 @@ export default function TagTeamPage() {
       </header>
 
       <ol className="flex flex-col gap-2">
-        {steps.map(([title, text], i) => (
+        {steps.map(({ title, text }, i) => (
           <li key={title} className="flex gap-3 rounded-2xl border border-neutral-800 bg-surface p-4">
             <span
               className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-sm font-black text-neutral-950"

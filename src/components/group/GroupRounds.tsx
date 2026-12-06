@@ -26,12 +26,16 @@ import { categoryName } from "@/domain/simulation/stats";
 import { rosterLiveScore } from "@/domain/modes/liveScore";
 import { describeRound } from "./describeRound";
 import { teamMoney, teamSeats } from "@/domain/pvp/tagTeam";
+import ModeRulesButton from "./ModeRulesButton";
 
 function Shell({ children }: { children: React.ReactNode }) {
   return (
     <>
       <SiteHeader />
-      <main className="mx-auto flex min-h-[70vh] max-w-4xl flex-col gap-5 px-4 py-10">{children}</main>
+      <main className="mx-auto flex min-h-[70vh] max-w-4xl flex-col gap-5 px-4 py-10">
+        <ModeRulesButton />
+        {children}
+      </main>
     </>
   );
 }

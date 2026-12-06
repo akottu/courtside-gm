@@ -21,9 +21,12 @@ export default function FranchiseRoster({
   players,
   paid,
   month,
+  oneColumn = false,
 }: {
   players: Player[];
   paid: FranchisePlayerView[];
+  /** All 13 spots in one column, for a roster shown beside another. */
+  oneColumn?: boolean;
   /** The Franchise month ("2027-01"), for what an open spot plays as. */
   month?: string;
 }) {
@@ -67,7 +70,7 @@ export default function FranchiseRoster({
   const slots = seated.map((_, i) => i);
   // Two columns on wide screens: the five starters and the 6th man, then the other seven.
   return (
-    <div className="grid min-w-0 grid-cols-1 gap-1.5 md:grid-cols-2 md:items-start">
+    <div className={`grid min-w-0 grid-cols-1 gap-1.5 md:items-start ${oneColumn ? "" : "md:grid-cols-2"}`}>
       <ul className="flex min-w-0 flex-col gap-1.5">{slots.slice(0, FIRST_COLUMN).map(spot)}</ul>
       <ul className="flex min-w-0 flex-col gap-1.5">{slots.slice(FIRST_COLUMN).map(spot)}</ul>
     </div>
