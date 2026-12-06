@@ -48,7 +48,8 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 /** The modes bots open games in, to get people playing them. (Not Mystery: they'd see the hidden players.) */
 const PROMOTED_MODES: GameModeId[] = ["blacktop", "full-gm", "deficit", "nomination", "sunk-cost"];
 /** The group modes with Online lobbies (Playoff Run is played against CPUs only now). */
-const GROUP_MODES: GroupMode[] = ["gauntlet", "sealed-list", "read-the-room"];
+/** Every group mode keeps one Online lobby open. */
+const GROUP_MODES: GroupMode[] = ["sealed-list", "read-the-room", "tag-team", "gauntlet"];
 
 /** The one-time back pay gets this much of a pass; what's left continues next pass. */
 const BACKPAY_BUDGET_MS = 25_000;
@@ -222,6 +223,8 @@ export async function runBotTick(
   }
   lobbies = await openOnlineLobbies(db);
   for (const lobby of lobbies) {
+    // Bots don't bid round by round as a team, so a Tag Team lobby waits for people.
+    if (lobby.mode === "tag-team") continue;
     for (const bot of online) {
       if (lobby.memberIds.includes(bot.id)) continue;
       const what = `lobby:${lobby.id}`;
