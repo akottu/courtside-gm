@@ -605,6 +605,10 @@ export interface SealedStyle {
   steady?: boolean;
   /** Bids this much on the players it should pass on, buying scrubs it doesn't need. */
   scrubBid?: number;
+  /** Everything it bids, scaled (1: as priced). */
+  scale?: number;
+  /** How far below the pool's average rating a player can be before it usually passes on him (8). */
+  passBelow?: number;
 }
 
 /**
@@ -648,7 +652,7 @@ export function sealedListWith(state: GroupState, seatIndex: number, style: Seal
   const r = (tag: string) => random(`sealed:${seatIndex}:${tag}`);
 
   const VALUE_MUL = (STARTING_BUDGET / ROSTER_SIZE) * 1.667;
-  const { star, role, steady = false, scrubBid } = style;
+  const { star, role, steady = false, scrubBid, scale = 1, passBelow = 8 } = style;
   const scrub = (player: Player): GroupLine =>
     scrubBid
       ? { player_id: player.id, passed: false, amount: scrubBid }
@@ -670,11 +674,11 @@ export function sealedListWith(state: GroupState, seatIndex: number, style: Seal
     bid *= competitionFactor;
 
     // Pass on genuinely bad players (below avg by a lot)
-    if (player.rating < avgRating - 8 && r(`pass:${player.id}`) < 0.6) return scrub(player);
-    if (player.rating < avgRating - 4 && r(`pass2:${player.id}`) < 0.25) return scrub(player);
+    if (player.rating < avgRating - passBelow && r(`pass:${player.id}`) < 0.6) return scrub(player);
+    if (player.rating < avgRating - passBelow / 2 && r(`pass2:${player.id}`) < 0.25) return scrub(player);
 
     // The tier's style.
-    bid *= aboveAvg > 0.5 ? star : role;
+    bid *= (aboveAvg > 0.5 ? star : role) * scale;
 
     // Personality variance: occasional splurge or lowball
     if (player.rating >= 92 && r(`splurge:${player.id}`) < 0.2) {
