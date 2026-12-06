@@ -15,9 +15,10 @@ import { cpuTierColor, DIFFICULTY_LABELS, type CpuDifficulty } from "@/domain/cp
 import { createModeDraft, rulesOf } from "@/domain/draft/draft";
 import { historyOf, serializeModeRoster, seriesLogOf } from "@/domain/modes/modeRecord";
 import { drawPool } from "@/domain/players/pools";
+import { SOLO_GAUNTLET_TIERS, soloGauntletTierIndex } from "@/domain/modes/soloGauntlet";
 import { pickRandomPool } from "@/domain/players/randomPool";
 import { seedBrowserGame } from "@/domain/rng";
-import { simulateSeries, GAUNTLET_NOISE_SCALE, teamStrength } from "@/domain/simulation/simulation";
+import { simulateScoredSeries, teamStrength } from "@/domain/simulation/simulation";
 import { useModeDraft } from "@/hooks/useModeDraft";
 import PageSkeleton from "@/components/ui/PageSkeleton";
 import CenteredMessage from "@/components/ui/CenteredMessage";
@@ -34,26 +35,9 @@ export default function GauntletPage() {
 // a tougher CPU, until you lose a series. (The group elimination mode, also
 // stored as "gauntlet" in group_matches, is shown as The Cut.)
 
-// ── 7 tiers, 5 rounds each; Legend runs until you lose ─────
-const GAUNTLET_TIERS: { name: string; difficulty: CpuDifficulty; emoji: string; rounds: number }[] = [
-  { name: "Rookie", difficulty: "rookie", emoji: "🌱", rounds: 5 },
-  { name: "Pro", difficulty: "pro", emoji: "⚡", rounds: 5 },
-  { name: "Starter", difficulty: "starter", emoji: "🏀", rounds: 5 },
-  { name: "All-Star", difficulty: "all-star", emoji: "⭐", rounds: 5 },
-  { name: "All-NBA", difficulty: "superstar", emoji: "💫", rounds: 5 },
-  { name: "Hall of Fame", difficulty: "hall-of-fame", emoji: "🏛️", rounds: 5 },
-  { name: "Legend", difficulty: "legend", emoji: "👑", rounds: Infinity },
-];
-
-function tierIndexForRound(round: number): number {
-  let acc = 0;
-  for (let i = 0; i < GAUNTLET_TIERS.length; i++) {
-    acc += GAUNTLET_TIERS[i].rounds === Infinity ? Infinity : GAUNTLET_TIERS[i].rounds;
-    if (round <= acc) return i;
-  }
-  return GAUNTLET_TIERS.length - 1;
-}
-
+// 7 levels, 5 rounds each; Legend runs until you lose (src/domain/modes/soloGauntlet).
+const GAUNTLET_TIERS = SOLO_GAUNTLET_TIERS;
+const tierIndexForRound = soloGauntletTierIndex;
 const tierForRound = (round: number) => GAUNTLET_TIERS[tierIndexForRound(round)];
 
 function roundInTier(round: number): number {
@@ -295,8 +279,8 @@ function GauntletHub({ run, onPlay, onNewRun }: { run: SavedRun; onPlay: () => v
           <section aria-labelledby="odds-h" className={`${card} flex min-w-0 flex-[1_1_280px] flex-col gap-2 p-[18px]`}>
             <SectionLabel id="odds-h">How it&rsquo;s decided</SectionLabel>
             <p className="text-sm leading-relaxed text-neutral-300">
-              Each round is a 7-game series. The better-drafted team usually wins: 2 points of team score is about an
-              83% series, 4 points about 95%.
+              Each round is a 7-game series, and no luck: the higher team score always takes it. Level scores go to the
+              team with more chemistry, then to you.
             </p>
             <p className="text-sm leading-relaxed text-neutral-300">
               Five rounds per tier, then Legend for as long as you last.
@@ -365,9 +349,7 @@ function GauntletInner() {
   const series = useMemo(
     () =>
       draft && done && round
-        ? simulateSeries(draft.userRoster, draft.cpuRoster, draft.category, `gnt-r${round}`, {
-            noiseScale: GAUNTLET_NOISE_SCALE,
-          })
+        ? simulateScoredSeries(draft.userRoster, draft.cpuRoster, draft.category, `gnt-r${round}`)
         : null,
     [draft, done, round],
   );

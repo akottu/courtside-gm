@@ -4,8 +4,8 @@
  * Standard pays the most; every other paid board (the mode ratings, The Cut's
  * best streaks, Playoff Run's titles) pays the same smaller prizes.
  *
- * Sad path: a rating that isn't paid (Playoff Run's rating, ranked by titles
- * instead; the Perfect Team puzzle's) shows no prizes, and the page hides them.
+ * Sad path: a rating that isn't paid (Playoff Run's, ranked by titles instead;
+ * solo Gauntlet's, ranked by best streak) shows no prizes, and the page hides them.
  */
 import assert from "node:assert/strict";
 import { test } from "node:test";
@@ -43,6 +43,11 @@ test("every paid board other than Standard, ratings and ranked boards alike, sho
   for (const board of others) assert.deepEqual(hourlyPrizes(board), hourlyPrizes("blacktop"), board);
 });
 
+test("every puzzle and solo mode's board is paid too", () => {
+  for (const mode of ["perfect-team", "higher-lower", "starting-grid", "connections", "beat-the-number", "rescue-job"])
+    assert.deepEqual(hourlyPrizes(mode), hourlyPrizes("blacktop"), mode);
+});
+
 test("the prizes shown are what each place is paid", () => {
   for (const mode of ["standard", "gauntlet", "playoff-runs"]) {
     hourlyPrizes(mode).forEach((coins, i) => assert.equal(hourlyCoins(mode, i + 1), coins, `${mode} ${i + 1}`));
@@ -51,8 +56,8 @@ test("the prizes shown are what each place is paid", () => {
 
 // ── Sad path ──────────────────────────────────────────────────────────────────
 
-test("a rating that isn't paid (Playoff Run's, Perfect Team's) shows no prizes", () => {
-  for (const mode of ["playoff-run", "perfect-team"]) assert.deepEqual(hourlyPrizes(mode), [], mode);
+test("a rating paid by its own board instead (Playoff Run's, solo Gauntlet's) shows no prizes", () => {
+  for (const mode of ["playoff-run", "solo-gauntlet"]) assert.deepEqual(hourlyPrizes(mode), [], mode);
 });
 
 // ── Invalid input ─────────────────────────────────────────────────────────────
