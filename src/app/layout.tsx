@@ -6,6 +6,7 @@ import "./globals.css";
 import ChooseGmName from "@/components/site/ChooseGmName";
 import ErrorReporter from "@/components/site/ErrorReporter";
 import GaInternalTag from "@/components/site/GaInternalTag";
+import PoolDataSetup from "@/components/site/PoolDataSetup";
 import AchievementToasts from "@/components/progression/AchievementToasts";
 import { AchievementsProvider } from "@/hooks/AchievementsContext";
 import { AuthProvider } from "@/hooks/AuthContext";
@@ -129,6 +130,7 @@ export default function RootLayout({
         className={`${geistSans.variable} ${recapFont.variable} antialiased bg-background text-white`}
       >
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <PoolDataSetup />
         <AuthProvider>
           <AchievementsProvider>
             <AchievementToasts />

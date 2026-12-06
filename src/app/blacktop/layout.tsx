@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/app/_shared/seo";
 import ModeGate from "@/components/modes/ModeGate";
+import PoolDataGate from "@/components/players/PoolDataGate";
 
 export const metadata: Metadata = pageMeta({
   path: "/blacktop",
@@ -10,5 +11,9 @@ export const metadata: Metadata = pageMeta({
 });
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return <ModeGate mode="blacktop">{children}</ModeGate>;
+  return (
+    <ModeGate mode="blacktop">
+      <PoolDataGate>{children}</PoolDataGate>
+    </ModeGate>
+  );
 }

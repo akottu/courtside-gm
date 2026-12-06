@@ -35,7 +35,7 @@ CI (`.github/workflows/ci.yml`) runs lint, format check, typecheck, tests, build
 - **Journeys:** only the files for the flows you changed (`npm run test:journeys -- --dev <file>`), never the full suite: CI runs every journey on pull requests. Run one locally with `HEADED=1` to debug a journey that failed in CI.
 - **Mutation-check a journey** only when you've just written a new one.
 
-After changing any `src/content/pools/*.json`, run `npx tsx scripts/data/build-pool-data.ts` to regenerate `src/domain/players/poolData.generated.ts` (never edit it by hand; a test fails if it's stale).
+After changing any `src/content/pools/*.json`, run `npx tsx scripts/data/build-pool-data.ts` to regenerate the pool data: `src/domain/players/poolData.generated.ts` (server), `public/data/pools-<hash>.json` (browsers) and `poolIndex.generated.ts` (ids and sizes). Never edit them by hand; a test fails if they're stale. The pool data isn't in pages' JavaScript: a page that uses players waits for it in `<PoolDataGate>` (its layout); counting or listing pools uses the index and needs no data.
 
 ## Layers
 

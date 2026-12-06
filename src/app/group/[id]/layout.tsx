@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { inviteTitle, groupCard } from "@/server/share/matchCards";
+import PoolDataGate from "@/components/players/PoolDataGate";
 
 export async function generateMetadata({ params }: { params: { id: string } }): Promise<Metadata> {
   const card = await groupCard(params.id);
@@ -18,5 +19,5 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
 }
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return children;
+  return <PoolDataGate>{children}</PoolDataGate>;
 }

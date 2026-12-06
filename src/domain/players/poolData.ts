@@ -1,27 +1,61 @@
 /**
- * Every pool's entries, read from the compact generated data
- * (src/domain/players/poolData.generated.ts) and expanded one pool at a time, when first used.
+ * Every pool's entries, from the compact pool data (src/domain/players/poolCodec),
+ * expanded one pool at a time, when first used.
+ *
+ * The data (about 1.3 MB) isn't in any page's JavaScript. The server, tests and
+ * scripts read the generated module (poolData.generated.ts); browsers fetch
+ * public/data/pools-<hash>.json on the pages that need players and hand it
+ * over with setPoolData (src/data/poolData.ts, <PoolDataGate>). The pool ids
+ * and sizes (poolIndex.generated.ts) need no data.
  */
 import { decodeEntry, decodePool, type CompactPools } from "./poolCodec";
-import { POOL_DATA_JSON } from "./poolData.generated";
+import { POOL_ORDER } from "./poolIndex.generated";
 import type { PoolEntry } from "@/domain/types";
 
 let data: CompactPools | null = null;
+let fallback: (() => string) | null = null;
 const cache = new Map<string, PoolEntry[]>();
 
+/** Hands over the pool data (a browser, once it has fetched the file). */
+export function setPoolData(json: string): void {
+  if (!data) data = JSON.parse(json) as CompactPools;
+}
+
+/** Whether the pool data is here: always on the server; in a browser, once fetched. */
+export function poolDataLoaded(): boolean {
+  return data !== null || typeof window === "undefined";
+}
+
+/**
+ * How a browser gets the data if a page asks for players before the file has
+ * arrived (a synchronous fetch: correct, but it holds the page, so pages that
+ * need players wait for the file first).
+ */
+export function setPoolDataFallback(get: () => string): void {
+  fallback = get;
+}
+
 function load(): CompactPools {
-  if (!data) data = JSON.parse(POOL_DATA_JSON) as CompactPools;
-  return data;
+  if (data) return data;
+  if (typeof window === "undefined") {
+    // The server, tests and scripts. Never in a browser's bundle: Next drops this branch there.
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const { POOL_DATA_JSON } = require("./poolData.generated") as typeof import("./poolData.generated");
+    data = JSON.parse(POOL_DATA_JSON) as CompactPools;
+    return data;
+  }
+  if (!fallback) throw new Error("The pool data hasn't loaded.");
+  setPoolData(fallback());
+  return data!;
 }
 
 /** Every pool id, in the game's usual order. */
 export function poolIds(): string[] {
-  return load().order;
+  return [...POOL_ORDER];
 }
 
 export function hasPool(id: string): boolean {
-  // Own keys only: "toString" or "constructor" are on every object, and a list isn't an id.
-  return typeof id === "string" && Object.hasOwn(load().pools, id);
+  return typeof id === "string" && POOL_ORDER.includes(id);
 }
 
 /** A pool's entries, exactly as in src/content/pools/<id>.json ([] for an unknown id). */

@@ -10,6 +10,7 @@ import Link from "next/link";
 import Avatar from "@/components/ui/Avatar";
 import { useAuth } from "@/hooks/AuthContext";
 import { dailyTheme } from "@/domain/progression/dailyThemes";
+import { poolSize } from "@/domain/players/pools";
 import { supabase } from "@/data/supabase";
 import { DAILY_PRIZES } from "@/domain/progression/coins";
 import Coins from "@/components/ui/Coins";
@@ -60,7 +61,7 @@ export default function DailyThemeCard({
   const { user, displayName, avatarUrl } = useAuth();
   // Today: midnight ET of the day the home page says it is (when it was built, until the browser takes over).
   const dayStart = easternDayStart(useHomeNow()).getTime();
-  const { theme, dateLabel, pool } = useMemo(() => dailyTheme(new Date(dayStart + 12 * 3600_000)), [dayStart]);
+  const { theme, dateLabel } = useMemo(() => dailyTheme(new Date(dayStart + 12 * 3600_000)), [dayStart]);
   // Yesterday's board: the theme of the day before today's midnight ET.
   const yesterday = useMemo(() => ({ theme: dailyTheme(new Date(dayStart - 12 * 3600_000)).theme }), [dayStart]);
   const [tab, setTab] = useState<Tab>("today");
@@ -172,7 +173,7 @@ export default function DailyThemeCard({
         <p className="text-[15px] text-neutral-300">{yesterday.theme.description}</p>
       ) : (
         <p className="text-[15px] text-neutral-300">
-          {theme.description} &middot; {pool.length} players
+          {theme.description} &middot; {poolSize(theme.id)} players
         </p>
       )}
       <div className="mt-1 flex items-start gap-2">

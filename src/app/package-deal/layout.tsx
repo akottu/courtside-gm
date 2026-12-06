@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/app/_shared/seo";
 import ModeGate from "@/components/modes/ModeGate";
+import PoolDataGate from "@/components/players/PoolDataGate";
 
 export const metadata: Metadata = pageMeta({
   path: "/package-deal",
@@ -11,5 +12,9 @@ export const metadata: Metadata = pageMeta({
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   // Family pools (brothers, fathers and sons) open it for anyone: see poolOpensMode.
-  return <ModeGate mode="package-deal">{children}</ModeGate>;
+  return (
+    <ModeGate mode="package-deal">
+      <PoolDataGate>{children}</PoolDataGate>
+    </ModeGate>
+  );
 }

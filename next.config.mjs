@@ -20,6 +20,8 @@ const nextConfig = {
       // The icon sprite's name carries its content hash (scripts/data/build-icon-sprite.ts),
       // so browsers and the CDN can keep it for good.
       { source: "/icons/:file*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
+      // Same for the pool data (scripts/data/build-pool-data.ts).
+      { source: "/data/:file*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
     ];
   },
   async rewrites() {
