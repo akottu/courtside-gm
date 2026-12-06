@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
+import { FRIEND_HREF } from "@/domain/modes/catalog";
 import CenteredMessage from "@/components/ui/CenteredMessage";
 import PlayerSilhouette from "@/components/ui/PlayerSilhouette";
 import { useAuth } from "@/hooks/AuthContext";
@@ -90,7 +91,7 @@ export default function SharePageClient({ params }: Props) {
             Play now, free
           </Link>
           <Link
-            href="/play/friends"
+            href={FRIEND_HREF}
             className="rounded-xl border border-neutral-700 bg-neutral-800 py-3 font-bold text-neutral-300 transition hover:bg-neutral-700"
           >
             Challenge a friend
@@ -127,7 +128,7 @@ export default function SharePageClient({ params }: Props) {
           {challenge ? "Play this week's challenge" : "Play now, free"}
         </Link>
         <Link
-          href="/play/friends"
+          href={FRIEND_HREF}
           className="rounded-xl border border-neutral-700 bg-neutral-800 py-3 font-bold text-neutral-300 transition hover:bg-neutral-700"
         >
           Challenge a friend

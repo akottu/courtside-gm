@@ -6,7 +6,7 @@ import { ONLINE_HREF } from "@/domain/modes/catalog";
 /**
  * Where a game was started: Custom Game, Online, or straight from home (the
  * mode tiles, Quick Play…). The results and draft screens use it to offer the
- * way back ("New Custom Game", "Back to Online").
+ * way back ("New game", "Back to Online").
  *
  * Solo games carry it in the URL as ?from=custom; it's remembered for the
  * session so the standard game's /results page (which has no query) knows too.
@@ -18,7 +18,7 @@ export type GameOrigin = "custom" | "online" | "home";
 const KEY = "cgm-origin";
 
 export const ORIGIN_LINKS: Record<GameOrigin, { href: string; label: string }> = {
-  custom: { href: "/play/friends", label: "New Custom Game" },
+  custom: { href: "/play/new?vs=cpu", label: "New game" },
   online: { href: ONLINE_HREF, label: "Back to Online" },
   home: { href: "/", label: "Home" },
 };

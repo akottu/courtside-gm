@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FRIEND_HREF } from "@/domain/modes/catalog";
 import Icon from "@/components/ui/Icon";
 import SealedVsCpusButton from "@/components/group/SealedVsCpusButton";
 import { GROUP_MODE_COLOR } from "@/domain/modes/modes";
@@ -71,7 +72,7 @@ export default function SealedListPage() {
           you finish, against the people and CPU GMs in it.
         </p>
         <Link
-          href="/play/friends?mode=sealed-list"
+          href={`${FRIEND_HREF}&mode=sealed-list`}
           className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-[14px] border border-neutral-700 px-5 text-[15px] font-extrabold text-neutral-100 transition hover:bg-white/5"
         >
           Set up with friends

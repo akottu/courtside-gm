@@ -394,6 +394,13 @@ export function startCopy(opponent: Opponent, mode: ModeInfo): { note: string; c
 /** New game with Online picked: where "Online" links go. */
 export const ONLINE_HREF = "/play/new?vs=online";
 
+/**
+ * New game with "a friend" picked: where every way back from a friend game
+ * goes. Nothing links to the friend setup step (/play/friends) itself; New
+ * game's Start takes you there.
+ */
+export const FRIEND_HREF = "/play/new?vs=friend";
+
 /** The rating a mode's Online games move (The Cut is rated as "gauntlet"). */
 export const onlineRatingFormat = (id: string): string => (id === "group-gauntlet" ? "gauntlet" : id);
 

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FRIEND_HREF } from "@/domain/modes/catalog";
 import Icon from "@/components/ui/Icon";
 import TagVsCpusButton from "@/components/group/TagVsCpusButton";
 import { GROUP_MODE_COLOR } from "@/domain/modes/modes";
@@ -67,7 +68,7 @@ export default function TagTeamPage() {
           lobby from New game. Rated on whether your team wins.
         </p>
         <Link
-          href="/play/friends?mode=tag-team"
+          href={`${FRIEND_HREF}&mode=tag-team`}
           className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-[14px] border border-neutral-700 px-5 text-[15px] font-extrabold text-neutral-100 transition hover:bg-white/5"
         >
           Set up with friends

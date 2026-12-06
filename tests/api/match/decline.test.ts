@@ -53,7 +53,7 @@ describe('POST /api/match { op: "decline" }', { concurrency: true }, () => {
     assert.deepEqual(await res.json(), { ok: true });
     assert.deepEqual(status(await storedMatch(match.id)), { status: "cancelled", guest_id: null, version: 1 });
     assert.deepEqual(await notificationsOf(host), [
-      { type: "match_complete", title: "Decliner declined your challenge", link: "/play/friends" },
+      { type: "match_complete", title: "Decliner declined your challenge", link: "/play/new?vs=friend" },
     ]);
   });
 

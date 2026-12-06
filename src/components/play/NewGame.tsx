@@ -99,7 +99,10 @@ export default function NewGame() {
     if (opponent === "solo") return router.push(mode.href);
     if (opponent === "friend") {
       const pool = mode.kind === "1v1" ? `&category=${encodeURIComponent(category)}` : "";
-      return router.push(`/play/friends?mode=${friendModeChoice(mode.id)}${pool}`);
+      // From a GM's Challenge button: they carry on as the opponent.
+      const challenge = params.get("challenge");
+      const vs = challenge ? `&challenge=${encodeURIComponent(challenge)}` : "";
+      return router.push(`/play/friends?mode=${friendModeChoice(mode.id)}${pool}${vs}`);
     }
     // A Random level is picked as you start.
     const tier = level === "random" ? CPU_TIER_IDS[Math.floor(Math.random() * CPU_TIER_IDS.length)] : level;
