@@ -1,10 +1,10 @@
-// Which modes the New game screen offers for each opponent (modesFor;
-// src/domain/modes/catalog.ts): the CPU gets 1v1, solo and group modes; a
-// friend and online only the modes playable that way; never puzzles or
-// unbuilt modes.
+// Which modes the New game screen offers for each opponent (modesFor,
+// defaultOpponentFor; src/domain/modes/catalog.ts): Solo gets the runs and the
+// daily puzzles; the CPU, a friend and online the 1v1 and group modes playable
+// that way; never unbuilt modes.
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { modesFor, type ModeInfo } from "@/domain/modes/catalog";
+import { defaultOpponentFor, MODE_CATALOG, modesFor, type ModeInfo } from "@/domain/modes/catalog";
 
 const ids = (modes: ModeInfo[]) => modes.map((m) => m.id);
 
@@ -32,8 +32,12 @@ const CATALOG = [
 
 // ── Happy ────────────────────────────────────────────────────────────
 
-test("against the CPU: 1v1 modes, solo runs and group fields that play the CPU", () => {
-  assert.deepEqual(ids(modesFor("cpu", CATALOG)), ["duel", "cpu-only", "run", "field"]);
+test("solo: the runs and the daily puzzles, nothing played against a GM", () => {
+  assert.deepEqual(ids(modesFor("solo", CATALOG)), ["run", "puzzle"]);
+});
+
+test("against the CPU: 1v1 modes and group fields that play the CPU, not the solo runs", () => {
+  assert.deepEqual(ids(modesFor("cpu", CATALOG)), ["duel", "cpu-only", "field"]);
 });
 
 test("with a friend: only the modes friends can play, group-only ones included", () => {
@@ -44,23 +48,38 @@ test("online: only the modes played online", () => {
   assert.deepEqual(ids(modesFor("online", CATALOG)), ["duel", "field"]);
 });
 
-test("the real catalog offers Standard and The Cut every way, and solo runs only vs the CPU", () => {
+test("the real catalog offers Standard and The Cut every way but Solo, and the runs and puzzles only Solo", () => {
   for (const o of ["cpu", "friend", "online"] as const) {
     assert.ok(ids(modesFor(o)).includes("standard"), o);
     assert.ok(ids(modesFor(o)).includes("group-gauntlet"), o);
+    assert.ok(!ids(modesFor(o)).includes("playoff-run"), o);
+    assert.ok(!ids(modesFor(o)).includes("connections"), o);
   }
-  assert.ok(ids(modesFor("cpu")).includes("playoff-run"));
-  assert.ok(!ids(modesFor("friend")).includes("playoff-run"));
+  assert.deepEqual(
+    ids(modesFor("solo")),
+    MODE_CATALOG.filter((m) => !m.soon && (m.kind === "Solo" || m.kind === "Puzzle")).map((m) => m.id),
+  );
+  assert.ok(ids(modesFor("solo")).includes("playoff-run"));
+  assert.ok(ids(modesFor("solo")).includes("connections"));
+  assert.ok(!ids(modesFor("solo")).includes("standard"));
+});
+
+test("a run or a puzzle opens Solo by default; any other mode, or none, the CPU", () => {
+  assert.equal(defaultOpponentFor(MODE_CATALOG.find((m) => m.id === "gauntlet")), "solo");
+  assert.equal(defaultOpponentFor(MODE_CATALOG.find((m) => m.id === "connections")), "solo");
+  assert.equal(defaultOpponentFor(MODE_CATALOG.find((m) => m.id === "blacktop")), "cpu");
+  assert.equal(defaultOpponentFor(undefined), "cpu");
 });
 
 // ── Sad ──────────────────────────────────────────────────────────────
 
-test("puzzles and modes not built yet are never offered", () => {
-  for (const o of ["cpu", "friend", "online"] as const) {
+test("modes not built yet are never offered, and puzzles only Solo", () => {
+  for (const o of ["solo", "cpu", "friend", "online"] as const) {
     const offered = modesFor(o);
     assert.ok(
-      offered.every((m) => m.kind !== "Puzzle" && !m.soon),
+      offered.every((m) => !m.soon && (o === "solo" || m.kind !== "Puzzle")),
       o,
     );
   }
+  assert.deepEqual(ids(modesFor("solo", [fake("later-run", "Solo", ["Solo"], true)])), []);
 });

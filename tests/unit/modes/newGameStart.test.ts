@@ -37,6 +37,8 @@ test("the button says what happens for each opponent", () => {
   assert.equal(startCopy("online", mode("standard")).cta, "Find a game");
   assert.equal(startCopy("online", mode("group-gauntlet")).cta, "Join the lobby");
   assert.match(startCopy("cpu", mode("mystery")).note, /Mystery rating/);
+  assert.equal(startCopy("solo", mode("gauntlet")).cta, "Play");
+  assert.equal(startCopy("solo", mode("connections")).cta, "Play today's puzzle");
 });
 
 // ── Invalid ──────────────────────────────────────────────────────────
