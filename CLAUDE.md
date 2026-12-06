@@ -88,6 +88,7 @@ Everything runs on free plans, and going over one takes the site down. On Dec 5,
   - Select only the columns you need; no unbounded `select *` on `games`, `coin_awards` or `funnel_events`.
   - Supabase access from Claude sessions is read-only (`select` only); the owner runs SQL changes.
 - **Bots: few and quick.** A pass does a handful of games and returns; anything new the bots do goes through the same caps.
+- **What starts the bots:** GitHub's own `*/20` schedule in `bots.yml` fires late or not at all, so a cron-job.org job ("Courtside GM bots", the owner's account) POSTs to the workflow's `dispatches` endpoint every 20 minutes with `{"ref":"main"}`. It uses a fine-grained GitHub token (this repo, Actions read and write) that expires Dec 6, 2027: renew it there before then, or the bots stop. It costs nothing on Vercel or Supabase beyond what each pass does. To check it's running, look for `workflow_dispatch` runs in the Actions tab (`gh run list --workflow bots.yml`).
 
 ## Words
 

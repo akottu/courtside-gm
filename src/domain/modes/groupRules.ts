@@ -32,6 +32,10 @@ export function groupRules(mode: string | null | undefined): RuleStep[] | null {
         text: "When the last list is in, each player goes to the highest bid, in pool order, and you fill your five.",
       },
       ROUND_ROBIN,
+      {
+        title: "Then the playoffs",
+        text: "With four or more GMs, the top four go on: 1st plays 4th and 2nd plays 3rd, the winners meet in the final. The final's winner is the champion; everyone's place, and rating, counts both the standings and the playoffs.",
+      },
     ];
   if (mode === "read-the-room")
     return [

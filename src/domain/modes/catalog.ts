@@ -168,7 +168,7 @@ const ENTRIES: Omit<ModeInfo, "color">[] = [
     name: "Sealed List",
     emoji: "📝",
     href: "/sealed-list",
-    tagline: "2–8 GMs hand in every bid up front · then everyone plays everyone",
+    tagline: "2–8 GMs hand in every bid up front · everyone plays everyone, then the top 4 play it off",
     kind: "Group",
     plays: EVERYWHERE,
   },
