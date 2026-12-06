@@ -10,6 +10,13 @@ import { groupAction } from "./groupClient";
 import { ONLINE_GROUP_SIZE } from "@/domain/pvp/groupDraft";
 import { matchAction } from "./matchClient";
 import { gameMode } from "@/domain/modes/modes";
+import { MODE_CATALOG } from "@/domain/modes/catalog";
+
+/** An Online group game's label: its mode's emoji and name (The Cut is "gauntlet" on the row), and its size. */
+function groupLobbyLabel(mode: string | null, size: number): string {
+  const m = MODE_CATALOG.find((x) => x.id === (mode === "gauntlet" ? "group-gauntlet" : (mode ?? "playoff-run")));
+  return `${m?.emoji ?? "🏆"} ${m?.name ?? "Group game"} · group of ${size}`;
+}
 import { ASYNC_LOBBY_MS, LIVE_LOBBY_MS, shotClockOf } from "@/domain/pvp/pvp";
 import { supabase } from "@/data/supabase";
 
@@ -105,10 +112,7 @@ export function useOpenGames() {
           host: g.host_name as string,
           category: g.mode === "gauntlet" ? "" : (g.category as string),
           live: g.pace === "live",
-          label:
-            g.mode === "gauntlet"
-              ? `✂️ The Cut · group of ${g.size}`
-              : `🏆 Playoff Run · group of ${g.size} · ${g.format === "live" ? "Live" : g.format === "rounds" ? "Round by round" : g.pace === "live" ? "Live sealed" : "Sealed list"}`,
+          label: groupLobbyLabel(g.mode as string | null, g.size as number),
           mode: (g.mode as string | null) ?? "playoff-run",
           seats: `${counts.get(g.id as string) ?? 1}/${g.size}`,
           created: g.created_at as string,
