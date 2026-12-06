@@ -16,6 +16,8 @@ import { currentDay } from "@/domain/progression/missions";
 import { DAILY_PUZZLE_START, higherLowerResult } from "@/domain/modes/dailyRatings";
 import { puzzleRatingChange } from "@/domain/modes/perfectPuzzles";
 import { kFor } from "@/domain/pvp/rating";
+import { puzzleCoins } from "@/domain/progression/coins";
+import { coinsOf } from "../../helpers/payoutApi";
 import { errorOf, newSignedInPlayer, post, useLocalStack, type TestPlayer } from "../../helpers/localSupabase";
 
 const { admin } = useLocalStack();
@@ -59,6 +61,16 @@ describe("higher-lower", { concurrency: true }, () => {
     // The day's run is also a rated game: 6 in a row is a draw (5 to 9).
     assert.deepEqual([rating.rated, rating.result], [true, 0.5]);
     assert.deepEqual(await runsOf(me.id), [{ daily: true, day: currentDay(), seed: today(), streak: 6 }]);
+  });
+
+  test("the day's first run pays the puzzle's coins (a draw's for 6 in a row), once; the next run pays nothing", async () => {
+    const me = await newSignedInPlayer();
+    const [before] = await coinsOf([me.id]);
+    const first = (await (await record(finished(today(), 6), me)).json()) as { rating: { coins?: number } };
+    assert.equal(first.rating.coins, puzzleCoins(0.5));
+    const again = (await (await record(finished(today(), 12), me)).json()) as { rating: { rated: boolean } };
+    assert.equal(again.rating.rated, false);
+    assert.deepEqual(await coinsOf([me.id]), [before + puzzleCoins(0.5)]);
   });
 
   test("the best is the caller's best run ever, when an earlier one was longer", async () => {

@@ -12,7 +12,9 @@ import { PUZZLES } from "@/domain/modes/puzzles";
 test("every puzzle's icon is a real icon and its page exists", () => {
   for (const p of PUZZLES) {
     assert.ok(p.icon in ICON_PATHS, `${p.id}: no icon "${p.icon}"`);
-    assert.ok(existsSync(join(process.cwd(), "src/app", p.href, "page.tsx")), `${p.id}: no page at ${p.href}`);
+    // A page may sit in a route group, (site) here, which isn't part of its URL.
+    const page = ["", "(site)"].some((g) => existsSync(join(process.cwd(), "src/app", g, p.href, "page.tsx")));
+    assert.ok(page, `${p.id}: no page at ${p.href}`);
   }
   assert.equal(new Set(PUZZLES.map((p) => p.id)).size, PUZZLES.length);
 });

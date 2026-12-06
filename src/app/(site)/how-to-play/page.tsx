@@ -60,10 +60,10 @@ const MODES: [string, string, string][] = [
     "/perfect-team",
     "No opponent: every player has a price and you have $25. Build the best five you can.",
   ],
-  ["Connections", "/connections", "Sixteen players, four hidden groups: find which four share a pool."],
-  ["Starting Five Grid", "/grid", "Name a player in both pools for each of nine squares."],
+  ["Beat the Number", "/beat-the-number", "Pick five who beat the day's target team, spending as little as you can."],
+  ["Rescue Job", "/rescue-job", "Take over a bad draft halfway with a few dollars, and win the series."],
   ["Higher or Lower", "/higher-lower", "Is the next player rated higher or lower? Keep the streak going."],
-  ["Playoff Run", "/playoff-run", "You and seven CPU GMs draft one pool, then play a bracket."],
+  ["Playoff Run", "/playoff-run", "You and 15 CPU GMs draft one pool, then play a 16-team bracket."],
   ["The Cut", "/the-cut", "Every round, the lowest team score is cut. Play seven CPU GMs or your friends."],
   ["Franchise of the Month", "/franchise", "Build a 13-man team over a month from a live board everyone shares."],
 ];

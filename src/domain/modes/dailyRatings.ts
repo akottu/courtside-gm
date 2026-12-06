@@ -7,16 +7,10 @@
 import type { PuzzleResult } from "./perfectPuzzles";
 
 /** The rated daily puzzles, by the format of the rating they move. */
-export const DAILY_RATED_FORMATS = [
-  "beat-the-number",
-  "starting-grid",
-  "connections",
-  "higher-lower",
-  "rescue-job",
-] as const;
+export const DAILY_RATED_FORMATS = ["beat-the-number", "higher-lower", "rescue-job"] as const;
 export type DailyRatedFormat = (typeof DAILY_RATED_FORMATS)[number];
 
-/** A day's puzzle in the shared puzzle ratings table: "connections:2026-12-03". */
+/** A day's puzzle in the shared puzzle ratings table: "higher-lower:2026-12-03". */
 export const dailyRatedId = (format: DailyRatedFormat, day: string) => `${format}:${day}`;
 
 /** A new day's puzzle starts here, and settles as people play it. */
@@ -27,19 +21,6 @@ export const BEAT_DRAW_OVER = 3;
 export function beatResult(won: boolean, toPar: number | null): PuzzleResult {
   if (!won || toPar === null) return 0;
   return toPar <= 0 ? 1 : toPar <= BEAT_DRAW_OVER ? 0.5 : 0;
-}
-
-/** Starting Five Grid: all nine squares wins, seven or eight draws. */
-export const GRID_DRAW_FROM = 7;
-export function gridResult(filled: number, squares: number): PuzzleResult {
-  return filled >= squares ? 1 : filled >= GRID_DRAW_FROM ? 0.5 : 0;
-}
-
-/** Connections: solved with at most one mistake wins, solved with more draws, not solved loses. */
-export const CONNECTIONS_WIN_MISTAKES = 1;
-export function connectionsResult(won: boolean, mistakes: number): PuzzleResult {
-  if (!won) return 0;
-  return mistakes <= CONNECTIONS_WIN_MISTAKES ? 1 : 0.5;
 }
 
 /** Higher or Lower (the day's run): a streak of 10 wins, 5 to 9 draws. */
