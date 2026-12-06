@@ -221,6 +221,19 @@ function botMove(puzzle: RescuePuzzle, state: DraftState, step: number): RescueM
   return a.passed ? RESCUE_PASS : Math.min(a.amount, Math.max(0, state.userBudget));
 }
 
+/**
+ * A try as a CPU of level `skill` would bid it from your side (an AI GM's try
+ * at the day's rescue): its moves, in its own seed so the CPU's draws never
+ * shift. Null if the draft can't be finished.
+ */
+export function rescueMovesAs(puzzle: RescuePuzzle, skill: CpuDifficulty, seed: string): RescueMove[] | null {
+  const done = playOut(puzzle, (state, step) => {
+    const a = withSeed(`${seed}:${step}`, () => cpuActionFor(flipPerspective(state), skill));
+    return a.passed ? RESCUE_PASS : Math.min(a.amount, Math.max(0, state.userBudget));
+  });
+  return done ? rescueMoves(done) : null;
+}
+
 /** The draft as the best CPU finishes it from your side (the check's winning line), or null if it can't. */
 export function rescueBestLine(puzzle: RescuePuzzle): DraftState | null {
   return playOut(puzzle, (s, step) => botMove(puzzle, s, step));
