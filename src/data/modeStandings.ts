@@ -20,7 +20,7 @@ export interface ModeLeaderRow {
   wins: number;
   losses: number;
   net_wins: number;
-  /** Gauntlet only: longest consecutive-win streak. */
+  /** Gauntlet only: longest consecutive-win streak (its stats show it, then the Gauntlet rating). */
   best_streak?: number;
   /** Modes with a column table (Playoff, Deficit): one cell per STAT_COLUMNS entry. */
   stats?: StatCell[];
@@ -56,12 +56,29 @@ async function fetchGauntletStreaks(): Promise<ModeLeaderRow[]> {
     .eq("mode", "gauntlet")
     .limit(20000);
   if (error) console.error("Gauntlet standings:", error.message);
-  const top = gauntletStreakBoard((games ?? []) as BoardGame[], new Date()).map((r) => ({
+  const board = gauntletStreakBoard((games ?? []) as BoardGame[], new Date());
+  // Ranked by best streak; each GM's Gauntlet rating is shown beside it.
+  const { data: ratings } = board.length
+    ? await supabase
+        .from("ratings")
+        .select("user_id, rating")
+        .eq("format", "solo-gauntlet")
+        .in(
+          "user_id",
+          board.map((r) => r.user_id),
+        )
+    : { data: [] };
+  const ratingOf = new Map((ratings ?? []).map((r) => [r.user_id as string, Math.round(r.rating as number)]));
+  const top = board.map((r) => ({
     user_id: r.user_id,
     wins: r.wins,
     losses: r.losses,
     net_wins: r.wins - r.losses,
     best_streak: r.rank[0],
+    stats: [
+      { text: `${r.rank[0]} 🔥`, empty: false, main: true },
+      { text: ratingOf.has(r.user_id) ? String(ratingOf.get(r.user_id)) : "–", empty: !ratingOf.has(r.user_id) },
+    ],
   }));
   return withProfiles(top);
 }

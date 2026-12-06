@@ -231,3 +231,44 @@ export function simulateSeries(
     winner: userWins > cpuWins ? "user" : "cpu",
   };
 }
+
+/**
+ * A series decided by team score alone (the Gauntlet: no upsets, so a perfect
+ * run can't be ended by luck). The higher team score (to a tenth, as shown)
+ * takes it; equal scores go to more chemistry, then to the user. The games
+ * are still played out for their scores, but the side the scores decided
+ * against never reaches four wins.
+ */
+export function simulateScoredSeries(
+  userRoster: Roster,
+  cpuRoster: Roster,
+  category: string | undefined,
+  streamPrefix: string,
+): SeriesResult {
+  const userChem = chemistryBoost(userRoster, category);
+  const cpuChem = chemistryBoost(cpuRoster, category);
+  const userStrength = teamStrength(userRoster) + userChem;
+  const cpuStrength = teamStrength(cpuRoster) + cpuChem;
+  const tenths = (x: number) => Math.round(x * 10);
+  const userTakesIt =
+    tenths(userStrength) !== tenths(cpuStrength)
+      ? tenths(userStrength) > tenths(cpuStrength)
+      : tenths(userChem) !== tenths(cpuChem)
+        ? tenths(userChem) > tenths(cpuChem)
+        : true;
+
+  const games: GameResult[] = [];
+  let userWins = 0;
+  let cpuWins = 0;
+  for (let game = 1; userWins < WINS_TO_TAKE_SERIES && cpuWins < WINS_TO_TAKE_SERIES; game++) {
+    let g = simulateGame(userStrength, cpuStrength, game, streamPrefix, GAUNTLET_NOISE_SCALE);
+    const loserWouldTakeIt = userTakesIt
+      ? !g.userWin && cpuWins === WINS_TO_TAKE_SERIES - 1
+      : g.userWin && userWins === WINS_TO_TAKE_SERIES - 1;
+    if (loserWouldTakeIt) g = { ...g, userScore: g.cpuScore, cpuScore: g.userScore, userWin: !g.userWin };
+    games.push(g);
+    if (g.userWin) userWins++;
+    else cpuWins++;
+  }
+  return { games, userWins, cpuWins, winner: userWins > cpuWins ? "user" : "cpu" };
+}

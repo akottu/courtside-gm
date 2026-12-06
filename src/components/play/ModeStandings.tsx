@@ -25,7 +25,10 @@ const STAT_COLUMNS: Record<string, { label: string; title: string }[]> = {
   ],
 };
 
-const GAUNTLET_COLUMNS = [{ label: "Streak", title: "Best streak" }];
+const GAUNTLET_COLUMNS = [
+  { label: "Streak", title: "Best streak" },
+  { label: "Rating", title: "Gauntlet rating" },
+];
 
 /** Every board has column names: its own, or Rating (Streak for Gauntlet). */
 const columnsFor = (modeId: string) =>
@@ -120,7 +123,7 @@ export default function ModeStandings({ modeId }: { modeId: string }) {
                               : "text-neutral-300"
                         }`}
                       >
-                        {cell.text}
+                        <IconText text={cell.text} />
                       </span>
                     ))
                   ) : mode.id === "gauntlet" && row.best_streak != null ? (

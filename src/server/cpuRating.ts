@@ -16,6 +16,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { CPU_TIER_IDS, normalizeDifficulty, type CpuDifficulty, type CpuTier } from "@/domain/cpu/cpu";
 import { dailyTheme } from "@/domain/progression/dailyThemes";
 import { DEFICIT_ELO_PER_DOLLAR } from "@/domain/modes/modes";
+import { SOLO_GAUNTLET_TIERS, soloGauntletRounds, soloGauntletTierIndex } from "@/domain/modes/soloGauntlet";
 import type { CpuRatingResult, RunSeries } from "@/domain/cpu/cpuRating";
 import { CPU_K, CPU_START_RATINGS, RATING_START, kFor, ratingChange } from "@/domain/pvp/rating";
 
@@ -178,6 +179,51 @@ export async function rateOldGames(db: SupabaseClient, limit = 40): Promise<stri
     if (await rateCpuGame(db, g.user_id, g.id, "starter", { moveCpu: false })) rated++;
   }
   return rated > 0 ? [`rated ${rated} older games`] : [];
+}
+
+/**
+ * Gauntlet rounds saved before Gauntlet was rated get rated after the fact, so
+ * every GM on its standings has a rating beside their streak. A saved round
+ * doesn't say which level it was against, so it's worked out from the GM's
+ * Gauntlet games in order (a win moves the run up a round, a loss starts a new
+ * run: src/domain/modes/soloGauntlet), and each round is rated against that
+ * level, oldest first. The CPU levels' own ratings aren't moved by old games.
+ */
+export async function rateOldGauntletRounds(db: SupabaseClient, limit = 40): Promise<string[]> {
+  const { data: waiting, error } = await db
+    .from("games")
+    .select("user_id")
+    .eq("mode", "gauntlet")
+    .is("cpu_tier", null)
+    .is("rating_change", null)
+    .lt("played_at", new Date(Date.now() - 60 * 60 * 1000).toISOString())
+    .order("played_at", { ascending: true })
+    .limit(limit);
+  if (error) return [`old Gauntlet rounds: ${error.message}`];
+  let rated = 0;
+  for (const userId of Array.from(new Set((waiting ?? []).map((g) => g.user_id as string)))) {
+    const { data: games } = await db
+      .from("games")
+      .select("id, user_won, cpu_tier, rating_change")
+      .eq("mode", "gauntlet")
+      .eq("user_id", userId)
+      .order("played_at", { ascending: true })
+      .limit(2000);
+    const all = (games ?? []) as {
+      id: string;
+      user_won: boolean;
+      cpu_tier: string | null;
+      rating_change: number | null;
+    }[];
+    const rounds = soloGauntletRounds(all);
+    for (let i = 0; i < all.length && rated < limit; i++) {
+      if (all[i].cpu_tier !== null || all[i].rating_change !== null) continue;
+      const tier = SOLO_GAUNTLET_TIERS[soloGauntletTierIndex(rounds[i])].difficulty;
+      if (await rateCpuGame(db, userId, all[i].id, tier, { moveCpu: false })) rated++;
+    }
+    if (rated >= limit) break;
+  }
+  return rated > 0 ? [`rated ${rated} older Gauntlet rounds`] : [];
 }
 
 /**

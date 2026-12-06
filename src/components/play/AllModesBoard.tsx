@@ -1,14 +1,18 @@
 "use client";
 
 import Avatar from "@/components/ui/Avatar";
-import { EmojiIcon } from "@/components/ui/Icon";
+import { EmojiIcon, IconText } from "@/components/ui/Icon";
 import { KIND_ORDER, type ModeInfo } from "@/domain/modes/catalog";
 import type { ModeLeaderRow } from "@/hooks/useModeStandings";
 import { useModeLeaders } from "@/hooks/useModeLeaders";
 
-/** A leader's number: his streak, or the board's first column (a rating, titles). */
-const leaderValue = (row: ModeLeaderRow) =>
-  row.best_streak != null ? `🔥 ${row.best_streak}` : (row.stats?.[0]?.text ?? `${row.net_wins}`);
+/** A leader's number: Gauntlet's best streak 🔥, Playoff Run's titles 🏆, otherwise the board's first column (a rating). */
+const leaderValue = (row: ModeLeaderRow, modeId: string) =>
+  row.best_streak != null
+    ? `${row.best_streak} 🔥`
+    : modeId === "playoff-run"
+      ? `${row.stats?.[0]?.text ?? 0} 🏆`
+      : (row.stats?.[0]?.text ?? `${row.net_wins}`);
 
 /** Who leads each mode the player could pick; tapping one picks it. */
 export default function AllModesBoard({ modes, onPick }: { modes: ModeInfo[]; onPick: (id: string) => void }) {
@@ -42,7 +46,7 @@ export default function AllModesBoard({ modes, onPick }: { modes: ModeInfo[]; on
                             <Avatar name={top.display_name} url={top.avatar_url} size={20} />
                             <span className="min-w-0 flex-1 truncate text-xs text-neutral-300">{top.display_name}</span>
                             <span className="shrink-0 font-mono text-xs font-bold text-brand-400">
-                              {leaderValue(top)}
+                              <IconText text={leaderValue(top, m.id)} />
                             </span>
                           </>
                         ) : (

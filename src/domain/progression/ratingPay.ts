@@ -1,6 +1,6 @@
 /**
  * Coins for being good: every hour, the top 5 GMs on each mode's board are
- * paid by place. Standard pays the most. Most modes rank by rating; Gauntlet
+ * paid by place, every mode and puzzle. Standard pays the most. Most rank by rating; Gauntlet
  * ranks by best streak and Playoff Run by titles (src/domain/progression/
  * modeBoards), and those boards are what's paid for those two modes.
  *
@@ -9,7 +9,7 @@
  * a rating nobody defends stops earning. AI GMs are on the boards like
  * anyone, and are paid like anyone.
  */
-import { PUZZLE_RATED_MODES, RATING_BOARDS, SOLO_RATED_MODES } from "@/domain/modes/modes";
+import { RATING_BOARDS } from "@/domain/modes/modes";
 
 export const RATING_PAY_PLACES = 5;
 export const RATING_BOARD_MIN_GAMES = 5;
@@ -22,12 +22,10 @@ export const RATING_HOURLY = {
 /** The coin ledger's source for these payments (not held to the daily coin cap). */
 export const RATING_PAY_SOURCE = "rating_hour";
 
-/** Playoff Run's board ranks by titles (PLAYOFF_RUNS_BOARD), and Gauntlet's by its streak, so their ratings
- *  aren't the ones paid. Puzzle ratings (Beat the Number's too) aren't paid: a puzzle's answer can be worked
- *  out in the browser, so a rating there earns no coins. */
+/** Every rating board is paid, puzzles and solo modes too, except the two paid by their own boards:
+ *  Playoff Run (titles, PLAYOFF_RUNS_BOARD) and Gauntlet (best streak), whose ratings are only shown. */
 export const RATING_PAY_FORMATS: string[] = RATING_BOARDS.map((b) => b.id).filter(
-  (id) =>
-    id !== "playoff-run" && !SOLO_RATED_MODES.some((m) => m.id === id) && !PUZZLE_RATED_MODES.some((m) => m.id === id),
+  (id) => id !== "playoff-run" && id !== "solo-gauntlet",
 );
 /** The boards that aren't ratings (src/domain/progression/modeBoards keeps their ids in step). */
 export const RANKED_PAY_BOARDS = ["gauntlet-streak", "playoff-runs"];

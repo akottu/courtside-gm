@@ -14,7 +14,7 @@ import { openModeFor } from "@/domain/progression/modeUnlocks";
 import { botShop } from "./botWardrobe";
 import { payRatingHour } from "./ratingPay";
 import { backpayBots } from "./botBackpay";
-import { rateOldGames } from "./cpuRating";
+import { rateOldGames, rateOldGauntletRounds } from "./cpuRating";
 import { payDailyDraft, payWeeklyChallenge } from "./leaderboardPayouts";
 import { payModeWeek } from "./modeWeek";
 import { botDue, botPlan, botRoll, botWindow, BOT_IDS, isBot, onlineBots } from "@/domain/pvp/bots";
@@ -352,6 +352,7 @@ export async function runBotTick(
   // 9. Older alternative-mode games that were saved before they were rated.
   await step("old games", async () => {
     log.push(...(await rateOldGames(db)));
+    log.push(...(await rateOldGauntletRounds(db)));
     return null;
   });
 

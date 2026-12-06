@@ -172,8 +172,8 @@ test(`a rating with too few games, or no game in ${RATING_ACTIVE_DAYS} days, or 
   const ids = await players(3);
   await rate(ids[0], "standard", 1900, new Date(at.getTime() - HOUR), RATING_BOARD_MIN_GAMES - 1);
   await rate(ids[1], "standard", 1900, new Date(at.getTime() - RATING_ACTIVE_DAYS * DAY - 60_000));
-  // Perfect Team's rating isn't paid (its answer can be worked out in the browser).
-  await rate(ids[2], "perfect-team", 1900, new Date(at.getTime() - HOUR));
+  // The solo Gauntlet's rating isn't paid: its board is the best streak (paid as gauntlet-streak).
+  await rate(ids[2], "solo-gauntlet", 1900, new Date(at.getTime() - HOUR));
   const before = await coinsOf(ids);
 
   await passAt(GET, at, ids);

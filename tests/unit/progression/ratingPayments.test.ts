@@ -76,8 +76,12 @@ test("a Playoff Run rating isn't paid: the run's title board is what pays, so no
   assert.deepEqual(ratingPayments([standing("playoff-run", 2500, RECENT, 10, "a")], NOW), []);
 });
 
-test("a Perfect Team puzzle rating isn't paid (a puzzle's answer can be worked out in the browser)", () => {
-  assert.deepEqual(ratingPayments([standing("perfect-team", 2500, RECENT, 10, "a")], NOW), []);
+test("the solo Gauntlet's rating isn't paid (its board is the best streak, paid as gauntlet-streak)", () => {
+  assert.deepEqual(ratingPayments([standing("solo-gauntlet", 2500, RECENT, 10, "a")], NOW), []);
+});
+
+test("a puzzle's board is paid like any other mode's", () => {
+  assert.equal(ratingPayments([standing("perfect-team", 2500, RECENT, 10, "a")], NOW).length, 1);
 });
 
 // ── Invalid input ────────────────────────────────────────────────────
