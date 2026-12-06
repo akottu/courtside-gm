@@ -24,8 +24,10 @@ const amountOf = (a: BidAction) => (a.passed ? -1 : a.amount);
 // ── Happy ───────────────────────────────────────────────────────────
 
 test("without X-Factor the CPU bids exactly what its brain decides, at the draft's own level", () => {
-  const s = freshDraft("caf-plain", { difficulty: "rookie" });
-  assert.notDeepEqual(brainBid(s, "rookie"), brainBid(s, "starter"), "the two levels differ here");
+  // The first of 20 seeded spots where the two levels bid differently.
+  const spots = Array.from({ length: 20 }, (_, k) => freshDraft(`caf-plain:${k}`, { difficulty: "rookie" }));
+  const s = spots.find((x) => JSON.stringify(brainBid(x, "rookie")) !== JSON.stringify(brainBid(x, "starter")));
+  assert.ok(s, "a spot where the two levels differ");
   assert.deepEqual(cpuActionFor(s), brainBid(s, "rookie"));
   assert.deepEqual(cpuActionFor(s, "starter"), brainBid(s, "starter"));
 });

@@ -8,7 +8,6 @@
  * The tax comes off the team score the series plays with (and the results
  * show), the same against the CPU, a friend or online.
  */
-import type { CpuDifficulty } from "@/domain/cpu/cpu";
 import type { DraftState } from "@/domain/draft/draft";
 import { STARTING_BUDGET, type Roster, type Side } from "@/domain/types";
 
@@ -38,33 +37,24 @@ export function luxuryTaxes(state: Pick<DraftState, "userRoster" | "cpuRoster">)
 }
 
 /**
- * How far past the soft cap each CPU level will go for a player worth it.
- * Beginners overspend; sharp levels stay close to the cap, where the tax is
- * still small. From CPU-vs-CPU drafts (scripts/cpu/luxury-tax-tune.ts, Legend
- * against Legend reaching $5): reaching $4 past the cap won 57%, $8 48%, $12
- * 42%, $16 31% and $25 12%, so a few dollars over pays and much more doesn't.
+ * How far past the soft cap a CPU will go for a player worth it, before it
+ * has learned better: from its sharpness (src/domain/cpu/cpuBrain skillAt),
+ * beginners overspend, sharp levels stay close to the cap. Each level's
+ * learned Luxury Tax strategy sets its own reach (Strategy.reach). In early
+ * CPU-vs-CPU drafts (Legend against Legend reaching $5), reaching $4 past the
+ * cap won 57%, $8 48%, $12 42%, $16 31% and $25 12%.
  */
-export const LUX_CPU_REACH: Record<CpuDifficulty, number> = {
-  rookie: 16,
-  pro: 12,
-  starter: 9,
-  "all-star": 7,
-  superstar: 6,
-  "hall-of-fame": 5,
-  legend: 4,
-  easy: 12,
-  medium: 9,
-  hard: 6,
-};
+export const LUX_REACH_SHARPEST = 4;
+export const LUX_REACH_LOOSEST = 16;
 
 /**
  * The draft as a CPU side sees its money: what's left under the soft cap
- * plus how far its level will reach past it (never more than it really has).
+ * plus how far it will reach past it (never more than it really has).
  * The CPU brain then bids as in any $25 draft.
  */
-export function luxuryView(state: DraftState, side: Side, difficulty: CpuDifficulty): DraftState {
+export function luxuryView(state: DraftState, side: Side, reach: number): DraftState {
   const roster = side === "cpu" ? state.cpuRoster : state.userRoster;
   const real = side === "cpu" ? state.cpuBudget : state.userBudget;
-  const seen = Math.max(0, Math.min(real, LUX_SOFT_CAP - spentOn(roster) + LUX_CPU_REACH[difficulty]));
+  const seen = Math.max(0, Math.min(real, LUX_SOFT_CAP - spentOn(roster) + reach));
   return side === "cpu" ? { ...state, cpuBudget: seen } : { ...state, userBudget: seen };
 }

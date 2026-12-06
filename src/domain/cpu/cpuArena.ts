@@ -2,16 +2,24 @@
  * The CPU arena: two CPU tiers draft against each other in a mode, on the
  * real engine, and we read off how likely each side's team is to win, with
  * the mode's own scoring and luck (src/domain/cpu/cpuBrain cpuWinChance).
- * scripts/cpu/cpu-elo.ts plays every pair of tiers this way and fits ratings;
- * scripts/cpu/cpu-tune.ts sets each tier's sharpness so the ratings land on
- * their targets (Rookie 300 … Legend 2100).
+ * scripts/cpu/learn-strategies.ts has each level learn its strategy here;
+ * scripts/cpu/cpu-elo.ts plays every pair of levels and fits their ratings.
  *
  * Each draft is deterministic for its seed, and the result is the exact
  * series win probability, not one random series, so the numbers settle with
  * far fewer games.
  */
 import { CPU_TIER_IDS, type CpuTier } from "./cpu";
-import { brainSealedList, cpuWinChance, setTestSkill, type BrainMode, type Skill } from "./cpuBrain";
+import {
+  brainHints,
+  brainSealedList,
+  cpuWinChance,
+  setTestSkill,
+  setTestStrategy,
+  type BrainMode,
+  type Skill,
+  type Strategy,
+} from "./cpuBrain";
 import {
   cpuActionFor,
   cpuNominationFor,
@@ -32,6 +40,7 @@ import { random, withSeed } from "@/domain/rng";
 import { withXFactor } from "@/domain/modes/xfactor";
 import { freshSteals } from "@/domain/modes/steal";
 import { warOpener, warOutcome } from "@/domain/modes/biddingWar";
+import { withHints } from "./mysteryBrain";
 
 export const ARENA_MODES = [
   "standard",
@@ -50,6 +59,7 @@ export const ARENA_MODES = [
   "package-deal",
   "falling-price",
   "downhill",
+  "mystery",
 ] as const satisfies readonly BrainMode[];
 export type ArenaMode = (typeof ARENA_MODES)[number];
 
@@ -60,16 +70,18 @@ const ARENA_POOLS = ["modern-day", "all-stars", "hall-of-fame", "espn-100", "fan
  * A player in the arena: a named tier (its sharpness comes from
  * src/domain/cpu/cpuTuning), or a test skill the tuner is trying out.
  */
-export type Contender = CpuTier | { skill: Skill; name: string };
+export type Contender = CpuTier | { skill: Skill; name: string; strategy?: Strategy };
 
 function play<T>(who: Contender, fn: (tier: CpuTier) => T): T {
   if (typeof who === "string") return fn(who);
   setTestSkill(who.skill);
+  setTestStrategy(who.strategy ?? null);
   try {
     // The tier name only seeds the CPU's private misjudgments.
     return fn("pro");
   } finally {
     setTestSkill(null);
+    setTestStrategy(null);
   }
 }
 
@@ -194,6 +206,24 @@ export function duel(mode: ArenaMode, a: Contender, b: Contender, seed: string):
   return s.phase === "done" ? 1 - cpuWinChance(s) : 0.5;
 }
 
+/** Mystery: both sides buy the hints they want on the player up (the "user" side on a flipped view). */
+function buyHints(s: DraftState, a: Contender, b: Contender): DraftState {
+  let next = withHints(
+    s,
+    "cpu",
+    play(b, (tier) => brainHints(s, tier)),
+  );
+  const flipped = flipPerspective(next);
+  next = flipPerspective(
+    withHints(
+      flipped,
+      "cpu",
+      play(a, (tier) => brainHints(flipped, tier)),
+    ),
+  );
+  return next;
+}
+
 /** The finished draft from one duel (for looking into what happened, and the bots' games). */
 export function duelDraft(mode: ArenaMode, a: Contender, b: Contender, seed: string, pool?: string): DraftState {
   return withSeed(seed, () => {
@@ -210,6 +240,8 @@ export function duelDraft(mode: ArenaMode, a: Contender, b: Contender, seed: str
           const pick = play(side === "user" ? a : b, (tier) => cpuNominationFor(view, tier));
           s = pick ? nominate(s, side, pick.id) : settle(s);
         } else if (s.phase === "bidding") {
+          // Mystery: each side buys its hints on the player up first, as a person would.
+          if (mode === "mystery") s = buyHints(s, a, b);
           s =
             mode === "falling-price"
               ? fallingRound(s, a, b, seed)

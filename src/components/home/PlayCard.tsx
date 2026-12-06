@@ -13,7 +13,7 @@ import { isValidPoolId } from "@/domain/players/pools";
 import { supabase } from "@/data/supabase";
 
 /** Runs that pick their own pools and CPUs each round. */
-const RUNS = new Set(["gauntlet", "playoff-run"]);
+const RUNS = new Set(["gauntlet", "playoff-run", "cinderella", "survivor"]);
 
 type Setup = Omit<LastSetup, "at">;
 

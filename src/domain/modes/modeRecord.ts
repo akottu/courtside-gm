@@ -28,6 +28,8 @@ export const SAVED_GAME_MODES = [
   "package-deal",
   "falling-price",
   "downhill",
+  "cinderella",
+  "survivor",
 ] as const;
 
 export type GameMode = (typeof SAVED_GAME_MODES)[number];

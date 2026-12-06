@@ -1,134 +1,154 @@
 /**
- * Sets each level's sharpness in src/domain/cpu/cpuTuning.ts from the rating-by-sharpness
- * curves scripts/cpu/cpu-tune.ts measured (scripts/cpu/tuning/<mode>.json).
+ * Writes what the self-play learners found into the game:
  *
- *   npx tsx scripts/cpu/cpu-tuning-apply.ts
+ * - src/domain/cpu/cpuStrategies.ts: each level's learned strategy in each
+ *   head-to-head mode (scripts/cpu/strategies/<mode>.json, from
+ *   learn-strategies.ts) and its list style in each sealed group mode
+ *   (scripts/cpu/strategies/sealed-<mode>.json, from sealed-learn.ts).
+ * - db/changes/<CHANGE>.sql: each level's rating in each mode, from the
+ *   ratings the levels earned playing each other with what they learned
+ *   (scripts/cpu/tuning/report.json, from cpu-elo.ts and the group and solo
+ *   fits). Every level's rating is set; its wins and losses are kept.
+ *
+ *   CHANGE=2026-12-06-3-cpu-calibration npx tsx scripts/cpu/cpu-tuning-apply.ts
  */
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { CPU_TIER_IDS } from "@/domain/cpu/cpu";
 
-const dir = "scripts/cpu/tuning";
-const TARGET: Record<string, number> = {
-  rookie: 300,
-  pro: 600,
-  starter: 900,
-  "all-star": 1200,
-  superstar: 1500,
-  "hall-of-fame": 1800,
-  legend: 2100,
-};
+const DIR = "scripts/cpu/strategies";
+const REPORT = "scripts/cpu/tuning/report.json";
+const CHANGE = process.env.CHANGE ?? "2026-12-06-3-cpu-calibration";
 
-/**
- * Each level's sharpness, read off the mode's rating-by-sharpness curve. When
- * even sharpness 0 rates above Rookie's 300, the mode has less room (more of
- * it is luck), so the seven levels are spread evenly over the room there is,
- * rather than several of them stuck at 0 and playing identically.
- */
-function sharpnessFor(grid: { sharpness: number; rating: number }[]): Record<string, number> {
-  const floor = grid[0].rating;
-  const top = TARGET.legend;
-  const goal = (t: string) =>
-    floor <= TARGET.rookie ? TARGET[t] : floor + ((TARGET[t] - TARGET.rookie) / (top - TARGET.rookie)) * (top - floor);
-  return Object.fromEntries(
-    CPU_TIER_IDS.map((t) => {
-      const g = goal(t);
-      if (t === "legend" || g >= grid[grid.length - 1].rating) return [t, 1];
-      if (g <= floor) return [t, 0];
-      let k = 0;
-      while (k < grid.length - 1 && !(grid[k].rating <= g && g < grid[k + 1].rating)) k++;
-      const span = grid[k + 1].rating - grid[k].rating;
-      const f = span > 0 ? (g - grid[k].rating) / span : 0;
-      const x = grid[k].sharpness + f * (grid[k + 1].sharpness - grid[k].sharpness);
-      return [t, Math.round(x * 1000) / 1000];
-    }),
-  );
+const key = (t: string) => (/^[a-z]+$/.test(t) ? t : `"${t}"`);
+const files = existsSync(DIR)
+  ? readdirSync(DIR)
+      .filter((f) => f.endsWith(".json"))
+      .sort()
+  : [];
+const drafts: string[] = [];
+const sealed: string[] = [];
+const group: string[] = [];
+for (const f of files) {
+  const data = JSON.parse(readFileSync(`${DIR}/${f}`, "utf8"));
+  if (f.startsWith("group-")) {
+    const rows = CPU_TIER_IDS.map((t) => `    ${key(t)}: ${JSON.stringify(data.strategies[t])},`);
+    // Tag Team's teams bid with the same round-by-round brain: they play what Playoff Run's levels learned.
+    for (const mode of data.mode === "playoff-run" ? ["playoff-run", "tag-team"] : [data.mode])
+      group.push(`  "${mode}": {\n${rows.join("\n")}\n  },`);
+  } else if (data.styles) {
+    const rows = CPU_TIER_IDS.map((t) => `    ${key(t)}: ${JSON.stringify(data.styles[t])},`);
+    sealed.push(`  "${data.mode}": {\n${rows.join("\n")}\n  },`);
+  } else {
+    const rows = CPU_TIER_IDS.map((t) => `    ${key(t)}: ${JSON.stringify(data.strategies[t])},`);
+    drafts.push(`  "${data.mode}": {\n${rows.join("\n")}\n  },`);
+  }
 }
 
-const modes = readdirSync(dir)
-  .filter((f) => f.endsWith(".json") && f !== "report.json")
-  .map(
-    (f) =>
-      JSON.parse(readFileSync(`${dir}/${f}`, "utf8")) as {
-        mode: string;
-        grid: { sharpness: number; rating: number }[];
-      },
-  )
-  .map((m) => ({ mode: m.mode, sharpness: sharpnessFor(m.grid) }))
-  .sort((a, b) => a.mode.localeCompare(b.mode));
-
-const table = (s: Record<string, number>) =>
-  `{ ${CPU_TIER_IDS.map((t) => `${t.includes("-") ? `"${t}"` : t}: ${s[t]}`).join(", ")} }`;
-
 writeFileSync(
-  "src/domain/cpu/cpuTuning.ts",
+  "src/domain/cpu/cpuStrategies.ts",
   `/**
- * How sharp each CPU level is in each mode, 0 (hopeless) to 1 (the brain at
- * its best): see src/domain/cpu/cpuBrain skillAt for what that means in habits.
- * Written by scripts/cpu/cpu-tuning-apply.ts from the CPU arena's results
- * (scripts/cpu/cpu-tune.ts), so each level plays as close to its target rating
- * (Rookie 300 … Legend 2100) as the mode allows.
+ * What each CPU level has learned works in each mode. Written by
+ * scripts/cpu/cpu-tuning-apply.ts from the self-play learners
+ * (scripts/cpu/learn-strategies.ts for the drafts, scripts/cpu/sealed-learn.ts
+ * for the sealed group lists); a mode with none plays Standard's.
  */
-import type { CpuTier } from "./cpu";
+import type { CpuTier, SealedStyle } from "./cpu";
+import type { Strategy } from "./cpuBrain";
+import type { GroupStrategy } from "./groupBrain";
 
-export type SkillTable = Record<CpuTier, number>;
+/** Each level's bidding strategy in each head-to-head mode (src/domain/cpu/cpuBrain Strategy). */
+export const CPU_STRATEGY: Record<string, Partial<Record<CpuTier, Strategy>>> = {
+${drafts.join("\n")}
+};
 
-export const CPU_SKILL: Record<string, SkillTable> = {
-${modes.map((m) => `  "${m.mode}": ${table(m.sharpness)},`).join("\n")}
+/** Each level's list style in each sealed group mode (src/domain/cpu/cpu sealedStyleFor). */
+export const SEALED_STRATEGY: Record<
+  string,
+  Partial<Record<CpuTier, Required<Pick<SealedStyle, "star" | "role" | "scale" | "passBelow">>>>
+> = {
+${sealed.join("\n")}
+};
+
+/** Each level's strategy in each round-by-round group mode (src/domain/cpu/groupBrain GroupStrategy). */
+export const GROUP_STRATEGY: Record<string, Partial<Record<CpuTier, GroupStrategy>>> = {
+${group.join("\n")}
 };
 `,
 );
-console.log(`wrote ${modes.length} modes`);
+console.log(
+  `wrote src/domain/cpu/cpuStrategies.ts (${drafts.length} draft modes, ${sealed.length} sealed modes, ${group.length} group modes)`,
+);
 
-// Where each level's rating starts in each mode: the arena's check
-// (scripts/cpu/cpu-elo.ts → report.json), so a mode whose weakest CPU can't get
-// down to its target starts that CPU where it really plays. Only CPU levels
-// that haven't played anyone yet are moved.
-const REPORT = `${dir}/report.json`;
-try {
-  const report = JSON.parse(readFileSync(REPORT, "utf8")) as Record<string, { rating: Record<string, number> }>;
-  // Smoothed so a level never starts below the one beneath it (the check is noisy).
-  const start = (r: Record<string, number>) => {
-    const blocks: { sum: number; n: number }[] = [];
-    for (const t of CPU_TIER_IDS) {
-      blocks.push({ sum: r[t], n: 1 });
-      while (
-        blocks.length > 1 &&
-        blocks[blocks.length - 2].sum / blocks[blocks.length - 2].n >
-          blocks[blocks.length - 1].sum / blocks[blocks.length - 1].n
-      ) {
-        const last = blocks.pop()!;
-        blocks[blocks.length - 1].sum += last.sum;
-        blocks[blocks.length - 1].n += last.n;
-      }
-    }
-    // Levels pooled to one value are spread 25 apart around it, in order.
-    return blocks.flatMap((b) =>
-      Array.from({ length: b.n }, (_, j) => Math.round(b.sum / b.n + 25 * (j - (b.n - 1) / 2))),
-    );
-  };
-  const rows = Object.entries(report).flatMap(([mode, r]) => {
-    const s = start(r.rating);
-    return CPU_TIER_IDS.map((t, i) => `  ('${mode}', '${t}', ${s[i]})`);
-  });
-  // Mystery plays like Standard (the CPU sees every rating).
-  if (report.standard) {
-    const s = start(report.standard.rating);
-    rows.push(...CPU_TIER_IDS.map((t, i) => `  ('mystery', '${t}', ${s[i]})`));
-  }
-  writeFileSync(
-    "db/seed/cpu-ratings-tuned.sql",
-    `-- Each CPU level's starting rating in each mode, from the CPU arena
--- (scripts/cpu/cpu-tuning-apply.ts). Run after db/seed/cpu-ratings.sql.
--- Only levels that haven't played anyone yet are moved. Safe to run again.
-update public.cpu_ratings c
-set rating = v.rating, updated_at = now()
-from (values
-${rows.join(",\n")}
-) as v(mode, tier, rating)
-where c.mode = v.mode and c.tier = v.tier and c.wins = 0 and c.losses = 0;
-`,
-  );
-  console.log(`wrote db/seed/cpu-ratings-tuned.sql (${rows.length} rows)`);
-} catch {
-  console.log("no report.json yet: run scripts/cpu/cpu-elo.ts first for starting ratings");
+if (!existsSync(REPORT)) {
+  console.log("no report.json yet: run the rating fits first");
+  process.exit(0);
 }
+const report = JSON.parse(readFileSync(REPORT, "utf8")) as Record<
+  string,
+  { rating: Record<string, number>; note?: string }
+>;
+/**
+ * A mode's ratings in level order. Where a level came out below the one under
+ * it (two levels within the fit's noise of each other), the two are pooled to
+ * their average and set 25 apart, so a higher level never starts lower.
+ */
+function inOrder(r: Record<string, number>): number[] {
+  const blocks: { sum: number; n: number }[] = [];
+  const mean = (b: { sum: number; n: number }) => b.sum / b.n;
+  for (const t of CPU_TIER_IDS) {
+    blocks.push({ sum: r[t], n: 1 });
+    while (blocks.length > 1 && mean(blocks[blocks.length - 2]) > mean(blocks[blocks.length - 1])) {
+      const last = blocks.pop()!;
+      blocks[blocks.length - 1].sum += last.sum;
+      blocks[blocks.length - 1].n += last.n;
+    }
+  }
+  return blocks.flatMap((b) => Array.from({ length: b.n }, (_, j) => Math.round(mean(b) + 25 * (j - (b.n - 1) / 2))));
+}
+
+// The fits written to their own files (CPU_REPORT=scripts/cpu/tuning/report-*.json) join the rest.
+for (const f of readdirSync("scripts/cpu/tuning").filter((x) => /^report-.+\.json$/.test(x)))
+  Object.assign(report, JSON.parse(readFileSync(`scripts/cpu/tuning/${f}`, "utf8")));
+const modes = Object.keys(report).sort();
+const rows = modes.flatMap((mode) => {
+  const r = inOrder(report[mode].rating);
+  return CPU_TIER_IDS.map((t, i) => `  ('${mode}', '${t}', ${r[i]})`);
+});
+writeFileSync(
+  `db/changes/${CHANGE}.sql`,
+  `-- Every CPU level's rating in every mode, from the levels playing each other
+-- with the strategies each learned by self-play (scripts/cpu/cpu-tuning-apply.ts:
+-- ${modes.length} modes). Each level's rating is set to what it earned there
+-- (Legend at 2100; in Cinderella and Survivor, which you play against one CPU
+-- at a time, rated against your side as in Standard). Where two levels came out
+-- within the fit's noise in the wrong order they're pooled, 25 apart. Wins and
+-- losses are kept; modes with no rows yet get them.
+--
+-- Run AFTER the deploy (the CPUs play the new strategies from the deploy on;
+-- until this runs they keep their old ratings). Safe to run again.
+
+begin;
+
+insert into public.cpu_ratings (mode, tier, rating)
+values
+${rows.join(",\n")}
+on conflict (mode, tier) do update set rating = excluded.rating, updated_at = now();
+
+commit;
+`,
+);
+console.log(`wrote db/changes/${CHANGE}.sql (${rows.length} rows)`);
+
+// A fresh database gets the same ratings (db/DESIGN.md: after seed/cpu-ratings.sql).
+writeFileSync(
+  "db/seed/cpu-ratings-tuned.sql",
+  `-- Each CPU level's rating in each mode, from the levels playing each other with
+-- the strategies each learned by self-play (scripts/cpu/cpu-tuning-apply.ts).
+-- Run after db/seed/cpu-ratings.sql. Safe to run again.
+insert into public.cpu_ratings (mode, tier, rating)
+values
+${rows.join(",\n")}
+on conflict (mode, tier) do update set rating = excluded.rating, updated_at = now();
+`,
+);
+console.log("wrote db/seed/cpu-ratings-tuned.sql");

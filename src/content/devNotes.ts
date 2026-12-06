@@ -22,15 +22,33 @@ export const DEV_NOTES: DevNote[] = [
   {
     id: "2026-12-06",
     range: "Dec 6 – 12, 2026",
-    headline: "Sealed List ends in a playoff.",
+    headline: "Two new solo runs, Cinderella and Survivor, and Sealed List ends in a playoff.",
     added: [
+      [
+        "Cinderella",
+        "You're the 16 seed: six rounds, each a fresh draft against a better CPU who always has $25. You start with $10 and every win adds $3. One loss and the run is over; win all six and you cut down the nets.",
+      ],
+      [
+        "Survivor",
+        "Draft one team and keep it alive. Every round brings a fresh CPU team, and every series you win, your best player retires: sign one of the run's free agents to take his place. How long can it last?",
+      ],
       [
         "Sealed List playoffs",
         "After everyone plays everyone, the top four play it off: 1st v 4th, 2nd v 3rd, then the final. The final's winner is the champion, and your place and rating count both the standings and the playoffs. Tap any playoff series to see its games.",
       ],
     ],
-    changed: [],
-    fixed: [],
+    changed: [
+      [
+        "Every CPU level learned its own game, mode by mode",
+        "The seven CPU levels are now seven different players. How well each plays is the same everywhere (a Rookie misjudges players and bids sloppily; a Legend sees clearly and looks ahead), but what each tries to do is its own in every mode: stars or depth, spending early or saving, how far past the cap in Luxury Tax, how it writes a sealed list. Each one learned that by playing the others thousands of times, and its rating is what it earned doing it, so a Rookie in Open Book and a Rookie in Bidding War are rated differently.",
+      ],
+    ],
+    fixed: [
+      [
+        "Mystery CPUs could tell who was coming up",
+        "Most CPU levels in Mystery could read the real rating of a player still to come. They now know only what you would.",
+      ],
+    ],
   },
   {
     id: "2026-11-29",

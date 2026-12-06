@@ -21,6 +21,8 @@ describe("games/savedModes", () => {
     "full-gm": true,
     gauntlet: true,
     "playoff-run": true,
+    cinderella: true,
+    survivor: true,
     mystery: true,
     deficit: true,
     nomination: true,

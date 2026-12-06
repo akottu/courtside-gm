@@ -70,11 +70,14 @@ export const cpuGames: Golden<{ seed: string; cat: string; policy: number }> = {
 // alone); close teams' series odds now follow the luck curve instead of ~0.54 for
 // the user (luckyStrengths; parts 1, 2 and 4 change with it alone). With both
 // reverted the old digests come back, so nothing else here moved. All games: 054b36cc…a79f754c.
+// Dec 6 2026: CPU calibration. Every level plays one skill ladder (CPU_LADDER, in
+// place of each mode's tuned sharpness) with its own learned strategy per mode
+// (cpuStrategies), so every CPU bid here can change; all four parts move.
 export const CPU_GAME_DIGESTS = [
-  "845bb0e6dadd576c15c1a8d72b10a1e067deced95d1fc13ee05c890303b504cf",
-  "f1d2c3fc1aa0f07010eab91176674c38c9a2589882a5ab111db0e5b9726f4a95",
-  "2cef7d818aa91061b58731c25a415299bb2e0f603b36bc3638da38a14dde3b62",
-  "8a62fd35b0b36d5ce11b0feffee4f6e041f3e0fefff59888fc0e33a6076621e0",
+  "b2a99145d907ec41ef92b0595717cde7b41bbde53c0cc5690f7ffc47d4c534ca",
+  "cd7ef45f85ea08fd67ad6486fd420d2cda19451cdd2134a5a991b7242d32bb92",
+  "c8387af39d7b00ca0d0cab46f80838eeb98b44e03b98154139212a855d23acf6",
+  "0ca480d72e96f00e1cb084ba1b3fef9cbabb656af587843b53d516bef045f88e",
 ];
 
 if (require.main === module) goldenMain(cpuGames, "games");

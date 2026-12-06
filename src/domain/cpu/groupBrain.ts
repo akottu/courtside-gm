@@ -19,6 +19,7 @@
 import { gauss, hash, normalQuantile, skillAt, sharpnessOf, stream, type Skill } from "./cpuBrain";
 import { chemistryBoost } from "@/domain/draft/chemistry";
 import { getCpuBid, normalizeDifficulty, type CpuDifficulty, type CpuTier } from "./cpu";
+import { GROUP_STRATEGY } from "./cpuStrategies";
 import {
   groupBidders,
   groupCurrentPlayer,
@@ -36,6 +37,38 @@ import type { Player, RosterEntry } from "@/domain/types";
 const GROUP_SPREAD = 9;
 
 const tierOf = (d: CpuDifficulty | undefined): CpuTier => normalizeDifficulty(d ?? "starter") as CpuTier;
+
+/**
+ * What a level has learned works in a round-by-round group draft
+ * (scripts/cpu/group-learn.ts): how much it bids overall, how much more on
+ * players above the pool's average (or less, for depth), and how many spots'
+ * worth of money it will put into one player before its last spot.
+ */
+export interface GroupStrategy {
+  greed: number;
+  star: number;
+  cap: number;
+}
+export const DEFAULT_GROUP_STRATEGY: GroupStrategy = { greed: 1, star: 0, cap: 2.2 };
+
+let testGroupStrategy: GroupStrategy | null = null;
+/** The group learner tries out a strategy on a seat until it's set back to null. */
+export function setTestGroupStrategy(strategy: GroupStrategy | null): void {
+  testGroupStrategy = strategy;
+}
+
+let lookAheadOn = true;
+/** The group learner turns the top levels' look-ahead off to try strategies quickly (their quick bid is what it shapes). */
+export function setGroupLookAhead(on: boolean): void {
+  lookAheadOn = on;
+}
+
+/** Which mode's learned strategies a round-by-round group draft plays: Tag Team's teams, else Playoff Run's. */
+const groupModeOf = (state: GroupState) => (state.teams ? "tag-team" : "playoff-run");
+
+export function groupStrategyFor(mode: string, tier: CpuTier): GroupStrategy {
+  return testGroupStrategy ?? GROUP_STRATEGY[mode]?.[tier] ?? DEFAULT_GROUP_STRATEGY;
+}
 const skillOf = (tier: CpuTier): Skill => skillAt(sharpnessOf("standard", tier));
 
 /** The draft as this CPU sees it: every rating off by its own fixed misjudgment. */
@@ -86,7 +119,12 @@ export function groupSeatValue(state: GroupState, seat: number): number {
  * spots' worth into one player until its last spot). The brain plays the
  * rest of the draft out with it, and the levels without look-ahead use it.
  */
-export function classicGroupBid(state: GroupState, seat: number, difficulty: CpuDifficulty): GroupAction {
+export function classicGroupBid(
+  state: GroupState,
+  seat: number,
+  difficulty: CpuDifficulty,
+  strat: GroupStrategy = DEFAULT_GROUP_STRATEGY,
+): GroupAction {
   const player = groupCurrentPlayer(state);
   if (!player) return { passed: true, amount: 0 };
   const bidders = groupBidders(state);
@@ -107,8 +145,10 @@ export function classicGroupBid(state: GroupState, seat: number, difficulty: Cpu
     difficulty,
   });
   if (d.passed) return { passed: true, amount: 0 };
-  const cap = slots <= 1 ? budget : Math.ceil((budget / slots) * 2.2);
-  return { passed: false, amount: Math.max(0, Math.min(d.amount, cap, budget)) };
+  const lean = Math.exp(strat.star * Math.max(-1, Math.min(1, (player.rating - poolAvgRating) / 10)));
+  const amount = Math.round(d.amount * strat.greed * lean);
+  const cap = slots <= 1 ? budget : Math.ceil((budget / slots) * strat.cap);
+  return { passed: false, amount: Math.max(0, Math.min(amount, cap, budget)) };
 }
 
 /** Everyone still drafting bids quickly until the draft is over; scored for `seat`. */
@@ -128,7 +168,7 @@ function rollout(start: GroupState, seat: number, rnd: () => number): number {
   return s.done ? groupSeatValue(s, seat) : 0.5;
 }
 
-function searchBid(state: GroupState, seat: number, samples: number, key: string): GroupAction {
+function searchBid(state: GroupState, seat: number, samples: number, key: string, strat: GroupStrategy): GroupAction {
   const rivals = groupBidders(state).filter((s) => s !== seat);
   const base = Object.fromEntries(rivals.map((r) => [r, classicGroupBid(state, r, "superstar")]));
   // Scenarios: every rival's bid, each a little off its quick estimate.
@@ -152,7 +192,7 @@ function searchBid(state: GroupState, seat: number, samples: number, key: string
     const top = Math.max(-1, ...Object.values(sc).map((a) => (a.passed ? -1 : a.amount)));
     if (top + 1 <= cap) amounts.add(top + 1);
   }
-  const quick = classicGroupBid(state, seat, "legend");
+  const quick = classicGroupBid(state, seat, "legend", strat);
   if (!quick.passed) amounts.add(Math.min(cap, quick.amount));
   const options: GroupAction[] = [
     { passed: true, amount: 0 },
@@ -193,15 +233,16 @@ export function groupBrainBid(state: GroupState, seat: number, difficulty?: CpuD
   const tier = tierOf(difficulty);
   const skill = skillOf(tier);
   const key = `group:${tier}:${seat}:${state.pool.map((p) => p.id).join(".")}`;
+  const strat = groupStrategyFor(groupModeOf(state), tier);
   const seen = perceive(state, skill.eye, key);
   const moment = `${key}:${state.history.length}:${player.id}`;
   // With seven rivals the look-ahead needs many imagined drafts to beat the
   // tested group bid, so only the top two levels use it (Legend with the most).
   // A bigger field (a 16-GM Playoff Run) makes each imagined draft longer, so it imagines fewer.
   const field = Math.min(1, (8 / state.seats.length) ** 1.5);
-  const lookAhead = Math.round((tier === "legend" ? 32 : tier === "hall-of-fame" ? 16 : 0) * field);
+  const lookAhead = lookAheadOn ? Math.round((tier === "legend" ? 32 : tier === "hall-of-fame" ? 16 : 0) * field) : 0;
   let action = withSeed(moment, () =>
-    lookAhead > 0 ? searchBid(seen, seat, lookAhead, moment) : classicGroupBid(seen, seat, tier),
+    lookAhead > 0 ? searchBid(seen, seat, lookAhead, moment, strat) : classicGroupBid(seen, seat, tier, strat),
   );
   if (!action.passed && skill.rush > 0) {
     const size = state.seats[seat].roster.length;
