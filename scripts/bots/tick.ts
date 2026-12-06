@@ -1,5 +1,5 @@
 /**
- * One pass of the bots (src/server/botTick), run by GitHub Actions every 10
+ * One pass of the bots (src/server/botTick), run by GitHub Actions every 20
  * minutes (.github/workflows/bots.yml) instead of on the site, so the bots'
  * work doesn't count against the site host's CPU allowance. It also plays the
  * day's scheduled games (what the database's 10-minute call used to ask for).

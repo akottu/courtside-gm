@@ -27,7 +27,7 @@ npm run test:e2e      # browser smoke test against a running app (BASE_URL, defa
 npm run test:journeys # browser journeys: starts the app on the local Supabase stack (supabase start first)
 ```
 
-CI (`.github/workflows/ci.yml`) runs lint, format check, typecheck, tests, build and the API tests on every push and PR, and the full browser journeys on PRs.
+CI (`.github/workflows/ci.yml`) runs lint, format check, typecheck, tests, build, the API tests and the browser journeys on pull requests (not again on the merge to main).
 
 ## What to run before pushing
 
@@ -66,10 +66,28 @@ Imports across folders use `@/…` (`@/` is `src/`); `../` imports are not allow
 - **API errors** are `{ error }` with a real HTTP status, via `HttpError` (`src/server/apiServer.ts`).
 - **Admin routes** use `requireAdmin()`; **cron routes** start with `cronAuthError()`.
 - **Every table has RLS.** Server-only tables get RLS with no policies. `SECURITY DEFINER` functions pin `search_path` and are revoked from `anon`/`authenticated` unless the browser needs them.
+- **No repeating work on Vercel** (crons, timers, database jobs calling the site): see "Free-plan limits" below.
 - **No silent failures:** no `.catch(() => {})` without a comment saying why it's safe.
 - **No `window.location.href` for internal navigation;** use `<Link>` / `router.push`.
 - **"Today" is Eastern time;** use `currentDay()` in `src/domain/progression/missions.ts` rather than a new date helper.
 - Constants for game numbers (`src/domain/types.ts`, `src/domain/progression/coins.ts`); no magic numbers in UI copy.
+
+## Free-plan limits (read before adding anything that runs on its own)
+
+Everything runs on free plans, and going over one takes the site down. On Dec 5, 2026 Vercel paused the site for a month: the bots ran on Vercel every 10 minutes and used 4h 14m of the Hobby plan's 4 hours of CPU per 30 days. Vercel's one-time grace period is used up, so a second pause means paying or waiting it out.
+
+- **Vercel (Hobby): 4 hours of function CPU per rolling 30 days, about 8 minutes a day.** Normal traffic uses about 5.
+  - No scheduled or repeating work on Vercel: no new `vercel.json` crons, no database job (`pg_cron`/`pg_net`) that calls the site, no browser code that pings an API on a timer. The existing crons (daily email, streak reminder, GM titles) are light; keep them that way.
+  - Heavy work (simulating games, bots, backfills, batch jobs) runs in GitHub Actions (`scripts/bots/`, `.github/workflows/bots.yml`), never in an API route.
+  - An API route does one player's request: read, check, write, answer. No loops over all players, no simulating many games.
+  - Prefer static pages (`○` in the build output) over pages rendered on every request (`ƒ`).
+  - After shipping anything that runs per request or on a schedule, check Vercel → Usage → Fluid Active CPU the next day.
+- **GitHub Actions: free (the repo is public).** Still keep CI lean: it runs on pull requests only, and the bots every 20 minutes. Run tests locally first (`npm run check`); CI is the backstop, not the test loop.
+- **Supabase (free): 500 MB database, 5 GB egress a month, 200 realtime connections.** The database is about 40 MB (Dec 2026); `games` is the biggest table.
+  - Bots are capped (`src/domain/pvp/botSchedule.ts`: games per day and per pass). Don't raise the caps without checking database growth.
+  - Select only the columns you need; no unbounded `select *` on `games`, `coin_awards` or `funnel_events`.
+  - Supabase access from Claude sessions is read-only (`select` only); the owner runs SQL changes.
+- **Bots: few and quick.** A pass does a handful of games and returns; anything new the bots do goes through the same caps.
 
 ## Words
 
