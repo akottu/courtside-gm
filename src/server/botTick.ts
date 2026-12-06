@@ -43,6 +43,7 @@ import {
 import type { GameModeId } from "@/domain/modes/modes";
 import { HOSTABLE_POLL_MODES, pollDay, pollFor, type PollMode } from "@/domain/progression/dailyPoll";
 import { botPlayPuzzle } from "./perfectPuzzles";
+import { botPlayDailies } from "./botDailies";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 /** The modes bots open games in, to get people playing them. (Not Mystery: they'd see the hidden players.) */
@@ -65,6 +66,9 @@ const BOT_RICH = 2_500;
 /** The window (minutes after midnight, Eastern) in which each online bot plays its Mode of the Week try. */
 const BOT_MODE_WEEK_FROM = 9 * 60;
 const BOT_MODE_WEEK_TO = 21 * 60;
+/** The window (minutes past midnight Eastern) in which each bot plays its daily rounds. */
+const BOT_DAILIES_FROM = 8 * 60;
+const BOT_DAILIES_TO = 22 * 60;
 
 export async function runBotTick(
   db: SupabaseClient,
@@ -347,6 +351,23 @@ export async function runBotTick(
       await step(`${bot.name} mode of the week`, async () => {
         const did = await botPlayModeWeek(db, bot, new Date(now));
         if (did) log.push(did);
+        return null;
+      });
+    }
+  }
+
+  // 8e. The daily rounds: each online bot plays today's Daily Draft, this
+  //     week's Weekly Challenge and the three daily puzzles once, at its own
+  //     time of day (between BOT_DAILIES_FROM and BOT_DAILIES_TO Eastern), so
+  //     the boards fill through the day rather than at the nightly backfill.
+  if (opts.schedule) {
+    for (const bot of online) {
+      if (Date.now() - began > PASS_BUDGET_MS) break;
+      const at =
+        BOT_DAILIES_FROM + Math.floor(botRoll(bot.id, "dailies", clock.day) * (BOT_DAILIES_TO - BOT_DAILIES_FROM));
+      if (clock.minutes < at) continue;
+      await step(`${bot.name} dailies`, async () => {
+        log.push(...(await botPlayDailies(db, bot, new Date(now))));
         return null;
       });
     }
