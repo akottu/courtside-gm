@@ -103,14 +103,16 @@ export default function NewGame() {
 
   return (
     <div className="flex flex-col gap-6">
-      {opponent === "online" && (
-        <>
-          <PendingChallenges />
-          <YourGames scope="all" hideWhenEmpty />
-        </>
-      )}
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px]">
-        <div className="flex min-w-0 flex-col gap-6">
+      {/* Wide: the steps on the left; your games (Online), then settings and standings on the
+          right, those two staying in view. A phone: your games first, then the steps. */}
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px] lg:grid-rows-[auto_1fr]">
+        {opponent === "online" && (
+          <div className="flex min-w-0 flex-col gap-6 empty:hidden lg:col-start-2 lg:row-start-1">
+            <PendingChallenges />
+            <YourGames scope="all" hideWhenEmpty />
+          </div>
+        )}
+        <div className="flex min-w-0 flex-col gap-6 lg:col-start-1 lg:row-span-2 lg:row-start-1">
           <Step n={1} title="Play against">
             <OpponentPicker
               value={opponent}
@@ -140,7 +142,11 @@ export default function NewGame() {
           {opponent === "online" && <OpenGames />}
         </div>
 
-        <div className="flex min-w-0 flex-col gap-6 lg:sticky lg:top-4 lg:self-start">
+        <div
+          className={`flex min-w-0 flex-col gap-6 lg:sticky lg:top-4 lg:col-start-2 lg:self-start ${
+            opponent === "online" ? "lg:row-start-2" : "lg:row-span-2 lg:row-start-1"
+          }`}
+        >
           <Step n={3} title="Settings">
             <div className="flex flex-col gap-3 rounded-2xl border border-neutral-800 bg-surface p-4">
               <p className="flex items-center gap-2 text-lg font-extrabold text-white">
