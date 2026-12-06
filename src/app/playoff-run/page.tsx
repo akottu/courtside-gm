@@ -61,26 +61,33 @@ export default function PlayoffRunPage() {
 }
 
 /**
- * Playoff Run: an 8-GM draft — you and 7 CPU GMs bidding on one shared pool
- * of 40 players — then every team is seeded by rating into an 8-team bracket
+ * Playoff Run: a 16-GM draft — you and 15 CPU GMs bidding on one shared pool
+ * of 80 players — then every team is seeded by rating into a 16-team bracket
  * of 7-game series. Runs on the group draft engine (src/domain/pvp/groupDraft): the
  * highest bid wins, ties and double passes go by waiver priority, and once
  * one GM is the only one still drafting they get the rest free.
  */
 const ME = 0;
-const SEATS = 8;
-const ROUND_NAMES = ["Quarterfinals", "Semifinals", "Finals"] as const;
+const SEATS = 16;
+const ROUND_NAMES = ["Round of 16", "Quarterfinals", "Semifinals", "Finals"] as const;
 const REVEAL_MS = 1900;
-/** The seven CPU GMs, weakest to toughest. */
+/** The fifteen CPU GMs, weakest to toughest: two at each level, and a third Legend. */
 const CPU_GMS: { name: string; difficulty: CpuDifficulty }[] = [
-  // One of each CPU level, Rookie through Legend.
   { name: "Rivera", difficulty: "rookie" },
+  { name: "Mbeki", difficulty: "rookie" },
   { name: "Okafor", difficulty: "pro" },
+  { name: "Halvorsen", difficulty: "pro" },
   { name: "Lindqvist", difficulty: "starter" },
+  { name: "Moreau", difficulty: "starter" },
   { name: "Brooks", difficulty: "all-star" },
+  { name: "Castellanos", difficulty: "all-star" },
   { name: "Tanaka", difficulty: "superstar" },
+  { name: "Novak", difficulty: "superstar" },
   { name: "Delgado", difficulty: "hall-of-fame" },
+  { name: "Achebe", difficulty: "hall-of-fame" },
   { name: "Whitfield", difficulty: "legend" },
+  { name: "Kowalski", difficulty: "legend" },
+  { name: "Sato", difficulty: "legend" },
 ];
 
 /** Puts every won-but-unplaced player in his least-penalty slot, for every GM. */
@@ -251,7 +258,7 @@ function RoundReveal({ h, state }: { h: GroupHistoryEntry; state: GroupState }) 
 const GROUP_GRID =
   "grid grid-cols-[1.5rem_1.75rem_minmax(0,1fr)_2.75rem_5.5rem] items-center gap-1.5 sm:grid-cols-[1.75rem_2rem_minmax(0,1fr)_3.25rem_3.75rem_8.5rem] sm:gap-2";
 
-/** Every pick of the 8-GM draft so far, latest first. */
+/** Every pick of the 16-GM draft so far, latest first. */
 function GroupHistory({ state, defaultOpen = true }: { state: GroupState; defaultOpen?: boolean }) {
   const [open, setOpen] = useState(defaultOpen);
   if (state.history.length === 0) return null;
@@ -488,7 +495,7 @@ function PlayoffRunInner() {
               </p>
             </div>
             <div className="flex flex-col items-end">
-              <span className="text-xs text-neutral-500">7 CPU GMs</span>
+              <span className="text-xs text-neutral-500">{CPU_GMS.length} CPU GMs</span>
               <span className="font-mono text-lg font-bold text-brand-400">${richest}</span>
               <span className="text-2xs text-neutral-500">richest rival</span>
             </div>

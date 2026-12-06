@@ -255,7 +255,8 @@ export async function ratePlayoffRun(
   run: RunSeries[],
 ): Promise<CpuRatingResult | null> {
   const format = "playoff-run";
-  if (run.length === 0 || run.length > 3) return null;
+  // Up to four series: a 16-team bracket (src/app/playoff-run).
+  if (run.length === 0 || run.length > 4) return null;
   if (!run.every((r) => (CPU_TIER_IDS as readonly string[]).includes(r.tier) && typeof r.won === "boolean"))
     return null;
   // Every series but the last was won (that's how you got to the next one).

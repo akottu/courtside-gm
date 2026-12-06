@@ -197,7 +197,9 @@ export function groupBrainBid(state: GroupState, seat: number, difficulty?: CpuD
   const moment = `${key}:${state.history.length}:${player.id}`;
   // With seven rivals the look-ahead needs many imagined drafts to beat the
   // tested group bid, so only the top two levels use it (Legend with the most).
-  const lookAhead = tier === "legend" ? 32 : tier === "hall-of-fame" ? 16 : 0;
+  // A bigger field (a 16-GM Playoff Run) makes each imagined draft longer, so it imagines fewer.
+  const field = Math.min(1, (8 / state.seats.length) ** 1.5);
+  const lookAhead = Math.round((tier === "legend" ? 32 : tier === "hall-of-fame" ? 16 : 0) * field);
   let action = withSeed(moment, () =>
     lookAhead > 0 ? searchBid(seen, seat, lookAhead, moment) : classicGroupBid(seen, seat, tier),
   );

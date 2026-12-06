@@ -150,3 +150,12 @@ test("the same finished teams under the same seed play the same bracket", () => 
 
   assert.deepEqual(a, b);
 });
+
+test("sixteen GMs play a 16-team bracket: four rounds, round-of-16 losers 9th", () => {
+  const r = bracket("sixteen", 16);
+  assert.equal(r.rounds.length, 4);
+  assert.equal(r.rounds[0].length, 8);
+  assert.equal(r.place[r.champion], 1);
+  assert.equal(r.place.filter((p) => p === 9).length, 8);
+  assert.equal(r.place.filter((p) => p === 5).length, 4);
+});
