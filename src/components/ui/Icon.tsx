@@ -1,12 +1,15 @@
-import { ICON_PATHS, type IconName } from "./iconPaths";
+import type { IconName } from "./iconPaths";
+import { ICON_SPRITE } from "./iconSprite";
 import { iconForEmoji } from "./emojiIcons";
 
 export type { IconName };
 
 /**
- * A Material Symbol (Outlined, weight 700) as inline SVG. It's 1em square and
- * takes the text colour, so it drops in wherever an emoji sat in a line of
- * text; size and colour it with text classes.
+ * A Material Symbol (Outlined, weight 700) as SVG. It's 1em square and takes
+ * the text colour, so it drops in wherever an emoji sat in a line of text;
+ * size and colour it with text classes. The shapes come from one cached sprite
+ * file (public/icons, scripts/data/build-icon-sprite.ts), not from the page's
+ * JavaScript.
  */
 export default function Icon({
   name,
@@ -20,8 +23,8 @@ export default function Icon({
   style?: React.CSSProperties;
 }) {
   return (
+    // No viewBox here: each symbol in the sprite carries its own, and fills this 1em box.
     <svg
-      viewBox="0 -960 960 960"
       width="1em"
       height="1em"
       fill="currentColor"
@@ -31,7 +34,7 @@ export default function Icon({
       aria-hidden={title ? undefined : true}
     >
       {title && <title>{title}</title>}
-      <path d={ICON_PATHS[name]} />
+      <use href={`${ICON_SPRITE}#${name}`} />
     </svg>
   );
 }

@@ -15,6 +15,13 @@ const nextConfig = {
       // /survival shows the Gauntlet page in place (see rewrites; a redirect back would loop).
     ];
   },
+  async headers() {
+    return [
+      // The icon sprite's name carries its content hash (scripts/data/build-icon-sprite.ts),
+      // so browsers and the CDN can keep it for good.
+      { source: "/icons/:file*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
+    ];
+  },
   async rewrites() {
     return [{ source: "/survival", destination: "/gauntlet" }];
   },

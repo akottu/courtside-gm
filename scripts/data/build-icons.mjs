@@ -8,6 +8,8 @@
  *   node scripts/data/build-icons.mjs package/outlined
  *
  * (The package is ~8,000 icons, so it isn't a project dependency.)
+ *
+ * Then rebuild the sprite the pages load: npx tsx scripts/data/build-icon-sprite.ts
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
