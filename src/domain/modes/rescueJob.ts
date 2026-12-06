@@ -29,7 +29,7 @@ import { random, withSeed } from "@/domain/rng";
 import { simulateSeries, teamStrength, type SeriesResult } from "@/domain/simulation/simulation";
 import { ROSTER_SIZE, STARTING_BUDGET, type Player, type Roster } from "@/domain/types";
 import { isDailyPuzzleId } from "./puzzleIds";
-import { playerDirectory } from "./startingGrid";
+import { playerDirectory } from "@/domain/players/directory";
 
 /** Players in the whole draft: the ones already signed and the ones still to come. */
 export const RESCUE_PLAYERS = ROSTER_SIZE * 2;

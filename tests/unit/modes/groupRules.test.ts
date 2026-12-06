@@ -10,12 +10,18 @@ import { TAG_TEAM_BUDGET } from "@/domain/pvp/tagTeam";
 
 // ── Happy ────────────────────────────────────────────────────────────
 
-test("Sealed List's lists settle the draft by the highest bid, then everyone plays everyone", () => {
+test("Sealed List's lists settle the draft by the highest bid, everyone plays everyone, then the playoffs", () => {
   const steps = groupRules("sealed-list");
   assert.ok(steps);
   assert.deepEqual(
     steps.map((s) => s.title),
-    ["Everyone gets the same pool", "Hand in your list", "The lists settle the draft", "Everyone plays everyone"],
+    [
+      "Everyone gets the same pool",
+      "Hand in your list",
+      "The lists settle the draft",
+      "Everyone plays everyone",
+      "Then the playoffs",
+    ],
   );
   assert.match(steps[0].text, new RegExp(`\\$${STARTING_BUDGET} each`));
 });

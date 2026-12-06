@@ -17,7 +17,7 @@ import { random, withSeed } from "@/domain/rng";
 import { simulateSeries, type SeriesResult } from "@/domain/simulation/simulation";
 import type { Player, Roster } from "@/domain/types";
 import { lineup } from "./packageDeal";
-import { playerDirectory } from "./startingGrid";
+import { playerDirectory } from "@/domain/players/directory";
 import { dailyPuzzleId, isPuzzleId, practicePuzzleId } from "./puzzleIds";
 import { costOf, perfectRoster, perfectScore, pricePool, type PricedPlayer } from "./perfectTeam";
 

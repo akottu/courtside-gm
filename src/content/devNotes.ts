@@ -20,6 +20,19 @@ export interface DevNote {
 
 export const DEV_NOTES: DevNote[] = [
   {
+    id: "2026-12-06",
+    range: "Dec 6 – 12, 2026",
+    headline: "Sealed List ends in a playoff.",
+    added: [
+      [
+        "Sealed List playoffs",
+        "After everyone plays everyone, the top four play it off: 1st v 4th, 2nd v 3rd, then the final. The final's winner is the champion, and your place and rating count both the standings and the playoffs. Tap any playoff series to see its games.",
+      ],
+    ],
+    changed: [],
+    fixed: [],
+  },
+  {
     id: "2026-11-29",
     range: "Nov 29 – Dec 5, 2026",
     headline: "Coins every hour for the top rated, Standard pays double, and livelier AI GMs.",
