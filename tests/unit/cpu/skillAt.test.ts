@@ -4,11 +4,12 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { skillAt } from "@/domain/cpu/cpuBrain";
+import { LUX_REACH_SHARPEST } from "@/domain/modes/luxuryTax";
 
 // ── Happy ───────────────────────────────────────────────────────────
 
 test("at full sharpness it judges players exactly, bids exactly, looks ahead the most and never rushes", () => {
-  assert.deepEqual(skillAt(1), { eye: 0, waste: 0, samples: 16, rush: 0 });
+  assert.deepEqual(skillAt(1), { eye: 0, waste: 0, samples: 16, rush: 0, reach: LUX_REACH_SHARPEST });
 });
 
 test("from 0.35 up it looks ahead, with more imagined bids the sharper it is", () => {

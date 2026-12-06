@@ -1,0 +1,900 @@
+{
+  "mode": "sunk-cost",
+  "ladder": {
+    "rookie": 0,
+    "pro": 0.25,
+    "starter": 0.45,
+    "all-star": 0.6,
+    "superstar": 0.75,
+    "hall-of-fame": 0.88,
+    "legend": 1
+  },
+  "rounds": 17,
+  "drafts": 8,
+  "strategies": {
+    "rookie": {
+      "star": 0.017,
+      "pace": -0.456,
+      "greed": 0.404,
+      "plan": true,
+      "guess": 0.977
+    },
+    "pro": {
+      "star": -0.903,
+      "pace": 0.244,
+      "greed": 0.548,
+      "plan": true,
+      "guess": 0.314
+    },
+    "starter": {
+      "star": 0.226,
+      "pace": 0.709,
+      "greed": 1.25,
+      "plan": false,
+      "guess": 0.38
+    },
+    "all-star": {
+      "star": 0.715,
+      "pace": -0.168,
+      "greed": 0.881,
+      "plan": true,
+      "guess": 0.487
+    },
+    "superstar": {
+      "star": 0.715,
+      "pace": -0.168,
+      "greed": 0.881,
+      "plan": true,
+      "guess": 0.487
+    },
+    "hall-of-fame": {
+      "star": -0.903,
+      "pace": 0.244,
+      "greed": 0.548,
+      "plan": true,
+      "guess": 0.314
+    },
+    "legend": {
+      "star": 0.715,
+      "pace": -0.168,
+      "greed": 0.881,
+      "plan": true,
+      "guess": 0.487
+    }
+  },
+  "history": [
+    {
+      "round": 0,
+      "tier": "rookie",
+      "before": 0.143,
+      "after": 0.142,
+      "kept": false
+    },
+    {
+      "round": 0,
+      "tier": "pro",
+      "before": 0.27,
+      "after": 0.349,
+      "kept": true
+    },
+    {
+      "round": 0,
+      "tier": "starter",
+      "before": 0.375,
+      "after": 0.397,
+      "kept": true
+    },
+    {
+      "round": 0,
+      "tier": "all-star",
+      "before": 0.46,
+      "after": 0.561,
+      "kept": true
+    },
+    {
+      "round": 0,
+      "tier": "superstar",
+      "before": 0.613,
+      "after": 0.682,
+      "kept": true
+    },
+    {
+      "round": 0,
+      "tier": "hall-of-fame",
+      "before": 0.68,
+      "after": 0.663,
+      "kept": false
+    },
+    {
+      "round": 0,
+      "tier": "legend",
+      "before": 0.731,
+      "after": 0.739,
+      "kept": true
+    },
+    {
+      "round": 1,
+      "tier": "rookie",
+      "before": 0.179,
+      "after": 0.182,
+      "kept": true
+    },
+    {
+      "round": 1,
+      "tier": "pro",
+      "before": 0.355,
+      "after": 0.288,
+      "kept": false
+    },
+    {
+      "round": 1,
+      "tier": "starter",
+      "before": 0.391,
+      "after": 0.466,
+      "kept": true
+    },
+    {
+      "round": 1,
+      "tier": "all-star",
+      "before": 0.55,
+      "after": 0.507,
+      "kept": false
+    },
+    {
+      "round": 1,
+      "tier": "superstar",
+      "before": 0.696,
+      "after": 0.624,
+      "kept": false
+    },
+    {
+      "round": 1,
+      "tier": "hall-of-fame",
+      "before": 0.687,
+      "after": 0.602,
+      "kept": false
+    },
+    {
+      "round": 1,
+      "tier": "legend",
+      "before": 0.711,
+      "after": 0.7,
+      "kept": false
+    },
+    {
+      "round": 2,
+      "tier": "rookie",
+      "before": 0.136,
+      "after": 0.133,
+      "kept": false
+    },
+    {
+      "round": 2,
+      "tier": "pro",
+      "before": 0.256,
+      "after": 0.254,
+      "kept": false
+    },
+    {
+      "round": 2,
+      "tier": "starter",
+      "before": 0.365,
+      "after": 0.463,
+      "kept": true
+    },
+    {
+      "round": 2,
+      "tier": "all-star",
+      "before": 0.543,
+      "after": 0.562,
+      "kept": true
+    },
+    {
+      "round": 2,
+      "tier": "superstar",
+      "before": 0.714,
+      "after": 0.658,
+      "kept": false
+    },
+    {
+      "round": 2,
+      "tier": "hall-of-fame",
+      "before": 0.663,
+      "after": 0.561,
+      "kept": false
+    },
+    {
+      "round": 2,
+      "tier": "legend",
+      "before": 0.659,
+      "after": 0.719,
+      "kept": true
+    },
+    {
+      "round": 3,
+      "tier": "rookie",
+      "before": 0.097,
+      "after": 0.094,
+      "kept": false
+    },
+    {
+      "round": 3,
+      "tier": "pro",
+      "before": 0.372,
+      "after": 0.377,
+      "kept": true
+    },
+    {
+      "round": 3,
+      "tier": "starter",
+      "before": 0.435,
+      "after": 0.426,
+      "kept": false
+    },
+    {
+      "round": 3,
+      "tier": "all-star",
+      "before": 0.544,
+      "after": 0.544,
+      "kept": true
+    },
+    {
+      "round": 3,
+      "tier": "superstar",
+      "before": 0.706,
+      "after": 0.649,
+      "kept": false
+    },
+    {
+      "round": 3,
+      "tier": "hall-of-fame",
+      "before": 0.71,
+      "after": 0.771,
+      "kept": true
+    },
+    {
+      "round": 3,
+      "tier": "legend",
+      "before": 0.653,
+      "after": 0.707,
+      "kept": true
+    },
+    {
+      "round": 4,
+      "tier": "rookie",
+      "before": 0.149,
+      "after": 0.157,
+      "kept": true
+    },
+    {
+      "round": 4,
+      "tier": "pro",
+      "before": 0.245,
+      "after": 0.235,
+      "kept": false
+    },
+    {
+      "round": 4,
+      "tier": "starter",
+      "before": 0.404,
+      "after": 0.421,
+      "kept": true
+    },
+    {
+      "round": 4,
+      "tier": "all-star",
+      "before": 0.561,
+      "after": 0.568,
+      "kept": true
+    },
+    {
+      "round": 4,
+      "tier": "superstar",
+      "before": 0.75,
+      "after": 0.727,
+      "kept": false
+    },
+    {
+      "round": 4,
+      "tier": "hall-of-fame",
+      "before": 0.71,
+      "after": 0.643,
+      "kept": false
+    },
+    {
+      "round": 4,
+      "tier": "legend",
+      "before": 0.712,
+      "after": 0.658,
+      "kept": false
+    },
+    {
+      "round": 5,
+      "tier": "rookie",
+      "before": 0.174,
+      "after": 0.183,
+      "kept": true
+    },
+    {
+      "round": 5,
+      "tier": "pro",
+      "before": 0.32,
+      "after": 0.278,
+      "kept": false
+    },
+    {
+      "round": 5,
+      "tier": "starter",
+      "before": 0.423,
+      "after": 0.49,
+      "kept": true
+    },
+    {
+      "round": 5,
+      "tier": "all-star",
+      "before": 0.547,
+      "after": 0.548,
+      "kept": true
+    },
+    {
+      "round": 5,
+      "tier": "superstar",
+      "before": 0.62,
+      "after": 0.618,
+      "kept": false
+    },
+    {
+      "round": 5,
+      "tier": "hall-of-fame",
+      "before": 0.727,
+      "after": 0.654,
+      "kept": false
+    },
+    {
+      "round": 5,
+      "tier": "legend",
+      "before": 0.673,
+      "after": 0.714,
+      "kept": true
+    },
+    {
+      "round": 6,
+      "tier": "rookie",
+      "before": 0.172,
+      "after": 0.2,
+      "kept": true
+    },
+    {
+      "round": 6,
+      "tier": "pro",
+      "before": 0.25,
+      "after": 0.191,
+      "kept": false
+    },
+    {
+      "round": 6,
+      "tier": "starter",
+      "before": 0.389,
+      "after": 0.423,
+      "kept": true
+    },
+    {
+      "round": 6,
+      "tier": "all-star",
+      "before": 0.604,
+      "after": 0.528,
+      "kept": false
+    },
+    {
+      "round": 6,
+      "tier": "superstar",
+      "before": 0.613,
+      "after": 0.685,
+      "kept": true
+    },
+    {
+      "round": 6,
+      "tier": "hall-of-fame",
+      "before": 0.773,
+      "after": 0.714,
+      "kept": false
+    },
+    {
+      "round": 6,
+      "tier": "legend",
+      "before": 0.637,
+      "after": 0.656,
+      "kept": true
+    },
+    {
+      "round": 7,
+      "tier": "rookie",
+      "before": 0.16,
+      "after": 0.169,
+      "kept": true
+    },
+    {
+      "round": 7,
+      "tier": "pro",
+      "before": 0.239,
+      "after": 0.254,
+      "kept": true
+    },
+    {
+      "round": 7,
+      "tier": "starter",
+      "before": 0.452,
+      "after": 0.472,
+      "kept": true
+    },
+    {
+      "round": 7,
+      "tier": "all-star",
+      "before": 0.569,
+      "after": 0.488,
+      "kept": false
+    },
+    {
+      "round": 7,
+      "tier": "superstar",
+      "before": 0.666,
+      "after": 0.675,
+      "kept": true
+    },
+    {
+      "round": 7,
+      "tier": "hall-of-fame",
+      "before": 0.709,
+      "after": 0.763,
+      "kept": true
+    },
+    {
+      "round": 7,
+      "tier": "legend",
+      "before": 0.67,
+      "after": 0.674,
+      "kept": true
+    },
+    {
+      "round": 8,
+      "tier": "rookie",
+      "before": 0.147,
+      "after": 0.147,
+      "kept": true
+    },
+    {
+      "round": 8,
+      "tier": "pro",
+      "before": 0.231,
+      "after": 0.282,
+      "kept": true
+    },
+    {
+      "round": 8,
+      "tier": "starter",
+      "before": 0.424,
+      "after": 0.358,
+      "kept": false
+    },
+    {
+      "round": 8,
+      "tier": "all-star",
+      "before": 0.538,
+      "after": 0.554,
+      "kept": true
+    },
+    {
+      "round": 8,
+      "tier": "superstar",
+      "before": 0.612,
+      "after": 0.603,
+      "kept": false
+    },
+    {
+      "round": 8,
+      "tier": "hall-of-fame",
+      "before": 0.659,
+      "after": 0.699,
+      "kept": true
+    },
+    {
+      "round": 8,
+      "tier": "legend",
+      "before": 0.682,
+      "after": 0.702,
+      "kept": true
+    },
+    {
+      "round": 9,
+      "tier": "rookie",
+      "before": 0.125,
+      "after": 0.118,
+      "kept": false
+    },
+    {
+      "round": 9,
+      "tier": "pro",
+      "before": 0.309,
+      "after": 0.277,
+      "kept": false
+    },
+    {
+      "round": 9,
+      "tier": "starter",
+      "before": 0.375,
+      "after": 0.367,
+      "kept": false
+    },
+    {
+      "round": 9,
+      "tier": "all-star",
+      "before": 0.554,
+      "after": 0.574,
+      "kept": true
+    },
+    {
+      "round": 9,
+      "tier": "superstar",
+      "before": 0.593,
+      "after": 0.646,
+      "kept": true
+    },
+    {
+      "round": 9,
+      "tier": "hall-of-fame",
+      "before": 0.679,
+      "after": 0.679,
+      "kept": true
+    },
+    {
+      "round": 9,
+      "tier": "legend",
+      "before": 0.728,
+      "after": 0.693,
+      "kept": false
+    },
+    {
+      "round": 10,
+      "tier": "rookie",
+      "before": 0.162,
+      "after": 0.164,
+      "kept": true
+    },
+    {
+      "round": 10,
+      "tier": "pro",
+      "before": 0.283,
+      "after": 0.277,
+      "kept": false
+    },
+    {
+      "round": 10,
+      "tier": "starter",
+      "before": 0.443,
+      "after": 0.363,
+      "kept": false
+    },
+    {
+      "round": 10,
+      "tier": "all-star",
+      "before": 0.509,
+      "after": 0.509,
+      "kept": true
+    },
+    {
+      "round": 10,
+      "tier": "superstar",
+      "before": 0.72,
+      "after": 0.746,
+      "kept": true
+    },
+    {
+      "round": 10,
+      "tier": "hall-of-fame",
+      "before": 0.68,
+      "after": 0.717,
+      "kept": true
+    },
+    {
+      "round": 10,
+      "tier": "legend",
+      "before": 0.668,
+      "after": 0.697,
+      "kept": true
+    },
+    {
+      "round": 11,
+      "tier": "rookie",
+      "before": 0.13,
+      "after": 0.128,
+      "kept": false
+    },
+    {
+      "round": 11,
+      "tier": "pro",
+      "before": 0.315,
+      "after": 0.302,
+      "kept": false
+    },
+    {
+      "round": 11,
+      "tier": "starter",
+      "before": 0.404,
+      "after": 0.393,
+      "kept": false
+    },
+    {
+      "round": 11,
+      "tier": "all-star",
+      "before": 0.543,
+      "after": 0.521,
+      "kept": false
+    },
+    {
+      "round": 11,
+      "tier": "superstar",
+      "before": 0.683,
+      "after": 0.668,
+      "kept": false
+    },
+    {
+      "round": 11,
+      "tier": "hall-of-fame",
+      "before": 0.731,
+      "after": 0.706,
+      "kept": false
+    },
+    {
+      "round": 11,
+      "tier": "legend",
+      "before": 0.751,
+      "after": 0.748,
+      "kept": false
+    },
+    {
+      "round": 12,
+      "tier": "rookie",
+      "before": 0.187,
+      "after": 0.184,
+      "kept": false
+    },
+    {
+      "round": 12,
+      "tier": "pro",
+      "before": 0.287,
+      "after": 0.26,
+      "kept": false
+    },
+    {
+      "round": 12,
+      "tier": "starter",
+      "before": 0.456,
+      "after": 0.43,
+      "kept": false
+    },
+    {
+      "round": 12,
+      "tier": "all-star",
+      "before": 0.558,
+      "after": 0.53,
+      "kept": false
+    },
+    {
+      "round": 12,
+      "tier": "superstar",
+      "before": 0.612,
+      "after": 0.646,
+      "kept": true
+    },
+    {
+      "round": 12,
+      "tier": "hall-of-fame",
+      "before": 0.674,
+      "after": 0.669,
+      "kept": false
+    },
+    {
+      "round": 12,
+      "tier": "legend",
+      "before": 0.73,
+      "after": 0.743,
+      "kept": true
+    },
+    {
+      "round": 13,
+      "tier": "rookie",
+      "before": 0.185,
+      "after": 0.178,
+      "kept": false
+    },
+    {
+      "round": 13,
+      "tier": "pro",
+      "before": 0.331,
+      "after": 0.278,
+      "kept": false
+    },
+    {
+      "round": 13,
+      "tier": "starter",
+      "before": 0.4,
+      "after": 0.384,
+      "kept": false
+    },
+    {
+      "round": 13,
+      "tier": "all-star",
+      "before": 0.514,
+      "after": 0.531,
+      "kept": true
+    },
+    {
+      "round": 13,
+      "tier": "superstar",
+      "before": 0.665,
+      "after": 0.708,
+      "kept": true
+    },
+    {
+      "round": 13,
+      "tier": "hall-of-fame",
+      "before": 0.719,
+      "after": 0.676,
+      "kept": false
+    },
+    {
+      "round": 13,
+      "tier": "legend",
+      "before": 0.782,
+      "after": 0.782,
+      "kept": true
+    },
+    {
+      "round": 14,
+      "tier": "rookie",
+      "before": 0.177,
+      "after": 0.178,
+      "kept": true
+    },
+    {
+      "round": 14,
+      "tier": "pro",
+      "before": 0.299,
+      "after": 0.281,
+      "kept": false
+    },
+    {
+      "round": 14,
+      "tier": "starter",
+      "before": 0.404,
+      "after": 0.415,
+      "kept": true
+    },
+    {
+      "round": 14,
+      "tier": "all-star",
+      "before": 0.569,
+      "after": 0.524,
+      "kept": false
+    },
+    {
+      "round": 14,
+      "tier": "superstar",
+      "before": 0.635,
+      "after": 0.612,
+      "kept": false
+    },
+    {
+      "round": 14,
+      "tier": "hall-of-fame",
+      "before": 0.659,
+      "after": 0.722,
+      "kept": true
+    },
+    {
+      "round": 14,
+      "tier": "legend",
+      "before": 0.683,
+      "after": 0.661,
+      "kept": false
+    },
+    {
+      "round": 15,
+      "tier": "rookie",
+      "before": 0.166,
+      "after": 0.192,
+      "kept": true
+    },
+    {
+      "round": 15,
+      "tier": "pro",
+      "before": 0.293,
+      "after": 0.298,
+      "kept": true
+    },
+    {
+      "round": 15,
+      "tier": "starter",
+      "before": 0.454,
+      "after": 0.423,
+      "kept": false
+    },
+    {
+      "round": 15,
+      "tier": "all-star",
+      "before": 0.571,
+      "after": 0.555,
+      "kept": false
+    },
+    {
+      "round": 15,
+      "tier": "superstar",
+      "before": 0.64,
+      "after": 0.641,
+      "kept": true
+    },
+    {
+      "round": 15,
+      "tier": "hall-of-fame",
+      "before": 0.724,
+      "after": 0.686,
+      "kept": false
+    },
+    {
+      "round": 15,
+      "tier": "legend",
+      "before": 0.732,
+      "after": 0.707,
+      "kept": false
+    },
+    {
+      "round": 16,
+      "tier": "rookie",
+      "before": 0.133,
+      "after": 0.183,
+      "kept": true
+    },
+    {
+      "round": 16,
+      "tier": "pro",
+      "before": 0.249,
+      "after": 0.286,
+      "kept": true
+    },
+    {
+      "round": 16,
+      "tier": "starter",
+      "before": 0.463,
+      "after": 0.463,
+      "kept": false
+    },
+    {
+      "round": 16,
+      "tier": "all-star",
+      "before": 0.478,
+      "after": 0.528,
+      "kept": true
+    },
+    {
+      "round": 16,
+      "tier": "superstar",
+      "before": 0.627,
+      "after": 0.627,
+      "kept": false
+    },
+    {
+      "round": 16,
+      "tier": "hall-of-fame",
+      "before": 0.689,
+      "after": 0.774,
+      "kept": true
+    },
+    {
+      "round": 16,
+      "tier": "legend",
+      "before": 0.713,
+      "after": 0.731,
+      "kept": true
+    }
+  ]
+}

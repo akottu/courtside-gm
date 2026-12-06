@@ -32,9 +32,9 @@ test("without a name, the draft's own rules and flags say which mode it is", () 
 
 // ── Sad ─────────────────────────────────────────────────────────────
 
-test("a plain draft is the standard game, and Mystery plays as standard", () => {
+test("a plain draft is the standard game; Mystery's CPUs play their own levels", () => {
   assert.equal(cpuModeOf(s), "standard");
-  assert.equal(cpuModeOf({ ...s, mode: "mystery" }), "standard");
+  assert.equal(cpuModeOf({ ...s, mode: "mystery" }), "mystery");
 });
 
 // ── Invalid input ───────────────────────────────────────────────────

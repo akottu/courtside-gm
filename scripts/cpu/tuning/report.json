@@ -1,254 +1,434 @@
 {
-  "full-gm": {
-    "games": 32,
+  "standard": {
+    "games": 100,
     "rating": {
-      "rookie": 833,
-      "pro": 1090,
-      "starter": 1153,
-      "all-star": 1639,
-      "superstar": 1677,
-      "hall-of-fame": 1937,
+      "rookie": 700,
+      "pro": 1088,
+      "starter": 1294,
+      "all-star": 1603,
+      "superstar": 1730,
+      "hall-of-fame": 2027,
       "legend": 2100
     },
     "beatsLevelBelow": {
-      "pro": 75.8,
-      "starter": 61.3,
-      "all-star": 73,
-      "superstar": 45.6,
-      "hall-of-fame": 58.3,
-      "legend": 59.8
+      "pro": 66.8,
+      "starter": 58.7,
+      "all-star": 61.3,
+      "superstar": 56.9,
+      "hall-of-fame": 62.3,
+      "legend": 52.6
     },
-    "legendBeatsRookie": 98.8
+    "legendBeatsRookie": 94.1
   },
   "blacktop": {
-    "games": 32,
+    "games": 100,
     "rating": {
-      "rookie": 890,
-      "pro": 1169,
-      "starter": 1414,
-      "all-star": 1510,
-      "superstar": 1545,
-      "hall-of-fame": 1801,
+      "rookie": 987,
+      "pro": 1086,
+      "starter": 1366,
+      "all-star": 1541,
+      "superstar": 1772,
+      "hall-of-fame": 1991,
       "legend": 2100
     },
     "beatsLevelBelow": {
-      "pro": 61.5,
-      "starter": 65.2,
-      "all-star": 58.8,
-      "superstar": 52.8,
-      "hall-of-fame": 65.2,
-      "legend": 67.3
-    },
-    "legendBeatsRookie": 87.9
-  },
-  "second-price": {
-    "games": 32,
-    "rating": {
-      "rookie": 1117,
-      "pro": 1285,
-      "starter": 1300,
-      "all-star": 1451,
-      "superstar": 1531,
-      "hall-of-fame": 1718,
-      "legend": 2100
-    },
-    "beatsLevelBelow": {
-      "pro": 55.5,
-      "starter": 50.7,
-      "all-star": 65.7,
-      "superstar": 56.1,
-      "hall-of-fame": 58.5,
-      "legend": 69.5
-    },
-    "legendBeatsRookie": 88.7
-  },
-  "sealed-list": {
-    "games": 32,
-    "rating": {
-      "rookie": 1427,
-      "pro": 1508,
-      "starter": 1697,
-      "all-star": 1667,
-      "superstar": 1863,
-      "hall-of-fame": 1848,
-      "legend": 2100
-    },
-    "beatsLevelBelow": {
-      "pro": 56.9,
-      "starter": 48.8,
-      "all-star": 44.4,
-      "superstar": 61.5,
-      "hall-of-fame": 52.4,
-      "legend": 60.6
-    },
-    "legendBeatsRookie": 76.6
-  },
-  "package-deal": {
-    "games": 32,
-    "rating": {
-      "rookie": 1140,
-      "pro": 1223,
-      "starter": 1472,
-      "all-star": 1455,
-      "superstar": 1830,
-      "hall-of-fame": 1750,
-      "legend": 2100
-    },
-    "beatsLevelBelow": {
-      "pro": 47.9,
+      "pro": 52.6,
       "starter": 63.4,
-      "all-star": 48.8,
-      "superstar": 65.5,
-      "hall-of-fame": 45.2,
-      "legend": 65.9
+      "all-star": 60.2,
+      "superstar": 61.4,
+      "hall-of-fame": 60.8,
+      "legend": 54.5
     },
-    "legendBeatsRookie": 88.7
-  },
-  "standard": {
-    "games": 32,
-    "rating": {
-      "rookie": 638,
-      "pro": 762,
-      "starter": 1247,
-      "all-star": 1341,
-      "superstar": 1607,
-      "hall-of-fame": 1783,
-      "legend": 2100
-    },
-    "beatsLevelBelow": {
-      "pro": 53.9,
-      "starter": 71,
-      "all-star": 55.4,
-      "superstar": 63.6,
-      "hall-of-fame": 60.6,
-      "legend": 67.9
-    },
-    "legendBeatsRookie": 94.3
+    "legendBeatsRookie": 89.6
   },
   "deficit": {
-    "games": 32,
+    "games": 100,
     "rating": {
-      "rookie": 706,
-      "pro": 853,
-      "starter": 1249,
-      "all-star": 1508,
-      "superstar": 1616,
-      "hall-of-fame": 1950,
+      "rookie": 934,
+      "pro": 1273,
+      "starter": 1595,
+      "all-star": 1826,
+      "superstar": 2030,
+      "hall-of-fame": 2092,
       "legend": 2100
     },
     "beatsLevelBelow": {
-      "pro": 65.5,
-      "starter": 68.4,
-      "all-star": 57.5,
-      "superstar": 51.2,
-      "hall-of-fame": 67.2,
-      "legend": 57.6
+      "pro": 66.3,
+      "starter": 66.3,
+      "all-star": 61.5,
+      "superstar": 61.5,
+      "hall-of-fame": 56,
+      "legend": 49.7
     },
-    "legendBeatsRookie": 95.5
+    "legendBeatsRookie": 92.5
   },
   "nomination": {
-    "games": 32,
+    "games": 100,
     "rating": {
-      "rookie": 659,
-      "pro": 852,
-      "starter": 1236,
-      "all-star": 1292,
-      "superstar": 1537,
-      "hall-of-fame": 1619,
-      "legend": 2100
-    },
-    "beatsLevelBelow": {
-      "pro": 53.9,
-      "starter": 63,
-      "all-star": 57.9,
-      "superstar": 66.6,
-      "hall-of-fame": 55.6,
-      "legend": 69.9
-    },
-    "legendBeatsRookie": 93.7
-  },
-  "sunk-cost": {
-    "games": 32,
-    "rating": {
-      "rookie": 868,
-      "pro": 1002,
-      "starter": 1237,
-      "all-star": 1304,
-      "superstar": 1542,
-      "hall-of-fame": 1825,
-      "legend": 2100
-    },
-    "beatsLevelBelow": {
-      "pro": 57.5,
-      "starter": 62.3,
-      "all-star": 48.9,
-      "superstar": 52.1,
-      "hall-of-fame": 60.7,
-      "legend": 63.3
-    },
-    "legendBeatsRookie": 92.2
-  },
-  "xfactor": {
-    "games": 32,
-    "rating": {
-      "rookie": 571,
-      "pro": 870,
-      "starter": 1196,
-      "all-star": 1318,
-      "superstar": 1575,
-      "hall-of-fame": 1715,
-      "legend": 2100
-    },
-    "beatsLevelBelow": {
-      "pro": 74,
-      "starter": 65.8,
-      "all-star": 51.7,
-      "superstar": 58.6,
-      "hall-of-fame": 46.8,
-      "legend": 68.2
-    },
-    "legendBeatsRookie": 96.5
-  },
-  "falling-price": {
-    "games": 32,
-    "rating": {
-      "rookie": 680,
-      "pro": 889,
-      "starter": 1248,
-      "all-star": 1334,
-      "superstar": 1675,
-      "hall-of-fame": 1770,
+      "rookie": 561,
+      "pro": 690,
+      "starter": 1348,
+      "all-star": 1495,
+      "superstar": 1865,
+      "hall-of-fame": 2078,
       "legend": 2100
     },
     "beatsLevelBelow": {
       "pro": 59.8,
-      "starter": 64.8,
-      "all-star": 49.9,
-      "superstar": 63.1,
-      "hall-of-fame": 52.8,
-      "legend": 57
+      "starter": 78.4,
+      "all-star": 54,
+      "superstar": 63.6,
+      "hall-of-fame": 58.6,
+      "legend": 50.8
     },
-    "legendBeatsRookie": 94.4
+    "legendBeatsRookie": 94.5
   },
-  "downhill": {
-    "games": 32,
+  "sunk-cost": {
+    "games": 100,
     "rating": {
-      "rookie": 705,
-      "pro": 792,
-      "starter": 971,
-      "all-star": 1233,
-      "superstar": 1470,
-      "hall-of-fame": 1779,
+      "rookie": 910,
+      "pro": 1113,
+      "starter": 1321,
+      "all-star": 1620,
+      "superstar": 1778,
+      "hall-of-fame": 1967,
       "legend": 2100
     },
     "beatsLevelBelow": {
-      "pro": 56.6,
-      "starter": 63.2,
-      "all-star": 61.3,
-      "superstar": 58.2,
-      "hall-of-fame": 67.8,
-      "legend": 65.3
+      "pro": 61.2,
+      "starter": 62.1,
+      "all-star": 66.7,
+      "superstar": 57.3,
+      "hall-of-fame": 60.2,
+      "legend": 58.3
     },
-    "legendBeatsRookie": 96.5
+    "legendBeatsRookie": 91.1
+  },
+  "xfactor": {
+    "games": 100,
+    "rating": {
+      "rookie": 772,
+      "pro": 1118,
+      "starter": 1443,
+      "all-star": 1596,
+      "superstar": 1900,
+      "hall-of-fame": 2033,
+      "legend": 2100
+    },
+    "beatsLevelBelow": {
+      "pro": 58.5,
+      "starter": 63.7,
+      "all-star": 63.2,
+      "superstar": 63.7,
+      "hall-of-fame": 50.9,
+      "legend": 55.3
+    },
+    "legendBeatsRookie": 95.5
+  },
+  "second-price": {
+    "games": 100,
+    "rating": {
+      "rookie": 1206,
+      "pro": 1393,
+      "starter": 1490,
+      "all-star": 1717,
+      "superstar": 1835,
+      "hall-of-fame": 2059,
+      "legend": 2100
+    },
+    "beatsLevelBelow": {
+      "pro": 57.4,
+      "starter": 50.9,
+      "all-star": 57.8,
+      "superstar": 58.4,
+      "hall-of-fame": 59.5,
+      "legend": 47.9
+    },
+    "legendBeatsRookie": 86.3
+  },
+  "open-book": {
+    "games": 100,
+    "rating": {
+      "rookie": 626,
+      "pro": 1129,
+      "starter": 1355,
+      "all-star": 1593,
+      "superstar": 1861,
+      "hall-of-fame": 2052,
+      "legend": 2100
+    },
+    "beatsLevelBelow": {
+      "pro": 71.5,
+      "starter": 57.7,
+      "all-star": 62.4,
+      "superstar": 62.8,
+      "hall-of-fame": 63,
+      "legend": 55.4
+    },
+    "legendBeatsRookie": 96.2
+  },
+  "luxury-tax": {
+    "games": 100,
+    "rating": {
+      "rookie": 1539,
+      "pro": 1541,
+      "starter": 1784,
+      "all-star": 1732,
+      "superstar": 2011,
+      "hall-of-fame": 2039,
+      "legend": 2100
+    },
+    "beatsLevelBelow": {
+      "pro": 52.6,
+      "starter": 60.6,
+      "all-star": 42.1,
+      "superstar": 54.7,
+      "hall-of-fame": 47.8,
+      "legend": 54.5
+    },
+    "legendBeatsRookie": 78.6
+  },
+  "bidding-war": {
+    "games": 100,
+    "rating": {
+      "rookie": 1472,
+      "pro": 1655,
+      "starter": 1554,
+      "all-star": 1654,
+      "superstar": 1793,
+      "hall-of-fame": 1911,
+      "legend": 2100
+    },
+    "beatsLevelBelow": {
+      "pro": 57.2,
+      "starter": 44.3,
+      "all-star": 55,
+      "superstar": 57.4,
+      "hall-of-fame": 51.9,
+      "legend": 61.3
+    },
+    "legendBeatsRookie": 72.2
+  },
+  "sealed-list": {
+    "rating": {
+      "rookie": 1708,
+      "pro": 1859,
+      "starter": 1899,
+      "all-star": 2025,
+      "superstar": 2118,
+      "hall-of-fame": 2113,
+      "legend": 2100
+    },
+    "games": 1200
+  },
+  "package-deal": {
+    "games": 100,
+    "rating": {
+      "rookie": 1308,
+      "pro": 1290,
+      "starter": 1554,
+      "all-star": 1741,
+      "superstar": 1891,
+      "hall-of-fame": 2093,
+      "legend": 2100
+    },
+    "beatsLevelBelow": {
+      "pro": 40.7,
+      "starter": 62.2,
+      "all-star": 60.8,
+      "superstar": 55.9,
+      "hall-of-fame": 59.3,
+      "legend": 52.6
+    },
+    "legendBeatsRookie": 79.8
+  },
+  "falling-price": {
+    "games": 100,
+    "rating": {
+      "rookie": 664,
+      "pro": 866,
+      "starter": 1201,
+      "all-star": 1411,
+      "superstar": 1712,
+      "hall-of-fame": 1965,
+      "legend": 2100
+    },
+    "beatsLevelBelow": {
+      "pro": 60.1,
+      "starter": 65.7,
+      "all-star": 57.9,
+      "superstar": 62.7,
+      "hall-of-fame": 58.9,
+      "legend": 58.3
+    },
+    "legendBeatsRookie": 96.9
+  },
+  "downhill": {
+    "games": 100,
+    "rating": {
+      "rookie": 768,
+      "pro": 951,
+      "starter": 1358,
+      "all-star": 1546,
+      "superstar": 1829,
+      "hall-of-fame": 2004,
+      "legend": 2100
+    },
+    "beatsLevelBelow": {
+      "pro": 61.8,
+      "starter": 62.1,
+      "all-star": 57.8,
+      "superstar": 64.3,
+      "hall-of-fame": 52,
+      "legend": 53.2
+    },
+    "legendBeatsRookie": 94.5
+  },
+  "mystery": {
+    "games": 100,
+    "rating": {
+      "rookie": 1767,
+      "pro": 1807,
+      "starter": 1952,
+      "all-star": 2009,
+      "superstar": 2083,
+      "hall-of-fame": 2099,
+      "legend": 2100
+    },
+    "beatsLevelBelow": {
+      "pro": 44.9,
+      "starter": 53,
+      "all-star": 51.6,
+      "superstar": 52.9,
+      "hall-of-fame": 51,
+      "legend": 54.3
+    },
+    "legendBeatsRookie": 58.3
+  },
+  "read-the-room": {
+    "rating": {
+      "rookie": 1832,
+      "pro": 1943,
+      "starter": 2035,
+      "all-star": 2088,
+      "superstar": 2075,
+      "hall-of-fame": 2115,
+      "legend": 2100
+    },
+    "games": 1200
+  },
+  "solo-gauntlet": {
+    "rating": {
+      "rookie": 239,
+      "pro": 670,
+      "starter": 879,
+      "all-star": 1289,
+      "superstar": 1476,
+      "hall-of-fame": 2043,
+      "legend": 2100
+    },
+    "games": 300
+  },
+  "tag-team": {
+    "rating": {
+      "rookie": 1099,
+      "pro": 1143,
+      "starter": 882,
+      "all-star": 1151,
+      "superstar": 1727,
+      "hall-of-fame": 2127,
+      "legend": 2100
+    },
+    "games": 600
+  },
+  "gauntlet": {
+    "rating": {
+      "rookie": 899,
+      "pro": 1185,
+      "starter": 1213,
+      "all-star": 1414,
+      "superstar": 1753,
+      "hall-of-fame": 2031,
+      "legend": 2100
+    },
+    "games": 120
+  },
+  "cinderella": {
+    "rating": {
+      "rookie": 1035,
+      "pro": 1544,
+      "starter": 1608,
+      "all-star": 1778,
+      "superstar": 1842,
+      "hall-of-fame": 2063,
+      "legend": 2038
+    },
+    "games": 300
+  },
+  "survivor": {
+    "rating": {
+      "rookie": 1534,
+      "pro": 1600,
+      "starter": 1732,
+      "all-star": 1775,
+      "superstar": 1867,
+      "hall-of-fame": 1844,
+      "legend": 1925
+    },
+    "games": 300
+  },
+  "playoff-run": {
+    "rating": {
+      "rookie": 1525,
+      "pro": 1489,
+      "starter": 1435,
+      "all-star": 1466,
+      "superstar": 1782,
+      "hall-of-fame": 1974,
+      "legend": 2100
+    },
+    "games": 120
+  },
+  "full-gm": {
+    "games": 30,
+    "rating": {
+      "rookie": 688,
+      "pro": 1390,
+      "starter": 1488,
+      "all-star": 1560,
+      "superstar": 2033,
+      "hall-of-fame": 2179,
+      "legend": 2100
+    },
+    "beatsLevelBelow": {
+      "pro": 80.6,
+      "starter": 61.6,
+      "all-star": 54,
+      "superstar": 70.5,
+      "hall-of-fame": 52.3,
+      "legend": 43.8
+    },
+    "legendBeatsRookie": 95.2
+  },
+  "steal": {
+    "games": 12,
+    "rating": {
+      "rookie": 850,
+      "pro": 1070,
+      "starter": 1410,
+      "all-star": 1388,
+      "superstar": 1764,
+      "hall-of-fame": 2044,
+      "legend": 2100
+    },
+    "beatsLevelBelow": {
+      "pro": 69.7,
+      "starter": 56.3,
+      "all-star": 42,
+      "superstar": 78.5,
+      "hall-of-fame": 66.3,
+      "legend": 46
+    },
+    "legendBeatsRookie": 95.1
   }
 }

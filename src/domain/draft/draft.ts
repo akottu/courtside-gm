@@ -3,7 +3,7 @@ import { luxuryView } from "@/domain/modes/luxuryTax";
 import type { WarState } from "@/domain/modes/biddingWar";
 import { STEAL_CPU_BAR, stealPrice, type StealOffer, type StealState } from "@/domain/modes/steal";
 import { drawFromPool } from "@/domain/players/categories";
-import { brainBid, brainHints, brainNomination } from "@/domain/cpu/cpuBrain";
+import { brainBid, brainHints, brainNomination, luxuryReachOf } from "@/domain/cpu/cpuBrain";
 import { isMysteryDraft, withHints, type MysteryHints } from "@/domain/cpu/mysteryBrain";
 import type { CpuDifficulty } from "@/domain/cpu/cpu";
 import { getDraftRules, type DraftRules, type DraftRulesId } from "./draftRules";
@@ -345,7 +345,7 @@ export function cpuActionFor(state: DraftState, difficulty: CpuDifficulty | unde
   // Luxury Tax: the CPU bids from the money it's willing to spend, not all it could.
   const level = difficulty ?? "medium";
   const action = state.luxuryTax
-    ? clampTo(brainBid(luxuryView(state, "cpu", level), difficulty), state.cpuBudget)
+    ? clampTo(brainBid(luxuryView(state, "cpu", luxuryReachOf(level)), difficulty), state.cpuBudget)
     : brainBid(state, difficulty);
   if (action.passed) return action;
   // X-Factor: a likely buff makes a player worth a bit more, a likely nerf less.

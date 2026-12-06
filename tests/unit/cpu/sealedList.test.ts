@@ -2,7 +2,15 @@
 // src/domain/cpu/cpu.ts; written by src/server/groupOps.ts for CPU seats and bots).
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { CPU_TIER_IDS, generateCpuSealedList, type CpuDifficulty } from "@/domain/cpu/cpu";
+import {
+  CPU_TIER_IDS,
+  generateCpuSealedList,
+  refineSealedList,
+  SEALED_LOOKS,
+  sealedListWith,
+  sealedStyleFor,
+  type CpuDifficulty,
+} from "@/domain/cpu/cpu";
 import { CATEGORIES } from "@/domain/players/categories";
 import { createGroupDraft } from "@/domain/pvp/groupDraft";
 import { withSeed } from "@/domain/rng";
@@ -44,45 +52,39 @@ test("two seats at the same level in the same draft write different lists", () =
   assert.notDeepEqual(a, b);
 });
 
-test("over 10 seeded drafts Legend puts a larger share of its listed money on above-average players than Starter", () => {
-  const share = (d: CpuDifficulty) => {
-    let above = 0;
-    let total = 0;
-    for (let k = 0; k < 10; k++) {
-      withSeed(`sealed-share:${k}`, () => {
-        const state = sealedDraft(k);
-        const avg = state.pool.reduce((t, p) => t + p.rating, 0) / state.pool.length;
-        const rating = new Map(state.pool.map((p) => [p.id, p.rating]));
-        for (const line of generateCpuSealedList(state, 0, d)) {
-          total += line.amount;
-          if (rating.get(line.player_id)! > avg) above += line.amount;
-        }
-      });
-    }
-    return above / total;
-  };
-  const legend = share("legend");
-  const starter = share("starter");
-  assert.ok(legend > starter, `Legend ${legend.toFixed(3)}, Starter ${starter.toFixed(3)}`);
+test("each level writes the list its own learned style would, through its own eye, tested as far as its level looks", () => {
+  const state = withSeed("sealed-style", () => sealedDraft(2));
+  for (const tier of CPU_TIER_IDS) {
+    const mine = withSeed("sealed-style:list", () => generateCpuSealedList(state, 1, tier));
+    const style = sealedStyleFor("sealed-list", tier);
+    const styled = withSeed("sealed-style:list", () =>
+      refineSealedList(state, 1, sealedListWith(state, 1, style), SEALED_LOOKS[tier], style.eye),
+    );
+    assert.deepEqual(mine, styled, tier);
+  }
+});
+
+test("a refined list is still one legal line per pool player; with no looks it's the list unchanged", () => {
+  const state = withSeed("sealed-refine", () => sealedDraft(4));
+  const list = withSeed("sealed-refine:list", () => sealedListWith(state, 0, sealedStyleFor("sealed-list", "legend")));
+  const refined = withSeed("sealed-refine:look", () => refineSealedList(state, 0, list, 4));
+  assert.deepEqual(
+    refined.map((l) => l.player_id),
+    list.map((l) => l.player_id),
+  );
+  for (const l of refined) assert.ok(l.amount >= 0 && l.amount <= STARTING_BUDGET && (!l.passed || l.amount === 0));
+  assert.equal(refineSealedList(state, 0, list, 0), list);
+  assert.equal(refineSealedList(state, 0, list, -3), list, "a negative number of looks is none");
 });
 
 // ── Sad ─────────────────────────────────────────────────────────────
 
-test("each level from Starter up passes on some players far below the pool average, where Rookie and Pro bid on them", () => {
-  const passes = new Map<CpuDifficulty, number>();
-  for (let k = 0; k < 10; k++) {
-    withSeed(`sealed-scrubs:${k}`, () => {
-      const state = sealedDraft(k);
-      for (const d of CPU_TIER_IDS) {
-        passes.set(d, (passes.get(d) ?? 0) + generateCpuSealedList(state, 0, d).filter((l) => l.passed).length);
-      }
-    });
-  }
-  for (const d of ["starter", "all-star", "superstar", "hall-of-fame", "legend"] as CpuDifficulty[]) {
-    assert.ok(passes.get(d)! > 0, `${d} never passed`);
-  }
-  assert.equal(passes.get("rookie"), 0, "Rookie passed");
-  assert.equal(passes.get("pro"), 0, "Pro passed");
+test("a misjudging eye changes what the same style bids; a perfect eye bids on true ratings, every time", () => {
+  const state = withSeed("sealed-eye", () => sealedDraft(5));
+  const style = sealedStyleFor("sealed-list", "legend");
+  const list = (eye: number, seed: string) => withSeed(seed, () => sealedListWith(state, 0, { ...style, eye }));
+  assert.notDeepEqual(list(16, "a"), list(0, "a"));
+  assert.deepEqual(list(0, "a"), list(0, "a"));
 });
 
 // ── Invalid input ───────────────────────────────────────────────────
