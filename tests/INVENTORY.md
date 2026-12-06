@@ -6,7 +6,7 @@ Every action a player or the server can take, read from the code, and the tests 
 - **Tests** (generated): the test files that import the rule, reach the route and name the op, visit the page, or name the database function or table. Guard tests (`api/guards/`) cover every route's refusal of callers without credentials.
 - **Happy / Sad / Invalid** (written by people): `yes` when a test in the Tests column checks that path, `missing`, or `n/a: <reason>` when the path can't happen. **Notes** (written by people): anything a reader needs, e.g. “only reached through X”.
 
-**742 actions: 726 have all three paths, 16 are missing at least one, 0 are unreviewed.**
+**743 actions: 727 have all three paths, 16 are missing at least one, 0 are unreviewed.**
 
 ## API /api/account/admin
 
@@ -796,8 +796,9 @@ Every action a player or the server can take, read from the code, and the tests 
 | `pvp/groupRatings.ts isRatedId` | [unit/group/placementRating.test.ts](unit/group/placementRating.test.ts) | yes | yes | yes |  |
 | `pvp/groupRatings.ts placementRatingChanges` | [unit/group/placementRating.test.ts](unit/group/placementRating.test.ts), [unit/pvp/strictByPlace.test.ts](unit/pvp/strictByPlace.test.ts) | yes | yes | yes |  |
 | `pvp/groupRatings.ts strictByPlace` | [unit/pvp/strictByPlace.test.ts](unit/pvp/strictByPlace.test.ts) | yes | yes | yes |  |
-| `pvp/groupRoundRobin.ts playGroupFinish` | [unit/group/playGroupFinish.test.ts](unit/group/playGroupFinish.test.ts), [unit/group/tagTeamSeries.test.ts](unit/group/tagTeamSeries.test.ts) | yes | yes | yes | unit/group/playGroupFinish: sealed-list and read-the-room -> round robin (table, 6 games, no rounds); sad: playoff-run -> bracket; invalid: unknown mode -> bracket. |
+| `pvp/groupRoundRobin.ts playGroupFinish` | [unit/group/playGroupFinish.test.ts](unit/group/playGroupFinish.test.ts), [unit/group/tagTeamSeries.test.ts](unit/group/tagTeamSeries.test.ts) | yes | yes | yes | unit/group/playGroupFinish: read-the-room -> round robin (table, 6 games, no rounds); sealed-list -> round robin then top-four playoffs; sad: playoff-run -> bracket; invalid: unknown mode -> bracket. |
 | `pvp/groupRoundRobin.ts playRoundRobin` | [unit/group/playRoundRobin.test.ts](unit/group/playRoundRobin.test.ts) | yes | missing | n/a: the state comes from resolveGroupDraft on the server (test header) | unit/group/playRoundRobin: everyone plays everyone once (2/5/8), wins/losses add up, point differential, better seed home court, standings order and places, champion, deterministic. The 'sad' test (a group of two) is a small happy case. Untested: ties in the standings (equal wins and point diff -> shared place) and the team-rating tiebreak. |
+| `pvp/groupRoundRobin.ts playRoundRobinPlayoffs` | [unit/group/playGroupFinish.test.ts](unit/group/playGroupFinish.test.ts) | yes | yes | n/a: any drafted group plays it | unit/group/playGroupFinish: semis 1v4 and 2v3 then a final, places champion/runner-up/semifinal losers by standings/rest by standings; sad: three GMs keep the round robin's standings. |
 | `pvp/pvp.ts canCallOff` | [unit/pvp/callOff.test.ts](unit/pvp/callOff.test.ts) | yes | yes | yes |  |
 | `pvp/pvp.ts canCallTime` | [unit/pvp/callTime.test.ts](unit/pvp/callTime.test.ts) | yes | yes | yes | unit/pvp/callTime.test.ts: deadline edge, live vs async, the late player, both late, no clock, stranger / empty id. |
 | `pvp/pvp.ts canClaimForfeit` | [unit/pvp/claimForfeit.test.ts](unit/pvp/claimForfeit.test.ts) | yes | yes | yes |  |

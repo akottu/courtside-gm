@@ -1027,14 +1027,23 @@ function GroupResultsView({
   const champ = state.seats[results.champion];
   // Rating moves per seat, CPU levels included (src/server/groupServer settleGroup).
   const rated = members.some((m) => m.rating_change != null);
-  // A round robin's series on show at the top: your first one to start, any one picked below.
+  // A round robin's series on show at the top: the final if Sealed List's playoffs were played, else your
+  // first one, or any one picked below.
   const played = (results.table ? (results.games ?? []) : []).filter((g) => g.b !== null && g.series);
+  const playoffs = results.table ? results.rounds : [];
   const [picked, setPicked] = useState<BracketSeries | null>(null);
   const seriesRef = useRef<HTMLElement>(null);
   const shownSeries =
     state.teams || !results.table
       ? null
-      : (picked ?? played.find((g) => g.a === me || g.b === me) ?? played[0] ?? null);
+      : (picked ?? playoffs.at(-1)?.[0] ?? played.find((g) => g.a === me || g.b === me) ?? played[0] ?? null);
+  const pick = (s: BracketSeries) => {
+    setPicked(s);
+    seriesRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+  const pickedPlayoff = playoffs.flatMap((round, r) =>
+    round.flatMap((s, index) => (s === shownSeries ? [{ round: r, index }] : [])),
+  )[0];
   const standings = state.seats
     .map((s, seat) => ({ seat, ...s, place: results.place[seat], rating: results.teamRatings[seat] }))
     .sort((a, b) => a.place - b.place || results.seeds.indexOf(a.seat) - results.seeds.indexOf(b.seat));
@@ -1105,6 +1114,22 @@ function GroupResultsView({
         </section>
       )}
 
+      {playoffs.length > 0 && (
+        <section>
+          <h2 className="mb-1 text-center text-sm font-bold uppercase tracking-widest text-lime-400">Playoffs</h2>
+          <p className="mb-3 text-center text-xs text-neutral-500">
+            The round robin&apos;s top four · tap a series to see its games
+          </p>
+          <VisualBracket
+            results={results}
+            state={state}
+            mySeat={me}
+            selected={pickedPlayoff ?? null}
+            onSelect={(round, index) => pick(playoffs[round][index])}
+          />
+        </section>
+      )}
+
       <section>
         <h2 className="mb-1 text-center text-sm font-bold uppercase tracking-widest text-lime-400">
           {results.table ? "Round robin" : "Bracket"}
@@ -1115,16 +1140,7 @@ function GroupResultsView({
           </p>
         )}
         {results.table ? (
-          <RoundRobinTable
-            results={results}
-            state={state}
-            mySeat={me}
-            selected={shownSeries}
-            onSelect={(s) => {
-              setPicked(s);
-              seriesRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-            }}
-          />
+          <RoundRobinTable results={results} state={state} mySeat={me} selected={shownSeries} onSelect={pick} />
         ) : (
           <VisualBracket results={results} state={state} mySeat={me} />
         )}

@@ -42,7 +42,7 @@ export async function rateGroup(
   const mode = groupModeOf(match);
   // A round robin's or Tag Team's places are final as they are (Tag Team: winners 1st, the rest 2nd).
   const roundRobin = isSealedGroupMode(mode) || mode === "tag-team";
-  // A round robin's places already break ties (point differential); a bracket's are by round.
+  // A round robin's places already break ties (point differential, and Sealed List's playoffs order its top four); a bracket's are by round.
   const fine = roundRobin ? { place: results.place } : bracketPlaces(results);
   await settleGroup(
     db,

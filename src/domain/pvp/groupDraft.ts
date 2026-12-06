@@ -132,8 +132,9 @@ export interface GroupResults {
   champion: number;
   /** Finishing place per seat: 1 = champion, 2 = runner-up, 3 = semifinal loss, 5 = quarterfinal loss. */
   place: number[];
-  /** Sealed List plays a round robin instead of a bracket (src/domain/pvp/groupRoundRobin): `rounds` is
-   *  empty, every series is here, and `table` is the final standings. */
+  /** Sealed List and Read the Room play a round robin (src/domain/pvp/groupRoundRobin): every series is
+   *  here and `table` is its standings. `rounds` is empty, or for Sealed List with four or more GMs the
+   *  top four's playoffs (semifinals, final), which decide the top four places. */
   games?: BracketSeries[];
   table?: RoundRobinRow[];
 }
