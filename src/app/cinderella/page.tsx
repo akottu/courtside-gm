@@ -137,7 +137,7 @@ function Hub({ run, onPlay, onNewRun }: { run: SavedRun; onPlay: () => void; onN
         <section className="flex flex-wrap items-center gap-5 rounded-[24px] border border-amber-900/70 bg-[#151005] p-6">
           <div className="min-w-0 flex-[1_1_380px]">
             <p className="inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.14em] text-amber-300">
-              <span aria-hidden>👠</span> Cinderella{won > 0 ? " · your run" : ""}
+              <Icon name="wand_stars" className="text-base" /> Cinderella{won > 0 ? " · your run" : ""}
             </p>
             <h1 className="mt-2 text-[34px] font-extrabold tracking-tight text-white sm:text-[40px]">
               {won > 0 ? `Into the ${next.name}` : "Can the 16 seed go all the way?"}
@@ -305,7 +305,7 @@ function CinderellaInner() {
           <div className={`${card} flex flex-col gap-3 px-4 py-3`}>
             <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
               <span className="font-bold text-amber-300">
-                👠 {stage.name}
+                <Icon name="wand_stars" className="align-[-3px] text-base" /> {stage.name}
                 <span className="font-normal text-neutral-400">
                   {" "}
                   · ${cinderellaBudget(run.round)} vs ${STARTING_BUDGET}

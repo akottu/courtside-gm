@@ -112,7 +112,7 @@ const ENTRIES: Omit<ModeInfo, "color">[] = [
   {
     id: "cinderella",
     name: "Cinderella",
-    emoji: "👠",
+    emoji: "🪄",
     href: "/cinderella",
     tagline: "The 16 seed with $10 to their $25 · six rounds to the title",
     kind: "Solo",
@@ -121,7 +121,7 @@ const ENTRIES: Omit<ModeInfo, "color">[] = [
   {
     id: "survivor",
     name: "Survivor",
-    emoji: "🏝️",
+    emoji: "🕯️",
     href: "/survivor",
     tagline: "Draft once · win and your best player retires · how long can it last?",
     kind: "Solo",

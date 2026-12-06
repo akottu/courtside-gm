@@ -139,7 +139,7 @@ function Hub({ run, onPlay, onNewRun }: { run: SavedRun | null; onPlay: () => vo
         <section className="flex flex-wrap items-center gap-5 rounded-[24px] border border-emerald-900/70 bg-[#06130e] p-6">
           <div className="min-w-0 flex-[1_1_380px]">
             <p className="inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.14em] text-emerald-300">
-              <span aria-hidden>🏝️</span> Survivor{streak > 0 ? " · your run" : ""}
+              <Icon name="candle" className="text-base" /> Survivor{streak > 0 ? " · your run" : ""}
             </p>
             <h1 className="mt-2 text-[34px] font-extrabold tracking-tight text-white sm:text-[40px]">
               {streak > 0 ? `${wins(streak)} and counting` : "How long can one team last?"}
@@ -389,8 +389,11 @@ function SurvivorInner() {
         onPlace={place}
         top={
           <div className={`${card} px-4 py-3 text-sm text-neutral-300`}>
-            <span className="font-bold text-emerald-300">🏝️ Your only draft.</span> This team has to last: after every
-            series you win, its best player retires and you sign one of {freeAgents.current.length} free agents.
+            <span className="font-bold text-emerald-300">
+              <Icon name="candle" className="align-[-3px] text-base" /> Your only draft.
+            </span>{" "}
+            This team has to last: after every series you win, its best player retires and you sign one of{" "}
+            {freeAgents.current.length} free agents.
           </div>
         }
       />
@@ -427,7 +430,8 @@ function SurvivorInner() {
       status={
         <div className={`${card} flex flex-wrap items-center justify-between gap-3 px-4 py-3`}>
           <p className="text-[15px] font-bold text-white">
-            🏝️ {won ? `${wins(round)} in a row` : `Final streak: ${wins(round - 1)}`}
+            <Icon name="candle" className="align-[-3px] text-base" />{" "}
+            {won ? `${wins(round)} in a row` : `Final streak: ${wins(round - 1)}`}
           </p>
           <p className="text-sm text-neutral-400">
             {won && retiree ? (
