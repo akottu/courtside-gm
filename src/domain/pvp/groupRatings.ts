@@ -44,3 +44,44 @@ export function placementRatingChanges(entries: { rating: number; place: number 
     return Math.round(weight * sum);
   });
 }
+
+/**
+ * The same changes, made to follow the places strictly: a better place always
+ * gets a bigger change, so no two places get the same one (GMs sharing a
+ * place share a change). Where the Elo math would rank them otherwise (a
+ * low-rated GM in 3rd gaining more than a high-rated one in 2nd), the places
+ * involved are averaged together (isotonic regression), then pulled apart by
+ * a point each, keeping their total.
+ */
+export function strictByPlace(changes: number[], places: number[]): number[] {
+  const distinct = Array.from(new Set(places)).sort((a, b) => a - b);
+  // One block per place: its average change and how many GMs share it.
+  type Block = { places: number[]; sum: number; n: number };
+  const blocks: Block[] = [];
+  for (const p of distinct) {
+    const idx = places.map((q, i) => (q === p ? i : -1)).filter((i) => i >= 0);
+    blocks.push({ places: [p], sum: idx.reduce((a, i) => a + changes[i], 0), n: idx.length });
+    // Pool while a better place's average is below a worse one's.
+    while (blocks.length > 1) {
+      const b = blocks[blocks.length - 1];
+      const a = blocks[blocks.length - 2];
+      if (a.sum / a.n > b.sum / b.n) break;
+      blocks.splice(blocks.length - 2, 2, { places: [...a.places, ...b.places], sum: a.sum + b.sum, n: a.n + b.n });
+    }
+  }
+  // Each place's value: its block's average, pulled apart inside a pooled block a point per place.
+  const value = new Map<number, number>();
+  for (const b of blocks) {
+    const mean = b.sum / b.n;
+    const k = b.places.length;
+    b.places.forEach((p, i) => value.set(p, mean + (k - 1) / 2 - i));
+  }
+  // Whole numbers, still strictly falling.
+  const rounded = new Map<number, number>();
+  distinct.forEach((p, i) => {
+    let v = Math.round(value.get(p)!);
+    if (i > 0) v = Math.min(v, rounded.get(distinct[i - 1])! - 1);
+    rounded.set(p, v);
+  });
+  return places.map((p) => rounded.get(p)!);
+}
