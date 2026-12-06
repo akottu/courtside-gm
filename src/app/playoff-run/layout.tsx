@@ -7,7 +7,7 @@ export const metadata: Metadata = pageMeta({
   path: "/playoff-run",
   title: "Playoff Run — 8-GM NBA Draft and Bracket",
   description:
-    "Eight GMs blind-bid on one 40-player pool, then every team is seeded into a bracket of best-of-seven series. Play with friends or CPUs.",
+    "You and 15 CPU GMs bid on one 80-player pool, then every team is seeded into a 16-team bracket of best-of-seven series.",
 });
 
 export default function Layout({ children }: { children: React.ReactNode }) {

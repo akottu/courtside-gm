@@ -34,7 +34,13 @@ export interface BracketViewProps {
 }
 
 const roundLabel = (total: number, ri: number) =>
-  total - ri === 1 ? "Final" : total - ri === 2 ? "Semifinals" : total - ri === 3 ? "Quarterfinals" : `Round ${ri + 1}`;
+  total - ri === 1
+    ? "Final"
+    : total - ri === 2
+      ? "Semifinals"
+      : total - ri === 3
+        ? "Quarterfinals"
+        : `Round of ${2 ** (total - ri)}`;
 
 function TeamRow({ side, plain }: { side: BracketSide; plain: boolean }) {
   const nameCls = `min-w-0 flex-1 truncate text-left text-sm font-semibold ${

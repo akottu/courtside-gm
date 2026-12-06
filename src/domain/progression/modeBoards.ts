@@ -26,17 +26,22 @@ export interface BoardRow {
 export const GAUNTLET_STREAK_BOARD = "gauntlet-streak";
 export const PLAYOFF_RUNS_BOARD = "playoff-runs";
 
+/** Playoff Runs saved from here on are 16-team brackets (four rounds); earlier ones were 8-team (three). */
+export const PLAYOFF_SIXTEEN_FROM = "2026-12-06T10:30:00Z";
+
 /**
- * How many rounds a saved Playoff run won (0 = out in the quarterfinals,
- * 3 = champion). Bracket saves store "roundsWon-lost" (e.g. "2-1" lost the
- * Finals, "3-0" won it); the very first version stored a 7-game series score
- * ("4-2"), which only tells us whether the run ended in a title.
+ * How deep a saved Playoff run went, counted from the title: 3 = champion,
+ * 2 = lost the Finals, 1 = lost a semifinal, 0 = out before that. Bracket
+ * saves store "roundsWon-lost" (8-team: "2-1" lost the Finals; 16-team, from
+ * PLAYOFF_SIXTEEN_FROM: "3-1" did); the very first version stored a 7-game
+ * series score ("4-2"), which only tells us whether the run ended in a title.
  */
-export function playoffRoundsWon(seriesResult: string | null, won: boolean): number {
+export function playoffRoundsWon(seriesResult: string | null, won: boolean, playedAt?: string): number {
   if (won) return 3;
+  const rounds = playedAt && playedAt >= PLAYOFF_SIXTEEN_FROM ? 4 : 3;
   const [a, b] = (seriesResult ?? "").split("-").map(Number);
-  if (!Number.isFinite(a) || !Number.isFinite(b) || a + b > 3) return 0;
-  return Math.min(Math.max(a, 0), 2);
+  if (!Number.isFinite(a) || !Number.isFinite(b) || a + b > rounds) return 0;
+  return Math.min(Math.max(a - (rounds - 3), 0), 2);
 }
 
 /** Higher wins in each column, left to right. */
@@ -96,7 +101,7 @@ export const playoffRunBoard = (games: BoardGame[], now: Date) =>
     games,
     now,
     ([titles, finals, semis, runs], g) => {
-      const rounds = playoffRoundsWon(g.series_result, g.user_won);
+      const rounds = playoffRoundsWon(g.series_result, g.user_won, g.played_at);
       return [titles + (rounds >= 3 ? 1 : 0), finals + (rounds >= 2 ? 1 : 0), semis + (rounds >= 1 ? 1 : 0), runs + 1];
     },
     () => [0, 0, 0, 0],

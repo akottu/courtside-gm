@@ -537,6 +537,19 @@ export function placeGroupPick(state: GroupState, seat: number, slot: number): G
  * Seeds the finished teams and plays the bracket. The bracket has 4 spots for
  * up to 4 GMs and 8 for more; seeds without an opponent get a bye.
  */
+/**
+ * Standard bracket order for `size` seeds (a power of two), top to bottom:
+ * each pairing adds up to size + 1, and #1 and #2 can only meet in the final.
+ */
+export function bracketOrder(size: number): number[] {
+  let order = [1, 2];
+  while (order.length < size) {
+    const n = order.length * 2;
+    order = order.flatMap((s) => [s, n + 1 - s]);
+  }
+  return order;
+}
+
 export function playBracket(state: GroupState): GroupResults {
   // Team rating as the series plays it: lineup strength plus chemistry, the
   // same number every results screen shows (so seeds, the bracket and the
@@ -549,9 +562,10 @@ export function playBracket(state: GroupState): GroupResults {
     .map((_, i) => i)
     .sort((x, y) => ratings[y] - ratings[x] || state.priority.indexOf(x) - state.priority.indexOf(y));
 
-  const size = seeds.length <= 4 ? 4 : 8;
-  // Standard bracket order so #1 and #2 can only meet in the final.
-  const order = size === 4 ? [1, 4, 2, 3] : [1, 8, 4, 5, 2, 7, 3, 6];
+  // The smallest bracket that fits everyone (4, 8 or 16 teams), in standard order.
+  let size = 4;
+  while (size < seeds.length) size *= 2;
+  const order = bracketOrder(size);
   let slots: (number | null)[] = order.map((seed) => (seed <= seeds.length ? seeds[seed - 1] : null));
   const seedOf = (seat: number) => seeds.indexOf(seat);
   const place = state.seats.map(() => 0);
@@ -578,7 +592,7 @@ export function playBracket(state: GroupState): GroupResults {
       const series = simulateSeries(state.seats[a].roster, state.seats[b].roster, state.category, seriesPrefix);
       const winner = series.winner === "user" ? a : b;
       const loser = winner === a ? b : a;
-      // Places by the round you went out in: final loser 2nd, semis 3rd, quarters 5th.
+      // Places by the round you went out in: final loser 2nd, semis 3rd, quarters 5th, round of 16 9th.
       place[loser] = slots.length / 2 + 1;
       round.push({ a, b, series, winner });
       next.push(winner);
