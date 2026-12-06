@@ -37,12 +37,12 @@ export function luxuryTaxes(state: Pick<DraftState, "userRoster" | "cpuRoster">)
 }
 
 /**
- * How far past the soft cap a CPU will go for a player worth it, from its
- * sharpness in Luxury Tax (src/domain/cpu/cpuBrain skillAt): beginners
- * overspend, sharp levels stay close to the cap, where the tax is still small.
- * From CPU-vs-CPU drafts (scripts/cpu/luxury-tax-tune.ts, Legend against
- * Legend reaching $5): reaching $4 past the cap won 57%, $8 48%, $12 42%,
- * $16 31% and $25 12%, so a few dollars over pays and much more doesn't.
+ * How far past the soft cap a CPU will go for a player worth it, before it
+ * has learned better: from its sharpness (src/domain/cpu/cpuBrain skillAt),
+ * beginners overspend, sharp levels stay close to the cap. Each level's
+ * learned Luxury Tax strategy sets its own reach (Strategy.reach). In early
+ * CPU-vs-CPU drafts (Legend against Legend reaching $5), reaching $4 past the
+ * cap won 57%, $8 48%, $12 42%, $16 31% and $25 12%.
  */
 export const LUX_REACH_SHARPEST = 4;
 export const LUX_REACH_LOOSEST = 16;

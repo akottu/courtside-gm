@@ -3,6 +3,7 @@ import type { GroupLine, GroupState } from "@/domain/pvp/groupDraft";
 import { wouldCreateChemistry } from "@/domain/draft/chemistry";
 import { penaltyForSlot } from "@/domain/draft/positionPenalty";
 import { random } from "@/domain/rng";
+import { SEALED_STRATEGY } from "./cpuStrategies";
 
 /**
  * 7 CPU difficulty tiers, from clueless to unfair.
@@ -32,6 +33,24 @@ export type CpuDifficulty =
 
 export const CPU_TIER_IDS = ["rookie", "pro", "starter", "all-star", "superstar", "hall-of-fame", "legend"] as const;
 export type CpuTier = (typeof CPU_TIER_IDS)[number];
+
+/**
+ * How well each level plays, the same in every mode: 0 (hopeless) to 1 (as
+ * sharp as the brain gets). What each level is trying to do is learned per
+ * mode (src/domain/cpu/cpuStrategies); this is how well it does it.
+ */
+export const CPU_LADDER: Record<CpuTier, number> = {
+  rookie: 0,
+  pro: 0.25,
+  starter: 0.45,
+  "all-star": 0.6,
+  superstar: 0.75,
+  "hall-of-fame": 0.88,
+  legend: 1,
+};
+
+/** How far off (rating points, one standard deviation) a CPU of this sharpness judges a player. */
+export const eyeAt = (sharpness: number) => 16 * (1 - Math.max(0, Math.min(1, sharpness))) ** 1.4;
 
 /**
  * A group CPU seat's tier, from its user_id ("cpu-<tier>-<uuid>"). Seats made
@@ -609,6 +628,8 @@ export interface SealedStyle {
   scale?: number;
   /** How far below the pool's average rating a player can be before it usually passes on him (8). */
   passBelow?: number;
+  /** How far off it judges each player (rating points, one standard deviation): its level's eye. */
+  eye?: number;
 }
 
 /**
@@ -644,63 +665,23 @@ export function generateCpuSealedList(
   return sealedListWith(state, seatIndex, sealedStyleFor(state.rule === "median" ? "read-the-room" : "sealed-list", difficulty));
 }
 
-/**
- * The sharpest list style each sealed group mode's CPUs learned by self-play
- * (scripts/cpu/sealed-learn.ts, scripts/cpu/tuning/sealed-<mode>.json). In
- * Sealed List the highest bid wins and is paid, so it leans its money onto
- * the stars and bids little on everyone else; in Read the Room the median bid
- * wins, so it bids high on everyone it wants.
- */
-export const SEALED_LEARNED: Record<"sealed-list" | "read-the-room", Required<Pick<SealedStyle, "star" | "role" | "scale" | "passBelow">>> = {
-  "sealed-list": { star: 2.32, role: 0.23, scale: 0.53, passBelow: 0 },
-  "read-the-room": { star: 2.16, role: 1.23, scale: 1.79, passBelow: 1 },
+/** The plain list style, where a level's learning starts (scripts/cpu/sealed-learn.ts). */
+export const SEALED_DEFAULT: Required<Pick<SealedStyle, "star" | "role" | "scale" | "passBelow">> = {
+  star: 1,
+  role: 1,
+  scale: 1,
+  passBelow: 8,
 };
 
 /**
- * How far each level has come from a beginner's habits to its mode's learned
- * style (0 to 1), set so the levels are evenly spread in strength from Rookie
- * to Legend in that mode (scripts/cpu/sealed-tune.ts, tuning/sealed/tune-<mode>.json).
- */
-export const SEALED_LEVEL_MIX: Record<"sealed-list" | "read-the-room", Record<CpuTier, number>> = {
-  "sealed-list": {
-    rookie: 0,
-    pro: 0.446,
-    starter: 0.61,
-    "all-star": 0.656,
-    superstar: 0.705,
-    "hall-of-fame": 0.819,
-    legend: 1,
-  },
-  "read-the-room": {
-    rookie: 0,
-    pro: 0.099,
-    starter: 0.343,
-    "all-star": 0.529,
-    superstar: 0.575,
-    "hall-of-fame": 0.757,
-    legend: 1,
-  },
-};
-
-/**
- * A level's list style in a sealed group mode: a mix of the beginner's
- * (Rookie's old style: even bids, role players overpaid) and the mode's
- * learned one; the two lowest levels still buy scrubs, the two highest bid steadily.
+ * A level's list style in a sealed group mode: what that level learned works
+ * there (src/domain/cpu/cpuStrategies SEALED_STRATEGY), judged with its
+ * level's eye, priced steadily from All-Star up.
  */
 export function sealedStyleFor(mode: "sealed-list" | "read-the-room", difficulty: CpuDifficulty): SealedStyle {
   const tier = normalizeDifficulty(difficulty) as CpuTier;
-  const x = SEALED_LEVEL_MIX[mode][tier];
-  const from = { star: 1, role: 1.3, scale: 1, passBelow: 8 };
-  const to = SEALED_LEARNED[mode];
-  const mix = (k: keyof typeof from) => from[k] + (to[k] - from[k]) * x;
-  return {
-    star: mix("star"),
-    role: mix("role"),
-    scale: mix("scale"),
-    passBelow: mix("passBelow"),
-    steady: x >= 0.8,
-    ...(tier === "rookie" ? { scrubBid: 3 } : tier === "pro" ? { scrubBid: 2 } : {}),
-  };
+  const x = CPU_LADDER[tier];
+  return { ...(SEALED_STRATEGY[mode]?.[tier] ?? SEALED_DEFAULT), eye: eyeAt(x), steady: x >= 0.6 };
 }
 
 export function sealedListWith(state: GroupState, seatIndex: number, style: SealedStyle): GroupLine[] {
@@ -711,13 +692,20 @@ export function sealedListWith(state: GroupState, seatIndex: number, style: Seal
   const r = (tag: string) => random(`sealed:${seatIndex}:${tag}`);
 
   const VALUE_MUL = (STARTING_BUDGET / ROSTER_SIZE) * 1.667;
-  const { star, role, steady = false, scrubBid, scale = 1, passBelow = 8 } = style;
+  const { star, role, steady = false, scrubBid, scale = 1, passBelow = 8, eye = 0 } = style;
+  // Its read of each player: the rating, give or take its eye.
+  const seenOf = (player: Player) => {
+    if (eye <= 0) return player.rating;
+    const u = Math.max(r(`eye-u:${player.id}`), 1e-9);
+    return player.rating + eye * Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * r(`eye-v:${player.id}`));
+  };
   const scrub = (player: Player): GroupLine =>
     scrubBid
       ? { player_id: player.id, passed: false, amount: scrubBid }
       : { player_id: player.id, passed: true, amount: 0 };
 
-  return pool.map((player) => {
+  return pool.map((actual) => {
+    const player = { ...actual, rating: seenOf(actual) };
     // Base value from rating
     const trueValue = (player.rating / 100) * VALUE_MUL;
     const variance = steady ? 1 + (r(`v:${player.id}`) * 0.4 - 0.1) : 1 + (r(`v:${player.id}`) * 0.8 - 0.3); // 0.9x to 1.3x, else 0.7x to 1.5x

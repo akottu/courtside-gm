@@ -1,0 +1,116 @@
+{
+  "mode": "nomination",
+  "ladder": {
+    "rookie": 0,
+    "pro": 0.25,
+    "starter": 0.45,
+    "all-star": 0.6,
+    "superstar": 0.75,
+    "hall-of-fame": 0.88,
+    "legend": 1
+  },
+  "rounds": 1,
+  "drafts": 10,
+  "strategies": {
+    "rookie": {
+      "star": -0.959,
+      "pace": 0.159,
+      "greed": 1.663,
+      "plan": false,
+      "guess": 0.536
+    },
+    "pro": {
+      "star": 0,
+      "pace": 0,
+      "greed": 1,
+      "plan": true,
+      "guess": 0.5
+    },
+    "starter": {
+      "star": 0,
+      "pace": 0,
+      "greed": 1,
+      "plan": true,
+      "guess": 0.5
+    },
+    "all-star": {
+      "star": -0.782,
+      "pace": 0.328,
+      "greed": 1.01,
+      "plan": true,
+      "guess": 0.452
+    },
+    "superstar": {
+      "star": 0.008,
+      "pace": 0.216,
+      "greed": 0.781,
+      "plan": false,
+      "guess": 0.54
+    },
+    "hall-of-fame": {
+      "star": 0,
+      "pace": 0,
+      "greed": 1,
+      "plan": true,
+      "guess": 0.5
+    },
+    "legend": {
+      "star": 0,
+      "pace": 0,
+      "greed": 1,
+      "plan": true,
+      "guess": 0.5
+    }
+  },
+  "history": [
+    {
+      "round": 0,
+      "tier": "rookie",
+      "before": 0.128,
+      "after": 0.13,
+      "kept": true
+    },
+    {
+      "round": 0,
+      "tier": "pro",
+      "before": 0.195,
+      "after": 0.181,
+      "kept": false
+    },
+    {
+      "round": 0,
+      "tier": "starter",
+      "before": 0.458,
+      "after": 0.381,
+      "kept": false
+    },
+    {
+      "round": 0,
+      "tier": "all-star",
+      "before": 0.518,
+      "after": 0.548,
+      "kept": true
+    },
+    {
+      "round": 0,
+      "tier": "superstar",
+      "before": 0.653,
+      "after": 0.677,
+      "kept": true
+    },
+    {
+      "round": 0,
+      "tier": "hall-of-fame",
+      "before": 0.725,
+      "after": 0.694,
+      "kept": false
+    },
+    {
+      "round": 0,
+      "tier": "legend",
+      "before": 0.781,
+      "after": 0.719,
+      "kept": false
+    }
+  ]
+}
