@@ -20,6 +20,8 @@ import { viablePools } from "@/domain/players/randomPool";
 import { currentDay } from "@/domain/progression/missions";
 import { kFor, RATING_START } from "@/domain/pvp/rating";
 import { HttpError } from "./apiServer";
+import { rewardPuzzle } from "./rewards";
+import { isDailyPuzzleId } from "@/domain/modes/puzzleIds";
 
 export const PUZZLE_FORMAT = "perfect-team";
 /** How many puzzles the next-puzzle pick chooses among. */
@@ -123,6 +125,8 @@ export interface AttemptOutcome {
   rating: number;
   change: number;
   puzzleRating: number;
+  /** Coins the first try at the day's puzzle earned. */
+  coins?: number;
 }
 
 /**
@@ -169,8 +173,10 @@ export async function attemptPuzzle(
     p_puzzle_change: puzzleChange,
   });
   if (error) throw new Error(`record_puzzle_attempt: ${error.message}`);
+  // The day's puzzle pays coins like the other daily puzzles; the pool puzzles are practice.
+  const coins = rated && isDailyPuzzleId(ref.id) ? await rewardPuzzle(db, userId, `perfect-team:${ref.id}`, result) : 0;
   return rated
-    ? { rated: true, score, best, result, rating: rating + change, change, puzzleRating: puzzleBefore }
+    ? { rated: true, score, best, result, rating: rating + change, change, puzzleRating: puzzleBefore, coins }
     : { rated: false, score, best, result, rating, change: 0, puzzleRating: puzzleBefore };
 }
 

@@ -3,13 +3,16 @@
  * rates it (POST /api/connections, { day, guesses }). The server replays the
  * guesses against the day's puzzle (src/server/dailyPuzzles.ts): solved with
  * 0-1 mistakes is a win, solved with more a draw, not solved a loss; an
- * unfinished puzzle is refused, and only the first try moves the ratings.
+ * unfinished puzzle is refused, and only the first try moves the ratings
+ * and pays coins (a win's, a draw's or a loss's).
  * Runs against the local Supabase stack; today is the real Eastern day.
  */
 import { before, describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { dailyConnectionsSeed, makeConnections } from "@/domain/modes/connections";
 import { currentDay } from "@/domain/progression/missions";
+import { puzzleCoins } from "@/domain/progression/coins";
+import { coinsOf } from "../../helpers/payoutApi";
 import { errorOf, newSignedInPlayer, post, useLocalStack, type TestPlayer } from "../../helpers/localSupabase";
 
 useLocalStack();
@@ -36,6 +39,20 @@ describe("connections rate", { concurrency: true }, () => {
     assert.equal(res.status, 200);
     const body = (await res.json()) as { won: boolean; mistakes: number; rating: { rated: boolean; result: number } };
     assert.deepEqual([body.won, body.mistakes, body.rating.rated, body.rating.result], [true, 0, true, 1]);
+  });
+
+  test("the first try pays the day's puzzle coins (a win's), once; a second try pays nothing", async () => {
+    const me = await newSignedInPlayer();
+    const [before] = await coinsOf([me.id]);
+    const first = (await (await send({ day: currentDay(), guesses: groups() }, me)).json()) as {
+      rating: { coins?: number };
+    };
+    assert.equal(first.rating.coins, puzzleCoins(1));
+    const again = (await (await send({ day: currentDay(), guesses: groups() }, me)).json()) as {
+      rating: { rated: boolean; coins?: number };
+    };
+    assert.equal(again.rating.rated, false);
+    assert.deepEqual(await coinsOf([me.id]), [before + puzzleCoins(1)]);
   });
 
   test("solved with two mistakes is a draw", async () => {
