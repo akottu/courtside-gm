@@ -168,7 +168,7 @@ const ENTRIES: Omit<ModeInfo, "color">[] = [
     name: "Playoff Run",
     emoji: "🏆",
     href: "/playoff-run",
-    tagline: "You and 7 CPU GMs draft from one 40-player pool · then a bracket",
+    tagline: "You and 15 CPU GMs draft from one 80-player pool · then a 16-team bracket",
     kind: "Solo",
     plays: ["Solo"],
   },

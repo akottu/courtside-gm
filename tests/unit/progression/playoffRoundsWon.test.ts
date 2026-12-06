@@ -8,7 +8,7 @@
  */
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { playoffRoundsWon } from "@/domain/progression/modeBoards";
+import { PLAYOFF_SIXTEEN_FROM, playoffRoundsWon } from "@/domain/progression/modeBoards";
 
 // ── Happy path ────────────────────────────────────────────────────────────────
 
@@ -24,6 +24,20 @@ test("a lost run won the rounds before its loss: quarterfinal 0, semifinal 1, Fi
     ["0-1", "1-1", "2-1"].map((s) => playoffRoundsWon(s, false)),
     [0, 1, 2],
   );
+});
+
+test("a 16-team run (from PLAYOFF_SIXTEEN_FROM) counts from the title: Finals 2, semifinal 1, earlier 0", () => {
+  const at = "2026-12-07T00:00:00Z";
+  assert.deepEqual(
+    ["0-1", "1-1", "2-1", "3-1"].map((s) => playoffRoundsWon(s, false, at)),
+    [0, 0, 1, 2],
+  );
+  assert.equal(playoffRoundsWon("4-0", true, at), 3);
+});
+
+test("an 8-team run saved before PLAYOFF_SIXTEEN_FROM is read as before", () => {
+  assert.equal(playoffRoundsWon("2-1", false, "2026-12-01T00:00:00Z"), 2);
+  assert.equal(playoffRoundsWon("2-1", false, PLAYOFF_SIXTEEN_FROM), 1);
 });
 
 // ── Sad path ─────────────────────────────────────────────────────────────────

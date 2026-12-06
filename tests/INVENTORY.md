@@ -6,7 +6,7 @@ Every action a player or the server can take, read from the code, and the tests 
 - **Tests** (generated): the test files that import the rule, reach the route and name the op, visit the page, or name the database function or table. Guard tests (`api/guards/`) cover every route's refusal of callers without credentials.
 - **Happy / Sad / Invalid** (written by people): `yes` when a test in the Tests column checks that path, `missing`, or `n/a: <reason>` when the path can't happen. **Notes** (written by people): anything a reader needs, e.g. “only reached through X”.
 
-**759 actions: 742 have all three paths, 17 are missing at least one, 0 are unreviewed.**
+**760 actions: 743 have all three paths, 17 are missing at least one, 0 are unreviewed.**
 
 ## API /api/account/admin
 
@@ -778,6 +778,7 @@ Every action a player or the server can take, read from the code, and the tests 
 | `pvp/fillers.ts isFiller` | [unit/pvp/isFiller.test.ts](unit/pvp/isFiller.test.ts) | yes | yes | yes |  |
 | `pvp/fillers.ts trimFillers` | [unit/pvp/trimFillers.test.ts](unit/pvp/trimFillers.test.ts) | yes | yes | yes |  |
 | `pvp/groupDraft.ts allPassList` | [api/group/force.test.ts](api/group/force.test.ts), [unit/group/groupList.test.ts](unit/group/groupList.test.ts), [unit/group/sealedDraft.test.ts](unit/group/sealedDraft.test.ts) | yes | n/a: builds a list from the server's own draft state; no refusal case | n/a: takes only the server's own GroupState |  |
+| `pvp/groupDraft.ts bracketOrder` | [unit/group/bracketOrder.test.ts](unit/group/bracketOrder.test.ts) | yes | yes | yes |  |
 | `pvp/groupDraft.ts bracketPlaces` | [unit/group/bracket.test.ts](unit/group/bracket.test.ts) | yes | yes | n/a: takes only playBracket's output |  |
 | `pvp/groupDraft.ts createGroupDraft` | [unit/cpu/sealedList.test.ts](unit/cpu/sealedList.test.ts), [unit/cpu/sealedListWith.test.ts](unit/cpu/sealedListWith.test.ts), [unit/cpu/standardBidLevels.test.ts](unit/cpu/standardBidLevels.test.ts), [unit/group/createGroupDraft.test.ts](unit/group/createGroupDraft.test.ts), [unit/group/medianDraft.test.ts](unit/group/medianDraft.test.ts) | yes | yes | yes | unit/group/createGroupDraft.test.ts: sad = game type too small (throws), invalid = unknown game type. |
 | `pvp/groupDraft.ts drawGroupPool` | [unit/group/drawGroupPool.test.ts](unit/group/drawGroupPool.test.ts) | yes | yes | yes | unit/group/drawGroupPool.test.ts: even positions, game types that can't balance (Clutch, only PGs), too few players / unknown game type throw. Only caller is createGroupDraft; its '_players' argument is unused. |
