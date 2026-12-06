@@ -12,9 +12,7 @@ import { STARTING_BUDGET, type Player } from "@/domain/types";
  */
 
 export type Reward =
-  | { kind: "jersey"; playerId: number; team?: string }
-  | { kind: "color"; id: string }
-  | { kind: "ring"; id: string };
+  { kind: "jersey"; playerId: number; team?: string } | { kind: "color"; id: string } | { kind: "ring"; id: string };
 
 export type AchievementCategory =
   | "Legends"

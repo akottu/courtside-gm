@@ -109,8 +109,7 @@ export function cpuTierColor(id: string | null | undefined): string {
   const legacy: Record<string, CpuTier> = { easy: "rookie", medium: "starter", hard: "superstar" };
   const tier = (id &&
     (Object.hasOwn(CPU_TIER_COLORS, id) ? id : Object.hasOwn(legacy, id) ? legacy[id] : undefined)) as
-    | CpuTier
-    | undefined;
+    CpuTier | undefined;
   return tier ? CPU_TIER_COLORS[tier] : "#a3a3a3";
 }
 
