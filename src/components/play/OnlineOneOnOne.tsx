@@ -27,7 +27,6 @@ export default function OnlineOneOnOne({ mode }: { mode: ModeInfo }) {
         <Icon name="casino" /> Random pool · rated as {mode.name}
       </p>
       <p className="text-xs text-neutral-500">
-        Some GMs are AI GMs, so there&apos;s always a game.{" "}
         <button
           onClick={() => void open()}
           disabled={busy}

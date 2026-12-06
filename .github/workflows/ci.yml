@@ -1,9 +1,11 @@
 name: CI
 
+# Pull requests only: the merge to main was already tested as the PR (CLAUDE.md "Free-plan limits").
 on:
-  push:
-    branches: [main]
   pull_request:
+    paths-ignore:
+      - "**/*.md"
+  workflow_dispatch: {}
 
 concurrency:
   group: ci-${{ github.ref }}

@@ -1,4 +1,4 @@
-# The AI GMs run here, not on the site: a pass every 10 minutes (src/server/botTick,
+# The AI GMs run here, not on the site: a pass every 20 minutes (src/server/botTick,
 # also playing the day's scheduled games) and the nightly backfill
 # (src/app/api/cron/backfill). On the site their CPU time counted against the
 # host's free allowance and got the site paused; GitHub Actions are free for
@@ -8,7 +8,7 @@
 name: Bots
 on:
   schedule:
-    - cron: "*/10 * * * *"
+    - cron: "*/20 * * * *"
     - cron: "50 4 * * *"
   workflow_dispatch:
     inputs:
