@@ -43,6 +43,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       "falling-price",
       "downhill",
       "gauntlet",
+      "cinderella",
+      "survivor",
       "perfect-team",
       "higher-lower",
       "playoff-run",
