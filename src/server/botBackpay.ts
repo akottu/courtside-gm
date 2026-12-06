@@ -72,7 +72,7 @@ export async function backpayBots(db: SupabaseClient, deadline: number): Promise
     .maybeSingle();
   const today = easternMidnight(new Date());
   if (first) {
-    for (let day = easternMidnight(new Date(first.played_at as string)); day < today;) {
+    for (let day = easternMidnight(new Date(first.played_at as string)); day < today; ) {
       if (Date.now() > deadline) return [...log, "backpay: out of time, continues next pass"];
       const noon = new Date(day.getTime() + 12 * 3600_000);
       log.push(...(await payDailyBoard(db, noon, { onlyBots: true })));

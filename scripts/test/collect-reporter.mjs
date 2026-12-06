@@ -18,16 +18,14 @@ export default async function* collect(source) {
     if (event.type !== "test:pass" && event.type !== "test:fail") continue;
     const { data } = event;
     const todo = data.todo !== undefined && data.todo !== false;
-    yield (
-      JSON.stringify({
-        file: rel(data.file),
-        name: data.name,
-        nesting: data.nesting,
-        suite: data.details?.type === "suite",
-        ms: data.details?.duration_ms ?? 0,
-        result: todo ? "todo" : data.skip ? "skip" : event.type === "test:pass" ? "pass" : "fail",
-        error: event.type === "test:fail" && !todo ? describe(data.details?.error) : undefined,
-      }) + "\n"
-    );
+    yield JSON.stringify({
+      file: rel(data.file),
+      name: data.name,
+      nesting: data.nesting,
+      suite: data.details?.type === "suite",
+      ms: data.details?.duration_ms ?? 0,
+      result: todo ? "todo" : data.skip ? "skip" : event.type === "test:pass" ? "pass" : "fail",
+      error: event.type === "test:fail" && !todo ? describe(data.details?.error) : undefined,
+    }) + "\n";
   }
 }

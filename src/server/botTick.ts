@@ -3,8 +3,8 @@
  * anyone likes: everything a bot does is planned for a set moment in its
  * online window, and a pass only does what's due and not done yet.
  *
- * Runs from /api/bots/tick: the database calls it every 10 minutes (pg_cron,
- * db/schema), visitors' browsers ping it, and a GitHub Action is a backstop.
+ * Runs from GitHub Actions every 10 minutes (scripts/bots/tick.ts,
+ * .github/workflows/bots.yml), off the site; /api/bots/tick runs it by hand.
  */
 import "server-only";
 import { finishLastMonthIfNeeded, franchiseBots } from "./franchiseServer";
@@ -68,7 +68,7 @@ const BOT_MODE_WEEK_TO = 21 * 60;
 export async function runBotTick(
   db: SupabaseClient,
   now = Date.now(),
-  /** `schedule`: also play the day's scheduled games (only the database's 10-minute call sets it). */
+  /** `schedule`: also play the day's scheduled games (the GitHub Actions pass sets it). */
   opts: { schedule?: boolean } = {},
 ): Promise<string[]> {
   const log: string[] = [];

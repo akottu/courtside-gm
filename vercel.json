@@ -11,10 +11,6 @@
       "schedule": "0 1 * * *"
     },
     {
-      "path": "/api/cron/backfill",
-      "schedule": "50 4 * * *"
-    },
-    {
       "path": "/api/cron/gm-titles",
       "schedule": "0 4 * * *"
     },

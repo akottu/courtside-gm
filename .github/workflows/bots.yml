@@ -1,14 +1,43 @@
-# A backstop for the bots (src/server/botTick). The database calls the tick every
-# 10 minutes (pg_cron, db/schema/09-site.sql) and visitors' browsers ping it;
-# GitHub often delays or skips scheduled runs, so don't rely on this one.
+# The AI GMs run here, not on the site: a pass every 10 minutes (src/server/botTick,
+# also playing the day's scheduled games) and the nightly backfill
+# (src/app/api/cron/backfill). On the site their CPU time counted against the
+# host's free allowance and got the site paused; GitHub Actions are free for
+# this public repo. Needs the repo secrets NEXT_PUBLIC_SUPABASE_URL and
+# SUPABASE_SERVICE_ROLE_KEY. GitHub may run a scheduled job late or skip one;
+# a pass only does what's already due, so a late one catches up.
 name: Bots
 on:
   schedule:
-    - cron: "7,37 * * * *"
-  workflow_dispatch: {}
+    - cron: "*/10 * * * *"
+    - cron: "50 4 * * *"
+  workflow_dispatch:
+    inputs:
+      job:
+        description: "tick or backfill"
+        default: tick
+
+# One bots job at a time; a queued pass waits rather than overlapping.
+concurrency:
+  group: bots
+  cancel-in-progress: false
+
 jobs:
-  tick:
+  bots:
     runs-on: ubuntu-latest
-    timeout-minutes: 2
+    timeout-minutes: 10
+    env:
+      NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
     steps:
-      - run: curl -fsS --max-time 90 https://www.courtsidegm.com/api/bots/tick || true
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Nightly backfill
+        if: github.event.schedule == '50 4 * * *' || inputs.job == 'backfill'
+        run: npx tsx --conditions=react-server scripts/bots/backfill.ts
+      - name: Bot tick
+        if: github.event.schedule != '50 4 * * *' && inputs.job != 'backfill'
+        run: npx tsx --conditions=react-server scripts/bots/tick.ts

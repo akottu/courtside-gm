@@ -62,7 +62,7 @@ The tests leave these out rather than lock in the wrong behavior. Each needs a d
 - [x] ~~`admin/regen-titles` checks the API key before the caller~~: it checks the admin first. `tests/api/guards/` now checks every route refuses callers without credentials (reading the approved public list from architecture-standards).
 - [x] ~~Route inputs not fully checked~~: group `customDeadlineHours` must be 1 hour to a week (400 otherwise, checked before any database read); `/api/notifications` `limit` must be a whole number from 1 (400 otherwise); bid amounts go through `bidAmountOf`, so only a real number is a bid (tested).
 - [x] ~~Group cancel ignores its version check~~: a lost race is a 409 (tested).
-- [ ] **The schema schedules a call to production** (`db/schema/09-site.sql`): building a database from `db/schema/` (a new dev project, a restore, the local test stack) adds a `pg_cron` job that calls `https://www.courtsidegm.com/api/bots/tick` every 10 minutes. The test setups switch it off (`supabase/local-only.sql`, `tests/helpers/db.ts`); the dev project would still call production. Fix: take the URL from a per-database setting, or move the job to a production-only script.
+- [x] ~~**The schema schedules a call to production**~~ (`db/schema/09-site.sql`): the `bot-tick` job is gone; the bots run from GitHub Actions (`.github/workflows/bots.yml`).
 - [x] **`GET /api/tournament` is public and writes** (seeds the week's tournament on first visit) but isn't on the approved public list. It's the one `KNOWN_GAPS` entry in `tests/helpers/guardsApi.ts` (checked by `tests/api/guards/knownGaps.test.ts`). Decide in Phase 5.6. Removed: /tournament is gone.
 
 ## Bugs found by the test-suite rewrite (2026-12-01)

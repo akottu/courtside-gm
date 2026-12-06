@@ -419,17 +419,19 @@ export async function finishMonth(db: SupabaseClient, month: string): Promise<vo
         {
           month,
           // Everything the results page shows, as it stood when the month ended.
-          standings: table.map((t, i): FinalStanding => ({
-            rank: i + 1,
-            userId: t.userId,
-            name: t.name,
-            avatar: t.avatar,
-            bot: t.bot,
-            score: t.score,
-            money: t.money,
-            spent: t.spent,
-            roster: t.roster as FinalStanding["roster"],
-          })),
+          standings: table.map(
+            (t, i): FinalStanding => ({
+              rank: i + 1,
+              userId: t.userId,
+              name: t.name,
+              avatar: t.avatar,
+              bot: t.bot,
+              score: t.score,
+              money: t.money,
+              spent: t.spent,
+              roster: t.roster as FinalStanding["roster"],
+            }),
+          ),
           bracket,
           champion,
         },

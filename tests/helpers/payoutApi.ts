@@ -1,6 +1,6 @@
 /**
  * Shared setup for the bot-tick payout tests (tests/api/bots/tick*Pay*.test.ts):
- * a pass of GET|POST /api/bots/tick that pays real coins to the test's own
+ * a pass of GET|POST /api/bots/tick (with the cron secret) that pays real coins to the test's own
  * players, against the local Supabase stack.
  *
  * A pass acts on everyone and other API files run at the same time, so a
@@ -22,6 +22,10 @@ import { randomUUID } from "node:crypto";
 import { useLocalStack } from "./localSupabase";
 import { withView } from "./adminCronApi";
 import { atTime } from "./economyApi";
+import { withCronSecret } from "./guardsApi";
+
+/** The cron secret the tick runs with in these tests (the route needs one). */
+const TICK_SECRET = "tick-pay-test-secret";
 
 const db = () => useLocalStack().admin;
 
@@ -68,7 +72,16 @@ export async function passAt(
         one_time_updates: ["id", nothing],
       },
     },
-    () => atTime(at, () => route(new Request(`http://localhost/api/bots/tick${schedule ? "?schedule=1" : ""}`))),
+    () =>
+      atTime(at, () =>
+        withCronSecret(TICK_SECRET, () =>
+          route(
+            new Request(`http://localhost/api/bots/tick${schedule ? "?schedule=1" : ""}`, {
+              headers: { authorization: `Bearer ${TICK_SECRET}` },
+            }),
+          ),
+        ),
+      ),
   );
   if (result.status !== 200) throw new Error(`tick answered ${result.status}: ${await result.text()}`);
   const body = (await result.json()) as { ok: boolean; log?: string[]; skipped?: string };

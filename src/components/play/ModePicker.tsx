@@ -11,7 +11,11 @@ export const SEALED_CHOICE = "sealed-list" as const;
 export const ROOM_CHOICE = "read-the-room" as const;
 export const TAG_CHOICE = "tag-team" as const;
 export type GroupModeId =
-  typeof PLAYOFF_CHOICE | typeof GAUNTLET_CHOICE | typeof SEALED_CHOICE | typeof ROOM_CHOICE | typeof TAG_CHOICE;
+  | typeof PLAYOFF_CHOICE
+  | typeof GAUNTLET_CHOICE
+  | typeof SEALED_CHOICE
+  | typeof ROOM_CHOICE
+  | typeof TAG_CHOICE;
 export type ModeChoice = GameModeId | GroupModeId;
 
 /** Playoff Run is played against CPUs only now (its page), so it's no longer a group choice here. */

@@ -178,7 +178,7 @@ Server writes (`src/server/franchiseServer.ts`, `/api/franchise`); everyone read
 | `award_coins_server(uid, amount)` | Add coins to a balance (refuses a negative amount) | Server |
 | `update_daily_streak(user_id)` | Count today (Eastern) toward the streak | Server |
 
-Scheduled job (`schema/09-site.sql`, pg_cron + pg_net): `bot-tick` calls `/api/bots/tick` every 10 minutes, so the AI GMs play the day's schedule whether or not anyone has the site open.
+No scheduled jobs: the AI GMs run from GitHub Actions (`.github/workflows/bots.yml`), not from a database job calling the site. Production's old `bot-tick` job is removed by `changes/2026-12-06-1-bots-off-the-site.sql`.
 
 `rls_auto_enable()` also exists in production: a Supabase-managed event trigger that turns RLS on for new tables. It isn't ours; `schema/` doesn't create it.
 

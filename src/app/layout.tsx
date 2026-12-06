@@ -3,7 +3,6 @@ import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/react";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
-import BotPulse from "@/components/play/BotPulse";
 import ChooseGmName from "@/components/site/ChooseGmName";
 import ErrorReporter from "@/components/site/ErrorReporter";
 import GaInternalTag from "@/components/site/GaInternalTag";
@@ -143,7 +142,6 @@ export default function RootLayout({
         {/* GA4 — measurement ID from NEXT_PUBLIC_GA_ID env var */}
         {process.env.NEXT_PUBLIC_GA_ID && <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />}
         <GaInternalTag />
-        <BotPulse />
         <ErrorReporter />
       </body>
     </html>
