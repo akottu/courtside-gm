@@ -6,7 +6,10 @@
  *
  * Every team faces the same dice: a puzzle's series is drawn from its own
  * seed, whoever is playing, so a stronger team never does worse than a weaker
- * one on the same night. Par is the cheapest winning team there is.
+ * one on the same night. The best score is the cheapest winning team there
+ * is; par sits a quarter above it, so a sharp pick makes par and a sharper one
+ * a birdie (in simulation, sharp winning picks are at or under par about half
+ * the time; at the old par, the best score itself, about one in ten).
  *
  * A day's puzzle (`d~2026-12-03`) is the same for everyone; practice puzzles
  * (`x~<letters/digits>`) are fresh ones.
@@ -24,9 +27,20 @@ import { costOf, perfectRoster, perfectScore, pricePool, type PricedPlayer } fro
 export const BTN_ROSTER = 5;
 /** Players on the market. */
 export const BTN_MARKET = 15;
-/** Par is kept in this range, so a puzzle is neither free nor out of reach. */
+/** The best score (the cheapest winning team) is kept in this range, so a puzzle is neither free nor out of reach. */
 export const BTN_PAR_MIN = 12;
 export const BTN_PAR_MAX = 30;
+/** Par is the best score plus this share of it (rounded): reachable for a good pick, beatable for a great one. */
+export const BTN_PAR_MARGIN = 0.25;
+/** The first day's puzzle with par above the best score; earlier days keep par at the best score (their boards were scored that way). */
+export const BTN_PAR_MARGIN_FROM = "2026-12-08";
+
+/** Par for a puzzle whose cheapest winning team costs `best`. */
+export function parFor(best: number, id: string): number {
+  const day = id.startsWith("d~") ? id.slice(2) : null;
+  if (day && day < BTN_PAR_MARGIN_FROM) return best;
+  return best + Math.round(BTN_PAR_MARGIN * best);
+}
 /** Players on the market and the target are in at least this many pools: known names. */
 export const BTN_MIN_POOLS = 4;
 
@@ -40,9 +54,11 @@ export interface BeatPuzzle {
   target: Roster;
   /** Its team score (chemistry in). */
   targetScore: number;
-  /** The cheapest winning team's cost, and one such team. */
+  /** What a good score is: the best score plus BTN_PAR_MARGIN of it. */
   par: number;
-  parPicks: PricedPlayer[];
+  /** The cheapest winning team's cost (the best score), and one such team. */
+  best: number;
+  bestPicks: PricedPlayer[];
 }
 
 /** A day's puzzle, a practice one, and whether an id is one (src/domain/modes/puzzleIds). */
@@ -59,14 +75,14 @@ export function beatSeries(puzzle: Pick<BeatPuzzle, "id" | "pool" | "target">, p
 
 /**
  * The cheapest five that win: every five, cheapest first, the first winner
- * kept. Teams are tried by cost, then by team score (stronger first), so
- * par's team is the best one at that price. A rare team the skip passes over
- * can beat par by a stroke or two; that's an eagle, not an error.
+ * kept. Teams are tried by cost, then by team score (stronger first), so the
+ * team kept is the strongest at that price. A rare team the skip passes over
+ * can come in a stroke or two under it.
  */
-function findPar(
+function findBest(
   market: PricedPlayer[],
   puzzle: Pick<BeatPuzzle, "id" | "pool" | "target">,
-): { par: number; picks: PricedPlayer[] } | null {
+): { cost: number; picks: PricedPlayer[] } | null {
   const fives: { picks: PricedPlayer[]; cost: number; score: number }[] = [];
   const pick: PricedPlayer[] = [];
   const walk = (start: number) => {
@@ -86,13 +102,13 @@ function findPar(
   let lost = -Infinity;
   for (const f of fives) {
     if (f.score <= lost) continue;
-    if (beatSeries(puzzle, f.picks).winner === "user") return { par: f.cost, picks: f.picks };
+    if (beatSeries(puzzle, f.picks).winner === "user") return { cost: f.cost, picks: f.picks };
     lost = f.score;
   }
   return null;
 }
 
-/** A puzzle from its id: the pool, the market, the target and par (tried until par lands in range). */
+/** A puzzle from its id: the pool, the market, the target, the best score and par (tried until the best score lands in range). */
 export function makeBeatPuzzle(id: string): BeatPuzzle {
   const daily = id.startsWith("d~");
   const fame = new Map(playerDirectory().map((p) => [p.id, p.pools]));
@@ -115,13 +131,23 @@ export function makeBeatPuzzle(id: string): BeatPuzzle {
       players.slice(BTN_MARKET, BTN_MARKET + BTN_ROSTER).map((player) => ({ player, paid: 0, userBid: 0, cpuBid: 0 })),
     );
     const base = { id, pool, target };
-    const found = findPar(market, base);
-    if (!found || found.par < BTN_PAR_MIN || found.par > BTN_PAR_MAX) continue;
+    const found = findBest(market, base);
+    if (!found || found.cost < BTN_PAR_MIN || found.cost > BTN_PAR_MAX) continue;
     const targetScore = perfectScore(
       target.flatMap((e) => (e ? [{ player: e.player, price: 0 }] : [])),
       pool,
     );
-    return { id, daily, pool, market, target, targetScore, par: found.par, parPicks: found.picks };
+    return {
+      id,
+      daily,
+      pool,
+      market,
+      target,
+      targetScore,
+      par: parFor(found.cost, id),
+      best: found.cost,
+      bestPicks: found.picks,
+    };
   }
   throw new Error(`No Beat the Number puzzle fits for ${id}`);
 }

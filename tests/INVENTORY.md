@@ -6,7 +6,7 @@ Every action a player or the server can take, read from the code, and the tests 
 - **Tests** (generated): the test files that import the rule, reach the route and name the op, visit the page, or name the database function or table. Guard tests (`api/guards/`) cover every route's refusal of callers without credentials.
 - **Happy / Sad / Invalid** (written by people): `yes` when a test in the Tests column checks that path, `missing`, or `n/a: <reason>` when the path can't happen. **Notes** (written by people): anything a reader needs, e.g. “only reached through X”.
 
-**790 actions: 770 have all three paths, 20 are missing at least one, 0 are unreviewed.**
+**791 actions: 771 have all three paths, 20 are missing at least one, 0 are unreviewed.**
 
 ## API /api/account/admin
 
@@ -472,6 +472,7 @@ Every action a player or the server can take, read from the code, and the tests 
 | `modes/beatTheNumber.ts beatSeries` | none | missing | missing | missing |  |
 | `modes/beatTheNumber.ts beatShare` | [unit/modes/beatTheNumberPlay.test.ts](unit/modes/beatTheNumberPlay.test.ts) | yes | yes | n/a: takes a played result | win and loss lines |
 | `modes/beatTheNumber.ts makeBeatPuzzle` | [api/beat-the-number/record.test.ts](api/beat-the-number/record.test.ts), [unit/modes/beatTheNumberMake.test.ts](unit/modes/beatTheNumberMake.test.ts), [unit/modes/beatTheNumberPlay.test.ts](unit/modes/beatTheNumberPlay.test.ts), [unit/pvp/botPuzzles.test.ts](unit/pvp/botPuzzles.test.ts) | yes | n/a: every id makes a puzzle | n/a: ids checked by isBeatId first | market, target, par in range, same id same puzzle |
+| `modes/beatTheNumber.ts parFor` | [unit/modes/beatTheNumberMake.test.ts](unit/modes/beatTheNumberMake.test.ts) | yes | yes | n/a: takes any cost and id | from Dec 8 (and practice) par is the best score plus a quarter; earlier days keep par at the best score |
 | `modes/beatTheNumber.ts playBeat` | [unit/modes/beatTheNumberMake.test.ts](unit/modes/beatTheNumberMake.test.ts), [unit/modes/beatTheNumberPlay.test.ts](unit/modes/beatTheNumberPlay.test.ts), [unit/pvp/botPuzzles.test.ts](unit/pvp/botPuzzles.test.ts) | yes | yes | yes | par wins at E; cheapest five lose; not five market players refused |
 | `modes/beatTheNumber.ts toParText` | [unit/modes/beatTheNumberPlay.test.ts](unit/modes/beatTheNumberPlay.test.ts) | yes | yes | n/a: takes a number | even, over and under par |
 | `modes/biddingWar.ts canRaise` | [unit/modes/biddingWar.test.ts](unit/modes/biddingWar.test.ts) | yes | yes | yes | biddingWar.test: your turn with money; sad = broke can't raise; invalid = out of turn (through warRaise). |

@@ -1,13 +1,14 @@
 // Playing a Beat the Number puzzle (playBeat, beatSeries, toParText,
 // beatShare; src/domain/modes/beatTheNumber.ts): five market players play the
 // target on the puzzle's own dice; the score is what they cost, against par.
+// (Dec 3 is before par moved above the best score, so its par team scores E.)
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { beatShare, dailyBeatId, makeBeatPuzzle, playBeat, toParText } from "@/domain/modes/beatTheNumber";
 
 const P = makeBeatPuzzle(dailyBeatId("2026-12-03"));
 const ids = (n: number[]) => n.map((i) => P.market[i].player.id);
-const parIds = P.parPicks.map((p) => p.player.id);
+const parIds = P.bestPicks.map((p) => p.player.id);
 
 // ── Happy ────────────────────────────────────────────────────────────
 

@@ -23,6 +23,11 @@ export default function BeatTheNumber() {
   const g = useBeatTheNumber(params.get("p"));
   const { copy, copied, failed } = useCopyToClipboard();
   const { puzzle, result } = g;
+  const bestTeam = puzzle.bestPicks.map((p) => p.player.name).join(", ");
+  const bestLine =
+    puzzle.best === puzzle.par
+      ? `Par was $${puzzle.par}, the cheapest team that wins: ${bestTeam}.`
+      : `Par was $${puzzle.par}. The cheapest team that wins cost $${puzzle.best}: ${bestTeam}.`;
   const newPractice = () => router.push(`/beat-the-number?p=${practiceBeatId(Math.random())}`);
 
   return (
@@ -37,7 +42,7 @@ export default function BeatTheNumber() {
         </h1>
         <p className="text-sm text-neutral-400">
           Pick {BTN_ROSTER} who beat the team below in a best-of-7, spending as little as you can. Your score is what
-          you spent: par is the cheapest team that wins. Every team plays the same dice, so a stronger team never does
+          you spent, against par ({`$${puzzle.par}`}). Every team plays the same dice, so a stronger team never does
           worse.
           {g.daily && " Today's first try is the one on the board."}
         </p>
@@ -56,10 +61,8 @@ export default function BeatTheNumber() {
           </p>
           <p className="text-sm text-neutral-300">
             {result.won
-              ? `Won ${result.series.userWins}-${result.series.cpuWins}. Par was $${puzzle.par}: ${puzzle.parPicks
-                  .map((p) => p.player.name)
-                  .join(", ")}.`
-              : `No score. Par was $${puzzle.par}: ${puzzle.parPicks.map((p) => p.player.name).join(", ")}.`}
+              ? `Won ${result.series.userWins}-${result.series.cpuWins}. ${bestLine}`
+              : `No score. ${bestLine}`}
           </p>
           {g.daily && g.rating.status !== "idle" && (
             <PuzzleRatingNote attempt={g.rating} signedIn={!!user} onSignIn={() => void signInWithGoogle()} />
