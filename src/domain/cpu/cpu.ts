@@ -54,6 +54,9 @@ export const CPU_LADDER: Record<CpuTier, number> = {
 /** How far off (rating points, one standard deviation) a CPU of this sharpness judges a player. */
 export const eyeAt = (sharpness: number) => 16 * (1 - Math.max(0, Math.min(1, sharpness))) ** 1.4;
 
+/** Whether a group seat's user_id is a CPU GM's ("cpu-<tier>-<uuid>"). */
+export const isCpuSeatId = (userId: string): boolean => userId.startsWith("cpu-");
+
 /**
  * A group CPU seat's tier, from its user_id ("cpu-<tier>-<uuid>"). Seats made
  * before the seven tiers say easy, medium or hard (Pro, Starter, All-NBA).

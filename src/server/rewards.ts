@@ -69,6 +69,21 @@ async function grant(db: SupabaseClient, userId: string, source: string, ref: st
 }
 
 /**
+ * Coins for where a person finished a group game (Sealed List, Read the Room,
+ * Tag Team, The Cut, Playoff Run), once per game: the ledger's key is the
+ * group's id. Never throws: a failed award mustn't stop the game settling.
+ * Returns the coins credited.
+ */
+export async function rewardGroup(db: SupabaseClient, userId: string, groupId: string, coins: number): Promise<number> {
+  try {
+    return await grant(db, userId, "group", groupId, coins);
+  } catch (e) {
+    console.warn("[group] couldn't award coins:", e instanceof Error ? e.message : e);
+    return 0;
+  }
+}
+
+/**
  * Coins for the first try at a day's puzzle (each puzzle and day once, held to
  * the daily cap). Never throws: a failed award mustn't cost the player the
  * rating their try just earned. Returns the coins credited.

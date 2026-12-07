@@ -4,6 +4,7 @@ import type { GroupLobbyMode } from "@/domain/modes/modes";
 
 import { pollWhileVisible } from "./pollWhileVisible";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { groupOwing, type GroupLine, type GroupResults, type GroupState } from "@/domain/pvp/groupDraft";
 import { isUuid } from "@/domain/ids";
 import { roundToPlay, type GauntletMove, type GauntletState } from "@/domain/pvp/groupGauntlet";
@@ -141,6 +142,31 @@ export function vsCpusAction(modeId: string): GroupActionBody | null {
   if (modeId === "sealed-list" || modeId === "read-the-room")
     return { op: "sealed_vs_cpus", category: null, mode: modeId };
   return null;
+}
+
+/**
+ * Run it back for a group game you played against CPUs: starts the same mode
+ * against a fresh CPU field and opens it. `body` is the mode's vsCpusAction,
+ * or null when there's nothing to run back (people were in it).
+ */
+export function useGroupRerun(body: GroupActionBody | null) {
+  const router = useRouter();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const run = body
+    ? async () => {
+        setBusy(true);
+        setError(null);
+        const res = await groupAction(body);
+        if (!res.ok) {
+          setError(res.error);
+          setBusy(false);
+          return;
+        }
+        router.push(`/group/${res.data.id as string}`);
+      }
+    : undefined;
+  return { run, busy, error };
 }
 
 export async function groupAction(
