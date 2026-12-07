@@ -6,7 +6,7 @@ Every action a player or the server can take, read from the code, and the tests 
 - **Tests** (generated): the test files that import the rule, reach the route and name the op, visit the page, or name the database function or table. Guard tests (`api/guards/`) cover every route's refusal of callers without credentials.
 - **Happy / Sad / Invalid** (written by people): `yes` when a test in the Tests column checks that path, `missing`, or `n/a: <reason>` when the path can't happen. **Notes** (written by people): anything a reader needs, e.g. “only reached through X”.
 
-**785 actions: 765 have all three paths, 20 are missing at least one, 0 are unreviewed.**
+**787 actions: 767 have all three paths, 20 are missing at least one, 0 are unreviewed.**
 
 ## API /api/account/admin
 
@@ -632,6 +632,8 @@ Every action a player or the server can take, read from the code, and the tests 
 | `modes/survivor.ts survivorFreeAgents` | [unit/modes/survivor.test.ts](unit/modes/survivor.test.ts) | yes | yes | n/a: any pool id is looked up as getPool does | unit/modes/survivor: drawn from the pool outside the draft; sad: a pool all in the draft has none |
 | `modes/survivor.ts survivorLevel` | [unit/modes/survivor.test.ts](unit/modes/survivor.test.ts) | yes | yes | yes | unit/modes/survivor: Starter then up every 3 rounds, Legend for good; invalid: round below 1 |
 | `modes/survivor.ts survivorOpponent` | [unit/modes/survivor.test.ts](unit/modes/survivor.test.ts) | yes | n/a: every round gets a full seeded team | n/a: any round and pool draft a team | unit/modes/survivor: five players, same team for the same run |
+| `modes/survivor.ts survivorStrength` | [unit/modes/survivor.test.ts](unit/modes/survivor.test.ts) | yes | n/a: a pure measure of a roster | n/a: takes only rosters the game built | survivor.test: the built opponent's strength is measured against the target. |
+| `modes/survivor.ts survivorTarget` | [unit/modes/survivor.test.ts](unit/modes/survivor.test.ts) | yes | n/a: a formula on two numbers | n/a: rounds come only from the run | survivor.test: round 2 is the start edge under your team, each round a step closer. |
 | `modes/xfactor.ts adjustRoster` | [unit/modes/adjustRoster.test.ts](unit/modes/adjustRoster.test.ts) | yes | yes | yes | adjustRoster.test.ts: deltas added and rounded, input untouched; sad: floor at 30, a player who sat is a 60 (up or down); invalid: empty slots stay empty |
 | `modes/xfactor.ts assignTraits` | [unit/modes/assignTraits.test.ts](unit/modes/assignTraits.test.ts) | yes | n/a: every player gets a trait; nothing is refused | yes | assignTraits.test.ts: real trait ids, chance 10-50 in steps of 5 (every step seen over 200 players), seeded; invalid: empty pool |
 | `modes/xfactor.ts flipEvents` | none | missing | missing | missing | dead code: no callers at all; not tested on purpose (could be deleted, or head-to-head guests see X-Factor events from the wrong side) |

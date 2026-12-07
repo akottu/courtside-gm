@@ -45,8 +45,7 @@ test("a player plays round 1 of The Cut against seven CPUs: the standings show t
   await p.jp.page.waitForURL(/\/group\/[0-9a-f-]{36}$/);
   const id = idInUrl(p.jp.page, "group");
 
-  // Action: they play round 1's draft through.
-  await p.jp.page.getByRole("button", { name: /Play round 1$/ }).click();
+  // Action: they play round 1's draft through (Play vs 7 CPUs opens it straight away).
   await playRounds(p, "bid", "The Cut round 1", p.jp.page.getByText("Round 1 locked in", { exact: true }), {
     vsCpu: true,
   });

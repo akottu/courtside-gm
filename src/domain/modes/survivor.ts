@@ -3,11 +3,14 @@ import type { CpuTier } from "@/domain/cpu/cpu";
 import { drawFromPool } from "@/domain/players/categories";
 import { getPool } from "@/domain/players/pools";
 import type { Player, Roster } from "@/domain/types";
+import { chemistryBoost } from "@/domain/draft/chemistry";
+import { teamStrength } from "@/domain/simulation/simulation";
 
 /**
  * Survivor: draft one team, then keep it alive. The first series is against
  * the CPU you drafted against; after that, every round brings a fresh CPU
- * team, a little tougher every few rounds. Win a series and your best player
+ * team from your own pool, a little weaker than yours at first and a little
+ * tougher every round. Win a series and your best player
  * retires: you pick his replacement from the players nobody drafted, and he
  * takes the same slot. One series lost ends the run; the score is the streak.
  */
@@ -56,11 +59,57 @@ export function signReplacement(roster: Roster, slot: number, player: Player): R
   return roster.map((entry, i) => (i === slot ? { player, paid: 0, userBid: 0, cpuBid: 0 } : entry));
 }
 
+/** How much weaker than your team round 2's opponent is built to be (team strength, chemistry in). */
+export const SURVIVOR_START_EDGE = 2.5;
+/** How much stronger, relative to your team, each round after that is. */
+export const SURVIVOR_STEP = 0.75;
+
+/**
+ * The team strength round `round`'s opponent is built to: your team's own
+ * strength now, less a head start that shrinks by SURVIVOR_STEP a round. Your
+ * team already loses its best player every win, so this alone sets the climb:
+ * favoured in round 2, about even by round 5 or 6, behind after that.
+ */
+export function survivorTarget(yourStrength: number, round: number): number {
+  return yourStrength - SURVIVOR_START_EDGE + SURVIVOR_STEP * (Math.max(2, Math.floor(round) || 2) - 2);
+}
+
+/** A roster's strength as the series plays it: lineup plus chemistry. */
+export const survivorStrength = (roster: Roster, poolId: string): number =>
+  teamStrength(roster) + chemistryBoost(roster, poolId);
+
+/** The CPUs round `round`'s opponent drafts against: weaker sparring partners leave it a stronger team. */
+const PARTNERS: CpuTier[] = ["rookie", "pro", "starter", "all-star", "hall-of-fame", "legend"];
+
 /**
  * Round `round`'s opponent after the first: a CPU at that round's level
- * drafts a whole team from a fresh pool (against a Rookie, so it can't take
- * every star). Seeded, so the same run always meets the same teams.
+ * drafts from a fresh draw of your own pool, a few times against different
+ * sparring partners, and the team closest to `target` (survivorTarget) is
+ * the one you meet. A CPU's drafted team is often better than the target
+ * early on, so its best players then make way, one at a time, for lesser
+ * ones from the pool until it's no stronger than the target. Seeded, so the
+ * same run always meets the same teams.
  */
-export function survivorOpponent(round: number, poolId: string, seed: string): Roster {
-  return duelDraft("standard", survivorLevel(round), "rookie", `${seed}:r${round}`, poolId).userRoster;
+export function survivorOpponent(round: number, poolId: string, seed: string, target: number): Roster {
+  const level = survivorLevel(round);
+  const teams = PARTNERS.map(
+    (partner) => duelDraft("standard", level, partner, `${seed}:r${round}:${partner}`, poolId).userRoster,
+  );
+  const gap = (t: Roster) => Math.abs(survivorStrength(t, poolId) - target);
+  let team = teams.reduce((best, t) => (gap(t) < gap(best) ? t : best), teams[0]);
+  const players = [...getPool(poolId)].sort((a, b) => b.rating - a.rating || a.id - b.id);
+  for (let guard = 0; guard < 10 && survivorStrength(team, poolId) > target + 0.25; guard++) {
+    const slot = retiringSlot(team);
+    if (slot < 0) break;
+    const on = new Set(team.flatMap((e) => (e ? [e.player.id] : [])));
+    const out = team[slot]!.player;
+    // The best player rated below him who isn't on the team and doesn't take it under the target.
+    const swaps = players.filter((p) => !on.has(p.id) && p.rating < out.rating);
+    const next =
+      swaps.map((p) => signReplacement(team, slot, p)).find((t) => survivorStrength(t, poolId) >= target - 0.25) ??
+      (swaps[0] ? signReplacement(team, slot, swaps[0]) : null);
+    if (!next) break;
+    team = next;
+  }
+  return team;
 }

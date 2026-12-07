@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { withGo } from "@/hooks/takeGoParam";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import Icon from "@/components/ui/Icon";
@@ -34,7 +35,8 @@ export default function TheCutPage() {
       setBusy(false);
       return;
     }
-    router.push(`/group/${result.data.id as string}`);
+    // Straight into round 1.
+    router.push(withGo(`/group/${result.data.id as string}`));
   }
 
   return (

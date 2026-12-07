@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { withGo } from "@/hooks/takeGoParam";
 import { useRouter, useSearchParams } from "next/navigation";
 import Icon, { EmojiIcon } from "@/components/ui/Icon";
 import ModeUnlockActions from "@/components/modes/ModeUnlockActions";
@@ -104,7 +105,8 @@ export default function NewGame() {
       else void online.playOnline(mode.id);
       return;
     }
-    if (opponent === "solo") return router.push(mode.href);
+    // Straight into the game, not the mode's own start screen.
+    if (opponent === "solo") return router.push(withGo(mode.href));
     if (opponent === "friend") {
       const pool = mode.kind === "1v1" ? `&category=${encodeURIComponent(category)}` : "";
       // From a GM's Challenge button: they carry on as the opponent.
@@ -129,7 +131,8 @@ export default function NewGame() {
       setStarting(false);
       return;
     }
-    router.push(`/group/${res.data.id as string}`);
+    // Straight into the game (The Cut opens its first round).
+    router.push(withGo(`/group/${res.data.id as string}`));
   }
 
   const summary = [

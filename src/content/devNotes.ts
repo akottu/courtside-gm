@@ -73,6 +73,14 @@ export const DEV_NOTES: DevNote[] = [
     ],
     fixed: [
       [
+        "Survivor was nearly impossible past round 1",
+        "After the draft, each round's CPU team came from a random pool, often a far stronger one than yours, so most runs ended in round 2. Now every opponent comes from your own pool and is built to a strength: a little weaker than your team in round 2, and a little closer each round after, until it's ahead of you.",
+      ],
+      [
+        "Play goes straight into the game",
+        "Play on New game now drops you straight into the Gauntlet, Cinderella, Survivor and The Cut (a new run, or the next round of the one you're on) instead of their start screens.",
+      ],
+      [
         "CPUs bidding more than it takes to win",
         "A CPU could bid well past what you had left, paying for nothing. It now never bids more than $1 over the most you can bid, which wins outright (in group games, $1 over the richest GM still bidding).",
       ],
