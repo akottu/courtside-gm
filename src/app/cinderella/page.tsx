@@ -6,6 +6,7 @@ import { card, PageMain, SectionLabel } from "@/components/ui";
 import SiteHeader from "@/components/site/SiteHeader";
 import { useTabTitle } from "@/hooks/useTabTitle";
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { takeGoParam } from "@/hooks/takeGoParam";
 import { useRouter } from "next/navigation";
 import DraftBoard from "@/components/draft/DraftBoard";
 import ModeResults, { ResultActions, ResultButton } from "@/components/draft/ModeResults";
@@ -231,7 +232,11 @@ function CinderellaInner() {
 
   useEffect(() => {
     const saved = loadRun();
-    setHub(saved ? { run: saved, resumed: true } : { run: { round: 1, results: [] }, resumed: false });
+    // Opened from New game's Play: straight into the next round (of a saved run, or a new one).
+    if (takeGoParam()) startRound(saved?.round ?? 1, saved?.results ?? []);
+    else setHub(saved ? { run: saved, resumed: true } : { run: { round: 1, results: [] }, resumed: false });
+    // Once, on arrival.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const done = draft?.phase === "done";

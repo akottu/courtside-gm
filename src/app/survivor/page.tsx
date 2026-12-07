@@ -6,6 +6,7 @@ import { card, PageMain, SectionLabel } from "@/components/ui";
 import SiteHeader from "@/components/site/SiteHeader";
 import { useTabTitle } from "@/hooks/useTabTitle";
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { takeGoParam } from "@/hooks/takeGoParam";
 import { useRouter } from "next/navigation";
 import DraftBoard from "@/components/draft/DraftBoard";
 import ModeResults, { ResultActions, ResultButton } from "@/components/draft/ModeResults";
@@ -20,10 +21,11 @@ import {
   retiringSlot,
   signReplacement,
   SURVIVOR_MIN_POOL,
-  SURVIVOR_ROUNDS_PER_LEVEL,
   survivorLevel,
   survivorFreeAgents,
   survivorOpponent,
+  survivorStrength,
+  survivorTarget,
 } from "@/domain/modes/survivor";
 import { drawPool, getPool } from "@/domain/players/pools";
 import { pickRandomPool } from "@/domain/players/randomPool";
@@ -64,8 +66,8 @@ interface SavedRun {
   taken: number[];
   /** The round about to be played (2 or more: round 1 is the draft). */
   round: number;
-  /** The pool the next opponent drafts from. */
-  oppPool: string;
+  /** Runs saved before opponents came from your own pool kept theirs here; it's no longer read. */
+  oppPool?: string;
   results: RoundResult[];
 }
 
@@ -168,10 +170,10 @@ function Hub({ run, onPlay, onNewRun }: { run: SavedRun | null; onPlay: () => vo
         <section aria-labelledby="how-h" className={`${card} flex flex-col gap-2 p-[18px]`}>
           <SectionLabel id="how-h">How it works</SectionLabel>
           <p className="text-sm leading-relaxed text-neutral-300">
-            Round 1 is a normal draft against a Starter CPU. After that every round is a fresh CPU team, a level tougher
-            every {SURVIVOR_ROUNDS_PER_LEVEL} rounds, and your team doesn&rsquo;t get to draft again. Win a best-of-7
-            and your highest-rated player retires: sign one of the run&rsquo;s free agents (a second draw from your pool
-            that nobody drafted) to take his slot. Lose once and the run is over.
+            Round 1 is a normal draft against a Starter CPU. After that every round is a fresh CPU team from your own
+            pool: a little weaker than yours in round 2, a little closer every round after, and your team doesn&rsquo;t
+            get to draft again. Win a best-of-7 and your highest-rated player retires: sign one of the run&rsquo;s free
+            agents (a second draw from your pool that nobody drafted) to take his slot. Lose once and the run is over.
           </p>
         </section>
       </PageMain>
@@ -259,8 +261,6 @@ function SurvivorInner() {
   // The free agents drawn with this run's draft (saved with the run after round 1).
   const freeAgents = useRef<number[]>([]);
 
-  useEffect(() => setStage({ kind: "hub", run: loadRun() }), []);
-
   const startDraft = useCallback(() => {
     clearRun();
     const seed = `survivor-${Date.now()}`;
@@ -278,16 +278,34 @@ function SurvivorInner() {
   /** Play `run.round` against a fresh CPU team: no draft, straight to the series. */
   const playRound = useCallback((run: SavedRun) => {
     const base = createModeDraft({ category: run.poolId, pool: [], difficulty: survivorLevel(run.round) });
-    const opp = survivorOpponent(run.round, run.oppPool, run.seed);
+    const yours = rosterFromIds(run.poolId, run.roster);
+    // A fresh team from your own pool, built to a strength a little under yours at first (src/domain/modes/survivor).
+    const opp = survivorOpponent(
+      run.round,
+      run.poolId,
+      run.seed,
+      survivorTarget(survivorStrength(yours, run.poolId), run.round),
+    );
     seedBrowserGame(`${run.seed}:series:${run.round}`);
     recorded.current = null;
     setStage({
       kind: "result",
       run,
-      draft: roundDraft(base, rosterFromIds(run.poolId, run.roster), opp, run.round),
+      draft: roundDraft(base, yours, opp, run.round),
       round: run.round,
     });
     window.scrollTo(0, 0);
+  }, []);
+
+  // Opened from New game's Play: straight into the run (the next round of a saved one, else a new draft).
+  useEffect(() => {
+    const run = loadRun();
+    if (takeGoParam()) {
+      if (run) setStage({ kind: "replace", run });
+      else startDraft();
+    } else setStage({ kind: "hub", run });
+    // Once, on arrival.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // The round on screen: the draft's (round 1), or a later round's.
@@ -325,7 +343,6 @@ function SurvivorInner() {
         ...shown.draft.cpuRoster.flatMap((e) => (e ? [e.player.id] : [])),
       ],
       round: shown.round + 1,
-      oppPool: pickRandomPool(),
       results,
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps

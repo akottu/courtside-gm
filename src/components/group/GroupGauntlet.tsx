@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { takeGoParam } from "@/hooks/takeGoParam";
 import Icon from "@/components/ui/Icon";
 import { PoolLabel } from "@/components/ui/TeamBadge";
 import RatingLine from "@/components/results/RatingLine";
@@ -109,6 +110,13 @@ function EliminationGauntlet({ match, members, userId, refresh }: Props) {
     setPlaying(res.data as unknown as Playing);
     window.scrollTo(0, 0);
   }, [match.id, refresh]);
+
+  // Opened from New game's Play: straight into round 1, not the standings first.
+  useEffect(() => {
+    if (match.status === "active" && takeGoParam()) void open();
+    // Once, on arrival.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const move = useCallback(
     async (m: GauntletMove) => {
