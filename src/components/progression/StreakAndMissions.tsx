@@ -136,7 +136,7 @@ function MissionColumn({
               Couldn&rsquo;t load your missions. Refresh to try again.
             </li>
           ) : (
-            [0, 1, 2].map((i) => <li key={i} className="h-[58px] animate-pulse rounded-xl bg-neutral-900/70" />)
+            [0, 1, 2].map((i) => <li key={i} className="h-24 animate-pulse rounded-xl bg-neutral-900/70" />)
           )
         ) : (
           report.missions.map((m) => <MissionRow key={m.id} mission={m} period={period} each={report.each} />)
@@ -160,15 +160,18 @@ function progressShare(m: MissionStatus): number {
 function MissionRow({ mission: m, period, each }: { mission: MissionStatus; period: Period; each: number }) {
   const accent = ACCENT[period];
   return (
+    // Every row the same height, in every column, whether it has a progress bar or a long description.
     <li
-      className={`flex min-h-[58px] items-center gap-3 rounded-xl px-3 py-2 ${m.completed ? accent.bg : "bg-neutral-900/60"}`}
+      className={`flex h-24 items-center gap-3 rounded-xl px-3 py-2 ${m.completed ? accent.bg : "bg-neutral-900/60"}`}
     >
       <EmojiIcon emoji={m.emoji} className={`shrink-0 text-lg ${m.completed ? accent.text : "text-neutral-500"}`} />
       <span className="min-w-0 flex-1">
         <span className={`block text-sm font-semibold ${m.completed ? accent.text : "text-neutral-200"}`}>
           {m.name}
         </span>
-        <span className="block text-xs leading-snug text-neutral-500">{m.description}</span>
+        <span className="line-clamp-2 block text-xs leading-snug text-neutral-500" title={m.description}>
+          {m.description}
+        </span>
         {!m.completed && (
           <span className="mt-1 flex items-center gap-2">
             <span

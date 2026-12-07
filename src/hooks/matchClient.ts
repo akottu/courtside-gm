@@ -1,7 +1,7 @@
 "use client";
 
 import { pollWhileVisible } from "./pollWhileVisible";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { MatchRow, SealedBid } from "@/domain/pvp/pvp";
 import { isUuid } from "@/domain/ids";
 import { supabase } from "@/data/supabase";
@@ -73,6 +73,7 @@ export function useMatch(id: string | null, userId: string | null) {
   const [myBid, setMyBid] = useState<{ passed: boolean; amount: number; list: SealedBid[] | null } | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const settled = useRef(false);
 
   const refresh = useCallback(async () => {
     if (!supabase || !id || !userId) return;
@@ -98,6 +99,7 @@ export function useMatch(id: string | null, userId: string | null) {
     }
     setError(data ? null : "not_found");
     const row = (data as MatchRow | null) ?? null;
+    settled.current = Boolean(row && !["waiting", "active"].includes(row.status));
     setMatch(row);
     if (row && row.status === "active") {
       const { data: bid } = await supabase
@@ -126,7 +128,10 @@ export function useMatch(id: string | null, userId: string | null) {
     } catch {
       // Realtime subscription failed — polling will still work
     }
-    const stopPolling = pollWhileVisible(() => void refresh(), POLL_MS);
+    // A finished game no longer changes: the timer stops fetching it (realtime still would, if it did).
+    const stopPolling = pollWhileVisible(() => {
+      if (!settled.current) void refresh();
+    }, POLL_MS);
     return () => {
       stopPolling();
       if (channel) void client.removeChannel(channel);
@@ -145,21 +150,45 @@ export function useMatch(id: string | null, userId: string | null) {
 export function useMyMatches(userId: string | null, { activeOnly = false }: { activeOnly?: boolean } = {}) {
   const [matches, setMatches] = useState<MatchRow[] | null>(null);
   const [failed, setFailed] = useState(false);
+  // Finished games don't change: they're loaded once, and the 30s refresh fetches only the ones still going.
+  const finished = useRef<MatchRow[] | null>(null);
+  const wasGoing = useRef<Set<string>>(new Set());
 
   const refresh = useCallback(async () => {
     if (!supabase || !userId) return;
-    const { data, error } = await supabase
-      .from("matches")
-      .select("*")
-      .or(`host_id.eq.${userId},guest_id.eq.${userId}`)
-      .in("status", activeOnly ? ["active"] : ["waiting", "active", "done", "forfeit"])
-      .order("last_move_at", { ascending: false })
-      .limit(30);
-    if (error) setFailed(true);
-    else {
-      setFailed(false);
-      setMatches((data ?? []) as MatchRow[]);
+    const going = activeOnly ? ["active"] : ["waiting", "active"];
+    const mine = () =>
+      supabase!
+        .from("matches")
+        .select("*")
+        .or(`host_id.eq.${userId},guest_id.eq.${userId}`)
+        .order("last_move_at", { ascending: false })
+        .limit(30);
+    const { data, error } = await mine().in("status", going);
+    if (error) {
+      setFailed(true);
+      return;
     }
+    const live = (data ?? []) as MatchRow[];
+    if (!activeOnly) {
+      // The finished ones: on the first load, and again when one we had as going has finished since.
+      const ended = Array.from(wasGoing.current).some((id) => !live.some((m) => m.id === id));
+      if (finished.current === null || ended) {
+        const done = await mine().in("status", ["done", "forfeit"]);
+        if (done.error) {
+          setFailed(true);
+          return;
+        }
+        finished.current = (done.data ?? []) as MatchRow[];
+      }
+      wasGoing.current = new Set(live.map((m) => m.id));
+    }
+    setFailed(false);
+    setMatches(
+      [...live, ...(finished.current ?? [])]
+        .sort((a, b) => (b.last_move_at ?? "").localeCompare(a.last_move_at ?? ""))
+        .slice(0, 30),
+    );
   }, [userId, activeOnly]);
 
   useEffect(() => {

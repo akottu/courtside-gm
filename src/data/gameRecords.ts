@@ -25,19 +25,30 @@ export async function fetchGameById(client: SupabaseClient, id: string): Promise
 // now, and the point at which we'd move these aggregates into SQL.
 export const GAME_HISTORY_FETCH_LIMIT = 500;
 
+/**
+ * The columns achievements read (src/domain/progression/achievements): every
+ * game column except the opponent's roster and the rest the badges never look
+ * at, so a long history downloads less.
+ */
+export const ACHIEVEMENT_GAME_COLUMNS =
+  "id, played_at, mode, category, challenge_week, opponent_name, user_won, series_result, user_avg_rating, cpu_avg_rating, user_final_rating, cpu_final_rating, user_roster, series_log, draft_history";
+
+/**
+ * A player's latest games (up to GAME_HISTORY_FETCH_LIMIT), newest first, for
+ * achievements. With `after`, only the ones played since then (to add a game
+ * just finished without downloading the whole history again).
+ */
 export async function fetchUserGames(
   client: SupabaseClient,
   userId: string,
+  after?: string,
 ): Promise<{ ok: true; games: GameRecord[] } | { ok: false; error: string }> {
-  const { data, error } = await client
-    .from("games")
-    .select("*")
-    .eq("user_id", userId)
-    .order("played_at", { ascending: false })
-    .limit(GAME_HISTORY_FETCH_LIMIT);
+  let q = client.from("games").select(ACHIEVEMENT_GAME_COLUMNS).eq("user_id", userId);
+  if (after) q = q.gt("played_at", after);
+  const { data, error } = await q.order("played_at", { ascending: false }).limit(GAME_HISTORY_FETCH_LIMIT);
 
   if (error) return { ok: false, error: error.message };
-  return { ok: true, games: (data ?? []) as GameRecord[] };
+  return { ok: true, games: (data ?? []) as unknown as GameRecord[] };
 }
 
 export interface LeaderboardRow {

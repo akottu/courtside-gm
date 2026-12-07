@@ -13,6 +13,7 @@ import {
 import { useAuth } from "./AuthContext";
 import { buildStyle, NAME_COLORS, parseStyle, RINGS, type ProfileStyle } from "@/domain/progression/cosmetics";
 import { fetchUserGames } from "@/data/gameRecords";
+import type { GameRecord } from "@/domain/gameRecord";
 import { jerseyAvatarValue } from "@/domain/players/jerseyAvatar";
 import { supabase } from "@/data/supabase";
 import type { Player } from "@/domain/types";
@@ -45,11 +46,21 @@ const Ctx = createContext<AchievementsValue | null>(null);
 const PLAYERS = new Map((playersData as Player[]).map((p) => [p.id, p]));
 const seenKey = (uid: string) => `cgm-achievements-seen:${uid}`;
 
-async function loadEvents(uid: string): Promise<AchievementEvent[] | null> {
+/**
+ * Every achievement event: the games (`known`, the ones already loaded, plus
+ * any played since the newest of them, so a game just finished costs one row,
+ * not the whole history again) and finishes in group games.
+ */
+async function loadEvents(
+  uid: string,
+  known: GameRecord[] | null,
+): Promise<{ events: AchievementEvent[]; games: GameRecord[] } | null> {
   if (!supabase) return null;
-  const games = await fetchUserGames(supabase, uid);
-  if (!games.ok) return null;
-  const events: AchievementEvent[] = games.games.map((game) => ({ kind: "game", at: game.played_at, game }));
+  const after = known?.[0]?.played_at;
+  const fetched = await fetchUserGames(supabase, uid, after);
+  if (!fetched.ok) return null;
+  const allGames = after ? [...fetched.games, ...known!] : fetched.games;
+  const events: AchievementEvent[] = allGames.map((game) => ({ kind: "game", at: game.played_at, game }));
   const { data: mem } = await supabase
     .from("group_members")
     .select("match_id, place")
@@ -78,7 +89,7 @@ async function loadEvents(uid: string): Promise<AchievementEvent[] | null> {
       });
     }
   }
-  return events;
+  return { events, games: allGames };
 }
 
 export function AchievementsProvider({ children }: { children: ReactNode }) {
@@ -88,14 +99,17 @@ export function AchievementsProvider({ children }: { children: ReactNode }) {
   const [summary, setSummary] = useState<number | null>(null);
   const uid = user?.id ?? null;
   const loading = useRef(false);
+  // The games loaded so far (newest first), for this player: a refresh only adds what's new.
+  const games = useRef<{ uid: string; list: GameRecord[] } | null>(null);
 
   const refresh = useCallback(async () => {
     if (!uid || loading.current) return;
     loading.current = true;
     try {
-      const events = await loadEvents(uid);
-      if (!events) return;
-      const next = evaluateAchievements(events);
+      const loaded = await loadEvents(uid, games.current?.uid === uid ? games.current.list : null);
+      if (!loaded) return;
+      games.current = { uid, list: loaded.games };
+      const next = evaluateAchievements(loaded.events);
       setUnlocked(next);
       // Toast only what this device hasn't shown yet. The very first time,
       // everything already earned is summed up in one toast instead.
