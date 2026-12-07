@@ -1,9 +1,10 @@
 /**
  * public.group_round_bids (db/schema/05-groups.sql): in a rounds-format group
- * draft, each player's bid per turn. Policy "Members read their own round
- * bids": only the bidder reads a bid, during the turn and after it resolves
- * (the outcome reaches the others through group_matches.state). Only the
- * server writes bids.
+ * draft, each player's bid per turn. Policy "Members read their own and
+ * their teammates' round bids": the bidder reads a bid and, in Tag Team, so do
+ * the bidder's teammates (public.is_group_teammate); nobody else does, during the
+ * turn or after it resolves (the outcome reaches them through
+ * group_matches.state). Only the server writes bids.
  */
 import { after, before, describe, test } from "node:test";
 import assert from "node:assert/strict";
@@ -57,7 +58,63 @@ describe("groups/groupRoundBids", () => {
     ]);
   });
 
+  /** Starting state: a Tag Team draft, the host and a teammate on team 0, two players on team 1. */
+  async function tagGroup() {
+    const g = await newGroup(db, { status: "active", format: "rounds", mode: "tag-team" });
+    const mate = await newPlayer(db);
+    const [them1, them2] = [await newPlayer(db), await newPlayer(db)];
+    for (const id of [mate, them1, them2]) await seat(db, g.id, id);
+    const teams: [string, number][] = [
+      [g.host, 0],
+      [mate, 0],
+      [them1, 1],
+      [them2, 1],
+    ];
+    for (const [userId, team] of teams)
+      await db.query("update public.group_members set team = $3 where match_id = $1 and user_id = $2", [
+        g.id,
+        userId,
+        team,
+      ]);
+    return { ...g, mate, them1, them2 };
+  }
+
+  test("in Tag Team, a member reads their teammate's bid on the player up, as well as their own", async () => {
+    const g = await tagGroup();
+    await bid(g.id, g.host, 0, 4);
+    await bid(g.id, g.mate, 0, 7);
+    const rows = await rowsAs<{ user_id: string; amount: number }>(db, { as: "player", userId: g.host }, BIDS, [g.id]);
+    assert.deepEqual(
+      rows.map((r) => [r.user_id, r.amount]).sort(),
+      [
+        [g.host, 4],
+        [g.mate, 7],
+      ].sort(),
+    );
+  });
+
   // ── Sad path: allowed input, not allowed action ──────────────────────────────
+
+  test("in Tag Team, a member can't read the other team's bids", async () => {
+    const g = await tagGroup();
+    await bid(g.id, g.them1, 0, 9);
+    await bid(g.id, g.them2, 0, 2);
+    assert.deepEqual(await rowsAs(db, { as: "player", userId: g.host }, BIDS, [g.id]), []);
+    assert.deepEqual(
+      (await rowsAs<{ user_id: string }>(db, { as: "player", userId: g.them1 }, BIDS, [g.id]))
+        .map((r) => r.user_id)
+        .sort(),
+      [g.them1, g.them2].sort(),
+      "the other team reads its own two",
+    );
+  });
+
+  test("a teammate in another Tag Team game can't read this game's bids", async () => {
+    const g = await tagGroup();
+    const other = await tagGroup();
+    await bid(g.id, g.mate, 0, 5);
+    assert.deepEqual(await rowsAs(db, { as: "player", userId: other.host }, BIDS, [g.id]), []);
+  });
 
   test("a member can't read the bid another player has in this turn", async () => {
     const g = await roundsGroup();

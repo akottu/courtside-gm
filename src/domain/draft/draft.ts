@@ -350,10 +350,24 @@ export function cpuActionFor(state: DraftState, difficulty: CpuDifficulty | unde
   if (action.passed) return action;
   // X-Factor: a likely buff makes a player worth a bit more, a likely nerf less.
   const trait = state.xfactor?.traits[state.currentPlayer.id];
-  if (!trait) return action;
+  if (!trait) return clampTo(action, mostToWin(state));
   const kind = TRAIT_KIND[trait.id];
   const factor = kind === "buff" ? 1 + trait.chance * 0.004 : kind === "nerf" ? 1 - trait.chance * 0.006 : 1;
-  return { passed: false, amount: Math.max(0, Math.min(state.cpuBudget, Math.round(action.amount * factor))) };
+  return clampTo(
+    { passed: false, amount: Math.max(0, Math.min(state.cpuBudget, Math.round(action.amount * factor))) },
+    mostToWin(state),
+  );
+}
+
+/**
+ * The most the CPU side ever needs to bid: one more than the other side can
+ * (its money, or in Downhill its cap), which wins outright. Past that it would
+ * only be paying for nothing. Against a side with no money, $0 wins.
+ */
+export function mostToWin(state: DraftState): number {
+  if (state.userBudget <= 0) return 0;
+  const theirs = state.downhill ? Math.min(state.userBudget, downhillCap(state, "user")) : state.userBudget;
+  return theirs + 1;
 }
 
 const clampTo = (a: BidAction, most: number): BidAction =>

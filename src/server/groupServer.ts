@@ -24,6 +24,18 @@ export type GroupMode = "playoff-run" | "gauntlet" | "sealed-list" | "read-the-r
 
 /** The group modes played from sealed lists into a round robin: Sealed List, and Read the Room (median bid wins). */
 export const SEALED_GROUP_MODES = ["sealed-list", "read-the-room"] as const;
+
+/**
+ * How a group mode is drafted: Sealed List with sealed lists; Read the Room and
+ * Tag Team a player at a time (live when asked for, else async); The Cut and
+ * Playoff Run as asked. Read the Room used to be sealed lists; games started
+ * that way keep their format.
+ */
+export function groupFormatFor(mode: GroupMode, asked: MatchFormat): MatchFormat {
+  if (mode === "sealed-list") return "sealed";
+  if (mode === "read-the-room" || mode === "tag-team") return asked === "live" ? "live" : "rounds";
+  return asked;
+}
 export type SealedGroupMode = (typeof SEALED_GROUP_MODES)[number];
 export const isSealedGroupMode = (m: unknown): m is SealedGroupMode =>
   (SEALED_GROUP_MODES as readonly unknown[]).includes(m);

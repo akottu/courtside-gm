@@ -1,10 +1,11 @@
 // A CPU seat's bid in a round-by-round group draft (groupBrainBid,
 // src/domain/cpu/groupBrain.ts), as the group server (src/server/groupOps.ts)
-// and Playoff Run call it. Look-ahead levels: Hall of Fame and Legend.
+// and Playoff Run call it. Look-ahead levels: Hall of Fame and Legend. It never
+// bids past one over the richest rival still bidding (mostToWinGroup).
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { CpuDifficulty } from "@/domain/cpu/cpu";
-import { groupBrainBid, groupSeatValue } from "@/domain/cpu/groupBrain";
+import { groupBrainBid, groupSeatValue, mostToWinGroup } from "@/domain/cpu/groupBrain";
 import { CATEGORIES } from "@/domain/players/categories";
 import { groupBidders } from "@/domain/pvp/groupDraft";
 import { withSeed } from "@/domain/rng";
@@ -112,6 +113,29 @@ test(
     assert.deepEqual(short, []);
   },
 );
+
+test("when every rival has $3, no level bids past $4, the bid that beats them all; the Rookie would have", () => {
+  const LEVELS: CpuDifficulty[] = ["rookie", "pro", "starter", "all-star", "superstar", "hall-of-fame", "legend"];
+  for (let k = 0; k < 20; k++) {
+    const start = groupStart(`group-cap:${k}`, 4);
+    const s = { ...start, seats: start.seats.map((x, i) => ({ ...x, budget: i === 0 ? 25 : 3 })) };
+    for (const tier of LEVELS) {
+      const a = groupBrainBid(s, 0, tier);
+      assert.ok(a.passed || a.amount <= 4, `${tier}, draft ${k}: $${a.amount}`);
+    }
+  }
+  assert.equal(mostToWinGroup(groupStart("group-cap-rich", 4), 0), 26);
+});
+
+test("against rivals who are all broke, $1 is the most a seat needs: their $0s can only tie it", () => {
+  const start = groupStart("group-cap-broke", 4);
+  const s = { ...start, seats: start.seats.map((x, i) => ({ ...x, budget: i === 0 ? 25 : 0 })) };
+  assert.equal(mostToWinGroup(s, 0), 1);
+  for (const tier of ["rookie", "legend"] as CpuDifficulty[]) {
+    const a = groupBrainBid(s, 0, tier);
+    assert.ok(a.passed || a.amount <= 1, `${tier}: $${a.amount}`);
+  }
+});
 
 // ── Sad ─────────────────────────────────────────────────────────────
 

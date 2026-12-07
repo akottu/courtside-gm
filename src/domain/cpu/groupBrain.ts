@@ -24,6 +24,7 @@ import { groupInStyle } from "./cpuStyles";
 import {
   groupBidders,
   groupCurrentPlayer,
+  groupOwing,
   groupOpenSlots,
   resolveGroupRound,
   type GroupAction,
@@ -31,6 +32,7 @@ import {
 } from "@/domain/pvp/groupDraft";
 import { luckWinProbability } from "@/domain/simulation/luck";
 import { withSeed } from "@/domain/rng";
+import { teamCpuBid } from "@/domain/pvp/tagTeam";
 import { teamStrength } from "@/domain/simulation/simulation";
 import type { Player, RosterEntry } from "@/domain/types";
 
@@ -254,5 +256,80 @@ export function groupBrainBid(state: GroupState, seat: number, difficulty?: CpuD
     const z = gauss(`${moment}:waste`);
     action = { passed: false, amount: Math.round((action.amount + 0.5) * Math.exp(skill.waste * z) - 0.5) };
   }
-  return action.passed ? action : { passed: false, amount: Math.max(0, Math.min(budget, action.amount || 0)) };
+  return action.passed
+    ? action
+    : { passed: false, amount: Math.max(0, Math.min(budget, mostToWinGroup(state, seat), action.amount || 0)) };
+}
+
+/**
+ * The most a seat ever needs to bid on the player up: one more than the
+ * richest other GM still bidding can, which wins outright (or, in Read the
+ * Room, is the top bid, never the middle one unless it's the only one).
+ * GMs with no money left bid $0, so $1 beats them.
+ */
+export function mostToWinGroup(state: GroupState, seat: number): number {
+  const rivals = groupBidders(state).filter((s) => s !== seat);
+  if (rivals.length === 0) return 0;
+  return Math.max(0, ...rivals.map((s) => state.seats[s].budget)) + 1;
+}
+
+/**
+ * Read the Room: the room as a CPU at `seat` reads it on the player up: its own
+ * plain group bid (null if it would pass) and every bid it expects in, its
+ * own included (the others bidding the plain way, passes left out), low to
+ * high, with the middle one. Sharper levels misread players less.
+ */
+export function readTheRoom(
+  state: GroupState,
+  seat: number,
+  difficulty?: CpuDifficulty,
+): { own: number | null; room: number[]; middle: number | null } {
+  const player = groupCurrentPlayer(state);
+  if (!player || !state.seats[seat]) return { own: null, room: [], middle: null };
+  const tier = tierOf(difficulty);
+  const key = `room:${tier}:${seat}:${state.pool.map((p) => p.id).join(".")}`;
+  const seen = perceive(state, skillOf(tier).eye, key);
+  return withSeed(`${key}:${state.history.length}:${player.id}`, () => {
+    const mine = classicGroupBid(seen, seat, tier, groupStrategyFor("playoff-run", tier));
+    if (mine.passed) return { own: null, room: [], middle: null };
+    const room = groupOwing(seen)
+      .filter((s) => s !== seat)
+      .map((s) => classicGroupBid(seen, s, "starter"))
+      .filter((b) => !b.passed)
+      .map((b) => b.amount);
+    room.push(mine.amount);
+    room.sort((a, b) => a - b);
+    return { own: mine.amount, room, middle: room[Math.floor((room.length - 1) / 2)] };
+  });
+}
+
+/**
+ * Read the Room, a player at a time: the middle bid wins, so the top bid is no
+ * better than the bottom one. A CPU that wants the player bids what it reads
+ * as the middle of the room (readTheRoom); one that doesn't want him, or reads
+ * the middle as far past what he's worth to it, passes. Below Legend the bid
+ * wanders a little from its read.
+ */
+export function roomBrainBid(state: GroupState, seat: number, difficulty?: CpuDifficulty): GroupAction {
+  const player = groupCurrentPlayer(state);
+  const budget = state.seats[seat]?.budget ?? 0;
+  if (!player || budget <= 0) return { passed: true, amount: 0 };
+  const tier = tierOf(difficulty);
+  const { own, middle } = readTheRoom(state, seat, tier);
+  // Worth chasing only if the middle isn't far past what he's worth to it.
+  if (own === null || middle === null || middle > own * 2 + 2) return { passed: true, amount: 0 };
+  const z = gauss(`room:${tier}:${seat}:${state.history.length}:${player.id}:waste`);
+  const amount = Math.round((middle + 0.5) * Math.exp(skillOf(tier).waste * z) - 0.5);
+  return { passed: false, amount: Math.max(0, Math.min(budget, mostToWinGroup(state, seat), amount)) };
+}
+
+/**
+ * What a CPU-played seat does on the player up now, in any round-by-round
+ * group draft: in Tag Team its share of the team's bid, in Read the Room a bid
+ * for the middle, otherwise its plain group bid.
+ */
+export function cpuGroupAction(state: GroupState, seat: number, difficulty?: CpuDifficulty): GroupAction {
+  if (state.teams) return teamCpuBid(state, seat, (view, team) => groupBrainBid(view, team, difficulty));
+  if (state.rule === "median") return roomBrainBid(state, seat, difficulty);
+  return groupBrainBid(state, seat, difficulty);
 }

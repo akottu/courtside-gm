@@ -195,7 +195,7 @@ const ENTRIES: Omit<ModeInfo, "color">[] = [
     name: "Read the Room",
     emoji: "🎯",
     href: "/read-the-room",
-    tagline: "3–8 GMs hand in sealed lists · the median bid wins, not the highest",
+    tagline: "3–8 GMs, one player at a time · the middle bid wins, not the highest",
     kind: "Group",
     plays: EVERYWHERE,
   },

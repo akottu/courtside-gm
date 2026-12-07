@@ -116,6 +116,14 @@ export function owesMove(
   return groupOwing(g.state).includes(seat) && member.bid_turn !== groupTurn(g);
 }
 
+/** A bid in on the player up, from a GM you may see it for. */
+export interface RoundBid {
+  userId: string;
+  turn: number;
+  passed: boolean;
+  amount: number;
+}
+
 /** Get guest session for a match from localStorage, if any. */
 export function getGuestSession(matchId: string): { guestId: string; guestToken: string; name: string } | null {
   try {
@@ -231,6 +239,8 @@ export function useGroup(
   const [members, setMembers] = useState<GroupMemberRow[]>([]);
   const [myList, setMyList] = useState<GroupLine[] | null>(null);
   const [myBid, setMyBid] = useState<{ turn: number; passed: boolean; amount: number } | null>(null);
+  /** Round by round: the bids in on the player up that you may see (yours and, in Tag Team, your teammates'). */
+  const [roundBids, setRoundBids] = useState<RoundBid[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   /** Guests only: the code that lets them rejoin from another device. */
@@ -266,6 +276,7 @@ export function useGroup(
         match: GroupMatchRow;
         members: GroupMemberRow[];
         myList?: GroupLine[] | null;
+        roundBids?: { user_id: string; passed: boolean; amount: number }[];
         rejoinCode?: string;
       };
       setLoading(false);
@@ -274,6 +285,11 @@ export function useGroup(
       setMatch(data.match);
       setMembers(data.members);
       if (data.myList !== undefined) setMyList(data.myList ?? null);
+      const turn = groupTurn(data.match);
+      const bids = (data.roundBids ?? []).map((r) => ({ userId: r.user_id, turn, passed: r.passed, amount: r.amount }));
+      setRoundBids(bids);
+      const mine = bids.find((b) => b.userId === gs.guestId);
+      setMyBid(mine ? { turn, passed: mine.passed, amount: mine.amount } : null);
     } catch {
       setLoading(false);
       setError("Couldn't reach the server.");
@@ -331,14 +347,21 @@ export function useGroup(
     setMembers((m ?? []) as GroupMemberRow[]);
     if (row.format !== "sealed") {
       const turn = groupTurn(row);
-      const { data: bid } = await supabase
+      // Yours, and in Tag Team your teammates' (row-level security shows no one else's).
+      const { data: rows } = await supabase
         .from("group_round_bids")
-        .select("passed, amount")
+        .select("user_id, passed, amount")
         .eq("match_id", id)
-        .eq("user_id", userId)
-        .eq("turn", turn)
-        .maybeSingle();
-      setMyBid(bid ? { turn, passed: bid.passed as boolean, amount: bid.amount as number } : null);
+        .eq("turn", turn);
+      const bids = (rows ?? []).map((r) => ({
+        userId: r.user_id as string,
+        turn,
+        passed: r.passed as boolean,
+        amount: r.amount as number,
+      }));
+      setRoundBids(bids);
+      const bid = bids.find((b) => b.userId === userId);
+      setMyBid(bid ? { turn, passed: bid.passed, amount: bid.amount } : null);
       return;
     }
     const { data: list } = await supabase
@@ -398,7 +421,7 @@ export function useGroup(
     };
   }, [id, effectiveUserId, isGuest, refresh]);
 
-  return { match, members, myList, myBid, loading, error, refresh, rejoinCode };
+  return { match, members, myList, myBid, roundBids, loading, error, refresh, rejoinCode };
 }
 
 /** The viewer's group matches (via their memberships), newest activity first. */

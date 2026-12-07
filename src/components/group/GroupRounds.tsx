@@ -10,7 +10,7 @@ import PlayerCard from "@/components/draft/PlayerCard";
 import RosterSlot from "@/components/draft/RosterSlot";
 import SiteHeader from "@/components/site/SiteHeader";
 import LiveClock from "@/components/play/LiveClock";
-import { owesMove, type GroupMatchRow, type GroupMemberRow } from "@/hooks/groupClient";
+import { owesMove, type GroupMatchRow, type GroupMemberRow, type RoundBid } from "@/hooks/groupClient";
 import {
   groupBidders,
   groupCurrentPlayer,
@@ -25,6 +25,8 @@ import { ASYNC_MOVE_HOURS, missesToTakeover } from "@/domain/pvp/pvp";
 import { categoryName } from "@/domain/simulation/stats";
 import { rosterLiveScore } from "@/domain/modes/liveScore";
 import { describeRound } from "./describeRound";
+import RoundReveal from "./RoundReveal";
+import TeamBidPanel from "./TeamBidPanel";
 import { teamMoney, teamSeats } from "@/domain/pvp/tagTeam";
 import ModeRulesButton from "./ModeRulesButton";
 
@@ -47,6 +49,7 @@ export default function GroupRounds({
   members,
   userId,
   myBid,
+  roundBids,
   busy,
   errorLine,
   onBid,
@@ -58,6 +61,8 @@ export default function GroupRounds({
   members: GroupMemberRow[];
   userId: string;
   myBid: { passed: boolean; amount: number } | null;
+  /** The bids in on the player up that you may see: yours and, in Tag Team, your teammates'. */
+  roundBids: RoundBid[];
   busy: boolean;
   errorLine: React.ReactNode;
   onBid: (passed: boolean, amount?: number) => void;
@@ -82,6 +87,7 @@ export default function GroupRounds({
     return m ? owesMove(match, m) : true;
   });
   const lastBid = [...state.history].reverse().find((h) => h.how !== "free");
+  const median = state.rule === "median";
   const filled = (seat: number) =>
     state.seats[seat].roster.filter(Boolean).length + (state.seats[seat].pending?.length ?? 0);
   const toPlace = me >= 0 ? groupToPlace(state, me) : null;
@@ -112,6 +118,21 @@ export default function GroupRounds({
             ? `Player ${state.history.filter((h) => h.how !== "requeued").length + 1} of ${state.pool.length}`
             : "Wrapping up…"}
         </h1>
+        {(median || teams) && (
+          <p className="mx-auto mt-2 max-w-xl rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-2 text-sm text-neutral-300">
+            {median ? (
+              <>
+                <span className="font-bold text-white">The middle bid wins, not the highest.</span> Everyone bids blind;
+                the bids are lined up low to high and the one in the middle gets him, at that price.
+              </>
+            ) : (
+              <>
+                <span className="font-bold text-white">Your team&rsquo;s bid is your bids added up.</span> The higher
+                team total wins him, and each of you pays only your own part.
+              </>
+            )}
+          </p>
+        )}
       </div>
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-[1fr_minmax(0,320px)_1fr]">
@@ -148,11 +169,7 @@ export default function GroupRounds({
         </div>
 
         <div ref={centerRef} className="order-1 flex flex-col items-center gap-4 md:order-2">
-          {lastBid && (
-            <p className="w-full rounded-xl border border-neutral-800 bg-neutral-900/60 px-3 py-2 text-center text-xs text-neutral-400">
-              Last: {describeRound(lastBid, state, me)}
-            </p>
-          )}
+          {lastBid && <RoundReveal key={lastBid.round} entry={lastBid} state={state} me={me} />}
           {myMember?.cpu ? (
             <p className="w-full rounded-xl border border-sky-500/40 bg-sky-500/10 px-4 py-2.5 text-center text-xs text-sky-200">
               You missed {missesToTakeover(match.format)} bids in a row, so the CPU has been bidding for you. Bid to
@@ -202,7 +219,9 @@ export default function GroupRounds({
                 </p>
               ) : mine.budget <= 0 ? (
                 <p className="w-full rounded-xl border border-neutral-800 bg-neutral-900 px-4 py-3 text-center text-sm text-neutral-400">
-                  You&rsquo;re out of budget, so you bid $0 automatically.
+                  {median
+                    ? "You're out of money, so you sit out the bidding. You'll fill your roster with players nobody takes, for free."
+                    : "You're out of budget, so you bid $0 automatically."}
                 </p>
               ) : iOwe && toPlace ? (
                 <p className="w-full rounded-xl border border-neutral-800 bg-neutral-900 px-4 py-3 text-center text-sm text-neutral-400">
@@ -231,9 +250,17 @@ export default function GroupRounds({
                   onPass={() => onBid(true)}
                 />
               )}
-              {myTeam !== null && iOwe && (
+              {myTeam !== null && bidders.includes(me) && (
+                <TeamBidPanel
+                  state={state}
+                  me={me}
+                  bids={roundBids}
+                  coveredByCpu={(seat) => Boolean(memberOf(seat)?.cpu)}
+                />
+              )}
+              {median && iOwe && !toPlace && (
                 <p className="text-center text-2xs text-neutral-500">
-                  Your team&rsquo;s bid is what you and your teammates put in together. Talk it over in team chat.
+                  Aim for what you think the middle of the room will bid: too high loses just like too low.
                 </p>
               )}
               <p className="text-center text-2xs text-neutral-600">
@@ -265,7 +292,9 @@ export default function GroupRounds({
                 : m?.cpu
                   ? "CPU playing"
                   : seat.budget <= 0
-                    ? "$0 auto"
+                    ? median
+                      ? "out of money"
+                      : "$0 auto"
                     : owes
                       ? "thinking…"
                       : "✓ in";

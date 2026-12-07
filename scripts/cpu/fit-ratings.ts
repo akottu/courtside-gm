@@ -7,9 +7,11 @@
  *   N=40 npx tsx --conditions=react-server scripts/cpu/fit-ratings.ts sealed-list read-the-room cut \
  *     playoff-run tag-team solo-gauntlet cinderella survivor
  *
- * - sealed-list, read-the-room: groups of the seven levels and a second
- *   Starter hand in lists, then play the mode's finish (the round robin, and
- *   Sealed List's playoffs); every pair of seats is scored by who finished higher.
+ * - sealed-list: groups of the seven levels and a second Starter hand in
+ *   lists, then play the round robin and playoffs; every pair of seats is
+ *   scored by who finished higher.
+ * - read-the-room: the same eight draft one player at a time, each bidding
+ *   for the middle, then the round robin; scored the same way.
  * - cut (The Cut, saved as "gauntlet"): the same eight, a draft each round
  *   against that round's CPU, the lowest team score cut; scored by who lasted longer.
  * - playoff-run: sixteen seats (two of each level, two more Starters) draft
@@ -26,7 +28,7 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { CPU_TIER_IDS, generateCpuSealedList, type CpuTier } from "@/domain/cpu/cpu";
 import { duelDraft, ELO_TARGETS } from "@/domain/cpu/cpuArena";
-import { groupBrainBid } from "@/domain/cpu/groupBrain";
+import { cpuGroupAction, groupBrainBid } from "@/domain/cpu/groupBrain";
 import { chemistryBoost } from "@/domain/draft/chemistry";
 import { createModeDraft, pickSlotFromOptions } from "@/domain/draft/draft";
 import { CINDERELLA_ROUNDS, cinderellaBudget } from "@/domain/modes/cinderella";
@@ -35,6 +37,7 @@ import { pickRandomPool } from "@/domain/players/randomPool";
 import {
   createGroupDraft,
   groupBidders,
+  groupOwing,
   groupPlacementOptions,
   groupToPlace,
   placeGroupPick,
@@ -118,7 +121,7 @@ function placeAll(state: GroupState): GroupState {
   return s;
 }
 
-function sealedGroups(mode: "sealed-list" | "read-the-room") {
+function sealedGroups(mode: "sealed-list") {
   const out: { a: number[]; b: number[]; score: number }[] = [];
   for (let g = 0; g < N; g++)
     out.push(
@@ -126,14 +129,31 @@ function sealedGroups(mode: "sealed-list" | "read-the-room") {
         const levels = EIGHT.map((_, i) => EIGHT[(i + g) % EIGHT.length]);
         const category = pickRandomPool(levels.length * 5) as CategoryId;
         const members = levels.map((t, i) => ({ userId: `s${i}`, name: t }));
-        const start = createGroupDraft(
-          category,
-          getPool(category),
-          members,
-          mode === "read-the-room" ? "median" : undefined,
-        );
+        const start = createGroupDraft(category, getPool(category), members, undefined);
         const lists = start.seats.map((_, seat) => generateCpuSealedList(start, seat, levels[seat]));
         return pairsFromPlaces(levels, playGroupFinish(mode, resolveGroupDraft(start, lists)).place);
+      }),
+    );
+  return out;
+}
+
+/** Read the Room: the eight draft one player at a time, each bidding for the middle, then the round robin. */
+function roomGroups() {
+  const out: { a: number[]; b: number[]; score: number }[] = [];
+  for (let g = 0; g < N; g++)
+    out.push(
+      ...withSeed(`fit:room:${g}`, () => {
+        const levels = EIGHT.map((_, i) => EIGHT[(i + g) % EIGHT.length]);
+        const category = pickRandomPool(levels.length * 5) as CategoryId;
+        const members = levels.map((t, i) => ({ userId: `s${i}`, name: t }));
+        let s = placeAll(startGroupRounds(createGroupDraft(category, getPool(category), members, "median")));
+        for (let guard = 0; guard < 400 && !s.done; guard++) {
+          const actions: Record<number, GroupAction> = {};
+          for (const seat of groupOwing(s)) actions[seat] = cpuGroupAction(s, seat, levels[seat]);
+          s = placeAll(resolveGroupRound(s, actions));
+        }
+        process.stderr.write(`room ${g + 1}/${N}\r`);
+        return pairsFromPlaces(levels, playGroupFinish("read-the-room", s).place);
       }),
     );
   return out;
@@ -301,7 +321,7 @@ function survivor(you: CpuTier, cpu: CpuTier, seed: string): number {
 
 const FITS: Record<string, () => Record<CpuTier, number>> = {
   "sealed-list": () => fitLevels(sealedGroups("sealed-list")),
-  "read-the-room": () => fitLevels(sealedGroups("read-the-room")),
+  "read-the-room": () => fitLevels(roomGroups()),
   cut: () => fitLevels(cut()),
   "playoff-run": () => fitLevels(playoffRun()),
   "tag-team": () => fitLevels(tagTeam()),

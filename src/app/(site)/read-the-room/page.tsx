@@ -6,11 +6,20 @@ import SealedVsCpusButton from "@/components/group/SealedVsCpusButton";
 import { GROUP_MODE_COLOR } from "@/domain/modes/modes";
 import { GROUP_MAX, ROOM_MIN } from "@/domain/pvp/groupDraft";
 
+/** The example on the page: five bids on one player, low to high, and the middle one wins. */
+const EXAMPLE = [
+  { who: "Rookie", bid: 2 },
+  { who: "You", bid: 4 },
+  { who: "Pro", bid: 6 },
+  { who: "Starter", bid: 9 },
+  { who: "Legend", bid: 15 },
+];
+
 /**
- * Read the Room, a group game: Sealed List's lists, but each player goes to the
- * median bid, not the highest (src/domain/pvp/groupDraft, rule "median"), then a
- * round robin decides it. Against seven CPU GMs, in the Online lobby, or set up
- * in Custom Game.
+ * Read the Room, a group game: one player at a time, bids hidden, and each
+ * player goes to the middle bid, not the highest (src/domain/pvp/groupDraft,
+ * rule "median"); every bid is shown before the next one, then a round robin
+ * decides it. Against seven CPU GMs, in the Online lobby, or set up in Custom Game.
  */
 export default function ReadTheRoomPage() {
   const steps = groupRules("read-the-room") ?? [];
@@ -46,9 +55,41 @@ export default function ReadTheRoomPage() {
         ))}
       </ol>
 
+      <figure className="rounded-2xl border border-neutral-800 bg-surface p-4">
+        <figcaption className="mb-3 text-sm font-bold text-white">For example: five bids on one player</figcaption>
+        <ol className="flex flex-wrap items-end gap-2" aria-label="Bids from low to high">
+          {EXAMPLE.map(({ who, bid }, i) => {
+            const middle = i === Math.floor((EXAMPLE.length - 1) / 2);
+            return (
+              <li
+                key={who}
+                className={`flex min-w-16 flex-1 flex-col items-center rounded-xl border px-2 py-2 ${
+                  middle ? "border-2 bg-white/5" : "border-neutral-800"
+                }`}
+                style={middle ? { borderColor: GROUP_MODE_COLOR } : undefined}
+              >
+                <span className="font-mono text-lg font-extrabold text-white">${bid}</span>
+                <span className="text-2xs text-neutral-400">{who}</span>
+                {middle && (
+                  <span
+                    className="mt-1 text-4xs font-bold uppercase tracking-wider"
+                    style={{ color: GROUP_MODE_COLOR }}
+                  >
+                    Middle · wins
+                  </span>
+                )}
+              </li>
+            );
+          })}
+        </ol>
+        <p className="mt-3 text-sm text-neutral-400">
+          The Pro gets him for $6. The Legend&apos;s $15 was too high and your $4 too low.
+        </p>
+      </figure>
+
       <div className="flex flex-col gap-3 rounded-[18px] border border-neutral-800 bg-surface p-4 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm text-neutral-300">
-          Against seven CPU GMs, one at each level from Rookie to Legend: it plays out as soon as your list is in.
+          Against seven CPU GMs, one at each level from Rookie to Legend, one player at a time.
         </p>
         <SealedVsCpusButton mode="read-the-room" />
       </div>

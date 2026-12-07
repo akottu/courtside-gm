@@ -177,9 +177,9 @@ export default function CustomGameSetup({ aside }: { aside?: React.ReactNode } =
   const poolFor = tag ? TAG_TEAM_COUNT * 5 : groupSize * 5;
   const minPlayers = isGroup && !isGauntlet ? poolFor : (def?.poolSize ?? 10);
   // Sealed List (a group game) is only ever sealed lists, so there's no bidding style to pick.
-  const sealedOnly = mode === SEALED_CHOICE || mode === ROOM_CHOICE;
-  // Tag Team is one player at a time, so teammates can talk each one over.
-  const canSeal = !sealedOnly && !tag && ((isGroup && !isGauntlet) || (def?.sealed ?? false));
+  const sealedOnly = mode === SEALED_CHOICE;
+  // Tag Team and Read the Room are one player at a time: teammates talk each one over, and the room is shown each bid.
+  const canSeal = !sealedOnly && !tag && mode !== ROOM_CHOICE && ((isGroup && !isGauntlet) || (def?.sealed ?? false));
   // New games are always async (a day a move). Live games still work, and old
   // ones still show, but there aren't enough people on at once for a shot clock.
   const format = sealedOnly ? "sealed" : !isGauntlet && canSeal ? bidding : "rounds";

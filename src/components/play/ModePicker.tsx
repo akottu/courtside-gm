@@ -40,7 +40,7 @@ const GROUP_MODES = [
     name: "Read the Room",
     emoji: "🎯",
     color: GROUP_MODE_COLOR,
-    tagline: "Sealed lists, but the median bid wins · 3–8 GMs",
+    tagline: "One player at a time, and the middle bid wins · 3–8 GMs",
     available: true,
   },
   {
