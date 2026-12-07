@@ -8,6 +8,7 @@ import { ROSTER_SIZE, STARTING_BUDGET } from "@/domain/types";
 import { cpuModeOf } from "@/domain/cpu/cpuBrain";
 import type { DraftState } from "@/domain/draft/draft";
 import { BLACKTOP_BUDGET } from "./blacktop";
+import { BTN_PAR_MARGIN } from "./beatTheNumber";
 import { CINDERELLA_RAISE, CINDERELLA_ROUND_COUNT, CINDERELLA_START_BUDGET } from "./cinderella";
 import { GM_BUDGET, GM_ROSTER_SIZE } from "./fullGm";
 import { groupRules, type RuleStep } from "./groupRules";
@@ -229,7 +230,7 @@ const STEPS: Record<string, RuleStep[]> = {
     { title: "Beat the target", text: "Pick five players who beat the day's target team in a best-of-7." },
     {
       title: "Spend as little as you can",
-      text: "Every player has a price. The cheaper your winning five, the better: golf scoring, so under par is great.",
+      text: `Every player has a price, and your score is what your winning five cost: golf scoring. Par is ${Math.round(BTN_PAR_MARGIN * 100)}% above the cheapest team that wins, so under par is a birdie.`,
     },
     { title: "One try a day", text: "Everyone gets the same puzzle; your first try is the one that counts." },
   ],

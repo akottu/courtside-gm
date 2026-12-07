@@ -19,7 +19,7 @@ before(async () => {
 
 const send = (body: unknown, player: TestPlayer | null) => POST(post("/api/beat-the-number", body, player));
 const puzzle = () => makeBeatPuzzle(dailyBeatId(currentDay()));
-const parIds = () => puzzle().parPicks.map((p) => p.player.id);
+const bestIds = () => puzzle().bestPicks.map((p) => p.player.id);
 
 async function triesOf(id: string) {
   const { data, error } = await admin.from("beat_number_results").select("day, cost, won").eq("user_id", id);
@@ -32,14 +32,14 @@ describe("beat-the-number", { concurrency: true }, () => {
 
   test("today's picks are replayed on the server and the first try is kept", async () => {
     const me = await newSignedInPlayer();
-    const res = await send({ day: currentDay(), picks: parIds() }, me);
+    const res = await send({ day: currentDay(), picks: bestIds() }, me);
     assert.equal(res.status, 200);
     const body = (await res.json()) as { won: boolean; cost: number; par: number; counted: boolean };
     assert.deepEqual(
-      { won: body.won, cost: body.cost, counted: body.counted },
-      { won: true, cost: puzzle().par, counted: true },
+      { won: body.won, cost: body.cost, par: body.par, counted: body.counted },
+      { won: true, cost: puzzle().best, par: puzzle().par, counted: true },
     );
-    assert.deepEqual(await triesOf(me.id), [{ day: currentDay(), cost: puzzle().par, won: true }]);
+    assert.deepEqual(await triesOf(me.id), [{ day: currentDay(), cost: puzzle().best, won: true }]);
   });
 
   // ── Sad path ────────────────────────────────────────────────────────────────
@@ -48,7 +48,7 @@ describe("beat-the-number", { concurrency: true }, () => {
     const me = await newSignedInPlayer();
     const cheapest = [...puzzle().market].sort((a, b) => a.price - b.price).slice(0, 5);
     await send({ day: currentDay(), picks: cheapest.map((p) => p.player.id) }, me);
-    const res = await send({ day: currentDay(), picks: parIds() }, me);
+    const res = await send({ day: currentDay(), picks: bestIds() }, me);
     assert.equal(((await res.json()) as { counted: boolean }).counted, false);
     assert.deepEqual(
       (await triesOf(me.id)).map((t) => t.won),
@@ -58,19 +58,19 @@ describe("beat-the-number", { concurrency: true }, () => {
 
   test("another day's puzzle is refused", async () => {
     const me = await newSignedInPlayer();
-    const res = await send({ day: "2026-01-01", picks: parIds() }, me);
+    const res = await send({ day: "2026-01-01", picks: bestIds() }, me);
     assert.equal(res.status, 409);
   });
 
   // ── Invalid ─────────────────────────────────────────────────────────────────
 
   test("signed out is refused", async () => {
-    assert.equal((await send({ day: currentDay(), picks: parIds() }, null)).status, 401);
+    assert.equal((await send({ day: currentDay(), picks: bestIds() }, null)).status, 401);
   });
 
   test("picks that aren't five of the puzzle's players are refused", async () => {
     const me = await newSignedInPlayer();
-    for (const picks of [parIds().slice(0, 4), [...parIds().slice(0, 4), -5], "1,2,3", [1.5, 2, 3, 4, 5]]) {
+    for (const picks of [bestIds().slice(0, 4), [...bestIds().slice(0, 4), -5], "1,2,3", [1.5, 2, 3, 4, 5]]) {
       const res = await send({ day: currentDay(), picks }, me);
       assert.equal(res.status, 400, JSON.stringify(picks));
     }

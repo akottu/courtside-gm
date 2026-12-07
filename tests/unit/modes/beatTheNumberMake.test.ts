@@ -1,16 +1,19 @@
 // Making a Beat the Number puzzle (makeBeatPuzzle, isBeatId, practiceBeatId;
 // src/domain/modes/beatTheNumber.ts): a market of fifteen priced players, a
-// target team of five others, and par: the cheapest five that win.
+// target team of five others, the best score (the cheapest five that win) and
+// par, a quarter above it from Dec 8 (parFor).
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
   BTN_MARKET,
+  BTN_PAR_MARGIN_FROM,
   BTN_PAR_MAX,
   BTN_PAR_MIN,
   BTN_ROSTER,
   dailyBeatId,
   isBeatId,
   makeBeatPuzzle,
+  parFor,
   playBeat,
   practiceBeatId,
 } from "@/domain/modes/beatTheNumber";
@@ -26,14 +29,33 @@ test("a puzzle has fifteen on the market and a target of five others", () => {
   assert.ok(target.every((id) => !P.market.some((m) => m.player.id === id)));
 });
 
-test("par's team wins and costs par, inside the allowed range", () => {
+test("the best team wins at the best score, inside the allowed range", () => {
   const r = playBeat(
     P,
-    P.parPicks.map((p) => p.player.id),
+    P.bestPicks.map((p) => p.player.id),
   );
   assert.ok(r?.won);
-  assert.equal(r?.cost, P.par);
-  assert.ok(P.par >= BTN_PAR_MIN && P.par <= BTN_PAR_MAX);
+  assert.equal(r?.cost, P.best);
+  assert.ok(P.best >= BTN_PAR_MIN && P.best <= BTN_PAR_MAX);
+});
+
+test("from Dec 8, par is a quarter above the best score, so the best team is a birdie or better", () => {
+  for (const id of [dailyBeatId(BTN_PAR_MARGIN_FROM), practiceBeatId(0.42)]) {
+    const p = makeBeatPuzzle(id);
+    assert.equal(p.par, p.best + Math.round(p.best / 4), id);
+    const r = playBeat(
+      p,
+      p.bestPicks.map((x) => x.player.id),
+    );
+    assert.ok(r?.won && r.toPar !== null && r.toPar < 0, id);
+  }
+  assert.equal(parFor(20, "d~2026-12-08"), 25);
+  assert.equal(parFor(13, "x~abc123"), 16);
+});
+
+test("days before Dec 8 keep par at the best score, as their boards were scored", () => {
+  assert.equal(P.par, P.best);
+  assert.equal(parFor(20, "d~2026-12-07"), 20);
 });
 
 test("a day's puzzle is the same every time it's made; another day's is different", () => {
