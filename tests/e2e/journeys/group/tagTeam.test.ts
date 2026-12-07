@@ -2,7 +2,7 @@
  * Journey: Tag Team against the CPU (/tag-team, then the group page): you and
  * a CPU partner against two CPU GMs. The player bids $1 on each player as he
  * comes up (the CPUs answer at once) until the series is played, and the
- * winning team shown is the one stored.
+ * result shown (one series, as in a 1v1) is the stored one, from their side.
  *
  * The player starts with the mode open (`openModes`, as a purchase leaves
  * them). Sad and invalid paths: n/a here. The page takes no input; the locked
@@ -18,7 +18,7 @@ import { idInUrl, newGm } from "../../../helpers/playMatch";
 
 const browser = useBrowser();
 
-test("a player plays Tag Team with a CPU partner: they bid each player through, and the winning team shown is stored", async () => {
+test("a player plays Tag Team with a CPU partner: they bid each player through, and the one series' result shown is the stored one", async () => {
   // Starting state: a signed-in player with Tag Team open, on its page.
   const p = await newGm(browser());
   await openModes(p.id, "tag-team");
@@ -28,11 +28,10 @@ test("a player plays Tag Team with a CPU partner: they bid each player through, 
   const id = idInUrl(p.jp.page, "group");
 
   // Action: $1 on every player that comes up (or $0 once broke), until the result shows.
-  // The result box (a player's accolades can say "Champion" too).
-  const champion = p.jp.page.getByRole("region", { name: "Champion" });
+  const result = p.jp.page.getByText(/^Your team (won|lost) the series/);
   const bid = p.jp.page.getByRole("button", { name: /^Bid \$\d+$/ });
   let bids = 0;
-  for (let i = 0; i < 80 && !(await champion.isVisible().catch(() => false)); i++) {
+  for (let i = 0; i < 240 && !(await result.isVisible().catch(() => false)); i++) {
     if (await bid.isVisible().catch(() => false)) {
       await p.jp.page.getByRole("button", { name: "1", exact: true }).click();
       await bid.click();
@@ -42,21 +41,30 @@ test("a player plays Tag Team with a CPU partner: they bid each player through, 
       });
     } else await p.jp.page.waitForTimeout(500);
   }
-  await champion.waitFor({ timeout: 30_000 });
+  await result.waitFor({ timeout: 30_000 });
   assert.ok(bids > 0, "bid on at least one player");
 
-  // Ending state: the winning team shown is the stored one, from a team draft.
-  const shown = (await champion.locator("p").nth(1).innerText()).trim();
+  // Ending state: one series between the two teams, and the result shown is the stored one from your side.
+  const shown = (await result.innerText()).trim();
   const { data, error } = await useLocalStack()
     .admin.from("group_matches")
     .select("mode, status, state, results")
     .eq("id", id)
     .single();
   if (error) throw new Error(`group_matches: ${error.message}`);
-  const row = data as { mode: string; status: string; state: { teams: number[] }; results: { champion: number } };
-  assert.deepEqual([row.mode, row.status], ["tag-team", "done"]);
-  const team = row.state.teams[row.results.champion];
-  assert.match(shown, new RegExp(`^Team ${team + 1}`));
+  const row = data as {
+    mode: string;
+    status: string;
+    state: { teams: number[]; seats: { userId: string }[] };
+    results: { champion: number; rounds: unknown[][] };
+  };
+  assert.deepEqual(
+    [row.mode, row.status, row.results.rounds.length, row.results.rounds[0].length],
+    ["tag-team", "done", 1, 1],
+  );
+  const mySeat = row.state.seats.findIndex((s) => s.userId === p.id);
+  const iWon = row.state.teams[row.results.champion] === row.state.teams[mySeat];
+  assert.equal(shown.startsWith(iWon ? "Your team won" : "Your team lost"), true, shown);
   assertNoPageErrors(p.jp, "Tag Team");
   await p.jp.context.close();
 });

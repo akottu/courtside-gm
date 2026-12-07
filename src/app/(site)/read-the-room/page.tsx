@@ -18,7 +18,7 @@ const EXAMPLE = [
 /**
  * Read the Room, a group game: one player at a time, bids hidden, and each
  * player goes to the middle bid, not the highest (src/domain/pvp/groupDraft,
- * rule "median"); every bid is shown before the next one, then a round robin
+ * rule "median"); every bid is shown before the next one, then a playoff bracket
  * decides it. Against seven CPU GMs, in the Online lobby, or set up in Custom Game.
  */
 export default function ReadTheRoomPage() {

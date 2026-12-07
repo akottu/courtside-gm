@@ -51,6 +51,18 @@ export const DEV_NOTES: DevNote[] = [
         "No more lists. Each player comes up on his own, everyone bids blind, and the middle bid wins him. Then every bid is shown, low to high with the middle one marked, before the next player comes up, so you can read the room as you go. Run out of money and you sit out the bidding instead of handing someone a free player; you fill your roster with the ones nobody takes.",
       ],
       [
+        "Group drafts look like every other draft",
+        "Round-by-round group drafts (Read the Room, Tag Team, Playoff Run with friends) now have your money top left and what you're up against top right, your roster on the left and the field on the right. After each player his bids show big for a moment: a ladder from the highest bid to the lowest with the winner marked (in Read the Room, the middle rung, with \"too high\" above and \"too low\" below), or in Tag Team each team's total split into who put in what.",
+      ],
+      [
+        "Read the Room ends in a playoff bracket",
+        "Like Playoff Run: after the draft every team is seeded into a bracket of best-of-7 series, and your place is how far you get.",
+      ],
+      [
+        "Tag Team is a 1v1 with two GMs a side",
+        "You see the other team's roster as you would in a 1v1, with both GMs' money on each side, and it ends in one best-of-7 shown like a 1v1's result. Against the CPUs, each CPU gets its own random level.",
+      ],
+      [
         "Tag Team: see your team's bid",
         "You now see what your teammates have put in on the player up (a CPU partner bids the moment he comes up), and the running team total. After each player every bid from both teams is shown with the totals, and the results show each team's one roster with who chipped in what.",
       ],

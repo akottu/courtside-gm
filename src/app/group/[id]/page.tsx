@@ -14,7 +14,7 @@ import ChatPanel from "@/components/social/ChatPanel";
 import InviteByName from "@/components/social/InviteByName";
 import LiveClock from "@/components/play/LiveClock";
 import PlayerCard from "@/components/draft/PlayerCard";
-import TagTeamRosters from "@/components/group/TagTeamRosters";
+import TagTeamResults from "@/components/group/TagTeamResults";
 import SealedListForm from "@/components/draft/SealedListForm";
 import SiteHeader from "@/components/site/SiteHeader";
 import { useAuth } from "@/hooks/AuthContext";
@@ -491,7 +491,7 @@ function GroupPageInner({
                 : ""}
               {match.mode === "tag-team"
                 ? ""
-                : match.mode === "sealed-list" || match.mode === "read-the-room"
+                : match.mode === "sealed-list"
                   ? "Then every team plays every other in a best-of-7: most series won takes it, point differential breaks ties. Ratings move between the people here by where they finish."
                   : "Then the teams play a seeded playoff bracket, and ratings move between the people here by how far they get."}
             </p>
@@ -1043,6 +1043,21 @@ function GroupResultsView({
   const playoffs = results.table ? results.rounds : [];
   const [picked, setPicked] = useState<BracketSeries | null>(null);
   const seriesRef = useRef<HTMLElement>(null);
+  // Tag Team is a 1v1 with two GMs a side: its result is one series, shown as a 1v1's is.
+  if (state.teams)
+    return (
+      <TagTeamResults
+        state={state}
+        results={results}
+        me={me}
+        category={match.category}
+        rating={rating}
+        origin={backTargetOf(match)}
+        vs={NEW_GAME_VS[backTargetOf(match)]}
+        onRunItBack={rerun.run}
+        rerunBusy={rerun.busy}
+      />
+    );
   const shownSeries =
     state.teams || !results.table
       ? null
@@ -1203,59 +1218,53 @@ function GroupResultsView({
 
       <section>
         <h2 className="mb-3 text-center text-sm font-bold uppercase tracking-widest text-lime-400">Teams</h2>
-        {state.teams ? (
-          <TagTeamRosters state={state} me={me} champion={results.champion} />
-        ) : (
-          <div className="grid gap-5 overflow-hidden sm:grid-cols-2">
-            {[...standings]
-              .sort((a, b) => (a.seat === me ? -1 : b.seat === me ? 1 : 0))
-              .map((s) => {
-                const bonuses = chemistryBonuses(s.roster, match.category);
-                const base =
-                  s.roster.filter(Boolean).reduce((sum, e) => sum + e!.player.rating, 0) /
-                  s.roster.filter(Boolean).length;
-                const final = teamStrength(s.roster) + chemistryBoost(s.roster, match.category);
-                const changed = Math.abs(final - base) > 0.05;
-                return (
-                  <div key={s.seat}>
-                    <div className="mb-2 flex items-baseline justify-between pl-10">
-                      <p className="text-sm font-semibold uppercase tracking-wide text-neutral-400">
-                        {s.seat === me ? "Your team" : s.name}
-                        <span className="text-neutral-500"> — {base.toFixed(1)}</span>
-                        {changed && (
-                          <>
-                            <span className="text-neutral-600">
-                              {" "}
-                              <Icon name="arrow_forward" />{" "}
-                            </span>
-                            <span className={final > base ? "text-emerald-400" : "text-red-400"}>
-                              {final.toFixed(1)}
-                            </span>
-                          </>
-                        )}
-                      </p>
-                      <span className="font-mono text-xs text-neutral-500 pr-0.5">${s.budget} left</span>
-                    </div>
-                    <div className="flex flex-col gap-1.5">
-                      {s.roster.map((entry, i) =>
-                        entry ? (
-                          <PlayerCard
-                            key={i}
-                            player={entry.player}
-                            showRating
-                            yourBid={entry.paid}
-                            slotIndex={i}
-                            chemistryBonus={bonuses[i] || undefined}
-                            size="row"
-                          />
-                        ) : null,
+        <div className="grid gap-5 overflow-hidden sm:grid-cols-2">
+          {[...standings]
+            .sort((a, b) => (a.seat === me ? -1 : b.seat === me ? 1 : 0))
+            .map((s) => {
+              const bonuses = chemistryBonuses(s.roster, match.category);
+              const base =
+                s.roster.filter(Boolean).reduce((sum, e) => sum + e!.player.rating, 0) /
+                s.roster.filter(Boolean).length;
+              const final = teamStrength(s.roster) + chemistryBoost(s.roster, match.category);
+              const changed = Math.abs(final - base) > 0.05;
+              return (
+                <div key={s.seat}>
+                  <div className="mb-2 flex items-baseline justify-between pl-10">
+                    <p className="text-sm font-semibold uppercase tracking-wide text-neutral-400">
+                      {s.seat === me ? "Your team" : s.name}
+                      <span className="text-neutral-500"> — {base.toFixed(1)}</span>
+                      {changed && (
+                        <>
+                          <span className="text-neutral-600">
+                            {" "}
+                            <Icon name="arrow_forward" />{" "}
+                          </span>
+                          <span className={final > base ? "text-emerald-400" : "text-red-400"}>{final.toFixed(1)}</span>
+                        </>
                       )}
-                    </div>
+                    </p>
+                    <span className="font-mono text-xs text-neutral-500 pr-0.5">${s.budget} left</span>
                   </div>
-                );
-              })}
-          </div>
-        )}
+                  <div className="flex flex-col gap-1.5">
+                    {s.roster.map((entry, i) =>
+                      entry ? (
+                        <PlayerCard
+                          key={i}
+                          player={entry.player}
+                          showRating
+                          yourBid={entry.paid}
+                          slotIndex={i}
+                          chemistryBonus={bonuses[i] || undefined}
+                          size="row"
+                        />
+                      ) : null,
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+        </div>
       </section>
 
       <DraftHistorySection state={state} me={me} />

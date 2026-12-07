@@ -609,11 +609,14 @@ export async function handleGroup(
       return { ok: true };
     }
 
-    // Tag Team against the CPU: you and a CPU partner against two CPU GMs, all at one level.
+    // Tag Team against the CPU: you and a CPU partner against two CPU GMs, each at a random level (or all at
+    // the one asked for).
     case "tag_vs_cpus": {
       if (!trusted) await requireModeOpen(db, userId, "tag-team");
-      const tier = body.difficulty === undefined ? DEFAULT_GROUP_CPU_TIER : body.difficulty;
-      if (!isGroupCpuTier(tier)) throw new HttpError(400, "Unknown CPU level.");
+      // No level asked for: each CPU gets its own, at random.
+      const tier = body.difficulty;
+      if (tier !== undefined && !isGroupCpuTier(tier)) throw new HttpError(400, "Unknown CPU level.");
+      const levelFor = () => tier ?? CPU_TIER_IDS[Math.floor(Math.random() * CPU_TIER_IDS.length)];
       const pools = allPoolIds().filter((id) => poolSize(id) >= TAG_TEAM_COUNT * ROSTER_SIZE);
       const picked = body.category ?? null;
       const created = await handleGroup(
@@ -632,7 +635,7 @@ export async function handleGroup(
         true,
       );
       const id = created.id as string;
-      for (const team of [0, 1, 1]) await handleGroup(db, userId, { op: "add_cpu", id, difficulty: tier, team });
+      for (const team of [0, 1, 1]) await handleGroup(db, userId, { op: "add_cpu", id, difficulty: levelFor(), team });
       await handleGroup(db, userId, { op: "start", id });
       return { id };
     }
