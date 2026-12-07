@@ -83,6 +83,8 @@ test("an admin gets the saved games older than the cursor, newest first, each wi
       ratingChange: -12,
       weekly: false,
       daily: false,
+      detail: null,
+      href: `/game/${cpuGame}`,
     },
     {
       id: adminGame,
@@ -101,6 +103,8 @@ test("an admin gets the saved games older than the cursor, newest first, each wi
       ratingChange: null,
       weekly: true,
       daily: false,
+      detail: null,
+      href: `/game/${adminGame}`,
     },
     {
       id: h2hGame,
@@ -119,6 +123,8 @@ test("an admin gets the saved games older than the cursor, newest first, each wi
       ratingChange: null,
       weekly: false,
       daily: false,
+      detail: null,
+      href: `/game/${h2hGame}`,
     },
   ]);
   assert.deepEqual(
