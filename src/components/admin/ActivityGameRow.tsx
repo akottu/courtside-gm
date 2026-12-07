@@ -10,7 +10,7 @@ const BADGE: Record<ActivityGame["who"], { label: string; className: string } | 
   admin: { label: "Admin", className: "border-sky-500/40 bg-sky-500/10 text-sky-300" },
 };
 
-/** One saved game in the admin feed: who, what mode and pool, against whom, and how it went. */
+/** One play in the admin feed: who, what mode and pool, against whom, and how it went. */
 export default function ActivityGameRow({ game, now }: { game: ActivityGame; now: number }) {
   const badge = BADGE[game.who];
   const style = parseStyle(game.avatar);
@@ -47,31 +47,66 @@ export default function ActivityGameRow({ game, now }: { game: ActivityGame; now
           )}
         </div>
         <p className="mt-0.5 text-sm text-neutral-300">
-          {savedModeName(game.mode)} · {categoryName(game.pool)} · vs {game.opponent}
+          {[
+            savedModeName(game.mode),
+            game.pool ? categoryName(game.pool) : null,
+            game.opponent ? `vs ${game.opponent}` : null,
+          ]
+            .filter(Boolean)
+            .join(" · ")}
         </p>
         <p className="mt-0.5 text-xs text-neutral-500">
           <time dateTime={game.at} title={new Date(game.at).toLocaleString()}>
             {ago(game.at, now)}
-          </time>{" "}
-          · team {game.teamRating.toFixed(1)} vs {game.oppRating.toFixed(1)}
+          </time>
+          {game.teamRating !== null && game.oppRating !== null && (
+            <>
+              {" "}
+              · team {game.teamRating.toFixed(1)} vs {game.oppRating.toFixed(1)}
+            </>
+          )}
+          {game.detail && <> · {game.detail}</>}
         </p>
       </div>
-      <Link
-        href={`/game/${game.id}`}
-        className="flex shrink-0 flex-col items-end rounded-lg px-1.5 py-0.5 hover:bg-neutral-900"
-        aria-label={`${game.won ? "Won" : "Lost"} ${game.score}, open the game`}
-      >
-        <span className={`font-mono text-sm font-bold ${game.won ? "text-emerald-400" : "text-red-400"}`}>
-          {game.won ? "W" : "L"} {game.score}
-        </span>
-        {game.ratingChange !== null && (
-          <span className="font-mono text-xs text-neutral-400">
-            {game.ratingChange > 0 ? "+" : ""}
-            {game.ratingChange}
-          </span>
-        )}
-      </Link>
+      {game.href ? (
+        <Link
+          href={game.href}
+          className="flex shrink-0 flex-col items-end rounded-lg px-1.5 py-0.5 hover:bg-neutral-900"
+          aria-label={`${resultWord(game)} ${game.score}, open it`}
+        >
+          <Result game={game} />
+        </Link>
+      ) : (
+        <div
+          className="flex shrink-0 flex-col items-end px-1.5 py-0.5"
+          aria-label={`${resultWord(game)} ${game.score}`}
+        >
+          <Result game={game} />
+        </div>
+      )}
     </li>
+  );
+}
+
+const resultWord = (game: ActivityGame) => (game.won === null ? "Result" : game.won ? "Won" : "Lost");
+
+/** The result on the right: W/L and the score (or just the score with no winner), and any rating move. */
+function Result({ game }: { game: ActivityGame }) {
+  return (
+    <>
+      <span
+        className={`font-mono text-sm font-bold ${game.won === null ? "text-neutral-200" : game.won ? "text-emerald-400" : "text-red-400"}`}
+      >
+        {game.won === null ? "" : game.won ? "W " : "L "}
+        {game.score}
+      </span>
+      {game.ratingChange !== null && (
+        <span className="font-mono text-xs text-neutral-400">
+          {game.ratingChange > 0 ? "+" : ""}
+          {game.ratingChange}
+        </span>
+      )}
+    </>
   );
 }
 

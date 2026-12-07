@@ -4,20 +4,13 @@ import { useEffect, useState } from "react";
 import { btnOutline, card, PageHeader, PageMain } from "@/components/ui";
 import { useAuth } from "@/hooks/AuthContext";
 import { useAdminActivity } from "@/hooks/useAdminActivity";
-import { SAVED_MODE_NAMES, type ModeFilter } from "@/domain/site/activityFeed";
+import { MODE_GROUPS, SINGLE_MODE_FILTERS, type ModeFilter } from "@/domain/site/activityFeed";
 import type { Audience } from "@/domain/site/analyticsReport";
 import ActivityGameRow from "./ActivityGameRow";
 import AdminTabs from "./AdminTabs";
 import AudienceFilter from "./AudienceFilter";
 
-const GROUPS: { id: ModeFilter; label: string }[] = [
-  { id: "all", label: "All modes" },
-  { id: "vs-cpu", label: "Standard vs CPU" },
-  { id: "h2h", label: "Head to head" },
-  { id: "alt", label: "Alternative modes" },
-];
-
-/** Every game anyone has played, newest first, with filters. Admins only. */
+/** Everything anyone has played, newest first, with filters. Admins only. */
 export default function ActivityDashboard() {
   const { user, loading: authLoading } = useAuth();
   const [who, setWho] = useState<Audience>("all");
@@ -34,7 +27,7 @@ export default function ActivityDashboard() {
     <PageMain>
       <PageHeader
         title="Recent activity"
-        subtitle="Every game played on the site, newest first: real users, the AI GMs, and your own."
+        subtitle="Everything played on the site, newest first: drafts, solo runs, daily puzzles and group games, by real users, the AI GMs and you."
         right={
           <button type="button" onClick={feed.reload} className={btnOutline} disabled={feed.loading}>
             Refresh
@@ -51,15 +44,15 @@ export default function ActivityDashboard() {
             onChange={(e) => setMode(e.target.value)}
             className="min-h-10 rounded-full border border-neutral-700 bg-surface px-3 text-sm font-semibold text-white"
           >
-            {GROUPS.map((g) => (
+            {MODE_GROUPS.map((g) => (
               <option key={g.id} value={g.id}>
                 {g.label}
               </option>
             ))}
             <optgroup label="One mode">
-              {Object.entries(SAVED_MODE_NAMES).map(([id, name]) => (
-                <option key={id} value={id}>
-                  {name}
+              {SINGLE_MODE_FILTERS.map((m) => (
+                <option key={m.id} value={m.id}>
+                  {m.label}
                 </option>
               ))}
             </optgroup>
@@ -70,9 +63,9 @@ export default function ActivityDashboard() {
       {!authLoading && !user && <p className="text-neutral-400">Sign in with the admin account to see this.</p>}
       {today && (
         <p className="text-sm text-neutral-400">
-          Today (Eastern), these modes: <span className="font-semibold text-white">{today.drafts}</span> drafts, saved
-          as <span className="font-semibold text-white">{today.people + today.ai}</span> games ({today.people} by real
-          users, {today.ai} by AI GMs). A head-to-head draft saves a game for each side.
+          Today (Eastern), these modes: <span className="font-semibold text-white">{today.drafts}</span> games played,{" "}
+          <span className="font-semibold text-white">{today.people + today.ai}</span> plays ({today.people} by real
+          users, {today.ai} by AI GMs). A head-to-head or group game is one game with a play for each person in it.
         </p>
       )}
 
