@@ -39,8 +39,16 @@ export const DEV_NOTES: DevNote[] = [
     ],
     changed: [
       [
-        "Every CPU level learned its own game, mode by mode",
-        "The seven CPU levels are now seven different players. How well each plays is the same everywhere (a Rookie misjudges players and bids sloppily; a Legend sees clearly and looks ahead), but what each tries to do is its own in every mode: stars or depth, spending early or saving, how far past the cap in Luxury Tax, how it writes a sealed list. Each one learned that by playing the others thousands of times, and its rating is what it earned doing it, so a Rookie in Open Book and a Rookie in Bidding War are rated differently.",
+        "Every CPU level has its own style",
+        "The seven CPU levels now draft like seven different GMs, and the level picker says how. The Rookie is Star-struck and overpays for the biggest names; the Pro is a Saver who sits on its money and pounces late; the Starter is a Bargain hunter; the All-Star goes Stars and scrubs; the All-NBA builds a Deep bench; the Hall of Famer is a Price driver who bids up early; the Legend is a Chameleon with no fixed plan. How well each plays is still its level (a Rookie misjudges players and bids sloppily, a Legend sees clearly and looks ahead), and each learned how to play its own style best in every mode by playing the others thousands of times. Its rating is what it earned doing it.",
+      ],
+      [
+        "The top CPUs read you",
+        "The All-NBA, Hall of Fame and Legend CPUs watch how you bid as the draft goes: whether you've been paying up or lowballing, and whether on stars or on depth. They expect more of the same and plan around it, the Legend most of all.",
+      ],
+      [
+        "Ratings in the Modes tab's order",
+        "Your profile's ratings by mode are grouped and ordered like the Modes tab and New game: Runs, Daily puzzles, Heads up, then Group.",
       ],
     ],
     fixed: [

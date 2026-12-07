@@ -38,11 +38,16 @@ import {
   type GroupAction,
   type GroupState,
 } from "@/domain/pvp/groupDraft";
+import { groupInStyle } from "@/domain/cpu/cpuStyles";
 import { random, withSeed } from "@/domain/rng";
 import { teamStrength } from "@/domain/simulation/simulation";
 import type { CategoryId } from "@/domain/types";
 
 const ROUNDS = Number(process.env.ROUNDS ?? 14);
+/** ONLY=legend: just these levels learn this run (the rest keep what they have). */
+const ONLY = process.env.ONLY ? (process.env.ONLY.split(",") as CpuTier[]) : null;
+/** How big the first nudge is (it shrinks each round). */
+const SIZE = Number(process.env.SIZE ?? 0.4);
 const GROUPS = Number(process.env.NGROUPS ?? 16);
 const OUT = "scripts/cpu/strategies";
 const MODE = "playoff-run";
@@ -94,17 +99,18 @@ function averageRank(tier: CpuTier, mine: GroupStrategy, field: Record<CpuTier, 
   return total / n;
 }
 
-function nudge(k: GroupStrategy, size: number, key: string): GroupStrategy {
+function nudge(tier: CpuTier, k: GroupStrategy, size: number, key: string): GroupStrategy {
   return withSeed(key, () => {
     const g = (name: string) => {
       const u = Math.max(random(`${name}:u`), 1e-9);
       return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * random(`${name}:v`));
     };
-    return {
+    // Inside the level's own play style (src/domain/cpu/cpuStyles), never another level's.
+    return groupInStyle(tier, {
       greed: round3(clamp(k.greed * Math.exp(size * 0.6 * g("greed")), 0.4, 2.5)),
       star: round3(clamp(k.star + size * g("star"), -1.5, 1.5)),
       cap: round3(clamp(k.cap * Math.exp(size * 0.6 * g("cap")), 1, 5)),
-    };
+    });
   });
 }
 
@@ -113,16 +119,17 @@ mkdirSync(OUT, { recursive: true });
 const file = `${OUT}/group-${MODE}.json`;
 const prev = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : null;
 const field = Object.fromEntries(
-  CPU_TIER_IDS.map((t) => [t, prev?.strategies?.[t] ?? { ...DEFAULT_GROUP_STRATEGY }]),
+  CPU_TIER_IDS.map((t) => [t, groupInStyle(t, prev?.strategies?.[t] ?? { ...DEFAULT_GROUP_STRATEGY })]),
 ) as Record<CpuTier, GroupStrategy>;
 const history: unknown[] = prev?.history ?? [];
 const firstRound = (prev?.rounds ?? 0) as number;
 const t0 = Date.now();
 for (let r = firstRound; r < firstRound + ROUNDS; r++) {
-  const size = 0.4 * 0.88 ** r;
+  const size = SIZE * 0.88 ** (r - firstRound);
   for (const tier of CPU_TIER_IDS) {
+    if (ONLY && !ONLY.includes(tier)) continue;
     const tag = `r${r}:${tier}`;
-    const tried = nudge(field[tier], size, `${MODE}:${tag}:nudge`);
+    const tried = nudge(tier, field[tier], size, `${MODE}:${tag}:nudge`);
     const before = averageRank(tier, field[tier], field, tag);
     const after = averageRank(tier, tried, field, tag);
     const kept = after < before;

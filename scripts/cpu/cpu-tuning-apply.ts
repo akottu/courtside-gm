@@ -10,14 +10,16 @@
  *   (scripts/cpu/tuning/report.json, from cpu-elo.ts and the group and solo
  *   fits). Every level's rating is set; its wins and losses are kept.
  *
- *   CHANGE=2026-12-06-3-cpu-calibration npx tsx scripts/cpu/cpu-tuning-apply.ts
+ *   CHANGE=2026-12-06-4-cpu-styles npx tsx scripts/cpu/cpu-tuning-apply.ts
  */
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { CPU_TIER_IDS } from "@/domain/cpu/cpu";
 
 const DIR = "scripts/cpu/strategies";
 const REPORT = "scripts/cpu/tuning/report.json";
-const CHANGE = process.env.CHANGE ?? "2026-12-06-3-cpu-calibration";
+const CHANGE = process.env.CHANGE ?? "2026-12-06-4-cpu-styles";
+/** The lowest rating a level starts at in a mode. */
+const RATING_FLOOR = 100;
 
 const key = (t: string) => (/^[a-z]+$/.test(t) ? t : `"${t}"`);
 const files = existsSync(DIR)
@@ -90,7 +92,8 @@ const report = JSON.parse(readFileSync(REPORT, "utf8")) as Record<
 /**
  * A mode's ratings in level order. Where a level came out below the one under
  * it (two levels within the fit's noise of each other), the two are pooled to
- * their average and set 25 apart, so a higher level never starts lower.
+ * their average and set 25 apart, so a higher level never starts lower; no
+ * level starts below RATING_FLOOR.
  */
 function inOrder(r: Record<string, number>): number[] {
   const blocks: { sum: number; n: number }[] = [];
@@ -103,7 +106,10 @@ function inOrder(r: Record<string, number>): number[] {
       blocks[blocks.length - 1].n += last.n;
     }
   }
-  return blocks.flatMap((b) => Array.from({ length: b.n }, (_, j) => Math.round(mean(b) + 25 * (j - (b.n - 1) / 2))));
+  // A level hopeless at a mode can fit below zero; it starts at the floor instead.
+  return blocks.flatMap((b) =>
+    Array.from({ length: b.n }, (_, j) => Math.max(RATING_FLOOR, Math.round(mean(b) + 25 * (j - (b.n - 1) / 2)))),
+  );
 }
 
 // The fits written to their own files (CPU_REPORT=scripts/cpu/tuning/report-*.json) join the rest.

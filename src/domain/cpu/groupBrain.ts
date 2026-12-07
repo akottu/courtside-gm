@@ -20,6 +20,7 @@ import { gauss, hash, normalQuantile, skillAt, sharpnessOf, stream, type Skill }
 import { chemistryBoost } from "@/domain/draft/chemistry";
 import { getCpuBid, normalizeDifficulty, type CpuDifficulty, type CpuTier } from "./cpu";
 import { GROUP_STRATEGY } from "./cpuStrategies";
+import { groupInStyle } from "./cpuStyles";
 import {
   groupBidders,
   groupCurrentPlayer,
@@ -67,7 +68,7 @@ export function setGroupLookAhead(on: boolean): void {
 const groupModeOf = (state: GroupState) => (state.teams ? "tag-team" : "playoff-run");
 
 export function groupStrategyFor(mode: string, tier: CpuTier): GroupStrategy {
-  return testGroupStrategy ?? GROUP_STRATEGY[mode]?.[tier] ?? DEFAULT_GROUP_STRATEGY;
+  return testGroupStrategy ?? groupInStyle(tier, GROUP_STRATEGY[mode]?.[tier] ?? DEFAULT_GROUP_STRATEGY);
 }
 const skillOf = (tier: CpuTier): Skill => skillAt(sharpnessOf("standard", tier));
 

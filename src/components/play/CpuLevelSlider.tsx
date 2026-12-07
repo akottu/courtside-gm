@@ -2,6 +2,7 @@
 
 import Icon from "@/components/ui/Icon";
 import { CPU_TIER_COLORS, CPU_TIER_IDS, DIFFICULTY_LABELS, type CpuTier } from "@/domain/cpu/cpu";
+import { CPU_STYLES } from "@/domain/cpu/cpuStyles";
 import { CPU_START_RATINGS } from "@/domain/pvp/rating";
 
 /** The ladder's colours (src/domain/cpu/cpu): Rookie yellow up to Legend red. */
@@ -11,8 +12,9 @@ const RANDOM_COLOR = "#a3a3a3";
 
 /**
  * Which CPU you'll play: a sliding scale of the seven levels (drag, tap a
- * stop, or use the arrow keys), with that level's name and its current
- * rating in this mode, plus a Random choice that picks a level as you start.
+ * stop, or use the arrow keys), with that level's name, its play style
+ * (src/domain/cpu/cpuStyles) and its current rating in this mode, plus a
+ * Random choice that picks a level as you start.
  */
 export default function CpuLevelSlider({
   level,
@@ -38,6 +40,15 @@ export default function CpuLevelSlider({
           <p className="text-3xs font-bold uppercase tracking-[0.14em] text-neutral-500">You&apos;ll play</p>
           <p className="truncate text-lg font-extrabold leading-tight" style={{ color }}>
             {random ? "A random CPU" : `${DIFFICULTY_LABELS[level]} CPU`}
+          </p>
+          <p className="mt-0.5 text-xs text-neutral-400">
+            {random ? (
+              "Any of the seven, each with its own style"
+            ) : (
+              <>
+                <span className="font-bold text-neutral-200">{CPU_STYLES[level].name}</span> · {CPU_STYLES[level].blurb}
+              </>
+            )}
           </p>
         </div>
         <div className="shrink-0 text-right">

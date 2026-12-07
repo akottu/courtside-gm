@@ -6,6 +6,7 @@ import { random, withSeed } from "@/domain/rng";
 import { resolveGroupDraft } from "@/domain/pvp/groupDraft";
 import { teamStrength } from "@/domain/simulation/simulation";
 import { SEALED_STRATEGY } from "./cpuStrategies";
+import { sealedInStyle } from "./cpuStyles";
 
 /**
  * 7 CPU difficulty tiers, from clueless to unfair.
@@ -778,13 +779,19 @@ export const SEALED_DEFAULT: Required<Pick<SealedStyle, "star" | "role" | "scale
 
 /**
  * A level's list style in a sealed group mode: what that level learned works
- * there (src/domain/cpu/cpuStrategies SEALED_STRATEGY), judged with its
- * level's eye, priced steadily from All-Star up.
+ * there (src/domain/cpu/cpuStrategies SEALED_STRATEGY), kept inside its
+ * level's style (src/domain/cpu/cpuStyles), judged with its level's eye,
+ * priced steadily from All-Star up.
  */
 export function sealedStyleFor(mode: "sealed-list" | "read-the-room", difficulty: CpuDifficulty): SealedStyle {
   const tier = normalizeDifficulty(difficulty) as CpuTier;
   const x = CPU_LADDER[tier];
-  return { ...(SEALED_STRATEGY[mode]?.[tier] ?? SEALED_DEFAULT), eye: eyeAt(x), steady: x >= 0.6, wobble: 1 - x };
+  return {
+    ...sealedInStyle(tier, SEALED_STRATEGY[mode]?.[tier] ?? SEALED_DEFAULT),
+    eye: eyeAt(x),
+    steady: x >= 0.6,
+    wobble: 1 - x,
+  };
 }
 
 export function sealedListWith(state: GroupState, seatIndex: number, style: SealedStyle): GroupLine[] {
