@@ -1,7 +1,7 @@
 "use client";
 
 import { EmojiIcon } from "@/components/ui/Icon";
-import { RATING_BOARDS } from "@/domain/modes/modes";
+import { RATING_BOARD_GROUPS, RATING_BOARDS_IN_ORDER } from "@/domain/modes/catalog";
 import { ELO_START } from "@/domain/pvp/pvp";
 
 import type { ModeRatingRow } from "@/hooks/useModeRatings";
@@ -20,8 +20,9 @@ function ratedGames(r: RatingRow): string {
 
 /**
  * A player's rating in each rated game mode, however they played it (async,
- * live, sealed, round by round), plus the two group modes. Modes they haven't played show as unrated. Old per-format rows
- * (sealed/rounds/live/group) are ignored.
+ * live, sealed, round by round), in the order the Modes tab and New game list
+ * the modes (Runs, Daily puzzles, Heads up, Group). Modes they haven't played
+ * show as unrated. Old per-format rows (sealed/rounds/live/group) are ignored.
  *
  * "grid": cards, for profiles. "list": compact rows, for the Online page's
  * side panel (played modes only).
@@ -33,7 +34,7 @@ export default function ModeRatings({
   ratings: RatingRow[];
   variant?: "grid" | "list";
 }) {
-  const played = RATING_BOARDS.filter((m) => ratings.some((r) => r.format === m.id));
+  const played = RATING_BOARDS_IN_ORDER.filter((m) => ratings.some((r) => r.format === m.id));
 
   if (variant === "list") {
     if (played.length === 0)
@@ -55,30 +56,41 @@ export default function ModeRatings({
   }
 
   return (
-    <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-[repeat(auto-fill,minmax(230px,1fr))]">
-      {RATING_BOARDS.map((m) => {
-        const r = ratings.find((x) => x.format === m.id);
-        return (
-          <div
-            key={m.id}
-            className={`flex items-center gap-2.5 rounded-[14px] border px-3 py-3 ${r ? "border-neutral-800 bg-[#0f0f0f]" : "border-neutral-900 bg-[#0b0b0b]"}`}
-          >
-            <EmojiIcon emoji={m.emoji} className="shrink-0 text-[22px]" style={{ color: r ? m.color : "#525252" }} />
-            <div className="min-w-0 flex-1">
-              <p className={`truncate text-sm font-bold ${r ? "text-white" : "text-neutral-500"}`}>{m.name}</p>
-              <p className="text-xs text-neutral-400">{r ? ratedGames(r) : "Not played yet"}</p>
-            </div>
-            <div className="text-right">
-              <p className={`font-mono text-[17px] font-bold ${r ? "text-white" : "text-neutral-600"}`}>
-                {r ? r.rating : ELO_START}
-              </p>
-              {!r && <p className="text-2xs font-bold text-neutral-600">Unrated</p>}
-            </div>
+    <div className="flex flex-col gap-4">
+      {RATING_BOARD_GROUPS.map((group) => (
+        <div key={group.kind} className="flex flex-col gap-2">
+          <h3 className="text-sm font-extrabold text-white">{group.name}</h3>
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-[repeat(auto-fill,minmax(230px,1fr))]">
+            {group.boards.map((m) => {
+              const r = ratings.find((x) => x.format === m.id);
+              return (
+                <div
+                  key={m.id}
+                  className={`flex items-center gap-2.5 rounded-[14px] border px-3 py-3 ${r ? "border-neutral-800 bg-[#0f0f0f]" : "border-neutral-900 bg-[#0b0b0b]"}`}
+                >
+                  <EmojiIcon
+                    emoji={m.emoji}
+                    className="shrink-0 text-[22px]"
+                    style={{ color: r ? m.color : "#525252" }}
+                  />
+                  <div className="min-w-0 flex-1">
+                    <p className={`truncate text-sm font-bold ${r ? "text-white" : "text-neutral-500"}`}>{m.name}</p>
+                    <p className="text-xs text-neutral-400">{r ? ratedGames(r) : "Not played yet"}</p>
+                  </div>
+                  <div className="text-right">
+                    <p className={`font-mono text-[17px] font-bold ${r ? "text-white" : "text-neutral-600"}`}>
+                      {r ? r.rating : ELO_START}
+                    </p>
+                    {!r && <p className="text-2xs font-bold text-neutral-600">Unrated</p>}
+                  </div>
+                </div>
+              );
+            })}
           </div>
-        );
-      })}
+        </div>
+      ))}
       {played.length === 0 && (
-        <p className="text-sm text-neutral-400 sm:col-span-full">
+        <p className="text-sm text-neutral-400">
           Play a rated game, against people or the CPU, to get your first rating.
         </p>
       )}

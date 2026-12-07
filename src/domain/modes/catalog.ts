@@ -5,7 +5,7 @@
  */
 import { SERIES_GAMES } from "@/domain/simulation/simulation";
 import { ROSTER_SIZE, STARTING_BUDGET } from "@/domain/types";
-import { KIND_COLORS, LIVE_ONLY_MODES, type GameModeId, type GroupLobbyMode } from "./modes";
+import { KIND_COLORS, LIVE_ONLY_MODES, RATING_BOARDS, type GameModeId, type GroupLobbyMode } from "./modes";
 
 export interface ModeInfo {
   /** Matches games.mode as written by saveModeGame. */
@@ -411,6 +411,25 @@ export const FRIEND_HREF = "/play/new?vs=friend";
  */
 export const modeRatingFormat = (id: string): string =>
   id === "group-gauntlet" ? "gauntlet" : id === "gauntlet" ? "solo-gauntlet" : id;
+
+type RatingBoard = (typeof RATING_BOARDS)[number];
+
+/**
+ * The rating boards in the order the Modes tab and New game list their modes:
+ * grouped by kind (KIND_ORDER), then in catalog order within each group.
+ */
+export const RATING_BOARD_GROUPS: { kind: ModeInfo["kind"]; name: string; boards: RatingBoard[] }[] = KIND_ORDER.map(
+  (group) => ({
+    kind: group.kind,
+    name: group.name,
+    boards: MODE_CATALOG.filter((m) => m.kind === group.kind)
+      .map((m) => RATING_BOARDS.find((b) => b.id === modeRatingFormat(m.id)))
+      .filter((b): b is RatingBoard => !!b),
+  }),
+).filter((group) => group.boards.length > 0);
+
+/** Every rating board, in that order. */
+export const RATING_BOARDS_IN_ORDER: RatingBoard[] = RATING_BOARD_GROUPS.flatMap((group) => group.boards);
 
 /** A group mode's Online lobby, or null for a mode played 1v1. */
 export function onlineLobbyOf(id: string): GroupLobbyMode | null {
