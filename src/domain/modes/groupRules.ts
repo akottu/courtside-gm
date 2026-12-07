@@ -55,7 +55,10 @@ export function groupRules(mode: string | null | undefined): RuleStep[] | null {
         title: "See the room, then go again",
         text: "Every bid is shown, with the middle one marked, before the next player comes up. Run out of money and you sit out the bidding; you fill your five with the players nobody takes, for free.",
       },
-      ROUND_ROBIN,
+      {
+        title: "Then the playoffs",
+        text: "Every team is seeded by its strength into a bracket of best-of-7 series. Win it all to be the champion; your place, and rating, is how far you get.",
+      },
     ];
   if (mode === "tag-team")
     return [

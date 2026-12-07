@@ -34,7 +34,7 @@ test("Read the Room is one player at a time with the middle bid winning; Tag Tea
       "One player at a time, bids hidden",
       "The middle bid wins",
       "See the room, then go again",
-      "Everyone plays everyone",
+      "Then the playoffs",
     ],
   );
   const tag = groupRules("tag-team") ?? [];

@@ -47,7 +47,8 @@ export default function TagTeamPage() {
 
       <div className="flex flex-col gap-3 rounded-[18px] border border-neutral-800 bg-surface p-4 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm text-neutral-300">
-          You and a CPU partner against two CPU GMs. Bid on each player as it comes up; your partner chips in its share.
+          You and a CPU partner against two CPU GMs, each CPU at a random level. Bid on each player as it comes up; your
+          partner chips in its share.
         </p>
         <TagVsCpusButton />
       </div>

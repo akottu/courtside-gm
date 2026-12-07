@@ -307,12 +307,12 @@
   },
   "read-the-room": {
     "rating": {
-      "rookie": 1033,
-      "pro": 1006,
-      "starter": 986,
-      "all-star": 1206,
-      "superstar": 1583,
-      "hall-of-fame": 1815,
+      "rookie": 1123,
+      "pro": 1147,
+      "starter": 1147,
+      "all-star": 1247,
+      "superstar": 1673,
+      "hall-of-fame": 1856,
       "legend": 2100
     },
     "games": 240

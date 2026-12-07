@@ -81,5 +81,6 @@ export function playRoundRobinPlayoffs(state: GroupState): GroupResults {
 export function playGroupFinish(mode: string, state: GroupState): GroupResults {
   if (state.teams) return playTeamSeries(state); // Tag Team: the two teams' best-of-7
   if (mode === "sealed-list") return playRoundRobinPlayoffs(state);
-  return mode === "read-the-room" ? playRoundRobin(state) : playBracket(state);
+  // Read the Room, like Playoff Run, ends in a seeded playoff bracket.
+  return playBracket(state);
 }
