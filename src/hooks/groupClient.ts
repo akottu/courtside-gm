@@ -248,6 +248,15 @@ export function useGroup(
 
   const isGuest = Boolean(guestSession);
   const effectiveUserId = guestSession?.guestId ?? userId;
+  // A finished or cancelled group no longer changes, so the timer stops fetching it (each fetch is the
+  // whole draft, and an open results tab would otherwise download it every few seconds). A guest's
+  // poll looks a couple more times, for the ratings written just after the finish.
+  const settledPolls = useRef(0);
+  useEffect(() => {
+    settledPolls.current =
+      match && (match.status === "done" || match.status === "cancelled") ? settledPolls.current + 1 : 0;
+  }, [match]);
+  const pollable = () => settledPolls.current === 0 || (isGuest && settledPolls.current <= 2);
 
   // Keep guest session in a ref so the fetch callback doesn't churn on every render
   const guestRef = useRef(guestSession);
@@ -390,7 +399,9 @@ export function useGroup(
 
     // Guests: poll only (no Supabase realtime)
     if (isGuest) {
-      return pollWhileVisible(() => void refresh(), 5_000);
+      return pollWhileVisible(() => {
+        if (pollable()) void refresh();
+      }, 5_000);
     }
 
     // Authenticated: realtime + fallback polling
@@ -414,11 +425,15 @@ export function useGroup(
     } catch {
       // Realtime failed — polling still works
     }
-    const stopPolling = pollWhileVisible(() => void refresh(), 15_000);
+    const stopPolling = pollWhileVisible(() => {
+      if (pollable()) void refresh();
+    }, 15_000);
     return () => {
       stopPolling();
       if (channel) void client.removeChannel(channel);
     };
+    // pollable reads a ref, so it needn't restart the effect.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id, effectiveUserId, isGuest, refresh]);
 
   return { match, members, myList, myBid, roundBids, loading, error, refresh, rejoinCode };
@@ -428,6 +443,9 @@ export function useGroup(
 /** This player's group games, refreshed every 30s (`activeOnly`: just the ones in progress). */
 export function useMyGroups(userId: string | null, { activeOnly = false }: { activeOnly?: boolean } = {}) {
   const [groups, setGroups] = useState<(GroupMatchRow & { myMove: boolean })[] | null>(null);
+  // Finished groups don't change: they're loaded once, and the 30s refresh fetches only the ones still going.
+  const finished = useRef<GroupMatchRow[] | null>(null);
+  const wasGoing = useRef<Set<string>>(new Set());
 
   const refresh = useCallback(async () => {
     if (!supabase || !userId) return;
@@ -442,11 +460,33 @@ export function useMyGroups(userId: string | null, { activeOnly = false }: { act
       setGroups([]);
       return;
     }
-    let q = supabase.from("group_matches").select("*").in("id", ids);
-    q = activeOnly ? q.eq("status", "active") : q.neq("status", "cancelled");
-    const { data } = await q.order("last_move_at", { ascending: false });
+    const going = activeOnly ? ["active"] : ["waiting", "active"];
+    const { data } = await supabase
+      .from("group_matches")
+      .select("*")
+      .in("id", ids)
+      .in("status", going)
+      .order("last_move_at", { ascending: false });
+    const live = (data ?? []) as GroupMatchRow[];
+    if (!activeOnly) {
+      // The finished ones: on the first load, and again when one we had as going has finished since.
+      const ended = Array.from(wasGoing.current).some((id) => !live.some((g) => g.id === id));
+      if (finished.current === null || ended) {
+        const { data: done } = await supabase
+          .from("group_matches")
+          .select("*")
+          .in("id", ids)
+          .eq("status", "done")
+          .order("last_move_at", { ascending: false });
+        finished.current = (done ?? []) as GroupMatchRow[];
+      }
+      wasGoing.current = new Set(live.map((g) => g.id));
+    }
+    const rows = [...live, ...(finished.current ?? [])].sort((a, b) =>
+      (b.last_move_at ?? "").localeCompare(a.last_move_at ?? ""),
+    );
     setGroups(
-      ((data ?? []) as GroupMatchRow[]).map((g) => {
+      rows.map((g) => {
         const me = (mine ?? []).find((m) => m.match_id === g.id);
         return {
           ...g,
