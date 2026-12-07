@@ -1,5 +1,6 @@
 "use client";
 
+import GameInfoButtons from "@/components/play/GameInfoButtons";
 import { Suspense } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -28,6 +29,8 @@ function HigherLowerInner() {
     <>
       <SiteHeader />
       <main className="mx-auto flex max-w-3xl flex-col gap-5 px-4 py-6">
+        {/* Rules only: a list of the pool's ratings would give the game away. */}
+        <GameInfoButtons mode="higher-lower" className="-mb-3" />
         <div className="flex flex-col gap-1">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-violet-300">Puzzle</p>
           <h1 className="text-2xl font-extrabold text-white">Higher or Lower</h1>

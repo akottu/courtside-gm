@@ -143,6 +143,7 @@ export default function GroupGauntletLegacy({
       <DraftBoard
         draft={playing.draft}
         categoryName={`🔥 Gauntlet · Round ${playing.round}`}
+        modeId="group-gauntlet"
         opponent={`${tierOf(playing.round).name} CPU`}
         onBid={(amount) => void move({ bid: amount })}
         onPass={() => void move({ pass: true })}

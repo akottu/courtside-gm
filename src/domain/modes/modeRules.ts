@@ -1,0 +1,289 @@
+/**
+ * How every mode plays, step by step: what its Rules button shows on every
+ * game screen (src/components/play/GameInfoButtons). Group modes' steps live
+ * in groupRules; a mode added to the catalog needs its steps here (a config
+ * test checks every playable mode has them).
+ */
+import { ROSTER_SIZE, STARTING_BUDGET } from "@/domain/types";
+import { cpuModeOf } from "@/domain/cpu/cpuBrain";
+import type { DraftState } from "@/domain/draft/draft";
+import { BLACKTOP_BUDGET } from "./blacktop";
+import { CINDERELLA_RAISE, CINDERELLA_ROUND_COUNT, CINDERELLA_START_BUDGET } from "./cinderella";
+import { GM_BUDGET, GM_ROSTER_SIZE } from "./fullGm";
+import { groupRules, type RuleStep } from "./groupRules";
+import { LUX_HARD_CAP, LUX_SOFT_CAP } from "./luxuryTax";
+import { HINT_COSTS } from "./mystery";
+import { SUNK_COST_BUDGET } from "./modes";
+import { STEAL_COUNT, STEAL_MARKUP } from "./steal";
+
+const BLIND: RuleStep = {
+  title: "Blind bids, one player at a time",
+  text: "A player comes up and you both bid at once, without seeing the other's bid, or pass. The higher bid wins him and pays it; the other side keeps its money. A tie sends him to the back of the line, and a second tie is a coin flip.",
+};
+const PLACE: RuleStep = {
+  title: "Fill your five",
+  text: "Each player you win goes in a position slot, PG to C. Out of position costs him rating; teammates who played together add chemistry.",
+};
+const SERIES: RuleStep = {
+  title: "Then a best-of-7",
+  text: "Once both rosters are full, the two teams play a best-of-7. The stronger lineup wins more often, but not every time.",
+};
+const DEAL = (players: string): RuleStep => ({
+  title: "Same pool, same money",
+  text: `${players} from one pool, ${ROSTER_SIZE} spots and $${STARTING_BUDGET} each.`,
+});
+const ONE_LOSS: RuleStep = {
+  title: "One loss ends it",
+  text: "Lose a series and the run is over. Your best run goes on the standings.",
+};
+
+const STEPS: Record<string, RuleStep[]> = {
+  standard: [DEAL("Ten players"), BLIND, PLACE, SERIES],
+  blacktop: [
+    {
+      title: "3v3 on the blacktop",
+      text: `$${BLACKTOP_BUDGET} each for a guard, a wing and a big; six players dealt.`,
+    },
+    BLIND,
+    { title: "One game to 21", text: "1s inside the arc, 2s outside. First to 21 wins it." },
+  ],
+  "full-gm": [
+    {
+      title: `A ${GM_ROSTER_SIZE}-man roster`,
+      text: `$${GM_BUDGET} each for ${GM_ROSTER_SIZE} spots, from twice that many players.`,
+    },
+    BLIND,
+    {
+      title: "Stars carry it",
+      text: "Your star and co-stars count most in the team score, the bench less. Money left over builds facilities.",
+    },
+    SERIES,
+  ],
+  deficit: [
+    { title: "One side starts short", text: "A coin flip decides who starts $5 to $15 short of the full budget." },
+    BLIND,
+    PLACE,
+    {
+      title: "The gap counts",
+      text: "Then a best-of-7. Ratings count the gap: a win from behind is worth more, a loss from ahead costs more.",
+    },
+  ],
+  mystery: [
+    {
+      title: "Players stay hidden",
+      text: "You don't see who's up until he's won: only what your hints tell you.",
+    },
+    {
+      title: "Buy hints",
+      text: `Before you bid, spend some of your budget on hints about him: position, era or team ($${HINT_COSTS.position} each), tier ($${HINT_COSTS.tier}) or his exact rating ($${HINT_COSTS.rating}).`,
+    },
+    BLIND,
+    SERIES,
+  ],
+  nomination: [
+    {
+      title: "Take turns picking",
+      text: "You and the other side take turns choosing who goes up for bid. Unsold players wait until the rest have gone up.",
+    },
+    BLIND,
+    PLACE,
+    SERIES,
+  ],
+  "sunk-cost": [
+    {
+      title: `$${SUNK_COST_BUDGET} each, and losing costs`,
+      text: "Every bid you make is spent, won or lost. A tie refunds both bids. Pick your fights.",
+    },
+    BLIND,
+    PLACE,
+    SERIES,
+  ],
+  xfactor: [
+    {
+      title: "Every player has an X-Factor",
+      text: "Each one carries a trait, a buff or a nerf, with a chance shown on his card.",
+    },
+    BLIND,
+    PLACE,
+    { title: "Traits swing games", text: "In the best-of-7, each trait fires on its chance in every game." },
+  ],
+  "second-price": [
+    DEAL("Ten players"),
+    {
+      title: "The top bid wins, at the other's price",
+      text: "The higher bid wins him but pays only what the other side bid ($1 at most if they passed). Bid what he's worth to you.",
+    },
+    PLACE,
+    SERIES,
+  ],
+  "open-book": [
+    {
+      title: "See everything",
+      text: "Every player in the pool, and the order they come up in, is shown from the start.",
+    },
+    BLIND,
+    PLACE,
+    SERIES,
+  ],
+  "luxury-tax": [
+    {
+      title: `Spend past $${LUX_SOFT_CAP}`,
+      text: `Each side can spend up to $${LUX_HARD_CAP}, but every dollar past $${LUX_SOFT_CAP} costs team score, a little more for each dollar.`,
+    },
+    BLIND,
+    PLACE,
+    SERIES,
+  ],
+  steal: [
+    DEAL("Ten players"),
+    BLIND,
+    {
+      title: `${STEAL_COUNT} steals each`,
+      text: `When the other side wins a player, you can take him off them: pay what they paid times ${STEAL_MARKUP} (at least $1) and they get their money back. It needs an open spot and the money.`,
+    },
+    SERIES,
+  ],
+  "bidding-war": [
+    {
+      title: "Open bidding",
+      text: "No blind bids: you and the CPU take turns raising $1 at a time on a short clock. Drop out, or run out of time, and the other side has him at its last raise.",
+    },
+    PLACE,
+    SERIES,
+  ],
+  "falling-price": [
+    { title: "The price falls", text: "Each player's price starts high and ticks down, live." },
+    {
+      title: "First to grab him gets him",
+      text: "Grab him when he's worth it to you. Wait too long and the other side might.",
+    },
+    PLACE,
+    SERIES,
+  ],
+  "package-deal": [
+    { title: "Players come in pairs", text: "One bid buys both players in the pair." },
+    BLIND,
+    { title: "Six for five", text: "You end up with six players: your best five play and one sits." },
+    SERIES,
+  ],
+  downhill: [
+    { title: "Every bid lower", text: "Each real bid must be lower than your last one. $0 always works." },
+    BLIND,
+    PLACE,
+    SERIES,
+  ],
+  gauntlet: [
+    {
+      title: "A tougher CPU every round",
+      text: "Round 1 is against a Rookie CPU; every round you win brings the next level, up to Legend.",
+    },
+    { title: "Draft, then play", text: "Each round is a fresh draft from a new pool, then a best-of-7." },
+    ONE_LOSS,
+  ],
+  cinderella: [
+    {
+      title: "You're the 16 seed",
+      text: `${CINDERELLA_ROUND_COUNT} rounds, each a fresh draft against a better CPU who always has $${STARTING_BUDGET}.`,
+    },
+    {
+      title: `Start with $${CINDERELLA_START_BUDGET}`,
+      text: `Every win adds $${CINDERELLA_RAISE} to your next draft.`,
+    },
+    { ...ONE_LOSS, text: `Lose a series and the run is over. Win all ${CINDERELLA_ROUND_COUNT} to cut down the nets.` },
+  ],
+  survivor: [
+    { title: "Draft once", text: "Round 1 is a normal draft and series against a Starter CPU." },
+    {
+      title: "Your best player retires",
+      text: "Every series you win, your highest-rated player retires: sign one of the run's free agents (players nobody drafted) to take his slot.",
+    },
+    {
+      title: "A fresh team every round",
+      text: "Every round after is a new CPU team from your own pool, a little weaker than yours at first and closer every round.",
+    },
+    ONE_LOSS,
+  ],
+  "perfect-team": [
+    {
+      title: "Every player has a price",
+      text: `No opponent: build the best five you can for $${STARTING_BUDGET} from the players offered.`,
+    },
+    {
+      title: "Positions and chemistry count",
+      text: "Each player goes in a position slot; out of position costs rating, and teammates add chemistry.",
+    },
+    {
+      title: "Your score decides it",
+      text: "Your team's score wins, draws or loses against the puzzle, and your Perfect Team rating moves. The daily puzzle is one try; practice ones are any time.",
+    },
+  ],
+  "higher-lower": [
+    {
+      title: "Higher or lower?",
+      text: "See a player's rating, then guess whether the next one is rated higher or lower.",
+    },
+    { title: "Keep the streak", text: "Every right guess adds to your streak; one wrong guess ends the run." },
+    { title: "A new run every day", text: "Everyone gets the same daily run. Practice runs are any time." },
+  ],
+  "beat-the-number": [
+    { title: "Beat the target", text: "Pick five players who beat the day's target team in a best-of-7." },
+    {
+      title: "Spend as little as you can",
+      text: "Every player has a price. The cheaper your winning five, the better: golf scoring, so under par is great.",
+    },
+    { title: "One try a day", text: "Everyone gets the same puzzle; your first try is the one that counts." },
+  ],
+  "rescue-job": [
+    {
+      title: "Take over halfway",
+      text: "You inherit a bad draft halfway through: weak players on your roster and a few dollars left.",
+    },
+    { title: "Finish the draft", text: "Bid on the players left against the CPU, as in any draft." },
+    {
+      title: "Win the series",
+      text: "Then a best-of-7. Win it to finish the job. Everyone gets the same rescue each day.",
+    },
+  ],
+  "playoff-run": [
+    {
+      title: "A field of GMs, one pool",
+      text: `You and the other GMs (15 CPUs, or your friends) draft ${ROSTER_SIZE} each from one shared pool, $${STARTING_BUDGET} each.`,
+    },
+    {
+      title: "The highest bid wins",
+      text: "Players come up one at a time and everyone bids blind. The highest bid wins him; a tie goes by the tie priority list.",
+    },
+    {
+      title: "Then a bracket",
+      text: "Teams are seeded by strength into a bracket of best-of-7 series. Win it all to be the champion.",
+    },
+  ],
+  "group-gauntlet": [
+    {
+      title: "Same pool, same CPU",
+      text: "Each round every GM drafts the same pool against the same CPU, on their own time.",
+    },
+    { title: "Lowest score is cut", text: "The lowest team score is cut; tied for last, more money left survives." },
+    {
+      title: "Last one standing",
+      text: "The CPU climbs from Rookie to Legend as the field shrinks. The last GM standing wins.",
+    },
+  ],
+};
+
+/** How a mode plays, step by step; null for a mode with none written (or no such mode). */
+export function modeRules(mode: string | null | undefined): RuleStep[] | null {
+  if (!mode) return null;
+  return groupRules(mode) ?? (Object.hasOwn(STEPS, mode) ? STEPS[mode] : null);
+}
+
+/** A group game's mode (group_matches.mode) as its catalog mode: rows from before modes are Playoff Runs. */
+export function groupCatalogMode(mode: string | null | undefined): string {
+  if (!mode) return "playoff-run";
+  return mode === "gauntlet" ? "group-gauntlet" : mode;
+}
+
+/** The catalog mode a 1v1 draft is playing, when its screen doesn't say: its own mode if set, else what its rules make it. */
+export function draftModeId(draft: DraftState): string {
+  return draft.mode && modeRules(draft.mode) ? draft.mode : cpuModeOf(draft);
+}

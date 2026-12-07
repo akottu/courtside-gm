@@ -1,6 +1,7 @@
 "use client";
 
 import { ResultActions } from "@/components/draft/ModeResults";
+import GameInfoButtons from "@/components/play/GameInfoButtons";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import Avatar from "@/components/ui/Avatar";
@@ -26,6 +27,7 @@ export default function BeatTheNumber() {
 
   return (
     <div className="flex flex-col gap-5">
+      <GameInfoButtons mode="beat-the-number" poolId={puzzle.pool} className="-mb-3" />
       <div className="flex flex-col gap-1">
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-rose-300">
           {g.daily ? "Today's puzzle" : "Practice puzzle"}

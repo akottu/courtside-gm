@@ -6,21 +6,45 @@ import { useEffect, useMemo } from "react";
 import { getPool } from "@/domain/players/pools";
 import { getPoolCondition, getPoolCost, poolDisplayInfo } from "@/domain/progression/poolUnlocks";
 import TierRating from "@/components/ui/TierRating";
-import { eraLabel } from "@/domain/types";
+import { eraLabel, type Player } from "@/domain/types";
+
+/** Who took a player in the draft on screen, and for how much. */
+export interface TakenPlayer {
+  by: string;
+  paid: number;
+  mine: boolean;
+}
+/** Players taken so far, by playerKey (ids repeat across a player's versions). */
+export type TakenPlayers = Map<string, TakenPlayer>;
+export const playerKey = (p: Pick<Player, "id" | "name">) => `${p.id}|${p.name}`;
+
+/** Who's taken whom: every side's roster, as one map for the sheet. */
+export function takenFrom(
+  sides: { name: string; mine: boolean; roster: readonly ({ player: Player; paid: number } | null)[] }[],
+): TakenPlayers {
+  const taken: TakenPlayers = new Map();
+  for (const side of sides)
+    for (const e of side.roster)
+      if (e) taken.set(playerKey(e.player), { by: side.name, paid: e.paid, mine: side.mine });
+  return taken;
+}
 
 /**
  * Who's in a pool: every player, best first, with position, team and rating.
  * Opens from the ⓘ on any pool card (locked ones too, so you can see who
- * unlocks it). A bottom sheet on phones, a centered dialog on desktop.
+ * unlocks it), and from a game's Players button, where `taken` marks who's
+ * gone in this draft. A bottom sheet on phones, a centered dialog on desktop.
  */
 export default function PoolPlayersSheet({
   poolId,
   locked,
   onClose,
+  taken,
 }: {
   poolId: string;
   locked: boolean;
   onClose: () => void;
+  taken?: TakenPlayers;
 }) {
   const info = poolDisplayInfo(poolId);
   const cond = getPoolCondition(poolId);
@@ -64,6 +88,7 @@ export default function PoolPlayersSheet({
             {info.description && <p className="mt-0.5 text-xs text-neutral-500">{info.description}</p>}
             <p className="mt-1.5 text-2xs text-neutral-400">
               {players.length} players
+              {taken && taken.size > 0 && ` · ${taken.size} taken in this draft`}
               {locked && cond?.description ? (
                 <>
                   {" · "}
@@ -93,21 +118,33 @@ export default function PoolPlayersSheet({
           className="overflow-y-auto px-3 py-2"
           style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}
         >
-          {players.map((p, i) => (
-            <li
-              key={`${p.id}-${p.name}`}
-              className="flex items-center gap-3 border-b border-neutral-900 px-2 py-2 last:border-0"
-            >
-              <span className="w-5 shrink-0 text-right font-mono text-3xs text-neutral-600">{i + 1}</span>
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-semibold text-neutral-100">{p.name}</p>
-                <p className="truncate text-2xs text-neutral-500">
-                  {p.positions.join("/")} · {p.teams[0]} · {eraLabel(p)}
-                </p>
-              </div>
-              <TierRating rating={p.rating} className="shrink-0 font-mono text-base font-bold" />
-            </li>
-          ))}
+          {players.map((p, i) => {
+            const took = taken?.get(playerKey(p));
+            return (
+              <li
+                key={`${p.id}-${p.name}`}
+                className="flex items-center gap-3 border-b border-neutral-900 px-2 py-2 last:border-0"
+              >
+                <span className="w-5 shrink-0 text-right font-mono text-3xs text-neutral-600">{i + 1}</span>
+                <div className={`min-w-0 flex-1 ${took && !took.mine ? "opacity-50" : ""}`}>
+                  <p className="truncate text-sm font-semibold text-neutral-100">{p.name}</p>
+                  <p className="truncate text-2xs text-neutral-500">
+                    {p.positions.join("/")} · {p.teams[0]} · {eraLabel(p)}
+                  </p>
+                </div>
+                {took && (
+                  <span
+                    className={`shrink-0 rounded-full px-2 py-0.5 text-3xs font-bold ${
+                      took.mine ? "bg-brand-500/15 text-brand-400" : "bg-neutral-800 text-neutral-400"
+                    }`}
+                  >
+                    {took.by} · ${took.paid}
+                  </span>
+                )}
+                <TierRating rating={p.rating} className="shrink-0 font-mono text-base font-bold" />
+              </li>
+            );
+          })}
         </ol>
       </div>
     </div>

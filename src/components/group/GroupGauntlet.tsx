@@ -1,5 +1,6 @@
 "use client";
 
+import GroupInfoButtons from "./GroupInfoButtons";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { takeGoParam } from "@/hooks/takeGoParam";
 import Icon from "@/components/ui/Icon";
@@ -191,6 +192,7 @@ function EliminationGauntlet({ match, members, userId, refresh }: Props) {
       <DraftBoard
         draft={playing.draft}
         categoryName={`The Cut · Round ${playing.round}`}
+        modeId="group-gauntlet"
         opponent={`${tier.name} CPU`}
         onBid={(amount) => void move({ bid: amount })}
         onPass={() => void move({ pass: true })}
@@ -298,6 +300,7 @@ function RoundLockedIn({
     <>
       <SiteHeader />
       <PageMain className="max-w-[720px]">
+        <GroupInfoButtons className="-mb-3" />
         <RoundBanner g={g} round={round} />
         <section className="rounded-[22px] border border-lime-900 bg-[#110b1a] px-5 py-5 text-center">
           <p className="text-xs font-bold uppercase tracking-[0.16em] text-lime-300">Round {round} locked in</p>
@@ -413,6 +416,7 @@ function Hub({
     <>
       <SiteHeader />
       <PageMain className="max-w-[1040px]">
+        <GroupInfoButtons className="-mb-3" />
         {/* Home is the header title; only another way back gets a link. */}
         <PageHeader title={null} back={back.href === "/" ? null : back} />
         <section className="flex flex-wrap items-center gap-6 rounded-[24px] border border-lime-900 bg-[#110b1a] p-6">

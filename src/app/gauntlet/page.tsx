@@ -418,6 +418,7 @@ function GauntletInner() {
       <DraftBoard
         draft={draft}
         categoryName={`Gauntlet · Round ${run.round}`}
+        modeId="gauntlet"
         onBid={bid}
         onPass={pass}
         onPlace={place}

@@ -18,6 +18,8 @@ import ChatPanel from "@/components/social/ChatPanel";
 import CopyScoreBlock from "@/components/results/CopyScoreBlock";
 import DraftHistory from "@/components/draft/DraftHistory";
 import Header from "@/components/draft/DraftBudgetBar";
+import GameInfoButtons from "@/components/play/GameInfoButtons";
+import { takenFrom } from "@/components/draft/PoolPlayersSheet";
 import ChemistryOffNote from "@/components/draft/ChemistryOffNote";
 import FallingMatchClock from "@/components/draft/FallingMatchClock";
 import UpNext from "@/components/draft/UpNext";
@@ -338,6 +340,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
               />
             </p>
           </div>
+          <GameInfoButtons mode={matchMode(match)} poolId={s.category} />
           <AsyncClock match={match} userId={user.id} label="Lists due in" onTimeout={refresh} />
           <SeatNotice match={match} userId={user.id} opp={opp} />
           <SealedListForm
@@ -455,6 +458,15 @@ function MatchPageInner({ params }: { params: { id: string } }) {
           cpuScore={liveTeamScore(s, "cpu")}
         />
         <div className="flex flex-1 flex-col gap-6 px-4 py-6">
+          <GameInfoButtons
+            mode={matchMode(match)}
+            poolId={s.category}
+            taken={takenFrom([
+              { name: "You", mine: true, roster: s.userRoster },
+              { name: opp, mine: false, roster: s.cpuRoster },
+            ])}
+            className="-mb-3"
+          />
           {matchMode(match) === "full-gm" && <FullGmDraftPanel moneyLeft={s.userBudget} />}
           <ModeRuleNote state={s} />
           {s.steal && <StealStatus draft={s} opponent={opp} />}

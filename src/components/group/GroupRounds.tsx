@@ -17,7 +17,8 @@ import GroupFieldPanel from "./GroupFieldPanel";
 import TeamRosterPanel from "./TeamRosterPanel";
 import GroupDraftHistory from "./GroupDraftHistory";
 import GroupBidArea from "./GroupBidArea";
-import ModeRulesButton from "./ModeRulesButton";
+import GroupInfoButtons from "./GroupInfoButtons";
+import { takenFrom } from "@/components/draft/PoolPlayersSheet";
 
 /** How long a settled player's bids show, big, before the next player comes up (a tap skips it). */
 const REVEAL_MS = 2800;
@@ -125,7 +126,15 @@ export default function GroupRounds({
     <>
       <GroupTopBar left={topLeft} right={topRight} title={title} category={match.category} />
       <main className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 py-6">
-        <ModeRulesButton />
+        <GroupInfoButtons
+          taken={takenFrom(
+            state.seats.map((s, i) => ({
+              name: i === me ? "You" : s.name,
+              mine: i === me,
+              roster: [...s.roster, ...(s.pending ?? [])],
+            })),
+          )}
+        />
         <RoundsHeader tiles={tiles} drafted={drafted} total={state.pool.length} />
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-[1fr_minmax(0,340px)_1fr]">

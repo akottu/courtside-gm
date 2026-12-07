@@ -4,6 +4,8 @@ import { PoolLabel } from "@/components/ui/TeamBadge";
 import Icon, { IconText } from "@/components/ui/Icon";
 import RosterTabs from "@/components/draft/RosterTabs";
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import GameInfoButtons from "@/components/play/GameInfoButtons";
+import { takenFrom } from "@/components/draft/PoolPlayersSheet";
 import Link from "next/link";
 import BidInput from "@/components/draft/BidInput";
 import ModeResults, { ResultActions } from "@/components/draft/ModeResults";
@@ -503,6 +505,18 @@ function PlayoffRunInner() {
         </div>
 
         <div className="flex flex-1 flex-col gap-6 px-4 py-6">
+          <GameInfoButtons
+            mode="playoff-run"
+            poolId={state.category}
+            taken={takenFrom(
+              state.seats.map((s, i) => ({
+                name: i === ME ? "You" : s.name,
+                mine: i === ME,
+                roster: [...s.roster, ...(s.pending ?? [])],
+              })),
+            )}
+            className="-mb-3"
+          />
           <PlayoffHeader
             priority={state.priority.indexOf(ME) + 1}
             seats={state.seats.length}
