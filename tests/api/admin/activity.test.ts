@@ -1,7 +1,8 @@
 /**
  * Action: an admin opens Recent activity (GET /api/admin/activity
- * ?who=&mode=&before=): a page of every saved game, newest first, each with
- * its GM's name and whether they're a person, an admin or an AI GM.
+ * ?who=&mode=&before=): a page of everything played (drafts saved as games,
+ * the daily puzzles, finished group games), newest first, each with its GM's
+ * name and whether they're a person, an admin or an AI GM.
  *
  * The feed covers every game in the database and other API files run at the
  * same time, so each test saves its games at a random moment years in the
@@ -10,6 +11,7 @@
  * tests/api/guards/admin.test.ts.
  */
 import { after, before, test } from "node:test";
+import { randomUUID } from "node:crypto";
 import assert from "node:assert/strict";
 import { DIFFICULTY_LABELS } from "@/domain/cpu/cpu";
 import { dailyTheme } from "@/domain/progression/dailyThemes";
@@ -81,6 +83,8 @@ test("an admin gets the saved games older than the cursor, newest first, each wi
       ratingChange: -12,
       weekly: false,
       daily: false,
+      detail: null,
+      href: `/game/${cpuGame}`,
     },
     {
       id: adminGame,
@@ -99,6 +103,8 @@ test("an admin gets the saved games older than the cursor, newest first, each wi
       ratingChange: null,
       weekly: true,
       daily: false,
+      detail: null,
+      href: `/game/${adminGame}`,
     },
     {
       id: h2hGame,
@@ -117,6 +123,8 @@ test("an admin gets the saved games older than the cursor, newest first, each wi
       ratingChange: null,
       weekly: false,
       daily: false,
+      detail: null,
+      href: `/game/${h2hGame}`,
     },
   ]);
   assert.deepEqual(
@@ -163,6 +171,95 @@ test("mode=h2h shows only head-to-head games", async () => {
   assert.deepEqual(
     games.filter((g) => g.userId === person.id).map((g) => g.id),
     [h2hGame],
+  );
+});
+
+test("mode=puzzles shows the daily puzzles, each from its own table, newest first, and no drafts", async () => {
+  const { admin: db } = useLocalStack();
+  const admin = await newAdmin();
+  const name = `Person ${uniqueTag()}`;
+  const person = await newPlayer(name);
+  const at = +quietMoment();
+  const day = iso(at).slice(0, 10);
+  await addGames([{ user_id: person.id, played_at: iso(at - MIN / 2), mode: "cpu" }]);
+  const inserts = [
+    db.from("rescue_job_results").insert({
+      day,
+      user_id: person.id,
+      moves: [3, -1],
+      won: true,
+      series_result: "4-1",
+      team_score: 82.1,
+      cpu_score: 80,
+      created_at: iso(at),
+    }),
+    db
+      .from("higher_lower_runs")
+      .insert({ user_id: person.id, daily: false, day, seed: uniqueTag(), streak: 9, created_at: iso(at - MIN) }),
+    db.from("beat_number_results").insert({
+      day,
+      user_id: person.id,
+      picks: [1, 2, 3, 4, 5],
+      cost: 18,
+      won: false,
+      series_result: "4-3",
+      par: 20,
+      created_at: iso(at - 2 * MIN),
+    }),
+  ];
+  for (const res of await Promise.all(inserts)) assert.equal(res.error, null);
+
+  const { games } = await page(await activity(admin, `mode=puzzles&before=${iso(at + 1)}`));
+
+  assert.deepEqual(
+    games.filter((g) => g.userId === person.id).map((g) => [g.mode, g.won, g.score, g.name]),
+    [
+      ["rescue-job", true, "4-1", name],
+      ["higher-lower", null, "streak 9", name],
+      ["beat-the-number", false, "3-4", name],
+    ],
+  );
+});
+
+test("mode=groups shows a finished group game once for each person in it, with their place, and no CPU seats", async () => {
+  const { admin: db } = useLocalStack();
+  const admin = await newAdmin();
+  const tag = uniqueTag();
+  const host = await newPlayer(`Host ${tag}`);
+  const other = await newPlayer(`Other ${tag}`);
+  const at = +quietMoment();
+  const { data, error } = await db
+    .from("group_matches")
+    .insert({
+      code: tag.slice(0, 6).toUpperCase(),
+      category: "modern-day",
+      mode: "sealed-list",
+      size: 3,
+      status: "done",
+      host_id: host.id,
+      host_name: "Host",
+      last_move_at: iso(at),
+    })
+    .select("id")
+    .single();
+  assert.equal(error, null);
+  const id = (data as { id: string }).id;
+  const seats: Record<string, unknown>[] = [
+    { match_id: id, user_id: host.id, name: "Host", place: 2, rating_change: -4, cpu: false },
+    { match_id: id, user_id: other.id, name: "Other", place: 1, rating_change: 6, cpu: false },
+    { match_id: id, user_id: `cpu-pro-${randomUUID()}`, name: "CPU", place: 3, rating_change: null, cpu: true },
+  ];
+  for (const seat of seats) assert.equal((await db.from("group_members").insert(seat)).error, null);
+
+  const { games } = await page(await activity(admin, `mode=groups&before=${iso(at + 1)}`));
+
+  const mine = games.filter((g) => g.href === `/group/${id}`);
+  assert.deepEqual(
+    mine.map((g) => [g.userId, g.mode, g.score, g.won, g.ratingChange]).sort(),
+    [
+      [host.id, "group:sealed-list", "2nd of 3", false, -4],
+      [other.id, "group:sealed-list", "1st of 3", true, 6],
+    ].sort(),
   );
 });
 

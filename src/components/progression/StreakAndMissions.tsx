@@ -2,44 +2,22 @@
 
 import Icon, { EmojiIcon } from "@/components/ui/Icon";
 import { card } from "@/components/ui";
-import { useEffect, useMemo, useState } from "react";
+import { useState } from "react";
 import { useAuth } from "@/hooks/AuthContext";
-import { COINS } from "@/domain/progression/coins";
 import { useStreak } from "@/hooks/useStreak";
-import { supabase } from "@/data/supabase";
+import { useMissions } from "@/hooks/useMissions";
 import {
-  checkMissions,
   currentDay,
-  currentMonth,
-  currentWeek,
-  getMissions,
-  MISSION_COLUMNS,
-  getMonthlyMissions,
-  getWeeklyMissions,
-  monthStartUtc,
-  weekStartUtc,
-  type Mission,
-  dayStartUtc,
+  missionProgressLabel,
+  type MissionPeriodReport,
+  type MissionStatus,
 } from "@/domain/progression/missions";
-import type { GameRecord } from "@/domain/gameRecord";
 
 type Period = "daily" | "weekly" | "monthly";
-
-interface MissionResult {
-  mission: Mission;
-  completed: boolean;
-}
 
 const PERIODS: Period[] = ["daily", "weekly", "monthly"];
 
 const LABEL: Record<Period, string> = { daily: "Daily", weekly: "Weekly", monthly: "Monthly" };
-
-/** Coins for each mission, and for finishing all three. */
-const PAY: Record<Period, { each: number; all: number }> = {
-  daily: { each: COINS.MISSION_COMPLETE, all: COINS.ALL_MISSIONS_BONUS },
-  weekly: { each: COINS.WEEKLY_MISSION_COMPLETE, all: COINS.ALL_WEEKLY_MISSIONS_BONUS },
-  monthly: { each: COINS.MONTHLY_MISSION_COMPLETE, all: COINS.ALL_MONTHLY_MISSIONS_BONUS },
-};
 
 /** Each period's accent: done rows, the count and the check. */
 const ACCENT: Record<Period, { text: string; bg: string; bar: string }> = {
@@ -62,45 +40,9 @@ function nextMonthLabel(): string {
 export default function StreakAndMissions() {
   const { user } = useAuth();
   const { streak, bestStreak, lastDate } = useStreak();
-  const [results, setResults] = useState<Record<Period, MissionResult[]> | null>(null);
+  const { report, failed } = useMissions();
   const [tab, setTab] = useState<Period>("daily");
-
   const day = currentDay();
-  const week = currentWeek();
-  const month = currentMonth();
-  const missions = useMemo(
-    () => ({ daily: getMissions(day), weekly: getWeeklyMissions(week), monthly: getMonthlyMissions(month) }),
-    [day, week, month],
-  );
-
-  useEffect(() => {
-    if (!user || !supabase) return;
-    let cancelled = false;
-    void (async () => {
-      const todayStart = dayStartUtc().toISOString();
-      const weekStart = weekStartUtc().toISOString();
-      const monthStart = monthStartUtc().toISOString();
-      // One fetch covers all three: a week can start in last month.
-      const from = weekStart < monthStart ? weekStart : monthStart;
-      const { data } = await supabase
-        .from("games")
-        .select(MISSION_COLUMNS)
-        .eq("user_id", user.id)
-        .gte("played_at", from)
-        .order("played_at", { ascending: true });
-      if (cancelled) return;
-      const games = (data ?? []) as GameRecord[];
-      const since = (start: string) => games.filter((g) => g.played_at >= start);
-      setResults({
-        daily: checkMissions(missions.daily, since(todayStart)),
-        weekly: checkMissions(missions.weekly, since(weekStart)),
-        monthly: checkMissions(missions.monthly, since(monthStart)),
-      });
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, [user, missions]);
 
   if (!user) return null;
 
@@ -133,7 +75,7 @@ export default function StreakAndMissions() {
       {/* Phone: one period at a time. */}
       <div className="flex gap-1 rounded-xl bg-neutral-900/70 p-1 md:hidden" role="tablist">
         {PERIODS.map((p) => {
-          const done = results?.[p].filter((r) => r.completed).length;
+          const done = report?.[p].missions.filter((m) => m.completed).length;
           return (
             <button
               key={p}
@@ -154,7 +96,7 @@ export default function StreakAndMissions() {
       <div className="grid gap-4 md:grid-cols-3">
         {PERIODS.map((p) => (
           <div key={p} className={`min-w-0 flex-col gap-2 ${tab === p ? "flex" : "hidden"} md:flex`}>
-            <MissionColumn period={p} results={results?.[p] ?? null} resets={resets[p]} />
+            <MissionColumn period={p} report={report?.[p] ?? null} failed={failed} resets={resets[p]} />
           </div>
         ))}
       </div>
@@ -164,16 +106,17 @@ export default function StreakAndMissions() {
 
 function MissionColumn({
   period,
-  results,
+  report,
+  failed,
   resets,
 }: {
   period: Period;
-  results: MissionResult[] | null;
+  report: MissionPeriodReport | null;
+  failed: boolean;
   resets: string;
 }) {
   const accent = ACCENT[period];
-  const done = results?.filter((r) => r.completed).length ?? 0;
-  const pay = PAY[period];
+  const done = report?.missions.filter((m) => m.completed).length ?? 0;
   return (
     <>
       <div className="flex items-baseline justify-between gap-2">
@@ -187,36 +130,66 @@ function MissionColumn({
         <div className={`h-full ${accent.bar} transition-all`} style={{ width: `${(done / 3) * 100}%` }} />
       </div>
       <ul className="flex flex-col gap-1.5">
-        {results === null
-          ? [0, 1, 2].map((i) => <li key={i} className="h-[58px] animate-pulse rounded-xl bg-neutral-900/70" />)
-          : results.map((r) => (
-              <li
-                key={r.mission.id}
-                className={`flex min-h-[58px] items-center gap-3 rounded-xl px-3 py-2 ${
-                  r.completed ? accent.bg : "bg-neutral-900/60"
-                }`}
-              >
-                <EmojiIcon
-                  emoji={r.mission.emoji}
-                  className={`shrink-0 text-lg ${r.completed ? accent.text : "text-neutral-500"}`}
-                />
-                <span className="min-w-0 flex-1">
-                  <span className={`block text-sm font-semibold ${r.completed ? accent.text : "text-neutral-200"}`}>
-                    {r.mission.name}
-                  </span>
-                  <span className="block text-xs leading-snug text-neutral-500">{r.mission.description}</span>
-                </span>
-                {r.completed ? (
-                  <Icon name="check" className={`shrink-0 ${accent.text}`} />
-                ) : (
-                  <span className="shrink-0 font-mono text-xs font-bold text-brand-500/70">+{pay.each}</span>
-                )}
-              </li>
-            ))}
+        {report === null ? (
+          failed ? (
+            <li className="rounded-xl bg-neutral-900/60 px-3 py-3 text-xs text-neutral-500">
+              Couldn&rsquo;t load your missions. Refresh to try again.
+            </li>
+          ) : (
+            [0, 1, 2].map((i) => <li key={i} className="h-[58px] animate-pulse rounded-xl bg-neutral-900/70" />)
+          )
+        ) : (
+          report.missions.map((m) => <MissionRow key={m.id} mission={m} period={period} each={report.each} />)
+        )}
       </ul>
-      <p className="text-2xs text-neutral-500">
-        All three: <span className="font-semibold text-brand-500/80">+{pay.all} bonus</span>
-      </p>
+      {report && (
+        <p className="text-2xs text-neutral-500">
+          All three: <span className="font-semibold text-brand-500/80">+{report.bonus} bonus</span>
+        </p>
+      )}
     </>
+  );
+}
+
+/** How far along, 0 to 1 (a rating mission counts from 70, about the lowest team anyone builds). */
+function progressShare(m: MissionStatus): number {
+  if (m.unit === "rating") return Math.max(0, Math.min(1, (m.have - 70) / (m.need - 70)));
+  return Math.min(1, m.have / m.need);
+}
+
+function MissionRow({ mission: m, period, each }: { mission: MissionStatus; period: Period; each: number }) {
+  const accent = ACCENT[period];
+  return (
+    <li
+      className={`flex min-h-[58px] items-center gap-3 rounded-xl px-3 py-2 ${m.completed ? accent.bg : "bg-neutral-900/60"}`}
+    >
+      <EmojiIcon emoji={m.emoji} className={`shrink-0 text-lg ${m.completed ? accent.text : "text-neutral-500"}`} />
+      <span className="min-w-0 flex-1">
+        <span className={`block text-sm font-semibold ${m.completed ? accent.text : "text-neutral-200"}`}>
+          {m.name}
+        </span>
+        <span className="block text-xs leading-snug text-neutral-500">{m.description}</span>
+        {!m.completed && (
+          <span className="mt-1 flex items-center gap-2">
+            <span
+              className="h-1 flex-1 overflow-hidden rounded-full bg-neutral-800"
+              role="progressbar"
+              aria-label={`${m.name} progress`}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={Math.round(progressShare(m) * 100)}
+            >
+              <span className={`block h-full ${accent.bar}`} style={{ width: `${progressShare(m) * 100}%` }} />
+            </span>
+            <span className="shrink-0 font-mono text-2xs text-neutral-400">{missionProgressLabel(m)}</span>
+          </span>
+        )}
+      </span>
+      {m.completed ? (
+        <Icon name="check" className={`shrink-0 ${accent.text}`} />
+      ) : (
+        <span className="shrink-0 font-mono text-xs font-bold text-brand-500/70">+{each}</span>
+      )}
+    </li>
   );
 }

@@ -53,11 +53,19 @@ test("Triple Threat is complete with 3 wins and not with 2 wins and a loss", () 
   assert.equal(m.check([...wonGames(2), ...lostGames(1)]), false);
 });
 
-test("Perfect Day needs at least 3 games, every one won", () => {
-  const m = daily("perfect-day");
-  assert.equal(m.check(wonGames(3)), true);
-  assert.equal(m.check(wonGames(2)), false);
-  assert.equal(m.check([...wonGames(4), ...lostGames(1)]), false);
+test("Perfect Day, in its last days, counts 3 wins in a row: a loss before or after them doesn't undo it", () => {
+  const m = drawnMission(getMissions, dayKeys("2026-11-20", 18), "perfect-day");
+  const t = (h: number) => `2026-12-01T${String(h).padStart(2, "0")}:00:00Z`;
+  const lost = (h: number) => savedGame({ played_at: t(h), user_won: false });
+  const win = (h: number) => savedGame({ played_at: t(h) });
+  assert.equal(m.check([lost(10), win(11), win(12), win(13), lost(14)]), true);
+  assert.equal(m.check([win(11), lost(12), win(13), win(14)]), false);
+});
+
+test("Perfect Day and Elite Record, which rewarded stopping, are never drawn after Dec 7", () => {
+  for (const d of dayKeys("2026-12-08", 400)) assert.ok(!getMissions(d).some((m) => m.id === "perfect-day"), d);
+  for (const w of weekKeys("2026-12-14", 120))
+    assert.ok(!getWeeklyMissions(w).some((m) => m.id === "w-win-rate-70"), w);
 });
 
 test("Hot Streak counts 3 wins in a row in played order, not list order", () => {
@@ -70,17 +78,15 @@ test("Hot Streak counts 3 wins in a row in played order, not list order", () => 
   assert.equal(m.check([at(t(14)), at(t(16)), at(t(17)), lost(15)]), false);
 });
 
-test("Comeback Kid needs the first game of the day lost and a later one won", () => {
+test("Comeback Kid needs a win right after a loss, at any point in the day, in played order", () => {
   const m = daily("comeback");
-  const lossFirst = savedGame({ played_at: "2026-12-01T14:00:00Z", user_won: false });
-  const winLater = savedGame({ played_at: "2026-12-01T15:00:00Z" });
-  assert.equal(m.check([winLater, lossFirst]), true);
-  const winFirst = savedGame({ played_at: "2026-12-01T14:00:00Z" });
-  const lossLater = savedGame({ played_at: "2026-12-01T15:00:00Z", user_won: false });
-  assert.equal(m.check([lossLater, winFirst]), false);
-  assert.equal(m.check([lossFirst]), false);
+  const t = (h: number) => `2026-12-01T${String(h).padStart(2, "0")}:00:00Z`;
+  const lost = (h: number) => savedGame({ played_at: t(h), user_won: false });
+  const win = (h: number) => savedGame({ played_at: t(h) });
+  assert.equal(m.check([win(15), lost(14), win(13)]), true, "won first, then lost, then won");
+  assert.equal(m.check([lost(16), win(14), win(15)]), false, "the loss came last");
+  assert.equal(m.check([lost(14)]), false);
 });
-
 test("Underdog Win needs a win with a team rated under 75 (75 itself does not count)", () => {
   const m = daily("underdog");
   assert.equal(m.check(wonGames(1, { user_avg_rating: 74.9 })), true);
@@ -152,8 +158,8 @@ test("Daily Double needs a win in that day's Daily Draft pool, outside the weekl
 
 // ── Weekly ───────────────────────────────────────────────────────────
 
-test("Elite Record needs at least 10 games and a 70% win rate", () => {
-  const m = weekly("w-win-rate-70");
+test("Elite Record, in its last weeks, needs at least 10 games and a 70% win rate", () => {
+  const m = drawnMission(getWeeklyMissions, weekKeys("2026-09-07", 13), "w-win-rate-70");
   assert.equal(m.check([...wonGames(7), ...lostGames(3)]), true);
   assert.equal(m.check([...wonGames(6), ...lostGames(4)]), false);
   assert.equal(m.check(wonGames(9)), false);
