@@ -8,7 +8,7 @@ import { useEffect, useRef, useState, useCallback } from "react";
 import Link from "next/link";
 import BackButton, { backTargetOf, NEW_GAME_VS } from "@/components/play/BackButton";
 import { ResultActions } from "@/components/draft/ModeResults";
-import ModeRulesButton, { GroupModeContext } from "@/components/group/ModeRulesButton";
+import GroupInfoButtons, { GroupGameContext } from "@/components/group/GroupInfoButtons";
 import GroupSeriesView from "@/components/group/GroupSeriesView";
 import ChatPanel from "@/components/social/ChatPanel";
 import InviteByName from "@/components/social/InviteByName";
@@ -60,7 +60,7 @@ function Shell({ children, wide = false }: { children: React.ReactNode; wide?: b
     <>
       <SiteHeader />
       <main className={`mx-auto flex min-h-[70vh] ${wide ? "max-w-4xl" : "max-w-xl"} flex-col gap-5 px-4 py-10`}>
-        <ModeRulesButton />
+        <GroupInfoButtons />
         {children}
       </main>
     </>
@@ -117,9 +117,11 @@ export default function GroupPage({ params }: { params: { id: string } }) {
 
   return (
     <>
-      <GroupModeContext.Provider value={chatMatch?.mode ?? null}>
+      <GroupGameContext.Provider
+        value={chatMatch ? { mode: chatMatch.mode ?? null, category: chatMatch.category } : null}
+      >
         <GroupPageInner params={params} guestSession={guestSession} onGuestJoined={setGuestSession} />
-      </GroupModeContext.Provider>
+      </GroupGameContext.Provider>
       {!chatUser && guestSession && rejoinCode && <GuestRejoinCode code={rejoinCode} />}
       {showChat && (
         <ChatPanel

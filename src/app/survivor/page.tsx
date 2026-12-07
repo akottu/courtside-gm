@@ -3,6 +3,7 @@
 import { PoolLabel } from "@/components/ui/TeamBadge";
 import Icon from "@/components/ui/Icon";
 import { card, PageMain, SectionLabel } from "@/components/ui";
+import GameInfoButtons from "@/components/play/GameInfoButtons";
 import SiteHeader from "@/components/site/SiteHeader";
 import { useTabTitle } from "@/hooks/useTabTitle";
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -197,6 +198,7 @@ function Replace({ run, onSign }: { run: SavedRun; onSign: (player: Player | nul
     <>
       <SiteHeader />
       <PageMain className="max-w-[720px]">
+        <GameInfoButtons mode="survivor" poolId={run.poolId} className="-mb-3" />
         <section className={`${card} flex flex-col gap-2 p-5 text-center`}>
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-emerald-300">
             {wins(run.round - 1)} · round {run.round} next
@@ -401,6 +403,7 @@ function SurvivorInner() {
       <DraftBoard
         draft={draft}
         categoryName="Survivor · the draft"
+        modeId="survivor"
         onBid={bid}
         onPass={pass}
         onPlace={place}

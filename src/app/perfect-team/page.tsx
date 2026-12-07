@@ -1,5 +1,6 @@
 "use client";
 
+import GameInfoButtons from "@/components/play/GameInfoButtons";
 import { Suspense, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import SiteHeader from "@/components/site/SiteHeader";
@@ -76,6 +77,7 @@ function PerfectTeamInner() {
     <>
       <SiteHeader />
       <main className="mx-auto flex max-w-4xl flex-col gap-5 px-4 py-6">
+        <GameInfoButtons mode="perfect-team" poolId={ref.category} className="-mb-3" />
         <div className="flex flex-col gap-1">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-violet-300">
             {ref.daily ? "Today's puzzle" : "Rated puzzle"}

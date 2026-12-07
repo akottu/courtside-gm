@@ -303,6 +303,7 @@ function CinderellaInner() {
       <DraftBoard
         draft={draft}
         categoryName={`Cinderella · ${stage.name}`}
+        modeId="cinderella"
         onBid={bid}
         onPass={pass}
         onPlace={place}

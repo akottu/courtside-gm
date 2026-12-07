@@ -22,6 +22,9 @@ import { liveTeamScore } from "@/domain/modes/liveScore";
 import type { Player, Roster } from "@/domain/types";
 import { useScrollIntoView } from "@/hooks/useScrollIntoView";
 import GameNav from "@/components/play/GameNav";
+import GameInfoButtons from "@/components/play/GameInfoButtons";
+import { takenFrom } from "./PoolPlayersSheet";
+import { draftModeId } from "@/domain/modes/modeRules";
 import type { GameOrigin } from "@/hooks/gameOrigin";
 import { jerseyNumber } from "@/domain/types";
 
@@ -48,6 +51,8 @@ interface DraftBoardProps {
   origin?: GameOrigin;
   /** Steal: take (or let go) the player the other side just won. */
   onSteal?: (take: boolean) => void;
+  /** The catalog mode, for the Rules button, when the draft alone can't tell (a run's round, The Cut). */
+  modeId?: string;
 }
 
 function chemistryFor(roster: Roster, category: string) {
@@ -80,6 +85,7 @@ export default function DraftBoard({
   onNominate,
   origin,
   onSteal,
+  modeId,
 }: DraftBoardProps) {
   const rules = rulesOf(draft);
   // After a bid resolves, keep the result (and the slot prompt) on screen.
@@ -131,6 +137,15 @@ export default function DraftBoard({
       />
 
       <div className="flex flex-1 flex-col gap-6 px-4 py-5 sm:px-6 sm:py-6">
+        <GameInfoButtons
+          mode={modeId ?? draftModeId(draft)}
+          poolId={draft.category}
+          taken={takenFrom([
+            { name: "You", mine: true, roster: pkg ? [...pkg.user.roster, pkg.user.cut] : draft.userRoster },
+            { name: opponent, mine: false, roster: pkg ? [...pkg.cpu.roster, pkg.cpu.cut] : draft.cpuRoster },
+          ])}
+          className="-mb-3"
+        />
         {top}
         <ChemistryOffNote category={draft.category} />
 
