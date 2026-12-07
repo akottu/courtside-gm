@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import {
+  DEC_REWORK_FROM,
   EVEN_DRAW_FROM,
   getMissions,
   getMonthlyMissions,
@@ -57,7 +58,9 @@ test("periods before the even draw keep exactly the missions they were first giv
   // Recorded from the original draw. Each kind's last period before the cutover is included.
   assert.deepEqual(ids(getMissions("2026-11-29")), ["game7-win", "budget-win", "pvp-win"]);
   assert.deepEqual(ids(getMissions("2026-12-01")), ["analyst-win", "win-3", "win-5"]);
-  assert.deepEqual(ids(getMissions("2026-12-14")), ["awards-win", "modern-win", "win-5"]);
+  // Dec 8-14 were drawn again (before they began) when the Dec 2026 missions were added; Dec 7 and earlier weren't.
+  assert.deepEqual(ids(getMissions("2026-12-07")), ["decade-win", "modern-win", "perfect-day"]);
+  assert.deepEqual(ids(getMissions("2026-12-14")), ["off-script-3", "analyst-win", "comeback"]);
   assert.deepEqual(ids(getWeeklyMissions("2026-W11-23")), ["w-win-15", "w-game7-2", "w-awards-2"]);
   assert.deepEqual(ids(getWeeklyMissions("2026-W11-30")), ["w-win-15", "w-pvp-win-3", "w-pvp-10"]);
   assert.deepEqual(ids(getWeeklyMissions("2026-W12-07")), ["w-legends", "w-gauntlet-5", "w-daily-win-3"]);
@@ -67,23 +70,37 @@ test("periods before the even draw keep exactly the missions they were first giv
 
 test("the first period of each kind under the even draw gets its recorded missions", () => {
   // Recorded from the even draw when it shipped; the cutover period itself is drawn the new way.
-  assert.deepEqual(ids(getMissions(EVEN_DRAW_FROM.day)), ["sweep", "diff-pools", "analyst-win"]);
-  assert.deepEqual(ids(getWeeklyMissions(EVEN_DRAW_FROM.week)), ["w-underdog-3", "w-sweep-3", "w-gauntlet-5"]);
-  assert.deepEqual(ids(getMonthlyMissions(EVEN_DRAW_FROM.month)), ["m-challenge-weeks-4", "m-days-20", "m-modes-8"]);
+  // Re-recorded (before any of them began) with the missions added for Dec 2026.
+  assert.deepEqual(ids(getMissions(EVEN_DRAW_FROM.day)), ["comeback", "sweep", "legends-win"]);
+  assert.deepEqual(ids(getWeeklyMissions(EVEN_DRAW_FROM.week)), ["w-game7-2", "w-play-20", "w-mode-wins-3"]);
+  assert.deepEqual(ids(getMonthlyMissions(EVEN_DRAW_FROM.month)), ["m-mode-wins-6", "m-daily-15", "m-puzzles-20"]);
 });
 
 /**
  * Every mission in a pool, read from the source file rather than from the draw, so a mission the draw
- * never picks still shows up as missing. Each entry is `[id, since]`.
+ * never picks still shows up as missing. Each entry is `[id, since, until]` (the period keys, read
+ * from the constants they name when they aren't written out).
  */
-function poolFromSource(pool: string): [string, string | undefined][] {
-  const start = MISSIONS_SOURCE.indexOf(`const ${pool}: Mission[] = [`);
+function poolFromSource(pool: string): [string, string | undefined, string | undefined][] {
+  const start = MISSIONS_SOURCE.indexOf(`const ${pool}: MissionDef[] = [`);
   assert.ok(start >= 0, `${pool} not found in missions.ts`);
   const body = MISSIONS_SOURCE.slice(start, MISSIONS_SOURCE.indexOf("\n];", start));
-  const entries = body.split("\n  {\n").slice(1);
-  const parsed = entries.map((e): [string, string | undefined] => [
+  const entries = body.split(/\n  \{\n(?: +\/\/.*\n)*/).slice(1);
+  const period = (e: string, field: string) => {
+    const raw = new RegExp(`^    ${field}: (.+),$`, "m").exec(e)?.[1];
+    if (!raw) return undefined;
+    if (raw.startsWith('"')) return JSON.parse(raw) as string;
+    const [obj, key] = raw.split(".");
+    const consts: Record<string, Record<string, string>> = {
+      DEC_REWORK_FROM,
+      RETIRED_AFTER: { day: "2026-12-07", week: "2026-W12-07" },
+    };
+    return consts[obj]?.[key];
+  };
+  const parsed = entries.map((e): [string, string | undefined, string | undefined] => [
     /^    id: "([^"]+)",$/m.exec(e)![1],
-    /^    since: "([^"]+)",$/m.exec(e)?.[1],
+    period(e, "since"),
+    period(e, "until"),
   ]);
   assert.ok(parsed.length >= 3, `${pool}: ${parsed.length} missions read`);
   return parsed;
@@ -101,7 +118,7 @@ for (const [kind, pool, draw, keys] of [
       { daily: EVEN_DRAW_FROM.day, weekly: EVEN_DRAW_FROM.week, monthly: EVEN_DRAW_FROM.month }[kind],
     );
     const eligible = poolFromSource(pool)
-      .filter(([, since]) => !since || since <= keys[0])
+      .filter(([, since, until]) => (!since || since <= keys[0]) && (!until || until >= keys[0]))
       .map(([id]) => id);
     const counts = tally(keys, draw);
     const expected = (keys.length * 3) / eligible.length;

@@ -77,6 +77,8 @@ const PUZZLE_TABLES: Record<PuzzleSource, { table: string; columns: string }> = 
 async function puzzlePage(db: SupabaseClient, source: PuzzleSource, who: Audience, before: string | null) {
   const { table, columns } = PUZZLE_TABLES[source];
   let query = db.from(table).select(columns);
+  // puzzle_attempts also keeps the other daily puzzles' rated tries ("<format>:<day>"); those are read from their own tables.
+  if (source === "perfect-team") query = query.not("puzzle_id", "like", "%:%");
   const only = audienceFilter(who);
   if (only) query = query.filter("user_id", only[0], only[1]);
   if (before) query = query.lt("created_at", before);
@@ -233,10 +235,9 @@ async function todayCounts(db: SupabaseClient, sources: ActivitySources, today: 
     const { table } = PUZZLE_TABLES[p];
     reads.push(
       (async () => {
-        const rows = check(
-          await db.from(table).select("user_id, created_at").gte("created_at", since).limit(10_000),
-          table,
-        ) as { user_id: string; created_at: string }[];
+        let q = db.from(table).select("user_id, created_at").gte("created_at", since);
+        if (p === "perfect-team") q = q.not("puzzle_id", "like", "%:%");
+        const rows = check(await q.limit(10_000), table) as { user_id: string; created_at: string }[];
         tally(rows.map((r) => ({ user_id: r.user_id, at: r.created_at })));
       })(),
     );

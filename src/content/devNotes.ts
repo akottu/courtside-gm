@@ -55,6 +55,18 @@ export const DEV_NOTES: DevNote[] = [
         "You now see what your teammates have put in on the player up (a CPU partner bids the moment he comes up), and the running team total. After each player every bid from both teams is shown with the totals, and the results show each team's one roster with who chipped in what.",
       ],
       [
+        "Missions show your progress",
+        "Every mission now shows how far along you are (2/3, or your best team so far against the target), and puzzles, solo runs and group games all count: playing them moves the missions about playing and winning, and the ones about trying different modes count each puzzle and group game as its own mode. Missions you finish with a puzzle or a group game pay out too.",
+      ],
+      [
+        "New missions for every kind of game",
+        "From Dec 8: daily puzzle missions (play one, play two different ones, win three in a week), Off Script (three games outside Standard), Group Chat and Table for Eight (group games), Road Warrior and Long Haul (solo runs), and Jack of All Trades and Mode Collector (wins across different modes).",
+      ],
+      [
+        "No more missions that punish playing on",
+        "Perfect Day (win every game you play) and Elite Record (keep a 70% win rate) are gone: one loss after finishing them could only hurt. Comeback Kid is now any win right after a loss, not only after losing your first game.",
+      ],
+      [
         "Ratings in the Modes tab's order",
         "Your profile's ratings by mode are grouped and ordered like the Modes tab and New game: Runs, Daily puzzles, Heads up, then Group.",
       ],
