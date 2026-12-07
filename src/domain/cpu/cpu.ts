@@ -6,6 +6,7 @@ import { random, withSeed } from "@/domain/rng";
 import { resolveGroupDraft } from "@/domain/pvp/groupDraft";
 import { teamStrength } from "@/domain/simulation/simulation";
 import { SEALED_STRATEGY } from "./cpuStrategies";
+import { sealedInStyle } from "./cpuStyles";
 
 /**
  * 7 CPU difficulty tiers, from clueless to unfair.
@@ -53,6 +54,9 @@ export const CPU_LADDER: Record<CpuTier, number> = {
 
 /** How far off (rating points, one standard deviation) a CPU of this sharpness judges a player. */
 export const eyeAt = (sharpness: number) => 16 * (1 - Math.max(0, Math.min(1, sharpness))) ** 1.4;
+
+/** Whether a group seat's user_id is a CPU GM's ("cpu-<tier>-<uuid>"). */
+export const isCpuSeatId = (userId: string): boolean => userId.startsWith("cpu-");
 
 /**
  * A group CPU seat's tier, from its user_id ("cpu-<tier>-<uuid>"). Seats made
@@ -775,13 +779,19 @@ export const SEALED_DEFAULT: Required<Pick<SealedStyle, "star" | "role" | "scale
 
 /**
  * A level's list style in a sealed group mode: what that level learned works
- * there (src/domain/cpu/cpuStrategies SEALED_STRATEGY), judged with its
- * level's eye, priced steadily from All-Star up.
+ * there (src/domain/cpu/cpuStrategies SEALED_STRATEGY), kept inside its
+ * level's style (src/domain/cpu/cpuStyles), judged with its level's eye,
+ * priced steadily from All-Star up.
  */
 export function sealedStyleFor(mode: "sealed-list" | "read-the-room", difficulty: CpuDifficulty): SealedStyle {
   const tier = normalizeDifficulty(difficulty) as CpuTier;
   const x = CPU_LADDER[tier];
-  return { ...(SEALED_STRATEGY[mode]?.[tier] ?? SEALED_DEFAULT), eye: eyeAt(x), steady: x >= 0.6, wobble: 1 - x };
+  return {
+    ...sealedInStyle(tier, SEALED_STRATEGY[mode]?.[tier] ?? SEALED_DEFAULT),
+    eye: eyeAt(x),
+    steady: x >= 0.6,
+    wobble: 1 - x,
+  };
 }
 
 export function sealedListWith(state: GroupState, seatIndex: number, style: SealedStyle): GroupLine[] {

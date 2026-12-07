@@ -20,10 +20,17 @@
  *
  * Each level is its own player. How well it plays is its place on one ladder
  * for every mode (CPU_LADDER, skillAt): its eye, how sloppy its bids are, how
- * far it looks ahead. What it's trying to do is its own strategy in each mode
- * (Strategy, src/domain/cpu/cpuStrategies), learned by playing the other
- * levels (scripts/cpu/learn-strategies.ts). Its rating is what it then earns
+ * far it looks ahead. How it likes to draft is its style (src/domain/cpu/
+ * cpuStyles: a Rookie chases names, a Pro saves, ...), and what it's trying
+ * to do in each mode is its strategy there (Strategy, src/domain/cpu/
+ * cpuStrategies), learned inside its style by playing the other levels
+ * (scripts/cpu/learn-strategies.ts). Its rating is what it then earns
  * against them (scripts/cpu/cpu-elo.ts, Legend at 2100).
+ *
+ * The top three levels also read their opponent as the draft goes
+ * (readOpponent): how much more or less than them it has been paying, and
+ * whether more for stars or for depth. They then imagine its bids, in their
+ * look-ahead, the way it has actually been bidding.
  *
  * Everything the brain imagines runs on its own random numbers
  * (withSeed in src/domain/rng), so thinking never changes the real draft's draws, and
@@ -35,6 +42,7 @@ import { chemistryBoost } from "@/domain/draft/chemistry";
 import { CPU_LADDER, eyeAt, normalizeDifficulty, type CpuDifficulty, type CpuTier } from "./cpu";
 import { CPU_SKILL } from "./cpuTuning";
 import { CPU_STRATEGY } from "./cpuStrategies";
+import { CPU_STYLES, draftInStyle } from "./cpuStyles";
 import {
   downhillCap,
   nominatable,
@@ -161,9 +169,113 @@ export function setTestStrategy(strategy: Strategy | null): void {
   testStrategy = strategy;
 }
 
-/** A level's learned strategy in a mode (Standard's where the mode has none, else the default). */
+/** A level's learned strategy in a mode (Standard's where the mode has none, else the default), inside its style. */
 export function strategyFor(mode: BrainMode, tier: CpuTier): Strategy {
-  return testStrategy ?? CPU_STRATEGY[mode]?.[tier] ?? CPU_STRATEGY.standard?.[tier] ?? DEFAULT_STRATEGY;
+  return (
+    testStrategy ?? draftInStyle(tier, CPU_STRATEGY[mode]?.[tier] ?? CPU_STRATEGY.standard?.[tier] ?? DEFAULT_STRATEGY)
+  );
+}
+
+// ── Reading the opponent ───────────────────────────────────────────
+
+/**
+ * What the CPU side has seen of its opponent's bidding this draft, next to
+ * what the plain quick bid would have paid at each of those moments: `bias`
+ * how much more (+) or less (−) it pays (log scale), `tilt` how much more of
+ * that goes on the pool's best players (+) than on its depth (−), `spread`
+ * how far its bids wander around that (log scale), and `weight` how much
+ * there is to go on (0 with nothing seen, toward 1 after a few bids).
+ */
+export interface OpponentRead {
+  bias: number;
+  tilt: number;
+  spread: number;
+  weight: number;
+}
+
+/** Bids seen before a level trusts its read halfway. */
+const READ_HALF = 3;
+
+/**
+ * The draft as it stood when history entry `t` came up: the players won since
+ * back out of the rosters (and their prices back in the budgets), and those
+ * players back in the queue.
+ */
+function standingAt(state: DraftState, t: number): DraftState {
+  const later = state.history.slice(t);
+  const back = { user: 0, cpu: 0 };
+  const gone = { user: new Set<number>(), cpu: new Set<number>() };
+  for (const h of later) {
+    if (h.winner) {
+      back[h.winner] += h.amountPaid;
+      gone[h.winner].add(h.player.id);
+    }
+    if (h.lostBid && h.winner) back[other(h.winner)] += h.lostBid;
+  }
+  const strip = (roster: Roster, side: Side): Roster =>
+    roster.map((e) => (e && gone[side].has(e.player.id) ? null : e));
+  const upcoming = [
+    ...later.slice(1).map((h) => h.player),
+    ...(state.currentPlayer ? [state.currentPlayer] : []),
+    ...state.queue,
+  ];
+  return {
+    ...state,
+    currentPlayer: later[0].player,
+    queue: upcoming.filter((p, i) => upcoming.findIndex((q) => q.id === p.id) === i && p.id !== later[0].player.id),
+    userBudget: state.userBudget + back.user,
+    cpuBudget: state.cpuBudget + back.cpu,
+    userRoster: strip(state.userRoster, "user"),
+    cpuRoster: strip(state.cpuRoster, "cpu"),
+  };
+}
+
+export function readOpponent(state: DraftState): OpponentRead {
+  const ranked = [...state.pool].sort((a, b) => b.rating - a.rating).map((p) => p.id);
+  const last = Math.max(1, ranked.length - 1);
+  const xs: number[] = [];
+  const zs: number[] = [];
+  state.history.forEach((h, t) => {
+    // Only rounds the opponent bid in itself: a player handed over for nothing says nothing about its prices.
+    if (h.autoAwarded || h.stolen) return;
+    const rank = ranked.indexOf(h.player.id);
+    if (rank < 0) return;
+    const plain = quickBid(standingAt(state, t), "user", 1, false);
+    if (plain.passed) return;
+    const theirs = h.userPassed ? 0 : h.userBid;
+    xs.push(Math.max(-1.5, Math.min(1.5, Math.log((theirs + 1) / (plain.amount + 1)))));
+    zs.push(1 - (2 * rank) / last);
+  });
+  const n = xs.length;
+  if (n === 0) return { bias: 0, tilt: 0, spread: 0, weight: 0 };
+  const mx = xs.reduce((a, b) => a + b, 0) / n;
+  const mz = zs.reduce((a, b) => a + b, 0) / n;
+  let cov = 0;
+  let varZ = 0;
+  for (let i = 0; i < n; i++) {
+    cov += (xs[i] - mx) * (zs[i] - mz);
+    varZ += (zs[i] - mz) ** 2;
+  }
+  const tilt = varZ > 0.05 * n ? Math.max(-1.5, Math.min(1.5, cov / varZ)) : 0;
+  let rest = 0;
+  for (let i = 0; i < n; i++) rest += (xs[i] - mx - tilt * (zs[i] - mz)) ** 2;
+  return { bias: mx - tilt * mz, tilt, spread: Math.sqrt(rest / n), weight: n / (n + READ_HALF) };
+}
+
+/**
+ * How a level imagines its opponent bids: the plain quick bid, moved by what
+ * it has read (paying more or less, more on stars or on depth) as far as its
+ * style adapts and its read can be trusted.
+ */
+export function opponentModel(read: OpponentRead, adapt: number, guess: number): Strategy {
+  const w = Math.max(0, Math.min(1, read.weight * adapt));
+  if (w === 0) return { ...DEFAULT_STRATEGY, guess };
+  return {
+    ...DEFAULT_STRATEGY,
+    star: w * read.tilt,
+    greed: Math.exp(w * read.bias),
+    guess: Math.sqrt((1 - w) * guess ** 2 + w * read.spread ** 2),
+  };
 }
 
 export function sharpnessOf(mode: BrainMode, tier: CpuTier): number {
@@ -410,7 +522,12 @@ function quickNomination(s: DraftState, side: Side, rnd: () => number): Player |
 // ── Looking ahead ──────────────────────────────────────────────────
 
 /** Plays the rest of the draft out with quick bids on both sides and scores it for "cpu". */
-function rollout(start: DraftState, rnd: () => number, strat: Strategy = DEFAULT_STRATEGY): number {
+function rollout(
+  start: DraftState,
+  rnd: () => number,
+  strat: Strategy = DEFAULT_STRATEGY,
+  theirs: Strategy = DEFAULT_STRATEGY,
+): number {
   let s = settle(start);
   for (let guard = 0; guard < 200 && s.phase !== "done"; guard++) {
     if (s.phase === "nominating" && s.nomination) {
@@ -420,7 +537,7 @@ function rollout(start: DraftState, rnd: () => number, strat: Strategy = DEFAULT
       s = nominate(s, side, pick.id);
     } else if (s.phase === "bidding") {
       const j = () => Math.exp(0.3 * normalQuantile(Math.min(0.999, Math.max(0.001, rnd()))));
-      s = resolveRound(s, quickBid(s, "user", j()), quickBid(s, "cpu", j(), true, strat));
+      s = resolveRound(s, quickBid(s, "user", j(), true, theirs), quickBid(s, "cpu", j(), true, strat));
     } else break;
     s = settle(s);
   }
@@ -428,8 +545,8 @@ function rollout(start: DraftState, rnd: () => number, strat: Strategy = DEFAULT
 }
 
 /** Bids the opponent might make, spread around its quick bid (stratified, so a few cover the range). */
-function opponentBids(s: DraftState, count: number, spread: number): BidAction[] {
-  const base = quickBid(s, "user");
+function opponentBids(s: DraftState, count: number, spread: number, model: Strategy): BidAction[] {
+  const base = quickBid(s, "user", 1, true, model);
   const budget = s.userBudget;
   const cap = s.downhill ? Math.min(budget, downhillCap(s, "user")) : budget;
   if (base.passed) return Array.from({ length: count }, () => ({ passed: true }) as BidAction);
@@ -440,9 +557,14 @@ function opponentBids(s: DraftState, count: number, spread: number): BidAction[]
   });
 }
 
-function searchBid(s: DraftState, samples: number, key: string, strat: Strategy): BidAction {
-  const guess = strat.guess;
-  const theirs = opponentBids(s, samples, guess);
+function searchBid(
+  s: DraftState,
+  samples: number,
+  key: string,
+  strat: Strategy,
+  model: Strategy = { ...DEFAULT_STRATEGY, guess: strat.guess },
+): BidAction {
+  const theirs = opponentBids(s, samples, model.guess, model);
   const budget = s.cpuBudget;
   let cap = openOf(s, "user") > 0 ? Math.min(budget, s.userBudget + 1) : budget;
   if (s.downhill) cap = Math.min(cap, downhillCap(s, "cpu"));
@@ -463,7 +585,7 @@ function searchBid(s: DraftState, samples: number, key: string, strat: Strategy)
     const id = `${k}|${next.userBudget}|${next.cpuBudget}|${next.reveal?.winner}|${next.reveal?.tie}|${next.downhill?.cpu}`;
     let v = memo.get(id);
     if (v === undefined) {
-      v = rollout(next, stream(hash(`${key}:roll:${k}`)), strat);
+      v = rollout(next, stream(hash(`${key}:roll:${k}`)), strat, model);
       memo.set(id, v);
     }
     return v;
@@ -514,6 +636,23 @@ function tierOf(difficulty: CpuDifficulty | undefined): CpuTier {
   return normalizeDifficulty(difficulty ?? "starter") as CpuTier;
 }
 
+let testAdapt: number | null = null;
+/** The CPU arena tries a level with its opponent-reading turned up or down until it's set back to null. */
+export function setTestAdapt(adapt: number | null): void {
+  testAdapt = adapt;
+}
+const adaptOf = (tier: CpuTier) => testAdapt ?? CPU_STYLES[tier].adapt;
+
+/**
+ * Modes where a level's read of its opponent doesn't help (scripts/cpu/
+ * adapt-check.ts, run before and after the levels learned their styles):
+ * what the plain quick bid would pay there isn't how anyone prices a player
+ * (Luxury Tax's tax, Steal's steals, Nomination's choosing, Deficit's
+ * lopsided money, Bidding War's open auction, Downhill's falling caps), so
+ * reading against it misleads.
+ */
+const UNREAD_MODES: readonly BrainMode[] = ["luxury-tax", "steal", "nomination", "deficit", "bidding-war", "downhill"];
+
 /** A beginner spends big on whoever comes up first and has little left for the rest. */
 function impatient(action: BidAction, s: DraftState, rush: number): BidAction {
   if (action.passed || rush <= 0) return action;
@@ -548,9 +687,13 @@ export function brainBid(state: DraftState, difficulty?: CpuDifficulty): BidActi
   const known = isMysteryDraft(state) ? mysteryView(state, key) : state;
   const seen = perceive({ ...known, humans: [] }, skill.eye, key);
   const moment = `${key}:${state.history.length}:${state.currentPlayer.id}`;
+  const reads = adaptOf(tier) > 0 && !UNREAD_MODES.includes(mode);
+  const model = reads
+    ? opponentModel(readOpponent(known), adaptOf(tier), strat.guess)
+    : { ...DEFAULT_STRATEGY, guess: strat.guess };
   const action = withSeed(moment, () =>
     skill.samples > 0
-      ? searchBid(seen, skill.samples, moment, strat)
+      ? searchBid(seen, skill.samples, moment, strat, model)
       : impatient(quickBid(seen, "cpu", 1, true, strat), seen, skill.rush),
   );
   return sloppy(action, state, skill.waste, key);

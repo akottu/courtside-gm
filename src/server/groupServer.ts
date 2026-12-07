@@ -7,11 +7,12 @@ import "server-only";
 import { groupPlaceCoins } from "@/domain/progression/coins";
 import { isUuid } from "@/domain/ids";
 import { HttpError } from "./apiServer";
-import { cpuSeatTier, CPU_TIER_IDS, type CpuDifficulty, type CpuTier } from "@/domain/cpu/cpu";
+import { cpuSeatTier, CPU_TIER_IDS, isCpuSeatId, type CpuDifficulty, type CpuTier } from "@/domain/cpu/cpu";
 import type { GroupState } from "@/domain/pvp/groupDraft";
 import type { GauntletState } from "@/domain/pvp/groupGauntlet";
 import { isRatedId, placementRatingChanges, strictByPlace } from "@/domain/pvp/groupRatings";
 import { notify } from "./notify";
+import { rewardGroup } from "./rewards";
 import { ELO_START, type MatchFormat } from "@/domain/pvp/pvp";
 import { CPU_START_RATINGS } from "@/domain/pvp/rating";
 import type { CategoryId } from "@/domain/types";
@@ -81,7 +82,7 @@ export const cpuDifficultyOf = (userId: string): CpuDifficulty => cpuSeatTier(us
 export const cpuSeatUuid = (userId: string) =>
   userId.replace(/^cpu-(rookie|pro|starter|all-star|superstar|hall-of-fame|legend|easy|medium|hard)-/, "");
 
-export const isCpuSeat = (userId: string) => userId.startsWith("cpu-");
+export const isCpuSeat = isCpuSeatId;
 
 export async function loadGroup(db: SupabaseClient, id: string) {
   if (!isUuid(id)) throw new HttpError(400, "Bad match id.");
@@ -252,9 +253,9 @@ export async function settleGroup(
     // finish moves your rating; coins are the same whoever you played.
     const shown = f.shownPlace ?? f.place;
     const coins = f.coins ?? groupPlaceCoins(shown);
-    // Best effort: a failed award only costs this GM the coins, and the settle itself must not fail over it.
-    if (f.played !== false && coins > 0)
-      void db.rpc("award_coins_server", { uid: f.userId, amount: coins }).then(null, () => {});
+    // Awaited (a request's unawaited work can be cut off when it answers) and once per game (the ledger);
+    // rewardGroup never throws, so a failed award can't stop the settle.
+    if (f.played !== false && coins > 0) await rewardGroup(db, f.userId, match.id, coins);
     const delta = change.get(f.userId);
     const rated = humans.length >= 2 && delta !== undefined ? ` · ${delta >= 0 ? "+" : ""}${delta} rating` : "";
     notify(

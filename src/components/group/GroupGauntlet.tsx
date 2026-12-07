@@ -18,7 +18,8 @@ import GroupGauntletLegacy from "./GroupGauntletLegacy";
 import { announcePlayed } from "@/hooks/AchievementsContext";
 import { trackDraftFinished } from "@/data/track";
 import type { DraftState } from "@/domain/draft/draft";
-import { groupAction, type GroupMatchRow, type GroupMemberRow } from "@/hooks/groupClient";
+import { groupAction, useGroupRerun, vsCpusAction, type GroupMatchRow, type GroupMemberRow } from "@/hooks/groupClient";
+import { isCpuSeatId } from "@/domain/cpu/cpu";
 import {
   aliveEntries,
   cutRoundsSurvived,
@@ -361,6 +362,12 @@ function Hub({
   const [detail, setDetail] = useState<{ userId: string; round: number } | null>(null);
   const change = (id: string) => members.find((m) => m.user_id === id)?.rating_change ?? null;
   const myMember = members.find((m) => m.user_id === userId);
+  // Run it back: you against a field of CPUs starts a new Cut against a fresh field.
+  const rerun = useGroupRerun(
+    g.players.some((p) => p.userId === userId) && g.players.every((p) => p.userId === userId || isCpuSeatId(p.userId))
+      ? vsCpusAction("group-gauntlet")
+      : null,
+  );
   const myRating =
     done && myMember?.rating_change != null ? { change: myMember.rating_change, after: myMember.rating_after } : null;
   const rounds = done ? el.results.length : el.round;
@@ -432,7 +439,14 @@ function Hub({
           </div>
           {done && (
             <div className="min-w-0 flex-[1_1_280px]">
-              <ResultActions origin="home" mode="group-gauntlet" vs={NEW_GAME_VS[backTargetOf(match)]} />
+              <ResultActions
+                origin="home"
+                mode="group-gauntlet"
+                vs={NEW_GAME_VS[backTargetOf(match)]}
+                onRunItBack={rerun.run}
+                disabled={rerun.busy}
+              />
+              {rerun.error && <p className="mt-2 text-center text-sm text-red-400">{rerun.error}</p>}
             </div>
           )}
           {!done && (

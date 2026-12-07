@@ -14,6 +14,7 @@ import {
   brainHints,
   brainSealedList,
   cpuWinChance,
+  setTestAdapt,
   setTestSkill,
   setTestStrategy,
   type BrainMode,
@@ -70,18 +71,21 @@ const ARENA_POOLS = ["modern-day", "all-stars", "hall-of-fame", "espn-100", "fan
  * A player in the arena: a named tier (its sharpness comes from
  * src/domain/cpu/cpuTuning), or a test skill the tuner is trying out.
  */
-export type Contender = CpuTier | { skill: Skill; name: string; strategy?: Strategy };
+export type Contender = CpuTier | { skill: Skill; name: string; strategy?: Strategy; adapt?: number };
 
 function play<T>(who: Contender, fn: (tier: CpuTier) => T): T {
   if (typeof who === "string") return fn(who);
   setTestSkill(who.skill);
   setTestStrategy(who.strategy ?? null);
+  // A test player reads its opponent as much as it's told to (not at all unless told).
+  setTestAdapt(who.adapt ?? 0);
   try {
     // The tier name only seeds the CPU's private misjudgments.
     return fn("pro");
   } finally {
     setTestSkill(null);
     setTestStrategy(null);
+    setTestAdapt(null);
   }
 }
 

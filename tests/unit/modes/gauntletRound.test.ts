@@ -75,9 +75,9 @@ test("every GM in a round gets the same pool and the same CPU; the same decision
 
 test("a lost round's log records the series score, the loss and the team-strength edge over the CPU", () => {
   // This seed's series is a 2-4 loss, so "won" can't be read off "won some games".
-  const { draft, series, log } = playGauntletRound("gnt-score-5", 2, "modern-day", "starter");
+  const { draft, series, log } = playGauntletRound("gnt-score-11", 2, "modern-day", "starter");
 
-  const again = withSeed("gnt-score-5", () => scoreGauntletRound(draft, 2));
+  const again = withSeed("gnt-score-11", () => scoreGauntletRound(draft, 2));
 
   assert.deepEqual(again.series, series);
   assert.deepEqual([log.userWins, log.cpuWins, log.won], [2, 4, false]);

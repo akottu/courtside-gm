@@ -10,12 +10,13 @@ import { gauntletStrength, scoreEliminationRound } from "@/domain/pvp/groupGaunt
 import { playGauntletRound, spentPlusLeft } from "../../helpers/pvp";
 import { STARTING_BUDGET } from "@/domain/types";
 
-// Seeds picked so both teams have chemistry (seed "e26") and so the raw score has
-// float noise (seed "e5": 88.39999999999999). Re-picked 2026-12-03 after main
+// Seeds picked so both teams have chemistry (seed "e2") and so the raw score has
+// float noise (seed "e39": 88.39999999999999). Re-picked 2026-12-03 after main
 // rebuilt the pool data, 2026-12-04 after the CPU's normalQuantile fix changed
-// its bids, and 2026-12-06 after the CPU calibration (learned strategies).
-const { draft } = playGauntletRound("e26", 2, "all-decades", "all-star");
-const noisy = playGauntletRound("e5", 2, "all-decades", "all-star").draft;
+// its bids, 2026-12-06 after the CPU calibration (learned strategies) and again
+// after the levels got their own play styles.
+const { draft } = playGauntletRound("e2", 2, "all-decades", "all-star");
+const noisy = playGauntletRound("e39", 2, "all-decades", "all-star").draft;
 
 test("a finished round logs the team score with chemistry, the edge over the CPU's (chemistry too), and the money left", () => {
   assert.ok(

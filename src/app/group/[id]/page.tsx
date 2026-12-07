@@ -20,6 +20,8 @@ import { useAuth } from "@/hooks/AuthContext";
 import { announcePlayed } from "@/hooks/AchievementsContext";
 import {
   groupAction,
+  vsCpusAction,
+  useGroupRerun,
   getGuestSession,
   saveGuestSession,
   groupTurn,
@@ -34,7 +36,7 @@ import { supabase } from "@/data/supabase";
 import ShareButton, { lineupIds } from "@/components/results/ShareButton";
 import GroupGauntlet from "@/components/group/GroupGauntlet";
 import { GAUNTLET_TIERS, hoursLabel, roundHoursLabel } from "@/domain/pvp/groupGauntlet";
-import { cpuSeatTier, type CpuTier } from "@/domain/cpu/cpu";
+import { cpuSeatTier, isCpuSeatId, type CpuTier } from "@/domain/cpu/cpu";
 import { useTabTitle } from "@/hooks/useTabTitle";
 import GroupRounds from "@/components/group/GroupRounds";
 import VisualBracket from "@/components/group/VisualBracket";
@@ -1025,6 +1027,11 @@ function GroupResultsView({
 
   const me = state.seats.findIndex((s) => s.userId === userId);
   const champ = state.seats[results.champion];
+  // Run it back: you against a field of CPUs starts the same mode against a fresh field.
+  const modeId = match.mode === "gauntlet" ? "group-gauntlet" : (match.mode ?? "playoff-run");
+  const rerun = useGroupRerun(
+    me >= 0 && state.seats.every((s, i) => i === me || isCpuSeatId(s.userId)) ? vsCpusAction(modeId) : null,
+  );
   // Rating moves per seat, CPU levels included (src/server/groupServer settleGroup).
   const rated = members.some((m) => m.rating_change != null);
   // A round robin's series on show at the top: the final if Sealed List's playoffs were played, else your
@@ -1246,9 +1253,12 @@ function GroupResultsView({
 
       <ResultActions
         origin="home"
-        mode={match.mode === "gauntlet" ? "group-gauntlet" : (match.mode ?? "playoff-run")}
+        mode={modeId}
         vs={NEW_GAME_VS[backTargetOf(match)]}
+        onRunItBack={rerun.run}
+        disabled={rerun.busy}
       />
+      {rerun.error && <p className="mt-2 text-center text-sm text-red-400">{rerun.error}</p>}
     </Shell>
   );
 }

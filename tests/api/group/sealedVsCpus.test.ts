@@ -9,8 +9,9 @@ import { before, describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { CPU_TIER_IDS } from "@/domain/cpu/cpu";
 import { errorOf, newSignedInPlayer, post, useLocalStack, type TestPlayer } from "../../helpers/localSupabase";
-import { groupRow, groupsHostedBy, listsOf, membersOf } from "../../helpers/groupApi";
+import { groupRow, groupsHostedBy, listsOf, membersOf, placesOf } from "../../helpers/groupApi";
 import { openModes } from "../../helpers/modes";
+import { groupPlaceCoins } from "@/domain/progression/coins";
 
 useLocalStack();
 let POST: (request: Request) => Promise<Response>;
@@ -64,6 +65,22 @@ describe("sealed_vs_cpus", { concurrency: true }, () => {
   });
 
   // ── Sad path ────────────────────────────────────────────────────────────────
+
+  test("when it plays out the player is paid for their place once, recorded in the coin ledger", async () => {
+    const player = await sealedPlayer();
+    const { admin } = useLocalStack();
+    const coins = async () =>
+      ((await admin.from("profiles").select("coins").eq("id", player.id).single()).data?.coins as number) ?? 0;
+    const before = await coins();
+    const { id } = (await (await sealedVsCpus({}, player)).json()) as { id: string };
+    const pool = ((await groupRow(id)).state as { pool: { id: number }[] }).pool;
+    const bids = pool.map((p) => ({ player_id: p.id, passed: false, amount: 1 }));
+    assert.equal((await POST(post("/api/group", { op: "list", id, bids }, player))).status, 200);
+    const paid = groupPlaceCoins((await placesOf(id))[player.id] as number);
+    assert.equal(await coins(), before + paid);
+    const { data: ledger } = await admin.from("coin_awards").select("source, ref, amount").eq("user_id", player.id);
+    assert.deepEqual(ledger, [{ source: "group", ref: id, amount: paid }]);
+  });
 
   test("a player who hasn't opened Sealed List is refused and nothing is made", async () => {
     const player = await newSignedInPlayer();

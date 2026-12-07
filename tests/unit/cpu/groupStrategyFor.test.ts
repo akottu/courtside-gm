@@ -4,6 +4,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { CPU_TIER_IDS } from "@/domain/cpu/cpu";
+import { groupInStyle } from "@/domain/cpu/cpuStyles";
 import { GROUP_STRATEGY } from "@/domain/cpu/cpuStrategies";
 import {
   classicGroupBid,
@@ -49,8 +50,9 @@ test("no strategy puts more than its cap's worth of spots into one player before
 
 // ── Invalid input ───────────────────────────────────────────────────
 
-test("a mode with no table plays the plain strategy; one tried by the learner overrides it until cleared", () => {
-  assert.deepEqual(groupStrategyFor("no-such-mode", "pro"), DEFAULT_GROUP_STRATEGY);
+test("a mode with no table plays the plain strategy inside the level's style; one tried by the learner overrides it until cleared", () => {
+  assert.deepEqual(groupStrategyFor("no-such-mode", "legend"), DEFAULT_GROUP_STRATEGY, "the Legend has no bounds");
+  assert.deepEqual(groupStrategyFor("no-such-mode", "pro"), groupInStyle("pro", DEFAULT_GROUP_STRATEGY));
   const tried = { greed: 1.3, star: 0.2, cap: 3 };
   setTestGroupStrategy(tried);
   try {

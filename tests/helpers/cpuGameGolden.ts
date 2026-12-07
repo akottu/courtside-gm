@@ -74,10 +74,10 @@ export const cpuGames: Golden<{ seed: string; cat: string; policy: number }> = {
 // place of each mode's tuned sharpness) with its own learned strategy per mode
 // (cpuStrategies), so every CPU bid here can change; all four parts move.
 export const CPU_GAME_DIGESTS = [
-  "b2a99145d907ec41ef92b0595717cde7b41bbde53c0cc5690f7ffc47d4c534ca",
-  "cd7ef45f85ea08fd67ad6486fd420d2cda19451cdd2134a5a991b7242d32bb92",
-  "c8387af39d7b00ca0d0cab46f80838eeb98b44e03b98154139212a855d23acf6",
-  "0ca480d72e96f00e1cb084ba1b3fef9cbabb656af587843b53d516bef045f88e",
+  "f22a342c6b7efea2113f2d126f7c6d6fd1b7e5708f083cd22052631f986b53cf",
+  "c771a87ac2bc8c5ebb64a81c7fd228c2b0781884d0c387ac206783dcfdae76dd",
+  "02fb0a63e67309283a55970a2504460efaf8dd3545464a9392590667c56b7e8c",
+  "2df719256a6f26e6c04202f5be8460013d234f2b96afbafb046042cbbef4a0ef",
 ];
 
 if (require.main === module) goldenMain(cpuGames, "games");

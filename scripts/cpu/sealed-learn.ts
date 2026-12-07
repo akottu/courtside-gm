@@ -12,8 +12,8 @@
  * over NGROUPS seeded groups drafted the mode's real way (highest bid in
  * Sealed List, median bid in Read the Room), on the same draws as its current
  * style, and keeps it when its team finishes higher among the eight on average.
- * With POLISH=1 each level then tries every other level's style and keeps one
- * that does better than its own.
+ * Each level learns inside its own play style (src/domain/cpu/cpuStyles): a
+ * nudge is moved back inside it, and no level takes another's style.
  * Writes scripts/cpu/strategies/sealed-<mode>.json (read by cpu-tuning-apply.ts).
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -26,6 +26,7 @@ import {
   type CpuTier,
   type SealedStyle,
 } from "@/domain/cpu/cpu";
+import { sealedInStyle } from "@/domain/cpu/cpuStyles";
 import { chemistryBoost } from "@/domain/draft/chemistry";
 import { getPool } from "@/domain/players/pools";
 import { pickRandomPool } from "@/domain/players/randomPool";
@@ -35,6 +36,10 @@ import { teamStrength } from "@/domain/simulation/simulation";
 import type { CategoryId } from "@/domain/types";
 
 const ROUNDS = Number(process.env.ROUNDS ?? 16);
+/** ONLY=legend: just these levels learn this run (the rest keep what they have). */
+const ONLY = process.env.ONLY ? (process.env.ONLY.split(",") as CpuTier[]) : null;
+/** How big the first nudge is (it shrinks each round). */
+const SIZE = Number(process.env.SIZE ?? 0.4);
 const GROUPS = Number(process.env.NGROUPS ?? 60);
 const OUT = "scripts/cpu/strategies";
 const modes = process.argv.slice(2).length ? process.argv.slice(2) : ["sealed-list", "read-the-room"];
@@ -82,18 +87,18 @@ function averagePlace(mode: string, tier: CpuTier, mine: Knobs, field: Record<Cp
   return total / GROUPS;
 }
 
-function nudge(k: Knobs, size: number, key: string): Knobs {
+function nudge(tier: CpuTier, k: Knobs, size: number, key: string): Knobs {
   return withSeed(key, () => {
     const g = (name: string) => {
       const u = Math.max(random(`${name}:u`), 1e-9);
       return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * random(`${name}:v`));
     };
-    return {
+    return sealedInStyle(tier, {
       star: round3(clamp(k.star * Math.exp(size * g("star")), 0.3, 3)),
       role: round3(clamp(k.role * Math.exp(size * g("role")), 0.1, 2.5)),
       scale: round3(clamp(k.scale * Math.exp(size * g("scale")), 0.25, 2.5)),
       passBelow: round3(clamp(k.passBelow + size * 10 * g("pass"), 0, 20)),
-    };
+    });
   });
 }
 
@@ -101,18 +106,18 @@ mkdirSync(OUT, { recursive: true });
 for (const mode of modes) {
   const file = `${OUT}/sealed-${mode}.json`;
   const prev = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : null;
-  const field = Object.fromEntries(CPU_TIER_IDS.map((t) => [t, prev?.styles?.[t] ?? { ...SEALED_DEFAULT }])) as Record<
-    CpuTier,
-    Knobs
-  >;
+  const field = Object.fromEntries(
+    CPU_TIER_IDS.map((t) => [t, sealedInStyle(t, prev?.styles?.[t] ?? { ...SEALED_DEFAULT })]),
+  ) as Record<CpuTier, Knobs>;
   const history: unknown[] = prev?.history ?? [];
   const firstRound = (prev?.rounds ?? 0) as number;
   const t0 = Date.now();
   for (let r = firstRound; r < firstRound + ROUNDS; r++) {
-    const size = 0.4 * 0.88 ** r;
+    const size = SIZE * 0.88 ** (r - firstRound);
     for (const tier of CPU_TIER_IDS) {
+      if (ONLY && !ONLY.includes(tier)) continue;
       const tag = `r${r}:${tier}`;
-      const tried = nudge(field[tier], size, `${mode}:${tag}:nudge`);
+      const tried = nudge(tier, field[tier], size, `${mode}:${tag}:nudge`);
       const before = averagePlace(mode, tier, field[tier], field, tag);
       const after = averagePlace(mode, tier, tried, field, tag);
       const kept = after < before;
@@ -121,27 +126,6 @@ for (const mode of modes) {
       process.stderr.write(
         `${mode} r${r} ${tier.padEnd(12)} ${before.toFixed(2)} -> ${after.toFixed(2)} ${kept ? "kept" : ""}  (${((Date.now() - t0) / 1000).toFixed(0)}s)\n`,
       );
-    }
-    writeFileSync(file, JSON.stringify({ mode, groups: GROUPS, rounds: r + 1, styles: field, history }, null, 2));
-  }
-  if (process.env.POLISH) {
-    // Sharing what was learned: each level tries every other level's style and keeps
-    // one that places it higher than its own, so none is stuck with a worse idea.
-    const r = firstRound + ROUNDS;
-    for (const tier of CPU_TIER_IDS) {
-      const tag = `polish${r}:${tier}`;
-      let best = field[tier];
-      let bestPlace = averagePlace(mode, tier, best, field, tag);
-      for (const other of CPU_TIER_IDS) {
-        if (other === tier) continue;
-        const v = averagePlace(mode, tier, field[other], field, tag);
-        if (v < bestPlace) {
-          bestPlace = v;
-          best = field[other];
-        }
-      }
-      if (best !== field[tier]) process.stderr.write(`${mode} polish ${tier}: copied (${bestPlace.toFixed(2)})\n`);
-      field[tier] = best;
     }
     writeFileSync(file, JSON.stringify({ mode, groups: GROUPS, rounds: r + 1, styles: field, history }, null, 2));
   }
