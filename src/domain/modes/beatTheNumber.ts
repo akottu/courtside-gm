@@ -1,15 +1,17 @@
 /**
  * Beat the Number: a solo golf puzzle. Fifteen players at set prices, and a
- * target team of five others. Pick five whose team beats the target in a
- * best-of-7, spending as little as you can: your score is what you spent,
- * lowest wins. Lose the series and there's no score.
+ * target team of five others. Pick five whose team score (chemistry in) is
+ * higher than the target's, spending as little as you can: your score is what
+ * you spent, lowest wins. A team that isn't better loses, and there's no score.
+ * The best-of-7 is still played out for the box score, but the better team
+ * always takes it, as in The Cut: no dice decide the puzzle.
  *
- * Every team faces the same dice: a puzzle's series is drawn from its own
- * seed, whoever is playing, so a stronger team never does worse than a weaker
- * one on the same night. The best score is the cheapest winning team there
- * is; par sits a quarter above it, so a sharp pick makes par and a sharper one
- * a birdie (in simulation, sharp winning picks are at or under par about half
- * the time; at the old par, the best score itself, about one in ten).
+ * The best score is the cheapest five that outscore the target; par sits a
+ * quarter above it, so a good pick makes par and a sharper one a birdie.
+ *
+ * Days before BTN_RULES_FROM kept the old rules (the series on the puzzle's
+ * dice decided it, and par was the best score), since their boards were
+ * scored that way.
  *
  * A day's puzzle (`d~2026-12-03`) is the same for everyone; practice puzzles
  * (`x~<letters/digits>`) are fresh ones.
@@ -32,15 +34,27 @@ export const BTN_PAR_MIN = 12;
 export const BTN_PAR_MAX = 30;
 /** Par is the best score plus this share of it (rounded): reachable for a good pick, beatable for a great one. */
 export const BTN_PAR_MARGIN = 0.25;
-/** The first day's puzzle with par above the best score; earlier days keep par at the best score (their boards were scored that way). */
-export const BTN_PAR_MARGIN_FROM = "2026-12-08";
+/**
+ * The first day's puzzle on today's rules (the better team wins; par above the
+ * best score), and every practice one. Earlier days keep the old rules.
+ */
+export const BTN_RULES_FROM = "2026-12-08";
+
+/** Whether a puzzle id is a day from before BTN_RULES_FROM (dice decided it; par was the best score). */
+function oldRules(id: string): boolean {
+  return id.startsWith("d~") && id.slice(2) < BTN_RULES_FROM;
+}
+
+/** Whether the better team score decides this puzzle (false only for days before BTN_RULES_FROM). */
+export const scoreDecides = (id: string) => !oldRules(id);
 
 /** Par for a puzzle whose cheapest winning team costs `best`. */
 export function parFor(best: number, id: string): number {
-  const day = id.startsWith("d~") ? id.slice(2) : null;
-  if (day && day < BTN_PAR_MARGIN_FROM) return best;
-  return best + Math.round(BTN_PAR_MARGIN * best);
+  return oldRules(id) ? best : best + Math.round(BTN_PAR_MARGIN * best);
 }
+
+/** How many dice rolls the box score may take to land on the decided winner (a near-even pair needs one or two). */
+const SERIES_ROLLS = 64;
 /** Players on the market and the target are in at least this many pools: known names. */
 export const BTN_MIN_POOLS = 4;
 
@@ -66,11 +80,37 @@ export const dailyBeatId = dailyPuzzleId;
 export const practiceBeatId = practicePuzzleId;
 export const isBeatId = isPuzzleId;
 
-/** The series these picks play against the target: the puzzle's own dice, whoever is playing. */
-export function beatSeries(puzzle: Pick<BeatPuzzle, "id" | "pool" | "target">, picks: PricedPlayer[]): SeriesResult {
-  return withSeed(`beat-the-number-${puzzle.id}:series`, () =>
+type PuzzleCore = Pick<BeatPuzzle, "id" | "pool" | "target" | "targetScore">;
+
+/** Whether these picks beat the target: a higher team score (on old-rules days, the series on the puzzle's dice). */
+function beatWins(puzzle: PuzzleCore, picks: PricedPlayer[]): boolean {
+  if (oldRules(puzzle.id)) return diceSeries(puzzle, picks).winner === "user";
+  return perfectScore(picks, puzzle.pool) > puzzle.targetScore;
+}
+
+/** The series on the puzzle's own dice, whoever is playing (what decided old-rules days). */
+function diceSeries(puzzle: PuzzleCore, picks: PricedPlayer[], roll = 0): SeriesResult {
+  return withSeed(`beat-the-number-${puzzle.id}:series${roll ? `:${roll}` : ""}`, () =>
     simulateSeries(perfectRoster(picks), puzzle.target, puzzle.pool),
   );
+}
+
+/**
+ * The best-of-7 these picks play against the target, for the box score. On
+ * today's rules it's the first of the puzzle's seeded rolls that the better
+ * team wins, so the series always agrees with the result; the same picks get
+ * the same series every time.
+ */
+export function beatSeries(puzzle: PuzzleCore, picks: PricedPlayer[]): SeriesResult {
+  const first = diceSeries(puzzle, picks);
+  if (oldRules(puzzle.id)) return first;
+  const want = beatWins(puzzle, picks) ? "user" : "cpu";
+  for (let roll = 0; roll < SERIES_ROLLS; roll++) {
+    const s = roll === 0 ? first : diceSeries(puzzle, picks, roll);
+    if (s.winner === want) return s;
+  }
+  // Practically unreachable (it needs 64 upsets in a row); the result still stands on the scores.
+  return first;
 }
 
 /**
@@ -79,10 +119,7 @@ export function beatSeries(puzzle: Pick<BeatPuzzle, "id" | "pool" | "target">, p
  * team kept is the strongest at that price. A rare team the skip passes over
  * can come in a stroke or two under it.
  */
-function findBest(
-  market: PricedPlayer[],
-  puzzle: Pick<BeatPuzzle, "id" | "pool" | "target">,
-): { cost: number; picks: PricedPlayer[] } | null {
+function findBest(market: PricedPlayer[], puzzle: PuzzleCore): { cost: number; picks: PricedPlayer[] } | null {
   const fives: { picks: PricedPlayer[]; cost: number; score: number }[] = [];
   const pick: PricedPlayer[] = [];
   const walk = (start: number) => {
@@ -98,11 +135,15 @@ function findBest(
   };
   walk(0);
   fives.sort((a, b) => a.cost - b.cost || b.score - a.score);
+  if (!oldRules(puzzle.id)) {
+    const f = fives.find((x) => x.score > puzzle.targetScore);
+    return f ? { cost: f.cost, picks: f.picks } : null;
+  }
   // On the same dice a team no stronger than one that lost loses too, so it isn't played.
   let lost = -Infinity;
   for (const f of fives) {
     if (f.score <= lost) continue;
-    if (beatSeries(puzzle, f.picks).winner === "user") return { cost: f.cost, picks: f.picks };
+    if (diceSeries(puzzle, f.picks).winner === "user") return { cost: f.cost, picks: f.picks };
     lost = f.score;
   }
   return null;
@@ -130,13 +171,12 @@ export function makeBeatPuzzle(id: string): BeatPuzzle {
     const target = lineup(
       players.slice(BTN_MARKET, BTN_MARKET + BTN_ROSTER).map((player) => ({ player, paid: 0, userBid: 0, cpuBid: 0 })),
     );
-    const base = { id, pool, target };
-    const found = findBest(market, base);
-    if (!found || found.cost < BTN_PAR_MIN || found.cost > BTN_PAR_MAX) continue;
     const targetScore = perfectScore(
       target.flatMap((e) => (e ? [{ player: e.player, price: 0 }] : [])),
       pool,
     );
+    const found = findBest(market, { id, pool, target, targetScore });
+    if (!found || found.cost < BTN_PAR_MIN || found.cost > BTN_PAR_MAX) continue;
     return {
       id,
       daily,
@@ -155,19 +195,19 @@ export function makeBeatPuzzle(id: string): BeatPuzzle {
 export interface BeatResult {
   won: boolean;
   cost: number;
-  /** Strokes over (+) or under (−) par; null when the series was lost. */
+  /** Strokes over (+) or under (−) par; null when the team wasn't better (lost). */
   toPar: number | null;
   series: SeriesResult;
 }
 
-/** Plays five picks (ids from the market) against the target. Null if they aren't five different market players. */
+/** Plays five picks (ids from the market) against the target: won if their team score is higher. Null if they aren't five different market players. */
 export function playBeat(puzzle: BeatPuzzle, ids: number[]): BeatResult | null {
   if (ids.length !== BTN_ROSTER || new Set(ids).size !== BTN_ROSTER) return null;
   const picks = ids.map((id) => puzzle.market.find((p) => p.player.id === id));
   if (picks.some((p) => !p)) return null;
   const chosen = picks as PricedPlayer[];
+  const won = beatWins(puzzle, chosen);
   const series = beatSeries(puzzle, chosen);
-  const won = series.winner === "user";
   const cost = costOf(chosen);
   return { won, cost, toPar: won ? cost - puzzle.par : null, series };
 }
