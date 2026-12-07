@@ -39,10 +39,21 @@ export function groupRules(mode: string | null | undefined): RuleStep[] | null {
     ];
   if (mode === "read-the-room")
     return [
-      ...LIST_STEPS,
       {
-        title: "The median bid wins",
-        text: "When the last list is in, players come up in pool order and each goes to the middle bid of those made (the lower middle one on an even count), at that price. A tie there goes to whoever has more money left.",
+        title: "Everyone gets the same pool",
+        text: `One shared pool, five players per GM, and $${STARTING_BUDGET} each.`,
+      },
+      {
+        title: "One player at a time, bids hidden",
+        text: "A player comes up and every GM bids on him, or passes, without seeing anyone else's bid.",
+      },
+      {
+        title: "The middle bid wins",
+        text: "The bids are lined up low to high and the one in the middle wins him, at that price (with an even count, the lower of the middle two). The highest bid doesn't win, and passes don't count. A tie at the middle goes to whoever has more money left.",
+      },
+      {
+        title: "See the room, then go again",
+        text: "Every bid is shown, with the middle one marked, before the next player comes up. Run out of money and you sit out the bidding; you fill your five with the players nobody takes, for free.",
       },
       ROUND_ROBIN,
     ];
@@ -53,8 +64,12 @@ export function groupRules(mode: string | null | undefined): RuleStep[] | null {
         text: `Two teams, 2v2, 3v4 or any split. Each team gets $${TAG_TEAM_BUDGET}, split evenly: two GMs get $${teamShares(2)[0]} each, four get $${teamShares(4)[0]}.`,
       },
       {
-        title: "Bid together",
-        text: "Players come up one at a time. Every GM bids from their own share, your team's bid is the total, and the higher total wins. Each GM pays what they put in.",
+        title: "Your bids add up",
+        text: "Players come up one at a time. Every GM bids from their own share, and your team's bid is your bids added together: you $6 and your teammate $4 is a $10 team bid. The higher team total wins, and each GM pays only what they put in.",
+      },
+      {
+        title: "See your team's bids",
+        text: "You see what your teammates have put in on the player up (CPU teammates bid the moment he comes up), but not the other team's bids until he's decided. Then every bid is shown.",
       },
       {
         title: "Talk it over",

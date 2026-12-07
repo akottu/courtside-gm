@@ -186,7 +186,7 @@ describe("online_lobby", { concurrency: false }, () => {
     assert.ok((await memberIds(json.id)).includes(player.id));
   });
 
-  test("Read the Room has its own lobby too: sealed lists, public, eight seats", async () => {
+  test("Read the Room has its own lobby too: one player at a time, public, eight seats", async () => {
     const player = await newSignedInPlayer();
     await openModes(player.id, "read-the-room");
     const res = await lobby({ mode: "read-the-room", join: true }, player);
@@ -196,7 +196,7 @@ describe("online_lobby", { concurrency: false }, () => {
     const row = await groupRow(json.id);
     assert.deepEqual(
       [row.mode, row.format, row.visibility, row.size],
-      ["read-the-room", "sealed", "public", ONLINE_GROUP_SIZE],
+      ["read-the-room", "rounds", "public", ONLINE_GROUP_SIZE],
     );
   });
 

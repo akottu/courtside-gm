@@ -14,6 +14,7 @@ import ChatPanel from "@/components/social/ChatPanel";
 import InviteByName from "@/components/social/InviteByName";
 import LiveClock from "@/components/play/LiveClock";
 import PlayerCard from "@/components/draft/PlayerCard";
+import TagTeamRosters from "@/components/group/TagTeamRosters";
 import SealedListForm from "@/components/draft/SealedListForm";
 import SiteHeader from "@/components/site/SiteHeader";
 import { useAuth } from "@/hooks/AuthContext";
@@ -185,7 +186,7 @@ function GroupPageInner({
 
   // All hooks must be called unconditionally (React rules of hooks)
   const effectiveUserId = user?.id ?? guestSession?.guestId ?? null;
-  const { match, members, myList, myBid, loading, error, refresh } = useGroup(
+  const { match, members, myList, myBid, roundBids, loading, error, refresh } = useGroup(
     params.id,
     user?.id ?? null,
     !user ? guestSession : null,
@@ -470,9 +471,10 @@ function GroupPageInner({
               {match.mode === "tag-team" ? (
                 <>
                   Two teams, one shared 5-man roster each. Every team gets ${TAG_TEAM_BUDGET}, split evenly between its
-                  GMs. Players come up one at a time: each GM bids from their own share, the team&rsquo;s bid is the
-                  total, and the higher total wins. Talk it over in your team&rsquo;s chat, then the teams play a
-                  best-of-7.
+                  GMs. Players come up one at a time: each GM bids from their own share, and your team&rsquo;s bid is
+                  your bids added together. The higher team total wins, and each GM pays only what they put in. You see
+                  your teammates&rsquo; bids as they go in; talk it over in your team&rsquo;s chat, then the teams play
+                  a best-of-7.
                 </>
               ) : (
                 <>One shared pool of {match.size * 5}. </>
@@ -485,7 +487,7 @@ function GroupPageInner({
                   ? `Players come up one at a time, with a ${LIVE_BID_SECONDS}-second clock on each, so stay on this page.`
                   : `Players come up one at a time, with a day for everyone to bid on each. Come back whenever.`}{" "}
               {match.mode === "read-the-room"
-                ? "Each player goes to the median bid, not the highest (the lower middle one on an even count); a tie there goes to whoever has more money left. "
+                ? "Everyone bids blind, and the middle bid wins, not the highest (the lower middle one on an even count); a tie there goes to whoever has more money left. Every bid is shown before the next player. "
                 : ""}
               {match.mode === "tag-team"
                 ? ""
@@ -757,6 +759,7 @@ function GroupPageInner({
         members={members}
         userId={effectiveUserId!}
         myBid={myBid && myBid.turn === groupTurn(match) ? myBid : null}
+        roundBids={roundBids.filter((b) => b.turn === groupTurn(match))}
         busy={busy}
         errorLine={errorLine}
         onBid={(passed, amount) => void act({ op: "bid", id: match.id, passed, amount })}
@@ -1200,53 +1203,59 @@ function GroupResultsView({
 
       <section>
         <h2 className="mb-3 text-center text-sm font-bold uppercase tracking-widest text-lime-400">Teams</h2>
-        <div className="grid gap-5 overflow-hidden sm:grid-cols-2">
-          {[...standings]
-            .sort((a, b) => (a.seat === me ? -1 : b.seat === me ? 1 : 0))
-            .map((s) => {
-              const bonuses = chemistryBonuses(s.roster, match.category);
-              const base =
-                s.roster.filter(Boolean).reduce((sum, e) => sum + e!.player.rating, 0) /
-                s.roster.filter(Boolean).length;
-              const final = teamStrength(s.roster) + chemistryBoost(s.roster, match.category);
-              const changed = Math.abs(final - base) > 0.05;
-              return (
-                <div key={s.seat}>
-                  <div className="mb-2 flex items-baseline justify-between pl-10">
-                    <p className="text-sm font-semibold uppercase tracking-wide text-neutral-400">
-                      {s.seat === me ? "Your team" : s.name}
-                      <span className="text-neutral-500"> — {base.toFixed(1)}</span>
-                      {changed && (
-                        <>
-                          <span className="text-neutral-600">
-                            {" "}
-                            <Icon name="arrow_forward" />{" "}
-                          </span>
-                          <span className={final > base ? "text-emerald-400" : "text-red-400"}>{final.toFixed(1)}</span>
-                        </>
+        {state.teams ? (
+          <TagTeamRosters state={state} me={me} champion={results.champion} />
+        ) : (
+          <div className="grid gap-5 overflow-hidden sm:grid-cols-2">
+            {[...standings]
+              .sort((a, b) => (a.seat === me ? -1 : b.seat === me ? 1 : 0))
+              .map((s) => {
+                const bonuses = chemistryBonuses(s.roster, match.category);
+                const base =
+                  s.roster.filter(Boolean).reduce((sum, e) => sum + e!.player.rating, 0) /
+                  s.roster.filter(Boolean).length;
+                const final = teamStrength(s.roster) + chemistryBoost(s.roster, match.category);
+                const changed = Math.abs(final - base) > 0.05;
+                return (
+                  <div key={s.seat}>
+                    <div className="mb-2 flex items-baseline justify-between pl-10">
+                      <p className="text-sm font-semibold uppercase tracking-wide text-neutral-400">
+                        {s.seat === me ? "Your team" : s.name}
+                        <span className="text-neutral-500"> — {base.toFixed(1)}</span>
+                        {changed && (
+                          <>
+                            <span className="text-neutral-600">
+                              {" "}
+                              <Icon name="arrow_forward" />{" "}
+                            </span>
+                            <span className={final > base ? "text-emerald-400" : "text-red-400"}>
+                              {final.toFixed(1)}
+                            </span>
+                          </>
+                        )}
+                      </p>
+                      <span className="font-mono text-xs text-neutral-500 pr-0.5">${s.budget} left</span>
+                    </div>
+                    <div className="flex flex-col gap-1.5">
+                      {s.roster.map((entry, i) =>
+                        entry ? (
+                          <PlayerCard
+                            key={i}
+                            player={entry.player}
+                            showRating
+                            yourBid={entry.paid}
+                            slotIndex={i}
+                            chemistryBonus={bonuses[i] || undefined}
+                            size="row"
+                          />
+                        ) : null,
                       )}
-                    </p>
-                    <span className="font-mono text-xs text-neutral-500 pr-0.5">${s.budget} left</span>
+                    </div>
                   </div>
-                  <div className="flex flex-col gap-1.5">
-                    {s.roster.map((entry, i) =>
-                      entry ? (
-                        <PlayerCard
-                          key={i}
-                          player={entry.player}
-                          showRating
-                          yourBid={entry.paid}
-                          slotIndex={i}
-                          chemistryBonus={bonuses[i] || undefined}
-                          size="row"
-                        />
-                      ) : null,
-                    )}
-                  </div>
-                </div>
-              );
-            })}
-        </div>
+                );
+              })}
+          </div>
+        )}
       </section>
 
       <DraftHistorySection state={state} me={me} />

@@ -47,11 +47,23 @@ export const DEV_NOTES: DevNote[] = [
         "The All-NBA, Hall of Fame and Legend CPUs watch how you bid as the draft goes: whether you've been paying up or lowballing, and whether on stars or on depth. They expect more of the same and plan around it, the Legend most of all.",
       ],
       [
+        "Read the Room, one player at a time",
+        "No more lists. Each player comes up on his own, everyone bids blind, and the middle bid wins him. Then every bid is shown, low to high with the middle one marked, before the next player comes up, so you can read the room as you go. Run out of money and you sit out the bidding instead of handing someone a free player; you fill your roster with the ones nobody takes.",
+      ],
+      [
+        "Tag Team: see your team's bid",
+        "You now see what your teammates have put in on the player up (a CPU partner bids the moment he comes up), and the running team total. After each player every bid from both teams is shown with the totals, and the results show each team's one roster with who chipped in what.",
+      ],
+      [
         "Ratings in the Modes tab's order",
         "Your profile's ratings by mode are grouped and ordered like the Modes tab and New game: Runs, Daily puzzles, Heads up, then Group.",
       ],
     ],
     fixed: [
+      [
+        "CPUs bidding more than it takes to win",
+        "A CPU could bid well past what you had left, paying for nothing. It now never bids more than $1 over the most you can bid, which wins outright (in group games, $1 over the richest GM still bidding).",
+      ],
       [
         "Mystery CPUs could tell who was coming up",
         "Most CPU levels in Mystery could read the real rating of a player still to come. They now know only what you would.",

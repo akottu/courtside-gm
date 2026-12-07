@@ -9,6 +9,7 @@ import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { resolveGroupRound, type GroupState } from "@/domain/pvp/groupDraft";
 import { withSeed } from "@/domain/rng";
+import { BOTS } from "@/domain/pvp/bots";
 import { errorOf, newSignedInPlayer, post, useLocalStack, type TestPlayer } from "../../helpers/localSupabase";
 import {
   groupRow,
@@ -110,6 +111,17 @@ describe("bid", { concurrency: true }, () => {
     const res = await POST(guestPost({ op: "bid", id: group.id, passed: false, amount: 3 }, guest));
     assert.equal(res.status, 200);
     assert.deepEqual(await roundBidsOf(group.id), [{ user_id: guest.guestId, turn: 0, passed: false, amount: 3 }]);
+  });
+
+  test("an Online bot at the table bids as soon as the GM has, so the player up is settled at once", async () => {
+    const bot = BOTS[0];
+    const group = await groupWith({ others: [{ id: bot.id, name: bot.name }], status: "active", format: "rounds" });
+    const res = await bid(group.id, { passed: false, amount: 4 }, group.host);
+    assert.equal(res.status, 200);
+    const h = (await groupRow(group.id)).state!.history[0];
+    assert.ok(h, "the first player was settled");
+    const botBid = h.bids.find((b) => b.seat === 1)!;
+    assert.equal(botBid.timedOut, undefined, "the bot bid; it didn't run out of time");
   });
 
   // ── Sad path: valid request, not allowed ────────────────────────────────────

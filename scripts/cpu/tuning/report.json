@@ -307,15 +307,15 @@
   },
   "read-the-room": {
     "rating": {
-      "rookie": 1321,
-      "pro": 1627,
-      "starter": 1660,
-      "all-star": 1594,
-      "superstar": 2014,
-      "hall-of-fame": 1885,
+      "rookie": 1033,
+      "pro": 1006,
+      "starter": 986,
+      "all-star": 1206,
+      "superstar": 1583,
+      "hall-of-fame": 1815,
       "legend": 2100
     },
-    "games": 40
+    "games": 240
   },
   "solo-gauntlet": {
     "rating": {

@@ -102,12 +102,13 @@ test("/sealed-list explains the group game and links to setting one up with frie
   await jp.context.close();
 });
 
-test("/read-the-room explains the median rule and links to setting one up with friends", async () => {
+test("/read-the-room explains that the middle bid wins, one player at a time, and links to setting one up with friends", async () => {
   const jp = await visitorOn(browser(), `/read-the-room?category=${POOL}`);
   await jp.page.getByRole("heading", { level: 1, name: "Read the Room" }).waitFor();
   const text = await textOf(jp, "main");
   assert.match(text, /Group game · \d+–\d+ GMs/i);
-  assert.match(text, /The median bid wins/);
+  assert.match(text, /One player at a time/);
+  assert.match(text, /The middle bid wins/);
   const setUp = jp.page.getByRole("link", { name: "Set up with friends" });
   assert.equal(await setUp.getAttribute("href"), "/play/new?vs=friend&mode=read-the-room");
   // A game against seven CPU GMs is saved, so a visitor is asked to sign in first.
@@ -119,12 +120,12 @@ test("/read-the-room explains the median rule and links to setting one up with f
   await jp.context.close();
 });
 
-test("/tag-team explains the shared budget and links to setting one up with friends", async () => {
+test("/tag-team explains that teammates' bids add up and links to setting one up with friends", async () => {
   const jp = await visitorOn(browser(), `/tag-team?category=${POOL}`);
   await jp.page.getByRole("heading", { level: 1, name: "Tag Team" }).waitFor();
   const text = await textOf(jp, "main");
   assert.match(text, /Group game · \d+–\d+ GMs/i);
-  assert.match(text, /Bid together/);
+  assert.match(text, /Your bids add up/);
   const setUp = jp.page.getByRole("link", { name: "Set up with friends" });
   assert.equal(await setUp.getAttribute("href"), "/play/new?vs=friend&mode=tag-team");
   // A game against seven CPU GMs is saved, so a visitor is asked to sign in first.

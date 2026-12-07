@@ -26,9 +26,20 @@ test("Sealed List's lists settle the draft by the highest bid, everyone plays ev
   assert.match(steps[0].text, new RegExp(`\\$${STARTING_BUDGET} each`));
 });
 
-test("Read the Room's step three is the median rule; Tag Team's steps carry the team budget", () => {
-  assert.equal(groupRules("read-the-room")?.[2].title, "The median bid wins");
-  assert.match(groupRules("tag-team")?.[0].text ?? "", new RegExp(`\\$${TAG_TEAM_BUDGET}`));
+test("Read the Room is one player at a time with the middle bid winning; Tag Team's steps carry the team budget and say bids add up", () => {
+  assert.deepEqual(
+    groupRules("read-the-room")?.map((s) => s.title),
+    [
+      "Everyone gets the same pool",
+      "One player at a time, bids hidden",
+      "The middle bid wins",
+      "See the room, then go again",
+      "Everyone plays everyone",
+    ],
+  );
+  const tag = groupRules("tag-team") ?? [];
+  assert.match(tag[0]?.text ?? "", new RegExp(`\\$${TAG_TEAM_BUDGET}`));
+  assert.equal(tag[1]?.title, "Your bids add up");
 });
 
 // ── Sad ──────────────────────────────────────────────────────────────

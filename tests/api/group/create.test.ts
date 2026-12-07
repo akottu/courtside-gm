@@ -107,12 +107,20 @@ describe("create", { concurrency: true }, () => {
     assert.ok(await seedOf(json.id), "a seed is stored for the draft");
   });
 
-  test("a player creates Read the Room for 3 GMs, its smallest size: sealed lists, waiting for players", async () => {
+  test("a player creates Read the Room for 3 GMs, its smallest size: one player at a time even when sealed lists are asked for, waiting for players", async () => {
     const player = await host();
-    const res = await create({ mode: "read-the-room", category: DEFAULT_POOL, size: 3, format: "rounds" }, player);
+    const res = await create({ mode: "read-the-room", category: DEFAULT_POOL, size: 3, format: "sealed" }, player);
     assert.equal(res.status, 200);
     const row = await groupRow(((await res.json()) as { id: string }).id);
-    assert.deepEqual([row.mode, row.format, row.size, row.status], ["read-the-room", "sealed", 3, "waiting"]);
+    assert.deepEqual([row.mode, row.format, row.size, row.status], ["read-the-room", "rounds", 3, "waiting"]);
+  });
+
+  test("Read the Room asked for live is live, one player at a time on the shot clock", async () => {
+    const player = await host();
+    const res = await create({ mode: "read-the-room", category: DEFAULT_POOL, size: 3, format: "live" }, player);
+    assert.equal(res.status, 200);
+    const row = await groupRow(((await res.json()) as { id: string }).id);
+    assert.deepEqual([row.mode, row.format], ["read-the-room", "live"]);
   });
 
   test("a host who doesn't play gets no seat, and the smallest size (2) is accepted", async () => {

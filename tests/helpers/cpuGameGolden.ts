@@ -73,11 +73,14 @@ export const cpuGames: Golden<{ seed: string; cat: string; policy: number }> = {
 // Dec 6 2026: CPU calibration. Every level plays one skill ladder (CPU_LADDER, in
 // place of each mode's tuned sharpness) with its own learned strategy per mode
 // (cpuStrategies), so every CPU bid here can change; all four parts move.
+// Dec 6 2026, later: the CPU never bids past one over what the other side can
+// bid (cpuActionFor, mostToWin): those bids only threw money away. Every part
+// moves where a CPU used to overshoot.
 export const CPU_GAME_DIGESTS = [
-  "f22a342c6b7efea2113f2d126f7c6d6fd1b7e5708f083cd22052631f986b53cf",
-  "c771a87ac2bc8c5ebb64a81c7fd228c2b0781884d0c387ac206783dcfdae76dd",
-  "02fb0a63e67309283a55970a2504460efaf8dd3545464a9392590667c56b7e8c",
-  "2df719256a6f26e6c04202f5be8460013d234f2b96afbafb046042cbbef4a0ef",
+  "02f51d8798ad3e67bbc0a3bd2e85a3f72b603e3564e162bc42086cf4aeb19c18",
+  "b67d8509600ca52fb567fd39a0f159b5fdb1b8f02aa79e7f9bdd69dc61935867",
+  "c49d1ad43f25a7384104b1ee92829cbfe0fc0475e8beded75604a57915c116d5",
+  "d44999a01d69247bb368587976de466b3a92ccd156b5f4dd5969b225e5598955",
 ];
 
 if (require.main === module) goldenMain(cpuGames, "games");

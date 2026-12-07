@@ -88,8 +88,25 @@ export async function POST(request: NextRequest) {
     if (listRow) myList = listRow.list;
   }
 
+  // Round by round: the guest's own bid on the player up and, in Tag Team, their teammates'.
+  let roundBids: { user_id: string; passed: boolean; amount: number }[] = [];
+  if (guestId && match.format !== "sealed" && match.state) {
+    const { data: seats } = await db.from("group_members").select("user_id, team").eq("match_id", matchId);
+    const myTeam = (seats ?? []).find((m) => m.user_id === guestId)?.team ?? null;
+    const visible = (seats ?? [])
+      .filter((m) => m.user_id === guestId || (myTeam !== null && m.team === myTeam))
+      .map((m) => m.user_id as string);
+    const { data: rows } = await db
+      .from("group_round_bids")
+      .select("user_id, passed, amount")
+      .eq("match_id", matchId)
+      .eq("turn", (match.state as { history: unknown[] }).history.length)
+      .in("user_id", visible);
+    roundBids = (rows ?? []) as typeof roundBids;
+  }
+
   return NextResponse.json(
-    { match, members: members ?? [], myList, ...(guestId ? { rejoinCode: rejoinCode(guestId) } : {}) },
+    { match, members: members ?? [], myList, roundBids, ...(guestId ? { rejoinCode: rejoinCode(guestId) } : {}) },
     {
       headers: NO_CACHE,
     },

@@ -104,7 +104,7 @@ Drafts for 2–8 players (Playoff Run, The Cut, Sealed List: `mode`), with guest
 | `group_matches` | The group: code, mode (`playoff-run`, `gauntlet`, `sealed-list` and `read-the-room`: always sealed format, finished by a round robin; Read the Room's median bid wins, 3 GMs at least; `tag-team`: two teams, one player at a time, finished by one series), format, pace, size, host, state, results, The Cut's rounds, deadlines | Members (via `is_group_member`), the host, anyone if public and `waiting`, anyone once `done` |
 | `group_members` | Seats: name, submitted, bid turn, misses, CPU flag, place, rating change, and in Tag Team the seat's team (0 or 1) | Whoever can read the group (members, the host, public lobbies, finished games); guests through the server |
 | `group_lists` | Sealed format: each player's bid list | The player |
-| `group_round_bids` | Rounds format: each player's bid per turn | The player |
+| `group_round_bids` | Rounds format: each player's bid per turn (Tag Team: the CPU teammates' bids go in when the player comes up) | The player and, in Tag Team, their teammates (`is_group_teammate`) |
 | `group_secrets` | The group's seed | Server |
 | `group_gauntlet_runs` | The Cut: each player's current run | Server |
 | `group_gauntlet_rounds` | The Cut: each finished round | Server |
@@ -173,6 +173,7 @@ Server writes (`src/server/franchiseServer.ts`, `/api/franchise`); everyone read
 | `find_by_code(code)` | Join code → waiting group or match | Everyone |
 | `is_group_member(match)` | Is the caller seated in this group? (used by policies) | Everyone (answers for the caller) |
 | `is_group_team_member(match, team)` | Is the caller on this team in this Tag Team group? (team chat policies) | Everyone (answers for the caller) |
+| `is_group_teammate(match, user)` | Is this user on the caller's team in this Tag Team group? (teammates read each other's round bids) | Everyone (answers for the caller) |
 | `send_friend_request`, `accept_friend_request`, `decline_friend_request`, `remove_friend` | Friendship changes, checked against the caller | Signed-in |
 | `get_friends(for_user)` | The caller's friends and requests (`for_user` is ignored) | Signed-in |
 | `award_coins_server(uid, amount)` | Add coins to a balance (refuses a negative amount) | Server |

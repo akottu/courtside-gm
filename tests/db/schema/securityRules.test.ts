@@ -38,6 +38,8 @@ describe("schema/securityRules", () => {
     "get_profile_by_username(text)": "01-profiles: public profile pages (/u/<username>)",
     "is_group_member(uuid)": "05-groups: the group policies call it (answers for the caller)",
     "is_group_team_member(uuid,smallint)": "05-groups: Tag Team's team chat policies call it (answers for the caller)",
+    "is_group_teammate(uuid,text)":
+      "05-groups: the round-bid policy calls it so Tag Team teammates see each other's bids (answers for the caller)",
     "peek_group(uuid)": "05-groups: a waiting group and its members, for the join screen",
     "peek_match(uuid)": "04-matches: a waiting match, for the join screen",
   };

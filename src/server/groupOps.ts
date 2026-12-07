@@ -34,8 +34,8 @@ import {
   missesToTakeover,
   type MatchFormat,
 } from "@/domain/pvp/pvp";
-import { DIFFICULTY_LABELS, generateCpuSealedList } from "@/domain/cpu/cpu";
-import { groupBrainBid } from "@/domain/cpu/groupBrain";
+import { DIFFICULTY_LABELS, generateCpuSealedList, isCpuSeatId } from "@/domain/cpu/cpu";
+import { cpuGroupAction } from "@/domain/cpu/groupBrain";
 import {
   DEFAULT_GAUNTLET_ROUND_HOURS,
   isGauntletRoundHours,
@@ -58,6 +58,7 @@ import {
   groupModeOf,
   type GroupMode,
   isSealedGroupMode,
+  groupFormatFor,
   type SealedGroupMode,
   groupSeedOf as seedOf,
   loadGroup as load,
@@ -67,11 +68,11 @@ import {
   type MemberRow,
 } from "./groupServer";
 import { withSeed } from "@/domain/rng";
-import { createTagTeamDraft, TAG_ONLINE_SIZE, TAG_TEAM_COUNT, teamCpuBid, validTeams } from "@/domain/pvp/tagTeam";
+import { createTagTeamDraft, TAG_ONLINE_SIZE, TAG_TEAM_COUNT, validTeams } from "@/domain/pvp/tagTeam";
 import { rateGroup, resolve } from "./groupPlayoffServer";
 import { playGroupFinish } from "@/domain/pvp/groupRoundRobin";
 import { ROSTER_SIZE } from "@/domain/types";
-import { onlineBots, type Bot } from "@/domain/pvp/bots";
+import { botOf, isBot, onlineBots, type Bot } from "@/domain/pvp/bots";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 /** The longest custom per-round deadline a group may set: a week. */
@@ -164,8 +165,24 @@ async function startDraft(db: SupabaseClient, match: GroupRow, members: MemberRo
         );
     return rounds ? startGroupRounds(draft) : draft;
   });
-  if (rounds)
-    return write(db, match, { status: "active", state, size: members.length, round_deadline: roundClock(match) });
+  if (rounds) {
+    // Before the state goes out, so the page that loads it finds them.
+    await lockCpuTeamBids(db, match.id, state);
+    const ok = await write(db, match, {
+      status: "active",
+      state,
+      size: members.length,
+      round_deadline: roundClock(match),
+    });
+    // A table of only bots and CPUs (an Online lobby the bots filled) plays itself out.
+    const auto = (seat: number) => {
+      const m = members.find((x) => x.user_id === state.seats[seat].userId);
+      return Boolean(m && (m.cpu || isBot(m.user_id)));
+    };
+    if (ok && groupOwing(state).length > 0 && groupOwing(state).every(auto) && members.some((m) => !m.cpu))
+      await resolveRoundIfReady(db, match.id, state.history.length, false);
+    return ok;
+  }
   // Sealed: a day to get lists in (a week in Online lobbies; minutes, for the old live sealed groups).
   const ms =
     match.pace === "live"
@@ -203,11 +220,14 @@ async function startDraft(db: SupabaseClient, match: GroupRow, members: MemberRo
 async function resolveRoundIfReady(db: SupabaseClient, id: string, firstTurn: number, timeUp: boolean): Promise<void> {
   let turn = firstTurn;
   let late = timeUp;
-  for (let i = 0; i < MAX_RETRIES + 40; i++) {
+  // Room for a whole draft of CPU and bot rounds, played one after another, plus lost races.
+  for (let i = 0; i < MAX_RETRIES + 120; i++) {
     const { match, members } = await load(db, id);
     const state = match.state;
     if (match.status !== "active" || !state || state.done || state.history.length !== turn) return;
     const cpuIds = new Set(members.filter((m) => m.cpu).map((m) => m.user_id));
+    // Online bots bid the moment a player comes up, at their own skill, rather than sit on each one for hours.
+    const autoIds = new Set(members.filter((m) => m.cpu || isBot(m.user_id)).map((m) => m.user_id));
     if (cpuIds.size === members.length) {
       // Nobody is left at the table: call it off rather than let the CPU play itself.
       await write(db, match, { status: "cancelled", round_deadline: null });
@@ -224,12 +244,10 @@ async function resolveRoundIfReady(db: SupabaseClient, id: string, firstTurn: nu
       const s = state.seats[seat];
       const b = (rows ?? []).find((r) => r.user_id === s.userId);
       if (b) actions[seat] = { passed: b.passed as boolean, amount: b.amount as number };
-      else if (cpuIds.has(s.userId) && player) {
-        // The CPU bids for a GM who went quiet (src/domain/cpu/groupBrain); in Tag Team, its share of the team's bid.
-        const tier = cpuDifficultyOf(s.userId);
-        actions[seat] = state.teams
-          ? teamCpuBid(state, seat, (view, team) => groupBrainBid(view, team, tier))
-          : groupBrainBid(state, seat, tier);
+      else if (autoIds.has(s.userId) && player) {
+        // The CPU bids for a GM who went quiet (src/domain/cpu/groupBrain): in Tag Team its share of the
+        // team's bid, in Read the Room for the middle.
+        actions[seat] = cpuGroupAction(state, seat, botOf(s.userId)?.skill ?? cpuDifficultyOf(s.userId));
       }
     }
     if (!late && groupOwing(state).some((seat) => !actions[seat])) return;
@@ -245,13 +263,37 @@ async function resolveRoundIfReady(db: SupabaseClient, id: string, firstTurn: nu
       }
       continue;
     }
+    // Tag Team: the CPU teammates' bids on the next player go in before it goes out, so the page that loads it finds them.
+    await lockCpuTeamBids(db, id, next);
     if (!(await write(db, match, { state: next, round_deadline: roundClock(match) }))) continue; // lost a race: retry
     // If only CPU-played seats owe the next player, play it straight away.
     const owingNext = groupOwing(next);
-    if (owingNext.length === 0 || !owingNext.every((seat) => cpuIds.has(next.seats[seat].userId))) return;
+    if (owingNext.length === 0 || !owingNext.every((seat) => autoIds.has(next.seats[seat].userId))) return;
     turn = next.history.length;
     late = false;
   }
+}
+
+/**
+ * Tag Team: the CPU GMs put their bids on the player up in as soon as he comes
+ * up, so their teammates see what the team has in before they bid. (Only real
+ * CPU seats: a person the CPU is covering for can still come back and bid.)
+ */
+async function lockCpuTeamBids(db: SupabaseClient, id: string, state: GroupState): Promise<void> {
+  if (!state.teams || state.done || !groupCurrentPlayer(state)) return;
+  const turn = state.history.length;
+  const rows = groupOwing(state)
+    .filter((seat) => isCpuSeatId(state.seats[seat].userId))
+    .map((seat) => {
+      const a = cpuGroupAction(state, seat, cpuDifficultyOf(state.seats[seat].userId));
+      return { match_id: id, user_id: state.seats[seat].userId, turn, passed: a.passed, amount: a.amount };
+    });
+  if (!rows.length) return;
+  const { error } = await db
+    .from("group_round_bids")
+    .upsert(rows, { onConflict: "match_id,user_id,turn", ignoreDuplicates: true });
+  // Not fatal: a CPU without a row bids when the player resolves, as before.
+  if (error) console.warn("[group] couldn't put the CPU teammates' bids in:", error.message);
 }
 
 /** Tag Team: the team a new GM takes, the one asked for if it's 0 or 1, else whichever has fewer. */
@@ -305,7 +347,7 @@ export async function handleGroup(
         .eq("visibility", "public")
         .eq("mode", mode)
         .eq("size", mode === "tag-team" ? TAG_ONLINE_SIZE : ONLINE_GROUP_SIZE)
-        .eq("format", mode === "gauntlet" || mode === "tag-team" ? "rounds" : "sealed")
+        .eq("format", groupFormatFor(mode, "rounds"))
         .order("created_at", { ascending: true })
         .limit(5);
       const ids = (open ?? []).map((r) => r.id as string);
@@ -388,13 +430,8 @@ export async function handleGroup(
           : null;
       const name = await displayName(db, userId);
       const visibility = body.visibility === "public" ? "public" : "private";
-      // Sealed List and Read the Room are only ever sealed lists.
-      // Tag Team is always one player at a time (teammates talk each one over).
-      const format = isSealedGroupMode(mode)
-        ? "sealed"
-        : mode === "tag-team" && formatOf(body) === "sealed"
-          ? "rounds"
-          : formatOf(body);
+      // Sealed List is only ever sealed lists; Read the Room and Tag Team are a player at a time.
+      const format = groupFormatFor(mode, formatOf(body));
       const pace = format === "live" ? "live" : "async";
       const hostPlays = body.hostPlays !== false; // default true
       // Checked once the request itself is known to be good.
@@ -829,8 +866,9 @@ export async function handleGroup(
     }
 
     // Sealed List (or Read the Room) against CPUs: you plus one CPU GM at each
-    // level, Rookie to Legend, every list handed in at once; the CPUs' lists go
-    // in at the start, so it plays out as soon as yours is in.
+    // level, Rookie to Legend. Sealed List: the CPUs' lists go in at the start,
+    // so it plays out as soon as yours is in. Read the Room: one player at a
+    // time, each settled as soon as you've bid.
     case "sealed_vs_cpus": {
       const size = CPU_TIER_IDS.length + 1;
       if (body.mode !== undefined && !isSealedGroupMode(body.mode)) throw new HttpError(400, "Unknown group mode.");
@@ -848,7 +886,7 @@ export async function handleGroup(
           category: picked ?? pools[Math.floor(Math.random() * pools.length)],
           size,
           visibility: "private",
-          format: "sealed",
+          format: groupFormatFor(sealedMode, "rounds"),
           hostPlays: true,
         },
         trusted || picked === null,
@@ -900,7 +938,7 @@ export async function openOnlineLobby(db: SupabaseClient, mode: GroupMode, hostI
       category: mode === "gauntlet" ? null : pools[Math.floor(Math.random() * pools.length)],
       size: mode === "tag-team" ? TAG_ONLINE_SIZE : ONLINE_GROUP_SIZE,
       visibility: "public",
-      format: mode === "gauntlet" || mode === "tag-team" ? "rounds" : "sealed",
+      format: groupFormatFor(mode, "rounds"),
       hostPlays: true,
       hours: ONLINE_GAUNTLET_ROUND_HOURS,
     },

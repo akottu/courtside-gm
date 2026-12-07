@@ -44,7 +44,7 @@ const MODES: [string, string, string][] = [
   [
     "Read the Room",
     "/read-the-room",
-    "A group game of sealed lists where the median bid wins each player, not the highest.",
+    "A group game, one player at a time, where the middle bid wins each player, not the highest.",
   ],
   [
     "Tag Team",

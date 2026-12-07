@@ -27,7 +27,9 @@ import {
  *
  * Read the Room (`rule: "median"`) changes who wins: the median of the bids
  * made (the lower middle one on an even count), paying that bid; a tie there
- * goes to whoever has the most money left, then the priority list.
+ * goes to whoever has the most money left, then the priority list. A GM with
+ * $0 left sits out: their forced $0 would drag the middle down and hand them
+ * players for nothing. They fill their roster from the free leftovers.
  *
  * Afterwards the teams are seeded by team rating into a playoff bracket (4
  * or 8 spots; top seeds get any byes) and every round is a 7-game series.
@@ -78,6 +80,8 @@ export interface GroupBid {
   dropped?: number;
   /** Round by round: their clock ran out, so they passed. */
   timedOut?: true;
+  /** Read the Room: out of money, so they sat this one out. */
+  broke?: true;
 }
 
 export interface GroupHistoryEntry {
@@ -372,10 +376,13 @@ function bidOnce(ctx: Ctx, bidFor: BidFor) {
   if (ctx.teams) return teamBidOnce(ctx, bidFor);
   const active = activeSeats(ctx);
   const player = ctx.queue.shift() as Player;
+  // In Read the Room a GM with $0 left sits out while anyone can still pay (a $0 there would be the middle bid).
+  const sitOut = ctx.median && active.some((seat) => ctx.seats[seat].budget > 0);
   const bids: GroupBid[] = active.map((seat) => {
     const budget = ctx.seats[seat].budget;
     // A GM with $0 left bids $0 on everything: they can't choose anything else.
-    if (budget <= 0) return { seat, passed: false, amount: 0 };
+    if (budget <= 0)
+      return sitOut ? { seat, passed: true, amount: 0, broke: true } : { seat, passed: false, amount: 0 };
     return bidFor(seat, player, budget);
   });
   const live = bids.filter((b) => !b.passed);
