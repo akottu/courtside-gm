@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Icon from "@/components/ui/Icon";
-import Modal from "@/components/ui/Modal";
+import ModeRulesModal from "./ModeRulesModal";
 import PoolPlayersSheet, { type TakenPlayers } from "@/components/draft/PoolPlayersSheet";
 import { modeRules } from "@/domain/modes/modeRules";
 import { modeInfo } from "@/components/home/modeInfo";
@@ -45,35 +45,7 @@ export default function GameInfoButtons({
           <Icon name="groups" /> Pool
         </button>
       )}
-      {open === "rules" && steps && (
-        <Modal labelledBy="mode-rules-h" onClose={() => setOpen(null)}>
-          <div className="flex max-h-[85vh] flex-col gap-4 overflow-y-auto rounded-2xl border border-neutral-800 bg-neutral-950 p-5">
-            <h2 id="mode-rules-h" className="text-lg font-extrabold text-white">
-              How {name} plays
-            </h2>
-            <ol className="flex flex-col gap-3">
-              {steps.map((s, i) => (
-                <li key={s.title} className="flex gap-3">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-neutral-800 text-xs font-black text-white">
-                    {i + 1}
-                  </span>
-                  <div>
-                    <p className="text-sm font-bold text-white">{s.title}</p>
-                    <p className="text-sm text-neutral-400">{s.text}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-            <button
-              type="button"
-              onClick={() => setOpen(null)}
-              className="min-h-11 rounded-xl border border-neutral-700 text-sm font-bold text-neutral-200 hover:bg-white/5"
-            >
-              Got it
-            </button>
-          </div>
-        </Modal>
-      )}
+      {open === "rules" && steps && <ModeRulesModal name={name} steps={steps} onClose={() => setOpen(null)} />}
       {open === "players" && poolId && (
         <PoolPlayersSheet poolId={poolId} locked={false} taken={taken} onClose={() => setOpen(null)} />
       )}

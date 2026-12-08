@@ -1,6 +1,9 @@
 "use client";
 
+import { useState } from "react";
 import Icon, { EmojiIcon } from "@/components/ui/Icon";
+import { modeRules } from "@/domain/modes/modeRules";
+import ModeRulesModal from "./ModeRulesModal";
 import { KIND_ORDER, modesFor, type ModeInfo, type Opponent } from "@/domain/modes/catalog";
 import { useLoadStandingsAhead } from "@/hooks/useModeStandings";
 
@@ -33,8 +36,9 @@ export default function NewGameModeList({
               <span className="text-sm font-extrabold text-white">{group.name}</span>
               <span className="text-xs text-neutral-500">{group.sub[opponent]}</span>
             </p>
-            {/* Side by side, every tile in a group is as tall as the tallest one; Standard spans the top. */}
-            <div className="grid gap-2 sm:auto-rows-fr sm:grid-cols-2">
+            {/* Two columns at every width (Standard spans the top, bigger); a tile is the mode's
+                icon, name and rating, and its ⓘ says how it plays. */}
+            <div className="grid grid-cols-2 gap-2">
               {inGroup.map((m) => (
                 <ModeTile
                   key={m.id}
@@ -64,7 +68,7 @@ function ModeTile({
   ahead,
   aside,
 }: {
-  /** Spans both columns (Standard, at the top of Heads up). */
+  /** Spans both columns and keeps its one-liner (Standard, at the top of Heads up). */
   wide?: boolean;
   mode: ModeInfo;
   on: boolean;
@@ -73,29 +77,58 @@ function ModeTile({
   ahead: (modeId: string) => void;
   aside?: React.ReactNode;
 }) {
+  const [info, setInfo] = useState(false);
+  const steps = modeRules(mode.id);
   return (
-    <button
-      role="radio"
-      aria-checked={on}
-      onClick={pick}
-      // Start loading its standings as the pointer arrives, so they're there on the tap.
-      onPointerEnter={() => ahead(mode.id)}
-      className={`flex min-h-[64px] min-w-0 items-start gap-3 rounded-xl border px-3 py-2.5 text-left transition ${wide ? "sm:col-span-2" : ""} ${
+    <div
+      className={`relative flex min-w-0 rounded-xl border transition ${wide ? "col-span-2" : ""} ${
         on ? "" : "border-neutral-800 bg-surface hover:border-neutral-600"
       }`}
       style={on ? { borderColor: mode.color, background: `${mode.color}1a` } : undefined}
     >
-      <EmojiIcon emoji={mode.emoji} className="mt-0.5 shrink-0 text-[20px]" style={{ color: mode.color }} />
-      <span className="flex min-w-0 flex-col gap-0.5">
-        <span className="flex items-center gap-1.5 text-[15px] font-extrabold text-white">
-          {mode.name}
-          {locked && <Icon name="lock" className="text-[15px] text-neutral-500" aria-label="Locked" />}
+      <button
+        role="radio"
+        aria-checked={on}
+        onClick={pick}
+        // Start loading its standings as the pointer arrives, so they're there on the tap.
+        onPointerEnter={() => ahead(mode.id)}
+        className={`flex min-w-0 flex-1 items-center gap-2 rounded-xl text-left ${
+          wide ? "min-h-[72px] gap-3 px-4 py-3" : "min-h-[52px] py-2 pl-2.5 pr-8"
+        }`}
+      >
+        <EmojiIcon
+          emoji={mode.emoji}
+          className={`shrink-0 ${wide ? "text-[26px]" : "text-[18px]"}`}
+          style={{ color: mode.color }}
+        />
+        <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+          <span
+            className={`flex min-w-0 items-center gap-1 font-extrabold leading-tight text-white ${
+              wide ? "text-lg" : "text-[13px]"
+            }`}
+          >
+            <span className={wide ? "" : "line-clamp-2"}>{mode.name}</span>
+            {locked && <Icon name="lock" className="shrink-0 text-[13px] text-neutral-500" aria-label="Locked" />}
+          </span>
+          {wide && <span className="text-xs leading-snug text-neutral-400">{mode.tagline}</span>}
         </span>
-        <span className="text-xs leading-snug text-neutral-400">{mode.tagline}</span>
-      </span>
-      {aside != null && (
-        <span className="ml-auto inline-flex shrink-0 items-center gap-2 self-center pl-1">{aside}</span>
+        {aside != null && (
+          <span className={`inline-flex shrink-0 items-center gap-1.5 ${wide ? "pl-1" : "text-xs"}`}>{aside}</span>
+        )}
+      </button>
+      {!wide && steps && (
+        <button
+          type="button"
+          onClick={() => setInfo(true)}
+          aria-label={`How ${mode.name} plays`}
+          className="absolute right-1 top-1 flex h-6 w-6 items-center justify-center rounded-full text-[14px] text-neutral-500 hover:bg-white/5 hover:text-white"
+        >
+          <Icon name="info" />
+        </button>
       )}
-    </button>
+      {info && steps && (
+        <ModeRulesModal name={mode.name} tagline={mode.tagline} steps={steps} onClose={() => setInfo(false)} />
+      )}
+    </div>
   );
 }
