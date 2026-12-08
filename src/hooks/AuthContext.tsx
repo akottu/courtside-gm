@@ -59,6 +59,14 @@ function avatarFromUser(user: User): string | null {
   return typeof candidate === "string" && candidate ? candidate : null;
 }
 
+/** Retries of the profile load after a network failure (1 s, 2 s, 4 s apart). */
+const PROFILE_RETRIES = 3;
+/** Shown instead of the browser's own wording ("TypeError: Load failed", "Failed to fetch"). */
+const OFFLINE_MESSAGE = "Couldn't reach Courtside GM. Check your connection and reload.";
+/** A request that never got an answer (no network, a phone waking the page), in any browser's words. */
+const isNetworkError = (message: string) =>
+  /load failed|failed to fetch|networkerror|network request failed/i.test(message);
+
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(isSupabaseConfigured);
   const [user, setUser] = useState<User | null>(null);
@@ -73,9 +81,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (!supabase) return;
 
     // Others see only a profile's public columns; the player's whole row comes from get_my_profile().
-    const { data, error: selectError } = await supabase.rpc("get_my_profile").maybeSingle();
+    // A phone waking a page often drops the first request ("Load failed"): try again before saying so.
+    let { data, error: selectError } = await supabase.rpc("get_my_profile").maybeSingle();
+    for (let attempt = 1; attempt <= PROFILE_RETRIES && selectError && isNetworkError(selectError.message); attempt++) {
+      await new Promise((r) => setTimeout(r, 1000 * 2 ** (attempt - 1)));
+      ({ data, error: selectError } = await supabase.rpc("get_my_profile").maybeSingle());
+    }
 
     if (data) {
+      setError(null);
       const p = data as Profile;
       // The DB trigger uses the full Google name ("Daniel G.") — fix it up
       // to the short GM name format if no username has been set yet.
@@ -100,7 +114,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return;
     }
     if (selectError) {
-      setError(selectError.message);
+      setError(isNetworkError(selectError.message) ? OFFLINE_MESSAGE : selectError.message);
       return;
     }
 
@@ -163,7 +177,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       })
       .catch((e: unknown) => {
         if (!active) return;
-        setError(e instanceof Error ? e.message : "Could not reach Supabase.");
+        setError(e instanceof Error && !isNetworkError(e.message) ? e.message : OFFLINE_MESSAGE);
         setLoading(false);
       });
 

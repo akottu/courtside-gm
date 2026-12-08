@@ -294,3 +294,33 @@ test("a cursor that isn't a time is refused (400)", async () => {
   const admin = await newAdmin();
   assert.deepEqual(await errorOf(await activity(admin, "before=yesterday")), { status: 400, error: "Bad cursor." });
 });
+
+test("a head-to-head game shows the mode its match was played in, not how it was saved", async () => {
+  const tag = uniqueTag();
+  const admin = await newAdmin(`Admin ${tag}`);
+  const person = await newPlayer(`Person ${tag}`);
+  const rival = await newPlayer(`Rival ${tag}`);
+  const at = +quietMoment();
+  const { admin: db } = useLocalStack();
+  const { error } = await db.from("matches").insert({
+    code: `T${tag}`.slice(0, 12).toUpperCase(),
+    category: "modern-day",
+    mode: "stock-market",
+    format: "rounds",
+    status: "done",
+    host_id: person.id,
+    host_name: `Person ${tag}`,
+    guest_id: rival.id,
+    guest_name: `Rival ${tag}`,
+    last_move_at: iso(at - 30_000),
+  });
+  assert.equal(error, null, error?.message);
+  const [game] = await addGames([
+    { user_id: person.id, played_at: iso(at), mode: "pvp_async", opponent_name: `Rival ${tag}` },
+  ]);
+
+  const { games } = await page(await activity(admin, `before=${iso(at + 1)}`));
+
+  assert.equal(games[0].id, game);
+  assert.equal(games[0].mode, "stock-market");
+});
