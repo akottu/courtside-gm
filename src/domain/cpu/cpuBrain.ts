@@ -159,6 +159,13 @@ export interface Strategy {
   guess: number;
   /** Luxury Tax: dollars past the soft cap it will reach for a player worth it. */
   reach?: number;
+  /**
+   * Who it pictures across the table before it has read them: how much they
+   * lean on stars (people lean hard: src/domain/cpu/people) and how much they
+   * pay overall. Unset: an even-handed bidder like itself.
+   */
+  oppStar?: number;
+  oppGreed?: number;
 }
 
 export const DEFAULT_STRATEGY: Strategy = { star: 0, pace: 0, greed: 1, plan: true, guess: 0.5 };
@@ -267,15 +274,25 @@ export function readOpponent(state: DraftState): OpponentRead {
  * it has read (paying more or less, more on stars or on depth) as far as its
  * style adapts and its read can be trusted.
  */
-export function opponentModel(read: OpponentRead, adapt: number, guess: number): Strategy {
+export function opponentModel(
+  read: OpponentRead,
+  adapt: number,
+  guess: number,
+  prior: Strategy = DEFAULT_STRATEGY,
+): Strategy {
   const w = Math.max(0, Math.min(1, read.weight * adapt));
-  if (w === 0) return { ...DEFAULT_STRATEGY, guess };
+  if (w === 0) return { ...prior, guess };
   return {
     ...DEFAULT_STRATEGY,
-    star: w * read.tilt,
-    greed: Math.exp(w * read.bias),
+    star: (1 - w) * prior.star + w * read.tilt,
+    greed: Math.exp((1 - w) * Math.log(prior.greed) + w * read.bias),
     guess: Math.sqrt((1 - w) * guess ** 2 + w * read.spread ** 2),
   };
+}
+
+/** The opponent a strategy pictures before reading them (its oppStar and oppGreed). */
+export function pictured(strat: Strategy): Strategy {
+  return { ...DEFAULT_STRATEGY, star: strat.oppStar ?? 0, greed: strat.oppGreed ?? 1, guess: strat.guess };
 }
 
 export function sharpnessOf(mode: BrainMode, tier: CpuTier): number {
@@ -562,7 +579,7 @@ function searchBid(
   samples: number,
   key: string,
   strat: Strategy,
-  model: Strategy = { ...DEFAULT_STRATEGY, guess: strat.guess },
+  model: Strategy = pictured(strat),
 ): BidAction {
   const theirs = opponentBids(s, samples, model.guess, model);
   const budget = s.cpuBudget;
@@ -689,8 +706,8 @@ export function brainBid(state: DraftState, difficulty?: CpuDifficulty): BidActi
   const moment = `${key}:${state.history.length}:${state.currentPlayer.id}`;
   const reads = adaptOf(tier) > 0 && !UNREAD_MODES.includes(mode);
   const model = reads
-    ? opponentModel(readOpponent(known), adaptOf(tier), strat.guess)
-    : { ...DEFAULT_STRATEGY, guess: strat.guess };
+    ? opponentModel(readOpponent(known), adaptOf(tier), strat.guess, pictured(strat))
+    : pictured(strat);
   const action = withSeed(moment, () =>
     skill.samples > 0
       ? searchBid(seen, skill.samples, moment, strat, model)

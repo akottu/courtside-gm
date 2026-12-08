@@ -33,6 +33,8 @@ import {
   type BidAction,
   type DraftState,
 } from "@/domain/draft/draft";
+import { peopleBid, recordedBidder, type RecordedDraft } from "./people";
+import type { Player } from "@/domain/types";
 import { GM_BUDGET, GM_POOL_SIZE } from "@/domain/modes/fullGm";
 import { createPackageDraft } from "@/domain/modes/packageDeal";
 import { drawPool, getPool } from "@/domain/players/pools";
@@ -71,10 +73,18 @@ const ARENA_POOLS = ["modern-day", "all-stars", "hall-of-fame", "espn-100", "fan
  * A player in the arena: a named tier (its sharpness comes from
  * src/domain/cpu/cpuTuning), or a test skill the tuner is trying out.
  */
-export type Contender = CpuTier | { skill: Skill; name: string; strategy?: Strategy; adapt?: number };
+export type Contender =
+  | CpuTier
+  | { skill: Skill; name: string; strategy?: Strategy; adapt?: number }
+  /** A scripted bidder (src/domain/cpu/people: how people bid); anything else it does, it does as a Starter. */
+  | { name: string; bidder: (view: DraftState) => BidAction };
+
+/** People, as they bid against the CPU (src/domain/cpu/people). */
+export const PEOPLE: Contender = { name: "people", bidder: peopleBid };
 
 function play<T>(who: Contender, fn: (tier: CpuTier) => T): T {
   if (typeof who === "string") return fn(who);
+  if ("bidder" in who) return fn("starter");
   setTestSkill(who.skill);
   setTestStrategy(who.strategy ?? null);
   // A test player reads its opponent as much as it's told to (not at all unless told).
@@ -92,6 +102,7 @@ function play<T>(who: Contender, fn: (tier: CpuTier) => T): T {
 /** The move for one side of the draft. */
 function actionFor(state: DraftState, side: "user" | "cpu", who: Contender): BidAction {
   const view = side === "cpu" ? state : flipPerspective(state);
+  if (typeof who !== "string" && "bidder" in who) return who.bidder(view);
   return play(who, (tier) => cpuActionFor({ ...view, difficulty: tier }, tier));
 }
 
@@ -226,6 +237,31 @@ function buyHints(s: DraftState, a: Contender, b: Contender): DraftState {
     ),
   );
   return next;
+}
+
+/**
+ * A real person's draft replayed against `cpu`: the same players in the same
+ * order, the person bidding what they actually bid (src/domain/cpu/people
+ * recordedBidder) as the "user" side. Null when a player in it is no longer
+ * in its pool.
+ */
+export function replayDraft(rec: RecordedDraft, cpu: Contender, seed: string): DraftState | null {
+  const byId = new Map(getPool(rec.category).map((p) => [p.id, p]));
+  const pool = rec.order.map((id) => byId.get(id));
+  if (pool.some((p) => !p)) return null;
+  const person: Contender = { name: "recorded", bidder: recordedBidder(rec) };
+  return withSeed(seed, () => {
+    let s: DraftState = {
+      ...createModeDraft({ category: rec.category, difficulty: "starter", mode: "standard", pool: pool as Player[] }),
+      humans: [],
+    };
+    for (let guard = 0; guard < 400 && s.phase !== "done"; guard++) {
+      if (s.phase === "bidding") s = resolveRound(s, actionFor(s, "user", person), actionFor(s, "cpu", cpu));
+      s = settle(s);
+      if (s.phase === "placing") break;
+    }
+    return s;
+  });
 }
 
 /** The finished draft from one duel (for looking into what happened, and the bots' games). */
