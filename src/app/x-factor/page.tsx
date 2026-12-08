@@ -1,6 +1,6 @@
 "use client";
 
-import Icon, { IconText } from "@/components/ui/Icon";
+import { IconText } from "@/components/ui/Icon";
 import { PoolLabel } from "@/components/ui/TeamBadge";
 import { Suspense, useEffect, useMemo, useRef } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -71,12 +71,6 @@ function XFactorInner() {
       </CenteredMessage>
     );
 
-  const banner = (
-    <div className="rounded-xl border border-amber-400/20 bg-amber-400/5 text-amber-200 px-4 py-2.5 text-center text-xs ">
-      <Icon name="star_shine" /> Every player has a trait that may fire each game. Green helps, red hurts.
-    </div>
-  );
-
   if (!done || !series) {
     return (
       <XFactorProvider value={draft.xfactor}>
@@ -91,7 +85,6 @@ function XFactorInner() {
           onBid={bid}
           onPass={pass}
           onPlace={place}
-          top={banner}
         />
       </XFactorProvider>
     );
@@ -112,7 +105,6 @@ function XFactorInner() {
         resultText={
           won ? `YOU WIN ${series.userWins}-${series.cpuWins}!` : `CPU WINS ${series.cpuWins}-${series.userWins}`
         }
-        status={banner}
         save={
           <ModeSaveIndicator
             modeWeek={modeWeek}

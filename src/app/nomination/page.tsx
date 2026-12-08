@@ -2,7 +2,6 @@
 
 import { IconText } from "@/components/ui/Icon";
 import { PoolLabel } from "@/components/ui/TeamBadge";
-import Icon from "@/components/ui/Icon";
 import { Suspense, useEffect, useMemo, useRef } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { parseDifficulty, type CpuDifficulty } from "@/domain/cpu/cpu";
@@ -82,13 +81,6 @@ function NominationInner() {
     );
   }
 
-  const banner = (
-    <div className="rounded-xl border border-amber-400/20 bg-amber-400/5 text-amber-200 px-4 py-2.5 text-center text-xs ">
-      <Icon name="my_location" /> You and the CPU take turns picking who goes up for bid. Unsold players wait until the
-      rest have gone up.
-    </div>
-  );
-
   if (!done || !series) {
     return (
       <DraftBoard
@@ -103,7 +95,6 @@ function NominationInner() {
         onPass={pass}
         onPlace={place}
         onNominate={nominate}
-        top={banner}
       />
     );
   }
@@ -123,7 +114,6 @@ function NominationInner() {
       resultText={
         won ? `YOU WIN ${series.userWins}-${series.cpuWins}!` : `CPU WINS ${series.cpuWins}-${series.userWins}`
       }
-      status={banner}
       save={
         <ModeSaveIndicator
           modeWeek={modeWeek}

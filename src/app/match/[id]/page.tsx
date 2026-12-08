@@ -24,7 +24,6 @@ import ChemistryOffNote from "@/components/draft/ChemistryOffNote";
 import FallingMatchClock from "@/components/draft/FallingMatchClock";
 import UpNext from "@/components/draft/UpNext";
 import LuxuryTaxMeter from "@/components/draft/LuxuryTaxMeter";
-import OneManShowBanner from "@/components/draft/OneManShowBanner";
 import SnakePicker from "@/components/draft/SnakePicker";
 import { oneManNote } from "@/components/draft/oneManNote";
 import StealStatus from "@/components/draft/StealStatus";
@@ -712,7 +711,6 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                   {/* Open Book: both GMs see every player still to come, in order. */}
                   {matchMode(match) === "open-book" && <UpNext draft={s} />}
                   {matchMode(match) === "luxury-tax" && <LuxuryTaxMeter draft={s} opponent={opp} />}
-                  {matchMode(match) === "one-man-show" && <OneManShowBanner draft={s} opponent={opp} />}
                   {s.war ? (
                     // Bidding War: raise $1 or drop out on your turn, on the server's clock.
                     <BiddingWarPanel

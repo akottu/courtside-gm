@@ -7,7 +7,6 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { parseDifficulty, type CpuDifficulty } from "@/domain/cpu/cpu";
 import DraftBoard from "@/components/draft/DraftBoard";
 import ModeResults, { ResultActions } from "@/components/draft/ModeResults";
-import OneManShowBanner from "@/components/draft/OneManShowBanner";
 import { rerunUrl, useGameOrigin } from "@/hooks/gameOrigin";
 import ModeSaveIndicator from "@/components/results/ModeSaveIndicator";
 import { createModeDraft, rulesOf } from "@/domain/draft/draft";
@@ -85,8 +84,6 @@ function OneManShowInner() {
     );
   }
 
-  const banner = <OneManShowBanner draft={draft} />;
-
   if (!done || !series) {
     return (
       <DraftBoard
@@ -100,7 +97,6 @@ function OneManShowInner() {
         onBid={bid}
         onPass={pass}
         onPlace={place}
-        top={banner}
         modeId="one-man-show"
       />
     );
@@ -121,7 +117,6 @@ function OneManShowInner() {
       resultText={
         won ? `YOU WIN ${series.userWins}-${series.cpuWins}!` : `CPU WINS ${series.cpuWins}-${series.userWins}`
       }
-      status={banner}
       save={
         <ModeSaveIndicator
           modeWeek={modeWeek}
