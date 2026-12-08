@@ -21,9 +21,8 @@ import { useModeWeekRun } from "@/hooks/useModeOfTheWeek";
 import PageSkeleton from "@/components/ui/PageSkeleton";
 import NewGamePerUrl from "@/components/draft/NewGamePerUrl";
 import CenteredMessage from "@/components/ui/CenteredMessage";
-import MarketTicker from "@/components/draft/MarketTicker";
 import MarketQuote from "@/components/draft/MarketQuote";
-import MarketBoard from "@/components/draft/MarketBoard";
+import MarketMoves from "@/components/draft/MarketMoves";
 import { withMarket } from "@/domain/modes/stockMarket";
 
 const DEFAULT_DIFFICULTY: CpuDifficulty = "starter";
@@ -86,8 +85,6 @@ function StockMarketInner() {
     );
   }
 
-  const ticker = <MarketTicker draft={draft} />;
-
   if (!done || !series) {
     return (
       <DraftBoard
@@ -101,9 +98,8 @@ function StockMarketInner() {
         onBid={bid}
         onPass={pass}
         onPlace={place}
-        top={ticker}
         belowCard={draft.currentPlayer && <MarketQuote draft={draft} player={draft.currentPlayer} />}
-        belowPad={<MarketBoard draft={draft} />}
+        belowPad={<MarketMoves draft={draft} />}
       />
     );
   }
@@ -123,7 +119,7 @@ function StockMarketInner() {
       resultText={
         won ? `YOU WIN ${series.userWins}-${series.cpuWins}!` : `CPU WINS ${series.cpuWins}-${series.userWins}`
       }
-      status={ticker}
+      status={<MarketMoves draft={draft} />}
       save={
         <ModeSaveIndicator
           modeWeek={modeWeek}
