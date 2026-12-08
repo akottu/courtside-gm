@@ -71,6 +71,13 @@ export const jerseyNumber = (p: { number: number; doubleZero?: boolean }): strin
 /** What a card shows for when he played: his season ("2009"), or his era for a player without one. */
 export const eraLabel = (p: Pick<Player, "era" | "season">): string => (p.season ? String(p.season) : p.era);
 
+/**
+ * The line under a player's name on a card or roster row: positions, his
+ * season (or era), and the team he's wearing ("PG · 1998 · Trail Blazers").
+ */
+export const playerLine = (p: Pick<Player, "positions" | "era" | "season" | "teams">): string =>
+  [p.positions.join("/"), eraLabel(p), p.teams[0]].filter(Boolean).join(" · ");
+
 /** Convert a PoolEntry to a Player (for draft, simulation, chemistry). */
 export function poolEntryToPlayer(entry: PoolEntry): Player {
   return {

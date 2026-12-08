@@ -1,5 +1,6 @@
 "use client";
 
+import { playerLine } from "@/domain/types";
 import Icon from "@/components/ui/Icon";
 import { tierText } from "@/components/ui/tierStyle";
 import { BTN_ROSTER, scoreDecides, type BeatPuzzle } from "@/domain/modes/beatTheNumber";
@@ -78,9 +79,7 @@ export default function BeatNumberBoard({
                     {player.name}
                     {on && <Icon name="check" className="text-rose-300" />}
                   </span>
-                  <span className="truncate text-xs text-neutral-400">
-                    {player.positions.join("/")} · {player.teams[0] ?? ""} · {player.era}
-                  </span>
+                  <span className="truncate text-xs text-neutral-400">{playerLine(player)}</span>
                 </span>
                 <span className="text-lg font-black tabular-nums text-brand-300">${price}</span>
               </button>

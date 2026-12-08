@@ -1,6 +1,6 @@
 import PlayerSilhouette from "@/components/ui/PlayerSilhouette";
 import { tierText } from "@/components/ui/tierStyle";
-import { eraLabel, jerseyNumber, type Player } from "@/domain/types";
+import { playerLine, jerseyNumber, type Player } from "@/domain/types";
 
 interface Props {
   player: Player;
@@ -31,9 +31,7 @@ export default function HlPlayerCard({ player, revealed, verdict = null, label }
         <p className="text-lg font-extrabold text-white sm:text-2xl" style={{ textWrap: "balance" }}>
           {player.name}
         </p>
-        <p className="mt-0.5 text-xs text-neutral-400 sm:text-sm">
-          {player.positions.join("/")} · {player.teams[0] ?? ""} · {eraLabel(player)}
-        </p>
+        <p className="mt-0.5 text-xs text-neutral-400 sm:text-sm">{playerLine(player)}</p>
       </div>
       <p className="order-1 hidden text-2xs font-bold uppercase tracking-[0.16em] text-neutral-500 sm:block">{label}</p>
       <p

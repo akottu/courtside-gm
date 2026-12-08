@@ -4,7 +4,7 @@ import TraitChip from "@/components/ui/TraitChip";
 import { penaltyForSlot } from "@/domain/draft/positionPenalty";
 import { teamAbbrev, countryCode } from "@/domain/draft/chemistry";
 import TierRating from "@/components/ui/TierRating";
-import { ROSTER_POSITIONS, jerseyNumber } from "@/domain/types";
+import { ROSTER_POSITIONS, jerseyNumber, playerLine } from "@/domain/types";
 import type { RosterEntry } from "@/domain/types";
 
 interface RosterSlotProps {
@@ -106,7 +106,7 @@ export default function RosterSlot({
             )}
           </div>
           <div className="flex items-center justify-between gap-2">
-            <p className="min-w-0 truncate text-xs text-neutral-400">{entry.player.positions.join("/")}</p>
+            <p className="min-w-0 truncate text-xs text-neutral-400">{playerLine(entry.player)}</p>
             <div className="flex shrink-0 items-center gap-1.5">
               {!noPrice && <span className="w-7 text-right font-mono text-xs text-brand-400">${entry.paid}</span>}
               {showRating ? (

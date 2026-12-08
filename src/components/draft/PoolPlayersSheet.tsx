@@ -6,7 +6,7 @@ import { useEffect, useMemo } from "react";
 import { getPool } from "@/domain/players/pools";
 import { getPoolCondition, getPoolCost, poolDisplayInfo } from "@/domain/progression/poolUnlocks";
 import TierRating from "@/components/ui/TierRating";
-import { eraLabel, type Player } from "@/domain/types";
+import { playerLine, type Player } from "@/domain/types";
 
 /** Who took a player in the draft on screen, and for how much. */
 export interface TakenPlayer {
@@ -128,9 +128,7 @@ export default function PoolPlayersSheet({
                 <span className="w-5 shrink-0 text-right font-mono text-3xs text-neutral-600">{i + 1}</span>
                 <div className={`min-w-0 flex-1 ${took && !took.mine ? "opacity-50" : ""}`}>
                   <p className="truncate text-sm font-semibold text-neutral-100">{p.name}</p>
-                  <p className="truncate text-2xs text-neutral-500">
-                    {p.positions.join("/")} · {p.teams[0]} · {eraLabel(p)}
-                  </p>
+                  <p className="truncate text-2xs text-neutral-500">{playerLine(p)}</p>
                 </div>
                 {took && (
                   <span
