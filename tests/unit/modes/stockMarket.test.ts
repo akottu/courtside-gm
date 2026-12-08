@@ -13,6 +13,7 @@ import {
   MARKET_MOVE_MAX,
   MARKET_MOVE_MIN,
   MARKET_TREND_HIT,
+  ratingByRound,
   ratingPath,
   withMarket,
 } from "@/domain/modes/stockMarket";
@@ -133,4 +134,27 @@ test("a draft without a market is left alone", () => {
   assert.equal(marketAfterSale(plain), plain);
   assert.equal(marketView(plain), plain);
   assert.deepEqual(ratingPath(plain, plain.pool[0].id), []);
+});
+
+test("a player's rating by round has a point for every sale, carrying it forward when he didn't move", () => {
+  let s = marketDraft("sm-rounds");
+  // Two sales (only how many there have been matters to the market).
+  const sold = (n: number) => Array(n).fill({}) as DraftState["history"];
+  s = withSeed("sm-rounds-1", () => marketAfterSale({ ...s, history: sold(1) }));
+  s = withSeed("sm-rounds-2", () => marketAfterSale({ ...s, history: sold(2) }));
+  const sales = new Set(s.market!.ticks.map((t) => t.sale)).size;
+  assert.equal(sales, 2);
+  for (const p of s.pool) {
+    const path = ratingByRound(s, p.id);
+    assert.equal(path.length, sales + 1);
+    assert.equal(path[0], s.market!.open[p.id]);
+    assert.equal(path.at(-1), p.rating);
+  }
+});
+
+test("rating by round is empty without a market", () => {
+  const plain = withSeed("sm-rounds-plain", () =>
+    createModeDraft({ category: "hall-of-fame", pool: drawPool("hall-of-fame"), difficulty: "starter" }),
+  );
+  assert.deepEqual(ratingByRound(plain, plain.pool[0].id), []);
 });

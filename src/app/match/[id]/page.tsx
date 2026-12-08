@@ -28,9 +28,9 @@ import SnakePicker from "@/components/draft/SnakePicker";
 import CutChoosePanel from "@/components/draft/CutChoosePanel";
 import { oneManNote } from "@/components/draft/oneManNote";
 import { marketNote } from "@/components/draft/marketNote";
-import MarketTicker from "@/components/draft/MarketTicker";
 import MarketQuote from "@/components/draft/MarketQuote";
-import MarketBoard from "@/components/draft/MarketBoard";
+import MarketMoves from "@/components/draft/MarketMoves";
+import MarketTicker from "@/components/draft/MarketTicker";
 import StealStatus from "@/components/draft/StealStatus";
 import MulliganStatus from "@/components/draft/MulliganStatus";
 import MulliganOfferPanel from "@/components/draft/MulliganOfferPanel";
@@ -900,7 +900,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                 </>
               )}
 
-              {s.market && <MarketBoard draft={s} />}
+              {s.market && <MarketMoves draft={s} opponent={opp} />}
 
               {errorLine}
 
@@ -1040,6 +1040,7 @@ function FinishedMatch({
                 <RatingLine label={`${gameMode(mode).name} rating`} change={change} after={view.myRatingAfter} />
               )}
             </div>
+            {shown.market && <MarketMoves draft={shown} opponent={opp} />}
             {mode === "full-gm" && <FullGmFrontOffice draft={s} opponent={opp} />}
           </div>
         }

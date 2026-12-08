@@ -143,6 +143,23 @@ export function ratingPath(state: Pick<DraftState, "market">, playerId: number):
   return [m.open[playerId], ...m.ticks.filter((t) => t.playerId === playerId).map((t) => t.rating)];
 }
 
+/**
+ * A player's rating after every sale so far (the open first): one point per
+ * sale, whether he moved or not, so every player's line shares the same rounds.
+ */
+export function ratingByRound(state: Pick<DraftState, "market">, playerId: number): number[] {
+  const m = state.market;
+  if (!m) return [];
+  const sales = Array.from(new Set(m.ticks.map((t) => t.sale))).sort((a, b) => a - b);
+  let rating = m.open[playerId];
+  const path = [rating];
+  for (const sale of sales) {
+    for (const t of m.ticks) if (t.sale === sale && t.playerId === playerId) rating = t.rating;
+    path.push(rating);
+  }
+  return path;
+}
+
 /** What `side` paid-for player's rating was when bought (from the history), or null. */
 export function boughtAt(state: Pick<DraftState, "history">, side: Side, playerId: number): number | null {
   for (let i = state.history.length - 1; i >= 0; i--) {
