@@ -1,4 +1,5 @@
 import "server-only";
+import { tagging } from "@/domain/modes/franchiseTag";
 import { gameCoins } from "@/domain/progression/coins";
 import { isUuid } from "@/domain/ids";
 import { FRIEND_HREF } from "@/domain/modes/catalog";
@@ -467,8 +468,8 @@ async function playCpuSeats(db: SupabaseClient, id: string): Promise<void> {
       if (pid === null) return;
       const patch = nominatePatch(m, uid as string, pid);
       if (!(await writeMatch(db, m, patch))) continue;
-      if (s.snake || s.cut) {
-        // Snake Draft, You Cut I Choose: the nomination was the whole move.
+      if (s.snake || s.cut || tagging(s)) {
+        // Snake Draft, You Cut I Choose, Franchise Tag's tags: the nomination was the whole move.
         await finishMatch(db, m, patch);
         tellOpponent(m, uid);
         continue;
@@ -549,7 +550,10 @@ async function playCpuSeats(db: SupabaseClient, id: string): Promise<void> {
 }
 
 /** A player moved: they're back in charge of their seat and their miss count clears. */
-/** Snake Draft (a pick) and You Cut I Choose (a player into Team A, or the choice): the whole move, no bids. */
+/**
+ * Snake Draft (a pick), You Cut I Choose (a player into Team A, or the choice)
+ * and Franchise Tag (a tag): the whole move, no bids.
+ */
 async function snakePick(db: SupabaseClient, first: MatchRow, userId: string, playerId: number): Promise<{ ok: true }> {
   let match = first;
   for (let i = 0; i < MAX_RETRIES; i++) {
@@ -871,7 +875,9 @@ export async function handleMatch(
 
     case "nominate": {
       const first = await loadMatch(db, body.id);
-      if (first.state?.snake || first.state?.cut) return snakePick(db, first, userId, Number(body.playerId));
+      // Snake Draft, You Cut I Choose, Franchise Tag's tags: the nomination is the whole move, with no bid.
+      if (first.state?.snake || first.state?.cut || (first.state && tagging(first.state)))
+        return snakePick(db, first, userId, Number(body.playerId));
       // Nomination: put a player up for bid and bid on them, in one move.
       const action: BidAction = body.passed ? { passed: true } : { passed: false, amount: bidAmountOf(body.amount) };
       let turn = 0;

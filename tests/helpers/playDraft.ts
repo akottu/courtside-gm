@@ -44,6 +44,8 @@ export interface PlayedGame {
   steals: number;
   /** Mulligan: mulligans called. */
   mulligans: number;
+  /** Franchise Tag: players tagged. */
+  tags: number;
   /** You Cut, I Choose: splits locked in and teams taken. */
   cuts: number;
   chosen: number;
@@ -74,6 +76,7 @@ export async function playToResult(jp: JourneyPage, label: string): Promise<Play
   const nominationHelp = page.getByText("Pick who goes up for bid next", { exact: false });
   const snakeHelp = page.getByText(/^Tap a player and he.s yours/);
   const snakeBoard = page.getByRole("group", { name: "Players on the board" });
+  const tagHelp = page.getByText("Tag one player, in secret");
   const lockIn = page.getByRole("button", { name: "Lock in my list" });
   const skip = page.getByRole("button", { name: "Skip to the result" });
   const positionHint = page.getByRole("button", { name: /^position/i });
@@ -97,6 +100,7 @@ export async function playToResult(jp: JourneyPage, label: string): Promise<Play
     sealedListLockedIn: false,
     steals: 0,
     mulligans: 0,
+    tags: 0,
     cuts: 0,
     chosen: 0,
     raises: 0,
@@ -109,6 +113,7 @@ export async function playToResult(jp: JourneyPage, label: string): Promise<Play
     .or(grabButton)
     .or(nominationHelp)
     .or(snakeHelp)
+    .or(tagHelp)
     .or(lockIn)
     .or(skip)
     .or(stealButton)
@@ -166,6 +171,14 @@ export async function playToResult(jp: JourneyPage, label: string): Promise<Play
       await picker.getByRole("button").first().click();
       await nominationHelp.waitFor({ state: "hidden", timeout: 10_000 });
       played.nominations++;
+      continue;
+    }
+
+    if (await visible(tagHelp)) {
+      // Franchise Tag: tag the best player on the board (listed best first).
+      await snakeBoard.getByRole("button").first().click();
+      played.tags++;
+      await tagHelp.waitFor({ state: "hidden", timeout: 10_000 });
       continue;
     }
 

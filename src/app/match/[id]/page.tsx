@@ -26,6 +26,9 @@ import UpNext from "@/components/draft/UpNext";
 import LuxuryTaxMeter from "@/components/draft/LuxuryTaxMeter";
 import SnakePicker from "@/components/draft/SnakePicker";
 import CutChoosePanel from "@/components/draft/CutChoosePanel";
+import TagPicker from "@/components/draft/TagPicker";
+import TagStatus from "@/components/draft/TagStatus";
+import { tagging } from "@/domain/modes/franchiseTag";
 import { oneManNote } from "@/components/draft/oneManNote";
 import { marketNote } from "@/components/draft/marketNote";
 import MarketQuote from "@/components/draft/MarketQuote";
@@ -495,6 +498,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
           {s.steal && <StealStatus draft={s} opponent={opp} />}
           {s.mulligan && <MulliganStatus draft={s} opponent={opp} />}
           {s.market && <MarketTicker draft={s} />}
+          {s.tags && <TagStatus draft={s} opponent={opp} />}
           <ChemistryOffNote category={s.category} />
           <div className="grid grid-cols-1 gap-6 md:grid-cols-[1fr_minmax(0,320px)_1fr]">
             {/* Mobile: one roster at a time, with how full each is */}
@@ -581,6 +585,26 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                 </p>
               )}
 
+              {s.tags && tagging(s) && s.phase === "nominating" && (
+                <>
+                  {match.format === "live" ? (
+                    <LiveClock
+                      key={match.round_deadline ?? "none"}
+                      deadline={match.round_deadline}
+                      onExpire={() => void matchAction({ op: "timeout", id: match.id }).then(() => void refresh())}
+                    />
+                  ) : (
+                    <AsyncClock match={match} userId={user.id} label="Time to tag" onTimeout={refresh} />
+                  )}
+                  <TagPicker
+                    draft={s}
+                    opponent={opp}
+                    disabled={busy}
+                    onTag={(playerId) => void act({ op: "nominate", id: match.id, playerId, passed: true })}
+                  />
+                </>
+              )}
+
               {s.cut && s.phase === "nominating" && (
                 <>
                   {match.format === "live" ? (
@@ -641,6 +665,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
 
               {!s.snake &&
                 !s.cut &&
+                !tagging(s) &&
                 s.phase === "nominating" &&
                 s.nomination &&
                 (() => {

@@ -4,6 +4,7 @@ import type { WarState } from "@/domain/modes/biddingWar";
 import { STEAL_CPU_BAR, stealPrice, type StealOffer, type StealState } from "@/domain/modes/steal";
 import type { MulliganOffer, MulliganState } from "@/domain/modes/mulligan";
 import { marketAfterSale, marketView, type MarketState } from "@/domain/modes/stockMarket";
+import { tagPrice, type Tags } from "@/domain/modes/franchiseTag";
 import { drawFromPool } from "@/domain/players/categories";
 import {
   brainBid,
@@ -11,6 +12,7 @@ import {
   brainHints,
   brainNomination,
   brainSnakePick,
+  brainTag,
   luxuryReachOf,
 } from "@/domain/cpu/cpuBrain";
 import { isMysteryDraft, withHints, type MysteryHints } from "@/domain/cpu/mysteryBrain";
@@ -49,6 +51,8 @@ export interface RevealInfo {
   coinFlip: boolean;
   // Sunk Cost only: what the losing side spent on a bid it lost (all-pay).
   lostBid?: number;
+  /** Franchise Tag: he was tagged (by these sides), so the winner paid `price` for a bid of `bid`. */
+  tagged?: { by: Side[]; bid: number; price: number };
   // Sealed lists only: a bid this side had listed but could no longer
   // afford when the player came up, so it counted as a pass.
   userDropped?: number;
@@ -163,6 +167,8 @@ export interface DraftState {
   mulligan?: MulliganState;
   /** Stock Market (src/domain/modes/stockMarket): opening ratings, trend arrows and every move. */
   market?: MarketState;
+  /** Franchise Tag (src/domain/modes/franchiseTag): the player each side tagged (null: not yet). */
+  tags?: Tags;
   /** Bidding War (src/domain/modes/biddingWar): the open auction for the player up, null between players. */
   war?: WarState | null;
   /**
@@ -380,6 +386,11 @@ export function cpuActionFor(state: DraftState, difficulty: CpuDifficulty | unde
       ? // Stock Market: the CPU bids on what players should close at.
         brainBid(marketView(state), difficulty)
       : brainBid(state, difficulty);
+  // Franchise Tag: on the player it tagged, the CPU pays half, so it can bid up to twice what he's worth to it.
+  if (state.tags?.cpu === state.currentPlayer.id) {
+    const worth = action.passed ? 1 : action.amount;
+    return clampTo({ passed: false, amount: Math.min(state.cpuBudget, worth * 2) }, mostToWin(state));
+  }
   if (action.passed) return action;
   // X-Factor: a likely buff makes a player worth a bit more, a likely nerf less.
   const trait = state.xfactor?.traits[state.currentPlayer.id];
@@ -429,7 +440,10 @@ function downhillClamp(state: DraftState, side: Side, action: BidAction): BidAct
 // directly (on the server, once both bids are in); the CPU game calls it
 // through submitUserAction.
 export function resolveRound(state: DraftState, userAction: BidAction, cpuAction: BidAction): DraftState {
-  const sold = resolveBids(state, userAction, cpuAction);
+  const resolved = resolveBids(state, userAction, cpuAction);
+  // Franchise Tag: a tagged player's price changes (half for his tagger, double for the other GM).
+  const sold =
+    state.tags && resolved !== state && resolved.reveal?.winner ? priceTaggedSale(state, resolved) : resolved;
   // Stock Market: every sale moves the market.
   const next = state.market && sold !== state && sold.reveal?.winner ? marketAfterSale(sold) : sold;
   if (!state.downhill || next === state) return next;
@@ -828,6 +842,51 @@ function cutMove(state: DraftState, side: Side, player: Player): DraftState {
   });
 }
 
+/**
+ * Franchise Tag: reprices the sale just made when its player was tagged
+ * (src/domain/modes/franchiseTag tagPrice): the winner's money, his roster
+ * entry, the reveal and the history all show what was really paid.
+ */
+function priceTaggedSale(before: DraftState, sold: DraftState): DraftState {
+  const r = sold.reveal!;
+  const winner = r.winner!;
+  const tags = before.tags!;
+  const by = (["user", "cpu"] as Side[]).filter((s) => tags[s] === r.player.id);
+  if (by.length === 0) return sold;
+  const bid = r.amountPaid;
+  const moneyBefore = winner === "user" ? before.userBudget : before.cpuBudget;
+  const price = tagPrice(bid, winner, r.player.id, tags, moneyBefore);
+  const tagged = { by, bid, price };
+  const delta = bid - price;
+  const reprice = (roster: Roster) => roster.map((e) => (e && e.player.id === r.player.id ? { ...e, paid: price } : e));
+  return {
+    ...sold,
+    ...(winner === "user"
+      ? { userBudget: sold.userBudget + delta, userRoster: reprice(sold.userRoster) }
+      : { cpuBudget: sold.cpuBudget + delta, cpuRoster: reprice(sold.cpuRoster) }),
+    pendingEntry:
+      sold.pendingEntry && sold.pendingEntry.player.id === r.player.id
+        ? { ...sold.pendingEntry, paid: price }
+        : sold.pendingEntry,
+    reveal: { ...r, amountPaid: price, tagged },
+    history: sold.history.map((h, i) => (i === sold.history.length - 1 ? { ...h, amountPaid: price, tagged } : h)),
+  };
+}
+
+/**
+ * Franchise Tag: `side` tags `player` (a nomination before the bidding).
+ * Once both have tagged, the first player comes up for bids.
+ */
+function tagMove(state: DraftState, side: Side, player: Player): DraftState {
+  const tags = { ...state.tags!, [side]: player.id };
+  const other: Side = side === "user" ? "cpu" : "user";
+  if (tags[other] === null) {
+    return { ...state, tags, nomination: { ...state.nomination!, next: other, by: side } };
+  }
+  const [first, ...rest] = state.queue;
+  return { ...state, tags, nomination: undefined, phase: "bidding", currentPlayer: first, queue: rest };
+}
+
 /** Snake Draft: `side` takes `player` for nothing, and the next pick is called for. */
 function snakePick(state: DraftState, side: Side, player: Player): DraftState {
   const roster = [...(side === "user" ? state.userRoster : state.cpuRoster)];
@@ -866,6 +925,7 @@ export function nominate(state: DraftState, side: Side, playerId: number): Draft
   const player = nominatable(state).find((p) => p.id === playerId);
   if (!player) return state;
   if (state.snake) return snakePick(state, side, player);
+  if (state.tags && (state.tags.user === null || state.tags.cpu === null)) return tagMove(state, side, player);
   if (state.cut) return cutMove(state, side, player);
   return {
     ...state,
@@ -886,6 +946,7 @@ export function cpuNominationFor(
   difficulty: CpuDifficulty | undefined = state.difficulty,
 ): Player | null {
   if (state.cut) return brainCutMove(state, difficulty);
+  if (state.tags && (state.tags.user === null || state.tags.cpu === null)) return brainTag(state, difficulty);
   return state.snake ? brainSnakePick(state, difficulty) : brainNomination(state, difficulty);
 }
 
@@ -1141,6 +1202,7 @@ export function flipPerspective(state: DraftState): DraftState {
     ...(r.cpuDropped !== undefined || r.userDropped !== undefined
       ? { userDropped: r.cpuDropped, cpuDropped: r.userDropped }
       : {}),
+    ...(r.tagged ? { tagged: { ...r.tagged, by: r.tagged.by.map((b) => side(b) as Side) } } : {}),
   });
   return {
     ...state,
@@ -1215,5 +1277,6 @@ export function flipPerspective(state: DraftState): DraftState {
       : {}),
     ...(state.snake ? { snake: { order: state.snake.order.map((s) => side(s) as Side) } } : {}),
     ...(state.cut ? { cut: { ...state.cut, cutter: side(state.cut.cutter) as Side } } : {}),
+    ...(state.tags ? { tags: { user: state.tags.cpu, cpu: state.tags.user } } : {}),
   };
 }

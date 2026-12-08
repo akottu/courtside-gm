@@ -42,6 +42,7 @@ describe("games/savedModes", () => {
     mulligan: true,
     "cut-and-choose": true,
     "stock-market": true,
+    "franchise-tag": true,
   };
   /** Standard games are saved by how they were played (src/domain/gameRecord.ts). */
   const STANDARD_SAVES = ["cpu", "pvp_async", "pvp_live"];

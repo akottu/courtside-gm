@@ -15,6 +15,7 @@ import { SNAKE_POOL_SIZE, snakeBoard, startSnakeDraft } from "./snakeDraft";
 import { freshMulligans } from "./mulligan";
 import { startCutDraft } from "./cutAndChoose";
 import { withMarket } from "./stockMarket";
+import { startTagging } from "./franchiseTag";
 import { LUX_HARD_CAP, LUX_SOFT_CAP, luxuryTax, luxuryTaxes, spentOn } from "./luxuryTax";
 import { blacktopTeamStrength, BLACKTOP_BUDGET, BLACKTOP_POOL_SIZE, simulateBlacktopSeries } from "./blacktop";
 import { chemistryBoost } from "@/domain/draft/chemistry";
@@ -70,7 +71,8 @@ export type GameModeId =
   | "snake-draft"
   | "mulligan"
   | "cut-and-choose"
-  | "stock-market";
+  | "stock-market"
+  | "franchise-tag";
 
 /** Sunk Cost: $50 each, since lost bids are spent too. */
 export const SUNK_COST_BUDGET = 50;
@@ -312,6 +314,20 @@ export const GAME_MODES: GameModeDef[] = [
     poolSize: 10,
     // Nobody bids, so there's no list to write.
     sealed: false,
+    // Replaced by Franchise Tag (Dec 8 2026); kept so games and matches already made in it still show.
+    available: false,
+  },
+  {
+    id: "franchise-tag",
+    name: "Franchise Tag",
+    emoji: "🏷️",
+    color: ALT_MODE_COLOR,
+    tagline: "Tag one player in secret: half price for you, double for them",
+    rules: "standard",
+    budget: STARTING_BUDGET,
+    poolSize: 10,
+    // The tags come first, a move each, which a list written up front can't make.
+    sealed: false,
     available: true,
   },
   {
@@ -493,6 +509,8 @@ export function createMatchDraft(modeId: GameModeId, category: string, xfactor =
   };
   // Stock Market: the market opens on the board as dealt (opening ratings, first arrows).
   if (mode.id === "stock-market") return withMarket(full);
+  // Franchise Tag: both GMs tag a player before the bidding.
+  if (mode.id === "franchise-tag") return startTagging(full);
   // X-Factor: every pool player gets a trait. Its own mode since Nov 25 2026;
   // `xfactor` is for matches from before, when it was a setting on any mode.
   return xfactor || mode.id === "xfactor" ? withXFactor(full) : full;

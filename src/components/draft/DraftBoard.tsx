@@ -17,6 +17,8 @@ import MulliganOfferPanel from "./MulliganOfferPanel";
 import MulliganRedoNote from "./MulliganRedoNote";
 import SnakePicker from "./SnakePicker";
 import CutChoosePanel from "./CutChoosePanel";
+import TagPicker from "./TagPicker";
+import { tagging } from "@/domain/modes/franchiseTag";
 import { oneManNote } from "./oneManNote";
 import { marketNote } from "./marketNote";
 import { chemistryBonuses, teammatePairs } from "@/domain/draft/chemistry";
@@ -129,13 +131,16 @@ export default function DraftBoard({
   // "Player 7 of 10" while there's a player up.
   const drafted = filled(draft.userRoster) + filled(draft.cpuRoster);
   const cutter = draft.cut?.cutter;
-  const progress = draft.cut
-    ? `${cutter === "user" ? "You cut" : `${opponent} cuts`}, ${cutter === "user" ? opponent : "you"} choose${cutter === "user" ? "s" : ""}`
-    : draft.snake
-      ? `Pick ${Math.min(drafted + 1, draft.snake.order.length)} of ${draft.snake.order.length}`
-      : draft.currentPlayer && draft.phase !== "nominating"
-        ? `${draft.packages ? "Pair" : "Player"} ${Math.min(drafted + 1, draft.pool.length)} of ${draft.pool.length}`
-        : undefined;
+  const progress =
+    draft.tags && tagging(draft)
+      ? "Tag a player"
+      : draft.cut
+        ? `${cutter === "user" ? "You cut" : `${opponent} cuts`}, ${cutter === "user" ? opponent : "you"} choose${cutter === "user" ? "s" : ""}`
+        : draft.snake
+          ? `Pick ${Math.min(drafted + 1, draft.snake.order.length)} of ${draft.snake.order.length}`
+          : draft.currentPlayer && draft.phase !== "nominating"
+            ? `${draft.packages ? "Pair" : "Player"} ${Math.min(drafted + 1, draft.pool.length)} of ${draft.pool.length}`
+            : undefined;
 
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-[1180px] flex-col">
@@ -243,7 +248,9 @@ export default function DraftBoard({
           </div>
 
           <div ref={centerRef} className="order-1 flex min-w-0 flex-col items-center gap-4 md:order-2">
-            {draft.cut && draft.phase === "nominating" ? (
+            {draft.tags && tagging(draft) && draft.phase === "nominating" ? (
+              <TagPicker draft={draft} opponent={opponent} onTag={onNominate} />
+            ) : draft.cut && draft.phase === "nominating" ? (
               <CutChoosePanel
                 draft={draft}
                 opponent={opponent}
