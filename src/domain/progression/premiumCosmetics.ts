@@ -10,8 +10,10 @@ import { FRANCHISES } from "./franchises";
  *   and upgraded in place: II moves (the ring spins, the color flows), III
  *   also glows. Each step is paid on its own (2,000 + 5,000 + 10,000).
  * - Courts: the floor drawn behind a GM's roster in games and on their
- *   profile. Every franchise's at the first price, specials at the second,
- *   the Finals floor at the third.
+ *   profile, each with its own wood, lane, center mark and city band. Every
+ *   franchise's at the first price, specials at the second, the Finals
+ *   floor at the third; four more are earned first (a win streak, Daily
+ *   Draft themes) and then bought.
  * - Headers: the banner across the top of a GM's profile. Every franchise's
  *   at the first price, moving ones at the second, the Spotlight at the third.
  *
@@ -69,60 +71,407 @@ export const PREMIUM_SETS: Record<string, PremiumSet> = {
 // Courts
 // ---------------------------------------------------------------------------
 
-export type Floor = "maple" | "parquet" | "asphalt" | "ebony" | "neon";
+/** The boards: woods and stains, and the specials' surfaces. */
+export type Floor =
+  | "maple"
+  | "blonde"
+  | "walnut"
+  | "cream"
+  | "grey"
+  | "parquet"
+  | "herringbone"
+  | "marble"
+  | "asphalt"
+  | "ebony"
+  | "neon";
+/** How the lane is painted, in the paint and trim colors. */
+export type PaintStyle =
+  "solid" | "gradient" | "stripes" | "pinstripes" | "checker" | "honeycomb" | "dots" | "chevron" | "rays" | "outline";
+/** The center-court mark. */
+export type CenterShape =
+  | "circle"
+  | "double"
+  | "diamond"
+  | "star"
+  | "hex"
+  | "shield"
+  | "crown"
+  | "sunburst"
+  | "mountain"
+  | "claw"
+  | "ball"
+  | "flame";
 
 export interface Court {
   label: string;
   cost: number;
   floor: Floor;
-  /** The painted lane. */
+  /** The lane's main color. */
   paint: string;
+  /** Its second color: the lane's inner stroke and pattern, the center mark's detail. */
+  trim: string;
+  paintStyle: PaintStyle;
   /** Court lines. */
   lines: string;
-  /** Center circle fill. */
+  /** The center mark's fill. */
   center: string;
+  centerShape: CenterShape;
+  /** The out-of-bounds band around the court, and what's written on it. */
+  apron?: { color: string; text: string };
   /** The lines glow (Neon). */
   glow?: boolean;
-  /** Light sweeps across the floor (Finals). */
+  /** Light sweeps across the floor. */
   shimmer?: boolean;
   /** The franchise, for a team court. */
   team?: string;
+  /** An achievement that has to be earned before it can be bought (src/domain/progression/achievements). */
+  earnedBy?: string;
 }
 
 const [FIRST, SECOND, THIRD] = COINS.PREMIUM_TIERS;
+const W = "#FFFFFF";
+
+/** Each franchise's floor, with its own wood, lane, center mark and city band. */
+const TEAM_COURTS: Record<string, Omit<Court, "label" | "cost" | "team">> = {
+  ATL: {
+    floor: "blonde",
+    paint: "#C8102E",
+    trim: "#C1D32F",
+    paintStyle: "dots",
+    lines: W,
+    center: "#C8102E",
+    centerShape: "double",
+    apron: { color: "#000000", text: "ATLANTA" },
+  },
+  BOS: {
+    floor: "parquet",
+    paint: "#007A33",
+    trim: "#BA9653",
+    paintStyle: "solid",
+    lines: W,
+    center: "#007A33",
+    centerShape: "double",
+    apron: { color: "#007A33", text: "BOSTON" },
+  },
+  BKN: {
+    floor: "herringbone",
+    paint: "#000000",
+    trim: W,
+    paintStyle: "solid",
+    lines: W,
+    center: "#000000",
+    centerShape: "circle",
+    apron: { color: "#000000", text: "BROOKLYN" },
+  },
+  CHA: {
+    floor: "maple",
+    paint: "#00788C",
+    trim: "#1D1160",
+    paintStyle: "honeycomb",
+    lines: W,
+    center: "#1D1160",
+    centerShape: "hex",
+    apron: { color: "#1D1160", text: "CHARLOTTE" },
+  },
+  CHI: {
+    floor: "maple",
+    paint: "#CE1141",
+    trim: "#000000",
+    paintStyle: "solid",
+    lines: W,
+    center: "#CE1141",
+    centerShape: "double",
+    apron: { color: "#000000", text: "CHICAGO" },
+  },
+  CLE: {
+    floor: "walnut",
+    paint: "#860038",
+    trim: "#041E42",
+    paintStyle: "gradient",
+    lines: "#FDBB30",
+    center: "#860038",
+    centerShape: "shield",
+    apron: { color: "#041E42", text: "CLEVELAND" },
+  },
+  DAL: {
+    floor: "blonde",
+    paint: "#00538C",
+    trim: "#002B5E",
+    paintStyle: "gradient",
+    lines: W,
+    center: "#B8C4CA",
+    centerShape: "shield",
+    apron: { color: "#002B5E", text: "DALLAS" },
+  },
+  DEN: {
+    floor: "maple",
+    paint: "#0E2240",
+    trim: "#FEC524",
+    paintStyle: "solid",
+    lines: W,
+    center: "#0E2240",
+    centerShape: "mountain",
+    apron: { color: "#0E2240", text: "MILE HIGH" },
+  },
+  DET: {
+    floor: "maple",
+    paint: "#1D42BA",
+    trim: "#C8102E",
+    paintStyle: "solid",
+    lines: W,
+    center: "#C8102E",
+    centerShape: "circle",
+    apron: { color: "#C8102E", text: "DETROIT" },
+  },
+  GSW: {
+    floor: "blonde",
+    paint: "#1D428A",
+    trim: "#FFC72C",
+    paintStyle: "dots",
+    lines: W,
+    center: "#FFC72C",
+    centerShape: "circle",
+    apron: { color: "#1D428A", text: "THE BAY" },
+  },
+  HOU: {
+    floor: "maple",
+    paint: "#CE1141",
+    trim: "#C4CED4",
+    paintStyle: "chevron",
+    lines: W,
+    center: "#CE1141",
+    centerShape: "flame",
+    apron: { color: "#000000", text: "HOUSTON" },
+  },
+  IND: {
+    floor: "maple",
+    paint: "#002D62",
+    trim: "#FDBB30",
+    paintStyle: "checker",
+    lines: W,
+    center: "#FDBB30",
+    centerShape: "circle",
+    apron: { color: "#002D62", text: "INDIANA" },
+  },
+  LAC: {
+    floor: "blonde",
+    paint: "#1D428A",
+    trim: "#C8102E",
+    paintStyle: "solid",
+    lines: W,
+    center: "#C8102E",
+    centerShape: "ball",
+    apron: { color: "#1D428A", text: "LA" },
+  },
+  LAL: {
+    floor: "maple",
+    paint: "#FDB927",
+    trim: "#552583",
+    paintStyle: "solid",
+    lines: W,
+    center: "#552583",
+    centerShape: "double",
+    apron: { color: "#552583", text: "SHOWTIME" },
+  },
+  MEM: {
+    floor: "walnut",
+    paint: "#12173F",
+    trim: "#5D76A9",
+    paintStyle: "gradient",
+    lines: "#5D76A9",
+    center: "#12173F",
+    centerShape: "diamond",
+    apron: { color: "#12173F", text: "MEMPHIS" },
+  },
+  MIA: {
+    floor: "maple",
+    paint: "#F9A1BC",
+    trim: "#41B6E6",
+    paintStyle: "gradient",
+    lines: W,
+    center: "#000000",
+    centerShape: "sunburst",
+    apron: { color: "#000000", text: "MIAMI" },
+  },
+  MIL: {
+    floor: "cream",
+    paint: "#00471B",
+    trim: "#EEE1C6",
+    paintStyle: "solid",
+    lines: "#00471B",
+    center: "#00471B",
+    centerShape: "circle",
+    apron: { color: "#00471B", text: "MILWAUKEE" },
+  },
+  MIN: {
+    floor: "maple",
+    paint: "#0C2340",
+    trim: "#78BE20",
+    paintStyle: "gradient",
+    lines: W,
+    center: "#236192",
+    centerShape: "star",
+    apron: { color: "#0C2340", text: "NORTH" },
+  },
+  NOP: {
+    floor: "maple",
+    paint: "#0C2340",
+    trim: "#B4975A",
+    paintStyle: "dots",
+    lines: W,
+    center: "#C8102E",
+    centerShape: "ball",
+    apron: { color: "#B4975A", text: "NOLA" },
+  },
+  NYK: {
+    floor: "blonde",
+    paint: "#006BB6",
+    trim: "#F58426",
+    paintStyle: "solid",
+    lines: W,
+    center: "#F58426",
+    centerShape: "circle",
+    apron: { color: "#006BB6", text: "NEW YORK" },
+  },
+  OKC: {
+    floor: "maple",
+    paint: "#007AC1",
+    trim: "#EF3B24",
+    paintStyle: "stripes",
+    lines: W,
+    center: "#002D62",
+    centerShape: "circle",
+    apron: { color: "#002D62", text: "OKC" },
+  },
+  ORL: {
+    floor: "maple",
+    paint: "#0077C0",
+    trim: "#000000",
+    paintStyle: "pinstripes",
+    lines: W,
+    center: "#000000",
+    centerShape: "star",
+    apron: { color: "#000000", text: "ORLANDO" },
+  },
+  PHI: {
+    floor: "maple",
+    paint: "#006BB6",
+    trim: W,
+    paintStyle: "dots",
+    lines: W,
+    center: "#ED174C",
+    centerShape: "double",
+    apron: { color: "#ED174C", text: "PHILA" },
+  },
+  PHX: {
+    floor: "maple",
+    paint: "#1D1160",
+    trim: "#E56020",
+    paintStyle: "gradient",
+    lines: W,
+    center: "#E56020",
+    centerShape: "sunburst",
+    apron: { color: "#000000", text: "PHOENIX" },
+  },
+  POR: {
+    floor: "maple",
+    paint: "#000000",
+    trim: "#E03A3E",
+    paintStyle: "rays",
+    lines: W,
+    center: "#E03A3E",
+    centerShape: "circle",
+    apron: { color: "#000000", text: "RIP CITY" },
+  },
+  SAC: {
+    floor: "maple",
+    paint: "#5A2D81",
+    trim: "#63727A",
+    paintStyle: "solid",
+    lines: W,
+    center: "#5A2D81",
+    centerShape: "crown",
+    apron: { color: "#5A2D81", text: "SACRAMENTO" },
+  },
+  SAS: {
+    floor: "grey",
+    paint: "#000000",
+    trim: "#C4CED4",
+    paintStyle: "solid",
+    lines: W,
+    center: "#C4CED4",
+    centerShape: "star",
+    apron: { color: "#000000", text: "SAN ANTONIO" },
+  },
+  TOR: {
+    floor: "maple",
+    paint: "#CE1141",
+    trim: "#000000",
+    paintStyle: "stripes",
+    lines: W,
+    center: "#CE1141",
+    centerShape: "claw",
+    apron: { color: "#000000", text: "THE NORTH" },
+  },
+  UTA: {
+    floor: "blonde",
+    paint: "#000000",
+    trim: "#F9A01B",
+    paintStyle: "chevron",
+    lines: W,
+    center: "#F9A01B",
+    centerShape: "mountain",
+    apron: { color: "#000000", text: "UTAH" },
+  },
+  WAS: {
+    floor: "maple",
+    paint: "#002B5C",
+    trim: "#E31837",
+    paintStyle: "stripes",
+    lines: W,
+    center: "#E31837",
+    centerShape: "star",
+    apron: { color: "#002B5C", text: "DC" },
+  },
+};
 
 export const COURTS: Record<string, Court> = {
   ...Object.fromEntries(
-    FRANCHISES.map((f) => {
-      const { trim } = jerseyColors([f.team]);
-      const court: Court = {
-        label: f.team,
-        cost: FIRST,
-        floor: f.id === "BOS" ? "parquet" : "maple",
-        paint: f.color,
-        lines: "#FFFFFF",
-        center: trim,
-        team: f.id,
-      };
-      return [f.id, court];
-    }),
+    FRANCHISES.map((f) => [f.id, { ...TEAM_COURTS[f.id], label: f.team, cost: FIRST, team: f.id } satisfies Court]),
   ),
   blacktop: {
     label: "Blacktop",
     cost: SECOND,
     floor: "asphalt",
-    paint: "#3F3F46",
+    paint: "#27272A",
+    trim: "#F59E0B",
+    paintStyle: "outline",
     lines: "#F5F5F5",
-    center: "#52525B",
+    center: "#F97316",
+    centerShape: "ball",
   },
-  midnight: { label: "Midnight", cost: SECOND, floor: "ebony", paint: "#0A0A0A", lines: "#D4A017", center: "#1C1917" },
+  midnight: {
+    label: "Midnight",
+    cost: SECOND,
+    floor: "ebony",
+    paint: "#0A0A0A",
+    trim: "#D4A017",
+    paintStyle: "pinstripes",
+    lines: "#D4A017",
+    center: "#0A0A0A",
+    centerShape: "diamond",
+    apron: { color: "#000000", text: "MIDNIGHT" },
+  },
   neon: {
     label: "Neon",
     cost: SECOND,
     floor: "neon",
     paint: "#1E1B4B",
+    trim: "#F0ABFC",
+    paintStyle: "checker",
     lines: "#22D3EE",
     center: "#701A75",
+    centerShape: "hex",
     glow: true,
   },
   finals: {
@@ -130,8 +479,66 @@ export const COURTS: Record<string, Court> = {
     cost: THIRD,
     floor: "maple",
     paint: "#B8860B",
+    trim: "#D4A017",
+    paintStyle: "solid",
     lines: "#FFE58A",
     center: "#1C1917",
+    centerShape: "sunburst",
+    apron: { color: "#1C1917", text: "THE FINALS" },
+    shimmer: true,
+  },
+  // Earned first, then bought.
+  "heat-check": {
+    label: "Heat Check",
+    cost: SECOND,
+    floor: "ebony",
+    paint: "#DC2626",
+    trim: "#FACC15",
+    paintStyle: "gradient",
+    lines: "#FB923C",
+    center: "#7F1D1D",
+    centerShape: "flame",
+    apron: { color: "#450A0A", text: "ON FIRE" },
+    earnedBy: "streak-10",
+  },
+  "theme-park": {
+    label: "Theme Park",
+    cost: SECOND,
+    floor: "blonde",
+    paint: "#7C3AED",
+    trim: "#FACC15",
+    paintStyle: "stripes",
+    lines: W,
+    center: "#EC4899",
+    centerShape: "sunburst",
+    apron: { color: "#0EA5E9", text: "DAILY DRAFT" },
+    earnedBy: "daily-5-themes",
+  },
+  "ring-season": {
+    label: "Ring Season",
+    cost: SECOND,
+    floor: "walnut",
+    paint: "#1C1917",
+    trim: "#D4A017",
+    paintStyle: "rays",
+    lines: "#FDE68A",
+    center: "#D4A017",
+    centerShape: "double",
+    apron: { color: "#1C1917", text: "CHAMPIONS" },
+    earnedBy: "daily-champions",
+  },
+  "hall-of-fame": {
+    label: "Hall of Fame",
+    cost: THIRD,
+    floor: "marble",
+    paint: "#1E3A5F",
+    trim: "#D4A017",
+    paintStyle: "pinstripes",
+    lines: "#B8860B",
+    center: "#1E3A5F",
+    centerShape: "crown",
+    apron: { color: "#0F172A", text: "HALL OF FAME" },
+    earnedBy: "daily-all-themes",
     shimmer: true,
   },
 };
@@ -190,7 +597,7 @@ export const HEADERS: Record<string, Header> = {
 
 /** "ring:dynasty@2" -> { type: "ring", key: "dynasty", tier: 2 }. */
 function parseItem(id: string): { type: string; key: string; tier: Tier } | null {
-  const m = /^(ring|color|court|header):([A-Za-z_]+)(?:@([23]))?$/.exec(id);
+  const m = /^(ring|color|court|header):([A-Za-z_-]+)(?:@([23]))?$/.exec(id);
   if (!m) return null;
   const tier = (m[3] ? Number(m[3]) : 1) as Tier;
   if ((m[1] === "court" || m[1] === "header") && tier !== 1) return null;

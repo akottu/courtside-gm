@@ -357,6 +357,7 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
 
       {tab === "court" && (
         <CourtShop
+          earned={unlocked}
           displayName={displayName}
           style={style}
           owned={purchasedCosmetics}
