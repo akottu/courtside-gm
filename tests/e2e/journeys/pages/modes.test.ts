@@ -166,8 +166,8 @@ for (const [path, label] of DRAFT_MODES.map((m) => [m.path, m.label] as const)) 
     const jp = await visitorOn(browser(), `${path}?category=no-such-pool`);
     await jp.page.getByRole("heading", { name: "Your roster" }).waitFor();
     const text = await textOf(jp);
-    // The board's header reads "<mode> · <pool> CPU $<budget>".
-    const shown = text.match(new RegExp(`${label} · (.+?) CPU \\$`));
+    // The board's header reads "<mode> · <pool> CPU $<budget>" (Snake Draft, with no money: "CPU <picks>/5").
+    const shown = text.match(new RegExp(`${label} · (.+?) CPU (\\$|\\d+/)`));
     assert.ok(shown, `the board names its pool (${text.slice(0, 200)})`);
     assert.ok(isPoolLabel(shown[1]), `"${shown[1]}" is a real pool`);
     assert.doesNotMatch(text, /no-such-pool/);
