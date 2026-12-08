@@ -30,7 +30,11 @@ const MODES: [string, string, string][] = [
   ["Second Price", "/second-price", "The top bid wins but pays the runner-up's bid."],
   ["Open Book", "/open-book", "See every player and the order they come up in, then plan your bids."],
   ["Luxury Tax", "/luxury-tax", "Spend past $25, up to $50, but every dollar over costs team score."],
-  ["Steal", "/steal", "Twice a draft, take a player the other side just won by paying his price plus half."],
+  [
+    "Steal",
+    "/steal",
+    "Twice a draft, take a player the other side just won, for nothing: the money they paid is gone.",
+  ],
   [
     "Bidding War",
     "/bidding-war",

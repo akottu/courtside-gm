@@ -20,7 +20,7 @@ import { CUT_TEAM_SIZE } from "./cutAndChoose";
 import { MARKET_MOVERS, MARKET_MOVE_MAX, MARKET_MOVE_MIN, MARKET_TREND_HIT } from "./stockMarket";
 import { HINT_COSTS } from "./mystery";
 import { SUNK_COST_BUDGET } from "./modes";
-import { STEAL_COUNT, STEAL_MARKUP } from "./steal";
+import { STEAL_COUNT } from "./steal";
 
 const BLIND: RuleStep = {
   title: "Blind bids, one player at a time",
@@ -145,7 +145,7 @@ const STEPS: Record<string, RuleStep[]> = {
     BLIND,
     {
       title: `${STEAL_COUNT} steals each`,
-      text: `When the other side wins a player, you can take him off them: pay what they paid times ${STEAL_MARKUP} (at least $1) and they get their money back. It needs an open spot and the money.`,
+      text: "When the other side wins a player, you can take him off them for nothing, and the money they paid is gone. Overpay for a star and you can lose him and the money. It needs an open roster spot.",
     },
     SERIES,
   ],

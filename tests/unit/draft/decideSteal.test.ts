@@ -1,7 +1,8 @@
 // Taking or letting go of a steal (decideSteal; src/domain/draft/draft.ts):
-// taking him moves the player to your roster at the steal price, refunds the
-// side that won him and uses up one of your steals; letting him go leaves
-// everything as it was. Only the side on offer can decide, only while it's open.
+// taking him moves the player to your roster for nothing, the side that won
+// him loses what they paid, and one of your steals is used; letting him go
+// leaves everything as it was. Only the side on offer can decide, only while
+// it's open.
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { decideSteal } from "@/domain/draft/draft";
@@ -12,20 +13,29 @@ const has = (roster: ReturnType<typeof offered>["userRoster"], id: number) => ro
 
 // ── Happy ────────────────────────────────────────────────────────────
 
-test("taking the steal moves him to your roster at the steal price and refunds the CPU", () => {
+test("taking the steal moves him to your roster for nothing, and the CPU's $8 is gone", () => {
   const s = offered("steal-take");
   const id = s.steal!.offer!.player.id;
+  assert.deepEqual([s.steal!.offer!.paid, s.steal!.offer!.price], [8, 0]);
   const next = decideSteal(s, "user", true);
 
   assert.ok(has(next.userRoster, id));
   assert.ok(!has(next.cpuRoster, id));
-  assert.equal(next.userRoster.find((e) => e?.player.id === id)?.paid, 12);
-  assert.equal(next.userBudget, s.userBudget - 12);
-  assert.equal(next.cpuBudget, s.cpuBudget + 8);
+  assert.equal(next.userRoster.find((e) => e?.player.id === id)?.paid, 0);
+  assert.equal(next.userBudget, s.userBudget);
+  assert.equal(next.cpuBudget, s.cpuBudget);
   assert.deepEqual(next.steal?.left, { user: 1, cpu: 2 });
   assert.equal(next.steal?.last?.by, "user");
-  assert.deepEqual(next.history.at(-1)?.stolen, { by: "user", price: 12 });
+  assert.deepEqual(next.history.at(-1)?.stolen, { by: "user", price: 0 });
   assert.equal(next.phase, "bidding");
+});
+
+test("an offer made before steals were free settles the old way: the thief pays, the winner is refunded", () => {
+  const s = offered("steal-legacy");
+  const legacy = { ...s, steal: { ...s.steal!, offer: { ...s.steal!.offer!, price: 12 } } };
+  const next = decideSteal(legacy, "user", true);
+  assert.equal(next.userBudget, s.userBudget - 12);
+  assert.equal(next.cpuBudget, s.cpuBudget + 8);
 });
 
 test("letting him go keeps him with the CPU and keeps your steal", () => {

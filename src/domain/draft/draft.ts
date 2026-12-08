@@ -1,7 +1,7 @@
 import { TRAIT_KIND, type XFactorState } from "@/domain/modes/xfactor";
 import { luxuryView } from "@/domain/modes/luxuryTax";
 import type { WarState } from "@/domain/modes/biddingWar";
-import { STEAL_CPU_BAR, stealPrice, type StealOffer, type StealState } from "@/domain/modes/steal";
+import { STEAL_CPU_VALUE, type StealOffer, type StealState } from "@/domain/modes/steal";
 import type { MulliganOffer, MulliganState } from "@/domain/modes/mulligan";
 import { marketAfterSale, marketView, type MarketState } from "@/domain/modes/stockMarket";
 import { tagPrice, type Tags } from "@/domain/modes/franchiseTag";
@@ -1063,20 +1063,21 @@ export function stealOfferAfter(state: DraftState): StealOffer | null {
   const r = state.reveal;
   if (!state.steal || state.phase !== "revealing" || !r || r.winner === null || r.tie || r.coinFlip) return null;
   const thief = otherSide(r.winner);
-  const money = thief === "user" ? state.userBudget : state.cpuBudget;
-  const price = stealPrice(r.amountPaid);
-  if (state.steal.left[thief] <= 0 || money < price) return null;
+  if (state.steal.left[thief] <= 0) return null;
   if (openSlots(thief === "user" ? state.userRoster : state.cpuRoster) === 0) return null;
-  return { player: r.player, from: r.winner, price };
+  return { player: r.player, from: r.winner, paid: r.amountPaid, price: 0 };
 }
 
-/** Whether a CPU side takes the steal on offer: it would bid near the price on him right now. */
+/**
+ * Whether a CPU side takes the steal on offer: what he's worth to it (its bid
+ * on him now) plus the money the other side loses comes to STEAL_CPU_VALUE.
+ */
 export function cpuWantsSteal(state: DraftState, offer: StealOffer): boolean {
   const thief = otherSide(offer.from);
   const view = { ...state, currentPlayer: offer.player, phase: "bidding" as const, steal: undefined };
   const seen = thief === "cpu" ? view : flipPerspective(view);
   const a = brainBid(seen, state.difficulty);
-  return !a.passed && a.amount >= offer.price * STEAL_CPU_BAR;
+  return (a.passed ? 0 : a.amount) + (offer.paid ?? 0) >= STEAL_CPU_VALUE;
 }
 
 /**
@@ -1099,8 +1100,9 @@ function resolveSteal(state: DraftState, offer: StealOffer, take: boolean): Draf
   const rules = rulesOf(state);
   const fromRoster = offer.from === "user" ? state.userRoster : state.cpuRoster;
   const was = fromRoster.find((e) => e?.player.id === offer.player.id) ?? null;
-  // The winner gets his money back; the thief pays the steal price.
-  const refund = was?.paid ?? 0;
+  // The thief pays nothing and the winner's money is gone. (An offer from before free steals carries
+  // its price: the thief pays it and the winner gets his money back, as it was then.)
+  const refund = offer.price > 0 ? (was?.paid ?? 0) : 0;
   const left = reoptimizeRoster(
     fromRoster.map((e) => (e?.player.id === offer.player.id ? null : e)),
     rules,

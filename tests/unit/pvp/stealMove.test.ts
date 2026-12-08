@@ -10,7 +10,7 @@ import { apply, GUEST, HOST, newMatch } from "../../helpers/pvp";
 
 const BID = (amount: number) => ({ passed: false as const, amount });
 
-/** A Steal match where the guest just won the first player for $6, so the host is on offer at $9. */
+/** A Steal match where the guest just won the first player for $6, so the host can take him for nothing. */
 function offered(seed: string): MatchRow {
   const m0 = { ...newMatch(seed, "modern-day"), mode: "steal" as const };
   const m = apply(m0, joinPatch(m0, GUEST, "Sam"));
@@ -23,10 +23,10 @@ test("a Steal match stops for the host to decide when the guest wins a player", 
   const s = offered("steal-match").state!;
   assert.equal(s.phase, "stealing");
   assert.equal(s.pendingSide, "user");
-  assert.equal(s.steal?.offer?.price, 9);
+  assert.deepEqual([s.steal?.offer?.paid, s.steal?.offer?.price], [6, 0]);
 });
 
-test("the host takes him: he joins the host's roster and the match moves on", () => {
+test("the host takes him: he joins the host's roster for nothing, the guest's $6 is gone, and the match moves on", () => {
   const m = offered("steal-match-take");
   const id = m.state!.steal!.offer!.player.id;
 
@@ -34,7 +34,8 @@ test("the host takes him: he joins the host's roster and the match moves on", ()
 
   assert.ok(s.userRoster.some((e) => e?.player.id === id));
   assert.ok(!s.cpuRoster.some((e) => e?.player.id === id));
-  assert.equal(s.userBudget, m.state!.userBudget - 9);
+  assert.equal(s.userBudget, m.state!.userBudget);
+  assert.equal(s.cpuBudget, m.state!.cpuBudget);
   assert.equal(s.phase, "bidding");
 });
 
@@ -51,16 +52,16 @@ test("out of time, he stays with the guest and the host keeps both steals", () =
   assert.equal(s.phase, "bidding");
 });
 
-test("a CPU seat steals a star going cheap, and lets a dear scrub go", () => {
+test("a CPU seat steals a star going cheap, and lets a cheap scrub go", () => {
   const m = offered("steal-match-cpu");
   const s = m.state!;
   const byRating = [...s.pool].sort((a, b) => b.rating - a.rating);
-  const offering = (player: (typeof byRating)[number], price: number): MatchRow => ({
+  const offering = (player: (typeof byRating)[number], paid: number): MatchRow => ({
     ...m,
-    state: { ...s, steal: { ...s.steal!, offer: { player, from: "cpu", price } } },
+    state: { ...s, steal: { ...s.steal!, offer: { player, from: "cpu", paid, price: 0 } } },
   });
   assert.equal(cpuStealFor(offering(byRating[0], 2), "legend"), true);
-  assert.equal(cpuStealFor(offering(byRating.at(-1)!, 20), "legend"), false);
+  assert.equal(cpuStealFor(offering(byRating.at(-1)!, 1), "legend"), false);
 });
 
 // ── Invalid ──────────────────────────────────────────────────────────
