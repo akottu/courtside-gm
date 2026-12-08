@@ -146,7 +146,16 @@ export default function DraftHistory({
           </div>
           <div className="flex flex-col gap-1.5">
             {rows.map((entry, i) => {
-              const o = picks ? pickOutcome(entry, opponent, self) : outcome(entry, opponent, self);
+              const base = picks ? pickOutcome(entry, opponent, self) : outcome(entry, opponent, self);
+              // Franchise Tag: a tagged sale says which way the price went.
+              const tag = entry.tagged
+                ? entry.tagged.price < entry.tagged.bid
+                  ? " 🏷½"
+                  : entry.tagged.price > entry.tagged.bid
+                    ? " 🏷×2"
+                    : " 🏷"
+                : "";
+              const o = { ...base, short: base.short + tag, long: base.long + tag };
               return (
                 <div
                   key={i}

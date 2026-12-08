@@ -1,3 +1,4 @@
+import { tagging } from "@/domain/modes/franchiseTag";
 import type { CpuDifficulty } from "@/domain/cpu/cpu";
 import { kFor } from "./rating";
 import {
@@ -247,7 +248,13 @@ export function nominatePatch(match: MatchRow, userId: string, playerId: number)
   if (match.status !== "active" || !s || s.phase !== "nominating" || !s.nomination)
     throw new MatchRuleError("It's not time to nominate.");
   if (s.nomination.next !== side)
-    throw new MatchRuleError(s.snake || s.cut ? "It's the other GM's pick." : "It's the other GM's turn to nominate.");
+    throw new MatchRuleError(
+      tagging(s)
+        ? "It's the other GM's turn to tag."
+        : s.snake || s.cut
+          ? "It's the other GM's pick."
+          : "It's the other GM's turn to nominate.",
+    );
   const next = nominate(s, side, playerId);
   if (next === s)
     throw new MatchRuleError(

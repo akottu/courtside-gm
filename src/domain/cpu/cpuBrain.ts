@@ -90,6 +90,7 @@ export const BRAIN_MODES = [
   "mulligan",
   "cut-and-choose",
   "stock-market",
+  "franchise-tag",
 ] as const;
 export type BrainMode = (typeof BRAIN_MODES)[number];
 
@@ -110,6 +111,7 @@ export function cpuModeOf(state: DraftState): BrainMode {
   if (state.mulligan) return "mulligan";
   if (state.cut) return "cut-and-choose";
   if (state.market) return "stock-market";
+  if (state.tags) return "franchise-tag";
   if (state.nomination) return "nomination";
   if (state.xfactor) return "xfactor";
   return "standard";
@@ -975,4 +977,20 @@ export function brainCutMove(state: DraftState, difficulty?: CpuDifficulty): Pla
     return real(next);
   }
   return real(score(teamA) >= score(rest) ? teamA[0] : rest[0]);
+}
+
+// ── Franchise Tag ──────────────────────────────────────────────────
+
+/**
+ * Franchise Tag: the player the CPU side tags. The best player on the board,
+ * as it sees him: he's the one most worth fighting over, so it either gets
+ * him at half price or the other GM pays double for him. The lower levels'
+ * eye can land the tag on a lesser player.
+ */
+export function brainTag(state: DraftState, difficulty?: CpuDifficulty): Player | null {
+  const tier = tierOf(difficulty ?? state.difficulty);
+  const skill = skillFor("franchise-tag", tier);
+  const seen = perceive({ ...state, humans: [] }, skill.eye, `${tier}:${draftKey(state)}:tag`);
+  const best = [...nominatable(seen)].sort((a, b) => b.rating - a.rating || a.id - b.id)[0];
+  return best ? (state.queue.find((p) => p.id === best.id) ?? null) : null;
 }

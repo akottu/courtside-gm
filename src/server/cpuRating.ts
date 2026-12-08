@@ -43,6 +43,7 @@ const RATED: Record<string, string> = {
   "snake-draft": "snake-draft",
   mulligan: "mulligan",
   "cut-and-choose": "cut-and-choose",
+  "franchise-tag": "franchise-tag",
   "stock-market": "stock-market",
   // Solo Gauntlet: each round is a game against that round's CPU level. ("gauntlet" is The Cut's group rating.)
   gauntlet: "solo-gauntlet",

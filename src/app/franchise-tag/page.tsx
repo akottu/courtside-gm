@@ -9,46 +9,47 @@ import DraftBoard from "@/components/draft/DraftBoard";
 import ModeResults, { ResultActions } from "@/components/draft/ModeResults";
 import { rerunUrl, useGameOrigin } from "@/hooks/gameOrigin";
 import ModeSaveIndicator from "@/components/results/ModeSaveIndicator";
+import { chemistryBoost } from "@/domain/draft/chemistry";
 import { createModeDraft, rulesOf } from "@/domain/draft/draft";
 import { historyOf, serializeModeRoster, seriesLogOf } from "@/domain/modes/modeRecord";
-import { modeStrength } from "@/domain/modes/modes";
-import { startCutDraft } from "@/domain/modes/cutAndChoose";
 import { drawPool, isValidPoolId } from "@/domain/players/pools";
 import { pickRandomPool } from "@/domain/players/randomPool";
-import { random, seedBrowserGame } from "@/domain/rng";
-import { simulateSeries } from "@/domain/simulation/simulation";
+import { seedBrowserGame } from "@/domain/rng";
+import { simulateSeries, teamStrength } from "@/domain/simulation/simulation";
 import { useModeDraft } from "@/hooks/useModeDraft";
 import { useModeWeekRun } from "@/hooks/useModeOfTheWeek";
 import PageSkeleton from "@/components/ui/PageSkeleton";
 import NewGamePerUrl from "@/components/draft/NewGamePerUrl";
 import CenteredMessage from "@/components/ui/CenteredMessage";
+import TagStatus from "@/components/draft/TagStatus";
+import { startTagging } from "@/domain/modes/franchiseTag";
 
 const DEFAULT_DIFFICULTY: CpuDifficulty = "starter";
 
-export default function CutAndChoosePage() {
+export default function FranchiseTagPage() {
   return (
     <Suspense fallback={<PageSkeleton />}>
       <NewGamePerUrl>
-        <CutAndChooseInner />
+        <FranchiseTagInner />
       </NewGamePerUrl>
     </Suspense>
   );
 }
 
 /**
- * You Cut, I Choose: no money. Ten players on the board; a coin flip picks
- * who cuts. The cutter splits them into two teams of five, the other side
- * takes one (src/domain/modes/cutAndChoose). Then a normal best-of-7.
+ * Franchise Tag: the standard 5-man draft, but each GM first tags one player
+ * in secret: half price for his tagger, double for the other GM
+ * (src/domain/modes/franchiseTag).
  */
-function CutAndChooseInner() {
+function FranchiseTagInner() {
   const router = useRouter();
   const params = useSearchParams();
   // Custom games vs a CPU pass ?category= and ?diff=; random and Starter otherwise.
   // Mode of the Week (?week=): its pool, CPU level and seed, the same for everyone.
-  const modeWeek = useModeWeekRun("cut-and-choose");
+  const modeWeek = useModeWeekRun("franchise-tag");
   const week = modeWeek?.week ?? null;
   const DIFFICULTY = week?.cpu ?? parseDifficulty(params.get("diff"), DEFAULT_DIFFICULTY);
-  const { draft, setDraft, place, nominate } = useModeDraft(null);
+  const { draft, setDraft, bid, pass, place, nominate } = useModeDraft(null);
   const origin = useGameOrigin();
   const initRef = useRef(false);
 
@@ -56,23 +57,22 @@ function CutAndChooseInner() {
   useEffect(() => {
     if (initRef.current) return;
     initRef.current = true;
-    seedBrowserGame(week?.seed ?? `cut-and-choose-${Date.now()}`);
+    seedBrowserGame(week?.seed ?? `franchise-tag-${Date.now()}`);
     const requested = week?.pool ?? params.get("category");
     const poolId = requested && isValidPoolId(requested) ? requested : pickRandomPool();
-    const fresh = createModeDraft({
-      category: poolId,
-      pool: drawPool(poolId),
-      difficulty: DIFFICULTY,
-      mode: "cut-and-choose",
-    });
-    setDraft(startCutDraft(fresh, random("cut-first") < 0.5 ? "user" : "cpu"));
+    // Both GMs tag a player first (you, then the CPU), then the bidding.
+    setDraft(
+      startTagging(
+        createModeDraft({ category: poolId, pool: drawPool(poolId), difficulty: DIFFICULTY, mode: "franchise-tag" }),
+      ),
+    );
   }, [week, setDraft, params, DIFFICULTY]);
 
   const done = draft?.phase === "done";
   const series = useMemo(
     () =>
       draft && done
-        ? simulateSeries(draft.userRoster, draft.cpuRoster, draft.category, `cut-and-choose-${draft.category}`)
+        ? simulateSeries(draft.userRoster, draft.cpuRoster, draft.category, `franchise-tag-${draft.category}`)
         : null,
     [draft, done],
   );
@@ -80,7 +80,7 @@ function CutAndChooseInner() {
   if (!draft) {
     return (
       <CenteredMessage busy fullScreen>
-        Setting up the board…
+        Setting up the auction…
       </CenteredMessage>
     );
   }
@@ -91,22 +91,21 @@ function CutAndChooseInner() {
         draft={draft}
         categoryName={
           <>
-            <IconText text="🍰 You Cut, I Choose · " />
+            <IconText text="🏷️ Franchise Tag · " />
             <PoolLabel id={draft.category} />
           </>
         }
-        // Nobody bids: the board is split, then a team taken.
-        onBid={() => {}}
-        onPass={() => {}}
+        onBid={bid}
+        onPass={pass}
         onPlace={place}
         onNominate={nominate}
-        modeId="cut-and-choose"
+        top={<TagStatus draft={draft} />}
       />
     );
   }
 
-  const userStrength = modeStrength("cut-and-choose", draft.userRoster, draft.category);
-  const cpuStrength = modeStrength("cut-and-choose", draft.cpuRoster, draft.category);
+  const userStrength = teamStrength(draft.userRoster) + chemistryBoost(draft.userRoster, draft.category);
+  const cpuStrength = teamStrength(draft.cpuRoster) + chemistryBoost(draft.cpuRoster, draft.category);
   const labels = rulesOf(draft).slotLabels as string[];
   const won = series.winner === "user";
 
@@ -120,12 +119,13 @@ function CutAndChooseInner() {
       resultText={
         won ? `YOU WIN ${series.userWins}-${series.cpuWins}!` : `CPU WINS ${series.cpuWins}-${series.userWins}`
       }
+      status={<TagStatus draft={draft} />}
       save={
         <ModeSaveIndicator
           modeWeek={modeWeek}
           difficulty={DIFFICULTY}
           params={{
-            mode: "cut-and-choose",
+            mode: "franchise-tag",
             category: draft.category,
             userRoster: serializeModeRoster(draft.userRoster, labels),
             cpuRoster: serializeModeRoster(draft.cpuRoster, labels),
@@ -139,11 +139,7 @@ function CutAndChooseInner() {
         />
       }
       actions={
-        <ResultActions
-          origin={origin}
-          mode="cut-and-choose"
-          onRunItBack={() => router.push(rerunUrl(draft.category))}
-        />
+        <ResultActions origin={origin} mode="franchise-tag" onRunItBack={() => router.push(rerunUrl(draft.category))} />
       }
     />
   );

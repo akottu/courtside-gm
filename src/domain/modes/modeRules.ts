@@ -188,6 +188,20 @@ const STEPS: Record<string, RuleStep[]> = {
     },
     SERIES,
   ],
+  "franchise-tag": [
+    DEAL("Ten players"),
+    {
+      title: "Tag one player, in secret",
+      text: "Before the bidding, each GM tags one player on the board. Nobody sees the other's tag until his player is sold.",
+    },
+    BLIND,
+    {
+      title: "Half for you, double for them",
+      text: "Win the player you tagged and you pay half your bid (rounded up). Win the other GM's tagged player and you pay double (all you have left, at most). If you both tagged him, it's a normal sale.",
+    },
+    PLACE,
+    SERIES,
+  ],
   "stock-market": [
     {
       title: "The whole board, in no order",
