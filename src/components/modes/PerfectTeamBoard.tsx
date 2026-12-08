@@ -1,5 +1,6 @@
 "use client";
 
+import { playerLine } from "@/domain/types";
 import { ResultActions } from "@/components/draft/ModeResults";
 import { useMemo, useState } from "react";
 import Icon from "@/components/ui/Icon";
@@ -141,9 +142,7 @@ export default function PerfectTeamBoard({ priced, category, onLockIn, ratingNot
                     {player.name}
                     {locked && bestIds.has(player.id) && <Icon name="star" className="text-brand-400" />}
                   </span>
-                  <span className="truncate text-xs text-neutral-400">
-                    {player.positions.join("/")} · {player.teams[0] ?? ""} · {player.era}
-                  </span>
+                  <span className="truncate text-xs text-neutral-400">{playerLine(player)}</span>
                 </span>
                 <span className="text-lg font-black tabular-nums text-brand-300">${price}</span>
               </button>
