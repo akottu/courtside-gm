@@ -13,6 +13,7 @@ import { CINDERELLA_RAISE, CINDERELLA_ROUND_COUNT, CINDERELLA_START_BUDGET } fro
 import { GM_BUDGET, GM_ROSTER_SIZE } from "./fullGm";
 import { groupRules, type RuleStep } from "./groupRules";
 import { LUX_HARD_CAP, LUX_SOFT_CAP } from "./luxuryTax";
+import { ONE_MAN_REST_WEIGHT, ONE_MAN_STAR_WEIGHT } from "./oneManShow";
 import { HINT_COSTS } from "./mystery";
 import { SUNK_COST_BUDGET } from "./modes";
 import { STEAL_COUNT, STEAL_MARKUP } from "./steal";
@@ -171,6 +172,16 @@ const STEPS: Record<string, RuleStep[]> = {
     { title: "Every bid lower", text: "Each real bid must be lower than your last one. $0 always works." },
     BLIND,
     PLACE,
+    SERIES,
+  ],
+  "one-man-show": [
+    DEAL("Ten players"),
+    BLIND,
+    PLACE,
+    {
+      title: "Your star carries the team",
+      text: `Your best player (position fit counted) counts ${ONE_MAN_STAR_WEIGHT}× in the team score and the other four ${ONE_MAN_REST_WEIGHT}× each. Fight for the star; fill the rest cheap.`,
+    },
     SERIES,
   ],
   gauntlet: [

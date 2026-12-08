@@ -37,6 +37,7 @@ describe("games/savedModes", () => {
     "package-deal": true,
     "falling-price": true,
     downhill: true,
+    "one-man-show": true,
   };
   /** Standard games are saved by how they were played (src/domain/gameRecord.ts). */
   const STANDARD_SAVES = ["cpu", "pvp_async", "pvp_live"];

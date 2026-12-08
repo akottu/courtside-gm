@@ -55,6 +55,7 @@ import {
   type DraftState,
 } from "@/domain/draft/draft";
 import { facilityFor, gmSpread, gmTeamStrength } from "@/domain/modes/fullGm";
+import { ONE_MAN_REST_WEIGHT, ONE_MAN_STAR_WEIGHT, oneManAdjust } from "@/domain/modes/oneManShow";
 import { luckWinProbability, standardSpread } from "@/domain/simulation/luck";
 import { expandPackageRoster } from "@/domain/modes/packageDeal";
 import { withSeed } from "@/domain/rng";
@@ -83,6 +84,7 @@ export const BRAIN_MODES = [
   "falling-price",
   "downhill",
   "mystery",
+  "one-man-show",
 ] as const;
 export type BrainMode = (typeof BRAIN_MODES)[number];
 
@@ -98,6 +100,7 @@ export function cpuModeOf(state: DraftState): BrainMode {
   if (state.luxuryTax) return "luxury-tax";
   if (state.steal) return "steal";
   if (state.downhill) return "downhill";
+  if (state.oneManShow) return "one-man-show";
   if (state.nomination) return "nomination";
   if (state.xfactor) return "xfactor";
   return "standard";
@@ -431,8 +434,13 @@ export function cpuWinChance(state: DraftState): number {
     user = expandPackageRoster(state, user).roster;
     cpu = expandPackageRoster(state, cpu).roster;
   }
-  // Luxury Tax: each side's tax comes off its team score.
+  // Luxury Tax: each side's tax comes off its team score. One-Man Show: the star counts double, the rest half.
   const tax = state.luxuryTax ? luxuryTaxes(state) : { user: 0, cpu: 0 };
+  if (state.oneManShow) {
+    const lean = oneManAdjust({ userRoster: user, cpuRoster: cpu });
+    tax.user -= lean.user;
+    tax.cpu -= lean.cpu;
+  }
   const gap =
     teamStrength(cpu) +
     chemistryBoost(cpu, state.category) -
@@ -450,6 +458,8 @@ const openOf = (s: DraftState, side: Side) => rosterOf(s, side).filter((e) => !e
 
 /** How much a roster spot of this rank counts in this mode (a Full GM star twice, the 13th man a tenth). */
 function rankWeight(s: DraftState, rank: number): number {
+  // One-Man Show: whoever ends up the star (one of the two best left) counts double, the rest half.
+  if (s.oneManShow) return rank < 2 ? ONE_MAN_STAR_WEIGHT : ONE_MAN_REST_WEIGHT;
   const weights = rulesOf(s).slotWeights;
   if (!weights) return 1;
   const slot = Math.min(weights.length - 1, Math.floor(rank / 2));

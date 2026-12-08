@@ -10,6 +10,7 @@
  * (src/domain/pvp/groupRatings); RATING_BOARDS lists all seven.
  */
 import { freshSteals } from "./steal";
+import { oneManAdjust, oneManStrength } from "./oneManShow";
 import { LUX_HARD_CAP, LUX_SOFT_CAP, luxuryTax, luxuryTaxes, spentOn } from "./luxuryTax";
 import { blacktopTeamStrength, BLACKTOP_BUDGET, BLACKTOP_POOL_SIZE, simulateBlacktopSeries } from "./blacktop";
 import { chemistryBoost } from "@/domain/draft/chemistry";
@@ -60,7 +61,8 @@ export type GameModeId =
   | "bidding-war"
   | "package-deal"
   | "downhill"
-  | "falling-price";
+  | "falling-price"
+  | "one-man-show";
 
 /** Sunk Cost: $50 each, since lost bids are spent too. */
 export const SUNK_COST_BUDGET = 50;
@@ -254,6 +256,18 @@ export const GAME_MODES: GameModeDef[] = [
     available: true,
   },
   {
+    id: "one-man-show",
+    name: "One-Man Show",
+    emoji: "🎤",
+    color: ALT_MODE_COLOR,
+    tagline: "Your best player counts double, the rest half",
+    rules: "standard",
+    budget: STARTING_BUDGET,
+    poolSize: 10,
+    sealed: true,
+    available: true,
+  },
+  {
     id: "falling-price",
     name: "Falling Price",
     emoji: "⌛",
@@ -406,6 +420,7 @@ export function createMatchDraft(modeId: GameModeId, category: string, xfactor =
     ...(mode.id === "luxury-tax" ? { luxuryTax: true, economyBudget: LUX_SOFT_CAP } : {}),
     ...(mode.id === "steal" ? { steal: freshSteals() } : {}),
     ...(mode.id === "downhill" ? { downhill: { user: null, cpu: null } } : {}),
+    ...(mode.id === "one-man-show" ? { oneManShow: true } : {}),
   };
   // X-Factor: every pool player gets a trait. Its own mode since Nov 25 2026;
   // `xfactor` is for matches from before, when it was a setting on any mode.
@@ -453,6 +468,7 @@ export function modeStrength(
   if (mode.id === "full-gm") return gmTeamStrength(roster, category) + facilityFor(moneyLeft).bonus;
   if (mode.id === "luxury-tax")
     return teamStrength(roster) + chemistryBoost(roster, category) - luxuryTax(spentOn(roster));
+  if (mode.id === "one-man-show") return oneManStrength(roster) + chemistryBoost(roster, category);
   return teamStrength(roster) + chemistryBoost(roster, category);
 }
 
@@ -482,6 +498,9 @@ export function simulateMatchSeries(modeId: GameModeId, state: DraftState): Seri
     return simulateSeries(state.userRoster, state.cpuRoster, state.category, "pvp", {
       adjust: { user: -tax.user, cpu: -tax.cpu },
     });
+  }
+  if (mode.id === "one-man-show") {
+    return simulateSeries(state.userRoster, state.cpuRoster, state.category, "pvp", { adjust: oneManAdjust(state) });
   }
   return simulateSeries(state.userRoster, state.cpuRoster, state.category, "pvp");
 }

@@ -91,6 +91,23 @@ export const CPU_STRATEGY: Record<string, Partial<Record<CpuTier, Strategy>>> = 
     "hall-of-fame": { star: 0.258, pace: 0, greed: 1.422, plan: true, guess: 1.251 },
     legend: { star: -0.17, pace: -0.173, greed: 1.019, plan: true, guess: 1.126 },
   },
+  "one-man-show": {
+    rookie: { star: 1.412, pace: 0.505, greed: 1, plan: true, guess: 0.831, oppStar: -0.292, oppGreed: 0.979 },
+    pro: { star: -0.346, pace: -0.82, greed: 0.673, plan: true, guess: 0.519, oppStar: 0.002, oppGreed: 0.714 },
+    starter: { star: 0.256, pace: 0.979, greed: 0.723, plan: true, guess: 0.207, oppStar: 0.721, oppGreed: 0.912 },
+    "all-star": { star: 0.979, pace: -1.448, greed: 0.778, plan: true, guess: 0.306, oppStar: 0.625, oppGreed: 1.538 },
+    superstar: { star: -0.5, pace: -0.286, greed: 0.73, plan: false, guess: 1.096, oppStar: -0.009, oppGreed: 1.577 },
+    "hall-of-fame": {
+      star: 0.331,
+      pace: 0.325,
+      greed: 1.15,
+      plan: false,
+      guess: 1.198,
+      oppStar: -0.26,
+      oppGreed: 0.439,
+    },
+    legend: { star: 0.868, pace: -0.285, greed: 1.407, plan: false, guess: 1.193, oppStar: 1.095, oppGreed: 0.482 },
+  },
   "open-book": {
     rookie: { star: 0.8, pace: 0.766, greed: 1.556, plan: false, guess: 0.5 },
     pro: { star: -1.111, pace: -0.986, greed: 0.449, plan: true, guess: 0.626 },

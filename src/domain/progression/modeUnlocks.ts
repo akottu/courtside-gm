@@ -50,6 +50,7 @@ export const MODE_UNLOCKS: ModeUnlock[] = [
   mode("gauntlet", "Gauntlet", "blacktop", 2),
   mode("nomination", "Nomination", "mystery", 2),
   mode("open-book", "Open Book", "mystery", 2),
+  mode("one-man-show", "One-Man Show", "blacktop", 2),
   mode("sunk-cost", "Sunk Cost", "deficit", 2),
   // Tier 3
   mode("xfactor", "X-Factor", "full-gm", 3),

@@ -47,7 +47,7 @@ alter table public.matches add constraint matches_mode_valid check (
   mode is null or mode in (
     'standard', 'blacktop', 'full-gm', 'deficit', 'mystery', 'nomination', 'sunk-cost', 'xfactor',
     'second-price', 'package-deal', 'downhill', 'falling-price', 'open-book', 'luxury-tax', 'steal',
-    'bidding-war'
+    'bidding-war', 'one-man-show', 'snake-draft', 'mulligan', 'cut-and-choose', 'stock-market'
   )
 );
 

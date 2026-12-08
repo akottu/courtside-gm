@@ -60,6 +60,7 @@ import { drawPool, getPool } from "@/domain/players/pools";
 import { pickRandomPool } from "@/domain/players/randomPool";
 import { random, withSeed } from "@/domain/rng";
 import { luxuryTaxes } from "@/domain/modes/luxuryTax";
+import { oneManAdjust } from "@/domain/modes/oneManShow";
 import { simulateSeries, teamStrength } from "@/domain/simulation/simulation";
 import type { Player } from "@/domain/types";
 
@@ -80,6 +81,7 @@ export const BOT_MODES = [
   "package-deal",
   "falling-price",
   "downhill",
+  "one-man-show",
   "gauntlet",
   "playoff-run",
 ] as const;
@@ -95,6 +97,7 @@ const ARENA_BOT_MODES = [
   "package-deal",
   "falling-price",
   "downhill",
+  "one-man-show",
 ] as const;
 type ArenaBotMode = (typeof ARENA_BOT_MODES)[number];
 const isArenaBotMode = (m: string): m is ArenaBotMode => (ARENA_BOT_MODES as readonly string[]).includes(m);
@@ -423,14 +426,18 @@ function playArenaBotGame(
       };
     }
     const tax = mode === "luxury-tax" ? luxuryTaxes(d) : null;
+    const lean = mode === "one-man-show" ? oneManAdjust(d) : null;
     const series =
       mode === "xfactor"
         ? xfactorSeries(d, `bot-xf-${seed}`)
         : simulateSeries(d.userRoster, d.cpuRoster, d.category, `bot-${mode}-${seed}`, {
             ...(tax ? { adjust: { user: -tax.user, cpu: -tax.cpu } } : {}),
+            ...(lean ? { adjust: lean } : {}),
           });
     const strength = (side: "userRoster" | "cpuRoster") =>
-      mode === "xfactor" || mode === "luxury-tax" ? modeStrength(mode, d[side], d.category) : standardStrength(d, side);
+      mode === "xfactor" || mode === "luxury-tax" || mode === "one-man-show"
+        ? modeStrength(mode, d[side], d.category)
+        : standardStrength(d, side);
     const labels = [...rulesOf(d).slotLabels] as string[];
     return row(
       botId,

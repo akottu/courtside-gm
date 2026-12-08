@@ -8,6 +8,7 @@ import type { IconName } from "./iconPaths";
 const EMOJI_ICONS: Record<string, IconName> = {
   // Modes
   "⭐": "star",
+  "🎤": "mic",
   "🏀": "sports_basketball",
   "📋": "assignment",
   "📉": "trending_down",
