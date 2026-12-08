@@ -4,11 +4,16 @@ import { useState } from "react";
 import Icon from "@/components/ui/Icon";
 import TierRating from "@/components/ui/TierRating";
 import type { DraftState } from "@/domain/draft/draft";
+import { ratingByRound } from "@/domain/modes/stockMarket";
+import Sparkline from "./Sparkline";
 import type { Player } from "@/domain/types";
 
 // Fixed columns so the rows line up like a table: player · whose · open · total · last sale · now · arrow.
+// During the draft the chart is a scrunched column; at the closing bell it gets room.
 const COLS =
-  "grid grid-cols-[minmax(0,1fr)_2.25rem_1.75rem_1.75rem_1.75rem_1.75rem_0.875rem] items-center gap-1 sm:grid-cols-[minmax(0,1fr)_3rem_2.25rem_2.25rem_2.25rem_2.25rem_1rem] sm:gap-2.5";
+  "grid grid-cols-[minmax(0,1fr)_2rem_1.5rem_1.5rem_1.5rem_1.75rem_1.75rem_0.875rem] items-center gap-1 sm:grid-cols-[minmax(0,1fr)_3rem_2.25rem_2.25rem_2.25rem_3.5rem_2.25rem_1rem] sm:gap-2.5";
+const CLOSED_COLS =
+  "grid grid-cols-[minmax(0,1fr)_2rem_1.5rem_1.5rem_1.5rem_3.5rem_1.75rem] items-center gap-1 sm:grid-cols-[minmax(0,1fr)_3rem_2.25rem_2.25rem_2.25rem_6rem_2.25rem] sm:gap-2.5";
 
 /** A move as "+3", "−2" or "±0" (or "–" for no move at all), with its color. */
 function Move({ delta, none = "–" }: { delta: number | null; none?: string }) {
@@ -53,6 +58,7 @@ export default function MarketMoves({
   };
   const rows = [...draft.pool].sort((a, b) => b.rating - a.rating);
   const movers = rows.filter((p) => p.rating !== m.open[p.id]).length;
+  const cols = closed ? CLOSED_COLS : COLS;
 
   return (
     <div className="rounded-2xl border border-neutral-800 bg-neutral-900/60">
@@ -71,14 +77,15 @@ export default function MarketMoves({
       </button>
       {open && (
         <div className="border-t border-neutral-800 px-2 py-3 sm:px-4">
-          <div className={`${COLS} px-1.5 pb-1.5 text-4xs font-bold uppercase text-neutral-600`} aria-hidden>
+          <div className={`${cols} px-1.5 pb-1.5 text-4xs font-bold uppercase text-neutral-600`} aria-hidden>
             <span>Player</span>
             <span>Team</span>
             <span className="text-right">Open</span>
             <span className="text-right">Move</span>
             <span className="text-right">Last</span>
+            <span className="text-center">Chart</span>
             <span className="text-right">{closed ? "Close" : "Now"}</span>
-            <span />
+            {!closed && <span />}
           </div>
           <ul className="flex flex-col">
             {rows.map((p) => {
@@ -89,7 +96,7 @@ export default function MarketMoves({
               return (
                 <li
                   key={p.id}
-                  className={`${COLS} rounded-lg px-1.5 py-1.5 text-xs ${onBlock ? "bg-brand-500/10" : ""}`}
+                  className={`${cols} rounded-lg px-1.5 py-1.5 text-xs ${onBlock ? "bg-brand-500/10" : ""}`}
                 >
                   <span className="min-w-0 truncate text-neutral-200">
                     {p.name} <span className="text-3xs text-neutral-500">{p.positions.join("/")}</span>
@@ -104,10 +111,14 @@ export default function MarketMoves({
                   <span className="text-right font-mono text-2xs text-neutral-400">{opened}</span>
                   <Move delta={p.rating - opened} />
                   <Move delta={lastMove(p.id)} />
+                  <Sparkline
+                    path={ratingByRound(draft, p.id)}
+                    width={closed ? 96 : 56}
+                    height={closed ? 22 : 14}
+                    className={closed ? "h-5 w-full" : "h-3.5 w-full sm:h-4"}
+                  />
                   <TierRating rating={p.rating} className="text-right font-mono text-xs font-bold" />
-                  {closed ? (
-                    <span />
-                  ) : (
+                  {closed ? null : (
                     <Icon
                       name={up ? "trending_up" : "trending_down"}
                       className={up ? "text-emerald-400" : "text-red-400"}

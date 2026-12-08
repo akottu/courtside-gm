@@ -1,32 +1,10 @@
 import Icon from "@/components/ui/Icon";
 import type { DraftState } from "@/domain/draft/draft";
-import { MARKET_TREND_HIT, ratingPath } from "@/domain/modes/stockMarket";
+import { MARKET_TREND_HIT, ratingByRound } from "@/domain/modes/stockMarket";
+import Sparkline from "./Sparkline";
 import type { Player } from "@/domain/types";
 
 const PCT = Math.round(MARKET_TREND_HIT * 100);
-
-/** A small line of a player's rating over the draft. */
-function Sparkline({ path }: { path: number[] }) {
-  if (path.length < 2) return <span className="text-3xs text-neutral-600">No moves yet</span>;
-  const w = 96;
-  const h = 24;
-  const lo = Math.min(...path);
-  const hi = Math.max(...path);
-  const span = Math.max(1, hi - lo);
-  const pts = path.map((r, i) => `${(i / (path.length - 1)) * w},${h - 2 - ((r - lo) / span) * (h - 4)}`).join(" ");
-  const up = path[path.length - 1] >= path[0];
-  return (
-    <svg
-      width={w}
-      height={h}
-      viewBox={`0 0 ${w} ${h}`}
-      aria-hidden
-      className={up ? "text-emerald-400" : "text-red-400"}
-    >
-      <polyline points={pts} fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
-    </svg>
-  );
-}
 
 /** Stock Market's quote for the player up: open, now, the change, his path so far, and his arrow. */
 export default function MarketQuote({ draft, player }: { draft: DraftState; player: Player }) {
@@ -44,7 +22,11 @@ export default function MarketQuote({ draft, player }: { draft: DraftState; play
           {change > 0 ? `+${change}` : change < 0 ? `−${-change}` : "±0"}
         </span>
       </div>
-      <Sparkline path={ratingPath(draft, player.id)} />
+      {m.ticks.length === 0 ? (
+        <span className="text-3xs text-neutral-600">No moves yet</span>
+      ) : (
+        <Sparkline path={ratingByRound(draft, player.id)} />
+      )}
       <span
         className={`font-semibold ${trend === 1 ? "text-emerald-400" : "text-red-400"}`}
         title={`His next move goes this way ${PCT}% of the time`}

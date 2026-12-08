@@ -6,7 +6,7 @@ Every action a player or the server can take, read from the code, and the tests 
 - **Tests** (generated): the test files that import the rule, reach the route and name the op, visit the page, or name the database function or table. Guard tests (`api/guards/`) cover every route's refusal of callers without credentials.
 - **Happy / Sad / Invalid** (written by people): `yes` when a test in the Tests column checks that path, `missing`, or `n/a: <reason>` when the path can't happen. **Notes** (written by people): anything a reader needs, e.g. “only reached through X”.
 
-**825 actions: 805 have all three paths, 20 are missing at least one, 0 are unreviewed.**
+**826 actions: 806 have all three paths, 20 are missing at least one, 0 are unreviewed.**
 
 ## API /api/account/admin
 
@@ -662,6 +662,7 @@ Every action a player or the server can take, read from the code, and the tests 
 | `modes/stockMarket.ts expectedClose` | [unit/modes/stockMarket.test.ts](unit/modes/stockMarket.test.ts) | yes | yes | n/a: takes the draft engine's own state | stockMarket.test: leans with the arrow; the rating itself once nobody's left to sell. |
 | `modes/stockMarket.ts marketAfterSale` | [unit/modes/stockMarket.test.ts](unit/modes/stockMarket.test.ts) | yes | yes | yes | stockMarket.test: two movers 1-4 everywhere, ~2/3 with the arrow; tie -> no move; no market -> unchanged. |
 | `modes/stockMarket.ts marketView` | [unit/modes/stockMarket.test.ts](unit/modes/stockMarket.test.ts) | yes | n/a: any market has a view | yes | stockMarket.test: everyone at expected close; no market -> unchanged. |
+| `modes/stockMarket.ts ratingByRound` | [unit/modes/stockMarket.test.ts](unit/modes/stockMarket.test.ts) | yes | n/a: a player who never moved is a flat line | yes | stockMarket.test: a point per sale, open first, now last; no market -> []. |
 | `modes/stockMarket.ts ratingPath` | [unit/modes/stockMarket.test.ts](unit/modes/stockMarket.test.ts) | yes | n/a: an unmoved player's path is his open | yes | stockMarket.test: open then each move; no market -> []. |
 | `modes/stockMarket.ts withMarket` | [unit/modes/stockMarket.test.ts](unit/modes/stockMarket.test.ts) | yes | n/a: opens any draft | n/a: takes a fresh draft | stockMarket.test: opens on the board's ratings with an arrow each. |
 | `modes/survivor.ts replacementChoices` | [unit/modes/survivor.test.ts](unit/modes/survivor.test.ts) | yes | yes | yes | unit/modes/survivor: untaken players best first; sad: nobody left |
