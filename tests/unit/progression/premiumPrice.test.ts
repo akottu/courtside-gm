@@ -3,6 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { COINS } from "@/domain/progression/coins";
+import { achievementById } from "@/domain/progression/achievements";
 import {
   COURTS,
   HEADERS,
@@ -35,7 +36,7 @@ test("a team court and header cost the first price, specials more, the top ones 
   assert.equal(premiumCost("court:finals"), III);
   assert.equal(premiumCost("header:LAL"), I);
   assert.equal(premiumCost("header:spotlight"), III);
-  assert.equal(Object.keys(COURTS).length, 34);
+  assert.equal(Object.values(COURTS).filter((c) => c.team).length, 30);
   assert.equal(Object.keys(HEADERS).length, 34);
 });
 
@@ -46,6 +47,14 @@ test("a tier's item id and price: I is the bare id, II and III carry @2 and @3",
   );
   assert.deepEqual([tierCost(1), tierCost(2), tierCost(3)], [I, II, III]);
   for (const t of [1, 2, 3] as const) assert.equal(premiumCost(tierItem("ring", "eclipse", t)), tierCost(t));
+});
+
+test("an earned court is priced like any other, and names a real achievement to earn first", () => {
+  assert.equal(premiumCost("court:heat-check"), II);
+  assert.equal(premiumCost("court:hall-of-fame"), III);
+  const earned = Object.values(COURTS).filter((c) => c.earnedBy);
+  assert.equal(earned.length, 4);
+  for (const c of earned) assert.ok(achievementById.has(c.earnedBy!), `${c.label}: ${c.earnedBy}`);
 });
 
 test("the tier owned is the highest one bought", () => {

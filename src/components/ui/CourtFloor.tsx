@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import CourtLines from "./CourtLines";
-import { COURTS } from "@/domain/progression/premiumCosmetics";
+import { COURTS, type Floor } from "@/domain/progression/premiumCosmetics";
+
+const LIGHT_FLOORS: ReadonlySet<Floor> = new Set<Floor>(["marble", "cream", "blonde", "grey"]);
 
 /**
  * A GM's court (src/domain/progression/premiumCosmetics) drawn behind what's
@@ -27,7 +29,11 @@ export default function CourtFloor({
   return (
     <div className="relative overflow-hidden rounded-2xl p-2.5">
       <CourtLines court={c} initials={initials} />
-      <div className="pointer-events-none absolute inset-0 bg-neutral-950/50" aria-hidden />
+      {/* Light floors need a deeper wash for the roster's text to read. */}
+      <div
+        className={`pointer-events-none absolute inset-0 ${LIGHT_FLOORS.has(c.floor) ? "bg-neutral-950/70" : "bg-neutral-950/50"}`}
+        aria-hidden
+      />
       <div className={`relative ${className}`}>{children}</div>
     </div>
   );

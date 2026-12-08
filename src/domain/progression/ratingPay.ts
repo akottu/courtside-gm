@@ -17,7 +17,7 @@ export const RATING_ACTIVE_DAYS = 14;
 /** Coins an hour for 1st..5th. */
 export const RATING_HOURLY = {
   standard: [10, 8, 6, 4, 2],
-  other: [2, 2, 1, 1, 1],
+  other: [5, 4, 3, 2, 1],
 } as const;
 /** The coin ledger's source for these payments (not held to the daily coin cap). */
 export const RATING_PAY_SOURCE = "rating_hour";

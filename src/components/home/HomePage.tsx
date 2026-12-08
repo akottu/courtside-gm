@@ -123,9 +123,6 @@ export default function HomePage({
               <Link href="/how-to-play" className="transition hover:text-brand-400">
                 How to play
               </Link>
-              <Link href="/pools" className="transition hover:text-brand-400">
-                Player pools
-              </Link>
               <Link href="/privacy" className="transition hover:text-brand-400">
                 Privacy
               </Link>
