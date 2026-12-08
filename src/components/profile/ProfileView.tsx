@@ -14,6 +14,9 @@ import { useAuth } from "@/hooks/AuthContext";
 import { usePublicProfile } from "@/hooks/usePublicProfile";
 import { computeProfileStats, isHeadToHead } from "@/domain/simulation/stats";
 import { useFriends } from "@/hooks/useFriends";
+import HeaderBanner from "@/components/ui/HeaderBanner";
+import HomeCourt from "./HomeCourt";
+import { parseStyle } from "@/domain/progression/cosmetics";
 
 const LIST_CAP = 5;
 
@@ -84,9 +87,16 @@ export default function ProfileView({ userId }: { userId: string }) {
     );
   }
 
+  const look = parseStyle(profile.avatar_url);
+  // Their best team against the CPU stands on their court.
+  const best = (games ?? []).find((g) => g.id === cpuStats.bestTeam?.gameId) ?? null;
+
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-[1120px] flex-col gap-7 px-4 pb-16 pt-6 sm:px-6">
-      <div className="flex flex-wrap items-center gap-5">
+      <HeaderBanner
+        header={look.header}
+        className={`flex flex-wrap items-center gap-5 ${look.header ? "px-5 py-6 sm:px-7" : ""}`}
+      >
         <Avatar name={profile.display_name} url={profile.avatar_url} size={88} />
         <div className="min-w-0">
           <h1 className="text-[30px] font-extrabold tracking-tight text-white sm:text-[34px]">
@@ -116,7 +126,9 @@ export default function ProfileView({ userId }: { userId: string }) {
             </Link>
           )}
         </div>
-      </div>
+      </HeaderBanner>
+
+      <HomeCourt court={look.court} name={profile.display_name} best={best} />
 
       {(games ?? []).length === 0 ? (
         <div className="rounded-2xl border border-neutral-800 bg-neutral-900/40 py-14 text-center">

@@ -10,6 +10,9 @@ import ChemistryOffNote from "./ChemistryOffNote";
 import PlayerCard from "./PlayerCard";
 import PlayerSilhouette from "@/components/ui/PlayerSilhouette";
 import RosterSlot from "./RosterSlot";
+import CourtFloor, { courtInitials } from "@/components/ui/CourtFloor";
+import { useMyStyle } from "@/hooks/AchievementsContext";
+import { useAuth } from "@/hooks/AuthContext";
 import NominationPicker, { NominatedBy, NominationWaiting } from "./NominationPicker";
 import RosterTabs from "./RosterTabs";
 import StealOfferPanel from "./StealOfferPanel";
@@ -63,6 +66,9 @@ interface DraftBoardProps {
   onSteal?: (take: boolean) => void;
   /** The catalog mode, for the Rules button, when the draft alone can't tell (a run's round, The Cut). */
   modeId?: string;
+  /** The courts drawn behind each roster (premium cosmetics). Leave out for yours behind your roster and
+   *  none behind the CPU's; a head-to-head page passes both. */
+  courts?: { user?: string | null; opp?: string | null };
 }
 
 function chemistryFor(roster: Roster, category: string) {
@@ -97,8 +103,13 @@ export default function DraftBoard({
   origin,
   onSteal,
   modeId,
+  courts,
 }: DraftBoardProps) {
   const rules = rulesOf(draft);
+  const myStyle = useMyStyle();
+  const { displayName } = useAuth();
+  const userCourt = courts ? courts.user : myStyle?.court;
+  const oppCourt = courts?.opp;
   // After a bid resolves, keep the result (and the slot prompt) on screen.
   const centerRef = useScrollIntoView<HTMLDivElement>(`${draft.phase}-${draft.history.length}`);
 
@@ -211,7 +222,7 @@ export default function DraftBoard({
                 {pkg ? `${filled(draft.userRoster) * 2}/6` : `${filled(draft.userRoster)}/${draft.userRoster.length}`}
               </span>
             </h2>
-            <div className="flex flex-col gap-2">
+            <CourtFloor court={userCourt} initials={courtInitials(displayName)} className="flex flex-col gap-2">
               {userShown.map((entry, i) => (
                 <RosterSlot
                   key={i}
@@ -244,7 +255,7 @@ export default function DraftBoard({
                 />
               ))}
               {pkg && <CutSlot entry={pkg.user.cut} category={draft.category} />}
-            </div>
+            </CourtFloor>
           </div>
 
           <div ref={centerRef} className="order-1 flex min-w-0 flex-col items-center gap-4 md:order-2">
@@ -337,7 +348,7 @@ export default function DraftBoard({
                 {pkg ? `${filled(draft.cpuRoster) * 2}/6` : `${filled(draft.cpuRoster)}/${draft.cpuRoster.length}`}
               </span>
             </h2>
-            <div className="flex flex-col gap-2">
+            <CourtFloor court={oppCourt} initials={courtInitials(opponent)} className="flex flex-col gap-2">
               {cpuShown.map((entry, i) => (
                 <RosterSlot
                   key={i}
@@ -359,7 +370,7 @@ export default function DraftBoard({
                 />
               ))}
               {pkg && <CutSlot entry={pkg.cpu.cut} category={draft.category} />}
-            </div>
+            </CourtFloor>
           </div>
         </div>
 

@@ -21,7 +21,7 @@ export default function GmLabel({
   const title = showTitle && s.title ? achievementById.get(s.title)?.name : undefined;
   return (
     <span className={`min-w-0 ${title ? "flex flex-col leading-tight" : ""} ${className}`}>
-      <span className="truncate" style={nameStyle(s.color)}>
+      <span className="truncate" style={nameStyle(s.color, s.colorTier)}>
         {name}
       </span>
       {title && (

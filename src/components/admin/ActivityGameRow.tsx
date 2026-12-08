@@ -24,7 +24,7 @@ export default function ActivityGameRow({ game, now }: { game: ActivityGame; now
           <Link
             href={`/profile/${game.userId}`}
             className="truncate font-semibold text-white hover:underline"
-            style={nameStyle(style.color)}
+            style={nameStyle(style.color, style.colorTier)}
           >
             {game.name}
           </Link>

@@ -54,6 +54,9 @@ export const COINS = {
 
   // Cosmetic costs
   JERSEY_COST: 150, // Per jersey avatar
+  /** Premium cosmetics (src/domain/progression/premiumCosmetics): tier I, II and III of a ring or name
+   *  color (each upgrade paid on its own), and the three price levels of courts and headers. */
+  PREMIUM_TIERS: [2000, 5000, 10000] as const,
 
   // Daily draft leaderboard (top 5 by team rating, wins only)
   // Big incentive to play dailies and compete for the top spot

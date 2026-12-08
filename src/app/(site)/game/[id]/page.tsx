@@ -8,6 +8,7 @@ import Link from "next/link";
 import CenteredMessage from "@/components/ui/CenteredMessage";
 import ModeResults, { ResultActions } from "@/components/draft/ModeResults";
 import { useAuth } from "@/hooks/AuthContext";
+import { useGmStyle } from "@/hooks/useGmStyle";
 import { rebuildSavedGame } from "@/domain/modes/savedGame";
 import { categoryName } from "@/domain/simulation/stats";
 import { useSavedGame } from "@/hooks/useSavedGame";
@@ -105,6 +106,8 @@ export default function GamePage({ params }: { params: { id: string } }) {
   const loaded = useSavedGame(params.id);
   const game = loaded.status === "done" ? (loaded.data?.game ?? null) : null;
   const ownerName = loaded.status === "done" ? (loaded.data?.ownerName ?? "GM") : "GM";
+  // Someone else's game shows their court behind their lineup.
+  const ownerStyle = useGmStyle(game && game.user_id !== user?.id ? game.user_id : null);
 
   const rebuilt = useMemo(() => {
     if (!game) return null;
@@ -179,6 +182,7 @@ export default function GamePage({ params }: { params: { id: string } }) {
       opponent={opponent}
       userLabel={mine ? "Your Squad" : `${ownerName}'s Squad`}
       selfName={mine ? "You" : ownerName}
+      courts={mine ? undefined : { user: ownerStyle?.court, userName: ownerName }}
       savedRecap={game.recap_text ? { text: game.recap_text, source: game.recap_source } : null}
       status={
         <div className="text-center">

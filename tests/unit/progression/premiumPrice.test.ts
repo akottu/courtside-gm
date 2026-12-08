@@ -1,0 +1,77 @@
+// What a premium cosmetic costs and what it needs first (premiumCost / premiumNeeds,
+// src/domain/progression/premiumCosmetics.ts): the server's prices for the shop.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { COINS } from "@/domain/progression/coins";
+import {
+  COURTS,
+  HEADERS,
+  ownedTier,
+  premiumCost,
+  premiumNeeds,
+  tierCost,
+  tierItem,
+} from "@/domain/progression/premiumCosmetics";
+
+const [I, II, III] = COINS.PREMIUM_TIERS;
+
+// ── Happy ────────────────────────────────────────────────────────────
+
+test("a set's ring or color costs tier I's price, and each upgrade its own tier's price", () => {
+  assert.equal(premiumCost("ring:dynasty"), I);
+  assert.equal(premiumCost("ring:dynasty@2"), II);
+  assert.equal(premiumCost("color:voltage@3"), III);
+});
+
+test("an upgrade needs the tier right below it; tier I needs nothing", () => {
+  assert.equal(premiumNeeds("ring:dynasty"), null);
+  assert.equal(premiumNeeds("ring:dynasty@2"), "ring:dynasty");
+  assert.equal(premiumNeeds("color:eclipse@3"), "color:eclipse@2");
+});
+
+test("a team court and header cost the first price, specials more, the top ones the third", () => {
+  assert.equal(premiumCost("court:BOS"), I);
+  assert.equal(premiumCost("court:neon"), II);
+  assert.equal(premiumCost("court:finals"), III);
+  assert.equal(premiumCost("header:LAL"), I);
+  assert.equal(premiumCost("header:spotlight"), III);
+  assert.equal(Object.keys(COURTS).length, 34);
+  assert.equal(Object.keys(HEADERS).length, 34);
+});
+
+test("a tier's item id and price: I is the bare id, II and III carry @2 and @3", () => {
+  assert.deepEqual(
+    [1, 2, 3].map((t) => tierItem("color", "glacier", t as 1 | 2 | 3)),
+    ["color:glacier", "color:glacier@2", "color:glacier@3"],
+  );
+  assert.deepEqual([tierCost(1), tierCost(2), tierCost(3)], [I, II, III]);
+  for (const t of [1, 2, 3] as const) assert.equal(premiumCost(tierItem("ring", "eclipse", t)), tierCost(t));
+});
+
+test("the tier owned is the highest one bought", () => {
+  assert.equal(ownedTier("ring", "dynasty", ["ring:dynasty", "ring:dynasty@2"]), 2);
+  assert.equal(ownedTier("ring", "dynasty", ["color:dynasty@3"]), 0);
+});
+
+// ── Sad ──────────────────────────────────────────────────────────────
+
+test("an achievement ring or color, a jersey or a pool isn't premium", () => {
+  for (const id of ["ring:gold", "color:ATL", "jersey:1", "mode:snake-draft"]) assert.equal(premiumCost(id), null, id);
+});
+
+// ── Invalid ──────────────────────────────────────────────────────────
+
+test("unknown sets, courts and headers, a tier past III, and a tiered court have no price", () => {
+  for (const id of [
+    "ring:nope",
+    "court:nowhere",
+    "header:nope",
+    "ring:dynasty@4",
+    "ring:dynasty@1",
+    "court:BOS@2",
+    "",
+  ]) {
+    assert.equal(premiumCost(id), null, id);
+    assert.equal(premiumNeeds(id), null, id);
+  }
+});

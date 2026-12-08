@@ -27,6 +27,13 @@ export async function fetchPublicProfile(client: SupabaseClient, id: string): Pr
   return error || !data ? null : (data as PublicProfile);
 }
 
+/** A player's picture and look (profiles.avatar_url, src/domain/progression/cosmetics), or null. */
+export async function fetchAvatarUrl(client: SupabaseClient, id: string): Promise<string | null> {
+  const { data, error } = await client.from("profiles").select("avatar_url").eq("id", id).maybeSingle();
+  if (error) throw new Error(error.message);
+  return (data?.avatar_url as string | null | undefined) ?? null;
+}
+
 /** The player id for a username, or null when no one has it. */
 export async function profileIdByUsername(client: SupabaseClient, username: string): Promise<string | null> {
   const { data, error } = await client.rpc("get_profile_by_username", { uname: username });

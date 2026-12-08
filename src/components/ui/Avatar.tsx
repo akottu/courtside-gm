@@ -1,5 +1,6 @@
 import PlayerSilhouette from "./PlayerSilhouette";
 import { parseStyle, RINGS } from "@/domain/progression/cosmetics";
+import { PREMIUM_SETS, TIER_NAMES } from "@/domain/progression/premiumCosmetics";
 import { jerseyAvatarPlayer, NO_AVATAR } from "@/domain/players/jerseyAvatar";
 import { jerseyNumber } from "@/domain/types";
 
@@ -28,10 +29,30 @@ interface AvatarProps {
  */
 export default function Avatar({ name, url, size = 32, className = "" }: AvatarProps) {
   const style = parseStyle(url);
+  const pad = Math.max(2, Math.round(size * 0.09));
+  const set = style.ring ? PREMIUM_SETS[style.ring] : undefined;
+  if (set) {
+    // A premium ring: II spins, III spins faster and pulses with light.
+    const tier = style.ringTier ?? 1;
+    return (
+      <span
+        className={`relative inline-flex shrink-0 items-center justify-center rounded-full ${tier === 3 ? "cosmetic-pulse" : ""} ${className}`}
+        style={{ width: size, height: size, padding: pad, ["--cosmetic-glow" as string]: `${set.glow}aa` }}
+        title={`${set.label} ring ${TIER_NAMES[tier]}`}
+      >
+        <span className="absolute inset-0 overflow-hidden rounded-full" aria-hidden>
+          <span
+            className={`absolute inset-0 ${tier === 3 ? "cosmetic-spin-fast" : tier === 2 ? "cosmetic-spin" : ""}`}
+            style={{ background: set.ring }}
+          />
+        </span>
+        <Picture name={name} url={style.avatar} size={size - pad * 2} className="relative" />
+      </span>
+    );
+  }
   const ring = style.ring ? RINGS[style.ring] : undefined;
   if (!ring) return <Picture name={name} url={style.avatar} size={size} className={className} />;
   // A ring: the picture sits inside a thin circle of the ring's gradient.
-  const pad = Math.max(2, Math.round(size * 0.09));
   return (
     <span
       className={`inline-flex shrink-0 items-center justify-center rounded-full ${className}`}

@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { NO_AVATAR } from "@/domain/players/jerseyAvatar";
 import { jerseyColors } from "@/domain/players/jerseyColors";
+import { COURTS, HEADERS, PREMIUM_SETS, type Tier } from "./premiumCosmetics";
 
 /**
  * What a GM shows off: their picture (a photo, a legend's jersey, or
@@ -10,8 +11,10 @@ import { jerseyColors } from "@/domain/players/jerseyColors";
  *
  *   "https://…", "jersey:23", "none"         a picture alone (older rows)
  *   'style:{"a":"jersey:23","c":"LAL","r":"gold"}'   picture plus extras
+ *   'style:{"r":"dynasty","rt":3,"k":"BOS","h":"aurora"}'   premium: ring tier, court, header
  *
- * Cosmetics are unlocked through achievements (src/domain/progression/achievements.ts).
+ * Cosmetics are unlocked through achievements (src/domain/progression/achievements.ts);
+ * premium ones are bought outright (src/domain/progression/premiumCosmetics.ts).
  */
 
 export interface ProfileStyle {
@@ -23,6 +26,14 @@ export interface ProfileStyle {
   ring?: string;
   /** A title: the id of an unlocked achievement, worn under the name. */
   title?: string;
+  /** A premium ring's tier past I (PREMIUM_SETS). */
+  ringTier?: 2 | 3;
+  /** A premium name color's tier past I. */
+  colorTier?: 2 | 3;
+  /** The court behind the GM's roster (COURTS). */
+  court?: string;
+  /** The banner across their profile (HEADERS). */
+  header?: string;
 }
 
 const STYLE_PREFIX = "style:";
@@ -31,12 +42,28 @@ export function parseStyle(value: string | null | undefined): ProfileStyle {
   if (!value) return { avatar: null };
   if (!value.startsWith(STYLE_PREFIX)) return { avatar: value };
   try {
-    const raw = JSON.parse(value.slice(STYLE_PREFIX.length)) as { a?: unknown; c?: unknown; r?: unknown; t?: unknown };
+    const raw = JSON.parse(value.slice(STYLE_PREFIX.length)) as Record<string, unknown>;
+    const str = (v: unknown) => (typeof v === "string" && v ? v : undefined);
+    const ring =
+      str(raw.r) && (RINGS[raw.r as string] || PREMIUM_SETS[raw.r as string]) ? (raw.r as string) : undefined;
+    const color =
+      str(raw.c) && (NAME_COLORS[raw.c as string] || PREMIUM_SETS[raw.c as string]) ? (raw.c as string) : undefined;
+    // A tier only means something on a premium ring or color.
+    const tier = (v: unknown, id: string | undefined) =>
+      id && PREMIUM_SETS[id] && (v === 2 || v === 3) ? (v as 2 | 3) : undefined;
+    const ringTier = tier(raw.rt, ring);
+    const colorTier = tier(raw.ct, color);
+    const court = str(raw.k) && COURTS[raw.k as string] ? (raw.k as string) : undefined;
+    const header = str(raw.h) && HEADERS[raw.h as string] ? (raw.h as string) : undefined;
     return {
-      avatar: typeof raw.a === "string" && raw.a ? raw.a : null,
-      ...(typeof raw.c === "string" && NAME_COLORS[raw.c] ? { color: raw.c } : {}),
-      ...(typeof raw.r === "string" && RINGS[raw.r] ? { ring: raw.r } : {}),
-      ...(typeof raw.t === "string" && raw.t.length <= 40 ? { title: raw.t } : {}),
+      avatar: str(raw.a) ?? null,
+      ...(color ? { color } : {}),
+      ...(ring ? { ring } : {}),
+      ...(typeof raw.t === "string" && raw.t && raw.t.length <= 40 ? { title: raw.t } : {}),
+      ...(ringTier ? { ringTier } : {}),
+      ...(colorTier ? { colorTier } : {}),
+      ...(court ? { court } : {}),
+      ...(header ? { header } : {}),
     };
   } catch {
     return { avatar: null };
@@ -44,8 +71,21 @@ export function parseStyle(value: string | null | undefined): ProfileStyle {
 }
 
 export function buildStyle(style: ProfileStyle): string | null {
-  if (!style.color && !style.ring && !style.title) return style.avatar;
-  return STYLE_PREFIX + JSON.stringify({ a: style.avatar ?? undefined, c: style.color, r: style.ring, t: style.title });
+  if (!style.color && !style.ring && !style.title && !style.court && !style.header) return style.avatar;
+  const premium = (id: string | undefined) => (id && PREMIUM_SETS[id] ? id : undefined);
+  return (
+    STYLE_PREFIX +
+    JSON.stringify({
+      a: style.avatar ?? undefined,
+      c: style.color,
+      r: style.ring,
+      t: style.title,
+      rt: premium(style.ring) && style.ringTier,
+      ct: premium(style.color) && style.colorTier,
+      k: style.court,
+      h: style.header,
+    })
+  );
 }
 export { NO_AVATAR };
 
@@ -64,39 +104,8 @@ export interface NameColor {
   cost: number;
 }
 
-/** The 30 franchises, keyed by current name; historical names map onto them. */
-export const FRANCHISES: { id: string; team: string; city: string; color: string }[] = [
-  { id: "ATL", team: "Hawks", city: "Atlanta", color: "#E03A3E" },
-  { id: "BOS", team: "Celtics", city: "Boston", color: "#007A33" },
-  { id: "BKN", team: "Nets", city: "Brooklyn", color: "#8A8D8F" },
-  { id: "CHA", team: "Hornets", city: "Charlotte", color: "#00788C" },
-  { id: "CHI", team: "Bulls", city: "Chicago", color: "#CE1141" },
-  { id: "CLE", team: "Cavaliers", city: "Cleveland", color: "#860038" },
-  { id: "DAL", team: "Mavericks", city: "Dallas", color: "#00538C" },
-  { id: "DEN", team: "Nuggets", city: "Denver", color: "#FEC524" },
-  { id: "DET", team: "Pistons", city: "Detroit", color: "#1D42BA" },
-  { id: "GSW", team: "Warriors", city: "Golden State", color: "#FFC72C" },
-  { id: "HOU", team: "Rockets", city: "Houston", color: "#CE1141" },
-  { id: "IND", team: "Pacers", city: "Indiana", color: "#FDBB30" },
-  { id: "LAC", team: "Clippers", city: "LA", color: "#C8102E" },
-  { id: "LAL", team: "Lakers", city: "Los Angeles", color: "#FDB927" },
-  { id: "MEM", team: "Grizzlies", city: "Memphis", color: "#5D76A9" },
-  { id: "MIA", team: "Heat", city: "Miami", color: "#98002E" },
-  { id: "MIL", team: "Bucks", city: "Milwaukee", color: "#00471B" },
-  { id: "MIN", team: "Timberwolves", city: "Minnesota", color: "#78BE20" },
-  { id: "NOP", team: "Pelicans", city: "New Orleans", color: "#B4975A" },
-  { id: "NYK", team: "Knicks", city: "New York", color: "#F58426" },
-  { id: "OKC", team: "Thunder", city: "Oklahoma City", color: "#007AC1" },
-  { id: "ORL", team: "Magic", city: "Orlando", color: "#0077C0" },
-  { id: "PHI", team: "76ers", city: "Philadelphia", color: "#006BB6" },
-  { id: "PHX", team: "Suns", city: "Phoenix", color: "#E56020" },
-  { id: "POR", team: "Trail Blazers", city: "Portland", color: "#E03A3E" },
-  { id: "SAC", team: "Kings", city: "Sacramento", color: "#5A2D81" },
-  { id: "SAS", team: "Spurs", city: "San Antonio", color: "#C4CED4" },
-  { id: "TOR", team: "Raptors", city: "Toronto", color: "#CE1141" },
-  { id: "UTA", team: "Jazz", city: "Utah", color: "#00A9B7" },
-  { id: "WAS", team: "Wizards", city: "Washington", color: "#E31837" },
-];
+export { FRANCHISES } from "./franchises";
+import { FRANCHISES } from "./franchises";
 
 const HISTORICAL: Record<string, string> = {
   SuperSonics: "Thunder",
@@ -178,8 +187,21 @@ export const NAME_COLORS: Record<string, NameColor> = {
   },
 };
 
-/** Inline style for a GM's name in their chosen color (empty if none). */
-export function nameStyle(colorId: string | undefined): CSSProperties {
+/** Inline style for a GM's name in their chosen color (empty if none), at its tier for a premium one. */
+export function nameStyle(colorId: string | undefined, tier?: Tier): CSSProperties {
+  const set = colorId ? PREMIUM_SETS[colorId] : undefined;
+  if (set) {
+    const clip = { WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" } as const;
+    if (!tier || tier === 1) return { backgroundImage: set.color, ...clip };
+    // II flows (the gradient drawn twice as wide drifts across); III also glows.
+    return {
+      backgroundImage: set.color,
+      backgroundSize: "200% 100%",
+      animation: "cosmetic-flow 4s linear infinite",
+      ...(tier === 3 ? { filter: `drop-shadow(0 0 6px ${set.glow}99)` } : {}),
+      ...clip,
+    };
+  }
   const c = colorId ? NAME_COLORS[colorId] : undefined;
   if (!c) return {};
   if (!c.gradient) return { color: c.css };

@@ -54,6 +54,7 @@ export async function POST(request: Request) {
     }
 
     if (result === "poor") return NextResponse.json({ error: "Not enough coins" }, { status: 402 });
+    if (result === "needs") return NextResponse.json({ error: "Buy the tier below first." }, { status: 409 });
     return NextResponse.json({ ok: true });
   } catch (err) {
     if (err instanceof HttpError) return NextResponse.json({ error: err.message }, { status: err.status });
