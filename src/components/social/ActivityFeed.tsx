@@ -146,6 +146,7 @@ export default function ActivityFeed() {
         if (g.mode === "snake-draft") return "Snake Draft";
         if (g.mode === "mulligan") return "Mulligan";
         if (g.mode === "cut-and-choose") return "You Cut, I Choose";
+        if (g.mode === "stock-market") return "Stock Market";
         return "Standard";
       }
 

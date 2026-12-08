@@ -65,6 +65,7 @@ export const MODE_UNLOCKS: ModeUnlock[] = [
   mode("tag-team", "Tag Team", "sealed-list", 4),
   mode("falling-price", "Falling Price", "sunk-cost", 3),
   mode("luxury-tax", "Luxury Tax", "sunk-cost", 3),
+  mode("stock-market", "Stock Market", "mulligan", 3),
   // Tier 4
   mode("group-gauntlet", "The Cut", "playoff-run", 4, false),
   mode("survivor", "Survivor", "playoff-run", 4),

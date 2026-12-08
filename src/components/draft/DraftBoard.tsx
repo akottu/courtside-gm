@@ -18,6 +18,7 @@ import MulliganRedoNote from "./MulliganRedoNote";
 import SnakePicker from "./SnakePicker";
 import CutChoosePanel from "./CutChoosePanel";
 import { oneManNote } from "./oneManNote";
+import { marketNote } from "./marketNote";
 import { chemistryBonuses, teammatePairs } from "@/domain/draft/chemistry";
 import { canUserBid, downhillCap, openSlots, rulesOf, type DraftState } from "@/domain/draft/draft";
 import { getDraftRules } from "@/domain/draft/draftRules";
@@ -48,6 +49,8 @@ interface DraftBoardProps {
   belowCard?: ReactNode;
   /** Replaces the bid pad while bidding (Falling Price's ticking price). */
   bidControls?: ReactNode;
+  /** Under the bid pad, in every phase (Stock Market's board). */
+  belowPad?: ReactNode;
   /** Who the other side is; "CPU" unless this is a head-to-head match. */
   opponent?: string;
   /** Nomination mode: you put a player up for bid. */
@@ -86,6 +89,7 @@ export default function DraftBoard({
   renderBiddingCard,
   belowCard,
   bidControls,
+  belowPad,
   opponent = "CPU",
   onNominate,
   origin,
@@ -225,7 +229,13 @@ export default function DraftBoard({
                   category={draft.category}
                   onPlace={onPlace}
                   noPrice={!!draft.snake || !!draft.cut}
-                  note={draft.oneManShow ? oneManNote(userShown, i) : undefined}
+                  note={
+                    draft.oneManShow
+                      ? oneManNote(userShown, i)
+                      : draft.market
+                        ? marketNote(draft, "user", i)
+                        : undefined
+                  }
                 />
               ))}
               {pkg && <CutSlot entry={pkg.user.cut} category={draft.category} />}
@@ -308,6 +318,8 @@ export default function DraftBoard({
               </div>
             )}
 
+            {belowPad}
+
             <GameNav origin={origin} />
           </div>
 
@@ -334,7 +346,9 @@ export default function DraftBoard({
                   chemistryBonus={cpuChem.bonuses[i]}
                   category={draft.category}
                   noPrice={!!draft.snake || !!draft.cut}
-                  note={draft.oneManShow ? oneManNote(cpuShown, i) : undefined}
+                  note={
+                    draft.oneManShow ? oneManNote(cpuShown, i) : draft.market ? marketNote(draft, "cpu", i) : undefined
+                  }
                 />
               ))}
               {pkg && <CutSlot entry={pkg.cpu.cut} category={draft.category} />}

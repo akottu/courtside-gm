@@ -27,6 +27,10 @@ import LuxuryTaxMeter from "@/components/draft/LuxuryTaxMeter";
 import SnakePicker from "@/components/draft/SnakePicker";
 import CutChoosePanel from "@/components/draft/CutChoosePanel";
 import { oneManNote } from "@/components/draft/oneManNote";
+import { marketNote } from "@/components/draft/marketNote";
+import MarketTicker from "@/components/draft/MarketTicker";
+import MarketQuote from "@/components/draft/MarketQuote";
+import MarketBoard from "@/components/draft/MarketBoard";
 import StealStatus from "@/components/draft/StealStatus";
 import MulliganStatus from "@/components/draft/MulliganStatus";
 import MulliganOfferPanel from "@/components/draft/MulliganOfferPanel";
@@ -490,6 +494,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
           <ModeRuleNote state={s} />
           {s.steal && <StealStatus draft={s} opponent={opp} />}
           {s.mulligan && <MulliganStatus draft={s} opponent={opp} />}
+          {s.market && <MarketTicker draft={s} />}
           <ChemistryOffNote category={s.category} />
           <div className="grid grid-cols-1 gap-6 md:grid-cols-[1fr_minmax(0,320px)_1fr]">
             {/* Mobile: one roster at a time, with how full each is */}
@@ -533,7 +538,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                     }
                     onPlace={(slot) => void act({ op: "place", id: match.id, slot })}
                     noPrice={!!s.snake || !!s.cut}
-                    note={s.oneManShow ? oneManNote(s.userRoster, i) : undefined}
+                    note={s.oneManShow ? oneManNote(s.userRoster, i) : s.market ? marketNote(s, "user", i) : undefined}
                   />
                 ))}
               </div>
@@ -731,6 +736,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                 <>
                   <NominatedBy draft={s} opponent={opp} />
                   <MulliganRedoNote draft={s} opponent={opp} />
+                  {s.market && <MarketQuote draft={s} player={s.currentPlayer} />}
                   {falling ? null : match.format === "live" ? (
                     <LiveClock
                       key={match.round_deadline ?? "none"}
@@ -894,6 +900,8 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                 </>
               )}
 
+              {s.market && <MarketBoard draft={s} />}
+
               {errorLine}
 
               {canClaimForfeit(match, user.id) && (
@@ -924,7 +932,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                     slotLabel={slotLabelOf(i)}
                     slotPenalty={rules.penalty}
                     noPrice={!!s.snake || !!s.cut}
-                    note={s.oneManShow ? oneManNote(s.cpuRoster, i) : undefined}
+                    note={s.oneManShow ? oneManNote(s.cpuRoster, i) : s.market ? marketNote(s, "cpu", i) : undefined}
                   />
                 ))}
               </div>

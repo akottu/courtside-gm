@@ -2,6 +2,7 @@
 
 import { type PlayerNote } from "./NoteChip";
 import { oneManNote } from "./oneManNote";
+import { marketNote } from "./marketNote";
 import { useRecapBusy } from "@/hooks/recapLock";
 import Icon from "@/components/ui/Icon";
 import { useEffect, type ReactNode } from "react";
@@ -123,9 +124,12 @@ export default function ModeResults({
   const oneMan = draft.oneManShow
     ? (side: Side, i: number) => oneManNote(side === "user" ? draft.userRoster : draft.cpuRoster, i)
     : undefined;
+  // Stock Market: how each player moved since he was bought.
+  const market = draft.market ? (side: Side, i: number) => marketNote(draft, side, i) : undefined;
   const noteFor =
     rowNote ??
     oneMan ??
+    market ??
     (gmStars
       ? (side: Side, i: number): PlayerNote => {
           const { multiplier, role } = gmImpact(i, gmStars[side]);
