@@ -42,8 +42,8 @@ export default function BeatTheNumber() {
         </h1>
         <p className="text-sm text-neutral-400">
           Pick {BTN_ROSTER} who beat the team below in a best-of-7, spending as little as you can. Your score is what
-          you spent, against par ({`$${puzzle.par}`}). Every team plays the same dice, so a stronger team never does
-          worse.
+          you spent, against par ({`$${puzzle.par}`}). Outscore their team and you win: the better team always takes the
+          series.
           {g.daily && " Today's first try is the one on the board."}
         </p>
       </div>

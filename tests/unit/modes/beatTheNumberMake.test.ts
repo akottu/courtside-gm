@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
   BTN_MARKET,
-  BTN_PAR_MARGIN_FROM,
+  BTN_RULES_FROM,
   BTN_PAR_MAX,
   BTN_PAR_MIN,
   BTN_ROSTER,
@@ -40,7 +40,7 @@ test("the best team wins at the best score, inside the allowed range", () => {
 });
 
 test("from Dec 8, par is a quarter above the best score, so the best team is a birdie or better", () => {
-  for (const id of [dailyBeatId(BTN_PAR_MARGIN_FROM), practiceBeatId(0.42)]) {
+  for (const id of [dailyBeatId(BTN_RULES_FROM), practiceBeatId(0.42)]) {
     const p = makeBeatPuzzle(id);
     assert.equal(p.par, p.best + Math.round(p.best / 4), id);
     const r = playBeat(

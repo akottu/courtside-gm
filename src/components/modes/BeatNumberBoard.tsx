@@ -2,7 +2,7 @@
 
 import Icon from "@/components/ui/Icon";
 import { tierText } from "@/components/ui/tierStyle";
-import { BTN_ROSTER, type BeatPuzzle } from "@/domain/modes/beatTheNumber";
+import { BTN_ROSTER, scoreDecides, type BeatPuzzle } from "@/domain/modes/beatTheNumber";
 import { costOf, perfectBreakdown } from "@/domain/modes/perfectTeam";
 import PerfectLineup from "./PerfectLineup";
 
@@ -25,6 +25,7 @@ export default function BeatNumberBoard({
   const full = picks.length === BTN_ROSTER;
   const spent = costOf(picks);
   const mine = perfectBreakdown(picks, puzzle.pool);
+  const ahead = mine.score > puzzle.targetScore;
   const target = perfectBreakdown(
     puzzle.target.flatMap((e) => (e ? [{ player: e.player, price: 0 }] : [])),
     puzzle.pool,
@@ -40,6 +41,12 @@ export default function BeatNumberBoard({
         <p>
           Your team <span className="font-black tabular-nums text-white">{full ? mine.score.toFixed(1) : "—"}</span> vs{" "}
           <span className="font-black tabular-nums text-red-300">{puzzle.targetScore.toFixed(1)}</span>
+          {/* Days before the score decided it (dice did) make no such promise. */}
+          {full && scoreDecides(puzzle.id) && (
+            <span className={`ml-2 text-xs font-bold ${ahead ? "text-emerald-300" : "text-neutral-400"}`}>
+              {ahead ? "· better: wins" : "· not better yet"}
+            </span>
+          )}
         </p>
       </div>
 

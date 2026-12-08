@@ -227,7 +227,10 @@ const STEPS: Record<string, RuleStep[]> = {
     { title: "A new run every day", text: "Everyone gets the same daily run. Practice runs are any time." },
   ],
   "beat-the-number": [
-    { title: "Beat the target", text: "Pick five players who beat the day's target team in a best-of-7." },
+    {
+      title: "Beat the target",
+      text: "Pick five players whose team score beats the day's target team. The better team always wins the best-of-7.",
+    },
     {
       title: "Spend as little as you can",
       text: `Every player has a price, and your score is what your winning five cost: golf scoring. Par is ${Math.round(BTN_PAR_MARGIN * 100)}% above the cheapest team that wins, so under par is a birdie.`,
