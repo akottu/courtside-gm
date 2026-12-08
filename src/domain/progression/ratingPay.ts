@@ -16,7 +16,7 @@ export const RATING_BOARD_MIN_GAMES = 5;
 export const RATING_ACTIVE_DAYS = 14;
 /** Coins an hour for 1st..5th. */
 export const RATING_HOURLY = {
-  standard: [10, 8, 6, 4, 2],
+  standard: [25, 20, 15, 10, 5],
   other: [5, 4, 3, 2, 1],
 } as const;
 /** The coin ledger's source for these payments (not held to the daily coin cap). */
