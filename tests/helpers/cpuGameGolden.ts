@@ -76,11 +76,15 @@ export const cpuGames: Golden<{ seed: string; cat: string; policy: number }> = {
 // Dec 6 2026, later: the CPU never bids past one over what the other side can
 // bid (cpuActionFor, mostToWin): those bids only threw money away. Every part
 // moves where a CPU used to overshoot.
+// Dec 8 2026: Standard's strategies relearned with real people's drafts in the
+// field, and each level learned who to picture across the table (oppStar,
+// oppGreed). With the old strategies file the old digests come back, so only the
+// new strategies moved anything. All games: f995e06c…9771c146.
 export const CPU_GAME_DIGESTS = [
-  "02f51d8798ad3e67bbc0a3bd2e85a3f72b603e3564e162bc42086cf4aeb19c18",
-  "b67d8509600ca52fb567fd39a0f159b5fdb1b8f02aa79e7f9bdd69dc61935867",
-  "c49d1ad43f25a7384104b1ee92829cbfe0fc0475e8beded75604a57915c116d5",
-  "d44999a01d69247bb368587976de466b3a92ccd156b5f4dd5969b225e5598955",
+  "75c5c927d4ac5b1b66481eb5f9448b2d42872e1c7c00dcae1f6c46a436044bd5",
+  "35eac4345ecaa2f0211e00009bf9c4adb65695874b4e8b2517d3413dd62d433c",
+  "a817146fb95778e770ac38458c882a545332308a0082295b4f16cc14fa184b04",
+  "7c508b25cc3cf0a71b67f272e8b3a613a09554213622271822d074684266ac9c",
 ];
 
 if (require.main === module) goldenMain(cpuGames, "games");

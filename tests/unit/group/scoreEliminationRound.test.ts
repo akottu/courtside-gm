@@ -14,9 +14,11 @@ import { STARTING_BUDGET } from "@/domain/types";
 // float noise (seed "e39": 88.39999999999999). Re-picked 2026-12-03 after main
 // rebuilt the pool data, 2026-12-04 after the CPU's normalQuantile fix changed
 // its bids, 2026-12-06 after the CPU calibration (learned strategies) and again
-// after the levels got their own play styles.
-const { draft } = playGauntletRound("e2", 2, "all-decades", "all-star");
-const noisy = playGauntletRound("e39", 2, "all-decades", "all-star").draft;
+// after the levels got their own play styles, and 2026-12-08 after Standard's
+// strategies were relearned against real people's drafts (chemistry "e5",
+// noise "e1": 91.39999999999999).
+const { draft } = playGauntletRound("e5", 2, "all-decades", "all-star");
+const noisy = playGauntletRound("e1", 2, "all-decades", "all-star").draft;
 
 test("a finished round logs the team score with chemistry, the edge over the CPU's (chemistry too), and the money left", () => {
   assert.ok(
@@ -32,9 +34,9 @@ test("a finished round logs the team score with chemistry, the edge over the CPU
   assert.equal(spentPlusLeft(draft.userRoster, log.moneyLeft!), STARTING_BUDGET);
 });
 
-test("the score is stored rounded to cents, without float noise: 88.4, not 88.39999999999999", () => {
-  assert.equal(gauntletStrength(noisy.userRoster, "all-decades"), 88.39999999999999, "fixture: the raw score is noisy");
-  assert.equal(scoreEliminationRound(noisy, 2).score, 88.4);
+test("the score is stored rounded to cents, without float noise: 91.4, not 91.39999999999999", () => {
+  assert.equal(gauntletStrength(noisy.userRoster, "all-decades"), 91.39999999999999, "fixture: the raw score is noisy");
+  assert.equal(scoreEliminationRound(noisy, 2).score, 91.4);
 });
 
 test("the log line counts as playing the round, with no series (0-0), even for a team weaker than the CPU's", () => {

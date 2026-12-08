@@ -15,14 +15,19 @@
  * Each level learns inside its own style (src/domain/cpu/cpuStyles): every
  * nudge is moved back inside it, and no level ever takes another's strategy,
  * so a Rookie stays star-struck and a Pro a saver however well the other
- * idea would do. The top levels read their opponents as they play
+ * idea would do. Every level also plays people (src/domain/cpu/people, how
+ * real players bid against the CPU), who count PEOPLE_WEIGHT of its score in
+ * the modes their habits carry over to, and it learns who to picture across
+ * the table before it has read them (oppStar, oppGreed). The top levels read their opponents as they play
  * (src/domain/cpu/cpuBrain readOpponent), so they learn against each style. The ratings come afterwards, from
  * the levels playing each other with what they learned (scripts/cpu/cpu-elo.ts).
  * Writes scripts/cpu/strategies/<mode>.json (read by cpu-tuning-apply.ts).
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { CPU_LADDER, CPU_TIER_IDS, type CpuTier } from "@/domain/cpu/cpu";
-import { ARENA_MODES, duel, type ArenaMode, type Contender } from "@/domain/cpu/cpuArena";
+import { ARENA_MODES, PEOPLE, duel, replayDraft, type ArenaMode, type Contender } from "@/domain/cpu/cpuArena";
+import { cpuWinChance } from "@/domain/cpu/cpuBrain";
+import { parseRecordedDraft } from "@/domain/cpu/people";
 import { DEFAULT_STRATEGY, skillAt, type Strategy } from "@/domain/cpu/cpuBrain";
 import { CPU_STYLES, draftInStyle } from "@/domain/cpu/cpuStyles";
 import { LUX_REACH_LOOSEST, LUX_REACH_SHARPEST } from "@/domain/modes/luxuryTax";
@@ -36,6 +41,19 @@ const ONLY = process.env.ONLY ? (process.env.ONLY.split(",") as CpuTier[]) : nul
 /** How big the first nudge is (it shrinks each round). */
 const SIZE = Number(process.env.SIZE ?? 0.45);
 const M = Number(process.env.M ?? 6);
+/** How much of a level's score is its games against people (most real games are). PEOPLE_WEIGHT=0 learns against the levels only. */
+const PEOPLE_WEIGHT = Number(process.env.PEOPLE_WEIGHT ?? 0.5);
+/** Modes where people's Standard habits (src/domain/cpu/people) carry over: one bid per player, five spots, nothing hidden (not Mystery). */
+/**
+ * Standard: real people's drafts (scripts/cpu/people/standard-drafts.json), the
+ * even-numbered half to learn on; people-replay.ts reports on the other half.
+ */
+const TRAIN = (
+  JSON.parse(readFileSync("scripts/cpu/people/standard-drafts.json", "utf8")).drafts as [string, string, string][]
+)
+  .filter((_, i) => i % 2 === 0)
+  .map(([category, tier, seq]) => parseRecordedDraft(category, tier, seq));
+const PEOPLE_MODES = new Set<ArenaMode>(["standard", "deficit", "xfactor", "open-book", "steal", "nomination"]);
 const OUT = "scripts/cpu/strategies";
 const modes = (process.argv.slice(2).length ? process.argv.slice(2) : ARENA_MODES) as ArenaMode[];
 
@@ -54,6 +72,9 @@ function nudge(tier: CpuTier, s: Strategy, size: number, mode: ArenaMode, key: s
       greed: round3(clamp(s.greed * Math.exp(size * 0.6 * g("greed")), 0.4, 2.5)),
       plan: random("plan") < 0.12 * size * 3 ? !s.plan : s.plan,
       guess: round3(clamp(s.guess * Math.exp(size * 0.8 * g("guess")), 0.1, 1.5)),
+      // Who it pictures across the table before reading them (people lean on stars).
+      oppStar: round3(clamp((s.oppStar ?? 0) + size * g("oppStar"), -0.5, 1.5)),
+      oppGreed: round3(clamp((s.oppGreed ?? 1) * Math.exp(size * 0.6 * g("oppGreed")), 0.4, 2)),
     };
     if (mode === "luxury-tax")
       next.reach = Math.round(clamp((s.reach ?? LUX_REACH_LOOSEST) + size * 8 * g("reach"), 0, 25));
@@ -74,8 +95,35 @@ const contender = (tier: CpuTier, strategy: Strategy): Contender => ({
   adapt: CPU_STYLES[tier].adapt,
 });
 
-/** `tier` playing `mine` against every other level's current strategy: its average chance to win. */
+/**
+ * `tier` playing `mine` against every other level's current strategy, and
+ * against people (src/domain/cpu/people, Standard-style modes only): its
+ * average chance to win, people counting PEOPLE_WEIGHT of the whole.
+ */
 function score(mode: ArenaMode, tier: CpuTier, mine: Strategy, field: Record<CpuTier, Strategy>, tag: string): number {
+  const vsLevels = scoreVsLevels(mode, tier, mine, field, tag);
+  if (!PEOPLE_MODES.has(mode) || PEOPLE_WEIGHT === 0) return vsLevels;
+  const me = contender(tier, mine);
+  let total = 0;
+  for (let k = 0; k < 2 * M; k++) {
+    const seed = `${mode}:${tag}:people:${k}`;
+    if (mode === "standard" && TRAIN.length) {
+      // Standard: a real person's draft, replayed (the same few each round, so the nudge is judged on the same games).
+      const rec = TRAIN[Math.floor(random(`${mode}:${tag}:pick:${k}`) * TRAIN.length)];
+      const s = replayDraft(rec, me, seed);
+      total += s && s.phase === "done" ? cpuWinChance(s) : 0.5;
+    } else total += k % 2 === 0 ? duel(mode, me, PEOPLE, seed) : 1 - duel(mode, PEOPLE, me, seed);
+  }
+  return (1 - PEOPLE_WEIGHT) * vsLevels + (PEOPLE_WEIGHT * total) / (2 * M);
+}
+
+function scoreVsLevels(
+  mode: ArenaMode,
+  tier: CpuTier,
+  mine: Strategy,
+  field: Record<CpuTier, Strategy>,
+  tag: string,
+): number {
   let total = 0;
   let n = 0;
   for (const opp of CPU_TIER_IDS) {
