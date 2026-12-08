@@ -19,7 +19,7 @@
  */
 import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
-import { CHALLENGE_PRIZES, DAILY_PRIZES } from "@/domain/progression/coins";
+import { CHALLENGE_PRIZES, COINS, DAILY_PRIZES } from "@/domain/progression/coins";
 import { dailyTheme } from "@/domain/progression/dailyThemes";
 import { currentChallenge, previousChallenge } from "@/domain/progression/weeklyChallenge";
 import { easternDay } from "@/data/homeLoaders";
@@ -106,7 +106,8 @@ test("a pass pays yesterday's Daily Draft top five by team rating, once each; th
     await paidFrom(ids, "daily_place"),
     DAILY_PRIZES.map((amount, place) => [place, ref, amount]),
   );
-  assert.deepEqual(await gained(ids, before), [...DAILY_PRIZES, 0, 0, 0]);
+  // Player 7 (the Gauntlet win with the best team) is also yesterday's Featured GM.
+  assert.deepEqual(await gained(ids, before), [...DAILY_PRIZES, 0, 0, COINS.FEATURED_GM]);
 });
 
 test("a pass doesn't pay today's Daily Draft, which hasn't closed", async () => {
@@ -128,12 +129,57 @@ test("a second pass after yesterday's Daily Draft was paid pays nobody again", a
   await addGames([dailyWin(ids[0], yesterday, 90), dailyWin(ids[1], yesterday, 80)]);
   await passAt(GET, at, ids); // starting state: the board was paid
   const [ledger, coins] = [await ledgerOf(ids), await coinsOf(ids)];
-  assert.equal(ledger.length, 2, "the first pass paid both");
+  assert.equal(ledger.length, 3, "the first pass paid both places and the Featured GM");
 
   await passAt(GET, new Date(at.getTime() + 2 * 60_000), ids);
 
   assert.deepEqual(await ledgerOf(ids), ledger);
   assert.deepEqual(await coinsOf(ids), coins);
+});
+
+// ── Featured GM ───────────────────────────────────────────────────────────────
+
+test("a pass pays yesterday's Featured GM (most wins, then record, then best team), once", async () => {
+  const at = nextMorning();
+  const yesterday = new Date(at.getTime() - 24 * HOUR);
+  const ids = await players(3);
+  // Player 1 has the most wins (two Blacktop wins); player 0 one win with a better team; player 2 a loss.
+  await addGames([
+    { user_id: ids[0], mode: "blacktop", user_won: true, user_avg_rating: 95, played_at: yesterday.toISOString() },
+    ...[0, 1].map((k) => ({
+      user_id: ids[1],
+      mode: "blacktop",
+      user_won: true,
+      user_avg_rating: 80,
+      played_at: new Date(yesterday.getTime() + k * HOUR).toISOString(),
+    })),
+    { user_id: ids[2], mode: "blacktop", user_won: false, user_avg_rating: 99, played_at: yesterday.toISOString() },
+  ]);
+  const before = await coinsOf(ids);
+
+  await passAt(GET, at, ids);
+  await passAt(GET, new Date(at.getTime() + 2 * 60_000), ids);
+
+  assert.deepEqual(await paidFrom(ids, "featured_gm"), [[1, easternDay(yesterday), COINS.FEATURED_GM]]);
+  assert.deepEqual(await gained(ids, before), [0, COINS.FEATURED_GM, 0]);
+});
+
+test("a pass pays no Featured GM for today, which hasn't closed", async () => {
+  const at = nextMorning();
+  const ids = await players(1);
+  await addGames([
+    {
+      user_id: ids[0],
+      mode: "blacktop",
+      user_won: true,
+      user_avg_rating: 95,
+      played_at: new Date(at.getTime() - HOUR).toISOString(),
+    },
+  ]);
+
+  await passAt(GET, at, ids);
+
+  assert.deepEqual(await paidFrom(ids, "featured_gm"), []);
 });
 
 // ── Weekly Challenge ──────────────────────────────────────────────────────────

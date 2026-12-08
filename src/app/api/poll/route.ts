@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { pollDay, pollFor, shownCounts } from "@/domain/progression/dailyPoll";
 import { getAdminClient } from "@/server/supabaseAdmin";
+import { grant } from "@/server/coinLedger";
+import { COINS } from "@/domain/progression/coins";
 
 // Every database read here is fresh: Next would otherwise keep a fetch whose URL repeats.
 export const fetchCache = "force-no-store";
@@ -46,7 +48,11 @@ export async function GET(request: Request) {
   return NextResponse.json(await results(db, day, who?.voter ?? null));
 }
 
-/** Vote on today's poll. POST { choice: 0 | 1, vid } — one vote per person, and it can't be changed. */
+/**
+ * Vote on today's poll. POST { choice: 0 | 1, vid } — one vote per person, and it can't be changed.
+ * A signed-in voter gets COINS.POLL_VOTE, once a day (the coin ledger keys it by day); `coins` says
+ * how many were credited now (0 for a visitor, or the second time).
+ */
 export async function POST(request: Request) {
   const db = getAdminClient();
   if (!db) return NextResponse.json({ error: "Not configured." }, { status: 503 });
@@ -68,5 +74,13 @@ export async function POST(request: Request) {
       { onConflict: "poll,voter", ignoreDuplicates: true },
     );
   if (error) return NextResponse.json({ error: "Couldn't save your vote." }, { status: 500 });
-  return NextResponse.json(await results(db, day, who.voter));
+  let coins = 0;
+  if (who.userId) {
+    try {
+      coins = await grant(db, who.userId, "poll", day, COINS.POLL_VOTE);
+    } catch {
+      // The vote stands; the coins are retried the next time they vote (the ledger pays each day once).
+    }
+  }
+  return NextResponse.json({ ...(await results(db, day, who.voter)), coins });
 }

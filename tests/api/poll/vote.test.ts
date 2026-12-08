@@ -12,6 +12,8 @@
 import { before, test } from "node:test";
 import assert from "node:assert/strict";
 import { pollDay, pollFor } from "@/domain/progression/dailyPoll";
+import { COINS } from "@/domain/progression/coins";
+import { coinsOf, paidFrom } from "../../helpers/payoutApi";
 import { errorOf, newSignedInPlayer, useLocalStack, type TestPlayer } from "../../helpers/localSupabase";
 import { farOffInstant, frozenAt, insertVotes, newVid, pollVotes, postReq } from "../../helpers/siteApi";
 
@@ -32,14 +34,17 @@ const onOwnDay = <T>(action: (day: string) => Promise<T>) => {
 
 // ── Happy path ────────────────────────────────────────────────────────────────
 
-test("a signed-in player's vote is stored under their account and today's counts and their pick come back", async () => {
+test("a signed-in player's vote is stored under their account, today's counts and their pick come back, and it pays them", async () => {
   const player = await newSignedInPlayer();
+  const [before] = await coinsOf([player.id]);
   await onOwnDay(async (day) => {
     const res = await vote({ choice: 1 }, player);
     assert.equal(res.status, 200);
-    assert.deepEqual(await res.json(), { poll: pollFor(day), counts: [0, 1], mine: 1 });
+    assert.deepEqual(await res.json(), { poll: pollFor(day), counts: [0, 1], mine: 1, coins: COINS.POLL_VOTE });
     assert.deepEqual(await pollVotes(day), [{ voter: player.id, user_id: player.id, choice: 1 }]);
+    assert.deepEqual(await paidFrom([player.id], "poll"), [[0, day, COINS.POLL_VOTE]]);
   });
+  assert.deepEqual(await coinsOf([player.id]), [before + COINS.POLL_VOTE]);
 });
 
 test("a signed-out visitor's vote is stored under their browser id, with no account", async () => {
@@ -49,7 +54,7 @@ test("a signed-out visitor's vote is stored under their browser id, with no acco
     const res = await vote({ choice: 0, vid });
     assert.equal(res.status, 200);
     const json = await res.json();
-    assert.deepEqual([json.counts, json.mine], [[1, 1], 0]);
+    assert.deepEqual([json.counts, json.mine, json.coins], [[1, 1], 0, 0], "no account, no coins");
     assert.deepEqual(
       (await pollVotes(day)).find((v) => v.voter === `v:${vid}`),
       { voter: `v:${vid}`, user_id: null, choice: 0 },
@@ -68,6 +73,18 @@ test("a second vote from the same person is ignored: the first choice stays and 
     const json = await res.json();
     assert.deepEqual([json.counts, json.mine], [[1, 0], 0]);
     assert.deepEqual(await pollVotes(day), [{ voter: `v:${vid}`, user_id: null, choice: 0 }]);
+  });
+});
+
+test("a signed-in player's second vote the same day pays nothing more", async () => {
+  const player = await newSignedInPlayer();
+  await onOwnDay(async (day) => {
+    await vote({ choice: 0 }, player);
+    const [paid] = await coinsOf([player.id]);
+    const res = await vote({ choice: 1 }, player);
+    assert.equal((await res.json()).coins, 0);
+    assert.deepEqual(await coinsOf([player.id]), [paid]);
+    assert.deepEqual(await paidFrom([player.id], "poll"), [[0, day, COINS.POLL_VOTE]]);
   });
 });
 

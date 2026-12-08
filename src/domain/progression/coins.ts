@@ -48,6 +48,8 @@ export const COINS = {
 
   // Streaks
   STREAK_DAY: 25, // Per day of streak maintained
+  POLL_VOTE: 100, // Voting on the home page's daily poll (signed in), once a day
+  FEATURED_GM: 100, // Being yesterday's Featured GM (GM of the Day), paid once the day's closed
   GAUNTLET_LEVEL: 100, // Gauntlet: each level cleared (every 5 rounds won in a row, and every 5 Legend rounds after)
 
   // Cosmetic costs

@@ -13,10 +13,10 @@ import "server-only";
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { previousChallenge } from "@/domain/progression/weeklyChallenge";
-import { CHALLENGE_PRIZES, DAILY_PRIZES } from "@/domain/progression/coins";
+import { CHALLENGE_PRIZES, COINS, DAILY_PRIZES } from "@/domain/progression/coins";
 import { dailyTheme } from "@/domain/progression/dailyThemes";
 import { fetchChallengeStandings } from "@/data/gameRecords";
-import { easternMidnight, loadDailyBoard } from "@/data/homeLoaders";
+import { easternMidnight, loadDailyBoard, loadFeaturedGm } from "@/data/homeLoaders";
 import { isBot } from "@/domain/pvp/bots";
 import { notify } from "./notify";
 
@@ -94,6 +94,28 @@ export async function payDailyBoard(
     }
   }
   return log;
+}
+
+/**
+ * Yesterday's Featured GM (the home page's GM of the Day, by the same rule:
+ * src/data/homeLoaders loadFeaturedGm) gets COINS.FEATURED_GM, once.
+ */
+export async function payFeaturedGm(db: SupabaseClient, now = new Date()): Promise<string[]> {
+  const from = easternMidnight(new Date(easternMidnight(now).getTime() - 12 * 3600_000));
+  const ref = from.toISOString().slice(0, 10);
+  if (await paidAlready(db, "featured_gm", ref)) return [];
+  const gm = await loadFeaturedGm(db, now);
+  if (!gm) return [];
+  if (!(await pay(db, gm.userId, "featured_gm", ref, COINS.FEATURED_GM))) return [];
+  if (!isBot(gm.userId))
+    notify(
+      gm.userId,
+      "coins",
+      `You're today's Featured GM: +${COINS.FEATURED_GM} coins`,
+      `${gm.wins}-${gm.losses} yesterday${gm.wonDaily ? ", and the Daily Draft" : ""}.`,
+      "/",
+    );
+  return [`featured gm ${ref}: ${gm.name} +${COINS.FEATURED_GM}`];
 }
 
 /** Last week's Weekly Challenge, once the week has closed. */

@@ -8,17 +8,25 @@ import { pollDay, pollFor, shownCounts, type DailyPoll as Poll } from "@/domain/
 import { getAccessToken } from "@/data/getAccessToken";
 import { visitorId } from "@/data/track";
 import { readCached, useIsoLayoutEffect, writeCached } from "@/hooks/useCachedState";
+import { useAuth } from "@/hooks/AuthContext";
+import { useCoins } from "@/hooks/useCoins";
+import { COINS } from "@/domain/progression/coins";
 
 interface Results {
   poll: Poll;
   counts: [number, number];
   mine: 0 | 1 | null;
+  /** After a vote: coins credited for it (0 for a visitor, or if already paid today). */
+  coins?: number;
 }
 
-/** The daily poll: two modes, tap the one you like better, then see the split. */
+/** The daily poll: two modes, tap the one you like better (signed in: coins for it), then see the split. */
 export default function DailyPoll() {
   const [data, setData] = useState<Results | null>(null);
   const [busy, setBusy] = useState(false);
+  const [paid, setPaid] = useState(0);
+  const { user } = useAuth();
+  const { refresh: refreshCoins } = useCoins();
 
   // Keep the latest results (with your vote) for today, so they're there next visit.
   useEffect(() => {
@@ -60,7 +68,14 @@ export default function DailyPoll() {
         headers: { "content-type": "application/json", ...(token ? { authorization: `Bearer ${token}` } : {}) },
         body: JSON.stringify({ choice, vid: visitorId() }),
       });
-      if (res.ok) setData((await res.json()) as Results);
+      if (res.ok) {
+        const r = (await res.json()) as Results;
+        setData(r);
+        if (r.coins) {
+          setPaid(r.coins);
+          refreshCoins();
+        }
+      }
     } catch {
       /* the optimistic count stays */
     } finally {
@@ -80,7 +95,15 @@ export default function DailyPoll() {
       >
         <span className="truncate">Daily poll · {data.poll.question}</span>
         <span className="shrink-0 font-normal normal-case tracking-normal">
-          {total} vote{total === 1 ? "" : "s"}
+          {paid > 0 ? (
+            <span className="font-bold text-brand-400">+{paid} coins</span>
+          ) : !voted && user ? (
+            <span className="font-bold text-brand-400">Vote: +{COINS.POLL_VOTE} coins</span>
+          ) : (
+            <>
+              {total} vote{total === 1 ? "" : "s"}
+            </>
+          )}
         </span>
       </h2>
       <div className="grid grid-cols-2 gap-2">
