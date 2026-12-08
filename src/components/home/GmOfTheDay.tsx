@@ -9,13 +9,15 @@ import { supabase } from "@/data/supabase";
 import { useCachedState } from "@/hooks/useCachedState";
 import { easternDay, loadFeaturedGm, type FeaturedGm } from "@/data/homeLoaders";
 import { useHomeNow, useHomeSeed } from "./HomeSeed";
+import { COINS } from "@/domain/progression/coins";
 
 type Gm = FeaturedGm;
 
 /**
  * Featured GM: yesterday's standout. Most wins yesterday (Eastern), then
  * the better record, then the best team built. Winning yesterday's Daily
- * Draft is called out. The same for everyone all day.
+ * Draft is called out. The same for everyone all day, and it pays
+ * COINS.FEATURED_GM (src/server/leaderboardPayouts payFeaturedGm).
  */
 export default function GmOfTheDay() {
   const seed = useHomeSeed();
@@ -45,8 +47,14 @@ export default function GmOfTheDay() {
   // One slim row: who, their record yesterday, and the way to their profile.
   return (
     <section aria-labelledby="gotd-h" className={`${card} flex min-w-0 flex-col gap-1.5 px-4 py-3`}>
-      <h2 id="gotd-h" className="text-3xs font-bold uppercase tracking-[0.16em] text-neutral-500">
-        Featured GM · yesterday&rsquo;s standout
+      <h2
+        id="gotd-h"
+        className="flex items-baseline justify-between gap-2 text-3xs font-bold uppercase tracking-[0.16em] text-neutral-500"
+      >
+        <span className="truncate">Featured GM · yesterday&rsquo;s standout</span>
+        <span className="shrink-0 font-bold normal-case tracking-normal text-brand-400">
+          +{COINS.FEATURED_GM} coins
+        </span>
       </h2>
       {gm === null ? (
         <p className="text-sm text-neutral-400">Nobody played yesterday. Win a few today and it could be you.</p>

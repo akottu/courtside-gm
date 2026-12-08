@@ -15,7 +15,7 @@ import { botShop } from "./botWardrobe";
 import { payRatingHour } from "./ratingPay";
 import { backpayBots } from "./botBackpay";
 import { rateOldGames, rateOldGauntletRounds } from "./cpuRating";
-import { payDailyDraft, payWeeklyChallenge } from "./leaderboardPayouts";
+import { payDailyDraft, payFeaturedGm, payWeeklyChallenge } from "./leaderboardPayouts";
 import { payModeWeek } from "./modeWeek";
 import { botDue, botPlan, botRoll, botWindow, BOT_IDS, isBot, onlineBots } from "@/domain/pvp/bots";
 import {
@@ -385,6 +385,10 @@ export async function runBotTick(
   //     src/server/leaderboardPayouts, src/server/modeWeek).
   await step("daily payout", async () => {
     log.push(...(await payDailyDraft(db, new Date(now))));
+    return null;
+  });
+  await step("featured gm payout", async () => {
+    log.push(...(await payFeaturedGm(db, new Date(now))));
     return null;
   });
   await step("weekly payout", async () => {

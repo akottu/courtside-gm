@@ -43,8 +43,8 @@ export interface FeaturedGm {
  * Yesterday's standout: most wins yesterday (Eastern), then the better
  * record, then the best team built. Winning yesterday's Daily Draft is noted.
  */
-export async function loadFeaturedGm(db: SupabaseClient): Promise<FeaturedGm | null> {
-  const today = easternMidnight(new Date());
+export async function loadFeaturedGm(db: SupabaseClient, now = new Date()): Promise<FeaturedGm | null> {
+  const today = easternMidnight(now);
   const yesterday = easternMidnight(new Date(today.getTime() - 12 * 3600_000));
   const dailyId = dailyTheme(new Date(today.getTime() - 12 * 3600_000)).theme.id;
   const { data } = await db
