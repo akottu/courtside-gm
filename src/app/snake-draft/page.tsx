@@ -7,7 +7,6 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { parseDifficulty, type CpuDifficulty } from "@/domain/cpu/cpu";
 import DraftBoard from "@/components/draft/DraftBoard";
 import ModeResults, { ResultActions } from "@/components/draft/ModeResults";
-import ModeBanner from "@/components/draft/ModeBanner";
 import { rerunUrl, useGameOrigin } from "@/hooks/gameOrigin";
 import ModeSaveIndicator from "@/components/results/ModeSaveIndicator";
 import { createModeDraft, rulesOf } from "@/domain/draft/draft";
@@ -104,7 +103,6 @@ function SnakeDraftInner() {
         onPass={() => {}}
         onPlace={place}
         onNominate={nominate}
-        top={<ModeBanner modeId="snake-draft" draft={draft} />}
         modeId="snake-draft"
       />
     );

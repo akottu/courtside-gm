@@ -18,6 +18,7 @@ import assert from "node:assert/strict";
 import { isPoolUnlocked, POOL_CONDITIONS } from "@/domain/progression/poolUnlocks";
 import { allPoolIds } from "@/domain/players/pools";
 import { categoryName } from "@/domain/simulation/stats";
+import { modeRules } from "@/domain/modes/modeRules";
 import { assertNoPageErrors, useBrowser } from "../../../helpers/journey";
 import { textOf, visitorOn } from "../../../helpers/journeyPages";
 
@@ -25,34 +26,43 @@ const browser = useBrowser();
 const POOL = "modern-day";
 const POOL_NAME = categoryName(POOL);
 
-/** Each CPU draft mode: its path, the label its board shows before the pool, and a line of its rules. */
-const DRAFT_MODES: { path: string; label: string; rule: RegExp }[] = [
-  { path: "/blacktop", label: "Blacktop 3v3", rule: /Guard · Wing · Big/ },
-  { path: "/deficit", label: "Deficit", rule: /You start with \$\d+ vs the CPU’s \$\d+/ },
-  { path: "/downhill", label: "Downhill", rule: /Every bid must be lower than your last one/ },
-  { path: "/one-man-show", label: "One-Man Show", rule: /Your best player counts 2× in the team score/ },
-  { path: "/snake-draft", label: "Snake Draft", rule: /No money: take turns picking from the board/ },
-  { path: "/falling-price", label: "Falling Price", rule: /The price drops \$1 at a time/ },
-  { path: "/full-gm", label: "Full GM", rule: /13 players, \$100 each/ },
-  { path: "/luxury-tax", label: "Luxury Tax", rule: /every dollar over costs team score/ },
-  { path: "/steal", label: "Steal", rule: /you can take him for their price/ },
-  { path: "/bidding-war", label: "Bidding War", rule: /Bidding war/i },
-  { path: "/mystery", label: "Mystery", rule: /Mystery Player/ },
-  { path: "/nomination", label: "Nomination", rule: /take turns picking who goes up for bid/ },
-  { path: "/open-book", label: "Open Book", rule: /every player still to come/ },
-  { path: "/package-deal", label: "Package Deal", rule: /Players come up in pairs/ },
-  { path: "/second-price", label: "Second Price", rule: /pays the runner-up’s bid/ },
-  { path: "/sunk-cost", label: "Sunk Cost", rule: /a bid you lose is still spent/ },
-  { path: "/x-factor", label: "X-Factor", rule: /Every player has a trait/ },
+/**
+ * Each CPU draft mode: its path, the label its board shows before the pool, and its id
+ * (its Rules button explains it: no description strip on the board).
+ */
+const DRAFT_MODES: { path: string; label: string; id: string }[] = [
+  { path: "/blacktop", label: "Blacktop 3v3", id: "blacktop" },
+  { path: "/deficit", label: "Deficit", id: "deficit" },
+  { path: "/downhill", label: "Downhill", id: "downhill" },
+  { path: "/one-man-show", label: "One-Man Show", id: "one-man-show" },
+  { path: "/snake-draft", label: "Snake Draft", id: "snake-draft" },
+  { path: "/falling-price", label: "Falling Price", id: "falling-price" },
+  { path: "/full-gm", label: "Full GM", id: "full-gm" },
+  { path: "/luxury-tax", label: "Luxury Tax", id: "luxury-tax" },
+  { path: "/steal", label: "Steal", id: "steal" },
+  { path: "/bidding-war", label: "Bidding War", id: "bidding-war" },
+  { path: "/mystery", label: "Mystery", id: "mystery" },
+  { path: "/nomination", label: "Nomination", id: "nomination" },
+  { path: "/open-book", label: "Open Book", id: "open-book" },
+  { path: "/package-deal", label: "Package Deal", id: "package-deal" },
+  { path: "/second-price", label: "Second Price", id: "second-price" },
+  { path: "/sunk-cost", label: "Sunk Cost", id: "sunk-cost" },
+  { path: "/x-factor", label: "X-Factor", id: "xfactor" },
 ];
 
-for (const { path, label, rule } of DRAFT_MODES) {
-  test(`${path}?category=<pool> starts a ${label} draft of that pool`, async () => {
+for (const { path, label, id } of DRAFT_MODES) {
+  test(`${path}?category=<pool> starts a ${label} draft of that pool, its rules a tap away`, async () => {
     const jp = await visitorOn(browser(), `${path}?category=${POOL}`);
     await jp.page.getByRole("heading", { name: "Your roster" }).waitFor();
     const text = await textOf(jp);
     assert.match(text, new RegExp(`${label} · ${POOL_NAME}`));
-    assert.match(text, rule);
+    // The mode's rules are behind its Rules button.
+    const first = modeRules(id)?.[0];
+    assert.ok(first, `${id} has rules`);
+    await jp.page.getByRole("button", { name: "Rules", exact: true }).click();
+    const dialog = jp.page.getByRole("dialog");
+    await dialog.getByText(first.title, { exact: true }).waitFor();
+    await dialog.getByRole("button", { name: "Got it" }).click();
     assertNoPageErrors(jp, path);
     await jp.context.close();
   });

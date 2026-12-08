@@ -5,11 +5,11 @@ import GameInfoButtons from "@/components/play/GameInfoButtons";
 import type { TakenPlayers } from "@/components/draft/PoolPlayersSheet";
 import { groupCatalogMode } from "@/domain/modes/modeRules";
 
-/** The group game on screen (its mode and pool), for the Rules and Players buttons on every screen of it. */
+/** The group game on screen (its mode and pool), for the Rules and Pool buttons on every screen of it. */
 export const GroupGameContext = createContext<{ mode: string | null; category: string } | null>(null);
 
 /**
- * A group game's Rules and Players buttons, in the same spot as every other
+ * A group game's Rules and Pool buttons, in the same spot as every other
  * game's (src/components/play/GameInfoButtons). The game opens straight into
  * play; the rules and the pool are a tap away.
  */

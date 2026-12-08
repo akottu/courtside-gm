@@ -2,7 +2,6 @@
 
 import { IconText } from "@/components/ui/Icon";
 import { PoolLabel } from "@/components/ui/TeamBadge";
-import Icon from "@/components/ui/Icon";
 import { Suspense, useEffect, useMemo, useRef } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { parseDifficulty, type CpuDifficulty } from "@/domain/cpu/cpu";
@@ -86,13 +85,6 @@ function SecondPriceInner() {
     );
   }
 
-  const banner = (
-    <div className="rounded-xl border border-amber-400/20 bg-amber-400/5 px-4 py-2.5 text-center text-xs text-amber-200">
-      <Icon name="counter_2" /> The top bid wins but pays the runner-up&rsquo;s bid ($1 if they passed). Bid what a
-      player is really worth to you.
-    </div>
-  );
-
   if (!done || !series) {
     return (
       <DraftBoard
@@ -106,7 +98,6 @@ function SecondPriceInner() {
         onBid={bid}
         onPass={pass}
         onPlace={place}
-        top={banner}
       />
     );
   }
@@ -126,7 +117,6 @@ function SecondPriceInner() {
       resultText={
         won ? `YOU WIN ${series.userWins}-${series.cpuWins}!` : `CPU WINS ${series.cpuWins}-${series.userWins}`
       }
-      status={banner}
       save={
         <ModeSaveIndicator
           modeWeek={modeWeek}

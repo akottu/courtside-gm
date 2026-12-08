@@ -32,7 +32,7 @@ export function takenFrom(
 /**
  * Who's in a pool: every player, best first, with position, team and rating.
  * Opens from the ⓘ on any pool card (locked ones too, so you can see who
- * unlocks it), and from a game's Players button, where `taken` marks who's
+ * unlocks it), and from a game's Pool button, where `taken` marks who's
  * gone in this draft. A bottom sheet on phones, a centered dialog on desktop.
  */
 export default function PoolPlayersSheet({

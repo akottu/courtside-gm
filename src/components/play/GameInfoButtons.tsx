@@ -13,7 +13,7 @@ const pill =
 /**
  * The two small buttons every game screen has, in the same spot (top right
  * of the game, above everything else): Rules, how this mode plays, and
- * Players, everyone in the draft's pool with who's been taken so far.
+ * Pool, everyone in the draft's pool with who's been taken so far.
  * Either is left out when there's nothing to show (no written rules, no pool).
  */
 export default function GameInfoButtons({
@@ -42,7 +42,7 @@ export default function GameInfoButtons({
       )}
       {poolId && (
         <button type="button" onClick={() => setOpen("players")} className={pill}>
-          <Icon name="groups" /> Players
+          <Icon name="groups" /> Pool
         </button>
       )}
       {open === "rules" && steps && (

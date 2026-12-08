@@ -2,7 +2,6 @@
 
 import { IconText } from "@/components/ui/Icon";
 import { PoolLabel } from "@/components/ui/TeamBadge";
-import Icon from "@/components/ui/Icon";
 import { Suspense, useEffect, useMemo, useRef } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { parseDifficulty, type CpuDifficulty } from "@/domain/cpu/cpu";
@@ -90,12 +89,6 @@ function SunkCostInner() {
     );
   }
 
-  const banner = (
-    <div className="rounded-xl border border-amber-400/20 bg-amber-400/5 text-amber-200 px-4 py-2.5 text-center text-xs ">
-      <Icon name="money_off" /> $50 each, and a bid you lose is still spent. Ties refund both bids. Pick your fights.
-    </div>
-  );
-
   if (!done || !series) {
     return (
       <DraftBoard
@@ -109,7 +102,6 @@ function SunkCostInner() {
         onBid={bid}
         onPass={pass}
         onPlace={place}
-        top={banner}
       />
     );
   }
@@ -129,7 +121,6 @@ function SunkCostInner() {
       resultText={
         won ? `YOU WIN ${series.userWins}-${series.cpuWins}!` : `CPU WINS ${series.cpuWins}-${series.userWins}`
       }
-      status={banner}
       save={
         <ModeSaveIndicator
           modeWeek={modeWeek}

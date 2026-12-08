@@ -407,15 +407,6 @@ function SurvivorInner() {
         onBid={bid}
         onPass={pass}
         onPlace={place}
-        top={
-          <div className={`${card} px-4 py-3 text-sm text-neutral-300`}>
-            <span className="font-bold text-emerald-300">
-              <Icon name="candle" className="align-[-3px] text-base" /> Your only draft.
-            </span>{" "}
-            This team has to last: after every series you win, its best player retires and you sign one of{" "}
-            {freeAgents.current.length} free agents.
-          </div>
-        }
       />
     );
   }

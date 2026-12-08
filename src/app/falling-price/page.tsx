@@ -2,7 +2,6 @@
 
 import { IconText } from "@/components/ui/Icon";
 import { PoolLabel } from "@/components/ui/TeamBadge";
-import Icon from "@/components/ui/Icon";
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { parseDifficulty, type CpuDifficulty } from "@/domain/cpu/cpu";
@@ -91,13 +90,6 @@ function FallingPriceInner() {
     );
   }
 
-  const banner = (
-    <div className="rounded-xl border border-amber-400/20 bg-amber-400/5 px-4 py-2.5 text-center text-xs text-amber-200">
-      <Icon name="hourglass_bottom" /> The price drops $1 at a time. Grab a player first and he&rsquo;s yours at that
-      price. Wait too long and the CPU takes him.
-    </div>
-  );
-
   if (!done || !series) {
     return (
       <DraftBoard
@@ -111,7 +103,6 @@ function FallingPriceInner() {
         onBid={bid}
         onPass={pass}
         onPlace={place}
-        top={banner}
         bidControls={<FallingClock draft={draft} setDraft={setDraft} />}
       />
     );
@@ -132,7 +123,6 @@ function FallingPriceInner() {
       resultText={
         won ? `YOU WIN ${series.userWins}-${series.cpuWins}!` : `CPU WINS ${series.cpuWins}-${series.userWins}`
       }
-      status={banner}
       save={
         <ModeSaveIndicator
           modeWeek={modeWeek}

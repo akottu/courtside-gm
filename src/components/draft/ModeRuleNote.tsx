@@ -1,21 +1,14 @@
 import { downhillCap, type DraftState } from "@/domain/draft/draft";
 
 /**
- * The one rule that makes a head-to-head mode different, kept in view during
- * the draft: Second Price, Downhill (with your cap right now) or Package Deal.
+ * Downhill head-to-head: the cap on your next bid, kept in view during the draft.
  */
 export default function ModeRuleNote({ state }: { state: DraftState }) {
-  let text: string | null = null;
-  if (state.secondPrice) text = "Second Price: the top bid wins, but pays the other bid.";
-  else if (state.downhill) {
-    const last = state.downhill.user;
-    text =
-      last === null
-        ? "Downhill: every bid must be lower than your last one. Your first bid can be anything."
-        : `Downhill: every bid must be lower than your last one. Most you can bid now: $${downhillCap(state, "user")}.`;
-  } else if (state.packages)
-    text = "Package Deal: each bid buys a pair. When the draft ends, your weakest fit is cut and the best five play.";
-  if (!text) return null;
+  // Downhill: the most you can bid right now (what the mode is, the Rules button says).
+  if (!state.downhill) return null;
+  const last = state.downhill.user;
+  const text =
+    last === null ? "Your first bid can be anything." : `Most you can bid now: $${downhillCap(state, "user")}.`;
   return (
     <p className="rounded-xl border border-amber-500/30 bg-amber-500/5 px-4 py-2.5 text-sm text-amber-200">{text}</p>
   );
