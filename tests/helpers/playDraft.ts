@@ -80,7 +80,7 @@ export async function playToResult(jp: JourneyPage, label: string): Promise<Play
   const lockIn = page.getByRole("button", { name: "Lock in my list" });
   const skip = page.getByRole("button", { name: "Skip to the result" });
   const positionHint = page.getByRole("button", { name: /^position/i });
-  const stealButton = page.getByRole("button", { name: /^Steal for \$\d+$/ });
+  const stealButton = page.getByRole("button", { name: /^Steal (him|for \$\d+)$/ });
   const mulliganButton = page.getByRole("button", { name: "Mulligan", exact: true });
   const cutButton = page.getByRole("button", { name: /^(Lock in the split|Put \d+ more in Team A)$/ });
   const takeTeam = page.getByRole("button", { name: "Take Team A" });

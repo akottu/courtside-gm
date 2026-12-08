@@ -1,7 +1,7 @@
 /**
  * Action: in a Steal match, the player on offer takes (or lets go) the player
  * the other side just won (POST /api/match, { op: "steal", id, take }). Taking
- * him moves him to their roster at his price + 50%; either way the draft moves
+ * him moves him to their roster for nothing and the other side's money is gone; either way the draft moves
  * on to the next player. Runs against the local Supabase stack: real sign-in,
  * real database, the real route.
  */
@@ -57,7 +57,7 @@ const ids = (roster: Roster) => roster.flatMap((e) => (e ? [e.player.id] : []));
 describe('POST /api/match { op: "steal" }', { concurrency: true }, () => {
   // ── Happy path ──────────────────────────────────────────────────────────────
 
-  test("the host steals the guest's player for his price + 50%, and the next player comes up", async () => {
+  test("the host steals the guest's player for nothing, the guest's money is gone, and the next player comes up", async () => {
     const host = await newSignedInPlayer();
     const guest = await opponentNamed("Guest");
     const match = await offered(host.id, guest);
@@ -71,7 +71,7 @@ describe('POST /api/match { op: "steal" }', { concurrency: true }, () => {
     assert.deepEqual(ids(after.state!.cpuRoster), []);
     assert.deepEqual(
       [after.state!.userBudget, after.state!.cpuBudget],
-      [match.state.userBudget - 9, match.state.cpuBudget + 6],
+      [match.state.userBudget, match.state.cpuBudget],
     );
     assert.equal(after.state!.phase, "bidding");
     assert.ok(new Date(after.round_deadline!).getTime() > Date.now(), "the next move has a clock");
