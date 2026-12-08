@@ -113,6 +113,8 @@ export default function ModeResults({
 }: ModeResultsProps) {
   const rules = rulesOf(draft);
   const won = series.winner === "user";
+  // Snake Draft and You Cut, I Choose have no money: no prices, no money highlights.
+  const noMoney = !!draft.snake || !!draft.cut;
 
   // Full GM rosters always show each player's impact multiplier.
   const gmStars =
@@ -192,11 +194,11 @@ export default function ModeResults({
                 player={entry.player}
                 showRating
                 // Snake Draft has no money, so no prices.
-                yourBid={(mine || opponentDrafted) && !draft.snake ? entry.paid : undefined}
-                opponentBid={(mine || opponentDrafted) && !draft.snake ? entry.cpuBid : undefined}
+                yourBid={(mine || opponentDrafted) && !noMoney ? entry.paid : undefined}
+                opponentBid={(mine || opponentDrafted) && !noMoney ? entry.cpuBid : undefined}
                 autoAssigned={entry.auto}
-                youPassed={draft.snake ? undefined : entry.userPassed}
-                opponentPassed={draft.snake ? undefined : entry.cpuPassed}
+                youPassed={noMoney ? undefined : entry.userPassed}
+                opponentPassed={noMoney ? undefined : entry.cpuPassed}
                 slotIndex={i}
                 positionLabel={positionLabel ? positionLabel(side, i, rules.slotLabels[i]) : rules.slotLabels[i]}
                 penalty={rules.penalty(entry.player.positions, i)}
@@ -269,7 +271,7 @@ export default function ModeResults({
       {children}
 
       {/* Highlights are about money (best value, overpays): Snake Draft has none. */}
-      {!draft.snake && (
+      {!noMoney && (
         <DraftHighlights
           roster={userPlayers}
           budget={draft.economyBudget ?? 25}
@@ -278,15 +280,17 @@ export default function ModeResults({
         />
       )}
 
-      {historyView ?? (
-        <DraftHistory
-          history={draft.history}
-          opponent={historyOpponent ?? opponent}
-          self={selfName}
-          packages={draft.packages}
-          picks={!!draft.snake}
-        />
-      )}
+      {/* You Cut, I Choose has no draft to list: the board was split, then a team taken. */}
+      {historyView ??
+        (draft.cut ? null : (
+          <DraftHistory
+            history={draft.history}
+            opponent={historyOpponent ?? opponent}
+            self={selfName}
+            packages={draft.packages}
+            picks={!!draft.snake}
+          />
+        ))}
 
       {save}
 

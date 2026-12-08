@@ -228,7 +228,7 @@ const ZERO_BID: BidAction = { passed: false, amount: 0 };
 function playIdleRounds(state: DraftState): DraftState {
   let s = state;
   // Snake Draft has no money at all: every pick is still a choice.
-  for (let guard = 0; guard < 80 && !s.snake && s.userBudget <= 0 && s.cpuBudget <= 0; guard++) {
+  for (let guard = 0; guard < 80 && !s.snake && !s.cut && s.userBudget <= 0 && s.cpuBudget <= 0; guard++) {
     if (s.phase === "bidding") s = settle(resolveRound(s, ZERO_BID, ZERO_BID));
     else if (s.phase === "nominating" && s.nomination) {
       const p = autoNomination(s);
@@ -247,16 +247,19 @@ export function nominatePatch(match: MatchRow, userId: string, playerId: number)
   if (match.status !== "active" || !s || s.phase !== "nominating" || !s.nomination)
     throw new MatchRuleError("It's not time to nominate.");
   if (s.nomination.next !== side)
-    throw new MatchRuleError(s.snake ? "It's the other GM's pick." : "It's the other GM's turn to nominate.");
+    throw new MatchRuleError(s.snake || s.cut ? "It's the other GM's pick." : "It's the other GM's turn to nominate.");
   const next = nominate(s, side, playerId);
   if (next === s)
-    throw new MatchRuleError(s.snake ? "That player's not on the board." : "That player can't be nominated right now.");
-  return s.snake ? snakeStep(match, next) : { state: next };
+    throw new MatchRuleError(
+      s.snake || s.cut ? "That player's not on the board." : "That player can't be nominated right now.",
+    );
+  return s.snake || s.cut ? snakeStep(match, next) : { state: next };
 }
 
 /**
- * Snake Draft: a nomination is the pick itself, so it's a whole move (the
- * turn moves on, and the last pick plays the series).
+ * Snake Draft, You Cut I Choose: a nomination is the move itself (a pick, a
+ * player into Team A, the choice), so it's a whole move (the turn moves on,
+ * and the last one plays the series).
  */
 function snakeStep(match: MatchRow, next: DraftState): MatchPatch {
   return withSeed(seedOf(match), () => ({ ...progressPatch(match, next), turn: match.turn + 1 }));
@@ -269,7 +272,7 @@ export function autoNominatePatch(match: MatchRow): MatchPatch {
   const p = autoNomination(s);
   if (!p) throw new MatchRuleError("Nobody left to nominate.");
   const next = nominate(s, s.nomination.next, p.id);
-  return s.snake ? snakeStep(match, next) : { state: next };
+  return s.snake || s.cut ? snakeStep(match, next) : { state: next };
 }
 
 /** Who a CPU or bot seat nominates, from its own side. */

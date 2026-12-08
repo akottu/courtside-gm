@@ -44,6 +44,9 @@ export interface PlayedGame {
   steals: number;
   /** Mulligan: mulligans called. */
   mulligans: number;
+  /** You Cut, I Choose: splits locked in and teams taken. */
+  cuts: number;
+  chosen: number;
   /** Bidding War: dollars raised, and what the first few raise buttons said (to explain a run with none). */
   raises: number;
   raiseLabels: string[];
@@ -76,6 +79,8 @@ export async function playToResult(jp: JourneyPage, label: string): Promise<Play
   const positionHint = page.getByRole("button", { name: /^position/i });
   const stealButton = page.getByRole("button", { name: /^Steal for \$\d+$/ });
   const mulliganButton = page.getByRole("button", { name: "Mulligan", exact: true });
+  const cutButton = page.getByRole("button", { name: /^(Lock in the split|Put \d+ more in Team A)$/ });
+  const takeTeam = page.getByRole("button", { name: "Take Team A" });
   const raiseButton = page.getByRole("button", { name: /^Raise to \$\d+$/ });
   const dropButton = page.getByRole("button", { name: "Drop out" });
 
@@ -92,6 +97,8 @@ export async function playToResult(jp: JourneyPage, label: string): Promise<Play
     sealedListLockedIn: false,
     steals: 0,
     mulligans: 0,
+    cuts: 0,
+    chosen: 0,
     raises: 0,
     raiseLabels: [],
   };
@@ -106,6 +113,8 @@ export async function playToResult(jp: JourneyPage, label: string): Promise<Play
     .or(skip)
     .or(stealButton)
     .or(mulliganButton)
+    .or(cutButton)
+    .or(takeTeam)
     .or(dropButton);
   while (Date.now() < deadline) {
     if (!(await waitSkippingPauses(page, anything, STUCK_MS))) {
@@ -192,6 +201,25 @@ export async function playToResult(jp: JourneyPage, label: string): Promise<Play
       await stealButton.click();
       played.steals++;
       await stealButton.waitFor({ state: "hidden", timeout: 10_000 });
+      continue;
+    }
+
+    if (await visible(cutButton)) {
+      // You Cut, I Choose: move players from Team B into Team A until it has five, then lock it in.
+      const teamB = page.getByRole("region", { name: "Team B" });
+      for (let i = 0; i < 10 && !(await cutButton.innerText()).startsWith("Lock in"); i++) {
+        await teamB.getByRole("button").first().click();
+      }
+      await cutButton.click();
+      played.cuts++;
+      await cutButton.waitFor({ state: "hidden", timeout: 10_000 });
+      continue;
+    }
+
+    if (await visible(takeTeam)) {
+      await takeTeam.click();
+      played.chosen++;
+      await takeTeam.waitFor({ state: "hidden", timeout: 10_000 });
       continue;
     }
 

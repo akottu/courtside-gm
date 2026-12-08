@@ -16,6 +16,7 @@ import { LUX_HARD_CAP, LUX_SOFT_CAP } from "./luxuryTax";
 import { ONE_MAN_REST_WEIGHT, ONE_MAN_STAR_WEIGHT } from "./oneManShow";
 import { SNAKE_PICKS_EACH, SNAKE_POOL_SIZE } from "./snakeDraft";
 import { MULLIGAN_COUNT } from "./mulligan";
+import { CUT_TEAM_SIZE } from "./cutAndChoose";
 import { HINT_COSTS } from "./mystery";
 import { SUNK_COST_BUDGET } from "./modes";
 import { STEAL_COUNT, STEAL_MARKUP } from "./steal";
@@ -183,6 +184,21 @@ const STEPS: Record<string, RuleStep[]> = {
     {
       title: "Your star carries the team",
       text: `Your best player (position fit counted) counts ${ONE_MAN_STAR_WEIGHT}× in the team score and the other four ${ONE_MAN_REST_WEIGHT}× each. Fight for the star; fill the rest cheap.`,
+    },
+    SERIES,
+  ],
+  "cut-and-choose": [
+    {
+      title: "No money, one board",
+      text: `Ten players from one pool. Nobody bids: a coin flip picks who cuts.`,
+    },
+    {
+      title: "You cut, they choose",
+      text: `The cutter splits the ten into two teams of ${CUT_TEAM_SIZE}. The other side takes whichever team it likes, and the cutter gets the other. So cut it even.`,
+    },
+    {
+      title: "Positions and chemistry count",
+      text: "Each team plays its players in their best spots, with chemistry for teammates who played together. A split that looks even on ratings may not be.",
     },
     SERIES,
   ],

@@ -13,6 +13,7 @@ import { freshSteals } from "./steal";
 import { oneManAdjust, oneManStrength } from "./oneManShow";
 import { SNAKE_POOL_SIZE, snakeBoard, startSnakeDraft } from "./snakeDraft";
 import { freshMulligans } from "./mulligan";
+import { startCutDraft } from "./cutAndChoose";
 import { LUX_HARD_CAP, LUX_SOFT_CAP, luxuryTax, luxuryTaxes, spentOn } from "./luxuryTax";
 import { blacktopTeamStrength, BLACKTOP_BUDGET, BLACKTOP_POOL_SIZE, simulateBlacktopSeries } from "./blacktop";
 import { chemistryBoost } from "@/domain/draft/chemistry";
@@ -66,7 +67,8 @@ export type GameModeId =
   | "falling-price"
   | "one-man-show"
   | "snake-draft"
-  | "mulligan";
+  | "mulligan"
+  | "cut-and-choose";
 
 /** Sunk Cost: $50 each, since lost bids are spent too. */
 export const SUNK_COST_BUDGET = 50;
@@ -298,6 +300,19 @@ export const GAME_MODES: GameModeDef[] = [
     available: true,
   },
   {
+    id: "cut-and-choose",
+    name: "You Cut, I Choose",
+    emoji: "🍰",
+    color: ALT_MODE_COLOR,
+    tagline: "No money · one GM splits ten into two teams, the other takes one",
+    rules: "standard",
+    budget: 0,
+    poolSize: 10,
+    // Nobody bids, so there's no list to write.
+    sealed: false,
+    available: true,
+  },
+  {
     id: "falling-price",
     name: "Falling Price",
     emoji: "⌛",
@@ -446,7 +461,9 @@ export function createMatchDraft(modeId: GameModeId, category: string, xfactor =
       ? startNomination(fresh, random("nominate-first") < 0.5 ? "user" : "cpu")
       : mode.id === "snake-draft"
         ? startSnakeDraft(fresh, random("snake-first") < 0.5 ? "user" : "cpu")
-        : fresh;
+        : mode.id === "cut-and-choose"
+          ? startCutDraft(fresh, random("cut-first") < 0.5 ? "user" : "cpu")
+          : fresh;
   const full: DraftState = {
     ...draft,
     humans: ["user", "cpu"],

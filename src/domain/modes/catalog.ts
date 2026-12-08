@@ -308,6 +308,15 @@ const ENTRIES: Omit<ModeInfo, "color">[] = [
     kind: "1v1",
     plays: EVERYWHERE,
   },
+  {
+    id: "cut-and-choose",
+    name: "You Cut, I Choose",
+    emoji: "🍰",
+    href: "/cut-and-choose",
+    tagline: "No money · one GM splits the board in two, the other takes a team",
+    kind: "1v1",
+    plays: EVERYWHERE,
+  },
   // Coming soon.
   {
     id: "career",

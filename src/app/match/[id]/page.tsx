@@ -25,6 +25,7 @@ import FallingMatchClock from "@/components/draft/FallingMatchClock";
 import UpNext from "@/components/draft/UpNext";
 import LuxuryTaxMeter from "@/components/draft/LuxuryTaxMeter";
 import SnakePicker from "@/components/draft/SnakePicker";
+import CutChoosePanel from "@/components/draft/CutChoosePanel";
 import { oneManNote } from "@/components/draft/oneManNote";
 import StealStatus from "@/components/draft/StealStatus";
 import MulliganStatus from "@/components/draft/MulliganStatus";
@@ -467,7 +468,13 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                 userFigure: `${filledCount(s.userRoster)}/${s.userRoster.length}`,
                 cpuFigure: `${filledCount(s.cpuRoster)}/${s.cpuRoster.length}`,
               }
-            : {})}
+            : s.cut
+              ? {
+                  // You Cut, I Choose has no money: each side's role instead.
+                  userFigure: s.cut.cutter === "user" ? "Cutter" : "Chooser",
+                  cpuFigure: s.cut.cutter === "cpu" ? "Cutter" : "Chooser",
+                }
+              : {})}
         />
         <div className="flex flex-1 flex-col gap-6 px-4 py-6">
           <GameInfoButtons
@@ -525,7 +532,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                       penaltyMode && s.pendingEntry ? rules.penalty(s.pendingEntry.player.positions, i) : undefined
                     }
                     onPlace={(slot) => void act({ op: "place", id: match.id, slot })}
-                    noPrice={!!s.snake}
+                    noPrice={!!s.snake || !!s.cut}
                     note={s.oneManShow ? oneManNote(s.userRoster, i) : undefined}
                   />
                 ))}
@@ -534,7 +541,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
 
             <div ref={centerRef} className="order-1 flex flex-col items-center gap-4 md:order-2">
               <SeatNotice match={match} userId={user.id} opp={opp} />
-              {last && !s.snake && (
+              {last && !s.snake && !s.cut && (
                 <p
                   key={s.history.length}
                   className={`animate-pop w-full rounded-xl border px-3 py-2 text-center ${
@@ -569,6 +576,39 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                 </p>
               )}
 
+              {s.cut && s.phase === "nominating" && (
+                <>
+                  {match.format === "live" ? (
+                    <LiveClock
+                      key={match.round_deadline ?? "none"}
+                      deadline={match.round_deadline}
+                      onExpire={() => void matchAction({ op: "timeout", id: match.id }).then(() => void refresh())}
+                    />
+                  ) : (
+                    <AsyncClock match={match} userId={user.id} label="Time to move" onTimeout={refresh} />
+                  )}
+                  <CutChoosePanel
+                    draft={s}
+                    opponent={opp}
+                    disabled={busy}
+                    onCut={(ids) =>
+                      void (async () => {
+                        // A split is five moves, one player into Team A at a time.
+                        for (const playerId of ids.filter((id) => !s.cut!.teamA.includes(id))) {
+                          await act({ op: "nominate", id: match.id, playerId, passed: true });
+                        }
+                      })()
+                    }
+                    onChoose={(playerId) => void act({ op: "nominate", id: match.id, playerId, passed: true })}
+                  />
+                  <p className="text-2xs text-neutral-600">
+                    {match.format === "live"
+                      ? "Run out of time and the best player left goes to Team A (or you take the team with the best player)."
+                      : `You have a day a move. Run out and ${opp} can call time: the best player left goes to Team A, or you take the team with the best player.`}
+                  </p>
+                </>
+              )}
+
               {s.snake && s.phase === "nominating" && (
                 <>
                   {match.format === "live" ? (
@@ -595,6 +635,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
               )}
 
               {!s.snake &&
+                !s.cut &&
                 s.phase === "nominating" &&
                 s.nomination &&
                 (() => {
@@ -882,7 +923,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                     index={i}
                     slotLabel={slotLabelOf(i)}
                     slotPenalty={rules.penalty}
-                    noPrice={!!s.snake}
+                    noPrice={!!s.snake || !!s.cut}
                     note={s.oneManShow ? oneManNote(s.cpuRoster, i) : undefined}
                   />
                 ))}

@@ -193,6 +193,7 @@ export function rebuildSavedGame(game: GameRecord): RebuiltGame {
     // What the results screen shows differently: One-Man Show's ×2 star, Snake Draft's picks (no prices).
     ...(game.mode === "one-man-show" ? { oneManShow: true } : {}),
     ...(game.mode === "snake-draft" ? { snake: { order: [] } } : {}),
+    ...(game.mode === "cut-and-choose" ? { cut: { cutter: "user" as const, teamA: [] } } : {}),
   };
 
   const log: SavedSeriesGame[] = Array.isArray(game.series_log) ? game.series_log : [];

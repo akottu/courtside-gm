@@ -11,6 +11,7 @@ const EMOJI_ICONS: Record<string, IconName> = {
   "🎤": "mic",
   "🐍": "sync_alt",
   "🔂": "replay",
+  "🍰": "cake",
   "🏀": "sports_basketball",
   "📋": "assignment",
   "📉": "trending_down",

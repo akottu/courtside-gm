@@ -1,6 +1,6 @@
 /**
  * Journey: the game-mode pages load for a visitor, set up for that mode:
- * the CPU draft modes (/draft, /blacktop, /deficit, /downhill, /one-man-show, /snake-draft, /mulligan, /falling-price,
+ * the CPU draft modes (/draft, /blacktop, /deficit, /downhill, /one-man-show, /snake-draft, /mulligan, /cut-and-choose, /falling-price,
  * /bidding-war, /full-gm, /luxury-tax, /mystery, /nomination, /open-book, /package-deal, /second-price, /steal, /sunk-cost,
  * /x-factor) with the pool asked for, the runs (/gauntlet,
  * /playoff-run) at their start, and /sealed-list, /read-the-room and /tag-team, group games only, which
@@ -37,6 +37,7 @@ const DRAFT_MODES: { path: string; label: string; id: string }[] = [
   { path: "/one-man-show", label: "One-Man Show", id: "one-man-show" },
   { path: "/snake-draft", label: "Snake Draft", id: "snake-draft" },
   { path: "/mulligan", label: "Mulligan", id: "mulligan" },
+  { path: "/cut-and-choose", label: "You Cut, I Choose", id: "cut-and-choose" },
   { path: "/falling-price", label: "Falling Price", id: "falling-price" },
   { path: "/full-gm", label: "Full GM", id: "full-gm" },
   { path: "/luxury-tax", label: "Luxury Tax", id: "luxury-tax" },
@@ -177,8 +178,8 @@ for (const [path, label] of DRAFT_MODES.map((m) => [m.path, m.label] as const)) 
     const jp = await visitorOn(browser(), `${path}?category=no-such-pool`);
     await jp.page.getByRole("heading", { name: "Your roster" }).waitFor();
     const text = await textOf(jp);
-    // The board's header reads "<mode> · <pool> CPU $<budget>" (Snake Draft, with no money: "CPU <picks>/5").
-    const shown = text.match(new RegExp(`${label} · (.+?) CPU (\\$|\\d+/)`));
+    // The board's header reads "<mode> · <pool> CPU $<budget>" (no money: Snake Draft's "CPU <picks>/5", You Cut I Choose's "CPU Cutter").
+    const shown = text.match(new RegExp(`${label} · (.+?) CPU (\\$|\\d+/|Cutter|Chooser)`));
     assert.ok(shown, `the board names its pool (${text.slice(0, 200)})`);
     assert.ok(isPoolLabel(shown[1]), `"${shown[1]}" is a real pool`);
     assert.doesNotMatch(text, /no-such-pool/);

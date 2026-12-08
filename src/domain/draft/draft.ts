@@ -4,7 +4,14 @@ import type { WarState } from "@/domain/modes/biddingWar";
 import { STEAL_CPU_BAR, stealPrice, type StealOffer, type StealState } from "@/domain/modes/steal";
 import type { MulliganOffer, MulliganState } from "@/domain/modes/mulligan";
 import { drawFromPool } from "@/domain/players/categories";
-import { brainBid, brainHints, brainNomination, brainSnakePick, luxuryReachOf } from "@/domain/cpu/cpuBrain";
+import {
+  brainBid,
+  brainCutMove,
+  brainHints,
+  brainNomination,
+  brainSnakePick,
+  luxuryReachOf,
+} from "@/domain/cpu/cpuBrain";
 import { isMysteryDraft, withHints, type MysteryHints } from "@/domain/cpu/mysteryBrain";
 import type { CpuDifficulty } from "@/domain/cpu/cpu";
 import { getDraftRules, type DraftRules, type DraftRulesId } from "./draftRules";
@@ -127,6 +134,12 @@ export interface DraftState {
    * Built on the nomination turns: a nomination is the pick.
    */
   snake?: { order: Side[] };
+  /**
+   * You Cut, I Choose (src/domain/modes/cutAndChoose): who cuts, the players
+   * they've put in Team A so far, and the board as it was dealt (set once the
+   * draft's done, when the queue empties). Built on the nomination turns.
+   */
+  cut?: { cutter: Side; teamA: number[]; board?: Player[] };
   /**
    * Sunk Cost: an all-pay auction. A bid you lose is still spent. A tie
    * refunds both (the player goes to the back); a second tie is a coin
@@ -750,6 +763,11 @@ export function startNomination(state: DraftState, first: Side): DraftState {
  */
 export function nominatable(state: DraftState): Player[] {
   if (!state.nomination) return [];
+  // You Cut, I Choose: the cutter picks from those not in Team A yet; the chooser may name anyone.
+  if (state.cut) {
+    const inA = new Set(state.cut.teamA);
+    return state.cut.teamA.length < CUT_SIZE ? state.queue.filter((p) => !inA.has(p.id)) : state.queue;
+  }
   const fresh = state.queue.filter((p) => !state.nomination!.hold.includes(p.id));
   return fresh.length > 0 ? fresh : state.queue;
 }
@@ -760,6 +778,46 @@ function snakeTurn(state: DraftState): Side {
   const next = state.snake?.order[made];
   if (next && openSlots(next === "user" ? state.userRoster : state.cpuRoster) > 0) return next;
   return openSlots(state.userRoster) > 0 ? "user" : "cpu";
+}
+
+/** You Cut, I Choose: players in each team (src/domain/modes/cutAndChoose: CUT_TEAM_SIZE). */
+const CUT_SIZE = 5;
+
+/**
+ * You Cut, I Choose: the cutter puts `player` in Team A (five, and it's the
+ * chooser's turn); the chooser naming `player` takes his team, the cutter gets
+ * the other, and the draft's done.
+ */
+function cutMove(state: DraftState, side: Side, player: Player): DraftState {
+  const cut = state.cut!;
+  const chooser: Side = cut.cutter === "user" ? "cpu" : "user";
+  if (cut.teamA.length < CUT_SIZE) {
+    if (side !== cut.cutter) return state;
+    const teamA = [...cut.teamA, player.id];
+    return {
+      ...state,
+      cut: { ...cut, teamA },
+      nomination: { ...state.nomination!, next: teamA.length < CUT_SIZE ? cut.cutter : chooser, by: side },
+    };
+  }
+  if (side !== chooser) return state;
+  const inA = new Set(cut.teamA);
+  const tookA = inA.has(player.id);
+  const team = (a: boolean) => state.queue.filter((p) => inA.has(p.id) === a);
+  const rules = rulesOf(state);
+  const roster = (players: Player[]): Roster => {
+    const r: Roster = Array(rules.rosterSize).fill(null);
+    players.forEach((p, i) => (r[i] = { player: p, paid: 0, userBid: 0, cpuBid: 0, picked: true }));
+    return r;
+  };
+  const mine = team(tookA);
+  const theirs = team(!tookA);
+  return finishDraft({
+    ...state,
+    userRoster: roster(chooser === "user" ? mine : theirs),
+    cpuRoster: roster(chooser === "cpu" ? mine : theirs),
+    cut: { ...cut, board: state.queue },
+  });
 }
 
 /** Snake Draft: `side` takes `player` for nothing, and the next pick is called for. */
@@ -800,6 +858,7 @@ export function nominate(state: DraftState, side: Side, playerId: number): Draft
   const player = nominatable(state).find((p) => p.id === playerId);
   if (!player) return state;
   if (state.snake) return snakePick(state, side, player);
+  if (state.cut) return cutMove(state, side, player);
   return {
     ...state,
     currentPlayer: player,
@@ -818,6 +877,7 @@ export function cpuNominationFor(
   state: DraftState,
   difficulty: CpuDifficulty | undefined = state.difficulty,
 ): Player | null {
+  if (state.cut) return brainCutMove(state, difficulty);
   return state.snake ? brainSnakePick(state, difficulty) : brainNomination(state, difficulty);
 }
 
@@ -1146,5 +1206,6 @@ export function flipPerspective(state: DraftState): DraftState {
         }
       : {}),
     ...(state.snake ? { snake: { order: state.snake.order.map((s) => side(s) as Side) } } : {}),
+    ...(state.cut ? { cut: { ...state.cut, cutter: side(state.cut.cutter) as Side } } : {}),
   };
 }

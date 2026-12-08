@@ -40,6 +40,7 @@ describe("games/savedModes", () => {
     "one-man-show": true,
     "snake-draft": true,
     mulligan: true,
+    "cut-and-choose": true,
   };
   /** Standard games are saved by how they were played (src/domain/gameRecord.ts). */
   const STANDARD_SAVES = ["cpu", "pvp_async", "pvp_live"];
