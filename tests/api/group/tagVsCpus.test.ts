@@ -94,7 +94,12 @@ describe("tag_vs_cpus", { concurrency: true }, () => {
     const turn = state.history.length;
     const partner = (await membersOf(id)).find((m) => m.team === 0 && m.user_id !== player.id)!;
     const rows = (await roundBidsOf(id)).filter((r) => r.turn === turn);
-    assert.ok(state.done || rows.some((r) => r.user_id === partner.user_id), `the partner's bid on turn ${turn} is in`);
+    // A partner that spent its whole share on the first player owes no bid (about 1 game in 12).
+    const broke = state.seats.find((s) => s.userId === partner.user_id)!.budget <= 0;
+    assert.ok(
+      state.done || broke || rows.some((r) => r.user_id === partner.user_id),
+      `the partner's bid on turn ${turn} is in`,
+    );
   });
 
   // ── Sad path ────────────────────────────────────────────────────────────────
