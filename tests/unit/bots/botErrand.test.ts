@@ -6,6 +6,7 @@ import { test } from "node:test";
 import { ACHIEVEMENTS } from "@/domain/progression/achievements";
 import { COINS } from "@/domain/progression/coins";
 import { FRANCHISES, NAME_COLORS, RINGS } from "@/domain/progression/cosmetics";
+import { premiumCost } from "@/domain/progression/premiumCosmetics";
 import { BOTS, type Bot } from "@/domain/pvp/bots";
 import { BOT_RESERVE, planBotErrand, tasteOf, type Wardrobe } from "@/domain/pvp/botWardrobe";
 
@@ -24,6 +25,8 @@ const richWardrobe = (overrides: Partial<Wardrobe> = {}): Wardrobe => ({
 
 /** The shop's price for a cosmetic id, or undefined if the shop doesn't sell it. */
 function shopPrice(item: string): number | undefined {
+  const premium = premiumCost(item);
+  if (premium !== null) return premium;
   const [kind, key] = item.split(":");
   if (kind === "color") return NAME_COLORS[key]?.cost;
   if (kind === "ring") return RINGS[key]?.cost;
@@ -67,11 +70,11 @@ test("a bot with no picture yet buys a jersey and puts it on, even with only the
 
 // ── Sad ─────────────────────────────────────────────────────────────
 
-test("a bot that has earned nothing and has no pools on offer buys nothing", () => {
+test("a bot that has earned nothing and has no pools on offer buys only premium items, which need no achievement", () => {
   for (const bot of BOTS) {
     for (let visit = 0; visit < 40; visit++) {
       const a = planBotErrand(bot, richWardrobe({ achievements: [], pools: [] }), visit);
-      assert.ok(!a?.buy, `${bot.name} bought ${a?.buy?.item}`);
+      assert.ok(!a?.buy || premiumCost(a.buy.item) !== null, `${bot.name} bought ${a?.buy?.item}`);
     }
   }
 });
@@ -119,13 +122,32 @@ test("a bot that already owns the item it picks puts it on without paying again"
   assert.ok(checked > 0);
 });
 
+test("a bot never buys a premium upgrade without the tier below, and never steps down from a tier it owns", () => {
+  let upgrades = 0;
+  for (const bot of BOTS) {
+    for (let visit = 0; visit < 200; visit++) {
+      const fresh = planBotErrand(bot, richWardrobe(), visit);
+      assert.ok(!/@[23]$/.test(fresh?.buy?.item ?? ""), `${bot.name} skipped a tier: ${fresh?.buy?.item}`);
+      const owner = richWardrobe({ cosmetics: ["ring:dynasty", "ring:dynasty@2", "ring:dynasty@3", "ring:eclipse"] });
+      const a = planBotErrand(bot, owner, visit);
+      if (a?.wear?.ring === "dynasty") assert.equal(a.wear.ringTier, 3, `${bot.name} stepped down`);
+      if (a?.buy?.item.endsWith("@2") || a?.buy?.item.endsWith("@3")) {
+        assert.equal(a.buy.item, "ring:eclipse@2", `${bot.name} upgraded without the tier below`);
+        upgrades++;
+      }
+    }
+  }
+  assert.ok(upgrades > 0, "a bot that owns a tier I does upgrade it");
+});
+
 // ── Invalid input ───────────────────────────────────────────────────
 
-test("achievement ids that don't exist unlock nothing: the bot buys nothing and takes no title", () => {
+test("achievement ids that don't exist unlock nothing: the bot buys only premium items and takes no title", () => {
   for (const bot of BOTS) {
     for (let visit = 0; visit < 40; visit++) {
       const a = planBotErrand(bot, richWardrobe({ achievements: ["no-such-achievement"], pools: [] }), visit);
-      assert.equal(a, null, `${bot.name} visit ${visit}: ${a?.note}`);
+      assert.ok(a === null || (a.buy && premiumCost(a.buy.item) !== null), `${bot.name} visit ${visit}: ${a?.note}`);
+      assert.equal(a?.wear?.title, undefined);
     }
   }
 });

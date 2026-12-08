@@ -21,10 +21,14 @@ import { AVATAR_PLAYERS, jerseyAvatarPlayer, jerseyAvatarValue } from "@/domain/
 import { COINS } from "@/domain/progression/coins";
 import { supabase } from "@/data/supabase";
 import { jerseyNumber } from "@/domain/types";
+import PremiumTierShop from "./PremiumTierShop";
+import CourtShop from "./CourtShop";
+import HeaderShop from "./HeaderShop";
 
-type Tab = "picture" | "color" | "ring" | "title";
+type Tab = "picture" | "color" | "ring" | "court" | "header" | "title";
 
-/** The locker: jerseys, name colors, rings and titles, each earned through achievements. */
+/** The locker: jerseys, name colors, rings and titles earned through achievements, and premium rings,
+ *  name colors, courts and headers bought outright. */
 interface AvatarPickerProps {
   /** Render the editor expanded with no "Done" button (e.g. its own tab). */
   alwaysOpen?: boolean;
@@ -124,7 +128,7 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
         <div className="flex min-w-0 items-center gap-3">
           <Avatar name={displayName} url={buildStyle(style)} size={44} />
           <div className="min-w-0">
-            <p className="truncate text-sm font-bold" style={nameStyle(style.color)}>
+            <p className="truncate text-sm font-bold" style={nameStyle(style.color, style.colorTier)}>
               {displayName}
             </p>
           </div>
@@ -139,12 +143,14 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
         )}
       </div>
 
-      <div className="mt-3 flex gap-1 text-xs font-semibold">
+      <div className="mt-3 flex flex-wrap gap-1 text-xs font-semibold">
         {(
           [
             ["picture", `Jersey ${rewards.jerseys.size}`],
             ["color", `Name color ${rewards.colors.size}`],
             ["ring", `Ring ${rewards.rings.size}`],
+            ["court", "Court"],
+            ["header", "Header"],
           ] as [Tab, string][]
         ).map(([t, label]) => (
           <button
@@ -232,6 +238,18 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
       )}
 
       {tab === "color" && (
+        <PremiumTierShop
+          type="color"
+          displayName={displayName}
+          style={style}
+          owned={purchasedCosmetics}
+          coins={coins}
+          busy={saving || buying}
+          onBuy={(item, patch) => void buyAndWear(item, patch)}
+          onWear={(patch) => void wear(patch)}
+        />
+      )}
+      {tab === "color" && (
         <div className="mt-3 grid max-h-80 grid-cols-2 gap-2 overflow-y-auto pr-1 sm:grid-cols-3">
           <button
             className={`${tile(!style.color)} items-start px-3 py-2`}
@@ -254,8 +272,8 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
                 className={`${tile(style.color === id, !achievementEarned)} items-start px-3 py-2`}
                 disabled={saving || buying || (!owned && !canBuy)}
                 onClick={() => {
-                  if (owned) void wear({ color: id });
-                  else if (canBuy) void buyAndWear(`color:${id}`, { color: id });
+                  if (owned) void wear({ color: id, colorTier: undefined });
+                  else if (canBuy) void buyAndWear(`color:${id}`, { color: id, colorTier: undefined });
                 }}
               >
                 <span className="max-w-full truncate text-sm font-bold" style={nameStyle(id)}>
@@ -282,6 +300,18 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
       )}
 
       {tab === "ring" && (
+        <PremiumTierShop
+          type="ring"
+          displayName={displayName}
+          style={style}
+          owned={purchasedCosmetics}
+          coins={coins}
+          busy={saving || buying}
+          onBuy={(item, patch) => void buyAndWear(item, patch)}
+          onWear={(patch) => void wear(patch)}
+        />
+      )}
+      {tab === "ring" && (
         <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-5">
           <button className={tile(!style.ring)} disabled={saving} onClick={() => void wear({ ring: undefined })}>
             <Avatar name={displayName} url={preview({ ring: undefined })} size={44} />
@@ -300,8 +330,8 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
                 className={tile(style.ring === id, !achievementEarned)}
                 disabled={saving || buying || (!owned && !canBuy)}
                 onClick={() => {
-                  if (owned) void wear({ ring: id });
-                  else if (canBuy) void buyAndWear(`ring:${id}`, { ring: id });
+                  if (owned) void wear({ ring: id, ringTier: undefined });
+                  else if (canBuy) void buyAndWear(`ring:${id}`, { ring: id, ringTier: undefined });
                 }}
               >
                 <Avatar name={displayName} url={preview({ ring: id })} size={44} />
@@ -323,6 +353,29 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
             );
           })}
         </div>
+      )}
+
+      {tab === "court" && (
+        <CourtShop
+          displayName={displayName}
+          style={style}
+          owned={purchasedCosmetics}
+          coins={coins}
+          busy={saving || buying}
+          onBuy={(item, patch) => void buyAndWear(item, patch)}
+          onWear={(patch) => void wear(patch)}
+        />
+      )}
+      {tab === "header" && (
+        <HeaderShop
+          displayName={displayName}
+          style={style}
+          owned={purchasedCosmetics}
+          coins={coins}
+          busy={saving || buying}
+          onBuy={(item, patch) => void buyAndWear(item, patch)}
+          onWear={(patch) => void wear(patch)}
+        />
       )}
 
       {tab === "title" && (

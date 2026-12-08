@@ -50,6 +50,9 @@ import LiveClock from "@/components/play/LiveClock";
 import SealedListForm from "@/components/draft/SealedListForm";
 import SiteHeader from "@/components/site/SiteHeader";
 import { useAuth } from "@/hooks/AuthContext";
+import { useMyStyle } from "@/hooks/AchievementsContext";
+import { useGmStyle } from "@/hooks/useGmStyle";
+import CourtFloor, { courtInitials } from "@/components/ui/CourtFloor";
 import { downhillCap, openSlots, rulesOf, type HistoryEntry } from "@/domain/draft/draft";
 import ModeRuleNote from "@/components/draft/ModeRuleNote";
 import ModeResults, { ResultActions } from "@/components/draft/ModeResults";
@@ -142,8 +145,11 @@ function matchTabTitle(match: MatchRow | null, userId: string | null): string | 
 
 function MatchPageInner({ params }: { params: { id: string } }) {
   const router = useRouter();
-  const { enabled, loading: authLoading, user, signInWithGoogle } = useAuth();
+  const { enabled, loading: authLoading, user, signInWithGoogle, displayName } = useAuth();
   const { match, myBid, loading, error, refresh } = useMatch(params.id, user?.id ?? null);
+  // The opponent's court goes behind their roster; mine comes from my own look.
+  const myStyle = useMyStyle();
+  const oppStyle = useGmStyle(match && user ? (match.host_id === user.id ? match.guest_id : match.host_id) : null);
   const [busy, setBusy] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
@@ -528,7 +534,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                   {filledCount(s.userRoster)}/{s.userRoster.length}
                 </span>
               </h2>
-              <div className="flex flex-col gap-2">
+              <CourtFloor court={myStyle?.court} initials={courtInitials(displayName)} className="flex flex-col gap-2">
                 {s.userRoster.map((entry, i) => (
                   <RosterSlot
                     key={i}
@@ -545,7 +551,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                     note={s.oneManShow ? oneManNote(s.userRoster, i) : s.market ? marketNote(s, "user", i) : undefined}
                   />
                 ))}
-              </div>
+              </CourtFloor>
             </div>
 
             <div ref={centerRef} className="order-1 flex flex-col items-center gap-4 md:order-2">
@@ -948,7 +954,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                   {filledCount(s.cpuRoster)}/{s.cpuRoster.length}
                 </span>
               </h2>
-              <div className="flex flex-col gap-2">
+              <CourtFloor court={oppStyle?.court} initials={courtInitials(opp)} className="flex flex-col gap-2">
                 {s.cpuRoster.map((entry, i) => (
                   <RosterSlot
                     key={i}
@@ -960,7 +966,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                     note={s.oneManShow ? oneManNote(s.cpuRoster, i) : s.market ? marketNote(s, "cpu", i) : undefined}
                   />
                 ))}
-              </div>
+              </CourtFloor>
             </div>
           </div>
 
@@ -989,7 +995,9 @@ function FinishedMatch({
   const view = viewFor(match, userId);
   const s = view.state!;
   const opp = view.opponentName;
+  const oppStyle = useGmStyle(match.host_id === userId ? match.guest_id : match.host_id);
   const change = view.myRatingChange;
+  const myCourt = useMyStyle()?.court;
   const won = match.winner_id === userId;
   // One AI recap per match, written by the server and shared by both
   // players; the template recap shows until it arrives (or if it can't).
@@ -1042,6 +1050,7 @@ function FinishedMatch({
         seriesTitle={seriesTitle(mode)}
         resultText={resultText}
         opponent={opp}
+        courts={{ user: myCourt, opp: oppStyle?.court }}
         userStrength={userStrength}
         cpuStrength={oppStrength}
         savedRecap={recap ? { text: recap, source: aiRecap ? "ai" : "template" } : null}

@@ -192,14 +192,20 @@ export function useAchievements(): AchievementsValue {
   return v;
 }
 
+/** The signed-in GM's look, or null outside the provider (pages that don't have one) or before sign-in. */
+export function useMyStyle(): ProfileStyle | null {
+  const v = useContext(Ctx);
+  return v ? v.style : null;
+}
+
 /** What equipping a reward changes on the GM's style. */
 export function equipPatch(reward: Reward, team?: string): Partial<ProfileStyle> {
   if (reward.kind === "jersey") {
     const p = PLAYERS.get(reward.playerId);
     return { avatar: p ? jerseyAvatarValue(p, team ?? reward.team) : "none" };
   }
-  if (reward.kind === "color") return { color: reward.id };
-  return { ring: reward.id };
+  if (reward.kind === "color") return { color: reward.id, colorTier: undefined };
+  return { ring: reward.id, ringTier: undefined };
 }
 
 export function rewardLabel(reward: Reward): string {

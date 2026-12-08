@@ -54,7 +54,7 @@ export async function botShop(db: SupabaseClient, bot: Bot, visit: number): Prom
 
   if (plan.buy) {
     const result = await buyItem(db, bot.id, plan.buy.column, plan.buy.item, plan.buy.cost);
-    if (result === "poor") return null;
+    if (result === "poor" || result === "needs") return null;
   }
   if (plan.wear) {
     const { error: wearError } = await db

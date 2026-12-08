@@ -42,3 +42,40 @@ test("an unknown color or ring, a title over 40 characters and a non-string avat
   assert.deepEqual(parseStyle(stored), { avatar: "jersey:1" });
   assert.deepEqual(parseStyle(`style:${JSON.stringify({ a: 5, c: COLOR })}`), { avatar: null, color: COLOR });
 });
+
+// ── Premium (ring and color tiers, court, header) ────────────────────
+
+test("a premium look (set ring and color with tiers, court, header) reads back exactly as it was built", () => {
+  const s = {
+    avatar: "none",
+    color: "glacier",
+    ring: "dynasty",
+    ringTier: 3 as const,
+    colorTier: 2 as const,
+    court: "BOS",
+    header: "aurora",
+  };
+  assert.deepEqual(parseStyle(buildStyle(s)), s);
+});
+
+test("a court or header alone is enough to store a style, not just the avatar", () => {
+  assert.deepEqual(parseStyle(buildStyle({ avatar: "none", court: "finals" })), { avatar: "none", court: "finals" });
+  assert.deepEqual(parseStyle(buildStyle({ avatar: null, header: "LAL" })), { avatar: null, header: "LAL" });
+});
+
+test("a tier on a ring or color that isn't premium is dropped, both when built and when read", () => {
+  assert.deepEqual(parseStyle(buildStyle({ avatar: "none", ring: RING, ringTier: 3, color: COLOR, colorTier: 2 })), {
+    avatar: "none",
+    ring: RING,
+    color: COLOR,
+  });
+  assert.deepEqual(parseStyle(`style:${JSON.stringify({ a: "none", r: RING, rt: 3 })}`), {
+    avatar: "none",
+    ring: RING,
+  });
+});
+
+test("an unknown court or header, or a tier other than 2 or 3, is ignored", () => {
+  const raw = { a: "none", r: "dynasty", rt: 4, c: "glacier", ct: "3", k: "nowhere", h: 7 };
+  assert.deepEqual(parseStyle(`style:${JSON.stringify(raw)}`), { avatar: "none", ring: "dynasty", color: "glacier" });
+});

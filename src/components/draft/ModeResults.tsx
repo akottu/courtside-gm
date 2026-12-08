@@ -18,6 +18,9 @@ import { rulesOf, type DraftState } from "@/domain/draft/draft";
 import { designateStars, gmImpact } from "@/domain/modes/fullGm";
 import type { SeriesResult as SimSeries } from "@/domain/simulation/simulation";
 import type { RosterEntry, Side } from "@/domain/types";
+import CourtFloor, { courtInitials } from "@/components/ui/CourtFloor";
+import { useMyStyle } from "@/hooks/AchievementsContext";
+import { useAuth } from "@/hooks/AuthContext";
 import { useSeriesRecap } from "@/hooks/useSeriesRecap";
 import { type RecapSource } from "@/domain/recap/recapShared";
 import type { GameOrigin } from "@/hooks/gameOrigin";
@@ -76,6 +79,9 @@ interface ModeResultsProps {
   opponentDrafted?: boolean;
   /** A player each side drafted who doesn't play (Package Deal's cut), shown under its lineup. */
   benched?: { user?: RosterEntry | null; cpu?: RosterEntry | null; label: string };
+  /** The courts behind each lineup (premium cosmetics) and the user side's name for its center circle.
+   *  Leave out for yours behind your lineup and none behind the opponent's. */
+  courts?: { user?: string | null; opp?: string | null; userName?: string };
 }
 
 function baseRating(roster: (RosterEntry | null)[]): number {
@@ -111,8 +117,13 @@ export default function ModeResults({
   userLabel = "Your Squad",
   selfName = "You",
   historyView,
+  courts,
 }: ModeResultsProps) {
   const rules = rulesOf(draft);
+  const myStyle = useMyStyle();
+  const { displayName } = useAuth();
+  const courtOf = (side: Side) => (side === "user" ? (courts ? courts.user : myStyle?.court) : courts?.opp);
+  const courtName = (side: Side) => (side === "user" ? (courts?.userName ?? displayName) : opponent);
   const won = series.winner === "user";
   // Snake Draft and You Cut, I Choose have no money: no prices, no money highlights.
   const noMoney = !!draft.snake || !!draft.cut;
@@ -190,7 +201,7 @@ export default function ModeResults({
             )}
           </span>
         </h3>
-        <div className="flex flex-col gap-1.5">
+        <CourtFloor court={courtOf(side)} initials={courtInitials(courtName(side))} className="flex flex-col gap-1.5">
           {roster.map((entry, i) =>
             entry ? (
               <PlayerCard
@@ -223,7 +234,7 @@ export default function ModeResults({
               />
             </div>
           )}
-        </div>
+        </CourtFloor>
       </div>
     );
   };

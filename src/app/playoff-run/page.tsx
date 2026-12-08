@@ -666,6 +666,7 @@ function PlayoffRunInner() {
       series={viewSeries}
       opponent={rightName}
       userLabel={leftSeat === ME ? "Your Squad" : `${leftName}'s Squad`}
+      courts={leftSeat === ME ? undefined : {}}
       selfName={leftName}
       historyOpponent="Field"
       historyView={<GroupHistory state={state} defaultOpen={false} />}

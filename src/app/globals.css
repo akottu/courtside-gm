@@ -149,9 +149,66 @@ body {
   animation: tier-shine-border 4.5s ease-in-out infinite;
 }
 
+/* Premium cosmetics (src/domain/progression/premiumCosmetics): rings spin, name colors and headers
+   flow, tier III rings pulse, the Finals court and the Spotlight header have a light sweep across. */
+@keyframes cosmetic-flow {
+  to {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes cosmetic-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes cosmetic-pulse {
+  50% {
+    box-shadow: 0 0 12px 2px var(--cosmetic-glow);
+  }
+}
+
+@keyframes cosmetic-sweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+
+.cosmetic-spin {
+  animation: cosmetic-spin 4s linear infinite;
+}
+
+.cosmetic-spin-fast {
+  animation: cosmetic-spin 2.5s linear infinite;
+}
+
+.cosmetic-pulse {
+  box-shadow: 0 0 6px 1px var(--cosmetic-glow);
+  animation: cosmetic-pulse 2s ease-in-out infinite;
+}
+
+.cosmetic-flow {
+  background-size: 200% 100%;
+  animation: cosmetic-flow 8s linear infinite;
+}
+
+.cosmetic-sweep {
+  animation: cosmetic-sweep 3.5s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .tier-shine,
-  .animate-ticker {
+  .animate-ticker,
+  .cosmetic-spin,
+  .cosmetic-spin-fast,
+  .cosmetic-pulse,
+  .cosmetic-flow,
+  .cosmetic-sweep,
+  [style*="cosmetic-flow"] {
     animation: none !important;
   }
 }
