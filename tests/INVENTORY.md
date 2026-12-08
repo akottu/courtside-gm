@@ -6,7 +6,7 @@ Every action a player or the server can take, read from the code, and the tests 
 - **Tests** (generated): the test files that import the rule, reach the route and name the op, visit the page, or name the database function or table. Guard tests (`api/guards/`) cover every route's refusal of callers without credentials.
 - **Happy / Sad / Invalid** (written by people): `yes` when a test in the Tests column checks that path, `missing`, or `n/a: <reason>` when the path can't happen. **Notes** (written by people): anything a reader needs, e.g. “only reached through X”.
 
-**831 actions: 811 have all three paths, 20 are missing at least one, 0 are unreviewed.**
+**832 actions: 812 have all three paths, 20 are missing at least one, 0 are unreviewed.**
 
 ## API /api/account/admin
 
@@ -983,6 +983,7 @@ Every action a player or the server can take, read from the code, and the tests 
 | `site/activityFeed.ts groupActivityMode` | none | missing | missing | missing |  |
 | `site/activityFeed.ts isDailyDraft` | [unit/site/isDailyDraft.test.ts](unit/site/isDailyDraft.test.ts) | yes | yes | yes | unit/site/isDailyDraft: Standard game on the day's pool (also via toActivityGame), late evening Eastern counts for the Eastern day; sad: next day, other mode, weekly challenge, other pool; invalid: unknown pool id. |
 | `site/activityFeed.ts isModeFilter` | [unit/site/activityModeFilter.test.ts](unit/site/activityModeFilter.test.ts) | yes | n/a: a type guard; every refusal is invalid input | yes | Object built-in names (toString, constructor, __proto__) are refused. |
+| `site/activityFeed.ts matchModeOf` | [unit/site/matchModeOf.test.ts](unit/site/matchModeOf.test.ts) | yes | yes | n/a: takes rows the server read | matchModeOf.test: host or guest, nearest of two, no mode = standard; other pool/players/too far -> null. API: admin/activity names an h2h game by its match. |
 | `site/activityFeed.ts opponentOf` | none | missing | missing | missing | Helper of toActivityGame, whose activityGame.test.ts covers every branch; a direct test would repeat it. No callers outside activityFeed.ts (could stop being exported). |
 | `site/activityFeed.ts savedModeName` | [unit/site/activityModeFilter.test.ts](unit/site/activityModeFilter.test.ts), [unit/site/savedModeName.test.ts](unit/site/savedModeName.test.ts) | yes | n/a: a lookup with no refusal case | yes | unit/site/savedModeName.test.ts: unknown/wrong-case/empty modes show as stored. |
 | `site/activityFeed.ts scoreFor` | none | missing | missing | missing | Helper of toActivityGame, whose activityGame.test.ts covers won/lost/malformed scores; a direct test would repeat it. No callers outside activityFeed.ts (could stop being exported). |

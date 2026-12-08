@@ -94,10 +94,10 @@ test("names inherited from Object ('toString', 'constructor', '__proto__') are r
   for (const f of ["toString", "constructor", "__proto__"]) assert.equal(isModeFilter(f), false, f);
 });
 
-test("a group game's mode is named for the feed; an id nobody knows is shown as stored", () => {
+test("a group game's mode is named for the feed; an id nobody knows is written out", () => {
   assert.equal(savedModeName("group:gauntlet"), "The Cut");
   assert.equal(savedModeName("group:sealed-list"), "Sealed List");
   assert.equal(savedModeName("group:playoff-run"), "Playoff Run (group)");
-  assert.equal(savedModeName("pvp_live"), "1v1 (live)");
-  assert.equal(savedModeName("some-new-thing"), "some-new-thing");
+  assert.equal(savedModeName("pvp_live"), "Head to Head");
+  assert.equal(savedModeName("some-new-thing"), "Some New Thing");
 });

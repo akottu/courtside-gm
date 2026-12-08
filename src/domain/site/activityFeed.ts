@@ -6,6 +6,7 @@
  */
 import { DIFFICULTY_LABELS } from "@/domain/cpu/cpu";
 import { MODE_CATALOG } from "@/domain/modes/catalog";
+import { GAME_MODES } from "@/domain/modes/modes";
 import { dailyTheme } from "@/domain/progression/dailyThemes";
 
 export const ACTIVITY_PAGE_SIZE = 50;
@@ -16,9 +17,18 @@ export const ACTIVITY_PAGE_SIZE = 50;
  */
 const SAVED_ONLY_NAMES: Record<string, string> = {
   cpu: "Standard",
-  pvp_async: "1v1 (async)",
-  pvp_live: "1v1 (live)",
+  // A head-to-head game whose match couldn't be found (the feed shows the match's mode when it can).
+  pvp_async: "Head to Head",
+  pvp_live: "Head to Head",
 };
+
+/** An id as a name, when nothing names it: "some-mode" → "Some Mode". */
+const titleCase = (id: string) =>
+  id
+    .split(/[-_]/)
+    .filter(Boolean)
+    .map((w) => w[0].toUpperCase() + w.slice(1))
+    .join(" ");
 
 /** A group game's mode (group_matches.mode) as the feed shows it: "group:<mode>". */
 export const groupActivityMode = (mode: string) => `group:${mode}`;
@@ -32,7 +42,10 @@ export function savedModeName(mode: string): string {
     if (group === "playoff-run") return "Playoff Run (group)";
     return savedModeName(group);
   }
-  return MODE_CATALOG.find((m) => m.id === mode)?.name ?? mode;
+  // The catalog, then modes no longer on it (still in GAME_MODES), then the id written out.
+  return (
+    MODE_CATALOG.find((m) => m.id === mode)?.name ?? GAME_MODES.find((m) => m.id === mode)?.name ?? titleCase(mode)
+  );
 }
 
 /** The daily puzzles, each kept in its own table (not games rows). */
@@ -188,6 +201,43 @@ export function scoreFor(seriesResult: string, won: boolean): string {
   const hi = Math.max(a, b);
   const lo = Math.min(a, b);
   return won ? `${hi}-${lo}` : `${lo}-${hi}`;
+}
+
+/** A finished head-to-head match, as far as the feed needs it to name a game's mode. */
+export interface MatchForFeed {
+  host_id: string;
+  guest_id: string | null;
+  category: string;
+  /** null on matches from before modes: Standard. */
+  mode: string | null;
+  last_move_at: string;
+}
+
+/** How far a head-to-head game's saved time can be from its match's last move and still be that match. */
+const MATCH_SLACK_MS = 10 * 60_000;
+
+/**
+ * The mode a head-to-head games row was played in (games rows save them all
+ * as "pvp_async"): the finished match with this player in it, on this pool,
+ * whose last move is nearest the game's time. "standard" for a match from
+ * before modes; null when no match fits.
+ */
+export function matchModeOf(
+  row: Pick<ActivityRowIn, "user_id" | "category" | "played_at">,
+  matches: MatchForFeed[],
+): string | null {
+  const at = Date.parse(row.played_at);
+  let best: MatchForFeed | null = null;
+  let gap = Infinity;
+  for (const m of matches) {
+    if (m.category !== row.category || (m.host_id !== row.user_id && m.guest_id !== row.user_id)) continue;
+    const g = Math.abs(Date.parse(m.last_move_at) - at);
+    if (g <= MATCH_SLACK_MS && g < gap) {
+      gap = g;
+      best = m;
+    }
+  }
+  return best ? (best.mode ?? "standard") : null;
 }
 
 export function opponentOf(row: Pick<ActivityRowIn, "mode" | "opponent_name" | "cpu_tier">): string {

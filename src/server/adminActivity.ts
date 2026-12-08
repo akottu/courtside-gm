@@ -7,6 +7,8 @@ import {
   ACTIVITY_PAGE_SIZE,
   sourcesFor,
   toActivityGame,
+  matchModeOf,
+  type MatchForFeed,
   toGroupActivity,
   toPuzzleActivity,
   type ActivityGame,
@@ -123,6 +125,8 @@ async function groupsPage(db: SupabaseClient, sources: ActivitySources, who: Aud
  * users (admins marked), AI GMs or both, in a mode or group of modes, older
  * than `before`.
  */
+const H2H_MODES = new Set(["pvp_async", "pvp_live"]);
+
 export async function adminActivity(
   db: SupabaseClient,
   who: Audience,
@@ -174,6 +178,28 @@ export async function adminActivity(
     puzzles.some((p) => p.length > ACTIVITY_PAGE_SIZE) ||
     groups.length > ACTIVITY_PAGE_SIZE;
 
+  // Head-to-head games are all saved as "pvp_async": name each by its match's mode instead.
+  const shownIds = new Set(shown.map((i) => i.at + i.userId));
+  const h2h = games.filter((r) => H2H_MODES.has(r.mode) && shownIds.has(r.played_at + r.user_id));
+  const matchModes = new Map<string, string>();
+  if (h2h.length > 0) {
+    const players = Array.from(new Set(h2h.map((r) => r.user_id))).join(",");
+    const times = h2h.map((r) => Date.parse(r.played_at));
+    const { data: matches, error: matchError } = await db
+      .from("matches")
+      .select("host_id, guest_id, category, mode, last_move_at")
+      .eq("status", "done")
+      .gte("last_move_at", new Date(Math.min(...times) - 15 * 60_000).toISOString())
+      .lte("last_move_at", new Date(Math.max(...times) + 15 * 60_000).toISOString())
+      .or(`host_id.in.(${players}),guest_id.in.(${players})`)
+      .limit(500);
+    if (matchError) throw new Error(`matches: ${matchError.message}`);
+    for (const r of h2h) {
+      const m = matchModeOf(r, (matches ?? []) as MatchForFeed[]);
+      if (m) matchModes.set(r.id, m);
+    }
+  }
+
   // Guests in group games have no profile; their seat name stands.
   const ids = Array.from(new Set(shown.map((i) => i.userId))).filter((id) => isUuid(id));
   const { data: people, error } = ids.length
@@ -188,7 +214,11 @@ export async function adminActivity(
   );
 
   return {
-    games: shown.map((i) => i.make(byId.get(i.userId))),
+    games: shown.map((i) => {
+      const game = i.make(byId.get(i.userId));
+      const played = matchModes.get(game.id);
+      return played ? { ...game, mode: played } : game;
+    }),
     next: more && shown.length ? shown[shown.length - 1].at : null,
     today: counts,
   };
