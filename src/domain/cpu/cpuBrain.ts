@@ -36,6 +36,7 @@
  * (withSeed in src/domain/rng), so thinking never changes the real draft's draws, and
  * the same position always gets the same decision.
  */
+import { CUT_TEAM_SIZE, cutTeamScore } from "@/domain/modes/cutAndChoose";
 import { LUX_REACH_LOOSEST, LUX_REACH_SHARPEST, luxuryTaxes } from "@/domain/modes/luxuryTax";
 import { blacktopSpread, blacktopTeamStrength } from "@/domain/modes/blacktop";
 import { chemistryBoost } from "@/domain/draft/chemistry";
@@ -87,6 +88,7 @@ export const BRAIN_MODES = [
   "one-man-show",
   "snake-draft",
   "mulligan",
+  "cut-and-choose",
 ] as const;
 export type BrainMode = (typeof BRAIN_MODES)[number];
 
@@ -105,6 +107,7 @@ export function cpuModeOf(state: DraftState): BrainMode {
   if (state.oneManShow) return "one-man-show";
   if (state.snake) return "snake-draft";
   if (state.mulligan) return "mulligan";
+  if (state.cut) return "cut-and-choose";
   if (state.nomination) return "nomination";
   if (state.xfactor) return "xfactor";
   return "standard";
@@ -908,4 +911,66 @@ export function brainSnakePick(state: DraftState, difficulty?: CpuDifficulty): P
   }
   // Hand back the real player (the one seen carries the CPU's misjudged rating).
   return pick ? (nominatable(state).find((p) => p.id === pick!.id) ?? null) : null;
+}
+
+// ── You Cut, I Choose ──────────────────────────────────────────────
+
+/** Every way to fill `teamA` up to `size` from `rest` (each split once). */
+function splitsFrom(teamA: Player[], rest: Player[], size: number): Player[][] {
+  const out: Player[][] = [];
+  const need = size - teamA.length;
+  const go = (start: number, chosen: Player[]) => {
+    if (chosen.length === need) {
+      out.push([...teamA, ...chosen]);
+      return;
+    }
+    for (let i = start; i <= rest.length - (need - chosen.length); i++) go(i + 1, [...chosen, rest[i]]);
+  };
+  go(0, []);
+  return out;
+}
+
+/**
+ * You Cut, I Choose: the CPU side's next move (src/domain/modes/cutAndChoose).
+ * Cutting, it looks for the most even split of the board it can still make
+ * (the chooser takes the better team) and puts that split's next player in
+ * Team A. Choosing, it takes the team it rates higher. Every level sees the
+ * board through its own eye, so the lower ones misjudge the split.
+ */
+export function brainCutMove(state: DraftState, difficulty?: CpuDifficulty): Player | null {
+  const cut = state.cut;
+  if (!cut || state.phase !== "nominating") return null;
+  const tier = tierOf(difficulty ?? state.difficulty);
+  const skill = skillFor("cut-and-choose", tier);
+  // One look at the board for the whole draft, so the CPU's split holds together move to move.
+  const seen = perceive({ ...state, humans: [] }, skill.eye, `${tier}:${draftKey(state)}:cut`);
+  const score = (players: Player[]) => cutTeamScore(seen, players);
+  const inA = new Set(cut.teamA);
+  const teamA = seen.queue.filter((p) => inA.has(p.id));
+  const rest = seen.queue.filter((p) => !inA.has(p.id));
+  const real = (p: Player | undefined) => (p ? (state.queue.find((q) => q.id === p.id) ?? null) : null);
+  // The lower levels go by the names: a snake split of the board by rating, and the team with the higher ratings.
+  const naive = skill.samples === 0;
+  const sum = (players: Player[]) => players.reduce((t, p) => t + p.rating, 0);
+  if (naive && cut.teamA.length < CUT_TEAM_SIZE) {
+    const ranked = [...seen.queue].sort((x, y) => y.rating - x.rating);
+    const snake = ranked.filter((_, i) => [0, 3, 4, 7, 8].includes(i));
+    return real(snake.find((p) => !inA.has(p.id)) ?? rest[0]);
+  }
+  if (naive) return real(sum(teamA) >= sum(rest) ? teamA[0] : rest[0]);
+  if (cut.teamA.length < CUT_TEAM_SIZE) {
+    let best: Player[] | null = null;
+    let gap = Infinity;
+    for (const a of splitsFrom(teamA, rest, CUT_TEAM_SIZE)) {
+      const ids = new Set(a.map((p) => p.id));
+      const g = Math.abs(score(a) - score(seen.queue.filter((p) => !ids.has(p.id))));
+      if (g < gap) {
+        gap = g;
+        best = a;
+      }
+    }
+    const next = (best ?? []).filter((p) => !inA.has(p.id)).sort((x, y) => y.rating - x.rating)[0];
+    return real(next);
+  }
+  return real(score(teamA) >= score(rest) ? teamA[0] : rest[0]);
 }

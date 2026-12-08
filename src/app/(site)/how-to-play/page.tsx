@@ -61,6 +61,11 @@ const MODES: [string, string, string][] = [
     "No money: take turns picking from a board of twelve, 1-2-2-2-2-1, like a real draft.",
   ],
   ["Mulligan", "/mulligan", "Once a draft, lose a player you bid on and call a do-over: he goes straight back up."],
+  [
+    "You Cut, I Choose",
+    "/cut-and-choose",
+    "No money: one GM splits ten players into two teams, the other takes the team it likes.",
+  ],
   ["Gauntlet", "/gauntlet", "Beat a tougher CPU every round. One loss ends the run."],
   [
     "Perfect Team",

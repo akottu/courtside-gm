@@ -63,6 +63,8 @@ export function useModeDraft(initial: DraftState | null | (() => DraftState | nu
     setDraft((d) => (d ? nominatePlayer(d, "user", playerId) : d));
   }, []);
   const nominator = draft?.phase === "nominating" ? draft.nomination?.next : null;
+  // Each move made so far (You Cut, I Choose's cuts add no history), so the CPU moves again after each one.
+  const moves = (draft?.history.length ?? 0) + (draft?.cut?.teamA.length ?? 0);
   useEffect(() => {
     if (nominator !== "cpu") return;
     const t = setTimeout(() => {
@@ -73,7 +75,7 @@ export function useModeDraft(initial: DraftState | null | (() => DraftState | nu
       });
     }, CPU_NOMINATE_MS);
     return () => clearTimeout(t);
-  }, [nominator, draft?.history.length]);
+  }, [nominator, moves]);
 
   const phase = draft?.phase;
   const reveal = draft?.reveal;

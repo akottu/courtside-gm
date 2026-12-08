@@ -145,6 +145,7 @@ export default function ActivityFeed() {
         if (g.mode === "one-man-show") return "One-Man Show";
         if (g.mode === "snake-draft") return "Snake Draft";
         if (g.mode === "mulligan") return "Mulligan";
+        if (g.mode === "cut-and-choose") return "You Cut, I Choose";
         return "Standard";
       }
 

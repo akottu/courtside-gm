@@ -46,6 +46,7 @@ import { warOpener, warOutcome } from "@/domain/modes/biddingWar";
 import { withHints } from "./mysteryBrain";
 import { snakeBoard, startSnakeDraft } from "@/domain/modes/snakeDraft";
 import { freshMulligans } from "@/domain/modes/mulligan";
+import { startCutDraft } from "@/domain/modes/cutAndChoose";
 
 export const ARENA_MODES = [
   "standard",
@@ -68,6 +69,7 @@ export const ARENA_MODES = [
   "one-man-show",
   "snake-draft",
   "mulligan",
+  "cut-and-choose",
 ] as const satisfies readonly BrainMode[];
 export type ArenaMode = (typeof ARENA_MODES)[number];
 
@@ -169,6 +171,12 @@ function newDraft(mode: ArenaMode, poolId: string, seed: string): DraftState {
     case "snake-draft":
       s = startSnakeDraft(
         createModeDraft({ ...base, pool: snakeBoard(drawPool(poolId), getPool(poolId)) }),
+        random(`${seed}:first`) < 0.5 ? "user" : "cpu",
+      );
+      break;
+    case "cut-and-choose":
+      s = startCutDraft(
+        createModeDraft({ ...base, pool: drawPool(poolId) }),
         random(`${seed}:first`) < 0.5 ? "user" : "cpu",
       );
       break;

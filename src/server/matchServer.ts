@@ -467,8 +467,8 @@ async function playCpuSeats(db: SupabaseClient, id: string): Promise<void> {
       if (pid === null) return;
       const patch = nominatePatch(m, uid as string, pid);
       if (!(await writeMatch(db, m, patch))) continue;
-      if (s.snake) {
-        // Snake Draft: the pick was the whole move.
+      if (s.snake || s.cut) {
+        // Snake Draft, You Cut I Choose: the nomination was the whole move.
         await finishMatch(db, m, patch);
         tellOpponent(m, uid);
         continue;
@@ -549,7 +549,7 @@ async function playCpuSeats(db: SupabaseClient, id: string): Promise<void> {
 }
 
 /** A player moved: they're back in charge of their seat and their miss count clears. */
-/** Snake Draft: this player takes `playerId` with their pick (the whole move; no bids). */
+/** Snake Draft (a pick) and You Cut I Choose (a player into Team A, or the choice): the whole move, no bids. */
 async function snakePick(db: SupabaseClient, first: MatchRow, userId: string, playerId: number): Promise<{ ok: true }> {
   let match = first;
   for (let i = 0; i < MAX_RETRIES; i++) {
@@ -564,7 +564,7 @@ async function snakePick(db: SupabaseClient, first: MatchRow, userId: string, pl
       // Only once it's their pick (a side picks twice in a row at the turns).
       const theirTurn = after.state?.nomination?.next === (userId === after.host_id ? "cpu" : "user");
       if (after.format !== "live" && after.status === "active" && theirTurn && opponentId && !opponentCpu)
-        notify(opponentId, "your_turn", `${myName} made their pick`, "It's your pick", `/match/${after.id}`);
+        notify(opponentId, "your_turn", `${myName} made their move`, "It's your turn", `/match/${after.id}`);
       await backInControl(db, match.id, userId);
       await playCpuSeats(db, match.id);
       return { ok: true };
@@ -871,7 +871,7 @@ export async function handleMatch(
 
     case "nominate": {
       const first = await loadMatch(db, body.id);
-      if (first.state?.snake) return snakePick(db, first, userId, Number(body.playerId));
+      if (first.state?.snake || first.state?.cut) return snakePick(db, first, userId, Number(body.playerId));
       // Nomination: put a player up for bid and bid on them, in one move.
       const action: BidAction = body.passed ? { passed: true } : { passed: false, amount: bidAmountOf(body.amount) };
       let turn = 0;

@@ -16,6 +16,7 @@ import StealOfferPanel from "./StealOfferPanel";
 import MulliganOfferPanel from "./MulliganOfferPanel";
 import MulliganRedoNote from "./MulliganRedoNote";
 import SnakePicker from "./SnakePicker";
+import CutChoosePanel from "./CutChoosePanel";
 import { oneManNote } from "./oneManNote";
 import { chemistryBonuses, teammatePairs } from "@/domain/draft/chemistry";
 import { canUserBid, downhillCap, openSlots, rulesOf, type DraftState } from "@/domain/draft/draft";
@@ -123,11 +124,14 @@ export default function DraftBoard({
 
   // "Player 7 of 10" while there's a player up.
   const drafted = filled(draft.userRoster) + filled(draft.cpuRoster);
-  const progress = draft.snake
-    ? `Pick ${Math.min(drafted + 1, draft.snake.order.length)} of ${draft.snake.order.length}`
-    : draft.currentPlayer && draft.phase !== "nominating"
-      ? `${draft.packages ? "Pair" : "Player"} ${Math.min(drafted + 1, draft.pool.length)} of ${draft.pool.length}`
-      : undefined;
+  const cutter = draft.cut?.cutter;
+  const progress = draft.cut
+    ? `${cutter === "user" ? "You cut" : `${opponent} cuts`}, ${cutter === "user" ? opponent : "you"} choose${cutter === "user" ? "s" : ""}`
+    : draft.snake
+      ? `Pick ${Math.min(drafted + 1, draft.snake.order.length)} of ${draft.snake.order.length}`
+      : draft.currentPlayer && draft.phase !== "nominating"
+        ? `${draft.packages ? "Pair" : "Player"} ${Math.min(drafted + 1, draft.pool.length)} of ${draft.pool.length}`
+        : undefined;
 
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-[1180px] flex-col">
@@ -145,7 +149,13 @@ export default function DraftBoard({
               userFigure: `${filled(draft.userRoster)}/${draft.userRoster.length}`,
               cpuFigure: `${filled(draft.cpuRoster)}/${draft.cpuRoster.length}`,
             }
-          : {})}
+          : draft.cut
+            ? {
+                // You Cut, I Choose has no money: each side's role instead.
+                userFigure: cutter === "user" ? "Cutter" : "Chooser",
+                cpuFigure: cutter === "cpu" ? "Cutter" : "Chooser",
+              }
+            : {})}
       />
 
       <div className="flex flex-1 flex-col gap-6 px-4 py-5 sm:px-6 sm:py-6">
@@ -214,7 +224,7 @@ export default function DraftBoard({
                   chemistryBonus={userChem.bonuses[i]}
                   category={draft.category}
                   onPlace={onPlace}
-                  noPrice={!!draft.snake}
+                  noPrice={!!draft.snake || !!draft.cut}
                   note={draft.oneManShow ? oneManNote(userShown, i) : undefined}
                 />
               ))}
@@ -223,7 +233,18 @@ export default function DraftBoard({
           </div>
 
           <div ref={centerRef} className="order-1 flex min-w-0 flex-col items-center gap-4 md:order-2">
-            {draft.snake && draft.phase === "nominating" ? (
+            {draft.cut && draft.phase === "nominating" ? (
+              <CutChoosePanel
+                draft={draft}
+                opponent={opponent}
+                onCut={
+                  onNominate
+                    ? (ids) => ids.filter((id) => !draft.cut!.teamA.includes(id)).forEach((id) => onNominate(id))
+                    : undefined
+                }
+                onChoose={onNominate}
+              />
+            ) : draft.snake && draft.phase === "nominating" ? (
               <SnakePicker draft={draft} onPick={onNominate} opponent={opponent} />
             ) : draft.phase === "nominating" && draft.nomination ? (
               draft.nomination.next === "user" && onNominate ? (
@@ -312,7 +333,7 @@ export default function DraftBoard({
                   chemistrySlots={cpuChem.slots}
                   chemistryBonus={cpuChem.bonuses[i]}
                   category={draft.category}
-                  noPrice={!!draft.snake}
+                  noPrice={!!draft.snake || !!draft.cut}
                   note={draft.oneManShow ? oneManNote(cpuShown, i) : undefined}
                 />
               ))}
@@ -322,7 +343,7 @@ export default function DraftBoard({
         </div>
 
         {/* Every pick so far, latest first: who went where and for what, including passes and re-queues. */}
-        {draft.history.length > 0 && !draft.snake && (
+        {draft.history.length > 0 && !draft.snake && !draft.cut && (
           <DraftHistory history={draft.history} opponent={opponent} defaultOpen newestFirst packages={draft.packages} />
         )}
       </div>
