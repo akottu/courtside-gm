@@ -2,15 +2,13 @@
 
 import { useState } from "react";
 import Icon from "@/components/ui/Icon";
-import PlayerSilhouette from "@/components/ui/PlayerSilhouette";
-import { tierBorder, tierText } from "@/components/ui/tierStyle";
+import TierRating from "@/components/ui/TierRating";
 import type { DraftState } from "@/domain/draft/draft";
-import { eraLabel, jerseyNumber, type Player } from "@/domain/types";
+import type { Player } from "@/domain/types";
 
-const ROW_FILL = "linear-gradient(to right, #171717, #0a0a0a)";
-
-// Fixed columns so the rows line up like a table: player · open · total · last sale · now.
-const COLS = "grid grid-cols-[minmax(0,1fr)_1.75rem_2rem_2rem_2rem] items-center gap-1.5 sm:gap-2.5";
+// Fixed columns so the rows line up like a table: player · whose · open · total · last sale · now · arrow.
+const COLS =
+  "grid grid-cols-[minmax(0,1fr)_2.25rem_1.75rem_1.75rem_1.75rem_1.75rem_0.875rem] items-center gap-1 sm:grid-cols-[minmax(0,1fr)_3rem_2.25rem_2.25rem_2.25rem_2.25rem_1rem] sm:gap-2.5";
 
 /** A move as "+3", "−2" or "±0" (or "–" for no move at all), with its color. */
 function Move({ delta, none = "–" }: { delta: number | null; none?: string }) {
@@ -24,11 +22,11 @@ function Move({ delta, none = "–" }: { delta: number | null; none?: string }) 
 }
 
 /**
- * Stock Market's moves, in a dropdown like the draft history: every player on
- * the board with his opening rating, how far he's moved since the open, how
- * far he moved after the last sale, and his rating now (at the closing bell,
- * his closing rating). During the draft each row also says whose he is (or
- * that he's still to come) and which way his arrow points.
+ * Stock Market's board, in a dropdown like the draft history: every player,
+ * sold or not, with whose he is, his opening rating, how far he's moved since
+ * the open, how far he moved after the last sale, and his rating now (at the
+ * closing bell, his close). During the draft, his arrow too. Not the order
+ * players come up in.
  */
 export default function MarketMoves({
   draft,
@@ -73,66 +71,56 @@ export default function MarketMoves({
       </button>
       {open && (
         <div className="border-t border-neutral-800 px-2 py-3 sm:px-4">
-          <div
-            className={`${COLS} px-3 pb-1.5 text-3xs font-bold uppercase tracking-wider text-neutral-600`}
-            aria-hidden
-          >
+          <div className={`${COLS} px-1.5 pb-1.5 text-4xs font-bold uppercase text-neutral-600`} aria-hidden>
             <span>Player</span>
+            <span>Team</span>
             <span className="text-right">Open</span>
-            <span className="text-right">Total</span>
+            <span className="text-right">Move</span>
             <span className="text-right">Last</span>
             <span className="text-right">{closed ? "Close" : "Now"}</span>
+            <span />
           </div>
-          <ul className="flex flex-col gap-1.5">
+          <ul className="flex flex-col">
             {rows.map((p) => {
               const opened = m.open[p.id] ?? p.rating;
-              const border = tierBorder(p.rating, ROW_FILL);
-              const now = tierText(p.rating, false);
               const whose = owner(p);
               const up = m.trend[p.id] === 1;
+              const onBlock = !closed && draft.phase === "bidding" && p.id === draft.currentPlayer?.id;
               return (
                 <li
                   key={p.id}
-                  className={`${COLS} rounded-xl border-2 bg-gradient-to-r from-neutral-900 to-neutral-950 px-1.5 py-1.5 ${border.className}`}
-                  style={border.style}
+                  className={`${COLS} rounded-lg px-1.5 py-1.5 text-xs ${onBlock ? "bg-brand-500/10" : ""}`}
                 >
-                  <div className="flex min-w-0 items-center gap-1.5">
-                    <PlayerSilhouette
-                      teams={p.teams}
-                      number={jerseyNumber(p)}
-                      name={p.name}
-                      className="h-8 w-8 shrink-0"
-                    />
-                    <div className="min-w-0">
-                      <p className="truncate text-[13px] font-bold leading-tight text-white">{p.name}</p>
-                      <p className="truncate text-3xs leading-tight text-neutral-500">
-                        {p.positions.join("/")} &middot; {eraLabel(p)}
-                        {whose && <span className="font-semibold text-neutral-300"> &middot; {whose}</span>}
-                        {!closed && (
-                          <span className={up ? "text-emerald-400" : "text-red-400"}>
-                            {" "}
-                            &middot; <Icon name={up ? "trending_up" : "trending_down"} />
-                          </span>
-                        )}
-                      </p>
-                    </div>
-                  </div>
+                  <span className="min-w-0 truncate text-neutral-200">
+                    {p.name} <span className="text-3xs text-neutral-500">{p.positions.join("/")}</span>
+                  </span>
+                  <span
+                    className={`truncate text-3xs font-bold ${
+                      whose === "You" ? "text-brand-400" : whose ? "text-neutral-300" : "text-neutral-700"
+                    }`}
+                  >
+                    {whose || (onBlock ? "Up" : "–")}
+                  </span>
                   <span className="text-right font-mono text-2xs text-neutral-400">{opened}</span>
                   <Move delta={p.rating - opened} />
                   <Move delta={lastMove(p.id)} />
-                  <span
-                    className={`text-right text-[13px] font-extrabold sm:text-sm ${now.className}`}
-                    style={now.style}
-                  >
-                    {p.rating}
-                  </span>
+                  <TierRating rating={p.rating} className="text-right font-mono text-xs font-bold" />
+                  {closed ? (
+                    <span />
+                  ) : (
+                    <Icon
+                      name={up ? "trending_up" : "trending_down"}
+                      className={up ? "text-emerald-400" : "text-red-400"}
+                      title={up ? "Trending up" : "Trending down"}
+                    />
+                  )}
                 </li>
               );
             })}
           </ul>
           {!closed && (
             <p className="px-3 pt-2 text-3xs text-neutral-600">
-              Last: his move after the last sale. The arrow is the way his next move should go.
+              Order hidden. Last: his move after the last sale. The arrow: the way his next move should go.
             </p>
           )}
         </div>

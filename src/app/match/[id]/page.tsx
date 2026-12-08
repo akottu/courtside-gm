@@ -30,6 +30,7 @@ import { oneManNote } from "@/components/draft/oneManNote";
 import { marketNote } from "@/components/draft/marketNote";
 import MarketQuote from "@/components/draft/MarketQuote";
 import MarketMoves from "@/components/draft/MarketMoves";
+import MarketTicker from "@/components/draft/MarketTicker";
 import StealStatus from "@/components/draft/StealStatus";
 import MulliganStatus from "@/components/draft/MulliganStatus";
 import MulliganOfferPanel from "@/components/draft/MulliganOfferPanel";
@@ -493,6 +494,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
           <ModeRuleNote state={s} />
           {s.steal && <StealStatus draft={s} opponent={opp} />}
           {s.mulligan && <MulliganStatus draft={s} opponent={opp} />}
+          {s.market && <MarketTicker draft={s} />}
           <ChemistryOffNote category={s.category} />
           <div className="grid grid-cols-1 gap-6 md:grid-cols-[1fr_minmax(0,320px)_1fr]">
             {/* Mobile: one roster at a time, with how full each is */}

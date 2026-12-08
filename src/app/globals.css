@@ -53,6 +53,20 @@ body {
   animation: pop 0.4s ease-out;
 }
 
+/* Stock Market's news ticker: the moves run right to left, round and round (the list is drawn twice). */
+@keyframes ticker {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-ticker {
+  animation: ticker linear infinite;
+}
+
 @keyframes coin-spin {
   from {
     transform: rotateY(0deg);
@@ -136,7 +150,8 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tier-shine {
+  .tier-shine,
+  .animate-ticker {
     animation: none !important;
   }
 }

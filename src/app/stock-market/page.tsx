@@ -23,6 +23,7 @@ import NewGamePerUrl from "@/components/draft/NewGamePerUrl";
 import CenteredMessage from "@/components/ui/CenteredMessage";
 import MarketQuote from "@/components/draft/MarketQuote";
 import MarketMoves from "@/components/draft/MarketMoves";
+import MarketTicker from "@/components/draft/MarketTicker";
 import { withMarket } from "@/domain/modes/stockMarket";
 
 const DEFAULT_DIFFICULTY: CpuDifficulty = "starter";
@@ -99,6 +100,7 @@ function StockMarketInner() {
         onPass={pass}
         onPlace={place}
         belowCard={draft.currentPlayer && <MarketQuote draft={draft} player={draft.currentPlayer} />}
+        top={<MarketTicker draft={draft} />}
         belowPad={<MarketMoves draft={draft} />}
       />
     );
