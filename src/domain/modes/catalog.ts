@@ -299,6 +299,15 @@ const ENTRIES: Omit<ModeInfo, "color">[] = [
     kind: "1v1",
     plays: EVERYWHERE,
   },
+  {
+    id: "mulligan",
+    name: "Mulligan",
+    emoji: "🔂",
+    href: "/mulligan",
+    tagline: "Lost a player you wanted? Call a do-over · once a draft",
+    kind: "1v1",
+    plays: EVERYWHERE,
+  },
   // Coming soon.
   {
     id: "career",

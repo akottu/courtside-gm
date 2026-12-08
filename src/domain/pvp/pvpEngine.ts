@@ -4,6 +4,7 @@ import {
   autoNomination,
   cpuActionFor as engineCpuAction,
   cpuNominationFor,
+  cpuWantsMulligan,
   cpuWantsSteal,
   decideSteal,
   flipPerspective,
@@ -211,8 +212,12 @@ export function autoStealPatch(match: MatchRow): MatchPatch {
 /** Whether a CPU or bot seat takes the steal on offer, at its own level. */
 export function cpuStealFor(match: MatchRow, skill: CpuDifficulty = "all-star"): boolean {
   const s = match.state;
-  const offer = s?.steal?.offer;
-  if (!s || s.phase !== "stealing" || !offer) return false;
+  if (!s || s.phase !== "stealing") return false;
+  // Mulligan's choice comes in the same phase: call it or not.
+  const redo = s.mulligan?.offer;
+  if (redo) return withSeed(seedOf(match), () => cpuWantsMulligan({ ...s, difficulty: skill }, redo));
+  const offer = s.steal?.offer;
+  if (!offer) return false;
   return withSeed(seedOf(match), () => cpuWantsSteal({ ...s, difficulty: skill }, offer));
 }
 

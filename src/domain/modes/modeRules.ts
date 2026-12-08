@@ -15,6 +15,7 @@ import { groupRules, type RuleStep } from "./groupRules";
 import { LUX_HARD_CAP, LUX_SOFT_CAP } from "./luxuryTax";
 import { ONE_MAN_REST_WEIGHT, ONE_MAN_STAR_WEIGHT } from "./oneManShow";
 import { SNAKE_PICKS_EACH, SNAKE_POOL_SIZE } from "./snakeDraft";
+import { MULLIGAN_COUNT } from "./mulligan";
 import { HINT_COSTS } from "./mystery";
 import { SUNK_COST_BUDGET } from "./modes";
 import { STEAL_COUNT, STEAL_MARKUP } from "./steal";
@@ -183,6 +184,16 @@ const STEPS: Record<string, RuleStep[]> = {
       title: "Your star carries the team",
       text: `Your best player (position fit counted) counts ${ONE_MAN_STAR_WEIGHT}× in the team score and the other four ${ONE_MAN_REST_WEIGHT}× each. Fight for the star; fill the rest cheap.`,
     },
+    SERIES,
+  ],
+  mulligan: [
+    DEAL("Ten players"),
+    BLIND,
+    {
+      title: "One mulligan each",
+      text: `Lose a player you bid on and you can call your mulligan (${MULLIGAN_COUNT} a draft): the sale's off, the winner gets their money back, and he goes straight back up for fresh blind bids, with both first bids showing. A player can only be redone once.`,
+    },
+    PLACE,
     SERIES,
   ],
   "snake-draft": [

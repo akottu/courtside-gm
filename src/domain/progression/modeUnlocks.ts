@@ -52,6 +52,7 @@ export const MODE_UNLOCKS: ModeUnlock[] = [
   mode("open-book", "Open Book", "mystery", 2),
   mode("one-man-show", "One-Man Show", "blacktop", 2),
   mode("sunk-cost", "Sunk Cost", "deficit", 2),
+  mode("mulligan", "Mulligan", "deficit", 2),
   // Tier 3
   mode("xfactor", "X-Factor", "full-gm", 3),
   mode("playoff-run", "Playoff Run", "gauntlet", 3),

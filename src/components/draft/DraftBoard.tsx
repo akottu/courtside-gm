@@ -13,6 +13,8 @@ import RosterSlot from "./RosterSlot";
 import NominationPicker, { NominatedBy, NominationWaiting } from "./NominationPicker";
 import RosterTabs from "./RosterTabs";
 import StealOfferPanel from "./StealOfferPanel";
+import MulliganOfferPanel from "./MulliganOfferPanel";
+import MulliganRedoNote from "./MulliganRedoNote";
 import SnakePicker from "./SnakePicker";
 import { oneManNote } from "./oneManNote";
 import { chemistryBonuses, teammatePairs } from "@/domain/draft/chemistry";
@@ -51,7 +53,7 @@ interface DraftBoardProps {
   onNominate?: (playerId: number) => void;
   /** Where the game came from, for the buttons under the bid pad; solo games read it from the URL. */
   origin?: GameOrigin;
-  /** Steal: take (or let go) the player the other side just won. */
+  /** Steal: take (or let go) the player the other side just won. Mulligan: call (or not) your mulligan on him. */
   onSteal?: (take: boolean) => void;
   /** The catalog mode, for the Rules button, when the draft alone can't tell (a run's round, The Cut). */
   modeId?: string;
@@ -236,7 +238,11 @@ export default function DraftBoard({
             ) : draft.phase === "stealing" && draft.reveal ? (
               <>
                 <RevealPanel reveal={draft.reveal} opponent={opponent} compact />
-                <StealOfferPanel draft={draft} opponent={opponent} onDecide={onSteal} />
+                {draft.mulligan?.offer ? (
+                  <MulliganOfferPanel draft={draft} opponent={opponent} onDecide={onSteal} />
+                ) : (
+                  <StealOfferPanel draft={draft} opponent={opponent} onDecide={onSteal} />
+                )}
               </>
             ) : draft.phase === "placing" && draft.reveal ? (
               // Keep the bids in view while you pick a slot, compact so the
@@ -245,6 +251,7 @@ export default function DraftBoard({
             ) : draft.currentPlayer ? (
               <>
                 {draft.phase === "bidding" && <NominatedBy draft={draft} opponent={opponent} />}
+                <MulliganRedoNote draft={draft} opponent={opponent} />
                 {draft.phase === "bidding" && renderBiddingCard ? (
                   renderBiddingCard(draft.currentPlayer)
                 ) : (

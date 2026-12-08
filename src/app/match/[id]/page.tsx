@@ -27,6 +27,9 @@ import LuxuryTaxMeter from "@/components/draft/LuxuryTaxMeter";
 import SnakePicker from "@/components/draft/SnakePicker";
 import { oneManNote } from "@/components/draft/oneManNote";
 import StealStatus from "@/components/draft/StealStatus";
+import MulliganStatus from "@/components/draft/MulliganStatus";
+import MulliganOfferPanel from "@/components/draft/MulliganOfferPanel";
+import MulliganRedoNote from "@/components/draft/MulliganRedoNote";
 import StealOfferPanel from "@/components/draft/StealOfferPanel";
 import BiddingWarPanel from "@/components/draft/BiddingWarPanel";
 import { WAR_LIVE_SECONDS } from "@/domain/modes/biddingWar";
@@ -479,6 +482,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
           {matchMode(match) === "full-gm" && <FullGmDraftPanel moneyLeft={s.userBudget} />}
           <ModeRuleNote state={s} />
           {s.steal && <StealStatus draft={s} opponent={opp} />}
+          {s.mulligan && <MulliganStatus draft={s} opponent={opp} />}
           <ChemistryOffNote category={s.category} />
           <div className="grid grid-cols-1 gap-6 md:grid-cols-[1fr_minmax(0,320px)_1fr]">
             {/* Mobile: one roster at a time, with how full each is */}
@@ -685,6 +689,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
               {s.phase === "bidding" && s.currentPlayer && (
                 <>
                   <NominatedBy draft={s} opponent={opp} />
+                  <MulliganRedoNote draft={s} opponent={opp} />
                   {falling ? null : match.format === "live" ? (
                     <LiveClock
                       key={match.round_deadline ?? "none"}
@@ -807,7 +812,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                   </p>
                 ))}
 
-              {s.phase === "stealing" && s.steal?.offer && (
+              {s.phase === "stealing" && (s.steal?.offer || s.mulligan?.offer) && (
                 <>
                   {match.round_deadline &&
                     (match.format === "live" ? (
@@ -825,12 +830,21 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                         onTimeout={refresh}
                       />
                     ))}
-                  <StealOfferPanel
-                    draft={s}
-                    opponent={opp}
-                    disabled={busy}
-                    onDecide={(take) => void act({ op: "steal", id: match.id, take })}
-                  />
+                  {s.mulligan?.offer ? (
+                    <MulliganOfferPanel
+                      draft={s}
+                      opponent={opp}
+                      disabled={busy}
+                      onDecide={(take) => void act({ op: "steal", id: match.id, take })}
+                    />
+                  ) : (
+                    <StealOfferPanel
+                      draft={s}
+                      opponent={opp}
+                      disabled={busy}
+                      onDecide={(take) => void act({ op: "steal", id: match.id, take })}
+                    />
+                  )}
                   <p className="text-2xs text-neutral-600">
                     {match.format === "live"
                       ? "Run out of time and he stays where he is."

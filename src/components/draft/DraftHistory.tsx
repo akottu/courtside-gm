@@ -72,6 +72,15 @@ function outcome(entry: HistoryEntry, opp: string, self: string): { short: strin
       cls: `font-semibold ${won ? "text-green-400" : "text-red-400"}`,
     };
   }
+  // Mulligan: this sale was called off and he went straight back up (his next row is the real sale).
+  if (entry.mulliganed) {
+    const mine = entry.mulliganed.by === "user";
+    return {
+      short: "↺",
+      long: `↺ ${mine ? self : opp} mulligan`,
+      cls: "font-semibold text-sky-400",
+    };
+  }
   // Steal: the side that lost him took him afterwards, so he ended up with them.
   if (entry.stolen) {
     const mine = entry.stolen.by === "user";

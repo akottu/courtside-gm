@@ -12,6 +12,7 @@
 import { freshSteals } from "./steal";
 import { oneManAdjust, oneManStrength } from "./oneManShow";
 import { SNAKE_POOL_SIZE, snakeBoard, startSnakeDraft } from "./snakeDraft";
+import { freshMulligans } from "./mulligan";
 import { LUX_HARD_CAP, LUX_SOFT_CAP, luxuryTax, luxuryTaxes, spentOn } from "./luxuryTax";
 import { blacktopTeamStrength, BLACKTOP_BUDGET, BLACKTOP_POOL_SIZE, simulateBlacktopSeries } from "./blacktop";
 import { chemistryBoost } from "@/domain/draft/chemistry";
@@ -64,7 +65,8 @@ export type GameModeId =
   | "downhill"
   | "falling-price"
   | "one-man-show"
-  | "snake-draft";
+  | "snake-draft"
+  | "mulligan";
 
 /** Sunk Cost: $50 each, since lost bids are spent too. */
 export const SUNK_COST_BUDGET = 50;
@@ -283,6 +285,19 @@ export const GAME_MODES: GameModeDef[] = [
     available: true,
   },
   {
+    id: "mulligan",
+    name: "Mulligan",
+    emoji: "🔂",
+    color: ALT_MODE_COLOR,
+    tagline: "Lose a player you bid on, call a do-over: once a draft",
+    rules: "standard",
+    budget: STARTING_BUDGET,
+    poolSize: 10,
+    // A mulligan is called after a sale, which a list written up front can't do.
+    sealed: false,
+    available: true,
+  },
+  {
     id: "falling-price",
     name: "Falling Price",
     emoji: "⌛",
@@ -442,6 +457,7 @@ export function createMatchDraft(modeId: GameModeId, category: string, xfactor =
     ...(mode.id === "steal" ? { steal: freshSteals() } : {}),
     ...(mode.id === "downhill" ? { downhill: { user: null, cpu: null } } : {}),
     ...(mode.id === "one-man-show" ? { oneManShow: true } : {}),
+    ...(mode.id === "mulligan" ? { mulligan: freshMulligans() } : {}),
   };
   // X-Factor: every pool player gets a trait. Its own mode since Nov 25 2026;
   // `xfactor` is for matches from before, when it was a setting on any mode.

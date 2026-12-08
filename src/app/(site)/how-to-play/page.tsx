@@ -60,6 +60,7 @@ const MODES: [string, string, string][] = [
     "/snake-draft",
     "No money: take turns picking from a board of twelve, 1-2-2-2-2-1, like a real draft.",
   ],
+  ["Mulligan", "/mulligan", "Once a draft, lose a player you bid on and call a do-over: he goes straight back up."],
   ["Gauntlet", "/gauntlet", "Beat a tougher CPU every round. One loss ends the run."],
   [
     "Perfect Team",
