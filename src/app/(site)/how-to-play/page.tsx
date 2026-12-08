@@ -66,6 +66,7 @@ const MODES: [string, string, string][] = [
     "/cut-and-choose",
     "No money: one GM splits ten players into two teams, the other takes the team it likes.",
   ],
+  ["Stock Market", "/stock-market", "Ratings move after every sale: read the trend arrows, buy low, and close high."],
   ["Gauntlet", "/gauntlet", "Beat a tougher CPU every round. One loss ends the run."],
   [
     "Perfect Team",

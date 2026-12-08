@@ -1,6 +1,6 @@
 /**
  * Journey: the game-mode pages load for a visitor, set up for that mode:
- * the CPU draft modes (/draft, /blacktop, /deficit, /downhill, /one-man-show, /snake-draft, /mulligan, /cut-and-choose, /falling-price,
+ * the CPU draft modes (/draft, /blacktop, /deficit, /downhill, /one-man-show, /snake-draft, /mulligan, /cut-and-choose, /stock-market, /falling-price,
  * /bidding-war, /full-gm, /luxury-tax, /mystery, /nomination, /open-book, /package-deal, /second-price, /steal, /sunk-cost,
  * /x-factor) with the pool asked for, the runs (/gauntlet,
  * /playoff-run) at their start, and /sealed-list, /read-the-room and /tag-team, group games only, which
@@ -38,6 +38,7 @@ const DRAFT_MODES: { path: string; label: string; id: string }[] = [
   { path: "/snake-draft", label: "Snake Draft", id: "snake-draft" },
   { path: "/mulligan", label: "Mulligan", id: "mulligan" },
   { path: "/cut-and-choose", label: "You Cut, I Choose", id: "cut-and-choose" },
+  { path: "/stock-market", label: "Stock Market", id: "stock-market" },
   { path: "/falling-price", label: "Falling Price", id: "falling-price" },
   { path: "/full-gm", label: "Full GM", id: "full-gm" },
   { path: "/luxury-tax", label: "Luxury Tax", id: "luxury-tax" },

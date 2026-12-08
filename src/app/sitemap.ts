@@ -46,6 +46,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       "snake-draft",
       "mulligan",
       "cut-and-choose",
+      "stock-market",
       "gauntlet",
       "cinderella",
       "survivor",

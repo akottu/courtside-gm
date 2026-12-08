@@ -54,6 +54,7 @@ const MODE_LABELS: Record<string, string> = {
   "snake-draft": "🐍 Snake Draft",
   mulligan: "🔂 Mulligan",
   "cut-and-choose": "🍰 You Cut, I Choose",
+  "stock-market": "📈 Stock Market",
 };
 
 /** Where "Play again" goes for each mode. */
@@ -81,6 +82,7 @@ function playAgainHref(game: GameRecord): string | null {
       "snake-draft",
       "mulligan",
       "cut-and-choose",
+      "stock-market",
     ].includes(mode)
   )
     return `/${mode}?category=${game.category}`;

@@ -3,6 +3,7 @@ import { luxuryView } from "@/domain/modes/luxuryTax";
 import type { WarState } from "@/domain/modes/biddingWar";
 import { STEAL_CPU_BAR, stealPrice, type StealOffer, type StealState } from "@/domain/modes/steal";
 import type { MulliganOffer, MulliganState } from "@/domain/modes/mulligan";
+import { marketAfterSale, marketView, type MarketState } from "@/domain/modes/stockMarket";
 import { drawFromPool } from "@/domain/players/categories";
 import {
   brainBid,
@@ -160,6 +161,8 @@ export interface DraftState {
   steal?: StealState;
   /** Mulligan (src/domain/modes/mulligan): mulligans left, the one on offer, players already redone. */
   mulligan?: MulliganState;
+  /** Stock Market (src/domain/modes/stockMarket): opening ratings, trend arrows and every move. */
+  market?: MarketState;
   /** Bidding War (src/domain/modes/biddingWar): the open auction for the player up, null between players. */
   war?: WarState | null;
   /**
@@ -373,7 +376,10 @@ export function cpuActionFor(state: DraftState, difficulty: CpuDifficulty | unde
   const level = difficulty ?? "medium";
   const action = state.luxuryTax
     ? clampTo(brainBid(luxuryView(state, "cpu", luxuryReachOf(level)), difficulty), state.cpuBudget)
-    : brainBid(state, difficulty);
+    : state.market
+      ? // Stock Market: the CPU bids on what players should close at.
+        brainBid(marketView(state), difficulty)
+      : brainBid(state, difficulty);
   if (action.passed) return action;
   // X-Factor: a likely buff makes a player worth a bit more, a likely nerf less.
   const trait = state.xfactor?.traits[state.currentPlayer.id];
@@ -423,7 +429,9 @@ function downhillClamp(state: DraftState, side: Side, action: BidAction): BidAct
 // directly (on the server, once both bids are in); the CPU game calls it
 // through submitUserAction.
 export function resolveRound(state: DraftState, userAction: BidAction, cpuAction: BidAction): DraftState {
-  const next = resolveBids(state, userAction, cpuAction);
+  const sold = resolveBids(state, userAction, cpuAction);
+  // Stock Market: every sale moves the market.
+  const next = state.market && sold !== state && sold.reveal?.winner ? marketAfterSale(sold) : sold;
   if (!state.downhill || next === state) return next;
   // Downhill: a real bid becomes that side's new ceiling; passes and $0 bids don't count.
   const last = (side: Side, action: BidAction, budget: number) => {

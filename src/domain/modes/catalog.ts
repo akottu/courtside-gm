@@ -317,6 +317,15 @@ const ENTRIES: Omit<ModeInfo, "color">[] = [
     kind: "1v1",
     plays: EVERYWHERE,
   },
+  {
+    id: "stock-market",
+    name: "Stock Market",
+    emoji: "📈",
+    href: "/stock-market",
+    tagline: "Ratings move after every sale · buy low, close high",
+    kind: "1v1",
+    plays: EVERYWHERE,
+  },
   // Coming soon.
   {
     id: "career",

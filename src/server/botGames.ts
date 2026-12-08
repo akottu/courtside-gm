@@ -86,6 +86,7 @@ export const BOT_MODES = [
   "snake-draft",
   "mulligan",
   "cut-and-choose",
+  "stock-market",
   "gauntlet",
   "playoff-run",
 ] as const;
@@ -105,6 +106,7 @@ const ARENA_BOT_MODES = [
   "snake-draft",
   "mulligan",
   "cut-and-choose",
+  "stock-market",
 ] as const;
 type ArenaBotMode = (typeof ARENA_BOT_MODES)[number];
 const isArenaBotMode = (m: string): m is ArenaBotMode => (ARENA_BOT_MODES as readonly string[]).includes(m);

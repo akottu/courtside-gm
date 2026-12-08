@@ -17,6 +17,7 @@ import { ONE_MAN_REST_WEIGHT, ONE_MAN_STAR_WEIGHT } from "./oneManShow";
 import { SNAKE_PICKS_EACH, SNAKE_POOL_SIZE } from "./snakeDraft";
 import { MULLIGAN_COUNT } from "./mulligan";
 import { CUT_TEAM_SIZE } from "./cutAndChoose";
+import { MARKET_MOVERS, MARKET_MOVE_MAX, MARKET_MOVE_MIN, MARKET_TREND_HIT } from "./stockMarket";
 import { HINT_COSTS } from "./mystery";
 import { SUNK_COST_BUDGET } from "./modes";
 import { STEAL_COUNT, STEAL_MARKUP } from "./steal";
@@ -185,6 +186,23 @@ const STEPS: Record<string, RuleStep[]> = {
       title: "Your star carries the team",
       text: `Your best player (position fit counted) counts ${ONE_MAN_STAR_WEIGHT}× in the team score and the other four ${ONE_MAN_REST_WEIGHT}× each. Fight for the star; fill the rest cheap.`,
     },
+    SERIES,
+  ],
+  "stock-market": [
+    {
+      title: "The whole board, in no order",
+      text: `Ten players from one pool, ${ROSTER_SIZE} spots and $${STARTING_BUDGET} each. You see everyone on the board, but not who comes up next.`,
+    },
+    BLIND,
+    {
+      title: "Ratings move after every sale",
+      text: `After each sale, ${MARKET_MOVERS} players on the board (bought or not) move ${MARKET_MOVE_MIN} to ${MARKET_MOVE_MAX} points. Each has a trend arrow: his next move goes that way ${Math.round(MARKET_TREND_HIT * 100)}% of the time.`,
+    },
+    {
+      title: "Closing bell",
+      text: "When the draft ends, ratings freeze. The series plays on the closing ratings, so buy low and hope they climb.",
+    },
+    PLACE,
     SERIES,
   ],
   "cut-and-choose": [
