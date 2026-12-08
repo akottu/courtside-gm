@@ -1,6 +1,6 @@
 /**
  * Journey: the game-mode pages load for a visitor, set up for that mode:
- * the CPU draft modes (/draft, /blacktop, /deficit, /downhill, /falling-price,
+ * the CPU draft modes (/draft, /blacktop, /deficit, /downhill, /one-man-show, /falling-price,
  * /bidding-war, /full-gm, /luxury-tax, /mystery, /nomination, /open-book, /package-deal, /second-price, /steal, /sunk-cost,
  * /x-factor) with the pool asked for, the runs (/gauntlet,
  * /playoff-run) at their start, and /sealed-list, /read-the-room and /tag-team, group games only, which
@@ -30,6 +30,7 @@ const DRAFT_MODES: { path: string; label: string; rule: RegExp }[] = [
   { path: "/blacktop", label: "Blacktop 3v3", rule: /Guard · Wing · Big/ },
   { path: "/deficit", label: "Deficit", rule: /You start with \$\d+ vs the CPU’s \$\d+/ },
   { path: "/downhill", label: "Downhill", rule: /Every bid must be lower than your last one/ },
+  { path: "/one-man-show", label: "One-Man Show", rule: /Your best player counts 2× in the team score/ },
   { path: "/falling-price", label: "Falling Price", rule: /The price drops \$1 at a time/ },
   { path: "/full-gm", label: "Full GM", rule: /13 players, \$100 each/ },
   { path: "/luxury-tax", label: "Luxury Tax", rule: /every dollar over costs team score/ },

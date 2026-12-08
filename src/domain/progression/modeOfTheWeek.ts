@@ -45,6 +45,7 @@ export const MODE_WEEK_MODES: GameMode[] = [
  */
 export const MODE_WEEK_JOINERS: { from: string; modes: GameMode[] }[] = [
   { from: "2026-12-17", modes: ["open-book", "luxury-tax", "steal", "bidding-war"] },
+  { from: "2026-12-24", modes: ["one-man-show"] },
 ];
 
 /** The rotation as it stands in the week starting on this Thursday ("2026-12-17"). */

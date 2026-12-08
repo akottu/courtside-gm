@@ -280,6 +280,15 @@ const ENTRIES: Omit<ModeInfo, "color">[] = [
     kind: "1v1",
     plays: EVERYWHERE,
   },
+  {
+    id: "one-man-show",
+    name: "One-Man Show",
+    emoji: "🎤",
+    href: "/one-man-show",
+    tagline: "Your best player counts double · the other four count half",
+    kind: "1v1",
+    plays: EVERYWHERE,
+  },
   // Coming soon.
   {
     id: "career",

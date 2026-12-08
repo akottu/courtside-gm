@@ -143,6 +143,8 @@ export interface DraftState {
    * its first.
    */
   downhill?: { user: number | null; cpu: number | null };
+  /** One-Man Show (src/domain/modes/oneManShow): the team score counts its best player double, the rest half. */
+  oneManShow?: boolean;
   /** Package Deal: each stand-in player id's real pair of players (src/domain/modes/packageDeal). */
   packages?: Record<number, [Player, Player]>;
   /** X-Factor (Custom Games only): every pool player's trait and its chance per game (src/domain/modes/xfactor). */

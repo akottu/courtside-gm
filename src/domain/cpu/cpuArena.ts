@@ -63,6 +63,7 @@ export const ARENA_MODES = [
   "falling-price",
   "downhill",
   "mystery",
+  "one-man-show",
 ] as const satisfies readonly BrainMode[];
 export type ArenaMode = (typeof ARENA_MODES)[number];
 
@@ -157,6 +158,9 @@ function newDraft(mode: ArenaMode, poolId: string, seed: string): DraftState {
       break;
     case "downhill":
       s = { ...createModeDraft({ ...base, pool: drawPool(poolId) }), downhill: { user: null, cpu: null } };
+      break;
+    case "one-man-show":
+      s = { ...createModeDraft({ ...base, pool: drawPool(poolId) }), oneManShow: true };
       break;
     case "package-deal":
       s = { ...createPackageDraft(poolId, "starter"), mode };

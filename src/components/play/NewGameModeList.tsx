@@ -33,11 +33,12 @@ export default function NewGameModeList({
               <span className="text-sm font-extrabold text-white">{group.name}</span>
               <span className="text-xs text-neutral-500">{group.sub[opponent]}</span>
             </p>
-            {/* Side by side, every tile in a group is as tall as the tallest one. */}
+            {/* Side by side, every tile in a group is as tall as the tallest one; Standard spans the top. */}
             <div className="grid gap-2 sm:auto-rows-fr sm:grid-cols-2">
               {inGroup.map((m) => (
                 <ModeTile
                   key={m.id}
+                  wide={m.id === "standard"}
                   mode={m}
                   on={m.id === value}
                   locked={locked(m.id)}
@@ -55,6 +56,7 @@ export default function NewGameModeList({
 }
 
 function ModeTile({
+  wide = false,
   mode,
   on,
   locked,
@@ -62,6 +64,8 @@ function ModeTile({
   ahead,
   aside,
 }: {
+  /** Spans both columns (Standard, at the top of Heads up). */
+  wide?: boolean;
   mode: ModeInfo;
   on: boolean;
   locked: boolean;
@@ -76,7 +80,7 @@ function ModeTile({
       onClick={pick}
       // Start loading its standings as the pointer arrives, so they're there on the tap.
       onPointerEnter={() => ahead(mode.id)}
-      className={`flex min-h-[64px] min-w-0 items-start gap-3 rounded-xl border px-3 py-2.5 text-left transition ${
+      className={`flex min-h-[64px] min-w-0 items-start gap-3 rounded-xl border px-3 py-2.5 text-left transition ${wide ? "sm:col-span-2" : ""} ${
         on ? "" : "border-neutral-800 bg-surface hover:border-neutral-600"
       }`}
       style={on ? { borderColor: mode.color, background: `${mode.color}1a` } : undefined}

@@ -42,6 +42,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       "package-deal",
       "falling-price",
       "downhill",
+      "one-man-show",
       "gauntlet",
       "cinderella",
       "survivor",

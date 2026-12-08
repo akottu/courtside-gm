@@ -7,6 +7,7 @@ import { createMatchDraft, GAME_MODES, modeStrength } from "@/domain/modes/modes
 import { expandPackageRoster } from "@/domain/modes/packageDeal";
 import { withSeed } from "@/domain/rng";
 import { chemistryBoost } from "@/domain/draft/chemistry";
+import { oneManStrength } from "@/domain/modes/oneManShow";
 import { teamStrength } from "@/domain/simulation/simulation";
 import { DEFAULT_POOL } from "@/domain/types";
 import { blacktopTeam, entry, gmTeam, madeUpPlayer, namedRoster, rosterOf } from "../../helpers/draft";
@@ -36,10 +37,14 @@ test("Full GM's strength is its own sim's strength for the game's pool", () => {
   assert.ok(modeStrength("full-gm", team, MIXED) > modeStrength("full-gm", team, SINGLE_FRANCHISE));
 });
 
-test("every five-man mode adds chemistry to the standard strength", () => {
+test("every five-man mode adds chemistry to the standard strength (One-Man Show to its own)", () => {
   const team = namedRoster("Magic Johnson", "Kobe Bryant", "Kevin Durant", "Kevin Garnett", "Hakeem Olajuwon");
   const expected = teamStrength(team) + chemistryBoost(team, "hall-of-fame");
-  for (const m of GAME_MODES.filter((g) => g.rules === "standard")) {
+  assert.equal(
+    modeStrength("one-man-show", team, "hall-of-fame"),
+    oneManStrength(team) + chemistryBoost(team, "hall-of-fame"),
+  );
+  for (const m of GAME_MODES.filter((g) => g.rules === "standard" && g.id !== "one-man-show")) {
     assert.equal(modeStrength(m.id, team, "hall-of-fame"), expected, m.id);
   }
   assert.ok(chemistryBoost(team, "hall-of-fame") > 0, "the team has chemistry to add");

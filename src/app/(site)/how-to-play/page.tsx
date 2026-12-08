@@ -54,6 +54,7 @@ const MODES: [string, string, string][] = [
   ["Package Deal", "/package-deal", "Players come in pairs; one bid buys both."],
   ["Falling Price", "/falling-price", "The price ticks down live; first to grab him gets him."],
   ["Downhill", "/downhill", "Every bid must be lower than your last."],
+  ["One-Man Show", "/one-man-show", "Your best player counts double and the other four half: fight for the star."],
   ["Gauntlet", "/gauntlet", "Beat a tougher CPU every round. One loss ends the run."],
   [
     "Perfect Team",
