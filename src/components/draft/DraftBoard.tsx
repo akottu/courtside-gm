@@ -13,6 +13,8 @@ import RosterSlot from "./RosterSlot";
 import NominationPicker, { NominatedBy, NominationWaiting } from "./NominationPicker";
 import RosterTabs from "./RosterTabs";
 import StealOfferPanel from "./StealOfferPanel";
+import SnakePicker from "./SnakePicker";
+import { oneManNote } from "./oneManNote";
 import { chemistryBonuses, teammatePairs } from "@/domain/draft/chemistry";
 import { canUserBid, downhillCap, openSlots, rulesOf, type DraftState } from "@/domain/draft/draft";
 import { getDraftRules } from "@/domain/draft/draftRules";
@@ -119,8 +121,9 @@ export default function DraftBoard({
 
   // "Player 7 of 10" while there's a player up.
   const drafted = filled(draft.userRoster) + filled(draft.cpuRoster);
-  const progress =
-    draft.currentPlayer && draft.phase !== "nominating"
+  const progress = draft.snake
+    ? `Pick ${Math.min(drafted + 1, draft.snake.order.length)} of ${draft.snake.order.length}`
+    : draft.currentPlayer && draft.phase !== "nominating"
       ? `${draft.packages ? "Pair" : "Player"} ${Math.min(drafted + 1, draft.pool.length)} of ${draft.pool.length}`
       : undefined;
 
@@ -134,6 +137,13 @@ export default function DraftBoard({
         opponent={opponent}
         userScore={liveTeamScore(draft, "user")}
         cpuScore={liveTeamScore(draft, "cpu")}
+        // Snake Draft has no money: each side's picks so far instead.
+        {...(draft.snake
+          ? {
+              userFigure: `${filled(draft.userRoster)}/${draft.userRoster.length}`,
+              cpuFigure: `${filled(draft.cpuRoster)}/${draft.cpuRoster.length}`,
+            }
+          : {})}
       />
 
       <div className="flex flex-1 flex-col gap-6 px-4 py-5 sm:px-6 sm:py-6">
@@ -202,6 +212,8 @@ export default function DraftBoard({
                   chemistryBonus={userChem.bonuses[i]}
                   category={draft.category}
                   onPlace={onPlace}
+                  noPrice={!!draft.snake}
+                  note={draft.oneManShow ? oneManNote(userShown, i) : undefined}
                 />
               ))}
               {pkg && <CutSlot entry={pkg.user.cut} category={draft.category} />}
@@ -209,7 +221,9 @@ export default function DraftBoard({
           </div>
 
           <div ref={centerRef} className="order-1 flex min-w-0 flex-col items-center gap-4 md:order-2">
-            {draft.phase === "nominating" && draft.nomination ? (
+            {draft.snake && draft.phase === "nominating" ? (
+              <SnakePicker draft={draft} onPick={onNominate} opponent={opponent} />
+            ) : draft.phase === "nominating" && draft.nomination ? (
               draft.nomination.next === "user" && onNominate ? (
                 <NominationPicker draft={draft} onPick={onNominate} />
               ) : (
@@ -291,6 +305,8 @@ export default function DraftBoard({
                   chemistrySlots={cpuChem.slots}
                   chemistryBonus={cpuChem.bonuses[i]}
                   category={draft.category}
+                  noPrice={!!draft.snake}
+                  note={draft.oneManShow ? oneManNote(cpuShown, i) : undefined}
                 />
               ))}
               {pkg && <CutSlot entry={pkg.cpu.cut} category={draft.category} />}
@@ -299,7 +315,7 @@ export default function DraftBoard({
         </div>
 
         {/* Every pick so far, latest first: who went where and for what, including passes and re-queues. */}
-        {draft.history.length > 0 && (
+        {draft.history.length > 0 && !draft.snake && (
           <DraftHistory history={draft.history} opponent={opponent} defaultOpen newestFirst packages={draft.packages} />
         )}
       </div>

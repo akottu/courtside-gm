@@ -13,6 +13,9 @@ interface HeaderProps {
   /** Each side's team score with the players won so far (null: nobody yet). */
   userScore?: number | null;
   cpuScore?: number | null;
+  /** Shown in place of each side's money, in a mode without any (Snake Draft: picks made). */
+  userFigure?: string;
+  cpuFigure?: string;
 }
 
 /** "Team 87.4" on one line, or a dash before the side has anyone. (Open slots are on the roster tabs.) */
@@ -33,13 +36,17 @@ export default function Header({
   progress,
   userScore,
   cpuScore,
+  userFigure,
+  cpuFigure,
 }: HeaderProps) {
   return (
     <div className="sticky top-0 z-sticky border-b border-neutral-900 bg-surface-sunken/95 backdrop-blur">
       <div className="mx-auto grid max-w-[1180px] grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-4 py-2.5 sm:px-6 sm:py-3">
         <div className="min-w-0">
           <p className="text-2xs font-bold uppercase tracking-[0.14em] text-neutral-400">You</p>
-          <p className="font-mono text-[22px] font-bold leading-tight text-brand-400 sm:text-[28px]">${userBudget}</p>
+          <p className="font-mono text-[22px] font-bold leading-tight text-brand-400 sm:text-[28px]">
+            {userFigure ?? `$${userBudget}`}
+          </p>
           <ScoreLine score={userScore} />
         </div>
 
@@ -60,7 +67,9 @@ export default function Header({
 
         <div className="min-w-0 text-right">
           <p className="truncate text-2xs font-bold uppercase tracking-[0.14em] text-neutral-400">{opponent}</p>
-          <p className="font-mono text-[22px] font-bold leading-tight text-neutral-100 sm:text-[28px]">${cpuBudget}</p>
+          <p className="font-mono text-[22px] font-bold leading-tight text-neutral-100 sm:text-[28px]">
+            {cpuFigure ?? `$${cpuBudget}`}
+          </p>
           <ScoreLine score={cpuScore} />
         </div>
       </div>

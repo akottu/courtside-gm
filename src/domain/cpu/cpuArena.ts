@@ -44,6 +44,7 @@ import { withXFactor } from "@/domain/modes/xfactor";
 import { freshSteals } from "@/domain/modes/steal";
 import { warOpener, warOutcome } from "@/domain/modes/biddingWar";
 import { withHints } from "./mysteryBrain";
+import { snakeBoard, startSnakeDraft } from "@/domain/modes/snakeDraft";
 
 export const ARENA_MODES = [
   "standard",
@@ -64,6 +65,7 @@ export const ARENA_MODES = [
   "downhill",
   "mystery",
   "one-man-show",
+  "snake-draft",
 ] as const satisfies readonly BrainMode[];
 export type ArenaMode = (typeof ARENA_MODES)[number];
 
@@ -161,6 +163,12 @@ function newDraft(mode: ArenaMode, poolId: string, seed: string): DraftState {
       break;
     case "one-man-show":
       s = { ...createModeDraft({ ...base, pool: drawPool(poolId) }), oneManShow: true };
+      break;
+    case "snake-draft":
+      s = startSnakeDraft(
+        createModeDraft({ ...base, pool: snakeBoard(drawPool(poolId), getPool(poolId)) }),
+        random(`${seed}:first`) < 0.5 ? "user" : "cpu",
+      );
       break;
     case "package-deal":
       s = { ...createPackageDraft(poolId, "starter"), mode };

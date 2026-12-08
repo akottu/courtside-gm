@@ -11,6 +11,7 @@
  */
 import { freshSteals } from "./steal";
 import { oneManAdjust, oneManStrength } from "./oneManShow";
+import { SNAKE_POOL_SIZE, snakeBoard, startSnakeDraft } from "./snakeDraft";
 import { LUX_HARD_CAP, LUX_SOFT_CAP, luxuryTax, luxuryTaxes, spentOn } from "./luxuryTax";
 import { blacktopTeamStrength, BLACKTOP_BUDGET, BLACKTOP_POOL_SIZE, simulateBlacktopSeries } from "./blacktop";
 import { chemistryBoost } from "@/domain/draft/chemistry";
@@ -62,7 +63,8 @@ export type GameModeId =
   | "package-deal"
   | "downhill"
   | "falling-price"
-  | "one-man-show";
+  | "one-man-show"
+  | "snake-draft";
 
 /** Sunk Cost: $50 each, since lost bids are spent too. */
 export const SUNK_COST_BUDGET = 50;
@@ -268,6 +270,19 @@ export const GAME_MODES: GameModeDef[] = [
     available: true,
   },
   {
+    id: "snake-draft",
+    name: "Snake Draft",
+    emoji: "🐍",
+    color: ALT_MODE_COLOR,
+    tagline: `No money · ${SNAKE_POOL_SIZE} on the board · picks go 1-2-2-2-2-1`,
+    rules: "standard",
+    budget: 0,
+    poolSize: SNAKE_POOL_SIZE,
+    // Nobody bids, so there's no list to write.
+    sealed: false,
+    available: true,
+  },
+  {
     id: "falling-price",
     name: "Falling Price",
     emoji: "⌛",
@@ -390,7 +405,9 @@ export function createMatchDraft(modeId: GameModeId, category: string, xfactor =
   const pool =
     mode.id === "blacktop" || mode.id === "full-gm"
       ? [...getPool(category)].sort(() => random("pvp-pool") - 0.5).slice(0, mode.poolSize)
-      : drawPool(category);
+      : mode.id === "snake-draft"
+        ? snakeBoard(drawPool(category), getPool(category))
+        : drawPool(category);
   let userBudget = mode.budget;
   let cpuBudget = mode.budget;
   if (mode.id === "deficit") {
@@ -408,9 +425,13 @@ export function createMatchDraft(modeId: GameModeId, category: string, xfactor =
     economyBudget: mode.budget,
     mode: mode.id,
   });
-  // Nomination: a coin flip decides who puts the first player up.
+  // Nomination: a coin flip decides who puts the first player up. Snake Draft: who picks first.
   const draft =
-    mode.id === "nomination" ? startNomination(fresh, random("nominate-first") < 0.5 ? "user" : "cpu") : fresh;
+    mode.id === "nomination"
+      ? startNomination(fresh, random("nominate-first") < 0.5 ? "user" : "cpu")
+      : mode.id === "snake-draft"
+        ? startSnakeDraft(fresh, random("snake-first") < 0.5 ? "user" : "cpu")
+        : fresh;
   const full: DraftState = {
     ...draft,
     humans: ["user", "cpu"],

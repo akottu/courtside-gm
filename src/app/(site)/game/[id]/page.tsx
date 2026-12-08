@@ -51,6 +51,7 @@ const MODE_LABELS: Record<string, string> = {
   "falling-price": "⌛ Falling Price",
   downhill: "⛷️ Downhill",
   "one-man-show": "🎤 One-Man Show",
+  "snake-draft": "🐍 Snake Draft",
 };
 
 /** Where "Play again" goes for each mode. */
@@ -75,6 +76,7 @@ function playAgainHref(game: GameRecord): string | null {
       "falling-price",
       "downhill",
       "one-man-show",
+      "snake-draft",
     ].includes(mode)
   )
     return `/${mode}?category=${game.category}`;

@@ -82,7 +82,15 @@ function parsePlayer(v: unknown): RecapPlayer | null {
   const paid = num(r.paid, 0, 100);
   if (name === null || positionAssigned === null || positions === null) return null;
   if (rating === null || effectiveRating === null || paid === null) return null;
-  return { name, positionAssigned, positions, rating, effectiveRating, paid };
+  return {
+    name,
+    positionAssigned,
+    positions,
+    rating,
+    effectiveRating,
+    paid,
+    ...(r.picked === true ? { picked: true } : {}),
+  };
 }
 
 function parseRoster(v: unknown): RecapPlayer[] | null {

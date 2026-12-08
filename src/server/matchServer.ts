@@ -467,6 +467,12 @@ async function playCpuSeats(db: SupabaseClient, id: string): Promise<void> {
       if (pid === null) return;
       const patch = nominatePatch(m, uid as string, pid);
       if (!(await writeMatch(db, m, patch))) continue;
+      if (s.snake) {
+        // Snake Draft: the pick was the whole move.
+        await finishMatch(db, m, patch);
+        tellOpponent(m, uid);
+        continue;
+      }
       const after = { ...m, state: patch.state! };
       const a = cpuActionFor(after, nominator, skill);
       await db
@@ -543,6 +549,30 @@ async function playCpuSeats(db: SupabaseClient, id: string): Promise<void> {
 }
 
 /** A player moved: they're back in charge of their seat and their miss count clears. */
+/** Snake Draft: this player takes `playerId` with their pick (the whole move; no bids). */
+async function snakePick(db: SupabaseClient, first: MatchRow, userId: string, playerId: number): Promise<{ ok: true }> {
+  let match = first;
+  for (let i = 0; i < MAX_RETRIES; i++) {
+    if (i > 0) match = await loadMatch(db, first.id);
+    const patch = nominatePatch(match, userId, playerId);
+    if (await writeMatch(db, match, patch)) {
+      await finishMatch(db, match, patch);
+      const after = await loadMatch(db, match.id);
+      const opponentId = userId === after.host_id ? after.guest_id : after.host_id;
+      const opponentCpu = userId === after.host_id ? after.guest_cpu : after.host_cpu;
+      const myName = (userId === after.host_id ? after.host_name : after.guest_name) ?? "Your opponent";
+      // Only once it's their pick (a side picks twice in a row at the turns).
+      const theirTurn = after.state?.nomination?.next === (userId === after.host_id ? "cpu" : "user");
+      if (after.format !== "live" && after.status === "active" && theirTurn && opponentId && !opponentCpu)
+        notify(opponentId, "your_turn", `${myName} made their pick`, "It's your pick", `/match/${after.id}`);
+      await backInControl(db, match.id, userId);
+      await playCpuSeats(db, match.id);
+      return { ok: true };
+    }
+  }
+  throw new HttpError(409, "The match changed. Try again.");
+}
+
 async function backInControl(db: SupabaseClient, id: string, userId: string): Promise<void> {
   for (let i = 0; i < MAX_RETRIES; i++) {
     const m = await loadMatch(db, id);
@@ -840,6 +870,8 @@ export async function handleMatch(
     }
 
     case "nominate": {
+      const first = await loadMatch(db, body.id);
+      if (first.state?.snake) return snakePick(db, first, userId, Number(body.playerId));
       // Nomination: put a player up for bid and bid on them, in one move.
       const action: BidAction = body.passed ? { passed: true } : { passed: false, amount: bidAmountOf(body.amount) };
       let turn = 0;

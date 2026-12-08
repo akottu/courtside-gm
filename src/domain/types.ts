@@ -102,6 +102,8 @@ export interface RosterEntry {
   // Who passed in the resolving round, so the results say "Pass", not $0.
   userPassed?: true;
   cpuPassed?: true;
+  // Snake Draft: taken with a pick, not bought, so nothing about him is a price.
+  picked?: true;
 }
 
 export type Roster = (RosterEntry | null)[];

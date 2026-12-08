@@ -1,5 +1,7 @@
 "use client";
 
+import { type PlayerNote } from "./NoteChip";
+import { oneManNote } from "./oneManNote";
 import { useRecapBusy } from "@/hooks/recapLock";
 import Icon from "@/components/ui/Icon";
 import { useEffect, type ReactNode } from "react";
@@ -20,7 +22,7 @@ import { type RecapSource } from "@/domain/recap/recapShared";
 import type { GameOrigin } from "@/hooks/gameOrigin";
 import { defaultOpponentFor, MODE_CATALOG, newGameHref, type Opponent } from "@/domain/modes/catalog";
 
-export type PlayerNote = { text: string; tone: "star" | "costar" | "plain" | "dim" };
+export type { PlayerNote };
 
 type SeriesLike = Pick<SimSeries, "userWins" | "cpuWins" | "winner"> & {
   games: { game: number; userScore: number; cpuScore: number; userWin: boolean }[];
@@ -115,8 +117,13 @@ export default function ModeResults({
   // Full GM rosters always show each player's impact multiplier.
   const gmStars =
     rules.id === "full-gm" ? { user: designateStars(draft.userRoster), cpu: designateStars(draft.cpuRoster) } : null;
+  // One-Man Show: the star counts ×2, the other four ×0.5 (src/domain/modes/oneManShow).
+  const oneMan = draft.oneManShow
+    ? (side: Side, i: number) => oneManNote(side === "user" ? draft.userRoster : draft.cpuRoster, i)
+    : undefined;
   const noteFor =
     rowNote ??
+    oneMan ??
     (gmStars
       ? (side: Side, i: number): PlayerNote => {
           const { multiplier, role } = gmImpact(i, gmStars[side]);
@@ -184,11 +191,12 @@ export default function ModeResults({
                 key={i}
                 player={entry.player}
                 showRating
-                yourBid={mine || opponentDrafted ? entry.paid : undefined}
-                opponentBid={mine || opponentDrafted ? entry.cpuBid : undefined}
+                // Snake Draft has no money, so no prices.
+                yourBid={(mine || opponentDrafted) && !draft.snake ? entry.paid : undefined}
+                opponentBid={(mine || opponentDrafted) && !draft.snake ? entry.cpuBid : undefined}
                 autoAssigned={entry.auto}
-                youPassed={entry.userPassed}
-                opponentPassed={entry.cpuPassed}
+                youPassed={draft.snake ? undefined : entry.userPassed}
+                opponentPassed={draft.snake ? undefined : entry.cpuPassed}
                 slotIndex={i}
                 positionLabel={positionLabel ? positionLabel(side, i, rules.slotLabels[i]) : rules.slotLabels[i]}
                 penalty={rules.penalty(entry.player.positions, i)}
@@ -260,12 +268,15 @@ export default function ModeResults({
 
       {children}
 
-      <DraftHighlights
-        roster={userPlayers}
-        budget={draft.economyBudget ?? 25}
-        winnerRoster={won ? undefined : (draft.cpuRoster.filter(Boolean) as RosterEntry[])}
-        winnerName={opponent}
-      />
+      {/* Highlights are about money (best value, overpays): Snake Draft has none. */}
+      {!draft.snake && (
+        <DraftHighlights
+          roster={userPlayers}
+          budget={draft.economyBudget ?? 25}
+          winnerRoster={won ? undefined : (draft.cpuRoster.filter(Boolean) as RosterEntry[])}
+          winnerName={opponent}
+        />
+      )}
 
       {historyView ?? (
         <DraftHistory
@@ -273,6 +284,7 @@ export default function ModeResults({
           opponent={historyOpponent ?? opponent}
           self={selfName}
           packages={draft.packages}
+          picks={!!draft.snake}
         />
       )}
 

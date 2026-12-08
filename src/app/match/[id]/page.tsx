@@ -25,6 +25,8 @@ import FallingMatchClock from "@/components/draft/FallingMatchClock";
 import UpNext from "@/components/draft/UpNext";
 import LuxuryTaxMeter from "@/components/draft/LuxuryTaxMeter";
 import OneManShowBanner from "@/components/draft/OneManShowBanner";
+import SnakePicker from "@/components/draft/SnakePicker";
+import { oneManNote } from "@/components/draft/oneManNote";
 import StealStatus from "@/components/draft/StealStatus";
 import StealOfferPanel from "@/components/draft/StealOfferPanel";
 import BiddingWarPanel from "@/components/draft/BiddingWarPanel";
@@ -457,6 +459,13 @@ function MatchPageInner({ params }: { params: { id: string } }) {
           opponent={opp}
           userScore={liveTeamScore(s, "user")}
           cpuScore={liveTeamScore(s, "cpu")}
+          // Snake Draft has no money: each side's picks so far instead.
+          {...(s.snake
+            ? {
+                userFigure: `${filledCount(s.userRoster)}/${s.userRoster.length}`,
+                cpuFigure: `${filledCount(s.cpuRoster)}/${s.cpuRoster.length}`,
+              }
+            : {})}
         />
         <div className="flex flex-1 flex-col gap-6 px-4 py-6">
           <GameInfoButtons
@@ -513,6 +522,8 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                       penaltyMode && s.pendingEntry ? rules.penalty(s.pendingEntry.player.positions, i) : undefined
                     }
                     onPlace={(slot) => void act({ op: "place", id: match.id, slot })}
+                    noPrice={!!s.snake}
+                    note={s.oneManShow ? oneManNote(s.userRoster, i) : undefined}
                   />
                 ))}
               </div>
@@ -520,7 +531,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
 
             <div ref={centerRef} className="order-1 flex flex-col items-center gap-4 md:order-2">
               <SeatNotice match={match} userId={user.id} opp={opp} />
-              {last && (
+              {last && !s.snake && (
                 <p
                   key={s.history.length}
                   className={`animate-pop w-full rounded-xl border px-3 py-2 text-center ${
@@ -555,7 +566,33 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                 </p>
               )}
 
-              {s.phase === "nominating" &&
+              {s.snake && s.phase === "nominating" && (
+                <>
+                  {match.format === "live" ? (
+                    <LiveClock
+                      key={match.round_deadline ?? "none"}
+                      deadline={match.round_deadline}
+                      onExpire={() => void matchAction({ op: "timeout", id: match.id }).then(() => void refresh())}
+                    />
+                  ) : (
+                    <AsyncClock match={match} userId={user.id} label="Time to pick" onTimeout={refresh} />
+                  )}
+                  <SnakePicker
+                    draft={s}
+                    opponent={opp}
+                    disabled={busy}
+                    onPick={(playerId) => void act({ op: "nominate", id: match.id, playerId, passed: true })}
+                  />
+                  <p className="text-2xs text-neutral-600">
+                    {match.format === "live"
+                      ? "Run out of time and the best player left is picked for you."
+                      : `You have a day a pick. Run out and ${opp} can call time: the best player left is picked for you.`}
+                  </p>
+                </>
+              )}
+
+              {!s.snake &&
+                s.phase === "nominating" &&
                 s.nomination &&
                 (() => {
                   const mine = s.nomination.next === "user";
@@ -827,13 +864,23 @@ function MatchPageInner({ params }: { params: { id: string } }) {
               </h2>
               <div className="flex flex-col gap-2">
                 {s.cpuRoster.map((entry, i) => (
-                  <RosterSlot key={i} entry={entry} index={i} slotLabel={slotLabelOf(i)} slotPenalty={rules.penalty} />
+                  <RosterSlot
+                    key={i}
+                    entry={entry}
+                    index={i}
+                    slotLabel={slotLabelOf(i)}
+                    slotPenalty={rules.penalty}
+                    noPrice={!!s.snake}
+                    note={s.oneManShow ? oneManNote(s.cpuRoster, i) : undefined}
+                  />
                 ))}
               </div>
             </div>
           </div>
 
-          {s.history.length > 0 && <DraftHistory history={s.history} opponent={opp} packages={s.packages} />}
+          {s.history.length > 0 && (
+            <DraftHistory history={s.history} opponent={opp} packages={s.packages} picks={!!s.snake} />
+          )}
         </div>
       </main>
     </XFactorProvider>

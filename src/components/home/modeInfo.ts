@@ -33,6 +33,7 @@ export const MODE_INFO: Record<string, { name: string; icon: IconName; color: st
   "falling-price": { name: "Falling Price", icon: "hourglass_bottom", color: ALT_MODE_COLOR },
   downhill: { name: "Downhill", icon: "downhill_skiing", color: ALT_MODE_COLOR },
   "one-man-show": { name: "One-Man Show", icon: "mic", color: ALT_MODE_COLOR },
+  "snake-draft": { name: "Snake Draft", icon: "sync_alt", color: ALT_MODE_COLOR },
   "perfect-team": { name: "Perfect Team", icon: "extension", color: PUZZLE_MODE_COLOR },
   "higher-lower": { name: "Higher or Lower", icon: "height", color: PUZZLE_MODE_COLOR },
   "beat-the-number": { name: "Beat the Number", icon: "golf_course", color: PUZZLE_MODE_COLOR },

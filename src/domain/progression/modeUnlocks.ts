@@ -58,6 +58,7 @@ export const MODE_UNLOCKS: ModeUnlock[] = [
   mode("cinderella", "Cinderella", "gauntlet", 3),
   mode("second-price", "Second Price", "nomination", 3),
   mode("sealed-list", "Sealed List", "nomination", 3),
+  mode("snake-draft", "Snake Draft", "nomination", 3),
   mode("read-the-room", "Read the Room", "sealed-list", 4),
   mode("tag-team", "Tag Team", "sealed-list", 4),
   mode("falling-price", "Falling Price", "sunk-cost", 3),

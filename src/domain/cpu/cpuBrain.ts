@@ -85,6 +85,7 @@ export const BRAIN_MODES = [
   "downhill",
   "mystery",
   "one-man-show",
+  "snake-draft",
 ] as const;
 export type BrainMode = (typeof BRAIN_MODES)[number];
 
@@ -101,6 +102,7 @@ export function cpuModeOf(state: DraftState): BrainMode {
   if (state.steal) return "steal";
   if (state.downhill) return "downhill";
   if (state.oneManShow) return "one-man-show";
+  if (state.snake) return "snake-draft";
   if (state.nomination) return "nomination";
   if (state.xfactor) return "xfactor";
   return "standard";
@@ -844,4 +846,64 @@ export function brainSealedList(
     const amount = Math.round((l.amount + 0.5) * lean * Math.exp(skill.waste * z) - 0.5);
     return { ...l, amount: Math.max(0, Math.min(state.cpuBudget, amount)) };
   });
+}
+
+// ── Snake Draft ────────────────────────────────────────────────────
+
+/** Who `side` would take on sight: the best player once he's in his best open spot (no thought for later picks). */
+function snakeGreedy(s: DraftState, side: Side): Player | null {
+  let best: Player | null = null;
+  let bestFit = -Infinity;
+  for (const p of nominatable(s)) {
+    const fit = fitRating(s, side, p);
+    if (fit > bestFit) {
+      bestFit = fit;
+      best = p;
+    }
+  }
+  return best;
+}
+
+/** The rest of a snake draft from here, both sides taking whoever's best for them on sight. */
+function snakePlayOut(s: DraftState): DraftState {
+  let state: DraftState = { ...s, humans: [] };
+  for (let guard = 0; guard < 40 && state.phase === "nominating" && state.nomination; guard++) {
+    const side = state.nomination.next;
+    const pick = snakeGreedy(state, side);
+    if (!pick) break;
+    state = nominate(state, side, pick.id);
+  }
+  return state;
+}
+
+/**
+ * Snake Draft: the CPU side's pick. Every level sees the board through its own
+ * eye. The ones that look ahead try each player, play the rest of the draft
+ * out (both sides then taking whoever's best for them), and take the one whose
+ * finished draft they're likeliest to win; the others take whoever's best for
+ * them on sight.
+ */
+export function brainSnakePick(state: DraftState, difficulty?: CpuDifficulty): Player | null {
+  const tier = tierOf(difficulty ?? state.difficulty);
+  const skill = skillFor("snake-draft", tier);
+  const key = `${tier}:${draftKey(state)}:snake:${state.history.length}`;
+  const seen = perceive({ ...state, humans: [] }, skill.eye, key);
+  const options = nominatable(seen);
+  if (options.length === 0) return null;
+  let pick: Player | null;
+  if (skill.samples === 0) pick = snakeGreedy(seen, "cpu");
+  else {
+    pick = null;
+    let bestChance = -Infinity;
+    for (const p of options) {
+      const after = snakePlayOut(nominate(seen, "cpu", p.id));
+      const chance = after.phase === "done" ? cpuWinChance(after) : 0;
+      if (chance > bestChance) {
+        bestChance = chance;
+        pick = p;
+      }
+    }
+  }
+  // Hand back the real player (the one seen carries the CPU's misjudged rating).
+  return pick ? (nominatable(state).find((p) => p.id === pick!.id) ?? null) : null;
 }

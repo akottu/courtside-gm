@@ -14,6 +14,7 @@ import { GM_BUDGET, GM_ROSTER_SIZE } from "./fullGm";
 import { groupRules, type RuleStep } from "./groupRules";
 import { LUX_HARD_CAP, LUX_SOFT_CAP } from "./luxuryTax";
 import { ONE_MAN_REST_WEIGHT, ONE_MAN_STAR_WEIGHT } from "./oneManShow";
+import { SNAKE_PICKS_EACH, SNAKE_POOL_SIZE } from "./snakeDraft";
 import { HINT_COSTS } from "./mystery";
 import { SUNK_COST_BUDGET } from "./modes";
 import { STEAL_COUNT, STEAL_MARKUP } from "./steal";
@@ -181,6 +182,21 @@ const STEPS: Record<string, RuleStep[]> = {
     {
       title: "Your star carries the team",
       text: `Your best player (position fit counted) counts ${ONE_MAN_STAR_WEIGHT}× in the team score and the other four ${ONE_MAN_REST_WEIGHT}× each. Fight for the star; fill the rest cheap.`,
+    },
+    SERIES,
+  ],
+  "snake-draft": [
+    {
+      title: "No money",
+      text: `${SNAKE_POOL_SIZE} players on the board. Nobody bids: you take turns picking, ${SNAKE_PICKS_EACH} each, and ${SNAKE_POOL_SIZE - SNAKE_PICKS_EACH * 2} are left over.`,
+    },
+    {
+      title: "Snake order",
+      text: "A coin flip picks who goes first. Then it snakes: 1, 2, 2, 2, 2, 1, so whoever picks second gets two in a row.",
+    },
+    {
+      title: "Read the other side",
+      text: "The whole board is in view. Take the player they need before they can, and your best fit goes in his spot.",
     },
     SERIES,
   ],

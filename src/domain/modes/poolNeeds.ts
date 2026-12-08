@@ -7,11 +7,13 @@
 import { BLACKTOP_POOL_SIZE } from "./blacktop";
 import { GM_POOL_SIZE } from "./fullGm";
 import { PACKAGE_PAIRS } from "./packageDeal";
+import { SNAKE_POOL_SIZE } from "./snakeDraft";
 
 /** Players a pool needs for `modeId` (5-a-side modes need 10). */
 export function poolPlayersNeeded(modeId: string): number {
   if (modeId === "full-gm") return GM_POOL_SIZE;
   if (modeId === "package-deal") return PACKAGE_PAIRS * 2;
   if (modeId === "blacktop") return BLACKTOP_POOL_SIZE;
+  if (modeId === "snake-draft") return SNAKE_POOL_SIZE;
   return 10;
 }

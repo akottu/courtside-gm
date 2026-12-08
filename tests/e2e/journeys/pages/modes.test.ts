@@ -1,6 +1,6 @@
 /**
  * Journey: the game-mode pages load for a visitor, set up for that mode:
- * the CPU draft modes (/draft, /blacktop, /deficit, /downhill, /one-man-show, /falling-price,
+ * the CPU draft modes (/draft, /blacktop, /deficit, /downhill, /one-man-show, /snake-draft, /falling-price,
  * /bidding-war, /full-gm, /luxury-tax, /mystery, /nomination, /open-book, /package-deal, /second-price, /steal, /sunk-cost,
  * /x-factor) with the pool asked for, the runs (/gauntlet,
  * /playoff-run) at their start, and /sealed-list, /read-the-room and /tag-team, group games only, which
@@ -31,6 +31,7 @@ const DRAFT_MODES: { path: string; label: string; rule: RegExp }[] = [
   { path: "/deficit", label: "Deficit", rule: /You start with \$\d+ vs the CPU’s \$\d+/ },
   { path: "/downhill", label: "Downhill", rule: /Every bid must be lower than your last one/ },
   { path: "/one-man-show", label: "One-Man Show", rule: /Your best player counts 2× in the team score/ },
+  { path: "/snake-draft", label: "Snake Draft", rule: /No money: take turns picking from the board/ },
   { path: "/falling-price", label: "Falling Price", rule: /The price drops \$1 at a time/ },
   { path: "/full-gm", label: "Full GM", rule: /13 players, \$100 each/ },
   { path: "/luxury-tax", label: "Luxury Tax", rule: /every dollar over costs team score/ },
@@ -165,8 +166,8 @@ for (const [path, label] of DRAFT_MODES.map((m) => [m.path, m.label] as const)) 
     const jp = await visitorOn(browser(), `${path}?category=no-such-pool`);
     await jp.page.getByRole("heading", { name: "Your roster" }).waitFor();
     const text = await textOf(jp);
-    // The board's header reads "<mode> · <pool> CPU $<budget>".
-    const shown = text.match(new RegExp(`${label} · (.+?) CPU \\$`));
+    // The board's header reads "<mode> · <pool> CPU $<budget>" (Snake Draft, with no money: "CPU <picks>/5").
+    const shown = text.match(new RegExp(`${label} · (.+?) CPU (\\$|\\d+/)`));
     assert.ok(shown, `the board names its pool (${text.slice(0, 200)})`);
     assert.ok(isPoolLabel(shown[1]), `"${shown[1]}" is a real pool`);
     assert.doesNotMatch(text, /no-such-pool/);

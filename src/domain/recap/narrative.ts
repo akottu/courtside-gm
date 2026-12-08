@@ -260,7 +260,8 @@ function seriesBody(series: SeriesResult, userRoster: Roster, cpuRoster: Roster)
   // 6. The steal of the draft, if the winner had one.
   const bargain = winnerRoster
     .filter((e): e is NonNullable<typeof e> => e !== null)
-    .filter((e) => e.player.rating >= BARGAIN_MIN_RATING && e.paid <= BARGAIN_MAX_PAID && !e.auto)
+    // (Free transfers and Snake Draft's picks weren't bought, so they're no bargain.)
+    .filter((e) => e.player.rating >= BARGAIN_MIN_RATING && e.paid <= BARGAIN_MAX_PAID && !e.auto && !e.picked)
     // Skip the top star the opener already named.
     .filter((e) => e.player.id !== winnerStars[0]?.id)
     .sort((a, b) => b.player.rating - a.player.rating)[0];
