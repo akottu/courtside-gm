@@ -44,6 +44,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       "downhill",
       "one-man-show",
       "snake-draft",
+      "mulligan",
       "gauntlet",
       "cinderella",
       "survivor",

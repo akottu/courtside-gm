@@ -84,6 +84,7 @@ export const BOT_MODES = [
   "downhill",
   "one-man-show",
   "snake-draft",
+  "mulligan",
   "gauntlet",
   "playoff-run",
 ] as const;
@@ -101,6 +102,7 @@ const ARENA_BOT_MODES = [
   "downhill",
   "one-man-show",
   "snake-draft",
+  "mulligan",
 ] as const;
 type ArenaBotMode = (typeof ARENA_BOT_MODES)[number];
 const isArenaBotMode = (m: string): m is ArenaBotMode => (ARENA_BOT_MODES as readonly string[]).includes(m);

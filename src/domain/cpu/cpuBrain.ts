@@ -86,6 +86,7 @@ export const BRAIN_MODES = [
   "mystery",
   "one-man-show",
   "snake-draft",
+  "mulligan",
 ] as const;
 export type BrainMode = (typeof BRAIN_MODES)[number];
 
@@ -103,6 +104,7 @@ export function cpuModeOf(state: DraftState): BrainMode {
   if (state.downhill) return "downhill";
   if (state.oneManShow) return "one-man-show";
   if (state.snake) return "snake-draft";
+  if (state.mulligan) return "mulligan";
   if (state.nomination) return "nomination";
   if (state.xfactor) return "xfactor";
   return "standard";

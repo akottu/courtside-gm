@@ -42,6 +42,8 @@ export interface PlayedGame {
   sealedListLockedIn: boolean;
   /** Steal: players taken off the CPU. */
   steals: number;
+  /** Mulligan: mulligans called. */
+  mulligans: number;
   /** Bidding War: dollars raised, and what the first few raise buttons said (to explain a run with none). */
   raises: number;
   raiseLabels: string[];
@@ -73,6 +75,7 @@ export async function playToResult(jp: JourneyPage, label: string): Promise<Play
   const skip = page.getByRole("button", { name: "Skip to the result" });
   const positionHint = page.getByRole("button", { name: /^position/i });
   const stealButton = page.getByRole("button", { name: /^Steal for \$\d+$/ });
+  const mulliganButton = page.getByRole("button", { name: "Mulligan", exact: true });
   const raiseButton = page.getByRole("button", { name: /^Raise to \$\d+$/ });
   const dropButton = page.getByRole("button", { name: "Drop out" });
 
@@ -88,6 +91,7 @@ export async function playToResult(jp: JourneyPage, label: string): Promise<Play
     hints: 0,
     sealedListLockedIn: false,
     steals: 0,
+    mulligans: 0,
     raises: 0,
     raiseLabels: [],
   };
@@ -101,6 +105,7 @@ export async function playToResult(jp: JourneyPage, label: string): Promise<Play
     .or(lockIn)
     .or(skip)
     .or(stealButton)
+    .or(mulliganButton)
     .or(dropButton);
   while (Date.now() < deadline) {
     if (!(await waitSkippingPauses(page, anything, STUCK_MS))) {
@@ -187,6 +192,14 @@ export async function playToResult(jp: JourneyPage, label: string): Promise<Play
       await stealButton.click();
       played.steals++;
       await stealButton.waitFor({ state: "hidden", timeout: 10_000 });
+      continue;
+    }
+
+    if (await visible(mulliganButton)) {
+      // Mulligan: call it the first time it's offered (it's offered only while you have one).
+      await mulliganButton.click();
+      played.mulligans++;
+      await mulliganButton.waitFor({ state: "hidden", timeout: 10_000 });
       continue;
     }
 

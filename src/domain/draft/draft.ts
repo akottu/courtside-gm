@@ -2,6 +2,7 @@ import { TRAIT_KIND, type XFactorState } from "@/domain/modes/xfactor";
 import { luxuryView } from "@/domain/modes/luxuryTax";
 import type { WarState } from "@/domain/modes/biddingWar";
 import { STEAL_CPU_BAR, stealPrice, type StealOffer, type StealState } from "@/domain/modes/steal";
+import type { MulliganOffer, MulliganState } from "@/domain/modes/mulligan";
 import { drawFromPool } from "@/domain/players/categories";
 import { brainBid, brainHints, brainNomination, brainSnakePick, luxuryReachOf } from "@/domain/cpu/cpuBrain";
 import { isMysteryDraft, withHints, type MysteryHints } from "@/domain/cpu/mysteryBrain";
@@ -16,6 +17,7 @@ export type DraftPhase =
   | "revealing"
   | "placing"
   // Steal: the side that lost a player decides whether to take him (state.steal.offer).
+  // Mulligan: the side that lost a player decides whether to redo his sale (state.mulligan.offer).
   | "stealing"
   | "auto-awarding"
   | "done";
@@ -54,6 +56,8 @@ export interface HistoryEntry extends RevealInfo {
   autoAwarded: boolean;
   /** Steal: the other side took him off the winner, for this price. */
   stolen?: { by: Side; price: number };
+  /** Mulligan: this side called it, so this sale was cancelled and he went straight back up. */
+  mulliganed?: { by: Side };
 }
 
 // The free transfer currently being shown. Once one side's roster fills up,
@@ -141,6 +145,8 @@ export interface DraftState {
   luxuryTax?: boolean;
   /** Steal (src/domain/modes/steal): steals left, the one on offer and the last one made. */
   steal?: StealState;
+  /** Mulligan (src/domain/modes/mulligan): mulligans left, the one on offer, players already redone. */
+  mulligan?: MulliganState;
   /** Bidding War (src/domain/modes/biddingWar): the open auction for the player up, null between players. */
   war?: WarState | null;
   /**
@@ -841,7 +847,84 @@ export function advanceAfterReveal(state: DraftState): DraftState {
     if (!state.humans.includes(thief)) return resolveSteal(state, offer, cpuWantsSteal(state, offer));
     return { ...state, phase: "stealing", pendingSide: thief, steal: { ...state.steal!, offer } };
   }
+  // Mulligan: the side that lost him may redo the sale. A CPU side decides now; a person gets the choice.
+  const redo = mulliganOfferAfter(state);
+  if (redo) {
+    const caller = otherSide(redo.from);
+    if (!state.humans.includes(caller)) return resolveMulligan(state, redo, cpuWantsMulligan(state, redo));
+    return { ...state, phase: "stealing", pendingSide: caller, mulligan: { ...state.mulligan!, offer: redo } };
+  }
   return drawNextPlayer(state);
+}
+
+/**
+ * Mulligan: the mulligan on offer for the player just won, or null (src/domain/modes/mulligan).
+ * The losing side must have bid on him, have a mulligan and money left, and he mustn't have been redone already.
+ */
+export function mulliganOfferAfter(state: DraftState): MulliganOffer | null {
+  const r = state.reveal;
+  const m = state.mulligan;
+  if (!m || state.phase !== "revealing" || !r || r.winner === null || r.tie || r.coinFlip) return null;
+  const caller = otherSide(r.winner);
+  const passed = caller === "user" ? r.userPassed : r.cpuPassed;
+  const money = caller === "user" ? state.userBudget : state.cpuBudget;
+  if (passed || m.left[caller] <= 0 || money <= 0 || m.used.includes(r.player.id)) return null;
+  return {
+    player: r.player,
+    from: r.winner,
+    paid: r.amountPaid,
+    first: { user: r.userPassed ? null : r.userBid, cpu: r.cpuPassed ? null : r.cpuBid },
+  };
+}
+
+/**
+ * Whether a CPU side calls its mulligan: on a player it bid on and still
+ * wants, who went cheaply enough that it would now outbid that price.
+ */
+export function cpuWantsMulligan(state: DraftState, offer: MulliganOffer): boolean {
+  const caller = otherSide(offer.from);
+  const view = { ...state, currentPlayer: offer.player, phase: "bidding" as const, mulligan: undefined };
+  const seen = caller === "cpu" ? view : flipPerspective(view);
+  const a = brainBid(seen, state.difficulty);
+  const money = caller === "user" ? state.userBudget : state.cpuBudget;
+  return !a.passed && a.amount > offer.paid && money > offer.paid;
+}
+
+function resolveMulligan(state: DraftState, offer: MulliganOffer, take: boolean): DraftState {
+  const caller = otherSide(offer.from);
+  const mulligan = { ...state.mulligan!, offer: null };
+  const base: DraftState = { ...state, phase: "revealing", pendingSide: null, mulligan };
+  if (!take) return drawNextPlayer(base);
+  // The sale's off: the winner gets him off their roster and their money back.
+  const fromRoster = offer.from === "user" ? state.userRoster : state.cpuRoster;
+  const was = fromRoster.find((e) => e?.player.id === offer.player.id) ?? null;
+  const refund = was?.paid ?? 0;
+  const left = reoptimizeRoster(
+    fromRoster.map((e) => (e?.player.id === offer.player.id ? null : e)),
+    rulesOf(state),
+  );
+  const history = state.history.map((h, i) =>
+    i === state.history.length - 1 && h.player.id === offer.player.id ? { ...h, mulliganed: { by: caller } } : h,
+  );
+  // And he goes straight back up, for both sides to bid on again.
+  return {
+    ...base,
+    ...(offer.from === "user"
+      ? { userRoster: left, userBudget: state.userBudget + refund }
+      : { cpuRoster: left, cpuBudget: state.cpuBudget + refund }),
+    history,
+    currentPlayer: offer.player,
+    phase: "bidding",
+    reveal: null,
+    pendingEntry: null,
+    placementOptions: null,
+    mulligan: {
+      left: { ...mulligan.left, [caller]: mulligan.left[caller] - 1 },
+      offer: null,
+      used: [...mulligan.used, offer.player.id],
+      last: { player: offer.player, by: caller, first: offer.first },
+    },
+  };
 }
 
 const otherSide = (side: Side): Side => (side === "user" ? "cpu" : "user");
@@ -867,10 +950,15 @@ export function cpuWantsSteal(state: DraftState, offer: StealOffer): boolean {
   return !a.passed && a.amount >= offer.price * STEAL_CPU_BAR;
 }
 
-/** The side on offer takes the player (or lets him go), and the draft moves on. */
+/**
+ * The side on offer takes the player (or lets him go), and the draft moves on.
+ * Mulligan: `take` calls the mulligan on offer instead (he goes straight back up).
+ */
 export function decideSteal(state: DraftState, side: Side, take: boolean): DraftState {
+  if (state.phase !== "stealing" || state.pendingSide !== side) return state;
+  if (state.mulligan?.offer) return resolveMulligan(state, state.mulligan.offer, take);
   const offer = state.steal?.offer;
-  if (state.phase !== "stealing" || !offer || state.pendingSide !== side) return state;
+  if (!offer) return state;
   return resolveSteal(state, offer, take);
 }
 
@@ -998,7 +1086,9 @@ export function flipPerspective(state: DraftState): DraftState {
     autoAward: state.autoAward ? { ...state.autoAward, side: side(state.autoAward.side) as Side } : null,
     history: state.history.map((h) => {
       const r = reveal(h);
-      return h.stolen ? { ...r, stolen: { ...h.stolen, by: side(h.stolen.by) as Side } } : r;
+      const stolen = h.stolen ? { stolen: { ...h.stolen, by: side(h.stolen.by) as Side } } : {};
+      const mulliganed = h.mulliganed ? { mulliganed: { by: side(h.mulliganed.by) as Side } } : {};
+      return { ...r, ...stolen, ...mulliganed };
     }),
     humans: state.humans.map((h) => side(h) as Side),
     ...(state.war
@@ -1021,6 +1111,28 @@ export function flipPerspective(state: DraftState): DraftState {
                   ...state.steal.last,
                   from: side(state.steal.last.from) as Side,
                   by: side(state.steal.last.by) as Side,
+                }
+              : null,
+          },
+        }
+      : {}),
+    ...(state.mulligan
+      ? {
+          mulligan: {
+            left: { user: state.mulligan.left.cpu, cpu: state.mulligan.left.user },
+            offer: state.mulligan.offer
+              ? {
+                  ...state.mulligan.offer,
+                  from: side(state.mulligan.offer.from) as Side,
+                  first: { user: state.mulligan.offer.first.cpu, cpu: state.mulligan.offer.first.user },
+                }
+              : null,
+            used: state.mulligan.used,
+            last: state.mulligan.last
+              ? {
+                  ...state.mulligan.last,
+                  by: side(state.mulligan.last.by) as Side,
+                  first: { user: state.mulligan.last.first.cpu, cpu: state.mulligan.last.first.user },
                 }
               : null,
           },

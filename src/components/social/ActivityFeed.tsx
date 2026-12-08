@@ -144,6 +144,7 @@ export default function ActivityFeed() {
         if (g.mode === "downhill") return "Downhill";
         if (g.mode === "one-man-show") return "One-Man Show";
         if (g.mode === "snake-draft") return "Snake Draft";
+        if (g.mode === "mulligan") return "Mulligan";
         return "Standard";
       }
 
