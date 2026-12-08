@@ -143,6 +143,7 @@ export default function ActivityFeed() {
         if (g.mode === "falling-price") return "Falling Price";
         if (g.mode === "downhill") return "Downhill";
         if (g.mode === "one-man-show") return "One-Man Show";
+        if (g.mode === "snake-draft") return "Snake Draft";
         return "Standard";
       }
 

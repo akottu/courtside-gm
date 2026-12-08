@@ -190,6 +190,9 @@ export function rebuildSavedGame(game: GameRecord): RebuiltGame {
     difficulty: "starter",
     rules,
     economyBudget,
+    // What the results screen shows differently: One-Man Show's ×2 star, Snake Draft's picks (no prices).
+    ...(game.mode === "one-man-show" ? { oneManShow: true } : {}),
+    ...(game.mode === "snake-draft" ? { snake: { order: [] } } : {}),
   };
 
   const log: SavedSeriesGame[] = Array.isArray(game.series_log) ? game.series_log : [];

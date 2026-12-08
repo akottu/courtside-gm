@@ -17,6 +17,8 @@ interface DraftHistoryProps {
   self?: string;
   /** Package Deal's pairs: a pair's row shows both players' ratings, not their average. */
   packages?: DraftState["packages"];
+  /** Snake Draft: picks, not bids (the side that picked him, no money). */
+  picks?: boolean;
 }
 
 function BidBadge({ amount, passed, dropped }: { amount?: number; passed?: boolean; dropped?: number }) {
@@ -36,6 +38,21 @@ function BidBadge({ amount, passed, dropped }: { amount?: number; passed?: boole
   return (
     <span className="rounded-full bg-brand-900/40 px-1.5 py-0.5 text-xs font-semibold text-brand-300">${amount}</span>
   );
+}
+
+/** Snake Draft: the side that picked him. */
+function PickBadge() {
+  return <span className="rounded-full bg-amber-400/15 px-1.5 py-0.5 text-xs font-semibold text-amber-300">Pick</span>;
+}
+
+/** Snake Draft's result column: whose pick he was. */
+function pickOutcome(entry: HistoryEntry, opp: string, self: string): { short: string; long: string; cls: string } {
+  const mine = entry.winner === "user";
+  return {
+    short: mine ? "✓" : "✗",
+    long: mine ? `✓ ${self === "You" ? "Yours" : `${self}'s`}` : `✗ ${opp}'s`,
+    cls: `font-semibold ${mine ? "text-green-400" : "text-red-400"}`,
+  };
 }
 
 function outcome(entry: HistoryEntry, opp: string, self: string): { short: string; long: string; cls: string } {
@@ -87,6 +104,7 @@ export default function DraftHistory({
   defaultOpen = false,
   newestFirst = false,
   packages,
+  picks = false,
 }: DraftHistoryProps) {
   const [open, setOpen] = useState(defaultOpen);
   const rows = newestFirst ? [...history].reverse() : history;
@@ -119,7 +137,7 @@ export default function DraftHistory({
           </div>
           <div className="flex flex-col gap-1.5">
             {rows.map((entry, i) => {
-              const o = outcome(entry, opponent, self);
+              const o = picks ? pickOutcome(entry, opponent, self) : outcome(entry, opponent, self);
               return (
                 <div
                   key={i}
@@ -149,16 +167,20 @@ export default function DraftHistory({
                   )}
                   <span className="truncate text-sm font-medium text-neutral-100">{entry.player.name}</span>
                   <span className="flex justify-center">
-                    {entry.autoAwarded ? (
+                    {entry.autoAwarded || (picks && entry.winner !== "user") ? (
                       <span className="text-xs text-neutral-600">–</span>
+                    ) : picks ? (
+                      <PickBadge />
                     ) : (
                       <BidBadge amount={entry.userBid} passed={entry.userPassed} dropped={entry.userDropped} />
                     )}
                   </span>
                   <span className="hidden text-center text-xs text-neutral-600 sm:block">vs</span>
                   <span className="flex justify-center">
-                    {entry.autoAwarded ? (
+                    {entry.autoAwarded || (picks && entry.winner !== "cpu") ? (
                       <span className="text-xs text-neutral-600">–</span>
+                    ) : picks ? (
+                      <PickBadge />
                     ) : (
                       <BidBadge amount={entry.cpuBid} passed={entry.cpuPassed} dropped={entry.cpuDropped} />
                     )}

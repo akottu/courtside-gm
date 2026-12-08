@@ -441,3 +441,16 @@ test("a roster with a null slot or a null series game throws (the page shows 'Ga
   assert.throws(() => rebuildSavedGame(baseRow({ user_roster: [null] })), TypeError);
   assert.throws(() => rebuildSavedGame(baseRow({ series_log: [null] })), TypeError);
 });
+
+test("a saved One-Man Show or Snake Draft game rebuilds marked as its mode, so its results show the star and the picks", () => {
+  const { record } = standardGame("rt-mode-flags");
+
+  const oneMan = rebuildSavedGame({ ...record, mode: "one-man-show" }).draft;
+  const snake = rebuildSavedGame({ ...record, mode: "snake-draft" }).draft;
+  const standard = rebuildSavedGame(record).draft;
+
+  assert.equal(oneMan.oneManShow, true);
+  assert.ok(snake.snake, "snake draft");
+  assert.equal(standard.oneManShow, undefined);
+  assert.equal(standard.snake, undefined);
+});

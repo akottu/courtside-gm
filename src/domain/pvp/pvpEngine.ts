@@ -222,7 +222,8 @@ const ZERO_BID: BidAction = { passed: false, amount: 0 };
 // themselves ($0 each; repeat ties go to the coin flip, so this ends).
 function playIdleRounds(state: DraftState): DraftState {
   let s = state;
-  for (let guard = 0; guard < 80 && s.userBudget <= 0 && s.cpuBudget <= 0; guard++) {
+  // Snake Draft has no money at all: every pick is still a choice.
+  for (let guard = 0; guard < 80 && !s.snake && s.userBudget <= 0 && s.cpuBudget <= 0; guard++) {
     if (s.phase === "bidding") s = settle(resolveRound(s, ZERO_BID, ZERO_BID));
     else if (s.phase === "nominating" && s.nomination) {
       const p = autoNomination(s);
@@ -240,10 +241,20 @@ export function nominatePatch(match: MatchRow, userId: string, playerId: number)
   const s = match.state;
   if (match.status !== "active" || !s || s.phase !== "nominating" || !s.nomination)
     throw new MatchRuleError("It's not time to nominate.");
-  if (s.nomination.next !== side) throw new MatchRuleError("It's the other GM's turn to nominate.");
+  if (s.nomination.next !== side)
+    throw new MatchRuleError(s.snake ? "It's the other GM's pick." : "It's the other GM's turn to nominate.");
   const next = nominate(s, side, playerId);
-  if (next === s) throw new MatchRuleError("That player can't be nominated right now.");
-  return { state: next };
+  if (next === s)
+    throw new MatchRuleError(s.snake ? "That player's not on the board." : "That player can't be nominated right now.");
+  return s.snake ? snakeStep(match, next) : { state: next };
+}
+
+/**
+ * Snake Draft: a nomination is the pick itself, so it's a whole move (the
+ * turn moves on, and the last pick plays the series).
+ */
+function snakeStep(match: MatchRow, next: DraftState): MatchPatch {
+  return withSeed(seedOf(match), () => ({ ...progressPatch(match, next), turn: match.turn + 1 }));
 }
 
 /** Out of time to nominate: the best player who can be goes up, for whoever's turn it was. */
@@ -252,7 +263,8 @@ export function autoNominatePatch(match: MatchRow): MatchPatch {
   if (!s || s.phase !== "nominating" || !s.nomination) throw new MatchRuleError("It's not time to nominate.");
   const p = autoNomination(s);
   if (!p) throw new MatchRuleError("Nobody left to nominate.");
-  return { state: nominate(s, s.nomination.next, p.id) };
+  const next = nominate(s, s.nomination.next, p.id);
+  return s.snake ? snakeStep(match, next) : { state: next };
 }
 
 /** Who a CPU or bot seat nominates, from its own side. */

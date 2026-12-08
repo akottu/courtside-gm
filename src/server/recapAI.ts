@@ -23,7 +23,8 @@ export function rosterLines(roster: RecapPlayer[]): string {
         penalty > 0
           ? ` — natural ${p.positions}, so playing ${p.positionAssigned} costs him ${penalty} (${p.effectiveRating} effective)`
           : "";
-      return `- ${p.positionAssigned}: ${p.name}, rated ${p.rating}, bought for $${p.paid}${outOfPosition}`;
+      const how = p.picked ? "taken with a pick (no money in this draft)" : `bought for $${p.paid}`;
+      return `- ${p.positionAssigned}: ${p.name}, rated ${p.rating}, ${how}${outOfPosition}`;
     })
     .join("\n");
 }

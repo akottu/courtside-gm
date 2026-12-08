@@ -36,6 +36,7 @@ export const POLL_MODES = [
   "falling-price",
   "downhill",
   "one-man-show",
+  "snake-draft",
 ] as const;
 export type PollMode = (typeof POLL_MODES)[number];
 
@@ -50,6 +51,7 @@ const ADDED: Partial<Record<PollMode, string>> = {
   steal: "2026-12-17",
   "bidding-war": "2026-12-17",
   "one-man-show": "2026-12-17",
+  "snake-draft": "2026-12-17",
 };
 
 export interface DailyPoll {

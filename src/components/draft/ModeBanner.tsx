@@ -1,6 +1,7 @@
 import type { DraftState } from "@/domain/draft/draft";
 import Icon from "@/components/ui/Icon";
 import type { GameModeId } from "@/domain/modes/modes";
+import { SNAKE_PICKS_EACH, SNAKE_POOL_SIZE } from "@/domain/modes/snakeDraft";
 
 /** What's different about this mode, over the draft. Standard and Full GM (its own panel) have none. */
 export default function ModeBanner({ modeId, draft }: { modeId: GameModeId; draft: DraftState }) {
@@ -17,6 +18,14 @@ export default function ModeBanner({ modeId, draft }: { modeId: GameModeId; draf
       <div className={`${box} border-amber-400/20 bg-amber-400/5 text-amber-200`}>
         <Icon name="my_location" /> You and the CPU take turns picking who goes up for bid. Unsold players wait until
         the rest have gone up.
+      </div>
+    );
+  }
+  if (modeId === "snake-draft") {
+    return (
+      <div className={`${box} border-amber-400/20 bg-amber-400/5 text-amber-200`}>
+        <Icon name="sync_alt" /> No money: take turns picking from the board, 1-2-2-2-2-1, {SNAKE_PICKS_EACH} each.{" "}
+        {SNAKE_POOL_SIZE - 2 * SNAKE_PICKS_EACH} are left over.
       </div>
     );
   }

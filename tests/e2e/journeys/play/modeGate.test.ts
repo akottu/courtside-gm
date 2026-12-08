@@ -47,6 +47,7 @@ const GATED: { path: string; id: string }[] = [
   { path: "/package-deal", id: "package-deal" },
   { path: "/downhill", id: "downhill" },
   { path: "/one-man-show", id: "one-man-show" },
+  { path: "/snake-draft", id: "snake-draft" },
 ];
 
 async function profileOf(id: string): Promise<{ coins: number; purchased_cosmetics: string[] }> {

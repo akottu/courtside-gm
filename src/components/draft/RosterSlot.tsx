@@ -1,3 +1,4 @@
+import NoteChip, { type PlayerNote } from "./NoteChip";
 import PlayerSilhouette from "@/components/ui/PlayerSilhouette";
 import TraitChip from "@/components/ui/TraitChip";
 import { penaltyForSlot } from "@/domain/draft/positionPenalty";
@@ -24,6 +25,10 @@ interface RosterSlotProps {
   /** Position penalty function for modes with their own slots. */
   slotPenalty?: (positions: string[], slotIndex: number) => number;
   onPlace?: (index: number) => void;
+  /** Hide the price (Snake Draft has no money). */
+  noPrice?: boolean;
+  /** A chip after the name (One-Man Show's ⭐ ×2 / ×0.5). */
+  note?: PlayerNote;
 }
 
 export default function RosterSlot({
@@ -37,6 +42,8 @@ export default function RosterSlot({
   category,
   slotLabel,
   slotPenalty: slotPenaltyFn = penaltyForSlot,
+  noPrice = false,
+  note,
   onPlace,
 }: RosterSlotProps) {
   const positionLabel = slotLabel ?? ROSTER_POSITIONS[index];
@@ -87,6 +94,7 @@ export default function RosterSlot({
         <div className="min-w-0 flex-1">
           <div className="flex min-w-0 items-center gap-1.5">
             <p className="truncate text-sm font-semibold text-white">{entry.player.name}</p>
+            {note && <NoteChip note={note} />}
             {badge && (
               <span
                 className={`shrink-0 rounded px-1 py-0.5 text-4xs font-bold leading-none ${
@@ -100,7 +108,7 @@ export default function RosterSlot({
           <div className="flex items-center justify-between gap-2">
             <p className="min-w-0 truncate text-xs text-neutral-400">{entry.player.positions.join("/")}</p>
             <div className="flex shrink-0 items-center gap-1.5">
-              <span className="w-7 text-right font-mono text-xs text-brand-400">${entry.paid}</span>
+              {!noPrice && <span className="w-7 text-right font-mono text-xs text-brand-400">${entry.paid}</span>}
               {showRating ? (
                 <>
                   <TierRating

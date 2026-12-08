@@ -61,6 +61,7 @@ import { pickRandomPool } from "@/domain/players/randomPool";
 import { random, withSeed } from "@/domain/rng";
 import { luxuryTaxes } from "@/domain/modes/luxuryTax";
 import { oneManAdjust } from "@/domain/modes/oneManShow";
+import { poolPlayersNeeded } from "@/domain/modes/poolNeeds";
 import { simulateSeries, teamStrength } from "@/domain/simulation/simulation";
 import type { Player } from "@/domain/types";
 
@@ -82,6 +83,7 @@ export const BOT_MODES = [
   "falling-price",
   "downhill",
   "one-man-show",
+  "snake-draft",
   "gauntlet",
   "playoff-run",
 ] as const;
@@ -98,6 +100,7 @@ const ARENA_BOT_MODES = [
   "falling-price",
   "downhill",
   "one-man-show",
+  "snake-draft",
 ] as const;
 type ArenaBotMode = (typeof ARENA_BOT_MODES)[number];
 const isArenaBotMode = (m: string): m is ArenaBotMode => (ARENA_BOT_MODES as readonly string[]).includes(m);
@@ -406,7 +409,7 @@ function playArenaBotGame(
   opponent: CpuDifficulty,
   pool?: string,
 ): BotGameRow | null {
-  const poolId = pool ?? (mode === "package-deal" ? pickRandomPool(12) : pickRandomPool(10));
+  const poolId = pool ?? pickRandomPool(poolPlayersNeeded(mode));
   let d = duelDraft(
     mode,
     normalizeDifficulty(botSkill) as CpuTier,

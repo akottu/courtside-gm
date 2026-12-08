@@ -3,7 +3,7 @@ import { luxuryView } from "@/domain/modes/luxuryTax";
 import type { WarState } from "@/domain/modes/biddingWar";
 import { STEAL_CPU_BAR, stealPrice, type StealOffer, type StealState } from "@/domain/modes/steal";
 import { drawFromPool } from "@/domain/players/categories";
-import { brainBid, brainHints, brainNomination, luxuryReachOf } from "@/domain/cpu/cpuBrain";
+import { brainBid, brainHints, brainNomination, brainSnakePick, luxuryReachOf } from "@/domain/cpu/cpuBrain";
 import { isMysteryDraft, withHints, type MysteryHints } from "@/domain/cpu/mysteryBrain";
 import type { CpuDifficulty } from "@/domain/cpu/cpu";
 import { getDraftRules, type DraftRules, type DraftRulesId } from "./draftRules";
@@ -117,6 +117,12 @@ export interface DraftState {
    * everyone else left has been.
    */
   nomination?: { next: Side; by: Side | null; hold: number[] };
+  /**
+   * Snake Draft (src/domain/modes/snakeDraft): no bidding. Each turn's side
+   * picks a player and he's theirs; `order` is every pick's side in turn.
+   * Built on the nomination turns: a nomination is the pick.
+   */
+  snake?: { order: Side[] };
   /**
    * Sunk Cost: an all-pay auction. A bid you lose is still spent. A tie
    * refunds both (the player goes to the back); a second tie is a coin
@@ -653,7 +659,7 @@ function drawNextPlayer(state: DraftState): DraftState {
     return finishDraft(state);
   }
 
-  if (userOpen === 0 || cpuOpen === 0) {
+  if ((userOpen === 0 || cpuOpen === 0) && !state.snake) {
     // One roster just filled up. The pool always has exactly enough players
     // for both 5-man rosters, so whatever's left in the queue is exactly
     // enough to fill the other side's remaining slots — hand them over for
@@ -678,7 +684,12 @@ function drawNextPlayer(state: DraftState): DraftState {
       pendingEntry: null,
       placementOptions: null,
       autoAward: null,
-      nomination: { ...state.nomination, next: nominatorAfter(state, state.nomination.next), by: null, hold },
+      nomination: {
+        ...state.nomination,
+        next: state.snake ? snakeTurn(state) : nominatorAfter(state, state.nomination.next),
+        by: null,
+        hold,
+      },
     };
   }
 
@@ -737,11 +748,52 @@ export function nominatable(state: DraftState): Player[] {
   return fresh.length > 0 ? fresh : state.queue;
 }
 
-/** `side` puts a player up for bid; the other side nominates next time. */
+/** Snake Draft: whose pick is next (the order's next turn; once a side is full, the other's). */
+function snakeTurn(state: DraftState): Side {
+  const made = state.history.filter((h) => !h.autoAwarded).length;
+  const next = state.snake?.order[made];
+  if (next && openSlots(next === "user" ? state.userRoster : state.cpuRoster) > 0) return next;
+  return openSlots(state.userRoster) > 0 ? "user" : "cpu";
+}
+
+/** Snake Draft: `side` takes `player` for nothing, and the next pick is called for. */
+function snakePick(state: DraftState, side: Side, player: Player): DraftState {
+  const roster = [...(side === "user" ? state.userRoster : state.cpuRoster)];
+  const slot = bestSlotForPosition(player.positions, roster, rulesOf(state));
+  if (slot < 0) return state;
+  const other = (s: Side) =>
+    s === side ? {} : s === "user" ? { userPassed: true as const } : { cpuPassed: true as const };
+  roster[slot] = { player, paid: 0, userBid: 0, cpuBid: 0, picked: true, ...other("user"), ...other("cpu") };
+  const reveal: RevealInfo = {
+    player,
+    userBid: 0,
+    cpuBid: 0,
+    userPassed: side !== "user",
+    cpuPassed: side !== "cpu",
+    winner: side,
+    amountPaid: 0,
+    tie: false,
+    coinFlip: false,
+  };
+  return drawNextPlayer({
+    ...state,
+    queue: state.queue.filter((p) => p.id !== player.id),
+    ...(side === "user" ? { userRoster: roster } : { cpuRoster: roster }),
+    currentPlayer: player,
+    reveal,
+    history: [...state.history, { ...reveal, round: state.history.length + 1, autoAwarded: false }],
+  });
+}
+
+/**
+ * `side` puts a player up for bid; the other side nominates next time.
+ * Snake Draft: the pick is made there and then (he's `side`'s for nothing).
+ */
 export function nominate(state: DraftState, side: Side, playerId: number): DraftState {
   if (state.phase !== "nominating" || !state.nomination || state.nomination.next !== side) return state;
   const player = nominatable(state).find((p) => p.id === playerId);
   if (!player) return state;
+  if (state.snake) return snakePick(state, side, player);
   return {
     ...state,
     currentPlayer: player,
@@ -760,7 +812,7 @@ export function cpuNominationFor(
   state: DraftState,
   difficulty: CpuDifficulty | undefined = state.difficulty,
 ): Player | null {
-  return brainNomination(state, difficulty);
+  return state.snake ? brainSnakePick(state, difficulty) : brainNomination(state, difficulty);
 }
 
 /** Out of time to nominate: the best-rated player who can be. */
@@ -981,5 +1033,6 @@ export function flipPerspective(state: DraftState): DraftState {
           nomination: { ...state.nomination, next: side(state.nomination.next) as Side, by: side(state.nomination.by) },
         }
       : {}),
+    ...(state.snake ? { snake: { order: state.snake.order.map((s) => side(s) as Side) } } : {}),
   };
 }

@@ -6,6 +6,7 @@
 import { SERIES_GAMES } from "@/domain/simulation/simulation";
 import { ROSTER_SIZE, STARTING_BUDGET } from "@/domain/types";
 import { KIND_COLORS, LIVE_ONLY_MODES, RATING_BOARDS, type GameModeId, type GroupLobbyMode } from "./modes";
+import { SNAKE_PICKS_EACH, SNAKE_POOL_SIZE } from "./snakeDraft";
 
 export interface ModeInfo {
   /** Matches games.mode as written by saveModeGame. */
@@ -286,6 +287,15 @@ const ENTRIES: Omit<ModeInfo, "color">[] = [
     emoji: "🎤",
     href: "/one-man-show",
     tagline: "Your best player counts double · the other four count half",
+    kind: "1v1",
+    plays: EVERYWHERE,
+  },
+  {
+    id: "snake-draft",
+    name: "Snake Draft",
+    emoji: "🐍",
+    href: "/snake-draft",
+    tagline: `No money · take turns picking · ${SNAKE_PICKS_EACH} each from ${SNAKE_POOL_SIZE}`,
     kind: "1v1",
     plays: EVERYWHERE,
   },

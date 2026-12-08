@@ -88,3 +88,16 @@ test("a series the other side won reads just as cleanly", () => {
 });
 
 // Invalid input doesn't apply: the series always comes from simulateSeries for the same two rosters.
+
+test("a Snake Draft recap never talks prices: picked players are nobody's bargain", () => {
+  // Every player free (so stars under the bargain line), once bought and once picked.
+  const free = (r: Roster): Roster => r.map((e) => e && { ...e, paid: 0 });
+  const picked = (r: Roster): Roster => r.map((e) => e && { ...e, paid: 0, picked: true as const });
+  const price = /\$\d/;
+  let bought = 0;
+  for (const c of CASES) {
+    if (price.test(generateSeriesNarrative(c.series, free(c.a), free(c.b)))) bought++;
+    assert.doesNotMatch(generateSeriesNarrative(c.series, picked(c.a), picked(c.b)), price);
+  }
+  assert.ok(bought > 0, "bought for $0, some stars read as bargains");
+});

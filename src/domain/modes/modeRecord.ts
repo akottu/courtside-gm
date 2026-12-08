@@ -29,6 +29,7 @@ export const SAVED_GAME_MODES = [
   "falling-price",
   "downhill",
   "one-man-show",
+  "snake-draft",
   "cinderella",
   "survivor",
 ] as const;

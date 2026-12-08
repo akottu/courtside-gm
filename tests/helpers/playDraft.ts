@@ -36,6 +36,8 @@ export interface PlayedGame {
   placements: number;
   grabs: number;
   nominations: number;
+  /** Snake Draft: players picked. */
+  picks: number;
   hints: number;
   sealedListLockedIn: boolean;
   /** Steal: players taken off the CPU. */
@@ -65,6 +67,8 @@ export async function playToResult(jp: JourneyPage, label: string): Promise<Play
   const placeButton = page.getByRole("button", { name: /^Place here/ }).first();
   const grabButton = page.getByRole("button", { name: /^Grab him for \$\d+$/ });
   const nominationHelp = page.getByText("Pick who goes up for bid next", { exact: false });
+  const snakeHelp = page.getByText(/^Tap a player and he.s yours/);
+  const snakeBoard = page.getByRole("group", { name: "Players on the board" });
   const lockIn = page.getByRole("button", { name: "Lock in my list" });
   const skip = page.getByRole("button", { name: "Skip to the result" });
   const positionHint = page.getByRole("button", { name: /^position/i });
@@ -80,6 +84,7 @@ export async function playToResult(jp: JourneyPage, label: string): Promise<Play
     placements: 0,
     grabs: 0,
     nominations: 0,
+    picks: 0,
     hints: 0,
     sealedListLockedIn: false,
     steals: 0,
@@ -92,6 +97,7 @@ export async function playToResult(jp: JourneyPage, label: string): Promise<Play
     .or(placeButton)
     .or(grabButton)
     .or(nominationHelp)
+    .or(snakeHelp)
     .or(lockIn)
     .or(skip)
     .or(stealButton)
@@ -146,6 +152,19 @@ export async function playToResult(jp: JourneyPage, label: string): Promise<Play
       await picker.getByRole("button").first().click();
       await nominationHelp.waitFor({ state: "hidden", timeout: 10_000 });
       played.nominations++;
+      continue;
+    }
+
+    if (await visible(snakeHelp)) {
+      // Snake Draft: take the best player on the board (listed best first), then wait for him to leave it.
+      const options = snakeBoard.getByRole("button");
+      const before = await options.count();
+      await options.first().click();
+      const until = Date.now() + 10_000;
+      while (Date.now() < until && (await options.count()) >= before && (await visible(snakeHelp))) {
+        await page.waitForTimeout(100);
+      }
+      played.picks++;
       continue;
     }
 

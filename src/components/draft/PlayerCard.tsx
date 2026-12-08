@@ -1,3 +1,4 @@
+import NoteChip, { type PlayerNote } from "./NoteChip";
 import PlayerSilhouette from "@/components/ui/PlayerSilhouette";
 import { IconText } from "@/components/ui/Icon";
 import TraitChip, { TraitNote } from "@/components/ui/TraitChip";
@@ -28,7 +29,7 @@ interface PlayerCardProps {
   /** Chemistry bonus this player receives (e.g. 1, 2). */
   chemistryBonus?: number;
   /** A small chip after the name on result rows (Full GM's ×2 star, ×0.8 bench…). */
-  note?: { text: string; tone: "star" | "costar" | "plain" | "dim" };
+  note?: PlayerNote;
   size?: "lg" | "md" | "row";
   className?: string;
 }
@@ -83,21 +84,7 @@ export default function PlayerCard({
         <div className="min-w-0 flex-1">
           <div className="flex min-w-0 items-center gap-1.5">
             <p className="truncate text-[13px] font-bold leading-tight text-white">{player.name}</p>
-            {note && (
-              <span
-                className={`shrink-0 rounded px-1 py-px font-mono text-4xs font-bold leading-none ${
-                  note.tone === "star"
-                    ? "bg-brand-400/20 text-brand-300"
-                    : note.tone === "costar"
-                      ? "bg-brand-400/10 text-brand-400/90"
-                      : note.tone === "plain"
-                        ? "bg-neutral-700/60 text-neutral-300"
-                        : "bg-neutral-800 text-neutral-500"
-                }`}
-              >
-                <IconText text={note.text} />
-              </span>
-            )}
+            {note && <NoteChip note={note} />}
           </div>
           <p className="truncate text-3xs leading-tight text-neutral-500">
             {player.positions.join("/")} &middot; {eraLabel(player)}

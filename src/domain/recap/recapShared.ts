@@ -13,6 +13,8 @@ export interface RecapPlayer {
   rating: number;
   effectiveRating: number;
   paid: number;
+  /** Snake Draft: taken with a pick, so there's no price to talk about. */
+  picked?: boolean;
 }
 
 export type RecapFormat = "standard" | "blacktop" | "full-gm";
@@ -43,6 +45,7 @@ export function recapPlayers(roster: Roster): RecapPlayer[] {
             rating: entry.player.rating,
             effectiveRating: Math.max(0, entry.player.rating - rules.penalty(entry.player.positions, slotIndex)),
             paid: entry.paid,
+            ...(entry.picked ? { picked: true } : {}),
           },
         ]
       : [],
