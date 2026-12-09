@@ -140,6 +140,24 @@ export function playersByIds(poolId: string, ids: readonly number[]): Player[] {
 /**
  * Get the raw pool entries (before dedup) — useful when you need multi-version data.
  */
+/**
+ * Every version a pool has of every player ("2023 Jokic" and "2025 Jokic" are
+ * two rows), best first, then the earlier season, then by name. A draft deals
+ * one version of each player; this lists them all. The Legends meta-pool deals
+ * each player's first entry across its pools, so it lists just that one.
+ */
+export function poolVersions(poolId: string): Player[] {
+  const players = poolId === "legends" ? getPool(poolId) : poolEntries(poolId).map(poolEntryToPlayer);
+  return players.sort(
+    (a, b) => b.rating - a.rating || (a.season ?? 0) - (b.season ?? 0) || a.name.localeCompare(b.name),
+  );
+}
+
+/** How many different players a list holds (a player's versions share his id). */
+export function playerCount(players: Pick<Player, "id">[]): number {
+  return new Set(players.map((p) => p.id)).size;
+}
+
 export function getPoolEntries(poolId: string): PoolEntry[] {
   return poolEntries(poolId);
 }

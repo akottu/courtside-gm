@@ -17,14 +17,13 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: { params: { id: string } }): Metadata {
   const pool = poolPage(params.id);
   if (!pool) return {};
-  const top = pool.players
+  const top = Array.from(new Set(pool.players.map((p) => p.name)))
     .slice(0, 3)
-    .map((p) => p.name)
     .join(", ");
   return pageMeta({
     path: `/pools/${pool.id}`,
     title: `${pool.name} NBA Draft Game`,
-    description: `Draft from the ${pool.name} pool: ${pool.players.length} NBA players including ${top}. Blind-bid $25 on a starting five, then play a best-of-7. Free, in your browser.`,
+    description: `Draft from the ${pool.name} pool: ${pool.playerCount} NBA players including ${top}. Blind-bid $25 on a starting five, then play a best-of-7. Free, in your browser.`,
   });
 }
 
@@ -56,7 +55,7 @@ export default function PoolDetailPage({ params }: { params: { id: string } }) {
           {pool.name} NBA Draft
         </h1>
         <p className="text-[15px] leading-relaxed text-neutral-300">
-          {pool.description} {pool.players.length} players. Each draft deals ten of them: you and your opponent get $25
+          {pool.description} {pool.playerCount} players. Each draft deals ten of them: you and your opponent get $25
           each to blind-bid on a starting five, then your teams play a simulated best-of-7 series.
         </p>
       </header>
@@ -70,7 +69,10 @@ export default function PoolDetailPage({ params }: { params: { id: string } }) {
 
       <section aria-labelledby="players-h" className="flex flex-col gap-2">
         <h2 id="players-h" className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">
-          {pool.players.length > LIST ? `Top ${LIST} of ${pool.players.length} players` : "Players"} · by rating
+          {pool.players.length > LIST
+            ? `Top ${LIST} of ${pool.players.length} ${pool.players.length > pool.playerCount ? "seasons" : "players"}`
+            : "Players"}{" "}
+          · by rating
         </h2>
         <div className="overflow-x-auto rounded-xl border border-neutral-800">
           <table className="w-full min-w-[480px] text-left text-sm">
@@ -85,7 +87,7 @@ export default function PoolDetailPage({ params }: { params: { id: string } }) {
             </thead>
             <tbody>
               {shown.map((p) => (
-                <tr key={p.id} className="border-t border-neutral-800/70">
+                <tr key={`${p.id}-${p.season ?? ""}`} className="border-t border-neutral-800/70">
                   <td className="px-3 py-2 font-semibold text-white">{p.name}</td>
                   <td className="px-3 py-2 text-right font-mono font-bold">
                     <TierRating rating={p.rating} />
@@ -100,6 +102,8 @@ export default function PoolDetailPage({ params }: { params: { id: string } }) {
         </div>
         <p className="text-xs text-neutral-500">
           Ratings are Courtside GM&apos;s own, 0–99, for drafting in this pool.
+          {pool.players.length > pool.playerCount &&
+            " Some players are here in more than one season; each draft deals one of them."}
         </p>
       </section>
 
