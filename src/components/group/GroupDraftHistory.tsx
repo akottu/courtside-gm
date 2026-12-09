@@ -3,13 +3,18 @@
 import { useState } from "react";
 import Icon, { IconText } from "@/components/ui/Icon";
 import TierRating from "@/components/ui/TierRating";
-import type { GroupState } from "@/domain/pvp/groupDraft";
+import type { GroupHistoryEntry, GroupState } from "@/domain/pvp/groupDraft";
+import { teamSeats } from "@/domain/pvp/tagTeam";
 
 // Columns: # · rating · player · your bid · who won it, for how much.
 const GRID =
   "grid grid-cols-[1.5rem_1.75rem_minmax(0,1fr)_3rem_7rem] items-center gap-1.5 sm:grid-cols-[1.75rem_2rem_minmax(0,1fr)_3.5rem_9rem] sm:gap-2";
 
-/** Every player settled so far in a round-by-round group draft, latest first. */
+/**
+ * Every player settled so far in a round-by-round group draft, latest first.
+ * In a team draft (Tag Team) each player also shows what each GM on each team
+ * put in, and the team's total.
+ */
 export default function GroupDraftHistory({ state, me }: { state: GroupState; me: number }) {
   const [open, setOpen] = useState(false);
   if (state.history.length === 0) return null;
@@ -20,7 +25,9 @@ export default function GroupDraftHistory({ state, me }: { state: GroupState; me
     teams
       ? mineWon(winner)
         ? "Your team"
-        : `Team ${teams[winner] + 1}`
+        : me >= 0
+          ? "Their team"
+          : `Team ${teams[winner] + 1}`
       : winner === me
         ? "You"
         : state.seats[winner].name;
@@ -79,12 +86,45 @@ export default function GroupDraftHistory({ state, me }: { state: GroupState; me
                       }
                     />
                   </span>
+                  {teams && h.how !== "free" && <TeamBids state={state} me={me} h={h} />}
                 </div>
               );
             })}
           </div>
         </div>
       )}
+    </div>
+  );
+}
+
+/** Under a player in a team draft: each team's bids, one line a team, yours first. */
+function TeamBids({ state, me, h }: { state: GroupState; me: number; h: GroupHistoryEntry }) {
+  const teams = state.teams!;
+  const myTeam = me >= 0 ? teams[me] : 0;
+  const order = [myTeam, 1 - myTeam];
+  const seatName = (seat: number) => (seat === me ? "You" : state.seats[seat].name);
+  return (
+    <div className="col-span-full mt-1 flex flex-col gap-0.5 border-t border-neutral-800/60 pt-1.5 pl-8 text-2xs sm:pl-10">
+      {order.map((team) => {
+        const bids = teamSeats(state, team).map((seat) => ({ seat, b: h.bids.find((x) => x.seat === seat) }));
+        const total = bids.reduce((sum, { b }) => sum + (b && !b.passed ? b.amount : 0), 0);
+        const label = me >= 0 ? (team === myTeam ? "Your team" : "Their team") : `Team ${team + 1}`;
+        return (
+          <p key={team} className="flex flex-wrap items-baseline gap-x-2 text-neutral-400">
+            <span
+              className={`w-24 shrink-0 font-bold ${team === myTeam && me >= 0 ? "text-brand-400" : "text-neutral-300"}`}
+            >
+              {label} <span className="font-mono">${total}</span>
+            </span>
+            {bids.map(({ seat, b }) => (
+              <span key={seat} className="whitespace-nowrap">
+                {seatName(seat)}{" "}
+                <span className="font-mono text-neutral-200">{!b ? "–" : b.passed ? "pass" : `$${b.amount}`}</span>
+              </span>
+            ))}
+          </p>
+        );
+      })}
     </div>
   );
 }

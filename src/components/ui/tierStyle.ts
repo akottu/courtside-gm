@@ -35,3 +35,17 @@ export function tierBorder(rating: number, fill: string, shine = false): { class
     },
   };
 }
+
+/**
+ * The same metal as tierBorder, as a ring on its own layer (a `tier-ring`
+ * span inside the card, which must be `relative`): it needs no fill behind
+ * it, so the card can be see-through (on a court, CourtFloor's `on-court`).
+ */
+export function tierRing(rating: number, shine = false): { className: string; style: CSSProperties } {
+  const tier = getTier(rating);
+  const moving = shine && tier.shine;
+  return {
+    className: `tier-ring${moving ? " tier-shine" : ""}`,
+    style: { backgroundImage: `${moving ? SHEEN : NO_SHEEN}, ${tierGradient(tier)}` },
+  };
+}

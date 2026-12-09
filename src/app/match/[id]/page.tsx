@@ -11,6 +11,7 @@ import BotWait from "@/components/play/BotWait";
 import { FullGmDraftPanel, FullGmFrontOffice } from "@/components/draft/FullGmPanels";
 import NominationPicker, { NominatedBy, NominationWaiting } from "@/components/draft/NominationPicker";
 import { isBot } from "@/domain/pvp/bots";
+import { ROSTER_SIZE } from "@/domain/types";
 import { XFactorProvider } from "@/components/ui/TraitChip";
 import { useRouter } from "next/navigation";
 import BidInput from "@/components/draft/BidInput";
@@ -466,6 +467,33 @@ function MatchPageInner({ params }: { params: { id: string } }) {
   // Downhill: no bid above the last one you won with.
   const bidCap = s.downhill ? Math.min(s.userBudget, downhillCap(s, "user")) : s.userBudget;
 
+  // Each side's roster slots: the first five on the court, the rest (Full GM's bench) under it.
+  const mySlots = s.userRoster.map((entry, i) => (
+    <RosterSlot
+      key={i}
+      entry={entry}
+      index={i}
+      slotLabel={slotLabelOf(i)}
+      slotPenalty={rules.penalty}
+      placeable={Boolean(myPlacement) && (s.placementOptions?.includes(i) ?? false) && !busy}
+      penalty={penaltyMode && s.pendingEntry ? rules.penalty(s.pendingEntry.player.positions, i) : undefined}
+      onPlace={(slot) => void act({ op: "place", id: match.id, slot })}
+      noPrice={!!s.snake || !!s.cut}
+      note={s.oneManShow ? oneManNote(s.userRoster, i) : s.market ? marketNote(s, "user", i) : undefined}
+    />
+  ));
+  const oppSlots = s.cpuRoster.map((entry, i) => (
+    <RosterSlot
+      key={i}
+      entry={entry}
+      index={i}
+      slotLabel={slotLabelOf(i)}
+      slotPenalty={rules.penalty}
+      noPrice={!!s.snake || !!s.cut}
+      note={s.oneManShow ? oneManNote(s.cpuRoster, i) : s.market ? marketNote(s, "cpu", i) : undefined}
+    />
+  ));
+
   return (
     <XFactorProvider value={match.state?.xfactor}>
       <main className="mx-auto flex min-h-screen max-w-4xl flex-col">
@@ -535,23 +563,13 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                   {filledCount(s.userRoster)}/{s.userRoster.length}
                 </span>
               </h2>
-              <CourtFloor court={myStyle?.court} initials={courtInitials(displayName)} className="flex flex-col gap-2">
-                {s.userRoster.map((entry, i) => (
-                  <RosterSlot
-                    key={i}
-                    entry={entry}
-                    index={i}
-                    slotLabel={slotLabelOf(i)}
-                    slotPenalty={rules.penalty}
-                    placeable={Boolean(myPlacement) && (s.placementOptions?.includes(i) ?? false) && !busy}
-                    penalty={
-                      penaltyMode && s.pendingEntry ? rules.penalty(s.pendingEntry.player.positions, i) : undefined
-                    }
-                    onPlace={(slot) => void act({ op: "place", id: match.id, slot })}
-                    noPrice={!!s.snake || !!s.cut}
-                    note={s.oneManShow ? oneManNote(s.userRoster, i) : s.market ? marketNote(s, "user", i) : undefined}
-                  />
-                ))}
+              <CourtFloor
+                court={myStyle?.court}
+                initials={courtInitials(displayName)}
+                className="flex flex-col gap-2"
+                bench={mySlots.length > ROSTER_SIZE ? mySlots.slice(ROSTER_SIZE) : undefined}
+              >
+                {mySlots.slice(0, ROSTER_SIZE)}
               </CourtFloor>
             </div>
 
@@ -1013,18 +1031,13 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                   {filledCount(s.cpuRoster)}/{s.cpuRoster.length}
                 </span>
               </h2>
-              <CourtFloor court={oppStyle?.court} initials={courtInitials(opp)} className="flex flex-col gap-2">
-                {s.cpuRoster.map((entry, i) => (
-                  <RosterSlot
-                    key={i}
-                    entry={entry}
-                    index={i}
-                    slotLabel={slotLabelOf(i)}
-                    slotPenalty={rules.penalty}
-                    noPrice={!!s.snake || !!s.cut}
-                    note={s.oneManShow ? oneManNote(s.cpuRoster, i) : s.market ? marketNote(s, "cpu", i) : undefined}
-                  />
-                ))}
+              <CourtFloor
+                court={oppStyle?.court}
+                initials={courtInitials(opp)}
+                className="flex flex-col gap-2"
+                bench={oppSlots.length > ROSTER_SIZE ? oppSlots.slice(ROSTER_SIZE) : undefined}
+              >
+                {oppSlots.slice(0, ROSTER_SIZE)}
               </CourtFloor>
             </div>
           </div>

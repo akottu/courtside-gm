@@ -18,6 +18,7 @@ import { rulesOf, type DraftState } from "@/domain/draft/draft";
 import { designateStars, gmImpact } from "@/domain/modes/fullGm";
 import type { SeriesResult as SimSeries } from "@/domain/simulation/simulation";
 import type { RosterEntry, Side } from "@/domain/types";
+import { ROSTER_SIZE } from "@/domain/types";
 import CourtFloor, { courtInitials } from "@/components/ui/CourtFloor";
 import { useMyStyle } from "@/hooks/AchievementsContext";
 import { useAuth } from "@/hooks/AuthContext";
@@ -68,6 +69,8 @@ interface ModeResultsProps {
   savedRecap?: { text: string; source: RecapSource | null } | null;
   /** The user's squad heading; "Your Squad" unless viewing someone else's game. */
   userLabel?: string;
+  /** The opponent's lineup heading; "<opponent> Squad" when left out. */
+  opponentLabel?: string;
   /** The user's name in Draft History ("You" unless viewing someone else's game). */
   selfName?: string;
   /** Replaces the two-sided Draft History (Playoff Run's 8-GM table). */
@@ -115,6 +118,7 @@ export default function ModeResults({
   opponentDrafted = true,
   savedRecap,
   userLabel = "Your Squad",
+  opponentLabel,
   selfName = "You",
   historyView,
   courts,
@@ -179,14 +183,41 @@ export default function ModeResults({
     const chem = chemistryBonuses(roster, draft.category);
     const base = baseRating(roster);
     const final = mine ? userStrength : cpuStrength;
+    // The first five on the court; the rest (Full GM's bench) on the bench under it.
+    const rows = roster.map((entry, i) =>
+      entry ? (
+        <PlayerCard
+          key={i}
+          player={entry.player}
+          showRating
+          // Snake Draft has no money, so no prices.
+          yourBid={(mine || opponentDrafted) && !noMoney ? entry.paid : undefined}
+          opponentBid={(mine || opponentDrafted) && !noMoney ? entry.cpuBid : undefined}
+          autoAssigned={entry.auto}
+          youPassed={noMoney ? undefined : entry.userPassed}
+          opponentPassed={noMoney ? undefined : entry.cpuPassed}
+          slotIndex={i}
+          positionLabel={positionLabel ? positionLabel(side, i, rules.slotLabels[i]) : rules.slotLabels[i]}
+          penalty={rules.penalty(entry.player.positions, i)}
+          chemistryBonus={chem[i] || undefined}
+          note={noteFor?.(side, i)}
+          size="row"
+        />
+      ) : null,
+    );
     return (
-      <div className="min-w-0 rounded-[18px] border border-neutral-800 bg-surface p-3 sm:p-4">
+      <CourtFloor
+        court={courtOf(side)}
+        initials={courtInitials(courtName(side))}
+        frame="min-w-0 rounded-[18px] border border-neutral-800 bg-surface p-3 sm:p-4"
+        bench={rows.length > ROSTER_SIZE ? rows.slice(ROSTER_SIZE) : undefined}
+      >
         {/* One fixed height, so the side whose score changed ("70.2 → 71.6") is no taller than the other. */}
         <h3 className="mb-2.5 flex h-8 items-center justify-between gap-2 px-1">
           <span
             className={`text-xs font-bold uppercase tracking-[0.16em] ${mine ? "text-brand-400" : "text-neutral-400"}`}
           >
-            {mine ? userLabel : `${opponent} Squad`}
+            {mine ? userLabel : (opponentLabel ?? `${opponent} Squad`)}
           </span>
           <span className="font-mono text-sm text-neutral-400">
             {base.toFixed(1)}
@@ -201,28 +232,8 @@ export default function ModeResults({
             )}
           </span>
         </h3>
-        <CourtFloor court={courtOf(side)} initials={courtInitials(courtName(side))} className="flex flex-col gap-1.5">
-          {roster.map((entry, i) =>
-            entry ? (
-              <PlayerCard
-                key={i}
-                player={entry.player}
-                showRating
-                // Snake Draft has no money, so no prices.
-                yourBid={(mine || opponentDrafted) && !noMoney ? entry.paid : undefined}
-                opponentBid={(mine || opponentDrafted) && !noMoney ? entry.cpuBid : undefined}
-                autoAssigned={entry.auto}
-                youPassed={noMoney ? undefined : entry.userPassed}
-                opponentPassed={noMoney ? undefined : entry.cpuPassed}
-                slotIndex={i}
-                positionLabel={positionLabel ? positionLabel(side, i, rules.slotLabels[i]) : rules.slotLabels[i]}
-                penalty={rules.penalty(entry.player.positions, i)}
-                chemistryBonus={chem[i] || undefined}
-                note={noteFor?.(side, i)}
-                size="row"
-              />
-            ) : null,
-          )}
+        <div className="flex flex-col gap-1.5">
+          {rows.slice(0, ROSTER_SIZE)}
           {benched?.[side] && (
             <div className="mt-1 opacity-60">
               <PlayerCard
@@ -234,8 +245,8 @@ export default function ModeResults({
               />
             </div>
           )}
-        </CourtFloor>
-      </div>
+        </div>
+      </CourtFloor>
     );
   };
 

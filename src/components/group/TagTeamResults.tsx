@@ -15,8 +15,10 @@ import type { GameOrigin } from "@/hooks/gameOrigin";
 import GroupDraftHistory from "./GroupDraftHistory";
 
 /**
- * Tag Team's result, as a 1v1's: your team's roster against theirs, the one
- * best-of-7 between them, and what each GM put in on each player.
+ * Tag Team's result, as a 1v1's: your team's roster against theirs ("Your
+ * Team" and "Their Team"; the GMs are named in the title) and the one
+ * best-of-7 between them. What each GM put in on each player is in the draft
+ * history, not on the lineups.
  */
 export default function TagTeamResults({
   state,
@@ -79,30 +81,17 @@ export default function TagTeamResults({
     pendingSide: null,
     difficulty: "starter",
   };
-  /** "You $6 + CPU 1 $4" under a player: who on the team paid what for him. */
-  const chippedIn = (team: number, slot: number) => {
-    const entry = teamRoster(state, team)[slot];
-    if (!entry) return undefined;
-    const h = state.history.find((x) => x.player.id === entry.player.id && x.how !== "requeued");
-    if (!h || h.how === "free") return { text: "free", tone: "dim" as const };
-    const parts = teamSeats(state, team)
-      .map((seat) => ({ seat, b: h.bids.find((x) => x.seat === seat) }))
-      .filter(({ b }) => b && !b.passed && b.amount > 0)
-      .map(({ seat, b }) => `${name(seat)} $${b!.amount}`);
-    return { text: parts.join(" + ") || "$0 (tie list)", tone: "plain" as const };
-  };
-
   return (
     <ModeResults
       draft={draft}
       series={series}
-      opponent={gms(theirs)}
+      opponent="Their Team"
       userLabel="Your Team"
+      opponentLabel="Their Team"
       seriesTitle={`Tag Team · ${gms(mine)} vs ${gms(theirs)}`}
       userStrength={strength(myRoster)}
       cpuStrength={strength(theirRoster)}
       resultText={`${won ? "YOUR TEAM WINS" : "YOUR TEAM LOSES"} ${Math.max(series.userWins, series.cpuWins)}-${Math.min(series.userWins, series.cpuWins)}`}
-      rowNote={(side, slot) => chippedIn(side === "user" ? mine : theirs, slot)}
       opponentDrafted
       historyView={<GroupDraftHistory state={state} me={me} />}
       status={
