@@ -8,7 +8,9 @@ import { useCopyToClipboard } from "@/hooks/useCopyToClipboard";
 import { useHigherLower } from "@/hooks/useHigherLower";
 import { shareLine } from "@/domain/modes/higherLower";
 import HlPlayerCard from "./HlPlayerCard";
+import { usePuzzleStart } from "@/hooks/usePuzzleDayBoard";
 import PuzzleActions from "./PuzzleActions";
+import PuzzleStandings from "./PuzzleStandings";
 import PuzzleRatingNote from "./PuzzleRatingNote";
 
 /** How long a right guess stays up before the next player comes in. */
@@ -20,6 +22,7 @@ const btn =
 /** Higher or Lower: the shown player and the next, two buttons, a streak. */
 export default function HigherLowerBoard({ daily }: { daily: boolean }) {
   const hl = useHigherLower(daily);
+  usePuzzleStart("higher-lower", daily);
   const { copy, copied, failed } = useCopyToClipboard();
 
   useEffect(() => {
@@ -53,6 +56,8 @@ export default function HigherLowerBoard({ daily }: { daily: boolean }) {
         failed={failed}
         again={null}
         rating={null}
+        day={hl.day}
+        refresh={null}
       />
     );
   }
@@ -99,6 +104,8 @@ export default function HigherLowerBoard({ daily }: { daily: boolean }) {
           copied={copied}
           failed={failed}
           again={daily ? null : hl.restart}
+          day={hl.day}
+          refresh={hl.board?.counted ?? null}
           rating={
             daily && hl.signedIn ? (
               <PuzzleRatingNote
@@ -140,6 +147,8 @@ function Finished({
   failed,
   again,
   rating,
+  day,
+  refresh,
 }: {
   /** The day's run as a rated game (10+ in a row wins, 5 to 9 draws). */
   rating: React.ReactNode;
@@ -150,26 +159,32 @@ function Finished({
   copied: boolean;
   failed: string | null;
   again: (() => void) | null;
+  /** Today, for the day's board; `refresh` reloads it once the run is saved. */
+  day: string;
+  refresh: unknown;
 }) {
   return (
-    <div className="flex flex-col items-center gap-3 rounded-2xl border border-violet-400/40 bg-violet-400/5 px-5 py-5 text-center">
-      <p className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">Run over</p>
-      <p className="text-4xl font-black text-white">{streak} in a row</p>
-      <p className="text-sm text-neutral-300">Your best: {best}</p>
-      <p className="text-sm text-neutral-400">{note}</p>
-      {rating}
-      <div className="mt-2 w-full">
-        <PuzzleActions
-          mode="higher-lower"
-          primary={{ label: copied ? "Copied!" : "Share my streak", icon: "share", onClick: share }}
-          secondary={
-            again
-              ? { label: "Play again", icon: "replay", onClick: again }
-              : { label: "Play endless", icon: "all_inclusive", href: "/higher-lower?endless=1" }
-          }
-        />
+    <div className="flex flex-col gap-4">
+      <div className="flex flex-col items-center gap-3 rounded-2xl border border-violet-400/40 bg-violet-400/5 px-5 py-5 text-center">
+        <p className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">Run over</p>
+        <p className="text-4xl font-black text-white">{streak} in a row</p>
+        <p className="text-sm text-neutral-300">Your best: {best}</p>
+        <p className="text-sm text-neutral-400">{note}</p>
+        {rating}
+        <div className="mt-2 w-full">
+          <PuzzleActions
+            mode="higher-lower"
+            primary={{ label: copied ? "Copied!" : "Share my streak", icon: "share", onClick: share }}
+            secondary={
+              again
+                ? { label: "Play again", icon: "replay", onClick: again }
+                : { label: "Play endless", icon: "all_inclusive", href: "/higher-lower?endless=1" }
+            }
+          />
+        </div>
+        {failed && <CopyFallback text={failed} />}
       </div>
-      {failed && <CopyFallback text={failed} />}
+      <PuzzleStandings format="higher-lower" day={day} refresh={refresh} />
     </div>
   );
 }

@@ -7,9 +7,11 @@ import { useRouter, useSearchParams } from "next/navigation";
 import SiteHeader from "@/components/site/SiteHeader";
 import PerfectTeamBoard from "@/components/modes/PerfectTeamBoard";
 import PuzzleRatingNote from "@/components/modes/PuzzleRatingNote";
+import PuzzleStandings from "@/components/modes/PuzzleStandings";
 import PageSkeleton from "@/components/ui/PageSkeleton";
 import { PoolLabel } from "@/components/ui/TeamBadge";
 import { useAuth } from "@/hooks/AuthContext";
+import { usePuzzleStart } from "@/hooks/usePuzzleDayBoard";
 import { usePuzzleRating } from "@/hooks/usePuzzleRating";
 import { useRecordPuzzleDay } from "@/hooks/usePuzzleDays";
 import {
@@ -55,6 +57,7 @@ function PerfectTeamInner() {
     return parsePuzzleId(id, pools, today) ?? parsePuzzleId(dailyPuzzleId(today), pools, today)!;
   }, [params, pools, today]);
   const priced = useMemo(() => puzzlePlayers(ref), [ref]);
+  usePuzzleStart("perfect-team", ref.daily);
   const [round, setRound] = useState(0);
   const [loadingNext, setLoadingNext] = useState(false);
 
@@ -100,6 +103,7 @@ function PerfectTeamInner() {
             if (ref.daily && round === 0) recordDay(percent === 100 ? "Perfect!" : `${percent}% of perfect`);
             if (user && round === 0) void submit(ref.id, picks);
           }}
+          standings={<PuzzleStandings format="perfect-team" day={today} refresh={attempt.status} />}
           ratingNote={
             round === 0 ? (
               <PuzzleRatingNote attempt={attempt} signedIn={!!user} onSignIn={() => void signInWithGoogle()} />

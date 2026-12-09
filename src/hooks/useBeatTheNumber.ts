@@ -2,15 +2,12 @@
 
 import { useRecordPuzzleDay } from "./usePuzzleDays";
 import { useEffect, useMemo, useState } from "react";
-import { fetchBeatBoard, submitBeat, type BeatBoardRow } from "@/data/beatTheNumber";
-import { supabase } from "@/data/supabase";
+import { submitBeat } from "@/data/beatTheNumber";
 import { dailyBeatId, isBeatId, makeBeatPuzzle, playBeat, type BeatResult } from "@/domain/modes/beatTheNumber";
 import { currentDay } from "@/domain/progression/missions";
 import { useAuth } from "./AuthContext";
 import { readCached, writeCached } from "./useCachedState";
 import type { RatedAttemptState } from "./useDailyRating";
-
-export type { BeatBoardRow };
 
 /**
  * A Beat the Number puzzle: today's (no id) or a practice one. Picks, the
@@ -45,18 +42,8 @@ export function useBeatTheNumber(practiceId: string | null) {
     }
   }, [id, daily, puzzle]);
 
-  const [board, setBoard] = useState<BeatBoardRow[] | null>(null);
-  const [boardTick, setBoardTick] = useState(0);
-  useEffect(() => {
-    if (!daily || !supabase) return;
-    let active = true;
-    void fetchBeatBoard(supabase, day).then((r) => {
-      if (active) setBoard(r.ok ? r.rows : []);
-    });
-    return () => {
-      active = false;
-    };
-  }, [daily, day, boardTick]);
+  // Counts the tries sent, so the day board reloads once one is saved.
+  const [saves, setSaves] = useState(0);
 
   function toggle(playerId: number) {
     if (result) return;
@@ -82,8 +69,8 @@ export function useBeatTheNumber(practiceId: string | null) {
       setError(sent.error);
       setRating({ status: "failed", error: sent.error });
     }
-    setBoardTick((t) => t + 1);
+    setSaves((t) => t + 1);
   }
 
-  return { puzzle, daily, day, picked, toggle, play, result, counted, error, board, rating };
+  return { puzzle, daily, day, picked, toggle, play, result, counted, error, saves, rating };
 }
