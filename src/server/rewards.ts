@@ -196,7 +196,7 @@ export async function rewardGame(
    * in the day, so the browser's time limit doesn't apply.
    */
   { moveCpu = true, aiGm = false }: { moveCpu?: boolean; aiGm?: boolean } = {},
-): Promise<{ total: number; breakdown: Breakdown; rating: CpuRatingResult | null }> {
+): Promise<{ total: number; breakdown: Breakdown; rating: CpuRatingResult | null; capped: boolean }> {
   const { data: game } = await db
     .from("games")
     .select("id, user_id, user_won, series_result, played_at, user_roster, mode")
@@ -235,6 +235,8 @@ export async function rewardGame(
   const credited = await grant(db, userId, "game", gameId, coins.total);
   if (credited === coins.total) breakdown.push(...coins.breakdown);
   else add("Game", credited);
+  // The daily cap took some or all of this game's coins (0 credited for a game already paid is a repeat, not the cap).
+  const capped = credited < coins.total && !(await alreadyPaid(db, userId, gameId, credited));
 
   // Invited by a friend: both of you get coins once, on your first rewarded game.
   add("Invited by a friend", await payReferral(db, userId));
@@ -249,7 +251,7 @@ export async function rewardGame(
   const { data: pre } = await db.from("profiles").select("streak_count").eq("id", userId).single();
   const hadStreak = Number(pre?.streak_count ?? 0) > 0;
   await db.rpc("update_daily_streak", { p_user_id: userId });
-  if (flow === "mode") return { ...total(breakdown), rating: await ratingPromise };
+  if (flow === "mode") return { ...total(breakdown), rating: await ratingPromise, capped };
 
   if (hadStreak) add("Streak", await grant(db, userId, "streak", currentDay(), COINS.STREAK_DAY));
 
@@ -262,7 +264,20 @@ export async function rewardGame(
   // Roster-based pool unlocks on a win.
   if (won) await unlockPools(db, userId, [rosterIds(game.user_roster)]);
 
-  return { ...total(breakdown), rating: await ratingPromise };
+  return { ...total(breakdown), rating: await ratingPromise, capped };
+}
+
+/** Whether a game's coins were already in the ledger before this request (a repeat ask credits 0). */
+async function alreadyPaid(db: SupabaseClient, userId: string, gameId: string, credited: number): Promise<boolean> {
+  if (credited > 0) return false;
+  const { data } = await db
+    .from("coin_awards")
+    .select("amount")
+    .eq("user_id", userId)
+    .eq("source", "game")
+    .eq("ref", gameId)
+    .maybeSingle();
+  return !!data;
 }
 
 /** Roster-based unlocks across every win (catches anything missed before). */

@@ -3,6 +3,7 @@ import { useHoldRecap } from "@/hooks/recapLock";
 import RatingResult from "./RatingResult";
 import type { CpuRatingResult } from "@/domain/cpu/cpuRating";
 import Icon from "@/components/ui/Icon";
+import DailyCapNote from "./DailyCapNote";
 import { announcePlayed } from "@/hooks/AchievementsContext";
 
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -71,6 +72,8 @@ export default function GameSaveIndicator(props: GameSaveIndicatorProps) {
   const [coinsEarned, setCoinsEarned] = useState<{
     total: number;
     breakdown: { label: string; amount: number }[];
+    /** The daily coin limit took some or all of this game's coins. */
+    capped: boolean;
   } | null>(null);
   const [rating, setRating] = useState<CpuRatingResult | null>(null);
 
@@ -107,6 +110,7 @@ export default function GameSaveIndicator(props: GameSaveIndicatorProps) {
       void postAsUser<{
         total: number;
         breakdown: { label: string; amount: number }[];
+        capped?: boolean;
         rating?: CpuRatingResult | null;
       }>("/api/games/rewards", {
         gameId: result.id,
@@ -114,7 +118,7 @@ export default function GameSaveIndicator(props: GameSaveIndicatorProps) {
         difficulty: payload.difficulty,
       }).then((r) => {
         if (r.ok) {
-          setCoinsEarned({ total: r.total, breakdown: r.breakdown });
+          setCoinsEarned({ total: r.total, breakdown: r.breakdown, capped: r.capped === true });
           setRating(r.rating ?? null);
         }
         setStatus("saved");
@@ -265,6 +269,7 @@ export default function GameSaveIndicator(props: GameSaveIndicatorProps) {
           )}
         </div>
       )}
+      {coinsEarned?.capped && <DailyCapNote />}
       {rating && <RatingResult rating={rating} />}
     </div>
   );

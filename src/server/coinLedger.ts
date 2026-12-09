@@ -2,9 +2,10 @@ import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { RATING_PAY_SOURCE } from "@/domain/progression/ratingPay";
 import { currentDay } from "@/domain/progression/missions";
+import { COINS } from "@/domain/progression/coins";
 
 /** Most coins one player can earn per Eastern day from games, missions and streaks. */
-export const DAILY_COIN_CAP = 5000;
+export const DAILY_COIN_CAP = COINS.DAILY_CAP;
 
 /**
  * Record an award in the ledger and credit it. Returns the amount actually
