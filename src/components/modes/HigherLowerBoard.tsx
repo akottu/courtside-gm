@@ -1,8 +1,6 @@
 "use client";
 
-import { ResultActions } from "@/components/draft/ModeResults";
 import { useEffect } from "react";
-import Link from "next/link";
 import CopyFallback from "@/components/ui/CopyFallback";
 import Icon from "@/components/ui/Icon";
 import { trackShare } from "@/data/track";
@@ -10,6 +8,7 @@ import { useCopyToClipboard } from "@/hooks/useCopyToClipboard";
 import { useHigherLower } from "@/hooks/useHigherLower";
 import { shareLine } from "@/domain/modes/higherLower";
 import HlPlayerCard from "./HlPlayerCard";
+import PuzzleActions from "./PuzzleActions";
 import PuzzleRatingNote from "./PuzzleRatingNote";
 
 /** How long a right guess stays up before the next player comes in. */
@@ -153,37 +152,22 @@ function Finished({
   again: (() => void) | null;
 }) {
   return (
-    <div className="flex flex-col items-center gap-3 rounded-2xl border border-brand-500/40 bg-brand-tint px-5 py-5 text-center">
+    <div className="flex flex-col items-center gap-3 rounded-2xl border border-violet-400/40 bg-violet-400/5 px-5 py-5 text-center">
       <p className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">Run over</p>
       <p className="text-4xl font-black text-white">{streak} in a row</p>
       <p className="text-sm text-neutral-300">Your best: {best}</p>
       <p className="text-sm text-neutral-400">{note}</p>
       {rating}
-      <div className="mt-1 flex flex-wrap justify-center gap-2">
-        <button
-          onClick={share}
-          className="min-h-11 rounded-xl bg-brand-500 px-4 text-sm font-extrabold text-neutral-950 hover:bg-brand-400"
-        >
-          {copied ? "Copied!" : "Share my streak"}
-        </button>
-        {again ? (
-          <button
-            onClick={again}
-            className="min-h-11 rounded-xl border border-neutral-700 px-4 text-sm font-bold text-neutral-200 hover:bg-white/5"
-          >
-            Play again
-          </button>
-        ) : (
-          <Link
-            href="/higher-lower?endless=1"
-            className="flex min-h-11 items-center rounded-xl border border-neutral-700 px-4 text-sm font-bold text-neutral-200 hover:bg-white/5"
-          >
-            Play endless
-          </Link>
-        )}
-      </div>
-      <div className="w-full max-w-sm">
-        <ResultActions origin="home" mode="higher-lower" />
+      <div className="mt-2 w-full">
+        <PuzzleActions
+          mode="higher-lower"
+          primary={{ label: copied ? "Copied!" : "Share my streak", icon: "share", onClick: share }}
+          secondary={
+            again
+              ? { label: "Play again", icon: "replay", onClick: again }
+              : { label: "Play endless", icon: "all_inclusive", href: "/higher-lower?endless=1" }
+          }
+        />
       </div>
       {failed && <CopyFallback text={failed} />}
     </div>

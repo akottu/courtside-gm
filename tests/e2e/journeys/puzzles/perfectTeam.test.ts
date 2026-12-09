@@ -128,7 +128,7 @@ test("trying the same puzzle again on the page isn't rated: it says a retry isn'
   await jp.page.getByText(/^(Win|Draw|Loss) against a puzzle rated/).waitFor();
   const before = await puzzleState(me, pz.ref.id);
 
-  await jp.page.getByRole("button", { name: "Try this one again" }).click();
+  await jp.page.getByRole("button", { name: "Try again" }).click();
   await lockIn(jp, pz, pz.best);
   await jp.page.getByText("Perfect team!").waitFor();
   await jp.page.getByText("A retry isn't rated.").waitFor();

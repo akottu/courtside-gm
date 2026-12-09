@@ -1,8 +1,8 @@
 "use client";
 
-import { ResultActions } from "@/components/draft/ModeResults";
 import GameInfoButtons from "@/components/play/GameInfoButtons";
 import Link from "next/link";
+import PuzzleActions from "./PuzzleActions";
 import { useRouter, useSearchParams } from "next/navigation";
 import Avatar from "@/components/ui/Avatar";
 import CopyFallback from "@/components/ui/CopyFallback";
@@ -34,7 +34,7 @@ export default function BeatTheNumber() {
     <div className="flex flex-col gap-5">
       <GameInfoButtons mode="beat-the-number" poolId={puzzle.pool} className="-mb-3" />
       <div className="flex flex-col gap-1">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-rose-300">
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-violet-300">
           {g.daily ? "Today's puzzle" : "Practice puzzle"}
         </p>
         <h1 className="text-2xl font-extrabold text-white">
@@ -51,7 +51,7 @@ export default function BeatTheNumber() {
       {result && (
         <div
           className={`flex flex-col items-center gap-2 rounded-2xl border px-5 py-5 text-center ${
-            result.won ? "border-rose-400/40 bg-rose-400/5" : "border-neutral-700 bg-neutral-900/60"
+            result.won ? "border-violet-400/40 bg-violet-400/5" : "border-neutral-700 bg-neutral-900/60"
           }`}
         >
           <p className="text-3xl font-black text-white">
@@ -86,33 +86,22 @@ export default function BeatTheNumber() {
                 Sign in to be on the board tomorrow
               </button>
             ))}
-          <div className="mt-1 flex flex-wrap justify-center gap-2">
-            <button
-              onClick={() => {
-                trackShare("score");
-                void copy(beatShare(puzzle, result));
+          <div className="mt-2 w-full">
+            <PuzzleActions
+              mode="beat-the-number"
+              primary={{
+                label: copied ? "Copied!" : "Share",
+                icon: "share",
+                onClick: () => {
+                  trackShare("score");
+                  void copy(beatShare(puzzle, result));
+                },
               }}
-              className="min-h-11 rounded-xl bg-rose-400 px-4 text-sm font-extrabold text-rose-950 hover:bg-rose-300"
-            >
-              {copied ? "Copied!" : "Share"}
-            </button>
-            <button
-              onClick={newPractice}
-              className="min-h-11 rounded-xl border border-neutral-700 px-4 text-sm font-bold text-neutral-200 hover:bg-white/5"
-            >
-              {g.daily ? "Practice puzzle" : "New puzzle"}
-            </button>
-            {!g.daily && (
-              <Link
-                href="/beat-the-number"
-                className="flex min-h-11 items-center rounded-xl border border-neutral-700 px-4 text-sm font-bold text-neutral-200 hover:bg-white/5"
-              >
-                Today&apos;s puzzle
-              </Link>
-            )}
-          </div>
-          <div className="w-full max-w-sm">
-            <ResultActions origin="home" mode="beat-the-number" />
+              secondary={{ label: g.daily ? "Practice puzzle" : "New puzzle", icon: "casino", onClick: newPractice }}
+              extra={
+                g.daily ? undefined : { label: "Today's puzzle", icon: "calendar_today", href: "/beat-the-number" }
+              }
+            />
           </div>
           {failed && <CopyFallback text={failed} />}
         </div>
@@ -124,7 +113,7 @@ export default function BeatTheNumber() {
         <button
           onClick={() => void g.play()}
           disabled={g.picked.length !== BTN_ROSTER}
-          className="sticky bottom-3 min-h-14 rounded-2xl bg-rose-400 text-lg font-extrabold text-rose-950 shadow-lg transition hover:bg-rose-300 disabled:opacity-40"
+          className="sticky bottom-3 min-h-14 rounded-2xl bg-violet-400 text-lg font-extrabold text-violet-950 shadow-lg transition hover:bg-violet-300 disabled:opacity-40"
         >
           {g.picked.length === BTN_ROSTER ? "Play the series" : `Pick ${BTN_ROSTER - g.picked.length} more`}
         </button>
@@ -151,7 +140,7 @@ function DayBoard({ rows, meId }: { rows: BeatBoardRow[]; meId: string | null })
             <li
               key={r.user_id}
               className={`flex min-h-11 items-center gap-3 rounded-xl border px-3 py-1.5 ${
-                r.user_id === meId ? "border-rose-400/50 bg-rose-400/5" : "border-neutral-800 bg-surface"
+                r.user_id === meId ? "border-violet-400/50 bg-violet-400/5" : "border-neutral-800 bg-surface"
               }`}
             >
               <span className="w-5 text-center font-mono text-xs font-bold text-neutral-500">
@@ -162,7 +151,7 @@ function DayBoard({ rows, meId }: { rows: BeatBoardRow[]; meId: string | null })
                 {r.display_name}
               </Link>
               {r.won ? (
-                <span className="font-mono text-sm font-bold text-rose-300">
+                <span className="font-mono text-sm font-bold text-violet-300">
                   ${r.cost} <span className="text-neutral-500">{toParText(r.cost - r.par)}</span>
                 </span>
               ) : (

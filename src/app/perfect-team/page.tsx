@@ -1,5 +1,6 @@
 "use client";
 
+import PuzzleActions from "@/components/modes/PuzzleActions";
 import GameInfoButtons from "@/components/play/GameInfoButtons";
 import { Suspense, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -107,21 +108,16 @@ function PerfectTeamInner() {
             )
           }
           actions={
-            <>
-              <button
-                onClick={again}
-                className="min-h-11 rounded-xl border border-neutral-700 px-4 text-sm font-bold text-neutral-200 hover:bg-white/5"
-              >
-                Try this one again
-              </button>
-              <button
-                onClick={() => void goNext()}
-                disabled={loadingNext}
-                className="flex min-h-11 items-center rounded-xl bg-brand-500 px-4 text-sm font-extrabold text-neutral-950 hover:bg-brand-400 disabled:opacity-60"
-              >
-                {loadingNext ? "Finding one…" : "Next puzzle"}
-              </button>
-            </>
+            <PuzzleActions
+              mode="perfect-team"
+              primary={{
+                label: loadingNext ? "Finding one…" : "Next puzzle",
+                icon: "arrow_forward",
+                onClick: () => void goNext(),
+                disabled: loadingNext,
+              }}
+              secondary={{ label: "Try again", icon: "replay", onClick: again }}
+            />
           }
         />
       </main>

@@ -15,7 +15,7 @@ export default function PuzzleRatingNote({ attempt, signedIn, onSignIn }: Props)
   if (!signedIn)
     return (
       <p className="text-sm text-neutral-400">
-        <button onClick={onSignIn} className="font-bold text-brand-300 underline hover:text-brand-200">
+        <button onClick={onSignIn} className="font-bold text-violet-300 underline hover:text-violet-200">
           Sign in
         </button>{" "}
         to get a puzzle rating: every puzzle is rated, and solving one beats it.
