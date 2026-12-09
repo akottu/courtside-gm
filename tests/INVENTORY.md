@@ -6,7 +6,7 @@ Every action a player or the server can take, read from the code, and the tests 
 - **Tests** (generated): the test files that import the rule, reach the route and name the op, visit the page, or name the database function or table. Guard tests (`api/guards/`) cover every route's refusal of callers without credentials.
 - **Happy / Sad / Invalid** (written by people): `yes` when a test in the Tests column checks that path, `missing`, or `n/a: <reason>` when the path can't happen. **Notes** (written by people): anything a reader needs, e.g. “only reached through X”.
 
-**838 actions: 818 have all three paths, 20 are missing at least one, 0 are unreviewed.**
+**837 actions: 817 have all three paths, 20 are missing at least one, 0 are unreviewed.**
 
 ## API /api/account/admin
 
@@ -662,7 +662,6 @@ Every action a player or the server can take, read from the code, and the tests 
 | `modes/soloGauntlet.ts soloGauntletRounds` | [unit/modes/soloGauntlet.test.ts](unit/modes/soloGauntlet.test.ts) | yes | yes | yes |  |
 | `modes/soloGauntlet.ts soloGauntletTierIndex` | [unit/modes/soloGauntlet.test.ts](unit/modes/soloGauntlet.test.ts) | yes | yes | yes |  |
 | `modes/steal.ts freshSteals` | [unit/modes/freshSteals.test.ts](unit/modes/freshSteals.test.ts) | yes | yes | n/a: takes no input | freshSteals.test: two a side, none on offer; sad = each draft its own counts. createMatchDraftHeadToHead.test: a Steal match starts with them; no other mode carries steals. |
-| `modes/steal.ts stealPrice` | [unit/modes/stealPrice.test.ts](unit/modes/stealPrice.test.ts) | yes | yes | yes | stealPrice.test: +50%; sad = odd prices round up; invalid = $0 or less still costs $1. |
 | `modes/stockMarket.ts boughtAt` | [unit/modes/stockMarket.test.ts](unit/modes/stockMarket.test.ts) | yes | yes | n/a: takes the draft engine's own state | stockMarket.test: the rating he was sold at; null for the side that didn't buy him. |
 | `modes/stockMarket.ts expectedClose` | [unit/modes/stockMarket.test.ts](unit/modes/stockMarket.test.ts) | yes | yes | n/a: takes the draft engine's own state | stockMarket.test: leans with the arrow; the rating itself once nobody's left to sell. |
 | `modes/stockMarket.ts marketAfterSale` | [unit/modes/stockMarket.test.ts](unit/modes/stockMarket.test.ts) | yes | yes | yes | stockMarket.test: two movers 1-4 everywhere, ~2/3 with the arrow; tie -> no move; no market -> unchanged. |

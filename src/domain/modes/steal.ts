@@ -1,9 +1,13 @@
 /**
  * Steal: the standard 5-man draft, but when the other side wins a player at
- * auction you can take him off them: you pay what they paid plus half again
- * (rounded up, at least $1), they get their money back, and he joins your
- * roster. Each side has STEAL_COUNT steals a draft. A steal needs an open
- * roster spot and the money; a free transfer or a coin flip can't be stolen.
+ * auction you can take him off them for nothing. He joins your roster, and
+ * what they paid is gone: they don't get it back. So a star bought dear is a
+ * star they can lose, money and all. Each side has STEAL_COUNT steals a
+ * draft. A steal needs an open roster spot; a free transfer or a coin flip
+ * can't be stolen.
+ *
+ * (Until 2026-12-08 a steal cost the price plus half and refunded the
+ * winner; an offer made then still settles that way.)
  *
  * The rules that move players live with the draft engine
  * (src/domain/draft/draft.ts: stealOfferAfter, decideSteal); this file holds
@@ -13,21 +17,19 @@ import type { Player, Side } from "@/domain/types";
 
 /** Steals each side gets in a draft. */
 export const STEAL_COUNT = 2;
-/** A steal costs what the winner paid times this (rounded up). */
-export const STEAL_MARKUP = 1.5;
 /**
- * The CPU steals when it would bid at least this share of the steal price on
- * the player right now (less than all of it: taking him also weakens you).
+ * The CPU steals when what he's worth to it (what it would bid on him now)
+ * plus what the other side loses (what they paid) comes to at least this.
  */
-export const STEAL_CPU_BAR = 0.8;
+export const STEAL_CPU_VALUE = 10;
 
-/** What taking a player who went for `paid` costs. */
-export const stealPrice = (paid: number): number => Math.max(1, Math.ceil(paid * STEAL_MARKUP));
-
-/** A steal on offer: the player just won, from whom, and at what price. */
+/** A steal on offer: the player just won, from whom, and what they paid (lost if he's stolen). */
 export interface StealOffer {
   player: Player;
   from: Side;
+  /** What the winner paid for him. */
+  paid: number;
+  /** What the thief pays: 0. (Offers made before 2026-12-08: the old price, and the winner was refunded.) */
   price: number;
 }
 

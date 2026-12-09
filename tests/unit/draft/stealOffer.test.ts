@@ -1,7 +1,8 @@
 // When a Steal draft offers a steal (stealOfferAfter, and advanceAfterReveal
 // stopping in "stealing"; src/domain/draft/draft.ts): after the other side
-// wins a player at auction, if you have a steal left, the money for his price
-// + 50% and an open spot. Ties, coin flips and other modes never offer one.
+// wins a player at auction, if you have a steal left and an open spot. It's
+// free (no money needed); what they paid is lost if you take him. Ties, coin
+// flips and other modes never offer one.
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { resolveRound, stealOfferAfter } from "@/domain/draft/draft";
@@ -11,20 +12,20 @@ import { withSeed } from "@/domain/rng";
 
 // ── Happy ────────────────────────────────────────────────────────────
 
-test("the CPU wins a player and you're offered him for his price + 50%", () => {
+test("the CPU wins a player for $8 and you're offered him for nothing", () => {
   const s0 = stealDraft("steal-offer");
   const s = wonBy(s0, "cpu", 8);
   assert.equal(s.phase, "stealing");
   assert.equal(s.pendingSide, "user");
   assert.equal(s.steal?.offer?.player.id, s0.currentPlayer!.id);
   assert.equal(s.steal?.offer?.from, "cpu");
-  assert.equal(s.steal?.offer?.price, 12);
+  assert.deepEqual([s.steal?.offer?.paid, s.steal?.offer?.price], [8, 0]);
 });
 
 test("the offer is read off the reveal, before the draft moves on", () => {
   const s0 = stealDraft("steal-offer-reveal");
   const revealed = withSeed("r", () => resolveRound(s0, bid(1), bid(5)));
-  assert.deepEqual(stealOfferAfter(revealed), { player: s0.currentPlayer, from: "cpu", price: 8 });
+  assert.deepEqual(stealOfferAfter(revealed), { player: s0.currentPlayer, from: "cpu", paid: 5, price: 0 });
 });
 
 // ── Sad ──────────────────────────────────────────────────────────────
@@ -36,9 +37,9 @@ test("no steals left, no offer: the draft moves to the next player", () => {
   assert.equal(s.steal?.offer, null);
 });
 
-test("you can't afford his price + 50%, so there's no offer", () => {
-  const s = wonBy(stealDraft("steal-broke", { userBudget: 11 }), "cpu", 8);
-  assert.equal(s.phase, "bidding");
+test("a side with $0 left is still offered him: a steal costs nothing", () => {
+  const s = wonBy(stealDraft("steal-broke", { userBudget: 0 }), "cpu", 8);
+  assert.equal(s.phase, "stealing");
 });
 
 test("a full roster can't take him", () => {

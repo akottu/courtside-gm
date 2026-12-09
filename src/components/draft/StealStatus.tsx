@@ -17,7 +17,8 @@ export default function StealStatus({ draft, opponent = "CPU" }: { draft: DraftS
         </span>
         {last && (
           <span className="text-amber-300">
-            {last.by === "user" ? "You" : opponent} stole {last.player.name} (${last.price})
+            {last.by === "user" ? "You" : opponent} stole {last.player.name}
+            {last.price > 0 ? ` ($${last.price})` : last.paid ? ` · $${last.paid} burned` : ""}
           </span>
         )}
       </p>

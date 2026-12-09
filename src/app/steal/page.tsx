@@ -39,7 +39,7 @@ export default function StealPage() {
 
 /**
  * Steal: the standard 5-man draft, but when one side wins a player the other
- * can take him for the price plus half, twice a draft (src/domain/modes/steal).
+ * can take him for nothing, and their money is gone, twice a draft (src/domain/modes/steal).
  */
 function StealInner() {
   const router = useRouter();

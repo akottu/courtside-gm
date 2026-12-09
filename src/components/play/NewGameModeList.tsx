@@ -111,9 +111,11 @@ function ModeTile({
             {locked && <Icon name="lock" className="shrink-0 text-[13px] text-neutral-500" aria-label="Locked" />}
           </span>
           {wide && <span className="text-xs leading-snug text-neutral-400">{mode.tagline}</span>}
+          {/* A small tile's rating sits under its name, so the name has the tile's width. */}
+          {!wide && aside != null && <span className="inline-flex items-center gap-1.5 text-sm">{aside}</span>}
         </span>
-        {aside != null && (
-          <span className={`inline-flex shrink-0 items-center gap-1.5 ${wide ? "pl-1" : "text-xs"}`}>{aside}</span>
+        {wide && aside != null && (
+          <span className="inline-flex shrink-0 items-center gap-1.5 pl-1 text-2xl">{aside}</span>
         )}
       </button>
       {!wide && steps && (

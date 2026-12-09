@@ -233,7 +233,7 @@ export const GAME_MODES: GameModeDef[] = [
     name: "Steal",
     emoji: "✋",
     color: ALT_MODE_COLOR,
-    tagline: "Twice a draft, take a player they just won · pay his price + 50%",
+    tagline: "Twice a draft, take a player they just won · free, and their money's gone",
     rules: "standard",
     budget: STARTING_BUDGET,
     poolSize: 10,

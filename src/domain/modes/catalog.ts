@@ -241,7 +241,7 @@ const ENTRIES: Omit<ModeInfo, "color">[] = [
     name: "Steal",
     emoji: "✋",
     href: "/steal",
-    tagline: "Twice a draft, take a player they just won · pay his price + 50%",
+    tagline: "Twice a draft, take a player they just won · free, and their money's gone",
     kind: "1v1",
     plays: EVERYWHERE,
   },
