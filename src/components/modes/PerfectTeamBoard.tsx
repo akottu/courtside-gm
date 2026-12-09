@@ -25,13 +25,15 @@ interface Props {
   ratingNote?: React.ReactNode;
   /** Buttons for after the reveal (another puzzle, another pool). */
   actions?: React.ReactNode;
+  /** Shown under the result once the team is locked in: the day's and all-time standings. */
+  standings?: React.ReactNode;
 }
 
 /**
  * The Perfect Team puzzle: tap players to add or drop them, five within the
  * budget, then lock in to see the best team the money could have bought.
  */
-export default function PerfectTeamBoard({ priced, category, onLockIn, ratingNote, actions }: Props) {
+export default function PerfectTeamBoard({ priced, category, onLockIn, ratingNote, actions, standings }: Props) {
   const [picked, setPicked] = useState<number[]>([]);
   const [locked, setLocked] = useState(false);
   const picks = priced.filter((p) => picked.includes(p.player.id));
@@ -103,6 +105,7 @@ export default function PerfectTeamBoard({ priced, category, onLockIn, ratingNot
           {actions && <div className="mt-2">{actions}</div>}
         </div>
       )}
+      {locked && standings}
 
       <div className={`grid gap-3 ${bestBreakdown && !perfect ? "lg:grid-cols-2" : ""}`}>
         <PerfectLineup title="Your five" breakdown={mine} />

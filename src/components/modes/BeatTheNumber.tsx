@@ -1,15 +1,15 @@
 "use client";
 
 import GameInfoButtons from "@/components/play/GameInfoButtons";
-import Link from "next/link";
 import PuzzleActions from "./PuzzleActions";
+import PuzzleStandings from "./PuzzleStandings";
 import { useRouter, useSearchParams } from "next/navigation";
-import Avatar from "@/components/ui/Avatar";
 import CopyFallback from "@/components/ui/CopyFallback";
 import { PoolLabel } from "@/components/ui/TeamBadge";
 import { trackShare } from "@/data/track";
 import { useAuth } from "@/hooks/AuthContext";
-import { useBeatTheNumber, type BeatBoardRow } from "@/hooks/useBeatTheNumber";
+import { useBeatTheNumber } from "@/hooks/useBeatTheNumber";
+import { usePuzzleStart } from "@/hooks/usePuzzleDayBoard";
 import { useCopyToClipboard } from "@/hooks/useCopyToClipboard";
 import { beatShare, BTN_ROSTER, practiceBeatId, toParText } from "@/domain/modes/beatTheNumber";
 import BeatNumberBoard from "./BeatNumberBoard";
@@ -23,6 +23,7 @@ export default function BeatTheNumber() {
   const g = useBeatTheNumber(params.get("p"));
   const { copy, copied, failed } = useCopyToClipboard();
   const { puzzle, result } = g;
+  usePuzzleStart("beat-the-number", g.daily);
   const bestTeam = puzzle.bestPicks.map((p) => p.player.name).join(", ");
   const bestLine =
     puzzle.best === puzzle.par
@@ -119,48 +120,7 @@ export default function BeatTheNumber() {
         </button>
       )}
 
-      {g.daily && g.board && <DayBoard rows={g.board} meId={user?.id ?? null} />}
+      {result && <PuzzleStandings format="beat-the-number" day={g.day} refresh={g.saves} />}
     </div>
-  );
-}
-
-function DayBoard({ rows, meId }: { rows: BeatBoardRow[]; meId: string | null }) {
-  return (
-    <section aria-labelledby="btn-board-h" className="flex flex-col gap-2">
-      <h2 id="btn-board-h" className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">
-        Today&apos;s board · least spent wins
-      </h2>
-      {rows.length === 0 ? (
-        <p className="rounded-xl border border-neutral-800 px-4 py-4 text-center text-xs text-neutral-500">
-          No one yet. Be the first on the board.
-        </p>
-      ) : (
-        <ol className="flex flex-col gap-1.5">
-          {rows.slice(0, 20).map((r, i) => (
-            <li
-              key={r.user_id}
-              className={`flex min-h-11 items-center gap-3 rounded-xl border px-3 py-1.5 ${
-                r.user_id === meId ? "border-violet-400/50 bg-violet-400/5" : "border-neutral-800 bg-surface"
-              }`}
-            >
-              <span className="w-5 text-center font-mono text-xs font-bold text-neutral-500">
-                {r.won ? i + 1 : "–"}
-              </span>
-              <Avatar name={r.display_name} url={r.avatar_url} size={24} />
-              <Link href={`/profile/${r.user_id}`} className="min-w-0 flex-1 truncate text-sm font-semibold text-white">
-                {r.display_name}
-              </Link>
-              {r.won ? (
-                <span className="font-mono text-sm font-bold text-violet-300">
-                  ${r.cost} <span className="text-neutral-500">{toParText(r.cost - r.par)}</span>
-                </span>
-              ) : (
-                <span className="font-mono text-xs text-red-400">lost {r.series_result}</span>
-              )}
-            </li>
-          ))}
-        </ol>
-      )}
-    </section>
   );
 }

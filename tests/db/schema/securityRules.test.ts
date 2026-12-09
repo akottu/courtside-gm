@@ -31,6 +31,8 @@ describe("schema/securityRules", () => {
   const VISITORS_MAY_RUN: Record<string, string> = {
     "get_beat_number_board(text,integer)": "03-ratings: Beat the Number, each player's try at the day's puzzle",
     "get_rescue_job_board(text,integer)": "03-ratings: Rescue Job, each player's try at the day's rescue",
+    "get_higher_lower_board(text,integer)": "03-ratings: Higher or Lower, each player's run at the day's run",
+    "get_perfect_team_board(text,integer)": "03-ratings: Perfect Team, each player's first try at the day's puzzle",
     "find_by_code(text)": "05-groups: a join code → the waiting group or head-to-head match it belongs to",
     "get_challenge_leaderboard(text,integer)": "02-games: weekly challenge, each player's best run of the week",
     "get_leaderboard(integer,integer)": "02-games: classic leaderboard, net wins against the CPU",
@@ -53,6 +55,8 @@ describe("schema/securityRules", () => {
     "remove_friend(uuid)": "06-social: friendships change only through these functions, which check the caller",
     "get_friends(uuid)": "06-social: the signed-in player's friends and requests",
     "get_my_profile()": "01-profiles: the signed-in player's own whole row",
+    "start_puzzle(text)":
+      "03-ratings: the caller opened today's puzzle (first opening kept, for the day boards' times)",
   };
 
   type DefinerFn = { sig: string; config: string[] | null; anon: boolean; authenticated: boolean; public: boolean };

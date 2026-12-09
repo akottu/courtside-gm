@@ -78,8 +78,9 @@ Who writes, in the tables below: **Server** = API routes and server modules with
 | `ratings` | A player's rating per mode (`format` holds the mode id), with wins and losses. PK (`user_id`, `format`) | Server, through `bump_rating()` | Everyone |
 | `cpu_ratings` | Each CPU level's rating per mode. PK (`mode`, `tier`). Starting values in `seed/` | Server, through `bump_cpu_rating()` | Everyone |
 | `puzzle_ratings` | Each rated puzzle's rating (Perfect Team's, and the other daily puzzles' as `<format>:<day>`) and its solvers' wins, draws and losses. PK `puzzle_id` (`d~<day>` or `<pool>~<n>`). A row appears when the puzzle is first offered or played | Server (`src/server/perfectPuzzles.ts`), through `record_puzzle_attempt()` | Server only |
-| `puzzle_attempts` | A player's rated attempt at a puzzle (the first only): picks, score, result, rating change. PK (`user_id`, `puzzle_id`); FK `user_id` → `profiles` (cascade) | Server, through `record_puzzle_attempt()` | Server only |
-| `higher_lower_runs` | Higher or Lower's finished runs: streak, seed, whether it was the day's run (one counted a player a day). FK `user_id` → `profiles` (cascade) | Server (`/api/higher-lower`, replaying the guesses) | Everyone (the best-streak board) |
+| `puzzle_attempts` | A player's rated attempt at a puzzle (the first only): picks, score, result, rating change. PK (`user_id`, `puzzle_id`); FK `user_id` → `profiles` (cascade) | Server, through `record_puzzle_attempt()` | Server only; Perfect Team's day board through `get_perfect_team_board()` |
+| `puzzle_starts` | When a player first opened a day's puzzle (`'<format>:<day>'`), so the day boards break ties by how long a try took. PK (`user_id`, `puzzle_id`); FK `user_id` → `profiles` (cascade) | The player, through `start_puzzle()` (first opening only, today's Eastern day by the database clock) | Server only; the day boards read it through `puzzle_seconds()` |
+| `higher_lower_runs` | Higher or Lower's finished runs: streak, seed, whether it was the day's run (one counted a player a day). FK `user_id` → `profiles` (cascade) | Server (`/api/higher-lower`, replaying the guesses) | Everyone (the best-streak board; the day board through `get_higher_lower_board()`) |
 | `beat_number_results` | Beat the Number: each player's one try at a day's puzzle (picks, cost, won, series, par). PK (`day`, `user_id`); FK `user_id` → `profiles` (cascade) | Server (`/api/beat-the-number`, replaying the picks) | Everyone, through `get_beat_number_board()` |
 | `rescue_job_results` | Rescue Job: each player's one try at a day's rescue (their bids, won, series, team scores). PK (`day`, `user_id`); FK `user_id` → `profiles` (cascade) | Server (`/api/rescue-job`, replaying the bids) | Everyone, through `get_rescue_job_board()` |
 
@@ -162,8 +163,12 @@ Server writes (`src/server/franchiseServer.ts`, `/api/franchise`); everyone read
 | `get_leaderboard(min_games, limit)` | Net wins vs the CPU (capped at 100 rows) | Everyone |
 | `get_challenge_leaderboard(week, limit)` | Best weekly-challenge run per player (capped at 200), with the final team score (chemistry in) | Everyone |
 | `get_mode_week_leaderboard(week, limit)` | A Mode of the Week's board: each player's best day (capped at 200), by wins, then series margin (a one-game mode's points margin, shown as its score), then final team score, with days played | Everyone |
-| `get_beat_number_board(day, limit)` | A day's Beat the Number tries: winners by least spent, then the losses (capped at 200) | Everyone |
-| `get_rescue_job_board(day, limit)` | A day's Rescue Job tries: wins first, then by team score (capped at 200) | Everyone |
+| `get_beat_number_board(day, limit)` | A day's Beat the Number tries: winners by least spent, then the losses; ties by how long the try took (`seconds`), then who was first (capped at 200) | Everyone |
+| `get_rescue_job_board(day, limit)` | A day's Rescue Job tries: wins first, then by team score; ties by time taken, then who was first (capped at 200) | Everyone |
+| `get_higher_lower_board(day, limit)` | A day's Higher or Lower runs (each player's first): longest streak, then time taken, then who was first (capped at 200) | Everyone |
+| `get_perfect_team_board(day, limit)` | A day's Perfect Team first tries (`d~<day>`): best team score, then time taken, then who was first (capped at 200) | Everyone |
+| `start_puzzle(format)` | The caller opened today's puzzle of a daily format: keeps the first opening in `puzzle_starts` | Signed-in players |
+| `puzzle_seconds(user, puzzle, done)` | Seconds from the player's first opening of a puzzle to `done`; null without one (used by the day boards) | Internal (the boards) |
 | `get_player_title_stats(user_id)` | Stats behind a GM title | Server |
 | `bump_rating(user, format, change, won)` | Change a player's rating in one statement | Server |
 | `bump_cpu_rating(mode, tier, change, won)` | Change a CPU level's rating in one statement | Server |

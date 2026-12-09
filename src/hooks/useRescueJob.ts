@@ -2,8 +2,7 @@
 
 import { useRecordPuzzleDay } from "./usePuzzleDays";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { fetchRescueBoard, submitRescue, type RescueBoardRow } from "@/data/rescueJob";
-import { supabase } from "@/data/supabase";
+import { submitRescue } from "@/data/rescueJob";
 import type { DraftState } from "@/domain/draft/draft";
 import { dailyPuzzleId, isDailyPuzzleId, isPuzzleId } from "@/domain/modes/puzzleIds";
 import {
@@ -22,8 +21,6 @@ import { useAuth } from "./AuthContext";
 import { readCached, writeCached } from "./useCachedState";
 import type { RatedAttemptState } from "./useDailyRating";
 import { useModeDraft, type DraftSteps } from "./useModeDraft";
-
-export type { RescueBoardRow };
 
 /**
  * A Rescue Job: today's (no id) or a practice one. The draft runs on the
@@ -103,18 +100,6 @@ export function useRescueJob(practiceId: string | null) {
     });
   }, [daily, done, draft, id, cacheKey, user, day, series, recordDay]);
 
-  const [board, setBoard] = useState<RescueBoardRow[] | null>(null);
-  useEffect(() => {
-    if (!daily || !supabase) return;
-    let active = true;
-    void fetchRescueBoard(supabase, day).then((r) => {
-      if (active) setBoard(r.ok ? r.rows : []);
-    });
-    return () => {
-      active = false;
-    };
-  }, [daily, day, boardTick]);
-
   return {
     puzzle,
     daily,
@@ -128,7 +113,8 @@ export function useRescueJob(practiceId: string | null) {
     counted,
     error,
     rating,
-    board,
+    /** Counts the tries sent, so the day board reloads once one is saved. */
+    saves: boardTick,
     signedIn: !!user,
   };
 }

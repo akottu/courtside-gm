@@ -11,13 +11,14 @@ import { PoolLabel } from "@/components/ui/TeamBadge";
 import { trackShare } from "@/data/track";
 import { useAuth } from "@/hooks/AuthContext";
 import { useCopyToClipboard } from "@/hooks/useCopyToClipboard";
+import { usePuzzleStart } from "@/hooks/usePuzzleDayBoard";
 import { useRescueJob } from "@/hooks/useRescueJob";
 import { practicePuzzleId } from "@/domain/modes/puzzleIds";
 import { rescueShare } from "@/domain/modes/rescueJob";
 import PuzzleActions from "./PuzzleActions";
 import PuzzleRatingNote from "./PuzzleRatingNote";
 import RescueBanner from "./RescueBanner";
-import RescueDayBoard from "./RescueDayBoard";
+import PuzzleStandings from "./PuzzleStandings";
 
 /** Rescue Job: today's (or ?p= a practice) rescue on the draft screen, then its results and the day's board. */
 export default function RescueJob() {
@@ -27,6 +28,7 @@ export default function RescueJob() {
   const g = useRescueJob(params.get("p"));
   const { copy, copied, failed } = useCopyToClipboard();
   const { puzzle, draft, series, scores } = g;
+  usePuzzleStart("rescue-job", g.daily);
   // The players already signed when you took over, marked on the results.
   const signed = useMemo(
     () => new Set([...puzzle.start.userRoster, ...puzzle.start.cpuRoster].flatMap((e) => (e ? [e.player.id] : []))),
@@ -111,7 +113,7 @@ export default function RescueJob() {
         </div>
       }
     >
-      {g.daily && g.board && <RescueDayBoard rows={g.board} meId={user?.id ?? null} />}
+      <PuzzleStandings format="rescue-job" day={g.day} refresh={g.saves} />
     </ModeResults>
   );
 }

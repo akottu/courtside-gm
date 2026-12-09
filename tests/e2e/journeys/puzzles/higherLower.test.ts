@@ -52,7 +52,7 @@ test("a signed-in player plays today's run to a miss: the streak shown is on the
   await guess(jp, todaysGuesses(2));
 
   await jp.page.getByText("2 in a row").waitFor();
-  await jp.page.getByText("On the board.").waitFor();
+  await jp.page.getByText("On the board.", { exact: true }).waitFor();
   const day = currentDay();
   assert.deepEqual(await runsOf(me), [{ daily: true, day, seed: dailyRunSeed(day), streak: 2 }]);
   assertNoPageErrors(jp, "today's run");
@@ -79,7 +79,7 @@ test("a signed-in player plays an endless run to a miss: the streak shown is the
   const streak = replayRun(body.seed, body.guesses)!.streak;
 
   await jp.page.getByText(`${streak} in a row`).waitFor();
-  await jp.page.getByText("On the board.").waitFor();
+  await jp.page.getByText("On the board.", { exact: true }).waitFor();
   assert.deepEqual(await runsOf(me), [{ daily: false, day: currentDay(), seed: body.seed, streak }]);
   assertNoPageErrors(jp, "endless run");
   await jp.context.close();
