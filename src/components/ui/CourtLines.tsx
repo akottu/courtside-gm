@@ -76,106 +76,141 @@ function light(hex: string): boolean {
   return 0.299 * r + 0.587 * g + 0.114 * b > 160;
 }
 
+// A half court in feet (NBA): 50 wide, 47 from the baseline (top) to the half-court line (bottom).
+const W_FT = 50;
+const L_FT = 47;
+const pctX = (ft: number) => `${(ft / W_FT) * 100}%`;
+const pctY = (ft: number) => `${(ft / L_FT) * 100}%`;
+// The 3-point line: corners 3 ft in, then the 23.75 ft arc around the rim (5.25 ft from the baseline).
+const RIM_Y = 5.25;
+const ARC_R = 23.75;
+const CORNER_Y = RIM_Y + Math.sqrt(ARC_R ** 2 - 22 ** 2);
+const THREE = `M3 0 L3 ${CORNER_Y} A${ARC_R} ${ARC_R} 0 0 0 47 ${CORNER_Y} L47 0`;
+
 /**
  * Just the floor and its markings, filling the nearest positioned box (also
- * the locker's swatches): the city band around the edge, a lane at each end
- * in the court's pattern, the arcs, the half-court line and the center mark
- * with the GM's initials.
+ * the locker's swatches): the city band around the edge, and a half court at
+ * its true shape (it never stretches): the baseline at the top with the rim,
+ * the lane in the court's pattern, the free-throw circle and the 3-point
+ * line, and the half-court line at the bottom through the center mark with
+ * the GM's initials. `fit="width"` lays the half court across the full width
+ * from the top (a roster on it; a taller box shows more floor below the
+ * half-court line); `fit="height"` fits the whole half court in the box (a
+ * swatch).
  */
-export default function CourtLines({ court, initials }: { court: Court; initials?: string }) {
+export default function CourtLines({
+  court,
+  initials,
+  fit = "width",
+}: {
+  court: Court;
+  initials?: string;
+  fit?: "width" | "height";
+}) {
   const line = court.lines;
   const glow = court.glow ? `0 0 6px ${line}, 0 0 2px ${line}` : undefined;
   const lineStyle: CSSProperties = { borderColor: line, boxShadow: glow };
-  const lane = (end: "top" | "bottom"): CSSProperties => ({
-    [end]: 0,
-    left: "30%",
-    right: "30%",
-    height: "21%",
-    background: paintOf(court.paintStyle, court.paint, court.trim),
-    borderStyle: "solid",
-    borderWidth: end === "top" ? "0 2px 2px 2px" : "2px 2px 0 2px",
-    borderColor: line,
-    // A second stroke inside the lane in the trim color (two-tone paint), or the glow.
-    boxShadow:
-      glow ?? (court.paintStyle === "outline" ? `inset 0 0 0 3px ${court.trim}` : `inset 0 0 0 2px ${court.trim}`),
-  });
-  const arc = (end: "top" | "bottom"): CSSProperties => ({
-    [end]: 0,
-    left: "8%",
-    right: "8%",
-    height: "34%",
-    borderStyle: "solid",
-    borderWidth: end === "top" ? "0 2px 2px 2px" : "2px 2px 0 2px",
-    borderRadius: end === "top" ? "0 0 50% 50% / 0 0 100% 100%" : "50% 50% 0 0 / 100% 100% 0 0",
-    ...lineStyle,
-  });
   const shape = SHAPES[court.centerShape];
   const round = !shape;
   // Initials: dark on a light mark, else the line color if it reads, else white.
   const ink = light(court.center) ? "#0A0A0A" : light(line) && court.centerShape !== "sunburst" ? line : W;
   const apron = court.apron;
+  const stroke = { stroke: line, strokeWidth: 2, fill: "none", vectorEffect: "non-scaling-stroke" as const };
   return (
-    <div className="pointer-events-none absolute inset-0" style={{ background: apron?.color }} aria-hidden>
+    <div
+      className="pointer-events-none absolute inset-0"
+      style={{ background: apron?.color, borderRadius: "inherit" }}
+      aria-hidden
+    >
       {apron && (
-        <>
-          <span
-            className="absolute inset-x-0 top-0 truncate text-center text-3xs font-black uppercase tracking-[0.3em]"
-            style={{ color: court.trim === apron.color ? line : court.trim, lineHeight: "14px" }}
-          >
-            {apron.text}
-          </span>
-          <span
-            className="absolute inset-x-0 bottom-0 truncate text-center text-3xs font-black uppercase tracking-[0.3em]"
-            style={{ color: court.trim === apron.color ? line : court.trim, lineHeight: "14px" }}
-          >
-            {apron.text}
-          </span>
-        </>
+        <span
+          className="absolute inset-x-0 top-0 truncate text-center text-3xs font-black uppercase tracking-[0.3em]"
+          style={{ color: court.trim === apron.color ? line : court.trim, lineHeight: "14px" }}
+        >
+          {apron.text}
+        </span>
       )}
       <div
         className="absolute overflow-hidden"
         style={{
-          inset: apron ? "14px 6px" : 0,
+          inset: apron ? "14px 6px 6px" : 0,
           background: FLOORS[court.floor],
           outline: apron ? `2px solid ${line}` : undefined,
+          // The boundary follows the card's rounded corners.
+          borderRadius: apron ? 10 : "inherit",
         }}
       >
-        <div className="absolute" style={arc("top")} />
-        <div className="absolute" style={arc("bottom")} />
-        <div className="absolute" style={lane("top")} />
-        <div className="absolute" style={lane("bottom")} />
+        {/* The half court, at 50:47 whatever the box. */}
         <div
-          className="absolute inset-x-0 top-1/2 h-0.5 -translate-y-1/2"
-          style={{ background: line, boxShadow: glow }}
-        />
-        <div className="absolute left-1/2 top-1/2 aspect-square w-[30%] max-w-[120px] -translate-x-1/2 -translate-y-1/2">
-          {round ? (
-            <div
-              className="flex h-full w-full items-center justify-center rounded-full border-2 font-extrabold"
-              style={{
-                ...lineStyle,
-                background: centerFill(court),
-                color: ink,
-                boxShadow:
-                  court.centerShape === "double"
-                    ? `inset 0 0 0 4px ${court.center}, inset 0 0 0 6px ${court.trim}`
-                    : glow,
-              }}
-            >
-              {initials && <Initials text={initials} on={court.centerShape} />}
-            </div>
-          ) : (
-            <>
-              {/* The line color behind, the mark 2px in from it: a stroke around a clipped shape. */}
-              <div className="absolute inset-0" style={{ background: line, clipPath: shape }} />
+          className={
+            fit === "width"
+              ? "absolute inset-x-0 top-0 aspect-[50/47]"
+              : "absolute inset-y-0 left-1/2 aspect-[50/47] h-full -translate-x-1/2"
+          }
+        >
+          {/* The lane, 16 ft wide to the free-throw line 19 ft out, in the court's pattern. */}
+          <div
+            className="absolute"
+            style={{
+              top: 0,
+              left: pctX(17),
+              width: pctX(16),
+              height: pctY(19),
+              background: paintOf(court.paintStyle, court.paint, court.trim),
+              border: `2px solid ${line}`,
+              borderTop: 0,
+              boxShadow:
+                glow ??
+                (court.paintStyle === "outline" ? `inset 0 0 0 3px ${court.trim}` : `inset 0 0 0 2px ${court.trim}`),
+            }}
+          />
+          <svg
+            className="absolute inset-0 h-full w-full overflow-visible"
+            viewBox={`0 0 ${W_FT} ${L_FT}`}
+            preserveAspectRatio="none"
+            style={court.glow ? { filter: `drop-shadow(0 0 3px ${line})` } : undefined}
+          >
+            <path d={THREE} {...stroke} />
+            {/* Free-throw circle, the backboard and the rim. */}
+            <circle cx={25} cy={19} r={6} {...stroke} />
+            <line x1={22} y1={4} x2={28} y2={4} {...stroke} />
+            <circle cx={25} cy={RIM_Y} r={0.9} {...stroke} />
+            {/* The half-court line along the bottom. */}
+            <line x1={0} y1={L_FT} x2={W_FT} y2={L_FT} {...stroke} />
+          </svg>
+          {/* The center mark, cut by the half-court line: the top half is this end's. */}
+          <div
+            className="absolute aspect-square w-[24%] max-w-[120px] -translate-x-1/2 -translate-y-1/2"
+            style={{ left: "50%", top: "100%" }}
+          >
+            {round ? (
               <div
-                className="absolute inset-[3px] flex items-center justify-center font-extrabold"
-                style={{ background: centerFill(court), clipPath: shape, color: ink }}
+                className="flex h-full w-full items-start justify-center rounded-full border-2 font-extrabold"
+                style={{
+                  ...lineStyle,
+                  background: centerFill(court),
+                  color: ink,
+                  boxShadow:
+                    court.centerShape === "double"
+                      ? `inset 0 0 0 4px ${court.center}, inset 0 0 0 6px ${court.trim}`
+                      : glow,
+                }}
               >
                 {initials && <Initials text={initials} on={court.centerShape} />}
               </div>
-            </>
-          )}
+            ) : (
+              <>
+                {/* The line color behind, the mark 2px in from it: a stroke around a clipped shape. */}
+                <div className="absolute inset-0" style={{ background: line, clipPath: shape }} />
+                <div
+                  className="absolute inset-[3px] flex items-start justify-center font-extrabold"
+                  style={{ background: centerFill(court), clipPath: shape, color: ink }}
+                >
+                  {initials && <Initials text={initials} on={court.centerShape} />}
+                </div>
+              </>
+            )}
+          </div>
         </div>
         {court.shimmer && (
           <div className="absolute inset-0 overflow-hidden">
@@ -192,11 +227,5 @@ const W = "#FFFFFF";
 /** The initials, on a dark chip where the mark is busy (sunburst, claw, ball). */
 function Initials({ text, on }: { text: string; on: CenterShape }) {
   const busy = on === "sunburst" || on === "claw" || on === "ball";
-  return (
-    <span
-      className={`text-sm ${busy ? "rounded bg-black/70 px-1 text-white" : ""} ${on === "crown" || on === "mountain" ? "mt-3" : ""}`}
-    >
-      {text}
-    </span>
-  );
+  return <span className={`mt-[18%] text-sm ${busy ? "rounded bg-black/70 px-1 text-white" : ""}`}>{text}</span>;
 }

@@ -3,13 +3,17 @@ import PlayerSilhouette from "@/components/ui/PlayerSilhouette";
 import { IconText } from "@/components/ui/Icon";
 import TraitChip, { TraitNote } from "@/components/ui/TraitChip";
 import { penaltyForSlot } from "@/domain/draft/positionPenalty";
-import { tierBorder, tierText } from "@/components/ui/tierStyle";
+import { tierBorder, tierRing, tierText } from "@/components/ui/tierStyle";
 import { playerLine, ROSTER_POSITIONS, jerseyNumber } from "@/domain/types";
 import type { Player } from "@/domain/types";
 
 // The card backgrounds (neutral-900 to neutral-950), drawn inside the metal border.
 const ROW_FILL = "linear-gradient(to right, #171717, #0a0a0a)";
 const CARD_FILL = "linear-gradient(to bottom, #171717, #0a0a0a)";
+// On a court (CourtFloor marks it `on-court`), rows and compact cards go see-through: the inline metal
+// border and fill give way to a dark glass, and the metal is drawn as its own ring (tierRing).
+const ON_COURT = "relative [.on-court_&]:!bg-none [.on-court_&]:!bg-neutral-950/55 [.on-court_&]:backdrop-blur-sm";
+const ringClass = (cls: string) => `${cls} hidden [.on-court_&]:block`;
 
 interface PlayerCardProps {
   player: Player;
@@ -59,14 +63,16 @@ export default function PlayerCard({
   // ── Compact horizontal row (for results page) ──────────────────────
   if (size === "row") {
     const border = showRating ? tierBorder(player.rating, ROW_FILL) : null;
+    const ring = showRating ? tierRing(player.rating) : null;
 
     return (
       <div
-        className={`flex min-w-0 items-center gap-1.5 rounded-xl border-2 bg-gradient-to-r from-neutral-900 to-neutral-950 px-1.5 py-1.5 ${
+        className={`flex min-w-0 items-center gap-1.5 rounded-xl border-2 bg-gradient-to-r from-neutral-900 to-neutral-950 px-1.5 py-1.5 ${ON_COURT} ${
           border ? border.className : "border-neutral-800"
         } ${className}`}
         style={border?.style}
       >
+        {ring && <span aria-hidden className={ringClass(ring.className)} style={ring.style} />}
         {/* Position badge */}
         {assignedPosition && (
           <span className="w-6 shrink-0 text-center text-3xs font-bold text-neutral-400">{assignedPosition}</span>
@@ -123,14 +129,16 @@ export default function PlayerCard({
   // ── Compact horizontal card (md) — jersey left, info middle, rating right ──
   if (size === "md") {
     const border = showRating ? tierBorder(player.rating, ROW_FILL, true) : null;
+    const ring = showRating ? tierRing(player.rating, true) : null;
 
     return (
       <div
-        className={`w-full max-w-md rounded-2xl border-2 bg-gradient-to-r from-neutral-900 to-neutral-950 p-3 ${
+        className={`w-full max-w-md rounded-2xl border-2 bg-gradient-to-r from-neutral-900 to-neutral-950 p-3 ${ON_COURT} ${
           border ? border.className : "border-neutral-800"
         } ${className}`}
         style={border?.style}
       >
+        {ring && <span aria-hidden className={ringClass(ring.className)} style={ring.style} />}
         <div className="flex items-center gap-3">
           {/* Jersey — full height left column */}
           <PlayerSilhouette

@@ -141,6 +141,48 @@ body {
   }
 }
 
+/* tierRing: the metal border as its own layer, cut to a 2px ring by a mask, so the card under it can be
+   see-through. Covers the card's (transparent) 2px border; drawn only on a court (.on-court). */
+.tier-ring {
+  position: absolute;
+  inset: -2px;
+  padding: 2px;
+  border-radius: inherit;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size:
+    250% 100%,
+    100% 100%;
+  background-position:
+    160% 0,
+    0 0;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+@keyframes tier-shine-ring {
+  0% {
+    background-position:
+      160% 0,
+      0 0;
+  }
+  45%,
+  100% {
+    background-position:
+      -60% 0,
+      0 0;
+  }
+}
+
+.tier-ring.tier-shine {
+  animation: tier-shine-ring 4.5s ease-in-out infinite;
+}
+
 .tier-text.tier-shine {
   animation: tier-shine-text 4.5s ease-in-out infinite;
 }

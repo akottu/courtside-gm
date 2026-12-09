@@ -63,7 +63,7 @@ export default function CourtShop({
               title={locked && unlock ? `Earn "${unlock.name}": ${unlock.description}` : undefined}
               onClick={() => (have ? onWear({ court: id }) : onBuy(`court:${id}`, { court: id }))}
             >
-              <CourtLines court={c} initials={courtInitials(displayName)} />
+              <CourtLines court={c} initials={courtInitials(displayName)} fit="height" />
               <span className="absolute inset-x-0 bottom-0 bg-black/70 px-2 py-1 text-2xs font-semibold text-white">
                 {c.label}{" "}
                 <span className="text-neutral-400">

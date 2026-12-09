@@ -38,7 +38,7 @@ import GameInfoButtons from "@/components/play/GameInfoButtons";
 import { takenFrom } from "./PoolPlayersSheet";
 import { draftModeId } from "@/domain/modes/modeRules";
 import type { GameOrigin } from "@/hooks/gameOrigin";
-import { jerseyNumber } from "@/domain/types";
+import { jerseyNumber, ROSTER_SIZE } from "@/domain/types";
 
 interface DraftBoardProps {
   draft: DraftState;
@@ -156,6 +156,43 @@ export default function DraftBoard({
               ? `${draft.packages ? "Pair" : "Player"} ${Math.min(drafted + 1, draft.pool.length)} of ${draft.pool.length}`
               : undefined;
 
+  // Each side's roster slots: the first five on the court, the rest (Full GM's bench) under it.
+  const userSlots = userShown.map((entry, i) => (
+    <RosterSlot
+      key={i}
+      entry={entry}
+      index={i}
+      slotLabel={
+        shownRules.slotNotes ? `${shownRules.slotLabels[i]} · ${shownRules.slotNotes[i]}` : shownRules.slotLabels[i]
+      }
+      slotPenalty={shownRules.penalty}
+      placeable={draft.phase === "placing" && (draft.placementOptions?.includes(i) ?? false)}
+      penalty={isPenaltyMode && draft.pendingEntry ? rules.penalty(draft.pendingEntry.player.positions, i) : undefined}
+      chemistrySlots={userChem.slots}
+      chemistryBonus={userChem.bonuses[i]}
+      category={draft.category}
+      onPlace={onPlace}
+      noPrice={!!draft.snake || !!draft.cut}
+      note={draft.oneManShow ? oneManNote(userShown, i) : draft.market ? marketNote(draft, "user", i) : undefined}
+    />
+  ));
+  const cpuSlots = cpuShown.map((entry, i) => (
+    <RosterSlot
+      key={i}
+      entry={entry}
+      index={i}
+      slotLabel={
+        shownRules.slotNotes ? `${shownRules.slotLabels[i]} · ${shownRules.slotNotes[i]}` : shownRules.slotLabels[i]
+      }
+      slotPenalty={shownRules.penalty}
+      chemistrySlots={cpuChem.slots}
+      chemistryBonus={cpuChem.bonuses[i]}
+      category={draft.category}
+      noPrice={!!draft.snake || !!draft.cut}
+      note={draft.oneManShow ? oneManNote(cpuShown, i) : draft.market ? marketNote(draft, "cpu", i) : undefined}
+    />
+  ));
+
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-[1180px] flex-col">
       <Header
@@ -225,38 +262,13 @@ export default function DraftBoard({
                 {pkg ? `${filled(draft.userRoster) * 2}/6` : `${filled(draft.userRoster)}/${draft.userRoster.length}`}
               </span>
             </h2>
-            <CourtFloor court={userCourt} initials={courtInitials(displayName)} className="flex flex-col gap-2">
-              {userShown.map((entry, i) => (
-                <RosterSlot
-                  key={i}
-                  entry={entry}
-                  index={i}
-                  slotLabel={
-                    shownRules.slotNotes
-                      ? `${shownRules.slotLabels[i]} · ${shownRules.slotNotes[i]}`
-                      : shownRules.slotLabels[i]
-                  }
-                  slotPenalty={shownRules.penalty}
-                  placeable={draft.phase === "placing" && (draft.placementOptions?.includes(i) ?? false)}
-                  penalty={
-                    isPenaltyMode && draft.pendingEntry
-                      ? rules.penalty(draft.pendingEntry.player.positions, i)
-                      : undefined
-                  }
-                  chemistrySlots={userChem.slots}
-                  chemistryBonus={userChem.bonuses[i]}
-                  category={draft.category}
-                  onPlace={onPlace}
-                  noPrice={!!draft.snake || !!draft.cut}
-                  note={
-                    draft.oneManShow
-                      ? oneManNote(userShown, i)
-                      : draft.market
-                        ? marketNote(draft, "user", i)
-                        : undefined
-                  }
-                />
-              ))}
+            <CourtFloor
+              court={userCourt}
+              initials={courtInitials(displayName)}
+              className="flex flex-col gap-2"
+              bench={userSlots.length > ROSTER_SIZE ? userSlots.slice(ROSTER_SIZE) : undefined}
+            >
+              {userSlots.slice(0, ROSTER_SIZE)}
               {pkg && <CutSlot entry={pkg.user.cut} category={draft.category} />}
             </CourtFloor>
           </div>
@@ -371,27 +383,13 @@ export default function DraftBoard({
                 {pkg ? `${filled(draft.cpuRoster) * 2}/6` : `${filled(draft.cpuRoster)}/${draft.cpuRoster.length}`}
               </span>
             </h2>
-            <CourtFloor court={oppCourt} initials={courtInitials(opponent)} className="flex flex-col gap-2">
-              {cpuShown.map((entry, i) => (
-                <RosterSlot
-                  key={i}
-                  entry={entry}
-                  index={i}
-                  slotLabel={
-                    shownRules.slotNotes
-                      ? `${shownRules.slotLabels[i]} · ${shownRules.slotNotes[i]}`
-                      : shownRules.slotLabels[i]
-                  }
-                  slotPenalty={shownRules.penalty}
-                  chemistrySlots={cpuChem.slots}
-                  chemistryBonus={cpuChem.bonuses[i]}
-                  category={draft.category}
-                  noPrice={!!draft.snake || !!draft.cut}
-                  note={
-                    draft.oneManShow ? oneManNote(cpuShown, i) : draft.market ? marketNote(draft, "cpu", i) : undefined
-                  }
-                />
-              ))}
+            <CourtFloor
+              court={oppCourt}
+              initials={courtInitials(opponent)}
+              className="flex flex-col gap-2"
+              bench={cpuSlots.length > ROSTER_SIZE ? cpuSlots.slice(ROSTER_SIZE) : undefined}
+            >
+              {cpuSlots.slice(0, ROSTER_SIZE)}
               {pkg && <CutSlot entry={pkg.cpu.cut} category={draft.category} />}
             </CourtFloor>
           </div>
