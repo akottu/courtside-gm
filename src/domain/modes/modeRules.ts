@@ -9,7 +9,7 @@ import { cpuModeOf } from "@/domain/cpu/cpuBrain";
 import type { DraftState } from "@/domain/draft/draft";
 import { BLACKTOP_BUDGET } from "./blacktop";
 import { BTN_PAR_MARGIN } from "./beatTheNumber";
-import { CINDERELLA_ROUND_COUNT, seedFacility, yourFacility } from "./cinderella";
+import { CINDERELLA_ROUND_COUNT, WEEKEND_FACILITIES, seedFacility } from "./cinderella";
 import { GM_BUDGET, GM_ROSTER_SIZE } from "./fullGm";
 import { groupRules, type RuleStep } from "./groupRules";
 import { LUX_HARD_CAP, LUX_SOFT_CAP } from "./luxuryTax";
@@ -294,7 +294,7 @@ const STEPS: Record<string, RuleStep[]> = {
     },
     {
       title: "The run builds",
-      text: `You start with a ${yourFacility(0).name}. Every win upgrades it, up to an ${yourFacility(4).name}.`,
+      text: `You start with ${WEEKEND_FACILITIES[0].name}. Survive a weekend and the tournament money buys an upgrade over the week off: a ${WEEKEND_FACILITIES[1].name} for the Sweet 16, an ${WEEKEND_FACILITIES[2].name} for the Final Four.`,
     },
     {
       ...ONE_LOSS,
