@@ -31,7 +31,7 @@ import { duelDraft, ELO_TARGETS } from "@/domain/cpu/cpuArena";
 import { cpuGroupAction, groupBrainBid } from "@/domain/cpu/groupBrain";
 import { chemistryBoost } from "@/domain/draft/chemistry";
 import { createModeDraft, pickSlotFromOptions } from "@/domain/draft/draft";
-import { CINDERELLA_ROUNDS, cinderellaBudget } from "@/domain/modes/cinderella";
+import { seedFacility, seedLevel, YOUR_FACILITY } from "@/domain/modes/cinderella";
 import { drawPool, getPool } from "@/domain/players/pools";
 import { pickRandomPool } from "@/domain/players/randomPool";
 import {
@@ -295,16 +295,14 @@ function againstYou(mode: string, play: (you: CpuTier, cpu: CpuTier, seed: strin
   ) as Record<CpuTier, number>;
 }
 
-/** Cinderella: your side drafts with the budget it has when it meets this level (Rookie: the first round's). */
+/** Cinderella: a full-budget draft against the level, with the seeds' facilities (yours a Practice Gym). */
 function cinderella(you: CpuTier, cpu: CpuTier, seed: string): number {
-  const round = Math.max(1, CINDERELLA_ROUNDS.findIndex((r) => r.difficulty === cpu) + 1);
+  const opponentSeed = Math.max(1, [...Array(16)].findIndex((_, i) => seedLevel(i + 1) === cpu) + 1);
   return withSeed(seed, () => {
     const id = pickRandomPool();
-    const d = playBotDraft(
-      createModeDraft({ category: id, pool: drawPool(id), difficulty: cpu, userBudget: cinderellaBudget(round) }),
-      you,
-    );
-    return simulateSeries(d.userRoster, d.cpuRoster, d.category, `${seed}:s`).winner === "user" ? 1 : 0;
+    const d = playBotDraft(createModeDraft({ category: id, pool: drawPool(id), difficulty: cpu }), you);
+    const adjust = { user: YOUR_FACILITY.bonus, cpu: seedFacility(opponentSeed).bonus };
+    return simulateSeries(d.userRoster, d.cpuRoster, d.category, `${seed}:s`, { adjust }).winner === "user" ? 1 : 0;
   });
 }
 

@@ -1,12 +1,12 @@
-// The AI GMs' solo runs (src/server/botGames.ts): a Cinderella round drafted on
-// that round's short budget against its CPU level (playBotGame), and a whole
+// The AI GMs' solo runs (src/server/botGames.ts): a Cinderella round drafted with
+// the full budget against the expected seed's level (playBotGame), and a whole
 // Survivor run (playBotSurvivorRun): the draft, then round after round against
 // a fresh CPU team, its best player retiring after each win, until a series is
 // lost or BOT_SURVIVOR_MAX_ROUNDS.
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { BOT_SURVIVOR_MAX_ROUNDS, playBotGame, playBotSurvivorRun } from "@/server/botGames";
-import { cinderellaBudget } from "@/domain/modes/cinderella";
+import { STARTING_BUDGET } from "@/domain/types";
 import { survivorLevel } from "@/domain/modes/survivor";
 
 const BOT = "b0100000-0000-0000-0000-000000000001";
@@ -16,12 +16,12 @@ const spent = (g: { user_roster: unknown }) => roster(g).reduce((s, r) => s + r.
 
 // ── Happy ───────────────────────────────────────────────────────────
 
-test("a Cinderella round is saved in its mode, the bot spending within that round's budget", () => {
+test("a Cinderella round is saved in its mode, drafted with the full budget", () => {
   for (const round of [1, 4]) {
     const g = playBotGame("cinderella", BOT, "all-star", `cin-${round}`, round)!;
     assert.equal(g.mode, "cinderella");
     assert.equal(roster(g).length, 5);
-    assert.ok(spent(g) <= cinderellaBudget(round), `round ${round}: spent ${spent(g)}`);
+    assert.ok(spent(g) <= STARTING_BUDGET, `round ${round}: spent ${spent(g)}`);
     assert.equal("start_budget" in g, false);
   }
 });
