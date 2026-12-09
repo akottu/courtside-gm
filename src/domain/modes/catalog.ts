@@ -115,7 +115,7 @@ const ENTRIES: Omit<ModeInfo, "color">[] = [
     name: "Cinderella",
     emoji: "🪄",
     href: "/cinderella",
-    tagline: "The 16 seed in a 64-team bracket · beat the 1 seed and keep going",
+    tagline: "The 16 seed in a 64-team bracket · one game a round, win or go home",
     kind: "Solo",
     plays: ["Solo"],
   },

@@ -18,12 +18,13 @@ import { historyOf, serializeModeRoster, seriesLogOf } from "@/domain/modes/mode
 import {
   CINDERELLA_ROUND_COUNT,
   CINDERELLA_ROUNDS,
+  CINDERELLA_WINS_NEEDED,
+  seedFacility,
+  yourFacility,
   cinderellaBracket,
   cinderellaRound,
   REGIONS,
-  seedFacility,
   teamLabel,
-  YOUR_FACILITY,
   yourPath,
   type Bracket,
   type BracketTeam,
@@ -200,7 +201,8 @@ function Hub({ run, onPlay, onNewRun }: { run: SavedRun; onPlay: () => void; onN
             </h1>
             {bracket.opponent && (
               <p className="mt-1.5 text-[15px] text-neutral-300">
-                Next: <OpponentLine team={bracket.opponent} /> · you have a {YOUR_FACILITY.name}
+                Next: <OpponentLine team={bracket.opponent} /> · your {yourFacility(won).name} · one game, win or go
+                home
                 {best > 0 && ` · best: ${best === CINDERELLA_ROUND_COUNT ? "champion" : `${best} won`}`}
               </p>
             )}
@@ -234,10 +236,11 @@ function Hub({ run, onPlay, onNewRun }: { run: SavedRun; onPlay: () => void; onN
           <SectionLabel id="how-h">How it works</SectionLabel>
           <p className="text-sm leading-relaxed text-neutral-300">
             Sixty-three AI GMs and you, the 16 seed. Every round is a fresh draft from a random pool with the full $
-            {STARTING_BUDGET}, and a best-of-7 against whoever came out of your part of the bracket. Seeds set their CPU
-            level and facilities: a 1 seed is a Legend with an {seedFacility(1).name}. Win the first and the 8/9 winner
-            is next, the easiest round there is. Luck is on, here and across the bracket: that&rsquo;s how upsets
-            happen.
+            {STARTING_BUDGET}, then one game against whoever came out of your part of the bracket: win and you advance,
+            lose and you&rsquo;re out. Seeds set their CPU level and facilities, so the 1 seed is a Legend with an{" "}
+            {seedFacility(1).name}. You start with a {yourFacility(0).name} and every win upgrades it, so the run
+            builds. Win the first and the 8/9 winner is next, the easiest round there is. One game is where upsets live,
+            here and across the bracket.
           </p>
         </section>
       </PageMain>
@@ -287,7 +290,7 @@ function CinderellaInner() {
     () =>
       draft && done && playing && opponent
         ? simulateSeries(draft.userRoster, draft.cpuRoster, draft.category, `cin-r${round}`, {
-            adjust: { user: YOUR_FACILITY.bonus, cpu: opponent.facility.bonus },
+            winsNeeded: CINDERELLA_WINS_NEEDED,
           })
         : null,
     [draft, done, playing, opponent, round],
@@ -361,7 +364,7 @@ function CinderellaInner() {
                 <Icon name="wand_stars" className="align-[-3px] text-base" /> {stage.name}
                 <span className="font-normal text-neutral-400">
                   {" "}
-                  · {REGIONS[before.region]} · your {YOUR_FACILITY.name} vs their {opponent.facility.name}
+                  · {REGIONS[before.region]} · your {yourFacility(round - 1).name} vs their {opponent.facility.name}
                 </span>
               </span>
               <span className="text-neutral-400">
@@ -379,9 +382,9 @@ function CinderellaInner() {
   const bracketNow = after ? bracketOf(after) : before;
   const won = series.winner === "user";
   const champion = won && round === CINDERELLA_ROUND_COUNT;
-  // Team strength as the series played it: lineup, chemistry and facilities.
+  // Team strength as the game played it: lineup, chemistry and facilities.
   const userStrength =
-    teamStrength(draft.userRoster) + chemistryBoost(draft.userRoster, draft.category) + YOUR_FACILITY.bonus;
+    teamStrength(draft.userRoster) + chemistryBoost(draft.userRoster, draft.category) + yourFacility(round - 1).bonus;
   const cpuStrength =
     teamStrength(draft.cpuRoster) + chemistryBoost(draft.cpuRoster, draft.category) + opponent.facility.bonus;
   const labels = rulesOf(draft).slotLabels as string[];
@@ -394,7 +397,8 @@ function CinderellaInner() {
           "👑 Champions. The 16 seed cut down the nets."
         ) : won && bracketNow.opponent ? (
           <>
-            On to the {next.name}: <OpponentLine team={bracketNow.opponent} />
+            On to the {next.name}, your gym upgraded to a {yourFacility(round).name}:{" "}
+            <OpponentLine team={bracketNow.opponent} />
           </>
         ) : (
           `Out in the ${stage.name} to ${teamLabel(opponent)}`

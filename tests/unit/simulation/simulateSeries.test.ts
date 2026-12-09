@@ -39,6 +39,21 @@ test("a series stops the game a side reaches four wins, never past seven", () =>
   assert.ok(lengths.has(4) && lengths.has(7), `series lengths seen: ${Array.from(lengths)}`);
 });
 
+test("one win needed (Cinderella's single game): the series is one game, 1-0", () => {
+  const user = naturalFive(81);
+  const cpu = naturalFive(80);
+  let upsets = 0;
+  for (const s of seeds("ss-one", 200)) {
+    const r = withSeed(s, () => simulateSeries(user, cpu, undefined, `one-${s}`, { winsNeeded: 1 }));
+    assert.equal(r.games.length, 1);
+    assert.equal(r.userWins + r.cpuWins, 1);
+    assert.equal(r.winner, r.games[0].userWin ? "user" : "cpu");
+    if (r.winner === "cpu") upsets++;
+  }
+  // One game is closer to a coin flip than a series: the weaker five wins a real share.
+  assert.ok(upsets > 40, `upsets ${upsets}/200`);
+});
+
 test("home court runs 2-2-1-1-1: the user hosts games 1, 2, 5 and 7", () => {
   const user = naturalFive(80);
   const cpu = naturalFive(80);

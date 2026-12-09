@@ -197,6 +197,8 @@ export function simulateSeries(
     noiseScale?: number;
     /** Added to each side's team score before the series (Luxury Tax takes its tax off here). */
     adjust?: { user: number; cpu: number };
+    /** Wins that take it: 4 (best of 7, the default), or 1 for a single game (Cinderella). */
+    winsNeeded?: number;
   } = {},
 ): SeriesResult {
   const prefix = streamPrefix ?? "sim";
@@ -216,7 +218,8 @@ export function simulateSeries(
   let cpuWins = 0;
   let game = 1;
 
-  while (userWins < WINS_TO_TAKE_SERIES && cpuWins < WINS_TO_TAKE_SERIES && game <= SERIES_GAMES) {
+  const toWin = opts.winsNeeded ?? WINS_TO_TAKE_SERIES;
+  while (userWins < toWin && cpuWins < toWin && game <= SERIES_GAMES) {
     const result = simulateGame(userStrength, cpuStrength, game, prefix, opts.noiseScale ?? 1);
     games.push(result);
     if (result.userWin) userWins++;
