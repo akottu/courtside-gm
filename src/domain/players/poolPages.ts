@@ -3,7 +3,7 @@
  * pool browser's groups, with its players. Movie and fictional pools are left
  * out (their characters aren't ours to list).
  */
-import { isValidPoolId, getPool } from "./pools";
+import { isValidPoolId, playerCount, poolVersions } from "./pools";
 import { POOL_GROUPS } from "./poolGroups";
 import { getPoolCondition, getPoolCost, poolDisplayInfo } from "@/domain/progression/poolUnlocks";
 import type { Player } from "@/domain/types";
@@ -25,7 +25,10 @@ export interface PoolPage {
   name: string;
   description: string;
   group: string;
+  /** Every version of every player, best first ("2023 Jokic" and "2025 Jokic" are two). */
   players: Player[];
+  /** How many different players that is. */
+  playerCount: number;
   /** Free to play from the start, or how it unlocks. */
   unlock: { free: true } | { free: false; how: string };
 }
@@ -40,7 +43,7 @@ export function poolPages(): PoolPage[] {
   for (const g of POOL_GROUPS) {
     for (const id of g.pools) {
       if (SKIP_POOLS.has(id) || seen.has(id) || !isValidPoolId(id)) continue;
-      const players = getPool(id);
+      const players = poolVersions(id);
       if (!realOnly(players)) continue;
       seen.add(id);
       const info = poolDisplayInfo(id);
@@ -58,7 +61,8 @@ export function poolPages(): PoolPage[] {
         name: info.name,
         description: info.description ?? `NBA players from the ${info.name} pool.`,
         group: g.label,
-        players: [...players].sort((a, b) => b.rating - a.rating || a.name.localeCompare(b.name)),
+        players,
+        playerCount: playerCount(players),
         unlock: free ? { free: true } : { free: false, how },
       });
     }

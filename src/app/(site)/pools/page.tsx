@@ -40,7 +40,7 @@ export default function PoolsPage() {
                     <span className="flex items-baseline justify-between gap-2">
                       <span className="font-bold text-white">{p.name}</span>
                       <span className="shrink-0 text-2xs font-semibold text-neutral-500">
-                        {p.players.length} players{p.unlock.free ? " · free" : ""}
+                        {p.playerCount} players{p.unlock.free ? " · free" : ""}
                       </span>
                     </span>
                     <span className="text-xs leading-snug text-neutral-400">{p.description}</span>
