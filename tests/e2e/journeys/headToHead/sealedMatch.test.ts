@@ -1,6 +1,6 @@
 /**
  * Journey: a sealed-list match between two players. The host sets up a
- * Standard game with "Sealed list" bidding on /play/friends; a friend joins
+ * Standard game with "Sealed list" bidding on New game's "A friend"; a friend joins
  * from the link in their own browser; each fills in and locks in a list on
  * every player in the pool; once both lists are in, the draft plays out on
  * the server and both screens show the result.
@@ -23,7 +23,7 @@ import { STARTING_BUDGET } from "@/domain/types";
 
 const browser = useBrowser();
 
-/** Starting state: a sealed match the host made on /play/friends, joined by a friend; both on its list screen. */
+/** Starting state: a sealed match the host made on New game, joined by a friend; both on its list screen. */
 async function joinedSealedMatch(): Promise<{ host: Gm; friend: Gm; id: string }> {
   const host = await newGm(browser());
   const friend = await newGm(browser());

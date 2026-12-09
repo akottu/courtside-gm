@@ -11,7 +11,7 @@ import { isPoolUnlocked, POOL_CONDITIONS, poolDisplayInfo } from "@/domain/progr
 import { poolSize, searchText } from "@/domain/players/pools";
 
 /**
- * Pool dropdown for Custom Game: 🎲 Random on top, then every pool you've
+ * Pool dropdown for New game: 🎲 Random on top, then every pool you've
  * unlocked and bought, grouped like the pool browser and searchable. Pools
  * too small for the chosen mode (or group size) are left out.
  */

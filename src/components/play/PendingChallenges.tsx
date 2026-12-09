@@ -8,7 +8,7 @@ import { matchAction } from "@/hooks/matchClient";
 import { gameMode } from "@/domain/modes/modes";
 import { usePendingChallenges } from "@/hooks/usePendingChallenges";
 
-/** Challenges waiting on your answer, at the top of Custom Game. */
+/** Challenges waiting on your answer, at the top of New game's Online. */
 export default function PendingChallenges() {
   const router = useRouter();
   const { challenges, refresh } = usePendingChallenges();

@@ -17,7 +17,14 @@ const INVITED_MS = 3000;
  * Friends appear first, then other players. "Invite" copies the link
  * AND sends an in-app notification to the target player.
  */
-export default function InviteByName({ matchLink }: { matchLink: string }) {
+export default function InviteByName({
+  matchLink,
+  onInvite,
+}: {
+  matchLink: string;
+  /** Sends the invite another way (a group lobby keeps it on the game); by default, an in-app notification. */
+  onInvite?: (targetId: string) => void;
+}) {
   const { user } = useAuth();
   const { friends } = useFriends();
   const { sendInvite } = useNotifications();
@@ -37,7 +44,8 @@ export default function InviteByName({ matchLink }: { matchLink: string }) {
     void copy(matchLink);
     trackShare("invite");
     // In-app invite; the server writes the wording and link.
-    void sendInvite(targetId, new URL(matchLink).pathname);
+    if (onInvite) onInvite(targetId);
+    else void sendInvite(targetId, new URL(matchLink).pathname);
 
     setInvited((prev) => new Set(prev).add(targetId));
     timers.current.push(

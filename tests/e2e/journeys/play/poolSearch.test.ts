@@ -5,7 +5,7 @@
  *    matches a pool's name, description or id, and from 3 letters on the
  *    names of the players in it (poolHasPlayer, src/domain/players/pools.ts:
  *    tests/unit/players/poolHasPlayer). No match says "No pools match".
- *  - Custom Game's pool picker on /play/friends
+ *  - New game's pool picker on "A friend"
  *    (src/components/play/PoolPicker.tsx) matches only the pools the player
  *    has unlocked, by name or id. No match leaves it empty. Its player owns
  *    two pools (Modern Day, and Fan Favorites bought), so a search has
@@ -130,7 +130,7 @@ test("/play/cpu: a phone keyboard's curly apostrophe (De’Aaron) finds the same
   }
 });
 
-// ── Custom Game's pool picker (/play/friends) ───────────────────────────────
+// ── New game's pool picker ("A friend") ───────────────────────────────
 
 /** A pool a new player can buy straight away (no wins needed). */
 const BOUGHT = "fan-favorites";
@@ -147,13 +147,13 @@ async function pickerPlayer() {
 }
 
 /**
- * Opens the picker on /play/friends (it starts on Random), waits until it
+ * Opens the picker on New game's "A friend" (it starts on Random), waits until it
  * offers the bought pool (the player's pools have loaded), then searches it.
  * Returns the picker's panel.
  */
 async function searchPicker(jp: JourneyPage, text: string) {
-  await jp.page.goto(appUrl("/play/friends"));
-  await jp.page.getByRole("heading", { level: 1, name: "Custom Game" }).waitFor();
+  await jp.page.goto(appUrl("/play/new?vs=friend"));
+  await jp.page.getByRole("button", { name: "Create & get a link" }).waitFor();
   await jp.page.getByRole("button", { name: /Random Pool$/ }).click();
   const box = jp.page.getByRole("textbox", { name: "Search pools" });
   const panel = box.locator("xpath=..");
@@ -162,7 +162,7 @@ async function searchPicker(jp: JourneyPage, text: string) {
   return panel;
 }
 
-test("Custom Game: searching the picker and picking the pool creates the game in that pool", async () => {
+test("New game, A friend: searching the picker and picking the pool creates the game in that pool", async () => {
   const jp = await pickerPlayer();
   const panel = await searchPicker(jp, "modern");
 
@@ -171,7 +171,7 @@ test("Custom Game: searching the picker and picking the pool creates the game in
   // The picker closes on the pick and the setup names the pool.
   await jp.page.getByRole("textbox", { name: "Search pools" }).waitFor({ state: "hidden" });
   await jp.page.getByRole("button", { name: new RegExp(`^See the \\d+ players in ${OPEN_NAME}$`) }).waitFor();
-  await jp.page.getByRole("button", { name: "Create & get invite link" }).click();
+  await jp.page.getByRole("button", { name: "Create & get a link" }).click();
   await jp.page.waitForURL(/\/match\/[0-9a-f-]{36}$/);
   const id = new URL(jp.page.url()).pathname.split("/").pop()!;
   const { data, error } = await useLocalStack().admin.from("matches").select("category, host_id").eq("id", id).single();
@@ -181,7 +181,7 @@ test("Custom Game: searching the picker and picking the pool creates the game in
   await jp.context.close();
 });
 
-test("Custom Game: the picker offers nothing for a search with no match, or for a pool the player hasn't unlocked", async () => {
+test("New game, A friend: the picker offers nothing for a search with no match, or for a pool the player hasn't unlocked", async () => {
   const jp = await pickerPlayer();
 
   for (const text of ["zzqx", LOCKED_NAME]) {
@@ -192,7 +192,7 @@ test("Custom Game: the picker offers nothing for a search with no match, or for 
   await jp.context.close();
 });
 
-test("Custom Game: the picker finds a pool searched in odd case with spaces around it", async () => {
+test("New game, A friend: the picker finds a pool searched in odd case with spaces around it", async () => {
   const jp = await pickerPlayer();
 
   const panel = await searchPicker(jp, "  MODERN day ");
