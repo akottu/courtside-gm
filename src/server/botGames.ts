@@ -63,7 +63,22 @@ import { luxuryTaxes } from "@/domain/modes/luxuryTax";
 import { oneManAdjust } from "@/domain/modes/oneManShow";
 import { poolPlayersNeeded } from "@/domain/modes/poolNeeds";
 import { simulateSeries, teamStrength } from "@/domain/simulation/simulation";
-import type { Player } from "@/domain/types";
+import type { Player, Roster } from "@/domain/types";
+import { cinderellaBudget, cinderellaRound, CINDERELLA_ROUND_COUNT } from "@/domain/modes/cinderella";
+import {
+  replacementChoices,
+  retiringSlot,
+  signReplacement,
+  survivorFreeAgents,
+  survivorLevel,
+  survivorOpponent,
+  survivorStrength,
+  survivorTarget,
+  SURVIVOR_MIN_POOL,
+} from "@/domain/modes/survivor";
+
+/** Most rounds one Survivor run of an AI GM's goes (each is a saved game; a person's run has no end). */
+export const BOT_SURVIVOR_MAX_ROUNDS = 6;
 
 /** The modes bots play: every alternative mode (src/server/botTick through the day, plus one each a night). */
 export const BOT_MODES = [
@@ -89,6 +104,8 @@ export const BOT_MODES = [
   "stock-market",
   "gauntlet",
   "playoff-run",
+  "cinderella",
+  "survivor",
 ] as const;
 
 /** Modes the bots play through the CPU arena's draft (both sides are CPU brains there). */
@@ -348,10 +365,26 @@ function playSeededBotGame(
   // Deficit: a coin flip picks the side that starts with $10-20 against $25.
   const deficitShort = mode === "deficit" ? 10 + Math.floor(random("deficit-budget") * 11) : 0;
   const botShort = random("deficit-side") < 0.5;
-  const startBudget = mode === "deficit" ? (botShort ? deficitShort : 25) : sunk ? 50 : undefined;
+  // Cinderella: the round's short budget against a better-seeded CPU's full $25.
+  const startBudget =
+    mode === "deficit"
+      ? botShort
+        ? deficitShort
+        : 25
+      : sunk
+        ? 50
+        : mode === "cinderella"
+          ? cinderellaBudget(gauntletRound)
+          : undefined;
   const cpuStart = mode === "deficit" ? (botShort ? 25 : deficitShort) : sunk ? 50 : 25;
   const cpuDifficulty: CpuDifficulty =
-    mode === "gauntlet" ? gauntletTier(gauntletRound) : mode === "playoff-run" ? BOT_RUN_TIER : (opponent ?? "starter");
+    mode === "gauntlet"
+      ? gauntletTier(gauntletRound)
+      : mode === "playoff-run"
+        ? BOT_RUN_TIER
+        : mode === "cinderella"
+          ? cinderellaRound(gauntletRound).difficulty
+          : (opponent ?? "starter");
   const created = createModeDraft({
     category: poolId,
     pool: drawPool(poolId),
@@ -397,7 +430,9 @@ function playSeededBotGame(
     series,
   );
   // Deficit saves $25 plus the bot's edge (src/data/modeSave).
-  if (startBudget !== undefined) game.start_budget = mode === "deficit" ? 25 + startBudget - cpuStart : startBudget;
+  // (Cinderella's page saves no start budget: the round says it.)
+  if (startBudget !== undefined && mode !== "cinderella")
+    game.start_budget = mode === "deficit" ? 25 + startBudget - cpuStart : startBudget;
   return game;
 }
 
@@ -505,11 +540,12 @@ export function opponentFor(botSkill: CpuDifficulty, roll: number): CpuTier {
 }
 
 /** A bot's next Gauntlet round: its current streak + 1. */
-async function nextGauntletRound(db: SupabaseClient, botId: string): Promise<number> {
+/** A run's next round for a bot: its wins in a row in `mode` since its last loss, plus one. */
+async function nextRunRound(db: SupabaseClient, botId: string, mode: "gauntlet" | "cinderella"): Promise<number> {
   const { data: past } = await db
     .from("games")
     .select("user_won")
-    .eq("mode", "gauntlet")
+    .eq("mode", mode)
     .eq("user_id", botId)
     .order("played_at", { ascending: false })
     .limit(50);
@@ -522,6 +558,87 @@ async function nextGauntletRound(db: SupabaseClient, botId: string): Promise<num
  * anyone's game, and rates it (its rating moves; the CPU's doesn't, since
  * only games against people move a CPU's rating). Returns a line for the log.
  */
+/**
+ * A bot's Survivor run, start to finish: the draft against a Starter, then
+ * round after round against a fresh CPU team from its pool, its best player
+ * retiring after each win for the best free agent left, until a series is
+ * lost (or BOT_SURVIVOR_MAX_ROUNDS). Each round is a game, as a person's is.
+ * Returns null if no pool fits.
+ */
+export function playBotSurvivorRun(
+  botId: string,
+  botSkill: CpuDifficulty,
+  seed: string,
+): { round: number; level: CpuTier; game: BotGameRow }[] | null {
+  return withSeed(seed, () => {
+    const poolId = pickRandomPool(SURVIVOR_MIN_POOL);
+    const pool = drawPool(poolId);
+    const d = playBotDraft(createModeDraft({ category: poolId, pool, difficulty: survivorLevel(1) }), botSkill);
+    if (d.phase !== "done") return null;
+    const labels = [...rulesOf(d).slotLabels];
+    const freeAgents = survivorFreeAgents(poolId, pool);
+    const taken = new Set(d.userRoster.flatMap((e) => (e ? [e.player.id] : [])));
+    const rounds: { round: number; level: CpuTier; game: BotGameRow }[] = [];
+    let yours: Roster = d.userRoster;
+    let theirs: Roster = d.cpuRoster;
+    for (let round = 1; round <= BOT_SURVIVOR_MAX_ROUNDS; round++) {
+      if (round > 1) {
+        theirs = survivorOpponent(round, poolId, seed, survivorTarget(survivorStrength(yours, poolId), round));
+      }
+      const series = simulateSeries(yours, theirs, poolId, `bot-srv-${seed}-r${round}`);
+      const shown: DraftState = { ...d, userRoster: yours, cpuRoster: theirs, history: round === 1 ? d.history : [] };
+      const won = series.winner === "user";
+      rounds.push({
+        round,
+        level: survivorLevel(round),
+        game: row(
+          botId,
+          "survivor",
+          shown,
+          labels,
+          survivorStrength(yours, poolId),
+          survivorStrength(theirs, poolId),
+          scoreLine(series),
+          won,
+          series,
+        ),
+      });
+      if (!won) break;
+      // His best player retires; the best free agent left takes the slot.
+      const slot = retiringSlot(yours);
+      const next = replacementChoices(freeAgents, taken)[0];
+      if (slot < 0 || !next) break;
+      yours = signReplacement(yours, slot, next);
+      taken.add(next.id);
+    }
+    return rounds;
+  });
+}
+
+/** Plays and saves a bot's Survivor run, each round rated against that round's CPU level. */
+async function playAndSaveBotSurvivor(db: SupabaseClient, bot: Bot, seed: string, playedAt?: string): Promise<string> {
+  const run = playBotSurvivorRun(bot.id, bot.skill, seed);
+  if (!run) return `${bot.name} survivor: no pool fit`;
+  let coins = 0;
+  for (const { level, game } of run) {
+    if (playedAt) game.played_at = playedAt;
+    const { data, error } = await db
+      .from("games")
+      .insert(game as unknown as Record<string, unknown>)
+      .select("id")
+      .single();
+    if (error || !data) return `${bot.name} survivor: ${error?.message ?? "not saved"}`;
+    const reward = await rewardGame(db, bot.id, data.id as string, "mode", level, undefined, undefined, {
+      moveCpu: false,
+      aiGm: true,
+    }).catch((e: Error) => e);
+    if (reward instanceof Error) return `${bot.name} survivor: saved, not rewarded (${reward.message})`;
+    coins += reward.total;
+  }
+  const last = run[run.length - 1];
+  return `${bot.name} survivor: ${last.game.user_won ? `survived ${run.length}` : `out in round ${last.round}`} +${coins}c`;
+}
+
 export async function playAndSaveBotGame(
   db: SupabaseClient,
   bot: Bot,
@@ -531,8 +648,18 @@ export async function playAndSaveBotGame(
   /** Mode of the Week: the day's pool and CPU level, and the try the game counts as. */
   week?: { id: string; day: string; pool: string; cpu: CpuDifficulty },
 ): Promise<string> {
-  const opponent = week?.cpu ?? opponentFor(bot.skill, random(`${seed}:opponent`));
-  const round = mode === "gauntlet" ? await nextGauntletRound(db, bot.id) : 1;
+  // Cinderella starts over after the title (six wins in a row).
+  const round =
+    mode === "gauntlet"
+      ? await nextRunRound(db, bot.id, "gauntlet")
+      : mode === "cinderella"
+        ? (((await nextRunRound(db, bot.id, "cinderella")) - 1) % CINDERELLA_ROUND_COUNT) + 1
+        : 1;
+  if (mode === "survivor") return playAndSaveBotSurvivor(db, bot, seed, playedAt);
+  // A run's round plays its own CPU level (and is rated against it); the 1v1 modes one near the bot's.
+  const opponent =
+    week?.cpu ??
+    (mode === "cinderella" ? cinderellaRound(round).difficulty : opponentFor(bot.skill, random(`${seed}:opponent`)));
   const game =
     mode === "standard"
       ? playBotStandardGame(bot.id, bot.skill, seed, opponent)
