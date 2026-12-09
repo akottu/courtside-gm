@@ -152,7 +152,8 @@ export function placePatch(match: MatchRow, userId: string, slot: number): Match
  */
 export function cpuActionFor(match: MatchRow, side: Side, skill: CpuDifficulty = "all-star"): BidAction {
   const s = match.state;
-  if (!s?.currentPlayer) return { passed: true };
+  // Pick Auction bids for the next pick, with nobody up.
+  if (!s?.currentPlayer && !s?.pick) return { passed: true };
   // The engine's CPU bids from the "cpu" side; flip to bid for the host.
   const view = side === "cpu" ? s : flipPerspective(s);
   return engineCpuAction({ ...view, difficulty: skill });
@@ -251,21 +252,21 @@ export function nominatePatch(match: MatchRow, userId: string, playerId: number)
     throw new MatchRuleError(
       tagging(s)
         ? "It's the other GM's turn to tag."
-        : s.snake || s.cut
+        : s.snake || s.cut || s.pick
           ? "It's the other GM's pick."
           : "It's the other GM's turn to nominate.",
     );
   const next = nominate(s, side, playerId);
   if (next === s)
     throw new MatchRuleError(
-      s.snake || s.cut ? "That player's not on the board." : "That player can't be nominated right now.",
+      s.snake || s.cut || s.pick ? "That player's not on the board." : "That player can't be nominated right now.",
     );
-  return s.snake || s.cut ? snakeStep(match, next) : { state: next };
+  return s.snake || s.cut || s.pick ? snakeStep(match, next) : { state: next };
 }
 
 /**
- * Snake Draft, You Cut I Choose: a nomination is the move itself (a pick, a
- * player into Team A, the choice), so it's a whole move (the turn moves on,
+ * Snake Draft, You Cut I Choose, Pick Auction: a nomination is the move itself
+ * (a pick, a player into Team A, the choice), so it's a whole move (the turn moves on,
  * and the last one plays the series).
  */
 function snakeStep(match: MatchRow, next: DraftState): MatchPatch {

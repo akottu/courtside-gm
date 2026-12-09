@@ -100,11 +100,13 @@ export function useModeDraft(initial: DraftState | null | (() => DraftState | nu
 
   // Out of money: no choice to make, so bid $0 automatically (an uncontested
   // player can still be won for free).
+  // (Pick Auction bids for the next pick with nobody up: a round is its history length.)
   const currentPlayer = draft?.currentPlayer ?? null;
+  const pickRound = draft?.pick ? draft.history.length : null;
   const eligible = draft ? canUserBid(draft) : true;
   useEffect(() => {
-    if (phase === "bidding" && currentPlayer && !eligible) bid(0);
-  }, [phase, currentPlayer, eligible, bid]);
+    if (phase === "bidding" && (currentPlayer || pickRound !== null) && !eligible) bid(0);
+  }, [phase, currentPlayer, pickRound, eligible, bid]);
 
   return { draft, setDraft, bid, pass, place, nominate };
 }

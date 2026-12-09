@@ -147,6 +147,7 @@ export default function ActivityFeed() {
         if (g.mode === "mulligan") return "Mulligan";
         if (g.mode === "cut-and-choose") return "You Cut, I Choose";
         if (g.mode === "franchise-tag") return "Franchise Tag";
+        if (g.mode === "pick-auction") return "Pick Auction";
         if (g.mode === "stock-market") return "Stock Market";
         return "Standard";
       }

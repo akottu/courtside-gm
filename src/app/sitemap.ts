@@ -45,7 +45,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       "one-man-show",
       "snake-draft",
       "mulligan",
-      "franchise-tag",
+      "pick-auction",
       "stock-market",
       "gauntlet",
       "cinderella",

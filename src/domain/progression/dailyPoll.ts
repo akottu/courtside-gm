@@ -38,7 +38,7 @@ export const POLL_MODES = [
   "one-man-show",
   "snake-draft",
   "mulligan",
-  "franchise-tag",
+  "pick-auction",
   "stock-market",
 ] as const;
 export type PollMode = (typeof POLL_MODES)[number];
@@ -56,7 +56,7 @@ const ADDED: Partial<Record<PollMode, string>> = {
   "one-man-show": "2026-12-17",
   "snake-draft": "2026-12-17",
   mulligan: "2026-12-17",
-  "franchise-tag": "2026-12-17",
+  "pick-auction": "2026-12-17",
   "stock-market": "2026-12-17",
 };
 

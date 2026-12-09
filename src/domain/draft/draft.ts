@@ -5,12 +5,15 @@ import { STEAL_CPU_VALUE, type StealOffer, type StealState } from "@/domain/mode
 import type { MulliganOffer, MulliganState } from "@/domain/modes/mulligan";
 import { marketAfterSale, marketView, type MarketState } from "@/domain/modes/stockMarket";
 import { tagPrice, type Tags } from "@/domain/modes/franchiseTag";
+import type { PickAuctionState } from "@/domain/modes/pickAuction";
 import { drawFromPool } from "@/domain/players/categories";
 import {
   brainBid,
   brainCutMove,
   brainHints,
   brainNomination,
+  brainPickAuctionPick,
+  brainPickBid,
   brainSnakePick,
   brainTag,
   luxuryReachOf,
@@ -51,6 +54,8 @@ export interface RevealInfo {
   coinFlip: boolean;
   // Sunk Cost only: what the losing side spent on a bid it lost (all-pay).
   lostBid?: number;
+  /** Pick Auction: the bids tied and the winner had the edge. */
+  pickTie?: boolean;
   /** Franchise Tag: he was tagged (by these sides), so the winner paid `price` for a bid of `bid`. */
   tagged?: { by: Side[]; bid: number; price: number };
   // Sealed lists only: a bid this side had listed but could no longer
@@ -169,6 +174,11 @@ export interface DraftState {
   market?: MarketState;
   /** Franchise Tag (src/domain/modes/franchiseTag): the player each side tagged (null: not yet). */
   tags?: Tags;
+  /**
+   * Pick Auction (src/domain/modes/pickAuction): the bidding is for the next
+   * pick, not a player. Who wins ties, and the pick being made now.
+   */
+  pick?: PickAuctionState;
   /** Bidding War (src/domain/modes/biddingWar): the open auction for the player up, null between players. */
   war?: WarState | null;
   /**
@@ -377,6 +387,8 @@ function normalizeAction(action: BidAction, budget: number): { passed: boolean; 
  * (flipPerspective) with their own difficulty.
  */
 export function cpuActionFor(state: DraftState, difficulty: CpuDifficulty | undefined = state.difficulty): BidAction {
+  // Pick Auction: a bid for the next pick, on what the player it would take is worth to it.
+  if (state.pick) return state.phase === "bidding" ? brainPickBid(state, difficulty) : { passed: true };
   if (!state.currentPlayer) return { passed: true };
   // Luxury Tax: the CPU bids from the money it's willing to spend, not all it could.
   const level = difficulty ?? "medium";
@@ -419,7 +431,7 @@ const clampTo = (a: BidAction, most: number): BidAction =>
 
 // The CPU game: the user's action against the CPU bidder.
 export function submitUserAction(state: DraftState, action: BidAction): DraftState {
-  if (state.phase !== "bidding" || !state.currentPlayer) return state;
+  if (state.phase !== "bidding" || (!state.currentPlayer && !state.pick)) return state;
   // Mystery: the CPU buys any hints it wants with its own money, then bids on what it knows.
   const s = isMysteryDraft(state) ? withHints(state, "cpu", brainHints(state)) : state;
   return resolveRound(s, action, cpuActionFor(s));
@@ -440,6 +452,8 @@ function downhillClamp(state: DraftState, side: Side, action: BidAction): BidAct
 // directly (on the server, once both bids are in); the CPU game calls it
 // through submitUserAction.
 export function resolveRound(state: DraftState, userAction: BidAction, cpuAction: BidAction): DraftState {
+  // Pick Auction: the bids are for the next pick; the winner then chooses a player.
+  if (state.pick) return resolvePickBids(state, userAction, cpuAction);
   const resolved = resolveBids(state, userAction, cpuAction);
   // Franchise Tag: a tagged player's price changes (half for his tagger, double for the other GM).
   const sold =
@@ -460,6 +474,69 @@ export function resolveRound(state: DraftState, userAction: BidAction, cpuAction
       cpu: last("cpu", cpuAction, state.cpuBudget),
     },
   };
+}
+
+/**
+ * Pick Auction: both bids are in for the next pick. The higher pays it (a
+ * pass is $0); a tie goes to the side with the edge, which then passes to
+ * the other side. The winner's pick comes next, as a nomination.
+ */
+function resolvePickBids(state: DraftState, userAction: BidAction, cpuAction: BidAction): DraftState {
+  if (state.phase !== "bidding" || !state.pick || state.pick.won || !state.nomination) return state;
+  const u = normalizeAction(userAction, state.userBudget);
+  const c = normalizeAction(cpuAction, state.cpuBudget);
+  const edge = state.pick.edge;
+  const tie = u.bid === c.bid;
+  const side: Side = tie ? edge : u.bid > c.bid ? "user" : "cpu";
+  const price = side === "user" ? u.bid : c.bid;
+  return {
+    ...state,
+    ...(side === "user" ? { userBudget: state.userBudget - price } : { cpuBudget: state.cpuBudget - price }),
+    phase: "nominating",
+    nomination: { ...state.nomination, next: side, by: null },
+    pick: {
+      edge: tie ? otherSide(edge) : edge,
+      won: { side, price, userBid: u.bid, cpuBid: c.bid, userPassed: u.passed, cpuPassed: c.passed, tie },
+    },
+  };
+}
+
+/** Pick Auction: the side that won the pick takes `player` at the price it bid, and the next pick goes up. */
+function pickAuctionPick(state: DraftState, side: Side, player: Player): DraftState {
+  const won = state.pick?.won;
+  if (!won || won.side !== side) return state;
+  const roster = [...(side === "user" ? state.userRoster : state.cpuRoster)];
+  const slot = bestSlotForPosition(player.positions, roster, rulesOf(state));
+  if (slot < 0) return state;
+  roster[slot] = {
+    player,
+    paid: won.price,
+    userBid: won.userBid,
+    cpuBid: won.cpuBid,
+    ...(won.userPassed ? { userPassed: true as const } : {}),
+    ...(won.cpuPassed ? { cpuPassed: true as const } : {}),
+  };
+  const reveal: RevealInfo = {
+    player,
+    userBid: won.userBid,
+    cpuBid: won.cpuBid,
+    userPassed: won.userPassed,
+    cpuPassed: won.cpuPassed,
+    winner: side,
+    amountPaid: won.price,
+    tie: false,
+    coinFlip: false,
+    ...(won.tie ? { pickTie: true } : {}),
+  };
+  return drawNextPlayer({
+    ...state,
+    queue: state.queue.filter((p) => p.id !== player.id),
+    ...(side === "user" ? { userRoster: roster } : { cpuRoster: roster }),
+    currentPlayer: player,
+    reveal,
+    history: [...state.history, { ...reveal, round: state.history.length + 1, autoAwarded: false }],
+    pick: { ...state.pick!, won: null },
+  });
 }
 
 function resolveBids(state: DraftState, userAction: BidAction, cpuAction: BidAction): DraftState {
@@ -710,6 +787,21 @@ function drawNextPlayer(state: DraftState): DraftState {
     return awardFreePlayer({ ...state, queue }, userOpen === 0 ? "cpu" : "user");
   }
 
+  if (state.pick) {
+    // Pick Auction: bidding for the next pick, with nobody up.
+    return {
+      ...state,
+      queue,
+      currentPlayer: null,
+      phase: "bidding",
+      reveal: null,
+      pendingEntry: null,
+      placementOptions: null,
+      autoAward: null,
+      nomination: state.nomination ? { ...state.nomination, by: null } : state.nomination,
+    };
+  }
+
   if (state.nomination) {
     // Unsold players wait until everyone else left has had a turn.
     const unsold = state.reveal?.winner === null && state.currentPlayer;
@@ -925,6 +1017,7 @@ export function nominate(state: DraftState, side: Side, playerId: number): Draft
   const player = nominatable(state).find((p) => p.id === playerId);
   if (!player) return state;
   if (state.snake) return snakePick(state, side, player);
+  if (state.pick) return pickAuctionPick(state, side, player);
   if (state.tags && (state.tags.user === null || state.tags.cpu === null)) return tagMove(state, side, player);
   if (state.cut) return cutMove(state, side, player);
   return {
@@ -946,6 +1039,7 @@ export function cpuNominationFor(
   difficulty: CpuDifficulty | undefined = state.difficulty,
 ): Player | null {
   if (state.cut) return brainCutMove(state, difficulty);
+  if (state.pick) return brainPickAuctionPick(state, difficulty);
   if (state.tags && (state.tags.user === null || state.tags.cpu === null)) return brainTag(state, difficulty);
   return state.snake ? brainSnakePick(state, difficulty) : brainNomination(state, difficulty);
 }
@@ -1280,5 +1374,22 @@ export function flipPerspective(state: DraftState): DraftState {
     ...(state.snake ? { snake: { order: state.snake.order.map((s) => side(s) as Side) } } : {}),
     ...(state.cut ? { cut: { ...state.cut, cutter: side(state.cut.cutter) as Side } } : {}),
     ...(state.tags ? { tags: { user: state.tags.cpu, cpu: state.tags.user } } : {}),
+    ...(state.pick
+      ? {
+          pick: {
+            edge: side(state.pick.edge) as Side,
+            won: state.pick.won
+              ? {
+                  ...state.pick.won,
+                  side: side(state.pick.won.side) as Side,
+                  userBid: state.pick.won.cpuBid,
+                  cpuBid: state.pick.won.userBid,
+                  userPassed: state.pick.won.cpuPassed,
+                  cpuPassed: state.pick.won.userPassed,
+                }
+              : null,
+          },
+        }
+      : {}),
   };
 }

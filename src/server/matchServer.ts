@@ -468,8 +468,8 @@ async function playCpuSeats(db: SupabaseClient, id: string): Promise<void> {
       if (pid === null) return;
       const patch = nominatePatch(m, uid as string, pid);
       if (!(await writeMatch(db, m, patch))) continue;
-      if (s.snake || s.cut || tagging(s)) {
-        // Snake Draft, You Cut I Choose, Franchise Tag's tags: the nomination was the whole move.
+      if (s.snake || s.cut || s.pick || tagging(s)) {
+        // Snake Draft, You Cut I Choose, Pick Auction's picks, Franchise Tag's tags: the nomination was the whole move.
         await finishMatch(db, m, patch);
         tellOpponent(m, uid);
         continue;
@@ -551,8 +551,8 @@ async function playCpuSeats(db: SupabaseClient, id: string): Promise<void> {
 
 /** A player moved: they're back in charge of their seat and their miss count clears. */
 /**
- * Snake Draft (a pick), You Cut I Choose (a player into Team A, or the choice)
- * and Franchise Tag (a tag): the whole move, no bids.
+ * Snake Draft (a pick), You Cut I Choose (a player into Team A, or the choice),
+ * Pick Auction (the pick a won round gives) and Franchise Tag (a tag): the whole move, no bids.
  */
 async function snakePick(db: SupabaseClient, first: MatchRow, userId: string, playerId: number): Promise<{ ok: true }> {
   let match = first;
@@ -875,8 +875,8 @@ export async function handleMatch(
 
     case "nominate": {
       const first = await loadMatch(db, body.id);
-      // Snake Draft, You Cut I Choose, Franchise Tag's tags: the nomination is the whole move, with no bid.
-      if (first.state?.snake || first.state?.cut || (first.state && tagging(first.state)))
+      // Snake Draft, You Cut I Choose, Pick Auction's picks, Franchise Tag's tags: the nomination is the whole move, with no bid.
+      if (first.state?.snake || first.state?.cut || first.state?.pick || (first.state && tagging(first.state)))
         return snakePick(db, first, userId, Number(body.playerId));
       // Nomination: put a player up for bid and bid on them, in one move.
       const action: BidAction = body.passed ? { passed: true } : { passed: false, amount: bidAmountOf(body.amount) };

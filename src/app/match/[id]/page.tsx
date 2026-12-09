@@ -25,6 +25,7 @@ import FallingMatchClock from "@/components/draft/FallingMatchClock";
 import UpNext from "@/components/draft/UpNext";
 import LuxuryTaxMeter from "@/components/draft/LuxuryTaxMeter";
 import SnakePicker from "@/components/draft/SnakePicker";
+import PickAuctionBoard from "@/components/draft/PickAuctionBoard";
 import CutChoosePanel from "@/components/draft/CutChoosePanel";
 import TagPicker from "@/components/draft/TagPicker";
 import TagStatus from "@/components/draft/TagStatus";
@@ -669,8 +670,66 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                 </>
               )}
 
+              {s.pick && (s.phase === "nominating" || s.phase === "bidding") && (
+                <>
+                  {match.format === "live" ? (
+                    <LiveClock
+                      key={match.round_deadline ?? "none"}
+                      deadline={match.round_deadline}
+                      onExpire={() => void matchAction({ op: "timeout", id: match.id }).then(() => void refresh())}
+                    />
+                  ) : (
+                    <AsyncClock
+                      match={match}
+                      userId={user.id}
+                      label={s.phase === "bidding" ? "Time to bid" : "Time to pick"}
+                      onTimeout={refresh}
+                    />
+                  )}
+                  <PickAuctionBoard
+                    draft={s}
+                    opponent={opp}
+                    disabled={busy}
+                    onPick={(playerId) => void act({ op: "nominate", id: match.id, playerId, passed: true })}
+                    controls={
+                      s.userBudget < 1 ? (
+                        <p className="w-full rounded-xl border border-neutral-800 bg-neutral-900 px-4 py-3 text-center text-sm text-neutral-400">
+                          You&rsquo;re out of money, so you bid $0 on every pick; the edge decides ties.
+                        </p>
+                      ) : view.myBidIn ? (
+                        <div className="w-full rounded-xl border border-brand-500/40 bg-brand-500/5 px-4 py-3 text-center">
+                          <p className="text-sm font-semibold text-brand-300">
+                            Locked in: {myBid ? (myBid.passed ? "pass" : `$${myBid.amount}`) : "your bid"}
+                          </p>
+                          <p className="mt-1 text-xs text-neutral-500">
+                            {view.opponentBidIn ? `${opp} has bid too.` : `Waiting for ${opp}.`}
+                          </p>
+                        </div>
+                      ) : (
+                        <BidInput
+                          key={`pick-${match.turn}`}
+                          budget={s.userBudget}
+                          opponentBudget={s.cpuBudget}
+                          disabled={busy}
+                          disabledReason="Sending your bid…"
+                          timed={false}
+                          onSubmit={(amount) => void act({ op: "bid", id: match.id, passed: false, amount })}
+                          onPass={() => void act({ op: "bid", id: match.id, passed: true })}
+                        />
+                      )
+                    }
+                  />
+                  <p className="text-2xs text-neutral-600">
+                    {match.format === "live"
+                      ? "Run out of time to bid and you pass; to pick and the best player left is yours."
+                      : `You have a day a move. Run out and ${opp} can call time: a pass, or the best player left.`}
+                  </p>
+                </>
+              )}
+
               {!s.snake &&
                 !s.cut &&
+                !s.pick &&
                 !tagging(s) &&
                 s.phase === "nominating" &&
                 s.nomination &&

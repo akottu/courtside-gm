@@ -155,7 +155,9 @@ export default function DraftHistory({
                     ? " 🏷×2"
                     : " 🏷"
                 : "";
-              const o = { ...base, short: base.short + tag, long: base.long + tag };
+              // Pick Auction: a tied round the edge decided.
+              const edge = entry.pickTie ? " ·edge" : "";
+              const o = { ...base, short: base.short + tag, long: base.long + tag + edge };
               return (
                 <div
                   key={i}

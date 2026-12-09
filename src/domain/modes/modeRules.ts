@@ -188,6 +188,22 @@ const STEPS: Record<string, RuleStep[]> = {
     },
     SERIES,
   ],
+  "pick-auction": [
+    DEAL("Ten players"),
+    {
+      title: "Bid for the pick",
+      text: "Each round you and the other GM blind-bid for the next pick, not for a player. The higher bid pays and takes anyone left on the board.",
+    },
+    {
+      title: "Ties go to the edge",
+      text: "A tie goes to whoever holds the edge, and then the edge passes to the other GM. A coin flip decides who has it first.",
+    },
+    {
+      title: "Pay to choose, or to block",
+      text: "Win a pick to grab the star, or just to keep him from the other side. Once a roster is full, the rest of the board goes to the other GM.",
+    },
+    SERIES,
+  ],
   "franchise-tag": [
     DEAL("Ten players"),
     {

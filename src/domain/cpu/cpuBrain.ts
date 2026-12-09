@@ -91,6 +91,7 @@ export const BRAIN_MODES = [
   "cut-and-choose",
   "stock-market",
   "franchise-tag",
+  "pick-auction",
 ] as const;
 export type BrainMode = (typeof BRAIN_MODES)[number];
 
@@ -112,6 +113,7 @@ export function cpuModeOf(state: DraftState): BrainMode {
   if (state.cut) return "cut-and-choose";
   if (state.market) return "stock-market";
   if (state.tags) return "franchise-tag";
+  if (state.pick) return "pick-auction";
   if (state.nomination) return "nomination";
   if (state.xfactor) return "xfactor";
   return "standard";
@@ -987,6 +989,40 @@ export function brainCutMove(state: DraftState, difficulty?: CpuDifficulty): Pla
  * him at half price or the other GM pays double for him. The lower levels'
  * eye can land the tag on a lesser player.
  */
+// ── Pick Auction ───────────────────────────────────────────────────
+
+/** Pick Auction: who the CPU takes with a pick it won (the best fit it sees for its roster). */
+export function brainPickAuctionPick(state: DraftState, difficulty?: CpuDifficulty): Player | null {
+  const tier = tierOf(difficulty ?? state.difficulty);
+  const skill = skillFor("pick-auction", tier);
+  const seen = perceive({ ...state, humans: [] }, skill.eye, `${tier}:${draftKey(state)}:pick:${state.history.length}`);
+  const best = snakeGreedy(seen, "cpu");
+  return best ? (state.queue.find((p) => p.id === best.id) ?? null) : null;
+}
+
+/**
+ * Pick Auction: what the CPU bids for the next pick: what it would bid on the
+ * player it would take with it, as if he alone were up.
+ */
+export function brainPickBid(state: DraftState, difficulty?: CpuDifficulty): BidAction {
+  const target = brainPickAuctionPick(state, difficulty);
+  if (!target) return { passed: true };
+  const view: DraftState = {
+    ...state,
+    phase: "bidding",
+    currentPlayer: target,
+    queue: state.queue.filter((p) => p.id !== target.id),
+    pick: undefined,
+    nomination: undefined,
+    mode: "pick-auction",
+  };
+  // Against a side with no money, $1 takes every pick ($0 would tie, and ties alternate).
+  if (state.userBudget <= 0 && state.cpuBudget > 0) {
+    return { passed: false, amount: state.pick?.edge === "cpu" ? 0 : 1 };
+  }
+  return brainBid(view, difficulty);
+}
+
 export function brainTag(state: DraftState, difficulty?: CpuDifficulty): Player | null {
   const tier = tierOf(difficulty ?? state.difficulty);
   const skill = skillFor("franchise-tag", tier);
