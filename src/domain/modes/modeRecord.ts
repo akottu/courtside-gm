@@ -33,6 +33,7 @@ export const SAVED_GAME_MODES = [
   "mulligan",
   "cut-and-choose",
   "franchise-tag",
+  "pick-auction",
   "stock-market",
   "cinderella",
   "survivor",

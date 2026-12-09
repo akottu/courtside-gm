@@ -19,6 +19,7 @@ import StealOfferPanel from "./StealOfferPanel";
 import MulliganOfferPanel from "./MulliganOfferPanel";
 import MulliganRedoNote from "./MulliganRedoNote";
 import SnakePicker from "./SnakePicker";
+import PickAuctionBoard from "./PickAuctionBoard";
 import CutChoosePanel from "./CutChoosePanel";
 import TagPicker from "./TagPicker";
 import { tagging } from "@/domain/modes/franchiseTag";
@@ -149,9 +150,11 @@ export default function DraftBoard({
         ? `${cutter === "user" ? "You cut" : `${opponent} cuts`}, ${cutter === "user" ? opponent : "you"} choose${cutter === "user" ? "s" : ""}`
         : draft.snake
           ? `Pick ${Math.min(drafted + 1, draft.snake.order.length)} of ${draft.snake.order.length}`
-          : draft.currentPlayer && draft.phase !== "nominating"
-            ? `${draft.packages ? "Pair" : "Player"} ${Math.min(drafted + 1, draft.pool.length)} of ${draft.pool.length}`
-            : undefined;
+          : draft.pick && draft.phase !== "auto-awarding"
+            ? `Pick ${Math.min(drafted + 1, draft.pool.length)} of ${draft.pool.length}`
+            : draft.currentPlayer && draft.phase !== "nominating"
+              ? `${draft.packages ? "Pair" : "Player"} ${Math.min(drafted + 1, draft.pool.length)} of ${draft.pool.length}`
+              : undefined;
 
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-[1180px] flex-col">
@@ -272,6 +275,26 @@ export default function DraftBoard({
                 }
                 onChoose={onNominate}
               />
+            ) : draft.pick && (draft.phase === "bidding" || draft.phase === "nominating") ? (
+              <PickAuctionBoard
+                draft={draft}
+                onPick={onNominate}
+                opponent={opponent}
+                controls={
+                  bidControls ?? (
+                    <BidInput
+                      key={`pick-${draft.history.length}`}
+                      budget={draft.userBudget}
+                      opponentBudget={draft.cpuBudget}
+                      disabled={!canUserBid(draft)}
+                      disabledReason="You're out of money: you bid $0 on the rest, and the edge decides ties."
+                      onSubmit={onBid}
+                      onPass={onPass}
+                      timed={false}
+                    />
+                  )
+                }
+              />
             ) : draft.snake && draft.phase === "nominating" ? (
               <SnakePicker draft={draft} onPick={onNominate} opponent={opponent} />
             ) : draft.phase === "nominating" && draft.nomination ? (
@@ -311,9 +334,9 @@ export default function DraftBoard({
 
             {draft.phase === "bidding" && belowCard}
 
-            {draft.phase === "bidding" && bidControls}
+            {draft.phase === "bidding" && !draft.pick && bidControls}
 
-            {draft.phase === "bidding" && !bidControls && (
+            {draft.phase === "bidding" && !bidControls && !draft.pick && (
               <BidInput
                 key={draft.currentPlayer?.id}
                 budget={draft.downhill ? Math.min(draft.userBudget, downhillCap(draft, "user")) : draft.userBudget}

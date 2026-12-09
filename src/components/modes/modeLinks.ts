@@ -25,7 +25,7 @@ export const MODE_HREF: Record<string, string> = {
   "one-man-show": "/one-man-show",
   "snake-draft": "/snake-draft",
   mulligan: "/mulligan",
-  "franchise-tag": "/franchise-tag",
+  "pick-auction": "/pick-auction",
   "stock-market": "/stock-market",
   "perfect-team": "/perfect-team",
   "higher-lower": "/higher-lower",

@@ -16,6 +16,7 @@ import { freshMulligans } from "./mulligan";
 import { startCutDraft } from "./cutAndChoose";
 import { withMarket } from "./stockMarket";
 import { startTagging } from "./franchiseTag";
+import { startPickAuction } from "./pickAuction";
 import { LUX_HARD_CAP, LUX_SOFT_CAP, luxuryTax, luxuryTaxes, spentOn } from "./luxuryTax";
 import { blacktopTeamStrength, BLACKTOP_BUDGET, BLACKTOP_POOL_SIZE, simulateBlacktopSeries } from "./blacktop";
 import { chemistryBoost } from "@/domain/draft/chemistry";
@@ -72,7 +73,8 @@ export type GameModeId =
   | "mulligan"
   | "cut-and-choose"
   | "stock-market"
-  | "franchise-tag";
+  | "franchise-tag"
+  | "pick-auction";
 
 /** Sunk Cost: $50 each, since lost bids are spent too. */
 export const SUNK_COST_BUDGET = 50;
@@ -328,6 +330,20 @@ export const GAME_MODES: GameModeDef[] = [
     poolSize: 10,
     // The tags come first, a move each, which a list written up front can't make.
     sealed: false,
+    // Replaced by Pick Auction (Dec 8 2026: everyone just tagged the best player); kept so games already made in it still show.
+    available: false,
+  },
+  {
+    id: "pick-auction",
+    name: "Pick Auction",
+    emoji: "☝️",
+    color: ALT_MODE_COLOR,
+    tagline: "Bid for the next pick, not a player: the winner takes anyone left",
+    rules: "standard",
+    budget: STARTING_BUDGET,
+    poolSize: 10,
+    // Each pick is chosen after its round is won, which a list written up front can't do.
+    sealed: false,
     available: true,
   },
   {
@@ -511,6 +527,8 @@ export function createMatchDraft(modeId: GameModeId, category: string, xfactor =
   if (mode.id === "stock-market") return withMarket(full);
   // Franchise Tag: both GMs tag a player before the bidding.
   if (mode.id === "franchise-tag") return startTagging(full);
+  // Pick Auction: the edge (ties) starts with a coin flip.
+  if (mode.id === "pick-auction") return startPickAuction(full, random("pick-edge") < 0.5 ? "user" : "cpu");
   // X-Factor: every pool player gets a trait. Its own mode since Nov 25 2026;
   // `xfactor` is for matches from before, when it was a setting on any mode.
   return xfactor || mode.id === "xfactor" ? withXFactor(full) : full;

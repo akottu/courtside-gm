@@ -49,6 +49,7 @@ import { freshMulligans } from "@/domain/modes/mulligan";
 import { startCutDraft } from "@/domain/modes/cutAndChoose";
 import { withMarket } from "@/domain/modes/stockMarket";
 import { startTagging } from "@/domain/modes/franchiseTag";
+import { startPickAuction } from "@/domain/modes/pickAuction";
 
 export const ARENA_MODES = [
   "standard",
@@ -74,6 +75,7 @@ export const ARENA_MODES = [
   "cut-and-choose",
   "stock-market",
   "franchise-tag",
+  "pick-auction",
 ] as const satisfies readonly BrainMode[];
 export type ArenaMode = (typeof ARENA_MODES)[number];
 
@@ -186,6 +188,12 @@ function newDraft(mode: ArenaMode, poolId: string, seed: string): DraftState {
       break;
     case "franchise-tag":
       s = startTagging(createModeDraft({ ...base, pool: drawPool(poolId) }));
+      break;
+    case "pick-auction":
+      s = startPickAuction(
+        createModeDraft({ ...base, pool: drawPool(poolId) }),
+        random(`${seed}:edge`) < 0.5 ? "user" : "cpu",
+      );
       break;
     case "stock-market":
       s = withMarket(createModeDraft({ ...base, pool: drawPool(poolId) }));

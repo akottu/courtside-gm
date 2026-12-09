@@ -85,7 +85,7 @@ export const BOT_MODES = [
   "one-man-show",
   "snake-draft",
   "mulligan",
-  "franchise-tag",
+  "pick-auction",
   "stock-market",
   "gauntlet",
   "playoff-run",
@@ -105,7 +105,7 @@ const ARENA_BOT_MODES = [
   "one-man-show",
   "snake-draft",
   "mulligan",
-  "franchise-tag",
+  "pick-auction",
   "stock-market",
 ] as const;
 type ArenaBotMode = (typeof ARENA_BOT_MODES)[number];

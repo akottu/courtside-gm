@@ -77,6 +77,7 @@ export async function playToResult(jp: JourneyPage, label: string): Promise<Play
   const snakeHelp = page.getByText(/^Tap a player and he.s yours/);
   const snakeBoard = page.getByRole("group", { name: "Players on the board" });
   const tagHelp = page.getByText("Tag one player, in secret");
+  const pickHelp = page.getByText(/You won the pick for \$\d+: tap a player/);
   const lockIn = page.getByRole("button", { name: "Lock in my list" });
   const skip = page.getByRole("button", { name: "Skip to the result" });
   const positionHint = page.getByRole("button", { name: /^position/i });
@@ -114,6 +115,7 @@ export async function playToResult(jp: JourneyPage, label: string): Promise<Play
     .or(nominationHelp)
     .or(snakeHelp)
     .or(tagHelp)
+    .or(pickHelp)
     .or(lockIn)
     .or(skip)
     .or(stealButton)
@@ -179,6 +181,15 @@ export async function playToResult(jp: JourneyPage, label: string): Promise<Play
       await snakeBoard.getByRole("button").first().click();
       played.tags++;
       await tagHelp.waitFor({ state: "hidden", timeout: 10_000 });
+      continue;
+    }
+
+    if (await visible(pickHelp)) {
+      // Pick Auction: a won round's pick: take the best player on the board (listed best first).
+      const options = snakeBoard.getByRole("button");
+      await options.first().click();
+      await pickHelp.waitFor({ state: "hidden", timeout: 10_000 });
+      played.picks++;
       continue;
     }
 

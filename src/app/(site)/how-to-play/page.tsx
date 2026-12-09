@@ -66,9 +66,9 @@ const MODES: [string, string, string][] = [
   ],
   ["Mulligan", "/mulligan", "Once a draft, lose a player you bid on and call a do-over: he goes straight back up."],
   [
-    "Franchise Tag",
-    "/franchise-tag",
-    "Tag one player in secret: win him and pay half, or watch the other GM pay double for him.",
+    "Pick Auction",
+    "/pick-auction",
+    "Bid for the next pick, not a player: the winner takes anyone left, the star or just the one the other GM needs.",
   ],
   ["Stock Market", "/stock-market", "Ratings move after every sale: read the trend arrows, buy low, and close high."],
   ["Gauntlet", "/gauntlet", "Beat a tougher CPU every round. One loss ends the run."],

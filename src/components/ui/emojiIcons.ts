@@ -14,6 +14,8 @@ const EMOJI_ICONS: Record<string, IconName> = {
   "🍰": "cake",
   "🏷️": "loyalty",
   "🏷": "loyalty",
+  "☝️": "counter_1",
+  "☝": "counter_1",
   "🏀": "sports_basketball",
   "📋": "assignment",
   "📉": "trending_down",

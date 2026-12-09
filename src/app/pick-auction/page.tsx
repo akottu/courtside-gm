@@ -14,39 +14,37 @@ import { createModeDraft, rulesOf } from "@/domain/draft/draft";
 import { historyOf, serializeModeRoster, seriesLogOf } from "@/domain/modes/modeRecord";
 import { drawPool, isValidPoolId } from "@/domain/players/pools";
 import { pickRandomPool } from "@/domain/players/randomPool";
-import { seedBrowserGame } from "@/domain/rng";
+import { random, seedBrowserGame } from "@/domain/rng";
 import { simulateSeries, teamStrength } from "@/domain/simulation/simulation";
 import { useModeDraft } from "@/hooks/useModeDraft";
 import { useModeWeekRun } from "@/hooks/useModeOfTheWeek";
 import PageSkeleton from "@/components/ui/PageSkeleton";
 import NewGamePerUrl from "@/components/draft/NewGamePerUrl";
 import CenteredMessage from "@/components/ui/CenteredMessage";
-import TagStatus from "@/components/draft/TagStatus";
-import { startTagging } from "@/domain/modes/franchiseTag";
+import { startPickAuction } from "@/domain/modes/pickAuction";
 
 const DEFAULT_DIFFICULTY: CpuDifficulty = "starter";
 
-export default function FranchiseTagPage() {
+export default function PickAuctionPage() {
   return (
     <Suspense fallback={<PageSkeleton />}>
       <NewGamePerUrl>
-        <FranchiseTagInner />
+        <PickAuctionInner />
       </NewGamePerUrl>
     </Suspense>
   );
 }
 
 /**
- * Franchise Tag: the standard 5-man draft, but each GM first tags one player
- * in secret: half price for his tagger, double for the other GM
- * (src/domain/modes/franchiseTag).
+ * Pick Auction: the standard 5-man draft, but each round you blind-bid for
+ * the next pick, and the winner takes anyone left (src/domain/modes/pickAuction).
  */
-function FranchiseTagInner() {
+function PickAuctionInner() {
   const router = useRouter();
   const params = useSearchParams();
   // Custom games vs a CPU pass ?category= and ?diff=; random and Starter otherwise.
   // Mode of the Week (?week=): its pool, CPU level and seed, the same for everyone.
-  const modeWeek = useModeWeekRun("franchise-tag");
+  const modeWeek = useModeWeekRun("pick-auction");
   const week = modeWeek?.week ?? null;
   const DIFFICULTY = week?.cpu ?? parseDifficulty(params.get("diff"), DEFAULT_DIFFICULTY);
   const { draft, setDraft, bid, pass, place, nominate } = useModeDraft(null);
@@ -57,13 +55,14 @@ function FranchiseTagInner() {
   useEffect(() => {
     if (initRef.current) return;
     initRef.current = true;
-    seedBrowserGame(week?.seed ?? `franchise-tag-${Date.now()}`);
+    seedBrowserGame(week?.seed ?? `pick-auction-${Date.now()}`);
     const requested = week?.pool ?? params.get("category");
     const poolId = requested && isValidPoolId(requested) ? requested : pickRandomPool();
-    // Both GMs tag a player first (you, then the CPU), then the bidding.
+    // A coin flip gives one side the edge (it wins the first tie), then the bidding for pick 1.
     setDraft(
-      startTagging(
-        createModeDraft({ category: poolId, pool: drawPool(poolId), difficulty: DIFFICULTY, mode: "franchise-tag" }),
+      startPickAuction(
+        createModeDraft({ category: poolId, pool: drawPool(poolId), difficulty: DIFFICULTY, mode: "pick-auction" }),
+        random("pick-edge") < 0.5 ? "user" : "cpu",
       ),
     );
   }, [week, setDraft, params, DIFFICULTY]);
@@ -72,7 +71,7 @@ function FranchiseTagInner() {
   const series = useMemo(
     () =>
       draft && done
-        ? simulateSeries(draft.userRoster, draft.cpuRoster, draft.category, `franchise-tag-${draft.category}`)
+        ? simulateSeries(draft.userRoster, draft.cpuRoster, draft.category, `pick-auction-${draft.category}`)
         : null,
     [draft, done],
   );
@@ -91,7 +90,7 @@ function FranchiseTagInner() {
         draft={draft}
         categoryName={
           <>
-            <IconText text="🏷️ Franchise Tag · " />
+            <IconText text="☝️ Pick Auction · " />
             <PoolLabel id={draft.category} />
           </>
         }
@@ -99,7 +98,6 @@ function FranchiseTagInner() {
         onPass={pass}
         onPlace={place}
         onNominate={nominate}
-        top={<TagStatus draft={draft} />}
       />
     );
   }
@@ -119,13 +117,12 @@ function FranchiseTagInner() {
       resultText={
         won ? `YOU WIN ${series.userWins}-${series.cpuWins}!` : `CPU WINS ${series.cpuWins}-${series.userWins}`
       }
-      status={<TagStatus draft={draft} />}
       save={
         <ModeSaveIndicator
           modeWeek={modeWeek}
           difficulty={DIFFICULTY}
           params={{
-            mode: "franchise-tag",
+            mode: "pick-auction",
             category: draft.category,
             userRoster: serializeModeRoster(draft.userRoster, labels),
             cpuRoster: serializeModeRoster(draft.cpuRoster, labels),
@@ -139,7 +136,7 @@ function FranchiseTagInner() {
         />
       }
       actions={
-        <ResultActions origin={origin} mode="franchise-tag" onRunItBack={() => router.push(rerunUrl(draft.category))} />
+        <ResultActions origin={origin} mode="pick-auction" onRunItBack={() => router.push(rerunUrl(draft.category))} />
       }
     />
   );
