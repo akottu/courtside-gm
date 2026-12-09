@@ -64,7 +64,16 @@ import { oneManAdjust } from "@/domain/modes/oneManShow";
 import { poolPlayersNeeded } from "@/domain/modes/poolNeeds";
 import { simulateSeries, teamStrength } from "@/domain/simulation/simulation";
 import type { Player, Roster } from "@/domain/types";
-import { cinderellaBudget, cinderellaRound, CINDERELLA_ROUND_COUNT } from "@/domain/modes/cinderella";
+import {
+  CINDERELLA_ROUND_COUNT,
+  EXPECTED_SEEDS,
+  seedFacility,
+  seedLevel,
+  YOUR_FACILITY,
+} from "@/domain/modes/cinderella";
+
+/** A bot's Cinderella round: the seed it meets (the favourite out of that part of the bracket). */
+const cinderellaSeed = (round: number) => EXPECTED_SEEDS[Math.min(Math.max(round, 1), EXPECTED_SEEDS.length) - 1];
 import {
   replacementChoices,
   retiringSlot,
@@ -365,17 +374,7 @@ function playSeededBotGame(
   // Deficit: a coin flip picks the side that starts with $10-20 against $25.
   const deficitShort = mode === "deficit" ? 10 + Math.floor(random("deficit-budget") * 11) : 0;
   const botShort = random("deficit-side") < 0.5;
-  // Cinderella: the round's short budget against a better-seeded CPU's full $25.
-  const startBudget =
-    mode === "deficit"
-      ? botShort
-        ? deficitShort
-        : 25
-      : sunk
-        ? 50
-        : mode === "cinderella"
-          ? cinderellaBudget(gauntletRound)
-          : undefined;
+  const startBudget = mode === "deficit" ? (botShort ? deficitShort : 25) : sunk ? 50 : undefined;
   const cpuStart = mode === "deficit" ? (botShort ? 25 : deficitShort) : sunk ? 50 : 25;
   const cpuDifficulty: CpuDifficulty =
     mode === "gauntlet"
@@ -383,7 +382,7 @@ function playSeededBotGame(
       : mode === "playoff-run"
         ? BOT_RUN_TIER
         : mode === "cinderella"
-          ? cinderellaRound(gauntletRound).difficulty
+          ? seedLevel(cinderellaSeed(gauntletRound))
           : (opponent ?? "starter");
   const created = createModeDraft({
     category: poolId,
@@ -417,7 +416,12 @@ function playSeededBotGame(
     return row(botId, mode, d, labels, userStrength, cpuStrength, `${roundsWon}-${champion ? 0 : 1}`, champion, series);
   }
 
-  const series = simulateSeries(d.userRoster, d.cpuRoster, d.category, `bot-${mode}-${seed}`);
+  // Cinderella: the seeds' facilities, a Practice Gym against theirs.
+  const facilities =
+    mode === "cinderella"
+      ? { adjust: { user: YOUR_FACILITY.bonus, cpu: seedFacility(cinderellaSeed(gauntletRound)).bonus } }
+      : {};
+  const series = simulateSeries(d.userRoster, d.cpuRoster, d.category, `bot-${mode}-${seed}`, facilities);
   const game = row(
     botId,
     mode,
@@ -430,9 +434,7 @@ function playSeededBotGame(
     series,
   );
   // Deficit saves $25 plus the bot's edge (src/data/modeSave).
-  // (Cinderella's page saves no start budget: the round says it.)
-  if (startBudget !== undefined && mode !== "cinderella")
-    game.start_budget = mode === "deficit" ? 25 + startBudget - cpuStart : startBudget;
+  if (startBudget !== undefined) game.start_budget = mode === "deficit" ? 25 + startBudget - cpuStart : startBudget;
   return game;
 }
 
@@ -659,7 +661,7 @@ export async function playAndSaveBotGame(
   // A run's round plays its own CPU level (and is rated against it); the 1v1 modes one near the bot's.
   const opponent =
     week?.cpu ??
-    (mode === "cinderella" ? cinderellaRound(round).difficulty : opponentFor(bot.skill, random(`${seed}:opponent`)));
+    (mode === "cinderella" ? seedLevel(cinderellaSeed(round)) : opponentFor(bot.skill, random(`${seed}:opponent`)));
   const game =
     mode === "standard"
       ? playBotStandardGame(bot.id, bot.skill, seed, opponent)

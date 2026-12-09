@@ -9,7 +9,7 @@ import { cpuModeOf } from "@/domain/cpu/cpuBrain";
 import type { DraftState } from "@/domain/draft/draft";
 import { BLACKTOP_BUDGET } from "./blacktop";
 import { BTN_PAR_MARGIN } from "./beatTheNumber";
-import { CINDERELLA_RAISE, CINDERELLA_ROUND_COUNT, CINDERELLA_START_BUDGET } from "./cinderella";
+import { CINDERELLA_ROUND_COUNT, seedFacility, YOUR_FACILITY } from "./cinderella";
 import { GM_BUDGET, GM_ROSTER_SIZE } from "./fullGm";
 import { groupRules, type RuleStep } from "./groupRules";
 import { LUX_HARD_CAP, LUX_SOFT_CAP } from "./luxuryTax";
@@ -286,11 +286,11 @@ const STEPS: Record<string, RuleStep[]> = {
   cinderella: [
     {
       title: "You're the 16 seed",
-      text: `${CINDERELLA_ROUND_COUNT} rounds, each a fresh draft against a better CPU who always has $${STARTING_BUDGET}.`,
+      text: `A 64-team bracket of AI GMs. ${CINDERELLA_ROUND_COUNT} rounds, each a fresh draft with the full $${STARTING_BUDGET} against whoever came out of your part of the bracket.`,
     },
     {
-      title: `Start with $${CINDERELLA_START_BUDGET}`,
-      text: `Every win adds $${CINDERELLA_RAISE} to your next draft.`,
+      title: "Seeds are everything",
+      text: `A 1 seed is a Legend CPU with an ${seedFacility(1).name}; you've got a ${YOUR_FACILITY.name}. Round 1 is the 1 seed, round 2 the 8 or 9, then the 4/5 pod, the 2/3 pod and two region champions.`,
     },
     { ...ONE_LOSS, text: `Lose a series and the run is over. Win all ${CINDERELLA_ROUND_COUNT} to cut down the nets.` },
   ],
