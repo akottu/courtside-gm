@@ -19,7 +19,7 @@ export default function RescueDayBoard({ rows, meId }: { rows: RescueBoardRow[];
             <li
               key={r.user_id}
               className={`flex min-h-11 items-center gap-3 rounded-xl border px-3 py-1.5 ${
-                r.user_id === meId ? "border-rose-400/50 bg-rose-400/5" : "border-neutral-800 bg-surface"
+                r.user_id === meId ? "border-violet-400/50 bg-violet-400/5" : "border-neutral-800 bg-surface"
               }`}
             >
               <span className="w-5 text-center font-mono text-xs font-bold text-neutral-500">
@@ -32,7 +32,7 @@ export default function RescueDayBoard({ rows, meId }: { rows: RescueBoardRow[];
               <span className={`font-mono text-xs font-bold ${r.won ? "text-emerald-400" : "text-red-400"}`}>
                 {r.won ? "W" : "L"} {r.series_result}
               </span>
-              <span className="w-10 text-right font-mono text-sm font-bold text-rose-300">
+              <span className="w-10 text-right font-mono text-sm font-bold text-violet-300">
                 {Number(r.team_score).toFixed(1)}
               </span>
             </li>

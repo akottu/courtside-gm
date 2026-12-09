@@ -1,7 +1,6 @@
 "use client";
 
 import { playerLine } from "@/domain/types";
-import { ResultActions } from "@/components/draft/ModeResults";
 import { useMemo, useState } from "react";
 import Icon from "@/components/ui/Icon";
 import { tierText } from "@/components/ui/tierStyle";
@@ -77,7 +76,7 @@ export default function PerfectTeamBoard({ priced, category, onLockIn, ratingNot
       </div>
 
       {locked && best && percent !== null && score !== null && (
-        <div className="flex flex-col gap-2 rounded-2xl border border-brand-500/40 bg-brand-tint px-5 py-4 text-center">
+        <div className="flex flex-col gap-2 rounded-2xl border border-violet-400/40 bg-violet-400/5 px-5 py-4 text-center">
           <p className="text-3xl font-black text-white">
             {perfect ? "Perfect team!" : `${(best.score - score).toFixed(1)} short of perfect`}
           </p>
@@ -101,10 +100,7 @@ export default function PerfectTeamBoard({ priced, category, onLockIn, ratingNot
             </>
           )}
           {ratingNote}
-          {actions && <div className="mt-2 flex flex-wrap justify-center gap-2">{actions}</div>}
-          <div className="mx-auto mt-1 w-full max-w-sm">
-            <ResultActions origin="home" mode="perfect-team" />
-          </div>
+          {actions && <div className="mt-2">{actions}</div>}
         </div>
       )}
 
@@ -131,7 +127,7 @@ export default function PerfectTeamBoard({ priced, category, onLockIn, ratingNot
                 disabled={locked || blocked}
                 aria-pressed={on}
                 className={`flex min-h-14 w-full items-center gap-3 rounded-xl border-2 px-3 py-2 text-left transition ${
-                  on ? "border-brand-500 bg-brand-selected" : "border-neutral-800 bg-surface hover:border-neutral-600"
+                  on ? "border-violet-400 bg-violet-400/10" : "border-neutral-800 bg-surface hover:border-neutral-600"
                 } disabled:cursor-not-allowed ${blocked ? "opacity-40" : ""}`}
               >
                 <span className={`w-9 text-center text-xl font-black ${rating.className}`} style={rating.style}>
@@ -140,7 +136,7 @@ export default function PerfectTeamBoard({ priced, category, onLockIn, ratingNot
                 <span className="flex min-w-0 flex-1 flex-col">
                   <span className="flex items-center gap-1 truncate font-bold text-white">
                     {player.name}
-                    {locked && bestIds.has(player.id) && <Icon name="star" className="text-brand-400" />}
+                    {locked && bestIds.has(player.id) && <Icon name="star" className="text-violet-300" />}
                   </span>
                   <span className="truncate text-xs text-neutral-400">{playerLine(player)}</span>
                 </span>
@@ -155,7 +151,7 @@ export default function PerfectTeamBoard({ priced, category, onLockIn, ratingNot
         <button
           onClick={lockIn}
           disabled={!full}
-          className="min-h-14 rounded-2xl bg-brand-500 text-lg font-extrabold text-neutral-950 transition hover:bg-brand-400 disabled:opacity-40"
+          className="min-h-14 rounded-2xl bg-violet-400 text-lg font-extrabold text-violet-950 transition hover:bg-violet-300 disabled:opacity-40"
         >
           {full ? "Lock in my team" : `Pick ${PERFECT_ROSTER - picks.length} more`}
         </button>

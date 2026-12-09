@@ -22,7 +22,7 @@ function HigherLowerInner() {
   const tab = (on: boolean) =>
     `flex min-h-10 items-center rounded-full border px-4 text-sm font-semibold transition ${
       on
-        ? "border-brand-500 bg-brand-selected text-brand-400"
+        ? "border-violet-400 bg-violet-400/10 text-violet-300"
         : "border-neutral-800 text-neutral-300 hover:border-neutral-600"
     }`;
   return (

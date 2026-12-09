@@ -20,7 +20,7 @@ export default function PerfectLineup({ title, breakdown, highlight = false }: P
     <section
       aria-label={title}
       className={`flex min-w-0 flex-col gap-2 rounded-2xl border bg-surface p-3 ${
-        highlight ? "border-brand-500/50" : "border-neutral-800"
+        highlight ? "border-violet-400/50" : "border-neutral-800"
       }`}
     >
       <div className="flex items-center justify-between gap-2 px-1">

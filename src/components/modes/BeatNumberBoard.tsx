@@ -37,11 +37,11 @@ export default function BeatNumberBoard({
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-neutral-800 bg-surface px-4 py-3 text-sm text-neutral-300">
         <p>
           Spent <span className="text-lg font-black tabular-nums text-white">${spent}</span> · par{" "}
-          <span className="font-bold text-rose-300">${puzzle.par}</span>
+          <span className="font-bold text-violet-300">${puzzle.par}</span>
         </p>
         <p>
           Your team <span className="font-black tabular-nums text-white">{full ? mine.score.toFixed(1) : "—"}</span> vs{" "}
-          <span className="font-black tabular-nums text-red-300">{puzzle.targetScore.toFixed(1)}</span>
+          <span className="font-black tabular-nums text-white">{puzzle.targetScore.toFixed(1)}</span>
           {/* Days before the score decided it (dice did) make no such promise. */}
           {full && scoreDecides(puzzle.id) && (
             <span className={`ml-2 text-xs font-bold ${ahead ? "text-emerald-300" : "text-neutral-400"}`}>
@@ -68,7 +68,7 @@ export default function BeatNumberBoard({
                 disabled={locked || blocked}
                 aria-pressed={on}
                 className={`flex min-h-14 w-full items-center gap-3 rounded-xl border-2 px-3 py-2 text-left transition ${
-                  on ? "border-rose-400 bg-rose-400/10" : "border-neutral-800 bg-surface hover:border-neutral-600"
+                  on ? "border-violet-400 bg-violet-400/10" : "border-neutral-800 bg-surface hover:border-neutral-600"
                 } disabled:cursor-not-allowed ${blocked ? "opacity-40" : ""}`}
               >
                 <span className={`w-9 text-center text-xl font-black ${rating.className}`} style={rating.style}>
@@ -77,7 +77,7 @@ export default function BeatNumberBoard({
                 <span className="flex min-w-0 flex-1 flex-col">
                   <span className="flex items-center gap-1 truncate font-bold text-white">
                     {player.name}
-                    {on && <Icon name="check" className="text-rose-300" />}
+                    {on && <Icon name="check" className="text-violet-300" />}
                   </span>
                   <span className="truncate text-xs text-neutral-400">{playerLine(player)}</span>
                 </span>

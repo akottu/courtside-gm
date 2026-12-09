@@ -3,10 +3,10 @@
 import { useMemo } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import DraftBoard from "@/components/draft/DraftBoard";
-import ModeResults, { ResultActions, ResultButton } from "@/components/draft/ModeResults";
+import ModeResults from "@/components/draft/ModeResults";
 import CenteredMessage from "@/components/ui/CenteredMessage";
 import CopyFallback from "@/components/ui/CopyFallback";
-import Icon, { IconText } from "@/components/ui/Icon";
+import { IconText } from "@/components/ui/Icon";
 import { PoolLabel } from "@/components/ui/TeamBadge";
 import { trackShare } from "@/data/track";
 import { useAuth } from "@/hooks/AuthContext";
@@ -14,6 +14,7 @@ import { useCopyToClipboard } from "@/hooks/useCopyToClipboard";
 import { useRescueJob } from "@/hooks/useRescueJob";
 import { practicePuzzleId } from "@/domain/modes/puzzleIds";
 import { rescueShare } from "@/domain/modes/rescueJob";
+import PuzzleActions from "./PuzzleActions";
 import PuzzleRatingNote from "./PuzzleRatingNote";
 import RescueBanner from "./RescueBanner";
 import RescueDayBoard from "./RescueDayBoard";
@@ -93,18 +94,19 @@ export default function RescueJob() {
       status={status}
       actions={
         <div className="flex flex-col gap-2.5">
-          <div className="flex gap-2.5">
-            <ResultButton
-              variant="secondary"
-              onClick={() => {
+          <PuzzleActions
+            mode="rescue-job"
+            primary={{
+              label: copied ? "Copied!" : "Share",
+              icon: "share",
+              onClick: () => {
                 trackShare("score");
                 void copy(rescueShare(puzzle, series, scores.user));
-              }}
-            >
-              <Icon name="share" /> {copied ? "Copied!" : "Share"}
-            </ResultButton>
-          </div>
-          <ResultActions origin="home" mode="rescue-job" onRunItBack={newPractice} />
+              },
+            }}
+            secondary={{ label: g.daily ? "Practice rescue" : "New rescue", icon: "casino", onClick: newPractice }}
+            extra={g.daily ? undefined : { label: "Today's rescue", icon: "calendar_today", href: "/rescue-job" }}
+          />
           {failed && <CopyFallback text={failed} />}
         </div>
       }
