@@ -1,8 +1,8 @@
 /**
  * Action: a signed-in player claims the rewards for an alternative-mode game
  * they just saved (POST /api/games/rewards, { gameId, flow: "mode" }): game
- * coins once, through the coin_awards ledger and its daily cap, and the daily
- * streak. Runs against the local Supabase stack: real sign-in, real database,
+ * coins once, through the coin_awards ledger and its daily cap (saying when the
+ * cap held some back), and the daily streak. Runs against the local Supabase stack: real sign-in, real database,
  * the real route.
  *
  * Uses the real clock (the streak's "today" is the database's): games are
@@ -50,6 +50,7 @@ describe("rewards for a mode game", { concurrency: true }, () => {
       total: COINS.CPU_WIN,
       breakdown: [{ label: "Win", amount: COINS.CPU_WIN }],
       rating: null,
+      capped: false,
     });
     assert.deepEqual(await awardsOf(player.id), [{ source: "game", ref: gameId, amount: COINS.CPU_WIN }]);
     assert.deepEqual(await wallet(player), {
@@ -86,7 +87,8 @@ describe("rewards for a mode game", { concurrency: true }, () => {
     await insertAward(player.id, { source: "game", ref: gameId, amount: COINS.CPU_WIN, day: currentDay() });
     const res = await claim({ gameId, flow: "mode" }, player);
     assert.equal(res.status, 200);
-    assert.deepEqual((await res.json()).total, 0);
+    // Paid already, not held back by the cap: no limit note.
+    assert.deepEqual(await res.json(), { total: 0, breakdown: [], rating: null, capped: false });
     assert.deepEqual(await awardsOf(player.id), [{ source: "game", ref: gameId, amount: COINS.CPU_WIN }]);
     assert.equal((await wallet(player)).coins, 500);
   });
@@ -103,7 +105,13 @@ describe("rewards for a mode game", { concurrency: true }, () => {
     const gameId = await savedGame(player.id, { mode: "blacktop", won: true, seriesResult: "4-2" });
     const res = await claim({ gameId, flow: "mode" }, player);
     assert.equal(res.status, 200);
-    assert.deepEqual(await res.json(), { total: left, breakdown: [{ label: "Game", amount: left }], rating: null });
+    // The cap took the rest: the results screen says so.
+    assert.deepEqual(await res.json(), {
+      total: left,
+      breakdown: [{ label: "Game", amount: left }],
+      rating: null,
+      capped: true,
+    });
     assert.deepEqual(await awardsOf(player.id), [
       { source: "game", ref: gameId, amount: left },
       { source: "mission", ref: "earlier", amount: DAILY_COIN_CAP - left },
@@ -117,7 +125,12 @@ describe("rewards for a mode game", { concurrency: true }, () => {
     const gameId = await savedGame(player.id, { mode: "blacktop", won: true, seriesResult: "4-2" });
     const res = await claim({ gameId, flow: "mode" }, player);
     assert.equal(res.status, 200);
-    assert.equal((await res.json()).total, COINS.CPU_WIN);
+    assert.deepEqual(await res.json(), {
+      total: COINS.CPU_WIN,
+      breakdown: [{ label: "Win", amount: COINS.CPU_WIN }],
+      rating: null,
+      capped: false,
+    });
     assert.equal((await wallet(player)).coins, COINS.CPU_WIN);
   });
 
@@ -127,7 +140,7 @@ describe("rewards for a mode game", { concurrency: true }, () => {
     const gameId = await savedGame(player.id, { mode: "blacktop", won: true, seriesResult: "4-2" });
     const res = await claim({ gameId, flow: "mode" }, player);
     assert.equal(res.status, 200);
-    assert.equal((await res.json()).total, 0);
+    assert.deepEqual(await res.json(), { total: 0, breakdown: [], rating: null, capped: true });
     assert.deepEqual(await awardsOf(player.id), [{ source: "mission", ref: "earlier", amount: DAILY_COIN_CAP }]);
     assert.equal((await wallet(player)).coins, 0);
   });

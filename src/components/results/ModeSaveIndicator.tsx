@@ -5,6 +5,7 @@ import RatingResult from "./RatingResult";
 import type { CpuRatingResult, RunSeries } from "@/domain/cpu/cpuRating";
 import { postAsUser } from "@/data/getAccessToken";
 import Icon from "@/components/ui/Icon";
+import DailyCapNote from "./DailyCapNote";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useAuth } from "@/hooks/AuthContext";
@@ -47,6 +48,8 @@ export default function ModeSaveIndicator({
   const [coinsEarned, setCoinsEarned] = useState<{
     total: number;
     breakdown: { label: string; amount: number }[];
+    /** The daily coin limit took some or all of this game's coins. */
+    capped: boolean;
   } | null>(null);
   const [rating, setRating] = useState<CpuRatingResult | null>(null);
   // Mode of the Week: whether this game became the ranked try (null until the server says).
@@ -83,6 +86,7 @@ export default function ModeSaveIndicator({
       void postAsUser<{
         total: number;
         breakdown: { label: string; amount: number }[];
+        capped?: boolean;
         rating?: CpuRatingResult | null;
         modeWeek?: boolean;
       }>("/api/games/rewards", {
@@ -94,7 +98,7 @@ export default function ModeSaveIndicator({
         ...(weekTokenRef.current ? { modeWeekToken: weekTokenRef.current } : {}),
       }).then((r) => {
         if (r.ok) {
-          setCoinsEarned({ total: r.total, breakdown: r.breakdown });
+          setCoinsEarned({ total: r.total, breakdown: r.breakdown, capped: r.capped === true });
           setRating(r.rating ?? null);
           setCounted(r.modeWeek ?? null);
         }
@@ -184,6 +188,7 @@ export default function ModeSaveIndicator({
           )}
         </div>
       )}
+      {coinsEarned?.capped && <DailyCapNote />}
       {rating && <RatingResult rating={rating} />}
       {modeWeek && (
         <p className="text-neutral-400">
