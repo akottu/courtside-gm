@@ -1,25 +1,23 @@
 // Cinderella's bracket (src/domain/modes/cinderella.ts): 64 teams in four
-// regions, you the 16 seed of one; seeds set CPU levels and facilities; your
+// regions, you the 16 seed of one; seeds set CPU levels; one game a round; your
 // opponent each round is whoever came out of your part of the bracket; AI
-// series are drawn from the run's seed; once you're out the rest plays to a
+// games are drawn from the run's seed; once you're out the rest plays to a
 // champion.
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
-  aiSeriesOdds,
+  aiGameOdds,
   CINDERELLA_GMS,
   cinderellaBracket,
   cinderellaField,
   cinderellaRound,
-  seedFacility,
   seedLevel,
   teamLabel,
-  YOUR_FACILITY,
   yourPath,
 } from "@/domain/modes/cinderella";
 
-const WIN = { userWins: 4, cpuWins: 2 };
-const LOSS = { userWins: 1, cpuWins: 4 };
+const WIN = { userWins: 1, cpuWins: 0 };
+const LOSS = { userWins: 0, cpuWins: 1 };
 
 // ── Happy ───────────────────────────────────────────────────────────
 
@@ -43,14 +41,22 @@ test("the field is 64 teams: you the 16 seed of one region, the 63 GMs each once
     );
 });
 
-test("seeds set the CPU level and facilities: the 1 seed a Legend with the best, you a Practice Gym", () => {
+test("seeds set the CPU level: the 1 seed a Legend, the 8 an All-Star, the 16 a Rookie", () => {
   assert.equal(seedLevel(1), "legend");
   assert.equal(seedLevel(8), "all-star");
   assert.equal(seedLevel(16), "rookie");
-  assert.ok(seedFacility(1).bonus > seedFacility(4).bonus);
-  assert.ok(seedFacility(4).bonus > seedFacility(8).bonus);
-  assert.equal(seedFacility(12).name, YOUR_FACILITY.name);
-  assert.ok(aiSeriesOdds({ ...stub(1) }, { ...stub(16) }) > 0.9);
+});
+
+test("one AI game: a 1 seed is a heavy favourite over a 16, an 8 a modest one over a 9", () => {
+  assert.ok(aiGameOdds(stub(1), stub(16)) > 0.9);
+  const eightNine = aiGameOdds(stub(8), stub(9));
+  assert.ok(eightNine > 0.5 && eightNine < 0.75, String(eightNine));
+  assert.ok(Math.abs(aiGameOdds(stub(1), stub(1)) - 0.5) < 1e-9);
+});
+
+test("every AI game in the bracket is a single game, 1-0", () => {
+  const b = cinderellaBracket("singles", [WIN, LOSS]);
+  for (const g of b.rounds.flat()) assert.deepEqual(g.score, [1, 0]);
 });
 
 test("a new run's first game is you against your region's 1 seed, not played yet", () => {
@@ -122,5 +128,5 @@ test("results past the end of the tournament are ignored", () => {
 });
 
 function stub(seed: number) {
-  return { name: `S${seed}`, seed, region: 0, level: seedLevel(seed), facility: seedFacility(seed), you: false };
+  return { name: `S${seed}`, seed, region: 0, level: seedLevel(seed), you: false };
 }

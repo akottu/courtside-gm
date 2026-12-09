@@ -52,7 +52,7 @@ type CpuModeId = (typeof CPU_MODES)[number]["id"];
 const RUNS = [
   { id: "gauntlet", href: "/gauntlet", tagline: "A tougher CPU every round" },
   { id: "playoff-run", href: "/playoff-run", tagline: "16 GMs, one pool, then a bracket" },
-  { id: "cinderella", href: "/cinderella", tagline: "The 16 seed in a 64-team bracket, six rounds" },
+  { id: "cinderella", href: "/cinderella", tagline: "The 16 seed in a 64-team bracket, one game a round" },
   { id: "survivor", href: "/survivor", tagline: "One draft; your best retires after every win" },
   { id: "cut", href: "/the-cut", tagline: "You and 7 CPU GMs · the lowest score is cut each round" },
 ];

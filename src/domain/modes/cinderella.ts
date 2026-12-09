@@ -3,14 +3,13 @@ import { random, withSeed } from "@/domain/rng";
 
 /**
  * Cinderella: you're a 16 seed in a 64-team tournament of AI GMs. Every round
- * is a fresh draft with the full budget and a best-of-7 against whoever came
- * out of your part of the bracket. Seeds set the other GMs' CPU levels and
- * facilities: a 1 seed is a Legend with an Elite Campus, you've got a
- * Practice Gym. So the first round is the 1 seed, the second the winner of
- * 8 vs 9 (the easiest, if you get there), then the 4/5 pod, the 2/3 pod, and
- * two region champions. One loss and the run is over; the rest of the
- * bracket plays out without you. Upsets happen everywhere: the series are
- * played with the usual luck, and the AI games with odds from their levels.
+ * is a fresh draft with the full budget and one game, win or go home, against
+ * whoever came out of your part of the bracket. Seeds set the other GMs' CPU
+ * levels: a 1 seed is a Legend. So the first round is the 1 seed, the second
+ * the winner of 8 vs 9 (the easiest, if you get there), then the 4/5 pod, the
+ * 2/3 pod, and two region champions. One loss and the run is over; the rest
+ * of the bracket plays out without you. One game is where upsets live: the
+ * AI games are single games too, with odds from their levels.
  */
 
 /** The six rounds. */
@@ -47,23 +46,8 @@ export function seedLevel(seed: number): CpuTier {
   return "rookie";
 }
 
-export interface Facility {
-  name: string;
-  /** Added to the team's strength for the series (about 8% of a series a point). */
-  bonus: number;
-}
-
-/** Your facility: a 16 seed's. */
-export const YOUR_FACILITY: Facility = { name: "Practice Gym", bonus: 0.5 };
-
-/** A seed's facilities: the higher the seed, the better. */
-export function seedFacility(seed: number): Facility {
-  if (seed <= 1) return { name: "Elite Campus", bonus: 2.5 };
-  if (seed <= 3) return { name: "Sports Science Center", bonus: 2 };
-  if (seed <= 5) return { name: "Performance Lab", bonus: 1.5 };
-  if (seed <= 8) return { name: "Training Staff", bonus: 1 };
-  return YOUR_FACILITY;
-}
+/** Wins that take a round: one game. */
+export const CINDERELLA_WINS_NEEDED = 1;
 
 /** The 63 AI GMs, dealt into the bracket at random each run. */
 export const CINDERELLA_GMS = [
@@ -138,7 +122,6 @@ export interface BracketTeam {
   seed: number;
   region: number;
   level: CpuTier | null;
-  facility: Facility;
   you: boolean;
 }
 
@@ -151,7 +134,7 @@ export interface BracketGame {
   b: BracketTeam;
   /** Null for your game not played yet. */
   winner: BracketTeam | null;
-  /** Series wins: the winner's, then the loser's. */
+  /** Games won: the winner's, then the loser's (a single game: 1-0). */
   score: [number, number] | null;
 }
 
@@ -170,7 +153,7 @@ export interface Bracket {
 /** Seeds top to bottom in a region's Round of 64: 1v16, 8v9, 5v12, 4v13, 6v11, 3v14, 7v10, 2v15. */
 const SEED_ORDER = [1, 16, 8, 9, 5, 12, 4, 13, 6, 11, 3, 14, 7, 10, 2, 15];
 
-/** How the CPU levels rate against each other (their starting CPU ratings): an AI series' odds. */
+/** How the CPU levels rate against each other (their starting CPU ratings): an AI game's odds. */
 const LEVEL_RATING: Record<CpuTier, number> = {
   rookie: 614,
   pro: 1162,
@@ -180,14 +163,18 @@ const LEVEL_RATING: Record<CpuTier, number> = {
   "hall-of-fame": 2018,
   legend: 2089,
 };
-/** A facility point in rating terms (a point is about 8% of a series). */
-const FACILITY_RATING = 56;
+/**
+ * Rating points per tenfold odds in one game. The CPU ratings are for a
+ * best-of-7 (400); one game is much closer to a coin flip, so the same gap
+ * counts for less (a 1 seed beats a 16 about 97% of the time, an 8 a 9 65%).
+ */
+const GAME_SCALE = 1000;
 
-/** The chance `a` takes a series from `b`, two AI GMs. */
-export function aiSeriesOdds(a: BracketTeam, b: BracketTeam): number {
-  const ra = LEVEL_RATING[a.level ?? "starter"] + a.facility.bonus * FACILITY_RATING;
-  const rb = LEVEL_RATING[b.level ?? "starter"] + b.facility.bonus * FACILITY_RATING;
-  return 1 / (1 + 10 ** ((rb - ra) / 400));
+/** The chance `a` wins one game against `b`, two AI GMs. */
+export function aiGameOdds(a: BracketTeam, b: BracketTeam): number {
+  const ra = LEVEL_RATING[a.level ?? "starter"];
+  const rb = LEVEL_RATING[b.level ?? "starter"];
+  return 1 / (1 + 10 ** ((rb - ra) / GAME_SCALE));
 }
 
 /** The 64 teams of run `seed`, by region and seed: you're the 16 seed of a region drawn at random. */
@@ -204,29 +191,23 @@ export function cinderellaField(seed: string): { teams: BracketTeam[][]; region:
       SEED_ORDER.map((s): BracketTeam => {
         const you = r === region && s === YOUR_SEED;
         return you
-          ? { name: "You", seed: s, region: r, level: null, facility: YOUR_FACILITY, you: true }
-          : { name: names[n++], seed: s, region: r, level: seedLevel(s), facility: seedFacility(s), you: false };
+          ? { name: "You", seed: s, region: r, level: null, you: true }
+          : { name: names[n++], seed: s, region: r, level: seedLevel(s), you: false };
       }),
     );
     return { teams, region };
   });
 }
 
-/** A best-of-7 between two AI GMs: the winner on the odds, the loser's games from how close it was. */
-function aiSeries(a: BracketTeam, b: BracketTeam, key: string): { winner: BracketTeam; score: [number, number] } {
-  const odds = aiSeriesOdds(a, b);
-  const aWins = random(`${key}:w`) < odds;
-  // A closer matchup goes longer: the loser takes 0-3 games, more likely near even.
-  const closeness = 1 - Math.abs(odds - 0.5) * 2;
-  const loserGames = Math.min(3, Math.floor(random(`${key}:g`) * (2 + closeness * 2.5)));
-  return { winner: aWins ? a : b, score: [4, loserGames] };
+/** One game between two AI GMs, won on the odds. */
+function aiGame(a: BracketTeam, b: BracketTeam, key: string): { winner: BracketTeam; score: [number, number] } {
+  return { winner: random(`${key}:w`) < aiGameOdds(a, b) ? a : b, score: [1, 0] };
 }
 
 /**
  * Run `seed`'s bracket after your results so far (one per round you played:
- * your series wins and theirs). Every AI series is drawn from the run's seed,
- * so the same run always has the same bracket; yours are the series you
- * played. Once you're out (or champion) the rest plays out to a champion;
+ * your wins and theirs). Every AI game is drawn from the run's seed, so the
+ * same run always has the same bracket; yours are the games you played. Once you're out (or champion) the rest plays out to a champion;
  * while you're in, it stops at your next game.
  */
 export function cinderellaBracket(seed: string, results: { userWins: number; cpuWins: number }[]): Bracket {
@@ -264,7 +245,7 @@ export function cinderellaBracket(seed: string, results: { userWins: number; cpu
           next.push(winner);
           continue;
         }
-        const { winner, score } = aiSeries(a, b, `r${round}s${slot}`);
+        const { winner, score } = aiGame(a, b, `r${round}s${slot}`);
         games.push({ round, slot, a, b, winner, score });
         next.push(winner);
       }
