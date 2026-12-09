@@ -6,7 +6,7 @@ Every action a player or the server can take, read from the code, and the tests 
 - **Tests** (generated): the test files that import the rule, reach the route and name the op, visit the page, or name the database function or table. Guard tests (`api/guards/`) cover every route's refusal of callers without credentials.
 - **Happy / Sad / Invalid** (written by people): `yes` when a test in the Tests column checks that path, `missing`, or `n/a: <reason>` when the path can't happen. **Notes** (written by people): anything a reader needs, e.g. “only reached through X”.
 
-**848 actions: 828 have all three paths, 20 are missing at least one, 0 are unreviewed.**
+**849 actions: 829 have all three paths, 20 are missing at least one, 0 are unreviewed.**
 
 ## API /api/account/admin
 
@@ -524,7 +524,8 @@ Every action a player or the server can take, read from the code, and the tests 
 | `modes/cinderella.ts seedFacility` | [unit/modes/cinderella.test.ts](unit/modes/cinderella.test.ts) | yes | n/a: a lookup | n/a: takes a seed 1-16 | cinderella.test: 1 seed Elite Campus, better seeds better facilities, low seeds a Practice Gym. |
 | `modes/cinderella.ts seedLevel` | [unit/modes/cinderella.test.ts](unit/modes/cinderella.test.ts) | yes | n/a: a lookup | n/a: takes a seed 1-16 | cinderella.test: 1 Legend, 8 All-Star, 16 Rookie. |
 | `modes/cinderella.ts teamLabel` | [unit/modes/cinderella.test.ts](unit/modes/cinderella.test.ts) | yes | n/a: formatting | n/a: formatting | cinderella.test: '(8) name'. |
-| `modes/cinderella.ts yourFacility` | [unit/modes/cinderella.test.ts](unit/modes/cinderella.test.ts) | yes | yes | yes | cinderella.test: Practice Gym up a step a win, capped at Elite Campus; your field entry starts at a Practice Gym; negative/NaN wins a Practice Gym. |
+| `modes/cinderella.ts upgradedAfter` | [unit/modes/cinderella.test.ts](unit/modes/cinderella.test.ts) | yes | yes | yes | cinderella.test: the 2nd and 4th wins buy an upgrade, others don't; negative/NaN wins buy none. |
+| `modes/cinderella.ts yourFacility` | [unit/modes/cinderella.test.ts](unit/modes/cinderella.test.ts) | yes | yes | yes | cinderella.test: Training Staff for rounds 1-2, Sports Science Center for 3-4, Elite Campus for 5-6 and after; your field entry starts at Training Staff; negative/NaN wins Training Staff. |
 | `modes/cinderella.ts yourPath` | [unit/modes/cinderella.test.ts](unit/modes/cinderella.test.ts) | yes | yes | n/a: takes a bracket | cinderella.test: one game at the start; your games through a run and its loss. |
 | `modes/cutAndChoose.ts cutStage` | [unit/modes/cutAndChoose.test.ts](unit/modes/cutAndChoose.test.ts) | yes | n/a: every state has a stage | n/a: takes the draft engine's own state | cutAndChoose.test: cutting, then choosing at five, then done. |
 | `modes/cutAndChoose.ts cutTeams` | [unit/cpu/brainCutMove.test.ts](unit/cpu/brainCutMove.test.ts), [unit/modes/cutAndChoose.test.ts](unit/modes/cutAndChoose.test.ts) | yes | n/a: an empty Team A is all Team B | n/a: takes the draft engine's own state | cutAndChoose.test: five and five; kept once the draft's done. |

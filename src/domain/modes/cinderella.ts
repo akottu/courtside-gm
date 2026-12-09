@@ -6,8 +6,11 @@ import { random, withSeed } from "@/domain/rng";
  * is a fresh draft with the full budget and one game, win or go home, against
  * whoever came out of your part of the bracket. Seeds set the other GMs' CPU
  * levels and facilities: a 1 seed is a Legend with an Elite Campus. You start
- * with a Practice Gym, and every win upgrades it, so the run builds: the
- * first round (the 1 seed) is the steepest. Then the winner of 8 vs 9 (the
+ * with Training Staff, and each weekend you survive (rounds 1-2, 3-4, 5-6, as
+ * in the real tournament) the tournament money and boosters buy a big
+ * upgrade over the week off: a Sports Science Center for the Sweet 16, an
+ * Elite Campus for the Final Four. So the run builds: the first round (the 1
+ * seed) is the steepest. Then the winner of 8 vs 9 (the
  * easiest, if you get there), the 4/5 pod, the 2/3 pod, and two region
  * champions. One loss and the run is over; the rest of the bracket plays out
  * without you. One game is where upsets live: the AI games are single games
@@ -75,9 +78,22 @@ export function seedFacility(seed: number): Facility {
   return FACILITIES[0];
 }
 
-/** Your facilities after `wins` wins this run: a Practice Gym to start, one step up a win. */
+/** Your facilities each weekend of the run: rounds 1-2, the Sweet 16 and Elite Eight, the Final Four. */
+export const WEEKEND_FACILITIES: Facility[] = [FACILITIES[1], FACILITIES[3], FACILITIES[4]];
+
+/** The weekend a round is played on, after `wins` wins: 0 for rounds 1-2, 1 for 3-4, 2 for 5-6. */
+function weekendAfter(wins: number): number {
+  return Math.min(Math.max(Math.floor(Math.floor(wins) / 2) || 0, 0), WEEKEND_FACILITIES.length - 1);
+}
+
+/** Your facilities after `wins` wins: Training Staff to start, upgraded over each week off. */
 export function yourFacility(wins: number): Facility {
-  return FACILITIES[Math.min(Math.max(Math.floor(wins) || 0, 0), FACILITIES.length - 1)];
+  return WEEKEND_FACILITIES[weekendAfter(wins)];
+}
+
+/** Whether the win that made it `wins` ended a weekend and bought an upgrade. */
+export function upgradedAfter(wins: number): boolean {
+  return wins > 0 && weekendAfter(wins) > weekendAfter(wins - 1);
 }
 
 /** The 63 AI GMs, dealt into the bracket at random each run. */

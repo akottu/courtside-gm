@@ -20,6 +20,8 @@ import {
   CINDERELLA_ROUNDS,
   CINDERELLA_WINS_NEEDED,
   seedFacility,
+  upgradedAfter,
+  WEEKEND_FACILITIES,
   yourFacility,
   cinderellaBracket,
   cinderellaRound,
@@ -238,9 +240,10 @@ function Hub({ run, onPlay, onNewRun }: { run: SavedRun; onPlay: () => void; onN
             Sixty-three AI GMs and you, the 16 seed. Every round is a fresh draft from a random pool with the full $
             {STARTING_BUDGET}, then one game against whoever came out of your part of the bracket: win and you advance,
             lose and you&rsquo;re out. Seeds set their CPU level and facilities, so the 1 seed is a Legend with an{" "}
-            {seedFacility(1).name}. You start with a {yourFacility(0).name} and every win upgrades it, so the run
-            builds. Win the first and the 8/9 winner is next, the easiest round there is. One game is where upsets live,
-            here and across the bracket.
+            {seedFacility(1).name}. You start with {yourFacility(0).name}, and every weekend you survive, the tournament
+            money and your boosters pay for an upgrade over the week off: a {WEEKEND_FACILITIES[1].name} for the Sweet
+            16, an {WEEKEND_FACILITIES[2].name} for the Final Four. Win the first and the 8/9 winner is next, the
+            easiest round there is. One game is where upsets live, here and across the bracket.
           </p>
         </section>
       </PageMain>
@@ -397,7 +400,8 @@ function CinderellaInner() {
           "👑 Champions. The 16 seed cut down the nets."
         ) : won && bracketNow.opponent ? (
           <>
-            On to the {next.name}, your gym upgraded to a {yourFacility(round).name}:{" "}
+            On to the {next.name}
+            {upgradedAfter(round) && <>, and the tournament money bought you a {yourFacility(round).name}</>}:{" "}
             <OpponentLine team={bracketNow.opponent} />
           </>
         ) : (

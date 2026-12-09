@@ -15,6 +15,7 @@ import {
   seedFacility,
   seedLevel,
   teamLabel,
+  upgradedAfter,
   yourFacility,
   yourPath,
 } from "@/domain/modes/cinderella";
@@ -57,16 +58,31 @@ test("seeds set facilities, the higher the better: the 1 seed's is the best, the
   assert.equal(seedFacility(12).name, "Practice Gym");
 });
 
-test("your facility starts at a Practice Gym and upgrades a step with every win, up to an Elite Campus", () => {
+test("your facility starts at Training Staff and upgrades each weekend: Sports Science Center, then Elite Campus", () => {
   assert.deepEqual(
-    [0, 1, 2, 3, 4, 5].map((w) => yourFacility(w).name),
-    ["Practice Gym", "Training Staff", "Performance Lab", "Sports Science Center", "Elite Campus", "Elite Campus"],
+    [0, 1, 2, 3, 4, 5, 6].map((w) => yourFacility(w).name),
+    [
+      "Training Staff",
+      "Training Staff",
+      "Sports Science Center",
+      "Sports Science Center",
+      "Elite Campus",
+      "Elite Campus",
+      "Elite Campus",
+    ],
   );
   assert.equal(
     cinderellaField("gym")
       .teams.flat()
       .find((t) => t.you)?.facility.name,
-    "Practice Gym",
+    "Training Staff",
+  );
+});
+
+test("only the wins that end a weekend (2nd and 4th) buy an upgrade", () => {
+  assert.deepEqual(
+    [0, 1, 2, 3, 4, 5, 6].map((w) => upgradedAfter(w)),
+    [false, false, true, false, true, false, false],
   );
 });
 
@@ -138,9 +154,11 @@ test("the six rounds by name, and a team as '(seed) name'", () => {
 
 // ── Invalid ─────────────────────────────────────────────────────────
 
-test("a negative or broken win count is a Practice Gym", () => {
-  assert.equal(yourFacility(-3).name, "Practice Gym");
-  assert.equal(yourFacility(Number.NaN).name, "Practice Gym");
+test("a negative or broken win count is the starting Training Staff, and buys no upgrade", () => {
+  assert.equal(yourFacility(-3).name, "Training Staff");
+  assert.equal(yourFacility(Number.NaN).name, "Training Staff");
+  assert.equal(upgradedAfter(-2), false);
+  assert.equal(upgradedAfter(Number.NaN), false);
 });
 
 test("a round outside 1-6 is clamped to the first or last", () => {
