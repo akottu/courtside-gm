@@ -213,7 +213,7 @@ export default function ModeResults({
         bench={rows.length > ROSTER_SIZE ? rows.slice(ROSTER_SIZE) : undefined}
       >
         {/* One fixed height, so the side whose score changed ("70.2 → 71.6") is no taller than the other. */}
-        <h3 className="mb-2.5 flex h-8 items-center justify-between gap-2 px-1">
+        <h3 className="mb-2.5 flex h-8 items-center justify-between gap-2 px-1 [.on-court_&]:h-10 [.on-court_&]:rounded-xl [.on-court_&]:px-3 [.on-court_&]:bg-neutral-950/60 [.on-court_&]:backdrop-blur-sm">
           <span
             className={`text-xs font-bold uppercase tracking-[0.16em] ${mine ? "text-brand-400" : "text-neutral-400"}`}
           >

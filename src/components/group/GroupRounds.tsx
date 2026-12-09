@@ -20,6 +20,9 @@ import GroupBidArea from "./GroupBidArea";
 import GroupInfoButtons from "./GroupInfoButtons";
 import { takenFrom } from "@/components/draft/PoolPlayersSheet";
 
+/** A GM's name without its CPU level, for the top bar: "CPU 2 (All-NBA)" → "CPU 2". */
+const shortName = (name: string) => name.replace(/\s*\([^)]*\)\s*$/, "");
+
 /** How long a settled player's bids show, big, before the next player comes up (a tap skips it). */
 const REVEAL_MS = 2800;
 
@@ -92,18 +95,18 @@ export default function GroupRounds({
     ? {
         label: "Your team",
         amount: teamMoney(state, myTeam ?? 0),
-        note: teamSeats(state, myTeam ?? 0)
-          .map((seat) => `${seat === me ? "You" : state.seats[seat].name} $${state.seats[seat].budget}`)
-          .join(" · "),
+        note: teamSeats(state, myTeam ?? 0).map(
+          (seat) => `${seat === me ? "You" : shortName(state.seats[seat].name)} $${state.seats[seat].budget}`,
+        ),
       }
     : { label: "You", amount: mine?.budget ?? 0, note: `${me >= 0 ? groupOpenSlots(state, me) : 0} slots left` };
   const topRight = teams
     ? {
         label: "Their team",
         amount: teamMoney(state, 1 - (myTeam ?? 0)),
-        note: teamSeats(state, 1 - (myTeam ?? 0))
-          .map((seat) => `${state.seats[seat].name} $${state.seats[seat].budget}`)
-          .join(" · "),
+        note: teamSeats(state, 1 - (myTeam ?? 0)).map(
+          (seat) => `${shortName(state.seats[seat].name)} $${state.seats[seat].budget}`,
+        ),
       }
     : { label: `${others.length} other GMs`, amount: richest, note: "richest rival" };
   const n = state.seats.length;

@@ -61,7 +61,7 @@ export default function RosterSlot({
         {penalty ? `Place here (-${penalty})` : "Place here"}
       </button>
     ) : (
-      <div className="flex min-h-[52px] w-full items-center rounded-xl border border-dashed border-neutral-800 px-3 text-sm text-neutral-500">
+      <div className="flex min-h-[52px] w-full items-center rounded-xl border border-dashed border-neutral-800 px-3 text-sm text-neutral-500 [.on-court_&]:border-neutral-600 [.on-court_&]:bg-neutral-950/45 [.on-court_&]:text-neutral-300 [.on-court_&]:backdrop-blur-sm">
         Open slot
       </div>
     );
@@ -79,8 +79,10 @@ export default function RosterSlot({
     slot = (
       <div
         className={`flex min-h-[52px] w-full items-center gap-2.5 rounded-xl border px-2.5 py-2 ${
-          hasChemistry ? "border-emerald-500/40 bg-emerald-500/5" : "border-neutral-800 bg-[#141414]"
-        }`}
+          hasChemistry
+            ? "border-emerald-500/40 bg-emerald-500/5 [.on-court_&]:bg-neutral-950/55"
+            : "border-neutral-800 bg-[#141414] [.on-court_&]:border-neutral-700/70 [.on-court_&]:bg-neutral-950/55"
+        } [.on-court_&]:backdrop-blur-sm`}
       >
         <PlayerSilhouette
           teams={entry.player.teams}
@@ -140,7 +142,9 @@ export default function RosterSlot({
 
   return (
     <div className="flex flex-col gap-1">
-      <span className="pl-1 text-2xs font-bold uppercase tracking-wider text-neutral-400">{positionLabel}</span>
+      <span className="pl-1 text-2xs font-bold uppercase tracking-wider text-neutral-400 [.on-court_&]:self-start [.on-court_&]:rounded-md [.on-court_&]:px-1.5 [.on-court_&]:py-0.5 [.on-court_&]:text-neutral-200 [.on-court_&]:bg-neutral-950/60 [.on-court_&]:backdrop-blur-sm">
+        {positionLabel}
+      </span>
       {slot}
     </div>
   );
