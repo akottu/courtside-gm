@@ -47,7 +47,7 @@ import { botPlayDailies } from "./botDailies";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 /** The modes bots open games in, to get people playing them. (Not Mystery: they'd see the hidden players.) */
-const PROMOTED_MODES: GameModeId[] = ["blacktop", "full-gm", "deficit", "nomination", "sunk-cost"];
+const PROMOTED_MODES: GameModeId[] = BOT_DUEL_MODES.filter((m) => m !== "standard");
 /** The group modes with Online lobbies (Playoff Run is played against CPUs only now). */
 /** Every group mode keeps one Online lobby open. */
 const GROUP_MODES: GroupMode[] = ["sealed-list", "read-the-room", "tag-team", "gauntlet"];
@@ -114,12 +114,17 @@ export async function runBotTick(
       return null;
     });
 
-  // 1. 1v1 games. A bot's own unjoined game closes when it goes offline;
-  //    anyone else's that has waited long enough gets one of the online bots.
+  // 1. 1v1 games. A bot's own unjoined game closes when it goes offline (but
+  //    not the one kept open for today's poll: closing it would only open
+  //    another, every time the online pair changes); anyone else's that has
+  //    waited long enough gets one of the online bots.
+  const pollModes = pollFor(pollDay(new Date(now))).options.filter((m) => HOSTABLE_POLL_MODES.includes(m));
   const waiting = await waitingPublicMatches(db);
   for (const m of waiting) {
     if (isBot(m.host_id)) {
-      if (!onlineIds.has(m.host_id)) await step(`closed ${m.id} (host offline)`, () => closeBotMatch(db, m.id));
+      const forPoll = pollModes.includes(((m as { mode?: string | null }).mode ?? "standard") as PollMode);
+      if (!onlineIds.has(m.host_id) && !forPoll)
+        await step(`closed ${m.id} (host offline)`, () => closeBotMatch(db, m.id));
     } else {
       await step(`bot joined ${m.id}`, () => botJoinIfWaiting(db, m, now));
     }
@@ -207,7 +212,7 @@ export async function runBotTick(
 
   // 2b. Always an open game in one of today's poll modes, so anyone voting can
   //     go and play it. (Group-mode picks are covered by the lobbies below.)
-  const pollHostable = pollFor(pollDay(new Date(now))).options.filter((m) => HOSTABLE_POLL_MODES.includes(m));
+  const pollHostable = pollModes;
   if (pollHostable.length > 0 && online.length > 0) {
     const open = await waitingPublicMatches(db);
     const covered = open.some((m) =>

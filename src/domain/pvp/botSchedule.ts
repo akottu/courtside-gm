@@ -11,7 +11,7 @@
  */
 import { botRoll, BOTS, type Bot } from "./bots";
 import { dayStartUtc } from "@/domain/progression/missions";
-import type { GameModeId } from "@/domain/modes/modes";
+import { GAME_MODES, LIVE_ONLY_MODES, type GameModeId } from "@/domain/modes/modes";
 
 // Kept small: every game is Supabase rows and GitHub Actions time (CLAUDE.md "Free-plan limits").
 export const BOT_SOLO_PER_DAY = 50;
@@ -23,17 +23,15 @@ export const BOT_MAX_LIVE_DUELS = 3;
 /** Share of solo games and duels that are Standard, the main game. */
 export const BOT_STANDARD_SHARE = 0.4;
 
-/** The 1v1 modes bots play each other in (all of them: no people to hide Mystery's players from). */
-export const BOT_DUEL_MODES: GameModeId[] = [
-  "standard",
-  "blacktop",
-  "full-gm",
-  "deficit",
-  "mystery",
-  "nomination",
-  "sunk-cost",
-  "xfactor",
-];
+/**
+ * The 1v1 modes bots play each other in, and open for people to join: every
+ * head-to-head mode on offer that plays turn by turn (no people to hide
+ * Mystery's players from). Falling Price and Bidding War are live only
+ * online, which bots, moving every 20 minutes, can't play.
+ */
+export const BOT_DUEL_MODES: GameModeId[] = GAME_MODES.filter(
+  (m) => m.available && !LIVE_ONLY_MODES.includes(m.id),
+).map((m) => m.id);
 
 /** How busy each Eastern hour is, midnight first (relative weights). */
 const HOUR_WEIGHTS = [3, 2, 1.5, 1, 1, 1, 1.5, 2, 3, 3.5, 4, 4.5, 5, 5, 5, 5, 5.5, 6, 7, 7.5, 7.5, 7, 6, 4.5];
