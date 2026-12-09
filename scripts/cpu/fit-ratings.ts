@@ -31,7 +31,7 @@ import { duelDraft, ELO_TARGETS } from "@/domain/cpu/cpuArena";
 import { cpuGroupAction, groupBrainBid } from "@/domain/cpu/groupBrain";
 import { chemistryBoost } from "@/domain/draft/chemistry";
 import { createModeDraft, pickSlotFromOptions } from "@/domain/draft/draft";
-import { CINDERELLA_WINS_NEEDED } from "@/domain/modes/cinderella";
+import { CINDERELLA_WINS_NEEDED, seedFacility, seedLevel, yourFacility } from "@/domain/modes/cinderella";
 import { drawPool, getPool } from "@/domain/players/pools";
 import { pickRandomPool } from "@/domain/players/randomPool";
 import {
@@ -295,8 +295,9 @@ function againstYou(mode: string, play: (you: CpuTier, cpu: CpuTier, seed: strin
   ) as Record<CpuTier, number>;
 }
 
-/** Cinderella: a full-budget draft against the level, then one game. */
+/** Cinderella: a full-budget draft against the level, then one game, your starting gym against the seed's facilities. */
 function cinderella(you: CpuTier, cpu: CpuTier, seed: string): number {
+  const opponentSeed = Math.max(1, [...Array(16)].findIndex((_, i) => seedLevel(i + 1) === cpu) + 1);
   return withSeed(seed, () => {
     const id = pickRandomPool();
     const d = playBotDraft(createModeDraft({ category: id, pool: drawPool(id), difficulty: cpu }), you);

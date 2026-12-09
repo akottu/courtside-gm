@@ -9,7 +9,7 @@ import { cpuModeOf } from "@/domain/cpu/cpuBrain";
 import type { DraftState } from "@/domain/draft/draft";
 import { BLACKTOP_BUDGET } from "./blacktop";
 import { BTN_PAR_MARGIN } from "./beatTheNumber";
-import { CINDERELLA_ROUND_COUNT } from "./cinderella";
+import { CINDERELLA_ROUND_COUNT, seedFacility, yourFacility } from "./cinderella";
 import { GM_BUDGET, GM_ROSTER_SIZE } from "./fullGm";
 import { groupRules, type RuleStep } from "./groupRules";
 import { LUX_HARD_CAP, LUX_SOFT_CAP } from "./luxuryTax";
@@ -290,7 +290,11 @@ const STEPS: Record<string, RuleStep[]> = {
     },
     {
       title: "Seeds are everything",
-      text: "Seeds set the CPU levels: the 1 seed is a Legend. Round 1 is the 1 seed, round 2 the 8 or 9 (the easiest), then the 4/5 pod, the 2/3 pod and two region champions.",
+      text: `Seeds set the CPU levels and facilities: the 1 seed is a Legend with an ${seedFacility(1).name}. Round 1 is the 1 seed, round 2 the 8 or 9 (the easiest), then the 4/5 pod, the 2/3 pod and two region champions.`,
+    },
+    {
+      title: "The run builds",
+      text: `You start with a ${yourFacility(0).name}. Every win upgrades it, up to an ${yourFacility(4).name}.`,
     },
     {
       ...ONE_LOSS,

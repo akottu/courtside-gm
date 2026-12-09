@@ -19,6 +19,8 @@ import {
   CINDERELLA_ROUND_COUNT,
   CINDERELLA_ROUNDS,
   CINDERELLA_WINS_NEEDED,
+  seedFacility,
+  yourFacility,
   cinderellaBracket,
   cinderellaRound,
   REGIONS,
@@ -107,7 +109,7 @@ const bracketOf = (run: SavedRun) =>
     run.results.map((r) => r.series),
   );
 
-/** "(1) Whitfield · Legend" */
+/** "(1) Whitfield · Legend · Elite Campus" */
 function OpponentLine({ team }: { team: BracketTeam }) {
   return (
     <span>
@@ -120,7 +122,8 @@ function OpponentLine({ team }: { team: BracketTeam }) {
             {DIFFICULTY_LABELS[team.level]}
           </span>
         </>
-      )}
+      )}{" "}
+      · <span className="text-neutral-300">{team.facility.name}</span>
     </span>
   );
 }
@@ -198,7 +201,8 @@ function Hub({ run, onPlay, onNewRun }: { run: SavedRun; onPlay: () => void; onN
             </h1>
             {bracket.opponent && (
               <p className="mt-1.5 text-[15px] text-neutral-300">
-                Next: <OpponentLine team={bracket.opponent} /> · one game, win or go home
+                Next: <OpponentLine team={bracket.opponent} /> · your {yourFacility(won).name} · one game, win or go
+                home
                 {best > 0 && ` · best: ${best === CINDERELLA_ROUND_COUNT ? "champion" : `${best} won`}`}
               </p>
             )}
@@ -233,8 +237,10 @@ function Hub({ run, onPlay, onNewRun }: { run: SavedRun; onPlay: () => void; onN
           <p className="text-sm leading-relaxed text-neutral-300">
             Sixty-three AI GMs and you, the 16 seed. Every round is a fresh draft from a random pool with the full $
             {STARTING_BUDGET}, then one game against whoever came out of your part of the bracket: win and you advance,
-            lose and you&rsquo;re out. Seeds set their CPU level, so the 1 seed is a Legend. Win the first and the 8/9
-            winner is next, the easiest round there is. One game is where upsets live, here and across the bracket.
+            lose and you&rsquo;re out. Seeds set their CPU level and facilities, so the 1 seed is a Legend with an{" "}
+            {seedFacility(1).name}. You start with a {yourFacility(0).name} and every win upgrades it, so the run
+            builds. Win the first and the 8/9 winner is next, the easiest round there is. One game is where upsets live,
+            here and across the bracket.
           </p>
         </section>
       </PageMain>
@@ -358,7 +364,7 @@ function CinderellaInner() {
                 <Icon name="wand_stars" className="align-[-3px] text-base" /> {stage.name}
                 <span className="font-normal text-neutral-400">
                   {" "}
-                  · {REGIONS[before.region]} · one game, win or go home
+                  · {REGIONS[before.region]} · your {yourFacility(round - 1).name} vs their {opponent.facility.name}
                 </span>
               </span>
               <span className="text-neutral-400">
@@ -376,8 +382,11 @@ function CinderellaInner() {
   const bracketNow = after ? bracketOf(after) : before;
   const won = series.winner === "user";
   const champion = won && round === CINDERELLA_ROUND_COUNT;
-  const userStrength = teamStrength(draft.userRoster) + chemistryBoost(draft.userRoster, draft.category);
-  const cpuStrength = teamStrength(draft.cpuRoster) + chemistryBoost(draft.cpuRoster, draft.category);
+  // Team strength as the game played it: lineup, chemistry and facilities.
+  const userStrength =
+    teamStrength(draft.userRoster) + chemistryBoost(draft.userRoster, draft.category) + yourFacility(round - 1).bonus;
+  const cpuStrength =
+    teamStrength(draft.cpuRoster) + chemistryBoost(draft.cpuRoster, draft.category) + opponent.facility.bonus;
   const labels = rulesOf(draft).slotLabels as string[];
   const next = cinderellaRound(round + 1);
 
@@ -388,7 +397,8 @@ function CinderellaInner() {
           "👑 Champions. The 16 seed cut down the nets."
         ) : won && bracketNow.opponent ? (
           <>
-            On to the {next.name}: <OpponentLine team={bracketNow.opponent} />
+            On to the {next.name}, your gym upgraded to a {yourFacility(round).name}:{" "}
+            <OpponentLine team={bracketNow.opponent} />
           </>
         ) : (
           `Out in the ${stage.name} to ${teamLabel(opponent)}`

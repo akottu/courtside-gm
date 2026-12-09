@@ -6,7 +6,7 @@ Every action a player or the server can take, read from the code, and the tests 
 - **Tests** (generated): the test files that import the rule, reach the route and name the op, visit the page, or name the database function or table. Guard tests (`api/guards/`) cover every route's refusal of callers without credentials.
 - **Happy / Sad / Invalid** (written by people): `yes` when a test in the Tests column checks that path, `missing`, or `n/a: <reason>` when the path can't happen. **Notes** (written by people): anything a reader needs, e.g. “only reached through X”.
 
-**846 actions: 826 have all three paths, 20 are missing at least one, 0 are unreviewed.**
+**848 actions: 828 have all three paths, 20 are missing at least one, 0 are unreviewed.**
 
 ## API /api/account/admin
 
@@ -521,8 +521,10 @@ Every action a player or the server can take, read from the code, and the tests 
 | `modes/cinderella.ts cinderellaBracket` | [unit/modes/cinderella.test.ts](unit/modes/cinderella.test.ts) | yes | yes | yes | cinderella.test: first game vs the 1 seed; win -> the 8/9 winner; six wins -> champion; a loss plays the bracket out without you; same seed same bracket, your result doesn't touch other regions; extra results ignored. |
 | `modes/cinderella.ts cinderellaField` | [unit/modes/cinderella.test.ts](unit/modes/cinderella.test.ts) | yes | n/a: always a full field | n/a: any seed string | cinderella.test: 64 teams, you the 16 seed of one region, each GM once, seeds 1-16 per region. |
 | `modes/cinderella.ts cinderellaRound` | [unit/modes/cinderella.test.ts](unit/modes/cinderella.test.ts) | yes | n/a: a lookup | yes | cinderella.test: names; outside 1-6 clamped. |
+| `modes/cinderella.ts seedFacility` | [unit/modes/cinderella.test.ts](unit/modes/cinderella.test.ts) | yes | n/a: a lookup | n/a: takes a seed 1-16 | cinderella.test: 1 seed Elite Campus, better seeds better facilities, low seeds a Practice Gym. |
 | `modes/cinderella.ts seedLevel` | [unit/modes/cinderella.test.ts](unit/modes/cinderella.test.ts) | yes | n/a: a lookup | n/a: takes a seed 1-16 | cinderella.test: 1 Legend, 8 All-Star, 16 Rookie. |
 | `modes/cinderella.ts teamLabel` | [unit/modes/cinderella.test.ts](unit/modes/cinderella.test.ts) | yes | n/a: formatting | n/a: formatting | cinderella.test: '(8) name'. |
+| `modes/cinderella.ts yourFacility` | [unit/modes/cinderella.test.ts](unit/modes/cinderella.test.ts) | yes | yes | yes | cinderella.test: Practice Gym up a step a win, capped at Elite Campus; your field entry starts at a Practice Gym; negative/NaN wins a Practice Gym. |
 | `modes/cinderella.ts yourPath` | [unit/modes/cinderella.test.ts](unit/modes/cinderella.test.ts) | yes | yes | n/a: takes a bracket | cinderella.test: one game at the start; your games through a run and its loss. |
 | `modes/cutAndChoose.ts cutStage` | [unit/modes/cutAndChoose.test.ts](unit/modes/cutAndChoose.test.ts) | yes | n/a: every state has a stage | n/a: takes the draft engine's own state | cutAndChoose.test: cutting, then choosing at five, then done. |
 | `modes/cutAndChoose.ts cutTeams` | [unit/cpu/brainCutMove.test.ts](unit/cpu/brainCutMove.test.ts), [unit/modes/cutAndChoose.test.ts](unit/modes/cutAndChoose.test.ts) | yes | n/a: an empty Team A is all Team B | n/a: takes the draft engine's own state | cutAndChoose.test: five and five; kept once the draft's done. |

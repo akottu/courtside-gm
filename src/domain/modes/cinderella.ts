@@ -5,11 +5,13 @@ import { random, withSeed } from "@/domain/rng";
  * Cinderella: you're a 16 seed in a 64-team tournament of AI GMs. Every round
  * is a fresh draft with the full budget and one game, win or go home, against
  * whoever came out of your part of the bracket. Seeds set the other GMs' CPU
- * levels: a 1 seed is a Legend. So the first round is the 1 seed, the second
- * the winner of 8 vs 9 (the easiest, if you get there), then the 4/5 pod, the
- * 2/3 pod, and two region champions. One loss and the run is over; the rest
- * of the bracket plays out without you. One game is where upsets live: the
- * AI games are single games too, with odds from their levels.
+ * levels and facilities: a 1 seed is a Legend with an Elite Campus. You start
+ * with a Practice Gym, and every win upgrades it, so the run builds: the
+ * first round (the 1 seed) is the steepest. Then the winner of 8 vs 9 (the
+ * easiest, if you get there), the 4/5 pod, the 2/3 pod, and two region
+ * champions. One loss and the run is over; the rest of the bracket plays out
+ * without you. One game is where upsets live: the AI games are single games
+ * too, with odds from their levels and facilities.
  */
 
 /** The six rounds. */
@@ -48,6 +50,35 @@ export function seedLevel(seed: number): CpuTier {
 
 /** Wins that take a round: one game. */
 export const CINDERELLA_WINS_NEEDED = 1;
+
+export interface Facility {
+  name: string;
+  /** Added to the team's strength for the game (about 6% of a single game a point). */
+  bonus: number;
+}
+
+/** The facilities, worst to best: seeds and your run climb the same ladder. */
+export const FACILITIES: Facility[] = [
+  { name: "Practice Gym", bonus: 0.5 },
+  { name: "Training Staff", bonus: 1 },
+  { name: "Performance Lab", bonus: 1.5 },
+  { name: "Sports Science Center", bonus: 2 },
+  { name: "Elite Campus", bonus: 2.5 },
+];
+
+/** A seed's facilities: the higher the seed, the better (the 1 seeds an Elite Campus). */
+export function seedFacility(seed: number): Facility {
+  if (seed <= 1) return FACILITIES[4];
+  if (seed <= 3) return FACILITIES[3];
+  if (seed <= 5) return FACILITIES[2];
+  if (seed <= 8) return FACILITIES[1];
+  return FACILITIES[0];
+}
+
+/** Your facilities after `wins` wins this run: a Practice Gym to start, one step up a win. */
+export function yourFacility(wins: number): Facility {
+  return FACILITIES[Math.min(Math.max(Math.floor(wins) || 0, 0), FACILITIES.length - 1)];
+}
 
 /** The 63 AI GMs, dealt into the bracket at random each run. */
 export const CINDERELLA_GMS = [
@@ -122,6 +153,8 @@ export interface BracketTeam {
   seed: number;
   region: number;
   level: CpuTier | null;
+  /** Its facilities (yours as you start the run; yourFacility for later rounds). */
+  facility: Facility;
   you: boolean;
 }
 
@@ -166,14 +199,18 @@ const LEVEL_RATING: Record<CpuTier, number> = {
 /**
  * Rating points per tenfold odds in one game. The CPU ratings are for a
  * best-of-7 (400); one game is much closer to a coin flip, so the same gap
- * counts for less (a 1 seed beats a 16 about 97% of the time, an 8 a 9 65%).
+ * counts for less (with their facilities, a 1 seed beats a 16 about 98% of the
+ * time, an 8 a 9 about 68%).
  */
 const GAME_SCALE = 1000;
 
+/** A facility point in those terms (a point is about 6% of a single game). */
+const FACILITY_RATING = 100;
+
 /** The chance `a` wins one game against `b`, two AI GMs. */
 export function aiGameOdds(a: BracketTeam, b: BracketTeam): number {
-  const ra = LEVEL_RATING[a.level ?? "starter"];
-  const rb = LEVEL_RATING[b.level ?? "starter"];
+  const ra = LEVEL_RATING[a.level ?? "starter"] + a.facility.bonus * FACILITY_RATING;
+  const rb = LEVEL_RATING[b.level ?? "starter"] + b.facility.bonus * FACILITY_RATING;
   return 1 / (1 + 10 ** ((rb - ra) / GAME_SCALE));
 }
 
@@ -191,8 +228,8 @@ export function cinderellaField(seed: string): { teams: BracketTeam[][]; region:
       SEED_ORDER.map((s): BracketTeam => {
         const you = r === region && s === YOUR_SEED;
         return you
-          ? { name: "You", seed: s, region: r, level: null, you: true }
-          : { name: names[n++], seed: s, region: r, level: seedLevel(s), you: false };
+          ? { name: "You", seed: s, region: r, level: null, facility: yourFacility(0), you: true }
+          : { name: names[n++], seed: s, region: r, level: seedLevel(s), facility: seedFacility(s), you: false };
       }),
     );
     return { teams, region };

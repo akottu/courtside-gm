@@ -64,7 +64,14 @@ import { oneManAdjust } from "@/domain/modes/oneManShow";
 import { poolPlayersNeeded } from "@/domain/modes/poolNeeds";
 import { simulateSeries, teamStrength } from "@/domain/simulation/simulation";
 import type { Player, Roster } from "@/domain/types";
-import { CINDERELLA_ROUND_COUNT, CINDERELLA_WINS_NEEDED, EXPECTED_SEEDS, seedLevel } from "@/domain/modes/cinderella";
+import {
+  CINDERELLA_ROUND_COUNT,
+  CINDERELLA_WINS_NEEDED,
+  EXPECTED_SEEDS,
+  seedFacility,
+  seedLevel,
+  yourFacility,
+} from "@/domain/modes/cinderella";
 
 /** A bot's Cinderella round: the seed it meets (the favourite out of that part of the bracket). */
 const cinderellaSeed = (round: number) => EXPECTED_SEEDS[Math.min(Math.max(round, 1), EXPECTED_SEEDS.length) - 1];
@@ -410,13 +417,21 @@ function playSeededBotGame(
     return row(botId, mode, d, labels, userStrength, cpuStrength, `${roundsWon}-${champion ? 0 : 1}`, champion, series);
   }
 
-  // Cinderella: one game, win or go home.
+  // Cinderella: one game, win or go home, its facilities against the seed's.
   const series = simulateSeries(
     d.userRoster,
     d.cpuRoster,
     d.category,
     `bot-${mode}-${seed}`,
-    mode === "cinderella" ? { winsNeeded: CINDERELLA_WINS_NEEDED } : {},
+    mode === "cinderella"
+      ? {
+          winsNeeded: CINDERELLA_WINS_NEEDED,
+          adjust: {
+            user: yourFacility(gauntletRound - 1).bonus,
+            cpu: seedFacility(cinderellaSeed(gauntletRound)).bonus,
+          },
+        }
+      : {},
   );
   const game = row(
     botId,

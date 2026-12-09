@@ -1,5 +1,6 @@
 // Cinderella's bracket (src/domain/modes/cinderella.ts): 64 teams in four
-// regions, you the 16 seed of one; seeds set CPU levels; one game a round; your
+// regions, you the 16 seed of one; seeds set CPU levels and facilities, yours
+// grows with each win; one game a round; your
 // opponent each round is whoever came out of your part of the bracket; AI
 // games are drawn from the run's seed; once you're out the rest plays to a
 // champion.
@@ -11,8 +12,10 @@ import {
   cinderellaBracket,
   cinderellaField,
   cinderellaRound,
+  seedFacility,
   seedLevel,
   teamLabel,
+  yourFacility,
   yourPath,
 } from "@/domain/modes/cinderella";
 
@@ -45,6 +48,26 @@ test("seeds set the CPU level: the 1 seed a Legend, the 8 an All-Star, the 16 a 
   assert.equal(seedLevel(1), "legend");
   assert.equal(seedLevel(8), "all-star");
   assert.equal(seedLevel(16), "rookie");
+});
+
+test("seeds set facilities, the higher the better: the 1 seed's is the best, the low seeds a Practice Gym", () => {
+  assert.equal(seedFacility(1).name, "Elite Campus");
+  assert.ok(seedFacility(1).bonus > seedFacility(4).bonus);
+  assert.ok(seedFacility(4).bonus > seedFacility(8).bonus);
+  assert.equal(seedFacility(12).name, "Practice Gym");
+});
+
+test("your facility starts at a Practice Gym and upgrades a step with every win, up to an Elite Campus", () => {
+  assert.deepEqual(
+    [0, 1, 2, 3, 4, 5].map((w) => yourFacility(w).name),
+    ["Practice Gym", "Training Staff", "Performance Lab", "Sports Science Center", "Elite Campus", "Elite Campus"],
+  );
+  assert.equal(
+    cinderellaField("gym")
+      .teams.flat()
+      .find((t) => t.you)?.facility.name,
+    "Practice Gym",
+  );
 });
 
 test("one AI game: a 1 seed is a heavy favourite over a 16, an 8 a modest one over a 9", () => {
@@ -115,6 +138,11 @@ test("the six rounds by name, and a team as '(seed) name'", () => {
 
 // ── Invalid ─────────────────────────────────────────────────────────
 
+test("a negative or broken win count is a Practice Gym", () => {
+  assert.equal(yourFacility(-3).name, "Practice Gym");
+  assert.equal(yourFacility(Number.NaN).name, "Practice Gym");
+});
+
 test("a round outside 1-6 is clamped to the first or last", () => {
   assert.equal(cinderellaRound(0).name, "Round of 64");
   assert.equal(cinderellaRound(99).name, "Championship");
@@ -128,5 +156,5 @@ test("results past the end of the tournament are ignored", () => {
 });
 
 function stub(seed: number) {
-  return { name: `S${seed}`, seed, region: 0, level: seedLevel(seed), you: false };
+  return { name: `S${seed}`, seed, region: 0, level: seedLevel(seed), facility: seedFacility(seed), you: false };
 }
