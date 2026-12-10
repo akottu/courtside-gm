@@ -108,6 +108,10 @@ export interface MyPuzzleDayRaw {
     cost?: number;
     par?: number;
     series_result?: string;
+    /** The players picked (Perfect Team, Beat the Number), to replay the recap. */
+    picks?: number[];
+    /** Each bid, -1 a pass (Rescue Job), to replay the recap. */
+    moves?: number[];
   } | null;
 }
 

@@ -27,15 +27,25 @@ interface Props {
   actions?: React.ReactNode;
   /** Shown under the result once the team is locked in: the day's and all-time standings. */
   standings?: React.ReactNode;
+  /** A team already locked in (today's try, from this browser or the account): opens on its recap. */
+  restored?: number[];
 }
 
 /**
  * The Perfect Team puzzle: tap players to add or drop them, five within the
  * budget, then lock in to see the best team the money could have bought.
  */
-export default function PerfectTeamBoard({ priced, category, onLockIn, ratingNote, actions, standings }: Props) {
-  const [picked, setPicked] = useState<number[]>([]);
-  const [locked, setLocked] = useState(false);
+export default function PerfectTeamBoard({
+  priced,
+  category,
+  onLockIn,
+  ratingNote,
+  actions,
+  standings,
+  restored,
+}: Props) {
+  const [picked, setPicked] = useState<number[]>(restored ?? []);
+  const [locked, setLocked] = useState(!!restored);
   const picks = priced.filter((p) => picked.includes(p.player.id));
   const spent = costOf(picks);
   const left = PERFECT_BUDGET - spent;

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRecordPuzzleDay } from "./usePuzzleDays";
+import { useMyPuzzleTry, useRecordPuzzleDay } from "./usePuzzleDays";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { submitRescue } from "@/data/rescueJob";
 import type { DraftState } from "@/domain/draft/draft";
@@ -73,6 +73,17 @@ export function useRescueJob(practiceId: string | null) {
   const [rating, setRating] = useState<RatedAttemptState>({ status: "idle" });
   const [boardTick, setBoardTick] = useState(0);
   const sentFor = useRef<string | null>(null);
+
+  // Played on another device: the account's moves reopen its recap here too (already on the board, so not sent again).
+  const mine = useMyPuzzleTry("rescue-job", daily);
+  useEffect(() => {
+    if (!daily || !mine?.moves || readCached<RescueMove[]>(cacheKey)) return;
+    const replayed = rescueReplay(puzzle, mine.moves as RescueMove[]);
+    if (!replayed) return;
+    sentFor.current = id;
+    writeCached(cacheKey, mine.moves);
+    setDraft(replayed);
+  }, [mine, daily, cacheKey, puzzle, id, setDraft]);
 
   // Today's try goes to the server once, when the draft ends.
   useEffect(() => {

@@ -2,7 +2,8 @@
  * get_my_puzzle_day(p_day) (db/schema/03-ratings.sql): the caller's own tries
  * at a day's four puzzles, so "done today" follows the account across
  * devices. Only the caller's rows, only that day's (Perfect Team's day puzzle,
- * Higher or Lower's day run); visitors can't call it.
+ * Higher or Lower's day run), with the picks or moves that replay its recap;
+ * visitors can't call it.
  */
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
@@ -53,7 +54,7 @@ describe("ratings/myPuzzleDay", () => {
 
   // ── Happy path ────────────────────────────────────────────────────────────────
 
-  test("a player who played all four today gets each one's result", async () => {
+  test("a player who played all four today gets each one's result, with the picks or moves to replay it", async () => {
     const me = await newPlayer(db);
     const day = `t-${randomUUID()}`;
     const rows = await asCaller(db, { as: "player", userId: me }, async (tx) => {
@@ -61,10 +62,10 @@ describe("ratings/myPuzzleDay", () => {
       return mine(tx, day);
     });
     assert.deepEqual(rows, [
-      { format: "beat-the-number", result: { won: true, cost: 31, par: 34, series_result: "4-2" } },
+      { format: "beat-the-number", result: { won: true, cost: 31, par: 34, series_result: "4-2", picks: [1] } },
       { format: "higher-lower", result: { streak: 7 } },
-      { format: "perfect-team", result: { score: 86.5, result: 1 } },
-      { format: "rescue-job", result: { won: false, series_result: "4-1", team_score: 88 } },
+      { format: "perfect-team", result: { score: 86.5, result: 1, picks: [1] } },
+      { format: "rescue-job", result: { won: false, series_result: "4-1", team_score: 88, moves: [1] } },
     ]);
   });
 

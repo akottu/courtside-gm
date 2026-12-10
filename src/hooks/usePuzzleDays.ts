@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { fetchMyPuzzleDay } from "@/data/puzzleBoards";
 import { readPuzzleDay, writePuzzleDay } from "@/data/puzzleDays";
 import { reportError } from "@/data/reportError";
-import { myPuzzleDays } from "@/domain/modes/puzzleBoards";
+import { myPuzzleDays, type DayBoardFormat, type MyPuzzleDayRaw } from "@/domain/modes/puzzleBoards";
 import { PUZZLES } from "@/domain/modes/puzzles";
 import { currentDay } from "@/domain/progression/missions";
 import { useAuth } from "./AuthContext";
@@ -45,4 +45,35 @@ export function usePuzzleDays(): Record<string, string | null> {
 /** Records today's result for a puzzle ("7 in a row", "Perfect!"). */
 export function useRecordPuzzleDay(puzzle: string) {
   return useCallback((result: string) => writePuzzleDay(puzzle, currentDay(), result), [puzzle]);
+}
+
+/** What the account has for today's try at a puzzle: its result, picks or moves. */
+export type MyPuzzleTry = NonNullable<MyPuzzleDayRaw["result"]>;
+
+/**
+ * The signed-in player's own try at today's `format` puzzle, from any device:
+ * undefined while loading (or `on` is false, or signed out), null when
+ * there's none. A puzzle uses its picks or moves to reopen the recap.
+ */
+export function useMyPuzzleTry(format: DayBoardFormat, on: boolean): MyPuzzleTry | null | undefined {
+  const { user } = useAuth();
+  const userId = user?.id ?? null;
+  const [found, setFound] = useState<MyPuzzleTry | null | undefined>(undefined);
+  useEffect(() => {
+    setFound(undefined);
+    if (!on || !userId) return;
+    let active = true;
+    void fetchMyPuzzleDay(currentDay()).then((r) => {
+      if (!active) return;
+      if (!r.ok) {
+        reportError(new Error(r.error), "get_my_puzzle_day");
+        return setFound(null);
+      }
+      setFound(r.rows.find((x) => x.format === format)?.result ?? null);
+    });
+    return () => {
+      active = false;
+    };
+  }, [format, on, userId]);
+  return found;
 }
