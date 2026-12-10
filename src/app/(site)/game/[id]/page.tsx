@@ -1,6 +1,7 @@
 "use client";
 
 import { PoolLabel } from "@/components/ui/TeamBadge";
+import { wornCourt } from "@/domain/progression/cosmetics";
 import Icon, { IconText } from "@/components/ui/Icon";
 import { useMemo } from "react";
 import { useRouter } from "next/navigation";
@@ -183,7 +184,7 @@ export default function GamePage({ params }: { params: { id: string } }) {
       opponent={opponent}
       userLabel={mine ? "Your Squad" : `${ownerName}'s Squad`}
       selfName={mine ? "You" : ownerName}
-      courts={mine ? undefined : { user: ownerStyle?.court, userName: ownerName }}
+      courts={mine ? undefined : { user: wornCourt(ownerStyle), userName: ownerName }}
       savedRecap={game.recap_text ? { text: game.recap_text, source: game.recap_source } : null}
       status={
         <div className="text-center">

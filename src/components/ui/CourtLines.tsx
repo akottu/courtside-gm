@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import type { CenterShape, Court, Floor, PaintStyle } from "@/domain/progression/premiumCosmetics";
+import { COURT_EFFECTS, tierEffects, type Tier } from "@/domain/progression/cosmeticTiers";
 
 /** Boards run end to end; the seams every few feet. */
 const planks = (a: string, b: string, c: string) =>
@@ -102,13 +103,19 @@ export default function CourtLines({
   court,
   initials,
   fit = "width",
+  tier = 1,
 }: {
   court: Court;
   initials?: string;
   fit?: "width" | "height";
+  /** The court's tier: each one past I adds a light sweep, glowing lines, then a pulse of light (what it lacks). */
+  tier?: Tier;
 }) {
   const line = court.lines;
-  const glow = court.glow ? `0 0 6px ${line}, 0 0 2px ${line}` : undefined;
+  const base = [...(court.shimmer ? (["shimmer"] as const) : []), ...(court.glow ? (["glow"] as const) : [])];
+  const effects = tierEffects(COURT_EFFECTS, base, tier);
+  const lit = effects.has("glow");
+  const glow = lit ? `0 0 6px ${line}, 0 0 2px ${line}` : undefined;
   const lineStyle: CSSProperties = { borderColor: line, boxShadow: glow };
   const shape = SHAPES[court.centerShape];
   const round = !shape;
@@ -168,7 +175,7 @@ export default function CourtLines({
             className="absolute inset-0 h-full w-full overflow-visible"
             viewBox={`0 0 ${W_FT} ${L_FT}`}
             preserveAspectRatio="none"
-            style={court.glow ? { filter: `drop-shadow(0 0 3px ${line})` } : undefined}
+            style={lit ? { filter: `drop-shadow(0 0 3px ${line})` } : undefined}
           >
             <path d={THREE} {...stroke} />
             {/* Free-throw circle, the backboard and the rim. */}
@@ -212,7 +219,10 @@ export default function CourtLines({
             )}
           </div>
         </div>
-        {court.shimmer && (
+        {effects.has("pulse") && (
+          <div className="cosmetic-pulse-in absolute inset-0" style={{ ["--cosmetic-glow" as string]: line }} />
+        )}
+        {effects.has("shimmer") && (
           <div className="absolute inset-0 overflow-hidden">
             <div className="cosmetic-sweep absolute inset-y-0 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/25 to-transparent" />
           </div>

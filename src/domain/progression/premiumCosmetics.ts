@@ -1,6 +1,7 @@
 import { jerseyColors } from "@/domain/players/jerseyColors";
 import { COINS } from "./coins";
 import { FRANCHISES } from "./franchises";
+import { parseTierItem, tierNeeds, tierPrice, type Tier } from "./cosmeticTiers";
 
 /**
  * Premium cosmetics: the expensive end of the shop, bought with coins alone
@@ -17,17 +18,18 @@ import { FRANCHISES } from "./franchises";
  * - Headers: the banner across the top of a GM's profile. Every franchise's
  *   at the first price, moving ones at the second, the Spotlight at the third.
  *
+ * Courts and headers have tiers II and III too, like every cosmetic
+ * (src/domain/progression/cosmeticTiers.ts).
+ *
  * Bought items are cosmetic ids in profiles.purchased_cosmetics:
  * "ring:dynasty", "ring:dynasty@2", "ring:dynasty@3", "color:eclipse@2",
- * "court:BOS", "header:aurora". What's worn lives in the style
+ * "court:BOS", "court:BOS@2", "header:aurora". What's worn lives in the style
  * (src/domain/progression/cosmetics.ts).
  */
 
-export type Tier = 1 | 2 | 3;
-export const TIERS: readonly Tier[] = [1, 2, 3];
-export const TIER_NAMES: Record<Tier, string> = { 1: "I", 2: "II", 3: "III" };
-/** What a tier costs on its own: buying I, or upgrading to II or III. */
-export const tierCost = (tier: Tier): number => COINS.PREMIUM_TIERS[tier - 1];
+export { TIERS, TIER_NAMES, tierItem, ownedTier, type Tier } from "./cosmeticTiers";
+/** What a set's tier costs on its own: buying I, or upgrading to II or III. */
+export const tierCost = (tier: Tier): number => tierPrice(COINS.PREMIUM_TIERS[0], tier);
 
 export interface PremiumSet {
   label: string;
@@ -595,37 +597,24 @@ export const HEADERS: Record<string, Header> = {
 // Buying
 // ---------------------------------------------------------------------------
 
-/** "ring:dynasty@2" -> { type: "ring", key: "dynasty", tier: 2 }. */
-function parseItem(id: string): { type: string; key: string; tier: Tier } | null {
-  const m = /^(ring|color|court|header):([A-Za-z_-]+)(?:@([23]))?$/.exec(id);
-  if (!m) return null;
-  const tier = (m[3] ? Number(m[3]) : 1) as Tier;
-  if ((m[1] === "court" || m[1] === "header") && tier !== 1) return null;
-  return { type: m[1], key: m[2], tier };
-}
-
-/** The price of a premium item, or null if it isn't one. */
+/** The price of a premium item at its tier, or null if it isn't one. */
 export function premiumCost(id: string): number | null {
-  const item = parseItem(id);
+  const item = parseTierItem(id);
   if (!item) return null;
-  if (item.type === "ring" || item.type === "color") return PREMIUM_SETS[item.key] ? tierCost(item.tier) : null;
-  if (item.type === "court") return COURTS[item.key]?.cost ?? null;
-  return HEADERS[item.key]?.cost ?? null;
+  const base =
+    item.slot === "ring" || item.slot === "color"
+      ? PREMIUM_SETS[item.key]
+        ? COINS.PREMIUM_TIERS[0]
+        : undefined
+      : item.slot === "court"
+        ? COURTS[item.key]?.cost
+        : item.slot === "header"
+          ? HEADERS[item.key]?.cost
+          : undefined;
+  return base === undefined ? null : tierPrice(base, item.tier);
 }
 
 /** The item a premium item needs first: an upgrade needs the tier below it. */
 export function premiumNeeds(id: string): string | null {
-  const item = parseItem(id);
-  if (!item || item.tier === 1) return null;
-  return `${item.type}:${item.key}${item.tier === 3 ? "@2" : ""}`;
-}
-
-/** The cosmetic id for a set's tier ("ring:dynasty", "ring:dynasty@2"). */
-export const tierItem = (type: "ring" | "color", key: string, tier: Tier): string =>
-  `${type}:${key}${tier === 1 ? "" : `@${tier}`}`;
-
-/** The highest tier of a set's ring or color owned (0 for none). */
-export function ownedTier(type: "ring" | "color", key: string, owned: readonly string[]): 0 | Tier {
-  for (const tier of [3, 2, 1] as Tier[]) if (owned.includes(tierItem(type, key, tier))) return tier;
-  return 0;
+  return premiumCost(id) === null ? null : tierNeeds(id);
 }

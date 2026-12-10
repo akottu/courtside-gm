@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import CourtLines from "./CourtLines";
 import { COURTS, type Court, type Floor } from "@/domain/progression/premiumCosmetics";
+import { splitTier } from "@/domain/progression/cosmeticTiers";
 
 const LIGHT_FLOORS: ReadonlySet<Floor> = new Set<Floor>(["marble", "cream", "blonde", "grey"]);
 
@@ -27,7 +28,7 @@ export default function CourtFloor({
   bench,
   children,
 }: {
-  /** The court id (COURTS), or nothing for a plain background. */
+  /** The court id (COURTS) with its tier ("BOS", "BOS@3": withTier), or nothing for a plain background. */
   court?: string | null;
   /** In the center circle. */
   initials?: string;
@@ -38,7 +39,8 @@ export default function CourtFloor({
   bench?: ReactNode;
   children: ReactNode;
 }) {
-  const c = court ? COURTS[court] : undefined;
+  const worn = splitTier(court);
+  const c = worn.id ? COURTS[worn.id] : undefined;
   if (!c) {
     const body = (
       <>
@@ -51,7 +53,7 @@ export default function CourtFloor({
   // As a card (frame), the court is the whole card's background; as a panel, its own rounded box.
   const surface = (
     <div className={`on-court relative overflow-hidden ${frame ?? "rounded-2xl px-4 pb-6 pt-8"}`}>
-      <CourtLines court={c} initials={initials} />
+      <CourtLines court={c} initials={initials} tier={worn.tier} />
       {/* Light floors need a deeper wash for the roster's text to read. */}
       <div
         className={`pointer-events-none absolute inset-0 ${LIGHT_FLOORS.has(c.floor) ? "bg-neutral-950/55" : "bg-neutral-950/30"}`}

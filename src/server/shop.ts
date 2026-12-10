@@ -2,9 +2,8 @@ import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import playersData from "@/content/players.json";
 import { HttpError } from "./apiServer";
-import { COINS } from "@/domain/progression/coins";
-import { NAME_COLORS, RINGS } from "@/domain/progression/cosmetics";
-import { premiumCost, premiumNeeds } from "@/domain/progression/premiumCosmetics";
+import { cosmeticPrice } from "@/domain/progression/lockerSlots";
+import { parseTierItem, tierNeeds } from "@/domain/progression/cosmeticTiers";
 import type { Player } from "@/domain/types";
 
 const PLAYER_IDS = new Set((playersData as Player[]).map((p) => p.id));
@@ -14,19 +13,14 @@ export type BuyResult = "bought" | "owned" | "poor" | "needs";
 
 /** Price of a cosmetic id ("jersey:<playerId>", "color:<id>", "ring:<id>", premium ones too), or null if unknown. */
 export function cosmeticCost(id: string): number | null {
-  const premium = premiumCost(id);
-  if (premium !== null) return premium;
-  const [type, key] = id.split(":");
-  if (!key) return null;
-  if (type === "jersey") return PLAYER_IDS.has(Number(key)) ? COINS.JERSEY_COST : null;
-  if (type === "color") return NAME_COLORS[key]?.cost ?? null;
-  if (type === "ring") return RINGS[key]?.cost ?? null;
-  return null;
+  const item = parseTierItem(id);
+  if (item?.slot === "jersey" && !PLAYER_IDS.has(Number(item.key))) return null;
+  return cosmeticPrice(id);
 }
 
 /**
  * Deduct `cost` and append `item` to the profile's `column`, unless already
- * owned, or (a premium upgrade) the tier below it isn't ("needs"). Compare-and-swap on the coin balance, so two purchases at once can't
+ * owned, or (an upgrade to tier II or III) the tier below it isn't ("needs"). Compare-and-swap on the coin balance, so two purchases at once can't
  * both spend the same coins. Used by /api/purchase and by the AI GMs' shopping.
  */
 export async function buyItem(
@@ -42,7 +36,7 @@ export async function buyItem(
     const row = profile as unknown as Record<string, unknown>;
     const owned = (row[column] as string[] | null) ?? [];
     if (owned.includes(item)) return "owned";
-    const needs = column === "purchased_cosmetics" ? premiumNeeds(item) : null;
+    const needs = column === "purchased_cosmetics" ? tierNeeds(item) : null;
     if (needs && !owned.includes(needs)) return "needs";
     const coins = Number(row.coins ?? 0);
     if (coins < cost) return "poor";

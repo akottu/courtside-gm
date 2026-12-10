@@ -1,6 +1,7 @@
 "use client";
 
 import { useProfileSummary } from "@/hooks/usePublicProfile";
+import { wornCourt } from "@/domain/progression/cosmetics";
 import { trackShare } from "@/data/track";
 import { PoolLabel } from "@/components/ui/TeamBadge";
 import Icon, { IconText } from "@/components/ui/Icon";
@@ -572,7 +573,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                 </span>
               </h2>
               <CourtFloor
-                court={myStyle?.court}
+                court={wornCourt(myStyle)}
                 initials={courtInitials(displayName)}
                 className="flex flex-col gap-2"
                 bench={mySlots.length > ROSTER_SIZE ? mySlots.slice(ROSTER_SIZE) : undefined}
@@ -1040,7 +1041,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                 </span>
               </h2>
               <CourtFloor
-                court={oppStyle?.court}
+                court={wornCourt(oppStyle)}
                 initials={courtInitials(opp)}
                 className="flex flex-col gap-2"
                 bench={oppSlots.length > ROSTER_SIZE ? oppSlots.slice(ROSTER_SIZE) : undefined}
@@ -1077,7 +1078,7 @@ function FinishedMatch({
   const opp = view.opponentName;
   const oppStyle = useGmStyle(match.host_id === userId ? match.guest_id : match.host_id);
   const change = view.myRatingChange;
-  const myCourt = useMyStyle()?.court;
+  const myCourt = wornCourt(useMyStyle());
   const won = match.winner_id === userId;
   // One AI recap per match, written by the server and shared by both
   // players; the template recap shows until it arrives (or if it can't).
@@ -1130,7 +1131,7 @@ function FinishedMatch({
         seriesTitle={seriesTitle(mode)}
         resultText={resultText}
         opponent={opp}
-        courts={{ user: myCourt, opp: oppStyle?.court }}
+        courts={{ user: myCourt, opp: wornCourt(oppStyle) }}
         userStrength={userStrength}
         cpuStrength={oppStrength}
         savedRecap={recap ? { text: recap, source: aiRecap ? "ai" : "template" } : null}

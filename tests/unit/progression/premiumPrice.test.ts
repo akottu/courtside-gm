@@ -62,6 +62,15 @@ test("the tier owned is the highest one bought", () => {
   assert.equal(ownedTier("ring", "dynasty", ["color:dynasty@3"]), 0);
 });
 
+test("a court and a header have tiers II and III too, each at its own price and needing the one below", () => {
+  assert.deepEqual(
+    [premiumCost("court:BOS@2"), premiumCost("court:BOS@3"), premiumNeeds("court:BOS@3")],
+    [I * COINS.TIER_PRICE_STEPS[1], I * COINS.TIER_PRICE_STEPS[2], "court:BOS@2"],
+  );
+  assert.equal(premiumCost("header:spotlight@3"), Math.min(III * COINS.TIER_PRICE_STEPS[2], COINS.TIER_PRICE_CAP));
+  assert.equal(premiumNeeds("header:aurora@2"), "header:aurora");
+});
+
 // ── Sad ──────────────────────────────────────────────────────────────
 
 test("an achievement ring or color, a jersey or a pool isn't premium", () => {
@@ -70,16 +79,8 @@ test("an achievement ring or color, a jersey or a pool isn't premium", () => {
 
 // ── Invalid ──────────────────────────────────────────────────────────
 
-test("unknown sets, courts and headers, a tier past III, and a tiered court have no price", () => {
-  for (const id of [
-    "ring:nope",
-    "court:nowhere",
-    "header:nope",
-    "ring:dynasty@4",
-    "ring:dynasty@1",
-    "court:BOS@2",
-    "",
-  ]) {
+test("unknown sets, courts and headers, and a tier past III or written @1, have no price", () => {
+  for (const id of ["ring:nope", "court:nowhere", "header:nope", "ring:dynasty@4", "ring:dynasty@1", ""]) {
     assert.equal(premiumCost(id), null, id);
     assert.equal(premiumNeeds(id), null, id);
   }

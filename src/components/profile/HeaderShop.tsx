@@ -1,4 +1,5 @@
 import HeaderBanner from "@/components/ui/HeaderBanner";
+import { bestTier } from "@/domain/progression/cosmeticTiers";
 import Icon from "@/components/ui/Icon";
 import { nameStyle, type ProfileStyle } from "@/domain/progression/cosmetics";
 import { HEADERS } from "@/domain/progression/premiumCosmetics";
@@ -33,7 +34,7 @@ export default function HeaderShop({
         <button
           className={`rounded-xl border px-3 py-2 text-left text-xs ${!style.header ? "border-brand-500 bg-brand-500/10 text-brand-300" : "border-neutral-800 text-neutral-400 hover:border-neutral-600"}`}
           disabled={busy}
-          onClick={() => onWear({ header: undefined })}
+          onClick={() => onWear({ header: undefined, headerTier: undefined })}
         >
           No header
         </button>
@@ -46,7 +47,11 @@ export default function HeaderShop({
               key={id}
               className={`rounded-2xl border-2 text-left ${worn ? "border-brand-500" : "border-transparent hover:border-neutral-600"} ${!have && !canBuy ? "opacity-60" : ""}`}
               disabled={busy || (!have && !canBuy)}
-              onClick={() => (have ? onWear({ header: id }) : onBuy(`header:${id}`, { header: id }))}
+              onClick={() =>
+                have
+                  ? onWear({ header: id, headerTier: bestTier("header", id, owned) })
+                  : onBuy(`header:${id}`, { header: id, headerTier: undefined })
+              }
             >
               <HeaderBanner header={id} className="flex items-center justify-between gap-3 px-4 py-3">
                 <span className="truncate text-sm font-bold text-white" style={nameStyle(style.color, style.colorTier)}>

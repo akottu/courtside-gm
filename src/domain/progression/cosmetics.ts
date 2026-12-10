@@ -1,7 +1,8 @@
 import type { CSSProperties } from "react";
-import { NO_AVATAR } from "@/domain/players/jerseyAvatar";
+import { jerseyAvatarPlayer, NO_AVATAR } from "@/domain/players/jerseyAvatar";
 import { jerseyColors } from "@/domain/players/jerseyColors";
 import { COURTS, HEADERS, PREMIUM_SETS, type Tier } from "./premiumCosmetics";
+import { NAME_EFFECTS, tierEffects, withTier } from "./cosmeticTiers";
 
 /**
  * What a GM shows off: their picture (a photo, a legend's jersey, or
@@ -26,14 +27,20 @@ export interface ProfileStyle {
   ring?: string;
   /** A title: the id of an unlocked achievement, worn under the name. */
   title?: string;
-  /** A premium ring's tier past I (PREMIUM_SETS). */
+  /** The ring's tier past I (src/domain/progression/cosmeticTiers). */
   ringTier?: 2 | 3;
-  /** A premium name color's tier past I. */
+  /** The name color's tier past I. */
   colorTier?: 2 | 3;
+  /** A jersey picture's tier past I. */
+  avatarTier?: 2 | 3;
   /** The court behind the GM's roster (COURTS). */
   court?: string;
   /** The banner across their profile (HEADERS). */
   header?: string;
+  /** The court's tier past I. */
+  courtTier?: 2 | 3;
+  /** The header's tier past I. */
+  headerTier?: 2 | 3;
 }
 
 const STYLE_PREFIX = "style:";
@@ -48,22 +55,28 @@ export function parseStyle(value: string | null | undefined): ProfileStyle {
       str(raw.r) && (RINGS[raw.r as string] || PREMIUM_SETS[raw.r as string]) ? (raw.r as string) : undefined;
     const color =
       str(raw.c) && (NAME_COLORS[raw.c as string] || PREMIUM_SETS[raw.c as string]) ? (raw.c as string) : undefined;
-    // A tier only means something on a premium ring or color.
-    const tier = (v: unknown, id: string | undefined) =>
-      id && PREMIUM_SETS[id] && (v === 2 || v === 3) ? (v as 2 | 3) : undefined;
-    const ringTier = tier(raw.rt, ring);
-    const colorTier = tier(raw.ct, color);
     const court = str(raw.k) && COURTS[raw.k as string] ? (raw.k as string) : undefined;
     const header = str(raw.h) && HEADERS[raw.h as string] ? (raw.h as string) : undefined;
+    const avatar = str(raw.a) ?? null;
+    // A tier only means something on something worn (and on a picture, only a jersey).
+    const tier = (v: unknown, worn: unknown) => (worn && (v === 2 || v === 3) ? (v as 2 | 3) : undefined);
+    const ringTier = tier(raw.rt, ring);
+    const colorTier = tier(raw.ct, color);
+    const avatarTier = tier(raw.at, jerseyAvatarPlayer(avatar));
+    const courtTier = tier(raw.kt, court);
+    const headerTier = tier(raw.ht, header);
     return {
-      avatar: str(raw.a) ?? null,
+      avatar,
       ...(color ? { color } : {}),
       ...(ring ? { ring } : {}),
       ...(typeof raw.t === "string" && raw.t && raw.t.length <= 40 ? { title: raw.t } : {}),
       ...(ringTier ? { ringTier } : {}),
       ...(colorTier ? { colorTier } : {}),
+      ...(avatarTier ? { avatarTier } : {}),
       ...(court ? { court } : {}),
       ...(header ? { header } : {}),
+      ...(courtTier ? { courtTier } : {}),
+      ...(headerTier ? { headerTier } : {}),
     };
   } catch {
     return { avatar: null };
@@ -71,8 +84,8 @@ export function parseStyle(value: string | null | undefined): ProfileStyle {
 }
 
 export function buildStyle(style: ProfileStyle): string | null {
-  if (!style.color && !style.ring && !style.title && !style.court && !style.header) return style.avatar;
-  const premium = (id: string | undefined) => (id && PREMIUM_SETS[id] ? id : undefined);
+  const avatarTier = jerseyAvatarPlayer(style.avatar) ? style.avatarTier : undefined;
+  if (!style.color && !style.ring && !style.title && !style.court && !style.header && !avatarTier) return style.avatar;
   return (
     STYLE_PREFIX +
     JSON.stringify({
@@ -80,14 +93,25 @@ export function buildStyle(style: ProfileStyle): string | null {
       c: style.color,
       r: style.ring,
       t: style.title,
-      rt: premium(style.ring) && style.ringTier,
-      ct: premium(style.color) && style.colorTier,
+      rt: style.ring ? style.ringTier : undefined,
+      ct: style.color ? style.colorTier : undefined,
+      at: avatarTier,
       k: style.court,
       h: style.header,
+      kt: style.court ? style.courtTier : undefined,
+      ht: style.header ? style.headerTier : undefined,
     })
   );
 }
 export { NO_AVATAR };
+
+/** A GM's court with its tier, as the court is drawn ("BOS", "BOS@3"; CourtFloor). */
+export const wornCourt = (style: ProfileStyle | null | undefined): string | undefined =>
+  withTier(style?.court, style?.courtTier);
+
+/** A GM's header with its tier, as the banner is drawn (HeaderBanner). */
+export const wornHeader = (style: ProfileStyle | null | undefined): string | undefined =>
+  withTier(style?.header, style?.headerTier);
 
 // ---------------------------------------------------------------------------
 // Name colors: one per franchise, a gradient of its three jersey colors (body,
@@ -187,25 +211,41 @@ export const NAME_COLORS: Record<string, NameColor> = {
   },
 };
 
-/** Inline style for a GM's name in their chosen color (empty if none), at its tier for a premium one. */
+/** Inline style for a GM's name in their chosen color (empty if none), at its tier: II flows, III also glows. */
 export function nameStyle(colorId: string | undefined, tier?: Tier): CSSProperties {
   const set = colorId ? PREMIUM_SETS[colorId] : undefined;
-  if (set) {
-    const clip = { WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" } as const;
-    if (!tier || tier === 1) return { backgroundImage: set.color, ...clip };
-    // II flows (the gradient drawn twice as wide drifts across); III also glows.
-    return {
-      backgroundImage: set.color,
-      backgroundSize: "200% 100%",
-      animation: "cosmetic-flow 4s linear infinite",
-      ...(tier === 3 ? { filter: `drop-shadow(0 0 6px ${set.glow}99)` } : {}),
-      ...clip,
-    };
-  }
-  const c = colorId ? NAME_COLORS[colorId] : undefined;
-  if (!c) return {};
-  if (!c.gradient) return { color: c.css };
-  return { backgroundImage: c.css, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" };
+  const plain = colorId ? NAME_COLORS[colorId] : undefined;
+  const css = set?.color ?? plain?.css;
+  if (!css) return {};
+  const clip = { WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" } as const;
+  const effects = tierEffects(NAME_EFFECTS, [], tier ?? 1);
+  if (!effects.has("flow")) return set || plain?.gradient ? { backgroundImage: css, ...clip } : { color: css };
+  // The gradient drawn twice as wide drifts across; it starts and ends on the same color so it loops.
+  return {
+    backgroundImage: set ? set.color : flowGradient(css),
+    backgroundSize: "200% 100%",
+    animation: "cosmetic-flow 4s linear infinite",
+    ...(effects.has("glow") ? { filter: `drop-shadow(0 0 6px ${set?.glow ?? firstHex(css)}99)` } : {}),
+    ...clip,
+  };
+}
+
+/** The first hex color in a CSS color or gradient. */
+export function firstHex(css: string): string {
+  return /#[0-9A-Fa-f]{6}/.exec(css)?.[0] ?? "#FFFFFF";
+}
+
+/** A color or gradient as a gradient that loops (ends on the color it starts with), for flowing. */
+export function flowGradient(css: string): string {
+  const hexes = css.match(/#[0-9A-Fa-f]{6}/g) ?? ["#FFFFFF"];
+  const stops = hexes.length === 1 ? [hexes[0], lighten(hexes[0]), hexes[0]] : [...hexes, hexes[0]];
+  return `linear-gradient(90deg,${stops.join(",")})`;
+}
+
+function lighten(hex: string): string {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  const m = (c: number) => Math.round(c + (255 - c) * 0.6);
+  return `#${[m(r), m(g), m(b)].map((c) => c.toString(16).padStart(2, "0")).join("")}`.toUpperCase();
 }
 
 // ---------------------------------------------------------------------------

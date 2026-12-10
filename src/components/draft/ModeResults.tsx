@@ -1,6 +1,7 @@
 "use client";
 
 import ShopNudge from "@/components/shop/ShopNudge";
+import { wornCourt } from "@/domain/progression/cosmetics";
 import { type PlayerNote } from "./NoteChip";
 import { oneManNote } from "./oneManNote";
 import { marketNote } from "./marketNote";
@@ -127,7 +128,7 @@ export default function ModeResults({
   const rules = rulesOf(draft);
   const myStyle = useMyStyle();
   const { displayName } = useAuth();
-  const courtOf = (side: Side) => (side === "user" ? (courts ? courts.user : myStyle?.court) : courts?.opp);
+  const courtOf = (side: Side) => (side === "user" ? (courts ? courts.user : wornCourt(myStyle)) : courts?.opp);
   const courtName = (side: Side) => (side === "user" ? (courts?.userName ?? displayName) : opponent);
   const won = series.winner === "user";
   // Snake Draft and You Cut, I Choose have no money: no prices, no money highlights.

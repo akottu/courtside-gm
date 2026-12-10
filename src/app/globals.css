@@ -191,8 +191,8 @@ body {
   animation: tier-shine-border 4.5s ease-in-out infinite;
 }
 
-/* Premium cosmetics (src/domain/progression/premiumCosmetics): rings spin, name colors and headers
-   flow, tier III rings pulse, the Finals court and the Spotlight header have a light sweep across. */
+/* Cosmetic tiers (src/domain/progression/cosmeticTiers): rings spin, name colors and headers flow,
+   tier III rings and courts pulse, jerseys shine and glow, a light sweeps across courts and headers. */
 @keyframes cosmetic-flow {
   to {
     background-position: 200% 0;
@@ -242,6 +242,43 @@ body {
   animation: cosmetic-sweep 3.5s ease-in-out infinite;
 }
 
+/* A court's top tier: light pulsing in from its edges. */
+@keyframes cosmetic-pulse-in {
+  50% {
+    box-shadow: inset 0 0 28px 4px var(--cosmetic-glow);
+  }
+}
+
+.cosmetic-pulse-in {
+  box-shadow: inset 0 0 10px 1px var(--cosmetic-glow);
+  animation: cosmetic-pulse-in 2.5s ease-in-out infinite;
+}
+
+/* A jersey: II brightens and fades back, III also glows, following the jersey's shape. */
+@keyframes cosmetic-shine {
+  50% {
+    filter: brightness(1.35) saturate(1.15);
+  }
+}
+
+@keyframes cosmetic-shine-glow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 1px var(--cosmetic-glow));
+  }
+  50% {
+    filter: brightness(1.35) saturate(1.15) drop-shadow(0 0 5px var(--cosmetic-glow));
+  }
+}
+
+.cosmetic-shine {
+  animation: cosmetic-shine 2.5s ease-in-out infinite;
+}
+
+.cosmetic-shine-glow {
+  animation: cosmetic-shine-glow 2.5s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .tier-shine,
   .animate-ticker,
@@ -250,6 +287,9 @@ body {
   .cosmetic-pulse,
   .cosmetic-flow,
   .cosmetic-sweep,
+  .cosmetic-shine,
+  .cosmetic-shine-glow,
+  .cosmetic-pulse-in,
   [style*="cosmetic-flow"] {
     animation: none !important;
   }
