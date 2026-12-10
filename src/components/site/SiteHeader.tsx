@@ -33,17 +33,20 @@ function GoogleMark() {
 }
 
 /**
- * Avatar button that opens a small dropdown with Profile + Sign out, so the
+ * Avatar button that opens a small dropdown with Profile, your public page and Sign out, so the
  * header stays one line on phones. Closes on outside click, Escape, or
  * picking an item.
  */
 function AccountMenu({
   displayName,
   avatarUrl,
+  username,
   onSignOut,
 }: {
   displayName: string | null | undefined;
   avatarUrl: string | null | undefined;
+  /** Their public page's address (/u/<username>), once they have one. */
+  username: string | null | undefined;
   onSignOut: () => void;
 }) {
   const [open, setOpen] = useState(false);
@@ -94,6 +97,16 @@ function AccountMenu({
           >
             Profile
           </Link>
+          {username && (
+            <Link
+              href={`/u/${username}`}
+              role="menuitem"
+              onClick={() => setOpen(false)}
+              className="block px-3 py-2 text-sm font-semibold text-neutral-200 transition hover:bg-neutral-900 hover:text-brand-400"
+            >
+              View my profile
+            </Link>
+          )}
           <button
             type="button"
             role="menuitem"
@@ -117,7 +130,7 @@ function AccountMenu({
  * playable without it, so there's no sign-in affordance to show.
  */
 export default function SiteHeader() {
-  const { enabled, loading, user, displayName, avatarUrl, signInWithGoogle, signOut, error } = useAuth();
+  const { enabled, loading, user, profile, displayName, avatarUrl, signInWithGoogle, signOut, error } = useAuth();
   const { coins, loading: coinsLoading } = useCoins();
 
   if (!enabled) return null;
@@ -149,7 +162,12 @@ export default function SiteHeader() {
                 </Link>
               )}
               <NotificationBell />
-              <AccountMenu displayName={displayName} avatarUrl={avatarUrl} onSignOut={() => void signOut()} />
+              <AccountMenu
+                displayName={displayName}
+                avatarUrl={avatarUrl}
+                username={profile?.username}
+                onSignOut={() => void signOut()}
+              />
             </>
           ) : (
             <button

@@ -8,6 +8,8 @@ import { useLayoutEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import CenteredMessage from "@/components/ui/CenteredMessage";
 import Avatar from "@/components/ui/Avatar";
+import HeaderBanner from "@/components/ui/HeaderBanner";
+import { parseStyle, wornHeader } from "@/domain/progression/cosmetics";
 import AchievementsPanel from "@/components/progression/AchievementsPanel";
 import AvatarPicker from "@/components/profile/AvatarPicker";
 import CollectionBook from "@/components/progression/CollectionBook";
@@ -46,6 +48,7 @@ export default function ProfilePage() {
     window.scrollTo(0, 0);
   }, []);
   const { enabled, loading: authLoading, user, profile, displayName, avatarUrl, signInWithGoogle } = useAuth();
+  const look = parseStyle(avatarUrl);
   // Nothing loads until auth has settled on who's signed in.
   const mine = useMyGames(authLoading ? null : (user?.id ?? null));
   const games = mine.status === "done" ? (mine.data?.games ?? null) : null;
@@ -122,7 +125,11 @@ export default function ProfilePage() {
         </div>
       ) : (
         <>
-          <div className="flex flex-wrap items-center gap-5">
+          {/* Your header behind you, as others see it on your public page. */}
+          <HeaderBanner
+            header={wornHeader(look)}
+            className={`flex flex-wrap items-center gap-5 ${look.header ? "px-5 py-6 sm:px-7" : ""}`}
+          >
             <Avatar name={displayName} url={avatarUrl} size={88} />
             <div className="min-w-0">
               <h1 className="text-[30px] font-extrabold tracking-tight text-white sm:text-[34px]">
@@ -153,12 +160,16 @@ export default function ProfilePage() {
                 {pvpGames.length > 0 && ` · ${pvpGames.length} head-to-head`}
               </p>
               {profile?.username && (
-                <p className="text-xs text-neutral-400">
+                <Link
+                  href={`/u/${profile.username}`}
+                  className="text-xs text-neutral-400 underline-offset-2 hover:text-brand-400 hover:underline"
+                  title="View your public profile"
+                >
                   courtsidegm.com/u/<span className="text-neutral-200">{profile.username}</span>
-                </p>
+                </Link>
               )}
             </div>
-          </div>
+          </HeaderBanner>
           {/* Profile tabs */}
           <div role="tablist" aria-label="Profile" className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
             {(["stats", "history", "friends", "customize", "pools", "modes"] as const).map((t) => (
