@@ -99,7 +99,7 @@ test("a scheduled pass pays a bot its unpaid game coins, Daily Draft place and W
   const at = nextNight();
   const twoDaysAgo = new Date(at.getTime() - 48 * HOUR);
   const week = twoWeeksBack(at);
-  const [challengeWin, dailyWin, blacktopLoss] = await stored([
+  const [challengeWin, dailyWin, mysteryLoss] = await stored([
     {
       user_id: BOT,
       mode: "cpu",
@@ -112,19 +112,19 @@ test("a scheduled pass pays a bot its unpaid game coins, Daily Draft place and W
     dailyGame(BOT, twoDaysAgo, 88),
     {
       user_id: BOT,
-      mode: "blacktop",
+      mode: "mystery",
       series_result: "1-4",
       user_won: false,
       played_at: new Date(twoDaysAgo.getTime() + HOUR).toISOString(),
     },
   ]);
 
-  const pass = await passAt(GET, at, [BOT], { schedule: true, games: [challengeWin, dailyWin, blacktopLoss] });
+  const pass = await passAt(GET, at, [BOT], { schedule: true, games: [challengeWin, dailyWin, mysteryLoss] });
 
   const paidGames: [number, string, number][] = [
     [0, challengeWin, COINS.CPU_WIN * X],
     [0, dailyWin, COINS.CPU_WIN * X],
-    [0, blacktopLoss, COINS.CPU_LOSS],
+    [0, mysteryLoss, COINS.CPU_LOSS],
   ];
   assert.deepEqual(
     await paidFrom([BOT], "game", YEAR),

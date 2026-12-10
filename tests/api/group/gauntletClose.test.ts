@@ -9,7 +9,7 @@ import { before, describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import type { GauntletState } from "@/domain/pvp/groupGauntlet";
-import { CUT_ROUND_COINS, CUT_WIN_COINS } from "@/domain/progression/coins";
+import { groupPlaceCoins } from "@/domain/progression/coins";
 import { errorOf, newSignedInPlayer, post, useLocalStack, type TestPlayer } from "../../helpers/localSupabase";
 import {
   cpuSeat,
@@ -83,12 +83,12 @@ describe("gauntlet_close", { concurrency: true }, () => {
     assert.deepEqual(await placesOf(cut.id), { [cut.host.id]: 2, [cut.second.id]: 1 });
   });
 
-  test("when it settles, the last one standing is paid for each round survived and the winner's coins on top; the GM cut in round 1 gets nothing", async () => {
+  test("when it settles, the last one standing is paid 1st place's coins for the field; the GM who never played gets nothing", async () => {
     const cut = await halfPlayed(ago(60_000));
     const [hostBefore, secondBefore] = [await coinsOf(cut.host.id), await coinsOf(cut.second.id)];
     assert.equal((await close(cut.id, cut.second.player)).status, 200);
-    // One round closed: the second GM survived it and is the last one standing.
-    const want = secondBefore + CUT_ROUND_COINS + CUT_WIN_COINS;
+    // One round closed: the second GM survived it and is the last one standing, 1st of 2.
+    const want = secondBefore + groupPlaceCoins(1, 2);
     assert.equal(await coinsReach(cut.second.id, want), want);
     assert.equal(await coinsOf(cut.host.id), hostBefore);
   });
