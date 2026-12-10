@@ -7,7 +7,7 @@ import Icon from "@/components/ui/Icon";
 import type { Opponent } from "@/domain/modes/catalog";
 import type { DraftState } from "@/domain/draft/draft";
 import { chemistryBoost } from "@/domain/draft/chemistry";
-import { groupPlaceCoins } from "@/domain/progression/coins";
+import { tagTeamCoins } from "@/domain/progression/coins";
 import type { GroupResults, GroupState } from "@/domain/pvp/groupDraft";
 import { teamMoney, teamRoster, teamSeats } from "@/domain/pvp/tagTeam";
 import { teamStrength, type SeriesResult } from "@/domain/simulation/simulation";
@@ -106,7 +106,7 @@ export default function TagTeamResults({
           </p>
           {me >= 0 && (
             <p className="mt-1 inline-flex items-center gap-1 text-sm text-neutral-300">
-              Your coins: <Coins amount={groupPlaceCoins(won ? 1 : 2)} />
+              Your coins: <Coins amount={tagTeamCoins(won)} />
             </p>
           )}
           {rating && <RatingLine label="Tag Team rating" change={rating.change} after={rating.after} />}

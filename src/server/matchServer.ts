@@ -12,6 +12,7 @@ import { gameMode, isGameMode, LIVE_ONLY_MODES, modeStrength, type GameModeId } 
 import { fallingOpenPrice, fallingPriceAt, fallingRoundMs } from "@/domain/modes/fallingPrice";
 import { WAR_LIVE_SECONDS } from "@/domain/modes/biddingWar";
 import { HINT_COSTS, isHintType, redactState, revealHint, type RevealedHints } from "@/domain/modes/mystery";
+import { grant } from "./coinLedger";
 import { canUserPlayPool, playablePools } from "./serverPoolCheck";
 import { sendEmailToUser } from "./sendEmail";
 import { pvpTurnEmail } from "./emailTemplates";
@@ -313,18 +314,22 @@ async function finishMatch(db: SupabaseClient, match: MatchRow, patch: MatchPatc
   const { error } = await db.from("games").insert(w.games);
   if (error) console.warn("[match] couldn't save game rows:", error.message);
 
-  // Award coins for PvP result to each human player
+  // Coins for each person in it, by the match's mode, through the ledger like every
+  // other award: once per match (its id is the ref) and held to the daily cap.
   for (const g of w.games) {
     if (!g.user_id) continue;
-    const won = g.user_won as boolean;
-    const sr = g.series_result as string;
     const amount = gameCoins({
-      won,
+      won: g.user_won as boolean,
       isPvp: true,
-      seriesResult: sr,
-      standard: matchMode(match) === "standard",
+      seriesResult: g.series_result as string,
+      mode: matchMode(match),
     }).total;
-    void db.rpc("award_coins_server", { uid: g.user_id, amount }).then(null, () => {});
+    try {
+      await grant(db, g.user_id as string, "pvp", match.id, amount);
+    } catch (err) {
+      // A failed award mustn't undo the finished match; it's logged for a look.
+      console.warn("[match] couldn't award coins:", err instanceof Error ? err.message : err);
+    }
   }
 
   // Notify both players the match is done

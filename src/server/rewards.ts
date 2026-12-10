@@ -1,6 +1,7 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { COINS, gameCoins, puzzleCoins } from "@/domain/progression/coins";
+import { COINS, gameCoins, playoffRunCoins, puzzleCoins } from "@/domain/progression/coins";
+import { CINDERELLA_ROUND_COUNT } from "@/domain/modes/cinderella";
 import { isBot } from "@/domain/pvp/bots";
 import { currentDay } from "@/domain/progression/missions";
 import { checkPoolUnlocks } from "@/domain/progression/poolUnlocks";
@@ -95,53 +96,68 @@ async function payReferral(db: SupabaseClient, userId: string): Promise<number> 
 const GAUNTLET_LEVELS = ["Rookie", "Pro", "Starter", "All-Star", "All-NBA", "Hall of Fame"];
 
 /**
- * When this Gauntlet win completes a level (round 5, 10, 15… of the run),
- * the level's name; otherwise null.
+ * Whether this win is round `round` of an unbroken run in `mode`, a round that
+ * pays a run prize (`every` rounds: a Gauntlet level, a Survivor milestone, or
+ * Cinderella's title), and no prize from `source` was paid inside the run
+ * except on its own rounds.
  *
  * The round comes from the browser (a run can be abandoned and restarted
  * without a loss being saved, so the streak in the database can be longer
- * than the run). It's checked: the last `round` Gauntlet games, ending with
- * this one, must all be wins, and any level bonus already paid inside that
- * stretch must sit on its own level's round. So a run can't be claimed twice,
- * and a made-up round can't collect more than one bonus per five wins.
+ * than the run). It's checked: the last `round` games of the mode, ending with
+ * this one, must all be wins, and any prize already paid inside that stretch
+ * must sit on a prize round. So a run can't be claimed twice, and a made-up
+ * round can't collect more than one prize per `every` wins.
  */
-async function gauntletLevelCleared(
+async function runPrizeRound(
   db: SupabaseClient,
   userId: string,
   gameId: string,
+  mode: string,
   round: number | undefined,
-): Promise<string | null> {
-  if (!round || !Number.isInteger(round) || round < 5 || round % 5 !== 0 || round > 500) return null;
+  every: number,
+  source: string,
+): Promise<boolean> {
+  if (!round || !Number.isInteger(round) || round < every || round % every !== 0 || round > 500) return false;
   const { data } = await db
     .from("games")
     .select("id, user_won")
     .eq("user_id", userId)
-    .eq("mode", "gauntlet")
+    .eq("mode", mode)
     .order("played_at", { ascending: false })
     .limit(round + 50);
   const rows = (data ?? []) as { id: string; user_won: boolean }[];
   const at = rows.findIndex((r) => r.id === gameId);
-  if (at < 0) return null;
+  if (at < 0) return false;
   // Newest first: window[k] is round (round - k) of the run.
   const window = rows.slice(at, at + round);
-  if (window.length < round || window.some((r) => !r.user_won)) return null;
+  if (window.length < round || window.some((r) => !r.user_won)) return false;
 
   const earlier = window.slice(1).map((r) => r.id);
   const { data: paid } = await db
     .from("coin_awards")
     .select("ref")
     .eq("user_id", userId)
-    .eq("source", "gauntlet_level")
+    .eq("source", source)
     .in("ref", earlier);
   const paidIds = new Set((paid ?? []).map((p) => p.ref as string));
   for (let k = 1; k < window.length; k++) {
-    if (paidIds.has(window[k].id) && (round - k) % 5 !== 0) return null;
+    if (paidIds.has(window[k].id) && (round - k) % every !== 0) return false;
   }
+  return true;
+}
 
-  const level = round / 5 - 1;
+/** When this Gauntlet win completes a level (round 5, 10, 15… of the run), the level's name; otherwise null. */
+async function gauntletLevelCleared(
+  db: SupabaseClient,
+  userId: string,
+  gameId: string,
+  round: number | undefined,
+): Promise<string | null> {
+  if (!(await runPrizeRound(db, userId, gameId, "gauntlet", round, 5, "gauntlet_level"))) return null;
+  const level = round! / 5 - 1;
   return level < GAUNTLET_LEVELS.length
     ? `${GAUNTLET_LEVELS[level]} level`
-    : `Legend round ${round - GAUNTLET_LEVELS.length * 5}`;
+    : `Legend round ${round! - GAUNTLET_LEVELS.length * 5}`;
 }
 
 /** "4-2" style, winner first, whatever order the row stored it in. */
@@ -225,13 +241,20 @@ export async function rewardGame(
   // Game coins: the same against any CPU level (the level moves your rating instead).
   const diff = difficulty;
   const won = game.user_won === true;
-  const coins = gameCoins({
-    won,
-    isPvp: false,
-    seriesResult: winnerFirst(game.series_result as string),
-    standard: (game.mode ?? "cpu") === "cpu",
-    difficulty: diff,
-  });
+  // A Playoff Run is saved once a run ("<rounds won>-<0 champion, 1 out>"): it pays by rounds won and the title.
+  const coins =
+    game.mode === "playoff-run"
+      ? (() => {
+          const total = playoffRunCoins(Number(String(game.series_result).split("-")[0]), won);
+          return { total, breakdown: [{ label: won ? "Playoff Run title" : "Playoff Run", amount: total }] };
+        })()
+      : gameCoins({
+          won,
+          isPvp: false,
+          seriesResult: winnerFirst(game.series_result as string),
+          mode: game.mode ?? "cpu",
+          difficulty: diff,
+        });
   const credited = await grant(db, userId, "game", gameId, coins.total);
   if (credited === coins.total) breakdown.push(...coins.breakdown);
   else add("Game", credited);
@@ -245,6 +268,18 @@ export async function rewardGame(
   if (game.mode === "gauntlet" && won) {
     const cleared = await gauntletLevelCleared(db, userId, gameId, gauntletRound);
     if (cleared) add(`Cleared ${cleared}`, await grant(db, userId, "gauntlet_level", gameId, COINS.GAUNTLET_LEVEL));
+  }
+  // Cinderella: winning the last round is the title. Survivor: every few series survived.
+  if (game.mode === "cinderella" && won && gauntletRound === CINDERELLA_ROUND_COUNT) {
+    if (
+      await runPrizeRound(db, userId, gameId, "cinderella", gauntletRound, CINDERELLA_ROUND_COUNT, "cinderella_title")
+    )
+      add("Cut down the nets", await grant(db, userId, "cinderella_title", gameId, COINS.CINDERELLA_TITLE));
+  }
+  if (game.mode === "survivor" && won) {
+    const every = COINS.SURVIVOR_MILESTONE_ROUNDS;
+    if (await runPrizeRound(db, userId, gameId, "survivor", gauntletRound, every, "survivor_milestone"))
+      add(`Survived ${gauntletRound}`, await grant(db, userId, "survivor_milestone", gameId, COINS.SURVIVOR_MILESTONE));
   }
 
   // Daily streak (and, on the CPU flow, coins for keeping one going).
