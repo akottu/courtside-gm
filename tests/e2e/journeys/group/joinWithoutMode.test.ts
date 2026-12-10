@@ -109,9 +109,12 @@ test("a friend who hasn't opened Sealed List can't host one: New game shows it l
   await assertLocked(friend, "sealed-list");
   await friend.jp.page.goto(friendSetupUrl("Sealed List"));
 
-  // Action: try to start it.
+  // Action: try to start it. The page learns the mode is locked once the player's unlocks load: give it 15 s.
   const start = friend.jp.page.getByRole("button", { name: CREATE_WITH_LINK });
   await start.waitFor();
+  for (const until = Date.now() + 15_000; !(await start.isDisabled()) && Date.now() < until;) {
+    await friend.jp.page.waitForTimeout(200);
+  }
 
   // Ending state: the start button is off (the mode's unlock is offered instead), and no group hosted by them.
   assert.equal(await start.isDisabled(), true);

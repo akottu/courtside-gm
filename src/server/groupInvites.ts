@@ -41,10 +41,13 @@ export async function inviteToGroup(
   if (wanted.length === 0) throw new HttpError(400, "Pick who to invite.");
   const { data: profiles, error } = await db.from("profiles").select("id, display_name").in("id", wanted);
   if (error) throw new HttpError(500, error.message);
-  const people = (profiles ?? []).map((p) => ({
-    id: p.id as string,
-    name: ((p.display_name as string | null) ?? "").slice(0, 40) || "A GM",
-  }));
+  // In the order they were picked (the lookup returns them in its own order).
+  const people = (profiles ?? [])
+    .map((p) => ({
+      id: p.id as string,
+      name: ((p.display_name as string | null) ?? "").slice(0, 40) || "A GM",
+    }))
+    .sort((a, b) => wanted.indexOf(a.id) - wanted.indexOf(b.id));
   if (people.length === 0) throw new HttpError(404, "Player not found.");
 
   for (let i = 0; i < RETRIES; i++) {

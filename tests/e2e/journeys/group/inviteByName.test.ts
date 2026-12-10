@@ -52,7 +52,7 @@ async function eventually(check: () => Promise<void>) {
 /** Action: in "Who are you inviting?", search for `gm` by name and pick them. */
 async function invite(host: Gm, gm: Gm) {
   const { page } = host.jp;
-  await page.getByRole("textbox", { name: "Invite GMs by name or username" }).fill(gm.name);
+  await page.getByRole("searchbox", { name: "Invite GMs by name or username" }).fill(gm.name);
   await page
     .getByRole("button", { name: new RegExp(gm.name) })
     .first()
