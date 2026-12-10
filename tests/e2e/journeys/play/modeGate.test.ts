@@ -122,8 +122,9 @@ test("a signed-in player who put Blacktop on sale and has the coins unlocks it o
   const { jp, id } = await playerWith(browser(), {
     profile: { coins: BLACKTOP.cost + 50 },
     wins: MODE_UNLOCK_GAMES,
-    path: "/blacktop?category=modern-day",
   });
+  // The gate is a full-screen page with no header (playerWith waits for one): go there after.
+  await jp.page.goto(appUrl("/blacktop?category=modern-day"));
   await gateText(jp);
 
   await jp.page.getByRole("button", { name: /^Unlock for/ }).click();
@@ -140,8 +141,9 @@ test("when the coins were spent elsewhere before the click, the gate shows the r
   const { jp, id } = await playerWith(browser(), {
     profile: { coins: BLACKTOP.cost },
     wins: MODE_UNLOCK_GAMES,
-    path: "/blacktop?category=modern-day",
   });
+  // The gate is a full-screen page with no header (playerWith waits for one): go there after.
+  await jp.page.goto(appUrl("/blacktop?category=modern-day"));
   await gateText(jp);
   const unlock = jp.page.getByRole("button", { name: /^Unlock for/ });
   assert.ok(await unlock.isEnabled());
