@@ -19,7 +19,7 @@ import NotificationPrefs from "@/components/profile/NotificationPrefs";
 import InviteFriends from "@/components/profile/InviteFriends";
 import DeleteAccount from "@/components/profile/DeleteAccount";
 import ModesTab from "@/components/modes/ModesTab";
-import PoolUnlockProgress from "@/components/progression/PoolUnlockProgress";
+import ShopLink from "@/components/shop/ShopLink";
 import SavedGameCard from "@/components/results/SavedGameCard";
 import GmName from "@/components/play/GmName";
 import { useAuth } from "@/hooks/AuthContext";
@@ -204,12 +204,17 @@ export default function ProfilePage() {
 
           {profileTab === "pools" && (
             <>
-              <PoolUnlockProgress />
+              <ShopLink tab="pools" label="Buy pools and see how to earn the rest in the Shop" />
               <CollectionBook />
             </>
           )}
 
-          {profileTab === "modes" && <ModesTab />}
+          {profileTab === "modes" && (
+            <>
+              <ShopLink tab="modes" label="Unlock modes in the Shop" />
+              <ModesTab />
+            </>
+          )}
 
           {error && (
             <div className="rounded-xl border border-red-500/40 bg-red-500/5 px-4 py-3 text-sm text-red-300">

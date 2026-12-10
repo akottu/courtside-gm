@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Icon, { EmojiIcon } from "@/components/ui/Icon";
+import Coins from "@/components/ui/Coins";
 import { modeRules } from "@/domain/modes/modeRules";
 import ModeRulesModal from "./ModeRulesModal";
 import { KIND_ORDER, modesFor, type ModeInfo, type Opponent } from "@/domain/modes/catalog";
@@ -12,14 +13,14 @@ export default function NewGameModeList({
   opponent,
   value,
   onChange,
-  locked,
+  lockedPrice,
   aside,
 }: {
   opponent: Opponent;
   value: string;
   onChange: (id: string) => void;
-  /** Whether a mode is locked for this player (signed out: never). */
-  locked: (id: string) => boolean;
+  /** A locked mode's price in coins (null: open, and signed out: never locked). */
+  lockedPrice: (id: string) => number | null;
   /** Something to show at a tile's right, such as the player's rating in that mode. */
   aside?: (mode: ModeInfo) => React.ReactNode;
 }) {
@@ -45,7 +46,7 @@ export default function NewGameModeList({
                   wide={m.id === "standard"}
                   mode={m}
                   on={m.id === value}
-                  locked={locked(m.id)}
+                  price={lockedPrice(m.id)}
                   pick={() => onChange(m.id)}
                   ahead={ahead}
                   aside={aside?.(m)}
@@ -63,7 +64,7 @@ function ModeTile({
   wide = false,
   mode,
   on,
-  locked,
+  price,
   pick,
   ahead,
   aside,
@@ -72,7 +73,8 @@ function ModeTile({
   wide?: boolean;
   mode: ModeInfo;
   on: boolean;
-  locked: boolean;
+  /** Locked: what it costs to unlock now. */
+  price: number | null;
   pick: () => void;
   ahead: (modeId: string) => void;
   aside?: React.ReactNode;
@@ -108,8 +110,15 @@ function ModeTile({
             }`}
           >
             <span className={wide ? "" : "line-clamp-2"}>{mode.name}</span>
-            {locked && <Icon name="lock" className="shrink-0 text-[13px] text-neutral-500" aria-label="Locked" />}
+            {price !== null && (
+              <Icon name="lock" className="shrink-0 text-[13px] text-neutral-500" aria-label="Locked" />
+            )}
           </span>
+          {price !== null && (
+            <span className="text-2xs text-neutral-400">
+              <Coins amount={price} className="text-2xs" /> or play to open
+            </span>
+          )}
           {wide && <span className="text-xs leading-snug text-neutral-400">{mode.tagline}</span>}
           {/* A small tile's rating sits under its name, so the name has the tile's width. */}
           {!wide && aside != null && <span className="inline-flex items-center gap-1.5 text-sm">{aside}</span>}
