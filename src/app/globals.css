@@ -192,7 +192,7 @@ body {
 }
 
 /* Cosmetic tiers (src/domain/progression/cosmeticTiers): rings spin, name colors and headers flow,
-   tier III rings and courts pulse, jerseys shine and glow, a light sweeps across courts and headers. */
+   tier III rings and courts pulse, a light or a holo rainbow slides across jerseys, a light sweeps across courts and headers. */
 @keyframes cosmetic-flow {
   to {
     background-position: 200% 0;
@@ -254,29 +254,34 @@ body {
   animation: cosmetic-pulse-in 2.5s ease-in-out infinite;
 }
 
-/* A jersey: II brightens and fades back, III also glows, following the jersey's shape. */
-@keyframes cosmetic-shine {
-  50% {
-    filter: brightness(1.35) saturate(1.15);
+/* A jersey's tier: a light (II) or a holo rainbow (III) slides across it, clipped to the jersey
+   (PlayerSilhouette). In the SVG's own units: from off its left edge to past its right, then a pause. */
+@keyframes cosmetic-foil {
+  0% {
+    transform: translateX(0);
   }
-}
-
-@keyframes cosmetic-shine-glow {
-  0%,
+  55%,
   100% {
-    filter: drop-shadow(0 0 1px var(--cosmetic-glow));
-  }
-  50% {
-    filter: brightness(1.35) saturate(1.15) drop-shadow(0 0 5px var(--cosmetic-glow));
+    transform: translateX(150px);
   }
 }
 
-.cosmetic-shine {
-  animation: cosmetic-shine 2.5s ease-in-out infinite;
+@keyframes cosmetic-foil-holo {
+  0% {
+    transform: translateX(0);
+  }
+  70%,
+  100% {
+    transform: translateX(170px);
+  }
 }
 
-.cosmetic-shine-glow {
-  animation: cosmetic-shine-glow 2.5s ease-in-out infinite;
+.cosmetic-foil {
+  animation: cosmetic-foil 3s ease-in-out infinite;
+}
+
+.cosmetic-foil-holo {
+  animation: cosmetic-foil-holo 4s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -287,8 +292,8 @@ body {
   .cosmetic-pulse,
   .cosmetic-flow,
   .cosmetic-sweep,
-  .cosmetic-shine,
-  .cosmetic-shine-glow,
+  .cosmetic-foil,
+  .cosmetic-foil-holo,
   .cosmetic-pulse-in,
   [style*="cosmetic-flow"] {
     animation: none !important;

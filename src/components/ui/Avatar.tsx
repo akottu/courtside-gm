@@ -2,7 +2,6 @@ import PlayerSilhouette from "./PlayerSilhouette";
 import { firstHex, parseStyle, RINGS } from "@/domain/progression/cosmetics";
 import { PREMIUM_SETS } from "@/domain/progression/premiumCosmetics";
 import { JERSEY_EFFECTS, RING_EFFECTS, TIER_NAMES, tierEffects, type Tier } from "@/domain/progression/cosmeticTiers";
-import { jerseyColors } from "@/domain/players/jerseyColors";
 import { jerseyAvatarPlayer, NO_AVATAR } from "@/domain/players/jerseyAvatar";
 import { jerseyNumber } from "@/domain/types";
 
@@ -75,7 +74,7 @@ function Picture({
   name: string | null;
   url: string | null;
   size: number;
-  /** A jersey's tier: II shines, III also glows. */
+  /** A jersey's tier: II a light sweeps across it, III a holo rainbow. */
   tier: Tier;
   className?: string;
 }) {
@@ -85,10 +84,11 @@ function Picture({
   const legend = jerseyAvatarPlayer(url);
   if (legend) {
     const effects = tierEffects(JERSEY_EFFECTS, [], tier);
+    const foil = effects.has("holo") ? "holo" : effects.has("shine") ? "shine" : undefined;
     return (
       <span
-        style={{ ...dimension, ["--cosmetic-glow" as string]: jerseyColors(legend.teams).trim }}
-        className={`inline-block shrink-0 ${effects.has("glow") ? "cosmetic-shine-glow" : effects.has("shine") ? "cosmetic-shine" : ""} ${className}`}
+        style={dimension}
+        className={`inline-block shrink-0 ${className}`}
         title={`${label} · ${legend.name} #${jerseyNumber(legend)}${tier === 1 ? "" : ` ${TIER_NAMES[tier]}`}`}
       >
         <PlayerSilhouette
@@ -96,6 +96,7 @@ function Picture({
           number={jerseyNumber(legend)}
           name={legend.name}
           className="h-full w-full"
+          foil={foil}
         />
       </span>
     );

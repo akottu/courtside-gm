@@ -24,7 +24,7 @@ import {
   tierItem,
   type Tier,
 } from "@/domain/progression/premiumCosmetics";
-import { AVATAR_PLAYERS, jerseyAvatarPlayer, jerseyAvatarValue } from "@/domain/players/jerseyAvatar";
+import { AVATAR_JERSEYS, jerseyAvatarPlayer, jerseyAvatarValue } from "@/domain/players/jerseyAvatar";
 
 export interface BotTaste {
   /** The franchise it roots for (FRANCHISES id). */
@@ -104,14 +104,14 @@ function pick<T extends { weight: number }>(items: T[], roll: number): T | null 
 function shelf(kind: "avatar" | "color" | "ring", w: Wardrobe, taste: BotTaste): Item[] {
   const rewards = unlockedRewards(new Set(w.achievements));
   if (kind === "avatar") {
-    return AVATAR_PLAYERS.filter((p) => rewards.jerseys.has(p.id)).map((p) => {
-      const team = p.teams.find((t) => franchiseOf(t) === taste.team);
+    return AVATAR_JERSEYS.filter(({ player: p }) => rewards.jerseys.has(p.id)).map(({ key, player: p }) => {
+      const theirTeam = franchiseOf(p.teams[0]) === taste.team;
       return {
-        id: `jersey:${p.id}`,
-        label: `${p.name}'s jersey`,
+        id: `jersey:${key}`,
+        label: `${p.name}'s ${p.teams[0]} #${p.number} jersey`,
         cost: COINS.JERSEY_COST,
-        weight: (team ? 5 : 1) * (p.rating >= 95 ? 2 : 1),
-        patch: { avatar: jerseyAvatarValue(p, team) },
+        weight: (theirTeam ? 5 : 1) * (p.rating >= 95 ? 2 : 1),
+        patch: { avatar: jerseyAvatarValue(p) },
       };
     });
   }

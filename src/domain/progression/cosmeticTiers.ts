@@ -83,13 +83,13 @@ export function tierEffects<E extends string>(ladder: readonly E[], base: readon
 /** What higher tiers add, by slot, in order. */
 export const RING_EFFECTS = ["spin", "glow"] as const;
 export const NAME_EFFECTS = ["flow", "glow"] as const;
-export const JERSEY_EFFECTS = ["shine", "glow"] as const;
+export const JERSEY_EFFECTS = ["shine", "holo"] as const;
 export const COURT_EFFECTS = ["shimmer", "glow", "pulse"] as const;
 export const HEADER_EFFECTS = ["flow", "sweep", "glow"] as const;
 
 /** What each tier does, in a few words, for the locker. */
 export const TIER_BLURBS: Record<Slot, Record<2 | 3, string>> = {
-  jersey: { 2: "shines", 3: "shines and glows" },
+  jersey: { 2: "shines", 3: "goes holo" },
   color: { 2: "flows", 3: "flows and glows" },
   ring: { 2: "spins", 3: "spins faster and glows" },
   court: { 2: "comes alive", 3: "comes alive and glows" },

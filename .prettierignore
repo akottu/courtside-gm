@@ -11,3 +11,4 @@ public
 *.md
 src/domain/players/poolData.generated.ts
 src/domain/players/poolIndex.generated.ts
+src/domain/players/jerseyIndex.generated.ts

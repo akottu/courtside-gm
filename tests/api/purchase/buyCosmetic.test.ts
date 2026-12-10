@@ -117,10 +117,10 @@ describe("buying a cosmetic", { concurrency: true }, () => {
     assert.equal(cosmeticPrice(`${RING}@2`), tierPrice(RING_COST, 2));
   });
 
-  test("another number a legend wore (Kobe's #8) is bought as its own jersey at the jersey price", async () => {
+  test("another of a legend's jerseys (Kobe's #8) is bought as its own jersey at the jersey price", async () => {
     const player = await playerWith(COINS.JERSEY_COST + 5, ["jersey:12"]);
-    assert.equal((await buy({ kind: "cosmetic", id: "jersey:12-8" }, player)).status, 200);
-    assert.deepEqual(await wallet(player), { coins: 5, cosmetics: ["jersey:12", "jersey:12-8"] });
+    assert.equal((await buy({ kind: "cosmetic", id: "jersey:12-lakers-8" }, player)).status, 200);
+    assert.deepEqual(await wallet(player), { coins: 5, cosmetics: ["jersey:12", "jersey:12-lakers-8"] });
   });
 
   test("a jersey's tier II without the jersey is refused (409) and charges nothing", async () => {
@@ -157,7 +157,7 @@ describe("buying a cosmetic", { concurrency: true }, () => {
       "color:nope",
       "jersey:999999999",
       "jersey:999999999@2",
-      "jersey:12-9",
+      "jersey:12-lakers-9",
       "ring:bronze@4",
       "hat:bronze",
       "ring",

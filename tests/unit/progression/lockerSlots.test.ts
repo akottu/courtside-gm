@@ -13,7 +13,7 @@ import { COURTS, HEADERS } from "@/domain/progression/premiumCosmetics";
 test("tier I of each slot costs what it always did", () => {
   assert.deepEqual(
     [
-      tierOnePrice("jersey", "23"),
+      tierOnePrice("jersey", "12"),
       tierOnePrice("ring", "gold"),
       tierOnePrice("color", "ATL"),
       tierOnePrice("ring", "dynasty"),
@@ -66,10 +66,10 @@ test("wearing another tier changes only that slot's tier; tier I is stored as no
   assert.deepEqual(slotTierPatch("color", 1), { colorTier: undefined });
 });
 
-test("another number a legend wore is its own jersey at the jersey price, named with its number", () => {
-  assert.equal(tierOnePrice("jersey", "12-8"), COINS.JERSEY_COST);
+test("another of his jerseys is its own jersey at the jersey price, named with its number", () => {
+  assert.equal(tierOnePrice("jersey", "12-lakers-8"), COINS.JERSEY_COST);
   const worn = wornItems({ avatar: "jersey:12:Lakers:8", avatarTier: 2 }).jersey;
-  assert.deepEqual([worn?.key, worn?.label, worn?.tier], ["12-8", "Kobe Bryant #8", 2]);
+  assert.deepEqual([worn?.key, worn?.label, worn?.tier], ["12-lakers-8", "Kobe Bryant #8", 2]);
 });
 
 // ── Sad ──────────────────────────────────────────────────────────────
@@ -82,10 +82,12 @@ test("a photo, initials or nothing chosen leaves a slot empty", () => {
 
 // ── Invalid ──────────────────────────────────────────────────────────
 
-test("unknown items, a jersey that isn't a number, and names off the object's prototype have no price", () => {
+test("unknown items, a jersey not in the locker (no 90+ version), and names off the object's prototype have no price", () => {
   for (const id of [
     "ring:nope@2",
     "jersey:abc",
+    "jersey:12-lakers-9",
+    "jersey:150",
     "color:toString",
     "court:constructor@2",
     "header:nope",
