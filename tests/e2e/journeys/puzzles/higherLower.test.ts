@@ -82,7 +82,7 @@ test("a signed-in player plays an endless run to a miss: the streak shown is the
   assert.ok(body.guesses.every((g) => g === "higher"));
   const streak = replayRun(body.seed, body.guesses)!.streak;
 
-  await jp.page.getByText(`${streak} in a row`).waitFor();
+  await streakShown(jp, streak).waitFor();
   await jp.page.getByText("On the board.", { exact: true }).waitFor();
   assert.deepEqual(await runsOf(me), [{ daily: false, day: currentDay(), seed: body.seed, streak }]);
   assertNoPageErrors(jp, "endless run");
