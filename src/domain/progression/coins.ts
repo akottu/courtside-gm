@@ -23,6 +23,10 @@ export const COINS = {
 
   /** Standard is the main game: its game coins (win, loss and bonuses) are worth this many times more. */
   STANDARD_MULTIPLIER: 2,
+  /** Blacktop is three players and one game to 21: shorter and easier to win than a series. */
+  BLACKTOP_MULTIPLIER: 0.75,
+  /** Full GM is a 13-player roster with facilities: about twice the draft. */
+  FULL_GM_MULTIPLIER: 2,
 
   // Bonuses (added on top of win/loss)
   SWEEP_BONUS: 50, // 4-0 win
@@ -50,7 +54,13 @@ export const COINS = {
   STREAK_DAY: 25, // Per day of streak maintained
   POLL_VOTE: 100, // Voting on the home page's daily poll (signed in), once a day
   FEATURED_GM: 100, // Being yesterday's Featured GM (GM of the Day), paid once the day's closed
-  GAUNTLET_LEVEL: 100, // Gauntlet: each level cleared (every 5 rounds won in a row, and every 5 Legend rounds after)
+  GAUNTLET_LEVEL: 150, // Gauntlet: each level cleared (every 5 rounds won in a row, and every 5 Legend rounds after)
+  PLAYOFF_RUN_TITLE: 300, // Playoff Run vs CPUs: on top of 100 a round won, for winning the title
+  CINDERELLA_TITLE: 400, // Cinderella: on top of each round's game coins, for cutting down the nets
+  SURVIVOR_MILESTONE: 150, // Survivor: every SURVIVOR_MILESTONE_ROUNDS series survived in a run
+  SURVIVOR_MILESTONE_ROUNDS: 5,
+  TAG_TEAM_WIN: 125, // Tag Team: each GM on the winning team
+  TAG_TEAM_LOSS: 30, // ...and on the losing one
 
   // Cosmetic costs
   JERSEY_COST: 150, // Per jersey avatar
@@ -113,25 +123,50 @@ export const MODE_WEEK_PRIZES = [
   COINS.MODE_WEEK_5TH,
 ];
 
-/** A group game (Playoff Run, The Cut) pays like any game: a win's coins for 1st, a loss's for everyone else. */
-export const groupPlaceCoins = (place: number) => (place === 1 ? COINS.CPU_WIN : COINS.CPU_LOSS);
-/** The same, as a board's prize list. */
-export const GROUP_PRIZES = [
-  { label: "1st", coins: COINS.CPU_WIN },
-  { label: "Everyone else", coins: COINS.CPU_LOSS },
-];
+/**
+ * What each place pays in a group game of `field` GMs (CPU seats count: they're
+ * GMs to beat), 1st first: harder to win the bigger the field. A field of 2
+ * pays like a 1v1 game; 8 pays 500 to 1st. Fields past 8 pay as 8.
+ */
+const GROUP_PRIZE_TABLE: Record<number, number[]> = {
+  2: [100, 25],
+  3: [175, 75, 25],
+  4: [250, 125, 75, 50],
+  5: [325, 175, 100, 75, 50],
+  6: [400, 225, 150, 100, 75, 50],
+  7: [450, 275, 175, 125, 75, 50, 50],
+  8: [500, 300, 200, 150, 100, 75, 50, 50],
+};
 
-/** The Cut pays by survival instead: this much for every round you're still in after... */
-export const CUT_ROUND_COINS = 25;
-/** ...and this on top for the last GM standing. */
-export const CUT_WIN_COINS = 100;
-export const cutCoins = (roundsSurvived: number, won: boolean) =>
-  CUT_ROUND_COINS * Math.max(0, roundsSurvived) + (won ? CUT_WIN_COINS : 0);
-/** The same, as a board's prize list. */
-export const CUT_PRIZES = [
-  { label: "Each round survived", coins: CUT_ROUND_COINS },
-  { label: "Last one standing, on top", coins: CUT_WIN_COINS },
-];
+export function groupPrizes(field: number): number[] {
+  const n = Math.min(8, Math.max(2, Math.floor(Number.isFinite(field) ? field : 2)));
+  return GROUP_PRIZE_TABLE[n];
+}
+
+/** Coins for finishing `place` of `field` in a group game (The Cut, Sealed List, Read the Room, Playoff Run with friends). */
+export function groupPlaceCoins(place: number, field: number): number {
+  const prizes = groupPrizes(field);
+  if (!Number.isInteger(place) || place < 1) return 0;
+  return prizes[Math.min(place, prizes.length) - 1];
+}
+
+/** A group game's prizes as a board's prize list ("1st 500 · 2nd 300 · …"). */
+export const groupPrizeLines = (field: number) =>
+  groupPrizes(field).map((coins, i) => ({ label: ordinalPlace(i + 1), coins }));
+
+/** Tag Team: each GM on the winning team, or the losing one. */
+export const tagTeamCoins = (won: boolean) => (won ? COINS.TAG_TEAM_WIN : COINS.TAG_TEAM_LOSS);
+
+const ordinalPlace = (n: number) => {
+  const tens = n % 100;
+  return `${n}${tens >= 11 && tens <= 13 ? "th" : (["th", "st", "nd", "rd"][n % 10] ?? "th")}`;
+};
+
+/** Playoff Run vs CPUs (one saved game a run): 100 a round won, the title on top; a first-round exit pays a loss's 25. */
+export function playoffRunCoins(roundsWon: number, champion: boolean): number {
+  const won = Math.max(0, Math.floor(Number.isFinite(roundsWon) ? roundsWon : 0));
+  return Math.max(COINS.CPU_LOSS, won * COINS.CPU_WIN + (champion ? COINS.PLAYOFF_RUN_TITLE : 0));
+}
 
 // ── Pool costs by tier ─────────────────────────────────────────────
 
@@ -146,30 +181,42 @@ export const POOL_COST: Record<string, number> = {
 
 // ── Helpers ─────────────────────────────────────────────────────────
 
+/** How a mode's game coins compare with the base (100 a win, 25 a loss), by games.mode or match mode. */
+export function modeCoinScale(mode: string | null | undefined): number {
+  if (mode === "cpu" || mode === "standard") return COINS.STANDARD_MULTIPLIER;
+  if (mode === "blacktop") return COINS.BLACKTOP_MULTIPLIER;
+  if (mode === "full-gm") return COINS.FULL_GM_MULTIPLIER;
+  return 1;
+}
+
+/** Coins round to fives. */
+const fives = (x: number) => Math.round(x / 5) * 5;
+
 /** Calculate coins earned from a single game result. */
 export function gameCoins(opts: {
   won: boolean;
   isPvp: boolean;
   seriesResult: string; // e.g. "4-0", "4-3"
-  /** Standard (vs the CPU, the Daily, the Weekly or head-to-head): pays STANDARD_MULTIPLIER times as much. */
-  standard?: boolean;
+  /** The game's mode (games.mode, or a match's mode): Standard ("cpu", "standard") pays double, Blacktop
+   *  three quarters, Full GM double; every other mode the base. */
+  mode?: string | null;
   /** Kept for callers; coins no longer depend on the CPU level (your rating does). */
   difficulty?: string;
 }): { total: number; breakdown: { label: string; amount: number }[] } {
   const breakdown: { label: string; amount: number }[] = [];
-  const x = opts.standard ? COINS.STANDARD_MULTIPLIER : 1;
+  const x = modeCoinScale(opts.mode);
   // The same for every opponent, a CPU at any level or a person: 100 a win,
-  // 25 a loss (twice that in Standard). The opponent only changes how far your rating moves.
-  breakdown.push({ label: opts.won ? "Win" : "Loss", amount: (opts.won ? COINS.CPU_WIN : COINS.CPU_LOSS) * x });
+  // 25 a loss, scaled by the mode. The opponent only changes how far your rating moves.
+  breakdown.push({ label: opts.won ? "Win" : "Loss", amount: fives((opts.won ? COINS.CPU_WIN : COINS.CPU_LOSS) * x) });
 
   // Sweep bonus
   if (opts.won && opts.seriesResult === "4-0") {
-    breakdown.push({ label: "Sweep", amount: COINS.SWEEP_BONUS * x });
+    breakdown.push({ label: "Sweep", amount: fives(COINS.SWEEP_BONUS * x) });
   }
 
   // Game 7 win bonus
   if (opts.won && opts.seriesResult === "4-3") {
-    breakdown.push({ label: "Game 7 Hero", amount: COINS.GAME7_WIN_BONUS * x });
+    breakdown.push({ label: "Game 7 Hero", amount: fives(COINS.GAME7_WIN_BONUS * x) });
   }
 
   const total = breakdown.reduce((sum, b) => sum + b.amount, 0);

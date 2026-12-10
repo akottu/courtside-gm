@@ -87,7 +87,7 @@ export function planBackpay(games: BackpayGame[], existing: LedgerRow[], cap: nu
         won: g.user_won,
         isPvp: false,
         seriesResult: winnerFirst(g.series_result),
-        standard: g.mode === "cpu",
+        mode: g.mode,
       }).total,
       day,
     );

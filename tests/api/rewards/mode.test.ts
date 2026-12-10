@@ -11,6 +11,7 @@
 import { before, describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { COINS } from "@/domain/progression/coins";
+import { CINDERELLA_ROUND_COUNT } from "@/domain/modes/cinderella";
 import { currentDay } from "@/domain/progression/missions";
 import { RATING_PAY_SOURCE } from "@/domain/progression/ratingPay";
 import { DAILY_COIN_CAP } from "@/server/rewards";
@@ -43,7 +44,7 @@ describe("rewards for a mode game", { concurrency: true }, () => {
 
   test("a won mode game pays the win coins once, through the ledger, and starts the daily streak", async () => {
     const player = await playerWithProfile({ coins: 200 });
-    const gameId = await savedGame(player.id, { mode: "blacktop", won: true, seriesResult: "4-2" });
+    const gameId = await savedGame(player.id, { mode: "mystery", won: true, seriesResult: "4-2" });
     const res = await claim({ gameId, flow: "mode" }, player);
     assert.equal(res.status, 200);
     assert.deepEqual(await res.json(), {
@@ -79,11 +80,80 @@ describe("rewards for a mode game", { concurrency: true }, () => {
     assert.deepEqual(await wallet(player), { coins: COINS.CPU_WIN, streak_count: 4, streak_last_date: currentDay() });
   });
 
+  test("each mode pays by how hard it is: Blacktop three quarters of the base, Full GM double", async () => {
+    const short = await playerWithProfile({ coins: 0 });
+    const long = await playerWithProfile({ coins: 0 });
+    const blacktop = await savedGame(short.id, { mode: "blacktop", won: true, seriesResult: "4-2" });
+    const fullGm = await savedGame(long.id, { mode: "full-gm", won: true, seriesResult: "4-2" });
+    assert.equal((await claim({ gameId: blacktop, flow: "mode" }, short)).status, 200);
+    assert.equal((await claim({ gameId: fullGm, flow: "mode" }, long)).status, 200);
+    assert.equal((await wallet(short)).coins, COINS.CPU_WIN * COINS.BLACKTOP_MULTIPLIER);
+    assert.equal((await wallet(long)).coins, COINS.CPU_WIN * COINS.FULL_GM_MULTIPLIER);
+  });
+
+  test("a Playoff Run pays 100 a round won and the title on top", async () => {
+    const champ = await playerWithProfile({ coins: 0 });
+    const out = await playerWithProfile({ coins: 0 });
+    const won = await savedGame(champ.id, { mode: "playoff-run", won: true, seriesResult: "3-0" });
+    const lost = await savedGame(out.id, { mode: "playoff-run", won: false, seriesResult: "1-1" });
+    assert.equal((await claim({ gameId: won, flow: "mode" }, champ)).status, 200);
+    assert.equal((await claim({ gameId: lost, flow: "mode" }, out)).status, 200);
+    assert.equal((await wallet(champ)).coins, 3 * COINS.CPU_WIN + COINS.PLAYOFF_RUN_TITLE);
+    assert.equal((await wallet(out)).coins, COINS.CPU_WIN);
+  });
+
+  test("Cinderella's sixth straight win is the title: it pays the title on top, once", async () => {
+    const player = await playerWithProfile({ coins: 0 });
+    const t0 = Date.now() - 10 * 60_000;
+    const ids: string[] = [];
+    for (let i = 0; i < CINDERELLA_ROUND_COUNT; i++)
+      ids.push(
+        await savedGame(player.id, {
+          mode: "cinderella",
+          won: true,
+          seriesResult: "4-2",
+          playedAt: new Date(t0 + i * 60_000),
+        }),
+      );
+    const last = ids[ids.length - 1];
+    const res = await claim({ gameId: last, flow: "mode", gauntletRound: CINDERELLA_ROUND_COUNT }, player);
+    assert.equal(res.status, 200);
+    const awards = await awardsOf(player.id);
+    assert.deepEqual(
+      awards.filter((a) => a.source === "cinderella_title"),
+      [{ source: "cinderella_title", ref: last, amount: COINS.CINDERELLA_TITLE }],
+    );
+    // Claimed again, nothing more.
+    await claim({ gameId: last, flow: "mode", gauntletRound: CINDERELLA_ROUND_COUNT }, player);
+    assert.equal((await awardsOf(player.id)).filter((a) => a.source === "cinderella_title").length, 1);
+  });
+
+  test("a title claimed with a loss inside the last six rounds pays no title", async () => {
+    const player = await playerWithProfile({ coins: 0 });
+    const t0 = Date.now() - 10 * 60_000;
+    let last = "";
+    for (let i = 0; i < CINDERELLA_ROUND_COUNT; i++)
+      last = await savedGame(player.id, {
+        mode: "cinderella",
+        won: i !== 2,
+        seriesResult: "4-2",
+        playedAt: new Date(t0 + i * 60_000),
+      });
+    assert.equal(
+      (await claim({ gameId: last, flow: "mode", gauntletRound: CINDERELLA_ROUND_COUNT }, player)).status,
+      200,
+    );
+    assert.deepEqual(
+      (await awardsOf(player.id)).filter((a) => a.source === "cinderella_title"),
+      [],
+    );
+  });
+
   // ── Sad path: valid request, not allowed ────────────────────────────────────
 
   test("claiming the same game again pays nothing more", async () => {
     const player = await playerWithProfile({ coins: 500 });
-    const gameId = await savedGame(player.id, { mode: "blacktop", won: true, seriesResult: "4-2" });
+    const gameId = await savedGame(player.id, { mode: "mystery", won: true, seriesResult: "4-2" });
     await insertAward(player.id, { source: "game", ref: gameId, amount: COINS.CPU_WIN, day: currentDay() });
     const res = await claim({ gameId, flow: "mode" }, player);
     assert.equal(res.status, 200);
@@ -102,7 +172,7 @@ describe("rewards for a mode game", { concurrency: true }, () => {
       amount: DAILY_COIN_CAP - left,
       day: currentDay(),
     });
-    const gameId = await savedGame(player.id, { mode: "blacktop", won: true, seriesResult: "4-2" });
+    const gameId = await savedGame(player.id, { mode: "mystery", won: true, seriesResult: "4-2" });
     const res = await claim({ gameId, flow: "mode" }, player);
     assert.equal(res.status, 200);
     // The cap took the rest: the results screen says so.
@@ -122,7 +192,7 @@ describe("rewards for a mode game", { concurrency: true }, () => {
   test("hourly rating pay doesn't count toward the daily cap", async () => {
     const player = await playerWithProfile({ coins: 0 });
     await insertAward(player.id, { source: RATING_PAY_SOURCE, ref: "hour", amount: DAILY_COIN_CAP, day: currentDay() });
-    const gameId = await savedGame(player.id, { mode: "blacktop", won: true, seriesResult: "4-2" });
+    const gameId = await savedGame(player.id, { mode: "mystery", won: true, seriesResult: "4-2" });
     const res = await claim({ gameId, flow: "mode" }, player);
     assert.equal(res.status, 200);
     assert.deepEqual(await res.json(), {
@@ -137,7 +207,7 @@ describe("rewards for a mode game", { concurrency: true }, () => {
   test("at the daily cap, a game pays nothing and nothing is written to the ledger", async () => {
     const player = await playerWithProfile({ coins: 0 });
     await insertAward(player.id, { source: "mission", ref: "earlier", amount: DAILY_COIN_CAP, day: currentDay() });
-    const gameId = await savedGame(player.id, { mode: "blacktop", won: true, seriesResult: "4-2" });
+    const gameId = await savedGame(player.id, { mode: "mystery", won: true, seriesResult: "4-2" });
     const res = await claim({ gameId, flow: "mode" }, player);
     assert.equal(res.status, 200);
     assert.deepEqual(await res.json(), { total: 0, breakdown: [], rating: null, capped: true });
@@ -147,7 +217,7 @@ describe("rewards for a mode game", { concurrency: true }, () => {
 
   test("a signed-out visitor can't claim (401)", async () => {
     const owner = await playerWithProfile({ coins: 0 });
-    const gameId = await savedGame(owner.id, { mode: "blacktop", won: true, seriesResult: "4-2" });
+    const gameId = await savedGame(owner.id, { mode: "mystery", won: true, seriesResult: "4-2" });
     assert.equal((await errorOf(await claim({ gameId, flow: "mode" }, null))).status, 401);
     assert.deepEqual(await awardsOf(owner.id), []);
   });
@@ -156,7 +226,7 @@ describe("rewards for a mode game", { concurrency: true }, () => {
 
   test("a missing or non-text game id, an unknown flow, or a body that isn't JSON is refused (400) and pays nothing", async () => {
     const player = await playerWithProfile({ coins: 0 });
-    const gameId = await savedGame(player.id, { mode: "blacktop", won: true, seriesResult: "4-2" });
+    const gameId = await savedGame(player.id, { mode: "mystery", won: true, seriesResult: "4-2" });
     for (const body of ["nope", { flow: "mode" }, { gameId: 5, flow: "mode" }, { gameId, flow: "pvp" }, { gameId }]) {
       assert.deepEqual(
         await errorOf(await claim(body, player)),

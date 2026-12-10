@@ -24,7 +24,7 @@ interface ModeSaveIndicatorProps {
   difficulty?: string;
   /** Playoff Run vs CPUs: each series played, for its rating. */
   run?: RunSeries[];
-  /** Gauntlet: the round this game was (for the level-cleared bonus, checked on the server). */
+  /** A run's round this game was (Gauntlet levels, Cinderella's title, Survivor milestones; checked on the server). */
   gauntletRound?: number;
   /** Mode of the Week: the try this game is (its token makes it the ranked one). */
   modeWeek?: ModeWeekRun | null;
