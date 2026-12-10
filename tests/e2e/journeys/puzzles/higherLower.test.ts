@@ -87,20 +87,24 @@ test("a signed-in player plays an endless run to a miss: the streak shown is the
 
 // ── Sad path: valid, not allowed ─────────────────────────────────────────────
 
-test("a player already on today's board who plays it again in another browser isn't counted: the page says so and the first stays", async () => {
+test("today's run played on another device shows as played here: its streak from the account, no way to play again", async () => {
+  // Starting state: the account already has today's run (5 in a row), and this browser has never seen it.
   const jp = await signedInPage(browser());
   const me = playerId(jp);
   await playedTodayOnBoard(me, 5);
-  await jp.page.goto(appUrl("/higher-lower"));
-  await guess(jp, todaysGuesses(1));
 
-  await jp.page.getByText("1 in a row").waitFor();
-  await jp.page.getByText("Only your first try at today's run counts on the board.").waitFor();
+  // Action: open today's run in this browser.
+  await jp.page.goto(appUrl("/higher-lower"));
+
+  // Ending state: the account's run, shown as played; nothing new stored.
+  await jp.page.getByText("You've played today's run. A new one comes at midnight Eastern.").waitFor();
+  await jp.page.getByText("5 in a row").waitFor();
+  assert.equal(await button(jp, "higher").count(), 0, "no Higher button");
   assert.deepEqual(
     (await runsOf(me)).map((r) => r.streak),
     [5],
   );
-  assertNoPageErrors(jp, "second try today");
+  assertNoPageErrors(jp, "played on another device");
   await jp.context.close();
 });
 
