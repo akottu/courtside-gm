@@ -19,6 +19,7 @@ import { MODE_UNLOCK_GAMES, modeItem, modeUnlock, playsWord } from "@/domain/pro
 import { appUrl, assertNoPageErrors, signedInPage, useBrowser, type JourneyPage } from "../../../helpers/journey";
 import { playerId, savedGameOf, setProfile, textOf, visitorOn } from "../../../helpers/journeyPages";
 import { useLocalStack, uniqueTag } from "../../../helpers/localSupabase";
+import { playerWith } from "../../../helpers/journeyFlows";
 
 const browser = useBrowser();
 const BLACKTOP = modeUnlock("blacktop")!;
@@ -117,11 +118,12 @@ test(`a signed-in player with ${MODE_UNLOCK_GAMES} Standard games saved finds Bl
 });
 
 test("a signed-in player who put Blacktop on sale and has the coins unlocks it on its gate: the price comes off and the draft starts", async () => {
-  const jp = await signedInPage(browser(), `${uniqueTag()} Buyer GM`);
-  const id = playerId(jp);
-  for (let i = 0; i < MODE_UNLOCK_GAMES; i++) await savedGameOf(id);
-  await setProfile(id, { coins: BLACKTOP.cost + 50 });
-  await jp.page.goto(appUrl("/blacktop?category=modern-day"));
+  // Five saved games put Blacktop on sale; their achievements count as already shown.
+  const { jp, id } = await playerWith(browser(), {
+    profile: { coins: BLACKTOP.cost + 50 },
+    wins: MODE_UNLOCK_GAMES,
+    path: "/blacktop?category=modern-day",
+  });
   await gateText(jp);
 
   await jp.page.getByRole("button", { name: /^Unlock for/ }).click();
@@ -135,11 +137,11 @@ test("a signed-in player who put Blacktop on sale and has the coins unlocks it o
 });
 
 test("when the coins were spent elsewhere before the click, the gate shows the refusal and Blacktop stays locked", async () => {
-  const jp = await signedInPage(browser(), `${uniqueTag()} Spent GM`);
-  const id = playerId(jp);
-  for (let i = 0; i < MODE_UNLOCK_GAMES; i++) await savedGameOf(id);
-  await setProfile(id, { coins: BLACKTOP.cost });
-  await jp.page.goto(appUrl("/blacktop?category=modern-day"));
+  const { jp, id } = await playerWith(browser(), {
+    profile: { coins: BLACKTOP.cost },
+    wins: MODE_UNLOCK_GAMES,
+    path: "/blacktop?category=modern-day",
+  });
   await gateText(jp);
   const unlock = jp.page.getByRole("button", { name: /^Unlock for/ });
   assert.ok(await unlock.isEnabled());
