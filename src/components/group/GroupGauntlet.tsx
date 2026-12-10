@@ -8,7 +8,7 @@ import { PoolLabel } from "@/components/ui/TeamBadge";
 import RatingLine from "@/components/results/RatingLine";
 import Coins from "@/components/ui/Coins";
 import PrizeLine from "@/components/progression/PrizeLine";
-import { CUT_PRIZES, cutCoins } from "@/domain/progression/coins";
+import { groupPlaceCoins, groupPrizeLines } from "@/domain/progression/coins";
 import { backTargetOf, NEW_GAME_VS } from "@/components/play/BackButton";
 import { ResultActions } from "@/components/draft/ModeResults";
 import { btnTeal, card, PageHeader, PageMain, SectionLabel } from "@/components/ui";
@@ -24,7 +24,6 @@ import { groupAction, useGroupRerun, vsCpusAction, type GroupMatchRow, type Grou
 import { isCpuSeatId } from "@/domain/cpu/cpu";
 import {
   aliveEntries,
-  cutRoundsSurvived,
   eliminationRoundTier,
   eliminationStandings,
   GAUNTLET_TIERS,
@@ -507,7 +506,11 @@ function Hub({
             <SectionLabel id="st-h">Standings</SectionLabel>
             <p className="text-[13px] text-neutral-400">Power each round · tap one to see the team</p>
           </div>
-          <PrizeLine prizes={CUT_PRIZES} when={done ? "paid" : "at the end"} note="CPU seats don't collect." />
+          <PrizeLine
+            prizes={groupPrizeLines(standings.length)}
+            when={done ? "paid" : "at the end"}
+            note="CPU seats don't collect."
+          />
           <ol className="m-0 flex list-none flex-col gap-2 p-0">
             {standings.map((s) => {
               const delta = done && !s.cpu ? change(s.userId) : null;
@@ -539,10 +542,7 @@ function Hub({
                       </span>
                     )}
                     {done && !s.cpu && (
-                      <Coins
-                        amount={cutCoins(cutRoundsSurvived(g, s), s.status === "cleared")}
-                        className="text-[13px]"
-                      />
+                      <Coins amount={groupPlaceCoins(s.place, standings.length)} className="text-[13px]" />
                     )}
                   </div>
                   <div aria-label="Power by round" className="flex gap-1.5 pl-[44px]">
