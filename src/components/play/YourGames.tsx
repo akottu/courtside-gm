@@ -1,7 +1,7 @@
 "use client";
 
 import { PoolLabel } from "@/components/ui/TeamBadge";
-import { gameMode } from "@/domain/modes/modes";
+import { gameMode, GROUP_RATED_MODES } from "@/domain/modes/modes";
 import { useState } from "react";
 import Link from "next/link";
 import { useAuth } from "@/hooks/AuthContext";
@@ -29,8 +29,9 @@ function duelItem(m: MatchRow, userId: string): Item {
   const live = m.format === "live";
   const sub = (
     <>
-      {gameMode(m.mode).name} · <PoolLabel id={m.category} name={categoryName(m.category)} /> ·{" "}
-      {live ? "Live" : m.format === "sealed" ? "Sealed list" : "Round by round"}
+      {gameMode(m.mode).name} · <PoolLabel id={m.category} name={categoryName(m.category)} />
+      {/* Round by round is how games are played; only the other ways are named. */}
+      {live ? " · Live" : m.format === "sealed" ? " · Sealed list" : ""}
     </>
   );
   const base = { key: m.id, href: `/match/${m.id}`, sub, live, at: m.last_move_at };
@@ -88,10 +89,22 @@ function groupItem(g: GroupMatchRow & { myMove: boolean }, userId: string): Item
   if (g.mode === "gauntlet") return gauntletItem(g, userId);
   const n = g.state?.seats.length ?? g.size;
   const live = g.pace === "live";
-  const style = g.format === "sealed" ? (live ? "Live sealed" : "Sealed list") : live ? "Live" : "Round by round";
+  // Named only when it isn't the usual way (a Sealed List is always sealed lists).
+  const style =
+    g.format === "sealed"
+      ? live
+        ? "Live sealed"
+        : g.mode === "sealed-list"
+          ? null
+          : "Sealed list"
+      : live
+        ? "Live"
+        : null;
+  const modeName = GROUP_RATED_MODES.find((x) => x.id === (g.mode ?? "playoff-run"))?.name ?? "Group game";
   const sub = (
     <>
-      Playoff Run · <PoolLabel id={g.category} name={categoryName(g.category)} /> · {style} · group of {n}
+      {modeName} · <PoolLabel id={g.category} name={categoryName(g.category)} />
+      {style && ` · ${style}`} · group of {n}
     </>
   );
   const base = { key: g.id, href: `/group/${g.id}`, sub, live, at: g.last_move_at };

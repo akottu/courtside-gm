@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { useAuth } from "./AuthContext";
 import type { RatedOutcome } from "./useDailyRating";
 import { readDailyDone, readLocalBest, sendRun, writeDailyDone, writeLocalBest } from "@/data/higherLower";
+import { fetchMyPuzzleDay } from "@/data/puzzleBoards";
 import {
   countsTowardBest,
   dailyRunSeed,
@@ -44,6 +45,21 @@ export function useHigherLower(daily: boolean) {
     setBest(readLocalBest());
     setDoneToday(readDailyDone(day));
   }, [day]);
+  // Today's run played on another device (signed in): it's done here too.
+  const userId = user?.id ?? null;
+  useEffect(() => {
+    if (!daily || !userId || readDailyDone(day) !== null) return;
+    let active = true;
+    void fetchMyPuzzleDay(day).then((r) => {
+      const streak = r.ok ? r.rows.find((x) => x.format === "higher-lower")?.result?.streak : undefined;
+      if (!active || streak === undefined) return;
+      writeDailyDone(day, streak);
+      setDoneToday(streak);
+    });
+    return () => {
+      active = false;
+    };
+  }, [daily, day, userId]);
 
   const index = guesses.length - (phase === "guess" ? 0 : 1);
   const streak = guesses.filter((g, i) => run[i + 1] && isRight(run[i], run[i + 1], g)).length;
