@@ -149,7 +149,7 @@ export const GAME_MODES: GameModeDef[] = [
   {
     id: "mystery",
     name: "Mystery",
-    emoji: "❓",
+    emoji: "🔍",
     color: ALT_MODE_COLOR,
     tagline: "Players hidden until they're won",
     rules: "standard",
@@ -161,7 +161,7 @@ export const GAME_MODES: GameModeDef[] = [
   {
     id: "nomination",
     name: "Nomination",
-    emoji: "🎯",
+    emoji: "🗣️",
     color: ALT_MODE_COLOR,
     tagline: "Take turns picking who's up for bid",
     rules: "standard",
@@ -197,7 +197,7 @@ export const GAME_MODES: GameModeDef[] = [
   {
     id: "second-price",
     name: "Second Price",
-    emoji: "2️⃣",
+    emoji: "🔖",
     color: ALT_MODE_COLOR,
     tagline: "Top bid wins, but pays the runner-up's bid",
     rules: "standard",
@@ -233,7 +233,7 @@ export const GAME_MODES: GameModeDef[] = [
   {
     id: "steal",
     name: "Steal",
-    emoji: "✋",
+    emoji: "🥷",
     color: ALT_MODE_COLOR,
     tagline: "Twice a draft, take a player they just won · free, and their money's gone",
     rules: "standard",
@@ -336,7 +336,7 @@ export const GAME_MODES: GameModeDef[] = [
   {
     id: "pick-auction",
     name: "Pick Auction",
-    emoji: "☝️",
+    emoji: "👆",
     color: ALT_MODE_COLOR,
     tagline: "Bid for the next pick, not a player: the winner takes anyone left",
     rules: "standard",
@@ -398,7 +398,7 @@ export const GROUP_RATED_MODES = [
   { id: "playoff-run", name: "Playoff Run", short: "Playoff", emoji: "🏆", color: SOLO_MODE_COLOR },
   { id: "gauntlet", name: "The Cut", short: "The Cut", emoji: "✂️", color: GROUP_MODE_COLOR },
   { id: "sealed-list", name: "Sealed List", short: "Sealed", emoji: "📝", color: GROUP_MODE_COLOR },
-  { id: "read-the-room", name: "Read the Room", short: "Room", emoji: "🎯", color: GROUP_MODE_COLOR },
+  { id: "read-the-room", name: "Read the Room", short: "Room", emoji: "🫂", color: GROUP_MODE_COLOR },
   { id: "tag-team", name: "Tag Team", short: "Tag Team", emoji: "🤝", color: GROUP_MODE_COLOR },
 ] as const;
 
@@ -412,7 +412,7 @@ export const CPU_RATED_MODES: readonly { id: string; name: string; short: string
 export const SOLO_RATED_MODES = [
   { id: "solo-gauntlet", name: "Gauntlet", short: "Gauntlet", emoji: "🔥", color: SOLO_MODE_COLOR },
   { id: "cinderella", name: "Cinderella", short: "Cinderella", emoji: "🪄", color: SOLO_MODE_COLOR },
-  { id: "survivor", name: "Survivor", short: "Survivor", emoji: "🕯️", color: SOLO_MODE_COLOR },
+  { id: "survivor", name: "Survivor", short: "Survivor", emoji: "⛺", color: SOLO_MODE_COLOR },
 ] as const;
 
 /** Puzzles with a rating (src/domain/modes/perfectPuzzles, dailyRatings): you against each day's puzzle. */
