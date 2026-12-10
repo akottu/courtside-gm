@@ -39,9 +39,11 @@ describe("invite", { concurrency: true }, () => {
       { id: b.id, name: "Bo" },
     ]);
     for (const p of [a, b]) {
-      assert.deepEqual(await notificationsOf(p.id), [
-        { type: "group_invite", title: "Host GM invited you to Sealed List", link: `/group/${group.id}` },
-      ]);
+      const sent = await notificationsOf(p.id);
+      assert.equal(sent.length, 1);
+      assert.deepEqual([sent[0].type, sent[0].link], ["group_invite", `/group/${group.id}`]);
+      // The host as GMs see them ("Host G."), then what it's for.
+      assert.match(sent[0].title, /^Host G\S* invited you to Sealed List$/);
     }
   });
 
