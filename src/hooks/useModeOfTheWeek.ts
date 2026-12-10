@@ -4,7 +4,7 @@ import { pollWhileVisible } from "./pollWhileVisible";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { fetchModeWeekStandings, fetchMyModeWeek, type ModeWeekRow } from "@/data/modeWeekBoard";
-import { startModeWeekTry } from "@/data/modeWeekStart";
+import { keepModeWeekToken, keptModeWeekToken, startModeWeekTry } from "@/data/modeWeekStart";
 import { supabase } from "@/data/supabase";
 import {
   currentModeWeek,
@@ -104,9 +104,16 @@ export function useModeWeekRun(mode: string): ModeWeekRun | null {
   useEffect(() => {
     if (!week || loading || !uid || asked.current) return;
     asked.current = true;
-    void startModeWeekTry(week.id).then((r) =>
-      setStart(r.ok ? { ranked: r.ranked, token: r.ranked ? r.token : null } : { ranked: false, token: null }),
-    );
+    // This tab already holds today's ranked try (the page reloaded mid-draft): carry on with it.
+    const kept = keptModeWeekToken(uid, week.id, week.day);
+    if (kept) {
+      setStart({ ranked: true, token: kept });
+      return;
+    }
+    void startModeWeekTry(week.id).then((r) => {
+      if (r.ok && r.ranked) keepModeWeekToken(uid, week.id, week.day, r.token);
+      setStart(r.ok ? { ranked: r.ranked, token: r.ranked ? r.token : null } : { ranked: false, token: null });
+    });
   }, [week, loading, uid]);
   if (!week) return null;
   return { week, ranked: start?.ranked ?? (loading || uid ? null : false), token: start?.token ?? null };

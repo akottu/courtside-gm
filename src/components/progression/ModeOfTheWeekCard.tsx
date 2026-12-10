@@ -24,7 +24,7 @@ const ordinal = (n: number) => {
 };
 
 const btnMode =
-  "inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-[14px] bg-yellow-400 px-5 text-[15px] font-extrabold text-yellow-950 transition hover:bg-yellow-300 active:scale-[0.98]";
+  "inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-[14px] bg-red-400 px-5 text-[15px] font-extrabold text-red-950 transition hover:bg-red-300 active:scale-[0.98]";
 
 /**
  * Mode of the Week on the home page: this week's mode and CPU level, today's
@@ -53,14 +53,14 @@ export default function ModeOfTheWeekCard({ expanded, onToggle }: { expanded: bo
   return (
     <section
       aria-labelledby="mode-week-h"
-      className={`flex w-full min-w-0 flex-col gap-2.5 rounded-[18px] border border-yellow-900/60 bg-[#16140a] p-5 text-left md:grid md:grid-rows-subgrid ${
+      className={`flex w-full min-w-0 flex-col gap-2.5 rounded-[18px] border border-red-900/60 bg-[#170c0b] p-5 text-left md:grid md:grid-rows-subgrid ${
         expanded ? "md:row-span-6" : "md:row-span-3"
       }`}
     >
       <div className="flex flex-wrap-reverse items-start justify-between gap-x-3 gap-y-1 md:self-start">
         <div className="min-w-0">
-          <h2 id="mode-week-h" className="text-xs font-bold uppercase tracking-[0.14em] text-yellow-300">
-            Mode of the week{past && <span className="text-yellow-300/60"> &middot; last week</span>}
+          <h2 id="mode-week-h" className="text-xs font-bold uppercase tracking-[0.14em] text-red-300">
+            Mode of the week{past && <span className="text-red-300/60"> &middot; last week</span>}
           </h2>
           <p className="mt-1.5 flex items-center gap-2 text-[22px] font-extrabold text-white">
             {mode && <EmojiIcon emoji={mode.emoji} style={{ color: mode.color }} />}
@@ -91,8 +91,8 @@ export default function ModeOfTheWeekCard({ expanded, onToggle }: { expanded: bo
       </div>
       {me ? (
         <p className="text-[15px] text-neutral-200">
-          {past ? "You finished" : "You’re"} <span className="font-bold text-yellow-300">{ordinal(myRank)}</span>{" "}
-          &middot; best day {weekResult(me)}, team {me.team_rating.toFixed(1)}
+          {past ? "You finished" : "You’re"} <span className="font-bold text-red-300">{ordinal(myRank)}</span> &middot;
+          best day {weekResult(me)}, team {me.team_rating.toFixed(1)}
           {myRank <= MODE_WEEK_PRIZES.length && (
             <span className="ml-1.5">
               &middot; {past ? "won" : "on track for"} <Coins amount={MODE_WEEK_PRIZES[myRank - 1]} />
