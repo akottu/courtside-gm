@@ -69,7 +69,7 @@ test("the old /play/friends sends a visitor to New game's A friend, which asks t
 test("New game's A friend with an unknown mode and a malformed challenge id is a plain Standard game, nobody invited", async () => {
   const jp = await signedInPage(browser(), `${uniqueTag()} Odd Link GM`);
   await jp.page.goto(appUrl("/play/new?vs=friend&mode=no-such-mode&challenge=not-a-uuid"));
-  await jp.page.getByRole("button", { name: "Create & get a link" }).waitFor();
+  await jp.page.getByRole("button", { name: "Create", exact: true }).waitFor();
   assert.match(await textOf(jp, "main"), /Standard · with a friend/);
   assert.equal(await jp.page.getByRole("list", { name: "Invited" }).count(), 0);
   assertNoPageErrors(jp, "friend setup bad params");

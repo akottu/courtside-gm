@@ -65,7 +65,7 @@ export const friendSetupUrl = (mode: string) =>
   appUrl(`/play/new?vs=friend&mode=${MODE_CATALOG.find((m) => m.name === mode)!.id}`);
 
 /** New game's start button for a friend game nobody is invited to. */
-export const CREATE_WITH_LINK = "Create & get a link";
+export const CREATE_GAME = "Create";
 
 /**
  * Action: on New game with "A friend", the host sets up a game of `mode`
@@ -79,7 +79,7 @@ export async function createFriendMatch(host: Gm, bidding: Bidding, mode = "Stan
   const { page } = host.jp;
   await page.goto(friendSetupUrl(mode));
   await page.getByRole("button", { name: new RegExp(`^${bidding}`) }).click();
-  await page.getByRole("button", { name: CREATE_WITH_LINK }).click();
+  await page.getByRole("button", { name: CREATE_GAME, exact: true }).click();
   await page.waitForURL(/\/match\/[0-9a-f-]{36}$/);
   await page.getByRole("heading", { level: 1, name: "Waiting for an opponent" }).waitFor();
   return idInUrl(page, "match");
@@ -100,7 +100,7 @@ export async function createFriendGroup(host: Gm, size: number, mode: GroupMode,
   await page.goto(friendSetupUrl(mode));
   await page.getByRole("button", { name: String(size), exact: true }).click();
   await pickPool(page, poolName);
-  await page.getByRole("button", { name: CREATE_WITH_LINK }).click();
+  await page.getByRole("button", { name: CREATE_GAME, exact: true }).click();
   await page.waitForURL(/\/group\/[0-9a-f-]{36}$/);
   await page.getByRole("heading", { level: 1, name: /GMs in$/ }).waitFor();
   return idInUrl(page, "group");

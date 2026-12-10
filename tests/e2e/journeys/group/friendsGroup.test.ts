@@ -17,7 +17,7 @@ import { appUrl, assertNoPageErrors, useBrowser, visitorPage, type JourneyPage }
 import { uniqueTag } from "../../../helpers/localSupabase";
 import { openModes } from "../../../helpers/modes";
 import {
-  CREATE_WITH_LINK,
+  CREATE_GAME,
   friendSetupUrl,
   championShown,
   createFriendGroup,
@@ -161,7 +161,7 @@ test("a new player who leaves the pool on Random creates a Sealed List on a pool
   await host.jp.page.getByRole("button", { name: "4", exact: true }).click();
 
   // Action: create it with the pool left on Random.
-  await host.jp.page.getByRole("button", { name: CREATE_WITH_LINK }).click();
+  await host.jp.page.getByRole("button", { name: CREATE_GAME, exact: true }).click();
 
   // Ending state: the lobby of a new group, not an error.
   try {

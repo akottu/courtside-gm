@@ -153,7 +153,7 @@ async function pickerPlayer() {
  */
 async function searchPicker(jp: JourneyPage, text: string) {
   await jp.page.goto(appUrl("/play/new?vs=friend"));
-  await jp.page.getByRole("button", { name: "Create & get a link" }).waitFor();
+  await jp.page.getByRole("button", { name: "Create", exact: true }).waitFor();
   await jp.page.getByRole("button", { name: /Random Pool$/ }).click();
   const box = jp.page.getByRole("textbox", { name: "Search pools" });
   const panel = box.locator("xpath=..");
@@ -171,7 +171,7 @@ test("New game, A friend: searching the picker and picking the pool creates the 
   // The picker closes on the pick and the setup names the pool.
   await jp.page.getByRole("textbox", { name: "Search pools" }).waitFor({ state: "hidden" });
   await jp.page.getByRole("button", { name: new RegExp(`^See the \\d+ players in ${OPEN_NAME}$`) }).waitFor();
-  await jp.page.getByRole("button", { name: "Create & get a link" }).click();
+  await jp.page.getByRole("button", { name: "Create", exact: true }).click();
   await jp.page.waitForURL(/\/match\/[0-9a-f-]{36}$/);
   const id = new URL(jp.page.url()).pathname.split("/").pop()!;
   const { data, error } = await useLocalStack().admin.from("matches").select("category, host_id").eq("id", id).single();

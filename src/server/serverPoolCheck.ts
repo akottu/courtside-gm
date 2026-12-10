@@ -8,11 +8,10 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { isPoolUnlocked } from "@/domain/progression/poolUnlocks";
 
 /**
- * Returns true if the user can play the given pool.
- * Queries the user's win count and purchased/unlocked pools from the DB.
+ * Which pools the user can play: a check built from their win count and
+ * purchased/unlocked pools (two reads, then as many checks as needed).
  */
-export async function canUserPlayPool(db: SupabaseClient, userId: string, poolId: string): Promise<boolean> {
-  // Fetch wins + pool purchases in parallel
+export async function playablePools(db: SupabaseClient, userId: string): Promise<(poolId: string) => boolean> {
   const [winsResult, profileResult] = await Promise.all([
     db.from("games").select("id", { count: "exact", head: true }).eq("user_id", userId).eq("user_won", true),
     db.from("profiles").select("purchased_pools, unlocked_pools").eq("id", userId).maybeSingle(),
@@ -22,5 +21,10 @@ export async function canUserPlayPool(db: SupabaseClient, userId: string, poolId
   const purchased = (profileResult.data?.purchased_pools as string[]) ?? [];
   const unlocked = (profileResult.data?.unlocked_pools as string[]) ?? [];
 
-  return isPoolUnlocked(poolId, wins, purchased, unlocked);
+  return (poolId) => isPoolUnlocked(poolId, wins, purchased, unlocked);
+}
+
+/** Returns true if the user can play the given pool. */
+export async function canUserPlayPool(db: SupabaseClient, userId: string, poolId: string): Promise<boolean> {
+  return (await playablePools(db, userId))(poolId);
 }

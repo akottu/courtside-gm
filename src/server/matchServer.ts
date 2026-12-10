@@ -12,7 +12,7 @@ import { gameMode, isGameMode, LIVE_ONLY_MODES, modeStrength, type GameModeId } 
 import { fallingOpenPrice, fallingPriceAt, fallingRoundMs } from "@/domain/modes/fallingPrice";
 import { WAR_LIVE_SECONDS } from "@/domain/modes/biddingWar";
 import { HINT_COSTS, isHintType, redactState, revealHint, type RevealedHints } from "@/domain/modes/mystery";
-import { canUserPlayPool } from "./serverPoolCheck";
+import { canUserPlayPool, playablePools } from "./serverPoolCheck";
 import { sendEmailToUser } from "./sendEmail";
 import { pvpTurnEmail } from "./emailTemplates";
 import type { BidAction, DraftState } from "@/domain/draft/draft";
@@ -604,9 +604,13 @@ export async function handleMatch(
   switch (body.op) {
     case "create": {
       const mode = modeOf(body.mode);
-      // No pool given: a random one big enough for the mode (Online always is).
+      // No pool given: a random one big enough for the mode. Online's is from every
+      // pool; a friend game's from the host's own (the pool picker's Random says so).
       const randomPool = !body.category;
-      const category = body.category ?? pickRandomPool(mode.poolSize);
+      const online = body.visibility === "public" && !body.inviteeId;
+      const category =
+        body.category ??
+        (online ? pickRandomPool(mode.poolSize) : pickRandomPool(mode.poolSize, await playablePools(db, userId)));
       if (!isValidPoolId(category)) throw new HttpError(400, "Unknown pool.");
       if (poolSize(category) < mode.poolSize)
         throw new HttpError(400, `${poolName(category)} is too small for ${mode.name}.`);

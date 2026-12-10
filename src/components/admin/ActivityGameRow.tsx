@@ -10,20 +10,32 @@ const BADGE: Record<ActivityGame["who"], { label: string; className: string } | 
   admin: { label: "Admin", className: "border-sky-500/40 bg-sky-500/10 text-sky-300" },
 };
 
-/** One play in the admin feed: who, what mode and pool, against whom, and how it went. */
+/**
+ * One play in the admin feed: who, what mode and pool, against whom, and how
+ * it went. The whole row opens the play's results (a saved game's recap, a
+ * group game, the Franchise page) when it has one; the name and picture open
+ * the GM's profile.
+ */
 export default function ActivityGameRow({ game, now }: { game: ActivityGame; now: number }) {
   const badge = BADGE[game.who];
   const style = parseStyle(game.avatar);
   return (
-    <li className="flex items-start gap-3 border-b border-neutral-900 py-3 last:border-0">
-      <Link href={`/profile/${game.userId}`} className="shrink-0" aria-hidden tabIndex={-1}>
+    <li className="relative flex items-start gap-3 border-b border-neutral-900 py-3 last:border-0">
+      {game.href && (
+        <Link
+          href={game.href}
+          className="absolute inset-0 rounded-lg hover:bg-neutral-900/60"
+          aria-label={`${game.name}: ${savedModeName(game.mode)}, ${resultWord(game)} ${game.score}, open it`}
+        />
+      )}
+      <Link href={`/profile/${game.userId}`} className="relative shrink-0" aria-hidden tabIndex={-1}>
         <Avatar name={game.name} url={game.avatar} size={36} />
       </Link>
-      <div className="min-w-0 flex-1">
+      <div className="pointer-events-none relative min-w-0 flex-1">
         <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
           <Link
             href={`/profile/${game.userId}`}
-            className="truncate font-semibold text-white hover:underline"
+            className="pointer-events-auto truncate font-semibold text-white hover:underline"
             style={nameStyle(style.color, style.colorTier)}
           >
             {game.name}
@@ -68,22 +80,12 @@ export default function ActivityGameRow({ game, now }: { game: ActivityGame; now
           {game.detail && <> · {game.detail}</>}
         </p>
       </div>
-      {game.href ? (
-        <Link
-          href={game.href}
-          className="flex shrink-0 flex-col items-end rounded-lg px-1.5 py-0.5 hover:bg-neutral-900"
-          aria-label={`${resultWord(game)} ${game.score}, open it`}
-        >
-          <Result game={game} />
-        </Link>
-      ) : (
-        <div
-          className="flex shrink-0 flex-col items-end px-1.5 py-0.5"
-          aria-label={`${resultWord(game)} ${game.score}`}
-        >
-          <Result game={game} />
-        </div>
-      )}
+      <div
+        className="pointer-events-none relative flex shrink-0 flex-col items-end px-1.5 py-0.5"
+        aria-label={`${resultWord(game)} ${game.score}`}
+      >
+        <Result game={game} />
+      </div>
     </li>
   );
 }
