@@ -21,7 +21,7 @@ test("a player back from sign-in is shown signed in, and stays signed in on the 
   await jp.page.reload();
   await jp.page.locator(`button[aria-label="Account menu"][title=${JSON.stringify(name)}]`).waitFor();
   await jp.page.getByRole("button", { name: "Account menu" }).click();
-  await jp.page.getByRole("menuitem", { name: "Profile" }).waitFor();
+  await jp.page.getByRole("menuitem", { name: "Profile", exact: true }).waitFor();
   await jp.page.goto(appUrl("/pools"));
   await jp.page.getByRole("button", { name: "Account menu" }).waitFor();
   assertNoPageErrors(jp, "signed in");
