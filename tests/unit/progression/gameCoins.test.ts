@@ -1,7 +1,7 @@
 // Coins paid for one finished series (gameCoins), as the results screen and the server's reward step use them.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { COINS, gameCoins } from "@/domain/progression/coins";
+import { COINS, gameCoins, modeCoinScale } from "@/domain/progression/coins";
 
 const sum = (r: { breakdown: { amount: number }[] }) => r.breakdown.reduce((s, b) => s + b.amount, 0);
 
@@ -33,7 +33,7 @@ test("a 4-3 win adds the Game 7 bonus on top of the win", () => {
 });
 
 test("a Standard game pays every line, bonuses included, times the Standard multiplier", () => {
-  const r = gameCoins({ won: true, isPvp: false, seriesResult: "4-0", standard: true });
+  const r = gameCoins({ won: true, isPvp: false, seriesResult: "4-0", mode: "cpu" });
   assert.deepEqual(r.breakdown, [
     { label: "Win", amount: COINS.CPU_WIN * COINS.STANDARD_MULTIPLIER },
     { label: "Sweep", amount: COINS.SWEEP_BONUS * COINS.STANDARD_MULTIPLIER },
@@ -47,13 +47,34 @@ test("a head-to-head win and a win against any CPU level pay the same coins", ()
   assert.deepEqual(gameCoins({ won: true, isPvp: false, seriesResult: "4-1", difficulty: "legend" }), rookie);
 });
 
-test("the total equals the sum of the breakdown for every series result, won or lost, Standard or not", () => {
+test("the total equals the sum of the breakdown for every series result, won or lost, in every mode", () => {
   for (const won of [true, false])
-    for (const standard of [true, false])
+    for (const mode of ["cpu", "blacktop", "full-gm", "mystery", null])
       for (const seriesResult of ["4-0", "4-1", "4-2", "4-3", "0-4", "3-4"]) {
-        const r = gameCoins({ won, isPvp: false, seriesResult, standard });
-        assert.equal(r.total, sum(r), `${won} ${standard} ${seriesResult}`);
+        const r = gameCoins({ won, isPvp: false, seriesResult, mode });
+        assert.equal(r.total, sum(r), `${won} ${mode} ${seriesResult}`);
       }
+});
+
+test("each mode pays by how hard it is: Standard and Full GM double, Blacktop three quarters, the rest the base", () => {
+  const win = (mode: string) => gameCoins({ won: true, isPvp: false, seriesResult: "4-2", mode }).total;
+  const loss = (mode: string) => gameCoins({ won: false, isPvp: false, seriesResult: "2-4", mode }).total;
+  assert.deepEqual(
+    ["cpu", "standard", "full-gm", "blacktop", "mystery", "downhill"].map((m) => [win(m), loss(m)]),
+    [
+      [200, 50],
+      [200, 50],
+      [200, 50],
+      [75, 20],
+      [100, 25],
+      [100, 25],
+    ],
+  );
+  // Bonuses scale with the mode, to fives.
+  assert.deepEqual(gameCoins({ won: true, isPvp: false, seriesResult: "4-0", mode: "blacktop" }).breakdown, [
+    { label: "Win", amount: 75 },
+    { label: "Sweep", amount: 40 },
+  ]);
 });
 
 // ── Sad ──────────────────────────────────────────────────────────────
@@ -67,7 +88,7 @@ test("a lost series still pays the loss amount, as a single Loss line", () => {
 
 test("a lost Standard series pays the loss amount times the Standard multiplier", () => {
   assert.equal(
-    gameCoins({ won: false, isPvp: true, seriesResult: "3-4", standard: true }).total,
+    gameCoins({ won: false, isPvp: true, seriesResult: "3-4", mode: "standard" }).total,
     COINS.CPU_LOSS * COINS.STANDARD_MULTIPLIER,
   );
 });
@@ -101,4 +122,23 @@ test("an unknown CPU level is ignored: the win pays the same as any other", () =
     gameCoins({ won: true, isPvp: false, seriesResult: "4-1", difficulty: "not-a-level" }),
     gameCoins({ won: true, isPvp: false, seriesResult: "4-1" }),
   );
+});
+
+// ── modeCoinScale ────────────────────────────────────────────────────
+
+test("modeCoinScale: Standard (saved as cpu, or a match's standard) and Full GM double, Blacktop three quarters", () => {
+  assert.deepEqual(["cpu", "standard", "full-gm", "blacktop"].map(modeCoinScale), [
+    COINS.STANDARD_MULTIPLIER,
+    COINS.STANDARD_MULTIPLIER,
+    COINS.FULL_GM_MULTIPLIER,
+    COINS.BLACKTOP_MULTIPLIER,
+  ]);
+});
+
+test("modeCoinScale: every other mode, and one nobody knows, is the base", () => {
+  for (const m of ["mystery", "downhill", "pvp_async", "not-a-mode"]) assert.equal(modeCoinScale(m), 1, m);
+});
+
+test("modeCoinScale: no mode (null, undefined, empty) is the base, not Standard's double", () => {
+  for (const m of [null, undefined, ""]) assert.equal(modeCoinScale(m), 1, String(m));
 });

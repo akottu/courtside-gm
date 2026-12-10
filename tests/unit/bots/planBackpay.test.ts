@@ -47,7 +47,7 @@ test("a Standard sweep is paid its win and sweep coins doubled, on the game's Ea
 });
 
 test("a game in another mode is paid at the single rate, and a loss its loss coins", () => {
-  const win = game({ mode: "blacktop", series_result: "4-3" });
+  const win = game({ mode: "mystery", series_result: "4-3" });
   const loss = game({ mode: "deficit", user_won: false, series_result: "4-2" });
   const rows = of(planBackpay([win, loss], [], NO_CAP, []), "game");
   assert.deepEqual(
@@ -103,8 +103,8 @@ test("online head-to-head games are left out: they were paid when they finished"
 });
 
 test("a game already in the ledger is not paid again; the others are", () => {
-  const paid = game({ mode: "blacktop", user_won: false });
-  const owed = game({ mode: "blacktop" });
+  const paid = game({ mode: "mystery", user_won: false });
+  const owed = game({ mode: "mystery" });
   const ledger = [{ source: "game", ref: paid.id, amount: COINS.CPU_LOSS, day: "2026-11-25" }];
   const rows = of(planBackpay([paid, owed], ledger, NO_CAP, []), "game");
   assert.deepEqual(
@@ -138,8 +138,8 @@ test("a day is held to the cap, counting what it already paid but not the uncapp
 });
 
 test("one day at its cap doesn't hold back another day's coins", () => {
-  const full = game({ played_at: "2026-11-28T18:00:00Z", mode: "blacktop" });
-  const open = game({ played_at: "2026-11-30T18:00:00Z", mode: "blacktop" });
+  const full = game({ played_at: "2026-11-28T18:00:00Z", mode: "mystery" });
+  const open = game({ played_at: "2026-11-30T18:00:00Z", mode: "mystery" });
   const ledger = [{ source: "game", ref: randomUUID(), amount: 5000, day: "2026-11-28" }];
   const rows = of(planBackpay([full, open], ledger, 5000, []), "game");
   assert.deepEqual(

@@ -3,7 +3,7 @@ import Link from "next/link";
 import LegalPage, { LegalSection } from "@/components/site/LegalPage";
 import { pageMeta } from "@/app/_shared/seo";
 import { SITE_NAME } from "@/content/site";
-import { COINS, CUT_ROUND_COINS, CUT_WIN_COINS } from "@/domain/progression/coins";
+import { COINS, groupPrizes } from "@/domain/progression/coins";
 import { RATING_HOURLY, RATING_PAY_PLACES } from "@/domain/progression/ratingPay";
 
 export const metadata: Metadata = pageMeta({
@@ -109,7 +109,7 @@ const FAQ: [string, string][] = [
   ],
   [
     "What are coins for?",
-    `Unlocking player pools, and jerseys, name colors and rings for your profile. The premium shelf needs no achievement: rings and name colors you upgrade through three tiers (${COINS.PREMIUM_TIERS.map((c) => c.toLocaleString("en-US")).join(", then ")}), a court behind your roster and a header across your profile. Every game pays coins: ${COINS.CPU_WIN} for a win and ${COINS.CPU_LOSS} for a loss in the other modes, ${COINS.STANDARD_MULTIPLIER} times that in Standard, the same against anyone, plus ${COINS.GAUNTLET_LEVEL} for each Gauntlet level you clear, and in The Cut ${CUT_ROUND_COINS} for every round you survive and ${CUT_WIN_COINS} more for being the last GM standing. Daily, weekly and monthly missions and the Daily Draft and Weekly Challenge leaderboards pay too, and the top ${RATING_PAY_PLACES} in each mode's ratings earn coins every hour (${RATING_HOURLY.standard.join(", ")} an hour in Standard, ${RATING_HOURLY.other.join(", ")} in the others). Coins can't be bought.`,
+    `Unlocking player pools, and jerseys, name colors and rings for your profile. The premium shelf needs no achievement: rings and name colors you upgrade through three tiers (${COINS.PREMIUM_TIERS.map((c) => c.toLocaleString("en-US")).join(", then ")}), a court behind your roster and a header across your profile. Every game pays coins: ${COINS.CPU_WIN} for a win and ${COINS.CPU_LOSS} for a loss in the other modes, ${COINS.STANDARD_MULTIPLIER} times that in Standard and Full GM, three quarters of it in Blacktop, the same against anyone. Group games pay by place, more the bigger the field (${groupPrizes(8)[0]} for 1st of 8); the runs pay extra for getting far (${COINS.GAUNTLET_LEVEL} for each Gauntlet level, ${COINS.PLAYOFF_RUN_TITLE} for a Playoff Run title, ${COINS.CINDERELLA_TITLE} for Cinderella’s). Daily, weekly and monthly missions and the Daily Draft and Weekly Challenge leaderboards pay too, and the top ${RATING_PAY_PLACES} in each mode's ratings earn coins every hour (${RATING_HOURLY.standard.join(", ")} an hour in Standard, ${RATING_HOURLY.other.join(", ")} in the others). Coins can't be bought.`,
   ],
   [
     "What are the Daily Draft and Weekly Challenge?",

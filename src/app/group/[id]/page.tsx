@@ -44,7 +44,7 @@ import { useTabTitle } from "@/hooks/useTabTitle";
 import GroupRounds from "@/components/group/GroupRounds";
 import VisualBracket from "@/components/group/VisualBracket";
 import RoundRobinTable from "@/components/group/RoundRobinTable";
-import { GROUP_PRIZES, groupPlaceCoins } from "@/domain/progression/coins";
+import { groupPlaceCoins, groupPrizeLines } from "@/domain/progression/coins";
 import Coins from "@/components/ui/Coins";
 import PrizeLine from "@/components/progression/PrizeLine";
 import { chemistryBonuses, chemistryBoost } from "@/domain/draft/chemistry";
@@ -1191,7 +1191,11 @@ function GroupResultsView({
 
       <section>
         <h2 className="mb-1 text-center text-sm font-bold uppercase tracking-widest text-lime-400">Standings</h2>
-        <PrizeLine prizes={GROUP_PRIZES} note="CPU seats don't collect." className="mb-3 items-center text-center" />
+        <PrizeLine
+          prizes={groupPrizeLines(standings.length)}
+          note="CPU seats don't collect."
+          className="mb-3 items-center text-center"
+        />
         <ol className="flex flex-col gap-1.5">
           <li className="flex items-center gap-3 px-4 text-4xs font-bold uppercase tracking-wider text-neutral-600">
             <span className="w-9 shrink-0">Place</span>
@@ -1201,8 +1205,8 @@ function GroupResultsView({
             <span className="w-14 shrink-0 text-right">Coins</span>
           </li>
           {standings.map((s) => {
-            // The same as any game: a win's coins for 1st, a loss's otherwise (src/server/groupServer).
-            const coins = groupPlaceCoins(s.place);
+            // By place, more the bigger the field (src/server/groupServer).
+            const coins = groupPlaceCoins(s.place, standings.length);
             const isCpu = s.userId.startsWith("cpu-");
             return (
               <li
