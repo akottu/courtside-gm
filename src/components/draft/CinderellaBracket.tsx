@@ -93,14 +93,14 @@ export default function CinderellaBracket({ bracket }: { bracket: Bracket }) {
   ];
   return (
     <div className="flex flex-col gap-3">
-      <div role="tablist" aria-label="Bracket" className="flex flex-wrap gap-1.5">
+      <div role="tablist" aria-label="Bracket" className="grid grid-cols-4 gap-1.5">
         {order.map((r) => (
           <button
             key={r}
             role="tab"
             aria-selected={tab === r}
             onClick={() => setTab(r)}
-            className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${tab === r ? "bg-amber-300 text-neutral-950" : "bg-neutral-900 text-neutral-300 hover:bg-neutral-800"}`}
+            className={`whitespace-nowrap rounded-lg px-1 py-1.5 text-center text-xs font-semibold ${tab === r ? "bg-amber-300 text-neutral-950" : "bg-neutral-900 text-neutral-300 hover:bg-neutral-800"}`}
           >
             {REGIONS[r]}
             {r === bracket.region ? " (you)" : ""}
@@ -110,7 +110,7 @@ export default function CinderellaBracket({ bracket }: { bracket: Bracket }) {
           role="tab"
           aria-selected={tab === "final"}
           onClick={() => setTab("final")}
-          className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${tab === "final" ? "bg-amber-300 text-neutral-950" : "bg-neutral-900 text-neutral-300 hover:bg-neutral-800"}`}
+          className={`col-span-4 rounded-lg px-3 py-1.5 text-center text-xs font-semibold ${tab === "final" ? "bg-amber-300 text-neutral-950" : "bg-neutral-900 text-neutral-300 hover:bg-neutral-800"}`}
         >
           Final Four
         </button>
