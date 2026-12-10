@@ -54,7 +54,7 @@ export function hourlyCoins(format: string, place: number): number {
 }
 
 /** Who can be on a board, said for the page. */
-export const RATING_BOARD_RULE = `On the board: ${RATING_BOARD_MIN_GAMES} games in the mode and one in the last ${RATING_ACTIVE_DAYS} days. AI GMs count and get paid too.`;
+export const RATING_BOARD_RULE = `On the board: ${RATING_BOARD_MIN_GAMES} games in the mode and one in the last ${RATING_ACTIVE_DAYS} days.`;
 
 /** The earliest last game that still counts as active. */
 export const activeSince = (now: Date) => new Date(now.getTime() - RATING_ACTIVE_DAYS * 86_400_000);
