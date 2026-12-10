@@ -1,6 +1,6 @@
 /**
- * Action: a signed-in player buys a cosmetic (a ring, a name color or a jersey, or a premium ring or color
- * tier, court or header)
+ * Action: a signed-in player buys a cosmetic (a ring, a name color or a jersey, or a premium ring or color,
+ * court or header) or a tier II or III of any of them
  * with coins (POST /api/purchase, { kind: "cosmetic", id }). Runs against the
  * local Supabase stack: real sign-in, real database, the real route.
  */
@@ -9,6 +9,8 @@ import assert from "node:assert/strict";
 import { COINS } from "@/domain/progression/coins";
 import { NAME_COLORS, RINGS } from "@/domain/progression/cosmetics";
 import { COURTS, HEADERS } from "@/domain/progression/premiumCosmetics";
+import { cosmeticPrice } from "@/domain/progression/lockerSlots";
+import { tierPrice } from "@/domain/progression/cosmeticTiers";
 import { errorOf, post, useLocalStack, type TestPlayer } from "../../helpers/localSupabase";
 import { playerWithProfile, profileOf, raceBefore, writeTo } from "../../helpers/economyApi";
 
@@ -105,6 +107,22 @@ describe("buying a cosmetic", { concurrency: true }, () => {
     assert.deepEqual(await wallet(player), { coins: 0, cosmetics: ["court:BOS", "header:aurora"] });
   });
 
+  test("an achievement ring, a jersey and a court each upgrade to II, then III, at their own tier prices", async () => {
+    const items = [RING, JERSEY, "court:BOS"];
+    const steps = items.flatMap((id) => [`${id}@2`, `${id}@3`]);
+    const cost = steps.reduce((sum, id) => sum + cosmeticPrice(id)!, 0);
+    const player = await playerWith(cost + 3, items);
+    for (const id of steps) assert.equal((await buy({ kind: "cosmetic", id }, player)).status, 200, id);
+    assert.deepEqual(await wallet(player), { coins: 3, cosmetics: [...items, ...steps] });
+    assert.equal(cosmeticPrice(`${RING}@2`), tierPrice(RING_COST, 2));
+  });
+
+  test("a jersey's tier II without the jersey is refused (409) and charges nothing", async () => {
+    const player = await playerWith(50_000, [RING]);
+    assert.equal((await errorOf(await buy({ kind: "cosmetic", id: `${JERSEY}@2` }, player))).status, 409);
+    assert.deepEqual(await wallet(player), { coins: 50_000, cosmetics: [RING] });
+  });
+
   test("an upgrade without the tier below is refused (409) and charges nothing", async () => {
     const player = await playerWith(50_000, ["ring:dynasty"]);
     const res = await buy({ kind: "cosmetic", id: "ring:dynasty@3" }, player);
@@ -128,7 +146,15 @@ describe("buying a cosmetic", { concurrency: true }, () => {
 
   test("an unknown cosmetic id is refused (400) and charges nothing", async () => {
     const player = await playerWith(1000);
-    for (const id of ["ring:no-such-ring", "color:nope", "jersey:999999999", "hat:bronze", "ring"]) {
+    for (const id of [
+      "ring:no-such-ring",
+      "color:nope",
+      "jersey:999999999",
+      "jersey:999999999@2",
+      "ring:bronze@4",
+      "hat:bronze",
+      "ring",
+    ]) {
       assert.deepEqual(await errorOf(await buy({ kind: "cosmetic", id }, player)), {
         status: 400,
         error: "Unknown item.",

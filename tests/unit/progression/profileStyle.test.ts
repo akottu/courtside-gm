@@ -2,7 +2,7 @@
 // into the profile's one avatar column. Older rows hold a plain avatar value.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { NAME_COLORS, RINGS, buildStyle, parseStyle } from "@/domain/progression/cosmetics";
+import { NAME_COLORS, RINGS, buildStyle, parseStyle, wornCourt, wornHeader } from "@/domain/progression/cosmetics";
 
 const COLOR = Object.keys(NAME_COLORS)[0];
 const RING = Object.keys(RINGS)[0];
@@ -63,19 +63,58 @@ test("a court or header alone is enough to store a style, not just the avatar", 
   assert.deepEqual(parseStyle(buildStyle({ avatar: null, header: "LAL" })), { avatar: null, header: "LAL" });
 });
 
-test("a tier on a ring or color that isn't premium is dropped, both when built and when read", () => {
-  assert.deepEqual(parseStyle(buildStyle({ avatar: "none", ring: RING, ringTier: 3, color: COLOR, colorTier: 2 })), {
-    avatar: "none",
+test("every slot's tier (achievement ring and color, jersey, court, header) reads back exactly as it was built", () => {
+  const s = {
+    avatar: "jersey:1",
     ring: RING,
+    ringTier: 3 as const,
     color: COLOR,
-  });
-  assert.deepEqual(parseStyle(`style:${JSON.stringify({ a: "none", r: RING, rt: 3 })}`), {
-    avatar: "none",
-    ring: RING,
+    colorTier: 2 as const,
+    avatarTier: 2 as const,
+    court: "BOS",
+    courtTier: 3 as const,
+    header: "LAL",
+    headerTier: 2 as const,
+  };
+  assert.deepEqual(parseStyle(buildStyle(s)), s);
+});
+
+test("a jersey's tier alone is enough to store a style", () => {
+  assert.deepEqual(parseStyle(buildStyle({ avatar: "jersey:1", avatarTier: 3 })), {
+    avatar: "jersey:1",
+    avatarTier: 3,
   });
 });
 
+test("a tier on nothing worn, or on a photo or initials, is dropped, both when built and when read", () => {
+  const built = { avatar: "none", ringTier: 3, colorTier: 2, avatarTier: 2, courtTier: 3, headerTier: 2 } as const;
+  assert.equal(buildStyle(built), "none");
+  assert.deepEqual(parseStyle(buildStyle({ ...built, ring: RING })), { avatar: "none", ring: RING, ringTier: 3 });
+  const raw = { a: "https://example.com/me.png", r: RING, at: 3, kt: 2, ht: 3 };
+  assert.deepEqual(parseStyle(`style:${JSON.stringify(raw)}`), { avatar: "https://example.com/me.png", ring: RING });
+});
+
 test("an unknown court or header, or a tier other than 2 or 3, is ignored", () => {
-  const raw = { a: "none", r: "dynasty", rt: 4, c: "glacier", ct: "3", k: "nowhere", h: 7 };
-  assert.deepEqual(parseStyle(`style:${JSON.stringify(raw)}`), { avatar: "none", ring: "dynasty", color: "glacier" });
+  const raw = { a: "jersey:1", r: "dynasty", rt: 4, c: "glacier", ct: "3", at: 1, k: "nowhere", kt: 2, h: 7 };
+  assert.deepEqual(parseStyle(`style:${JSON.stringify(raw)}`), {
+    avatar: "jersey:1",
+    ring: "dynasty",
+    color: "glacier",
+  });
+});
+
+// ── The court and header as drawn (wornCourt / wornHeader) ───────────
+
+test("a worn court and header are drawn with their tier; tier I is the bare id", () => {
+  const look = { avatar: null, court: "BOS", courtTier: 3 as const, header: "LAL" };
+  assert.deepEqual([wornCourt(look), wornHeader(look)], ["BOS@3", "LAL"]);
+});
+
+test("no court or header worn draws none, even with a tier left over", () => {
+  const look = { avatar: null, courtTier: 2 as const, headerTier: 3 as const };
+  assert.deepEqual([wornCourt(look), wornHeader(look)], [undefined, undefined]);
+});
+
+test("no style at all (a GM not loaded yet) draws no court or header", () => {
+  assert.deepEqual([wornCourt(null), wornHeader(undefined)], [undefined, undefined]);
 });

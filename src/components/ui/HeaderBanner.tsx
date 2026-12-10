@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
+import { firstHex, flowGradient } from "@/domain/progression/cosmetics";
 import { HEADERS } from "@/domain/progression/premiumCosmetics";
+import { HEADER_EFFECTS, splitTier, tierEffects } from "@/domain/progression/cosmeticTiers";
 
 /**
  * A GM's header (src/domain/progression/premiumCosmetics) behind what's
@@ -12,21 +14,28 @@ export default function HeaderBanner({
   className = "",
   children,
 }: {
-  /** The header id (HEADERS), or nothing for no banner. */
+  /** The header id (HEADERS) with its tier ("LAL", "LAL@2": withTier), or nothing for no banner. */
   header?: string | null;
   className?: string;
   children?: ReactNode;
 }) {
-  const h = header ? HEADERS[header] : undefined;
+  const worn = splitTier(header);
+  const h = worn.id ? HEADERS[worn.id] : undefined;
   if (!h) return <div className={className}>{children}</div>;
+  // Each tier past I adds what the header doesn't do yet: drifting colors, a light sweep, a glowing edge.
+  const base = [...(h.flow ? (["flow"] as const) : []), ...(h.sweep ? (["sweep"] as const) : [])];
+  const effects = tierEffects(HEADER_EFFECTS, base, worn.tier);
   return (
-    <div className="relative overflow-hidden rounded-2xl">
+    <div
+      className={`relative overflow-hidden rounded-2xl ${effects.has("glow") ? "cosmetic-pulse" : ""}`}
+      style={effects.has("glow") ? { ["--cosmetic-glow" as string]: `${firstHex(h.css)}cc` } : undefined}
+    >
       <div
-        className={`pointer-events-none absolute inset-0 ${h.flow ? "cosmetic-flow" : ""}`}
-        style={{ backgroundImage: h.css }}
+        className={`pointer-events-none absolute inset-0 ${effects.has("flow") ? "cosmetic-flow" : ""}`}
+        style={{ backgroundImage: effects.has("flow") && !h.flow ? flowGradient(h.css) : h.css }}
         aria-hidden
       />
-      {h.sweep && (
+      {effects.has("sweep") && (
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
           <div className="cosmetic-sweep absolute inset-y-0 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/30 to-transparent" />
         </div>

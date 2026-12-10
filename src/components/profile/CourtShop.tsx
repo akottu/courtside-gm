@@ -1,4 +1,5 @@
 import CourtLines from "@/components/ui/CourtLines";
+import { bestTier } from "@/domain/progression/cosmeticTiers";
 import { courtInitials } from "@/components/ui/CourtFloor";
 import Icon from "@/components/ui/Icon";
 import type { ProfileStyle } from "@/domain/progression/cosmetics";
@@ -45,7 +46,7 @@ export default function CourtShop({
         <button
           className={`flex h-28 items-center justify-center rounded-xl border text-xs ${!style.court ? "border-brand-500 bg-brand-500/10 text-brand-300" : "border-neutral-800 text-neutral-400 hover:border-neutral-600"}`}
           disabled={busy}
-          onClick={() => onWear({ court: undefined })}
+          onClick={() => onWear({ court: undefined, courtTier: undefined })}
         >
           No court
         </button>
@@ -61,7 +62,11 @@ export default function CourtShop({
               className={`relative h-28 overflow-hidden rounded-xl border-2 text-left ${worn ? "border-brand-500" : "border-transparent hover:border-neutral-600"} ${!have && !canBuy ? "opacity-60" : ""}`}
               disabled={busy || (!have && !canBuy)}
               title={locked && unlock ? `Earn "${unlock.name}": ${unlock.description}` : undefined}
-              onClick={() => (have ? onWear({ court: id }) : onBuy(`court:${id}`, { court: id }))}
+              onClick={() =>
+                have
+                  ? onWear({ court: id, courtTier: bestTier("court", id, owned) })
+                  : onBuy(`court:${id}`, { court: id, courtTier: undefined })
+              }
             >
               <CourtLines court={c} initials={courtInitials(displayName)} fit="height" />
               <span className="absolute inset-x-0 bottom-0 bg-black/70 px-2 py-1 text-2xs font-semibold text-white">

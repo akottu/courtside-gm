@@ -1,4 +1,5 @@
 import CourtFloor, { courtInitials } from "@/components/ui/CourtFloor";
+import { splitTier } from "@/domain/progression/cosmeticTiers";
 import type { GameRecord } from "@/domain/gameRecord";
 import { COURTS } from "@/domain/progression/premiumCosmetics";
 
@@ -16,7 +17,8 @@ export default function HomeCourt({
   /** The game with their best team, if they've played. */
   best: GameRecord | null;
 }) {
-  const c = court ? COURTS[court] : undefined;
+  const id = splitTier(court).id;
+  const c = id ? COURTS[id] : undefined;
   if (!c) return null;
   const slots = best?.user_roster ?? [];
   return (

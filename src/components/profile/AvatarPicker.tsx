@@ -24,6 +24,8 @@ import { jerseyNumber } from "@/domain/types";
 import PremiumTierShop from "./PremiumTierShop";
 import CourtShop from "./CourtShop";
 import HeaderShop from "./HeaderShop";
+import LockerSlots from "./LockerSlots";
+import { bestTier } from "@/domain/progression/cosmeticTiers";
 
 type Tab = "picture" | "color" | "ring" | "court" | "header" | "title";
 
@@ -143,12 +145,23 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
         )}
       </div>
 
+      <LockerSlots
+        displayName={displayName}
+        style={style}
+        owned={purchasedCosmetics}
+        coins={coins}
+        busy={saving || buying}
+        onPick={(slot) => setTab(slot === "jersey" ? "picture" : slot)}
+        onBuy={(item, patch) => void buyAndWear(item, patch)}
+        onWear={(patch) => void wear(patch)}
+      />
+
       <div className="mt-3 flex flex-wrap gap-1 text-xs font-semibold">
         {(
           [
-            ["picture", `Jersey ${rewards.jerseys.size}`],
-            ["color", `Name color ${rewards.colors.size}`],
-            ["ring", `Ring ${rewards.rings.size}`],
+            ["picture", "Jersey"],
+            ["color", "Name"],
+            ["ring", "Ring"],
             ["court", "Court"],
             ["header", "Header"],
           ] as [Tab, string][]
@@ -211,8 +224,9 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
                   className={tile(current?.id === p.id, !achievementEarned)}
                   disabled={saving || buying || (!owned && !canBuy)}
                   onClick={() => {
-                    if (owned) void wear({ avatar: jerseyAvatarValue(p) });
-                    else if (canBuy) void buyAndWear(`jersey:${p.id}`, { avatar: jerseyAvatarValue(p) });
+                    const avatar = jerseyAvatarValue(p);
+                    if (owned) void wear({ avatar, avatarTier: bestTier("jersey", String(p.id), purchasedCosmetics) });
+                    else if (canBuy) void buyAndWear(`jersey:${p.id}`, { avatar, avatarTier: undefined });
                   }}
                 >
                   <PlayerSilhouette teams={p.teams} number={jerseyNumber(p)} name={p.name} className="h-12 w-12" />
@@ -254,7 +268,7 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
           <button
             className={`${tile(!style.color)} items-start px-3 py-2`}
             disabled={saving}
-            onClick={() => void wear({ color: undefined })}
+            onClick={() => void wear({ color: undefined, colorTier: undefined })}
           >
             <span className="text-sm font-bold text-white">{displayName}</span>
             <span className="text-3xs text-neutral-500">Plain white</span>
@@ -272,7 +286,7 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
                 className={`${tile(style.color === id, !achievementEarned)} items-start px-3 py-2`}
                 disabled={saving || buying || (!owned && !canBuy)}
                 onClick={() => {
-                  if (owned) void wear({ color: id, colorTier: undefined });
+                  if (owned) void wear({ color: id, colorTier: bestTier("color", id, purchasedCosmetics) });
                   else if (canBuy) void buyAndWear(`color:${id}`, { color: id, colorTier: undefined });
                 }}
               >
@@ -313,7 +327,11 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
       )}
       {tab === "ring" && (
         <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-5">
-          <button className={tile(!style.ring)} disabled={saving} onClick={() => void wear({ ring: undefined })}>
+          <button
+            className={tile(!style.ring)}
+            disabled={saving}
+            onClick={() => void wear({ ring: undefined, ringTier: undefined })}
+          >
             <Avatar name={displayName} url={preview({ ring: undefined })} size={44} />
             <span className="text-3xs text-neutral-500">No ring</span>
           </button>
@@ -330,7 +348,7 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
                 className={tile(style.ring === id, !achievementEarned)}
                 disabled={saving || buying || (!owned && !canBuy)}
                 onClick={() => {
-                  if (owned) void wear({ ring: id, ringTier: undefined });
+                  if (owned) void wear({ ring: id, ringTier: bestTier("ring", id, purchasedCosmetics) });
                   else if (canBuy) void buyAndWear(`ring:${id}`, { ring: id, ringTier: undefined });
                 }}
               >

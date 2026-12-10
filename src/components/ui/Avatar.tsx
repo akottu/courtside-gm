@@ -1,6 +1,8 @@
 import PlayerSilhouette from "./PlayerSilhouette";
-import { parseStyle, RINGS } from "@/domain/progression/cosmetics";
-import { PREMIUM_SETS, TIER_NAMES } from "@/domain/progression/premiumCosmetics";
+import { firstHex, parseStyle, RINGS } from "@/domain/progression/cosmetics";
+import { PREMIUM_SETS } from "@/domain/progression/premiumCosmetics";
+import { JERSEY_EFFECTS, RING_EFFECTS, TIER_NAMES, tierEffects, type Tier } from "@/domain/progression/cosmeticTiers";
+import { jerseyColors } from "@/domain/players/jerseyColors";
 import { jerseyAvatarPlayer, NO_AVATAR } from "@/domain/players/jerseyAvatar";
 import { jerseyNumber } from "@/domain/types";
 
@@ -31,35 +33,34 @@ export default function Avatar({ name, url, size = 32, className = "" }: AvatarP
   const style = parseStyle(url);
   const pad = Math.max(2, Math.round(size * 0.09));
   const set = style.ring ? PREMIUM_SETS[style.ring] : undefined;
-  if (set) {
-    // A premium ring: II spins, III spins faster and pulses with light.
-    const tier = style.ringTier ?? 1;
-    return (
-      <span
-        className={`relative inline-flex shrink-0 items-center justify-center rounded-full ${tier === 3 ? "cosmetic-pulse" : ""} ${className}`}
-        style={{ width: size, height: size, padding: pad, ["--cosmetic-glow" as string]: `${set.glow}aa` }}
-        title={`${set.label} ring ${TIER_NAMES[tier]}`}
-      >
-        <span className="absolute inset-0 overflow-hidden rounded-full" aria-hidden>
-          <span
-            className={`absolute inset-0 ${tier === 3 ? "cosmetic-spin-fast" : tier === 2 ? "cosmetic-spin" : ""}`}
-            style={{ background: set.ring }}
-          />
-        </span>
-        <Picture name={name} url={style.avatar} size={size - pad * 2} className="relative" />
-      </span>
-    );
-  }
-  const ring = style.ring ? RINGS[style.ring] : undefined;
-  if (!ring) return <Picture name={name} url={style.avatar} size={size} className={className} />;
-  // A ring: the picture sits inside a thin circle of the ring's gradient.
+  const plain = style.ring ? RINGS[style.ring] : undefined;
+  const picture = (inner: number, extra = "") => (
+    <Picture name={name} url={style.avatar} size={inner} tier={style.avatarTier ?? 1} className={extra} />
+  );
+  if (!set && !plain) return picture(size, className);
+  // A ring: the picture sits inside a circle of the ring's colors. II spins, III spins faster and pulses with light.
+  const tier: Tier = style.ringTier ?? 1;
+  const effects = tierEffects(RING_EFFECTS, [], tier);
+  const background = set?.ring ?? plain!.css;
+  const label = set?.label ?? plain!.label;
   return (
     <span
-      className={`inline-flex shrink-0 items-center justify-center rounded-full ${className}`}
-      style={{ width: size, height: size, background: ring.css, padding: pad }}
-      title={`${ring.label} ring`}
+      className={`relative inline-flex shrink-0 items-center justify-center rounded-full ${effects.has("glow") ? "cosmetic-pulse" : ""} ${className}`}
+      style={{
+        width: size,
+        height: size,
+        padding: pad,
+        ["--cosmetic-glow" as string]: `${set?.glow ?? firstHex(background)}aa`,
+      }}
+      title={tier === 1 ? `${label} ring` : `${label} ring ${TIER_NAMES[tier]}`}
     >
-      <Picture name={name} url={style.avatar} size={size - pad * 2} />
+      <span className="absolute inset-0 overflow-hidden rounded-full" aria-hidden>
+        <span
+          className={`absolute inset-0 ${effects.has("glow") ? "cosmetic-spin-fast" : effects.has("spin") ? "cosmetic-spin" : ""}`}
+          style={{ background }}
+        />
+      </span>
+      {picture(size - pad * 2, "relative")}
     </span>
   );
 }
@@ -68,11 +69,14 @@ function Picture({
   name,
   url,
   size,
+  tier,
   className = "",
 }: {
   name: string | null;
   url: string | null;
   size: number;
+  /** A jersey's tier: II shines, III also glows. */
+  tier: Tier;
   className?: string;
 }) {
   const label = name ?? "GM";
@@ -80,11 +84,12 @@ function Picture({
 
   const legend = jerseyAvatarPlayer(url);
   if (legend) {
+    const effects = tierEffects(JERSEY_EFFECTS, [], tier);
     return (
       <span
-        style={dimension}
-        className={`inline-block shrink-0 ${className}`}
-        title={`${label} · ${legend.name} #${jerseyNumber(legend)}`}
+        style={{ ...dimension, ["--cosmetic-glow" as string]: jerseyColors(legend.teams).trim }}
+        className={`inline-block shrink-0 ${effects.has("glow") ? "cosmetic-shine-glow" : effects.has("shine") ? "cosmetic-shine" : ""} ${className}`}
+        title={`${label} · ${legend.name} #${jerseyNumber(legend)}${tier === 1 ? "" : ` ${TIER_NAMES[tier]}`}`}
       >
         <PlayerSilhouette
           teams={legend.teams}

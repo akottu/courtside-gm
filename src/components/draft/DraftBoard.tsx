@@ -1,6 +1,7 @@
 "use client";
 
 import Icon from "@/components/ui/Icon";
+import { wornCourt } from "@/domain/progression/cosmetics";
 import { useEffect, useState, type ReactNode } from "react";
 import BidInput from "./BidInput";
 import CoinFlipAnimation from "./CoinFlipAnimation";
@@ -109,7 +110,7 @@ export default function DraftBoard({
   const rules = rulesOf(draft);
   const myStyle = useMyStyle();
   const { displayName } = useAuth();
-  const userCourt = courts ? courts.user : myStyle?.court;
+  const userCourt = courts ? courts.user : wornCourt(myStyle);
   const oppCourt = courts?.opp;
   // After a bid resolves, keep the result (and the slot prompt) on screen.
   const centerRef = useScrollIntoView<HTMLDivElement>(`${draft.phase}-${draft.history.length}`);
