@@ -439,6 +439,7 @@ function CinderellaInner() {
       save={
         <ModeSaveIndicator
           difficulty={opponent.level}
+          gauntletRound={round}
           params={{
             mode: "cinderella",
             category: draft.category,

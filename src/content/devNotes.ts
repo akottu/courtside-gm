@@ -43,6 +43,10 @@ export const DEV_NOTES: DevNote[] = [
     ],
     changed: [
       [
+        "Coins pay for how hard it is",
+        "Standard still pays double as the main game. Full GM pays double too (a 13-player roster with facilities), Blacktop three quarters (one game to 21), the other heads-up modes the base 100 a win. Group games pay by place, more the bigger the field: 500 for 1st of 8, down to 50. Tag Team pays 125 to each winner. The runs pay extra for getting far: 150 for each Gauntlet level, 100 a round and 300 for a Playoff Run title, 400 for Cinderella's, and 150 every 5 Survivor rounds.",
+      ],
+      [
         "Modes are earned, then bought",
         "Like pools: playing 5 games of the mode before it puts a mode on sale, then it's yours for coins. Each group on New game has its own ladder: Runs start with Gauntlet (a Gauntlet counts whole runs), Group starts with The Cut, both after 5 Standard games. Daily puzzles are open to everyone. Every mode you had open keeps open.",
       ],

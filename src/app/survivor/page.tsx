@@ -464,6 +464,7 @@ function SurvivorInner() {
       save={
         <ModeSaveIndicator
           difficulty={level}
+          gauntletRound={round}
           params={{
             mode: "survivor",
             category: d.category,
