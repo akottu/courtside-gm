@@ -1,5 +1,5 @@
 /**
- * Journey: a group game among friends. The host sets one up on /play/friends
+ * Journey: a group game among friends. The host sets one up on New game's "A friend"
  * (they run it; Custom Game hosts don't take a seat), players join from the
  * link in their own browsers (signed in, or as a guest by name), the host
  * fills the last seat with a CPU and starts, everyone plays, and the results
@@ -17,6 +17,8 @@ import { appUrl, assertNoPageErrors, useBrowser, visitorPage, type JourneyPage }
 import { uniqueTag } from "../../../helpers/localSupabase";
 import { openModes } from "../../../helpers/modes";
 import {
+  CREATE_WITH_LINK,
+  friendSetupUrl,
   championShown,
   createFriendGroup,
   cutStandingsShown,
@@ -149,18 +151,17 @@ test("two friends and a CPU play The Cut to the last one standing, drafting ever
 });
 
 test("a new player who leaves the pool on Random creates a Sealed List on a pool they can play", async () => {
-  // Starting state: a new player (one pool unlocked) with Sealed List open, on Custom Game, the page's random
-  // draw fixed, so the pick is the same every run (CustomGameSetup draws with pickRandomPool → Math.random).
+  // Starting state: a new player (one pool unlocked) with Sealed List open, on New game's "A friend", the page's
+  // random draw fixed, so the pick is the same every run (useFriendGame draws with pickRandomPool → Math.random).
   const host = await sealedListHost();
   await host.jp.page.addInitScript(() => {
     Math.random = () => 0.5;
   });
-  await host.jp.page.goto(appUrl("/play/friends"));
-  await host.jp.page.getByRole("button", { name: /Sealed List$/ }).click();
+  await host.jp.page.goto(friendSetupUrl("Sealed List"));
   await host.jp.page.getByRole("button", { name: "4", exact: true }).click();
 
   // Action: create it with the pool left on Random.
-  await host.jp.page.getByRole("button", { name: "Create Sealed List & get invite link" }).click();
+  await host.jp.page.getByRole("button", { name: CREATE_WITH_LINK }).click();
 
   // Ending state: the lobby of a new group, not an error.
   try {

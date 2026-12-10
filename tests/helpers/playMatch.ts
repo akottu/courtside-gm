@@ -2,7 +2,7 @@
  * Browser journeys where real players play each other
  * (tests/e2e/journeys/headToHead/, tests/e2e/journeys/group/): each player is
  * a new account signed in in their own browser context, and every move goes
- * through the real screens (/play/friends, /match/<id>, /group/<id>).
+ * through the real screens (New game's "A friend", /match/<id>, /group/<id>).
  *
  * The drivers play like people would: on a round-by-round board, the bid pad
  * (a third of what's left, or a pass, by turns, so the players don't keep
@@ -15,6 +15,7 @@ import type { Browser, Locator, Page } from "playwright";
 import { assertNoPageErrors, signedInPage, visitorPage, appUrl, waitSkippingPauses, type JourneyPage } from "./journey";
 import { settledName, uniqueAccountName } from "./journeyPages";
 import { useLocalStack } from "./localSupabase";
+import { MODE_CATALOG } from "@/domain/modes/catalog";
 
 /** Longest a 1v1 draft may take, both players moving, first screen to result. */
 const MATCH_TIMEOUT_MS = 240_000;
@@ -55,45 +56,51 @@ export function idInUrl(page: Page, kind: "match" | "group"): string {
   return m[1];
 }
 
-// ── Custom Game (/play/friends) ────────────────────────────────────────
+// ── New game, "A friend" (/play/new?vs=friend) ─────────────────────────
 
 export type Bidding = "Round by round" | "Sealed list";
 
+/** New game's address with "A friend" and this mode (by its name) picked. */
+export const friendSetupUrl = (mode: string) =>
+  appUrl(`/play/new?vs=friend&mode=${MODE_CATALOG.find((m) => m.name === mode)!.id}`);
+
+/** New game's start button for a friend game nobody is invited to. */
+export const CREATE_WITH_LINK = "Create & get a link";
+
 /**
- * Action: on /play/friends, the host sets up a game of `mode` (Standard unless
- * named) for "Anyone with the link" with this bidding style (random pool) and
- * creates it. Resolves on the match page the app moved them to; returns the
- * match id. A mode other than Standard must be open for the host
- * (`openModes` in tests/helpers/modes.ts) or the server refuses it.
+ * Action: on New game with "A friend", the host sets up a game of `mode`
+ * (Standard unless named) with nobody invited (a link to send) and this
+ * bidding style (random pool) and creates it. Resolves on the match page the
+ * app moved them to; returns the match id. A mode other than Standard must be
+ * open for the host (`openModes` in tests/helpers/modes.ts) or the server
+ * refuses it.
  */
 export async function createFriendMatch(host: Gm, bidding: Bidding, mode = "Standard"): Promise<string> {
   const { page } = host.jp;
-  await page.goto(appUrl("/play/friends"));
-  await page.getByRole("button", { name: new RegExp(`${mode}$`) }).click();
-  await page.getByRole("button", { name: /^Anyone with the link/ }).click();
+  await page.goto(friendSetupUrl(mode));
   await page.getByRole("button", { name: new RegExp(`^${bidding}`) }).click();
-  await page.getByRole("button", { name: "Create & get invite link" }).click();
+  await page.getByRole("button", { name: CREATE_WITH_LINK }).click();
   await page.waitForURL(/\/match\/[0-9a-f-]{36}$/);
   await page.getByRole("heading", { level: 1, name: "Waiting for an opponent" }).waitFor();
   return idInUrl(page, "match");
 }
 
-/** Custom Game's group games: Sealed List (sealed lists, then a round robin) and The Cut (a CPU ladder, lowest score cut). */
+/** Friend group games: Sealed List (sealed lists, then a round robin) and The Cut (a CPU ladder, lowest score cut). */
 export type GroupMode = "Sealed List" | "The Cut";
 
 /**
- * Action: on /play/friends, the host sets up a group game of `mode` for
- * `size` GMs in the pool named `poolName`, and creates it. Resolves on the
- * lobby; returns the group id. The mode must be open for the host
- * (`openModes(id, "sealed-list" | "group-gauntlet")`) or the server refuses it.
+ * Action: on New game with "A friend", the host sets up a group game of `mode`
+ * for `size` GMs in the pool named `poolName`, nobody invited, and creates it.
+ * Resolves on the lobby; returns the group id. The mode must be open for the
+ * host (`openModes(id, "sealed-list" | "group-gauntlet")`) or the server
+ * refuses it.
  */
 export async function createFriendGroup(host: Gm, size: number, mode: GroupMode, poolName: string): Promise<string> {
   const { page } = host.jp;
-  await page.goto(appUrl("/play/friends"));
-  await page.getByRole("button", { name: new RegExp(`${mode}$`) }).click();
+  await page.goto(friendSetupUrl(mode));
   await page.getByRole("button", { name: String(size), exact: true }).click();
   await pickPool(page, poolName);
-  await page.getByRole("button", { name: `Create ${mode} & get invite link` }).click();
+  await page.getByRole("button", { name: CREATE_WITH_LINK }).click();
   await page.waitForURL(/\/group\/[0-9a-f-]{36}$/);
   await page.getByRole("heading", { level: 1, name: /GMs in$/ }).waitFor();
   return idInUrl(page, "group");

@@ -42,6 +42,8 @@ export interface GroupMatchRow {
   version: number;
   last_move_at: string;
   created_at: string;
+  /** Who's been invited and hasn't taken a seat (src/domain/pvp/groupInvites); missing before invites. */
+  invited?: unknown;
 }
 
 export interface GroupMemberRow {
@@ -73,9 +75,13 @@ export type GroupActionBody =
       hostPlays?: boolean;
       customDeadlineHours?: number;
       hours?: number;
+      /** Players to invite as it's made. */
+      inviteeIds?: string[];
     }
   | { op: "online_lobby"; mode: GroupLobbyMode; join?: boolean }
   | { op: "join"; id: string; team?: number }
+  | { op: "invite"; id: string; userIds: string[] }
+  | { op: "decline_invite"; id: string }
   | { op: "leave"; id: string }
   | { op: "start"; id: string }
   | { op: "cancel"; id: string }

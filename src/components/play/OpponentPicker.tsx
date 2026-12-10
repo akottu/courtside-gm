@@ -8,7 +8,7 @@ import { OPPONENT_TONE } from "./opponentTone";
 const OPPONENTS: { id: Opponent; name: string; sub: string; icon: IconName }[] = [
   { id: "solo", name: "Solo", sub: "Runs · daily puzzles", icon: "person" },
   { id: "cpu", name: "The CPU", sub: "Starts now · pick a level", icon: "smart_toy" },
-  { id: "friend", name: "A friend", sub: "Send a link", icon: "group" },
+  { id: "friend", name: "A friend", sub: "Invite by name · or a link", icon: "group" },
   { id: "online", name: "Online", sub: "Someone new · rated", icon: "public" },
 ];
 

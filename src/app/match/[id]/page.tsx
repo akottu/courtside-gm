@@ -1,5 +1,6 @@
 "use client";
 
+import { useProfileSummary } from "@/hooks/usePublicProfile";
 import { trackShare } from "@/data/track";
 import { PoolLabel } from "@/components/ui/TeamBadge";
 import Icon, { IconText } from "@/components/ui/Icon";
@@ -253,6 +254,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
           <p className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">Head-to-head &middot; {cat}</p>
           <h1 className="text-[28px] font-extrabold tracking-tight text-white">Waiting for an opponent</h1>
           <BotWait match={match} />
+          {match.invitee_id && <ChallengeSent inviteeId={match.invitee_id} />}
           <p className="text-sm text-neutral-400">
             {match.format === "live"
               ? `Live match: stay on this page. The draft starts the moment they join, with a ${shotClockOf(match)}-second clock on every player.`
@@ -303,6 +305,12 @@ function MatchPageInner({ params }: { params: { id: string } }) {
         <button className={primaryBtn} disabled={busy} onClick={() => void act({ op: "join", id: match.id })}>
           {busy ? "Joining…" : match.format === "live" ? "Join the live draft" : "Join the draft"}
         </button>
+        {/* Challenged by name: they can turn it down (the challenger is told). */}
+        {match.invitee_id === user.id && (
+          <button className={secondaryBtn} disabled={busy} onClick={() => void act({ op: "decline", id: match.id })}>
+            Decline
+          </button>
+        )}
         {errorLine}
       </Shell>
     );
@@ -1309,5 +1317,17 @@ function MatchExits({
         </button>
       )}
     </div>
+  );
+}
+
+/** On the challenger's waiting screen: who the challenge went to. */
+function ChallengeSent({ inviteeId }: { inviteeId: string }) {
+  const invitee = useProfileSummary(inviteeId);
+  return (
+    <p className="rounded-xl border border-neutral-800 bg-neutral-900/40 px-4 py-3 text-sm text-neutral-300">
+      <Icon name="schedule" className="text-brand-400" /> Challenge sent to{" "}
+      <span className="font-semibold text-white">{invitee?.display_name ?? "your opponent"}</span>
+      <span className="text-neutral-500"> · waiting for them to accept</span>
+    </p>
   );
 }

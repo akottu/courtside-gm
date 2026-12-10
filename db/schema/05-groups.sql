@@ -20,6 +20,7 @@ create table if not exists public.group_matches (
   state jsonb,
   results jsonb,
   gauntlet jsonb,                      -- The Cut: rounds and eliminations
+  invited jsonb not null default '[]'::jsonb, -- [{id, name, declined?}]: invited, not seated yet (src/domain/pvp/groupInvites)
   version integer not null default 0,
   list_deadline timestamptz,
   round_deadline timestamptz,
@@ -33,6 +34,8 @@ create table if not exists public.group_matches (
   constraint group_matches_pace_valid check (pace in ('async', 'live')),
   constraint group_matches_visibility_valid check (visibility in ('private', 'public'))
 );
+-- Invites (2026-12-09): on databases made before it.
+alter table public.group_matches add column if not exists invited jsonb not null default '[]'::jsonb;
 create index if not exists group_matches_open_idx on public.group_matches (visibility, status, created_at desc);
 
 create table if not exists public.group_members (

@@ -1,6 +1,6 @@
 /**
  * Journey: challenging a friend to a round-by-round match. The host sets up a
- * Standard game for "Anyone with the link" on /play/friends; the friend, signed
+ * Standard game with nobody invited (a link) on New game's "A friend"; the friend, signed
  * in in their own browser, opens /match/<id> and joins; both bid through the
  * real draft screen until the draft ends; both see the series result (one's
  * win is the other's loss, same score) and their rating change, as stored.
@@ -113,8 +113,8 @@ test("the host who enters their own match's join code gets the waiting room, not
   const code = (await host.jp.page.getByText(/^or join code/).innerText()).replace(/^or join code\s*/, "").trim();
   assert.match(code, /^[A-Z0-9]{6}$/);
 
-  // Action: they type it into "Have a join code?" on /play/friends.
-  await host.jp.page.goto(appUrl("/play/friends"));
+  // Action: they type it into "Have a join code?" on New game's "A friend".
+  await host.jp.page.goto(appUrl("/play/new?vs=friend"));
   await host.jp.page.getByRole("textbox", { name: "Join code" }).fill(code);
   await host.jp.page.getByRole("button", { name: "Join", exact: true }).click();
 
