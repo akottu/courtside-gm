@@ -6,6 +6,7 @@
  * bought); the players who join don't (tests/api/group/join.test.ts). Runs
  * against the local Supabase stack: real sign-in, real database, the real route.
  */
+import { MODE_UNLOCK_GAMES } from "@/domain/progression/modeUnlocks";
 import { before, describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { GAUNTLET_ROUNDS } from "@/domain/pvp/groupGauntlet";
@@ -202,8 +203,8 @@ describe("create", { concurrency: true }, () => {
   });
 
   for (const [mode, modeId, name, after] of [
-    ["sealed-list", "sealed-list", "Sealed List", "Nomination"],
-    ["gauntlet", "group-gauntlet", "The Cut", "Playoff Run"],
+    ["sealed-list", "sealed-list", "Sealed List", "The Cut"],
+    ["gauntlet", "group-gauntlet", "The Cut", "Standard"],
   ]) {
     test(`${name} when the host hasn't opened it is refused (403), saying how to open it, and no group is created`, async () => {
       const player = await newSignedInPlayer();
@@ -211,7 +212,7 @@ describe("create", { concurrency: true }, () => {
       await openModes(player.id, modeId === "sealed-list" ? "group-gauntlet" : "sealed-list");
       assert.deepEqual(await errorOf(await create({ mode, category: DEFAULT_POOL, size: 2 }, player)), {
         status: 403,
-        error: `${name} is locked: play ${after} to unlock it, or buy it on your profile's Modes tab.`,
+        error: `${name} is locked: play ${MODE_UNLOCK_GAMES} ${after} games, then unlock it in the Shop.`,
       });
       assert.deepEqual(await groupsHostedBy(player.id), []);
     });

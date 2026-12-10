@@ -11,6 +11,7 @@
  * leaves the lobby after 15 minutes), and every game a test leaves open is
  * cancelled when the file ends so no later run can join it.
  */
+import { MODE_UNLOCK_GAMES } from "@/domain/progression/modeUnlocks";
 import { describe, test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { LIVE_LOBBY_MS, MAX_WAITING_GAMES, type MatchRow } from "@/domain/pvp/pvp";
@@ -150,7 +151,7 @@ describe('POST /api/match { op: "quick" }', { concurrency: true }, () => {
     const me = await player("sunk-cost"); // another mode open doesn't open this one
     assert.deepEqual(await errorOf(await quick({ format: "rounds", mode: "downhill" }, me)), {
       status: 403,
-      error: "Downhill is locked: play Falling Price to unlock it, or buy it on your profile's Modes tab.",
+      error: `Downhill is locked: play ${MODE_UNLOCK_GAMES} Falling Price games, then unlock it in the Shop.`,
     });
     assert.deepEqual(await matchesHostedBy(me.id), []);
   });

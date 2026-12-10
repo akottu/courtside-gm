@@ -197,7 +197,7 @@ export default function NewGame() {
               opponent={opponent}
               value={mode.id}
               onChange={pickMode}
-              lockedPrice={(id) => lockOf(id)?.cost ?? null}
+              lockOf={lockOf}
               aside={(m) => (
                 <>
                   {opponent === "solo" && puzzleDays[m.id] && <PuzzleDoneMark />}

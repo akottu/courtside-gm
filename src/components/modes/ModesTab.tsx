@@ -4,21 +4,15 @@ import Link from "next/link";
 import Icon, { EmojiIcon } from "@/components/ui/Icon";
 import { KIND_ORDER, MODE_CATALOG } from "@/domain/modes/catalog";
 import { useModeStatuses } from "@/hooks/useModeStatuses";
-import { MODE_UNLOCK_GAMES, type ModeStatus } from "@/domain/progression/modeUnlocks";
+import { MODE_UNLOCK_GAMES, playsWord } from "@/domain/progression/modeUnlocks";
 import { MODE_HREF } from "./modeLinks";
 import ModeUnlockActions from "./ModeUnlockActions";
 
-const VIA: Record<NonNullable<ModeStatus["via"]>, string> = {
-  free: "Open from the start",
-  played: "Unlocked by playing",
-  owned: "Yours",
-};
-
 /**
- * The profile's Modes tab: every mode, in the order New game lists them (runs,
- * daily puzzles, heads up, group), which are open, and how to open the rest.
- * Modes outside the unlock ladder (the daily puzzles, Power Golf, Rescue
- * Job) are always open.
+ * The Shop's (and the profile's) Modes tab: every mode, in the order New game
+ * lists them (runs, daily puzzles, heads up, group), which are open, which are
+ * on sale, and what puts the rest on sale. Modes outside the unlock ladder
+ * (the daily puzzles) are always open.
  */
 export default function ModesTab() {
   const { modes, loading, buy } = useModeStatuses();
@@ -39,8 +33,9 @@ export default function ModesTab() {
           Modes · {open} of {shown.length} open
         </h2>
         <p className="mt-1 text-sm text-neutral-400">
-          Each mode opens after {MODE_UNLOCK_GAMES} games in the one before it, or unlock it now with coins. Games
-          against the CPU, online and in groups all count. The daily puzzles are always open.
+          A mode goes on sale after {MODE_UNLOCK_GAMES} games of the one before it in its group, then it&rsquo;s yours
+          for coins. Games against the CPU, online and in groups all count (a Gauntlet counts whole runs). The daily
+          puzzles are always open.
         </p>
       </div>
       {KIND_ORDER.map((group) => {
@@ -74,8 +69,10 @@ export default function ModesTab() {
                             {!m
                               ? "Always open"
                               : m.unlocked
-                                ? `${VIA[m.via!]} · ${m.played} game${m.played === 1 ? "" : "s"} played`
-                                : `Opens from ${m.afterName}`}
+                                ? `${m.played} ${playsWord(c.id, m.played)} played`
+                                : m.forSale
+                                  ? "On sale"
+                                  : `Goes on sale after ${MODE_UNLOCK_GAMES} ${m.afterName} ${playsWord(m.after, MODE_UNLOCK_GAMES)}`}
                           </p>
                         </div>
                       </div>

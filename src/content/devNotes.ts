@@ -33,11 +33,19 @@ export const DEV_NOTES: DevNote[] = [
         "Draft one team and keep it alive. Every round brings a fresh CPU team, and every series you win, your best player retires: sign one of the run's free agents to take his place. How long can it last?",
       ],
       [
+        "The Shop",
+        "Tap your coins (top right) to open the Shop: modes, pools and style in one place. Pools for sale to you are listed cheapest first, then the ones still to earn with how close you are. On New game, the pool picker lists the pools you can buy, and you can buy one right there; after a game, a line tells you when your coins cover something new.",
+      ],
+      [
         "Sealed List playoffs",
         "After everyone plays everyone, the top four play it off: 1st v 4th, 2nd v 3rd, then the final. The final's winner is the champion, and your place and rating count both the standings and the playoffs. Tap any playoff series to see its games.",
       ],
     ],
     changed: [
+      [
+        "Modes are earned, then bought",
+        "Like pools: playing 5 games of the mode before it puts a mode on sale, then it's yours for coins. Each group on New game has its own ladder: Runs start with Gauntlet (a Gauntlet counts whole runs), Group starts with The Cut, both after 5 Standard games. Daily puzzles are open to everyone. Every mode you had open keeps open.",
+      ],
       [
         "Every CPU level has its own style",
         "The seven CPU levels now draft like seven different GMs, and the level picker says how. The Rookie is Star-struck and overpays for the biggest names; the Pro is a Saver who sits on its money and pounces late; the Starter is a Bargain hunter; the All-Star goes Stars and scrubs; the All-NBA builds a Deep bench; the Hall of Famer is a Price driver who bids up early; the Legend is a Chameleon with no fixed plan. How well each plays is still its level (a Rookie misjudges players and bids sloppily, a Legend sees clearly and looks ahead), and each learned how to play its own style best in every mode by playing the others thousands of times. Its rating is what it earned doing it.",

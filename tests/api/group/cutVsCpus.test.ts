@@ -6,6 +6,7 @@
  * Runs against the local Supabase stack: real sign-in, real database, the
  * real route.
  */
+import { MODE_UNLOCK_GAMES } from "@/domain/progression/modeUnlocks";
 import { before, describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { CPU_TIER_IDS } from "@/domain/cpu/cpu";
@@ -103,10 +104,10 @@ describe("cut_vs_cpus", { concurrency: true }, () => {
 
   test("a player who hasn't opened The Cut is refused (403), saying how to open it, and no game is made", async () => {
     const player = await newSignedInPlayer();
-    await openModes(player.id, "playoff-run"); // the mode before it, open, isn't enough
+    await openModes(player.id, "playoff-run"); // another mode open isn't enough
     assert.deepEqual(await errorOf(await cutVsCpus({}, player)), {
       status: 403,
-      error: "The Cut is locked: play Playoff Run to unlock it, or buy it on your profile's Modes tab.",
+      error: `The Cut is locked: play ${MODE_UNLOCK_GAMES} Standard games, then unlock it in the Shop.`,
     });
     assert.deepEqual(await groupsHostedBy(player.id), []);
   });

@@ -6,7 +6,12 @@ import { test } from "node:test";
 import { MODE_UNLOCK_GAMES, modeItem, modeStatuses, openModeFor } from "@/domain/progression/modeUnlocks";
 
 const NONE = modeStatuses({ saved: {}, rated: {} }, []);
-const AFTER_STANDARD = modeStatuses({ saved: { cpu: MODE_UNLOCK_GAMES }, rated: {} }, []);
+/** Played their way to the first Heads up modes and bought them. */
+const AFTER_STANDARD = modeStatuses({ saved: { cpu: MODE_UNLOCK_GAMES }, rated: {} }, [
+  modeItem("blacktop"),
+  modeItem("mystery"),
+  modeItem("deficit"),
+]);
 
 // ── Happy ────────────────────────────────────────────────────────────
 
@@ -28,6 +33,11 @@ test("an owned mode partway up a branch is where the fall-back stops", () => {
 
 test("with only Standard open, any mode falls back to Standard", () => {
   assert.equal(openModeFor(NONE, "xfactor"), "standard");
+});
+
+test("on sale isn't open: five Standard games alone still play Standard", () => {
+  const played = modeStatuses({ saved: { cpu: MODE_UNLOCK_GAMES }, rated: {} }, []);
+  assert.equal(openModeFor(played, "blacktop"), "standard");
 });
 
 // ── Invalid input ────────────────────────────────────────────────────

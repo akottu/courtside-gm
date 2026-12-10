@@ -1,8 +1,8 @@
 /**
  * The Shop (/shop): every pool and mode a player can open, and where each
  * stands for them. A pool is opened in two steps: its condition (wins, or a
- * win with certain players) makes it for sale, then coins buy it. A mode
- * opens by playing the one before it, or with coins at any time
+ * win with certain players) makes it for sale, then coins buy it. A mode the
+ * same: games in the one before it put it on sale, then coins buy it
  * (src/domain/progression/modeUnlocks).
  */
 import { POOL_GROUPS } from "@/domain/players/poolGroups";
@@ -81,8 +81,8 @@ export interface Affordable {
 }
 
 /**
- * Everything the player could open now with `coins`: pools for sale and locked
- * modes whose price they have. Cheapest first; free pools (cost 0) aren't
+ * Everything the player could open now with `coins`: pools and locked modes on
+ * sale to them whose price they have. Cheapest first; free pools (cost 0) aren't
  * listed, since nothing stands between the player and them but a tap.
  */
 export function affordableUnlocks(coins: number, ready: ShopPool[], modes: ModeStatus[] | null): Affordable[] {
@@ -90,7 +90,7 @@ export function affordableUnlocks(coins: number, ready: ShopPool[], modes: ModeS
     .filter((p) => p.cost > 0 && p.cost <= coins)
     .map((p) => ({ kind: "pool", id: p.poolId, name: p.name, cost: p.cost }));
   const locked: Affordable[] = (modes ?? [])
-    .filter((m) => !m.unlocked && m.cost > 0 && m.cost <= coins)
+    .filter((m) => !m.unlocked && m.forSale && m.cost > 0 && m.cost <= coins)
     .map((m) => ({ kind: "mode", id: m.id, name: m.name, cost: m.cost }));
   return [...pools, ...locked].sort((a, b) => a.cost - b.cost || a.name.localeCompare(b.name));
 }

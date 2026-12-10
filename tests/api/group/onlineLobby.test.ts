@@ -16,6 +16,7 @@
  * for its player, is cancelled when the test ends, so no later test (here or
  * in another file) can see it.
  */
+import { MODE_UNLOCK_GAMES } from "@/domain/progression/modeUnlocks";
 import { afterEach, before, describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { ONLINE_GROUP_SIZE } from "@/domain/pvp/groupDraft";
@@ -209,7 +210,7 @@ describe("online_lobby", { concurrency: false }, () => {
     ]);
     assert.deepEqual(await errorOf(await lobby({ mode: "gauntlet", join: true }, player)), {
       status: 403,
-      error: "The Cut is locked: play Playoff Run to unlock it, or buy it on your profile's Modes tab.",
+      error: `The Cut is locked: play ${MODE_UNLOCK_GAMES} Standard games, then unlock it in the Shop.`,
     });
     assert.deepEqual(await groupsHostedBy(player.id), []);
     for (const l of full) assert.equal((await membersOf(l.id)).length, ONLINE_GROUP_SIZE);
