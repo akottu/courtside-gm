@@ -84,7 +84,8 @@ async function fetchGauntletStreaks(): Promise<ModeLeaderRow[]> {
   return withProfiles(top);
 }
 
-/** Playoff Run's board: titles, then finals, semis and runs (the board that's paid hourly). */
+/** Playoff Run's board: titles, then finals, semis and runs (the board that's paid hourly). Runs played only
+ *  break ties, so they aren't shown. */
 async function fetchPlayoffStandings(): Promise<ModeLeaderRow[]> {
   if (!supabase) return [];
   const { data: games, error } = await supabase
@@ -98,7 +99,7 @@ async function fetchPlayoffStandings(): Promise<ModeLeaderRow[]> {
     wins: r.wins,
     losses: r.losses,
     net_wins: r.wins - r.losses,
-    stats: r.rank.map((n) => ({ text: String(n), empty: n === 0 })),
+    stats: r.rank.slice(0, 3).map((n) => ({ text: String(n), empty: n === 0 })),
   }));
   return withProfiles(top);
 }

@@ -21,7 +21,6 @@ const STAT_COLUMNS: Record<string, { label: string; title: string }[]> = {
     { label: "🏆", title: "Championships" },
     { label: "Finals", title: "Finals appearances" },
     { label: "Semis", title: "Semifinal appearances" },
-    { label: "Runs", title: "Runs played" },
   ],
 };
 
@@ -64,13 +63,7 @@ export default function ModeStandings({ modeId }: { modeId: string }) {
         Standings · {STANDINGS_LABEL[mode.id] ?? "rating"}
       </p>
       {ratingFormatOf(mode.id) ? (
-        <PrizeLine
-          prizes={hourlyPrizes(ratingFormatOf(mode.id)!)}
-          per="hr"
-          when="every hour"
-          note={RATING_BOARD_RULE}
-          className="mb-2"
-        />
+        <PrizeLine prizes={hourlyPrizes(ratingFormatOf(mode.id)!)} per="hr" note={RATING_BOARD_RULE} className="mb-2" />
       ) : (
         <PrizeLine className="mb-2" />
       )}
