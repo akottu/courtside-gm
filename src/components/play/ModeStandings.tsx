@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import RowHeader from "@/components/ui/RowHeader";
+import GmLabel from "@/components/ui/GmLabel";
 import Avatar from "@/components/ui/Avatar";
 import Icon, { IconText } from "@/components/ui/Icon";
 import PrizeLine from "@/components/progression/PrizeLine";
@@ -92,16 +94,17 @@ export default function ModeStandings({ modeId }: { modeId: string }) {
               <li key={row.user_id}>
                 <Link
                   href={`/profile/${row.user_id}`}
-                  className={`flex items-center gap-2.5 rounded-lg border px-3 py-1.5 transition hover:border-brand-500/50 ${
+                  className={`relative flex items-center gap-2.5 overflow-hidden rounded-lg border px-3 py-1.5 transition hover:border-brand-500/50 ${
                     isMe ? "border-brand-500/40 bg-brand-500/5" : "border-neutral-800/60 bg-neutral-900/30"
                   }`}
                 >
-                  <span className="w-4 shrink-0 text-center font-mono text-3xs font-bold text-neutral-500">
+                  <RowHeader style={row.avatar_url} />
+                  <span className="relative w-4 shrink-0 text-center font-mono text-3xs font-bold text-neutral-500">
                     {i + 1}
                   </span>
-                  <Avatar name={row.display_name} url={row.avatar_url} size={22} />
-                  <span className="min-w-0 flex-1 truncate text-xs font-semibold text-white">
-                    {row.display_name}
+                  <Avatar name={row.display_name} url={row.avatar_url} size={22} className="relative" />
+                  <span className="relative flex min-w-0 flex-1 items-center text-xs font-semibold text-white">
+                    <GmLabel name={row.display_name} style={row.avatar_url} />
                     {isMe && <span className="ml-1 text-4xs font-bold uppercase text-brand-400">you</span>}
                   </span>
                   {row.stats ? (

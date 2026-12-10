@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import RowHeader from "@/components/ui/RowHeader";
+import GmLabel from "@/components/ui/GmLabel";
 import Link from "next/link";
 import Avatar from "@/components/ui/Avatar";
 import { useAuth } from "@/hooks/AuthContext";
@@ -22,15 +24,16 @@ function LeaderboardRow({ row, rank, isMe }: { row: LBRow; rank: number; isMe: b
     <li>
       <Link
         href={`/profile/${row.user_id}`}
-        className={`flex items-center gap-3 rounded-xl border px-3 py-2 transition hover:border-brand-500/50 ${
+        className={`relative flex items-center gap-3 overflow-hidden rounded-xl border px-3 py-2 transition hover:border-brand-500/50 ${
           isMe ? "border-brand-500/50 bg-brand-500/5" : "border-neutral-800 bg-neutral-900/40"
         }`}
       >
-        <span className="w-5 shrink-0 text-center font-mono text-xs font-bold text-neutral-500">{rank}</span>
-        <Avatar name={row.display_name} url={row.avatar_url} size={26} />
-        <span className="flex min-w-0 flex-1 flex-col text-left">
-          <span className="flex items-center gap-1.5">
-            <span className="text-sm font-semibold text-white">{row.display_name}</span>
+        <RowHeader style={row.avatar_url} />
+        <span className="relative w-5 shrink-0 text-center font-mono text-xs font-bold text-neutral-500">{rank}</span>
+        <Avatar name={row.display_name} url={row.avatar_url} size={26} className="relative" />
+        <span className="relative flex min-w-0 flex-1 flex-col text-left">
+          <span className="flex min-w-0 items-center gap-1.5">
+            <GmLabel name={row.display_name} style={row.avatar_url} className="text-sm font-semibold text-white" />
             {isMe && <span className="text-3xs font-bold uppercase text-brand-400">you</span>}
           </span>
           {row.gm_title && (

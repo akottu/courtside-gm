@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import RowHeader from "@/components/ui/RowHeader";
+import GmLabel from "@/components/ui/GmLabel";
 import Link from "next/link";
 import Avatar from "@/components/ui/Avatar";
 import { useFriends } from "@/hooks/useFriends";
@@ -97,17 +99,18 @@ export default function FriendsLeaderboard() {
           return (
             <div
               key={s.userId}
-              className={`flex items-center gap-3 rounded-xl border px-3 py-2 ${
+              className={`relative flex items-center gap-3 overflow-hidden rounded-xl border px-3 py-2 ${
                 isMe ? "border-brand-500/30 bg-brand-500/5" : "border-neutral-800 bg-neutral-900/50"
               }`}
             >
-              <span className="w-5 text-center text-xs font-bold text-neutral-500">{i + 1}</span>
+              <RowHeader style={s.avatarUrl} />
+              <span className="relative w-5 text-center text-xs font-bold text-neutral-500">{i + 1}</span>
               {isMe ? (
-                <span className="text-sm font-bold text-brand-400">You</span>
+                <span className="relative text-sm font-bold text-brand-400">You</span>
               ) : (
-                <Link href={`/profile/${s.userId}`} className="flex items-center gap-2 min-w-0">
+                <Link href={`/profile/${s.userId}`} className="relative flex min-w-0 items-center gap-2">
                   <Avatar name={s.displayName} url={s.avatarUrl} size={24} />
-                  <span className="truncate text-sm font-bold text-white">{s.displayName}</span>
+                  <GmLabel name={s.displayName} style={s.avatarUrl} className="text-sm font-bold text-white" />
                 </Link>
               )}
               <div className="ml-auto flex items-center gap-3 text-xs">

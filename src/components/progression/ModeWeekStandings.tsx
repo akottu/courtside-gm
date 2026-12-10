@@ -1,4 +1,6 @@
 import Link from "next/link";
+import RowHeader from "@/components/ui/RowHeader";
+import GmLabel from "@/components/ui/GmLabel";
 import Avatar from "@/components/ui/Avatar";
 import Coins from "@/components/ui/Coins";
 import { MODE_WEEK_PRIZES } from "@/domain/progression/coins";
@@ -56,18 +58,19 @@ export default function ModeWeekStandings({
 function Row({ row, rank, isMe }: { row: ModeWeekRow; rank: number; isMe: boolean }) {
   return (
     <li
-      className={`flex h-[54px] items-center gap-3 rounded-xl border px-3 ${
+      className={`relative flex h-[54px] items-center gap-3 overflow-hidden rounded-xl border px-3 ${
         isMe ? "border-brand-500/50 bg-brand-500/5" : "border-neutral-800 bg-neutral-900/40"
       }`}
     >
-      <span className="w-5 shrink-0 text-center font-mono text-xs font-bold text-neutral-500">{rank}</span>
-      <Avatar name={row.display_name} url={row.avatar_url} size={26} />
+      <RowHeader style={row.avatar_url} />
+      <span className="relative w-5 shrink-0 text-center font-mono text-xs font-bold text-neutral-500">{rank}</span>
+      <Avatar name={row.display_name} url={row.avatar_url} size={26} className="relative" />
       <Link
         href={`/profile/${row.user_id}`}
-        className="flex min-w-0 flex-1 flex-col text-left underline-offset-2 transition hover:underline"
+        className="relative flex min-w-0 flex-1 flex-col text-left underline-offset-2 transition hover:underline"
       >
         <span className="flex min-w-0 items-center gap-1.5">
-          <span className="truncate text-sm font-semibold text-white">{row.display_name}</span>
+          <GmLabel name={row.display_name} style={row.avatar_url} className="text-sm font-semibold text-white" />
           {isMe && <span className="text-3xs font-bold uppercase text-brand-400">you</span>}
         </span>
         {row.gm_title && (
