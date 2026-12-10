@@ -117,18 +117,16 @@ export default function DailyPoll() {
               onClick={() => void vote(i as 0 | 1)}
               aria-pressed={mine}
               disabled={voted}
+              // Your pick takes its mode's group color (its icon's), not one color for every mode.
               className={`relative min-h-10 overflow-hidden rounded-lg border px-2.5 py-1.5 text-left transition ${
-                mine
-                  ? "border-violet-400"
-                  : voted
-                    ? "border-neutral-800"
-                    : "border-neutral-800 hover:border-neutral-600"
+                mine ? "" : voted ? "border-neutral-800" : "border-neutral-800 hover:border-neutral-600"
               }`}
+              style={mine ? { borderColor: info.color } : undefined}
             >
               {voted && (
                 <span
-                  className={`absolute inset-y-0 left-0 ${mine ? "bg-violet-400/20" : "bg-neutral-800/60"}`}
-                  style={{ width: `${pct}%` }}
+                  className={`absolute inset-y-0 left-0 ${mine ? "" : "bg-neutral-800/60"}`}
+                  style={{ width: `${pct}%`, ...(mine ? { background: `${info.color}33` } : {}) }}
                   aria-hidden
                 />
               )}
