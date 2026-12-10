@@ -76,7 +76,9 @@ describe("sealed_vs_cpus", { concurrency: true }, () => {
     const pool = ((await groupRow(id)).state as { pool: { id: number }[] }).pool;
     const bids = pool.map((p) => ({ player_id: p.id, passed: false, amount: 1 }));
     assert.equal((await POST(post("/api/group", { op: "list", id, bids }, player))).status, 200);
-    const paid = groupPlaceCoins((await placesOf(id))[player.id] as number);
+    // Paid by place in the field (CPU seats count: they're GMs to beat).
+    const places = await placesOf(id);
+    const paid = groupPlaceCoins(places[player.id] as number, Object.keys(places).length);
     assert.equal(await coins(), before + paid);
     const { data: ledger } = await admin.from("coin_awards").select("source, ref, amount").eq("user_id", player.id);
     assert.deepEqual(ledger, [{ source: "group", ref: id, amount: paid }]);

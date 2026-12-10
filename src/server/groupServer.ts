@@ -4,7 +4,8 @@
  * group (ratings, places, coins, notifications). Service role only.
  */
 import "server-only";
-import { groupPlaceCoins } from "@/domain/progression/coins";
+import { groupPlaceCoins, tagTeamCoins } from "@/domain/progression/coins";
+import { GROUP_RATING_KEYS } from "@/domain/pvp/groupRatings";
 import { isUuid } from "@/domain/ids";
 import { HttpError } from "./apiServer";
 import { cpuSeatTier, CPU_TIER_IDS, isCpuSeatId, type CpuDifficulty, type CpuTier } from "@/domain/cpu/cpu";
@@ -263,10 +264,12 @@ export async function settleGroup(
   }
 
   for (const f of humans) {
-    // The same as any game: 100 for winning it (1st), 25 otherwise. Where you
-    // finish moves your rating; coins are the same whoever you played.
+    // By place, more the bigger the field (CPU seats are GMs to beat too); Tag
+    // Team pays each GM on a team. Coins are the same whoever you played.
     const shown = f.shownPlace ?? f.place;
-    const coins = f.coins ?? groupPlaceCoins(shown);
+    const coins =
+      f.coins ??
+      (opts.ratingKey === GROUP_RATING_KEYS.tag ? tagTeamCoins(shown === 1) : groupPlaceCoins(shown, finishers.length));
     // Awaited (a request's unawaited work can be cut off when it answers) and once per game (the ledger);
     // rewardGroup never throws, so a failed award can't stop the settle.
     if (f.played !== false && coins > 0) await rewardGroup(db, f.userId, match.id, coins);
