@@ -189,12 +189,16 @@ export const NAME_COLORS: Record<string, NameColor> = {
   DEVOTION: { label: "Devotion Pink", css: "#F472B6", cost: 500 },
   FROST: { label: "Frost Blue", css: "linear-gradient(90deg,#7DD3FC,#E0F2FE,#38BDF8)", gradient: true, cost: 500 },
   TOXIC: { label: "Toxic Green", css: "#4ADE80", cost: 500 },
+  MINT: { label: "Mint Fresh", css: "linear-gradient(90deg,#6EE7B7,#ECFDF5,#34D399)", gradient: true, cost: 500 },
+  SKY: { label: "Sky Blue", css: "#38BDF8", cost: 500 },
+  LEMON: { label: "Lemonade", css: "#FDE047", cost: 500 },
   // --- 750 ---
   HOTRED: { label: "Hot Hand", css: "#EF4444", cost: 750 },
   ROYAL: { label: "Royal Purple", css: "linear-gradient(90deg,#A855F7,#E9D5FF,#7C3AED)", gradient: true, cost: 750 },
   MIDNIGHT: { label: "Midnight", css: "linear-gradient(90deg,#1E3A5F,#60A5FA,#1E3A5F)", gradient: true, cost: 750 },
   SUNSET: { label: "Sunset", css: "linear-gradient(90deg,#F97316,#EC4899,#8B5CF6)", gradient: true, cost: 750 },
   BLAZE: { label: "Blaze", css: "linear-gradient(90deg,#EF4444,#F59E0B,#EF4444)", gradient: true, cost: 750 },
+  ROSE: { label: "Rose Gold", css: "linear-gradient(90deg,#FDA4AF,#FFF1F2,#E8B4B8)", gradient: true, cost: 750 },
   // --- 1000 ---
   GOLD: {
     label: "Championship gold",
@@ -202,10 +206,17 @@ export const NAME_COLORS: Record<string, NameColor> = {
     gradient: true,
     cost: 1000,
   },
+  ICE: { label: "Ice Cold", css: "linear-gradient(90deg,#E0F2FE,#FFFFFF,#7DD3FC)", gradient: true, cost: 1000 },
   // --- 2000 ---
   PRISM: {
     label: "Prism",
     css: "linear-gradient(90deg,#F87171,#FBBF24,#34D399,#60A5FA,#C084FC)",
+    gradient: true,
+    cost: 2000,
+  },
+  AURORA: {
+    label: "Aurora",
+    css: "linear-gradient(90deg,#34D399,#60A5FA,#A78BFA)",
     gradient: true,
     cost: 2000,
   },
@@ -268,10 +279,13 @@ export const RINGS: Record<string, Ring> = {
   coral: { label: "Coral", css: "linear-gradient(135deg,#FB7185,#FECDD3,#E11D48)", cost: 500 },
   mint: { label: "Mint", css: "linear-gradient(135deg,#6EE7B7,#D1FAE5,#10B981)", cost: 500 },
   slate: { label: "Slate", css: "linear-gradient(135deg,#475569,#94A3B8,#334155)", cost: 500 },
+  copper: { label: "Copper", css: "linear-gradient(135deg,#B45309,#FDBA74,#92400E)", cost: 500 },
   // --- 750 ---
   ice: { label: "Ice", css: "linear-gradient(135deg,#7DD3FC,#E0F2FE,#38BDF8)", cost: 750 },
   amber: { label: "Amber", css: "linear-gradient(135deg,#F59E0B,#FEF3C7,#D97706)", cost: 750 },
   lavender: { label: "Lavender", css: "linear-gradient(135deg,#A78BFA,#EDE9FE,#7C3AED)", cost: 750 },
+  jade: { label: "Jade", css: "linear-gradient(135deg,#047857,#6EE7B7,#064E3B)", cost: 750 },
+  lagoon: { label: "Lagoon", css: "linear-gradient(135deg,#0D9488,#99F6E4,#115E59)", cost: 750 },
   // --- 1000 ---
   gold: { label: "Gold", css: "linear-gradient(135deg,#D4A017,#FFE58A,#B8860B)", cost: 1000 },
   flame: { label: "Flame", css: "conic-gradient(#F97316,#FACC15,#EF4444,#F97316,#FDBA74,#F97316)", cost: 1000 },
@@ -279,6 +293,9 @@ export const RINGS: Record<string, Ring> = {
   sapphire: { label: "Sapphire", css: "linear-gradient(135deg,#1D4ED8,#93C5FD,#1E3A8A)", cost: 1000 },
   ocean: { label: "Ocean", css: "linear-gradient(135deg,#0369A1,#7DD3FC,#0C4A6E)", cost: 1000 },
   cherry: { label: "Cherry", css: "linear-gradient(135deg,#BE123C,#FDA4AF,#9F1239)", cost: 1000 },
+  ember: { label: "Ember", css: "conic-gradient(#7C2D12,#F97316,#FDE68A,#F97316,#7C2D12)", cost: 1000 },
+  sakura: { label: "Sakura", css: "linear-gradient(135deg,#F9A8D4,#FFF1F2,#DB2777)", cost: 1000 },
+  steel: { label: "Steel", css: "linear-gradient(135deg,#64748B,#E2E8F0,#334155)", cost: 1000 },
   // --- 1500 ---
   crown: { label: "Crown", css: "conic-gradient(#FACC15,#A855F7,#FACC15,#A855F7,#FACC15)", cost: 1500 },
   platinum: { label: "Platinum", css: "linear-gradient(135deg,#E5E7EB,#FFFFFF,#9CA3AF,#E5E7EB)", cost: 1500 },
@@ -292,6 +309,11 @@ export const RINGS: Record<string, Ring> = {
   black_ice: { label: "Black Ice", css: "linear-gradient(135deg,#0F172A,#38BDF8,#0F172A)", cost: 1500 },
   magma: { label: "Magma", css: "linear-gradient(135deg,#7F1D1D,#EF4444,#FCD34D)", cost: 1500 },
   spirit: { label: "Team Spirit", css: "conic-gradient(#552583,#FDB927,#007A33,#CE1141,#1D428A,#552583)", cost: 1500 },
+  venom: { label: "Venom", css: "conic-gradient(#14532D,#A3E635,#052E16,#A3E635,#14532D)", cost: 1500 },
+  royal: { label: "Royal", css: "linear-gradient(135deg,#1E3A8A,#FDE68A,#1E40AF)", cost: 1500 },
+  nova: { label: "Nova", css: "conic-gradient(#F0F9FF,#38BDF8,#6366F1,#F0F9FF)", cost: 1500 },
+  tidal: { label: "Tidal", css: "conic-gradient(#0C4A6E,#22D3EE,#E0F2FE,#22D3EE,#0C4A6E)", cost: 1500 },
+  honey: { label: "Honey", css: "linear-gradient(135deg,#CA8A04,#FEF08A,#A16207)", cost: 1500 },
   // --- 2000 ---
   diamond: { label: "Diamond", css: "conic-gradient(#A5F3FC,#E0E7FF,#F0ABFC,#A5F3FC,#BAE6FD,#A5F3FC)", cost: 2000 },
   emerald: { label: "Emerald", css: "linear-gradient(135deg,#059669,#34D399,#065F46)", cost: 2000 },
@@ -300,15 +322,21 @@ export const RINGS: Record<string, Ring> = {
   aurora: { label: "Aurora", css: "conic-gradient(#34D399,#60A5FA,#A78BFA,#34D399,#2DD4BF,#34D399)", cost: 2000 },
   blood_moon: { label: "Blood Moon", css: "conic-gradient(#450A0A,#DC2626,#FCA5A5,#DC2626,#450A0A)", cost: 2000 },
   prism: { label: "Prism", css: "conic-gradient(#EF4444,#FBBF24,#34D399,#60A5FA,#C084FC,#EF4444)", cost: 2000 },
+  storm: { label: "Storm", css: "conic-gradient(#1E293B,#94A3B8,#F8FAFC,#94A3B8,#1E293B)", cost: 2000 },
+  crimson: { label: "Crimson", css: "conic-gradient(#7F1D1D,#F87171,#FEE2E2,#F87171,#7F1D1D)", cost: 2000 },
   // --- 2500 ---
   void: { label: "Void", css: "conic-gradient(#0F172A,#6366F1,#0F172A,#8B5CF6,#0F172A)", cost: 2500 },
   galaxy: { label: "Galaxy", css: "conic-gradient(#312E81,#7C3AED,#EC4899,#F59E0B,#312E81)", cost: 2500 },
   opal: { label: "Opal", css: "conic-gradient(#FDE68A,#C4B5FD,#99F6E4,#FBCFE8,#FDE68A)", cost: 2500 },
   celestial: { label: "Celestial", css: "conic-gradient(#1E3A5F,#FDE68A,#1E3A5F,#E0E7FF,#1E3A5F)", cost: 2500 },
+  titan: { label: "Titan", css: "conic-gradient(#78350F,#FBBF24,#FFFBEB,#FBBF24,#78350F)", cost: 2500 },
+  nebula: { label: "Nebula", css: "conic-gradient(#4C1D95,#F472B6,#22D3EE,#4C1D95)", cost: 2500 },
   // --- 3000 ---
   rainbow: { label: "Rainbow", css: "conic-gradient(#EF4444,#F59E0B,#22C55E,#3B82F6,#A855F7,#EF4444)", cost: 3000 },
   hologram: { label: "Hologram", css: "conic-gradient(#F0ABFC,#67E8F9,#FDE047,#A3E635,#F0ABFC)", cost: 3000 },
   supernova: { label: "Supernova", css: "conic-gradient(#FEFCE8,#FDE047,#F97316,#EF4444,#FEFCE8)", cost: 3000 },
   phantom: { label: "Phantom", css: "conic-gradient(#111827,#6366F1,#EC4899,#111827,#818CF8,#111827)", cost: 3000 },
   eternal: { label: "Eternal", css: "conic-gradient(#FDE68A,#FFFFFF,#A5F3FC,#FFFFFF,#FDE68A)", cost: 3000 },
+  legacy: { label: "Legacy", css: "conic-gradient(#D4A017,#1F2937,#D4A017,#FFFFFF,#D4A017)", cost: 3000 },
+  apex: { label: "Apex", css: "conic-gradient(#0F172A,#F43F5E,#FBBF24,#0F172A)", cost: 3000 },
 };

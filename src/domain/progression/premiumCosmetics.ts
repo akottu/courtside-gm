@@ -489,6 +489,18 @@ export const COURTS: Record<string, Court> = {
     apron: { color: "#1C1917", text: "THE FINALS" },
     shimmer: true,
   },
+  usa: {
+    label: "Team USA",
+    cost: FIRST,
+    floor: "blonde",
+    paint: "#0A3161",
+    trim: "#B31942",
+    paintStyle: "stripes",
+    lines: W,
+    center: "#0A3161",
+    centerShape: "star",
+    apron: { color: "#B31942", text: "USA" },
+  },
   // Earned first, then bought.
   "heat-check": {
     label: "Heat Check",

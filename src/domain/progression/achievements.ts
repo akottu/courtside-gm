@@ -3731,6 +3731,41 @@ add(
   h2h((_x, t) => t.h2hPlayed >= 200),
 );
 
+// --- The bigger locker (Dec 2026): achievements that unlocked nothing now unlock the new rings and name colors.
+const LATER_REWARDS: [string, Reward, string][] = [
+  ["played-10", { kind: "color", id: "MINT" }, "Mint Fresh name color"],
+  ["won-5", { kind: "color", id: "SKY" }, "Sky Blue name color"],
+  ["h2h-win", { kind: "color", id: "LEMON" }, "Lemonade name color"],
+  ["group-win", { kind: "color", id: "ROSE" }, "Rose Gold name color"],
+  ["ch-weeks-4", { kind: "color", id: "ICE" }, "Ice Cold name color"],
+  ["play-all-pools", { kind: "color", id: "AURORA" }, "Aurora name color"],
+  ["played-25", { kind: "ring", id: "copper" }, "copper ring"],
+  ["won-25", { kind: "ring", id: "jade" }, "jade ring"],
+  ["played-50", { kind: "ring", id: "lagoon" }, "lagoon ring"],
+  ["streak-5", { kind: "ring", id: "ember" }, "ember ring"],
+  ["played-100", { kind: "ring", id: "sakura" }, "sakura ring"],
+  ["h2h-win-10", { kind: "ring", id: "steel" }, "steel ring"],
+  ["upset-10", { kind: "ring", id: "venom" }, "venom ring"],
+  ["team-92", { kind: "ring", id: "royal" }, "royal ring"],
+  ["score-150", { kind: "ring", id: "nova" }, "nova ring"],
+  ["group-win-3-total", { kind: "ring", id: "tidal" }, "tidal ring"],
+  ["ch-weeks-10", { kind: "ring", id: "honey" }, "honey ring"],
+  ["played-250", { kind: "ring", id: "storm" }, "storm ring"],
+  ["h2h-win-25", { kind: "ring", id: "crimson" }, "crimson ring"],
+  ["streak-25", { kind: "ring", id: "titan" }, "titan ring"],
+  ["giant-killer-25", { kind: "ring", id: "nebula" }, "nebula ring"],
+  ["played-500", { kind: "ring", id: "legacy" }, "legacy ring"],
+  ["h2h-win-50", { kind: "ring", id: "apex" }, "apex ring"],
+];
+for (const [id, reward, label] of LATER_REWARDS) {
+  const a = A.find((x) => x.id === id);
+  // An achievement that already has a reward keeps it (tests/config/achievements checks every one landed).
+  if (a && !a.reward) {
+    a.reward = reward;
+    a.description = `${a.description} Unlocks the ${label}.`;
+  }
+}
+
 export const ACHIEVEMENTS: AchievementInfo[] = A.map(({ test: _test, ...info }) => {
   void _test;
   return info;
