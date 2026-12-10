@@ -7,6 +7,8 @@ import { trackShare } from "@/data/track";
 import { useCopyToClipboard } from "@/hooks/useCopyToClipboard";
 import { useHigherLower } from "@/hooks/useHigherLower";
 import { shareLine } from "@/domain/modes/higherLower";
+import PuzzleClock from "./PuzzleClock";
+import { usePuzzleTimer } from "@/hooks/usePuzzleTimer";
 import HlPlayerCard from "./HlPlayerCard";
 import { usePuzzleStart } from "@/hooks/usePuzzleDayBoard";
 import PuzzleActions from "./PuzzleActions";
@@ -22,7 +24,8 @@ const btn =
 /** Higher or Lower: the shown player and the next, two buttons, a streak. */
 export default function HigherLowerBoard({ daily }: { daily: boolean }) {
   const hl = useHigherLower(daily);
-  usePuzzleStart("higher-lower", daily);
+  const startedAt = usePuzzleStart("higher-lower", daily);
+  const seconds = usePuzzleTimer(startedAt, hl.phase === "over");
   const { copy, copied, failed } = useCopyToClipboard();
 
   useEffect(() => {
@@ -71,6 +74,7 @@ export default function HigherLowerBoard({ daily }: { daily: boolean }) {
         <p className="text-sm text-neutral-300">
           Streak <span className="text-2xl font-black tabular-nums text-white">{hl.streak}</span>
         </p>
+        <PuzzleClock seconds={seconds} done={over} />
         <p className="text-sm text-neutral-400">
           Best <span className="font-bold tabular-nums text-white">{Math.max(hl.best, hl.board?.best ?? 0)}</span>
         </p>

@@ -1,4 +1,6 @@
 import type { IconName } from "@/components/ui/iconPaths";
+import { iconForEmoji } from "@/components/ui/emojiIcons";
+import { MODE_CATALOG } from "@/domain/modes/catalog";
 import {
   ALT_MODE_COLOR,
   GROUP_MODE_COLOR,
@@ -44,5 +46,16 @@ export const MODE_INFO: Record<string, { name: string; icon: IconName; color: st
   "beat-the-number": { name: "Power Golf", icon: "golf_course", color: PUZZLE_MODE_COLOR },
   "rescue-job": { name: "Rescue Job", icon: "medical_services", color: PUZZLE_MODE_COLOR },
 };
+
+// A mode on New game shows the same icon everywhere: its catalog emoji's
+// (src/components/ui/emojiIcons); a catalog mode missing above gets its
+// catalog name and color too. The icons above stand for modes no longer
+// listed (Story Mode, You Cut I Choose, Franchise Tag).
+for (const m of MODE_CATALOG) {
+  const id = m.id === "group-gauntlet" ? "cut" : m.id;
+  const icon = iconForEmoji(m.emoji);
+  if (!icon) continue;
+  MODE_INFO[id] = MODE_INFO[id] ? { ...MODE_INFO[id], icon } : { name: m.name, icon, color: m.color };
+}
 
 export const modeInfo = (id: string | null | undefined) => MODE_INFO[id ?? "standard"] ?? MODE_INFO.standard;

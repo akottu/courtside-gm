@@ -90,7 +90,7 @@ function PickAuctionInner() {
         draft={draft}
         categoryName={
           <>
-            <IconText text="☝️ Pick Auction · " />
+            <IconText text="👆 Pick Auction · " />
             <PoolLabel id={draft.category} />
           </>
         }

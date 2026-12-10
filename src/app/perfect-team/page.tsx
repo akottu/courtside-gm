@@ -1,5 +1,7 @@
 "use client";
 
+import PuzzleClock from "@/components/modes/PuzzleClock";
+import { usePuzzleTimer } from "@/hooks/usePuzzleTimer";
 import PuzzleActions from "@/components/modes/PuzzleActions";
 import GameInfoButtons from "@/components/play/GameInfoButtons";
 import { Suspense, useEffect, useMemo, useState } from "react";
@@ -58,7 +60,9 @@ function PerfectTeamInner() {
     return parsePuzzleId(id, pools, today) ?? parsePuzzleId(dailyPuzzleId(today), pools, today)!;
   }, [params, pools, today]);
   const priced = useMemo(() => puzzlePlayers(ref), [ref]);
-  usePuzzleStart("perfect-team", ref.daily);
+  const startedAt = usePuzzleStart("perfect-team", ref.daily);
+  const [lockedIn, setLockedIn] = useState(false);
+  const seconds = usePuzzleTimer(startedAt, lockedIn);
   // Today's puzzle already played (this browser, or the account on another device): open on its recap.
   const cacheKey = `perfect:${ref.id}`;
   const mine = useMyPuzzleTry("perfect-team", ref.daily);
@@ -96,9 +100,13 @@ function PerfectTeamInner() {
       <main className="mx-auto flex max-w-4xl flex-col gap-5 px-4 py-6">
         <GameInfoButtons mode="perfect-team" poolId={ref.category} className="-mb-3" />
         <div className="flex flex-col gap-1">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-violet-300">
-            {ref.daily ? "Today's puzzle" : "Rated puzzle"}
-          </p>
+          <div className="flex items-center justify-between gap-3">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-violet-300">
+              {ref.daily ? "Today's puzzle" : "Rated puzzle"}
+            </p>
+            {/* Not over a try reopened on its recap: its time is on the board. */}
+            {!restored && <PuzzleClock seconds={seconds} done={lockedIn} />}
+          </div>
           <h1 className="text-2xl font-extrabold text-white">
             Perfect Team · <PoolLabel id={ref.category} />
           </h1>
@@ -115,6 +123,7 @@ function PerfectTeamInner() {
           category={ref.category}
           onLockIn={({ picks, percent }) => {
             if (ref.daily && round === 0) {
+              setLockedIn(true);
               recordDay(percent === 100 ? "Perfect!" : `${percent}% of perfect`);
               writeCached(cacheKey, picks);
             }

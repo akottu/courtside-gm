@@ -51,10 +51,15 @@ export function useRescueJob(practiceId: string | null) {
   const { draft, setDraft, bid, pass, place } = useModeDraft(null, steps);
   const cacheKey = `rescue:${id}`;
 
+  // Opened on a try already played (this browser or another device), not played here.
+  const [reopened, setReopened] = useState(false);
+
   // A fresh draft, or today's finished one if this browser played it already.
   useEffect(() => {
     const saved = daily ? readCached<RescueMove[]>(cacheKey) : null;
-    setDraft((saved && rescueReplay(puzzle, saved)) || puzzle.start);
+    const replayed = saved && rescueReplay(puzzle, saved);
+    setReopened(Boolean(replayed));
+    setDraft(replayed || puzzle.start);
   }, [puzzle, daily, cacheKey, setDraft]);
 
   const done = draft?.phase === "done";
@@ -82,6 +87,7 @@ export function useRescueJob(practiceId: string | null) {
     if (!replayed) return;
     sentFor.current = id;
     writeCached(cacheKey, mine.moves);
+    setReopened(true);
     setDraft(replayed);
   }, [mine, daily, cacheKey, puzzle, id, setDraft]);
 
@@ -112,6 +118,7 @@ export function useRescueJob(practiceId: string | null) {
   }, [daily, done, draft, id, cacheKey, user, day, series, recordDay]);
 
   return {
+    reopened,
     puzzle,
     daily,
     day,

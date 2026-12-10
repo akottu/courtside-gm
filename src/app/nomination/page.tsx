@@ -87,7 +87,7 @@ function NominationInner() {
         draft={draft}
         categoryName={
           <>
-            <IconText text="🎯 Nomination · " />
+            <IconText text="🗣️ Nomination · " />
             <PoolLabel id={draft.category} />
           </>
         }

@@ -58,9 +58,17 @@ test("a signed-in player's first try with the best five shows a perfect team and
   const jp = await signedInPage(browser());
   const me = playerId(jp);
   await jp.page.goto(pageFor(pz));
+  // Today's puzzle is timed (the day board breaks ties by time): the clock counts as you play.
+  const clock = jp.page.getByRole("timer");
+  await clock.waitFor();
+  assert.match((await clock.textContent()) ?? "", /^\d+:\d\d$/);
   await lockIn(jp, pz, pz.best);
 
   await jp.page.getByText("Perfect team!").waitFor();
+  // ...and stops at the lock-in.
+  const stopped = await clock.textContent();
+  await jp.page.waitForTimeout(2_100);
+  assert.equal(await clock.textContent(), stopped, "the clock kept running after the lock-in");
   const change = puzzleRatingChange(RATING_START, pz.start, 1, kFor(0));
   await jp.page
     .getByText(`Win against a puzzle rated ${pz.start}. Your puzzle rating: ${RATING_START + change} (+${change})`)
@@ -90,6 +98,7 @@ test("after a try, Next puzzle opens a rated pool puzzle the server picked, whos
   assert.ok(ref && !ref.daily, `a pool puzzle: ${id}`);
   await jp.page.getByText("Rated puzzle", { exact: true }).waitFor();
   await boardShows(jp, ref, id);
+  assert.equal(await jp.page.getByRole("timer").count(), 0, "a pool puzzle isn't timed");
   assert.notEqual((await puzzleState(null, id)).puzzle, null, "the offered puzzle has a stored rating");
   assertNoPageErrors(jp, "next puzzle");
   await jp.context.close();

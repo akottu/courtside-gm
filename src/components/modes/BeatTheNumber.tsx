@@ -1,5 +1,7 @@
 "use client";
 
+import PuzzleClock from "./PuzzleClock";
+import { usePuzzleTimer } from "@/hooks/usePuzzleTimer";
 import GameInfoButtons from "@/components/play/GameInfoButtons";
 import PuzzleActions from "./PuzzleActions";
 import PuzzleStandings from "./PuzzleStandings";
@@ -23,7 +25,8 @@ export default function BeatTheNumber() {
   const g = useBeatTheNumber(params.get("p"));
   const { copy, copied, failed } = useCopyToClipboard();
   const { puzzle, result } = g;
-  usePuzzleStart("beat-the-number", g.daily);
+  const startedAt = usePuzzleStart("beat-the-number", g.daily);
+  const seconds = usePuzzleTimer(startedAt, !!result);
   const bestTeam = puzzle.bestPicks.map((p) => p.player.name).join(", ");
   const bestLine =
     puzzle.best === puzzle.par
@@ -35,9 +38,12 @@ export default function BeatTheNumber() {
     <div className="flex flex-col gap-5">
       <GameInfoButtons mode="beat-the-number" poolId={puzzle.pool} className="-mb-3" />
       <div className="flex flex-col gap-1">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-violet-300">
-          {g.daily ? "Today's puzzle" : "Practice puzzle"}
-        </p>
+        <div className="flex items-center justify-between gap-3">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-violet-300">
+            {g.daily ? "Today's puzzle" : "Practice puzzle"}
+          </p>
+          {!g.reopened && <PuzzleClock seconds={seconds} done={!!result} />}
+        </div>
         <h1 className="text-2xl font-extrabold text-white">
           Power Golf · <PoolLabel id={puzzle.pool} />
         </h1>
