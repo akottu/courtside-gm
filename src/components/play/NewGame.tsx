@@ -312,7 +312,7 @@ export default function NewGame() {
                 : needsSignIn
                   ? "Sign in to play"
                   : puzzleDone
-                    ? "See today's puzzle"
+                    ? "See today's"
                     : cta}
           </button>
         </div>
