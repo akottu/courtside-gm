@@ -100,6 +100,35 @@ export function placeOnBoard(
   return { place: ahead + 1, gamesNeeded: 0, inactive: false };
 }
 
+/**
+ * A player's place on each mode's rating board (New game's "1953 (1st)"),
+ * by rating format: `mine` are their ratings, `all` everyone's in those
+ * formats. Null where they aren't on the board yet (too few games, or none
+ * lately).
+ */
+export function placesOnBoards(
+  mine: RatingStanding[],
+  all: RatingStanding[],
+  now: Date,
+): Record<string, number | null> {
+  const places: Record<string, number | null> = {};
+  for (const m of mine) {
+    places[m.format] = placeOnBoard(
+      m,
+      all.filter((r) => r.format === m.format && r.rating >= m.rating),
+      now,
+    ).place;
+  }
+  return places;
+}
+
+/** A place as a short ordinal: 1st, 2nd, 3rd, 4th, 11th, 21st, 112th. */
+export function ordinal(n: number): string {
+  const tens = n % 100;
+  const suffix = tens >= 11 && tens <= 13 ? "th" : (["th", "st", "nd", "rd"][n % 10] ?? "th");
+  return `${n}${suffix}`;
+}
+
 /** The hour being paid, in UTC ("2026-12-01T06"). */
 export const payHour = (now: Date) => now.toISOString().slice(0, 13);
 

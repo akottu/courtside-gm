@@ -35,6 +35,7 @@ import NewGameModeList from "./NewGameModeList";
 import OnlineSettings from "./OnlineSettings";
 import ModeRatingLine from "./ModeRatingLine";
 import ModeTileRating from "./ModeTileRating";
+import { useModePlaces } from "@/hooks/useModePlaces";
 import { OPPONENT_TONE } from "./opponentTone";
 import OpenGames from "./OpenGames";
 import ShopLink from "@/components/shop/ShopLink";
@@ -80,6 +81,7 @@ export default function NewGame() {
   const [startError, setStartError] = useState<string | null>(null);
   // One rating per mode, moved the same by every game of it: shown whoever you play.
   const ratings = useModeRatings(user?.id ?? null);
+  const places = useModePlaces(user?.id ?? null);
   const tone = OPPONENT_TONE[opponent].text;
 
   const modes = modesFor(opponent);
@@ -201,7 +203,7 @@ export default function NewGame() {
               aside={(m) => (
                 <>
                   {opponent === "solo" && puzzleDays[m.id] && <PuzzleDoneMark />}
-                  {ratings && <ModeTileRating ratings={ratings} modeId={m.id} tone={tone} />}
+                  {ratings && <ModeTileRating ratings={ratings} places={places} modeId={m.id} tone={tone} />}
                 </>
               )}
             />
