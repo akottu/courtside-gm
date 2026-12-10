@@ -16,7 +16,7 @@ export default function PrizeLine({
 }: {
   /** Coins by place, 1st first; or named prizes ({ label, coins }). */
   prizes?: readonly number[] | readonly { label: string; coins: number }[];
-  /** Coins an hour: each place says "/hr", and there's no "Coins …:" label. */
+  /** Coins an hour: one line, "an hour" at its end, and no "Coins …:" label. */
   per?: "hr";
   /** When it's paid ("at midnight ET"). */
   when?: string;
@@ -34,18 +34,21 @@ export default function PrizeLine({
   }
   return (
     <div className={`flex flex-col gap-0.5 ${className}`}>
-      <p className={`flex flex-wrap items-center gap-y-1 text-xs text-neutral-400 ${per ? "gap-x-2" : "gap-x-2.5"}`}>
-        {/* Coins an hour say when on each place ("/hr"), so they need no label. */}
+      <p
+        className={`flex items-center text-neutral-400 ${per ? "flex-nowrap justify-between gap-x-1 text-2xs" : "flex-wrap gap-x-2.5 gap-y-1 text-xs"}`}
+      >
+        {/* Coins an hour: no label, "an hour" once at the end, all on one line. */}
         {!per && <span className="font-semibold text-neutral-300">Coins{when ? ` ${when}` : ""}:</span>}
         {prizes.map((p, i) => {
           const label = typeof p === "number" ? ORDINALS[i] : p.label;
           const coins = typeof p === "number" ? p : p.coins;
           return (
-            <span key={label} className="inline-flex items-center gap-1 whitespace-nowrap">
-              {label} <Coins amount={coins} per={per} />
+            <span key={label} className={`inline-flex items-center whitespace-nowrap ${per ? "gap-0.5" : "gap-1"}`}>
+              {label} <Coins amount={coins} />
             </span>
           );
         })}
+        {per === "hr" && <span className="whitespace-nowrap">an hour</span>}
       </p>
       {note && <p className="text-2xs text-neutral-500">{note}</p>}
     </div>
