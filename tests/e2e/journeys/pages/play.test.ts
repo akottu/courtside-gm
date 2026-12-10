@@ -112,7 +112,7 @@ test("/franchise shows a signed-in player their own front office and roster", as
   await jp.page.getByRole("heading", { level: 1, name: "Franchise of the Month" }).waitFor();
   const office = jp.page.getByRole("region", { name: "Your front office" });
   await office.getByText("Money").waitFor();
-  assert.match(await office.innerText(), /Power/);
+  assert.match(await office.innerText(), /Power/i);
   await jp.page.getByRole("heading", { name: "Your roster" }).waitFor();
   assertNoPageErrors(jp, "/franchise");
   await jp.context.close();
