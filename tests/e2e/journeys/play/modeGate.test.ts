@@ -15,7 +15,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { FAMILY_POOLS } from "@/domain/players/families";
-import { MODE_UNLOCK_GAMES, modeItem, modeUnlock } from "@/domain/progression/modeUnlocks";
+import { MODE_UNLOCK_GAMES, modeItem, modeUnlock, playsWord } from "@/domain/progression/modeUnlocks";
 import { appUrl, assertNoPageErrors, signedInPage, useBrowser, type JourneyPage } from "../../../helpers/journey";
 import { playerId, savedGameOf, setProfile, textOf, visitorOn } from "../../../helpers/journeyPages";
 import { useLocalStack, uniqueTag } from "../../../helpers/localSupabase";
@@ -194,7 +194,12 @@ for (const { path, id } of GATED) {
     await jp.page.goto(appUrl(path));
     const text = await gateText(jp);
     await jp.page.getByRole("heading", { level: 1, name: m.name, exact: true }).waitFor();
-    assert.match(text, new RegExp(`Play ${after.name} to unlock ${m.name}`));
+    assert.match(
+      text,
+      new RegExp(
+        `play ${MODE_UNLOCK_GAMES} ${after.name} ${playsWord(after.id, MODE_UNLOCK_GAMES)} to put ${m.name} on sale`,
+      ),
+    );
     assert.match(text, new RegExp(`: 0 of ${MODE_UNLOCK_GAMES}`));
     assertNoPageErrors(jp, `${path} gate`);
     await jp.context.close();

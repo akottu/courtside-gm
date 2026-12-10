@@ -4,14 +4,9 @@ import Link from "next/link";
 import Icon, { EmojiIcon } from "@/components/ui/Icon";
 import { KIND_ORDER, MODE_CATALOG } from "@/domain/modes/catalog";
 import { useModeStatuses } from "@/hooks/useModeStatuses";
-import { MODE_UNLOCK_GAMES, type ModeStatus } from "@/domain/progression/modeUnlocks";
+import { MODE_UNLOCK_GAMES, playsWord } from "@/domain/progression/modeUnlocks";
 import { MODE_HREF } from "./modeLinks";
 import ModeUnlockActions from "./ModeUnlockActions";
-
-const VIA: Record<NonNullable<ModeStatus["via"]>, string> = {
-  free: "Open from the start",
-  owned: "Yours",
-};
 
 /**
  * The Shop's (and the profile's) Modes tab: every mode, in the order New game
@@ -74,10 +69,10 @@ export default function ModesTab() {
                             {!m
                               ? "Always open"
                               : m.unlocked
-                                ? `${VIA[m.via!]} · ${m.played} game${m.played === 1 ? "" : "s"} played`
+                                ? `${m.played} ${playsWord(c.id, m.played)} played`
                                 : m.forSale
                                   ? "On sale"
-                                  : `Goes on sale after ${MODE_UNLOCK_GAMES} ${m.afterName} games`}
+                                  : `Goes on sale after ${MODE_UNLOCK_GAMES} ${m.afterName} ${playsWord(m.after, MODE_UNLOCK_GAMES)}`}
                           </p>
                         </div>
                       </div>

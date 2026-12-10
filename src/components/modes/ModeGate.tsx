@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import CenteredMessage from "@/components/ui/CenteredMessage";
 import { useModeStatuses } from "@/hooks/useModeStatuses";
 import { openModeWeek } from "@/domain/progression/modeOfTheWeek";
-import { MODE_UNLOCK_GAMES, poolOpensMode } from "@/domain/progression/modeUnlocks";
+import { MODE_UNLOCK_GAMES, playsWord, poolOpensMode } from "@/domain/progression/modeUnlocks";
 import ModeUnlockActions from "./ModeUnlockActions";
 
 /**
@@ -49,7 +49,7 @@ function ModeGateInner({
     >
       {status.forSale
         ? `${status.name} is on sale to you: unlock it with coins.`
-        : `Every mode opens from the one before it: play ${MODE_UNLOCK_GAMES} ${status.afterName} games to put ${status.name} on sale, then unlock it with coins.`}
+        : `Every mode opens from the one before it: play ${MODE_UNLOCK_GAMES} ${status.afterName} ${playsWord(status.after, MODE_UNLOCK_GAMES)} to put ${status.name} on sale, then unlock it with coins.`}
     </CenteredMessage>
   );
 }

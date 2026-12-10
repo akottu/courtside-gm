@@ -126,6 +126,10 @@ export const modeUnlock = (id: string) => BY_ID.get(id);
 export function poolOpensMode(mode: string, category: string | null): boolean {
   return mode === "package-deal" && category !== null && FAMILY_POOLS.has(category);
 }
+/** What a mode's plays are called: a Gauntlet's are runs, every other mode's games ("5 Gauntlet runs"). */
+export const playsWord = (id: string | null, n: number) =>
+  id === "gauntlet" ? (n === 1 ? "run" : "runs") : n === 1 ? "game" : "games";
+
 /** The purchased_cosmetics item for owning a mode. */
 export const modeItem = (id: string) => `mode:${id}`;
 
@@ -198,7 +202,7 @@ function legacyPlaysIn(plays: ModePlays, id: string): number {
  * keep the modes they'd opened by play by then (modesOpenedByPlayBefore);
  * accounts made after it start under the new rules.
  */
-export const MODES_COST_COINS_FROM = "2026-12-10T08:00:00Z";
+export const MODES_COST_COINS_FROM = "2026-12-10T06:00:00Z";
 
 /** The modes a player had opened by play under the rules before December 10, 2026, to keep open for them. */
 export function modesOpenedByPlayBefore(plays: ModePlays): string[] {

@@ -5,7 +5,7 @@ import { useState } from "react";
 import Coins from "@/components/ui/Coins";
 import Icon from "@/components/ui/Icon";
 import { useCoins } from "@/hooks/useCoins";
-import { MODE_UNLOCK_GAMES, type ModeStatus } from "@/domain/progression/modeUnlocks";
+import { MODE_UNLOCK_GAMES, playsWord, type ModeStatus } from "@/domain/progression/modeUnlocks";
 import { MODE_HREF } from "./modeLinks";
 
 /**
@@ -26,6 +26,7 @@ export default function ModeUnlockActions({
   const [error, setError] = useState<string | null>(null);
   const short = coins < status.cost;
   const toGo = MODE_UNLOCK_GAMES - status.progress;
+  const word = (n: number) => playsWord(status.after, n);
 
   async function onBuy() {
     setBusy(true);
@@ -40,8 +41,8 @@ export default function ModeUnlockActions({
         <p className="text-xs text-neutral-400">
           <Icon name="lock" className="mr-1 align-[-2px] text-[14px]" />
           {status.forSale
-            ? `On sale: you've played ${MODE_UNLOCK_GAMES} ${status.afterName} games`
-            : `Play ${MODE_UNLOCK_GAMES} ${status.afterName} games to put it on sale: ${status.progress} of ${MODE_UNLOCK_GAMES}`}
+            ? `On sale: you've played ${MODE_UNLOCK_GAMES} ${status.afterName} ${word(MODE_UNLOCK_GAMES)}`
+            : `Play ${MODE_UNLOCK_GAMES} ${status.afterName} ${word(MODE_UNLOCK_GAMES)} to put it on sale: ${status.progress} of ${MODE_UNLOCK_GAMES}`}
         </p>
         <div
           className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-neutral-800"
@@ -49,7 +50,7 @@ export default function ModeUnlockActions({
           aria-valuemin={0}
           aria-valuemax={MODE_UNLOCK_GAMES}
           aria-valuenow={status.progress}
-          aria-label={`${status.afterName} games played toward ${status.name}`}
+          aria-label={`${status.afterName} ${word(2)} played toward ${status.name}`}
         >
           <div
             className="h-full rounded-full bg-brand-500"
@@ -72,7 +73,7 @@ export default function ModeUnlockActions({
           disabled={busy || short || !status.forSale}
           title={
             !status.forSale
-              ? `Play ${toGo} more ${status.afterName} game${toGo === 1 ? "" : "s"} first`
+              ? `Play ${toGo} more ${status.afterName} ${word(toGo)} first`
               : short
                 ? `You have ${coins.toLocaleString()} coins`
                 : undefined
@@ -84,8 +85,7 @@ export default function ModeUnlockActions({
       </div>
       {!status.forSale && !error && (
         <p className="text-2xs text-neutral-500">
-          {toGo} more {status.afterName} game{toGo === 1 ? "" : "s"}, then it&rsquo;s yours for{" "}
-          {status.cost.toLocaleString()} coins.
+          {toGo} more {status.afterName} {word(toGo)}, then it&rsquo;s yours for {status.cost.toLocaleString()} coins.
         </p>
       )}
       {status.forSale && short && !error && (

@@ -6,7 +6,7 @@ Every action a player or the server can take, read from the code, and the tests 
 - **Tests** (generated): the test files that import the rule, reach the route and name the op, visit the page, or name the database function or table. Guard tests (`api/guards/`) cover every route's refusal of callers without credentials.
 - **Happy / Sad / Invalid** (written by people): `yes` when a test in the Tests column checks that path, `missing`, or `n/a: <reason>` when the path can't happen. **Notes** (written by people): anything a reader needs, e.g. “only reached through X”.
 
-**875 actions: 855 have all three paths, 20 are missing at least one, 0 are unreviewed.**
+**876 actions: 856 have all three paths, 20 are missing at least one, 0 are unreviewed.**
 
 ## API /api/account/admin
 
@@ -809,6 +809,7 @@ Every action a player or the server can take, read from the code, and the tests 
 | `progression/modeUnlocks.ts modeUnlock` | [api/purchase/buyMode.test.ts](api/purchase/buyMode.test.ts), [e2e/journeys/play/modeGate.test.ts](e2e/journeys/play/modeGate.test.ts), [unit/progression/modeUnlock.test.ts](unit/progression/modeUnlock.test.ts), [unit/progression/playsIn.test.ts](unit/progression/playsIn.test.ts) | yes | yes | yes | unit/progression/modeUnlock: every ladder mode found by its id; The Cut by group-gauntlet, apart from Gauntlet. Sad: Perfect Team / Higher or Lower not found. Invalid: other case, spaces, page path x-factor, empty, object keys (constructor, __proto__, toString) not found. |
 | `progression/modeUnlocks.ts openModeFor` | [unit/progression/openModeFor.test.ts](unit/progression/openModeFor.test.ts) | yes | yes | yes | unit/progression/openModeFor: open mode as asked, closed falls back down its branch, owned mode stops the fall-back; sad: only Standard open -> standard; invalid: off-ladder mode played as asked. |
 | `progression/modeUnlocks.ts playsIn` | [unit/progression/playsIn.test.ts](unit/progression/playsIn.test.ts) | yes | yes | yes | unit/progression/playsIn: Standard counts saved 'cpu' games and rated 'standard'; the larger of CPU and rated, not the sum. Sad: nothing played is 0; other modes' games (and a 'standard' saved key) don't count; The Cut has nothing to count. Invalid: no mode (undefined) is 0. |
+| `progression/modeUnlocks.ts playsWord` | [e2e/journeys/play/modeGate.test.ts](e2e/journeys/play/modeGate.test.ts), [unit/progression/playsIn.test.ts](unit/progression/playsIn.test.ts) | yes | n/a: a fixed word per mode | yes | Gauntlet runs, other modes games; null (no mode before) is games. |
 | `progression/modeUnlocks.ts poolOpensMode` | [unit/progression/poolOpensMode.test.ts](unit/progression/poolOpensMode.test.ts) | yes | yes | yes | unit/progression/poolOpensMode: every family pool opens Package Deal; sad: other pools don't, a family pool opens no other mode; invalid: null, empty and built-in names open nothing. |
 | `progression/parseGmTitle.ts parseGmTitle` | [unit/progression/gmTitle.test.ts](unit/progression/gmTitle.test.ts) | yes | yes | yes |  |
 | `progression/poolUnlocks.ts checkPoolUnlocks` | [api/pools/sync.test.ts](api/pools/sync.test.ts), [unit/progression/rosterPoolUnlocks.test.ts](unit/progression/rosterPoolUnlocks.test.ts) | yes | yes | yes | An empty or all-unknown roster unlocks nothing. todo test: wings checks SF only. |

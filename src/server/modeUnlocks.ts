@@ -8,6 +8,7 @@ import {
   modesPlayedBefore,
   modeStatuses,
   modeUnlock,
+  playsWord,
   type ModePlays,
   type ModeStatus,
 } from "@/domain/progression/modeUnlocks";
@@ -79,7 +80,7 @@ export async function requireModeOpen(db: SupabaseClient, userId: string, modeId
       403,
       s.forSale
         ? `${m.name} is locked: unlock it with coins in the Shop.`
-        : `${m.name} is locked: play ${MODE_UNLOCK_GAMES} ${s.afterName} games, then unlock it in the Shop.`,
+        : `${m.name} is locked: play ${MODE_UNLOCK_GAMES} ${s.afterName} ${playsWord(m.after, MODE_UNLOCK_GAMES)}, then unlock it in the Shop.`,
     );
   }
 }
