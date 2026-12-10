@@ -93,9 +93,26 @@ test("one AI game: a 1 seed is a heavy favourite over a 16, an 8 a modest one ov
   assert.ok(Math.abs(aiGameOdds(stub(1), stub(1)) - 0.5) < 1e-9);
 });
 
-test("every AI game in the bracket is a single game, 1-0", () => {
+test("every AI game in the bracket has a final score in points, the winner's first and higher", () => {
   const b = cinderellaBracket("singles", [WIN, LOSS]);
-  for (const g of b.rounds.flat()) assert.deepEqual(g.score, [1, 0]);
+  for (const g of b.rounds.flat().filter((g) => !g.a.you && !g.b.you)) {
+    const [w, l] = g.score!;
+    assert.ok(w > l && l >= 90 && w <= 140, `${w}-${l}`);
+  }
+});
+
+test("your games show your points when the run kept them, the winner's first, win or lose", () => {
+  const b = cinderellaBracket("points", [
+    { ...WIN, userScore: 108, cpuScore: 101 },
+    { ...LOSS, userScore: 97, cpuScore: 112 },
+  ]);
+  assert.deepEqual(
+    yourPath(b).map((g) => g.score),
+    [
+      [108, 101],
+      [112, 97],
+    ],
+  );
 });
 
 test("a new run's first game is you against your region's 1 seed, not played yet", () => {
@@ -165,6 +182,17 @@ test("a round outside 1-6 is clamped to the first or last", () => {
   assert.equal(cinderellaRound(0).name, "Round of 64");
   assert.equal(cinderellaRound(99).name, "Championship");
   assert.equal(cinderellaRound(Number.NaN).name, "Round of 64");
+});
+
+test("a run saved before points were kept shows your games as games won, 1-0", () => {
+  const b = cinderellaBracket("old-run", [WIN, LOSS]);
+  assert.deepEqual(
+    yourPath(b).map((g) => g.score),
+    [
+      [1, 0],
+      [1, 0],
+    ],
+  );
 });
 
 test("results past the end of the tournament are ignored", () => {
