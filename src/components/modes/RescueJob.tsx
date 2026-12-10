@@ -1,5 +1,7 @@
 "use client";
 
+import PuzzleClock from "./PuzzleClock";
+import { usePuzzleTimer } from "@/hooks/usePuzzleTimer";
 import { useMemo } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import DraftBoard from "@/components/draft/DraftBoard";
@@ -28,7 +30,8 @@ export default function RescueJob() {
   const g = useRescueJob(params.get("p"));
   const { copy, copied, failed } = useCopyToClipboard();
   const { puzzle, draft, series, scores } = g;
-  usePuzzleStart("rescue-job", g.daily);
+  const startedAt = usePuzzleStart("rescue-job", g.daily);
+  const seconds = usePuzzleTimer(startedAt, !!series);
   // The players already signed when you took over, marked on the results.
   const signed = useMemo(
     () => new Set([...puzzle.start.userRoster, ...puzzle.start.cpuRoster].flatMap((e) => (e ? [e.player.id] : []))),
@@ -42,7 +45,12 @@ export default function RescueJob() {
       </CenteredMessage>
     );
 
-  const banner = <RescueBanner puzzle={puzzle} />;
+  const banner = (
+    <div className="flex w-full flex-col items-center gap-1">
+      <RescueBanner puzzle={puzzle} />
+      {!g.reopened && <PuzzleClock seconds={seconds} done={!!series} />}
+    </div>
+  );
   if (!series || !scores) {
     return (
       <DraftBoard

@@ -135,13 +135,18 @@ alter table public.puzzle_starts enable row level security;
 revoke all on public.puzzle_starts from anon, authenticated;
 
 -- The caller opened today's puzzle of p_format (Eastern day, the database's
--- clock): keeps the first opening, ignores later ones.
-create or replace function public.start_puzzle(p_format text)
-returns void
+-- clock): keeps the first opening, ignores later ones. Returns the first
+-- opening, which the page's clock counts from (the day board's time is from it).
+drop function if exists public.start_puzzle(text);
+create function public.start_puzzle(p_format text)
+returns timestamptz
 language plpgsql
 security definer
 set search_path = ''
 as $$
+declare
+  v_id text;
+  v_at timestamptz;
 begin
   if auth.uid() is null then
     raise exception 'Sign in first' using errcode = '42501';
@@ -149,9 +154,12 @@ begin
   if p_format is null or p_format not in ('perfect-team', 'higher-lower', 'beat-the-number', 'rescue-job') then
     raise exception 'Not a daily puzzle: %', p_format using errcode = '22023';
   end if;
+  v_id := p_format || ':' || to_char(now() at time zone 'America/New_York', 'YYYY-MM-DD');
   insert into public.puzzle_starts (user_id, puzzle_id)
-  values (auth.uid(), p_format || ':' || to_char(now() at time zone 'America/New_York', 'YYYY-MM-DD'))
+  values (auth.uid(), v_id)
   on conflict do nothing;
+  select s.started_at into v_at from public.puzzle_starts s where s.user_id = auth.uid() and s.puzzle_id = v_id;
+  return v_at;
 end;
 $$;
 revoke all on function public.start_puzzle(text) from public, anon, authenticated;

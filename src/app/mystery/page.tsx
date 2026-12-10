@@ -109,7 +109,7 @@ function MysteryInner() {
         draft={draft}
         categoryName={
           <>
-            <IconText text="❓ Mystery · " />
+            <IconText text="🔍 Mystery · " />
             <PoolLabel id={draft.category} />
           </>
         }

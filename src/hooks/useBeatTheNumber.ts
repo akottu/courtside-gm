@@ -24,6 +24,8 @@ export function useBeatTheNumber(practiceId: string | null) {
   const puzzle = useMemo(() => makeBeatPuzzle(id), [id]);
   const [picked, setPicked] = useState<number[]>([]);
   const [result, setResult] = useState<BeatResult | null>(null);
+  // Opened on a try already played (this browser or another device), not played here.
+  const [reopened, setReopened] = useState(false);
   const [counted, setCounted] = useState<boolean | null>(null);
   const [error, setError] = useState<string | null>(null);
   // Today's try as a rated game against the day's puzzle (at or under par wins, up to 3 over draws).
@@ -34,11 +36,13 @@ export function useBeatTheNumber(practiceId: string | null) {
     setPicked([]);
     setResult(null);
     setCounted(null);
+    setReopened(false);
     if (!daily) return;
     const saved = readCached<number[]>(`beat:${id}`);
     if (saved) {
       setPicked(saved);
       setResult(playBeat(puzzle, saved));
+      setReopened(true);
     }
   }, [id, daily, puzzle]);
   // Or played on another device: the account's picks reopen its recap here too.
@@ -50,6 +54,7 @@ export function useBeatTheNumber(practiceId: string | null) {
     writeCached(`beat:${id}`, mine.picks);
     setPicked(mine.picks);
     setResult(r);
+    setReopened(true);
   }, [mine, daily, id, puzzle]);
 
   // Counts the tries sent, so the day board reloads once one is saved.
@@ -82,5 +87,5 @@ export function useBeatTheNumber(practiceId: string | null) {
     setSaves((t) => t + 1);
   }
 
-  return { puzzle, daily, day, picked, toggle, play, result, counted, error, saves, rating };
+  return { puzzle, daily, day, picked, toggle, play, result, reopened, counted, error, saves, rating };
 }

@@ -97,7 +97,7 @@ function StealInner() {
         draft={draft}
         categoryName={
           <>
-            <IconText text="✋ Steal · " />
+            <IconText text="🥷 Steal · " />
             <PoolLabel id={draft.category} />
           </>
         }

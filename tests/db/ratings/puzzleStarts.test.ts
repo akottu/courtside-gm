@@ -24,18 +24,22 @@ describe("ratings/puzzleStarts", () => {
 
   // ── Happy path ────────────────────────────────────────────────────────────────
 
-  test("a player opening today's puzzle records it under '<format>:<Eastern day>'", async () => {
+  test("a player opening today's puzzle records it under '<format>:<Eastern day>' and gets its time back", async () => {
     const me = await newPlayer(db);
-    const rows = await asCaller(db, { as: "player", userId: me }, async (tx) => {
-      await tx.query("select public.start_puzzle('beat-the-number')");
-      return readAsOwner<{ puzzle_id: string }>(tx, "select puzzle_id from public.puzzle_starts where user_id = $1", [
-        me,
-      ]);
+    const { rows, at } = await asCaller(db, { as: "player", userId: me }, async (tx) => {
+      const r = await tx.query<{ at: Date }>("select public.start_puzzle('beat-the-number') as at");
+      const rows = await readAsOwner<{ puzzle_id: string; started_at: Date }>(
+        tx,
+        "select puzzle_id, started_at from public.puzzle_starts where user_id = $1",
+        [me],
+      );
+      return { rows, at: r.rows[0].at };
     });
     assert.deepEqual(
       rows.map((r) => r.puzzle_id),
       [`beat-the-number:${todayEastern()}`],
     );
+    assert.equal(new Date(at).getTime(), new Date(rows[0].started_at).getTime());
   });
 
   // ── Sad path ──────────────────────────────────────────────────────────────────
@@ -49,13 +53,18 @@ describe("ratings/puzzleStarts", () => {
           [me, `perfect-team:${todayEastern()}`],
         ),
       );
-      await tx.query("select public.start_puzzle('perfect-team')");
-      return readAsOwner<{ started_at: Date }>(tx, "select started_at from public.puzzle_starts where user_id = $1", [
-        me,
-      ]);
+      const returned = await tx.query<{ at: Date }>("select public.start_puzzle('perfect-team') as at");
+      const rows = await readAsOwner<{ started_at: Date }>(
+        tx,
+        "select started_at from public.puzzle_starts where user_id = $1",
+        [me],
+      );
+      return { rows, returned: returned.rows[0].at };
     });
-    assert.equal(r.length, 1);
-    assert.equal(new Date(r[0].started_at).toISOString(), "2020-01-01T00:00:00.000Z");
+    assert.equal(r.rows.length, 1);
+    assert.equal(new Date(r.rows[0].started_at).toISOString(), "2020-01-01T00:00:00.000Z");
+    // And it answers with that first opening, the one the page's clock counts from.
+    assert.equal(new Date(r.returned).toISOString(), "2020-01-01T00:00:00.000Z");
   });
 
   test("a signed-out visitor can't record an opening", async () => {

@@ -91,7 +91,7 @@ function SecondPriceInner() {
         draft={draft}
         categoryName={
           <>
-            <IconText text="2️⃣ Second Price · " />
+            <IconText text="🔖 Second Price · " />
             <PoolLabel id={draft.category} />
           </>
         }

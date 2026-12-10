@@ -9,18 +9,32 @@ import { useAuth } from "./AuthContext";
 /**
  * Today's puzzle was opened: for a signed-in player, the database keeps the
  * first opening, to time the try on the day board. `on` is false for practice
- * and endless play, which aren't on the board.
+ * and endless play, which aren't on the board. Returns when the clock started
+ * (ms): the first opening on record, or this page's opening until the database
+ * answers (and for signed-out players). Null when off.
  */
-export function usePuzzleStart(format: DayBoardFormat, on: boolean): void {
+export function usePuzzleStart(format: DayBoardFormat, on: boolean): number | null {
   const { user } = useAuth();
   const userId = user?.id ?? null;
+  const [startedAt, setStartedAt] = useState<number | null>(null);
   useEffect(() => {
-    if (!on || !userId) return;
+    if (!on) {
+      setStartedAt(null);
+      return;
+    }
+    setStartedAt(Date.now());
+    if (!userId) return;
+    let active = true;
     void startPuzzle(format).then((r) => {
       // A failed start only leaves this try untimed on the board; report it and play on.
       if (!r.ok) reportError(new Error(r.error), `start_puzzle ${format}`);
+      else if (active && r.startedAt !== null) setStartedAt(r.startedAt);
     });
+    return () => {
+      active = false;
+    };
   }, [format, on, userId]);
+  return on ? startedAt : null;
 }
 
 /**

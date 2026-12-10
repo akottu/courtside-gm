@@ -20,10 +20,15 @@ export const DAY_BOARD_LIMIT = 50;
  * The signed-in player opened today's puzzle of `format`: the database keeps
  * the first opening (its own clock, today's Eastern day) to time the try.
  */
-export async function startPuzzle(format: DayBoardFormat): Promise<{ ok: true } | { ok: false; error: string }> {
+export async function startPuzzle(
+  format: DayBoardFormat,
+): Promise<{ ok: true; startedAt: number | null } | { ok: false; error: string }> {
   if (!supabase) return { ok: false, error: "No database" };
-  const { error } = await supabase.rpc("start_puzzle", { p_format: format });
-  return error ? { ok: false, error: error.message } : { ok: true };
+  const { data, error } = await supabase.rpc("start_puzzle", { p_format: format });
+  if (error) return { ok: false, error: error.message };
+  // The first opening (null from the function before 2026-12-10, which returned nothing).
+  const at = typeof data === "string" ? Date.parse(data) : NaN;
+  return { ok: true, startedAt: Number.isFinite(at) ? at : null };
 }
 
 /** A day's board for `format`, ranked by the database (result, then time, then who was first). */

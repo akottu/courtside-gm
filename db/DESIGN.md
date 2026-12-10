@@ -168,7 +168,7 @@ Server writes (`src/server/franchiseServer.ts`, `/api/franchise`); everyone read
 | `get_higher_lower_board(day, limit)` | A day's Higher or Lower runs (each player's first): longest streak, then time taken, then who was first (capped at 200) | Everyone |
 | `get_perfect_team_board(day, limit)` | A day's Perfect Team first tries (`d~<day>`): best team score, then time taken, then who was first (capped at 200) | Everyone |
 | `get_my_puzzle_day(day)` | The caller's own results at a day's four puzzles (one row a puzzle played), so "done today" follows the account across devices | Signed-in players |
-| `start_puzzle(format)` | The caller opened today's puzzle of a daily format: keeps the first opening in `puzzle_starts` | Signed-in players |
+| `start_puzzle(format)` | The caller opened today's puzzle of a daily format: keeps the first opening in `puzzle_starts` and returns it (the puzzle page's clock counts from it) | Signed-in players |
 | `puzzle_seconds(user, puzzle, done)` | Seconds from the player's first opening of a puzzle to `done`; null without one (used by the day boards) | Internal (the boards) |
 | `get_player_title_stats(user_id)` | Stats behind a GM title | Server |
 | `bump_rating(user, format, change, won)` | Change a player's rating in one statement | Server |
