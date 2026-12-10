@@ -126,12 +126,15 @@ test("a signed-in player who put Blacktop on sale and has the coins unlocks it o
   // The gate is a full-screen page with no header (playerWith waits for one): go there after.
   await jp.page.goto(appUrl("/blacktop?category=modern-day"));
   await gateText(jp);
+  // The wins' missions paid out on the home page: the balance at the gate is what's spent from.
+  const before = await profileOf(id);
+  assert.ok(before.coins >= BLACKTOP.cost, `${before.coins} coins, short of Blacktop`);
 
   await jp.page.getByRole("button", { name: /^Unlock for/ }).click();
   await board(jp).waitFor();
   assert.match(await textOf(jp), /Blacktop 3v3 · /);
   const after = await profileOf(id);
-  assert.equal(after.coins, 50, "the balance didn't drop by the price once");
+  assert.equal(after.coins, before.coins - BLACKTOP.cost, "the balance didn't drop by the price once");
   assert.ok(after.purchased_cosmetics.includes(modeItem("blacktop")), "the mode isn't stored as owned");
   assertNoPageErrors(jp, "Blacktop bought");
   await jp.context.close();
