@@ -96,7 +96,7 @@ export function affordableUnlocks(coins: number, ready: ShopPool[], modes: ModeS
 }
 
 /** The Shop's tabs, and the address of each. */
-export const SHOP_TABS = ["modes", "pools", "style"] as const;
+export const SHOP_TABS = ["style", "pools", "modes"] as const;
 export type ShopTab = (typeof SHOP_TABS)[number];
 export const isShopTab = (v: string | null | undefined): v is ShopTab => SHOP_TABS.includes(v as ShopTab);
-export const shopHref = (tab: ShopTab = "modes") => `/shop?tab=${tab}`;
+export const shopHref = (tab: ShopTab = "style") => `/shop?tab=${tab}`;

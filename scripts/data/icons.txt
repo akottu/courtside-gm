@@ -61,6 +61,7 @@ schedule
 timer
 info
 emoji_objects
+storefront
 
 # X-Factor traits
 ac_unit

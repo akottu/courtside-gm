@@ -5,18 +5,20 @@ import Coins from "@/components/ui/Coins";
 import { PageHeader, PageMain } from "@/components/ui";
 import ModesTab from "@/components/modes/ModesTab";
 import AvatarPicker from "@/components/profile/AvatarPicker";
+import GmName from "@/components/play/GmName";
 import { useAuth } from "@/hooks/AuthContext";
 import { useCoins } from "@/hooks/useCoins";
 import { isShopTab, shopHref, SHOP_TABS, type ShopTab } from "@/domain/progression/shop";
 import PoolShop from "./PoolShop";
 
-const TAB_NAMES: Record<ShopTab, string> = { modes: "Modes", pools: "Pools", style: "Style" };
+const TAB_NAMES: Record<ShopTab, string> = { style: "Style", pools: "Pools", modes: "Modes" };
 
 /**
- * The Shop (/shop): everything coins buy, in one place. Modes (the unlock
- * ladder), Pools (for sale now and still to earn), Style (pictures, name
- * colors, courts, headers). The tab is in the address (?tab=), so a lock
- * elsewhere can link straight to the right one.
+ * The Shop (/shop): everything coins buy, in one place. Style (your GM name,
+ * pictures, name colors, rings, courts, headers), Pools (for sale now and still
+ * to earn), Modes (the unlock ladder). The tab is in the address (?tab=), so a
+ * lock elsewhere can link straight to the right one. Reached from the coin
+ * badge and the profile's Shop tab, and leads back to the profile.
  */
 export default function Shop() {
   const params = useSearchParams();
@@ -24,13 +26,14 @@ export default function Shop() {
   const { user, loading, signInWithGoogle } = useAuth();
   const { coins } = useCoins();
   const asked = params.get("tab");
-  const tab: ShopTab = isShopTab(asked) ? asked : "modes";
+  const tab: ShopTab = isShopTab(asked) ? asked : SHOP_TABS[0];
 
   return (
     <PageMain>
       <PageHeader
         title="Shop"
-        subtitle="Spend your coins on modes, pools and style."
+        subtitle="Spend your coins on style, pools and modes."
+        back={user ? { href: "/profile", label: "Profile" } : null}
         right={
           user ? (
             <p className="text-sm text-neutral-400">
@@ -69,9 +72,14 @@ export default function Shop() {
             ))}
           </div>
           <div role="tabpanel" aria-label={TAB_NAMES[tab]}>
-            {tab === "modes" && <ModesTab />}
+            {tab === "style" && (
+              <div className="flex flex-col items-start gap-3 text-left">
+                <GmName prompt="Your GM name is" />
+                <AvatarPicker alwaysOpen />
+              </div>
+            )}
             {tab === "pools" && <PoolShop />}
-            {tab === "style" && <AvatarPicker alwaysOpen />}
+            {tab === "modes" && <ModesTab />}
           </div>
         </>
       )}

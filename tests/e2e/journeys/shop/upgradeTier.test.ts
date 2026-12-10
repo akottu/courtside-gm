@@ -1,6 +1,6 @@
 /**
  * Journey: wearing and upgrading a cosmetic's tier in the locker's "What
- * you're wearing" panel (LockerSlots, on the profile's Customize tab; buying
+ * you're wearing" panel (LockerSlots, in the Shop's Style tab; buying
  * posts to /api/purchase, then wears it). A player wearing a ring they own
  * buys its tier II from the panel: the price comes off and they wear II. A
  * player who owns II can go back to wearing I. Too few coins for the next
@@ -26,9 +26,8 @@ const III = cosmeticPrice(`ring:${RING}@3`)!;
 
 type Look = { coins: number; purchased_cosmetics: string[]; avatar_url: string | null };
 
-/** The ring's tier buttons in the panel at the top of the Customize tab. */
+/** The ring's tier buttons in the panel at the top of the Shop's Style tab (where the player starts). */
 async function ringTiers(jp: JourneyPage) {
-  await jp.page.getByRole("tab", { name: "Customize" }).click();
   const tiers = jp.page.getByRole("group", { name: `${LABEL} tiers` });
   await tiers.waitFor();
   return tiers;
@@ -41,7 +40,7 @@ test("a player wearing a ring buys its tier II from the panel: the price comes o
       purchased_cosmetics: [`ring:${RING}`],
       avatar_url: buildStyle({ avatar: null, ring: RING }),
     },
-    path: "/profile",
+    path: "/shop?tab=style",
   });
   const tiers = await ringTiers(jp);
   assert.equal(await tiers.getByRole("button", { name: "I", exact: true }).getAttribute("aria-pressed"), "true");
@@ -69,7 +68,7 @@ test("a player who owns II and wears it goes back to wearing I, and nothing is c
       purchased_cosmetics: [`ring:${RING}`, `ring:${RING}@2`],
       avatar_url: buildStyle({ avatar: null, ring: RING, ringTier: 2 }),
     },
-    path: "/profile",
+    path: "/shop?tab=style",
   });
   const tiers = await ringTiers(jp);
   await tiers.getByRole("button", { name: "I", exact: true }).click();
@@ -90,7 +89,7 @@ test("a player short of tier II's price can't buy it, and tier III isn't offered
       purchased_cosmetics: [`ring:${RING}`],
       avatar_url: buildStyle({ avatar: null, ring: RING }),
     },
-    path: "/profile",
+    path: "/shop?tab=style",
   });
   const tiers = await ringTiers(jp);
   const buyII = tiers.getByRole("button", { name: /^II\b/ });

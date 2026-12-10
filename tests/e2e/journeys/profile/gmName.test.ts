@@ -1,5 +1,5 @@
 /**
- * Journey: changing your GM name in the profile's Customize tab (GmName →
+ * Journey: changing your GM name in the Shop's Style tab (GmName →
  * AuthContext.setDisplayName). The username is made from the name (lowercase
  * letters and digits), so one action sets both: the header and /u/<username>
  * show the new name. A username someone else has is refused with the app's
@@ -24,9 +24,8 @@ const browser = useBrowser();
 
 type Names = { display_name: string; username: string };
 
-/** Opens the rename box in the Customize tab, types `name` and saves. */
+/** Opens the rename box in the Shop's Style tab (where the player starts), types `name` and saves. */
 async function rename(jp: JourneyPage, name: string): Promise<void> {
-  await jp.page.getByRole("tab", { name: "Customize" }).click();
   await jp.page.getByRole("button", { name: "change", exact: true }).click();
   const box = jp.page.getByRole("textbox", { name: "GM name" });
   await box.fill("");
@@ -38,7 +37,7 @@ const accountMenuTitled = (jp: JourneyPage, name: string) =>
   jp.page.locator(`button[aria-label="Account menu"][title=${JSON.stringify(name)}]`);
 
 test("a player renames themselves: name and username are stored, the header shows the name, and /u/<username> finds them", async () => {
-  const { jp, id } = await playerWith(browser(), { path: "/profile" });
+  const { jp, id } = await playerWith(browser(), { path: "/shop?tab=style" });
   const tag = uniqueTag();
   const name = `Hoop ${tag}`;
   await rename(jp, name);
@@ -50,6 +49,7 @@ test("a player renames themselves: name and username are stored, the header show
   );
   assert.deepEqual(stored, { display_name: name, username: `hoop${tag}` });
   await jp.page.getByRole("textbox", { name: "GM name" }).waitFor({ state: "hidden" });
+  await jp.page.goto(appUrl("/profile"));
   await jp.page.getByRole("heading", { level: 1, name }).waitFor();
   await accountMenuTitled(jp, name).waitFor();
 
@@ -64,7 +64,7 @@ test("a player renames themselves: name and username are stored, the header show
 test("a name whose username another player has is refused with the app's message, and nothing changes", async () => {
   const tag = uniqueTag();
   await localProfileNamed(`Someone ${tag}`, `taken${tag}`);
-  const { jp, id, name } = await playerWith(browser(), { path: "/profile" });
+  const { jp, id, name } = await playerWith(browser(), { path: "/shop?tab=style" });
   const before = await profileRow<Names>(id, "display_name, username");
   await rename(jp, `Taken ${tag}`);
 
@@ -77,7 +77,7 @@ test("a name whose username another player has is refused with the app's message
 });
 
 test("a one-character name is refused with 'Pick a name between 2 and 24 characters.' and nothing changes", async () => {
-  const { jp, id } = await playerWith(browser(), { path: "/profile" });
+  const { jp, id } = await playerWith(browser(), { path: "/shop?tab=style" });
   const before = await profileRow<Names>(id, "display_name, username");
   await rename(jp, "Z");
   await jp.page.getByText("Pick a name between 2 and 24 characters.").waitFor();
@@ -89,7 +89,7 @@ test("a one-character name is refused with 'Pick a name between 2 and 24 charact
 });
 
 test("a name typed past 24 characters stops at 24: only the first 24 are saved", async () => {
-  const { jp, id } = await playerWith(browser(), { path: "/profile" });
+  const { jp, id } = await playerWith(browser(), { path: "/shop?tab=style" });
   const tag = uniqueTag(); // 11 characters
   const typed = `Longname${tag}XXXXXXXXXXXXXXX`; // 34 characters
   await rename(jp, typed);
@@ -105,7 +105,7 @@ test("a name typed past 24 characters stops at 24: only the first 24 are saved",
 });
 
 test("punctuation stays in the GM name but is left out of the username", async () => {
-  const { jp, id } = await playerWith(browser(), { path: "/profile" });
+  const { jp, id } = await playerWith(browser(), { path: "/shop?tab=style" });
   const tag = uniqueTag();
   const name = `Dr. J ${tag}!`;
   await rename(jp, name);

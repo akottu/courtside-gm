@@ -1,5 +1,5 @@
 /**
- * Journey: buying a cosmetic with coins in the profile's Customize tab
+ * Journey: buying a cosmetic with coins in the Shop's Style tab
  * (AvatarPicker; buying posts to /api/purchase, then wears it). A legend's
  * jersey is earned by winning a series with him, then bought: a player who
  * won with Michael Jordan (one saved win) and has the coins buys his jersey,
@@ -31,19 +31,18 @@ const EARNED_BY = ACHIEVEMENTS.find((a) => a.reward?.kind === "jersey" && a.rewa
 
 type Look = { coins: number; purchased_cosmetics: string[]; avatar_url: string | null };
 
-/** The jersey's tile in the Customize tab of /profile. */
+/** The jersey's tile in the Shop's Style tab (where the player starts). */
 async function jerseyTile(jp: JourneyPage) {
-  await jp.page.getByRole("tab", { name: "Customize" }).click();
   return jp.page.getByRole("button", { name: new RegExp(`^${LEGEND.name}, number ${LEGEND.number}`) });
 }
 
-/** The profile's own picture (the big one beside the name). */
+/** Their picture as the Style tab shows it (the preview at the top, and the jersey slot of "What you're wearing"). */
 const profilePicture = (jp: JourneyPage) =>
   jp.page.locator("main").locator(`[title*="${LEGEND.name} #${LEGEND.number}"]`);
 
 test("a player who earned a legend's jersey and has the coins buys it: the price comes off and their profile picture becomes it", async () => {
   assert.ok(savedRosterNames().includes(LEGEND.name), "the saved win has the legend on it");
-  const { jp, id } = await playerWith(browser(), { profile: { coins: PRICE + 40 }, wins: 1, path: "/profile" });
+  const { jp, id } = await playerWith(browser(), { profile: { coins: PRICE + 40 }, wins: 1, path: "/shop?tab=style" });
   const tile = await jerseyTile(jp);
   await tile.waitFor();
   assert.equal(await profilePicture(jp).count(), 0, "not wearing it yet");
@@ -65,7 +64,7 @@ test("a player who earned a legend's jersey and has the coins buys it: the price
 });
 
 test("a player short of the jersey's price can't buy it: the tile is disabled and nothing is spent or worn", async () => {
-  const { jp, id } = await playerWith(browser(), { profile: { coins: PRICE - 1 }, wins: 1, path: "/profile" });
+  const { jp, id } = await playerWith(browser(), { profile: { coins: PRICE - 1 }, wins: 1, path: "/shop?tab=style" });
   const tile = await jerseyTile(jp);
   await tile.waitFor();
   // Wait until the achievements have loaded (the tile shows the coin mark, not the lock), then check it's disabled.
@@ -83,7 +82,7 @@ test("a player short of the jersey's price can't buy it: the tile is disabled an
 });
 
 test("a jersey not earned yet (never won with him) can't be bought, even with coins to spare", async () => {
-  const { jp, id } = await playerWith(browser(), { profile: { coins: 5000 }, path: "/profile" });
+  const { jp, id } = await playerWith(browser(), { profile: { coins: 5000 }, path: "/shop?tab=style" });
   const tile = await jerseyTile(jp);
   await tile.waitFor();
   await jp.page.getByText("Checking your games…").waitFor({ state: "hidden" });
