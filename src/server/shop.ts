@@ -3,6 +3,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import playersData from "@/content/players.json";
 import { HttpError } from "./apiServer";
 import { cosmeticPrice } from "@/domain/progression/lockerSlots";
+import { isAltJerseyKey } from "@/domain/players/jerseyAvatar";
 import { parseTierItem, tierNeeds } from "@/domain/progression/cosmeticTiers";
 import type { Player } from "@/domain/types";
 
@@ -11,10 +12,10 @@ const PLAYER_IDS = new Set((playersData as Player[]).map((p) => p.id));
 export type ShopColumn = "purchased_pools" | "purchased_cosmetics";
 export type BuyResult = "bought" | "owned" | "poor" | "needs";
 
-/** Price of a cosmetic id ("jersey:<playerId>", "color:<id>", "ring:<id>", premium ones too), or null if unknown. */
+/** Price of a cosmetic id ("jersey:<playerId>", "jersey:<playerId>-<number>", "color:<id>", "ring:<id>", premium ones too), or null if unknown. */
 export function cosmeticCost(id: string): number | null {
   const item = parseTierItem(id);
-  if (item?.slot === "jersey" && !PLAYER_IDS.has(Number(item.key))) return null;
+  if (item?.slot === "jersey" && !PLAYER_IDS.has(Number(item.key)) && !isAltJerseyKey(item.key)) return null;
   return cosmeticPrice(id);
 }
 

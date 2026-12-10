@@ -66,6 +66,12 @@ test("wearing another tier changes only that slot's tier; tier I is stored as no
   assert.deepEqual(slotTierPatch("color", 1), { colorTier: undefined });
 });
 
+test("another number a legend wore is its own jersey at the jersey price, named with its number", () => {
+  assert.equal(tierOnePrice("jersey", "12-8"), COINS.JERSEY_COST);
+  const worn = wornItems({ avatar: "jersey:12:Lakers:8", avatarTier: 2 }).jersey;
+  assert.deepEqual([worn?.key, worn?.label, worn?.tier], ["12-8", "Kobe Bryant #8", 2]);
+});
+
 // ── Sad ──────────────────────────────────────────────────────────────
 
 test("a photo, initials or nothing chosen leaves a slot empty", () => {

@@ -17,7 +17,7 @@ import {
   RINGS,
   type ProfileStyle,
 } from "@/domain/progression/cosmetics";
-import { AVATAR_PLAYERS, jerseyAvatarPlayer, jerseyAvatarValue } from "@/domain/players/jerseyAvatar";
+import { AVATAR_JERSEYS, jerseyAvatarPlayer, jerseyAvatarValue, jerseyKey } from "@/domain/players/jerseyAvatar";
 import { COINS } from "@/domain/progression/coins";
 import { supabase } from "@/data/supabase";
 import { jerseyNumber } from "@/domain/types";
@@ -69,14 +69,19 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
   const jerseys = useMemo(() => {
     const q = query.trim().toLowerCase();
     const list = q
-      ? AVATAR_PLAYERS.filter((p) => p.name.toLowerCase().includes(q) || p.teams[0]?.toLowerCase().includes(q))
-      : AVATAR_PLAYERS;
+      ? AVATAR_JERSEYS.filter(
+          ({ player: p }) => p.name.toLowerCase().includes(q) || p.teams[0]?.toLowerCase().includes(q),
+        )
+      : AVATAR_JERSEYS;
     // Earned first, then the rest.
-    return [...list].sort((a, b) => Number(rewards.jerseys.has(b.id)) - Number(rewards.jerseys.has(a.id)));
+    return [...list].sort(
+      (a, b) => Number(rewards.jerseys.has(b.player.id)) - Number(rewards.jerseys.has(a.player.id)),
+    );
   }, [query, rewards.jerseys]);
 
   if (!user) return null;
   const current = jerseyAvatarPlayer(style.avatar);
+  const currentKey = jerseyKey(style.avatar);
 
   /** Whether a cosmetic has been purchased (or is free). */
   const isPurchased = (cosmeticId: string) => purchasedCosmetics.includes(cosmeticId);
@@ -209,9 +214,10 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
           />
           <p className="mt-2 text-2xs text-neutral-600">Win a series with a legend to earn his jersey.</p>
           <div className="mt-2 grid max-h-80 grid-cols-4 gap-2 overflow-y-auto pr-1 sm:grid-cols-6">
-            {jerseys.map((p) => {
+            {jerseys.map(({ key, player: p }) => {
               const achievementEarned = rewards.jerseys.has(p.id) || current?.id === p.id;
-              const purchased = isPurchased(`jersey:${p.id}`);
+              const item = `jersey:${key}`;
+              const purchased = isPurchased(item);
               const owned = achievementEarned && purchased;
               const canBuy = achievementEarned && !purchased && coins >= COINS.JERSEY_COST;
               const tip =
@@ -219,14 +225,14 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
                 (owned ? "" : !achievementEarned ? `Win a series with ${p.name}` : `🪙 ${COINS.JERSEY_COST} to unlock`);
               return (
                 <button
-                  key={p.id}
+                  key={key}
                   title={tip}
-                  className={tile(current?.id === p.id, !achievementEarned)}
+                  className={tile(currentKey === key, !achievementEarned)}
                   disabled={saving || buying || (!owned && !canBuy)}
                   onClick={() => {
                     const avatar = jerseyAvatarValue(p);
-                    if (owned) void wear({ avatar, avatarTier: bestTier("jersey", String(p.id), purchasedCosmetics) });
-                    else if (canBuy) void buyAndWear(`jersey:${p.id}`, { avatar, avatarTier: undefined });
+                    if (owned) void wear({ avatar, avatarTier: bestTier("jersey", key, purchasedCosmetics) });
+                    else if (canBuy) void buyAndWear(item, { avatar, avatarTier: undefined });
                   }}
                 >
                   <PlayerSilhouette teams={p.teams} number={jerseyNumber(p)} name={p.name} className="h-12 w-12" />

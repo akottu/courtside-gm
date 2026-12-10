@@ -1,4 +1,4 @@
-import { jerseyAvatarPlayer } from "@/domain/players/jerseyAvatar";
+import { isAltJerseyKey, jerseyAvatarPlayer, jerseyKey } from "@/domain/players/jerseyAvatar";
 import { COINS } from "./coins";
 import { NAME_COLORS, RINGS, type ProfileStyle } from "./cosmetics";
 import { COURTS, HEADERS, PREMIUM_SETS } from "./premiumCosmetics";
@@ -9,13 +9,13 @@ import { parseTierItem, SLOTS, tierPrice, type Slot, type Tier } from "./cosmeti
  * in each and at which tier, and what any cosmetic costs at a tier.
  */
 
-/** Tier I's price of an item, or null if there's no such item. Jerseys: any player id (the server checks it's real). */
+/** Tier I's price of an item, or null if there's no such item. Jerseys: any player id (the server checks it's real) or another number he wore. */
 export function tierOnePrice(slot: Slot, key: string): number | null {
   const own = <T>(table: Record<string, T>): T | undefined =>
     Object.prototype.hasOwnProperty.call(table, key) ? table[key] : undefined;
   switch (slot) {
     case "jersey":
-      return /^\d+$/.test(key) ? COINS.JERSEY_COST : null;
+      return /^\d+$/.test(key) || isAltJerseyKey(key) ? COINS.JERSEY_COST : null;
     case "color":
       return own(PREMIUM_SETS) ? COINS.PREMIUM_TIERS[0] : (own(NAME_COLORS)?.cost ?? null);
     case "ring":
@@ -48,10 +48,17 @@ export function wornItems(style: ProfileStyle): Record<Slot, WornItem | null> {
   const item = (slot: Slot, key: string | undefined, label: string | undefined, tier: 2 | 3 | undefined) =>
     key && label ? { slot, key, label, tier: (tier ?? 1) as Tier } : null;
   const legend = jerseyAvatarPlayer(style.avatar);
+  // Another number he wore is its own jersey ("12-8").
+  const jersey = jerseyKey(style.avatar) ?? undefined;
   const setOr = (key: string | undefined, table: Record<string, { label: string }>) =>
     key ? (PREMIUM_SETS[key]?.label ?? table[key]?.label) : undefined;
   const worn: Record<Slot, WornItem | null> = {
-    jersey: item("jersey", legend ? String(legend.id) : undefined, legend?.name, style.avatarTier),
+    jersey: item(
+      "jersey",
+      jersey,
+      legend ? (jersey?.includes("-") ? `${legend.name} #${legend.number}` : legend.name) : undefined,
+      style.avatarTier,
+    ),
     color: item("color", style.color, setOr(style.color, NAME_COLORS), style.colorTier),
     ring: item("ring", style.ring, setOr(style.ring, RINGS), style.ringTier),
     court: item("court", style.court, style.court ? COURTS[style.court]?.label : undefined, style.courtTier),
@@ -72,3 +79,17 @@ const TIER_FIELD = {
 export function slotTierPatch(slot: Slot, tier: Tier): Partial<ProfileStyle> {
   return { [TIER_FIELD[slot]]: tier === 1 ? undefined : tier };
 }
+
+/**
+ * The locker's grids: columns on a phone and on a wider screen, and the
+ * tiles before the items (No ring, Plain white, No court). Each grid's tiles
+ * fill whole rows at both widths (tests/config/lockerGrids), so the last row
+ * is never ragged. The classes in AvatarPicker and CourtShop match these.
+ */
+export const LOCKER_GRIDS: Record<"jersey" | "color" | "ring" | "court", { columns: [number, number]; extra: number }> =
+  {
+    jersey: { columns: [4, 6], extra: 0 },
+    color: { columns: [2, 3], extra: 1 },
+    ring: { columns: [3, 5], extra: 1 },
+    court: { columns: [2, 4], extra: 1 },
+  };
