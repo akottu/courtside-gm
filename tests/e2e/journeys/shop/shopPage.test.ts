@@ -96,7 +96,7 @@ test("a visitor opening the Shop is asked to sign in, and no tabs show", async (
   const jp = await visitorOn(browser(), "/shop");
   try {
     await jp.page.getByRole("heading", { level: 1, name: "Shop" }).waitFor();
-    await jp.page.getByRole("button", { name: "Sign in with Google" }).waitFor();
+    await jp.page.locator("main").getByRole("button", { name: "Sign in with Google" }).waitFor();
     assert.equal(await jp.page.getByRole("tablist", { name: "Shop" }).count(), 0);
     assertNoPageErrors(jp, "/shop visitor");
   } finally {
