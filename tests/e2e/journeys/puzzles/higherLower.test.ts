@@ -98,7 +98,8 @@ test("today's run played on another device shows as played here: its streak from
 
   // Ending state: the account's run, shown as played; nothing new stored.
   await jp.page.getByText("You've played today's run. A new one comes at midnight Eastern.").waitFor();
-  await jp.page.getByText("5 in a row").waitFor();
+  // The result (the day board under it shows the same run too).
+  await jp.page.getByText("5 in a row").first().waitFor();
   assert.equal(await button(jp, "higher").count(), 0, "no Higher button");
   assert.deepEqual(
     (await runsOf(me)).map((r) => r.streak),
