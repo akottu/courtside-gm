@@ -62,7 +62,7 @@ export default function ActivityGameRow({ game, now }: { game: ActivityGame; now
           {game.teamRating !== null && game.oppRating !== null && (
             <>
               {" "}
-              · team {game.teamRating.toFixed(1)} vs {game.oppRating.toFixed(1)}
+              · Power {game.teamRating.toFixed(1)} vs {game.oppRating.toFixed(1)}
             </>
           )}
           {game.detail && <> · {game.detail}</>}

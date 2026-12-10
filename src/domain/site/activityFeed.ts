@@ -1,8 +1,9 @@
 /**
  * The admin Recent activity page (/admin/activity): every game played, newest
  * first, from real users, the site's AI GMs and the admins: drafts saved as
- * games rows, the daily puzzles (each in its own table) and finished group
- * games (group_matches, a row per person in it).
+ * games rows, the daily puzzles (each in its own table), finished group
+ * games (group_matches, a row per person in it) and Franchise signings
+ * (franchise_lots, a row per player claimed).
  */
 import { DIFFICULTY_LABELS } from "@/domain/cpu/cpu";
 import { MODE_CATALOG } from "@/domain/modes/catalog";
@@ -30,12 +31,16 @@ const titleCase = (id: string) =>
     .map((w) => w[0].toUpperCase() + w.slice(1))
     .join(" ");
 
+/** Franchise of the Month: not a catalog mode; its plays are the players claimed off the board (franchise_lots). */
+export const FRANCHISE = "franchise";
+
 /** A group game's mode (group_matches.mode) as the feed shows it: "group:<mode>". */
 export const groupActivityMode = (mode: string) => `group:${mode}`;
 
 /** The name of a mode as the feed carries it: a saved games mode, a catalog mode or a group game's. */
 export function savedModeName(mode: string): string {
   if (Object.hasOwn(SAVED_ONLY_NAMES, mode)) return SAVED_ONLY_NAMES[mode];
+  if (mode === FRANCHISE) return "Franchise";
   if (mode.startsWith("group:")) {
     const group = mode.slice("group:".length);
     if (group === "gauntlet") return "The Cut";
@@ -73,7 +78,7 @@ const NO_GAMES_ROWS = new Set<string>([
 ]);
 
 /** The mode filter: everything, one group of modes, or one mode (a catalog id or a saved games id). */
-export type ModeFilter = "all" | "vs-cpu" | "h2h" | "alt" | "puzzles" | "groups" | string;
+export type ModeFilter = "all" | "vs-cpu" | "h2h" | "alt" | "puzzles" | "groups" | typeof FRANCHISE | string;
 
 const H2H = ["pvp_async", "pvp_live"];
 
@@ -85,6 +90,7 @@ export const MODE_GROUPS: { id: ModeFilter; label: string }[] = [
   { id: "alt", label: "Other drafts (solo runs, alternative modes)" },
   { id: "puzzles", label: "Daily puzzles" },
   { id: "groups", label: "Group games" },
+  { id: FRANCHISE, label: "Franchise (players signed)" },
 ];
 
 /** Where the feed reads a filter's plays from. */
@@ -95,9 +101,11 @@ export interface ActivitySources {
   puzzles: PuzzleSource[];
   /** Finished group games: every mode (null), these group modes, or none ([]). */
   groups: string[] | null;
+  /** Franchise signings. */
+  franchise: boolean;
 }
 
-const NONE: ActivitySources = { games: "none", puzzles: [], groups: [] };
+const NONE: ActivitySources = { games: "none", puzzles: [], groups: [], franchise: false };
 
 /**
  * Where a filter's plays are stored, or null for a filter that isn't one.
@@ -105,7 +113,8 @@ const NONE: ActivitySources = { games: "none", puzzles: [], groups: [] };
  * it's listed above as a puzzle or group game, so the feed shows it without a change here.
  */
 export function sourcesFor(filter: ModeFilter): ActivitySources | null {
-  if (filter === "all") return { games: null, puzzles: [...PUZZLE_SOURCES], groups: null };
+  if (filter === "all") return { games: null, puzzles: [...PUZZLE_SOURCES], groups: null, franchise: true };
+  if (filter === FRANCHISE) return { ...NONE, franchise: true };
   if (filter === "vs-cpu") return { ...NONE, games: { in: ["cpu"] } };
   if (filter === "h2h") return { ...NONE, games: { in: H2H } };
   if (filter === "alt") return { ...NONE, games: { notIn: ["cpu", ...H2H] } };
@@ -119,6 +128,7 @@ export function sourcesFor(filter: ModeFilter): ActivitySources | null {
     games: NO_GAMES_ROWS.has(mode.id) ? "none" : { in: [mode.id] },
     puzzles: (PUZZLE_SOURCES as readonly string[]).includes(mode.id) ? [mode.id as PuzzleSource] : [],
     groups: Object.hasOwn(GROUP_MODES, mode.id) ? [GROUP_MODES[mode.id]] : [],
+    franchise: false,
   };
 }
 
@@ -445,5 +455,53 @@ export function toGroupActivity(
     daily: false,
     detail: null,
     href: `/group/${group.id}`,
+  };
+}
+
+// ── Franchise ────────────────────────────────────────────────────────────────
+
+/**
+ * A player claimed off the Franchise board, as the server reads it, with the
+ * player already looked up (the pool data stays on the server).
+ */
+export interface FranchiseClaimIn {
+  id: string;
+  /** The GM who claimed him (franchise_lots.claimed_by). */
+  user_id: string;
+  claimed_at: string;
+  /** "2026-12". */
+  month: string;
+  tier: string;
+  price_paid: number;
+  /** "2009 Kobe Bryant"; null when no pool has the player any more. */
+  player: { label: string; rating: number } | null;
+}
+
+/** A Franchise signing in the feed: who signed whom, for how much. */
+export function toFranchiseActivity(
+  row: FranchiseClaimIn,
+  profile: { name: string; avatar: string | null } | undefined,
+  who: ActivityWho,
+): ActivityGame {
+  const signed = row.player ? `signed ${row.player.label} (${row.player.rating}, ${row.tier})` : `signed a ${row.tier}`;
+  return {
+    id: `franchise:${row.id}`,
+    at: row.claimed_at,
+    userId: row.user_id,
+    name: profile?.name ?? "Unknown GM",
+    avatar: profile?.avatar ?? null,
+    who,
+    mode: FRANCHISE,
+    pool: null,
+    opponent: null,
+    won: null,
+    score: `$${row.price_paid}`,
+    teamRating: null,
+    oppRating: null,
+    ratingChange: null,
+    weekly: false,
+    daily: false,
+    detail: `${signed} · ${row.month}`,
+    href: "/franchise",
   };
 }
