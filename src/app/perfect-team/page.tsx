@@ -2,7 +2,7 @@
 
 import PuzzleActions from "@/components/modes/PuzzleActions";
 import GameInfoButtons from "@/components/play/GameInfoButtons";
-import { Suspense, useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import SiteHeader from "@/components/site/SiteHeader";
 import PerfectTeamBoard from "@/components/modes/PerfectTeamBoard";
@@ -13,7 +13,8 @@ import { PoolLabel } from "@/components/ui/TeamBadge";
 import { useAuth } from "@/hooks/AuthContext";
 import { usePuzzleStart } from "@/hooks/usePuzzleDayBoard";
 import { usePuzzleRating } from "@/hooks/usePuzzleRating";
-import { useRecordPuzzleDay } from "@/hooks/usePuzzleDays";
+import { useMyPuzzleTry, useRecordPuzzleDay } from "@/hooks/usePuzzleDays";
+import { readCached, writeCached } from "@/hooks/useCachedState";
 import {
   dailyPuzzleId,
   parsePuzzleId,
@@ -58,6 +59,18 @@ function PerfectTeamInner() {
   }, [params, pools, today]);
   const priced = useMemo(() => puzzlePlayers(ref), [ref]);
   usePuzzleStart("perfect-team", ref.daily);
+  // Today's puzzle already played (this browser, or the account on another device): open on its recap.
+  const cacheKey = `perfect:${ref.id}`;
+  const mine = useMyPuzzleTry("perfect-team", ref.daily);
+  const [restored, setRestored] = useState<number[] | null>(null);
+  useEffect(() => {
+    setRestored(ref.daily ? (readCached<number[]>(cacheKey) ?? null) : null);
+  }, [ref.daily, cacheKey]);
+  useEffect(() => {
+    if (!ref.daily || !mine?.picks || readCached<number[]>(cacheKey)) return;
+    writeCached(cacheKey, mine.picks);
+    setRestored(mine.picks);
+  }, [mine, ref.daily, cacheKey]);
   const [round, setRound] = useState(0);
   const [loadingNext, setLoadingNext] = useState(false);
 
@@ -96,11 +109,15 @@ function PerfectTeamInner() {
           </p>
         </div>
         <PerfectTeamBoard
-          key={`${ref.id}-${round}`}
+          key={`${ref.id}-${round}-${round === 0 && restored ? "recap" : "fresh"}`}
+          restored={round === 0 ? (restored ?? undefined) : undefined}
           priced={priced}
           category={ref.category}
           onLockIn={({ picks, percent }) => {
-            if (ref.daily && round === 0) recordDay(percent === 100 ? "Perfect!" : `${percent}% of perfect`);
+            if (ref.daily && round === 0) {
+              recordDay(percent === 100 ? "Perfect!" : `${percent}% of perfect`);
+              writeCached(cacheKey, picks);
+            }
             if (user && round === 0) void submit(ref.id, picks);
           }}
           standings={<PuzzleStandings format="perfect-team" day={today} refresh={attempt.status} />}

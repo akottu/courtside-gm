@@ -42,7 +42,7 @@ export function useYourMoves(): { moves: Move[]; online: number } {
       key: m.id,
       href: `/match/${m.id}`,
       title: `vs ${viewFor(m, user.id).opponentName} · ${modeInfo(mode).name}`,
-      sub: live ? "Live now · your bid" : m.format === "sealed" ? "Your list is due" : "Async · your bid is due",
+      sub: live ? "Live now · your bid" : m.format === "sealed" ? "Your list is due" : "Your bid is due",
       mode,
       live,
     });

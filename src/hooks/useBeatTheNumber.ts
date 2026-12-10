@@ -1,6 +1,6 @@
 "use client";
 
-import { useRecordPuzzleDay } from "./usePuzzleDays";
+import { useMyPuzzleTry, useRecordPuzzleDay } from "./usePuzzleDays";
 import { useEffect, useMemo, useState } from "react";
 import { submitBeat } from "@/data/beatTheNumber";
 import { dailyBeatId, isBeatId, makeBeatPuzzle, playBeat, type BeatResult } from "@/domain/modes/beatTheNumber";
@@ -41,6 +41,16 @@ export function useBeatTheNumber(practiceId: string | null) {
       setResult(playBeat(puzzle, saved));
     }
   }, [id, daily, puzzle]);
+  // Or played on another device: the account's picks reopen its recap here too.
+  const mine = useMyPuzzleTry("beat-the-number", daily);
+  useEffect(() => {
+    if (!daily || !mine?.picks || readCached<number[]>(`beat:${id}`)) return;
+    const r = playBeat(puzzle, mine.picks);
+    if (!r) return;
+    writeCached(`beat:${id}`, mine.picks);
+    setPicked(mine.picks);
+    setResult(r);
+  }, [mine, daily, id, puzzle]);
 
   // Counts the tries sent, so the day board reloads once one is saved.
   const [saves, setSaves] = useState(0);

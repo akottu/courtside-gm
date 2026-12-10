@@ -3,7 +3,7 @@
  * route, so nothing runs on Vercel): start_puzzle when a signed-in player opens
  * today's puzzle, and get_*_board for a day's board.
  */
-import type { DayBoardFormat, DayBoardRaw } from "@/domain/modes/puzzleBoards";
+import type { DayBoardFormat, DayBoardRaw, MyPuzzleDayRaw } from "@/domain/modes/puzzleBoards";
 import { supabase } from "./supabase";
 
 const BOARD_FN: Record<DayBoardFormat, string> = {
@@ -35,4 +35,14 @@ export async function fetchDayBoard(
   const { data, error } = await supabase.rpc(BOARD_FN[format], { p_day: day, p_limit: DAY_BOARD_LIMIT });
   if (error) return { ok: false, error: error.message };
   return { ok: true, rows: (data ?? []) as DayBoardRaw[] };
+}
+
+/** The signed-in player's own tries at `day`'s puzzles (none for a visitor). */
+export async function fetchMyPuzzleDay(
+  day: string,
+): Promise<{ ok: true; rows: MyPuzzleDayRaw[] } | { ok: false; error: string }> {
+  if (!supabase) return { ok: true, rows: [] };
+  const { data, error } = await supabase.rpc("get_my_puzzle_day", { p_day: day });
+  if (error) return { ok: false, error: error.message };
+  return { ok: true, rows: (data ?? []) as MyPuzzleDayRaw[] };
 }

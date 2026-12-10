@@ -11,6 +11,7 @@ import {
   DAY_BOARD_RULE,
   dayBoardRows,
   isDayBoardFormat,
+  myPuzzleDays,
   puzzleTime,
   type DayBoardRaw,
 } from "@/domain/modes/puzzleBoards";
@@ -120,5 +121,52 @@ test("a row missing its puzzle's columns shows zeros rather than failing", () =>
   assert.deepEqual(
     dayBoardRows("beat-the-number", [raw({ won: false })]).map((r) => r.result),
     ["lost"],
+  );
+});
+
+// ── myPuzzleDays: "done today" from the account's own saved tries ─────────────
+
+test("the account's tries read as each puzzle words them in the browser", () => {
+  assert.deepEqual(
+    myPuzzleDays([
+      { format: "perfect-team", result: { score: 86.6, result: 1 } },
+      { format: "higher-lower", result: { streak: 7 } },
+      { format: "beat-the-number", result: { won: true, cost: 31, par: 34 } },
+      { format: "rescue-job", result: { won: true, series_result: "4-2" } },
+    ]),
+    {
+      "perfect-team": "Perfect!",
+      "higher-lower": "7 in a row",
+      "beat-the-number": "-3 to par",
+      "rescue-job": "Rescued 4-2",
+    },
+  );
+});
+
+test("a try that fell short reads as such: a team score, over par, even par, a lost series, a sunk rescue", () => {
+  assert.deepEqual(
+    myPuzzleDays([
+      { format: "perfect-team", result: { score: 85.04, result: 0.5 } },
+      { format: "beat-the-number", result: { won: true, cost: 41, par: 38 } },
+      { format: "rescue-job", result: { won: false, series_result: "4-1" } },
+    ]),
+    { "perfect-team": "Team 85.0", "beat-the-number": "+3 to par", "rescue-job": "Lost 4-1" },
+  );
+  assert.deepEqual(myPuzzleDays([{ format: "beat-the-number", result: { won: true, cost: 38, par: 38 } }]), {
+    "beat-the-number": "Even par",
+  });
+  assert.deepEqual(myPuzzleDays([{ format: "beat-the-number", result: { won: false, cost: 20, par: 38 } }]), {
+    "beat-the-number": "Lost the series",
+  });
+});
+
+test("nothing played today is nothing done, and rows for other formats or without a result are skipped", () => {
+  assert.deepEqual(myPuzzleDays([]), {});
+  assert.deepEqual(
+    myPuzzleDays([
+      { format: "standard", result: { streak: 3 } },
+      { format: "higher-lower", result: null },
+    ]),
+    {},
   );
 });

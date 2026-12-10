@@ -55,6 +55,7 @@ describe("schema/securityRules", () => {
     "remove_friend(uuid)": "06-social: friendships change only through these functions, which check the caller",
     "get_friends(uuid)": "06-social: the signed-in player's friends and requests",
     "get_my_profile()": "01-profiles: the signed-in player's own whole row",
+    "get_my_puzzle_day(text)": "03-ratings: the caller's own results at a day's puzzles (done today on every device)",
     "start_puzzle(text)":
       "03-ratings: the caller opened today's puzzle (first opening kept, for the day boards' times)",
   };

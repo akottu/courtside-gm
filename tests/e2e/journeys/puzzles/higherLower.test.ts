@@ -43,6 +43,10 @@ async function guess(jp: JourneyPage, guesses: Guess[]): Promise<void> {
   await jp.page.getByText("Run over").waitFor();
 }
 
+/** The run's streak on the result (not a row on the day board, which other players share). */
+const streakShown = (jp: JourneyPage, n: number) =>
+  jp.page.locator("p").filter({ hasText: new RegExp(`^${n} in a row$`) });
+
 // ── Happy path ────────────────────────────────────────────────────────────────
 
 test("a signed-in player plays today's run to a miss: the streak shown is on the board, stored as today's run", async () => {
@@ -51,7 +55,7 @@ test("a signed-in player plays today's run to a miss: the streak shown is on the
   await jp.page.goto(appUrl("/higher-lower"));
   await guess(jp, todaysGuesses(2));
 
-  await jp.page.getByText("2 in a row").waitFor();
+  await streakShown(jp, 2).waitFor();
   await jp.page.getByText("On the board.", { exact: true }).waitFor();
   const day = currentDay();
   assert.deepEqual(await runsOf(me), [{ daily: true, day, seed: dailyRunSeed(day), streak: 2 }]);
@@ -78,7 +82,7 @@ test("a signed-in player plays an endless run to a miss: the streak shown is the
   assert.ok(body.guesses.every((g) => g === "higher"));
   const streak = replayRun(body.seed, body.guesses)!.streak;
 
-  await jp.page.getByText(`${streak} in a row`).waitFor();
+  await streakShown(jp, streak).waitFor();
   await jp.page.getByText("On the board.", { exact: true }).waitFor();
   assert.deepEqual(await runsOf(me), [{ daily: false, day: currentDay(), seed: body.seed, streak }]);
   assertNoPageErrors(jp, "endless run");
@@ -87,20 +91,25 @@ test("a signed-in player plays an endless run to a miss: the streak shown is the
 
 // ── Sad path: valid, not allowed ─────────────────────────────────────────────
 
-test("a player already on today's board who plays it again in another browser isn't counted: the page says so and the first stays", async () => {
+test("today's run played on another device shows as played here: its streak from the account, no way to play again", async () => {
+  // Starting state: the account already has today's run (5 in a row), and this browser has never seen it.
   const jp = await signedInPage(browser());
   const me = playerId(jp);
   await playedTodayOnBoard(me, 5);
-  await jp.page.goto(appUrl("/higher-lower"));
-  await guess(jp, todaysGuesses(1));
 
-  await jp.page.getByText("1 in a row").waitFor();
-  await jp.page.getByText("Only your first try at today's run counts on the board.").waitFor();
+  // Action: open today's run in this browser.
+  await jp.page.goto(appUrl("/higher-lower"));
+
+  // Ending state: the account's run, shown as played; nothing new stored.
+  await jp.page.getByText("You've played today's run. A new one comes at midnight Eastern.").waitFor();
+  // The result (the day board under it shows the same run too).
+  await streakShown(jp, 5).waitFor();
+  assert.equal(await button(jp, "higher").count(), 0, "no Higher button");
   assert.deepEqual(
     (await runsOf(me)).map((r) => r.streak),
     [5],
   );
-  assertNoPageErrors(jp, "second try today");
+  assertNoPageErrors(jp, "played on another device");
   await jp.context.close();
 });
 
@@ -111,7 +120,7 @@ test("today's run already finished in this browser shows its streak and can't be
   await jp.page.goto(appUrl("/higher-lower"));
 
   await jp.page.getByText("You've played today's run. A new one comes at midnight Eastern.").waitFor();
-  await jp.page.getByText("4 in a row").waitFor();
+  await streakShown(jp, 4).waitFor();
   assert.equal(await button(jp, "higher").count(), 0, "no Higher button");
   assert.equal(await button(jp, "lower").count(), 0, "no Lower button");
   assert.deepEqual(await runsOf(me), []);
@@ -126,7 +135,7 @@ test("a visitor plays today's run to a miss: the streak is shown and they're ask
     if (r.url().endsWith("/api/higher-lower")) sent.push(r.url());
   });
   await guess(jp, todaysGuesses(1));
-  await jp.page.getByText("1 in a row").waitFor();
+  await streakShown(jp, 1).waitFor();
   await jp.page.getByText("Sign in to put your streaks on the board.").waitFor();
   assert.deepEqual(sent, [], "nothing sent to the board");
   assertNoPageErrors(jp, "visitor run");
@@ -143,7 +152,7 @@ test("an ?endless= that isn't 1 plays today's run", async () => {
     // The first card (rated) is today's first player, and today's right guesses play on.
     await jp.page.getByText(run[0].name, { exact: true }).first().waitFor();
     await guess(jp, todaysGuesses(1));
-    await jp.page.getByText("1 in a row").waitFor();
+    await streakShown(jp, 1).waitFor();
     assertNoPageErrors(jp, query);
     await jp.context.close();
   }
