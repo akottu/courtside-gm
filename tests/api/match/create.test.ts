@@ -301,7 +301,7 @@ describe('POST /api/match { op: "create" }', { concurrency: true }, () => {
 });
 
 // Outside the concurrent block: it fixes Math.random's next draw, which no other test may take.
-test("with no pool given, the match gets a random pool big enough for its mode", async (t) => {
+test("with no pool given, a public (Online) match gets a random pool from every pool big enough for its mode", async (t) => {
   const host = await newSignedInPlayer();
   await openModes(host.id, "full-gm");
   // A draw that, among every pool big enough for the smallest mode, lands on one too small for Full GM:
@@ -312,11 +312,27 @@ test("with no pool given, the match gets a random pool big enough for its mode",
   const realRandom = Math.random;
   let draws = 0;
   t.mock.method(Math, "random", () => (draws++ === 0 ? (smallAt + 0.5) / anySize.length : realRandom()));
-  assert.equal((await create({ mode: "full-gm", format: "rounds" }, host)).status, 200);
+  assert.equal((await create({ mode: "full-gm", format: "rounds", visibility: "public" }, host)).status, 200);
   t.mock.restoreAll();
   const { category } = await onlyMatchOf(host);
   assert.ok(isValidPoolId(category), category);
   assert.ok(getPool(category).length >= FULL_GM.poolSize, `${category} has room for Full GM`);
+});
+
+// Outside the concurrent block too: it fixes Math.random's draws.
+test("with no pool given, a friend's match gets a random pool the host can play, never a locked one", async (t) => {
+  const host = await newSignedInPlayer();
+  const friend = await newSignedInPlayer();
+  // A brand-new player can play only the free pools; every draw aims at a locked one.
+  const all = viablePools(gameMode("standard").poolSize);
+  const lockedAt = all.findIndex((id) => !isPoolUnlocked(id, 0, [], []));
+  assert.ok(lockedAt >= 0, "some pool is locked for a new player");
+  t.mock.method(Math, "random", () => (lockedAt + 0.5) / all.length);
+  const res = await create({ mode: "standard", format: "rounds", visibility: "private", inviteeId: friend.id }, host);
+  t.mock.restoreAll();
+  assert.equal(res.status, 200);
+  const { category } = await onlyMatchOf(host);
+  assert.ok(isPoolUnlocked(category, 0, [], []), `${category} is one the host can play`);
 });
 
 function pick<T extends object, K extends keyof T>(row: T, ...keys: K[]): Pick<T, K> {

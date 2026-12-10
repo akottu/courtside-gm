@@ -94,12 +94,12 @@ export default function NewGame() {
   const showPool = (mode.kind === "1v1" && opponent !== "online") || (opponent === "friend" && mode.kind === "Group");
   const copy = startCopy(opponent, mode);
   const note = copy.note;
-  // With friends: what the button sends (a challenge, invites, or just a link).
+  // With friends: what the button sends (a challenge, invites, or a game to share the link to).
   const cta =
     opponent !== "friend"
       ? copy.cta
       : friend.invitees.length === 0
-        ? "Create & get a link"
+        ? "Create"
         : friend.maxInvites === 1
           ? `Challenge ${friend.invitees[0].display_name}`
           : `Invite ${friend.invitees.length} & set up`;
@@ -296,11 +296,7 @@ export default function NewGame() {
           <button
             onClick={start}
             disabled={!!lock || online.finding || starting}
-            className={`inline-flex min-h-12 items-center gap-2 rounded-2xl px-7 text-[17px] font-extrabold transition disabled:opacity-50 ${
-              opponent === "online"
-                ? "bg-teal-400 text-teal-950 hover:bg-teal-300"
-                : "bg-brand-500 text-neutral-950 hover:bg-brand-400"
-            }`}
+            className={`inline-flex min-h-12 items-center gap-2 rounded-2xl px-7 text-[17px] font-extrabold transition disabled:opacity-50 ${OPPONENT_TONE[opponent].button}`}
           >
             <Icon name={opponent === "online" ? "public" : "play_arrow"} />
             {online.finding

@@ -46,15 +46,17 @@ test("/profile for a visitor asks them to sign in and shows no profile or accoun
   await jp.context.close();
 });
 
-test("/profile/<id> shows another player's public card and record, but not their coins or account settings", async () => {
+test("/profile/<id> shows another player's public card, record and games (each opening its results), but not their coins or account settings", async () => {
   const viewer = await signedInPage(browser(), `${uniqueTag()} Viewer GM`);
   const name = uniqueName("Public GM");
   const other = await localProfileNamed(name);
   await setProfile(other, { coins: 9876 });
-  await savedGameOf(other, { user_won: false, series_result: "4-1" });
+  const gameId = await savedGameOf(other, { user_won: false, series_result: "4-1" });
   await viewer.page.goto(appUrl(`/profile/${other}`));
   await viewer.page.getByRole("heading", { level: 1, name }).waitFor();
   await viewer.page.getByRole("heading", { name: "Recent games" }).waitFor();
+  // Each game in the list opens its full results.
+  await viewer.page.locator(`a[href="/game/${gameId}"]`).waitFor();
   const text = await textOf(viewer, "main");
   assert.match(text, /1 game vs CPU/);
   assert.match(text, /Record 0-1 0% wins/i);

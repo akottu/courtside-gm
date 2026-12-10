@@ -38,7 +38,7 @@ test("/admin/activity shows an admin the feed of saved games", async () => {
   });
 });
 
-test("/admin/activity shows an admin the game a player just saved", async () => {
+test("/admin/activity shows an admin the game a player just saved, linking to its results", async () => {
   const name = uniqueName("Active GM");
   const owner = await localProfileNamed(name);
   // A Story Mode feed, read once before the game is saved and again (Refresh)
@@ -53,9 +53,11 @@ test("/admin/activity shows an admin the game a player just saved", async () => 
     await jp.page.getByRole("combobox", { name: "Mode" }).selectOption({ label: "Story Mode" });
     await storyFeed;
     assert.equal(await jp.page.getByRole("region", { name: "Games" }).getByText(name).count(), 0);
-    await savedGameOf(owner, { mode: "career" });
+    const gameId = await savedGameOf(owner, { mode: "career" });
     await jp.page.getByRole("button", { name: "Refresh" }).click();
     await jp.page.getByRole("region", { name: "Games" }).getByText(name).waitFor();
+    // The row opens the game's results.
+    await jp.page.getByRole("region", { name: "Games" }).locator(`a[href="/game/${gameId}"]`).waitFor();
   });
 });
 
