@@ -1,6 +1,8 @@
 "use client";
 
 import { ThemeMark } from "@/components/ui/TeamBadge";
+import RowHeader from "@/components/ui/RowHeader";
+import GmLabel from "@/components/ui/GmLabel";
 import Icon from "@/components/ui/Icon";
 import { btnDaily, btnOutline } from "@/components/ui";
 
@@ -238,24 +240,27 @@ export default function DailyThemeCard({
                         if ((ev.target as HTMLElement).closest("a")) return;
                         router.push(`/game/${e.gameId}`);
                       }}
-                      className={`flex h-[54px] cursor-pointer items-center gap-3 rounded-xl border px-3 transition ${
+                      className={`relative flex h-[54px] cursor-pointer items-center gap-3 overflow-hidden rounded-xl border px-3 transition ${
                         isMe
                           ? "border-brand-500/50 bg-brand-500/5 hover:border-brand-500/40"
                           : "border-neutral-800 bg-neutral-900/40 hover:border-brand-500/40"
                       }`}
                     >
-                      <span className="w-5 shrink-0 text-center font-mono text-xs font-bold text-neutral-500">
+                      <RowHeader style={e.avatarUrl} />
+                      <span className="relative w-5 shrink-0 text-center font-mono text-xs font-bold text-neutral-500">
                         {i + 1}
                       </span>
-                      <Avatar name={e.displayName} url={e.avatarUrl} size={26} />
+                      <Avatar name={e.displayName} url={e.avatarUrl} size={26} className="relative" />
                       <Link
                         href={`/profile/${e.userId}`}
-                        className="flex min-w-0 flex-1 cursor-pointer flex-col text-left underline-offset-2 transition hover:underline"
+                        className="relative flex min-w-0 flex-1 cursor-pointer flex-col text-left underline-offset-2 transition hover:underline"
                       >
                         <span className="flex min-w-0 items-center gap-1.5">
-                          <span className="truncate text-sm font-semibold text-white hover:text-brand-300">
-                            {e.displayName}
-                          </span>
+                          <GmLabel
+                            name={e.displayName}
+                            style={e.avatarUrl}
+                            className="text-sm font-semibold text-white"
+                          />
                           {isMe && <span className="text-3xs font-bold uppercase text-brand-400">you</span>}
                         </span>
                         {e.gmTitle && (
