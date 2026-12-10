@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PREVIEW, SCREENSHOTS } from "@/app/_shared/seo";
 import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/react";
 import { GoogleAnalytics } from "@next/third-parties/google";
@@ -51,8 +52,8 @@ const KEYWORDS = [
 ];
 
 // What link previews show (iMessage, Slack, Discord, X): this title and
-// description, plus the card from app/opengraph-image.tsx (match and group
-// links have their own, see app/match/[id]/opengraph-image.tsx).
+// description, plus a real draft screenshot (PREVIEW, src/app/_shared/seo).
+// Match, group and challenge links have their own cards (their opengraph-image.tsx).
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.courtsidegm.com"),
   title: {
@@ -70,11 +71,13 @@ export const metadata: Metadata = {
     title: "Courtside GM — Free NBA Draft Game | Blind Bid on Legends",
     description: DESCRIPTION,
     locale: "en_US",
+    images: PREVIEW,
   },
   twitter: {
     card: "summary_large_image",
     title: "Courtside GM — Free NBA Draft Game",
     description: DESCRIPTION,
+    images: [PREVIEW[0].url],
   },
   // No canonical here: it would be inherited by every page and point them all
   // at the home page. Each indexable page sets its own (src/app/_shared/seo pageMeta).
@@ -113,6 +116,14 @@ export default function RootLayout({
         isAccessibleForFree: true,
         offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
         keywords: KEYWORDS.join(", "),
+        image: `https://www.courtsidegm.com${PREVIEW[0].url}`,
+        screenshot: SCREENSHOTS.map((s) => ({
+          "@type": "ImageObject",
+          url: `https://www.courtsidegm.com${s.url}`,
+          width: s.width,
+          height: s.height,
+          caption: s.alt,
+        })),
       },
       {
         "@type": "WebSite",

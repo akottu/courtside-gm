@@ -460,16 +460,3 @@ export function cardFromParams(q: URLSearchParams): CardData {
       return { kind: "default" };
   }
 }
-
-/** Three different legends for the default card, so every share looks a little different. */
-export function randomTrio(): number[] {
-  const legends = PLAYERS.filter((p) => p.rating >= 90 && p.categories.includes("hall-of-fame"));
-  const picked: Player[] = [];
-  while (picked.length < 3 && picked.length < legends.length) {
-    const p = legends[Math.floor(Math.random() * legends.length)];
-    // Distinct players, and no two jerseys of the same team side by side.
-    if (!picked.some((q) => q.id === p.id || jerseyColors(q.teams, q.name).body === jerseyColors(p.teams, p.name).body))
-      picked.push(p);
-  }
-  return picked.map((p) => p.id);
-}

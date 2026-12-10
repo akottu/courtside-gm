@@ -2,13 +2,21 @@ import type { Metadata } from "next";
 import { SITE_NAME } from "@/content/site";
 
 /**
- * The site's link preview card (src/app/opengraph-image.tsx). A page that sets
- * its own openGraph replaces the parent's whole object, images included, so
- * every page names it again or links from that page show a blank globe.
+ * Real gameplay screenshots (public/screenshots, taken by scripts/share/capture-screenshots.mjs): the
+ * site's link preview and the structured data's screenshots, so link previews, search engines and AI
+ * answers show the actual game. 1200x630, the size link previews expect.
  */
-const PREVIEW = [
-  { url: "/opengraph-image", width: 1200, height: 630, alt: `${SITE_NAME}: $25, five legends, outbid your friends` },
+export const SCREENSHOTS = [
+  { url: "/screenshots/draft.png", width: 1200, height: 630, alt: `${SITE_NAME}: bidding $7 on a player in a draft` },
+  { url: "/screenshots/result.png", width: 1200, height: 630, alt: `${SITE_NAME}: a best-of-7 series won 4-2` },
 ];
+
+/**
+ * The link preview: the draft screenshot. A page that sets its own openGraph
+ * replaces the parent's whole object, images included, so every page names it
+ * again or links from that page show a blank globe.
+ */
+export const PREVIEW = [SCREENSHOTS[0]];
 
 /**
  * A page's metadata: its own title, description, canonical URL and link
@@ -42,7 +50,7 @@ export function pageMeta({
       card: "summary_large_image",
       title: `${title} | ${SITE_NAME}`,
       description,
-      images: ["/opengraph-image"],
+      images: [PREVIEW[0].url],
     },
     ...(noindex ? { robots: { index: false, follow: true } } : {}),
   };
