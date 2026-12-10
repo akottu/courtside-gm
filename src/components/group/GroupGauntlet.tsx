@@ -77,7 +77,7 @@ type G = GauntletState & { elimination: EliminationInfo };
 
 /**
  * The Cut (stored as the "gauntlet" group mode): last GM standing. Each round everyone still in drafts the same pool against
- * the same CPU; the lowest team score is cut. Every bid goes to the server
+ * the same CPU; the lowest power is cut. Every bid goes to the server
  * (src/server/groupGauntletServer), which sends back the draft up to your next
  * decision; the reveals play back here at the usual pace.
  */
@@ -249,7 +249,7 @@ function RoundBanner({ g, round }: { g: G; round: number }) {
         </span>
       </div>
       <p className="text-xs leading-snug text-neutral-400">
-        Everyone drafts this same pool against this same CPU. Lowest team score is cut; tied for last, more money left
+        Everyone drafts this same pool against this same CPU. Lowest power is cut; tied for last, more money left
         survives.
       </p>
     </div>
@@ -309,7 +309,7 @@ function RoundLockedIn({
               <p className="font-mono text-[40px] font-extrabold leading-none tabular-nums text-white">
                 {(log.score ?? 0).toFixed(1)}
               </p>
-              <p className="mt-1.5 text-xs font-bold uppercase tracking-[0.14em] text-neutral-400">Team score</p>
+              <p className="mt-1.5 text-xs font-bold uppercase tracking-[0.14em] text-neutral-400">Power</p>
             </div>
             <div>
               <p className="font-mono text-[40px] font-extrabold leading-none tabular-nums text-neutral-300">
@@ -485,7 +485,7 @@ function Hub({
                   </button>
                   <p className="text-center text-[13px] text-[#cbd5d5]">
                     <PoolLabel id={g.rounds[toPlay - 1].category} className="inline-flex max-w-[200px] align-bottom" />{" "}
-                    · one shot · lowest team score is cut
+                    · one shot · lowest power is cut
                   </p>
                 </>
               ) : (
@@ -505,7 +505,7 @@ function Hub({
         <section aria-labelledby="st-h" className="flex flex-col gap-2.5">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <SectionLabel id="st-h">Standings</SectionLabel>
-            <p className="text-[13px] text-neutral-400">Team score each round · tap one to see the team</p>
+            <p className="text-[13px] text-neutral-400">Power each round · tap one to see the team</p>
           </div>
           <PrizeLine prizes={CUT_PRIZES} when={done ? "paid" : "at the end"} note="CPU seats don't collect." />
           <ol className="m-0 flex list-none flex-col gap-2 p-0">
@@ -545,7 +545,7 @@ function Hub({
                       />
                     )}
                   </div>
-                  <div aria-label="Team score by round" className="flex gap-1.5 pl-[44px]">
+                  <div aria-label="Power by round" className="flex gap-1.5 pl-[44px]">
                     {Array.from({ length: rounds }, (_, i) => {
                       const round = i + 1;
                       const l = s.log.find((x) => x.round === round);
@@ -608,7 +608,7 @@ function Hub({
           <div>
             <SectionLabel as="p">Who&rsquo;s cut</SectionLabel>
             <p className="mt-1.5 text-sm leading-relaxed text-neutral-300">
-              Lowest team score each round. Tied for last, more money left survives.
+              Lowest power each round. Tied for last, more money left survives.
             </p>
           </div>
           <div>

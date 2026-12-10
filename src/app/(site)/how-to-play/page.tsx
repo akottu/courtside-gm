@@ -29,7 +29,7 @@ const MODES: [string, string, string][] = [
   ["X-Factor", "/x-factor", "Every player carries a trait that might swing a game."],
   ["Second Price", "/second-price", "The top bid wins but pays the runner-up's bid."],
   ["Open Book", "/open-book", "See every player and the order they come up in, then plan your bids."],
-  ["Luxury Tax", "/luxury-tax", "Spend past $25, up to $50, but every dollar over costs team score."],
+  ["Luxury Tax", "/luxury-tax", "Spend past $25, up to $50, but every dollar over costs power."],
   [
     "Steal",
     "/steal",
@@ -77,11 +77,11 @@ const MODES: [string, string, string][] = [
     "/perfect-team",
     "No opponent: every player has a price and you have $25. Build the best five you can.",
   ],
-  ["Beat the Number", "/beat-the-number", "Pick five who beat the day's target team, spending as little as you can."],
+  ["Power Golf", "/beat-the-number", "Pick five who beat the day's target team, spending as little as you can."],
   ["Rescue Job", "/rescue-job", "Take over a bad draft halfway with a few dollars, and win the series."],
   ["Higher or Lower", "/higher-lower", "Is the next player rated higher or lower? Keep the streak going."],
   ["Playoff Run", "/playoff-run", "You and 15 CPU GMs draft one pool, then play a 16-team bracket."],
-  ["The Cut", "/the-cut", "Every round, the lowest team score is cut. Play seven CPU GMs or your friends."],
+  ["The Cut", "/the-cut", "Every round, the lowest power is cut. Play seven CPU GMs or your friends."],
   ["Franchise of the Month", "/franchise", "Build a 13-man team over a month from a live board everyone shares."],
 ];
 
@@ -113,7 +113,7 @@ const FAQ: [string, string][] = [
   ],
   [
     "What are the Daily Draft and Weekly Challenge?",
-    "The Daily Draft is a new themed pool every day with its own leaderboard. The Weekly Challenge is one draft everyone plays against the same CPU, ranked by team rating.",
+    "The Daily Draft is a new themed pool every day with its own leaderboard. The Weekly Challenge is one draft everyone plays against the same CPU, ranked by power.",
   ],
   [
     "Can I play with friends?",

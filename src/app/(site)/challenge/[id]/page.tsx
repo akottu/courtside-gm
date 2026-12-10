@@ -49,7 +49,7 @@ export default function ChallengePage({ params }: { params: { id: string } }) {
     const challengerRecord = `${challenge.challenger_series.userWins}-${challenge.challenger_series.cpuWins}`;
     const challengerRating = challenge.challenger_team_rating?.toFixed(1) ?? "—";
 
-    // Determine who "won" the challenge: compare series result, then team rating
+    // Determine who "won" the challenge: compare series result, then power
     const creatorScore = (creatorWon ? 100 : 0) + (challenge.creator_team_rating ?? 0);
     const challengerScore = (challengerWon ? 100 : 0) + (challenge.challenger_team_rating ?? 0);
     const challengeWinner =
@@ -117,7 +117,7 @@ export default function ChallengePage({ params }: { params: { id: string } }) {
         <div className="mt-3 flex items-center justify-center gap-6">
           <div>
             <p className="font-mono text-3xl font-extrabold text-white">{creatorRating}</p>
-            <p className="text-2xs text-neutral-500">team rating</p>
+            <p className="text-2xs text-neutral-500">power</p>
           </div>
           <div className="h-10 w-px bg-neutral-800" />
           <div>
@@ -189,7 +189,7 @@ function ComparisonCard({
       <Avatar name={name} url={avatar} size={48} />
       <p className="truncate text-sm font-bold text-white">{name}</p>
       <p className="font-mono text-2xl font-extrabold text-brand-400">{rating}</p>
-      <p className="text-2xs text-neutral-500">team rating</p>
+      <p className="text-2xs text-neutral-500">power</p>
       <p className={`font-mono text-sm font-bold ${won ? "text-emerald-400" : "text-red-400"}`}>
         {won ? "W" : "L"} {record}
       </p>

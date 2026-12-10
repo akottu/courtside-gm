@@ -4,7 +4,7 @@
  *
  * - Higher or Lower: it guesses from its read of the next card, so close
  *   calls are where it slips; the run ends at its first wrong guess.
- * - Beat the Number: the cheapest five it believes beats the target (with a
+ * - Power Golf: the cheapest five it believes beats the target (with a
  *   little margin, more when its read is worse); if none, the five it rates best.
  *
  * Rescue Job is bid by the CPU logic itself (rescueMovesAs in ./modes/rescueJob).
@@ -53,7 +53,7 @@ export function botHigherLowerGuesses(runSeed: string, skill: CpuDifficulty, see
   });
 }
 
-/** A bot's five for a Beat the Number puzzle (player ids from the market). */
+/** A bot's five for a Power Golf puzzle (player ids from the market). */
 export function botBeatPicks(
   puzzle: Pick<BeatPuzzle, "market" | "pool" | "targetScore">,
   skill: CpuDifficulty,

@@ -1,4 +1,4 @@
-// Who wins a Beat the Number try from Dec 8 (beatWins, beatSeries, playBeat;
+// Who wins a Power Golf try from Dec 8 (beatWins, beatSeries, playBeat;
 // src/domain/modes/beatTheNumber.ts): the five with the higher team score, as
 // in The Cut. The best-of-7 is still played for the box score and always
 // agrees. Days before Dec 8 keep the dice.

@@ -54,7 +54,7 @@ const asPlay = (g: MissionPlay | GameRecord): MissionPlay => ("kind" in g ? g : 
 export interface MissionProgress {
   have: number;
   need: number;
-  /** "rating": `have` is the best team rating so far (one decimal), not a count. */
+  /** "rating": `have` is the best power so far (one decimal), not a count. */
   unit?: "rating";
 }
 
@@ -64,7 +64,7 @@ export interface MissionDef {
   name: string;
   description: string;
   emoji: string;
-  /** How far a period's plays get toward it (a count, or the best team rating). */
+  /** How far a period's plays get toward it (a count, or the best power). */
   have: (plays: MissionPlay[]) => number;
   need: number;
   unit?: "rating";
@@ -174,7 +174,7 @@ function bounceBacks(games: MissionPlay[]): number {
   const sorted = [...games].filter((g) => g.user_won !== null).sort((a, b) => a.played_at.localeCompare(b.played_at));
   return sorted.filter((g, i) => i > 0 && won(g) && sorted[i - 1].user_won === false).length;
 }
-/** The best team rating built (one decimal, rounded down so 89.96 doesn't show as 90.0). */
+/** The best power built (one decimal, rounded down so 89.96 doesn't show as 90.0). */
 const bestTeam = (games: MissionPlay[]) =>
   Math.floor(Math.max(0, ...games.filter(rated).map((g) => g.user_avg_rating)) * 10) / 10;
 
@@ -826,7 +826,7 @@ const ALL_WEEKLY_MISSIONS: MissionDef[] = [
   {
     id: "w-puzzle-wins-3",
     name: "Problem Solver",
-    description: "Win 3 daily puzzles (Perfect Team, Beat the Number or Rescue Job)",
+    description: "Win 3 daily puzzles (Perfect Team, Power Golf or Rescue Job)",
     emoji: "🔓",
     since: DEC_REWORK_FROM.week,
     need: 3,

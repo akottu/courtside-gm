@@ -61,7 +61,7 @@ const STEPS: Record<string, RuleStep[]> = {
     BLIND,
     {
       title: "Stars carry it",
-      text: "Your star and co-stars count most in the team score, the bench less. Money left over builds facilities.",
+      text: "Your star and co-stars count most in the power, the bench less. Money left over builds facilities.",
     },
     SERIES,
   ],
@@ -134,7 +134,7 @@ const STEPS: Record<string, RuleStep[]> = {
   "luxury-tax": [
     {
       title: `Spend past $${LUX_SOFT_CAP}`,
-      text: `Each side can spend up to $${LUX_HARD_CAP}, but every dollar past $${LUX_SOFT_CAP} costs team score, a little more for each dollar.`,
+      text: `Each side can spend up to $${LUX_HARD_CAP}, but every dollar past $${LUX_SOFT_CAP} costs power, a little more for each dollar.`,
     },
     BLIND,
     PLACE,
@@ -184,7 +184,7 @@ const STEPS: Record<string, RuleStep[]> = {
     PLACE,
     {
       title: "Your star carries the team",
-      text: `Your best player (position fit counted) counts ${ONE_MAN_STAR_WEIGHT}× in the team score and the other four ${ONE_MAN_REST_WEIGHT}× each. Fight for the star; fill the rest cheap.`,
+      text: `Your best player (position fit counted) counts ${ONE_MAN_STAR_WEIGHT}× in the power and the other four ${ONE_MAN_REST_WEIGHT}× each. Fight for the star; fill the rest cheap.`,
     },
     SERIES,
   ],
@@ -338,7 +338,7 @@ const STEPS: Record<string, RuleStep[]> = {
   "beat-the-number": [
     {
       title: "Beat the target",
-      text: "Pick five players whose team score beats the day's target team. The better team always wins the best-of-7.",
+      text: "Pick five players whose power beats the day's target team. The better team always wins the best-of-7.",
     },
     {
       title: "Spend as little as you can",
@@ -376,7 +376,7 @@ const STEPS: Record<string, RuleStep[]> = {
       title: "Same pool, same CPU",
       text: "Each round every GM drafts the same pool against the same CPU, on their own time.",
     },
-    { title: "Lowest score is cut", text: "The lowest team score is cut; tied for last, more money left survives." },
+    { title: "Lowest score is cut", text: "The lowest power is cut; tied for last, more money left survives." },
     {
       title: "Last one standing",
       text: "The CPU climbs from Rookie to Legend as the field shrinks. The last GM standing wins.",

@@ -32,7 +32,7 @@ test("a solved daily Perfect Team puzzle shows its score and rating move, marked
   );
 });
 
-test("a Beat the Number win shows the series from the player's side, and the cost against par", () => {
+test("a Power Golf win shows the series from the player's side, and the cost against par", () => {
   const g = toPuzzleActivity(
     {
       source: "beat-the-number",

@@ -82,7 +82,7 @@ export default function PerfectTeamBoard({
           · {picks.length} of {PERFECT_ROSTER} picked
         </p>
         <p className="text-sm text-neutral-300">
-          Team score{" "}
+          Power{" "}
           <span className="text-lg font-black tabular-nums text-white">{score === null ? "—" : score.toFixed(1)}</span>
         </p>
       </div>

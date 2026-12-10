@@ -9,7 +9,7 @@
  *    rivals might bid, try each bid that would top them, play the rest of
  *    the draft out for each, and keep the best. A finished draft is scored
  *    by how the team would fare against each of the others (the bracket is
- *    seeded by team rating, every round a series with the same luck as 1v1).
+ *    seeded by power, every round a series with the same luck as 1v1).
  *    With seven rivals that needs many imagined drafts to pay off, so only
  *    the top two levels do it.
  *

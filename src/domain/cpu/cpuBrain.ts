@@ -447,7 +447,7 @@ export function cpuWinChance(state: DraftState): number {
     user = expandPackageRoster(state, user).roster;
     cpu = expandPackageRoster(state, cpu).roster;
   }
-  // Luxury Tax: each side's tax comes off its team score. One-Man Show: the star counts double, the rest half.
+  // Luxury Tax: each side's tax comes off its power. One-Man Show: the star counts double, the rest half.
   const tax = state.luxuryTax ? luxuryTaxes(state) : { user: 0, cpu: 0 };
   if (state.oneManShow) {
     const lean = oneManAdjust({ userRoster: user, cpuRoster: cpu });

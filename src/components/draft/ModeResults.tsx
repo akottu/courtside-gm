@@ -276,7 +276,7 @@ export default function ModeResults({
               <PoolLabel id={draft.category} /> · vs {opponent}
             </p>
             <p className="text-[15px] text-neutral-200">
-              Team score <strong className="font-mono">{userStrength.toFixed(1)}</strong> vs{" "}
+              Power <strong className="font-mono">{userStrength.toFixed(1)}</strong> vs{" "}
               <span className="font-mono">{cpuStrength.toFixed(1)}</span>
             </p>
           </>

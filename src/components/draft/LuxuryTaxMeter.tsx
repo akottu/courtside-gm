@@ -4,7 +4,7 @@ import { LUX_SOFT_CAP, luxuryTax, nextDollarTax, spentOn } from "@/domain/modes/
 
 /**
  * Luxury Tax's meter: what you've spent against the soft and hard caps, the
- * tax it costs your team score so far, and what the next dollar would add.
+ * tax it costs your power so far, and what the next dollar would add.
  * `opponent` names the other side, whose tax is shown too.
  */
 export default function LuxuryTaxMeter({ draft, opponent = "CPU" }: { draft: DraftState; opponent?: string }) {

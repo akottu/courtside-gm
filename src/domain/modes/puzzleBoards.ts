@@ -19,7 +19,7 @@ export const DAY_BOARD_RULE: Record<DayBoardFormat, string> = {
   "perfect-team": "best team, then fastest",
   "higher-lower": "longest streak, then fastest",
   "beat-the-number": "furthest under par, then fastest",
-  "rescue-job": "rescues by team score, then fastest",
+  "rescue-job": "rescues by power, then fastest",
 };
 
 /** A row as a day board function returns it (each puzzle fills its own columns). */
@@ -108,7 +108,7 @@ export interface MyPuzzleDayRaw {
     cost?: number;
     par?: number;
     series_result?: string;
-    /** The players picked (Perfect Team, Beat the Number), to replay the recap. */
+    /** The players picked (Perfect Team, Power Golf), to replay the recap. */
     picks?: number[];
     /** Each bid, -1 a pass (Rescue Job), to replay the recap. */
     moves?: number[];
@@ -120,7 +120,7 @@ export interface MyPuzzleDayRaw {
  * puzzle records it in the browser ("Perfect!", "7 in a row", "−3 to par",
  * "Rescued 4-2"), so it reads the same on every device. Perfect Team's
  * saved try has no "% of perfect": a top score is "Perfect!", any other its
- * team score.
+ * power.
  */
 export function myPuzzleDays(rows: readonly MyPuzzleDayRaw[]): Partial<Record<DayBoardFormat, string>> {
   const out: Partial<Record<DayBoardFormat, string>> = {};
@@ -128,7 +128,7 @@ export function myPuzzleDays(rows: readonly MyPuzzleDayRaw[]): Partial<Record<Da
     if (!isDayBoardFormat(format) || !r) continue;
     switch (format) {
       case "perfect-team":
-        out[format] = (r.result ?? 0) >= 1 ? "Perfect!" : `Team ${(r.score ?? 0).toFixed(1)}`;
+        out[format] = (r.result ?? 0) >= 1 ? "Perfect!" : `Power ${(r.score ?? 0).toFixed(1)}`;
         break;
       case "higher-lower":
         out[format] = `${r.streak ?? 0} in a row`;

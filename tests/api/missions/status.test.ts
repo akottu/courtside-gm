@@ -37,7 +37,7 @@ const missions = (player: TestPlayer | null) => POST(post("/api/missions", {}, p
 const coinsOf = async (id: string) =>
   ((await admin.from("profiles").select("coins").eq("id", id).single()).data?.coins as number) ?? 0;
 
-/** Starting state: a player who, a minute ago, won 2 Standard games, lost a Steal game and played Beat the Number. */
+/** Starting state: a player who, a minute ago, won 2 Standard games, lost a Steal game and played Power Golf. */
 async function playerWhoPlayed() {
   const player = await newSignedInPlayer();
   const at = (s: number) => new Date(Date.now() - 60_000 + s * 1000).toISOString();

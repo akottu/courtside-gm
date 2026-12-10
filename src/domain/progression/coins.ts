@@ -17,7 +17,7 @@ export const COINS = {
   // The same as against a CPU: what you play only changes how far your rating moves.
   PVP_WIN: 100,
   PVP_LOSS: 25,
-  /** A day's puzzle (Perfect Team, Higher or Lower, the Grid, Connections, Beat the Number, Rescue Job), first try:
+  /** A day's puzzle (Perfect Team, Higher or Lower, the Grid, Connections, Power Golf, Rescue Job), first try:
    *  a win's coins for beating it, a loss's for trying, and between them for a draw. */
   PUZZLE_DRAW: 50,
 
@@ -60,7 +60,7 @@ export const COINS = {
    *  color (each upgrade paid on its own), and the three price levels of courts and headers. */
   PREMIUM_TIERS: [2000, 5000, 10000] as const,
 
-  // Daily draft leaderboard (top 5 by team rating, wins only)
+  // Daily draft leaderboard (top 5 by power, wins only)
   // Big incentive to play dailies and compete for the top spot
   DAILY_1ST: 500,
   DAILY_2ND: 250,
@@ -68,14 +68,14 @@ export const COINS = {
   DAILY_4TH: 50,
   DAILY_5TH: 25,
 
-  // Weekly challenge leaderboard (top 5 by team rating, wins only)
+  // Weekly challenge leaderboard (top 5 by power, wins only)
   CHALLENGE_1ST: 1000,
   CHALLENGE_2ND: 500,
   CHALLENGE_3RD: 300,
   CHALLENGE_4TH: 150,
   CHALLENGE_5TH: 75,
 
-  // Mode of the Week leaderboard (one ranked try each: wins, then margin, then team score)
+  // Mode of the Week leaderboard (one ranked try each: wins, then margin, then power)
   MODE_WEEK_1ST: 1000,
   MODE_WEEK_2ND: 500,
   MODE_WEEK_3RD: 300,

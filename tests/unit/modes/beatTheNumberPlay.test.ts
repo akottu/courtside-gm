@@ -1,4 +1,4 @@
-// Playing a Beat the Number puzzle (playBeat, beatSeries, toParText,
+// Playing a Power Golf puzzle (playBeat, beatSeries, toParText,
 // beatShare; src/domain/modes/beatTheNumber.ts): five market players play the
 // target on the puzzle's own dice; the score is what they cost, against par.
 // (Dec 3 is before par moved above the best score, so its par team scores E.)
@@ -29,7 +29,7 @@ test("golf-style text and the share line", () => {
   assert.equal(toParText(3), "+3");
   assert.equal(toParText(-2), "−2");
   const line = beatShare(P, playBeat(P, parIds)!);
-  assert.match(line, /^Courtside GM · Beat the Number · 2026-12-03\n⛳ \$\d+ \(E\) · won 4-\d$/);
+  assert.match(line, /^Courtside GM · Power Golf · 2026-12-03\n⛳ \$\d+ \(E\) · won 4-\d$/);
 });
 
 // ── Sad ──────────────────────────────────────────────────────────────

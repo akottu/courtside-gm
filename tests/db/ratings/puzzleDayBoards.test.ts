@@ -116,7 +116,7 @@ describe("ratings/puzzleDayBoards", () => {
     );
   });
 
-  test("Beat the Number: least spent first among the winners, the same spend to the faster try; then the losses", async () => {
+  test("Power Golf: least spent first among the winners, the same spend to the faster try; then the losses", async () => {
     const day = `t-${randomUUID()}`;
     const r = await asCaller(db, { as: "visitor" }, async (tx) => {
       const slow = await opened(tx, "beat-the-number", day, at(0));

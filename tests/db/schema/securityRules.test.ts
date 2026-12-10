@@ -29,7 +29,7 @@ describe("schema/securityRules", () => {
    * schema comment. Signed-in players may run these too (see PLAYER_ONLY).
    */
   const VISITORS_MAY_RUN: Record<string, string> = {
-    "get_beat_number_board(text,integer)": "03-ratings: Beat the Number, each player's try at the day's puzzle",
+    "get_beat_number_board(text,integer)": "03-ratings: Power Golf, each player's try at the day's puzzle",
     "get_rescue_job_board(text,integer)": "03-ratings: Rescue Job, each player's try at the day's rescue",
     "get_higher_lower_board(text,integer)": "03-ratings: Higher or Lower, each player's run at the day's run",
     "get_perfect_team_board(text,integer)": "03-ratings: Perfect Team, each player's first try at the day's puzzle",

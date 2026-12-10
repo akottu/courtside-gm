@@ -194,7 +194,7 @@ export default function WeeklyChallenge({
           </div>
           {/* How the board is ranked; the live board also says what it pays. */}
           <p className="text-2xs text-neutral-500 md:self-end">
-            {past ? "Ranked" : "Live standings · ranked"} by series result, then team rating, then fewest tries
+            {past ? "Ranked" : "Live standings · ranked"} by series result, then power, then fewest tries
           </p>
           {failed ? (
             <p className="text-xs text-neutral-600 md:self-start">Standings are unavailable right now.</p>

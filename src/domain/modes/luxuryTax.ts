@@ -1,11 +1,11 @@
 /**
  * Luxury Tax: the standard 5-man draft with a soft cap. Each side has
  * LUX_SOFT_CAP to spend as usual, but may keep bidding up to LUX_HARD_CAP.
- * Every dollar past the soft cap costs team score, and the cost grows with
+ * Every dollar past the soft cap costs power, and the cost grows with
  * each dollar: LUX_TAX_BASE × (LUX_TAX_GROWTH^dollars over − 1). A few dollars
  * over for a star can be worth it; $20 over almost never is.
  *
- * The tax comes off the team score the series plays with (and the results
+ * The tax comes off the power the series plays with (and the results
  * show), the same against the CPU, a friend or online.
  */
 import type { DraftState } from "@/domain/draft/draft";

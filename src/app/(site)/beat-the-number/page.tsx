@@ -7,12 +7,12 @@ import PageSkeleton from "@/components/ui/PageSkeleton";
 
 export const metadata: Metadata = pageMeta({
   path: "/beat-the-number",
-  title: "Beat the Number — NBA Draft Golf Puzzle",
+  title: "Power Golf — NBA Draft Puzzle",
   description:
     "Pick five NBA players at set prices who beat the target team in a best-of-7, spending as little as you can. A new puzzle every day; lowest score wins.",
 });
 
-/** Beat the Number: a daily golf puzzle (src/domain/modes/beatTheNumber). */
+/** Power Golf: a daily golf puzzle (src/domain/modes/beatTheNumber). */
 export default function BeatTheNumberPage() {
   return (
     <PageMain>

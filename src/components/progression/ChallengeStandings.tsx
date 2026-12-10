@@ -59,7 +59,7 @@ export default function ChallengeStandings({ rows, meId, limit = 10 }: Challenge
         </span>
         <span
           className="flex w-14 shrink-0 flex-col items-end leading-tight"
-          title="Your team rating vs the CPU team you faced"
+          title="Your power vs the CPU team you faced"
         >
           <span className="font-mono text-sm font-bold text-brand-400">{Number(row.team_rating).toFixed(1)}</span>
           {rank <= CHALLENGE_REWARDS.length ? (

@@ -10,7 +10,7 @@ import { readCached, writeCached } from "./useCachedState";
 import type { RatedAttemptState } from "./useDailyRating";
 
 /**
- * A Beat the Number puzzle: today's (no id) or a practice one. Picks, the
+ * A Power Golf puzzle: today's (no id) or a practice one. Picks, the
  * series once played, and for today's: whether the try counted on the
  * server (the first one does) and the day's board. Today's try is remembered
  * in this browser, so coming back shows it.

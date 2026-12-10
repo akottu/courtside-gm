@@ -102,7 +102,7 @@ export interface DailyEntry {
   gameId: string;
 }
 
-/** A game's final team score (chemistry in), as its results screen shows it; older games saved only the average. */
+/** A game's final power (chemistry in), as its results screen shows it; older games saved only the average. */
 const finalTeamScore = (r: Record<string, unknown>): number => Number(r.user_final_rating ?? r.user_avg_rating) || 0;
 
 /** Every winner of one day's Daily Draft, best team first (fillers only where real GMs haven't reached). */

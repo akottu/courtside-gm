@@ -8,7 +8,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 /**
- * A player's try at today's Beat the Number. POST { day, picks } (five player
+ * A player's try at today's Power Golf. POST { day, picks } (five player
  * ids) → { won, cost, par, seriesResult, counted }. Only today's puzzle, and
  * only the first try counts.
  */

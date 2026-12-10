@@ -15,7 +15,7 @@ import { beatShare, BTN_ROSTER, practiceBeatId, toParText } from "@/domain/modes
 import BeatNumberBoard from "./BeatNumberBoard";
 import PuzzleRatingNote from "./PuzzleRatingNote";
 
-/** Beat the Number: today's puzzle (or ?p= a practice one), its result and the day's board. */
+/** Power Golf: today's puzzle (or ?p= a practice one), its result and the day's board. */
 export default function BeatTheNumber() {
   const params = useSearchParams();
   const router = useRouter();
@@ -39,7 +39,7 @@ export default function BeatTheNumber() {
           {g.daily ? "Today's puzzle" : "Practice puzzle"}
         </p>
         <h1 className="text-2xl font-extrabold text-white">
-          Beat the Number · <PoolLabel id={puzzle.pool} />
+          Power Golf · <PoolLabel id={puzzle.pool} />
         </h1>
         <p className="text-sm text-neutral-400">
           Pick {BTN_ROSTER} who beat the team below in a best-of-7, spending as little as you can. Your score is what

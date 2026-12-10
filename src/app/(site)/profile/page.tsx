@@ -300,7 +300,7 @@ export default function ProfilePage() {
                       value={`${stats.streak.type === "win" ? "W" : "L"}${stats.streak.count}`}
                       sub={stats.streak.type === "win" ? "wins in a row" : "losses in a row"}
                     />
-                    <StatTile label="Avg Team Rating" value={stats.avgTeamRating.toFixed(1)} sub="across all games" />
+                    <StatTile label="Avg Power" value={stats.avgTeamRating.toFixed(1)} sub="across all games" />
                     <StatTile
                       label="Best Team"
                       value={stats.bestTeam ? stats.bestTeam.avgRating.toFixed(1) : "—"}

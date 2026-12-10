@@ -1,4 +1,4 @@
-// Making a Beat the Number puzzle (makeBeatPuzzle, isBeatId, practiceBeatId;
+// Making a Power Golf puzzle (makeBeatPuzzle, isBeatId, practiceBeatId;
 // src/domain/modes/beatTheNumber.ts): a market of fifteen priced players, a
 // target team of five others, the best score (the cheapest five that win) and
 // par, a quarter above it from Dec 8 (parFor).

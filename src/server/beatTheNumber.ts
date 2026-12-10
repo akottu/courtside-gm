@@ -1,6 +1,6 @@
 import "server-only";
 /**
- * Beat the Number on the server (src/domain/modes/beatTheNumber.ts): a
+ * Power Golf on the server (src/domain/modes/beatTheNumber.ts): a
  * player's one try at today's puzzle, replayed here from the picks (the
  * browser's result isn't trusted) and kept for the day's board.
  */

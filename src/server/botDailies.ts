@@ -126,7 +126,7 @@ export async function botPlayDailies(db: SupabaseClient, bot: Bot, now: Date): P
   if (!done.has(puzzleIds[1])) {
     const out = await recordBeat(db, bot.id, day, botBeatPicks(p.beat, bot.skill, seed)).catch((e: Error) => e);
     log.push(
-      `${bot.name} Beat the Number: ${out instanceof Error ? out.message : out.won ? `won for $${out.cost} (par ${out.par})` : "lost"}`,
+      `${bot.name} Power Golf: ${out instanceof Error ? out.message : out.won ? `won for $${out.cost} (par ${out.par})` : "lost"}`,
     );
   }
   if (!done.has(puzzleIds[2])) {

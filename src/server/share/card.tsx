@@ -356,7 +356,7 @@ function Card(d: CardData) {
         <Frame>
           <Label>Weekly challenge · {catName(d.category)}</Label>
           <Big size={104}>{`#${d.rank} of ${d.of} this week`}</Big>
-          <Sub>{`${d.score} · team rating ${d.rating} · same draft for everyone`}</Sub>
+          <Sub>{`${d.score} · power ${d.rating} · same draft for everyone`}</Sub>
           <div style={{ display: "flex", marginTop: 0 }}>
             <Lineup ids={d.lineup} category={d.category} size={160} />
           </div>
@@ -388,7 +388,7 @@ function Card(d: CardData) {
         <Frame>
           <Label>{catName(d.category)} · Challenge</Label>
           <Big size={84}>{`${d.creator} ${d.won ? "won" : "lost"} ${d.score} — beat their lineup?`}</Big>
-          <Sub>Team rating {d.rating} · same player pool for you</Sub>
+          <Sub>Power {d.rating} · same player pool for you</Sub>
           <div style={{ display: "flex", marginTop: 6 }}>
             <Lineup ids={d.lineup} category={d.category} size={160} />
           </div>

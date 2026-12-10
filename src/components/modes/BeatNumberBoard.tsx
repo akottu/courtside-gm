@@ -8,7 +8,7 @@ import { costOf, perfectBreakdown } from "@/domain/modes/perfectTeam";
 import PerfectLineup from "./PerfectLineup";
 
 /**
- * Beat the Number's table: par and the team to beat, the five you've picked
+ * Power Golf's table: par and the team to beat, the five you've picked
  * with what they cost, and the fifteen on the market. Tap to add or drop.
  */
 export default function BeatNumberBoard({
@@ -40,7 +40,7 @@ export default function BeatNumberBoard({
           <span className="font-bold text-violet-300">${puzzle.par}</span>
         </p>
         <p>
-          Your team <span className="font-black tabular-nums text-white">{full ? mine.score.toFixed(1) : "—"}</span> vs{" "}
+          Your power <span className="font-black tabular-nums text-white">{full ? mine.score.toFixed(1) : "—"}</span> vs{" "}
           <span className="font-black tabular-nums text-white">{puzzle.targetScore.toFixed(1)}</span>
           {/* Days before the score decided it (dice did) make no such promise. */}
           {full && scoreDecides(puzzle.id) && (

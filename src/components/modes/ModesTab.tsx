@@ -17,7 +17,7 @@ const VIA: Record<NonNullable<ModeStatus["via"]>, string> = {
 /**
  * The profile's Modes tab: every mode, in the order New game lists them (runs,
  * daily puzzles, heads up, group), which are open, and how to open the rest.
- * Modes outside the unlock ladder (the daily puzzles, Beat the Number, Rescue
+ * Modes outside the unlock ladder (the daily puzzles, Power Golf, Rescue
  * Job) are always open.
  */
 export default function ModesTab() {

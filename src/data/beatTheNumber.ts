@@ -1,4 +1,4 @@
-/** Beat the Number: sending today's try (/api/beat-the-number). */
+/** Power Golf: sending today's try (/api/beat-the-number). */
 import type { RatedOutcome } from "./dailyRatings";
 import { postAsUser } from "./getAccessToken";
 

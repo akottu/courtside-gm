@@ -8,7 +8,7 @@ import { beatResult, dailyRatedId, higherLowerResult, rescueResult, resultWord }
 
 // ── Happy ────────────────────────────────────────────────────────────
 
-test("Beat the Number: at or under par wins, 1 to 3 over draws, 4 over loses", () => {
+test("Power Golf: at or under par wins, 1 to 3 over draws, 4 over loses", () => {
   assert.deepEqual(
     [-2, 0, 1, 3, 4].map((toPar) => beatResult(true, toPar)),
     [1, 1, 0.5, 0.5, 0],

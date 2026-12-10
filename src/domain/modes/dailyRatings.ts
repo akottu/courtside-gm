@@ -16,7 +16,7 @@ export const dailyRatedId = (format: DailyRatedFormat, day: string) => `${format
 /** A new day's puzzle starts here, and settles as people play it. */
 export const DAILY_PUZZLE_START = 1000;
 
-/** Beat the Number: at or under par wins, up to 3 over draws; more, or losing the series, loses. */
+/** Power Golf: at or under par wins, up to 3 over draws; more, or losing the series, loses. */
 export const BEAT_DRAW_OVER = 3;
 export function beatResult(won: boolean, toPar: number | null): PuzzleResult {
   if (!won || toPar === null) return 0;

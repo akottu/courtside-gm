@@ -65,7 +65,7 @@ export interface GameRecord {
   cpu_roster: SavedRosterSlot[];
   user_avg_rating: number;
   cpu_avg_rating: number;
-  /** Post-chemistry team rating used in the actual simulation. Null on older rows. */
+  /** Post-chemistry power used in the actual simulation. Null on older rows. */
   user_final_rating?: number | null;
   cpu_final_rating?: number | null;
   series_result: string;

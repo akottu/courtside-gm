@@ -152,7 +152,7 @@ export default function FranchisePage() {
       const c = r.claimed;
       setToast({
         good: true,
-        text: `Signed ${c.player.name} for $${c.price}${c.cut ? `. ${c.cut.name} makes way` : ""}. Team score ${c.after.toFixed(1)}.`,
+        text: `Signed ${c.player.name} for $${c.price}${c.cut ? `. ${c.cut.name} makes way` : ""}. Power ${c.after.toFixed(1)}.`,
       });
     } else {
       setToast({ good: false, text: r.error });
@@ -231,7 +231,7 @@ export default function FranchisePage() {
                   sub={`+$${DAILY_MONEY} each day you come back · $${me.spent} spent`}
                 />
                 <Stat
-                  label="Team score"
+                  label="Power"
                   value={me.score.toFixed(1)}
                   sub={`roster ${rosterScore(myPlayers, data?.month).toFixed(1)} + facilities ${facility.now.bonus}`}
                 />
@@ -299,7 +299,7 @@ export default function FranchisePage() {
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <SectionLabel id="league-h">Power rankings</SectionLabel>
               <p className="text-xs text-neutral-400">
-                Team score, straight up, with each team&rsquo;s money left. The top {FRANCHISE_PLAYOFF_TEAMS} make the
+                Power, straight up, with each team&rsquo;s money left. The top {FRANCHISE_PLAYOFF_TEAMS} make the
                 playoffs.
               </p>
             </div>

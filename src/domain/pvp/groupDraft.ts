@@ -31,7 +31,7 @@ import {
  * $0 left sits out: their forced $0 would drag the middle down and hand them
  * players for nothing. They fill their roster from the free leftovers.
  *
- * Afterwards the teams are seeded by team rating into a playoff bracket (4
+ * Afterwards the teams are seeded by power into a playoff bracket (4
  * or 8 spots; top seeds get any byes) and every round is a 7-game series.
  *
  * All randomness (pool, starting priority, slot ties, games) goes through
@@ -565,7 +565,7 @@ export function playBracket(state: GroupState): GroupResults {
   const ratings = state.seats.map((s) =>
     Number((teamStrength(s.roster) + chemistryBoost(s.roster, state.category)).toFixed(2)),
   );
-  // Better team rating seeds higher; equal ratings fall back to priority order.
+  // Better power seeds higher; equal ratings fall back to priority order.
   const seeds = state.seats
     .map((_, i) => i)
     .sort((x, y) => ratings[y] - ratings[x] || state.priority.indexOf(x) - state.priority.indexOf(y));

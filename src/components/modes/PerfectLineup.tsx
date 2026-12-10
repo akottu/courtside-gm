@@ -12,7 +12,7 @@ interface Props {
 /**
  * One Perfect Team lineup, laid out like the results screen: each player in
  * his seat with his out-of-position penalty and chemistry bonus, then the sum
- * that makes the team score.
+ * that makes the power.
  */
 export default function PerfectLineup({ title, breakdown, highlight = false }: Props) {
   const { roster, strength, chemistry, score, bonuses, groups } = breakdown;

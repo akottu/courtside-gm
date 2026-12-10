@@ -507,7 +507,7 @@ export async function cutWinnerShown(jp: JourneyPage, label: string): Promise<st
  * "CPU" tag dropped (src/components/group/GroupGauntlet.tsx Hub).
  */
 export async function cutStandingsShown(jp: JourneyPage, ownName: string | null): Promise<string[]> {
-  const rows = jp.page.getByRole("listitem").filter({ has: jp.page.getByLabel("Team score by round") });
+  const rows = jp.page.getByRole("listitem").filter({ has: jp.page.getByLabel("Power by round") });
   await rows.first().waitFor();
   const out: string[] = [];
   for (let i = 0; i < (await rows.count()); i++) {

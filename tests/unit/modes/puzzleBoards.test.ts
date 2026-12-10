@@ -47,7 +47,7 @@ test("Higher or Lower rows show the streak", () => {
   );
 });
 
-test("Beat the Number places the winners by spend against par; a lost series has no place", () => {
+test("Power Golf places the winners by spend against par; a lost series has no place", () => {
   const rows = dayBoardRows("beat-the-number", [
     raw({ won: true, cost: 31, par: 38 }),
     raw({ won: true, cost: 38, par: 38 }),
@@ -150,7 +150,7 @@ test("a try that fell short reads as such: a team score, over par, even par, a l
       { format: "beat-the-number", result: { won: true, cost: 41, par: 38 } },
       { format: "rescue-job", result: { won: false, series_result: "4-1" } },
     ]),
-    { "perfect-team": "Team 85.0", "beat-the-number": "+3 to par", "rescue-job": "Lost 4-1" },
+    { "perfect-team": "Power 85.0", "beat-the-number": "+3 to par", "rescue-job": "Lost 4-1" },
   );
   assert.deepEqual(myPuzzleDays([{ format: "beat-the-number", result: { won: true, cost: 38, par: 38 } }]), {
     "beat-the-number": "Even par",

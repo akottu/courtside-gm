@@ -31,7 +31,7 @@ test("a Legend reads the cards better than a Rookie: longer runs over a week", (
   assert.ok(total("legend") > total("rookie"));
 });
 
-test("a bot's Beat the Number try is five different players from the market", () => {
+test("a bot's Power Golf try is five different players from the market", () => {
   const puzzle = makeBeatPuzzle(dailyBeatId(DAYS[0]));
   const picks = botBeatPicks(puzzle, "all-star", "t");
   assert.equal(new Set(picks).size, 5);

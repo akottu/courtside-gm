@@ -11,7 +11,7 @@ export const asFranchisePlayer = (p: FranchisePlayerView): Player =>
  * A 13-man Franchise roster as the lineup it will actually play: every claim
  * re-seats it in its best spots (src/domain/modes/fullGm seatGm), shown with
  * the same cards as a game's final lineups, each spot with its weight in the
- * team score (the Star ⭐ ×2, Co-Stars 🌟 ×1.5) and what was paid for each
+ * power (the Star ⭐ ×2, Co-Stars 🌟 ×1.5) and what was paid for each
  * player; open spots play as minimum contracts.
  */
 /** Spots in the first of the two columns: the starters and the 6th man. */
@@ -33,7 +33,7 @@ export default function FranchiseRoster({
   const seated = seatGm(players);
   const stars = designateStars(seated);
   const cost = new Map(paid.map((p) => [p.id, p.paid ?? 0]));
-  // Each spot's weight in the team score, as on a Full GM result: the Star ×2, Co-Stars ×1.5.
+  // Each spot's weight in the power, as on a Full GM result: the Star ×2, Co-Stars ×1.5.
   const impactNote = (i: number): { text: string; tone: "star" | "costar" | "plain" | "dim" } => {
     const { multiplier, role } = gmImpact(i, stars);
     return {

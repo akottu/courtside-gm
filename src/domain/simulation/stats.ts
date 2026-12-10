@@ -5,7 +5,7 @@ import type { GameRecord } from "@/domain/gameRecord";
 import type { CategoryId } from "@/domain/types";
 
 export interface CategoryRecord {
-  /** Highest average team rating drafted in this game type. */
+  /** Highest average power drafted in this game type. */
   bestRating: number;
   category: CategoryId | string;
   name: string;

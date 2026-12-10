@@ -7,7 +7,7 @@ export const metadata: Metadata = pageMeta({
   path: "/luxury-tax",
   title: "Luxury Tax — Go Over the Cap in an NBA Draft",
   description:
-    "Spend past the $25 cap, up to $50, for the NBA players you want, but every dollar over costs your team score, more each time. An auction draft against the CPU.",
+    "Spend past the $25 cap, up to $50, for the NBA players you want, but every dollar over costs your power, more each time. An auction draft against the CPU.",
 });
 
 export default function Layout({ children }: { children: React.ReactNode }) {
