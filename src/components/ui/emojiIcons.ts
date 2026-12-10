@@ -7,9 +7,15 @@ import type { IconName } from "./iconPaths";
  */
 const EMOJI_ICONS: Record<string, IconName> = {
   // Modes
+  "🥷": "domino_mask",
+  "🔍": "search",
+  "🔖": "sell",
+  "👆": "ads_click",
+  "🫂": "groups_3",
+  "⛺": "camping",
   "⭐": "star",
   "🎤": "mic",
-  "🐍": "sync_alt",
+  "🐍": "gesture",
   "🔂": "replay",
   "🍰": "cake",
   "🏷️": "loyalty",

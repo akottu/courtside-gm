@@ -68,7 +68,7 @@ const ENTRIES: Omit<ModeInfo, "color">[] = [
   {
     id: "mystery",
     name: "Mystery",
-    emoji: "❓",
+    emoji: "🔍",
     href: "/mystery",
     tagline: "Players hidden until they're won · buy hints",
     kind: "1v1",
@@ -77,7 +77,7 @@ const ENTRIES: Omit<ModeInfo, "color">[] = [
   {
     id: "nomination",
     name: "Nomination",
-    emoji: "🎯",
+    emoji: "🗣️",
     href: "/nomination",
     tagline: "Take turns picking who's up for bid",
     kind: "1v1",
@@ -122,7 +122,7 @@ const ENTRIES: Omit<ModeInfo, "color">[] = [
   {
     id: "survivor",
     name: "Survivor",
-    emoji: "🕯️",
+    emoji: "⛺",
     href: "/survivor",
     tagline: "Draft once · win and your best player retires · how long can it last?",
     kind: "Solo",
@@ -194,7 +194,7 @@ const ENTRIES: Omit<ModeInfo, "color">[] = [
   {
     id: "read-the-room",
     name: "Read the Room",
-    emoji: "🎯",
+    emoji: "🫂",
     href: "/read-the-room",
     tagline: "3–8 GMs, one player at a time · the middle bid wins, not the highest",
     kind: "Group",
@@ -212,7 +212,7 @@ const ENTRIES: Omit<ModeInfo, "color">[] = [
   {
     id: "second-price",
     name: "Second Price",
-    emoji: "2️⃣",
+    emoji: "🔖",
     href: "/second-price",
     tagline: "Top bid wins, but pays the runner-up's bid",
     kind: "1v1",
@@ -239,7 +239,7 @@ const ENTRIES: Omit<ModeInfo, "color">[] = [
   {
     id: "steal",
     name: "Steal",
-    emoji: "✋",
+    emoji: "🥷",
     href: "/steal",
     tagline: "Twice a draft, take a player they just won · free, and their money's gone",
     kind: "1v1",
@@ -311,7 +311,7 @@ const ENTRIES: Omit<ModeInfo, "color">[] = [
   {
     id: "pick-auction",
     name: "Pick Auction",
-    emoji: "☝️",
+    emoji: "👆",
     href: "/pick-auction",
     tagline: "Bid for the next pick, not a player · the winner takes anyone left",
     kind: "1v1",

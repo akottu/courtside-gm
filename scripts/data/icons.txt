@@ -1,6 +1,12 @@
 # Material Symbols the app uses. Rebuild src/components/ui/iconPaths.ts after editing (see scripts/data/build-icons.mjs).
 
 # Modes
+domino_mask
+sell
+ads_click
+groups_3
+camping
+gesture
 star
 sports_basketball
 assignment
