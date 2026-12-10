@@ -1,7 +1,7 @@
 "use client";
 
 import ShopNudge from "@/components/shop/ShopNudge";
-import { wornCourt } from "@/domain/progression/cosmetics";
+import { sideCourts, wornCourt } from "@/domain/progression/cosmetics";
 import { type PlayerNote } from "./NoteChip";
 import { oneManNote } from "./oneManNote";
 import { marketNote } from "./marketNote";
@@ -85,7 +85,7 @@ interface ModeResultsProps {
   /** A player each side drafted who doesn't play (Package Deal's cut), shown under its lineup. */
   benched?: { user?: RosterEntry | null; cpu?: RosterEntry | null; label: string };
   /** The courts behind each lineup (premium cosmetics) and the user side's name for its center circle.
-   *  Leave out for yours behind your lineup and none behind the opponent's. */
+   *  Leave out for yours behind both lineups (the CPU plays on your court); head-to-head passes both. */
   courts?: { user?: string | null; opp?: string | null; userName?: string };
 }
 
@@ -128,7 +128,8 @@ export default function ModeResults({
   const rules = rulesOf(draft);
   const myStyle = useMyStyle();
   const { displayName } = useAuth();
-  const courtOf = (side: Side) => (side === "user" ? (courts ? courts.user : wornCourt(myStyle)) : courts?.opp);
+  const sides = sideCourts(courts, wornCourt(myStyle));
+  const courtOf = (side: Side) => (side === "user" ? sides.user : sides.opp);
   const courtName = (side: Side) => (side === "user" ? (courts?.userName ?? displayName) : opponent);
   const won = series.winner === "user";
   // Snake Draft and You Cut, I Choose have no money: no prices, no money highlights.

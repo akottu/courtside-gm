@@ -109,6 +109,19 @@ export { NO_AVATAR };
 export const wornCourt = (style: ProfileStyle | null | undefined): string | undefined =>
   withTier(style?.court, style?.courtTier);
 
+/**
+ * The courts behind each side of a game. Given `opp` (a head-to-head game), each side has its own;
+ * otherwise it's a game against the CPU, which plays on the user side's court too. `mine` is the
+ * signed-in GM's court, for a page that passes no courts (their own game).
+ */
+export function sideCourts(
+  courts: { user?: string | null; opp?: string | null } | undefined,
+  mine: string | undefined,
+): { user: string | undefined; opp: string | undefined } {
+  const user = (courts ? courts.user : mine) ?? undefined;
+  return { user, opp: courts && "opp" in courts ? (courts.opp ?? undefined) : user };
+}
+
 /** A GM's header with its tier, as the banner is drawn (HeaderBanner). */
 export const wornHeader = (style: ProfileStyle | null | undefined): string | undefined =>
   withTier(style?.header, style?.headerTier);

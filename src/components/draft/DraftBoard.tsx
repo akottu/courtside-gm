@@ -1,7 +1,7 @@
 "use client";
 
 import Icon from "@/components/ui/Icon";
-import { wornCourt } from "@/domain/progression/cosmetics";
+import { sideCourts, wornCourt } from "@/domain/progression/cosmetics";
 import { useEffect, useState, type ReactNode } from "react";
 import BidInput from "./BidInput";
 import CoinFlipAnimation from "./CoinFlipAnimation";
@@ -68,8 +68,8 @@ interface DraftBoardProps {
   onSteal?: (take: boolean) => void;
   /** The catalog mode, for the Rules button, when the draft alone can't tell (a run's round, The Cut). */
   modeId?: string;
-  /** The courts drawn behind each roster (premium cosmetics). Leave out for yours behind your roster and
-   *  none behind the CPU's; a head-to-head page passes both. */
+  /** The courts drawn behind each roster (premium cosmetics). Leave out for yours behind both rosters (the
+   *  CPU plays on your court); a head-to-head page passes both (sideCourts). */
   courts?: { user?: string | null; opp?: string | null };
 }
 
@@ -110,8 +110,7 @@ export default function DraftBoard({
   const rules = rulesOf(draft);
   const myStyle = useMyStyle();
   const { displayName } = useAuth();
-  const userCourt = courts ? courts.user : wornCourt(myStyle);
-  const oppCourt = courts?.opp;
+  const { user: userCourt, opp: oppCourt } = sideCourts(courts, wornCourt(myStyle));
   // After a bid resolves, keep the result (and the slot prompt) on screen.
   const centerRef = useScrollIntoView<HTMLDivElement>(`${draft.phase}-${draft.history.length}`);
 
