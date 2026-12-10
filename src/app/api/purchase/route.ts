@@ -3,7 +3,7 @@ import { authedUser, HttpError } from "@/server/apiServer";
 import { getAdminClient } from "@/server/supabaseAdmin";
 import { buyItem, cosmeticCost, type BuyResult } from "@/server/shop";
 import { getPoolCost, isPoolTierUnlocked } from "@/domain/progression/poolUnlocks";
-import { modeItem, modeUnlock } from "@/domain/progression/modeUnlocks";
+import { MODE_UNLOCK_GAMES, modeItem, modeUnlock } from "@/domain/progression/modeUnlocks";
 import { modeStatusFor } from "@/server/modeUnlocks";
 
 // Every database read here is fresh: Next would otherwise keep a fetch whose URL repeats.
@@ -43,11 +43,13 @@ export async function POST(request: Request) {
       if (cost === null) throw new HttpError(400, "Unknown item.");
       result = await buyItem(db, user.id, "purchased_cosmetics", body.id, cost);
     } else if (body.kind === "mode") {
-      // A mode not yet opened by play (src/domain/progression/modeUnlocks).
+      // A mode on sale: enough games in the one before it (src/domain/progression/modeUnlocks).
       const mode = modeUnlock(body.id);
       if (!mode || !mode.after) throw new HttpError(400, "That mode isn't for sale.");
       const status = (await modeStatusFor(db, user.id)).find((m) => m.id === body.id);
       if (status?.unlocked) throw new HttpError(409, `${mode.name} is already open.`);
+      if (status && !status.forSale)
+        throw new HttpError(403, `Play ${MODE_UNLOCK_GAMES} ${status.afterName} games to put ${mode.name} on sale.`);
       result = await buyItem(db, user.id, "purchased_cosmetics", modeItem(body.id), mode.cost);
     } else {
       throw new HttpError(400, "Bad request.");

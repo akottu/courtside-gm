@@ -13,14 +13,14 @@ export default function NewGameModeList({
   opponent,
   value,
   onChange,
-  lockedPrice,
+  lockOf,
   aside,
 }: {
   opponent: Opponent;
   value: string;
   onChange: (id: string) => void;
-  /** A locked mode's price in coins (null: open, and signed out: never locked). */
-  lockedPrice: (id: string) => number | null;
+  /** A locked mode's price and whether it's on sale yet (null: open; signed out, never locked). */
+  lockOf: (id: string) => { cost: number; forSale: boolean } | null;
   /** Something to show at a tile's right, such as the player's rating in that mode. */
   aside?: (mode: ModeInfo) => React.ReactNode;
 }) {
@@ -46,7 +46,7 @@ export default function NewGameModeList({
                   wide={m.id === "standard"}
                   mode={m}
                   on={m.id === value}
-                  price={lockedPrice(m.id)}
+                  lock={lockOf(m.id)}
                   pick={() => onChange(m.id)}
                   ahead={ahead}
                   aside={aside?.(m)}
@@ -64,7 +64,7 @@ function ModeTile({
   wide = false,
   mode,
   on,
-  price,
+  lock,
   pick,
   ahead,
   aside,
@@ -73,8 +73,8 @@ function ModeTile({
   wide?: boolean;
   mode: ModeInfo;
   on: boolean;
-  /** Locked: what it costs to unlock now. */
-  price: number | null;
+  /** Locked: its price, and whether it's on sale yet. */
+  lock: { cost: number; forSale: boolean } | null;
   pick: () => void;
   ahead: (modeId: string) => void;
   aside?: React.ReactNode;
@@ -110,13 +110,11 @@ function ModeTile({
             }`}
           >
             <span className={wide ? "" : "line-clamp-2"}>{mode.name}</span>
-            {price !== null && (
-              <Icon name="lock" className="shrink-0 text-[13px] text-neutral-500" aria-label="Locked" />
-            )}
+            {lock && <Icon name="lock" className="shrink-0 text-[13px] text-neutral-500" aria-label="Locked" />}
           </span>
-          {price !== null && (
+          {lock?.forSale && (
             <span className="text-2xs text-neutral-400">
-              <Coins amount={price} className="text-2xs" /> or play to open
+              On sale · <Coins amount={lock.cost} className="text-2xs" />
             </span>
           )}
           {wide && <span className="text-xs leading-snug text-neutral-400">{mode.tagline}</span>}

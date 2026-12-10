@@ -3,6 +3,7 @@
  * { op: "create", category?, format?, visibility?, mode?, shotClock?, inviteeId? }).
  * Runs against the local Supabase stack: real sign-in, real database, the real route.
  */
+import { MODE_UNLOCK_GAMES } from "@/domain/progression/modeUnlocks";
 import { describe, test, before } from "node:test";
 import assert from "node:assert/strict";
 import { allPoolIds, getPool, isValidPoolId } from "@/domain/players/pools";
@@ -109,9 +110,10 @@ describe('POST /api/match { op: "create" }', { concurrency: true }, () => {
     });
   });
 
-  test("a host who has played 5 Standard games against the CPU can open a Blacktop match", async () => {
+  test("a host who played 5 Standard games and bought Blacktop can open a Blacktop match", async () => {
     const host = await newSignedInPlayer();
-    await addGames(standardGames(host.id, 5));
+    await addGames(standardGames(host.id, MODE_UNLOCK_GAMES));
+    await openModes(host.id, "blacktop");
     assert.equal((await create({ category: OPEN_POOL, format: "rounds", mode: "blacktop" }, host)).status, 200);
     assert.equal((await onlyMatchOf(host)).mode, "blacktop");
   });
@@ -163,16 +165,18 @@ describe('POST /api/match { op: "create" }', { concurrency: true }, () => {
     await openModes(host.id, "mystery"); // another mode open doesn't open this one
     assert.deepEqual(await errorOf(await create({ category: OPEN_POOL, format: "rounds", mode: "blacktop" }, host)), {
       status: 403,
-      error: "Blacktop is locked: play Standard to unlock it, or buy it on your profile's Modes tab.",
+      error: `Blacktop is locked: play ${MODE_UNLOCK_GAMES} Standard games, then unlock it in the Shop.`,
     });
     assert.deepEqual(await matchesHostedBy(host.id), []);
   });
 
-  test("4 Standard games aren't enough to open Blacktop: refused (403) and no match is stored", async () => {
+  test("5 Standard games put Blacktop on sale but don't open it: refused (403) until bought, and no match is stored", async () => {
     const host = await newSignedInPlayer();
-    await addGames(standardGames(host.id, 4));
-    const res = await create({ category: OPEN_POOL, format: "rounds", mode: "blacktop" }, host);
-    assert.equal((await errorOf(res)).status, 403);
+    await addGames(standardGames(host.id, MODE_UNLOCK_GAMES));
+    assert.deepEqual(await errorOf(await create({ category: OPEN_POOL, format: "rounds", mode: "blacktop" }, host)), {
+      status: 403,
+      error: "Blacktop is locked: unlock it with coins in the Shop.",
+    });
     assert.deepEqual(await matchesHostedBy(host.id), []);
   });
 

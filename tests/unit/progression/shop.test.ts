@@ -18,7 +18,16 @@ const TEN_WINS = POOL_CONDITIONS.find((c) => c.winsRequired === 10)!.poolId;
 const ROSTER = POOL_CONDITIONS.find((c) => c.checkWin && c.cost > 0)!.poolId;
 
 const mode = (over: Partial<ModeStatus>): ModeStatus =>
-  ({ id: "blacktop", name: "Blacktop", unlocked: false, cost: 500, played: 0, progress: 0, ...over }) as ModeStatus;
+  ({
+    id: "blacktop",
+    name: "Blacktop",
+    unlocked: false,
+    forSale: true,
+    cost: 500,
+    played: 0,
+    progress: 0,
+    ...over,
+  }) as ModeStatus;
 const pool = (poolId: string, cost: number, name = poolId): ShopPool => ({
   poolId,
   name,
@@ -90,9 +99,13 @@ test("the Shop's tabs have addresses, and only those names are tabs", () => {
 
 // ── Sad path ──────────────────────────────────────────────────────────────────
 
-test("too few coins, an open mode, or a free pool is never offered as something to unlock", () => {
+test("too few coins, an open mode, a mode not on sale yet, or a free pool is never offered as something to unlock", () => {
   const ready = [pool("free", 0), pool("dear", 2000)];
-  const modes = [mode({ unlocked: true, cost: 100 }), mode({ id: "x", cost: 3000 })];
+  const modes = [
+    mode({ unlocked: true, cost: 100 }),
+    mode({ id: "x", cost: 3000 }),
+    mode({ id: "y", forSale: false, cost: 50 }),
+  ];
   assert.deepEqual(affordableUnlocks(1500, ready, modes), []);
   assert.deepEqual(affordableUnlocks(0, poolShop(0, [], []).ready, null), []);
 });

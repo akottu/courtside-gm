@@ -1,44 +1,69 @@
 // Which modes a player has open (modeStatuses, src/domain/progression/modeUnlocks.ts;
-// /api/modes and the Play page read it): Standard is free; every other mode
-// opens after MODE_UNLOCK_GAMES games in the mode before it, counting CPU or
-// rated games, whichever is more, or by owning it ("mode:<id>").
+// /api/modes and the Play page read it): Standard is free; every other mode goes
+// on sale after MODE_UNLOCK_GAMES games in the mode before it (CPU or rated
+// games, whichever is more; a Gauntlet's finished runs), and opens only once
+// it's owned ("mode:<id>", bought or kept from before).
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { MODE_UNLOCK_GAMES, modeItem, modeStatuses, type ModePlays } from "@/domain/progression/modeUnlocks";
 
 const NONE: ModePlays = { saved: {}, rated: {} };
 const status = (plays: ModePlays, owned: string[], id: string) => modeStatuses(plays, owned).find((s) => s.id === id)!;
-const openIds = (plays: ModePlays, owned: string[] = []) =>
+const ids = (plays: ModePlays, owned: string[], pick: "unlocked" | "forSale") =>
   modeStatuses(plays, owned)
-    .filter((s) => s.unlocked)
+    .filter((s) => s[pick])
     .map((s) => s.id);
 
 // ── Happy ────────────────────────────────────────────────────────────
 
-test("a new player has only Standard open, for free", () => {
-  assert.deepEqual(openIds(NONE), ["standard"]);
+test("a new player has only Standard open, for free, and nothing on sale", () => {
+  assert.deepEqual(ids(NONE, [], "unlocked"), ["standard"]);
+  assert.deepEqual(ids(NONE, [], "forSale"), ["standard"]);
   assert.equal(status(NONE, [], "standard").via, "free");
 });
 
-test("five Standard games against the CPU open the three modes after Standard, by play", () => {
+test("five Standard games put the first mode of each group on sale, and open none of them", () => {
   const plays = { saved: { cpu: MODE_UNLOCK_GAMES }, rated: {} };
-  assert.deepEqual(openIds(plays), ["standard", "blacktop", "mystery", "deficit"]);
-  assert.equal(status(plays, [], "blacktop").via, "played");
+  assert.deepEqual(ids(plays, [], "forSale").sort(), [
+    "blacktop",
+    "deficit",
+    "gauntlet",
+    "group-gauntlet",
+    "mystery",
+    "standard",
+  ]);
+  assert.deepEqual(ids(plays, [], "unlocked"), ["standard"]);
+  const blacktop = status(plays, [], "blacktop");
+  assert.deepEqual([blacktop.forSale, blacktop.unlocked, blacktop.via], [true, false, null]);
 });
 
-test("five rated games in Standard open the next modes too", () => {
-  assert.equal(status({ saved: {}, rated: { standard: MODE_UNLOCK_GAMES } }, [], "blacktop").unlocked, true);
+test("on sale and owned, a mode is open", () => {
+  const plays = { saved: { cpu: MODE_UNLOCK_GAMES }, rated: {} };
+  const s = status(plays, [modeItem("blacktop")], "blacktop");
+  assert.deepEqual([s.unlocked, s.via, s.forSale], [true, "owned", true]);
 });
 
-test("a mode opens one step only: Blacktop games open Full GM, Standard games don't", () => {
-  assert.equal(status({ saved: { cpu: 50 }, rated: {} }, [], "full-gm").unlocked, false);
-  assert.equal(status({ saved: { blacktop: MODE_UNLOCK_GAMES }, rated: {} }, [], "full-gm").unlocked, true);
+test("five rated Standard games put the next modes on sale too", () => {
+  assert.equal(status({ saved: {}, rated: { standard: MODE_UNLOCK_GAMES } }, [], "blacktop").forSale, true);
 });
 
-test("a bought mode is open as owned, even with nothing played before it", () => {
+test("each group climbs its own ladder: Gauntlet runs for Playoff Run, The Cut's games for Sealed List", () => {
+  assert.equal(status({ saved: {}, rated: {}, gauntletRuns: MODE_UNLOCK_GAMES }, [], "playoff-run").forSale, true);
+  assert.equal(status({ saved: {}, rated: { gauntlet: MODE_UNLOCK_GAMES } }, [], "sealed-list").forSale, true);
+  // Heads up games no longer put Runs or Group modes on sale.
+  const headsUp = { saved: { blacktop: 50, nomination: 50 }, rated: {} };
+  assert.equal(status(headsUp, [], "gauntlet").forSale, false);
+  assert.equal(status(headsUp, [], "sealed-list").forSale, false);
+});
+
+test("a mode goes on sale one step only: Blacktop games for Full GM, Standard games don't", () => {
+  assert.equal(status({ saved: { cpu: 50 }, rated: {} }, [], "full-gm").forSale, false);
+  assert.equal(status({ saved: { blacktop: MODE_UNLOCK_GAMES }, rated: {} }, [], "full-gm").forSale, true);
+});
+
+test("an owned mode is open even with nothing played before it (bought or kept from before)", () => {
   const s = status(NONE, [modeItem("downhill")], "downhill");
-  assert.equal(s.unlocked, true);
-  assert.equal(s.via, "owned");
+  assert.deepEqual([s.unlocked, s.via, s.forSale], [true, "owned", true]);
 });
 
 test("progress counts the games in the mode before, up to the number needed; played counts the mode's own", () => {
@@ -51,25 +76,22 @@ test("progress counts the games in the mode before, up to the number needed; pla
 
 // ── Sad ──────────────────────────────────────────────────────────────
 
-test("one game short keeps the mode closed, showing the progress made", () => {
+test("one game short keeps the mode off sale and closed, showing the progress made", () => {
   const s = status({ saved: { cpu: MODE_UNLOCK_GAMES - 1 }, rated: {} }, [], "blacktop");
-  assert.equal(s.unlocked, false);
-  assert.equal(s.via, null);
-  assert.equal(s.progress, MODE_UNLOCK_GAMES - 1);
+  assert.deepEqual([s.unlocked, s.forSale, s.via, s.progress], [false, false, null, MODE_UNLOCK_GAMES - 1]);
 });
 
 test("CPU and rated games aren't added together: 3 of each is still short of 5", () => {
-  assert.equal(status({ saved: { cpu: 3 }, rated: { standard: 3 } }, [], "blacktop").unlocked, false);
+  assert.equal(status({ saved: { cpu: 3 }, rated: { standard: 3 } }, [], "blacktop").forSale, false);
 });
 
-test("The Cut has no games of its own to count: played stays 0", () => {
-  const s = status({ saved: { "group-gauntlet": 4 }, rated: { "group-gauntlet": 4 } }, [], "group-gauntlet");
-  assert.equal(s.played, 0);
+test("Gauntlet rounds aren't runs: twelve saved rounds with no finished run put nothing on sale", () => {
+  assert.equal(status({ saved: { gauntlet: 12 }, rated: { "solo-gauntlet": 12 } }, [], "playoff-run").forSale, false);
 });
 
 // ── Invalid input ────────────────────────────────────────────────────
 
 test("owned items that aren't modes and games in unknown modes open nothing", () => {
   const plays = { saved: { "not-a-mode": 99 }, rated: { "not-a-mode": 99 } };
-  assert.deepEqual(openIds(plays, ["downhill", "ring:gold", "mode:not-a-mode"]), ["standard"]);
+  assert.deepEqual(ids(plays, ["downhill", "ring:gold", "mode:not-a-mode"], "unlocked"), ["standard"]);
 });

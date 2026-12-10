@@ -9,7 +9,7 @@
 import "server-only";
 import { finishLastMonthIfNeeded, franchiseBots } from "./franchiseServer";
 import { BOT_MODES, botPlayModeWeek, playAndSaveBotGame, type BotMode } from "./botGames";
-import { keepPlayedModes, modeStatusFor } from "./modeUnlocks";
+import { keepEarnedModes, keepPlayedModes, modeStatusFor } from "./modeUnlocks";
 import { openModeFor } from "@/domain/progression/modeUnlocks";
 import { botShop } from "./botWardrobe";
 import { payRatingHour } from "./ratingPay";
@@ -107,10 +107,12 @@ export async function runBotTick(
       return null;
     });
 
-  // 0c. Once: everyone keeps the modes they'd played before modes had to be unlocked.
+  // 0c. Once each: everyone keeps the modes they'd played before modes had to be unlocked,
+  //     and the ones they'd opened by play before modes cost coins too.
   if (opts.schedule)
     await step("keep played modes", async () => {
       log.push(...(await keepPlayedModes(db, began + BACKPAY_BUDGET_MS)));
+      log.push(...(await keepEarnedModes(db, began + BACKPAY_BUDGET_MS)));
       return null;
     });
 

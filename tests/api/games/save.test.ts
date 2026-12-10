@@ -132,7 +132,7 @@ describe("POST /api/games", { concurrency: true }, () => {
     const me = await newSignedInPlayer();
     const { status, error } = await errorOf(await save(game({ mode: LOCKED }), me));
     assert.equal(status, 403);
-    assert.match(error, /is locked: play .+ to unlock it, or buy it on your profile's Modes tab\./);
+    assert.match(error, /is locked: play \d+ .+ games, then unlock it in the Shop\./);
     assert.deepEqual(await gamesOf(me.id), []);
   });
 

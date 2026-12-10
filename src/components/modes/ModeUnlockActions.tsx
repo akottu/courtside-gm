@@ -10,7 +10,7 @@ import { MODE_HREF } from "./modeLinks";
 
 /**
  * How to open a locked mode: progress in the mode before it (with a link to
- * go play it) and a button to buy it outright.
+ * go play it), which puts it on sale, then a button to buy it.
  */
 export default function ModeUnlockActions({
   status,
@@ -25,6 +25,7 @@ export default function ModeUnlockActions({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const short = coins < status.cost;
+  const toGo = MODE_UNLOCK_GAMES - status.progress;
 
   async function onBuy() {
     setBusy(true);
@@ -38,7 +39,9 @@ export default function ModeUnlockActions({
       <div className="w-full">
         <p className="text-xs text-neutral-400">
           <Icon name="lock" className="mr-1 align-[-2px] text-[14px]" />
-          Play {MODE_UNLOCK_GAMES} {status.afterName} games to unlock: {status.progress} of {MODE_UNLOCK_GAMES}
+          {status.forSale
+            ? `On sale: you've played ${MODE_UNLOCK_GAMES} ${status.afterName} games`
+            : `Play ${MODE_UNLOCK_GAMES} ${status.afterName} games to put it on sale: ${status.progress} of ${MODE_UNLOCK_GAMES}`}
         </p>
         <div
           className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-neutral-800"
@@ -66,14 +69,26 @@ export default function ModeUnlockActions({
         <button
           type="button"
           onClick={onBuy}
-          disabled={busy || short}
-          title={short ? `You have ${coins.toLocaleString()} coins` : undefined}
+          disabled={busy || short || !status.forSale}
+          title={
+            !status.forSale
+              ? `Play ${toGo} more ${status.afterName} game${toGo === 1 ? "" : "s"} first`
+              : short
+                ? `You have ${coins.toLocaleString()} coins`
+                : undefined
+          }
           className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-brand-500/60 bg-brand-500/10 px-3.5 text-xs font-semibold text-brand-300 hover:bg-brand-500/20 disabled:opacity-50"
         >
           {busy ? "Unlocking…" : "Unlock for"} <Coins amount={status.cost} />
         </button>
       </div>
-      {short && !error && (
+      {!status.forSale && !error && (
+        <p className="text-2xs text-neutral-500">
+          {toGo} more {status.afterName} game{toGo === 1 ? "" : "s"}, then it&rsquo;s yours for{" "}
+          {status.cost.toLocaleString()} coins.
+        </p>
+      )}
+      {status.forSale && short && !error && (
         <p className="text-2xs text-neutral-500">
           You have {coins.toLocaleString()} coins; {(status.cost - coins).toLocaleString()} to go.
         </p>

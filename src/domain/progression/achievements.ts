@@ -1,4 +1,4 @@
-import { MODE_UNLOCK_GAMES, MODE_UNLOCKS } from "./modeUnlocks";
+import { LEGACY_AFTER, MODE_UNLOCK_GAMES, MODE_UNLOCKS } from "./modeUnlocks";
 import playersData from "@/content/players.json";
 import { FRANCHISES, franchiseOf } from "./cosmetics";
 import type { GameRecord, SavedRosterSlot } from "@/domain/gameRecord";
@@ -786,16 +786,18 @@ add(
   grp((e) => e.place === 1 && e.seed === e.size),
 );
 
-// Modes: one for each mode opened by playing the one before it (src/domain/progression/modeUnlocks).
+// Modes: one for each mode, for playing the one it opened from by play before
+// December 10, 2026 (LEGACY_AFTER: kept, so nobody's achievements moved when
+// modes started costing coins too; src/domain/progression/modeUnlocks).
 for (const m of MODE_UNLOCKS) {
-  const parent = MODE_UNLOCKS.find((p) => p.id === m.after);
-  if (!parent?.savedMode) continue;
-  const saved = parent.savedMode;
+  const parent = MODE_UNLOCKS.find((p) => p.id === LEGACY_AFTER[m.id]);
+  if (!parent || parent.id === "group-gauntlet") continue;
+  const saved = parent.id === "standard" ? "cpu" : parent.id;
   add(
     "Modes",
     `mode-${m.id}`,
-    `${m.name} Unlocked`,
-    `Play ${MODE_UNLOCK_GAMES} ${parent.name} games against the CPU to open ${m.name}.`,
+    `Ready for ${m.name}`,
+    `Play ${MODE_UNLOCK_GAMES} ${parent.name} games against the CPU.`,
     (e, t) => isGame(e) && (t.playedByMode[saved] ?? 0) >= MODE_UNLOCK_GAMES,
   );
 }

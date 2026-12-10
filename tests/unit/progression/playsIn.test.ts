@@ -1,7 +1,8 @@
 // How many games a player has played in a mode (playsIn,
 // src/domain/progression/modeUnlocks.ts): its CPU games (games.mode, "cpu" for
-// Standard) or its rated games (ratings.format), whichever is more. A mode's
-// count opens the modes after it, so a wrong count opens or holds back a mode.
+// Standard) or its rated games (ratings.format), whichever is more; a solo
+// Gauntlet counts its finished runs. A mode's count puts the modes after it on
+// sale, so a wrong count offers or holds back a mode.
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { modeUnlock, playsIn, type ModePlays } from "@/domain/progression/modeUnlocks";
@@ -34,9 +35,15 @@ test("other modes' games don't count: Standard's CPU games aren't Blacktop's, an
   assert.equal(playsIn(plays({ standard: 9 }), modeUnlock("standard")), 0);
 });
 
-test("The Cut has no games to count, whatever is saved or rated under its ids", () => {
-  const p = plays({ "group-gauntlet": 8, gauntlet: 8 }, { "group-gauntlet": 8, gauntlet: 8 });
-  assert.equal(playsIn(p, modeUnlock("group-gauntlet")), 0);
+test("The Cut counts its rated games (the group 'gauntlet' rating), not anything saved", () => {
+  assert.equal(playsIn(plays({ "group-gauntlet": 8, gauntlet: 8 }, { gauntlet: 3 }), modeUnlock("group-gauntlet")), 3);
+  assert.equal(playsIn(plays({}, { "group-gauntlet": 8 }), modeUnlock("group-gauntlet")), 0);
+});
+
+test("a solo Gauntlet counts its finished runs, not its rounds or The Cut's rating", () => {
+  const p: ModePlays = { saved: { gauntlet: 12 }, rated: { gauntlet: 9, "solo-gauntlet": 12 }, gauntletRuns: 2 };
+  assert.equal(playsIn(p, modeUnlock("gauntlet")), 2);
+  assert.equal(playsIn(plays({ gauntlet: 12 }), modeUnlock("gauntlet")), 0);
 });
 
 // ── Invalid input ────────────────────────────────────────────────────
