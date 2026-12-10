@@ -7,6 +7,7 @@ import { gauntletStreakBoard, playoffRunBoard, type BoardGame } from "@/domain/p
 import {
   activeSince,
   placeOnBoard,
+  placesOnBoards,
   ratingBoard,
   RATING_BOARD_MIN_GAMES,
   type RatingStanding,
@@ -184,4 +185,30 @@ export async function fetchMyStanding(modeId: string, userId: string): Promise<M
     rating: mine.rating as number,
     ...placeOnBoard(mine as RatingStanding, (above ?? []) as RatingStanding[], now),
   };
+}
+
+/**
+ * The player's place on every mode's rating board they're rated in, by
+ * format (New game's "1953 (1st)"): their ratings, then everyone's active
+ * ratings in those formats (the table is small), placed as the boards place
+ * them (src/domain/progression/ratingPay placesOnBoards).
+ */
+export async function fetchMyPlaces(userId: string): Promise<Record<string, number | null>> {
+  if (!supabase) return {};
+  const cols = "user_id, format, rating, wins, losses, updated_at";
+  const { data: mine, error } = await supabase.from("ratings").select(cols).eq("user_id", userId);
+  if (error) throw new Error(error.message);
+  if (!mine || mine.length === 0) return {};
+  const now = new Date();
+  const { data: all, error: allError } = await supabase
+    .from("ratings")
+    .select(cols)
+    .in(
+      "format",
+      mine.map((r) => r.format as string),
+    )
+    .gte("updated_at", activeSince(now).toISOString())
+    .limit(5000);
+  if (allError) throw new Error(allError.message);
+  return placesOnBoards(mine as RatingStanding[], (all ?? []) as RatingStanding[], now);
 }
