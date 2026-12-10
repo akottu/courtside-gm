@@ -55,7 +55,8 @@ export default function CinderellaPage() {
 interface RoundResult {
   round: number;
   poolId: string;
-  series: { userWins: number; cpuWins: number; winner: "user" | "cpu" };
+  /** The points too (userScore, cpuScore); runs saved before they were kept have none. */
+  series: { userWins: number; cpuWins: number; winner: "user" | "cpu"; userScore?: number; cpuScore?: number };
 }
 
 /** A run: its bracket's seed and the rounds played. */
@@ -309,7 +310,13 @@ function CinderellaInner() {
       {
         round,
         poolId: draft.category,
-        series: { userWins: series.userWins, cpuWins: series.cpuWins, winner: series.winner },
+        series: {
+          userWins: series.userWins,
+          cpuWins: series.cpuWins,
+          winner: series.winner,
+          userScore: series.games[0]?.userScore,
+          cpuScore: series.games[0]?.cpuScore,
+        },
       },
     ];
     const next = { seed: run.seed, results };

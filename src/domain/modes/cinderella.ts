@@ -183,7 +183,7 @@ export interface BracketGame {
   b: BracketTeam;
   /** Null for your game not played yet. */
   winner: BracketTeam | null;
-  /** Games won: the winner's, then the loser's (a single game: 1-0). */
+  /** The game's points: the winner's, then the loser's (games won, 1-0, for a run saved before points were kept). */
   score: [number, number] | null;
 }
 
@@ -252,18 +252,27 @@ export function cinderellaField(seed: string): { teams: BracketTeam[][]; region:
   });
 }
 
-/** One game between two AI GMs, won on the odds. */
+/** An AI game's losing score (low to high) and how much it's lost by (1 to margin). */
+const AI_SCORE = { low: 94, high: 116, margin: 18 };
+
+/** One game between two AI GMs, won on the odds, with a final score drawn in the usual range (AI_SCORE). */
 function aiGame(a: BracketTeam, b: BracketTeam, key: string): { winner: BracketTeam; score: [number, number] } {
-  return { winner: random(`${key}:w`) < aiGameOdds(a, b) ? a : b, score: [1, 0] };
+  const winner = random(`${key}:w`) < aiGameOdds(a, b) ? a : b;
+  const loser = AI_SCORE.low + Math.floor(random(`${key}:pts`) * (AI_SCORE.high - AI_SCORE.low + 1));
+  const margin = 1 + Math.floor(random(`${key}:margin`) * AI_SCORE.margin);
+  return { winner, score: [loser + margin, loser] };
 }
 
 /**
  * Run `seed`'s bracket after your results so far (one per round you played:
- * your wins and theirs). Every AI game is drawn from the run's seed, so the
+ * your wins and theirs, and the points when the run kept them). Every AI game is drawn from the run's seed, so the
  * same run always has the same bracket; yours are the games you played. Once you're out (or champion) the rest plays out to a champion;
  * while you're in, it stops at your next game.
  */
-export function cinderellaBracket(seed: string, results: { userWins: number; cpuWins: number }[]): Bracket {
+export function cinderellaBracket(
+  seed: string,
+  results: { userWins: number; cpuWins: number; userScore?: number; cpuScore?: number }[],
+): Bracket {
   const { teams, region } = cinderellaField(seed);
   return withSeed(`cinderella-bracket:${seed}`, () => {
     const rounds: BracketGame[][] = [];
@@ -290,10 +299,12 @@ export function cinderellaBracket(seed: string, results: { userWins: number; cpu
           }
           const youWon = mine.userWins > mine.cpuWins;
           const winner = youWon ? (a.you ? a : b) : them;
-          const score: [number, number] = [
-            Math.max(mine.userWins, mine.cpuWins),
-            Math.min(mine.userWins, mine.cpuWins),
-          ];
+          // The points if the run kept them, else the games won.
+          const [mineN, theirsN] =
+            mine.userScore !== undefined && mine.cpuScore !== undefined
+              ? [mine.userScore, mine.cpuScore]
+              : [mine.userWins, mine.cpuWins];
+          const score: [number, number] = youWon ? [mineN, theirsN] : [theirsN, mineN];
           games.push({ round, slot, a, b, winner, score });
           next.push(winner);
           continue;
