@@ -1,5 +1,5 @@
 /**
- * Journey: the pages for choosing a game (/play/cpu, /play/friends,
+ * Journey: the pages for choosing a game (/play/cpu, the old /play/friends,
  * /play/online, now New game with Online picked) and the standing competitions (/franchise, /the-cut).
  * Each shows a signed-in player their own options and data;
  * each keeps sign-in-only parts from a visitor.
@@ -44,33 +44,35 @@ test("/play/cpu shows a visitor every mode but only the free pools unlocked", as
   await jp.context.close();
 });
 
-test("/play/friends from a GM's Challenge button sets up a game against that GM", async () => {
+test("a GM's Challenge link (the old /play/friends) opens New game's A friend with that GM in the invite field", async () => {
   const name = uniqueName("Target GM");
   const target = await localProfileNamed(name);
   const jp = await signedInPage(browser(), `${uniqueTag()} Setup GM`);
   await jp.page.goto(appUrl(`/play/friends?challenge=${target}`));
-  await jp.page.getByRole("heading", { level: 1, name: "Custom Game" }).waitFor();
-  await jp.page.getByText(name).first().waitFor();
-  assertNoPageErrors(jp, "/play/friends");
+  await jp.page.waitForURL(/\/play\/new\?/);
+  assert.equal(new URL(jp.page.url()).searchParams.get("vs"), "friend");
+  await jp.page.getByRole("list", { name: "Invited" }).getByText(name).waitFor();
+  await jp.page.getByRole("button", { name: `Challenge ${name}` }).waitFor();
+  assertNoPageErrors(jp, "challenge link");
   await jp.context.close();
 });
 
-test("/play/friends asks a visitor to sign in and offers the CPU instead", async () => {
+test("the old /play/friends sends a visitor to New game's A friend, which asks them to sign in", async () => {
   const jp = await visitorOn(browser(), "/play/friends");
-  await jp.page.getByText("Sign in to set up a custom game against a friend or a GM you pick.").waitFor();
-  assert.equal(await jp.page.getByRole("link", { name: "Play the CPU" }).getAttribute("href"), "/play/cpu");
+  await jp.page.waitForURL(/\/play\/new\?vs=friend/);
+  await jp.page.getByRole("button", { name: "Sign in to play" }).waitFor();
   assert.equal(await jp.page.getByRole("button", { name: /Create/ }).count(), 0);
   assertNoPageErrors(jp, "/play/friends visitor");
   await jp.context.close();
 });
 
-test("/play/friends with an unknown mode and a malformed challenge id starts a plain Standard setup", async () => {
+test("New game's A friend with an unknown mode and a malformed challenge id is a plain Standard game, nobody invited", async () => {
   const jp = await signedInPage(browser(), `${uniqueTag()} Odd Link GM`);
-  await jp.page.goto(appUrl("/play/friends?mode=no-such-mode&challenge=not-a-uuid"));
-  await jp.page.getByRole("heading", { level: 1, name: "Custom Game" }).waitFor();
-  await jp.page.getByRole("button", { name: /Create & get invite link/ }).waitFor();
-  assert.match(await textOf(jp, "main"), /YOUR GAME Mode Standard Opponent Anyone with the link/i);
-  assertNoPageErrors(jp, "/play/friends bad params");
+  await jp.page.goto(appUrl("/play/new?vs=friend&mode=no-such-mode&challenge=not-a-uuid"));
+  await jp.page.getByRole("button", { name: "Create & get a link" }).waitFor();
+  assert.match(await textOf(jp, "main"), /Standard · with a friend/);
+  assert.equal(await jp.page.getByRole("list", { name: "Invited" }).count(), 0);
+  assertNoPageErrors(jp, "friend setup bad params");
   await jp.context.close();
 });
 

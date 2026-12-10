@@ -17,15 +17,16 @@ import { appUrl, assertNoPageErrors, useBrowser } from "../../../helpers/journey
 import { useLocalStack } from "../../../helpers/localSupabase";
 import { openModes } from "../../../helpers/modes";
 import {
+  CREATE_WITH_LINK,
   createFriendGroup,
   createFriendMatch,
+  friendSetupUrl,
   getFromPage,
   groupMembers,
   groupStatus,
   lockInSealedList,
   matchWhen,
   newGm,
-  pickPool,
   playMatchSide,
   ratingRow,
   standingsShown,
@@ -72,7 +73,7 @@ test("a friend who hasn't opened Sealed List takes a seat in the host's Sealed L
   await friend.jp.context.close();
 });
 
-test("a friend who hasn't opened Deficit joins the host's Deficit match from /play/friends and plays it to the result, rated as Deficit", async () => {
+test("a friend who hasn't opened Deficit joins the host's Deficit match from its link and plays it to the result, rated as Deficit", async () => {
   // Starting state: the host (Deficit open) made a Deficit match for anyone with the link; the friend has only Standard open.
   const host = await newGm(browser());
   await openModes(host.id, "deficit");
@@ -102,22 +103,22 @@ test("a friend who hasn't opened Deficit joins the host's Deficit match from /pl
   await friend.jp.context.close();
 });
 
-test("a friend who hasn't opened Sealed List can't host one: Custom Game says it's locked and no group is made", async () => {
-  // Starting state: a player with only Standard open, on Custom Game with Sealed List picked.
+test("a friend who hasn't opened Sealed List can't host one: New game shows it locked, can't start it, and no group is made", async () => {
+  // Starting state: a player with only Standard open, on New game's "A friend" with Sealed List picked.
   const friend = await newGm(browser());
   await assertLocked(friend, "sealed-list");
-  await friend.jp.page.goto(appUrl("/play/friends"));
-  await friend.jp.page.getByRole("button", { name: /Sealed List$/ }).click();
-  await friend.jp.page.getByRole("button", { name: "2", exact: true }).click();
-  // A pool they have, so the only thing in the way is the mode.
-  await pickPool(friend.jp.page, "Modern Day");
+  await friend.jp.page.goto(friendSetupUrl("Sealed List"));
 
-  // Action: create it.
-  await friend.jp.page.getByRole("button", { name: "Create Sealed List & get invite link" }).click();
+  // Action: try to start it. The page learns the mode is locked once the player's unlocks load: give it 15 s.
+  const start = friend.jp.page.getByRole("button", { name: CREATE_WITH_LINK });
+  await start.waitFor();
+  for (const until = Date.now() + 15_000; !(await start.isDisabled()) && Date.now() < until;) {
+    await friend.jp.page.waitForTimeout(200);
+  }
 
-  // Ending state: the server's refusal on the page, still on Custom Game, and no group hosted by them.
-  await friend.jp.page.getByText(/^Sealed List is locked: play Nomination to unlock it/).waitFor();
-  assert.equal(new URL(friend.jp.page.url()).pathname, "/play/friends");
+  // Ending state: the start button is off (the mode's unlock is offered instead), and no group hosted by them.
+  assert.equal(await start.isDisabled(), true);
+  assert.equal(new URL(friend.jp.page.url()).pathname, "/play/new");
   const { data, error } = await useLocalStack().admin.from("group_matches").select("id").eq("host_id", friend.id);
   assert.equal(error, null);
   assert.deepEqual(data, []);

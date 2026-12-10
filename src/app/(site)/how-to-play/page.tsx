@@ -117,7 +117,7 @@ const FAQ: [string, string][] = [
   ],
   [
     "Can I play with friends?",
-    "Yes. Make a custom game and send the invite link, or challenge a GM by name. Group games (Playoff Run and The Cut) take 3 to 8 GMs, and empty seats can be CPUs.",
+    "Yes. On New game, pick A friend and a mode, then invite them by name (they get a notification to accept or decline) or leave it empty to get a link to send. Group games (Tag Team, Read the Room, Sealed List and The Cut) take up to 8 GMs, and empty seats can be CPUs.",
   ],
   [
     "Are the other GMs real people?",

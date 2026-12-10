@@ -102,7 +102,7 @@ Drafts for 2–8 players (Playoff Run, The Cut, Sealed List: `mode`), with guest
 
 | Table | Purpose | Read |
 |---|---|---|
-| `group_matches` | The group: code, mode (`playoff-run`, `gauntlet`, `sealed-list` and `read-the-room`: always sealed format, finished by a round robin; Read the Room's median bid wins, 3 GMs at least; `tag-team`: two teams, one player at a time, finished by one series), format, pace, size, host, state, results, The Cut's rounds, deadlines | Members (via `is_group_member`), the host, anyone if public and `waiting`, anyone once `done` |
+| `group_matches` | The group: code, mode (`playoff-run`, `gauntlet`, `sealed-list` and `read-the-room`: always sealed format, finished by a round robin; Read the Room's median bid wins, 3 GMs at least; `tag-team`: two teams, one player at a time, finished by one series), format, pace, size, host, state, results, The Cut's rounds, deadlines, `invited` (who's been invited and hasn't taken a seat, each maybe declined; server-written) | Members (via `is_group_member`), the host, anyone if public and `waiting`, anyone once `done` |
 | `group_members` | Seats: name, submitted, bid turn, misses, CPU flag, place, rating change, and in Tag Team the seat's team (0 or 1) | Whoever can read the group (members, the host, public lobbies, finished games); guests through the server |
 | `group_lists` | Sealed format: each player's bid list | The player |
 | `group_round_bids` | Rounds format: each player's bid per turn (Tag Team: the CPU teammates' bids go in when the player comes up) | The player and, in Tag Team, their teammates (`is_group_teammate`) |

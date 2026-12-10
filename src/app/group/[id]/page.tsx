@@ -11,6 +11,8 @@ import { ResultActions } from "@/components/draft/ModeResults";
 import GroupInfoButtons, { GroupGameContext } from "@/components/group/GroupInfoButtons";
 import GroupSeriesView from "@/components/group/GroupSeriesView";
 import ChatPanel from "@/components/social/ChatPanel";
+import { invitesOf, waitingInvites } from "@/domain/pvp/groupInvites";
+import GroupInvites from "@/components/group/GroupInvites";
 import InviteByName from "@/components/social/InviteByName";
 import LiveClock from "@/components/play/LiveClock";
 import PlayerCard from "@/components/draft/PlayerCard";
@@ -407,6 +409,7 @@ function GroupPageInner({
 
   const cat = categoryName(match.category);
   const isMember = members.some((m) => m.user_id === effectiveUserId);
+  const invitedMe = waitingInvites(invitesOf(match.invited)).some((i) => i.id === effectiveUserId);
   const isHost = user ? match.host_id === user.id : false;
   const errorLine = actionError && <p className="text-center text-sm text-red-400">{actionError}</p>;
 
@@ -594,14 +597,27 @@ function GroupPageInner({
           </ul>
         )}
 
-        <InviteByName matchLink={link} />
+        <GroupInvites
+          invited={match.invited}
+          userId={effectiveUserId}
+          seated={isMember}
+          busy={busy}
+          onAccept={() => void act({ op: "join", id: match.id })}
+          onDecline={() => void act({ op: "decline_invite", id: match.id })}
+        />
+
+        <InviteByName
+          matchLink={link}
+          onInvite={user ? (targetId) => void act({ op: "invite", id: match.id, userIds: [targetId] }) : undefined}
+        />
 
         <p className="text-center text-xs text-neutral-500">
           or join code <span className="font-mono text-base font-bold tracking-widest text-lime-300">{match.code}</span>
         </p>
 
         <div className="flex flex-wrap justify-center gap-3">
-          {!isMember && (effectiveUserId || guestSession) && (
+          {/* Someone invited answers in the invites box (Accept or Decline) instead. */}
+          {!isMember && !invitedMe && (effectiveUserId || guestSession) && (
             <button className={primaryBtn} disabled={busy} onClick={() => void act({ op: "join", id: match.id })}>
               {busy ? "Joining…" : "Take a seat"}
             </button>

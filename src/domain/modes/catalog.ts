@@ -400,7 +400,7 @@ export function cpuStartHref(mode: ModeInfo, category: string, tier: string): st
   return `${path}?category=${encodeURIComponent(category)}&diff=${tier}`;
 }
 
-/** The Custom game setup's id for a mode (The Cut is "gauntlet" there). */
+/** A friend game's id for a mode, as the group server takes it (The Cut is "gauntlet" there). */
 export const friendModeChoice = (id: string) => (id === "group-gauntlet" ? "gauntlet" : id);
 
 /** What starting a game of `mode` against `opponent` does, and its button's words. */
@@ -446,8 +446,8 @@ export const ONLINE_HREF = "/play/new?vs=online";
 
 /**
  * New game with "a friend" picked: where every way back from a friend game
- * goes. Nothing links to the friend setup step (/play/friends) itself; New
- * game's Start takes you there.
+ * goes, and where friend games are set up (who to invite, then Start makes
+ * the game). The old setup screen's address (/play/friends) sends people here.
  */
 export const FRIEND_HREF = "/play/new?vs=friend";
 

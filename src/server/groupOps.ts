@@ -5,6 +5,8 @@ import { randomUUID } from "crypto";
 import { CPU_TIER_IDS } from "@/domain/cpu/cpu";
 import { authedUser, bidAmountOf, displayName, HttpError } from "./apiServer";
 import { notify } from "./notify";
+import { declineGroupInvite, inviteToGroup } from "./groupInvites";
+import { acceptInvite, invitesOf } from "@/domain/pvp/groupInvites";
 import { allPoolIds, getPool, isValidPoolId, poolSize } from "@/domain/players/pools";
 import { canUserPlayPool } from "./serverPoolCheck";
 import {
@@ -100,9 +102,13 @@ export type GroupBody =
       hostPlays?: boolean;
       customDeadlineHours?: number;
       hours?: number;
+      /** Players to invite as it's made (each notified to accept or decline). */
+      inviteeIds?: string[];
     }
   | { op: "online_lobby"; mode: string; join?: boolean }
   | { op: "join"; id: string; team?: number }
+  | { op: "invite"; id: string; userIds: string[] }
+  | { op: "decline_invite"; id: string }
   | { op: "leave"; id: string }
   | { op: "start"; id: string }
   | { op: "cancel"; id: string }
@@ -474,10 +480,18 @@ export async function handleGroup(
             throw new HttpError(500, member.error.message);
           }
         }
-        return { id: data.id, code: data.code, hostPlays };
+        // Invites go out once the game exists; one that fails leaves the game, with its link, to share.
+        const invited = body.inviteeIds?.length ? await inviteToGroup(db, data.id, userId, body.inviteeIds) : null;
+        return { id: data.id, code: data.code, hostPlays, invited: invited?.invited ?? [] };
       }
       throw new HttpError(500, "Couldn't create the match. Try again.");
     }
+
+    case "invite":
+      return inviteToGroup(db, body.id, userId, body.userIds);
+
+    case "decline_invite":
+      return declineGroupInvite(db, body.id, userId);
 
     case "join": {
       const { match, members } = await load(db, body.id);
@@ -510,10 +524,16 @@ export async function handleGroup(
           await db.from("group_members").delete().eq("match_id", match.id).eq("user_id", userId);
           throw new HttpError(400, "This match just filled up.");
         }
+        // Taking a seat answers an invite: off the waiting list.
+        const invited = invitesOf(fresh.match.invited);
         const ok =
           fresh.members.length === fresh.match.size && fresh.match.host_plays
             ? await start(db, fresh.match, fresh.members)
-            : await write(db, fresh.match, {});
+            : await write(
+                db,
+                fresh.match,
+                invited.some((x) => x.id === userId) ? { invited: acceptInvite(invited, userId) } : {},
+              );
         if (ok) break;
       }
       // The host may have started the draft between our join and now.

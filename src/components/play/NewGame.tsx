@@ -13,12 +13,13 @@ import { usePuzzleDays } from "@/hooks/usePuzzleDays";
 import { useModeStatuses } from "@/hooks/useModeStatuses";
 import { usePlayOnline } from "@/hooks/usePlayOnline";
 import { groupAction, vsCpusAction } from "@/hooks/groupClient";
+import { useFriendGame } from "@/hooks/useFriendGame";
+import { usePoolAccess } from "@/hooks/usePoolAccess";
 import { CPU_TIER_IDS, DIFFICULTY_LABELS } from "@/domain/cpu/cpu";
 import {
   cpuStartHref,
   defaultOpponentFor,
   MODE_CATALOG,
-  friendModeChoice,
   modesFor,
   onlineLobbyOf,
   startCopy,
@@ -27,6 +28,8 @@ import {
 import { poolPlayersNeeded } from "@/domain/modes/poolNeeds";
 import AllModesBoard from "./AllModesBoard";
 import CpuLevelSlider from "./CpuLevelSlider";
+import FriendSettings from "./FriendSettings";
+import JoinByCode from "./JoinByCode";
 import ModeStandings from "./ModeStandings";
 import NewGameModeList from "./NewGameModeList";
 import OnlineSettings from "./OnlineSettings";
@@ -85,8 +88,21 @@ export default function NewGame() {
   const cpuRatings = useCpuRatings(versusCpu ? mode.id : null);
   const lockOf = (id: string) => unlocks.modes?.find((x) => x.id === id && !x.unlocked) ?? null;
   const lock = lockOf(mode.id);
-  const showPool = mode.kind === "1v1" && opponent !== "online";
-  const { note, cta } = startCopy(opponent, mode);
+  const friend = useFriendGame(mode);
+  const canPlay = usePoolAccess();
+  // A friend's group game picks its pool here too (The Cut: random is a new pool each round).
+  const showPool = (mode.kind === "1v1" && opponent !== "online") || (opponent === "friend" && mode.kind === "Group");
+  const copy = startCopy(opponent, mode);
+  const note = copy.note;
+  // With friends: what the button sends (a challenge, invites, or just a link).
+  const cta =
+    opponent !== "friend"
+      ? copy.cta
+      : friend.invitees.length === 0
+        ? "Create & get a link"
+        : friend.maxInvites === 1
+          ? `Challenge ${friend.invitees[0].display_name}`
+          : `Invite ${friend.invitees.length} & set up`;
   const needsSignIn = !user && (opponent === "friend" || opponent === "online" || mode.kind === "Group");
   const puzzleDays = usePuzzleDays();
   const puzzleDone = mode.kind === "Puzzle" ? puzzleDays[mode.id] : null;
@@ -107,19 +123,26 @@ export default function NewGame() {
     }
     // Straight into the game, not the mode's own start screen.
     if (opponent === "solo") return router.push(withGo(mode.href));
-    if (opponent === "friend") {
-      const pool = mode.kind === "1v1" ? `&category=${encodeURIComponent(category)}` : "";
-      // From a GM's Challenge button: they carry on as the opponent.
-      const challenge = params.get("challenge");
-      const vs = challenge ? `&challenge=${encodeURIComponent(challenge)}` : "";
-      return router.push(`/play/friends?mode=${friendModeChoice(mode.id)}${pool}${vs}`);
-    }
+    if (opponent === "friend") return void startWithFriends();
     // Group modes vs CPUs start straight away, no rules page first.
     const vsCpus = vsCpusAction(mode.id);
     if (vsCpus) return void startVsCpus(vsCpus);
     // A Random level is picked as you start.
     const tier = level === "random" ? CPU_TIER_IDS[Math.floor(Math.random() * CPU_TIER_IDS.length)] : level;
     router.push(cpuStartHref(mode, category, tier));
+  }
+
+  /** Makes the friend game here (invites sent with it) and opens it. */
+  async function startWithFriends() {
+    setStarting(true);
+    setStartError(null);
+    const res = await friend.create(category, canPlay);
+    if (!res.ok) {
+      setStartError(res.error);
+      setStarting(false);
+      return;
+    }
+    router.push(res.path);
   }
 
   async function startVsCpus(body: NonNullable<ReturnType<typeof vsCpusAction>>) {
@@ -201,8 +224,16 @@ export default function NewGame() {
               ) : (
                 <>
                   {showPool && (
-                    <PoolPicker category={category} setCategory={setCategory} minPlayers={poolPlayersNeeded(mode.id)} />
+                    <PoolPicker
+                      category={category}
+                      setCategory={setCategory}
+                      minPlayers={mode.kind === "Group" ? friend.poolPlayers : poolPlayersNeeded(mode.id)}
+                      randomNote={
+                        friend.gauntlet ? "A different random pool every round, the same for everyone" : undefined
+                      }
+                    />
                   )}
+                  {opponent === "friend" && user && <FriendSettings setup={friend} meId={user.id} />}
                   {versusCpu && <CpuLevelSlider level={level} onChange={setLevel} ratings={cpuRatings} />}
                   <p className="text-sm leading-relaxed text-neutral-300">{note}</p>
                   {puzzleDone && (
@@ -217,6 +248,12 @@ export default function NewGame() {
               )}
             </div>
           </Step>
+
+          {opponent === "friend" && (
+            <section className="rounded-2xl border border-neutral-800 bg-surface p-4">
+              <JoinByCode />
+            </section>
+          )}
 
           <section aria-labelledby="standings-h" className="rounded-2xl border border-neutral-800 bg-surface p-4">
             <div className="mb-3 flex items-center justify-between gap-3">

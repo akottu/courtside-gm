@@ -1,6 +1,6 @@
 "use client";
 
-/** Small building blocks shared by the Online and Custom Game setup cards. */
+/** Small building blocks shared by New game's Online and friend settings. */
 
 export function Label({ children }: { children: React.ReactNode }) {
   return <p className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">{children}</p>;

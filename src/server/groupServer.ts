@@ -61,6 +61,8 @@ export interface GroupRow {
   gauntlet: GauntletState | null;
   version: number;
   last_move_at: string;
+  /** Who's been invited and hasn't taken a seat (src/domain/pvp/groupInvites); null on rows from before invites. */
+  invited?: unknown;
 }
 
 export interface MemberRow {

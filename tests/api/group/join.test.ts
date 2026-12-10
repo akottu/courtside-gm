@@ -49,6 +49,19 @@ describe("join", { concurrency: true }, () => {
     assert.deepEqual([row.status, row.version, row.state], ["waiting", 1, null]);
   });
 
+  test("someone invited who takes a seat is off the invite list; the others still wait", async () => {
+    const group = await groupWith({ size: 4 });
+    const joiner = await newSignedInPlayer("Invited");
+    const other = { id: randomUUID(), name: "Other" };
+    await admin
+      .from("group_matches")
+      .update({ invited: [{ id: joiner.id, name: "Invited" }, other] })
+      .eq("id", group.id);
+    assert.equal((await join(group.id, joiner)).status, 200);
+    assert.deepEqual((await groupRow(group.id)).invited, [other]);
+    assert.deepEqual(await memberIds(group.id), [group.host.id, joiner.id]);
+  });
+
   // Only the host needs the mode unlocked (docs/standards/violations.md, "Only the host needs the unlocks").
   for (const mode of ["sealed-list", "gauntlet"] as const) {
     test(`a player who hasn't opened ${mode === "gauntlet" ? "The Cut" : "Sealed List"} can still join a group of it`, async () => {
