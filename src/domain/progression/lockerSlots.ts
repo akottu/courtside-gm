@@ -1,4 +1,4 @@
-import { isAltJerseyKey, jerseyAvatarPlayer, jerseyKey } from "@/domain/players/jerseyAvatar";
+import { isLockerJerseyKey, jerseyAvatarPlayer, jerseyKey } from "@/domain/players/jerseyAvatar";
 import { COINS } from "./coins";
 import { NAME_COLORS, RINGS, type ProfileStyle } from "./cosmetics";
 import { COURTS, HEADERS, PREMIUM_SETS } from "./premiumCosmetics";
@@ -9,13 +9,13 @@ import { parseTierItem, SLOTS, tierPrice, type Slot, type Tier } from "./cosmeti
  * in each and at which tier, and what any cosmetic costs at a tier.
  */
 
-/** Tier I's price of an item, or null if there's no such item. Jerseys: any player id (the server checks it's real) or another number he wore. */
+/** Tier I's price of an item, or null if there's no such item. Jerseys: the locker's (src/domain/players/jerseyCatalog). */
 export function tierOnePrice(slot: Slot, key: string): number | null {
   const own = <T>(table: Record<string, T>): T | undefined =>
     Object.prototype.hasOwnProperty.call(table, key) ? table[key] : undefined;
   switch (slot) {
     case "jersey":
-      return /^\d+$/.test(key) || isAltJerseyKey(key) ? COINS.JERSEY_COST : null;
+      return isLockerJerseyKey(key) ? COINS.JERSEY_COST : null;
     case "color":
       return own(PREMIUM_SETS) ? COINS.PREMIUM_TIERS[0] : (own(NAME_COLORS)?.cost ?? null);
     case "ring":
@@ -88,7 +88,7 @@ export function slotTierPatch(slot: Slot, tier: Tier): Partial<ProfileStyle> {
  */
 export const LOCKER_GRIDS: Record<"jersey" | "color" | "ring" | "court", { columns: [number, number]; extra: number }> =
   {
-    jersey: { columns: [4, 6], extra: 0 },
+    jersey: { columns: [4, 8], extra: 0 },
     color: { columns: [2, 3], extra: 1 },
     ring: { columns: [3, 5], extra: 1 },
     court: { columns: [2, 4], extra: 1 },

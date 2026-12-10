@@ -17,6 +17,7 @@ import {
   RINGS,
   type ProfileStyle,
 } from "@/domain/progression/cosmetics";
+import { JERSEY_MIN_RATING } from "@/domain/players/jerseyCatalog";
 import { AVATAR_JERSEYS, jerseyAvatarPlayer, jerseyAvatarValue, jerseyKey } from "@/domain/players/jerseyAvatar";
 import { COINS } from "@/domain/progression/coins";
 import { supabase } from "@/data/supabase";
@@ -212,8 +213,11 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
             aria-label="Search players or teams"
             className="mt-3 w-full rounded-lg border border-neutral-700 bg-neutral-950 px-3 py-2 text-[16px] text-white placeholder:text-neutral-600 focus:border-brand-500 focus:outline-none"
           />
-          <p className="mt-2 text-2xs text-neutral-600">Win a series with a legend to earn his jersey.</p>
-          <div className="mt-2 grid max-h-80 grid-cols-4 gap-2 overflow-y-auto pr-1 sm:grid-cols-6">
+          <p className="mt-2 text-2xs text-neutral-600">
+            Every team and number a player wore in a version rated {JERSEY_MIN_RATING}+. Win a series with him to earn
+            his jerseys.
+          </p>
+          <div className="mt-2 grid max-h-80 grid-cols-4 gap-2 overflow-y-auto pr-1 sm:grid-cols-8">
             {jerseys.map(({ key, player: p }) => {
               const achievementEarned = rewards.jerseys.has(p.id) || current?.id === p.id;
               const item = `jersey:${key}`;
@@ -250,6 +254,7 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
                     )}
                     {p.name.split(" ").slice(-1)[0]}
                   </span>
+                  <span className="-mt-1 w-full truncate text-center text-4xs text-neutral-600">{p.teams[0]}</span>
                 </button>
               );
             })}

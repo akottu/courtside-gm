@@ -2,7 +2,7 @@ import { LEGACY_AFTER, MODE_UNLOCK_GAMES, MODE_UNLOCKS } from "./modeUnlocks";
 import playersData from "@/content/players.json";
 import { FRANCHISES, franchiseOf } from "./cosmetics";
 import type { GameRecord, SavedRosterSlot } from "@/domain/gameRecord";
-import { AVATAR_PLAYERS } from "@/domain/players/jerseyAvatar";
+import { AVATAR_JERSEYS, AVATAR_PLAYERS } from "@/domain/players/jerseyAvatar";
 import { STARTING_BUDGET, type Player } from "@/domain/types";
 
 /**
@@ -2560,18 +2560,25 @@ add(
   }),
 );
 
-// Legends (114): win with a legend to wear his jersey.
-for (const p of AVATAR_PLAYERS) {
+// Legends: win a series with a legend. A player with jerseys in the locker (a version rated 90+,
+// AVATAR_JERSEYS) unlocks them; the others are just the achievement.
+const JERSEY_COUNTS = new Map<number, number>();
+for (const j of AVATAR_JERSEYS) JERSEY_COUNTS.set(j.player.id, (JERSEY_COUNTS.get(j.player.id) ?? 0) + 1);
+const LEGEND_PLAYERS = [
+  ...AVATAR_PLAYERS,
+  ...Array.from(JERSEY_COUNTS.keys())
+    .filter((id) => !AVATAR_PLAYERS.some((p) => p.id === id))
+    .map((id) => PLAYERS.get(id)!),
+];
+for (const p of LEGEND_PLAYERS) {
+  const jerseys = JERSEY_COUNTS.get(p.id) ?? 0;
   add(
     "Legends",
     `legend-${p.id}`,
     p.name,
-    `Win a series with ${p.name} on your roster. Unlocks his jersey.`,
+    `Win a series with ${p.name} on your roster.${jerseys === 0 ? "" : jerseys === 1 ? " Unlocks his jersey." : ` Unlocks his ${jerseys} jerseys.`}`,
     gw((x) => mine(x).has(p.id)),
-    {
-      kind: "jersey",
-      playerId: p.id,
-    },
+    jerseys > 0 ? { kind: "jersey", playerId: p.id } : undefined,
   );
 }
 
