@@ -11,7 +11,6 @@ import Avatar from "@/components/ui/Avatar";
 import HeaderBanner from "@/components/ui/HeaderBanner";
 import { parseStyle, wornHeader } from "@/domain/progression/cosmetics";
 import AchievementsPanel from "@/components/progression/AchievementsPanel";
-import AvatarPicker from "@/components/profile/AvatarPicker";
 import CollectionBook from "@/components/progression/CollectionBook";
 import DailyStreak from "@/components/progression/DailyStreak";
 import FriendsLeaderboard from "@/components/social/FriendsLeaderboard";
@@ -20,11 +19,9 @@ import GmLabel from "@/components/ui/GmLabel";
 import NotificationPrefs from "@/components/profile/NotificationPrefs";
 import InviteFriends from "@/components/profile/InviteFriends";
 import DeleteAccount from "@/components/profile/DeleteAccount";
-import ModesTab from "@/components/modes/ModesTab";
-import ShopLink from "@/components/shop/ShopLink";
 import SavedGameCard from "@/components/results/SavedGameCard";
-import GmName from "@/components/play/GmName";
 import { useAuth } from "@/hooks/AuthContext";
+import { shopHref } from "@/domain/progression/shop";
 
 import { useModeRatings, type ModeRatingRow } from "@/hooks/useModeRatings";
 import { useMyGames } from "@/hooks/useMyGames";
@@ -74,9 +71,7 @@ export default function ProfilePage() {
   const [showAllCategories, setShowAllCategories] = useState(false);
   const [showAllH2H, setShowAllH2H] = useState(false);
   const [showAllGames, setShowAllGames] = useState(false);
-  const [profileTab, setProfileTab] = useState<"stats" | "history" | "friends" | "customize" | "pools" | "modes">(
-    "stats",
-  );
+  const [profileTab, setProfileTab] = useState<"stats" | "history" | "friends">("stats");
 
   const headToHead = useMemo(() => {
     const byOpp = new Map<string, { name: string; wins: number; losses: number }>();
@@ -172,7 +167,7 @@ export default function ProfilePage() {
           </HeaderBanner>
           {/* Profile tabs */}
           <div role="tablist" aria-label="Profile" className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
-            {(["stats", "history", "friends", "customize", "pools", "modes"] as const).map((t) => (
+            {(["stats", "history", "friends"] as const).map((t) => (
               <button
                 key={t}
                 role="tab"
@@ -184,46 +179,22 @@ export default function ProfilePage() {
                     : "border-neutral-800 text-neutral-300 hover:border-neutral-600"
                 }`}
               >
-                {t === "stats"
-                  ? "Stats"
-                  : t === "history"
-                    ? "History"
-                    : t === "friends"
-                      ? "Friends"
-                      : t === "customize"
-                        ? "Customize"
-                        : t === "pools"
-                          ? "Pools"
-                          : "Modes"}
+                {t === "stats" ? "Stats" : t === "history" ? "History" : "Friends"}
               </button>
             ))}
+            {/* Your look, pools and modes all live in the Shop. */}
+            <Link
+              href={shopHref("style")}
+              className="flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-neutral-800 px-4 text-sm font-semibold text-neutral-300 transition hover:border-neutral-600"
+            >
+              <Icon name="storefront" /> Shop
+            </Link>
           </div>
 
           {profileTab === "friends" && (
             <>
               <FriendsList defaultExpanded />
               <FriendsLeaderboard />
-            </>
-          )}
-
-          {profileTab === "customize" && (
-            <div className="flex flex-col items-start gap-3 text-left [&>div]:text-left">
-              <GmName prompt="Your GM name is" />
-              <AvatarPicker alwaysOpen />
-            </div>
-          )}
-
-          {profileTab === "pools" && (
-            <>
-              <ShopLink tab="pools" label="Buy pools and see how to earn the rest in the Shop" />
-              <CollectionBook />
-            </>
-          )}
-
-          {profileTab === "modes" && (
-            <>
-              <ShopLink tab="modes" label="Unlock modes in the Shop" />
-              <ModesTab />
             </>
           )}
 
@@ -240,6 +211,7 @@ export default function ProfilePage() {
             <>
               <DailyStreak />
               <AchievementsPanel />
+              <CollectionBook />
               {games === null && !error ? (
                 <p className="py-10 text-center text-sm text-neutral-500">Loading your games&hellip;</p>
               ) : (games ?? []).length === 0 ? (

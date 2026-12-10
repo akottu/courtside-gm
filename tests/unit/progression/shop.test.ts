@@ -5,7 +5,7 @@
  */
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { affordableUnlocks, isShopTab, poolShop, shopHref, type ShopPool } from "@/domain/progression/shop";
+import { affordableUnlocks, isShopTab, poolShop, shopHref, SHOP_TABS, type ShopPool } from "@/domain/progression/shop";
 import { getPoolCondition, getPoolCost, isPoolUnlocked, POOL_CONDITIONS } from "@/domain/progression/poolUnlocks";
 import type { ModeStatus } from "@/domain/progression/modeUnlocks";
 import { DEFAULT_POOL } from "@/domain/types";
@@ -92,9 +92,10 @@ test("affordableUnlocks lists the pools for sale and the locked modes the coins 
 });
 
 test("the Shop's tabs have addresses, and only those names are tabs", () => {
-  assert.equal(shopHref(), "/shop?tab=modes");
+  assert.equal(shopHref(), "/shop?tab=style");
   assert.equal(shopHref("pools"), "/shop?tab=pools");
-  for (const t of ["modes", "pools", "style"]) assert.ok(isShopTab(t), t);
+  for (const t of ["style", "pools", "modes"]) assert.ok(isShopTab(t), t);
+  assert.deepEqual([...SHOP_TABS], ["style", "pools", "modes"]);
 });
 
 // ── Sad path ──────────────────────────────────────────────────────────────────

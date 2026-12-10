@@ -8,6 +8,9 @@ import type { ModeRatingRow } from "@/hooks/useModeRatings";
 
 type RatingRow = ModeRatingRow;
 
+/** The main mode's rating: a full-width, bigger card wherever the grid has two or more columns. */
+const FEATURED_BOARD = "standard";
+
 /**
  * How many games moved this rating. Not a W–L: Daily Draft and Weekly
  * Challenge games, and games from before a mode was rated, don't count, so a
@@ -63,22 +66,29 @@ export default function ModeRatings({
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-[repeat(auto-fill,minmax(230px,1fr))]">
             {group.boards.map((m) => {
               const r = ratings.find((x) => x.format === m.id);
+              const featured = m.id === FEATURED_BOARD;
               return (
                 <div
                   key={m.id}
-                  className={`flex items-center gap-2.5 rounded-[14px] border px-3 py-3 ${r ? "border-neutral-800 bg-[#0f0f0f]" : "border-neutral-900 bg-[#0b0b0b]"}`}
+                  className={`flex items-center rounded-[14px] border ${featured ? "col-span-full gap-3.5 px-4 py-4" : "gap-2.5 px-3 py-3"} ${r ? "border-neutral-800 bg-[#0f0f0f]" : "border-neutral-900 bg-[#0b0b0b]"}`}
                 >
                   <EmojiIcon
                     emoji={m.emoji}
-                    className="shrink-0 text-[22px]"
+                    className={`shrink-0 ${featured ? "text-[30px]" : "text-[22px]"}`}
                     style={{ color: r ? m.color : "#525252" }}
                   />
                   <div className="min-w-0 flex-1">
-                    <p className={`truncate text-sm font-bold ${r ? "text-white" : "text-neutral-500"}`}>{m.name}</p>
+                    <p
+                      className={`truncate font-bold ${featured ? "text-lg" : "text-sm"} ${r ? "text-white" : "text-neutral-500"}`}
+                    >
+                      {m.name}
+                    </p>
                     <p className="text-xs text-neutral-400">{r ? ratedGames(r) : "Not played yet"}</p>
                   </div>
                   <div className="text-right">
-                    <p className={`font-mono text-[17px] font-bold ${r ? "text-white" : "text-neutral-600"}`}>
+                    <p
+                      className={`font-mono font-bold ${featured ? "text-[28px]" : "text-[17px]"} ${r ? "text-white" : "text-neutral-600"}`}
+                    >
                       {r ? r.rating : ELO_START}
                     </p>
                     {!r && <p className="text-2xs font-bold text-neutral-600">Unrated</p>}

@@ -1,6 +1,7 @@
 /**
  * Journey: the Shop (/shop), and buying a pool where you hit it. The header's
- * coin balance opens the Shop; its Pools tab lists the pools for sale, and
+ * coin balance opens the Shop, as does the profile's Shop tab (on Style; the Shop
+ * links back to the profile). Its Pools tab lists the pools for sale, and
  * buying one takes the price off and makes it the player's. New game's pool
  * picker offers the same pools for sale: buying one there picks it. Too few
  * coins can't buy; a visitor is asked to sign in.
@@ -99,6 +100,22 @@ test("a visitor opening the Shop is asked to sign in, and no tabs show", async (
     await jp.page.locator("main").getByRole("button", { name: "Sign in with Google" }).waitFor();
     assert.equal(await jp.page.getByRole("tablist", { name: "Shop" }).count(), 0);
     assertNoPageErrors(jp, "/shop visitor");
+  } finally {
+    await jp.context.close();
+  }
+});
+
+test("the profile's Shop tab opens the Shop on Style (tabs Style, Pools, Modes), and the Shop's back link returns to the profile", async () => {
+  const { jp } = await playerWith(browser(), { path: "/profile" });
+  try {
+    await jp.page.locator("main").getByRole("link", { name: "Shop", exact: true }).click();
+    await jp.page.waitForURL((u) => u.pathname === "/shop" && u.searchParams.get("tab") === "style");
+    const tabs = jp.page.getByRole("tablist", { name: "Shop" }).getByRole("tab");
+    assert.deepEqual(await tabs.allInnerTexts(), ["Style", "Pools", "Modes"]);
+    assert.equal(await jp.page.getByRole("tab", { name: "Style" }).getAttribute("aria-selected"), "true");
+    await jp.page.locator("main").getByRole("link", { name: "Profile", exact: true }).click();
+    await jp.page.waitForURL((u) => u.pathname === "/profile");
+    assertNoPageErrors(jp, "profile ↔ shop");
   } finally {
     await jp.context.close();
   }
