@@ -30,7 +30,7 @@ export const PUZZLES: PuzzleInfo[] = [
   },
   {
     id: "beat-the-number",
-    name: "Beat the Number",
+    name: "Power Golf",
     href: "/beat-the-number",
     icon: "golf_course",
     tagline: "Beat the target team, under par",

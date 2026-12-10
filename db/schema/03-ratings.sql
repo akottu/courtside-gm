@@ -232,7 +232,7 @@ grant execute on function public.record_puzzle_attempt(uuid, text, integer[], re
   to service_role;
 
 -- A rated try at another daily puzzle (src/domain/modes/dailyRatings.ts:
--- Beat the Number, Starting Five Grid, Connections, Higher or Lower), the same
+-- Power Golf, Starting Five Grid, Connections, Higher or Lower), the same
 -- way as record_puzzle_attempt but moving the player's rating in p_format.
 -- Puzzle ids are '<format>:<day>'. False, changing nothing, if this player
 -- already has a rated try at this puzzle.
@@ -315,7 +315,7 @@ create policy "Higher or Lower runs are public"
   on public.higher_lower_runs for select
   using (true);
 
--- Beat the Number (src/domain/modes/beatTheNumber.ts): each player's one try at
+-- Power Golf (src/domain/modes/beatTheNumber.ts): each player's one try at
 -- a day's puzzle. Written by the server (/api/beat-the-number), which replays
 -- the picks against the day's puzzle; read by everyone through
 -- get_beat_number_board. Practice puzzles aren't kept.

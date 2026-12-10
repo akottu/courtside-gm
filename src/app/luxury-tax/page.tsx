@@ -38,7 +38,7 @@ export default function LuxuryTaxPage() {
 
 /**
  * Luxury Tax: the standard 5-man draft with a soft cap. Each side can spend
- * up to $50, but every dollar past $25 costs team score, more each time
+ * up to $50, but every dollar past $25 costs power, more each time
  * (src/domain/modes/luxuryTax). The tax comes off the series' team scores.
  */
 function LuxuryTaxInner() {

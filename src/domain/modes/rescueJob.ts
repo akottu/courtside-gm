@@ -201,7 +201,7 @@ export function rescueSeries(puzzle: Pick<RescuePuzzle, "seed" | "pool">, state:
   return withSeed(`${puzzle.seed}:series`, () => simulateSeries(state.userRoster, state.cpuRoster, puzzle.pool));
 }
 
-/** A side's team score, chemistry in (what the results and the board show). */
+/** A side's power, chemistry in (what the results and the board show). */
 export const rescueTeamScore = (roster: Roster, pool: string) => teamStrength(roster) + chemistryBoost(roster, pool);
 
 /** Plays a whole draft with one rule for your bids (the puzzle check's two lines of play). */

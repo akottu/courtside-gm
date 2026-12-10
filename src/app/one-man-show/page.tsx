@@ -37,7 +37,7 @@ export default function OneManShowPage() {
 
 /**
  * One-Man Show: the standard 5-man, $25 draft, but each team's best player
- * counts double in its team score and the other four count half
+ * counts double in its power and the other four count half
  * (src/domain/modes/oneManShow). The CPU drafts for the same scoring.
  */
 function OneManShowInner() {

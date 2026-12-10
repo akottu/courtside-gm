@@ -10,7 +10,7 @@ interface HeaderProps {
   opponent?: string;
   /** "Player 7 of 10", in place of the site name. */
   progress?: string;
-  /** Each side's team score with the players won so far (null: nobody yet). */
+  /** Each side's power with the players won so far (null: nobody yet). */
   userScore?: number | null;
   cpuScore?: number | null;
   /** Shown in place of each side's money, in a mode without any (Snake Draft: picks made). */
@@ -18,12 +18,12 @@ interface HeaderProps {
   cpuFigure?: string;
 }
 
-/** "Team 87.4" on one line, or a dash before the side has anyone. (Open slots are on the roster tabs.) */
+/** "Power 87.4" on one line, or a dash before the side has anyone. (Open slots are on the roster tabs.) */
 function ScoreLine({ score }: { score: number | null | undefined }) {
   if (score === undefined) return null;
   return (
     <p className="whitespace-nowrap text-xs text-neutral-400">
-      Team <span className="font-mono font-bold text-white">{score === null ? "–" : score.toFixed(1)}</span>
+      Power <span className="font-mono font-bold text-white">{score === null ? "–" : score.toFixed(1)}</span>
     </p>
   );
 }

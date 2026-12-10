@@ -255,7 +255,7 @@ function notifyRoundOpen(match: GroupRow, g: GauntletState) {
     left.filter((p) => !p.cpu).map((p) => p.userId),
     "your_turn",
     `The Cut: round ${g.elimination.round} is open`,
-    `${left.length} GMs left. Lowest team score is cut.`,
+    `${left.length} GMs left. Lowest power is cut.`,
     `/group/${match.id}`,
   );
 }

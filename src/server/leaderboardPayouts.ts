@@ -87,7 +87,7 @@ export async function payDailyBoard(
           row.userId,
           "coins",
           `${ordinal(i + 1)} in yesterday's Daily Draft: +${DAILY_PRIZES[i]} coins`,
-          `${theme.name}, team rating ${Number(row.avgRating).toFixed(1)}.`,
+          `${theme.name}, power ${Number(row.avgRating).toFixed(1)}.`,
           "/profile",
         );
       log.push(`daily ${ref}: ${ordinal(i + 1)} ${row.displayName} +${DAILY_PRIZES[i]}`);

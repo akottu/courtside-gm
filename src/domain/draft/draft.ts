@@ -163,7 +163,7 @@ export interface DraftState {
   secondPrice?: boolean;
   /**
    * Luxury Tax (src/domain/modes/luxuryTax): budgets go to the hard cap, and
-   * every dollar past the soft cap costs team score at the end.
+   * every dollar past the soft cap costs power at the end.
    */
   luxuryTax?: boolean;
   /** Steal (src/domain/modes/steal): steals left, the one on offer and the last one made. */
@@ -187,7 +187,7 @@ export interface DraftState {
    * its first.
    */
   downhill?: { user: number | null; cpu: number | null };
-  /** One-Man Show (src/domain/modes/oneManShow): the team score counts its best player double, the rest half. */
+  /** One-Man Show (src/domain/modes/oneManShow): the power counts its best player double, the rest half. */
   oneManShow?: boolean;
   /** Package Deal: each stand-in player id's real pair of players (src/domain/modes/packageDeal). */
   packages?: Record<number, [Player, Player]>;

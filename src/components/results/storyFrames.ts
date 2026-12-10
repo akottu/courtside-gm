@@ -166,7 +166,7 @@ export function drawStoryFrame(ctx: CanvasRenderingContext2D, data: StoryData, t
     ctx.restore();
     ctx.fillStyle = TEXT;
     ctx.font = `600 36px ${FONT}`;
-    ctx.fillText(`Team score ${data.teamScore.toFixed(1)}`, STORY_W / 2, ry + 70);
+    ctx.fillText(`Power ${data.teamScore.toFixed(1)}`, STORY_W / 2, ry + 70);
     ctx.fillStyle = BRAND;
     ctx.font = `800 40px ${FONT}`;
     ctx.fillText("Think you can do better?", STORY_W / 2, ry + 150);

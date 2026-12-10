@@ -1,5 +1,5 @@
 /**
- * The team score a side would finish with if the draft ended now: the same
+ * The power a side would finish with if the draft ended now: the same
  * formula each mode scores a finished roster with, over the players won so
  * far (empty slots are left out, not counted as zero). The draft screen shows
  * it for both sides as players are won.

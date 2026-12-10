@@ -1,6 +1,6 @@
 /**
  * Every player with a real season in any pool, once, by name: with his years
- * and how many pools he's in (how well known he is). Beat the Number and
+ * and how many pools he's in (how well known he is). Power Golf and
  * Rescue Job read how well known a player is from it.
  */
 import { allPoolIds, getPoolEntries } from "@/domain/players/pools";

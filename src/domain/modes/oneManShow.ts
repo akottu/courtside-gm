@@ -4,7 +4,7 @@
  * fit is counted) counts double; the other four count half. Every draft
  * becomes a fight over the one star.
  *
- * The weights keep the scale of a normal team score: a team of five equal
+ * The weights keep the scale of a normal power: a team of five equal
  * players scores what it would in Standard. Chemistry adds on top as usual.
  */
 import type { DraftState } from "@/domain/draft/draft";
@@ -31,7 +31,7 @@ export function starOf(roster: Roster): RosterEntry | null {
 }
 
 /**
- * The team score before chemistry: the star at ONE_MAN_STAR_WEIGHT, the rest at
+ * The power before chemistry: the star at ONE_MAN_STAR_WEIGHT, the rest at
  * ONE_MAN_REST_WEIGHT, over the weights a full roster has (an empty spot counts
  * as a 0, as in Standard).
  */

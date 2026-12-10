@@ -20,13 +20,13 @@
  *   team misses least; a claim that wouldn't make your roster better is refused.
  * - Facilities, as in Full GM: the money you haven't spent builds them
  *   ($5 a Practice Gym, +1, up to $40 an Elite Campus, +5), added to your
- *   team score and played in the playoffs.
+ *   power and played in the playoffs.
  * - Players are season versions ("2009 Kobe Bryant"). Several versions of one
  *   player can come up in a month (only in Franchise), but never two on the
  *   board at once: 2011 Dwight Howard can come up only once 2010 Dwight is
  *   off the board. A version listed once (claimed or dropped) never comes back
  *   that month. A team has one version of a player at most.
- * - Power rankings are team score, straight up. When the month ends, the top
+ * - Power rankings are power, straight up. When the month ends, the top
  *   8 play a bracket of simulated best-of-seven series.
  */
 import { COINS } from "@/domain/progression/coins";
@@ -195,7 +195,7 @@ export function openingPrice(p: Player, rnd: () => number = Math.random): number
   return Math.max(1, Math.round(fairPrice(p.rating) * (0.8 + rnd() * 0.45)));
 }
 
-// ── Team score ─────────────────────────────────────────────────────
+// ── Power ─────────────────────────────────────────────────────
 
 /** What an empty spot plays as (a minimum contract): 65 through December 2026. */
 export const FILLER_RATING = 65;

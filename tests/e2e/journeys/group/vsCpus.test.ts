@@ -50,7 +50,7 @@ test("a player plays round 1 of The Cut against seven CPUs: the standings show t
     vsCpu: true,
   });
   const score = (
-    await p.jp.page.getByText("Team score", { exact: true }).locator("xpath=preceding-sibling::p[1]").innerText()
+    await p.jp.page.getByText("Power", { exact: true }).locator("xpath=preceding-sibling::p[1]").innerText()
   ).trim();
   await p.jp.page.getByRole("button", { name: "Standings", exact: true }).click();
 
@@ -70,9 +70,9 @@ test("a player plays round 1 of The Cut against seven CPUs: the standings show t
   const row = p.jp.page
     .getByRole("listitem")
     .filter({ has: p.jp.page.getByText("You", { exact: true }) })
-    .filter({ has: p.jp.page.getByLabel("Team score by round") });
+    .filter({ has: p.jp.page.getByLabel("Power by round") });
   await row.getByText(me.status === "out" ? "Cut in R1" : "Your turn", { exact: true }).waitFor({ timeout: 30_000 });
-  assert.equal((await row.getByLabel("Team score by round").getByRole("button").first().innerText()).trim(), score);
+  assert.equal((await row.getByLabel("Power by round").getByRole("button").first().innerText()).trim(), score);
   const cut = g.elimination.results.find((r) => r.round === 1)!;
   assert.equal(cut.out.includes(p.id), me.status === "out");
   assertNoPageErrors(p.jp, "The Cut standings");

@@ -171,7 +171,7 @@ export default function ResultsPage() {
                 <PoolLabel id={category} /> · vs CPU
               </p>
               <p className="text-[15px] text-neutral-200">
-                Team score <strong className="font-mono">{userFinal.toFixed(1)}</strong> vs{" "}
+                Power <strong className="font-mono">{userFinal.toFixed(1)}</strong> vs{" "}
                 <span className="font-mono">{cpuFinal.toFixed(1)}</span>
               </p>
             </>

@@ -280,8 +280,8 @@ function GauntletHub({ run, onPlay, onNewRun }: { run: SavedRun; onPlay: () => v
           <section aria-labelledby="odds-h" className={`${card} flex min-w-0 flex-[1_1_280px] flex-col gap-2 p-[18px]`}>
             <SectionLabel id="odds-h">How it&rsquo;s decided</SectionLabel>
             <p className="text-sm leading-relaxed text-neutral-300">
-              Each round is a 7-game series, and no luck: the higher team score always takes it. Level scores go to the
-              team with more chemistry, then to you.
+              Each round is a 7-game series, and no luck: the higher power always takes it. Level scores go to the team
+              with more chemistry, then to you.
             </p>
             <p className="text-sm leading-relaxed text-neutral-300">
               Five rounds per tier, then Legend for as long as you last.

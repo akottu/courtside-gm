@@ -101,7 +101,7 @@ export interface ChallengeStandingRow {
   /** The CPU team this run faced. Missing until the leaderboard SQL is updated. */
   cpu_rating?: number | null;
   attempts: number;
-  /** Which try produced the best run: the tiebreaker after team rating. */
+  /** Which try produced the best run: the tiebreaker after power. */
   tries_to_best: number;
   played_at: string;
   gm_title: string | null;

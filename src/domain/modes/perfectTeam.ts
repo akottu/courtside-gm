@@ -52,7 +52,7 @@ export function perfectRoster(picks: PricedPlayer[]): Roster {
   return lineup(entries);
 }
 
-/** The team score these picks make: the same strength and chemistry a series uses. */
+/** The power these picks make: the same strength and chemistry a series uses. */
 export function perfectScore(picks: PricedPlayer[], category: string): number {
   const roster = perfectRoster(picks);
   return teamStrength(roster) + chemistryBoost(roster, category);
@@ -89,7 +89,7 @@ export function perfectBreakdown(picks: PricedPlayer[], category: string): Perfe
 
 export const costOf = (picks: PricedPlayer[]) => picks.reduce((sum, p) => sum + p.price, 0);
 
-/** Two scores this close are the same team score (floating-point sums). */
+/** Two scores this close are the same power (floating-point sums). */
 const SAME_SCORE = 1e-9;
 
 /**

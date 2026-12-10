@@ -66,7 +66,7 @@ export function buildScoreBlock({
   }
 
   lines.push(`📊 ${categoryName(category)}`);
-  lines.push(`${ratingStars(avg)} ${avg.toFixed(1)} team rating`);
+  lines.push(`${ratingStars(avg)} ${avg.toFixed(1)} power`);
   lines.push(`${won ? "🏆" : "💀"} ${won ? "Won" : "Lost"} ${series.userWins}-${series.cpuWins}`);
 
   if (challengeRank) {

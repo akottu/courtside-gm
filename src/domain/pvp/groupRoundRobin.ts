@@ -1,7 +1,7 @@
 /**
  * Sealed List's finish: every GM's team plays every other in a best-of-7,
  * and the standings decide it. Series won first, then the point differential
- * over every game, then the better team rating. Place 1 is the champion.
+ * over every game, then the better power. Place 1 is the champion.
  */
 import { playTeamSeries } from "./tagTeam";
 import { chemistryBoost } from "@/domain/draft/chemistry";
@@ -13,7 +13,7 @@ export function playRoundRobin(state: GroupState): GroupResults {
   const ratings = state.seats.map((s) =>
     Number((teamStrength(s.roster) + chemistryBoost(s.roster, state.category)).toFixed(2)),
   );
-  // Seeds as the bracket orders them: by team rating, then draft priority. The better seed has home court.
+  // Seeds as the bracket orders them: by power, then draft priority. The better seed has home court.
   const seeds = state.seats
     .map((_, i) => i)
     .sort((x, y) => ratings[y] - ratings[x] || state.priority.indexOf(x) - state.priority.indexOf(y));

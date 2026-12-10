@@ -1,6 +1,6 @@
 /**
- * Beat the Number: a solo golf puzzle. Fifteen players at set prices, and a
- * target team of five others. Pick five whose team score (chemistry in) is
+ * Power Golf: a solo golf puzzle. Fifteen players at set prices, and a
+ * target team of five others. Pick five whose power (chemistry in) is
  * higher than the target's, spending as little as you can: your score is what
  * you spent, lowest wins. A team that isn't better loses, and there's no score.
  * The best-of-7 is still played out for the box score, but the better team
@@ -45,7 +45,7 @@ function oldRules(id: string): boolean {
   return id.startsWith("d~") && id.slice(2) < BTN_RULES_FROM;
 }
 
-/** Whether the better team score decides this puzzle (false only for days before BTN_RULES_FROM). */
+/** Whether the better power decides this puzzle (false only for days before BTN_RULES_FROM). */
 export const scoreDecides = (id: string) => !oldRules(id);
 
 /** Par for a puzzle whose cheapest winning team costs `best`. */
@@ -66,7 +66,7 @@ export interface BeatPuzzle {
   market: PricedPlayer[];
   /** The team to beat, seated. */
   target: Roster;
-  /** Its team score (chemistry in). */
+  /** Its power (chemistry in). */
   targetScore: number;
   /** What a good score is: the best score plus BTN_PAR_MARGIN of it. */
   par: number;
@@ -82,7 +82,7 @@ export const isBeatId = isPuzzleId;
 
 type PuzzleCore = Pick<BeatPuzzle, "id" | "pool" | "target" | "targetScore">;
 
-/** Whether these picks beat the target: a higher team score (on old-rules days, the series on the puzzle's dice). */
+/** Whether these picks beat the target: a higher power (on old-rules days, the series on the puzzle's dice). */
 function beatWins(puzzle: PuzzleCore, picks: PricedPlayer[]): boolean {
   if (oldRules(puzzle.id)) return diceSeries(puzzle, picks).winner === "user";
   return perfectScore(picks, puzzle.pool) > puzzle.targetScore;
@@ -115,7 +115,7 @@ export function beatSeries(puzzle: PuzzleCore, picks: PricedPlayer[]): SeriesRes
 
 /**
  * The cheapest five that win: every five, cheapest first, the first winner
- * kept. Teams are tried by cost, then by team score (stronger first), so the
+ * kept. Teams are tried by cost, then by power (stronger first), so the
  * team kept is the strongest at that price. A rare team the skip passes over
  * can come in a stroke or two under it.
  */
@@ -189,7 +189,7 @@ export function makeBeatPuzzle(id: string): BeatPuzzle {
       bestPicks: found.picks,
     };
   }
-  throw new Error(`No Beat the Number puzzle fits for ${id}`);
+  throw new Error(`No Power Golf puzzle fits for ${id}`);
 }
 
 export interface BeatResult {
@@ -200,7 +200,7 @@ export interface BeatResult {
   series: SeriesResult;
 }
 
-/** Plays five picks (ids from the market) against the target: won if their team score is higher. Null if they aren't five different market players. */
+/** Plays five picks (ids from the market) against the target: won if their power is higher. Null if they aren't five different market players. */
 export function playBeat(puzzle: BeatPuzzle, ids: number[]): BeatResult | null {
   if (ids.length !== BTN_ROSTER || new Set(ids).size !== BTN_ROSTER) return null;
   const picks = ids.map((id) => puzzle.market.find((p) => p.player.id === id));
@@ -217,7 +217,7 @@ export const toParText = (n: number) => (n === 0 ? "E" : n > 0 ? `+${n}` : `−$
 
 /** A share line: the day, the score against par, and the series. */
 export function beatShare(puzzle: BeatPuzzle, result: BeatResult): string {
-  const head = `Courtside GM · Beat the Number${puzzle.daily ? ` · ${puzzle.id.slice(2)}` : ""}`;
+  const head = `Courtside GM · Power Golf${puzzle.daily ? ` · ${puzzle.id.slice(2)}` : ""}`;
   const line = result.won
     ? `⛳ $${result.cost} (${toParText(result.toPar ?? 0)}) · won ${result.series.userWins}-${result.series.cpuWins}`
     : `❌ lost ${result.series.cpuWins}-${result.series.userWins} · par $${puzzle.par}`;

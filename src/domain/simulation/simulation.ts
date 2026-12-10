@@ -195,7 +195,7 @@ export function simulateSeries(
   streamPrefix?: string,
   opts: {
     noiseScale?: number;
-    /** Added to each side's team score before the series (Luxury Tax takes its tax off here). */
+    /** Added to each side's power before the series (Luxury Tax takes its tax off here). */
     adjust?: { user: number; cpu: number };
     /** Wins that take it: 4 (best of 7, the default), or 1 for a single game (Cinderella). */
     winsNeeded?: number;
@@ -236,8 +236,8 @@ export function simulateSeries(
 }
 
 /**
- * A series decided by team score alone (the Gauntlet: no upsets, so a perfect
- * run can't be ended by luck). The higher team score (to a tenth, as shown)
+ * A series decided by power alone (the Gauntlet: no upsets, so a perfect
+ * run can't be ended by luck). The higher power (to a tenth, as shown)
  * takes it; equal scores go to more chemistry, then to the user. The games
  * are still played out for their scores, but the side the scores decided
  * against never reaches four wins.

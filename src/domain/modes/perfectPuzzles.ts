@@ -80,7 +80,7 @@ export function puzzlePlayers(ref: PuzzleRef): PricedPlayer[] {
   return withSeed(ref.seed, () => pricePool(drawPool(ref.category)));
 }
 
-/** Win, draw or loss for a team score against the best one. */
+/** Win, draw or loss for a power against the best one. */
 export function puzzleResult(score: number, best: number): PuzzleResult {
   if (score >= best - SAME) return 1;
   if (best - score <= PUZZLE_DRAW_MARGIN + SAME) return 0.5;

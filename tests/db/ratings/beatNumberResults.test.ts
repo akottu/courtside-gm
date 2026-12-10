@@ -1,5 +1,5 @@
 /**
- * Beat the Number tries (db/schema/03-ratings.sql): public.beat_number_results
+ * Power Golf tries (db/schema/03-ratings.sql): public.beat_number_results
  * and get_beat_number_board(p_day, p_limit). The server writes one try per
  * player per day; nobody reads the table from the browser; everyone reads
  * the board: winners by least spent, then who was first, then the losses.

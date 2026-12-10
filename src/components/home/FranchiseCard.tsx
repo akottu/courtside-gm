@@ -70,7 +70,7 @@ export default function FranchiseCard({ expanded, onToggle }: { expanded: boolea
         {standing?.rank ? (
           <>
             You&rsquo;re <span className="font-bold text-fuchsia-300">#{standing.rank}</span> of {standing.teams}{" "}
-            &middot; team score {standing.score?.toFixed(1)}
+            &middot; power {standing.score?.toFixed(1)}
             {standing.money !== undefined && <> &middot; ${standing.money} left</>}
           </>
         ) : (
@@ -106,7 +106,7 @@ export default function FranchiseCard({ expanded, onToggle }: { expanded: boolea
           </div>
           <p className="text-2xs text-neutral-500 md:self-end">
             {tab === "this"
-              ? `Power rankings · team score with facilities · money left · the top ${FRANCHISE_PLAYOFF_TEAMS} make the playoffs`
+              ? `Power rankings · power with facilities · money left · the top ${FRANCHISE_PLAYOFF_TEAMS} make the playoffs`
               : "Final standings · what the playoffs paid"}
           </p>
           {tab === "last" ? (

@@ -26,7 +26,7 @@ export default function GroupSeriesView({
   series: BracketSeries;
   /** Your seat, or -1 watching. */
   me: number;
-  /** Each seat's team score. */
+  /** Each seat's power. */
   strengths: number[];
 }) {
   const meIn = series.a === me || series.b === me;
@@ -104,7 +104,7 @@ export default function GroupSeriesView({
         gamesTitle={`${name(left)} vs ${name(right)}`}
         bannerExtra={
           <p className="text-[15px] text-neutral-200">
-            Team score <strong className="font-mono">{strengths[left].toFixed(1)}</strong> vs{" "}
+            Power <strong className="font-mono">{strengths[left].toFixed(1)}</strong> vs{" "}
             <span className="font-mono">{strengths[right].toFixed(1)}</span>
           </p>
         }

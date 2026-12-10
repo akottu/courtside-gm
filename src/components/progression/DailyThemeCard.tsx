@@ -202,7 +202,7 @@ export default function DailyThemeCard({
           </div>
           {/* How the board is ranked (each row shows its place's coins). */}
           <p className="text-2xs text-neutral-500 md:self-end">
-            {past ? "Ranked" : "Live standings · ranked"} by team rating · wins only
+            {past ? "Ranked" : "Live standings · ranked"} by power · wins only
           </p>
           {entries === null ? (
             <div className="flex flex-col gap-1.5 md:self-start">

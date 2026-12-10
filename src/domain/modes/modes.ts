@@ -223,7 +223,7 @@ export const GAME_MODES: GameModeDef[] = [
     name: "Luxury Tax",
     emoji: "💎",
     color: ALT_MODE_COLOR,
-    tagline: "Spend past $25 up to $50 · every dollar over costs team score, more each time",
+    tagline: "Spend past $25 up to $50 · every dollar over costs power, more each time",
     rules: "standard",
     budget: LUX_HARD_CAP,
     poolSize: 10,
@@ -408,7 +408,7 @@ export type GroupLobbyMode = "gauntlet" | "sealed-list" | "read-the-room" | "tag
 /** Modes played only against the CPU (none now: every 1v1 mode is played head-to-head too). */
 export const CPU_RATED_MODES: readonly { id: string; name: string; short: string; emoji: string; color: string }[] = [];
 
-/** Solo modes with their own rating: Gauntlet's rounds against each CPU level, and the daily Beat the Number and Rescue Job. */
+/** Solo modes with their own rating: Gauntlet's rounds against each CPU level, and the daily Power Golf and Rescue Job. */
 export const SOLO_RATED_MODES = [
   { id: "solo-gauntlet", name: "Gauntlet", short: "Gauntlet", emoji: "🔥", color: SOLO_MODE_COLOR },
   { id: "cinderella", name: "Cinderella", short: "Cinderella", emoji: "🪄", color: SOLO_MODE_COLOR },
@@ -419,7 +419,7 @@ export const SOLO_RATED_MODES = [
 export const PUZZLE_RATED_MODES = [
   { id: "perfect-team", name: "Perfect Team", short: "Perfect", emoji: "🧩", color: PUZZLE_MODE_COLOR },
   { id: "higher-lower", name: "Higher or Lower", short: "Hi/Lo", emoji: "↕️", color: PUZZLE_MODE_COLOR },
-  { id: "beat-the-number", name: "Beat the Number", short: "Beat #", emoji: "⛳", color: PUZZLE_MODE_COLOR },
+  { id: "beat-the-number", name: "Power Golf", short: "Golf", emoji: "⛳", color: PUZZLE_MODE_COLOR },
   { id: "rescue-job", name: "Rescue Job", short: "Rescue", emoji: "🛟", color: PUZZLE_MODE_COLOR },
 ] as const;
 

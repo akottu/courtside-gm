@@ -1,5 +1,5 @@
 /**
- * Action: a signed-in player plays today's Beat the Number and the server
+ * Action: a signed-in player plays today's Power Golf and the server
  * records it (POST /api/beat-the-number, { day, picks }). The server replays
  * the picks against the day's puzzle (src/server/beatTheNumber.ts), keeps the
  * first try and returns { won, cost, par, seriesResult, counted }. Runs

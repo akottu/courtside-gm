@@ -1,10 +1,10 @@
 /**
  * Group Gauntlet: last GM standing. Every round, everyone still in drafts
- * the same pool against the same seeded CPU, and the lowest team score goes
+ * the same pool against the same seeded CPU, and the lowest power goes
  * out (a tie for last goes to whoever kept more money; still dead even, and
  * nobody goes out that round). The CPU climbs from Rookie to Legend as the
  * field shrinks, so eight GMs make seven rounds. No series is simulated: the
- * team score is the whole result, so it's purely a bidding contest.
+ * power is the whole result, so it's purely a bidding contest.
  *
  * Rounds move together. A round closes as soon as everyone still in has
  * played it, or at its deadline, when anyone who hasn't played it is out.
@@ -86,7 +86,7 @@ export interface GauntletRoundLog {
   gap: number;
   /** Out of time before finishing this round: ranks below anyone who played it. */
   forfeit?: true;
-  /** Elimination rounds: the team score (chemistry included) and the money left over. */
+  /** Elimination rounds: the power (chemistry included) and the money left over. */
   score?: number;
   moneyLeft?: number;
 }
@@ -346,7 +346,7 @@ export function withEliminationRound(e: GauntletEntry, log: GauntletRoundLog): G
  * next round's pool when pools change every round.
  *
  * Rules: anyone who didn't play in time is out (and nobody else that round).
- * Otherwise the lowest team score is out; tied for last, more money left
+ * Otherwise the lowest power is out; tied for last, more money left
  * survives; still dead even, nobody goes out and the next round is played at
  * the same CPU tier. The last one standing wins. If everyone left forfeits,
  * they all go out together and the Gauntlet ends without a winner.

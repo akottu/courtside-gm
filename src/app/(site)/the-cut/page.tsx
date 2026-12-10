@@ -17,7 +17,7 @@ const CUT_COLOR = GROUP_MODE_COLOR;
 /**
  * The Cut against CPUs: you and seven CPU GMs, one at each level from Rookie
  * to Legend. Every round all eight draft the same pool against the same CPU;
- * the lowest team score is cut, until one GM is left. The CPU GMs play each
+ * the lowest power is cut, until one GM is left. The CPU GMs play each
  * round as soon as it opens, so the next round is ready when you finish.
  */
 export default function TheCutPage() {
@@ -49,9 +49,9 @@ export default function TheCutPage() {
           <Icon name="content_cut" style={{ color: CUT_COLOR }} /> The Cut
         </h1>
         <p className="text-[15px] leading-relaxed text-neutral-300">
-          Eight GMs draft the same pool against the same CPU every round. The lowest team score is cut (tied, more money
-          left survives), and the round&apos;s CPU gets tougher as the field shrinks. Seven rounds, one GM left. No
-          series: your team score is the whole result.
+          Eight GMs draft the same pool against the same CPU every round. The lowest power is cut (tied, more money left
+          survives), and the round&apos;s CPU gets tougher as the field shrinks. Seven rounds, one GM left. No series:
+          your power is the whole result.
         </p>
       </header>
 

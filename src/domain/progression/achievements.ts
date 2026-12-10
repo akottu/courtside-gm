@@ -2324,7 +2324,7 @@ add(
   "Auction craft",
   "perfect-efficiency",
   "Efficient GM",
-  "Win with a higher team rating than your opponent while spending less.",
+  "Win with a higher power than your opponent while spending less.",
   gw((x) => x.user_avg_rating > x.cpu_avg_rating && spent(x) < STARTING_BUDGET - 5),
 );
 add(
@@ -3355,7 +3355,7 @@ add(
 
 // =================== FINAL BATCH: Reaching 1000 ===================
 
-// More team rating achievements
+// More power achievements
 add(
   "Roster building",
   "team-96",
