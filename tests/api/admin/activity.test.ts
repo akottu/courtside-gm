@@ -1,7 +1,7 @@
 /**
  * Action: an admin opens Recent activity (GET /api/admin/activity
  * ?who=&mode=&before=): a page of everything played (drafts saved as games,
- * the daily puzzles, finished group games), newest first, each with its GM's
+ * the daily puzzles, finished group games, Franchise signings), newest first, each with its GM's
  * name and whether they're a person, an admin or an AI GM.
  *
  * The feed covers every game in the database and other API files run at the
@@ -15,6 +15,7 @@ import { randomUUID } from "node:crypto";
 import assert from "node:assert/strict";
 import { DIFFICULTY_LABELS } from "@/domain/cpu/cpu";
 import { dailyTheme } from "@/domain/progression/dailyThemes";
+import { franchisePlayers } from "@/domain/modes/franchise";
 import { ACTIVITY_PAGE_SIZE, type ActivityPage } from "@/domain/site/activityFeed";
 import { errorOf, uniqueTag, useLocalStack, type TestPlayer } from "../../helpers/localSupabase";
 import { addGames, getAs, newAdmin, newPlayer, removeAdmins } from "../../helpers/adminCronApi";
@@ -261,6 +262,61 @@ test("mode=groups shows a finished group game once for each person in it, with t
       [other.id, "group:sealed-list", "1st of 3", true, 6],
     ].sort(),
   );
+});
+
+test("mode=franchise shows each player claimed off the board, with what was paid; open and dropped lots don't show", async () => {
+  const { admin: db } = useLocalStack();
+  const admin = await newAdmin();
+  const name = `Person ${uniqueTag()}`;
+  const person = await newPlayer(name);
+  const at = +quietMoment();
+  const month = iso(at).slice(0, 7);
+  const kobe = franchisePlayers().find((p) => p.season) ?? franchisePlayers()[0];
+  const lot = (over: Record<string, unknown>) => ({
+    month,
+    slot: 900 + Math.floor(Math.random() * 1_000_000),
+    tier: "star",
+    player_id: kobe.id,
+    season: kobe.season ?? null,
+    start_price: 20,
+    listed_at: iso(at - 60 * MIN),
+    ...over,
+  });
+  const { data, error } = await db
+    .from("franchise_lots")
+    .insert([
+      lot({ claimed_by: person.id, claimed_at: iso(at), price_paid: 13 }),
+      lot({ dropped_at: iso(at - MIN) }),
+      lot({ tier: "bench" }),
+    ])
+    .select("id");
+  assert.equal(error, null);
+  const [signed, dropped, open] = (data as { id: string }[]).map((r) => r.id);
+
+  try {
+    const { games } = await page(await activity(admin, `mode=franchise&before=${iso(at + 1)}`));
+    const ids = games.map((g) => g.id);
+    assert.ok(!ids.includes(`franchise:${dropped}`) && !ids.includes(`franchise:${open}`));
+    const row = games.find((g) => g.id === `franchise:${signed}`);
+    assert.deepEqual(row && [row.userId, row.name, row.mode, row.score, row.won, row.detail, row.href], [
+      person.id,
+      name,
+      "franchise",
+      "$13",
+      null,
+      `signed ${kobe.season ?? kobe.era} ${kobe.name} (${kobe.rating}, star) · ${month}`,
+      "/franchise",
+    ]);
+
+    // Puzzles don't read the board; everything does.
+    const puzzles = await page(await activity(admin, `mode=puzzles&before=${iso(at + 1)}`));
+    assert.ok(!puzzles.games.some((g) => g.id === `franchise:${signed}`));
+    const all = await page(await activity(admin, `before=${iso(at + 1)}`));
+    assert.ok(all.games.some((g) => g.id === `franchise:${signed}`));
+  } finally {
+    // The open lot would otherwise sit on that month's board.
+    await db.from("franchise_lots").delete().in("id", [signed, dropped, open]);
+  }
 });
 
 test("a full page returns the page size and points to the next page with its oldest game's time", async () => {

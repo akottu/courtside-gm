@@ -11,7 +11,9 @@ import {
   type MatchForFeed,
   toGroupActivity,
   toPuzzleActivity,
+  toFranchiseActivity,
   type ActivityGame,
+  type FranchiseClaimIn,
   type ActivityPage,
   type ActivityRowIn,
   type ActivitySources,
@@ -23,6 +25,8 @@ import {
   type PuzzleSource,
 } from "@/domain/site/activityFeed";
 import { easternDayHour, type Audience } from "@/domain/site/analyticsReport";
+import { franchisePlayer } from "@/domain/modes/franchise";
+import { eraLabel } from "@/domain/types";
 
 const COLUMNS =
   "id, played_at, user_id, mode, category, opponent_name, cpu_tier, series_result, user_won, user_avg_rating, cpu_avg_rating, user_final_rating, cpu_final_rating, rating_change, challenge_week";
@@ -91,6 +95,40 @@ async function puzzlePage(db: SupabaseClient, source: PuzzleSource, who: Audienc
   return rows.map((r) => ({ ...r, source }) as unknown as PuzzleRowIn);
 }
 
+/** The newest Franchise signings (players claimed off the board), each with the player looked up. */
+async function franchisePage(db: SupabaseClient, sources: ActivitySources, who: Audience, before: string | null) {
+  if (!sources.franchise) return [] as FranchiseClaimIn[];
+  let query = db
+    .from("franchise_lots")
+    .select("id, month, tier, player_id, season, price_paid, claimed_by, claimed_at")
+    .not("claimed_by", "is", null);
+  const only = audienceFilter(who);
+  if (only) query = query.filter("claimed_by", only[0], only[1]);
+  if (before) query = query.lt("claimed_at", before);
+  const rows = check(await query.order("claimed_at", { ascending: false }).limit(PER_SOURCE), "franchise_lots") as {
+    id: string;
+    month: string;
+    tier: string;
+    player_id: number;
+    season: number | null;
+    price_paid: number | null;
+    claimed_by: string;
+    claimed_at: string;
+  }[];
+  return rows.map((r): FranchiseClaimIn => {
+    const p = franchisePlayer(r.player_id, r.season);
+    return {
+      id: r.id,
+      user_id: r.claimed_by,
+      claimed_at: r.claimed_at,
+      month: r.month,
+      tier: r.tier,
+      price_paid: r.price_paid ?? 0,
+      player: p ? { label: `${eraLabel(p)} ${p.name}`, rating: p.rating } : null,
+    };
+  });
+}
+
 /** The newest finished group games in the filter's modes, with the people in each (not the CPU seats). */
 async function groupsPage(db: SupabaseClient, sources: ActivitySources, who: Audience, before: string | null) {
   if (sources.groups && sources.groups.length === 0) return [];
@@ -121,7 +159,8 @@ async function groupsPage(db: SupabaseClient, sources: ActivitySources, who: Aud
 
 /**
  * A page of every play on the site, newest first: drafts saved as games rows,
- * the daily puzzles and finished group games (a row per person in it). Real
+ * the daily puzzles, finished group games (a row per person in it) and
+ * Franchise signings. Real
  * users (admins marked), AI GMs or both, in a mode or group of modes, older
  * than `before`.
  */
@@ -137,10 +176,11 @@ export async function adminActivity(
 ): Promise<ActivityPage> {
   const sources = sourcesFor(mode);
   if (!sources) throw new Error(`unknown mode filter: ${mode}`);
-  const [games, puzzles, groups, admins, counts] = await Promise.all([
+  const [games, puzzles, groups, signings, admins, counts] = await Promise.all([
     gamesPage(db, sources, who, before),
     Promise.all(sources.puzzles.map((p) => puzzlePage(db, p, who, before))),
     groupsPage(db, sources, who, before),
+    franchisePage(db, sources, who, before),
     db.from("admins").select("user_id"),
     todayCounts(db, sources, today, now),
   ]);
@@ -167,6 +207,11 @@ export async function adminActivity(
         make: (p: Profile | undefined) => toGroupActivity(group, seat, field, p, whoOf(seat.user_id)),
       })),
     ),
+    ...signings.map((r) => ({
+      at: r.claimed_at,
+      userId: r.user_id,
+      make: (p: Profile | undefined) => toFranchiseActivity(r, p, whoOf(r.user_id)),
+    })),
   ].sort((a, b) => Date.parse(b.at) - Date.parse(a.at));
   let cut = Math.min(items.length, ACTIVITY_PAGE_SIZE);
   while (cut > 0 && cut < items.length && items[cut].at === items[cut - 1].at) cut++;
@@ -176,7 +221,8 @@ export async function adminActivity(
     items.length > cut ||
     games.length > ACTIVITY_PAGE_SIZE ||
     puzzles.some((p) => p.length > ACTIVITY_PAGE_SIZE) ||
-    groups.length > ACTIVITY_PAGE_SIZE;
+    groups.length > ACTIVITY_PAGE_SIZE ||
+    signings.length > ACTIVITY_PAGE_SIZE;
 
   // Head-to-head games are all saved as "pvp_async": name each by its match's mode instead.
   const shownIds = new Set(shown.map((i) => i.at + i.userId));
@@ -226,7 +272,8 @@ export async function adminActivity(
 
 /**
  * Today (Eastern) in the filter's modes: plays by real users and by AI GMs,
- * and plays counted once (a head-to-head game saves a row for each side).
+ * and games counted once (a head-to-head game saves a row for each side). A
+ * Franchise signing is a play, not a game.
  * Reads at most a day and a bit of rows from each source.
  */
 async function todayCounts(db: SupabaseClient, sources: ActivitySources, today: string, now: Date) {
@@ -297,6 +344,21 @@ async function todayCounts(db: SupabaseClient, sources: ActivitySources, today: 
           else counts.people++;
         }
         counts.drafts += todays.length;
+      })(),
+    );
+  }
+  if (sources.franchise) {
+    reads.push(
+      (async () => {
+        const rows = check(
+          await db.from("franchise_lots").select("claimed_by, claimed_at").gte("claimed_at", since).limit(10_000),
+          "today franchise",
+        ) as { claimed_by: string | null; claimed_at: string }[];
+        for (const r of rows) {
+          if (!r.claimed_by || easternDayHour(r.claimed_at).day !== today) continue;
+          if (isBot(r.claimed_by)) counts.ai++;
+          else counts.people++;
+        }
       })(),
     );
   }

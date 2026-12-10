@@ -63,9 +63,11 @@ export default function ActivityDashboard() {
       {!authLoading && !user && <p className="text-neutral-400">Sign in with the admin account to see this.</p>}
       {today && (
         <p className="text-sm text-neutral-400">
-          Today (Eastern), these modes: <span className="font-semibold text-white">{today.drafts}</span> games played,{" "}
-          <span className="font-semibold text-white">{today.people + today.ai}</span> plays ({today.people} by real
-          users, {today.ai} by AI GMs). A head-to-head or group game is one game with a play for each person in it.
+          Today (Eastern), these modes: <span className="font-semibold text-white">{today.drafts}</span>{" "}
+          {today.drafts === 1 ? "game" : "games"} played,{" "}
+          <span className="font-semibold text-white">{today.people + today.ai}</span>{" "}
+          {today.people + today.ai === 1 ? "play" : "plays"} ({today.people} by real users, {today.ai} by AI GMs). A
+          head-to-head or group game is one game with a play for each person in it; a Franchise signing is a play.
         </p>
       )}
 
