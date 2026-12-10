@@ -86,3 +86,23 @@ export function useModeStatuses(): ModeStatusState {
     refresh: useCallback(() => setAttempt((n) => n + 1), []),
   };
 }
+
+/**
+ * The player's modes as last loaded on this page visit (New game, the Shop),
+ * without loading them again: null until something has. For light touches,
+ * such as the results screen's "you can unlock…" line, that shouldn't cost a
+ * request of their own.
+ */
+export function useKnownModeStatuses(): ModeStatus[] | null {
+  const { user } = useAuth();
+  const [, rerender] = useState(0);
+  useEffect(() => {
+    const l = () => rerender((n) => n + 1);
+    listeners.add(l);
+    return () => {
+      listeners.delete(l);
+    };
+  }, []);
+  const uid = user?.id ?? null;
+  return uid && cache?.userId === uid ? cache.modes : null;
+}

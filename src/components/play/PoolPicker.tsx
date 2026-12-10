@@ -9,11 +9,18 @@ import { useWins } from "@/hooks/useWins";
 import { POOL_GROUPS } from "@/domain/players/poolGroups";
 import { isPoolUnlocked, POOL_CONDITIONS, poolDisplayInfo } from "@/domain/progression/poolUnlocks";
 import { poolSize, searchText } from "@/domain/players/pools";
+import Link from "next/link";
+import Coins from "@/components/ui/Coins";
+import PoolBuySheet from "@/components/shop/PoolBuySheet";
+import { usePoolShop } from "@/hooks/usePoolShop";
+import { shopHref, type ShopPool } from "@/domain/progression/shop";
 
 /**
  * Pool dropdown for New game: 🎲 Random on top, then every pool you've
- * unlocked and bought, grouped like the pool browser and searchable. Pools
- * too small for the chosen mode (or group size) are left out.
+ * unlocked and bought, grouped like the pool browser and searchable, then the
+ * pools for sale to you with their price (tap to buy one there and pick it),
+ * and a link to the Shop. Pools too small for the chosen mode (or group size)
+ * are left out.
  */
 export default function PoolPicker({
   category,
@@ -33,6 +40,8 @@ export default function PoolPicker({
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [showPlayers, setShowPlayers] = useState(false);
+  const { shop, coins, buy } = usePoolShop();
+  const [forSale, setForSale] = useState<ShopPool | null>(null);
 
   const searchLower = searchText(search);
 
@@ -135,7 +144,54 @@ export default function PoolPicker({
               </div>
             );
           })}
+
+          {/* For sale to this player: buy here and it's picked. */}
+          {(() => {
+            const sale = shop.ready.filter(
+              (p) =>
+                (minPlayers <= 0 || poolSize(p.poolId) >= minPlayers) &&
+                (!searchLower || searchText(p.name).includes(searchLower) || p.poolId.includes(searchLower)),
+            );
+            if (sale.length === 0) return null;
+            return (
+              <div className="mb-2">
+                <p className="mb-1 text-3xs font-bold uppercase tracking-widest text-neutral-600">For sale</p>
+                <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
+                  {sale.map((p) => (
+                    <button
+                      key={p.poolId}
+                      onClick={() => setForSale(p)}
+                      aria-label={`${p.name}: unlock for ${p.cost} coins`}
+                      className="flex min-w-0 flex-col items-center gap-0.5 rounded-lg border border-dashed border-brand-700 px-2 py-1.5 text-2xs font-semibold text-neutral-300 transition hover:border-brand-500"
+                    >
+                      <PoolLabel id={p.poolId} name={p.name} className="gap-1" />
+                      <Coins amount={p.cost} className="text-3xs" />
+                    </button>
+                  ))}
+                </div>
+              </div>
+            );
+          })()}
+
+          <Link
+            href={shopHref("pools")}
+            className="mt-1 flex min-h-9 items-center justify-center gap-1 text-xs font-semibold text-brand-400 hover:text-brand-300"
+          >
+            Every pool, and how to earn the rest, in the Shop <Icon name="chevron_right" />
+          </Link>
         </div>
+      )}
+      {forSale && (
+        <PoolBuySheet
+          pool={forSale}
+          coins={coins}
+          buy={buy}
+          onClose={() => setForSale(null)}
+          onBought={() => {
+            pick(forSale.poolId);
+            setForSale(null);
+          }}
+        />
       )}
     </div>
   );

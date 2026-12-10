@@ -3,6 +3,7 @@
 import Icon from "@/components/ui/Icon";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { shopHref } from "@/domain/progression/shop";
 import { useAuth } from "@/hooks/AuthContext";
 import { useCoins } from "@/hooks/useCoins";
 import Avatar from "@/components/ui/Avatar";
@@ -139,8 +140,9 @@ export default function SiteHeader() {
               {/* Last known balance shows while the real one loads. */}
               {(!coinsLoading || coins > 0) && (
                 <Link
-                  href="/profile"
+                  href={shopHref()}
                   title="Coins"
+                  aria-label={`${coins.toLocaleString()} coins: open the Shop`}
                   className="flex items-center gap-1.5 rounded-full bg-brand-selected px-3 py-1.5 font-mono text-sm font-bold text-brand-400"
                 >
                   <Icon name="toll" /> {coins.toLocaleString()}

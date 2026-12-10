@@ -37,6 +37,7 @@ import ModeRatingLine from "./ModeRatingLine";
 import ModeTileRating from "./ModeTileRating";
 import { OPPONENT_TONE } from "./opponentTone";
 import OpenGames from "./OpenGames";
+import ShopLink from "@/components/shop/ShopLink";
 import OpponentPicker from "./OpponentPicker";
 import PendingChallenges from "./PendingChallenges";
 import PoolPicker from "./PoolPicker";
@@ -196,7 +197,7 @@ export default function NewGame() {
               opponent={opponent}
               value={mode.id}
               onChange={pickMode}
-              locked={(id) => !!lockOf(id)}
+              lockedPrice={(id) => lockOf(id)?.cost ?? null}
               aside={(m) => (
                 <>
                   {opponent === "solo" && puzzleDays[m.id] && <PuzzleDoneMark />}
@@ -220,7 +221,10 @@ export default function NewGame() {
                 {mode.name}
               </p>
               {lock ? (
-                <ModeUnlockActions status={lock} buy={unlocks.buy} compact />
+                <>
+                  <ModeUnlockActions status={lock} buy={unlocks.buy} compact />
+                  <ShopLink tab="modes" label="See every mode and its price in the Shop" />
+                </>
               ) : (
                 <>
                   {showPool && (

@@ -1,5 +1,6 @@
 "use client";
 
+import ShopNudge from "@/components/shop/ShopNudge";
 import { type PlayerNote } from "./NoteChip";
 import { oneManNote } from "./oneManNote";
 import { marketNote } from "./marketNote";
@@ -384,22 +385,26 @@ export function ResultActions({
     "flex min-h-14 items-center justify-center gap-2 rounded-[14px] px-2 text-sm font-bold leading-tight transition active:scale-[0.98] disabled:opacity-50 sm:text-[15px]";
   const outline = `${base} border border-neutral-700 text-neutral-100 hover:border-neutral-500`;
   return (
-    <div className={`grid gap-2.5 ${onRunItBack ? "grid-cols-[2fr_2fr_1fr]" : "grid-cols-[3fr_1fr]"}`}>
-      {onRunItBack && (
-        <button
-          onClick={onRunItBack}
-          disabled={off}
-          className={`${base} bg-brand-500 font-extrabold text-neutral-950 hover:bg-brand-400`}
-        >
-          <Icon name="replay" /> Run it back
+    <div className="flex flex-col gap-2.5">
+      <div className={`grid gap-2.5 ${onRunItBack ? "grid-cols-[2fr_2fr_1fr]" : "grid-cols-[3fr_1fr]"}`}>
+        {onRunItBack && (
+          <button
+            onClick={onRunItBack}
+            disabled={off}
+            className={`${base} bg-brand-500 font-extrabold text-neutral-950 hover:bg-brand-400`}
+          >
+            <Icon name="replay" /> Run it back
+          </button>
+        )}
+        <button onClick={go(newGameHref(opponent, mode))} disabled={off} className={outline}>
+          <Icon name="add" /> New game
         </button>
-      )}
-      <button onClick={go(newGameHref(opponent, mode))} disabled={off} className={outline}>
-        <Icon name="add" /> New game
-      </button>
-      <button onClick={go("/")} disabled={off} aria-label="Home" className={outline}>
-        <Icon name="home" /> <span className="hidden sm:inline">Home</span>
-      </button>
+        <button onClick={go("/")} disabled={off} aria-label="Home" className={outline}>
+          <Icon name="home" /> <span className="hidden sm:inline">Home</span>
+        </button>
+      </div>
+      {/* Once the game's coins are in. */}
+      {!busy && <ShopNudge />}
     </div>
   );
 }
