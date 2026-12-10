@@ -13,7 +13,7 @@
 
 import { BOT_IDS } from "@/domain/pvp/bots";
 
-/** Modes the poll draws from: Standard and every alternative mode. */
+/** Modes the poll draws from: every mode on New game (The Cut is "cut"). */
 export const POLL_MODES = [
   "standard",
   "blacktop",
@@ -40,6 +40,14 @@ export const POLL_MODES = [
   "mulligan",
   "pick-auction",
   "stock-market",
+  "cinderella",
+  "survivor",
+  "perfect-team",
+  "higher-lower",
+  "beat-the-number",
+  "rescue-job",
+  "read-the-room",
+  "tag-team",
 ] as const;
 export type PollMode = (typeof POLL_MODES)[number];
 
@@ -49,15 +57,23 @@ export type PollMode = (typeof POLL_MODES)[number];
  */
 const ADDED: Partial<Record<PollMode, string>> = {
   downhill: "2026-11-27",
-  "open-book": "2026-12-17",
-  "luxury-tax": "2026-12-17",
-  steal: "2026-12-17",
-  "bidding-war": "2026-12-17",
-  "one-man-show": "2026-12-17",
-  "snake-draft": "2026-12-17",
-  mulligan: "2026-12-17",
-  "pick-auction": "2026-12-17",
-  "stock-market": "2026-12-17",
+  "open-book": "2026-12-11",
+  "luxury-tax": "2026-12-11",
+  steal: "2026-12-11",
+  "bidding-war": "2026-12-11",
+  "one-man-show": "2026-12-11",
+  "snake-draft": "2026-12-11",
+  mulligan: "2026-12-11",
+  "pick-auction": "2026-12-11",
+  "stock-market": "2026-12-11",
+  cinderella: "2026-12-11",
+  survivor: "2026-12-11",
+  "perfect-team": "2026-12-11",
+  "higher-lower": "2026-12-11",
+  "beat-the-number": "2026-12-11",
+  "rescue-job": "2026-12-11",
+  "read-the-room": "2026-12-11",
+  "tag-team": "2026-12-11",
 };
 
 export interface DailyPoll {
