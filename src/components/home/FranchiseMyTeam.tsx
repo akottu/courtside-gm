@@ -10,7 +10,7 @@ const ROWS = 6;
 
 /**
  * The home card's "Your team": a GM's starting five in one Franchise month, as
- * the league seats them, with the head coach under the center. `team`: their
+ * the league seats them, with the head coach above them. `team`: their
  * team that month (null: they had none; undefined: still loading).
  */
 export default function FranchiseMyTeam({

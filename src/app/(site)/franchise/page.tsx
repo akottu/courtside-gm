@@ -4,7 +4,6 @@ import { pollWhileVisible } from "@/hooks/pollWhileVisible";
 import { readCached, useIsoLayoutEffect, writeCached } from "@/hooks/useCachedState";
 import Avatar from "@/components/ui/Avatar";
 import Icon from "@/components/ui/Icon";
-import PlayerSilhouette from "@/components/ui/PlayerSilhouette";
 import { card, PageHeader, PageMain, SectionLabel } from "@/components/ui";
 import { useAuth } from "@/hooks/AuthContext";
 import {
@@ -12,30 +11,23 @@ import {
   DAILY_MONEY,
   FRANCHISE_PLAYOFF_TEAMS,
   FRANCHISE_PRIZES,
-  hoursBeforeItCanLeave,
-  leaveInLabel,
   LOT_LIFE_HOURS,
   franchiseFacility,
   franchiseMonth,
   rosterScore,
-  lotPrice,
-  planClaim,
   monthLabel,
   type FranchisePlayerView,
   type LotTier,
 } from "@/domain/modes/franchise";
-import { facilityFor } from "@/domain/modes/fullGm";
 import FranchiseMonthResults from "@/components/franchise/FranchiseMonthResults";
 import FranchiseCoachLot from "@/components/franchise/FranchiseCoachLot";
-import { FRANCHISE_PINK } from "@/components/franchise/franchiseColors";
-import { tierText } from "@/components/ui/tierStyle";
 import { coachById, type FranchiseCoachView } from "@/domain/modes/franchiseCoach";
 import PrizeLine from "@/components/progression/PrizeLine";
 import FranchiseRoster, { asFranchisePlayer } from "@/components/franchise/FranchiseRoster";
 import { postAsUser } from "@/data/getAccessToken";
 import type { Player } from "@/domain/types";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { jerseyNumber } from "@/domain/types";
+import FranchiseLotCard from "@/components/franchise/FranchiseLotCard";
 
 type FPlayer = FranchisePlayerView;
 /** A lot on the board: a player, or (at most one at a time) a head coach. */
@@ -301,7 +293,7 @@ export default function FranchisePage() {
                     onHire={() => void claim(lot)}
                   />
                 ) : lot ? (
-                  <LotCard
+                  <FranchiseLotCard
                     key={lot.id}
                     lot={lot}
                     now={now}
@@ -404,95 +396,6 @@ function Stat({ label, value, sub }: { label: string; value: string; sub?: strin
       <p className="font-mono text-xl font-bold text-white">{value}</p>
       {sub && <p className="text-2xs text-neutral-400">{sub}</p>}
     </div>
-  );
-}
-
-function LotCard({
-  lot,
-  now,
-  me,
-  myPlayers,
-  month,
-  busy,
-  signedIn,
-  onClaim,
-}: {
-  lot: Lot & { player: FPlayer };
-  now: number;
-  me: Me | null;
-  myPlayers: Player[];
-  /** The Franchise month, for what an open spot plays as. */
-  month: string | undefined;
-  busy: boolean;
-  signedIn: boolean;
-  onClaim: () => void;
-}) {
-  const price = lotPrice(lot.id, lot.startPrice, lot.listedAt, now);
-  // Before LOT_LIFE_HOURS.min he's sure to stay; after it he could go any time (lotSchedule).
-  const staysFor = hoursBeforeItCanLeave(lot.listedAt, now);
-  const plan = me ? planClaim(myPlayers, asPlayer(lot.player), month, coachById(me.coach?.id)) : null;
-  const short = me ? price > me.money : false;
-  // Spending money can knock your facilities down a tier.
-  const facilityLoss =
-    me && !short ? facilityFor(me.money).bonus - facilityFor(Math.max(0, me.money - price)).bonus : 0;
-  // The rating in its tier's metal, as on a draft card.
-  const rating = tierText(lot.player.rating);
-  let action = "Claim";
-  if (!signedIn) action = "Sign in to claim";
-  else if (me && !plan) action = myPlayers.some((p) => p.id === lot.player.id) ? "On your team" : "Wouldn't help";
-  else if (short) action = `Need $${price - (me?.money ?? 0)} more`;
-  return (
-    <article className={`${card} flex flex-col gap-2.5 p-3.5`} style={{ borderColor: `${FRANCHISE_PINK}55` }}>
-      <p
-        className="text-2xs font-bold uppercase tracking-[0.12em]"
-        style={{ color: staysFor > 0 ? FRANCHISE_PINK : "#f87171" }}
-        title="Each player leaves at a random time, 2 to 3 days after he's listed"
-      >
-        {staysFor > 0 ? `Here ${leaveInLabel(staysFor)} more` : "Leaving soon"}
-      </p>
-      <div className="flex items-center gap-2.5">
-        <PlayerSilhouette
-          teams={lot.player.teams}
-          number={jerseyNumber(lot.player)}
-          name={lot.player.name}
-          className="h-11 w-11"
-        />
-        <div className="min-w-0">
-          <p className="truncate text-sm font-bold text-white">{lot.player.name}</p>
-          <p className="text-xs text-neutral-400">
-            <span className={`font-mono font-bold ${rating.className}`} style={rating.style}>
-              {lot.player.rating}
-            </span>{" "}
-            · {lot.player.positions.join("/")}
-          </p>
-        </div>
-      </div>
-      <div className="flex items-baseline justify-between">
-        <span className="font-mono text-2xl font-extrabold text-white">{`$${price}`}</span>
-        {price < lot.startPrice && (
-          <span className="font-mono text-xs text-neutral-500 line-through">${lot.startPrice}</span>
-        )}
-      </div>
-      {plan && (
-        <p className="text-2xs text-emerald-400">
-          +{(plan.after - plan.before).toFixed(1)} to your roster{plan.cut ? ` · replaces ${plan.cut.name}` : ""}
-          {facilityLoss > 0 && (
-            <span className="text-brand-400">
-              {" "}
-              · facilities −{facilityLoss} (net {plan.after - plan.before - facilityLoss >= 0 ? "+" : ""}
-              {(plan.after - plan.before - facilityLoss).toFixed(1)})
-            </span>
-          )}
-        </p>
-      )}
-      <button
-        onClick={onClaim}
-        disabled={!signedIn || !me || !plan || short || busy}
-        className="mt-auto min-h-10 rounded-xl bg-fuchsia-500 px-3 text-sm font-bold text-neutral-950 transition hover:bg-fuchsia-400 disabled:bg-neutral-800 disabled:text-neutral-400"
-      >
-        {busy ? "Claiming…" : action === "Claim" ? `Claim for $${price}` : action}
-      </button>
-    </article>
   );
 }
 

@@ -25,15 +25,22 @@ export interface Coach {
   team: string;
 }
 
-/** Each style: its name, what it lifts, and the share of the boost each lifted player gets. */
-export const COACH_STYLES: Record<CoachStyle, { label: string; lifts: string; share: number }> = {
-  pace: { label: "Pace & Space", lifts: "your starting guards", share: 1 },
-  triangle: { label: "Triangle", lifts: "your starting wings (SG, SF)", share: 1 },
-  defense: { label: "Defense", lifts: "your starting bigs (PF, C)", share: 1 },
-  development: { label: "Development", lifts: "your bench", share: 1 },
-  star: { label: "Star Power", lifts: "your Star", share: 1 },
-  motion: { label: "Motion", lifts: "all five starters, at half", share: 0.5 },
+/**
+ * Each style: its name, what it lifts, the same in a few words (`short`, for
+ * one line on a board card or roster row), and the share of the boost each
+ * lifted player gets.
+ */
+export const COACH_STYLES: Record<CoachStyle, { label: string; lifts: string; short: string; share: number }> = {
+  pace: { label: "Pace & Space", lifts: "your starting guards", short: "starting guards", share: 1 },
+  triangle: { label: "Triangle", lifts: "your starting wings", short: "starting wings", share: 1 },
+  defense: { label: "Defense", lifts: "your starting bigs", short: "starting bigs", share: 1 },
+  development: { label: "Development", lifts: "your bench", short: "the bench", share: 1 },
+  star: { label: "Star Power", lifts: "your Star", short: "your Star", share: 1 },
+  motion: { label: "Motion", lifts: "all five starters, at half", short: "all 5 starters", share: 0.5 },
 };
+
+/** A style's lift in a few words ("starting guards"); unknown styles say nothing. */
+export const liftsShort = (style: string): string => COACH_STYLES[style as CoachStyle]?.short ?? "";
 
 const byId = new Map(COACHES.map((c) => [c.id, c]));
 
@@ -102,7 +109,7 @@ export interface FranchiseCoachView {
   style: CoachStyle;
   /** "Triangle". */
   styleLabel: string;
-  /** "your starting wings (SG, SF)". */
+  /** "your starting wings". */
   lifts: string;
   /** Rating points each lifted player gets. */
   boost: number;

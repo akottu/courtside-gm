@@ -1,10 +1,11 @@
 import { card } from "@/components/ui";
+import { tierText } from "@/components/ui/tierStyle";
 import { FRANCHISE_PINK } from "@/components/franchise/franchiseColors";
-import Icon from "@/components/ui/Icon";
+import CoachBadge from "./CoachBadge";
+import LotStats from "./LotStats";
 import { hoursBeforeItCanLeave, leaveInLabel, lotPrice, planCoach } from "@/domain/modes/franchise";
-import { coachById, type FranchiseCoachView } from "@/domain/modes/franchiseCoach";
+import { coachById, liftsShort, type FranchiseCoachView } from "@/domain/modes/franchiseCoach";
 import { facilityFor } from "@/domain/modes/fullGm";
-import { jerseyColors } from "@/domain/players/jerseyColors";
 import type { Player } from "@/domain/types";
 
 /**
@@ -37,13 +38,12 @@ export default function FranchiseCoachLot({
   const hiring = coachById(c.id);
   const plan = me && hiring ? planCoach(myPlayers, coachById(me.coach?.id), hiring, month) : null;
   const short = me ? price > me.money : false;
-  const facilityLoss =
-    me && !short ? facilityFor(me.money).bonus - facilityFor(Math.max(0, me.money - price)).bonus : 0;
+  const facilityLoss = me ? facilityFor(me.money).bonus - facilityFor(Math.max(0, me.money - price)).bonus : 0;
+  const rating = tierText(c.rating);
   let action = "Hire";
   if (!signedIn) action = "Sign in to hire";
   else if (me && !plan) action = me.coach?.id === c.id ? "Your coach" : "Wouldn't help";
   else if (short) action = `Need $${price - (me?.money ?? 0)} more`;
-  const { body, trim } = jerseyColors([c.team]);
   return (
     <article className={`${card} flex flex-col gap-2.5 p-3.5`} style={{ borderColor: `${FRANCHISE_PINK}66` }}>
       <p
@@ -54,41 +54,41 @@ export default function FranchiseCoachLot({
         {staysFor > 0 ? `Here ${leaveInLabel(staysFor)} more` : "Leaving soon"}
       </p>
       <div className="flex items-center gap-2.5">
-        <span
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 text-xl"
-          style={{ background: body, borderColor: trim, color: trim }}
-          aria-hidden
-        >
-          <Icon name="sports" />
-        </span>
+        <CoachBadge team={c.team} className="h-11 w-11 text-xl" />
         <div className="min-w-0">
-          <p className="text-sm font-bold leading-tight text-white [overflow-wrap:anywhere]">{c.name}</p>
-          <p className="text-xs text-neutral-400">
-            <span className="font-mono font-bold text-neutral-200">{c.rating}</span> · {c.styleLabel}
+          <p className="truncate text-sm font-bold leading-tight text-white">{c.name}</p>
+          <p className="truncate text-xs leading-tight text-neutral-400">
+            <span className={`font-mono font-bold ${rating.className}`} style={rating.style}>
+              {c.rating}
+            </span>{" "}
+            · HC
+          </p>
+          <p className="truncate text-2xs leading-tight text-neutral-500">
+            {c.team} · {c.styleLabel}
           </p>
         </div>
       </div>
-      <p className="text-2xs text-neutral-300">
-        <span className="font-mono font-bold" style={{ color: FRANCHISE_PINK }}>
-          +{c.boost}
-        </span>{" "}
-        to {c.lifts}
-      </p>
       <div className="flex items-baseline justify-between">
         <span className="font-mono text-2xl font-extrabold text-white">${price}</span>
         {price < lot.startPrice && (
           <span className="font-mono text-xs text-neutral-500 line-through">${lot.startPrice}</span>
         )}
       </div>
-      {plan && (
-        <p className="text-2xs text-emerald-400">
-          +{(plan.after - plan.before).toFixed(1)} to your roster{me?.coach ? ` · replaces ${me.coach.name}` : ""}
-          {facilityLoss > 0 && <span className="text-brand-400"> · facilities −{facilityLoss}</span>}
-        </p>
-      )}
+      <LotStats
+        line={
+          <>
+            <span className="font-mono font-bold" style={{ color: FRANCHISE_PINK }}>
+              +{c.boost}
+            </span>{" "}
+            to {liftsShort(c.style) || c.lifts}
+          </>
+        }
+        plan={plan ? { talent: plan.after - plan.before, facilities: facilityLoss } : null}
+      />
       <button
         onClick={onHire}
         disabled={!signedIn || !me || !plan || short || busy}
+        title={me?.coach && plan ? `Replaces ${me.coach.name}` : undefined}
         className="mt-auto min-h-10 rounded-xl bg-fuchsia-500 px-3 text-sm font-bold text-neutral-950 transition hover:bg-fuchsia-400 disabled:bg-neutral-800 disabled:text-neutral-400"
       >
         {busy ? "Hiring…" : action === "Hire" ? `Hire for $${price}` : action}

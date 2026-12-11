@@ -1,11 +1,10 @@
-import Icon from "@/components/ui/Icon";
-import type { FranchiseCoachView } from "@/domain/modes/franchiseCoach";
-import { jerseyColors } from "@/domain/players/jerseyColors";
+import CoachBadge from "./CoachBadge";
+import { liftsShort, type FranchiseCoachView } from "@/domain/modes/franchiseCoach";
 import { FRANCHISE_PINK } from "@/components/franchise/franchiseColors";
 import { tierText } from "@/components/ui/tierStyle";
 import AdjustmentGap from "./AdjustmentGap";
 
-/** A Franchise team's head coach, the 14th spot, under its center: what his style lifts, and what he cost. */
+/** A Franchise team's head coach, the 14th spot, at the head of its roster: what his style lifts, and what he cost. */
 export default function FranchiseCoachRow({
   coach,
   empty = "No head coach yet · hire one off the board",
@@ -24,7 +23,6 @@ export default function FranchiseCoachRow({
         <span className="min-w-0 flex-1 truncate italic text-neutral-600">{empty}</span>
       </div>
     );
-  const { body, trim } = jerseyColors([coach.team]);
   const ratingText = tierText(coach.rating);
   // Laid out like a player's roster row (PlayerCard size="row"): label, a jersey-sized badge, name and
   // style, then what he cost and his rating, in the same columns.
@@ -36,25 +34,15 @@ export default function FranchiseCoachRow({
       <span className="w-6 shrink-0 text-center text-3xs font-bold" style={{ color: FRANCHISE_PINK }}>
         HC
       </span>
-      <span
-        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/10 bg-background"
-        aria-hidden
-      >
-        <span
-          className="flex h-[78%] w-[78%] items-center justify-center rounded-full border-2 text-sm"
-          style={{ background: body, borderColor: trim, color: trim }}
-        >
-          <Icon name="sports" />
-        </span>
-      </span>
+      <CoachBadge team={coach.team} className="h-8 w-8 text-sm" />
       <div className="min-w-0 flex-1">
         <p className="truncate text-[13px] font-bold leading-tight text-white">{coach.name}</p>
         <p className="truncate text-3xs leading-tight text-neutral-500">
-          {coach.styleLabel} ·{" "}
+          {coach.team} · {coach.styleLabel} ·{" "}
           <span className="font-mono font-bold" style={{ color: FRANCHISE_PINK }}>
             +{coach.boost}
           </span>{" "}
-          to {coach.lifts}
+          to {liftsShort(coach.style) || coach.lifts}
         </p>
       </div>
       <div className="flex shrink-0 items-center gap-1 sm:gap-2.5">

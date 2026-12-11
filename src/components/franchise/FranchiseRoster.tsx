@@ -18,11 +18,11 @@ export const asFranchisePlayer = (p: FranchisePlayerView): Player =>
  * the same cards as a game's final lineups, each spot with its weight in the
  * power (the Star ⭐ ×2, Co-Stars 🌟 ×1.5) and what was paid for each
  * player; open spots play as minimum contracts. The head coach, the 14th
- * spot, sits under the center.
+ * spot, heads the list, above the point guard.
  */
-/** The starters: the coach's row comes after them. */
+/** The starters (the home card shows only them and the coach). */
 const STARTERS = 5;
-/** Rows in the first of the two columns: the starters and the 6th man, plus the coach when he's shown (7 of the 14). */
+/** Rows in the first of the two columns: the coach when he's shown, the starters and the 6th man (7 of the 14). */
 const FIRST_COLUMN = STARTERS + 1;
 
 export default function FranchiseRoster({
@@ -36,7 +36,7 @@ export default function FranchiseRoster({
 }: {
   players: Player[];
   paid: Pick<FranchisePlayerView, "id" | "paid">[];
-  /** The head coach, shown under the center; the spots his style lifts say so. Undefined: no coach row. */
+  /** The head coach, shown above the point guard; the spots his style lifts say so. Undefined: no coach row. */
   coach?: FranchiseCoachView | null;
   /** All 13 spots in one column, for a roster shown beside another. */
   oneColumn?: boolean;
@@ -97,17 +97,15 @@ export default function FranchiseRoster({
       </li>
     );
   };
-  // The 14 rows: the five starters, the head coach, then the bench.
+  // The 14 rows: the head coach, the five starters, then the bench.
   const rows: ReactNode[] = (startersOnly ? seated.slice(0, STARTERS) : seated).map((_, i) => spot(i));
   if (coach !== undefined)
-    rows.splice(
-      STARTERS,
-      0,
+    rows.unshift(
       <li key="coach" className="min-w-0">
         <FranchiseCoachRow coach={coach} empty={coachEmpty} columns={adjustments} />
       </li>,
     );
-  // Two columns on wide screens: starters, coach and 6th man (seven rows each with a coach), then the rest.
+  // Two columns on wide screens: coach, starters and 6th man (seven rows each with a coach), then the rest.
   const split = FIRST_COLUMN + (coach !== undefined ? 1 : 0);
   return (
     <div
