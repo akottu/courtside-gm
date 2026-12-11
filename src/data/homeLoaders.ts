@@ -7,6 +7,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { dailyTheme } from "@/domain/progression/dailyThemes";
 import { franchiseMoney, franchiseMonth, franchisePlayer, franchiseScore } from "@/domain/modes/franchise";
+import { coachById } from "@/domain/modes/franchiseCoach";
 import { cleanFillerName, trimFillers } from "@/domain/pvp/fillers";
 import { fetchChallengeStandings, type ChallengeStandingRow } from "./gameRecords";
 import { currentChallenge } from "@/domain/progression/weeklyChallenge";
@@ -180,7 +181,7 @@ export const FRANCHISE_NAMED = 10;
  */
 export async function loadFranchiseTable(db: SupabaseClient, month = franchiseMonth()): Promise<ScoredTeam[] | null> {
   const [{ data, error }, { data: checkins }] = await Promise.all([
-    db.from("franchise_teams").select("user_id, roster, spent, joined_day").eq("month", month).limit(2000),
+    db.from("franchise_teams").select("user_id, roster, coach, spent, joined_day").eq("month", month).limit(2000),
     db.from("franchise_checkins").select("user_id").eq("month", month).limit(100000),
   ]);
   if (error) return null;
@@ -190,6 +191,7 @@ export async function loadFranchiseTable(db: SupabaseClient, month = franchiseMo
     (data ?? []) as {
       user_id: string;
       roster: { player_id: number; season?: number }[];
+      coach?: { id: string } | null;
       spent: number;
       joined_day: number;
     }[]
@@ -202,6 +204,7 @@ export async function loadFranchiseTable(db: SupabaseClient, month = franchiseMo
           (t.roster ?? []).map((l) => franchisePlayer(l.player_id, l.season)).filter((p): p is Player => !!p),
           money,
           month,
+          coachById(t.coach?.id),
         ),
         money,
       };

@@ -105,7 +105,10 @@ export const FRANCHISE_STARS = franchisePlayers()
 
 export interface LotSpec {
   month: string;
-  playerId: number;
+  /** A player's lot; for a head coach's lot leave it out and give `coach`. */
+  playerId?: number;
+  /** A head coach's id (src/content/coaches.ts). */
+  coach?: string;
   startPrice: number;
   listedAt: Date;
   tier?: LotTier;
@@ -125,8 +128,9 @@ export async function insertLot(spec: LotSpec, lots: string[]): Promise<string> 
       .insert({
         month: spec.month,
         slot: 100_000 + Math.floor(Math.random() * 1_000_000_000),
-        tier: spec.tier ?? "star",
-        player_id: spec.playerId,
+        tier: spec.coach ? "coach" : (spec.tier ?? "star"),
+        player_id: spec.coach ? null : spec.playerId,
+        coach: spec.coach ?? null,
         start_price: spec.startPrice,
         listed_at: spec.listedAt.toISOString(),
         claimed_by: spec.claimedBy ?? null,
@@ -172,6 +176,8 @@ export async function lotOf(id: string): Promise<LotRowRead> {
 export interface TeamRowRead {
   joined_day: number;
   roster: { player_id: number; season?: number; paid: number; at: string }[];
+  /** The head coach and what he cost. */
+  coach?: { id: string; paid: number; at: string } | null;
   spent: number;
   version: number;
 }
@@ -187,6 +193,18 @@ export async function teamOf(month: string, userId: string): Promise<TeamRowRead
       .maybeSingle(),
     "team",
   ) as TeamRowRead | null;
+}
+
+/** Ending state: the head coach on the player's team this month (null for none), and what the team has spent. */
+export async function coachOf(
+  month: string,
+  userId: string,
+): Promise<{ coach: { id: string; paid: number } | null; spent: number } | null> {
+  const row = check(
+    await db().from("franchise_teams").select("coach, spent").eq("month", month).eq("user_id", userId).maybeSingle(),
+    "team",
+  ) as { coach: { id: string; paid: number; at: string } | null; spent: number } | null;
+  return row && { coach: row.coach && { id: row.coach.id, paid: row.coach.paid }, spent: row.spent };
 }
 
 /** Starting state: the player already has a team this month. */

@@ -121,7 +121,7 @@ describe("franchise/lots", () => {
 
   // ── Invalid input ─────────────────────────────────────────────────────────────
 
-  test("a lot with no player or no price is refused (not-null)", async () => {
+  test("a lot with neither a player nor a coach, both, or no price is refused", async () => {
     const month = ownMonth();
     const errors = await asCaller(db, { as: "server" }, async (tx) => [
       await attempt(
@@ -131,12 +131,30 @@ describe("franchise/lots", () => {
       ),
       await attempt(
         tx,
-        "insert into public.franchise_lots (month, slot, tier, player_id) values ($1, 1, 'starter', 7)",
+        "insert into public.franchise_lots (month, slot, tier, player_id, coach, start_price) values ($1, 1, 'coach', 7, 'phil-jackson', 5)",
+        [month],
+      ),
+      await attempt(
+        tx,
+        "insert into public.franchise_lots (month, slot, tier, player_id) values ($1, 2, 'starter', 7)",
         [month],
       ),
     ]);
-    assert.match(errors[0] ?? "", /null value in column "player_id"/);
-    assert.match(errors[1] ?? "", /null value in column "start_price"/);
+    assert.match(errors[0] ?? "", /franchise_lots_player_or_coach/);
+    assert.match(errors[1] ?? "", /franchise_lots_player_or_coach/);
+    assert.match(errors[2] ?? "", /null value in column "start_price"/);
+  });
+
+  test("a coach lot (a coach and no player) is accepted", async () => {
+    const month = ownMonth();
+    const error = await asCaller(db, { as: "server" }, (tx) =>
+      attempt(
+        tx,
+        "insert into public.franchise_lots (month, slot, tier, coach, start_price) values ($1, 0, 'coach', 'phil-jackson', 9)",
+        [month],
+      ),
+    );
+    assert.equal(error, null);
   });
 
   test("a lot claimed by an account that doesn't exist is refused (no profile)", async () => {

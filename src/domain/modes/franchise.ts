@@ -1,5 +1,6 @@
 /**
- * Franchise of the Month: every GM builds one 13-man Full GM roster over a
+ * Franchise of the Month: every GM builds one 13-man Full GM roster and hires
+ * a head coach (the 14th spot, src/domain/modes/franchiseCoach) over a
  * calendar month, from one live board everybody shares.
  *
  * - The board always has 10 lots, each any player at all: a board can be
@@ -41,6 +42,7 @@ import {
 import { bestEntries, versionEntries } from "@/domain/players/poolData";
 import { poolEntryToPlayer } from "@/domain/types";
 import { random, withSeed } from "@/domain/rng";
+import { coachSeats, type Coach, type FranchiseCoachView } from "./franchiseCoach";
 import type { Player } from "@/domain/types";
 
 const HOUR = 60 * 60 * 1000;
@@ -104,6 +106,13 @@ export function lotPrice(lotId: string, start: number, listedAt: string | number
 /** Whether a lot has left the board (its leaving time has come). */
 export function lotExpired(lotId: string, listedAt: string | number, now = Date.now()): boolean {
   return now - new Date(listedAt).getTime() >= lotSchedule(lotId).leaveAtHours * HOUR;
+}
+
+/** "1d 4h", "5h", "under 1h": how long a lot is sure to stay. */
+export function leaveInLabel(hours: number): string {
+  const h = Math.floor(hours);
+  if (h < 1) return "under 1h";
+  return h >= 24 ? `${Math.floor(h / 24)}d ${h % 24}h` : `${h}h`;
 }
 
 /** Hours until a lot could leave (0 once it's past LOT_LIFE_HOURS.min: it could go any time). */
@@ -250,16 +259,21 @@ function filler(i: number, rating: number): Player {
   } as Player;
 }
 
-/** A roster's Full GM strength on its own, empty spots played by fillers (as rated in `month`). */
-export function rosterScore(players: Player[], month?: string): number {
+/** A roster seated for Full GM, empty spots played by fillers (as rated in `month`), with its coach's lift. */
+export function franchiseSeats(players: Player[], month?: string, coach: Coach | null = null) {
   const full = [...players];
   for (let i = full.length; i < GM_ROSTER_SIZE; i++) full.push(filler(i, fillerRating(month)));
-  return Math.round(gmTeamStrength(seatGm(full)) * 10) / 10;
+  return coachSeats(seatGm(full), coach);
 }
 
-/** A team's score: its roster plus the facilities its unspent money builds. */
-export function franchiseScore(players: Player[], moneyLeft = 0, month?: string): number {
-  return Math.round((rosterScore(players, month) + facilityFor(moneyLeft).bonus) * 10) / 10;
+/** A roster's Full GM strength on its own, empty spots played by fillers, lifted by its coach. */
+export function rosterScore(players: Player[], month?: string, coach: Coach | null = null): number {
+  return Math.round(gmTeamStrength(franchiseSeats(players, month, coach)) * 10) / 10;
+}
+
+/** A team's score: its roster (and coach) plus the facilities its unspent money builds. */
+export function franchiseScore(players: Player[], moneyLeft = 0, month?: string, coach: Coach | null = null): number {
+  return Math.round((rosterScore(players, month, coach) + facilityFor(moneyLeft).bonus) * 10) / 10;
 }
 
 /** The facilities this much money builds, and the next tier up (null at the top). */
@@ -282,21 +296,37 @@ export interface ClaimPlan {
  * What claiming `p` does to this roster: added to an open spot, or swapped
  * for whoever the team misses least. Null when it wouldn't make the team better.
  */
-export function planClaim(roster: Player[], p: Player, month?: string): ClaimPlan | null {
+export function planClaim(roster: Player[], p: Player, month?: string, coach: Coach | null = null): ClaimPlan | null {
   if (roster.some((q) => q.id === p.id)) return null;
-  const before = rosterScore(roster, month);
+  const before = rosterScore(roster, month, coach);
   if (roster.length < GM_ROSTER_SIZE) {
-    const after = rosterScore([...roster, p], month);
+    const after = rosterScore([...roster, p], month, coach);
     return after > before ? { roster: [...roster, p], cut: null, before, after } : null;
   }
   let best: ClaimPlan | null = null;
   roster.forEach((q, i) => {
     const next = [...roster.slice(0, i), p, ...roster.slice(i + 1)];
-    const after = rosterScore(next, month);
+    const after = rosterScore(next, month, coach);
     if (!best || after > best.after) best = { roster: next, cut: q, before, after };
   });
   const plan = best as ClaimPlan | null;
   return plan && plan.after > before ? plan : null;
+}
+
+/**
+ * What hiring `next` does for this roster, replacing `current` (or nobody).
+ * Null when it wouldn't make the team better (the same coach included).
+ */
+export function planCoach(
+  roster: Player[],
+  current: Coach | null,
+  next: Coach,
+  month?: string,
+): { before: number; after: number } | null {
+  if (current?.id === next.id) return null;
+  const before = rosterScore(roster, month, current);
+  const after = rosterScore(roster, month, next);
+  return after > before ? { before, after } : null;
 }
 
 /** The playoff seeds' pairings: 1v8, 4v5, 2v7, 3v6 (so 1 and 2 can only meet in the final). */
@@ -352,6 +382,8 @@ export interface FinalStanding {
   money?: number;
   spent?: number;
   roster?: FranchisePlayerView[];
+  /** The head coach (months finished from December 2026 on, once coaches came in). */
+  coach?: FranchiseCoachView | null;
 }
 
 /** A finished month: final standings, the top-8 playoffs and the champion. */

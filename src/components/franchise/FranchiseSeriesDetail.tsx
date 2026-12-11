@@ -59,7 +59,7 @@ export default function FranchiseSeriesDetail({ result, series }: { result: Mont
                 <span className="font-bold text-white">{t.name}</span> · #{t.rank} · score {t.score.toFixed(1)}
                 {typeof t.money === "number" && ` · $${t.money} left (${facilityFor(t.money).name})`}
               </p>
-              <FranchiseRoster players={t.roster.map(asFranchisePlayer)} paid={t.roster} oneColumn />
+              <FranchiseRoster players={t.roster.map(asFranchisePlayer)} paid={t.roster} coach={t.coach} oneColumn />
             </div>
           ) : (
             <p key={i} className="text-xs text-neutral-500">

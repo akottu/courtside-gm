@@ -12,6 +12,7 @@ import {
   FRANCHISE_PLAYOFF_TEAMS,
   FRANCHISE_PRIZES,
   hoursBeforeItCanLeave,
+  leaveInLabel,
   LOT_LIFE_HOURS,
   tierOf,
   franchiseFacility,
@@ -25,6 +26,8 @@ import {
 } from "@/domain/modes/franchise";
 import { facilityFor } from "@/domain/modes/fullGm";
 import FranchiseMonthResults from "@/components/franchise/FranchiseMonthResults";
+import FranchiseCoachLot from "@/components/franchise/FranchiseCoachLot";
+import { coachById, type FranchiseCoachView } from "@/domain/modes/franchiseCoach";
 import PrizeLine from "@/components/progression/PrizeLine";
 import FranchiseRoster, { asFranchisePlayer } from "@/components/franchise/FranchiseRoster";
 import { postAsUser } from "@/data/getAccessToken";
@@ -33,14 +36,14 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { jerseyNumber } from "@/domain/types";
 
 type FPlayer = FranchisePlayerView;
-interface Lot {
+/** A lot on the board: a player, or (at most one at a time) a head coach. */
+type Lot = {
   id: string;
   slot: number;
-  tier: LotTier;
-  player: FPlayer;
   startPrice: number;
   listedAt: string;
-}
+} & ({ tier: LotTier; player: FPlayer; coach?: undefined } | { tier: "coach"; coach: FCoach; player?: undefined });
+type FCoach = FranchiseCoachView;
 interface Team {
   userId: string;
   name: string;
@@ -51,6 +54,7 @@ interface Team {
   /** Money left to spend. */
   money?: number;
   roster: FPlayer[];
+  coach?: FCoach | null;
 }
 interface Me {
   joinedDay: number;
@@ -59,6 +63,7 @@ interface Me {
   money: number;
   score: number;
   roster: FPlayer[];
+  coach?: FCoach | null;
 }
 interface Overview {
   month: string;
@@ -83,13 +88,6 @@ const TIER_COLOR: Record<LotTier, string> = {
 
 const asPlayer = asFranchisePlayer;
 const HOUR = 3600_000;
-
-/** "1d 4h", "5h", "under 1h": how long a lot is sure to stay. */
-function leaveIn(hours: number): string {
-  const h = Math.floor(hours);
-  if (h < 1) return "under 1h";
-  return h >= 24 ? `${Math.floor(h / 24)}d ${h % 24}h` : `${h}h`;
-}
 
 /** Franchise of the Month: one live board, one 13-man team, a month to build it. */
 export default function FranchisePage() {
@@ -150,7 +148,16 @@ export default function FranchisePage() {
     setBusy(lot.id);
     setToast(null);
     const r = await postAsUser<
-      Overview & { claimed: { player: FPlayer; price: number; cut: FPlayer | null; after: number } }
+      Overview & {
+        claimed: {
+          player: FPlayer | null;
+          coach: FCoach | null;
+          replaced?: FCoach | null;
+          price: number;
+          cut: FPlayer | null;
+          after: number;
+        };
+      }
     >("/api/franchise", { action: "claim", lotId: lot.id });
     setBusy(null);
     if (r.ok) {
@@ -159,7 +166,9 @@ export default function FranchisePage() {
       const c = r.claimed;
       setToast({
         good: true,
-        text: `Signed ${c.player.name} for $${c.price}${c.cut ? `. ${c.cut.name} makes way` : ""}. Power ${c.after.toFixed(1)}.`,
+        text: c.coach
+          ? `Hired ${c.coach.name} for $${c.price}${c.replaced ? `. ${c.replaced.name} moves on` : ""}. Power ${c.after.toFixed(1)}.`
+          : `Signed ${c.player?.name} for $${c.price}${c.cut ? `. ${c.cut.name} makes way` : ""}. Power ${c.after.toFixed(1)}.`,
       });
     } else {
       setToast({ good: false, text: r.error });
@@ -240,7 +249,7 @@ export default function FranchisePage() {
                 <Stat
                   label="Power"
                   value={me.score.toFixed(1)}
-                  sub={`roster ${rosterScore(myPlayers, data?.month).toFixed(1)} + facilities ${facility.now.bonus}`}
+                  sub={`roster ${rosterScore(myPlayers, data?.month, coachById(me.coach?.id)).toFixed(1)} + facilities ${facility.now.bonus}`}
                 />
                 <Stat
                   label="Facilities"
@@ -275,13 +284,26 @@ export default function FranchisePage() {
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <SectionLabel id="board-h">The board</SectionLabel>
               <p className="text-xs text-neutral-400">
-                Prices drop at random times. Each player leaves at a random time {LOT_LIFE_HOURS.min / 24} to{" "}
-                {LOT_LIFE_HOURS.max / 24} days after he&rsquo;s listed. Claimed players are replaced right away.
+                Prices drop at random times. Each player (and the head coach, when one&rsquo;s up) leaves at a random
+                time {LOT_LIFE_HOURS.min / 24} to {LOT_LIFE_HOURS.max / 24} days after he&rsquo;s listed. Claimed ones
+                are replaced right away.
               </p>
             </div>
             <div className="grid grid-cols-2 gap-2 sm:gap-2.5 lg:grid-cols-5">
               {(data?.board ?? Array.from({ length: 10 }, () => null)).map((lot, i) =>
-                lot ? (
+                lot?.coach ? (
+                  <FranchiseCoachLot
+                    key={lot.id}
+                    lot={lot}
+                    now={now}
+                    me={me}
+                    myPlayers={myPlayers}
+                    month={data?.month}
+                    busy={busy === lot.id}
+                    signedIn={!!user}
+                    onHire={() => void claim(lot)}
+                  />
+                ) : lot ? (
                   <LotCard
                     key={lot.id}
                     lot={lot}
@@ -300,7 +322,7 @@ export default function FranchisePage() {
             </div>
           </section>
 
-          {me && <RosterCard players={myPlayers} paid={me.roster} month={data?.month} />}
+          {me && <RosterCard players={myPlayers} paid={me.roster} coach={me.coach} month={data?.month} />}
 
           {/* The league */}
           <section aria-labelledby="league-h" className={`${card} flex flex-col gap-2 p-4 sm:p-5`}>
@@ -347,10 +369,10 @@ export default function FranchisePage() {
                   </button>
                   {open === t.userId && (
                     <div className="pb-3 sm:pl-10">
-                      {t.roster.length === 0 ? (
+                      {t.roster.length === 0 && !t.coach ? (
                         <p className="text-xs text-neutral-500">No signings yet.</p>
                       ) : (
-                        <FranchiseRoster players={t.roster.map(asPlayer)} paid={t.roster} />
+                        <FranchiseRoster players={t.roster.map(asPlayer)} paid={t.roster} coach={t.coach} />
                       )}
                     </div>
                   )}
@@ -366,10 +388,12 @@ export default function FranchisePage() {
           How it works: you start with $50, and every other day you open the board adds ${DAILY_MONEY} (join late and
           you start with $5 more for each day already gone). Claim anyone you can afford, as often as you like. Your 13
           are scored like Full GM: starters, Star and Co-Stars count most, and empty spots play as minimum contracts.
-          Money you don&rsquo;t spend builds facilities, as in Full GM: $5 left is a Practice Gym (+1 to your score), up
-          to an Elite Campus at $40 (+5), and they play in the playoffs too. With 13 signed, a new player replaces
-          whoever your team misses least. The same player can be on many teams. At the end of the month the top 8 play a
-          bracket of best-of-seven series.
+          Your head coach is the 14th spot: his style lifts part of the roster (the guards, the wings, the bigs, the
+          bench, your Star, or all five starters at half) by +1 to +4, more for a better coach. Hiring a new one
+          replaces him. Money you don&rsquo;t spend builds facilities, as in Full GM: $5 left is a Practice Gym (+1 to
+          your score), up to an Elite Campus at $40 (+5), and they play in the playoffs too. With 13 signed, a new
+          player replaces whoever your team misses least. The same player can be on many teams. At the end of the month
+          the top 8 play a bracket of best-of-seven series.
         </p>
       </section>
     </PageMain>
@@ -396,7 +420,7 @@ function LotCard({
   signedIn,
   onClaim,
 }: {
-  lot: Lot;
+  lot: Lot & { player: FPlayer };
   now: number;
   me: Me | null;
   myPlayers: Player[];
@@ -409,7 +433,7 @@ function LotCard({
   const price = lotPrice(lot.id, lot.startPrice, lot.listedAt, now);
   // Before LOT_LIFE_HOURS.min he's sure to stay; after it he could go any time (lotSchedule).
   const staysFor = hoursBeforeItCanLeave(lot.listedAt, now);
-  const plan = me ? planClaim(myPlayers, asPlayer(lot.player), month) : null;
+  const plan = me ? planClaim(myPlayers, asPlayer(lot.player), month, coachById(me.coach?.id)) : null;
   const short = me ? price > me.money : false;
   // Spending money can knock your facilities down a tier.
   const facilityLoss =
@@ -426,7 +450,7 @@ function LotCard({
         style={{ color: staysFor > 0 ? color : "#f87171" }}
         title="Each player leaves at a random time, 2 to 3 days after he's listed"
       >
-        {staysFor > 0 ? `Here ${leaveIn(staysFor)} more` : "Could leave any time"}
+        {staysFor > 0 ? `Here ${leaveInLabel(staysFor)} more` : "Could leave any time"}
       </p>
       <div className="flex items-center gap-2.5">
         <PlayerSilhouette
@@ -472,17 +496,28 @@ function LotCard({
   );
 }
 
-function RosterCard({ players, paid, month }: { players: Player[]; paid: FPlayer[]; month: string | undefined }) {
+function RosterCard({
+  players,
+  paid,
+  coach,
+  month,
+}: {
+  players: Player[];
+  paid: FPlayer[];
+  coach?: FCoach | null;
+  month: string | undefined;
+}) {
   return (
     <section aria-labelledby="roster-h" className={`${card} flex flex-col gap-3 p-4 sm:p-5`}>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <SectionLabel id="roster-h">Your roster</SectionLabel>
         <p className="text-xs text-neutral-400">
-          {players.length} of 13 signed · roster {rosterScore(players, month).toFixed(1)} · each spot&rsquo;s weight
-          shown: ⭐ Star ×2, 🌟 Co-Stars ×1.5
+          {players.length} of 13 signed{coach ? " and a coach" : ""} · roster{" "}
+          {rosterScore(players, month, coachById(coach?.id)).toFixed(1)} · each spot&rsquo;s weight shown: ⭐ Star ×2,
+          🌟 Co-Stars ×1.5
         </p>
       </div>
-      <FranchiseRoster players={players} paid={paid} month={month} />
+      <FranchiseRoster players={players} paid={paid} coach={coach} month={month} />
     </section>
   );
 }

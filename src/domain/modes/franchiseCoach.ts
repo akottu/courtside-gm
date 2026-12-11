@@ -1,0 +1,124 @@
+/**
+ * Franchise of the Month's head coach, the 14th spot. A coach has a rating
+ * and one style: the part of the roster he lifts, by coachBoost(rating) rating
+ * points each (about +1 from a 70 coach to +4 from a 99). Each style lifts
+ * about as much of the team's weight as the others: two starters (Pace &
+ * Space, Triangle, Defense), the bench (Development), the Star (Star Power),
+ * or all five starters at half (Motion). He comes up on the board like a
+ * player, at most one at a time; signing one replaces the coach you had.
+ * The coaches are in src/content/coaches.ts.
+ */
+import { COACHES } from "@/content/coaches";
+import type { RosterEntry } from "@/domain/types";
+import { designateStars } from "./fullGm";
+
+export type CoachStyle = "pace" | "triangle" | "defense" | "development" | "star" | "motion";
+
+export interface Coach {
+  /** "phil-jackson": the id lots and teams store. */
+  id: string;
+  name: string;
+  /** 70-99. */
+  rating: number;
+  style: CoachStyle;
+  /** The team he's best known for: his colors on the board. */
+  team: string;
+}
+
+/** Each style: its name, what it lifts, and the share of the boost each lifted player gets. */
+export const COACH_STYLES: Record<CoachStyle, { label: string; lifts: string; share: number }> = {
+  pace: { label: "Pace & Space", lifts: "your starting guards", share: 1 },
+  triangle: { label: "Triangle", lifts: "your starting wings (SG, SF)", share: 1 },
+  defense: { label: "Defense", lifts: "your starting bigs (PF, C)", share: 1 },
+  development: { label: "Development", lifts: "your bench", share: 1 },
+  star: { label: "Star Power", lifts: "your Star", share: 1 },
+  motion: { label: "Motion", lifts: "all five starters, at half", share: 0.5 },
+};
+
+/** At most one coach on the board; when a spot opens and none is up, this is the chance it's a coach. */
+export const COACH_LOT_CHANCE = 0.15;
+
+const byId = new Map(COACHES.map((c) => [c.id, c]));
+
+/** A coach by id, or null. */
+export function coachById(id: string | null | undefined): Coach | null {
+  return (id && byId.get(id)) || null;
+}
+
+/** Every coach. */
+export const allCoaches = (): readonly Coach[] => COACHES;
+
+/** Rating points a coach adds to each player his style lifts: +1.0 at 70, +3.9 at 99. */
+export function coachBoost(rating: number): number {
+  return Math.max(0, Math.round(rating - 60) / 10);
+}
+
+/** The seats a style lifts on a seated Full GM roster (0-4 the starters PG to C, 5 on the bench). */
+export function liftedSeats(style: CoachStyle, seated: (RosterEntry | null)[]): number[] {
+  switch (style) {
+    case "pace":
+      return [0, 1];
+    case "triangle":
+      return [1, 2];
+    case "defense":
+      return [3, 4];
+    case "development":
+      return seated.map((_, i) => i).filter((i) => i >= 5);
+    case "star":
+      return [designateStars(seated).starIndex];
+    case "motion":
+      return [0, 1, 2, 3, 4];
+  }
+}
+
+/** A seated roster with the coach's lift on the players his style reaches (unchanged with no coach). */
+export function coachSeats(seated: (RosterEntry | null)[], coach: Coach | null): (RosterEntry | null)[] {
+  if (!coach) return seated;
+  const lift = coachBoost(coach.rating) * COACH_STYLES[coach.style].share;
+  const seats = new Set(liftedSeats(coach.style, seated));
+  return seated.map((e, i) =>
+    e && seats.has(i) ? { ...e, player: { ...e.player, rating: Math.round((e.player.rating + lift) * 10) / 10 } } : e,
+  );
+}
+
+/** A coach's opening price: what a player 8 points below his rating is worth, give or take a quarter. */
+export function coachOpeningPrice(coach: Coach, fairPrice: (rating: number) => number, rnd: () => number): number {
+  return Math.max(1, Math.round(fairPrice(coach.rating - 8) * (0.8 + rnd() * 0.45)));
+}
+
+/** A coach for an empty spot: one not yet listed this month (`listed`: coach ids), or null when all have been. */
+export function pickLotCoach(listed: Set<string>, rnd: () => number): Coach | null {
+  const options = COACHES.filter((c) => !listed.has(c.id));
+  return options.length ? options[Math.floor(rnd() * options.length)] : null;
+}
+
+/** A coach as the Franchise pages show him. */
+export interface FranchiseCoachView {
+  id: string;
+  name: string;
+  rating: number;
+  style: CoachStyle;
+  /** "Triangle". */
+  styleLabel: string;
+  /** "your starting wings (SG, SF)". */
+  lifts: string;
+  /** Rating points each lifted player gets. */
+  boost: number;
+  team: string;
+  /** What the team paid for him. */
+  paid?: number;
+}
+
+export function coachView(c: Coach, paid?: number): FranchiseCoachView {
+  return {
+    id: c.id,
+    name: c.name,
+    rating: c.rating,
+    style: c.style,
+    styleLabel: COACH_STYLES[c.style].label,
+    lifts: COACH_STYLES[c.style].lifts,
+    boost: Math.round(coachBoost(c.rating) * COACH_STYLES[c.style].share * 10) / 10,
+    team: c.team,
+    ...(paid !== undefined ? { paid } : {}),
+  };
+}
