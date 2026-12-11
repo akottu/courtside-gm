@@ -3,7 +3,19 @@
  * puzzle included), or by Gauntlet's longest streak and Playoff Run's titles
  * (the boards those two pay by). Shown by the modes list and the New game screen.
  */
-import { gauntletStreakBoard, playoffRunBoard, type BoardGame } from "@/domain/progression/modeBoards";
+import {
+  bestStreak,
+  gauntletStreakBoard,
+  placeOn,
+  PLAYOFF_RUN_FORMAT,
+  playoffRunBoard,
+  SOLO_GAUNTLET_FORMAT,
+  titlesWon,
+  topOf,
+  type BoardGame,
+  type BoardPlace,
+  type RatingOf,
+} from "@/domain/progression/modeBoards";
 import {
   activeSince,
   placeOnBoard,
@@ -37,40 +49,42 @@ export interface StatCell {
 
 /**
  * Top GMs for one mode: by rating (every 1v1 mode and The Cut), except
- * Gauntlet (longest streak) and Playoff Run (deepest runs).
+ * Gauntlet (longest streak, then rating) and Playoff Run (titles, then rating).
  */
 export async function fetchModeLeaderboard(modeId: string): Promise<ModeLeaderRow[]> {
   if (!supabase) return [];
   if (modeId === "gauntlet") return fetchGauntletStreaks();
-  // Playoff: titles, then finals, semis and runs as tiebreakers
+  // Playoff Run: titles, then rating
   if (modeId === "playoff-run") return fetchPlayoffStandings();
   // The Cut is rated as "gauntlet" (group_matches.mode); the rest by their own id.
   return fetchRatingStandings(modeId === "group-gauntlet" ? "gauntlet" : modeId);
 }
 
-/** Gauntlet's board: longest run of straight wins (the board that's paid hourly). */
-async function fetchGauntletStreaks(): Promise<ModeLeaderRow[]> {
+/** Everyone's rating in a format, as a lookup (0 for none): Gauntlet and Playoff Run rank by it second. */
+async function ratingsIn(format: string): Promise<RatingOf> {
+  if (!supabase) return () => 0;
+  const { data, error } = await supabase.from("ratings").select("user_id, rating").eq("format", format).limit(5000);
+  if (error) console.error(`${format} ratings:`, error.message);
+  const by = new Map((data ?? []).map((r) => [r.user_id as string, r.rating as number]));
+  return (userId) => by.get(userId) ?? 0;
+}
+
+/** One run mode's games, for its board. */
+async function runGames(mode: string): Promise<BoardGame[]> {
   if (!supabase) return [];
-  const { data: games, error } = await supabase
+  const { data, error } = await supabase
     .from("games")
     .select("user_id, user_won, series_result, played_at")
-    .eq("mode", "gauntlet")
+    .eq("mode", mode)
     .limit(20000);
-  if (error) console.error("Gauntlet standings:", error.message);
-  const board = gauntletStreakBoard((games ?? []) as BoardGame[], new Date());
-  // Ranked by best streak; each GM's Gauntlet rating is shown beside it.
-  const { data: ratings } = board.length
-    ? await supabase
-        .from("ratings")
-        .select("user_id, rating")
-        .eq("format", "solo-gauntlet")
-        .in(
-          "user_id",
-          board.map((r) => r.user_id),
-        )
-    : { data: [] };
-  const ratingOf = new Map((ratings ?? []).map((r) => [r.user_id as string, Math.round(r.rating as number)]));
-  const top = board.map((r) => ({
+  if (error) console.error(`${mode} games:`, error.message);
+  return (data ?? []) as BoardGame[];
+}
+
+/** Gauntlet's board: longest run of straight wins, then Gauntlet rating (the board that's paid hourly). */
+async function fetchGauntletStreaks(): Promise<ModeLeaderRow[]> {
+  const [games, ratingOf] = await Promise.all([runGames("gauntlet"), ratingsIn(SOLO_GAUNTLET_FORMAT)]);
+  const top = topOf(gauntletStreakBoard(games, new Date(), ratingOf)).map((r) => ({
     user_id: r.user_id,
     wins: r.wins,
     losses: r.losses,
@@ -78,28 +92,24 @@ async function fetchGauntletStreaks(): Promise<ModeLeaderRow[]> {
     best_streak: r.rank[0],
     stats: [
       { text: `${r.rank[0]} 🔥`, empty: false, main: true },
-      { text: ratingOf.has(r.user_id) ? String(ratingOf.get(r.user_id)) : "–", empty: !ratingOf.has(r.user_id) },
+      { text: r.rank[1] ? String(r.rank[1]) : "–", empty: !r.rank[1] },
     ],
   }));
   return withProfiles(top);
 }
 
-/** Playoff Run's board: titles, then finals, semis and runs (the board that's paid hourly). Runs played only
- *  break ties, so they aren't shown. */
+/** Playoff Run's board: titles, then Playoff Run rating (the board that's paid hourly). */
 async function fetchPlayoffStandings(): Promise<ModeLeaderRow[]> {
-  if (!supabase) return [];
-  const { data: games, error } = await supabase
-    .from("games")
-    .select("user_id, user_won, series_result, played_at")
-    .eq("mode", "playoff-run")
-    .limit(20000);
-  if (error) console.error("Playoff standings:", error.message);
-  const top = playoffRunBoard((games ?? []) as BoardGame[], new Date()).map((r) => ({
+  const [games, ratingOf] = await Promise.all([runGames("playoff-run"), ratingsIn(PLAYOFF_RUN_FORMAT)]);
+  const top = topOf(playoffRunBoard(games, new Date(), ratingOf)).map((r) => ({
     user_id: r.user_id,
     wins: r.wins,
     losses: r.losses,
     net_wins: r.wins - r.losses,
-    stats: r.rank.slice(0, 3).map((n) => ({ text: String(n), empty: n === 0 })),
+    stats: [
+      { text: String(r.rank[0]), empty: r.rank[0] === 0, main: true },
+      { text: r.rank[1] ? String(r.rank[1]) : "–", empty: !r.rank[1] },
+    ],
   }));
   return withProfiles(top);
 }
@@ -189,12 +199,12 @@ export async function fetchMyStanding(modeId: string, userId: string): Promise<M
 }
 
 /**
- * The player's place on every mode's rating board they're rated in, by
- * format (New game's "1953 (1st)"): their ratings, then everyone's active
- * ratings in those formats (the table is small), placed as the boards place
- * them (src/domain/progression/ratingPay placesOnBoards).
+ * The player's place on every mode's board they're rated in, by rating format
+ * (New game's "1953 (1st)"), placed as each mode's standings place them: by
+ * rating (src/domain/progression/ratingPay placesOnBoards), or for Gauntlet and
+ * Playoff Run by streak or titles first (src/domain/progression/modeBoards).
  */
-export async function fetchMyPlaces(userId: string): Promise<Record<string, number | null>> {
+export async function fetchMyPlaces(userId: string): Promise<Record<string, BoardPlace>> {
   if (!supabase) return {};
   const cols = "user_id, format, rating, wins, losses, updated_at";
   const { data: mine, error } = await supabase.from("ratings").select(cols).eq("user_id", userId);
@@ -211,5 +221,26 @@ export async function fetchMyPlaces(userId: string): Promise<Record<string, numb
     .gte("updated_at", activeSince(now).toISOString())
     .limit(5000);
   if (allError) throw new Error(allError.message);
-  return placesOnBoards(mine as RatingStanding[], (all ?? []) as RatingStanding[], now);
+  const places: Record<string, BoardPlace> = Object.fromEntries(
+    Object.entries(placesOnBoards(mine as RatingStanding[], (all ?? []) as RatingStanding[], now)).map(([f, p]) => [
+      f,
+      { place: p },
+    ]),
+  );
+  // The run boards rank by streak and titles first, so their places come from those boards.
+  const rated = new Set(mine.map((r) => r.format as string));
+  const runs = [
+    { format: SOLO_GAUNTLET_FORMAT, mode: "gauntlet", board: gauntletStreakBoard, own: bestStreak, icon: "🔥" },
+    { format: PLAYOFF_RUN_FORMAT, mode: "playoff-run", board: playoffRunBoard, own: titlesWon, icon: "🏆" },
+  ].filter((b) => rated.has(b.format));
+  await Promise.all(
+    runs.map(async (b) => {
+      const [games, ratingOf] = await Promise.all([runGames(b.mode), ratingsIn(b.format)]);
+      const rows = b.board(games, now, ratingOf);
+      // Their streak or titles, even while they aren't on the board yet (too few games, none lately).
+      const first = b.own(games.filter((g) => g.user_id === userId));
+      places[b.format] = { place: placeOn(rows, userId), lead: `${b.icon} ${first}` };
+    }),
+  );
+  return places;
 }

@@ -6,6 +6,8 @@ import {
   gauntletStreakBoard,
   PLAYOFF_RUNS_BOARD,
   playoffRunBoard,
+  PLAYOFF_RUN_FORMAT,
+  SOLO_GAUNTLET_FORMAT,
   type BoardGame,
 } from "@/domain/progression/modeBoards";
 import {
@@ -48,9 +50,27 @@ export async function payRatingHour(db: SupabaseClient, now = new Date()): Promi
     .limit(50_000);
   if (runsError) throw new Error(`runs: ${runsError.message}`);
   const of = (mode: string) => ((runs ?? []) as (BoardGame & { mode: string })[]).filter((g) => g.mode === mode);
+  // Their ratings break ties after streaks and titles.
+  const { data: runRatings, error: runRatingsError } = await db
+    .from("ratings")
+    .select("user_id, format, rating")
+    .in("format", [SOLO_GAUNTLET_FORMAT, PLAYOFF_RUN_FORMAT]);
+  if (runRatingsError) throw new Error(`run ratings: ${runRatingsError.message}`);
+  const ratingIn = (format: string) => {
+    const by = new Map(
+      (runRatings ?? []).filter((r) => r.format === format).map((r) => [r.user_id as string, r.rating as number]),
+    );
+    return (userId: string) => by.get(userId) ?? 0;
+  };
   const payments = ratingPayments((data ?? []) as RatingStanding[], now, [
-    { board: GAUNTLET_STREAK_BOARD, userIds: gauntletStreakBoard(of("gauntlet"), now).map((r) => r.user_id) },
-    { board: PLAYOFF_RUNS_BOARD, userIds: playoffRunBoard(of("playoff-run"), now).map((r) => r.user_id) },
+    {
+      board: GAUNTLET_STREAK_BOARD,
+      userIds: gauntletStreakBoard(of("gauntlet"), now, ratingIn(SOLO_GAUNTLET_FORMAT)).map((r) => r.user_id),
+    },
+    {
+      board: PLAYOFF_RUNS_BOARD,
+      userIds: playoffRunBoard(of("playoff-run"), now, ratingIn(PLAYOFF_RUN_FORMAT)).map((r) => r.user_id),
+    },
   ]);
   if (payments.length === 0) return null;
 
