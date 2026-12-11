@@ -4,7 +4,7 @@
  * The rules are in src/domain/modes/franchise.ts.
  *
  * Nothing needs a scheduled job: whoever looks at the board first tidies it
- * (drops lots past their free day, fills empty spots) and, early in a new
+ * (drops lots whose time is up, fills empty spots) and, early in a new
  * month, finishes the last one.
  */
 import "server-only";
@@ -138,14 +138,16 @@ async function fillSlot(
   }
 }
 
-/** Drops lots past their free day and fills every empty spot, so the board always has BOARD_SIZE. Returns the board. */
+/** Drops lots whose time on the board is up and fills every empty spot, so the board always has BOARD_SIZE. Returns the board. */
 export async function tidyBoard(db: SupabaseClient, month: string, now = Date.now()): Promise<LotRow[]> {
   let lots = await openLots(db, month);
-  // Past their free day, not a real NBA player (from before the board left those out), or a
+  // Time up (lotSchedule), not a real NBA player (from before the board left those out), or a
   // player no pool has any more: the page can't show him, so his spot would stay empty.
   const expired = lots.filter(
     (l) =>
-      lotExpired(l.listed_at, now) || !isRealPlayer({ id: l.player_id }) || !franchisePlayer(l.player_id, l.season),
+      lotExpired(l.id, l.listed_at, now) ||
+      !isRealPlayer({ id: l.player_id }) ||
+      !franchisePlayer(l.player_id, l.season),
   );
   for (const l of expired) {
     await db
@@ -233,13 +235,13 @@ export async function claimLot(db: SupabaseClient, userId: string, lotId: string
   const { data: lot } = await db.from("franchise_lots").select("*").eq("id", lotId).maybeSingle();
   const l = lot as LotRow | null;
   if (!l || l.month !== month) throw new HttpError(404, "That player isn't on the board.");
-  if (l.claimed_by || l.dropped_at || lotExpired(l.listed_at, now.getTime())) {
+  if (l.claimed_by || l.dropped_at || lotExpired(l.id, l.listed_at, now.getTime())) {
     throw new HttpError(409, "Someone just claimed him. The board has a new player.");
   }
   const player = franchisePlayer(l.player_id, l.season);
   if (!player) throw new HttpError(404, "That player isn't on the board.");
 
-  const price = lotPrice(l.start_price, l.listed_at, now.getTime());
+  const price = lotPrice(l.id, l.start_price, l.listed_at, now.getTime());
   const shown = await daysShown(db, month, userId);
   const money = franchiseMoney(team.joined_day, shown, team.spent);
   if (money < price) throw new HttpError(400, `He costs $${price} and you have $${money}.`);
@@ -529,7 +531,7 @@ export async function franchiseBots(db: SupabaseClient, now = new Date()): Promi
       for (const lot of lots) {
         const p = franchisePlayer(lot.player_id, lot.season);
         if (!p) continue;
-        const price = lotPrice(lot.start_price, lot.listed_at, now.getTime());
+        const price = lotPrice(lot.id, lot.start_price, lot.listed_at, now.getTime());
         if (price > money || price > most || price > fairPrice(p.rating) * appetite) continue;
         const plan = planClaim(rosterPlayers(team), p, month);
         if (!plan) continue;

@@ -14,7 +14,7 @@
 import { after, before, describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { mock } from "node:test";
-import { DROP_AT_HOURS, START_MONEY, LATE_MONEY, franchisePlayers, lotPrice } from "@/domain/modes/franchise";
+import { LOT_LIFE_HOURS, START_MONEY, LATE_MONEY, franchisePlayers, lotPrice } from "@/domain/modes/franchise";
 import { GM_ROSTER_SIZE } from "@/domain/modes/fullGm";
 import { errorOf, newSignedInPlayer, post, useLocalStack, type TestPlayer } from "../../helpers/localSupabase";
 import {
@@ -64,9 +64,9 @@ const asTeam = (team: Awaited<ReturnType<typeof teamOf>>) =>
 // First, on its own: any other claim or view of this month tidies the board,
 // which drops an expired lot, and the claim would then be refused for that instead.
 describe("claiming an expired lot", () => {
-  test("a lot past its last day on the board can't be claimed (409) and stays unclaimed", async () => {
+  test("a lot past its time on the board (3 days at most) can't be claimed (409) and stays unclaimed", async () => {
     const gm = await newSignedInPlayer();
-    const lotId = await lot({ listedAt: new Date(AT.getTime() - DROP_AT_HOURS * HOUR) });
+    const lotId = await lot({ listedAt: new Date(AT.getTime() - LOT_LIFE_HOURS.max * HOUR) });
     assert.equal((await errorOf(await claim({ action: "claim", lotId }, gm))).status, 409);
     assert.deepEqual(await lotOf(lotId), { claimed_by: null, price_paid: null, dropped_at: null });
     assert.deepEqual(asTeam(await teamOf(MONTH, gm.id)), { roster: [], spent: 0, version: 0 });
@@ -91,12 +91,13 @@ describe("claiming a player off the board", { concurrency: true }, () => {
     assert.deepEqual(asTeam(await teamOf(MONTH, gm.id)), { roster: [[STAR.id, 30]], spent: 30, version: 1 });
   });
 
-  test("the price is the server's: it falls with the hours since listing, whatever the body says", async () => {
+  test("the price is the server's: the lot's drops so far taken off, whatever the body says", async () => {
     const gm = await newSignedInPlayer();
-    const listedAt = new Date(AT.getTime() - 72 * HOUR);
+    // Just under two days in: still on the board, most likely after a drop or two.
+    const listedAt = new Date(AT.getTime() - (LOT_LIFE_HOURS.min - 1) * HOUR);
     const lotId = await lot({ startPrice: 40, listedAt });
-    const price = lotPrice(40, listedAt.toISOString(), AT.getTime());
-    assert.ok(price < 40 && price > 1, "three days in, he's cheaper but not free");
+    const price = lotPrice(lotId, 40, listedAt.toISOString(), AT.getTime());
+    assert.ok(price > 1 && price <= 40, "not the body's $1");
     assert.equal((await claim({ action: "claim", lotId, price: 1, userId: "someone" }, gm)).status, 200);
     assert.equal((await lotOf(lotId)).price_paid, price);
     assert.deepEqual(asTeam(await teamOf(MONTH, gm.id)), { roster: [[STAR.id, price]], spent: price, version: 1 });
