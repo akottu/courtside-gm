@@ -27,7 +27,9 @@ export function useWins(): { wins: number; loading: boolean } {
         .from("games")
         .select("id", { count: "exact", head: true })
         .eq("user_id", user.id)
-        .eq("user_won", true);
+        .eq("user_won", true)
+        // Group games' rows are history only: they don't count toward unlocks.
+        .neq("mode", "group");
       if (!cancelled) {
         setWins(count ?? 0);
         setLoading(false);

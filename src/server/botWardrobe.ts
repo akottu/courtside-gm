@@ -25,7 +25,12 @@ export async function botShop(db: SupabaseClient, bot: Bot, visit: number): Prom
       .select("coins, avatar_url, purchased_cosmetics, purchased_pools, unlocked_pools")
       .eq("id", bot.id)
       .single(),
-    db.from("games").select("id", { count: "exact", head: true }).eq("user_id", bot.id).eq("user_won", true),
+    db
+      .from("games")
+      .select("id", { count: "exact", head: true })
+      .eq("user_id", bot.id)
+      .eq("user_won", true)
+      .neq("mode", "group"),
   ]);
   if (error || !profile) throw new Error(`profile: ${error?.message ?? "missing"}`);
 

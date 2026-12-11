@@ -56,6 +56,8 @@ import {
   type MemberRow,
 } from "./groupServer";
 import { withSeed } from "@/domain/rng";
+import { cutRoundRow } from "@/domain/pvp/groupGames";
+import { saveGroupGames } from "./groupGameSave";
 import { viablePools } from "@/domain/players/randomPool";
 import type { SeriesResult } from "@/domain/simulation/simulation";
 import type { SupabaseClient } from "@supabase/supabase-js";
@@ -95,7 +97,13 @@ async function saveRound(
       { match_id: matchId, user_id: userId, round, draft, series: series ?? {} },
       { onConflict: "match_id,user_id,round" },
     );
-  if (error) console.warn("[gauntlet] couldn't save round:", error.message);
+  if (error) {
+    console.warn("[gauntlet] couldn't save round:", error.message);
+    return;
+  }
+  // The round against the CPU as the player's own game (history only; null for a CPU seat or an elimination round).
+  const row = cutRoundRow({ id: matchId, mode: "gauntlet" }, userId, round, draft, series);
+  if (row) await saveGroupGames(db, [row]);
 }
 
 /** A CPU seat plays its whole run at the start, at its own skill. */

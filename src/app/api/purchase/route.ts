@@ -32,7 +32,12 @@ export async function POST(request: Request) {
       const cost = getPoolCost(body.id);
       if (cost <= 0) throw new HttpError(400, "That pool isn't for sale.");
       const [{ count: wins }, { data: profile }] = await Promise.all([
-        db.from("games").select("id", { count: "exact", head: true }).eq("user_id", user.id).eq("user_won", true),
+        db
+          .from("games")
+          .select("id", { count: "exact", head: true })
+          .eq("user_id", user.id)
+          .eq("user_won", true)
+          .neq("mode", "group"),
         db.from("profiles").select("unlocked_pools").eq("id", user.id).single(),
       ]);
       const unlocked = (profile?.unlocked_pools as string[] | null) ?? [];
