@@ -27,20 +27,20 @@ const keys = (games: ReturnType<typeof row>[]) => bestLineups(games).map((l) => 
 
 // ── Happy ────────────────────────────────────────────────────────────
 
-test("Best is the highest-rated lineup in any mode; each mode played gets its own best", () => {
+test("each mode played gets its highest-rated lineup, Standard first, then the catalog's order", () => {
   const games = [
     row("std-low", 80),
     row("std-high", 90),
     row("gm", 95, { mode: "full-gm" }),
     row("bt", 85, { mode: "blacktop" }),
   ];
-  assert.deepEqual(keys(games), ["best:gm", "standard:std-high", "blacktop:bt", "full-gm:gm"]);
+  assert.deepEqual(keys(games), ["standard:std-high", "blacktop:bt", "full-gm:gm"]);
 });
 
 test("a Standard game on its day's Daily Draft pool is the Daily Draft too; a challenge week's game is the Weekly Challenge, not Standard", () => {
   const daily = row("daily", 70, { category: dailyTheme(new Date(AT)).theme.id });
   const weekly = row("weekly", 99, { challenge_week: "2026-W50" });
-  assert.deepEqual(keys([daily, weekly]), ["best:weekly", "daily:daily", "weekly:weekly", "standard:daily"]);
+  assert.deepEqual(keys([daily, weekly]), ["standard:daily", "daily:daily", "weekly:weekly"]);
 });
 
 test("a game in its week's mode on that day's pool is the Mode of the Week", () => {

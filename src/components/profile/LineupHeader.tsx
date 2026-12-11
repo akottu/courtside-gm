@@ -1,15 +1,20 @@
 import type { ReactNode } from "react";
+import Icon from "@/components/ui/Icon";
+import type { IconName } from "@/components/ui/iconPaths";
 
 /** Over a best team's court: which team it is, where it came from, its rating, how it did, and a link to it. */
 export default function LineupHeader({
-  emoji,
+  icon,
+  color,
   label,
   sub,
   rating,
   result,
   link,
 }: {
-  emoji: string;
+  /** The mode's icon and color, as on Play and New game (modeInfo). */
+  icon: IconName;
+  color: string;
   label: string;
   sub: string;
   rating: number | null;
@@ -21,7 +26,7 @@ export default function LineupHeader({
     <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1.5">
       <div className="min-w-0">
         <p className="text-base font-bold text-white">
-          <span aria-hidden>{emoji}</span> {label}
+          <Icon name={icon} style={{ color }} /> {label}
         </p>
         <p className="text-xs text-neutral-400">{sub}</p>
       </div>
