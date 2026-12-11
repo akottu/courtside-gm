@@ -12,7 +12,8 @@ import { postAsUser } from "./getAccessToken";
 import type { GameMode, ModeRosterSlot } from "@/domain/modes/modeRecord";
 
 export interface ModeSaveParams {
-  mode: GameMode;
+  /** The mode ("cpu" for a Standard game, as a resigned one is saved here). */
+  mode: GameMode | "cpu";
   category: string;
   userRoster: ModeRosterSlot[];
   cpuRoster: ModeRosterSlot[];
@@ -22,6 +23,14 @@ export interface ModeSaveParams {
   userWon: boolean;
   draftHistory?: unknown[];
   seriesLog?: unknown[];
+  /** A Weekly Challenge's week (a resigned challenge game still uses up the week's try). */
+  challengeWeek?: string | null;
+  /** Resigned during the draft (src/domain/modes/resign): a loss that pays no coins. */
+  resigned?: boolean;
+  /** A Standard game from a shared pool link or a replay (its pool may be one the player doesn't own). */
+  fromLink?: boolean;
+  /** A Standard game against someone else's "beat my lineup" challenge: its id (it opens that pool). */
+  lineupChallenge?: string | null;
   /** Deficit: $25 plus the user's starting edge over the CPU ($15 when $10 short, $35 when $10 ahead). */
   startBudget?: number;
 }
@@ -44,6 +53,10 @@ export async function saveModeGame(params: ModeSaveParams): Promise<ModeSaveResu
     recap_source: null,
   };
   if (params.startBudget !== undefined) row.start_budget = params.startBudget;
+  if (params.challengeWeek) row.challenge_week = params.challengeWeek;
+  if (params.resigned) row.resigned = true;
+  if (params.fromLink) row.from_link = true;
+  if (params.lineupChallenge) row.lineup_challenge = params.lineupChallenge;
   const res = await postAsUser<{ id: string }>("/api/games", row);
   return res.ok ? { ok: true, id: res.id } : { ok: false, error: res.error };
 }

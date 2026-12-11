@@ -28,6 +28,9 @@ import PageSkeleton from "@/components/ui/PageSkeleton";
 import NewGamePerUrl from "@/components/draft/NewGamePerUrl";
 import CenteredMessage from "@/components/ui/CenteredMessage";
 
+/** Saved at every step, so a refresh picks the game up where it was (src/data/activeGame). */
+const GAME = { mode: "blacktop", label: "Blacktop" };
+
 export default function BlacktopPage() {
   return (
     <Suspense fallback={<PageSkeleton />}>
@@ -49,7 +52,7 @@ function BlacktopInner() {
   const modeWeek = useModeWeekRun("blacktop");
   const week = modeWeek?.week ?? null;
   const DIFFICULTY = week?.cpu ?? parseDifficulty(params.get("diff"), DEFAULT_DIFFICULTY);
-  const { draft, setDraft, bid, pass, place } = useModeDraft(null);
+  const { draft, setDraft, bid, pass, place, resume } = useModeDraft(null, undefined, GAME);
   const origin = useGameOrigin();
   const initRef = useRef(false);
 
@@ -57,6 +60,11 @@ function BlacktopInner() {
   useEffect(() => {
     if (initRef.current) return;
     initRef.current = true;
+    const saved = resume();
+    if (saved) {
+      setDraft(saved.draft);
+      return;
+    }
     const requested = week?.pool ?? params.get("category");
     const poolId = requested && isValidPoolId(requested) ? requested : pickRandomPool(BLACKTOP_POOL_SIZE, canPlay);
     seedBrowserGame(week?.seed ?? `blacktop-${Date.now()}`);
@@ -75,7 +83,7 @@ function BlacktopInner() {
         cpuBudget: BLACKTOP_BUDGET,
       }),
     );
-  }, [canPlay, week, params, router, setDraft, DIFFICULTY]);
+  }, [canPlay, week, params, router, setDraft, DIFFICULTY, resume]);
 
   const done = draft?.phase === "done";
   const series = useMemo(

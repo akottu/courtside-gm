@@ -42,6 +42,9 @@ import { useModeDraft } from "@/hooks/useModeDraft";
 import PageSkeleton from "@/components/ui/PageSkeleton";
 import CenteredMessage from "@/components/ui/CenteredMessage";
 
+/** Each round's draft is saved at every step, so a refresh picks it up where it was (src/data/activeGame). A solo run can't be resigned. */
+const GAME = { mode: "cinderella", label: "Cinderella", solo: true };
+
 export default function CinderellaPage() {
   return (
     <Suspense fallback={<PageSkeleton />}>
@@ -256,8 +259,8 @@ function Hub({ run, onPlay, onNewRun }: { run: SavedRun; onPlay: () => void; onN
 function CinderellaInner() {
   const canPlay = useOwnedPools();
   const router = useRouter();
-  const { draft, setDraft, bid, pass, place } = useModeDraft(null);
   const [run, setRun] = useState<SavedRun | null>(null);
+  const { draft, setDraft, bid, pass, place, resume } = useModeDraft(null, undefined, GAME, { run });
   const [hub, setHub] = useState<{ run: SavedRun; resumed: boolean } | null>(null);
   const recordedRound = useRef<number | null>(null);
 
@@ -278,6 +281,14 @@ function CinderellaInner() {
   );
 
   useEffect(() => {
+    // Mid-round when the page was left: back into that round's draft.
+    const resumed = resume();
+    const resumedRun = (resumed?.extra as { run?: SavedRun } | undefined)?.run;
+    if (resumed && resumedRun) {
+      setRun(resumedRun);
+      setDraft(resumed.draft);
+      return;
+    }
     const saved = loadRun();
     // Opened from New game's Play: straight into the next round (of a saved run, or a new one).
     if (takeGoParam()) startRound(saved ?? newRun());

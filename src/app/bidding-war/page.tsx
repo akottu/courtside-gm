@@ -36,6 +36,9 @@ const WAR_STEPS: DraftSteps = {
   advance: (d) => (d.phase === "auto-awarding" ? awardNextFreePlayer(d) : advanceAfterReveal(d)),
 };
 
+/** Saved at every step, so a refresh picks the game up where it was (src/data/activeGame). */
+const GAME = { mode: "bidding-war", label: "Bidding War" };
+
 export default function BiddingWarPage() {
   return (
     <Suspense fallback={<PageSkeleton />}>
@@ -60,7 +63,7 @@ function BiddingWarInner() {
   const modeWeek = useModeWeekRun("bidding-war");
   const week = modeWeek?.week ?? null;
   const DIFFICULTY = week?.cpu ?? parseDifficulty(params.get("diff"), DEFAULT_DIFFICULTY);
-  const { draft, setDraft, bid, pass, place } = useModeDraft(null, WAR_STEPS);
+  const { draft, setDraft, bid, pass, place, resume } = useModeDraft(null, WAR_STEPS, GAME);
   const war = useBiddingWar(draft, setDraft);
   const origin = useGameOrigin();
   const initRef = useRef(false);
@@ -69,6 +72,11 @@ function BiddingWarInner() {
   useEffect(() => {
     if (initRef.current) return;
     initRef.current = true;
+    const saved = resume();
+    if (saved) {
+      setDraft(saved.draft);
+      return;
+    }
     seedBrowserGame(week?.seed ?? `bidding-war-${Date.now()}`);
     const requested = week?.pool ?? params.get("category");
     const poolId = requested && isValidPoolId(requested) ? requested : pickRandomPool(MIN_RANDOM_POOL, canPlay);
@@ -80,7 +88,7 @@ function BiddingWarInner() {
         mode: "bidding-war",
       }),
     });
-  }, [canPlay, week, setDraft, params, DIFFICULTY]);
+  }, [canPlay, week, setDraft, params, DIFFICULTY, resume]);
 
   const done = draft?.phase === "done";
   const series = useMemo(

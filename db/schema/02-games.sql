@@ -36,6 +36,9 @@ create table if not exists public.games (
   cpu_rating integer,
   rating_change integer,
   rating_after integer,
+  -- Resigned during the draft (against the CPU): saved as a loss with whatever
+  -- was drafted, rated as a loss, and paid no coins.
+  resigned boolean not null default false,
   played_at timestamptz not null default now(),
   constraint games_series_result_format check (series_result ~ '^[0-9]+-[0-9]+$'),
   constraint games_recap_source_valid check (recap_source is null or recap_source in ('ai', 'template'))

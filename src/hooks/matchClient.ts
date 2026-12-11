@@ -1,6 +1,7 @@
 "use client";
 
 import { pollWhileVisible } from "./pollWhileVisible";
+import { requireNoActiveGame } from "./activeGame";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { MatchRow, SealedBid } from "@/domain/pvp/pvp";
 import { isUuid } from "@/domain/ids";
@@ -40,10 +41,16 @@ export type MatchActionBody =
   | { op: "nominate"; id: string; playerId: number; passed: boolean; amount?: number };
 
 /** Sends a move to the server route, signed with the current session. */
+/** Starting or joining a new match waits for an unfinished game against the CPU to be finished or resigned. */
+const STARTS_A_MATCH: ReadonlySet<string> = new Set(["create", "quick", "join"]);
+export const FINISH_FIRST = "Finish or resign your game against the CPU first.";
+
 export async function matchAction(
   body: MatchActionBody,
 ): Promise<{ ok: true; data: Record<string, unknown> } | { ok: false; error: string }> {
   if (!supabase) return { ok: false, error: "Accounts aren't set up on this site." };
+  // A game against the CPU left unfinished comes first (the gate says so).
+  if (STARTS_A_MATCH.has(body.op) && !requireNoActiveGame()) return { ok: false, error: FINISH_FIRST };
   const { getAccessToken } = await import("@/data/getAccessToken");
   const token = await getAccessToken();
   if (!token) return { ok: false, error: "Sign in to play head-to-head." };

@@ -164,6 +164,11 @@ export default function GamePage({ params }: { params: { id: string } }) {
     resultText = game.user_won
       ? "🏆 CHAMPIONS!"
       : `ELIMINATED · ${game.series_result.split("-")[0]} ROUND${game.series_result.startsWith("1-") ? "" : "S"} WON`;
+  }
+  if (game.resigned) {
+    // Resigned during the draft: no series was played.
+    seriesTitle = "Resigned";
+    resultText = `${subject} RESIGNED DURING THE DRAFT`;
   } else if (mode === "career") {
     // Story Mode games saved before /career was removed (2026-12-04).
     seriesTitle = "Season";

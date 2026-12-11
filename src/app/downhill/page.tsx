@@ -26,6 +26,9 @@ import CenteredMessage from "@/components/ui/CenteredMessage";
 
 const DEFAULT_DIFFICULTY: CpuDifficulty = "starter";
 
+/** Saved at every step, so a refresh picks the game up where it was (src/data/activeGame). */
+const GAME = { mode: "downhill", label: "Downhill" };
+
 export default function DownhillPage() {
   return (
     <Suspense fallback={<PageSkeleton />}>
@@ -50,7 +53,7 @@ function DownhillInner() {
   const modeWeek = useModeWeekRun("downhill");
   const week = modeWeek?.week ?? null;
   const DIFFICULTY = week?.cpu ?? parseDifficulty(params.get("diff"), DEFAULT_DIFFICULTY);
-  const { draft, setDraft, bid, pass, place } = useModeDraft(null);
+  const { draft, setDraft, bid, pass, place, resume } = useModeDraft(null, undefined, GAME);
   const origin = useGameOrigin();
   const initRef = useRef(false);
 
@@ -58,6 +61,11 @@ function DownhillInner() {
   useEffect(() => {
     if (initRef.current) return;
     initRef.current = true;
+    const saved = resume();
+    if (saved) {
+      setDraft(saved.draft);
+      return;
+    }
     seedBrowserGame(week?.seed ?? `downhill-${Date.now()}`);
     const requested = week?.pool ?? params.get("category");
     const poolId = requested && isValidPoolId(requested) ? requested : pickRandomPool(MIN_RANDOM_POOL, canPlay);
@@ -69,7 +77,7 @@ function DownhillInner() {
       }),
       downhill: { user: null, cpu: null },
     });
-  }, [canPlay, week, setDraft, params, DIFFICULTY]);
+  }, [canPlay, week, setDraft, params, DIFFICULTY, resume]);
 
   const done = draft?.phase === "done";
   const series = useMemo(

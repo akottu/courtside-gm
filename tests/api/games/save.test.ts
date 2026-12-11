@@ -253,6 +253,20 @@ describe("POST /api/games", { concurrency: true }, () => {
     assert.deepEqual(await gamesOf(someoneElse.id), []);
   });
 
+  test("a game resigned during the draft is saved as a loss, marked resigned", async () => {
+    const me = await newSignedInPlayer();
+    const res = await save(game({ user_won: false, series_result: "4-0", resigned: true }), me);
+    assert.equal(res.status, 200);
+    const { id } = (await res.json()) as { id: string };
+    const { data, error } = await useLocalStack()
+      .admin.from("games")
+      .select("user_won, series_result, resigned")
+      .eq("id", id)
+      .single();
+    assert.equal(error, null);
+    assert.deepEqual(data, { user_won: false, series_result: "4-0", resigned: true });
+  });
+
   test("a signed-out visitor can't save a game (401)", async () => {
     assert.equal((await errorOf(await save(game(), null))).status, 401);
   });
@@ -274,6 +288,9 @@ describe("POST /api/games", { concurrency: true }, () => {
       [{ series_log: {} }, "Bad game log."],
       [{ recap_source: "me" }, "Bad game."],
       [{ start_budget: 2.5 }, "Bad game."],
+      // Only a loss can be resigned, and resigned is only ever true.
+      [{ resigned: true }, "Bad game."],
+      [{ user_won: false, resigned: "yes" }, "Bad game."],
     ];
     for (const [over, message] of bad) {
       assert.deepEqual(

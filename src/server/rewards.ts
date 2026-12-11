@@ -218,7 +218,7 @@ export async function rewardGame(
 ): Promise<{ total: number; breakdown: Breakdown; rating: CpuRatingResult | null; capped: boolean }> {
   const { data: game } = await db
     .from("games")
-    .select("id, user_id, user_won, series_result, played_at, user_roster, mode")
+    .select("id, user_id, user_won, series_result, played_at, user_roster, mode, resigned")
     .eq("id", gameId)
     .maybeSingle();
   if (!game || game.user_id !== userId) throw new HttpError(404, "Game not found.");
@@ -237,6 +237,9 @@ export async function rewardGame(
     console.warn("[rewards] couldn't rate the game:", err);
     return null;
   });
+
+  // A resigned game is a loss on your rating and pays nothing (or resigning would farm loss coins).
+  if (game.resigned === true) return { total: 0, breakdown: [], rating: await ratingPromise, capped: false };
 
   const breakdown: Breakdown = [];
   const add = (label: string, amount: number) => {
