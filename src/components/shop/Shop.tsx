@@ -1,7 +1,9 @@
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
+import Link from "next/link";
 import Coins from "@/components/ui/Coins";
+import Icon from "@/components/ui/Icon";
 import { PageHeader, PageMain } from "@/components/ui";
 import ModesTab from "@/components/modes/ModesTab";
 import AvatarPicker from "@/components/profile/AvatarPicker";
@@ -23,7 +25,7 @@ const TAB_NAMES: Record<ShopTab, string> = { style: "Style", pools: "Pools", mod
 export default function Shop() {
   const params = useSearchParams();
   const router = useRouter();
-  const { user, loading, signInWithGoogle } = useAuth();
+  const { user, profile, loading, signInWithGoogle } = useAuth();
   const { coins } = useCoins();
   const asked = params.get("tab");
   const tab: ShopTab = isShopTab(asked) ? asked : SHOP_TABS[0];
@@ -36,9 +38,19 @@ export default function Shop() {
         back={user ? { href: "/profile", label: "Profile" } : null}
         right={
           user ? (
-            <p className="text-sm text-neutral-400">
-              You have <Coins amount={coins} className="text-base" />
-            </p>
+            <div className="flex flex-col items-end gap-1">
+              <p className="text-sm text-neutral-400">
+                You have <Coins amount={coins} className="text-base" />
+              </p>
+              {profile?.username && (
+                <Link
+                  href={`/u/${profile.username}`}
+                  className="text-xs font-semibold text-brand-400 hover:text-brand-300"
+                >
+                  View my profile <Icon name="arrow_forward" />
+                </Link>
+              )}
+            </div>
           ) : undefined
         }
       />
