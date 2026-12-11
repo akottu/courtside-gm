@@ -1,8 +1,9 @@
 /**
- * The two mode boards that aren't ranked by rating: Gauntlet (best streak)
- * and Playoff Run (titles, then finals, semis and runs). The modes page shows
- * them and the hourly pay (src/domain/progression/ratingPay) pays them, from
- * the same rule: RATING_BOARD_MIN_GAMES games in the mode and one in the last
+ * The two mode boards that aren't ranked by rating first: Gauntlet (best
+ * streak, then rating) and Playoff Run (titles, then rating). The modes page
+ * shows them, New game places you on them, and the hourly pay
+ * (src/domain/progression/ratingPay) pays them, from the same rule:
+ * RATING_BOARD_MIN_GAMES games in the mode and one in the last
  * RATING_ACTIVE_DAYS days.
  */
 import { activeSince, RATING_BOARD_MIN_GAMES, RATING_PAY_PLACES } from "./ratingPay";
@@ -18,9 +19,23 @@ export interface BoardRow {
   user_id: string;
   wins: number;
   losses: number;
-  /** What the board ranks by, best first (Gauntlet: [best streak]; Playoff Run: [titles, finals, semis, runs]). */
+  /** What the board ranks by, best first (Gauntlet: [best streak, rating]; Playoff Run: [titles, rating]). */
   rank: number[];
 }
+
+/** Where a GM stands on one mode's board (New game's tiles): their place, and what the board ranks by first
+ *  if it isn't the rating (Gauntlet's best streak "🔥 7", Playoff Run's titles "🏆 3"). */
+export interface BoardPlace {
+  place: number | null;
+  lead?: string;
+}
+
+/** A GM's rating in the mode, to rank by after the board's own column (0 for none yet). */
+export type RatingOf = (userId: string) => number;
+
+/** The ratings these boards rank by second (the ratings table's format). */
+export const SOLO_GAUNTLET_FORMAT = "solo-gauntlet";
+export const PLAYOFF_RUN_FORMAT = "playoff-run";
 
 /** The pay keys for these boards (ratingPay's RANKED_PAY_BOARDS). */
 export const GAUNTLET_STREAK_BOARD = "gauntlet-streak";
@@ -50,11 +65,13 @@ export function compareRank(a: number[], b: number[]): number {
   return 0;
 }
 
+/** Everyone on a board, in order (pay and the standings take the top RATING_PAY_PLACES). */
 function board(
   games: BoardGame[],
   now: Date,
   fold: (acc: number[], g: BoardGame, state: { streak: number }) => number[],
   start: () => number[],
+  ratingOf: RatingOf,
 ): BoardRow[] {
   const since = activeSince(now).getTime();
   const byUser = new Map<string, { row: BoardRow; last: number; state: { streak: number } }>();
@@ -72,19 +89,42 @@ function board(
   }
   return Array.from(byUser.values())
     .filter((r) => r.row.wins + r.row.losses >= RATING_BOARD_MIN_GAMES && r.last >= since)
-    .map((r) => r.row)
+    .map((r) => ({ ...r.row, rank: [...r.row.rank, Math.round(ratingOf(r.row.user_id))] }))
     .sort(
       (a, b) =>
         compareRank(a.rank, b.rank) ||
         b.wins - a.wins ||
         b.wins + b.losses - (a.wins + a.losses) ||
         a.user_id.localeCompare(b.user_id),
-    )
-    .slice(0, RATING_PAY_PLACES);
+    );
 }
 
-/** Gauntlet: longest run of straight wins (ties: more wins). */
-export const gauntletStreakBoard = (games: BoardGame[], now: Date) =>
+/** A GM's place on a board (1 = first), or null while they aren't on it. */
+export function placeOn(rows: BoardRow[], userId: string): number | null {
+  const i = rows.findIndex((r) => r.user_id === userId);
+  return i < 0 ? null : i + 1;
+}
+
+/** The top of a board: the places the standings show and the hour pays. */
+export const topOf = (rows: BoardRow[]) => rows.slice(0, RATING_PAY_PLACES);
+
+/** A GM's longest run of straight wins in these games (Gauntlet's first column). */
+export function bestStreak(games: BoardGame[]): number {
+  let best = 0;
+  let streak = 0;
+  for (const g of [...games].sort((a, b) => a.played_at.localeCompare(b.played_at))) {
+    streak = g.user_won ? streak + 1 : 0;
+    best = Math.max(best, streak);
+  }
+  return best;
+}
+
+/** How many of these Playoff runs ended in a title (Playoff Run's first column). */
+export const titlesWon = (games: BoardGame[]) =>
+  games.filter((g) => playoffRoundsWon(g.series_result, g.user_won, g.played_at) >= 3).length;
+
+/** Gauntlet: longest run of straight wins, then Gauntlet rating (ties: more wins). */
+export const gauntletStreakBoard = (games: BoardGame[], now: Date, ratingOf: RatingOf = () => 0) =>
   board(
     games,
     now,
@@ -93,16 +133,15 @@ export const gauntletStreakBoard = (games: BoardGame[], now: Date) =>
       return [Math.max(best, s.streak)];
     },
     () => [0],
+    ratingOf,
   );
 
-/** Playoff Run: titles, then finals, semis and runs. */
-export const playoffRunBoard = (games: BoardGame[], now: Date) =>
+/** Playoff Run: titles, then Playoff Run rating (ties: more wins). */
+export const playoffRunBoard = (games: BoardGame[], now: Date, ratingOf: RatingOf = () => 0) =>
   board(
     games,
     now,
-    ([titles, finals, semis, runs], g) => {
-      const rounds = playoffRoundsWon(g.series_result, g.user_won, g.played_at);
-      return [titles + (rounds >= 3 ? 1 : 0), finals + (rounds >= 2 ? 1 : 0), semis + (rounds >= 1 ? 1 : 0), runs + 1];
-    },
-    () => [0, 0, 0, 0],
+    ([titles], g) => [titles + (playoffRoundsWon(g.series_result, g.user_won, g.played_at) >= 3 ? 1 : 0)],
+    () => [0],
+    ratingOf,
   );
