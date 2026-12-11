@@ -10,7 +10,7 @@
  */
 import { test } from "node:test";
 import { buildStyle } from "@/domain/progression/cosmetics";
-import { assertNoPageErrors, useBrowser } from "../../../helpers/journey";
+import { appUrl, assertNoPageErrors, useBrowser } from "../../../helpers/journey";
 import { eventually, playerWith, profileRow } from "../../../helpers/journeyFlows";
 
 const browser = useBrowser();
@@ -31,7 +31,7 @@ test("on your profile page, wearing a header, View my profile opens your public 
   });
   const me = await named(id);
   await jp.page.reload();
-  await jp.page.getByRole("link", { name: "View my profile" }).click();
+  await jp.page.getByRole("link", { name: "View my profile", exact: true }).click();
   await jp.page.waitForURL(new RegExp(`/u/${me!.username}$`));
   await jp.page.getByRole("heading", { level: 1, name: me!.display_name }).waitFor();
   assertNoPageErrors(jp, "profile page link");
@@ -42,10 +42,10 @@ test("the shop's View my profile opens your public page, and its Shop link comes
   const { jp, id } = await playerWith(browser(), { path: "/shop" });
   const me = await named(id);
   await jp.page.reload();
-  await jp.page.getByRole("link", { name: "View my profile" }).click();
+  await jp.page.getByRole("link", { name: "View my profile", exact: true }).click();
   await jp.page.waitForURL(new RegExp(`/u/${me!.username}$`));
   await jp.page.getByRole("heading", { level: 1, name: me!.display_name }).waitFor();
-  await jp.page.getByRole("link", { name: "Shop" }).click();
+  await jp.page.getByRole("link", { name: "Shop", exact: true }).click();
   await jp.page.waitForURL(/\/shop$/);
   await jp.page.getByRole("heading", { level: 1, name: "Shop" }).waitFor();
   assertNoPageErrors(jp, "shop and public page links");
@@ -55,8 +55,8 @@ test("the shop's View my profile opens your public page, and its Shop link comes
 test("your public page's Edit profile goes to your profile page", async () => {
   const { jp, id } = await playerWith(browser(), { path: "/" });
   const me = await named(id);
-  await jp.page.goto(`/u/${me!.username}`);
-  await jp.page.getByRole("link", { name: "Edit profile" }).click();
+  await jp.page.goto(appUrl(`/u/${me!.username}`));
+  await jp.page.getByRole("link", { name: "Edit profile", exact: true }).click();
   await jp.page.waitForURL(/\/profile$/);
   assertNoPageErrors(jp, "public page Edit profile");
   await jp.context.close();
