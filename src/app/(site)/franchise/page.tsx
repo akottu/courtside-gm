@@ -27,6 +27,7 @@ import { facilityFor } from "@/domain/modes/fullGm";
 import FranchiseMonthResults from "@/components/franchise/FranchiseMonthResults";
 import FranchiseCoachLot from "@/components/franchise/FranchiseCoachLot";
 import { FRANCHISE_PINK } from "@/components/franchise/franchiseColors";
+import { tierText } from "@/components/ui/tierStyle";
 import { coachById, type FranchiseCoachView } from "@/domain/modes/franchiseCoach";
 import PrizeLine from "@/components/progression/PrizeLine";
 import FranchiseRoster, { asFranchisePlayer } from "@/components/franchise/FranchiseRoster";
@@ -430,6 +431,8 @@ function LotCard({
   // Spending money can knock your facilities down a tier.
   const facilityLoss =
     me && !short ? facilityFor(me.money).bonus - facilityFor(Math.max(0, me.money - price)).bonus : 0;
+  // The rating in its tier's metal, as on a draft card.
+  const rating = tierText(lot.player.rating);
   let action = "Claim";
   if (!signedIn) action = "Sign in to claim";
   else if (me && !plan) action = myPlayers.some((p) => p.id === lot.player.id) ? "On your team" : "Wouldn't help";
@@ -453,8 +456,10 @@ function LotCard({
         <div className="min-w-0">
           <p className="truncate text-sm font-bold text-white">{lot.player.name}</p>
           <p className="text-xs text-neutral-400">
-            <span className="font-mono font-bold text-neutral-200">{lot.player.rating}</span> ·{" "}
-            {lot.player.positions.join("/")}
+            <span className={`font-mono font-bold ${rating.className}`} style={rating.style}>
+              {lot.player.rating}
+            </span>{" "}
+            · {lot.player.positions.join("/")}
           </p>
         </div>
       </div>
