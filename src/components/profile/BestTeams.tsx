@@ -7,8 +7,6 @@ import Icon from "@/components/ui/Icon";
 import type { IconName } from "@/components/ui/iconPaths";
 import type { GameRecord } from "@/domain/gameRecord";
 import { franchiseMonth } from "@/domain/modes/franchise";
-import { splitTier } from "@/domain/progression/cosmeticTiers";
-import { COURTS } from "@/domain/progression/premiumCosmetics";
 import {
   bestFranchiseMonth,
   bestLineups,
@@ -118,14 +116,12 @@ export default function BestTeams({
   const touchX = useRef<number | null>(null);
   if (!current) return null;
   const go = (step: number) => setKey(tabs[(index + step + tabs.length) % tabs.length].key);
-  const id = splitTier(court).id;
-  const label = id ? COURTS[id]?.label : undefined;
   const lineup = lineups.find((l) => l.key === current.key);
 
   return (
     <section aria-labelledby="best-teams-h" className="flex flex-col gap-3">
       <h2 id="best-teams-h" className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">
-        Best teams {label && <span className="normal-case tracking-normal text-neutral-500">· {label}</span>}
+        Best teams
       </h2>
       <div className="flex items-center gap-2">
         {tabs.length > 1 && (

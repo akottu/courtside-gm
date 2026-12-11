@@ -9,6 +9,8 @@ function ordinal(n: number): string {
 import { pollWhileVisible } from "@/hooks/pollWhileVisible";
 import { PoolLabel } from "@/components/ui/TeamBadge";
 import { EVENT_ICONS } from "@/components/home/eventSymbols";
+import EventInfo, { prizeLine } from "@/components/home/EventInfo";
+import { DIFFICULTY_LABELS } from "@/domain/cpu/cpu";
 import Icon from "@/components/ui/Icon";
 import { btnOutline, btnWeekly } from "@/components/ui";
 import { useEffect, useMemo, useState } from "react";
@@ -119,11 +121,19 @@ export default function WeeklyChallenge({
   return (
     <section
       aria-labelledby="weekly-h"
-      className={`flex w-full min-w-0 flex-col gap-2.5 rounded-[18px] border border-sky-900/60 bg-[#08121a] p-5 text-left md:grid md:grid-rows-subgrid ${
+      className={`relative flex w-full min-w-0 flex-col gap-2.5 rounded-[18px] border border-sky-900/60 bg-[#08121a] p-5 text-left md:grid md:grid-rows-subgrid ${
         expanded ? "md:row-span-6" : "md:row-span-3"
       }`}
     >
-      <div className="flex flex-wrap-reverse items-start justify-between gap-x-3 gap-y-1 md:self-start">
+      <EventInfo title="the Weekly Challenge" color="#7dd3fc">
+        <li>One draft everyone plays all week: the same pool and the same CPU, stars only (80+).</li>
+        <li>The CPU is a {DIFFICULTY_LABELS.superstar}, the toughest in Standard. Sign in to play.</li>
+        <li>Try as often as you like. Your best try counts.</li>
+        <li>The board ranks by series result, then team power, then fewest tries.</li>
+        <li>A new challenge starts every Saturday at midnight Eastern.</li>
+        <li>When the week ends, the top five are paid: {prizeLine(REWARDS)}.</li>
+      </EventInfo>
+      <div className="flex flex-wrap-reverse items-start justify-between gap-x-3 gap-y-1 pr-7 md:self-start">
         <div className="min-w-0">
           <h2 id="weekly-h" className="text-xs font-bold uppercase tracking-[0.14em] text-sky-300">
             <Icon name={EVENT_ICONS.weekly} className="mr-1 text-sm" /> Weekly challenge
