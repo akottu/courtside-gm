@@ -1,6 +1,6 @@
 "use client";
 
-import { fetchUserGames } from "@/data/gameRecords";
+import { loadUserGames } from "@/data/gameHistory";
 import { fetchPublicProfile } from "@/data/profiles";
 import { supabase } from "@/data/supabase";
 import type { GameRecord } from "@/domain/gameRecord";
@@ -19,10 +19,7 @@ export interface MyGames {
 export function useMyGames(userId: string | null): AsyncState<MyGames | null> & { reload: () => void } {
   return useAsync(async () => {
     if (!supabase || !userId) return null;
-    const [games, profile] = await Promise.all([
-      fetchUserGames(supabase, userId),
-      fetchPublicProfile(supabase, userId),
-    ]);
+    const [games, profile] = await Promise.all([loadUserGames(supabase, userId), fetchPublicProfile(supabase, userId)]);
     if (!games.ok) throw new Error(games.error);
     return { games: games.games, gmTitle: profile?.gm_title ?? null, gmTitleReason: profile?.gm_title_reason ?? null };
   }, [userId]);

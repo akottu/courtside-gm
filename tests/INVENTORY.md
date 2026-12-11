@@ -6,7 +6,7 @@ Every action a player or the server can take, read from the code, and the tests 
 - **Tests** (generated): the test files that import the rule, reach the route and name the op, visit the page, or name the database function or table. Guard tests (`api/guards/`) cover every route's refusal of callers without credentials.
 - **Happy / Sad / Invalid** (written by people): `yes` when a test in the Tests column checks that path, `missing`, or `n/a: <reason>` when the path can't happen. **Notes** (written by people): anything a reader needs, e.g. “only reached through X”.
 
-**940 actions: 918 have all three paths, 22 are missing at least one, 0 are unreviewed.**
+**941 actions: 919 have all three paths, 22 are missing at least one, 0 are unreviewed.**
 
 ## API /api/account/admin
 
@@ -1105,6 +1105,7 @@ Every action a player or the server can take, read from the code, and the tests 
 |---|---|---|---|---|---|
 | `gameRecord.ts buildGameRecord` | [unit/savedGame/buildGameRecord.test.ts](unit/savedGame/buildGameRecord.test.ts), [unit/savedGame/rebuild.test.ts](unit/savedGame/rebuild.test.ts), [unit/savedGame/versionsRoundTrip.test.ts](unit/savedGame/versionsRoundTrip.test.ts) | yes | yes | n/a: rosters, history and series come from the engine | buildGameRecord.test: fields, both rosters, chemistry in final ratings, challenge_week only when given; sad = loss written winner-first, no recap -> nulls, two-decimal rounding. |
 | `gameRecord.ts formatSeriesResult` | [unit/savedGame/formatSeriesResult.test.ts](unit/savedGame/formatSeriesResult.test.ts) | yes | yes | n/a: SeriesResult is built by the simulation | Helper of buildGameRecord; could stop being exported. |
+| `gameRecord.ts mergeNewerGames` | [unit/savedGame/mergeNewerGames.test.ts](unit/savedGame/mergeNewerGames.test.ts) | yes | yes | yes | mergeNewerGames.test.ts: new games in front; a fresh copy wins; sad: past the limit, nothing new; invalid: a negative limit |
 | `gameRecord.ts serializeDraftHistory` | [unit/savedGame/serializeDraftHistory.test.ts](unit/savedGame/serializeDraftHistory.test.ts) | yes | n/a: field-by-field copy, nothing treated specially | n/a: takes the draft engine's own state, never player input | serializeDraftHistory.test (direct); saveDraftHistory.test covers the historyOf wrapper on a played draft. |
 | `gameRecord.ts serializeRoster` | [unit/savedGame/serializeRoster.test.ts](unit/savedGame/serializeRoster.test.ts) | yes | yes | n/a: takes the draft engine's own state, never player input | Sad = empty slots skipped, no team -> null. Helper of buildGameRecord; could stop being exported. |
 | `gameRecord.ts serializeSeriesLog` | [unit/savedGame/serializeSeriesLog.test.ts](unit/savedGame/serializeSeriesLog.test.ts) | yes | n/a: field-by-field copy, nothing treated specially | n/a: SeriesResult is built by the simulation | Helper of buildGameRecord; could stop being exported. |

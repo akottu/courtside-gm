@@ -59,7 +59,9 @@ export function useNotifications() {
       return;
     }
     void refresh();
-    const stopPolling = pollWhileVisible(() => void refresh(), 60_000);
+    // Live updates (below) bring new notifications; this slow check is only the fallback, since
+    // each one runs on Vercel (4 hours of CPU a month on the free plan).
+    const stopPolling = pollWhileVisible(() => void refresh(), 5 * 60_000);
 
     // Realtime: listen for new notifications
     let channel: RealtimeChannel | null = null;

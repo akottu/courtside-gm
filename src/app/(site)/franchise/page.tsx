@@ -123,7 +123,8 @@ export default function FranchisePage() {
   useEffect(() => {
     if (loading) return;
     void load();
-    return pollWhileVisible(() => void load(), 30_000);
+    // Every refresh runs on Vercel (and tidies the board), so not too often; claims reload at once.
+    return pollWhileVisible(() => void load(), 2 * 60_000);
   }, [loading, load]);
 
   useEffect(() => {

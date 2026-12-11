@@ -1,6 +1,7 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { fetchUserGames } from "@/data/gameRecords";
+import type { GameRecord } from "@/domain/gameRecord";
 import { evaluateAchievements } from "@/domain/progression/achievements";
 import { buildStyle, parseStyle } from "@/domain/progression/cosmetics";
 import { isPoolTierUnlocked, POOL_CONDITIONS, poolDisplayInfo } from "@/domain/progression/poolUnlocks";
@@ -15,8 +16,14 @@ import { modeStatusFor } from "./modeUnlocks";
  * what it has earned from its games, then buys and wears what it picked.
  * Returns a line for the tick's log, or null when it did nothing.
  */
-export async function botShop(db: SupabaseClient, bot: Bot, visit: number): Promise<string | null> {
-  const games = await fetchUserGames(db, bot.id);
+export async function botShop(
+  db: SupabaseClient,
+  bot: Bot,
+  visit: number,
+  /** The bot's games, when the errand already has them: an errand buying twice downloads them once. */
+  known?: GameRecord[],
+): Promise<string | null> {
+  const games = known ? { ok: true as const, games: known } : await fetchUserGames(db, bot.id);
   if (!games.ok) throw new Error(`games: ${games.error}`);
   await syncPoolUnlocks(db, bot.id);
   const [{ data: profile, error }, { count: wins }] = await Promise.all([

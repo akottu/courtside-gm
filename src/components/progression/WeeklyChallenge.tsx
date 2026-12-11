@@ -28,7 +28,7 @@ import { readCached, useIsoLayoutEffect, writeCached } from "@/hooks/useCachedSt
 import { useHomeNow, useHomeSeed } from "@/components/home/HomeSeed";
 
 // Standings are live: everyone can see where they stand and keep trying.
-const REFRESH_MS = 60_000;
+const REFRESH_MS = 5 * 60_000;
 
 type Tab = "this" | "last";
 
