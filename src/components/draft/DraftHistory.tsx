@@ -4,6 +4,7 @@ import Icon, { IconText } from "@/components/ui/Icon";
 import { useState } from "react";
 import type { DraftState, HistoryEntry } from "@/domain/draft/draft";
 import TierRating from "@/components/ui/TierRating";
+import { playerLine } from "@/domain/types";
 
 interface DraftHistoryProps {
   history: HistoryEntry[];
@@ -185,7 +186,14 @@ export default function DraftHistory({
                   ) : (
                     <TierRating rating={entry.player.rating} className="text-center font-mono text-sm font-bold" />
                   )}
-                  <span className="truncate text-sm font-medium text-neutral-100">{entry.player.name}</span>
+                  <span className="min-w-0 leading-tight">
+                    <span className="block truncate text-sm font-medium text-neutral-100">{entry.player.name}</span>
+                    <span className="block truncate text-2xs text-neutral-500">
+                      {packages?.[entry.player.id]
+                        ? packages[entry.player.id].map(playerLine).join(" + ")
+                        : playerLine(entry.player)}
+                    </span>
+                  </span>
                   <span className="flex justify-center">
                     {entry.autoAwarded || (picks && entry.winner !== "user") ? (
                       <span className="text-xs text-neutral-600">–</span>

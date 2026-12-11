@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Icon, { IconText } from "@/components/ui/Icon";
 import TierRating from "@/components/ui/TierRating";
+import { playerLine } from "@/domain/types";
 import type { GroupHistoryEntry, GroupState } from "@/domain/pvp/groupDraft";
 import { teamSeats } from "@/domain/pvp/tagTeam";
 
@@ -71,7 +72,10 @@ export default function GroupDraftHistory({ state, me }: { state: GroupState; me
                     {h.round}
                   </span>
                   <TierRating rating={h.player.rating} className="text-center font-mono text-sm font-bold" />
-                  <span className="truncate text-sm font-medium text-neutral-100">{h.player.name}</span>
+                  <span className="min-w-0 leading-tight">
+                    <span className="block truncate text-sm font-medium text-neutral-100">{h.player.name}</span>
+                    <span className="block truncate text-2xs text-neutral-500">{playerLine(h.player)}</span>
+                  </span>
                   <span className="text-center font-mono text-xs text-neutral-300">
                     {h.how === "free" || !mine ? "–" : mine.passed ? "pass" : `$${mine.amount}`}
                   </span>
