@@ -2564,11 +2564,13 @@ add(
 // AVATAR_JERSEYS) unlocks them; the others are just the achievement.
 const JERSEY_COUNTS = new Map<number, number>();
 for (const j of AVATAR_JERSEYS) JERSEY_COUNTS.set(j.player.id, (JERSEY_COUNTS.get(j.player.id) ?? 0) + 1);
+const LOCKER_PLAYER = new Map(AVATAR_JERSEYS.map((j) => [j.player.id, j.player]));
 const LEGEND_PLAYERS = [
   ...AVATAR_PLAYERS,
   ...Array.from(JERSEY_COUNTS.keys())
     .filter((id) => !AVATAR_PLAYERS.some((p) => p.id === id))
-    .map((id) => PLAYERS.get(id)!),
+    // A locker player who is only in the pools (Joakim Noah) isn't in players.json.
+    .map((id) => PLAYERS.get(id) ?? LOCKER_PLAYER.get(id)!),
 ];
 for (const p of LEGEND_PLAYERS) {
   const jerseys = JERSEY_COUNTS.get(p.id) ?? 0;

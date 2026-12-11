@@ -1,7 +1,7 @@
 import playersData from "@/content/players.json";
 import type { Player } from "@/domain/types";
 import { isTeam, type JerseyVariant } from "./jerseyCatalog";
-import { JERSEYS } from "./jerseyIndex.generated";
+import { JERSEYS, JERSEY_PLAYERS } from "./jerseyIndex.generated";
 
 /**
  * Profile pictures can be a legend's jersey instead of a photo. The choice is
@@ -34,7 +34,8 @@ export const AVATAR_PLAYERS: Player[] = PLAYERS.filter(
     ((p as Player & { categories?: string[] }).categories!.some((c) => c !== "modern-day") || p.rating >= 90),
 ).sort((a, b) => b.rating - a.rating || a.name.localeCompare(b.name));
 
-const byId = new Map(PLAYERS.map((p) => [p.id, p]));
+/** players.json, plus the locker's players who are only in the pools (Joakim Noah, Chronos…). */
+const byId = new Map([...PLAYERS, ...JERSEY_PLAYERS].map((p) => [p.id, p]));
 
 const firstTeam = (team: string) => team.split("/")[0].trim();
 
