@@ -111,6 +111,8 @@ test("the profile's Shop tab opens the Shop on Style (tabs Style, Pools, Modes),
     await jp.page.locator("main").getByRole("link", { name: "Shop", exact: true }).click();
     await jp.page.waitForURL((u) => u.pathname === "/shop" && u.searchParams.get("tab") === "style");
     const tabs = jp.page.getByRole("tablist", { name: "Shop" }).getByRole("tab");
+    // The tabs show once the player's shop has loaded: wait for them before reading.
+    await tabs.first().waitFor();
     assert.deepEqual(await tabs.allInnerTexts(), ["Style", "Pools", "Modes"]);
     assert.equal(await jp.page.getByRole("tab", { name: "Style" }).getAttribute("aria-selected"), "true");
     await jp.page.locator("main").getByRole("link", { name: "Profile", exact: true }).click();
