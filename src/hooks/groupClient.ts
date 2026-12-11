@@ -515,7 +515,7 @@ export function useMyGroups(userId: string | null, { activeOnly = false }: { act
       return;
     }
     void refresh();
-    return pollWhileVisible(() => void refresh(), 30_000);
+    return pollWhileVisible(() => void refresh(), 2 * 60_000);
   }, [userId, refresh]);
 
   return { groups, refresh };

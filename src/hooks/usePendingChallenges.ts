@@ -41,7 +41,7 @@ export function usePendingChallenges() {
 
   useEffect(() => {
     void refresh();
-    return pollWhileVisible(() => void refresh(), 30_000);
+    return pollWhileVisible(() => void refresh(), 2 * 60_000);
   }, [refresh]);
 
   return { challenges, refresh };

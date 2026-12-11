@@ -205,3 +205,24 @@ export function buildGameRecord(params: {
     recap_source: recapText ? recapSource : null,
   };
 }
+
+/** How long a cached game history is trusted before it's downloaded whole again. */
+export const GAME_CACHE_FULL_REFRESH_MS = 7 * 24 * 3600_000;
+
+/**
+ * A cached game history with the games played since it was saved: newest
+ * first, each game once (a fresh copy wins over the cached one), at most
+ * `limit` games.
+ */
+export function mergeNewerGames<G extends { id: string; played_at: string }>(
+  fresh: readonly G[],
+  cached: readonly G[],
+  limit: number,
+): G[] {
+  const byId = new Map<string, G>();
+  for (const g of cached) byId.set(g.id, g);
+  for (const g of fresh) byId.set(g.id, g);
+  return Array.from(byId.values())
+    .sort((a, b) => (a.played_at < b.played_at ? 1 : a.played_at > b.played_at ? -1 : 0))
+    .slice(0, Math.max(0, limit));
+}

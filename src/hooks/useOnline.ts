@@ -123,7 +123,7 @@ export function useOpenGames() {
 
   useEffect(() => {
     void load();
-    return pollWhileVisible(() => void load(), 15_000);
+    return pollWhileVisible(() => void load(), 60_000);
   }, [load]);
 
   async function join(g: OpenGame) {
@@ -169,7 +169,7 @@ export function useOnlineLobby(mode: GroupLobbyMode) {
   useEffect(() => {
     setLobby(null);
     void load();
-    return pollWhileVisible(() => void load(), 15_000);
+    return pollWhileVisible(() => void load(), 60_000);
   }, [load]);
 
   async function join() {

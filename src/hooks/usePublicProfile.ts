@@ -1,6 +1,6 @@
 "use client";
 
-import { fetchUserGames } from "@/data/gameRecords";
+import { loadUserGames } from "@/data/gameHistory";
 import {
   fetchModeRatings,
   fetchPublicProfile,
@@ -24,7 +24,7 @@ export function usePublicProfile(userId: string): AsyncState<PublicProfileData |
     if (!supabase) return null;
     const profile = await fetchPublicProfile(supabase, userId);
     if (!profile) return null;
-    const [games, ratings] = await Promise.all([fetchUserGames(supabase, userId), fetchModeRatings(supabase, userId)]);
+    const [games, ratings] = await Promise.all([loadUserGames(supabase, userId), fetchModeRatings(supabase, userId)]);
     if (!games.ok) throw new Error(games.error);
     return { profile, games: games.games, ratings };
   }, [userId]);

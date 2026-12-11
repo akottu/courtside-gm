@@ -12,6 +12,7 @@ import { BOT_MODES, botPlayModeWeek, playAndSaveBotGame, type BotMode } from "./
 import { keepEarnedModes, keepPlayedModes, modeStatusFor } from "./modeUnlocks";
 import { openModeFor } from "@/domain/progression/modeUnlocks";
 import { botShop } from "./botWardrobe";
+import { fetchUserGames } from "@/data/gameRecords";
 import { payRatingHour } from "./ratingPay";
 import { backpayBots } from "./botBackpay";
 import { rateOldGames, rateOldGauntletRounds } from "./cpuRating";
@@ -57,8 +58,17 @@ const BACKPAY_BUDGET_MS = 25_000;
 /** A pass stops starting games after this long, to finish inside the route's minute. */
 const PASS_BUDGET_MS = 40_000;
 
-/** Shopping errands a day across the AI GMs (at most one bot per 10-minute pass). */
-const BOT_ERRANDS_PER_DAY = 70;
+/**
+ * Shopping errands a day across the AI GMs: about one per bot. Each errand
+ * downloads the bot's whole game history (for its achievements), so they're
+ * kept few to stay inside Supabase's 5 GB a month; an errand can buy up to
+ * BOT_BUYS_PER_ERRAND things instead.
+ */
+const BOT_ERRANDS_PER_DAY = 14;
+/** Scheduled passes a day (every 20 minutes), for the chance of an errand on each. */
+const SCHEDULED_PASSES_PER_DAY = 72;
+/** Purchases one errand can make, while the bot stays rich (BOT_RICH). */
+const BOT_BUYS_PER_ERRAND = 3;
 /** The chance an online bot plays a Perfect Team puzzle on a scheduled pass (every 20 minutes). */
 const BOT_PUZZLE_CHANCE = 0.5;
 /** A bot with this many coins after a purchase goes for a second one. */
@@ -311,18 +321,21 @@ export async function runBotTick(
 
   // 8b. Shopping: on each scheduled pass (every 20 minutes) one bot, often an
   //     online one, may run an errand: buy and wear what it has earned (jerseys,
-  //     name colors, rings, titles, pools, modes). A bot with coins to spare runs
-  //     two. About BOT_ERRANDS_PER_DAY a day across the bots.
+  //     name colors, rings, titles, pools, modes). A bot with coins to spare buys
+  //     more, up to BOT_BUYS_PER_ERRAND. About BOT_ERRANDS_PER_DAY a day across the bots.
   if (opts.schedule) {
     const slot = Math.floor(clock.minutes / 10);
-    if (botRoll("errand", clock.day, slot) < BOT_ERRANDS_PER_DAY / 144) {
+    if (botRoll("errand", clock.day, slot) < BOT_ERRANDS_PER_DAY / SCHEDULED_PASSES_PER_DAY) {
       const bot = botForSlot(clock.day, `errand-${slot}`, online);
       await step(`${bot.name} shopping`, async () => {
-        for (let k = 0; k < 2 && Date.now() - began < PASS_BUDGET_MS; k++) {
-          const did = await botShop(db, bot, slot * 2 + k + Number(clock.day.replace(/-/g, "")) * 1000);
+        // Its history once for the whole errand (achievements don't change between purchases).
+        const games = await fetchUserGames(db, bot.id);
+        if (!games.ok) throw new Error(`games: ${games.error}`);
+        for (let k = 0; k < BOT_BUYS_PER_ERRAND && Date.now() - began < PASS_BUDGET_MS; k++) {
+          const did = await botShop(db, bot, slot * 2 + k + Number(clock.day.replace(/-/g, "")) * 1000, games.games);
           if (!did) break;
           log.push(did);
-          if (!did.includes("bought") || k > 0) break;
+          if (!did.includes("bought")) break;
           const { data: p } = await db.from("profiles").select("coins").eq("id", bot.id).single();
           if (Number(p?.coins ?? 0) < BOT_RICH) break;
         }

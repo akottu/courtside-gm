@@ -18,7 +18,7 @@ import { useAuth } from "./AuthContext";
 export type { ModeWeekRow };
 
 /** Standings refresh this often while the week is open. */
-const REFRESH_MS = 60_000;
+const REFRESH_MS = 5 * 60_000;
 
 /**
  * The home card's state: this week and last, today's pool, the board of the
