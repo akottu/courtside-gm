@@ -26,21 +26,20 @@ const FRANCHISE = "franchise";
 const SWIPE = 50;
 /** The chips before Franchise: Standard, then the daily and weekly ones. */
 const LEADING = new Set(["standard", "daily", "weekly", "mode-week"]);
-/** Mode of the Week's red, as on its home card (text-red-300). */
-const MODE_WEEK_COLOR = "#fca5a5";
-
 /**
- * A chip's icon and color: each mode's own (modeInfo, as on Play and New game);
- * the Daily Draft and Weekly Challenge their calendars; the Mode of the Week
- * that week's mode in red; Franchise its castle in pink.
+ * A chip's icon and color: each mode's own (modeInfo, as on Play and New game),
+ * and the Daily Draft, Weekly Challenge, Mode of the Week and Franchise of the
+ * Month each their own symbol in their home card's color.
  */
-function iconOf(key: string, lineup: BestLineup | undefined): { icon: IconName; color: string } {
-  const standard = modeInfo("standard").color;
-  if (key === FRANCHISE) return { icon: "castle", color: FRANCHISE_PINK };
-  if (key === "daily") return { icon: "calendar_today", color: standard };
-  if (key === "weekly") return { icon: "date_range", color: standard };
-  if (key === "mode-week")
-    return { icon: modeInfo(lineup ? modeIdOf(lineup.game) : null).icon, color: MODE_WEEK_COLOR };
+const EVENTS: Record<string, { icon: IconName; color: string }> = {
+  daily: { icon: "sunny", color: "#6ee7b7" }, // emerald-300, the Daily Draft card's
+  weekly: { icon: "award_star", color: "#7dd3fc" }, // sky-300, the Weekly Challenge card's
+  "mode-week": { icon: "event_repeat", color: "#fca5a5" }, // red-300, the Mode of the Week card's
+  [FRANCHISE]: { icon: "castle", color: FRANCHISE_PINK },
+};
+
+function iconOf(key: string): { icon: IconName; color: string } {
+  if (EVENTS[key]) return EVENTS[key];
   const m = modeInfo(key);
   return { icon: m.icon, color: m.color };
 }
@@ -52,7 +51,7 @@ function GameSlide({ court, initials, lineup }: { court: string | undefined; ini
   return (
     <div className="flex flex-col gap-3">
       <LineupHeader
-        {...iconOf(lineup.key, lineup)}
+        {...iconOf(lineup.key)}
         label={lineup.label}
         sub={lineup.sub}
         rating={Number(g.user_avg_rating)}
@@ -95,14 +94,11 @@ export default function BestTeams({
     const all = lineups.map(({ key, label }) => ({
       key,
       label,
-      ...iconOf(
-        key,
-        lineups.find((l) => l.key === key),
-      ),
+      ...iconOf(key),
     }));
     if (franchise) {
       const at = all.findIndex((t) => !LEADING.has(t.key));
-      all.splice(at < 0 ? all.length : at, 0, { key: FRANCHISE, label: "Franchise", ...iconOf(FRANCHISE, undefined) });
+      all.splice(at < 0 ? all.length : at, 0, { key: FRANCHISE, label: "Franchise", ...iconOf(FRANCHISE) });
     }
     return all;
   }, [lineups, franchise]);
