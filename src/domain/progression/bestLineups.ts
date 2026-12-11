@@ -10,10 +10,12 @@ import { currentModeWeek, easternDay, modeWeekDay } from "./modeOfTheWeek";
 
 /**
  * A GM's best teams on their profile: the highest-rated lineup they've drafted
- * against the CPU in Standard, the Daily Draft, the Weekly Challenge and the Mode
- * of the Week, and in each other mode they've played. Highest rated, won or lost (the
- * card says which). Franchise of the Month is added beside these from its own
- * tables (bestFranchiseMonth).
+ * in each mode they've played, against the CPU or another GM (a head-to-head
+ * game counts in the mode its match was played in), and against the CPU in the
+ * Daily Draft, the Weekly Challenge and the Mode of the Week. Highest rated, won
+ * or lost (the card says which). Franchise of the Month is added beside these
+ * from its own tables (bestFranchiseMonth). Group drafts aren't saved as games,
+ * so they aren't here.
  */
 export interface BestLineup {
   /** "daily", "weekly", "mode-week", or the mode's id ("standard", "full-gm"…). */
@@ -24,8 +26,15 @@ export interface BestLineup {
   game: GameRecord;
 }
 
-/** games.mode as a mode id: "cpu" (and rows from before modes) is Standard. */
-export const modeIdOf = (g: Pick<GameRecord, "mode">): string => (!g.mode || g.mode === "cpu" ? "standard" : g.mode);
+/**
+ * The mode a game was played in: games.mode, where "cpu" (and rows from before
+ * modes) is Standard, and a head-to-head game is its match's mode (match_mode;
+ * Standard on an old row no match was found for).
+ */
+export const modeIdOf = (g: Pick<GameRecord, "mode" | "match_mode">): string => {
+  if (isHeadToHead(g)) return g.match_mode ?? "standard";
+  return !g.mode || g.mode === "cpu" ? "standard" : g.mode;
+};
 
 /** A game on its week's Mode of the Week draft: that week's mode, on that day's pool. */
 export function isModeOfTheWeekGame(g: Pick<GameRecord, "mode" | "category" | "played_at">): boolean {
@@ -45,15 +54,19 @@ function best(games: GameRecord[]): GameRecord | null {
 }
 
 export function bestLineups(games: readonly GameRecord[]): BestLineup[] {
-  const cpu = games.filter((g) => !isHeadToHead(g) && (g.user_roster ?? []).length > 0);
+  // Head-to-head games count in their mode's slide once their mode is known (kept in
+  // the games' newest-first order, which best() relies on for ties).
+  const drafted = games.filter((g) => (g.user_roster ?? []).length > 0 && (!isHeadToHead(g) || g.match_mode));
+  const cpu = drafted.filter((g) => !isHeadToHead(g));
   const out: BestLineup[] = [];
   const add = (key: string, label: string, pick: GameRecord[], sub: (g: GameRecord) => string) => {
     const g = best(pick);
     if (g) out.push({ key, label, sub: sub(g), game: g });
   };
-  const where = (g: GameRecord) => `${categoryName(g.category)} · ${dayOf(g.played_at)}`;
+  const where = (g: GameRecord) =>
+    `${categoryName(g.category)} · ${dayOf(g.played_at)}${isHeadToHead(g) ? ` · vs ${g.opponent_name ?? "a GM"}` : ""}`;
   const modeName = (id: string) => MODE_CATALOG.find((m) => m.id === id)?.name ?? id;
-  const inMode = (id: string) => cpu.filter((g) => !g.challenge_week && modeIdOf(g) === id);
+  const inMode = (id: string) => drafted.filter((g) => !g.challenge_week && modeIdOf(g) === id);
   // Standard first, then the daily and weekly ones, then every other mode in the catalog's order.
   add("standard", "Standard", inMode("standard"), where);
   add(

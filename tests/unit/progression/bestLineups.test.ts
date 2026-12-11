@@ -52,6 +52,19 @@ test("a game in its week's mode on that day's pool is the Mode of the Week", () 
   assert.equal(isModeOfTheWeekGame({ ...g, category: "no-such-pool" }), false);
 });
 
+test("a head-to-head game counts in its match's mode, against the CPU games there, and says who it was against", () => {
+  const h2hBt = row("h2h-bt", 92, { mode: "pvp_async", match_mode: "blacktop", opponent_name: "Akash" });
+  const cpuBt = row("cpu-bt", 85, { mode: "blacktop" });
+  const h2hStd = row("h2h-std", 80, { mode: "pvp_live", match_mode: "standard", opponent_name: "Ruda" });
+  const lineups = bestLineups([h2hBt, cpuBt, h2hStd]);
+  assert.deepEqual(
+    lineups.map((l) => `${l.key}:${l.game.id}`),
+    ["standard:h2h-std", "blacktop:h2h-bt"],
+  );
+  assert.match(lineups[1].sub, / · vs Akash$/);
+  assert.equal(modeIdOf(h2hBt), "blacktop");
+});
+
 test("a lineup's seats: labels without 'Start', prices, and the out-of-position penalty it was saved with", () => {
   const ids = PLAYERS.slice(0, 5).map((p) => p.id);
   const g = row("s", 80, {
@@ -134,9 +147,21 @@ test("the result line: Won or Lost and the series score; a one-game mode is just
 
 // ── Sad ──────────────────────────────────────────────────────────────
 
-test("head-to-head games and empty rosters aren't anyone's best team; no games, no teams", () => {
+test("a head-to-head game whose mode isn't known, and an empty roster, aren't anyone's best team; no games, no teams", () => {
   assert.deepEqual(keys([row("pvp", 99, { mode: "pvp_async" }), row("empty", 99, { user_roster: [] })]), []);
   assert.deepEqual(bestLineups([]), []);
+});
+
+test("a head-to-head game is never the Daily Draft, Weekly Challenge or Mode of the Week, even on that day's pool", () => {
+  const at = new Date(AT);
+  const week = currentModeWeek(at);
+  const motwPool = modeWeekDay(week, easternDay(at)).pool;
+  const games = [
+    row("h2h-daily", 99, { mode: "pvp_async", match_mode: "standard", category: dailyTheme(at).theme.id }),
+    row("h2h-motw", 99, { mode: "pvp_async", match_mode: week.mode, category: motwPool }),
+  ];
+  const got = keys(games);
+  assert.ok(!got.some((k) => k.startsWith("daily:") || k.startsWith("weekly:") || k.startsWith("mode-week:")));
 });
 
 test("a GM who hasn't finished a month shows this month's team so far; none with no players", () => {
