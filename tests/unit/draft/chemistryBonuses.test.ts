@@ -30,6 +30,16 @@ test("two separate pairs each earn their own +2", () => {
   assert.deepEqual(chemistryBonuses(roster), [2, 2, 2, 2, 0]);
 });
 
+test("a Franchise head coach counts as one more teammate: two Lakers and a Lakers coach get +3 each", () => {
+  const roster = namedRoster("Magic Johnson", "Kobe Bryant", "Kevin Durant", "Kevin Garnett", "Hakeem Olajuwon");
+  assert.deepEqual(chemistryBonuses(roster, undefined, "Lakers"), [3, 3, 0, 0, 0]);
+});
+
+test("one player and a coach from his team make a pair: +2", () => {
+  const roster = namedRoster("Magic Johnson", "Kevin Durant", "Kevin Garnett", "Hakeem Olajuwon", "Scottie Pippen");
+  assert.deepEqual(chemistryBonuses(roster, undefined, "Lakers"), [2, 0, 0, 0, 0]);
+});
+
 test("same-country players get +2 each in the International pool", () => {
   // Parker (Spurs) and Gobert (Jazz) are both French; the others are from three other countries.
   const roster = namedRoster("Tony Parker", "Steve Nash", "Giannis Antetokounmpo", "Dirk Nowitzki", "Rudy Gobert");
@@ -63,6 +73,11 @@ test("a pair who are both teammates and countrymen get +2, not +4", () => {
 
 // ── Sad ──────────────────────────────────────────────────────────────
 
+test("a coach from a team none of the players came from changes nothing", () => {
+  const roster = namedRoster("Magic Johnson", "Kobe Bryant", "Kevin Durant", "Kevin Garnett", "Hakeem Olajuwon");
+  assert.deepEqual(chemistryBonuses(roster, undefined, "Knicks"), chemistryBonuses(roster));
+});
+
 test("players from five different franchises have no chemistry", () => {
   assert.deepEqual(chemistryBonuses(namedRoster(...NO_CHEM)), [0, 0, 0, 0, 0]);
 });
@@ -93,6 +108,11 @@ test("a single-franchise pool (Lakers Legends) turns chemistry off for a full La
 });
 
 // ── Invalid input ────────────────────────────────────────────────────
+
+test("a coach's team doesn't turn chemistry back on in a single-franchise pool", () => {
+  const roster = namedRoster("Magic Johnson", "Kobe Bryant", "Elgin Baylor", "Anthony Davis", "Kareem Abdul-Jabbar");
+  assert.deepEqual(chemistryBonuses(roster, "lakers-legends", "Lakers"), [0, 0, 0, 0, 0]);
+});
 
 test("empty slots never get a bonus, and an all-empty roster gets none at all", () => {
   assert.deepEqual(

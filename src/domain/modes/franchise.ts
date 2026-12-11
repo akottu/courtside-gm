@@ -268,9 +268,9 @@ export function franchiseSeats(players: Player[], month?: string, coach: Coach |
   return coachSeats(seatGm(full), coach);
 }
 
-/** A roster's Full GM strength on its own, empty spots played by fillers, lifted by its coach. */
+/** A roster's Full GM strength on its own, empty spots played by fillers, lifted by its coach (and his team's chemistry). */
 export function rosterScore(players: Player[], month?: string, coach: Coach | null = null): number {
-  return Math.round(gmTeamStrength(franchiseSeats(players, month, coach)) * 10) / 10;
+  return Math.round(gmTeamStrength(franchiseSeats(players, month, coach), undefined, coach?.team) * 10) / 10;
 }
 
 /** A team's score: its roster (and coach) plus the facilities its unspent money builds. */

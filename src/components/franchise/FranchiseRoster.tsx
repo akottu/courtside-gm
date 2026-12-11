@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import PlayerCard from "@/components/draft/PlayerCard";
 import { designateStars, GM_POSITIONS, gmImpact, gmPenalty, seatGm } from "@/domain/modes/fullGm";
+import { chemistryBonuses } from "@/domain/draft/chemistry";
+import AdjustmentGap from "./AdjustmentGap";
 import { coachById, liftedSeats, type FranchiseCoachView } from "@/domain/modes/franchiseCoach";
 import FranchiseCoachRow from "./FranchiseCoachRow";
 import { fillerRating, type FranchisePlayerView } from "@/domain/modes/franchise";
@@ -49,6 +51,10 @@ export default function FranchiseRoster({
   const stars = designateStars(seated);
   const hired = coachById(coach?.id);
   const lifted = new Set(hired ? liftedSeats(hired.style, seated) : []);
+  // Chemistry as the score counts it: his coach counts as one more teammate of the players from his team.
+  const chem = chemistryBonuses(seated, undefined, hired?.team);
+  // The home card's starters leave out the position-penalty and chemistry columns.
+  const adjustments = !startersOnly;
   const cost = new Map(paid.map((p) => [p.id, p.paid ?? 0]));
   // Each spot's weight in the power, as on a Full GM result: the Star ×2, Co-Stars ×1.5.
   const impactNote = (i: number): { text: string; tone: "star" | "costar" | "plain" | "dim" } => {
@@ -71,14 +77,21 @@ export default function FranchiseRoster({
             positionLabel={GM_POSITIONS[i]}
             penalty={gmPenalty(e.player.positions, i)}
             note={impactNote(i)}
+            chemistryBonus={chem[i]}
+            adjustments={adjustments}
             size="row"
           />
         ) : (
-          <div className="flex h-full min-h-[52px] items-center gap-2 rounded-xl border-2 border-dashed border-neutral-800 px-3 text-xs">
-            <span className="w-8 shrink-0 font-mono font-bold text-neutral-600">{GM_POSITIONS[i]}</span>
+          <div className="flex h-full min-h-[48px] items-center gap-1.5 rounded-xl border-2 border-dashed border-neutral-800 px-1.5 text-xs">
+            <span className="w-6 shrink-0 text-center text-3xs font-bold text-neutral-600">{GM_POSITIONS[i]}</span>
             <span className="min-w-0 flex-1 truncate italic text-neutral-600">Open · minimum contract</span>
             <span className="font-mono text-2xs text-neutral-600">×{+gmImpact(i, stars).multiplier.toFixed(2)}</span>
-            <span className="font-mono text-sm font-bold text-neutral-600">{fillerRating(month)}</span>
+            <span className="flex shrink-0 items-center gap-1 sm:gap-2.5">
+              <span className="w-7 text-right text-[13px] font-extrabold text-neutral-600 sm:w-8 sm:text-sm">
+                {fillerRating(month)}
+              </span>
+              {adjustments && <AdjustmentGap />}
+            </span>
           </div>
         )}
       </li>
@@ -91,7 +104,7 @@ export default function FranchiseRoster({
       STARTERS,
       0,
       <li key="coach" className="min-w-0">
-        <FranchiseCoachRow coach={coach} empty={coachEmpty} />
+        <FranchiseCoachRow coach={coach} empty={coachEmpty} columns={adjustments} />
       </li>,
     );
   // Two columns on wide screens: starters, coach and 6th man (seven rows each with a coach), then the rest.
