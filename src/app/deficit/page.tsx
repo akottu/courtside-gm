@@ -26,6 +26,9 @@ import CenteredMessage from "@/components/ui/CenteredMessage";
 const FULL_BUDGET = 25;
 const DEFAULT_DIFFICULTY: CpuDifficulty = "starter";
 
+/** Saved at every step, so a refresh picks the game up where it was (src/data/activeGame). */
+const GAME = { mode: "deficit", label: "Deficit" };
+
 export default function DeficitPage() {
   return (
     <Suspense fallback={<PageSkeleton />}>
@@ -44,7 +47,7 @@ function DeficitInner() {
   const modeWeek = useModeWeekRun("deficit");
   const week = modeWeek?.week ?? null;
   const DIFFICULTY = week?.cpu ?? parseDifficulty(params.get("diff"), DEFAULT_DIFFICULTY);
-  const { draft, setDraft, bid, pass, place } = useModeDraft(null);
+  const { draft, setDraft, bid, pass, place, resume } = useModeDraft(null, undefined, GAME);
   const origin = useGameOrigin();
   // Each side's starting money: a coin flip picks who starts short.
   const budgets = useRef({ user: FULL_BUDGET, cpu: FULL_BUDGET });
@@ -56,6 +59,11 @@ function DeficitInner() {
   useEffect(() => {
     if (initRef.current) return;
     initRef.current = true;
+    const saved = resume();
+    if (saved) {
+      setDraft(saved.draft);
+      return;
+    }
     seedBrowserGame(week?.seed ?? `deficit-${Date.now()}`);
     const requested = week?.pool ?? params.get("category");
     const poolId = requested && isValidPoolId(requested) ? requested : pickRandomPool();
@@ -72,7 +80,7 @@ function DeficitInner() {
         mode: "deficit",
       }),
     );
-  }, [week, setDraft, params, DIFFICULTY]);
+  }, [week, setDraft, params, DIFFICULTY, resume]);
 
   const done = draft?.phase === "done";
   const series = useMemo(

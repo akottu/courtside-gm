@@ -25,6 +25,9 @@ import { startPickAuction } from "@/domain/modes/pickAuction";
 
 const DEFAULT_DIFFICULTY: CpuDifficulty = "starter";
 
+/** Saved at every step, so a refresh picks the game up where it was (src/data/activeGame). */
+const GAME = { mode: "pick-auction", label: "Pick Auction" };
+
 export default function PickAuctionPage() {
   return (
     <Suspense fallback={<PageSkeleton />}>
@@ -47,7 +50,7 @@ function PickAuctionInner() {
   const modeWeek = useModeWeekRun("pick-auction");
   const week = modeWeek?.week ?? null;
   const DIFFICULTY = week?.cpu ?? parseDifficulty(params.get("diff"), DEFAULT_DIFFICULTY);
-  const { draft, setDraft, bid, pass, place, nominate } = useModeDraft(null);
+  const { draft, setDraft, bid, pass, place, nominate, resume } = useModeDraft(null, undefined, GAME);
   const origin = useGameOrigin();
   const initRef = useRef(false);
 
@@ -55,6 +58,11 @@ function PickAuctionInner() {
   useEffect(() => {
     if (initRef.current) return;
     initRef.current = true;
+    const saved = resume();
+    if (saved) {
+      setDraft(saved.draft);
+      return;
+    }
     seedBrowserGame(week?.seed ?? `pick-auction-${Date.now()}`);
     const requested = week?.pool ?? params.get("category");
     const poolId = requested && isValidPoolId(requested) ? requested : pickRandomPool();
@@ -65,7 +73,7 @@ function PickAuctionInner() {
         random("pick-edge") < 0.5 ? "user" : "cpu",
       ),
     );
-  }, [week, setDraft, params, DIFFICULTY]);
+  }, [week, setDraft, params, DIFFICULTY, resume]);
 
   const done = draft?.phase === "done";
   const series = useMemo(

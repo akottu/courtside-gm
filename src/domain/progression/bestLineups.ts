@@ -65,7 +65,10 @@ function best(games: GameRecord[]): GameRecord | null {
 export function bestLineups(games: readonly GameRecord[]): BestLineup[] {
   // Head-to-head games count in their mode's slide once their mode is known (kept in
   // the games' newest-first order, which best() relies on for ties).
-  const drafted = games.filter((g) => (g.user_roster ?? []).length > 0 && (!isHeadToHead(g) || g.match_mode));
+  // A resigned game (a loss with a half-drafted roster) is never anyone's best team.
+  const drafted = games.filter(
+    (g) => (g.user_roster ?? []).length > 0 && !g.resigned && (!isHeadToHead(g) || g.match_mode),
+  );
   const cpu = drafted.filter((g) => !vsGms(g));
   const out: BestLineup[] = [];
   const add = (key: string, label: string, pick: GameRecord[], sub: (g: GameRecord) => string) => {

@@ -12,6 +12,7 @@ import AchievementToasts from "@/components/progression/AchievementToasts";
 import { AchievementsProvider } from "@/hooks/AchievementsContext";
 import { AuthProvider } from "@/hooks/AuthContext";
 import { GameProvider } from "@/hooks/GameContext";
+import ActiveGameGate from "@/components/play/ActiveGameGate";
 import { SitePresenceProvider } from "@/hooks/sitePresence";
 
 // Geist Sans: only the player silhouettes' lettering uses it (components/ui/PlayerSilhouette),
@@ -147,7 +148,10 @@ export default function RootLayout({
             <AchievementToasts />
             <ChooseGmName />
             <SitePresenceProvider>
-              <GameProvider>{children}</GameProvider>
+              <GameProvider>
+                {children}
+                <ActiveGameGate />
+              </GameProvider>
             </SitePresenceProvider>
           </AchievementsProvider>
         </AuthProvider>

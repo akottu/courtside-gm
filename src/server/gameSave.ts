@@ -58,6 +58,8 @@ export function gameRow(userId: string, body: unknown): Record<string, unknown> 
     opponent_name: optional(b.opponent_name, isText),
     recap_text: optional(b.recap_text, isText),
     recap_source: optional(b.recap_source, (v): v is string => v === "ai" || v === "template"),
+    // Only ever true, and only on a loss: a resigned game (null or left out: not resigned).
+    resigned: optional(b.resigned, (v): v is true => v === true && b.user_won === false) ?? undefined,
   };
 
   return {

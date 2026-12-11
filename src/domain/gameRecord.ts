@@ -93,6 +93,8 @@ export interface GameRecord {
   /** Group games (mode "group"): the group, and which of its series this row is (src/domain/pvp/groupGames). */
   group_match_id?: string | null;
   group_series?: string | null;
+  /** A game against the CPU resigned during the draft: a loss with what was drafted (src/domain/modes/resign). */
+  resigned?: boolean;
   /** Rated CPU games: the CPU level played, and what the game did to your rating (src/server/cpuRating). */
   cpu_tier?: string | null;
   rating_change?: number | null;

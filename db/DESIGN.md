@@ -69,6 +69,7 @@ Who writes, in the tables below: **Server** = API routes and server modules with
 
 - `games_match_mode_h2h`: `match_mode` is set only on head-to-head rows (`pvp_async`, `pvp_live`) and group rows (`group`). `games_group_rows`: a row has `group_series` exactly when its mode is `group`. Rows saved before 2026-12-11 were filled from their match by `changes/2026-12-11-2-games-match-mode.sql`; one with no match that fits stays null.
 - `games_mode_valid` lists every mode a game can be saved under. A new mode must be added here and in a `changes/` script before it ships. It still allows `career` (Story Mode, whose `/career` page was removed 2026-12-04): old games keep that mode, but `/api/games` no longer saves new ones. `cinderella` and `survivor` (solo runs) were added 2026-12-06.
+- `resigned`: a game against the CPU resigned during the draft (2026-12-11): saved as a loss with what was drafted, rated as a loss, paid no coins.
 - Indexes: per player by date, by category, by mode; weekly challenge by week.
 - `mode_week_entries`: one per player per day (the first try that day). A try that never saved a game has no `game_id` and isn't on the board.
 

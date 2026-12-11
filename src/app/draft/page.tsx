@@ -13,6 +13,7 @@ import { currentChallenge } from "@/domain/progression/weeklyChallenge";
 import { fetchChallenge } from "@/data/lineupChallenges";
 import { isValidPoolId, playersByIds } from "@/domain/players/pools";
 import { dailyTheme } from "@/domain/progression/dailyThemes";
+import { categoryName } from "@/domain/simulation/stats";
 import { isPoolUnlocked } from "@/domain/progression/poolUnlocks";
 import { viablePools } from "@/domain/players/randomPool";
 import { useCoins } from "@/hooks/useCoins";
@@ -74,6 +75,10 @@ function DraftPageInner() {
     startDraft,
     startDailyDraft,
     startChallengeDraft,
+    resumeDraft,
+    challengeWeek,
+    dailyDate,
+    beatMyLineupId,
   } = useGame();
   const [simulated, setSimulated] = useState(false);
   const initializedRef = useRef(false);
@@ -92,6 +97,12 @@ function DraftPageInner() {
   // set by whatever page linked here, since navigation can outrace it.
   useEffect(() => {
     if (initializedRef.current) return;
+
+    // The game left unfinished on this page (a refresh, or leaving and coming back): pick it up.
+    if (resumeDraft()) {
+      initializedRef.current = true;
+      return;
+    }
 
     // "Beat my lineup" challenge draft
     if (beatMyLineupParam) {
@@ -192,6 +203,7 @@ function DraftPageInner() {
     unlockedPools,
     coinsLoading,
     searchParams,
+    resumeDraft,
   ]);
 
   useEffect(() => {
@@ -262,13 +274,8 @@ function DraftPageInner() {
     }
   }, [draft, simulated, finishDraftAndSimulate, router]);
 
-  // Daily themed draft: get the theme name from the dailyTheme lookup
-  const dailyInfo = dailyParam ? dailyTheme() : null;
-  const isDailyDraft = Boolean(dailyParam && dailyInfo);
-
-  const isBeatMyLineup = Boolean(beatMyLineupParam);
-  if (!validCategory && !isDailyDraft && !isBeatMyLineup) return null;
   if (!draft) {
+    if (!validCategory && !dailyParam && !beatMyLineupParam) return null;
     return (
       <CenteredMessage busy fullScreen>
         Setting up the draft…
@@ -276,12 +283,13 @@ function DraftPageInner() {
     );
   }
 
-  const catName = isDailyDraft ? (
-    <PoolLabel id={dailyInfo!.theme.id} name={dailyInfo!.theme.name} />
-  ) : isBeatMyLineup ? (
+  // Named from the game itself, not the address: a game picked back up may have come from another link.
+  const catName = dailyDate ? (
+    <PoolLabel id={draft.category} name={categoryName(draft.category)} />
+  ) : beatMyLineupId ? (
     "Beat My Lineup"
   ) : (
-    <PoolLabel id={validCategory!} />
+    <PoolLabel id={draft.category} />
   );
 
   return (
@@ -289,7 +297,7 @@ function DraftPageInner() {
       <DraftTutorial />
       <DraftBoard
         draft={draft}
-        categoryName={challenge ? <>Weekly Challenge · {catName}</> : catName}
+        categoryName={challengeWeek ? <>Weekly Challenge · {catName}</> : catName}
         onBid={submitUserBid}
         onPass={submitUserPass}
         onPlace={placePick}

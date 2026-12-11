@@ -18,6 +18,7 @@ import { XFactorProvider } from "@/components/ui/TraitChip";
 import { useRouter } from "next/navigation";
 import BidInput from "@/components/draft/BidInput";
 import ChatPanel from "@/components/social/ChatPanel";
+import ResignFlag from "@/components/play/ResignFlag";
 import CopyScoreBlock from "@/components/results/CopyScoreBlock";
 import DraftHistory from "@/components/draft/DraftHistory";
 import Header from "@/components/draft/DraftBudgetBar";
@@ -1264,7 +1265,10 @@ function SeatNotice({ match, userId, opp }: { match: MatchRow; userId: string; o
   return null;
 }
 
-/** Ways out of a match in progress: call it off when the other side went quiet, or resign. */
+/**
+ * Ways out of a match in progress: call it off when the other side went quiet,
+ * or resign with the white flag above the chat button (after a confirmation).
+ */
 function MatchExits({
   match,
   userId,
@@ -1278,46 +1282,27 @@ function MatchExits({
   busy: boolean;
   act: (body: { op: "calloff" | "resign"; id: string }) => Promise<void> | void;
 }) {
-  const [confirmResign, setConfirmResign] = useState(false);
   if (match.status !== "active") return null;
   const btn = "rounded-xl border px-4 py-2 text-xs font-bold transition active:scale-[0.98] disabled:opacity-50";
   return (
-    <div className="mt-3 flex flex-col items-center gap-2">
+    <>
       {canCallOff(match, userId) && (
-        <button
-          className={`${btn} border-neutral-700 bg-neutral-800 text-neutral-300 hover:bg-neutral-700`}
-          disabled={busy}
-          onClick={() => void act({ op: "calloff", id: match.id })}
-        >
-          {opp} went quiet — call it off (no rating change)
-        </button>
-      )}
-      {confirmResign ? (
-        <div className="flex items-center gap-2">
-          <span className="text-xs text-neutral-400">Resign? It counts as a loss.</span>
-          <button
-            className={`${btn} border-red-500/40 bg-red-500/10 text-red-400 hover:bg-red-500/20`}
-            disabled={busy}
-            onClick={() => void act({ op: "resign", id: match.id })}
-          >
-            Resign
-          </button>
+        <div className="mt-3 flex flex-col items-center gap-2">
           <button
             className={`${btn} border-neutral-700 bg-neutral-800 text-neutral-300 hover:bg-neutral-700`}
-            onClick={() => setConfirmResign(false)}
+            disabled={busy}
+            onClick={() => void act({ op: "calloff", id: match.id })}
           >
-            Keep playing
+            {opp} went quiet — call it off (no rating change)
           </button>
         </div>
-      ) : (
-        <button
-          className={`${btn} border-neutral-700 bg-neutral-800 text-neutral-400 hover:text-red-400 hover:border-red-500/40`}
-          onClick={() => setConfirmResign(true)}
-        >
-          Resign
-        </button>
       )}
-    </div>
+      <ResignFlag
+        aboveChat
+        what={`${opp} wins the match. It counts as a loss on your rating.`}
+        onResign={() => act({ op: "resign", id: match.id })}
+      />
+    </>
   );
 }
 

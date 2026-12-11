@@ -3,6 +3,8 @@
 import type { GroupLobbyMode } from "@/domain/modes/modes";
 
 import { pollWhileVisible } from "./pollWhileVisible";
+import { requireNoActiveGame } from "./activeGame";
+import { FINISH_FIRST } from "./matchClient";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { groupOwing, type GroupLine, type GroupResults, type GroupState } from "@/domain/pvp/groupDraft";
@@ -183,9 +185,14 @@ export function useGroupRerun(body: GroupActionBody | null) {
   return { run, busy, error };
 }
 
+/** Starting or joining a new group game waits for an unfinished game against the CPU. */
+const STARTS_A_GROUP: ReadonlySet<string> = new Set(["create", "join", "online_lobby"]);
+
 export async function groupAction(
   body: GroupActionBody,
 ): Promise<{ ok: true; data: Record<string, unknown> } | { ok: false; error: string }> {
+  // A game against the CPU left unfinished comes first (the gate says so).
+  if (STARTS_A_GROUP.has(body.op) && !requireNoActiveGame()) return { ok: false, error: FINISH_FIRST };
   const headers: Record<string, string> = { "content-type": "application/json" };
 
   // Try guest auth if we have a guest session for this match

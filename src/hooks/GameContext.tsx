@@ -16,6 +16,7 @@ import { simulateSeries, type SeriesResult } from "@/domain/simulation/simulatio
 import type { CpuDifficulty } from "@/domain/cpu/cpu";
 import { seedBrowserGame } from "@/domain/rng";
 import { challengeSeed } from "@/domain/progression/weeklyChallenge";
+import { resumableGame, useSaveActiveGame } from "./activeGame";
 
 interface GameContextValue {
   players: Player[];
@@ -46,6 +47,8 @@ interface GameContextValue {
   placePick: (slotIndex: number) => void;
   finishDraftAndSimulate: (currentDraft?: DraftState | null) => SeriesResult | null;
   resetGame: () => void;
+  /** Picks up the unfinished game saved on this page (after a refresh). False with none to pick up. */
+  resumeDraft: () => boolean;
 }
 
 const GameContext = createContext<GameContextValue | null>(null);
@@ -66,6 +69,44 @@ export function GameProvider({ children }: { children: ReactNode }) {
   const [dailyDate, setDailyDate] = useState<string | null>(null);
   const [beatMyLineupId, setBeatMyLineupId] = useState<string | null>(null);
   const [draftPool, setDraftPool] = useState<Player[] | null>(null);
+
+  // Saved at every step, so a refresh picks the game up where it was (src/data/activeGame).
+  const label = challengeWeek
+    ? "the Weekly Challenge"
+    : dailyDate
+      ? "the Daily Draft"
+      : beatMyLineupId
+        ? "Beat My Lineup"
+        : "Standard";
+  useSaveActiveGame(category ? { mode: "cpu", label } : undefined, draft, {
+    category,
+    challengeWeek,
+    dailyDate,
+    beatMyLineupId,
+    // The whole pool drafted from (a Beat My Lineup link is made from it).
+    draftPool,
+  });
+
+  const resumeDraft = useCallback((): boolean => {
+    const saved = resumableGame("cpu");
+    if (!saved) return false;
+    const extra = (saved.extra ?? {}) as {
+      category?: string | null;
+      challengeWeek?: string | null;
+      dailyDate?: string | null;
+      beatMyLineupId?: string | null;
+      draftPool?: Player[] | null;
+    };
+    seedBrowserGame(extra.challengeWeek ? challengeSeed(extra.challengeWeek) : null);
+    setCategory(extra.category ?? saved.draft.category);
+    setChallengeWeek(extra.challengeWeek ?? null);
+    setDailyDate(extra.dailyDate ?? null);
+    setBeatMyLineupId(extra.beatMyLineupId ?? null);
+    setDraftPool(extra.draftPool ?? saved.draft.pool);
+    setSeries(null);
+    setDraft(saved.draft);
+    return true;
+  }, [setDraft]);
 
   const startDraft = useCallback(
     (
@@ -187,6 +228,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
         placePick,
         finishDraftAndSimulate,
         resetGame,
+        resumeDraft,
       }}
     >
       {children}
