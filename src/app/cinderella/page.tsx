@@ -33,7 +33,8 @@ import {
 } from "@/domain/modes/cinderella";
 import CinderellaBracket from "@/components/draft/CinderellaBracket";
 import { drawPool } from "@/domain/players/pools";
-import { pickRandomPool } from "@/domain/players/randomPool";
+import { MIN_RANDOM_POOL, pickRandomPool } from "@/domain/players/randomPool";
+import { useOwnedPools } from "@/hooks/OwnedPools";
 import { seedBrowserGame } from "@/domain/rng";
 import { simulateSeries, teamStrength } from "@/domain/simulation/simulation";
 import { STARTING_BUDGET } from "@/domain/types";
@@ -256,6 +257,7 @@ function Hub({ run, onPlay, onNewRun }: { run: SavedRun; onPlay: () => void; onN
 }
 
 function CinderellaInner() {
+  const canPlay = useOwnedPools();
   const router = useRouter();
   const [run, setRun] = useState<SavedRun | null>(null);
   const { draft, setDraft, bid, pass, place, resume } = useModeDraft(null, undefined, GAME, { run });
@@ -268,14 +270,14 @@ function CinderellaInner() {
       const opponent = bracket.opponent;
       if (!opponent?.level) return;
       seedBrowserGame(`${next.seed}-r${bracket.yourRound}`);
-      const poolId = pickRandomPool();
+      const poolId = pickRandomPool(MIN_RANDOM_POOL, canPlay);
       setDraft(createModeDraft({ category: poolId, pool: drawPool(poolId), difficulty: opponent.level }));
       setRun(next);
       setHub(null);
       recordedRound.current = null;
       window.scrollTo(0, 0);
     },
-    [setDraft],
+    [canPlay, setDraft],
   );
 
   useEffect(() => {

@@ -20,11 +20,19 @@ export async function resignGame(game: ActiveGame): Promise<string | null> {
     clearActiveGame(game.path);
     return null;
   }
-  const challengeWeek = (game.extra as { challengeWeek?: string | null } | undefined)?.challengeWeek ?? null;
+  const extra = (game.extra ?? {}) as {
+    challengeWeek?: string | null;
+    fromLink?: boolean;
+    beatMyLineupId?: string | null;
+  };
+  const challengeWeek = extra.challengeWeek ?? null;
   const saved = await saveModeGame({
     mode: game.mode as GameMode | "cpu",
     category: draft.category,
     challengeWeek,
+    // What lets a Standard game's pool through when the player doesn't own it (src/server/gameSave).
+    fromLink: extra.fromLink === true,
+    lineupChallenge: extra.beatMyLineupId ?? null,
     ...resignedGame(draft, game.mode),
   }).catch(() => null);
   clearActiveGame(game.path);

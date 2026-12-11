@@ -46,6 +46,7 @@ import { jerseyNumber } from "@/domain/types";
 import { historyOf, serializeModeRoster, seriesLogOf } from "@/domain/modes/modeRecord";
 import { getPool } from "@/domain/players/pools";
 import { pickRandomPool } from "@/domain/players/randomPool";
+import { useOwnedPools } from "@/hooks/OwnedPools";
 import { seedBrowserGame } from "@/domain/rng";
 import { resumableState, useSaveActiveState } from "@/hooks/activeGame";
 import { teamStrength, type SeriesResult } from "@/domain/simulation/simulation";
@@ -398,6 +399,7 @@ function FieldPanel({ state }: { state: GroupState }) {
 }
 
 function PlayoffRunInner() {
+  const canPlay = useOwnedPools();
   const [state, setState] = useState<GroupState | null>(null);
   const [reveal, setReveal] = useState<GroupHistoryEntry | null>(null);
   const [results, setResults] = useState<GroupResults | null>(null);
@@ -410,14 +412,14 @@ function PlayoffRunInner() {
 
   const start = useCallback(() => {
     seedBrowserGame(`playoff-${Date.now()}`);
-    const category = pickRandomPool(SEATS * 5) as CategoryId;
+    const category = pickRandomPool(SEATS * 5, canPlay) as CategoryId;
     const members = [{ userId: "you", name: "You" }, ...CPU_GMS.map((g, i) => ({ userId: `cpu-${i}`, name: g.name }))];
     setState(placeAll(startGroupRounds(createGroupDraft(category, getPool(category), members))));
     setReveal(null);
     setResults(null);
     setPick(null);
     window.scrollTo(0, 0);
-  }, []);
+  }, [canPlay]);
 
   useEffect(() => {
     if (initRef.current) return;

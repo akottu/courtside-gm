@@ -13,7 +13,8 @@ import { chemistryBoost } from "@/domain/draft/chemistry";
 import { cpuActionFor, createModeDraft, resolveRound, rulesOf, type DraftState } from "@/domain/draft/draft";
 import { historyOf, serializeModeRoster, seriesLogOf } from "@/domain/modes/modeRecord";
 import { drawPool, isValidPoolId } from "@/domain/players/pools";
-import { pickRandomPool } from "@/domain/players/randomPool";
+import { MIN_RANDOM_POOL, pickRandomPool } from "@/domain/players/randomPool";
+import { useOwnedPools } from "@/hooks/OwnedPools";
 import { random, seedBrowserGame } from "@/domain/rng";
 import { simulateSeries, teamStrength } from "@/domain/simulation/simulation";
 import { FALLING_COUNT_MS, FALLING_COUNTDOWN, FALLING_TICK_MS, fallingOpenPrice } from "@/domain/modes/fallingPrice";
@@ -53,6 +54,7 @@ const COUNT_MS = FALLING_COUNT_MS;
  * (the second time, a coin flip).
  */
 function FallingPriceInner() {
+  const canPlay = useOwnedPools();
   const router = useRouter();
   const params = useSearchParams();
   // Custom games vs a CPU pass ?category= and ?diff=; random and Starter otherwise.
@@ -75,11 +77,11 @@ function FallingPriceInner() {
     }
     seedBrowserGame(week?.seed ?? `falling-price-${Date.now()}`);
     const requested = week?.pool ?? params.get("category");
-    const poolId = requested && isValidPoolId(requested) ? requested : pickRandomPool();
+    const poolId = requested && isValidPoolId(requested) ? requested : pickRandomPool(MIN_RANDOM_POOL, canPlay);
     setDraft(
       createModeDraft({ category: poolId, pool: drawPool(poolId), difficulty: DIFFICULTY, mode: "falling-price" }),
     );
-  }, [week, setDraft, params, DIFFICULTY, resume]);
+  }, [canPlay, week, setDraft, params, DIFFICULTY, resume]);
 
   const done = draft?.phase === "done";
   const series = useMemo(

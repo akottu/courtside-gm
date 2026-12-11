@@ -40,6 +40,10 @@ interface GameSaveIndicatorProps {
   recapSettled: boolean;
   /** Set for a weekly challenge run, which also shows the player's standing. */
   challengeWeek?: string | null;
+  /** Opened from a shared pool link or a replay: told to the server, which lets it into a pool the player doesn't own. */
+  fromLink?: boolean;
+  /** Played against someone else's "beat my lineup" challenge: its id (it opens that challenge's pool). */
+  lineupChallenge?: string | null;
   /** The CPU level (for its rating; coins are the same at every level). */
   difficulty?: string;
   /** Called with the saved game ID once the game is persisted. */
@@ -100,6 +104,8 @@ export default function GameSaveIndicator(props: GameSaveIndicatorProps) {
         recapSource: payload.recapSource,
         challengeWeek: payload.challengeWeek ?? null,
       }),
+      payload.fromLink ?? false,
+      payload.lineupChallenge ?? null,
     );
     if (result.ok) {
       payloadRef.current.onSaved?.(result.id);

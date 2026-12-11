@@ -11,7 +11,10 @@
 import { before, describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { FAMILY_POOLS } from "@/domain/players/families";
+import { dailyTheme } from "@/domain/progression/dailyThemes";
 import { currentModeWeekDay } from "@/domain/progression/modeOfTheWeek";
+import { getPoolCondition, isPoolUnlocked, poolDisplayInfo } from "@/domain/progression/poolUnlocks";
+import { currentChallenge } from "@/domain/progression/weeklyChallenge";
 import { errorOf, newSignedInPlayer, post, useLocalStack, type TestPlayer } from "../../helpers/localSupabase";
 import { openModes } from "../../helpers/modes";
 
@@ -44,6 +47,44 @@ const weekModes = new Set(
 );
 /** A mode a new account hasn't opened and the Mode of the Week isn't on. */
 const LOCKED = ["downhill", "second-price", "xfactor"].find((m) => !weekModes.has(m))!;
+
+/** Pools everyone plays today (or played in the last 12 hours): the daily, the weekly challenge, the Mode of the Week. */
+const openToday = new Set(
+  [new Date(), new Date(Date.now() - 12 * 3_600_000)].flatMap((t) => [
+    dailyTheme(t).theme.id,
+    currentChallenge(t).category as string,
+    currentModeWeekDay(t).pool,
+  ]),
+);
+/** A pool a new account can buy but doesn't own, that no one plays for free today. */
+const LOCKED_POOL = ["fan-favorites", "highlight-reel", "clutch", "trash-talkers", "athletic-freaks"].find(
+  (id) => !openToday.has(id) && getPoolCondition(id)?.cost && !getPoolCondition(id)?.winsRequired,
+)!;
+
+/** Gives a player pools as if bought. */
+async function buyPools(userId: string, pools: string[]): Promise<void> {
+  const { error } = await useLocalStack().admin.from("profiles").update({ purchased_pools: pools }).eq("id", userId);
+  if (error) throw new Error(`buyPools: ${error.message}`);
+}
+
+/** A "beat my lineup" challenge by `creatorId` in `pool`: its id. */
+async function challengeIn(creatorId: string, pool: string): Promise<string> {
+  const { data, error } = await useLocalStack()
+    .admin.from("challenges")
+    .insert({
+      creator_id: creatorId,
+      creator_name: "Test GM",
+      category: pool,
+      pool: [],
+      creator_roster: [],
+      creator_series: {},
+      creator_team_rating: 80,
+    })
+    .select("id")
+    .single();
+  if (error || !data) throw new Error(`challengeIn: ${error?.message ?? "no row"}`);
+  return data.id as string;
+}
 
 type Stored = {
   user_id: string;
@@ -126,25 +167,73 @@ describe("POST /api/games", { concurrency: true }, () => {
     );
   });
 
-  // ── Sad path: valid request, not allowed ────────────────────────────────────
-
-  test("a game in a mode the player hasn't opened is refused (403) and nothing is saved", async () => {
+  test("a game in a pool the player bought is saved", async () => {
     const me = await newSignedInPlayer();
-    const { status, error } = await errorOf(await save(game({ mode: LOCKED }), me));
-    assert.equal(status, 403);
-    assert.match(error, /is locked: play \d+ .+ games, then unlock it in the Shop\./);
-    assert.deepEqual(await gamesOf(me.id), []);
+    await buyPools(me.id, [LOCKED_POOL]);
+    assert.equal((await save(game({ category: LOCKED_POOL }), me)).status, 200);
+    assert.deepEqual(
+      (await gamesOf(me.id)).map((g) => g.category),
+      [LOCKED_POOL],
+    );
   });
 
   test(
-    "Package Deal on a pool that isn't a family pool is refused while it's locked",
-    { skip: weekModes.has("package-deal") && "the Mode of the Week opens Package Deal to everyone today" },
+    "today's daily draft is saved in its pool for a player who doesn't own it",
+    { skip: isPoolUnlocked(dailyTheme(new Date()).theme.id, 0) && "today's daily pool is open to new accounts anyway" },
     async () => {
       const me = await newSignedInPlayer();
-      assert.equal((await save(game({ mode: "package-deal", category: "modern-day" }), me)).status, 403);
-      assert.deepEqual(await gamesOf(me.id), []);
+      const daily = dailyTheme(new Date()).theme.id;
+      assert.equal((await save(game({ category: daily }), me)).status, 200);
+      assert.deepEqual(
+        (await gamesOf(me.id)).map((g) => g.category),
+        [daily],
+      );
     },
   );
+
+  test("someone else's beat-my-lineup challenge is saved in its pool for a player who doesn't own it", async () => {
+    const [me, friend] = [await newSignedInPlayer(), await newSignedInPlayer()];
+    const lineup = await challengeIn(friend.id, LOCKED_POOL);
+    assert.equal((await save(game({ category: LOCKED_POOL, lineup_challenge: lineup }), me)).status, 200);
+    assert.deepEqual(
+      (await gamesOf(me.id)).map((g) => g.category),
+      [LOCKED_POOL],
+    );
+  });
+
+  test("a Standard game from a shared pool link is saved in a pool the player doesn't own, and the flag isn't stored", async () => {
+    const me = await newSignedInPlayer();
+    assert.equal((await save(game({ category: LOCKED_POOL, from_link: true }), me)).status, 200);
+    assert.deepEqual(
+      (await gamesOf(me.id)).map((g) => [g.mode, g.category]),
+      [["cpu", LOCKED_POOL]],
+    );
+  });
+
+  // ── Sad path: valid request, not allowed ────────────────────────────────────
+
+  test("a game in a pool the player doesn't own is refused (403) and nothing is saved", async () => {
+    const me = await newSignedInPlayer();
+    // A challenge of their own in it doesn't open it, nor someone else's that the game doesn't name:
+    // only the lineup it was played against does.
+    const own = await challengeIn(me.id, LOCKED_POOL);
+    await challengeIn((await newSignedInPlayer()).id, LOCKED_POOL);
+    for (const over of [{}, { lineup_challenge: own }, { lineup_challenge: "not-a-challenge" }]) {
+      assert.deepEqual(await errorOf(await save(game({ category: LOCKED_POOL, ...over }), me)), {
+        status: 403,
+        error: `${poolDisplayInfo(LOCKED_POOL).name} is locked: unlock it in the Shop to play it.`,
+      });
+    }
+    assert.deepEqual(await gamesOf(me.id), []);
+  });
+
+  test("the shared-link flag doesn't let another mode into a pool the player doesn't own", async () => {
+    const me = await newSignedInPlayer();
+    await openModes(me.id, LOCKED);
+    const res = await save(game({ mode: LOCKED, category: LOCKED_POOL, from_link: true }), me);
+    assert.equal(res.status, 403);
+    assert.deepEqual(await gamesOf(me.id), []);
+  });
 
   test("the rating columns and another player's id are the server's: ignored, the game is saved unrated as the caller", async () => {
     const [me, someoneElse] = [await newSignedInPlayer(), await newSignedInPlayer()];

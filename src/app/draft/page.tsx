@@ -181,7 +181,7 @@ function DraftPageInner() {
     // Weekly challenge is always an All-NBA CPU (the old "hard")
     const difficulty: CpuDifficulty = challenge ? "superstar" : baseDifficulty;
     initializedRef.current = true;
-    startDraft(validCategory, challenge?.week ?? null, challenge ? true : starsOnly, difficulty, scrubsOnly);
+    startDraft(validCategory, challenge?.week ?? null, challenge ? true : starsOnly, difficulty, scrubsOnly, isReplay);
   }, [
     beatMyLineupParam,
     startChallengeDraft,

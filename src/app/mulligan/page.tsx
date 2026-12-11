@@ -13,7 +13,8 @@ import { chemistryBoost } from "@/domain/draft/chemistry";
 import { createModeDraft, rulesOf } from "@/domain/draft/draft";
 import { historyOf, serializeModeRoster, seriesLogOf } from "@/domain/modes/modeRecord";
 import { drawPool, isValidPoolId } from "@/domain/players/pools";
-import { pickRandomPool } from "@/domain/players/randomPool";
+import { MIN_RANDOM_POOL, pickRandomPool } from "@/domain/players/randomPool";
+import { useOwnedPools } from "@/hooks/OwnedPools";
 import { seedBrowserGame } from "@/domain/rng";
 import { simulateSeries, teamStrength } from "@/domain/simulation/simulation";
 import { useModeDraft } from "@/hooks/useModeDraft";
@@ -45,6 +46,7 @@ export default function MulliganPage() {
  * sale it lost and bid on the player again (src/domain/modes/mulligan).
  */
 function MulliganInner() {
+  const canPlay = useOwnedPools();
   const router = useRouter();
   const params = useSearchParams();
   // Custom games vs a CPU pass ?category= and ?diff=; random and Starter otherwise.
@@ -67,7 +69,7 @@ function MulliganInner() {
     }
     seedBrowserGame(week?.seed ?? `mulligan-${Date.now()}`);
     const requested = week?.pool ?? params.get("category");
-    const poolId = requested && isValidPoolId(requested) ? requested : pickRandomPool();
+    const poolId = requested && isValidPoolId(requested) ? requested : pickRandomPool(MIN_RANDOM_POOL, canPlay);
     setDraft({
       ...createModeDraft({
         category: poolId,
@@ -77,7 +79,7 @@ function MulliganInner() {
       }),
       mulligan: freshMulligans(),
     });
-  }, [week, setDraft, params, DIFFICULTY, resume]);
+  }, [canPlay, week, setDraft, params, DIFFICULTY, resume]);
 
   const done = draft?.phase === "done";
   const series = useMemo(

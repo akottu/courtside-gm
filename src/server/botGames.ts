@@ -57,7 +57,8 @@ import { currentModeWeek, easternDay, modeWeekDay } from "@/domain/progression/m
 import { dailyTheme } from "@/domain/progression/dailyThemes";
 import { buildGameRecord, type NewGameRecord } from "@/domain/gameRecord";
 import { drawPool, getPool } from "@/domain/players/pools";
-import { pickRandomPool } from "@/domain/players/randomPool";
+import { MIN_RANDOM_POOL, pickRandomPool } from "@/domain/players/randomPool";
+import { playablePools } from "./serverPoolCheck";
 import { random, withSeed } from "@/domain/rng";
 import { luxuryTaxes } from "@/domain/modes/luxuryTax";
 import { oneManAdjust } from "@/domain/modes/oneManShow";
@@ -288,6 +289,10 @@ function row(
  * One finished game of `mode` for a bot. `gauntletRound` is the bot's next
  * Gauntlet round (its current streak + 1). Returns null if no pool fits.
  */
+/** Which pools a bot may draft from: the ones it owns (unlocked and bought), as for a person. */
+type PoolCheck = (poolId: string) => boolean;
+const everyPool: PoolCheck = () => true;
+
 export function playBotGame(
   mode: BotMode,
   botId: string,
@@ -298,9 +303,11 @@ export function playBotGame(
   opponent?: CpuDifficulty,
   /** The pool to draft from (Mode of the Week's day); a random one that fits otherwise. */
   pool?: string,
+  /** The pools a random one is drawn from: the bot's own. */
+  canPlay: PoolCheck = everyPool,
 ): BotGameRow | null {
-  if (isArenaBotMode(mode)) return playArenaBotGame(mode, botId, botSkill, seed, opponent ?? "starter", pool);
-  return withSeed(seed, () => playSeededBotGame(mode, botId, botSkill, seed, gauntletRound, opponent, pool));
+  if (isArenaBotMode(mode)) return playArenaBotGame(mode, botId, botSkill, seed, opponent ?? "starter", pool, canPlay);
+  return withSeed(seed, () => playSeededBotGame(mode, botId, botSkill, seed, gauntletRound, opponent, pool, canPlay));
 }
 
 /** playBotGame inside its seed: every pick, pool and series draw comes from it. */
@@ -312,9 +319,10 @@ function playSeededBotGame(
   gauntletRound: number,
   opponent?: CpuDifficulty,
   wantPool?: string,
+  canPlay: PoolCheck = everyPool,
 ): BotGameRow | null {
   if (mode === "blacktop") {
-    const poolId = wantPool ?? pickRandomPool(BLACKTOP_POOL_SIZE);
+    const poolId = wantPool ?? pickRandomPool(BLACKTOP_POOL_SIZE, canPlay);
     const pool = shuffled(getPool(poolId), "bt-shuffle").slice(0, BLACKTOP_POOL_SIZE);
     if (pool.length < BLACKTOP_POOL_SIZE) return null;
     const d = playBotDraft(
@@ -345,7 +353,7 @@ function playSeededBotGame(
   }
 
   if (mode === "full-gm") {
-    const poolId = wantPool ?? pickRandomPool(GM_POOL_SIZE);
+    const poolId = wantPool ?? pickRandomPool(GM_POOL_SIZE, canPlay);
     const pool = shuffled(getPool(poolId), "gm-shuffle").slice(0, GM_POOL_SIZE);
     if (pool.length < GM_POOL_SIZE) return null;
     const d = playBotDraft(
@@ -370,7 +378,7 @@ function playSeededBotGame(
   }
 
   // The rest are standard 5-man drafts.
-  const poolId = wantPool ?? pickRandomPool();
+  const poolId = wantPool ?? pickRandomPool(MIN_RANDOM_POOL, canPlay);
   const sunk = mode === "sunk-cost";
   // Deficit: a coin flip picks the side that starts with $10-20 against $25.
   const deficitShort = mode === "deficit" ? 10 + Math.floor(random("deficit-budget") * 11) : 0;
@@ -462,8 +470,9 @@ function playArenaBotGame(
   seed: string,
   opponent: CpuDifficulty,
   pool?: string,
+  canPlay: PoolCheck = everyPool,
 ): BotGameRow | null {
-  const poolId = pool ?? pickRandomPool(poolPlayersNeeded(mode));
+  const poolId = pool ?? pickRandomPool(poolPlayersNeeded(mode), canPlay);
   let d = duelDraft(
     mode,
     normalizeDifficulty(botSkill) as CpuTier,
@@ -520,8 +529,9 @@ export function playBotStandardGame(
   botSkill: CpuDifficulty,
   seed: string,
   opponent: CpuDifficulty,
+  canPlay: PoolCheck = everyPool,
 ): (NewGameRecord & { mode: "cpu"; played_at?: string }) | null {
-  const poolId = pickRandomPool();
+  const poolId = pickRandomPool(MIN_RANDOM_POOL, canPlay);
   return withSeed(seed, () => {
     const start = createDraft(poolId, getPool(poolId));
     start.difficulty = opponent;
@@ -582,9 +592,10 @@ export function playBotSurvivorRun(
   botId: string,
   botSkill: CpuDifficulty,
   seed: string,
+  canPlay: PoolCheck = everyPool,
 ): { round: number; level: CpuTier; game: BotGameRow }[] | null {
   return withSeed(seed, () => {
-    const poolId = pickRandomPool(SURVIVOR_MIN_POOL);
+    const poolId = pickRandomPool(SURVIVOR_MIN_POOL, canPlay);
     const pool = drawPool(poolId);
     const d = playBotDraft(createModeDraft({ category: poolId, pool, difficulty: survivorLevel(1) }), botSkill);
     if (d.phase !== "done") return null;
@@ -629,8 +640,14 @@ export function playBotSurvivorRun(
 }
 
 /** Plays and saves a bot's Survivor run, each round rated against that round's CPU level. */
-async function playAndSaveBotSurvivor(db: SupabaseClient, bot: Bot, seed: string, playedAt?: string): Promise<string> {
-  const run = playBotSurvivorRun(bot.id, bot.skill, seed);
+async function playAndSaveBotSurvivor(
+  db: SupabaseClient,
+  bot: Bot,
+  seed: string,
+  canPlay: PoolCheck,
+  playedAt?: string,
+): Promise<string> {
+  const run = playBotSurvivorRun(bot.id, bot.skill, seed, canPlay);
   if (!run) return `${bot.name} survivor: no pool fit`;
   let coins = 0;
   for (const { level, game } of run) {
@@ -668,15 +685,17 @@ export async function playAndSaveBotGame(
       : mode === "cinderella"
         ? (((await nextRunRound(db, bot.id, "cinderella")) - 1) % CINDERELLA_ROUND_COUNT) + 1
         : 1;
-  if (mode === "survivor") return playAndSaveBotSurvivor(db, bot, seed, playedAt);
+  // Bots draft only in pools they own, as people do: buying pools (botShop) opens more.
+  const canPlay = await playablePools(db, bot.id);
+  if (mode === "survivor") return playAndSaveBotSurvivor(db, bot, seed, canPlay, playedAt);
   // A run's round plays its own CPU level (and is rated against it); the 1v1 modes one near the bot's.
   const opponent =
     week?.cpu ??
     (mode === "cinderella" ? seedLevel(cinderellaSeed(round)) : opponentFor(bot.skill, random(`${seed}:opponent`)));
   const game =
     mode === "standard"
-      ? playBotStandardGame(bot.id, bot.skill, seed, opponent)
-      : playBotGame(mode, bot.id, bot.skill, seed, round, opponent, week?.pool);
+      ? playBotStandardGame(bot.id, bot.skill, seed, opponent, canPlay)
+      : playBotGame(mode, bot.id, bot.skill, seed, round, opponent, week?.pool, canPlay);
   if (!game) return `${bot.name} ${mode}: no pool fit`;
   if (playedAt) game.played_at = playedAt;
   const { data, error } = await db

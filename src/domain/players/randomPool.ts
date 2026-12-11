@@ -6,11 +6,14 @@
 import { allPoolIds, poolSize } from "./pools";
 import { DEFAULT_POOL } from "@/domain/types";
 
+/** The fewest players a random pool has unless a mode asks for more. */
+export const MIN_RANDOM_POOL = 10;
+
 let _viablePools: string[] | null = null;
 
 /** All pool IDs that have at least `minPlayers` players. Cached after first call. */
-export function viablePools(minPlayers = 10): string[] {
-  if (_viablePools && minPlayers === 10) return _viablePools;
+export function viablePools(minPlayers = MIN_RANDOM_POOL): string[] {
+  if (_viablePools && minPlayers === MIN_RANDOM_POOL) return _viablePools;
   const pools = allPoolIds().filter((id) => {
     try {
       return poolSize(id) >= minPlayers;
@@ -18,7 +21,7 @@ export function viablePools(minPlayers = 10): string[] {
       return false;
     }
   });
-  if (minPlayers === 10) _viablePools = pools;
+  if (minPlayers === MIN_RANDOM_POOL) _viablePools = pools;
   return pools;
 }
 
@@ -26,7 +29,10 @@ export function viablePools(minPlayers = 10): string[] {
  * Pick a random pool ID, from those `canPlay` allows (default: all). Uses Math.random
  * (not seeded RNG) for true randomness.
  */
-export function pickRandomPool(minPlayers = 10, canPlay: (poolId: string) => boolean = () => true): string {
+export function pickRandomPool(
+  minPlayers = MIN_RANDOM_POOL,
+  canPlay: (poolId: string) => boolean = () => true,
+): string {
   const pools = viablePools(minPlayers).filter(canPlay);
   if (pools.length === 0) return DEFAULT_POOL;
   return pools[Math.floor(Math.random() * pools.length)];

@@ -52,7 +52,7 @@ export default function ResultsPage() {
   const clipboard = useCopyToClipboard();
   const origin = useGameOrigin();
   const { user, displayName, avatarUrl } = useAuth();
-  const { draft, series, challengeWeek, dailyDate, beatMyLineupId, draftPool } = useGame();
+  const { draft, series, challengeWeek, dailyDate, beatMyLineupId, fromLink, draftPool } = useGame();
   const [challengeUrl, setChallengeUrl] = useState<string | null>(null);
   const [challengeCreating, setChallengeCreating] = useState(false);
   const [challengeSubmitted, setChallengeSubmitted] = useState(false);
@@ -343,6 +343,8 @@ export default function ResultsPage() {
         recapSource={recap.source}
         recapSettled={recap.settled}
         challengeWeek={challengeWeek}
+        fromLink={fromLink}
+        lineupChallenge={beatMyLineupId}
         difficulty={draft.difficulty}
         onSaved={setSavedGameId}
       />

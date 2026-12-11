@@ -30,6 +30,7 @@ import {
 } from "@/domain/modes/survivor";
 import { drawPool, getPool } from "@/domain/players/pools";
 import { pickRandomPool } from "@/domain/players/randomPool";
+import { useOwnedPools } from "@/hooks/OwnedPools";
 import { seedBrowserGame } from "@/domain/rng";
 import { simulateSeries, teamStrength } from "@/domain/simulation/simulation";
 import type { Player, Roster } from "@/domain/types";
@@ -259,6 +260,7 @@ type Stage =
   | { kind: "result"; run: SavedRun; draft: DraftState; round: number };
 
 function SurvivorInner() {
+  const canPlay = useOwnedPools();
   const router = useRouter();
   const [stage, setStage] = useState<Stage | null>(null);
   const recorded = useRef<string | null>(null);
@@ -273,14 +275,14 @@ function SurvivorInner() {
     const seed = `survivor-${Date.now()}`;
     seedBrowserGame(seed);
     // Big enough pools for a full bench of free agents after the draft.
-    const poolId = pickRandomPool(SURVIVOR_MIN_POOL);
+    const poolId = pickRandomPool(SURVIVOR_MIN_POOL, canPlay);
     const pool = drawPool(poolId);
     freeAgents.current = survivorFreeAgents(poolId, pool).map((p) => p.id);
     setDraft(createModeDraft({ category: poolId, pool, difficulty: survivorLevel(1) }));
     recorded.current = null;
     setStage({ kind: "draft" });
     window.scrollTo(0, 0);
-  }, [setDraft]);
+  }, [canPlay, setDraft]);
 
   /** Play `run.round` against a fresh CPU team: no draft, straight to the series. */
   const playRound = useCallback((run: SavedRun) => {
