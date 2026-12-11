@@ -67,18 +67,23 @@ async function buyPools(userId: string, pools: string[]): Promise<void> {
   if (error) throw new Error(`buyPools: ${error.message}`);
 }
 
-/** A "beat my lineup" challenge by `creatorId` in `pool`. */
-async function challengeIn(creatorId: string, pool: string): Promise<void> {
-  const { error } = await useLocalStack().admin.from("challenges").insert({
-    creator_id: creatorId,
-    creator_name: "Test GM",
-    category: pool,
-    pool: [],
-    creator_roster: [],
-    creator_series: {},
-    creator_team_rating: 80,
-  });
-  if (error) throw new Error(`challengeIn: ${error.message}`);
+/** A "beat my lineup" challenge by `creatorId` in `pool`: its id. */
+async function challengeIn(creatorId: string, pool: string): Promise<string> {
+  const { data, error } = await useLocalStack()
+    .admin.from("challenges")
+    .insert({
+      creator_id: creatorId,
+      creator_name: "Test GM",
+      category: pool,
+      pool: [],
+      creator_roster: [],
+      creator_series: {},
+      creator_team_rating: 80,
+    })
+    .select("id")
+    .single();
+  if (error || !data) throw new Error(`challengeIn: ${error?.message ?? "no row"}`);
+  return data.id as string;
 }
 
 type Stored = {
@@ -188,8 +193,8 @@ describe("POST /api/games", { concurrency: true }, () => {
 
   test("someone else's beat-my-lineup challenge is saved in its pool for a player who doesn't own it", async () => {
     const [me, friend] = [await newSignedInPlayer(), await newSignedInPlayer()];
-    await challengeIn(friend.id, LOCKED_POOL);
-    assert.equal((await save(game({ category: LOCKED_POOL }), me)).status, 200);
+    const lineup = await challengeIn(friend.id, LOCKED_POOL);
+    assert.equal((await save(game({ category: LOCKED_POOL, lineup_challenge: lineup }), me)).status, 200);
     assert.deepEqual(
       (await gamesOf(me.id)).map((g) => g.category),
       [LOCKED_POOL],
@@ -209,12 +214,16 @@ describe("POST /api/games", { concurrency: true }, () => {
 
   test("a game in a pool the player doesn't own is refused (403) and nothing is saved", async () => {
     const me = await newSignedInPlayer();
-    // A challenge of their own in it doesn't open it: only someone else's lineup does.
-    await challengeIn(me.id, LOCKED_POOL);
-    assert.deepEqual(await errorOf(await save(game({ category: LOCKED_POOL }), me)), {
-      status: 403,
-      error: `${poolDisplayInfo(LOCKED_POOL).name} is locked: unlock it in the Shop to play it.`,
-    });
+    // A challenge of their own in it doesn't open it, nor someone else's that the game doesn't name:
+    // only the lineup it was played against does.
+    const own = await challengeIn(me.id, LOCKED_POOL);
+    await challengeIn((await newSignedInPlayer()).id, LOCKED_POOL);
+    for (const over of [{}, { lineup_challenge: own }, { lineup_challenge: "not-a-challenge" }]) {
+      assert.deepEqual(await errorOf(await save(game({ category: LOCKED_POOL, ...over }), me)), {
+        status: 403,
+        error: `${poolDisplayInfo(LOCKED_POOL).name} is locked: unlock it in the Shop to play it.`,
+      });
+    }
     assert.deepEqual(await gamesOf(me.id), []);
   });
 

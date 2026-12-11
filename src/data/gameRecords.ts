@@ -7,8 +7,17 @@ import { postAsUser } from "./getAccessToken";
 export type SaveResult = { ok: true; id: string } | { ok: false; error: string };
 
 /** Saves a finished CPU game; the server checks it (src/app/api/games) and owns its rating columns. */
-export async function saveGameRecord(record: NewGameRecord, fromLink = false): Promise<SaveResult> {
-  const res = await postAsUser<{ id: string }>("/api/games", fromLink ? { ...record, from_link: true } : record);
+export async function saveGameRecord(
+  record: NewGameRecord,
+  fromLink = false,
+  /** Played against someone else's "beat my lineup" challenge: its id (it opens that challenge's pool). */
+  lineupChallenge: string | null = null,
+): Promise<SaveResult> {
+  const res = await postAsUser<{ id: string }>("/api/games", {
+    ...record,
+    ...(fromLink ? { from_link: true } : {}),
+    ...(lineupChallenge ? { lineup_challenge: lineupChallenge } : {}),
+  });
   return res.ok ? { ok: true, id: res.id } : { ok: false, error: res.error };
 }
 

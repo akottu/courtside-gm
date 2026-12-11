@@ -36,14 +36,28 @@ export async function canUserPlayPool(db: SupabaseClient, userId: string, poolId
 }
 
 /**
- * Refuses (403) a game in a pool the user doesn't own, unless it was someone
- * else's "beat my lineup" challenge (a lineup shared with them: anyone may try
- * it). Pools no one has to unlock cost no reads.
+ * Refuses (403) a game in a pool the user doesn't own, unless it was played
+ * against someone else's "beat my lineup" challenge in that pool (a lineup
+ * shared with them: anyone may try it), named by `lineupChallenge`. Pools no
+ * one has to unlock cost no reads.
  */
-export async function requirePoolOpen(db: SupabaseClient, userId: string, poolId: string): Promise<void> {
+export async function requirePoolOpen(
+  db: SupabaseClient,
+  userId: string,
+  poolId: string,
+  lineupChallenge: string | null = null,
+): Promise<void> {
   if (isPoolUnlocked(poolId, 0)) return;
   if (await canUserPlayPool(db, userId, poolId)) return;
-  const { data } = await db.from("challenges").select("id").eq("category", poolId).neq("creator_id", userId).limit(1);
-  if (data && data.length > 0) return;
+  if (lineupChallenge) {
+    const { data } = await db
+      .from("challenges")
+      .select("id")
+      .eq("id", lineupChallenge)
+      .eq("category", poolId)
+      .neq("creator_id", userId)
+      .maybeSingle();
+    if (data) return;
+  }
   throw new HttpError(403, `${poolDisplayInfo(poolId).name} is locked: unlock it in the Shop to play it.`);
 }

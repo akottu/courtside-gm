@@ -5,6 +5,7 @@ import { isValidPoolId } from "@/domain/players/pools";
 import { currentModeWeekDay } from "@/domain/progression/modeOfTheWeek";
 import { poolOpensMode } from "@/domain/progression/modeUnlocks";
 import { poolOpenToEveryone } from "@/domain/progression/openPools";
+import { isUuid } from "@/domain/ids";
 import { HttpError } from "./apiServer";
 import { requireModeOpen } from "./modeUnlocks";
 import { requirePoolOpen } from "./serverPoolCheck";
@@ -92,8 +93,9 @@ function modeWeekOpens(mode: string, now: Date): boolean {
  * is the Mode of the Week, or a pool that always opens the mode (poolOpensMode).
  * Refuses (403) a game in a pool they don't own too, unless everyone plays that
  * pool today (the daily, the weekly challenge, the Mode of the Week), someone
- * else's "beat my lineup" challenge is in it, or it's a Standard game from a
- * shared pool link or a replay (`from_link`, not stored).
+ * else's "beat my lineup" challenge it was played against is in it
+ * (`lineup_challenge`, not stored), or it's a Standard game from a shared pool
+ * link or a replay (`from_link`, not stored).
  */
 export async function saveCpuGame(db: SupabaseClient, userId: string, body: unknown, now: Date): Promise<string> {
   const row = gameRow(userId, body);
@@ -108,7 +110,10 @@ export async function saveCpuGame(db: SupabaseClient, userId: string, body: unkn
   // Standard from a shared pool link (a creator's list) or a replay: kept open on purpose (violations.md).
   const fromLink = mode === "cpu" && (body as Record<string, unknown>).from_link === true;
   if (!opens && !fromLink && !recently(now).some((t) => poolOpenToEveryone(unlockId, category, week, t))) {
-    await requirePoolOpen(db, userId, category);
+    // Played against someone else's "beat my lineup" challenge: the one it names, not just any in the pool.
+    const named = (body as Record<string, unknown>).lineup_challenge;
+    const lineupChallenge = mode === "cpu" && typeof named === "string" && isUuid(named) ? named : null;
+    await requirePoolOpen(db, userId, category, lineupChallenge);
   }
   const { data, error } = await db.from("games").insert(row).select("id").single();
   if (error || !data) throw new Error(`games: ${error?.message ?? "no row"}`);
