@@ -2,7 +2,7 @@
 
 import type { GroupLobbyMode } from "@/domain/modes/modes";
 
-import { pollWhileVisible } from "./pollWhileVisible";
+import { pollWhileVisible, refreshOnReturn } from "./pollWhileVisible";
 import { requireNoActiveGame } from "./activeGame";
 import { FINISH_FIRST } from "./matchClient";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -417,9 +417,10 @@ export function useGroup(
       }, 5_000);
     }
 
-    // Authenticated: realtime + fallback polling
+    // Signed in: live updates, with the timer fetching only while they're down
     const client = supabase;
     if (!client) return;
+    let live = false;
     let channel: ReturnType<typeof client.channel> | null = null;
     try {
       channel = client
@@ -434,12 +435,14 @@ export function useGroup(
           { event: "*", schema: "public", table: "group_members", filter: `match_id=eq.${id}` },
           () => void refresh(),
         )
-        .subscribe();
+        .subscribe((status) => {
+          live = status === "SUBSCRIBED";
+        });
     } catch {
-      // Realtime failed — polling still works
+      // Realtime failed: the timer below keeps the group moving.
     }
     const stopPolling = pollWhileVisible(() => {
-      if (pollable()) void refresh();
+      if (!live && pollable()) void refresh();
     }, 15_000);
     return () => {
       stopPolling();
@@ -515,7 +518,7 @@ export function useMyGroups(userId: string | null, { activeOnly = false }: { act
       return;
     }
     void refresh();
-    return pollWhileVisible(() => void refresh(), 2 * 60_000);
+    return refreshOnReturn(() => void refresh());
   }, [userId, refresh]);
 
   return { groups, refresh };

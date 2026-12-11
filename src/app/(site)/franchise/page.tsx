@@ -1,6 +1,6 @@
 "use client";
 
-import { pollWhileVisible } from "@/hooks/pollWhileVisible";
+import { refreshOnReturn } from "@/hooks/pollWhileVisible";
 import { readCached, useIsoLayoutEffect, writeCached } from "@/hooks/useCachedState";
 import Avatar from "@/components/ui/Avatar";
 import Icon from "@/components/ui/Icon";
@@ -123,8 +123,9 @@ export default function FranchisePage() {
   useEffect(() => {
     if (loading) return;
     void load();
-    // Every refresh runs on Vercel (and tidies the board), so not too often; claims reload at once.
-    return pollWhileVisible(() => void load(), 2 * 60_000);
+    // Loads with the page and after each claim; coming back to the tab loads it again. No timer:
+    // every load runs on Vercel (and tidies the board), and a lot someone else took just fails to claim.
+    return refreshOnReturn(() => void load());
   }, [loading, load]);
 
   useEffect(() => {
