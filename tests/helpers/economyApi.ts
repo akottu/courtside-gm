@@ -237,6 +237,8 @@ export interface GameSpec {
   category?: string;
   /** A group game's series (mode "group" rows must name one). */
   groupSeries?: string;
+  /** Resigned during the draft (a loss). */
+  resigned?: boolean;
 }
 
 /** Starting state: a game the player has just saved (as the browser inserts it). Returns its id. */
@@ -259,6 +261,7 @@ export async function savedGame(userId: string, spec: GameSpec): Promise<string>
         user_won: spec.won,
         played_at: (spec.playedAt ?? new Date()).toISOString(),
         ...(spec.groupSeries ? { group_series: spec.groupSeries } : {}),
+        ...(spec.resigned ? { resigned: true } : {}),
       }),
     "game",
   );

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { resumableGame, useSaveActiveGame, type GameIdentity } from "./activeGame";
 import {
   advanceAfterReveal,
   awardNextFreePlayer,
@@ -40,8 +41,18 @@ const CPU_NOMINATE_MS = 1100;
  * win/loss sounds, and the automatic $0 bid once you're out of money.
  * Pair it with <DraftBoard>.
  */
-export function useModeDraft(initial: DraftState | null | (() => DraftState | null), steps: DraftSteps = SHARED_STEPS) {
+export function useModeDraft(
+  initial: DraftState | null | (() => DraftState | null),
+  steps: DraftSteps = SHARED_STEPS,
+  /** Which game this is: saved at every step so a refresh picks it up (src/data/activeGame). */
+  game?: GameIdentity,
+  /** What else the page needs to pick it up where it was (Mystery's hints). */
+  extra?: Record<string, unknown>,
+) {
   const [draft, setDraft] = useState<DraftState | null>(initial);
+  useSaveActiveGame(game, draft, extra);
+  /** This page's unfinished game, to pick up instead of starting a new one (call it where the page starts its draft). */
+  const resume = useCallback(() => (game ? resumableGame(game.mode) : null), [game?.mode]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const bid = useCallback(
     (amount: number) => {
@@ -108,5 +119,5 @@ export function useModeDraft(initial: DraftState | null | (() => DraftState | nu
     if (phase === "bidding" && (currentPlayer || pickRound !== null) && !eligible) bid(0);
   }, [phase, currentPlayer, pickRound, eligible, bid]);
 
-  return { draft, setDraft, bid, pass, place, nominate };
+  return { draft, setDraft, bid, pass, place, nominate, resume };
 }

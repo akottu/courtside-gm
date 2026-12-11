@@ -37,6 +37,9 @@ import { useModeDraft } from "@/hooks/useModeDraft";
 import PageSkeleton from "@/components/ui/PageSkeleton";
 import CenteredMessage from "@/components/ui/CenteredMessage";
 
+/** The run's draft is saved at every step, so a refresh picks it up where it was (src/data/activeGame). A solo run can't be resigned. */
+const GAME = { mode: "survivor", label: "Survivor", solo: true };
+
 export default function SurvivorPage() {
   return (
     <Suspense fallback={<PageSkeleton />}>
@@ -257,11 +260,13 @@ type Stage =
 
 function SurvivorInner() {
   const router = useRouter();
-  const { draft, setDraft, bid, pass, place } = useModeDraft(null);
   const [stage, setStage] = useState<Stage | null>(null);
   const recorded = useRef<string | null>(null);
   // The free agents drawn with this run's draft (saved with the run after round 1).
   const freeAgents = useRef<number[]>([]);
+  const { draft, setDraft, bid, pass, place, resume } = useModeDraft(null, undefined, GAME, {
+    freeAgents: freeAgents.current,
+  });
 
   const startDraft = useCallback(() => {
     clearRun();
@@ -301,6 +306,14 @@ function SurvivorInner() {
 
   // Opened from New game's Play: straight into the run (the next round of a saved one, else a new draft).
   useEffect(() => {
+    // Mid-draft when the page was left: back into the draft.
+    const resumed = resume();
+    if (resumed) {
+      freeAgents.current = ((resumed.extra as { freeAgents?: number[] } | undefined)?.freeAgents ?? []).slice();
+      setDraft(resumed.draft);
+      setStage({ kind: "draft" });
+      return;
+    }
     const run = loadRun();
     if (takeGoParam()) {
       if (run) setStage({ kind: "replace", run });

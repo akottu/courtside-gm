@@ -28,6 +28,9 @@ import CenteredMessage from "@/components/ui/CenteredMessage";
 
 const DEFAULT_DIFFICULTY: CpuDifficulty = "starter";
 
+/** Saved at every step, so a refresh picks the game up where it was (src/data/activeGame). */
+const GAME = { mode: "package-deal", label: "Package Deal" };
+
 export default function PackageDealPage() {
   return (
     <Suspense fallback={<PageSkeleton />}>
@@ -51,7 +54,7 @@ function PackageDealInner() {
   const modeWeek = useModeWeekRun("package-deal");
   const week = modeWeek?.week ?? null;
   const DIFFICULTY = week?.cpu ?? parseDifficulty(params.get("diff"), DEFAULT_DIFFICULTY);
-  const { draft, setDraft, bid, pass, place } = useModeDraft(null);
+  const { draft, setDraft, bid, pass, place, resume } = useModeDraft(null, undefined, GAME);
   const origin = useGameOrigin();
   const initRef = useRef(false);
 
@@ -59,6 +62,11 @@ function PackageDealInner() {
   useEffect(() => {
     if (initRef.current) return;
     initRef.current = true;
+    const saved = resume();
+    if (saved) {
+      setDraft(saved.draft);
+      return;
+    }
     seedBrowserGame(week?.seed ?? `package-deal-${Date.now()}`);
     const requested = week?.pool ?? params.get("category");
     // Six pairs need twelve players: a smaller pool (asked for or not) gives way to a random one that fits.
@@ -66,7 +74,7 @@ function PackageDealInner() {
     const poolId =
       requested && isValidPoolId(requested) && poolSize(requested) >= needed ? requested : pickRandomPool(needed);
     setDraft(createPackageDraft(poolId, DIFFICULTY));
-  }, [week, setDraft, params, DIFFICULTY]);
+  }, [week, setDraft, params, DIFFICULTY, resume]);
 
   const done = draft?.phase === "done";
   // At the end, each side's three pairs become its best five.

@@ -26,6 +26,9 @@ import PageSkeleton from "@/components/ui/PageSkeleton";
 import NewGamePerUrl from "@/components/draft/NewGamePerUrl";
 import CenteredMessage from "@/components/ui/CenteredMessage";
 
+/** Saved at every step, so a refresh picks the game up where it was (src/data/activeGame). */
+const GAME = { mode: "mystery", label: "Mystery" };
+
 export default function MysteryPage() {
   return (
     <Suspense fallback={<PageSkeleton />}>
@@ -49,15 +52,27 @@ function MysteryInner() {
   const modeWeek = useModeWeekRun("mystery");
   const week = modeWeek?.week ?? null;
   const DIFFICULTY = week?.cpu ?? parseDifficulty(params.get("diff"), DEFAULT_DIFFICULTY);
-  const { draft, setDraft, bid, pass, place } = useModeDraft(null);
-  const origin = useGameOrigin();
   const [hints, setHints] = useState<Hints>(NO_HINTS);
   const [hintsSpent, setHintsSpent] = useState(0);
+  // The hints bought are saved with the draft (their cost is already off the budget).
+  const { draft, setDraft, bid, pass, place, resume } = useModeDraft(null, undefined, GAME, { hints, hintsSpent });
+  const origin = useGameOrigin();
+  /** A resumed game's hints for the player up: kept when he first shows (not wiped as a new player). */
+  const resumedHints = useRef<Hints | null>(null);
   const initRef = useRef(false);
 
   useEffect(() => {
     if (initRef.current) return;
     initRef.current = true;
+    const saved = resume();
+    if (saved) {
+      const extra = saved.extra as { hints?: Hints; hintsSpent?: number } | undefined;
+      resumedHints.current = extra?.hints ?? null;
+      setHints(extra?.hints ?? NO_HINTS);
+      setHintsSpent(extra?.hintsSpent ?? 0);
+      setDraft(saved.draft);
+      return;
+    }
     const requested = week?.pool ?? params.get("category");
     const poolId = requested && isValidPoolId(requested) ? requested : pickRandomPool();
     seedBrowserGame(week?.seed ?? `mystery-${Date.now()}`);
@@ -68,12 +83,15 @@ function MysteryInner() {
     }
     // mode: the CPU only knows what a person would, plus the hints it buys (src/domain/cpu/mysteryBrain).
     setDraft(createModeDraft({ category: poolId, pool, difficulty: DIFFICULTY, mode: "mystery" }));
-  }, [week, params, router, setDraft, DIFFICULTY]);
+  }, [week, params, router, setDraft, DIFFICULTY, resume]);
 
   // Hints belong to the player up for bid: a new player starts with none.
   const currentId = draft?.currentPlayer?.id;
   useEffect(() => {
-    setHints(NO_HINTS);
+    if (currentId === undefined) return;
+    const kept = resumedHints.current;
+    resumedHints.current = null;
+    setHints(kept ?? NO_HINTS);
   }, [currentId]);
 
   const buyHint = useCallback(

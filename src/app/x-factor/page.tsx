@@ -23,6 +23,9 @@ import PageSkeleton from "@/components/ui/PageSkeleton";
 import NewGamePerUrl from "@/components/draft/NewGamePerUrl";
 import CenteredMessage from "@/components/ui/CenteredMessage";
 
+/** Saved at every step, so a refresh picks the game up where it was (src/data/activeGame). */
+const GAME = { mode: "xfactor", label: "X-Factor" };
+
 export default function XFactorPage() {
   return (
     <Suspense fallback={<PageSkeleton />}>
@@ -45,18 +48,23 @@ function XFactorInner() {
   const modeWeek = useModeWeekRun("xfactor");
   const week = modeWeek?.week ?? null;
   const difficulty = week?.cpu ?? parseDifficulty(params.get("diff"), "starter");
-  const { draft, setDraft, bid, pass, place } = useModeDraft(null);
+  const { draft, setDraft, bid, pass, place, resume } = useModeDraft(null, undefined, GAME);
   const origin = useGameOrigin();
   const seedRef = useRef<string | null>(null);
 
   useEffect(() => {
     if (seedRef.current) return;
     seedRef.current = week?.seed ?? `xfactor-${Date.now()}`;
+    const saved = resume();
+    if (saved) {
+      setDraft(saved.draft);
+      return;
+    }
     seedBrowserGame(seedRef.current);
     const requested = week?.pool ?? params.get("category");
     const poolId = requested && isValidPoolId(requested) ? requested : pickRandomPool(10);
     setDraft(createSoloModeDraft("xfactor", poolId, difficulty));
-  }, [week, difficulty, params, setDraft]);
+  }, [week, difficulty, params, setDraft, resume]);
 
   const done = draft?.phase === "done";
   const series = useMemo(() => {

@@ -47,12 +47,16 @@ import { historyOf, serializeModeRoster, seriesLogOf } from "@/domain/modes/mode
 import { getPool } from "@/domain/players/pools";
 import { pickRandomPool } from "@/domain/players/randomPool";
 import { seedBrowserGame } from "@/domain/rng";
+import { resumableState, useSaveActiveState } from "@/hooks/activeGame";
 import { teamStrength, type SeriesResult } from "@/domain/simulation/simulation";
 import TierRating from "@/components/ui/TierRating";
 import type { CategoryId } from "@/domain/types";
 import { useScrollIntoView } from "@/hooks/useScrollIntoView";
 import PageSkeleton from "@/components/ui/PageSkeleton";
 import CenteredMessage from "@/components/ui/CenteredMessage";
+
+/** Its draft is saved at every step, so a refresh picks it up where it was (src/data/activeGame). A solo run can't be resigned. */
+const GAME = { mode: "playoff-run", label: "Playoff Run", solo: true };
 
 export default function PlayoffRunPage() {
   return (
@@ -402,6 +406,7 @@ function PlayoffRunInner() {
   // Phones show one panel at a time: your roster or the other 7 GMs.
   const [rosterTab, setRosterTab] = useState<"mine" | "field">("mine");
   const initRef = useRef(false);
+  useSaveActiveState(GAME, state, !!state?.done);
 
   const start = useCallback(() => {
     seedBrowserGame(`playoff-${Date.now()}`);
@@ -417,7 +422,10 @@ function PlayoffRunInner() {
   useEffect(() => {
     if (initRef.current) return;
     initRef.current = true;
-    start();
+    // Left mid-draft: pick it back up.
+    const saved = resumableState(GAME.mode) as GroupState | null;
+    if (saved) setState(saved);
+    else start();
   }, [start]);
 
   const act = useCallback(
