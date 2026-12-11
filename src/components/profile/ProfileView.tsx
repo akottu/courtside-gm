@@ -125,9 +125,14 @@ export default function ProfileView({ userId }: { userId: string }) {
           {isFriend && <ChallengeButton targetId={userId} size="md" />}
           {!isOwnProfile && <FriendButton targetId={userId} />}
           {isOwnProfile && (
-            <Link href="/profile" className="text-xs font-semibold text-brand-400 hover:text-brand-300">
-              Edit profile <Icon name="arrow_forward" />
-            </Link>
+            <div className="flex flex-col items-end gap-1">
+              <Link href="/profile" className="text-xs font-semibold text-brand-400 hover:text-brand-300">
+                Edit profile <Icon name="arrow_forward" />
+              </Link>
+              <Link href="/shop" className="text-xs font-semibold text-brand-400 hover:text-brand-300">
+                Shop <Icon name="arrow_forward" />
+              </Link>
+            </div>
           )}
         </div>
       </HeaderBanner>

@@ -158,10 +158,10 @@ export default function ProfilePage() {
               {profile?.username && (
                 <Link
                   href={`/u/${profile.username}`}
-                  className="text-xs text-neutral-400 underline-offset-2 hover:text-brand-400 hover:underline"
-                  title="View your public profile"
+                  className="text-xs font-semibold text-brand-400 hover:text-brand-300"
+                  title={`courtsidegm.com/u/${profile.username}`}
                 >
-                  courtsidegm.com/u/<span className="text-neutral-200">{profile.username}</span>
+                  View my profile <Icon name="arrow_forward" />
                 </Link>
               )}
             </div>
