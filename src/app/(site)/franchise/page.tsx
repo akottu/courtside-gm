@@ -14,7 +14,6 @@ import {
   hoursBeforeItCanLeave,
   leaveInLabel,
   LOT_LIFE_HOURS,
-  tierOf,
   franchiseFacility,
   franchiseMonth,
   rosterScore,
@@ -27,6 +26,7 @@ import {
 import { facilityFor } from "@/domain/modes/fullGm";
 import FranchiseMonthResults from "@/components/franchise/FranchiseMonthResults";
 import FranchiseCoachLot from "@/components/franchise/FranchiseCoachLot";
+import { FRANCHISE_PINK } from "@/components/franchise/franchiseColors";
 import { coachById, type FranchiseCoachView } from "@/domain/modes/franchiseCoach";
 import PrizeLine from "@/components/progression/PrizeLine";
 import FranchiseRoster, { asFranchisePlayer } from "@/components/franchise/FranchiseRoster";
@@ -77,14 +77,6 @@ interface Overview {
   months: { month: string; champion: string | null }[];
   me?: Me;
 }
-
-/** A lot's colour by how good the player is (the board itself has no tiers). */
-const TIER_COLOR: Record<LotTier, string> = {
-  star: "#f59e0b",
-  starter: "#38bdf8",
-  role: "#a78bfa",
-  bench: "#a3a3a3",
-};
 
 const asPlayer = asFranchisePlayer;
 const HOUR = 3600_000;
@@ -438,16 +430,15 @@ function LotCard({
   // Spending money can knock your facilities down a tier.
   const facilityLoss =
     me && !short ? facilityFor(me.money).bonus - facilityFor(Math.max(0, me.money - price)).bonus : 0;
-  const color = TIER_COLOR[tierOf(lot.player.rating)];
   let action = "Claim";
   if (!signedIn) action = "Sign in to claim";
   else if (me && !plan) action = myPlayers.some((p) => p.id === lot.player.id) ? "On your team" : "Wouldn't help";
   else if (short) action = `Need $${price - (me?.money ?? 0)} more`;
   return (
-    <article className={`${card} flex flex-col gap-2.5 p-3.5`} style={{ borderColor: `${color}55` }}>
+    <article className={`${card} flex flex-col gap-2.5 p-3.5`} style={{ borderColor: `${FRANCHISE_PINK}55` }}>
       <p
         className="text-2xs font-bold uppercase tracking-[0.12em]"
-        style={{ color: staysFor > 0 ? color : "#f87171" }}
+        style={{ color: staysFor > 0 ? FRANCHISE_PINK : "#f87171" }}
         title="Each player leaves at a random time, 2 to 3 days after he's listed"
       >
         {staysFor > 0 ? `Here ${leaveInLabel(staysFor)} more` : "Could leave any time"}
@@ -488,7 +479,7 @@ function LotCard({
       <button
         onClick={onClaim}
         disabled={!signedIn || !me || !plan || short || busy}
-        className="mt-auto min-h-10 rounded-xl bg-brand-500 px-3 text-sm font-bold text-neutral-950 transition hover:bg-brand-400 disabled:bg-neutral-800 disabled:text-neutral-400"
+        className="mt-auto min-h-10 rounded-xl bg-fuchsia-500 px-3 text-sm font-bold text-neutral-950 transition hover:bg-fuchsia-400 disabled:bg-neutral-800 disabled:text-neutral-400"
       >
         {busy ? "Claiming…" : action === "Claim" ? `Claim for $${price}` : action}
       </button>
