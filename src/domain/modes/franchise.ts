@@ -78,8 +78,10 @@ export const DAILY_MONEY = 10;
 export const LATE_MONEY = 5;
 
 export type LotTier = "star" | "starter" | "role" | "bench";
-/** Spots on the board. */
+/** Spots on the board: one head coach (whenever one is left to list) and the players. */
 export const BOARD_SIZE = 10;
+/** Players on the board: every spot but the head coach's. */
+export const BOARD_PLAYERS = BOARD_SIZE - 1;
 /** The least rating a lot can have: anyone lower never beats a minimum contract by enough to matter. */
 export const LOT_MIN_RATING = 72;
 
@@ -236,8 +238,8 @@ export function openingPrice(p: Player, rnd: () => number = Math.random): number
 
 /** What an empty spot plays as (a minimum contract): 65 through December 2026. */
 export const FILLER_RATING = 65;
-/** From January 2027 an empty spot plays as a 60, so a cheap bench signing is worth more. */
-export const FILLER_RATING_LOWER = 60;
+/** From January 2027 an empty spot plays as a 50, so a cheap bench signing is worth more. */
+export const FILLER_RATING_LOWER = 50;
 export const FILLER_LOWER_FROM = "2027-01";
 
 /** What an empty spot plays as in this Franchise month ("2027-01"); with no month, the original 65. */

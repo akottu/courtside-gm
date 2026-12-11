@@ -39,3 +39,30 @@ export async function fetchFranchiseHistory(
       .filter((r): r is FranchiseMonthResult => r !== null),
   };
 }
+
+/**
+ * A GM's own Franchise team in each of `months` (null for a month they had
+ * none), and where they finished in those that are over, for the home card's
+ * "Your team". Reads only those months.
+ */
+export async function fetchMyFranchiseMonths(
+  client: SupabaseClient,
+  userId: string,
+  months: string[],
+): Promise<{ teams: FranchiseMonthTeam[]; results: FranchiseMonthResult[] }> {
+  const [teams, results] = await Promise.all([
+    client.from("franchise_teams").select("month, roster, coach").eq("user_id", userId).in("month", months),
+    client.from("franchise_results").select("month, standings").in("month", months),
+  ]);
+  if (teams.error) throw new Error(teams.error.message);
+  if (results.error) throw new Error(results.error.message);
+  return {
+    teams: (teams.data ?? []) as FranchiseMonthTeam[],
+    results: ((results.data ?? []) as { month: string; standings: { userId: string; rank: number; score: number }[] }[])
+      .map((r) => {
+        const mine = r.standings.find((s) => s.userId === userId);
+        return mine ? { month: r.month, rank: mine.rank, score: mine.score, teams: r.standings.length } : null;
+      })
+      .filter((r): r is FranchiseMonthResult => r !== null),
+  };
+}

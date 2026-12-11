@@ -20,7 +20,7 @@ const benchGuy = all.find((p) => p.rating === 75 && !five.some((q) => q.id === p
 
 // ── Happy ────────────────────────────────────────────────────────────
 
-test("December 2026 plays open spots as 65s; January 2027 on as 60s", () => {
+test("December 2026 plays open spots as 65s; January 2027 on as 50s", () => {
   assert.equal(fillerRating("2026-12"), FILLER_RATING);
   assert.equal(fillerRating(FILLER_LOWER_FROM), FILLER_RATING_LOWER);
   assert.equal(fillerRating("2027-06"), FILLER_RATING_LOWER);

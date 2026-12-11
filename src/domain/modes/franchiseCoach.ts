@@ -35,9 +35,6 @@ export const COACH_STYLES: Record<CoachStyle, { label: string; lifts: string; sh
   motion: { label: "Motion", lifts: "all five starters, at half", share: 0.5 },
 };
 
-/** At most one coach on the board; when a spot opens and none is up, this is the chance it's a coach. */
-export const COACH_LOT_CHANCE = 0.15;
-
 const byId = new Map(COACHES.map((c) => [c.id, c]));
 
 /** A coach by id, or null. */
@@ -86,9 +83,14 @@ export function coachOpeningPrice(coach: Coach, fairPrice: (rating: number) => n
   return Math.max(1, Math.round(fairPrice(coach.rating - 8) * (0.8 + rnd() * 0.45)));
 }
 
-/** A coach for an empty spot: one not yet listed this month (`listed`: coach ids), or null when all have been. */
-export function pickLotCoach(listed: Set<string>, rnd: () => number): Coach | null {
-  const options = COACHES.filter((c) => !listed.has(c.id));
+/**
+ * The coach for the board's coach spot: one not yet listed this month
+ * (`listed`: coach ids), or, once all have been, one listed but never hired
+ * (`hired`: coach ids claimed this month). Null only when every coach has been hired.
+ */
+export function pickLotCoach(listed: Set<string>, rnd: () => number, hired: Set<string> = listed): Coach | null {
+  const fresh = COACHES.filter((c) => !listed.has(c.id));
+  const options = fresh.length ? fresh : COACHES.filter((c) => !hired.has(c.id));
   return options.length ? options[Math.floor(rnd() * options.length)] : null;
 }
 

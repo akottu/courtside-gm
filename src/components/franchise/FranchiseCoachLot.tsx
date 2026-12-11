@@ -51,7 +51,7 @@ export default function FranchiseCoachLot({
         style={{ color: staysFor > 0 ? FRANCHISE_PINK : "#f87171" }}
         title="Each lot leaves at a random time, 2 to 3 days after it's listed"
       >
-        Head coach · {staysFor > 0 ? `here ${leaveInLabel(staysFor)} more` : "could leave any time"}
+        {staysFor > 0 ? `Here ${leaveInLabel(staysFor)} more` : "Could leave any time"}
       </p>
       <div className="flex items-center gap-2.5">
         <span

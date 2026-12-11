@@ -15,8 +15,10 @@
 import { before, test } from "node:test";
 import assert from "node:assert/strict";
 import {
+  BOARD_PLAYERS,
   BOARD_SIZE,
   LOT_MIN_RATING,
+  franchisePlayers,
   tierOf,
   daysInMonth,
   franchiseMonth,
@@ -126,6 +128,86 @@ test("a lot whose player can't be found any more is taken off and its spot refil
     dropped_at: string | null;
   };
   assert.notEqual(row.dropped_at, null, "the lost lot is dropped");
+});
+
+/** The month's open lots as stored, by spot. */
+async function openLotsOf(month: string) {
+  return check(
+    await admin
+      .from("franchise_lots")
+      .select("id, slot, coach, player_id")
+      .eq("month", month)
+      .is("claimed_by", null)
+      .is("dropped_at", null)
+      .order("slot"),
+    "lots",
+  ) as { id: string; slot: number; coach: string | null; player_id: number | null }[];
+}
+
+test("a new month's board has one head coach and the rest players", async () => {
+  const at = midMonth();
+  const month = franchiseMonth(at);
+  await frozenAt(at, async () => {
+    assert.equal((await GET(getReq("/api/franchise"))).status, 200);
+  });
+  const lots = await openLotsOf(month);
+  assert.equal(lots.filter((l) => l.coach).length, 1, "one coach");
+  assert.equal(lots.filter((l) => l.player_id !== null).length, BOARD_PLAYERS, "the rest players");
+});
+
+test("a board of players with no coach takes one in a spot past them, and the next player to leave isn't replaced", async () => {
+  const at = midMonth();
+  const month = franchiseMonth(at);
+  const ids = Array.from(
+    new Set(
+      franchisePlayers()
+        .filter((p) => p.rating >= LOT_MIN_RATING)
+        .map((p) => p.id),
+    ),
+  ).slice(0, BOARD_SIZE);
+  check(
+    await admin.from("franchise_lots").insert(
+      ids.map((player_id, slot) => ({
+        month,
+        slot,
+        tier: tierOf(LOT_MIN_RATING),
+        player_id,
+        start_price: 10,
+        listed_at: at.toISOString(),
+      })),
+    ),
+    "a board of players",
+  );
+  await frozenAt(at, async () => {
+    assert.equal((await GET(getReq("/api/franchise"))).status, 200);
+  });
+  const before = await openLotsOf(month);
+  assert.deepEqual(
+    before.filter((l) => l.coach).map((l) => l.slot),
+    [BOARD_SIZE],
+    "the coach is listed in the spot after the players'",
+  );
+  assert.equal(before.filter((l) => l.player_id !== null).length, BOARD_SIZE, "no player is taken off for him");
+  // Listed at the database's clock, not the test's frozen one: list him "now" so he doesn't count as gone.
+  const coachLot = before.find((l) => l.coach)!;
+  check(
+    await admin.from("franchise_lots").update({ listed_at: at.toISOString() }).eq("id", coachLot.id),
+    "list the coach now",
+  );
+  const leaving = before.find((l) => l.slot === 4)!;
+  check(await admin.from("franchise_lots").update({ dropped_at: at.toISOString() }).eq("id", leaving.id), "drop");
+  await frozenAt(at, async () => {
+    const json = await (await GET(getReq("/api/franchise"))).json();
+    assert.equal(json.board.length, BOARD_SIZE, "a coach and the other players");
+  });
+  const after = await openLotsOf(month);
+  assert.ok(!after.some((l) => l.slot === 4), "spot 4 stays empty");
+  assert.equal(after.filter((l) => l.player_id !== null).length, BOARD_PLAYERS);
+  assert.deepEqual(
+    after.filter((l) => l.coach).map((l) => l.id),
+    [coachLot.id],
+    "the same coach is still up",
+  );
 });
 
 test("the first visit in a new month finishes last month: standings, a final, a champion and the playoff prizes", async () => {

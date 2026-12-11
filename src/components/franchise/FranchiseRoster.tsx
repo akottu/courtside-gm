@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import PlayerCard from "@/components/draft/PlayerCard";
 import { designateStars, GM_POSITIONS, gmImpact, gmPenalty, seatGm } from "@/domain/modes/fullGm";
 import { coachById, liftedSeats, type FranchiseCoachView } from "@/domain/modes/franchiseCoach";
@@ -14,10 +15,13 @@ export const asFranchisePlayer = (p: FranchisePlayerView): Player =>
  * re-seats it in its best spots (src/domain/modes/fullGm seatGm), shown with
  * the same cards as a game's final lineups, each spot with its weight in the
  * power (the Star ⭐ ×2, Co-Stars 🌟 ×1.5) and what was paid for each
- * player; open spots play as minimum contracts.
+ * player; open spots play as minimum contracts. The head coach, the 14th
+ * spot, sits under the center.
  */
-/** Spots in the first of the two columns: the starters and the 6th man. */
-const FIRST_COLUMN = 6;
+/** The starters: the coach's row comes after them. */
+const STARTERS = 5;
+/** Rows in the first of the two columns: the starters and the 6th man, plus the coach when he's shown (7 of the 14). */
+const FIRST_COLUMN = STARTERS + 1;
 
 export default function FranchiseRoster({
   players,
@@ -25,15 +29,21 @@ export default function FranchiseRoster({
   coach,
   month,
   oneColumn = false,
+  startersOnly = false,
+  coachEmpty,
 }: {
   players: Player[];
-  paid: FranchisePlayerView[];
-  /** The head coach, shown above the roster; the spots his style lifts say so. */
+  paid: Pick<FranchisePlayerView, "id" | "paid">[];
+  /** The head coach, shown under the center; the spots his style lifts say so. Undefined: no coach row. */
   coach?: FranchiseCoachView | null;
   /** All 13 spots in one column, for a roster shown beside another. */
   oneColumn?: boolean;
   /** The Franchise month ("2027-01"), for what an open spot plays as. */
   month?: string;
+  /** Only the five starters and the coach, in one column (the home card). */
+  startersOnly?: boolean;
+  /** What an empty coach's spot says (FranchiseCoachRow's default: hire one off the board). */
+  coachEmpty?: string;
 }) {
   const seated = seatGm(players);
   const stars = designateStars(seated);
@@ -74,17 +84,24 @@ export default function FranchiseRoster({
       </li>
     );
   };
-  const slots = seated.map((_, i) => i);
-  // Two columns on wide screens: the five starters and the 6th man, then the other seven.
+  // The 14 rows: the five starters, the head coach, then the bench.
+  const rows: ReactNode[] = (startersOnly ? seated.slice(0, STARTERS) : seated).map((_, i) => spot(i));
+  if (coach !== undefined)
+    rows.splice(
+      STARTERS,
+      0,
+      <li key="coach" className="min-w-0">
+        <FranchiseCoachRow coach={coach} empty={coachEmpty} />
+      </li>,
+    );
+  // Two columns on wide screens: starters, coach and 6th man (seven rows each with a coach), then the rest.
+  const split = FIRST_COLUMN + (coach !== undefined ? 1 : 0);
   return (
-    <div className={`grid min-w-0 grid-cols-1 gap-1.5 md:items-start ${oneColumn ? "" : "md:grid-cols-2"}`}>
-      {coach !== undefined && (
-        <div className={oneColumn ? "" : "md:col-span-2"}>
-          <FranchiseCoachRow coach={coach} />
-        </div>
-      )}
-      <ul className="flex min-w-0 flex-col gap-1.5">{slots.slice(0, FIRST_COLUMN).map(spot)}</ul>
-      <ul className="flex min-w-0 flex-col gap-1.5">{slots.slice(FIRST_COLUMN).map(spot)}</ul>
+    <div
+      className={`grid min-w-0 grid-cols-1 gap-1.5 md:items-start ${oneColumn || startersOnly ? "" : "md:grid-cols-2"}`}
+    >
+      <ul className="flex min-w-0 flex-col gap-1.5">{rows.slice(0, split)}</ul>
+      <ul className="flex min-w-0 flex-col gap-1.5">{rows.slice(split)}</ul>
     </div>
   );
 }

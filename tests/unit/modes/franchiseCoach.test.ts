@@ -74,15 +74,31 @@ test("hiring a better coach is a plan; hiring the same one, or a worse one, isn'
   assert.equal(planCoach(PLAYERS, best, weak), null);
 });
 
-test("the board lists a coach not yet listed this month, and none once all have been", () => {
+test("the board lists a coach not yet listed this month while there is one", () => {
   const all = new Set(allCoaches().map((c) => c.id));
   const left = allCoaches()[3];
   all.delete(left.id);
-  assert.equal(pickLotCoach(all, () => 0.5)?.id, left.id);
-  all.add(left.id);
+  assert.equal(pickLotCoach(all, () => 0.5, new Set())?.id, left.id);
+});
+
+test("once every coach has been listed, the board lists again one nobody hired", () => {
+  const all = new Set(allCoaches().map((c) => c.id));
+  const unhired = allCoaches()[5];
+  const hired = new Set(all);
+  hired.delete(unhired.id);
+  assert.equal(pickLotCoach(all, () => 0.5, hired)?.id, unhired.id);
+});
+
+test("with every coach hired this month, there's no coach to list", () => {
+  const all = new Set(allCoaches().map((c) => c.id));
+  assert.equal(
+    pickLotCoach(all, () => 0.5, all),
+    null,
+  );
   assert.equal(
     pickLotCoach(all, () => 0.5),
     null,
+    "with no hired set, every listed coach counts as hired",
   );
 });
 
