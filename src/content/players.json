@@ -13299,20 +13299,22 @@
   },
   {
     "id": 90001,
-    "name": "The Monstars",
-    "number": 0,
+    "name": "Pound",
+    "number": 34,
     "positions": [
       "PF",
-      "C"
+      "C",
+      "SF"
     ],
     "era": "1990s",
     "teams": [
-      "Moron Mountain"
+      "Monstars"
     ],
-    "rating": 49,
+    "rating": 91,
     "accolades": [
-      "Stolen NBA Talent",
-      "Space Jam Villains"
+      "Space Jam",
+      "Monstars captain",
+      "Charles Barkley's talent"
     ],
     "categories": []
   },

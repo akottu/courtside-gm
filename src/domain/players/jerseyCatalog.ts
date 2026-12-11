@@ -72,3 +72,35 @@ export function jerseyCatalog(entries: readonly PoolEntry[], players: readonly P
       a.number - b.number,
   );
 }
+
+/**
+ * The players with a 90+ version who are only in the pools, not in
+ * players.json (Joakim Noah, Brandon Roy, Chronos…): each as his best version,
+ * so the locker can show his jerseys and the Legends achievement can name him.
+ * Built into jerseyIndex.generated.ts beside the jerseys.
+ */
+export function jerseyPlayers(entries: readonly PoolEntry[], players: readonly Player[]): Player[] {
+  const known = new Set(players.map((p) => p.id));
+  const best = new Map<number, PoolEntry>();
+  for (const e of entries) {
+    if (known.has(e.playerId) || e.rating < JERSEY_MIN_RATING) continue;
+    const b = best.get(e.playerId);
+    // His best version; among equals the first by entry id, so the pools' order doesn't matter.
+    if (!b || e.rating > b.rating || (e.rating === b.rating && e.entryId < b.entryId)) best.set(e.playerId, e);
+  }
+  return Array.from(best.values())
+    .sort((a, b) => a.playerId - b.playerId)
+    .map((e) => ({
+      id: e.playerId,
+      name: e.name,
+      number: e.number,
+      ...(e.doubleZero ? { doubleZero: true } : {}),
+      positions: e.positions,
+      era: e.era,
+      teams: [e.team, ...e.teams.filter((t) => !isTeam(t, e.team))],
+      rating: e.rating,
+      accolades: e.accolades,
+      categories: [],
+      country: e.country,
+    }));
+}
