@@ -44,7 +44,7 @@ export default function FranchiseRoster({
   const impactNote = (i: number): { text: string; tone: "star" | "costar" | "plain" | "dim" } => {
     const { multiplier, role } = gmImpact(i, stars);
     return {
-      text: `${role === "star" ? "⭐ " : role === "costar" ? "🌟 " : ""}×${+multiplier.toFixed(2)}${lifted.has(i) && coach ? ` · +${coach.boost} coach` : ""}`,
+      text: `${role === "star" ? "⭐ " : role === "costar" ? "🌟 " : ""}×${+multiplier.toFixed(2)}${lifted.has(i) && coach ? ` +${coach.boost}` : ""}`,
       tone: role === "star" ? "star" : role === "costar" ? "costar" : multiplier >= 0.6 ? "plain" : "dim",
     };
   };

@@ -64,7 +64,7 @@ export default function FranchiseCoachLot({
           <Icon name="sports" />
         </span>
         <div className="min-w-0">
-          <p className="truncate text-sm font-bold text-white">{c.name}</p>
+          <p className="text-sm font-bold leading-tight text-white [overflow-wrap:anywhere]">{c.name}</p>
           <p className="text-xs text-neutral-400">
             <span className="font-mono font-bold text-neutral-200">{c.rating}</span> · {c.styleLabel}
           </p>
