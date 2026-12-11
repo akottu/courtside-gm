@@ -3,12 +3,12 @@
  * calendar month, from one live board everybody shares.
  *
  * - The board always has 10 lots, each any player at all: a board can be
- *   full of stars or full of bench guys (they expire anyway). Each lot opens
- *   at its own price, a little above or below what the player is worth, and
- *   the price falls every hour: whatever it opened at, it reaches $0 after
- *   LOT_DAYS days. A player still unclaimed after a free day is dropped.
- *   Whenever a lot is claimed or dropped, a new player takes the spot with a
- *   fresh price.
+ *   full of stars or full of bench guys (they leave soon anyway). Each lot
+ *   opens at its own price, a little above or below what the player is worth.
+ *   At 3 to 5 random moments its price drops 15-35%, and at a random time
+ *   2 to 3 days after it was listed it leaves the board, claimed or not
+ *   (lotSchedule: the same for everyone, drawn from the lot's id). Whenever a
+ *   lot is claimed or leaves, a new player takes the spot with a fresh price.
  * - First come, first served: claiming a lot pays its price right now.
  *   Claim as many as you can afford, any time.
  * - Money: $50 the day you join, plus $10 every other day you show up (open
@@ -40,13 +40,35 @@ import {
 } from "./fullGm";
 import { bestEntries, versionEntries } from "@/domain/players/poolData";
 import { poolEntryToPlayer } from "@/domain/types";
+import { random, withSeed } from "@/domain/rng";
 import type { Player } from "@/domain/types";
 
-export const LOT_DAYS = 7;
 const HOUR = 60 * 60 * 1000;
-/** Hours until a lot's price reaches $0, and until an unclaimed free player is dropped. */
-export const FREE_AT_HOURS = LOT_DAYS * 24;
-export const DROP_AT_HOURS = FREE_AT_HOURS + 24;
+/** A lot leaves the board this many hours after it's listed, at a random time in between. */
+export const LOT_LIFE_HOURS = { min: 48, max: 72 } as const;
+/** How many times its price drops while it's up, and by how much each time (a share of the price then). */
+export const LOT_DROPS = { min: 3, max: 5, cut: { min: 0.15, max: 0.35 } } as const;
+
+/** A lot's life on the board: when it leaves, and when and by how much its price drops. */
+export interface LotSchedule {
+  /** Hours after listing when it leaves the board. */
+  leaveAtHours: number;
+  /** In order: hours after listing, and what's left of the price after (0.65-0.85). */
+  drops: { atHours: number; keep: number }[];
+}
+
+/** A lot's schedule, drawn from its id so the board, the claim and every visitor agree. */
+export function lotSchedule(lotId: string): LotSchedule {
+  return withSeed(`franchise-lot:${lotId}`, () => {
+    const leaveAtHours = LOT_LIFE_HOURS.min + random("leave") * (LOT_LIFE_HOURS.max - LOT_LIFE_HOURS.min);
+    const count = LOT_DROPS.min + Math.floor(random("count") * (LOT_DROPS.max - LOT_DROPS.min + 1));
+    const drops = Array.from({ length: count }, () => ({
+      atHours: random("at") * leaveAtHours,
+      keep: 1 - (LOT_DROPS.cut.min + random("cut") * (LOT_DROPS.cut.max - LOT_DROPS.cut.min)),
+    })).sort((x, y) => x.atHours - y.atHours);
+    return { leaveAtHours, drops };
+  });
+}
 
 export const START_MONEY = 50;
 export const DAILY_MONEY = 10;
@@ -71,16 +93,22 @@ export function fairPrice(rating: number): number {
   return Math.max(1, Math.round(3 * Math.exp((rating - 76) / 7.2)));
 }
 
-/** The price of a lot opened at `start`, `hours` after it opened: down a little every hour, $0 at FREE_AT_HOURS. */
-export function lotPrice(start: number, listedAt: string | number, now = Date.now()): number {
-  const hours = Math.floor((now - new Date(listedAt).getTime()) / HOUR);
-  if (hours >= FREE_AT_HOURS) return 0;
-  return Math.max(1, Math.ceil((start * (FREE_AT_HOURS - Math.max(0, hours))) / FREE_AT_HOURS));
+/** The price of a lot opened at `start`, at `now`: every drop so far taken off (never under $1). */
+export function lotPrice(lotId: string, start: number, listedAt: string | number, now = Date.now()): number {
+  const hours = (now - new Date(listedAt).getTime()) / HOUR;
+  let price = start;
+  for (const d of lotSchedule(lotId).drops) if (d.atHours <= hours) price = Math.max(1, Math.round(price * d.keep));
+  return price;
 }
 
-/** Whether an unclaimed lot is past its free day and should make way for someone new. */
-export function lotExpired(listedAt: string | number, now = Date.now()): boolean {
-  return now - new Date(listedAt).getTime() >= DROP_AT_HOURS * HOUR;
+/** Whether a lot has left the board (its leaving time has come). */
+export function lotExpired(lotId: string, listedAt: string | number, now = Date.now()): boolean {
+  return now - new Date(listedAt).getTime() >= lotSchedule(lotId).leaveAtHours * HOUR;
+}
+
+/** Hours until a lot could leave (0 once it's past LOT_LIFE_HOURS.min: it could go any time). */
+export function hoursBeforeItCanLeave(listedAt: string | number, now = Date.now()): number {
+  return Math.max(0, LOT_LIFE_HOURS.min - (now - new Date(listedAt).getTime()) / HOUR);
 }
 
 // ── Months and days (Eastern time, like the daily and weekly challenges) ──

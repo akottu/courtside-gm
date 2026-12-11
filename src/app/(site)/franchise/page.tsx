@@ -9,10 +9,10 @@ import { card, PageHeader, PageMain, SectionLabel } from "@/components/ui";
 import { useAuth } from "@/hooks/AuthContext";
 import {
   DAILY_MONEY,
-  FREE_AT_HOURS,
   FRANCHISE_PLAYOFF_TEAMS,
   FRANCHISE_PRIZES,
-  LOT_DAYS,
+  hoursBeforeItCanLeave,
+  LOT_LIFE_HOURS,
   tierOf,
   franchiseFacility,
   franchiseMonth,
@@ -83,6 +83,13 @@ const TIER_COLOR: Record<LotTier, string> = {
 
 const asPlayer = asFranchisePlayer;
 const HOUR = 3600_000;
+
+/** "1d 4h", "5h", "under 1h": how long a lot is sure to stay. */
+function leaveIn(hours: number): string {
+  const h = Math.floor(hours);
+  if (h < 1) return "under 1h";
+  return h >= 24 ? `${Math.floor(h / 24)}d ${h % 24}h` : `${h}h`;
+}
 
 /** Franchise of the Month: one live board, one 13-man team, a month to build it. */
 export default function FranchisePage() {
@@ -268,7 +275,8 @@ export default function FranchisePage() {
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <SectionLabel id="board-h">The board</SectionLabel>
               <p className="text-xs text-neutral-400">
-                Prices fall every hour and hit $0 after {LOT_DAYS} days. Claimed players are replaced right away.
+                Prices drop at random times. Each player leaves at a random time {LOT_LIFE_HOURS.min / 24} to{" "}
+                {LOT_LIFE_HOURS.max / 24} days after he&rsquo;s listed. Claimed players are replaced right away.
               </p>
             </div>
             <div className="grid grid-cols-2 gap-2 sm:gap-2.5 lg:grid-cols-5">
@@ -398,15 +406,14 @@ function LotCard({
   signedIn: boolean;
   onClaim: () => void;
 }) {
-  const price = lotPrice(lot.startPrice, lot.listedAt, now);
-  const hours = Math.max(0, (now - new Date(lot.listedAt).getTime()) / HOUR);
-  const daysGone = Math.min(LOT_DAYS, Math.floor(hours / 24));
-  const free = hours >= FREE_AT_HOURS;
+  const price = lotPrice(lot.id, lot.startPrice, lot.listedAt, now);
+  // Before LOT_LIFE_HOURS.min he's sure to stay; after it he could go any time (lotSchedule).
+  const staysFor = hoursBeforeItCanLeave(lot.listedAt, now);
   const plan = me ? planClaim(myPlayers, asPlayer(lot.player), month) : null;
   const short = me ? price > me.money : false;
   // Spending money can knock your facilities down a tier.
   const facilityLoss =
-    me && !short ? facilityFor(me.money).bonus - facilityFor(Math.max(0, me.money - (free ? 0 : price))).bonus : 0;
+    me && !short ? facilityFor(me.money).bonus - facilityFor(Math.max(0, me.money - price)).bonus : 0;
   const color = TIER_COLOR[tierOf(lot.player.rating)];
   let action = "Claim";
   if (!signedIn) action = "Sign in to claim";
@@ -414,23 +421,13 @@ function LotCard({
   else if (short) action = `Need $${price - (me?.money ?? 0)} more`;
   return (
     <article className={`${card} flex flex-col gap-2.5 p-3.5`} style={{ borderColor: `${color}55` }}>
-      <div className="flex items-center justify-between gap-2">
-        <span className="text-2xs font-bold uppercase tracking-[0.12em]" style={{ color }}>
-          {free ? "Free today" : `${LOT_DAYS - daysGone}d left`}
-        </span>
-        <span
-          className="flex gap-0.5"
-          aria-label={free ? "Free today, then dropped" : `${LOT_DAYS - daysGone} days until free`}
-        >
-          {Array.from({ length: LOT_DAYS }, (_, i) => (
-            <span
-              key={i}
-              className="h-1.5 w-2 rounded-full"
-              style={{ background: i < LOT_DAYS - daysGone ? color : "#262626" }}
-            />
-          ))}
-        </span>
-      </div>
+      <p
+        className="text-2xs font-bold uppercase tracking-[0.12em]"
+        style={{ color: staysFor > 0 ? color : "#f87171" }}
+        title="Each player leaves at a random time, 2 to 3 days after he's listed"
+      >
+        {staysFor > 0 ? `Here ${leaveIn(staysFor)} more` : "Could leave any time"}
+      </p>
       <div className="flex items-center gap-2.5">
         <PlayerSilhouette
           teams={lot.player.teams}
@@ -447,7 +444,7 @@ function LotCard({
         </div>
       </div>
       <div className="flex items-baseline justify-between">
-        <span className="font-mono text-2xl font-extrabold text-white">{free ? "Free" : `$${price}`}</span>
+        <span className="font-mono text-2xl font-extrabold text-white">{`$${price}`}</span>
         {price < lot.startPrice && (
           <span className="font-mono text-xs text-neutral-500 line-through">${lot.startPrice}</span>
         )}
@@ -469,7 +466,7 @@ function LotCard({
         disabled={!signedIn || !me || !plan || short || busy}
         className="mt-auto min-h-10 rounded-xl bg-brand-500 px-3 text-sm font-bold text-neutral-950 transition hover:bg-brand-400 disabled:bg-neutral-800 disabled:text-neutral-400"
       >
-        {busy ? "Claiming…" : action === "Claim" ? `Claim for ${free ? "$0" : `$${price}`}` : action}
+        {busy ? "Claiming…" : action === "Claim" ? `Claim for $${price}` : action}
       </button>
     </article>
   );
