@@ -79,6 +79,7 @@ export function planBackpay(games: BackpayGame[], existing: LedgerRow[], cap: nu
   let gauntletStreak = 0;
   for (const g of sorted) {
     if (H2H.has(g.mode)) continue; // paid when the online game finished
+    if (g.mode === "group") continue; // group games pay through their own tables; these rows are history only
     const day = dayOf(g);
     want(
       "game",

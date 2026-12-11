@@ -32,7 +32,8 @@ function rows<T>(res: { data: unknown; error: { message: string } | null }, what
  */
 export async function missionPlays(db: SupabaseClient, userId: string, from: string): Promise<MissionPlay[]> {
   const [games, perfect, higherLower, beat, rescue, groups] = await Promise.all([
-    db.from("games").select(MISSION_COLUMNS).eq("user_id", userId).gte("played_at", from),
+    // Group games' rows (mode "group") are left out: their finishes count from group_members below.
+    db.from("games").select(MISSION_COLUMNS).eq("user_id", userId).neq("mode", "group").gte("played_at", from),
     // Perfect Team's tries only: the other daily puzzles' rated tries ("<format>:<day>") come from their own tables.
     db
       .from("puzzle_attempts")

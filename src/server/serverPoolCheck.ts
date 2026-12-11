@@ -13,7 +13,12 @@ import { isPoolUnlocked } from "@/domain/progression/poolUnlocks";
  */
 export async function playablePools(db: SupabaseClient, userId: string): Promise<(poolId: string) => boolean> {
   const [winsResult, profileResult] = await Promise.all([
-    db.from("games").select("id", { count: "exact", head: true }).eq("user_id", userId).eq("user_won", true),
+    db
+      .from("games")
+      .select("id", { count: "exact", head: true })
+      .eq("user_id", userId)
+      .eq("user_won", true)
+      .neq("mode", "group"),
     db.from("profiles").select("purchased_pools, unlocked_pools").eq("id", userId).maybeSingle(),
   ]);
 

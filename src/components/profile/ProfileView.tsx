@@ -13,6 +13,8 @@ import SavedGameCard from "@/components/results/SavedGameCard";
 import { useAuth } from "@/hooks/AuthContext";
 import { usePublicProfile } from "@/hooks/usePublicProfile";
 import { computeProfileStats, isHeadToHead } from "@/domain/simulation/stats";
+import { isGroupGameRow } from "@/domain/progression/bestLineups";
+import type { GameRecord } from "@/domain/gameRecord";
 import { useFriends } from "@/hooks/useFriends";
 import HeaderBanner from "@/components/ui/HeaderBanner";
 import BestTeams from "./BestTeams";
@@ -35,6 +37,9 @@ function StatTile({ label, value, sub }: { label: string; value: string; sub?: s
  * A player's public profile: name, title, record, ratings and recent games.
  * Shown at /profile/<id> and /u/<username>.
  */
+/** Played against other GMs: head to head, or a group game's series. */
+const vsGms = (g: GameRecord) => isHeadToHead(g) || isGroupGameRow(g);
+
 export default function ProfileView({ userId }: { userId: string }) {
   // A new profile starts at the top of the page.
   useLayoutEffect(() => {
@@ -59,9 +64,10 @@ export default function ProfileView({ userId }: { userId: string }) {
     }
   }, [username]);
 
-  // Every game against the CPU, in any mode (as the home page's Featured GM counts them).
-  const cpuGames = useMemo(() => (games ?? []).filter((g) => !isHeadToHead(g)), [games]);
-  const pvpGames = useMemo(() => (games ?? []).filter(isHeadToHead), [games]);
+  // Every game against the CPU, in any mode (as the home page's Featured GM counts them); against
+  // other GMs: head to head, and the series of group games.
+  const cpuGames = useMemo(() => (games ?? []).filter((g) => !vsGms(g)), [games]);
+  const pvpGames = useMemo(() => (games ?? []).filter(vsGms), [games]);
   const cpuStats = useMemo(() => computeProfileStats(cpuGames), [cpuGames]);
   const pvpStats = useMemo(() => computeProfileStats(pvpGames), [pvpGames]);
   const [statsTab, setStatsTab] = useState<"cpu" | "pvp">("cpu");

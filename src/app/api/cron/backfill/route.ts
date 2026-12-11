@@ -56,6 +56,7 @@ export async function GET(request: Request) {
       .select("user_id")
       .eq("category", theme.id)
       .eq("user_won", true)
+      .neq("mode", "group")
       .is("challenge_week", null)
       .gte("played_at", todayStart.toISOString());
 

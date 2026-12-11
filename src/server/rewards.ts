@@ -324,6 +324,8 @@ export async function syncPoolUnlocks(db: SupabaseClient, userId: string): Promi
       .select("user_roster")
       .eq("user_id", userId)
       .eq("user_won", true)
+      // Group games' rows are history only: they don't unlock pools.
+      .neq("mode", "group")
       .range(from, from + 999);
     for (const g of data ?? []) rosters.push(rosterIds(g.user_roster));
     if (!data || data.length < 1000) break;
