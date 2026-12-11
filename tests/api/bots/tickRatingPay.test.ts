@@ -132,6 +132,38 @@ test("the Gauntlet board pays the longest straight-win run first, from the saved
   assert.deepEqual(await gained(ids, before), RATING_HOURLY.other.slice(0, 2));
 });
 
+test("the Playoff Run board pays titles first, then the Playoff Run rating between GMs with as many titles", async () => {
+  const at = nextAfternoon();
+  const ids = await players(3);
+  // Players 0 and 1: one title each in five runs; player 1 has the higher rating. Player 2: no title, top rating.
+  const titles = [1, 1, 0];
+  await addGames(
+    titles.flatMap((n, p) =>
+      Array.from({ length: RATING_BOARD_MIN_GAMES }, (_, k) => ({
+        user_id: ids[p],
+        mode: "playoff-run",
+        user_won: k < n,
+        series_result: k < n ? "4-0" : "0-1",
+        played_at: new Date(at.getTime() - (10 - k) * HOUR).toISOString(),
+      })),
+    ),
+  );
+  await rate(ids[0], "playoff-run", 1300, new Date(at.getTime() - HOUR));
+  await rate(ids[1], "playoff-run", 1500, new Date(at.getTime() - HOUR));
+  await rate(ids[2], "playoff-run", 1900, new Date(at.getTime() - HOUR));
+  const before = await coinsOf(ids);
+
+  await passAt(GET, at, ids);
+
+  const ref = `playoff-runs@${payHour(at)}`;
+  assert.deepEqual(await paidFrom(ids, "rating_hour"), [
+    [0, ref, RATING_HOURLY.other[1]],
+    [1, ref, RATING_HOURLY.other[0]],
+    [2, ref, RATING_HOURLY.other[2]],
+  ]);
+  assert.deepEqual(await gained(ids, before), [RATING_HOURLY.other[1], RATING_HOURLY.other[0], RATING_HOURLY.other[2]]);
+});
+
 test("a second pass in the same hour pays nobody again", async () => {
   const at = nextAfternoon();
   const ids = await players(2);

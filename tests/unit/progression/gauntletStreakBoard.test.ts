@@ -2,14 +2,15 @@
  * Action: the Gauntlet board (gauntletStreakBoard,
  * src/domain/progression/modeBoards.ts), shown on the modes page and paid
  * every hour (src/server/ratingPay.ts): GMs ranked by their longest run of
- * straight wins, ties to more wins. On it: RATING_BOARD_MIN_GAMES games and
- * one in the last RATING_ACTIVE_DAYS days; the top RATING_PAY_PLACES.
+ * straight wins, then their Gauntlet rating, then more wins. On it:
+ * RATING_BOARD_MIN_GAMES games and one in the last RATING_ACTIVE_DAYS days;
+ * the standings and pay take the top RATING_PAY_PLACES (topOf).
  *
  * Invalid input: n/a, the games are the server's own saved rows.
  */
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { gauntletStreakBoard, type BoardGame } from "@/domain/progression/modeBoards";
+import { bestStreak, gauntletStreakBoard, placeOn, topOf, type BoardGame } from "@/domain/progression/modeBoards";
 import { RATING_ACTIVE_DAYS, RATING_BOARD_MIN_GAMES, RATING_PAY_PLACES } from "@/domain/progression/ratingPay";
 
 const NOW = new Date("2026-12-01T06:40:00Z");
@@ -43,7 +44,22 @@ test("games count in the order they were played, whatever order they arrive in",
   assert.deepEqual(board([0, 3, 1, 4, 2].map((i) => games[i])), [["a", 3]]);
 });
 
-test("two GMs with the same best run are ordered by more wins", () => {
+test("two GMs with the same best run are ordered by their Gauntlet rating, whoever has more wins", () => {
+  const games = [
+    ...results("a", [true, true, false, false, false]),
+    ...results("b", [true, true, false, true, false], 10),
+  ];
+  const rating: Record<string, number> = { a: 1400, b: 1200 };
+  assert.deepEqual(
+    gauntletStreakBoard(games, NOW, (id) => rating[id]).map((r) => [r.user_id, r.rank]),
+    [
+      ["a", [2, 1400]],
+      ["b", [2, 1200]],
+    ],
+  );
+});
+
+test("with the same best run and no ratings, more wins rank higher", () => {
   const games = [
     ...results("a", [true, true, false, false, false]),
     ...results("b", [true, true, false, true, false], 10),
@@ -73,11 +89,28 @@ test(`a GM with no game in the last ${RATING_ACTIVE_DAYS} days is off the board`
   assert.deepEqual(board([...old("gone"), ...results("here", [false, false, false, false, false])]), [["here", 0]]);
 });
 
-test(`only the top ${RATING_PAY_PLACES} are on the board`, () => {
+test(`everyone eligible is on the board, in order; the standings and pay take the top ${RATING_PAY_PLACES}`, () => {
   const games = Array.from({ length: RATING_PAY_PLACES + 2 }, (_, k) =>
     results(`gm${k}`, [...Array(k).fill(true), ...Array(RATING_BOARD_MIN_GAMES).fill(false)], k * 20),
   ).flat();
-  const ranked = board(games);
-  assert.equal(ranked.length, RATING_PAY_PLACES);
-  assert.deepEqual(ranked[0], [`gm${RATING_PAY_PLACES + 1}`, RATING_PAY_PLACES + 1], "the longest run first");
+  const all = gauntletStreakBoard(games, NOW);
+  assert.equal(all.length, RATING_PAY_PLACES + 2);
+  assert.equal(topOf(all).length, RATING_PAY_PLACES);
+  assert.deepEqual([all[0].user_id, all[0].rank[0]], [`gm${RATING_PAY_PLACES + 1}`, RATING_PAY_PLACES + 1]);
+  // A GM's place is where the board has them, past the top too.
+  assert.deepEqual(
+    [placeOn(all, `gm${RATING_PAY_PLACES + 1}`), placeOn(all, "gm0"), placeOn(all, "nobody")],
+    [1, RATING_PAY_PLACES + 2, null],
+  );
+});
+
+// ── bestStreak: a GM's own streak, on the board or not (New game's tile) ─────
+
+test("a GM's best streak counts in the order the games were played, on the board or not", () => {
+  const games = results("few", [true, true, false, true]).reverse();
+  assert.equal(bestStreak(games), 2);
+});
+
+test("no games, or only losses, is a best streak of 0", () => {
+  assert.deepEqual([bestStreak([]), bestStreak(results("l", [false, false]))], [0, 0]);
 });

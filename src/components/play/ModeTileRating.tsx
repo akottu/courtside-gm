@@ -1,4 +1,5 @@
 import { modeRatingFormat } from "@/domain/modes/catalog";
+import type { BoardPlace } from "@/domain/progression/modeBoards";
 import type { ModeRatingRow } from "@/hooks/useModeRatings";
 import { ordinal } from "@/domain/progression/ratingPay";
 
@@ -15,8 +16,8 @@ export default function ModeTileRating({
   tone,
 }: {
   ratings: ModeRatingRow[];
-  /** Their place on each mode's board, by rating format (null: not on it; absent: still loading). */
-  places?: Record<string, number | null> | null;
+  /** Their place on each mode's board, by rating format (place null: not on it; absent: still loading). */
+  places?: Record<string, BoardPlace> | null;
   modeId: string;
   /** The picked opponent's text color. */
   tone: string;
@@ -24,9 +25,16 @@ export default function ModeTileRating({
   const format = modeRatingFormat(modeId);
   const r = ratings.find((x) => x.format === format);
   if (!r) return null;
-  const place = places?.[format] ?? null;
+  const place = places?.[format]?.place ?? null;
+  // Boards ranked by something before rating (Gauntlet's streak, Playoff Run's titles) show it first.
+  const lead = places?.[format]?.lead;
   return (
     <span title="Your rating" className={`font-mono font-bold ${tone}`}>
+      {lead && (
+        <span className="mr-1.5 font-sans text-[0.8em] text-white" title="What its standings rank by first">
+          {lead}
+        </span>
+      )}
       {r.rating}
       {place !== null && (
         <span className="ml-1 font-sans text-[0.7em] font-semibold text-neutral-400" title="Your place on its board">

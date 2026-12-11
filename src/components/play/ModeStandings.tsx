@@ -21,8 +21,7 @@ const STAT_COLUMNS: Record<string, { label: string; title: string }[]> = {
   "group-gauntlet": RATING_COLUMNS,
   "playoff-run": [
     { label: "🏆", title: "Championships" },
-    { label: "Finals", title: "Finals appearances" },
-    { label: "Semis", title: "Semifinal appearances" },
+    { label: "Rating", title: "Playoff Run rating" },
   ],
 };
 
@@ -31,14 +30,15 @@ const GAUNTLET_COLUMNS = [
   { label: "Rating", title: "Gauntlet rating" },
 ];
 
-/** Every board has column names: its own, or Rating (Streak for Gauntlet). */
+/** Every board has column names: its own, or Rating (Streak then Rating for Gauntlet, titles then Rating for
+ *  Playoff Run). */
 const columnsFor = (modeId: string) =>
   STAT_COLUMNS[modeId] ?? (modeId === "gauntlet" ? GAUNTLET_COLUMNS : RATING_COLUMNS);
 
 /** What each board ranks by; every other mode ranks by rating. */
 export const STANDINGS_LABEL: Record<string, string> = {
   gauntlet: "best streak",
-  "playoff-run": "deepest runs",
+  "playoff-run": "titles",
 };
 
 /**

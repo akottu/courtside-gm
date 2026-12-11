@@ -123,10 +123,11 @@ export default function ProfilePage() {
           {/* Your header behind you, as others see it on your public page. */}
           <HeaderBanner
             header={wornHeader(look)}
-            className={`flex flex-wrap items-center gap-5 ${look.header ? "px-5 py-6 sm:px-7" : ""}`}
+            faded
+            className={`flex items-center gap-4 sm:gap-5 ${look.header ? "px-5 py-6 sm:px-7" : ""}`}
           >
-            <Avatar name={displayName} url={avatarUrl} size={88} />
-            <div className="min-w-0">
+            <Avatar name={displayName} url={avatarUrl} size={76} className="shrink-0" />
+            <div className="min-w-0 flex-1">
               <h1 className="text-[30px] font-extrabold tracking-tight text-white sm:text-[34px]">
                 <GmLabel name={displayName ?? "GM"} style={avatarUrl} />
               </h1>
@@ -152,7 +153,7 @@ export default function ProfilePage() {
               )}
               <p className="mt-1 text-[13px] text-neutral-400">
                 {allCpuGames.length === 1 ? "1 game vs CPU" : `${allCpuGames.length} games vs CPU`}
-                {pvpGames.length > 0 && ` · ${pvpGames.length} head-to-head`}
+                {pvpGames.length > 0 && ` · ${pvpGames.length} vs humans`}
               </p>
               {profile?.username && (
                 <Link
