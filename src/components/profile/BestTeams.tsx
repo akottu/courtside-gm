@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { FRANCHISE_PINK } from "@/components/franchise/franchiseColors";
+import { modeInfo } from "@/components/home/modeInfo";
 import Icon from "@/components/ui/Icon";
+import type { IconName } from "@/components/ui/iconPaths";
 import type { GameRecord } from "@/domain/gameRecord";
 import { franchiseMonth } from "@/domain/modes/franchise";
 import { splitTier } from "@/domain/progression/cosmeticTiers";
@@ -21,8 +24,26 @@ import LineupHeader from "./LineupHeader";
 const FRANCHISE = "franchise";
 /** How far a swipe has to go to change teams (px). */
 const SWIPE = 50;
-/** The chips before Franchise: Best, then the daily and weekly ones. */
-const LEADING = new Set(["best", "daily", "weekly", "mode-week"]);
+/** The chips before Franchise: Standard, then the daily and weekly ones. */
+const LEADING = new Set(["standard", "daily", "weekly", "mode-week"]);
+/** Mode of the Week's red, as on its home card (text-red-300). */
+const MODE_WEEK_COLOR = "#fca5a5";
+
+/**
+ * A chip's icon and color: each mode's own (modeInfo, as on Play and New game);
+ * the Daily Draft and Weekly Challenge their calendars; the Mode of the Week
+ * that week's mode in red; Franchise its castle in pink.
+ */
+function iconOf(key: string, lineup: BestLineup | undefined): { icon: IconName; color: string } {
+  const standard = modeInfo("standard").color;
+  if (key === FRANCHISE) return { icon: "castle", color: FRANCHISE_PINK };
+  if (key === "daily") return { icon: "calendar_today", color: standard };
+  if (key === "weekly") return { icon: "date_range", color: standard };
+  if (key === "mode-week")
+    return { icon: modeInfo(lineup ? modeIdOf(lineup.game) : null).icon, color: MODE_WEEK_COLOR };
+  const m = modeInfo(key);
+  return { icon: m.icon, color: m.color };
+}
 
 /** A best team's slide: its header, and the lineup on the court. */
 function GameSlide({ court, initials, lineup }: { court: string | undefined; initials: string; lineup: BestLineup }) {
@@ -31,7 +52,7 @@ function GameSlide({ court, initials, lineup }: { court: string | undefined; ini
   return (
     <div className="flex flex-col gap-3">
       <LineupHeader
-        emoji={lineup.emoji}
+        {...iconOf(lineup.key, lineup)}
         label={lineup.label}
         sub={lineup.sub}
         rating={Number(g.user_avg_rating)}
@@ -49,8 +70,8 @@ function GameSlide({ court, initials, lineup }: { court: string | undefined; ini
 
 /**
  * A GM's best teams on their profile, on their court: the best lineup they've
- * drafted overall, in the Daily Draft, Weekly Challenge, Mode of the Week and
- * Franchise of the Month, and in each mode they've played. A chip for each;
+ * drafted in Standard, the Daily Draft, Weekly Challenge, Mode of the Week and
+ * Franchise of the Month, and in each other mode they've played. A chip for each;
  * swipe the court (or use the arrows) to go through them.
  */
 export default function BestTeams({
@@ -71,18 +92,21 @@ export default function BestTeams({
       ? bestFranchiseMonth(history.data.teams, history.data.results, franchiseMonth())
       : null;
   const tabs = useMemo(() => {
-    const all: { key: string; label: string; emoji: string }[] = lineups.map(({ key, label, emoji }) => ({
+    const all = lineups.map(({ key, label }) => ({
       key,
       label,
-      emoji,
+      ...iconOf(
+        key,
+        lineups.find((l) => l.key === key),
+      ),
     }));
     if (franchise) {
       const at = all.findIndex((t) => !LEADING.has(t.key));
-      all.splice(at < 0 ? all.length : at, 0, { key: FRANCHISE, label: "Franchise", emoji: "🏰" });
+      all.splice(at < 0 ? all.length : at, 0, { key: FRANCHISE, label: "Franchise", ...iconOf(FRANCHISE, undefined) });
     }
     return all;
   }, [lineups, franchise]);
-  const [key, setKey] = useState("best");
+  const [key, setKey] = useState<string | null>(null);
   const index = Math.max(
     0,
     tabs.findIndex((t) => t.key === key),
@@ -136,7 +160,7 @@ export default function BestTeams({
                   : "border-neutral-800 text-neutral-300 hover:border-neutral-600"
               }`}
             >
-              <span aria-hidden>{t.emoji}</span> {t.label}
+              <Icon name={t.icon} style={{ color: t.color }} /> {t.label}
             </button>
           ))}
         </div>

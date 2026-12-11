@@ -10,15 +10,15 @@ import { currentModeWeek, easternDay, modeWeekDay } from "./modeOfTheWeek";
 
 /**
  * A GM's best teams on their profile: the highest-rated lineup they've drafted
- * against the CPU overall, in the Daily Draft, the Weekly Challenge and the Mode
- * of the Week, and in each mode they've played. Highest rated, won or lost (the
+ * against the CPU in Standard, the Daily Draft, the Weekly Challenge and the Mode
+ * of the Week, and in each other mode they've played. Highest rated, won or lost (the
  * card says which). Franchise of the Month is added beside these from its own
  * tables (bestFranchiseMonth).
  */
 export interface BestLineup {
+  /** "daily", "weekly", "mode-week", or the mode's id ("standard", "full-gm"…). */
   key: string;
   label: string;
-  emoji: string;
   /** Where it came from: the pool, and the day or week. */
   sub: string;
   game: GameRecord;
@@ -47,43 +47,34 @@ function best(games: GameRecord[]): GameRecord | null {
 export function bestLineups(games: readonly GameRecord[]): BestLineup[] {
   const cpu = games.filter((g) => !isHeadToHead(g) && (g.user_roster ?? []).length > 0);
   const out: BestLineup[] = [];
-  const add = (key: string, label: string, emoji: string, pick: GameRecord[], sub: (g: GameRecord) => string) => {
+  const add = (key: string, label: string, pick: GameRecord[], sub: (g: GameRecord) => string) => {
     const g = best(pick);
-    if (g) out.push({ key, label, emoji, sub: sub(g), game: g });
+    if (g) out.push({ key, label, sub: sub(g), game: g });
   };
   const where = (g: GameRecord) => `${categoryName(g.category)} · ${dayOf(g.played_at)}`;
   const modeName = (id: string) => MODE_CATALOG.find((m) => m.id === id)?.name ?? id;
-  add("best", "Best", "🏆", cpu, (g) => `${modeName(modeIdOf(g))} · ${where(g)}`);
+  const inMode = (id: string) => cpu.filter((g) => !g.challenge_week && modeIdOf(g) === id);
+  // Standard first, then the daily and weekly ones, then every other mode in the catalog's order.
+  add("standard", "Standard", inMode("standard"), where);
   add(
     "daily",
     "Daily Draft",
-    "📅",
     cpu.filter((g) => isDailyDraft({ ...g, mode: g.mode ?? "cpu", challenge_week: g.challenge_week ?? null })),
     where,
   );
   add(
     "weekly",
     "Weekly Challenge",
-    "🗓️",
     cpu.filter((g) => g.challenge_week),
     (g) => `${categoryName(g.category)} · ${g.challenge_week}`,
   );
   add(
     "mode-week",
     "Mode of the Week",
-    "🔥",
     cpu.filter((g) => !g.challenge_week && isModeOfTheWeekGame(g)),
     (g) => `${modeName(modeIdOf(g))} · ${where(g)}`,
   );
-  for (const m of MODE_CATALOG) {
-    add(
-      m.id,
-      m.name,
-      m.emoji,
-      cpu.filter((g) => !g.challenge_week && modeIdOf(g) === m.id),
-      where,
-    );
-  }
+  for (const m of MODE_CATALOG) if (m.id !== "standard") add(m.id, m.name, inMode(m.id), where);
   return out;
 }
 

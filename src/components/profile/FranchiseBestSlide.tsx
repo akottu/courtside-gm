@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FRANCHISE_PINK } from "@/components/franchise/franchiseColors";
 import Icon from "@/components/ui/Icon";
 import { franchisePlayer, monthLabel, rosterScore } from "@/domain/modes/franchise";
 import { coachById, coachView } from "@/domain/modes/franchiseCoach";
@@ -36,7 +37,8 @@ export default function FranchiseBestSlide({
   return (
     <div className="flex flex-col gap-3">
       <LineupHeader
-        emoji="🏰"
+        icon="castle"
+        color={FRANCHISE_PINK}
         label="Franchise of the Month"
         sub={`${monthLabel(team.month)} · ${result ? `#${result.rank} of ${result.teams}` : "this month so far"}`}
         rating={score}
