@@ -1,13 +1,11 @@
 import { card } from "@/components/ui";
+import { FRANCHISE_PINK } from "@/components/franchise/franchiseColors";
 import Icon from "@/components/ui/Icon";
 import { hoursBeforeItCanLeave, leaveInLabel, lotPrice, planCoach } from "@/domain/modes/franchise";
 import { coachById, type FranchiseCoachView } from "@/domain/modes/franchiseCoach";
 import { facilityFor } from "@/domain/modes/fullGm";
 import { jerseyColors } from "@/domain/players/jerseyColors";
 import type { Player } from "@/domain/types";
-
-/** The board's coach lots are teal, apart from the players' tier colors. */
-export const COACH_COLOR = "#2dd4bf";
 
 /**
  * A head coach on the Franchise board: his style and what it lifts, his
@@ -47,10 +45,10 @@ export default function FranchiseCoachLot({
   else if (short) action = `Need $${price - (me?.money ?? 0)} more`;
   const { body, trim } = jerseyColors([c.team]);
   return (
-    <article className={`${card} flex flex-col gap-2.5 p-3.5`} style={{ borderColor: `${COACH_COLOR}66` }}>
+    <article className={`${card} flex flex-col gap-2.5 p-3.5`} style={{ borderColor: `${FRANCHISE_PINK}66` }}>
       <p
         className="text-2xs font-bold uppercase tracking-[0.12em]"
-        style={{ color: staysFor > 0 ? COACH_COLOR : "#f87171" }}
+        style={{ color: staysFor > 0 ? FRANCHISE_PINK : "#f87171" }}
         title="Each lot leaves at a random time, 2 to 3 days after it's listed"
       >
         Head coach · {staysFor > 0 ? `here ${leaveInLabel(staysFor)} more` : "could leave any time"}
@@ -71,7 +69,7 @@ export default function FranchiseCoachLot({
         </div>
       </div>
       <p className="text-2xs text-neutral-300">
-        <span className="font-mono font-bold" style={{ color: COACH_COLOR }}>
+        <span className="font-mono font-bold" style={{ color: FRANCHISE_PINK }}>
           +{c.boost}
         </span>{" "}
         to {c.lifts}
@@ -91,8 +89,7 @@ export default function FranchiseCoachLot({
       <button
         onClick={onHire}
         disabled={!signedIn || !me || !plan || short || busy}
-        className="mt-auto min-h-10 rounded-xl px-3 text-sm font-bold text-neutral-950 transition hover:brightness-110 disabled:bg-neutral-800 disabled:text-neutral-400"
-        style={!signedIn || !me || !plan || short || busy ? undefined : { background: COACH_COLOR }}
+        className="mt-auto min-h-10 rounded-xl bg-fuchsia-500 px-3 text-sm font-bold text-neutral-950 transition hover:bg-fuchsia-400 disabled:bg-neutral-800 disabled:text-neutral-400"
       >
         {busy ? "Hiring…" : action === "Hire" ? `Hire for $${price}` : action}
       </button>

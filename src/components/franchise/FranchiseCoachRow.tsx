@@ -1,7 +1,7 @@
 import Icon from "@/components/ui/Icon";
 import type { FranchiseCoachView } from "@/domain/modes/franchiseCoach";
 import { jerseyColors } from "@/domain/players/jerseyColors";
-import { COACH_COLOR } from "./FranchiseCoachLot";
+import { FRANCHISE_PINK } from "@/components/franchise/franchiseColors";
 
 /** A Franchise team's head coach, the 14th spot, above its roster: what his style lifts, and what he cost. */
 export default function FranchiseCoachRow({ coach }: { coach: FranchiseCoachView | null | undefined }) {
@@ -18,9 +18,9 @@ export default function FranchiseCoachRow({ coach }: { coach: FranchiseCoachView
   return (
     <div
       className="flex min-h-[52px] items-center gap-2.5 rounded-xl border bg-neutral-950/60 px-3 py-1.5"
-      style={{ borderColor: `${COACH_COLOR}55` }}
+      style={{ borderColor: `${FRANCHISE_PINK}55` }}
     >
-      <span className="w-8 shrink-0 font-mono text-xs font-bold" style={{ color: COACH_COLOR }}>
+      <span className="w-8 shrink-0 font-mono text-xs font-bold" style={{ color: FRANCHISE_PINK }}>
         HC
       </span>
       <span
@@ -34,7 +34,7 @@ export default function FranchiseCoachRow({ coach }: { coach: FranchiseCoachView
         <p className="truncate text-sm font-semibold text-white">{coach.name}</p>
         <p className="truncate text-2xs text-neutral-400">
           {coach.styleLabel} ·{" "}
-          <span className="font-mono font-bold" style={{ color: COACH_COLOR }}>
+          <span className="font-mono font-bold" style={{ color: FRANCHISE_PINK }}>
             +{coach.boost}
           </span>{" "}
           to {coach.lifts}
