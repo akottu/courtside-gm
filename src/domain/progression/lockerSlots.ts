@@ -93,3 +93,16 @@ export const LOCKER_GRIDS: Record<"jersey" | "color" | "ring" | "court", { colum
     ring: { columns: [3, 5], extra: 1 },
     court: { columns: [2, 4], extra: 1 },
   };
+
+/**
+ * Empty hooks after the jerseys: the locker has every 90+ jersey (a count the
+ * pools decide), so its last row is topped up with blank tiles to fill whole
+ * rows at both widths. 0 when the jerseys already fill their rows.
+ */
+export function emptyJerseyHooks(jerseys: number): number {
+  const { columns, extra } = LOCKER_GRIDS.jersey;
+  const row = columns.reduce((a, b) => (a * b) / gcd(a, b));
+  return (row - ((jerseys + extra) % row)) % row;
+}
+
+const gcd = (a: number, b: number): number => (b === 0 ? a : gcd(b, a % b));

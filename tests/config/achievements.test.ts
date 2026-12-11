@@ -2,6 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import playersData from "@/content/players.json";
+import { JERSEY_PLAYERS } from "@/domain/players/jerseyIndex.generated";
 import { ACHIEVEMENTS, unlockedRewards } from "@/domain/progression/achievements";
 import { NAME_COLORS, RINGS } from "@/domain/progression/cosmetics";
 import type { Player } from "@/domain/types";
@@ -15,7 +16,8 @@ test("no two achievements share an id", () => {
 });
 
 test("every reward is a real player's jersey, a real name color or a real ring", () => {
-  const playerIds = new Set((playersData as Player[]).map((p) => p.id));
+  // players.json, or a locker player who is only in the pools (JERSEY_PLAYERS).
+  const playerIds = new Set([...(playersData as Player[]), ...JERSEY_PLAYERS].map((p) => p.id));
   for (const a of ACHIEVEMENTS) {
     const r = a.reward;
     if (r?.kind === "jersey") assert.ok(playerIds.has(r.playerId), a.id);

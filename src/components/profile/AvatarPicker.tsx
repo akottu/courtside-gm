@@ -18,6 +18,7 @@ import {
   type ProfileStyle,
 } from "@/domain/progression/cosmetics";
 import { JERSEY_MIN_RATING } from "@/domain/players/jerseyCatalog";
+import { emptyJerseyHooks } from "@/domain/progression/lockerSlots";
 import { AVATAR_JERSEYS, jerseyAvatarPlayer, jerseyAvatarValue, jerseyKey } from "@/domain/players/jerseyAvatar";
 import { COINS } from "@/domain/progression/coins";
 import { supabase } from "@/data/supabase";
@@ -258,6 +259,11 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
                 </button>
               );
             })}
+            {/* Blank hooks top up the last row, so the grid stays even (not while searching). */}
+            {!query.trim() &&
+              Array.from({ length: emptyJerseyHooks(jerseys.length) }, (_, i) => (
+                <div key={`hook-${i}`} aria-hidden className="rounded-xl border border-dashed border-neutral-900" />
+              ))}
           </div>
         </>
       )}

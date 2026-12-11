@@ -4,8 +4,9 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import playersData from "@/content/players.json";
-import { jerseyCatalog } from "@/domain/players/jerseyCatalog";
-import { JERSEYS } from "@/domain/players/jerseyIndex.generated";
+import { JERSEY_MIN_RATING, jerseyCatalog, jerseyPlayers } from "@/domain/players/jerseyCatalog";
+import { AVATAR_JERSEYS } from "@/domain/players/jerseyAvatar";
+import { JERSEY_PLAYERS, JERSEYS } from "@/domain/players/jerseyIndex.generated";
 import type { Player, PoolEntry } from "@/domain/types";
 
 const DIR = join(process.cwd(), "src/content/pools");
@@ -14,9 +15,29 @@ test("config: the locker's jerseys are every 90+ team and number in the pools (r
   const entries = readdirSync(DIR)
     .filter((f) => f.endsWith(".json"))
     .flatMap((f) => JSON.parse(readFileSync(join(DIR, f), "utf8")) as PoolEntry[]);
-  assert.deepEqual(JERSEYS, jerseyCatalog(entries, playersData as Player[]));
+  const poolOnly = jerseyPlayers(entries, playersData as Player[]);
+  assert.deepEqual(JERSEY_PLAYERS, poolOnly);
+  assert.deepEqual(JERSEYS, jerseyCatalog(entries, [...(playersData as Player[]), ...poolOnly]));
 });
 
 test("config: every locker jersey key is unique", () => {
   assert.equal(new Set(JERSEYS.map((j) => j.key)).size, JERSEYS.length);
+});
+
+test("config: every pool version rated 90+ has its jersey in the locker, named as in its pool", () => {
+  const entries = readdirSync(DIR)
+    .filter((f) => f.endsWith(".json"))
+    .flatMap((f) => JSON.parse(readFileSync(join(DIR, f), "utf8")) as PoolEntry[]);
+  const lockerIds = new Set(AVATAR_JERSEYS.map((j) => j.player.id));
+  const names = new Map(AVATAR_JERSEYS.map((j) => [j.player.id, j.player.name]));
+  const missing = entries.filter((e) => e.rating >= JERSEY_MIN_RATING && !lockerIds.has(e.playerId));
+  assert.deepEqual(
+    missing.map((e) => e.name),
+    [],
+  );
+  const renamed = entries.filter((e) => e.rating >= JERSEY_MIN_RATING && names.get(e.playerId) !== e.name);
+  assert.deepEqual(
+    renamed.map((e) => `${e.name} is "${names.get(e.playerId)}"`),
+    [],
+  );
 });

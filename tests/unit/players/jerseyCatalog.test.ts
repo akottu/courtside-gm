@@ -5,7 +5,7 @@
  */
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { isTeam, JERSEY_MIN_RATING, jerseyCatalog } from "@/domain/players/jerseyCatalog";
+import { isTeam, JERSEY_MIN_RATING, jerseyCatalog, jerseyPlayers } from "@/domain/players/jerseyCatalog";
 import type { Player, PoolEntry } from "@/domain/types";
 
 const player = (id: number, name: string, number: number, teams: string[]) =>
@@ -99,4 +99,40 @@ test("another team doesn't match", () => {
 
 test("an empty team matches nothing", () => {
   assert.deepEqual([isTeam("", "Thunder"), isTeam("Warriors", "")], [false, false]);
+});
+
+// ── jerseyPlayers: the locker's players who are only in the pools ──────
+
+const NOAH = player(4127, "Joakim Noah", 13, ["Bulls"]);
+
+test("a player with a 90+ version who isn't in players.json is a locker player, as his best version", () => {
+  const ps = jerseyPlayers(
+    [entry(NOAH, "Bulls", 13, MIN + 2, { teams: ["Knicks", "Bulls"] }), entry(NOAH, "Knicks", 55, MIN - 5)],
+    [KOBE],
+  );
+  assert.deepEqual(
+    ps.map((p) => [p.id, p.name, p.number, p.rating, p.teams]),
+    [[4127, "Joakim Noah", 13, MIN + 2, ["Bulls", "Knicks"]]],
+  );
+});
+
+test("his jersey is in the locker, keyed by his id, once he's added beside players.json", () => {
+  const entries = [entry(NOAH, "Bulls", 13, MIN + 2, { teams: ["Bulls"] })];
+  const all = [KOBE, ...jerseyPlayers(entries, [KOBE])];
+  assert.deepEqual(
+    jerseyCatalog(entries, all).map((v) => v.key),
+    ["4127"],
+  );
+});
+
+test("a player already in players.json, or with no version at the bar, isn't added", () => {
+  assert.deepEqual(jerseyPlayers([entry(KOBE, "Lakers", 24, MIN + 7)], [KOBE]), []);
+  assert.deepEqual(jerseyPlayers([entry(NOAH, "Bulls", 13, MIN - 1, { teams: ["Bulls"] })], []), []);
+});
+
+test("among his versions at the same rating, the pools' order doesn't change which one he is", () => {
+  const a = entry(NOAH, "Bulls", 13, MIN, { teams: ["Bulls"], entryId: "a" });
+  const b = entry(NOAH, "Knicks", 55, MIN, { teams: ["Knicks"], entryId: "b" });
+  assert.deepEqual(jerseyPlayers([a, b], []), jerseyPlayers([b, a], []));
+  assert.equal(jerseyPlayers([b, a], [])[0].number, 13);
 });

@@ -80,9 +80,13 @@ export const cpuGames: Golden<{ seed: string; cat: string; policy: number }> = {
 // field, and each level learned who to picture across the table (oppStar,
 // oppGreed). With the old strategies file the old digests come back, so only the
 // new strategies moved anything. All games: f995e06c…9771c146.
+// Dec 11 2026: players.json's id 90001 was the old combined "The Monstars" (rated 49);
+// it's now Pound (91), as in the Space Jam Toons pool. These games draw from players.json,
+// and one game per pool moves (g57, all in part 2); with the old record the old digests
+// come back. All games: 90a969d2…3be10b0d7.
 export const CPU_GAME_DIGESTS = [
   "75c5c927d4ac5b1b66481eb5f9448b2d42872e1c7c00dcae1f6c46a436044bd5",
-  "35eac4345ecaa2f0211e00009bf9c4adb65695874b4e8b2517d3413dd62d433c",
+  "acb6132b74e1dcc2b07923e71f6a7959b1e0bc99739f39eba8f453263cd92f10",
   "a817146fb95778e770ac38458c882a545332308a0082295b4f16cc14fa184b04",
   "7c508b25cc3cf0a71b67f272e8b3a613a09554213622271822d074684266ac9c",
 ];
