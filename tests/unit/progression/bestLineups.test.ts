@@ -14,10 +14,12 @@ import {
   franchiseLineupSeats,
   isModeOfTheWeekGame,
   lineupSeats,
+  vsPoolLine,
   modeIdOf,
   resultLine,
 } from "@/domain/progression/bestLineups";
 import { GM_POSITIONS } from "@/domain/modes/fullGm";
+import { ceilingOf } from "@/domain/players/poolCeiling";
 import { baseRow, LIVE, PLAYERS, savedSlot } from "../../helpers/savedGame";
 
 const AT = "2026-12-08T18:00:00Z";
@@ -63,6 +65,25 @@ test("a head-to-head game counts in its match's mode, against the CPU games ther
   );
   assert.match(lineups[1].sub, / · vs Akash$/);
   assert.equal(modeIdOf(h2hBt), "blacktop");
+});
+
+test("each mode's best team is the best for its pool: closer to a weaker pool's top 5 beats a higher rating in a stronger pool", () => {
+  const hof = ceilingOf("hall-of-fame", 5)!;
+  const modern = ceilingOf("modern-day", 5)!;
+  assert.ok(hof - modern > 3, "the test needs two pools at least 3 apart");
+  const strong = row("strong", hof - 3, { category: "hall-of-fame" });
+  const weak = row("weak", modern - 1, { category: "modern-day" });
+  const [standard] = bestLineups([strong, weak]);
+  assert.equal(standard.game.id, "weak");
+  assert.equal(standard.belowCeiling, 1);
+  assert.equal(vsPoolLine(standard), "1.0 below the pool's top 5");
+});
+
+test("a Blacktop team is measured against its pool's top 3, and can beat it", () => {
+  const top3 = ceilingOf("hall-of-fame", 3)!;
+  const [bt] = bestLineups([row("bt", top3 + 0.5, { mode: "blacktop" })]);
+  assert.equal(bt.belowCeiling, -0.5);
+  assert.equal(vsPoolLine(bt), "0.5 above the pool's top 3");
 });
 
 test("a lineup's seats: labels without 'Start', prices, and the out-of-position penalty it was saved with", () => {
@@ -159,6 +180,16 @@ test("the result line: Won or Lost and the series score; a one-game mode is just
 });
 
 // ── Sad ──────────────────────────────────────────────────────────────
+
+test("a game from a pool that's gone is measured against the highest ceiling, and says nothing about its pool", () => {
+  const gone = row("gone", 97, { category: "no-such-pool" });
+  const known = row("known", ceilingOf("modern-day", 5)! - 1, { category: "modern-day" });
+  const [standard] = bestLineups([gone, known]);
+  assert.equal(standard.game.id, "known", "97 in an unknown pool is 2 below the top ceiling (99)");
+  const [alone] = bestLineups([gone]);
+  assert.equal(alone.belowCeiling, null);
+  assert.equal(vsPoolLine(alone), null);
+});
 
 test("a head-to-head game whose mode isn't known, and an empty roster, aren't anyone's best team; no games, no teams", () => {
   assert.deepEqual(keys([row("pvp", 99, { mode: "pvp_async" }), row("empty", 99, { user_roster: [] })]), []);

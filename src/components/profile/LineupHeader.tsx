@@ -10,6 +10,7 @@ export default function LineupHeader({
   sub,
   rating,
   result,
+  vsPool,
   link,
 }: {
   /** The mode's icon and color, as on Play and New game (modeInfo). */
@@ -20,6 +21,8 @@ export default function LineupHeader({
   rating: number | null;
   /** "Won 4–2" / "Lost 3–4" (null: no series, as in Franchise). */
   result: { text: string; won: boolean } | null;
+  /** How the rating compares with its pool's best possible starters: "2.4 below the pool's top 5" (null: not shown). */
+  vsPool?: string | null;
   link: ReactNode;
 }) {
   return (
@@ -29,6 +32,7 @@ export default function LineupHeader({
           <Icon name={icon} style={{ color }} /> {label}
         </p>
         <p className="text-xs text-neutral-400">{sub}</p>
+        {vsPool && <p className="text-2xs text-neutral-500">{vsPool}</p>}
       </div>
       <div className="flex items-baseline gap-3">
         {rating !== null && <span className="font-mono text-2xl font-extrabold text-white">{rating.toFixed(1)}</span>}

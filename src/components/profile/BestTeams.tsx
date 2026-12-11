@@ -14,6 +14,7 @@ import {
   modeIdOf,
   resultLine,
   type BestLineup,
+  vsPoolLine,
 } from "@/domain/progression/bestLineups";
 import { useFranchiseHistory } from "@/hooks/useFranchiseHistory";
 import FranchiseBestSlide from "./FranchiseBestSlide";
@@ -55,6 +56,7 @@ function GameSlide({ court, initials, lineup }: { court: string | undefined; ini
         sub={lineup.sub}
         rating={Number(g.user_avg_rating)}
         result={{ text: resultLine(g), won: g.user_won }}
+        vsPool={vsPoolLine(lineup)}
         link={
           <Link href={`/game/${g.id}`} className="text-xs font-semibold text-brand-400 hover:text-brand-300">
             {modeIdOf(g) === "blacktop" ? "View game" : "View series"} <Icon name="arrow_forward" />
