@@ -22,6 +22,10 @@ create table if not exists public.games (
   draft_history jsonb not null default '[]'::jsonb,
   series_log jsonb not null default '[]'::jsonb,
   opponent_name text,
+  -- Head-to-head games (mode 'pvp_async'/'pvp_live'): the mode the match was
+  -- played in ('standard', 'blacktop'…), so the profile's Best Teams can put the
+  -- lineup with that mode's. Null on every other game.
+  match_mode text,
   recap_text text,
   recap_source text,
   -- Rated games against a CPU level: written once by the server when the
@@ -33,6 +37,12 @@ create table if not exists public.games (
   played_at timestamptz not null default now(),
   constraint games_series_result_format check (series_result ~ '^[0-9]+-[0-9]+$'),
   constraint games_recap_source_valid check (recap_source is null or recap_source in ('ai', 'template'))
+);
+
+-- match_mode is only for head-to-head games.
+alter table public.games drop constraint if exists games_match_mode_h2h;
+alter table public.games add constraint games_match_mode_h2h check (
+  match_mode is null or mode in ('pvp_async', 'pvp_live')
 );
 
 -- Every mode a game can be saved under. Add a mode here (and in a change

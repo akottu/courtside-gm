@@ -31,7 +31,7 @@ export const GAME_HISTORY_FETCH_LIMIT = 500;
  * at, so a long history downloads less.
  */
 export const ACHIEVEMENT_GAME_COLUMNS =
-  "id, played_at, mode, category, challenge_week, opponent_name, user_won, series_result, user_avg_rating, cpu_avg_rating, user_final_rating, cpu_final_rating, user_roster, series_log, draft_history";
+  "id, played_at, mode, match_mode, category, challenge_week, opponent_name, user_won, series_result, user_avg_rating, cpu_avg_rating, user_final_rating, cpu_final_rating, user_roster, series_log, draft_history";
 
 /**
  * A player's latest games (up to GAME_HISTORY_FETCH_LIMIT), newest first, for

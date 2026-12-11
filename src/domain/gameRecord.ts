@@ -85,6 +85,8 @@ export interface GameRecord {
   mode?: string;
   /** For head-to-head games: who the opponent was. */
   opponent_name?: string | null;
+  /** For head-to-head games: the match's mode ("standard", "blacktop"…). Null on others and on old rows no match was found for. */
+  match_mode?: string | null;
   /** Rated CPU games: the CPU level played, and what the game did to your rating (src/server/cpuRating). */
   cpu_tier?: string | null;
   rating_change?: number | null;

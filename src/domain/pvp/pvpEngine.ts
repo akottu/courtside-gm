@@ -415,6 +415,7 @@ export function finishWrites(
         recapSource: "template",
       }),
       mode: "pvp_async",
+      match_mode: matchMode(match),
       opponent_name: opponent,
     };
   };

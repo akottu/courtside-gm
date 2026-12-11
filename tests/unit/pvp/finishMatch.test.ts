@@ -21,6 +21,11 @@ test("each player gets a row from their own side: opposite results, same score, 
   assert.equal(guestRow.user_won, !hostRow.user_won);
   assert.equal(hostRow.series_result, guestRow.series_result);
   assert.deepEqual([hostRow.mode, guestRow.mode], ["pvp_async", "pvp_async"]);
+  assert.deepEqual(
+    [hostRow.match_mode, guestRow.match_mode],
+    ["standard", "standard"],
+    "a match from before modes is Standard",
+  );
   assert.deepEqual([hostRow.opponent_name, guestRow.opponent_name], ["Sam", "Anish"]);
   assert.deepEqual(
     guestRow.user_roster.map((r) => r.player_id),
@@ -28,6 +33,15 @@ test("each player gets a row from their own side: opposite results, same score, 
     "the guest's team is the host's opponent",
   );
   assert.equal(hostRow.user_avg_rating, guestRow.cpu_avg_rating);
+});
+
+test("both rows remember the mode the match was played in", () => {
+  const m = finished("finish-mode");
+  const w = finishWrites({ ...m, mode: "blacktop" }, m.state!, m.series!, { host: 1000, guest: 1000 });
+  assert.deepEqual(
+    w.games.map((g) => g.match_mode),
+    ["blacktop", "blacktop"],
+  );
 });
 
 test("the recaps name the opponent, never 'the CPU'", () => {
