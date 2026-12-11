@@ -11,11 +11,13 @@ export const metadata: Metadata = { alternates: { canonical: "/" } };
 /**
  * Built on the server with the public cards already filled in (drafts today,
  * featured GM, Daily Draft and Weekly Challenge standings, Franchise), and
- * rebuilt at most every five minutes, so every visitor, even a first-time
- * one, gets a page that's already populated. The browser then freshens each
- * card (each rebuild reads yesterday's games and every board, so not more).
+ * rebuilt at most every half hour, so every visitor, even a first-time one,
+ * gets a page that's already populated. The browser then freshens each card.
+ * Each rebuild reads yesterday's games and every board, about a second of
+ * Vercel CPU (4 hours a month on the free plan); every five minutes made the
+ * home page Vercel's biggest cost, so not more often.
  */
-export const revalidate = 300;
+export const revalidate = 1800;
 
 const DAILY_PAID = [COINS.DAILY_1ST, COINS.DAILY_2ND, COINS.DAILY_3RD, COINS.DAILY_4TH, COINS.DAILY_5TH].length;
 
