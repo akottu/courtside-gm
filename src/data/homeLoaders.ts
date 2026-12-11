@@ -51,6 +51,7 @@ export async function loadFeaturedGm(db: SupabaseClient, now = new Date()): Prom
   const { data } = await db
     .from("games")
     .select("user_id, user_won, user_avg_rating, user_final_rating, mode, category, challenge_week")
+    .neq("mode", "group") // group games' rows are history only
     .gte("played_at", yesterday.toISOString())
     .lt("played_at", today.toISOString())
     .limit(10000);

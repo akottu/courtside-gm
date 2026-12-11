@@ -53,7 +53,8 @@ function audienceFilter(who: Audience): ["not.in" | "in", string] | null {
 /** The newest drafts saved as games rows, in the filter's modes. */
 async function gamesPage(db: SupabaseClient, sources: ActivitySources, who: Audience, before: string | null) {
   if (sources.games === "none") return [] as ActivityRowIn[];
-  let query = db.from("games").select(COLUMNS);
+  // Group games come from the group tables; their games rows (mode "group") would show them twice.
+  let query = db.from("games").select(COLUMNS).neq("mode", "group");
   const only = audienceFilter(who);
   if (only) query = query.filter("user_id", only[0], only[1]);
   if (sources.games && "in" in sources.games) query = query.in("mode", sources.games.in);

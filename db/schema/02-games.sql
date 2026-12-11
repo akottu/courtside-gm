@@ -23,8 +23,10 @@ create table if not exists public.games (
   series_log jsonb not null default '[]'::jsonb,
   opponent_name text,
   -- Head-to-head games (mode 'pvp_async'/'pvp_live'): the mode the match was
-  -- played in ('standard', 'blacktop'…), so the profile's Best Teams can put the
-  -- lineup with that mode's. Null on every other game.
+  -- played in ('standard', 'blacktop'…); group games (mode 'group'): the
+  -- group's ('playoff-run', 'sealed-list', 'read-the-room', 'tag-team',
+  -- 'group-gauntlet'). So the profile's Best Teams can put the lineup with
+  -- that mode's. Null on every other game.
   match_mode text,
   recap_text text,
   recap_source text,
@@ -39,17 +41,17 @@ create table if not exists public.games (
   constraint games_recap_source_valid check (recap_source is null or recap_source in ('ai', 'template'))
 );
 
--- match_mode is only for head-to-head games.
+-- match_mode is only for head-to-head and group games.
 alter table public.games drop constraint if exists games_match_mode_h2h;
 alter table public.games add constraint games_match_mode_h2h check (
-  match_mode is null or mode in ('pvp_async', 'pvp_live')
+  match_mode is null or mode in ('pvp_async', 'pvp_live', 'group')
 );
 
 -- Every mode a game can be saved under. Add a mode here (and in a change
 -- script for production) before shipping it, or its saves fail.
 alter table public.games drop constraint if exists games_mode_valid;
 alter table public.games add constraint games_mode_valid check (mode in (
-  'cpu', 'pvp_async', 'pvp_live',
+  'cpu', 'pvp_async', 'pvp_live', 'group',
   'blacktop', 'full-gm', 'gauntlet', 'playoff-run', 'career', 'mystery', 'deficit', 'nomination', 'sunk-cost',
   'xfactor', 'second-price', 'sealed-list', 'package-deal', 'falling-price', 'downhill',
   'open-book', 'luxury-tax', 'steal', 'bidding-war', 'read-the-room', 'tag-team', 'cinderella', 'survivor',

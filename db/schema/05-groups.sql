@@ -253,3 +253,19 @@ as $$
 $$;
 revoke all on function public.find_by_code(text) from public, anon, authenticated;
 grant execute on function public.find_by_code(text) to anon, authenticated;
+
+-- A finished group game's series, saved as each account's own games rows
+-- (games.mode 'group'; src/domain/pvp/groupGames.ts): which group, and which
+-- of its series. History only: these rows pay no coins and count for no
+-- missions, ratings or unlocks (the group tables above do that). Here rather
+-- than in 02-games because they point at group_matches.
+alter table public.games add column if not exists group_match_id uuid
+  references public.group_matches (id) on delete set null;
+alter table public.games add column if not exists group_series text;
+alter table public.games drop constraint if exists games_group_rows;
+alter table public.games add constraint games_group_rows check (
+  (mode = 'group') = (group_series is not null)
+);
+-- Each series once per player (the engines insert with this as the conflict target).
+create unique index if not exists games_group_match_id_user_id_group_series_idx
+  on public.games (group_match_id, user_id, group_series);

@@ -24,12 +24,15 @@ import {
   type MemberRow,
 } from "./groupServer";
 import { withSeed } from "@/domain/rng";
+import { groupSeriesRows } from "@/domain/pvp/groupGames";
+import { saveGroupGames } from "./groupGameSave";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 /**
  * Settles a finished Playoff Run, once, by whoever won the final write. The
  * humans are rated against each other by how far they got in the bracket,
- * with the point differential in the series they lost breaking ties.
+ * with the point differential in the series they lost breaking ties. Each
+ * account's series are then saved as its own games (history only).
  */
 export async function rateGroup(
   db: SupabaseClient,
@@ -39,6 +42,7 @@ export async function rateGroup(
   cpuIds: Set<string> = new Set(),
 ): Promise<void> {
   const mode = groupModeOf(match);
+  await saveGroupGames(db, groupSeriesRows({ id: match.id, mode }, final, results));
   // A round robin's or Tag Team's places are final as they are (Tag Team: winners 1st, the rest 2nd).
   const roundRobin = mode === "sealed-list" || mode === "tag-team";
   // A round robin's places already break ties (point differential, and Sealed List's playoffs order its top four); a bracket's are by round.

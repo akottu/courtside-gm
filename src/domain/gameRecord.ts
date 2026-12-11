@@ -85,8 +85,14 @@ export interface GameRecord {
   mode?: string;
   /** For head-to-head games: who the opponent was. */
   opponent_name?: string | null;
-  /** For head-to-head games: the match's mode ("standard", "blacktop"…). Null on others and on old rows no match was found for. */
+  /**
+   * For head-to-head games: the match's mode ("standard", "blacktop"…; null on old rows no match was found for).
+   * For group games (mode "group"): the group's ("playoff-run", "group-gauntlet"…). Null on others.
+   */
   match_mode?: string | null;
+  /** Group games (mode "group"): the group, and which of its series this row is (src/domain/pvp/groupGames). */
+  group_match_id?: string | null;
+  group_series?: string | null;
   /** Rated CPU games: the CPU level played, and what the game did to your rating (src/server/cpuRating). */
   cpu_tier?: string | null;
   rating_change?: number | null;
