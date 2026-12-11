@@ -2,6 +2,7 @@ import { chemistryBonuses } from "@/domain/draft/chemistry";
 import type { GameRecord, SavedRosterSlot } from "@/domain/gameRecord";
 import { MODE_CATALOG } from "@/domain/modes/catalog";
 import { designateStars, GM_POSITIONS, gmImpact, gmPenalty, seatGm } from "@/domain/modes/fullGm";
+import { BLACKTOP_POSITIONS } from "@/domain/modes/blacktop";
 import { playerFor } from "@/domain/modes/savedGame";
 import { isDailyDraft } from "@/domain/site/activityFeed";
 import { categoryName, isHeadToHead } from "@/domain/simulation/stats";
@@ -142,11 +143,18 @@ export function lineupSeats(game: GameRecord): LineupSeat[] {
     userBid: s.bid_amount ?? 0,
     cpuBid: 0,
   }));
-  const fullGm = modeIdOf(game) === "full-gm";
+  const mode = modeIdOf(game);
+  const fullGm = mode === "full-gm";
+  // Blacktop's three spots are a guard, a wing and a big, whatever the row saved them as.
+  const blacktop = mode === "blacktop";
   const chem = chemistryBonuses(entries, game.category);
   return slots.map((s, i) => ({
     player: entries[i].player,
-    label: fullGm ? GM_POSITIONS[i] : s.position_assigned.replace(/^Start /, ""),
+    label: fullGm
+      ? GM_POSITIONS[i]
+      : blacktop
+        ? (BLACKTOP_POSITIONS[i] ?? s.position_assigned)
+        : s.position_assigned.replace(/^Start /, ""),
     paid: s.bid_amount ?? 0,
     penalty: Math.max(0, s.rating - s.effective_rating),
     chem: chem[i] || 0,
