@@ -1,5 +1,7 @@
 import PlayerCard from "@/components/draft/PlayerCard";
 import { designateStars, GM_POSITIONS, gmImpact, gmPenalty, seatGm } from "@/domain/modes/fullGm";
+import { coachById, liftedSeats, type FranchiseCoachView } from "@/domain/modes/franchiseCoach";
+import FranchiseCoachRow from "./FranchiseCoachRow";
 import { fillerRating, type FranchisePlayerView } from "@/domain/modes/franchise";
 import type { Player } from "@/domain/types";
 
@@ -20,11 +22,14 @@ const FIRST_COLUMN = 6;
 export default function FranchiseRoster({
   players,
   paid,
+  coach,
   month,
   oneColumn = false,
 }: {
   players: Player[];
   paid: FranchisePlayerView[];
+  /** The head coach, shown above the roster; the spots his style lifts say so. */
+  coach?: FranchiseCoachView | null;
   /** All 13 spots in one column, for a roster shown beside another. */
   oneColumn?: boolean;
   /** The Franchise month ("2027-01"), for what an open spot plays as. */
@@ -32,12 +37,14 @@ export default function FranchiseRoster({
 }) {
   const seated = seatGm(players);
   const stars = designateStars(seated);
+  const hired = coachById(coach?.id);
+  const lifted = new Set(hired ? liftedSeats(hired.style, seated) : []);
   const cost = new Map(paid.map((p) => [p.id, p.paid ?? 0]));
   // Each spot's weight in the power, as on a Full GM result: the Star ×2, Co-Stars ×1.5.
   const impactNote = (i: number): { text: string; tone: "star" | "costar" | "plain" | "dim" } => {
     const { multiplier, role } = gmImpact(i, stars);
     return {
-      text: `${role === "star" ? "⭐ " : role === "costar" ? "🌟 " : ""}×${+multiplier.toFixed(2)}`,
+      text: `${role === "star" ? "⭐ " : role === "costar" ? "🌟 " : ""}×${+multiplier.toFixed(2)}${lifted.has(i) && coach ? ` +${coach.boost}` : ""}`,
       tone: role === "star" ? "star" : role === "costar" ? "costar" : multiplier >= 0.6 ? "plain" : "dim",
     };
   };
@@ -71,6 +78,11 @@ export default function FranchiseRoster({
   // Two columns on wide screens: the five starters and the 6th man, then the other seven.
   return (
     <div className={`grid min-w-0 grid-cols-1 gap-1.5 md:items-start ${oneColumn ? "" : "md:grid-cols-2"}`}>
+      {coach !== undefined && (
+        <div className={oneColumn ? "" : "md:col-span-2"}>
+          <FranchiseCoachRow coach={coach} />
+        </div>
+      )}
       <ul className="flex min-w-0 flex-col gap-1.5">{slots.slice(0, FIRST_COLUMN).map(spot)}</ul>
       <ul className="flex min-w-0 flex-col gap-1.5">{slots.slice(FIRST_COLUMN).map(spot)}</ul>
     </div>

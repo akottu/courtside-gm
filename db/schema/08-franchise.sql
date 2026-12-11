@@ -7,6 +7,8 @@ create table if not exists public.franchise_teams (
   user_id uuid not null references public.profiles (id) on delete cascade,
   joined_day integer not null default 0,
   roster jsonb not null default '[]'::jsonb,
+  -- The head coach: { "id": "phil-jackson", "paid": 12 } (src/content/coaches.ts), or null for none yet.
+  coach jsonb,
   spent integer not null default 0,
   version integer not null default 0,
   created_at timestamptz not null default now(),
@@ -29,7 +31,9 @@ create table if not exists public.franchise_lots (
   month text not null,
   slot integer not null,
   tier text not null,
-  player_id integer not null,
+  -- A lot is a player or a head coach (an id in src/content/coaches.ts), never both.
+  player_id integer,
+  coach text,
   -- The player's season version ("2009" Kobe); null for lots listed before versions.
   season integer,
   start_price integer not null,
@@ -37,7 +41,8 @@ create table if not exists public.franchise_lots (
   claimed_by uuid references public.profiles (id) on delete set null,
   claimed_at timestamptz,
   price_paid integer,
-  dropped_at timestamptz
+  dropped_at timestamptz,
+  constraint franchise_lots_player_or_coach check (num_nonnulls(player_id, coach) = 1)
 );
 -- At most one open lot per spot: this is what keeps two servers from both refilling a spot.
 create unique index if not exists franchise_lots_open_slot_idx

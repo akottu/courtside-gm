@@ -53,6 +53,7 @@ describe("opening Franchise of the Month", { concurrency: true }, () => {
       spent: 0,
       money: START_MONEY + LATE_MONEY * DAY,
       score: json.me.score,
+      coach: null,
       roster: [],
     });
     assert.deepEqual([json.month, json.day, json.days], [MONTH, DAY + 1, daysInMonth(MONTH)]);

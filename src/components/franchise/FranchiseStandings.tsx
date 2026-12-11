@@ -60,7 +60,7 @@ export default function FranchiseStandings({ result, meId }: { result: MonthResu
                   t.roster.length === 0 ? (
                     <p className="text-xs text-neutral-500">No signings.</p>
                   ) : (
-                    <FranchiseRoster players={t.roster.map(asFranchisePlayer)} paid={t.roster} />
+                    <FranchiseRoster players={t.roster.map(asFranchisePlayer)} paid={t.roster} coach={t.coach} />
                   )
                 ) : (
                   <p className="text-xs text-neutral-500">This roster wasn&rsquo;t kept for this month.</p>
