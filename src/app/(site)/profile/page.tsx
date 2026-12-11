@@ -153,7 +153,7 @@ export default function ProfilePage() {
               )}
               <p className="mt-1 text-[13px] text-neutral-400">
                 {allCpuGames.length === 1 ? "1 game vs CPU" : `${allCpuGames.length} games vs CPU`}
-                {pvpGames.length > 0 && ` · ${pvpGames.length} vs humans`}
+                {pvpGames.length > 0 && ` · ${pvpGames.length} vs GMs`}
               </p>
               {profile?.username && (
                 <Link

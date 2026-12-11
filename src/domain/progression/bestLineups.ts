@@ -1,0 +1,247 @@
+import { chemistryBonuses } from "@/domain/draft/chemistry";
+import type { GameRecord, SavedRosterSlot } from "@/domain/gameRecord";
+import { MODE_CATALOG } from "@/domain/modes/catalog";
+import { designateStars, GM_POSITIONS, gmImpact, gmPenalty, seatGm } from "@/domain/modes/fullGm";
+import { playerFor } from "@/domain/modes/savedGame";
+import { isDailyDraft } from "@/domain/site/activityFeed";
+import { categoryName, isHeadToHead } from "@/domain/simulation/stats";
+import type { Player, RosterEntry } from "@/domain/types";
+import { currentModeWeek, easternDay, modeWeekDay } from "./modeOfTheWeek";
+
+/**
+ * A GM's best teams on their profile: the highest-rated lineup they've drafted
+ * against the CPU overall, in the Daily Draft, the Weekly Challenge and the Mode
+ * of the Week, and in each mode they've played. Highest rated, won or lost (the
+ * card says which). Franchise of the Month is added beside these from its own
+ * tables (bestFranchiseMonth).
+ */
+export interface BestLineup {
+  key: string;
+  label: string;
+  emoji: string;
+  /** Where it came from: the pool, and the day or week. */
+  sub: string;
+  game: GameRecord;
+}
+
+/** games.mode as a mode id: "cpu" (and rows from before modes) is Standard. */
+export const modeIdOf = (g: Pick<GameRecord, "mode">): string => (!g.mode || g.mode === "cpu" ? "standard" : g.mode);
+
+/** A game on its week's Mode of the Week draft: that week's mode, on that day's pool. */
+export function isModeOfTheWeekGame(g: Pick<GameRecord, "mode" | "category" | "played_at">): boolean {
+  const at = new Date(g.played_at);
+  const week = currentModeWeek(at);
+  return modeIdOf(g) === week.mode && g.category === modeWeekDay(week, easternDay(at)).pool;
+}
+
+const DAY = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "America/New_York" });
+const dayOf = (iso: string) => DAY.format(new Date(iso));
+
+/** The highest-rated of these games (the newest among equals, as games come newest first). */
+function best(games: GameRecord[]): GameRecord | null {
+  let top: GameRecord | null = null;
+  for (const g of games) if (!top || Number(g.user_avg_rating) > Number(top.user_avg_rating)) top = g;
+  return top;
+}
+
+export function bestLineups(games: readonly GameRecord[]): BestLineup[] {
+  const cpu = games.filter((g) => !isHeadToHead(g) && (g.user_roster ?? []).length > 0);
+  const out: BestLineup[] = [];
+  const add = (key: string, label: string, emoji: string, pick: GameRecord[], sub: (g: GameRecord) => string) => {
+    const g = best(pick);
+    if (g) out.push({ key, label, emoji, sub: sub(g), game: g });
+  };
+  const where = (g: GameRecord) => `${categoryName(g.category)} · ${dayOf(g.played_at)}`;
+  const modeName = (id: string) => MODE_CATALOG.find((m) => m.id === id)?.name ?? id;
+  add("best", "Best", "🏆", cpu, (g) => `${modeName(modeIdOf(g))} · ${where(g)}`);
+  add(
+    "daily",
+    "Daily Draft",
+    "📅",
+    cpu.filter((g) => isDailyDraft({ ...g, mode: g.mode ?? "cpu", challenge_week: g.challenge_week ?? null })),
+    where,
+  );
+  add(
+    "weekly",
+    "Weekly Challenge",
+    "🗓️",
+    cpu.filter((g) => g.challenge_week),
+    (g) => `${categoryName(g.category)} · ${g.challenge_week}`,
+  );
+  add(
+    "mode-week",
+    "Mode of the Week",
+    "🔥",
+    cpu.filter((g) => !g.challenge_week && isModeOfTheWeekGame(g)),
+    (g) => `${modeName(modeIdOf(g))} · ${where(g)}`,
+  );
+  for (const m of MODE_CATALOG) {
+    add(
+      m.id,
+      m.name,
+      m.emoji,
+      cpu.filter((g) => !g.challenge_week && modeIdOf(g) === m.id),
+      where,
+    );
+  }
+  return out;
+}
+
+/** "Won 4–2", "Lost 3–4". */
+export function resultLine(g: Pick<GameRecord, "user_won" | "series_result">): string {
+  const raw = g.series_result ?? "";
+  // A one-game mode (Blacktop) saves "1-0": the result is just the win or loss.
+  const score = raw === "1-0" || raw === "0-1" ? "" : raw.replace("-", "–");
+  return `${g.user_won ? "Won" : "Lost"}${score ? ` ${score}` : ""}`;
+}
+
+/** One player in a lineup as the profile shows him: his spot, price, position penalty, chemistry and Full GM role. */
+export interface LineupSeat {
+  player: Player;
+  label: string;
+  paid: number;
+  penalty: number;
+  chem: number;
+  note?: { text: string; tone: "star" | "costar" | "plain" | "dim" };
+}
+
+/** A Full GM role chip: ⭐ ×2 for the Star, 🌟 ×1.5 for Co-Stars, the spot's weight for the rest. */
+function gmNote(entries: (RosterEntry | null)[], i: number): NonNullable<LineupSeat["note"]> {
+  const { multiplier, role } = gmImpact(i, designateStars(entries));
+  return {
+    text: `${role === "star" ? "⭐ " : role === "costar" ? "🌟 " : ""}×${+multiplier.toFixed(2)}`,
+    tone: role === "star" ? "star" : role === "costar" ? "costar" : multiplier >= 0.6 ? "plain" : "dim",
+  };
+}
+
+const slotPlayer = (s: SavedRosterSlot) =>
+  playerFor(s.player_id, s.name, s.rating, s.team, s.number, s.position_assigned, s.season, s.positions, s.double_zero);
+
+/** A saved game's lineup, starters first, as the court and bench show it. */
+export function lineupSeats(game: GameRecord): LineupSeat[] {
+  const slots = game.user_roster ?? [];
+  const entries: RosterEntry[] = slots.map((s) => ({
+    player: slotPlayer(s),
+    paid: s.bid_amount ?? 0,
+    userBid: s.bid_amount ?? 0,
+    cpuBid: 0,
+  }));
+  const fullGm = modeIdOf(game) === "full-gm";
+  const chem = chemistryBonuses(entries, game.category);
+  return slots.map((s, i) => ({
+    player: entries[i].player,
+    label: fullGm ? GM_POSITIONS[i] : s.position_assigned.replace(/^Start /, ""),
+    paid: s.bid_amount ?? 0,
+    penalty: Math.max(0, s.rating - s.effective_rating),
+    chem: chem[i] || 0,
+    ...(fullGm ? { note: gmNote(entries, i) } : {}),
+  }));
+}
+
+/** Where a starter stands on the half court (percent of its width and length; the rim is at the top). */
+export type CourtSpot = { x: number; y: number };
+const SPOTS: Record<string, CourtSpot> = {
+  top: { x: 50, y: 79 },
+  right: { x: 88, y: 55 },
+  left: { x: 12, y: 55 },
+  rimLeft: { x: 31, y: 25 },
+  rimRight: { x: 69, y: 25 },
+};
+const SPOT_OF: Record<string, keyof typeof SPOTS> = {
+  PG: "top",
+  G: "top",
+  Guard: "top",
+  SG: "right",
+  Wing: "right",
+  W: "right",
+  SF: "left",
+  F: "left",
+  PF: "rimLeft",
+  C: "rimRight",
+  Big: "rimRight",
+  B: "rimRight",
+};
+const ORDER: (keyof typeof SPOTS)[] = ["top", "right", "left", "rimLeft", "rimRight"];
+
+/**
+ * Each starter's spot: the point guard at the top of the arc, the wings on the
+ * wings, the power forward left of the rim and the center right of it. A label
+ * that's taken or unknown gets the next free spot.
+ */
+export function courtSpots(labels: readonly string[]): CourtSpot[] {
+  const used = new Set<string>();
+  const wanted = labels.map((l) => SPOT_OF[l]);
+  const spots = wanted.map((w) => (w && !used.has(w) ? (used.add(w), w) : undefined));
+  return spots.map((s) => {
+    if (s) return SPOTS[s];
+    const free = ORDER.find((o) => !used.has(o))!;
+    used.add(free);
+    return SPOTS[free];
+  });
+}
+
+/** A GM's Franchise of the Month team in one month, as franchise_teams holds it. */
+export interface FranchiseMonthTeam {
+  month: string;
+  roster: { player_id: number; season?: number | null; paid?: number }[];
+  coach: { id: string; paid?: number } | null;
+}
+
+/** Where that team finished, from franchise_results (finished months only). */
+export interface FranchiseMonthResult {
+  month: string;
+  rank: number;
+  score: number;
+  /** How many teams were in the league. */
+  teams: number;
+}
+
+/**
+ * The Franchise team the profile shows: the best-scoring finished month, or,
+ * for a GM who hasn't finished one, this month's team so far. Null with no team
+ * that has a player.
+ */
+export function bestFranchiseMonth(
+  teams: readonly FranchiseMonthTeam[],
+  results: readonly FranchiseMonthResult[],
+  currentMonth: string,
+): { team: FranchiseMonthTeam; result: FranchiseMonthResult | null } | null {
+  const withPlayers = teams.filter((t) => (t.roster ?? []).length > 0);
+  let top: { team: FranchiseMonthTeam; result: FranchiseMonthResult } | null = null;
+  for (const r of results) {
+    const team = withPlayers.find((t) => t.month === r.month);
+    if (team && (!top || r.score > top.result.score)) top = { team, result: r };
+  }
+  if (top) return top;
+  const now = withPlayers.find((t) => t.month === currentMonth);
+  return now ? { team: now, result: null } : null;
+}
+
+/**
+ * A Franchise team's 13 as the court and bench show them, seated as Full GM
+ * seats them. `playerOf` finds a roster line's player (franchisePlayer, which
+ * needs the pool data).
+ */
+export function franchiseLineupSeats(
+  team: FranchiseMonthTeam,
+  playerOf: (id: number, season?: number | null) => Player | null,
+): LineupSeat[] {
+  const lines = team.roster ?? [];
+  const paid = new Map(lines.map((l) => [l.player_id, l.paid ?? 0]));
+  const players = lines.map((l) => playerOf(l.player_id, l.season)).filter((p): p is Player => p !== null);
+  const seated = seatGm(players);
+  return seated.flatMap((e, i) =>
+    e
+      ? [
+          {
+            player: e.player,
+            label: GM_POSITIONS[i],
+            paid: paid.get(e.player.id) ?? 0,
+            penalty: gmPenalty(e.player.positions, i),
+            chem: 0,
+            note: gmNote(seated, i),
+          },
+        ]
+      : [],
+  );
+}
