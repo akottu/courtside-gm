@@ -95,27 +95,31 @@ export default function ProfileView({ userId }: { userId: string }) {
     <main className="mx-auto flex min-h-screen w-full max-w-[1120px] flex-col gap-7 px-4 pb-16 pt-6 sm:px-6">
       <HeaderBanner
         header={wornHeader(look)}
-        className={`flex flex-wrap items-center gap-5 ${look.header ? "px-5 py-6 sm:px-7" : ""}`}
+        faded
+        className={`flex flex-wrap items-center gap-x-5 gap-y-3 ${look.header ? "px-5 py-6 sm:px-7" : ""}`}
       >
-        <Avatar name={profile.display_name} url={profile.avatar_url} size={88} />
-        <div className="min-w-0">
-          <h1 className="text-[30px] font-extrabold tracking-tight text-white sm:text-[34px]">
-            <GmLabel name={profile.display_name} style={profile.avatar_url} />
-          </h1>
-          {profile.gm_title && (
-            <div>
-              <p className="text-base font-bold text-brand-200">&ldquo;{profile.gm_title}&rdquo;</p>
-              {profile.gm_title_reason &&
-                (profile.gm_title_reason as string).length < 80 &&
-                !/keeping to|distinctive|1-3 words|actually,/i.test(profile.gm_title_reason as string) && (
-                  <p className="text-3xs italic text-neutral-600">{profile.gm_title_reason}</p>
-                )}
-            </div>
-          )}
-          <p className="text-sm text-neutral-500">
-            {cpuGames.length === 1 ? "1 game vs CPU" : `${cpuGames.length} games vs CPU`}
-            {pvpGames.length > 0 && ` · ${pvpGames.length} head-to-head`}
-          </p>
+        {/* Picture beside the name, even on a phone; the buttons wrap below. */}
+        <div className="flex min-w-0 flex-1 basis-full items-center gap-4 sm:basis-auto sm:gap-5">
+          <Avatar name={profile.display_name} url={profile.avatar_url} size={76} className="shrink-0" />
+          <div className="min-w-0 flex-1">
+            <h1 className="text-[30px] font-extrabold tracking-tight text-white sm:text-[34px]">
+              <GmLabel name={profile.display_name} style={profile.avatar_url} />
+            </h1>
+            {profile.gm_title && (
+              <div>
+                <p className="text-base font-bold text-brand-200">&ldquo;{profile.gm_title}&rdquo;</p>
+                {profile.gm_title_reason &&
+                  (profile.gm_title_reason as string).length < 80 &&
+                  !/keeping to|distinctive|1-3 words|actually,/i.test(profile.gm_title_reason as string) && (
+                    <p className="text-3xs italic text-neutral-600">{profile.gm_title_reason}</p>
+                  )}
+              </div>
+            )}
+            <p className="text-sm text-neutral-500">
+              {cpuGames.length === 1 ? "1 game vs CPU" : `${cpuGames.length} games vs CPU`}
+              {pvpGames.length > 0 && ` · ${pvpGames.length} vs humans`}
+            </p>
+          </div>
         </div>
         <div className="ml-auto flex items-center gap-2">
           {isFriend && <ChallengeButton targetId={userId} size="md" />}
