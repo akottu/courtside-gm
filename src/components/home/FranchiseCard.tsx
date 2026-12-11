@@ -3,12 +3,24 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { EVENT_ICONS } from "@/components/home/eventSymbols";
+import EventInfo from "@/components/home/EventInfo";
 import Icon from "@/components/ui/Icon";
 import { btnOutline } from "@/components/ui";
 import { useAuth } from "@/hooks/AuthContext";
 import { useFranchiseTable } from "@/hooks/useFranchiseTable";
 import { useMounted } from "@/hooks/useMounted";
-import { FRANCHISE_PLAYOFF_TEAMS, franchiseMonth, monthEnd, monthName, previousMonth } from "@/domain/modes/franchise";
+import {
+  BOARD_SIZE,
+  DAILY_MONEY,
+  FRANCHISE_PLAYOFF_TEAMS,
+  LATE_MONEY,
+  START_MONEY,
+  franchiseMonth,
+  monthEnd,
+  monthName,
+  previousMonth,
+} from "@/domain/modes/franchise";
+import { COINS } from "@/domain/progression/coins";
 import { FranchiseLastMonth, FranchiseRankings } from "./FranchiseStandings";
 import { useHomeNow, useHomeSeed } from "./HomeSeed";
 import UnrankedRow from "@/components/progression/UnrankedRow";
@@ -49,11 +61,37 @@ export default function FranchiseCard({ expanded, onToggle }: { expanded: boolea
   return (
     <section
       aria-labelledby="franchise-h"
-      className={`flex w-full min-w-0 flex-col gap-2.5 rounded-[18px] border border-fuchsia-900/60 bg-[#140b16] p-5 text-left md:grid md:grid-rows-subgrid ${
+      className={`relative flex w-full min-w-0 flex-col gap-2.5 rounded-[18px] border border-fuchsia-900/60 bg-[#140b16] p-5 text-left md:grid md:grid-rows-subgrid ${
         expanded ? "md:row-span-6" : "md:row-span-3"
       }`}
     >
-      <div className="flex flex-wrap-reverse items-start justify-between gap-x-3 gap-y-1 md:self-start">
+      <EventInfo title="Franchise of the Month" color="#f0abfc">
+        <li>Build a 13-man team over the calendar month from one live board everyone shares.</li>
+        <li>
+          The board always has {BOARD_SIZE} players. Each drops in price a few times at random, and leaves 2 to 3 days
+          after it&rsquo;s listed, claimed or not. First to claim gets him, at the price right then.
+        </li>
+        <li>
+          Money: ${START_MONEY} the day you join, then ${DAILY_MONEY} for each other day you open the board. Joining
+          late adds ${LATE_MONEY} for every day already gone.
+        </li>
+        <li>
+          Your team is scored like Full GM: the best 13 in their best spots, with the starters, Star and Co-Stars
+          counting most. A claim that wouldn&rsquo;t make your team better is refused.
+        </li>
+        <li>Money you don&rsquo;t spend builds facilities, up to +5 to your power.</li>
+        <li>
+          Sometimes a head coach is on the board: hire him for the 14th spot. His style lifts part of your lineup by up
+          to +3.9.
+        </li>
+        <li>
+          At the end of the month, the top {FRANCHISE_PLAYOFF_TEAMS} play a bracket of best-of-7s. The champion wins{" "}
+          {COINS.FRANCHISE_CHAMPION.toLocaleString("en-US")} coins, the finalist{" "}
+          {COINS.FRANCHISE_FINALIST.toLocaleString("en-US")}, semifinalists {COINS.FRANCHISE_SEMIFINAL},
+          quarterfinalists {COINS.FRANCHISE_QUARTERFINAL}.
+        </li>
+      </EventInfo>
+      <div className="flex flex-wrap-reverse items-start justify-between gap-x-3 gap-y-1 pr-7 md:self-start">
         <div className="min-w-0">
           <h2 id="franchise-h" className="text-xs font-bold uppercase tracking-[0.14em] text-fuchsia-300">
             Franchise of the month
@@ -75,7 +113,7 @@ export default function FranchiseCard({ expanded, onToggle }: { expanded: boolea
             {standing.money !== undefined && <> &middot; ${standing.money} left</>}
           </>
         ) : (
-          "Build a 13-man team from one live board · prices fall every hour · first to claim gets him"
+          "Build a 13-man team from one live board · prices drop at random · first to claim gets him"
         )}
       </p>
       <div className="mt-1 flex items-start gap-2">

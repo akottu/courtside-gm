@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import Coins from "@/components/ui/Coins";
 import { EVENT_ICONS } from "@/components/home/eventSymbols";
+import EventInfo, { prizeLine } from "@/components/home/EventInfo";
 import Icon, { EmojiIcon } from "@/components/ui/Icon";
 import { PoolLabel } from "@/components/ui/TeamBadge";
 import { btnOutline } from "@/components/ui";
@@ -54,11 +55,19 @@ export default function ModeOfTheWeekCard({ expanded, onToggle }: { expanded: bo
   return (
     <section
       aria-labelledby="mode-week-h"
-      className={`flex w-full min-w-0 flex-col gap-2.5 rounded-[18px] border border-red-900/60 bg-[#170c0b] p-5 text-left md:grid md:grid-rows-subgrid ${
+      className={`relative flex w-full min-w-0 flex-col gap-2.5 rounded-[18px] border border-red-900/60 bg-[#170c0b] p-5 text-left md:grid md:grid-rows-subgrid ${
         expanded ? "md:row-span-6" : "md:row-span-3"
       }`}
     >
-      <div className="flex flex-wrap-reverse items-start justify-between gap-x-3 gap-y-1 md:self-start">
+      <EventInfo title="the Mode of the Week" color="#fca5a5">
+        <li>One mode all week, Thursday to Wednesday, against a set CPU level, the same for everyone.</li>
+        <li>Each day uses that day&rsquo;s Daily Draft pool.</li>
+        <li>Your first game each day is your ranked try. Any more that day are practice.</li>
+        <li>Your best day counts. The board ranks it by result, then margin, then team power.</li>
+        <li>Free to play even if the mode or the pool is locked for you.</li>
+        <li>When the week ends, the top five are paid: {prizeLine(MODE_WEEK_PRIZES)}.</li>
+      </EventInfo>
+      <div className="flex flex-wrap-reverse items-start justify-between gap-x-3 gap-y-1 pr-7 md:self-start">
         <div className="min-w-0">
           <h2 id="mode-week-h" className="text-xs font-bold uppercase tracking-[0.14em] text-red-300">
             <Icon name={EVENT_ICONS.modeWeek} className="mr-1 text-sm" /> Mode of the week

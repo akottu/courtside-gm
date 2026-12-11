@@ -4,6 +4,7 @@ import { ThemeMark } from "@/components/ui/TeamBadge";
 import RowHeader from "@/components/ui/RowHeader";
 import GmLabel from "@/components/ui/GmLabel";
 import { EVENT_ICONS } from "@/components/home/eventSymbols";
+import EventInfo, { prizeLine } from "@/components/home/EventInfo";
 import Icon from "@/components/ui/Icon";
 import { btnDaily, btnOutline } from "@/components/ui";
 
@@ -134,11 +135,21 @@ export default function DailyThemeCard({
   return (
     <section
       aria-labelledby="daily-h"
-      className={`flex w-full min-w-0 flex-col gap-2.5 rounded-[18px] border border-emerald-900/60 bg-[#08140f] p-5 text-left md:grid md:grid-rows-subgrid ${
+      className={`relative flex w-full min-w-0 flex-col gap-2.5 rounded-[18px] border border-emerald-900/60 bg-[#08140f] p-5 text-left md:grid md:grid-rows-subgrid ${
         expanded ? "md:row-span-6" : "md:row-span-3"
       }`}
     >
-      <div className="flex flex-wrap-reverse items-start justify-between gap-x-3 gap-y-1 md:self-start">
+      <EventInfo title="the Daily Draft" color="#6ee7b7">
+        <li>A new themed pool every day, the same for everyone. It resets at midnight Eastern.</li>
+        <li>
+          It&rsquo;s a Standard draft against the CPU: bid on players, fill your five, and a best-of-7 decides it.
+        </li>
+        <li>Play as many times as you like. Only wins go on the board, and your best win counts.</li>
+        <li>The board ranks wins by team power, chemistry included.</li>
+        <li>The top five are paid the next day: {prizeLine(REWARDS)}.</li>
+        <li>Free to play even if the pool is locked for you.</li>
+      </EventInfo>
+      <div className="flex flex-wrap-reverse items-start justify-between gap-x-3 gap-y-1 pr-7 md:self-start">
         <div className="min-w-0">
           <h2 id="daily-h" className="text-xs font-bold uppercase tracking-[0.14em] text-emerald-300">
             <Icon name={EVENT_ICONS.daily} className="mr-1 text-sm" /> Daily draft
