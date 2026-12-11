@@ -45,7 +45,7 @@ export function rulesForMode(mode: string | undefined): DraftRulesId {
  * A Player for a saved slot: the live player data for positions, era and
  * accolades, with the rating, team, number and season as they were in that game.
  */
-function playerFor(
+export function playerFor(
   id: number,
   name: string,
   rating: number,

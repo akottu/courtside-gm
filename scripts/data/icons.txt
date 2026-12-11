@@ -221,4 +221,5 @@ golf_course
 ambulance
 wand_stars
 candle
+chevron_left
 chevron_right

@@ -1,0 +1,167 @@
+/**
+ * Action: a GM's best teams on their profile (src/domain/progression/bestLineups.ts): the highest-rated
+ * lineup overall, in the Daily Draft, Weekly Challenge and Mode of the Week, and in each mode, each as
+ * seats on a court (spots, labels, prices, penalties, Full GM roles); and the Franchise team shown.
+ */
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { dailyTheme } from "@/domain/progression/dailyThemes";
+import { currentModeWeek, easternDay, modeWeekDay } from "@/domain/progression/modeOfTheWeek";
+import {
+  bestFranchiseMonth,
+  bestLineups,
+  courtSpots,
+  franchiseLineupSeats,
+  isModeOfTheWeekGame,
+  lineupSeats,
+  modeIdOf,
+  resultLine,
+} from "@/domain/progression/bestLineups";
+import { GM_POSITIONS } from "@/domain/modes/fullGm";
+import { baseRow, LIVE, PLAYERS, savedSlot } from "../../helpers/savedGame";
+
+const AT = "2026-12-08T18:00:00Z";
+const row = (id: string, rating: number, over: Record<string, unknown> = {}) =>
+  baseRow({ id, user_avg_rating: rating, played_at: AT, category: "hall-of-fame", challenge_week: null, ...over });
+const keys = (games: ReturnType<typeof row>[]) => bestLineups(games).map((l) => `${l.key}:${l.game.id}`);
+
+// ── Happy ────────────────────────────────────────────────────────────
+
+test("Best is the highest-rated lineup in any mode; each mode played gets its own best", () => {
+  const games = [
+    row("std-low", 80),
+    row("std-high", 90),
+    row("gm", 95, { mode: "full-gm" }),
+    row("bt", 85, { mode: "blacktop" }),
+  ];
+  assert.deepEqual(keys(games), ["best:gm", "standard:std-high", "blacktop:bt", "full-gm:gm"]);
+});
+
+test("a Standard game on its day's Daily Draft pool is the Daily Draft too; a challenge week's game is the Weekly Challenge, not Standard", () => {
+  const daily = row("daily", 70, { category: dailyTheme(new Date(AT)).theme.id });
+  const weekly = row("weekly", 99, { challenge_week: "2026-W50" });
+  assert.deepEqual(keys([daily, weekly]), ["best:weekly", "daily:daily", "weekly:weekly", "standard:daily"]);
+});
+
+test("a game in its week's mode on that day's pool is the Mode of the Week", () => {
+  const at = new Date(AT);
+  const week = currentModeWeek(at);
+  const g = row("motw", 88, { mode: week.mode, category: modeWeekDay(week, easternDay(at)).pool });
+  assert.ok(isModeOfTheWeekGame(g));
+  assert.ok(keys([g]).includes("mode-week:motw"));
+  assert.equal(isModeOfTheWeekGame({ ...g, category: "no-such-pool" }), false);
+});
+
+test("a lineup's seats: labels without 'Start', prices, and the out-of-position penalty it was saved with", () => {
+  const ids = PLAYERS.slice(0, 5).map((p) => p.id);
+  const g = row("s", 80, {
+    user_roster: ids.map((id, i) =>
+      savedSlot(id, ["PG", "SG", "SF", "PF", "C"][i], {
+        rating: 90,
+        effective_rating: i === 4 ? 87 : 90,
+        bid_amount: i,
+      }),
+    ),
+  });
+  const seats = lineupSeats(g);
+  assert.deepEqual(
+    seats.map((s) => [s.label, s.paid, s.penalty, s.player.id]),
+    ids.map((id, i) => [["PG", "SG", "SF", "PF", "C"][i], i, i === 4 ? 3 : 0, id]),
+  );
+  assert.equal(seats[0].note, undefined);
+});
+
+test("a Full GM lineup is labelled by its 13 spots and carries the Star's ×2 chip", () => {
+  const ids = PLAYERS.slice(0, 13).map((p) => p.id);
+  const g = row("gm", 95, {
+    mode: "full-gm",
+    user_roster: ids.map((id, i) => savedSlot(id, i < 5 ? `Start ${GM_POSITIONS[i]}` : "Bench", { rating: 99 - i })),
+  });
+  const seats = lineupSeats(g);
+  assert.deepEqual(
+    seats.map((s) => s.label),
+    [...GM_POSITIONS],
+  );
+  assert.equal(seats.filter((s) => s.note?.tone === "star").length, 1);
+});
+
+test("starters stand at their spots: point guard at the top, wings on the wings, PF left of the rim, C right", () => {
+  const [pg, sg, sf, pf, c] = courtSpots(["PG", "SG", "SF", "PF", "C"]);
+  assert.ok(pg.y > sg.y && sg.y > pf.y, "the guard is farthest from the rim, the bigs nearest");
+  assert.ok(sf.x < 50 && sg.x > 50 && pf.x < 50 && c.x > 50);
+  assert.deepEqual(courtSpots(["Guard", "Wing", "Big"]), [pg, sg, c]);
+});
+
+test("the Franchise team shown is the best-scoring finished month", () => {
+  const team = (month: string) => ({ month, roster: [{ player_id: PLAYERS[0].id }], coach: null });
+  const pick = bestFranchiseMonth(
+    [team("2026-12"), team("2026-11"), team("2026-10")],
+    [
+      { month: "2026-11", rank: 2, score: 90, teams: 10 },
+      { month: "2026-10", rank: 1, score: 95, teams: 8 },
+    ],
+    "2026-12",
+  );
+  assert.equal(pick?.team.month, "2026-10");
+  assert.equal(pick?.result?.rank, 1);
+});
+
+test("a Franchise team's players are seated as in Full GM, with what each cost", () => {
+  const ids = PLAYERS.slice(0, 6).map((p) => p.id);
+  const seats = franchiseLineupSeats(
+    { month: "2026-12", roster: ids.map((id, i) => ({ player_id: id, paid: i + 1 })), coach: null },
+    (id) => LIVE.get(id) ?? null,
+  );
+  assert.equal(seats.length, 6);
+  assert.deepEqual(new Set(seats.map((s) => s.player.id)), new Set(ids));
+  for (const s of seats) assert.equal(s.paid, ids.indexOf(s.player.id) + 1);
+  assert.deepEqual(
+    seats.slice(0, 5).map((s) => s.label),
+    ["PG", "SG", "SF", "PF", "C"],
+  );
+});
+
+test("the result line: Won or Lost and the series score; a one-game mode is just Won or Lost", () => {
+  assert.deepEqual(
+    [
+      resultLine({ user_won: true, series_result: "4-2" }),
+      resultLine({ user_won: false, series_result: "3-4" }),
+      resultLine({ user_won: true, series_result: "1-0" }),
+    ],
+    ["Won 4–2", "Lost 3–4", "Won"],
+  );
+});
+
+// ── Sad ──────────────────────────────────────────────────────────────
+
+test("head-to-head games and empty rosters aren't anyone's best team; no games, no teams", () => {
+  assert.deepEqual(keys([row("pvp", 99, { mode: "pvp_async" }), row("empty", 99, { user_roster: [] })]), []);
+  assert.deepEqual(bestLineups([]), []);
+});
+
+test("a GM who hasn't finished a month shows this month's team so far; none with no players", () => {
+  const now = { month: "2026-12", roster: [{ player_id: PLAYERS[0].id }], coach: null };
+  assert.deepEqual(bestFranchiseMonth([now], [], "2026-12"), { team: now, result: null });
+  assert.equal(bestFranchiseMonth([{ ...now, roster: [] }], [], "2026-12"), null);
+  assert.equal(bestFranchiseMonth([{ ...now, month: "2026-10" }], [], "2026-12"), null);
+});
+
+// ── Invalid ──────────────────────────────────────────────────────────
+
+test("a row from before modes is Standard; an unknown position takes the next free spot", () => {
+  assert.equal(modeIdOf({ mode: undefined }), "standard");
+  assert.equal(modeIdOf({ mode: "cpu" }), "standard");
+  const spots = courtSpots(["PG", "??", "PG"]);
+  assert.equal(new Set(spots.map((s) => `${s.x},${s.y}`)).size, 3);
+});
+
+test("a Franchise roster line for a player who isn't in the game is left out", () => {
+  const seats = franchiseLineupSeats(
+    { month: "2026-12", roster: [{ player_id: PLAYERS[0].id }, { player_id: -1 }], coach: null },
+    (id) => LIVE.get(id) ?? null,
+  );
+  assert.deepEqual(
+    seats.map((s) => s.player.id),
+    [PLAYERS[0].id],
+  );
+});
