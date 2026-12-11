@@ -114,6 +114,9 @@ apartment
 precision_manufacturing
 calendar_today
 date_range
+sunny
+award_star
+event_repeat
 calendar_month
 diamond
 map
