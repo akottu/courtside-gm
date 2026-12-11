@@ -84,6 +84,19 @@ test("a lineup's seats: labels without 'Start', prices, and the out-of-position 
   assert.equal(seats[0].note, undefined);
 });
 
+test("a Blacktop lineup is labelled guard, wing, big, against the CPU or head to head", () => {
+  const ids = PLAYERS.slice(0, 3).map((p) => p.id);
+  const roster = ids.map((id, i) => savedSlot(id, ["PG", "SG", "SF"][i]));
+  for (const over of [{ mode: "blacktop" }, { mode: "pvp_async", match_mode: "blacktop" }]) {
+    const seats = lineupSeats(row("bt", 90, { ...over, user_roster: roster }));
+    assert.deepEqual(
+      seats.map((s) => s.label),
+      ["G", "W", "B"],
+      JSON.stringify(over),
+    );
+  }
+});
+
 test("a Full GM lineup is labelled by its 13 spots and carries the Star's ×2 chip", () => {
   const ids = PLAYERS.slice(0, 13).map((p) => p.id);
   const g = row("gm", 95, {
