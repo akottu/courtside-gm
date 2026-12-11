@@ -15,7 +15,8 @@ import { chemistryBoost } from "@/domain/draft/chemistry";
 import { createModeDraft, rulesOf } from "@/domain/draft/draft";
 import { historyOf, serializeModeRoster, seriesLogOf } from "@/domain/modes/modeRecord";
 import { drawPool, isValidPoolId } from "@/domain/players/pools";
-import { pickRandomPool } from "@/domain/players/randomPool";
+import { MIN_RANDOM_POOL, pickRandomPool } from "@/domain/players/randomPool";
+import { useOwnedPools } from "@/hooks/OwnedPools";
 import { seedBrowserGame } from "@/domain/rng";
 import { simulateSeries, teamStrength } from "@/domain/simulation/simulation";
 import { HINT_COSTS, revealAll, type HintType } from "@/domain/modes/mystery";
@@ -42,6 +43,7 @@ type Hints = Record<HintType, boolean>;
 const NO_HINTS: Hints = { position: false, era: false, team: false, tier: false, rating: false };
 
 function MysteryInner() {
+  const canPlay = useOwnedPools();
   const router = useRouter();
   const params = useSearchParams();
   // Custom games vs a CPU pass ?diff=; the mode's own default otherwise.
@@ -59,7 +61,7 @@ function MysteryInner() {
     if (initRef.current) return;
     initRef.current = true;
     const requested = week?.pool ?? params.get("category");
-    const poolId = requested && isValidPoolId(requested) ? requested : pickRandomPool();
+    const poolId = requested && isValidPoolId(requested) ? requested : pickRandomPool(MIN_RANDOM_POOL, canPlay);
     seedBrowserGame(week?.seed ?? `mystery-${Date.now()}`);
     const pool = drawPool(poolId);
     if (pool.length < 10) {
@@ -68,7 +70,7 @@ function MysteryInner() {
     }
     // mode: the CPU only knows what a person would, plus the hints it buys (src/domain/cpu/mysteryBrain).
     setDraft(createModeDraft({ category: poolId, pool, difficulty: DIFFICULTY, mode: "mystery" }));
-  }, [week, params, router, setDraft, DIFFICULTY]);
+  }, [canPlay, week, params, router, setDraft, DIFFICULTY]);
 
   // Hints belong to the player up for bid: a new player starts with none.
   const currentId = draft?.currentPlayer?.id;

@@ -13,7 +13,8 @@ import { chemistryBoost } from "@/domain/draft/chemistry";
 import { createModeDraft, rulesOf } from "@/domain/draft/draft";
 import { historyOf, serializeModeRoster, seriesLogOf } from "@/domain/modes/modeRecord";
 import { drawPool, isValidPoolId } from "@/domain/players/pools";
-import { pickRandomPool } from "@/domain/players/randomPool";
+import { MIN_RANDOM_POOL, pickRandomPool } from "@/domain/players/randomPool";
+import { useOwnedPools } from "@/hooks/OwnedPools";
 import { seedBrowserGame } from "@/domain/rng";
 import { simulateSeries, teamStrength } from "@/domain/simulation/simulation";
 import { useModeDraft } from "@/hooks/useModeDraft";
@@ -43,6 +44,7 @@ export default function StockMarketPage() {
  * and the series plays the closing ratings (src/domain/modes/stockMarket).
  */
 function StockMarketInner() {
+  const canPlay = useOwnedPools();
   const router = useRouter();
   const params = useSearchParams();
   // Custom games vs a CPU pass ?category= and ?diff=; random and Starter otherwise.
@@ -60,14 +62,14 @@ function StockMarketInner() {
     initRef.current = true;
     seedBrowserGame(week?.seed ?? `stock-market-${Date.now()}`);
     const requested = week?.pool ?? params.get("category");
-    const poolId = requested && isValidPoolId(requested) ? requested : pickRandomPool();
+    const poolId = requested && isValidPoolId(requested) ? requested : pickRandomPool(MIN_RANDOM_POOL, canPlay);
     // The market opens on the board as dealt: opening ratings and a first arrow for everyone.
     setDraft(
       withMarket(
         createModeDraft({ category: poolId, pool: drawPool(poolId), difficulty: DIFFICULTY, mode: "stock-market" }),
       ),
     );
-  }, [week, setDraft, params, DIFFICULTY]);
+  }, [canPlay, week, setDraft, params, DIFFICULTY]);
 
   const done = draft?.phase === "done";
   const series = useMemo(

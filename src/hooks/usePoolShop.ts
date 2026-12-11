@@ -2,6 +2,7 @@
 
 import { useCallback, useMemo, useState } from "react";
 import { buyPool } from "@/data/purchases";
+import { isPoolUnlocked } from "@/domain/progression/poolUnlocks";
 import { poolShop, type PoolShop } from "@/domain/progression/shop";
 import { useCoins } from "./useCoins";
 import { useWins } from "./useWins";
@@ -14,6 +15,8 @@ export interface PoolShopState {
   buying: string | null;
   /** Buys a pool; resolves to an error message, or null when it worked. */
   buy: (poolId: string) => Promise<string | null>;
+  /** Whether the player owns a pool (unlocked and bought, or free). */
+  canPlay: (poolId: string) => boolean;
 }
 
 /** Where every pool stands for the signed-in player, and buying one (src/domain/progression/shop). */
@@ -33,5 +36,9 @@ export function usePoolShop(): PoolShopState {
     },
     [refresh],
   );
-  return { shop, coins, loading: winsLoading || coinsLoading, buying, buy };
+  const canPlay = useCallback(
+    (poolId: string) => isPoolUnlocked(poolId, wins, purchasedPools, unlockedPools),
+    [wins, purchasedPools, unlockedPools],
+  );
+  return { shop, coins, loading: winsLoading || coinsLoading, buying, buy, canPlay };
 }

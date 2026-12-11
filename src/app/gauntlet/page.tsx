@@ -17,7 +17,8 @@ import { createModeDraft, rulesOf } from "@/domain/draft/draft";
 import { historyOf, serializeModeRoster, seriesLogOf } from "@/domain/modes/modeRecord";
 import { drawPool } from "@/domain/players/pools";
 import { SOLO_GAUNTLET_TIERS, soloGauntletTierIndex } from "@/domain/modes/soloGauntlet";
-import { pickRandomPool } from "@/domain/players/randomPool";
+import { MIN_RANDOM_POOL, pickRandomPool } from "@/domain/players/randomPool";
+import { useOwnedPools } from "@/hooks/OwnedPools";
 import { seedBrowserGame } from "@/domain/rng";
 import { simulateScoredSeries, teamStrength } from "@/domain/simulation/simulation";
 import { useModeDraft } from "@/hooks/useModeDraft";
@@ -315,6 +316,7 @@ function RunLog({ results }: { results: RoundResult[] }) {
 }
 
 function GauntletInner() {
+  const canPlay = useOwnedPools();
   const router = useRouter();
   const { draft, setDraft, bid, pass, place } = useModeDraft(null);
   const [run, setRun] = useState<SavedRun | null>(null);
@@ -325,7 +327,7 @@ function GauntletInner() {
   const startRound = useCallback(
     (round: number, results: RoundResult[]) => {
       seedBrowserGame(`gauntlet-${Date.now()}-r${round}`);
-      const poolId = pickRandomPool();
+      const poolId = pickRandomPool(MIN_RANDOM_POOL, canPlay);
       setDraft(
         createModeDraft({ category: poolId, pool: drawPool(poolId), difficulty: tierForRound(round).difficulty }),
       );
@@ -334,7 +336,7 @@ function GauntletInner() {
       recordedRound.current = null;
       window.scrollTo(0, 0);
     },
-    [setDraft],
+    [canPlay, setDraft],
   );
 
   // localStorage is read after mount so the server and client renders agree.

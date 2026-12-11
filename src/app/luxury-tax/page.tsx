@@ -13,7 +13,8 @@ import { chemistryBoost } from "@/domain/draft/chemistry";
 import { createModeDraft, rulesOf } from "@/domain/draft/draft";
 import { historyOf, serializeModeRoster, seriesLogOf } from "@/domain/modes/modeRecord";
 import { drawPool, isValidPoolId } from "@/domain/players/pools";
-import { pickRandomPool } from "@/domain/players/randomPool";
+import { MIN_RANDOM_POOL, pickRandomPool } from "@/domain/players/randomPool";
+import { useOwnedPools } from "@/hooks/OwnedPools";
 import { seedBrowserGame } from "@/domain/rng";
 import { simulateSeries, teamStrength } from "@/domain/simulation/simulation";
 import { useModeDraft } from "@/hooks/useModeDraft";
@@ -42,6 +43,7 @@ export default function LuxuryTaxPage() {
  * (src/domain/modes/luxuryTax). The tax comes off the series' team scores.
  */
 function LuxuryTaxInner() {
+  const canPlay = useOwnedPools();
   const router = useRouter();
   const params = useSearchParams();
   // Custom games vs a CPU pass ?category= and ?diff=; random and Starter otherwise.
@@ -59,7 +61,7 @@ function LuxuryTaxInner() {
     initRef.current = true;
     seedBrowserGame(week?.seed ?? `luxury-tax-${Date.now()}`);
     const requested = week?.pool ?? params.get("category");
-    const poolId = requested && isValidPoolId(requested) ? requested : pickRandomPool();
+    const poolId = requested && isValidPoolId(requested) ? requested : pickRandomPool(MIN_RANDOM_POOL, canPlay);
     setDraft({
       ...createModeDraft({
         category: poolId,
@@ -72,7 +74,7 @@ function LuxuryTaxInner() {
       }),
       luxuryTax: true,
     });
-  }, [week, setDraft, params, DIFFICULTY]);
+  }, [canPlay, week, setDraft, params, DIFFICULTY]);
 
   const done = draft?.phase === "done";
   const taxes = useMemo(() => (draft ? luxuryTaxes(draft) : { user: 0, cpu: 0 }), [draft]);

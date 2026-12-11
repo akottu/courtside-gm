@@ -18,6 +18,7 @@ import { historyOf, serializeModeRoster, seriesLogOf } from "@/domain/modes/mode
 import { isValidPoolId, poolSize } from "@/domain/players/pools";
 import { poolPlayersNeeded } from "@/domain/modes/poolNeeds";
 import { pickRandomPool } from "@/domain/players/randomPool";
+import { useOwnedPools } from "@/hooks/OwnedPools";
 import { seedBrowserGame } from "@/domain/rng";
 import { simulateSeries, teamStrength } from "@/domain/simulation/simulation";
 import { useModeDraft } from "@/hooks/useModeDraft";
@@ -44,6 +45,7 @@ export default function PackageDealPage() {
  * and the best five play (src/domain/modes/packageDeal).
  */
 function PackageDealInner() {
+  const canPlay = useOwnedPools();
   const router = useRouter();
   const params = useSearchParams();
   // Custom games vs a CPU pass ?category= and ?diff=; random and Starter otherwise.
@@ -64,9 +66,11 @@ function PackageDealInner() {
     // Six pairs need twelve players: a smaller pool (asked for or not) gives way to a random one that fits.
     const needed = poolPlayersNeeded("package-deal");
     const poolId =
-      requested && isValidPoolId(requested) && poolSize(requested) >= needed ? requested : pickRandomPool(needed);
+      requested && isValidPoolId(requested) && poolSize(requested) >= needed
+        ? requested
+        : pickRandomPool(needed, canPlay);
     setDraft(createPackageDraft(poolId, DIFFICULTY));
-  }, [week, setDraft, params, DIFFICULTY]);
+  }, [canPlay, week, setDraft, params, DIFFICULTY]);
 
   const done = draft?.phase === "done";
   // At the end, each side's three pairs become its best five.

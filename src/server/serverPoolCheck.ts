@@ -5,7 +5,8 @@
 import "server-only";
 
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { isPoolUnlocked } from "@/domain/progression/poolUnlocks";
+import { isPoolUnlocked, poolDisplayInfo } from "@/domain/progression/poolUnlocks";
+import { HttpError } from "./apiServer";
 
 /**
  * Which pools the user can play: a check built from their win count and
@@ -27,4 +28,17 @@ export async function playablePools(db: SupabaseClient, userId: string): Promise
 /** Returns true if the user can play the given pool. */
 export async function canUserPlayPool(db: SupabaseClient, userId: string, poolId: string): Promise<boolean> {
   return (await playablePools(db, userId))(poolId);
+}
+
+/**
+ * Refuses (403) a game in a pool the user doesn't own, unless it was someone
+ * else's "beat my lineup" challenge (a lineup shared with them: anyone may try
+ * it). Pools no one has to unlock cost no reads.
+ */
+export async function requirePoolOpen(db: SupabaseClient, userId: string, poolId: string): Promise<void> {
+  if (isPoolUnlocked(poolId, 0)) return;
+  if (await canUserPlayPool(db, userId, poolId)) return;
+  const { data } = await db.from("challenges").select("id").eq("category", poolId).neq("creator_id", userId).limit(1);
+  if (data && data.length > 0) return;
+  throw new HttpError(403, `${poolDisplayInfo(poolId).name} is locked: unlock it in the Shop to play it.`);
 }

@@ -4,8 +4,10 @@ import { SAVED_GAME_MODES } from "@/domain/modes/modeRecord";
 import { isValidPoolId } from "@/domain/players/pools";
 import { currentModeWeekDay } from "@/domain/progression/modeOfTheWeek";
 import { poolOpensMode } from "@/domain/progression/modeUnlocks";
+import { poolOpenToEveryone } from "@/domain/progression/openPools";
 import { HttpError } from "./apiServer";
 import { requireModeOpen } from "./modeUnlocks";
+import { requirePoolOpen } from "./serverPoolCheck";
 
 /** Standard games are saved as "cpu"; the alternative modes by their id. */
 const CPU_MODES: ReadonlySet<string> = new Set(["cpu", ...SAVED_GAME_MODES]);
@@ -76,22 +78,37 @@ export function gameRow(userId: string, body: unknown): Record<string, unknown> 
   };
 }
 
+/** Right now and just before (a game started before midnight, finished after). */
+const recently = (now: Date) => [now, new Date(now.getTime() - MODE_WEEK_GRACE_MS)];
+
 /** Whether `mode` is open to everyone right now as the Mode of the Week (or was, until just now). */
 function modeWeekOpens(mode: string, now: Date): boolean {
-  return [now, new Date(now.getTime() - MODE_WEEK_GRACE_MS)].some((t) => currentModeWeekDay(t).mode === mode);
+  return recently(now).some((t) => currentModeWeekDay(t).mode === mode);
 }
 
 /**
  * Saves a finished game against the CPU for the caller. Refuses (403) a game in
  * a mode the player hasn't opened, as the mode's page does (ModeGate): unless it
  * is the Mode of the Week, or a pool that always opens the mode (poolOpensMode).
+ * Refuses (403) a game in a pool they don't own too, unless everyone plays that
+ * pool today (the daily, the weekly challenge, the Mode of the Week), someone
+ * else's "beat my lineup" challenge is in it, or it's a Standard game from a
+ * shared pool link or a replay (`from_link`, not stored).
  */
 export async function saveCpuGame(db: SupabaseClient, userId: string, body: unknown, now: Date): Promise<string> {
   const row = gameRow(userId, body);
   const mode = row.mode as string;
+  const category = row.category as string;
   const unlockId = mode === "cpu" ? "standard" : mode;
-  if (!poolOpensMode(unlockId, row.category as string) && !modeWeekOpens(unlockId, now)) {
+  const opens = poolOpensMode(unlockId, category);
+  if (!opens && !modeWeekOpens(unlockId, now)) {
     await requireModeOpen(db, userId, unlockId);
+  }
+  const week = (row.challenge_week as string | null | undefined) ?? null;
+  // Standard from a shared pool link (a creator's list) or a replay: kept open on purpose (violations.md).
+  const fromLink = mode === "cpu" && (body as Record<string, unknown>).from_link === true;
+  if (!opens && !fromLink && !recently(now).some((t) => poolOpenToEveryone(unlockId, category, week, t))) {
+    await requirePoolOpen(db, userId, category);
   }
   const { data, error } = await db.from("games").insert(row).select("id").single();
   if (error || !data) throw new Error(`games: ${error?.message ?? "no row"}`);

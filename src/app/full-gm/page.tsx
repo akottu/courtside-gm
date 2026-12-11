@@ -23,6 +23,7 @@ import {
 import { historyOf, serializeModeRoster, seriesLogOf } from "@/domain/modes/modeRecord";
 import { getPool, isValidPoolId } from "@/domain/players/pools";
 import { pickRandomPool } from "@/domain/players/randomPool";
+import { useOwnedPools } from "@/hooks/OwnedPools";
 import { random, seedBrowserGame } from "@/domain/rng";
 import { useModeDraft } from "@/hooks/useModeDraft";
 import { useModeWeekRun } from "@/hooks/useModeOfTheWeek";
@@ -45,6 +46,7 @@ const DEFAULT_DIFFICULTY: CpuDifficulty = "all-star";
 const SLOT_NAMES = GM_POSITIONS.map((p) => GM_POSITION_LABELS[p]);
 
 function FullGmInner() {
+  const canPlay = useOwnedPools();
   const router = useRouter();
   const params = useSearchParams();
   // Custom games vs a CPU pass ?diff=; the mode's own default otherwise.
@@ -61,7 +63,7 @@ function FullGmInner() {
     if (initRef.current) return;
     initRef.current = true;
     const requested = week?.pool ?? params.get("category");
-    const poolId = requested && isValidPoolId(requested) ? requested : pickRandomPool(GM_POOL_SIZE);
+    const poolId = requested && isValidPoolId(requested) ? requested : pickRandomPool(GM_POOL_SIZE, canPlay);
     seedBrowserGame(week?.seed ?? `fullgm-${Date.now()}`);
     const pool = [...getPool(poolId)].sort(() => random("gm-shuffle") - 0.5).slice(0, GM_POOL_SIZE);
     if (pool.length < GM_POOL_SIZE) {
@@ -78,7 +80,7 @@ function FullGmInner() {
         cpuBudget: GM_BUDGET,
       }),
     );
-  }, [week, params, router, setDraft, DIFFICULTY]);
+  }, [canPlay, week, params, router, setDraft, DIFFICULTY]);
 
   const done = draft?.phase === "done";
   const series = useMemo(

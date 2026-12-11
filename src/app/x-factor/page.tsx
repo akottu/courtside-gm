@@ -15,6 +15,7 @@ import { historyOf, serializeModeRoster, seriesLogOf } from "@/domain/modes/mode
 import { createSoloModeDraft, modeStrength } from "@/domain/modes/modes";
 import { isValidPoolId } from "@/domain/players/pools";
 import { pickRandomPool } from "@/domain/players/randomPool";
+import { useOwnedPools } from "@/hooks/OwnedPools";
 import { seedBrowserGame, withSeed } from "@/domain/rng";
 import { useModeDraft } from "@/hooks/useModeDraft";
 import { useModeWeekRun } from "@/hooks/useModeOfTheWeek";
@@ -39,6 +40,7 @@ export default function XFactorPage() {
  * setting on any Custom Game), with its own standings and rating.
  */
 function XFactorInner() {
+  const canPlay = useOwnedPools();
   const router = useRouter();
   const params = useSearchParams();
   // Mode of the Week (?week=): its pool, CPU level and seed, the same for everyone.
@@ -54,9 +56,9 @@ function XFactorInner() {
     seedRef.current = week?.seed ?? `xfactor-${Date.now()}`;
     seedBrowserGame(seedRef.current);
     const requested = week?.pool ?? params.get("category");
-    const poolId = requested && isValidPoolId(requested) ? requested : pickRandomPool(10);
+    const poolId = requested && isValidPoolId(requested) ? requested : pickRandomPool(10, canPlay);
     setDraft(createSoloModeDraft("xfactor", poolId, difficulty));
-  }, [week, difficulty, params, setDraft]);
+  }, [canPlay, week, difficulty, params, setDraft]);
 
   const done = draft?.phase === "done";
   const series = useMemo(() => {

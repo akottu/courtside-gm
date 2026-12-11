@@ -15,6 +15,7 @@ import { modeStrength } from "@/domain/modes/modes";
 import { SNAKE_POOL_SIZE, snakeBoard, startSnakeDraft } from "@/domain/modes/snakeDraft";
 import { drawPool, getPool, isValidPoolId, poolSize } from "@/domain/players/pools";
 import { pickRandomPool } from "@/domain/players/randomPool";
+import { useOwnedPools } from "@/hooks/OwnedPools";
 import { random, seedBrowserGame } from "@/domain/rng";
 import { simulateSeries } from "@/domain/simulation/simulation";
 import { useModeDraft } from "@/hooks/useModeDraft";
@@ -41,6 +42,7 @@ export default function SnakeDraftPage() {
  * five (src/domain/modes/snakeDraft). Then a normal best-of-7.
  */
 function SnakeDraftInner() {
+  const canPlay = useOwnedPools();
   const router = useRouter();
   const params = useSearchParams();
   // Custom games vs a CPU pass ?category= and ?diff=; random and Starter otherwise.
@@ -61,7 +63,7 @@ function SnakeDraftInner() {
     const poolId =
       requested && isValidPoolId(requested) && poolSize(requested) >= SNAKE_POOL_SIZE
         ? requested
-        : pickRandomPool(SNAKE_POOL_SIZE);
+        : pickRandomPool(SNAKE_POOL_SIZE, canPlay);
     const fresh = createModeDraft({
       category: poolId,
       pool: snakeBoard(drawPool(poolId), getPool(poolId)),
@@ -69,7 +71,7 @@ function SnakeDraftInner() {
       mode: "snake-draft",
     });
     setDraft(startSnakeDraft(fresh, random("snake-first") < 0.5 ? "user" : "cpu"));
-  }, [week, setDraft, params, DIFFICULTY]);
+  }, [canPlay, week, setDraft, params, DIFFICULTY]);
 
   const done = draft?.phase === "done";
   const series = useMemo(

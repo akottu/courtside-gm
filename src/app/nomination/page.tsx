@@ -13,7 +13,8 @@ import { chemistryBoost } from "@/domain/draft/chemistry";
 import { createModeDraft, rulesOf, startNomination } from "@/domain/draft/draft";
 import { historyOf, serializeModeRoster, seriesLogOf } from "@/domain/modes/modeRecord";
 import { drawPool, isValidPoolId } from "@/domain/players/pools";
-import { pickRandomPool } from "@/domain/players/randomPool";
+import { MIN_RANDOM_POOL, pickRandomPool } from "@/domain/players/randomPool";
+import { useOwnedPools } from "@/hooks/OwnedPools";
 import { random, seedBrowserGame } from "@/domain/rng";
 import { simulateSeries, teamStrength } from "@/domain/simulation/simulation";
 import { useModeDraft } from "@/hooks/useModeDraft";
@@ -40,6 +41,7 @@ export default function NominationPage() {
  * else left has been up.
  */
 function NominationInner() {
+  const canPlay = useOwnedPools();
   const router = useRouter();
   const params = useSearchParams();
   // Custom games vs a CPU pass ?category= and ?diff=; random and Starter otherwise.
@@ -57,12 +59,12 @@ function NominationInner() {
     initRef.current = true;
     seedBrowserGame(week?.seed ?? `nomination-${Date.now()}`);
     const requested = week?.pool ?? params.get("category");
-    const poolId = requested && isValidPoolId(requested) ? requested : pickRandomPool();
+    const poolId = requested && isValidPoolId(requested) ? requested : pickRandomPool(MIN_RANDOM_POOL, canPlay);
     const first = random("nominate-first") < 0.5 ? "user" : "cpu";
     setDraft(
       startNomination(createModeDraft({ category: poolId, pool: drawPool(poolId), difficulty: DIFFICULTY }), first),
     );
-  }, [week, setDraft, params, DIFFICULTY]);
+  }, [canPlay, week, setDraft, params, DIFFICULTY]);
 
   const done = draft?.phase === "done";
   const series = useMemo(
