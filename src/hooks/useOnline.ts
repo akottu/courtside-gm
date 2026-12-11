@@ -2,7 +2,7 @@
 
 import type { GroupLobbyMode } from "@/domain/modes/modes";
 
-import { pollWhileVisible } from "./pollWhileVisible";
+import { refreshOnReturn } from "./pollWhileVisible";
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "./AuthContext";
@@ -123,7 +123,7 @@ export function useOpenGames() {
 
   useEffect(() => {
     void load();
-    return pollWhileVisible(() => void load(), 60_000);
+    return refreshOnReturn(() => void load());
   }, [load]);
 
   async function join(g: OpenGame) {
@@ -169,7 +169,7 @@ export function useOnlineLobby(mode: GroupLobbyMode) {
   useEffect(() => {
     setLobby(null);
     void load();
-    return pollWhileVisible(() => void load(), 60_000);
+    return refreshOnReturn(() => void load());
   }, [load]);
 
   async function join() {

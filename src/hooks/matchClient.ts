@@ -1,6 +1,6 @@
 "use client";
 
-import { pollWhileVisible } from "./pollWhileVisible";
+import { pollWhileVisible, refreshOnReturn } from "./pollWhileVisible";
 import { requireNoActiveGame } from "./activeGame";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { MatchRow, SealedBid } from "@/domain/pvp/pvp";
@@ -124,6 +124,9 @@ export function useMatch(id: string | null, userId: string | null) {
     if (!supabase || !id || !userId) return;
     const client = supabase;
     void refresh();
+    // Live updates bring each move; the timer fetches only while they're down (not yet
+    // connected, or dropped), so a game never stalls. A finished game no longer changes.
+    let live = false;
     let channel: ReturnType<typeof client.channel> | null = null;
     try {
       channel = client
@@ -131,13 +134,14 @@ export function useMatch(id: string | null, userId: string | null) {
         .on("postgres_changes", { event: "*", schema: "public", table: "matches", filter: `id=eq.${id}` }, () => {
           void refresh();
         })
-        .subscribe();
+        .subscribe((status) => {
+          live = status === "SUBSCRIBED";
+        });
     } catch {
-      // Realtime subscription failed — polling will still work
+      // Realtime subscription failed: the timer below keeps the game moving.
     }
-    // A finished game no longer changes: the timer stops fetching it (realtime still would, if it did).
     const stopPolling = pollWhileVisible(() => {
-      if (!settled.current) void refresh();
+      if (!live && !settled.current) void refresh();
     }, POLL_MS);
     return () => {
       stopPolling();
@@ -204,7 +208,7 @@ export function useMyMatches(userId: string | null, { activeOnly = false }: { ac
       return;
     }
     void refresh();
-    return pollWhileVisible(() => void refresh(), 2 * 60_000);
+    return refreshOnReturn(() => void refresh());
   }, [userId, refresh]);
 
   return { matches, failed, refresh };

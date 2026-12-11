@@ -59,9 +59,13 @@ export function useNotifications() {
       return;
     }
     void refresh();
-    // Live updates (below) bring new notifications; this slow check is only the fallback, since
-    // each one runs on Vercel (4 hours of CPU a month on the free plan).
-    const stopPolling = pollWhileVisible(() => void refresh(), 5 * 60_000);
+    // Live updates (below) bring new notifications. The timed check runs only while they're
+    // down, since each check runs on Vercel (4 hours of CPU a month on the free plan);
+    // coming back to the tab always checks once.
+    let live = false;
+    const stopPolling = pollWhileVisible(() => {
+      if (!live) void refresh();
+    }, 5 * 60_000);
 
     // Realtime: listen for new notifications
     let channel: RealtimeChannel | null = null;
@@ -74,9 +78,11 @@ export function useNotifications() {
             { event: "INSERT", schema: "public", table: "in_app_notifications", filter: `user_id=eq.${user.id}` },
             () => void refresh(),
           )
-          .subscribe();
+          .subscribe((status) => {
+            live = status === "SUBSCRIBED";
+          });
       } catch {
-        // Realtime not available — polling handles it
+        // Realtime not available: the timed check handles it.
       }
     }
 

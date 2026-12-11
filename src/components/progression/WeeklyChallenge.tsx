@@ -6,7 +6,7 @@ function ordinal(n: number): string {
   return n + (s[(v - 20) % 10] || s[v] || s[0]);
 }
 
-import { pollWhileVisible } from "@/hooks/pollWhileVisible";
+import { refreshOnReturn } from "@/hooks/pollWhileVisible";
 import { PoolLabel } from "@/components/ui/TeamBadge";
 import { EVENT_ICONS } from "@/components/home/eventSymbols";
 import EventInfo, { prizeLine } from "@/components/home/EventInfo";
@@ -26,9 +26,6 @@ import { fetchChallengeStandings, type ChallengeStandingRow } from "@/data/gameR
 import { isSupabaseConfigured, supabase } from "@/data/supabase";
 import { readCached, useIsoLayoutEffect, writeCached } from "@/hooks/useCachedState";
 import { useHomeNow, useHomeSeed } from "@/components/home/HomeSeed";
-
-// Standings are live: everyone can see where they stand and keep trying.
-const REFRESH_MS = 5 * 60_000;
 
 type Tab = "this" | "last";
 
@@ -104,8 +101,8 @@ export default function WeeklyChallenge({
         } else setFailed(true);
       });
     load();
-    // A closed week can't change, so only this week's standings poll.
-    const stopPolling = tab === "this" ? pollWhileVisible(load, REFRESH_MS) : null;
+    // A closed week can't change, so only this week's standings load again when you come back to the tab.
+    const stopPolling = tab === "this" ? refreshOnReturn(load) : null;
     return () => {
       active = false;
       stopPolling?.();

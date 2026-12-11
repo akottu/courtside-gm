@@ -1,6 +1,6 @@
 "use client";
 
-import { pollWhileVisible } from "./pollWhileVisible";
+import { refreshOnReturn } from "./pollWhileVisible";
 import { useCallback, useEffect, useState } from "react";
 import { useAuth } from "./AuthContext";
 import { supabase } from "@/data/supabase";
@@ -41,7 +41,7 @@ export function usePendingChallenges() {
 
   useEffect(() => {
     void refresh();
-    return pollWhileVisible(() => void refresh(), 2 * 60_000);
+    return refreshOnReturn(() => void refresh());
   }, [refresh]);
 
   return { challenges, refresh };

@@ -1,6 +1,6 @@
 "use client";
 
-import { pollWhileVisible } from "./pollWhileVisible";
+import { refreshOnReturn } from "./pollWhileVisible";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { fetchModeWeekStandings, fetchMyModeWeek, type ModeWeekRow } from "@/data/modeWeekBoard";
@@ -16,9 +16,6 @@ import {
 import { useAuth } from "./AuthContext";
 
 export type { ModeWeekRow };
-
-/** Standings refresh this often while the week is open. */
-const REFRESH_MS = 5 * 60_000;
 
 /**
  * The home card's state: this week and last, today's pool, the board of the
@@ -54,7 +51,7 @@ export function useModeWeekCard(tab: "this" | "last", startAt?: Date) {
       });
     load();
     // A closed week can't change.
-    const stopPolling = tab === "this" ? pollWhileVisible(load, REFRESH_MS) : null;
+    const stopPolling = tab === "this" ? refreshOnReturn(load) : null;
     return () => {
       active = false;
       stopPolling?.();
