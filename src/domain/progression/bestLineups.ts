@@ -3,6 +3,8 @@ import type { GameRecord, SavedRosterSlot } from "@/domain/gameRecord";
 import { MODE_CATALOG } from "@/domain/modes/catalog";
 import { designateStars, GM_POSITIONS, gmImpact, gmPenalty, seatGm } from "@/domain/modes/fullGm";
 import { BLACKTOP_POSITIONS } from "@/domain/modes/blacktop";
+import { ceilingOf } from "@/domain/players/poolCeiling";
+import { POOL_CEILINGS } from "@/domain/players/poolIndex.generated";
 import { playerFor } from "@/domain/modes/savedGame";
 import { isDailyDraft } from "@/domain/site/activityFeed";
 import { categoryName, isHeadToHead } from "@/domain/simulation/stats";
@@ -26,6 +28,8 @@ export interface BestLineup {
   /** Where it came from: the pool, and the day or week. */
   sub: string;
   game: GameRecord;
+  /** How far its rating fell short of its pool's ceiling (negative: it beat it); null for a pool that's gone. */
+  belowCeiling: number | null;
 }
 
 /**
@@ -56,10 +60,22 @@ export function isModeOfTheWeekGame(g: Pick<GameRecord, "mode" | "category" | "p
 const DAY = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "America/New_York" });
 const dayOf = (iso: string) => DAY.format(new Date(iso));
 
-/** The highest-rated of these games (the newest among equals, as games come newest first). */
+/** The best five's (Blacktop: three's) average in a game's pool (src/domain/players/poolCeiling). */
+const ceilingFor = (g: GameRecord) => ceilingOf(g.category, modeIdOf(g) === "blacktop" ? 3 : 5);
+/** The highest ceiling of any pool: a game from a pool that's gone is measured against it. */
+const TOP_CEILING = Math.max(...Object.values(POOL_CEILINGS).map((c) => c[1]));
+
+/**
+ * How good a game's team was for its pool: its rating against the pool's
+ * ceiling (higher is better), so a strong team from a weak pool can beat a
+ * slightly higher-rated one from a pool of all-time greats.
+ */
+const versusPool = (g: GameRecord) => Number(g.user_avg_rating) - (ceilingFor(g) ?? TOP_CEILING);
+
+/** The best of these games against its pool (the newest among equals, as games come newest first). */
 function best(games: GameRecord[]): GameRecord | null {
   let top: GameRecord | null = null;
-  for (const g of games) if (!top || Number(g.user_avg_rating) > Number(top.user_avg_rating)) top = g;
+  for (const g of games) if (!top || versusPool(g) > versusPool(top)) top = g;
   return top;
 }
 
@@ -74,7 +90,15 @@ export function bestLineups(games: readonly GameRecord[]): BestLineup[] {
   const out: BestLineup[] = [];
   const add = (key: string, label: string, pick: GameRecord[], sub: (g: GameRecord) => string) => {
     const g = best(pick);
-    if (g) out.push({ key, label, sub: sub(g), game: g });
+    const ceiling = g && ceilingFor(g);
+    if (g)
+      out.push({
+        key,
+        label,
+        sub: sub(g),
+        game: g,
+        belowCeiling: ceiling ? Math.round((ceiling - Number(g.user_avg_rating)) * 10) / 10 : null,
+      });
   };
   const where = (g: GameRecord) =>
     `${categoryName(g.category)} · ${dayOf(g.played_at)}${vsGms(g) && g.opponent_name ? ` · vs ${g.opponent_name}` : isHeadToHead(g) ? " · vs a GM" : ""}`;
@@ -102,6 +126,18 @@ export function bestLineups(games: readonly GameRecord[]): BestLineup[] {
   );
   for (const m of MODE_CATALOG) if (m.id !== "standard") add(m.id, m.name, inMode(m.id), where);
   return out;
+}
+
+/**
+ * A best team against its pool, for its header: "2.4 below the pool's top 5",
+ * "0.6 above the pool's top 3" (Blacktop), "Matches the pool's top 5"; null
+ * when its pool is gone.
+ */
+export function vsPoolLine(l: Pick<BestLineup, "belowCeiling" | "game">): string | null {
+  if (l.belowCeiling === null) return null;
+  const top = `the pool's top ${modeIdOf(l.game) === "blacktop" ? 3 : 5}`;
+  if (l.belowCeiling === 0) return `Matches ${top}`;
+  return `${Math.abs(l.belowCeiling).toFixed(1)} ${l.belowCeiling > 0 ? "below" : "above"} ${top}`;
 }
 
 /** "Won 4–2", "Lost 3–4". */
