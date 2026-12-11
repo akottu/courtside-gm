@@ -109,9 +109,10 @@ export function designateStars(roster: (RosterEntry | null)[]): StarDesignation 
 /**
  * Calculate team strength for Full GM mode: each player's rating after their
  * slot's position penalty, weighted by slot and star/co-star multipliers,
- * plus the same chemistry boost standard drafts get.
+ * plus the same chemistry boost standard drafts get (a Franchise head coach,
+ * `coachTeam`, counting as one more teammate of the players from his team).
  */
-export function gmTeamStrength(roster: (RosterEntry | null)[], category?: string): number {
+export function gmTeamStrength(roster: (RosterEntry | null)[], category?: string, coachTeam?: string): number {
   const stars = designateStars(roster);
   let totalWeightedRating = 0;
   let totalWeight = 0;
@@ -130,7 +131,7 @@ export function gmTeamStrength(roster: (RosterEntry | null)[], category?: string
   }
 
   if (totalWeight === 0) return 0;
-  return totalWeightedRating / totalWeight + chemistryBoost(roster, category);
+  return totalWeightedRating / totalWeight + chemistryBoost(roster, category, coachTeam);
 }
 
 /** A slot's total impact multiplier: its slot weight, times 2 for the Star or 1.5 for a Co-Star. */
@@ -362,13 +363,15 @@ export function simulateGmSeries(
   category?: string,
   /** Each side's money left after the draft, spent on facilities. */
   moneyLeft?: { user: number; cpu: number },
+  /** Franchise: each side's head coach's team, for chemistry (gmTeamStrength). */
+  coachTeams?: { user?: string; cpu?: string },
 ): GmSeriesResult {
   const prefix = streamPrefix ?? "gm";
   if (!streamPrefix) restartStreams("gm:");
 
   const [userStrength, cpuStrength] = luckyStrengths(
-    gmTeamStrength(userRoster, category) + facilityFor(moneyLeft?.user ?? 0).bonus,
-    gmTeamStrength(cpuRoster, category) + facilityFor(moneyLeft?.cpu ?? 0).bonus,
+    gmTeamStrength(userRoster, category, coachTeams?.user) + facilityFor(moneyLeft?.user ?? 0).bonus,
+    gmTeamStrength(cpuRoster, category, coachTeams?.cpu) + facilityFor(moneyLeft?.cpu ?? 0).bonus,
     gmSpread(userRoster, cpuRoster),
   );
   const userStars = designateStars(userRoster);

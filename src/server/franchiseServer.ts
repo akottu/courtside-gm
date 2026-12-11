@@ -540,6 +540,7 @@ export async function finishMonth(db: SupabaseClient, month: string): Promise<vo
       coachById(team?.coach?.id),
     );
   };
+  const coachTeamOf = (id: string) => coachById(table.find((t) => t.userId === id)?.coach?.id)?.team;
 
   // The playoffs, on the month's seed. Synchronous: the writes below happen
   // after the seed is gone, so no other request draws from it.
@@ -559,11 +560,18 @@ export async function finishMonth(db: SupabaseClient, month: string): Promise<vo
           next.push(a);
           continue;
         }
-        // Their facilities play too (money left at the end of the month).
-        const s = simulateGmSeries(rosterOf(a), rosterOf(b), `franchise-${month}-r${round}-${i}`, undefined, {
-          user: table.find((t) => t.userId === a)?.money ?? 0,
-          cpu: table.find((t) => t.userId === b)?.money ?? 0,
-        });
+        // Their facilities play too (money left at the end of the month), and their coaches' chemistry.
+        const s = simulateGmSeries(
+          rosterOf(a),
+          rosterOf(b),
+          `franchise-${month}-r${round}-${i}`,
+          undefined,
+          {
+            user: table.find((t) => t.userId === a)?.money ?? 0,
+            cpu: table.find((t) => t.userId === b)?.money ?? 0,
+          },
+          { user: coachTeamOf(a), cpu: coachTeamOf(b) },
+        );
         const winner = s.winner === "user" ? a : b;
         bracket.push({
           round,

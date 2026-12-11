@@ -64,6 +64,16 @@ test("any coach makes a roster score higher, and a better one of the same style 
   assert.ok(none < good && good < great, `${none} < ${good} < ${great}`);
 });
 
+test("a coach from one of the players' teams also adds chemistry: the roster scores higher than with the same coach from elsewhere", () => {
+  const team = PLAYERS[0].teams[0];
+  const elsewhere = { ...coach("development"), team: "No Such Team" };
+  const theirs = { ...coach("development"), team };
+  assert.ok(
+    rosterScore(PLAYERS, "2026-12", theirs) > rosterScore(PLAYERS, "2026-12", elsewhere),
+    `${rosterScore(PLAYERS, "2026-12", theirs)} vs ${rosterScore(PLAYERS, "2026-12", elsewhere)}`,
+  );
+});
+
 test("hiring a better coach is a plan; hiring the same one, or a worse one, isn't", () => {
   const best = coachById("phil-jackson")!;
   const weak = coachById("hubie-brown")!;

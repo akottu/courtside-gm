@@ -3,13 +3,17 @@ import type { FranchiseCoachView } from "@/domain/modes/franchiseCoach";
 import { jerseyColors } from "@/domain/players/jerseyColors";
 import { FRANCHISE_PINK } from "@/components/franchise/franchiseColors";
 import { tierText } from "@/components/ui/tierStyle";
+import AdjustmentGap from "./AdjustmentGap";
 
 /** A Franchise team's head coach, the 14th spot, under its center: what his style lifts, and what he cost. */
 export default function FranchiseCoachRow({
   coach,
   empty = "No head coach yet · hire one off the board",
+  columns = false,
 }: {
   coach: FranchiseCoachView | null | undefined;
+  /** Leave room for the players' penalty and chemistry columns, so his price and rating line up with theirs. */
+  columns?: boolean;
   /** What an empty coach's spot says (a finished month's: just that there was none). */
   empty?: string;
 }) {
@@ -65,6 +69,7 @@ export default function FranchiseCoachRow({
         >
           {coach.rating}
         </span>
+        {columns && <AdjustmentGap />}
       </div>
     </div>
   );

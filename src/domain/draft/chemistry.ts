@@ -14,6 +14,10 @@ import type { Player, Roster } from "@/domain/types";
  *
  * Off in single-franchise pools (the team legends pools), where every roster
  * is a full stack and the bonus would mean nothing.
+ *
+ * Franchise of the Month's head coach counts as one more teammate of the
+ * players from his team (`coachTeam`): with two Lakers he makes a group of
+ * three (+3 each), and one Laker and a Lakers coach are a pair (+2).
  */
 
 function bonusForCount(count: number): number {
@@ -40,9 +44,11 @@ export function isSingleFranchisePool(category?: string): boolean {
   return single;
 }
 
-function groupBonuses(roster: Roster, keyFn: (p: Player) => string | undefined): number[] {
+function groupBonuses(roster: Roster, keyFn: (p: Player) => string | undefined, extra?: string): number[] {
   const bonuses = new Array(roster.length).fill(0);
   const groups = new Map<string, number[]>();
+  // One more member (no roster slot) in `extra`'s group: the head coach.
+  const extraFor = (key: string) => (extra && key === extra ? 1 : 0);
   roster.forEach((entry, i) => {
     if (!entry) return;
     const key = keyFn(entry.player);
@@ -51,9 +57,10 @@ function groupBonuses(roster: Roster, keyFn: (p: Player) => string | undefined):
     slots.push(i);
     groups.set(key, slots);
   });
-  groups.forEach((slots) => {
-    if (slots.length < 2) return;
-    const bonus = bonusForCount(slots.length);
+  groups.forEach((slots, key) => {
+    const size = slots.length + extraFor(key);
+    if (size < 2) return;
+    const bonus = bonusForCount(size);
     for (const idx of slots) {
       bonuses[idx] = Math.max(bonuses[idx], bonus);
     }
@@ -61,12 +68,12 @@ function groupBonuses(roster: Roster, keyFn: (p: Player) => string | undefined):
   return bonuses;
 }
 
-/** Per-player chemistry bonus, keyed by roster slot index. */
-export function chemistryBonuses(roster: Roster, category?: string): number[] {
+/** Per-player chemistry bonus, keyed by roster slot index. `coachTeam`: a Franchise head coach's team. */
+export function chemistryBonuses(roster: Roster, category?: string, coachTeam?: string): number[] {
   if (isSingleFranchisePool(category)) return roster.map(() => 0);
 
   // Team chemistry (always active)
-  const teamBonuses = groupBonuses(roster, (p) => p.teams[0]);
+  const teamBonuses = groupBonuses(roster, (p) => p.teams[0], coachTeam);
 
   // Country chemistry (active in international pool)
   if (category === "international") {
@@ -79,8 +86,8 @@ export function chemistryBonuses(roster: Roster, category?: string): number[] {
 }
 
 /** Total chemistry-adjusted team strength (average effective rating + chemistry). */
-export function chemistryBoost(roster: Roster, category?: string): number {
-  const bonuses = chemistryBonuses(roster, category);
+export function chemistryBoost(roster: Roster, category?: string, coachTeam?: string): number {
+  const bonuses = chemistryBonuses(roster, category, coachTeam);
   const total = bonuses.reduce((sum, b) => sum + b, 0);
   return total / roster.length;
 }
