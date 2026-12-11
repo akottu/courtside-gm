@@ -12,6 +12,7 @@ import {
   coachSeats,
   coachView,
   liftedSeats,
+  liftsShort,
   pickLotCoach,
   type Coach,
 } from "@/domain/modes/franchiseCoach";
@@ -131,6 +132,21 @@ test("a coach's card says what he lifts and by how much", () => {
 });
 
 // ── Sad ──────────────────────────────────────────────────────────────
+
+test("each style's lift fits one short line: no 'your' on the side lifts, and no positions spelled out", () => {
+  assert.deepEqual((["pace", "triangle", "defense", "development", "star", "motion"] as const).map(liftsShort), [
+    "starting guards",
+    "starting wings",
+    "starting bigs",
+    "the bench",
+    "your Star",
+    "all 5 starters",
+  ]);
+});
+
+test("an unknown style has no short lift", () => {
+  assert.equal(liftsShort("zone"), "");
+});
 
 test("no coach changes nothing", () => {
   assert.equal(coachSeats(SEATED, null), SEATED);

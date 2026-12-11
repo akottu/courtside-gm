@@ -6,7 +6,7 @@ Every action a player or the server can take, read from the code, and the tests 
 - **Tests** (generated): the test files that import the rule, reach the route and name the op, visit the page, or name the database function or table. Guard tests (`api/guards/`) cover every route's refusal of callers without credentials.
 - **Happy / Sad / Invalid** (written by people): `yes` when a test in the Tests column checks that path, `missing`, or `n/a: <reason>` when the path can't happen. **Notes** (written by people): anything a reader needs, e.g. “only reached through X”.
 
-**936 actions: 914 have all three paths, 22 are missing at least one, 0 are unreviewed.**
+**937 actions: 915 have all three paths, 22 are missing at least one, 0 are unreviewed.**
 
 ## API /api/account/admin
 
@@ -580,6 +580,7 @@ Every action a player or the server can take, read from the code, and the tests 
 | `modes/franchiseCoach.ts coachSeats` | [unit/modes/franchiseCoach.test.ts](unit/modes/franchiseCoach.test.ts) | yes | yes | n/a: takes typed seats |  |
 | `modes/franchiseCoach.ts coachView` | [unit/modes/franchiseCoach.test.ts](unit/modes/franchiseCoach.test.ts) | yes | n/a: always a view | n/a: takes a coach from the list |  |
 | `modes/franchiseCoach.ts liftedSeats` | [unit/modes/franchiseCoach.test.ts](unit/modes/franchiseCoach.test.ts) | yes | n/a: every style lifts some seats | n/a: takes a typed style |  |
+| `modes/franchiseCoach.ts liftsShort` | [unit/modes/franchiseCoach.test.ts](unit/modes/franchiseCoach.test.ts) | yes | yes | n/a: takes a stored style id; an unknown one is the sad path | franchiseCoach.test.ts: every style's short line; sad: an unknown style says nothing |
 | `modes/franchiseCoach.ts pickLotCoach` | [unit/modes/franchiseCoach.test.ts](unit/modes/franchiseCoach.test.ts) | yes | yes | n/a: takes the set of listed keys |  |
 | `modes/franchiseTag.ts startTagging` | [unit/cpu/brainTag.test.ts](unit/cpu/brainTag.test.ts), [unit/modes/franchiseTag.test.ts](unit/modes/franchiseTag.test.ts) | yes | n/a: starts any fresh draft | n/a: takes a fresh draft | franchiseTag.test: opens on the user's tag, then the CPU's, then bidding. |
 | `modes/franchiseTag.ts taggedBy` | [unit/modes/franchiseTag.test.ts](unit/modes/franchiseTag.test.ts) | yes | yes | n/a: takes the draft engine's own state | franchiseTag.test: the tagger of a sold player. |
