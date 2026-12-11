@@ -235,6 +235,8 @@ export interface GameSpec {
   playedAt?: Date;
   roster?: number[];
   category?: string;
+  /** A group game's series (mode "group" rows must name one). */
+  groupSeries?: string;
 }
 
 /** Starting state: a game the player has just saved (as the browser inserts it). Returns its id. */
@@ -256,6 +258,7 @@ export async function savedGame(userId: string, spec: GameSpec): Promise<string>
         series_result: spec.seriesResult,
         user_won: spec.won,
         played_at: (spec.playedAt ?? new Date()).toISOString(),
+        ...(spec.groupSeries ? { group_series: spec.groupSeries } : {}),
       }),
     "game",
   );

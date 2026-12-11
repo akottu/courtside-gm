@@ -188,6 +188,9 @@ function rosterIds(roster: unknown): number[] {
   return ((roster as { player_id?: number }[] | null) ?? []).map((s) => s?.player_id).filter(Boolean) as number[];
 }
 
+/** Games rows that aren't games against the CPU: head-to-head sides and group games' series. */
+const NOT_PAID_HERE = new Set(["pvp_async", "pvp_live", "group"]);
+
 /**
  * Rewards for a game the player just saved.
  *
@@ -219,6 +222,8 @@ export async function rewardGame(
     .eq("id", gameId)
     .maybeSingle();
   if (!game || game.user_id !== userId) throw new HttpError(404, "Game not found.");
+  // Only games against the CPU pay here: a head-to-head match pays through the match, a group game through the group.
+  if (NOT_PAID_HERE.has(game.mode as string)) throw new HttpError(409, "This game pays through its match or group.");
   if (aiGm && !isBot(userId)) throw new HttpError(403, "Not an AI GM.");
   if (!aiGm && Date.now() - new Date(game.played_at as string).getTime() > REWARD_WINDOW_MS) {
     throw new HttpError(409, "This game is too old to reward.");

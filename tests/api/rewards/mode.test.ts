@@ -238,6 +238,22 @@ describe("rewards for a mode game", { concurrency: true }, () => {
     assert.deepEqual(await wallet(player), { coins: 0, streak_count: 0, streak_last_date: null });
   });
 
+  test("a head-to-head side or a group game's series isn't paid here (409): they pay through their match or group", async () => {
+    const player = await playerWithProfile({ coins: 0 });
+    const rows = [
+      await savedGame(player.id, { mode: "pvp_async", won: true, seriesResult: "4-0" }),
+      await savedGame(player.id, { mode: "group", won: true, seriesResult: "4-0", groupSeries: "final" }),
+    ];
+    for (const gameId of rows) {
+      assert.deepEqual(await errorOf(await claim({ gameId, flow: "mode" }, player)), {
+        status: 409,
+        error: "This game pays through its match or group.",
+      });
+    }
+    assert.deepEqual(await awardsOf(player.id), []);
+    assert.equal((await wallet(player)).coins, 0);
+  });
+
   test("a game id that isn't a saved game is not found (404)", async () => {
     const player = await playerWithProfile({ coins: 0 });
     for (const gameId of ["00000000-0000-4000-8000-000000000000", "g1"]) {
