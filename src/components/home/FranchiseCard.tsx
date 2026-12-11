@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { EVENT_ICONS } from "@/components/home/eventSymbols";
 import Icon from "@/components/ui/Icon";
 import { btnOutline } from "@/components/ui";
 import { useAuth } from "@/hooks/AuthContext";
@@ -58,7 +59,7 @@ export default function FranchiseCard({ expanded, onToggle }: { expanded: boolea
             Franchise of the month
           </h2>
           <p className="mt-1.5 flex items-center gap-2 text-[22px] font-extrabold text-white">
-            <Icon name="castle" className="text-fuchsia-300" />
+            <Icon name={EVENT_ICONS.franchise} className="text-fuchsia-300" />
             {monthName(month)}
           </p>
         </div>

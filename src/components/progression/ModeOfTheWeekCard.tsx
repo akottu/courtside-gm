@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Coins from "@/components/ui/Coins";
+import { EVENT_ICONS } from "@/components/home/eventSymbols";
 import Icon, { EmojiIcon } from "@/components/ui/Icon";
 import { PoolLabel } from "@/components/ui/TeamBadge";
 import { btnOutline } from "@/components/ui";
@@ -60,7 +61,8 @@ export default function ModeOfTheWeekCard({ expanded, onToggle }: { expanded: bo
       <div className="flex flex-wrap-reverse items-start justify-between gap-x-3 gap-y-1 md:self-start">
         <div className="min-w-0">
           <h2 id="mode-week-h" className="text-xs font-bold uppercase tracking-[0.14em] text-red-300">
-            Mode of the week{past && <span className="text-red-300/60"> &middot; last week</span>}
+            <Icon name={EVENT_ICONS.modeWeek} className="mr-1 text-sm" /> Mode of the week
+            {past && <span className="text-red-300/60"> &middot; last week</span>}
           </h2>
           <p className="mt-1.5 flex items-center gap-2 text-[22px] font-extrabold text-white">
             {mode && <EmojiIcon emoji={mode.emoji} style={{ color: mode.color }} />}

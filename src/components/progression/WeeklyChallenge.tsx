@@ -8,6 +8,7 @@ function ordinal(n: number): string {
 
 import { pollWhileVisible } from "@/hooks/pollWhileVisible";
 import { PoolLabel } from "@/components/ui/TeamBadge";
+import { EVENT_ICONS } from "@/components/home/eventSymbols";
 import Icon from "@/components/ui/Icon";
 import { btnOutline, btnWeekly } from "@/components/ui";
 import { useEffect, useMemo, useState } from "react";
@@ -125,7 +126,8 @@ export default function WeeklyChallenge({
       <div className="flex flex-wrap-reverse items-start justify-between gap-x-3 gap-y-1 md:self-start">
         <div className="min-w-0">
           <h2 id="weekly-h" className="text-xs font-bold uppercase tracking-[0.14em] text-sky-300">
-            Weekly challenge{past && <span className="text-sky-300/60"> &middot; last week</span>}
+            <Icon name={EVENT_ICONS.weekly} className="mr-1 text-sm" /> Weekly challenge
+            {past && <span className="text-sky-300/60"> &middot; last week</span>}
           </h2>
           <p className="mt-1.5 text-[22px] font-extrabold text-white">
             <PoolLabel id={shownWeek.category} name={shownWeek.categoryName} />

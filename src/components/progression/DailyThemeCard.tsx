@@ -3,6 +3,7 @@
 import { ThemeMark } from "@/components/ui/TeamBadge";
 import RowHeader from "@/components/ui/RowHeader";
 import GmLabel from "@/components/ui/GmLabel";
+import { EVENT_ICONS } from "@/components/home/eventSymbols";
 import Icon from "@/components/ui/Icon";
 import { btnDaily, btnOutline } from "@/components/ui";
 
@@ -140,7 +141,8 @@ export default function DailyThemeCard({
       <div className="flex flex-wrap-reverse items-start justify-between gap-x-3 gap-y-1 md:self-start">
         <div className="min-w-0">
           <h2 id="daily-h" className="text-xs font-bold uppercase tracking-[0.14em] text-emerald-300">
-            Daily draft{past && <span className="text-emerald-300/60"> &middot; yesterday</span>}
+            <Icon name={EVENT_ICONS.daily} className="mr-1 text-sm" /> Daily draft
+            {past && <span className="text-emerald-300/60"> &middot; yesterday</span>}
           </h2>
           <p className="mt-1.5 flex items-center gap-2.5 text-[22px] font-extrabold text-white">
             <ThemeMark theme={shownTheme} className="text-[26px]" />
