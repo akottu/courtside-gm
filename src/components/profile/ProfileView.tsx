@@ -116,7 +116,7 @@ export default function ProfileView({ userId }: { userId: string }) {
             )}
             <p className="text-sm text-neutral-500">
               {cpuGames.length === 1 ? "1 game vs CPU" : `${cpuGames.length} games vs CPU`}
-              {pvpGames.length > 0 && ` · ${pvpGames.length} vs humans`}
+              {pvpGames.length > 0 && ` · ${pvpGames.length} vs GMs`}
             </p>
           </div>
         </div>

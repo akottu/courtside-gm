@@ -55,8 +55,9 @@ test("/profile/<id> shows another player's public card, record and games (each o
   await viewer.page.goto(appUrl(`/profile/${other}`));
   await viewer.page.getByRole("heading", { level: 1, name }).waitFor();
   await viewer.page.getByRole("heading", { name: "Recent games" }).waitFor();
-  // Each game in the list opens its full results.
-  await viewer.page.locator(`a[href="/game/${gameId}"]`).waitFor();
+  // Each game in the list opens its full results, and so does their best team's View series.
+  await viewer.page.getByRole("link", { name: "View series" }).waitFor();
+  assert.equal(await viewer.page.locator(`a[href="/game/${gameId}"]`).count(), 2);
   const text = await textOf(viewer, "main");
   assert.match(text, /1 game vs CPU/);
   assert.match(text, /Record 0-1 0% wins/i);
