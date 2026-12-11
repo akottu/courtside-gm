@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { FRANCHISE_PINK } from "@/components/franchise/franchiseColors";
+import { EVENT_ICONS } from "@/components/home/eventSymbols";
 import { modeInfo } from "@/components/home/modeInfo";
 import Icon from "@/components/ui/Icon";
 import type { IconName } from "@/components/ui/iconPaths";
@@ -32,10 +33,10 @@ const LEADING = new Set(["standard", "daily", "weekly", "mode-week"]);
  * Month each their own symbol in their home card's color.
  */
 const EVENTS: Record<string, { icon: IconName; color: string }> = {
-  daily: { icon: "sunny", color: "#6ee7b7" }, // emerald-300, the Daily Draft card's
-  weekly: { icon: "award_star", color: "#7dd3fc" }, // sky-300, the Weekly Challenge card's
-  "mode-week": { icon: "event_repeat", color: "#f87171" }, // red-400, the Mode of the Week card's Play button
-  [FRANCHISE]: { icon: "castle", color: FRANCHISE_PINK },
+  daily: { icon: EVENT_ICONS.daily, color: "#6ee7b7" }, // emerald-300, the Daily Draft card's
+  weekly: { icon: EVENT_ICONS.weekly, color: "#7dd3fc" }, // sky-300, the Weekly Challenge card's
+  "mode-week": { icon: EVENT_ICONS.modeWeek, color: "#f87171" }, // red-400, the Mode of the Week card's Play button
+  [FRANCHISE]: { icon: EVENT_ICONS.franchise, color: FRANCHISE_PINK },
 };
 
 function iconOf(key: string): { icon: IconName; color: string } {
