@@ -34,6 +34,8 @@ interface PlayerCardProps {
   chemistryBonus?: number;
   /** A small chip after the name on result rows (Full GM's ×2 star, ×0.8 bench…). */
   note?: PlayerNote;
+  /** Rows: the position-penalty and chemistry columns (off where neither applies, as in Franchise). */
+  adjustments?: boolean;
   size?: "lg" | "md" | "row";
   className?: string;
 }
@@ -51,6 +53,7 @@ export default function PlayerCard({
   penalty: penaltyOverride,
   chemistryBonus,
   note,
+  adjustments = true,
   size = "lg",
   className = "",
 }: PlayerCardProps) {
@@ -110,16 +113,20 @@ export default function PlayerCard({
             >
               {player.rating}
             </span>
-            <span
-              className={`w-6 text-right text-3xs font-bold sm:w-7 sm:text-2xs ${penalty > 0 ? "text-red-400" : "text-red-400/20"}`}
-            >
-              {penalty > 0 ? `-${penalty}` : "-0"}
-            </span>
-            <span
-              className={`w-7 text-right text-3xs font-bold sm:w-8 sm:text-2xs ${(chemistryBonus ?? 0) > 0 ? "text-emerald-400" : "text-emerald-400/20"}`}
-            >
-              +{chemistryBonus ?? 0}
-            </span>
+            {adjustments && (
+              <>
+                <span
+                  className={`w-6 text-right text-3xs font-bold sm:w-7 sm:text-2xs ${penalty > 0 ? "text-red-400" : "text-red-400/20"}`}
+                >
+                  {penalty > 0 ? `-${penalty}` : "-0"}
+                </span>
+                <span
+                  className={`w-7 text-right text-3xs font-bold sm:w-8 sm:text-2xs ${(chemistryBonus ?? 0) > 0 ? "text-emerald-400" : "text-emerald-400/20"}`}
+                >
+                  +{chemistryBonus ?? 0}
+                </span>
+              </>
+            )}
           </div>
         )}
       </div>

@@ -71,14 +71,17 @@ export default function FranchiseRoster({
             positionLabel={GM_POSITIONS[i]}
             penalty={gmPenalty(e.player.positions, i)}
             note={impactNote(i)}
+            adjustments={false}
             size="row"
           />
         ) : (
-          <div className="flex h-full min-h-[52px] items-center gap-2 rounded-xl border-2 border-dashed border-neutral-800 px-3 text-xs">
-            <span className="w-8 shrink-0 font-mono font-bold text-neutral-600">{GM_POSITIONS[i]}</span>
+          <div className="flex h-full min-h-[48px] items-center gap-1.5 rounded-xl border-2 border-dashed border-neutral-800 px-1.5 text-xs">
+            <span className="w-6 shrink-0 text-center text-3xs font-bold text-neutral-600">{GM_POSITIONS[i]}</span>
             <span className="min-w-0 flex-1 truncate italic text-neutral-600">Open · minimum contract</span>
             <span className="font-mono text-2xs text-neutral-600">×{+gmImpact(i, stars).multiplier.toFixed(2)}</span>
-            <span className="font-mono text-sm font-bold text-neutral-600">{fillerRating(month)}</span>
+            <span className="w-7 text-right text-[13px] font-extrabold text-neutral-600 sm:w-8 sm:text-sm">
+              {fillerRating(month)}
+            </span>
           </div>
         )}
       </li>
