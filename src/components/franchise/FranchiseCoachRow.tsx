@@ -3,15 +3,20 @@ import type { FranchiseCoachView } from "@/domain/modes/franchiseCoach";
 import { jerseyColors } from "@/domain/players/jerseyColors";
 import { FRANCHISE_PINK } from "@/components/franchise/franchiseColors";
 
-/** A Franchise team's head coach, the 14th spot, above its roster: what his style lifts, and what he cost. */
-export default function FranchiseCoachRow({ coach }: { coach: FranchiseCoachView | null | undefined }) {
+/** A Franchise team's head coach, the 14th spot, under its center: what his style lifts, and what he cost. */
+export default function FranchiseCoachRow({
+  coach,
+  empty = "No head coach yet · hire one off the board",
+}: {
+  coach: FranchiseCoachView | null | undefined;
+  /** What an empty coach's spot says (a finished month's: just that there was none). */
+  empty?: string;
+}) {
   if (!coach)
     return (
       <div className="flex min-h-[52px] items-center gap-2 rounded-xl border-2 border-dashed border-neutral-800 px-3 text-xs">
         <span className="w-8 shrink-0 font-mono font-bold text-neutral-600">HC</span>
-        <span className="min-w-0 flex-1 truncate italic text-neutral-600">
-          No head coach yet · hire one off the board
-        </span>
+        <span className="min-w-0 flex-1 truncate italic text-neutral-600">{empty}</span>
       </div>
     );
   const { body, trim } = jerseyColors([coach.team]);

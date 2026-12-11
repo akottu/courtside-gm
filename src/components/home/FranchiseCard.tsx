@@ -10,7 +10,7 @@ import { useAuth } from "@/hooks/AuthContext";
 import { useFranchiseTable } from "@/hooks/useFranchiseTable";
 import { useMounted } from "@/hooks/useMounted";
 import {
-  BOARD_SIZE,
+  BOARD_PLAYERS,
   DAILY_MONEY,
   FRANCHISE_PLAYOFF_TEAMS,
   LATE_MONEY,
@@ -21,19 +21,20 @@ import {
   previousMonth,
 } from "@/domain/modes/franchise";
 import { COINS } from "@/domain/progression/coins";
-import { FranchiseLastMonth, FranchiseRankings } from "./FranchiseStandings";
+import { useMyFranchiseMonths } from "@/hooks/useFranchiseHistory";
+import FranchiseMyTeam from "./FranchiseMyTeam";
 import { useHomeNow, useHomeSeed } from "./HomeSeed";
-import UnrankedRow from "@/components/progression/UnrankedRow";
 
 /**
  * Franchise of the Month on the home page, laid out like the cards beside it:
- * the month, where your team ranks, the way in, and the standings: this
- * month's power rankings (with each team's money left; the top 8 make the
- * playoffs) and last month's final standings.
+ * the month, where your team ranks, the way in, and your team: this month's
+ * starting five and head coach so far, or last month's and where it finished.
+ * The standings are on the board.
  */
 export default function FranchiseCard({ expanded, onToggle }: { expanded: boolean; onToggle: () => void }) {
-  const { user, displayName, avatarUrl } = useAuth();
+  const { user } = useAuth();
   const month = franchiseMonth(useHomeNow());
+  const lastMonth = previousMonth(month);
   const [tab, setTab] = useState<"this" | "last">("this");
   // Closing the standings brings the card back to this month.
   useEffect(() => {
@@ -57,6 +58,10 @@ export default function FranchiseCard({ expanded, onToggle }: { expanded: boolea
       money: i >= 0 ? table[i].money : undefined,
     };
   }, [table, user]);
+  const mine = useMyFranchiseMonths(user?.id ?? null, [month, lastMonth], expanded);
+  const shownMonth = tab === "this" ? month : lastMonth;
+  const teamShown = mine.status === "done" ? (mine.data?.teams.find((t) => t.month === shownMonth) ?? null) : undefined;
+  const lastResult = mine.status === "done" ? (mine.data?.results.find((r) => r.month === lastMonth) ?? null) : null;
 
   return (
     <section
@@ -68,8 +73,8 @@ export default function FranchiseCard({ expanded, onToggle }: { expanded: boolea
       <EventInfo title="Franchise of the Month" color="#f0abfc">
         <li>Build a 13-man team over the calendar month from one live board everyone shares.</li>
         <li>
-          The board always has {BOARD_SIZE} players. Each drops in price a few times at random, and leaves 2 to 3 days
-          after it&rsquo;s listed, claimed or not. First to claim gets him, at the price right then.
+          The board always has {BOARD_PLAYERS} players and a head coach. Each drops in price a few times at random, and
+          leaves 2 to 3 days after it&rsquo;s listed, claimed or not. First to claim gets him, at the price right then.
         </li>
         <li>
           Money: ${START_MONEY} the day you join, then ${DAILY_MONEY} for each other day you open the board. Joining
@@ -81,8 +86,8 @@ export default function FranchiseCard({ expanded, onToggle }: { expanded: boolea
         </li>
         <li>Money you don&rsquo;t spend builds facilities, up to +5 to your power.</li>
         <li>
-          Sometimes a head coach is on the board: hire him for the 14th spot. His style lifts part of your lineup by up
-          to +3.9.
+          Hire the coach for the 14th spot. His style lifts part of your lineup by up to +3.9; a new hire replaces the
+          one you had.
         </li>
         <li>
           At the end of the month, the top {FRANCHISE_PLAYOFF_TEAMS} play a bracket of best-of-7s. The champion wins{" "}
@@ -124,7 +129,7 @@ export default function FranchiseCard({ expanded, onToggle }: { expanded: boolea
           {standing?.rank ? "Open the board" : "See the board"}
         </Link>
         <button onClick={onToggle} aria-expanded={expanded} className={`${btnOutline} min-h-[46px]`}>
-          Standings <Icon name={expanded ? "keyboard_arrow_up" : "keyboard_arrow_down"} />
+          Your team <Icon name={expanded ? "keyboard_arrow_up" : "keyboard_arrow_down"} />
         </button>
       </div>
 
@@ -139,38 +144,30 @@ export default function FranchiseCard({ expanded, onToggle }: { expanded: boolea
                   tab === t ? "bg-neutral-800 text-white" : "text-neutral-500 hover:text-neutral-300"
                 }`}
               >
-                {t === "this" ? "This month" : monthName(previousMonth(month))}
+                {monthName(t === "this" ? month : lastMonth)}
               </button>
             ))}
           </div>
           <p className="text-2xs text-neutral-500 md:self-end">
-            {tab === "this"
-              ? `Power rankings · power with facilities · money left · the top ${FRANCHISE_PLAYOFF_TEAMS} make the playoffs`
-              : "Final standings · what the playoffs paid"}
+            {tab === "this" ? (
+              "Your starting five and coach so far · standings and the bench are on the board"
+            ) : lastResult ? (
+              <>
+                Finished <span className="font-semibold text-fuchsia-300">#{lastResult.rank}</span> of{" "}
+                {lastResult.teams} · power {lastResult.score.toFixed(1)} · your starting five and coach
+              </>
+            ) : (
+              "Your starting five and coach"
+            )}
           </p>
-          {tab === "last" ? (
-            <div className="min-w-0 md:self-start">
-              <FranchiseLastMonth month={previousMonth(month)} meId={user?.id ?? null} />
-            </div>
-          ) : table === null ? (
-            <div className="flex flex-col gap-1.5 md:self-start">
-              {[0, 1, 2].map((i) => (
-                <div key={i} className="h-[54px] animate-pulse rounded-xl bg-neutral-900/70" />
-              ))}
-            </div>
-          ) : table.length === 0 ? (
+          {!user ? (
             <p className="rounded-xl border border-neutral-800 bg-neutral-900/40 px-4 py-5 text-center text-xs text-neutral-500 md:self-start">
-              No teams yet this month. Be the first on the board.
+              Sign in and claim a player off the board to start a team.
             </p>
+          ) : mine.status === "failed" ? (
+            <p className="text-xs text-neutral-600 md:self-start">Your team is unavailable right now.</p>
           ) : (
-            <div className="min-w-0 md:self-start">
-              <FranchiseRankings table={table} meId={user?.id ?? null} />
-              {user && !standing?.rank && (
-                <ol className="mt-1.5 flex flex-col gap-1.5">
-                  <UnrankedRow name={displayName ?? "You"} avatar={avatarUrl} note="No team yet this month" below />
-                </ol>
-              )}
-            </div>
+            <FranchiseMyTeam month={shownMonth} team={teamShown} current={tab === "this"} />
           )}
         </>
       )}

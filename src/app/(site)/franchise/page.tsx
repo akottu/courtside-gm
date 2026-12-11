@@ -8,6 +8,7 @@ import PlayerSilhouette from "@/components/ui/PlayerSilhouette";
 import { card, PageHeader, PageMain, SectionLabel } from "@/components/ui";
 import { useAuth } from "@/hooks/AuthContext";
 import {
+  BOARD_SIZE,
   DAILY_MONEY,
   FRANCHISE_PLAYOFF_TEAMS,
   FRANCHISE_PRIZES,
@@ -81,6 +82,9 @@ interface Overview {
 
 const asPlayer = asFranchisePlayer;
 const HOUR = 3600_000;
+
+/** The board as shown: the head coach first, then the players in their spots. */
+const coachFirst = (board: Lot[]): Lot[] => [...board].sort((a, b) => Number(!!b.coach) - Number(!!a.coach));
 
 /** Franchise of the Month: one live board, one 13-man team, a month to build it. */
 export default function FranchisePage() {
@@ -277,13 +281,13 @@ export default function FranchisePage() {
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <SectionLabel id="board-h">The board</SectionLabel>
               <p className="text-xs text-neutral-400">
-                Prices drop at random times. Each player (and the head coach, when one&rsquo;s up) leaves at a random
-                time {LOT_LIFE_HOURS.min / 24} to {LOT_LIFE_HOURS.max / 24} days after he&rsquo;s listed. Claimed ones
-                are replaced right away.
+                A head coach is always up. Prices drop at random times. Each player and coach leaves at a random time{" "}
+                {LOT_LIFE_HOURS.min / 24} to {LOT_LIFE_HOURS.max / 24} days after he&rsquo;s listed. Claimed ones are
+                replaced right away.
               </p>
             </div>
             <div className="grid grid-cols-2 gap-2 sm:gap-2.5 lg:grid-cols-5">
-              {(data?.board ?? Array.from({ length: 10 }, () => null)).map((lot, i) =>
+              {(data?.board ? coachFirst(data.board) : Array.from({ length: BOARD_SIZE }, () => null)).map((lot, i) =>
                 lot?.coach ? (
                   <FranchiseCoachLot
                     key={lot.id}

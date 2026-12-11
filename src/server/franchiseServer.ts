@@ -12,7 +12,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { HttpError } from "./apiServer";
 import { BOTS, botRoll, isBot } from "@/domain/pvp/bots";
 import {
-  BOARD_SIZE,
+  BOARD_PLAYERS,
   FRANCHISE_HISTORY_MONTHS,
   BRACKET_ORDER,
   dayOfMonth,
@@ -41,7 +41,6 @@ import {
 } from "@/domain/modes/franchise";
 import { GM_ROSTER_SIZE, seatGm, simulateGmSeries } from "@/domain/modes/fullGm";
 import {
-  COACH_LOT_CHANCE,
   coachById,
   coachOpeningPrice,
   coachSeats,
@@ -125,27 +124,42 @@ async function openLots(db: SupabaseClient, month: string): Promise<LotRow[]> {
   return (data ?? []) as LotRow[];
 }
 
-/** Every version, and every coach ("coach:<id>"), listed this month (claimed, dropped or open): none comes back. */
-async function listedThisMonth(db: SupabaseClient, month: string): Promise<Set<string>> {
+/**
+ * Every version, and every coach ("coach:<id>"), listed this month (claimed,
+ * dropped or open): no player comes back. `hired`: the coaches claimed this
+ * month (a coach left unhired can be listed again once every coach has been).
+ */
+async function listedThisMonth(
+  db: SupabaseClient,
+  month: string,
+): Promise<{ listed: Set<string>; hired: Set<string> }> {
   const { data } = await db.from("franchise_lots").select("*").eq("month", month).limit(20000);
-  return new Set(
-    ((data ?? []) as LotRow[]).map((l) =>
-      l.coach ? `coach:${l.coach}` : versionKey({ id: l.player_id ?? 0, season: l.season }),
+  const lots = (data ?? []) as LotRow[];
+  return {
+    listed: new Set(
+      lots.map((l) => (l.coach ? `coach:${l.coach}` : versionKey({ id: l.player_id ?? 0, season: l.season }))),
     ),
-  );
+    hired: new Set(lots.filter((l) => l.coach && l.claimed_by).map((l) => l.coach as string)),
+  };
 }
 
 /**
- * Puts a coach in an empty spot (when none is up): true if it listed one.
+ * Puts a coach in the coach's spot: true if it listed one (or another server just did).
  * Before db/changes/2026-12-11-1-franchise-coach.sql there's no coach column; then it lists a player.
  */
-async function fillSlotWithCoach(db: SupabaseClient, month: string, slot: number, listed: Set<string>) {
+async function fillSlotWithCoach(
+  db: SupabaseClient,
+  month: string,
+  slot: number,
+  listed: Set<string>,
+  hired: Set<string>,
+) {
   const coaches = new Set(
     Array.from(listed)
       .filter((k) => k.startsWith("coach:"))
       .map((k) => k.slice(6)),
   );
-  const coach = pickLotCoach(coaches, Math.random);
+  const coach = pickLotCoach(coaches, Math.random, hired);
   if (!coach) return false;
   listed.add(`coach:${coach.id}`);
   const { error } = await db.from("franchise_lots").insert({
@@ -194,7 +208,7 @@ async function fillSlot(
   }
 }
 
-/** Drops lots whose time on the board is up and fills every empty spot, so the board always has BOARD_SIZE. Returns the board. */
+/** Drops lots whose time on the board is up and fills the board: a head coach and BOARD_PLAYERS players. Returns the board. */
 export async function tidyBoard(db: SupabaseClient, month: string, now = Date.now()): Promise<LotRow[]> {
   let lots = await openLots(db, month);
   // Time up (lotSchedule), not a real NBA player (from before the board left those out), or a
@@ -215,21 +229,30 @@ export async function tidyBoard(db: SupabaseClient, month: string, now = Date.no
       .is("dropped_at", null);
   }
   lots = lots.filter((l) => !expired.includes(l));
-  const missing = Array.from({ length: BOARD_SIZE }, (_, slot) => slot).filter(
-    (slot) => !lots.some((l) => l.slot === slot),
-  );
-  if (missing.length > 0) {
-    const listed = await listedThisMonth(db, month);
+  // One head coach always up (while any is left to list) and BOARD_PLAYERS players. A board from
+  // before the coach's spot (all players) takes its coach in a spot past them, and the next player
+  // to leave isn't replaced.
+  const coachUp = lots.some((l) => l.coach);
+  let playersNeeded = BOARD_PLAYERS - lots.filter((l) => !l.coach).length;
+  if (!coachUp || playersNeeded > 0) {
+    const taken = new Set(lots.map((l) => l.slot));
+    const nextSlot = () => {
+      let slot = 0;
+      while (taken.has(slot)) slot++;
+      taken.add(slot);
+      return slot;
+    };
+    const { listed, hired } = await listedThisMonth(db, month);
     const onBoard = new Set(lots.map((l) => l.player_id).filter((id): id is number => id !== null));
-    // At most one coach on the board at a time.
-    let coachUp = lots.some((l) => l.coach);
-    for (const slot of missing) {
-      if (!coachUp && Math.random() < COACH_LOT_CHANCE && (await fillSlotWithCoach(db, month, slot, listed))) {
-        coachUp = true;
-        continue;
+    // No coach left to list: his spot gets a player.
+    if (!coachUp) {
+      const slot = nextSlot();
+      if (!(await fillSlotWithCoach(db, month, slot, listed, hired))) {
+        taken.delete(slot);
+        playersNeeded++;
       }
-      await fillSlot(db, month, slot, listed, onBoard);
     }
+    for (; playersNeeded > 0; playersNeeded--) await fillSlot(db, month, nextSlot(), listed, onBoard);
     lots = await openLots(db, month);
   }
   return lots.sort((a, b) => a.slot - b.slot);
