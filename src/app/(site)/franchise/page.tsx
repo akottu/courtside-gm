@@ -3,6 +3,7 @@
 import { refreshOnReturn } from "@/hooks/pollWhileVisible";
 import { readCached, useIsoLayoutEffect, writeCached } from "@/hooks/useCachedState";
 import Avatar from "@/components/ui/Avatar";
+import RowHeader from "@/components/ui/RowHeader";
 import Icon from "@/components/ui/Icon";
 import { card, PageHeader, PageMain, SectionLabel } from "@/components/ui";
 import { useAuth } from "@/hooks/AuthContext";
@@ -340,24 +341,25 @@ export default function FranchisePage() {
                   <button
                     onClick={() => setOpen(open === t.userId ? null : t.userId)}
                     aria-expanded={open === t.userId}
-                    className={`flex min-h-12 w-full items-center gap-3 py-2 text-left ${t.userId === user?.id ? "text-brand-300" : "text-white"}`}
+                    className={`relative flex min-h-12 w-full items-center gap-3 overflow-hidden rounded-lg py-2 pr-1 text-left ${t.userId === user?.id ? "text-brand-300" : "text-white"}`}
                   >
+                    <RowHeader style={t.avatar} />
                     <span
-                      className={`w-7 text-right font-mono text-sm ${i < FRANCHISE_PLAYOFF_TEAMS ? "font-bold text-brand-400" : "text-neutral-500"}`}
+                      className={`relative w-7 text-right font-mono text-sm ${i < FRANCHISE_PLAYOFF_TEAMS ? "font-bold text-brand-400" : "text-neutral-500"}`}
                     >
                       {i + 1}
                     </span>
-                    <Avatar name={t.name} url={t.avatar} size={28} />
-                    <span className="min-w-0 flex-1 truncate text-sm font-semibold">{t.name}</span>
-                    <span className="text-right text-xs text-neutral-400">
+                    <Avatar name={t.name} url={t.avatar} size={28} className="relative" />
+                    <span className="relative min-w-0 flex-1 truncate text-sm font-semibold">{t.name}</span>
+                    <span className="relative text-right text-xs text-neutral-400">
                       <span className="hidden sm:inline">{t.roster.length} of 13 · </span>
                       <span className="font-mono text-emerald-400">${t.money ?? 0}</span>
                       <span className="hidden sm:inline"> left</span>
                     </span>
-                    <span className="w-14 text-right font-mono text-sm font-bold">{t.score.toFixed(1)}</span>
+                    <span className="relative w-14 text-right font-mono text-sm font-bold">{t.score.toFixed(1)}</span>
                     <Icon
                       name={open === t.userId ? "keyboard_arrow_up" : "keyboard_arrow_down"}
-                      className="text-neutral-500"
+                      className="relative text-neutral-500"
                     />
                   </button>
                   {open === t.userId && (

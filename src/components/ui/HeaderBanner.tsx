@@ -20,7 +20,7 @@ export default function HeaderBanner({
 }: {
   /** The header id (HEADERS) with its tier ("LAL", "LAL@2": withTier), or nothing for no banner. */
   header?: string | null;
-  /** Behind a profile's name: half strength, fading out completely toward the bottom-right corner, so the
+  /** Behind a profile's name: a little softer, fading out completely toward the bottom-right corner, so the
    *  text over it reads on any header. Swatches in the locker show it at full strength. */
   faded?: boolean;
   className?: string;
@@ -38,7 +38,7 @@ export default function HeaderBanner({
       style={effects.has("glow") ? { ["--cosmetic-glow" as string]: `${firstHex(h.css)}cc` } : undefined}
     >
       <div
-        className={`pointer-events-none absolute inset-0 ${faded ? "opacity-50" : ""}`}
+        className={`pointer-events-none absolute inset-0 ${faded ? "opacity-80" : ""}`}
         style={faded ? { maskImage: FADE, WebkitMaskImage: FADE } : undefined}
         aria-hidden
       >
@@ -52,7 +52,7 @@ export default function HeaderBanner({
           </div>
         )}
         {/* Dark on the left, where the name sits. */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/25 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/35 via-black/10 to-transparent" />
       </div>
       <div className={`relative ${className}`}>{children}</div>
     </div>

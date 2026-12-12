@@ -38,9 +38,10 @@ test("the same account always gets the same kit, and accounts spread over all ei
   assert.equal(kits.size, 8);
 });
 
-test("a kit's header is a dark band tinted with its color", () => {
+test("a kit's banner starts in its full color on the left, where a standings row shows it", () => {
   const harbor = kitById("harbor")!;
-  assert.ok(kitHeaderCss(harbor).includes(harbor.base) && kitHeaderCss(harbor).includes("#141414"));
+  assert.match(kitHeaderCss(harbor), new RegExp(`^linear-gradient\\(120deg,${harbor.base} 0%`));
+  assert.ok(!kitHeaderCss(harbor).includes("#141414"));
 });
 
 // ── Sad path ──────────────────────────────────────────────────────────────────
