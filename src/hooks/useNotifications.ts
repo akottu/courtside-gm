@@ -1,6 +1,6 @@
 "use client";
 
-import { pollWhileVisible } from "./pollWhileVisible";
+import { refreshOnReturn } from "./pollWhileVisible";
 import type { RealtimeChannel } from "@supabase/supabase-js";
 import { useCallback, useEffect, useState } from "react";
 import { useAuth } from "./AuthContext";
@@ -33,7 +33,10 @@ async function notifAction(body: Record<string, unknown>) {
 }
 
 /**
- * Hook for the notification bell. Polls every 30s, plus Realtime push.
+ * Hook for the notification bell. Loads when the page opens and when the tab
+ * comes back on screen; Realtime pushes new ones while it's open. No timer:
+ * every check runs on Vercel (4 hours of CPU a month on the free plan), and
+ * nobody needs the bell fresher than that.
  */
 export function useNotifications() {
   const { user } = useAuth();
@@ -59,13 +62,7 @@ export function useNotifications() {
       return;
     }
     void refresh();
-    // Live updates (below) bring new notifications. The timed check runs only while they're
-    // down, since each check runs on Vercel (4 hours of CPU a month on the free plan);
-    // coming back to the tab always checks once.
-    let live = false;
-    const stopPolling = pollWhileVisible(() => {
-      if (!live) void refresh();
-    }, 5 * 60_000);
+    const stopReturn = refreshOnReturn(() => void refresh());
 
     // Realtime: listen for new notifications
     let channel: RealtimeChannel | null = null;
@@ -78,16 +75,14 @@ export function useNotifications() {
             { event: "INSERT", schema: "public", table: "in_app_notifications", filter: `user_id=eq.${user.id}` },
             () => void refresh(),
           )
-          .subscribe((status) => {
-            live = status === "SUBSCRIBED";
-          });
+          .subscribe();
       } catch {
-        // Realtime not available: the timed check handles it.
+        // Realtime not available: the bell still loads on each visit and tab return.
       }
     }
 
     return () => {
-      stopPolling();
+      stopReturn();
       if (channel && supabase) void supabase.removeChannel(channel);
     };
   }, [user, refresh]);

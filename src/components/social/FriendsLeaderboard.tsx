@@ -19,6 +19,54 @@ interface FriendStat {
   avgRating: number;
 }
 
+/** How long a loaded board is reused before it's fetched again. */
+const FRESH_MS = 10 * 60_000;
+
+/**
+ * The board per (viewer, friends) key, shared across mounts: the request in
+ * flight or its result. A re-render or remount reuses it instead of downloading
+ * every friend's games again (a loop here once ran this query ~500K times and
+ * pushed Supabase over its egress quota).
+ */
+const boardCache = new Map<string, { at: number; board: Promise<FriendStat[] | null> }>();
+
+/** Every friend's wins, losses and average team rating, best first. Null when the read failed. */
+async function loadBoard(
+  userId: string,
+  friends: { friend_id: string; display_name: string; avatar_url: string | null }[],
+): Promise<FriendStat[] | null> {
+  if (!supabase) return null;
+  const allIds = [userId, ...friends.map((f) => f.friend_id)];
+  const { data } = await supabase.from("games").select("user_id, user_won, user_avg_rating").in("user_id", allIds);
+  if (!data) return null;
+
+  const byUser = new Map<string, { wins: number; losses: number; totalRating: number; count: number }>();
+  for (const row of data as { user_id: string; user_won: boolean; user_avg_rating: number }[]) {
+    const rec = byUser.get(row.user_id) ?? { wins: 0, losses: 0, totalRating: 0, count: 0 };
+    if (row.user_won) rec.wins++;
+    else rec.losses++;
+    rec.totalRating += Number(row.user_avg_rating ?? 0);
+    rec.count++;
+    byUser.set(row.user_id, rec);
+  }
+
+  return allIds
+    .map((id) => {
+      const rec = byUser.get(id);
+      const friend = friends.find((f) => f.friend_id === id);
+      return {
+        userId: id,
+        displayName: id === userId ? "You" : (friend?.display_name ?? "GM"),
+        avatarUrl: id === userId ? null : (friend?.avatar_url ?? null),
+        wins: rec?.wins ?? 0,
+        losses: rec?.losses ?? 0,
+        avgRating: rec && rec.count > 0 ? rec.totalRating / rec.count : 0,
+      };
+    })
+    .filter((s) => s.wins + s.losses > 0)
+    .sort((a, b) => b.wins - a.wins || b.avgRating - a.avgRating);
+}
+
 /**
  * Compact leaderboard comparing the user against their friends.
  * Shows on the own profile page.
@@ -37,48 +85,24 @@ export default function FriendsLeaderboard() {
       return;
     }
 
+    const cacheKey = `${user.id}|${friendKey}`;
+    let entry = boardCache.get(cacheKey);
+    if (!entry || Date.now() - entry.at > FRESH_MS) {
+      const board = loadBoard(user.id, friends);
+      entry = { at: Date.now(), board };
+      boardCache.set(cacheKey, entry);
+      // A failed read isn't kept: the next visit tries again.
+      void board.then((stats) => {
+        if (stats === null && boardCache.get(cacheKey)?.board === board) boardCache.delete(cacheKey);
+      });
+    }
+
     let cancelled = false;
-    const friendIds = friends.map((f) => f.friend_id);
-    const allIds = [user.id, ...friendIds];
-
-    void (async () => {
-      // Fetch game stats for all friends + self
-      const { data } = await supabase.from("games").select("user_id, user_won, user_avg_rating").in("user_id", allIds);
-
-      if (cancelled || !data) {
-        setLoading(false);
-        return;
-      }
-
-      const byUser = new Map<string, { wins: number; losses: number; totalRating: number; count: number }>();
-      for (const row of data as { user_id: string; user_won: boolean; user_avg_rating: number }[]) {
-        const rec = byUser.get(row.user_id) ?? { wins: 0, losses: 0, totalRating: 0, count: 0 };
-        if (row.user_won) rec.wins++;
-        else rec.losses++;
-        rec.totalRating += Number(row.user_avg_rating ?? 0);
-        rec.count++;
-        byUser.set(row.user_id, rec);
-      }
-
-      const results: FriendStat[] = allIds
-        .map((id) => {
-          const rec = byUser.get(id);
-          const friend = friends.find((f) => f.friend_id === id);
-          return {
-            userId: id,
-            displayName: id === user.id ? "You" : (friend?.display_name ?? "GM"),
-            avatarUrl: id === user.id ? null : (friend?.avatar_url ?? null),
-            wins: rec?.wins ?? 0,
-            losses: rec?.losses ?? 0,
-            avgRating: rec && rec.count > 0 ? rec.totalRating / rec.count : 0,
-          };
-        })
-        .filter((s) => s.wins + s.losses > 0)
-        .sort((a, b) => b.wins - a.wins || b.avgRating - a.avgRating);
-
-      setStats(results);
+    void entry.board.then((stats) => {
+      if (cancelled) return;
+      if (stats) setStats(stats);
       setLoading(false);
-    })();
+    });
 
     return () => {
       cancelled = true;
