@@ -11,6 +11,19 @@ import type { Player, PoolEntry } from "@/domain/types";
 /** The rating a version needs for its jersey to be in the locker. */
 export const JERSEY_MIN_RATING = 90;
 
+/**
+ * Jerseys in the locker below JERSEY_MIN_RATING, picked by hand: famous ones
+ * whose best version is rated 89, added so the 90+ jerseys (221 in Dec 2026)
+ * fill whole rows at 4 and 8 across. Earned the same way (win a series with him).
+ */
+export const JERSEY_EXTRAS: readonly { playerId: number; team: string; number: number }[] = [
+  { playerId: 34, team: "Mavericks", number: 13 }, // Steve Nash, 2002
+  { playerId: 35, team: "Celtics", number: 20 }, // Ray Allen, 2011
+  { playerId: 93, team: "Jazz", number: 7 }, // Pete Maravich, New Orleans 1977
+];
+const isExtra = (playerId: number, team: string, number: number) =>
+  JERSEY_EXTRAS.some((x) => x.playerId === playerId && isTeam(x.team, team) && x.number === number);
+
 export interface JerseyVariant {
   /**
    * The cosmetic key: the player id for his main jersey (the team and number
@@ -39,9 +52,9 @@ const slug = (team: string) =>
 
 /**
  * Every jersey from these pool entries: one per player, team and number with a
- * version at JERSEY_MIN_RATING or more. Best players first (their best
- * version), each player's main jersey first, then his others in the order of
- * his teams.
+ * version at JERSEY_MIN_RATING or more, plus JERSEY_EXTRAS. Best players first
+ * (their best version), each player's main jersey first, then his others in
+ * the order of his teams.
  */
 export function jerseyCatalog(entries: readonly PoolEntry[], players: readonly Player[]): JerseyVariant[] {
   const byId = new Map(players.map((p) => [p.id, p]));
@@ -49,9 +62,9 @@ export function jerseyCatalog(entries: readonly PoolEntry[], players: readonly P
   const found = new Map<string, JerseyVariant>();
   for (const e of entries) {
     const p = byId.get(e.playerId);
-    if (!p || e.rating < JERSEY_MIN_RATING) continue;
-    best.set(p.id, Math.max(best.get(p.id) ?? 0, e.rating));
     const team = firstTeam(e.team);
+    if (!p || (e.rating < JERSEY_MIN_RATING && !isExtra(p.id, team, e.number))) continue;
+    best.set(p.id, Math.max(best.get(p.id) ?? 0, e.rating));
     const number = e.doubleZero ? "00" : String(e.number);
     const main = isTeam(p.teams[0] ?? "", team) && p.number === e.number && !!p.doubleZero === !!e.doubleZero;
     const key = main ? String(p.id) : `${p.id}-${slug(team)}-${number}`;

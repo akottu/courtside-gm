@@ -62,6 +62,23 @@ test("the best players come first, by their best version", () => {
   );
 });
 
+test("a hand-picked extra under the bar is a jersey (Nash's Mavericks #13), after the player's 90+ ones; another team under the bar isn't", () => {
+  const NASH = player(34, "Steve Nash", 13, ["Suns", "Mavericks"]);
+  const keys = jerseyCatalog(
+    [entry(NASH, "Suns", 13, MIN + 4), entry(NASH, "Mavericks", 13, MIN - 1), entry(NASH, "Lakers", 10, MIN - 1)],
+    [NASH],
+  ).map((v) => v.key);
+  assert.deepEqual(keys, ["34", "34-mavericks-13"]);
+});
+
+test("a player whose only jersey is an extra is in, ranked by that version (Maravich's Jazz #7 after a 90+ player)", () => {
+  const PISTOL = player(93, "Pete Maravich", 44, ["Hawks", "Jazz", "Celtics"]);
+  const keys = jerseyCatalog([entry(PISTOL, "Jazz", 7, MIN - 1), entry(KOBE, "Lakers", 24, MIN)], [PISTOL, KOBE]).map(
+    (v) => v.key,
+  );
+  assert.deepEqual(keys, ["12", "93-jazz-7"]);
+});
+
 test("00 is its own number", () => {
   const P = player(5, "Robert Parish", 0, ["Celtics"]);
   const c = jerseyCatalog([entry(P, "Celtics", 0, MIN, { doubleZero: true })], [{ ...P, doubleZero: true } as Player]);
