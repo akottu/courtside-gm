@@ -11,9 +11,9 @@ import type { RatedAttemptState } from "./useDailyRating";
 
 /**
  * A Power Golf puzzle: today's (no id) or a practice one. Picks, the
- * series once played, and for today's: whether the try counted on the
- * server (the first one does) and the day's board. Today's try is remembered
- * in this browser, so coming back shows it.
+ * series once played, and whether the try counted on the server (the first
+ * try at each puzzle is rated; today's also goes on the day's board). Today's
+ * try is remembered in this browser, so coming back shows it.
  */
 export function useBeatTheNumber(practiceId: string | null) {
   const { user } = useAuth();
@@ -28,7 +28,7 @@ export function useBeatTheNumber(practiceId: string | null) {
   const [reopened, setReopened] = useState(false);
   const [counted, setCounted] = useState<boolean | null>(null);
   const [error, setError] = useState<string | null>(null);
-  // Today's try as a rated game against the day's puzzle (at or under par wins, up to 3 over draws).
+  // The try as a rated game against the puzzle (at or under par wins, up to 3 over draws).
   const [rating, setRating] = useState<RatedAttemptState>({ status: "idle" });
 
   // Today's try, if this browser played it already.
@@ -37,6 +37,8 @@ export function useBeatTheNumber(practiceId: string | null) {
     setResult(null);
     setCounted(null);
     setReopened(false);
+    setRating({ status: "idle" });
+    setError(null);
     if (!daily) return;
     const saved = readCached<number[]>(`beat:${id}`);
     if (saved) {
@@ -69,14 +71,19 @@ export function useBeatTheNumber(practiceId: string | null) {
     const r = playBeat(puzzle, picked);
     if (!r) return;
     setResult(r);
-    if (!daily) return;
-    writeCached(`beat:${id}`, picked);
-    recordDay(
-      r.toPar === null ? "Lost the series" : r.toPar === 0 ? "Even par" : `${r.toPar > 0 ? "+" : ""}${r.toPar} to par`,
-    );
+    if (daily) {
+      writeCached(`beat:${id}`, picked);
+      recordDay(
+        r.toPar === null
+          ? "Lost the series"
+          : r.toPar === 0
+            ? "Even par"
+            : `${r.toPar > 0 ? "+" : ""}${r.toPar} to par`,
+      );
+    }
     if (!user) return;
     setRating({ status: "sending" });
-    const sent = await submitBeat(day, picked);
+    const sent = await submitBeat(daily ? { day } : { puzzle: id }, picked);
     if (sent.ok) {
       setCounted(sent.counted);
       setRating(sent.rating ? { status: "done", outcome: sent.rating } : { status: "failed", error: "not rated" });

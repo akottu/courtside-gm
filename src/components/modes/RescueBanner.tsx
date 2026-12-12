@@ -14,7 +14,7 @@ export default function RescueBanner({ puzzle }: { puzzle: RescuePuzzle }) {
       <span className="mt-0.5 block text-violet-300/80">
         {puzzle.daily
           ? "Today's rescue: the same draft for everyone, and your first try is the one on the board."
-          : "Practice rescue: not rated, try it as often as you like."}
+          : "Practice rescue: rated too (your first try at each one), and there's always another."}
       </span>
     </div>
   );

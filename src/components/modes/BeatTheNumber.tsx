@@ -40,7 +40,7 @@ export default function BeatTheNumber() {
       <div className="flex flex-col gap-1">
         <div className="flex items-center justify-between gap-3">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-violet-300">
-            {g.daily ? "Today's puzzle" : "Practice puzzle"}
+            {g.daily ? "Today's puzzle" : "Practice puzzle · rated"}
           </p>
           {!g.reopened && <PuzzleClock seconds={seconds} done={!!result} />}
         </div>
@@ -51,7 +51,9 @@ export default function BeatTheNumber() {
           Pick {BTN_ROSTER} who beat the team below in a best-of-7, spending as little as you can. Your score is what
           you spent, against par ({`$${puzzle.par}`}). Outscore their team and you win: the better team always takes the
           series.
-          {g.daily && " Today's first try is the one on the board."}
+          {g.daily
+            ? " Today's first try is the one on the board."
+            : " Practice puzzles are rated too: your first try at each one."}
         </p>
       </div>
 
@@ -71,7 +73,7 @@ export default function BeatTheNumber() {
               ? `Won ${result.series.userWins}-${result.series.cpuWins}. ${bestLine}`
               : `No score. ${bestLine}`}
           </p>
-          {g.daily && g.rating.status !== "idle" && (
+          {(g.rating.status !== "idle" || !user) && (
             <PuzzleRatingNote attempt={g.rating} signedIn={!!user} onSignIn={() => void signInWithGoogle()} />
           )}
           {g.daily &&

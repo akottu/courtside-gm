@@ -73,7 +73,7 @@ export default function RescueJob() {
   const status = (
     <div className="flex flex-col items-center gap-2">
       {banner}
-      {g.daily && <PuzzleRatingNote attempt={g.rating} signedIn={!!user} onSignIn={() => void signInWithGoogle()} />}
+      <PuzzleRatingNote attempt={g.rating} signedIn={!!user} onSignIn={() => void signInWithGoogle()} />
       {g.daily && user && (
         <p className="text-xs text-neutral-500">
           {g.counted === null

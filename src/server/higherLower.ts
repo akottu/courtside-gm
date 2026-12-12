@@ -4,7 +4,7 @@ import { dailyRunSeed, isRunSeed, replayRun, type Guess } from "@/domain/modes/h
 import { higherLowerResult } from "@/domain/modes/dailyRatings";
 import { currentDay } from "@/domain/progression/missions";
 import { HttpError } from "./apiServer";
-import { rateDailyPuzzle, type DailyRating } from "./dailyRatings";
+import { rateDailyPuzzle, ratePracticePuzzle, type DailyRating } from "./dailyRatings";
 
 export interface RunOutcome {
   streak: number;
@@ -12,13 +12,14 @@ export interface RunOutcome {
   counted: boolean;
   /** The caller's longest saved run (an uncounted retry doesn't count). */
   best: number;
-  /** The day's run as a rated game (10+ wins, 5 to 9 draws); none for endless runs. */
+  /** The run as a rated game (10+ wins, 5 to 9 draws): the day's run, or an endless one (no coins). */
   rating?: DailyRating;
 }
 
 /**
  * Records a finished Higher or Lower run, scored here by replaying the guesses
- * against the seed's run. A day's run counts once a player; endless runs all count.
+ * against the seed's run. A day's run counts once a player; endless runs all
+ * count. Both are rated (the first finish of each run).
  */
 export async function recordRun(
   db: SupabaseClient,
@@ -46,12 +47,14 @@ export async function recordRun(
   if (bestError) throw new Error(`higher_lower_runs: ${bestError.message}`);
   // The best counts saved runs only: an uncounted retry at the day's run never raises it.
   const best = Math.max(counted ? replay.streak : 0, (top?.[0]?.streak as number) ?? 0);
-  if (!daily) return { streak: replay.streak, counted, best };
   // The run is kept whatever happens to the rating, so a rating failure is logged, not thrown.
-  const rating = await rateDailyPuzzle(db, userId, "higher-lower", day, {
-    score: replay.streak,
-    result: higherLowerResult(replay.streak),
-  }).catch((err: unknown) => {
+  // An endless run is rated by its seed, its first finish only, and pays no coins.
+  const t = { score: replay.streak, result: higherLowerResult(replay.streak) };
+  const rating = await (
+    daily
+      ? rateDailyPuzzle(db, userId, "higher-lower", day, t)
+      : ratePracticePuzzle(db, userId, "higher-lower", seed, t)
+  ).catch((err: unknown) => {
     console.warn("[higher-lower] couldn't rate the run:", err);
     return null;
   });

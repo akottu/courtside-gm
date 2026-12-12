@@ -2,13 +2,15 @@ import "server-only";
 /**
  * Power Golf on the server (src/domain/modes/beatTheNumber.ts): a
  * player's one try at today's puzzle, replayed here from the picks (the
- * browser's result isn't trusted) and kept for the day's board.
+ * browser's result isn't trusted) and kept for the day's board; and a try at
+ * a practice puzzle, replayed the same way and rated (not on any board).
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { dailyBeatId, makeBeatPuzzle, playBeat } from "@/domain/modes/beatTheNumber";
 import { beatResult } from "@/domain/modes/dailyRatings";
 import { HttpError } from "./apiServer";
-import { rateDailyPuzzle, type DailyRating } from "./dailyRatings";
+import { rateDailyPuzzle, ratePracticePuzzle, type DailyRating } from "./dailyRatings";
+import { isDailyPuzzleId, isPuzzleId } from "@/domain/modes/puzzleIds";
 
 export interface BeatRecord {
   won: boolean;
@@ -52,4 +54,31 @@ export async function recordBeat(
     return null;
   });
   return { won: result.won, cost: result.cost, par: puzzle.par, seriesResult, counted, rating };
+}
+
+/** Plays the picks against a practice puzzle and rates the first try at it. */
+export async function recordBeatPractice(
+  db: SupabaseClient,
+  userId: string,
+  puzzleId: string,
+  picks: number[],
+  today: string,
+): Promise<BeatRecord> {
+  if (!isPuzzleId(puzzleId, today) || isDailyPuzzleId(puzzleId))
+    throw new HttpError(400, "That isn't a practice puzzle.");
+  const puzzle = makeBeatPuzzle(puzzleId);
+  const result = playBeat(puzzle, picks);
+  if (!result) throw new HttpError(400, "Pick five different players from the puzzle.");
+  const { userWins, cpuWins } = result.series;
+  const seriesResult = `${Math.max(userWins, cpuWins)}-${Math.min(userWins, cpuWins)}`;
+  // The try is answered whatever happens to the rating, so a rating failure is logged, not thrown.
+  const rating = await ratePracticePuzzle(db, userId, "beat-the-number", puzzleId, {
+    picks,
+    score: result.cost,
+    result: beatResult(result.won, result.toPar),
+  }).catch((err: unknown) => {
+    console.warn("[beat-the-number] couldn't rate the practice try:", err);
+    return null;
+  });
+  return { won: result.won, cost: result.cost, par: puzzle.par, seriesResult, counted: rating?.rated ?? false, rating };
 }
