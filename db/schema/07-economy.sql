@@ -3,7 +3,7 @@
 -- purchases live on profiles (01).
 
 -- Every coin award, once: the primary key stops the same award twice.
--- The daily cap (5,000) is summed from here by Eastern day.
+-- The daily cap (10,000) is summed from here by Eastern day.
 create table if not exists public.coin_awards (
   user_id uuid not null references public.profiles (id) on delete cascade,
   source text not null,                -- 'game', 'streak', 'mission', 'weekly_mission', …

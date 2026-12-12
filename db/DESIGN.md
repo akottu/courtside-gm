@@ -130,7 +130,7 @@ Server only (`src/server/rewards.ts`, `/api/games/rewards`, `/api/purchase`, cro
 
 | Table | Purpose |
 |---|---|
-| `coin_awards` | Every coin award, once. PK (`user_id`, `source`, `ref`) stops the same award twice; the 5,000-a-day cap is summed by `day` |
+| `coin_awards` | Every coin award, once. PK (`user_id`, `source`, `ref`) stops the same award twice; the 10,000-a-day cap is summed by `day` |
 | `email_sends` | One email of each kind per player per Eastern day |
 
 ### 08 Franchise of the Month
