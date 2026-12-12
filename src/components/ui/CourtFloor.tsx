@@ -22,7 +22,6 @@ const LIGHT_FLOORS: ReadonlySet<Floor> = new Set<Floor>(["marble", "cream", "blo
  */
 export default function CourtFloor({
   court,
-  initials,
   className = "",
   frame,
   bench,
@@ -30,8 +29,6 @@ export default function CourtFloor({
 }: {
   /** The court id (COURTS) with its tier ("BOS", "BOS@3": withTier), or nothing for a plain background. */
   court?: string | null;
-  /** In the center circle. */
-  initials?: string;
   className?: string;
   /** The card this court fills (its rounding, border, padding); see above. */
   frame?: string;
@@ -53,7 +50,7 @@ export default function CourtFloor({
   // As a card (frame), the court is the whole card's background; as a panel, its own rounded box.
   const surface = (
     <div className={`on-court relative overflow-hidden ${frame ?? "rounded-2xl px-4 pb-6 pt-8"}`}>
-      <CourtLines court={c} initials={initials} tier={worn.tier} />
+      <CourtLines court={c} tier={worn.tier} />
       {/* Light floors need a deeper wash for the roster's text to read. */}
       <div
         className={`pointer-events-none absolute inset-0 ${LIGHT_FLOORS.has(c.floor) ? "bg-neutral-950/55" : "bg-neutral-950/30"}`}
@@ -124,15 +121,4 @@ export function Bench({
       {children}
     </CourtBench>
   );
-}
-
-/** "Anish Kottu" -> "AK". */
-export function courtInitials(name: string | null | undefined): string {
-  const parts = (name ?? "").trim().split(/\s+/).filter(Boolean);
-  return parts.length
-    ? parts
-        .slice(0, 2)
-        .map((p) => p[0]!.toUpperCase())
-        .join("")
-    : "GM";
 }

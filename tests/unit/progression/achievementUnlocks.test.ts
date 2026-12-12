@@ -4,7 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { AVATAR_PLAYERS } from "@/domain/players/jerseyAvatar";
 import { evaluateAchievements } from "@/domain/progression/achievements";
-import type { GameRecord } from "@/domain/gameRecord";
+import type { GameRecord, SavedRosterSlot } from "@/domain/gameRecord";
 import { PLAYERS, seriesEvent } from "../../helpers/progression";
 
 const LEGEND = AVATAR_PLAYERS[0];
@@ -142,4 +142,28 @@ test("an old row with no series log or roster counts as a played and won series"
   const u = evaluateAchievements([old]);
   assert.equal(u.get("played-1"), old.at);
   assert.equal(u.get("won-1"), old.at);
+});
+
+// ── Retro teams ──────────────────────────────────────────────────────
+
+/** A won series with this roster, each slot's team and season as given. */
+function wonWith(slots: { team: string; season?: number }[]) {
+  const e = seriesEvent(day(2), ROSTER, SWEEP) as { kind: "game"; at: string; game: GameRecord };
+  const roster = e.game.user_roster!.map((s: SavedRosterSlot, i: number) => ({
+    ...s,
+    team: slots[i]?.team ?? s.team,
+    season: slots[i]?.season,
+  }));
+  return { ...e, game: { ...e.game, user_roster: roster } };
+}
+
+test("a series won with a SuperSonics player unlocks the SuperSonics' achievement (their name color and ring)", () => {
+  const e = wonWith([{ team: "SuperSonics/Thunder", season: 1996 }]);
+  assert.equal(evaluateAchievements([e]).get("retro-SEA"), e.at);
+});
+
+test("a Grizzlies player counts for the Vancouver Grizzlies only through 2001", () => {
+  assert.ok(evaluateAchievements([wonWith([{ team: "Grizzlies", season: 1999 }])]).has("retro-VAN"));
+  assert.ok(!evaluateAchievements([wonWith([{ team: "Grizzlies", season: 2012 }])]).has("retro-VAN"));
+  assert.ok(!evaluateAchievements([wonWith([{ team: "Grizzlies" }])]).has("retro-VAN"), "no season: not counted");
 });

@@ -18,7 +18,6 @@ import type { GameRecord } from "@/domain/gameRecord";
 import { useFriends } from "@/hooks/useFriends";
 import HeaderBanner from "@/components/ui/HeaderBanner";
 import BestTeams from "./BestTeams";
-import { courtInitials } from "@/components/ui/CourtFloor";
 import { parseStyle, wornCourt, wornHeader } from "@/domain/progression/cosmetics";
 
 const LIST_CAP = 5;
@@ -142,12 +141,7 @@ export default function ProfileView({ userId }: { userId: string }) {
         </div>
       </HeaderBanner>
 
-      <BestTeams
-        court={wornCourt(look)}
-        initials={courtInitials(profile.display_name)}
-        games={games ?? []}
-        userId={userId}
-      />
+      <BestTeams court={wornCourt(look)} games={games ?? []} userId={userId} />
 
       {(games ?? []).length === 0 ? (
         <div className="rounded-2xl border border-neutral-800 bg-neutral-900/40 py-14 text-center">

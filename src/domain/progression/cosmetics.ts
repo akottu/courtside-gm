@@ -1,6 +1,5 @@
 import type { CSSProperties } from "react";
 import { jerseyAvatarPlayer, NO_AVATAR } from "@/domain/players/jerseyAvatar";
-import { teamPalette } from "@/domain/players/jerseyColors";
 import { COURTS, HEADERS, PREMIUM_SETS, type Tier } from "./premiumCosmetics";
 import { NAME_EFFECTS, SLOT_TOP_TIER, tierEffects, withTier, type Slot, type UpperTier } from "./cosmeticTiers";
 import { isKitKey, kitById, kitKey, KITS, pinnyAvatar, pinnyKit, type KitId } from "./practiceKits";
@@ -165,7 +164,7 @@ export interface NameColor {
 }
 
 export { FRANCHISES } from "./franchises";
-import { FRANCHISES } from "./franchises";
+import { COSMETIC_TEAMS, cosmeticTeamLook, FRANCHISES } from "./franchises";
 
 const HISTORICAL: Record<string, string> = {
   SuperSonics: "Thunder",
@@ -204,18 +203,18 @@ function readable(hex: string, bg = "#0A0A0A"): string {
   return out.toUpperCase();
 }
 
-function teamGradient(team: string): string {
-  const { body, trim, inner } = teamPalette(team);
-  const stops = [body, trim, inner ?? trim].map((c) => readable(c));
+function teamGradient(id: string): string {
+  const { body, trim, inner } = cosmeticTeamLook(id);
+  const stops = [body, trim, inner].map((c) => readable(c));
   return `linear-gradient(90deg,${stops[0]} 0%,${stops[0]} 30%,${stops[1]} 60%,${stops[2]} 100%)`;
 }
 
 export const NAME_COLORS: Record<string, NameColor> = {
   // --- the practice kits' defaults: free, everyone's ---
   ...Object.fromEntries(KITS.map((k) => [kitKey(k.id), { label: k.label, css: k.text, cost: 0 }])),
-  // --- 200 (franchise colors) ---
+  // --- 200: every team's colors, A to Z (the 30 franchises and the retro teams) ---
   ...Object.fromEntries(
-    FRANCHISES.map((f) => [f.id, { label: f.team, css: teamGradient(f.team), gradient: true, cost: 200 }]),
+    COSMETIC_TEAMS.map((t) => [t.id, { label: t.team, css: teamGradient(t.id), gradient: true, cost: 200 }]),
   ),
   // --- 500 ---
   COMEBACK: {
@@ -313,9 +312,9 @@ export interface Ring {
 }
 
 /** A franchise's ring: its three team colors around the circle. */
-function teamRing(team: string): string {
-  const { body, trim, inner } = teamPalette(team);
-  const third = inner ?? trim;
+function teamRing(id: string): string {
+  const { body, trim, inner } = cosmeticTeamLook(id);
+  const third = inner;
   return `conic-gradient(${body},${body} 30%,${trim} 30%,${trim} 55%,${third} 55%,${third} 70%,${body} 70%)`;
 }
 
@@ -326,7 +325,9 @@ export const RINGS: Record<string, Ring> = {
   // --- the practice kits' defaults: a plain matte ring, free, everyone's ---
   ...Object.fromEntries(KITS.map((k) => [kitKey(k.id), { label: k.label, css: k.base, cost: 0 }])),
   // --- the franchises' rings, earned with their name colors ---
-  ...Object.fromEntries(FRANCHISES.map((f) => [f.id, { label: f.team, css: teamRing(f.team), cost: TEAM_RING_COST }])),
+  ...Object.fromEntries(
+    COSMETIC_TEAMS.map((t) => [t.id, { label: t.team, css: teamRing(t.id), cost: TEAM_RING_COST }]),
+  ),
   // --- 300 ---
   bronze: { label: "Bronze", css: "linear-gradient(135deg,#B87333,#E3A06B,#8A5523)", cost: 300 },
   // --- 500 ---

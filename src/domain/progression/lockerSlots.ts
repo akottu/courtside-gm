@@ -1,7 +1,8 @@
 import { isLockerJerseyKey, jerseyAvatarPlayer, jerseyKey } from "@/domain/players/jerseyAvatar";
 import { JERSEYS } from "@/domain/players/jerseyIndex.generated";
 import { COINS } from "./coins";
-import { FRANCHISES, NAME_COLORS, RINGS, type ProfileStyle } from "./cosmetics";
+import { NAME_COLORS, RINGS, type ProfileStyle } from "./cosmetics";
+import { isCosmeticTeam } from "./franchises";
 import { COURTS, HEADERS, isPremiumItem, PREMIUM_SETS } from "./premiumCosmetics";
 import { parseTierItem, SLOTS, tierPrice, type Slot, type Tier, type UpperTier } from "./cosmeticTiers";
 import { isKitKey, pinnyKit } from "./practiceKits";
@@ -132,13 +133,11 @@ export const SLOT_CATEGORIES: Record<Slot, readonly LockerCategory[]> = {
   header: ["default", "colors", "teams", "premium"],
 };
 
-const FRANCHISE_IDS = new Set(FRANCHISES.map((f) => f.id));
-
 /** The category an item is shown under in its slot ("ring", "gold" -> "colors"). */
 export function itemCategory(slot: Slot, key: string): LockerCategory {
   if (isKitKey(key) || pinnyKit(key)) return "default";
   if (slot === "jersey") return jerseyGroup(key) ?? "platinum";
-  if (FRANCHISE_IDS.has(key)) return "teams";
+  if (isCosmeticTeam(key)) return "teams";
   if (isPremiumItem(slot, key)) return "premium";
   return slot === "court" ? "special" : "colors";
 }

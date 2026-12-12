@@ -1,9 +1,9 @@
 import CourtLines from "@/components/ui/CourtLines";
 import { bestTier } from "@/domain/progression/cosmeticTiers";
-import { courtInitials } from "@/components/ui/CourtFloor";
 import Icon from "@/components/ui/Icon";
 import type { ProfileStyle } from "@/domain/progression/cosmetics";
 import { COURTS } from "@/domain/progression/premiumCosmetics";
+import { cosmeticTeamIndex } from "@/domain/progression/franchises";
 import { achievementById } from "@/domain/progression/achievements";
 import { emptyHooks, itemCategory, type LockerCategory } from "@/domain/progression/lockerSlots";
 import { isKitKey, kitKey, KITS } from "@/domain/progression/practiceKits";
@@ -11,6 +11,8 @@ import { isKitKey, kitKey, KITS } from "@/domain/progression/practiceKits";
 /** Earned ones first, then the specials (dearest first), then the franchises A to Z. */
 const ORDER = Object.entries(COURTS).sort(
   ([, a], [, b]) =>
+    // The teams A to Z, the Vancouver Grizzlies beside the Grizzlies.
+    (a.team && b.team ? cosmeticTeamIndex(a.team) - cosmeticTeamIndex(b.team) : 0) ||
     Number(!a.earnedBy) - Number(!b.earnedBy) ||
     Number(!!a.team) - Number(!!b.team) ||
     b.cost - a.cost ||
@@ -20,7 +22,6 @@ const ORDER = Object.entries(COURTS).sort(
 /** The locker's courts in one category: the floor drawn behind your roster in games and on your profile. */
 export default function CourtShop({
   category,
-  displayName,
   style,
   owned,
   earned,
@@ -30,7 +31,6 @@ export default function CourtShop({
   onWear,
 }: {
   category: LockerCategory;
-  displayName: string | null;
   /** Achievements unlocked (some courts are earned before they're bought), or null while loading. */
   earned: ReadonlyMap<string, string> | null;
   style: ProfileStyle;
@@ -70,7 +70,7 @@ export default function CourtShop({
                   : onBuy(`court:${id}`, { court: id, courtTier: undefined })
               }
             >
-              <CourtLines court={c} initials={courtInitials(displayName)} fit="height" />
+              <CourtLines court={c} fit="height" />
               <span className="absolute inset-x-0 bottom-0 bg-black/70 px-2 py-1 text-2xs font-semibold text-white">
                 {c.label}{" "}
                 <span className="text-neutral-400">

@@ -430,7 +430,6 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
         <CourtShop
           category={category}
           earned={unlocked}
-          displayName={displayName}
           style={style}
           owned={purchasedCosmetics}
           coins={coins}

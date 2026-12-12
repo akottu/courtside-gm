@@ -41,9 +41,11 @@ test("a team court and header cost the first price, specials more, Premium ones 
   assert.equal(premiumCost("header:LAL"), I);
   assert.equal(premiumCost("header:spotlight"), P1);
   assert.equal(premiumCost("header:band-royal"), 1000, "a plain band isn't premium");
-  assert.equal(Object.values(COURTS).filter((c) => c.team).length, 30);
-  // 30 teams, 4 premium, 12 plain bands, 8 practice-kit defaults.
-  assert.equal(Object.keys(HEADERS).length, 54);
+  // The 30 franchises and the 10 retro teams.
+  assert.equal(Object.values(COURTS).filter((c) => c.team).length, 40);
+  // 40 teams, 4 premium, 12 plain bands, 8 practice-kit defaults.
+  assert.equal(Object.keys(HEADERS).length, 64);
+  assert.equal(premiumCost("court:SEA"), I, "a retro team's court costs what a franchise's does");
   assert.equal(premiumCost("header:kit-fog"), null, "a default isn't for sale");
   assert.equal(premiumCost("court:kit-fog"), null);
 });

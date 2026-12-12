@@ -1,6 +1,5 @@
-import { teamPalette } from "@/domain/players/jerseyColors";
 import { COINS } from "./coins";
-import { FRANCHISES } from "./franchises";
+import { COSMETIC_TEAMS, cosmeticTeamLook, isCosmeticTeam, RETRO_TEAMS } from "./franchises";
 import { parseTierItem, tierNeeds, tierPrice, type Slot, type Tier } from "./cosmeticTiers";
 import { isKitKey, kitHeaderCss, kitKey, KITS } from "./practiceKits";
 
@@ -444,6 +443,21 @@ const TEAM_COURTS: Record<string, Omit<Court, "label" | "cost" | "team">> = {
   },
 };
 
+/** A retro team's court: plain maple, a solid lane in its colors, its city on the band. */
+function retroCourt(id: string): Omit<Court, "label" | "cost" | "team"> {
+  const r = RETRO_TEAMS.find((x) => x.id === id)!;
+  return {
+    floor: "maple",
+    paint: r.look.body,
+    trim: r.look.trim,
+    paintStyle: "solid",
+    lines: W,
+    center: r.look.trim,
+    centerShape: "circle",
+    apron: { color: r.look.body, text: r.city.toUpperCase() },
+  };
+}
+
 export const COURTS: Record<string, Court> = {
   // The practice kits' defaults: a plain maple gym, the lane in the kit's color. Free, everyone's.
   ...Object.fromEntries(
@@ -465,7 +479,10 @@ export const COURTS: Record<string, Court> = {
     ]),
   ),
   ...Object.fromEntries(
-    FRANCHISES.map((f) => [f.id, { ...TEAM_COURTS[f.id], label: f.team, cost: FIRST, team: f.id } satisfies Court]),
+    COSMETIC_TEAMS.map((t) => [
+      t.id,
+      { ...(TEAM_COURTS[t.id] ?? retroCourt(t.id)), label: t.team, cost: FIRST, team: t.id } satisfies Court,
+    ]),
   ),
   blacktop: {
     label: "Blacktop",
@@ -652,15 +669,15 @@ const HEADER_COLORS: Record<string, Header> = {
   "band-berry": { label: "Berry", cost: 1500, css: "linear-gradient(120deg,#4A044E,#C026D3)", plain: true },
 };
 
-function teamBanner(team: string): string {
-  const { body, trim, inner } = teamPalette(team);
-  return `linear-gradient(115deg,${body} 0%,${body} 58%,${trim} 58%,${trim} 66%,${inner ?? trim} 66%,${inner ?? trim} 72%,${body} 72%)`;
+function teamBanner(id: string): string {
+  const { body, trim, inner } = cosmeticTeamLook(id);
+  return `linear-gradient(115deg,${body} 0%,${body} 58%,${trim} 58%,${trim} 66%,${inner} 66%,${inner} 72%,${body} 72%)`;
 }
 
 export const HEADERS: Record<string, Header> = {
   // The practice kits' defaults: a dark band lightly tinted. Free, everyone's.
   ...Object.fromEntries(KITS.map((k) => [kitKey(k.id), { label: k.label, cost: 0, css: kitHeaderCss(k) }])),
-  ...Object.fromEntries(FRANCHISES.map((f) => [f.id, { label: f.team, cost: FIRST, css: teamBanner(f.team) }])),
+  ...Object.fromEntries(COSMETIC_TEAMS.map((t) => [t.id, { label: t.team, cost: FIRST, css: teamBanner(t.id) }])),
   ...HEADER_COLORS,
   aurora: {
     label: "Aurora",
@@ -700,7 +717,7 @@ const SPECIAL_COURTS = new Set(["usa", "finals", "all-star", "rucker"]);
  * sets, and the courts and headers that are neither a team's, a default, a plain band nor a special.
  */
 export function isPremiumItem(slot: Slot, key: string): boolean {
-  if (isKitKey(key) || FRANCHISES.some((f) => f.id === key)) return false;
+  if (isKitKey(key) || isCosmeticTeam(key)) return false;
   const own = <T>(table: Record<string, T>): T | undefined =>
     Object.prototype.hasOwnProperty.call(table, key) ? table[key] : undefined;
   switch (slot) {
