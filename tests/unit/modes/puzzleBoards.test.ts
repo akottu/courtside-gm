@@ -41,8 +41,8 @@ test("Higher or Lower rows show the streak", () => {
   assert.deepEqual(
     dayBoardRows("higher-lower", [raw({ streak: 12 }), raw({ streak: 0 })]).map((r) => [r.place, r.result]),
     [
-      [1, "12 in a row"],
-      [2, "0 in a row"],
+      [1, "12"],
+      [2, "0"],
     ],
   );
 });

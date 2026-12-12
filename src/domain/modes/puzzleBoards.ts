@@ -44,7 +44,7 @@ export interface DayBoardRow {
   avatarUrl: string | null;
   /** Place on the board; null for a try that didn't finish the job (a lost series, a sunk rescue). */
   place: number | null;
-  /** The puzzle's result: "86.6", "12 in a row", "$31 · –7", "lost 2-4". */
+  /** The puzzle's result: "86.6", "12" (a streak, under a Streak header), "$31 · –7", "lost 2-4". */
   result: string;
   /** How long the try took ("1:05"), or null with no opening on record. */
   time: string | null;
@@ -66,7 +66,7 @@ function resultOf(format: DayBoardFormat, r: DayBoardRaw): { text: string; place
     case "perfect-team":
       return { text: (r.score ?? 0).toFixed(1), placed: true };
     case "higher-lower":
-      return { text: `${r.streak ?? 0} in a row`, placed: true };
+      return { text: String(r.streak ?? 0), placed: true };
     case "beat-the-number":
       return r.won
         ? { text: `$${r.cost} · ${toParText((r.cost ?? 0) - (r.par ?? 0))}`, placed: true }

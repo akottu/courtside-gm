@@ -90,7 +90,7 @@ function TodayBoard({ format, day, refresh }: { format: DayBoardFormat; day: str
           <li className="flex items-center gap-2.5 px-3 text-4xs font-bold uppercase tracking-wider text-neutral-600">
             <span className="w-5 shrink-0" />
             <span className="flex-1">GM</span>
-            <span className="w-24 shrink-0 text-right">Result</span>
+            <span className="w-24 shrink-0 text-right">{format === "higher-lower" ? "Streak" : "Result"}</span>
             <span className="w-14 shrink-0 text-right">Time</span>
           </li>
           {rows.slice(0, TOP).map((r) => (
