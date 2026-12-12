@@ -56,24 +56,24 @@ test("the tier owned is the highest bought, and the one worn on picking an item 
   assert.deepEqual([bestTier("ring", "gold", owned), bestTier("color", "ATL", owned)], [2, undefined]);
 });
 
-test("each tier adds the next effect on the slot's ladder, and V the prism", () => {
+test("each tier adds the next effect on the slot's ladder, and V the slot's top one", () => {
   assert.deepEqual(
     ([1, 2, 3, 4, 5] as const).map((t) => Array.from(tierEffects(RING_EFFECTS, [], t))),
-    [[], ["spin"], ["spin", "glow"], ["spin", "glow", "glints"], ["spin", "glow", "glints", "prism"]],
+    [[], ["spin"], ["spin", "glow"], ["spin", "glow", "glints"], ["spin", "glow", "glints", "halo"]],
   );
-  // A court with nothing at tier I: a light sweep, glowing lines, a pulse, then the prism (never the spare glints).
-  assert.deepEqual(Array.from(tierEffects(COURT_EFFECTS, [], 5)), ["shimmer", "glow", "pulse", "prism"]);
+  // A court with nothing at tier I: a light sweep, glowing lines, a pulse, then spotlights (never the spare glints).
+  assert.deepEqual(Array.from(tierEffects(COURT_EFFECTS, [], 5)), ["shimmer", "glow", "pulse", "spotlight"]);
 });
 
-test("an item that already does something at tier I gets the next thing on the ladder instead, and still the prism at V", () => {
-  // A drifting banner (Aurora) already moves: II adds the sweep, III the glow, IV glints, V the prism.
+test("an item that already does something at tier I gets the next thing on the ladder instead, and still the top one at V", () => {
+  // A drifting banner (Aurora) already moves: II adds the sweep, III the glow, IV glints, V spotlights.
   assert.deepEqual(Array.from(tierEffects(HEADER_EFFECTS, ["move"], 2)).sort(), ["move", "sweep"]);
   assert.deepEqual(Array.from(tierEffects(HEADER_EFFECTS, ["move"], 4)).sort(), ["glints", "glow", "move", "sweep"]);
   assert.deepEqual(Array.from(tierEffects(HEADER_EFFECTS, ["move"], 5)).sort(), [
     "glints",
     "glow",
     "move",
-    "prism",
+    "spotlight",
     "sweep",
   ]);
   // Glowing lines (Neon): II adds the shimmer, III the pulse.

@@ -2,14 +2,7 @@ import PlayerSilhouette from "./PlayerSilhouette";
 import PracticePinny from "./PracticePinny";
 import { firstHex, parseStyle, RINGS } from "@/domain/progression/cosmetics";
 import { PREMIUM_SETS } from "@/domain/progression/premiumCosmetics";
-import {
-  jerseyFoil,
-  PRISM_COLORS,
-  RING_EFFECTS,
-  TIER_NAMES,
-  tierEffects,
-  type Tier,
-} from "@/domain/progression/cosmeticTiers";
+import { jerseyFoil, RING_EFFECTS, TIER_NAMES, tierEffects, type Tier } from "@/domain/progression/cosmeticTiers";
 import Glints, { type GlintSpot } from "./Glints";
 import { jerseyAvatarPlayer } from "@/domain/players/jerseyAvatar";
 import { pinnyKit } from "@/domain/progression/practiceKits";
@@ -54,7 +47,7 @@ export default function Avatar({ name, url, size = 32, className = "" }: AvatarP
   );
   if (!set && !plain) return picture(size, className);
   // A ring: the picture sits inside a circle of the ring's colors. II spins, III spins faster and pulses with light,
-  // IV has glints circling with it, V a prism's rainbow halo turning the other way.
+  // IV has glints circling with it, V a halo of its own colors turning the other way and breathing.
   const tier: Tier = style.ringTier ?? 1;
   const effects = tierEffects(RING_EFFECTS, [], tier);
   const background = set?.ring ?? plain!.css;
@@ -70,15 +63,10 @@ export default function Avatar({ name, url, size = 32, className = "" }: AvatarP
       }}
       title={tier === 1 ? `${label} ring` : `${label} ring ${TIER_NAMES[tier]}`}
     >
-      {effects.has("prism") && (
+      {effects.has("halo") && (
         <span
-          className="cosmetic-spin-reverse pointer-events-none absolute rounded-full"
-          style={{
-            inset: -Math.max(2, pad / 2),
-            background: `conic-gradient(${[...PRISM_COLORS, PRISM_COLORS[0]].join(",")})`,
-            filter: `blur(${Math.max(2, pad / 2)}px)`,
-            opacity: 0.85,
-          }}
+          className="cosmetic-halo pointer-events-none absolute rounded-full"
+          style={{ inset: -Math.max(2, pad / 2), background, filter: `blur(${Math.max(2, pad / 2)}px)` }}
           aria-hidden
         />
       )}

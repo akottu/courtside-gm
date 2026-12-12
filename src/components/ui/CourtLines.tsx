@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import type { CenterShape, Court, Floor, PaintStyle } from "@/domain/progression/premiumCosmetics";
 import { COURT_EFFECTS, tierEffects, type Tier } from "@/domain/progression/cosmeticTiers";
 import Glints from "./Glints";
-import PrismSweep from "./PrismSweep";
+import Spotlights from "./Spotlights";
 
 /** Boards run end to end; the seams every few feet. */
 const planks = (a: string, b: string, c: string) =>
@@ -130,7 +130,7 @@ export default function CourtLines({
   court: Court;
   fit?: "width" | "height";
   /** The court's tier: II to IV add a light sweep, glowing lines, then a pulse of light (glints for a court that
-   *  already does one); V a prism's sheen. */
+   *  already does one); V spotlights crossing the floor. */
   tier?: Tier;
 }) {
   const line = court.lines;
@@ -243,7 +243,7 @@ export default function CourtLines({
           </div>
         )}
         {effects.has("glints") && <Glints size={10} />}
-        {effects.has("prism") && <PrismSweep opacity={0.5} />}
+        {effects.has("spotlight") && <Spotlights />}
       </div>
     </div>
   );

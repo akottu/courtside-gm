@@ -211,12 +211,14 @@ body {
   }
 }
 
+/* A light sweep (at most half the box wide) starts wholly off the left edge and ends wholly off the right,
+   so it never stops in view: the loop restarts while nothing shows. */
 @keyframes cosmetic-sweep {
   from {
-    transform: translateX(-100%);
+    left: -60%;
   }
   to {
-    transform: translateX(250%);
+    left: 115%;
   }
 }
 
@@ -226,11 +228,6 @@ body {
 
 .cosmetic-spin-fast {
   animation: cosmetic-spin 2.5s linear infinite;
-}
-
-/* A ring's prism halo (tier V) turns against the ring. */
-.cosmetic-spin-reverse {
-  animation: cosmetic-spin 6s linear infinite reverse;
 }
 
 /* A banner's design sways side to side (tier II), drawn a quarter wider than the banner so it never leaves it. */
@@ -284,7 +281,63 @@ body {
 }
 
 .cosmetic-sweep {
+  left: -60%;
   animation: cosmetic-sweep 3.5s ease-in-out infinite;
+}
+
+/* A team banner's art slides across for good (tier II): drawn twice side by side on a strip twice as wide,
+   the strip moves one banner width and starts again where it looks the same. */
+@keyframes cosmetic-slide {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.cosmetic-slide {
+  animation: cosmetic-slide 6s linear infinite;
+}
+
+/* Tier V of a court or banner: two soft beams of light crossing the floor, one each way, off both edges
+   at either end of the loop. */
+@keyframes cosmetic-spotlight {
+  from {
+    left: -45%;
+  }
+  to {
+    left: 110%;
+  }
+}
+
+.cosmetic-spotlight {
+  left: -45%;
+  animation: cosmetic-spotlight 5s ease-in-out infinite;
+}
+
+/* Tier V of a ring: a halo of its own colors turning against it and breathing. */
+@keyframes cosmetic-breathe {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.cosmetic-halo {
+  animation:
+    cosmetic-spin 6s linear infinite reverse,
+    cosmetic-breathe 2.4s ease-in-out infinite;
+}
+
+/* Tier V of a name: its glow swells and settles (the color comes from --name-glow). */
+@keyframes cosmetic-name-glow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 4px var(--name-glow));
+  }
+  50% {
+    filter: drop-shadow(0 0 11px var(--name-glow));
+  }
 }
 
 /* A court's top tier: light pulsing in from its edges. */
@@ -357,8 +410,10 @@ body {
   .animate-ticker,
   .cosmetic-spin,
   .cosmetic-spin-fast,
-  .cosmetic-spin-reverse,
   .cosmetic-sway,
+  .cosmetic-slide,
+  .cosmetic-spotlight,
+  .cosmetic-halo,
   .cosmetic-pulse,
   .cosmetic-flow,
   .cosmetic-sweep,
