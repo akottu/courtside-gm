@@ -47,7 +47,7 @@ export default function Avatar({ name, url, size = 32, className = "" }: AvatarP
   );
   if (!set && !plain) return picture(size, className);
   // A ring: the picture sits inside a circle of the ring's colors. II spins, III spins faster and pulses with light,
-  // IV has glints circling with it, V a halo of its own colors turning the other way and breathing.
+  // IV has glints circling with it, V a comet of light racing round it inside a breathing halo of its own colors.
   const tier: Tier = style.ringTier ?? 1;
   const effects = tierEffects(RING_EFFECTS, [], tier);
   const background = set?.ring ?? plain!.css;
@@ -66,7 +66,7 @@ export default function Avatar({ name, url, size = 32, className = "" }: AvatarP
       {effects.has("halo") && (
         <span
           className="cosmetic-halo pointer-events-none absolute rounded-full"
-          style={{ inset: -Math.max(2, pad / 2), background, filter: `blur(${Math.max(2, pad / 2)}px)` }}
+          style={{ inset: -Math.max(3, pad), background, filter: `blur(${Math.max(3, pad * 0.8)}px)` }}
           aria-hidden
         />
       )}
@@ -75,6 +75,17 @@ export default function Avatar({ name, url, size = 32, className = "" }: AvatarP
           className={`absolute inset-0 ${effects.has("glow") ? "cosmetic-spin-fast" : effects.has("spin") ? "cosmetic-spin" : ""}`}
           style={{ background }}
         />
+        {/* V: a comet of white light racing round the band, its tail fading behind it. */}
+        {effects.has("halo") && (
+          <span
+            className="cosmetic-comet absolute inset-0 rounded-full"
+            style={{
+              background:
+                "conic-gradient(transparent 0deg 250deg,rgba(255,255,255,0.25) 300deg,#FFFFFF 356deg,transparent 360deg)",
+              mixBlendMode: "screen",
+            }}
+          />
+        )}
       </span>
       {picture(size - pad * 2, "relative")}
       {effects.has("glints") && (

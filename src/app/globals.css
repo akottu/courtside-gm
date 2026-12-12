@@ -316,11 +316,16 @@ body {
   animation: cosmetic-spotlight 5s ease-in-out infinite;
 }
 
-/* Tier V of a ring: a halo of its own colors turning against it and breathing. */
+/* Tier V of a ring: a halo of its own colors turning against it and breathing (with the comet). */
 @keyframes cosmetic-breathe {
   50% {
     opacity: 0.45;
   }
+}
+
+/* Tier V of a ring: a comet of light racing round the band, faster than the ring turns. */
+.cosmetic-comet {
+  animation: cosmetic-spin 1.3s linear infinite;
 }
 
 .cosmetic-halo {
@@ -414,6 +419,7 @@ body {
   .cosmetic-slide,
   .cosmetic-spotlight,
   .cosmetic-halo,
+  .cosmetic-comet,
   .cosmetic-pulse,
   .cosmetic-flow,
   .cosmetic-sweep,
