@@ -29,7 +29,8 @@ export interface Kit {
 
 export const KITS: readonly Kit[] = [
   { id: "fog", label: "Fog", base: "#9AA1A8", text: "#D5DADF" },
-  { id: "tan", label: "Tan", base: "#A0805C", text: "#D9BE9C", lane: "#8A6A48" },
+  // Dark tan everywhere (lighter tan wouldn't show on the maple court); the name a lighter shade to read.
+  { id: "tan", label: "Tan", base: "#8A6A48", text: "#D9BE9C" },
   { id: "ochre", label: "Ochre", base: "#B08A2E", text: "#E3C26B" },
   { id: "brick", label: "Brick", base: "#A0503C", text: "#E09A84" },
   { id: "plum", label: "Plum", base: "#7B5577", text: "#C9A3C4" },

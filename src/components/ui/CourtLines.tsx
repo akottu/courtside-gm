@@ -7,12 +7,14 @@ const planks = (a: string, b: string, c: string) =>
   `repeating-linear-gradient(0deg,transparent 0 63px,rgba(0,0,0,.10) 63px 64px),repeating-linear-gradient(90deg,${a} 0 18px,${b} 18px 36px,${c} 36px 54px)`;
 
 const FLOORS: Record<Floor, string> = {
+  gold: `linear-gradient(115deg,transparent 35%,rgba(255,255,255,.22) 45%,transparent 55%),${planks("#D4A017", "#C9971A", "#E0B02C")}`,
   maple: planks("#C99A5E", "#BD8C50", "#D1A469"),
   blonde: planks("#E6C690", "#DDBA80", "#EDD2A2"),
   walnut: planks("#8B5A2B", "#7A4E25", "#946336"),
   cream: planks("#EFE6D0", "#E6DAC0", "#F4EDDC"),
   grey: planks("#A3A3A3", "#949494", "#B0B0B0"),
-  parquet: "repeating-conic-gradient(#A8713F 0 25%,#C99A5E 0 50%) 0 0/28px 28px",
+  // The Garden's parquet, soft enough not to fight the lane.
+  parquet: "repeating-conic-gradient(#B9844E 0 25%,#C99A5E 0 50%) 0 0/40px 40px",
   herringbone:
     "linear-gradient(45deg,rgba(0,0,0,.14) 25%,transparent 25% 75%,rgba(0,0,0,.14) 75%) 0 0/22px 22px,linear-gradient(-45deg,rgba(255,255,255,.10) 25%,transparent 25% 75%,rgba(255,255,255,.10) 75%) 0 0/22px 22px,#8A8A8A",
   marble:

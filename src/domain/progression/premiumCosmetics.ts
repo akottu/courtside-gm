@@ -76,6 +76,7 @@ export const PREMIUM_SETS: Record<string, PremiumSet> = {
 
 /** The boards: woods and stains, and the specials' surfaces. */
 export type Floor =
+  | "gold"
   | "maple"
   | "blonde"
   | "walnut"
@@ -136,13 +137,16 @@ const [FIRST, SECOND, THIRD] = COINS.PREMIUM_TIERS;
 const PREMIUM = COINS.PREMIUM_PRICES[0];
 const W = "#FFFFFF";
 
-/** Each franchise's floor, with its own wood, lane, center mark and city band. */
+/**
+ * Each franchise's floor: its wood, a solid lane in its colors, its center mark, and its city on the
+ * band around the court. Kept simple on purpose; nothing busy.
+ */
 const TEAM_COURTS: Record<string, Omit<Court, "label" | "cost" | "team">> = {
   ATL: {
     floor: "blonde",
     paint: "#C8102E",
     trim: "#C1D32F",
-    paintStyle: "dots",
+    paintStyle: "solid",
     lines: W,
     center: "#C8102E",
     centerShape: "double",
@@ -159,7 +163,7 @@ const TEAM_COURTS: Record<string, Omit<Court, "label" | "cost" | "team">> = {
     apron: { color: "#007A33", text: "BOSTON" },
   },
   BKN: {
-    floor: "herringbone",
+    floor: "grey",
     paint: "#000000",
     trim: W,
     paintStyle: "solid",
@@ -172,7 +176,7 @@ const TEAM_COURTS: Record<string, Omit<Court, "label" | "cost" | "team">> = {
     floor: "maple",
     paint: "#00788C",
     trim: "#1D1160",
-    paintStyle: "honeycomb",
+    paintStyle: "solid",
     lines: W,
     center: "#1D1160",
     centerShape: "hex",
@@ -192,7 +196,7 @@ const TEAM_COURTS: Record<string, Omit<Court, "label" | "cost" | "team">> = {
     floor: "walnut",
     paint: "#860038",
     trim: "#041E42",
-    paintStyle: "gradient",
+    paintStyle: "solid",
     lines: "#FDBB30",
     center: "#860038",
     centerShape: "shield",
@@ -202,7 +206,7 @@ const TEAM_COURTS: Record<string, Omit<Court, "label" | "cost" | "team">> = {
     floor: "blonde",
     paint: "#00538C",
     trim: "#002B5E",
-    paintStyle: "gradient",
+    paintStyle: "solid",
     lines: W,
     center: "#B8C4CA",
     centerShape: "shield",
@@ -216,7 +220,7 @@ const TEAM_COURTS: Record<string, Omit<Court, "label" | "cost" | "team">> = {
     lines: W,
     center: "#0E2240",
     centerShape: "mountain",
-    apron: { color: "#0E2240", text: "MILE HIGH" },
+    apron: { color: "#0E2240", text: "DENVER" },
   },
   DET: {
     floor: "maple",
@@ -232,17 +236,17 @@ const TEAM_COURTS: Record<string, Omit<Court, "label" | "cost" | "team">> = {
     floor: "blonde",
     paint: "#1D428A",
     trim: "#FFC72C",
-    paintStyle: "dots",
+    paintStyle: "solid",
     lines: W,
     center: "#FFC72C",
     centerShape: "circle",
-    apron: { color: "#1D428A", text: "THE BAY" },
+    apron: { color: "#1D428A", text: "SAN FRANCISCO" },
   },
   HOU: {
     floor: "maple",
     paint: "#CE1141",
     trim: "#C4CED4",
-    paintStyle: "chevron",
+    paintStyle: "solid",
     lines: W,
     center: "#CE1141",
     centerShape: "flame",
@@ -252,7 +256,7 @@ const TEAM_COURTS: Record<string, Omit<Court, "label" | "cost" | "team">> = {
     floor: "maple",
     paint: "#002D62",
     trim: "#FDBB30",
-    paintStyle: "checker",
+    paintStyle: "solid",
     lines: W,
     center: "#FDBB30",
     centerShape: "circle",
@@ -266,7 +270,7 @@ const TEAM_COURTS: Record<string, Omit<Court, "label" | "cost" | "team">> = {
     lines: W,
     center: "#C8102E",
     centerShape: "ball",
-    apron: { color: "#1D428A", text: "LA" },
+    apron: { color: "#1D428A", text: "LOS ANGELES" },
   },
   LAL: {
     floor: "maple",
@@ -276,13 +280,13 @@ const TEAM_COURTS: Record<string, Omit<Court, "label" | "cost" | "team">> = {
     lines: W,
     center: "#552583",
     centerShape: "double",
-    apron: { color: "#552583", text: "SHOWTIME" },
+    apron: { color: "#552583", text: "LOS ANGELES" },
   },
   MEM: {
     floor: "walnut",
     paint: "#12173F",
     trim: "#5D76A9",
-    paintStyle: "gradient",
+    paintStyle: "solid",
     lines: "#5D76A9",
     center: "#12173F",
     centerShape: "diamond",
@@ -292,7 +296,7 @@ const TEAM_COURTS: Record<string, Omit<Court, "label" | "cost" | "team">> = {
     floor: "maple",
     paint: "#F9A1BC",
     trim: "#41B6E6",
-    paintStyle: "gradient",
+    paintStyle: "solid",
     lines: W,
     center: "#000000",
     centerShape: "sunburst",
@@ -312,21 +316,21 @@ const TEAM_COURTS: Record<string, Omit<Court, "label" | "cost" | "team">> = {
     floor: "maple",
     paint: "#0C2340",
     trim: "#78BE20",
-    paintStyle: "gradient",
+    paintStyle: "solid",
     lines: W,
     center: "#236192",
     centerShape: "star",
-    apron: { color: "#0C2340", text: "NORTH" },
+    apron: { color: "#0C2340", text: "MINNESOTA" },
   },
   NOP: {
     floor: "maple",
     paint: "#0C2340",
     trim: "#B4975A",
-    paintStyle: "dots",
+    paintStyle: "solid",
     lines: W,
     center: "#C8102E",
     centerShape: "ball",
-    apron: { color: "#B4975A", text: "NOLA" },
+    apron: { color: "#B4975A", text: "NEW ORLEANS" },
   },
   NYK: {
     floor: "blonde",
@@ -342,17 +346,17 @@ const TEAM_COURTS: Record<string, Omit<Court, "label" | "cost" | "team">> = {
     floor: "maple",
     paint: "#007AC1",
     trim: "#EF3B24",
-    paintStyle: "stripes",
+    paintStyle: "solid",
     lines: W,
     center: "#002D62",
     centerShape: "circle",
-    apron: { color: "#002D62", text: "OKC" },
+    apron: { color: "#002D62", text: "OKLAHOMA CITY" },
   },
   ORL: {
     floor: "maple",
     paint: "#0077C0",
     trim: "#000000",
-    paintStyle: "pinstripes",
+    paintStyle: "solid",
     lines: W,
     center: "#000000",
     centerShape: "star",
@@ -362,17 +366,17 @@ const TEAM_COURTS: Record<string, Omit<Court, "label" | "cost" | "team">> = {
     floor: "maple",
     paint: "#006BB6",
     trim: W,
-    paintStyle: "dots",
+    paintStyle: "solid",
     lines: W,
     center: "#ED174C",
     centerShape: "double",
-    apron: { color: "#ED174C", text: "PHILA" },
+    apron: { color: "#ED174C", text: "PHILADELPHIA" },
   },
   PHX: {
     floor: "maple",
     paint: "#1D1160",
     trim: "#E56020",
-    paintStyle: "gradient",
+    paintStyle: "solid",
     lines: W,
     center: "#E56020",
     centerShape: "sunburst",
@@ -382,11 +386,11 @@ const TEAM_COURTS: Record<string, Omit<Court, "label" | "cost" | "team">> = {
     floor: "maple",
     paint: "#000000",
     trim: "#E03A3E",
-    paintStyle: "rays",
+    paintStyle: "solid",
     lines: W,
     center: "#E03A3E",
     centerShape: "circle",
-    apron: { color: "#000000", text: "RIP CITY" },
+    apron: { color: "#000000", text: "PORTLAND" },
   },
   SAC: {
     floor: "maple",
@@ -412,17 +416,17 @@ const TEAM_COURTS: Record<string, Omit<Court, "label" | "cost" | "team">> = {
     floor: "maple",
     paint: "#CE1141",
     trim: "#000000",
-    paintStyle: "stripes",
+    paintStyle: "solid",
     lines: W,
     center: "#CE1141",
     centerShape: "claw",
-    apron: { color: "#000000", text: "THE NORTH" },
+    apron: { color: "#000000", text: "TORONTO" },
   },
   UTA: {
     floor: "blonde",
     paint: "#000000",
     trim: "#F9A01B",
-    paintStyle: "chevron",
+    paintStyle: "solid",
     lines: W,
     center: "#F9A01B",
     centerShape: "mountain",
@@ -432,11 +436,11 @@ const TEAM_COURTS: Record<string, Omit<Court, "label" | "cost" | "team">> = {
     floor: "maple",
     paint: "#002B5C",
     trim: "#E31837",
-    paintStyle: "stripes",
+    paintStyle: "solid",
     lines: W,
     center: "#E31837",
     centerShape: "star",
-    apron: { color: "#002B5C", text: "DC" },
+    apron: { color: "#002B5C", text: "WASHINGTON" },
   },
 };
 
@@ -455,6 +459,8 @@ export const COURTS: Record<string, Court> = {
         lines: W,
         center: k.lane ?? k.base,
         centerShape: "circle",
+        // A blank band around the floor in the kit's color.
+        apron: { color: k.lane ?? k.base, text: "" },
       } satisfies Court,
     ]),
   ),
@@ -495,6 +501,42 @@ export const COURTS: Record<string, Court> = {
     center: "#701A75",
     centerShape: "hex",
     glow: true,
+  },
+  gold: {
+    label: "Gold Rush",
+    cost: PREMIUM,
+    floor: "gold",
+    paint: "#1C1917",
+    trim: "#FDE68A",
+    paintStyle: "solid",
+    lines: "#FFF7D6",
+    center: "#1C1917",
+    centerShape: "crown",
+    apron: { color: "#1C1917", text: "GOLD RUSH" },
+  },
+  "all-star": {
+    label: "All-Star",
+    cost: SECOND,
+    floor: "maple",
+    paint: "#1D428A",
+    trim: "#C8102E",
+    paintStyle: "solid",
+    lines: W,
+    center: "#C8102E",
+    centerShape: "star",
+    apron: { color: "#0B1B3F", text: "ALL-STAR" },
+  },
+  rucker: {
+    label: "Rucker Park",
+    cost: SECOND,
+    floor: "asphalt",
+    paint: "#15803D",
+    trim: "#FACC15",
+    paintStyle: "solid",
+    lines: "#F5F5F5",
+    center: "#15803D",
+    centerShape: "circle",
+    apron: { color: "#14532D", text: "HARLEM" },
   },
   finals: {
     label: "The Finals",
@@ -650,8 +692,8 @@ export const HEADERS: Record<string, Header> = {
 // Buying
 // ---------------------------------------------------------------------------
 
-/** Courts for an event or earned in play (Team USA, the Finals, the streak and Daily Draft courts): Specials, not Premium. */
-const SPECIAL_COURTS = new Set(["usa", "finals"]);
+/** Courts for an event, a famous place or earned in play (Team USA, the Finals, All-Star, Rucker Park, the streak and Daily Draft courts): Special, not Premium. */
+const SPECIAL_COURTS = new Set(["usa", "finals", "all-star", "rucker"]);
 
 /**
  * The locker's Premium items, on their own price ladder (COINS.PREMIUM_PRICES): the ring and name color

@@ -3,7 +3,7 @@ import CourtLines from "./CourtLines";
 import { COURTS, type Court, type Floor } from "@/domain/progression/premiumCosmetics";
 import { splitTier } from "@/domain/progression/cosmeticTiers";
 
-const LIGHT_FLOORS: ReadonlySet<Floor> = new Set<Floor>(["marble", "cream", "blonde", "grey"]);
+const LIGHT_FLOORS: ReadonlySet<Floor> = new Set<Floor>(["marble", "cream", "blonde", "grey", "gold"]);
 
 /**
  * A GM's court (src/domain/progression/premiumCosmetics) drawn behind what's

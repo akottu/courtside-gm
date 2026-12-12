@@ -197,3 +197,19 @@ test("in Colors the solids and the gradients each fill whole rows (names in 2s a
     assert.equal(count("ring", RINGS, gradient) % 8, 0, `rings, gradient ${gradient}`);
   }
 });
+
+test("the new courts: All-Star and Rucker Park are Special, Gold Rush is Premium; a default court has a blank band", () => {
+  assert.deepEqual(
+    [itemCategory("court", "all-star"), itemCategory("court", "rucker"), itemCategory("court", "gold")],
+    ["special", "special", "premium"],
+  );
+  assert.deepEqual(COURTS["kit-fog"].apron, { color: COURTS["kit-fog"].paint, text: "" });
+});
+
+test("every team court has a solid lane and its city on the band", () => {
+  for (const c of Object.values(COURTS).filter((c) => c.team)) {
+    assert.equal(c.paintStyle, "solid", c.label);
+    assert.ok(c.apron && /^[A-Z. ]+$/.test(c.apron.text), `${c.label}: ${c.apron?.text}`);
+  }
+  assert.equal(COURTS.LAL.apron?.text, "LOS ANGELES");
+});
