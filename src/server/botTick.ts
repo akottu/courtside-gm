@@ -377,7 +377,7 @@ export async function runBotTick(
   }
 
   // 8e. The daily rounds: each online bot plays today's Daily Draft, this
-  //     week's Weekly Challenge and the three daily puzzles once, at its own
+  //     week's Weekly Challenge once (not the daily puzzles: those boards are people only), at its own
   //     time of day (between BOT_DAILIES_FROM and BOT_DAILIES_TO Eastern), so
   //     the boards fill through the day rather than at the nightly backfill.
   if (opts.schedule) {
