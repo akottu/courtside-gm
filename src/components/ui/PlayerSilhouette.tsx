@@ -1,4 +1,5 @@
 import { JERSEY_PATH, jerseyColors } from "@/domain/players/jerseyColors";
+import { jerseyArt } from "@/domain/players/jerseyDesigns";
 
 interface PlayerSilhouetteProps {
   teams: string[] | undefined;
@@ -34,10 +35,13 @@ const FOIL_STOPS: Record<"shine" | "holo", [string, string, number][]> = {
  * to 96px on the draft card.
  */
 export default function PlayerSilhouette({ teams, number, name, className = "", foil }: PlayerSilhouetteProps) {
-  const { body, trim, number: numberColor, inner } = jerseyColors(teams, name);
+  const { body, trim, number: numberColor, inner, detail, numberOutline } = jerseyColors(teams, name);
+  const art = jerseyArt(detail);
   const label = number === undefined ? "" : String(number);
-  // Ids for the foil's clip and gradient: the same jersey and foil always draw the same defs.
-  const foilId = foil && `foil-${foil}-${label}-${(teams?.[0] ?? "").replace(/[^A-Za-z0-9]/g, "")}`;
+  const team = (teams?.[0] ?? "").replace(/[^A-Za-z0-9]/g, "");
+  // Ids for the clips and gradients: the same jersey always draws the same defs.
+  const foilId = foil && `foil-${foil}-${label}-${team}`;
+  const artId = (art.shapes.length > 0 || art.fade) && `jersey-${team}`;
 
   return (
     <div className={`relative shrink-0 overflow-hidden rounded-full border border-white/10 bg-background ${className}`}>
@@ -47,6 +51,19 @@ export default function PlayerSilhouette({ teams, number, name, className = "", 
         role="img"
         aria-label={name ? `${name}${number === undefined ? "" : `, number ${number}`}` : "Player"}
       >
+        {artId && (
+          <defs>
+            <clipPath id={`${artId}-clip`}>
+              <path d={JERSEY_PATH} />
+            </clipPath>
+            {art.fade && (
+              <linearGradient id={`${artId}-fade`} x1="0" y1="0" x2="0" y2="1">
+                <stop offset={art.fade.start} stopColor={art.fade.from} />
+                <stop offset={art.fade.end} stopColor={art.fade.to} />
+              </linearGradient>
+            )}
+          </defs>
+        )}
         {foilId && (
           <defs>
             <clipPath id={`${foilId}-clip`}>
@@ -60,10 +77,28 @@ export default function PlayerSilhouette({ teams, number, name, className = "", 
           </defs>
         )}
         <g transform="translate(50 52) scale(0.82) translate(-50 -50)">
-          <path d={JERSEY_PATH} fill={body} stroke={trim} strokeWidth={inner ? "5" : "3.5"} strokeLinejoin="round" />
+          <path d={JERSEY_PATH} fill={body} />
+          {artId && (
+            <g clipPath={`url(#${artId}-clip)`}>
+              {art.fade && <rect width="100" height="100" fill={`url(#${artId}-fade)`} />}
+              {art.shapes.map((s, i) => (
+                <path
+                  key={i}
+                  d={s.d}
+                  fill={s.fill ?? "none"}
+                  stroke={s.stroke}
+                  strokeWidth={s.strokeWidth}
+                  opacity={s.opacity}
+                />
+              ))}
+            </g>
+          )}
+          <path d={JERSEY_PATH} fill="none" stroke={trim} strokeWidth={inner ? "5" : "3.5"} strokeLinejoin="round" />
           {inner && <path d={JERSEY_PATH} fill="none" stroke={inner} strokeWidth="1.8" strokeLinejoin="round" />}
-          {/* Side panel stripes */}
-          <path d="M24 46 L24 86 M76 46 L76 86" stroke={inner ?? trim} strokeWidth="2" opacity="0.6" />
+          {/* Side panel stripes, on jerseys without a detail of their own */}
+          {art.sideLines && (
+            <path d="M24 46 L24 86 M76 46 L76 86" stroke={inner ?? trim} strokeWidth="2" opacity="0.6" />
+          )}
           {label && (
             <text
               x="50"
@@ -73,6 +108,10 @@ export default function PlayerSilhouette({ teams, number, name, className = "", 
               fontSize={label.length > 1 ? 30 : 34}
               fontWeight="900"
               fill={numberColor}
+              stroke={numberOutline}
+              strokeWidth={numberOutline ? 5 : undefined}
+              strokeLinejoin="round"
+              paintOrder="stroke"
               style={{ fontFamily: "var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif" }}
             >
               {label}

@@ -1,4 +1,4 @@
-import { jerseyColors } from "@/domain/players/jerseyColors";
+import { teamPalette } from "@/domain/players/jerseyColors";
 import { COINS } from "./coins";
 import { FRANCHISES } from "./franchises";
 import { parseTierItem, tierNeeds, tierPrice, type Tier } from "./cosmeticTiers";
@@ -573,7 +573,7 @@ export interface Header {
 }
 
 function teamBanner(team: string): string {
-  const { body, trim, inner } = jerseyColors([team]);
+  const { body, trim, inner } = teamPalette(team);
   return `linear-gradient(115deg,${body} 0%,${body} 58%,${trim} 58%,${trim} 66%,${inner ?? trim} 66%,${inner ?? trim} 72%,${body} 72%)`;
 }
 

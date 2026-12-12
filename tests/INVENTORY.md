@@ -6,7 +6,7 @@ Every action a player or the server can take, read from the code, and the tests 
 - **Tests** (generated): the test files that import the rule, reach the route and name the op, visit the page, or name the database function or table. Guard tests (`api/guards/`) cover every route's refusal of callers without credentials.
 - **Happy / Sad / Invalid** (written by people): `yes` when a test in the Tests column checks that path, `missing`, or `n/a: <reason>` when the path can't happen. **Notes** (written by people): anything a reader needs, e.g. “only reached through X”.
 
-**942 actions: 920 have all three paths, 22 are missing at least one, 0 are unreviewed.**
+**944 actions: 922 have all three paths, 22 are missing at least one, 0 are unreviewed.**
 
 ## API /api/account/admin
 
@@ -740,7 +740,9 @@ Every action a player or the server can take, read from the code, and the tests 
 | `players/jerseyCatalog.ts isTeam` | [unit/players/jerseyCatalog.test.ts](unit/players/jerseyCatalog.test.ts) | yes | yes | yes |  |
 | `players/jerseyCatalog.ts jerseyCatalog` | [unit/players/jerseyCatalog.test.ts](unit/players/jerseyCatalog.test.ts) | yes | yes | yes |  |
 | `players/jerseyCatalog.ts jerseyPlayers` | [unit/players/jerseyCatalog.test.ts](unit/players/jerseyCatalog.test.ts) | yes | yes | n/a: takes typed pool entries, built from the pool files |  |
-| `players/jerseyColors.ts jerseyColors` | [unit/players/jerseyColors.test.ts](unit/players/jerseyColors.test.ts) | yes | yes | yes | unit/players/jerseyColors.test.ts. The rule's near-black trim (#111111, for a light jersey) is untested: no untuned team in TEAM_COLORS has a light enough main color. |
+| `players/jerseyColors.ts jerseyColors` | [unit/players/jerseyColors.test.ts](unit/players/jerseyColors.test.ts), [unit/players/jerseyDesigns.test.ts](unit/players/jerseyDesigns.test.ts) | yes | yes | yes | unit/players/jerseyColors.test.ts. The rule's near-black trim (#111111, for a light jersey) is untested: no untuned team in TEAM_COLORS has a light enough main color. |
+| `players/jerseyColors.ts teamPalette` | [unit/players/jerseyDesigns.test.ts](unit/players/jerseyDesigns.test.ts) | yes | yes | n/a: takes a team name; unknown names fall back to the rule like jerseyColors |  |
+| `players/jerseyDesigns.ts jerseyArt` | [unit/players/jerseyDesigns.test.ts](unit/players/jerseyDesigns.test.ts) | yes | yes | yes |  |
 | `players/poolCeiling.ts ceilingOf` | [unit/players/poolCeiling.test.ts](unit/players/poolCeiling.test.ts), [unit/progression/bestLineups.test.ts](unit/progression/bestLineups.test.ts) | yes | yes | n/a: a missing pool id is the sad path | poolCeiling.test.ts: a built pool's top 3 and top 5; sad: a pool that's gone or none |
 | `players/poolCeiling.ts poolCeiling` | [unit/players/poolCeiling.test.ts](unit/players/poolCeiling.test.ts) | yes | yes | yes | poolCeiling.test.ts: top 5 and top 3; each player once at his best; sad: fewer players than starters; invalid: empty pool |
 | `players/poolCodec.ts decodeEntry` | [unit/players/decodeEntry.test.ts](unit/players/decodeEntry.test.ts), [unit/players/decodePool.test.ts](unit/players/decodePool.test.ts) | yes | yes | n/a: input is generated data | unit/players/decodeEntry.test.ts with hand-made compact data. Sad = a field the entry lacks stays absent. |
