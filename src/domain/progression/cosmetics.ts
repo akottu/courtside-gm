@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import { jerseyAvatarPlayer, NO_AVATAR } from "@/domain/players/jerseyAvatar";
-import { jerseyColors } from "@/domain/players/jerseyColors";
+import { teamPalette } from "@/domain/players/jerseyColors";
 import { COURTS, HEADERS, PREMIUM_SETS, type Tier } from "./premiumCosmetics";
 import { NAME_EFFECTS, tierEffects, withTier } from "./cosmeticTiers";
 
@@ -182,7 +182,7 @@ function readable(hex: string, bg = "#0A0A0A"): string {
 }
 
 function teamGradient(team: string): string {
-  const { body, trim, inner } = jerseyColors([team]);
+  const { body, trim, inner } = teamPalette(team);
   const stops = [body, trim, inner ?? trim].map((c) => readable(c));
   return `linear-gradient(90deg,${stops[0]} 0%,${stops[0]} 30%,${stops[1]} 60%,${stops[2]} 100%)`;
 }

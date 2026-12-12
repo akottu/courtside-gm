@@ -4,7 +4,8 @@ import "server-only";
 import { ImageResponse } from "next/og";
 import playersData from "@/content/players.json";
 import { asInPool, CATEGORIES } from "@/domain/players/categories";
-import { JERSEY_PATH, jerseyColors } from "@/domain/players/jerseyColors";
+import { JERSEY_PATH, jerseyColors, type JerseyLook } from "@/domain/players/jerseyColors";
+import { jerseyArt } from "@/domain/players/jerseyDesigns";
 import type { Player } from "@/domain/types";
 import { jerseyNumber } from "@/domain/types";
 
@@ -90,19 +91,45 @@ function Jersey({
   mystery?: boolean;
   shadow?: boolean;
 }) {
-  const {
-    body,
-    trim,
-    number: numberColor,
-    inner,
-  } = mystery ? { body: "#262626", trim: "#737373", number: "#737373", inner: undefined } : jerseyColors(teams, name);
+  const look: JerseyLook = mystery
+    ? { body: "#262626", trim: "#737373", number: "#737373" }
+    : jerseyColors(teams, name);
+  const { body, trim, number: numberColor, inner, numberOutline } = look;
+  const art = jerseyArt(look.detail);
+  const artId = `share-${(teams?.[0] ?? "").replace(/[^A-Za-z0-9]/g, "")}`;
+  const o = numberOutline;
   return (
     <div style={{ display: "flex", position: "relative", width: size, height: size }}>
       <svg width={size} height={size} viewBox="0 0 100 100" style={{ position: "absolute", top: 0, left: 0 }}>
         {shadow && <path d={JERSEY_PATH} fill="#000" opacity={0.55} transform="translate(3 5)" />}
-        <path d={JERSEY_PATH} fill={body} stroke={trim} strokeWidth={inner ? 5 : 3.5} strokeLinejoin="round" />
+        <defs>
+          <clipPath id={`${artId}-clip`}>
+            <path d={JERSEY_PATH} />
+          </clipPath>
+          {art.fade && (
+            <linearGradient id={`${artId}-fade`} x1="0" y1="0" x2="0" y2="1">
+              <stop offset={art.fade.start} stopColor={art.fade.from} />
+              <stop offset={art.fade.end} stopColor={art.fade.to} />
+            </linearGradient>
+          )}
+        </defs>
+        <path d={JERSEY_PATH} fill={body} />
+        <g clipPath={`url(#${artId}-clip)`}>
+          {art.fade && <rect width={100} height={100} fill={`url(#${artId}-fade)`} />}
+          {art.shapes.map((s, i) => (
+            <path
+              key={i}
+              d={s.d}
+              fill={s.fill ?? "none"}
+              stroke={s.stroke}
+              strokeWidth={s.strokeWidth}
+              opacity={s.opacity}
+            />
+          ))}
+        </g>
+        <path d={JERSEY_PATH} fill="none" stroke={trim} strokeWidth={inner ? 5 : 3.5} strokeLinejoin="round" />
         {inner && <path d={JERSEY_PATH} fill="none" stroke={inner} strokeWidth={1.8} strokeLinejoin="round" />}
-        <path d="M24 46 L24 86 M76 46 L76 86" stroke={inner ?? trim} strokeWidth={2} opacity={0.6} />
+        {art.sideLines && <path d="M24 46 L24 86 M76 46 L76 86" stroke={inner ?? trim} strokeWidth={2} opacity={0.6} />}
       </svg>
       <div
         style={{
@@ -116,6 +143,10 @@ function Jersey({
           fontWeight: 900,
           color: numberColor,
           lineHeight: 1,
+          // Outlined where the jersey's detail runs behind the number.
+          ...(o
+            ? { textShadow: `2px 0 ${o}, -2px 0 ${o}, 0 2px ${o}, 0 -2px ${o}, 2px 2px ${o}, -2px -2px ${o}` }
+            : {}),
         }}
       >
         {number}
