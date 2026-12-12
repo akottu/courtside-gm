@@ -8,7 +8,7 @@ import { card, PageHeader, PageMain, SectionLabel } from "@/components/ui";
 import { useAuth } from "@/hooks/AuthContext";
 import { useMyStyle } from "@/hooks/AchievementsContext";
 import { courtInitials } from "@/components/ui/CourtFloor";
-import { wornCourt } from "@/domain/progression/cosmetics";
+import { parseStyle, wornCourt } from "@/domain/progression/cosmetics";
 import {
   BOARD_SIZE,
   DAILY_MONEY,
@@ -366,7 +366,13 @@ export default function FranchisePage() {
                       {t.roster.length === 0 && !t.coach ? (
                         <p className="text-xs text-neutral-500">No signings yet.</p>
                       ) : (
-                        <FranchiseRoster players={t.roster.map(asPlayer)} paid={t.roster} coach={t.coach} />
+                        <FranchiseRoster
+                          players={t.roster.map(asPlayer)}
+                          paid={t.roster}
+                          coach={t.coach}
+                          court={wornCourt(parseStyle(t.avatar))}
+                          initials={courtInitials(t.name)}
+                        />
                       )}
                     </div>
                   )}
