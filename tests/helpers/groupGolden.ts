@@ -58,11 +58,13 @@ export const groupDrafts: Golden<Job> = {
 // with the old luckyStrengths the old digests come back. All drafts: 5a161937…50cf8ac3.
 // Dec 12 2026: Michael Jordan's 1992 and 1996 seasons rated 99 (were 98), a pool-data
 // change only; part 2 changes. All drafts: 071f5af3…1aad68f3.
+// Dec 12 2026: five more 99s (Shaq 2000, Bird 1986, LeBron 2016, Wilt 1967, Hakeem 1994;
+// were 97 or 98), pool data only; all four parts change. All drafts: 35298646…31df5e30.
 export const GROUP_DRAFT_DIGESTS = [
-  "53e8db601eaa0ca9e1f63edfb166f8677c289212bf2e8276338f4279da268d40",
-  "d18398ca895c10140ce531bbf667637c9059d07c719ad3692d1fc11fefcb150a",
-  "090d5ec54d103a8ac448749e52803518184a756e8e4c7e9e0b0ec8968e47204e",
-  "ffc45406e8a01056ae94267dd550311661a2d548cf6d80dd32b3c1038c001e8e",
+  "8e9b85b060d911b2371c40a301e564442f1b06e3108c6606bdc1f03ae5b166cd",
+  "08bda5f769696af44a84fe670afa0a7ba43618944f78d4ffb7a036dcb969ee75",
+  "c28e1875e6688e49473f67e5a051b5a7561839a6f64452a81c3a01d99d466e87",
+  "b498b4a957f38237636131868a2760706f46d7159b3851a39f65d87eda86376a",
 ];
 
 if (require.main === module) goldenMain(groupDrafts, "group drafts");

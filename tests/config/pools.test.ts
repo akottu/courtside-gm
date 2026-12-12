@@ -61,3 +61,15 @@ test("config: every pool id has a declared name in CATEGORIES, THEMES or POOL_DI
     assert.ok(declared, `${id} has no declared name`);
   }
 });
+
+test("config: a 99 is the best season of its year, so no season has two players rated 99", () => {
+  const byYear = new Map<number, Set<string>>();
+  for (const id of allPoolIds()) {
+    for (const p of getPool(id)) {
+      if (p.rating !== 99 || p.season === undefined) continue;
+      byYear.set(p.season, (byYear.get(p.season) ?? new Set()).add(p.name));
+    }
+  }
+  assert.ok(byYear.size > 0, "pools have 99s");
+  byYear.forEach((names, season) => assert.equal(names.size, 1, `${season}: ${Array.from(names).join(", ")}`));
+});
