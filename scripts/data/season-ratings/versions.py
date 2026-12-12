@@ -202,7 +202,13 @@ def era_discount(season):
 RATING_OVERRIDES = {
     ("jordami01", 1992): 99,  # MVP, Finals MVP, scoring title: with 1991 and 1996, Jordan's three 99s
     ("jordami01", 1996): 99,  # 72-10, MVP, Finals MVP, scoring title
+    ("oneilsh01", 2000): 99,  # MVP one vote short of unanimous, Finals MVP, scoring title
+    ("birdla01", 1986): 99,  # third straight MVP, Finals MVP, 67-15 and 40-1 at home
+    ("jamesle01", 2016): 99,  # Finals MVP from 3-1 down against 73 wins; the season's only 99
+    ("chambwi01", 1967): 99,  # MVP, 68-13 champions that ended Boston's run
+    ("olajuha01", 1994): 99,  # MVP, Defensive Player of the Year and Finals MVP in one season
 }
+# A 99 is the best season of its year: no two in the same season (tests/config/pools.test.ts).
 
 
 def season_rating(r):
