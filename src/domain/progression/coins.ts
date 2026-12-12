@@ -66,7 +66,8 @@ export const COINS = {
   JERSEY_COST: 150, // A Platinum jersey (JERSEY_COSTS)
   /** A jersey's tier I by its group in the locker (its best season's rating tier): every jersey in a group costs the same. */
   JERSEY_COSTS: { platinum: 150, diamond: 400, galaxy: 1000 } as const,
-  /** Most coins one player can earn per Eastern day from games, missions and streaks (hourly standings pay aside). */
+  /** Most coins one player can earn per Eastern day from games, missions and streaks (hourly standings pay and
+   *  board prizes aside: PRIZE_SOURCES). */
   DAILY_CAP: 10000,
   /** The three price levels of courts and headers (src/domain/progression/premiumCosmetics): team ones at
    *  the first, specials at the second and third. */
@@ -82,32 +83,36 @@ export const COINS = {
 
   // Daily draft leaderboard (top 5 by power, wins only)
   // Big incentive to play dailies and compete for the top spot
-  DAILY_1ST: 500,
-  DAILY_2ND: 250,
-  DAILY_3RD: 100,
-  DAILY_4TH: 50,
-  DAILY_5TH: 25,
+  DAILY_1ST: 1000,
+  DAILY_2ND: 500,
+  DAILY_3RD: 200,
+  DAILY_4TH: 100,
+  DAILY_5TH: 50,
 
   // Weekly challenge leaderboard (top 5 by power, wins only)
-  CHALLENGE_1ST: 1000,
-  CHALLENGE_2ND: 500,
-  CHALLENGE_3RD: 300,
-  CHALLENGE_4TH: 150,
-  CHALLENGE_5TH: 75,
+  CHALLENGE_1ST: 10000,
+  CHALLENGE_2ND: 5000,
+  CHALLENGE_3RD: 3000,
+  CHALLENGE_4TH: 1500,
+  CHALLENGE_5TH: 750,
 
   // Mode of the Week leaderboard (one ranked try each: wins, then margin, then power)
-  MODE_WEEK_1ST: 1000,
-  MODE_WEEK_2ND: 500,
-  MODE_WEEK_3RD: 300,
-  MODE_WEEK_4TH: 150,
-  MODE_WEEK_5TH: 75,
+  MODE_WEEK_1ST: 10000,
+  MODE_WEEK_2ND: 5000,
+  MODE_WEEK_3RD: 3000,
+  MODE_WEEK_4TH: 1500,
+  MODE_WEEK_5TH: 750,
 
   // Franchise of the Month playoffs (the top 8 teams by score)
-  FRANCHISE_CHAMPION: 3000,
-  FRANCHISE_FINALIST: 1500,
-  FRANCHISE_SEMIFINAL: 750,
-  FRANCHISE_QUARTERFINAL: 300,
+  FRANCHISE_CHAMPION: 50000,
+  FRANCHISE_FINALIST: 25000,
+  FRANCHISE_SEMIFINAL: 12500,
+  FRANCHISE_QUARTERFINAL: 5000,
 } as const;
+
+/** The ledger sources of board prizes (Daily Draft, Weekly Challenge, Mode of the Week, Franchise playoffs):
+ *  not held to the daily cap, and not counted toward it. */
+export const PRIZE_SOURCES = ["daily_place", "weekly_place", "mode_week_place", "franchise"] as const;
 
 /** What the Daily Draft board pays, 1st to 5th (the day after). */
 export const DAILY_PRIZES = [COINS.DAILY_1ST, COINS.DAILY_2ND, COINS.DAILY_3RD, COINS.DAILY_4TH, COINS.DAILY_5TH];

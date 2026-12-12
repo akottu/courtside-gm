@@ -3,18 +3,17 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { planBackpay, type BackpayGame, type LedgerRow } from "@/domain/pvp/botBackpay";
 import { BOTS, BOT_IDS } from "@/domain/pvp/bots";
 import { franchisePrize } from "@/domain/modes/franchise";
-import { RATING_PAY_SOURCE } from "@/domain/progression/ratingPay";
 import { currentChallenge, previousChallenge } from "@/domain/progression/weeklyChallenge";
 import { easternMidnight } from "@/data/homeLoaders";
 import { payDailyBoard, payWeeklyBoard } from "./leaderboardPayouts";
 import { finishedMonths, monthResult } from "./franchiseServer";
 import { DAILY_COIN_CAP } from "./rewards";
+import { UNCAPPED_SOURCES } from "./coinLedger";
 
 /** Recorded in one_time_updates once every part has run. */
 export const BOT_BACKPAY_ID = "2026-12-02-bot-backpay";
 
 /** Sources that were always paid outside the daily cap. */
-const UNCAPPED = [RATING_PAY_SOURCE, "daily_place", "weekly_place", "franchise"];
 
 /**
  * Pays the AI GMs what people would have been paid for everything they did
@@ -44,7 +43,12 @@ export async function backpayBots(db: SupabaseClient, deadline: number): Promise
       db.from("coin_awards").select("source, ref, amount, day").eq("user_id", bot.id).limit(50_000),
     ]);
     if (error || ledgerError) throw new Error(`backpay ${bot.name}: ${(error ?? ledgerError)!.message}`);
-    const owed = planBackpay((games ?? []) as BackpayGame[], (ledger ?? []) as LedgerRow[], DAILY_COIN_CAP, UNCAPPED);
+    const owed = planBackpay(
+      (games ?? []) as BackpayGame[],
+      (ledger ?? []) as LedgerRow[],
+      DAILY_COIN_CAP,
+      UNCAPPED_SOURCES,
+    );
     if (owed.length === 0) continue;
     const { data: inserted, error: insertError } = await db
       .from("coin_awards")
