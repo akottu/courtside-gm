@@ -34,6 +34,7 @@ export async function privilegeByRole(
 /** Profile columns the tests set directly (as the database owner, so they persist for the file). */
 export type ProfileFields = Partial<{
   display_name: string;
+  avatar_url: string | null;
   username: string | null;
   coins: number;
   purchased_pools: string[];

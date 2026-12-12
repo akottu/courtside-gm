@@ -58,8 +58,14 @@ export default function LockerSlots({
                 </span>
               </span>
             </button>
-            {item && (
-              <LockerTierChips item={item} owned={owned} coins={coins} busy={busy} onBuy={onBuy} onWear={onWear} />
+            {item?.default ? (
+              <span className="shrink-0 rounded-md bg-neutral-900 px-2 py-1 text-2xs font-bold text-neutral-500">
+                Default
+              </span>
+            ) : (
+              item && (
+                <LockerTierChips item={item} owned={owned} coins={coins} busy={busy} onBuy={onBuy} onWear={onWear} />
+              )
             )}
           </div>
         );

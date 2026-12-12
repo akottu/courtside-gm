@@ -9,16 +9,19 @@ import { ACHIEVEMENTS } from "@/domain/progression/achievements";
 import { useAchievements } from "@/hooks/AchievementsContext";
 import { useAuth } from "@/hooks/AuthContext";
 import { useCoins } from "@/hooks/useCoins";
-import {
-  buildStyle,
-  nameStyle,
-  NAME_COLORS,
-  NO_AVATAR,
-  RINGS,
-  type ProfileStyle,
-} from "@/domain/progression/cosmetics";
+import { buildStyle, nameStyle, NAME_COLORS, RINGS, type ProfileStyle } from "@/domain/progression/cosmetics";
 import { JERSEY_MIN_RATING } from "@/domain/players/jerseyCatalog";
-import { emptyJerseyHooks } from "@/domain/progression/lockerSlots";
+import {
+  CATEGORY_LABELS,
+  emptyHooks,
+  itemCategory,
+  SLOT_CATEGORIES,
+  wornItems,
+  type LockerCategory,
+} from "@/domain/progression/lockerSlots";
+import { isKitKey, KITS, pinnyAvatar } from "@/domain/progression/practiceKits";
+import PracticePinny from "@/components/ui/PracticePinny";
+import type { Slot } from "@/domain/progression/cosmeticTiers";
 import { AVATAR_JERSEYS, jerseyAvatarPlayer, jerseyAvatarValue, jerseyKey } from "@/domain/players/jerseyAvatar";
 import { COINS } from "@/domain/progression/coins";
 import { supabase } from "@/data/supabase";
@@ -29,7 +32,18 @@ import HeaderShop from "./HeaderShop";
 import LockerSlots from "./LockerSlots";
 import { bestTier } from "@/domain/progression/cosmeticTiers";
 
-type Tab = "picture" | "color" | "ring" | "court" | "header" | "title";
+type Tab = Slot | "title";
+
+/** Blank tiles that top up a grid's last row. */
+function Hooks({ count }: { count: number }) {
+  return (
+    <>
+      {Array.from({ length: count }, (_, i) => (
+        <div key={`hook-${i}`} aria-hidden className="rounded-xl border border-dashed border-neutral-900" />
+      ))}
+    </>
+  );
+}
 
 /** The locker: jerseys, name colors, rings and titles earned through achievements, and premium rings,
  *  name colors, courts and headers bought outright. */
@@ -39,12 +53,13 @@ interface AvatarPickerProps {
 }
 
 export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps = {}) {
-  const { user, displayName, providerAvatarUrl } = useAuth();
+  const { user, displayName } = useAuth();
   const { unlocked, rewards, style, equip } = useAchievements();
   const { coins, purchasedCosmetics, refresh: refreshCoins } = useCoins();
   const [open, setOpen] = useState(alwaysOpen);
   const [buying, setBuying] = useState(false);
-  const [tab, setTab] = useState<Tab>("picture");
+  const [tab, setTabState] = useState<Tab>("jersey");
+  const [category, setCategory] = useState<LockerCategory>("default");
   const [query, setQuery] = useState("");
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -82,6 +97,13 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
   }, [query, rewards.jerseys]);
 
   if (!user) return null;
+  /** Open a slot's tab at the category of what's worn in it. */
+  const setTab = (t: Tab) => {
+    setTabState(t);
+    if (t === "title") return;
+    const worn = wornItems(style)[t];
+    setCategory(worn ? itemCategory(t, worn.key) : "default");
+  };
   const current = jerseyAvatarPlayer(style.avatar);
   const currentKey = jerseyKey(style.avatar);
 
@@ -129,6 +151,8 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
           : "border-neutral-800 bg-neutral-900/60 hover:border-neutral-600"
     }`;
   const preview = (patch: Partial<ProfileStyle>) => buildStyle({ ...style, ...patch });
+  const colorItems = Object.entries(NAME_COLORS).filter(([id]) => itemCategory("color", id) === category);
+  const ringItems = Object.entries(RINGS).filter(([id]) => itemCategory("ring", id) === category);
   const titles = ACHIEVEMENTS.filter((a) => unlocked?.has(a.id));
 
   return (
@@ -158,7 +182,7 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
         owned={purchasedCosmetics}
         coins={coins}
         busy={saving || buying}
-        onPick={(slot) => setTab(slot === "jersey" ? "picture" : slot)}
+        onPick={(slot) => setTab(slot)}
         onBuy={(item, patch) => void buyAndWear(item, patch)}
         onWear={(patch) => void wear(patch)}
       />
@@ -166,7 +190,7 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
       <div className="mt-3 flex flex-wrap gap-1 text-xs font-semibold">
         {(
           [
-            ["picture", "Jersey"],
+            ["jersey", "Jersey"],
             ["color", "Name"],
             ["ring", "Ring"],
             ["court", "Court"],
@@ -182,31 +206,47 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
           </button>
         ))}
       </div>
+      {tab !== "title" && (
+        <div className="mt-2 flex flex-wrap gap-1" role="group" aria-label="Categories">
+          {SLOT_CATEGORIES[tab].map((c) => (
+            <button
+              key={c}
+              onClick={() => setCategory(c)}
+              aria-pressed={category === c}
+              className={`rounded-full border px-2.5 py-1 text-2xs font-semibold ${category === c ? "border-brand-500 bg-brand-500/10 text-brand-300" : "border-neutral-800 text-neutral-400 hover:border-neutral-600"}`}
+            >
+              {CATEGORY_LABELS[c]}
+            </button>
+          ))}
+        </div>
+      )}
       {error && <p className="mt-2 text-xs text-red-400">{error}</p>}
       {unlocked === null && <p className="mt-3 text-xs text-neutral-600">Checking your games&hellip;</p>}
 
-      {tab === "picture" && (
+      {tab === "jersey" && category === "default" && (
         <>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {providerAvatarUrl && (
-              <button
-                className={`${tile(style.avatar === providerAvatarUrl)} flex-row px-3`}
-                disabled={saving}
-                onClick={() => void wear({ avatar: providerAvatarUrl })}
-              >
-                <Avatar name={displayName} url={providerAvatarUrl} size={24} />
-                <span className="text-xs text-neutral-300">My photo</span>
-              </button>
-            )}
-            <button
-              className={`${tile(style.avatar === NO_AVATAR)} flex-row px-3`}
-              disabled={saving}
-              onClick={() => void wear({ avatar: NO_AVATAR })}
-            >
-              <Avatar name={displayName} url={NO_AVATAR} size={24} />
-              <span className="text-xs text-neutral-300">Initials</span>
-            </button>
+          <p className="mt-3 text-2xs text-neutral-500">Practice jerseys: everyone&rsquo;s, from the start.</p>
+          <div className="mt-2 grid grid-cols-4 gap-2 sm:grid-cols-8">
+            {KITS.map((k) => {
+              const avatar = pinnyAvatar(k.id);
+              return (
+                <button
+                  key={k.id}
+                  className={tile(style.avatar === avatar)}
+                  disabled={saving}
+                  onClick={() => void wear({ avatar, avatarTier: undefined })}
+                >
+                  <PracticePinny kit={k} className="h-12 w-12" />
+                  <span className="w-full truncate text-center text-3xs text-neutral-400">{k.label}</span>
+                </button>
+              );
+            })}
+            <Hooks count={emptyHooks("jersey", KITS.length)} />
           </div>
+        </>
+      )}
+      {tab === "jersey" && category === "players" && (
+        <>
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
@@ -260,17 +300,14 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
               );
             })}
             {/* Blank hooks top up the last row, so the grid stays even (not while searching). */}
-            {!query.trim() &&
-              Array.from({ length: emptyJerseyHooks(jerseys.length) }, (_, i) => (
-                <div key={`hook-${i}`} aria-hidden className="rounded-xl border border-dashed border-neutral-900" />
-              ))}
+            {!query.trim() && <Hooks count={emptyHooks("jersey", jerseys.length)} />}
           </div>
         </>
       )}
 
-      {tab === "color" && (
+      {(tab === "color" || tab === "ring") && category === "premium" && (
         <PremiumTierShop
-          type="color"
+          type={tab}
           displayName={displayName}
           style={style}
           owned={purchasedCosmetics}
@@ -280,19 +317,12 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
           onWear={(patch) => void wear(patch)}
         />
       )}
-      {tab === "color" && (
-        <div className="mt-3 grid max-h-80 grid-cols-2 gap-2 overflow-y-auto pr-1 sm:grid-cols-3">
-          <button
-            className={`${tile(!style.color)} items-start px-3 py-2`}
-            disabled={saving}
-            onClick={() => void wear({ color: undefined, colorTier: undefined })}
-          >
-            <span className="text-sm font-bold text-white">{displayName}</span>
-            <span className="text-3xs text-neutral-500">Plain white</span>
-          </button>
-          {Object.entries(NAME_COLORS).map(([id, c]) => {
-            const achievementEarned = rewards.colors.has(id);
-            const purchased = isPurchased(`color:${id}`);
+      {tab === "color" && category !== "premium" && (
+        <div className="mt-3 grid max-h-80 grid-cols-2 gap-2 overflow-y-auto pr-1 sm:grid-cols-4">
+          {colorItems.map(([id, c]) => {
+            const free = isKitKey(id);
+            const achievementEarned = free || rewards.colors.has(id);
+            const purchased = free || isPurchased(`color:${id}`);
             const owned = achievementEarned && purchased;
             const canBuy = achievementEarned && !purchased && coins >= c.cost;
             const tip = tipFor(`color:${id}`, owned);
@@ -327,34 +357,15 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
               </button>
             );
           })}
+          <Hooks count={emptyHooks("color", colorItems.length)} />
         </div>
       )}
-
-      {tab === "ring" && (
-        <PremiumTierShop
-          type="ring"
-          displayName={displayName}
-          style={style}
-          owned={purchasedCosmetics}
-          coins={coins}
-          busy={saving || buying}
-          onBuy={(item, patch) => void buyAndWear(item, patch)}
-          onWear={(patch) => void wear(patch)}
-        />
-      )}
-      {tab === "ring" && (
-        <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-5">
-          <button
-            className={tile(!style.ring)}
-            disabled={saving}
-            onClick={() => void wear({ ring: undefined, ringTier: undefined })}
-          >
-            <Avatar name={displayName} url={preview({ ring: undefined })} size={44} />
-            <span className="text-3xs text-neutral-500">No ring</span>
-          </button>
-          {Object.entries(RINGS).map(([id, r]) => {
-            const achievementEarned = rewards.rings.has(id);
-            const purchased = isPurchased(`ring:${id}`);
+      {tab === "ring" && category !== "premium" && (
+        <div className="mt-3 grid max-h-80 grid-cols-4 gap-2 overflow-y-auto pr-1 sm:grid-cols-8">
+          {ringItems.map(([id, r]) => {
+            const free = isKitKey(id);
+            const achievementEarned = free || rewards.rings.has(id);
+            const purchased = free || isPurchased(`ring:${id}`);
             const owned = achievementEarned && purchased;
             const canBuy = achievementEarned && !purchased && coins >= r.cost;
             const tip = tipFor(`ring:${id}`, owned);
@@ -369,8 +380,8 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
                   else if (canBuy) void buyAndWear(`ring:${id}`, { ring: id, ringTier: undefined });
                 }}
               >
-                <Avatar name={displayName} url={preview({ ring: id })} size={44} />
-                <span className="text-3xs text-neutral-500">
+                <Avatar name={displayName} url={preview({ ring: id, ringTier: undefined })} size={44} />
+                <span className="w-full truncate text-center text-3xs text-neutral-500">
                   {!achievementEarned ? (
                     <>
                       <Icon name="lock" />{" "}
@@ -387,11 +398,13 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
               </button>
             );
           })}
+          <Hooks count={emptyHooks("ring", ringItems.length)} />
         </div>
       )}
 
       {tab === "court" && (
         <CourtShop
+          category={category}
           earned={unlocked}
           displayName={displayName}
           style={style}
@@ -404,6 +417,7 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
       )}
       {tab === "header" && (
         <HeaderShop
+          category={category}
           displayName={displayName}
           style={style}
           owned={purchasedCosmetics}

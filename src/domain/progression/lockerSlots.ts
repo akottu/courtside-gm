@@ -1,16 +1,21 @@
 import { isLockerJerseyKey, jerseyAvatarPlayer, jerseyKey } from "@/domain/players/jerseyAvatar";
 import { COINS } from "./coins";
-import { NAME_COLORS, RINGS, type ProfileStyle } from "./cosmetics";
+import { FRANCHISES, NAME_COLORS, RINGS, type ProfileStyle } from "./cosmetics";
 import { COURTS, HEADERS, PREMIUM_SETS } from "./premiumCosmetics";
 import { parseTierItem, SLOTS, tierPrice, type Slot, type Tier } from "./cosmeticTiers";
+import { isKitKey, pinnyKit } from "./practiceKits";
 
 /**
  * The locker's five slots (jersey, name, ring, court, header): what's worn
  * in each and at which tier, and what any cosmetic costs at a tier.
  */
 
-/** Tier I's price of an item, or null if there's no such item. Jerseys: the locker's (src/domain/players/jerseyCatalog). */
+/**
+ * Tier I's price of an item, or null if there's no such item for sale. Jerseys: the locker's
+ * (src/domain/players/jerseyCatalog). The practice kits' defaults are everyone's and never sold.
+ */
 export function tierOnePrice(slot: Slot, key: string): number | null {
+  if (isKitKey(key)) return null;
   const own = <T>(table: Record<string, T>): T | undefined =>
     Object.prototype.hasOwnProperty.call(table, key) ? table[key] : undefined;
   switch (slot) {
@@ -37,28 +42,33 @@ export function cosmeticPrice(id: string): number | null {
 
 export interface WornItem {
   slot: Slot;
-  /** The item's key in its table ("gold", "BOS", a jersey's player id). */
+  /** The item's key in its table ("gold", "BOS", "kit-fog", a jersey's player id, "pinny:fog"). */
   key: string;
   label: string;
   tier: Tier;
+  /** A practice kit's default: everyone's, with no tiers. */
+  default?: boolean;
 }
 
 /** What a GM wears in each slot, and at which tier (null for an empty slot; a photo or initials isn't a jersey). */
 export function wornItems(style: ProfileStyle): Record<Slot, WornItem | null> {
   const item = (slot: Slot, key: string | undefined, label: string | undefined, tier: 2 | 3 | undefined) =>
-    key && label ? { slot, key, label, tier: (tier ?? 1) as Tier } : null;
+    key && label ? { slot, key, label, tier: (tier ?? 1) as Tier, ...(isKitKey(key) ? { default: true } : {}) } : null;
+  const pinny = pinnyKit(style.avatar);
   const legend = jerseyAvatarPlayer(style.avatar);
   // Another number he wore is its own jersey ("12-8").
   const jersey = jerseyKey(style.avatar) ?? undefined;
   const setOr = (key: string | undefined, table: Record<string, { label: string }>) =>
     key ? (PREMIUM_SETS[key]?.label ?? table[key]?.label) : undefined;
   const worn: Record<Slot, WornItem | null> = {
-    jersey: item(
-      "jersey",
-      jersey,
-      legend ? (jersey?.includes("-") ? `${legend.name} #${legend.number}` : legend.name) : undefined,
-      style.avatarTier,
-    ),
+    jersey: pinny
+      ? { slot: "jersey", key: style.avatar!, label: `${pinny.label} practice jersey`, tier: 1, default: true }
+      : item(
+          "jersey",
+          jersey,
+          legend ? (jersey?.includes("-") ? `${legend.name} #${legend.number}` : legend.name) : undefined,
+          style.avatarTier,
+        ),
     color: item("color", style.color, setOr(style.color, NAME_COLORS), style.colorTier),
     ring: item("ring", style.ring, setOr(style.ring, RINGS), style.ringTier),
     court: item("court", style.court, style.court ? COURTS[style.court]?.label : undefined, style.courtTier),
@@ -80,29 +90,66 @@ export function slotTierPatch(slot: Slot, tier: Tier): Partial<ProfileStyle> {
   return { [TIER_FIELD[slot]]: tier === 1 ? undefined : tier };
 }
 
-/**
- * The locker's grids: columns on a phone and on a wider screen, and the
- * tiles before the items (No ring, Plain white, No court). Each grid's tiles
- * fill whole rows at both widths (tests/config/lockerGrids), so the last row
- * is never ragged. The classes in AvatarPicker and CourtShop match these.
- */
-export const LOCKER_GRIDS: Record<"jersey" | "color" | "ring" | "court", { columns: [number, number]; extra: number }> =
-  {
-    jersey: { columns: [4, 8], extra: 0 },
-    color: { columns: [2, 3], extra: 1 },
-    ring: { columns: [3, 5], extra: 1 },
-    court: { columns: [2, 4], extra: 1 },
-  };
+/** The locker's categories: each slot's items in groups, Default first and Premium last. */
+export type LockerCategory = "default" | "players" | "colors" | "gradients" | "teams" | "specials" | "premium";
+
+export const CATEGORY_LABELS: Record<LockerCategory, string> = {
+  default: "Default",
+  players: "Players",
+  colors: "Colors",
+  gradients: "Gradients",
+  teams: "Teams",
+  specials: "Specials",
+  premium: "Premium",
+};
+
+export const SLOT_CATEGORIES: Record<Slot, readonly LockerCategory[]> = {
+  jersey: ["default", "players"],
+  color: ["default", "colors", "gradients", "teams", "premium"],
+  ring: ["default", "colors", "gradients", "teams", "premium"],
+  court: ["default", "teams", "specials", "premium"],
+  header: ["default", "colors", "teams", "premium"],
+};
+
+const FRANCHISE_IDS = new Set(FRANCHISES.map((f) => f.id));
+/** Courts for an event or earned in play (Team USA, the Finals, the streak and Daily Draft courts). */
+const SPECIAL_COURTS = new Set(["usa", "finals"]);
+
+/** The category an item is shown under in its slot ("ring", "gold" -> "colors"). */
+export function itemCategory(slot: Slot, key: string): LockerCategory {
+  if (isKitKey(key) || pinnyKit(key)) return "default";
+  if (slot === "jersey") return "players";
+  if (FRANCHISE_IDS.has(key)) return "teams";
+  if ((slot === "color" || slot === "ring") && PREMIUM_SETS[key]) return "premium";
+  switch (slot) {
+    case "color":
+      return NAME_COLORS[key]?.gradient ? "gradients" : "colors";
+    case "ring":
+      return RINGS[key]?.css.startsWith("conic") ? "gradients" : "colors";
+    case "court":
+      return COURTS[key]?.earnedBy || SPECIAL_COURTS.has(key) ? "specials" : "premium";
+    case "header":
+      return HEADERS[key]?.plain ? "colors" : "premium";
+  }
+}
 
 /**
- * Empty hooks after the jerseys: the locker has every 90+ jersey (a count the
- * pools decide), so its last row is topped up with blank tiles to fill whole
- * rows at both widths. 0 when the jerseys already fill their rows.
+ * The locker's grids: columns on a phone and on a wider screen. Every grid's
+ * last row is topped up with blank tiles (emptyHooks) so it's never ragged.
+ * The classes in the locker's components match these (tests/config/lockerGrids).
  */
-export function emptyJerseyHooks(jerseys: number): number {
-  const { columns, extra } = LOCKER_GRIDS.jersey;
-  const row = columns.reduce((a, b) => (a * b) / gcd(a, b));
-  return (row - ((jerseys + extra) % row)) % row;
+export const LOCKER_GRIDS: Record<"jersey" | "color" | "ring" | "court", { columns: [number, number] }> = {
+  jersey: { columns: [4, 8] },
+  color: { columns: [2, 4] },
+  ring: { columns: [4, 8] },
+  court: { columns: [2, 4] },
+};
+
+/** Blank tiles after a grid's items so its last row is full at both widths: 0 when they already fill their rows. */
+export function emptyHooks(grid: keyof typeof LOCKER_GRIDS, items: number): number {
+  const [a, b] = LOCKER_GRIDS[grid].columns;
+  const row = (a * b) / gcd(a, b);
+  return (row - (items % row)) % row;
 }
 
 const gcd = (a: number, b: number): number => (b === 0 ? a : gcd(b, a % b));

@@ -10,6 +10,7 @@
  * items at the server's price (unknown ids: tests/api/purchase/buyCosmetic).
  */
 import { test } from "node:test";
+import { parseStyle } from "@/domain/progression/cosmetics";
 import assert from "node:assert/strict";
 import playersData from "@/content/players.json";
 import { COINS } from "@/domain/progression/coins";
@@ -31,10 +32,14 @@ const EARNED_BY = ACHIEVEMENTS.find((a) => a.reward?.kind === "jersey" && a.rewa
 
 type Look = { coins: number; purchased_cosmetics: string[]; avatar_url: string | null };
 
-/** The jersey's tile in the Shop's Style tab (where the player starts). */
+/** The jersey's tile in the Shop's Style tab (where the player starts), under the jerseys' Players chip. */
 async function jerseyTile(jp: JourneyPage) {
+  await jp.page.getByRole("group", { name: "Categories" }).getByRole("button", { name: "Players" }).click();
   return jp.page.getByRole("button", { name: new RegExp(`^${LEGEND.name}, number ${LEGEND.number}`) });
 }
+
+/** A new account's look: its practice kit and nothing chosen (src/domain/progression/practiceKits). */
+const KIT_LOOK = /^style:\{"d" ?: ?"[a-z]+"\}$/;
 
 /** Their picture as the Style tab shows it (the preview at the top, and the jersey slot of "What you're wearing"). */
 const profilePicture = (jp: JourneyPage) =>
@@ -51,10 +56,13 @@ test("a player who earned a legend's jersey and has the coins buys it: the price
 
   const look = await eventually(
     () => profileRow<Look>(id, "coins, purchased_cosmetics, avatar_url"),
-    (l) => l?.avatar_url === jerseyAvatarValue(LEGEND),
+    (l) => parseStyle(l?.avatar_url).avatar === jerseyAvatarValue(LEGEND),
     "the jersey is worn",
   );
-  assert.deepEqual(look, { coins: 40, purchased_cosmetics: [ITEM], avatar_url: jerseyAvatarValue(LEGEND) });
+  assert.deepEqual(
+    { coins: look!.coins, purchased_cosmetics: look!.purchased_cosmetics, avatar: parseStyle(look!.avatar_url).avatar },
+    { coins: 40, purchased_cosmetics: [ITEM], avatar: jerseyAvatarValue(LEGEND) },
+  );
   await profilePicture(jp).first().waitFor();
   // And it stays after a reload: it's the stored picture, not just the page's state.
   await jp.page.reload();
@@ -72,11 +80,15 @@ test("a player short of the jersey's price can't buy it: the tile is disabled an
   assert.equal(await tile.isDisabled(), true);
   await tile.click({ force: true });
   await jp.page.waitForTimeout(1500);
-  assert.deepEqual(await profileRow<Look>(id, "coins, purchased_cosmetics, avatar_url"), {
-    coins: PRICE - 1,
-    purchased_cosmetics: [],
-    avatar_url: null,
-  });
+  const after = await profileRow<Look>(id, "coins, purchased_cosmetics, avatar_url");
+  assert.deepEqual(
+    { coins: after!.coins, purchased_cosmetics: after!.purchased_cosmetics },
+    {
+      coins: PRICE - 1,
+      purchased_cosmetics: [],
+    },
+  );
+  assert.match(after!.avatar_url ?? "", KIT_LOOK, "still the practice kit");
   assertNoPageErrors(jp, "short of coins");
   await jp.context.close();
 });
@@ -91,11 +103,15 @@ test("a jersey not earned yet (never won with him) can't be bought, even with co
   assert.equal(await tile.getAttribute("title"), EARNED_BY.description);
   await tile.click({ force: true });
   await jp.page.waitForTimeout(1500);
-  assert.deepEqual(await profileRow<Look>(id, "coins, purchased_cosmetics, avatar_url"), {
-    coins: 5000,
-    purchased_cosmetics: [],
-    avatar_url: null,
-  });
+  const after = await profileRow<Look>(id, "coins, purchased_cosmetics, avatar_url");
+  assert.deepEqual(
+    { coins: after!.coins, purchased_cosmetics: after!.purchased_cosmetics },
+    {
+      coins: 5000,
+      purchased_cosmetics: [],
+    },
+  );
+  assert.match(after!.avatar_url ?? "", KIT_LOOK, "still the practice kit");
   assertNoPageErrors(jp, "not earned");
   await jp.context.close();
 });

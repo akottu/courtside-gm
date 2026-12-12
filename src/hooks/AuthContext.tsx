@@ -1,5 +1,7 @@
 "use client";
 
+import { buildStyle } from "@/domain/progression/cosmetics";
+import { kitForId } from "@/domain/progression/practiceKits";
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import type { Session, User } from "@supabase/supabase-js";
 import { GM_NAME_MAX, GM_NAME_MIN, shortName } from "@/domain/account/gmName";
@@ -28,10 +30,8 @@ interface AuthContextValue {
   signOut: () => Promise<void>;
   /** Renames the signed-in player (their GM name). Resolves to an error message, or null. */
   setDisplayName: (name: string) => Promise<string | null>;
-  /** Sets the profile picture: "jersey:<id>", a photo URL, or "none". Resolves to an error, or null. */
+  /** Sets the look (profiles.avatar_url, src/domain/progression/cosmetics). Resolves to an error, or null. */
   setAvatar: (value: string) => Promise<string | null>;
-  /** The photo from the sign-in provider, to switch back to. */
-  providerAvatarUrl: string | null;
   /**
    * The short GM name a new player was given that another player already has
    * (so they have no username yet): they're asked to choose one. Null otherwise.
@@ -53,11 +53,8 @@ function nameFromUser(user: User): string {
   return "GM";
 }
 
-function avatarFromUser(user: User): string | null {
-  const meta = user.user_metadata ?? {};
-  const candidate = meta.avatar_url ?? meta.picture;
-  return typeof candidate === "string" && candidate ? candidate : null;
-}
+/** A new account's look: a practice kit in every slot (the signup trigger draws one at random). */
+const newAccountLook = (user: User): string => buildStyle({ avatar: null, kit: kitForId(user.id) })!;
 
 /** Retries of the profile load after a network failure (1 s, 2 s, 4 s apart). */
 const PROFILE_RETRIES = 3;
@@ -130,7 +127,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       .insert({
         id: current.id,
         display_name: gmName,
-        avatar_url: avatarFromUser(current),
+        avatar_url: newAccountLook(current),
         username: gmName,
       })
       .select()
@@ -262,12 +259,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         user,
         profile,
         displayName: profile?.display_name ?? (user ? nameFromUser(user) : null),
-        avatarUrl: profile?.avatar_url ?? (user ? avatarFromUser(user) : null),
+        avatarUrl: profile?.avatar_url ?? (user ? newAccountLook(user) : null),
         signInWithGoogle,
         signOut,
         setDisplayName,
         setAvatar,
-        providerAvatarUrl: user ? avatarFromUser(user) : null,
         takenName,
         dismissTakenName: () => setTakenName(null),
         error,

@@ -52,7 +52,7 @@ Who writes, in the tables below: **Server** = API routes and server modules with
 
 | Table | Purpose | Writes | Read |
 |---|---|---|---|
-| `profiles` | One row per account: name, username, avatar, GM title, coins, purchases, pool unlocks, streak, email setting. PK `id` → `auth.users` (cascade) | Signup trigger; Browser: `display_name`, `avatar_url`, `username`, `email_notifications` only; Server: everything else. Checks: GM name 2–24 characters, username 2–24 lowercase letters and digits, coins never below zero | Everyone: `id`, `display_name`, `avatar_url`, `username`, `gm_title`, `gm_title_reason`, `streak_count`. The player: their whole row, through `get_my_profile()` |
+| `profiles` | One row per account: name, username, look (`avatar_url`: a practice kit, drawn at random by the signup trigger, and what's worn; src/domain/progression/cosmetics.ts), GM title, coins, purchases, pool unlocks, streak, email setting. PK `id` → `auth.users` (cascade) | Signup trigger; Browser: `display_name`, `avatar_url`, `username`, `email_notifications` only; Server: everything else. Checks: GM name 2–24 characters, username 2–24 lowercase letters and digits, coins never below zero | Everyone: `id`, `display_name`, `avatar_url`, `username`, `gm_title`, `gm_title_reason`, `streak_count`. The player: their whole row, through `get_my_profile()` |
 | `admins` | Accounts that may open `/admin` (`requireAdmin`) | SQL Editor (`seed/admins.sql`) | Server |
 | `notifiable_users` (view) | Players with email on and an address: `id`, `display_name`, `email` | — | Server (`src/server/sendEmail.ts`, email crons) |
 

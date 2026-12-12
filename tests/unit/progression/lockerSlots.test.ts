@@ -3,9 +3,16 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { COINS } from "@/domain/progression/coins";
-import { NAME_COLORS, RINGS } from "@/domain/progression/cosmetics";
+import { NAME_COLORS, parseStyle, RINGS } from "@/domain/progression/cosmetics";
 import { tierPrice } from "@/domain/progression/cosmeticTiers";
-import { cosmeticPrice, slotTierPatch, tierOnePrice, wornItems } from "@/domain/progression/lockerSlots";
+import {
+  cosmeticPrice,
+  itemCategory,
+  SLOT_CATEGORIES,
+  slotTierPatch,
+  tierOnePrice,
+  wornItems,
+} from "@/domain/progression/lockerSlots";
 import { COURTS, HEADERS } from "@/domain/progression/premiumCosmetics";
 
 // ── Happy ────────────────────────────────────────────────────────────
@@ -94,4 +101,76 @@ test("unknown items, a jersey not in the locker (no 90+ version), and names off 
     "mode:blacktop",
   ])
     assert.equal(cosmeticPrice(id), null, id);
+});
+
+// ── The practice kits' defaults and the locker's categories ──────────
+
+test("a default isn't for sale at any tier: everyone has it", () => {
+  for (const slot of ["color", "ring", "court", "header"] as const) assert.equal(tierOnePrice(slot, "kit-fog"), null);
+  assert.equal(cosmeticPrice("ring:kit-fog@2"), null);
+});
+
+test("a kit's slots are worn as defaults, the pinny as the jersey", () => {
+  const worn = wornItems(parseStyle('style:{"d":"plum","r":"gold"}'));
+  assert.deepEqual(worn.jersey, {
+    slot: "jersey",
+    key: "pinny:plum",
+    label: "Plum practice jersey",
+    tier: 1,
+    default: true,
+  });
+  assert.equal(worn.color?.default, true);
+  assert.equal(worn.ring?.default, undefined, "the gold ring was chosen");
+});
+
+test("every item sits in one of its slot's categories, defaults first", () => {
+  assert.deepEqual(
+    [
+      itemCategory("jersey", "pinny:fog"),
+      itemCategory("jersey", "12"),
+      itemCategory("color", "kit-fog"),
+      itemCategory("color", "DEVOTION"),
+      itemCategory("color", "SUNSET"),
+      itemCategory("color", "BOS"),
+      itemCategory("color", "voltage"),
+      itemCategory("ring", "gold"),
+      itemCategory("ring", "galaxy"),
+      itemCategory("ring", "BOS"),
+      itemCategory("ring", "dynasty"),
+      itemCategory("court", "BOS"),
+      itemCategory("court", "usa"),
+      itemCategory("court", "heat-check"),
+      itemCategory("court", "neon"),
+      itemCategory("header", "band-royal"),
+      itemCategory("header", "LAL"),
+      itemCategory("header", "aurora"),
+    ],
+    [
+      "default",
+      "players",
+      "default",
+      "colors",
+      "gradients",
+      "teams",
+      "premium",
+      "colors",
+      "gradients",
+      "teams",
+      "premium",
+      "teams",
+      "specials",
+      "specials",
+      "premium",
+      "colors",
+      "teams",
+      "premium",
+    ],
+  );
+  for (const [slot, table] of [
+    ["color", NAME_COLORS],
+    ["ring", RINGS],
+    ["court", COURTS],
+    ["header", HEADERS],
+  ] as const)
+    for (const key of Object.keys(table)) assert.ok(SLOT_CATEGORIES[slot].includes(itemCategory(slot, key)), key);
 });

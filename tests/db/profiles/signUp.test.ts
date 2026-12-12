@@ -39,9 +39,22 @@ describe("profiles/signUp", () => {
 
   // ── Happy path ────────────────────────────────────────────────────────────────
 
+  /** A new account's look: one of the eight practice kits, and nothing else (src/domain/progression/practiceKits). */
+  const KIT_LOOK = /^style:\{"d" ?: ?"(fog|tan|ochre|brick|plum|harbor|pine|moss)"\}$/;
+
   test("signing up with a full name makes one profile showing the first name and last initial", async () => {
     const id = await signUp({ full_name: "Jordan Baker", avatar_url: "https://example.test/a.png" }, "j@example.test");
-    assert.deepEqual(await profileOf(id), [{ display_name: "Jordan B.", avatar_url: "https://example.test/a.png" }]);
+    const rows = await profileOf(id);
+    assert.equal(rows.length, 1);
+    assert.equal(rows[0].display_name, "Jordan B.");
+    assert.match(rows[0].avatar_url ?? "", KIT_LOOK, "a practice kit, never the sign-in photo");
+  });
+
+  test("new accounts are spread over the practice kits at random", async () => {
+    const kits = new Set<string>();
+    for (let i = 0; i < 40; i++)
+      kits.add((await profileOf(await signUp({ full_name: "Kit Test" }, null)))[0].avatar_url!);
+    assert.ok(kits.size >= 4, `${kits.size} different kits in 40 sign-ups`);
   });
 
   test("a one-word name is shown as it is", async () => {
@@ -81,7 +94,9 @@ describe("profiles/signUp", () => {
 
   test("with blank name fields and no email, the profile is called GM", async () => {
     const id = await signUp({ full_name: "", name: "" }, null);
-    assert.deepEqual(await profileOf(id), [{ display_name: "GM", avatar_url: null }]);
+    const rows = await profileOf(id);
+    assert.equal(rows[0].display_name, "GM");
+    assert.match(rows[0].avatar_url ?? "", KIT_LOOK);
   });
 
   test("with no sign-up details at all, the account still gets a profile", async () => {

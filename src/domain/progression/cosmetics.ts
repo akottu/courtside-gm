@@ -3,24 +3,32 @@ import { jerseyAvatarPlayer, NO_AVATAR } from "@/domain/players/jerseyAvatar";
 import { teamPalette } from "@/domain/players/jerseyColors";
 import { COURTS, HEADERS, PREMIUM_SETS, type Tier } from "./premiumCosmetics";
 import { NAME_EFFECTS, tierEffects, withTier } from "./cosmeticTiers";
+import { isKitKey, kitById, kitKey, KITS, pinnyAvatar, pinnyKit, type KitId } from "./practiceKits";
 
 /**
- * What a GM shows off: their picture (a photo, a legend's jersey, or
- * initials), a name color and an avatar ring. It all lives in
+ * What a GM shows off: their picture (a legend's jersey or a practice pinny),
+ * a name color and an avatar ring, a court and a header. It all lives in
  * profiles.avatar_url, so it travels everywhere a picture already does
  * (leaderboards, standings, rankings) with no schema change:
  *
  *   "https://…", "jersey:23", "none"         a picture alone (older rows)
  *   'style:{"a":"jersey:23","c":"LAL","r":"gold"}'   picture plus extras
  *   'style:{"r":"dynasty","rt":3,"k":"BOS","h":"aurora"}'   premium: ring tier, court, header
+ *   'style:{"d":"fog","r":"gold"}'   a practice kit: every slot not chosen wears the kit's default
+ *
+ * Every account has a kit (src/domain/progression/practiceKits): no slot is
+ * ever empty, and a photo is never shown (the kit's pinny is). Only a value
+ * with no kit (a guest, the CPU) has empty slots.
  *
  * Cosmetics are unlocked through achievements (src/domain/progression/achievements.ts);
  * premium ones are bought outright (src/domain/progression/premiumCosmetics.ts).
  */
 
 export interface ProfileStyle {
-  /** The picture: a photo URL, "jersey:<id>", "none", or null for the sign-in photo. */
+  /** The picture: "jersey:<id>" or "pinny:<kit>" (older rows: a photo URL, "none", or null). */
   avatar: string | null;
+  /** The practice kit: what every slot not chosen wears. */
+  kit?: KitId;
   /** A name color id (NAME_COLORS). */
   color?: string;
   /** An avatar ring id (RINGS). */
@@ -57,24 +65,30 @@ export function parseStyle(value: string | null | undefined): ProfileStyle {
       str(raw.c) && (NAME_COLORS[raw.c as string] || PREMIUM_SETS[raw.c as string]) ? (raw.c as string) : undefined;
     const court = str(raw.k) && COURTS[raw.k as string] ? (raw.k as string) : undefined;
     const header = str(raw.h) && HEADERS[raw.h as string] ? (raw.h as string) : undefined;
-    const avatar = str(raw.a) ?? null;
-    // A tier only means something on something worn (and on a picture, only a jersey).
-    const tier = (v: unknown, worn: unknown) => (worn && (v === 2 || v === 3) ? (v as 2 | 3) : undefined);
+    const kit = kitById(raw.d)?.id;
+    const picked = str(raw.a) ?? null;
+    // A kit's account never shows a photo or initials: anything but a jersey is its pinny.
+    const avatar = kit && !jerseyAvatarPlayer(picked) && !pinnyKit(picked) ? pinnyAvatar(kit) : picked;
+    // A tier only means something on something worn (and on a picture, only a jersey; never on a default).
+    const tier = (v: unknown, worn: unknown) =>
+      worn && !(typeof worn === "string" && isKitKey(worn)) && (v === 2 || v === 3) ? (v as 2 | 3) : undefined;
     const ringTier = tier(raw.rt, ring);
     const colorTier = tier(raw.ct, color);
     const avatarTier = tier(raw.at, jerseyAvatarPlayer(avatar));
     const courtTier = tier(raw.kt, court);
     const headerTier = tier(raw.ht, header);
+    const dflt = (worn: string | undefined) => worn ?? (kit ? kitKey(kit) : undefined);
     return {
       avatar,
-      ...(color ? { color } : {}),
-      ...(ring ? { ring } : {}),
+      ...(kit ? { kit } : {}),
+      ...(dflt(color) ? { color: dflt(color) } : {}),
+      ...(dflt(ring) ? { ring: dflt(ring) } : {}),
       ...(typeof raw.t === "string" && raw.t && raw.t.length <= 40 ? { title: raw.t } : {}),
       ...(ringTier ? { ringTier } : {}),
       ...(colorTier ? { colorTier } : {}),
       ...(avatarTier ? { avatarTier } : {}),
-      ...(court ? { court } : {}),
-      ...(header ? { header } : {}),
+      ...(dflt(court) ? { court: dflt(court) } : {}),
+      ...(dflt(header) ? { header: dflt(header) } : {}),
       ...(courtTier ? { courtTier } : {}),
       ...(headerTier ? { headerTier } : {}),
     };
@@ -85,10 +99,12 @@ export function parseStyle(value: string | null | undefined): ProfileStyle {
 
 export function buildStyle(style: ProfileStyle): string | null {
   const avatarTier = jerseyAvatarPlayer(style.avatar) ? style.avatarTier : undefined;
-  if (!style.color && !style.ring && !style.title && !style.court && !style.header && !avatarTier) return style.avatar;
+  if (!style.kit && !style.color && !style.ring && !style.title && !style.court && !style.header && !avatarTier)
+    return style.avatar;
   return (
     STYLE_PREFIX +
     JSON.stringify({
+      d: style.kit,
       a: style.avatar ?? undefined,
       c: style.color,
       r: style.ring,
@@ -188,6 +204,8 @@ function teamGradient(team: string): string {
 }
 
 export const NAME_COLORS: Record<string, NameColor> = {
+  // --- the practice kits' defaults: free, everyone's ---
+  ...Object.fromEntries(KITS.map((k) => [kitKey(k.id), { label: k.label, css: k.text, cost: 0 }])),
   // --- 200 (franchise colors) ---
   ...Object.fromEntries(
     FRANCHISES.map((f) => [f.id, { label: f.team, css: teamGradient(f.team), gradient: true, cost: 200 }]),
@@ -284,7 +302,21 @@ export interface Ring {
   cost: number;
 }
 
+/** A franchise's ring: its three team colors around the circle. */
+function teamRing(team: string): string {
+  const { body, trim, inner } = teamPalette(team);
+  const third = inner ?? trim;
+  return `conic-gradient(${body},${body} 30%,${trim} 30%,${trim} 55%,${third} 55%,${third} 70%,${body} 70%)`;
+}
+
+/** The cost of a franchise's ring, like its name color: earned by the same achievement. */
+export const TEAM_RING_COST = 200;
+
 export const RINGS: Record<string, Ring> = {
+  // --- the practice kits' defaults: a plain matte ring, free, everyone's ---
+  ...Object.fromEntries(KITS.map((k) => [kitKey(k.id), { label: k.label, css: k.base, cost: 0 }])),
+  // --- the franchises' rings, earned with their name colors ---
+  ...Object.fromEntries(FRANCHISES.map((f) => [f.id, { label: f.team, css: teamRing(f.team), cost: TEAM_RING_COST }])),
   // --- 300 ---
   bronze: { label: "Bronze", css: "linear-gradient(135deg,#B87333,#E3A06B,#8A5523)", cost: 300 },
   // --- 500 ---

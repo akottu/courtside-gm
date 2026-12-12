@@ -5,6 +5,8 @@ import Icon from "@/components/ui/Icon";
 import type { ProfileStyle } from "@/domain/progression/cosmetics";
 import { COURTS } from "@/domain/progression/premiumCosmetics";
 import { achievementById } from "@/domain/progression/achievements";
+import { emptyHooks, itemCategory, type LockerCategory } from "@/domain/progression/lockerSlots";
+import { isKitKey, kitKey, KITS } from "@/domain/progression/practiceKits";
 
 /** Earned ones first, then the specials (dearest first), then the franchises A to Z. */
 const ORDER = Object.entries(COURTS).sort(
@@ -15,8 +17,9 @@ const ORDER = Object.entries(COURTS).sort(
     a.label.localeCompare(b.label),
 );
 
-/** The locker's courts: the floor drawn behind your roster in games and on your profile. */
+/** The locker's courts in one category: the floor drawn behind your roster in games and on your profile. */
 export default function CourtShop({
+  category,
   displayName,
   style,
   owned,
@@ -26,6 +29,7 @@ export default function CourtShop({
   onBuy,
   onWear,
 }: {
+  category: LockerCategory;
   displayName: string | null;
   /** Achievements unlocked (some courts are earned before they're bought), or null while loading. */
   earned: ReadonlyMap<string, string> | null;
@@ -36,22 +40,20 @@ export default function CourtShop({
   onBuy: (item: string, patch: Partial<ProfileStyle>) => void;
   onWear: (patch: Partial<ProfileStyle>) => void;
 }) {
+  // The defaults in the kits' own order (Fog first); the rest as ORDER has them.
+  const courts =
+    category === "default"
+      ? KITS.map((k) => [kitKey(k.id), COURTS[kitKey(k.id)]] as const)
+      : ORDER.filter(([id]) => itemCategory("court", id) === category);
   return (
     <>
       <p className="mt-3 text-2xs text-neutral-500">
-        Your court sits behind your roster in every game and on your profile. The first few are earned before
-        they&rsquo;re for sale; the rest need only coins.
+        Your court sits behind your roster in every game and on your profile.
+        {category === "specials" && " Some are earned before they\u2019re for sale."}
       </p>
       <div className="mt-2 grid max-h-96 grid-cols-2 gap-2 overflow-y-auto pr-1 sm:grid-cols-4">
-        <button
-          className={`flex h-28 items-center justify-center rounded-xl border text-xs ${!style.court ? "border-brand-500 bg-brand-500/10 text-brand-300" : "border-neutral-800 text-neutral-400 hover:border-neutral-600"}`}
-          disabled={busy}
-          onClick={() => onWear({ court: undefined, courtTier: undefined })}
-        >
-          No court
-        </button>
-        {ORDER.map(([id, c]) => {
-          const have = owned.includes(`court:${id}`);
+        {courts.map(([id, c]) => {
+          const have = isKitKey(id) || owned.includes(`court:${id}`);
           const worn = style.court === id;
           const locked = !have && !!c.earnedBy && !earned?.has(c.earnedBy);
           const canBuy = !have && !locked && coins >= c.cost;
@@ -74,6 +76,8 @@ export default function CourtShop({
                 <span className="text-neutral-400">
                   {worn ? (
                     "· Wearing"
+                  ) : isKitKey(id) ? (
+                    ""
                   ) : have ? (
                     "· Owned"
                   ) : (
@@ -86,6 +90,9 @@ export default function CourtShop({
             </button>
           );
         })}
+        {Array.from({ length: emptyHooks("court", courts.length) }, (_, i) => (
+          <div key={`hook-${i}`} aria-hidden className="h-28 rounded-xl border border-dashed border-neutral-900" />
+        ))}
       </div>
     </>
   );

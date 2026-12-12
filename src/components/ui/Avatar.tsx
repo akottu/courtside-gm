@@ -1,8 +1,10 @@
 import PlayerSilhouette from "./PlayerSilhouette";
+import PracticePinny from "./PracticePinny";
 import { firstHex, parseStyle, RINGS } from "@/domain/progression/cosmetics";
 import { PREMIUM_SETS } from "@/domain/progression/premiumCosmetics";
 import { JERSEY_EFFECTS, RING_EFFECTS, TIER_NAMES, tierEffects, type Tier } from "@/domain/progression/cosmeticTiers";
-import { jerseyAvatarPlayer, NO_AVATAR } from "@/domain/players/jerseyAvatar";
+import { jerseyAvatarPlayer } from "@/domain/players/jerseyAvatar";
+import { pinnyKit } from "@/domain/progression/practiceKits";
 import { jerseyNumber } from "@/domain/types";
 
 function initials(name: string): string {
@@ -22,11 +24,10 @@ interface AvatarProps {
 }
 
 /**
- * Profile picture: a legend's jersey ("jersey:<id>"), a photo URL, or
- * initials, with an unlocked ring around it if one is equipped (see
- * src/domain/progression/cosmetics.ts for how that's stored). Uses a plain <img> rather than
- * next/image because avatar URLs come from whichever OAuth provider the user
- * signed in with, and so can't be pinned to a known remote pattern.
+ * Profile picture: a legend's jersey ("jersey:<id>") or a practice pinny
+ * ("pinny:<kit>"), with the ring worn around it (see
+ * src/domain/progression/cosmetics.ts for how that's stored). Photos are never
+ * shown; anything else (a guest, the CPU) is initials.
  */
 export default function Avatar({ name, url, size = 32, className = "" }: AvatarProps) {
   const style = parseStyle(url);
@@ -102,16 +103,12 @@ function Picture({
     );
   }
 
-  if (url && url !== NO_AVATAR) {
+  const pinny = pinnyKit(url);
+  if (pinny) {
     return (
-      // eslint-disable-next-line @next/next/no-img-element
-      <img
-        src={url}
-        alt={label}
-        referrerPolicy="no-referrer"
-        style={dimension}
-        className={`shrink-0 rounded-full border border-neutral-700 object-cover ${className}`}
-      />
+      <span style={dimension} className={`inline-block shrink-0 ${className}`} title={label}>
+        <PracticePinny kit={pinny} className="h-full w-full" />
+      </span>
     );
   }
 
