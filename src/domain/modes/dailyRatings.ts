@@ -1,8 +1,9 @@
 /**
- * Ratings for the daily puzzles, the way Perfect Team rates its puzzles: each
- * day's puzzle has a rating, and your first try at it is a game against it, a
- * win, a draw or a loss (src/domain/modes/perfectPuzzles puzzleRatingChange).
- * Practice and endless runs aren't rated.
+ * Ratings for the solo puzzles, the way Perfect Team rates its puzzles: each
+ * puzzle has a rating, and your first try at it is a game against it, a win,
+ * a draw or a loss (src/domain/modes/perfectPuzzles puzzleRatingChange). The
+ * day's puzzle and every practice puzzle (Higher or Lower: every endless run)
+ * move the same rating; only the day's pays coins.
  */
 import type { PuzzleResult } from "./perfectPuzzles";
 
@@ -13,7 +14,14 @@ export type DailyRatedFormat = (typeof DAILY_RATED_FORMATS)[number];
 /** A day's puzzle in the shared puzzle ratings table: "higher-lower:2026-12-03". */
 export const dailyRatedId = (format: DailyRatedFormat, day: string) => `${format}:${day}`;
 
-/** A new day's puzzle starts here, and settles as people play it. */
+/**
+ * A practice puzzle in the same table: "beat-the-number:x~3k9q0d2a", or an
+ * endless Higher or Lower run, "higher-lower:hl-x-3k9q0d2a". Never a day's id
+ * (those are dates).
+ */
+export const practiceRatedId = (format: DailyRatedFormat, puzzleId: string) => `${format}:${puzzleId}`;
+
+/** A new puzzle (a day's or a practice one) starts here, and settles as people play it. */
 export const DAILY_PUZZLE_START = 1000;
 
 /** Power Golf: at or under par wins, up to 3 over draws; more, or losing the series, loses. */

@@ -111,7 +111,7 @@ export default function HigherLowerBoard({ daily }: { daily: boolean }) {
           day={hl.day}
           refresh={hl.board?.counted ?? null}
           rating={
-            daily && hl.signedIn ? (
+            hl.signedIn ? (
               <PuzzleRatingNote
                 attempt={hl.board?.rating ? { status: "done", outcome: hl.board.rating } : { status: "sending" }}
                 signedIn
@@ -154,7 +154,7 @@ function Finished({
   day,
   refresh,
 }: {
-  /** The day's run as a rated game (10+ in a row wins, 5 to 9 draws). */
+  /** The run as a rated game, the day's or an endless one (10+ in a row wins, 5 to 9 draws). */
   rating: React.ReactNode;
   streak: number;
   best: number;

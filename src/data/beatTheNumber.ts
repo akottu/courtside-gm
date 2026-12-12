@@ -14,8 +14,8 @@ export type BeatSubmitResult =
     }
   | { ok: false; error: string };
 
-/** Today's try: the server replays the picks and keeps the first. */
-export function submitBeat(day: string, picks: number[]): Promise<BeatSubmitResult> {
+/** A try: today's (`day`) or a practice puzzle (`puzzle`); the server replays the picks and rates the first. */
+export function submitBeat(which: { day: string } | { puzzle: string }, picks: number[]): Promise<BeatSubmitResult> {
   return postAsUser<{
     won: boolean;
     cost: number;
@@ -23,5 +23,5 @@ export function submitBeat(day: string, picks: number[]): Promise<BeatSubmitResu
     seriesResult: string;
     counted: boolean;
     rating: RatedOutcome | null;
-  }>("/api/beat-the-number", { day, picks });
+  }>("/api/beat-the-number", { ...which, picks });
 }

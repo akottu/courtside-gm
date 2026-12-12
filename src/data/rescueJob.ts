@@ -11,10 +11,10 @@ export interface RescueSent {
   rating: RatedOutcome | null;
 }
 
-/** Today's try: the server replays the bids and keeps the first. */
+/** A try: today's (`day`) or a practice rescue (`puzzle`); the server replays the bids and rates the first. */
 export function submitRescue(
-  day: string,
+  which: { day: string } | { puzzle: string },
   moves: number[],
 ): Promise<({ ok: true } & RescueSent) | { ok: false; error: string }> {
-  return postAsUser<RescueSent>("/api/rescue-job", { day, moves });
+  return postAsUser<RescueSent>("/api/rescue-job", { ...which, moves });
 }

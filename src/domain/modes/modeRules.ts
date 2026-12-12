@@ -4,6 +4,7 @@
  * in groupRules; a mode added to the catalog needs its steps here (a config
  * test checks every playable mode has them).
  */
+import { BEAT_DRAW_OVER, HL_DRAW_STREAK, HL_WIN_STREAK } from "./dailyRatings";
 import { ROSTER_SIZE, STARTING_BUDGET } from "@/domain/types";
 import { cpuModeOf } from "@/domain/cpu/cpuBrain";
 import type { DraftState } from "@/domain/draft/draft";
@@ -334,6 +335,10 @@ const STEPS: Record<string, RuleStep[]> = {
     },
     { title: "Keep the streak", text: "Every right guess adds to your streak; one wrong guess ends the run." },
     { title: "A new run every day", text: "Everyone gets the same daily run. Practice runs are any time." },
+    {
+      title: "Every run is rated",
+      text: `${HL_WIN_STREAK} or more in a row wins, ${HL_DRAW_STREAK} to ${HL_WIN_STREAK - 1} draws, fewer loses, against the run's own rating. The daily run and every practice run move your Higher or Lower rating; only the daily one pays coins.`,
+    },
   ],
   "beat-the-number": [
     {
@@ -345,6 +350,10 @@ const STEPS: Record<string, RuleStep[]> = {
       text: `Every player has a price, and your score is what your winning five cost: golf scoring. Par is ${Math.round(BTN_PAR_MARGIN * 100)}% above the cheapest team that wins, so under par is a birdie.`,
     },
     { title: "One try a day", text: "Everyone gets the same puzzle; your first try is the one that counts." },
+    {
+      title: "Practice puzzles are rated too",
+      text: `At or under par wins, up to ${BEAT_DRAW_OVER} over draws. Your first try at each practice puzzle moves your Power Golf rating like the daily one; only the daily one pays coins.`,
+    },
   ],
   "rescue-job": [
     {
@@ -355,6 +364,10 @@ const STEPS: Record<string, RuleStep[]> = {
     {
       title: "Win the series",
       text: "Then a best-of-7. Win it to finish the job. Everyone gets the same rescue each day.",
+    },
+    {
+      title: "Practice rescues are rated too",
+      text: "Your first try at each practice rescue moves your Rescue Job rating like the daily one; only the daily one pays coins.",
     },
   ],
   "playoff-run": [

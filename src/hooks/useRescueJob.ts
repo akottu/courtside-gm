@@ -25,9 +25,9 @@ import { useModeDraft, type DraftSteps } from "./useModeDraft";
 /**
  * A Rescue Job: today's (no id) or a practice one. The draft runs on the
  * shared draft screen, every step seeded by the puzzle (so the server can
- * replay it). For today's: the try is sent once the draft is done (the first
- * one counts), remembered in this browser so coming back shows it, and the
- * day's board.
+ * replay it). The try is sent once the draft is done (signed in): the first
+ * try at each rescue is rated. Today's is also remembered in this browser so
+ * coming back shows it, and goes on the day's board.
  */
 export function useRescueJob(practiceId: string | null) {
   const { user } = useAuth();
@@ -74,8 +74,14 @@ export function useRescueJob(practiceId: string | null) {
 
   const [counted, setCounted] = useState<boolean | null>(null);
   const [error, setError] = useState<string | null>(null);
-  // Today's try as a rated game against the day's rescue (win the series and you win).
+  // The try as a rated game against the rescue (win the series and you win): today's or a practice one.
   const [rating, setRating] = useState<RatedAttemptState>({ status: "idle" });
+  // A new rescue starts with nothing sent.
+  useEffect(() => {
+    setRating({ status: "idle" });
+    setCounted(null);
+    setError(null);
+  }, [id]);
   const [boardTick, setBoardTick] = useState(0);
   const sentFor = useRef<string | null>(null);
 
@@ -91,21 +97,23 @@ export function useRescueJob(practiceId: string | null) {
     setDraft(replayed);
   }, [mine, daily, cacheKey, puzzle, id, setDraft]);
 
-  // Today's try goes to the server once, when the draft ends.
+  // The try goes to the server once, when the draft ends (today's also marks the day done).
   useEffect(() => {
-    if (!daily || !done || !draft || sentFor.current === id) return;
+    if (!done || !draft || sentFor.current === id) return;
     sentFor.current = id;
-    if (series)
-      recordDay(
-        series.winner === "user"
-          ? `Rescued ${series.userWins}-${series.cpuWins}`
-          : `Lost ${series.userWins}-${series.cpuWins}`,
-      );
     const moves = rescueMoves(draft);
-    writeCached(cacheKey, moves);
+    if (daily) {
+      if (series)
+        recordDay(
+          series.winner === "user"
+            ? `Rescued ${series.userWins}-${series.cpuWins}`
+            : `Lost ${series.userWins}-${series.cpuWins}`,
+        );
+      writeCached(cacheKey, moves);
+    }
     if (!user) return;
     setRating({ status: "sending" });
-    void submitRescue(day, moves).then((sent) => {
+    void submitRescue(daily ? { day } : { puzzle: id }, moves).then((sent) => {
       if (sent.ok) {
         setCounted(sent.counted);
         setRating(sent.rating ? { status: "done", outcome: sent.rating } : { status: "failed", error: "not rated" });

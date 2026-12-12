@@ -1,35 +1,62 @@
 import "server-only";
 /**
- * Rating a first try at a daily puzzle (src/domain/modes/dailyRatings.ts):
- * the player's rating in that puzzle and the day's puzzle rating move
- * together, once, through record_rated_puzzle.
+ * Rating a first try at a solo puzzle (src/domain/modes/dailyRatings.ts): the
+ * player's rating in that puzzle and the puzzle's own rating move together,
+ * once, through record_rated_puzzle. The day's puzzle and practice ones alike.
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { DAILY_PUZZLE_START, dailyRatedId, type DailyRatedFormat } from "@/domain/modes/dailyRatings";
+import { DAILY_PUZZLE_START, dailyRatedId, practiceRatedId, type DailyRatedFormat } from "@/domain/modes/dailyRatings";
 import { PUZZLE_K, puzzleRatingChange, type PuzzleResult } from "@/domain/modes/perfectPuzzles";
 import { kFor, RATING_START } from "@/domain/pvp/rating";
 import { rewardPuzzle } from "./rewards";
 
 export interface DailyRating {
-  /** False when the player already had a rated try at this day's puzzle (nothing moved). */
+  /** False when the player already had a rated try at this puzzle (nothing moved). */
   rated: boolean;
   result: PuzzleResult;
   rating: number;
   change: number;
   puzzleRating: number;
-  /** Coins this try earned (the first try at the day's puzzle only). */
+  /** Coins this try earned (the first try at the day's puzzle only; practice puzzles pay none). */
   coins?: number;
 }
 
-/** Rates a try at a day's puzzle: the first one counts, later ones say what the rating is. */
-export async function rateDailyPuzzle(
+type PuzzleTry = { picks?: number[]; score: number; result: PuzzleResult };
+
+/** Rates a try at a day's puzzle: the first one counts (and pays coins), later ones say what the rating is. */
+export function rateDailyPuzzle(
   db: SupabaseClient,
   userId: string,
   format: DailyRatedFormat,
   day: string,
-  { picks = [], score, result }: { picks?: number[]; score: number; result: PuzzleResult },
+  t: PuzzleTry,
 ): Promise<DailyRating> {
-  const puzzleId = dailyRatedId(format, day);
+  return ratePuzzle(db, userId, format, dailyRatedId(format, day), t, true);
+}
+
+/**
+ * Rates a try at a practice puzzle (or an endless Higher or Lower run, by its
+ * seed): the first try at each counts toward the same rating as the day's
+ * puzzles. No coins, so practice can't be farmed for them.
+ */
+export function ratePracticePuzzle(
+  db: SupabaseClient,
+  userId: string,
+  format: DailyRatedFormat,
+  practiceId: string,
+  t: PuzzleTry,
+): Promise<DailyRating> {
+  return ratePuzzle(db, userId, format, practiceRatedId(format, practiceId), t, false);
+}
+
+async function ratePuzzle(
+  db: SupabaseClient,
+  userId: string,
+  format: DailyRatedFormat,
+  puzzleId: string,
+  { picks = [], score, result }: PuzzleTry,
+  pays: boolean,
+): Promise<DailyRating> {
   // The ratings row keeps only wins and losses; draws count as games too, so they're
   // counted from the player's rated tries at this puzzle ("<format>:<day>").
   const [{ data: mine, error }, { data: puzzle, error: puzzleError }, drawn] = await Promise.all([
@@ -72,7 +99,7 @@ export async function rateDailyPuzzle(
         rating: rating + change,
         change,
         puzzleRating: puzzleBefore,
-        coins: await rewardPuzzle(db, userId, puzzleId, result),
+        ...(pays ? { coins: await rewardPuzzle(db, userId, puzzleId, result) } : {}),
       }
     : { rated: false, result, rating, change: 0, puzzleRating: puzzleBefore };
 }

@@ -3,7 +3,8 @@
  * records it (POST /api/higher-lower, { seed, guesses }). The server replays
  * the guesses against the seed's run to get the streak; a day's run counts
  * once a player, endless runs ("hl-x-…") every time (src/server/higherLower.ts).
- * Returns { streak, counted, best }. Runs against the local Supabase stack:
+ * Both are rated, the first finish of each run; only the day's pays coins.
+ * Returns { streak, counted, best, rating }. Runs against the local Supabase stack:
  * real sign-in, real database, the real route.
  *
  * Today is the real Eastern day (the route reads the clock); each test makes
@@ -15,7 +16,7 @@ import { dailyRunSeed, endlessSeed, higherLowerRun, HL_RUN_LENGTH, type Guess } 
 import { currentDay } from "@/domain/progression/missions";
 import { DAILY_PUZZLE_START, higherLowerResult } from "@/domain/modes/dailyRatings";
 import { puzzleRatingChange } from "@/domain/modes/perfectPuzzles";
-import { kFor } from "@/domain/pvp/rating";
+import { kFor, RATING_START } from "@/domain/pvp/rating";
 import { puzzleCoins } from "@/domain/progression/coins";
 import { coinsOf } from "../../helpers/payoutApi";
 import { errorOf, newSignedInPlayer, post, useLocalStack, type TestPlayer } from "../../helpers/localSupabase";
@@ -89,7 +90,8 @@ describe("higher-lower", { concurrency: true }, () => {
     const seed = endlessSeed(0.5);
     for (const streak of [3, 5]) {
       const res = await record({ ...finished(seed, streak), streak: 199, userId: "someone-else" }, me);
-      assert.deepEqual((await res.json()) as unknown, { streak, counted: true, best: streak });
+      const { rating: _r, ...body } = (await res.json()) as { rating: unknown };
+      assert.deepEqual(body, { streak, counted: true, best: streak });
     }
     assert.deepEqual(
       (await runsOf(me.id)).map((r) => [r.daily, r.streak]),
@@ -100,13 +102,35 @@ describe("higher-lower", { concurrency: true }, () => {
     );
   });
 
+  test("an endless run is rated too, by its seed: its first finish moves the rating and pays no coins; a second finish of it isn't rated", async () => {
+    const me = await newSignedInPlayer();
+    const seed = endlessSeed(0.375);
+    const [coinsBefore] = await coinsOf([me.id]);
+    const first = (await (await record(finished(seed, 11), me)).json()) as {
+      rating: { rated: boolean; result: number; change: number; coins?: number };
+    };
+    assert.deepEqual([first.rating.rated, first.rating.result], [true, 1], "11 in a row wins");
+    assert.equal(first.rating.change, puzzleRatingChange(RATING_START, DAILY_PUZZLE_START, 1, kFor(0)));
+    assert.equal(first.rating.coins, undefined, "practice runs pay no coins");
+    const again = (await (await record(finished(seed, 2), me)).json()) as { rating: { rated: boolean } };
+    assert.equal(again.rating.rated, false);
+    const { data: attempts, error } = await admin
+      .from("puzzle_attempts")
+      .select("puzzle_id, result")
+      .eq("user_id", me.id);
+    if (error) throw new Error(error.message);
+    assert.deepEqual(attempts, [{ puzzle_id: `higher-lower:${seed}`, result: 1 }]);
+    assert.deepEqual(await coinsOf([me.id]), [coinsBefore]);
+  });
+
   test("a run with every guess right to the end is finished without a miss, and its full streak is recorded", async () => {
     const me = await newSignedInPlayer();
     const seed = endlessSeed(0.75);
     const run = higherLowerRun(seed);
     const guesses = run.slice(1).map((next, i): Guess => (next.rating > run[i].rating ? "higher" : "lower"));
     const res = await record({ seed, guesses }, me);
-    assert.deepEqual(await res.json(), { streak: run.length - 1, counted: true, best: run.length - 1 });
+    const { rating: _r, ...body } = (await res.json()) as { rating: unknown };
+    assert.deepEqual(body, { streak: run.length - 1, counted: true, best: run.length - 1 });
     assert.deepEqual(
       (await runsOf(me.id)).map((r) => r.streak),
       [run.length - 1],

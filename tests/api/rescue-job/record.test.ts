@@ -7,7 +7,7 @@
  */
 import { before, describe, test } from "node:test";
 import assert from "node:assert/strict";
-import { dailyPuzzleId } from "@/domain/modes/puzzleIds";
+import { dailyPuzzleId, practicePuzzleId } from "@/domain/modes/puzzleIds";
 import {
   makeRescuePuzzle,
   rescueBestLine,
@@ -66,6 +66,29 @@ describe("rescue-job", { concurrency: true }, () => {
     );
     assert.equal(body.teamScore, rescueTeamScore(best.userRoster, puzzle.pool));
     assert.deepEqual(await triesOf(me.id), [{ day: currentDay(), won: true, moves: winning }]);
+  });
+
+  test("a practice rescue is replayed and rated: its first try moves the rating, pays no coins and stays off the board", async () => {
+    const me = await newSignedInPlayer();
+    const id = practicePuzzleId(0.2468);
+    const practice = makeRescuePuzzle(id);
+    const line = rescueBestLine(practice);
+    assert.ok(line, "every rescue has a winning line");
+    const res = await send({ puzzle: id, moves: rescueMoves(line) }, me);
+    assert.equal(res.status, 200);
+    const body = (await res.json()) as {
+      won: boolean;
+      counted: boolean;
+      rating: { rated: boolean; result: number; coins?: number };
+    };
+    assert.deepEqual(
+      [body.won, body.counted, body.rating.rated, body.rating.result, body.rating.coins],
+      [true, true, true, 1, undefined],
+    );
+    assert.deepEqual(await triesOf(me.id), [], "practice tries aren't on the day's board");
+    const { data, error } = await admin.from("puzzle_attempts").select("puzzle_id").eq("user_id", me.id);
+    if (error) throw new Error(error.message);
+    assert.deepEqual(data, [{ puzzle_id: `rescue-job:${id}` }]);
   });
 
   // ── Sad path ────────────────────────────────────────────────────────────────
