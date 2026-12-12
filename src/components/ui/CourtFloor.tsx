@@ -79,9 +79,8 @@ export default function CourtFloor({
   );
 }
 
-/** The bench under a court: in the court's paint with its trim, the city on it. */
+/** The bench under a court: in the court's paint with its trim. Always just "Bench", whatever the court. */
 function CourtBench({ court, className, children }: { court?: Court; className: string; children: ReactNode }) {
-  const name = court?.apron?.text ?? court?.label;
   return (
     <div
       className={`on-court relative mt-3 overflow-hidden rounded-2xl border-t-4 px-3 pb-3 pt-2 ${court ? "" : "border-neutral-800 bg-neutral-900/50"}`}
@@ -99,7 +98,7 @@ function CourtBench({ court, className, children }: { court?: Court; className: 
         className="relative mb-2 text-center text-3xs font-black uppercase tracking-[0.3em]"
         style={{ color: court ? court.lines : undefined }}
       >
-        {name ? `${name} bench` : "Bench"}
+        Bench
       </p>
       <div className={`relative ${className || "flex flex-col gap-1.5"}`}>{children}</div>
     </div>
