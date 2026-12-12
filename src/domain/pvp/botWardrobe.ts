@@ -174,7 +174,7 @@ function premiumShelf(taste: BotTaste): Item[] {
   if (header) {
     items.push({
       id: `header:${taste.team}`,
-      label: `the ${header.label} header`,
+      label: `the ${header.label} banner`,
       cost: header.cost,
       weight: 3,
       patch: { header: taste.team },
