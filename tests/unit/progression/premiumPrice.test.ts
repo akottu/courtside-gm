@@ -7,6 +7,7 @@ import { achievementById } from "@/domain/progression/achievements";
 import {
   COURTS,
   HEADERS,
+  isPremiumItem,
   ownedTier,
   premiumCost,
   premiumNeeds,
@@ -14,14 +15,16 @@ import {
   tierItem,
 } from "@/domain/progression/premiumCosmetics";
 
+// The courts' and headers' three price levels, and the Premium shelf's own ladder.
 const [I, II, III] = COINS.PREMIUM_TIERS;
+const [P1, P2, P3] = COINS.PREMIUM_PRICES;
 
 // ── Happy ────────────────────────────────────────────────────────────
 
-test("a set's ring or color costs tier I's price, and each upgrade its own tier's price", () => {
-  assert.equal(premiumCost("ring:dynasty"), I);
-  assert.equal(premiumCost("ring:dynasty@2"), II);
-  assert.equal(premiumCost("color:voltage@3"), III);
+test("a set's ring or color costs the Premium ladder: tier I's price, and each upgrade its own tier's price", () => {
+  assert.equal(premiumCost("ring:dynasty"), P1);
+  assert.equal(premiumCost("ring:dynasty@2"), P2);
+  assert.equal(premiumCost("color:voltage@3"), P3);
 });
 
 test("an upgrade needs the tier right below it; tier I needs nothing", () => {
@@ -30,12 +33,14 @@ test("an upgrade needs the tier right below it; tier I needs nothing", () => {
   assert.equal(premiumNeeds("color:eclipse@3"), "color:eclipse@2");
 });
 
-test("a team court and header cost the first price, specials more, the top ones the third", () => {
+test("a team court and header cost the first price, specials more, Premium ones the Premium ladder", () => {
   assert.equal(premiumCost("court:BOS"), I);
-  assert.equal(premiumCost("court:neon"), II);
+  assert.equal(premiumCost("court:usa"), I);
   assert.equal(premiumCost("court:finals"), III);
+  assert.equal(premiumCost("court:neon"), P1);
   assert.equal(premiumCost("header:LAL"), I);
-  assert.equal(premiumCost("header:spotlight"), III);
+  assert.equal(premiumCost("header:spotlight"), P1);
+  assert.equal(premiumCost("header:band-royal"), 1000, "a plain band isn't premium");
   assert.equal(Object.values(COURTS).filter((c) => c.team).length, 30);
   // 30 teams, 4 premium, 12 plain bands, 8 practice-kit defaults.
   assert.equal(Object.keys(HEADERS).length, 54);
@@ -48,7 +53,7 @@ test("a tier's item id and price: I is the bare id, II and III carry @2 and @3",
     [1, 2, 3].map((t) => tierItem("color", "glacier", t as 1 | 2 | 3)),
     ["color:glacier", "color:glacier@2", "color:glacier@3"],
   );
-  assert.deepEqual([tierCost(1), tierCost(2), tierCost(3)], [I, II, III]);
+  assert.deepEqual([tierCost(1), tierCost(2), tierCost(3)], [P1, P2, P3]);
   for (const t of [1, 2, 3] as const) assert.equal(premiumCost(tierItem("ring", "eclipse", t)), tierCost(t));
 });
 
@@ -70,7 +75,8 @@ test("a court and a header have tiers II and III too, each at its own price and 
     [premiumCost("court:BOS@2"), premiumCost("court:BOS@3"), premiumNeeds("court:BOS@3")],
     [I * COINS.TIER_PRICE_STEPS[1], I * COINS.TIER_PRICE_STEPS[2], "court:BOS@2"],
   );
-  assert.equal(premiumCost("header:spotlight@3"), Math.min(III * COINS.TIER_PRICE_STEPS[2], COINS.TIER_PRICE_CAP));
+  assert.equal(premiumCost("header:spotlight@3"), P3);
+  assert.equal(premiumCost("court:finals@3"), Math.min(III * COINS.TIER_PRICE_STEPS[2], COINS.TIER_PRICE_CAP));
   assert.equal(premiumNeeds("header:aurora@2"), "header:aurora");
 });
 
@@ -86,5 +92,34 @@ test("unknown sets, courts and headers, and a tier past III or written @1, have 
   for (const id of ["ring:nope", "court:nowhere", "header:nope", "ring:dynasty@4", "ring:dynasty@1", ""]) {
     assert.equal(premiumCost(id), null, id);
     assert.equal(premiumNeeds(id), null, id);
+  }
+});
+
+// ── The Premium shelf (isPremiumItem) ────────────────────────────────
+
+test("the Premium shelf: the sets, and the courts and headers that aren't a team's, a default, a band or a special", () => {
+  const premium = (slot: "ring" | "color" | "court" | "header" | "jersey", key: string) => isPremiumItem(slot, key);
+  assert.deepEqual(
+    [premium("ring", "dynasty"), premium("color", "voltage"), premium("court", "neon"), premium("header", "aurora")],
+    [true, true, true, true],
+  );
+  assert.deepEqual(
+    [
+      premium("ring", "gold"),
+      premium("court", "BOS"),
+      premium("court", "usa"),
+      premium("court", "heat-check"),
+      premium("header", "band-royal"),
+      premium("header", "kit-fog"),
+      premium("jersey", "12"),
+    ],
+    [false, false, false, false, false, false, false],
+  );
+});
+
+test("names off the object's prototype aren't premium", () => {
+  for (const key of ["constructor", "toString"]) {
+    assert.equal(isPremiumItem("court", key), false);
+    assert.equal(isPremiumItem("ring", key), false);
   }
 });

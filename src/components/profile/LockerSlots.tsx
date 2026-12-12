@@ -36,10 +36,14 @@ export default function LockerSlots({
       {SLOTS.map((slot) => {
         const item = worn[slot];
         return (
-          <div key={slot} className="flex items-center gap-3 rounded-xl bg-neutral-950/60 px-3 py-2">
+          // A jersey's five tier chips drop under its name on a phone rather than squeeze it.
+          <div
+            key={slot}
+            className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl bg-neutral-950/60 px-3 py-2"
+          >
             <button
               onClick={() => onPick(slot)}
-              className="flex min-w-0 flex-1 items-center gap-3 text-left"
+              className="flex min-w-[11rem] flex-1 items-center gap-3 text-left"
               aria-label={`Choose your ${SLOT_LABELS[slot].toLowerCase()}`}
             >
               <span className="flex h-10 w-14 shrink-0 items-center justify-center">
@@ -64,7 +68,9 @@ export default function LockerSlots({
               </span>
             ) : (
               item && (
-                <LockerTierChips item={item} owned={owned} coins={coins} busy={busy} onBuy={onBuy} onWear={onWear} />
+                <span className="ml-auto">
+                  <LockerTierChips item={item} owned={owned} coins={coins} busy={busy} onBuy={onBuy} onWear={onWear} />
+                </span>
               )
             )}
           </div>

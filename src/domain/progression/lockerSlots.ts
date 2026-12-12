@@ -1,8 +1,8 @@
 import { isLockerJerseyKey, jerseyAvatarPlayer, jerseyKey } from "@/domain/players/jerseyAvatar";
 import { COINS } from "./coins";
 import { FRANCHISES, NAME_COLORS, RINGS, type ProfileStyle } from "./cosmetics";
-import { COURTS, HEADERS, PREMIUM_SETS } from "./premiumCosmetics";
-import { parseTierItem, SLOTS, tierPrice, type Slot, type Tier } from "./cosmeticTiers";
+import { COURTS, HEADERS, isPremiumItem, PREMIUM_SETS } from "./premiumCosmetics";
+import { parseTierItem, SLOTS, tierPrice, type Slot, type Tier, type UpperTier } from "./cosmeticTiers";
 import { isKitKey, pinnyKit } from "./practiceKits";
 
 /**
@@ -16,15 +16,17 @@ import { isKitKey, pinnyKit } from "./practiceKits";
  */
 export function tierOnePrice(slot: Slot, key: string): number | null {
   if (isKitKey(key)) return null;
+  // The Premium shelf has its own ladder (COINS.PREMIUM_PRICES).
+  if (isPremiumItem(slot, key)) return COINS.PREMIUM_PRICES[0];
   const own = <T>(table: Record<string, T>): T | undefined =>
     Object.prototype.hasOwnProperty.call(table, key) ? table[key] : undefined;
   switch (slot) {
     case "jersey":
       return isLockerJerseyKey(key) ? COINS.JERSEY_COST : null;
     case "color":
-      return own(PREMIUM_SETS) ? COINS.PREMIUM_TIERS[0] : (own(NAME_COLORS)?.cost ?? null);
+      return own(NAME_COLORS)?.cost ?? null;
     case "ring":
-      return own(PREMIUM_SETS) ? COINS.PREMIUM_TIERS[0] : (own(RINGS)?.cost ?? null);
+      return own(RINGS)?.cost ?? null;
     case "court":
       return own(COURTS)?.cost ?? null;
     case "header":
@@ -36,6 +38,8 @@ export function tierOnePrice(slot: Slot, key: string): number | null {
 export function cosmeticPrice(id: string): number | null {
   const item = parseTierItem(id);
   if (!item) return null;
+  // Premium items have their own ladder (10,000, 25,000, 50,000).
+  if (isPremiumItem(item.slot, item.key)) return COINS.PREMIUM_PRICES[item.tier - 1] ?? null;
   const base = tierOnePrice(item.slot, item.key);
   return base === null ? null : tierPrice(base, item.tier);
 }
@@ -52,7 +56,7 @@ export interface WornItem {
 
 /** What a GM wears in each slot, and at which tier (null for an empty slot; a photo or initials isn't a jersey). */
 export function wornItems(style: ProfileStyle): Record<Slot, WornItem | null> {
-  const item = (slot: Slot, key: string | undefined, label: string | undefined, tier: 2 | 3 | undefined) =>
+  const item = (slot: Slot, key: string | undefined, label: string | undefined, tier: UpperTier | undefined) =>
     key && label ? { slot, key, label, tier: (tier ?? 1) as Tier, ...(isKitKey(key) ? { default: true } : {}) } : null;
   const pinny = pinnyKit(style.avatar);
   const legend = jerseyAvatarPlayer(style.avatar);
@@ -112,24 +116,22 @@ export const SLOT_CATEGORIES: Record<Slot, readonly LockerCategory[]> = {
 };
 
 const FRANCHISE_IDS = new Set(FRANCHISES.map((f) => f.id));
-/** Courts for an event or earned in play (Team USA, the Finals, the streak and Daily Draft courts). */
-const SPECIAL_COURTS = new Set(["usa", "finals"]);
 
 /** The category an item is shown under in its slot ("ring", "gold" -> "colors"). */
 export function itemCategory(slot: Slot, key: string): LockerCategory {
   if (isKitKey(key) || pinnyKit(key)) return "default";
   if (slot === "jersey") return "players";
   if (FRANCHISE_IDS.has(key)) return "teams";
-  if ((slot === "color" || slot === "ring") && PREMIUM_SETS[key]) return "premium";
+  if (isPremiumItem(slot, key)) return "premium";
   switch (slot) {
     case "color":
       return NAME_COLORS[key]?.gradient ? "gradients" : "colors";
     case "ring":
       return RINGS[key]?.css.startsWith("conic") ? "gradients" : "colors";
     case "court":
-      return COURTS[key]?.earnedBy || SPECIAL_COURTS.has(key) ? "specials" : "premium";
+      return "specials";
     case "header":
-      return HEADERS[key]?.plain ? "colors" : "premium";
+      return "colors";
   }
 }
 

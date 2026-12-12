@@ -155,3 +155,8 @@ test("an unknown kit is ignored, and a value with no kit (a guest, the CPU) keep
   assert.deepEqual(parseStyle('style:{"d":"neon","r":"gold"}'), { avatar: null, ring: "gold" });
   assert.deepEqual(parseStyle(null), { avatar: null });
 });
+
+test("a jersey's tier reads back up to V; any other slot's past III is dropped", () => {
+  const s = parseStyle('style:{"a":"jersey:1","at":5,"r":"gold","rt":4}');
+  assert.deepEqual([s.avatarTier, s.ringTier], [5, undefined]);
+});

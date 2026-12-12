@@ -7,9 +7,12 @@ import {
   TIER_NAMES,
   tierCost,
   tierItem,
-  TIERS,
   type Tier,
 } from "@/domain/progression/premiumCosmetics";
+import { slotTiers } from "@/domain/progression/cosmeticTiers";
+
+/** A set's tiers: I to III. */
+const SET_TIERS = slotTiers("ring");
 
 /** A ring or name color at a tier, as a style patch. */
 export function tierPatch(type: "ring" | "color", key: string, tier: Tier): Partial<ProfileStyle> {
@@ -41,7 +44,7 @@ export default function PremiumTierShop({
   onBuy: (item: string, patch: Partial<ProfileStyle>) => void;
   onWear: (patch: Partial<ProfileStyle>) => void;
 }) {
-  const [first, second, third] = TIERS.map(tierCost);
+  const [first, second, third] = SET_TIERS.map(tierCost);
   return (
     <div className="mt-3 rounded-xl border border-amber-500/25 bg-amber-500/5 p-3">
       <p className="text-2xs font-bold uppercase tracking-widest text-amber-300">Premium</p>
@@ -71,7 +74,7 @@ export default function PremiumTierShop({
                 <p className="text-xs font-semibold text-white">
                   {set.label}{" "}
                   <span className="font-mono text-2xs text-neutral-500">
-                    {TIERS.map((t) => (t <= have ? TIER_NAMES[t] : "·")).join(" ")}
+                    {SET_TIERS.map((t) => (t <= have ? TIER_NAMES[t] : "·")).join(" ")}
                   </span>
                 </p>
                 <div className="mt-1 flex flex-wrap gap-1.5">

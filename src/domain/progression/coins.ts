@@ -66,12 +66,16 @@ export const COINS = {
   JERSEY_COST: 150, // Per jersey avatar
   /** Most coins one player can earn per Eastern day from games, missions and streaks (hourly standings pay aside). */
   DAILY_CAP: 10000,
-  /** Premium cosmetics (src/domain/progression/premiumCosmetics): tier I, II and III of a ring or name
-   *  color (each upgrade paid on its own), and the three price levels of courts and headers. */
+  /** The three price levels of courts and headers (src/domain/progression/premiumCosmetics): team ones at
+   *  the first, specials at the second and third. */
   PREMIUM_TIERS: [2000, 5000, 10000] as const,
-  /** Every cosmetic's tiers II and III (src/domain/progression/cosmeticTiers): tier I's price times these,
-   *  each upgrade paid on its own, rounded to 50 and never more than TIER_PRICE_CAP. */
-  TIER_PRICE_STEPS: [1, 2.5, 5] as const,
+  /** The locker's Premium items (rings and name color sets, premium courts and headers): tier I, II and III,
+   *  each upgrade paid on its own. Far above anything else, and no achievement needed. */
+  PREMIUM_PRICES: [10000, 25000, 50000] as const,
+  /** Every cosmetic's tiers past I (src/domain/progression/cosmeticTiers): tier I's price times these
+   *  (II to V; only jerseys go past III), each upgrade paid on its own, rounded to 50 and never more than
+   *  TIER_PRICE_CAP. */
+  TIER_PRICE_STEPS: [1, 2.5, 5, 10, 20] as const,
   TIER_PRICE_CAP: 25000,
 
   // Daily draft leaderboard (top 5 by power, wins only)

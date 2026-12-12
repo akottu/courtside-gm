@@ -2,7 +2,7 @@ import PlayerSilhouette from "./PlayerSilhouette";
 import PracticePinny from "./PracticePinny";
 import { firstHex, parseStyle, RINGS } from "@/domain/progression/cosmetics";
 import { PREMIUM_SETS } from "@/domain/progression/premiumCosmetics";
-import { JERSEY_EFFECTS, RING_EFFECTS, TIER_NAMES, tierEffects, type Tier } from "@/domain/progression/cosmeticTiers";
+import { jerseyFoil, RING_EFFECTS, TIER_NAMES, tierEffects, type Tier } from "@/domain/progression/cosmeticTiers";
 import { jerseyAvatarPlayer } from "@/domain/players/jerseyAvatar";
 import { pinnyKit } from "@/domain/progression/practiceKits";
 import { jerseyNumber } from "@/domain/types";
@@ -75,7 +75,7 @@ function Picture({
   name: string | null;
   url: string | null;
   size: number;
-  /** A jersey's tier: II a light sweeps across it, III a holo rainbow. */
+  /** A jersey's tier: II to V, a white, gold, diamond or prism sheen (jerseyFoil). */
   tier: Tier;
   className?: string;
 }) {
@@ -84,8 +84,7 @@ function Picture({
 
   const legend = jerseyAvatarPlayer(url);
   if (legend) {
-    const effects = tierEffects(JERSEY_EFFECTS, [], tier);
-    const foil = effects.has("holo") ? "holo" : effects.has("shine") ? "shine" : undefined;
+    const foil = jerseyFoil(tier);
     return (
       <span
         style={dimension}
