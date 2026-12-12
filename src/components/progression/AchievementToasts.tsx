@@ -1,5 +1,7 @@
 "use client";
 
+import Icon from "@/components/ui/Icon";
+
 import Link from "next/link";
 import { useEffect } from "react";
 import PlayerSilhouette from "@/components/ui/PlayerSilhouette";
@@ -94,8 +96,8 @@ export default function AchievementToasts() {
                 <RewardPreview reward={a.reward} size={36} />
               </span>
             ) : (
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-500/15 text-xl">
-                🏆
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-500/15 text-xl text-brand-400">
+                <Icon name="trophy" />
               </span>
             )}
             <div className="min-w-0 flex-1 text-left">

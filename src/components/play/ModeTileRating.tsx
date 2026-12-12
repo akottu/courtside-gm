@@ -2,6 +2,7 @@ import { modeRatingFormat } from "@/domain/modes/catalog";
 import type { BoardPlace } from "@/domain/progression/modeBoards";
 import type { ModeRatingRow } from "@/hooks/useModeRatings";
 import { ordinal } from "@/domain/progression/ratingPay";
+import { IconText } from "@/components/ui/Icon";
 
 /**
  * A mode tile's rating: the player's, or nothing in a mode they haven't played,
@@ -32,7 +33,8 @@ export default function ModeTileRating({
     <span title="Your rating" className={`font-mono font-bold ${tone}`}>
       {lead && (
         <span className="mr-1.5 font-sans text-[0.8em] text-white" title="What its standings rank by first">
-          {lead}
+          {/* Its icon from the icon set, never the raw emoji. */}
+          <IconText text={lead} />
         </span>
       )}
       {r.rating}

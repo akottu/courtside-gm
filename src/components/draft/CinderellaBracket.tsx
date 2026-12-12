@@ -1,5 +1,7 @@
 "use client";
 
+import Icon from "@/components/ui/Icon";
+
 import { useState } from "react";
 import { cpuTierColor, DIFFICULTY_LABELS } from "@/domain/cpu/cpu";
 import {
@@ -118,7 +120,7 @@ export default function CinderellaBracket({ bracket }: { bracket: Bracket }) {
       <Columns columns={tab === "final" ? finalColumns : regionColumns(tab)} />
       {bracket.champion && (
         <p className="text-center text-sm text-neutral-300">
-          🏆 Champion:{" "}
+          <Icon name="trophy" className="text-amber-300" /> Champion:{" "}
           <span className="font-bold text-amber-300">
             {bracket.champion.you ? "You" : `(${bracket.champion.seed}) ${bracket.champion.name}`}
           </span>
