@@ -65,7 +65,7 @@ export const COINS = {
   // Cosmetic costs
   JERSEY_COST: 150, // Per jersey avatar
   /** Most coins one player can earn per Eastern day from games, missions and streaks (hourly standings pay aside). */
-  DAILY_CAP: 5000,
+  DAILY_CAP: 10000,
   /** Premium cosmetics (src/domain/progression/premiumCosmetics): tier I, II and III of a ring or name
    *  color (each upgrade paid on its own), and the three price levels of courts and headers. */
   PREMIUM_TIERS: [2000, 5000, 10000] as const,
