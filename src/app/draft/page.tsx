@@ -13,6 +13,7 @@ import { currentChallenge } from "@/domain/progression/weeklyChallenge";
 import { fetchChallenge } from "@/data/lineupChallenges";
 import { isValidPoolId, playersByIds } from "@/domain/players/pools";
 import { dailyTheme } from "@/domain/progression/dailyThemes";
+import { challengeCpu } from "@/domain/progression/boardLevels";
 import { categoryName } from "@/domain/simulation/stats";
 import { isPoolUnlocked } from "@/domain/progression/poolUnlocks";
 import { viablePools } from "@/domain/players/randomPool";
@@ -178,8 +179,8 @@ function DraftPageInner() {
     const diffParam = searchParams.get("diff");
     const baseDifficulty: CpuDifficulty =
       diffParam && CPU_DIFFICULTIES.has(diffParam) ? (diffParam as CpuDifficulty) : "starter";
-    // Weekly challenge is always an All-NBA CPU (the old "hard")
-    const difficulty: CpuDifficulty = challenge ? "superstar" : baseDifficulty;
+    // The Weekly Challenge's CPU is the week's (src/domain/progression/boardLevels challengeCpu).
+    const difficulty: CpuDifficulty = challenge ? challengeCpu(challenge.week) : baseDifficulty;
     initializedRef.current = true;
     startDraft(validCategory, challenge?.week ?? null, challenge ? true : starsOnly, difficulty, scrubsOnly, isReplay);
   }, [

@@ -53,6 +53,7 @@ import {
 } from "@/domain/modes/fullGm";
 import { historyOf, serializeModeRoster, seriesLogOf, type GameMode } from "@/domain/modes/modeRecord";
 import { challengeSeed } from "@/domain/progression/weeklyChallenge";
+import { challengeCpu, dailyCpu } from "@/domain/progression/boardLevels";
 import { currentModeWeek, easternDay, modeWeekDay } from "@/domain/progression/modeOfTheWeek";
 import { dailyTheme } from "@/domain/progression/dailyThemes";
 import { buildGameRecord, type NewGameRecord } from "@/domain/gameRecord";
@@ -193,7 +194,9 @@ export function playBotBoardGame(
   if (board.kind === "daily") {
     const daily = dailyTheme();
     if (daily.pool.length < 10) return null;
-    start = withSeed(seed, () => createDraftFromPool(daily.theme.id, daily.pool));
+    start = withSeed(seed, () =>
+      createDraftFromPool(daily.theme.id, daily.pool, ["user"], false, dailyCpu(daily.dateLabel)),
+    );
   } else {
     // The week's draw, as everyone gets it; then the bot's own choices.
     start = withSeed(challengeSeed(board.week), () =>
@@ -202,7 +205,7 @@ export function playBotBoardGame(
         getPool(board.category).filter((p) => p.rating >= 80),
       ),
     );
-    start.difficulty = "superstar";
+    start.difficulty = challengeCpu(board.week);
   }
   return withSeed(seed, () => finishBoardGame(botId, botSkill, seed, start, board));
 }

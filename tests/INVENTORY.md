@@ -6,7 +6,7 @@ Every action a player or the server can take, read from the code, and the tests 
 - **Tests** (generated): the test files that import the rule, reach the route and name the op, visit the page, or name the database function or table. Guard tests (`api/guards/`) cover every route's refusal of callers without credentials.
 - **Happy / Sad / Invalid** (written by people): `yes` when a test in the Tests column checks that path, `missing`, or `n/a: <reason>` when the path can't happen. **Notes** (written by people): anything a reader needs, e.g. “only reached through X”.
 
-**961 actions: 939 have all three paths, 22 are missing at least one, 0 are unreviewed.**
+**968 actions: 946 have all three paths, 22 are missing at least one, 0 are unreviewed.**
 
 ## API /api/account/admin
 
@@ -795,6 +795,13 @@ Every action a player or the server can take, read from the code, and the tests 
 | `progression/bestLineups.ts modeIdOf` | [unit/group/groupGames.test.ts](unit/group/groupGames.test.ts), [unit/progression/bestLineups.test.ts](unit/progression/bestLineups.test.ts) | yes | n/a: every row has a mode id | yes |  |
 | `progression/bestLineups.ts resultLine` | [unit/progression/bestLineups.test.ts](unit/progression/bestLineups.test.ts) | yes | yes | n/a: takes a saved game row |  |
 | `progression/bestLineups.ts vsPoolLine` | [unit/progression/bestLineups.test.ts](unit/progression/bestLineups.test.ts) | yes | yes | n/a: takes a best lineup bestLineups built | bestLineups.test.ts: below a top 5, above a Blacktop top 3; sad: a pool that's gone says nothing |
+| `progression/boardLevels.ts boardLevel` | [unit/progression/boardLevels.test.ts](unit/progression/boardLevels.test.ts) | yes | n/a: every id draws a level | n/a: any id string is a valid key |  |
+| `progression/boardLevels.ts challengeCpu` | [unit/progression/boardLevels.test.ts](unit/progression/boardLevels.test.ts) | yes | yes | n/a: takes a week id |  |
+| `progression/boardLevels.ts challengeFreshRolls` | [unit/progression/boardLevels.test.ts](unit/progression/boardLevels.test.ts) | yes | yes | n/a: takes a week id |  |
+| `progression/boardLevels.ts dailyCpu` | [unit/progression/boardLevels.test.ts](unit/progression/boardLevels.test.ts) | yes | yes | n/a: takes a day |  |
+| `progression/boardLevels.ts dailyRanksLosses` | [unit/progression/boardLevels.test.ts](unit/progression/boardLevels.test.ts) | yes | yes | n/a: takes a day |  |
+| `progression/boardLevels.ts modeWeekCpu` | [unit/progression/boardLevels.test.ts](unit/progression/boardLevels.test.ts) | yes | yes | n/a: takes a week id |  |
+| `progression/boardLevels.ts seriesMargin` | [unit/progression/boardLevels.test.ts](unit/progression/boardLevels.test.ts) | yes | yes | yes |  |
 | `progression/coins.ts gameCoins` | [unit/progression/gameCoins.test.ts](unit/progression/gameCoins.test.ts), [unit/progression/groupPlaceCoins.test.ts](unit/progression/groupPlaceCoins.test.ts) | yes | yes | yes |  |
 | `progression/coins.ts groupPlaceCoins` | [api/group/gauntletClose.test.ts](api/group/gauntletClose.test.ts), [api/group/sealedVsCpus.test.ts](api/group/sealedVsCpus.test.ts), [unit/progression/groupPlaceCoins.test.ts](unit/progression/groupPlaceCoins.test.ts) | yes | yes | yes | unit/progression/groupPlaceCoins.test.ts: 1st = a non-Standard win's coins, 2nd-8th = a loss's, 0/negative/fractional/NaN never get the winner's coins. GROUP_PRIZES agreeing with it is a configuration check (not written). |
 | `progression/coins.ts groupPrizeLines` | [unit/progression/groupPlaceCoins.test.ts](unit/progression/groupPlaceCoins.test.ts) | yes | n/a: a field always has prizes | yes | Labels 1st, 2nd… per prize (groupPlaceCoins.test). |
@@ -868,7 +875,7 @@ Every action a player or the server can take, read from the code, and the tests 
 | `progression/modeOfTheWeek.ts currentModeWeekDay` | [api/games/save.test.ts](api/games/save.test.ts), [api/rewards/modeWeek.test.ts](api/rewards/modeWeek.test.ts), [unit/progression/poolOpenToEveryone.test.ts](unit/progression/poolOpenToEveryone.test.ts) | yes | n/a: every moment has a day | n/a: takes a Date | through the API test's game in today's pool |
 | `progression/modeOfTheWeek.ts dayInWeek` | [unit/progression/modeOfTheWeek.test.ts](unit/progression/modeOfTheWeek.test.ts) | yes | yes | n/a: covered by Sad | first and last day, the days either side |
 | `progression/modeOfTheWeek.ts easternDay` | [api/cron/backfill.test.ts](api/cron/backfill.test.ts), [api/mode-week/start.test.ts](api/mode-week/start.test.ts), [unit/progression/bestLineups.test.ts](unit/progression/bestLineups.test.ts) | yes | n/a: every moment has a day | n/a: takes a Date |  |
-| `progression/modeOfTheWeek.ts modeWeekById` | [unit/progression/modeOfTheWeek.test.ts](unit/progression/modeOfTheWeek.test.ts), [unit/progression/modeWeekCounts.test.ts](unit/progression/modeWeekCounts.test.ts) | yes | n/a: covered by Invalid | yes | not a Thursday, bad dates |
+| `progression/modeOfTheWeek.ts modeWeekById` | [unit/progression/boardLevels.test.ts](unit/progression/boardLevels.test.ts), [unit/progression/modeOfTheWeek.test.ts](unit/progression/modeOfTheWeek.test.ts), [unit/progression/modeWeekCounts.test.ts](unit/progression/modeWeekCounts.test.ts) | yes | n/a: covered by Invalid | yes | not a Thursday, bad dates |
 | `progression/modeOfTheWeek.ts modeWeekDay` | [api/cron/backfill.test.ts](api/cron/backfill.test.ts), [unit/progression/bestLineups.test.ts](unit/progression/bestLineups.test.ts), [unit/progression/modeOfTheWeek.test.ts](unit/progression/modeOfTheWeek.test.ts), [unit/progression/modeWeekCounts.test.ts](unit/progression/modeWeekCounts.test.ts) | yes | yes | n/a: callers check the day with dayInWeek | the Daily Draft pool, or a big one when too small; seeds differ by day |
 | `progression/modeOfTheWeek.ts modeWeekRotation` | [unit/progression/modeOfTheWeek.test.ts](unit/progression/modeOfTheWeek.test.ts) | yes | yes | n/a: any Thursday id gives the rotation as it stood | new modes only from their Thursday; earlier weeks keep their mode; every mode comes up |
 | `progression/modeOfTheWeek.ts openModeWeek` | [unit/progression/modeOfTheWeek.test.ts](unit/progression/modeOfTheWeek.test.ts) | yes | yes | n/a: covered by Sad | last week, other mode, no ?week= |

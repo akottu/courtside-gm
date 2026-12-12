@@ -16,6 +16,7 @@ import { random, withSeed } from "@/domain/rng";
 import { poolPlayersNeeded } from "@/domain/modes/poolNeeds";
 import type { GameMode } from "@/domain/modes/modeRecord";
 import { dailyTheme } from "./dailyThemes";
+import { modeWeekCpu } from "./boardLevels";
 import { eastern, easternMidnight } from "./weeklyChallenge";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -84,10 +85,10 @@ function weekOf(thursdayUtc: number): ModeWeek {
   const n = Math.round(thursdayUtc / WEEK_MS);
   const rotation = modeWeekRotation(id);
   const mode = rotation[((n % rotation.length) + rotation.length) % rotation.length];
-  const cpu = withSeed(
-    `mode-week-${id}:setup`,
-    () => CPU_TIER_IDS[Math.floor(random("mode-week-cpu") * CPU_TIER_IDS.length)],
-  );
+  // From its new rules a week's CPU comes from the board's range (boardLevels); before, any level.
+  const cpu =
+    modeWeekCpu(id) ??
+    withSeed(`mode-week-${id}:setup`, () => CPU_TIER_IDS[Math.floor(random("mode-week-cpu") * CPU_TIER_IDS.length)]);
   return {
     id,
     mode,

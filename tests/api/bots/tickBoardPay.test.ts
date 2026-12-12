@@ -86,14 +86,15 @@ const gained = async (ids: string[], before: number[]) => (await coinsOf(ids)).m
 
 // ── Daily Draft ───────────────────────────────────────────────────────────────
 
-test("a pass pays yesterday's Daily Draft top five by team rating, once each; the sixth and the non-wins nothing", async () => {
+test("a pass pays yesterday's Daily Draft top five by team rating, once each; the sixth and below nothing", async () => {
   const at = nextMorning();
   const yesterday = new Date(at.getTime() - 24 * HOUR);
   const ids = await players(8);
   await addGames([
     // Six wins, team ratings 90 down to 85, in the players' order.
     ...ids.slice(0, 6).map((id, i) => dailyWin(id, yesterday, 90 - i)),
-    // A better team that lost, and a Gauntlet round that drew the same pool: not the Daily Draft's board.
+    // A better team that lost (on the board, below every win), and a Gauntlet round that drew the same
+    // pool (not the Daily Draft's board).
     dailyWin(ids[6], yesterday, 99, { user_won: false, series_result: "2-4" }),
     dailyWin(ids[7], yesterday, 99, { mode: "gauntlet" }),
   ]);
@@ -108,6 +109,34 @@ test("a pass pays yesterday's Daily Draft top five by team rating, once each; th
   );
   // Player 7 (the Gauntlet win with the best team) is also yesterday's Featured GM.
   assert.deepEqual(await gained(ids, before), [...DAILY_PRIZES, 0, 0, COINS.FEATURED_GM]);
+});
+
+test("a pass ranks yesterday's Daily Draft by result, then margin, then team: a sweep over a better 4-3 team, losses paid below the wins", async () => {
+  const at = nextMorning();
+  const yesterday = new Date(at.getTime() - 24 * HOUR);
+  const ids = await players(5);
+  await addGames([
+    dailyWin(ids[0], yesterday, 80, { series_result: "4-0" }),
+    dailyWin(ids[1], yesterday, 95, { series_result: "4-3" }),
+    // Losses: the closer one first, whatever the team.
+    dailyWin(ids[2], yesterday, 70, { user_won: false, series_result: "4-3" }),
+    dailyWin(ids[3], yesterday, 99, { user_won: false, series_result: "4-1" }),
+    // A GM's best game counts: this one's win, not its loss.
+    dailyWin(ids[4], yesterday, 99, { user_won: false, series_result: "4-0" }),
+    dailyWin(ids[4], new Date(yesterday.getTime() + HOUR), 60, { series_result: "4-2" }),
+  ]);
+
+  await passAt(GET, at, ids);
+
+  const ref = easternDay(yesterday);
+  // Places: player 0 (4-0 win), 4 (4-2 win), 1 (4-3 win, the best team), 2 (the closer loss), 3.
+  assert.deepEqual(await paidFrom(ids, "daily_place"), [
+    [0, ref, DAILY_PRIZES[0]],
+    [1, ref, DAILY_PRIZES[2]],
+    [2, ref, DAILY_PRIZES[3]],
+    [3, ref, DAILY_PRIZES[4]],
+    [4, ref, DAILY_PRIZES[1]],
+  ]);
 });
 
 test("a pass doesn't pay today's Daily Draft, which hasn't closed", async () => {

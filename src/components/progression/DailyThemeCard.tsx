@@ -14,6 +14,8 @@ import Link from "next/link";
 import Avatar from "@/components/ui/Avatar";
 import { useAuth } from "@/hooks/AuthContext";
 import { dailyTheme } from "@/domain/progression/dailyThemes";
+import { dailyCpu, dailyRanksLosses } from "@/domain/progression/boardLevels";
+import { DIFFICULTY_LABELS } from "@/domain/cpu/cpu";
 import { poolSize } from "@/domain/players/pools";
 import { supabase } from "@/data/supabase";
 import { DAILY_PRIZES } from "@/domain/progression/coins";
@@ -69,6 +71,10 @@ export default function DailyThemeCard({
   // Yesterday's board: the theme of the day before today's midnight ET.
   const yesterday = useMemo(() => ({ theme: dailyTheme(new Date(dayStart - 12 * 3600_000)).theme }), [dayStart]);
   const [tab, setTab] = useState<Tab>("today");
+  // From the new board rules, every game ranks (src/domain/progression/boardLevels).
+  const newRules = dailyRanksLosses(dateLabel);
+  const yesterdayLabel = useMemo(() => dailyTheme(new Date(dayStart - 12 * 3600_000)).dateLabel, [dayStart]);
+  const boardNewRules = dailyRanksLosses(tab === "today" ? dateLabel : yesterdayLabel);
   // Every winner of each day's board, best first (today's loads on mount for "You're 3rd").
   // The home page arrives with today's board filled in (src/data/homeLoaders).
   const seed = useHomeSeed();
@@ -144,8 +150,18 @@ export default function DailyThemeCard({
         <li>
           It&rsquo;s a Standard draft against the CPU: bid on players, fill your five, and a best-of-7 decides it.
         </li>
-        <li>Play as many times as you like. Only wins go on the board, and your best win counts.</li>
-        <li>The board ranks wins by team power, chemistry included.</li>
+        {newRules ? (
+          <>
+            <li>Today&rsquo;s CPU is {DIFFICULTY_LABELS[dailyCpu(dateLabel)]}, the same for everyone.</li>
+            <li>Play as many times as you like. Every game goes on the board, and your best one counts.</li>
+            <li>The board ranks wins first, then the series margin (4-0 beats 4-3), then team power.</li>
+          </>
+        ) : (
+          <>
+            <li>Play as many times as you like. Only wins go on the board, and your best win counts.</li>
+            <li>The board ranks wins by team power, chemistry included.</li>
+          </>
+        )}
         <li>The top five are paid the next day: {prizeLine(REWARDS)}.</li>
         <li>Free to play even if the pool is locked for you.</li>
       </EventInfo>
@@ -183,7 +199,9 @@ export default function DailyThemeCard({
           )}
         </p>
       ) : past && user && ranked ? (
-        <p className="text-[15px] text-neutral-300">You didn&rsquo;t win a draft yesterday.</p>
+        <p className="text-[15px] text-neutral-300">
+          {boardNewRules ? "You didn\u2019t play yesterday\u2019s draft." : "You didn\u2019t win a draft yesterday."}
+        </p>
       ) : past ? (
         <p className="text-[15px] text-neutral-300">{yesterday.theme.description}</p>
       ) : (
@@ -217,7 +235,8 @@ export default function DailyThemeCard({
           </div>
           {/* How the board is ranked (each row shows its place's coins). */}
           <p className="text-2xs text-neutral-500 md:self-end">
-            {past ? "Ranked" : "Live standings · ranked"} by power · wins only
+            {past ? "Ranked" : "Live standings · ranked"} by{" "}
+            {boardNewRules ? "result, then power" : "power · wins only"}
           </p>
           {entries === null ? (
             <div className="flex flex-col gap-1.5 md:self-start">
@@ -227,7 +246,13 @@ export default function DailyThemeCard({
             </div>
           ) : entries.length === 0 ? (
             <p className="rounded-xl md:self-start border border-neutral-800 bg-neutral-900/40 px-4 py-5 text-center text-xs text-neutral-500">
-              {tab === "today" ? "No wins yet today. Be the first on the board." : "Nobody won yesterday's draft."}
+              {tab === "today"
+                ? newRules
+                  ? "No games yet today. Be the first on the board."
+                  : "No wins yet today. Be the first on the board."
+                : boardNewRules
+                  ? "Nobody played yesterday's draft."
+                  : "Nobody won yesterday's draft."}
             </p>
           ) : (
             <ol className="flex flex-col gap-1.5 md:self-start">
@@ -301,7 +326,7 @@ export default function DailyThemeCard({
                 <UnrankedRow
                   name={displayName ?? "You"}
                   avatar={avatarUrl}
-                  note="No win yet today"
+                  note={newRules ? "No game yet today" : "No win yet today"}
                   below={entries.length > 0}
                 />
               )}
