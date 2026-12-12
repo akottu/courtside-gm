@@ -7,7 +7,6 @@ import Icon from "@/components/ui/Icon";
 import { card, PageHeader, PageMain, SectionLabel } from "@/components/ui";
 import { useAuth } from "@/hooks/AuthContext";
 import { useMyStyle } from "@/hooks/AchievementsContext";
-import { courtInitials } from "@/components/ui/CourtFloor";
 import { parseStyle, wornCourt } from "@/domain/progression/cosmetics";
 import {
   BOARD_SIZE,
@@ -371,7 +370,6 @@ export default function FranchisePage() {
                           paid={t.roster}
                           coach={t.coach}
                           court={wornCourt(parseStyle(t.avatar))}
-                          initials={courtInitials(t.name)}
                         />
                       )}
                     </div>
@@ -421,7 +419,6 @@ function RosterCard({
   coach?: FCoach | null;
   month: string | undefined;
 }) {
-  const { displayName } = useAuth();
   const style = useMyStyle();
   return (
     <section aria-labelledby="roster-h" className={`${card} flex flex-col gap-3 p-4 sm:p-5`}>
@@ -433,14 +430,7 @@ function RosterCard({
           🌟 Co-Stars ×1.5
         </p>
       </div>
-      <FranchiseRoster
-        players={players}
-        paid={paid}
-        coach={coach}
-        month={month}
-        court={wornCourt(style)}
-        initials={courtInitials(displayName)}
-      />
+      <FranchiseRoster players={players} paid={paid} coach={coach} month={month} court={wornCourt(style)} />
     </section>
   );
 }

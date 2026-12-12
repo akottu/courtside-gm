@@ -35,7 +35,6 @@ export default function FranchiseRoster({
   startersOnly = false,
   coachEmpty,
   court,
-  initials,
 }: {
   players: Player[];
   paid: Pick<FranchisePlayerView, "id" | "paid">[];
@@ -54,8 +53,6 @@ export default function FranchiseRoster({
    * under it, the head coach at its head, as on their profile's Franchise team.
    */
   court?: string;
-  /** In the court's center circle. */
-  initials?: string;
 }) {
   const seated = seatGm(players);
   const stars = designateStars(seated);
@@ -118,7 +115,7 @@ export default function FranchiseRoster({
   if (court && !startersOnly) {
     return (
       <div className="grid min-w-0 grid-cols-1 gap-x-3 md:grid-cols-2 md:items-start">
-        <CourtFloor court={court} initials={initials} className="flex flex-col gap-1.5">
+        <CourtFloor court={court} className="flex flex-col gap-1.5">
           <ul className="flex min-w-0 flex-col gap-1.5">{seated.slice(0, STARTERS).map((_, i) => spot(i))}</ul>
         </CourtFloor>
         <Bench court={court} className="flex flex-col gap-1.5 md:-mt-3">

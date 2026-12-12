@@ -21,9 +21,8 @@ import { designateStars, gmImpact } from "@/domain/modes/fullGm";
 import type { SeriesResult as SimSeries } from "@/domain/simulation/simulation";
 import type { RosterEntry, Side } from "@/domain/types";
 import { ROSTER_SIZE } from "@/domain/types";
-import CourtFloor, { courtInitials } from "@/components/ui/CourtFloor";
+import CourtFloor from "@/components/ui/CourtFloor";
 import { useMyStyle } from "@/hooks/AchievementsContext";
-import { useAuth } from "@/hooks/AuthContext";
 import { useSeriesRecap } from "@/hooks/useSeriesRecap";
 import { type RecapSource } from "@/domain/recap/recapShared";
 import type { GameOrigin } from "@/hooks/gameOrigin";
@@ -86,7 +85,7 @@ interface ModeResultsProps {
   benched?: { user?: RosterEntry | null; cpu?: RosterEntry | null; label: string };
   /** The courts behind each lineup (premium cosmetics) and the user side's name for its center circle.
    *  Leave out for yours behind both lineups (the CPU plays on your court); head-to-head passes both. */
-  courts?: { user?: string | null; opp?: string | null; userName?: string };
+  courts?: { user?: string | null; opp?: string | null };
 }
 
 function baseRating(roster: (RosterEntry | null)[]): number {
@@ -127,10 +126,8 @@ export default function ModeResults({
 }: ModeResultsProps) {
   const rules = rulesOf(draft);
   const myStyle = useMyStyle();
-  const { displayName } = useAuth();
   const sides = sideCourts(courts, wornCourt(myStyle));
   const courtOf = (side: Side) => (side === "user" ? sides.user : sides.opp);
-  const courtName = (side: Side) => (side === "user" ? (courts?.userName ?? displayName) : opponent);
   const won = series.winner === "user";
   // Snake Draft and You Cut, I Choose have no money: no prices, no money highlights.
   const noMoney = !!draft.snake || !!draft.cut;
@@ -211,7 +208,6 @@ export default function ModeResults({
     return (
       <CourtFloor
         court={courtOf(side)}
-        initials={courtInitials(courtName(side))}
         frame="min-w-0 rounded-[18px] border border-neutral-800 bg-surface p-3 sm:p-4"
         bench={rows.length > ROSTER_SIZE ? rows.slice(ROSTER_SIZE) : undefined}
       >

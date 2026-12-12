@@ -95,20 +95,18 @@ const THREE = `M3 0 L3 ${CORNER_Y} A${ARC_R} ${ARC_R} 0 0 0 47 ${CORNER_Y} L47 0
  * the locker's swatches): the city band around the edge, and a half court at
  * its true shape (it never stretches): the baseline at the top with the rim,
  * the lane in the court's pattern, the free-throw circle and the 3-point
- * line, and the half-court line at the bottom through the center mark with
- * the GM's initials. `fit="width"` lays the half court across the full width
+ * line, and the half-court line at the bottom through the center mark (left
+ * empty: no initials or names on a court). `fit="width"` lays the half court across the full width
  * from the top (a roster on it; a taller box shows more floor below the
  * half-court line); `fit="height"` fits the whole half court in the box (a
  * swatch).
  */
 export default function CourtLines({
   court,
-  initials,
   fit = "width",
   tier = 1,
 }: {
   court: Court;
-  initials?: string;
   fit?: "width" | "height";
   /** The court's tier: each one past I adds a light sweep, glowing lines, then a pulse of light (what it lacks). */
   tier?: Tier;
@@ -204,9 +202,7 @@ export default function CourtLines({
                       ? `inset 0 0 0 4px ${court.center}, inset 0 0 0 6px ${court.trim}`
                       : glow,
                 }}
-              >
-                {initials && <Initials text={initials} on={court.centerShape} />}
-              </div>
+              ></div>
             ) : (
               <>
                 {/* The line color behind, the mark 2px in from it: a stroke around a clipped shape. */}
@@ -214,9 +210,7 @@ export default function CourtLines({
                 <div
                   className="absolute inset-[3px] flex items-start justify-center font-extrabold"
                   style={{ background: centerFill(court), clipPath: shape, color: ink }}
-                >
-                  {initials && <Initials text={initials} on={court.centerShape} />}
-                </div>
+                />
               </>
             )}
           </div>
@@ -235,9 +229,3 @@ export default function CourtLines({
 }
 
 const W = "#FFFFFF";
-
-/** The initials, on a dark chip where the mark is busy (sunburst, claw, ball). */
-function Initials({ text, on }: { text: string; on: CenterShape }) {
-  const busy = on === "sunburst" || on === "claw" || on === "ball";
-  return <span className={`mt-[18%] text-sm ${busy ? "rounded bg-black/70 px-1 text-white" : ""}`}>{text}</span>;
-}

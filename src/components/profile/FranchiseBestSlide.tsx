@@ -20,12 +20,10 @@ import LineupHeader from "./LineupHeader";
  */
 export default function FranchiseBestSlide({
   court,
-  initials,
   team,
   result,
 }: {
   court: string | undefined;
-  initials: string;
   team: FranchiseMonthTeam;
   result: FranchiseMonthResult | null;
 }) {
@@ -54,12 +52,7 @@ export default function FranchiseBestSlide({
       ) : !ready ? (
         <div className="aspect-[50/47] animate-pulse rounded-2xl bg-neutral-900/60" aria-label="Loading the team" />
       ) : (
-        <LineupCourt
-          court={court}
-          initials={initials}
-          seats={seats}
-          coach={coach ? coachView(coach, team.coach?.paid) : null}
-        />
+        <LineupCourt court={court} seats={seats} coach={coach ? coachView(coach, team.coach?.paid) : null} />
       )}
     </div>
   );

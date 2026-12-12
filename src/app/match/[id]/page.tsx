@@ -57,7 +57,7 @@ import SiteHeader from "@/components/site/SiteHeader";
 import { useAuth } from "@/hooks/AuthContext";
 import { useMyStyle } from "@/hooks/AchievementsContext";
 import { useGmStyle } from "@/hooks/useGmStyle";
-import CourtFloor, { courtInitials } from "@/components/ui/CourtFloor";
+import CourtFloor from "@/components/ui/CourtFloor";
 import { downhillCap, openSlots, rulesOf, type HistoryEntry } from "@/domain/draft/draft";
 import ModeRuleNote from "@/components/draft/ModeRuleNote";
 import ModeResults, { ResultActions } from "@/components/draft/ModeResults";
@@ -150,7 +150,7 @@ function matchTabTitle(match: MatchRow | null, userId: string | null): string | 
 
 function MatchPageInner({ params }: { params: { id: string } }) {
   const router = useRouter();
-  const { enabled, loading: authLoading, user, signInWithGoogle, displayName } = useAuth();
+  const { enabled, loading: authLoading, user, signInWithGoogle } = useAuth();
   const { match, myBid, loading, error, refresh } = useMatch(params.id, user?.id ?? null);
   // The opponent's court goes behind their roster; mine comes from my own look.
   const myStyle = useMyStyle();
@@ -575,7 +575,6 @@ function MatchPageInner({ params }: { params: { id: string } }) {
               </h2>
               <CourtFloor
                 court={wornCourt(myStyle)}
-                initials={courtInitials(displayName)}
                 className="flex flex-col gap-2"
                 bench={mySlots.length > ROSTER_SIZE ? mySlots.slice(ROSTER_SIZE) : undefined}
               >
@@ -1043,7 +1042,6 @@ function MatchPageInner({ params }: { params: { id: string } }) {
               </h2>
               <CourtFloor
                 court={wornCourt(oppStyle)}
-                initials={courtInitials(opp)}
                 className="flex flex-col gap-2"
                 bench={oppSlots.length > ROSTER_SIZE ? oppSlots.slice(ROSTER_SIZE) : undefined}
               >

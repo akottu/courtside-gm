@@ -1,6 +1,7 @@
 import { LEGACY_AFTER, MODE_UNLOCK_GAMES, MODE_UNLOCKS } from "./modeUnlocks";
 import playersData from "@/content/players.json";
 import { FRANCHISES, franchiseOf } from "./cosmetics";
+import { isCosmeticTeam, RETRO_TEAMS } from "./franchises";
 import type { GameRecord, SavedRosterSlot } from "@/domain/gameRecord";
 import { AVATAR_JERSEYS, AVATAR_PLAYERS } from "@/domain/players/jerseyAvatar";
 import { STARTING_BUDGET, type Player } from "@/domain/types";
@@ -895,6 +896,34 @@ for (const f of FRANCHISES) {
     `Win a series with ${need === 1 ? "a" : need} ${f.team} player${need === 1 ? "" : "s"}. Unlocks the ${f.team} name color and ring.`,
     gw((x) => roster(x).filter((s) => franchiseOf(s.team) === f.id).length >= need),
     { kind: "color", id: f.id },
+  );
+}
+
+// The retro teams (src/domain/progression/franchises): one win with one of their players unlocks their
+// name color and ring.
+const RETRO_NAMES: Record<string, string> = {
+  SEA: "Sonic Boom",
+  WSB: "Bullet Points",
+  VAN: "Vancouver Vintage",
+  BUF: "Brave New World",
+  CIN: "Royal Court",
+  KEN: "Kentucky Derby",
+  SYR: "Syracuse Classic",
+  CHB: "Bobcat Country",
+  STL: "Spirit of St. Louis",
+  VIR: "Old Dominion",
+};
+for (const r of RETRO_TEAMS) {
+  const theirs = (s: SavedRosterSlot) =>
+    (s.team ?? "").split("/")[0].trim() === r.dataTeam &&
+    (r.untilSeason === undefined || (s.season !== undefined && s.season <= r.untilSeason));
+  add(
+    "Franchises",
+    `retro-${r.id}`,
+    RETRO_NAMES[r.id] ?? r.team,
+    `Win a series with a ${r.team} player${r.untilSeason ? ` (through ${r.untilSeason})` : ""}. Unlocks the ${r.team} name color and ring.`,
+    gw((x) => roster(x).some(theirs)),
+    { kind: "color", id: r.id },
   );
 }
 
@@ -3892,8 +3921,8 @@ export function unlockedRewards(unlocked: Map<string, string> | Set<string>) {
     if (r?.kind === "jersey") jerseys.add(r.playerId);
     else if (r?.kind === "color") {
       colors.add(r.id);
-      // A franchise's achievement unlocks its ring with its name color.
-      if (FRANCHISES.some((f) => f.id === r.id)) rings.add(r.id);
+      // A team's achievement unlocks its ring with its name color.
+      if (isCosmeticTeam(r.id)) rings.add(r.id);
     } else if (r?.kind === "ring") rings.add(r.id);
   }
   return { jerseys, colors, rings };

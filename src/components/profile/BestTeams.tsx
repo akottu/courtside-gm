@@ -45,7 +45,7 @@ function iconOf(key: string): { icon: IconName; color: string } {
 }
 
 /** A best team's slide: its header, and the lineup on the court. */
-function GameSlide({ court, initials, lineup }: { court: string | undefined; initials: string; lineup: BestLineup }) {
+function GameSlide({ court, lineup }: { court: string | undefined; lineup: BestLineup }) {
   const g = lineup.game;
   const seats = useMemo(() => lineupSeats(g), [g]);
   return (
@@ -63,7 +63,7 @@ function GameSlide({ court, initials, lineup }: { court: string | undefined; ini
           </Link>
         }
       />
-      <LineupCourt court={court} initials={initials} seats={seats} />
+      <LineupCourt court={court} seats={seats} />
     </div>
   );
 }
@@ -76,12 +76,10 @@ function GameSlide({ court, initials, lineup }: { court: string | undefined; ini
  */
 export default function BestTeams({
   court,
-  initials,
   games,
   userId,
 }: {
   court: string | undefined;
-  initials: string;
   games: GameRecord[];
   userId: string;
 }) {
@@ -184,9 +182,9 @@ export default function BestTeams({
         }}
       >
         {current.key === FRANCHISE && franchise ? (
-          <FranchiseBestSlide court={court} initials={initials} team={franchise.team} result={franchise.result} />
+          <FranchiseBestSlide court={court} team={franchise.team} result={franchise.result} />
         ) : lineup ? (
-          <GameSlide key={lineup.key} court={court} initials={initials} lineup={lineup} />
+          <GameSlide key={lineup.key} court={court} lineup={lineup} />
         ) : null}
       </div>
     </section>

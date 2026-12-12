@@ -3,11 +3,19 @@ import { bestTier } from "@/domain/progression/cosmeticTiers";
 import Icon from "@/components/ui/Icon";
 import { nameStyle, type ProfileStyle } from "@/domain/progression/cosmetics";
 import { HEADERS } from "@/domain/progression/premiumCosmetics";
+import { cosmeticTeamIndex } from "@/domain/progression/franchises";
 import { itemCategory, type LockerCategory } from "@/domain/progression/lockerSlots";
 import { isKitKey, kitKey, KITS } from "@/domain/progression/practiceKits";
 
 /** Dearest first, then A to Z. */
-const ORDER = Object.entries(HEADERS).sort(([, a], [, b]) => b.cost - a.cost || a.label.localeCompare(b.label));
+const teamAt = (id: string) => cosmeticTeamIndex(id);
+const ORDER = Object.entries(HEADERS).sort(
+  ([ia, a], [ib, b]) =>
+    // The teams A to Z (the Vancouver Grizzlies beside the Grizzlies); the rest dearest first.
+    (teamAt(ia) >= 0 && teamAt(ib) >= 0 ? teamAt(ia) - teamAt(ib) : 0) ||
+    b.cost - a.cost ||
+    a.label.localeCompare(b.label),
+);
 
 /** The locker's headers in one category: the banner across the top of your profile. */
 export default function HeaderShop({

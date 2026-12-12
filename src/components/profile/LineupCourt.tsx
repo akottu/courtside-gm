@@ -33,12 +33,10 @@ function SeatRow({ seat }: { seat: LineupSeat }) {
  */
 export default function LineupCourt({
   court,
-  initials,
   seats,
   coach,
 }: {
   court: string | undefined;
-  initials: string;
   seats: LineupSeat[];
   /** A Franchise team's coach (null: none hired); leave out for other modes. */
   coach?: FranchiseCoachView | null;
@@ -59,7 +57,7 @@ export default function LineupCourt({
       </div>
     ) : undefined;
   const rows: ReactNode = (
-    <CourtFloor court={court} initials={initials} className="flex flex-col gap-1.5" bench={bench}>
+    <CourtFloor court={court} className="flex flex-col gap-1.5" bench={bench}>
       {starters.map((s, i) => (
         <SeatRow key={i} seat={s} />
       ))}
@@ -71,7 +69,7 @@ export default function LineupCourt({
     <>
       <div className="md:hidden">{rows}</div>
       <div className="hidden md:block">
-        <CourtFloor court={court} initials={initials} className="relative !self-stretch" bench={bench}>
+        <CourtFloor court={court} className="relative !self-stretch" bench={bench}>
           {starters.map((s, i) => (
             <div
               key={i}

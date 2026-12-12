@@ -11,9 +11,8 @@ import ChemistryOffNote from "./ChemistryOffNote";
 import PlayerCard from "./PlayerCard";
 import PlayerSilhouette from "@/components/ui/PlayerSilhouette";
 import RosterSlot from "./RosterSlot";
-import CourtFloor, { courtInitials } from "@/components/ui/CourtFloor";
+import CourtFloor from "@/components/ui/CourtFloor";
 import { useMyStyle } from "@/hooks/AchievementsContext";
-import { useAuth } from "@/hooks/AuthContext";
 import NominationPicker, { NominatedBy, NominationWaiting } from "./NominationPicker";
 import RosterTabs from "./RosterTabs";
 import StealOfferPanel from "./StealOfferPanel";
@@ -109,7 +108,6 @@ export default function DraftBoard({
 }: DraftBoardProps) {
   const rules = rulesOf(draft);
   const myStyle = useMyStyle();
-  const { displayName } = useAuth();
   const { user: userCourt, opp: oppCourt } = sideCourts(courts, wornCourt(myStyle));
   // After a bid resolves, keep the result (and the slot prompt) on screen.
   const centerRef = useScrollIntoView<HTMLDivElement>(`${draft.phase}-${draft.history.length}`);
@@ -264,7 +262,6 @@ export default function DraftBoard({
             </h2>
             <CourtFloor
               court={userCourt}
-              initials={courtInitials(displayName)}
               className="flex flex-col gap-2"
               bench={userSlots.length > ROSTER_SIZE ? userSlots.slice(ROSTER_SIZE) : undefined}
             >
@@ -385,7 +382,6 @@ export default function DraftBoard({
             </h2>
             <CourtFloor
               court={oppCourt}
-              initials={courtInitials(opponent)}
               className="flex flex-col gap-2"
               bench={cpuSlots.length > ROSTER_SIZE ? cpuSlots.slice(ROSTER_SIZE) : undefined}
             >
