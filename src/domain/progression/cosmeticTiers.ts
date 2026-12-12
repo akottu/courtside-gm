@@ -27,7 +27,7 @@ export const SLOT_LABELS: Record<Slot, string> = {
   color: "Name",
   ring: "Ring",
   court: "Court",
-  header: "Header",
+  header: "Banner",
 };
 
 /** The highest tier of each slot: jerseys go to V (prism), the rest to III. */

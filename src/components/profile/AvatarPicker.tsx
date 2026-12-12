@@ -194,7 +194,7 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
             ["color", "Name"],
             ["ring", "Ring"],
             ["court", "Court"],
-            ["header", "Header"],
+            ["header", "Banner"],
           ] as [Tab, string][]
         ).map(([t, label]) => (
           <button

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import PlayerCard from "@/components/draft/PlayerCard";
+import CourtFloor, { Bench } from "@/components/ui/CourtFloor";
 import { designateStars, GM_POSITIONS, gmImpact, gmPenalty, seatGm } from "@/domain/modes/fullGm";
 import { chemistryBonuses } from "@/domain/draft/chemistry";
 import AdjustmentGap from "./AdjustmentGap";
@@ -33,6 +34,8 @@ export default function FranchiseRoster({
   oneColumn = false,
   startersOnly = false,
   coachEmpty,
+  court,
+  initials,
 }: {
   players: Player[];
   paid: Pick<FranchisePlayerView, "id" | "paid">[];
@@ -46,6 +49,13 @@ export default function FranchiseRoster({
   startersOnly?: boolean;
   /** What an empty coach's spot says (FranchiseCoachRow's default: hire one off the board). */
   coachEmpty?: string;
+  /**
+   * The GM's court (wornCourt): the starters play on it and everyone else sits on the bench
+   * under it, the head coach at its head, as on their profile's Franchise team.
+   */
+  court?: string;
+  /** In the court's center circle. */
+  initials?: string;
 }) {
   const seated = seatGm(players);
   const stars = designateStars(seated);
@@ -97,14 +107,32 @@ export default function FranchiseRoster({
       </li>
     );
   };
+  const coachRow =
+    coach !== undefined ? (
+      <li key="coach" className="min-w-0 md:col-span-2">
+        <FranchiseCoachRow coach={coach} empty={coachEmpty} columns={adjustments} />
+      </li>
+    ) : null;
+  // On a court: the five starters on the floor, the coach and the other eight on its bench (under it on a
+  // phone, beside it on a wide screen, so the court stays a sensible size).
+  if (court && !startersOnly) {
+    return (
+      <div className="grid min-w-0 grid-cols-1 gap-x-3 md:grid-cols-2 md:items-start">
+        <CourtFloor court={court} initials={initials} className="flex flex-col gap-1.5">
+          <ul className="flex min-w-0 flex-col gap-1.5">{seated.slice(0, STARTERS).map((_, i) => spot(i))}</ul>
+        </CourtFloor>
+        <Bench court={court} className="flex flex-col gap-1.5 md:-mt-3">
+          <ul className="flex min-w-0 flex-col gap-1.5">
+            {coachRow}
+            {seated.slice(STARTERS).map((_, i) => spot(STARTERS + i))}
+          </ul>
+        </Bench>
+      </div>
+    );
+  }
   // The 14 rows: the head coach, the five starters, then the bench.
   const rows: ReactNode[] = (startersOnly ? seated.slice(0, STARTERS) : seated).map((_, i) => spot(i));
-  if (coach !== undefined)
-    rows.unshift(
-      <li key="coach" className="min-w-0">
-        <FranchiseCoachRow coach={coach} empty={coachEmpty} columns={adjustments} />
-      </li>,
-    );
+  if (coachRow) rows.unshift(coachRow);
   // Two columns on wide screens: coach, starters and 6th man (seven rows each with a coach), then the rest.
   const split = FIRST_COLUMN + (coach !== undefined ? 1 : 0);
   return (

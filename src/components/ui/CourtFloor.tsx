@@ -105,6 +105,27 @@ function CourtBench({ court, className, children }: { court?: Court; className: 
   );
 }
 
+/**
+ * A court's bench on its own, for a layout that sets it beside the court rather than under it
+ * (the Franchise roster on a wide screen). `court` as CourtFloor takes it.
+ */
+export function Bench({
+  court,
+  className = "",
+  children,
+}: {
+  court?: string;
+  className?: string;
+  children: ReactNode;
+}) {
+  const id = splitTier(court).id;
+  return (
+    <CourtBench court={id ? COURTS[id] : undefined} className={className}>
+      {children}
+    </CourtBench>
+  );
+}
+
 /** "Anish Kottu" -> "AK". */
 export function courtInitials(name: string | null | undefined): string {
   const parts = (name ?? "").trim().split(/\s+/).filter(Boolean);

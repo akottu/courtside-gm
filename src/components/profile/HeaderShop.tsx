@@ -32,7 +32,7 @@ export default function HeaderShop({
   return (
     <>
       <p className="mt-3 text-2xs text-neutral-500">
-        Your header runs across the top of your profile.{category !== "default" && " No achievement needed."}
+        Your banner runs across the top of your profile.{category !== "default" && " No achievement needed."}
       </p>
       <div className="mt-2 flex max-h-96 flex-col gap-2 overflow-y-auto pr-1">
         {(category === "default"
