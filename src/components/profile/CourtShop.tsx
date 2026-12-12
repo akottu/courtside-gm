@@ -1,11 +1,12 @@
 import CourtLines from "@/components/ui/CourtLines";
 import { bestTier } from "@/domain/progression/cosmeticTiers";
-import Icon from "@/components/ui/Icon";
+import TileOverlay from "./TileOverlay";
+import { useState } from "react";
 import type { ProfileStyle } from "@/domain/progression/cosmetics";
 import { COURTS } from "@/domain/progression/premiumCosmetics";
 import { cosmeticTeamIndex } from "@/domain/progression/franchises";
 import { achievementById } from "@/domain/progression/achievements";
-import { emptyHooks, itemCategory, type LockerCategory } from "@/domain/progression/lockerSlots";
+import { emptyHooks, itemCategory, unlockHint, type LockerCategory } from "@/domain/progression/lockerSlots";
 import { isKitKey, kitKey, KITS } from "@/domain/progression/practiceKits";
 
 /** Earned ones first, then the specials (dearest first), then the franchises A to Z. */
@@ -40,6 +41,8 @@ export default function CourtShop({
   onBuy: (item: string, patch: Partial<ProfileStyle>) => void;
   onWear: (patch: Partial<ProfileStyle>) => void;
 }) {
+  // The locked court tapped to show how to earn it.
+  const [revealed, setRevealed] = useState<string | null>(null);
   // The defaults in the kits' own order (Fog first); the rest as ORDER has them.
   const courts =
     category === "default"
@@ -62,38 +65,28 @@ export default function CourtShop({
             <button
               key={id}
               className={`relative h-28 overflow-hidden rounded-xl border-2 text-left ${worn ? "border-brand-500" : "border-transparent hover:border-neutral-600"} ${have ? "" : "[&>:not(.tile-lock)]:opacity-40"}`}
-              disabled={busy || (!have && !canBuy)}
+              disabled={busy || (!have && !locked && !canBuy)}
               title={locked && unlock ? `Earn "${unlock.name}": ${unlock.description}` : undefined}
               onClick={() =>
-                have
-                  ? onWear({ court: id, courtTier: bestTier("court", id, owned) })
-                  : onBuy(`court:${id}`, { court: id, courtTier: undefined })
+                locked
+                  ? setRevealed((r) => (r === id ? null : id))
+                  : have
+                    ? onWear({ court: id, courtTier: bestTier("court", id, owned) })
+                    : onBuy(`court:${id}`, { court: id, courtTier: undefined })
               }
             >
               <CourtLines court={c} fit="height" />
               <span className="absolute inset-x-0 bottom-0 bg-black/70 px-2 py-1 text-2xs font-semibold text-white">
-                {c.label}{" "}
-                <span className="text-neutral-400">
-                  {worn ? (
-                    "· Wearing"
-                  ) : isKitKey(id) ? (
-                    ""
-                  ) : have ? (
-                    "· Owned"
-                  ) : (
-                    <>
-                      · <Icon name="toll" /> {c.cost.toLocaleString()}
-                    </>
-                  )}
-                </span>
+                {c.label} {worn && <span className="text-neutral-400">· Wearing</span>}
               </span>
-              {locked && (
-                <span
-                  aria-hidden
-                  className="tile-lock pointer-events-none absolute inset-0 flex items-center justify-center"
-                >
-                  <Icon name="lock" className="text-3xl text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)]" />
-                </span>
+              {!have && (
+                <TileOverlay
+                  state={locked ? "locked" : "earned"}
+                  price={c.cost}
+                  affordable={canBuy}
+                  hint={unlock && unlockHint(unlock.description)}
+                  revealed={revealed === id}
+                />
               )}
             </button>
           );

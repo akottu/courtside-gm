@@ -1,6 +1,6 @@
 import HeaderBanner from "@/components/ui/HeaderBanner";
 import { bestTier } from "@/domain/progression/cosmeticTiers";
-import Icon from "@/components/ui/Icon";
+import TileOverlay from "./TileOverlay";
 import { nameStyle, type ProfileStyle } from "@/domain/progression/cosmetics";
 import { HEADERS } from "@/domain/progression/premiumCosmetics";
 import { cosmeticTeamIndex } from "@/domain/progression/franchises";
@@ -53,7 +53,7 @@ export default function HeaderShop({
           return (
             <button
               key={id}
-              className={`rounded-2xl border-2 text-left ${worn ? "border-brand-500" : "border-transparent hover:border-neutral-600"} ${have ? "" : "opacity-40"}`}
+              className={`relative rounded-2xl border-2 text-left ${worn ? "border-brand-500" : "border-transparent hover:border-neutral-600"} ${have ? "" : "[&>:not(.tile-lock)]:opacity-40"}`}
               disabled={busy || (!have && !canBuy)}
               onClick={() =>
                 have
@@ -66,22 +66,10 @@ export default function HeaderShop({
                   {displayName}
                 </span>
                 <span className="shrink-0 rounded-md bg-black/60 px-2 py-0.5 text-2xs font-semibold text-white">
-                  {h.label}{" "}
-                  <span className="text-neutral-300">
-                    {worn ? (
-                      "· Wearing"
-                    ) : isKitKey(id) ? (
-                      ""
-                    ) : have ? (
-                      "· Owned"
-                    ) : (
-                      <>
-                        · <Icon name="toll" /> {h.cost.toLocaleString()}
-                      </>
-                    )}
-                  </span>
+                  {h.label} {worn && <span className="text-neutral-300">· Wearing</span>}
                 </span>
               </HeaderBanner>
+              {!have && <TileOverlay state="earned" price={h.cost} affordable={canBuy} />}
             </button>
           );
         })}
