@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import ModeStandings from "@/components/play/ModeStandings";
 import Avatar from "@/components/ui/Avatar";
+import RowHeader from "@/components/ui/RowHeader";
 import { useAuth } from "@/hooks/AuthContext";
 import { usePuzzleDayBoard } from "@/hooks/usePuzzleDayBoard";
 import { DAY_BOARD_RULE, type DayBoardFormat, type DayBoardRow } from "@/domain/modes/puzzleBoards";
@@ -115,26 +116,27 @@ function DayRow({ row, me }: { row: DayBoardRow; me: boolean }) {
     <li>
       <Link
         href={`/profile/${row.userId}`}
-        className={`flex items-center gap-2.5 rounded-lg border px-3 py-1.5 transition hover:border-violet-400/50 ${
+        className={`relative flex items-center gap-2.5 overflow-hidden rounded-lg border px-3 py-1.5 transition hover:border-violet-400/50 ${
           me ? "border-violet-400/50 bg-violet-400/5" : "border-neutral-800/60 bg-neutral-900/30"
         }`}
       >
-        <span className="w-5 shrink-0 text-center font-mono text-3xs font-bold text-neutral-500">
+        <RowHeader style={row.avatarUrl} />
+        <span className="relative w-5 shrink-0 text-center font-mono text-3xs font-bold text-neutral-500">
           {row.place ?? "–"}
         </span>
-        <Avatar name={row.name} url={row.avatarUrl} size={22} />
-        <span className="min-w-0 flex-1 truncate text-xs font-semibold text-white">
+        <Avatar name={row.name} url={row.avatarUrl} size={22} className="relative" />
+        <span className="relative min-w-0 flex-1 truncate text-xs font-semibold text-white">
           {row.name}
           {me && <span className="ml-1 text-4xs font-bold uppercase text-violet-300">you</span>}
         </span>
         <span
-          className={`w-24 shrink-0 truncate text-right font-mono text-xs font-bold ${
+          className={`relative w-24 shrink-0 truncate text-right font-mono text-xs font-bold ${
             row.place === null ? "text-red-400" : "text-violet-300"
           }`}
         >
           {row.result}
         </span>
-        <span className="w-14 shrink-0 text-right font-mono text-xs text-neutral-400">{row.time ?? "–"}</span>
+        <span className="relative w-14 shrink-0 text-right font-mono text-xs text-neutral-400">{row.time ?? "–"}</span>
       </Link>
     </li>
   );
