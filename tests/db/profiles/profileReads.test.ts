@@ -42,6 +42,7 @@ describe("profiles/profileReads", () => {
   const richPlayer = () =>
     playerWith(db, {
       display_name: "Rich GM",
+      avatar_url: 'style:{"d":"pine","r":"gold"}',
       username: null,
       coins: 4321,
       purchased_pools: ["all-time"],
@@ -65,7 +66,7 @@ describe("profiles/profileReads", () => {
         {
           id,
           display_name: "Rich GM",
-          avatar_url: null,
+          avatar_url: 'style:{"d":"pine","r":"gold"}',
           username: null,
           gm_title: "Closer",
           gm_title_reason: "won late",

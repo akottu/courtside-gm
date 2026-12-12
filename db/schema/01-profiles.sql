@@ -91,11 +91,15 @@ declare
     else left(first_part, 21) || ' ' || upper(left(last_part, 1)) || '.'
   end;
 begin
+  -- A new account wears a practice kit, drawn at random (src/domain/progression/practiceKits.ts),
+  -- in every slot. The sign-in photo is never used.
   insert into public.profiles (id, display_name, avatar_url)
   values (
     new.id,
     case when char_length(display) < 2 then 'GM' else display end,
-    nullif(new.raw_user_meta_data ->> 'avatar_url', '')
+    'style:' || json_build_object(
+      'd', (array['fog', 'tan', 'ochre', 'brick', 'plum', 'harbor', 'pine', 'moss'])[1 + floor(random() * 8)::int]
+    )::text
   )
   on conflict (id) do nothing;
   return new;

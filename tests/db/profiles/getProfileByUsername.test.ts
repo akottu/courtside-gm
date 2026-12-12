@@ -36,6 +36,7 @@ describe("profiles/getProfileByUsername", () => {
     const username = `fan${randomUUID().slice(0, 8)}`;
     const id = await playerWith(db, {
       display_name: "Big Fan",
+      avatar_url: 'style:{"d":"harbor"}',
       username,
       coins: 4321,
       purchased_pools: ["all-time"],
@@ -53,7 +54,7 @@ describe("profiles/getProfileByUsername", () => {
     assert.deepEqual(await lookUp({ as: "visitor" }, username), {
       id,
       display_name: "Big Fan",
-      avatar_url: null,
+      avatar_url: 'style:{"d":"harbor"}',
       username,
       gm_title: "The Architect",
       gm_title_reason: "Built three champions",

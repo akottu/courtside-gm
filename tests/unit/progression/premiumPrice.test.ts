@@ -37,7 +37,10 @@ test("a team court and header cost the first price, specials more, the top ones 
   assert.equal(premiumCost("header:LAL"), I);
   assert.equal(premiumCost("header:spotlight"), III);
   assert.equal(Object.values(COURTS).filter((c) => c.team).length, 30);
-  assert.equal(Object.keys(HEADERS).length, 34);
+  // 30 teams, 4 premium, 12 plain bands, 8 practice-kit defaults.
+  assert.equal(Object.keys(HEADERS).length, 54);
+  assert.equal(premiumCost("header:kit-fog"), null, "a default isn't for sale");
+  assert.equal(premiumCost("court:kit-fog"), null);
 });
 
 test("a tier's item id and price: I is the bare id, II and III carry @2 and @3", () => {

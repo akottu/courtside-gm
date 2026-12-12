@@ -2,6 +2,7 @@ import { teamPalette } from "@/domain/players/jerseyColors";
 import { COINS } from "./coins";
 import { FRANCHISES } from "./franchises";
 import { parseTierItem, tierNeeds, tierPrice, type Tier } from "./cosmeticTiers";
+import { isKitKey, kitHeaderCss, kitKey, KITS } from "./practiceKits";
 
 /**
  * Premium cosmetics: the expensive end of the shop, bought with coins alone
@@ -438,6 +439,23 @@ const TEAM_COURTS: Record<string, Omit<Court, "label" | "cost" | "team">> = {
 };
 
 export const COURTS: Record<string, Court> = {
+  // The practice kits' defaults: a plain maple gym, the lane in the kit's color. Free, everyone's.
+  ...Object.fromEntries(
+    KITS.map((k) => [
+      kitKey(k.id),
+      {
+        label: k.label,
+        cost: 0,
+        floor: "maple",
+        paint: k.lane ?? k.base,
+        trim: k.lane ?? k.base,
+        paintStyle: "solid",
+        lines: W,
+        center: k.lane ?? k.base,
+        centerShape: "circle",
+      } satisfies Court,
+    ]),
+  ),
   ...Object.fromEntries(
     FRANCHISES.map((f) => [f.id, { ...TEAM_COURTS[f.id], label: f.team, cost: FIRST, team: f.id } satisfies Court]),
   ),
@@ -570,7 +588,25 @@ export interface Header {
   flow?: boolean;
   /** A light sweeps across it. */
   sweep?: boolean;
+  /** A plain color or gradient band (the locker's Colors), not a team's or a premium one. */
+  plain?: boolean;
 }
+
+/** Plain bands: a solid color or a two-color gradient, dark enough for a white name. */
+const HEADER_COLORS: Record<string, Header> = {
+  "band-crimson": { label: "Crimson", cost: 1000, css: "linear-gradient(120deg,#450A0A,#991B1B)", plain: true },
+  "band-royal": { label: "Royal", cost: 1000, css: "linear-gradient(120deg,#172554,#1D4ED8)", plain: true },
+  "band-forest": { label: "Forest", cost: 1000, css: "linear-gradient(120deg,#052E16,#15803D)", plain: true },
+  "band-violet": { label: "Violet", cost: 1000, css: "linear-gradient(120deg,#2E1065,#6D28D9)", plain: true },
+  "band-teal": { label: "Teal", cost: 1000, css: "linear-gradient(120deg,#042F2E,#0F766E)", plain: true },
+  "band-amber": { label: "Amber", cost: 1000, css: "linear-gradient(120deg,#451A03,#B45309)", plain: true },
+  "band-ember": { label: "Ember", cost: 1500, css: "linear-gradient(120deg,#7F1D1D,#EA580C)", plain: true },
+  "band-ocean": { label: "Ocean", cost: 1500, css: "linear-gradient(120deg,#0C4A6E,#0891B2)", plain: true },
+  "band-twilight": { label: "Twilight", cost: 1500, css: "linear-gradient(120deg,#1E1B4B,#BE185D)", plain: true },
+  "band-jungle": { label: "Jungle", cost: 1500, css: "linear-gradient(120deg,#14532D,#A16207)", plain: true },
+  "band-steel": { label: "Steel", cost: 1500, css: "linear-gradient(120deg,#0F172A,#64748B)", plain: true },
+  "band-berry": { label: "Berry", cost: 1500, css: "linear-gradient(120deg,#4A044E,#C026D3)", plain: true },
+};
 
 function teamBanner(team: string): string {
   const { body, trim, inner } = teamPalette(team);
@@ -578,7 +614,10 @@ function teamBanner(team: string): string {
 }
 
 export const HEADERS: Record<string, Header> = {
+  // The practice kits' defaults: a dark band lightly tinted. Free, everyone's.
+  ...Object.fromEntries(KITS.map((k) => [kitKey(k.id), { label: k.label, cost: 0, css: kitHeaderCss(k) }])),
   ...Object.fromEntries(FRANCHISES.map((f) => [f.id, { label: f.team, cost: FIRST, css: teamBanner(f.team) }])),
+  ...HEADER_COLORS,
   aurora: {
     label: "Aurora",
     cost: SECOND,
@@ -612,7 +651,8 @@ export const HEADERS: Record<string, Header> = {
 /** The price of a premium item at its tier, or null if it isn't one. */
 export function premiumCost(id: string): number | null {
   const item = parseTierItem(id);
-  if (!item) return null;
+  // The practice kits' defaults are everyone's, never sold.
+  if (!item || isKitKey(item.key)) return null;
   const base =
     item.slot === "ring" || item.slot === "color"
       ? PREMIUM_SETS[item.key]

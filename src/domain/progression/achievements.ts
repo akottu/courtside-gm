@@ -892,7 +892,7 @@ for (const f of FRANCHISES) {
     "Franchises",
     `franchise-${f.id}`,
     FRANCHISE_NAMES[f.id],
-    `Win a series with ${need === 1 ? "a" : need} ${f.team} player${need === 1 ? "" : "s"}. Unlocks the ${f.team} name color.`,
+    `Win a series with ${need === 1 ? "a" : need} ${f.team} player${need === 1 ? "" : "s"}. Unlocks the ${f.team} name color and ring.`,
     gw((x) => roster(x).filter((s) => franchiseOf(s.team) === f.id).length >= need),
     { kind: "color", id: f.id },
   );
@@ -3882,8 +3882,11 @@ export function unlockedRewards(unlocked: Map<string, string> | Set<string>) {
   for (const id of ids) {
     const r = achievementById.get(id)?.reward;
     if (r?.kind === "jersey") jerseys.add(r.playerId);
-    else if (r?.kind === "color") colors.add(r.id);
-    else if (r?.kind === "ring") rings.add(r.id);
+    else if (r?.kind === "color") {
+      colors.add(r.id);
+      // A franchise's achievement unlocks its ring with its name color.
+      if (FRANCHISES.some((f) => f.id === r.id)) rings.add(r.id);
+    } else if (r?.kind === "ring") rings.add(r.id);
   }
   return { jerseys, colors, rings };
 }

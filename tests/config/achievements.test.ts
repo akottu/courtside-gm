@@ -1,6 +1,7 @@
 // Configuration: achievements agree with the players, name colors and rings they hand out.
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { isKitKey } from "@/domain/progression/practiceKits";
 import playersData from "@/content/players.json";
 import { JERSEY_PLAYERS } from "@/domain/players/jerseyIndex.generated";
 import { ACHIEVEMENTS, unlockedRewards } from "@/domain/progression/achievements";
@@ -26,14 +27,14 @@ test("every reward is a real player's jersey, a real name color or a real ring",
   }
 });
 
-test("every name color and every ring is some achievement's reward", () => {
+test("every name color and every ring is some achievement's reward, except the defaults everyone has", () => {
   const all = unlockedRewards(new Set(ACHIEVEMENTS.map((a) => a.id)));
   assert.deepEqual(
-    Object.keys(NAME_COLORS).filter((id) => !all.colors.has(id)),
+    Object.keys(NAME_COLORS).filter((id) => !all.colors.has(id) && !isKitKey(id)),
     [],
   );
   assert.deepEqual(
-    Object.keys(RINGS).filter((id) => !all.rings.has(id)),
+    Object.keys(RINGS).filter((id) => !all.rings.has(id) && !isKitKey(id)),
     [],
   );
 });

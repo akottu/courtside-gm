@@ -208,11 +208,11 @@ function premiumShelf(taste: BotTaste): Item[] {
 export function planBotErrand(bot: Bot, w: Wardrobe, visit: number): BotErrand | null {
   const taste = tasteOf(bot);
   // Its first picture is worth dipping into the cushion for.
-  const reserve = !w.style.avatar ? 0 : taste.flashy ? BOT_RESERVE.flashy : BOT_RESERVE.saver;
+  const reserve = !jerseyAvatarPlayer(w.style.avatar) ? 0 : taste.flashy ? BOT_RESERVE.flashy : BOT_RESERVE.saver;
   const affordable = (cost: number) => w.coins - cost >= reserve;
   const roll = (what: string) => botRoll(bot.id, what, visit);
   // A bot with no picture yet goes for one first.
-  const errand = w.style.avatar ? roll("errand") : 0;
+  const errand = jerseyAvatarPlayer(w.style.avatar) ? roll("errand") : 0;
 
   // Pools and modes: about one errand in seven between them.
   if (errand >= 0.86 && (w.modes ?? []).length > 0 && roll("buy-kind") < 0.5) {
@@ -281,7 +281,7 @@ export function planBotErrand(bot: Bot, w: Wardrobe, visit: number): BotErrand |
   // The rest: a jersey, name color or ring. A bot with no picture yet starts with a jersey.
   const kinds = ["avatar", "color", "ring"] as const;
   let kind = kinds[Math.floor(roll("kind") * kinds.length)];
-  if (!w.style.avatar && shelf("avatar", w, taste).length > 0) kind = "avatar";
+  if (!jerseyAvatarPlayer(w.style.avatar) && shelf("avatar", w, taste).length > 0) kind = "avatar";
   const item = pick(shelf(kind, w, taste), roll("item"));
   if (!item) return null;
   const wear = { ...w.style, ...item.patch };

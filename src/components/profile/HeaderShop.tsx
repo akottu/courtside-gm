@@ -3,12 +3,15 @@ import { bestTier } from "@/domain/progression/cosmeticTiers";
 import Icon from "@/components/ui/Icon";
 import { nameStyle, type ProfileStyle } from "@/domain/progression/cosmetics";
 import { HEADERS } from "@/domain/progression/premiumCosmetics";
+import { itemCategory, type LockerCategory } from "@/domain/progression/lockerSlots";
+import { isKitKey, kitKey, KITS } from "@/domain/progression/practiceKits";
 
-/** Moving ones first (dearest first), then the franchises A to Z. */
+/** Dearest first, then A to Z. */
 const ORDER = Object.entries(HEADERS).sort(([, a], [, b]) => b.cost - a.cost || a.label.localeCompare(b.label));
 
-/** The locker's headers: the banner across the top of your profile. */
+/** The locker's headers in one category: the banner across the top of your profile. */
 export default function HeaderShop({
+  category,
   displayName,
   style,
   owned,
@@ -17,6 +20,7 @@ export default function HeaderShop({
   onBuy,
   onWear,
 }: {
+  category: LockerCategory;
   displayName: string | null;
   style: ProfileStyle;
   owned: string[];
@@ -28,18 +32,14 @@ export default function HeaderShop({
   return (
     <>
       <p className="mt-3 text-2xs text-neutral-500">
-        Your header runs across the top of your profile. No achievement needed.
+        Your header runs across the top of your profile.{category !== "default" && " No achievement needed."}
       </p>
       <div className="mt-2 flex max-h-96 flex-col gap-2 overflow-y-auto pr-1">
-        <button
-          className={`rounded-xl border px-3 py-2 text-left text-xs ${!style.header ? "border-brand-500 bg-brand-500/10 text-brand-300" : "border-neutral-800 text-neutral-400 hover:border-neutral-600"}`}
-          disabled={busy}
-          onClick={() => onWear({ header: undefined, headerTier: undefined })}
-        >
-          No header
-        </button>
-        {ORDER.map(([id, h]) => {
-          const have = owned.includes(`header:${id}`);
+        {(category === "default"
+          ? KITS.map((k) => [kitKey(k.id), HEADERS[kitKey(k.id)]] as const)
+          : ORDER.filter(([id]) => itemCategory("header", id) === category)
+        ).map(([id, h]) => {
+          const have = isKitKey(id) || owned.includes(`header:${id}`);
           const worn = style.header === id;
           const canBuy = !have && coins >= h.cost;
           return (
@@ -62,6 +62,8 @@ export default function HeaderShop({
                   <span className="text-neutral-300">
                     {worn ? (
                       "· Wearing"
+                    ) : isKitKey(id) ? (
+                      ""
                     ) : have ? (
                       "· Owned"
                     ) : (

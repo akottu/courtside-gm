@@ -12,6 +12,7 @@ import {
 } from "@/domain/progression/achievements";
 import { useAuth } from "./AuthContext";
 import { buildStyle, NAME_COLORS, parseStyle, RINGS, type ProfileStyle } from "@/domain/progression/cosmetics";
+import { kitForId } from "@/domain/progression/practiceKits";
 import { loadUserGames } from "@/data/gameHistory";
 import type { GameRecord } from "@/domain/gameRecord";
 import { jerseyAvatarValue } from "@/domain/players/jerseyAvatar";
@@ -89,7 +90,7 @@ async function loadEvents(uid: string): Promise<{ events: AchievementEvent[]; ga
 }
 
 export function AchievementsProvider({ children }: { children: ReactNode }) {
-  const { user, avatarUrl, providerAvatarUrl, setAvatar } = useAuth();
+  const { user, avatarUrl, setAvatar } = useAuth();
   const [unlocked, setUnlocked] = useState<Map<string, string> | null>(null);
   const [toasts, setToasts] = useState<AchievementInfo[]>([]);
   const [summary, setSummary] = useState<number | null>(null);
@@ -142,17 +143,15 @@ export function AchievementsProvider({ children }: { children: ReactNode }) {
     return () => window.removeEventListener(PLAYED_EVENT, onPlayed);
   }, [refresh]);
 
-  const style = useMemo(() => {
-    const s = parseStyle(avatarUrl);
-    return { ...s, avatar: s.avatar ?? providerAvatarUrl };
-  }, [avatarUrl, providerAvatarUrl]);
+  const style = useMemo(() => parseStyle(avatarUrl), [avatarUrl]);
 
   const equip = useCallback(
     async (patch: Partial<ProfileStyle>) => {
-      const next = { ...style, ...patch };
-      return setAvatar(buildStyle(next) ?? "none");
+      // Every account wears a kit; one from before the kits gets its own the first time it changes its look.
+      const kit = style.kit ?? (user ? kitForId(user.id) : undefined);
+      return setAvatar(buildStyle({ ...style, kit, ...patch }) ?? "none");
     },
-    [style, setAvatar],
+    [style, setAvatar, user],
   );
 
   const rewards = useMemo(() => unlockedRewards(unlocked ?? new Set<string>()), [unlocked]);

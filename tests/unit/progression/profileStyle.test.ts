@@ -3,9 +3,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { NAME_COLORS, RINGS, buildStyle, parseStyle, wornCourt, wornHeader } from "@/domain/progression/cosmetics";
+import { isKitKey } from "@/domain/progression/practiceKits";
 
-const COLOR = Object.keys(NAME_COLORS)[0];
-const RING = Object.keys(RINGS)[0];
+// An achievement color and ring (the practice kits' defaults have no tiers).
+const COLOR = Object.keys(NAME_COLORS).find((k) => !isKitKey(k))!;
+const RING = Object.keys(RINGS).find((k) => !isKitKey(k))!;
 
 // ── Happy ────────────────────────────────────────────────────────────
 
@@ -117,4 +119,39 @@ test("no court or header worn draws none, even with a tier left over", () => {
 
 test("no style at all (a GM not loaded yet) draws no court or header", () => {
   assert.deepEqual([wornCourt(null), wornHeader(undefined)], [undefined, undefined]);
+});
+
+// ── Practice kits (src/domain/progression/practiceKits) ──────────────
+
+test("a kit dresses every slot not chosen: the pinny, its name color, ring, court and header", () => {
+  assert.deepEqual(parseStyle('style:{"d":"pine"}'), {
+    avatar: "pinny:pine",
+    kit: "pine",
+    color: "kit-pine",
+    ring: "kit-pine",
+    court: "kit-pine",
+    header: "kit-pine",
+  });
+});
+
+test("what's chosen is worn over the kit, and a kit's look reads back as it was built", () => {
+  const s = parseStyle('style:{"d":"moss","a":"jersey:1","r":"gold","k":"BOS"}');
+  assert.deepEqual([s.avatar, s.ring, s.court, s.color, s.header], ["jersey:1", "gold", "BOS", "kit-moss", "kit-moss"]);
+  assert.deepEqual(parseStyle(buildStyle(s)), s);
+});
+
+test("a kit's account never shows a photo or initials: they read as its pinny", () => {
+  assert.equal(parseStyle('style:{"d":"tan","a":"https://example.test/me.png"}').avatar, "pinny:tan");
+  assert.equal(parseStyle('style:{"d":"tan","a":"none"}').avatar, "pinny:tan");
+  assert.equal(parseStyle('style:{"d":"tan","a":"pinny:plum"}').avatar, "pinny:plum", "another kit's pinny is kept");
+});
+
+test("a default has no tiers", () => {
+  const s = parseStyle('style:{"d":"fog","rt":3,"ct":2,"kt":2,"ht":3}');
+  assert.deepEqual([s.ringTier, s.colorTier, s.courtTier, s.headerTier], [undefined, undefined, undefined, undefined]);
+});
+
+test("an unknown kit is ignored, and a value with no kit (a guest, the CPU) keeps its empty slots", () => {
+  assert.deepEqual(parseStyle('style:{"d":"neon","r":"gold"}'), { avatar: null, ring: "gold" });
+  assert.deepEqual(parseStyle(null), { avatar: null });
 });
