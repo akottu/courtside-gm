@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import { jerseyAvatarPlayer, NO_AVATAR } from "@/domain/players/jerseyAvatar";
 import { teamPalette } from "@/domain/players/jerseyColors";
 import { COURTS, HEADERS, PREMIUM_SETS, type Tier } from "./premiumCosmetics";
-import { NAME_EFFECTS, tierEffects, withTier } from "./cosmeticTiers";
+import { NAME_EFFECTS, SLOT_TOP_TIER, tierEffects, withTier, type Slot, type UpperTier } from "./cosmeticTiers";
 import { isKitKey, kitById, kitKey, KITS, pinnyAvatar, pinnyKit, type KitId } from "./practiceKits";
 
 /**
@@ -36,19 +36,19 @@ export interface ProfileStyle {
   /** A title: the id of an unlocked achievement, worn under the name. */
   title?: string;
   /** The ring's tier past I (src/domain/progression/cosmeticTiers). */
-  ringTier?: 2 | 3;
+  ringTier?: UpperTier;
   /** The name color's tier past I. */
-  colorTier?: 2 | 3;
+  colorTier?: UpperTier;
   /** A jersey picture's tier past I. */
-  avatarTier?: 2 | 3;
+  avatarTier?: UpperTier;
   /** The court behind the GM's roster (COURTS). */
   court?: string;
   /** The banner across their profile (HEADERS). */
   header?: string;
   /** The court's tier past I. */
-  courtTier?: 2 | 3;
+  courtTier?: UpperTier;
   /** The header's tier past I. */
-  headerTier?: 2 | 3;
+  headerTier?: UpperTier;
 }
 
 const STYLE_PREFIX = "style:";
@@ -70,13 +70,20 @@ export function parseStyle(value: string | null | undefined): ProfileStyle {
     // A kit's account never shows a photo or initials: anything but a jersey is its pinny.
     const avatar = kit && !jerseyAvatarPlayer(picked) && !pinnyKit(picked) ? pinnyAvatar(kit) : picked;
     // A tier only means something on something worn (and on a picture, only a jersey; never on a default).
-    const tier = (v: unknown, worn: unknown) =>
-      worn && !(typeof worn === "string" && isKitKey(worn)) && (v === 2 || v === 3) ? (v as 2 | 3) : undefined;
-    const ringTier = tier(raw.rt, ring);
-    const colorTier = tier(raw.ct, color);
-    const avatarTier = tier(raw.at, jerseyAvatarPlayer(avatar));
-    const courtTier = tier(raw.kt, court);
-    const headerTier = tier(raw.ht, header);
+    const tier = (slot: Slot, v: unknown, worn: unknown) =>
+      worn &&
+      !(typeof worn === "string" && isKitKey(worn)) &&
+      typeof v === "number" &&
+      Number.isInteger(v) &&
+      v >= 2 &&
+      v <= SLOT_TOP_TIER[slot]
+        ? (v as UpperTier)
+        : undefined;
+    const ringTier = tier("ring", raw.rt, ring);
+    const colorTier = tier("color", raw.ct, color);
+    const avatarTier = tier("jersey", raw.at, jerseyAvatarPlayer(avatar));
+    const courtTier = tier("court", raw.kt, court);
+    const headerTier = tier("header", raw.ht, header);
     const dflt = (worn: string | undefined) => worn ?? (kit ? kitKey(kit) : undefined);
     return {
       avatar,

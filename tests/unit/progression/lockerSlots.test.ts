@@ -31,7 +31,7 @@ test("tier I of each slot costs what it always did", () => {
       COINS.JERSEY_COST,
       RINGS.gold.cost,
       NAME_COLORS.ATL.cost,
-      COINS.PREMIUM_TIERS[0],
+      COINS.PREMIUM_PRICES[0],
       COURTS.finals.cost,
       HEADERS.LAL.cost,
     ],
@@ -41,7 +41,8 @@ test("tier I of each slot costs what it always did", () => {
 test("an achievement ring's or a jersey's upgrades cost tier I's price at their step", () => {
   assert.equal(cosmeticPrice("ring:bronze@2"), tierPrice(RINGS.bronze.cost, 2));
   assert.equal(cosmeticPrice("jersey:1@3"), tierPrice(COINS.JERSEY_COST, 3));
-  assert.equal(cosmeticPrice("color:dynasty@3"), tierPrice(COINS.PREMIUM_TIERS[0], 3));
+  assert.equal(cosmeticPrice("color:dynasty@3"), COINS.PREMIUM_PRICES[2], "premium has its own ladder");
+  assert.equal(cosmeticPrice("jersey:1@5"), tierPrice(COINS.JERSEY_COST, 5), "a jersey goes to V");
 });
 
 test("each slot shows what's worn and at which tier", () => {

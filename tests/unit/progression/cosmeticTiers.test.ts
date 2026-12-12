@@ -6,6 +6,8 @@ import { COINS } from "@/domain/progression/coins";
 import {
   bestTier,
   COURT_EFFECTS,
+  jerseyFoil,
+  slotTiers,
   HEADER_EFFECTS,
   ownedTier,
   parseTierItem,
@@ -87,9 +89,11 @@ test("tier I needs nothing, and nothing owned is tier 0", () => {
 
 // ── Invalid ──────────────────────────────────────────────────────────
 
-test("an id that isn't a cosmetic, a tier past III or written @1, isn't a tier item", () => {
+test("an id that isn't a cosmetic, a tier past its slot's top or written @1, isn't a tier item", () => {
   for (const id of [
     "mode:blacktop",
+    "court:BOS@4",
+    "jersey:12@6",
     "pool:modern-day",
     "ring:gold@4",
     "ring:gold@1",
@@ -105,4 +109,30 @@ test("an id that isn't a cosmetic, a tier past III or written @1, isn't a tier i
 
 test("a tier past III, or a malformed one, splits as part of the id at tier I", () => {
   assert.deepEqual(splitTier("BOS@4"), { id: "BOS@4", tier: 1 });
+});
+
+// ── Jerseys: five tiers ──────────────────────────────────────────────
+
+test("a jersey goes to tier V; every other slot stops at III", () => {
+  assert.deepEqual(slotTiers("jersey"), [1, 2, 3, 4, 5]);
+  assert.deepEqual(slotTiers("ring"), [1, 2, 3]);
+  assert.deepEqual(parseTierItem("jersey:12@5"), { slot: "jersey", key: "12", tier: 5 });
+  assert.equal(tierNeeds("jersey:12@5"), "jersey:12@4");
+});
+
+test("a jersey's tiers IV and V cost tier I's price times their step", () => {
+  assert.deepEqual(
+    [4, 5].map((t) => tierPrice(COINS.JERSEY_COST, t as 4 | 5)),
+    [COINS.JERSEY_COST * COINS.TIER_PRICE_STEPS[3], COINS.JERSEY_COST * COINS.TIER_PRICE_STEPS[4]],
+  );
+});
+
+test("a jersey's sheen at each tier: none, white, gold, diamond, prism", () => {
+  assert.deepEqual(([1, 2, 3, 4, 5] as const).map(jerseyFoil), [undefined, "shine", "gold", "diamond", "prism"]);
+});
+
+test("the jersey tier owned and worn reaches V", () => {
+  const owned = ["jersey:12", "jersey:12@2", "jersey:12@3", "jersey:12@4", "jersey:12@5"];
+  assert.equal(ownedTier("jersey", "12", owned), 5);
+  assert.equal(bestTier("jersey", "12", owned), 5);
 });

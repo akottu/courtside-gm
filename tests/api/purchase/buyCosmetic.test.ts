@@ -93,7 +93,7 @@ describe("buying a cosmetic", { concurrency: true }, () => {
   });
 
   test("a premium ring is bought outright at tier I, then upgraded to II at its own price", async () => {
-    const [I, II] = COINS.PREMIUM_TIERS;
+    const [I, II] = COINS.PREMIUM_PRICES;
     const player = await playerWith(I + II + 7);
     assert.equal((await buy({ kind: "cosmetic", id: "ring:dynasty" }, player)).status, 200);
     assert.equal((await buy({ kind: "cosmetic", id: "ring:dynasty@2" }, player)).status, 200);
@@ -115,6 +115,20 @@ describe("buying a cosmetic", { concurrency: true }, () => {
     for (const id of steps) assert.equal((await buy({ kind: "cosmetic", id }, player)).status, 200, id);
     assert.deepEqual(await wallet(player), { coins: 3, cosmetics: [...items, ...steps] });
     assert.equal(cosmeticPrice(`${RING}@2`), tierPrice(RING_COST, 2));
+  });
+
+  test("a jersey goes on past III: IV and V, each at its own tier price", async () => {
+    const steps = [`${JERSEY}@4`, `${JERSEY}@5`];
+    const owned = [JERSEY, `${JERSEY}@2`, `${JERSEY}@3`];
+    const cost = steps.reduce((sum, id) => sum + cosmeticPrice(id)!, 0);
+    const player = await playerWith(cost + 1, owned);
+    for (const id of steps) assert.equal((await buy({ kind: "cosmetic", id }, player)).status, 200, id);
+    assert.deepEqual(await wallet(player), { coins: 1, cosmetics: [...owned, ...steps] });
+    assert.equal(
+      (await errorOf(await buy({ kind: "cosmetic", id: "court:BOS@4" }, player))).status,
+      400,
+      "only jerseys",
+    );
   });
 
   test("another of a legend's jerseys (Kobe's #8) is bought as its own jersey at the jersey price", async () => {

@@ -1,7 +1,7 @@
 import { teamPalette } from "@/domain/players/jerseyColors";
 import { COINS } from "./coins";
 import { FRANCHISES } from "./franchises";
-import { parseTierItem, tierNeeds, tierPrice, type Tier } from "./cosmeticTiers";
+import { parseTierItem, tierNeeds, tierPrice, type Slot, type Tier } from "./cosmeticTiers";
 import { isKitKey, kitHeaderCss, kitKey, KITS } from "./practiceKits";
 
 /**
@@ -29,8 +29,8 @@ import { isKitKey, kitHeaderCss, kitKey, KITS } from "./practiceKits";
  */
 
 export { TIERS, TIER_NAMES, tierItem, ownedTier, type Tier } from "./cosmeticTiers";
-/** What a set's tier costs on its own: buying I, or upgrading to II or III. */
-export const tierCost = (tier: Tier): number => tierPrice(COINS.PREMIUM_TIERS[0], tier);
+/** What a premium item's tier costs on its own: buying I, or upgrading to II or III. */
+export const tierCost = (tier: Tier): number => COINS.PREMIUM_PRICES[tier - 1];
 
 export interface PremiumSet {
   label: string;
@@ -132,6 +132,8 @@ export interface Court {
 }
 
 const [FIRST, SECOND, THIRD] = COINS.PREMIUM_TIERS;
+/** The Premium courts and headers: tier I of the premium ladder. */
+const PREMIUM = COINS.PREMIUM_PRICES[0];
 const W = "#FFFFFF";
 
 /** Each franchise's floor, with its own wood, lane, center mark and city band. */
@@ -461,7 +463,7 @@ export const COURTS: Record<string, Court> = {
   ),
   blacktop: {
     label: "Blacktop",
-    cost: SECOND,
+    cost: PREMIUM,
     floor: "asphalt",
     paint: "#27272A",
     trim: "#F59E0B",
@@ -472,7 +474,7 @@ export const COURTS: Record<string, Court> = {
   },
   midnight: {
     label: "Midnight",
-    cost: SECOND,
+    cost: PREMIUM,
     floor: "ebony",
     paint: "#0A0A0A",
     trim: "#D4A017",
@@ -484,7 +486,7 @@ export const COURTS: Record<string, Court> = {
   },
   neon: {
     label: "Neon",
-    cost: SECOND,
+    cost: PREMIUM,
     floor: "neon",
     paint: "#1E1B4B",
     trim: "#F0ABFC",
@@ -620,25 +622,25 @@ export const HEADERS: Record<string, Header> = {
   ...HEADER_COLORS,
   aurora: {
     label: "Aurora",
-    cost: SECOND,
+    cost: PREMIUM,
     css: "linear-gradient(90deg,#064E3B,#0EA5E9,#7C3AED,#10B981,#064E3B)",
     flow: true,
   },
   sunset: {
     label: "Sunset Strip",
-    cost: SECOND,
+    cost: PREMIUM,
     css: "linear-gradient(90deg,#7C2D12,#F97316,#EC4899,#7C3AED,#7C2D12)",
     flow: true,
   },
   arena: {
     label: "Arena Lights",
-    cost: SECOND,
+    cost: PREMIUM,
     css: "linear-gradient(90deg,#020617,#1E3A8A,#020617,#312E81,#020617)",
     flow: true,
   },
   spotlight: {
     label: "Spotlight",
-    cost: THIRD,
+    cost: PREMIUM,
     css: "linear-gradient(120deg,#1C1917,#78350F 40%,#D4A017 50%,#78350F 60%,#1C1917)",
     sweep: true,
   },
@@ -648,21 +650,42 @@ export const HEADERS: Record<string, Header> = {
 // Buying
 // ---------------------------------------------------------------------------
 
+/** Courts for an event or earned in play (Team USA, the Finals, the streak and Daily Draft courts): Specials, not Premium. */
+const SPECIAL_COURTS = new Set(["usa", "finals"]);
+
+/**
+ * The locker's Premium items, on their own price ladder (COINS.PREMIUM_PRICES): the ring and name color
+ * sets, and the courts and headers that are neither a team's, a default, a plain band nor a special.
+ */
+export function isPremiumItem(slot: Slot, key: string): boolean {
+  if (isKitKey(key) || FRANCHISES.some((f) => f.id === key)) return false;
+  const own = <T>(table: Record<string, T>): T | undefined =>
+    Object.prototype.hasOwnProperty.call(table, key) ? table[key] : undefined;
+  switch (slot) {
+    case "color":
+    case "ring":
+      return !!own(PREMIUM_SETS);
+    case "court": {
+      const c = own(COURTS);
+      return !!c && !c.earnedBy && !SPECIAL_COURTS.has(key);
+    }
+    case "header": {
+      const h = own(HEADERS);
+      return !!h && !h.plain;
+    }
+    case "jersey":
+      return false;
+  }
+}
+
 /** The price of a premium item at its tier, or null if it isn't one. */
 export function premiumCost(id: string): number | null {
   const item = parseTierItem(id);
   // The practice kits' defaults are everyone's, never sold.
   if (!item || isKitKey(item.key)) return null;
+  if (isPremiumItem(item.slot, item.key)) return item.tier <= 3 ? tierCost(item.tier) : null;
   const base =
-    item.slot === "ring" || item.slot === "color"
-      ? PREMIUM_SETS[item.key]
-        ? COINS.PREMIUM_TIERS[0]
-        : undefined
-      : item.slot === "court"
-        ? COURTS[item.key]?.cost
-        : item.slot === "header"
-          ? HEADERS[item.key]?.cost
-          : undefined;
+    item.slot === "court" ? COURTS[item.key]?.cost : item.slot === "header" ? HEADERS[item.key]?.cost : undefined;
   return base === undefined ? null : tierPrice(base, item.tier);
 }
 

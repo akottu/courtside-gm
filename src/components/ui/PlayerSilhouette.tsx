@@ -1,5 +1,16 @@
 import { JERSEY_PATH, jerseyColors } from "@/domain/players/jerseyColors";
 import { jerseyArt } from "@/domain/players/jerseyDesigns";
+import type { JerseyFoil } from "@/domain/progression/cosmeticTiers";
+
+/** Where a diamond jersey's glints twinkle: four-pointed stars around the number. */
+const GLINTS: [number, number, number][] = [
+  [30, 36, 0],
+  [70, 44, 0.6],
+  [36, 78, 1.2],
+  [66, 80, 1.8],
+];
+const glint = (x: number, y: number) =>
+  `M${x} ${y - 5} L${x + 1.4} ${y - 1.4} L${x + 5} ${y} L${x + 1.4} ${y + 1.4} L${x} ${y + 5} L${x - 1.4} ${y + 1.4} L${x - 5} ${y} L${x - 1.4} ${y - 1.4} Z`;
 
 interface PlayerSilhouetteProps {
   teams: string[] | undefined;
@@ -8,18 +19,32 @@ interface PlayerSilhouetteProps {
   name?: string;
   /** Tailwind sizing for the square frame, e.g. "h-24 w-24". */
   className?: string;
-  /** A jersey's tier past I: "shine" (II) sweeps a white light across it, "holo" (III) a rainbow sheen. */
-  foil?: "shine" | "holo";
+  /** A jersey's tier past I (jerseyFoil): a white (II), gold (III) or diamond (IV) sheen sweeps across it, or a prism's rainbow (V). */
+  foil?: JerseyFoil;
 }
 
-/** The light that sweeps across a jersey: white, or a holo card's rainbow. */
-const FOIL_STOPS: Record<"shine" | "holo", [string, string, number][]> = {
+/** The light that sweeps across a jersey: white, gold, icy, or a prism's rainbow. */
+const FOIL_STOPS: Record<JerseyFoil, [string, string, number][]> = {
   shine: [
     ["0", "#FFFFFF", 0],
     ["0.5", "#FFFFFF", 0.75],
     ["1", "#FFFFFF", 0],
   ],
-  holo: [
+  gold: [
+    ["0", "#FFD54A", 0],
+    ["0.35", "#FFE89A", 0.7],
+    ["0.5", "#FFF6D6", 0.9],
+    ["0.65", "#F5B800", 0.7],
+    ["1", "#F5B800", 0],
+  ],
+  diamond: [
+    ["0", "#BFEFFF", 0],
+    ["0.35", "#DDF7FF", 0.75],
+    ["0.5", "#FFFFFF", 0.95],
+    ["0.65", "#A8E4FF", 0.75],
+    ["1", "#A8E4FF", 0],
+  ],
+  prism: [
     ["0", "#FF5C8A", 0],
     ["0.2", "#FF5C8A", 0.6],
     ["0.4", "#FFD84D", 0.6],
@@ -120,15 +145,35 @@ export default function PlayerSilhouette({ teams, number, name, className = "", 
           {foilId && (
             <g clipPath={`url(#${foilId}-clip)`}>
               <rect
-                className={foil === "holo" ? "cosmetic-foil-holo" : "cosmetic-foil"}
-                x={foil === "holo" ? -60 : -40}
+                className={foil === "prism" ? "cosmetic-foil-holo" : "cosmetic-foil"}
+                x={foil === "prism" ? -60 : -40}
                 y="0"
-                width={foil === "holo" ? 60 : 40}
+                width={foil === "prism" ? 60 : 40}
                 height="100"
                 fill={`url(#${foilId}-light)`}
               />
             </g>
           )}
+          {/* Gold and diamond get an edge of their metal; diamond also glints. */}
+          {(foil === "gold" || foil === "diamond") && (
+            <path
+              d={JERSEY_PATH}
+              fill="none"
+              stroke={foil === "gold" ? "#F5C542" : "#BDEBFF"}
+              strokeWidth="2"
+              strokeLinejoin="round"
+            />
+          )}
+          {foil === "diamond" &&
+            GLINTS.map(([x, y, delay]) => (
+              <path
+                key={`${x}-${y}`}
+                d={glint(x, y)}
+                fill="#FFFFFF"
+                className="cosmetic-glint"
+                style={{ animationDelay: `${delay}s` }}
+              />
+            ))}
         </g>
       </svg>
     </div>

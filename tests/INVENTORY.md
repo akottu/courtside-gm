@@ -6,7 +6,7 @@ Every action a player or the server can take, read from the code, and the tests 
 - **Tests** (generated): the test files that import the rule, reach the route and name the op, visit the page, or name the database function or table. Guard tests (`api/guards/`) cover every route's refusal of callers without credentials.
 - **Happy / Sad / Invalid** (written by people): `yes` when a test in the Tests column checks that path, `missing`, or `n/a: <reason>` when the path can't happen. **Notes** (written by people): anything a reader needs, e.g. “only reached through X”.
 
-**952 actions: 930 have all three paths, 22 are missing at least one, 0 are unreviewed.**
+**955 actions: 933 have all three paths, 22 are missing at least one, 0 are unreviewed.**
 
 ## API /api/account/admin
 
@@ -813,8 +813,10 @@ Every action a player or the server can take, read from the code, and the tests 
 | `progression/cosmetics.ts wornCourt` | [unit/progression/profileStyle.test.ts](unit/progression/profileStyle.test.ts) | yes | yes | yes |  |
 | `progression/cosmetics.ts wornHeader` | [unit/progression/profileStyle.test.ts](unit/progression/profileStyle.test.ts) | yes | yes | yes |  |
 | `progression/cosmeticTiers.ts bestTier` | [unit/progression/cosmeticTiers.test.ts](unit/progression/cosmeticTiers.test.ts) | yes | yes | n/a: takes ids the server stored |  |
+| `progression/cosmeticTiers.ts jerseyFoil` | [unit/progression/cosmeticTiers.test.ts](unit/progression/cosmeticTiers.test.ts) | yes | yes | n/a: tiers typed |  |
 | `progression/cosmeticTiers.ts ownedTier` | [unit/progression/cosmeticTiers.test.ts](unit/progression/cosmeticTiers.test.ts) | yes | yes | n/a: takes ids the server stored |  |
 | `progression/cosmeticTiers.ts parseTierItem` | [unit/progression/cosmeticTiers.test.ts](unit/progression/cosmeticTiers.test.ts) | yes | yes | yes |  |
+| `progression/cosmeticTiers.ts slotTiers` | [unit/progression/cosmeticTiers.test.ts](unit/progression/cosmeticTiers.test.ts) | yes | n/a: every slot has tiers | n/a: slots typed |  |
 | `progression/cosmeticTiers.ts splitTier` | [unit/progression/cosmeticTiers.test.ts](unit/progression/cosmeticTiers.test.ts) | yes | yes | yes |  |
 | `progression/cosmeticTiers.ts tierEffects` | [unit/progression/cosmeticTiers.test.ts](unit/progression/cosmeticTiers.test.ts) | yes | yes | n/a: ladders and tiers are typed constants |  |
 | `progression/cosmeticTiers.ts tierItem` | [unit/progression/cosmeticTiers.test.ts](unit/progression/cosmeticTiers.test.ts) | yes | n/a: three fixed tiers, typed | n/a: the type allows only 1-3 |  |
@@ -890,6 +892,7 @@ Every action a player or the server can take, read from the code, and the tests 
 | `progression/practiceKits.ts kitKey` | [unit/progression/practiceKits.test.ts](unit/progression/practiceKits.test.ts) | yes | n/a: typed kit ids | n/a: typed kit ids |  |
 | `progression/practiceKits.ts pinnyAvatar` | [unit/progression/practiceKits.test.ts](unit/progression/practiceKits.test.ts) | yes | n/a: typed kit ids | n/a: typed kit ids |  |
 | `progression/practiceKits.ts pinnyKit` | [unit/progression/practiceKits.test.ts](unit/progression/practiceKits.test.ts) | yes | yes | yes |  |
+| `progression/premiumCosmetics.ts isPremiumItem` | [unit/progression/premiumPrice.test.ts](unit/progression/premiumPrice.test.ts) | yes | yes | yes |  |
 | `progression/premiumCosmetics.ts premiumCost` | [unit/bots/botErrand.test.ts](unit/bots/botErrand.test.ts), [unit/progression/premiumPrice.test.ts](unit/progression/premiumPrice.test.ts) | yes | yes | yes | premiumPrice.test: tiers I-III, courts and headers by level; achievement items aren't premium; unknown/bad tiers have no price. API: purchase/buyCosmetic buys tier I then II, a court and a header. |
 | `progression/premiumCosmetics.ts premiumNeeds` | [unit/progression/premiumPrice.test.ts](unit/progression/premiumPrice.test.ts) | yes | yes | yes | premiumPrice.test: an upgrade needs the tier below, tier I nothing; bad ids need nothing. API: purchase/buyCosmetic refuses III without II (409). |
 | `progression/premiumCosmetics.ts tierCost` | [unit/progression/premiumPrice.test.ts](unit/progression/premiumPrice.test.ts) | yes | n/a: three fixed tiers, typed | n/a: the type allows only 1-3 | premiumPrice.test: I, II, III prices match COINS.PREMIUM_TIERS and premiumCost. |
