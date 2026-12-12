@@ -16,6 +16,7 @@ import { simulateSeries, type SeriesResult } from "@/domain/simulation/simulatio
 import type { CpuDifficulty } from "@/domain/cpu/cpu";
 import { seedBrowserGame } from "@/domain/rng";
 import { challengeSeed } from "@/domain/progression/weeklyChallenge";
+import { challengeFreshRolls, dailyCpu } from "@/domain/progression/boardLevels";
 import { resumableGame, useSaveActiveGame } from "./activeGame";
 
 interface GameContextValue {
@@ -73,6 +74,8 @@ export function GameProvider({ children }: { children: ReactNode }) {
   const [beatMyLineupId, setBeatMyLineupId] = useState<string | null>(null);
   const [fromLink, setFromLink] = useState(false);
   const [draftPool, setDraftPool] = useState<Player[] | null>(null);
+  // The seed this game draws from after its pool (a Weekly Challenge try's own roll), kept for a resume.
+  const [rollSeed, setRollSeed] = useState<string | null>(null);
 
   // Saved at every step, so a refresh picks the game up where it was (src/data/activeGame).
   const label = challengeWeek
@@ -91,6 +94,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
     draftPool,
     // From a shared pool link or a replay: the server lets its pool through.
     fromLink,
+    rollSeed,
   });
 
   const resumeDraft = useCallback((): boolean => {
@@ -103,8 +107,10 @@ export function GameProvider({ children }: { children: ReactNode }) {
       beatMyLineupId?: string | null;
       draftPool?: Player[] | null;
       fromLink?: boolean;
+      rollSeed?: string | null;
     };
-    seedBrowserGame(extra.challengeWeek ? challengeSeed(extra.challengeWeek) : null);
+    seedBrowserGame(extra.rollSeed ?? (extra.challengeWeek ? challengeSeed(extra.challengeWeek) : null));
+    setRollSeed(extra.rollSeed ?? null);
     setCategory(extra.category ?? saved.draft.category);
     setChallengeWeek(extra.challengeWeek ?? null);
     setDailyDate(extra.dailyDate ?? null);
@@ -137,6 +143,11 @@ export function GameProvider({ children }: { children: ReactNode }) {
       else if (scrubsOnly) pool = pool.filter((p) => p.rating < 80);
       const d = createDraft(cat, pool);
       d.difficulty = difficulty;
+      // A Weekly Challenge try on the new rules: the week's pool (drawn above), then its own roll for the
+      // CPU's bids and the series (src/domain/progression/boardLevels challengeFreshRolls).
+      const roll = week && challengeFreshRolls(week) ? `${challengeSeed(week)}#${crypto.randomUUID()}` : null;
+      if (roll) seedBrowserGame(roll);
+      setRollSeed(roll);
       setDraftPool(d.pool);
       setDraft(d);
     },
@@ -153,7 +164,8 @@ export function GameProvider({ children }: { children: ReactNode }) {
       setCategory(themeId);
       setSeries(null);
       setDraftPool(pool);
-      setDraft(createDraftFromPool(themeId, pool));
+      setRollSeed(null);
+      setDraft(createDraftFromPool(themeId, pool, ["user"], false, dailyCpu(dateLabel)));
     },
     [setDraft],
   );
@@ -164,6 +176,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
       setChallengeWeek(null);
       setDailyDate(null);
       setBeatMyLineupId(challengeId);
+      setRollSeed(null);
       setFromLink(false);
       setCategory(category);
       setSeries(null);

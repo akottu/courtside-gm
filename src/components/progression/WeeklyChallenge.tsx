@@ -11,6 +11,7 @@ import { PoolLabel } from "@/components/ui/TeamBadge";
 import { EVENT_ICONS } from "@/components/home/eventSymbols";
 import EventInfo, { prizeLine } from "@/components/home/EventInfo";
 import { DIFFICULTY_LABELS } from "@/domain/cpu/cpu";
+import { challengeCpu, challengeFreshRolls } from "@/domain/progression/boardLevels";
 import Icon from "@/components/ui/Icon";
 import { btnOutline, btnWeekly } from "@/components/ui";
 import { useEffect, useMemo, useState } from "react";
@@ -123,9 +124,21 @@ export default function WeeklyChallenge({
       }`}
     >
       <EventInfo title="the Weekly Challenge" color="#7dd3fc">
-        <li>One draft everyone plays all week: the same pool and the same CPU, stars only (80+).</li>
-        <li>The CPU is a {DIFFICULTY_LABELS.superstar}, the toughest in Standard. Sign in to play.</li>
-        <li>Try as often as you like. Your best try counts.</li>
+        {challengeFreshRolls(shownWeek.week) ? (
+          <>
+            <li>One pool everyone drafts all week, stars only (80+), against the same CPU level.</li>
+            <li>This week&apos;s CPU is {DIFFICULTY_LABELS[challengeCpu(shownWeek.week)]}. Sign in to play.</li>
+            <li>
+              Try as often as you like: each try, the CPU bids and the series play out fresh. Your best try counts.
+            </li>
+          </>
+        ) : (
+          <>
+            <li>One draft everyone plays all week: the same pool and the same CPU, stars only (80+).</li>
+            <li>The CPU is a {DIFFICULTY_LABELS.superstar}, the toughest in Standard. Sign in to play.</li>
+            <li>Try as often as you like. Your best try counts.</li>
+          </>
+        )}
         <li>The board ranks by series result, then team power, then fewest tries.</li>
         <li>A new challenge starts every Saturday at midnight Eastern.</li>
         <li>When the week ends, the top five are paid: {prizeLine(REWARDS)}.</li>

@@ -90,11 +90,11 @@ export const COINS = {
   DAILY_5TH: 50,
 
   // Weekly challenge leaderboard (top 5 by power, wins only)
-  CHALLENGE_1ST: 10000,
-  CHALLENGE_2ND: 5000,
-  CHALLENGE_3RD: 3000,
-  CHALLENGE_4TH: 1500,
-  CHALLENGE_5TH: 750,
+  CHALLENGE_1ST: 5000,
+  CHALLENGE_2ND: 2500,
+  CHALLENGE_3RD: 1500,
+  CHALLENGE_4TH: 750,
+  CHALLENGE_5TH: 375,
 
   // Mode of the Week leaderboard (one ranked try each: wins, then margin, then power)
   MODE_WEEK_1ST: 10000,

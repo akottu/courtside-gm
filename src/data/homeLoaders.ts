@@ -11,6 +11,7 @@ import { coachById } from "@/domain/modes/franchiseCoach";
 import { cleanFillerName, trimFillers } from "@/domain/pvp/fillers";
 import { fetchChallengeStandings, type ChallengeStandingRow } from "./gameRecords";
 import { currentChallenge } from "@/domain/progression/weeklyChallenge";
+import { dailyRanksLosses, seriesMargin } from "@/domain/progression/boardLevels";
 import type { Player } from "@/domain/types";
 
 /** Midnight Eastern starting the day `t` is in, as a UTC Date. */
@@ -50,13 +51,14 @@ export async function loadFeaturedGm(db: SupabaseClient, now = new Date()): Prom
   const dailyId = dailyTheme(new Date(today.getTime() - 12 * 3600_000)).theme.id;
   const { data } = await db
     .from("games")
-    .select("user_id, user_won, user_avg_rating, user_final_rating, mode, category, challenge_week")
+    .select("user_id, user_won, user_avg_rating, user_final_rating, series_result, mode, category, challenge_week")
     .neq("mode", "group") // group games' rows are history only
     .gte("played_at", yesterday.toISOString())
     .lt("played_at", today.toISOString())
     .limit(10000);
   const byUser = new Map<string, { wins: number; losses: number; best: number }>();
-  let dailyTop: { userId: string; rating: number } | null = null;
+  const withLosses = dailyRanksLosses(easternDay(yesterday));
+  let dailyTop: { userId: string; won: number; margin: number; rating: number } | null = null;
   for (const g of data ?? []) {
     const uid = g.user_id as string;
     const r = byUser.get(uid) ?? { wins: 0, losses: 0, best: 0 };
@@ -65,9 +67,15 @@ export async function loadFeaturedGm(db: SupabaseClient, now = new Date()): Prom
     r.best = Math.max(r.best, Number(g.user_avg_rating) || 0);
     byUser.set(uid, r);
     // The Daily Draft's winner, by the same rule as its standings (loadDailyBoard).
-    if (g.user_won && !g.challenge_week && g.mode === "cpu" && g.category === dailyId) {
-      const rating = finalTeamScore(g);
-      if (!dailyTop || rating > dailyTop.rating) dailyTop = { userId: uid, rating };
+    if ((g.user_won || withLosses) && !g.challenge_week && g.mode === "cpu" && g.category === dailyId) {
+      const run = {
+        userId: uid,
+        won: g.user_won ? 1 : 0,
+        margin: withLosses ? seriesMargin(String(g.series_result), Boolean(g.user_won)) : 0,
+        rating: finalTeamScore(g),
+      };
+      const top = dailyTop;
+      if (!top || (run.won - top.won || run.margin - top.margin || run.rating - top.rating) > 0) dailyTop = run;
     }
   }
   const ranked = Array.from(byUser.entries()).sort(
@@ -104,36 +112,55 @@ export interface DailyEntry {
   gameId: string;
 }
 
+/** Wins first, then the bigger margin (src/domain/progression/boardLevels seriesMargin); 0 for a tie. */
+function compareDailyRuns(a: { r: Record<string, unknown> }, b: { r: Record<string, unknown> }): number {
+  const won = (x: { r: Record<string, unknown> }) => (x.r.user_won ? 1 : 0);
+  const margin = (x: { r: Record<string, unknown> }) => seriesMargin(String(x.r.series_result), Boolean(x.r.user_won));
+  return won(b) - won(a) || margin(b) - margin(a);
+}
+
 /** A game's final power (chemistry in), as its results screen shows it; older games saved only the average. */
 const finalTeamScore = (r: Record<string, unknown>): number => Number(r.user_final_rating ?? r.user_avg_rating) || 0;
 
-/** Every winner of one day's Daily Draft, best team first (fillers only where real GMs haven't reached). */
+/**
+ * One day's Daily Draft board, best first (fillers only where real GMs haven't
+ * reached): each GM's best game. Up to the new board rules only wins counted,
+ * by team power; from them every game counts, wins first, then margin, then
+ * team power (src/domain/progression/boardLevels).
+ */
 export async function loadDailyBoard(
   db: SupabaseClient,
   day: { themeId: string; from: Date; to: Date | null },
   paid: number,
 ): Promise<DailyEntry[]> {
+  const withLosses = dailyRanksLosses(easternDay(new Date(day.from.getTime() + 12 * 3600_000)));
   let q = db
     .from("games")
     .select(
-      "id, user_id, user_avg_rating, user_final_rating, series_result, user_won, profiles!inner(display_name, avatar_url, gm_title)",
+      "id, user_id, user_avg_rating, user_final_rating, series_result, user_won, played_at, profiles!inner(display_name, avatar_url, gm_title)",
     )
     .eq("category", day.themeId)
     // The Daily Draft itself, not a Gauntlet round or head-to-head game that drew the same pool.
     .eq("mode", "cpu")
-    .eq("user_won", true)
     .is("challenge_week", null)
     .gte("played_at", day.from.toISOString());
+  if (!withLosses) q = q.eq("user_won", true);
   if (day.to) q = q.lt("played_at", day.to.toISOString());
+  // A day is a few dozen games; with losses in, read them all and rank here (margin isn't a column).
   const { data } = await q
     .order("user_final_rating", { ascending: false, nullsFirst: false })
     .order("user_avg_rating", { ascending: false })
-    .limit(40);
+    .limit(withLosses ? 500 : 40);
   if (!data) return [];
   // Re-sorted on the score shown, for any older game that saved only the average.
   const rows = (data as Record<string, unknown>[])
     .map((r) => ({ r, score: finalTeamScore(r) }))
-    .sort((a, b) => b.score - a.score);
+    .sort(
+      (a, b) =>
+        (withLosses ? compareDailyRuns(a, b) : 0) ||
+        b.score - a.score ||
+        String(a.r.played_at).localeCompare(String(b.r.played_at)),
+    );
   const seen = new Set<string>();
   const top: DailyEntry[] = [];
   for (const { r, score } of rows) {
