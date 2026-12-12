@@ -49,7 +49,7 @@ export default function CourtShop({
     <>
       <p className="mt-3 text-2xs text-neutral-500">
         Your court sits behind your roster in every game and on your profile.
-        {category === "specials" && " Some are earned before they\u2019re for sale."}
+        {category === "special" && " Some are earned before they\u2019re for sale."}
       </p>
       <div className="mt-2 grid max-h-96 grid-cols-2 gap-2 overflow-y-auto pr-1 sm:grid-cols-4">
         {courts.map(([id, c]) => {
@@ -61,7 +61,7 @@ export default function CourtShop({
           return (
             <button
               key={id}
-              className={`relative h-28 overflow-hidden rounded-xl border-2 text-left ${worn ? "border-brand-500" : "border-transparent hover:border-neutral-600"} ${!have && !canBuy ? "opacity-60" : ""}`}
+              className={`relative h-28 overflow-hidden rounded-xl border-2 text-left ${worn ? "border-brand-500" : "border-transparent hover:border-neutral-600"} ${have ? "" : "[&>:not(.tile-lock)]:opacity-40"}`}
               disabled={busy || (!have && !canBuy)}
               title={locked && unlock ? `Earn "${unlock.name}": ${unlock.description}` : undefined}
               onClick={() =>
@@ -87,6 +87,14 @@ export default function CourtShop({
                   )}
                 </span>
               </span>
+              {locked && (
+                <span
+                  aria-hidden
+                  className="tile-lock pointer-events-none absolute inset-0 flex items-center justify-center"
+                >
+                  <Icon name="lock" className="text-3xl text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)]" />
+                </span>
+              )}
             </button>
           );
         })}

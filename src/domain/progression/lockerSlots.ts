@@ -1,4 +1,5 @@
 import { isLockerJerseyKey, jerseyAvatarPlayer, jerseyKey } from "@/domain/players/jerseyAvatar";
+import { JERSEYS } from "@/domain/players/jerseyIndex.generated";
 import { COINS } from "./coins";
 import { FRANCHISES, NAME_COLORS, RINGS, type ProfileStyle } from "./cosmetics";
 import { COURTS, HEADERS, isPremiumItem, PREMIUM_SETS } from "./premiumCosmetics";
@@ -9,6 +10,21 @@ import { isKitKey, pinnyKit } from "./practiceKits";
  * The locker's five slots (jersey, name, ring, court, header): what's worn
  * in each and at which tier, and what any cosmetic costs at a tier.
  */
+
+/** The locker's jersey groups, by the rating tier of a jersey's best season. */
+export type JerseyGroup = "platinum" | "diamond" | "galaxy";
+
+const JERSEY_RATING = new Map(JERSEYS.map((v) => [v.key, v.rating]));
+
+/** A rating's jersey group: Galaxy 99, Diamond 95 to 98, Platinum below (90+, and the few extras). */
+export const jerseyGroupOf = (rating: number): JerseyGroup =>
+  rating >= 99 ? "galaxy" : rating >= 95 ? "diamond" : "platinum";
+
+/** A locker jersey's group ("12" Kobe's Lakers #24), or null if it isn't one. */
+export function jerseyGroup(key: string): JerseyGroup | null {
+  const r = JERSEY_RATING.get(key);
+  return r === undefined ? null : jerseyGroupOf(r);
+}
 
 /**
  * Tier I's price of an item, or null if there's no such item for sale. Jerseys: the locker's
@@ -22,7 +38,7 @@ export function tierOnePrice(slot: Slot, key: string): number | null {
     Object.prototype.hasOwnProperty.call(table, key) ? table[key] : undefined;
   switch (slot) {
     case "jersey":
-      return isLockerJerseyKey(key) ? COINS.JERSEY_COST : null;
+      return isLockerJerseyKey(key) ? COINS.JERSEY_COSTS[jerseyGroup(key)!] : null;
     case "color":
       return own(NAME_COLORS)?.cost ?? null;
     case "ring":
@@ -95,23 +111,24 @@ export function slotTierPatch(slot: Slot, tier: Tier): Partial<ProfileStyle> {
 }
 
 /** The locker's categories: each slot's items in groups, Default first and Premium last. */
-export type LockerCategory = "default" | "players" | "colors" | "gradients" | "teams" | "specials" | "premium";
+export type LockerCategory = "default" | "platinum" | "diamond" | "galaxy" | "colors" | "teams" | "special" | "premium";
 
 export const CATEGORY_LABELS: Record<LockerCategory, string> = {
   default: "Default",
-  players: "Players",
+  platinum: "Platinum",
+  diamond: "Diamond",
+  galaxy: "Galaxy",
   colors: "Colors",
-  gradients: "Gradients",
   teams: "Teams",
-  specials: "Specials",
+  special: "Special",
   premium: "Premium",
 };
 
 export const SLOT_CATEGORIES: Record<Slot, readonly LockerCategory[]> = {
-  jersey: ["default", "players"],
-  color: ["default", "colors", "gradients", "teams", "premium"],
-  ring: ["default", "colors", "gradients", "teams", "premium"],
-  court: ["default", "teams", "specials", "premium"],
+  jersey: ["default", "platinum", "diamond", "galaxy"],
+  color: ["default", "colors", "teams", "premium"],
+  ring: ["default", "colors", "teams", "premium"],
+  court: ["default", "teams", "special", "premium"],
   header: ["default", "colors", "teams", "premium"],
 };
 
@@ -120,19 +137,18 @@ const FRANCHISE_IDS = new Set(FRANCHISES.map((f) => f.id));
 /** The category an item is shown under in its slot ("ring", "gold" -> "colors"). */
 export function itemCategory(slot: Slot, key: string): LockerCategory {
   if (isKitKey(key) || pinnyKit(key)) return "default";
-  if (slot === "jersey") return "players";
+  if (slot === "jersey") return jerseyGroup(key) ?? "platinum";
   if (FRANCHISE_IDS.has(key)) return "teams";
   if (isPremiumItem(slot, key)) return "premium";
-  switch (slot) {
-    case "color":
-      return NAME_COLORS[key]?.gradient ? "gradients" : "colors";
-    case "ring":
-      return RINGS[key]?.css.startsWith("conic") ? "gradients" : "colors";
-    case "court":
-      return "specials";
-    case "header":
-      return "colors";
-  }
+  return slot === "court" ? "special" : "colors";
+}
+
+/**
+ * Whether a name color or ring in Colors is a gradient: the locker shows the solids first, then the
+ * gradients on rows of their own.
+ */
+export function isGradientItem(slot: "color" | "ring", key: string): boolean {
+  return slot === "color" ? !!NAME_COLORS[key]?.gradient : !!RINGS[key]?.css.startsWith("conic");
 }
 
 /**

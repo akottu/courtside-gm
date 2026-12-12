@@ -25,6 +25,7 @@ import {
   type Tier,
 } from "@/domain/progression/premiumCosmetics";
 import { AVATAR_JERSEYS, jerseyAvatarPlayer, jerseyAvatarValue } from "@/domain/players/jerseyAvatar";
+import { tierOnePrice } from "@/domain/progression/lockerSlots";
 
 export interface BotTaste {
   /** The franchise it roots for (FRANCHISES id). */
@@ -109,7 +110,7 @@ function shelf(kind: "avatar" | "color" | "ring", w: Wardrobe, taste: BotTaste):
       return {
         id: `jersey:${key}`,
         label: `${p.name}'s ${p.teams[0]} #${p.number} jersey`,
-        cost: COINS.JERSEY_COST,
+        cost: tierOnePrice("jersey", key) ?? COINS.JERSEY_COST,
         weight: (theirTeam ? 5 : 1) * (p.rating >= 95 ? 2 : 1),
         patch: { avatar: jerseyAvatarValue(p) },
       };

@@ -45,7 +45,7 @@ export default function HeaderShop({
           return (
             <button
               key={id}
-              className={`rounded-2xl border-2 text-left ${worn ? "border-brand-500" : "border-transparent hover:border-neutral-600"} ${!have && !canBuy ? "opacity-60" : ""}`}
+              className={`rounded-2xl border-2 text-left ${worn ? "border-brand-500" : "border-transparent hover:border-neutral-600"} ${have ? "" : "opacity-40"}`}
               disabled={busy || (!have && !canBuy)}
               onClick={() =>
                 have

@@ -4,7 +4,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { LOCKER_GRIDS } from "@/domain/progression/lockerSlots";
+import { JERSEYS } from "@/domain/players/jerseyIndex.generated";
+import { jerseyGroupOf, LOCKER_GRIDS } from "@/domain/progression/lockerSlots";
 
 test("the components lay the grids out with those columns", () => {
   const picker = readFileSync("src/components/profile/AvatarPicker.tsx", "utf8");
@@ -25,4 +26,10 @@ test("every grid draws its empty hooks after its items", () => {
   const courts = readFileSync("src/components/profile/CourtShop.tsx", "utf8");
   for (const grid of ["jersey", "color", "ring"]) assert.ok(picker.includes(`emptyHooks("${grid}"`), grid);
   assert.ok(courts.includes('emptyHooks("court"'));
+});
+
+test("each jersey group fills whole rows of 4 and 8: Galaxy, Diamond and Platinum", () => {
+  const sizes = { platinum: 0, diamond: 0, galaxy: 0 };
+  for (const v of JERSEYS) sizes[jerseyGroupOf(v.rating)]++;
+  for (const [group, n] of Object.entries(sizes)) assert.equal(n % 8, 0, `${group}: ${n}`);
 });

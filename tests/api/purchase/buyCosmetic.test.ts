@@ -9,7 +9,7 @@ import assert from "node:assert/strict";
 import { COINS } from "@/domain/progression/coins";
 import { NAME_COLORS, RINGS } from "@/domain/progression/cosmetics";
 import { COURTS, HEADERS } from "@/domain/progression/premiumCosmetics";
-import { cosmeticPrice } from "@/domain/progression/lockerSlots";
+import { cosmeticPrice, tierOnePrice } from "@/domain/progression/lockerSlots";
 import { tierPrice } from "@/domain/progression/cosmeticTiers";
 import { errorOf, post, useLocalStack, type TestPlayer } from "../../helpers/localSupabase";
 import { playerWithProfile, profileOf, raceBefore, writeTo } from "../../helpers/economyApi";
@@ -25,8 +25,9 @@ const RING = "ring:bronze";
 const RING_COST = RINGS.bronze.cost;
 const COLOR = "color:ATL";
 const COLOR_COST = NAME_COLORS.ATL.cost;
-/** Michael Jordan's jersey (players.json id 1). */
+/** Michael Jordan's jersey (players.json id 1): a Galaxy jersey, at the Galaxy price. */
 const JERSEY = "jersey:1";
+const JERSEY_COST = tierOnePrice("jersey", "1")!;
 
 /** Starting state: a signed-in player with `coins` and the cosmetics they already own. */
 const playerWith = (coins: number, owned: string[] = []) => playerWithProfile({ coins, purchased_cosmetics: owned });
@@ -56,12 +57,12 @@ describe("buying a cosmetic", { concurrency: true }, () => {
   });
 
   test("a name color and a jersey are each charged their own price and added to what the player owns", async () => {
-    const player = await playerWith(1000, [RING]);
+    const player = await playerWith(COLOR_COST + JERSEY_COST + 10, [RING]);
     assert.equal((await buy({ kind: "cosmetic", id: COLOR }, player)).status, 200);
-    assert.deepEqual(await wallet(player), { coins: 1000 - COLOR_COST, cosmetics: [RING, COLOR] });
+    assert.deepEqual(await wallet(player), { coins: JERSEY_COST + 10, cosmetics: [RING, COLOR] });
     assert.equal((await buy({ kind: "cosmetic", id: JERSEY }, player)).status, 200);
     assert.deepEqual(await wallet(player), {
-      coins: 1000 - COLOR_COST - COINS.JERSEY_COST,
+      coins: 10,
       cosmetics: [RING, COLOR, JERSEY],
     });
   });
@@ -132,7 +133,7 @@ describe("buying a cosmetic", { concurrency: true }, () => {
   });
 
   test("another of a legend's jerseys (Kobe's #8) is bought as its own jersey at the jersey price", async () => {
-    const player = await playerWith(COINS.JERSEY_COST + 5, ["jersey:12"]);
+    const player = await playerWith(tierOnePrice("jersey", "12-lakers-8")! + 5, ["jersey:12"]);
     assert.equal((await buy({ kind: "cosmetic", id: "jersey:12-lakers-8" }, player)).status, 200);
     assert.deepEqual(await wallet(player), { coins: 5, cosmetics: ["jersey:12", "jersey:12-lakers-8"] });
   });

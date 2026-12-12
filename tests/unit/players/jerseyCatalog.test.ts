@@ -82,7 +82,7 @@ test("a player whose only jersey is an extra is in, ranked by that version (Mara
 test("00 is its own number", () => {
   const P = player(5, "Robert Parish", 0, ["Celtics"]);
   const c = jerseyCatalog([entry(P, "Celtics", 0, MIN, { doubleZero: true })], [{ ...P, doubleZero: true } as Player]);
-  assert.deepEqual(c, [{ key: "5", playerId: 5, team: "Celtics", number: 0, doubleZero: true }]);
+  assert.deepEqual(c, [{ key: "5", playerId: 5, team: "Celtics", number: 0, doubleZero: true, rating: MIN }]);
 });
 
 // ── Sad ──────────────────────────────────────────────────────────────
@@ -152,4 +152,18 @@ test("among his versions at the same rating, the pools' order doesn't change whi
   const b = entry(NOAH, "Knicks", 55, MIN, { teams: ["Knicks"], entryId: "b" });
   assert.deepEqual(jerseyPlayers([a, b], []), jerseyPlayers([b, a], []));
   assert.equal(jerseyPlayers([b, a], [])[0].number, 13);
+});
+
+test("a jersey carries his best season in it: its group and price in the locker", () => {
+  const c = jerseyCatalog(
+    [entry(KOBE, "Lakers", 24, MIN), entry(KOBE, "Lakers", 24, 99), entry(KOBE, "Lakers", 8, 95)],
+    [KOBE],
+  );
+  assert.deepEqual(
+    c.map((v) => [v.number, v.rating]),
+    [
+      [24, 99],
+      [8, 95],
+    ],
+  );
 });

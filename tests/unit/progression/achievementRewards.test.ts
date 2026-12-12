@@ -19,7 +19,7 @@ test("the unlock map from evaluateAchievements is read by its ids, like a set", 
 });
 
 test("achievements without a reward give nothing to wear", () => {
-  const r = unlockedRewards(new Set(["played-1", "won-1", "sweep"]));
+  const r = unlockedRewards(new Set(["played-1", "won-1", "lose-g1"]));
   assert.deepEqual([r.jerseys.size, r.colors.size, r.rings.size], [0, 0, 0]);
 });
 
