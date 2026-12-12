@@ -75,5 +75,5 @@ export function kitForId(id: string): KitId {
   return KITS[(h >>> 0) % KITS.length].id;
 }
 
-/** The kit's banner: its color on the left (all a standings row shows), fading to dark. */
-export const kitHeaderCss = (k: Kit): string => `linear-gradient(120deg,${k.base} 0%,${k.base}99 45%,#141414 100%)`;
+/** The kit's banner: its color across, strongest on the left (all a standings row shows). */
+export const kitHeaderCss = (k: Kit): string => `linear-gradient(120deg,${k.base} 0%,${k.base}DD 55%,${k.base}99 100%)`;
