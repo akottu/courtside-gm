@@ -1,7 +1,15 @@
 import type { CSSProperties } from "react";
 import { jerseyAvatarPlayer, NO_AVATAR } from "@/domain/players/jerseyAvatar";
 import { COURTS, HEADERS, PREMIUM_SETS, type Tier } from "./premiumCosmetics";
-import { NAME_EFFECTS, SLOT_TOP_TIER, tierEffects, withTier, type Slot, type UpperTier } from "./cosmeticTiers";
+import {
+  NAME_EFFECTS,
+  PRISM_COLORS,
+  SLOT_TOP_TIER,
+  tierEffects,
+  withTier,
+  type Slot,
+  type UpperTier,
+} from "./cosmeticTiers";
 import { isKitKey, kitById, kitKey, KITS, pinnyAvatar, pinnyKit, type KitId } from "./practiceKits";
 
 /**
@@ -262,7 +270,16 @@ export const NAME_COLORS: Record<string, NameColor> = {
   },
 };
 
-/** Inline style for a GM's name in their chosen color (empty if none), at its tier: II flows, III also glows. */
+/** Tier IV of a name: white specks drifting through the letters (a 13 by 9 px tile; see globals.css). */
+const NAME_GLINTS = "radial-gradient(circle at 30% 40%,#FFFFFF 0 1.3px,transparent 2.1px)";
+/** Tier V of a name: a prism band, drawn three times as wide as the name so it sweeps across once a loop. */
+const NAME_PRISM = `linear-gradient(100deg,transparent 0 38%,${PRISM_COLORS.map((c, i) => `${c} ${42 + i * 4}%`).join(",")},transparent 62% 100%)`;
+
+/**
+ * Inline style for a GM's name in their chosen color (empty if none), at its
+ * tier: II flows, III also glows, IV glints drift through the letters, V a
+ * prism band sweeps across. Every layer is clipped to the letters.
+ */
 export function nameStyle(colorId: string | undefined, tier?: Tier): CSSProperties {
   const set = colorId ? PREMIUM_SETS[colorId] : undefined;
   const plain = colorId ? NAME_COLORS[colorId] : undefined;
@@ -272,11 +289,29 @@ export function nameStyle(colorId: string | undefined, tier?: Tier): CSSProperti
   const effects = tierEffects(NAME_EFFECTS, [], tier ?? 1);
   if (!effects.has("flow")) return set || plain?.gradient ? { backgroundImage: css, ...clip } : { color: css };
   // The gradient drawn twice as wide drifts across; it starts and ends on the same color so it loops.
+  const flowing = set ? set.color : flowGradient(css);
+  const glow = effects.has("glow") ? { filter: `drop-shadow(0 0 6px ${set?.glow ?? firstHex(css)}99)` } : {};
+  if (effects.has("prism"))
+    return {
+      backgroundImage: `${NAME_PRISM},${NAME_GLINTS},${flowing}`,
+      backgroundSize: "300% 100%,13px 9px,200% 100%",
+      animation: "cosmetic-name-5 4s linear infinite",
+      ...glow,
+      ...clip,
+    };
+  if (effects.has("glints"))
+    return {
+      backgroundImage: `${NAME_GLINTS},${flowing}`,
+      backgroundSize: "13px 9px,200% 100%",
+      animation: "cosmetic-name-4 4s linear infinite",
+      ...glow,
+      ...clip,
+    };
   return {
-    backgroundImage: set ? set.color : flowGradient(css),
+    backgroundImage: flowing,
     backgroundSize: "200% 100%",
     animation: "cosmetic-flow 4s linear infinite",
-    ...(effects.has("glow") ? { filter: `drop-shadow(0 0 6px ${set?.glow ?? firstHex(css)}99)` } : {}),
+    ...glow,
     ...clip,
   };
 }

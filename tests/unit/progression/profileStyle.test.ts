@@ -96,8 +96,8 @@ test("a tier on nothing worn, or on a photo or initials, is dropped, both when b
   assert.deepEqual(parseStyle(`style:${JSON.stringify(raw)}`), { avatar: "https://example.com/me.png", ring: RING });
 });
 
-test("an unknown court or header, or a tier other than 2 or 3, is ignored", () => {
-  const raw = { a: "jersey:1", r: "dynasty", rt: 4, c: "glacier", ct: "3", at: 1, k: "nowhere", kt: 2, h: 7 };
+test("an unknown court or header, or a tier other than 2 to 5, is ignored", () => {
+  const raw = { a: "jersey:1", r: "dynasty", rt: 6, c: "glacier", ct: "3", at: 1, k: "nowhere", kt: 2, h: 7 };
   assert.deepEqual(parseStyle(`style:${JSON.stringify(raw)}`), {
     avatar: "jersey:1",
     ring: "dynasty",
@@ -156,7 +156,7 @@ test("an unknown kit is ignored, and a value with no kit (a guest, the CPU) keep
   assert.deepEqual(parseStyle(null), { avatar: null });
 });
 
-test("a jersey's tier reads back up to V; any other slot's past III is dropped", () => {
-  const s = parseStyle('style:{"a":"jersey:1","at":5,"r":"gold","rt":4}');
-  assert.deepEqual([s.avatarTier, s.ringTier], [5, undefined]);
+test("every slot's tier reads back up to V; past V is dropped", () => {
+  const s = parseStyle('style:{"a":"jersey:1","at":5,"r":"gold","rt":4,"c":"glacier","ct":6}');
+  assert.deepEqual([s.avatarTier, s.ringTier, s.colorTier], [5, 4, undefined]);
 });

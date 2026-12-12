@@ -19,16 +19,18 @@ interface PlayerSilhouetteProps {
   name?: string;
   /** Tailwind sizing for the square frame, e.g. "h-24 w-24". */
   className?: string;
-  /** A jersey's tier past I (jerseyFoil): a white (II), gold (III) or diamond (IV) sheen sweeps across it, or a prism's rainbow (V). */
+  /** A jersey's tier past I (jerseyFoil): a silver (II), gold (III) or diamond (IV) sheen sweeps across it, or a prism's rainbow (V). */
   foil?: JerseyFoil;
 }
 
-/** The light that sweeps across a jersey: white, gold, icy, or a prism's rainbow. */
+/** The light that sweeps across a jersey: silver, gold, icy, or a prism's rainbow. */
 const FOIL_STOPS: Record<JerseyFoil, [string, string, number][]> = {
-  shine: [
-    ["0", "#FFFFFF", 0],
-    ["0.5", "#FFFFFF", 0.75],
-    ["1", "#FFFFFF", 0],
+  silver: [
+    ["0", "#94A3B8", 0],
+    ["0.35", "#CBD5E1", 0.7],
+    ["0.5", "#F8FAFC", 0.9],
+    ["0.65", "#94A3B8", 0.7],
+    ["1", "#94A3B8", 0],
   ],
   gold: [
     ["0", "#FFD54A", 0],
@@ -154,12 +156,12 @@ export default function PlayerSilhouette({ teams, number, name, className = "", 
               />
             </g>
           )}
-          {/* Gold and diamond get an edge of their metal; diamond also glints. */}
-          {(foil === "gold" || foil === "diamond") && (
+          {/* Silver, gold and diamond get an edge of their metal; diamond also glints. */}
+          {(foil === "silver" || foil === "gold" || foil === "diamond") && (
             <path
               d={JERSEY_PATH}
               fill="none"
-              stroke={foil === "gold" ? "#F5C542" : "#BDEBFF"}
+              stroke={foil === "silver" ? "#CBD5E1" : foil === "gold" ? "#F5C542" : "#BDEBFF"}
               strokeWidth="2"
               strokeLinejoin="round"
             />

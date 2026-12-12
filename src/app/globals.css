@@ -228,6 +228,51 @@ body {
   animation: cosmetic-spin 2.5s linear infinite;
 }
 
+/* A ring's prism halo (tier V) turns against the ring. */
+.cosmetic-spin-reverse {
+  animation: cosmetic-spin 6s linear infinite reverse;
+}
+
+/* A banner's design sways side to side (tier II), drawn a quarter wider than the banner so it never leaves it. */
+@keyframes cosmetic-sway {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 100% 50%;
+  }
+}
+
+.cosmetic-sway {
+  background-size: 125% 100%;
+  animation: cosmetic-sway 7s ease-in-out infinite alternate;
+}
+
+/* A name's tiers IV and V (src/domain/progression/cosmetics nameStyle): glints drift through the
+   letters over the flowing color, and at V a prism band sweeps across. One keyframe per layer stack. */
+@keyframes cosmetic-name-4 {
+  to {
+    background-position:
+      52px 18px,
+      200% 0;
+  }
+}
+
+@keyframes cosmetic-name-5 {
+  from {
+    background-position:
+      0% 0,
+      0 0,
+      0 0;
+  }
+  to {
+    background-position:
+      100% 0,
+      52px 18px,
+      200% 0;
+  }
+}
+
 .cosmetic-pulse {
   box-shadow: 0 0 6px 1px var(--cosmetic-glow);
   animation: cosmetic-pulse 2s ease-in-out infinite;
@@ -312,6 +357,8 @@ body {
   .animate-ticker,
   .cosmetic-spin,
   .cosmetic-spin-fast,
+  .cosmetic-spin-reverse,
+  .cosmetic-sway,
   .cosmetic-pulse,
   .cosmetic-flow,
   .cosmetic-sweep,
@@ -319,7 +366,8 @@ body {
   .cosmetic-foil-holo,
   .cosmetic-glint,
   .cosmetic-pulse-in,
-  [style*="cosmetic-flow"] {
+  [style*="cosmetic-flow"],
+  [style*="cosmetic-name"] {
     animation: none !important;
   }
 }

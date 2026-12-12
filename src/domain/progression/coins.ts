@@ -72,11 +72,11 @@ export const COINS = {
   /** The three price levels of courts and headers (src/domain/progression/premiumCosmetics): team ones at
    *  the first, specials at the second and third. */
   PREMIUM_TIERS: [2000, 5000, 10000] as const,
-  /** The locker's Premium items (rings and name color sets, premium courts and headers): tier I, II and III,
+  /** The locker's Premium items (rings and name color sets, premium courts and headers): tier I to V,
    *  each upgrade paid on its own. Far above anything else, and no achievement needed. */
-  PREMIUM_PRICES: [10000, 25000, 50000] as const,
+  PREMIUM_PRICES: [10000, 25000, 50000, 100000, 200000] as const,
   /** Every cosmetic's tiers past I (src/domain/progression/cosmeticTiers): tier I's price times these
-   *  (II to V; only jerseys go past III), each upgrade paid on its own, rounded to 50 and never more than
+   *  (II to V), each upgrade paid on its own, rounded to 50 and never more than
    *  TIER_PRICE_CAP. */
   TIER_PRICE_STEPS: [1, 2.5, 5, 10, 20] as const,
   TIER_PRICE_CAP: 25000,

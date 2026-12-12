@@ -1,12 +1,12 @@
 import { COINS } from "./coins";
 
 /**
- * Every cosmetic comes in tiers: three for most, five for jerseys
- * (SLOT_TOP_TIER). Tier I is got the way it always was
- * (earned through its achievement and bought, or bought outright for premium
- * ones); II and III are upgrades bought on top, each needing the one below.
- * Higher tiers move: what each adds depends on the slot (see the effect
- * ladders), and skips anything the item already does at tier I.
+ * Every cosmetic comes in five tiers (SLOT_TOP_TIER). Tier I is got the way it
+ * always was (earned through its achievement and bought, or bought outright for
+ * premium ones); II to V are upgrades bought on top, each needing the one below.
+ * Higher tiers move: what II to IV add depends on the slot (see the effect
+ * ladders) and skips anything the item already does at tier I; V is always the
+ * prism. Jerseys have their own ladder of sheens: silver, gold, diamond, prism.
  *
  * Owned tiers are cosmetic ids in profiles.purchased_cosmetics: tier I is the
  * bare id ("ring:gold", "jersey:23", "court:BOS"), the others carry "@2" to
@@ -30,8 +30,8 @@ export const SLOT_LABELS: Record<Slot, string> = {
   header: "Banner",
 };
 
-/** The highest tier of each slot: jerseys go to V (prism), the rest to III. */
-export const SLOT_TOP_TIER: Record<Slot, Tier> = { jersey: 5, color: 3, ring: 3, court: 3, header: 3 };
+/** The highest tier of each slot: V (prism) for all. */
+export const SLOT_TOP_TIER: Record<Slot, Tier> = { jersey: 5, color: 5, ring: 5, court: 5, header: 5 };
 
 /** A slot's tiers, I to its top. */
 export const slotTiers = (slot: Slot): Tier[] => TIERS.filter((t) => t <= SLOT_TOP_TIER[slot]);
@@ -77,46 +77,58 @@ export function bestTier(slot: Slot, key: string, owned: readonly string[]): Upp
 
 /**
  * The effects an item shows at a tier: what it has at tier I, plus one more
- * from the slot's ladder for each tier past I (skipping those it already has).
+ * from the slot's ladder for each tier from II to IV (skipping those it already
+ * has), and at V the ladder's last rung, the prism, whatever the item does.
  */
 export function tierEffects<E extends string>(ladder: readonly E[], base: readonly E[], tier: Tier): Set<E> {
   const on = new Set(base);
-  let extra = tier - 1;
-  for (const effect of ladder) {
+  const top = ladder[ladder.length - 1];
+  let extra = Math.min(tier, 4) - 1;
+  for (const effect of ladder.slice(0, -1)) {
     if (extra === 0) break;
     if (on.has(effect)) continue;
     on.add(effect);
     extra--;
   }
+  if (tier === 5) on.add(top);
   return on;
 }
 
-/** What higher tiers add, by slot, in order. */
-export const RING_EFFECTS = ["spin", "glow"] as const;
-export const NAME_EFFECTS = ["flow", "glow"] as const;
-/** A jersey's sheen at each tier past I: white, gold, diamond (with glints), then prism. Each replaces the last. */
-export type JerseyFoil = "shine" | "gold" | "diamond" | "prism";
-const JERSEY_FOILS: Record<UpperTier, JerseyFoil> = { 2: "shine", 3: "gold", 4: "diamond", 5: "prism" };
+/**
+ * What higher tiers add, by slot, in order; the last rung is tier V's. A rung
+ * before it that an item can only reach because it already does an earlier one
+ * at tier I ("glints" on a court that shimmers, a banner that flows) keeps
+ * every tier adding something.
+ */
+export const RING_EFFECTS = ["spin", "glow", "glints", "prism"] as const;
+export const NAME_EFFECTS = ["flow", "glow", "glints", "prism"] as const;
+export const COURT_EFFECTS = ["shimmer", "glow", "pulse", "glints", "prism"] as const;
+export const HEADER_EFFECTS = ["move", "sweep", "glow", "glints", "prism"] as const;
+/** A jersey's sheen at each tier past I: silver, gold, diamond (with glints), then prism. Each replaces the last. */
+export type JerseyFoil = "silver" | "gold" | "diamond" | "prism";
+const JERSEY_FOILS: Record<UpperTier, JerseyFoil> = { 2: "silver", 3: "gold", 4: "diamond", 5: "prism" };
 export const jerseyFoil = (tier: Tier): JerseyFoil | undefined => (tier === 1 ? undefined : JERSEY_FOILS[tier]);
-export const COURT_EFFECTS = ["shimmer", "glow", "pulse"] as const;
-export const HEADER_EFFECTS = ["flow", "sweep", "glow"] as const;
+
+/** A prism's rainbow (tier V of everything): the colors, and as a band that sweeps across. */
+export const PRISM_COLORS = ["#FF5C8A", "#FFD84D", "#4DFFB8", "#4DB8FF", "#B84DFF"] as const;
+export const PRISM_BAND = `linear-gradient(90deg,transparent,${PRISM_COLORS.join(",")},transparent)`;
 
 /** What each tier does, in a few words, for the locker. */
-export const TIER_BLURBS: Record<Slot, Partial<Record<UpperTier, string>>> = {
-  jersey: { 2: "white sheen", 3: "gold sheen", 4: "diamond sheen", 5: "prism" },
-  color: { 2: "flows", 3: "flows and glows" },
-  ring: { 2: "spins", 3: "spins faster and glows" },
-  court: { 2: "comes alive", 3: "comes alive and glows" },
-  header: { 2: "moves", 3: "moves and glows" },
+export const TIER_BLURBS: Record<Slot, Record<UpperTier, string>> = {
+  jersey: { 2: "silver sheen", 3: "gold sheen", 4: "diamond sheen", 5: "prism" },
+  color: { 2: "flows", 3: "flows and glows", 4: "adds glints", 5: "adds a prism sweep" },
+  ring: { 2: "spins", 3: "spins faster and glows", 4: "adds glints", 5: "adds a prism halo" },
+  court: { 2: "comes alive", 3: "lines glow", 4: "pulses with light", 5: "adds a prism sheen" },
+  header: { 2: "moves", 3: "adds a light sweep", 4: "glows", 5: "adds a prism sweep" },
 };
 
 /** A worn court or header with its tier, as one value ("BOS", "BOS@3") for the parts that draw it. */
 export const withTier = (id: string | undefined, tier: UpperTier | undefined): string | undefined =>
   id ? (tier ? `${id}@${tier}` : id) : undefined;
 
-/** "BOS@3" -> { id: "BOS", tier: 3 }; a bare id is tier I. Courts and headers only (their tiers go to III). */
+/** "BOS@3" -> { id: "BOS", tier: 3 }; a bare id is tier I. Courts and headers only. */
 export function splitTier(value: string | null | undefined): { id: string | undefined; tier: Tier } {
   if (!value) return { id: undefined, tier: 1 };
-  const m = /^(.*)@([23])$/.exec(value);
+  const m = /^(.*)@([2-5])$/.exec(value);
   return m ? { id: m[1], tier: Number(m[2]) as Tier } : { id: value, tier: 1 };
 }

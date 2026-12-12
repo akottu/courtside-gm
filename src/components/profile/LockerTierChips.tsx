@@ -12,7 +12,7 @@ import {
 } from "@/domain/progression/cosmeticTiers";
 import { slotTierPatch, tierOnePrice, type WornItem } from "@/domain/progression/lockerSlots";
 
-/** I to the slot's top tier (III, or V for a jersey): wear a tier you own, buy the next one up, the rest locked. */
+/** I to V: wear a tier you own, buy the next one up, the rest locked. */
 export default function LockerTierChips({
   item,
   owned,

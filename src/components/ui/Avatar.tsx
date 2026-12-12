@@ -2,7 +2,15 @@ import PlayerSilhouette from "./PlayerSilhouette";
 import PracticePinny from "./PracticePinny";
 import { firstHex, parseStyle, RINGS } from "@/domain/progression/cosmetics";
 import { PREMIUM_SETS } from "@/domain/progression/premiumCosmetics";
-import { jerseyFoil, RING_EFFECTS, TIER_NAMES, tierEffects, type Tier } from "@/domain/progression/cosmeticTiers";
+import {
+  jerseyFoil,
+  PRISM_COLORS,
+  RING_EFFECTS,
+  TIER_NAMES,
+  tierEffects,
+  type Tier,
+} from "@/domain/progression/cosmeticTiers";
+import Glints, { type GlintSpot } from "./Glints";
 import { jerseyAvatarPlayer } from "@/domain/players/jerseyAvatar";
 import { pinnyKit } from "@/domain/progression/practiceKits";
 import { jerseyNumber } from "@/domain/types";
@@ -29,6 +37,13 @@ interface AvatarProps {
  * src/domain/progression/cosmetics.ts for how that's stored). Photos are never
  * shown; anything else (a guest, the CPU) is initials.
  */
+/** Glints on the ring itself (% of the avatar), a third of the way round from each other. */
+const RING_GLINTS: GlintSpot[] = [
+  [50, 5, 0],
+  [89, 72, 0.8],
+  [11, 72, 1.6],
+];
+
 export default function Avatar({ name, url, size = 32, className = "" }: AvatarProps) {
   const style = parseStyle(url);
   const pad = Math.max(2, Math.round(size * 0.09));
@@ -38,7 +53,8 @@ export default function Avatar({ name, url, size = 32, className = "" }: AvatarP
     <Picture name={name} url={style.avatar} size={inner} tier={style.avatarTier ?? 1} className={extra} />
   );
   if (!set && !plain) return picture(size, className);
-  // A ring: the picture sits inside a circle of the ring's colors. II spins, III spins faster and pulses with light.
+  // A ring: the picture sits inside a circle of the ring's colors. II spins, III spins faster and pulses with light,
+  // IV has glints circling with it, V a prism's rainbow halo turning the other way.
   const tier: Tier = style.ringTier ?? 1;
   const effects = tierEffects(RING_EFFECTS, [], tier);
   const background = set?.ring ?? plain!.css;
@@ -54,6 +70,18 @@ export default function Avatar({ name, url, size = 32, className = "" }: AvatarP
       }}
       title={tier === 1 ? `${label} ring` : `${label} ring ${TIER_NAMES[tier]}`}
     >
+      {effects.has("prism") && (
+        <span
+          className="cosmetic-spin-reverse pointer-events-none absolute rounded-full"
+          style={{
+            inset: -Math.max(2, pad / 2),
+            background: `conic-gradient(${[...PRISM_COLORS, PRISM_COLORS[0]].join(",")})`,
+            filter: `blur(${Math.max(2, pad / 2)}px)`,
+            opacity: 0.85,
+          }}
+          aria-hidden
+        />
+      )}
       <span className="absolute inset-0 overflow-hidden rounded-full" aria-hidden>
         <span
           className={`absolute inset-0 ${effects.has("glow") ? "cosmetic-spin-fast" : effects.has("spin") ? "cosmetic-spin" : ""}`}
@@ -61,6 +89,11 @@ export default function Avatar({ name, url, size = 32, className = "" }: AvatarP
         />
       </span>
       {picture(size - pad * 2, "relative")}
+      {effects.has("glints") && (
+        <span className="cosmetic-spin pointer-events-none absolute inset-0" aria-hidden>
+          <Glints size={Math.max(6, Math.round(size * 0.22))} spots={RING_GLINTS} />
+        </span>
+      )}
     </span>
   );
 }
@@ -75,7 +108,7 @@ function Picture({
   name: string | null;
   url: string | null;
   size: number;
-  /** A jersey's tier: II to V, a white, gold, diamond or prism sheen (jerseyFoil). */
+  /** A jersey's tier: II to V, a silver, gold, diamond or prism sheen (jerseyFoil). */
   tier: Tier;
   className?: string;
 }) {
