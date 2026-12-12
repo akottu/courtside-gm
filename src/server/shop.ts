@@ -9,7 +9,7 @@ export type BuyResult = "bought" | "owned" | "poor" | "needs";
 
 /**
  * Price of a cosmetic id at its tier ("jersey:<key>" for the locker's jerseys, "color:<id>", "ring:<id>",
- * premium ones and "@2"/"@3" upgrades too), or null if it isn't one for sale.
+ * premium ones and "@2" to "@5" upgrades too), or null if it isn't one for sale.
  */
 export function cosmeticCost(id: string): number | null {
   return cosmeticPrice(id);
@@ -17,7 +17,7 @@ export function cosmeticCost(id: string): number | null {
 
 /**
  * Deduct `cost` and append `item` to the profile's `column`, unless already
- * owned, or (an upgrade to tier II or III) the tier below it isn't ("needs"). Compare-and-swap on the coin balance, so two purchases at once can't
+ * owned, or (an upgrade to tier II to V) the tier below it isn't ("needs"). Compare-and-swap on the coin balance, so two purchases at once can't
  * both spend the same coins. Used by /api/purchase and by the AI GMs' shopping.
  */
 export async function buyItem(

@@ -1,4 +1,4 @@
-// Every cosmetic's tiers (src/domain/progression/cosmeticTiers.ts): what II and III cost, which tier an
+// Every cosmetic's tiers (src/domain/progression/cosmeticTiers.ts): what II to V cost, which tier an
 // upgrade needs first, the tier owned and worn, and the effects each tier adds.
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -56,18 +56,32 @@ test("the tier owned is the highest bought, and the one worn on picking an item 
   assert.deepEqual([bestTier("ring", "gold", owned), bestTier("color", "ATL", owned)], [2, undefined]);
 });
 
-test("each tier adds the next effect on the slot's ladder", () => {
-  assert.deepEqual(Array.from(tierEffects(RING_EFFECTS, [], 1)), []);
-  assert.deepEqual(Array.from(tierEffects(RING_EFFECTS, [], 2)), ["spin"]);
-  assert.deepEqual(Array.from(tierEffects(RING_EFFECTS, [], 3)), ["spin", "glow"]);
+test("each tier adds the next effect on the slot's ladder, and V the slot's top one", () => {
+  assert.deepEqual(
+    ([1, 2, 3, 4, 5] as const).map((t) => Array.from(tierEffects(RING_EFFECTS, [], t))),
+    [[], ["spin"], ["spin", "glow"], ["spin", "glow", "glints"], ["spin", "glow", "glints", "halo"]],
+  );
+  // A court with nothing at tier I: a light sweep, glowing lines, a pulse, then spotlights (never the spare glints).
+  assert.deepEqual(Array.from(tierEffects(COURT_EFFECTS, [], 5)), ["shimmer", "glow", "pulse", "spotlight"]);
 });
 
-test("an item that already does something at tier I gets the next thing on the ladder instead", () => {
-  // A drifting header (Aurora): II adds the sweep, III the glow.
-  assert.deepEqual(Array.from(tierEffects(HEADER_EFFECTS, ["flow"], 2)).sort(), ["flow", "sweep"]);
-  assert.deepEqual(Array.from(tierEffects(HEADER_EFFECTS, ["flow"], 3)).sort(), ["flow", "glow", "sweep"]);
+test("an item that already does something at tier I gets the next thing on the ladder instead, and still the top one at V", () => {
+  // A drifting banner (Aurora) already moves: II adds the sweep, III the glow, IV glints, V spotlights.
+  assert.deepEqual(Array.from(tierEffects(HEADER_EFFECTS, ["move"], 2)).sort(), ["move", "sweep"]);
+  assert.deepEqual(Array.from(tierEffects(HEADER_EFFECTS, ["move"], 4)).sort(), ["glints", "glow", "move", "sweep"]);
+  assert.deepEqual(Array.from(tierEffects(HEADER_EFFECTS, ["move"], 5)).sort(), [
+    "glints",
+    "glow",
+    "move",
+    "spotlight",
+    "sweep",
+  ]);
   // Glowing lines (Neon): II adds the shimmer, III the pulse.
   assert.deepEqual(Array.from(tierEffects(COURT_EFFECTS, ["glow"], 3)).sort(), ["glow", "pulse", "shimmer"]);
+});
+
+test("a banner's ladder moves its own design first (no gradient wash)", () => {
+  assert.deepEqual(Array.from(tierEffects(HEADER_EFFECTS, [], 2)), ["move"]);
 });
 
 test("a worn court or header and its tier travel as one value and split back", () => {
@@ -92,10 +106,10 @@ test("tier I needs nothing, and nothing owned is tier 0", () => {
 test("an id that isn't a cosmetic, a tier past its slot's top or written @1, isn't a tier item", () => {
   for (const id of [
     "mode:blacktop",
-    "court:BOS@4",
+    "court:BOS@6",
     "jersey:12@6",
     "pool:modern-day",
-    "ring:gold@4",
+    "ring:gold@6",
     "ring:gold@1",
     "ring:",
     "ring:a b",
@@ -107,15 +121,18 @@ test("an id that isn't a cosmetic, a tier past its slot's top or written @1, isn
   }
 });
 
-test("a tier past III, or a malformed one, splits as part of the id at tier I", () => {
-  assert.deepEqual(splitTier("BOS@4"), { id: "BOS@4", tier: 1 });
+test("a tier past V, or a malformed one, splits as part of the id at tier I", () => {
+  assert.deepEqual(splitTier("BOS@6"), { id: "BOS@6", tier: 1 });
+  assert.deepEqual(splitTier("BOS@1"), { id: "BOS@1", tier: 1 });
 });
 
 // ── Jerseys: five tiers ──────────────────────────────────────────────
 
-test("a jersey goes to tier V; every other slot stops at III", () => {
-  assert.deepEqual(slotTiers("jersey"), [1, 2, 3, 4, 5]);
-  assert.deepEqual(slotTiers("ring"), [1, 2, 3]);
+test("every slot goes to tier V", () => {
+  for (const slot of ["jersey", "color", "ring", "court", "header"] as const)
+    assert.deepEqual(slotTiers(slot), [1, 2, 3, 4, 5], slot);
+  assert.deepEqual(splitTier("BOS@5"), { id: "BOS", tier: 5 });
+  assert.deepEqual(parseTierItem("court:BOS@5"), { slot: "court", key: "BOS", tier: 5 });
   assert.deepEqual(parseTierItem("jersey:12@5"), { slot: "jersey", key: "12", tier: 5 });
   assert.equal(tierNeeds("jersey:12@5"), "jersey:12@4");
 });
@@ -127,8 +144,8 @@ test("a jersey's tiers IV and V cost tier I's price times their step", () => {
   );
 });
 
-test("a jersey's sheen at each tier: none, white, gold, diamond, prism", () => {
-  assert.deepEqual(([1, 2, 3, 4, 5] as const).map(jerseyFoil), [undefined, "shine", "gold", "diamond", "prism"]);
+test("a jersey's sheen at each tier: none, silver, gold, diamond, prism", () => {
+  assert.deepEqual(([1, 2, 3, 4, 5] as const).map(jerseyFoil), [undefined, "silver", "gold", "diamond", "prism"]);
 });
 
 test("the jersey tier owned and worn reaches V", () => {

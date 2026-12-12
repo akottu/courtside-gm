@@ -262,7 +262,20 @@ export const NAME_COLORS: Record<string, NameColor> = {
   },
 };
 
-/** Inline style for a GM's name in their chosen color (empty if none), at its tier: II flows, III also glows. */
+/** Tier IV of a name: white specks drifting through the letters (a 13 by 9 px tile; see globals.css). */
+const NAME_GLINTS = "radial-gradient(circle at 30% 40%,#FFFFFF 0 1.3px,transparent 2.1px)";
+/**
+ * Tier V of a name: a white light gliding across the letters, drawn three times as wide as the name so
+ * it starts and ends the loop off the name.
+ */
+const NAME_SHINE = "linear-gradient(100deg,transparent 0 42%,rgba(255,255,255,0.9) 50%,transparent 58% 100%)";
+
+/**
+ * Inline style for a GM's name in their chosen color (empty if none), at its
+ * tier: II flows, III also glows, IV glints drift through the letters, V a
+ * light glides across them as the glow swells and settles. Every layer is
+ * clipped to the letters, so the color stays the color.
+ */
 export function nameStyle(colorId: string | undefined, tier?: Tier): CSSProperties {
   const set = colorId ? PREMIUM_SETS[colorId] : undefined;
   const plain = colorId ? NAME_COLORS[colorId] : undefined;
@@ -272,11 +285,30 @@ export function nameStyle(colorId: string | undefined, tier?: Tier): CSSProperti
   const effects = tierEffects(NAME_EFFECTS, [], tier ?? 1);
   if (!effects.has("flow")) return set || plain?.gradient ? { backgroundImage: css, ...clip } : { color: css };
   // The gradient drawn twice as wide drifts across; it starts and ends on the same color so it loops.
+  const flowing = set ? set.color : flowGradient(css);
+  const glowColor = `${set?.glow ?? firstHex(css)}99`;
+  const glow = effects.has("glow") ? { filter: `drop-shadow(0 0 6px ${glowColor})` } : {};
+  if (effects.has("shine"))
+    return {
+      backgroundImage: `${NAME_SHINE},${NAME_GLINTS},${flowing}`,
+      backgroundSize: "300% 100%,13px 9px,200% 100%",
+      animation: "cosmetic-name-5 4s linear infinite, cosmetic-name-glow 2.4s ease-in-out infinite",
+      ["--name-glow" as string]: glowColor,
+      ...clip,
+    };
+  if (effects.has("glints"))
+    return {
+      backgroundImage: `${NAME_GLINTS},${flowing}`,
+      backgroundSize: "13px 9px,200% 100%",
+      animation: "cosmetic-name-4 4s linear infinite",
+      ...glow,
+      ...clip,
+    };
   return {
-    backgroundImage: set ? set.color : flowGradient(css),
+    backgroundImage: flowing,
     backgroundSize: "200% 100%",
     animation: "cosmetic-flow 4s linear infinite",
-    ...(effects.has("glow") ? { filter: `drop-shadow(0 0 6px ${set?.glow ?? firstHex(css)}99)` } : {}),
+    ...glow,
     ...clip,
   };
 }
@@ -284,6 +316,12 @@ export function nameStyle(colorId: string | undefined, tier?: Tier): CSSProperti
 /** The first hex color in a CSS color or gradient. */
 export function firstHex(css: string): string {
   return /#[0-9A-Fa-f]{6}/.exec(css)?.[0] ?? "#FFFFFF";
+}
+
+/** Whether a gradient ends on the color it starts with, so copies of it side by side meet without a seam. */
+export function loopsAround(css: string): boolean {
+  const hexes = css.match(/#[0-9A-Fa-f]{6}/g);
+  return !!hexes && hexes.length > 1 && hexes[0].toUpperCase() === hexes[hexes.length - 1].toUpperCase();
 }
 
 /** A color or gradient as a gradient that loops (ends on the color it starts with), for flowing. */

@@ -43,8 +43,8 @@ test("a team court and header cost the first price, specials more, Premium ones 
   assert.equal(premiumCost("header:band-royal"), 1000, "a plain band isn't premium");
   // The 30 franchises and the 10 retro teams.
   assert.equal(Object.values(COURTS).filter((c) => c.team).length, 40);
-  // 40 teams, 4 premium, 12 plain bands, 8 practice-kit defaults.
-  assert.equal(Object.keys(HEADERS).length, 64);
+  // 40 teams, 4 premium, 16 plain bands (4 of them flowing), 8 practice-kit defaults.
+  assert.equal(Object.keys(HEADERS).length, 68);
   assert.equal(premiumCost("court:SEA"), I, "a retro team's court costs what a franchise's does");
   assert.equal(premiumCost("header:kit-fog"), null, "a default isn't for sale");
   assert.equal(premiumCost("court:kit-fog"), null);
@@ -56,7 +56,10 @@ test("a tier's item id and price: I is the bare id, II and III carry @2 and @3",
     ["color:glacier", "color:glacier@2", "color:glacier@3"],
   );
   assert.deepEqual([tierCost(1), tierCost(2), tierCost(3)], [P1, P2, P3]);
-  for (const t of [1, 2, 3] as const) assert.equal(premiumCost(tierItem("ring", "eclipse", t)), tierCost(t));
+  for (const t of [1, 2, 3, 4, 5] as const) assert.equal(premiumCost(tierItem("ring", "eclipse", t)), tierCost(t));
+  // Tiers IV and V of the Premium shelf: 100,000 and 200,000.
+  assert.deepEqual([tierCost(4), tierCost(5)], [100_000, 200_000]);
+  assert.equal(premiumNeeds("ring:eclipse@5"), "ring:eclipse@4");
 });
 
 test("an earned court is priced like any other, and names a real achievement to earn first", () => {
@@ -90,8 +93,8 @@ test("an achievement ring or color, a jersey or a pool isn't premium", () => {
 
 // ── Invalid ──────────────────────────────────────────────────────────
 
-test("unknown sets, courts and headers, and a tier past III or written @1, have no price", () => {
-  for (const id of ["ring:nope", "court:nowhere", "header:nope", "ring:dynasty@4", "ring:dynasty@1", ""]) {
+test("unknown sets, courts and headers, and a tier past V or written @1, have no price", () => {
+  for (const id of ["ring:nope", "court:nowhere", "header:nope", "ring:dynasty@6", "ring:dynasty@1", ""]) {
     assert.equal(premiumCost(id), null, id);
     assert.equal(premiumNeeds(id), null, id);
   }

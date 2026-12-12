@@ -6,7 +6,7 @@ Every action a player or the server can take, read from the code, and the tests 
 - **Tests** (generated): the test files that import the rule, reach the route and name the op, visit the page, or name the database function or table. Guard tests (`api/guards/`) cover every route's refusal of callers without credentials.
 - **Happy / Sad / Invalid** (written by people): `yes` when a test in the Tests column checks that path, `missing`, or `n/a: <reason>` when the path can't happen. **Notes** (written by people): anything a reader needs, e.g. “only reached through X”.
 
-**968 actions: 946 have all three paths, 22 are missing at least one, 0 are unreviewed.**
+**969 actions: 947 have all three paths, 22 are missing at least one, 0 are unreviewed.**
 
 ## API /api/account/admin
 
@@ -814,6 +814,7 @@ Every action a player or the server can take, read from the code, and the tests 
 | `progression/cosmetics.ts firstHex` | [unit/progression/nameFlow.test.ts](unit/progression/nameFlow.test.ts) | yes | n/a: always returns a color | yes |  |
 | `progression/cosmetics.ts flowGradient` | [unit/progression/nameFlow.test.ts](unit/progression/nameFlow.test.ts) | yes | n/a: always returns a gradient | yes |  |
 | `progression/cosmetics.ts franchiseOf` | [unit/progression/franchiseOf.test.ts](unit/progression/franchiseOf.test.ts) | yes | yes | yes | unit/progression/franchiseOf.test.ts: every current team, old names, 'A/B' names, defunct/movie teams null, null/empty/wrong case/Object built-ins null. |
+| `progression/cosmetics.ts loopsAround` | [unit/progression/nameFlow.test.ts](unit/progression/nameFlow.test.ts) | yes | yes | yes |  |
 | `progression/cosmetics.ts nameStyle` | [unit/progression/nameFlow.test.ts](unit/progression/nameFlow.test.ts), [unit/progression/nameStyle.test.ts](unit/progression/nameStyle.test.ts) | yes | yes | yes | unit/progression/nameStyle.test.ts. nameStyle("toString") gives { color: undefined } (renders as no style, harmless); parseStyle accepts c:"toString" for the same reason as the Object built-in names entry. |
 | `progression/cosmetics.ts parseStyle` | [e2e/journeys/shop/buyCosmetic.test.ts](e2e/journeys/shop/buyCosmetic.test.ts), [e2e/journeys/shop/upgradeTier.test.ts](e2e/journeys/shop/upgradeTier.test.ts), [unit/progression/lockerSlots.test.ts](unit/progression/lockerSlots.test.ts), [unit/progression/profileStyle.test.ts](unit/progression/profileStyle.test.ts) | yes | yes | yes |  |
 | `progression/cosmetics.ts sideCourts` | [unit/progression/sideCourts.test.ts](unit/progression/sideCourts.test.ts) | yes | yes | n/a: takes the courts a page passes, typed |  |

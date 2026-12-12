@@ -8,8 +8,8 @@ import { isKitKey, kitHeaderCss, kitKey, KITS } from "./practiceKits";
  * (no achievement first), for GMs sitting on big balances.
  *
  * - Rings and name colors in four matching sets. Each is bought at tier I
- *   and upgraded in place: II moves (the ring spins, the color flows), III
- *   also glows. Each step is paid on its own (2,000 + 5,000 + 10,000).
+ *   and upgraded in place through five tiers (src/domain/progression/cosmeticTiers),
+ *   each step paid on its own (COINS.PREMIUM_PRICES).
  * - Courts: the floor drawn behind a GM's roster in games and on their
  *   profile, each with its own wood, lane, center mark and city band. Every
  *   franchise's at the first price, specials at the second, the Finals
@@ -18,7 +18,7 @@ import { isKitKey, kitHeaderCss, kitKey, KITS } from "./practiceKits";
  * - Headers: the banner across the top of a GM's profile. Every franchise's
  *   at the first price, moving ones at the second, the Spotlight at the third.
  *
- * Courts and headers have tiers II and III too, like every cosmetic
+ * Courts and headers have tiers II to V too, like every cosmetic
  * (src/domain/progression/cosmeticTiers.ts).
  *
  * Bought items are cosmetic ids in profiles.purchased_cosmetics:
@@ -28,7 +28,7 @@ import { isKitKey, kitHeaderCss, kitKey, KITS } from "./practiceKits";
  */
 
 export { TIERS, TIER_NAMES, tierItem, ownedTier, type Tier } from "./cosmeticTiers";
-/** What a premium item's tier costs on its own: buying I, or upgrading to II or III. */
+/** What a premium item's tier costs on its own: buying I, or upgrading to II through V. */
 export const tierCost = (tier: Tier): number => COINS.PREMIUM_PRICES[tier - 1];
 
 export interface PremiumSet {
@@ -37,7 +37,7 @@ export interface PremiumSet {
   ring: string;
   /** The name color: a CSS gradient clipped to the text. */
   color: string;
-  /** Tier III's glow. */
+  /** The glow from tier III up. */
   glow: string;
 }
 
@@ -653,7 +653,7 @@ export interface Header {
   plain?: boolean;
 }
 
-/** Plain bands: a solid color or a two-color gradient, dark enough for a white name. */
+/** Plain bands (the locker's Colors): a two-color gradient, or one that flows, dark enough for a white name. */
 const HEADER_COLORS: Record<string, Header> = {
   "band-crimson": { label: "Crimson", cost: 1000, css: "linear-gradient(120deg,#450A0A,#991B1B)", plain: true },
   "band-royal": { label: "Royal", cost: 1000, css: "linear-gradient(120deg,#172554,#1D4ED8)", plain: true },
@@ -667,6 +667,35 @@ const HEADER_COLORS: Record<string, Header> = {
   "band-jungle": { label: "Jungle", cost: 1500, css: "linear-gradient(120deg,#14532D,#A16207)", plain: true },
   "band-steel": { label: "Steel", cost: 1500, css: "linear-gradient(120deg,#0F172A,#64748B)", plain: true },
   "band-berry": { label: "Berry", cost: 1500, css: "linear-gradient(120deg,#4A044E,#C026D3)", plain: true },
+  // Flowing gradients: the colors drift across from tier I (each starts and ends on one color, so it loops).
+  "band-lagoon": {
+    label: "Lagoon Drift",
+    cost: 2500,
+    css: "linear-gradient(90deg,#042F2E,#0E7490,#0F766E,#1D4ED8,#042F2E)",
+    flow: true,
+    plain: true,
+  },
+  "band-lava": {
+    label: "Lava Drift",
+    cost: 2500,
+    css: "linear-gradient(90deg,#450A0A,#B91C1C,#EA580C,#9A3412,#450A0A)",
+    flow: true,
+    plain: true,
+  },
+  "band-dusk": {
+    label: "Dusk Drift",
+    cost: 2500,
+    css: "linear-gradient(90deg,#1E1B4B,#6D28D9,#BE185D,#4C1D95,#1E1B4B)",
+    flow: true,
+    plain: true,
+  },
+  "band-meadow": {
+    label: "Meadow Drift",
+    cost: 2500,
+    css: "linear-gradient(90deg,#052E16,#15803D,#A16207,#166534,#052E16)",
+    flow: true,
+    plain: true,
+  },
 };
 
 function teamBanner(id: string): string {
@@ -742,7 +771,7 @@ export function premiumCost(id: string): number | null {
   const item = parseTierItem(id);
   // The practice kits' defaults are everyone's, never sold.
   if (!item || isKitKey(item.key)) return null;
-  if (isPremiumItem(item.slot, item.key)) return item.tier <= 3 ? tierCost(item.tier) : null;
+  if (isPremiumItem(item.slot, item.key)) return tierCost(item.tier);
   const base =
     item.slot === "court" ? COURTS[item.key]?.cost : item.slot === "header" ? HEADERS[item.key]?.cost : undefined;
   return base === undefined ? null : tierPrice(base, item.tier);

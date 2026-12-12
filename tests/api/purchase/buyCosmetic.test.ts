@@ -118,18 +118,24 @@ describe("buying a cosmetic", { concurrency: true }, () => {
     assert.equal(cosmeticPrice(`${RING}@2`), tierPrice(RING_COST, 2));
   });
 
-  test("a jersey goes on past III: IV and V, each at its own tier price", async () => {
+  test("a jersey goes on past III: IV and V, each at its own tier price; past V isn't for sale", async () => {
     const steps = [`${JERSEY}@4`, `${JERSEY}@5`];
     const owned = [JERSEY, `${JERSEY}@2`, `${JERSEY}@3`];
     const cost = steps.reduce((sum, id) => sum + cosmeticPrice(id)!, 0);
     const player = await playerWith(cost + 1, owned);
     for (const id of steps) assert.equal((await buy({ kind: "cosmetic", id }, player)).status, 200, id);
     assert.deepEqual(await wallet(player), { coins: 1, cosmetics: [...owned, ...steps] });
-    assert.equal(
-      (await errorOf(await buy({ kind: "cosmetic", id: "court:BOS@4" }, player))).status,
-      400,
-      "only jerseys",
-    );
+    assert.equal((await errorOf(await buy({ kind: "cosmetic", id: `${JERSEY}@6` }, player))).status, 400, "no tier VI");
+  });
+
+  test("a court goes on to IV and V too, each needing the tier below", async () => {
+    const owned = ["court:BOS", "court:BOS@2", "court:BOS@3"];
+    const cost = cosmeticPrice("court:BOS@4")! + cosmeticPrice("court:BOS@5")!;
+    const player = await playerWith(cost, owned);
+    assert.equal((await errorOf(await buy({ kind: "cosmetic", id: "court:BOS@5" }, player))).status, 409, "IV first");
+    for (const id of ["court:BOS@4", "court:BOS@5"])
+      assert.equal((await buy({ kind: "cosmetic", id }, player)).status, 200, id);
+    assert.deepEqual(await wallet(player), { coins: 0, cosmetics: [...owned, "court:BOS@4", "court:BOS@5"] });
   });
 
   test("another of a legend's jerseys (Kobe's #8) is bought as its own jersey at the jersey price", async () => {
@@ -173,7 +179,7 @@ describe("buying a cosmetic", { concurrency: true }, () => {
       "jersey:999999999",
       "jersey:999999999@2",
       "jersey:12-lakers-9",
-      "ring:bronze@4",
+      "ring:bronze@6",
       "hat:bronze",
       "ring",
     ]) {
