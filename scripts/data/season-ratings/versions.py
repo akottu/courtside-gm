@@ -198,7 +198,15 @@ last = {(r.player_id, r.season): r.rating for r in s.itertuples()}
 def era_discount(season):
     return max(0, round((1966 - season) * 0.35))
 
+# Seasons rated by hand, over the formula: (bbrefId, season) -> rating. Kept few, each with its reason.
+RATING_OVERRIDES = {
+    ("jordami01", 1992): 99,  # MVP, Finals MVP, scoring title: with 1991 and 1996, Jordan's three 99s
+    ("jordami01", 1996): 99,  # 72-10, MVP, Finals MVP, scoring title
+}
+
+
 def season_rating(r):
+    if (r.player_id, r.season) in RATING_OVERRIDES: return RATING_OVERRIDES[(r.player_id, r.season)]
     if r.season != CURRENT or (r.player_id, CURRENT - 1) not in last: return int(r.rating) - era_discount(r.season)
     w = min(1.0, (r.mp if pd.notna(r.mp) else 0) / 2000)
     return int(round(w * r.rating + (1 - w) * last[(r.player_id, CURRENT - 1)]))

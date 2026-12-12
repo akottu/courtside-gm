@@ -56,9 +56,11 @@ export const groupDrafts: Golden<Job> = {
 // Dec 4 2026: close teams' series odds now follow the luck curve instead of ~0.54
 // for the side with home court (luckyStrengths), so bracket series change. Only that:
 // with the old luckyStrengths the old digests come back. All drafts: 5a161937…50cf8ac3.
+// Dec 12 2026: Michael Jordan's 1992 and 1996 seasons rated 99 (were 98), a pool-data
+// change only; part 2 changes. All drafts: 071f5af3…1aad68f3.
 export const GROUP_DRAFT_DIGESTS = [
   "53e8db601eaa0ca9e1f63edfb166f8677c289212bf2e8276338f4279da268d40",
-  "f13fd5ad07b64c6375d3b57ee0e08d2fe74a2b268412e95ab8658d215214ff1c",
+  "d18398ca895c10140ce531bbf667637c9059d07c719ad3692d1fc11fefcb150a",
   "090d5ec54d103a8ac448749e52803518184a756e8e4c7e9e0b0ec8968e47204e",
   "ffc45406e8a01056ae94267dd550311661a2d548cf6d80dd32b3c1038c001e8e",
 ];
