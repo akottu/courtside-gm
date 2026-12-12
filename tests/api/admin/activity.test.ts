@@ -66,13 +66,15 @@ test("an admin gets the saved games older than the cursor, newest first, each wi
 
   const { games } = await page(await activity(admin, `before=${iso(at + 1)}`));
 
+  // Each GM's look: the practice kit their account was given (src/domain/progression/practiceKits).
+  for (const g of games.slice(0, 3)) assert.match(g.avatar ?? "", /^style:\{"d" ?: ?"[a-z]+"\}$/);
   assert.deepEqual(games.slice(0, 3), [
     {
       id: cpuGame,
       at: games[0].at,
       userId: person.id,
       name: `Person ${tag}`,
-      avatar: null,
+      avatar: games[0].avatar,
       who: "person",
       mode: "cpu",
       pool: "modern-day",
@@ -92,7 +94,7 @@ test("an admin gets the saved games older than the cursor, newest first, each wi
       at: games[1].at,
       userId: admin.id,
       name: `Admin ${tag}`,
-      avatar: null,
+      avatar: games[1].avatar,
       who: "admin",
       mode: "blacktop",
       pool: "all-time",
@@ -112,7 +114,7 @@ test("an admin gets the saved games older than the cursor, newest first, each wi
       at: games[2].at,
       userId: person.id,
       name: `Person ${tag}`,
-      avatar: null,
+      avatar: games[2].avatar,
       who: "person",
       mode: "pvp_async",
       pool: "modern-day",
