@@ -2,10 +2,13 @@ import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { RATING_PAY_SOURCE } from "@/domain/progression/ratingPay";
 import { currentDay } from "@/domain/progression/missions";
-import { COINS } from "@/domain/progression/coins";
+import { COINS, PRIZE_SOURCES } from "@/domain/progression/coins";
 
 /** Most coins one player can earn per Eastern day from games, missions and streaks. */
 export const DAILY_COIN_CAP = COINS.DAILY_CAP;
+
+/** Ledger sources that don't count toward the cap: hourly rating pay and board prizes. */
+export const UNCAPPED_SOURCES: readonly string[] = [RATING_PAY_SOURCE, ...PRIZE_SOURCES];
 
 /**
  * Record an award in the ledger and credit it. Returns the amount actually
@@ -21,13 +24,13 @@ export async function grant(
 ): Promise<number> {
   if (amount <= 0) return 0;
   const day = currentDay();
-  // Hourly rating pay isn't held to the cap (src/domain/progression/ratingPay).
+  // Hourly rating pay and board prizes don't count toward the cap (UNCAPPED_SOURCES).
   const { data: today } = await db
     .from("coin_awards")
     .select("amount")
     .eq("user_id", userId)
     .eq("day", day)
-    .neq("source", RATING_PAY_SOURCE);
+    .not("source", "in", `(${UNCAPPED_SOURCES.join(",")})`);
   const earned = (today ?? []).reduce((sum, r) => sum + (r.amount as number), 0);
   const credit = Math.min(amount, DAILY_COIN_CAP - earned);
   if (credit <= 0) return 0;

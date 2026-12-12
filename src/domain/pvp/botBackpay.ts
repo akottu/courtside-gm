@@ -66,7 +66,12 @@ const previousDay = (day: string) => {
  * What a bot is owed for `games`, given the ledger rows it already has.
  * `cap` is the daily coin cap; `uncapped` the ledger sources that don't count toward it.
  */
-export function planBackpay(games: BackpayGame[], existing: LedgerRow[], cap: number, uncapped: string[]): LedgerRow[] {
+export function planBackpay(
+  games: BackpayGame[],
+  existing: LedgerRow[],
+  cap: number,
+  uncapped: readonly string[],
+): LedgerRow[] {
   const have = new Set(existing.map((r) => `${r.source}|${r.ref}`));
   const sorted = [...games].sort((a, b) => a.played_at.localeCompare(b.played_at));
   const dayOf = (g: BackpayGame) => easternDayHour(g.played_at).day;

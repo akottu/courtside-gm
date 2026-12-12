@@ -10,7 +10,7 @@
  */
 import { before, describe, test } from "node:test";
 import assert from "node:assert/strict";
-import { COINS } from "@/domain/progression/coins";
+import { COINS, PRIZE_SOURCES } from "@/domain/progression/coins";
 import { CINDERELLA_ROUND_COUNT } from "@/domain/modes/cinderella";
 import { currentDay } from "@/domain/progression/missions";
 import { RATING_PAY_SOURCE } from "@/domain/progression/ratingPay";
@@ -192,6 +192,22 @@ describe("rewards for a mode game", { concurrency: true }, () => {
   test("hourly rating pay doesn't count toward the daily cap", async () => {
     const player = await playerWithProfile({ coins: 0 });
     await insertAward(player.id, { source: RATING_PAY_SOURCE, ref: "hour", amount: DAILY_COIN_CAP, day: currentDay() });
+    const gameId = await savedGame(player.id, { mode: "mystery", won: true, seriesResult: "4-2" });
+    const res = await claim({ gameId, flow: "mode" }, player);
+    assert.equal(res.status, 200);
+    assert.deepEqual(await res.json(), {
+      total: COINS.CPU_WIN,
+      breakdown: [{ label: "Win", amount: COINS.CPU_WIN }],
+      rating: null,
+      capped: false,
+    });
+    assert.equal((await wallet(player)).coins, COINS.CPU_WIN);
+  });
+
+  test("board prizes don't count toward the daily cap", async () => {
+    const player = await playerWithProfile({ coins: 0 });
+    for (const source of PRIZE_SOURCES)
+      await insertAward(player.id, { source, ref: "prize", amount: DAILY_COIN_CAP, day: currentDay() });
     const gameId = await savedGame(player.id, { mode: "mystery", won: true, seriesResult: "4-2" });
     const res = await claim({ gameId, flow: "mode" }, player);
     assert.equal(res.status, 200);
