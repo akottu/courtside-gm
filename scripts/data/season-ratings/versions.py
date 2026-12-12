@@ -207,6 +207,7 @@ RATING_OVERRIDES = {
     ("jamesle01", 2016): 99,  # Finals MVP from 3-1 down against 73 wins; the season's only 99
     ("chambwi01", 1967): 99,  # MVP, 68-13 champions that ended Boston's run
     ("olajuha01", 1994): 99,  # MVP, Defensive Player of the Year and Finals MVP in one season
+    ("curryst01", 2016): 98,  # unanimous MVP, 73-9, 50-40-90; lost the Finals to LeBron's 99
 }
 # A 99 is the best season of its year: no two in the same season (tests/config/pools.test.ts).
 

@@ -60,11 +60,12 @@ export const groupDrafts: Golden<Job> = {
 // change only; part 2 changes. All drafts: 071f5af3…1aad68f3.
 // Dec 12 2026: five more 99s (Shaq 2000, Bird 1986, LeBron 2016, Wilt 1967, Hakeem 1994;
 // were 97 or 98), pool data only; all four parts change. All drafts: 35298646…31df5e30.
+// Dec 12 2026: Stephen Curry's 2016 rated 98 (was 96), pool data only. All drafts: 762b2bbb…eb5a89f4.
 export const GROUP_DRAFT_DIGESTS = [
-  "8e9b85b060d911b2371c40a301e564442f1b06e3108c6606bdc1f03ae5b166cd",
-  "08bda5f769696af44a84fe670afa0a7ba43618944f78d4ffb7a036dcb969ee75",
+  "02e7b58c95b4b0f98df120d7a8ebe721d4b8211524f350ac61a3f01ea8c8ff4b",
+  "ce197f505e6f7c88f988ffb33dc720873c867f7648e3c66f74cd356deb58a6ce",
   "c28e1875e6688e49473f67e5a051b5a7561839a6f64452a81c3a01d99d466e87",
-  "b498b4a957f38237636131868a2760706f46d7159b3851a39f65d87eda86376a",
+  "2916e6090c9350ff02ddc0f1ff24cd3f5148bc9813a507888e1d825fb3239942",
 ];
 
 if (require.main === module) goldenMain(groupDrafts, "group drafts");
