@@ -36,6 +36,8 @@ export interface JerseyVariant {
   team: string;
   number: number;
   doubleZero?: boolean;
+  /** His best season in this jersey: its group in the locker (Platinum, Diamond, Galaxy) and its price. */
+  rating: number;
 }
 
 const firstTeam = (team: string) => team.split("/")[0].trim();
@@ -68,8 +70,17 @@ export function jerseyCatalog(entries: readonly PoolEntry[], players: readonly P
     const number = e.doubleZero ? "00" : String(e.number);
     const main = isTeam(p.teams[0] ?? "", team) && p.number === e.number && !!p.doubleZero === !!e.doubleZero;
     const key = main ? String(p.id) : `${p.id}-${slug(team)}-${number}`;
-    if (!found.has(key))
-      found.set(key, { key, playerId: p.id, team, number: e.number, ...(e.doubleZero ? { doubleZero: true } : {}) });
+    const had = found.get(key);
+    if (!had)
+      found.set(key, {
+        key,
+        playerId: p.id,
+        team,
+        number: e.number,
+        ...(e.doubleZero ? { doubleZero: true } : {}),
+        rating: e.rating,
+      });
+    else if (e.rating > had.rating) had.rating = e.rating;
   }
   const teamOrder = (v: JerseyVariant) => {
     const i = byId.get(v.playerId)!.teams.findIndex((t) => isTeam(t, v.team));

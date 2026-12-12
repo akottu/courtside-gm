@@ -3,6 +3,7 @@
 // src/domain/pvp/botWardrobe.ts; src/server/botWardrobe.ts carries it out).
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { tierOnePrice } from "@/domain/progression/lockerSlots";
 import { ACHIEVEMENTS } from "@/domain/progression/achievements";
 import { COINS } from "@/domain/progression/coins";
 import { FRANCHISES, NAME_COLORS, RINGS } from "@/domain/progression/cosmetics";
@@ -30,7 +31,7 @@ function shopPrice(item: string): number | undefined {
   const [kind, key] = item.split(":");
   if (kind === "color") return NAME_COLORS[key]?.cost;
   if (kind === "ring") return RINGS[key]?.cost;
-  if (kind === "jersey") return COINS.JERSEY_COST;
+  if (kind === "jersey") return tierOnePrice("jersey", key) ?? undefined;
   return undefined;
 }
 

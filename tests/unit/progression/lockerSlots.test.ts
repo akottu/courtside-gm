@@ -7,7 +7,10 @@ import { NAME_COLORS, parseStyle, RINGS } from "@/domain/progression/cosmetics";
 import { tierPrice } from "@/domain/progression/cosmeticTiers";
 import {
   cosmeticPrice,
+  isGradientItem,
   itemCategory,
+  jerseyGroup,
+  jerseyGroupOf,
   SLOT_CATEGORIES,
   slotTierPatch,
   tierOnePrice,
@@ -20,7 +23,7 @@ import { COURTS, HEADERS } from "@/domain/progression/premiumCosmetics";
 test("tier I of each slot costs what it always did", () => {
   assert.deepEqual(
     [
-      tierOnePrice("jersey", "12"),
+      tierOnePrice("jersey", "12-lakers-8"),
       tierOnePrice("ring", "gold"),
       tierOnePrice("color", "ATL"),
       tierOnePrice("ring", "dynasty"),
@@ -28,7 +31,7 @@ test("tier I of each slot costs what it always did", () => {
       tierOnePrice("header", "LAL"),
     ],
     [
-      COINS.JERSEY_COST,
+      COINS.JERSEY_COSTS[jerseyGroup("12-lakers-8")!],
       RINGS.gold.cost,
       NAME_COLORS.ATL.cost,
       COINS.PREMIUM_PRICES[0],
@@ -40,9 +43,9 @@ test("tier I of each slot costs what it always did", () => {
 
 test("an achievement ring's or a jersey's upgrades cost tier I's price at their step", () => {
   assert.equal(cosmeticPrice("ring:bronze@2"), tierPrice(RINGS.bronze.cost, 2));
-  assert.equal(cosmeticPrice("jersey:1@3"), tierPrice(COINS.JERSEY_COST, 3));
+  assert.equal(cosmeticPrice("jersey:1@3"), tierPrice(COINS.JERSEY_COSTS.galaxy, 3), "Jordan's Bulls #23 is a Galaxy");
   assert.equal(cosmeticPrice("color:dynasty@3"), COINS.PREMIUM_PRICES[2], "premium has its own ladder");
-  assert.equal(cosmeticPrice("jersey:1@5"), tierPrice(COINS.JERSEY_COST, 5), "a jersey goes to V");
+  assert.equal(cosmeticPrice("jersey:1@5"), tierPrice(COINS.JERSEY_COSTS.galaxy, 5), "a jersey goes to V");
 });
 
 test("each slot shows what's worn and at which tier", () => {
@@ -128,7 +131,7 @@ test("every item sits in one of its slot's categories, defaults first", () => {
   assert.deepEqual(
     [
       itemCategory("jersey", "pinny:fog"),
-      itemCategory("jersey", "12"),
+      itemCategory("jersey", "1"),
       itemCategory("color", "kit-fog"),
       itemCategory("color", "DEVOTION"),
       itemCategory("color", "SUNSET"),
@@ -148,19 +151,19 @@ test("every item sits in one of its slot's categories, defaults first", () => {
     ],
     [
       "default",
-      "players",
+      "galaxy",
       "default",
       "colors",
-      "gradients",
+      "colors",
       "teams",
       "premium",
       "colors",
-      "gradients",
+      "colors",
       "teams",
       "premium",
       "teams",
-      "specials",
-      "specials",
+      "special",
+      "special",
       "premium",
       "colors",
       "teams",
@@ -174,4 +177,23 @@ test("every item sits in one of its slot's categories, defaults first", () => {
     ["header", HEADERS],
   ] as const)
     for (const key of Object.keys(table)) assert.ok(SLOT_CATEGORIES[slot].includes(itemCategory(slot, key)), key);
+});
+
+test("jerseys split by their best season: Galaxy 99, Diamond 95 to 98, Platinum the rest, each group one price", () => {
+  assert.deepEqual([99, 98, 95, 94, 89].map(jerseyGroupOf), ["galaxy", "diamond", "diamond", "platinum", "platinum"]);
+  assert.equal(jerseyGroup("1"), "galaxy");
+  assert.equal(tierOnePrice("jersey", "1"), COINS.JERSEY_COSTS.galaxy);
+  assert.equal(jerseyGroup("not-a-jersey"), null);
+  assert.ok(
+    COINS.JERSEY_COSTS.platinum < COINS.JERSEY_COSTS.diamond && COINS.JERSEY_COSTS.diamond < COINS.JERSEY_COSTS.galaxy,
+  );
+});
+
+test("in Colors the solids and the gradients each fill whole rows (names in 2s and 4s, rings in 4s and 8s)", () => {
+  const count = (slot: "color" | "ring", table: Record<string, unknown>, gradient: boolean) =>
+    Object.keys(table).filter((k) => itemCategory(slot, k) === "colors" && isGradientItem(slot, k) === gradient).length;
+  for (const gradient of [false, true]) {
+    assert.equal(count("color", NAME_COLORS, gradient) % 4, 0, `names, gradient ${gradient}`);
+    assert.equal(count("ring", RINGS, gradient) % 8, 0, `rings, gradient ${gradient}`);
+  }
 });

@@ -63,7 +63,9 @@ export const COINS = {
   TAG_TEAM_LOSS: 30, // ...and on the losing one
 
   // Cosmetic costs
-  JERSEY_COST: 150, // Per jersey avatar
+  JERSEY_COST: 150, // A Platinum jersey (JERSEY_COSTS)
+  /** A jersey's tier I by its group in the locker (its best season's rating tier): every jersey in a group costs the same. */
+  JERSEY_COSTS: { platinum: 150, diamond: 400, galaxy: 1000 } as const,
   /** Most coins one player can earn per Eastern day from games, missions and streaks (hourly standings pay aside). */
   DAILY_CAP: 10000,
   /** The three price levels of courts and headers (src/domain/progression/premiumCosmetics): team ones at

@@ -3765,6 +3765,14 @@ const LATER_REWARDS: [string, Reward, string][] = [
   ["giant-killer-25", { kind: "ring", id: "nebula" }, "nebula ring"],
   ["played-500", { kind: "ring", id: "legacy" }, "legacy ring"],
   ["h2h-win-50", { kind: "ring", id: "apex" }, "apex ring"],
+  ["streak-3", { kind: "color", id: "SUNFLOWER" }, "Sunflower name color"],
+  ["sweep", { kind: "color", id: "TANGERINE" }, "Tangerine name color"],
+  ["game-7", { kind: "color", id: "VIOLET" }, "Violet name color"],
+  ["team-88", { kind: "ring", id: "canary" }, "canary ring"],
+  ["down-0-2", { kind: "ring", id: "tangerine" }, "tangerine ring"],
+  ["closer", { kind: "ring", id: "orchid" }, "orchid ring"],
+  ["streak-10", { kind: "ring", id: "citrus" }, "citrus ring"],
+  ["giant-killer", { kind: "ring", id: "dusk" }, "dusk ring"],
 ];
 for (const [id, reward, label] of LATER_REWARDS) {
   const a = A.find((x) => x.id === id);

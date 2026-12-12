@@ -208,6 +208,20 @@ RATING_OVERRIDES = {
     ("chambwi01", 1967): 99,  # MVP, 68-13 champions that ended Boston's run
     ("olajuha01", 1994): 99,  # MVP, Defensive Player of the Year and Finals MVP in one season
     ("curryst01", 2016): 98,  # unanimous MVP, 73-9, 50-40-90; lost the Finals to LeBron's 99
+    # Six more 99s, each the only one of its season (the locker's Galaxy jerseys come in eights):
+    ("johnsma02", 1987): 99,  # MVP, Finals MVP, 65-17 champions
+    ("malonmo01", 1983): 99,  # MVP, Finals MVP, "fo', fo', fo'" champions
+    ("ervinju01", 1976): 99,  # ABA MVP, Finals MVP, the last ABA title
+    ("bryanko01", 2009): 99,  # champion and Finals MVP
+    ("gilgesh01", 2025): 99,  # MVP, Finals MVP, scoring title
+    ("antetgi01", 2021): 99,  # champion, Finals MVP, 50 in the clincher
+    # Every MVP season is at least 95:
+    ("barklch01", 1993): 95,
+    ("malonka01", 1997): 95,
+    ("iversal01", 2001): 95,
+    ("nashst01", 2005): 95,
+    ("rosede01", 2011): 95,
+    ("embiijo01", 2023): 95,
 }
 # A 99 is the best season of its year: no two in the same season (tests/config/pools.test.ts).
 

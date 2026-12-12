@@ -14,6 +14,7 @@ import { parseStyle } from "@/domain/progression/cosmetics";
 import assert from "node:assert/strict";
 import playersData from "@/content/players.json";
 import { COINS } from "@/domain/progression/coins";
+import { CATEGORY_LABELS, jerseyGroup } from "@/domain/progression/lockerSlots";
 import { ACHIEVEMENTS } from "@/domain/progression/achievements";
 import { jerseyAvatarValue } from "@/domain/players/jerseyAvatar";
 import type { Player } from "@/domain/types";
@@ -26,15 +27,20 @@ const browser = useBrowser();
 /** On the roster of the saved win (savedGameOf), so his jersey is earned by it. */
 const LEGEND = (playersData as Player[]).find((p) => p.id === 1)!;
 const ITEM = `jersey:${LEGEND.id}`;
-const PRICE = COINS.JERSEY_COST;
+/** Jordan's Bulls #23: a Galaxy jersey (his best season in it is a 99), at the Galaxy price. */
+const GROUP = jerseyGroup(String(LEGEND.id))!;
+const PRICE = COINS.JERSEY_COSTS[GROUP];
 /** The achievement whose reward is the jersey. */
 const EARNED_BY = ACHIEVEMENTS.find((a) => a.reward?.kind === "jersey" && a.reward.playerId === LEGEND.id)!;
 
 type Look = { coins: number; purchased_cosmetics: string[]; avatar_url: string | null };
 
-/** The jersey's tile in the Shop's Style tab (where the player starts), under the jerseys' Players chip. */
+/** The jersey's tile in the Shop's Style tab (where the player starts), under its group's chip. */
 async function jerseyTile(jp: JourneyPage) {
-  await jp.page.getByRole("group", { name: "Categories" }).getByRole("button", { name: "Players" }).click();
+  await jp.page
+    .getByRole("group", { name: "Categories" })
+    .getByRole("button", { name: CATEGORY_LABELS[GROUP] })
+    .click();
   return jp.page.getByRole("button", { name: new RegExp(`^${LEGEND.name}, number ${LEGEND.number}`) });
 }
 

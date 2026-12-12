@@ -232,6 +232,9 @@ export const NAME_COLORS: Record<string, NameColor> = {
   LEMON: { label: "Lemonade", css: "#FDE047", cost: 500 },
   // --- 750 ---
   HOTRED: { label: "Hot Hand", css: "#EF4444", cost: 750 },
+  TANGERINE: { label: "Tangerine", css: "#FB923C", cost: 500 },
+  SUNFLOWER: { label: "Sunflower", css: "#FACC15", cost: 500 },
+  VIOLET: { label: "Violet", css: "#A78BFA", cost: 750 },
   ROYAL: { label: "Royal Purple", css: "linear-gradient(90deg,#A855F7,#E9D5FF,#7C3AED)", gradient: true, cost: 750 },
   MIDNIGHT: { label: "Midnight", css: "linear-gradient(90deg,#1E3A5F,#60A5FA,#1E3A5F)", gradient: true, cost: 750 },
   SUNSET: { label: "Sunset", css: "linear-gradient(90deg,#F97316,#EC4899,#8B5CF6)", gradient: true, cost: 750 },
@@ -331,6 +334,11 @@ export const RINGS: Record<string, Ring> = {
   coral: { label: "Coral", css: "linear-gradient(135deg,#FB7185,#FECDD3,#E11D48)", cost: 500 },
   mint: { label: "Mint", css: "linear-gradient(135deg,#6EE7B7,#D1FAE5,#10B981)", cost: 500 },
   slate: { label: "Slate", css: "linear-gradient(135deg,#475569,#94A3B8,#334155)", cost: 500 },
+  canary: { label: "Canary", css: "linear-gradient(135deg,#FDE047,#FEF9C3,#EAB308)", cost: 750 },
+  tangerine: { label: "Tangerine", css: "linear-gradient(135deg,#FB923C,#FFEDD5,#EA580C)", cost: 750 },
+  orchid: { label: "Orchid", css: "linear-gradient(135deg,#C084FC,#F3E8FF,#9333EA)", cost: 750 },
+  citrus: { label: "Citrus", css: "conic-gradient(#FACC15,#84CC16,#FDE047,#22C55E,#FACC15)", cost: 1500 },
+  dusk: { label: "Dusk", css: "conic-gradient(#F59E0B,#DB2777,#7C3AED,#DB2777,#F59E0B)", cost: 1500 },
   copper: { label: "Copper", css: "linear-gradient(135deg,#B45309,#FDBA74,#92400E)", cost: 500 },
   // --- 750 ---
   ice: { label: "Ice", css: "linear-gradient(135deg,#7DD3FC,#E0F2FE,#38BDF8)", cost: 750 },
