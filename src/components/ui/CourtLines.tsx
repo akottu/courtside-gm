@@ -73,6 +73,25 @@ function centerFill(court: Court): string {
   return center;
 }
 
+/** WCAG contrast between two "#RRGGBB" colors (1 to 21). */
+function contrast(a: string, b: string): number {
+  const lum = (hex: string) => {
+    const [r, g, b] = [1, 3, 5].map((i) => {
+      const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+      return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const [x, y] = [lum(a), lum(b)];
+  return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+}
+
+/** The city name's color: the trim if it reads on the band, else the line color, else white or black. */
+function apronInk(band: string, trim: string, line: string): string {
+  for (const c of [trim, line]) if (/^#[0-9a-f]{6}$/i.test(c) && contrast(c, band) >= 3) return c;
+  return light(band) ? "#0A0A0A" : W;
+}
+
 /** Whether a "#RRGGBB" color is light enough that white on it won't read. */
 function light(hex: string): boolean {
   const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) || 0);
@@ -119,8 +138,6 @@ export default function CourtLines({
   const lineStyle: CSSProperties = { borderColor: line, boxShadow: glow };
   const shape = SHAPES[court.centerShape];
   const round = !shape;
-  // Initials: dark on a light mark, else the line color if it reads, else white.
-  const ink = light(court.center) ? "#0A0A0A" : light(line) && court.centerShape !== "sunburst" ? line : W;
   const apron = court.apron;
   const stroke = { stroke: line, strokeWidth: 2, fill: "none", vectorEffect: "non-scaling-stroke" as const };
   return (
@@ -132,7 +149,7 @@ export default function CourtLines({
       {apron && (
         <span
           className="absolute inset-x-0 top-0 truncate text-center text-3xs font-black uppercase tracking-[0.3em]"
-          style={{ color: court.trim === apron.color ? line : court.trim, lineHeight: "14px" }}
+          style={{ color: apronInk(apron.color, court.trim, line), lineHeight: "14px" }}
         >
           {apron.text}
         </span>
@@ -196,7 +213,6 @@ export default function CourtLines({
                 style={{
                   ...lineStyle,
                   background: centerFill(court),
-                  color: ink,
                   boxShadow:
                     court.centerShape === "double"
                       ? `inset 0 0 0 4px ${court.center}, inset 0 0 0 6px ${court.trim}`
@@ -209,7 +225,7 @@ export default function CourtLines({
                 <div className="absolute inset-0" style={{ background: line, clipPath: shape }} />
                 <div
                   className="absolute inset-[3px] flex items-start justify-center font-extrabold"
-                  style={{ background: centerFill(court), clipPath: shape, color: ink }}
+                  style={{ background: centerFill(court), clipPath: shape }}
                 />
               </>
             )}
