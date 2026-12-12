@@ -14,7 +14,7 @@ import { parseStyle } from "@/domain/progression/cosmetics";
 import assert from "node:assert/strict";
 import playersData from "@/content/players.json";
 import { COINS } from "@/domain/progression/coins";
-import { CATEGORY_LABELS, jerseyGroup } from "@/domain/progression/lockerSlots";
+import { CATEGORY_LABELS, jerseyGroup, unlockHint } from "@/domain/progression/lockerSlots";
 import { ACHIEVEMENTS } from "@/domain/progression/achievements";
 import { jerseyAvatarValue } from "@/domain/players/jerseyAvatar";
 import type { Player } from "@/domain/types";
@@ -99,15 +99,15 @@ test("a player short of the jersey's price can't buy it: the tile is disabled an
   await jp.context.close();
 });
 
-test("a jersey not earned yet (never won with him) can't be bought, even with coins to spare", async () => {
+test("a jersey not earned yet (never won with him) can't be bought, even with coins to spare: tapping it says how to earn it", async () => {
   const { jp, id } = await playerWith(browser(), { profile: { coins: 5000 }, path: "/shop?tab=style" });
   const tile = await jerseyTile(jp);
   await tile.waitFor();
   await jp.page.getByText("Checking your games…").waitFor({ state: "hidden" });
-  assert.equal(await tile.isDisabled(), true);
-  // Its tip says how to earn it.
+  // Its tip says how to earn it, and so does the tile once tapped.
   assert.equal(await tile.getAttribute("title"), EARNED_BY.description);
-  await tile.click({ force: true });
+  await tile.click();
+  await tile.getByText(unlockHint(EARNED_BY.description)).waitFor();
   await jp.page.waitForTimeout(1500);
   const after = await profileRow<Look>(id, "coins, purchased_cosmetics, avatar_url");
   assert.deepEqual(

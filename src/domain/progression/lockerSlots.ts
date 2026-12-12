@@ -170,3 +170,7 @@ export function emptyHooks(grid: keyof typeof LOCKER_GRIDS, items: number): numb
 }
 
 const gcd = (a: number, b: number): number => (b === 0 ? a : gcd(b, a % b));
+
+/** An achievement's description as a locked tile's hint: its first sentence (what to do, not what it unlocks). */
+export const unlockHint = (description: string): string =>
+  /^[^.!?]*[.!?]?/.exec(description)?.[0]?.trim() || description;

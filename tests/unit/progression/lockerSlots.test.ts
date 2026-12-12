@@ -14,6 +14,7 @@ import {
   SLOT_CATEGORIES,
   slotTierPatch,
   tierOnePrice,
+  unlockHint,
   wornItems,
 } from "@/domain/progression/lockerSlots";
 import { COURTS, HEADERS } from "@/domain/progression/premiumCosmetics";
@@ -212,4 +213,23 @@ test("every team court has a solid lane and its city on the band", () => {
     assert.ok(c.apron && /^[A-Z. ]+$/.test(c.apron.text), `${c.label}: ${c.apron?.text}`);
   }
   assert.equal(COURTS.LAL.apron?.text, "LOS ANGELES");
+});
+
+// ── A locked tile's hint (unlockHint) ────────────────────────────────
+
+test("a locked tile's hint is what to do: the achievement's first sentence, not what it unlocks", () => {
+  assert.equal(unlockHint("Play 150 total games. Unlocks the prism ring."), "Play 150 total games.");
+  assert.equal(
+    unlockHint("Win a series after trailing 1-3! Unlocks the flame ring."),
+    "Win a series after trailing 1-3!",
+  );
+});
+
+test("a description of one sentence, or with no stop at all, is its own hint", () => {
+  assert.equal(unlockHint("Sweep 10 series."), "Sweep 10 series.");
+  assert.equal(unlockHint("Win with a 99"), "Win with a 99");
+});
+
+test("an empty description gives an empty hint", () => {
+  assert.equal(unlockHint(""), "");
 });
