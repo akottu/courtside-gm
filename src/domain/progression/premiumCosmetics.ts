@@ -1,6 +1,7 @@
 import { COSMETIC_TEAMS, cosmeticTeamLook, RETRO_TEAMS } from "./franchises";
 import { type Slot } from "./cosmeticTiers";
 import { kitHeaderCss, kitKey, KITS } from "./practiceKits";
+import type { ColorFamily } from "./cosmetics";
 
 /**
  * Premium cosmetics: the expensive end of the shop, bought with coins alone
@@ -45,10 +46,33 @@ export type Floor =
   | "marble"
   | "asphalt"
   | "ebony"
-  | "neon";
+  | "neon"
+  // The Premium courts' own surfaces.
+  | "confetti"
+  | "sportcourt"
+  | "lava"
+  | "led"
+  | "starfield"
+  | "walnutHerringbone"
+  | "carrara";
 /** How the lane is painted, in the paint and trim colors. */
 export type PaintStyle =
-  "solid" | "gradient" | "stripes" | "pinstripes" | "checker" | "honeycomb" | "dots" | "chevron" | "rays" | "outline";
+  | "solid"
+  | "gradient"
+  | "stripes"
+  | "pinstripes"
+  | "checker"
+  | "honeycomb"
+  | "dots"
+  | "chevron"
+  | "rays"
+  | "outline"
+  /** Upright bars of the two colors, like a flag's stripes. */
+  | "bars"
+  /** Small stars of the second color. */
+  | "stars"
+  /** Stone with veins of the second color running through it. */
+  | "veins";
 /** The center-court mark. */
 export type CenterShape =
   | "circle"
@@ -77,8 +101,8 @@ export interface Court {
   /** The center mark's fill. */
   center: string;
   centerShape: CenterShape;
-  /** The out-of-bounds band around the court, and what's written on it. */
-  apron?: { color: string; text: string };
+  /** The out-of-bounds band around the court, and what's written on it (a pattern over the color, if any). */
+  apron?: { color: string; text: string; pattern?: string };
   /** The lines glow (Neon). */
   glow?: boolean;
   /** Light sweeps across the floor. */
@@ -411,25 +435,35 @@ function retroCourt(id: string): Omit<Court, "label" | "team"> {
   };
 }
 
-/** The Colors courts: [id, label, color, and a second shade for a gradient one]. */
-const COLOR_COURTS: [string, string, string, string?][] = [
-  ["red", "Red", "#B91C1C"],
-  ["orange", "Orange", "#C2410C"],
-  ["yellow", "Yellow", "#CA8A04"],
-  ["green", "Green", "#15803D"],
-  ["teal", "Teal", "#0F766E"],
-  ["blue", "Blue", "#1D4ED8"],
-  ["purple", "Purple", "#6D28D9"],
-  ["black", "Black", "#18181B"],
-  ["ember", "Ember", "#EF4444", "#7F1D1D"],
-  ["ocean", "Ocean", "#0EA5E9", "#0C4A6E"],
-  ["forest", "Forest", "#22C55E", "#14532D"],
-  ["twilight", "Twilight", "#8B5CF6", "#2E1065"],
-  ["berry", "Berry", "#D946EF", "#701A75"],
-  ["steel", "Steel", "#94A3B8", "#1E293B"],
-  ["sand", "Sand", "#D6B37E", "#78532A"],
-  ["slate", "Slate", "#64748B", "#0F172A"],
+/**
+ * The Colors courts, a pair per color family (the same families as the name colors and rings, in the same order):
+ * [family, solid id, its label and color, gradient id, its label and two shades].
+ */
+export const COLOR_COURT_PAIRS: [ColorFamily, string, string, string, string, string, string, string][] = [
+  ["red", "red", "Red", "#B91C1C", "ember", "Ember", "#EF4444", "#7F1D1D"],
+  ["orange", "orange", "Orange", "#C2410C", "sunset", "Sunset", "#FB923C", "#7C2D12"],
+  ["yellow", "yellow", "Yellow", "#CA8A04", "sunburst", "Sunburst", "#FACC15", "#854D0E"],
+  ["green", "green", "Green", "#15803D", "forest", "Forest", "#22C55E", "#14532D"],
+  ["turquoise", "turquoise", "Turquoise", "#0D9488", "lagoon", "Lagoon", "#2DD4BF", "#134E4A"],
+  ["blue", "blue", "Blue", "#1D4ED8", "ocean", "Ocean", "#38BDF8", "#1E3A8A"],
+  ["purple", "purple", "Purple", "#6D28D9", "twilight", "Twilight", "#A78BFA", "#2E1065"],
+  ["pink", "pink", "Pink", "#DB2777", "berry", "Berry", "#F472B6", "#831843"],
+  ["silver", "silver", "Silver", "#71717A", "steel", "Steel", "#D4D4D8", "#3F3F46"],
 ];
+const COLOR_COURTS: [string, string, string, string?][] = COLOR_COURT_PAIRS.flatMap(
+  ([, solid, solidLabel, color, gradient, gradientLabel, from, to]) => [
+    [solid, solidLabel, color] as [string, string, string],
+    [gradient, gradientLabel, from, to] as [string, string, string, string],
+  ],
+);
+
+/** Each Colors court's family ("court-ember" -> "red"), in the order the tab shows them. */
+export const COURT_FAMILY: Record<string, ColorFamily> = Object.fromEntries(
+  COLOR_COURT_PAIRS.flatMap(([family, solid, , , gradient]) => [
+    [`court-${solid}`, family],
+    [`court-${gradient}`, family],
+  ]),
+);
 
 export const COURTS: Record<string, Court> = {
   // The practice kits' defaults: a plain maple gym, the lane in the kit's color. Free, everyone's.
@@ -456,6 +490,125 @@ export const COURTS: Record<string, Court> = {
       { ...(TEAM_COURTS[t.id] ?? retroCourt(t.id)), label: t.team, team: t.id } satisfies Court,
     ]),
   ),
+  // The Premium courts, easiest to earn first: each a surface, lane, mark and band of its own.
+  "ring-season": {
+    label: "Ring Season",
+    floor: "walnut",
+    paint: "#4C1D95",
+    trim: "#D4A017",
+    paintStyle: "rays",
+    lines: "#FDE68A",
+    center: "#D4A017",
+    centerShape: "double",
+    apron: { color: "#2E1065", text: "CHAMPIONS" },
+  },
+  usa: {
+    label: "Team USA",
+    floor: "maple",
+    paint: "#B31942",
+    trim: "#FFFFFF",
+    paintStyle: "bars",
+    lines: W,
+    center: "#0A3161",
+    centerShape: "star",
+    apron: {
+      color: "#0A3161",
+      text: "USA",
+      pattern: "radial-gradient(rgba(255,255,255,.55) 0.8px,transparent 1.3px) 50% 2px/9px 9px",
+    },
+  },
+  "theme-park": {
+    label: "Theme Park",
+    floor: "confetti",
+    paint: "#7C3AED",
+    trim: "#FACC15",
+    paintStyle: "stripes",
+    lines: "#DB2777",
+    center: "#0EA5E9",
+    centerShape: "sunburst",
+    apron: { color: "#0EA5E9", text: "DAILY DRAFT" },
+  },
+  rucker: {
+    label: "Rucker Park",
+    floor: "sportcourt",
+    paint: "#15803D",
+    trim: "#FACC15",
+    paintStyle: "solid",
+    lines: W,
+    center: "#15803D",
+    centerShape: "circle",
+    apron: { color: "#14532D", text: "HARLEM" },
+  },
+  "heat-check": {
+    label: "Heat Check",
+    floor: "lava",
+    paint: "#DC2626",
+    trim: "#FACC15",
+    paintStyle: "gradient",
+    lines: "#FB923C",
+    center: "#7F1D1D",
+    centerShape: "flame",
+    apron: { color: "#450A0A", text: "ON FIRE" },
+    glow: true,
+  },
+  "all-star": {
+    label: "All-Star",
+    floor: "led",
+    paint: "#1D428A",
+    trim: "#C8102E",
+    paintStyle: "gradient",
+    lines: "#7DD3FC",
+    center: "#C8102E",
+    centerShape: "star",
+    apron: { color: "#0B1026", text: "ALL-STAR" },
+    glow: true,
+  },
+  gold: {
+    label: "Gold Rush",
+    floor: "gold",
+    paint: "#1C1917",
+    trim: "#FDE68A",
+    paintStyle: "pinstripes",
+    lines: "#FFF7D6",
+    center: "#1C1917",
+    centerShape: "crown",
+    apron: { color: "#1C1917", text: "GOLD RUSH" },
+    shimmer: true,
+  },
+  midnight: {
+    label: "Midnight",
+    floor: "starfield",
+    paint: "#312E81",
+    trim: "#C4B5FD",
+    paintStyle: "stars",
+    lines: "#E0E7FF",
+    center: "#1E1B4B",
+    centerShape: "diamond",
+    apron: { color: "#05050F", text: "MIDNIGHT" },
+  },
+  "hall-of-fame": {
+    label: "Hall of Fame",
+    floor: "walnutHerringbone",
+    paint: "#14532D",
+    trim: "#D4A017",
+    paintStyle: "pinstripes",
+    lines: "#E8C468",
+    center: "#14532D",
+    centerShape: "crown",
+    apron: { color: "#052E16", text: "HALL OF FAME" },
+  },
+  finals: {
+    label: "The Finals",
+    floor: "blonde",
+    paint: "#0B1B3F",
+    trim: "#D4A017",
+    paintStyle: "gradient",
+    lines: "#0B1B3F",
+    center: "#0B1B3F",
+    centerShape: "sunburst",
+    apron: { color: "#0B1B3F", text: "THE FINALS" },
+    shimmer: true,
+  },
   blacktop: {
     label: "Blacktop",
     floor: "asphalt",
@@ -467,129 +620,18 @@ export const COURTS: Record<string, Court> = {
     centerShape: "ball",
     apron: { color: "#18181B", text: "BLACKTOP" },
   },
-  midnight: {
-    label: "Midnight",
-    floor: "ebony",
-    paint: "#0A0A0A",
-    trim: "#D4A017",
-    paintStyle: "pinstripes",
-    lines: "#D4A017",
-    center: "#0A0A0A",
-    centerShape: "diamond",
-    apron: { color: "#000000", text: "MIDNIGHT" },
-  },
-  gold: {
-    label: "Gold Rush",
-    floor: "gold",
-    paint: "#1C1917",
-    trim: "#FDE68A",
-    paintStyle: "solid",
-    lines: "#FFF7D6",
-    center: "#1C1917",
-    centerShape: "crown",
-    apron: { color: "#1C1917", text: "GOLD RUSH" },
-  },
-  "all-star": {
-    label: "All-Star",
-    floor: "maple",
-    paint: "#1D428A",
-    trim: "#C8102E",
-    paintStyle: "solid",
-    lines: W,
-    center: "#C8102E",
-    centerShape: "star",
-    apron: { color: "#0B1B3F", text: "ALL-STAR" },
-  },
-  rucker: {
-    label: "Rucker Park",
-    floor: "asphalt",
-    paint: "#15803D",
-    trim: "#FACC15",
-    paintStyle: "solid",
-    lines: "#F5F5F5",
-    center: "#15803D",
-    centerShape: "circle",
-    apron: { color: "#14532D", text: "HARLEM" },
-  },
-  finals: {
-    label: "The Finals",
-    floor: "maple",
-    paint: "#B8860B",
-    trim: "#D4A017",
-    paintStyle: "solid",
-    lines: "#FFE58A",
-    center: "#1C1917",
-    centerShape: "sunburst",
-    apron: { color: "#1C1917", text: "THE FINALS" },
-    shimmer: true,
-  },
-  usa: {
-    label: "Team USA",
-    floor: "maple",
-    paint: "#0A3161",
-    trim: "#FFFFFF",
-    paintStyle: "dots",
-    lines: W,
-    center: "#B31942",
-    centerShape: "star",
-    apron: { color: "#0A3161", text: "USA" },
-  },
-  "heat-check": {
-    label: "Heat Check",
-    floor: "ebony",
-    paint: "#DC2626",
-    trim: "#FACC15",
-    paintStyle: "gradient",
-    lines: "#FB923C",
-    center: "#7F1D1D",
-    centerShape: "flame",
-    apron: { color: "#450A0A", text: "ON FIRE" },
-  },
-  "theme-park": {
-    label: "Theme Park",
-    floor: "blonde",
-    paint: "#7C3AED",
-    trim: "#FACC15",
-    paintStyle: "stripes",
-    lines: W,
-    center: "#EC4899",
-    centerShape: "sunburst",
-    apron: { color: "#0EA5E9", text: "DAILY DRAFT" },
-  },
-  "ring-season": {
-    label: "Ring Season",
-    floor: "walnut",
-    paint: "#1C1917",
-    trim: "#D4A017",
-    paintStyle: "rays",
-    lines: "#FDE68A",
-    center: "#D4A017",
-    centerShape: "double",
-    apron: { color: "#1C1917", text: "CHAMPIONS" },
-  },
-  "hall-of-fame": {
-    label: "Hall of Fame",
-    floor: "marble",
-    paint: "#1E3A5F",
-    trim: "#D4A017",
-    paintStyle: "pinstripes",
-    lines: "#B8860B",
-    center: "#1E3A5F",
-    centerShape: "crown",
-    apron: { color: "#0F172A", text: "HALL OF FAME" },
-    shimmer: true,
-  },
   marble: {
     label: "Marble",
-    floor: "marble",
-    paint: "#111827",
-    trim: "#E5E7EB",
-    paintStyle: "solid",
-    lines: "#111827",
-    center: "#111827",
+    floor: "carrara",
+    paint: "#0B0B0B",
+    trim: "#D4A017",
+    paintStyle: "veins",
+    lines: "#B8860B",
+    center: "#0B0B0B",
     centerShape: "diamond",
-    apron: { color: "#111827", text: "MARBLE" },
+    apron: { color: "#0B0B0B", text: "MARBLE" },
     shimmer: true,
+    glow: true,
   },
   // The Colors courts: a maple gym with the lane, center and band in one color (solid) or two shades of one
   // (gradient).

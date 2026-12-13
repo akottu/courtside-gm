@@ -13,7 +13,7 @@ import {
   lockerItems,
 } from "@/domain/progression/lockerSlots";
 import { COLOR_FAMILIES, FAMILY_OF, NAME_COLORS, RINGS } from "@/domain/progression/cosmetics";
-import { COURTS, HEADERS } from "@/domain/progression/premiumCosmetics";
+import { COURT_FAMILY, COURTS, HEADERS } from "@/domain/progression/premiumCosmetics";
 import { COSMETIC_TEAMS } from "@/domain/progression/franchises";
 
 test("the components lay the grids out with those columns", () => {
@@ -43,13 +43,13 @@ test("each jersey group fills whole rows of 4 and 8: Galaxy, Diamond and Platinu
   for (const [group, n] of Object.entries(sizes)) assert.equal(n % 8, 0, `${group}: ${n}`);
 });
 
-test("every category fills whole rows (names and banners in 4s, rings in 8s, courts in 4s), but Colors rings, a row per family", () => {
+test("every category fills whole rows (names and banners in 4s, rings in 8s, courts in 4s), but Colors rings (a row per family) and Colors courts (a pair per family)", () => {
   const per = (slot: "color" | "ring" | "court" | "header", keys: string[]) => {
     const n: Record<string, number> = {};
     for (const k of keys) {
       const c = itemCategory(slot, k);
-      // Courts' and banners' Colors are two grids: the solids, then the gradients.
-      const g = c === "colors" && (slot === "court" || slot === "header") ? `${c}-${isGradientItem(slot, k)}` : c;
+      // Banners' Colors are two grids: the solids, then the gradients.
+      const g = c === "colors" && slot === "header" ? `${c}-${isGradientItem(slot, k)}` : c;
       n[g] = (n[g] ?? 0) + 1;
     }
     return n;
@@ -62,7 +62,8 @@ test("every category fills whole rows (names and banners in 4s, rings in 8s, cou
     ["header", HEADERS],
   ] as const)
     for (const [cat, n] of Object.entries(per(slot, Object.keys(table))))
-      if (!(slot === "ring" && cat === "colors")) assert.equal(n % row[slot], 0, `${slot} ${cat}: ${n}`);
+      if (!((slot === "ring" || slot === "court") && cat === "colors"))
+        assert.equal(n % row[slot], 0, `${slot} ${cat}: ${n}`);
 });
 
 test("in Colors every name color and ring has a color family, each led by its one solid; a ring family fits one row", () => {
@@ -95,4 +96,18 @@ test("the teams are A to Z, the Vancouver Grizzlies beside the Grizzlies, 40 in 
   assert.equal(names.length, 40);
   assert.equal(names[0], "76ers");
   assert.equal(names[names.indexOf("Grizzlies") + 1], "Vancouver Grizzlies");
+});
+
+test("in Colors every court has a color family, each family exactly one solid and one gradient, in the rings' family order", () => {
+  const inColors = Object.keys(COURTS).filter((k) => itemCategory("court", k) === "colors");
+  assert.deepEqual(
+    inColors.filter((k) => !COURT_FAMILY[k]),
+    [],
+  );
+  const families = Array.from(new Set(Object.values(COURT_FAMILY)));
+  assert.deepEqual(families, [...COLOR_FAMILIES]);
+  for (const f of families) {
+    const ids = inColors.filter((k) => COURT_FAMILY[k] === f);
+    assert.deepEqual(ids.map((id) => isGradientItem("court", id)).sort(), [false, true], f);
+  }
 });
