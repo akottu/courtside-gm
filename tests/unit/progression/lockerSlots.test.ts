@@ -258,7 +258,7 @@ test("courts' and banners' Colors come as one grid of families, each its solid t
     banners[0].slice(0, 27).map((_, i) => i % 3 !== 0),
     "each family: its solid, its fade, its blend into the next",
   );
-  assert.deepEqual(banners[0].slice(27), ["band-brown", "band-black-fade"]);
+  assert.deepEqual(banners[0].slice(27), ["band-black", "band-black-fade"]);
   assert.deepEqual(lockerItems("court", "premium"), [[...PREMIUM_ITEMS.court]]);
   assert.equal(lockerItems("court", "premium")[0].at(-1), "marble", "the hardest to earn is last");
 });
