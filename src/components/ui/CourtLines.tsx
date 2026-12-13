@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import type { CenterShape, Court, Floor, PaintStyle } from "@/domain/progression/premiumCosmetics";
-import { COURT_EFFECTS, tierEffects, type Tier } from "@/domain/progression/cosmeticTiers";
+import { courtTierShow, type Tier } from "@/domain/progression/cosmeticTiers";
+import HeatCheckStory from "./courtStories/HeatCheckStory";
 import Glints from "./Glints";
 import Spotlights from "./Spotlights";
 
@@ -191,14 +192,15 @@ export default function CourtLines({
   court: Court;
   fit?: "width" | "height";
   /** The court's tier: II to IV add a light sweep, glowing lines, then a pulse of light (glints for a court that
-   *  already does one); V spotlights crossing the floor. */
+   *  already does one); V spotlights crossing the floor. A court with a story: spotlights from II, then its story
+   *  an act at a time (courtTierShow). */
   tier?: Tier;
 }) {
   const line = court.lines;
   // Dark lines glow in a light color (a dark glow is a smudge): the trim if it's light, else white.
   const glowInk = light(line) ? line : light(court.trim) ? court.trim : W;
   const base = [...(court.shimmer ? (["shimmer"] as const) : []), ...(court.glow ? (["glow"] as const) : [])];
-  const effects = tierEffects(COURT_EFFECTS, base, tier);
+  const { effects, acts } = courtTierShow(!!court.story, base, tier);
   const lit = effects.has("glow");
   const glow = lit ? `0 0 6px ${glowInk}, 0 0 2px ${glowInk}` : undefined;
   const lineStyle: CSSProperties = { borderColor: line, boxShadow: glow };
@@ -327,6 +329,7 @@ export default function CourtLines({
         )}
         {effects.has("glints") && <Glints size={10} />}
         {effects.has("spotlight") && <Spotlights />}
+        {court.story === "heat-check" && acts > 0 && <HeatCheckStory acts={acts as 1 | 2 | 3} />}
       </div>
     </div>
   );

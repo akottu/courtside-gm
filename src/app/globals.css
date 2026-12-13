@@ -491,6 +491,10 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  /* A court's story is all motion: without it, the court as it is. */
+  .court-story {
+    display: none;
+  }
   .tier-shine,
   .animate-ticker,
   .cosmetic-spin,

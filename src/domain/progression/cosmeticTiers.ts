@@ -94,6 +94,21 @@ export function tierEffects<E extends string>(ladder: readonly E[], base: readon
 }
 
 /**
+ * What a court shows at a tier. A court with a story (the Premium ones): spotlights from II, then its story an act
+ * at a time, III to V (one, two, then all three acts). Any other court: the slot's ladder (COURT_EFFECTS).
+ */
+export function courtTierShow(
+  hasStory: boolean,
+  base: readonly CourtEffect[],
+  tier: Tier,
+): { effects: Set<CourtEffect>; acts: 0 | 1 | 2 | 3 } {
+  if (!hasStory) return { effects: tierEffects(COURT_EFFECTS, base, tier), acts: 0 };
+  const effects = new Set(base);
+  if (tier >= 2) effects.add("spotlight");
+  return { effects, acts: tier <= 2 ? 0 : ((tier - 2) as 1 | 2 | 3) };
+}
+
+/**
  * What higher tiers add, by slot, in order; the last rung is tier V's: a name's
  * shine (a light gliding across the letters as its glow swells), a ring's comet
  * of light inside a halo of its own colors, a court's or banner's spotlights. A rung before it that an
@@ -104,6 +119,7 @@ export function tierEffects<E extends string>(ladder: readonly E[], base: readon
 export const RING_EFFECTS = ["spin", "glow", "glints", "halo"] as const;
 export const NAME_EFFECTS = ["flow", "glow", "glints", "shine"] as const;
 export const COURT_EFFECTS = ["shimmer", "glow", "pulse", "glints", "spotlight"] as const;
+export type CourtEffect = (typeof COURT_EFFECTS)[number];
 export const HEADER_EFFECTS = ["move", "sweep", "glow", "glints", "spotlight"] as const;
 /**
  * A jersey's sheen at each tier past I: II silver, III gold, then from IV its group's own (a Platinum jersey's

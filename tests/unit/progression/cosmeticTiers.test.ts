@@ -6,6 +6,7 @@ import { COINS } from "@/domain/progression/coins";
 import {
   bestTier,
   COURT_EFFECTS,
+  courtTierShow,
   jerseyFoil,
   jerseySparkles,
   slotTiers,
@@ -162,4 +163,33 @@ test("the jersey tier owned and worn reaches V", () => {
   const owned = ["jersey:12", "jersey:12@2", "jersey:12@3", "jersey:12@4", "jersey:12@5"];
   assert.equal(ownedTier("jersey", "12", owned), 5);
   assert.equal(bestTier("jersey", "12", owned), 5);
+});
+
+// ── A court's tiers (courtTierShow) ─────────────────────────────────
+
+test("a court with a story: spotlights from tier II, then its story an act at a time from III to V", () => {
+  assert.deepEqual(
+    ([1, 2, 3, 4, 5] as const).map((t) => {
+      const { effects, acts } = courtTierShow(true, [], t);
+      return [effects.has("spotlight"), acts];
+    }),
+    [
+      [false, 0],
+      [true, 0],
+      [true, 1],
+      [true, 2],
+      [true, 3],
+    ],
+  );
+  assert.ok(courtTierShow(true, ["glow"], 1).effects.has("glow"), "it keeps what it does at tier I");
+});
+
+test("a court without a story climbs the usual ladder and tells no story", () => {
+  const v = courtTierShow(false, [], 5);
+  assert.equal(v.acts, 0);
+  assert.deepEqual(v.effects, tierEffects(COURT_EFFECTS, [], 5));
+});
+
+test("a story court at tier I shows nothing extra", () => {
+  assert.deepEqual(courtTierShow(true, [], 1), { effects: new Set(), acts: 0 });
 });

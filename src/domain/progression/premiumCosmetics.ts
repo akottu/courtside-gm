@@ -109,7 +109,12 @@ export interface Court {
   shimmer?: boolean;
   /** The franchise, for a team court. */
   team?: string;
+  /** A Premium court's story, told an act at a time from tier III (src/domain/progression/cosmeticTiers courtTierShow). */
+  story?: CourtStory;
 }
+
+/** The Premium courts with a story so far. */
+export type CourtStory = "heat-check";
 
 const W = "#FFFFFF";
 
@@ -554,6 +559,7 @@ export const COURTS: Record<string, Court> = {
     centerShape: "flame",
     apron: { color: "#450A0A", text: "ON FIRE" },
     glow: true,
+    story: "heat-check",
   },
   "all-star": {
     label: "All-Star",
