@@ -4,7 +4,15 @@ import { COINS } from "./coins";
 import { COLOR_FAMILIES, FAMILY_OF, NAME_COLORS, RINGS, type ProfileStyle } from "./cosmetics";
 import { cosmeticTeamIndex, isCosmeticTeam } from "./franchises";
 import { bannerKind, bannerOf, courtOf, ownedAs } from "./cosmeticMixes";
-import { COURT_FAMILY, COURTS, HEADER_FAMILY, HEADERS, isPremiumItem, PREMIUM_ITEMS } from "./premiumCosmetics";
+import {
+  COURT_FAMILY,
+  COURTS,
+  HEADER_FAMILY,
+  HEADERS,
+  isPremiumItem,
+  PREMIUM_ITEMS,
+  BANNER_SCENES,
+} from "./premiumCosmetics";
 import {
   BANNER_BLURBS,
   parseTierItem,
@@ -257,7 +265,7 @@ const STORY_BLURBS: Record<UpperTier, string> = {
 
 /** What an item's tier adds, in a few words, for the locker: by slot, by kind for banners, by story for courts. */
 export function tierBlurb(slot: Slot, key: string, tier: UpperTier): string {
-  if (slot === "header") return BANNER_BLURBS[bannerKind(key)][tier];
+  if (slot === "header") return BANNER_SCENES[key]?.[tier - 2] ?? BANNER_BLURBS[bannerKind(key)][tier];
   if (slot === "court" && COURTS[key]?.story) return STORY_BLURBS[tier];
   return TIER_BLURBS[slot][tier];
 }

@@ -19,7 +19,7 @@ import {
   unlockHint,
   wornItems,
 } from "@/domain/progression/lockerSlots";
-import { COURTS, HEADERS, PREMIUM_ITEMS } from "@/domain/progression/premiumCosmetics";
+import { BANNER_SCENES, COURTS, HEADERS, PREMIUM_ITEMS } from "@/domain/progression/premiumCosmetics";
 
 // ── Happy ────────────────────────────────────────────────────────────
 
@@ -260,7 +260,8 @@ test("a category a slot doesn't have gives no grids", () => {
   assert.deepEqual(lockerItems("ring", "galaxy"), []);
 });
 
-test("a banner's tier blurb is its kind's: a team's, a solid's or a gradient's; a story court's is its story", () => {
+test("a banner's tier blurb is its kind's: a team's, a solid's or a gradient's, a Premium one's its scene; a story court's is its story", () => {
+  assert.equal(tierBlurb("header", "aurora", 4), BANNER_SCENES.aurora[2]);
   assert.deepEqual(
     [
       tierBlurb("header", "LAL", 3),
