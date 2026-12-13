@@ -1,5 +1,6 @@
 import CourtLines from "@/components/ui/CourtLines";
 import { bestTier } from "@/domain/progression/cosmeticTiers";
+import MixBuilder from "./MixBuilder";
 import TileOverlay from "./TileOverlay";
 import { useState } from "react";
 import type { ProfileStyle } from "@/domain/progression/cosmetics";
@@ -89,6 +90,9 @@ export default function CourtShop({
           ))}
         </div>
       ))}
+      {category === "colors" && (
+        <MixBuilder slot="court" style={style} owned={owned} coins={coins} busy={busy} onBuy={onBuy} onWear={onWear} />
+      )}
     </>
   );
 }

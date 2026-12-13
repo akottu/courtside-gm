@@ -1,5 +1,6 @@
 import HeaderBanner from "@/components/ui/HeaderBanner";
 import { bestTier } from "@/domain/progression/cosmeticTiers";
+import MixBuilder from "./MixBuilder";
 import TileOverlay from "./TileOverlay";
 import { useState } from "react";
 import { nameStyle, type ProfileStyle } from "@/domain/progression/cosmetics";
@@ -88,6 +89,18 @@ export default function HeaderShop({
           })}
         </div>
       ))}
+      {category === "colors" && (
+        <MixBuilder
+          slot="header"
+          displayName={displayName}
+          style={style}
+          owned={owned}
+          coins={coins}
+          busy={busy}
+          onBuy={onBuy}
+          onWear={onWear}
+        />
+      )}
     </>
   );
 }

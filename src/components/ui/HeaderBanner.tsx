@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { bannerImage, loopsAround } from "@/domain/progression/cosmetics";
-import { bannerKind, HEADERS } from "@/domain/progression/premiumCosmetics";
+import { bannerKind, bannerOf } from "@/domain/progression/cosmeticMixes";
 import { bannerTierShow, splitTier } from "@/domain/progression/cosmeticTiers";
 import BannerTierFx from "./BannerTierFx";
 
@@ -29,7 +29,7 @@ export default function HeaderBanner({
   children?: ReactNode;
 }) {
   const worn = splitTier(header);
-  const h = worn.id ? HEADERS[worn.id] : undefined;
+  const h = bannerOf(worn.id);
   if (!worn.id || !h) return <div className={className}>{children}</div>;
   // Tiers II to V: the banner's kind's own ladder (solids, gradients, teams: BANNER_LADDERS). What it does at tier
   // I (a Drift's flow, the Spotlight's sweep) it keeps.

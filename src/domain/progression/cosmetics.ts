@@ -1,9 +1,10 @@
 import type { CSSProperties } from "react";
 import { jerseyAvatarPlayer, NO_AVATAR } from "@/domain/players/jerseyAvatar";
-import { COURTS, HEADERS, type Tier } from "./premiumCosmetics";
+import type { Tier } from "./premiumCosmetics";
 import { NAME_EFFECTS, SLOT_TOP_TIER, tierEffects, withTier, type Slot, type UpperTier } from "./cosmeticTiers";
 import { isKitKey, kitById, kitKey, KITS, pinnyAvatar, pinnyKit, type KitId } from "./practiceKits";
 import { COLOR_FAMILIES, FAMILY_SHADES, type ColorFamily } from "./colorFamilies";
+import { bannerOf, courtOf } from "./cosmeticMixes";
 
 export { COLOR_FAMILIES, FAMILY_SHADES, type ColorFamily };
 
@@ -63,8 +64,9 @@ export function parseStyle(value: string | null | undefined): ProfileStyle {
     const str = (v: unknown) => (typeof v === "string" && v ? v : undefined);
     const ring = str(raw.r) && RINGS[raw.r as string] ? (raw.r as string) : undefined;
     const color = str(raw.c) && NAME_COLORS[raw.c as string] ? (raw.c as string) : undefined;
-    const court = str(raw.k) && COURTS[raw.k as string] ? (raw.k as string) : undefined;
-    const header = str(raw.h) && HEADERS[raw.h as string] ? (raw.h as string) : undefined;
+    // A court or banner from the tables, or one built (cosmeticMixes).
+    const court = str(raw.k) && courtOf(raw.k as string) ? (raw.k as string) : undefined;
+    const header = str(raw.h) && bannerOf(raw.h as string) ? (raw.h as string) : undefined;
     const kit = kitById(raw.d)?.id;
     const picked = str(raw.a) ?? null;
     // A kit's account never shows a photo or initials: anything but a jersey is its pinny.

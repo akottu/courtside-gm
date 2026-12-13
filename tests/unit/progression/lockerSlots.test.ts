@@ -147,8 +147,8 @@ test("every item sits in one of its slot's categories, defaults first", () => {
       itemCategory("court", "BOS"),
       itemCategory("court", "usa"),
       itemCategory("court", "heat-check"),
-      itemCategory("court", "court-ocean"),
-      itemCategory("header", "band-blue-fade"),
+      itemCategory("court", "court-blue"),
+      itemCategory("header", "band-blue"),
       itemCategory("header", "LAL"),
       itemCategory("header", "aurora"),
     ],
@@ -241,24 +241,10 @@ test("names and rings in Colors come a grid per color family, red first, each it
   );
 });
 
-test("courts' and banners' Colors come as one grid of families, each its solid then its gradients; Premium is one grid, easiest to earn first", () => {
-  const courts = lockerItems("court", "colors");
-  assert.equal(courts.length, 1);
-  assert.deepEqual(courts[0].slice(0, 4), ["court-red", "court-ember", "court-orange", "court-sunset"]);
-  assert.deepEqual(
-    courts[0].map((id) => isGradientItem("court", id)),
-    courts[0].map((_, i) => i % 2 === 1),
-    "solid, gradient, solid, gradient...",
-  );
-  const banners = lockerItems("header", "colors");
-  assert.equal(banners.length, 1);
-  assert.deepEqual(banners[0].slice(0, 4), ["band-red", "band-red-fade", "band-red-orange", "band-orange"]);
-  assert.deepEqual(
-    banners[0].slice(0, 27).map((id) => isGradientItem("header", id)),
-    banners[0].slice(0, 27).map((_, i) => i % 3 !== 0),
-    "each family: its solid, its fade, its blend into the next",
-  );
-  assert.deepEqual(banners[0].slice(27), ["band-black", "band-black-fade"]);
+test("courts' and banners' Colors come as one grid of solids, in the rings' family order then black; Premium is one grid, easiest to earn first", () => {
+  const families = ["red", "orange", "yellow", "green", "turquoise", "blue", "purple", "pink", "silver", "black"];
+  assert.deepEqual(lockerItems("court", "colors"), [families.map((f) => `court-${f}`)]);
+  assert.deepEqual(lockerItems("header", "colors"), [families.map((f) => `band-${f}`)]);
   assert.deepEqual(lockerItems("court", "premium"), [[...PREMIUM_ITEMS.court]]);
   assert.equal(lockerItems("court", "premium")[0].at(-1), "marble", "the hardest to earn is last");
 });
@@ -279,7 +265,7 @@ test("a banner's tier blurb is its kind's: a team's, a solid's or a gradient's; 
     [
       tierBlurb("header", "LAL", 3),
       tierBlurb("header", "band-red", 5),
-      tierBlurb("header", "band-red-fade", 2),
+      tierBlurb("header", "mix-fade", 2),
       tierBlurb("court", "heat-check", 3),
       tierBlurb("court", "LAL", 3),
     ],
