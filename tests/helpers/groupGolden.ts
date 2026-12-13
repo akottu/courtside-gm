@@ -63,11 +63,13 @@ export const groupDrafts: Golden<Job> = {
 // Dec 12 2026: Stephen Curry's 2016 rated 98 (was 96), pool data only. All drafts: 762b2bbb…eb5a89f4.
 // Dec 12 2026: six more 99s (Magic 1987, Moses 1983, Dr. J 1976, Kobe 2009, SGA 2025, Giannis 2021) and
 // six MVP seasons to 95, pool data only. All drafts: b0a27231…fe420c23.
+// Dec 12 2026: Bill Russell's 1965 rated 99 (was 96) and Moses Malone's 1983 98 (was 99), pool data
+// only. All drafts: c6bd0ec1…9608c39ee.
 export const GROUP_DRAFT_DIGESTS = [
-  "1e2ce9560234efdc7a868ad61529c136e8f5508941c2dfd641cd2955a913eaec",
-  "4c03d07c5cd2ec7839b81211aee7e6c2b40cf7f3601562e176cbb907fe597cb2",
-  "d909a58eac87d4b3daf0cf3a23e22303586f7d870ca14267ebfad14dcc22782e",
-  "f19804979538fa7281a4697aca348525323898a8fa319d45c2669c46d112934d",
+  "781bd2ea45d2e9afdef75e7f2e6a54790ee3d02fefdb06661ea8722c3b1d6d48",
+  "a436fa31bde12668f912d5aa6871e977b90e1f691a9c74ccc8271ec4b2b72b08",
+  "2b2807a163a2b33718b5e9db4159e39706546db6486cb5bc0927521bc6ecec7d",
+  "c7ec5d3052348320c0187440ef17adc8d0646e8ddb20f973723ff3e5ededf241",
 ];
 
 if (require.main === module) goldenMain(groupDrafts, "group drafts");
