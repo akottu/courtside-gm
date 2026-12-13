@@ -215,8 +215,10 @@ describe("buying a cosmetic while the balance changes", () => {
   });
 
   test("when the balance keeps changing underneath, it gives up after three tries (409) and buys nothing", async () => {
-    const player = await playerWith(1000);
-    let coins = 1000;
+    // Enough for the ring however many coins the other requests spend.
+    const start = RING_COST + 100;
+    const player = await playerWith(start);
+    let coins = start;
     let res: Response | undefined;
     const writes = await raceBefore(
       balanceWrite(player),
@@ -232,6 +234,6 @@ describe("buying a cosmetic while the balance changes", () => {
     );
     assert.deepEqual(await errorOf(res!), { status: 409, error: "Your balance changed. Try again." });
     assert.equal(writes, 3, "three tries, then stop");
-    assert.deepEqual(await wallet(player), { coins: 997, cosmetics: [] });
+    assert.deepEqual(await wallet(player), { coins: start - 3, cosmetics: [] });
   });
 });
