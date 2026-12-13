@@ -210,7 +210,8 @@ RATING_OVERRIDES = {
     ("curryst01", 2016): 98,  # unanimous MVP, 73-9, 50-40-90; lost the Finals to LeBron's 99
     # Six more 99s, each the only one of its season (the locker's Galaxy jerseys come in eights):
     ("johnsma02", 1987): 99,  # MVP, Finals MVP, 65-17 champions
-    ("malonmo01", 1983): 99,  # MVP, Finals MVP, "fo', fo', fo'" champions
+    ("russebi01", 1965): 99,  # MVP and champion, before there was a Finals MVP (as Wilt 1967)
+    ("malonmo01", 1983): 98,  # MVP, Finals MVP, "fo', fo', fo'" champions; the 99s are all-time peaks
     ("ervinju01", 1976): 99,  # ABA MVP, Finals MVP, the last ABA title
     ("bryanko01", 2009): 99,  # champion and Finals MVP
     ("gilgesh01", 2025): 99,  # MVP, Finals MVP, scoring title
