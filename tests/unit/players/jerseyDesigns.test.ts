@@ -58,11 +58,17 @@ test("a jersey in a new color leaves the team's cosmetics in the team's colors",
 
 // ── Sad path ──────────────────────────────────────────────────────────────────
 
-test("an older team has no design and keeps the thin side lines", () => {
+test("an older team outside the locker has no design and keeps the thin side lines", () => {
+  const royals = jerseyColors(["Nationals"]);
+  assert.equal(royals.detail, undefined);
+  assert.deepEqual(jerseyArt(royals.detail), { shapes: [], sideLines: true });
+  assert.deepEqual(teamPalette("Nationals"), royals);
+});
+
+test("the locker's teams outside the thirty wear a design of their own, without changing their team cosmetics", () => {
   const sonics = jerseyColors(["SuperSonics"]);
-  assert.equal(sonics.detail, undefined);
-  assert.deepEqual(jerseyArt(sonics.detail), { shapes: [], sideLines: true });
-  assert.deepEqual(teamPalette("SuperSonics"), sonics);
+  assert.deepEqual(sonics.detail, { kind: "shoulders", color: "#FFC200" });
+  assert.equal(teamPalette("SuperSonics").detail, undefined, "name colors and banners still use the plain team look");
 });
 
 // ── Invalid input ─────────────────────────────────────────────────────────────

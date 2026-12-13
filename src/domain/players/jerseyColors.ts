@@ -1,5 +1,6 @@
 import type { JerseyDetail } from "./jerseyDesigns";
 import { colorsForPlayer, type TeamColors } from "./teamColors";
+import { OTHER_TEAM_JERSEYS, TEAM_COLORWAYS } from "./jerseyColorways";
 
 // Jersey colors and shape, shared by the in-game jerseys and the share cards.
 
@@ -219,12 +220,18 @@ function ruleLook(colors: TeamColors): JerseyLook {
   return { body: bodyColor(colors), trim, number: trim, inner };
 }
 
-/** A player's jersey: colors and detail. teams[0] is the jersey team (see Player.teams). */
-export function jerseyColors(teams: string[] | undefined, name?: string): JerseyLook {
+/**
+ * A player's jersey: colors and detail. teams[0] is the jersey team (see Player.teams). With a colorway
+ * (src/domain/players/jerseyColorways.ts: "white", "black"...), that colorway of the team's jersey instead; an
+ * unknown colorway is the usual jersey.
+ */
+export function jerseyColors(teams: string[] | undefined, name?: string, colorway?: string): JerseyLook {
   void name;
   // "SuperSonics/Thunder" style entries use the first name, like colorsForTeam.
   const team = teamOf(teams);
   const base = (team && TEAM_LOOKS[team]) || ruleLook(colorsForPlayer(teams));
-  const design = team ? JERSEY_DESIGNS[team] : undefined;
-  return design ? { ...base, ...design } : base;
+  const design = team ? (JERSEY_DESIGNS[team] ?? OTHER_TEAM_JERSEYS[team]) : undefined;
+  const look = design ? { ...base, ...design } : base;
+  const way = colorway && team ? TEAM_COLORWAYS[team]?.find((c) => c.id === colorway) : undefined;
+  return way ? { ...look, ...way.look } : look;
 }

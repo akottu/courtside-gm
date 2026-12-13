@@ -38,15 +38,15 @@ test("a team with a hand-picked look wears it: the Pistons in blue, though their
 });
 
 test("a team without a hand-picked look wears its main color, with its second color as trim and number when that reads", () => {
-  // Colonels: green with gold, which stands out on green.
-  const { primary, secondary } = TEAM_COLORS.Colonels;
-  assert.deepEqual(jerseyColors(["Colonels"]), { body: primary, trim: secondary, number: secondary, inner: "#FFFFFF" });
+  // Spirits: red with gold, which stands out on red.
+  const { primary, secondary } = TEAM_COLORS.Spirits;
+  assert.deepEqual(jerseyColors(["Spirits"]), { body: primary, trim: secondary, number: secondary, inner: "#FFFFFF" });
 });
 
 test("a second color that would vanish on the dark card (black) becomes inner piping, with white trim and number", () => {
-  const { primary, secondary } = TEAM_COLORS.Pipers;
+  const { primary, secondary } = TEAM_COLORS.Blackhawks;
   assert.equal(secondary, "#000000");
-  assert.deepEqual(jerseyColors(["Pipers"]), { body: primary, trim: "#FFFFFF", number: "#FFFFFF", inner: secondary });
+  assert.deepEqual(jerseyColors(["Blackhawks"]), { body: primary, trim: "#FFFFFF", number: "#FFFFFF", inner: secondary });
 });
 
 test("a very dark main color is lifted off the card's near-black", () => {

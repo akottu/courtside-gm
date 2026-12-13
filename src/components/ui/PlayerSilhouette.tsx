@@ -34,6 +34,8 @@ interface PlayerSilhouetteProps {
   foil?: JerseyFoil;
   /** Tier V: sparkles of the sheen's color twinkle in and out. */
   sparkles?: boolean;
+  /** One of the team's other colorways ("white"), or the usual jersey (src/domain/players/jerseyColorways.ts). */
+  colorway?: string;
 }
 
 /** The light that sweeps across a jersey: silver, gold, icy, or a prism's rainbow. */
@@ -96,14 +98,15 @@ export default function PlayerSilhouette({
   className = "",
   foil,
   sparkles,
+  colorway,
 }: PlayerSilhouetteProps) {
-  const { body, trim, number: numberColor, inner, detail, numberOutline } = jerseyColors(teams, name);
+  const { body, trim, number: numberColor, inner, detail, numberOutline } = jerseyColors(teams, name, colorway);
   const art = jerseyArt(detail);
   const label = number === undefined ? "" : String(number);
   const team = (teams?.[0] ?? "").replace(/[^A-Za-z0-9]/g, "");
   // Ids for the clips and gradients: the same jersey always draws the same defs.
-  const foilId = foil && `foil-${foil}-${label}-${team}`;
-  const artId = (art.shapes.length > 0 || art.fade) && `jersey-${team}`;
+  const foilId = foil && `foil-${foil}-${label}-${team}${colorway ? `-${colorway}` : ""}`;
+  const artId = (art.shapes.length > 0 || art.fade) && `jersey-${team}${colorway ? `-${colorway}` : ""}`;
 
   return (
     <div className={`relative shrink-0 overflow-hidden rounded-full border border-white/10 bg-background ${className}`}>
