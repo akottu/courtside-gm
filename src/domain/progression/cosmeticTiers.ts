@@ -95,15 +95,19 @@ export function tierEffects<E extends string>(ladder: readonly E[], base: readon
 
 /**
  * What a court shows at a tier. A court with a story (the Premium ones): spotlights from II, then its story an act
- * at a time, III to V (one, two, then all three acts). Any other court: the slot's ladder (COURT_EFFECTS).
+ * at a time, III to V (one, two, then all three acts). Any other court climbs COURT_LADDER, keeping each tier's
+ * effects on the way up. Either way it keeps what it does at tier I.
  */
 export function courtTierShow(
   hasStory: boolean,
   base: readonly CourtEffect[],
   tier: Tier,
 ): { effects: Set<CourtEffect>; acts: 0 | 1 | 2 | 3 } {
-  if (!hasStory) return { effects: tierEffects(COURT_EFFECTS, base, tier), acts: 0 };
   const effects = new Set(base);
+  if (!hasStory) {
+    for (const t of [2, 3, 4, 5] as const) if (t <= tier) COURT_LADDER[t].forEach((e) => effects.add(e));
+    return { effects, acts: 0 };
+  }
   if (tier >= 2) effects.add("spotlight");
   return { effects, acts: tier <= 2 ? 0 : ((tier - 2) as 1 | 2 | 3) };
 }
@@ -118,8 +122,21 @@ export function courtTierShow(
  */
 export const RING_EFFECTS = ["spin", "glow", "glints", "halo"] as const;
 export const NAME_EFFECTS = ["flow", "glow", "glints", "shine"] as const;
-export const COURT_EFFECTS = ["shimmer", "glow", "pulse", "glints", "spotlight"] as const;
-export type CourtEffect = (typeof COURT_EFFECTS)[number];
+/**
+ * A court's effects. Tier I looks some Premium courts have: "shimmer" (a polished floor with a light sweeping
+ * across) and "glow" (glowing lines). The rest are what tiers add (COURT_LADDER): "mirror" (the floor reflects the
+ * lane, under a gloss), "cityGlow" (the city's name on the apron glows), "led" (lights running along the lines),
+ * "pulse" (the center mark pulses, sending a shimmer across the floor each time), "spotlight", "confetti" (bursts of
+ * it in the court's colors).
+ */
+export type CourtEffect = "shimmer" | "glow" | "mirror" | "cityGlow" | "led" | "pulse" | "spotlight" | "confetti";
+/** What each tier adds to a court without a story, on top of the tiers below it. */
+export const COURT_LADDER: Record<UpperTier, readonly CourtEffect[]> = {
+  2: ["mirror", "cityGlow"],
+  3: ["led"],
+  4: ["pulse"],
+  5: ["spotlight", "confetti"],
+};
 export const HEADER_EFFECTS = ["move", "sweep", "glow", "glints", "spotlight"] as const;
 /**
  * A jersey's sheen at each tier past I: II silver, III gold, then from IV its group's own (a Platinum jersey's
@@ -144,7 +161,7 @@ export const TIER_BLURBS: Record<Slot, Record<UpperTier, string>> = {
   jersey: { 2: "silver sheen", 3: "gold sheen", 4: "diamond sheen", 5: "prism" },
   color: { 2: "flows", 3: "flows and glows", 4: "adds glints", 5: "shines and pulses" },
   ring: { 2: "spins", 3: "spins faster and glows", 4: "adds glints", 5: "a comet circles it" },
-  court: { 2: "comes alive", 3: "lines glow", 4: "pulses with light", 5: "adds spotlights" },
+  court: { 2: "mirror shine, the city glows", 3: "LED lines", 4: "center pulse", 5: "spotlights and confetti" },
   header: { 2: "moves", 3: "adds a light sweep", 4: "glows", 5: "adds spotlights" },
 };
 

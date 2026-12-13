@@ -1,8 +1,9 @@
 import type { CSSProperties } from "react";
 import type { CenterShape, Court, Floor, PaintStyle } from "@/domain/progression/premiumCosmetics";
 import { courtTierShow, type Tier } from "@/domain/progression/cosmeticTiers";
-import HeatCheckStory from "./courtStories/HeatCheckStory";
-import Glints from "./Glints";
+import { STORIES } from "./courtStories/stories";
+import CourtConfetti from "./CourtConfetti";
+import CourtTierFx from "./CourtTierFx";
 import Spotlights from "./Spotlights";
 
 /**
@@ -191,16 +192,19 @@ export default function CourtLines({
 }: {
   court: Court;
   fit?: "width" | "height";
-  /** The court's tier: II to IV add a light sweep, glowing lines, then a pulse of light (glints for a court that
-   *  already does one); V spotlights crossing the floor. A court with a story: spotlights from II, then its story
-   *  an act at a time (courtTierShow). */
+  /** The court's tier: II a mirror shine and the city's name glowing, III LED lines, IV the center mark pulsing,
+   *  V spotlights and confetti (COURT_LADDER). A court with a story: spotlights from II, then its story an act at a
+   *  time (courtTierShow). */
   tier?: Tier;
 }) {
   const line = court.lines;
   // Dark lines glow in a light color (a dark glow is a smudge): the trim if it's light, else white.
   const glowInk = light(line) ? line : light(court.trim) ? court.trim : W;
   const base = [...(court.shimmer ? (["shimmer"] as const) : []), ...(court.glow ? (["glow"] as const) : [])];
-  const { effects, acts } = courtTierShow(!!court.story, base, tier);
+  const Story = court.story && STORIES[court.story];
+  const { effects, acts } = courtTierShow(!!Story, base, tier);
+  // The court's lights (LED lines, the center's pulse): its first light color of trim, lane and lines, else white.
+  const accent = [court.trim, court.paint, line].find((c) => /^#[0-9a-f]{6}$/i.test(c) && light(c)) ?? W;
   const lit = effects.has("glow");
   const glow = lit ? `0 0 6px ${glowInk}, 0 0 2px ${glowInk}` : undefined;
   const lineStyle: CSSProperties = { borderColor: line, boxShadow: glow };
@@ -216,8 +220,14 @@ export default function CourtLines({
     >
       {apron && (
         <span
-          className="absolute inset-x-0 top-0 truncate text-center text-3xs font-black uppercase tracking-[0.3em]"
-          style={{ color: apronInk(apron.color, court.trim, line), lineHeight: "14px" }}
+          className={`absolute inset-x-0 top-0 truncate text-center text-3xs font-black uppercase tracking-[0.3em] ${effects.has("cityGlow") ? "court-city-glow" : ""}`}
+          style={
+            {
+              color: apronInk(apron.color, court.trim, line),
+              lineHeight: "14px",
+              "--court-glow": apronInk(apron.color, court.trim, line),
+            } as CSSProperties
+          }
         >
           {apron.text}
         </span>
@@ -310,10 +320,8 @@ export default function CourtLines({
               </>
             )}
           </div>
+          <CourtTierFx effects={effects} paint={court.paint} accent={accent} three={THREE} />
         </div>
-        {effects.has("pulse") && (
-          <div className="cosmetic-pulse-in absolute inset-0" style={{ ["--cosmetic-glow" as string]: glowInk }} />
-        )}
         {effects.has("shimmer") && (
           <div className="absolute inset-0 overflow-hidden">
             {/* A polished floor: a still gloss, and a light sweeping across it. */}
@@ -327,15 +335,21 @@ export default function CourtLines({
             <div className="cosmetic-sweep absolute inset-y-0 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/25 to-transparent" />
           </div>
         )}
-        {effects.has("glints") && <Glints size={10} />}
         {effects.has("spotlight") && <Spotlights />}
-        {court.story === "heat-check" && acts > 0 && <HeatCheckStory acts={acts as 1 | 2 | 3} />}
+        {effects.has("confetti") && <CourtConfetti colors={confettiColors(court, accent)} />}
+        {Story && acts > 0 && <Story acts={acts as 1 | 2 | 3} />}
       </div>
     </div>
   );
 }
 
 const W = "#FFFFFF";
+
+/** Confetti in the court's own colors, each once, with white. */
+function confettiColors(court: Court, accent: string): string[] {
+  const colors = [court.paint, accent, court.trim, court.center, court.apron?.color, W];
+  return Array.from(new Set(colors.filter((c): c is string => !!c && /^#[0-9a-f]{6}$/i.test(c))));
+}
 const RIM = "#F97316";
 
 /** The backboard's color: the lines if they show on the lane, else the trim, else white. */

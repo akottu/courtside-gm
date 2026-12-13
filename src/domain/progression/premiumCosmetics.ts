@@ -113,8 +113,20 @@ export interface Court {
   story?: CourtStory;
 }
 
-/** The Premium courts with a story so far. */
-export type CourtStory = "heat-check";
+/** The Premium courts' stories, each named for its court. */
+export type CourtStory =
+  | "ring-season"
+  | "usa"
+  | "theme-park"
+  | "rucker"
+  | "heat-check"
+  | "all-star"
+  | "gold"
+  | "midnight"
+  | "hall-of-fame"
+  | "finals"
+  | "blacktop"
+  | "marble";
 
 const W = "#FFFFFF";
 
@@ -510,6 +522,7 @@ export const COURTS: Record<string, Court> = {
     center: "#D4A017",
     centerShape: "double",
     apron: { color: "#2E1065", text: "CHAMPIONS" },
+    story: "ring-season",
   },
   usa: {
     label: "Team USA",
@@ -525,6 +538,7 @@ export const COURTS: Record<string, Court> = {
       text: "USA",
       pattern: "radial-gradient(rgba(255,255,255,.55) 0.8px,transparent 1.3px) 50% 2px/9px 9px",
     },
+    story: "usa",
   },
   "theme-park": {
     label: "Theme Park",
@@ -536,6 +550,7 @@ export const COURTS: Record<string, Court> = {
     center: "#0EA5E9",
     centerShape: "sunburst",
     apron: { color: "#0EA5E9", text: "THEME PARK" },
+    story: "theme-park",
   },
   rucker: {
     label: "Rucker Park",
@@ -547,6 +562,7 @@ export const COURTS: Record<string, Court> = {
     center: "#15803D",
     centerShape: "circle",
     apron: { color: "#14532D", text: "HARLEM" },
+    story: "rucker",
   },
   "heat-check": {
     label: "Heat Check",
@@ -572,6 +588,7 @@ export const COURTS: Record<string, Court> = {
     centerShape: "star",
     apron: { color: "#0B1026", text: "ALL-STAR" },
     glow: true,
+    story: "all-star",
   },
   gold: {
     label: "Gold Rush",
@@ -584,6 +601,7 @@ export const COURTS: Record<string, Court> = {
     centerShape: "crown",
     apron: { color: "#1C1917", text: "GOLD RUSH" },
     shimmer: true,
+    story: "gold",
   },
   midnight: {
     label: "Midnight",
@@ -595,6 +613,7 @@ export const COURTS: Record<string, Court> = {
     center: "#1E1B4B",
     centerShape: "diamond",
     apron: { color: "#05050F", text: "MIDNIGHT" },
+    story: "midnight",
   },
   "hall-of-fame": {
     label: "Hall of Fame",
@@ -606,6 +625,7 @@ export const COURTS: Record<string, Court> = {
     center: "#14532D",
     centerShape: "crown",
     apron: { color: "#052E16", text: "HALL OF FAME" },
+    story: "hall-of-fame",
   },
   finals: {
     label: "The Finals",
@@ -618,6 +638,7 @@ export const COURTS: Record<string, Court> = {
     centerShape: "sunburst",
     apron: { color: "#0B1B3F", text: "THE FINALS" },
     shimmer: true,
+    story: "finals",
   },
   blacktop: {
     label: "Blacktop",
@@ -629,6 +650,7 @@ export const COURTS: Record<string, Court> = {
     center: "#F97316",
     centerShape: "ball",
     apron: { color: "#18181B", text: "BLACKTOP" },
+    story: "blacktop",
   },
   marble: {
     label: "Marble",
@@ -642,6 +664,7 @@ export const COURTS: Record<string, Court> = {
     apron: { color: "#0B0B0B", text: "MARBLE" },
     shimmer: true,
     glow: true,
+    story: "marble",
   },
   // The Colors courts: a maple gym with the lane, center and band in one color (solid) or two shades of one
   // (gradient).
