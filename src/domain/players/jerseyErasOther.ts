@@ -478,24 +478,6 @@ export const OTHER_TEAM_KITS: Record<string, TeamKits> = {
       k("Gold", GOLD, "#990000", W, "#990000", plain, W),
     ),
   ),
-  // Chicago, in the city flag's colors: sky blue bars and red stars.
-  Chicago: team(
-    era(
-      "Chicago",
-      k("White", W, "#41B6E6", "#E4002B", "#E4002B", stars("#41B6E6", "#E4002B"), "#41B6E6"),
-      k("Sky Blue", "#41B6E6", W, "#E4002B", W, stars(W, "#E4002B"), "#E4002B"),
-      k("Red", "#E4002B", "#41B6E6", W, W, stars("#41B6E6", W), "#41B6E6"),
-    ),
-  ),
-  // Louisville Cardinals: red, black and white.
-  Louisville: team(
-    era(
-      "Cardinals",
-      k("Red", "#AD0000", K, W, W, stripes(K, W), K),
-      k("White", W, "#AD0000", K, "#AD0000", stripes(K, "#AD0000"), K),
-      k("Black", "#1A1A1A", "#AD0000", W, W, stripes("#AD0000", W), "#AD0000"),
-    ),
-  ),
   // Miami Floridians: orange and blue (1968-70); then The Floridians in black, magenta and hot orange, the
   // stripes running up one side and no name on the front (1970-72).
   Floridians: team(

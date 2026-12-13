@@ -65,7 +65,7 @@
     "rings": 0
   },
   {
-    "entryId": "quavo-hawks-rappers",
+    "entryId": "quavo-celebrity-rappers",
     "playerId": 90105,
     "name": "Quavo",
     "number": 11,
@@ -73,9 +73,9 @@
       "SG"
     ],
     "era": "2020s",
-    "team": "Hawks",
+    "team": "Celebrity",
     "teams": [
-      "Hawks"
+      "Celebrity"
     ],
     "rating": 45,
     "accolades": [
@@ -186,7 +186,7 @@
     "rings": 0
   },
   {
-    "entryId": "chance-the-rapper-chicago-rappers",
+    "entryId": "chance-the-rapper-celebrity-rappers",
     "playerId": 90110,
     "name": "Chance the Rapper",
     "number": 3,
@@ -195,9 +195,9 @@
       "SG"
     ],
     "era": "2020s",
-    "team": "Chicago",
+    "team": "Celebrity",
     "teams": [
-      "Chicago"
+      "Celebrity"
     ],
     "rating": 38,
     "accolades": [
@@ -207,7 +207,7 @@
     "rings": 0
   },
   {
-    "entryId": "jack-harlow-louisville-rappers",
+    "entryId": "jack-harlow-celebrity-rappers",
     "playerId": 90106,
     "name": "Jack Harlow",
     "number": 5,
@@ -215,9 +215,9 @@
       "SF"
     ],
     "era": "2020s",
-    "team": "Louisville",
+    "team": "Celebrity",
     "teams": [
-      "Louisville"
+      "Celebrity"
     ],
     "rating": 38,
     "accolades": [
@@ -327,7 +327,7 @@
     "rings": 0
   },
   {
-    "entryId": "drake-raptors-rappers",
+    "entryId": "drake-celebrity-rappers",
     "playerId": 90104,
     "name": "Drake",
     "number": 6,
@@ -335,9 +335,9 @@
       "PG"
     ],
     "era": "2010s",
-    "team": "Raptors",
+    "team": "Celebrity",
     "teams": [
-      "Raptors"
+      "Celebrity"
     ],
     "rating": 36,
     "accolades": [
