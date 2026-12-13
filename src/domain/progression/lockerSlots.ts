@@ -1,7 +1,7 @@
 import { isLockerJerseyKey, jerseyAvatarPlayer, jerseyKey } from "@/domain/players/jerseyAvatar";
 import { JERSEYS } from "@/domain/players/jerseyIndex.generated";
 import { COINS } from "./coins";
-import { NAME_COLORS, RINGS, type ProfileStyle } from "./cosmetics";
+import { COLOR_FAMILIES, FAMILY_OF, NAME_COLORS, RINGS, type ProfileStyle } from "./cosmetics";
 import { cosmeticTeamIndex, isCosmeticTeam } from "./franchises";
 import { COURTS, HEADERS, isPremiumItem, PREMIUM_ITEMS } from "./premiumCosmetics";
 import { parseTierItem, SLOTS, tierPrice, type Slot, type Tier, type UpperTier } from "./cosmeticTiers";
@@ -191,7 +191,8 @@ export const unlockHint = (description: string): string =>
 
 /**
  * A locker category's items in the order the locker shows them, as grids: the defaults in the kits' order;
- * Colors as two grids, solids then gradients; the teams A to Z (the Vancouver Grizzlies beside the
+ * Colors as a grid per color family for names and rings (red to pink, then the neutrals; each its solid, then its
+ * gradients), and for courts and banners two grids, solids then gradients; the teams A to Z (the Vancouver Grizzlies beside the
  * Grizzlies); Premium easiest to earn first (PREMIUM_ITEMS).
  */
 export function lockerItems(slot: Exclude<Slot, "jersey">, category: LockerCategory): string[][] {
@@ -200,6 +201,21 @@ export function lockerItems(slot: Exclude<Slot, "jersey">, category: LockerCateg
   const table = { color: NAME_COLORS, ring: RINGS, court: COURTS, header: HEADERS }[slot];
   const ids = Object.keys(table).filter((id) => itemCategory(slot, id) === category);
   if (category === "teams") return [ids.sort((a, b) => cosmeticTeamIndex(a) - cosmeticTeamIndex(b))];
+  const solidFirst = (group: string[]) => [
+    ...group.filter((id) => !isGradientItem(slot, id)),
+    ...group.filter((id) => isGradientItem(slot, id)),
+  ];
+  // Names and rings: a row per color family, its solid first, then its gradients.
+  if (slot === "color" || slot === "ring") {
+    const families = FAMILY_OF[slot];
+    // Within a family, in the order FAMILY_OF lists them (light to dark, plain to flashy).
+    const order = Object.keys(families);
+    const byOrder = (a: string, b: string) => order.indexOf(a) - order.indexOf(b);
+    return [
+      ...COLOR_FAMILIES.map((f) => solidFirst(ids.filter((id) => families[id] === f).sort(byOrder))),
+      ids.filter((id) => !families[id]),
+    ].filter((g) => g.length > 0);
+  }
   const solids = ids.filter((id) => !isGradientItem(slot, id));
   const gradients = ids.filter((id) => isGradientItem(slot, id));
   return [solids, gradients].filter((g) => g.length > 0);

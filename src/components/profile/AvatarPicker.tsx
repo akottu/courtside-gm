@@ -2,14 +2,21 @@
 
 import { postAsUser } from "@/data/getAccessToken";
 import Icon from "@/components/ui/Icon";
-import { useMemo, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 import Avatar from "@/components/ui/Avatar";
 import PlayerSilhouette from "@/components/ui/PlayerSilhouette";
 import { ACHIEVEMENTS } from "@/domain/progression/achievements";
 import { useAchievements } from "@/hooks/AchievementsContext";
 import { useAuth } from "@/hooks/AuthContext";
 import { useCoins } from "@/hooks/useCoins";
-import { buildStyle, nameStyle, NAME_COLORS, RINGS, type ProfileStyle } from "@/domain/progression/cosmetics";
+import {
+  buildStyle,
+  FAMILY_OF,
+  nameStyle,
+  NAME_COLORS,
+  RINGS,
+  type ProfileStyle,
+} from "@/domain/progression/cosmetics";
 import { JERSEY_MIN_RATING } from "@/domain/players/jerseyCatalog";
 import {
   CATEGORY_LABELS,
@@ -172,7 +179,13 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
   const preview = (patch: Partial<ProfileStyle>) => buildStyle({ ...style, ...patch });
   // Each category's items as the locker shows them (Colors: the solids, then the gradients on rows of their own).
   const labelOf = (table: Record<string, { label: string }>, id: string) => table[id]?.label ?? id;
-  const colorGroups = tab === "color" ? lockerItems("color", category) : [];
+  // Name colors come two to a family (its solid, then its gradient), so the families run on together: two to a row.
+  const colorGroups =
+    tab !== "color"
+      ? []
+      : category === "colors"
+        ? [lockerItems("color", category).flat()]
+        : lockerItems("color", category);
   const ringGroups = tab === "ring" ? lockerItems("ring", category) : [];
   const titles = ACHIEVEMENTS.filter((a) => unlocked?.has(a.id));
 
@@ -381,46 +394,53 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
         ))}
       {tab === "ring" &&
         ringGroups.map((group, g) => (
-          <div key={g} className="mt-3 grid grid-cols-4 gap-2 sm:grid-cols-8">
-            {group.map((id) => {
-              const free = isKitKey(id);
-              const price = tierOnePrice("ring", id) ?? 0;
-              const purchased = free || isPurchased(`ring:${id}`);
-              // Only Premium is earned first (anything bought before that rule stays theirs).
-              const achievementEarned = purchased || category !== "premium" || rewards.rings.has(id);
-              const owned = achievementEarned && purchased;
-              const canBuy = achievementEarned && !purchased && coins >= price;
-              const state = stateOf(achievementEarned, purchased);
-              const tip = tipFor(`ring:${id}`, owned);
-              return (
-                <button
-                  key={id}
-                  title={tip}
-                  className={tile(style.ring === id, state)}
-                  disabled={saving || buying || (state === "earned" && !canBuy)}
-                  onClick={() => {
-                    if (state === "locked") reveal(`ring:${id}`);
-                    else if (owned) void wear({ ring: id, ringTier: bestTier("ring", id, purchasedCosmetics) });
-                    else if (canBuy) void buyAndWear(`ring:${id}`, { ring: id, ringTier: undefined });
-                  }}
-                >
-                  <Avatar name={displayName} url={preview({ ring: id, ringTier: undefined })} size={44} />
-                  <span className="w-full truncate text-center text-3xs text-neutral-500">{labelOf(RINGS, id)}</span>
-                  {state !== "owned" && (
-                    <TileOverlay
-                      state={state}
-                      price={price}
-                      affordable={canBuy}
-                      hint={hintFor(`ring:${id}`)}
-                      revealed={revealed === `ring:${id}`}
-                      small
-                    />
-                  )}
-                </button>
-              );
-            })}
-            <Hooks count={emptyHooks("ring", group.length)} />
-          </div>
+          <Fragment key={g}>
+            {category === "colors" && FAMILY_OF.ring[group[0]] && (
+              <p className="-mb-1 mt-4 text-3xs font-semibold uppercase tracking-widest text-neutral-500">
+                {FAMILY_OF.ring[group[0]]}
+              </p>
+            )}
+            <div className="mt-3 grid grid-cols-4 gap-2 sm:grid-cols-8">
+              {group.map((id) => {
+                const free = isKitKey(id);
+                const price = tierOnePrice("ring", id) ?? 0;
+                const purchased = free || isPurchased(`ring:${id}`);
+                // Only Premium is earned first (anything bought before that rule stays theirs).
+                const achievementEarned = purchased || category !== "premium" || rewards.rings.has(id);
+                const owned = achievementEarned && purchased;
+                const canBuy = achievementEarned && !purchased && coins >= price;
+                const state = stateOf(achievementEarned, purchased);
+                const tip = tipFor(`ring:${id}`, owned);
+                return (
+                  <button
+                    key={id}
+                    title={tip}
+                    className={tile(style.ring === id, state)}
+                    disabled={saving || buying || (state === "earned" && !canBuy)}
+                    onClick={() => {
+                      if (state === "locked") reveal(`ring:${id}`);
+                      else if (owned) void wear({ ring: id, ringTier: bestTier("ring", id, purchasedCosmetics) });
+                      else if (canBuy) void buyAndWear(`ring:${id}`, { ring: id, ringTier: undefined });
+                    }}
+                  >
+                    <Avatar name={displayName} url={preview({ ring: id, ringTier: undefined })} size={44} />
+                    <span className="w-full truncate text-center text-3xs text-neutral-500">{labelOf(RINGS, id)}</span>
+                    {state !== "owned" && (
+                      <TileOverlay
+                        state={state}
+                        price={price}
+                        affordable={canBuy}
+                        hint={hintFor(`ring:${id}`)}
+                        revealed={revealed === `ring:${id}`}
+                        small
+                      />
+                    )}
+                  </button>
+                );
+              })}
+              <Hooks count={emptyHooks("ring", group.length)} />
+            </div>
+          </Fragment>
         ))}
 
       {tab === "court" && (

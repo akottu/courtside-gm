@@ -191,15 +191,6 @@ test("jerseys split by their best season: Galaxy 99, Diamond 95 to 98, Platinum 
   );
 });
 
-test("in Colors the solids and the gradients each fill whole rows (names in 2s and 4s, rings in 4s and 8s)", () => {
-  const count = (slot: "color" | "ring", table: Record<string, unknown>, gradient: boolean) =>
-    Object.keys(table).filter((k) => itemCategory(slot, k) === "colors" && isGradientItem(slot, k) === gradient).length;
-  for (const gradient of [false, true]) {
-    assert.equal(count("color", NAME_COLORS, gradient) % 4, 0, `names, gradient ${gradient}`);
-    assert.equal(count("ring", RINGS, gradient) % 8, 0, `rings, gradient ${gradient}`);
-  }
-});
-
 test("the special courts are all Premium now (there's no Special tab); a default court has a blank band", () => {
   assert.deepEqual(
     [itemCategory("court", "all-star"), itemCategory("court", "rucker"), itemCategory("court", "gold")],
@@ -238,11 +229,22 @@ test("an empty description gives an empty hint", () => {
 
 // ── The locker's grids (lockerItems) ─────────────────────────────────
 
-test("Colors comes as two grids, every solid then every gradient; Premium is one grid, easiest to earn first", () => {
-  const [solids, gradients] = lockerItems("ring", "colors");
+test("names and rings in Colors come a grid per color family, red first, each its solid then its gradients", () => {
+  const rings = lockerItems("ring", "colors");
+  assert.deepEqual(rings[0].slice(0, 2), ["solid-red", "ruby"]);
+  assert.ok(rings[0].slice(1).every((id) => isGradientItem("ring", id)));
+  assert.deepEqual(lockerItems("color", "colors")[0], ["HOTRED", "BLAZE"]);
+  assert.deepEqual(
+    lockerItems("color", "colors").map((g) => g[0]),
+    ["HOTRED", "TANGERINE", "LEMON", "TOXIC", "SPLASH", "SKY", "VIOLET", "DEVOTION"],
+  );
+});
+
+test("courts' and banners' Colors come as two grids, every solid then every gradient; Premium is one grid, easiest to earn first", () => {
+  const [solids, gradients] = lockerItems("court", "colors");
   assert.ok(solids.length > 0 && gradients.length > 0);
-  assert.ok(solids.every((id) => !isGradientItem("ring", id)) && gradients.every((id) => isGradientItem("ring", id)));
-  assert.ok(solids.includes("solid-red") && gradients.includes("cobalt"));
+  assert.ok(solids.every((id) => !isGradientItem("court", id)) && gradients.every((id) => isGradientItem("court", id)));
+  assert.ok(solids.includes("court-red") && gradients.includes("court-ocean"));
   assert.deepEqual(lockerItems("court", "premium"), [[...PREMIUM_ITEMS.court]]);
   assert.equal(lockerItems("court", "premium")[0].at(-1), "marble", "the hardest to earn is last");
 });

@@ -218,14 +218,14 @@ export const NAME_COLORS: Record<string, NameColor> = {
     gradient: true,
   },
   DEVOTION: { label: "Devotion Pink", css: "#F472B6" },
-  FROST: { label: "Frost Blue", css: "linear-gradient(90deg,#7DD3FC,#E0F2FE,#38BDF8)", gradient: true },
+  FROST: { label: "Frost", css: "linear-gradient(90deg,#40E0D0,#E0FFFC,#14B8A6)", gradient: true },
   TOXIC: { label: "Toxic Green", css: "#4ADE80" },
-  MINT: { label: "Mint Fresh", css: "linear-gradient(90deg,#6EE7B7,#ECFDF5,#34D399)", gradient: true },
+  MINT: { label: "Mint Fresh", css: "linear-gradient(90deg,#4ADE80,#DCFCE7,#16A34A)", gradient: true },
   SKY: { label: "Sky Blue", css: "#38BDF8" },
   LEMON: { label: "Lemonade", css: "#FDE047" },
   HOTRED: { label: "Hot Hand", css: "#EF4444" },
   TANGERINE: { label: "Tangerine", css: "#FB923C" },
-  SPLASH: { label: "Splash Teal", css: "#2DD4BF" },
+  SPLASH: { label: "Splash Turquoise", css: "#40E0D0" },
   VIOLET: { label: "Purple Reign", css: "#A78BFA" },
   ROYAL: { label: "Royal Purple", css: "linear-gradient(90deg,#A855F7,#E9D5FF,#7C3AED)", gradient: true },
   MIDNIGHT: { label: "Midnight", css: "linear-gradient(90deg,#1E3A5F,#60A5FA,#1E3A5F)", gradient: true },
@@ -237,7 +237,7 @@ export const NAME_COLORS: Record<string, NameColor> = {
     css: "linear-gradient(90deg,#F5D06F,#FFF1B8,#E0A526)",
     gradient: true,
   },
-  CHROME: { label: "Chrome", css: "linear-gradient(90deg,#A1A1AA,#FAFAFA,#D4D4D8)", gradient: true },
+  SUNBURST: { label: "Sunburst", css: "linear-gradient(90deg,#FDE047,#FEFCE8,#EAB308)", gradient: true },
   PRISM: {
     label: "Prism",
     css: "linear-gradient(90deg,#F87171,#FBBF24,#34D399,#60A5FA,#C084FC)",
@@ -373,6 +373,59 @@ function teamRing(id: string): string {
   return `conic-gradient(${body},${body} 30%,${trim} 30%,${trim} 55%,${third} 55%,${third} 70%,${body} 70%)`;
 }
 
+/** The color families the locker's Colors tab is grouped by, in order: each row a solid and its gradients. */
+export const COLOR_FAMILIES = [
+  "red",
+  "orange",
+  "yellow",
+  "green",
+  "turquoise",
+  "blue",
+  "purple",
+  "pink",
+  "neutral",
+] as const;
+export type ColorFamily = (typeof COLOR_FAMILIES)[number];
+
+/** Each Colors name color's and ring's family (teams and Premium have none). */
+export const FAMILY_OF: Record<"color" | "ring", Record<string, ColorFamily>> = {
+  color: {
+    HOTRED: "red",
+    BLAZE: "red",
+    TANGERINE: "orange",
+    COMEBACK: "orange",
+    LEMON: "yellow",
+    SUNBURST: "yellow",
+    TOXIC: "green",
+    MINT: "green",
+    SPLASH: "turquoise",
+    FROST: "turquoise",
+    SKY: "blue",
+    MIDNIGHT: "blue",
+    VIOLET: "purple",
+    ROYAL: "purple",
+    DEVOTION: "pink",
+    ROSE: "pink",
+  },
+  ring: {
+    ...Object.fromEntries(
+      (
+        [
+          ["red", ["solid-red", "ruby", "cherry", "crimson", "blood_moon", "garnet"]],
+          ["orange", ["solid-orange", "tangerine", "amber", "copper", "bronze"]],
+          ["yellow", ["solid-yellow", "canary", "gold", "honey", "titan"]],
+          ["green", ["solid-green", "mint", "emerald", "jade", "toxic", "venom"]],
+          ["turquoise", ["solid-turquoise", "seafoam", "lagoon", "tidal"]],
+          ["blue", ["solid-blue", "ice", "ocean", "sapphire", "cobalt", "black_ice"]],
+          ["purple", ["solid-purple", "lavender", "orchid", "amethyst", "void"]],
+          ["pink", ["solid-pink", "sakura", "coral", "rose_gold"]],
+          ["neutral", ["solid-white", "platinum", "silver", "pewter", "steel", "slate", "storm", "obsidian"]],
+        ] as [ColorFamily, string[]][]
+      ).flatMap(([family, ids]) => ids.map((id) => [id, family])),
+    ),
+  },
+};
+
 export const RINGS: Record<string, Ring> = {
   // --- the practice kits' defaults: a plain matte ring, free, everyone's ---
   ...Object.fromEntries(KITS.map((k) => [kitKey(k.id), { label: k.label, css: k.base }])),
@@ -460,7 +513,8 @@ export const RINGS: Record<string, Ring> = {
   "solid-orange": { label: "Orange", css: "#EA580C" },
   "solid-yellow": { label: "Yellow", css: "#EAB308" },
   "solid-green": { label: "Green", css: "#16A34A" },
-  "solid-teal": { label: "Teal", css: "#0D9488" },
+  "solid-turquoise": { label: "Turquoise", css: "#14B8A6" },
+  "solid-white": { label: "White", css: "#E4E4E7" },
   "solid-blue": { label: "Blue", css: "#2563EB" },
   "solid-purple": { label: "Purple", css: "#7C3AED" },
   "solid-pink": { label: "Pink", css: "#DB2777" },
