@@ -137,7 +137,45 @@ export const COURT_LADDER: Record<UpperTier, readonly CourtEffect[]> = {
   4: ["pulse"],
   5: ["spotlight", "confetti"],
 };
-export const HEADER_EFFECTS = ["move", "sweep", "glow", "glints", "spotlight"] as const;
+/**
+ * A banner's tiers, by kind: each kind has its own decorations, never another's. Solids: II a gloss and a glowing
+ * edge, III LED lights running round the border, IV rings pulsing out, V confetti. Gradients: II a light sweep,
+ * III glitter rising, IV speed lines and chevrons, V lightning crackling along the edges. Teams: II the stripes
+ * sliding left for good and arena lights along the top, III the crowd, IV camera flashes, V spotlights.
+ */
+export type BannerKind = "solid" | "gradient" | "team";
+export type BannerEffect =
+  | "gloss"
+  | "edge"
+  | "led"
+  | "rings"
+  | "confetti"
+  | "sweep"
+  | "glitter"
+  | "streaks"
+  | "lightning"
+  | "slide"
+  | "arena"
+  | "crowd"
+  | "flashes"
+  | "spotlight";
+export const BANNER_LADDERS: Record<BannerKind, Record<UpperTier, readonly BannerEffect[]>> = {
+  solid: { 2: ["gloss", "edge"], 3: ["led"], 4: ["rings"], 5: ["confetti"] },
+  gradient: { 2: ["sweep"], 3: ["glitter"], 4: ["streaks"], 5: ["lightning"] },
+  team: { 2: ["slide", "arena"], 3: ["crowd"], 4: ["flashes"], 5: ["spotlight"] },
+};
+/** What a banner shows at a tier: its kind's ladder up to that tier. */
+export function bannerTierShow(kind: BannerKind, tier: Tier): Set<BannerEffect> {
+  const on = new Set<BannerEffect>();
+  for (const t of [2, 3, 4, 5] as const) if (t <= tier) BANNER_LADDERS[kind][t].forEach((e) => on.add(e));
+  return on;
+}
+/** What each banner tier adds, in a few words, by kind. */
+export const BANNER_BLURBS: Record<BannerKind, Record<UpperTier, string>> = {
+  solid: { 2: "gloss and a glowing edge", 3: "LED lights", 4: "rings pulse out", 5: "confetti" },
+  gradient: { 2: "a light sweep", 3: "glitter", 4: "speed lines", 5: "lightning" },
+  team: { 2: "stripes on the move, arena lights", 3: "the crowd", 4: "camera flashes", 5: "spotlights" },
+};
 /**
  * A jersey's sheen at each tier past I: II silver, III gold, then from IV its group's own (a Platinum jersey's
  * platinum, a Diamond's diamond, a Galaxy's prism); V keeps that sheen and adds sparkles of its color
@@ -162,7 +200,8 @@ export const TIER_BLURBS: Record<Slot, Record<UpperTier, string>> = {
   color: { 2: "flows", 3: "flows and glows", 4: "adds glints", 5: "shines and pulses" },
   ring: { 2: "spins", 3: "spins faster and glows", 4: "adds glints", 5: "a comet circles it" },
   court: { 2: "mirror shine, the city glows", 3: "LED lines", 4: "center pulse", 5: "spotlights and confetti" },
-  header: { 2: "moves", 3: "adds a light sweep", 4: "glows", 5: "adds spotlights" },
+  // Banners differ by kind: BANNER_BLURBS.
+  header: BANNER_BLURBS.gradient,
 };
 
 /** A worn court or header with its tier, as one value ("BOS", "BOS@3") for the parts that draw it. */

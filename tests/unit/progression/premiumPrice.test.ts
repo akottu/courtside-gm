@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import { COINS } from "@/domain/progression/coins";
 import { tierNeeds } from "@/domain/progression/cosmeticTiers";
 import { cosmeticPrice } from "@/domain/progression/lockerSlots";
-import { isPremiumItem, PREMIUM_ITEMS, tierItem } from "@/domain/progression/premiumCosmetics";
+import { bannerKind, isPremiumItem, PREMIUM_ITEMS, tierItem } from "@/domain/progression/premiumCosmetics";
 
 const { solid, gradient, team } = COINS.SHOP_PRICES;
 const prices = (slot: "color" | "ring" | "court" | "header", key: string) =>
@@ -20,7 +20,7 @@ test("a solid color costs 500 in every slot, a one-family gradient 1,000, a team
       cosmeticPrice("color:SKY"),
       cosmeticPrice("ring:red-solid"),
       cosmeticPrice("court:court-red"),
-      cosmeticPrice("header:band-navy"),
+      cosmeticPrice("header:band-blue"),
     ],
     [solid, solid, solid, solid],
   );
@@ -29,7 +29,7 @@ test("a solid color costs 500 in every slot, a one-family gradient 1,000, a team
       cosmeticPrice("color:ROYAL"),
       cosmeticPrice("ring:blue-swirl"),
       cosmeticPrice("court:court-ocean"),
-      cosmeticPrice("header:band-royal"),
+      cosmeticPrice("header:band-blue-fade"),
     ],
     [gradient, gradient, gradient, gradient],
   );
@@ -88,7 +88,7 @@ test("a one-family gradient, a team's item, a jersey and a practice kit aren't P
     [
       isPremiumItem("ring", "blue-swirl"),
       isPremiumItem("court", "BOS"),
-      isPremiumItem("header", "band-royal"),
+      isPremiumItem("header", "band-blue-fade"),
       isPremiumItem("jersey", "12"),
       isPremiumItem("header", "kit-fog"),
     ],
@@ -117,4 +117,14 @@ test("unknown items, a tier past V or written @1, and names off the prototype ha
   ])
     assert.equal(cosmeticPrice(id), null, id);
   for (const key of ["constructor", "toString"]) assert.equal(isPremiumItem("court", key), false, key);
+});
+
+test("a banner's kind: a team's, a solid color's, or a gradient's (gradients, kits, Premium, and unknown ids)", () => {
+  assert.deepEqual(["LAL", "band-red", "band-red-orange", "aurora", "nope"].map(bannerKind), [
+    "team",
+    "solid",
+    "gradient",
+    "gradient",
+    "gradient",
+  ]);
 });

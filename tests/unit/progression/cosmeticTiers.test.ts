@@ -9,7 +9,7 @@ import {
   jerseyFoil,
   jerseySparkles,
   slotTiers,
-  HEADER_EFFECTS,
+  bannerTierShow,
   ownedTier,
   parseTierItem,
   RING_EFFECTS,
@@ -58,20 +58,25 @@ test("each tier adds the next effect on the slot's ladder, and V the slot's top 
 });
 
 test("an item that already does something at tier I gets the next thing on the ladder instead, and still the top one at V", () => {
-  // A drifting banner (Aurora) already moves: II adds the sweep, III the glow, IV glints, V spotlights.
-  assert.deepEqual(Array.from(tierEffects(HEADER_EFFECTS, ["move"], 2)).sort(), ["move", "sweep"]);
-  assert.deepEqual(Array.from(tierEffects(HEADER_EFFECTS, ["move"], 4)).sort(), ["glints", "glow", "move", "sweep"]);
-  assert.deepEqual(Array.from(tierEffects(HEADER_EFFECTS, ["move"], 5)).sort(), [
-    "glints",
-    "glow",
-    "move",
-    "spotlight",
-    "sweep",
-  ]);
+  // A ring that already glows: II adds the spin, then glints, V the halo.
+  assert.deepEqual(Array.from(tierEffects(RING_EFFECTS, ["glow"], 2)).sort(), ["glow", "spin"]);
+  assert.deepEqual(Array.from(tierEffects(RING_EFFECTS, ["glow"], 4)).sort(), ["glints", "glow", "spin"]);
+  assert.deepEqual(Array.from(tierEffects(RING_EFFECTS, ["glow"], 5)).sort(), ["glints", "glow", "halo", "spin"]);
 });
 
-test("a banner's ladder moves its own design first (no gradient wash)", () => {
-  assert.deepEqual(Array.from(tierEffects(HEADER_EFFECTS, [], 2)), ["move"]);
+test("each kind of banner climbs its own ladder, adding each tier's decorations on top of the ones below", () => {
+  assert.deepEqual(
+    ([1, 2, 3, 4, 5] as const).map((t) => Array.from(bannerTierShow("team", t))),
+    [
+      [],
+      ["slide", "arena"],
+      ["slide", "arena", "crowd"],
+      ["slide", "arena", "crowd", "flashes"],
+      ["slide", "arena", "crowd", "flashes", "spotlight"],
+    ],
+  );
+  assert.deepEqual(Array.from(bannerTierShow("solid", 5)), ["gloss", "edge", "led", "rings", "confetti"]);
+  assert.deepEqual(Array.from(bannerTierShow("gradient", 3)), ["sweep", "glitter"]);
 });
 
 test("a worn court or header and its tier travel as one value and split back", () => {

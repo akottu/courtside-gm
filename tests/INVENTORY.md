@@ -6,7 +6,7 @@ Every action a player or the server can take, read from the code, and the tests 
 - **Tests** (generated): the test files that import the rule, reach the route and name the op, visit the page, or name the database function or table. Guard tests (`api/guards/`) cover every route's refusal of callers without credentials.
 - **Happy / Sad / Invalid** (written by people): `yes` when a test in the Tests column checks that path, `missing`, or `n/a: <reason>` when the path can't happen. **Notes** (written by people): anything a reader needs, e.g. “only reached through X”.
 
-**983 actions: 961 have all three paths, 22 are missing at least one, 0 are unreviewed.**
+**986 actions: 964 have all three paths, 22 are missing at least one, 0 are unreviewed.**
 
 ## API /api/account/admin
 
@@ -825,6 +825,7 @@ Every action a player or the server can take, read from the code, and the tests 
 | `progression/cosmetics.ts sideCourts` | [unit/progression/sideCourts.test.ts](unit/progression/sideCourts.test.ts) | yes | yes | n/a: takes the courts a page passes, typed |  |
 | `progression/cosmetics.ts wornCourt` | [unit/progression/profileStyle.test.ts](unit/progression/profileStyle.test.ts) | yes | yes | yes |  |
 | `progression/cosmetics.ts wornHeader` | [unit/progression/profileStyle.test.ts](unit/progression/profileStyle.test.ts) | yes | yes | yes |  |
+| `progression/cosmeticTiers.ts bannerTierShow` | [unit/progression/cosmeticTiers.test.ts](unit/progression/cosmeticTiers.test.ts) | yes | yes | n/a: kind and tier are typed |  |
 | `progression/cosmeticTiers.ts bestTier` | [unit/progression/cosmeticTiers.test.ts](unit/progression/cosmeticTiers.test.ts) | yes | yes | n/a: takes ids the server stored |  |
 | `progression/cosmeticTiers.ts courtTierShow` | [unit/progression/cosmeticTiers.test.ts](unit/progression/cosmeticTiers.test.ts) | yes | yes | n/a: takes a flag, the court's own effects and a tier, all typed |  |
 | `progression/cosmeticTiers.ts jerseyFoil` | [unit/progression/cosmeticTiers.test.ts](unit/progression/cosmeticTiers.test.ts) | yes | yes | n/a: tiers typed |  |
@@ -856,6 +857,7 @@ Every action a player or the server can take, read from the code, and the tests 
 | `progression/lockerSlots.ts jerseyGroupOf` | [unit/progression/lockerSlots.test.ts](unit/progression/lockerSlots.test.ts) | yes | n/a: every rating has a group | n/a: takes a number |  |
 | `progression/lockerSlots.ts lockerItems` | [unit/progression/lockerSlots.test.ts](unit/progression/lockerSlots.test.ts) | yes | yes | yes |  |
 | `progression/lockerSlots.ts slotTierPatch` | [unit/progression/lockerSlots.test.ts](unit/progression/lockerSlots.test.ts) | yes | n/a: every slot and tier has a patch | n/a: slots and tiers typed |  |
+| `progression/lockerSlots.ts tierBlurb` | [unit/progression/lockerSlots.test.ts](unit/progression/lockerSlots.test.ts) | yes | yes | n/a: slot and tier are typed |  |
 | `progression/lockerSlots.ts tierOnePrice` | [api/purchase/buyCosmetic.test.ts](api/purchase/buyCosmetic.test.ts), [unit/progression/lockerSlots.test.ts](unit/progression/lockerSlots.test.ts) | yes | yes | yes |  |
 | `progression/lockerSlots.ts unlockHint` | [e2e/journeys/shop/buyCosmetic.test.ts](e2e/journeys/shop/buyCosmetic.test.ts), [unit/progression/lockerSlots.test.ts](unit/progression/lockerSlots.test.ts) | yes | yes | yes |  |
 | `progression/lockerSlots.ts wornItems` | [unit/progression/lockerSlots.test.ts](unit/progression/lockerSlots.test.ts) | yes | yes | n/a: takes a parsed ProfileStyle |  |
@@ -915,6 +917,7 @@ Every action a player or the server can take, read from the code, and the tests 
 | `progression/practiceKits.ts kitKey` | [unit/progression/practiceKits.test.ts](unit/progression/practiceKits.test.ts) | yes | n/a: typed kit ids | n/a: typed kit ids |  |
 | `progression/practiceKits.ts pinnyAvatar` | [unit/progression/practiceKits.test.ts](unit/progression/practiceKits.test.ts) | yes | n/a: typed kit ids | n/a: typed kit ids |  |
 | `progression/practiceKits.ts pinnyKit` | [unit/progression/practiceKits.test.ts](unit/progression/practiceKits.test.ts) | yes | yes | yes |  |
+| `progression/premiumCosmetics.ts bannerKind` | [unit/progression/premiumPrice.test.ts](unit/progression/premiumPrice.test.ts) | yes | yes | n/a: any string is an id |  |
 | `progression/premiumCosmetics.ts isPremiumItem` | [unit/bots/botErrand.test.ts](unit/bots/botErrand.test.ts), [unit/progression/premiumPrice.test.ts](unit/progression/premiumPrice.test.ts) | yes | yes | yes |  |
 | `progression/ratingPay.ts activeSince` | [unit/progression/placesOnBoards.test.ts](unit/progression/placesOnBoards.test.ts), [unit/progression/ratingActiveSince.test.ts](unit/progression/ratingActiveSince.test.ts) | yes | n/a: date arithmetic with no refusal case | n/a: now is always the server or browser clock | unit/progression/ratingActiveSince.test.ts: exactly 14 x 24 h to the ms (also across the November clock change), the edge game is on ratingBoard and 1 ms earlier is not, now untouched. |
 | `progression/ratingPay.ts hourlyCoins` | [unit/progression/hourlyRatingCoins.test.ts](unit/progression/hourlyRatingCoins.test.ts), [unit/progression/ratingHourlyPrizes.test.ts](unit/progression/ratingHourlyPrizes.test.ts) | yes | yes | yes |  |

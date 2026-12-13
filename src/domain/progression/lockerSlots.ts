@@ -3,8 +3,25 @@ import { JERSEYS } from "@/domain/players/jerseyIndex.generated";
 import { COINS } from "./coins";
 import { COLOR_FAMILIES, FAMILY_OF, NAME_COLORS, RINGS, type ProfileStyle } from "./cosmetics";
 import { cosmeticTeamIndex, isCosmeticTeam } from "./franchises";
-import { COURT_FAMILY, COURTS, HEADER_FAMILY, HEADERS, isPremiumItem, PREMIUM_ITEMS } from "./premiumCosmetics";
-import { parseTierItem, SLOTS, tierPrice, type Slot, type Tier, type UpperTier } from "./cosmeticTiers";
+import {
+  bannerKind,
+  COURT_FAMILY,
+  COURTS,
+  HEADER_FAMILY,
+  HEADERS,
+  isPremiumItem,
+  PREMIUM_ITEMS,
+} from "./premiumCosmetics";
+import {
+  BANNER_BLURBS,
+  parseTierItem,
+  SLOTS,
+  TIER_BLURBS,
+  tierPrice,
+  type Slot,
+  type Tier,
+  type UpperTier,
+} from "./cosmeticTiers";
 import { isKitKey, kitKey, KITS, pinnyKit } from "./practiceKits";
 import { kitPrice, kitTeam } from "./teamKits";
 import { jerseyEra } from "@/domain/players/jerseyEras";
@@ -232,4 +249,19 @@ export function lockerItems(slot: Exclude<Slot, "jersey">, category: LockerCateg
   const family = slot === "court" ? COURT_FAMILY : HEADER_FAMILY;
   const order = Object.keys(family);
   return [ids.filter((id) => family[id]).sort((a, b) => order.indexOf(a) - order.indexOf(b))];
+}
+
+/** A Premium court's story tiers, in a few words. */
+const STORY_BLURBS: Record<UpperTier, string> = {
+  2: "spotlights",
+  3: "its story, act one",
+  4: "act two",
+  5: "the whole story",
+};
+
+/** What an item's tier adds, in a few words, for the locker: by slot, by kind for banners, by story for courts. */
+export function tierBlurb(slot: Slot, key: string, tier: UpperTier): string {
+  if (slot === "header") return BANNER_BLURBS[bannerKind(key)][tier];
+  if (slot === "court" && COURTS[key]?.story) return STORY_BLURBS[tier];
+  return TIER_BLURBS[slot][tier];
 }

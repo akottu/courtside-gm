@@ -1,9 +1,8 @@
 import type { ReactNode } from "react";
-import { bannerImage, firstHex, loopsAround } from "@/domain/progression/cosmetics";
-import { HEADERS } from "@/domain/progression/premiumCosmetics";
-import { HEADER_EFFECTS, splitTier, tierEffects } from "@/domain/progression/cosmeticTiers";
-import Glints from "./Glints";
-import Spotlights from "./Spotlights";
+import { bannerImage, loopsAround } from "@/domain/progression/cosmetics";
+import { bannerKind, HEADERS } from "@/domain/progression/premiumCosmetics";
+import { bannerTierShow, splitTier } from "@/domain/progression/cosmeticTiers";
+import BannerTierFx from "./BannerTierFx";
 
 /** A faded header: full at the top-left, gone by the bottom-right corner. */
 const FADE = "linear-gradient(to bottom right, #000 0%, rgba(0,0,0,0.55) 45%, transparent 100%)";
@@ -31,47 +30,56 @@ export default function HeaderBanner({
 }) {
   const worn = splitTier(header);
   const h = worn.id ? HEADERS[worn.id] : undefined;
-  if (!h) return <div className={className}>{children}</div>;
-  // II to IV add what the banner doesn't do yet: its design moving, a light sweep, a glowing edge (glints for one
-  // that already moves or sweeps); V spotlights. A banner that flows at tier I counts as moving.
-  const base = [...(h.flow ? (["move"] as const) : []), ...(h.sweep ? (["sweep"] as const) : [])];
-  const effects = tierEffects(HEADER_EFFECTS, base, worn.tier);
-  const image = bannerImage(h.css, effects.has("move"));
-  const slides = !h.flow && effects.has("move") && loopsAround(image);
+  if (!worn.id || !h) return <div className={className}>{children}</div>;
+  // Tiers II to V: the banner's kind's own ladder (solids, gradients, teams: BANNER_LADDERS). What it does at tier
+  // I (a Drift's flow, the Spotlight's sweep) it keeps.
+  const kind = bannerKind(worn.id);
+  const effects = bannerTierShow(kind, worn.tier);
+  const image = bannerImage(h.css);
+  const slides = effects.has("slide") && loopsAround(image);
+  const hexes = Array.from(new Set(h.css.match(/#[0-9A-Fa-f]{6}/g) ?? ["#FFFFFF"]));
   return (
-    <div
-      className={`relative overflow-hidden rounded-2xl ${effects.has("glow") ? "cosmetic-pulse" : ""}`}
-      style={effects.has("glow") ? { ["--cosmetic-glow" as string]: `${firstHex(h.css)}cc` } : undefined}
-    >
+    <div className="relative overflow-hidden rounded-2xl">
       <div
         className={`pointer-events-none absolute inset-0 ${faded ? "opacity-80" : ""}`}
         style={faded ? { maskImage: FADE, WebkitMaskImage: FADE } : undefined}
         aria-hidden
       >
-        {/* Its own design throughout. A flowing banner drifts; once any other moves, art that starts and ends
-            on one color (a team's stripes) slides across for good, and the rest sways side to side. */}
+        {/* Its own design throughout: a Drift flows; a team's stripes slide left for good from tier II. */}
         {slides ? (
           <div
-            className="cosmetic-slide absolute inset-y-0 left-0 w-[200%]"
+            className="banner-slide-left absolute inset-y-0 left-0 w-[200%]"
             style={{ backgroundImage: image, backgroundSize: "50% 100%", backgroundRepeat: "repeat-x" }}
           />
         ) : (
-          <div
-            className={`absolute inset-0 ${h.flow ? "cosmetic-flow" : effects.has("move") ? "cosmetic-sway" : ""}`}
-            style={{ backgroundImage: image }}
-          />
+          <div className={`absolute inset-0 ${h.flow ? "cosmetic-flow" : ""}`} style={{ backgroundImage: image }} />
         )}
-        {effects.has("sweep") && (
+        {h.sweep && (
           <div className="absolute inset-0 overflow-hidden">
             <div className="cosmetic-sweep absolute inset-y-0 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/30 to-transparent" />
           </div>
         )}
-        {effects.has("glints") && <Glints size={10} />}
-        {effects.has("spotlight") && <Spotlights />}
         {/* Dark on the left, where the name sits. */}
         <div className="absolute inset-0 bg-gradient-to-r from-black/35 via-black/10 to-transparent" />
+        {effects.size > 0 && (
+          <BannerTierFx effects={effects} accent={bannerAccent(hexes)} colors={[...hexes, "#FFFFFF"]} />
+        )}
       </div>
       <div className={`relative ${className}`}>{children}</div>
     </div>
   );
+}
+
+/** A light color of the banner's own for its lights: its brightest color, halfway to white. */
+function bannerAccent(hexes: string[]): string {
+  const rgb = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const lum = (h: string) => rgb(h).reduce((s, v, i) => s + v * [0.299, 0.587, 0.114][i], 0);
+  const bright = hexes.reduce((a, b) => (lum(b) > lum(a) ? b : a));
+  return `#${rgb(bright)
+    .map((v) =>
+      Math.round(v + (255 - v) * 0.5)
+        .toString(16)
+        .padStart(2, "0"),
+    )
+    .join("")}`;
 }

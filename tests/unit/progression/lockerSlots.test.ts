@@ -4,7 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { COINS } from "@/domain/progression/coins";
 import { NAME_COLORS, parseStyle, RINGS } from "@/domain/progression/cosmetics";
-import { tierPrice } from "@/domain/progression/cosmeticTiers";
+import { BANNER_BLURBS, TIER_BLURBS, tierPrice } from "@/domain/progression/cosmeticTiers";
 import {
   cosmeticPrice,
   isGradientItem,
@@ -14,6 +14,7 @@ import {
   lockerItems,
   SLOT_CATEGORIES,
   slotTierPatch,
+  tierBlurb,
   tierOnePrice,
   unlockHint,
   wornItems,
@@ -30,7 +31,7 @@ test("tier I of each slot: a jersey by its group, the rest by their tab", () => 
       tierOnePrice("color", "ATL"),
       tierOnePrice("ring", "dynasty"),
       tierOnePrice("court", "finals"),
-      tierOnePrice("header", "band-plum"),
+      tierOnePrice("header", "band-purple"),
     ],
     [
       COINS.JERSEY_COSTS[jerseyGroup("12-lakers-8")!],
@@ -147,7 +148,7 @@ test("every item sits in one of its slot's categories, defaults first", () => {
       itemCategory("court", "usa"),
       itemCategory("court", "heat-check"),
       itemCategory("court", "court-ocean"),
-      itemCategory("header", "band-royal"),
+      itemCategory("header", "band-blue-fade"),
       itemCategory("header", "LAL"),
       itemCategory("header", "aurora"),
     ],
@@ -240,7 +241,7 @@ test("names and rings in Colors come a grid per color family, red first, each it
   );
 });
 
-test("courts' and banners' Colors come as one grid of families, each its solid then its gradient; Premium is one grid, easiest to earn first", () => {
+test("courts' and banners' Colors come as one grid of families, each its solid then its gradients; Premium is one grid, easiest to earn first", () => {
   const courts = lockerItems("court", "colors");
   assert.equal(courts.length, 1);
   assert.deepEqual(courts[0].slice(0, 4), ["court-red", "court-ember", "court-orange", "court-sunset"]);
@@ -251,12 +252,13 @@ test("courts' and banners' Colors come as one grid of families, each its solid t
   );
   const banners = lockerItems("header", "colors");
   assert.equal(banners.length, 1);
-  assert.deepEqual(banners[0].slice(0, 4), ["band-brick", "band-crimson", "band-rust", "band-ember"]);
+  assert.deepEqual(banners[0].slice(0, 4), ["band-red", "band-red-fade", "band-red-orange", "band-orange"]);
   assert.deepEqual(
-    banners[0].map((id) => isGradientItem("header", id)),
-    banners[0].map((_, i) => i % 2 === 1),
-    "solid, gradient, solid, gradient...",
+    banners[0].slice(0, 27).map((id) => isGradientItem("header", id)),
+    banners[0].slice(0, 27).map((_, i) => i % 3 !== 0),
+    "each family: its solid, its fade, its blend into the next",
   );
+  assert.deepEqual(banners[0].slice(27), ["band-brown", "band-black-fade"]);
   assert.deepEqual(lockerItems("court", "premium"), [[...PREMIUM_ITEMS.court]]);
   assert.equal(lockerItems("court", "premium")[0].at(-1), "marble", "the hardest to earn is last");
 });
@@ -270,4 +272,27 @@ test("Teams is one grid in the teams' order, and Default is the practice kits", 
 
 test("a category a slot doesn't have gives no grids", () => {
   assert.deepEqual(lockerItems("ring", "galaxy"), []);
+});
+
+test("a banner's tier blurb is its kind's: a team's, a solid's or a gradient's; a story court's is its story", () => {
+  assert.deepEqual(
+    [
+      tierBlurb("header", "LAL", 3),
+      tierBlurb("header", "band-red", 5),
+      tierBlurb("header", "band-red-fade", 2),
+      tierBlurb("court", "heat-check", 3),
+      tierBlurb("court", "LAL", 3),
+    ],
+    [
+      BANNER_BLURBS.team[3],
+      BANNER_BLURBS.solid[5],
+      BANNER_BLURBS.gradient[2],
+      "its story, act one",
+      TIER_BLURBS.court[3],
+    ],
+  );
+});
+
+test("a banner nobody knows gets the gradients' blurb rather than failing", () => {
+  assert.equal(tierBlurb("header", "nope", 4), BANNER_BLURBS.gradient[4]);
 });
