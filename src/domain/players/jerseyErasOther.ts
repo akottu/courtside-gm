@@ -172,13 +172,13 @@ export const OTHER_TEAM_KITS: Record<string, TeamKits> = {
       1976,
     ),
   ),
-  // Chicago Stags (1946-50).
+  // Chicago Stags (1946-50): red, blue and white (red shirts, blue satin shorts).
   Stags: team(
     era(
       "Chicago",
-      k("Red", "#CE1141", "#1D1160", W, W, { kind: "shoulders", color: "#1D1160" }, "#1D1160"),
-      k("White", W, "#CE1141", "#1D1160", "#CE1141", { kind: "shoulders", color: "#1D1160" }, "#1D1160"),
-      k("Navy", "#1D1160", "#CE1141", W, W, { kind: "shoulders", color: "#CE1141" }, "#CE1141"),
+      k("Red", "#CE1141", "#1D428A", W, W, { kind: "shoulders", color: "#1D428A" }, "#1D428A"),
+      k("White", W, "#CE1141", "#1D428A", "#CE1141", { kind: "shoulders", color: "#1D428A" }, "#1D428A"),
+      k("Blue", "#1D428A", "#CE1141", W, W, { kind: "shoulders", color: "#CE1141" }, "#CE1141"),
     ),
   ),
   // Dallas (and for a year Texas) Chaparrals (1967-73): red, white and blue.
@@ -190,13 +190,13 @@ export const OTHER_TEAM_KITS: Record<string, TeamKits> = {
       k("Navy", NAVY, RED, W, W, panels(RED, W), RED),
     ),
   ),
-  // The Anderson Packers (1949-50), then the Chicago Packers (1961-62).
+  // The Anderson Packers (1949-50) in red, navy and white, then the Chicago Packers (1961-62).
   Packers: team(
     era(
       "Anderson",
-      k("Navy", "#002B5C", RED, W, W, plain, RED),
-      k("White", W, "#002B5C", RED, "#002B5C", plain, RED),
       k("Red", RED, "#002B5C", W, W, plain, "#002B5C"),
+      k("White", W, RED, "#002B5C", RED, plain, "#002B5C"),
+      k("Navy", "#002B5C", RED, W, W, plain, RED),
       undefined,
       1950,
     ),
@@ -262,22 +262,22 @@ export const OTHER_TEAM_KITS: Record<string, TeamKits> = {
       k("Black", "#1A1A1A", "#E2C38B", "#5B3A29", "#E2C38B", stripes("#E2C38B", "#5B3A29"), "#5B3A29"),
     ),
   ),
-  // St. Louis Bombers (1946-50).
+  // St. Louis Bombers (1946-50): red and white.
   Bombers: team(
     era(
       "St. Louis",
-      k("Navy", NAVY, RED, W, W, { kind: "chestV", color: RED }, RED),
-      k("White", W, NAVY, RED, NAVY, { kind: "chestV", color: RED }, RED),
-      k("Red", RED, NAVY, W, W, { kind: "chestV", color: NAVY }, NAVY),
+      k("Red", RED, W, W, W, { kind: "chestV", color: W }, "#7A0A1C"),
+      k("White", W, RED, RED, RED, { kind: "chestV", color: RED }, W),
+      k("Crimson", "#8B0A1F", W, RED, W, { kind: "chestV", color: W }, "#4A0510"),
     ),
   ),
-  // Cleveland Rebels (1946-47).
+  // Cleveland Rebels (1946-47): orange, white and blue.
   Rebels: team(
     era(
       "Cleveland",
-      k("Red", RED, NAVY, W, W, plain, NAVY),
-      k("White", W, RED, NAVY, RED, plain, NAVY),
-      k("Navy", NAVY, RED, W, W, plain, RED),
+      k("Orange", "#F26522", "#002F6C", W, W, plain, "#002F6C"),
+      k("White", W, "#F26522", "#002F6C", "#F26522", plain, "#002F6C"),
+      k("Blue", "#002F6C", "#F26522", W, W, plain, "#F26522"),
     ),
   ),
   // Pittsburgh Condors (1970-72): red and gold.
@@ -298,13 +298,13 @@ export const OTHER_TEAM_KITS: Record<string, TeamKits> = {
       k("Scarlet", "#E4002B", "#14234B", W, W, stripes("#14234B", W), "#14234B"),
     ),
   ),
-  // Toronto Huskies (1946-47).
+  // Toronto Huskies (1946-47): blue and white.
   Huskies: team(
     era(
       "Toronto",
-      k("Navy", "#002F6C", W, "#B0B7BC", W, stripes(W, "#B0B7BC"), "#B0B7BC"),
-      k("White", W, "#002F6C", "#B0B7BC", "#002F6C", stripes("#002F6C", "#B0B7BC"), "#B0B7BC"),
-      k("Silver", "#B0B7BC", "#002F6C", W, "#002F6C", stripes("#002F6C", W), W),
+      k("Blue", "#1D4F91", W, W, W, stripes(W, W), "#0C2340"),
+      k("White", W, "#1D4F91", "#1D4F91", "#1D4F91", stripes("#1D4F91", "#1D4F91"), W),
+      k("Navy", "#0C2340", W, "#1D4F91", W, stripes(W, "#1D4F91"), "#1D4F91"),
     ),
   ),
   // Spirits of St. Louis (1974-76): burnt orange, black and white.
@@ -352,13 +352,13 @@ export const OTHER_TEAM_KITS: Record<string, TeamKits> = {
       k("Gold", "#F2C200", "#1B4E9B", W, "#1B4E9B", panels("#1B4E9B", W), W),
     ),
   ),
-  // Pittsburgh Ironmen (1946-47): black and gold.
+  // Pittsburgh Ironmen (1946-47): red and white, red at home.
   Ironmen: team(
     era(
       "Pittsburgh",
-      k("Black", "#1A1A1A", "#FFB81C", W, "#FFB81C", stripes("#FFB81C", W), W),
-      k("White", W, "#1A1A1A", "#FFB81C", "#1A1A1A", stripes("#FFB81C", "#1A1A1A"), "#FFB81C"),
-      k("Gold", "#FFB81C", "#1A1A1A", W, "#1A1A1A", stripes("#1A1A1A", W), W),
+      k("Red", RED, W, W, W, { kind: "shoulders", color: W }, "#7A0A1C"),
+      k("White", W, RED, RED, RED, { kind: "shoulders", color: RED }, W),
+      k("Crimson", "#8B0A1F", W, RED, W, { kind: "shoulders", color: W }, "#4A0510"),
     ),
   ),
   // Memphis Tams (1972-74): Charlie Finley's kelly green and gold.
@@ -406,13 +406,13 @@ export const OTHER_TEAM_KITS: Record<string, TeamKits> = {
       k("Blue", "#002F6C", RED, W, W, stars(RED, W), RED),
     ),
   ),
-  // The Los Angeles Knights (Like Mike): purple and gold.
+  // The Los Angeles Knights (Like Mike): red and white.
   Knights: team(
     era(
       "Los Angeles",
-      k("Purple", "#2E1A47", "#C9A227", W, "#C9A227", panels("#C9A227", W), W),
-      k("White", W, "#2E1A47", "#C9A227", "#2E1A47", panels("#C9A227", "#2E1A47"), "#C9A227"),
-      k("Gold", "#C9A227", "#2E1A47", W, "#2E1A47", panels("#2E1A47", W), W),
+      k("Red", RED, W, K, W, { kind: "shoulderSash", wide: K, thin: W }, K),
+      k("White", W, RED, K, RED, { kind: "shoulderSash", wide: RED, thin: K }, K),
+      k("Black", "#1A1A1A", RED, W, W, { kind: "shoulderSash", wide: RED, thin: W }, RED),
     ),
   ),
   // Big State (He Got Game).
@@ -433,13 +433,13 @@ export const OTHER_TEAM_KITS: Record<string, TeamKits> = {
       k("Gold", "#E0B04B", "#7A1F2B", W, "#7A1F2B", plain, W),
     ),
   ),
-  // The Beavers (Teen Wolf).
+  // The Beavers (Teen Wolf): the yellow #42.
   Beavers: team(
     era(
       "Beavers",
-      k("Green", "#1E5631", "#E0B04B", W, W, stripes("#E0B04B", W), "#E0B04B"),
-      k("White", W, "#1E5631", "#E0B04B", "#1E5631", stripes("#E0B04B", "#1E5631"), "#E0B04B"),
-      k("Gold", "#E0B04B", "#1E5631", W, "#1E5631", stripes("#1E5631", W), W),
+      k("Yellow", "#FFD100", "#6B1E2E", W, "#6B1E2E", stripes("#6B1E2E", W), W),
+      k("White", W, "#6B1E2E", "#FFD100", "#6B1E2E", stripes("#FFD100", "#6B1E2E"), "#FFD100"),
+      k("Maroon", "#6B1E2E", "#FFD100", W, "#FFD100", stripes("#FFD100", W), W),
     ),
   ),
   // The Flint Tropics (Semi-Pro): green, orange and sunshine.
