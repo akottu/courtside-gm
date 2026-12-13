@@ -1,8 +1,9 @@
 import type { ReactNode } from "react";
 import { bannerImage, loopsAround } from "@/domain/progression/cosmetics";
 import { bannerKind, bannerOf } from "@/domain/progression/cosmeticMixes";
-import { bannerTierShow, splitTier } from "@/domain/progression/cosmeticTiers";
+import { bannerTierShow, splitTier, type BannerEffect } from "@/domain/progression/cosmeticTiers";
 import BannerTierFx from "./BannerTierFx";
+import { BANNER_SCENE_ART } from "./bannerScenes/scenes";
 
 /** A faded header: full at the top-left, gone by the bottom-right corner. */
 const FADE = "linear-gradient(to bottom right, #000 0%, rgba(0,0,0,0.55) 45%, transparent 100%)";
@@ -33,8 +34,9 @@ export default function HeaderBanner({
   if (!worn.id || !h) return <div className={className}>{children}</div>;
   // Tiers II to V: the banner's kind's own ladder (solids, gradients, teams: BANNER_LADDERS). What it does at tier
   // I (a Drift's flow, the Spotlight's sweep) it keeps.
-  const kind = bannerKind(worn.id);
-  const effects = bannerTierShow(kind, worn.tier);
+  // A Premium banner has its own scene instead, a layer more each tier from II.
+  const Scene = BANNER_SCENE_ART[worn.id];
+  const effects = Scene ? new Set<BannerEffect>() : bannerTierShow(bannerKind(worn.id), worn.tier);
   const image = bannerImage(h.css);
   const slides = effects.has("slide") && loopsAround(image);
   const hexes = Array.from(new Set(h.css.match(/#[0-9A-Fa-f]{6}/g) ?? ["#FFFFFF"]));
@@ -59,6 +61,7 @@ export default function HeaderBanner({
             <div className="cosmetic-sweep absolute inset-y-0 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/30 to-transparent" />
           </div>
         )}
+        {Scene && worn.tier > 1 && <Scene layers={worn.tier - 1} />}
         {/* Dark on the left, where the name sits. */}
         <div className="absolute inset-0 bg-gradient-to-r from-black/35 via-black/10 to-transparent" />
         {effects.size > 0 && (

@@ -795,6 +795,21 @@ export const HEADERS: Record<string, Header> = {
   },
 };
 
+/**
+ * Each Premium banner's scene, told a layer at a time from tier II (src/components/ui/bannerScenes): what II, III,
+ * IV and V add. None borrows the other banners' decorations.
+ */
+export const BANNER_SCENES: Record<string, [string, string, string, string]> = {
+  "band-lava": ["magma veins glow", "bubbles pop", "embers rise", "a river of lava"],
+  "band-dusk": ["the sun goes down", "a city skyline", "stars come out", "shooting stars"],
+  "band-lagoon": ["light ripples through", "bubbles", "a school of fish", "a manta ray"],
+  "band-meadow": ["grass sways", "fireflies", "butterflies", "petals on the breeze"],
+  sunset: ["a striped retro sun", "a neon grid", "palm trees", "birds heading home"],
+  arena: ["the ribbon board scrolls", "lasers", "fireworks", "flame jets"],
+  spotlight: ["velvet curtains", "gold dust", "marquee lights", "a starburst"],
+  aurora: ["northern lights", "stars", "snow", "peaks and pines"],
+};
+
 // ---------------------------------------------------------------------------
 // Buying
 // ---------------------------------------------------------------------------
