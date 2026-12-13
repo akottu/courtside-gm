@@ -530,7 +530,7 @@ export const COURTS: Record<string, Court> = {
     lines: "#DB2777",
     center: "#0EA5E9",
     centerShape: "sunburst",
-    apron: { color: "#0EA5E9", text: "DAILY DRAFT" },
+    apron: { color: "#0EA5E9", text: "THEME PARK" },
   },
   rucker: {
     label: "Rucker Park",
