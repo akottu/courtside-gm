@@ -3,7 +3,7 @@ import { JERSEYS } from "@/domain/players/jerseyIndex.generated";
 import { COINS } from "./coins";
 import { COLOR_FAMILIES, FAMILY_OF, NAME_COLORS, RINGS, type ProfileStyle } from "./cosmetics";
 import { cosmeticTeamIndex, isCosmeticTeam } from "./franchises";
-import { COURTS, HEADERS, isPremiumItem, PREMIUM_ITEMS } from "./premiumCosmetics";
+import { COURT_FAMILY, COURTS, HEADERS, isPremiumItem, PREMIUM_ITEMS } from "./premiumCosmetics";
 import { parseTierItem, SLOTS, tierPrice, type Slot, type Tier, type UpperTier } from "./cosmeticTiers";
 import { isKitKey, kitKey, KITS, pinnyKit } from "./practiceKits";
 import { kitPrice, kitTeam } from "./teamKits";
@@ -203,7 +203,7 @@ export const unlockHint = (description: string): string =>
 /**
  * A locker category's items in the order the locker shows them, as grids: the defaults in the kits' order;
  * Colors as a grid per color family for names and rings (red to pink, then the neutrals; each its solid, then its
- * gradients), and for courts and banners two grids, solids then gradients; the teams A to Z (the Vancouver Grizzlies beside the
+ * gradients); courts one run of the families, each its solid then its gradient; banners two grids, solids then gradients; the teams A to Z (the Vancouver Grizzlies beside the
  * Grizzlies); Premium easiest to earn first (PREMIUM_ITEMS).
  */
 export function lockerItems(slot: Exclude<Slot, "jersey">, category: LockerCategory): string[][] {
@@ -226,6 +226,11 @@ export function lockerItems(slot: Exclude<Slot, "jersey">, category: LockerCateg
       ...COLOR_FAMILIES.map((f) => solidFirst(ids.filter((id) => families[id] === f).sort(byOrder))),
       ids.filter((id) => !families[id]),
     ].filter((g) => g.length > 0);
+  }
+  // Courts: one run of the families, each its solid then its gradient (two families to a row on a wide screen).
+  if (slot === "court") {
+    const order = Object.keys(COURT_FAMILY);
+    return [ids.filter((id) => COURT_FAMILY[id]).sort((a, b) => order.indexOf(a) - order.indexOf(b))];
   }
   const solids = ids.filter((id) => !isGradientItem(slot, id));
   const gradients = ids.filter((id) => isGradientItem(slot, id));
