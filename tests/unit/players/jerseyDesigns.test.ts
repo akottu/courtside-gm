@@ -20,11 +20,11 @@ test("every current franchise's jersey has a design, and only those", () => {
   for (const f of FRANCHISES) assert.ok(jerseyColors([f.team]).detail, f.team);
 });
 
-test("no two teams wear the same body color with the same detail", () => {
+test("no two teams wear the same body, trim and number colors with the same detail", () => {
   const seen = new Map<string, string>();
   for (const team of JERSEY_DESIGN_TEAMS) {
-    const { body, detail } = jerseyColors([team]);
-    const key = `${body.toUpperCase()} ${detail!.kind}`;
+    const { body, trim, number, detail } = jerseyColors([team]);
+    const key = `${body.toUpperCase()} ${trim.toUpperCase()} ${number.toUpperCase()} ${detail!.kind}`;
     assert.equal(seen.get(key), undefined, `${team} looks like ${seen.get(key)} (${key})`);
     seen.set(key, team);
   }
@@ -38,7 +38,7 @@ test("the classics stay plain: no shapes and no side lines", () => {
 });
 
 test("a detail draws its shapes in the detail's colors", () => {
-  const hawks = jerseyArt(jerseyColors(["Hawks"]).detail);
+  const hawks = jerseyArt(jerseyColors(["Hawks"], undefined, undefined, 2018).detail);
   assert.equal(hawks.shapes.length, 2);
   for (const s of hawks.shapes) assert.equal(s.fill, "#C1D32F");
   const jazz = jerseyArt(jerseyColors(["Jazz"], undefined, undefined, 1998).detail);
