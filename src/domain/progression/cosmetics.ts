@@ -3,6 +3,9 @@ import { jerseyAvatarPlayer, NO_AVATAR } from "@/domain/players/jerseyAvatar";
 import { COURTS, HEADERS, type Tier } from "./premiumCosmetics";
 import { NAME_EFFECTS, SLOT_TOP_TIER, tierEffects, withTier, type Slot, type UpperTier } from "./cosmeticTiers";
 import { isKitKey, kitById, kitKey, KITS, pinnyAvatar, pinnyKit, type KitId } from "./practiceKits";
+import { COLOR_FAMILIES, FAMILY_SHADES, type ColorFamily } from "./colorFamilies";
+
+export { COLOR_FAMILIES, FAMILY_SHADES, type ColorFamily };
 
 /**
  * What a GM shows off: their picture (a legend's jersey or a practice pinny),
@@ -381,36 +384,9 @@ function teamRing(id: string): string {
   return `conic-gradient(${body},${body} 30%,${trim} 30%,${trim} 55%,${third} 55%,${third} 70%,${body} 70%)`;
 }
 
-/** The color families the locker's Colors tab is grouped by, in order: a row each, its solid first. */
-export const COLOR_FAMILIES = [
-  "red",
-  "orange",
-  "yellow",
-  "green",
-  "turquoise",
-  "blue",
-  "purple",
-  "pink",
-  "silver",
-] as const;
-export type ColorFamily = (typeof COLOR_FAMILIES)[number];
-
 /** How a Colors ring wears its color: the columns of the Colors tab, the same for every family. */
 export const RING_FINISHES = ["solid", "pastel", "deep", "metallic", "split", "swirl", "faceted", "double"] as const;
 export type RingFinish = (typeof RING_FINISHES)[number];
-
-/** Each family's light, main and dark shade. */
-const FAMILY_SHADES: Record<ColorFamily, [light: string, main: string, dark: string]> = {
-  red: ["#FCA5A5", "#DC2626", "#7F1D1D"],
-  orange: ["#FDBA74", "#EA580C", "#7C2D12"],
-  yellow: ["#FDE68A", "#EAB308", "#713F12"],
-  green: ["#86EFAC", "#16A34A", "#14532D"],
-  turquoise: ["#99F6E4", "#14B8A6", "#134E4A"],
-  blue: ["#93C5FD", "#2563EB", "#1E3A8A"],
-  purple: ["#C4B5FD", "#7C3AED", "#4C1D95"],
-  pink: ["#F9A8D4", "#DB2777", "#831843"],
-  silver: ["#F4F4F5", "#A1A1AA", "#52525B"],
-};
 
 /** The color part way from one hex to another ("#FCA5A5" toward white by 0.3). */
 function mix(from: string, to: string, t: number): string {

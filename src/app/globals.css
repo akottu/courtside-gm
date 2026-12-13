@@ -577,13 +577,234 @@ body {
   animation: court-confetti-spin 1s linear infinite;
 }
 
+/* A banner's tiers (BANNER_LADDERS, BannerTierFx): every one loops without a seam. --banner-accent is a light color of
+   the banner's own. */
+@keyframes banner-edge {
+  0%,
+  100% {
+    box-shadow: inset 0 0 8px 0 var(--banner-accent);
+  }
+  50% {
+    box-shadow: inset 0 0 18px 2px var(--banner-accent);
+  }
+}
+
+.banner-edge {
+  animation: banner-edge 2.4s ease-in-out infinite;
+}
+
+@keyframes banner-led {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+.banner-led {
+  animation: banner-led 1.4s linear infinite;
+}
+
+@keyframes banner-ring {
+  0% {
+    transform: translate(-50%, -50%) scale(0.1);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0;
+  }
+}
+
+.banner-ring {
+  left: 78%;
+  top: 50%;
+  width: 420px;
+  height: 420px;
+  mix-blend-mode: screen;
+  animation: banner-ring 2.4s linear infinite;
+}
+
+@keyframes banner-fall {
+  0% {
+    transform: translate3d(0, -12px, 0) rotate(0);
+  }
+  100% {
+    transform: translate3d(var(--dx), calc(100cqh + 14px), 0) rotate(540deg);
+  }
+}
+
+.banner-fall {
+  transform: translate3d(0, -12px, 0);
+  animation: banner-fall 2s linear infinite;
+}
+
+@keyframes banner-sweep {
+  0% {
+    left: -40%;
+  }
+  100% {
+    left: 120%;
+  }
+}
+
+.banner-sweep {
+  left: -40%;
+  animation: banner-sweep 3s ease-in-out infinite;
+}
+
+@keyframes banner-rise {
+  0% {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-80px);
+    opacity: 0;
+  }
+}
+
+.banner-rise {
+  opacity: 0;
+  animation: banner-rise 3s linear infinite;
+}
+
+@keyframes banner-streak {
+  0% {
+    left: -15%;
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.7;
+  }
+  100% {
+    left: 110%;
+    opacity: 0;
+  }
+}
+
+.banner-streak {
+  left: -15%;
+  animation: banner-streak 1.2s linear infinite;
+}
+
+@keyframes banner-chevron {
+  0% {
+    left: -10%;
+    opacity: 0;
+  }
+  30%,
+  70% {
+    opacity: 0.85;
+  }
+  100% {
+    left: 105%;
+    opacity: 0;
+  }
+}
+
+.banner-chevron {
+  left: -10%;
+  animation: banner-chevron 2.4s linear infinite;
+}
+
+@keyframes banner-crackle {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  5%,
+  15% {
+    opacity: 1;
+  }
+  10% {
+    opacity: 0.3;
+  }
+}
+
+.banner-crackle {
+  opacity: 0;
+  animation: banner-crackle 1.2s linear infinite;
+}
+
+@keyframes banner-light {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.banner-light {
+  animation: banner-light 1.8s ease-in-out infinite;
+}
+
+@keyframes banner-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.banner-bob {
+  animation: banner-bob 0.7s ease-in-out infinite;
+}
+
+@keyframes banner-flash {
+  0%,
+  86%,
+  100% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  90% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.banner-flash {
+  opacity: 0;
+  animation: banner-flash 1.5s linear infinite;
+}
+
+/* A team's stripes sliding left for good (drawn twice as wide, so the loop never shows). */
+@keyframes banner-slide-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.banner-slide-left {
+  animation: banner-slide-left 5s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   /* A court's story is all motion: without it, the court as it is. */
   .court-story {
     display: none;
   }
-  .court-city-glow {
+  .court-city-glow,
+  .banner-edge,
+  .banner-light,
+  .banner-slide-left {
     animation: none;
+  }
+  /* A banner's moving decorations: without them, the banner as it is. */
+  .banner-motion {
+    display: none;
   }
   .tier-shine,
   .animate-ticker,
