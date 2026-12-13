@@ -101,7 +101,16 @@ function Pulse({ id, accent }: { id: string; accent: string }) {
         </radialGradient>
       </defs>
       <circle cx={25} cy={47} r={6} fill={accent} className="court-pulse-mark" style={{ mixBlendMode: "screen" }} />
+      {/* Two rings half a beat apart, so there's always one on its way out. */}
       <circle cx={25} cy={47} r={60} fill={`url(#${id}-ring)`} className="court-pulse-ring" style={ring} />
+      <circle
+        cx={25}
+        cy={47}
+        r={60}
+        fill={`url(#${id}-ring)`}
+        className="court-pulse-ring"
+        style={{ ...ring, animationDelay: "-1.2s" }}
+      />
     </g>
   );
 }

@@ -8,8 +8,9 @@ const rand = (i: number, k: number) => {
 
 const PIECES = Array.from({ length: 140 }, (_, i) => ({
   left: rand(i, 1) * 100,
-  delay: rand(i, 2) * 1.5,
-  fall: (["a", "b", "c"] as const)[i % 3],
+  fall: 2.6 + rand(i, 2) * 1.6,
+  // Part-way through its fall already, so the rain is steady from the start.
+  delay: -rand(i, 9) * 4.2,
   dx: (rand(i, 3) - 0.5) * 60,
   sway: 6 + rand(i, 4) * 10,
   spin: 0.6 + rand(i, 5) * 0.9,
@@ -21,8 +22,8 @@ const PIECES = Array.from({ length: 140 }, (_, i) => ({
 }));
 
 /**
- * Tier V's confetti: every few seconds a burst of it in the court's own colors rains down over the whole floor,
- * fluttering as it falls. HTML pieces moved with transforms, so the browser can draw them off the main thread.
+ * Tier V's confetti: a steady fall of it in the court's own colors over the whole floor, each piece fluttering down
+ * on its own time, so the rain never stops or starts over. HTML pieces moved with transforms, so the browser can draw them off the main thread.
  */
 export default function CourtConfetti({ colors }: { colors: string[] }) {
   return (
@@ -30,10 +31,11 @@ export default function CourtConfetti({ colors }: { colors: string[] }) {
       {PIECES.map((p) => (
         <div
           key={p.color}
-          className={`court-confetti-${p.fall} absolute top-0`}
+          className="court-confetti-fall absolute top-0"
           style={
             {
               left: `${p.left}%`,
+              animationDuration: `${p.fall}s`,
               animationDelay: `${p.delay}s`,
               "--dx": `${p.dx}px`,
               "--sw": `${p.sway}px`,
