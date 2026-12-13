@@ -26,7 +26,7 @@ test("tier I of each slot: a jersey by its group, the rest by their tab", () => 
   assert.deepEqual(
     [
       tierOnePrice("jersey", "12-lakers-8"),
-      tierOnePrice("ring", "solid-blue"),
+      tierOnePrice("ring", "blue-solid"),
       tierOnePrice("color", "ATL"),
       tierOnePrice("ring", "dynasty"),
       tierOnePrice("court", "finals"),
@@ -44,7 +44,7 @@ test("tier I of each slot: a jersey by its group, the rest by their tab", () => 
 });
 
 test("a jersey's or a bought ring's upgrades cost tier I's price at their step; Premium has its own ladder", () => {
-  assert.equal(cosmeticPrice("ring:cobalt@2"), tierPrice(COINS.SHOP_PRICES.gradient, 2));
+  assert.equal(cosmeticPrice("ring:blue-split@2"), tierPrice(COINS.SHOP_PRICES.gradient, 2));
   assert.equal(cosmeticPrice("jersey:1@3"), tierPrice(COINS.JERSEY_COSTS.galaxy, 3), "Jordan's Bulls #23 is a Galaxy");
   assert.equal(cosmeticPrice("color:dynasty@3"), COINS.PREMIUM_PRICES[2]);
   assert.equal(cosmeticPrice("jersey:1@5"), tierPrice(COINS.JERSEY_COSTS.galaxy, 5), "a jersey goes to V");
@@ -117,7 +117,7 @@ test("a default isn't for sale at any tier: everyone has it", () => {
 });
 
 test("a kit's slots are worn as defaults, the pinny as the jersey", () => {
-  const worn = wornItems(parseStyle('style:{"d":"plum","r":"gold"}'));
+  const worn = wornItems(parseStyle('style:{"d":"plum","r":"cherry"}'));
   assert.deepEqual(worn.jersey, {
     slot: "jersey",
     key: "pinny:plum",
@@ -126,7 +126,7 @@ test("a kit's slots are worn as defaults, the pinny as the jersey", () => {
     default: true,
   });
   assert.equal(worn.color?.default, true);
-  assert.equal(worn.ring?.default, undefined, "the gold ring was chosen");
+  assert.equal(worn.ring?.default, undefined, "the cherry ring was chosen");
 });
 
 test("every item sits in one of its slot's categories, defaults first", () => {
@@ -139,7 +139,7 @@ test("every item sits in one of its slot's categories, defaults first", () => {
       itemCategory("color", "SUNSET"),
       itemCategory("color", "BOS"),
       itemCategory("color", "voltage"),
-      itemCategory("ring", "gold"),
+      itemCategory("ring", "cherry"),
       itemCategory("ring", "galaxy"),
       itemCategory("ring", "BOS"),
       itemCategory("ring", "dynasty"),
@@ -231,7 +231,7 @@ test("an empty description gives an empty hint", () => {
 
 test("names and rings in Colors come a grid per color family, red first, each its solid then its gradients", () => {
   const rings = lockerItems("ring", "colors");
-  assert.deepEqual(rings[0].slice(0, 2), ["solid-red", "ruby"]);
+  assert.deepEqual(rings[0].slice(0, 3), ["red-solid", "red-pastel", "ruby"], "Ruby is Red Deep now");
   assert.ok(rings[0].slice(1).every((id) => isGradientItem("ring", id)));
   assert.deepEqual(lockerItems("color", "colors")[0], ["HOTRED", "BLAZE"]);
   assert.deepEqual(

@@ -50,7 +50,7 @@ test("a Premium item names the achievement that unlocks it; a matching ring and 
 });
 
 test("an item that's just bought, or the same key in another slot, has no unlock", () => {
-  assert.equal(premiumUnlock("ring", "solid-red"), undefined);
+  assert.equal(premiumUnlock("ring", "red-solid"), undefined);
   assert.equal(premiumUnlock("court", "BOS"), undefined);
   assert.equal(premiumUnlock("header", "dynasty"), undefined, "Dynasty is a ring and a name color, not a banner");
 });

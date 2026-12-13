@@ -228,7 +228,7 @@ export const NAME_COLORS: Record<string, NameColor> = {
   SPLASH: { label: "Splash Turquoise", css: "#40E0D0" },
   VIOLET: { label: "Purple Reign", css: "#A78BFA" },
   ROYAL: { label: "Royal Purple", css: "linear-gradient(90deg,#A855F7,#E9D5FF,#7C3AED)", gradient: true },
-  MIDNIGHT: { label: "Midnight", css: "linear-gradient(90deg,#1E3A5F,#60A5FA,#1E3A5F)", gradient: true },
+  MIDNIGHT: { label: "Riptide", css: "linear-gradient(90deg,#3B82F6,#BFDBFE,#2563EB)", gradient: true },
   SUNSET: { label: "Sunset", css: "linear-gradient(90deg,#F97316,#EC4899,#8B5CF6)", gradient: true },
   BLAZE: { label: "Blaze", css: "linear-gradient(90deg,#B91C1C,#F87171,#DC2626)", gradient: true },
   ROSE: { label: "Rose Gold", css: "linear-gradient(90deg,#FDA4AF,#FFF1F2,#E8B4B8)", gradient: true },
@@ -364,6 +364,8 @@ export interface Ring {
   css: string;
   /** The glow from tier III up, when it isn't the first color. */
   glow?: string;
+  /** How it moves from tier II (RingMotion): a spin unless it says otherwise. */
+  motion?: RingMotion;
 }
 
 /** A franchise's ring: its three team colors around the circle. */
@@ -373,7 +375,7 @@ function teamRing(id: string): string {
   return `conic-gradient(${body},${body} 30%,${trim} 30%,${trim} 55%,${third} 55%,${third} 70%,${body} 70%)`;
 }
 
-/** The color families the locker's Colors tab is grouped by, in order: each row a solid and its gradients. */
+/** The color families the locker's Colors tab is grouped by, in order: a row each, its solid first. */
 export const COLOR_FAMILIES = [
   "red",
   "orange",
@@ -383,11 +385,96 @@ export const COLOR_FAMILIES = [
   "blue",
   "purple",
   "pink",
-  "neutral",
+  "silver",
 ] as const;
 export type ColorFamily = (typeof COLOR_FAMILIES)[number];
 
-/** Each Colors name color's and ring's family (teams and Premium have none). */
+/** How a Colors ring wears its color: the columns of the Colors tab, the same for every family. */
+export const RING_FINISHES = ["solid", "pastel", "deep", "metallic", "split", "swirl", "faceted", "double"] as const;
+export type RingFinish = (typeof RING_FINISHES)[number];
+
+/** Each family's light, main and dark shade. */
+const FAMILY_SHADES: Record<ColorFamily, [light: string, main: string, dark: string]> = {
+  red: ["#FCA5A5", "#DC2626", "#7F1D1D"],
+  orange: ["#FDBA74", "#EA580C", "#7C2D12"],
+  yellow: ["#FDE68A", "#EAB308", "#713F12"],
+  green: ["#86EFAC", "#16A34A", "#14532D"],
+  turquoise: ["#99F6E4", "#14B8A6", "#134E4A"],
+  blue: ["#93C5FD", "#2563EB", "#1E3A8A"],
+  purple: ["#C4B5FD", "#7C3AED", "#4C1D95"],
+  pink: ["#F9A8D4", "#DB2777", "#831843"],
+  silver: ["#F4F4F5", "#A1A1AA", "#52525B"],
+};
+
+const FINISH_CSS: Record<RingFinish, (l: string, m: string, d: string) => string> = {
+  solid: (_l, m) => m,
+  pastel: (l) => `linear-gradient(135deg,${l},#FFFFFF,${l})`,
+  deep: (_l, m, d) => `linear-gradient(135deg,${d},${m},#0A0A0A)`,
+  metallic: (l, m, d) => `linear-gradient(135deg,${d},${l} 30%,${m} 50%,${l} 70%,${d})`,
+  split: (_l, m, d) => `conic-gradient(${m} 0 50%,${d} 50% 100%)`,
+  swirl: (l, m, d) => `conic-gradient(${d},${m},${l},${m},${d})`,
+  faceted: (l, m, d) => `repeating-conic-gradient(${l} 0 15deg,${m} 15deg 30deg,${d} 30deg 45deg)`,
+  double: (l, m) => `radial-gradient(closest-side,${m} 0 86%,#0A0A0A 86% 91%,${l} 91% 100%)`,
+};
+
+/**
+ * How a ring moves from tier II on, its own for each finish, and kept (faster) under the glow, glints and comet of
+ * III to V: spin (the halves of a split turn), light (a light travels round a solid), pearl (a pastel's soft sheen
+ * swells and fades), ember (a deep ring smoulders), sheen (a polish sweeps across metal), whirl (a swirl winds back
+ * and forth), tick (a cut gem's facets click round, catching the light), twin (lights run both ways round a double).
+ */
+export type RingMotion = "spin" | "light" | "pearl" | "ember" | "sheen" | "whirl" | "tick" | "twin";
+export const FINISH_MOTION: Record<RingFinish, RingMotion> = {
+  solid: "light",
+  pastel: "pearl",
+  deep: "ember",
+  metallic: "sheen",
+  split: "spin",
+  swirl: "whirl",
+  faceted: "tick",
+  double: "twin",
+};
+
+/** Rings bought before the finishes keep their ids: the slot each now fills ("red-metallic" is "cherry"). */
+const KEPT_RING_IDS: Record<string, string> = {
+  "red-metallic": "cherry",
+  "red-deep": "ruby",
+  "orange-metallic": "bronze",
+  "orange-swirl": "amber",
+  "green-pastel": "mint",
+  "green-deep": "jade",
+  "green-swirl": "toxic",
+  "blue-pastel": "ice",
+  "blue-deep": "ocean",
+  "blue-metallic": "sapphire",
+  "purple-pastel": "lavender",
+  "purple-metallic": "amethyst",
+  "pink-metallic": "rose_gold",
+  "pink-swirl": "coral",
+  "silver-deep": "slate",
+  "silver-metallic": "silver",
+};
+
+const capital = (w: string) => w[0].toUpperCase() + w.slice(1);
+/** The Colors tab's rings by family, then finish: [id, family, finish]. */
+const COLOR_RING_SLOTS: [string, ColorFamily, RingFinish][] = COLOR_FAMILIES.flatMap((family) =>
+  RING_FINISHES.map((finish): [string, ColorFamily, RingFinish] => {
+    const slot = `${family}-${finish}`;
+    return [KEPT_RING_IDS[slot] ?? slot, family, finish];
+  }),
+);
+const COLOR_RINGS: Record<string, Ring> = Object.fromEntries(
+  COLOR_RING_SLOTS.map(([id, family, finish]) => [
+    id,
+    {
+      label: finish === "solid" ? capital(family) : `${capital(family)} ${capital(finish)}`,
+      css: FINISH_CSS[finish](...FAMILY_SHADES[family]),
+      motion: FINISH_MOTION[finish],
+    },
+  ]),
+);
+
+/** Each Colors name color's and ring's family (teams and Premium have none), in the order the tab shows them. */
 export const FAMILY_OF: Record<"color" | "ring", Record<string, ColorFamily>> = {
   color: {
     HOTRED: "red",
@@ -407,23 +494,7 @@ export const FAMILY_OF: Record<"color" | "ring", Record<string, ColorFamily>> = 
     DEVOTION: "pink",
     ROSE: "pink",
   },
-  ring: {
-    ...Object.fromEntries(
-      (
-        [
-          ["red", ["solid-red", "ruby", "cherry", "crimson", "blood_moon", "garnet"]],
-          ["orange", ["solid-orange", "tangerine", "amber", "copper", "bronze"]],
-          ["yellow", ["solid-yellow", "canary", "gold", "honey", "titan"]],
-          ["green", ["solid-green", "mint", "emerald", "jade", "toxic", "venom"]],
-          ["turquoise", ["solid-turquoise", "seafoam", "lagoon", "tidal"]],
-          ["blue", ["solid-blue", "ice", "ocean", "sapphire", "cobalt", "black_ice"]],
-          ["purple", ["solid-purple", "lavender", "orchid", "amethyst", "void"]],
-          ["pink", ["solid-pink", "sakura", "coral", "rose_gold"]],
-          ["neutral", ["solid-white", "platinum", "silver", "pewter", "steel", "slate", "storm", "obsidian"]],
-        ] as [ColorFamily, string[]][]
-      ).flatMap(([family, ids]) => ids.map((id) => [id, family])),
-    ),
-  },
+  ring: Object.fromEntries(COLOR_RING_SLOTS.map(([id, family]) => [id, family])),
 };
 
 export const RINGS: Record<string, Ring> = {
@@ -431,62 +502,28 @@ export const RINGS: Record<string, Ring> = {
   ...Object.fromEntries(KITS.map((k) => [kitKey(k.id), { label: k.label, css: k.base }])),
   // --- the franchises' rings, earned with their name colors ---
   ...Object.fromEntries(COSMETIC_TEAMS.map((t) => [t.id, { label: t.team, css: teamRing(t.id) }])),
-  bronze: { label: "Bronze", css: "linear-gradient(135deg,#B87333,#E3A06B,#8A5523)" },
-  silver: { label: "Silver", css: "linear-gradient(135deg,#9CA3AF,#F3F4F6,#6B7280)" },
-  coral: { label: "Coral", css: "linear-gradient(135deg,#FB7185,#FECDD3,#E11D48)" },
-  mint: { label: "Mint", css: "linear-gradient(135deg,#6EE7B7,#D1FAE5,#10B981)" },
-  slate: { label: "Slate", css: "linear-gradient(135deg,#475569,#94A3B8,#334155)" },
-  canary: { label: "Canary", css: "linear-gradient(135deg,#FDE047,#FEF9C3,#EAB308)" },
-  tangerine: { label: "Tangerine", css: "linear-gradient(135deg,#FB923C,#FFEDD5,#EA580C)" },
-  orchid: { label: "Orchid", css: "linear-gradient(135deg,#C084FC,#F3E8FF,#9333EA)" },
+  // --- the Colors tab: every color family in every finish ---
+  ...COLOR_RINGS,
   citrus: { label: "Citrus", css: "conic-gradient(#FACC15,#84CC16,#FDE047,#22C55E,#FACC15)" },
   dusk: { label: "Dusk", css: "conic-gradient(#F59E0B,#DB2777,#7C3AED,#DB2777,#F59E0B)" },
-  copper: { label: "Copper", css: "linear-gradient(135deg,#B45309,#FDBA74,#92400E)" },
-  ice: { label: "Ice", css: "linear-gradient(135deg,#7DD3FC,#E0F2FE,#38BDF8)" },
-  amber: { label: "Amber", css: "linear-gradient(135deg,#F59E0B,#FEF3C7,#D97706)" },
-  lavender: { label: "Lavender", css: "linear-gradient(135deg,#A78BFA,#EDE9FE,#7C3AED)" },
-  jade: { label: "Jade", css: "linear-gradient(135deg,#047857,#6EE7B7,#064E3B)" },
-  lagoon: { label: "Lagoon", css: "linear-gradient(135deg,#0D9488,#99F6E4,#115E59)" },
-  gold: { label: "Gold", css: "linear-gradient(135deg,#D4A017,#FFE58A,#B8860B)" },
   flame: { label: "Flame", css: "conic-gradient(#F97316,#FACC15,#EF4444,#F97316,#FDBA74,#F97316)" },
   lightning: { label: "Lightning", css: "linear-gradient(135deg,#FDE047,#FFFFFF,#60A5FA)" },
-  sapphire: { label: "Sapphire", css: "linear-gradient(135deg,#1D4ED8,#93C5FD,#1E3A8A)" },
-  ocean: { label: "Ocean", css: "linear-gradient(135deg,#0369A1,#7DD3FC,#0C4A6E)" },
-  cherry: { label: "Cherry", css: "linear-gradient(135deg,#BE123C,#FDA4AF,#9F1239)" },
   ember: { label: "Ember", css: "conic-gradient(#7C2D12,#F97316,#FDE68A,#F97316,#7C2D12)" },
-  sakura: { label: "Sakura", css: "linear-gradient(135deg,#F9A8D4,#FFF1F2,#DB2777)" },
-  steel: { label: "Steel", css: "linear-gradient(135deg,#64748B,#E2E8F0,#334155)" },
   crown: { label: "Crown", css: "conic-gradient(#FACC15,#A855F7,#FACC15,#A855F7,#FACC15)" },
-  platinum: { label: "Platinum", css: "linear-gradient(135deg,#E5E7EB,#FFFFFF,#9CA3AF,#E5E7EB)" },
-  ruby: { label: "Ruby", css: "linear-gradient(135deg,#DC2626,#FCA5A5,#991B1B)" },
   neon: { label: "Neon", css: "conic-gradient(#22D3EE,#A3E635,#F472B6,#22D3EE,#818CF8,#22D3EE)" },
-  amethyst: { label: "Amethyst", css: "linear-gradient(135deg,#7C3AED,#DDD6FE,#5B21B6)" },
-  toxic: { label: "Toxic", css: "conic-gradient(#22C55E,#86EFAC,#14532D,#22C55E,#4ADE80,#22C55E)" },
   sunset: { label: "Sunset", css: "linear-gradient(135deg,#F97316,#EC4899,#8B5CF6)" },
-  rose_gold: { label: "Rose Gold", css: "linear-gradient(135deg,#E8B4B8,#FFF1F2,#C08B8B)" },
   inferno: { label: "Inferno", css: "conic-gradient(#DC2626,#F97316,#FACC15,#F97316,#DC2626)" },
-  black_ice: { label: "Black Ice", css: "linear-gradient(135deg,#0F172A,#38BDF8,#0F172A)" },
   magma: { label: "Magma", css: "linear-gradient(135deg,#7F1D1D,#EF4444,#FCD34D)" },
   spirit: { label: "Team Spirit", css: "conic-gradient(#552583,#FDB927,#007A33,#CE1141,#1D428A,#552583)" },
-  venom: { label: "Venom", css: "conic-gradient(#14532D,#A3E635,#052E16,#A3E635,#14532D)" },
   royal: { label: "Royal", css: "linear-gradient(135deg,#1E3A8A,#FDE68A,#1E40AF)" },
   nova: { label: "Nova", css: "conic-gradient(#F0F9FF,#38BDF8,#6366F1,#F0F9FF)" },
-  tidal: { label: "Tidal", css: "conic-gradient(#0C4A6E,#22D3EE,#E0F2FE,#22D3EE,#0C4A6E)" },
-  honey: { label: "Honey", css: "linear-gradient(135deg,#CA8A04,#FEF08A,#A16207)" },
   diamond: { label: "Diamond", css: "conic-gradient(#A5F3FC,#E0E7FF,#F0ABFC,#A5F3FC,#BAE6FD,#A5F3FC)" },
-  emerald: { label: "Emerald", css: "linear-gradient(135deg,#059669,#34D399,#065F46)" },
-  obsidian: { label: "Obsidian", css: "linear-gradient(135deg,#1F2937,#4B5563,#111827)" },
   solar: { label: "Solar", css: "conic-gradient(#FACC15,#F97316,#EF4444,#FACC15,#FDE047,#FACC15)" },
   aurora: { label: "Aurora", css: "conic-gradient(#34D399,#60A5FA,#A78BFA,#34D399,#2DD4BF,#34D399)" },
-  blood_moon: { label: "Blood Moon", css: "conic-gradient(#450A0A,#DC2626,#FCA5A5,#DC2626,#450A0A)" },
   prism: { label: "Prism", css: "conic-gradient(#EF4444,#FBBF24,#34D399,#60A5FA,#C084FC,#EF4444)" },
-  storm: { label: "Storm", css: "conic-gradient(#1E293B,#94A3B8,#F8FAFC,#94A3B8,#1E293B)" },
-  crimson: { label: "Crimson", css: "conic-gradient(#7F1D1D,#F87171,#FEE2E2,#F87171,#7F1D1D)" },
-  void: { label: "Void", css: "conic-gradient(#0F172A,#6366F1,#0F172A,#8B5CF6,#0F172A)" },
   galaxy: { label: "Galaxy", css: "conic-gradient(#312E81,#7C3AED,#EC4899,#F59E0B,#312E81)" },
   opal: { label: "Opal", css: "conic-gradient(#FDE68A,#C4B5FD,#99F6E4,#FBCFE8,#FDE68A)" },
   celestial: { label: "Celestial", css: "conic-gradient(#1E3A5F,#FDE68A,#1E3A5F,#E0E7FF,#1E3A5F)" },
-  titan: { label: "Titan", css: "conic-gradient(#78350F,#FBBF24,#FFFBEB,#FBBF24,#78350F)" },
   nebula: { label: "Nebula", css: "conic-gradient(#4C1D95,#F472B6,#22D3EE,#4C1D95)" },
   rainbow: { label: "Rainbow", css: "conic-gradient(#EF4444,#F59E0B,#22C55E,#3B82F6,#A855F7,#EF4444)" },
   hologram: { label: "Hologram", css: "conic-gradient(#F0ABFC,#67E8F9,#FDE047,#A3E635,#F0ABFC)" },
@@ -509,18 +546,7 @@ export const RINGS: Record<string, Ring> = {
   legacy: { label: "Legacy", css: "conic-gradient(#D4A017,#1F2937,#D4A017,#FFFFFF,#D4A017)" },
   apex: { label: "Apex", css: "conic-gradient(#0F172A,#F43F5E,#FBBF24,#0F172A)" },
   // --- solid rings: one flat color ---
-  "solid-red": { label: "Red", css: "#DC2626" },
-  "solid-orange": { label: "Orange", css: "#EA580C" },
-  "solid-yellow": { label: "Yellow", css: "#EAB308" },
-  "solid-green": { label: "Green", css: "#16A34A" },
-  "solid-turquoise": { label: "Turquoise", css: "#14B8A6" },
-  "solid-white": { label: "White", css: "#E4E4E7" },
-  "solid-blue": { label: "Blue", css: "#2563EB" },
-  "solid-purple": { label: "Purple", css: "#7C3AED" },
-  "solid-pink": { label: "Pink", css: "#DB2777" },
   // --- more gradients within one color family ---
-  seafoam: { label: "Seafoam", css: "linear-gradient(135deg,#5EEAD4,#CCFBF1,#14B8A6)" },
-  cobalt: { label: "Cobalt", css: "linear-gradient(135deg,#1E40AF,#60A5FA,#1E3A8A)" },
-  garnet: { label: "Garnet", css: "linear-gradient(135deg,#881337,#FB7185,#4C0519)" },
-  pewter: { label: "Pewter", css: "linear-gradient(135deg,#52525B,#D4D4D8,#3F3F46)" },
 };
+/** How a ring moves from tier II (RingMotion): its finish's motion, or a spin (teams, Premium, the kits). */
+export const ringMotion = (id: string): RingMotion => RINGS[id]?.motion ?? "spin";

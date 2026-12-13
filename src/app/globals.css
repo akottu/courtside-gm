@@ -230,6 +230,68 @@ body {
   animation: cosmetic-spin 2.5s linear infinite;
 }
 
+/* The Colors rings' own motions from tier II (RingMotion; Avatar runs them faster from III). */
+.cosmetic-spin-back {
+  animation: cosmetic-spin 4s linear infinite reverse;
+}
+
+@keyframes cosmetic-ember {
+  50% {
+    filter: brightness(1.5) saturate(1.25);
+  }
+}
+
+.cosmetic-ember {
+  animation: cosmetic-ember 2.8s ease-in-out infinite;
+}
+
+@keyframes cosmetic-pearl {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.cosmetic-pearl {
+  animation: cosmetic-pearl 3s ease-in-out infinite;
+}
+
+/* A band three times the ring's width: it starts wholly off one side and ends wholly off the other. */
+@keyframes cosmetic-sheen {
+  from {
+    background-position: 150% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
+}
+
+.cosmetic-sheen {
+  animation: cosmetic-sheen 2.6s linear infinite;
+}
+
+@keyframes cosmetic-whirl {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-270deg);
+  }
+}
+
+.cosmetic-whirl {
+  animation: cosmetic-whirl 3.2s ease-in-out infinite;
+}
+
+/* A facet (15 degrees) at a time: a quarter of a second each, 24 to the turn. */
+.cosmetic-tick {
+  animation: cosmetic-spin 6s steps(24) infinite;
+}
+
 /* A banner's design sways side to side (tier II), drawn a quarter wider than the banner so it never leaves it. */
 @keyframes cosmetic-sway {
   from {
@@ -415,6 +477,12 @@ body {
   .animate-ticker,
   .cosmetic-spin,
   .cosmetic-spin-fast,
+  .cosmetic-spin-back,
+  .cosmetic-ember,
+  .cosmetic-pearl,
+  .cosmetic-sheen,
+  .cosmetic-whirl,
+  .cosmetic-tick,
   .cosmetic-sway,
   .cosmetic-slide,
   .cosmetic-spotlight,

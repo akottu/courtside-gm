@@ -135,8 +135,11 @@ test("a kit dresses every slot not chosen: the pinny, its name color, ring, cour
 });
 
 test("what's chosen is worn over the kit, and a kit's look reads back as it was built", () => {
-  const s = parseStyle('style:{"d":"moss","a":"jersey:1","r":"gold","k":"BOS"}');
-  assert.deepEqual([s.avatar, s.ring, s.court, s.color, s.header], ["jersey:1", "gold", "BOS", "kit-moss", "kit-moss"]);
+  const s = parseStyle('style:{"d":"moss","a":"jersey:1","r":"cherry","k":"BOS"}');
+  assert.deepEqual(
+    [s.avatar, s.ring, s.court, s.color, s.header],
+    ["jersey:1", "cherry", "BOS", "kit-moss", "kit-moss"],
+  );
   assert.deepEqual(parseStyle(buildStyle(s)), s);
 });
 
@@ -152,11 +155,11 @@ test("a default has no tiers", () => {
 });
 
 test("an unknown kit is ignored, and a value with no kit (a guest, the CPU) keeps its empty slots", () => {
-  assert.deepEqual(parseStyle('style:{"d":"neon","r":"gold"}'), { avatar: null, ring: "gold" });
+  assert.deepEqual(parseStyle('style:{"d":"neon","r":"cherry"}'), { avatar: null, ring: "cherry" });
   assert.deepEqual(parseStyle(null), { avatar: null });
 });
 
 test("every slot's tier reads back up to V; past V is dropped", () => {
-  const s = parseStyle('style:{"a":"jersey:1","at":5,"r":"gold","rt":4,"c":"glacier","ct":6}');
+  const s = parseStyle('style:{"a":"jersey:1","at":5,"r":"cherry","rt":4,"c":"glacier","ct":6}');
   assert.deepEqual([s.avatarTier, s.ringTier, s.colorTier], [5, 4, undefined]);
 });

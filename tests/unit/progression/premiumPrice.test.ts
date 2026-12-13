@@ -18,7 +18,7 @@ test("a solid color costs 500 in every slot, a one-family gradient 1,000, a team
   assert.deepEqual(
     [
       cosmeticPrice("color:SKY"),
-      cosmeticPrice("ring:solid-red"),
+      cosmeticPrice("ring:red-solid"),
       cosmeticPrice("court:court-red"),
       cosmeticPrice("header:band-navy"),
     ],
@@ -27,7 +27,7 @@ test("a solid color costs 500 in every slot, a one-family gradient 1,000, a team
   assert.deepEqual(
     [
       cosmeticPrice("color:ROYAL"),
-      cosmeticPrice("ring:cobalt"),
+      cosmeticPrice("ring:blue-swirl"),
       cosmeticPrice("court:court-ocean"),
       cosmeticPrice("header:band-royal"),
     ],
@@ -41,7 +41,7 @@ test("a solid color costs 500 in every slot, a one-family gradient 1,000, a team
 });
 
 test("Colors and Teams upgrades cost tier I times 2, 4, 10 and 20", () => {
-  assert.deepEqual(prices("ring", "solid-red"), [500, 1000, 2000, 5000, 10_000]);
+  assert.deepEqual(prices("ring", "red-solid"), [500, 1000, 2000, 5000, 10_000]);
   assert.deepEqual(prices("court", "BOS"), [2500, 5000, 10_000, 25_000, 50_000]);
 });
 
@@ -86,7 +86,7 @@ test("the Premium shelf: the multi-color rings and names, the special courts and
 test("a one-family gradient, a team's item, a jersey and a practice kit aren't Premium", () => {
   assert.deepEqual(
     [
-      isPremiumItem("ring", "cobalt"),
+      isPremiumItem("ring", "blue-swirl"),
       isPremiumItem("court", "BOS"),
       isPremiumItem("header", "band-royal"),
       isPremiumItem("jersey", "12"),

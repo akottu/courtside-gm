@@ -85,7 +85,7 @@ test("in Colors every name color and ring has a color family, each led by its on
   // Name colors: each family is a solid and its gradient.
   assert.deepEqual(
     lockerItems("color", "colors").map((g) => g.length),
-    COLOR_FAMILIES.filter((f) => f !== "neutral").map(() => 2),
+    COLOR_FAMILIES.filter((f) => f !== "silver").map(() => 2),
   );
   assert.equal(lockerItems("ring", "colors").length, COLOR_FAMILIES.length);
 });
