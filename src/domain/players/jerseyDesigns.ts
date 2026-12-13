@@ -40,7 +40,9 @@ export type JerseyDetail =
   /** Digital: steps of small squares down both sides, thinning toward the middle (the Goon Squad). */
   | { kind: "pixels"; color: string }
   /** Monster fangs: a row hanging across the chest and a row up from the hem (the Monstars). */
-  | { kind: "spikes"; color: string };
+  | { kind: "spikes"; color: string }
+  /** Stripes up the wearer's right side only (The Floridians, 1970-72). */
+  | { kind: "rightStripes"; colors: string[] };
 
 export interface JerseyShape {
   d: string;
@@ -189,6 +191,9 @@ export function jerseyArt(detail: JerseyDetail | undefined): JerseyArt {
         }
       return art(shapes);
     }
+    case "rightStripes":
+      // The wearer's right is the viewer's left.
+      return art(detail.colors.map((fill, k) => ({ d: rect(21 + k * 5, 30, 4, 70), fill })));
     case "spikes":
       return art([
         // A row of fangs hanging across the chest, above the number.

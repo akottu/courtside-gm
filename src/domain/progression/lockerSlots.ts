@@ -6,6 +6,8 @@ import { cosmeticTeamIndex, isCosmeticTeam } from "./franchises";
 import { COURTS, HEADERS, isPremiumItem, PREMIUM_ITEMS } from "./premiumCosmetics";
 import { parseTierItem, SLOTS, tierPrice, type Slot, type Tier, type UpperTier } from "./cosmeticTiers";
 import { isKitKey, kitKey, KITS, pinnyKit } from "./practiceKits";
+import { kitPrice, kitTeam } from "./teamKits";
+import { jerseyEra } from "@/domain/players/jerseyEras";
 
 /**
  * The locker's five slots (jersey, name, ring, court, header): what's worn
@@ -57,8 +59,9 @@ function itemExists(slot: Exclude<Slot, "jersey">, key: string): boolean {
   }
 }
 
-/** What a cosmetic id costs at its tier ("ring:gold@2"), or null if it isn't one. */
+/** What a cosmetic id costs at its tier ("ring:gold@2"), or a team's kit ("uniform:lakers:alt"), or null if it isn't one. */
 export function cosmeticPrice(id: string): number | null {
+  if (id.startsWith("uniform:")) return kitPrice(id);
   const item = parseTierItem(id);
   if (!item) return null;
   const base = tierOnePrice(item.slot, item.key);
@@ -93,7 +96,9 @@ export function wornItems(style: ProfileStyle): Record<Slot, WornItem | null> {
       : item(
           "jersey",
           jersey,
-          legend ? (jersey?.includes("-") ? `${legend.name} #${legend.number}` : legend.name) : undefined,
+          legend
+            ? `${jersey?.includes("-") ? `${legend.name} #${legend.number}` : legend.name}${kitLabel(legend, style.uniform)}`
+            : undefined,
           style.avatarTier,
         ),
     color: item("color", style.color, labelOf(style.color, NAME_COLORS), style.colorTier),
@@ -102,6 +107,12 @@ export function wornItems(style: ProfileStyle): Record<Slot, WornItem | null> {
     header: item("header", style.header, style.header ? HEADERS[style.header]?.label : undefined, style.headerTier),
   };
   return Object.fromEntries(SLOTS.map((s) => [s, worn[s]])) as Record<Slot, WornItem | null>;
+}
+
+/** " · Purple" for a jersey worn in one of its team's other kits, named as its era names it. */
+function kitLabel(legend: { teams: string[]; season?: number }, uniform: ProfileStyle["uniform"]): string {
+  const era = uniform ? jerseyEra(kitTeam(legend.teams[0] ?? ""), legend.season) : null;
+  return era && uniform ? ` · ${era.kits[uniform].name}` : "";
 }
 
 const TIER_FIELD = {

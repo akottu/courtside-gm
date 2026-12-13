@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { jerseyAvatarPlayer, NO_AVATAR } from "@/domain/players/jerseyAvatar";
+import { KITS as TEAM_KIT_NAMES, type Kit } from "@/domain/players/jerseyEras";
 import { COURTS, HEADERS, type Tier } from "./premiumCosmetics";
 import { NAME_EFFECTS, SLOT_TOP_TIER, tierEffects, withTier, type Slot, type UpperTier } from "./cosmeticTiers";
 import { isKitKey, kitById, kitKey, KITS, pinnyAvatar, pinnyKit, type KitId } from "./practiceKits";
@@ -14,6 +15,7 @@ import { isKitKey, kitById, kitKey, KITS, pinnyAvatar, pinnyKit, type KitId } fr
  *   'style:{"a":"jersey:23","c":"LAL","r":"gold"}'   picture plus extras
  *   'style:{"r":"dynasty","rt":3,"k":"BOS","h":"aurora"}'   premium: ring tier, court, header
  *   'style:{"d":"fog","r":"gold"}'   a practice kit: every slot not chosen wears the kit's default
+ *   'style:{"a":"jersey:23:Lakers","u":"alt"}'   a jersey in one of its team's other kits (teamKits.ts)
  *
  * Every account has a kit (src/domain/progression/practiceKits): no slot is
  * ever empty, and a photo is never shown (the kit's pinny is). Only a value
@@ -40,6 +42,8 @@ export interface ProfileStyle {
   colorTier?: UpperTier;
   /** A jersey picture's tier past I. */
   avatarTier?: UpperTier;
+  /** The jersey's kit when it isn't its team's free one: "home", "away" or "alt" (src/domain/progression/teamKits). */
+  uniform?: Kit;
   /** The court behind the GM's roster (COURTS). */
   court?: string;
   /** The banner across their profile (HEADERS). */
@@ -79,6 +83,7 @@ export function parseStyle(value: string | null | undefined): ProfileStyle {
     const ringTier = tier("ring", raw.rt, ring);
     const colorTier = tier("color", raw.ct, color);
     const avatarTier = tier("jersey", raw.at, jerseyAvatarPlayer(avatar));
+    const uniform = jerseyAvatarPlayer(avatar) && TEAM_KIT_NAMES.includes(raw.u as Kit) ? (raw.u as Kit) : undefined;
     const courtTier = tier("court", raw.kt, court);
     const headerTier = tier("header", raw.ht, header);
     const dflt = (worn: string | undefined) => worn ?? (kit ? kitKey(kit) : undefined);
@@ -91,6 +96,7 @@ export function parseStyle(value: string | null | undefined): ProfileStyle {
       ...(ringTier ? { ringTier } : {}),
       ...(colorTier ? { colorTier } : {}),
       ...(avatarTier ? { avatarTier } : {}),
+      ...(uniform ? { uniform } : {}),
       ...(dflt(court) ? { court: dflt(court) } : {}),
       ...(dflt(header) ? { header: dflt(header) } : {}),
       ...(courtTier ? { courtTier } : {}),
@@ -102,8 +108,19 @@ export function parseStyle(value: string | null | undefined): ProfileStyle {
 }
 
 export function buildStyle(style: ProfileStyle): string | null {
-  const avatarTier = jerseyAvatarPlayer(style.avatar) ? style.avatarTier : undefined;
-  if (!style.kit && !style.color && !style.ring && !style.title && !style.court && !style.header && !avatarTier)
+  const jersey = !!jerseyAvatarPlayer(style.avatar);
+  const avatarTier = jersey ? style.avatarTier : undefined;
+  const uniform = jersey ? style.uniform : undefined;
+  if (
+    !style.kit &&
+    !style.color &&
+    !style.ring &&
+    !style.title &&
+    !style.court &&
+    !style.header &&
+    !avatarTier &&
+    !uniform
+  )
     return style.avatar;
   return (
     STYLE_PREFIX +
@@ -116,6 +133,7 @@ export function buildStyle(style: ProfileStyle): string | null {
       rt: style.ring ? style.ringTier : undefined,
       ct: style.color ? style.colorTier : undefined,
       at: avatarTier,
+      u: uniform,
       k: style.court,
       h: style.header,
       kt: style.court ? style.courtTier : undefined,

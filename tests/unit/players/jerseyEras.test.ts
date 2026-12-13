@@ -25,14 +25,20 @@ test("every designed team's eras run oldest first without gaps or overlaps, each
   }
 });
 
+test("old teams outside the locker change with the seasons too: the Floridians' orange, then black and magenta", () => {
+  assert.equal(jerseyEra("Floridians", 1970)?.label, "Miami");
+  assert.equal(jerseyEra("Floridians", 1971)?.label, "The Floridians");
+  assert.equal(jerseyEra("Squires", 1975)?.label, "Orange and brown");
+});
+
 // ── Sad ──────────────────────────────────────────────────────────────
 
 test("a jersey without a season wears the team's latest era", () => {
   assert.equal(jerseyEra("Lakers")?.label, "Modern");
 });
 
-test("a team not designed by era has none", () => {
-  assert.equal(jerseyEra("Nationals", 1950), null);
+test("a season before a team's first era wears that first era", () => {
+  assert.equal(jerseyEra("Bobcats", 1990)?.label, "Bobcats orange");
 });
 
 // ── Invalid ──────────────────────────────────────────────────────────

@@ -1,28 +1,26 @@
 /**
- * Action: drawing a current team's jersey with its signature detail
- * (jerseyColors' designs, drawn by jerseyArt). Every current team has one, no
- * two teams wear the same body color with the same detail, and team cosmetics
- * (name colors, headers) keep the team's colors when the jersey changes them.
+ * Action: drawing a team's jersey with its signature detail (its kits by era, drawn by jerseyArt). Every kit has
+ * one, no two teams' free kits today look the same, and team cosmetics (name colors, headers) keep the team's colors
+ * when the jersey changes them.
  *
- * Sad path: an older team (SuperSonics) has no design and keeps the thin side
- * lines. Invalid input: no detail at all draws nothing but the side lines.
+ * Sad path: a team's palette has no detail. Invalid input: no detail at all draws nothing but the side lines.
  */
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { JERSEY_DESIGN_TEAMS, jerseyColors, teamPalette } from "@/domain/players/jerseyColors";
+import { jerseyColors, teamPalette } from "@/domain/players/jerseyColors";
+import { TEAM_KITS } from "@/domain/players/jerseyEras";
 import { jerseyArt } from "@/domain/players/jerseyDesigns";
-import { FRANCHISES } from "@/domain/progression/franchises";
 
 // ── Happy path ────────────────────────────────────────────────────────────────
 
-test("every current franchise's jersey has a design, and only those", () => {
-  assert.deepEqual([...JERSEY_DESIGN_TEAMS].sort(), FRANCHISES.map((f) => f.team).sort());
-  for (const f of FRANCHISES) assert.ok(jerseyColors([f.team]).detail, f.team);
+test("every kit of every era has a design", () => {
+  for (const [team, { eras }] of Object.entries(TEAM_KITS))
+    for (const era of eras) for (const kit of Object.values(era.kits)) assert.ok(kit.detail, `${team} ${era.label}`);
 });
 
-test("no two teams wear the same body, trim and number colors with the same detail", () => {
+test("no two teams' free kits today wear the same body, trim and number colors with the same detail", () => {
   const seen = new Map<string, string>();
-  for (const team of JERSEY_DESIGN_TEAMS) {
+  for (const team of Object.keys(TEAM_KITS)) {
     const { body, trim, number, detail } = jerseyColors([team]);
     const key = `${body.toUpperCase()} ${trim.toUpperCase()} ${number.toUpperCase()} ${detail!.kind}`;
     assert.equal(seen.get(key), undefined, `${team} looks like ${seen.get(key)} (${key})`);
@@ -58,11 +56,27 @@ test("a jersey in a new color leaves the team's cosmetics in the team's colors",
 
 // ── Sad path ──────────────────────────────────────────────────────────────────
 
-test("an older team outside the locker has no design and keeps the thin side lines", () => {
-  const royals = jerseyColors(["Nationals"]);
-  assert.equal(royals.detail, undefined);
-  assert.deepEqual(jerseyArt(royals.detail), { shapes: [], sideLines: true });
-  assert.deepEqual(teamPalette("Nationals"), royals);
+test("an older team outside the locker wears a design of its own; its team palette stays plain", () => {
+  const nats = jerseyColors(["Nationals"], undefined, undefined, 1955);
+  assert.equal(nats.detail?.kind, "sideStripes");
+  assert.equal(teamPalette("Nationals").detail, undefined);
+  assert.deepEqual(
+    jerseyArt(undefined),
+    { shapes: [], sideLines: true },
+    "a jersey without a detail keeps the thin lines",
+  );
+});
+
+test("The Floridians' stripes run up one side only", () => {
+  const art = jerseyArt(jerseyColors(["Floridians"], undefined, undefined, 1971).detail);
+  assert.deepEqual(
+    art.shapes.map((s) => s.fill),
+    ["#E0218A", "#FF7F00"],
+  );
+  assert.ok(
+    art.shapes.every((s) => Number(/^M(\d+)/.exec(s.d)![1]) < 50),
+    "all on the left of the drawing",
+  );
 });
 
 test("the locker's teams outside the thirty wear a design of their own, without changing their team cosmetics", () => {

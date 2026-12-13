@@ -1,5 +1,6 @@
 import type { JerseyLook } from "./jerseyColors";
 import type { JerseyDetail } from "./jerseyDesigns";
+import { OTHER_TEAM_KITS } from "./jerseyErasOther";
 
 /**
  * A team's jerseys by era: a jersey's season picks the look it was actually worn in (Kobe's Lakers have side
@@ -38,8 +39,8 @@ const K = "#0A0A0A";
 const kit = (name: string, look: JerseyLook): KitLook => ({ name, ...look });
 const d = (detail: JerseyDetail) => detail;
 
-/** Teams designed by era so far (the rest still wear JERSEY_DESIGNS and the colorways in jerseyColorways.ts). */
-export const TEAM_KITS: Record<string, TeamKits> = {
+/** The locker's forty teams, whose two other kits are sold (src/domain/progression/teamKits). */
+const LOCKER_TEAM_KITS: Record<string, TeamKits> = {
   Celtics: {
     free: "away",
     eras: [
@@ -3727,6 +3728,12 @@ export const TEAM_KITS: Record<string, TeamKits> = {
     ],
   },
 };
+
+/** Every team's jerseys by era: the locker's forty, then the rest (jerseyErasOther.ts). */
+export const TEAM_KITS: Record<string, TeamKits> = { ...LOCKER_TEAM_KITS, ...OTHER_TEAM_KITS };
+
+/** Whether a team's other two kits are for sale: the locker's forty teams. */
+export const sellsKits = (team: string): boolean => Object.prototype.hasOwnProperty.call(LOCKER_TEAM_KITS, team);
 
 /** A team's era for a season: the era it falls in, the latest era without a season, or null for a team without eras. */
 export function jerseyEra(team: string, season?: number): JerseyEra | null {

@@ -1,4 +1,5 @@
 import PlayerSilhouette from "./PlayerSilhouette";
+import type { Kit } from "@/domain/players/jerseyEras";
 import PracticePinny from "./PracticePinny";
 import { firstHex, parseStyle, ringMotion, RINGS, type RingMotion } from "@/domain/progression/cosmetics";
 import {
@@ -91,7 +92,14 @@ export default function Avatar({ name, url, size = 32, className = "" }: AvatarP
   const pad = Math.max(2, Math.round(size * 0.09));
   const plain = style.ring ? RINGS[style.ring] : undefined;
   const picture = (inner: number, extra = "") => (
-    <Picture name={name} url={style.avatar} size={inner} tier={style.avatarTier ?? 1} className={extra} />
+    <Picture
+      name={name}
+      url={style.avatar}
+      size={inner}
+      tier={style.avatarTier ?? 1}
+      kit={style.uniform}
+      className={extra}
+    />
   );
   if (!plain) return picture(size, className);
   // A ring: the picture sits inside a circle of the ring's colors. II moves in its finish's own way (a spin, a light
@@ -164,6 +172,7 @@ function Picture({
   url,
   size,
   tier,
+  kit,
   className = "",
 }: {
   name: string | null;
@@ -171,6 +180,8 @@ function Picture({
   size: number;
   /** A jersey's tier: II silver, III gold, IV its group's sheen, V that sheen sparkling (jerseyFoil). */
   tier: Tier;
+  /** The jersey's kit when it isn't the team's free one. */
+  kit?: Kit;
   className?: string;
 }) {
   const label = name ?? "GM";
@@ -188,6 +199,7 @@ function Picture({
         <PlayerSilhouette
           teams={legend.teams}
           season={legend.season}
+          colorway={kit}
           number={jerseyNumber(legend)}
           name={legend.name}
           className="h-full w-full"

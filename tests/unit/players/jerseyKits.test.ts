@@ -1,9 +1,9 @@
-// A team's jersey in another colorway (jerseyColors with a colorway, src/domain/players/jerseyColors.ts; the
-// colorways in jerseyColorways.ts): every locker team has its usual jersey and two more.
+// A team's jersey in one of its kits (jerseyColors with a kit, src/domain/players/jerseyColors.ts; the kits by era in
+// jerseyEras.ts): every locker team has its free kit and two more for sale.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { jerseyColors } from "@/domain/players/jerseyColors";
-import { TEAM_COLORWAYS, USUAL_COLORWAY } from "@/domain/players/jerseyColorways";
+import { KITS, sellsKits, TEAM_KITS } from "@/domain/players/jerseyEras";
 import { JERSEYS } from "@/domain/players/jerseyIndex.generated";
 
 // ── Happy ────────────────────────────────────────────────────────────
@@ -27,27 +27,25 @@ test("a kit keeps the era's signature detail, recoloured where it has to be", ()
   assert.equal(red.body, "#ED174C");
 });
 
-test("every locker team has its usual jersey's name and two more colorways, with ids safe to store", () => {
+test("every locker team sells the two kits besides its free one, and the teams outside the locker don't", () => {
   const teams = new Set(JERSEYS.map((j) => j.team));
-  assert.deepEqual([...Object.keys(TEAM_COLORWAYS)].sort(), Array.from(teams).sort());
   for (const team of Array.from(teams)) {
-    assert.ok(USUAL_COLORWAY[team], team);
-    const ids = TEAM_COLORWAYS[team].map((c) => c.id);
-    assert.equal(new Set(ids).size, 2, team);
-    for (const id of ids) assert.match(id, /^[a-z]+(-[a-z]+)*$/, `${team}: ${id}`);
-    assert.ok(!ids.includes(USUAL_COLORWAY[team].toLowerCase()), `${team}: an extra colorway isn't the usual one`);
+    assert.ok(sellsKits(team), team);
+    assert.equal(KITS.filter((k) => k !== TEAM_KITS[team].free).length, 2, team);
   }
+  assert.equal(sellsKits("Floridians"), false);
 });
 
 // ── Sad ──────────────────────────────────────────────────────────────
 
-test("a colorway another team has but this one doesn't is the usual jersey", () => {
-  assert.deepEqual(jerseyColors(["Celtics"], undefined, "gold"), jerseyColors(["Celtics"]));
+test("a kit the team's free one already is changes nothing", () => {
+  assert.deepEqual(jerseyColors(["Celtics"], undefined, "away"), jerseyColors(["Celtics"]));
 });
 
 // ── Invalid ──────────────────────────────────────────────────────────
 
-test("an unknown colorway, or a name off the prototype, is the usual jersey", () => {
-  for (const id of ["nope", "", "constructor"])
+test("an unknown kit (an old colorway id), or a name off the prototype, is the free kit", () => {
+  for (const id of ["nope", "", "constructor", "white"])
     assert.deepEqual(jerseyColors(["Bulls"], undefined, id), jerseyColors(["Bulls"]), id);
+  for (const team of ["Nope", "", "constructor"]) assert.equal(sellsKits(team), false, team);
 });

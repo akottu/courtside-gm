@@ -7,6 +7,7 @@ import playersData from "@/content/players.json";
 import { JERSEY_MIN_RATING, jerseyCatalog, jerseyPlayers } from "@/domain/players/jerseyCatalog";
 import { AVATAR_JERSEYS } from "@/domain/players/jerseyAvatar";
 import { JERSEY_PLAYERS, JERSEYS } from "@/domain/players/jerseyIndex.generated";
+import { TEAM_KITS } from "@/domain/players/jerseyEras";
 import type { Player, PoolEntry } from "@/domain/types";
 
 const DIR = join(process.cwd(), "src/content/pools");
@@ -40,4 +41,14 @@ test("config: every pool version rated 90+ has its jersey in the locker, named a
     renamed.map((e) => `${e.name} is "${names.get(e.playerId)}"`),
     [],
   );
+});
+
+test("config: every team a pool card wears has jerseys by era (src/domain/players/jerseyEras.ts)", () => {
+  const entries = readdirSync(DIR)
+    .filter((f) => f.endsWith(".json"))
+    .flatMap((f) => JSON.parse(readFileSync(join(DIR, f), "utf8")) as PoolEntry[]);
+  const missing = new Set(
+    entries.map((e) => e.teams[0]?.split("/")[0].trim()).filter((t): t is string => !!t && !TEAM_KITS[t]),
+  );
+  assert.deepEqual(Array.from(missing), []);
 });
