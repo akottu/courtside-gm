@@ -1,187 +1,197 @@
-import type { CSSProperties } from "react";
 import StoryStage from "./StoryStage";
-import { type Acts, ON, OFF, animations, rand, stays, timing } from "./storyKit";
+import { type Acts, ON, OFF, animations, stays, timing } from "./storyKit";
+import type { Stops } from "./storyKeyframes";
 
 /**
- * Midnight's story, an act at a time (tiers III to V), every act ending with a swarm of bats pouring across close to
- * the camera and blacking out the court:
- * 1. Just the swarm.
- * 2. A clock glows on the floor, its hands sweep round to twelve and it strikes, the chimes rippling out. Then the
- *    swarm.
- * 3. A full moon rises first, and three bats are hanging from the rim; at the last stroke of midnight they drop,
- *    flap off into the dark, and come back with everyone they know.
+ * Midnight's story, an act at a time (tiers III to V), every act ending with a comet streaking across close to the
+ * camera, its tail filling the court:
+ * 1. Just the comet.
+ * 2. Stars light up across the night floor one by one and join into a constellation: a player rising to dunk. Then
+ *    the comet.
+ * 3. The constellation comes alive: the player leaps and throws it down, and the ball, a star, bounces up off the
+ *    floor and streaks away. It was that star all along.
  */
 
-/** The clock, on the middle of the floor. */
-const CLOCK: [number, number] = [50, 54];
-/** The swarm: [x, y, scale, flap seconds], around (0, 0); the biggest are the closest to the camera. */
-const SWARM = Array.from({ length: 54 }, (_, i): [number, number, number, number] => {
-  const near = i < 14;
-  return [
-    (rand(i, 1) - 0.5) * (near ? 110 : 150),
-    (rand(i, 2) - 0.5) * 120,
-    near ? 3.2 + rand(i, 3) * 2.2 : 0.8 + rand(i, 3) * 1.8,
-    0.16 + rand(i, 4) * 0.12,
-  ];
-}).sort((a, b) => a[2] - b[2]);
-const ROOST: [number, number][] = [
-  [46.5, 12.5],
-  [50, 12.8],
-  [53.5, 12.5],
+/** The constellation's stars, around (0, 0) (the player's hips), facing right; the ball is apart (BALL). */
+const STARS: [number, number][] = [
+  [3, -24], // head
+  [0, -17], // shoulders
+  [7, -26], // elbow
+  [10, -33], // hand
+  [-6, -13], // back elbow
+  [-10, -7], // back hand
+  [-2, -3], // hips
+  [6, 4], // knee
+  [4, 14], // foot
+  [-8, 6], // back knee
+  [-14, 2], // back foot
 ];
+const LINKS: [number, number][] = [
+  [0, 1],
+  [1, 2],
+  [2, 3],
+  [1, 4],
+  [4, 5],
+  [1, 6],
+  [6, 7],
+  [7, 8],
+  [6, 9],
+  [9, 10],
+];
+const BALL: [number, number] = [13, -37];
+/** Where the constellation stands, and the rim it dunks on. */
+const AT: [number, number] = [34, 66];
+const RIM: [number, number] = [50, 11];
 
 export default function MidnightStory({ acts }: { acts: Acts }) {
-  const t = timing(acts, { 1: 1.2, 2: 5, 3: 7.6 }, 1.5, 0.75);
+  const t = timing(acts, { 1: 1.2, 2: 4.4, 3: 7.2 }, 1.3, 0.9);
   const { track, css } = animations(`mn${acts}`, t);
-  const d = acts === 3 ? 1.2 : 0;
-  const strike = d + 2.6;
-
-  const clock = track("clock", stays(d + 0.3, t, 0.5));
-  const minute = track("minute", [
-    [d + 0.6, "transform:rotate(-120deg)"],
-    [strike, "transform:rotate(0deg)"],
-  ]);
-  const hour = track("hour", [
-    [d + 0.6, "transform:rotate(-10deg)"],
-    [strike, "transform:rotate(0deg)"],
-  ]);
-  const chime = (k: number) =>
-    track(`chime${k}`, [
-      [strike + k * 0.45, `${OFF};transform:scale(.6)`],
-      [strike + k * 0.45 + 0.02, `${ON};transform:scale(.6)`],
-      [strike + k * 0.45 + 1, `${OFF};transform:scale(2.6)`],
+  const alive = acts === 3;
+  // In act 3 the constellation fades once the ball has gone; in act 2 it stays until the comet.
+  const fade = (at: number): Stops =>
+    alive
+      ? [
+          [at, OFF],
+          [at + 0.25, ON],
+          [6.1, ON],
+          [6.7, OFF],
+        ]
+      : stays(at, t, 0.25);
+  const star = (i: number) => track(`star${i}`, fade(0.3 + i * 0.15));
+  const link = (k: number) => {
+    const at = 2.1 + k * 0.1;
+    return track(`link${k}`, [
+      [at, "stroke-dashoffset:1"],
+      [at + 0.35, "stroke-dashoffset:0"],
     ]);
-  const moon = track(
-    "moon",
-    [
-      [0.2, `${OFF};transform:translate(0,14px)`],
-      [1.4, `${ON};transform:translate(0,0)`],
-      [t.reset.from, `${ON};transform:translate(0,0)`],
-      [t.reset.to, `${OFF};transform:translate(0,0)`],
-    ],
-    "ease-out",
+  };
+  const lines = track("lines", alive ? fade(2) : stays(2, t, 0.01));
+  const ballAt = (x: number, y: number) => `transform:translate(${x}px,${y}px)`;
+  const handBall: [number, number] = [AT[0] + BALL[0], AT[1] + BALL[1]];
+  const ball = track(
+    "ball",
+    alive
+      ? [
+          [2, `${OFF};${ballAt(...handBall)}`],
+          [2.3, `${ON};${ballAt(...handBall)}`],
+          [3.6, `${ON};${ballAt(...handBall)}`],
+          [4.2, `${ON};${ballAt(RIM[0] - 1, RIM[1] - 3)}`],
+          [4.5, `${ON};${ballAt(RIM[0], RIM[1])}`],
+          [4.85, `${ON};${ballAt(RIM[0], RIM[1] + 22)}`],
+          [5, `${ON};${ballAt(RIM[0] + 1, RIM[1] + 30)}`],
+          [5.3, `${ON};${ballAt(RIM[0] + 2, RIM[1] + 22)}`],
+          // Off it streaks, up and away to the left.
+          [5.9, `${ON};${ballAt(-24, -18)}`],
+          [5.91, `${OFF};${ballAt(-24, -18)}`],
+        ]
+      : stays(2, t, 0.25, ballAt(...handBall)),
   );
-  // The roosting bats: hang from the rim, drop at the last chime, and flap off to the left.
-  const drop = strike + 1;
-  const bat = (k: number) => {
-    const [x, y] = ROOST[k];
-    const go = drop + k * 0.15;
-    return track(`bat${k}`, [
-      [0.3, `${OFF};transform:translate(${x}px,${y}px) scale(.7,-.7)`],
-      [0.6, `${ON};transform:translate(${x}px,${y}px) scale(.7,-.7)`],
-      [go, `${ON};transform:translate(${x}px,${y}px) scale(.7,-.7)`],
-      [go + 0.25, `${ON};transform:translate(${x - 2}px,${y + 8}px) scale(-.75,.75)`],
-      [go + 1.4, `${ON};transform:translate(-14px,${18 + k * 8}px) scale(-.8,.8)`],
-      [go + 1.41, `${OFF};transform:translate(-14px,${18 + k * 8}px) scale(-.8,.8)`],
-    ]);
-  };
-  const folded = (k: number) => {
-    const go = drop + k * 0.15;
-    return track(`fold${k}`, [
-      [go, "transform:scaleX(.35)"],
-      [go + 0.1, "transform:scaleX(1)"],
-    ]);
-  };
-
-  const swarm = track("swarm", [
-    [t.pass, "transform:translate(-110px,50px)"],
-    [t.pass + 1.5, "transform:translate(215px,44px)"],
+  const streak = track("streak", [
+    [5.25, OFF],
+    [5.35, ON],
+    [5.9, ON],
+    [5.91, OFF],
+  ]);
+  const leap = track(
+    "leap",
+    alive
+      ? [
+          [3.6, `transform:translate(${AT[0]}px,${AT[1]}px)`],
+          [4.2, `transform:translate(${AT[0] + 2}px,${AT[1] - 21}px)`],
+          [4.5, `transform:translate(${AT[0] + 3}px,${AT[1] - 18}px)`],
+          [5.2, `transform:translate(${AT[0] + 3}px,${AT[1]}px)`],
+        ]
+      : [[0, `transform:translate(${AT[0]}px,${AT[1]}px)`]],
+    "ease-in-out",
+  );
+  const slam = track("slam", [
+    [4.45, `${OFF};transform:scale(.2)`],
+    [4.5, `${ON};transform:scale(.4)`],
+    [5, `${OFF};transform:scale(1.6)`],
+  ]);
+  const comet = track("comet", [
+    [t.pass, "transform:translate(-80px,70px) rotate(-6deg)"],
+    [t.pass + 1.3, "transform:translate(340px,26px) rotate(-6deg)"],
   ]);
 
   return (
     <StoryStage
       css={() =>
-        css() +
-        "@keyframes mn-flap{0%,100%{transform:scaleY(1)}50%{transform:scaleY(-.35)}}@keyframes mn-glow{0%,100%{opacity:.75}50%{opacity:1}}"
+        css() + "@keyframes mn-twinkle{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.6);opacity:.65}}"
       }
     >
       <Defs />
-      {acts === 3 && (
+      {acts >= 2 && (
         <>
-          <g transform="translate(80 20)">
-            <g style={moon}>
-              <circle r={13} fill="url(#mn-moonglow)" />
-              <circle r={7} fill="url(#mn-moon)" />
-              <circle cx={-2} cy={-1.5} r={1.4} fill="#CBD5E1" opacity={0.6} />
-              <circle cx={2.4} cy={2} r={1} fill="#CBD5E1" opacity={0.5} />
-              <circle cx={1.2} cy={-3.4} r={0.7} fill="#CBD5E1" opacity={0.5} />
+          <g style={leap}>
+            <g style={lines} stroke="#DDD6FE" strokeWidth={0.45} opacity={0.75} filter="url(#mn-glow)">
+              {LINKS.map(([a, b], k) => (
+                <line
+                  key={k}
+                  x1={STARS[a][0]}
+                  y1={STARS[a][1]}
+                  x2={STARS[b][0]}
+                  y2={STARS[b][1]}
+                  pathLength={1}
+                  strokeDasharray="1 1"
+                  style={link(k)}
+                />
+              ))}
             </g>
+            {STARS.map(([x, y], i) => (
+              <g key={i} transform={`translate(${x} ${y})`}>
+                <g style={star(i)}>
+                  <Star r={i === 0 ? 2.2 : 1.7} twinkle={0.9 + (i % 4) * 0.35} />
+                </g>
+              </g>
+            ))}
           </g>
-          {ROOST.map((_, k) => (
-            <g key={k} style={bat(k)}>
-              <Bat flap={0.18} wings={folded(k)} />
+          {alive && (
+            <g transform={`translate(${RIM[0]} ${RIM[1]})`}>
+              <circle r={10} fill="none" stroke="#EDE9FE" strokeWidth={1} style={slam} filter="url(#mn-glow)" />
             </g>
-          ))}
+          )}
+          <g style={ball}>
+            <g style={streak}>
+              {/* Its tail as it streaks away, pointing back the way it came. */}
+              <path d="M0 -1.6 L26 18 L0 1.6Z" fill="url(#mn-tail)" transform="rotate(-6)" />
+            </g>
+            <Star r={3} twinkle={0.6} />
+          </g>
         </>
       )}
-      {acts >= 2 && (
-        <g transform={`translate(${CLOCK[0]} ${CLOCK[1]})`}>
-          {[0, 1, 2].map((k) => (
-            <circle key={k} r={17} fill="none" stroke="#C4B5FD" strokeWidth={0.8} style={chime(k)} />
-          ))}
-          <g style={clock}>
-            <circle r={17} fill="url(#mn-face)" stroke="#C4B5FD" strokeWidth={0.7} filter="url(#mn-glow)" />
-            {Array.from({ length: 12 }, (_, i) => (
-              <rect
-                key={i}
-                x={-0.35}
-                y={-15.5}
-                width={0.7}
-                height={i % 3 ? 1.6 : 3}
-                fill="#E0E7FF"
-                transform={`rotate(${i * 30})`}
-              />
-            ))}
-            <g style={hour}>
-              <rect x={-0.7} y={-9} width={1.4} height={10} rx={0.6} fill="#E0E7FF" />
-            </g>
-            <g style={minute}>
-              <rect x={-0.45} y={-13.5} width={0.9} height={14.5} rx={0.4} fill="#F5F3FF" />
-            </g>
-            <circle r={1.1} fill="#F5F3FF" />
-          </g>
-        </g>
-      )}
 
-      {/* The swarm, close to the camera: a cloud of dark wings, the nearest ones huge. */}
-      <g style={swarm}>
-        <ellipse rx={92} ry={78} fill="url(#mn-dark)" />
-        {SWARM.map(([x, y, s, f], i) => (
-          <g key={i} transform={`translate(${x} ${y}) scale(${s})`}>
-            <Bat flap={f} />
-          </g>
+      {/* The comet, close to the camera: a blazing head and a tail wide enough to fill the court. */}
+      <g style={comet}>
+        <path d="M0 -84 Q-160 -80 -440 -34 L-440 34 Q-160 80 0 84 Z" fill="url(#mn-trail)" filter="url(#mn-soft)" />
+        <path d="M0 -40 Q-140 -30 -360 -8 L-360 8 Q-140 30 0 40 Z" fill="url(#mn-core)" filter="url(#mn-soft)" />
+        {/* Streaks along the tail. */}
+        {[-56, -38, -22, -8, 8, 22, 38, 56].map((y, i) => (
+          <path
+            key={i}
+            d={`M${-30 - (i % 3) * 20} ${y * 0.9} L${-360 + (i % 2) * 60} ${y * 0.4}`}
+            stroke="#F5F3FF"
+            strokeWidth={1.2 + (i % 3) * 0.6}
+            opacity={0.35}
+            strokeLinecap="round"
+          />
         ))}
+        <circle r={52} fill="url(#mn-head)" />
       </g>
     </StoryStage>
   );
 }
 
-/** A bat in flight, about 20 across around (0, 0), its wings beating every `flap` seconds. */
-function Bat({ flap, wings }: { flap: number; wings?: CSSProperties }) {
-  const beat: CSSProperties = { animation: `mn-flap ${flap}s ease-in-out infinite` };
+/** A star: a four-pointed glint over a soft glow, twinkling. */
+function Star({ r, twinkle }: { r: number; twinkle: number }) {
   return (
-    <g>
-      <g style={wings}>
-        <g style={beat}>
-          <path
-            d="M0 -0.6 Q-3 -4.6 -10 -3.4 Q-8.6 -1.6 -8.8 0.6 Q-7 -0.4 -5.6 1.2 Q-4.4 0 -3 1.4 Q-1.6 0.2 0 1Z"
-            fill="#0F0A1F"
-          />
-          <path
-            d="M0 -0.6 Q3 -4.6 10 -3.4 Q8.6 -1.6 8.8 0.6 Q7 -0.4 5.6 1.2 Q4.4 0 3 1.4 Q1.6 0.2 0 1Z"
-            fill="#0F0A1F"
-          />
-        </g>
-      </g>
-      <ellipse rx={1.3} ry={2} fill="#1E1533" />
+    <g style={{ animation: `mn-twinkle ${twinkle}s ease-in-out infinite` }}>
+      <circle r={r * 1.6} fill="url(#mn-halo)" />
       <path
-        d="M-0.9 -1.6 L-0.7 -3 L-0.2 -1.9 M0.9 -1.6 L0.7 -3 L0.2 -1.9"
-        fill="#1E1533"
-        stroke="#1E1533"
-        strokeWidth={0.3}
+        d={`M0 ${-r * 1.6} Q0 0 ${r * 1.6} 0 Q0 0 0 ${r * 1.6} Q0 0 ${-r * 1.6} 0 Q0 0 0 ${-r * 1.6}Z`}
+        fill="#F5F3FF"
       />
-      <circle cx={-0.45} cy={-1.2} r={0.22} fill="#FDE047" />
-      <circle cx={0.45} cy={-1.2} r={0.22} fill="#FDE047" />
+      <circle r={r * 0.45} fill="#FFFFFF" />
     </g>
   );
 }
@@ -189,29 +199,41 @@ function Bat({ flap, wings }: { flap: number; wings?: CSSProperties }) {
 function Defs() {
   return (
     <defs>
-      <radialGradient id="mn-face">
-        <stop offset="0" stopColor="#4C1D95" stopOpacity=".55" />
-        <stop offset="1" stopColor="#1E1B4B" stopOpacity=".75" />
+      <radialGradient id="mn-halo">
+        <stop offset="0" stopColor="#EDE9FE" stopOpacity=".9" />
+        <stop offset=".4" stopColor="#C4B5FD" stopOpacity=".45" />
+        <stop offset="1" stopColor="#8B5CF6" stopOpacity="0" />
       </radialGradient>
-      <radialGradient id="mn-moon" cx=".4" cy=".35" r=".7">
+      <radialGradient id="mn-head">
         <stop offset="0" stopColor="#FFFFFF" />
-        <stop offset="1" stopColor="#E2E8F0" />
+        <stop offset=".35" stopColor="#F5F3FF" />
+        <stop offset=".6" stopColor="#DDD6FE" stopOpacity=".9" />
+        <stop offset="1" stopColor="#8B5CF6" stopOpacity="0" />
       </radialGradient>
-      <radialGradient id="mn-moonglow">
-        <stop offset=".45" stopColor="#E0E7FF" stopOpacity=".5" />
-        <stop offset="1" stopColor="#A5B4FC" stopOpacity="0" />
-      </radialGradient>
-      <radialGradient id="mn-dark">
-        <stop offset="0" stopColor="#05030C" stopOpacity=".96" />
-        <stop offset=".75" stopColor="#0B0618" stopOpacity=".9" />
-        <stop offset="1" stopColor="#0B0618" stopOpacity="0" />
-      </radialGradient>
-      <filter id="mn-glow" x="-30%" y="-30%" width="160%" height="160%">
-        <feGaussianBlur stdDeviation="1" result="g" />
+      <linearGradient id="mn-trail" x1="1" y1="0" x2="0" y2="0">
+        <stop offset="0" stopColor="#EDE9FE" />
+        <stop offset=".3" stopColor="#A78BFA" stopOpacity=".97" />
+        <stop offset=".7" stopColor="#3730A3" stopOpacity=".85" />
+        <stop offset="1" stopColor="#1E1B4B" stopOpacity="0" />
+      </linearGradient>
+      <linearGradient id="mn-core" x1="1" y1="0" x2="0" y2="0">
+        <stop offset="0" stopColor="#FFFFFF" />
+        <stop offset=".5" stopColor="#EDE9FE" stopOpacity=".8" />
+        <stop offset="1" stopColor="#DDD6FE" stopOpacity="0" />
+      </linearGradient>
+      <linearGradient id="mn-tail" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stopColor="#F5F3FF" />
+        <stop offset="1" stopColor="#8B5CF6" stopOpacity="0" />
+      </linearGradient>
+      <filter id="mn-glow" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur stdDeviation="0.6" result="g" />
         <feMerge>
           <feMergeNode in="g" />
           <feMergeNode in="SourceGraphic" />
         </feMerge>
+      </filter>
+      <filter id="mn-soft" x="-10%" y="-30%" width="120%" height="160%">
+        <feGaussianBlur stdDeviation="5" />
       </filter>
     </defs>
   );

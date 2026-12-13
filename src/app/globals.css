@@ -507,21 +507,24 @@ body {
 }
 
 @keyframes court-pulse-mark {
-  0% {
-    opacity: 0.75;
-  }
-  30% {
-    opacity: 0.2;
-  }
+  0%,
   100% {
     opacity: 0.2;
   }
+  50% {
+    opacity: 0.65;
+  }
 }
 
+/* A ring of light: grows in from the mark and fades out at the floor's edges, so one ending is never seen. */
 @keyframes court-pulse-ring {
   0% {
     transform: scale(0.1);
-    opacity: 0.85;
+    opacity: 0;
+  }
+  15% {
+    transform: scale(0.22);
+    opacity: 0.8;
   }
   100% {
     transform: scale(1);
@@ -530,90 +533,38 @@ body {
 }
 
 .court-pulse-mark {
-  animation: court-pulse-mark 2.4s ease-out infinite;
+  animation: court-pulse-mark 2.4s ease-in-out infinite;
 }
 
 .court-pulse-ring {
-  animation: court-pulse-ring 2.4s ease-out infinite;
+  animation: court-pulse-ring 2.4s linear infinite;
 }
 
-/* Tier V's confetti (CourtConfetti): each piece falls from above the floor to below it, swaying (--sw) and drifting
-   (--dx), at one of three speeds, then waits out the rest of the 7-second loop for the next burst. Heights in the
-   floor's own units (cqh: the floor is a size container). */
-@keyframes court-confetti-a {
+/* Tier V's confetti (CourtConfetti): a steady fall over the whole floor, never a gap. Each piece falls from above
+   the floor to below it, swaying (--sw) and drifting (--dx), on its own time, starting part-way through its fall so
+   it's already raining when the court appears. Heights in the floor's own units (cqh: the floor is a size
+   container). */
+@keyframes court-confetti-fall {
   0% {
     transform: translate3d(0, -8cqh, 0);
   }
-  9.5% {
+  25% {
     transform: translate3d(var(--sw), 21cqh, 0);
   }
-  19% {
+  50% {
     transform: translate3d(calc(var(--dx) * 0.5), 50cqh, 0);
   }
-  28.5% {
+  75% {
     transform: translate3d(calc(var(--dx) * 0.5 - var(--sw)), 79cqh, 0);
   }
-  38%,
   100% {
     transform: translate3d(var(--dx), 108cqh, 0);
   }
 }
 
-@keyframes court-confetti-b {
-  0% {
-    transform: translate3d(0, -8cqh, 0);
-  }
-  11.5% {
-    transform: translate3d(var(--sw), 21cqh, 0);
-  }
-  23% {
-    transform: translate3d(calc(var(--dx) * 0.5), 50cqh, 0);
-  }
-  34.5% {
-    transform: translate3d(calc(var(--dx) * 0.5 - var(--sw)), 79cqh, 0);
-  }
-  46%,
-  100% {
-    transform: translate3d(var(--dx), 108cqh, 0);
-  }
-}
-
-@keyframes court-confetti-c {
-  0% {
-    transform: translate3d(0, -8cqh, 0);
-  }
-  13.5% {
-    transform: translate3d(var(--sw), 21cqh, 0);
-  }
-  27% {
-    transform: translate3d(calc(var(--dx) * 0.5), 50cqh, 0);
-  }
-  40.5% {
-    transform: translate3d(calc(var(--dx) * 0.5 - var(--sw)), 79cqh, 0);
-  }
-  54%,
-  100% {
-    transform: translate3d(var(--dx), 108cqh, 0);
-  }
-}
-
-.court-confetti-a,
-.court-confetti-b,
-.court-confetti-c {
+.court-confetti-fall {
   transform: translate3d(0, -8cqh, 0);
-  animation: 7s linear infinite both;
-}
-
-.court-confetti-a {
-  animation-name: court-confetti-a;
-}
-
-.court-confetti-b {
-  animation-name: court-confetti-b;
-}
-
-.court-confetti-c {
-  animation-name: court-confetti-c;
+  animation: court-confetti-fall 3s linear infinite;
 }
 
 @keyframes court-confetti-spin {
