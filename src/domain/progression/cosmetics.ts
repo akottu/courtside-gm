@@ -280,7 +280,7 @@ const NAME_SHINE = "linear-gradient(100deg,transparent 0 42%,rgba(255,255,255,0.
 
 /**
  * Inline style for a GM's name in their chosen color (empty if none), at its tier. II moves: a solid color pulses
- * between itself and white, a gradient's colors flow. III adds a bright glow; IV a light band running across and a
+ * between itself and white (from IV only part way, so what's laid over it shows), a gradient's colors flow. III adds a bright glow; IV a light band running across and a
  * brighter glow that swells; V glints drifting through the letters too. Every layer is clipped to the letters.
  */
 export function nameStyle(colorId: string | undefined, tier?: Tier): CSSProperties {
@@ -297,7 +297,9 @@ export function nameStyle(colorId: string | undefined, tier?: Tier): CSSProperti
     ? { layer: flowGradient(css), size: "200% 100%", move: "cosmetic-flow 4s linear infinite" }
     : { layer: null, size: null, move: "cosmetic-name-pulse 2.4s ease-in-out infinite" };
   const solid = base.layer === null;
-  const color = solid ? { backgroundColor: css } : {};
+  // II and III pulse all the way to white; from IV only part way, so the white band and glints still show on it.
+  const pulseTo = effects.has("glints") ? mix(css, "#FFFFFF", 0.35) : "#FFFFFF";
+  const color = solid ? { backgroundColor: css, ["--name-pulse" as string]: pulseTo } : {};
   if (!effects.has("glints"))
     return {
       ...(solid ? {} : { backgroundImage: base.layer!, backgroundSize: base.size! }),

@@ -40,6 +40,9 @@ test("tier IV runs a light band across and the glow swells; V adds glints drifti
   assert.ok(String(four.backgroundImage).startsWith("linear-gradient(100deg,transparent 0 42%,rgba(255,255,255"));
   assert.match(String(four.animation), /cosmetic-name-band-plain 4s .*cosmetic-name-pulse .*cosmetic-name-glow/);
   assert.equal(four.backgroundColor, hex, "the solid keeps pulsing under the band");
+  const pulse = (s: object) => (s as Record<string, unknown>)["--name-pulse"];
+  assert.equal(pulse(nameStyle(SOLID, 2)), "#FFFFFF", "II pulses all the way to white");
+  assert.notEqual(pulse(four), "#FFFFFF", "IV only part way, so the white band shows");
   assert.equal((four as Record<string, unknown>)["--name-glow"], `${hex}ee`);
   assert.equal(four.filter, undefined, "the glow swells by keyframes, not a fixed filter");
   assert.equal(String(five.backgroundImage).split("radial-gradient").length, 2, "one glints layer");

@@ -311,7 +311,7 @@ body {
 /* A solid name's color pulsing to white and back (tier II on). */
 @keyframes cosmetic-name-pulse {
   50% {
-    background-color: #ffffff;
+    background-color: var(--name-pulse, #ffffff);
   }
 }
 
