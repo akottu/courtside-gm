@@ -98,14 +98,14 @@ test("the teams are A to Z, the Vancouver Grizzlies beside the Grizzlies, 40 in 
   assert.equal(names[names.indexOf("Grizzlies") + 1], "Vancouver Grizzlies");
 });
 
-test("in Colors every court has a color family, each family exactly one solid and one gradient, in the rings' family order", () => {
+test("in Colors every court has a color family, each family exactly one solid and one gradient, in the rings' family order, then black", () => {
   const inColors = Object.keys(COURTS).filter((k) => itemCategory("court", k) === "colors");
   assert.deepEqual(
     inColors.filter((k) => !COURT_FAMILY[k]),
     [],
   );
   const families = Array.from(new Set(Object.values(COURT_FAMILY)));
-  assert.deepEqual(families, [...COLOR_FAMILIES]);
+  assert.deepEqual(families, [...COLOR_FAMILIES, "black"]);
   for (const f of families) {
     const ids = inColors.filter((k) => COURT_FAMILY[k] === f);
     assert.deepEqual(ids.map((id) => isGradientItem("court", id)).sort(), [false, true], f);

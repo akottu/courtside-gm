@@ -165,6 +165,9 @@ const pctX = (ft: number) => `${(ft / W_FT) * 100}%`;
 const pctY = (ft: number) => `${(ft / L_FT) * 100}%`;
 // The 3-point line: corners 3 ft in, then the 23.75 ft arc around the rim (5.25 ft from the baseline).
 const RIM_Y = 5.25;
+// The backboard 4 ft out, and the rim's 18 in across.
+const BOARD_Y = 4;
+const RIM_R = 0.75;
 const ARC_R = 23.75;
 const CORNER_Y = RIM_Y + Math.sqrt(ARC_R ** 2 - 22 ** 2);
 const THREE = `M3 0 L3 ${CORNER_Y} A${ARC_R} ${ARC_R} 0 0 0 47 ${CORNER_Y} L47 0`;
@@ -261,21 +264,19 @@ export default function CourtLines({
             style={lit ? { filter: `drop-shadow(0 0 3px ${glowInk})` } : undefined}
           >
             <path d={THREE} {...stroke} />
-            {/* Free-throw circle, then the hoop: the backboard and an orange rim, each edged dark so they show on
-                any lane. */}
+            {/* Free-throw circle, then the hoop: the backboard, and a thin orange rim hung from it by a short neck. */}
             <circle cx={25} cy={19} r={6} {...stroke} />
-            <line x1={22} y1={4} x2={28} y2={4} {...stroke} stroke="rgba(0,0,0,.55)" strokeWidth={4.5} />
             <line
               x1={22}
-              y1={4}
+              y1={BOARD_Y}
               x2={28}
-              y2={4}
+              y2={BOARD_Y}
               {...stroke}
               stroke={hoopInk(line, court.paint, court.trim)}
-              strokeWidth={2.5}
+              strokeWidth={1.25}
             />
-            <circle cx={25} cy={RIM_Y} r={1} {...stroke} stroke="rgba(0,0,0,.55)" strokeWidth={4} />
-            <circle cx={25} cy={RIM_Y} r={1} {...stroke} stroke={RIM} strokeWidth={2.2} />
+            <rect x={24.8} y={BOARD_Y} width={0.4} height={RIM_Y - RIM_R - BOARD_Y} fill={RIM} />
+            <circle cx={25} cy={RIM_Y} r={RIM_R} {...stroke} stroke={RIM} strokeWidth={1.25} />
             {/* The half-court line along the bottom. */}
             <line x1={0} y1={L_FT} x2={W_FT} y2={L_FT} {...stroke} />
           </svg>
