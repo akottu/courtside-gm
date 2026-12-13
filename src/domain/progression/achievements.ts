@@ -1640,27 +1640,27 @@ add(
 
 // --- Daily theme achievements (21 — one per theme) ---
 const DAILY_THEME_ACHIEVEMENTS: [string, string, string][] = [
-  ["lakers-legends", "Purple & Gold", "Win a Lakers Legends daily draft."],
-  ["celtics-legends", "Banner 18", "Win a Celtics Legends daily draft."],
-  ["bulls-legends", "See Red", "Win a Bulls Legends daily draft."],
-  ["warriors-legends", "Strength in Numbers", "Win a Warriors Legends daily draft."],
-  ["knicks-legends", "Garden Glory", "Win a Knicks Legends daily draft."],
-  ["heat-legends", "Culture Win", "Win a Heat Culture daily draft."],
-  ["sixers-legends", "Trust the Process", "Win a Sixers Legends daily draft."],
-  ["rockets-legends", "Houston We Have Liftoff", "Win a Rockets Legends daily draft."],
-  ["suns-legends", "Valley Boys", "Win a Suns Legends daily draft."],
-  ["mavs-legends", "Maverick Move", "Win a Mavericks Legends daily draft."],
-  ["no-rings", "Ringless Royalty", "Win a No Rings Club daily draft."],
-  ["champions", "Ring Season", "Win a Champions Only daily draft."],
-  ["dynasty", "Dynasty Material", "Win a Dynasty Members daily draft."],
-  ["big-men", "Paint Beast", "Win a Big Men Only daily draft."],
-  ["guards-only", "Floor General", "Win a Guards Only daily draft."],
-  ["wings", "Wingspan", "Win a Wings Only daily draft."],
-  ["international", "Global Game", "Win an International Stars daily draft."],
-  ["one-team", "Loyalty Rewarded", "Win a One-Team Legends daily draft."],
-  ["journeymen", "Well-Traveled", "Win a Journeymen daily draft."],
-  ["jersey-0-1", "From Nothing", "Win a Zero & One Club daily draft."],
-  ["jersey-33", "Lucky 33", "Win a #33s daily draft."],
+  ["lakers-legends", "Purple & Gold", "Win a series in the Lakers Legends pool."],
+  ["celtics-legends", "Banner 18", "Win a series in the Celtics Legends pool."],
+  ["bulls-legends", "See Red", "Win a series in the Bulls Legends pool."],
+  ["warriors-legends", "Strength in Numbers", "Win a series in the Warriors Legends pool."],
+  ["knicks-legends", "Garden Glory", "Win a series in the Knicks Legends pool."],
+  ["heat-legends", "Culture Win", "Win a series in the Heat Culture pool."],
+  ["sixers-legends", "Trust the Process", "Win a series in the Sixers Legends pool."],
+  ["rockets-legends", "Houston We Have Liftoff", "Win a series in the Rockets Legends pool."],
+  ["suns-legends", "Valley Boys", "Win a series in the Suns Legends pool."],
+  ["mavs-legends", "Maverick Move", "Win a series in the Mavericks Legends pool."],
+  ["no-rings", "Ringless Royalty", "Win a series in the No Rings Club pool."],
+  ["champions", "Ring Season", "Win a series in the Champions Only pool."],
+  ["dynasty", "Dynasty Material", "Win a series in the Dynasty Members pool."],
+  ["big-men", "Paint Beast", "Win a series in the Big Men Only pool."],
+  ["guards-only", "Floor General", "Win a series in the Guards Only pool."],
+  ["wings", "Wingspan", "Win a series in the Wings Only pool."],
+  ["international", "Global Game", "Win a series in the International Stars pool."],
+  ["one-team", "Loyalty Rewarded", "Win a series in the One-Team Legends pool."],
+  ["journeymen", "Well-Traveled", "Win a series in the Journeymen pool."],
+  ["jersey-0-1", "From Nothing", "Win a series in the Zero & One Club pool."],
+  ["jersey-33", "Lucky 33", "Win a series in the #33s pool."],
 ];
 for (const [themeId, name, desc] of DAILY_THEME_ACHIEVEMENTS) {
   add(
@@ -1677,7 +1677,7 @@ add(
   "Milestones",
   "daily-5-themes",
   "Theme Park",
-  "Win daily drafts in 5 different themes.",
+  "Win a series in 5 of the 21 theme pools (Lakers Legends, Champions Only, Journeymen…).",
   gw((x, t) => {
     const themeIds = DAILY_THEME_ACHIEVEMENTS.map(([id]) => id);
     return themeIds.includes(x.category) && themeIds.filter((id) => (t.wonByPool[id] ?? 0) > 0).length >= 5;
@@ -1687,7 +1687,7 @@ add(
   "Milestones",
   "daily-all-themes",
   "Completionist",
-  "Win a daily draft in every theme.",
+  "Win a series in all 21 theme pools.",
   gw((x, t) => {
     const themeIds = DAILY_THEME_ACHIEVEMENTS.map(([id]) => id);
     return themeIds.includes(x.category) && themeIds.every((id) => (t.wonByPool[id] ?? 0) > 0);
@@ -3907,13 +3907,13 @@ const PREMIUM_GOALS: [string, string, string, Achievement["test"]][] = [
   [
     "daily-15-themes",
     "Season Pass",
-    "Win daily drafts in 15 different themes.",
+    "Win a series in 15 of the 21 theme pools.",
     gw((x, t) => themeIds().includes(x.category) && themeIds().filter((id) => (t.wonByPool[id] ?? 0) > 0).length >= 15),
   ],
   [
     "daily-champions-5",
     "Five Rings",
-    "Win 5 Champions Only daily drafts.",
+    "Win 5 series in the Champions Only pool.",
     gw((x, t) => x.category === "champions" && (t.wonByPool.champions ?? 0) >= 5),
   ],
   [
@@ -3988,17 +3988,17 @@ export const PREMIUM_UNLOCKS: [achievement: string, reward: Reward, label: strin
   ["grand-tour", { kind: "color", id: "PRISM" }, "Prism name color"],
   ["won-1000", { kind: "color", id: "dynasty" }, "Dynasty name color"],
   // Courts
-  ["beat-legend-10", { kind: "court", id: "rucker" }, "Rucker Park court"],
-  ["group-win-8", { kind: "court", id: "midnight" }, "Midnight court"],
-  ["streak-25", { kind: "court", id: "heat-check" }, "Heat Check court"],
-  ["beat-top-100", { kind: "court", id: "gold" }, "Gold Rush court"],
+  ["daily-champions-5", { kind: "court", id: "ring-season" }, "Ring Season court"],
   ["pools-10x10", { kind: "court", id: "usa" }, "Team USA court"],
   ["daily-15-themes", { kind: "court", id: "theme-park" }, "Theme Park court"],
-  ["daily-champions-5", { kind: "court", id: "ring-season" }, "Ring Season court"],
-  ["beat-hof-25", { kind: "court", id: "all-star" }, "All-Star court"],
+  ["beat-legend-10", { kind: "court", id: "rucker" }, "Rucker Park court"],
+  ["streak-25", { kind: "court", id: "heat-check" }, "Heat Check court"],
+  ["daily-all-themes", { kind: "court", id: "all-star" }, "All-Star court"],
+  ["beat-top-100", { kind: "court", id: "gold" }, "Gold Rush court"],
+  ["group-win-8", { kind: "court", id: "midnight" }, "Midnight court"],
+  ["beat-hof-25", { kind: "court", id: "hall-of-fame" }, "Hall of Fame court"],
   ["won-500", { kind: "court", id: "finals" }, "The Finals court"],
   ["blacktop-250", { kind: "court", id: "blacktop" }, "Blacktop court"],
-  ["daily-all-themes", { kind: "court", id: "hall-of-fame" }, "Hall of Fame court"],
   ["ch-weeks-40", { kind: "court", id: "marble" }, "Marble court"],
   // Banners
   ["sweeps-40", { kind: "header", id: "band-lava" }, "Lava Drift banner"],

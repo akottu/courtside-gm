@@ -726,8 +726,8 @@ export const PREMIUM_ITEMS: Record<Exclude<Slot, "jersey">, readonly string[]> =
     ...["galaxy", "prism", "voltage", "rainbow", "glacier", "eternal", "eclipse", "dynasty"],
   ],
   court: [
-    ...["rucker", "midnight", "heat-check", "gold", "usa", "theme-park"],
-    ...["ring-season", "all-star", "finals", "blacktop", "hall-of-fame", "marble"],
+    ...["ring-season", "usa", "theme-park", "rucker", "heat-check", "all-star"],
+    ...["gold", "midnight", "hall-of-fame", "finals", "blacktop", "marble"],
   ],
   header: ["band-lava", "band-dusk", "band-lagoon", "band-meadow", "sunset", "arena", "spotlight", "aurora"],
 };
