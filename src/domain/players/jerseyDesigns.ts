@@ -28,7 +28,13 @@ export type JerseyDetail =
   /** A sash over the left shoulder: a wide stripe and a thin one. */
   | { kind: "shoulderSash"; wide: string; thin: string }
   /** The body fades top to bottom, with an optional skyline along the hem. */
-  | { kind: "fade"; from: string; to: string; hem?: { kind: "peaks" | "trees"; color: string } }
+  | {
+      kind: "fade";
+      from: string;
+      to: string;
+      /** Along the hem: mountain peaks, pine trees, or flames (with an inner flame color). */
+      hem?: { kind: "peaks" | "trees"; color: string } | { kind: "flames"; color: string; inner: string };
+    }
   /** The '90s Suns: a sun low on the left with streaks trailing it across the hem. */
   | { kind: "sunStreak"; sun: string; streak: string };
 
@@ -61,6 +67,15 @@ function jaggedPanel(edge: number, width: number, towardsCenter: 1 | -1): string
 }
 
 const PEAKS = "M0 100 V84 L12 70 L22 80 L36 62 L50 78 L64 64 L76 78 L88 68 L100 82 V100 Z";
+/** Flame tongues rising from the hem, tallest in the middle of each: drawn as curves so they read as fire, not peaks. */
+const flames = (scale: number) => {
+  // The jersey's hem is near 90, so the tongues rise well above it.
+  const tongues = [6, 20, 34, 48, 62, 76].map((x, k) => {
+    const h = (k % 2 ? 30 : 40) * scale;
+    return `C${x} ${100 - h * 0.6} ${x + 9} ${100 - h * 0.55} ${x + 5} ${100 - h} C${x + 13} ${100 - h * 0.6} ${x + 14} ${100 - h * 0.3} ${x + 14} 100`;
+  });
+  return `M6 100 ${tongues.join(" ")} L100 100 L100 100 L0 100 Z`;
+};
 const tree = (x: number) =>
   `M${x} 100 L${x} 92 L${x - 6} 92 L${x + 1} 80 L${x - 4} 80 L${x + 2} 70 L${x + 8} 80 L${x + 3} 80 L${x + 10} 92 L${x + 4} 92 L${x + 4} 100 Z`;
 
@@ -164,7 +179,12 @@ export function jerseyArt(detail: JerseyDetail | undefined): JerseyArt {
         ? []
         : hem.kind === "peaks"
           ? [{ d: PEAKS, fill: hem.color }]
-          : [14, 27, 40, 53, 66, 79].map((x) => ({ d: tree(x), fill: hem.color }));
+          : hem.kind === "flames"
+            ? [
+                { d: flames(1), fill: hem.color },
+                { d: flames(0.55), fill: hem.inner },
+              ]
+            : [14, 27, 40, 53, 66, 79].map((x) => ({ d: tree(x), fill: hem.color }));
       return art(shapes, { from: detail.from, to: detail.to, start: hem ? 0.1 : 0.15, end: hem ? 0.75 : 0.95 });
     }
   }

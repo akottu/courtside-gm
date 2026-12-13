@@ -1223,7 +1223,12 @@ export const TEAM_KITS: Record<string, TeamKits> = {
             inner: "#F9A01B",
             number: W,
             numberOutline: "#CE1141",
-            detail: d({ kind: "fade", from: "#1A1A1A", to: "#5A0F1A", hem: { kind: "peaks", color: "#CE1141" } }),
+            detail: d({
+              kind: "fade",
+              from: "#1A1A1A",
+              to: "#1A1A1A",
+              hem: { kind: "flames", color: "#CE1141", inner: "#F9A01B" },
+            }),
           }),
           home: kit("White", {
             body: W,
@@ -1231,7 +1236,7 @@ export const TEAM_KITS: Record<string, TeamKits> = {
             inner: K,
             number: "#CE1141",
             numberOutline: K,
-            detail: d({ kind: "fade", from: W, to: "#F6D5D5", hem: { kind: "peaks", color: "#CE1141" } }),
+            detail: d({ kind: "fade", from: W, to: W, hem: { kind: "flames", color: "#CE1141", inner: "#F9A01B" } }),
           }),
           alt: kit("Red", {
             body: "#CE1141",
@@ -1239,7 +1244,12 @@ export const TEAM_KITS: Record<string, TeamKits> = {
             inner: "#F9A01B",
             number: W,
             numberOutline: K,
-            detail: d({ kind: "fade", from: "#CE1141", to: "#7A0A1E", hem: { kind: "peaks", color: "#F9A01B" } }),
+            detail: d({
+              kind: "fade",
+              from: "#CE1141",
+              to: "#CE1141",
+              hem: { kind: "flames", color: K, inner: "#F9A01B" },
+            }),
           }),
         },
       },
