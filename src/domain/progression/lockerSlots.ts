@@ -3,15 +3,8 @@ import { JERSEYS } from "@/domain/players/jerseyIndex.generated";
 import { COINS } from "./coins";
 import { COLOR_FAMILIES, FAMILY_OF, NAME_COLORS, RINGS, type ProfileStyle } from "./cosmetics";
 import { cosmeticTeamIndex, isCosmeticTeam } from "./franchises";
-import {
-  bannerKind,
-  COURT_FAMILY,
-  COURTS,
-  HEADER_FAMILY,
-  HEADERS,
-  isPremiumItem,
-  PREMIUM_ITEMS,
-} from "./premiumCosmetics";
+import { bannerKind, bannerOf, courtOf, ownedAs } from "./cosmeticMixes";
+import { COURT_FAMILY, COURTS, HEADER_FAMILY, HEADERS, isPremiumItem, PREMIUM_ITEMS } from "./premiumCosmetics";
 import {
   BANNER_BLURBS,
   parseTierItem,
@@ -58,6 +51,12 @@ export function tierOnePrice(slot: Slot, key: string): number | null {
   if (!itemExists(slot, key)) return null;
   if (isPremiumItem(slot, key)) return COINS.PREMIUM_PRICES[0];
   if (isCosmeticTeam(key)) return COINS.SHOP_PRICES.team;
+  // A style to build in ("mix-blend").
+  const mix = /^mix-([a-z0-9]+)$/.exec(key);
+  if (mix && (slot === "header" || slot === "court")) {
+    const prices: Record<string, number> = COINS.MIX_PRICES[slot];
+    return prices[mix[1]] ?? null;
+  }
   return isGradientItem(slot, key) ? COINS.SHOP_PRICES.gradient : COINS.SHOP_PRICES.solid;
 }
 
@@ -89,8 +88,11 @@ export function cosmeticPrice(id: string): number | null {
 
 export interface WornItem {
   slot: Slot;
-  /** The item's key in its table ("gold", "BOS", "kit-fog", a jersey's player id, "pinny:fog"). */
+  /** The item's key in its table ("gold", "BOS", "kit-fog", a jersey's player id, "pinny:fog"): what's bought, and
+   *  its tiers. A built banner or court's is its style ("mix-blend"). */
   key: string;
+  /** What's worn, when it isn't the key: a built banner or court ("mix-blend.red.purple"). */
+  id?: string;
   label: string;
   tier: Tier;
   /** A practice kit's default: everyone's, with no tiers. */
@@ -101,6 +103,11 @@ export interface WornItem {
 export function wornItems(style: ProfileStyle): Record<Slot, WornItem | null> {
   const item = (slot: Slot, key: string | undefined, label: string | undefined, tier: UpperTier | undefined) =>
     key && label ? { slot, key, label, tier: (tier ?? 1) as Tier, ...(isKitKey(key) ? { default: true } : {}) } : null;
+  // A court or banner: its tiers are its style's when it's built.
+  const built = (slot: "court" | "header", id: string | undefined, label: string | undefined, tier?: UpperTier) => {
+    const worn = item(slot, id && ownedAs(slot, id), label, tier);
+    return worn && id && worn.key !== id ? { ...worn, id } : worn;
+  };
   const pinny = pinnyKit(style.avatar);
   const legend = jerseyAvatarPlayer(style.avatar);
   // Another number he wore is its own jersey ("12-8").
@@ -120,8 +127,8 @@ export function wornItems(style: ProfileStyle): Record<Slot, WornItem | null> {
         ),
     color: item("color", style.color, labelOf(style.color, NAME_COLORS), style.colorTier),
     ring: item("ring", style.ring, labelOf(style.ring, RINGS), style.ringTier),
-    court: item("court", style.court, style.court ? COURTS[style.court]?.label : undefined, style.courtTier),
-    header: item("header", style.header, style.header ? HEADERS[style.header]?.label : undefined, style.headerTier),
+    court: built("court", style.court, courtOf(style.court)?.label, style.courtTier),
+    header: built("header", style.header, bannerOf(style.header)?.label, style.headerTier),
   };
   return Object.fromEntries(SLOTS.map((s) => [s, worn[s]])) as Record<Slot, WornItem | null>;
 }

@@ -1,5 +1,5 @@
-import { COSMETIC_TEAMS, cosmeticTeamLook, isCosmeticTeam, RETRO_TEAMS } from "./franchises";
-import { type BannerKind, type Slot } from "./cosmeticTiers";
+import { COSMETIC_TEAMS, cosmeticTeamLook, RETRO_TEAMS } from "./franchises";
+import { type Slot } from "./cosmeticTiers";
 import { kitHeaderCss, kitKey, KITS } from "./practiceKits";
 import { COLOR_FAMILIES, FAMILY_SHADES, type ColorFamily } from "./colorFamilies";
 
@@ -453,36 +453,42 @@ function retroCourt(id: string): Omit<Court, "label" | "team"> {
 }
 
 /**
- * The Colors courts, a pair per color family (the same families as the name colors and rings, in the same order,
- * then black):
- * [family, solid id, its label and color, gradient id, its label and two shades].
+ * The Colors courts: a solid court for each of the rings' color families (their main shade) and black. Each also
+ * unlocks its color for building courts of your own (src/domain/progression/cosmeticMixes). [family, color].
  */
 export type CourtFamily = ColorFamily | "black";
-export const COLOR_COURT_PAIRS: [CourtFamily, string, string, string, string, string, string, string][] = [
-  ["red", "red", "Red", "#B91C1C", "ember", "Ember", "#EF4444", "#7F1D1D"],
-  ["orange", "orange", "Orange", "#C2410C", "sunset", "Sunset", "#FB923C", "#7C2D12"],
-  ["yellow", "yellow", "Yellow", "#CA8A04", "sunburst", "Sunburst", "#FACC15", "#854D0E"],
-  ["green", "green", "Green", "#15803D", "forest", "Forest", "#22C55E", "#14532D"],
-  ["turquoise", "turquoise", "Turquoise", "#0D9488", "lagoon", "Lagoon", "#2DD4BF", "#134E4A"],
-  ["blue", "blue", "Blue", "#1D4ED8", "ocean", "Ocean", "#38BDF8", "#1E3A8A"],
-  ["purple", "purple", "Purple", "#6D28D9", "twilight", "Twilight", "#A78BFA", "#2E1065"],
-  ["pink", "pink", "Pink", "#DB2777", "berry", "Berry", "#F472B6", "#831843"],
-  ["silver", "silver", "Silver", "#71717A", "steel", "Steel", "#D4D4D8", "#3F3F46"],
-  // Courts only: black.
-  ["black", "black", "Black", "#18181B", "onyx", "Onyx", "#52525B", "#09090B"],
+export const COLOR_COURTS: [CourtFamily, string][] = [
+  ...COLOR_FAMILIES.map((f): [CourtFamily, string] => [f, FAMILY_SHADES[f][1]]),
+  ["black", "#18181B"],
 ];
-const COLOR_COURTS: [string, string, string, string?][] = COLOR_COURT_PAIRS.flatMap(
-  ([, solid, solidLabel, color, gradient, gradientLabel, from, to]) => [
-    [solid, solidLabel, color] as [string, string, string],
-    [gradient, gradientLabel, from, to] as [string, string, string, string],
-  ],
+
+/** Each Colors court's family ("court-red" -> "red"), in the order the tab shows them. */
+export const COURT_FAMILY: Record<string, CourtFamily> = Object.fromEntries(
+  COLOR_COURTS.map(([family]) => [`court-${family}`, family]),
 );
 
-/** Each Colors court's family ("court-ember" -> "red"), in the order the tab shows them. */
-export const COURT_FAMILY: Record<string, CourtFamily> = Object.fromEntries(
-  COLOR_COURT_PAIRS.flatMap(([family, solid, , , gradient]) => [
-    [`court-${solid}`, family],
-    [`court-${gradient}`, family],
+/** The court styles a GM builds in (cosmeticMixes), as the items bought: a sample of each. */
+const MIX_COURT_STYLES: Record<string, Court> = Object.fromEntries(
+  (
+    [
+      ["solid", "Solid lane", "solid"],
+      ["fade", "Fading lane", "gradient"],
+      ["stripes", "Striped lane", "stripes"],
+      ["checker", "Checked lane", "checker"],
+    ] as const
+  ).map(([style, label, paintStyle]) => [
+    `mix-${style}`,
+    {
+      label: `Custom ${label.toLowerCase()}`,
+      floor: "maple",
+      paint: "#2563EB",
+      trim: paintStyle === "gradient" ? "#1E3A8A" : "#F4F4F5",
+      paintStyle,
+      lines: W,
+      center: "#DC2626",
+      centerShape: "circle",
+      apron: { color: "#1E3A8A", text: "" },
+    } satisfies Court,
   ]),
 );
 
@@ -666,24 +672,24 @@ export const COURTS: Record<string, Court> = {
     glow: true,
     story: "marble",
   },
-  // The Colors courts: a maple gym with the lane, center and band in one color (solid) or two shades of one
-  // (gradient).
+  // The Colors courts: a maple gym with the lane, center and band in one color.
   ...Object.fromEntries(
-    COLOR_COURTS.map(([id, label, paint, trim]) => [
-      `court-${id}`,
+    COLOR_COURTS.map(([family, color]) => [
+      `court-${family}`,
       {
-        label,
+        label: family[0].toUpperCase() + family.slice(1),
         floor: "maple",
-        paint,
-        trim: trim ?? paint,
-        paintStyle: trim ? "gradient" : "solid",
+        paint: color,
+        trim: color,
+        paintStyle: "solid",
         lines: W,
-        center: paint,
+        center: color,
         centerShape: "circle",
-        apron: { color: trim ?? paint, text: "" },
+        apron: { color, text: "" },
       } satisfies Court,
     ]),
   ),
+  ...MIX_COURT_STYLES,
 };
 
 // ---------------------------------------------------------------------------
@@ -702,45 +708,38 @@ export interface Header {
   plain?: boolean;
 }
 
-/** The Colors banners' families: the rings' color families, then the dark pair (a black solid and fade). */
-export type BannerFamily = ColorFamily | "dark";
-
 /**
- * The Colors banners, built on the rings' colors (FAMILY_SHADES): each family's solid (its main shade), its fade
- * (into its dark shade) and its blend into the next family round the wheel (red into orange ... pink into red;
- * silver into black); then a black solid and a black fade. Gradients start on the left, under the name, from the
- * darker end where there is one. [id, family, label, css].
+ * The Colors banners: a solid banner for each of the rings' color families (their main shade) and black. Each also
+ * unlocks its color for building banners of your own (src/domain/progression/cosmeticMixes).
  */
-const WHEEL: readonly ColorFamily[] = ["red", "orange", "yellow", "green", "turquoise", "blue", "purple", "pink"];
-const cap = (w: string) => w[0].toUpperCase() + w.slice(1);
-export const COLOR_HEADERS: [string, BannerFamily, string, string][] = [
-  ...COLOR_FAMILIES.flatMap((family): [string, BannerFamily, string, string][] => {
-    const [, main, dark] = FAMILY_SHADES[family];
-    const next = family === "silver" ? undefined : WHEEL[(WHEEL.indexOf(family) + 1) % WHEEL.length];
-    const into = next ? FAMILY_SHADES[next][1] : "#18181B";
-    return [
-      [`band-${family}`, family, cap(family), main],
-      [`band-${family}-fade`, family, `${cap(family)} Fade`, `linear-gradient(120deg,${dark},${main})`],
-      [
-        `band-${family}-${next ?? "black"}`,
-        family,
-        `${cap(family)} → ${cap(next ?? "black")}`,
-        `linear-gradient(120deg,${main},${into})`,
-      ],
-    ];
-  }),
-  ["band-black", "dark", "Black", "#18181B"],
-  ["band-black-fade", "dark", "Black Fade", "linear-gradient(120deg,#09090B,#3F3F46)"],
+export type BannerFamily = ColorFamily | "black";
+export const COLOR_HEADERS: [BannerFamily, string][] = [
+  ...COLOR_FAMILIES.map((f): [BannerFamily, string] => [f, FAMILY_SHADES[f][1]]),
+  ["black", "#18181B"],
 ];
 
-/** Each Colors banner's family ("band-red-fade" -> "red"), in the order the tab shows them. */
+/** Each Colors banner's family ("band-red" -> "red"), in the order the tab shows them. */
 export const HEADER_FAMILY: Record<string, BannerFamily> = Object.fromEntries(
-  COLOR_HEADERS.map(([id, family]) => [id, family]),
+  COLOR_HEADERS.map(([family]) => [`band-${family}`, family]),
 );
 
-/** The Colors banners, then the flowing Drift ones (Premium). */
+/** The Colors banners; the banner styles a GM builds in (cosmeticMixes), as the items bought, a sample of each;
+ *  then the flowing Drift ones (Premium). */
 const HEADER_COLORS: Record<string, Header> = {
-  ...Object.fromEntries(COLOR_HEADERS.map(([id, , label, css]) => [id, { label, css, plain: true }])),
+  ...Object.fromEntries(
+    COLOR_HEADERS.map(([family, css]) => [
+      `band-${family}`,
+      { label: family[0].toUpperCase() + family.slice(1), css, plain: true },
+    ]),
+  ),
+  "mix-fade": { label: "Custom fade", css: "linear-gradient(120deg,#1E3A8A,#2563EB)", plain: true },
+  "mix-blend": { label: "Custom blend", css: "linear-gradient(120deg,#2563EB,#7C3AED)", plain: true },
+  "mix-blend3": { label: "Custom three-color", css: "linear-gradient(120deg,#DC2626,#EA580C,#EAB308)", plain: true },
+  "mix-stripes": {
+    label: "Custom stripes",
+    css: "linear-gradient(115deg,#2563EB 0%,#2563EB 58%,#F4F4F5 58%,#F4F4F5 66%,#DC2626 66%,#DC2626 72%,#2563EB 72%)",
+    plain: true,
+  },
   // Flowing gradients: the colors drift across from tier I (each starts and ends on one color, so it loops).
   "band-lagoon": {
     label: "Lagoon Drift",
@@ -795,15 +794,6 @@ export const HEADERS: Record<string, Header> = {
     sweep: true,
   },
 };
-
-/**
- * Which tier ladder a banner climbs (BANNER_LADDERS): a team's, a solid color's, or a gradient's (the rest: the
- * gradients, the practice kits' tinted bands, and for now the Premium ones).
- */
-export function bannerKind(id: string): BannerKind {
-  if (isCosmeticTeam(id)) return "team";
-  return /^#[0-9A-Fa-f]{6}$/.test(HEADERS[id]?.css ?? "") ? "solid" : "gradient";
-}
 
 // ---------------------------------------------------------------------------
 // Buying

@@ -13,7 +13,7 @@ import {
   lockerItems,
 } from "@/domain/progression/lockerSlots";
 import { COLOR_FAMILIES, FAMILY_OF, NAME_COLORS, RINGS } from "@/domain/progression/cosmetics";
-import { COURT_FAMILY, COURTS, HEADERS } from "@/domain/progression/premiumCosmetics";
+import { COURT_FAMILY, COURTS, HEADER_FAMILY, HEADERS } from "@/domain/progression/premiumCosmetics";
 import { COSMETIC_TEAMS } from "@/domain/progression/franchises";
 
 test("the components lay the grids out with those columns", () => {
@@ -96,16 +96,17 @@ test("the teams are A to Z, the Vancouver Grizzlies beside the Grizzlies, 40 in 
   assert.equal(names[names.indexOf("Grizzlies") + 1], "Vancouver Grizzlies");
 });
 
-test("in Colors every court has a color family, each family exactly one solid and one gradient, in the rings' family order, then black", () => {
-  const inColors = Object.keys(COURTS).filter((k) => itemCategory("court", k) === "colors");
-  assert.deepEqual(
-    inColors.filter((k) => !COURT_FAMILY[k]),
-    [],
-  );
-  const families = Array.from(new Set(Object.values(COURT_FAMILY)));
-  assert.deepEqual(families, [...COLOR_FAMILIES, "black"]);
-  for (const f of families) {
-    const ids = inColors.filter((k) => COURT_FAMILY[k] === f);
-    assert.deepEqual(ids.map((id) => isGradientItem("court", id)).sort(), [false, true], f);
+test("in Colors every court and banner (besides the styles to build in) is a solid with a color family, in the rings' family order, then black", () => {
+  for (const [slot, table, family] of [
+    ["court", COURTS, COURT_FAMILY],
+    ["header", HEADERS, HEADER_FAMILY],
+  ] as const) {
+    const inColors = Object.keys(table).filter((k) => itemCategory(slot, k) === "colors" && !k.startsWith("mix-"));
+    assert.deepEqual(
+      inColors.filter((k) => !family[k] || isGradientItem(slot, k)),
+      [],
+      slot,
+    );
+    assert.deepEqual(Object.values(family), [...COLOR_FAMILIES, "black"], slot);
   }
 });

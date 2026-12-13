@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import CourtLines from "./CourtLines";
-import { COURTS, type Court, type Floor } from "@/domain/progression/premiumCosmetics";
+import type { Court, Floor } from "@/domain/progression/premiumCosmetics";
+import { courtOf } from "@/domain/progression/cosmeticMixes";
 import { splitTier } from "@/domain/progression/cosmeticTiers";
 
 const LIGHT_FLOORS: ReadonlySet<Floor> = new Set<Floor>(["marble", "cream", "blonde", "grey", "gold"]);
@@ -37,7 +38,7 @@ export default function CourtFloor({
   children: ReactNode;
 }) {
   const worn = splitTier(court);
-  const c = worn.id ? COURTS[worn.id] : undefined;
+  const c = courtOf(worn.id);
   if (!c) {
     const body = (
       <>
@@ -117,7 +118,7 @@ export function Bench({
 }) {
   const id = splitTier(court).id;
   return (
-    <CourtBench court={id ? COURTS[id] : undefined} className={className}>
+    <CourtBench court={courtOf(id ?? undefined)} className={className}>
       {children}
     </CourtBench>
   );

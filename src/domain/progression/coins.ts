@@ -71,6 +71,12 @@ export const COINS = {
   /** Tier I of a name color, ring, court or banner by its tab: a solid color, a gradient within one color
    *  family (the locker's Colors), a team's. Premium is PREMIUM_PRICES. */
   SHOP_PRICES: { solid: 500, gradient: 1000, team: 2500 } as const,
+  /** Tier I of a style to build banners and courts in (src/domain/progression/cosmeticMixes), bought once for every
+   *  build in it; its tiers go up from there like any other cosmetic's. */
+  MIX_PRICES: {
+    header: { fade: 1000, blend: 1000, blend3: 1500, stripes: 2500 },
+    court: { solid: 1000, fade: 1000, stripes: 1500, checker: 1500 },
+  } as const,
   /** Most coins one player can earn per Eastern day from games, missions and streaks (hourly standings pay and
    *  board prizes aside: PRIZE_SOURCES). */
   DAILY_CAP: 10000,

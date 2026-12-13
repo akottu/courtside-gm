@@ -4,7 +4,7 @@ import HeaderBanner from "@/components/ui/HeaderBanner";
 import { buildStyle, nameStyle, type ProfileStyle } from "@/domain/progression/cosmetics";
 import { withTier } from "@/domain/progression/cosmeticTiers";
 import type { WornItem } from "@/domain/progression/lockerSlots";
-import { COURTS } from "@/domain/progression/premiumCosmetics";
+import { courtOf } from "@/domain/progression/cosmeticMixes";
 
 /** A small picture of what's worn in a slot, moving at its tier. */
 export default function LockerPreview({
@@ -36,12 +36,12 @@ export default function LockerPreview({
     case "court":
       return (
         <span className="relative block h-10 w-14 overflow-hidden rounded-md">
-          <CourtLines court={COURTS[item.key]} fit="height" tier={item.tier} />
+          <CourtLines court={courtOf(item.id ?? item.key)!} fit="height" tier={item.tier} />
         </span>
       );
     case "header":
       return (
-        <HeaderBanner header={withTier(item.key, style.headerTier)} className="h-10 w-14">
+        <HeaderBanner header={withTier(item.id ?? item.key, style.headerTier)} className="h-10 w-14">
           {null}
         </HeaderBanner>
       );

@@ -1,5 +1,5 @@
 import { bannerImage, parseStyle } from "@/domain/progression/cosmetics";
-import { HEADERS } from "@/domain/progression/premiumCosmetics";
+import { bannerOf } from "@/domain/progression/cosmeticMixes";
 
 /**
  * A GM's header behind their row in standings and leaderboards, kept quiet:
@@ -9,7 +9,7 @@ import { HEADERS } from "@/domain/progression/premiumCosmetics";
  */
 export default function RowHeader({ style }: { style: string | null | undefined }) {
   const header = parseStyle(style).header;
-  const h = header ? HEADERS[header] : undefined;
+  const h = bannerOf(header ?? undefined);
   if (!h) return null;
   return (
     <span
