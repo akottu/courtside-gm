@@ -406,9 +406,24 @@ const FAMILY_SHADES: Record<ColorFamily, [light: string, main: string, dark: str
   silver: ["#F4F4F5", "#A1A1AA", "#52525B"],
 };
 
+/** The color part way from one hex to another ("#FCA5A5" toward white by 0.3). */
+function mix(from: string, to: string, t: number): string {
+  const rgb = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const [a, b] = [rgb(from), rgb(to)];
+  return `#${a
+    .map((x, i) =>
+      Math.round(x + (b[i] - x) * t)
+        .toString(16)
+        .padStart(2, "0"),
+    )
+    .join("")
+    .toUpperCase()}`;
+}
+
 const FINISH_CSS: Record<RingFinish, (l: string, m: string, d: string) => string> = {
   solid: (_l, m) => m,
-  pastel: (l) => `linear-gradient(135deg,${l},#FFFFFF,${l})`,
+  // A pastel is its light shade, paler at one end and leaning toward the main color at the other: soft but still its color.
+  pastel: (l, m) => `linear-gradient(135deg,${mix(l, "#FFFFFF", 0.3)},${l} 50%,${mix(l, m, 0.45)})`,
   deep: (_l, m, d) => `linear-gradient(135deg,${d},${m},#0A0A0A)`,
   metallic: (l, m, d) => `linear-gradient(135deg,${d},${l} 30%,${m} 50%,${l} 70%,${d})`,
   split: (_l, m, d) => `conic-gradient(${m} 0 50%,${d} 50% 100%)`,
