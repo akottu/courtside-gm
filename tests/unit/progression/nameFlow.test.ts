@@ -20,42 +20,45 @@ test("tier I of a solid color is the plain color, and of a gradient the gradient
   assert.equal(nameStyle("ATL").backgroundImage, NAME_COLORS.ATL.css);
 });
 
-test("tier II of any color flows on a gradient that starts and ends on its first color; III also glows", () => {
-  const two = nameStyle(SOLID, 2);
+test("tier II: a solid pulses between its color and white, a gradient's colors flow; III adds a bright glow", () => {
   const hex = NAME_COLORS[SOLID].css;
-  assert.match(String(two.animation), /cosmetic-flow/);
-  assert.equal(two.backgroundImage, flowGradient(hex));
-  assert.match(flowGradient(hex), new RegExp(`^linear-gradient\\(90deg,${hex},#[0-9A-F]{6},${hex}\\)$`));
+  const two = nameStyle(SOLID, 2);
+  assert.equal(two.backgroundColor, hex);
+  assert.equal(two.backgroundImage, undefined, "no gradient laid over a solid");
+  assert.match(String(two.animation), /^cosmetic-name-pulse /);
   assert.equal(two.filter, undefined);
-  assert.match(String(nameStyle(SOLID, 3).filter), new RegExp(`drop-shadow\\(.*${hex}`));
+  assert.match(String(nameStyle(SOLID, 3).filter), new RegExp(`drop-shadow\\(0 0 8px ${hex}`));
+  const flowing = nameStyle("ROYAL", 2);
+  assert.equal(flowing.backgroundImage, flowGradient(NAME_COLORS.ROYAL.css));
+  assert.match(String(flowing.animation), /^cosmetic-flow /);
 });
 
-test("tier IV adds glints drifting over the flowing color; V a white light gliding over them while the glow swells", () => {
+test("tier IV runs a light band across and the glow swells; V adds glints drifting through", () => {
   const hex = NAME_COLORS[SOLID].css;
   const four = nameStyle(SOLID, 4);
   const five = nameStyle(SOLID, 5);
-  assert.match(String(four.animation), /cosmetic-name-4/);
-  // Layers, top first: (the light,) glints, the flowing color.
-  assert.equal(String(four.backgroundImage).split("radial-gradient").length, 2);
-  assert.ok(String(four.backgroundImage).endsWith(flowGradient(hex)));
-  assert.match(String(four.filter), new RegExp(`drop-shadow\\(.*${hex}`));
-  assert.match(String(five.animation), /cosmetic-name-5 .*, cosmetic-name-glow/);
-  assert.ok(String(five.backgroundImage).startsWith("linear-gradient(100deg,transparent 0 42%,rgba(255,255,255"));
-  assert.ok(String(five.backgroundImage).endsWith(flowGradient(hex)));
-  assert.equal(String(five.backgroundSize).split(",").length, 3);
-  // The glow swells from its own color (a CSS variable the keyframes read), not a fixed filter.
-  assert.equal((five as Record<string, unknown>)["--name-glow"], `${hex}99`);
-  assert.equal(five.filter, undefined);
-  for (const s of [four, five]) assert.equal(s.color, "transparent");
+  assert.ok(String(four.backgroundImage).startsWith("linear-gradient(100deg,transparent 0 42%,rgba(255,255,255"));
+  assert.match(String(four.animation), /cosmetic-name-band-plain 4s .*cosmetic-name-pulse .*cosmetic-name-glow/);
+  assert.equal(four.backgroundColor, hex, "the solid keeps pulsing under the band");
+  assert.equal((four as Record<string, unknown>)["--name-glow"], `${hex}ee`);
+  assert.equal(four.filter, undefined, "the glow swells by keyframes, not a fixed filter");
+  assert.equal(String(five.backgroundImage).split("radial-gradient").length, 2, "one glints layer");
+  assert.match(String(five.animation), /^cosmetic-name-band-glints 4s/);
+  const gradient = nameStyle("ROYAL", 5);
+  assert.ok(String(gradient.backgroundImage).endsWith(flowGradient(NAME_COLORS.ROYAL.css)));
+  assert.match(String(gradient.animation), /^cosmetic-name-band-glints-flow 4s/);
+  assert.equal(String(gradient.backgroundSize).split(",").length, 3);
+  for (const s of [four, five, gradient]) assert.equal(s.color, "transparent");
 });
 
 test("tier V keeps the name's own colors: the only other color is white light", () => {
-  const hexes = String(nameStyle(SOLID, 5).backgroundImage).match(/#[0-9A-Fa-f]{6}/g)!;
-  const own = String(flowGradient(NAME_COLORS[SOLID].css)).match(/#[0-9A-Fa-f]{6}/g)!;
+  const style = nameStyle(SOLID, 5);
+  const hexes = String(style.backgroundImage).match(/#[0-9A-Fa-f]{6}/g) ?? [];
   assert.ok(
-    hexes.every((h) => own.includes(h) || h.toUpperCase() === "#FFFFFF"),
+    hexes.every((h) => h.toUpperCase() === "#FFFFFF"),
     hexes.join(","),
   );
+  assert.equal(style.backgroundColor, NAME_COLORS[SOLID].css);
 });
 
 test("a team gradient flows through its own colors and back to the first", () => {

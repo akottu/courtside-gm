@@ -6,7 +6,7 @@ Every action a player or the server can take, read from the code, and the tests 
 - **Tests** (generated): the test files that import the rule, reach the route and name the op, visit the page, or name the database function or table. Guard tests (`api/guards/`) cover every route's refusal of callers without credentials.
 - **Happy / Sad / Invalid** (written by people): `yes` when a test in the Tests column checks that path, `missing`, or `n/a: <reason>` when the path can't happen. **Notes** (written by people): anything a reader needs, e.g. “only reached through X”.
 
-**971 actions: 949 have all three paths, 22 are missing at least one, 0 are unreviewed.**
+**972 actions: 950 have all three paths, 22 are missing at least one, 0 are unreviewed.**
 
 ## API /api/account/admin
 
@@ -825,6 +825,7 @@ Every action a player or the server can take, read from the code, and the tests 
 | `progression/cosmetics.ts wornHeader` | [unit/progression/profileStyle.test.ts](unit/progression/profileStyle.test.ts) | yes | yes | yes |  |
 | `progression/cosmeticTiers.ts bestTier` | [unit/progression/cosmeticTiers.test.ts](unit/progression/cosmeticTiers.test.ts) | yes | yes | n/a: takes ids the server stored |  |
 | `progression/cosmeticTiers.ts jerseyFoil` | [unit/progression/cosmeticTiers.test.ts](unit/progression/cosmeticTiers.test.ts) | yes | yes | n/a: tiers typed |  |
+| `progression/cosmeticTiers.ts jerseySparkles` | [unit/progression/cosmeticTiers.test.ts](unit/progression/cosmeticTiers.test.ts) | yes | n/a: a tier is typed 1 to 5 | n/a: a tier is typed 1 to 5 |  |
 | `progression/cosmeticTiers.ts ownedTier` | [unit/progression/cosmeticTiers.test.ts](unit/progression/cosmeticTiers.test.ts) | yes | yes | n/a: takes ids the server stored |  |
 | `progression/cosmeticTiers.ts parseTierItem` | [unit/bots/botErrand.test.ts](unit/bots/botErrand.test.ts), [unit/progression/cosmeticTiers.test.ts](unit/progression/cosmeticTiers.test.ts) | yes | yes | yes |  |
 | `progression/cosmeticTiers.ts slotTiers` | [unit/progression/cosmeticTiers.test.ts](unit/progression/cosmeticTiers.test.ts) | yes | n/a: every slot has tiers | n/a: slots typed |  |

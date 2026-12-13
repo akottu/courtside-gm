@@ -1,9 +1,17 @@
 import PlayerSilhouette from "./PlayerSilhouette";
 import PracticePinny from "./PracticePinny";
 import { firstHex, parseStyle, ringMotion, RINGS, type RingMotion } from "@/domain/progression/cosmetics";
-import { jerseyFoil, RING_EFFECTS, TIER_NAMES, tierEffects, type Tier } from "@/domain/progression/cosmeticTiers";
+import {
+  jerseyFoil,
+  jerseySparkles,
+  RING_EFFECTS,
+  TIER_NAMES,
+  tierEffects,
+  type Tier,
+} from "@/domain/progression/cosmeticTiers";
+import { jerseyGroup } from "@/domain/progression/lockerSlots";
 import Glints, { type GlintSpot } from "./Glints";
-import { jerseyAvatarPlayer } from "@/domain/players/jerseyAvatar";
+import { jerseyAvatarPlayer, jerseyKey } from "@/domain/players/jerseyAvatar";
 import { pinnyKit } from "@/domain/progression/practiceKits";
 import { jerseyNumber } from "@/domain/types";
 
@@ -161,7 +169,7 @@ function Picture({
   name: string | null;
   url: string | null;
   size: number;
-  /** A jersey's tier: II to V, a silver, gold, diamond or prism sheen (jerseyFoil). */
+  /** A jersey's tier: II silver, III gold, IV its group's sheen, V that sheen sparkling (jerseyFoil). */
   tier: Tier;
   className?: string;
 }) {
@@ -170,7 +178,7 @@ function Picture({
 
   const legend = jerseyAvatarPlayer(url);
   if (legend) {
-    const foil = jerseyFoil(tier);
+    const foil = jerseyFoil(tier, jerseyGroup(jerseyKey(url) ?? "") ?? undefined);
     return (
       <span
         style={dimension}
@@ -183,6 +191,7 @@ function Picture({
           name={legend.name}
           className="h-full w-full"
           foil={foil}
+          sparkles={jerseySparkles(tier)}
         />
       </span>
     );

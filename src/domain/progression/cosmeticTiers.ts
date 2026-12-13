@@ -105,10 +105,23 @@ export const RING_EFFECTS = ["spin", "glow", "glints", "halo"] as const;
 export const NAME_EFFECTS = ["flow", "glow", "glints", "shine"] as const;
 export const COURT_EFFECTS = ["shimmer", "glow", "pulse", "glints", "spotlight"] as const;
 export const HEADER_EFFECTS = ["move", "sweep", "glow", "glints", "spotlight"] as const;
-/** A jersey's sheen at each tier past I: silver, gold, diamond (with glints), then prism. Each replaces the last. */
-export type JerseyFoil = "silver" | "gold" | "diamond" | "prism";
-const JERSEY_FOILS: Record<UpperTier, JerseyFoil> = { 2: "silver", 3: "gold", 4: "diamond", 5: "prism" };
-export const jerseyFoil = (tier: Tier): JerseyFoil | undefined => (tier === 1 ? undefined : JERSEY_FOILS[tier]);
+/**
+ * A jersey's sheen at each tier past I: II silver, III gold, then from IV its group's own (a Platinum jersey's
+ * platinum, a Diamond's diamond, a Galaxy's prism); V keeps that sheen and adds sparkles of its color
+ * (jerseySparkles). Each sheen replaces the last.
+ */
+export type JerseyFoil = "silver" | "gold" | "platinum" | "diamond" | "prism";
+const TOP_FOIL: Record<"platinum" | "diamond" | "galaxy", JerseyFoil> = {
+  platinum: "platinum",
+  diamond: "diamond",
+  galaxy: "prism",
+};
+export const jerseyFoil = (
+  tier: Tier,
+  group: "platinum" | "diamond" | "galaxy" = "platinum",
+): JerseyFoil | undefined => (tier === 1 ? undefined : tier === 2 ? "silver" : tier === 3 ? "gold" : TOP_FOIL[group]);
+/** Whether a jersey's tier sparkles: V, in its sheen's color. */
+export const jerseySparkles = (tier: Tier): boolean => tier === 5;
 
 /** What each tier does, in a few words, for the locker. */
 export const TIER_BLURBS: Record<Slot, Record<UpperTier, string>> = {

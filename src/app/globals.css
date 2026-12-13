@@ -308,15 +308,51 @@ body {
 
 /* A name's tiers IV and V (src/domain/progression/cosmetics nameStyle): glints drift through the
    letters over the flowing color, and at V a prism band sweeps across. One keyframe per layer stack. */
-@keyframes cosmetic-name-4 {
+/* A solid name's color pulsing to white and back (tier II on). */
+@keyframes cosmetic-name-pulse {
+  50% {
+    background-color: #ffffff;
+  }
+}
+
+/* IV and V: the light band (three times the name's width) runs across, starting and ending off the name; glints
+   (V) drift, and a gradient name's colors flow under them. One keyframe per set of layers. */
+@keyframes cosmetic-name-band-plain {
+  from {
+    background-position: 0% 0;
+  }
+  to {
+    background-position: 100% 0;
+  }
+}
+
+@keyframes cosmetic-name-band-plain-flow {
+  from {
+    background-position:
+      0% 0,
+      0 0;
+  }
   to {
     background-position:
-      52px 18px,
+      100% 0,
       200% 0;
   }
 }
 
-@keyframes cosmetic-name-5 {
+@keyframes cosmetic-name-band-glints {
+  from {
+    background-position:
+      0% 0,
+      0 0;
+  }
+  to {
+    background-position:
+      100% 0,
+      52px 18px;
+  }
+}
+
+@keyframes cosmetic-name-band-glints-flow {
   from {
     background-position:
       0% 0,
@@ -331,23 +367,6 @@ body {
   }
 }
 
-.cosmetic-pulse {
-  box-shadow: 0 0 6px 1px var(--cosmetic-glow);
-  animation: cosmetic-pulse 2s ease-in-out infinite;
-}
-
-.cosmetic-flow {
-  background-size: 200% 100%;
-  animation: cosmetic-flow 8s linear infinite;
-}
-
-.cosmetic-sweep {
-  left: -60%;
-  animation: cosmetic-sweep 3.5s ease-in-out infinite;
-}
-
-/* A team banner's art slides across for good (tier II): drawn twice side by side on a strip twice as wide,
-   the strip moves one banner width and starts again where it looks the same. */
 @keyframes cosmetic-slide {
   from {
     transform: translateX(-50%);
@@ -399,10 +418,10 @@ body {
 @keyframes cosmetic-name-glow {
   0%,
   100% {
-    filter: drop-shadow(0 0 4px var(--name-glow));
+    filter: drop-shadow(0 0 7px var(--name-glow));
   }
   50% {
-    filter: drop-shadow(0 0 11px var(--name-glow));
+    filter: drop-shadow(0 0 16px var(--name-glow));
   }
 }
 

@@ -7,6 +7,7 @@ import {
   bestTier,
   COURT_EFFECTS,
   jerseyFoil,
+  jerseySparkles,
   slotTiers,
   HEADER_EFFECTS,
   ownedTier,
@@ -137,8 +138,24 @@ test("a jersey's tiers IV and V cost tier I's price times their step", () => {
   );
 });
 
-test("a jersey's sheen at each tier: none, silver, gold, diamond, prism", () => {
-  assert.deepEqual(([1, 2, 3, 4, 5] as const).map(jerseyFoil), [undefined, "silver", "gold", "diamond", "prism"]);
+test("a jersey's sheen at each tier: none, silver, gold, then its group's own from IV", () => {
+  const tiers = [1, 2, 3, 4, 5] as const;
+  assert.deepEqual(
+    tiers.map((t) => jerseyFoil(t, "galaxy")),
+    [undefined, "silver", "gold", "prism", "prism"],
+  );
+  assert.deepEqual(
+    [jerseyFoil(4, "diamond"), jerseyFoil(4, "platinum"), jerseyFoil(5, "diamond"), jerseyFoil(5, "platinum")],
+    ["diamond", "platinum", "diamond", "platinum"],
+  );
+});
+
+test("only tier V sparkles", () => {
+  assert.deepEqual(([1, 2, 3, 4, 5] as const).map(jerseySparkles), [false, false, false, false, true]);
+});
+
+test("a jersey without a known group takes the platinum sheen from IV", () => {
+  assert.equal(jerseyFoil(4), "platinum");
 });
 
 test("the jersey tier owned and worn reaches V", () => {

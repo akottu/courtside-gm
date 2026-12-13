@@ -279,10 +279,9 @@ const NAME_GLINTS = "radial-gradient(circle at 30% 40%,#FFFFFF 0 1.3px,transpare
 const NAME_SHINE = "linear-gradient(100deg,transparent 0 42%,rgba(255,255,255,0.9) 50%,transparent 58% 100%)";
 
 /**
- * Inline style for a GM's name in their chosen color (empty if none), at its
- * tier: II flows, III also glows, IV glints drift through the letters, V a
- * light glides across them as the glow swells and settles. Every layer is
- * clipped to the letters, so the color stays the color.
+ * Inline style for a GM's name in their chosen color (empty if none), at its tier. II moves: a solid color pulses
+ * between itself and white, a gradient's colors flow. III adds a bright glow; IV a light band running across and a
+ * brighter glow that swells; V glints drifting through the letters too. Every layer is clipped to the letters.
  */
 export function nameStyle(colorId: string | undefined, tier?: Tier): CSSProperties {
   const plain = colorId ? NAME_COLORS[colorId] : undefined;
@@ -291,31 +290,36 @@ export function nameStyle(colorId: string | undefined, tier?: Tier): CSSProperti
   const clip = { WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" } as const;
   const effects = tierEffects(NAME_EFFECTS, [], tier ?? 1);
   if (!effects.has("flow")) return plain?.gradient ? { backgroundImage: css, ...clip } : { color: css };
-  // The gradient drawn twice as wide drifts across; it starts and ends on the same color so it loops.
-  const flowing = flowGradient(css);
-  const glowColor = `${plain?.glow ?? firstHex(css)}99`;
-  const glow = effects.has("glow") ? { filter: `drop-shadow(0 0 6px ${glowColor})` } : {};
-  if (effects.has("shine"))
+  const glowColor = plain?.glow ?? firstHex(css);
+  // A solid's color is the background's own color, pulsing to white; a gradient drawn twice as wide drifts across
+  // (it starts and ends on one color, so it loops).
+  const base = plain?.gradient
+    ? { layer: flowGradient(css), size: "200% 100%", move: "cosmetic-flow 4s linear infinite" }
+    : { layer: null, size: null, move: "cosmetic-name-pulse 2.4s ease-in-out infinite" };
+  const solid = base.layer === null;
+  const color = solid ? { backgroundColor: css } : {};
+  if (!effects.has("glints"))
     return {
-      backgroundImage: `${NAME_SHINE},${NAME_GLINTS},${flowing}`,
-      backgroundSize: "300% 100%,13px 9px,200% 100%",
-      animation: "cosmetic-name-5 4s linear infinite, cosmetic-name-glow 2.4s ease-in-out infinite",
-      ["--name-glow" as string]: glowColor,
+      ...(solid ? {} : { backgroundImage: base.layer!, backgroundSize: base.size! }),
+      ...color,
+      animation: base.move,
+      ...(effects.has("glow") ? { filter: `drop-shadow(0 0 8px ${glowColor}dd)` } : {}),
       ...clip,
     };
-  if (effects.has("glints"))
-    return {
-      backgroundImage: `${NAME_GLINTS},${flowing}`,
-      backgroundSize: "13px 9px,200% 100%",
-      animation: "cosmetic-name-4 4s linear infinite",
-      ...glow,
-      ...clip,
-    };
+  // IV and V: a light band runs across over the moving color, and the glow swells.
+  const layers = [NAME_SHINE, ...(effects.has("shine") ? [NAME_GLINTS] : []), ...(solid ? [] : [base.layer!])];
+  const sizes = ["300% 100%", ...(effects.has("shine") ? ["13px 9px"] : []), ...(solid ? [] : [base.size!])];
+  const band = `cosmetic-name-band-${effects.has("shine") ? "glints" : "plain"}${solid ? "" : "-flow"}`;
   return {
-    backgroundImage: flowing,
-    backgroundSize: "200% 100%",
-    animation: "cosmetic-flow 4s linear infinite",
-    ...glow,
+    backgroundImage: layers.join(","),
+    backgroundSize: sizes.join(","),
+    ...color,
+    animation: [
+      `${band} 4s linear infinite`,
+      ...(solid ? [base.move] : []),
+      "cosmetic-name-glow 2.4s ease-in-out infinite",
+    ].join(", "),
+    ["--name-glow" as string]: `${glowColor}ee`,
     ...clip,
   };
 }
