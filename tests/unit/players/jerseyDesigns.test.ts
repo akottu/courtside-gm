@@ -41,7 +41,7 @@ test("a detail draws its shapes in the detail's colors", () => {
   const hawks = jerseyArt(jerseyColors(["Hawks"]).detail);
   assert.equal(hawks.shapes.length, 2);
   for (const s of hawks.shapes) assert.equal(s.fill, "#C1D32F");
-  const jazz = jerseyArt(jerseyColors(["Jazz"]).detail);
+  const jazz = jerseyArt(jerseyColors(["Jazz"], undefined, undefined, 1998).detail);
   assert.deepEqual(jazz.fade && [jazz.fade.from, jazz.fade.to], ["#00A9B7", "#6B4FA0"]);
   assert.equal(jazz.shapes.length, 1, "the peaks along the hem");
 });
@@ -66,7 +66,7 @@ test("an older team outside the locker has no design and keeps the thin side lin
 });
 
 test("the locker's teams outside the thirty wear a design of their own, without changing their team cosmetics", () => {
-  const sonics = jerseyColors(["SuperSonics"]);
+  const sonics = jerseyColors(["SuperSonics"], undefined, undefined, 1990);
   assert.deepEqual(sonics.detail, { kind: "shoulders", color: "#FFC200" });
   assert.equal(teamPalette("SuperSonics").detail, undefined, "name colors and banners still use the plain team look");
 });
