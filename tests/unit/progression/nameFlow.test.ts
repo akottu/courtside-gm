@@ -2,7 +2,14 @@
 // on a gradient that loops, III also glows, IV adds glints, V a light gliding across as the glow swells.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { firstHex, flowGradient, loopsAround, NAME_COLORS, nameStyle } from "@/domain/progression/cosmetics";
+import {
+  bannerImage,
+  firstHex,
+  flowGradient,
+  loopsAround,
+  NAME_COLORS,
+  nameStyle,
+} from "@/domain/progression/cosmetics";
 
 const SOLID = Object.keys(NAME_COLORS).find((k) => !NAME_COLORS[k].gradient)!;
 
@@ -73,4 +80,22 @@ test("a gradient that starts and ends on one color loops around; one that doesn'
   assert.equal(loopsAround("linear-gradient(120deg,#450A0A,#991B1B)"), false);
   assert.equal(loopsAround("#552583"), false);
   assert.equal(loopsAround("red"), false);
+});
+
+// ── A banner's art (bannerImage) ─────────────────────────────────────
+
+test("a solid banner draws as a flat image of its color, and once it moves as its color with a lighter band", () => {
+  assert.equal(bannerImage("#1E3A8A"), "linear-gradient(#1E3A8A,#1E3A8A)");
+  const moving = bannerImage("#1E3A8A", true);
+  assert.equal(moving, flowGradient("#1E3A8A"));
+  assert.ok(loopsAround(moving), "it slides across without a jump");
+});
+
+test("a gradient banner's art is its own css, moving or not", () => {
+  const css = "linear-gradient(120deg,#450A0A,#991B1B)";
+  assert.deepEqual([bannerImage(css), bannerImage(css, true)], [css, css]);
+});
+
+test("css that isn't a six-digit color is passed through untouched", () => {
+  for (const css of ["#FFF", "red", ""]) assert.equal(bannerImage(css), css, css);
 });

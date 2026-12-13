@@ -1,4 +1,4 @@
-import { parseStyle } from "@/domain/progression/cosmetics";
+import { bannerImage, parseStyle } from "@/domain/progression/cosmetics";
 import { HEADERS } from "@/domain/progression/premiumCosmetics";
 
 /**
@@ -16,7 +16,7 @@ export default function RowHeader({ style }: { style: string | null | undefined 
       aria-hidden
       className="pointer-events-none absolute inset-y-0 left-0 w-1/2 opacity-30"
       style={{
-        backgroundImage: h.css,
+        backgroundImage: bannerImage(h.css),
         maskImage: "linear-gradient(90deg, #000 0%, transparent 100%)",
         WebkitMaskImage: "linear-gradient(90deg, #000 0%, transparent 100%)",
       }}

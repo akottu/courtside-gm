@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { firstHex, loopsAround } from "@/domain/progression/cosmetics";
+import { bannerImage, firstHex, loopsAround } from "@/domain/progression/cosmetics";
 import { HEADERS } from "@/domain/progression/premiumCosmetics";
 import { HEADER_EFFECTS, splitTier, tierEffects } from "@/domain/progression/cosmeticTiers";
 import Glints from "./Glints";
@@ -36,7 +36,8 @@ export default function HeaderBanner({
   // that already moves or sweeps); V spotlights. A banner that flows at tier I counts as moving.
   const base = [...(h.flow ? (["move"] as const) : []), ...(h.sweep ? (["sweep"] as const) : [])];
   const effects = tierEffects(HEADER_EFFECTS, base, worn.tier);
-  const slides = !h.flow && effects.has("move") && loopsAround(h.css);
+  const image = bannerImage(h.css, effects.has("move"));
+  const slides = !h.flow && effects.has("move") && loopsAround(image);
   return (
     <div
       className={`relative overflow-hidden rounded-2xl ${effects.has("glow") ? "cosmetic-pulse" : ""}`}
@@ -52,12 +53,12 @@ export default function HeaderBanner({
         {slides ? (
           <div
             className="cosmetic-slide absolute inset-y-0 left-0 w-[200%]"
-            style={{ backgroundImage: h.css, backgroundSize: "50% 100%", backgroundRepeat: "repeat-x" }}
+            style={{ backgroundImage: image, backgroundSize: "50% 100%", backgroundRepeat: "repeat-x" }}
           />
         ) : (
           <div
             className={`absolute inset-0 ${h.flow ? "cosmetic-flow" : effects.has("move") ? "cosmetic-sway" : ""}`}
-            style={{ backgroundImage: h.css }}
+            style={{ backgroundImage: image }}
           />
         )}
         {effects.has("sweep") && (

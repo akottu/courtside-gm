@@ -6,7 +6,7 @@ Every action a player or the server can take, read from the code, and the tests 
 - **Tests** (generated): the test files that import the rule, reach the route and name the op, visit the page, or name the database function or table. Guard tests (`api/guards/`) cover every route's refusal of callers without credentials.
 - **Happy / Sad / Invalid** (written by people): `yes` when a test in the Tests column checks that path, `missing`, or `n/a: <reason>` when the path can't happen. **Notes** (written by people): anything a reader needs, e.g. “only reached through X”.
 
-**969 actions: 947 have all three paths, 22 are missing at least one, 0 are unreviewed.**
+**970 actions: 948 have all three paths, 22 are missing at least one, 0 are unreviewed.**
 
 ## API /api/account/admin
 
@@ -811,6 +811,7 @@ Every action a player or the server can take, read from the code, and the tests 
 | `progression/coins.ts playoffRunCoins` | [unit/progression/playoffRunCoins.test.ts](unit/progression/playoffRunCoins.test.ts) | yes | yes | yes | Champion 600, out 200/100; sad: first-round exit 25; invalid: negative, NaN, fractional rounds. |
 | `progression/coins.ts puzzleCoins` | [api/higher-lower/record.test.ts](api/higher-lower/record.test.ts), [unit/progression/puzzleCoins.test.ts](unit/progression/puzzleCoins.test.ts) | yes | yes | yes |  |
 | `progression/coins.ts tagTeamCoins` | [unit/progression/groupPlaceCoins.test.ts](unit/progression/groupPlaceCoins.test.ts) | yes | yes | n/a: takes a boolean | Winning team 125, losing 30. |
+| `progression/cosmetics.ts bannerImage` | [unit/progression/nameFlow.test.ts](unit/progression/nameFlow.test.ts) | yes | yes | yes |  |
 | `progression/cosmetics.ts buildStyle` | [e2e/journeys/profile/publicProfileLink.test.ts](e2e/journeys/profile/publicProfileLink.test.ts), [e2e/journeys/shop/upgradeTier.test.ts](e2e/journeys/shop/upgradeTier.test.ts), [unit/progression/profileStyle.test.ts](unit/progression/profileStyle.test.ts) | yes | yes | n/a: takes a ProfileStyle built by the avatar picker / bot wardrobe from known ids; parseStyle drops unknown values on read (tested) |  |
 | `progression/cosmetics.ts firstHex` | [unit/progression/nameFlow.test.ts](unit/progression/nameFlow.test.ts) | yes | n/a: always returns a color | yes |  |
 | `progression/cosmetics.ts flowGradient` | [unit/progression/nameFlow.test.ts](unit/progression/nameFlow.test.ts) | yes | n/a: always returns a gradient | yes |  |

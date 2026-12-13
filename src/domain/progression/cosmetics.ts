@@ -332,6 +332,15 @@ export function loopsAround(css: string): boolean {
 }
 
 /** A color or gradient as a gradient that loops (ends on the color it starts with), for flowing. */
+/**
+ * A banner's art as a background image: a solid banner ("#1E3A8A") is drawn as a flat gradient of its color, and
+ * once it moves (tier II up) as its color with a lighter band running through, so the motion shows.
+ */
+export function bannerImage(css: string, moving = false): string {
+  if (!/^#[0-9A-Fa-f]{6}$/.test(css)) return css;
+  return moving ? flowGradient(css) : `linear-gradient(${css},${css})`;
+}
+
 export function flowGradient(css: string): string {
   const hexes = css.match(/#[0-9A-Fa-f]{6}/g) ?? ["#FFFFFF"];
   const loops = hexes.length > 1 && hexes[0].toUpperCase() === hexes[hexes.length - 1].toUpperCase();
