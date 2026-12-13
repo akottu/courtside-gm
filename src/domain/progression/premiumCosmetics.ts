@@ -436,10 +436,12 @@ function retroCourt(id: string): Omit<Court, "label" | "team"> {
 }
 
 /**
- * The Colors courts, a pair per color family (the same families as the name colors and rings, in the same order):
+ * The Colors courts, a pair per color family (the same families as the name colors and rings, in the same order,
+ * then black):
  * [family, solid id, its label and color, gradient id, its label and two shades].
  */
-export const COLOR_COURT_PAIRS: [ColorFamily, string, string, string, string, string, string, string][] = [
+export type CourtFamily = ColorFamily | "black";
+export const COLOR_COURT_PAIRS: [CourtFamily, string, string, string, string, string, string, string][] = [
   ["red", "red", "Red", "#B91C1C", "ember", "Ember", "#EF4444", "#7F1D1D"],
   ["orange", "orange", "Orange", "#C2410C", "sunset", "Sunset", "#FB923C", "#7C2D12"],
   ["yellow", "yellow", "Yellow", "#CA8A04", "sunburst", "Sunburst", "#FACC15", "#854D0E"],
@@ -449,6 +451,8 @@ export const COLOR_COURT_PAIRS: [ColorFamily, string, string, string, string, st
   ["purple", "purple", "Purple", "#6D28D9", "twilight", "Twilight", "#A78BFA", "#2E1065"],
   ["pink", "pink", "Pink", "#DB2777", "berry", "Berry", "#F472B6", "#831843"],
   ["silver", "silver", "Silver", "#71717A", "steel", "Steel", "#D4D4D8", "#3F3F46"],
+  // Courts only: black.
+  ["black", "black", "Black", "#18181B", "onyx", "Onyx", "#52525B", "#09090B"],
 ];
 const COLOR_COURTS: [string, string, string, string?][] = COLOR_COURT_PAIRS.flatMap(
   ([, solid, solidLabel, color, gradient, gradientLabel, from, to]) => [
@@ -458,7 +462,7 @@ const COLOR_COURTS: [string, string, string, string?][] = COLOR_COURT_PAIRS.flat
 );
 
 /** Each Colors court's family ("court-ember" -> "red"), in the order the tab shows them. */
-export const COURT_FAMILY: Record<string, ColorFamily> = Object.fromEntries(
+export const COURT_FAMILY: Record<string, CourtFamily> = Object.fromEntries(
   COLOR_COURT_PAIRS.flatMap(([family, solid, , , gradient]) => [
     [`court-${solid}`, family],
     [`court-${gradient}`, family],
