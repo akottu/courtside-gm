@@ -5,7 +5,6 @@ import assert from "node:assert/strict";
 import { COINS } from "@/domain/progression/coins";
 import {
   bestTier,
-  COURT_EFFECTS,
   courtTierShow,
   jerseyFoil,
   jerseySparkles,
@@ -56,8 +55,6 @@ test("each tier adds the next effect on the slot's ladder, and V the slot's top 
     ([1, 2, 3, 4, 5] as const).map((t) => Array.from(tierEffects(RING_EFFECTS, [], t))),
     [[], ["spin"], ["spin", "glow"], ["spin", "glow", "glints"], ["spin", "glow", "glints", "halo"]],
   );
-  // A court with nothing at tier I: a light sweep, glowing lines, a pulse, then spotlights (never the spare glints).
-  assert.deepEqual(Array.from(tierEffects(COURT_EFFECTS, [], 5)), ["shimmer", "glow", "pulse", "spotlight"]);
 });
 
 test("an item that already does something at tier I gets the next thing on the ladder instead, and still the top one at V", () => {
@@ -71,8 +68,6 @@ test("an item that already does something at tier I gets the next thing on the l
     "spotlight",
     "sweep",
   ]);
-  // Glowing lines (Neon): II adds the shimmer, III the pulse.
-  assert.deepEqual(Array.from(tierEffects(COURT_EFFECTS, ["glow"], 3)).sort(), ["glow", "pulse", "shimmer"]);
 });
 
 test("a banner's ladder moves its own design first (no gradient wash)", () => {
@@ -184,10 +179,19 @@ test("a court with a story: spotlights from tier II, then its story an act at a 
   assert.ok(courtTierShow(true, ["glow"], 1).effects.has("glow"), "it keeps what it does at tier I");
 });
 
-test("a court without a story climbs the usual ladder and tells no story", () => {
-  const v = courtTierShow(false, [], 5);
-  assert.equal(v.acts, 0);
-  assert.deepEqual(v.effects, tierEffects(COURT_EFFECTS, [], 5));
+test("a court without a story adds each tier's effects on top of the ones below and tells no story", () => {
+  assert.deepEqual(
+    ([1, 2, 3, 4, 5] as const).map((t) => Array.from(courtTierShow(false, [], t).effects)),
+    [
+      [],
+      ["mirror", "cityGlow"],
+      ["mirror", "cityGlow", "led"],
+      ["mirror", "cityGlow", "led", "pulse"],
+      ["mirror", "cityGlow", "led", "pulse", "spotlight", "confetti"],
+    ],
+  );
+  assert.equal(courtTierShow(false, [], 5).acts, 0);
+  assert.ok(courtTierShow(false, ["shimmer"], 3).effects.has("shimmer"), "it keeps what it does at tier I");
 });
 
 test("a story court at tier I shows nothing extra", () => {

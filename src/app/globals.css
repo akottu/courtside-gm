@@ -425,18 +425,6 @@ body {
   }
 }
 
-/* A court's top tier: light pulsing in from its edges. */
-@keyframes cosmetic-pulse-in {
-  50% {
-    box-shadow: inset 0 0 28px 4px var(--cosmetic-glow);
-  }
-}
-
-.cosmetic-pulse-in {
-  box-shadow: inset 0 0 10px 1px var(--cosmetic-glow);
-  animation: cosmetic-pulse-in 2.5s ease-in-out infinite;
-}
-
 /* A jersey's tier: a light (II) or a holo rainbow (III) slides across it, clipped to the jersey
    (PlayerSilhouette). In the SVG's own units: from off its left edge to past its right, then a pause. */
 @keyframes cosmetic-foil {
@@ -490,10 +478,161 @@ body {
   animation: cosmetic-glint 2.4s ease-in-out infinite;
 }
 
+/* A court's tiers (COURT_LADDER, CourtTierFx): the city's name glowing on the apron (II), lights running along the
+   lines (III), the center mark's beat and the ring of light each beat sends across the floor (IV). */
+@keyframes court-city-glow {
+  0%,
+  100% {
+    text-shadow: 0 0 0 transparent;
+  }
+  50% {
+    text-shadow:
+      0 0 6px var(--court-glow),
+      0 0 12px var(--court-glow);
+  }
+}
+
+.court-city-glow {
+  animation: court-city-glow 2.4s ease-in-out infinite;
+}
+
+@keyframes court-led {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+
+.court-led {
+  animation: court-led 1.6s linear infinite;
+}
+
+@keyframes court-pulse-mark {
+  0% {
+    opacity: 0.75;
+  }
+  30% {
+    opacity: 0.2;
+  }
+  100% {
+    opacity: 0.2;
+  }
+}
+
+@keyframes court-pulse-ring {
+  0% {
+    transform: scale(0.1);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+.court-pulse-mark {
+  animation: court-pulse-mark 2.4s ease-out infinite;
+}
+
+.court-pulse-ring {
+  animation: court-pulse-ring 2.4s ease-out infinite;
+}
+
+/* Tier V's confetti (CourtConfetti): each piece falls from above the floor to below it, swaying (--sw) and drifting
+   (--dx), at one of three speeds, then waits out the rest of the 7-second loop for the next burst. Heights in the
+   floor's own units (cqh: the floor is a size container). */
+@keyframes court-confetti-a {
+  0% {
+    transform: translate3d(0, -8cqh, 0);
+  }
+  9.5% {
+    transform: translate3d(var(--sw), 21cqh, 0);
+  }
+  19% {
+    transform: translate3d(calc(var(--dx) * 0.5), 50cqh, 0);
+  }
+  28.5% {
+    transform: translate3d(calc(var(--dx) * 0.5 - var(--sw)), 79cqh, 0);
+  }
+  38%,
+  100% {
+    transform: translate3d(var(--dx), 108cqh, 0);
+  }
+}
+
+@keyframes court-confetti-b {
+  0% {
+    transform: translate3d(0, -8cqh, 0);
+  }
+  11.5% {
+    transform: translate3d(var(--sw), 21cqh, 0);
+  }
+  23% {
+    transform: translate3d(calc(var(--dx) * 0.5), 50cqh, 0);
+  }
+  34.5% {
+    transform: translate3d(calc(var(--dx) * 0.5 - var(--sw)), 79cqh, 0);
+  }
+  46%,
+  100% {
+    transform: translate3d(var(--dx), 108cqh, 0);
+  }
+}
+
+@keyframes court-confetti-c {
+  0% {
+    transform: translate3d(0, -8cqh, 0);
+  }
+  13.5% {
+    transform: translate3d(var(--sw), 21cqh, 0);
+  }
+  27% {
+    transform: translate3d(calc(var(--dx) * 0.5), 50cqh, 0);
+  }
+  40.5% {
+    transform: translate3d(calc(var(--dx) * 0.5 - var(--sw)), 79cqh, 0);
+  }
+  54%,
+  100% {
+    transform: translate3d(var(--dx), 108cqh, 0);
+  }
+}
+
+.court-confetti-a,
+.court-confetti-b,
+.court-confetti-c {
+  transform: translate3d(0, -8cqh, 0);
+  animation: 7s linear infinite both;
+}
+
+.court-confetti-a {
+  animation-name: court-confetti-a;
+}
+
+.court-confetti-b {
+  animation-name: court-confetti-b;
+}
+
+.court-confetti-c {
+  animation-name: court-confetti-c;
+}
+
+@keyframes court-confetti-spin {
+  to {
+    transform: rotate3d(1, var(--ax), 0.3, 360deg);
+  }
+}
+
+.court-confetti-spin {
+  animation: court-confetti-spin 1s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   /* A court's story is all motion: without it, the court as it is. */
   .court-story {
     display: none;
+  }
+  .court-city-glow {
+    animation: none;
   }
   .tier-shine,
   .animate-ticker,
@@ -516,7 +655,6 @@ body {
   .cosmetic-foil,
   .cosmetic-foil-holo,
   .cosmetic-glint,
-  .cosmetic-pulse-in,
   [style*="cosmetic-flow"],
   [style*="cosmetic-name"] {
     animation: none !important;
