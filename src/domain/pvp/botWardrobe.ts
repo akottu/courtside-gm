@@ -2,9 +2,9 @@
  * The AI GMs' shopping and dressing up. Each has a team it roots for and a
  * habit with money (flashy ones spend down, savers keep a cushion). When one
  * is online it now and then runs an errand: buys or puts on a jersey, name
- * color or ring it has earned, changes the title under its name, or buys a
- * pool. Same rules as people: only what its achievements unlocked, at the
- * shop's prices (src/server/botWardrobe does the buying).
+ * color or ring, changes the title under its name, or buys a pool. Same rules
+ * as people: jerseys and Premium items only once its achievements unlock them,
+ * everything at the shop's prices (src/server/botWardrobe does the buying).
  *
  * Deterministic for a (bot, visit): run a visit twice and the second pass
  * finds the item already bought and worn, so it does nothing.
@@ -16,16 +16,15 @@ import { COINS } from "@/domain/progression/coins";
 import {
   COURTS,
   HEADERS,
+  isPremiumItem,
   ownedTier,
-  PREMIUM_SETS,
-  premiumNeeds,
+  PREMIUM_ITEMS,
   TIER_NAMES,
-  tierCost,
   tierItem,
-  type Tier,
 } from "@/domain/progression/premiumCosmetics";
+import { tierNeeds, type UpperTier } from "@/domain/progression/cosmeticTiers";
 import { AVATAR_JERSEYS, jerseyAvatarPlayer, jerseyAvatarValue } from "@/domain/players/jerseyAvatar";
-import { tierOnePrice } from "@/domain/progression/lockerSlots";
+import { cosmeticPrice, tierOnePrice } from "@/domain/progression/lockerSlots";
 
 export interface BotTaste {
   /** The franchise it roots for (FRANCHISES id). */
@@ -116,30 +115,32 @@ function shelf(kind: "avatar" | "color" | "ring", w: Wardrobe, taste: BotTaste):
       };
     });
   }
+  // Colors and Teams are just bought; a Premium one only once it's earned.
   if (kind === "color") {
-    return Array.from(rewards.colors)
-      .filter((id) => NAME_COLORS[id])
+    return Object.keys(NAME_COLORS)
+      .filter((id) => !isPremiumItem("color", id) || rewards.colors.has(id))
+      .filter((id) => tierOnePrice("color", id) !== null)
       .sort()
       .map((id) => {
-        const c = NAME_COLORS[id];
         const franchise = FRANCHISES.some((f) => f.id === id);
         return {
           id: `color:${id}`,
-          label: `the ${c.label} name color`,
-          cost: c.cost,
+          label: `the ${NAME_COLORS[id].label} name color`,
+          cost: tierOnePrice("color", id)!,
           weight: id === taste.team ? 8 : franchise ? 0.3 : taste.flashy ? 3 : 1,
           patch: { color: id },
         };
       });
   }
-  return Array.from(rewards.rings)
-    .filter((id) => RINGS[id])
+  return Object.keys(RINGS)
+    .filter((id) => !isPremiumItem("ring", id) || rewards.rings.has(id))
+    .filter((id) => tierOnePrice("ring", id) !== null)
     .sort()
     .map((id) => ({
       id: `ring:${id}`,
       label: `the ${RINGS[id].label} ring`,
-      cost: RINGS[id].cost,
-      weight: taste.flashy ? RINGS[id].cost / 500 : 1,
+      cost: tierOnePrice("ring", id)!,
+      weight: taste.flashy ? tierOnePrice("ring", id)! / 500 : 1,
       patch: { ring: id },
     }));
 }
@@ -155,18 +156,18 @@ const same = (a: ProfileStyle, b: ProfileStyle) =>
   a.header === b.header;
 
 /**
- * The premium shelf (src/domain/progression/premiumCosmetics): its team's
- * court and header, and the next tier of a ring or name color set. Bought
- * outright, no achievement needed.
+ * The bigger buys: its team's court and banner, and the tiers of a ring or
+ * name color set it has earned (src/domain/progression/premiumCosmetics).
  */
-function premiumShelf(taste: BotTaste): Item[] {
+function premiumShelf(taste: BotTaste, w: Wardrobe): Item[] {
+  const rewards = unlockedRewards(new Set(w.achievements));
   const items: Item[] = [];
   const court = COURTS[taste.team];
   if (court) {
     items.push({
       id: `court:${taste.team}`,
       label: `the ${court.label} court`,
-      cost: court.cost,
+      cost: tierOnePrice("court", taste.team)!,
       weight: 4,
       patch: { court: taste.team },
     });
@@ -176,25 +177,25 @@ function premiumShelf(taste: BotTaste): Item[] {
     items.push({
       id: `header:${taste.team}`,
       label: `the ${header.label} banner`,
-      cost: header.cost,
+      cost: tierOnePrice("header", taste.team)!,
       weight: 3,
       patch: { header: taste.team },
     });
   }
   // Every tier is on the shelf, so a visit always picks the same thing; an upgrade it can't make yet (the
   // tier below isn't owned) is no errand. Running a visit again then finds it bought and worn.
-  for (const key of Object.keys(PREMIUM_SETS).sort()) {
-    for (const type of ["ring", "color"] as const) {
-      for (const tier of [1, 2, 3] as Tier[]) {
+  // The Premium rings and name colors it has earned, upgraded (tier I is on the plain shelf).
+  for (const type of ["ring", "color"] as const) {
+    const earned = type === "ring" ? rewards.rings : rewards.colors;
+    for (const key of PREMIUM_ITEMS[type].filter((k) => earned.has(k))) {
+      const label = (type === "ring" ? RINGS : NAME_COLORS)[key].label;
+      for (const tier of [2, 3] as const) {
         items.push({
           id: tierItem(type, key, tier),
-          label: `the ${PREMIUM_SETS[key].label} ${type === "ring" ? "ring" : "name color"} ${TIER_NAMES[tier]}`,
-          cost: tierCost(tier),
+          label: `the ${label} ${type === "ring" ? "ring" : "name color"} ${TIER_NAMES[tier]}`,
+          cost: cosmeticPrice(tierItem(type, key, tier))!,
           weight: taste.flashy ? 1 : 0.3,
-          patch:
-            type === "ring"
-              ? { ring: key, ringTier: tier === 1 ? undefined : tier }
-              : { color: key, colorTier: tier === 1 ? undefined : tier },
+          patch: type === "ring" ? { ring: key, ringTier: tier } : { color: key, colorTier: tier },
         });
       }
     }
@@ -261,9 +262,9 @@ export function planBotErrand(bot: Bot, w: Wardrobe, visit: number): BotErrand |
 
   // Premium: about one errand in ten, and only out of what it can spare.
   if (errand >= 0.56) {
-    const item = pick(premiumShelf(taste), roll("premium"));
+    const item = pick(premiumShelf(taste, w), roll("premium"));
     if (!item) return null;
-    const needs = premiumNeeds(item.id);
+    const needs = tierNeeds(item.id);
     if (needs && !w.cosmetics.includes(needs)) return null;
     // Never back down to a tier below one it owns.
     const set = /^(ring|color):([a-z_]+)/.exec(item.id);
@@ -285,9 +286,18 @@ export function planBotErrand(bot: Bot, w: Wardrobe, visit: number): BotErrand |
   if (!jerseyAvatarPlayer(w.style.avatar) && shelf("avatar", w, taste).length > 0) kind = "avatar";
   const item = pick(shelf(kind, w, taste), roll("item"));
   if (!item) return null;
-  const wear = { ...w.style, ...item.patch };
+  // A name color or ring it owns goes on at the best tier it owns: never a step down.
+  const owned = kind === "avatar" ? 0 : ownedTier(kind, item.patch[kind]!, w.cosmetics);
+  const best = owned > 1 ? (owned as UpperTier) : undefined;
+  const patch =
+    kind === "ring"
+      ? { ...item.patch, ringTier: best }
+      : kind === "color"
+        ? { ...item.patch, colorTier: best }
+        : item.patch;
+  const wear = { ...w.style, ...patch };
   if (same(wear, w.style)) return null;
-  if (w.cosmetics.includes(item.id)) return { note: `put on ${item.label}`, wear };
+  if (owned > 0 || w.cosmetics.includes(item.id)) return { note: `put on ${item.label}`, wear };
   if (!affordable(item.cost)) return null;
   return {
     note: `bought ${item.label} (${item.cost})`,

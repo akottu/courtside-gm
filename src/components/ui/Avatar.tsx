@@ -1,7 +1,6 @@
 import PlayerSilhouette from "./PlayerSilhouette";
 import PracticePinny from "./PracticePinny";
 import { firstHex, parseStyle, RINGS } from "@/domain/progression/cosmetics";
-import { PREMIUM_SETS } from "@/domain/progression/premiumCosmetics";
 import { jerseyFoil, RING_EFFECTS, TIER_NAMES, tierEffects, type Tier } from "@/domain/progression/cosmeticTiers";
 import Glints, { type GlintSpot } from "./Glints";
 import { jerseyAvatarPlayer } from "@/domain/players/jerseyAvatar";
@@ -40,18 +39,17 @@ const RING_GLINTS: GlintSpot[] = [
 export default function Avatar({ name, url, size = 32, className = "" }: AvatarProps) {
   const style = parseStyle(url);
   const pad = Math.max(2, Math.round(size * 0.09));
-  const set = style.ring ? PREMIUM_SETS[style.ring] : undefined;
   const plain = style.ring ? RINGS[style.ring] : undefined;
   const picture = (inner: number, extra = "") => (
     <Picture name={name} url={style.avatar} size={inner} tier={style.avatarTier ?? 1} className={extra} />
   );
-  if (!set && !plain) return picture(size, className);
+  if (!plain) return picture(size, className);
   // A ring: the picture sits inside a circle of the ring's colors. II spins, III spins faster and pulses with light,
   // IV has glints circling with it, V a comet of light racing round it inside a breathing halo of its own colors.
   const tier: Tier = style.ringTier ?? 1;
   const effects = tierEffects(RING_EFFECTS, [], tier);
-  const background = set?.ring ?? plain!.css;
-  const label = set?.label ?? plain!.label;
+  const background = plain.css;
+  const label = plain.label;
   return (
     <span
       className={`relative inline-flex shrink-0 items-center justify-center rounded-full ${effects.has("glow") ? "cosmetic-pulse" : ""} ${className}`}
@@ -59,7 +57,7 @@ export default function Avatar({ name, url, size = 32, className = "" }: AvatarP
         width: size,
         height: size,
         padding: pad,
-        ["--cosmetic-glow" as string]: `${set?.glow ?? firstHex(background)}aa`,
+        ["--cosmetic-glow" as string]: `${plain.glow ?? firstHex(background)}aa`,
       }}
       title={tier === 1 ? `${label} ring` : `${label} ring ${TIER_NAMES[tier]}`}
     >

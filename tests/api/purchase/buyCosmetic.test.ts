@@ -7,8 +7,6 @@
 import { test, before, describe } from "node:test";
 import assert from "node:assert/strict";
 import { COINS } from "@/domain/progression/coins";
-import { NAME_COLORS, RINGS } from "@/domain/progression/cosmetics";
-import { COURTS, HEADERS } from "@/domain/progression/premiumCosmetics";
 import { cosmeticPrice, tierOnePrice } from "@/domain/progression/lockerSlots";
 import { tierPrice } from "@/domain/progression/cosmeticTiers";
 import { errorOf, post, useLocalStack, type TestPlayer } from "../../helpers/localSupabase";
@@ -22,9 +20,9 @@ before(async () => {
 });
 
 const RING = "ring:bronze";
-const RING_COST = RINGS.bronze.cost;
+const RING_COST = tierOnePrice("ring", "bronze")!;
 const COLOR = "color:ATL";
-const COLOR_COST = NAME_COLORS.ATL.cost;
+const COLOR_COST = tierOnePrice("color", "ATL")!;
 /** Michael Jordan's jersey (players.json id 1): a Galaxy jersey, at the Galaxy price. */
 const JERSEY = "jersey:1";
 const JERSEY_COST = tierOnePrice("jersey", "1")!;
@@ -102,7 +100,7 @@ describe("buying a cosmetic", { concurrency: true }, () => {
   });
 
   test("a court and a header are bought at their own prices", async () => {
-    const player = await playerWith(COURTS.BOS.cost + HEADERS.aurora.cost);
+    const player = await playerWith(tierOnePrice("court", "BOS")! + tierOnePrice("header", "aurora")!);
     assert.equal((await buy({ kind: "cosmetic", id: "court:BOS" }, player)).status, 200);
     assert.equal((await buy({ kind: "cosmetic", id: "header:aurora" }, player)).status, 200);
     assert.deepEqual(await wallet(player), { coins: 0, cosmetics: ["court:BOS", "header:aurora"] });

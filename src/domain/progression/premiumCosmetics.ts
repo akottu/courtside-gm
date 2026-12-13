@@ -1,7 +1,6 @@
-import { COINS } from "./coins";
-import { COSMETIC_TEAMS, cosmeticTeamLook, isCosmeticTeam, RETRO_TEAMS } from "./franchises";
-import { parseTierItem, tierNeeds, tierPrice, type Slot, type Tier } from "./cosmeticTiers";
-import { isKitKey, kitHeaderCss, kitKey, KITS } from "./practiceKits";
+import { COSMETIC_TEAMS, cosmeticTeamLook, RETRO_TEAMS } from "./franchises";
+import { type Slot } from "./cosmeticTiers";
+import { kitHeaderCss, kitKey, KITS } from "./practiceKits";
 
 /**
  * Premium cosmetics: the expensive end of the shop, bought with coins alone
@@ -28,46 +27,6 @@ import { isKitKey, kitHeaderCss, kitKey, KITS } from "./practiceKits";
  */
 
 export { TIERS, TIER_NAMES, tierItem, ownedTier, type Tier } from "./cosmeticTiers";
-/** What a premium item's tier costs on its own: buying I, or upgrading to II through V. */
-export const tierCost = (tier: Tier): number => COINS.PREMIUM_PRICES[tier - 1];
-
-export interface PremiumSet {
-  label: string;
-  /** The ring: a CSS background drawn behind the picture. */
-  ring: string;
-  /** The name color: a CSS gradient clipped to the text. */
-  color: string;
-  /** The glow from tier III up. */
-  glow: string;
-}
-
-/** Rings and name colors that go together, keyed the same for both. */
-export const PREMIUM_SETS: Record<string, PremiumSet> = {
-  dynasty: {
-    label: "Dynasty",
-    ring: "conic-gradient(#FACC15,#7C3AED,#FDE68A,#7C3AED,#FACC15)",
-    color: "linear-gradient(90deg,#FACC15,#C084FC,#FDE68A,#A855F7,#FACC15)",
-    glow: "#FACC15",
-  },
-  eclipse: {
-    label: "Eclipse",
-    ring: "conic-gradient(#0F172A,#F97316,#FDE68A,#0F172A,#EA580C,#0F172A)",
-    color: "linear-gradient(90deg,#FB923C,#FDE68A,#F97316,#FBBF24,#FB923C)",
-    glow: "#F97316",
-  },
-  glacier: {
-    label: "Glacier",
-    ring: "conic-gradient(#E0F2FE,#38BDF8,#FFFFFF,#0EA5E9,#E0F2FE)",
-    color: "linear-gradient(90deg,#BAE6FD,#FFFFFF,#38BDF8,#E0F2FE,#BAE6FD)",
-    glow: "#38BDF8",
-  },
-  voltage: {
-    label: "Voltage",
-    ring: "conic-gradient(#A3E635,#22D3EE,#F0ABFC,#A3E635,#22D3EE,#A3E635)",
-    color: "linear-gradient(90deg,#A3E635,#22D3EE,#F0ABFC,#A3E635)",
-    glow: "#22D3EE",
-  },
-};
 
 // ---------------------------------------------------------------------------
 // Courts
@@ -107,7 +66,6 @@ export type CenterShape =
 
 export interface Court {
   label: string;
-  cost: number;
   floor: Floor;
   /** The lane's main color. */
   paint: string;
@@ -127,20 +85,15 @@ export interface Court {
   shimmer?: boolean;
   /** The franchise, for a team court. */
   team?: string;
-  /** An achievement that has to be earned before it can be bought (src/domain/progression/achievements). */
-  earnedBy?: string;
 }
 
-const [FIRST, SECOND, THIRD] = COINS.PREMIUM_TIERS;
-/** The Premium courts and headers: tier I of the premium ladder. */
-const PREMIUM = COINS.PREMIUM_PRICES[0];
 const W = "#FFFFFF";
 
 /**
  * Each franchise's floor: its wood, a solid lane in its colors, its center mark, and its city on the
  * band around the court. Kept simple on purpose; nothing busy.
  */
-const TEAM_COURTS: Record<string, Omit<Court, "label" | "cost" | "team">> = {
+const TEAM_COURTS: Record<string, Omit<Court, "label" | "team">> = {
   ATL: {
     floor: "blonde",
     paint: "#C8102E",
@@ -444,7 +397,7 @@ const TEAM_COURTS: Record<string, Omit<Court, "label" | "cost" | "team">> = {
 };
 
 /** A retro team's court: plain maple, a solid lane in its colors, its city on the band. */
-function retroCourt(id: string): Omit<Court, "label" | "cost" | "team"> {
+function retroCourt(id: string): Omit<Court, "label" | "team"> {
   const r = RETRO_TEAMS.find((x) => x.id === id)!;
   return {
     floor: "maple",
@@ -458,6 +411,26 @@ function retroCourt(id: string): Omit<Court, "label" | "cost" | "team"> {
   };
 }
 
+/** The Colors courts: [id, label, color, and a second shade for a gradient one]. */
+const COLOR_COURTS: [string, string, string, string?][] = [
+  ["red", "Red", "#B91C1C"],
+  ["orange", "Orange", "#C2410C"],
+  ["yellow", "Yellow", "#CA8A04"],
+  ["green", "Green", "#15803D"],
+  ["teal", "Teal", "#0F766E"],
+  ["blue", "Blue", "#1D4ED8"],
+  ["purple", "Purple", "#6D28D9"],
+  ["black", "Black", "#18181B"],
+  ["ember", "Ember", "#EF4444", "#7F1D1D"],
+  ["ocean", "Ocean", "#0EA5E9", "#0C4A6E"],
+  ["forest", "Forest", "#22C55E", "#14532D"],
+  ["twilight", "Twilight", "#8B5CF6", "#2E1065"],
+  ["berry", "Berry", "#D946EF", "#701A75"],
+  ["steel", "Steel", "#94A3B8", "#1E293B"],
+  ["sand", "Sand", "#D6B37E", "#78532A"],
+  ["slate", "Slate", "#64748B", "#0F172A"],
+];
+
 export const COURTS: Record<string, Court> = {
   // The practice kits' defaults: a plain maple gym, the lane in the kit's color. Free, everyone's.
   ...Object.fromEntries(
@@ -465,7 +438,6 @@ export const COURTS: Record<string, Court> = {
       kitKey(k.id),
       {
         label: k.label,
-        cost: 0,
         floor: "maple",
         paint: k.lane ?? k.base,
         trim: k.lane ?? k.base,
@@ -481,12 +453,11 @@ export const COURTS: Record<string, Court> = {
   ...Object.fromEntries(
     COSMETIC_TEAMS.map((t) => [
       t.id,
-      { ...(TEAM_COURTS[t.id] ?? retroCourt(t.id)), label: t.team, cost: FIRST, team: t.id } satisfies Court,
+      { ...(TEAM_COURTS[t.id] ?? retroCourt(t.id)), label: t.team, team: t.id } satisfies Court,
     ]),
   ),
   blacktop: {
     label: "Blacktop",
-    cost: PREMIUM,
     floor: "asphalt",
     paint: "#27272A",
     trim: "#F59E0B",
@@ -494,10 +465,10 @@ export const COURTS: Record<string, Court> = {
     lines: "#F5F5F5",
     center: "#F97316",
     centerShape: "ball",
+    apron: { color: "#18181B", text: "BLACKTOP" },
   },
   midnight: {
     label: "Midnight",
-    cost: PREMIUM,
     floor: "ebony",
     paint: "#0A0A0A",
     trim: "#D4A017",
@@ -507,21 +478,8 @@ export const COURTS: Record<string, Court> = {
     centerShape: "diamond",
     apron: { color: "#000000", text: "MIDNIGHT" },
   },
-  neon: {
-    label: "Neon",
-    cost: PREMIUM,
-    floor: "neon",
-    paint: "#1E1B4B",
-    trim: "#F0ABFC",
-    paintStyle: "checker",
-    lines: "#22D3EE",
-    center: "#701A75",
-    centerShape: "hex",
-    glow: true,
-  },
   gold: {
     label: "Gold Rush",
-    cost: PREMIUM,
     floor: "gold",
     paint: "#1C1917",
     trim: "#FDE68A",
@@ -533,7 +491,6 @@ export const COURTS: Record<string, Court> = {
   },
   "all-star": {
     label: "All-Star",
-    cost: SECOND,
     floor: "maple",
     paint: "#1D428A",
     trim: "#C8102E",
@@ -545,7 +502,6 @@ export const COURTS: Record<string, Court> = {
   },
   rucker: {
     label: "Rucker Park",
-    cost: SECOND,
     floor: "asphalt",
     paint: "#15803D",
     trim: "#FACC15",
@@ -557,7 +513,6 @@ export const COURTS: Record<string, Court> = {
   },
   finals: {
     label: "The Finals",
-    cost: THIRD,
     floor: "maple",
     paint: "#B8860B",
     trim: "#D4A017",
@@ -570,7 +525,6 @@ export const COURTS: Record<string, Court> = {
   },
   usa: {
     label: "Team USA",
-    cost: FIRST,
     floor: "maple",
     paint: "#0A3161",
     trim: "#FFFFFF",
@@ -580,10 +534,8 @@ export const COURTS: Record<string, Court> = {
     centerShape: "star",
     apron: { color: "#0A3161", text: "USA" },
   },
-  // Earned first, then bought.
   "heat-check": {
     label: "Heat Check",
-    cost: SECOND,
     floor: "ebony",
     paint: "#DC2626",
     trim: "#FACC15",
@@ -592,11 +544,9 @@ export const COURTS: Record<string, Court> = {
     center: "#7F1D1D",
     centerShape: "flame",
     apron: { color: "#450A0A", text: "ON FIRE" },
-    earnedBy: "streak-10",
   },
   "theme-park": {
     label: "Theme Park",
-    cost: SECOND,
     floor: "blonde",
     paint: "#7C3AED",
     trim: "#FACC15",
@@ -605,11 +555,9 @@ export const COURTS: Record<string, Court> = {
     center: "#EC4899",
     centerShape: "sunburst",
     apron: { color: "#0EA5E9", text: "DAILY DRAFT" },
-    earnedBy: "daily-5-themes",
   },
   "ring-season": {
     label: "Ring Season",
-    cost: SECOND,
     floor: "walnut",
     paint: "#1C1917",
     trim: "#D4A017",
@@ -618,11 +566,9 @@ export const COURTS: Record<string, Court> = {
     center: "#D4A017",
     centerShape: "double",
     apron: { color: "#1C1917", text: "CHAMPIONS" },
-    earnedBy: "daily-champions",
   },
   "hall-of-fame": {
     label: "Hall of Fame",
-    cost: THIRD,
     floor: "marble",
     paint: "#1E3A5F",
     trim: "#D4A017",
@@ -631,9 +577,38 @@ export const COURTS: Record<string, Court> = {
     center: "#1E3A5F",
     centerShape: "crown",
     apron: { color: "#0F172A", text: "HALL OF FAME" },
-    earnedBy: "daily-all-themes",
     shimmer: true,
   },
+  marble: {
+    label: "Marble",
+    floor: "marble",
+    paint: "#111827",
+    trim: "#E5E7EB",
+    paintStyle: "solid",
+    lines: "#111827",
+    center: "#111827",
+    centerShape: "diamond",
+    apron: { color: "#111827", text: "MARBLE" },
+    shimmer: true,
+  },
+  // The Colors courts: a maple gym with the lane, center and band in one color (solid) or two shades of one
+  // (gradient).
+  ...Object.fromEntries(
+    COLOR_COURTS.map(([id, label, paint, trim]) => [
+      `court-${id}`,
+      {
+        label,
+        floor: "maple",
+        paint,
+        trim: trim ?? paint,
+        paintStyle: trim ? "gradient" : "solid",
+        lines: W,
+        center: paint,
+        centerShape: "circle",
+        apron: { color: trim ?? paint, text: "" },
+      } satisfies Court,
+    ]),
+  ),
 };
 
 // ---------------------------------------------------------------------------
@@ -642,7 +617,6 @@ export const COURTS: Record<string, Court> = {
 
 export interface Header {
   label: string;
-  cost: number;
   /** CSS background. */
   css: string;
   /** The background drifts sideways (drawn twice as wide). */
@@ -653,48 +627,51 @@ export interface Header {
   plain?: boolean;
 }
 
-/** Plain bands (the locker's Colors): a two-color gradient, or one that flows, dark enough for a white name. */
+/** Plain bands (the locker's Colors): a solid color or two shades of one, dark enough for a white name. The
+ *  flowing Drift banners are Premium. */
 const HEADER_COLORS: Record<string, Header> = {
-  "band-crimson": { label: "Crimson", cost: 1000, css: "linear-gradient(120deg,#450A0A,#991B1B)", plain: true },
-  "band-royal": { label: "Royal", cost: 1000, css: "linear-gradient(120deg,#172554,#1D4ED8)", plain: true },
-  "band-forest": { label: "Forest", cost: 1000, css: "linear-gradient(120deg,#052E16,#15803D)", plain: true },
-  "band-violet": { label: "Violet", cost: 1000, css: "linear-gradient(120deg,#2E1065,#6D28D9)", plain: true },
-  "band-teal": { label: "Teal", cost: 1000, css: "linear-gradient(120deg,#042F2E,#0F766E)", plain: true },
-  "band-amber": { label: "Amber", cost: 1000, css: "linear-gradient(120deg,#451A03,#B45309)", plain: true },
-  "band-ember": { label: "Ember", cost: 1500, css: "linear-gradient(120deg,#7F1D1D,#EA580C)", plain: true },
-  "band-ocean": { label: "Ocean", cost: 1500, css: "linear-gradient(120deg,#0C4A6E,#0891B2)", plain: true },
-  "band-twilight": { label: "Twilight", cost: 1500, css: "linear-gradient(120deg,#1E1B4B,#BE185D)", plain: true },
-  "band-jungle": { label: "Jungle", cost: 1500, css: "linear-gradient(120deg,#14532D,#A16207)", plain: true },
-  "band-steel": { label: "Steel", cost: 1500, css: "linear-gradient(120deg,#0F172A,#64748B)", plain: true },
-  "band-berry": { label: "Berry", cost: 1500, css: "linear-gradient(120deg,#4A044E,#C026D3)", plain: true },
+  // Solids
+  "band-brick": { label: "Brick", css: "#7F1D1D", plain: true },
+  "band-rust": { label: "Rust", css: "#9A3412", plain: true },
+  "band-mustard": { label: "Mustard", css: "#854D0E", plain: true },
+  "band-pine": { label: "Pine", css: "#14532D", plain: true },
+  "band-spruce": { label: "Spruce", css: "#115E59", plain: true },
+  "band-navy": { label: "Navy", css: "#1E3A8A", plain: true },
+  "band-plum": { label: "Plum", css: "#581C87", plain: true },
+  "band-charcoal": { label: "Charcoal", css: "#27272A", plain: true },
+  // Gradients
+  "band-crimson": { label: "Crimson", css: "linear-gradient(120deg,#450A0A,#991B1B)", plain: true },
+  "band-royal": { label: "Royal", css: "linear-gradient(120deg,#172554,#1D4ED8)", plain: true },
+  "band-forest": { label: "Forest", css: "linear-gradient(120deg,#052E16,#15803D)", plain: true },
+  "band-violet": { label: "Violet", css: "linear-gradient(120deg,#2E1065,#6D28D9)", plain: true },
+  "band-teal": { label: "Teal", css: "linear-gradient(120deg,#042F2E,#0F766E)", plain: true },
+  "band-amber": { label: "Amber", css: "linear-gradient(120deg,#451A03,#B45309)", plain: true },
+  "band-ember": { label: "Ember", css: "linear-gradient(120deg,#7F1D1D,#EA580C)", plain: true },
+  "band-ocean": { label: "Ocean", css: "linear-gradient(120deg,#0C4A6E,#0891B2)", plain: true },
+  "band-twilight": { label: "Twilight", css: "linear-gradient(120deg,#1E1B4B,#BE185D)", plain: true },
+  "band-jungle": { label: "Jungle", css: "linear-gradient(120deg,#14532D,#A16207)", plain: true },
+  "band-steel": { label: "Steel", css: "linear-gradient(120deg,#0F172A,#64748B)", plain: true },
+  "band-berry": { label: "Berry", css: "linear-gradient(120deg,#4A044E,#C026D3)", plain: true },
   // Flowing gradients: the colors drift across from tier I (each starts and ends on one color, so it loops).
   "band-lagoon": {
     label: "Lagoon Drift",
-    cost: 2500,
     css: "linear-gradient(90deg,#042F2E,#0E7490,#0F766E,#1D4ED8,#042F2E)",
     flow: true,
-    plain: true,
   },
   "band-lava": {
     label: "Lava Drift",
-    cost: 2500,
     css: "linear-gradient(90deg,#450A0A,#B91C1C,#EA580C,#9A3412,#450A0A)",
     flow: true,
-    plain: true,
   },
   "band-dusk": {
     label: "Dusk Drift",
-    cost: 2500,
     css: "linear-gradient(90deg,#1E1B4B,#6D28D9,#BE185D,#4C1D95,#1E1B4B)",
     flow: true,
-    plain: true,
   },
   "band-meadow": {
     label: "Meadow Drift",
-    cost: 2500,
     css: "linear-gradient(90deg,#052E16,#15803D,#A16207,#166534,#052E16)",
     flow: true,
-    plain: true,
   },
 };
 
@@ -705,30 +682,26 @@ function teamBanner(id: string): string {
 
 export const HEADERS: Record<string, Header> = {
   // The practice kits' defaults: a dark band lightly tinted. Free, everyone's.
-  ...Object.fromEntries(KITS.map((k) => [kitKey(k.id), { label: k.label, cost: 0, css: kitHeaderCss(k) }])),
-  ...Object.fromEntries(COSMETIC_TEAMS.map((t) => [t.id, { label: t.team, cost: FIRST, css: teamBanner(t.id) }])),
+  ...Object.fromEntries(KITS.map((k) => [kitKey(k.id), { label: k.label, css: kitHeaderCss(k) }])),
+  ...Object.fromEntries(COSMETIC_TEAMS.map((t) => [t.id, { label: t.team, css: teamBanner(t.id) }])),
   ...HEADER_COLORS,
   aurora: {
     label: "Aurora",
-    cost: PREMIUM,
     css: "linear-gradient(90deg,#064E3B,#0EA5E9,#7C3AED,#10B981,#064E3B)",
     flow: true,
   },
   sunset: {
     label: "Sunset Strip",
-    cost: PREMIUM,
     css: "linear-gradient(90deg,#7C2D12,#F97316,#EC4899,#7C3AED,#7C2D12)",
     flow: true,
   },
   arena: {
     label: "Arena Lights",
-    cost: PREMIUM,
     css: "linear-gradient(90deg,#020617,#1E3A8A,#020617,#312E81,#020617)",
     flow: true,
   },
   spotlight: {
     label: "Spotlight",
-    cost: PREMIUM,
     css: "linear-gradient(120deg,#1C1917,#78350F 40%,#D4A017 50%,#78350F 60%,#1C1917)",
     sweep: true,
   },
@@ -738,46 +711,29 @@ export const HEADERS: Record<string, Header> = {
 // Buying
 // ---------------------------------------------------------------------------
 
-/** Courts for an event, a famous place or earned in play (Team USA, the Finals, All-Star, Rucker Park, the streak and Daily Draft courts): Special, not Premium. */
-const SPECIAL_COURTS = new Set(["usa", "finals", "all-star", "rucker"]);
-
 /**
- * The locker's Premium items, on their own price ladder (COINS.PREMIUM_PRICES): the ring and name color
- * sets, and the courts and headers that are neither a team's, a default, a plain band nor a special.
+ * The locker's Premium items, by slot, easiest to earn first (and so plainest first): anything with several
+ * different colors (the rainbow, galaxy and fire styles, the drifting banners) and every special court. Each
+ * is unlocked by a hard achievement first (src/domain/progression/achievements PREMIUM_UNLOCKS, same order)
+ * and is on the Premium price ladder (COINS.PREMIUM_PRICES).
  */
+export const PREMIUM_ITEMS: Record<Exclude<Slot, "jersey">, readonly string[]> = {
+  color: ["SUNSET", "AURORA", "GOLD", "voltage", "glacier", "eclipse", "PRISM", "dynasty"],
+  ring: [
+    ...["magma", "royal", "spirit", "lightning", "sunset", "ember", "inferno", "citrus"],
+    ...["crown", "flame", "solar", "nova", "celestial", "legacy", "apex", "dusk"],
+    ...["nebula", "neon", "supernova", "aurora", "opal", "hologram", "diamond", "phantom"],
+    ...["galaxy", "prism", "voltage", "rainbow", "glacier", "eternal", "eclipse", "dynasty"],
+  ],
+  court: [
+    ...["rucker", "midnight", "heat-check", "gold", "usa", "theme-park"],
+    ...["ring-season", "all-star", "finals", "blacktop", "hall-of-fame", "marble"],
+  ],
+  header: ["band-lava", "band-dusk", "band-lagoon", "band-meadow", "sunset", "arena", "spotlight", "aurora"],
+};
+const PREMIUM_LOOKUP = new Map(Object.entries(PREMIUM_ITEMS).map(([slot, keys]) => [slot, new Set(keys)]));
+
+/** Whether an item is on the Premium shelf (PREMIUM_ITEMS). */
 export function isPremiumItem(slot: Slot, key: string): boolean {
-  if (isKitKey(key) || isCosmeticTeam(key)) return false;
-  const own = <T>(table: Record<string, T>): T | undefined =>
-    Object.prototype.hasOwnProperty.call(table, key) ? table[key] : undefined;
-  switch (slot) {
-    case "color":
-    case "ring":
-      return !!own(PREMIUM_SETS);
-    case "court": {
-      const c = own(COURTS);
-      return !!c && !c.earnedBy && !SPECIAL_COURTS.has(key);
-    }
-    case "header": {
-      const h = own(HEADERS);
-      return !!h && !h.plain;
-    }
-    case "jersey":
-      return false;
-  }
-}
-
-/** The price of a premium item at its tier, or null if it isn't one. */
-export function premiumCost(id: string): number | null {
-  const item = parseTierItem(id);
-  // The practice kits' defaults are everyone's, never sold.
-  if (!item || isKitKey(item.key)) return null;
-  if (isPremiumItem(item.slot, item.key)) return tierCost(item.tier);
-  const base =
-    item.slot === "court" ? COURTS[item.key]?.cost : item.slot === "header" ? HEADERS[item.key]?.cost : undefined;
-  return base === undefined ? null : tierPrice(base, item.tier);
-}
-
-/** The item a premium item needs first: an upgrade needs the tier below it. */
-export function premiumNeeds(id: string): string | null {
-  return premiumCost(id) === null ? null : tierNeeds(id);
+  return PREMIUM_LOOKUP.get(slot)?.has(key) ?? false;
 }

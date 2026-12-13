@@ -6,7 +6,7 @@ Every action a player or the server can take, read from the code, and the tests 
 - **Tests** (generated): the test files that import the rule, reach the route and name the op, visit the page, or name the database function or table. Guard tests (`api/guards/`) cover every route's refusal of callers without credentials.
 - **Happy / Sad / Invalid** (written by people): `yes` when a test in the Tests column checks that path, `missing`, or `n/a: <reason>` when the path can't happen. **Notes** (written by people): anything a reader needs, e.g. “only reached through X”.
 
-**970 actions: 948 have all three paths, 22 are missing at least one, 0 are unreviewed.**
+**969 actions: 947 have all three paths, 22 are missing at least one, 0 are unreviewed.**
 
 ## API /api/account/admin
 
@@ -784,6 +784,7 @@ Every action a player or the server can take, read from the code, and the tests 
 |---|---|---|---|---|---|
 | `progression/achievements.ts achievementsToShow` | [unit/progression/achievementToasts.test.ts](unit/progression/achievementToasts.test.ts) | yes | yes | n/a: takes the device's stored id list (unreadable storage is read as null by AchievementsContext) and evaluateAchievements' ids | happy: a newly unlocked achievement toasts once; the first check sums up in one summary; sad: what a device has shown is never forgotten, even when not in this check's list (the beatMyLineup journey flake) |
 | `progression/achievements.ts evaluateAchievements` | [unit/progression/achievementColumns.test.ts](unit/progression/achievementColumns.test.ts), [unit/progression/achievementUnlocks.test.ts](unit/progression/achievementUnlocks.test.ts) | yes | yes | yes |  |
+| `progression/achievements.ts premiumUnlock` | [unit/progression/achievementRewards.test.ts](unit/progression/achievementRewards.test.ts) | yes | yes | yes |  |
 | `progression/achievements.ts unlockedRewards` | [unit/progression/achievementRewards.test.ts](unit/progression/achievementRewards.test.ts) | yes | yes | yes |  |
 | `progression/bestLineups.ts bestFranchiseMonth` | [unit/progression/bestLineups.test.ts](unit/progression/bestLineups.test.ts) | yes | yes | n/a: takes rows the data layer typed |  |
 | `progression/bestLineups.ts bestLineups` | [unit/group/groupGames.test.ts](unit/group/groupGames.test.ts), [unit/progression/bestLineups.test.ts](unit/progression/bestLineups.test.ts) | yes | yes | n/a: takes saved game rows |  |
@@ -823,12 +824,12 @@ Every action a player or the server can take, read from the code, and the tests 
 | `progression/cosmeticTiers.ts bestTier` | [unit/progression/cosmeticTiers.test.ts](unit/progression/cosmeticTiers.test.ts) | yes | yes | n/a: takes ids the server stored |  |
 | `progression/cosmeticTiers.ts jerseyFoil` | [unit/progression/cosmeticTiers.test.ts](unit/progression/cosmeticTiers.test.ts) | yes | yes | n/a: tiers typed |  |
 | `progression/cosmeticTiers.ts ownedTier` | [unit/progression/cosmeticTiers.test.ts](unit/progression/cosmeticTiers.test.ts) | yes | yes | n/a: takes ids the server stored |  |
-| `progression/cosmeticTiers.ts parseTierItem` | [unit/progression/cosmeticTiers.test.ts](unit/progression/cosmeticTiers.test.ts) | yes | yes | yes |  |
+| `progression/cosmeticTiers.ts parseTierItem` | [unit/bots/botErrand.test.ts](unit/bots/botErrand.test.ts), [unit/progression/cosmeticTiers.test.ts](unit/progression/cosmeticTiers.test.ts) | yes | yes | yes |  |
 | `progression/cosmeticTiers.ts slotTiers` | [unit/progression/cosmeticTiers.test.ts](unit/progression/cosmeticTiers.test.ts) | yes | n/a: every slot has tiers | n/a: slots typed |  |
 | `progression/cosmeticTiers.ts splitTier` | [unit/progression/cosmeticTiers.test.ts](unit/progression/cosmeticTiers.test.ts) | yes | yes | yes |  |
 | `progression/cosmeticTiers.ts tierEffects` | [unit/progression/cosmeticTiers.test.ts](unit/progression/cosmeticTiers.test.ts) | yes | yes | n/a: ladders and tiers are typed constants |  |
 | `progression/cosmeticTiers.ts tierItem` | [unit/progression/cosmeticTiers.test.ts](unit/progression/cosmeticTiers.test.ts) | yes | n/a: three fixed tiers, typed | n/a: the type allows only 1-3 |  |
-| `progression/cosmeticTiers.ts tierNeeds` | [unit/progression/cosmeticTiers.test.ts](unit/progression/cosmeticTiers.test.ts) | yes | yes | yes |  |
+| `progression/cosmeticTiers.ts tierNeeds` | [unit/progression/cosmeticTiers.test.ts](unit/progression/cosmeticTiers.test.ts), [unit/progression/premiumPrice.test.ts](unit/progression/premiumPrice.test.ts) | yes | yes | yes |  |
 | `progression/cosmeticTiers.ts tierPrice` | [api/purchase/buyCosmetic.test.ts](api/purchase/buyCosmetic.test.ts), [unit/progression/cosmeticTiers.test.ts](unit/progression/cosmeticTiers.test.ts), [unit/progression/lockerSlots.test.ts](unit/progression/lockerSlots.test.ts) | yes | yes | n/a: prices are constants and tiers typed |  |
 | `progression/cosmeticTiers.ts withTier` | [unit/progression/cosmeticTiers.test.ts](unit/progression/cosmeticTiers.test.ts) | yes | yes | n/a: takes typed tiers |  |
 | `progression/dailyPoll.ts botCounts` | [unit/progression/dailyPollBotVotes.test.ts](unit/progression/dailyPollBotVotes.test.ts), [unit/progression/dailyPollShownCounts.test.ts](unit/progression/dailyPollShownCounts.test.ts) | yes | yes | yes | No callers outside dailyPoll.ts (used by shownCounts); could stop being exported. |
@@ -841,14 +842,15 @@ Every action a player or the server can take, read from the code, and the tests 
 | `progression/franchises.ts cosmeticTeamIndex` | [unit/progression/cosmeticTeams.test.ts](unit/progression/cosmeticTeams.test.ts) | yes | yes | yes |  |
 | `progression/franchises.ts cosmeticTeamLook` | [unit/progression/cosmeticTeams.test.ts](unit/progression/cosmeticTeams.test.ts) | yes | n/a: any id falls back to its team look | n/a: takes an id |  |
 | `progression/franchises.ts isCosmeticTeam` | [unit/progression/cosmeticTeams.test.ts](unit/progression/cosmeticTeams.test.ts) | yes | yes | yes |  |
-| `progression/lockerSlots.ts cosmeticPrice` | [api/purchase/buyCosmetic.test.ts](api/purchase/buyCosmetic.test.ts), [e2e/journeys/shop/upgradeTier.test.ts](e2e/journeys/shop/upgradeTier.test.ts), [unit/progression/lockerSlots.test.ts](unit/progression/lockerSlots.test.ts) | yes | yes | yes |  |
+| `progression/lockerSlots.ts cosmeticPrice` | [api/purchase/buyCosmetic.test.ts](api/purchase/buyCosmetic.test.ts), [e2e/journeys/shop/upgradeTier.test.ts](e2e/journeys/shop/upgradeTier.test.ts), [unit/bots/botErrand.test.ts](unit/bots/botErrand.test.ts), [unit/progression/lockerSlots.test.ts](unit/progression/lockerSlots.test.ts), [unit/progression/premiumPrice.test.ts](unit/progression/premiumPrice.test.ts) | yes | yes | yes |  |
 | `progression/lockerSlots.ts emptyHooks` | [unit/progression/emptyHooks.test.ts](unit/progression/emptyHooks.test.ts) | yes | n/a: every count has a top-up | n/a: grids typed |  |
 | `progression/lockerSlots.ts isGradientItem` | [unit/progression/lockerSlots.test.ts](unit/progression/lockerSlots.test.ts) | yes | n/a: every color and ring is one or the other | n/a: slots typed |  |
 | `progression/lockerSlots.ts itemCategory` | [unit/progression/lockerSlots.test.ts](unit/progression/lockerSlots.test.ts) | yes | yes | n/a: slots typed; every table key is checked |  |
 | `progression/lockerSlots.ts jerseyGroup` | [e2e/journeys/shop/buyCosmetic.test.ts](e2e/journeys/shop/buyCosmetic.test.ts), [unit/progression/lockerSlots.test.ts](unit/progression/lockerSlots.test.ts) | yes | yes | n/a: keys are strings |  |
 | `progression/lockerSlots.ts jerseyGroupOf` | [unit/progression/lockerSlots.test.ts](unit/progression/lockerSlots.test.ts) | yes | n/a: every rating has a group | n/a: takes a number |  |
+| `progression/lockerSlots.ts lockerItems` | [unit/progression/lockerSlots.test.ts](unit/progression/lockerSlots.test.ts) | yes | yes | yes |  |
 | `progression/lockerSlots.ts slotTierPatch` | [unit/progression/lockerSlots.test.ts](unit/progression/lockerSlots.test.ts) | yes | n/a: every slot and tier has a patch | n/a: slots and tiers typed |  |
-| `progression/lockerSlots.ts tierOnePrice` | [api/purchase/buyCosmetic.test.ts](api/purchase/buyCosmetic.test.ts), [unit/bots/botErrand.test.ts](unit/bots/botErrand.test.ts), [unit/progression/lockerSlots.test.ts](unit/progression/lockerSlots.test.ts) | yes | yes | yes |  |
+| `progression/lockerSlots.ts tierOnePrice` | [api/purchase/buyCosmetic.test.ts](api/purchase/buyCosmetic.test.ts), [unit/progression/lockerSlots.test.ts](unit/progression/lockerSlots.test.ts) | yes | yes | yes |  |
 | `progression/lockerSlots.ts unlockHint` | [e2e/journeys/shop/buyCosmetic.test.ts](e2e/journeys/shop/buyCosmetic.test.ts), [unit/progression/lockerSlots.test.ts](unit/progression/lockerSlots.test.ts) | yes | yes | yes |  |
 | `progression/lockerSlots.ts wornItems` | [unit/progression/lockerSlots.test.ts](unit/progression/lockerSlots.test.ts) | yes | yes | n/a: takes a parsed ProfileStyle |  |
 | `progression/missions.ts checkMissions` | [api/missions/status.test.ts](api/missions/status.test.ts), [unit/progression/missionChecks.test.ts](unit/progression/missionChecks.test.ts), [unit/progression/missionProgress.test.ts](unit/progression/missionProgress.test.ts) | yes | yes | yes |  |
@@ -907,10 +909,7 @@ Every action a player or the server can take, read from the code, and the tests 
 | `progression/practiceKits.ts kitKey` | [unit/progression/practiceKits.test.ts](unit/progression/practiceKits.test.ts) | yes | n/a: typed kit ids | n/a: typed kit ids |  |
 | `progression/practiceKits.ts pinnyAvatar` | [unit/progression/practiceKits.test.ts](unit/progression/practiceKits.test.ts) | yes | n/a: typed kit ids | n/a: typed kit ids |  |
 | `progression/practiceKits.ts pinnyKit` | [unit/progression/practiceKits.test.ts](unit/progression/practiceKits.test.ts) | yes | yes | yes |  |
-| `progression/premiumCosmetics.ts isPremiumItem` | [unit/progression/premiumPrice.test.ts](unit/progression/premiumPrice.test.ts) | yes | yes | yes |  |
-| `progression/premiumCosmetics.ts premiumCost` | [unit/bots/botErrand.test.ts](unit/bots/botErrand.test.ts), [unit/progression/premiumPrice.test.ts](unit/progression/premiumPrice.test.ts) | yes | yes | yes | premiumPrice.test: tiers I-III, courts and headers by level; achievement items aren't premium; unknown/bad tiers have no price. API: purchase/buyCosmetic buys tier I then II, a court and a header. |
-| `progression/premiumCosmetics.ts premiumNeeds` | [unit/progression/premiumPrice.test.ts](unit/progression/premiumPrice.test.ts) | yes | yes | yes | premiumPrice.test: an upgrade needs the tier below, tier I nothing; bad ids need nothing. API: purchase/buyCosmetic refuses III without II (409). |
-| `progression/premiumCosmetics.ts tierCost` | [unit/progression/premiumPrice.test.ts](unit/progression/premiumPrice.test.ts) | yes | n/a: three fixed tiers, typed | n/a: the type allows only 1-3 | premiumPrice.test: I, II, III prices match COINS.PREMIUM_TIERS and premiumCost. |
+| `progression/premiumCosmetics.ts isPremiumItem` | [unit/bots/botErrand.test.ts](unit/bots/botErrand.test.ts), [unit/progression/premiumPrice.test.ts](unit/progression/premiumPrice.test.ts) | yes | yes | yes |  |
 | `progression/ratingPay.ts activeSince` | [unit/progression/placesOnBoards.test.ts](unit/progression/placesOnBoards.test.ts), [unit/progression/ratingActiveSince.test.ts](unit/progression/ratingActiveSince.test.ts) | yes | n/a: date arithmetic with no refusal case | n/a: now is always the server or browser clock | unit/progression/ratingActiveSince.test.ts: exactly 14 x 24 h to the ms (also across the November clock change), the edge game is on ratingBoard and 1 ms earlier is not, now untouched. |
 | `progression/ratingPay.ts hourlyCoins` | [unit/progression/hourlyRatingCoins.test.ts](unit/progression/hourlyRatingCoins.test.ts), [unit/progression/ratingHourlyPrizes.test.ts](unit/progression/ratingHourlyPrizes.test.ts) | yes | yes | yes |  |
 | `progression/ratingPay.ts hourlyPrizes` | [unit/progression/ratingHourlyPrizes.test.ts](unit/progression/ratingHourlyPrizes.test.ts) | yes | n/a: a lookup with no refusal case | yes | unit/progression/ratingHourlyPrizes.test.ts: 5 prizes biggest first, Standard bigger place for place, shown = paid (hourlyCoins); unknown/empty/wrong-case mode gets the smaller prizes. |

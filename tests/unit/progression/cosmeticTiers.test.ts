@@ -20,21 +20,14 @@ import {
   withTier,
 } from "@/domain/progression/cosmeticTiers";
 
-const [, TWO, THREE] = COINS.TIER_PRICE_STEPS;
-
 // ── Happy ────────────────────────────────────────────────────────────
 
-test("tier I costs its own price; II and III cost it times their step, rounded to 50", () => {
+test("tier I costs its own price; II to V cost it times 2, 4, 10 and 20: round numbers, no cap", () => {
   assert.deepEqual(
-    [tierPrice(150, 1), tierPrice(150, 2), tierPrice(150, 3)],
-    [150, Math.round((150 * TWO) / 50) * 50, Math.round((150 * THREE) / 50) * 50],
+    ([1, 2, 3, 4, 5] as const).map((t) => tierPrice(500, t)),
+    [500, 1000, 2000, 5000, 10_000],
   );
-  assert.deepEqual([tierPrice(2000, 2), tierPrice(2000, 3)], [2000 * TWO, 2000 * THREE]);
-});
-
-test("no tier costs more than the cap", () => {
-  assert.equal(tierPrice(10_000, 3), COINS.TIER_PRICE_CAP);
-  assert.ok(10_000 * THREE > COINS.TIER_PRICE_CAP);
+  assert.deepEqual([tierPrice(2500, 4), tierPrice(2500, 5)], [25_000, 50_000]);
 });
 
 test("an item's tier ids: I is the bare id, II and III carry @2 and @3, and read back", () => {

@@ -11,41 +11,42 @@ import {
   itemCategory,
   jerseyGroup,
   jerseyGroupOf,
+  lockerItems,
   SLOT_CATEGORIES,
   slotTierPatch,
   tierOnePrice,
   unlockHint,
   wornItems,
 } from "@/domain/progression/lockerSlots";
-import { COURTS, HEADERS } from "@/domain/progression/premiumCosmetics";
+import { COURTS, HEADERS, PREMIUM_ITEMS } from "@/domain/progression/premiumCosmetics";
 
 // ── Happy ────────────────────────────────────────────────────────────
 
-test("tier I of each slot costs what it always did", () => {
+test("tier I of each slot: a jersey by its group, the rest by their tab", () => {
   assert.deepEqual(
     [
       tierOnePrice("jersey", "12-lakers-8"),
-      tierOnePrice("ring", "gold"),
+      tierOnePrice("ring", "solid-blue"),
       tierOnePrice("color", "ATL"),
       tierOnePrice("ring", "dynasty"),
       tierOnePrice("court", "finals"),
-      tierOnePrice("header", "LAL"),
+      tierOnePrice("header", "band-plum"),
     ],
     [
       COINS.JERSEY_COSTS[jerseyGroup("12-lakers-8")!],
-      RINGS.gold.cost,
-      NAME_COLORS.ATL.cost,
+      COINS.SHOP_PRICES.solid,
+      COINS.SHOP_PRICES.team,
       COINS.PREMIUM_PRICES[0],
-      COURTS.finals.cost,
-      HEADERS.LAL.cost,
+      COINS.PREMIUM_PRICES[0],
+      COINS.SHOP_PRICES.solid,
     ],
   );
 });
 
-test("an achievement ring's or a jersey's upgrades cost tier I's price at their step", () => {
-  assert.equal(cosmeticPrice("ring:bronze@2"), tierPrice(RINGS.bronze.cost, 2));
+test("a jersey's or a bought ring's upgrades cost tier I's price at their step; Premium has its own ladder", () => {
+  assert.equal(cosmeticPrice("ring:cobalt@2"), tierPrice(COINS.SHOP_PRICES.gradient, 2));
   assert.equal(cosmeticPrice("jersey:1@3"), tierPrice(COINS.JERSEY_COSTS.galaxy, 3), "Jordan's Bulls #23 is a Galaxy");
-  assert.equal(cosmeticPrice("color:dynasty@3"), COINS.PREMIUM_PRICES[2], "premium has its own ladder");
+  assert.equal(cosmeticPrice("color:dynasty@3"), COINS.PREMIUM_PRICES[2]);
   assert.equal(cosmeticPrice("jersey:1@5"), tierPrice(COINS.JERSEY_COSTS.galaxy, 5), "a jersey goes to V");
 });
 
@@ -145,7 +146,7 @@ test("every item sits in one of its slot's categories, defaults first", () => {
       itemCategory("court", "BOS"),
       itemCategory("court", "usa"),
       itemCategory("court", "heat-check"),
-      itemCategory("court", "neon"),
+      itemCategory("court", "court-ocean"),
       itemCategory("header", "band-royal"),
       itemCategory("header", "LAL"),
       itemCategory("header", "aurora"),
@@ -155,17 +156,17 @@ test("every item sits in one of its slot's categories, defaults first", () => {
       "galaxy",
       "default",
       "colors",
-      "colors",
+      "premium",
       "teams",
       "premium",
       "colors",
+      "premium",
+      "teams",
+      "premium",
+      "teams",
+      "premium",
+      "premium",
       "colors",
-      "teams",
-      "premium",
-      "teams",
-      "special",
-      "special",
-      "premium",
       "colors",
       "teams",
       "premium",
@@ -199,11 +200,12 @@ test("in Colors the solids and the gradients each fill whole rows (names in 2s a
   }
 });
 
-test("the new courts: All-Star and Rucker Park are Special, Gold Rush is Premium; a default court has a blank band", () => {
+test("the special courts are all Premium now (there's no Special tab); a default court has a blank band", () => {
   assert.deepEqual(
     [itemCategory("court", "all-star"), itemCategory("court", "rucker"), itemCategory("court", "gold")],
-    ["special", "special", "premium"],
+    ["premium", "premium", "premium"],
   );
+  assert.deepEqual(SLOT_CATEGORIES.court, ["default", "colors", "teams", "premium"]);
   assert.deepEqual(COURTS["kit-fog"].apron, { color: COURTS["kit-fog"].paint, text: "" });
 });
 
@@ -232,4 +234,26 @@ test("a description of one sentence, or with no stop at all, is its own hint", (
 
 test("an empty description gives an empty hint", () => {
   assert.equal(unlockHint(""), "");
+});
+
+// ── The locker's grids (lockerItems) ─────────────────────────────────
+
+test("Colors comes as two grids, every solid then every gradient; Premium is one grid, easiest to earn first", () => {
+  const [solids, gradients] = lockerItems("ring", "colors");
+  assert.ok(solids.length > 0 && gradients.length > 0);
+  assert.ok(solids.every((id) => !isGradientItem("ring", id)) && gradients.every((id) => isGradientItem("ring", id)));
+  assert.ok(solids.includes("solid-red") && gradients.includes("cobalt"));
+  assert.deepEqual(lockerItems("court", "premium"), [[...PREMIUM_ITEMS.court]]);
+  assert.equal(lockerItems("court", "premium")[0].at(-1), "marble", "the hardest to earn is last");
+});
+
+test("Teams is one grid in the teams' order, and Default is the practice kits", () => {
+  const [teams] = lockerItems("header", "teams");
+  assert.equal(teams.length, 40);
+  assert.ok(teams.every((id) => itemCategory("header", id) === "teams"));
+  assert.ok(lockerItems("color", "default")[0].every((id) => itemCategory("color", id) === "default"));
+});
+
+test("a category a slot doesn't have gives no grids", () => {
+  assert.deepEqual(lockerItems("ring", "galaxy"), []);
 });

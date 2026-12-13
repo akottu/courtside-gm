@@ -8,6 +8,7 @@ import PlayerSilhouette from "@/components/ui/PlayerSilhouette";
 import { useAchievements } from "@/hooks/AchievementsContext";
 import { ACHIEVEMENT_COUNT, type Reward } from "@/domain/progression/achievements";
 import { RINGS, nameStyle } from "@/domain/progression/cosmetics";
+import { COURTS, HEADERS } from "@/domain/progression/premiumCosmetics";
 import type { Player } from "@/domain/types";
 import playersData from "@/content/players.json";
 import { jerseyNumber } from "@/domain/types";
@@ -29,6 +30,22 @@ export function RewardPreview({ reward, size = 40 }: { reward: Reward; size?: nu
       </span>
     );
   }
+  if (reward.kind === "court") {
+    const court = COURTS[reward.id];
+    return (
+      <span
+        className="inline-block rounded-md border-2"
+        style={{ width: size, height: size * 0.7, background: court?.paint, borderColor: court?.trim }}
+      />
+    );
+  }
+  if (reward.kind === "header")
+    return (
+      <span
+        className="inline-block rounded-md"
+        style={{ width: size, height: size * 0.5, background: HEADERS[reward.id]?.css }}
+      />
+    );
   return (
     <span className="text-lg font-extrabold" style={nameStyle(reward.id)}>
       Aa

@@ -13,6 +13,7 @@ import {
 import { useAuth } from "./AuthContext";
 import { buildStyle, NAME_COLORS, parseStyle, RINGS, type ProfileStyle } from "@/domain/progression/cosmetics";
 import { kitForId } from "@/domain/progression/practiceKits";
+import { COURTS, HEADERS } from "@/domain/progression/premiumCosmetics";
 import { loadUserGames } from "@/data/gameHistory";
 import type { GameRecord } from "@/domain/gameRecord";
 import { jerseyAvatarValue } from "@/domain/players/jerseyAvatar";
@@ -197,6 +198,8 @@ export function equipPatch(reward: Reward, team?: string): Partial<ProfileStyle>
     return { avatar: p ? jerseyAvatarValue(p, team ?? reward.team) : "none" };
   }
   if (reward.kind === "color") return { color: reward.id, colorTier: undefined };
+  if (reward.kind === "court") return { court: reward.id, courtTier: undefined };
+  if (reward.kind === "header") return { header: reward.id, headerTier: undefined };
   return { ring: reward.id, ringTier: undefined };
 }
 
@@ -207,5 +210,7 @@ export function rewardLabel(reward: Reward): string {
     return p ? `${p.name}'s ${team} #${jerseyNumber(p)} jersey` : "A jersey";
   }
   if (reward.kind === "color") return `${NAME_COLORS[reward.id]?.label ?? reward.id} name color`;
+  if (reward.kind === "court") return `${COURTS[reward.id]?.label ?? reward.id} court`;
+  if (reward.kind === "header") return `${HEADERS[reward.id]?.label ?? reward.id} banner`;
   return `${RINGS[reward.id]?.label ?? reward.id} ring`;
 }

@@ -67,7 +67,12 @@ export default function AchievementsPanel() {
                         {at && (
                           <p className="mt-1 flex flex-wrap items-center gap-2 text-3xs text-neutral-600">
                             {new Date(at).toLocaleDateString()}
-                            {a.reward && (
+                            {a.reward && a.reward.kind !== "jersey" && (
+                              <span className="text-neutral-500">
+                                {(a.rewards ?? []).map(rewardLabel).join(" and ")}: for sale in the locker
+                              </span>
+                            )}
+                            {a.reward?.kind === "jersey" && (
                               <button
                                 disabled={busy !== null}
                                 onClick={async () => {

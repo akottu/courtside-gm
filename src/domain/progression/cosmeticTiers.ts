@@ -37,11 +37,9 @@ export const SLOT_TOP_TIER: Record<Slot, Tier> = { jersey: 5, color: 5, ring: 5,
 /** A slot's tiers, I to its top. */
 export const slotTiers = (slot: Slot): Tier[] => TIERS.filter((t) => t <= SLOT_TOP_TIER[slot]);
 
-/** What a tier costs on its own, for an item whose tier I costs `base`. */
+/** What a tier costs on its own, for an item whose tier I costs `base` (Premium has its own ladder). */
 export function tierPrice(base: number, tier: Tier): number {
-  if (tier === 1) return base;
-  const raw = base * COINS.TIER_PRICE_STEPS[tier - 1];
-  return Math.min(COINS.TIER_PRICE_CAP, Math.round(raw / 50) * 50);
+  return base * COINS.TIER_PRICE_STEPS[tier - 1];
 }
 
 /** The cosmetic id for an item's tier ("ring:gold", "ring:gold@2"). */
