@@ -702,31 +702,39 @@ export interface Header {
   plain?: boolean;
 }
 
-/** Plain bands (the locker's Colors): a solid color or two shades of one, dark enough for a white name. The
- *  flowing Drift banners are Premium. */
+/**
+ * The Colors banners, a pair per color family (the courts' families, in the same order): a solid and a gradient,
+ * dark enough for a white name. [family, solid id, its label and color, gradient id, its label and two shades].
+ */
+export const COLOR_HEADER_PAIRS: [CourtFamily, string, string, string, string, string, string, string][] = [
+  ["red", "band-brick", "Brick", "#7F1D1D", "band-crimson", "Crimson", "#450A0A", "#991B1B"],
+  ["orange", "band-rust", "Rust", "#9A3412", "band-ember", "Ember", "#431407", "#C2410C"],
+  ["yellow", "band-mustard", "Mustard", "#854D0E", "band-amber", "Amber", "#451A03", "#B45309"],
+  ["green", "band-pine", "Pine", "#14532D", "band-forest", "Forest", "#052E16", "#15803D"],
+  ["turquoise", "band-spruce", "Spruce", "#115E59", "band-teal", "Teal", "#042F2E", "#0F766E"],
+  ["blue", "band-navy", "Navy", "#1E3A8A", "band-royal", "Royal", "#172554", "#1D4ED8"],
+  ["purple", "band-plum", "Plum", "#581C87", "band-violet", "Violet", "#2E1065", "#6D28D9"],
+  ["pink", "band-wine", "Wine", "#831843", "band-berry", "Berry", "#500724", "#DB2777"],
+  ["silver", "band-slate", "Slate", "#475569", "band-steel", "Steel", "#0F172A", "#64748B"],
+  ["black", "band-charcoal", "Charcoal", "#27272A", "band-onyx", "Onyx", "#09090B", "#3F3F46"],
+];
+
+/** Each Colors banner's family ("band-crimson" -> "red"), in the order the tab shows them. */
+export const HEADER_FAMILY: Record<string, CourtFamily> = Object.fromEntries(
+  COLOR_HEADER_PAIRS.flatMap(([family, solid, , , gradient]) => [
+    [solid, family],
+    [gradient, family],
+  ]),
+);
+
+/** The Colors banners, then the flowing Drift ones (Premium). */
 const HEADER_COLORS: Record<string, Header> = {
-  // Solids
-  "band-brick": { label: "Brick", css: "#7F1D1D", plain: true },
-  "band-rust": { label: "Rust", css: "#9A3412", plain: true },
-  "band-mustard": { label: "Mustard", css: "#854D0E", plain: true },
-  "band-pine": { label: "Pine", css: "#14532D", plain: true },
-  "band-spruce": { label: "Spruce", css: "#115E59", plain: true },
-  "band-navy": { label: "Navy", css: "#1E3A8A", plain: true },
-  "band-plum": { label: "Plum", css: "#581C87", plain: true },
-  "band-charcoal": { label: "Charcoal", css: "#27272A", plain: true },
-  // Gradients
-  "band-crimson": { label: "Crimson", css: "linear-gradient(120deg,#450A0A,#991B1B)", plain: true },
-  "band-royal": { label: "Royal", css: "linear-gradient(120deg,#172554,#1D4ED8)", plain: true },
-  "band-forest": { label: "Forest", css: "linear-gradient(120deg,#052E16,#15803D)", plain: true },
-  "band-violet": { label: "Violet", css: "linear-gradient(120deg,#2E1065,#6D28D9)", plain: true },
-  "band-teal": { label: "Teal", css: "linear-gradient(120deg,#042F2E,#0F766E)", plain: true },
-  "band-amber": { label: "Amber", css: "linear-gradient(120deg,#451A03,#B45309)", plain: true },
-  "band-ember": { label: "Ember", css: "linear-gradient(120deg,#7F1D1D,#EA580C)", plain: true },
-  "band-ocean": { label: "Ocean", css: "linear-gradient(120deg,#0C4A6E,#0891B2)", plain: true },
-  "band-twilight": { label: "Twilight", css: "linear-gradient(120deg,#1E1B4B,#BE185D)", plain: true },
-  "band-jungle": { label: "Jungle", css: "linear-gradient(120deg,#14532D,#A16207)", plain: true },
-  "band-steel": { label: "Steel", css: "linear-gradient(120deg,#0F172A,#64748B)", plain: true },
-  "band-berry": { label: "Berry", css: "linear-gradient(120deg,#4A044E,#C026D3)", plain: true },
+  ...Object.fromEntries(
+    COLOR_HEADER_PAIRS.flatMap(([, solid, solidLabel, color, gradient, gradientLabel, from, to]) => [
+      [solid, { label: solidLabel, css: color, plain: true }],
+      [gradient, { label: gradientLabel, css: `linear-gradient(120deg,${from},${to})`, plain: true }],
+    ]),
+  ),
   // Flowing gradients: the colors drift across from tier I (each starts and ends on one color, so it loops).
   "band-lagoon": {
     label: "Lagoon Drift",
