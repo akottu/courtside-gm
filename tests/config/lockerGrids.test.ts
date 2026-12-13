@@ -43,14 +43,12 @@ test("each jersey group fills whole rows of 4 and 8: Galaxy, Diamond and Platinu
   for (const [group, n] of Object.entries(sizes)) assert.equal(n % 8, 0, `${group}: ${n}`);
 });
 
-test("every category fills whole rows (names and banners in 4s, rings in 8s, courts in 4s), but Colors rings (a row per family) and Colors courts (a pair per family)", () => {
+test("every category fills whole rows (names and banners in 4s, rings in 8s, courts in 4s), but Colors rings (a row per family) and Colors courts and banners (a pair per family)", () => {
   const per = (slot: "color" | "ring" | "court" | "header", keys: string[]) => {
     const n: Record<string, number> = {};
     for (const k of keys) {
       const c = itemCategory(slot, k);
-      // Banners' Colors are two grids: the solids, then the gradients.
-      const g = c === "colors" && slot === "header" ? `${c}-${isGradientItem(slot, k)}` : c;
-      n[g] = (n[g] ?? 0) + 1;
+      n[c] = (n[c] ?? 0) + 1;
     }
     return n;
   };
@@ -62,7 +60,7 @@ test("every category fills whole rows (names and banners in 4s, rings in 8s, cou
     ["header", HEADERS],
   ] as const)
     for (const [cat, n] of Object.entries(per(slot, Object.keys(table))))
-      if (!((slot === "ring" || slot === "court") && cat === "colors"))
+      if (!((slot === "ring" || slot === "court" || slot === "header") && cat === "colors"))
         assert.equal(n % row[slot], 0, `${slot} ${cat}: ${n}`);
 });
 
