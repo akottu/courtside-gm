@@ -64,7 +64,10 @@ export default function HeaderShop({
                 }
               >
                 <HeaderBanner header={id} className="flex items-center justify-between gap-3 px-4 py-3">
-                  <span className="truncate text-sm font-bold text-white" style={nameStyle(style.color, style.colorTier)}>
+                  <span
+                    className="truncate text-sm font-bold text-white"
+                    style={nameStyle(style.color, style.colorTier)}
+                  >
                     {displayName}
                   </span>
                   <span className="shrink-0 rounded-md bg-black/60 px-2 py-0.5 text-2xs font-semibold text-white">

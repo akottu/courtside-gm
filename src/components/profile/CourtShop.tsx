@@ -5,7 +5,13 @@ import { useState } from "react";
 import type { ProfileStyle } from "@/domain/progression/cosmetics";
 import { COURTS } from "@/domain/progression/premiumCosmetics";
 import { premiumUnlock } from "@/domain/progression/achievements";
-import { emptyHooks, lockerItems, tierOnePrice, unlockHint, type LockerCategory } from "@/domain/progression/lockerSlots";
+import {
+  emptyHooks,
+  lockerItems,
+  tierOnePrice,
+  unlockHint,
+  type LockerCategory,
+} from "@/domain/progression/lockerSlots";
 import { isKitKey } from "@/domain/progression/practiceKits";
 
 /** The locker's courts in one category: the floor drawn behind your roster in games and on your profile. */

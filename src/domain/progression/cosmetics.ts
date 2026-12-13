@@ -211,13 +211,12 @@ export const NAME_COLORS: Record<string, NameColor> = {
   // --- the practice kits' defaults: free, everyone's ---
   ...Object.fromEntries(KITS.map((k) => [kitKey(k.id), { label: k.label, css: k.text }])),
   // --- every team's colors, A to Z (the 30 franchises and the retro teams) ---
-  ...Object.fromEntries(
-    COSMETIC_TEAMS.map((t) => [t.id, { label: t.team, css: teamGradient(t.id), gradient: true }]),
-  ),
+  ...Object.fromEntries(COSMETIC_TEAMS.map((t) => [t.id, { label: t.team, css: teamGradient(t.id), gradient: true }])),
   COMEBACK: {
     label: "Comeback Orange",
     css: "linear-gradient(90deg,#F97316,#FDBA74,#EA580C)",
-    gradient: true },
+    gradient: true,
+  },
   DEVOTION: { label: "Devotion Pink", css: "#F472B6" },
   FROST: { label: "Frost Blue", css: "linear-gradient(90deg,#7DD3FC,#E0F2FE,#38BDF8)", gradient: true },
   TOXIC: { label: "Toxic Green", css: "#4ADE80" },
@@ -236,16 +235,19 @@ export const NAME_COLORS: Record<string, NameColor> = {
   GOLD: {
     label: "Championship gold",
     css: "linear-gradient(90deg,#F5D06F,#FFF1B8,#E0A526)",
-    gradient: true },
+    gradient: true,
+  },
   ICE: { label: "Ice Cold", css: "linear-gradient(90deg,#E0F2FE,#FFFFFF,#7DD3FC)", gradient: true },
   PRISM: {
     label: "Prism",
     css: "linear-gradient(90deg,#F87171,#FBBF24,#34D399,#60A5FA,#C084FC)",
-    gradient: true },
+    gradient: true,
+  },
   AURORA: {
     label: "Aurora",
     css: "linear-gradient(90deg,#34D399,#60A5FA,#A78BFA)",
-    gradient: true },
+    gradient: true,
+  },
   // Each matches the ring of the same name and is unlocked with it, but is bought on its own.
   dynasty: { label: "Dynasty", css: "linear-gradient(90deg,#FACC15,#C084FC,#FDE68A,#A855F7,#FACC15)", gradient: true },
   eclipse: {
@@ -260,7 +262,12 @@ export const NAME_COLORS: Record<string, NameColor> = {
     gradient: true,
     glow: "#38BDF8",
   },
-  voltage: { label: "Voltage", css: "linear-gradient(90deg,#A3E635,#22D3EE,#F0ABFC,#A3E635)", gradient: true, glow: "#22D3EE" },
+  voltage: {
+    label: "Voltage",
+    css: "linear-gradient(90deg,#A3E635,#22D3EE,#F0ABFC,#A3E635)",
+    gradient: true,
+    glow: "#22D3EE",
+  },
 };
 
 /** Tier IV of a name: white specks drifting through the letters (a 13 by 9 px tile; see globals.css). */
@@ -361,9 +368,7 @@ export const RINGS: Record<string, Ring> = {
   // --- the practice kits' defaults: a plain matte ring, free, everyone's ---
   ...Object.fromEntries(KITS.map((k) => [kitKey(k.id), { label: k.label, css: k.base }])),
   // --- the franchises' rings, earned with their name colors ---
-  ...Object.fromEntries(
-    COSMETIC_TEAMS.map((t) => [t.id, { label: t.team, css: teamRing(t.id) }]),
-  ),
+  ...Object.fromEntries(COSMETIC_TEAMS.map((t) => [t.id, { label: t.team, css: teamRing(t.id) }])),
   bronze: { label: "Bronze", css: "linear-gradient(135deg,#B87333,#E3A06B,#8A5523)" },
   silver: { label: "Silver", css: "linear-gradient(135deg,#9CA3AF,#F3F4F6,#6B7280)" },
   coral: { label: "Coral", css: "linear-gradient(135deg,#FB7185,#FECDD3,#E11D48)" },
