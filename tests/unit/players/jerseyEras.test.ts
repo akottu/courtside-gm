@@ -32,7 +32,7 @@ test("a jersey without a season wears the team's latest era", () => {
 });
 
 test("a team not designed by era has none", () => {
-  assert.equal(jerseyEra("Monstars", 1996), null);
+  assert.equal(jerseyEra("Nationals", 1950), null);
 });
 
 // ── Invalid ──────────────────────────────────────────────────────────

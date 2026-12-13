@@ -36,7 +36,11 @@ export type JerseyDetail =
       hem?: { kind: "peaks" | "trees"; color: string } | { kind: "flames"; color: string; inner: string };
     }
   /** The '90s Suns: a sun low on the left with streaks trailing it across the hem. */
-  | { kind: "sunStreak"; sun: string; streak: string };
+  | { kind: "sunStreak"; sun: string; streak: string }
+  /** Digital: steps of small squares down both sides, thinning toward the middle (the Goon Squad). */
+  | { kind: "pixels"; color: string }
+  /** Monster fangs: a row hanging across the chest and a row up from the hem (the Monstars). */
+  | { kind: "spikes"; color: string };
 
 export interface JerseyShape {
   d: string;
@@ -168,6 +172,36 @@ export function jerseyArt(detail: JerseyDetail | undefined): JerseyArt {
         { d: "M26 14 L36 14 L84 40 L84 48 Z", fill: detail.wide },
         { d: "M24 20 L26 14 L84 48 L84 53 Z", fill: detail.thin },
       ]);
+    case "pixels": {
+      // Columns of squares, densest at the edge: each column is shorter the nearer it is to the middle.
+      const shapes: JerseyShape[] = [];
+      for (const [x, rows] of [
+        [20, 13],
+        [25, 9],
+        [30, 5],
+      ] as const)
+        for (let r = 0; r < rows; r++) {
+          const y = 96 - r * 5;
+          shapes.push(
+            { d: rect(x, y - 4, 4, 4), fill: detail.color },
+            { d: rect(100 - x - 4, y - 4, 4, 4), fill: detail.color },
+          );
+        }
+      return art(shapes);
+    }
+    case "spikes":
+      return art([
+        // A row of fangs hanging across the chest, above the number.
+        {
+          d: `M14 31 ${[14, 24, 34, 44, 54, 64, 74].map((x) => `L${x + 5} 43 L${x + 10} 31`).join(" ")} L86 31 L86 27 L14 27 Z`,
+          fill: detail.color,
+        },
+        // Bigger fangs up from the hem.
+        {
+          d: `M14 100 ${[14, 26, 38, 50, 62, 74].map((x) => `L${x + 6} 74 L${x + 12} 100`).join(" ")} Z`,
+          fill: detail.color,
+        },
+      ]);
     case "sunStreak":
       return art([
         { d: dot(25, 84, 7), fill: detail.sun },
@@ -184,7 +218,8 @@ export function jerseyArt(detail: JerseyDetail | undefined): JerseyArt {
                 { d: flames(1), fill: hem.color },
                 { d: flames(0.55), fill: hem.inner },
               ]
-            : [14, 27, 40, 53, 66, 79].map((x) => ({ d: tree(x), fill: hem.color }));
+            : // Five trees, the middle one on the jersey's centre line and the outside two cut off by its sides.
+              [24, 37, 50, 63, 76].map((center) => ({ d: tree(center - 2), fill: hem.color }));
       return art(shapes, { from: detail.from, to: detail.to, start: hem ? 0.1 : 0.15, end: hem ? 0.75 : 0.95 });
     }
   }
