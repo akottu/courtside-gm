@@ -436,9 +436,9 @@ const FINISH_CSS: Record<RingFinish, (l: string, m: string, d: string) => string
  * How a ring moves from tier II on, its own for each finish, and kept (faster) under the glow, glints and comet of
  * III to V: spin (the halves of a split turn), light (a light travels round a solid), pearl (a pastel's soft sheen
  * swells and fades), ember (a deep ring smoulders), sheen (a polish sweeps across metal), whirl (a swirl winds back
- * and forth), tick (a cut gem's facets click round, catching the light), twin (lights run both ways round a double).
+ * and forth), glimmer (a cut gem turns slowly as light slides the other way across its facets), twin (lights run both ways round a double).
  */
-export type RingMotion = "spin" | "light" | "pearl" | "ember" | "sheen" | "whirl" | "tick" | "twin";
+export type RingMotion = "spin" | "light" | "pearl" | "ember" | "sheen" | "whirl" | "glimmer" | "twin";
 export const FINISH_MOTION: Record<RingFinish, RingMotion> = {
   solid: "light",
   pastel: "pearl",
@@ -446,7 +446,7 @@ export const FINISH_MOTION: Record<RingFinish, RingMotion> = {
   metallic: "sheen",
   split: "spin",
   swirl: "whirl",
-  faceted: "tick",
+  faceted: "glimmer",
   double: "twin",
 };
 

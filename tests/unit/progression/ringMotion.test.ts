@@ -11,7 +11,7 @@ test("a Colors ring moves the way its finish does: a solid's light travels, a me
     ["red-solid", "red-pastel", "ruby", "cherry", "red-split", "red-swirl", "red-faceted", "red-double"].map(
       ringMotion,
     ),
-    ["light", "pearl", "ember", "sheen", "spin", "whirl", "tick", "twin"],
+    ["light", "pearl", "ember", "sheen", "spin", "whirl", "glimmer", "twin"],
   );
 });
 

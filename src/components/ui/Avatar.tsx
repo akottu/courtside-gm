@@ -41,7 +41,7 @@ const MOTION_LAYER: Partial<Record<RingMotion, string>> = {
   spin: "cosmetic-spin",
   ember: "cosmetic-ember",
   whirl: "cosmetic-whirl",
-  tick: "cosmetic-tick",
+  glimmer: "cosmetic-spin-slow",
 };
 const TRAVELLING_LIGHT = "conic-gradient(transparent 0 68%,rgba(255,255,255,0.6) 86%,transparent 100%)";
 /** Light laid over the ring for the motions that don't move the art itself. */
@@ -53,6 +53,12 @@ const MOTION_OVERLAYS: Partial<Record<RingMotion, { className: string; backgroun
       className: "cosmetic-sheen",
       background: "linear-gradient(110deg,transparent 40%,rgba(255,255,255,0.8) 50%,transparent 60%)",
       size: "300% 100%",
+    },
+  ],
+  glimmer: [
+    {
+      className: "cosmetic-spin-back",
+      background: "repeating-conic-gradient(rgba(255,255,255,0.55) 0 5deg,transparent 12deg 45deg)",
     },
   ],
   twin: [
@@ -68,7 +74,7 @@ const MOTION_SECONDS: Record<RingMotion, number> = {
   ember: 2.8,
   sheen: 2.6,
   whirl: 3.2,
-  tick: 6,
+  glimmer: 8,
   twin: 4,
 };
 

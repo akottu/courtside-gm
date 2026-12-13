@@ -287,9 +287,8 @@ body {
   animation: cosmetic-whirl 3.2s ease-in-out infinite;
 }
 
-/* A facet (15 degrees) at a time: a quarter of a second each, 24 to the turn. */
-.cosmetic-tick {
-  animation: cosmetic-spin 6s steps(24) infinite;
+.cosmetic-spin-slow {
+  animation: cosmetic-spin 8s linear infinite;
 }
 
 /* A banner's design sways side to side (tier II), drawn a quarter wider than the banner so it never leaves it. */
@@ -482,7 +481,7 @@ body {
   .cosmetic-pearl,
   .cosmetic-sheen,
   .cosmetic-whirl,
-  .cosmetic-tick,
+  .cosmetic-spin-slow,
   .cosmetic-sway,
   .cosmetic-slide,
   .cosmetic-spotlight,
