@@ -227,6 +227,7 @@ function RoundReveal({ h, state }: { h: GroupHistoryEntry; state: GroupState }) 
       <div className="flex items-center gap-2.5">
         <PlayerSilhouette
           teams={h.player.teams}
+          season={h.player.season}
           number={jerseyNumber(h.player)}
           name={h.player.name}
           className="h-10 w-10"

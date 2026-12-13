@@ -32,7 +32,13 @@ export default function LineupTradingCard({ seat }: { seat: LineupSeat }) {
             {p.rating}
           </span>
         </div>
-        <PlayerSilhouette teams={p.teams} number={jerseyNumber(p)} name={p.name} className="-mt-1 h-24 w-24" />
+        <PlayerSilhouette
+          teams={p.teams}
+          season={p.season}
+          number={jerseyNumber(p)}
+          name={p.name}
+          className="-mt-1 h-24 w-24"
+        />
       </div>
       <div className="flex flex-1 flex-col items-center gap-1 px-2 pb-2 pt-1.5 text-center">
         <p className="text-[15px] font-bold leading-tight text-white">{p.name}</p>

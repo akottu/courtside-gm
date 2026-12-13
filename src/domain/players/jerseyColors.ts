@@ -1,6 +1,7 @@
 import type { JerseyDetail } from "./jerseyDesigns";
 import { colorsForPlayer, type TeamColors } from "./teamColors";
 import { OTHER_TEAM_JERSEYS, TEAM_COLORWAYS } from "./jerseyColorways";
+import { jerseyEra, KITS, TEAM_KITS, type Kit } from "./jerseyEras";
 
 // Jersey colors and shape, shared by the in-game jerseys and the share cards.
 
@@ -221,14 +222,28 @@ function ruleLook(colors: TeamColors): JerseyLook {
 }
 
 /**
- * A player's jersey: colors and detail. teams[0] is the jersey team (see Player.teams). With a colorway
- * (src/domain/players/jerseyColorways.ts: "white", "black"...), that colorway of the team's jersey instead; an
- * unknown colorway is the usual jersey.
+ * A player's jersey: colors and detail. teams[0] is the jersey team (see Player.teams). A team designed by era
+ * (src/domain/players/jerseyEras.ts) wears its look for the season, in the kit asked for ("home", "away", "alt"),
+ * or its free kit. Other teams wear their one design, or one of its colorways (jerseyColorways.ts: "white"...).
+ * An unknown kit or colorway is the usual jersey.
  */
-export function jerseyColors(teams: string[] | undefined, name?: string, colorway?: string): JerseyLook {
+export function jerseyColors(
+  teams: string[] | undefined,
+  name?: string,
+  colorway?: string,
+  season?: number,
+): JerseyLook {
   void name;
   // "SuperSonics/Thunder" style entries use the first name, like colorsForTeam.
   const team = teamOf(teams);
+  const era = team ? jerseyEra(team, season) : null;
+  if (era) {
+    const { free } = TEAM_KITS[team!];
+    const { name: _kitName, ...look } =
+      era.kits[(KITS as readonly string[]).includes(colorway ?? "") ? (colorway as Kit) : free];
+    void _kitName;
+    return look;
+  }
   const base = (team && TEAM_LOOKS[team]) || ruleLook(colorsForPlayer(teams));
   const design = team ? (JERSEY_DESIGNS[team] ?? OTHER_TEAM_JERSEYS[team]) : undefined;
   const look = design ? { ...base, ...design } : base;

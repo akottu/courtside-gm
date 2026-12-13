@@ -8,19 +8,21 @@ import { JERSEYS } from "@/domain/players/jerseyIndex.generated";
 
 // ── Happy ────────────────────────────────────────────────────────────
 
-test("a colorway dresses the team's jersey in it: the Lakers' purple, then white", () => {
-  assert.deepEqual(
-    TEAM_COLORWAYS.Lakers.map((c) => c.id),
-    ["purple", "white"],
+test("a kit dresses the team's jersey in it, in the era's own look: the Lakers' gold, then white, then purple", () => {
+  assert.equal(jerseyColors(["Lakers"], undefined, undefined, 2009).body, "#FDB927", "gold is the free kit");
+  assert.equal(jerseyColors(["Lakers"], undefined, "away", 2009).body, "#FFFFFF");
+  assert.equal(jerseyColors(["Lakers"], undefined, "alt", 2009).body, "#552583");
+  assert.equal(
+    jerseyColors(["Lakers"], undefined, "alt", 2009).detail?.kind,
+    "sidePanels",
+    "Kobe's era had side panels",
   );
-  assert.equal(jerseyColors(["Lakers"]).body, "#FDB927", "gold is the usual jersey");
-  assert.equal(jerseyColors(["Lakers"], undefined, "purple").body, "#552583");
-  assert.equal(jerseyColors(["Lakers"], undefined, "white").body, "#FFFFFF");
+  assert.equal(jerseyColors(["Lakers"], undefined, "alt", 1987).detail?.kind, "plain", "Showtime's didn't");
 });
 
-test("a colorway keeps the team's signature detail, recoloured where it has to be", () => {
-  const usual = jerseyColors(["76ers"]);
-  const red = jerseyColors(["76ers"], undefined, "red");
+test("a kit keeps the era's signature detail, recoloured where it has to be", () => {
+  const usual = jerseyColors(["76ers"], undefined, undefined, 2020);
+  const red = jerseyColors(["76ers"], undefined, "alt", 2020);
   assert.equal(red.detail?.kind, usual.detail?.kind);
   assert.equal(red.body, "#ED174C");
 });

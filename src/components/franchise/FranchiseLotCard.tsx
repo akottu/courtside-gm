@@ -65,6 +65,7 @@ export default function FranchiseLotCard({
       <div className="flex items-center gap-2.5">
         <PlayerSilhouette
           teams={lot.player.teams}
+          season={lot.player.season}
           number={jerseyNumber(lot.player)}
           name={lot.player.name}
           className="h-11 w-11"

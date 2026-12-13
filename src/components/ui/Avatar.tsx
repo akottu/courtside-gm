@@ -187,6 +187,7 @@ function Picture({
       >
         <PlayerSilhouette
           teams={legend.teams}
+          season={legend.season}
           number={jerseyNumber(legend)}
           name={legend.name}
           className="h-full w-full"

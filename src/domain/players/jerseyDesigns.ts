@@ -14,7 +14,7 @@ export type JerseyDetail =
   | { kind: "plain" }
   | { kind: "pinstripes"; color: string }
   /** Wide panels down both sides, with an optional thin line on their inner edge. */
-  | { kind: "sidePanels"; color: string; line?: string; jagged?: boolean }
+  | { kind: "sidePanels"; color: string; line?: string; jagged?: boolean; narrow?: boolean }
   /** Two thin stripes down each side: outer then inner color. */
   | { kind: "sideStripes"; outer: string; inner: string }
   | { kind: "fiestaStripes"; colors: [string, string, string] }
@@ -28,7 +28,9 @@ export type JerseyDetail =
   /** A sash over the left shoulder: a wide stripe and a thin one. */
   | { kind: "shoulderSash"; wide: string; thin: string }
   /** The body fades top to bottom, with an optional skyline along the hem. */
-  | { kind: "fade"; from: string; to: string; hem?: { kind: "peaks" | "trees"; color: string } };
+  | { kind: "fade"; from: string; to: string; hem?: { kind: "peaks" | "trees"; color: string } }
+  /** The '90s Suns: a sun low on the left with streaks trailing it across the hem. */
+  | { kind: "sunStreak"; sun: string; streak: string };
 
 export interface JerseyShape {
   d: string;
@@ -76,17 +78,22 @@ export function jerseyArt(detail: JerseyDetail | undefined): JerseyArt {
       return art(shapes);
     }
     case "sidePanels": {
+      // A narrow panel is a thinner strip down each side (the 2000s side panels).
+      const w = detail.narrow ? 8 : 15;
       const shapes: JerseyShape[] = detail.jagged
         ? [
             { d: jaggedPanel(14, 11, 1), fill: detail.color },
             { d: jaggedPanel(86, 11, -1), fill: detail.color },
           ]
         : [
-            { d: rect(14, 30, 15, 70), fill: detail.color },
-            { d: rect(71, 30, 15, 70), fill: detail.color },
+            { d: rect(14, 30, w, 70), fill: detail.color },
+            { d: rect(86 - w, 30, w, 70), fill: detail.color },
           ];
       if (detail.line && !detail.jagged)
-        shapes.push({ d: rect(29, 30, 2, 70), fill: detail.line }, { d: rect(69, 30, 2, 70), fill: detail.line });
+        shapes.push(
+          { d: rect(14 + w, 30, 2, 70), fill: detail.line },
+          { d: rect(84 - w, 30, 2, 70), fill: detail.line },
+        );
       return art(shapes);
     }
     case "sideStripes":
@@ -145,6 +152,11 @@ export function jerseyArt(detail: JerseyDetail | undefined): JerseyArt {
       return art([
         { d: "M26 14 L36 14 L84 40 L84 48 Z", fill: detail.wide },
         { d: "M24 20 L26 14 L84 48 L84 53 Z", fill: detail.thin },
+      ]);
+    case "sunStreak":
+      return art([
+        { d: dot(25, 84, 7), fill: detail.sun },
+        ...[79, 84, 89].map((y, k) => ({ d: rect(34 + k * 4, y - 1.2, 56 - k * 8, 2.4), fill: detail.streak })),
       ]);
     case "fade": {
       const hem = detail.hem;

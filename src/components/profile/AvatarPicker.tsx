@@ -324,7 +324,13 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
                     else if (canBuy) void buyAndWear(item, { avatar, avatarTier: undefined });
                   }}
                 >
-                  <PlayerSilhouette teams={p.teams} number={jerseyNumber(p)} name={p.name} className="h-12 w-12" />
+                  <PlayerSilhouette
+                    teams={p.teams}
+                    season={p.season}
+                    number={jerseyNumber(p)}
+                    name={p.name}
+                    className="h-12 w-12"
+                  />
                   <span className="w-full truncate text-center text-3xs text-neutral-400">
                     {p.name.split(" ").slice(-1)[0]}
                   </span>

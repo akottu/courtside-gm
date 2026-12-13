@@ -45,6 +45,7 @@ const inJersey = (p: Player, v: JerseyVariant): Player => ({
   number: v.number,
   doubleZero: !!v.doubleZero,
   teams: [v.team, ...p.teams.filter((t) => !isTeam(t, v.team))],
+  ...(v.season ? { season: v.season } : {}),
 });
 
 /** The locker's jersey for a player in a team and number, if it has one. */
@@ -82,7 +83,11 @@ export function jerseyAvatarPlayer(url: string | null | undefined): Player | nul
   const [idPart, team, numberPart] = url.slice(JERSEY_AVATAR_PREFIX.length).split(":");
   const player = byId.get(Number(idPart)) ?? null;
   if (!player) return null;
-  const v = numberPart ? variantOf(player.id, team, Number(numberPart), numberPart === "00") : undefined;
+  const v = numberPart
+    ? variantOf(player.id, team, Number(numberPart), numberPart === "00")
+    : !team
+      ? variantOf(player.id, player.teams[0], player.number, !!player.doubleZero)
+      : undefined;
   if (v) return inJersey(player, v);
   // If a team override is present, reorder teams so that team is first
   if (team && player.teams.includes(team)) {

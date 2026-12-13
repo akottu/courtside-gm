@@ -38,6 +38,8 @@ export interface JerseyVariant {
   doubleZero?: boolean;
   /** His best season in this jersey: its group in the locker (Platinum, Diamond, Galaxy) and its price. */
   rating: number;
+  /** That season (its end year): the jersey is drawn in the team's look of the time (jerseyEras). */
+  season?: number;
 }
 
 const firstTeam = (team: string) => team.split("/")[0].trim();
@@ -79,8 +81,13 @@ export function jerseyCatalog(entries: readonly PoolEntry[], players: readonly P
         number: e.number,
         ...(e.doubleZero ? { doubleZero: true } : {}),
         rating: e.rating,
+        ...(e.season ? { season: e.season } : {}),
       });
-    else if (e.rating > had.rating) had.rating = e.rating;
+    else if (e.rating > had.rating || (e.rating === had.rating && (e.season ?? 0) > (had.season ?? 0))) {
+      // His best season in it; of equal ones, the latest (so the order the pools come in doesn't matter).
+      had.rating = e.rating;
+      if (e.season) had.season = e.season;
+    }
   }
   const teamOrder = (v: JerseyVariant) => {
     const i = byId.get(v.playerId)!.teams.findIndex((t) => isTeam(t, v.team));

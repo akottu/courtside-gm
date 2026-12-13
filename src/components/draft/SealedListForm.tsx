@@ -116,7 +116,13 @@ export default function SealedListForm({
               }`}
             >
               <span className="w-5 shrink-0 text-center font-mono text-xs font-bold text-neutral-600">{i + 1}</span>
-              <PlayerSilhouette teams={p.teams} number={jerseyNumber(p)} name={p.name} className="h-9 w-9" />
+              <PlayerSilhouette
+                teams={p.teams}
+                season={p.season}
+                number={jerseyNumber(p)}
+                name={p.name}
+                className="h-9 w-9"
+              />
               <span className="min-w-[9rem] flex-1">
                 <span className="block truncate text-sm font-bold text-white">{p.name}</span>
                 <span className="block truncate text-2xs text-neutral-500">{playerLine(p)}</span>

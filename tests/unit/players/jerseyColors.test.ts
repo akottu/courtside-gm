@@ -46,7 +46,12 @@ test("a team without a hand-picked look wears its main color, with its second co
 test("a second color that would vanish on the dark card (black) becomes inner piping, with white trim and number", () => {
   const { primary, secondary } = TEAM_COLORS.Blackhawks;
   assert.equal(secondary, "#000000");
-  assert.deepEqual(jerseyColors(["Blackhawks"]), { body: primary, trim: "#FFFFFF", number: "#FFFFFF", inner: secondary });
+  assert.deepEqual(jerseyColors(["Blackhawks"]), {
+    body: primary,
+    trim: "#FFFFFF",
+    number: "#FFFFFF",
+    inner: secondary,
+  });
 });
 
 test("a very dark main color is lifted off the card's near-black", () => {
