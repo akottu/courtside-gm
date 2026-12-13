@@ -702,13 +702,13 @@ export interface Header {
   plain?: boolean;
 }
 
-/** The Colors banners' families: the rings' color families, then the dark pair (a brown solid, a black fade). */
+/** The Colors banners' families: the rings' color families, then the dark pair (a black solid and fade). */
 export type BannerFamily = ColorFamily | "dark";
 
 /**
  * The Colors banners, built on the rings' colors (FAMILY_SHADES): each family's solid (its main shade), its fade
  * (into its dark shade) and its blend into the next family round the wheel (red into orange ... pink into red;
- * silver into black); then a brown solid and a black fade. Gradients start on the left, under the name, from the
+ * silver into black); then a black solid and a black fade. Gradients start on the left, under the name, from the
  * darker end where there is one. [id, family, label, css].
  */
 const WHEEL: readonly ColorFamily[] = ["red", "orange", "yellow", "green", "turquoise", "blue", "purple", "pink"];
@@ -729,7 +729,7 @@ export const COLOR_HEADERS: [string, BannerFamily, string, string][] = [
       ],
     ];
   }),
-  ["band-brown", "dark", "Brown", "#78350F"],
+  ["band-black", "dark", "Black", "#18181B"],
   ["band-black-fade", "dark", "Black Fade", "linear-gradient(120deg,#09090B,#3F3F46)"],
 ];
 
