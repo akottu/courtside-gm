@@ -195,3 +195,43 @@ export function drawnPieces(stops: Stops, n = PIECES): Stops[] {
     return out;
   });
 }
+
+/** How many still frames a fire's rising texture is drawn in (Flicker). */
+export const FIRE_FRAMES = 3;
+
+/**
+ * Each of a fire's `n` frames' turns: frame k shown for the k-th part of each turn, hidden the rest. A fire's
+ * texture redrawn as it rises costs a full redraw every frame; drawn once per frame and shown a frame at a time
+ * (Flicker), only opacity changes.
+ */
+export function fireFrames(n = FIRE_FRAMES): Cycle[] {
+  const on = "opacity:1";
+  const off = "opacity:0";
+  const e = 0.001;
+  return Array.from({ length: n }, (_, k): Cycle => {
+    const from = k / n;
+    const to = (k + 1) / n;
+    if (k === 0)
+      return [
+        [0, on],
+        [to - e, on],
+        [to, off],
+        [1, off],
+      ];
+    if (k === n - 1)
+      return [
+        [0, off],
+        [from - e, off],
+        [from, on],
+        [1, on],
+      ];
+    return [
+      [0, off],
+      [from - e, off],
+      [from, on],
+      [to - e, on],
+      [to, off],
+      [1, off],
+    ];
+  });
+}

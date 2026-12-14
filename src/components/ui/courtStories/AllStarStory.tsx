@@ -1,5 +1,18 @@
 import StoryStage from "./StoryStage";
-import { type Acts, ON, OFF, animations, rand, stays, timing, type Cycle, drawnPieces } from "./storyKit";
+import {
+  type Acts,
+  ON,
+  OFF,
+  animations,
+  rand,
+  stays,
+  timing,
+  type Cycle,
+  drawnPieces,
+  fireFrames,
+  FIRE_FRAMES,
+} from "./storyKit";
+import Flicker from "./Flicker";
 import Drawn from "./Drawn";
 import type { Stops } from "./storyKeyframes";
 
@@ -70,6 +83,8 @@ export default function AllStarStory({ acts }: { acts: Acts }) {
   const t = { ...base, reset: { from: mid - 0.06, to: mid + 0.06 } };
   const { track, loop, css } = animations(`as${acts}`, t);
   const intro = acts === 3;
+  // The jets' fire rising: its frames shown in turn, a turn every 0.6s.
+  const flames = fireFrames().map((frame, k) => loop(`flame${k}`, frame, 0.6));
 
   const lasers = track("lasers", stays(0.2, t, 0.4));
   const draw = drawnPieces([
@@ -164,12 +179,11 @@ export default function AllStarStory({ acts }: { acts: Acts }) {
               </g>
               {JETS.map(([x, y], k) => (
                 <g key={k} transform={`translate(${x} ${y})`}>
-                  <g
-                    style={{ ...jet(k), transformBox: "fill-box", transformOrigin: "50% 100%" }}
-                    filter="url(#as-fire)"
-                  >
-                    <path d="M0 0 C-5 0 -5 -14 0 -30 C5 -14 5 0 0 0Z" fill="url(#as-flame)" />
-                    <path d="M0 0 C-2.6 0 -2.6 -9 0 -19 C2.6 -9 2.6 0 0 0Z" fill="#FFF7D6" />
+                  <g style={{ ...jet(k), transformBox: "fill-box", transformOrigin: "50% 100%" }}>
+                    <Flicker filter="as-fire" frames={flames}>
+                      <path d="M0 0 C-5 0 -5 -14 0 -30 C5 -14 5 0 0 0Z" fill="url(#as-flame)" />
+                      <path d="M0 0 C-2.6 0 -2.6 -9 0 -19 C2.6 -9 2.6 0 0 0Z" fill="#FFF7D6" />
+                    </Flicker>
                   </g>
                   <rect x={-2.4} y={-1} width={4.8} height={2} rx={0.5} fill="#334155" />
                 </g>
@@ -232,18 +246,34 @@ function Defs() {
           <feMergeNode in="SourceGraphic" />
         </feMerge>
       </filter>
-      <filter id="as-fire" x="-100%" y="-30%" width="300%" height="140%" primitiveUnits="userSpaceOnUse">
-        <feTurbulence type="fractalNoise" baseFrequency="0.15 0.3" numOctaves="2" seed="5" result="n" />
-        <feOffset in="n" dy="0" result="m">
-          <animate attributeName="dy" from="0" to="-30" dur="0.6s" repeatCount="indefinite" />
-        </feOffset>
-        <feDisplacementMap in="SourceGraphic" in2="m" scale="4" xChannelSelector="R" yChannelSelector="G" result="d" />
-        <feGaussianBlur in="d" stdDeviation="1.6" result="b" />
-        <feMerge>
-          <feMergeNode in="b" />
-          <feMergeNode in="d" />
-        </feMerge>
-      </filter>
+      {/* Flame jets' fire, a frame of its rising texture each (Flicker). */}
+      {Array.from({ length: FIRE_FRAMES }, (_, k) => (
+        <filter
+          key={k}
+          id={`as-fire${k}`}
+          x="-100%"
+          y="-30%"
+          width="300%"
+          height="140%"
+          primitiveUnits="userSpaceOnUse"
+        >
+          <feTurbulence type="fractalNoise" baseFrequency="0.15 0.3" numOctaves="2" seed="5" result="n" />
+          <feOffset in="n" dy={(-30 * k) / FIRE_FRAMES} result="m" />
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="m"
+            scale="4"
+            xChannelSelector="R"
+            yChannelSelector="G"
+            result="d"
+          />
+          <feGaussianBlur in="d" stdDeviation="1.6" result="b" />
+          <feMerge>
+            <feMergeNode in="b" />
+            <feMergeNode in="d" />
+          </feMerge>
+        </filter>
+      ))}
       <filter id="as-fog" x="-20%" y="-50%" width="140%" height="200%">
         <feGaussianBlur stdDeviation="4" />
       </filter>
