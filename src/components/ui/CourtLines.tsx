@@ -154,6 +154,29 @@ function apronInk(band: string, trim: string, line: string): string {
   return light(band) ? "#0A0A0A" : W;
 }
 
+/** The city's name across the top of the apron; `glow` lights it up. */
+function ApronName({
+  text,
+  ink,
+  className = "",
+  glow,
+}: {
+  text: string;
+  ink: string;
+  className?: string;
+  glow?: boolean;
+}) {
+  return (
+    <span
+      className={`absolute inset-x-0 top-0 truncate text-center text-3xs font-black uppercase tracking-[0.3em] ${className}`}
+      style={{ color: ink, lineHeight: "14px", textShadow: glow ? `0 0 6px ${ink}, 0 0 12px ${ink}` : undefined }}
+      aria-hidden={glow}
+    >
+      {text}
+    </span>
+  );
+}
+
 /** Whether a "#RRGGBB" color is light enough that white on it won't read. */
 function light(hex: string): boolean {
   const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) || 0);
@@ -218,19 +241,10 @@ export default function CourtLines({
       style={{ background: apron?.pattern ? `${apron.pattern},${apron.color}` : apron?.color, borderRadius: "inherit" }}
       aria-hidden
     >
-      {apron && (
-        <span
-          className={`absolute inset-x-0 top-0 truncate text-center text-3xs font-black uppercase tracking-[0.3em] ${effects.has("cityGlow") ? "court-city-glow" : ""}`}
-          style={
-            {
-              color: apronInk(apron.color, court.trim, line),
-              lineHeight: "14px",
-              "--court-glow": apronInk(apron.color, court.trim, line),
-            } as CSSProperties
-          }
-        >
-          {apron.text}
-        </span>
+      {apron && <ApronName text={apron.text} ink={apronInk(apron.color, court.trim, line)} />}
+      {/* Tier II: a glowing copy of the name over it, faded in and out (drawn once, never repainted). */}
+      {apron && effects.has("cityGlow") && (
+        <ApronName text={apron.text} ink={apronInk(apron.color, court.trim, line)} className="court-city-glow" glow />
       )}
       <div
         className="absolute overflow-hidden"
