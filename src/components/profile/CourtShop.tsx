@@ -14,6 +14,7 @@ import {
   type LockerCategory,
 } from "@/domain/progression/lockerSlots";
 import { isKitKey } from "@/domain/progression/practiceKits";
+import PremiumSetNote from "./PremiumSetNote";
 
 /** The locker's courts in one category: the floor drawn behind your roster in games and on your profile. */
 export default function CourtShop({
@@ -53,6 +54,7 @@ export default function CourtShop({
               {PREMIUM_SECTIONS.court[g][0]}
             </h3>
           )}
+          {category === "premium" && PREMIUM_SECTIONS.court[g]?.[0] === "Sets" && <PremiumSetNote className="mt-1" />}
           <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
             {ids.map((id) => {
               const c = COURTS[id];

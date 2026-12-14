@@ -1,6 +1,6 @@
 /**
  * Action: a signed-in player buys a cosmetic (a ring, a name color or a jersey, or a premium ring or color,
- * court or header) or a tier II or III of any of them
+ * court or header; a premium set's piece buys all four of the set's pieces) or a tier II or III of any of them
  * with coins (POST /api/purchase, { kind: "cosmetic", id }). Runs against the
  * local Supabase stack: real sign-in, real database, the real route.
  */
@@ -91,12 +91,23 @@ describe("buying a cosmetic", { concurrency: true }, () => {
     assert.deepEqual(await wallet(player), { coins: 1000, cosmetics: [RING] });
   });
 
-  test("a premium ring is bought outright at tier I, then upgraded to II at its own price", async () => {
+  test("a premium set's ring buys the whole set at tier I for one price; its court at II upgrades all four", async () => {
     const [I, II] = COINS.PREMIUM_PRICES;
+    const set = ["color:dynasty", "ring:dynasty", "header:set-dynasty", "court:set-dynasty"];
     const player = await playerWith(I + II + 7);
     assert.equal((await buy({ kind: "cosmetic", id: "ring:dynasty" }, player)).status, 200);
-    assert.equal((await buy({ kind: "cosmetic", id: "ring:dynasty@2" }, player)).status, 200);
-    assert.deepEqual(await wallet(player), { coins: 7, cosmetics: ["ring:dynasty", "ring:dynasty@2"] });
+    assert.deepEqual(await wallet(player), { coins: II + 7, cosmetics: set });
+    assert.equal((await buy({ kind: "cosmetic", id: "court:set-dynasty@2" }, player)).status, 200);
+    assert.deepEqual(await wallet(player), { coins: 7, cosmetics: [...set, ...set.map((id) => `${id}@2`)] });
+  });
+
+  test("a player with one piece of a set (from before sets were sold whole) buying another gets the rest, once", async () => {
+    const player = await playerWith(COINS.PREMIUM_PRICES[0], ["color:GOLD"]);
+    assert.equal((await buy({ kind: "cosmetic", id: "header:set-gold" }, player)).status, 200);
+    assert.deepEqual(await wallet(player), {
+      coins: 0,
+      cosmetics: ["color:GOLD", "ring:championship", "header:set-gold", "court:set-gold"],
+    });
   });
 
   test("a court and a header are bought at their own prices", async () => {

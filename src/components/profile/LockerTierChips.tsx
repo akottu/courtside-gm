@@ -4,12 +4,11 @@ import {
   ownedTier,
   TIER_NAMES,
   tierItem,
-  tierPrice,
   slotTiers,
   type Tier,
   type UpperTier,
 } from "@/domain/progression/cosmeticTiers";
-import { slotTierPatch, tierBlurb, tierOnePrice, type WornItem } from "@/domain/progression/lockerSlots";
+import { cosmeticPrice, slotTierPatch, tierBlurb, tierOnePrice, type WornItem } from "@/domain/progression/lockerSlots";
 
 /** I to V: wear a tier you own, buy the next one up, the rest locked. */
 export default function LockerTierChips({
@@ -60,7 +59,7 @@ export default function LockerTierChips({
             </span>
           );
         }
-        const price = tierPrice(base, t);
+        const price = cosmeticPrice(tierItem(item.slot, item.key, t)) ?? 0;
         return (
           <button
             key={t}
