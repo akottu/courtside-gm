@@ -27,6 +27,7 @@ import { bestTeam, costOf, PERFECT_BUDGET, perfectScore, type PricedPlayer } fro
 import { viablePools } from "@/domain/players/randomPool";
 import { currentDay } from "@/domain/progression/missions";
 import { kFor, RATING_START } from "@/domain/pvp/rating";
+import { random, withSeed } from "@/domain/rng";
 import { errorOf, newSignedInPlayer, post, useLocalStack, type TestPlayer } from "../../helpers/localSupabase";
 
 const { admin } = useLocalStack();
@@ -45,14 +46,27 @@ interface Puzzle {
 }
 
 /**
- * Starting state: a day's puzzle from a random past date that has no rating
+ * The past dates the tests play, in a fixed (seeded) order: every run on a
+ * fresh database plays the same puzzles. Each call takes the next date, so
+ * tests running at once never share one; a date already played on this
+ * database (an earlier local run) is skipped.
+ */
+const PAST_DATES = withSeed("api-perfect-team-attempt", () =>
+  Array.from({ length: 2_000 }, () => {
+    const day = Date.UTC(1900, 0, 1) + Math.floor(random("date") * 45_000) * 86_400_000;
+    return new Date(day).toISOString().slice(0, 10);
+  }),
+);
+let nextDate = 0;
+
+/**
+ * Starting state: a day's puzzle from the next past date (PAST_DATES) that has no rating
  * row yet (nobody has played it), and that `fits` the test's starting state
  * (a few dates' cheapest five draw, or their five dearest fit the budget).
  */
 async function freshPuzzle(fits: (pz: Puzzle) => boolean = () => true): Promise<Puzzle> {
   for (let i = 0; i < 40; i++) {
-    const day = new Date(Date.UTC(1900, 0, 1) + Math.floor(Math.random() * 45_000) * 86_400_000);
-    const ref = parsePuzzleId(`d~${day.toISOString().slice(0, 10)}`, viablePools(), currentDay())!;
+    const ref = parsePuzzleId(`d~${PAST_DATES[nextDate++ % PAST_DATES.length]}`, viablePools(), currentDay())!;
     const { data, error } = await admin.from("puzzle_ratings").select("puzzle_id").eq("puzzle_id", ref.id);
     if (error) throw new Error(error.message);
     if (data.length > 0) continue;

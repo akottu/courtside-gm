@@ -15,7 +15,15 @@ import { gauss, skillAt } from "@/domain/cpu/cpuBrain";
 import { drawPool } from "@/domain/players/pools";
 import { CPU_START_RATINGS, expectedScore } from "@/domain/pvp/rating";
 import { withSeed } from "@/domain/rng";
-import { bestTeam, perfectScore, pricePool, type PricedPlayer } from "./perfectTeam";
+import {
+  bestTeam,
+  costOf,
+  PERFECT_BUDGET,
+  PERFECT_ROSTER,
+  perfectScore,
+  pricePool,
+  type PricedPlayer,
+} from "./perfectTeam";
 
 /** How many rated draws each pool has. */
 export const PUZZLES_PER_POOL = 200;
@@ -75,9 +83,24 @@ export function parsePuzzleId(id: string, pools: string[], today: string): Puzzl
   return { id, category: head, seed: `perfect-team-${head}-${n}`, daily: false };
 }
 
-/** The puzzle's players and prices. */
+/** How many draws a puzzle gets to find players with a five that fits the budget (one almost always does). */
+const PUZZLE_DRAWS = 20;
+
+/** Some five of these fit the budget: the five cheapest do. */
+const someFiveFits = (priced: PricedPlayer[]) =>
+  costOf([...priced].sort((a, b) => a.price - b.price).slice(0, PERFECT_ROSTER)) <= PERFECT_BUDGET;
+
+/**
+ * The puzzle's players and prices. A draw where no five fit the budget (several
+ * players sharing the top rating keep even the by-rank prices too dear) can't
+ * be solved, so the puzzle draws again under the same seed until one fits.
+ */
 export function puzzlePlayers(ref: PuzzleRef): PricedPlayer[] {
-  return withSeed(ref.seed, () => pricePool(drawPool(ref.category)));
+  return withSeed(ref.seed, () => {
+    let priced = pricePool(drawPool(ref.category));
+    for (let i = 1; i < PUZZLE_DRAWS && !someFiveFits(priced); i++) priced = pricePool(drawPool(ref.category));
+    return priced;
+  });
 }
 
 /** Win, draw or loss for a power against the best one. */
