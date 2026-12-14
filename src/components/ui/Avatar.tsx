@@ -203,6 +203,7 @@ function Picture({
           number={jerseyNumber(legend)}
           name={legend.name}
           className="h-full w-full"
+          disc
           foil={foil}
           sparkles={jerseySparkles(tier)}
         />
