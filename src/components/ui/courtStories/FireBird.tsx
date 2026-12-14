@@ -4,7 +4,8 @@ import type { Cycle } from "./storyKit";
 /**
  * A bird of fire in flight, side on, facing right, about 110 long around (0, 0): a slim body and head with a
  * crest, two wings of long flame feathers beating out of step (the far one darker), and a tail of long streamers,
- * every edge flickering. `wings` are its wingbeats (WINGBEAT, WINGBEAT_LATE as the story's little loops). Mirror it with a negative x scale to fly left. Its gradient and
+ * every edge ragged with flame (a still texture: the wings and the flight are what move, each wing beating
+ * outside its filter so the filter is drawn once). `wings` are its wingbeats (WINGBEAT, WINGBEAT_LATE as the story's little loops). Mirror it with a negative x scale to fly left. Its gradient and
  * filter ids are shared by every bird on the page.
  */
 
@@ -62,7 +63,7 @@ export default function FireBird({ wings }: { wings: { near: CSSProperties; far:
     ...wing,
   });
   return (
-    <g filter="url(#fb-flare)">
+    <g>
       <defs>
         <radialGradient
           id="fb-hot"
@@ -92,9 +93,7 @@ export default function FireBird({ wings }: { wings: { near: CSSProperties; far:
         </radialGradient>
         <filter id="fb-flare" x="-30%" y="-60%" width="160%" height="220%" primitiveUnits="userSpaceOnUse">
           <feTurbulence type="fractalNoise" baseFrequency="0.22 0.32" numOctaves="2" seed="5" result="n" />
-          <feOffset in="n" dx="0" result="m">
-            <animate attributeName="dx" from="0" to="-18" dur=".5s" repeatCount="indefinite" />
-          </feOffset>
+          <feOffset in="n" dx="0" result="m" />
           <feDisplacementMap
             in="SourceGraphic"
             in2="m"
@@ -113,28 +112,34 @@ export default function FireBird({ wings }: { wings: { near: CSSProperties; far:
       </defs>
       {/* The far wing, a beat behind. */}
       <g style={beat(wings.far)}>
-        {WING.map(([a, l, w], i) => (
-          <path key={i} d={feather(2, -2.5, a - 6, l * 0.85, w * 0.85)} fill="url(#fb-far)" />
-        ))}
+        <g filter="url(#fb-flare)">
+          {WING.map(([a, l, w], i) => (
+            <path key={i} d={feather(2, -2.5, a - 6, l * 0.85, w * 0.85)} fill="url(#fb-far)" />
+          ))}
+        </g>
       </g>
-      {/* The tail. */}
-      {TAIL.map(([a, l, w], i) => (
-        <path key={i} d={feather(-10, 0.5, a, l, w)} fill="url(#fb-hot)" />
-      ))}
-      {/* Body, neck and head, with a crest. */}
-      <path
-        d="M-12 1 C-8 -4 6 -6 14 -4 C18 -3 20 -6 22 -7 C25 -8 27 -6 26 -4 C25 -2 21 -1 18 1 C10 4 -4 5 -12 1 Z"
-        fill="url(#fb-hot)"
-      />
-      <path d={feather(22.5, -7, 150, 9, 1.4)} fill="#FFE08A" />
-      <path d={feather(23, -7.4, 138, 7, 1.2)} fill="#FFD23F" />
-      <path d="M26 -5.6 L30 -4.4 L25.8 -3.6 Z" fill="#FF8A1F" />
-      <circle cx={23.6} cy={-5.6} r={0.6} fill="#7C2D12" />
+      <g filter="url(#fb-flare)">
+        {/* The tail. */}
+        {TAIL.map(([a, l, w], i) => (
+          <path key={i} d={feather(-10, 0.5, a, l, w)} fill="url(#fb-hot)" />
+        ))}
+        {/* Body, neck and head, with a crest. */}
+        <path
+          d="M-12 1 C-8 -4 6 -6 14 -4 C18 -3 20 -6 22 -7 C25 -8 27 -6 26 -4 C25 -2 21 -1 18 1 C10 4 -4 5 -12 1 Z"
+          fill="url(#fb-hot)"
+        />
+        <path d={feather(22.5, -7, 150, 9, 1.4)} fill="#FFE08A" />
+        <path d={feather(23, -7.4, 138, 7, 1.2)} fill="#FFD23F" />
+        <path d="M26 -5.6 L30 -4.4 L25.8 -3.6 Z" fill="#FF8A1F" />
+        <circle cx={23.6} cy={-5.6} r={0.6} fill="#7C2D12" />
+      </g>
       {/* The near wing. */}
       <g style={beat(wings.near)}>
-        {WING.map(([a, l, w], i) => (
-          <path key={i} d={feather(4, -1.5, a, l, w)} fill="url(#fb-hot)" />
-        ))}
+        <g filter="url(#fb-flare)">
+          {WING.map(([a, l, w], i) => (
+            <path key={i} d={feather(4, -1.5, a, l, w)} fill="url(#fb-hot)" />
+          ))}
+        </g>
       </g>
     </g>
   );

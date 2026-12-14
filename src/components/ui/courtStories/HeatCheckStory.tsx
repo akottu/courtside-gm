@@ -1,5 +1,6 @@
 import { keyframes, type Stops } from "./storyKeyframes";
-import { littleLoops, drawnPieces, PIECES, type Cycle } from "./storyKit";
+import { littleLoops, drawnPieces, PIECES, fireFrames, FIRE_FRAMES, type Cycle } from "./storyKit";
+import Flicker from "./Flicker";
 import Drawn from "./Drawn";
 import FireBird, { WINGBEAT, WINGBEAT_LATE } from "./FireBird";
 
@@ -157,6 +158,8 @@ export default function HeatCheckStory({ acts }: { acts: Acts }) {
     near: loop("beat", WINGBEAT, 0.3, "ease-in-out"),
     far: loop("beat-late", WINGBEAT_LATE, 0.3, "ease-in-out"),
   };
+  // The fire rising: its frames shown in turn, a turn every 0.9s.
+  const flames = fireFrames().map((frame, k) => loop(`flame${k}`, frame, 0.9));
   BLAZES.forEach((_, i) => coal(i));
   const css = [
     keyframes(`${id}-bird`, s.loop, s.bird),
@@ -252,16 +255,18 @@ export default function HeatCheckStory({ acts }: { acts: Acts }) {
             ))}
           </g>
 
-          {/* The fire itself. */}
-          <g filter="url(#hc-fire)" style={{ mixBlendMode: "screen" }}>
-            {BLAZES.map(([x, y, k], i) => (
-              <g key={i} style={{ animation: run(`blaze${i}`, "ease-in-out"), opacity: 0, ...fillBox }}>
-                <ellipse cx={x} cy={y} rx={9 * k} ry={3 * k} fill="url(#hc-glow)" />
-                {TONGUES.map(([dx, dy, h, w], j) => (
-                  <path key={j} d={flame(x + dx * k, y + dy * k, h * k, w * k)} fill="url(#hc-flame)" />
-                ))}
-              </g>
-            ))}
+          {/* The fire itself, its torn texture rising a frame at a time (Flicker); the blazes grow and die in it. */}
+          <g style={{ mixBlendMode: "screen" }}>
+            <Flicker filter="hc-fire" frames={flames}>
+              {BLAZES.map(([x, y, k], i) => (
+                <g key={i} style={{ animation: run(`blaze${i}`, "ease-in-out"), opacity: 0, ...fillBox }}>
+                  <ellipse cx={x} cy={y} rx={9 * k} ry={3 * k} fill="url(#hc-glow)" />
+                  {TONGUES.map(([dx, dy, h, w], j) => (
+                    <path key={j} d={flame(x + dx * k, y + dy * k, h * k, w * k)} fill="url(#hc-flame)" />
+                  ))}
+                </g>
+              ))}
+            </Flicker>
           </g>
         </>
       )}
@@ -338,19 +343,27 @@ function flame(x: number, y: number, h: number, w: number): string {
 function StoryDefs() {
   return (
     <defs>
-      <filter id="hc-fire" x="-50%" y="-80%" width="200%" height="260%" primitiveUnits="userSpaceOnUse">
-        <feTurbulence type="fractalNoise" baseFrequency="0.09 0.18" numOctaves="3" seed="3" result="n" />
-        <feOffset in="n" dy="0" result="m">
-          <animate attributeName="dy" from="0" to="-30" dur="0.9s" repeatCount="indefinite" />
-        </feOffset>
-        <feDisplacementMap in="SourceGraphic" in2="m" scale="7" xChannelSelector="R" yChannelSelector="G" result="d" />
-        <feGaussianBlur in="d" stdDeviation="0.35" result="b" />
-        <feGaussianBlur in="d" stdDeviation="2.2" result="glow" />
-        <feMerge>
-          <feMergeNode in="glow" />
-          <feMergeNode in="b" />
-        </feMerge>
-      </filter>
+      {/* The fire, a frame of its rising texture each (Flicker). */}
+      {Array.from({ length: FIRE_FRAMES }, (_, k) => (
+        <filter key={k} id={`hc-fire${k}`} x="-50%" y="-80%" width="200%" height="260%" primitiveUnits="userSpaceOnUse">
+          <feTurbulence type="fractalNoise" baseFrequency="0.09 0.18" numOctaves="2" seed="3" result="n" />
+          <feOffset in="n" dy={(-30 * k) / FIRE_FRAMES} result="m" />
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="m"
+            scale="7"
+            xChannelSelector="R"
+            yChannelSelector="G"
+            result="d"
+          />
+          <feGaussianBlur in="d" stdDeviation="0.35" result="b" />
+          <feGaussianBlur in="d" stdDeviation="2.2" result="glow" />
+          <feMerge>
+            <feMergeNode in="glow" />
+            <feMergeNode in="b" />
+          </feMerge>
+        </filter>
+      ))}
       <filter id="hc-ragged" x="-20%" y="-20%" width="140%" height="140%" primitiveUnits="userSpaceOnUse">
         <feTurbulence type="fractalNoise" baseFrequency="0.12" numOctaves="2" seed="7" result="n" />
         <feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G" />

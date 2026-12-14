@@ -1,9 +1,9 @@
 // A court story's little loops folded into the story's own loop (littleLoops), and lines drawn on piece by piece
-// (drawnPieces): src/components/ui/courtStories/storyKit.ts. Both exist so a story's animations never start over
+// (drawnPieces) and fire shown a frame at a time (fireFrames): src/components/ui/courtStories/storyKit.ts. Both exist so a story's animations never start over
 // out of step (which kept the browser's main thread busy); these check the keyframes they write.
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { drawnPieces, littleLoops, type Cycle } from "@/components/ui/courtStories/storyKit";
+import { drawnPieces, fireFrames, littleLoops, type Cycle } from "@/components/ui/courtStories/storyKit";
 
 const BOB: Cycle = [
   [0, "transform:translateY(0)"],
@@ -58,6 +58,24 @@ test("a line drawn on over 1s in 4 pieces shows each piece once the line reaches
     shownAt.map((s) => Number(s.toFixed(3))),
     [1.125, 1.375, 1.625, 1.875],
   );
+});
+
+test("a fire's three frames take turns: at any moment exactly one is shown, each for a third of the turn", () => {
+  const frames = fireFrames(3);
+  const opacityAt = (cycle: Cycle, f: number): number => {
+    // Stops jump (no easing between a stop and one a hair later), so the last stop at or before f decides.
+    const stop = [...cycle].reverse().find(([at]) => at <= f + 1e-9)!;
+    return stop[1] === "opacity:1" ? 1 : 0;
+  };
+  for (const f of [0.05, 0.2, 0.4, 0.6, 0.7, 0.95]) {
+    const shown = frames.map((c) => opacityAt(c, f));
+    assert.equal(
+      shown.reduce((a, b) => a + b, 0),
+      1,
+      `at ${f}`,
+    );
+    assert.equal(shown.indexOf(1), Math.floor(f * 3), `at ${f}`);
+  }
 });
 
 // ── Sad ──────────────────────────────────────────────────────────────

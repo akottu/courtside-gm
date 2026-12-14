@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import StoryStage from "./StoryStage";
-import { type Acts, ON, OFF, animations, rand, timing, type Cycle } from "./storyKit";
+import { type Acts, ON, OFF, animations, rand, timing, type Cycle, fireFrames, FIRE_FRAMES } from "./storyKit";
+import Flicker from "./Flicker";
 
 /** A bubble in the molten gold swelling and bursting, eased out by hand. */
 const BUBBLE: Cycle = [
@@ -48,6 +49,8 @@ export default function RingSeasonStory({ acts }: { acts: Acts }) {
   const mid = base.pass + 0.95;
   const t = { ...base, reset: { from: mid - 0.06, to: mid + 0.06 } };
   const { track, loop, css } = animations(`rs${acts}`, t);
+  // The molten gold moving: its frames shown in turn, a turn every 0.8s.
+  const melt = fireFrames().map((frame, k) => loop(`melt${k}`, frame, 0.8));
   const gems = acts === 3;
 
   const stream = track(
@@ -142,12 +145,16 @@ export default function RingSeasonStory({ acts }: { acts: Acts }) {
       {acts >= 2 && (
         <>
           {/* The pour, from up out of the frame. */}
-          <g style={{ ...stream, transformBox: "fill-box", transformOrigin: "50% 0" }} filter="url(#rs-molten)">
-            <rect x={AT[0] - 1.8} y={-6} width={3.6} height={AT[1] + 6} fill="url(#rs-stream)" />
+          <g style={{ ...stream, transformBox: "fill-box", transformOrigin: "50% 0" }}>
+            <Flicker filter="rs-molten" frames={melt}>
+              <rect x={AT[0] - 1.8} y={-6} width={3.6} height={AT[1] + 6} fill="url(#rs-stream)" />
+            </Flicker>
           </g>
           <g transform={`translate(${AT[0]} ${AT[1]})`}>
             <g style={pool}>
-              <ellipse rx={17} ry={8} fill="url(#rs-pool)" filter="url(#rs-molten)" />
+              <Flicker filter="rs-molten" frames={melt}>
+                <ellipse rx={17} ry={8} fill="url(#rs-pool)" />
+              </Flicker>
               {Array.from({ length: 6 }, (_, i) => (
                 <circle
                   key={i}
@@ -207,10 +214,12 @@ export default function RingSeasonStory({ acts }: { acts: Acts }) {
                 )}
               </g>
             </g>
-            <g style={molten} filter="url(#rs-molten)">
-              <g transform="scale(1 .45)">
-                <circle r={10} fill="none" stroke="url(#rs-stream)" strokeWidth={4.4} />
-              </g>
+            <g style={molten}>
+              <Flicker filter="rs-molten" frames={melt}>
+                <g transform="scale(1 .45)">
+                  <circle r={10} fill="none" stroke="url(#rs-stream)" strokeWidth={4.4} />
+                </g>
+              </Flicker>
             </g>
             <g style={steam} filter="url(#rs-blur)">
               {[-7, 0, 7].map((x) => (
@@ -295,25 +304,34 @@ function Defs() {
         <stop offset=".8" stopColor="#F97316" />
         <stop offset="1" stopColor="#B91C1C" stopOpacity=".3" />
       </radialGradient>
-      <filter id="rs-molten" x="-40%" y="-40%" width="180%" height="180%" primitiveUnits="userSpaceOnUse">
-        <feTurbulence type="fractalNoise" baseFrequency="0.25" numOctaves="2" seed="9" result="n" />
-        <feOffset in="n" dy="0" result="m">
-          <animate attributeName="dy" from="0" to="20" dur="0.8s" repeatCount="indefinite" />
-        </feOffset>
-        <feDisplacementMap
-          in="SourceGraphic"
-          in2="m"
-          scale="1.6"
-          xChannelSelector="R"
-          yChannelSelector="G"
-          result="d"
-        />
-        <feGaussianBlur in="d" stdDeviation="1.4" result="g" />
-        <feMerge>
-          <feMergeNode in="g" />
-          <feMergeNode in="d" />
-        </feMerge>
-      </filter>
+      {/* Molten gold, a frame of its moving texture each (Flicker). */}
+      {Array.from({ length: FIRE_FRAMES }, (_, k) => (
+        <filter
+          key={k}
+          id={`rs-molten${k}`}
+          x="-40%"
+          y="-40%"
+          width="180%"
+          height="180%"
+          primitiveUnits="userSpaceOnUse"
+        >
+          <feTurbulence type="fractalNoise" baseFrequency="0.25" numOctaves="2" seed="9" result="n" />
+          <feOffset in="n" dy={(20 * k) / FIRE_FRAMES} result="m" />
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="m"
+            scale="1.6"
+            xChannelSelector="R"
+            yChannelSelector="G"
+            result="d"
+          />
+          <feGaussianBlur in="d" stdDeviation="1.4" result="g" />
+          <feMerge>
+            <feMergeNode in="g" />
+            <feMergeNode in="d" />
+          </feMerge>
+        </filter>
+      ))}
       <filter id="rs-blur" x="-50%" y="-50%" width="200%" height="200%">
         <feGaussianBlur stdDeviation="1.6" />
       </filter>
