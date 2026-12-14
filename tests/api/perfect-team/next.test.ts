@@ -28,6 +28,7 @@ import {
 } from "@/domain/modes/perfectPuzzles";
 import { viablePools } from "@/domain/players/randomPool";
 import { currentDay } from "@/domain/progression/missions";
+import { random, withSeed } from "@/domain/rng";
 import { errorOf, newSignedInPlayer, post, useLocalStack, type TestPlayer } from "../../helpers/localSupabase";
 
 const { admin } = useLocalStack();
@@ -52,11 +53,24 @@ async function hasRow(id: string): Promise<boolean> {
   return data.length > 0;
 }
 
-/** A random pool puzzle nobody has been offered on this database yet, and the start rating it will get. */
+/**
+ * The pool puzzles the tests use, in a fixed (seeded) order: every run on a
+ * fresh database uses the same ones. Each call takes the next, so tests
+ * running at once never share one; one already offered on this database (an
+ * earlier local run) is skipped.
+ */
+const POOL_PUZZLES = withSeed("api-perfect-team-next", () =>
+  Array.from({ length: 2_000 }, () => ({
+    pool: Math.floor(random("pool") * POOLS.length),
+    n: 1 + Math.floor(random("n") * PUZZLES_PER_POOL),
+  })),
+);
+let nextPuzzle = 0;
+
+/** The next pool puzzle nobody has been offered on this database yet, and the start rating it will get. */
 async function freshPoolPuzzle(): Promise<Fresh> {
   for (let i = 0; i < 20; i++) {
-    const pool = Math.floor(Math.random() * POOLS.length);
-    const n = 1 + Math.floor(Math.random() * PUZZLES_PER_POOL);
+    const { pool, n } = POOL_PUZZLES[nextPuzzle++ % POOL_PUZZLES.length];
     const ref = parsePuzzleId(poolPuzzleId(POOLS[pool], n), POOLS, currentDay())!;
     if (await hasRow(ref.id)) continue;
     return { ref, pool, n, start: puzzleStartRating(puzzlePlayers(ref), ref.category, ref.id) };

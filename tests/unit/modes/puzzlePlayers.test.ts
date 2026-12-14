@@ -1,10 +1,11 @@
 // A puzzle's players and prices (puzzlePlayers, src/domain/modes/perfectPuzzles.ts):
 // the pool drawn and priced under the puzzle's seed, the same for everyone.
-// Sad path / invalid input: n/a, the ref comes from parsePuzzleId (tested there).
+// Sad path: a draw where no five fit the budget is drawn again under the same seed.
+// Invalid input: n/a, the ref comes from parsePuzzleId (tested there).
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { parsePuzzleId, puzzlePlayers } from "@/domain/modes/perfectPuzzles";
-import { pricePool } from "@/domain/modes/perfectTeam";
+import { costOf, PERFECT_BUDGET, pricePool, type PricedPlayer } from "@/domain/modes/perfectTeam";
 import { drawPool } from "@/domain/players/pools";
 import { withSeed } from "@/domain/rng";
 import { POOLS, TODAY } from "../../helpers/perfectPuzzles";
@@ -30,3 +31,18 @@ test("today's puzzle deals the day's Perfect Team draw", () => {
   const day = withSeed(`perfect-team-${TODAY}`, () => pricePool(drawPool(ref.category)));
   assert.deepEqual(line(puzzlePlayers(ref)), line(day));
 });
+
+// ── Sad ──────────────────────────────────────────────────────────────
+
+const cheapestFive = (p: PricedPlayer[]) => costOf([...p].sort((a, b) => a.price - b.price).slice(0, 5));
+
+for (const id of ["goat-debate~12", "d~2026-01-12"])
+  test(`${id}, whose first draw has no five within the budget, draws again and deals one that fits, the same every time`, () => {
+    const ref = parsePuzzleId(id, POOLS, TODAY)!;
+    const first = withSeed(ref.seed, () => pricePool(drawPool(ref.category)));
+    assert.ok(cheapestFive(first) > PERFECT_BUDGET, `the first draw's five cheapest cost $${cheapestFive(first)}`);
+    const dealt = puzzlePlayers(ref);
+    assert.ok(cheapestFive(dealt) <= PERFECT_BUDGET, `the dealt five cheapest cost $${cheapestFive(dealt)}`);
+    assert.equal(dealt.length, first.length);
+    assert.deepEqual(line(puzzlePlayers(ref)), line(dealt));
+  });
