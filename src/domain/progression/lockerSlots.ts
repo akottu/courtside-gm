@@ -12,12 +12,15 @@ import {
   isPremiumItem,
   PREMIUM_SECTIONS,
   BANNER_SCENES,
+  premiumSetOf,
+  setPieces,
 } from "./premiumCosmetics";
 import {
   BANNER_BLURBS,
   parseTierItem,
   SLOTS,
   TIER_BLURBS,
+  tierItem,
   tierPrice,
   type Slot,
   type Tier,
@@ -92,6 +95,17 @@ export function cosmeticPrice(id: string): number | null {
   if (base === null) return null;
   // Premium items have their own ladder (10,000 up to 100,000).
   return isPremiumItem(item.slot, item.key) ? COINS.PREMIUM_PRICES[item.tier - 1] : tierPrice(base, item.tier);
+}
+
+/**
+ * What one purchase of a cosmetic gives. A Premium set's piece (its name color, ring, banner or court) at any tier
+ * gives all four of the set's pieces at that tier, for that one price; anything else is just itself.
+ */
+export function purchasePieces(id: string): string[] {
+  const item = parseTierItem(id);
+  const set = item && premiumSetOf(item.slot, item.key);
+  if (!item || !set) return [id];
+  return setPieces(set).map(([slot, key]) => tierItem(slot, key, item.tier));
 }
 
 export interface WornItem {

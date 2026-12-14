@@ -816,7 +816,8 @@ export const BANNER_SCENES: Record<string, [string, string, string, string]> = {
 
 /**
  * The Premium sets: sixteen looks, each a name color, a ring, a banner and a court of the same name, all four
- * unlocked by one achievement (src/domain/progression/achievements PREMIUM_UNLOCKS) and each bought on its own.
+ * unlocked by one achievement (src/domain/progression/achievements PREMIUM_UNLOCKS) and bought together: buying any
+ * one of them, at any tier, gets all four at that tier (src/domain/progression/lockerSlots purchasePieces).
  * Easiest to earn first, and so plainest first. `colors` are the look's own, brightest first.
  */
 export interface PremiumSet {
@@ -1096,6 +1097,21 @@ export const PREMIUM_ITEMS: Record<Exclude<Slot, "jersey">, readonly string[]> =
   court: [...STORY_COURTS, ...PREMIUM_SETS.map(setItem)],
   header: [...SCENE_BANNERS, ...PREMIUM_SETS.map(setItem)],
 };
+
+/** A set's four pieces, as [slot, key]: its name color, ring, banner and court. */
+export const setPieces = (set: PremiumSet): [Slot, string][] => [
+  ["color", set.color],
+  ["ring", set.ring],
+  ["header", setItem(set)],
+  ["court", setItem(set)],
+];
+
+const SET_OF_PIECE = new Map(
+  PREMIUM_SETS.flatMap((set) => setPieces(set).map(([slot, key]) => [`${slot}:${key}`, set])),
+);
+
+/** The Premium set this item is a piece of (null for a story court, a scene banner or anything else). */
+export const premiumSetOf = (slot: Slot, key: string): PremiumSet | null => SET_OF_PIECE.get(`${slot}:${key}`) ?? null;
 
 /** How the Premium tab groups a slot's items: courts and banners show their stories or scenes, then the sets. */
 export const PREMIUM_SECTIONS: Record<Exclude<Slot, "jersey">, [title: string | null, ids: readonly string[]][]> = {

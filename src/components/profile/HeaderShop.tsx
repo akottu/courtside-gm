@@ -8,6 +8,7 @@ import { HEADERS, PREMIUM_SECTIONS } from "@/domain/progression/premiumCosmetics
 import { premiumUnlock } from "@/domain/progression/achievements";
 import { lockerItems, tierOnePrice, unlockHint, type LockerCategory } from "@/domain/progression/lockerSlots";
 import { isKitKey } from "@/domain/progression/practiceKits";
+import PremiumSetNote from "./PremiumSetNote";
 
 /** The locker's banners in one category: the banner across the top of your profile. */
 export default function HeaderShop({
@@ -48,6 +49,7 @@ export default function HeaderShop({
               {PREMIUM_SECTIONS.header[g][0]}
             </h3>
           )}
+          {category === "premium" && PREMIUM_SECTIONS.header[g]?.[0] === "Sets" && <PremiumSetNote className="mt-1" />}
           <div className="mt-2 flex flex-col gap-2">
             {ids.map((id) => {
               const h = HEADERS[id];
