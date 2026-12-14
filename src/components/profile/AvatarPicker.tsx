@@ -2,22 +2,30 @@
 
 import { postAsUser } from "@/data/getAccessToken";
 import Icon from "@/components/ui/Icon";
-import { useMemo, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 import Avatar from "@/components/ui/Avatar";
 import PlayerSilhouette from "@/components/ui/PlayerSilhouette";
 import { ACHIEVEMENTS } from "@/domain/progression/achievements";
 import { useAchievements } from "@/hooks/AchievementsContext";
 import { useAuth } from "@/hooks/AuthContext";
 import { useCoins } from "@/hooks/useCoins";
-import { buildStyle, nameStyle, NAME_COLORS, RINGS, type ProfileStyle } from "@/domain/progression/cosmetics";
+import {
+  buildStyle,
+  FAMILY_OF,
+  nameStyle,
+  NAME_COLORS,
+  RINGS,
+  type ProfileStyle,
+} from "@/domain/progression/cosmetics";
 import { JERSEY_MIN_RATING } from "@/domain/players/jerseyCatalog";
 import {
   CATEGORY_LABELS,
   emptyHooks,
-  isGradientItem,
   itemCategory,
   jerseyGroup,
+  lockerItems,
   SLOT_CATEGORIES,
+  tierOnePrice,
   wornItems,
   type JerseyGroup,
   type LockerCategory,
@@ -31,9 +39,10 @@ import { COINS } from "@/domain/progression/coins";
 import { supabase } from "@/data/supabase";
 import { jerseyNumber } from "@/domain/types";
 import TileOverlay from "./TileOverlay";
-import { PREMIUM_SETS, tierCost } from "@/domain/progression/premiumCosmetics";
 import CourtShop from "./CourtShop";
 import HeaderShop from "./HeaderShop";
+import KitShop from "./KitShop";
+import { kitToWear } from "@/domain/progression/teamKits";
 import LockerSlots from "./LockerSlots";
 import { bestTier } from "@/domain/progression/cosmeticTiers";
 
@@ -80,11 +89,11 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
   const unlockerOf = useMemo(() => {
     const m = new Map<string, { name: string; description: string }>();
     for (const a of ACHIEVEMENTS)
-      if (a.reward)
-        m.set(`${a.reward.kind}:${a.reward.kind === "jersey" ? a.reward.playerId : a.reward.id}`, {
-          name: a.name,
-          description: a.description,
-        });
+      for (const r of a.rewards ?? []) {
+        const info = { name: a.name, description: a.description };
+        if (r.kind === "jersey") m.set(`jersey:${r.playerId}`, info);
+        else m.set(`${r.kind}:${r.id}`, info);
+      }
     return m;
   }, []);
 
@@ -170,22 +179,16 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
       selected ? "border-brand-500 bg-brand-500/10" : "border-neutral-800 bg-neutral-900/60 hover:border-neutral-600"
     } ${state === "owned" ? "" : "[&>:not(.tile-lock)]:opacity-40"}`;
   const preview = (patch: Partial<ProfileStyle>) => buildStyle({ ...style, ...patch });
-  // Colors: the solids, then the gradients on rows of their own.
-  const inCategory = <T,>(slot: "color" | "ring", table: Record<string, T>) => {
-    // The Premium sets: plain tiles like the rest, at tier I's price (their upgrades are the tier chips above).
-    if (category === "premium")
-      return [
-        Object.entries(PREMIUM_SETS).map(
-          ([id, set]) => [id, { label: set.label, cost: tierCost(1) } as unknown as T] as const,
-        ),
-      ];
-    const items = Object.entries(table).filter(([id]) => itemCategory(slot, id) === category);
-    return category === "colors"
-      ? [items.filter(([id]) => !isGradientItem(slot, id)), items.filter(([id]) => isGradientItem(slot, id))]
-      : [items];
-  };
-  const colorGroups = inCategory("color", NAME_COLORS);
-  const ringGroups = inCategory("ring", RINGS);
+  // Each category's items as the locker shows them (Colors: the solids, then the gradients on rows of their own).
+  const labelOf = (table: Record<string, { label: string }>, id: string) => table[id]?.label ?? id;
+  // Name colors come two to a family (its solid, then its gradient), so the families run on together: two to a row.
+  const colorGroups =
+    tab !== "color"
+      ? []
+      : category === "colors"
+        ? [lockerItems("color", category).flat()]
+        : lockerItems("color", category);
+  const ringGroups = tab === "ring" ? lockerItems("ring", category) : [];
   const titles = ACHIEVEMENTS.filter((a) => unlocked?.has(a.id));
 
   return (
@@ -272,7 +275,7 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
                   key={k.id}
                   className={tile(style.avatar === avatar)}
                   disabled={saving}
-                  onClick={() => void wear({ avatar, avatarTier: undefined })}
+                  onClick={() => void wear({ avatar, avatarTier: undefined, uniform: undefined })}
                 >
                   <PracticePinny kit={k} className="h-12 w-12" />
                   <span className="w-full truncate text-center text-3xs text-neutral-400">{k.label}</span>
@@ -282,6 +285,17 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
             <Hooks count={emptyHooks("jersey", KITS.length)} />
           </div>
         </>
+      )}
+      {tab === "jersey" && current && (
+        <KitShop
+          player={current}
+          style={style}
+          owned={purchasedCosmetics}
+          coins={coins}
+          busy={saving || buying}
+          onBuy={(item, patch) => void buyAndWear(item, patch)}
+          onWear={(patch) => void wear(patch)}
+        />
       )}
       {tab === "jersey" && category !== "default" && (
         <>
@@ -318,12 +332,21 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
                   disabled={saving || buying || (state === "earned" && !canBuy)}
                   onClick={() => {
                     const avatar = jerseyAvatarValue(p);
+                    // The kit worn carries over to another jersey of a team whose kit he owns.
+                    const uniform = kitToWear(p.teams[0] ?? "", style.uniform, purchasedCosmetics);
                     if (state === "locked") reveal(item);
-                    else if (owned) void wear({ avatar, avatarTier: bestTier("jersey", key, purchasedCosmetics) });
-                    else if (canBuy) void buyAndWear(item, { avatar, avatarTier: undefined });
+                    else if (owned)
+                      void wear({ avatar, avatarTier: bestTier("jersey", key, purchasedCosmetics), uniform });
+                    else if (canBuy) void buyAndWear(item, { avatar, avatarTier: undefined, uniform });
                   }}
                 >
-                  <PlayerSilhouette teams={p.teams} number={jerseyNumber(p)} name={p.name} className="h-12 w-12" />
+                  <PlayerSilhouette
+                    teams={p.teams}
+                    season={p.season}
+                    number={jerseyNumber(p)}
+                    name={p.name}
+                    className="h-12 w-12"
+                  />
                   <span className="w-full truncate text-center text-3xs text-neutral-400">
                     {p.name.split(" ").slice(-1)[0]}
                   </span>
@@ -350,12 +373,14 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
       {tab === "color" &&
         colorGroups.map((group, g) => (
           <div key={g} className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
-            {group.map(([id, c]) => {
+            {group.map((id) => {
               const free = isKitKey(id);
-              const achievementEarned = free || category === "premium" || rewards.colors.has(id);
+              const price = tierOnePrice("color", id) ?? 0;
               const purchased = free || isPurchased(`color:${id}`);
+              // Only Premium is earned first (anything bought before that rule stays theirs).
+              const achievementEarned = purchased || category !== "premium" || rewards.colors.has(id);
               const owned = achievementEarned && purchased;
-              const canBuy = achievementEarned && !purchased && coins >= c.cost;
+              const canBuy = achievementEarned && !purchased && coins >= price;
               const state = stateOf(achievementEarned, purchased);
               const tip = tipFor(`color:${id}`, owned);
               return (
@@ -373,11 +398,11 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
                   <span className="max-w-full truncate text-sm font-bold" style={nameStyle(id)}>
                     {displayName}
                   </span>
-                  <span className="text-3xs text-neutral-500">{c.label}</span>
+                  <span className="text-3xs text-neutral-500">{labelOf(NAME_COLORS, id)}</span>
                   {state !== "owned" && (
                     <TileOverlay
                       state={state}
-                      price={c.cost}
+                      price={price}
                       affordable={canBuy}
                       hint={hintFor(`color:${id}`)}
                       revealed={revealed === `color:${id}`}
@@ -391,50 +416,59 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
         ))}
       {tab === "ring" &&
         ringGroups.map((group, g) => (
-          <div key={g} className="mt-3 grid grid-cols-4 gap-2 sm:grid-cols-8">
-            {group.map(([id, r]) => {
-              const free = isKitKey(id);
-              const achievementEarned = free || category === "premium" || rewards.rings.has(id);
-              const purchased = free || isPurchased(`ring:${id}`);
-              const owned = achievementEarned && purchased;
-              const canBuy = achievementEarned && !purchased && coins >= r.cost;
-              const state = stateOf(achievementEarned, purchased);
-              const tip = tipFor(`ring:${id}`, owned);
-              return (
-                <button
-                  key={id}
-                  title={tip}
-                  className={tile(style.ring === id, state)}
-                  disabled={saving || buying || (state === "earned" && !canBuy)}
-                  onClick={() => {
-                    if (state === "locked") reveal(`ring:${id}`);
-                    else if (owned) void wear({ ring: id, ringTier: bestTier("ring", id, purchasedCosmetics) });
-                    else if (canBuy) void buyAndWear(`ring:${id}`, { ring: id, ringTier: undefined });
-                  }}
-                >
-                  <Avatar name={displayName} url={preview({ ring: id, ringTier: undefined })} size={44} />
-                  <span className="w-full truncate text-center text-3xs text-neutral-500">{r.label}</span>
-                  {state !== "owned" && (
-                    <TileOverlay
-                      state={state}
-                      price={r.cost}
-                      affordable={canBuy}
-                      hint={hintFor(`ring:${id}`)}
-                      revealed={revealed === `ring:${id}`}
-                      small
-                    />
-                  )}
-                </button>
-              );
-            })}
-            <Hooks count={emptyHooks("ring", group.length)} />
-          </div>
+          <Fragment key={g}>
+            {category === "colors" && FAMILY_OF.ring[group[0]] && (
+              <p className="-mb-1 mt-4 text-3xs font-semibold uppercase tracking-widest text-neutral-500">
+                {FAMILY_OF.ring[group[0]]}
+              </p>
+            )}
+            <div className="mt-3 grid grid-cols-4 gap-2 sm:grid-cols-8">
+              {group.map((id) => {
+                const free = isKitKey(id);
+                const price = tierOnePrice("ring", id) ?? 0;
+                const purchased = free || isPurchased(`ring:${id}`);
+                // Only Premium is earned first (anything bought before that rule stays theirs).
+                const achievementEarned = purchased || category !== "premium" || rewards.rings.has(id);
+                const owned = achievementEarned && purchased;
+                const canBuy = achievementEarned && !purchased && coins >= price;
+                const state = stateOf(achievementEarned, purchased);
+                const tip = tipFor(`ring:${id}`, owned);
+                return (
+                  <button
+                    key={id}
+                    title={tip}
+                    className={tile(style.ring === id, state)}
+                    disabled={saving || buying || (state === "earned" && !canBuy)}
+                    onClick={() => {
+                      if (state === "locked") reveal(`ring:${id}`);
+                      else if (owned) void wear({ ring: id, ringTier: bestTier("ring", id, purchasedCosmetics) });
+                      else if (canBuy) void buyAndWear(`ring:${id}`, { ring: id, ringTier: undefined });
+                    }}
+                  >
+                    <Avatar name={displayName} url={preview({ ring: id, ringTier: undefined })} size={44} />
+                    <span className="w-full truncate text-center text-3xs text-neutral-500">{labelOf(RINGS, id)}</span>
+                    {state !== "owned" && (
+                      <TileOverlay
+                        state={state}
+                        price={price}
+                        affordable={canBuy}
+                        hint={hintFor(`ring:${id}`)}
+                        revealed={revealed === `ring:${id}`}
+                        small
+                      />
+                    )}
+                  </button>
+                );
+              })}
+              <Hooks count={emptyHooks("ring", group.length)} />
+            </div>
+          </Fragment>
         ))}
 
       {tab === "court" && (
         <CourtShop
           category={category}
-          earned={unlocked}
+          unlocked={unlocked ? rewards.courts : null}
           style={style}
           owned={purchasedCosmetics}
           coins={coins}
@@ -447,6 +481,7 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
         <HeaderShop
           category={category}
           displayName={displayName}
+          unlocked={unlocked ? rewards.headers : null}
           style={style}
           owned={purchasedCosmetics}
           coins={coins}

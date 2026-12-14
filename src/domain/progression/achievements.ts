@@ -1,7 +1,8 @@
 import { LEGACY_AFTER, MODE_UNLOCK_GAMES, MODE_UNLOCKS } from "./modeUnlocks";
 import playersData from "@/content/players.json";
 import { FRANCHISES, franchiseOf } from "./cosmetics";
-import { isCosmeticTeam, RETRO_TEAMS } from "./franchises";
+import { RETRO_TEAMS } from "./franchises";
+import { PREMIUM_SETS, setItem } from "./premiumCosmetics";
 import type { GameRecord, SavedRosterSlot } from "@/domain/gameRecord";
 import { AVATAR_JERSEYS, AVATAR_PLAYERS } from "@/domain/players/jerseyAvatar";
 import { STARTING_BUDGET, type Player } from "@/domain/types";
@@ -12,8 +13,16 @@ import { STARTING_BUDGET, type Player } from "@/domain/types";
  * at the first event where its test passes. Some unlock a cosmetic.
  */
 
+/**
+ * What an achievement unlocks: a legend's jersey, or a Premium item (a name color, ring, court or banner).
+ * Colors and Teams items are just bought (src/domain/progression/lockerSlots).
+ */
 export type Reward =
-  { kind: "jersey"; playerId: number; team?: string } | { kind: "color"; id: string } | { kind: "ring"; id: string };
+  | { kind: "jersey"; playerId: number; team?: string }
+  | { kind: "color"; id: string }
+  | { kind: "ring"; id: string }
+  | { kind: "court"; id: string }
+  | { kind: "header"; id: string };
 
 export type AchievementCategory =
   | "Legends"
@@ -64,6 +73,8 @@ export interface Totals {
   challengeWeeks: Set<string>;
   /** Games played in each mode (games.mode). */
   playedByMode: Record<string, number>;
+  /** Series won against each CPU level (games.cpu_tier: "legend", "hall-of-fame"…). */
+  wonByCpu: Record<string, number>;
 }
 
 interface Achievement {
@@ -71,7 +82,10 @@ interface Achievement {
   name: string;
   description: string;
   category: AchievementCategory;
+  /** What it unlocks (the first of `rewards`, for a toast's preview and "Equip"). */
   reward?: Reward;
+  /** Everything it unlocks: most unlock one thing, a few two. */
+  rewards?: Reward[];
   test: (e: AchievementEvent, t: Totals) => boolean;
 }
 
@@ -1627,27 +1641,27 @@ add(
 
 // --- Daily theme achievements (21 — one per theme) ---
 const DAILY_THEME_ACHIEVEMENTS: [string, string, string][] = [
-  ["lakers-legends", "Purple & Gold", "Win a Lakers Legends daily draft."],
-  ["celtics-legends", "Banner 18", "Win a Celtics Legends daily draft."],
-  ["bulls-legends", "See Red", "Win a Bulls Legends daily draft."],
-  ["warriors-legends", "Strength in Numbers", "Win a Warriors Legends daily draft."],
-  ["knicks-legends", "Garden Glory", "Win a Knicks Legends daily draft."],
-  ["heat-legends", "Culture Win", "Win a Heat Culture daily draft."],
-  ["sixers-legends", "Trust the Process", "Win a Sixers Legends daily draft."],
-  ["rockets-legends", "Houston We Have Liftoff", "Win a Rockets Legends daily draft."],
-  ["suns-legends", "Valley Boys", "Win a Suns Legends daily draft."],
-  ["mavs-legends", "Maverick Move", "Win a Mavericks Legends daily draft."],
-  ["no-rings", "Ringless Royalty", "Win a No Rings Club daily draft."],
-  ["champions", "Ring Season", "Win a Champions Only daily draft."],
-  ["dynasty", "Dynasty Material", "Win a Dynasty Members daily draft."],
-  ["big-men", "Paint Beast", "Win a Big Men Only daily draft."],
-  ["guards-only", "Floor General", "Win a Guards Only daily draft."],
-  ["wings", "Wingspan", "Win a Wings Only daily draft."],
-  ["international", "Global Game", "Win an International Stars daily draft."],
-  ["one-team", "Loyalty Rewarded", "Win a One-Team Legends daily draft."],
-  ["journeymen", "Well-Traveled", "Win a Journeymen daily draft."],
-  ["jersey-0-1", "From Nothing", "Win a Zero & One Club daily draft."],
-  ["jersey-33", "Lucky 33", "Win a #33s daily draft."],
+  ["lakers-legends", "Purple & Gold", "Win a series in the Lakers Legends pool."],
+  ["celtics-legends", "Banner 18", "Win a series in the Celtics Legends pool."],
+  ["bulls-legends", "See Red", "Win a series in the Bulls Legends pool."],
+  ["warriors-legends", "Strength in Numbers", "Win a series in the Warriors Legends pool."],
+  ["knicks-legends", "Garden Glory", "Win a series in the Knicks Legends pool."],
+  ["heat-legends", "Culture Win", "Win a series in the Heat Culture pool."],
+  ["sixers-legends", "Trust the Process", "Win a series in the Sixers Legends pool."],
+  ["rockets-legends", "Houston We Have Liftoff", "Win a series in the Rockets Legends pool."],
+  ["suns-legends", "Valley Boys", "Win a series in the Suns Legends pool."],
+  ["mavs-legends", "Maverick Move", "Win a series in the Mavericks Legends pool."],
+  ["no-rings", "Ringless Royalty", "Win a series in the No Rings Club pool."],
+  ["champions", "Ring Season", "Win a series in the Champions Only pool."],
+  ["dynasty", "Dynasty Material", "Win a series in the Dynasty Members pool."],
+  ["big-men", "Paint Beast", "Win a series in the Big Men Only pool."],
+  ["guards-only", "Floor General", "Win a series in the Guards Only pool."],
+  ["wings", "Wingspan", "Win a series in the Wings Only pool."],
+  ["international", "Global Game", "Win a series in the International Stars pool."],
+  ["one-team", "Loyalty Rewarded", "Win a series in the One-Team Legends pool."],
+  ["journeymen", "Well-Traveled", "Win a series in the Journeymen pool."],
+  ["jersey-0-1", "From Nothing", "Win a series in the Zero & One Club pool."],
+  ["jersey-33", "Lucky 33", "Win a series in the #33s pool."],
 ];
 for (const [themeId, name, desc] of DAILY_THEME_ACHIEVEMENTS) {
   add(
@@ -1664,7 +1678,7 @@ add(
   "Milestones",
   "daily-5-themes",
   "Theme Park",
-  "Win daily drafts in 5 different themes.",
+  "Win a series in 5 of the 21 theme pools (Lakers Legends, Champions Only, Journeymen…).",
   gw((x, t) => {
     const themeIds = DAILY_THEME_ACHIEVEMENTS.map(([id]) => id);
     return themeIds.includes(x.category) && themeIds.filter((id) => (t.wonByPool[id] ?? 0) > 0).length >= 5;
@@ -1674,7 +1688,7 @@ add(
   "Milestones",
   "daily-all-themes",
   "Completionist",
-  "Win a daily draft in every theme.",
+  "Win a series in all 21 theme pools.",
   gw((x, t) => {
     const themeIds = DAILY_THEME_ACHIEVEMENTS.map(([id]) => id);
     return themeIds.includes(x.category) && themeIds.every((id) => (t.wonByPool[id] ?? 0) > 0);
@@ -3775,7 +3789,7 @@ const LATER_REWARDS: [string, Reward, string][] = [
   ["won-5", { kind: "color", id: "SKY" }, "Sky Blue name color"],
   ["h2h-win", { kind: "color", id: "LEMON" }, "Lemonade name color"],
   ["group-win", { kind: "color", id: "ROSE" }, "Rose Gold name color"],
-  ["ch-weeks-4", { kind: "color", id: "ICE" }, "Ice Cold name color"],
+  ["ch-weeks-4", { kind: "color", id: "SUNBURST" }, "Sunburst name color"],
   ["play-all-pools", { kind: "color", id: "AURORA" }, "Aurora name color"],
   ["played-25", { kind: "ring", id: "copper" }, "copper ring"],
   ["won-25", { kind: "ring", id: "jade" }, "jade ring"],
@@ -3794,9 +3808,9 @@ const LATER_REWARDS: [string, Reward, string][] = [
   ["giant-killer-25", { kind: "ring", id: "nebula" }, "nebula ring"],
   ["played-500", { kind: "ring", id: "legacy" }, "legacy ring"],
   ["h2h-win-50", { kind: "ring", id: "apex" }, "apex ring"],
-  ["streak-3", { kind: "color", id: "SUNFLOWER" }, "Sunflower name color"],
+  ["streak-3", { kind: "color", id: "SPLASH" }, "Splash Turquoise name color"],
   ["sweep", { kind: "color", id: "TANGERINE" }, "Tangerine name color"],
-  ["game-7", { kind: "color", id: "VIOLET" }, "Violet name color"],
+  ["game-7", { kind: "color", id: "VIOLET" }, "Purple Reign name color"],
   ["team-88", { kind: "ring", id: "canary" }, "canary ring"],
   ["down-0-2", { kind: "ring", id: "tangerine" }, "tangerine ring"],
   ["closer", { kind: "ring", id: "orchid" }, "orchid ring"],
@@ -3810,6 +3824,219 @@ for (const [id, reward, label] of LATER_REWARDS) {
     a.reward = reward;
     a.description = `${a.description} Unlocks the ${label}.`;
   }
+}
+
+// --- The shop's rules (src/domain/progression/lockerSlots): Colors and Teams are just bought; every Premium item
+// is unlocked by one hard achievement first. These are the hard ones that weren't on the list yet.
+const nonStandardWins = (t: Totals) =>
+  Object.entries(t.wonByPool).reduce((n, [pool, w]) => n + (POOLS.some(([p]) => p === pool) ? 0 : w), 0);
+const themeIds = () => DAILY_THEME_ACHIEVEMENTS.map(([id]) => id);
+const PREMIUM_GOALS: [string, string, string, Achievement["test"]][] = [
+  ["streak-12", "Twelve Straight", "Win 12 series in a row.", (e, t) => won(e) && t.streak >= 12],
+  [
+    "giant-killer-15",
+    "Slingshot",
+    "Win 15 series with the lower-rated team.",
+    (e, t) => won(e) && t.lowerRatedWins >= 15,
+  ],
+  [
+    "giant-killer-40",
+    "David's Army",
+    "Win 40 series with the lower-rated team.",
+    (e, t) => won(e) && t.lowerRatedWins >= 40,
+  ],
+  ["team-96", "Assembled", "Field a team rated 96 or higher.", g((x) => x.user_avg_rating >= 96)],
+  ["team-97", "Unfair", "Field a team rated 97 or higher.", g((x) => x.user_avg_rating >= 97)],
+  ["team-98", "The Perfect Five", "Field a team rated 98 or higher.", g((x) => x.user_avg_rating >= 98)],
+  [
+    "ch-weeks-15",
+    "Regular",
+    "Play the weekly challenge in 15 different weeks.",
+    g((_, t) => t.challengeWeeks.size >= 15),
+  ],
+  [
+    "ch-weeks-26",
+    "Half a Year",
+    "Play the weekly challenge in 26 different weeks.",
+    g((_, t) => t.challengeWeeks.size >= 26),
+  ],
+  [
+    "ch-weeks-40",
+    "Never Miss",
+    "Play the weekly challenge in 40 different weeks.",
+    g((_, t) => t.challengeWeeks.size >= 40),
+  ],
+  [
+    "theme-wins-100",
+    "Off the Map",
+    "Win 100 series in non-standard pools.",
+    (e, t) => won(e) && nonStandardWins(t) >= 100,
+  ],
+  [
+    "theme-wins-250",
+    "Explorer",
+    "Win 250 series in non-standard pools.",
+    (e, t) => won(e) && nonStandardWins(t) >= 250,
+  ],
+  ["won-275", "275 Wins", "Win 275 series.", (e, t) => won(e) && t.won >= 275],
+  ["won-750", "750 Wins", "Win 750 series.", (e, t) => won(e) && t.won >= 750],
+  ["h2h-win-100", "100 H2H Wins", "Win 100 head-to-head series.", h2h((x, t) => x.user_won && t.h2hWon >= 100)],
+  [
+    "sweeps-40",
+    "40 Sweeps",
+    "Sweep 40 series.",
+    (e, t) => won(e) && isGame(e) && myLosses(e.game) === 0 && t.sweeps >= 40,
+  ],
+  [
+    "beat-hof-25",
+    "Hall Pass",
+    "Beat a Hall of Fame CPU 25 times.",
+    (e, t) => won(e) && (t.wonByCpu["hall-of-fame"] ?? 0) >= 25,
+  ],
+  [
+    "beat-legend-10",
+    "Legend Killer",
+    "Beat a Legend CPU 10 times.",
+    (e, t) => won(e) && (t.wonByCpu.legend ?? 0) >= 10,
+  ],
+  [
+    "beat-top-100",
+    "Top Shelf",
+    "Win 100 series against Hall of Fame or Legend CPUs.",
+    (e, t) => won(e) && (t.wonByCpu["hall-of-fame"] ?? 0) + (t.wonByCpu.legend ?? 0) >= 100,
+  ],
+  [
+    "daily-15-themes",
+    "Season Pass",
+    "Win a series in 15 of the 21 theme pools.",
+    gw((x, t) => themeIds().includes(x.category) && themeIds().filter((id) => (t.wonByPool[id] ?? 0) > 0).length >= 15),
+  ],
+  [
+    "daily-champions-5",
+    "Five Rings",
+    "Win 5 series in the Champions Only pool.",
+    gw((x, t) => x.category === "champions" && (t.wonByPool.champions ?? 0) >= 5),
+  ],
+  [
+    "pools-10x10",
+    "Well Rounded",
+    "Win 10 series in each of 10 different pools.",
+    gw((_, t) => Object.values(t.wonByPool).filter((w) => w >= 10).length >= 10),
+  ],
+  [
+    "blacktop-250",
+    "Concrete",
+    "Play 250 Blacktop games.",
+    g((x, t) => x.mode === "blacktop" && (t.playedByMode.blacktop ?? 0) >= 250),
+  ],
+  [
+    "full-gm-100",
+    "Front Office",
+    "Play 100 Full GM games.",
+    g((x, t) => x.mode === "full-gm" && (t.playedByMode["full-gm"] ?? 0) >= 100),
+  ],
+];
+for (const [id, name, description, test] of PREMIUM_GOALS)
+  if (!A.some((a) => a.id === id)) add("Milestones", id, name, description, test);
+
+/**
+ * Each Premium item and the achievement that unlocks it. A Premium set (premiumCosmetics PREMIUM_SETS) is one
+ * achievement for its name color, ring, banner and court; each story court and scene banner has its own.
+ * Easiest first within a slot: the harder the achievement, the flashier the item.
+ */
+export const PREMIUM_UNLOCKS: [achievement: string, reward: Reward, label: string][] = [
+  // Story courts
+  ["daily-champions-5", { kind: "court", id: "ring-season" }, "Ring Season court"],
+  ["pools-10x10", { kind: "court", id: "usa" }, "Team USA court"],
+  ["daily-15-themes", { kind: "court", id: "theme-park" }, "Theme Park court"],
+  ["beat-legend-10", { kind: "court", id: "rucker" }, "Rucker Park court"],
+  ["streak-25", { kind: "court", id: "heat-check" }, "Heat Check court"],
+  ["daily-all-themes", { kind: "court", id: "all-star" }, "All-Star court"],
+  ["beat-top-100", { kind: "court", id: "gold" }, "Gold Rush court"],
+  ["group-win-8", { kind: "court", id: "midnight" }, "Midnight court"],
+  ["beat-hof-25", { kind: "court", id: "hall-of-fame" }, "Hall of Fame court"],
+  ["won-750", { kind: "court", id: "finals" }, "The Finals court"],
+  ["blacktop-250", { kind: "court", id: "blacktop" }, "Blacktop court"],
+  ["ch-weeks-40", { kind: "court", id: "marble" }, "Marble court"],
+  // Scene banners
+  ["sweeps-40", { kind: "header", id: "band-lava" }, "Lava Drift banner"],
+  ["giant-killer-40", { kind: "header", id: "band-dusk" }, "City Lights banner"],
+  ["theme-wins-250", { kind: "header", id: "band-lagoon" }, "Deep Sea banner"],
+  ["full-gm-100", { kind: "header", id: "band-meadow" }, "Wildflower banner"],
+  ["played-1000", { kind: "header", id: "sunset" }, "Sunset Strip banner"],
+  ["h2h-win-75", { kind: "header", id: "arena" }, "Arena Lights banner"],
+  ["group-win-15-total", { kind: "header", id: "spotlight" }, "Spotlight banner"],
+  ["ch-weeks-26", { kind: "header", id: "aurora" }, "Polar Lights banner"],
+  // The sets
+  ...PREMIUM_SETS.flatMap((set): [string, Reward, string][] => [
+    [set.achievement, { kind: "color", id: set.color }, `${set.label} name color`],
+    [set.achievement, { kind: "ring", id: set.ring }, `${set.label} ring`],
+    [set.achievement, { kind: "header", id: setItem(set) }, `${set.label} banner`],
+    [set.achievement, { kind: "court", id: setItem(set) }, `${set.label} court`],
+  ]),
+];
+
+/**
+ * New names for achievements whose name another achievement, a set or a court already had (the ids keep): every
+ * achievement and every Premium look has a name of its own.
+ */
+const RENAMED: Record<string, string> = {
+  "streak-10": "Ten Straight",
+  "streak-10-ring": "Double-Digit Run",
+  "streak-10-color": "Ten in a Row",
+  "streak-7": "Heating Up",
+  "streak-20": "Red Hot",
+  "streak-15-ring": "Fifteen Straight",
+  "streak-40": "Forty Straight",
+  "streak-75": "Seventy-Five Straight",
+  "won-500": "500 Wins",
+  "won-200-ring": "Double Century",
+  "won-75-ring": "Winning Habit",
+  "sweep-25": "25 Sweeps",
+  "number-0-team": "Agent Zero",
+  "chem-trio": "Three of a Kind",
+  "duo-curry-durant": "Bay Area Duo",
+  "duo-isiah-rodman": "Motor City Duo",
+  "duo-magic-kareem": "Sky Hook Express",
+  "all-lakers": "Purple and Gold",
+  "low-scoring": "Defensive Slugfest",
+  "opp-under-70": "Shutdown Defense",
+  "team-max-70": "No Stars Needed",
+  "group-10-total": "Group Mainstay",
+  "group-win-5-total": "Group Contender",
+  "all-celtics": "Celtic Pride",
+  "two-fifty-achievements": "Trophy Case",
+  "one-franchise-team": "Homegrown",
+  "underdog-10": "Giant Hunter",
+  "bid-exact-7": "Seven Dollar Steal",
+  "margin-10": "Ten-Point Win",
+  "daily-champions": "Ring Chaser",
+  "daily-5-themes": "Five Themes",
+};
+for (const a of A) if (RENAMED[a.id]) a.name = RENAMED[a.id];
+
+// Every other color and ring reward is gone (with its "Unlocks the …" line): those items are just bought now.
+for (const a of A) {
+  if (a.reward && a.reward.kind !== "jersey") {
+    delete a.reward;
+    a.description = a.description.replace(/ Unlocks the [^.]+\.$/, "");
+  }
+  if (a.reward) a.rewards = [a.reward];
+}
+const unlockLabels = new Map<string, string[]>();
+for (const [id, reward, label] of PREMIUM_UNLOCKS) {
+  const a = A.find((x) => x.id === id);
+  if (!a) throw new Error(`No achievement ${id} for the ${label}`);
+  a.rewards = [...(a.rewards ?? []), reward];
+  a.reward ??= reward;
+  unlockLabels.set(id, [...(unlockLabels.get(id) ?? []), label.startsWith("The ") ? label : `the ${label}`]);
+}
+// One line for everything an achievement unlocks: "Unlocks the Dynasty name color, the Dynasty ring, the Dynasty
+// banner and the Dynasty court."
+for (const [id, labels] of Array.from(unlockLabels)) {
+  const a = A.find((x) => x.id === id)!;
+  const list = labels.length > 1 ? `${labels.slice(0, -1).join(", ")} and ${labels.at(-1)}` : labels[0];
+  a.description = `${a.description} Unlocks ${list}.`;
 }
 
 export const ACHIEVEMENTS: AchievementInfo[] = A.map(({ test: _test, ...info }) => {
@@ -3869,6 +4096,7 @@ export function evaluateAchievements(events: AchievementEvent[]): Map<string, st
     groupsWon: 0,
     challengeWeeks: new Set(),
     playedByMode: {},
+    wonByCpu: {},
   };
   const unlocked = new Map<string, string>();
   for (const e of sorted) {
@@ -3884,6 +4112,7 @@ export function evaluateAchievements(events: AchievementEvent[]): Map<string, st
         t.streak++;
         if (myLosses(x) === 0) t.sweeps++;
         if (gap(x) > 0) t.lowerRatedWins++;
+        if (x.cpu_tier) t.wonByCpu[x.cpu_tier] = (t.wonByCpu[x.cpu_tier] ?? 0) + 1;
       } else t.streak = 0;
       if (isH2H(x)) {
         t.h2hPlayed++;
@@ -3916,14 +4145,21 @@ export function unlockedRewards(unlocked: Map<string, string> | Set<string>) {
   const jerseys = new Set<number>();
   const colors = new Set<string>();
   const rings = new Set<string>();
-  for (const id of ids) {
-    const r = achievementById.get(id)?.reward;
-    if (r?.kind === "jersey") jerseys.add(r.playerId);
-    else if (r?.kind === "color") {
-      colors.add(r.id);
-      // A team's achievement unlocks its ring with its name color.
-      if (isCosmeticTeam(r.id)) rings.add(r.id);
-    } else if (r?.kind === "ring") rings.add(r.id);
-  }
-  return { jerseys, colors, rings };
+  const courts = new Set<string>();
+  const headers = new Set<string>();
+  for (const id of ids)
+    for (const r of achievementById.get(id)?.rewards ?? []) {
+      if (r.kind === "jersey") jerseys.add(r.playerId);
+      else if (r.kind === "color") colors.add(r.id);
+      else if (r.kind === "ring") rings.add(r.id);
+      else if (r.kind === "court") courts.add(r.id);
+      else headers.add(r.id);
+    }
+  return { jerseys, colors, rings, courts, headers };
+}
+
+/** The achievement that unlocks a Premium item ("ring", "galaxy"), or undefined for anything else. */
+export function premiumUnlock(slot: "color" | "ring" | "court" | "header", key: string): AchievementInfo | undefined {
+  const hit = PREMIUM_UNLOCKS.find(([, r]) => r.kind === slot && r.id === key);
+  return hit ? achievementById.get(hit[0]) : undefined;
 }

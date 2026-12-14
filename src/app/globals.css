@@ -230,6 +230,67 @@ body {
   animation: cosmetic-spin 2.5s linear infinite;
 }
 
+/* The Colors rings' own motions from tier II (RingMotion; Avatar runs them faster from III). */
+.cosmetic-spin-back {
+  animation: cosmetic-spin 4s linear infinite reverse;
+}
+
+@keyframes cosmetic-ember {
+  50% {
+    filter: brightness(1.5) saturate(1.25);
+  }
+}
+
+.cosmetic-ember {
+  animation: cosmetic-ember 2.8s ease-in-out infinite;
+}
+
+@keyframes cosmetic-pearl {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.cosmetic-pearl {
+  animation: cosmetic-pearl 3s ease-in-out infinite;
+}
+
+/* A band three times the ring's width: it starts wholly off one side and ends wholly off the other. */
+@keyframes cosmetic-sheen {
+  from {
+    background-position: 150% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
+}
+
+.cosmetic-sheen {
+  animation: cosmetic-sheen 2.6s linear infinite;
+}
+
+@keyframes cosmetic-whirl {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-270deg);
+  }
+}
+
+.cosmetic-whirl {
+  animation: cosmetic-whirl 3.2s ease-in-out infinite;
+}
+
+.cosmetic-spin-slow {
+  animation: cosmetic-spin 8s linear infinite;
+}
+
 /* A banner's design sways side to side (tier II), drawn a quarter wider than the banner so it never leaves it. */
 @keyframes cosmetic-sway {
   from {
@@ -247,15 +308,51 @@ body {
 
 /* A name's tiers IV and V (src/domain/progression/cosmetics nameStyle): glints drift through the
    letters over the flowing color, and at V a prism band sweeps across. One keyframe per layer stack. */
-@keyframes cosmetic-name-4 {
+/* A solid name's color pulsing to white and back (tier II on). */
+@keyframes cosmetic-name-pulse {
+  50% {
+    background-color: var(--name-pulse, #ffffff);
+  }
+}
+
+/* IV and V: the light band (three times the name's width) runs across, starting and ending off the name; glints
+   (V) drift, and a gradient name's colors flow under them. One keyframe per set of layers. */
+@keyframes cosmetic-name-band-plain {
+  from {
+    background-position: 0% 0;
+  }
+  to {
+    background-position: 100% 0;
+  }
+}
+
+@keyframes cosmetic-name-band-plain-flow {
+  from {
+    background-position:
+      0% 0,
+      0 0;
+  }
   to {
     background-position:
-      52px 18px,
+      100% 0,
       200% 0;
   }
 }
 
-@keyframes cosmetic-name-5 {
+@keyframes cosmetic-name-band-glints {
+  from {
+    background-position:
+      0% 0,
+      0 0;
+  }
+  to {
+    background-position:
+      100% 0,
+      52px 18px;
+  }
+}
+
+@keyframes cosmetic-name-band-glints-flow {
   from {
     background-position:
       0% 0,
@@ -270,23 +367,6 @@ body {
   }
 }
 
-.cosmetic-pulse {
-  box-shadow: 0 0 6px 1px var(--cosmetic-glow);
-  animation: cosmetic-pulse 2s ease-in-out infinite;
-}
-
-.cosmetic-flow {
-  background-size: 200% 100%;
-  animation: cosmetic-flow 8s linear infinite;
-}
-
-.cosmetic-sweep {
-  left: -60%;
-  animation: cosmetic-sweep 3.5s ease-in-out infinite;
-}
-
-/* A team banner's art slides across for good (tier II): drawn twice side by side on a strip twice as wide,
-   the strip moves one banner width and starts again where it looks the same. */
 @keyframes cosmetic-slide {
   from {
     transform: translateX(-50%);
@@ -338,23 +418,11 @@ body {
 @keyframes cosmetic-name-glow {
   0%,
   100% {
-    filter: drop-shadow(0 0 4px var(--name-glow));
+    filter: drop-shadow(0 0 7px var(--name-glow));
   }
   50% {
-    filter: drop-shadow(0 0 11px var(--name-glow));
+    filter: drop-shadow(0 0 16px var(--name-glow));
   }
-}
-
-/* A court's top tier: light pulsing in from its edges. */
-@keyframes cosmetic-pulse-in {
-  50% {
-    box-shadow: inset 0 0 28px 4px var(--cosmetic-glow);
-  }
-}
-
-.cosmetic-pulse-in {
-  box-shadow: inset 0 0 10px 1px var(--cosmetic-glow);
-  animation: cosmetic-pulse-in 2.5s ease-in-out infinite;
 }
 
 /* A jersey's tier: a light (II) or a holo rainbow (III) slides across it, clipped to the jersey
@@ -410,11 +478,344 @@ body {
   animation: cosmetic-glint 2.4s ease-in-out infinite;
 }
 
+/* A court's tiers (COURT_LADDER, CourtTierFx): the city's name glowing on the apron (II), lights running along the
+   lines (III), the center mark's beat and the ring of light each beat sends across the floor (IV). */
+@keyframes court-city-glow {
+  0%,
+  100% {
+    text-shadow: 0 0 0 transparent;
+  }
+  50% {
+    text-shadow:
+      0 0 6px var(--court-glow),
+      0 0 12px var(--court-glow);
+  }
+}
+
+.court-city-glow {
+  animation: court-city-glow 2.4s ease-in-out infinite;
+}
+
+@keyframes court-led {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+
+.court-led {
+  animation: court-led 1.6s linear infinite;
+}
+
+@keyframes court-pulse-mark {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 0.65;
+  }
+}
+
+/* A ring of light: grows in from the mark and fades out at the floor's edges, so one ending is never seen. */
+@keyframes court-pulse-ring {
+  0% {
+    transform: scale(0.1);
+    opacity: 0;
+  }
+  15% {
+    transform: scale(0.22);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+.court-pulse-mark {
+  animation: court-pulse-mark 2.4s ease-in-out infinite;
+}
+
+.court-pulse-ring {
+  animation: court-pulse-ring 2.4s linear infinite;
+}
+
+/* Tier V's confetti (CourtConfetti): a steady fall over the whole floor, never a gap. Each piece falls from above
+   the floor to below it, swaying (--sw) and drifting (--dx), on its own time, starting part-way through its fall so
+   it's already raining when the court appears. Heights in the floor's own units (cqh: the floor is a size
+   container). */
+@keyframes court-confetti-fall {
+  0% {
+    transform: translate3d(0, -8cqh, 0);
+  }
+  25% {
+    transform: translate3d(var(--sw), 21cqh, 0);
+  }
+  50% {
+    transform: translate3d(calc(var(--dx) * 0.5), 50cqh, 0);
+  }
+  75% {
+    transform: translate3d(calc(var(--dx) * 0.5 - var(--sw)), 79cqh, 0);
+  }
+  100% {
+    transform: translate3d(var(--dx), 108cqh, 0);
+  }
+}
+
+.court-confetti-fall {
+  transform: translate3d(0, -8cqh, 0);
+  animation: court-confetti-fall 3s linear infinite;
+}
+
+@keyframes court-confetti-spin {
+  to {
+    transform: rotate3d(1, var(--ax), 0.3, 360deg);
+  }
+}
+
+.court-confetti-spin {
+  animation: court-confetti-spin 1s linear infinite;
+}
+
+/* A banner's tiers (BANNER_LADDERS, BannerTierFx): every one loops without a seam. --banner-accent is a light color of
+   the banner's own. */
+@keyframes banner-edge {
+  0%,
+  100% {
+    box-shadow: inset 0 0 8px 0 var(--banner-accent);
+  }
+  50% {
+    box-shadow: inset 0 0 18px 2px var(--banner-accent);
+  }
+}
+
+.banner-edge {
+  animation: banner-edge 2.4s ease-in-out infinite;
+}
+
+@keyframes banner-led {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+.banner-led {
+  animation: banner-led 1.4s linear infinite;
+}
+
+@keyframes banner-ring {
+  0% {
+    transform: translate(-50%, -50%) scale(0.1);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0;
+  }
+}
+
+.banner-ring {
+  left: 78%;
+  top: 50%;
+  width: 420px;
+  height: 420px;
+  mix-blend-mode: screen;
+  animation: banner-ring 2.4s linear infinite;
+}
+
+@keyframes banner-fall {
+  0% {
+    transform: translate3d(0, -12px, 0) rotate(0);
+  }
+  100% {
+    transform: translate3d(var(--dx), calc(100cqh + 14px), 0) rotate(540deg);
+  }
+}
+
+.banner-fall {
+  transform: translate3d(0, -12px, 0);
+  animation: banner-fall 2s linear infinite;
+}
+
+@keyframes banner-sweep {
+  0% {
+    left: -40%;
+  }
+  100% {
+    left: 120%;
+  }
+}
+
+.banner-sweep {
+  left: -40%;
+  animation: banner-sweep 3s ease-in-out infinite;
+}
+
+@keyframes banner-rise {
+  0% {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-80px);
+    opacity: 0;
+  }
+}
+
+.banner-rise {
+  opacity: 0;
+  animation: banner-rise 3s linear infinite;
+}
+
+@keyframes banner-streak {
+  0% {
+    left: -15%;
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.7;
+  }
+  100% {
+    left: 110%;
+    opacity: 0;
+  }
+}
+
+.banner-streak {
+  left: -15%;
+  animation: banner-streak 1.2s linear infinite;
+}
+
+@keyframes banner-chevron {
+  0% {
+    left: -10%;
+    opacity: 0;
+  }
+  30%,
+  70% {
+    opacity: 0.85;
+  }
+  100% {
+    left: 105%;
+    opacity: 0;
+  }
+}
+
+.banner-chevron {
+  left: -10%;
+  animation: banner-chevron 2.4s linear infinite;
+}
+
+@keyframes banner-crackle {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  5%,
+  15% {
+    opacity: 1;
+  }
+  10% {
+    opacity: 0.3;
+  }
+}
+
+.banner-crackle {
+  opacity: 0;
+  animation: banner-crackle 1.2s linear infinite;
+}
+
+@keyframes banner-light {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.banner-light {
+  animation: banner-light 1.8s ease-in-out infinite;
+}
+
+@keyframes banner-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.banner-bob {
+  animation: banner-bob 0.7s ease-in-out infinite;
+}
+
+@keyframes banner-flash {
+  0%,
+  86%,
+  100% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  90% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.banner-flash {
+  opacity: 0;
+  animation: banner-flash 1.5s linear infinite;
+}
+
+/* A team's stripes sliding left for good (drawn twice as wide, so the loop never shows). */
+@keyframes banner-slide-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.banner-slide-left {
+  animation: banner-slide-left 5s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  /* A court's story is all motion: without it, the court as it is. */
+  .court-story {
+    display: none;
+  }
+  .court-city-glow,
+  .banner-edge,
+  .banner-light,
+  .banner-slide-left {
+    animation: none;
+  }
+  /* A banner's moving decorations: without them, the banner as it is. */
+  .banner-motion {
+    display: none;
+  }
   .tier-shine,
   .animate-ticker,
   .cosmetic-spin,
   .cosmetic-spin-fast,
+  .cosmetic-spin-back,
+  .cosmetic-ember,
+  .cosmetic-pearl,
+  .cosmetic-sheen,
+  .cosmetic-whirl,
+  .cosmetic-spin-slow,
   .cosmetic-sway,
   .cosmetic-slide,
   .cosmetic-spotlight,
@@ -426,7 +827,6 @@ body {
   .cosmetic-foil,
   .cosmetic-foil-holo,
   .cosmetic-glint,
-  .cosmetic-pulse-in,
   [style*="cosmetic-flow"],
   [style*="cosmetic-name"] {
     animation: none !important;

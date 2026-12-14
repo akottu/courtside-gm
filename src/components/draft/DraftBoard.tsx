@@ -460,6 +460,7 @@ export function RevealPanel({
       <div className="flex items-center gap-2.5">
         <PlayerSilhouette
           teams={reveal.player.teams}
+          season={reveal.player.season}
           number={jerseyNumber(reveal.player)}
           name={reveal.player.name}
           className="h-10 w-10"

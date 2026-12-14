@@ -7,8 +7,6 @@
 import { test, before, describe } from "node:test";
 import assert from "node:assert/strict";
 import { COINS } from "@/domain/progression/coins";
-import { NAME_COLORS, RINGS } from "@/domain/progression/cosmetics";
-import { COURTS, HEADERS } from "@/domain/progression/premiumCosmetics";
 import { cosmeticPrice, tierOnePrice } from "@/domain/progression/lockerSlots";
 import { tierPrice } from "@/domain/progression/cosmeticTiers";
 import { errorOf, post, useLocalStack, type TestPlayer } from "../../helpers/localSupabase";
@@ -22,9 +20,9 @@ before(async () => {
 });
 
 const RING = "ring:bronze";
-const RING_COST = RINGS.bronze.cost;
+const RING_COST = tierOnePrice("ring", "bronze")!;
 const COLOR = "color:ATL";
-const COLOR_COST = NAME_COLORS.ATL.cost;
+const COLOR_COST = tierOnePrice("color", "ATL")!;
 /** Michael Jordan's jersey (players.json id 1): a Galaxy jersey, at the Galaxy price. */
 const JERSEY = "jersey:1";
 const JERSEY_COST = tierOnePrice("jersey", "1")!;
@@ -102,7 +100,7 @@ describe("buying a cosmetic", { concurrency: true }, () => {
   });
 
   test("a court and a header are bought at their own prices", async () => {
-    const player = await playerWith(COURTS.BOS.cost + HEADERS.aurora.cost);
+    const player = await playerWith(tierOnePrice("court", "BOS")! + tierOnePrice("header", "aurora")!);
     assert.equal((await buy({ kind: "cosmetic", id: "court:BOS" }, player)).status, 200);
     assert.equal((await buy({ kind: "cosmetic", id: "header:aurora" }, player)).status, 200);
     assert.deepEqual(await wallet(player), { coins: 0, cosmetics: ["court:BOS", "header:aurora"] });
@@ -217,8 +215,10 @@ describe("buying a cosmetic while the balance changes", () => {
   });
 
   test("when the balance keeps changing underneath, it gives up after three tries (409) and buys nothing", async () => {
-    const player = await playerWith(1000);
-    let coins = 1000;
+    // Enough for the ring however many coins the other requests spend.
+    const start = RING_COST + 100;
+    const player = await playerWith(start);
+    let coins = start;
     let res: Response | undefined;
     const writes = await raceBefore(
       balanceWrite(player),
@@ -234,6 +234,6 @@ describe("buying a cosmetic while the balance changes", () => {
     );
     assert.deepEqual(await errorOf(res!), { status: 409, error: "Your balance changed. Try again." });
     assert.equal(writes, 3, "three tries, then stop");
-    assert.deepEqual(await wallet(player), { coins: 997, cosmetics: [] });
+    assert.deepEqual(await wallet(player), { coins: start - 3, cosmetics: [] });
   });
 });

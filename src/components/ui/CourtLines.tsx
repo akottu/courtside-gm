@@ -1,12 +1,31 @@
 import type { CSSProperties } from "react";
 import type { CenterShape, Court, Floor, PaintStyle } from "@/domain/progression/premiumCosmetics";
-import { COURT_EFFECTS, tierEffects, type Tier } from "@/domain/progression/cosmeticTiers";
-import Glints from "./Glints";
+import { courtTierShow, type Tier } from "@/domain/progression/cosmeticTiers";
+import { STORIES } from "./courtStories/stories";
+import CourtConfetti from "./CourtConfetti";
+import CourtTierFx from "./CourtTierFx";
 import Spotlights from "./Spotlights";
 
-/** Boards run end to end; the seams every few feet. */
+/**
+ * Every floor pattern is centered on the court, so whatever's cut off at one sideline is cut off the same at the
+ * other: each layer is one tile, placed at 50% and repeated out to both sides.
+ */
+const tile = (image: string, size: string, at = "50% 0") => `${image} ${at}/${size}`;
+
+/** Boards run end to end, three shades across, with a seam every few feet; the middle board on the center line. */
 const planks = (a: string, b: string, c: string) =>
-  `repeating-linear-gradient(0deg,transparent 0 63px,rgba(0,0,0,.10) 63px 64px),repeating-linear-gradient(90deg,${a} 0 18px,${b} 18px 36px,${c} 36px 54px)`;
+  [
+    tile("linear-gradient(0deg,transparent 0 63px,rgba(0,0,0,.10) 63px 64px)", "100% 64px"),
+    tile(`linear-gradient(90deg,${a} 0 18px,${b} 18px 36px,${c} 36px 54px)`, "54px 100%"),
+  ].join(",");
+
+/** Herringbone in two shades over a base. */
+const herringbone = (dark: string, light: string, base: string) =>
+  [
+    tile(`linear-gradient(45deg,${dark} 25%,transparent 25% 75%,${dark} 75%)`, "22px 22px"),
+    tile(`linear-gradient(-45deg,${light} 25%,transparent 25% 75%,${light} 75%)`, "22px 22px"),
+    base,
+  ].join(",");
 
 const FLOORS: Record<Floor, string> = {
   gold: `linear-gradient(115deg,transparent 35%,rgba(255,255,255,.22) 45%,transparent 55%),${planks("#D4A017", "#C9971A", "#E0B02C")}`,
@@ -16,17 +35,50 @@ const FLOORS: Record<Floor, string> = {
   cream: planks("#EFE6D0", "#E6DAC0", "#F4EDDC"),
   grey: planks("#A3A3A3", "#949494", "#B0B0B0"),
   // The Garden's parquet, soft enough not to fight the lane.
-  parquet: "repeating-conic-gradient(#B9844E 0 25%,#C99A5E 0 50%) 0 0/40px 40px",
-  herringbone:
-    "linear-gradient(45deg,rgba(0,0,0,.14) 25%,transparent 25% 75%,rgba(0,0,0,.14) 75%) 0 0/22px 22px,linear-gradient(-45deg,rgba(255,255,255,.10) 25%,transparent 25% 75%,rgba(255,255,255,.10) 75%) 0 0/22px 22px,#8A8A8A",
+  parquet: tile("repeating-conic-gradient(#B9844E 0 25%,#C99A5E 0 50%)", "40px 40px"),
+  herringbone: herringbone("rgba(0,0,0,.14)", "rgba(255,255,255,.10)", "#8A8A8A"),
   marble:
     "linear-gradient(115deg,transparent 40%,rgba(120,113,108,.25) 41%,transparent 44%),linear-gradient(35deg,transparent 60%,rgba(120,113,108,.18) 61%,transparent 63%),radial-gradient(ellipse at 30% 20%,rgba(0,0,0,.06),transparent 45%),#F1EFEA",
-  asphalt: "radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.5px) 0 0/7px 7px,#27272A",
+  asphalt: `${tile("radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.5px)", "7px 7px")},#27272A`,
   ebony: planks("#1C1917", "#141210", "#201C19"),
   neon: "linear-gradient(rgba(34,211,238,.06) 1px,transparent 1px) 0 0/100% 24px,#0B0B1A",
+  // Daily Draft: a cream floor scattered with confetti.
+  confetti: [
+    tile("radial-gradient(circle,#F472B6 1.3px,transparent 1.8px)", "24px 24px"),
+    tile("radial-gradient(circle,#38BDF8 1.3px,transparent 1.8px)", "24px 24px", "calc(50% + 12px) 12px"),
+    tile("radial-gradient(circle,#FACC15 1.3px,transparent 1.8px)", "24px 24px", "calc(50% + 6px) 18px"),
+    tile("radial-gradient(circle,#A78BFA 1.3px,transparent 1.8px)", "24px 24px", "calc(50% - 6px) 6px"),
+    "#FBF3E1",
+  ].join(","),
+  // A park's painted sport court, blue with a fine grain.
+  sportcourt: `${tile("radial-gradient(rgba(255,255,255,.06) 1px,transparent 1.5px)", "6px 6px")},#1E4E8C`,
+  // Dark boards with fire glowing up through them.
+  lava: `radial-gradient(ellipse 45% 35% at 22% 100%,rgba(249,115,22,.55),transparent 70%),radial-gradient(ellipse 45% 35% at 78% 100%,rgba(249,115,22,.55),transparent 70%),linear-gradient(0deg,rgba(220,38,38,.45),transparent 55%),${planks("#1C1917", "#141210", "#201C19")}`,
+  // The All-Star glass floor: an LED grid glowing blue.
+  led: `${tile("linear-gradient(90deg,rgba(125,211,252,.22) 1px,transparent 1px)", "14px 100%", "calc(50% - 7px) 0")},${tile("linear-gradient(0deg,rgba(125,211,252,.22) 1px,transparent 1px)", "100% 14px")},radial-gradient(ellipse at 50% 35%,#1E3A8A,#0B1026 72%)`,
+  // A night sky: stars over deep indigo, mirrored side to side.
+  starfield: `${[
+    [18, 22],
+    [82, 22],
+    [30, 60],
+    [70, 60],
+    [10, 78],
+    [90, 78],
+    [42, 35],
+    [58, 35],
+    [24, 92],
+    [76, 92],
+  ]
+    .map(([x, y]) => `radial-gradient(1.2px 1.2px at ${x}% ${y}%,#FFFFFF,transparent)`)
+    .join(",")},radial-gradient(ellipse at 50% 0%,#312E81,#05050F 75%)`,
+  // Walnut herringbone, an old library's floor.
+  walnutHerringbone: herringbone("rgba(0,0,0,.22)", "rgba(255,214,150,.10)", "#6B4423"),
+  // White Carrara with gold veins.
+  carrara:
+    "linear-gradient(118deg,transparent 38%,rgba(212,160,23,.55) 38.6%,transparent 39.6%),linear-gradient(62deg,transparent 60%,rgba(212,160,23,.45) 60.5%,transparent 61.3%),linear-gradient(150deg,transparent 72%,rgba(120,113,108,.22) 72.5%,transparent 74%),linear-gradient(30deg,transparent 20%,rgba(120,113,108,.16) 20.5%,transparent 22%),radial-gradient(ellipse at 50% 30%,#FFFFFF,#E9E4DB)",
 };
 
-/** The lane's paint: its color and second color in the court's pattern. */
+/** The lane's paint: its color and second color in the court's pattern, centered across the lane. */
 function paintOf(style: PaintStyle, paint: string, trim: string): string {
   switch (style) {
     case "gradient":
@@ -34,17 +86,25 @@ function paintOf(style: PaintStyle, paint: string, trim: string): string {
     case "stripes":
       return `repeating-linear-gradient(45deg,${paint} 0 9px,${trim} 9px 13px)`;
     case "pinstripes":
-      return `repeating-linear-gradient(90deg,${paint} 0 7px,${trim} 7px 8px)`;
+      // A stripe down the middle, the rest spaced out from it.
+      return `${tile(`linear-gradient(90deg,${paint} 0 3.5px,${trim} 3.5px 4.5px,${paint} 4.5px 8px)`, "8px 100%")},${paint}`;
+    case "bars":
+      return `${tile(`linear-gradient(90deg,${trim} 0 3px,${paint} 3px 9px,${trim} 9px 12px)`, "12px 100%")},${paint}`;
     case "checker":
-      return `repeating-conic-gradient(${paint} 0 25%,${trim} 0 50%) 0 0/12px 12px`;
+      return tile(`repeating-conic-gradient(${paint} 0 25%,${trim} 0 50%)`, "12px 12px");
     case "honeycomb":
-      return `radial-gradient(${trim} 28%,transparent 32%) 0 0/12px 12px,radial-gradient(${trim} 28%,transparent 32%) 6px 6px/12px 12px,${paint}`;
+      return `${tile(`radial-gradient(${trim} 28%,transparent 32%)`, "12px 12px")},${tile(`radial-gradient(${trim} 28%,transparent 32%)`, "12px 12px", "calc(50% + 6px) 6px")},${paint}`;
     case "dots":
-      return `radial-gradient(${trim} 1.5px,transparent 2px) 0 0/8px 8px,${paint}`;
+      return `${tile(`radial-gradient(${trim} 1.5px,transparent 2px)`, "8px 8px")},${paint}`;
+    case "stars":
+      return `${tile(`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'><polygon points='6,1.5 7.1,4.6 10.4,4.6 7.7,6.5 8.7,9.6 6,7.7 3.3,9.6 4.3,6.5 1.6,4.6 4.9,4.6' fill='${trim}'/></svg>`)}")`, "12px 12px")},${paint}`;
     case "chevron":
-      return `linear-gradient(135deg,${trim} 25%,transparent 25%) -6px 0/12px 12px,linear-gradient(225deg,${trim} 25%,transparent 25%) -6px 0/12px 12px,${paint}`;
+      return `${tile(`linear-gradient(135deg,${trim} 25%,transparent 25%)`, "12px 12px", "calc(50% - 6px) 0")},${tile(`linear-gradient(225deg,${trim} 25%,transparent 25%)`, "12px 12px", "calc(50% - 6px) 0")},${paint}`;
     case "rays":
-      return `repeating-conic-gradient(from 0deg at 50% 0%,${paint} 0 9deg,${trim} 9deg 18deg)`;
+      // The rays fan out from the rim; one runs straight down the middle.
+      return `repeating-conic-gradient(from -4.5deg at 50% 0%,${paint} 0 9deg,${trim} 9deg 18deg)`;
+    case "veins":
+      return `linear-gradient(120deg,transparent 30%,${trim} 31%,transparent 33%),linear-gradient(60deg,transparent 62%,${trim} 63%,transparent 64.5%),linear-gradient(160deg,transparent 75%,rgba(255,255,255,.18) 76%,transparent 78%),${paint}`;
     case "outline":
       return "transparent";
     default:
@@ -107,6 +167,9 @@ const pctX = (ft: number) => `${(ft / W_FT) * 100}%`;
 const pctY = (ft: number) => `${(ft / L_FT) * 100}%`;
 // The 3-point line: corners 3 ft in, then the 23.75 ft arc around the rim (5.25 ft from the baseline).
 const RIM_Y = 5.25;
+// The backboard 4 ft out, and the rim's 18 in across.
+const BOARD_Y = 4;
+const RIM_R = 0.75;
 const ARC_R = 23.75;
 const CORNER_Y = RIM_Y + Math.sqrt(ARC_R ** 2 - 22 ** 2);
 const THREE = `M3 0 L3 ${CORNER_Y} A${ARC_R} ${ARC_R} 0 0 0 47 ${CORNER_Y} L47 0`;
@@ -129,15 +192,21 @@ export default function CourtLines({
 }: {
   court: Court;
   fit?: "width" | "height";
-  /** The court's tier: II to IV add a light sweep, glowing lines, then a pulse of light (glints for a court that
-   *  already does one); V spotlights crossing the floor. */
+  /** The court's tier: II a mirror shine and the city's name glowing, III LED lines, IV the center mark pulsing,
+   *  V spotlights and confetti (COURT_LADDER). A court with a story: spotlights from II, then its story an act at a
+   *  time (courtTierShow). */
   tier?: Tier;
 }) {
   const line = court.lines;
+  // Dark lines glow in a light color (a dark glow is a smudge): the trim if it's light, else white.
+  const glowInk = light(line) ? line : light(court.trim) ? court.trim : W;
   const base = [...(court.shimmer ? (["shimmer"] as const) : []), ...(court.glow ? (["glow"] as const) : [])];
-  const effects = tierEffects(COURT_EFFECTS, base, tier);
+  const Story = court.story && STORIES[court.story];
+  const { effects, acts } = courtTierShow(!!Story, base, tier);
+  // The court's lights (LED lines, the center's pulse): its first light color of trim, lane and lines, else white.
+  const accent = [court.trim, court.paint, line].find((c) => /^#[0-9a-f]{6}$/i.test(c) && light(c)) ?? W;
   const lit = effects.has("glow");
-  const glow = lit ? `0 0 6px ${line}, 0 0 2px ${line}` : undefined;
+  const glow = lit ? `0 0 6px ${glowInk}, 0 0 2px ${glowInk}` : undefined;
   const lineStyle: CSSProperties = { borderColor: line, boxShadow: glow };
   const shape = SHAPES[court.centerShape];
   const round = !shape;
@@ -146,13 +215,19 @@ export default function CourtLines({
   return (
     <div
       className="pointer-events-none absolute inset-0"
-      style={{ background: apron?.color, borderRadius: "inherit" }}
+      style={{ background: apron?.pattern ? `${apron.pattern},${apron.color}` : apron?.color, borderRadius: "inherit" }}
       aria-hidden
     >
       {apron && (
         <span
-          className="absolute inset-x-0 top-0 truncate text-center text-3xs font-black uppercase tracking-[0.3em]"
-          style={{ color: apronInk(apron.color, court.trim, line), lineHeight: "14px" }}
+          className={`absolute inset-x-0 top-0 truncate text-center text-3xs font-black uppercase tracking-[0.3em] ${effects.has("cityGlow") ? "court-city-glow" : ""}`}
+          style={
+            {
+              color: apronInk(apron.color, court.trim, line),
+              lineHeight: "14px",
+              "--court-glow": apronInk(apron.color, court.trim, line),
+            } as CSSProperties
+          }
         >
           {apron.text}
         </span>
@@ -186,22 +261,34 @@ export default function CourtLines({
               background: paintOf(court.paintStyle, court.paint, court.trim),
               border: `2px solid ${line}`,
               borderTop: 0,
-              boxShadow:
-                glow ??
-                (court.paintStyle === "outline" ? `inset 0 0 0 3px ${court.trim}` : `inset 0 0 0 2px ${court.trim}`),
+              boxShadow: [
+                glow,
+                court.paintStyle === "outline" ? `inset 0 0 0 3px ${court.trim}` : `inset 0 0 0 2px ${court.trim}`,
+              ]
+                .filter(Boolean)
+                .join(","),
             }}
           />
           <svg
             className="absolute inset-0 h-full w-full overflow-visible"
             viewBox={`0 0 ${W_FT} ${L_FT}`}
             preserveAspectRatio="none"
-            style={lit ? { filter: `drop-shadow(0 0 3px ${line})` } : undefined}
+            style={lit ? { filter: `drop-shadow(0 0 3px ${glowInk})` } : undefined}
           >
             <path d={THREE} {...stroke} />
-            {/* Free-throw circle, the backboard and the rim. */}
+            {/* Free-throw circle, then the hoop: the backboard, and a thin orange rim hung from it by a short neck. */}
             <circle cx={25} cy={19} r={6} {...stroke} />
-            <line x1={22} y1={4} x2={28} y2={4} {...stroke} />
-            <circle cx={25} cy={RIM_Y} r={0.9} {...stroke} />
+            <line
+              x1={22}
+              y1={BOARD_Y}
+              x2={28}
+              y2={BOARD_Y}
+              {...stroke}
+              stroke={hoopInk(line, court.paint, court.trim)}
+              strokeWidth={1.25}
+            />
+            <rect x={24.8} y={BOARD_Y} width={0.4} height={RIM_Y - RIM_R - BOARD_Y} fill={RIM} />
+            <circle cx={25} cy={RIM_Y} r={RIM_R} {...stroke} stroke={RIM} strokeWidth={1.25} />
             {/* The half-court line along the bottom. */}
             <line x1={0} y1={L_FT} x2={W_FT} y2={L_FT} {...stroke} />
           </svg>
@@ -233,20 +320,41 @@ export default function CourtLines({
               </>
             )}
           </div>
+          <CourtTierFx effects={effects} paint={court.paint} accent={accent} three={THREE} />
         </div>
-        {effects.has("pulse") && (
-          <div className="cosmetic-pulse-in absolute inset-0" style={{ ["--cosmetic-glow" as string]: line }} />
-        )}
         {effects.has("shimmer") && (
           <div className="absolute inset-0 overflow-hidden">
+            {/* A polished floor: a still gloss, and a light sweeping across it. */}
+            <div
+              className="absolute inset-0"
+              style={{
+                background:
+                  "linear-gradient(115deg,transparent 28%,rgba(255,255,255,.16) 42%,rgba(255,255,255,.05) 50%,transparent 62%)",
+              }}
+            />
             <div className="cosmetic-sweep absolute inset-y-0 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/25 to-transparent" />
           </div>
         )}
-        {effects.has("glints") && <Glints size={10} />}
         {effects.has("spotlight") && <Spotlights />}
+        {effects.has("confetti") && <CourtConfetti colors={confettiColors(court, accent)} />}
+        {Story && acts > 0 && <Story acts={acts as 1 | 2 | 3} />}
       </div>
     </div>
   );
 }
 
 const W = "#FFFFFF";
+
+/** Confetti in the court's own colors, each once, with white. */
+function confettiColors(court: Court, accent: string): string[] {
+  const colors = [court.paint, accent, court.trim, court.center, court.apron?.color, W];
+  return Array.from(new Set(colors.filter((c): c is string => !!c && /^#[0-9a-f]{6}$/i.test(c))));
+}
+const RIM = "#F97316";
+
+/** The backboard's color: the lines if they show on the lane, else the trim, else white. */
+function hoopInk(line: string, paint: string, trim: string): string {
+  const hex = (c: string) => /^#[0-9a-f]{6}$/i.test(c);
+  for (const c of [line, trim]) if (hex(c) && hex(paint) && contrast(c, paint) >= 2) return c;
+  return W;
+}

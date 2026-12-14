@@ -2,7 +2,6 @@ import Icon from "@/components/ui/Icon";
 import type { ProfileStyle } from "@/domain/progression/cosmetics";
 import {
   ownedTier,
-  TIER_BLURBS,
   TIER_NAMES,
   tierItem,
   tierPrice,
@@ -10,7 +9,7 @@ import {
   type Tier,
   type UpperTier,
 } from "@/domain/progression/cosmeticTiers";
-import { slotTierPatch, tierOnePrice, type WornItem } from "@/domain/progression/lockerSlots";
+import { slotTierPatch, tierBlurb, tierOnePrice, type WornItem } from "@/domain/progression/lockerSlots";
 
 /** I to V: wear a tier you own, buy the next one up, the rest locked. */
 export default function LockerTierChips({
@@ -42,7 +41,7 @@ export default function LockerTierChips({
               className={`${chip} ${wearing ? "bg-brand-500 text-neutral-950" : "bg-neutral-800 text-neutral-200 hover:bg-neutral-700"}`}
               disabled={busy || wearing}
               aria-pressed={wearing}
-              title={t === 1 ? "Tier I" : `Tier ${TIER_NAMES[t]}: ${TIER_BLURBS[item.slot][t as UpperTier]}`}
+              title={t === 1 ? "Tier I" : `Tier ${TIER_NAMES[t]}: ${tierBlurb(item.slot, item.key, t as UpperTier)}`}
               onClick={() => onWear(slotTierPatch(item.slot, t))}
             >
               {TIER_NAMES[t]}
@@ -67,7 +66,7 @@ export default function LockerTierChips({
             key={t}
             className={`${chip} bg-amber-500/20 text-amber-200 hover:bg-amber-500/30 disabled:opacity-40`}
             disabled={busy || coins < price}
-            title={`Tier ${TIER_NAMES[t]} ${TIER_BLURBS[item.slot][t as UpperTier]}`}
+            title={`Tier ${TIER_NAMES[t]} ${tierBlurb(item.slot, item.key, t as UpperTier)}`}
             onClick={() => onBuy(tierItem(item.slot, item.key, t), slotTierPatch(item.slot, t))}
           >
             {TIER_NAMES[t]} <Icon name="toll" /> {price.toLocaleString()}

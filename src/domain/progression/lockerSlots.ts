@@ -1,11 +1,31 @@
 import { isLockerJerseyKey, jerseyAvatarPlayer, jerseyKey } from "@/domain/players/jerseyAvatar";
 import { JERSEYS } from "@/domain/players/jerseyIndex.generated";
 import { COINS } from "./coins";
-import { NAME_COLORS, RINGS, type ProfileStyle } from "./cosmetics";
-import { isCosmeticTeam } from "./franchises";
-import { COURTS, HEADERS, isPremiumItem, PREMIUM_SETS } from "./premiumCosmetics";
-import { parseTierItem, SLOTS, tierPrice, type Slot, type Tier, type UpperTier } from "./cosmeticTiers";
-import { isKitKey, pinnyKit } from "./practiceKits";
+import { COLOR_FAMILIES, FAMILY_OF, NAME_COLORS, RINGS, type ProfileStyle } from "./cosmetics";
+import { cosmeticTeamIndex, isCosmeticTeam } from "./franchises";
+import { bannerKind, bannerOf, courtOf, ownedAs } from "./cosmeticMixes";
+import {
+  COURT_FAMILY,
+  COURTS,
+  HEADER_FAMILY,
+  HEADERS,
+  isPremiumItem,
+  PREMIUM_SECTIONS,
+  BANNER_SCENES,
+} from "./premiumCosmetics";
+import {
+  BANNER_BLURBS,
+  parseTierItem,
+  SLOTS,
+  TIER_BLURBS,
+  tierPrice,
+  type Slot,
+  type Tier,
+  type UpperTier,
+} from "./cosmeticTiers";
+import { isKitKey, kitKey, KITS, pinnyKit } from "./practiceKits";
+import { kitPrice, kitTeam } from "./teamKits";
+import { jerseyEra } from "@/domain/players/jerseyEras";
 
 /**
  * The locker's five slots (jersey, name, ring, court, header): what's worn
@@ -28,43 +48,59 @@ export function jerseyGroup(key: string): JerseyGroup | null {
 }
 
 /**
- * Tier I's price of an item, or null if there's no such item for sale. Jerseys: the locker's
- * (src/domain/players/jerseyCatalog). The practice kits' defaults are everyone's and never sold.
+ * Tier I's price of an item, or null if there's no such item for sale. One rule for every slot: a jersey by
+ * its group (src/domain/players/jerseyCatalog); a name color, ring, court or banner by its tab: a solid color,
+ * a gradient within one color family, a team's (COINS.SHOP_PRICES), or Premium (COINS.PREMIUM_PRICES). The
+ * practice kits' defaults are everyone's and never sold.
  */
 export function tierOnePrice(slot: Slot, key: string): number | null {
   if (isKitKey(key)) return null;
-  // The Premium shelf has its own ladder (COINS.PREMIUM_PRICES).
+  if (slot === "jersey") return isLockerJerseyKey(key) ? COINS.JERSEY_COSTS[jerseyGroup(key)!] : null;
+  if (!itemExists(slot, key)) return null;
   if (isPremiumItem(slot, key)) return COINS.PREMIUM_PRICES[0];
-  const own = <T>(table: Record<string, T>): T | undefined =>
-    Object.prototype.hasOwnProperty.call(table, key) ? table[key] : undefined;
+  if (isCosmeticTeam(key)) return COINS.SHOP_PRICES.team;
+  // A style to build in ("mix-blend").
+  const mix = /^mix-([a-z0-9]+)$/.exec(key);
+  if (mix && (slot === "header" || slot === "court")) {
+    const prices: Record<string, number> = COINS.MIX_PRICES[slot];
+    return prices[mix[1]] ?? null;
+  }
+  return isGradientItem(slot, key) ? COINS.SHOP_PRICES.gradient : COINS.SHOP_PRICES.solid;
+}
+
+/** Whether a name color, ring, court or banner of that key exists. */
+function itemExists(slot: Exclude<Slot, "jersey">, key: string): boolean {
+  const has = (table: object) => Object.prototype.hasOwnProperty.call(table, key);
   switch (slot) {
-    case "jersey":
-      return isLockerJerseyKey(key) ? COINS.JERSEY_COSTS[jerseyGroup(key)!] : null;
     case "color":
-      return own(NAME_COLORS)?.cost ?? null;
+      return has(NAME_COLORS);
     case "ring":
-      return own(RINGS)?.cost ?? null;
+      return has(RINGS);
     case "court":
-      return own(COURTS)?.cost ?? null;
+      return has(COURTS);
     case "header":
-      return own(HEADERS)?.cost ?? null;
+      return has(HEADERS);
   }
 }
 
-/** What a cosmetic id costs at its tier ("ring:gold@2"), or null if it isn't one. */
+/** What a cosmetic id costs at its tier ("ring:gold@2"), or a team's kit ("uniform:lakers:alt"), or null if it isn't one. */
 export function cosmeticPrice(id: string): number | null {
+  if (id.startsWith("uniform:")) return kitPrice(id);
   const item = parseTierItem(id);
   if (!item) return null;
-  // Premium items have their own ladder (10,000, 25,000, 50,000).
-  if (isPremiumItem(item.slot, item.key)) return COINS.PREMIUM_PRICES[item.tier - 1] ?? null;
   const base = tierOnePrice(item.slot, item.key);
-  return base === null ? null : tierPrice(base, item.tier);
+  if (base === null) return null;
+  // Premium items have their own ladder (10,000 up to 100,000).
+  return isPremiumItem(item.slot, item.key) ? COINS.PREMIUM_PRICES[item.tier - 1] : tierPrice(base, item.tier);
 }
 
 export interface WornItem {
   slot: Slot;
-  /** The item's key in its table ("gold", "BOS", "kit-fog", a jersey's player id, "pinny:fog"). */
+  /** The item's key in its table ("gold", "BOS", "kit-fog", a jersey's player id, "pinny:fog"): what's bought, and
+   *  its tiers. A built banner or court's is its style ("mix-blend"). */
   key: string;
+  /** What's worn, when it isn't the key: a built banner or court ("mix-blend.red.purple"). */
+  id?: string;
   label: string;
   tier: Tier;
   /** A practice kit's default: everyone's, with no tiers. */
@@ -75,27 +111,40 @@ export interface WornItem {
 export function wornItems(style: ProfileStyle): Record<Slot, WornItem | null> {
   const item = (slot: Slot, key: string | undefined, label: string | undefined, tier: UpperTier | undefined) =>
     key && label ? { slot, key, label, tier: (tier ?? 1) as Tier, ...(isKitKey(key) ? { default: true } : {}) } : null;
+  // A court or banner: its tiers are its style's when it's built.
+  const built = (slot: "court" | "header", id: string | undefined, label: string | undefined, tier?: UpperTier) => {
+    const worn = item(slot, id && ownedAs(slot, id), label, tier);
+    return worn && id && worn.key !== id ? { ...worn, id } : worn;
+  };
   const pinny = pinnyKit(style.avatar);
   const legend = jerseyAvatarPlayer(style.avatar);
   // Another number he wore is its own jersey ("12-8").
   const jersey = jerseyKey(style.avatar) ?? undefined;
-  const setOr = (key: string | undefined, table: Record<string, { label: string }>) =>
-    key ? (PREMIUM_SETS[key]?.label ?? table[key]?.label) : undefined;
+  const labelOf = (key: string | undefined, table: Record<string, { label: string }>) =>
+    key ? table[key]?.label : undefined;
   const worn: Record<Slot, WornItem | null> = {
     jersey: pinny
       ? { slot: "jersey", key: style.avatar!, label: `${pinny.label} practice jersey`, tier: 1, default: true }
       : item(
           "jersey",
           jersey,
-          legend ? (jersey?.includes("-") ? `${legend.name} #${legend.number}` : legend.name) : undefined,
+          legend
+            ? `${jersey?.includes("-") ? `${legend.name} #${legend.number}` : legend.name}${kitLabel(legend, style.uniform)}`
+            : undefined,
           style.avatarTier,
         ),
-    color: item("color", style.color, setOr(style.color, NAME_COLORS), style.colorTier),
-    ring: item("ring", style.ring, setOr(style.ring, RINGS), style.ringTier),
-    court: item("court", style.court, style.court ? COURTS[style.court]?.label : undefined, style.courtTier),
-    header: item("header", style.header, style.header ? HEADERS[style.header]?.label : undefined, style.headerTier),
+    color: item("color", style.color, labelOf(style.color, NAME_COLORS), style.colorTier),
+    ring: item("ring", style.ring, labelOf(style.ring, RINGS), style.ringTier),
+    court: built("court", style.court, courtOf(style.court)?.label, style.courtTier),
+    header: built("header", style.header, bannerOf(style.header)?.label, style.headerTier),
   };
   return Object.fromEntries(SLOTS.map((s) => [s, worn[s]])) as Record<Slot, WornItem | null>;
+}
+
+/** " · Purple" for a jersey worn in one of its team's other kits, named as its era names it. */
+function kitLabel(legend: { teams: string[]; season?: number }, uniform: ProfileStyle["uniform"]): string {
+  const era = uniform ? jerseyEra(kitTeam(legend.teams[0] ?? ""), legend.season) : null;
+  return era && uniform ? ` · ${era.kits[uniform].name}` : "";
 }
 
 const TIER_FIELD = {
@@ -112,7 +161,7 @@ export function slotTierPatch(slot: Slot, tier: Tier): Partial<ProfileStyle> {
 }
 
 /** The locker's categories: each slot's items in groups, Default first and Premium last. */
-export type LockerCategory = "default" | "platinum" | "diamond" | "galaxy" | "colors" | "teams" | "special" | "premium";
+export type LockerCategory = "default" | "platinum" | "diamond" | "galaxy" | "colors" | "teams" | "premium";
 
 export const CATEGORY_LABELS: Record<LockerCategory, string> = {
   default: "Default",
@@ -121,7 +170,6 @@ export const CATEGORY_LABELS: Record<LockerCategory, string> = {
   galaxy: "Galaxy",
   colors: "Colors",
   teams: "Teams",
-  special: "Special",
   premium: "Premium",
 };
 
@@ -129,7 +177,7 @@ export const SLOT_CATEGORIES: Record<Slot, readonly LockerCategory[]> = {
   jersey: ["default", "platinum", "diamond", "galaxy"],
   color: ["default", "colors", "teams", "premium"],
   ring: ["default", "colors", "teams", "premium"],
-  court: ["default", "teams", "special", "premium"],
+  court: ["default", "colors", "teams", "premium"],
   header: ["default", "colors", "teams", "premium"],
 };
 
@@ -139,15 +187,24 @@ export function itemCategory(slot: Slot, key: string): LockerCategory {
   if (slot === "jersey") return jerseyGroup(key) ?? "platinum";
   if (isCosmeticTeam(key)) return "teams";
   if (isPremiumItem(slot, key)) return "premium";
-  return slot === "court" ? "special" : "colors";
+  return "colors";
 }
 
 /**
- * Whether a name color or ring in Colors is a gradient: the locker shows the solids first, then the
- * gradients on rows of their own.
+ * Whether an item in Colors is a gradient (two shades of one color family) rather than a solid color: it costs
+ * more, and the locker shows the solids first, then the gradients on rows of their own.
  */
-export function isGradientItem(slot: "color" | "ring", key: string): boolean {
-  return slot === "color" ? !!NAME_COLORS[key]?.gradient : !!RINGS[key]?.css.startsWith("conic");
+export function isGradientItem(slot: Exclude<Slot, "jersey">, key: string): boolean {
+  switch (slot) {
+    case "color":
+      return !!NAME_COLORS[key]?.gradient;
+    case "ring":
+      return !!RINGS[key]?.css.includes("gradient");
+    case "court":
+      return COURTS[key]?.paintStyle === "gradient";
+    case "header":
+      return !!HEADERS[key]?.css.includes("gradient");
+  }
 }
 
 /**
@@ -174,3 +231,52 @@ const gcd = (a: number, b: number): number => (b === 0 ? a : gcd(b, a % b));
 /** An achievement's description as a locked tile's hint: its first sentence (what to do, not what it unlocks). */
 export const unlockHint = (description: string): string =>
   /^[^.!?]*[.!?]?/.exec(description)?.[0]?.trim() || description;
+
+/**
+ * A locker category's items in the order the locker shows them, as grids: the defaults in the kits' order;
+ * Colors as a grid per color family for names and rings (red to pink, then the neutrals; each its solid, then its
+ * gradients); courts and banners one run of the families, each its solid then its gradient; the teams A to Z (the Vancouver Grizzlies beside the
+ * Grizzlies); Premium easiest to earn first, courts and banners in two (their stories or scenes, then the sets: PREMIUM_SECTIONS).
+ */
+export function lockerItems(slot: Exclude<Slot, "jersey">, category: LockerCategory): string[][] {
+  if (category === "default") return [KITS.map((k) => kitKey(k.id))];
+  if (category === "premium") return PREMIUM_SECTIONS[slot].map(([, ids]) => [...ids]);
+  const table = { color: NAME_COLORS, ring: RINGS, court: COURTS, header: HEADERS }[slot];
+  const ids = Object.keys(table).filter((id) => itemCategory(slot, id) === category);
+  if (category === "teams") return [ids.sort((a, b) => cosmeticTeamIndex(a) - cosmeticTeamIndex(b))];
+  const solidFirst = (group: string[]) => [
+    ...group.filter((id) => !isGradientItem(slot, id)),
+    ...group.filter((id) => isGradientItem(slot, id)),
+  ];
+  // Names and rings: a row per color family, its solid first, then its gradients.
+  if (slot === "color" || slot === "ring") {
+    const families = FAMILY_OF[slot];
+    // Within a family, in the order FAMILY_OF lists them (light to dark, plain to flashy).
+    const order = Object.keys(families);
+    const byOrder = (a: string, b: string) => order.indexOf(a) - order.indexOf(b);
+    return [
+      ...COLOR_FAMILIES.map((f) => solidFirst(ids.filter((id) => families[id] === f).sort(byOrder))),
+      ids.filter((id) => !families[id]),
+    ].filter((g) => g.length > 0);
+  }
+  // Courts and banners: one run of the families, each its solid then its gradient (for courts, two families to a
+  // row on a wide screen).
+  const family = slot === "court" ? COURT_FAMILY : HEADER_FAMILY;
+  const order = Object.keys(family);
+  return [ids.filter((id) => family[id]).sort((a, b) => order.indexOf(a) - order.indexOf(b))];
+}
+
+/** A Premium court's story tiers, in a few words. */
+const STORY_BLURBS: Record<UpperTier, string> = {
+  2: "spotlights",
+  3: "its story, act one",
+  4: "act two",
+  5: "the whole story",
+};
+
+/** What an item's tier adds, in a few words, for the locker: by slot, by kind for banners, by story for courts. */
+export function tierBlurb(slot: Slot, key: string, tier: UpperTier): string {
+  if (slot === "header") return BANNER_SCENES[key]?.[tier - 2] ?? BANNER_BLURBS[bannerKind(key)][tier];
+  if (slot === "court" && COURTS[key]?.story) return STORY_BLURBS[tier];
+  return TIER_BLURBS[slot][tier];
+}

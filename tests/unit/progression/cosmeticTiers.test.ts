@@ -5,10 +5,11 @@ import assert from "node:assert/strict";
 import { COINS } from "@/domain/progression/coins";
 import {
   bestTier,
-  COURT_EFFECTS,
+  courtTierShow,
   jerseyFoil,
+  jerseySparkles,
   slotTiers,
-  HEADER_EFFECTS,
+  bannerTierShow,
   ownedTier,
   parseTierItem,
   RING_EFFECTS,
@@ -20,21 +21,14 @@ import {
   withTier,
 } from "@/domain/progression/cosmeticTiers";
 
-const [, TWO, THREE] = COINS.TIER_PRICE_STEPS;
-
 // ── Happy ────────────────────────────────────────────────────────────
 
-test("tier I costs its own price; II and III cost it times their step, rounded to 50", () => {
+test("tier I costs its own price; II to V cost it times 2, 4, 10 and 20: round numbers, no cap", () => {
   assert.deepEqual(
-    [tierPrice(150, 1), tierPrice(150, 2), tierPrice(150, 3)],
-    [150, Math.round((150 * TWO) / 50) * 50, Math.round((150 * THREE) / 50) * 50],
+    ([1, 2, 3, 4, 5] as const).map((t) => tierPrice(500, t)),
+    [500, 1000, 2000, 5000, 10_000],
   );
-  assert.deepEqual([tierPrice(2000, 2), tierPrice(2000, 3)], [2000 * TWO, 2000 * THREE]);
-});
-
-test("no tier costs more than the cap", () => {
-  assert.equal(tierPrice(10_000, 3), COINS.TIER_PRICE_CAP);
-  assert.ok(10_000 * THREE > COINS.TIER_PRICE_CAP);
+  assert.deepEqual([tierPrice(2500, 4), tierPrice(2500, 5)], [25_000, 50_000]);
 });
 
 test("an item's tier ids: I is the bare id, II and III carry @2 and @3, and read back", () => {
@@ -61,27 +55,28 @@ test("each tier adds the next effect on the slot's ladder, and V the slot's top 
     ([1, 2, 3, 4, 5] as const).map((t) => Array.from(tierEffects(RING_EFFECTS, [], t))),
     [[], ["spin"], ["spin", "glow"], ["spin", "glow", "glints"], ["spin", "glow", "glints", "halo"]],
   );
-  // A court with nothing at tier I: a light sweep, glowing lines, a pulse, then spotlights (never the spare glints).
-  assert.deepEqual(Array.from(tierEffects(COURT_EFFECTS, [], 5)), ["shimmer", "glow", "pulse", "spotlight"]);
 });
 
 test("an item that already does something at tier I gets the next thing on the ladder instead, and still the top one at V", () => {
-  // A drifting banner (Aurora) already moves: II adds the sweep, III the glow, IV glints, V spotlights.
-  assert.deepEqual(Array.from(tierEffects(HEADER_EFFECTS, ["move"], 2)).sort(), ["move", "sweep"]);
-  assert.deepEqual(Array.from(tierEffects(HEADER_EFFECTS, ["move"], 4)).sort(), ["glints", "glow", "move", "sweep"]);
-  assert.deepEqual(Array.from(tierEffects(HEADER_EFFECTS, ["move"], 5)).sort(), [
-    "glints",
-    "glow",
-    "move",
-    "spotlight",
-    "sweep",
-  ]);
-  // Glowing lines (Neon): II adds the shimmer, III the pulse.
-  assert.deepEqual(Array.from(tierEffects(COURT_EFFECTS, ["glow"], 3)).sort(), ["glow", "pulse", "shimmer"]);
+  // A ring that already glows: II adds the spin, then glints, V the halo.
+  assert.deepEqual(Array.from(tierEffects(RING_EFFECTS, ["glow"], 2)).sort(), ["glow", "spin"]);
+  assert.deepEqual(Array.from(tierEffects(RING_EFFECTS, ["glow"], 4)).sort(), ["glints", "glow", "spin"]);
+  assert.deepEqual(Array.from(tierEffects(RING_EFFECTS, ["glow"], 5)).sort(), ["glints", "glow", "halo", "spin"]);
 });
 
-test("a banner's ladder moves its own design first (no gradient wash)", () => {
-  assert.deepEqual(Array.from(tierEffects(HEADER_EFFECTS, [], 2)), ["move"]);
+test("each kind of banner climbs its own ladder, adding each tier's decorations on top of the ones below", () => {
+  assert.deepEqual(
+    ([1, 2, 3, 4, 5] as const).map((t) => Array.from(bannerTierShow("team", t))),
+    [
+      [],
+      ["slide", "arena"],
+      ["slide", "arena", "crowd"],
+      ["slide", "arena", "crowd", "flashes"],
+      ["slide", "arena", "crowd", "flashes", "spotlight"],
+    ],
+  );
+  assert.deepEqual(Array.from(bannerTierShow("solid", 5)), ["gloss", "edge", "led", "rings", "confetti"]);
+  assert.deepEqual(Array.from(bannerTierShow("gradient", 3)), ["sweep", "glitter"]);
 });
 
 test("a worn court or header and its tier travel as one value and split back", () => {
@@ -144,12 +139,66 @@ test("a jersey's tiers IV and V cost tier I's price times their step", () => {
   );
 });
 
-test("a jersey's sheen at each tier: none, silver, gold, diamond, prism", () => {
-  assert.deepEqual(([1, 2, 3, 4, 5] as const).map(jerseyFoil), [undefined, "silver", "gold", "diamond", "prism"]);
+test("a jersey's sheen at each tier: none, silver, gold, then its group's own from IV", () => {
+  const tiers = [1, 2, 3, 4, 5] as const;
+  assert.deepEqual(
+    tiers.map((t) => jerseyFoil(t, "galaxy")),
+    [undefined, "silver", "gold", "prism", "prism"],
+  );
+  assert.deepEqual(
+    [jerseyFoil(4, "diamond"), jerseyFoil(4, "platinum"), jerseyFoil(5, "diamond"), jerseyFoil(5, "platinum")],
+    ["diamond", "platinum", "diamond", "platinum"],
+  );
+});
+
+test("only tier V sparkles", () => {
+  assert.deepEqual(([1, 2, 3, 4, 5] as const).map(jerseySparkles), [false, false, false, false, true]);
+});
+
+test("a jersey without a known group takes the platinum sheen from IV", () => {
+  assert.equal(jerseyFoil(4), "platinum");
 });
 
 test("the jersey tier owned and worn reaches V", () => {
   const owned = ["jersey:12", "jersey:12@2", "jersey:12@3", "jersey:12@4", "jersey:12@5"];
   assert.equal(ownedTier("jersey", "12", owned), 5);
   assert.equal(bestTier("jersey", "12", owned), 5);
+});
+
+// ── A court's tiers (courtTierShow) ─────────────────────────────────
+
+test("a court with a story: spotlights from tier II, then its story an act at a time from III to V", () => {
+  assert.deepEqual(
+    ([1, 2, 3, 4, 5] as const).map((t) => {
+      const { effects, acts } = courtTierShow(true, [], t);
+      return [effects.has("spotlight"), acts];
+    }),
+    [
+      [false, 0],
+      [true, 0],
+      [true, 1],
+      [true, 2],
+      [true, 3],
+    ],
+  );
+  assert.ok(courtTierShow(true, ["glow"], 1).effects.has("glow"), "it keeps what it does at tier I");
+});
+
+test("a court without a story adds each tier's effects on top of the ones below and tells no story", () => {
+  assert.deepEqual(
+    ([1, 2, 3, 4, 5] as const).map((t) => Array.from(courtTierShow(false, [], t).effects)),
+    [
+      [],
+      ["mirror", "cityGlow"],
+      ["mirror", "cityGlow", "led"],
+      ["mirror", "cityGlow", "led", "pulse"],
+      ["mirror", "cityGlow", "led", "pulse", "spotlight", "confetti"],
+    ],
+  );
+  assert.equal(courtTierShow(false, [], 5).acts, 0);
+  assert.ok(courtTierShow(false, ["shimmer"], 3).effects.has("shimmer"), "it keeps what it does at tier I");
+});
+
+test("a story court at tier I shows nothing extra", () => {
+  assert.deepEqual(courtTierShow(true, [], 1), { effects: new Set(), acts: 0 });
 });

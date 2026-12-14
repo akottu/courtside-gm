@@ -84,9 +84,13 @@ export const cpuGames: Golden<{ seed: string; cat: string; policy: number }> = {
 // it's now Pound (91), as in the Space Jam Toons pool. These games draw from players.json,
 // and one game per pool moves (g57, all in part 2); with the old record the old digests
 // come back. All games: 90a969d2…3be10b0d7.
+// Dec 13 2026: six cards' teams fixed in players.json (Chance the Rapper, Jack Harlow, Quavo and
+// Drake to Celebrity; Bo Cruz to the Celtics and Kermit Wilts to the 76ers, as in Hustle). Only
+// the games that deal one of them move (g1 and g56 in every pool, parts 2 and 1); with the old
+// players.json the old digests come back. All games: 550baee4…f945dde83.
 export const CPU_GAME_DIGESTS = [
-  "75c5c927d4ac5b1b66481eb5f9448b2d42872e1c7c00dcae1f6c46a436044bd5",
-  "acb6132b74e1dcc2b07923e71f6a7959b1e0bc99739f39eba8f453263cd92f10",
+  "74f5be54a4e80bfaa05f05ad47e5bc1c7cb6e725fe65301a0a7a99579e91785f",
+  "916ee92572f0a4a024e48dc34b28e677d2883f6625f0f670738bd9845bb40f7e",
   "a817146fb95778e770ac38458c882a545332308a0082295b4f16cc14fa184b04",
   "7c508b25cc3cf0a71b67f272e8b3a613a09554213622271822d074684266ac9c",
 ];

@@ -37,11 +37,9 @@ export const SLOT_TOP_TIER: Record<Slot, Tier> = { jersey: 5, color: 5, ring: 5,
 /** A slot's tiers, I to its top. */
 export const slotTiers = (slot: Slot): Tier[] => TIERS.filter((t) => t <= SLOT_TOP_TIER[slot]);
 
-/** What a tier costs on its own, for an item whose tier I costs `base`. */
+/** What a tier costs on its own, for an item whose tier I costs `base` (Premium has its own ladder). */
 export function tierPrice(base: number, tier: Tier): number {
-  if (tier === 1) return base;
-  const raw = base * COINS.TIER_PRICE_STEPS[tier - 1];
-  return Math.min(COINS.TIER_PRICE_CAP, Math.round(raw / 50) * 50);
+  return base * COINS.TIER_PRICE_STEPS[tier - 1];
 }
 
 /** The cosmetic id for an item's tier ("ring:gold", "ring:gold@2"). */
@@ -96,6 +94,25 @@ export function tierEffects<E extends string>(ladder: readonly E[], base: readon
 }
 
 /**
+ * What a court shows at a tier. A court with a story (the Premium ones): spotlights from II, then its story an act
+ * at a time, III to V (one, two, then all three acts). Any other court climbs COURT_LADDER, keeping each tier's
+ * effects on the way up. Either way it keeps what it does at tier I.
+ */
+export function courtTierShow(
+  hasStory: boolean,
+  base: readonly CourtEffect[],
+  tier: Tier,
+): { effects: Set<CourtEffect>; acts: 0 | 1 | 2 | 3 } {
+  const effects = new Set(base);
+  if (!hasStory) {
+    for (const t of [2, 3, 4, 5] as const) if (t <= tier) COURT_LADDER[t].forEach((e) => effects.add(e));
+    return { effects, acts: 0 };
+  }
+  if (tier >= 2) effects.add("spotlight");
+  return { effects, acts: tier <= 2 ? 0 : ((tier - 2) as 1 | 2 | 3) };
+}
+
+/**
  * What higher tiers add, by slot, in order; the last rung is tier V's: a name's
  * shine (a light gliding across the letters as its glow swells), a ring's comet
  * of light inside a halo of its own colors, a court's or banner's spotlights. A rung before it that an
@@ -105,20 +122,86 @@ export function tierEffects<E extends string>(ladder: readonly E[], base: readon
  */
 export const RING_EFFECTS = ["spin", "glow", "glints", "halo"] as const;
 export const NAME_EFFECTS = ["flow", "glow", "glints", "shine"] as const;
-export const COURT_EFFECTS = ["shimmer", "glow", "pulse", "glints", "spotlight"] as const;
-export const HEADER_EFFECTS = ["move", "sweep", "glow", "glints", "spotlight"] as const;
-/** A jersey's sheen at each tier past I: silver, gold, diamond (with glints), then prism. Each replaces the last. */
-export type JerseyFoil = "silver" | "gold" | "diamond" | "prism";
-const JERSEY_FOILS: Record<UpperTier, JerseyFoil> = { 2: "silver", 3: "gold", 4: "diamond", 5: "prism" };
-export const jerseyFoil = (tier: Tier): JerseyFoil | undefined => (tier === 1 ? undefined : JERSEY_FOILS[tier]);
+/**
+ * A court's effects. Tier I looks some Premium courts have: "shimmer" (a polished floor with a light sweeping
+ * across) and "glow" (glowing lines). The rest are what tiers add (COURT_LADDER): "mirror" (the floor reflects the
+ * lane, under a gloss), "cityGlow" (the city's name on the apron glows), "led" (lights running along the lines),
+ * "pulse" (the center mark pulses, sending a shimmer across the floor each time), "spotlight", "confetti" (bursts of
+ * it in the court's colors).
+ */
+export type CourtEffect = "shimmer" | "glow" | "mirror" | "cityGlow" | "led" | "pulse" | "spotlight" | "confetti";
+/** What each tier adds to a court without a story, on top of the tiers below it. */
+export const COURT_LADDER: Record<UpperTier, readonly CourtEffect[]> = {
+  2: ["mirror", "cityGlow"],
+  3: ["led"],
+  4: ["pulse"],
+  5: ["spotlight", "confetti"],
+};
+/**
+ * A banner's tiers, by kind: each kind has its own decorations, never another's. Solids: II a gloss and a glowing
+ * edge, III LED lights running round the border, IV rings pulsing out, V confetti. Gradients: II a light sweep,
+ * III glitter rising, IV speed lines and chevrons, V lightning crackling along the edges. Teams: II the stripes
+ * sliding left for good and arena lights along the top, III the crowd, IV camera flashes, V spotlights.
+ */
+export type BannerKind = "solid" | "gradient" | "team";
+export type BannerEffect =
+  | "gloss"
+  | "edge"
+  | "led"
+  | "rings"
+  | "confetti"
+  | "sweep"
+  | "glitter"
+  | "streaks"
+  | "lightning"
+  | "slide"
+  | "arena"
+  | "crowd"
+  | "flashes"
+  | "spotlight";
+export const BANNER_LADDERS: Record<BannerKind, Record<UpperTier, readonly BannerEffect[]>> = {
+  solid: { 2: ["gloss", "edge"], 3: ["led"], 4: ["rings"], 5: ["confetti"] },
+  gradient: { 2: ["sweep"], 3: ["glitter"], 4: ["streaks"], 5: ["lightning"] },
+  team: { 2: ["slide", "arena"], 3: ["crowd"], 4: ["flashes"], 5: ["spotlight"] },
+};
+/** What a banner shows at a tier: its kind's ladder up to that tier. */
+export function bannerTierShow(kind: BannerKind, tier: Tier): Set<BannerEffect> {
+  const on = new Set<BannerEffect>();
+  for (const t of [2, 3, 4, 5] as const) if (t <= tier) BANNER_LADDERS[kind][t].forEach((e) => on.add(e));
+  return on;
+}
+/** What each banner tier adds, in a few words, by kind. */
+export const BANNER_BLURBS: Record<BannerKind, Record<UpperTier, string>> = {
+  solid: { 2: "gloss and a glowing edge", 3: "LED lights", 4: "rings pulse out", 5: "confetti" },
+  gradient: { 2: "a light sweep", 3: "glitter", 4: "speed lines", 5: "lightning" },
+  team: { 2: "stripes on the move, arena lights", 3: "the crowd", 4: "camera flashes", 5: "spotlights" },
+};
+/**
+ * A jersey's sheen at each tier past I: II silver, III gold, then from IV its group's own (a Platinum jersey's
+ * platinum, a Diamond's diamond, a Galaxy's prism); V keeps that sheen and adds sparkles of its color
+ * (jerseySparkles). Each sheen replaces the last.
+ */
+export type JerseyFoil = "silver" | "gold" | "platinum" | "diamond" | "prism";
+const TOP_FOIL: Record<"platinum" | "diamond" | "galaxy", JerseyFoil> = {
+  platinum: "platinum",
+  diamond: "diamond",
+  galaxy: "prism",
+};
+export const jerseyFoil = (
+  tier: Tier,
+  group: "platinum" | "diamond" | "galaxy" = "platinum",
+): JerseyFoil | undefined => (tier === 1 ? undefined : tier === 2 ? "silver" : tier === 3 ? "gold" : TOP_FOIL[group]);
+/** Whether a jersey's tier sparkles: V, in its sheen's color. */
+export const jerseySparkles = (tier: Tier): boolean => tier === 5;
 
 /** What each tier does, in a few words, for the locker. */
 export const TIER_BLURBS: Record<Slot, Record<UpperTier, string>> = {
   jersey: { 2: "silver sheen", 3: "gold sheen", 4: "diamond sheen", 5: "prism" },
   color: { 2: "flows", 3: "flows and glows", 4: "adds glints", 5: "shines and pulses" },
   ring: { 2: "spins", 3: "spins faster and glows", 4: "adds glints", 5: "a comet circles it" },
-  court: { 2: "comes alive", 3: "lines glow", 4: "pulses with light", 5: "adds spotlights" },
-  header: { 2: "moves", 3: "adds a light sweep", 4: "glows", 5: "adds spotlights" },
+  court: { 2: "mirror shine, the city glows", 3: "LED lines", 4: "center pulse", 5: "spotlights and confetti" },
+  // Banners differ by kind: BANNER_BLURBS.
+  header: BANNER_BLURBS.gradient,
 };
 
 /** A worn court or header with its tier, as one value ("BOS", "BOS@3") for the parts that draw it. */

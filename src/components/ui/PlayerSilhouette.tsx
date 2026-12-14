@@ -2,13 +2,23 @@ import { JERSEY_PATH, jerseyColors } from "@/domain/players/jerseyColors";
 import { jerseyArt } from "@/domain/players/jerseyDesigns";
 import type { JerseyFoil } from "@/domain/progression/cosmeticTiers";
 
-/** Where a diamond jersey's glints twinkle: four-pointed stars around the number. */
+/** Where a tier V jersey's sparkles twinkle in and out: four-pointed stars around the number. */
 const GLINTS: [number, number, number][] = [
   [30, 36, 0],
-  [70, 44, 0.6],
-  [36, 78, 1.2],
-  [66, 80, 1.8],
+  [70, 44, 0.4],
+  [36, 78, 0.8],
+  [66, 80, 1.2],
+  [50, 28, 1.6],
+  [24, 60, 2.0],
 ];
+/** The sparkles' color, the sheen's own (a prism's go round its colors). */
+const SPARKLE: Record<JerseyFoil, string[]> = {
+  silver: ["#F8FAFC"],
+  gold: ["#FFE89A"],
+  platinum: ["#F5F3FF"],
+  diamond: ["#DDF7FF"],
+  prism: ["#FF8FB0", "#FFE680", "#7DFFD0", "#7DCBFF", "#D38CFF"],
+};
 const glint = (x: number, y: number) =>
   `M${x} ${y - 5} L${x + 1.4} ${y - 1.4} L${x + 5} ${y} L${x + 1.4} ${y + 1.4} L${x} ${y + 5} L${x - 1.4} ${y + 1.4} L${x - 5} ${y} L${x - 1.4} ${y - 1.4} Z`;
 
@@ -19,8 +29,15 @@ interface PlayerSilhouetteProps {
   name?: string;
   /** Tailwind sizing for the square frame, e.g. "h-24 w-24". */
   className?: string;
-  /** A jersey's tier past I (jerseyFoil): a silver (II), gold (III) or diamond (IV) sheen sweeps across it, or a prism's rainbow (V). */
+  /** A jersey's tier past I (jerseyFoil): a silver (II) or gold (III) sheen sweeps across it, then from IV its
+   *  group's: platinum, diamond, or a prism's rainbow. */
   foil?: JerseyFoil;
+  /** Tier V: sparkles of the sheen's color twinkle in and out. */
+  sparkles?: boolean;
+  /** One of the team's other kits ("home", "alt") or colorways ("white"), or the usual jersey. */
+  colorway?: string;
+  /** The season he wore it (its end year): picks the team's look of that era (src/domain/players/jerseyEras.ts). */
+  season?: number;
 }
 
 /** The light that sweeps across a jersey: silver, gold, icy, or a prism's rainbow. */
@@ -39,6 +56,13 @@ const FOIL_STOPS: Record<JerseyFoil, [string, string, number][]> = {
     ["0.65", "#F5B800", 0.7],
     ["1", "#F5B800", 0],
   ],
+  platinum: [
+    ["0", "#E9E5FF", 0],
+    ["0.3", "#F1EEFF", 0.8],
+    ["0.5", "#FFFFFF", 1],
+    ["0.7", "#D9D4F5", 0.8],
+    ["1", "#D9D4F5", 0],
+  ],
   diamond: [
     ["0", "#BFEFFF", 0],
     ["0.35", "#DDF7FF", 0.75],
@@ -56,19 +80,47 @@ const FOIL_STOPS: Record<JerseyFoil, [string, string, number][]> = {
   ],
 };
 
+/** A number's outline color: the first of these that isn't the number's own color (white failing that). */
+function outlineFor(number: string, candidates: (string | undefined)[]): string {
+  const same = (a: string, b: string) => a.toUpperCase() === b.toUpperCase();
+  return candidates.find((c): c is string => !!c && !same(c, number)) ?? "#FFFFFF";
+}
+
+/** The edge each metal sheen draws round the jersey. */
+const EDGE: Record<Exclude<JerseyFoil, "prism">, string> = {
+  silver: "#CBD5E1",
+  gold: "#F5C542",
+  platinum: "#E4E0FF",
+  diamond: "#BDEBFF",
+};
+
 /**
  * Team-colored jersey with the player's number, used in place of a player
  * photo. Flat shapes only, so it stays legible from 32px on a profile row up
  * to 96px on the draft card.
  */
-export default function PlayerSilhouette({ teams, number, name, className = "", foil }: PlayerSilhouetteProps) {
-  const { body, trim, number: numberColor, inner, detail, numberOutline } = jerseyColors(teams, name);
+export default function PlayerSilhouette({
+  teams,
+  number,
+  name,
+  className = "",
+  foil,
+  sparkles,
+  colorway,
+  season,
+}: PlayerSilhouetteProps) {
+  const look = jerseyColors(teams, name, colorway, season);
+  const { body, trim, number: numberColor, inner, detail } = look;
+  // Every number gets a thin outline: the design's own, or whichever of its colors stands apart from the number.
+  const numberOutline = look.numberOutline ?? outlineFor(numberColor, [inner, trim, body]);
   const art = jerseyArt(detail);
   const label = number === undefined ? "" : String(number);
   const team = (teams?.[0] ?? "").replace(/[^A-Za-z0-9]/g, "");
   // Ids for the clips and gradients: the same jersey always draws the same defs.
-  const foilId = foil && `foil-${foil}-${label}-${team}`;
-  const artId = (art.shapes.length > 0 || art.fade) && `jersey-${team}`;
+  const foilId = foil && `foil-${foil}-${label}-${team}${colorway ? `-${colorway}` : ""}`;
+  const artId =
+    (art.shapes.length > 0 || art.fade) &&
+    `jersey-${team}${colorway ? `-${colorway}` : ""}${season ? `-${season}` : ""}`;
 
   return (
     <div className={`relative shrink-0 overflow-hidden rounded-full border border-white/10 bg-background ${className}`}>
@@ -136,7 +188,7 @@ export default function PlayerSilhouette({ teams, number, name, className = "", 
               fontWeight="900"
               fill={numberColor}
               stroke={numberOutline}
-              strokeWidth={numberOutline ? 5 : undefined}
+              strokeWidth={3.2}
               strokeLinejoin="round"
               paintOrder="stroke"
               style={{ fontFamily: "var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif" }}
@@ -156,22 +208,17 @@ export default function PlayerSilhouette({ teams, number, name, className = "", 
               />
             </g>
           )}
-          {/* Silver, gold and diamond get an edge of their metal; diamond also glints. */}
-          {(foil === "silver" || foil === "gold" || foil === "diamond") && (
-            <path
-              d={JERSEY_PATH}
-              fill="none"
-              stroke={foil === "silver" ? "#CBD5E1" : foil === "gold" ? "#F5C542" : "#BDEBFF"}
-              strokeWidth="2"
-              strokeLinejoin="round"
-            />
+          {/* Every sheen but the prism gets an edge of its metal. */}
+          {foil && foil !== "prism" && (
+            <path d={JERSEY_PATH} fill="none" stroke={EDGE[foil]} strokeWidth="2" strokeLinejoin="round" />
           )}
-          {foil === "diamond" &&
-            GLINTS.map(([x, y, delay]) => (
+          {foil &&
+            sparkles &&
+            GLINTS.map(([x, y, delay], i) => (
               <path
                 key={`${x}-${y}`}
                 d={glint(x, y)}
-                fill="#FFFFFF"
+                fill={SPARKLE[foil][i % SPARKLE[foil].length]}
                 className="cosmetic-glint"
                 style={{ animationDelay: `${delay}s` }}
               />

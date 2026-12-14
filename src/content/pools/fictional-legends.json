@@ -1,6 +1,6 @@
 [
   {
-    "entryId": "kermit-wilts-celtics-fictional-legends",
+    "entryId": "kermit-wilts-76ers-fictional-legends",
     "playerId": 90011,
     "name": "Kermit Wilts",
     "number": 1,
@@ -9,9 +9,9 @@
       "PF"
     ],
     "era": "2020s",
-    "team": "Celtics",
+    "team": "76ers",
     "teams": [
-      "Celtics"
+      "76ers"
     ],
     "rating": 79,
     "accolades": [
@@ -45,7 +45,7 @@
     "draftYear": null
   },
   {
-    "entryId": "bo-cruz-76ers-fictional-legends",
+    "entryId": "bo-cruz-celtics-fictional-legends",
     "playerId": 90002,
     "name": "Bo Cruz",
     "number": 22,
@@ -54,9 +54,9 @@
       "PF"
     ],
     "era": "2020s",
-    "team": "76ers",
+    "team": "Celtics",
     "teams": [
-      "76ers"
+      "Celtics"
     ],
     "rating": 76,
     "accolades": [

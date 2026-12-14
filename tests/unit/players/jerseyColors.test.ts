@@ -1,17 +1,15 @@
 /**
  * Action: drawing a player's jersey (jerseyColors, used by PlayerSilhouette,
  * TeamBadge, the share card and the name-color gradients). The first listed
- * team decides the look: a hand-picked look for teams that have one, otherwise
- * a rule over the team's colors that keeps the trim and number readable.
+ * team decides the look: its kit for the season (jerseyEras), and for a team with no kits, a rule over its colors
+ * that keeps the trim and number readable (also the palette of a team's cosmetics, teamPalette).
  *
- * Sad path: a team in the player data with no colors gets the neutral jersey. Invalid input: no
- * team list, or an empty one.
+ * Sad path: an unknown team with no colors gets the neutral jersey. Invalid input: no team list, or an empty one.
  */
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { jerseyColors } from "@/domain/players/jerseyColors";
+import { jerseyColors, teamPalette } from "@/domain/players/jerseyColors";
 import { DEFAULT_TEAM_COLORS, TEAM_COLORS } from "@/domain/players/teamColors";
-import { uncoloredTeam } from "../../helpers/players";
 
 const NEUTRAL = {
   body: DEFAULT_TEAM_COLORS.primary,
@@ -37,21 +35,26 @@ test("a team with a hand-picked look wears it: the Pistons in blue, though their
   assert.equal(jerseyColors(["Pistons"]).body, "#1D42BA");
 });
 
-test("a team without a hand-picked look wears its main color, with its second color as trim and number when that reads", () => {
-  // Colonels: green with gold, which stands out on green.
-  const { primary, secondary } = TEAM_COLORS.Colonels;
-  assert.deepEqual(jerseyColors(["Colonels"]), { body: primary, trim: secondary, number: secondary, inner: "#FFFFFF" });
+test("a team without a hand-picked look gets its main color, with its second color as trim and number when that reads", () => {
+  // Tams: kelly green with gold, which stands out on green.
+  const { primary, secondary } = TEAM_COLORS.Tams;
+  assert.deepEqual(teamPalette("Tams"), { body: primary, trim: secondary, number: secondary, inner: "#FFFFFF" });
 });
 
 test("a second color that would vanish on the dark card (black) becomes inner piping, with white trim and number", () => {
-  const { primary, secondary } = TEAM_COLORS.Pipers;
+  const { primary, secondary } = TEAM_COLORS.Blackhawks;
   assert.equal(secondary, "#000000");
-  assert.deepEqual(jerseyColors(["Pipers"]), { body: primary, trim: "#FFFFFF", number: "#FFFFFF", inner: secondary });
+  assert.deepEqual(teamPalette("Blackhawks"), {
+    body: primary,
+    trim: "#FFFFFF",
+    number: "#FFFFFF",
+    inner: secondary,
+  });
 });
 
 test("a very dark main color is lifted off the card's near-black", () => {
   // Packers: navy #002B5C.
-  const look = jerseyColors(["Packers"]);
+  const look = teamPalette("Packers");
   assert.notEqual(look.body, TEAM_COLORS.Packers.primary);
   const [r, g, b] = look.body.match(/\d+/g)!.map(Number);
   assert.ok(r > 0x00 && g > 0x2b && b > 0x5c, `lifted towards white: ${look.body}`);
@@ -59,8 +62,8 @@ test("a very dark main color is lifted off the card's near-black", () => {
 
 // ── Sad path ──────────────────────────────────────────────────────────────────
 
-test("a team in the player data with no colors wears the neutral jersey with white trim", () => {
-  assert.deepEqual(jerseyColors([uncoloredTeam()]), NEUTRAL);
+test("a team with no kits and no colors wears the neutral jersey with white trim", () => {
+  assert.deepEqual(jerseyColors(["Nowhere Nomads"]), NEUTRAL);
 });
 
 // ── Invalid input ─────────────────────────────────────────────────────────────

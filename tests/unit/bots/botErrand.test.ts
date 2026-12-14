@@ -3,11 +3,12 @@
 // src/domain/pvp/botWardrobe.ts; src/server/botWardrobe.ts carries it out).
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { tierOnePrice } from "@/domain/progression/lockerSlots";
+import { cosmeticPrice } from "@/domain/progression/lockerSlots";
+import { parseTierItem } from "@/domain/progression/cosmeticTiers";
 import { ACHIEVEMENTS } from "@/domain/progression/achievements";
 import { COINS } from "@/domain/progression/coins";
-import { FRANCHISES, NAME_COLORS, RINGS } from "@/domain/progression/cosmetics";
-import { premiumCost } from "@/domain/progression/premiumCosmetics";
+import { FRANCHISES } from "@/domain/progression/cosmetics";
+import { isPremiumItem } from "@/domain/progression/premiumCosmetics";
 import { BOTS, type Bot } from "@/domain/pvp/bots";
 import { BOT_RESERVE, planBotErrand, tasteOf, type Wardrobe } from "@/domain/pvp/botWardrobe";
 
@@ -25,14 +26,12 @@ const richWardrobe = (overrides: Partial<Wardrobe> = {}): Wardrobe => ({
 });
 
 /** The shop's price for a cosmetic id, or undefined if the shop doesn't sell it. */
-function shopPrice(item: string): number | undefined {
-  const premium = premiumCost(item);
-  if (premium !== null) return premium;
-  const [kind, key] = item.split(":");
-  if (kind === "color") return NAME_COLORS[key]?.cost;
-  if (kind === "ring") return RINGS[key]?.cost;
-  if (kind === "jersey") return tierOnePrice("jersey", key) ?? undefined;
-  return undefined;
+const shopPrice = (item: string): number | undefined => cosmeticPrice(item) ?? undefined;
+
+/** Whether an item needs an achievement first: a jersey, or anything on the Premium shelf. */
+function needsUnlock(item: string): boolean {
+  const it = parseTierItem(item);
+  return !it || it.slot === "jersey" || isPremiumItem(it.slot, it.key);
 }
 
 // ── Happy ───────────────────────────────────────────────────────────
@@ -71,11 +70,11 @@ test("a bot with no picture yet buys a jersey and puts it on, even with only the
 
 // ── Sad ─────────────────────────────────────────────────────────────
 
-test("a bot that has earned nothing and has no pools on offer buys only premium items, which need no achievement", () => {
+test("a bot that has earned nothing and has no pools on offer buys only Colors and Teams items, which need no achievement", () => {
   for (const bot of BOTS) {
     for (let visit = 0; visit < 40; visit++) {
       const a = planBotErrand(bot, richWardrobe({ achievements: [], pools: [] }), visit);
-      assert.ok(!a?.buy || premiumCost(a.buy.item) !== null, `${bot.name} bought ${a?.buy?.item}`);
+      assert.ok(!a?.buy || !needsUnlock(a.buy.item), `${bot.name} bought ${a?.buy?.item}`);
     }
   }
 });
@@ -143,11 +142,11 @@ test("a bot never buys a premium upgrade without the tier below, and never steps
 
 // ── Invalid input ───────────────────────────────────────────────────
 
-test("achievement ids that don't exist unlock nothing: the bot buys only premium items and takes no title", () => {
+test("achievement ids that don't exist unlock nothing: the bot buys only Colors and Teams items and takes no title", () => {
   for (const bot of BOTS) {
     for (let visit = 0; visit < 40; visit++) {
       const a = planBotErrand(bot, richWardrobe({ achievements: ["no-such-achievement"], pools: [] }), visit);
-      assert.ok(a === null || (a.buy && premiumCost(a.buy.item) !== null), `${bot.name} visit ${visit}: ${a?.note}`);
+      assert.ok(a === null || (a.buy && !needsUnlock(a.buy.item)), `${bot.name} visit ${visit}: ${a?.note}`);
       assert.equal(a?.wear?.title, undefined);
     }
   }

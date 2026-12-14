@@ -62,24 +62,30 @@ export const COINS = {
   TAG_TEAM_WIN: 125, // Tag Team: each GM on the winning team
   TAG_TEAM_LOSS: 30, // ...and on the losing one
 
-  // Cosmetic costs
-  JERSEY_COST: 150, // A Platinum jersey (JERSEY_COSTS)
+  // Cosmetic costs: one rule for every slot (src/domain/progression/lockerSlots tierOnePrice)
+  JERSEY_COST: 250, // A Platinum jersey (JERSEY_COSTS)
   /** A jersey's tier I by its group in the locker (its best season's rating tier): every jersey in a group costs the same. */
-  JERSEY_COSTS: { platinum: 150, diamond: 400, galaxy: 1000 } as const,
+  JERSEY_COSTS: { platinum: 250, diamond: 1000, galaxy: 2500 } as const,
+  /** One of a team's two other kits (home, away or alt), bought once: every jersey of that team, in every era. */
+  TEAM_KIT_PRICE: 1000,
+  /** Tier I of a name color, ring, court or banner by its tab: a solid color, a gradient within one color
+   *  family (the locker's Colors), a team's. Premium is PREMIUM_PRICES. */
+  SHOP_PRICES: { solid: 500, gradient: 1000, team: 2500 } as const,
+  /** Tier I of a style to build banners and courts in (src/domain/progression/cosmeticMixes), bought once for every
+   *  build in it; its tiers go up from there like any other cosmetic's. */
+  MIX_PRICES: {
+    header: { fade: 1000, blend: 1000, blend3: 1500, stripes: 2500 },
+    court: { solid: 1000, fade: 1000, stripes: 1500, checker: 1500 },
+  } as const,
   /** Most coins one player can earn per Eastern day from games, missions and streaks (hourly standings pay and
    *  board prizes aside: PRIZE_SOURCES). */
   DAILY_CAP: 10000,
-  /** The three price levels of courts and headers (src/domain/progression/premiumCosmetics): team ones at
-   *  the first, specials at the second and third. */
-  PREMIUM_TIERS: [2000, 5000, 10000] as const,
-  /** The locker's Premium items (rings and name color sets, premium courts and headers): tier I to V,
-   *  each upgrade paid on its own. Far above anything else, and no achievement needed. */
-  PREMIUM_PRICES: [10000, 25000, 50000, 100000, 200000] as const,
-  /** Every cosmetic's tiers past I (src/domain/progression/cosmeticTiers): tier I's price times these
-   *  (II to V), each upgrade paid on its own, rounded to 50 and never more than
-   *  TIER_PRICE_CAP. */
-  TIER_PRICE_STEPS: [1, 2.5, 5, 10, 20] as const,
-  TIER_PRICE_CAP: 25000,
+  /** The locker's Premium items (anything multicolor, every special court): tier I to V, each upgrade paid on its
+   *  own, and each one unlocked by a hard achievement first. Every Premium item costs the same. */
+  PREMIUM_PRICES: [10000, 15000, 25000, 50000, 100000] as const,
+  /** Every other cosmetic's tiers (src/domain/progression/cosmeticTiers): tier I's price times these, each
+   *  upgrade paid on its own (500 -> 1,000, 2,000, 5,000, 10,000). */
+  TIER_PRICE_STEPS: [1, 2, 4, 10, 20] as const,
 
   // Daily draft leaderboard (top 5 by power, wins only)
   // Big incentive to play dailies and compete for the top spot
