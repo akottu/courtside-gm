@@ -742,7 +742,7 @@ const HEADER_COLORS: Record<string, Header> = {
   },
   // Flowing gradients: the colors drift across from tier I (each starts and ends on one color, so it loops).
   "band-lagoon": {
-    label: "Lagoon Drift",
+    label: "Deep Sea",
     css: "linear-gradient(90deg,#042F2E,#0E7490,#0F766E,#1D4ED8,#042F2E)",
     flow: true,
   },
@@ -752,12 +752,12 @@ const HEADER_COLORS: Record<string, Header> = {
     flow: true,
   },
   "band-dusk": {
-    label: "Dusk Drift",
+    label: "City Lights",
     css: "linear-gradient(90deg,#1E1B4B,#6D28D9,#BE185D,#4C1D95,#1E1B4B)",
     flow: true,
   },
   "band-meadow": {
-    label: "Meadow Drift",
+    label: "Wildflower",
     css: "linear-gradient(90deg,#052E16,#15803D,#A16207,#166534,#052E16)",
     flow: true,
   },
@@ -774,7 +774,7 @@ export const HEADERS: Record<string, Header> = {
   ...Object.fromEntries(COSMETIC_TEAMS.map((t) => [t.id, { label: t.team, css: teamBanner(t.id) }])),
   ...HEADER_COLORS,
   aurora: {
-    label: "Aurora",
+    label: "Polar Lights",
     css: "linear-gradient(90deg,#064E3B,#0EA5E9,#7C3AED,#10B981,#064E3B)",
     flow: true,
   },
@@ -815,24 +815,300 @@ export const BANNER_SCENES: Record<string, [string, string, string, string]> = {
 // ---------------------------------------------------------------------------
 
 /**
- * The locker's Premium items, by slot, easiest to earn first (and so plainest first): anything with several
- * different colors (the rainbow, galaxy and fire styles, the drifting banners) and every special court. Each
- * is unlocked by a hard achievement first (src/domain/progression/achievements PREMIUM_UNLOCKS, same order)
+ * The Premium sets: sixteen looks, each a name color, a ring, a banner and a court of the same name, all four
+ * unlocked by one achievement (src/domain/progression/achievements PREMIUM_UNLOCKS) and each bought on its own.
+ * Easiest to earn first, and so plainest first. `colors` are the look's own, brightest first.
+ */
+export interface PremiumSet {
+  key: string;
+  label: string;
+  /** The achievement that unlocks all four. */
+  achievement: string;
+  /** The name color's and the ring's ids (older ones kept theirs). */
+  color: string;
+  ring: string;
+  colors: string[];
+  /** The set's court: its floor, how its lane is painted, its center mark, and a band darker than its colors. */
+  court: {
+    /** The band's lettering, when the set's name is too long for it. */
+    apron?: string;
+    floor: Floor;
+    paintStyle: PaintStyle;
+    centerShape: CenterShape;
+    band: string;
+    lines: string;
+    glow?: true;
+    shimmer?: true;
+  };
+}
+export const PREMIUM_SETS: PremiumSet[] = [
+  {
+    key: "spirit",
+    label: "Team Spirit",
+    achievement: "chem-full",
+    color: "spirit",
+    ring: "spirit",
+    colors: ["#FDB927", "#CE1141", "#1D428A", "#007A33", "#552583"],
+    court: { apron: "SPIRIT", floor: "parquet", paintStyle: "stripes", centerShape: "star", band: "#1D428A", lines: W },
+  },
+  {
+    key: "inferno",
+    label: "Inferno",
+    achievement: "sweep-15-ring",
+    color: "inferno",
+    ring: "inferno",
+    colors: ["#FACC15", "#F97316", "#DC2626"],
+    court: {
+      floor: "ebony",
+      paintStyle: "gradient",
+      centerShape: "flame",
+      band: "#7F1D1D",
+      lines: "#FDBA74",
+      glow: true,
+    },
+  },
+  {
+    key: "lightning",
+    label: "Lightning",
+    achievement: "streak-10",
+    color: "lightning",
+    ring: "lightning",
+    colors: ["#FDE047", "#60A5FA", "#1E3A8A"],
+    court: {
+      apron: "BOLT",
+      floor: "asphalt",
+      paintStyle: "chevron",
+      centerShape: "sunburst",
+      band: "#0F172A",
+      lines: "#FDE047",
+      glow: true,
+    },
+  },
+  {
+    key: "meadow",
+    label: "Meadow",
+    achievement: "theme-wins-100",
+    color: "meadow",
+    ring: "citrus",
+    colors: ["#FACC15", "#84CC16", "#22C55E"],
+    court: { floor: "maple", paintStyle: "dots", centerShape: "circle", band: "#14532D", lines: W },
+  },
+  {
+    key: "dusk",
+    label: "Dusk",
+    achievement: "giant-killer-25",
+    color: "dusk",
+    ring: "dusk",
+    colors: ["#F59E0B", "#DB2777", "#7C3AED"],
+    court: { floor: "walnut", paintStyle: "gradient", centerShape: "mountain", band: "#2E1065", lines: "#FDE68A" },
+  },
+  {
+    key: "lagoon",
+    label: "Lagoon",
+    achievement: "won-250",
+    color: "lagoon",
+    ring: "lagoon",
+    colors: ["#5EEAD4", "#06B6D4", "#1D4ED8"],
+    court: { floor: "blonde", paintStyle: "honeycomb", centerShape: "double", band: "#134E4A", lines: W },
+  },
+  {
+    key: "voltage",
+    label: "Voltage",
+    achievement: "group-win-10-total",
+    color: "voltage",
+    ring: "voltage",
+    colors: ["#A3E635", "#22D3EE", "#F0ABFC"],
+    court: { floor: "neon", paintStyle: "gradient", centerShape: "hex", band: "#0B0B1A", lines: "#A3E635", glow: true },
+  },
+  {
+    key: "aurora",
+    label: "Aurora",
+    achievement: "ch-weeks-15",
+    color: "AURORA",
+    ring: "aurora",
+    colors: ["#34D399", "#60A5FA", "#A78BFA"],
+    court: {
+      floor: "ebony",
+      paintStyle: "gradient",
+      centerShape: "circle",
+      band: "#022C22",
+      lines: "#A7F3D0",
+      glow: true,
+    },
+  },
+  {
+    key: "neon",
+    label: "Neon",
+    achievement: "played-400",
+    color: "neon",
+    ring: "neon",
+    colors: ["#F472B6", "#22D3EE", "#818CF8"],
+    court: {
+      floor: "neon",
+      paintStyle: "pinstripes",
+      centerShape: "star",
+      band: "#0B0B1A",
+      lines: "#F472B6",
+      glow: true,
+    },
+  },
+  {
+    key: "nebula",
+    label: "Nebula",
+    achievement: "won-400-ring",
+    color: "nebula",
+    ring: "nebula",
+    colors: ["#F472B6", "#22D3EE", "#4C1D95"],
+    court: { floor: "ebony", paintStyle: "rays", centerShape: "star", band: "#1E1B4B", lines: "#F0ABFC", glow: true },
+  },
+  {
+    key: "prism",
+    label: "Prism",
+    achievement: "grand-tour",
+    color: "PRISM",
+    ring: "prism",
+    colors: ["#FBBF24", "#34D399", "#60A5FA", "#C084FC", "#F87171"],
+    court: { floor: "cream", paintStyle: "stripes", centerShape: "diamond", band: "#4C1D95", lines: "#7C3AED" },
+  },
+  {
+    key: "dynasty",
+    label: "Dynasty",
+    achievement: "won-500",
+    color: "dynasty",
+    ring: "dynasty",
+    colors: ["#FDE68A", "#FACC15", "#7C3AED"],
+    court: {
+      floor: "walnut",
+      paintStyle: "bars",
+      centerShape: "crown",
+      band: "#4C1D95",
+      lines: "#FDE68A",
+      shimmer: true,
+    },
+  },
+  {
+    key: "sunset",
+    label: "Sunset",
+    achievement: "played-750",
+    color: "SUNSET",
+    ring: "sunset",
+    colors: ["#F97316", "#EC4899", "#8B5CF6"],
+    court: { floor: "blonde", paintStyle: "gradient", centerShape: "sunburst", band: "#7C2D12", lines: W },
+  },
+  {
+    key: "glacier",
+    label: "Glacier",
+    achievement: "streak-30",
+    color: "glacier",
+    ring: "glacier",
+    colors: ["#E0F2FE", "#38BDF8", "#0EA5E9"],
+    court: {
+      floor: "marble",
+      paintStyle: "gradient",
+      centerShape: "hex",
+      band: "#0C4A6E",
+      lines: "#0EA5E9",
+      shimmer: true,
+    },
+  },
+  {
+    key: "eclipse",
+    label: "Eclipse",
+    achievement: "h2h-win-100",
+    color: "eclipse",
+    ring: "eclipse",
+    colors: ["#FDE68A", "#F97316", "#0F172A"],
+    court: {
+      floor: "ebony",
+      paintStyle: "outline",
+      centerShape: "circle",
+      band: "#0F172A",
+      lines: "#F97316",
+      glow: true,
+    },
+  },
+  {
+    key: "gold",
+    label: "Championship Gold",
+    achievement: "won-1000",
+    color: "GOLD",
+    ring: "championship",
+    colors: ["#FFF1B8", "#F5D06F", "#E0A526"],
+    court: {
+      apron: "GOLD",
+      floor: "blonde",
+      paintStyle: "bars",
+      centerShape: "shield",
+      band: "#1C1917",
+      lines: "#F5D06F",
+      shimmer: true,
+    },
+  },
+];
+
+/** The set banners' and courts' ids ("set-inferno"). */
+export const setItem = (set: PremiumSet): string => `set-${set.key}`;
+
+// The sets' banners and courts, in the tables with the rest. A banner drifts through its colors (a loop: it ends
+// on the color it starts with); a court is its floor with the lane, the center mark and the lines in them.
+for (const set of PREMIUM_SETS) {
+  const [a, b, c] = set.colors;
+  HEADERS[setItem(set)] = {
+    label: set.label,
+    css: `linear-gradient(90deg,${set.court.band},${[...set.colors, set.court.band].join(",")})`,
+    flow: true,
+  };
+  const { floor, paintStyle, centerShape, band, lines, glow, shimmer } = set.court;
+  COURTS[setItem(set)] = {
+    label: set.label,
+    floor,
+    paint: paintStyle === "outline" ? band : b,
+    trim: paintStyle === "gradient" ? (c ?? a) : a,
+    paintStyle,
+    lines,
+    center: c ?? b,
+    centerShape,
+    apron: { color: band, text: set.court.apron ?? set.label.toUpperCase() },
+    ...(glow ? { glow } : {}),
+    ...(shimmer ? { shimmer } : {}),
+  };
+}
+
+/** The story courts (each its own achievement, src/components/ui/courtStories) and the scene banners (each its
+ *  own, src/components/ui/bannerScenes): the Premium items that aren't a set's. Easiest to earn first. */
+export const STORY_COURTS = [
+  ...["ring-season", "usa", "theme-park", "rucker", "heat-check", "all-star"],
+  ...["gold", "midnight", "hall-of-fame", "finals", "blacktop", "marble"],
+] as const;
+export const SCENE_BANNERS = [
+  ...["band-lava", "band-dusk", "band-lagoon", "band-meadow"],
+  ...["sunset", "arena", "spotlight", "aurora"],
+] as const;
+
+/**
+ * The locker's Premium items, by slot, easiest to earn first: the sets' name colors and rings; the story courts
+ * then the sets' courts; the scene banners then the sets' banners. Each is unlocked by a hard achievement first
  * and is on the Premium price ladder (COINS.PREMIUM_PRICES).
  */
 export const PREMIUM_ITEMS: Record<Exclude<Slot, "jersey">, readonly string[]> = {
-  color: ["SUNSET", "AURORA", "GOLD", "voltage", "glacier", "eclipse", "PRISM", "dynasty"],
-  ring: [
-    ...["magma", "royal", "spirit", "lightning", "sunset", "ember", "inferno", "citrus"],
-    ...["crown", "flame", "solar", "nova", "celestial", "legacy", "apex", "dusk"],
-    ...["nebula", "neon", "supernova", "aurora", "opal", "hologram", "diamond", "phantom"],
-    ...["galaxy", "prism", "voltage", "rainbow", "glacier", "eternal", "eclipse", "dynasty"],
-  ],
+  color: PREMIUM_SETS.map((s) => s.color),
+  ring: PREMIUM_SETS.map((s) => s.ring),
+  court: [...STORY_COURTS, ...PREMIUM_SETS.map(setItem)],
+  header: [...SCENE_BANNERS, ...PREMIUM_SETS.map(setItem)],
+};
+
+/** How the Premium tab groups a slot's items: courts and banners show their stories or scenes, then the sets. */
+export const PREMIUM_SECTIONS: Record<Exclude<Slot, "jersey">, [title: string | null, ids: readonly string[]][]> = {
+  color: [[null, PREMIUM_ITEMS.color]],
+  ring: [[null, PREMIUM_ITEMS.ring]],
   court: [
-    ...["ring-season", "usa", "theme-park", "rucker", "heat-check", "all-star"],
-    ...["gold", "midnight", "hall-of-fame", "finals", "blacktop", "marble"],
+    ["Stories", STORY_COURTS],
+    ["Sets", PREMIUM_SETS.map(setItem)],
   ],
-  header: ["band-lava", "band-dusk", "band-lagoon", "band-meadow", "sunset", "arena", "spotlight", "aurora"],
+  header: [
+    ["Scenes", SCENE_BANNERS],
+    ["Sets", PREMIUM_SETS.map(setItem)],
+  ],
 };
 const PREMIUM_LOOKUP = new Map(Object.entries(PREMIUM_ITEMS).map(([slot, keys]) => [slot, new Set(keys)]));
 

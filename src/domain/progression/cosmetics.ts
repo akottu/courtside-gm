@@ -238,7 +238,7 @@ export const NAME_COLORS: Record<string, NameColor> = {
   BLAZE: { label: "Blaze", css: "linear-gradient(90deg,#B91C1C,#F87171,#DC2626)", gradient: true },
   ROSE: { label: "Rose Gold", css: "linear-gradient(90deg,#FDA4AF,#FFF1F2,#E8B4B8)", gradient: true },
   GOLD: {
-    label: "Championship gold",
+    label: "Championship Gold",
     css: "linear-gradient(90deg,#F5D06F,#FFF1B8,#E0A526)",
     gradient: true,
   },
@@ -253,7 +253,36 @@ export const NAME_COLORS: Record<string, NameColor> = {
     css: "linear-gradient(90deg,#34D399,#60A5FA,#A78BFA)",
     gradient: true,
   },
-  // Each matches the ring of the same name and is unlocked with it, but is bought on its own.
+  // Each matches the ring, banner and court of the same name (a Premium set, premiumCosmetics PREMIUM_SETS) and is
+  // unlocked with them, but is bought on its own.
+  spirit: {
+    label: "Team Spirit",
+    css: "linear-gradient(90deg,#FDB927,#CE1141,#60A5FA,#22C55E,#FDB927)",
+    gradient: true,
+    glow: "#FDB927",
+  },
+  inferno: { label: "Inferno", css: "linear-gradient(90deg,#DC2626,#F97316,#FACC15,#F97316,#DC2626)", gradient: true },
+  lightning: {
+    label: "Lightning",
+    css: "linear-gradient(90deg,#FDE047,#FFFFFF,#60A5FA,#FDE047)",
+    gradient: true,
+    glow: "#FDE047",
+  },
+  meadow: { label: "Meadow", css: "linear-gradient(90deg,#84CC16,#FACC15,#22C55E,#84CC16)", gradient: true },
+  dusk: { label: "Dusk", css: "linear-gradient(90deg,#F59E0B,#DB2777,#A78BFA,#F59E0B)", gradient: true },
+  lagoon: {
+    label: "Lagoon",
+    css: "linear-gradient(90deg,#5EEAD4,#06B6D4,#60A5FA,#5EEAD4)",
+    gradient: true,
+    glow: "#06B6D4",
+  },
+  neon: {
+    label: "Neon",
+    css: "linear-gradient(90deg,#F472B6,#22D3EE,#818CF8,#F472B6)",
+    gradient: true,
+    glow: "#F472B6",
+  },
+  nebula: { label: "Nebula", css: "linear-gradient(90deg,#F472B6,#C084FC,#22D3EE,#F472B6)", gradient: true },
   dynasty: { label: "Dynasty", css: "linear-gradient(90deg,#FACC15,#C084FC,#FDE68A,#A855F7,#FACC15)", gradient: true },
   eclipse: {
     label: "Eclipse",
@@ -503,33 +532,24 @@ export const RINGS: Record<string, Ring> = {
   ...Object.fromEntries(COSMETIC_TEAMS.map((t) => [t.id, { label: t.team, css: teamRing(t.id) }])),
   // --- the Colors tab: every color family in every finish ---
   ...COLOR_RINGS,
-  citrus: { label: "Citrus", css: "conic-gradient(#FACC15,#84CC16,#FDE047,#22C55E,#FACC15)" },
+  // The Meadow set's ring (bought as "citrus" before the sets).
+  citrus: { label: "Meadow", css: "conic-gradient(#FACC15,#84CC16,#FDE047,#22C55E,#FACC15)" },
   dusk: { label: "Dusk", css: "conic-gradient(#F59E0B,#DB2777,#7C3AED,#DB2777,#F59E0B)" },
-  flame: { label: "Flame", css: "conic-gradient(#F97316,#FACC15,#EF4444,#F97316,#FDBA74,#F97316)" },
   lightning: { label: "Lightning", css: "linear-gradient(135deg,#FDE047,#FFFFFF,#60A5FA)" },
-  ember: { label: "Ember", css: "conic-gradient(#7C2D12,#F97316,#FDE68A,#F97316,#7C2D12)" },
-  crown: { label: "Crown", css: "conic-gradient(#FACC15,#A855F7,#FACC15,#A855F7,#FACC15)" },
   neon: { label: "Neon", css: "conic-gradient(#22D3EE,#A3E635,#F472B6,#22D3EE,#818CF8,#22D3EE)" },
   sunset: { label: "Sunset", css: "linear-gradient(135deg,#F97316,#EC4899,#8B5CF6)" },
   inferno: { label: "Inferno", css: "conic-gradient(#DC2626,#F97316,#FACC15,#F97316,#DC2626)" },
-  magma: { label: "Magma", css: "linear-gradient(135deg,#7F1D1D,#EF4444,#FCD34D)" },
   spirit: { label: "Team Spirit", css: "conic-gradient(#552583,#FDB927,#007A33,#CE1141,#1D428A,#552583)" },
-  royal: { label: "Royal", css: "linear-gradient(135deg,#1E3A8A,#FDE68A,#1E40AF)" },
-  nova: { label: "Nova", css: "conic-gradient(#F0F9FF,#38BDF8,#6366F1,#F0F9FF)" },
-  diamond: { label: "Diamond", css: "conic-gradient(#A5F3FC,#E0E7FF,#F0ABFC,#A5F3FC,#BAE6FD,#A5F3FC)" },
-  solar: { label: "Solar", css: "conic-gradient(#FACC15,#F97316,#EF4444,#FACC15,#FDE047,#FACC15)" },
   aurora: { label: "Aurora", css: "conic-gradient(#34D399,#60A5FA,#A78BFA,#34D399,#2DD4BF,#34D399)" },
   prism: { label: "Prism", css: "conic-gradient(#EF4444,#FBBF24,#34D399,#60A5FA,#C084FC,#EF4444)" },
-  galaxy: { label: "Galaxy", css: "conic-gradient(#312E81,#7C3AED,#EC4899,#F59E0B,#312E81)" },
-  opal: { label: "Opal", css: "conic-gradient(#FDE68A,#C4B5FD,#99F6E4,#FBCFE8,#FDE68A)" },
-  celestial: { label: "Celestial", css: "conic-gradient(#1E3A5F,#FDE68A,#1E3A5F,#E0E7FF,#1E3A5F)" },
   nebula: { label: "Nebula", css: "conic-gradient(#4C1D95,#F472B6,#22D3EE,#4C1D95)" },
-  rainbow: { label: "Rainbow", css: "conic-gradient(#EF4444,#F59E0B,#22C55E,#3B82F6,#A855F7,#EF4444)" },
-  hologram: { label: "Hologram", css: "conic-gradient(#F0ABFC,#67E8F9,#FDE047,#A3E635,#F0ABFC)" },
-  supernova: { label: "Supernova", css: "conic-gradient(#FEFCE8,#FDE047,#F97316,#EF4444,#FEFCE8)" },
-  phantom: { label: "Phantom", css: "conic-gradient(#111827,#6366F1,#EC4899,#111827,#818CF8,#111827)" },
-  eternal: { label: "Eternal", css: "conic-gradient(#FDE68A,#FFFFFF,#A5F3FC,#FFFFFF,#FDE68A)" },
   // Each matches the name color of the same name and is unlocked with it, but is bought on its own.
+  lagoon: { label: "Lagoon", css: "conic-gradient(#0E7490,#5EEAD4,#1D4ED8,#06B6D4,#0E7490)", glow: "#06B6D4" },
+  championship: {
+    label: "Championship Gold",
+    css: "conic-gradient(#F5D06F,#FFF1B8,#E0A526,#FFF1B8,#F5D06F)",
+    glow: "#F5D06F",
+  },
   dynasty: { label: "Dynasty", css: "conic-gradient(#FACC15,#7C3AED,#FDE68A,#7C3AED,#FACC15)" },
   eclipse: {
     label: "Eclipse",
@@ -542,8 +562,6 @@ export const RINGS: Record<string, Ring> = {
     css: "conic-gradient(#A3E635,#22D3EE,#F0ABFC,#A3E635,#22D3EE,#A3E635)",
     glow: "#22D3EE",
   },
-  legacy: { label: "Legacy", css: "conic-gradient(#D4A017,#1F2937,#D4A017,#FFFFFF,#D4A017)" },
-  apex: { label: "Apex", css: "conic-gradient(#0F172A,#F43F5E,#FBBF24,#0F172A)" },
   // --- solid rings: one flat color ---
   // --- more gradients within one color family ---
 };

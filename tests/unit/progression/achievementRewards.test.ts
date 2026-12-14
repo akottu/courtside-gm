@@ -7,22 +7,25 @@ import { premiumUnlock, unlockedRewards } from "@/domain/progression/achievement
 const LEGEND = AVATAR_PLAYERS[0];
 
 test("a legend achievement gives that player's jersey; a Premium one its name color, ring, court or banner", () => {
-  const r = unlockedRewards(new Set([`legend-${LEGEND.id}`, "grand-tour", "streak-15", "won-500", "sweeps-40"]));
+  const r = unlockedRewards(new Set([`legend-${LEGEND.id}`, "grand-tour", "won-750", "sweeps-40"]));
   assert.deepEqual(Array.from(r.jerseys), [LEGEND.id]);
-  assert.deepEqual(Array.from(r.colors).sort(), ["GOLD", "PRISM"]);
-  assert.deepEqual(Array.from(r.rings), ["flame"]);
-  assert.deepEqual(Array.from(r.courts), ["finals"]);
-  assert.deepEqual(Array.from(r.headers), ["band-lava"]);
+  assert.deepEqual(Array.from(r.colors), ["PRISM"]);
+  assert.deepEqual(Array.from(r.rings), ["prism"]);
+  assert.deepEqual(Array.from(r.courts).sort(), ["finals", "set-prism"]);
+  assert.deepEqual(Array.from(r.headers).sort(), ["band-lava", "set-prism"]);
 });
 
-test("a matching ring and name color come from the same achievement, as two items", () => {
+test("a Premium set's name color, ring, banner and court all come from its one achievement", () => {
   const r = unlockedRewards(new Set(["won-1000"]));
-  assert.deepEqual([Array.from(r.rings), Array.from(r.colors)], [["dynasty"], ["dynasty"]]);
+  assert.deepEqual(
+    [Array.from(r.colors), Array.from(r.rings), Array.from(r.headers), Array.from(r.courts)],
+    [["GOLD"], ["championship"], ["set-gold"], ["set-gold"]],
+  );
 });
 
 test("the unlock map from evaluateAchievements is read by its ids, like a set", () => {
-  const r = unlockedRewards(new Map([["streak-15", "2026-11-01T00:00:00Z"]]));
-  assert.deepEqual(Array.from(r.rings), ["flame"]);
+  const r = unlockedRewards(new Map([["chem-full", "2026-11-01T00:00:00Z"]]));
+  assert.deepEqual(Array.from(r.rings), ["spirit"]);
 });
 
 test("an achievement whose old reward is now just bought gives nothing to wear", () => {
@@ -42,17 +45,23 @@ test("ids that aren't achievements give nothing to wear", () => {
 
 // ── Which achievement unlocks a Premium item (premiumUnlock) ─────────
 
-test("a Premium item names the achievement that unlocks it; a matching ring and name color name the same one", () => {
+test("a Premium item names the achievement that unlocks it; a set's four items name the same one", () => {
   assert.deepEqual(
-    [premiumUnlock("ring", "dynasty")?.id, premiumUnlock("color", "dynasty")?.id, premiumUnlock("court", "marble")?.id],
-    ["won-1000", "won-1000", "ch-weeks-40"],
+    [
+      premiumUnlock("ring", "dynasty")?.id,
+      premiumUnlock("color", "dynasty")?.id,
+      premiumUnlock("header", "set-dynasty")?.id,
+      premiumUnlock("court", "set-dynasty")?.id,
+      premiumUnlock("court", "marble")?.id,
+    ],
+    ["won-500", "won-500", "won-500", "won-500", "ch-weeks-40"],
   );
 });
 
 test("an item that's just bought, or the same key in another slot, has no unlock", () => {
   assert.equal(premiumUnlock("ring", "red-solid"), undefined);
   assert.equal(premiumUnlock("court", "BOS"), undefined);
-  assert.equal(premiumUnlock("header", "dynasty"), undefined, "Dynasty is a ring and a name color, not a banner");
+  assert.equal(premiumUnlock("header", "dynasty"), undefined, "the Dynasty banner is set-dynasty");
 });
 
 test("an unknown key or a name off the prototype has no unlock", () => {
