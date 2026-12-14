@@ -1,7 +1,9 @@
 import NoteChip, { type PlayerNote } from "./NoteChip";
 import PlayerSilhouette from "@/components/ui/PlayerSilhouette";
 import TraitChip from "@/components/ui/TraitChip";
+import { playerAdjustments } from "@/domain/draft/adjustments";
 import { penaltyForSlot } from "@/domain/draft/positionPenalty";
+import NetAdjustment from "@/components/ui/NetAdjustment";
 import { teamAbbrev, countryCode } from "@/domain/draft/chemistry";
 import TierRating from "@/components/ui/TierRating";
 import { ROSTER_POSITIONS, jerseyNumber, playerLine } from "@/domain/types";
@@ -92,8 +94,8 @@ export default function RosterSlot({
           className="h-9 w-9"
         />
         {/* Two lines, so the name always gets the full width: the name, then the position and the
-            results screen's columns, always shown (dim at 0): price, rating, out of position,
-            chemistry. Nothing shifts when a penalty or chemistry appears. */}
+            results screen's columns: price, rating, and the net of his adjustments (out of
+            position, chemistry: tap for which). Nothing shifts when one appears. */}
         <div className="min-w-0 flex-1">
           <div className="flex min-w-0 items-center gap-1.5">
             <p className="truncate text-sm font-semibold text-white">{entry.player.name}</p>
@@ -119,18 +121,10 @@ export default function RosterSlot({
                     shown={entry.player.rating}
                     className="w-6 text-right font-mono text-sm font-bold"
                   />
-                  <span
-                    className={`w-5 text-right text-3xs font-bold ${slotPenalty > 0 ? "text-red-400" : "text-red-400/20"}`}
-                  >
-                    -{slotPenalty > 0 ? slotPenalty : 0}
-                  </span>
-                  <span
-                    className={`w-5 text-right text-3xs font-bold ${
-                      hasChemistry && chemistryBonus ? "text-emerald-400" : "text-emerald-400/20"
-                    }`}
-                  >
-                    +{hasChemistry && chemistryBonus ? chemistryBonus : 0}
-                  </span>
+                  <NetAdjustment
+                    items={playerAdjustments({ penalty: slotPenalty, chemistry: hasChemistry ? chemistryBonus : 0 })}
+                    className="w-7 text-3xs"
+                  />
                 </>
               ) : null}
             </div>

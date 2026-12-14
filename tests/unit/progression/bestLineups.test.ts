@@ -19,6 +19,8 @@ import {
   resultLine,
 } from "@/domain/progression/bestLineups";
 import { GM_POSITIONS } from "@/domain/modes/fullGm";
+import { allCoaches, coachView } from "@/domain/modes/franchiseCoach";
+import { COACH } from "@/domain/draft/adjustments";
 import { ceilingOf } from "@/domain/players/poolCeiling";
 import { baseRow, LIVE, PLAYERS, savedSlot } from "../../helpers/savedGame";
 
@@ -166,6 +168,28 @@ test("a Franchise team's players are seated as in Full GM, with what each cost",
     seats.slice(0, 5).map((s) => s.label),
     ["PG", "SG", "SF", "PF", "C"],
   );
+});
+
+test("a Franchise team's seats count its coach: one more teammate of his team's players, and his lift on the seats his style reaches", () => {
+  const coach = allCoaches().find((c) => Array.from(LIVE.values()).filter((p) => p.teams[0] === c.team).length >= 1)!;
+  const his = Array.from(LIVE.values())
+    .filter((p) => p.teams[0] === coach.team)
+    .slice(0, 1);
+  const others = Array.from(LIVE.values())
+    .filter((p) => p.teams[0] !== coach.team)
+    .slice(0, 4);
+  const roster = [...his, ...others].map((p) => ({ player_id: p.id, paid: 1 }));
+  const playerOf = (id: number) => LIVE.get(id) ?? null;
+  const without = franchiseLineupSeats({ month: "2026-12", roster, coach: null }, playerOf);
+  const seats = franchiseLineupSeats({ month: "2026-12", roster, coach: { id: coach.id } }, playerOf);
+  // His team's one player and the coach make a pair: +2 for that player, none without the coach.
+  const mine = (list: typeof seats) => list.find((s) => s.player.id === his[0].id)!;
+  assert.equal(mine(without).chem, 0);
+  assert.equal(mine(seats).chem, 2);
+  const lifted = seats.filter((s) => s.extra?.length);
+  assert.ok(lifted.length > 0, "his style lifts some seat");
+  for (const s of lifted) assert.deepEqual(s.extra, [{ label: COACH, amount: coachView(coach).boost }]);
+  assert.ok(without.every((s) => !s.extra));
 });
 
 test("the result line: Won or Lost and the series score; a one-game mode is just Won or Lost", () => {

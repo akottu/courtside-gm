@@ -6,7 +6,7 @@ Every action a player or the server can take, read from the code, and the tests 
 - **Tests** (generated): the test files that import the rule, reach the route and name the op, visit the page, or name the database function or table. Guard tests (`api/guards/`) cover every route's refusal of callers without credentials.
 - **Happy / Sad / Invalid** (written by people): `yes` when a test in the Tests column checks that path, `missing`, or `n/a: <reason>` when the path can't happen. **Notes** (written by people): anything a reader needs, e.g. “only reached through X”.
 
-**998 actions: 976 have all three paths, 22 are missing at least one, 0 are unreviewed.**
+**1001 actions: 979 have all three paths, 22 are missing at least one, 0 are unreviewed.**
 
 ## API /api/account/admin
 
@@ -439,6 +439,9 @@ Every action a player or the server can take, read from the code, and the tests 
 
 | Action | Tests | Happy | Sad | Invalid | Notes |
 |---|---|---|---|---|---|
+| `draft/adjustments.ts netAdjustment` | [unit/draft/adjustments.test.ts](unit/draft/adjustments.test.ts) | yes | yes | yes |  |
+| `draft/adjustments.ts playerAdjustments` | [unit/draft/adjustments.test.ts](unit/draft/adjustments.test.ts) | yes | yes | yes |  |
+| `draft/adjustments.ts signed` | [unit/draft/adjustments.test.ts](unit/draft/adjustments.test.ts) | yes | yes | n/a: any number is signed |  |
 | `draft/chemistry.ts chemistryBonuses` | [unit/draft/chemistryBonuses.test.ts](unit/draft/chemistryBonuses.test.ts), [unit/draft/singleFranchisePool.test.ts](unit/draft/singleFranchisePool.test.ts) | yes | yes | yes |  |
 | `draft/chemistry.ts chemistryBoost` | [unit/draft/chemistryBoost.test.ts](unit/draft/chemistryBoost.test.ts), [unit/group/cpuSeats.test.ts](unit/group/cpuSeats.test.ts), [unit/group/scoreEliminationRound.test.ts](unit/group/scoreEliminationRound.test.ts), [unit/modes/gmTeamStrength.test.ts](unit/modes/gmTeamStrength.test.ts), [unit/modes/liveTeamScore.test.ts](unit/modes/liveTeamScore.test.ts), [unit/modes/modeStrength.test.ts](unit/modes/modeStrength.test.ts), [unit/modes/perfectScore.test.ts](unit/modes/perfectScore.test.ts), [unit/modes/rosterLiveScore.test.ts](unit/modes/rosterLiveScore.test.ts) | yes | yes | yes | A zero-length roster ([]) gives NaN; untested. |
 | `draft/chemistry.ts countryCode` | [unit/draft/countryCode.test.ts](unit/draft/countryCode.test.ts) | yes | yes | yes |  |
@@ -574,12 +577,12 @@ Every action a player or the server can take, read from the code, and the tests 
 | `modes/franchise.ts rosterScore` | [unit/modes/franchiseClaim.test.ts](unit/modes/franchiseClaim.test.ts), [unit/modes/franchiseCoach.test.ts](unit/modes/franchiseCoach.test.ts), [unit/modes/franchiseFiller.test.ts](unit/modes/franchiseFiller.test.ts), [unit/modes/franchiseRosterScore.test.ts](unit/modes/franchiseRosterScore.test.ts), [unit/modes/franchiseScore.test.ts](unit/modes/franchiseScore.test.ts) | yes | yes | yes | unit/modes/franchiseRosterScore: an empty roster scores as thirteen 65-rated every-position fillers; stars beat role players, rounded to a tenth; sad = a player below the filler scores lower than an open spot; invalid = past 13 only the best 13 count, wherever the extra is listed. Also covered through franchiseScore and planClaim. |
 | `modes/franchise.ts tierOf` | [api/franchise/board.test.ts](api/franchise/board.test.ts), [unit/modes/franchiseTierOf.test.ts](unit/modes/franchiseTierOf.test.ts) | yes | n/a: every rating maps to a tier | yes | franchiseTierOf.test.ts: 91/86/80 cut-offs and one under each; invalid: 0 and negative = bench. Only caller outside tests is pickLotPlayer (same file) |
 | `modes/franchise.ts versionKey` | [unit/modes/franchisePlayers.test.ts](unit/modes/franchisePlayers.test.ts), [unit/modes/franchiseVersions.test.ts](unit/modes/franchiseVersions.test.ts), [unit/modes/pickLotPlayer.test.ts](unit/modes/pickLotPlayer.test.ts), [unit/modes/pickLotPlayerVersions.test.ts](unit/modes/pickLotPlayerVersions.test.ts) | yes | yes | n/a: a key built from a typed player; a missing/null season is the no-season branch (tested) | unit/modes/franchiseVersions: '12@2009', different seasons differ; sad: no season is just the id. Also exercised by franchisePlayers (no version twice) and pickLotPlayer/pickLotPlayerVersions (a listed version never comes back, another season of the same player still can). |
-| `modes/franchiseCoach.ts allCoaches` | [api/franchise/hireCoach.test.ts](api/franchise/hireCoach.test.ts), [unit/modes/franchiseCoach.test.ts](unit/modes/franchiseCoach.test.ts) | yes | n/a: a fixed list | n/a: takes no input |  |
+| `modes/franchiseCoach.ts allCoaches` | [api/franchise/hireCoach.test.ts](api/franchise/hireCoach.test.ts), [unit/modes/franchiseCoach.test.ts](unit/modes/franchiseCoach.test.ts), [unit/progression/bestLineups.test.ts](unit/progression/bestLineups.test.ts) | yes | n/a: a fixed list | n/a: takes no input |  |
 | `modes/franchiseCoach.ts coachBoost` | [unit/modes/franchiseCoach.test.ts](unit/modes/franchiseCoach.test.ts) | yes | n/a: every rating gives a boost; below 60 it is 0 by clamp | n/a: takes a typed rating from the coaches list |  |
 | `modes/franchiseCoach.ts coachById` | [unit/modes/franchiseCoach.test.ts](unit/modes/franchiseCoach.test.ts) | yes | yes | yes |  |
 | `modes/franchiseCoach.ts coachOpeningPrice` | [unit/modes/franchiseCoach.test.ts](unit/modes/franchiseCoach.test.ts) | yes | n/a: always opens at a price | n/a: takes a coach from the list |  |
 | `modes/franchiseCoach.ts coachSeats` | [unit/modes/franchiseCoach.test.ts](unit/modes/franchiseCoach.test.ts) | yes | yes | n/a: takes typed seats |  |
-| `modes/franchiseCoach.ts coachView` | [unit/modes/franchiseCoach.test.ts](unit/modes/franchiseCoach.test.ts) | yes | n/a: always a view | n/a: takes a coach from the list |  |
+| `modes/franchiseCoach.ts coachView` | [unit/modes/franchiseCoach.test.ts](unit/modes/franchiseCoach.test.ts), [unit/progression/bestLineups.test.ts](unit/progression/bestLineups.test.ts) | yes | n/a: always a view | n/a: takes a coach from the list |  |
 | `modes/franchiseCoach.ts liftedSeats` | [unit/modes/franchiseCoach.test.ts](unit/modes/franchiseCoach.test.ts) | yes | n/a: every style lifts some seats | n/a: takes a typed style |  |
 | `modes/franchiseCoach.ts liftsShort` | [unit/modes/franchiseCoach.test.ts](unit/modes/franchiseCoach.test.ts) | yes | yes | n/a: takes a stored style id; an unknown one is the sad path | franchiseCoach.test.ts: every style's short line; sad: an unknown style says nothing |
 | `modes/franchiseCoach.ts pickLotCoach` | [unit/modes/franchiseCoach.test.ts](unit/modes/franchiseCoach.test.ts) | yes | yes | n/a: takes the set of listed keys |  |

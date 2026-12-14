@@ -29,6 +29,7 @@ export default function ShareCardButton({ roster, series, avgRating, category, p
         avgRating,
         poolName: poolInfo.name,
         playerName,
+        category,
       });
       if (!blob) return;
       trackShare("card");

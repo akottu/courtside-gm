@@ -8,6 +8,7 @@ import { coachById, liftedSeats, type FranchiseCoachView } from "@/domain/modes/
 import FranchiseCoachRow from "./FranchiseCoachRow";
 import { fillerRating, type FranchisePlayerView } from "@/domain/modes/franchise";
 import type { Player } from "@/domain/types";
+import { COACH } from "@/domain/draft/adjustments";
 
 /** A Franchise player as a full Player (the fields the roster math reads). */
 export const asFranchisePlayer = (p: FranchisePlayerView): Player =>
@@ -60,14 +61,14 @@ export default function FranchiseRoster({
   const lifted = new Set(hired ? liftedSeats(hired.style, seated) : []);
   // Chemistry as the score counts it: his coach counts as one more teammate of the players from his team.
   const chem = chemistryBonuses(seated, undefined, hired?.team);
-  // The home card's starters leave out the position-penalty and chemistry columns.
+  // The home card's starters leave out the adjustments column (out of position, chemistry, the coach's lift).
   const adjustments = !startersOnly;
   const cost = new Map(paid.map((p) => [p.id, p.paid ?? 0]));
   // Each spot's weight in the power, as on a Full GM result: the Star ×2, Co-Stars ×1.5.
   const impactNote = (i: number): { text: string; tone: "star" | "costar" | "plain" | "dim" } => {
     const { multiplier, role } = gmImpact(i, stars);
     return {
-      text: `${role === "star" ? "⭐ " : role === "costar" ? "🌟 " : ""}×${+multiplier.toFixed(2)}${lifted.has(i) && coach ? ` +${coach.boost}` : ""}`,
+      text: `${role === "star" ? "⭐ " : role === "costar" ? "🌟 " : ""}×${+multiplier.toFixed(2)}`,
       tone: role === "star" ? "star" : role === "costar" ? "costar" : multiplier >= 0.6 ? "plain" : "dim",
     };
   };
@@ -85,6 +86,7 @@ export default function FranchiseRoster({
             penalty={gmPenalty(e.player.positions, i)}
             note={impactNote(i)}
             chemistryBonus={chem[i]}
+            extraAdjustments={lifted.has(i) && coach ? [{ label: COACH, amount: coach.boost }] : undefined}
             adjustments={adjustments}
             size="row"
           />
