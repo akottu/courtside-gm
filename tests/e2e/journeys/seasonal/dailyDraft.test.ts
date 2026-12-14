@@ -2,7 +2,8 @@
  * Journey: today's Daily Draft, from the home page's Daily draft card
  * ("Play today's draft" → /draft?daily=<date>) to its result. The game is
  * saved as a daily game (today's theme as its pool, no weekly-challenge week),
- * and a win puts the player on the card's live standings. Playing again is
+ * and it puts the player on the card's live standings (any game since the new
+ * board rules, only a win before them). Playing again is
  * allowed: a player already on today's board is offered "Try again", which
  * starts a fresh draft of the same theme. A daily link for another day, or a
  * malformed one, sends the player home without a draft.
@@ -17,12 +18,13 @@ import { appUrl, assertNoPageErrors, useBrowser, type JourneyPage } from "../../
 import { savedGameOf, textOf } from "../../../helpers/journeyPages";
 import { playToResult, savedSeriesResult } from "../../../helpers/playDraft";
 import { gamesOf, playerWith, todaysDaily } from "../../../helpers/journeyFlows";
+import { dailyRanksLosses } from "@/domain/progression/boardLevels";
 
 const browser = useBrowser();
 
 const dailyCard = (jp: JourneyPage) => jp.page.getByRole("region", { name: /^Daily draft/ });
 
-test("a player plays today's Daily Draft from the home page: saved as today's daily, and a win puts them on today's standings", async () => {
+test("a player plays today's Daily Draft from the home page: saved as today's daily, and the game puts them on today's standings", async () => {
   const today = todaysDaily();
   const { jp, id } = await playerWith(browser(), { path: "/" });
   await dailyCard(jp).locator("p").filter({ hasText: today.themeName }).first().waitFor();
@@ -41,14 +43,15 @@ test("a player plays today's Daily Draft from the home page: saved as today's da
 
   await jp.page.goto(appUrl("/"));
   const card = dailyCard(jp);
-  if (played.won) {
+  // Since the new board rules every game is on the board (wins first); before them, only wins were.
+  if (played.won || dailyRanksLosses(today.date)) {
     // On the board: "You're <place> · team <score>" (the final team score, chemistry in, as the results
     // screen shows it), and the button offers another go.
     const score = Number(game.user_final_rating ?? game.user_avg_rating).toFixed(1);
     await card.getByText(new RegExp(`You’re \\d+(st|nd|rd|th) · team ${score}`)).waitFor();
     await card.getByRole("link", { name: "Try again" }).waitFor();
   } else {
-    // Only wins count on the daily board.
+    // Under the old rules only wins counted on the daily board.
     await card.getByRole("link", { name: "Play today’s draft" }).waitFor();
     assert.doesNotMatch(await textOf(jp, "main"), /You’re \d+(st|nd|rd|th) · team/);
   }
