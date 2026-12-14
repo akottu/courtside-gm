@@ -802,7 +802,7 @@ Every action a player or the server can take, read from the code, and the tests 
 | `progression/boardLevels.ts challengeCpu` | [unit/progression/boardLevels.test.ts](unit/progression/boardLevels.test.ts) | yes | yes | n/a: takes a week id |  |
 | `progression/boardLevels.ts challengeFreshRolls` | [unit/progression/boardLevels.test.ts](unit/progression/boardLevels.test.ts) | yes | yes | n/a: takes a week id |  |
 | `progression/boardLevels.ts dailyCpu` | [unit/progression/boardLevels.test.ts](unit/progression/boardLevels.test.ts) | yes | yes | n/a: takes a day |  |
-| `progression/boardLevels.ts dailyRanksLosses` | [unit/progression/boardLevels.test.ts](unit/progression/boardLevels.test.ts) | yes | yes | n/a: takes a day |  |
+| `progression/boardLevels.ts dailyRanksLosses` | [e2e/journeys/seasonal/dailyDraft.test.ts](e2e/journeys/seasonal/dailyDraft.test.ts), [unit/progression/boardLevels.test.ts](unit/progression/boardLevels.test.ts) | yes | yes | n/a: takes a day |  |
 | `progression/boardLevels.ts modeWeekCpu` | [unit/progression/boardLevels.test.ts](unit/progression/boardLevels.test.ts) | yes | yes | n/a: takes a week id |  |
 | `progression/boardLevels.ts seriesMargin` | [unit/progression/boardLevels.test.ts](unit/progression/boardLevels.test.ts) | yes | yes | yes |  |
 | `progression/coins.ts gameCoins` | [unit/progression/gameCoins.test.ts](unit/progression/gameCoins.test.ts), [unit/progression/groupPlaceCoins.test.ts](unit/progression/groupPlaceCoins.test.ts) | yes | yes | yes |  |
