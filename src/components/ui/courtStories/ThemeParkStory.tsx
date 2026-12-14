@@ -151,7 +151,7 @@ export default function ThemeParkStory({ acts }: { acts: Acts }) {
 
   const riot = acts >= 2;
   return (
-    <StoryStage css={() => css()}>
+    <StoryStage css={css}>
       <Defs />
       {riot && (
         <>

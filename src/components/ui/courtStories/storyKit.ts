@@ -54,7 +54,8 @@ export function animations(prefix: string, t: Timing) {
     frames.push(keyframes(`${prefix}-${name}`, t.loop, stops));
     return { animation: `${prefix}-${name} ${t.loop}s ${timingFn} infinite`, ...extra };
   };
-  return { track, css: () => frames.join("") };
+  const little = littleLoops(prefix, t.loop);
+  return { track, loop: little.loop, css: () => frames.join("") + little.css() };
 }
 
 /** A number from 0 to 1 for item i's trait k: the same on the server and in the browser. */
@@ -108,4 +109,89 @@ export function route(points: [number, number, number, 1 | -1][], bob = 0): Stop
   });
   stops.push([tn + 0.01, `${OFF};${at(xn, yn, fn)}`]);
   return stops;
+}
+
+/**
+ * One turn of a little loop (a flicker, a sway, a raindrop's fall): [fraction 0 to 1, style]. The last stop may
+ * differ from the first (a drop falls and starts again from the top). It can start at any of its stops, so a loop
+ * that should start at many points needs stops there (the same style twice holds it).
+ */
+export type Cycle = [number, string][];
+
+/**
+ * A story's little loops, run inside the story's own loop: one that turns every `seconds` runs as that many turns
+ * per story loop (the nearest whole number), starting at the stop nearest `ahead` seconds into a turn. Every time
+ * any animation on the page starts over, the browser works out styles again on the main thread, which on a story
+ * cost several milliseconds each time: loops of every length and start had it doing so nearly every frame. Folded
+ * into the story's loop, everything starts over together, once a loop.
+ */
+export function littleLoops(prefix: string, storyLoop: number) {
+  const frames = new Map<string, string>();
+  const loop = (name: string, cycle: Cycle, seconds: number, easing = "linear", ahead = 0): CSSProperties => {
+    const turns = Math.max(1, Math.round(storyLoop / seconds));
+    const want = (((ahead / seconds) % 1) + 1) % 1;
+    const starts = cycle.filter(([f]) => f < 1).map(([f]) => f);
+    const gap = (f: number) => Math.min(Math.abs(f - want), 1 - Math.abs(f - want));
+    const phase = starts.reduce((best, f) => (gap(f) < gap(best) ? f : best), starts[0]);
+    const id = `${prefix}-${name}-${turns}-${Math.round(phase * 1000)}`;
+    if (!frames.has(id)) frames.set(id, turnsFrames(id, cycle, turns, phase));
+    return { animation: `${id} ${storyLoop}s ${easing} infinite` };
+  };
+  return { loop, css: () => Array.from(frames.values()).join("") };
+}
+
+/** Keyframes running `cycle` `turns` times, each turn starting from its stop at `phase`. */
+function turnsFrames(id: string, cycle: Cycle, turns: number, phase: number): string {
+  // The turn from `phase`: the stops after it, then (wrapping round: the end, then the start again) those before.
+  const after = cycle.filter(([f]) => f >= phase).map(([f, css]): [number, string] => [f - phase, css]);
+  const before = cycle.filter(([f]) => f <= phase).map(([f, css]): [number, string] => [f + 1 - phase, css]);
+  const turn =
+    phase > 0
+      ? [...after.slice(0, -1), [1 - phase - 0.0005, after[after.length - 1][1]] as [number, string], ...before]
+      : cycle;
+  const pct = (f: number) => `${((f * 100) / turns).toFixed(3)}%`;
+  const stops: string[] = [];
+  for (let k = 0; k < turns; k++)
+    turn.forEach(([f, css], j) => {
+      // The end of one turn is the start of the next: only the last turn ends on 100%.
+      if (j === turn.length - 1 && k < turns - 1 && turn[0][1] === css) return;
+      const at = k + f;
+      stops.push(`${pct(j === turn.length - 1 && k < turns - 1 ? at - 0.0005 : at)}{${css}}`);
+    });
+  return `@keyframes ${id}{${stops.join("")}}`;
+}
+
+/** How many pieces a line drawn on is cut into (drawnPieces, Drawn). */
+export const PIECES = 10;
+
+/**
+ * A line drawn on (or taken back up) piece by piece. `stops` say how much of the line is hidden, as a
+ * `stroke-dashoffset` from 1 (none of it drawn) to 0 (all of it) of a line with pathLength 1 and dasharray "1 1",
+ * and maybe its opacity; the result is the stops for each of `n` pieces along it, each shown once the line has
+ * reached its middle. Only opacity changes, so the browser draws it without the main thread: a moving dash kept
+ * it working out every animation on the page again every frame.
+ */
+export function drawnPieces(stops: Stops, n = PIECES): Stops[] {
+  const read = (css: string, prop: string, dflt: number) => {
+    const m = css.match(new RegExp(`${prop}:\\s*([\\d.]+)`));
+    return m ? parseFloat(m[1]) : dflt;
+  };
+  const points = stops.map(([s, css]) => ({ s, off: read(css, "stroke-dashoffset", 1), op: read(css, "opacity", 1) }));
+  return Array.from({ length: n }, (_, j) => {
+    // Shown once no more than this much of the line is hidden.
+    const h = 1 - (j + 0.5) / n;
+    const shown = (off: number) => off <= h + 1e-9;
+    const out: Stops = [];
+    points.forEach((p, i) => {
+      out.push([p.s, `opacity:${shown(p.off) ? p.op : 0}`]);
+      const q = points[i + 1];
+      if (q && shown(p.off) !== shown(q.off) && q.off !== p.off) {
+        const f = (h - p.off) / (q.off - p.off);
+        const at = p.s + f * (q.s - p.s);
+        const op = Number((p.op + f * (q.op - p.op)).toFixed(3));
+        out.push([at - 0.001, `opacity:${shown(p.off) ? op : 0}`], [at, `opacity:${shown(q.off) ? op : 0}`]);
+      }
+    });
+    return out;
+  });
 }

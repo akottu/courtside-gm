@@ -1,6 +1,28 @@
 import StoryStage from "./StoryStage";
-import { type Acts, ON, OFF, animations, rand, stays, timing } from "./storyKit";
+import { type Acts, ON, OFF, animations, rand, stays, timing, type Cycle, drawnPieces } from "./storyKit";
+import Drawn from "./Drawn";
 import type { Stops } from "./storyKeyframes";
+
+/** A ring of light spreading from the star (it can start a third of the way round). */
+const RIPPLE: Cycle = [
+  [0, "transform:scale(.3);opacity:0"],
+  [0.15, "transform:scale(.615);opacity:.8"],
+  [1 / 3, "transform:scale(1);opacity:.627"],
+  [2 / 3, "transform:scale(1.7);opacity:.314"],
+  [1, "transform:scale(2.4);opacity:0"],
+];
+/** Fog drifting. */
+const DRIFT: Cycle = [
+  [0, "transform:translate(-6px,0)"],
+  [0.5, "transform:translate(6px,-2px)"],
+  [1, "transform:translate(-6px,0)"],
+];
+/** A laser sweeping between its two angles. */
+const SWEEP = ([a, b]: [number, number]): Cycle => [
+  [0, `transform:rotate(${a}deg)`],
+  [0.5, `transform:rotate(${b}deg)`],
+  [1, `transform:rotate(${a}deg)`],
+];
 
 /**
  * All-Star's story, an act at a time (tiers III to V): the player intros. Every act ends with a giant chrome star
@@ -46,14 +68,14 @@ export default function AllStarStory({ acts }: { acts: Acts }) {
   // The star is so big and fast that the court is only all covered for a moment: reset in that moment.
   const mid = base.pass + CROSS / 2;
   const t = { ...base, reset: { from: mid - 0.06, to: mid + 0.06 } };
-  const { track, css } = animations(`as${acts}`, t);
+  const { track, loop, css } = animations(`as${acts}`, t);
   const intro = acts === 3;
 
   const lasers = track("lasers", stays(0.2, t, 0.4));
-  const draw = track("draw", [
+  const draw = drawnPieces([
     [0.8, "stroke-dashoffset:1"],
     [1.8, "stroke-dashoffset:0"],
-  ]);
+  ]).map((stops, j) => track(`draw${j}`, stops));
   const fill = track("fill", [
     [1.8, OFF],
     [2.2, ON],
@@ -92,16 +114,7 @@ export default function AllStarStory({ acts }: { acts: Acts }) {
   ]);
 
   return (
-    <StoryStage
-      css={() =>
-        css() +
-        LASERS.map(
-          (l, i) =>
-            `@keyframes as-sweep${i}{0%,100%{transform:rotate(${l.sweep[0]}deg)}50%{transform:rotate(${l.sweep[1]}deg)}}`,
-        ).join("") +
-        "@keyframes as-ripple{0%{transform:scale(.3);opacity:0}15%{opacity:.8}100%{transform:scale(2.4);opacity:0}}@keyframes as-drift{0%,100%{transform:translate(-6px,0)}50%{transform:translate(6px,-2px)}}"
-      }
-    >
+    <StoryStage css={css}>
       <Defs />
       {acts >= 2 && (
         <>
@@ -115,23 +128,22 @@ export default function AllStarStory({ acts }: { acts: Acts }) {
                   fill="none"
                   stroke="#7DD3FC"
                   strokeWidth={0.6}
-                  style={{ animation: `as-ripple 2.4s linear ${-k * 0.8}s infinite`, mixBlendMode: "screen" }}
+                  style={{ ...loop("ripple", RIPPLE, 2.4, "linear", k * 0.8), mixBlendMode: "screen" }}
                 />
               ))}
             </g>
             <g style={projected}>
               <path d={star(22)} fill="url(#as-proj)" style={fill} />
-              <path
-                d={star(22)}
-                fill="none"
-                stroke="#E0F2FE"
-                strokeWidth={1.1}
-                strokeLinejoin="round"
-                pathLength={1}
-                strokeDasharray="1 1"
-                filter="url(#as-glow)"
-                style={draw}
-              />
+              <g filter="url(#as-glow)">
+                <Drawn
+                  d={star(22)}
+                  fill="none"
+                  stroke="#E0F2FE"
+                  strokeWidth={1.1}
+                  strokeLinejoin="round"
+                  pieces={draw}
+                />
+              </g>
             </g>
           </g>
           {intro && (
@@ -146,7 +158,7 @@ export default function AllStarStory({ acts }: { acts: Acts }) {
                     ry={8}
                     fill="#E2E8F0"
                     opacity={0.35}
-                    style={{ animation: `as-drift ${3 + rand(i, 1) * 2}s ease-in-out ${-rand(i, 2) * 3}s infinite` }}
+                    style={{ ...loop("drift", DRIFT, 3 + rand(i, 1) * 2, "ease-in-out", rand(i, 2) * 3) }}
                   />
                 ))}
               </g>
@@ -168,7 +180,7 @@ export default function AllStarStory({ acts }: { acts: Acts }) {
           <g style={lasers} filter="url(#as-glow)">
             {LASERS.map((l, i) => (
               <g key={i} transform={`translate(${l.from[0]} ${l.from[1]})`}>
-                <g style={{ animation: `as-sweep${i} ${l.dur}s ease-in-out ${-i * 0.4}s infinite` }}>
+                <g style={{ ...loop(`sweep${i}`, SWEEP(l.sweep), l.dur, "ease-in-out", i * 0.4) }}>
                   <path
                     d="M0 -0.25 L150 -1.2 L150 1.2 L0 0.25Z"
                     fill={l.color}

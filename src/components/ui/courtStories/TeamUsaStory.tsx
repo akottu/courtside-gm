@@ -1,6 +1,17 @@
 import type { CSSProperties } from "react";
 import StoryStage from "./StoryStage";
-import { type Acts, ON, OFF, animations, rand, timing } from "./storyKit";
+import { type Acts, ON, OFF, animations, rand, timing, type Cycle } from "./storyKit";
+
+/** A star's glint (held stops so glints start all through the turn). */
+const GLINT: Cycle = [
+  [0, "opacity:0"],
+  [0.175, "opacity:0"],
+  [0.35, "opacity:0"],
+  [0.525, "opacity:0"],
+  [0.7, "opacity:0"],
+  [0.8, "opacity:1"],
+  [1, "opacity:0"],
+];
 
 /**
  * Team USA's story, an act at a time (tiers III to V), every act ending with a giant push broom sweeping the court
@@ -31,7 +42,7 @@ const CROSS = 1.8;
 
 export default function TeamUsaStory({ acts }: { acts: Acts }) {
   const t = timing(acts, { 1: 1.2, 2: 3.3, 3: 7.6 }, CROSS, CROSS / 2);
-  const { track, css } = animations(`us${acts}`, t);
+  const { track, loop, css } = animations(`us${acts}`, t);
   const front = (at: number) => FROM + FRONT + ((TO - FROM) * (at - t.pass)) / CROSS;
   const reaches = (x: number) => t.pass + ((x - 3 - FROM - FRONT) * CROSS) / (TO - FROM);
 
@@ -94,12 +105,12 @@ export default function TeamUsaStory({ acts }: { acts: Acts }) {
   ]);
 
   return (
-    <StoryStage css={() => css() + "@keyframes us-glint{0%,70%,100%{opacity:0}80%{opacity:1}}"}>
+    <StoryStage css={css}>
       <Defs />
       {acts >= 2 &&
         MEDALS.map((m, i) => (
           <g key={i} style={medal(i)}>
-            <Medal metal={m.metal} i={i} />
+            <Medal metal={m.metal} glint={loop("glint", GLINT, 1.4 + (i % 5) * 0.3, "linear", (i % 7) * 0.3)} />
           </g>
         ))}
       {acts === 3 && (
@@ -132,8 +143,8 @@ export default function TeamUsaStory({ acts }: { acts: Acts }) {
   );
 }
 
-/** A medal on its ribbon, about 9 long, its middle at (0, 0). */
-function Medal({ metal, i }: { metal: 0 | 1 | 2 | number; i: number }) {
+/** A medal on its ribbon, about 9 long, its middle at (0, 0); `glint` is its glint's little loop. */
+function Medal({ metal, glint }: { metal: 0 | 1 | 2 | number; glint: CSSProperties }) {
   const [hi, mid, lo] = METALS[metal];
   return (
     <g>
@@ -147,11 +158,7 @@ function Medal({ metal, i }: { metal: 0 | 1 | 2 | number; i: number }) {
         fill={lo}
         opacity={0.7}
       />
-      <path
-        d="M-1 -1.6 L-0.6 -1.3 L-1 -1 L-1.4 -1.3Z"
-        fill="#fff"
-        style={{ animation: `us-glint ${1.4 + (i % 5) * 0.3}s linear ${-(i % 7) * 0.3}s infinite` }}
-      />
+      <path d="M-1 -1.6 L-0.6 -1.3 L-1 -1 L-1.4 -1.3Z" fill="#fff" style={glint} />
     </g>
   );
 }

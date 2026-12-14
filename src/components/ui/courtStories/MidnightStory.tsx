@@ -1,6 +1,15 @@
+import type { CSSProperties } from "react";
 import StoryStage from "./StoryStage";
-import { type Acts, ON, OFF, animations, stays, timing } from "./storyKit";
+import { type Acts, ON, OFF, animations, stays, timing, type Cycle, drawnPieces } from "./storyKit";
+import Drawn from "./Drawn";
 import type { Stops } from "./storyKeyframes";
+
+/** A star twinkling. */
+const TWINKLE: Cycle = [
+  [0, "transform:scale(1);opacity:1"],
+  [0.5, "transform:scale(.6);opacity:.65"],
+  [1, "transform:scale(1);opacity:1"],
+];
 
 /**
  * Midnight's story, an act at a time (tiers III to V), every act ending with a comet streaking across close to the
@@ -45,7 +54,7 @@ const RIM: [number, number] = [50, 11];
 
 export default function MidnightStory({ acts }: { acts: Acts }) {
   const t = timing(acts, { 1: 1.2, 2: 4.4, 3: 7.2 }, 1.3, 0.9);
-  const { track, css } = animations(`mn${acts}`, t);
+  const { track, loop, css } = animations(`mn${acts}`, t);
   const alive = acts === 3;
   // In act 3 the constellation fades once the ball has gone; in act 2 it stays until the comet.
   const fade = (at: number): Stops =>
@@ -60,10 +69,10 @@ export default function MidnightStory({ acts }: { acts: Acts }) {
   const star = (i: number) => track(`star${i}`, fade(0.3 + i * 0.15));
   const link = (k: number) => {
     const at = 2.1 + k * 0.1;
-    return track(`link${k}`, [
+    return drawnPieces([
       [at, "stroke-dashoffset:1"],
       [at + 0.35, "stroke-dashoffset:0"],
-    ]);
+    ]).map((stops, j) => track(`link${k}-${j}`, stops));
   };
   const lines = track("lines", alive ? fade(2) : stays(2, t, 0.01));
   const ballAt = (x: number, y: number) => `transform:translate(${x}px,${y}px)`;
@@ -115,33 +124,23 @@ export default function MidnightStory({ acts }: { acts: Acts }) {
   ]);
 
   return (
-    <StoryStage
-      css={() =>
-        css() + "@keyframes mn-twinkle{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.6);opacity:.65}}"
-      }
-    >
+    <StoryStage css={css}>
       <Defs />
       {acts >= 2 && (
         <>
           <g style={leap}>
             <g style={lines} stroke="#DDD6FE" strokeWidth={0.45} opacity={0.75} filter="url(#mn-glow)">
               {LINKS.map(([a, b], k) => (
-                <line
-                  key={k}
-                  x1={STARS[a][0]}
-                  y1={STARS[a][1]}
-                  x2={STARS[b][0]}
-                  y2={STARS[b][1]}
-                  pathLength={1}
-                  strokeDasharray="1 1"
-                  style={link(k)}
-                />
+                <Drawn key={k} d={`M${STARS[a][0]} ${STARS[a][1]} L${STARS[b][0]} ${STARS[b][1]}`} pieces={link(k)} />
               ))}
             </g>
             {STARS.map(([x, y], i) => (
               <g key={i} transform={`translate(${x} ${y})`}>
                 <g style={star(i)}>
-                  <Star r={i === 0 ? 2.2 : 1.7} twinkle={0.9 + (i % 4) * 0.35} />
+                  <Star
+                    r={i === 0 ? 2.2 : 1.7}
+                    twinkle={loop("twinkle", TWINKLE, 0.9 + (i % 4) * 0.35, "ease-in-out")}
+                  />
                 </g>
               </g>
             ))}
@@ -156,7 +155,7 @@ export default function MidnightStory({ acts }: { acts: Acts }) {
               {/* Its tail as it streaks away, pointing back the way it came. */}
               <path d="M0 -1.6 L26 18 L0 1.6Z" fill="url(#mn-tail)" transform="rotate(-6)" />
             </g>
-            <Star r={3} twinkle={0.6} />
+            <Star r={3} twinkle={loop("twinkle", TWINKLE, 0.6, "ease-in-out")} />
           </g>
         </>
       )}
@@ -182,10 +181,10 @@ export default function MidnightStory({ acts }: { acts: Acts }) {
   );
 }
 
-/** A star: a four-pointed glint over a soft glow, twinkling. */
-function Star({ r, twinkle }: { r: number; twinkle: number }) {
+/** A star: a four-pointed glint over a soft glow, twinkling (`twinkle`: its little loop). */
+function Star({ r, twinkle }: { r: number; twinkle: CSSProperties }) {
   return (
-    <g style={{ animation: `mn-twinkle ${twinkle}s ease-in-out infinite` }}>
+    <g style={twinkle}>
       <circle r={r * 1.6} fill="url(#mn-halo)" />
       <path
         d={`M0 ${-r * 1.6} Q0 0 ${r * 1.6} 0 Q0 0 0 ${r * 1.6} Q0 0 ${-r * 1.6} 0 Q0 0 0 ${-r * 1.6}Z`}

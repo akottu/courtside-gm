@@ -1,5 +1,24 @@
+import type { CSSProperties } from "react";
 import StoryStage from "./StoryStage";
-import { type Acts, ON, OFF, along, animations, curve, rand, timing } from "./storyKit";
+import { type Acts, ON, OFF, along, animations, curve, rand, timing, type Cycle, drawnPieces } from "./storyKit";
+import Drawn from "./Drawn";
+
+/** A coin spinning. */
+const SPIN: Cycle = [
+  [0, "transform:scaleX(1)"],
+  [0.5, "transform:scaleX(.15)"],
+  [1, "transform:scaleX(1)"],
+];
+/** A glint winking on (held stops so winks start all through the turn). */
+const WINK: Cycle = [
+  [0, "opacity:0"],
+  [0.2, "opacity:0"],
+  [0.4, "opacity:0"],
+  [0.6, "opacity:0"],
+  [0.8, "opacity:0"],
+  [0.88, "opacity:1"],
+  [1, "opacity:0"],
+];
 
 /**
  * Gold Rush's story, an act at a time (tiers III to V), every act ending with a giant rainbow sweeping across close to
@@ -38,7 +57,7 @@ const LANDINGS: { foot: [number, number]; top: [number, number]; bend: [number, 
 
 export default function GoldRushStory({ acts }: { acts: Acts }) {
   const t = timing(acts, { 1: 1.4, 2: 3.6, 3: 8.4 }, 1.4, 0.6);
-  const { track, css } = animations(`gr${acts}`, t);
+  const { track, loop, css } = animations(`gr${acts}`, t);
   const tossAt = (i: number) => 0.3 + i * 0.07;
   const gatherAt = (i: number) => 4.4 + Math.floor(i / 3) * 0.22;
 
@@ -73,13 +92,13 @@ export default function GoldRushStory({ acts }: { acts: Acts }) {
 
   const bow = (k: number) => {
     const at = 2.4 + k * 0.25;
-    return track(`bow${k}`, [
+    return drawnPieces([
       [at, "stroke-dashoffset:1;opacity:1"],
       [at + 0.7, "stroke-dashoffset:0;opacity:1"],
       // Taken up from the foot as its leprechaun climbs it.
       [6.8 + k * 0.15, "stroke-dashoffset:0;opacity:1"],
       [7.5 + k * 0.15, "stroke-dashoffset:1;opacity:1"],
-    ]);
+    ]).map((stops, j) => track(`bow${k}-${j}`, stops));
   };
   const lep = (k: number) => {
     const l = LANDINGS[k];
@@ -108,30 +127,26 @@ export default function GoldRushStory({ acts }: { acts: Acts }) {
   ]);
 
   return (
-    <StoryStage
-      css={() =>
-        css() +
-        "@keyframes gr-spin{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.15)}}@keyframes gr-wink{0%,80%,100%{opacity:0}88%{opacity:1}}"
-      }
-    >
+    <StoryStage css={css}>
       <Defs />
       {acts === 3 &&
         LANDINGS.map((l, k) => {
           const [a, c, b] = [l.top, l.bend, l.foot];
+          // Each band drawn down (and taken back up) piece by piece, all in step.
+          const pieces = bow(k);
           return (
-            <g key={k} style={bow(k)}>
+            <g key={k}>
               {BANDS.map((color, j) => {
                 const o = (j - 3) * 1.1;
                 return (
-                  <path
+                  <Drawn
                     key={j}
                     d={`M${a[0] + o} ${a[1]} Q${c[0] + o} ${c[1] + o * 0.3} ${b[0] + o} ${b[1]}`}
                     stroke={color}
                     strokeWidth={1.25}
                     fill="none"
-                    pathLength={1}
-                    strokeDasharray="1 1"
                     opacity={0.9}
+                    pieces={pieces}
                   />
                 );
               })}
@@ -141,7 +156,7 @@ export default function GoldRushStory({ acts }: { acts: Acts }) {
       {acts >= 2 &&
         COINS.map((_, i) => (
           <g key={i} style={coin(i)}>
-            <Coin i={i} />
+            <Coin spin={loop("spin", SPIN, 0.5 + (i % 4) * 0.12)} />
           </g>
         ))}
       {acts === 3 &&
@@ -167,7 +182,7 @@ export default function GoldRushStory({ acts }: { acts: Acts }) {
             key={i}
             d={sparkle(-70 + rand(i, 9) * 150, 5 + rand(i, 10) * 90, 1.2 + rand(i, 11) * 1.6)}
             fill="#FFFDE7"
-            style={{ animation: `gr-wink ${0.7 + rand(i, 12) * 0.5}s linear ${-rand(i, 13)}s infinite` }}
+            style={{ ...loop("wink", WINK, 0.7 + rand(i, 12) * 0.5, "linear", rand(i, 13)) }}
           />
         ))}
         <g transform="translate(24 66) scale(4.2)">
@@ -182,10 +197,10 @@ export default function GoldRushStory({ acts }: { acts: Acts }) {
 const sparkle = (x: number, y: number, r: number) =>
   `M${x} ${y - r} Q${x} ${y} ${x + r} ${y} Q${x} ${y} ${x} ${y + r} Q${x} ${y} ${x - r} ${y} Q${x} ${y} ${x} ${y - r}Z`;
 
-/** A gold coin, spinning. */
-function Coin({ i }: { i: number }) {
+/** A gold coin, spinning (`spin`: its little loop). */
+function Coin({ spin }: { spin: CSSProperties }) {
   return (
-    <g style={{ animation: `gr-spin ${0.5 + (i % 4) * 0.12}s linear infinite` }}>
+    <g style={spin}>
       <ellipse cx={0} cy={0} rx={2.3} ry={2.3} fill="url(#gr-coin)" stroke="#92400E" strokeWidth={0.3} />
       <ellipse cx={0} cy={0} rx={1.45} ry={1.45} fill="none" stroke="#FEF3C7" strokeWidth={0.2} opacity={0.8} />
     </g>

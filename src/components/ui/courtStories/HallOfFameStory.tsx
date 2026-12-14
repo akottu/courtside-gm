@@ -1,5 +1,22 @@
 import StoryStage from "./StoryStage";
-import { type Acts, ON, OFF, animations, rand, stays, timing } from "./storyKit";
+import { type Acts, ON, OFF, animations, rand, stays, timing, type Cycle } from "./storyKit";
+
+/** A camera flash (held stops so flashes start all through the turn). */
+const FLASH: Cycle = [
+  [0, "opacity:0;transform:scale(.3)"],
+  [0.21, "opacity:0;transform:scale(.3)"],
+  [0.42, "opacity:0;transform:scale(.3)"],
+  [0.63, "opacity:0;transform:scale(.3)"],
+  [0.84, "opacity:0;transform:scale(.3)"],
+  [0.9, "opacity:1;transform:scale(1)"],
+  [1, "opacity:0;transform:scale(.3)"],
+];
+/** The banner rippling. */
+const RIPPLE: Cycle = [
+  [0, "transform:skewY(0)"],
+  [0.5, "transform:skewY(2deg)"],
+  [1, "transform:skewY(0)"],
+];
 
 /**
  * The Hall of Fame's story, an act at a time (tiers III to V), every act ending with a great green velvet drape
@@ -15,7 +32,7 @@ const CROSS = 1.6;
 
 export default function HallOfFameStory({ acts }: { acts: Acts }) {
   const t = timing(acts, { 1: 1.2, 2: 3.8, 3: 5.6 }, CROSS, CROSS / 2);
-  const { track, css } = animations(`hf${acts}`, t);
+  const { track, loop, css } = animations(`hf${acts}`, t);
   const unveil = acts === 3;
 
   const pedestal = track(
@@ -53,12 +70,7 @@ export default function HallOfFameStory({ acts }: { acts: Acts }) {
   ]);
 
   return (
-    <StoryStage
-      css={() =>
-        css() +
-        "@keyframes hf-flash{0%,84%,100%{opacity:0;transform:scale(.3)}90%{opacity:1;transform:scale(1)}}@keyframes hf-ripple{0%,100%{transform:skewY(0)}50%{transform:skewY(2deg)}}"
-      }
-    >
+    <StoryStage css={css}>
       <Defs />
       {acts >= 2 && (
         <>
@@ -115,7 +127,7 @@ export default function HallOfFameStory({ acts }: { acts: Acts }) {
                   d="M0 -3 L0.6 -0.6 L3 0 L0.6 0.6 L0 3 L-0.6 0.6 L-3 0 L-0.6 -0.6Z"
                   fill="#FFFFFF"
                   style={{
-                    animation: `hf-flash ${0.8 + rand(i, 1) * 0.9}s linear ${-rand(i, 2)}s infinite`,
+                    ...loop("flash", FLASH, 0.8 + rand(i, 1) * 0.9, "linear", rand(i, 2)),
                     transformBox: "fill-box",
                     transformOrigin: "center",
                   }}
@@ -128,7 +140,7 @@ export default function HallOfFameStory({ acts }: { acts: Acts }) {
 
       {/* The drape, swept across close to the camera. */}
       <g style={drape}>
-        <g style={{ animation: "hf-ripple .7s ease-in-out infinite" }}>
+        <g style={loop("ripple", RIPPLE, 0.7, "ease-in-out")}>
           <rect x={-130} y={-20} width={260} height={124} fill="url(#hf-velvet)" />
           <rect x={-130} y={-20} width={260} height={124} fill="url(#hf-folds)" />
           <rect x={-130} y={100} width={260} height={3} fill="url(#hf-gold)" />

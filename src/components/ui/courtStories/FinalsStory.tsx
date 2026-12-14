@@ -1,6 +1,14 @@
 import StoryStage from "./StoryStage";
-import { type Acts, ON, OFF, animations, rand, stays, timing } from "./storyKit";
+import { type Acts, ON, OFF, animations, rand, stays, timing, type Cycle, drawnPieces } from "./storyKit";
+import Drawn from "./Drawn";
 import type { Stops } from "./storyKeyframes";
+
+/** A streamer swaying. */
+const SWAY: Cycle = [
+  [0, "transform:translateX(-1.5px)"],
+  [0.5, "transform:translateX(1.5px)"],
+  [1, "transform:translateX(-1.5px)"],
+];
 
 /**
  * The Finals' story, an act at a time (tiers III to V), every act ending with an avalanche of gold streamers and
@@ -45,7 +53,7 @@ export default function FinalsStory({ acts }: { acts: Acts }) {
   // Act 3: the clock and the shot come first, the cannons after.
   const d = acts === 3 ? 3.9 : 0.3;
   const t = timing(acts, { 1: 1.2, 2: d + 3, 3: d + 3 }, CROSS, CROSS / 2);
-  const { track, css } = animations(`fn${acts}`, t);
+  const { track, loop, css } = animations(`fn${acts}`, t);
   const shot = acts === 3;
 
   const piece = (i: number) => {
@@ -65,12 +73,12 @@ export default function FinalsStory({ acts }: { acts: Acts }) {
   };
   const streamer = (k: number) => {
     const at = d + (k % 2) + 0.05;
-    return track(`streamer${k}`, [
+    return drawnPieces([
       [at, "stroke-dashoffset:1;opacity:1"],
       [at + 0.7, "stroke-dashoffset:0;opacity:1"],
       [t.reset.from, "stroke-dashoffset:0;opacity:1"],
       [t.reset.to, "stroke-dashoffset:0;opacity:0"],
-    ]);
+    ]).map((stops, j) => track(`streamer${k}-${j}`, stops));
   };
   const smoke = (c: number) =>
     track(`smoke${c}`, [
@@ -146,9 +154,7 @@ export default function FinalsStory({ acts }: { acts: Acts }) {
   ]);
 
   return (
-    <StoryStage
-      css={() => css() + "@keyframes fn-sway{0%,100%{transform:translateX(-1.5px)}50%{transform:translateX(1.5px)}}"}
-    >
+    <StoryStage css={css}>
       <Defs />
       {shot && (
         <>
@@ -204,16 +210,14 @@ export default function FinalsStory({ acts }: { acts: Acts }) {
               const nx = -Math.sin(aim) * 8;
               const ny = Math.cos(aim) * 8;
               return (
-                <path
+                <Drawn
                   key={k}
                   d={`M${cx} ${cy} C${cx + (ex - cx) * 0.3 + nx} ${cy + (ey - cy) * 0.3 + ny} ${cx + (ex - cx) * 0.6 - nx} ${cy + (ey - cy) * 0.6 - ny} ${ex} ${ey}`}
                   stroke={COLORS[k % 3]}
                   strokeWidth={1.1}
                   fill="none"
                   strokeLinecap="round"
-                  pathLength={1}
-                  strokeDasharray="1 1"
-                  style={streamer(k)}
+                  pieces={streamer(k)}
                 />
               );
             }),
@@ -254,7 +258,7 @@ export default function FinalsStory({ acts }: { acts: Acts }) {
               stroke={COLORS[(i + 1) % 3]}
               strokeWidth={2.2}
               fill="none"
-              style={{ animation: `fn-sway ${0.5 + rand(i, 12) * 0.4}s ease-in-out infinite` }}
+              style={{ ...loop("sway", SWAY, 0.5 + rand(i, 12) * 0.4, "ease-in-out") }}
             />
           );
         })}
@@ -284,7 +288,7 @@ export default function FinalsStory({ acts }: { acts: Acts }) {
               stroke={COLORS[i % 3]}
               strokeWidth={2.2}
               fill="none"
-              style={{ animation: `fn-sway ${0.5 + rand(i, 5) * 0.4}s ease-in-out infinite` }}
+              style={{ ...loop("sway", SWAY, 0.5 + rand(i, 5) * 0.4, "ease-in-out") }}
             />
           );
         })}
