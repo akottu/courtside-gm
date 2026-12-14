@@ -25,6 +25,7 @@ export function RewardPreview({ reward, size = 40 }: { reward: Reward; size?: nu
         number={jerseyNumber(p)}
         name={p.name}
         className="h-10 w-10"
+        disc
       />
     ) : null;
   }

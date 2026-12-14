@@ -67,6 +67,7 @@ export default function KitShop({
                 number={jerseyNumber(player)}
                 name={player.name}
                 className="h-12 w-12"
+                disc
               />
               <span className="w-full truncate text-center text-3xs text-neutral-400">{era.kits[kit].name}</span>
               <span className="-mt-1 text-4xs text-neutral-600">{kit === free ? "Free" : mine ? "Owned" : ""}</span>

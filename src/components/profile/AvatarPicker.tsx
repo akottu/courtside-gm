@@ -348,6 +348,7 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
                     number={jerseyNumber(p)}
                     name={p.name}
                     className="h-12 w-12"
+                    disc
                   />
                   <span className="w-full truncate text-center text-3xs text-neutral-400">
                     {p.name.split(" ").slice(-1)[0]}

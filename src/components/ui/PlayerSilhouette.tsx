@@ -38,6 +38,11 @@ interface PlayerSilhouetteProps {
   colorway?: string;
   /** The season he wore it (its end year): picks the team's look of that era (src/domain/players/jerseyEras.ts). */
   season?: number;
+  /**
+   * On a dark disc, for a GM's jersey (their avatar and the jerseys they pick it from). A player's jersey has none
+   * and fills its box: on a court, a disc behind every row read as a black circle.
+   */
+  disc?: boolean;
 }
 
 /** The light that sweeps across a jersey: silver, gold, icy, or a prism's rainbow. */
@@ -108,6 +113,7 @@ export default function PlayerSilhouette({
   sparkles,
   colorway,
   season,
+  disc,
 }: PlayerSilhouetteProps) {
   const look = jerseyColors(teams, name, colorway, season);
   const { body, trim, number: numberColor, inner, detail } = look;
@@ -123,9 +129,13 @@ export default function PlayerSilhouette({
     `jersey-${team}${colorway ? `-${colorway}` : ""}${season ? `-${season}` : ""}`;
 
   return (
-    <div className={`relative shrink-0 overflow-hidden rounded-full border border-white/10 bg-background ${className}`}>
+    <div
+      className={`relative shrink-0 ${disc ? "overflow-hidden rounded-full border border-white/10 bg-background" : ""} ${className}`}
+    >
       <svg
-        viewBox="0 0 100 100"
+        // Without the disc, framed close round the jersey (its trim included), so it fills the box.
+        viewBox={disc ? "0 0 100 100" : "8 6 84 92"}
+        overflow="visible"
         className="h-full w-full"
         role="img"
         aria-label={name ? `${name}${number === undefined ? "" : `, number ${number}`}` : "Player"}
@@ -155,7 +165,7 @@ export default function PlayerSilhouette({
             </linearGradient>
           </defs>
         )}
-        <g transform="translate(50 52) scale(0.82) translate(-50 -50)">
+        <g transform={disc ? "translate(50 52) scale(0.82) translate(-50 -50)" : undefined}>
           <path d={JERSEY_PATH} fill={body} />
           {artId && (
             <g clipPath={`url(#${artId}-clip)`}>
