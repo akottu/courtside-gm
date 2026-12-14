@@ -23,7 +23,8 @@ export default function SeatCard({
   showRating = true,
   note,
 }: {
-  entry: RosterEntry | null;
+  /** Who sits here and what he cost (null: open). */
+  entry: Pick<RosterEntry, "player" | "paid"> | null;
   /** The seat's position ("PG", Blacktop's "G"). */
   label: string;
   index: number;

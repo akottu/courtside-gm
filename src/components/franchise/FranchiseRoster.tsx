@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import PlayerCard from "@/components/draft/PlayerCard";
-import CourtFloor, { Bench } from "@/components/ui/CourtFloor";
+import SeatCard from "@/components/draft/SeatCard";
+import SeatCourt from "@/components/draft/SeatCourt";
+import { Bench } from "@/components/ui/CourtFloor";
 import { designateStars, GM_POSITIONS, gmImpact, gmPenalty, seatGm } from "@/domain/modes/fullGm";
 import { chemistryBonuses } from "@/domain/draft/chemistry";
 import AdjustmentGap from "./AdjustmentGap";
@@ -8,7 +10,7 @@ import { coachById, liftedSeats, type FranchiseCoachView } from "@/domain/modes/
 import FranchiseCoachRow from "./FranchiseCoachRow";
 import { fillerRating, type FranchisePlayerView } from "@/domain/modes/franchise";
 import type { Player } from "@/domain/types";
-import { COACH } from "@/domain/draft/adjustments";
+import { COACH, playerAdjustments } from "@/domain/draft/adjustments";
 
 /** A Franchise player as a full Player (the fields the roster math reads). */
 export const asFranchisePlayer = (p: FranchisePlayerView): Player =>
@@ -112,14 +114,33 @@ export default function FranchiseRoster({
         <FranchiseCoachRow coach={coach} empty={coachEmpty} columns={adjustments} />
       </li>
     ) : null;
-  // On a court: the five starters on the floor, the coach and the other eight on its bench (under it on a
-  // phone, beside it on a wide screen, so the court stays a sensible size).
+  // On a court: the five starters standing at their spots as cards (SeatCard), the coach and the other eight on
+  // its bench (under it on a phone, beside it on a wide screen, so the court stays a sensible size).
   if (court && !startersOnly) {
     return (
       <div className="grid min-w-0 grid-cols-1 gap-x-3 md:grid-cols-2 md:items-start">
-        <CourtFloor court={court} className="flex flex-col gap-1.5">
-          <ul className="flex min-w-0 flex-col gap-1.5">{seated.slice(0, STARTERS).map((_, i) => spot(i))}</ul>
-        </CourtFloor>
+        <SeatCourt
+          court={court}
+          labels={GM_POSITIONS.slice(0, STARTERS)}
+          seats={seated.slice(0, STARTERS).map((e, i) => (
+            <SeatCard
+              key={e ? e.player.id : `open-${i}`}
+              entry={e ? { player: e.player, paid: cost.get(e.player.id) ?? 0 } : null}
+              label={GM_POSITIONS[i]}
+              index={i}
+              adjustments={
+                e
+                  ? playerAdjustments({
+                      penalty: gmPenalty(e.player.positions, i),
+                      chemistry: chem[i],
+                      extra: lifted.has(i) && coach ? [{ label: COACH, amount: coach.boost }] : [],
+                    })
+                  : []
+              }
+              note={impactNote(i)}
+            />
+          ))}
+        />
         <Bench court={court} className="flex flex-col gap-1.5 md:-mt-3">
           <ul className="flex min-w-0 flex-col gap-1.5">
             {coachRow}

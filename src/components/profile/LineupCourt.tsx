@@ -1,8 +1,11 @@
-import type { ReactNode } from "react";
 import PlayerCard from "@/components/draft/PlayerCard";
+import SeatCard from "@/components/draft/SeatCard";
+import SeatCourt from "@/components/draft/SeatCourt";
 import FranchiseCoachRow from "@/components/franchise/FranchiseCoachRow";
 import CourtFloor from "@/components/ui/CourtFloor";
+import { playerAdjustments } from "@/domain/draft/adjustments";
 import type { FranchiseCoachView } from "@/domain/modes/franchiseCoach";
+import { kitKey } from "@/domain/progression/practiceKits";
 import { courtSpots, type LineupSeat } from "@/domain/progression/bestLineups";
 import { ROSTER_SIZE } from "@/domain/types";
 import LineupTradingCard from "./LineupTradingCard";
@@ -25,11 +28,10 @@ function SeatRow({ seat }: { seat: LineupSeat }) {
 }
 
 /**
- * One best team on a GM's court. On a wide screen the starters stand at their
- * spots as trading cards (the point guard at the top of the arc, the wings on
- * the wings, the bigs either side of the rim); on a phone, or with no court,
- * they're rows on the floor. Anyone past the fifth (Full GM, Franchise) sits on
- * the bench under it, a Franchise head coach at its head.
+ * One best team on a GM's court (the practice gym's with none of their own). The starters stand at their spots
+ * (the point guard at the top of the arc, the wings on the wings, the bigs either side of the rim): as trading
+ * cards on a wide screen, as the draft's seat cards (SeatCard) on a phone. Anyone past the fifth (Full GM,
+ * Franchise) sits on the bench under it, a Franchise head coach at its head.
  */
 export default function LineupCourt({
   court,
@@ -56,20 +58,31 @@ export default function LineupCourt({
         ))}
       </div>
     ) : undefined;
-  const rows: ReactNode = (
-    <CourtFloor court={court} className="flex flex-col gap-1.5" bench={bench}>
-      {starters.map((s, i) => (
-        <SeatRow key={i} seat={s} />
-      ))}
-    </CourtFloor>
-  );
-  if (!court) return rows;
-  const spots = courtSpots(starters.map((s) => s.label));
+  // No court of their own: the practice gym's maple, as in the draft (SeatCourt).
+  const floor = court ?? kitKey("fog");
+  const labels = starters.map((s) => s.label);
+  const spots = courtSpots(labels);
   return (
     <>
-      <div className="md:hidden">{rows}</div>
+      <div className="md:hidden">
+        <SeatCourt
+          court={floor}
+          labels={labels}
+          bench={bench}
+          seats={starters.map((s, i) => (
+            <SeatCard
+              key={i}
+              entry={{ player: s.player, paid: s.paid }}
+              label={s.label}
+              index={i}
+              adjustments={playerAdjustments({ penalty: s.penalty, chemistry: s.chem, extra: s.extra })}
+              note={s.note}
+            />
+          ))}
+        />
+      </div>
       <div className="hidden md:block">
-        <CourtFloor court={court} className="relative !self-stretch" bench={bench}>
+        <CourtFloor court={floor} className="relative !self-stretch" bench={bench}>
           {starters.map((s, i) => (
             <div
               key={i}
