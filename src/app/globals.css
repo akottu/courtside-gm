@@ -382,17 +382,21 @@ body {
 
 /* Tier V of a court or banner: two soft beams of light crossing the floor, one each way, off both edges
    at either end of the loop. */
+/* A beam 35% of its box wide (Spotlights), crossing from 45% of the box off its left edge to 110% across: moved,
+   not laid out again, so nothing is repainted (in the beam's own widths: -45/35 to 110/35). */
 @keyframes cosmetic-spotlight {
   from {
-    left: -45%;
+    transform: translateX(-128.57%);
   }
   to {
-    left: 110%;
+    transform: translateX(314.29%);
   }
 }
 
 .cosmetic-spotlight {
-  left: -45%;
+  left: 0;
+  transform: translateX(-128.57%);
+  will-change: transform;
   animation: cosmetic-spotlight 5s ease-in-out infinite;
 }
 
@@ -479,31 +483,42 @@ body {
 }
 
 /* A court's tiers (COURT_LADDER, CourtTierFx): the city's name glowing on the apron (II), lights running along the
-   lines (III), the center mark's beat and the ring of light each beat sends across the floor (IV). */
+   lines (III), the center mark's beat and the ring of light each beat sends across the floor (IV). Each is drawn
+   once and only faded or moved (opacity, transform), on a layer of its own: anything that has to be drawn again
+   every frame (a text-shadow, a stroke's dash, an SVG shape's transform) keeps the court repainting, and scrolled
+   back into view it shows blank until the browser catches up. */
 @keyframes court-city-glow {
   0%,
   100% {
-    text-shadow: 0 0 0 transparent;
+    opacity: 0;
   }
   50% {
-    text-shadow:
-      0 0 6px var(--court-glow),
-      0 0 12px var(--court-glow);
+    opacity: 1;
   }
 }
 
+/* A glowing copy over the city's name, faded in and out. */
 .court-city-glow {
+  opacity: 0;
+  will-change: opacity;
   animation: court-city-glow 2.4s ease-in-out infinite;
 }
 
+/* Marquee lights: three sets of bulbs along the lines, each lit in turn, so the light runs along them. */
 @keyframes court-led {
-  to {
-    stroke-dashoffset: -40;
+  0%,
+  100% {
+    opacity: 1;
+  }
+  33.3%,
+  66.6% {
+    opacity: 0.15;
   }
 }
 
 .court-led {
-  animation: court-led 1.6s linear infinite;
+  will-change: opacity;
+  animation: court-led 1.2s linear infinite;
 }
 
 @keyframes court-pulse-mark {
@@ -533,48 +548,67 @@ body {
 }
 
 .court-pulse-mark {
+  will-change: opacity;
   animation: court-pulse-mark 2.4s ease-in-out infinite;
 }
 
 .court-pulse-ring {
+  will-change: transform, opacity;
   animation: court-pulse-ring 2.4s linear infinite;
 }
 
-/* Tier V's confetti (CourtConfetti): a steady fall over the whole floor, never a gap. Each piece falls from above
-   the floor to below it, swaying (--sw) and drifting (--dx), on its own time, starting part-way through its fall so
-   it's already raining when the court appears. Heights in the floor's own units (cqh: the floor is a size
-   container). */
+/* Tier V's confetti (CourtConfetti): sheets of it, each two floors tall with the same pieces in both halves, falling
+   one floor and starting again (so the floor always shows one copy or the other: no seam), swaying side to side
+   (--sw), each piece turning on its own axis (--ax). */
 @keyframes court-confetti-fall {
-  0% {
-    transform: translate3d(0, -8cqh, 0);
+  from {
+    transform: translateY(-50%);
   }
-  25% {
-    transform: translate3d(var(--sw), 21cqh, 0);
-  }
-  50% {
-    transform: translate3d(calc(var(--dx) * 0.5), 50cqh, 0);
-  }
-  75% {
-    transform: translate3d(calc(var(--dx) * 0.5 - var(--sw)), 79cqh, 0);
-  }
-  100% {
-    transform: translate3d(var(--dx), 108cqh, 0);
+  to {
+    transform: translateY(0);
   }
 }
 
 .court-confetti-fall {
-  transform: translate3d(0, -8cqh, 0);
+  transform: translateY(-50%);
+  will-change: transform;
   animation: court-confetti-fall 3s linear infinite;
 }
 
+@keyframes court-confetti-sway {
+  0%,
+  100% {
+    transform: translateX(calc(-1 * var(--sw)));
+  }
+  50% {
+    transform: translateX(var(--sw));
+  }
+}
+
+.court-confetti-sway {
+  animation: court-confetti-sway 3s ease-in-out infinite;
+}
+
+/* The tumbling pieces all turn on the same 1.2s beat (pieces on beats of their own keep the main thread busy), some
+   one way and some back the other. */
 @keyframes court-confetti-spin {
   to {
     transform: rotate3d(1, var(--ax), 0.3, 360deg);
   }
 }
 
+@keyframes court-confetti-spin-back {
+  to {
+    transform: rotate3d(1, var(--ax), 0.3, -360deg);
+  }
+}
+
 .court-confetti-spin {
-  animation: court-confetti-spin 1s linear infinite;
+  animation: court-confetti-spin 1.2s linear infinite;
+}
+
+.court-confetti-spin-back {
+  animation: court-confetti-spin-back 1.2s linear infinite;
 }
 
 /* A banner's tiers (BANNER_LADDERS, BannerTierFx): every one loops without a seam. --banner-accent is a light color of

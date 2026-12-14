@@ -1,4 +1,4 @@
-import { useId, type CSSProperties } from "react";
+import { useId, type CSSProperties, type ReactNode } from "react";
 import type { CourtEffect } from "@/domain/progression/cosmeticTiers";
 
 /**
@@ -27,16 +27,32 @@ export default function CourtTierFx({
   // Ids of its own: a locker grid shows many courts, each with its own colors.
   const id = `ctf${useId().replace(/:/g, "")}`;
   if (!mirror && !led && !pulse) return null;
+  // Every layer is drawn once; the lights and the pulse are only faded and scaled (globals.css), so the court is
+  // never repainted while they run.
+  return (
+    <>
+      {mirror && (
+        <Feet>
+          <Mirror id={id} paint={paint} />
+        </Feet>
+      )}
+      {pulse && <Pulse accent={accent} />}
+      {led && <Led accent={accent} three={three} />}
+    </>
+  );
+}
+
+/** An SVG over the half court in its own feet (50 x 47). */
+function Feet({ className = "", style, children }: { className?: string; style?: CSSProperties; children: ReactNode }) {
   return (
     <svg
-      className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
+      className={`pointer-events-none absolute inset-0 h-full w-full overflow-visible ${className}`}
+      style={style}
       viewBox="0 0 50 47"
       preserveAspectRatio="none"
       aria-hidden
     >
-      {mirror && <Mirror id={id} paint={paint} />}
-      {pulse && <Pulse id={id} accent={accent} />}
-      {led && <Led accent={accent} three={three} />}
+      {children}
     </svg>
   );
 }
@@ -63,54 +79,78 @@ function Mirror({ id, paint }: { id: string; paint: string }) {
 }
 
 const LED_PATHS = (three: string) => [three, "M17 0 V19 H33 V0", "M0 47 H50"];
+/** The bulbs' spacing along the lines (in feet): a bulb, then room for the other two sets' bulbs. */
+const BULB = 1.6;
+const LED_SETS = 3;
 
-/** Lights running along the 3-point line, the lane and the half-court line. */
+/**
+ * Marquee lights along the 3-point line, the lane and the half-court line: three sets of bulbs, each set a third of
+ * the way along from the last, lit in turn so the light runs along the lines.
+ */
 function Led({ accent, three }: { accent: string; three: string }) {
+  const period = BULB * LED_SETS * 2;
   return (
-    <g className="court-story">
-      {LED_PATHS(three).map((d, i) => (
-        <path
-          key={i}
-          d={d}
-          fill="none"
-          stroke={accent}
-          strokeWidth={0.6}
-          strokeDasharray="3 7"
-          strokeLinecap="round"
-          className="court-led"
+    <>
+      {Array.from({ length: LED_SETS }, (_, k) => (
+        <Feet
+          key={k}
+          className="court-story court-led"
           style={{
-            animationDuration: `${1.6 + i * 0.3}s`,
+            animationDelay: `${(-1.2 * (LED_SETS - k)) / LED_SETS}s`,
             filter: `drop-shadow(0 0 .6px ${accent}) drop-shadow(0 0 1.4px ${accent})`,
           }}
-        />
+        >
+          {LED_PATHS(three).map((d, i) => (
+            <path
+              key={i}
+              d={d}
+              fill="none"
+              stroke={accent}
+              strokeWidth={0.6}
+              strokeDasharray={`${BULB} ${period - BULB}`}
+              strokeDashoffset={-k * BULB * 2}
+              strokeLinecap="round"
+            />
+          ))}
+        </Feet>
       ))}
-    </g>
+    </>
   );
 }
 
-/** The center mark glows with each beat, and each beat sends a ring of light out across the floor. */
-function Pulse({ id, accent }: { id: string; accent: string }) {
-  const ring: CSSProperties = { transformBox: "fill-box", transformOrigin: "center", mixBlendMode: "screen" };
+/**
+ * The center mark glows with each beat, and each beat sends a ring of light out across the floor: page elements
+ * (not SVG shapes), so the browser fades and grows them without drawing them again.
+ */
+function Pulse({ accent }: { accent: string }) {
+  // Centered on the center mark: halfway across, on the half-court line.
+  const at = (diameterFt: number): CSSProperties => ({
+    left: "50%",
+    top: "100%",
+    width: `${(diameterFt / 50) * 100}%`,
+    transform: "translate(-50%, -50%)",
+  });
+  const ring: CSSProperties = {
+    background: `radial-gradient(closest-side, transparent 80%, rgba(255,255,255,.55) 93%, transparent 100%)`,
+    mixBlendMode: "screen",
+  };
   return (
-    <g className="court-story">
-      <defs>
-        <radialGradient id={`${id}-ring`}>
-          <stop offset=".8" stopColor={accent} stopOpacity="0" />
-          <stop offset=".93" stopColor="#fff" stopOpacity=".55" />
-          <stop offset="1" stopColor={accent} stopOpacity="0" />
-        </radialGradient>
-      </defs>
-      <circle cx={25} cy={47} r={6} fill={accent} className="court-pulse-mark" style={{ mixBlendMode: "screen" }} />
+    <div className="court-story pointer-events-none absolute inset-0" aria-hidden>
+      <div className="absolute aspect-square" style={at(12)}>
+        <div
+          className="court-pulse-mark h-full w-full rounded-full"
+          style={{ background: accent, mixBlendMode: "screen" }}
+        />
+      </div>
       {/* Two rings half a beat apart, so there's always one on its way out. */}
-      <circle cx={25} cy={47} r={60} fill={`url(#${id}-ring)`} className="court-pulse-ring" style={ring} />
-      <circle
-        cx={25}
-        cy={47}
-        r={60}
-        fill={`url(#${id}-ring)`}
-        className="court-pulse-ring"
-        style={{ ...ring, animationDelay: "-1.2s" }}
-      />
-    </g>
+      {[0, -1.2].map((delay) => (
+        <div key={delay} className="absolute aspect-square" style={at(120)}>
+          <div
+            className="court-pulse-ring h-full w-full rounded-full"
+            style={{ ...ring, animationDelay: `${delay}s` }}
+          />
+        </div>
+      ))}
+    </div>
   );
 }
