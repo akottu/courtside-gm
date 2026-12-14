@@ -90,6 +90,7 @@ export default function RoundReveal({
       <div className="flex items-center gap-2.5">
         <PlayerSilhouette
           teams={entry.player.teams}
+          season={entry.player.season}
           number={jerseyNumber(entry.player)}
           name={entry.player.name}
           className="h-10 w-10"

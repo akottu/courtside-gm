@@ -41,6 +41,8 @@ import { jerseyNumber } from "@/domain/types";
 import TileOverlay from "./TileOverlay";
 import CourtShop from "./CourtShop";
 import HeaderShop from "./HeaderShop";
+import KitShop from "./KitShop";
+import { kitToWear } from "@/domain/progression/teamKits";
 import LockerSlots from "./LockerSlots";
 import { bestTier } from "@/domain/progression/cosmeticTiers";
 
@@ -273,7 +275,7 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
                   key={k.id}
                   className={tile(style.avatar === avatar)}
                   disabled={saving}
-                  onClick={() => void wear({ avatar, avatarTier: undefined })}
+                  onClick={() => void wear({ avatar, avatarTier: undefined, uniform: undefined })}
                 >
                   <PracticePinny kit={k} className="h-12 w-12" />
                   <span className="w-full truncate text-center text-3xs text-neutral-400">{k.label}</span>
@@ -283,6 +285,17 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
             <Hooks count={emptyHooks("jersey", KITS.length)} />
           </div>
         </>
+      )}
+      {tab === "jersey" && current && (
+        <KitShop
+          player={current}
+          style={style}
+          owned={purchasedCosmetics}
+          coins={coins}
+          busy={saving || buying}
+          onBuy={(item, patch) => void buyAndWear(item, patch)}
+          onWear={(patch) => void wear(patch)}
+        />
       )}
       {tab === "jersey" && category !== "default" && (
         <>
@@ -319,12 +332,21 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
                   disabled={saving || buying || (state === "earned" && !canBuy)}
                   onClick={() => {
                     const avatar = jerseyAvatarValue(p);
+                    // The kit worn carries over to another jersey of a team whose kit he owns.
+                    const uniform = kitToWear(p.teams[0] ?? "", style.uniform, purchasedCosmetics);
                     if (state === "locked") reveal(item);
-                    else if (owned) void wear({ avatar, avatarTier: bestTier("jersey", key, purchasedCosmetics) });
-                    else if (canBuy) void buyAndWear(item, { avatar, avatarTier: undefined });
+                    else if (owned)
+                      void wear({ avatar, avatarTier: bestTier("jersey", key, purchasedCosmetics), uniform });
+                    else if (canBuy) void buyAndWear(item, { avatar, avatarTier: undefined, uniform });
                   }}
                 >
-                  <PlayerSilhouette teams={p.teams} number={jerseyNumber(p)} name={p.name} className="h-12 w-12" />
+                  <PlayerSilhouette
+                    teams={p.teams}
+                    season={p.season}
+                    number={jerseyNumber(p)}
+                    name={p.name}
+                    className="h-12 w-12"
+                  />
                   <span className="w-full truncate text-center text-3xs text-neutral-400">
                     {p.name.split(" ").slice(-1)[0]}
                   </span>

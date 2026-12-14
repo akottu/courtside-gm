@@ -34,6 +34,10 @@ interface PlayerSilhouetteProps {
   foil?: JerseyFoil;
   /** Tier V: sparkles of the sheen's color twinkle in and out. */
   sparkles?: boolean;
+  /** One of the team's other kits ("home", "alt") or colorways ("white"), or the usual jersey. */
+  colorway?: string;
+  /** The season he wore it (its end year): picks the team's look of that era (src/domain/players/jerseyEras.ts). */
+  season?: number;
 }
 
 /** The light that sweeps across a jersey: silver, gold, icy, or a prism's rainbow. */
@@ -76,6 +80,12 @@ const FOIL_STOPS: Record<JerseyFoil, [string, string, number][]> = {
   ],
 };
 
+/** A number's outline color: the first of these that isn't the number's own color (white failing that). */
+function outlineFor(number: string, candidates: (string | undefined)[]): string {
+  const same = (a: string, b: string) => a.toUpperCase() === b.toUpperCase();
+  return candidates.find((c): c is string => !!c && !same(c, number)) ?? "#FFFFFF";
+}
+
 /** The edge each metal sheen draws round the jersey. */
 const EDGE: Record<Exclude<JerseyFoil, "prism">, string> = {
   silver: "#CBD5E1",
@@ -96,14 +106,21 @@ export default function PlayerSilhouette({
   className = "",
   foil,
   sparkles,
+  colorway,
+  season,
 }: PlayerSilhouetteProps) {
-  const { body, trim, number: numberColor, inner, detail, numberOutline } = jerseyColors(teams, name);
+  const look = jerseyColors(teams, name, colorway, season);
+  const { body, trim, number: numberColor, inner, detail } = look;
+  // Every number gets a thin outline: the design's own, or whichever of its colors stands apart from the number.
+  const numberOutline = look.numberOutline ?? outlineFor(numberColor, [inner, trim, body]);
   const art = jerseyArt(detail);
   const label = number === undefined ? "" : String(number);
   const team = (teams?.[0] ?? "").replace(/[^A-Za-z0-9]/g, "");
   // Ids for the clips and gradients: the same jersey always draws the same defs.
-  const foilId = foil && `foil-${foil}-${label}-${team}`;
-  const artId = (art.shapes.length > 0 || art.fade) && `jersey-${team}`;
+  const foilId = foil && `foil-${foil}-${label}-${team}${colorway ? `-${colorway}` : ""}`;
+  const artId =
+    (art.shapes.length > 0 || art.fade) &&
+    `jersey-${team}${colorway ? `-${colorway}` : ""}${season ? `-${season}` : ""}`;
 
   return (
     <div className={`relative shrink-0 overflow-hidden rounded-full border border-white/10 bg-background ${className}`}>
@@ -171,7 +188,7 @@ export default function PlayerSilhouette({
               fontWeight="900"
               fill={numberColor}
               stroke={numberOutline}
-              strokeWidth={numberOutline ? 5 : undefined}
+              strokeWidth={3.2}
               strokeLinejoin="round"
               paintOrder="stroke"
               style={{ fontFamily: "var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif" }}

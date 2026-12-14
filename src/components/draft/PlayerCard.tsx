@@ -84,6 +84,7 @@ export default function PlayerCard({
         {/* Jersey */}
         <PlayerSilhouette
           teams={player.teams}
+          season={player.season}
           number={jerseyNumber(player)}
           name={player.name}
           className="h-8 w-8 shrink-0"
@@ -150,6 +151,7 @@ export default function PlayerCard({
           {/* Jersey — full height left column */}
           <PlayerSilhouette
             teams={player.teams}
+            season={player.season}
             number={jerseyNumber(player)}
             name={player.name}
             className="h-16 w-16 shrink-0"
@@ -233,7 +235,13 @@ export default function PlayerCard({
       )}
 
       <div className="flex flex-col items-center gap-3 text-center">
-        <PlayerSilhouette teams={player.teams} number={jerseyNumber(player)} name={player.name} className="h-24 w-24" />
+        <PlayerSilhouette
+          teams={player.teams}
+          season={player.season}
+          number={jerseyNumber(player)}
+          name={player.name}
+          className="h-24 w-24"
+        />
 
         <div className="min-w-0 max-w-full">
           <h3 className="text-xl font-bold text-white">{player.name}</h3>

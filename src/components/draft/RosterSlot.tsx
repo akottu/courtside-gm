@@ -86,6 +86,7 @@ export default function RosterSlot({
       >
         <PlayerSilhouette
           teams={entry.player.teams}
+          season={entry.player.season}
           number={jerseyNumber(entry.player)}
           name={entry.player.name}
           className="h-9 w-9"

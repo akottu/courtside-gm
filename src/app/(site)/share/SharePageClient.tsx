@@ -70,7 +70,13 @@ export default function SharePageClient({ params }: Props) {
             <div className="mt-4 grid grid-cols-5 gap-2">
               {lineup.map((p) => (
                 <div key={p.id} className="flex flex-col items-center gap-1">
-                  <PlayerSilhouette teams={p.teams} number={jerseyNumber(p)} name={p.name} className="h-14 w-14" />
+                  <PlayerSilhouette
+                    teams={p.teams}
+                    season={p.season}
+                    number={jerseyNumber(p)}
+                    name={p.name}
+                    className="h-14 w-14"
+                  />
                   <span className="text-3xs text-neutral-400">{p.name.split(" ").slice(-1)[0]}</span>
                   <span className="text-3xs font-bold text-brand-400">{p.rating}</span>
                 </div>

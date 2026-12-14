@@ -163,3 +163,15 @@ test("every slot's tier reads back up to V; past V is dropped", () => {
   const s = parseStyle('style:{"a":"jersey:1","at":5,"r":"cherry","rt":4,"c":"glacier","ct":6}');
   assert.deepEqual([s.avatarTier, s.ringTier, s.colorTier], [5, 4, undefined]);
 });
+
+test("a jersey worn in one of its team's other kits reads back with that kit, and the kit alone stores a style", () => {
+  const s = { avatar: "jersey:1", uniform: "alt" as const };
+  assert.equal(buildStyle(s)?.startsWith("style:"), true);
+  assert.deepEqual(parseStyle(buildStyle(s)), s);
+});
+
+test("a kit on a pinny, photo or nothing, or a kit that isn't one, is dropped", () => {
+  assert.equal(buildStyle({ avatar: "none", uniform: "alt" }), "none");
+  assert.equal(parseStyle('style:{"a":"jersey:1","u":"white"}').uniform, undefined);
+  assert.equal(parseStyle('style:{"a":"none","u":"alt"}').uniform, undefined);
+});

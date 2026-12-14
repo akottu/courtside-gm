@@ -66,6 +66,8 @@ export const COINS = {
   JERSEY_COST: 250, // A Platinum jersey (JERSEY_COSTS)
   /** A jersey's tier I by its group in the locker (its best season's rating tier): every jersey in a group costs the same. */
   JERSEY_COSTS: { platinum: 250, diamond: 1000, galaxy: 2500 } as const,
+  /** One of a team's two other kits (home, away or alt), bought once: every jersey of that team, in every era. */
+  TEAM_KIT_PRICE: 1000,
   /** Tier I of a name color, ring, court or banner by its tab: a solid color, a gradient within one color
    *  family (the locker's Colors), a team's. Premium is PREMIUM_PRICES. */
   SHOP_PRICES: { solid: 500, gradient: 1000, team: 2500 } as const,

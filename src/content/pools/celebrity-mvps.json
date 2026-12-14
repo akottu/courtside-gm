@@ -102,7 +102,7 @@
     "rings": 0
   },
   {
-    "entryId": "quavo-hawks-celebrity-mvps",
+    "entryId": "quavo-celebrity-celebrity-mvps",
     "playerId": 90105,
     "name": "Quavo",
     "number": 11,
@@ -110,9 +110,9 @@
       "SG"
     ],
     "era": "2020s",
-    "team": "Hawks",
+    "team": "Celebrity",
     "teams": [
-      "Hawks"
+      "Celebrity"
     ],
     "rating": 45,
     "accolades": [

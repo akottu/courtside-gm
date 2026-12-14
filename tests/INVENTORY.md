@@ -6,7 +6,7 @@ Every action a player or the server can take, read from the code, and the tests 
 - **Tests** (generated): the test files that import the rule, reach the route and name the op, visit the page, or name the database function or table. Guard tests (`api/guards/`) cover every route's refusal of callers without credentials.
 - **Happy / Sad / Invalid** (written by people): `yes` when a test in the Tests column checks that path, `missing`, or `n/a: <reason>` when the path can't happen. **Notes** (written by people): anything a reader needs, e.g. “only reached through X”.
 
-**985 actions: 963 have all three paths, 22 are missing at least one, 0 are unreviewed.**
+**995 actions: 973 have all three paths, 22 are missing at least one, 0 are unreviewed.**
 
 ## API /api/account/admin
 
@@ -740,9 +740,11 @@ Every action a player or the server can take, read from the code, and the tests 
 | `players/jerseyCatalog.ts isTeam` | [unit/players/jerseyCatalog.test.ts](unit/players/jerseyCatalog.test.ts) | yes | yes | yes |  |
 | `players/jerseyCatalog.ts jerseyCatalog` | [unit/players/jerseyCatalog.test.ts](unit/players/jerseyCatalog.test.ts) | yes | yes | yes |  |
 | `players/jerseyCatalog.ts jerseyPlayers` | [unit/players/jerseyCatalog.test.ts](unit/players/jerseyCatalog.test.ts) | yes | yes | n/a: takes typed pool entries, built from the pool files |  |
-| `players/jerseyColors.ts jerseyColors` | [unit/players/jerseyColors.test.ts](unit/players/jerseyColors.test.ts), [unit/players/jerseyDesigns.test.ts](unit/players/jerseyDesigns.test.ts) | yes | yes | yes | unit/players/jerseyColors.test.ts. The rule's near-black trim (#111111, for a light jersey) is untested: no untuned team in TEAM_COLORS has a light enough main color. |
-| `players/jerseyColors.ts teamPalette` | [unit/players/jerseyDesigns.test.ts](unit/players/jerseyDesigns.test.ts), [unit/progression/cosmeticTeams.test.ts](unit/progression/cosmeticTeams.test.ts) | yes | yes | n/a: takes a team name; unknown names fall back to the rule like jerseyColors |  |
+| `players/jerseyColors.ts jerseyColors` | [unit/players/jerseyColors.test.ts](unit/players/jerseyColors.test.ts), [unit/players/jerseyDesigns.test.ts](unit/players/jerseyDesigns.test.ts), [unit/players/jerseyKits.test.ts](unit/players/jerseyKits.test.ts) | yes | yes | yes | unit/players/jerseyColors.test.ts. The rule's near-black trim (#111111, for a light jersey) is untested: no untuned team in TEAM_COLORS has a light enough main color. |
+| `players/jerseyColors.ts teamPalette` | [unit/players/jerseyColors.test.ts](unit/players/jerseyColors.test.ts), [unit/players/jerseyDesigns.test.ts](unit/players/jerseyDesigns.test.ts), [unit/progression/cosmeticTeams.test.ts](unit/progression/cosmeticTeams.test.ts) | yes | yes | n/a: takes a team name; unknown names fall back to the rule like jerseyColors |  |
 | `players/jerseyDesigns.ts jerseyArt` | [unit/players/jerseyDesigns.test.ts](unit/players/jerseyDesigns.test.ts) | yes | yes | yes |  |
+| `players/jerseyEras.ts jerseyEra` | [unit/players/jerseyEras.test.ts](unit/players/jerseyEras.test.ts) | yes | yes | yes |  |
+| `players/jerseyEras.ts sellsKits` | [unit/players/jerseyKits.test.ts](unit/players/jerseyKits.test.ts) | yes | yes | yes |  |
 | `players/poolCeiling.ts ceilingOf` | [unit/players/poolCeiling.test.ts](unit/players/poolCeiling.test.ts), [unit/progression/bestLineups.test.ts](unit/progression/bestLineups.test.ts) | yes | yes | n/a: a missing pool id is the sad path | poolCeiling.test.ts: a built pool's top 3 and top 5; sad: a pool that's gone or none |
 | `players/poolCeiling.ts poolCeiling` | [unit/players/poolCeiling.test.ts](unit/players/poolCeiling.test.ts) | yes | yes | yes | poolCeiling.test.ts: top 5 and top 3; each player once at his best; sad: fewer players than starters; invalid: empty pool |
 | `players/poolCodec.ts decodeEntry` | [unit/players/decodeEntry.test.ts](unit/players/decodeEntry.test.ts), [unit/players/decodePool.test.ts](unit/players/decodePool.test.ts) | yes | yes | n/a: input is generated data | unit/players/decodeEntry.test.ts with hand-made compact data. Sad = a field the entry lacks stays absent. |
@@ -856,7 +858,7 @@ Every action a player or the server can take, read from the code, and the tests 
 | `progression/franchises.ts cosmeticTeamIndex` | [unit/progression/cosmeticTeams.test.ts](unit/progression/cosmeticTeams.test.ts) | yes | yes | yes |  |
 | `progression/franchises.ts cosmeticTeamLook` | [unit/progression/cosmeticTeams.test.ts](unit/progression/cosmeticTeams.test.ts) | yes | n/a: any id falls back to its team look | n/a: takes an id |  |
 | `progression/franchises.ts isCosmeticTeam` | [unit/progression/cosmeticTeams.test.ts](unit/progression/cosmeticTeams.test.ts) | yes | yes | yes |  |
-| `progression/lockerSlots.ts cosmeticPrice` | [api/purchase/buyCosmetic.test.ts](api/purchase/buyCosmetic.test.ts), [e2e/journeys/shop/upgradeTier.test.ts](e2e/journeys/shop/upgradeTier.test.ts), [unit/bots/botErrand.test.ts](unit/bots/botErrand.test.ts), [unit/progression/lockerSlots.test.ts](unit/progression/lockerSlots.test.ts), [unit/progression/premiumPrice.test.ts](unit/progression/premiumPrice.test.ts) | yes | yes | yes |  |
+| `progression/lockerSlots.ts cosmeticPrice` | [api/purchase/buyCosmetic.test.ts](api/purchase/buyCosmetic.test.ts), [e2e/journeys/shop/upgradeTier.test.ts](e2e/journeys/shop/upgradeTier.test.ts), [unit/bots/botErrand.test.ts](unit/bots/botErrand.test.ts), [unit/progression/lockerSlots.test.ts](unit/progression/lockerSlots.test.ts), [unit/progression/premiumPrice.test.ts](unit/progression/premiumPrice.test.ts), [unit/progression/teamKits.test.ts](unit/progression/teamKits.test.ts) | yes | yes | yes |  |
 | `progression/lockerSlots.ts emptyHooks` | [unit/progression/emptyHooks.test.ts](unit/progression/emptyHooks.test.ts) | yes | n/a: every count has a top-up | n/a: grids typed |  |
 | `progression/lockerSlots.ts isGradientItem` | [unit/progression/lockerSlots.test.ts](unit/progression/lockerSlots.test.ts) | yes | n/a: every color and ring is one or the other | n/a: slots typed |  |
 | `progression/lockerSlots.ts itemCategory` | [unit/progression/lockerSlots.test.ts](unit/progression/lockerSlots.test.ts) | yes | yes | n/a: slots typed; every table key is checked |  |
@@ -940,6 +942,14 @@ Every action a player or the server can take, read from the code, and the tests 
 | `progression/shop.ts isShopTab` | [unit/progression/shop.test.ts](unit/progression/shop.test.ts) | yes | n/a: a type guard; every refusal is invalid input | yes | Empty, wrong case, null and undefined are not tabs. |
 | `progression/shop.ts poolShop` | [unit/progression/shop.test.ts](unit/progression/shop.test.ts) | yes | yes | yes | Sad: owning every pool leaves nothing for sale or to earn. Invalid: unknown ids in purchases change nothing. |
 | `progression/shop.ts shopHref` | [unit/progression/shop.test.ts](unit/progression/shop.test.ts) | yes | n/a: a fixed address per tab | n/a: the tab is a closed type |  |
+| `progression/teamKits.ts freeKit` | [unit/progression/teamKits.test.ts](unit/progression/teamKits.test.ts) | yes | yes | yes |  |
+| `progression/teamKits.ts kitItem` | [unit/progression/teamKits.test.ts](unit/progression/teamKits.test.ts) | yes | yes | yes |  |
+| `progression/teamKits.ts kitPrice` | [unit/progression/teamKits.test.ts](unit/progression/teamKits.test.ts) | yes | yes | yes |  |
+| `progression/teamKits.ts kitsForSale` | [unit/progression/teamKits.test.ts](unit/progression/teamKits.test.ts) | yes | yes | yes |  |
+| `progression/teamKits.ts kitTeam` | [unit/progression/teamKits.test.ts](unit/progression/teamKits.test.ts) | yes | yes | yes |  |
+| `progression/teamKits.ts kitToWear` | [unit/progression/teamKits.test.ts](unit/progression/teamKits.test.ts) | yes | yes | yes |  |
+| `progression/teamKits.ts ownsKit` | [unit/progression/teamKits.test.ts](unit/progression/teamKits.test.ts) | yes | yes | yes |  |
+| `progression/teamKits.ts parseKitItem` | [unit/progression/teamKits.test.ts](unit/progression/teamKits.test.ts) | yes | yes | yes |  |
 | `progression/weeklyChallenge.ts challengeSeed` | [unit/progression/challengeSeries.test.ts](unit/progression/challengeSeries.test.ts) | yes | n/a: a seed formatter with no refusal case | n/a: "the week id comes from currentChallenge on the server, never a request" (challengeSeries.test.ts) |  |
 | `progression/weeklyChallenge.ts currentChallenge` | [api/bots/tickBackpay.test.ts](api/bots/tickBackpay.test.ts), [api/bots/tickBoardPay.test.ts](api/bots/tickBoardPay.test.ts), [api/cron/backfill.test.ts](api/cron/backfill.test.ts), [api/cron/dailyEmail.test.ts](api/cron/dailyEmail.test.ts), [api/games/save.test.ts](api/games/save.test.ts), [api/leaderboard-alert/alert.test.ts](api/leaderboard-alert/alert.test.ts), [e2e/journeys/seasonal/weeklyChallenge.test.ts](e2e/journeys/seasonal/weeklyChallenge.test.ts), [unit/progression/poolOpenToEveryone.test.ts](unit/progression/poolOpenToEveryone.test.ts), [unit/progression/weeklyChallengeWeek.test.ts](unit/progression/weeklyChallengeWeek.test.ts) | yes | yes | yes |  |
 | `progression/weeklyChallenge.ts eastern` | [unit/progression/easternTime.test.ts](unit/progression/easternTime.test.ts) | yes | yes | n/a: takes a number | Late Wednesday UTC-side |

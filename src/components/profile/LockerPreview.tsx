@@ -19,7 +19,11 @@ export default function LockerPreview({
   switch (item.slot) {
     case "jersey":
       return (
-        <Avatar name={displayName} url={buildStyle({ avatar: style.avatar, avatarTier: style.avatarTier })} size={40} />
+        <Avatar
+          name={displayName}
+          url={buildStyle({ avatar: style.avatar, avatarTier: style.avatarTier, uniform: style.uniform })}
+          size={40}
+        />
       );
     case "ring":
       return <Avatar name={displayName} url={buildStyle(style)} size={40} />;
