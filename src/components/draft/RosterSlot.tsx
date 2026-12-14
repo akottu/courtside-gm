@@ -1,4 +1,5 @@
 import NoteChip, { type PlayerNote } from "./NoteChip";
+import SeatCard from "./SeatCard";
 import PlayerSilhouette from "@/components/ui/PlayerSilhouette";
 import TraitChip from "@/components/ui/TraitChip";
 import { playerAdjustments } from "@/domain/draft/adjustments";
@@ -31,6 +32,8 @@ interface RosterSlotProps {
   noPrice?: boolean;
   /** A chip after the name (One-Man Show's ⭐ ×2 / ×0.5). */
   note?: PlayerNote;
+  /** "card": a card standing at its spot on the court (SeatCard, in a SeatCourt); "row" (the default): a row. */
+  look?: "row" | "card";
 }
 
 export default function RosterSlot({
@@ -47,8 +50,35 @@ export default function RosterSlot({
   noPrice = false,
   note,
   onPlace,
+  look = "row",
 }: RosterSlotProps) {
   const positionLabel = slotLabel ?? ROSTER_POSITIONS[index];
+
+  if (look === "card") {
+    const teammates = (chemistrySlots?.has(index) ?? false) && !!chemistryBonus;
+    return (
+      <SeatCard
+        entry={entry}
+        // Just the position: a mode's note on the seat ("SG · ×1.5") is for the row's wider label.
+        label={positionLabel.split(" · ")[0]}
+        index={index}
+        adjustments={
+          entry && showRating
+            ? playerAdjustments({
+                penalty: slotPenaltyFn(entry.player.positions, index),
+                chemistry: teammates ? chemistryBonus : 0,
+              })
+            : []
+        }
+        placeable={placeable}
+        placePenalty={penalty}
+        onPlace={onPlace}
+        noPrice={noPrice}
+        showRating={showRating}
+        note={note}
+      />
+    );
+  }
 
   let slot;
   if (!entry) {

@@ -11,17 +11,14 @@ import { useEffect, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import DraftHighlights from "./DraftHighlights";
 import DraftHistory from "./DraftHistory";
-import PlayerCard from "./PlayerCard";
 import { draftBoxScores } from "@/domain/simulation/draftBoxScores";
 import SeriesResult from "@/components/results/SeriesResult";
 import { PoolLabel } from "@/components/ui/TeamBadge";
-import { chemistryBonuses } from "@/domain/draft/chemistry";
 import { rulesOf, type DraftState } from "@/domain/draft/draft";
 import { designateStars, gmImpact } from "@/domain/modes/fullGm";
 import type { SeriesResult as SimSeries } from "@/domain/simulation/simulation";
 import type { RosterEntry, Side } from "@/domain/types";
-import { ROSTER_SIZE } from "@/domain/types";
-import CourtFloor from "@/components/ui/CourtFloor";
+import FinalLineups, { powerLine, type LineupSide } from "./FinalLineups";
 import { useMyStyle } from "@/hooks/AchievementsContext";
 import { useSeriesRecap } from "@/hooks/useSeriesRecap";
 import { type RecapSource } from "@/domain/recap/recapShared";
@@ -177,76 +174,18 @@ export default function ModeResults({
 
   const userPlayers = draft.userRoster.filter(Boolean) as RosterEntry[];
 
-  const squad = (side: Side) => {
+  // Each side's lineup on its court, one at a time (FinalLineups).
+  const lineupSide = (side: Side): LineupSide => {
     const mine = side === "user";
     const roster = mine ? draft.userRoster : draft.cpuRoster;
-    const chem = chemistryBonuses(roster, draft.category);
-    const base = baseRating(roster);
-    const final = mine ? userStrength : cpuStrength;
-    // The first five on the court; the rest (Full GM's bench) on the bench under it.
-    const rows = roster.map((entry, i) =>
-      entry ? (
-        <PlayerCard
-          key={i}
-          player={entry.player}
-          showRating
-          // Snake Draft has no money, so no prices.
-          yourBid={(mine || opponentDrafted) && !noMoney ? entry.paid : undefined}
-          opponentBid={(mine || opponentDrafted) && !noMoney ? entry.cpuBid : undefined}
-          autoAssigned={entry.auto}
-          youPassed={noMoney ? undefined : entry.userPassed}
-          opponentPassed={noMoney ? undefined : entry.cpuPassed}
-          slotIndex={i}
-          positionLabel={positionLabel ? positionLabel(side, i, rules.slotLabels[i]) : rules.slotLabels[i]}
-          penalty={rules.penalty(entry.player.positions, i)}
-          chemistryBonus={chem[i] || undefined}
-          note={noteFor?.(side, i)}
-          size="row"
-        />
-      ) : null,
-    );
-    return (
-      <CourtFloor
-        court={courtOf(side)}
-        frame="min-w-0 rounded-[18px] border border-neutral-800 bg-surface p-3 sm:p-4"
-        bench={rows.length > ROSTER_SIZE ? rows.slice(ROSTER_SIZE) : undefined}
-      >
-        {/* One fixed height, so the side whose score changed ("70.2 → 71.6") is no taller than the other. */}
-        <h3 className="mb-2.5 flex h-8 items-center justify-between gap-2 px-1 [.on-court_&]:h-10 [.on-court_&]:rounded-xl [.on-court_&]:px-3 [.on-court_&]:bg-neutral-950/60 [.on-court_&]:backdrop-blur-sm">
-          <span
-            className={`text-xs font-bold uppercase tracking-[0.16em] ${mine ? "text-brand-400" : "text-neutral-400"}`}
-          >
-            {mine ? userLabel : (opponentLabel ?? `${opponent} Squad`)}
-          </span>
-          <span className="font-mono text-sm text-neutral-400">
-            {base.toFixed(1)}
-            {final.toFixed(1) !== base.toFixed(1) && (
-              <>
-                {" "}
-                <Icon name="arrow_forward" />{" "}
-                <span className={`text-lg font-bold ${final > base ? "text-emerald-400" : "text-red-400"}`}>
-                  {final.toFixed(1)}
-                </span>
-              </>
-            )}
-          </span>
-        </h3>
-        <div className="flex flex-col gap-1.5">
-          {rows.slice(0, ROSTER_SIZE)}
-          {benched?.[side] && (
-            <div className="mt-1 opacity-60">
-              <PlayerCard
-                player={benched[side]!.player}
-                showRating
-                yourBid={mine || opponentDrafted ? benched[side]!.paid : undefined}
-                positionLabel={benched.label}
-                size="row"
-              />
-            </div>
-          )}
-        </div>
-      </CourtFloor>
-    );
+    return {
+      label: mine ? userLabel : (opponentLabel ?? `${opponent} Squad`),
+      roster,
+      court: courtOf(side),
+      power: powerLine(baseRating(roster), mine ? userStrength : cpuStrength),
+      priced: (mine || opponentDrafted) && !noMoney,
+      benched: benched?.[side],
+    };
   };
 
   return (
@@ -287,10 +226,15 @@ export default function ModeResults({
         <h2 id="lineups-h" className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">
           Final lineups
         </h2>
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          {squad("user")}
-          {squad("cpu")}
-        </div>
+        <FinalLineups
+          user={lineupSide("user")}
+          cpu={lineupSide("cpu")}
+          category={draft.category}
+          slotLabel={(side, i) => (positionLabel ? positionLabel(side, i, rules.slotLabels[i]) : rules.slotLabels[i])}
+          penalty={rules.penalty}
+          noteFor={noteFor}
+          benchedLabel={benched?.label}
+        />
       </section>
 
       {children}
