@@ -7,7 +7,7 @@ import { COINS } from "@/domain/progression/coins";
 import { tierNeeds, tierPrice } from "@/domain/progression/cosmeticTiers";
 import { cosmeticPrice } from "@/domain/progression/lockerSlots";
 import { bannerKind } from "@/domain/progression/cosmeticMixes";
-import { isPremiumItem, PREMIUM_ITEMS, tierItem } from "@/domain/progression/premiumCosmetics";
+import { isPremiumItem, PREMIUM_ITEMS, PREMIUM_SETS, setItem, tierItem } from "@/domain/progression/premiumCosmetics";
 
 const { solid, gradient, team } = COINS.SHOP_PRICES;
 const prices = (slot: "color" | "ring" | "court" | "header", key: string) =>
@@ -71,10 +71,10 @@ test("an upgrade needs the tier right below it; tier I needs nothing", () => {
   );
 });
 
-test("the Premium shelf: the multi-color rings and names, the special courts and the drifting and lit banners", () => {
+test("the Premium shelf: the sets' names, rings, banners and courts, the story courts and the scene banners", () => {
   assert.deepEqual(
     [
-      isPremiumItem("ring", "rainbow"),
+      isPremiumItem("ring", "nebula"),
       isPremiumItem("color", "PRISM"),
       isPremiumItem("color", "GOLD"),
       isPremiumItem("court", "marble"),
@@ -84,7 +84,7 @@ test("the Premium shelf: the multi-color rings and names, the special courts and
   );
   assert.deepEqual(
     [PREMIUM_ITEMS.ring.length, PREMIUM_ITEMS.color.length, PREMIUM_ITEMS.court.length, PREMIUM_ITEMS.header.length],
-    [32, 8, 12, 8],
+    [16, 16, 28, 24],
   );
 });
 
@@ -134,4 +134,18 @@ test("a banner's kind: a team's, a solid color's, or a gradient's (gradients, ki
     "gradient",
     "gradient",
   ]);
+});
+
+test("a set's banner and court are named for it, and are Premium like its name color and ring", () => {
+  const set = PREMIUM_SETS.find((s) => s.key === "inferno")!;
+  assert.equal(setItem(set), "set-inferno");
+  assert.deepEqual(
+    [
+      isPremiumItem("header", setItem(set)),
+      isPremiumItem("court", setItem(set)),
+      isPremiumItem("color", set.color),
+      isPremiumItem("ring", set.ring),
+    ],
+    [true, true, true, true],
+  );
 });

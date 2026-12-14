@@ -10,7 +10,7 @@ import {
   HEADER_FAMILY,
   HEADERS,
   isPremiumItem,
-  PREMIUM_ITEMS,
+  PREMIUM_SECTIONS,
   BANNER_SCENES,
 } from "./premiumCosmetics";
 import {
@@ -236,11 +236,11 @@ export const unlockHint = (description: string): string =>
  * A locker category's items in the order the locker shows them, as grids: the defaults in the kits' order;
  * Colors as a grid per color family for names and rings (red to pink, then the neutrals; each its solid, then its
  * gradients); courts and banners one run of the families, each its solid then its gradient; the teams A to Z (the Vancouver Grizzlies beside the
- * Grizzlies); Premium easiest to earn first (PREMIUM_ITEMS).
+ * Grizzlies); Premium easiest to earn first, courts and banners in two (their stories or scenes, then the sets: PREMIUM_SECTIONS).
  */
 export function lockerItems(slot: Exclude<Slot, "jersey">, category: LockerCategory): string[][] {
   if (category === "default") return [KITS.map((k) => kitKey(k.id))];
-  if (category === "premium") return [[...PREMIUM_ITEMS[slot]]];
+  if (category === "premium") return PREMIUM_SECTIONS[slot].map(([, ids]) => [...ids]);
   const table = { color: NAME_COLORS, ring: RINGS, court: COURTS, header: HEADERS }[slot];
   const ids = Object.keys(table).filter((id) => itemCategory(slot, id) === category);
   if (category === "teams") return [ids.sort((a, b) => cosmeticTeamIndex(a) - cosmeticTeamIndex(b))];

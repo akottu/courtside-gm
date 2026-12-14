@@ -141,7 +141,7 @@ test("every item sits in one of its slot's categories, defaults first", () => {
       itemCategory("color", "BOS"),
       itemCategory("color", "voltage"),
       itemCategory("ring", "cherry"),
-      itemCategory("ring", "galaxy"),
+      itemCategory("ring", "nebula"),
       itemCategory("ring", "BOS"),
       itemCategory("ring", "dynasty"),
       itemCategory("court", "BOS"),
@@ -241,12 +241,15 @@ test("names and rings in Colors come a grid per color family, red first, each it
   );
 });
 
-test("courts' and banners' Colors come as one grid of solids, in the rings' family order then black; Premium is one grid, easiest to earn first", () => {
+test("courts' and banners' Colors come as one grid of solids, in the rings' family order then black; Premium courts and banners come as their stories or scenes, then the sets", () => {
   const families = ["red", "orange", "yellow", "green", "turquoise", "blue", "purple", "pink", "silver", "black"];
   assert.deepEqual(lockerItems("court", "colors"), [families.map((f) => `court-${f}`)]);
   assert.deepEqual(lockerItems("header", "colors"), [families.map((f) => `band-${f}`)]);
-  assert.deepEqual(lockerItems("court", "premium"), [[...PREMIUM_ITEMS.court]]);
-  assert.equal(lockerItems("court", "premium")[0].at(-1), "marble", "the hardest to earn is last");
+  const [stories, sets] = lockerItems("court", "premium");
+  assert.deepEqual([stories.at(-1), sets[0], sets.at(-1)], ["marble", "set-spirit", "set-gold"], "each easiest first");
+  assert.deepEqual([...stories, ...sets], [...PREMIUM_ITEMS.court]);
+  assert.deepEqual(lockerItems("header", "premium")[0].at(-1), "aurora", "the scenes first");
+  assert.deepEqual(lockerItems("ring", "premium"), [[...PREMIUM_ITEMS.ring]], "rings and names: one grid");
 });
 
 test("Teams is one grid in the teams' order, and Default is the practice kits", () => {

@@ -2,6 +2,7 @@ import { LEGACY_AFTER, MODE_UNLOCK_GAMES, MODE_UNLOCKS } from "./modeUnlocks";
 import playersData from "@/content/players.json";
 import { FRANCHISES, franchiseOf } from "./cosmetics";
 import { RETRO_TEAMS } from "./franchises";
+import { PREMIUM_SETS, setItem } from "./premiumCosmetics";
 import type { GameRecord, SavedRosterSlot } from "@/domain/gameRecord";
 import { AVATAR_JERSEYS, AVATAR_PLAYERS } from "@/domain/players/jerseyAvatar";
 import { STARTING_BUDGET, type Player } from "@/domain/types";
@@ -3939,55 +3940,12 @@ for (const [id, name, description, test] of PREMIUM_GOALS)
   if (!A.some((a) => a.id === id)) add("Milestones", id, name, description, test);
 
 /**
- * Each Premium item and the achievement that unlocks it, easiest first within a slot: the harder the
- * achievement, the flashier the item (src/domain/progression/premiumCosmetics PREMIUM_ITEMS has the same
- * items in the same order). Ordered by how far real players had got by Dec 2026: fielding a 96 team or
- * winning 10 in a row first; 1,000 wins, 40 weeks of weekly challenges and a win in every pool last.
+ * Each Premium item and the achievement that unlocks it. A Premium set (premiumCosmetics PREMIUM_SETS) is one
+ * achievement for its name color, ring, banner and court; each story court and scene banner has its own.
+ * Easiest first within a slot: the harder the achievement, the flashier the item.
  */
 export const PREMIUM_UNLOCKS: [achievement: string, reward: Reward, label: string][] = [
-  // Rings
-  ["team-96", { kind: "ring", id: "magma" }, "magma ring"],
-  ["score-150", { kind: "ring", id: "royal" }, "royal ring"],
-  ["chem-full", { kind: "ring", id: "spirit" }, "team spirit ring"],
-  ["streak-10", { kind: "ring", id: "lightning" }, "lightning ring"],
-  ["team-97", { kind: "ring", id: "sunset" }, "sunset ring"],
-  ["sweep-15-ring", { kind: "ring", id: "ember" }, "ember ring"],
-  ["streak-12", { kind: "ring", id: "inferno" }, "inferno ring"],
-  ["giant-killer-15", { kind: "ring", id: "citrus" }, "citrus ring"],
-  ["won-150-ring", { kind: "ring", id: "crown" }, "crown ring"],
-  ["streak-15", { kind: "ring", id: "flame" }, "flame ring"],
-  ["team-98", { kind: "ring", id: "solar" }, "solar ring"],
-  ["sweep-25", { kind: "ring", id: "nova" }, "nova ring"],
-  ["won-175-ring", { kind: "ring", id: "celestial" }, "celestial ring"],
-  ["played-300", { kind: "ring", id: "legacy" }, "legacy ring"],
-  ["theme-wins-100", { kind: "ring", id: "apex" }, "apex ring"],
-  ["won-200-ring", { kind: "ring", id: "dusk" }, "dusk ring"],
-  ["giant-killer-25", { kind: "ring", id: "nebula" }, "nebula ring"],
-  ["played-400", { kind: "ring", id: "neon" }, "neon ring"],
-  ["streak-20", { kind: "ring", id: "supernova" }, "supernova ring"],
-  ["won-250", { kind: "ring", id: "aurora" }, "aurora ring"],
-  ["won-275", { kind: "ring", id: "opal" }, "opal ring"],
-  ["won-300-ring", { kind: "ring", id: "hologram" }, "hologram ring"],
-  ["played-500", { kind: "ring", id: "diamond" }, "diamond ring"],
-  ["won-350-ring", { kind: "ring", id: "phantom" }, "phantom ring"],
-  ["won-400-ring", { kind: "ring", id: "galaxy" }, "galaxy ring"],
-  ["h2h-win-50", { kind: "ring", id: "prism" }, "prism ring"],
-  ["group-win-10-total", { kind: "ring", id: "voltage" }, "Voltage ring"],
-  ["won-600", { kind: "ring", id: "rainbow" }, "rainbow ring"],
-  ["streak-30", { kind: "ring", id: "glacier" }, "Glacier ring"],
-  ["won-750", { kind: "ring", id: "eternal" }, "eternal ring"],
-  ["h2h-win-100", { kind: "ring", id: "eclipse" }, "Eclipse ring"],
-  ["won-1000", { kind: "ring", id: "dynasty" }, "Dynasty ring"],
-  // Name colors (Voltage, Glacier, Eclipse and Dynasty match the rings: same achievement, bought separately)
-  ["played-750", { kind: "color", id: "SUNSET" }, "Sunset name color"],
-  ["ch-weeks-15", { kind: "color", id: "AURORA" }, "Aurora name color"],
-  ["won-500", { kind: "color", id: "GOLD" }, "Championship gold name color"],
-  ["group-win-10-total", { kind: "color", id: "voltage" }, "Voltage name color"],
-  ["streak-30", { kind: "color", id: "glacier" }, "Glacier name color"],
-  ["h2h-win-100", { kind: "color", id: "eclipse" }, "Eclipse name color"],
-  ["grand-tour", { kind: "color", id: "PRISM" }, "Prism name color"],
-  ["won-1000", { kind: "color", id: "dynasty" }, "Dynasty name color"],
-  // Courts
+  // Story courts
   ["daily-champions-5", { kind: "court", id: "ring-season" }, "Ring Season court"],
   ["pools-10x10", { kind: "court", id: "usa" }, "Team USA court"],
   ["daily-15-themes", { kind: "court", id: "theme-park" }, "Theme Park court"],
@@ -3997,19 +3955,65 @@ export const PREMIUM_UNLOCKS: [achievement: string, reward: Reward, label: strin
   ["beat-top-100", { kind: "court", id: "gold" }, "Gold Rush court"],
   ["group-win-8", { kind: "court", id: "midnight" }, "Midnight court"],
   ["beat-hof-25", { kind: "court", id: "hall-of-fame" }, "Hall of Fame court"],
-  ["won-500", { kind: "court", id: "finals" }, "The Finals court"],
+  ["won-750", { kind: "court", id: "finals" }, "The Finals court"],
   ["blacktop-250", { kind: "court", id: "blacktop" }, "Blacktop court"],
   ["ch-weeks-40", { kind: "court", id: "marble" }, "Marble court"],
-  // Banners
+  // Scene banners
   ["sweeps-40", { kind: "header", id: "band-lava" }, "Lava Drift banner"],
-  ["giant-killer-40", { kind: "header", id: "band-dusk" }, "Dusk Drift banner"],
-  ["theme-wins-250", { kind: "header", id: "band-lagoon" }, "Lagoon Drift banner"],
-  ["full-gm-100", { kind: "header", id: "band-meadow" }, "Meadow Drift banner"],
+  ["giant-killer-40", { kind: "header", id: "band-dusk" }, "City Lights banner"],
+  ["theme-wins-250", { kind: "header", id: "band-lagoon" }, "Deep Sea banner"],
+  ["full-gm-100", { kind: "header", id: "band-meadow" }, "Wildflower banner"],
   ["played-1000", { kind: "header", id: "sunset" }, "Sunset Strip banner"],
   ["h2h-win-75", { kind: "header", id: "arena" }, "Arena Lights banner"],
   ["group-win-15-total", { kind: "header", id: "spotlight" }, "Spotlight banner"],
-  ["ch-weeks-26", { kind: "header", id: "aurora" }, "Aurora banner"],
+  ["ch-weeks-26", { kind: "header", id: "aurora" }, "Polar Lights banner"],
+  // The sets
+  ...PREMIUM_SETS.flatMap((set): [string, Reward, string][] => [
+    [set.achievement, { kind: "color", id: set.color }, `${set.label} name color`],
+    [set.achievement, { kind: "ring", id: set.ring }, `${set.label} ring`],
+    [set.achievement, { kind: "header", id: setItem(set) }, `${set.label} banner`],
+    [set.achievement, { kind: "court", id: setItem(set) }, `${set.label} court`],
+  ]),
 ];
+
+/**
+ * New names for achievements whose name another achievement, a set or a court already had (the ids keep): every
+ * achievement and every Premium look has a name of its own.
+ */
+const RENAMED: Record<string, string> = {
+  "streak-10": "Ten Straight",
+  "streak-10-ring": "Double-Digit Run",
+  "streak-10-color": "Ten in a Row",
+  "streak-7": "Heating Up",
+  "streak-20": "Red Hot",
+  "streak-15-ring": "Fifteen Straight",
+  "streak-40": "Forty Straight",
+  "streak-75": "Seventy-Five Straight",
+  "won-500": "500 Wins",
+  "won-200-ring": "Double Century",
+  "won-75-ring": "Winning Habit",
+  "sweep-25": "25 Sweeps",
+  "number-0-team": "Agent Zero",
+  "chem-trio": "Three of a Kind",
+  "duo-curry-durant": "Bay Area Duo",
+  "duo-isiah-rodman": "Motor City Duo",
+  "duo-magic-kareem": "Sky Hook Express",
+  "all-lakers": "Purple and Gold",
+  "low-scoring": "Defensive Slugfest",
+  "opp-under-70": "Shutdown Defense",
+  "team-max-70": "No Stars Needed",
+  "group-10-total": "Group Mainstay",
+  "group-win-5-total": "Group Contender",
+  "all-celtics": "Celtic Pride",
+  "two-fifty-achievements": "Trophy Case",
+  "one-franchise-team": "Homegrown",
+  "underdog-10": "Giant Hunter",
+  "bid-exact-7": "Seven Dollar Steal",
+  "margin-10": "Ten-Point Win",
+  "daily-champions": "Ring Chaser",
+  "daily-5-themes": "Five Themes",
+};
+for (const a of A) if (RENAMED[a.id]) a.name = RENAMED[a.id];
 
 // Every other color and ring reward is gone (with its "Unlocks the …" line): those items are just bought now.
 for (const a of A) {
@@ -4027,10 +4031,12 @@ for (const [id, reward, label] of PREMIUM_UNLOCKS) {
   a.reward ??= reward;
   unlockLabels.set(id, [...(unlockLabels.get(id) ?? []), label.startsWith("The ") ? label : `the ${label}`]);
 }
-// One line for everything an achievement unlocks: "Unlocks the Dynasty ring and the Dynasty name color."
+// One line for everything an achievement unlocks: "Unlocks the Dynasty name color, the Dynasty ring, the Dynasty
+// banner and the Dynasty court."
 for (const [id, labels] of Array.from(unlockLabels)) {
   const a = A.find((x) => x.id === id)!;
-  a.description = `${a.description} Unlocks ${labels.join(" and ")}.`;
+  const list = labels.length > 1 ? `${labels.slice(0, -1).join(", ")} and ${labels.at(-1)}` : labels[0];
+  a.description = `${a.description} Unlocks ${list}.`;
 }
 
 export const ACHIEVEMENTS: AchievementInfo[] = A.map(({ test: _test, ...info }) => {
