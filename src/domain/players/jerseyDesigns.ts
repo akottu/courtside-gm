@@ -99,8 +99,9 @@ export function jerseyArt(detail: JerseyDetail | undefined): JerseyArt {
       return art(shapes);
     }
     case "sidePanels": {
-      // A narrow panel is a thinner strip down each side (the 2000s side panels).
-      const w = detail.narrow ? 8 : 15;
+      // A narrow panel is a thinner strip down each side (the 2000s side panels). The jersey's edge (x 20) clips the
+      // first 6 of either, so a narrow one shows 6 wide and a full one 9.
+      const w = detail.narrow ? 12 : 15;
       const shapes: JerseyShape[] = detail.jagged
         ? [
             { d: jaggedPanel(14, 11, 1), fill: detail.color },

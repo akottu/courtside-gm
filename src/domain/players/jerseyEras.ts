@@ -777,7 +777,8 @@ const LOCKER_TEAM_KITS: Record<string, TeamKits> = {
             inner: W,
             number: W,
             numberOutline: "#C4CED4",
-            detail: d({ kind: "sidePanels", color: "#C4CED4", line: W, narrow: true }),
+            // Duncan's road black: wide silver panels down both sides, like the white's black ones.
+            detail: d({ kind: "sidePanels", color: "#C4CED4", line: W }),
           }),
           home: kit("White", {
             body: W,
@@ -1385,12 +1386,13 @@ const LOCKER_TEAM_KITS: Record<string, TeamKits> = {
       {
         label: "Bulls",
         kits: {
+          // The road red's numbers are black, outlined in white (Jordan's era and since).
           away: kit("Red", {
             body: "#CE1141",
             trim: W,
             inner: K,
-            number: W,
-            numberOutline: K,
+            number: K,
+            numberOutline: W,
             detail: d({ kind: "plain" }),
           }),
           home: kit("White", {
