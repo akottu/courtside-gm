@@ -5,6 +5,9 @@ import { jerseyEra, KITS, TEAM_KITS, type Kit } from "./jerseyEras";
 // Jersey colors and shape, shared by the in-game jerseys and the share cards.
 
 function hexToRgb(hex: string): [number, number, number] {
+  // A lifted body (bodyColor) is written rgb(r, g, b).
+  const rgb = hex.match(/^rgb\((\d+),\s*(\d+),\s*(\d+)\)$/);
+  if (rgb) return [Number(rgb[1]), Number(rgb[2]), Number(rgb[3])];
   const clean = hex.replace("#", "");
   const full =
     clean.length === 3
@@ -54,6 +57,23 @@ function trimColor({ primary, secondary }: TeamColors): string {
 /** Very dark jerseys (Nets, Nuggets, Pelicans) get lifted slightly off the card's near-black. */
 function bodyColor({ primary }: TeamColors): string {
   return relativeLuminance(primary) < 0.03 ? mix(primary, WHITE, 0.12) : primary;
+}
+
+/** A head coach's suit: charcoal, whatever his team (CoachBadge). */
+export const SUIT = "#262B36";
+/** How far a team color has to stand off the suit to show on it. */
+const SUIT_CONTRAST = 1.4;
+
+/**
+ * A head coach's suit colors: his tie and the suit's edge in his team's jersey color, the pocket square in its trim.
+ * A color that would vanish on the charcoal (the Spurs' black, the Pacers' navy) gives way to the other one.
+ */
+export function suitColors(team: string): { tie: string; pocket: string } {
+  const { body, trim } = jerseyColors([team]);
+  const shows = (c: string) => contrastRatio(c, SUIT) >= SUIT_CONTRAST;
+  const tie = shows(body) ? body : trim;
+  const other = tie === body ? trim : body;
+  return { tie, pocket: shows(other) ? other : tie };
 }
 
 // A sleeveless basketball jersey: straps, a scooped neck, armholes, flat hem.

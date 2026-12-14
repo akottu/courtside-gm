@@ -54,7 +54,7 @@ export default function FranchiseCoachLot({
         {staysFor > 0 ? `Here ${leaveInLabel(staysFor)} more` : "Leaving soon"}
       </p>
       <div className="flex items-center gap-2.5">
-        <CoachBadge team={c.team} className="h-11 w-11 text-xl" />
+        <CoachBadge team={c.team} className="h-11 w-11" />
         <div className="min-w-0">
           <p className="truncate text-sm font-bold leading-tight text-white">{c.name}</p>
           <p className="truncate text-xs leading-tight text-neutral-400">
