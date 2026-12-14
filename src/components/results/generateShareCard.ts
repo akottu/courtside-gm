@@ -1,6 +1,8 @@
 import type { Roster } from "@/domain/types";
 import type { SeriesResult } from "@/domain/simulation/simulation";
 import { penaltyForSlot } from "@/domain/draft/positionPenalty";
+import { chemistryBonuses } from "@/domain/draft/chemistry";
+import { netAdjustment, playerAdjustments, signed } from "@/domain/draft/adjustments";
 import { eraLabel, ROSTER_POSITIONS } from "@/domain/types";
 import { getTier } from "@/domain/players/tiers";
 import { jerseyNumber } from "@/domain/types";
@@ -15,9 +17,12 @@ export async function generateShareCard(opts: {
   avgRating: number;
   poolName: string;
   playerName: string;
+  /** The pool, for chemistry (off in a team's pool, by country in the International one). */
+  category?: string;
 }): Promise<Blob | null> {
-  const { roster, series, avgRating, poolName, playerName } = opts;
+  const { roster, series, avgRating, poolName, playerName, category } = opts;
   const players = roster.filter(Boolean).map((e) => e!);
+  const chemistry = chemistryBonuses(roster, category);
   if (players.length === 0) return null;
 
   const W = 1080;
@@ -84,7 +89,10 @@ export async function generateShareCard(opts: {
     const player = entry.player;
     const y = startY + i * rowH;
     const tier = getTier(player.rating);
-    const penalty = penaltyForSlot(player.positions, i);
+    // His adjustments' net, as every row shows it (out of position, chemistry).
+    const net = netAdjustment(
+      playerAdjustments({ penalty: penaltyForSlot(player.positions, i), chemistry: chemistry[i] }),
+    );
     const position = ROSTER_POSITIONS[i];
 
     // Row background
@@ -147,10 +155,10 @@ export async function generateShareCard(opts: {
     ctx.fillStyle = metal(ctx, tier.stops, W - rowPadX - 110, y + 15, W - rowPadX - 24, y + 60);
     ctx.fillText(String(player.rating), W - rowPadX - 24, y + 55);
 
-    if (penalty > 0) {
+    if (net !== 0) {
       ctx.font = "bold 18px system-ui, sans-serif";
-      ctx.fillStyle = "#ef4444";
-      ctx.fillText(`-${penalty}`, W - rowPadX - 24, y + 82);
+      ctx.fillStyle = net > 0 ? "#34d399" : "#ef4444";
+      ctx.fillText(signed(net), W - rowPadX - 24, y + 82);
     }
   }
 

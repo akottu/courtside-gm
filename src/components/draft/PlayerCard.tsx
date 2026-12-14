@@ -2,7 +2,9 @@ import NoteChip, { type PlayerNote } from "./NoteChip";
 import PlayerSilhouette from "@/components/ui/PlayerSilhouette";
 import { IconText } from "@/components/ui/Icon";
 import TraitChip, { TraitNote } from "@/components/ui/TraitChip";
+import { playerAdjustments, type Adjustment } from "@/domain/draft/adjustments";
 import { penaltyForSlot } from "@/domain/draft/positionPenalty";
+import NetAdjustment from "@/components/ui/NetAdjustment";
 import { tierBorder, tierRing, tierText } from "@/components/ui/tierStyle";
 import { playerLine, ROSTER_POSITIONS, jerseyNumber } from "@/domain/types";
 import type { Player } from "@/domain/types";
@@ -32,9 +34,11 @@ interface PlayerCardProps {
   penalty?: number;
   /** Chemistry bonus this player receives (e.g. 1, 2). */
   chemistryBonus?: number;
+  /** The mode's own adjustments, after out of position and chemistry (Franchise's coach). */
+  extraAdjustments?: Adjustment[];
   /** A small chip after the name on result rows (Full GM's ×2 star, ×0.8 bench…). */
   note?: PlayerNote;
-  /** Rows: the position-penalty and chemistry columns (off where neither applies, as in Franchise). */
+  /** Rows: the adjustments column, their net (off where nothing applies, as on the home card's starters). */
   adjustments?: boolean;
   size?: "lg" | "md" | "row";
   className?: string;
@@ -52,6 +56,7 @@ export default function PlayerCard({
   positionLabel,
   penalty: penaltyOverride,
   chemistryBonus,
+  extraAdjustments,
   note,
   adjustments = true,
   size = "lg",
@@ -61,6 +66,7 @@ export default function PlayerCard({
   const hasSlot = showRating && slotIndex !== undefined;
   const penalty = !hasSlot ? 0 : (penaltyOverride ?? penaltyForSlot(player.positions, slotIndex as number));
   const effectiveRating = Math.max(0, player.rating - penalty);
+  const items = showRating ? playerAdjustments({ penalty, chemistry: chemistryBonus, extra: extraAdjustments }) : [];
   const assignedPosition = hasSlot ? (positionLabel ?? ROSTER_POSITIONS[slotIndex as number]) : null;
 
   // ── Compact horizontal row (for results page) ──────────────────────
@@ -100,7 +106,7 @@ export default function PlayerCard({
           <TraitChip playerId={player.id} />
         </div>
 
-        {/* Bid (if present) + Rating + penalty + chemistry */}
+        {/* Bid (if present) + Rating + the net of his adjustments */}
         {showRating && (
           <div className="flex shrink-0 items-center gap-1 sm:gap-2.5">
             {yourBid !== undefined && (
@@ -114,20 +120,7 @@ export default function PlayerCard({
             >
               {player.rating}
             </span>
-            {adjustments && (
-              <>
-                <span
-                  className={`w-6 text-right text-3xs font-bold sm:w-7 sm:text-2xs ${penalty > 0 ? "text-red-400" : "text-red-400/20"}`}
-                >
-                  {penalty > 0 ? `-${penalty}` : "-0"}
-                </span>
-                <span
-                  className={`w-7 text-right text-3xs font-bold sm:w-8 sm:text-2xs ${(chemistryBonus ?? 0) > 0 ? "text-emerald-400" : "text-emerald-400/20"}`}
-                >
-                  +{chemistryBonus ?? 0}
-                </span>
-              </>
-            )}
+            {adjustments && <NetAdjustment items={items} className="w-8 text-3xs sm:w-9 sm:text-2xs" />}
           </div>
         )}
       </div>
@@ -212,8 +205,10 @@ export default function PlayerCard({
             <span />
           )}
           <div className="flex items-center gap-1">
-            {showRating && chemistryBonus ? (
-              <span className={`${chip} border-emerald-400/40 text-emerald-400`}>+{chemistryBonus}</span>
+            {showRating && items.length > 0 ? (
+              <span className={`${chip} border-neutral-600/60`}>
+                <NetAdjustment items={items} />
+              </span>
             ) : null}
             {showRating && (
               <span

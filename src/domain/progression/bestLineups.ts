@@ -11,6 +11,8 @@ import { categoryName, isHeadToHead } from "@/domain/simulation/stats";
 import type { Player, RosterEntry } from "@/domain/types";
 import { GROUP_GAME_MODE } from "@/domain/pvp/groupGames";
 import { currentModeWeek, easternDay, modeWeekDay } from "./modeOfTheWeek";
+import { COACH, type Adjustment } from "@/domain/draft/adjustments";
+import { coachById, coachView, liftedSeats } from "@/domain/modes/franchiseCoach";
 
 /**
  * A GM's best teams on their profile: the highest-rated lineup they've drafted
@@ -155,6 +157,8 @@ export interface LineupSeat {
   paid: number;
   penalty: number;
   chem: number;
+  /** The mode's own adjustments, after out of position and chemistry (a Franchise coach's lift). */
+  extra?: Adjustment[];
   note?: { text: string; tone: "star" | "costar" | "plain" | "dim" };
 }
 
@@ -290,6 +294,12 @@ export function franchiseLineupSeats(
   const paid = new Map(lines.map((l) => [l.player_id, l.paid ?? 0]));
   const players = lines.map((l) => playerOf(l.player_id, l.season)).filter((p): p is Player => p !== null);
   const seated = seatGm(players);
+  // As the team's score counts them: the coach is one more teammate of his team's players, and lifts the
+  // players his style reaches.
+  const coach = coachById(team.coach?.id);
+  const chem = chemistryBonuses(seated, undefined, coach?.team);
+  const lifted = new Set(coach ? liftedSeats(coach.style, seated) : []);
+  const lift: Adjustment[] = coach ? [{ label: COACH, amount: coachView(coach).boost }] : [];
   return seated.flatMap((e, i) =>
     e
       ? [
@@ -298,7 +308,8 @@ export function franchiseLineupSeats(
             label: GM_POSITIONS[i],
             paid: paid.get(e.player.id) ?? 0,
             penalty: gmPenalty(e.player.positions, i),
-            chem: 0,
+            chem: chem[i] || 0,
+            extra: lifted.has(i) ? lift : undefined,
             note: gmNote(seated, i),
           },
         ]

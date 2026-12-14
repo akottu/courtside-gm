@@ -4,13 +4,15 @@ import { tierBorder, tierText } from "@/components/ui/tierStyle";
 import { jerseyColors } from "@/domain/players/jerseyColors";
 import type { LineupSeat } from "@/domain/progression/bestLineups";
 import { jerseyNumber, playerLine } from "@/domain/types";
+import { playerAdjustments } from "@/domain/draft/adjustments";
+import NetAdjustment from "@/components/ui/NetAdjustment";
 
 const CARD_FILL = "linear-gradient(to bottom, #171717, #0a0a0a)";
 
 /**
  * A starter on a profile's court as a trading card: his team's colors behind a
  * big jersey, his rating in its tier's metal, and the line a Full GM result
- * shows (positions, season, team, role, price, position penalty, chemistry).
+ * shows (positions, season, team, role, price, and the net of his adjustments).
  */
 export default function LineupTradingCard({ seat }: { seat: LineupSeat }) {
   const { player: p, label, paid, penalty, chem, note } = seat;
@@ -48,12 +50,10 @@ export default function LineupTradingCard({ seat }: { seat: LineupSeat }) {
           <span className="text-brand-400" title="Paid">
             ${paid}
           </span>
-          <span className={penalty > 0 ? "text-red-400" : "text-red-400/30"} title="Out-of-position penalty">
-            -{penalty}
-          </span>
-          <span className={chem > 0 ? "text-emerald-400" : "text-emerald-400/30"} title="Chemistry">
-            +{chem}
-          </span>
+          <NetAdjustment
+            items={playerAdjustments({ penalty, chemistry: chem, extra: seat.extra })}
+            className="min-w-6"
+          />
         </div>
       </div>
     </div>
