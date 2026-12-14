@@ -1,13 +1,14 @@
 import NetAdjustment from "@/components/ui/NetAdjustment";
 import PlayerSilhouette from "@/components/ui/PlayerSilhouette";
 import TierRating from "@/components/ui/TierRating";
-import type { Adjustment } from "@/domain/draft/adjustments";
+import { CHEMISTRY, OUT_OF_POSITION, type Adjustment } from "@/domain/draft/adjustments";
 import { jerseyNumber, type RosterEntry } from "@/domain/types";
 import NoteChip, { type PlayerNote } from "./NoteChip";
 
 /**
- * One seat of a lineup as a card standing at its spot on the court (SeatCourt): the jersey, the name, the rating,
- * what he cost and the net of his adjustments (tap for which). Small on a phone (the last name only), a little
+ * One seat of a lineup as a card standing at its spot on the court (SeatCourt): his position (top left) and price
+ * (top right), the jersey, the name, the rating and the net of his adjustments (tap for which), its outline red
+ * when he's out of position, green with chemistry, yellow with both. Small on a phone (the last name only), a little
  * bigger from md up. An open seat is a dashed card with its position; one a pick can go in pulses and places him.
  */
 export default function SeatCard({
@@ -15,7 +16,6 @@ export default function SeatCard({
   label,
   index,
   adjustments = [],
-  teammates = false,
   placeable = false,
   placePenalty,
   onPlace,
@@ -27,9 +27,8 @@ export default function SeatCard({
   /** The seat's position ("PG", Blacktop's "G"). */
   label: string;
   index: number;
+  /** What acts on him (out of position, chemistry, ...): his net, and his card's outline. */
   adjustments?: Adjustment[];
-  /** He shares a team with another starter: the chemistry highlight. */
-  teammates?: boolean;
   placeable?: boolean;
   /** Points he'd lose here (shown on the seat while placing). */
   placePenalty?: number;
@@ -59,15 +58,26 @@ export default function SeatCard({
   }
   const p = entry.player;
   const last = p.name.split(" ").slice(-1)[0];
+  // The outline says what's acting on him: red out of position, green chemistry, yellow both.
+  const offPosition = adjustments.some((a) => a.label === OUT_OF_POSITION);
+  const chemistry = adjustments.some((a) => a.label === CHEMISTRY);
+  const outline =
+    offPosition && chemistry
+      ? "border-yellow-400/80"
+      : offPosition
+        ? "border-red-500/80"
+        : chemistry
+          ? "border-emerald-400/70"
+          : "border-white/15";
+  const corner = "absolute -top-1.5 rounded-md bg-black/80 px-1 py-px text-4xs font-bold md:text-3xs";
+  // The rating and the net side by side, the same size on the same line.
+  const figure = "font-mono text-2xs font-bold leading-none md:text-xs";
   return (
     <div
-      className={`relative flex flex-col items-center rounded-xl border bg-neutral-950/80 px-1 pb-1 pt-1.5 backdrop-blur-sm ${size} ${
-        teammates ? "border-emerald-400/60" : "border-white/15"
-      }`}
+      className={`relative flex flex-col items-center rounded-xl border bg-neutral-950/80 px-1 pb-1.5 pt-1.5 backdrop-blur-sm ${size} ${outline}`}
     >
-      <span className="absolute -left-1.5 -top-1.5 rounded-md bg-black/80 px-1 py-px text-4xs font-bold text-white md:text-3xs">
-        {label}
-      </span>
+      <span className={`${corner} -left-1.5 text-white`}>{label}</span>
+      {!noPrice && <span className={`${corner} -right-1.5 font-mono text-brand-400`}>${entry.paid}</span>}
       <PlayerSilhouette
         teams={p.teams}
         season={p.season}
@@ -87,10 +97,9 @@ export default function SeatCard({
         </span>
       )}
       {showRating && (
-        <span className="mt-0.5 flex w-full items-center justify-center gap-1.5 text-3xs font-bold md:text-2xs">
-          {!noPrice && <span className="hidden font-mono text-brand-400 md:inline">${entry.paid}</span>}
-          <TierRating rating={p.rating} shown={p.rating} className="font-mono" />
-          <NetAdjustment items={adjustments} />
+        <span className="mt-1 flex w-full items-baseline justify-center gap-2">
+          <TierRating rating={p.rating} shown={p.rating} className={figure} />
+          {adjustments.length > 0 && <NetAdjustment items={adjustments} className={figure} />}
         </span>
       )}
     </div>

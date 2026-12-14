@@ -70,7 +70,6 @@ export default function RosterSlot({
               })
             : []
         }
-        teammates={teammates}
         placeable={placeable}
         placePenalty={penalty}
         onPlace={onPlace}

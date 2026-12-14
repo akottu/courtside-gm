@@ -95,7 +95,6 @@ export default function FinalLineups({
               adjustments={
                 entry ? playerAdjustments({ penalty: penalty(entry.player.positions, i), chemistry: chem[i] }) : []
               }
-              teammates={(chem[i] ?? 0) > 0}
               noPrice={!side.priced}
               note={noteFor?.(tab, i)}
             />
