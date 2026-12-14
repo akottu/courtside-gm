@@ -11,10 +11,10 @@ import ChemistryOffNote from "./ChemistryOffNote";
 import PlayerCard from "./PlayerCard";
 import PlayerSilhouette from "@/components/ui/PlayerSilhouette";
 import RosterSlot from "./RosterSlot";
-import CourtFloor from "@/components/ui/CourtFloor";
 import { useMyStyle } from "@/hooks/AchievementsContext";
 import NominationPicker, { NominatedBy, NominationWaiting } from "./NominationPicker";
 import RosterTabs from "./RosterTabs";
+import SeatCourt from "./SeatCourt";
 import StealOfferPanel from "./StealOfferPanel";
 import MulliganOfferPanel from "./MulliganOfferPanel";
 import MulliganRedoNote from "./MulliganRedoNote";
@@ -118,7 +118,7 @@ export default function DraftBoard({
   const isPenaltyMode =
     draft.placementOptions !== null && draft.placementOptions.length === openSlots(draft.userRoster);
 
-  // Phones show one roster at a time; desktop shows both beside the card.
+  // One roster at a time, on its court: yours, or the other side's.
   const [rosterTab, setRosterTab] = useState<"mine" | "opp">("mine");
   // A pick to place always brings your roster back into view.
   useEffect(() => {
@@ -126,6 +126,8 @@ export default function DraftBoard({
   }, [draft.phase]);
   const oppRosterName = opponent === "CPU" ? "CPU Roster" : `${opponent}'s Roster`;
   const filled = (roster: DraftState["userRoster"]) => roster.filter(Boolean).length;
+  // A side's money on its tab, where there's money (not Snake Draft or You Cut, I Choose).
+  const money = (budget: number) => (draft.snake || draft.cut ? "" : `$${budget} · `);
 
   // Package Deal drafts pairs, but you see players: your best five so far in
   // their positions, and the sixth who'd be cut.
@@ -154,7 +156,7 @@ export default function DraftBoard({
               ? `${draft.packages ? "Pair" : "Player"} ${Math.min(drafted + 1, draft.pool.length)} of ${draft.pool.length}`
               : undefined;
 
-  // Each side's roster slots: the first five on the court, the rest (Full GM's bench) under it.
+  // Each side's roster slots: the first five as cards standing on the court, the rest (Full GM's bench) rows under it.
   const userSlots = userShown.map((entry, i) => (
     <RosterSlot
       key={i}
@@ -172,6 +174,7 @@ export default function DraftBoard({
       onPlace={onPlace}
       noPrice={!!draft.snake || !!draft.cut}
       note={draft.oneManShow ? oneManNote(userShown, i) : draft.market ? marketNote(draft, "user", i) : undefined}
+      look={i < ROSTER_SIZE ? "card" : "row"}
     />
   ));
   const cpuSlots = cpuShown.map((entry, i) => (
@@ -188,6 +191,7 @@ export default function DraftBoard({
       category={draft.category}
       noPrice={!!draft.snake || !!draft.cut}
       note={draft.oneManShow ? oneManNote(cpuShown, i) : draft.market ? marketNote(draft, "cpu", i) : undefined}
+      look={i < ROSTER_SIZE ? "card" : "row"}
     />
   ));
 
@@ -229,45 +233,48 @@ export default function DraftBoard({
         {top}
         <ChemistryOffNote category={draft.category} />
 
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_minmax(0,1fr)]">
-          {/* Mobile: one roster at a time, switched with tabs */}
-          <RosterTabs
-            className="order-2"
-            value={rosterTab}
-            onChange={setRosterTab}
-            tabs={[
-              {
-                id: "mine",
-                label: "Your Roster",
-                meta: pkg
-                  ? `${filled(draft.userRoster) * 2}/6`
-                  : `${filled(draft.userRoster)}/${draft.userRoster.length}`,
-                activeClass: "bg-brand-500/15 text-brand-400",
-              },
-              {
-                id: "opp",
-                label: oppRosterName,
-                meta: pkg ? `${filled(draft.cpuRoster) * 2}/6` : `${filled(draft.cpuRoster)}/${draft.cpuRoster.length}`,
-                activeClass: "bg-neutral-800 text-neutral-200",
-              },
-            ]}
-          />
-
-          <div className={`order-3 min-w-0 md:order-1 ${rosterTab !== "mine" ? "hidden md:block" : ""}`}>
-            <h2 className="mb-2.5 hidden text-xs font-bold uppercase tracking-[0.16em] text-neutral-400 md:block">
-              Your roster{" "}
-              <span className="font-mono normal-case tracking-normal text-neutral-500">
-                {pkg ? `${filled(draft.userRoster) * 2}/6` : `${filled(draft.userRoster)}/${draft.userRoster.length}`}
-              </span>
-            </h2>
-            <CourtFloor
-              court={userCourt}
-              className="flex flex-col gap-2"
-              bench={userSlots.length > ROSTER_SIZE ? userSlots.slice(ROSTER_SIZE) : undefined}
-            >
-              {userSlots.slice(0, ROSTER_SIZE)}
-              {pkg && <CutSlot entry={pkg.user.cut} category={draft.category} />}
-            </CourtFloor>
+        {/* One roster at a time, switched with tabs, on a court wide enough for each starter to stand at his
+            spot as a card; the player up for bid and the bid pad beside it (above it on a phone). */}
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
+          <div className="order-2 flex min-w-0 flex-col gap-3 md:order-1">
+            {/* The shown roster's name, for screen readers (the tab says it on screen). */}
+            <h2 className="sr-only">{rosterTab === "mine" ? "Your roster" : oppRosterName}</h2>
+            <RosterTabs
+              always
+              value={rosterTab}
+              onChange={setRosterTab}
+              tabs={[
+                {
+                  id: "mine",
+                  label: "Your Roster",
+                  meta: `${money(draft.userBudget)}${pkg ? `${filled(draft.userRoster) * 2}/6` : `${filled(draft.userRoster)}/${draft.userRoster.length}`}`,
+                  activeClass: "bg-brand-500/15 text-brand-400",
+                },
+                {
+                  id: "opp",
+                  label: oppRosterName,
+                  meta: `${money(draft.cpuBudget)}${pkg ? `${filled(draft.cpuRoster) * 2}/6` : `${filled(draft.cpuRoster)}/${draft.cpuRoster.length}`}`,
+                  activeClass: "bg-neutral-800 text-neutral-200",
+                },
+              ]}
+            />
+            {rosterTab === "mine" ? (
+              <SeatCourt
+                court={userCourt}
+                labels={shownRules.slotLabels.slice(0, Math.min(ROSTER_SIZE, userShown.length))}
+                seats={userSlots.slice(0, ROSTER_SIZE)}
+                bench={userSlots.length > ROSTER_SIZE ? userSlots.slice(ROSTER_SIZE) : undefined}
+                below={pkg && <CutSlot entry={pkg.user.cut} category={draft.category} />}
+              />
+            ) : (
+              <SeatCourt
+                court={oppCourt}
+                labels={shownRules.slotLabels.slice(0, Math.min(ROSTER_SIZE, cpuShown.length))}
+                seats={cpuSlots.slice(0, ROSTER_SIZE)}
+                bench={cpuSlots.length > ROSTER_SIZE ? cpuSlots.slice(ROSTER_SIZE) : undefined}
+                below={pkg && <CutSlot entry={pkg.cpu.cut} category={draft.category} />}
+              />
+            )}
           </div>
 
           <div ref={centerRef} className="order-1 flex min-w-0 flex-col items-center gap-4 md:order-2">
@@ -371,23 +378,6 @@ export default function DraftBoard({
             {belowPad}
 
             <GameNav origin={origin} />
-          </div>
-
-          <div className={`order-4 min-w-0 md:order-3 ${rosterTab !== "opp" ? "hidden md:block" : ""}`}>
-            <h2 className="mb-2.5 hidden text-xs font-bold uppercase tracking-[0.16em] text-neutral-400 md:block">
-              {oppRosterName}{" "}
-              <span className="font-mono normal-case tracking-normal text-neutral-500">
-                {pkg ? `${filled(draft.cpuRoster) * 2}/6` : `${filled(draft.cpuRoster)}/${draft.cpuRoster.length}`}
-              </span>
-            </h2>
-            <CourtFloor
-              court={oppCourt}
-              className="flex flex-col gap-2"
-              bench={cpuSlots.length > ROSTER_SIZE ? cpuSlots.slice(ROSTER_SIZE) : undefined}
-            >
-              {cpuSlots.slice(0, ROSTER_SIZE)}
-              {pkg && <CutSlot entry={pkg.cpu.cut} category={draft.category} />}
-            </CourtFloor>
           </div>
         </div>
 

@@ -1,0 +1,126 @@
+"use client";
+
+import { useState } from "react";
+import { playerAdjustments } from "@/domain/draft/adjustments";
+import { chemistryBonuses } from "@/domain/draft/chemistry";
+import { ROSTER_SIZE, type RosterEntry, type Side } from "@/domain/types";
+import { type PlayerNote } from "./NoteChip";
+import PlayerCard from "./PlayerCard";
+import RosterTabs from "./RosterTabs";
+import SeatCard from "./SeatCard";
+import SeatCourt from "./SeatCourt";
+
+/** One side of a finished game, as its lineup shows. */
+export interface LineupSide {
+  /** Its tab's name ("Your Squad", "CPU Squad"). */
+  label: string;
+  roster: (RosterEntry | null)[];
+  court: string | undefined;
+  /** Its power on the tab: "71.2", or "70.4 → 71.2" when positions and chemistry moved it. */
+  power: string;
+  /** Show what each player cost (not the other side's in a blind draft, nor a game without money). */
+  priced: boolean;
+  /** One player kept off the lineup, faded under it (Mulligan's, Sunk Cost's). */
+  benched?: RosterEntry | null;
+}
+
+/**
+ * The final lineups of a game, one side at a time (tabs): its starters as cards at their spots on its court, the
+ * rest (Full GM's bench) in rows under it. Every result screen shows them this way.
+ */
+export default function FinalLineups({
+  user,
+  cpu,
+  category,
+  slotLabel,
+  penalty,
+  noteFor,
+  benchedLabel,
+}: {
+  user: LineupSide;
+  cpu: LineupSide;
+  category: string;
+  /** Seat i's label ("PG", Full GM's "SG · ×1.5"). */
+  slotLabel: (side: Side, i: number) => string;
+  /** Points a player loses in seat i. */
+  penalty: (positions: string[], i: number) => number;
+  noteFor?: (side: Side, i: number) => PlayerNote | undefined;
+  /** The seat a benched player is shown under ("Benched"). */
+  benchedLabel?: string;
+}) {
+  const [tab, setTab] = useState<Side>("user");
+  const side = tab === "user" ? user : cpu;
+  const chem = chemistryBonuses(side.roster, category);
+  const position = (i: number) => slotLabel(tab, i).split(" · ")[0];
+  const starters = side.roster.slice(0, ROSTER_SIZE);
+  const bench = side.roster.slice(ROSTER_SIZE).map((entry, j) => {
+    const i = ROSTER_SIZE + j;
+    return entry ? (
+      <PlayerCard
+        key={i}
+        player={entry.player}
+        showRating
+        yourBid={side.priced ? entry.paid : undefined}
+        slotIndex={i}
+        positionLabel={slotLabel(tab, i)}
+        penalty={penalty(entry.player.positions, i)}
+        chemistryBonus={chem[i] || undefined}
+        note={noteFor?.(tab, i)}
+        size="row"
+      />
+    ) : null;
+  });
+  return (
+    <div className="flex flex-col gap-3">
+      <RosterTabs
+        always
+        value={tab}
+        onChange={setTab}
+        tabs={[
+          { id: "user", label: user.label, meta: user.power, activeClass: "bg-brand-500/15 text-brand-400" },
+          { id: "cpu", label: cpu.label, meta: cpu.power, activeClass: "bg-neutral-800 text-neutral-200" },
+        ]}
+      />
+      {/* Kept to a size where the cards read as a lineup, not lost on a page-wide floor. */}
+      <div className="mx-auto w-full max-w-3xl">
+        <SeatCourt
+          court={side.court}
+          labels={starters.map((_, i) => position(i))}
+          seats={starters.map((entry, i) => (
+            <SeatCard
+              key={i}
+              entry={entry}
+              label={position(i)}
+              index={i}
+              adjustments={
+                entry ? playerAdjustments({ penalty: penalty(entry.player.positions, i), chemistry: chem[i] }) : []
+              }
+              teammates={(chem[i] ?? 0) > 0}
+              noPrice={!side.priced}
+              note={noteFor?.(tab, i)}
+            />
+          ))}
+          bench={bench.length > 0 ? bench : undefined}
+          below={
+            side.benched && (
+              <div className="opacity-60">
+                <PlayerCard
+                  player={side.benched.player}
+                  showRating
+                  yourBid={side.priced ? side.benched.paid : undefined}
+                  positionLabel={benchedLabel}
+                  size="row"
+                />
+              </div>
+            )
+          }
+        />
+      </div>
+    </div>
+  );
+}
+
+/** A side's power on its tab: its players' average, then (if positions and chemistry moved it) the final. */
+export function powerLine(base: number, final: number): string {
+  return final.toFixed(1) === base.toFixed(1) ? final.toFixed(1) : `${base.toFixed(1)} → ${final.toFixed(1)}`;
+}

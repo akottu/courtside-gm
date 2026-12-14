@@ -11,11 +11,14 @@ import { useCopyToClipboard } from "@/hooks/useCopyToClipboard";
 import { useGame } from "@/hooks/GameContext";
 import { useAuth } from "@/hooks/AuthContext";
 import { teamStrength } from "@/domain/simulation/simulation";
-import { chemistryBoost, chemistryBonuses } from "@/domain/draft/chemistry";
+import { chemistryBoost } from "@/domain/draft/chemistry";
+import { penaltyForSlot } from "@/domain/draft/positionPenalty";
+import { wornCourt } from "@/domain/progression/cosmetics";
+import { useMyStyle } from "@/hooks/AchievementsContext";
+import FinalLineups, { powerLine } from "@/components/draft/FinalLineups";
 import { useSeriesRecap } from "@/hooks/useSeriesRecap";
 import { createChallenge, completeChallenge } from "@/data/lineupChallenges";
 
-import PlayerCard from "@/components/draft/PlayerCard";
 import { draftBoxScores } from "@/domain/simulation/draftBoxScores";
 import SeriesResult from "@/components/results/SeriesResult";
 import DraftHighlights from "@/components/draft/DraftHighlights";
@@ -26,7 +29,7 @@ import ShareButton, { lineupIds } from "@/components/results/ShareButton";
 import ShareCardButton from "@/components/results/ShareCardButton";
 import StoryVideoButton from "@/components/results/StoryVideoButton";
 import ShareMenu from "@/components/results/ShareMenu";
-import type { RosterEntry } from "@/domain/types";
+import { ROSTER_POSITIONS, type RosterEntry } from "@/domain/types";
 import { ResultActions } from "@/components/draft/ModeResults";
 import { useGameOrigin } from "@/hooks/gameOrigin";
 
@@ -53,6 +56,7 @@ export default function ResultsPage() {
   const origin = useGameOrigin();
   const { user, displayName, avatarUrl } = useAuth();
   const { draft, series, challengeWeek, dailyDate, beatMyLineupId, fromLink, draftPool } = useGame();
+  const myStyle = useMyStyle();
   const [challengeUrl, setChallengeUrl] = useState<string | null>(null);
   const [challengeCreating, setChallengeCreating] = useState(false);
   const [challengeSubmitted, setChallengeSubmitted] = useState(false);
@@ -153,8 +157,8 @@ export default function ResultsPage() {
   // Final = base - penalties + chemistry
   const userFinal = userAvg + userChem;
   const cpuFinal = cpuAvg + cpuChem;
-  const userChemBonuses = chemistryBonuses(draft.userRoster, category);
-  const cpuChemBonuses = chemistryBonuses(draft.cpuRoster, category);
+  // The CPU plays on your court, as on the draft board.
+  const court = wornCourt(myStyle);
 
   // Draft highlights
   const userPlayers = draft.userRoster.filter(Boolean).map((e) => e!);
@@ -259,74 +263,25 @@ export default function ResultsPage() {
         <h2 id="lineups-h" className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">
           Final lineups
         </h2>
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          <div className="min-w-0 rounded-[18px] border border-neutral-800 bg-surface p-3 sm:p-4">
-            <h3 className="mb-2.5 flex h-6 items-center gap-1 px-1 text-xs font-bold uppercase tracking-[0.16em] text-brand-400">
-              Your Squad &mdash; {userBase.toFixed(1)}
-              {userFinal !== userBase && (
-                <>
-                  {" "}
-                  <Icon name="arrow_forward" />{" "}
-                  <span className={userFinal > userBase ? "text-emerald-400" : "text-red-400"}>
-                    {userFinal.toFixed(1)}
-                  </span>
-                </>
-              )}
-            </h3>
-            <div className="flex flex-col gap-1.5">
-              {draft.userRoster.map((entry, i) =>
-                entry ? (
-                  <PlayerCard
-                    key={i}
-                    player={entry.player}
-                    showRating
-                    yourBid={entry.paid}
-                    opponentBid={entry.cpuBid}
-                    autoAssigned={entry.auto}
-                    youPassed={entry.userPassed}
-                    opponentPassed={entry.cpuPassed}
-                    slotIndex={i}
-                    chemistryBonus={userChemBonuses[i] || undefined}
-                    size="row"
-                  />
-                ) : null,
-              )}
-            </div>
-          </div>
-          <div className="min-w-0 rounded-[18px] border border-neutral-800 bg-surface p-3 sm:p-4">
-            <h3 className="mb-2.5 flex h-6 items-center gap-1 px-1 text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">
-              CPU Squad &mdash; {cpuBase.toFixed(1)}
-              {cpuFinal !== cpuBase && (
-                <>
-                  {" "}
-                  <Icon name="arrow_forward" />{" "}
-                  <span className={cpuFinal > cpuBase ? "text-emerald-400" : "text-red-400"}>
-                    {cpuFinal.toFixed(1)}
-                  </span>
-                </>
-              )}
-            </h3>
-            <div className="flex flex-col gap-1.5">
-              {draft.cpuRoster.map((entry, i) =>
-                entry ? (
-                  <PlayerCard
-                    key={i}
-                    player={entry.player}
-                    showRating
-                    yourBid={entry.paid}
-                    opponentBid={entry.cpuBid}
-                    autoAssigned={entry.auto}
-                    youPassed={entry.userPassed}
-                    opponentPassed={entry.cpuPassed}
-                    slotIndex={i}
-                    chemistryBonus={cpuChemBonuses[i] || undefined}
-                    size="row"
-                  />
-                ) : null,
-              )}
-            </div>
-          </div>
-        </div>
+        <FinalLineups
+          user={{
+            label: "Your Squad",
+            roster: draft.userRoster,
+            court,
+            power: powerLine(userBase, userFinal),
+            priced: true,
+          }}
+          cpu={{
+            label: "CPU Squad",
+            roster: draft.cpuRoster,
+            court,
+            power: powerLine(cpuBase, cpuFinal),
+            priced: true,
+          }}
+          category={category}
+          slotLabel={(_, i) => ROSTER_POSITIONS[i]}
+          penalty={penaltyForSlot}
+        />
       </section>
 
       <div>

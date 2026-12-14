@@ -1,9 +1,9 @@
 "use client";
 
 /**
- * Phone-only tab bar for switching between rosters on a draft board (hidden
- * from md up, where the rosters sit beside the player card). Same look as
- * the online match board's switcher.
+ * Tab bar for switching between rosters: on a phone (hidden from md up, where the rosters sit side by side), or
+ * at every size with `always` (the draft board, which shows one court at a time). Same look as the online match
+ * board's switcher.
  */
 export interface RosterTab<T extends string> {
   id: T;
@@ -18,16 +18,19 @@ export default function RosterTabs<T extends string>({
   tabs,
   value,
   onChange,
+  always = false,
   className = "",
 }: {
   tabs: RosterTab<T>[];
   value: T;
   onChange: (id: T) => void;
+  /** Shown at every size, not only on a phone. */
+  always?: boolean;
   className?: string;
 }) {
   return (
     <div
-      className={`flex gap-1 rounded-xl border border-neutral-800 bg-neutral-900/50 p-1 md:hidden ${className}`}
+      className={`flex gap-1 rounded-xl border border-neutral-800 bg-neutral-900/50 p-1 ${always ? "" : "md:hidden"} ${className}`}
       role="tablist"
     >
       {tabs.map((t) => (
