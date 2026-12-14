@@ -1,6 +1,24 @@
 import type { CSSProperties } from "react";
 import StoryStage from "./StoryStage";
-import { type Acts, ON, OFF, animations, rand, stays, timing } from "./storyKit";
+import { type Acts, ON, OFF, animations, rand, stays, timing, type Cycle, drawnPieces } from "./storyKit";
+import Drawn from "./Drawn";
+
+/** A raindrop falling across the frame (a stop every quarter, so drops start all through their fall). */
+const FALL: Cycle = [
+  [0, "transform:translate(0,-30px)"],
+  [0.25, "transform:translate(-2px,10px)"],
+  [0.5, "transform:translate(-4px,50px)"],
+  [0.75, "transform:translate(-6px,90px)"],
+  [1, "transform:translate(-8px,130px)"],
+];
+/** A drop's splash spreading and fading, eased out by hand (stops every quarter). */
+const DROP: Cycle = [
+  [0, "transform:scale(0.1);opacity:0.9"],
+  [0.25, "transform:scale(0.44);opacity:0.56"],
+  [0.5, "transform:scale(0.717);opacity:0.283"],
+  [0.75, "transform:scale(0.916);opacity:0.084"],
+  [1, "transform:scale(1);opacity:0"],
+];
 
 /**
  * Blacktop's story, an act at a time (tiers III to V), every act ending with a sheet of rain sweeping across the
@@ -44,15 +62,15 @@ const PUDDLES: [number, number, number][] = [
 
 export default function BlacktopStory({ acts }: { acts: Acts }) {
   const t = timing(acts, { 1: 1.2, 2: 4.4, 3: 7.6 }, 1.6, 0.8);
-  const { track, css } = animations(`bt${acts}`, t);
+  const { track, loop, css } = animations(`bt${acts}`, t);
   const storm = acts === 3;
 
   const chalk = (k: number) => {
     const at = 0.3 + k * 0.5;
-    return track(`chalk${k}`, [
+    return drawnPieces([
       [at, "stroke-dashoffset:1"],
       [at + 0.55, "stroke-dashoffset:0"],
-    ]);
+    ]).map((stops, j) => track(`chalk${k}-${j}`, stops));
   };
   const drawings = track("drawings", stays(0.2, t, 0.01));
   const dark = track("dark", [
@@ -76,12 +94,7 @@ export default function BlacktopStory({ acts }: { acts: Acts }) {
   ]);
 
   return (
-    <StoryStage
-      css={() =>
-        css() +
-        "@keyframes bt-fall{0%{transform:translate(0,-30px)}100%{transform:translate(-8px,130px)}}@keyframes bt-drop{0%{transform:scale(.1);opacity:.9}100%{transform:scale(1);opacity:0}}"
-      }
-    >
+    <StoryStage css={css}>
       <Defs />
       {storm &&
         PUDDLES.map(([x, y, r], k) => (
@@ -97,7 +110,7 @@ export default function BlacktopStory({ acts }: { acts: Acts }) {
       {acts >= 2 && (
         <g style={drawings} filter="url(#bt-chalk)" opacity={0.85}>
           {CHALK.map(({ d, color }, k) => (
-            <path
+            <Drawn
               key={k}
               d={d}
               stroke={color}
@@ -105,9 +118,7 @@ export default function BlacktopStory({ acts }: { acts: Acts }) {
               fill="none"
               strokeLinecap="round"
               strokeLinejoin="round"
-              pathLength={1}
-              strokeDasharray="1 1"
-              style={chalk(k)}
+              pieces={chalk(k)}
             />
           ))}
         </g>
@@ -126,7 +137,7 @@ export default function BlacktopStory({ acts }: { acts: Acts }) {
               stroke="#CBD5E1"
               strokeWidth={0.35}
               style={{
-                animation: `bt-drop ${0.7 + rand(i, 3) * 0.6}s ease-out ${-rand(i, 4)}s infinite`,
+                ...loop("drop", DROP, 0.7 + rand(i, 3) * 0.6, "linear", rand(i, 4)),
                 transformBox: "fill-box",
                 transformOrigin: "center",
               }}
@@ -148,7 +159,7 @@ export default function BlacktopStory({ acts }: { acts: Acts }) {
             opacity={0.55}
             style={
               {
-                animation: `bt-fall ${0.35 + rand(i, 9) * 0.2}s linear ${-rand(i, 10)}s infinite`,
+                ...loop("fall", FALL, 0.35 + rand(i, 9) * 0.2, "linear", rand(i, 10)),
               } as CSSProperties
             }
           />

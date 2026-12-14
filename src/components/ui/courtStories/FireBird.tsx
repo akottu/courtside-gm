@@ -1,7 +1,10 @@
+import type { CSSProperties } from "react";
+import type { Cycle } from "./storyKit";
+
 /**
  * A bird of fire in flight, side on, facing right, about 110 long around (0, 0): a slim body and head with a
  * crest, two wings of long flame feathers beating out of step (the far one darker), and a tail of long streamers,
- * every edge flickering. `flap` is one wingbeat. Mirror it with a negative x scale to fly left. Its gradient and
+ * every edge flickering. `wings` are its wingbeats (WINGBEAT, WINGBEAT_LATE as the story's little loops). Mirror it with a negative x scale to fly left. Its gradient and
  * filter ids are shared by every bird on the page.
  */
 
@@ -38,11 +41,25 @@ const TAIL: [number, number, number][] = [
   [166, 34, 2.8],
 ];
 
-export default function FireBird({ flap }: { flap: string }) {
-  const beat = (delay = "0s") => ({
-    transformBox: "fill-box" as const,
+/** A wingbeat: down and back up. */
+export const WINGBEAT: Cycle = [
+  [0, "transform:scaleY(1)"],
+  [0.5, "transform:scaleY(-.55)"],
+  [1, "transform:scaleY(1)"],
+];
+/** The far wing's, a little behind. */
+export const WINGBEAT_LATE: Cycle = [
+  [0, "transform:scaleY(.9)"],
+  [0.35, "transform:scaleY(-.55)"],
+  [0.85, "transform:scaleY(1)"],
+  [1, "transform:scaleY(.9)"],
+];
+
+export default function FireBird({ wings }: { wings: { near: CSSProperties; far: CSSProperties } }) {
+  const beat = (wing: CSSProperties): CSSProperties => ({
+    transformBox: "fill-box",
     transformOrigin: "100% 100%",
-    animation: `fb-beat ${flap} ease-in-out ${delay} infinite`,
+    ...wing,
   });
   return (
     <g filter="url(#fb-flare)">
@@ -94,9 +111,8 @@ export default function FireBird({ flap }: { flap: string }) {
           </feMerge>
         </filter>
       </defs>
-      <style>{"@keyframes fb-beat{0%,100%{transform:scaleY(1)}50%{transform:scaleY(-.55)}}"}</style>
       {/* The far wing, a beat behind. */}
-      <g style={beat(`calc(${flap} * -.15)`)}>
+      <g style={beat(wings.far)}>
         {WING.map(([a, l, w], i) => (
           <path key={i} d={feather(2, -2.5, a - 6, l * 0.85, w * 0.85)} fill="url(#fb-far)" />
         ))}
@@ -115,7 +131,7 @@ export default function FireBird({ flap }: { flap: string }) {
       <path d="M26 -5.6 L30 -4.4 L25.8 -3.6 Z" fill="#FF8A1F" />
       <circle cx={23.6} cy={-5.6} r={0.6} fill="#7C2D12" />
       {/* The near wing. */}
-      <g style={beat()}>
+      <g style={beat(wings.near)}>
         {WING.map(([a, l, w], i) => (
           <path key={i} d={feather(4, -1.5, a, l, w)} fill="url(#fb-hot)" />
         ))}

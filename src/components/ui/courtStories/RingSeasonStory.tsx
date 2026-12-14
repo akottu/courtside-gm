@@ -1,6 +1,30 @@
 import type { CSSProperties } from "react";
 import StoryStage from "./StoryStage";
-import { type Acts, ON, OFF, animations, rand, timing } from "./storyKit";
+import { type Acts, ON, OFF, animations, rand, timing, type Cycle } from "./storyKit";
+
+/** A bubble in the molten gold swelling and bursting, eased out by hand. */
+const BUBBLE: Cycle = [
+  [0, "transform:scale(0);opacity:0.9"],
+  [0.25, "transform:scale(0.378);opacity:0.56"],
+  [0.5, "transform:scale(0.685);opacity:0.283"],
+  [0.75, "transform:scale(0.907);opacity:0.084"],
+  [1, "transform:scale(1);opacity:0"],
+];
+/** A spark flying off, eased out by hand. */
+const SPARK: Cycle = [
+  [0, "transform:translate(calc(var(--sx) * 0),calc(var(--sy) * 0));opacity:1"],
+  [0.25, "transform:translate(calc(var(--sx) * 0.378),calc(var(--sy) * 0.378));opacity:0.622"],
+  [0.5, "transform:translate(calc(var(--sx) * 0.685),calc(var(--sy) * 0.685));opacity:0.315"],
+  [0.75, "transform:translate(calc(var(--sx) * 0.907),calc(var(--sy) * 0.907));opacity:0.093"],
+  [1, "transform:translate(calc(var(--sx) * 1),calc(var(--sy) * 1));opacity:0"],
+];
+/** A gem's glint. */
+const WINK: Cycle = [
+  [0, "opacity:0;transform:scale(.4)"],
+  [0.7, "opacity:0;transform:scale(.4)"],
+  [0.85, "opacity:1;transform:scale(1)"],
+  [1, "opacity:0;transform:scale(.4)"],
+];
 
 /**
  * Ring Season's story, an act at a time (tiers III to V), every act ending with a championship ring flying up out of
@@ -23,7 +47,7 @@ export default function RingSeasonStory({ acts }: { acts: Acts }) {
   // The band only covers everything for a moment as it sweeps by: reset in that moment.
   const mid = base.pass + 0.95;
   const t = { ...base, reset: { from: mid - 0.06, to: mid + 0.06 } };
-  const { track, css } = animations(`rs${acts}`, t);
+  const { track, loop, css } = animations(`rs${acts}`, t);
   const gems = acts === 3;
 
   const stream = track(
@@ -113,12 +137,7 @@ export default function RingSeasonStory({ acts }: { acts: Acts }) {
   ]);
 
   return (
-    <StoryStage
-      css={() =>
-        css() +
-        "@keyframes rs-bubble{0%{transform:scale(0);opacity:.9}100%{transform:scale(1);opacity:0}}@keyframes rs-spark{0%{transform:translate(0,0);opacity:1}100%{transform:translate(var(--sx),var(--sy));opacity:0}}@keyframes rs-wink{0%,70%,100%{opacity:0;transform:scale(.4)}85%{opacity:1;transform:scale(1)}}"
-      }
-    >
+    <StoryStage css={css}>
       <Defs />
       {acts >= 2 && (
         <>
@@ -139,7 +158,7 @@ export default function RingSeasonStory({ acts }: { acts: Acts }) {
                   stroke="#FFF7D6"
                   strokeWidth={0.3}
                   style={{
-                    animation: `rs-bubble ${0.6 + rand(i, 3) * 0.5}s ease-out ${-rand(i, 4)}s infinite`,
+                    ...loop("bubble", BUBBLE, 0.6 + rand(i, 3) * 0.5, "linear", rand(i, 4)),
                     transformBox: "fill-box",
                     transformOrigin: "center",
                   }}
@@ -156,7 +175,7 @@ export default function RingSeasonStory({ acts }: { acts: Acts }) {
                     {
                       "--sx": `${(rand(i, 5) - 0.5) * 30}px`,
                       "--sy": `${-4 - rand(i, 6) * 14}px`,
-                      animation: `rs-spark ${0.4 + rand(i, 7) * 0.4}s ease-out ${-rand(i, 8)}s infinite`,
+                      ...loop("spark", SPARK, 0.4 + rand(i, 7) * 0.4, "linear", rand(i, 8)),
                     } as CSSProperties
                   }
                 />
@@ -179,7 +198,7 @@ export default function RingSeasonStory({ acts }: { acts: Acts }) {
                           <path
                             d="M-0.6 0 L0 -0.7 L0.6 0 L0 0.7Z"
                             fill="#fff"
-                            style={{ animation: `rs-wink ${1 + k * 0.17}s linear infinite` }}
+                            style={{ ...loop("wink", WINK, 1 + k * 0.17) }}
                           />
                         </g>
                       </g>

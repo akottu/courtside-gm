@@ -1,5 +1,15 @@
 import { keyframes, type Stops } from "./storyKeyframes";
-import FireBird from "./FireBird";
+import { littleLoops, drawnPieces, PIECES, type Cycle } from "./storyKit";
+import Drawn from "./Drawn";
+import FireBird, { WINGBEAT, WINGBEAT_LATE } from "./FireBird";
+
+/** Coals glowing and dimming. */
+const COAL: Cycle = [
+  [0, "opacity:1"],
+  [0.4, "opacity:.6"],
+  [0.7, "opacity:.85"],
+  [1, "opacity:1"],
+];
 
 /**
  * Heat Check's story, told an act at a time (tiers III to V); every act ends the same way, with a bird of fire
@@ -111,8 +121,9 @@ function stops(acts: Acts) {
     [resetFrom, "opacity:1;transform:rotate(0)"],
     [resetTo, "opacity:0;transform:rotate(0)"],
   ];
+  // Drawn along the egg piece by piece (drawnPieces).
   const crack: Stops = [
-    [hatch - 0.9, "stroke-dashoffset:24"],
+    [hatch - 0.9, "stroke-dashoffset:1"],
     [hatch - 0.1, "stroke-dashoffset:0"],
   ];
   const shell: Stops = [
@@ -139,6 +150,14 @@ export default function HeatCheckStory({ acts }: { acts: Acts }) {
   const id = `hc${acts}`;
   const run = (name: string, timing = "linear") => `${id}-${name} ${s.loop}s ${timing} infinite`;
   const burns = acts >= 2;
+  // The little loops (the coals, the wingbeats) run inside the story's loop (littleLoops).
+  const { loop, css: little } = littleLoops(id, s.loop);
+  const coal = (i: number) => loop("coal", COAL, 1.1 + (i % 4) * 0.27, "ease-in-out");
+  const wings = {
+    near: loop("beat", WINGBEAT, 0.3, "ease-in-out"),
+    far: loop("beat-late", WINGBEAT_LATE, 0.3, "ease-in-out"),
+  };
+  BLAZES.forEach((_, i) => coal(i));
   const css = [
     keyframes(`${id}-bird`, s.loop, s.bird),
     ...(burns
@@ -155,12 +174,12 @@ export default function HeatCheckStory({ acts }: { acts: Acts }) {
     ...(acts === 3
       ? [
           keyframes(`${id}-egg`, s.loop, s.egg),
-          keyframes(`${id}-crack`, s.loop, s.crack),
+          ...drawnPieces(s.crack).map((stops, j) => keyframes(`${id}-crack${j}`, s.loop, stops)),
           keyframes(`${id}-shell`, s.loop, s.shell),
           keyframes(`${id}-chick`, s.loop, s.chick),
         ]
       : []),
-    "@keyframes hc-coal{0%,100%{opacity:1}40%{opacity:.6}70%{opacity:.85}}",
+    little(),
   ].join("");
   const fillBox = { transformBox: "fill-box", transformOrigin: "50% 100%" } as const;
   return (
@@ -201,7 +220,7 @@ export default function HeatCheckStory({ acts }: { acts: Acts }) {
           {BLAZES.map(([x, y, k], i) => (
             <g key={i} style={{ animation: run(`pile${i}`), opacity: 0 }}>
               <ellipse cx={x} cy={y} rx={7 * k} ry={2.6 * k} fill="url(#hc-glow)" />
-              <g style={{ animation: `hc-coal ${1.1 + (i % 4) * 0.27}s ease-in-out infinite` }} filter="url(#hc-coals)">
+              <g style={coal(i)} filter="url(#hc-coals)">
                 {COALS.map(([dx, dy, r], j) => {
                   // Each pile turned and spread a little differently.
                   const flip = i % 2 ? -1 : 1;
@@ -252,13 +271,12 @@ export default function HeatCheckStory({ acts }: { acts: Acts }) {
           {/* The egg in the embers: it rocks, cracks, and the top of the shell pops off. */}
           <g style={{ animation: run("egg"), opacity: 0, transformBox: "fill-box", transformOrigin: "50% 100%" }}>
             <ellipse cx={50} cy={63.5} rx={2.6} ry={3.4} fill="url(#hc-egg)" filter="url(#hc-eggglow)" />
-            <path
+            <Drawn
               d="M47.6 62.6 L48.8 61.8 L49.6 62.9 L50.6 61.7 L51.5 62.8 L52.4 62"
               stroke="#FDE68A"
               strokeWidth={0.35}
               fill="none"
-              strokeDasharray={24}
-              style={{ animation: run("crack"), strokeDashoffset: 24 }}
+              pieces={Array.from({ length: PIECES }, (_, j) => ({ animation: run(`crack${j}`), opacity: 0 }))}
             />
             <path
               d="M47.6 62.6 L48.8 61.8 L49.6 62.9 L50.6 61.7 L51.5 62.8 L52.4 62 C52.2 60.6 51.2 60.1 50 60.1 C48.8 60.1 47.8 60.8 47.6 62.6 Z"
@@ -268,7 +286,7 @@ export default function HeatCheckStory({ acts }: { acts: Acts }) {
           </g>
           {/* The hatchling flies off to the left. */}
           <g style={{ animation: run("chick"), opacity: 0 }}>
-            <FireBird flap=".28s" />
+            <FireBird wings={wings} />
           </g>
         </>
       )}
@@ -280,7 +298,7 @@ export default function HeatCheckStory({ acts }: { acts: Acts }) {
           transform: "translate(-300px,64px) scale(4.2)",
         }}
       >
-        <FireBird flap=".3s" />
+        <FireBird wings={wings} />
       </g>
     </svg>
   );

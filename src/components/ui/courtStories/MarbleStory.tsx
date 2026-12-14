@@ -1,7 +1,22 @@
 import type { CSSProperties } from "react";
 import StoryStage from "./StoryStage";
-import { type Acts, ON, OFF, animations, rand, timing } from "./storyKit";
+import { type Acts, ON, OFF, animations, rand, timing, type Cycle } from "./storyKit";
 import type { Stops } from "./storyKeyframes";
+
+/** A chip flying off the chisel, eased out by hand (stops every quarter). */
+const CHIP: Cycle = [
+  [0, "transform:translate(calc(var(--cx) * 0),calc(var(--cy) * 0)) scale(1);opacity:1"],
+  [0.25, "transform:translate(calc(var(--cx) * 0.378),calc(var(--cy) * 0.378)) scale(0.773);opacity:0.622"],
+  [0.5, "transform:translate(calc(var(--cx) * 0.685),calc(var(--cy) * 0.685)) scale(0.589);opacity:0.315"],
+  [0.75, "transform:translate(calc(var(--cx) * 0.907),calc(var(--cy) * 0.907)) scale(0.456);opacity:0.093"],
+  [1, "transform:translate(calc(var(--cx) * 1),calc(var(--cy) * 1)) scale(0.4);opacity:0"],
+];
+/** Dust blowing off the statue. */
+const BLOW: Cycle = [
+  [0, "transform:scale(.6);opacity:.2"],
+  [0.5, "transform:scale(1.2);opacity:1"],
+  [1, "transform:scale(.6);opacity:.2"],
+];
 
 /**
  * Marble's story, an act at a time (tiers III to V), every act ending with a wrecking ball swinging through, so close
@@ -28,7 +43,7 @@ const CROSS = 1.4;
 
 export default function MarbleStory({ acts }: { acts: Acts }) {
   const t = timing(acts, { 1: 1.2, 2: 4.6, 3: 8.4 }, CROSS, CROSS / 2);
-  const { track, css } = animations(`mb${acts}`, t);
+  const { track, loop, css } = animations(`mb${acts}`, t);
   const sculptor = acts === 3;
   // When each block is carved: by the sculptor in act 3, on its own in act 2.
   const carve = (k: number) => (sculptor ? 2 + k * 1.5 : 1.5 + k * 0.6);
@@ -129,12 +144,7 @@ export default function MarbleStory({ acts }: { acts: Acts }) {
   ]);
 
   return (
-    <StoryStage
-      css={() =>
-        css() +
-        "@keyframes mb-chip{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--cx),var(--cy)) scale(.4);opacity:0}}@keyframes mb-blow{0%,100%{transform:scale(.6);opacity:.2}50%{transform:scale(1.2);opacity:1}}"
-      }
-    >
+    <StoryStage css={css}>
       <Defs />
       {acts >= 2 &&
         SPOTS.map(([x, y], k) => (
@@ -162,7 +172,7 @@ export default function MarbleStory({ acts }: { acts: Acts }) {
                       {
                         "--cx": `${(rand(j, 7) - 0.5) * 14}px`,
                         "--cy": `${-2 - rand(j, 8) * 9}px`,
-                        animation: `mb-chip ${0.3 + rand(j, 9) * 0.2}s ease-out ${-rand(j, 10) * 0.4}s infinite`,
+                        ...loop("chip", CHIP, 0.3 + rand(j, 9) * 0.2, "linear", rand(j, 10) * 0.4),
                       } as CSSProperties
                     }
                   />
@@ -190,7 +200,7 @@ export default function MarbleStory({ acts }: { acts: Acts }) {
           </g>
           <g style={worker}>
             <g transform="scale(1.2)">
-              <Worker whistle={whistle} />
+              <Worker whistle={whistle} blow={loop("blow", BLOW, 0.2)} />
             </g>
           </g>
         </>
@@ -271,7 +281,7 @@ function Sculptor({ chisel }: { chisel: CSSProperties }) {
 }
 
 /** A worker in a hard hat and safety vest, blowing a whistle, feet at (0, 0), facing right. */
-function Worker({ whistle }: { whistle: CSSProperties }) {
+function Worker({ whistle, blow }: { whistle: CSSProperties; blow: CSSProperties }) {
   return (
     <g>
       <ellipse cy={0.3} rx={3.4} ry={0.7} fill="#000" opacity={0.2} />
@@ -288,7 +298,7 @@ function Worker({ whistle }: { whistle: CSSProperties }) {
           stroke="#FAFAF9"
           strokeWidth={0.35}
           strokeLinecap="round"
-          style={{ animation: "mb-blow .25s linear infinite", transformBox: "fill-box", transformOrigin: "0 50%" }}
+          style={{ ...blow, transformBox: "fill-box", transformOrigin: "0 50%" }}
         />
       </g>
     </g>

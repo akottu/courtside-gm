@@ -1,6 +1,25 @@
 import type { CSSProperties } from "react";
 import StoryStage from "./StoryStage";
-import { type Acts, ON, OFF, animations, rand, route, stays, timing } from "./storyKit";
+import { type Acts, ON, OFF, animations, rand, route, stays, timing, type Cycle } from "./storyKit";
+
+/** A fan on the sideline bobbing. */
+const BOB: Cycle = [
+  [0, "transform:translate(0,0)"],
+  [0.5, "transform:translate(0,-1.6px)"],
+  [1, "transform:translate(0,0)"],
+];
+/** The dribble. */
+const BOUNCE: Cycle = [
+  [0, "transform:translate(0,0)"],
+  [0.5, "transform:translate(0,5px)"],
+  [1, "transform:translate(0,0)"],
+];
+/** A fan running. */
+const RUN: Cycle = [
+  [0, "transform:translate(0,0)"],
+  [0.5, "transform:translate(0,-3px)"],
+  [1, "transform:translate(0,0)"],
+];
 
 /**
  * Rucker Park's story, an act at a time (tiers III to V), every act ending with the crowd storming the court, rushing
@@ -23,7 +42,7 @@ const RIM: [number, number] = [50, 11];
 
 export default function RuckerStory({ acts }: { acts: Acts }) {
   const t = timing(acts, { 1: 1.2, 2: 4.6, 3: 6.6 }, 1.5, 0.75);
-  const { track, css } = animations(`rk${acts}`, t);
+  const { track, loop, css } = animations(`rk${acts}`, t);
   const dunks = acts === 3;
 
   const sidelines = track("sidelines", stays(0.2, t, 0.5));
@@ -104,12 +123,7 @@ export default function RuckerStory({ acts }: { acts: Acts }) {
   ]);
 
   return (
-    <StoryStage
-      css={() =>
-        css() +
-        "@keyframes rk-bob{0%,100%{transform:translate(0,0)}50%{transform:translate(0,-1.6px)}}@keyframes rk-bounce{0%,100%{transform:translate(0,0)}50%{transform:translate(0,5px)}}@keyframes rk-run{0%,100%{transform:translate(0,0)}50%{transform:translate(0,-3px)}}"
-      }
-    >
+    <StoryStage css={css}>
       {acts >= 2 && (
         <>
           <g style={sidelines}>
@@ -119,7 +133,7 @@ export default function RuckerStory({ acts }: { acts: Acts }) {
                 const y = 18 + (i % 10) * 8.6;
                 return (
                   <g key={i} transform={`translate(${left ? 3.5 : 96.5} ${y}) scale(${left ? 1 : -1} 1)`}>
-                    <g style={{ animation: `rk-bob ${0.5 + rand(i, 4) * 0.4}s ease-in-out ${-rand(i, 5)}s infinite` }}>
+                    <g style={{ ...loop("bob", BOB, 0.5 + rand(i, 4) * 0.4, "ease-in-out", rand(i, 5)) }}>
                       <Fan i={i} small />
                     </g>
                   </g>
@@ -138,7 +152,7 @@ export default function RuckerStory({ acts }: { acts: Acts }) {
             <Baller />
             <g style={dribble}>
               <g transform="translate(3.4 -4)">
-                <g style={{ animation: "rk-bounce .36s ease-in infinite" }}>
+                <g style={{ ...loop("bounce", BOUNCE, 0.36, "ease-in") }}>
                   <Ball />
                 </g>
               </g>
@@ -157,7 +171,7 @@ export default function RuckerStory({ acts }: { acts: Acts }) {
         <rect x={-80} y={-30} width={160} height={160} fill="#18181B" opacity={0.9} rx={40} />
         {CROWD.map(([x, y, s], i) => (
           <g key={i} transform={`translate(${x} ${y}) scale(${s})`}>
-            <g style={{ animation: `rk-run ${0.28 + rand(i, 6) * 0.12}s ease-in-out ${-rand(i, 7)}s infinite` }}>
+            <g style={{ ...loop("run", RUN, 0.28 + rand(i, 6) * 0.12, "ease-in-out", rand(i, 7)) }}>
               <Fan i={i} />
             </g>
           </g>
