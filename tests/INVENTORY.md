@@ -6,7 +6,7 @@ Every action a player or the server can take, read from the code, and the tests 
 - **Tests** (generated): the test files that import the rule, reach the route and name the op, visit the page, or name the database function or table. Guard tests (`api/guards/`) cover every route's refusal of callers without credentials.
 - **Happy / Sad / Invalid** (written by people): `yes` when a test in the Tests column checks that path, `missing`, or `n/a: <reason>` when the path can't happen. **Notes** (written by people): anything a reader needs, e.g. “only reached through X”.
 
-**1001 actions: 979 have all three paths, 22 are missing at least one, 0 are unreviewed.**
+**1002 actions: 980 have all three paths, 22 are missing at least one, 0 are unreviewed.**
 
 ## API /api/account/admin
 
@@ -743,7 +743,8 @@ Every action a player or the server can take, read from the code, and the tests 
 | `players/jerseyCatalog.ts isTeam` | [unit/players/jerseyCatalog.test.ts](unit/players/jerseyCatalog.test.ts) | yes | yes | yes |  |
 | `players/jerseyCatalog.ts jerseyCatalog` | [unit/players/jerseyCatalog.test.ts](unit/players/jerseyCatalog.test.ts) | yes | yes | yes |  |
 | `players/jerseyCatalog.ts jerseyPlayers` | [unit/players/jerseyCatalog.test.ts](unit/players/jerseyCatalog.test.ts) | yes | yes | n/a: takes typed pool entries, built from the pool files |  |
-| `players/jerseyColors.ts jerseyColors` | [unit/players/jerseyColors.test.ts](unit/players/jerseyColors.test.ts), [unit/players/jerseyDesigns.test.ts](unit/players/jerseyDesigns.test.ts), [unit/players/jerseyKits.test.ts](unit/players/jerseyKits.test.ts) | yes | yes | yes | unit/players/jerseyColors.test.ts. The rule's near-black trim (#111111, for a light jersey) is untested: no untuned team in TEAM_COLORS has a light enough main color. |
+| `players/jerseyColors.ts jerseyColors` | [unit/players/jerseyColors.test.ts](unit/players/jerseyColors.test.ts), [unit/players/jerseyDesigns.test.ts](unit/players/jerseyDesigns.test.ts), [unit/players/jerseyKits.test.ts](unit/players/jerseyKits.test.ts), [unit/players/suitColors.test.ts](unit/players/suitColors.test.ts) | yes | yes | yes | unit/players/jerseyColors.test.ts. The rule's near-black trim (#111111, for a light jersey) is untested: no untuned team in TEAM_COLORS has a light enough main color. |
+| `players/jerseyColors.ts suitColors` | [unit/players/suitColors.test.ts](unit/players/suitColors.test.ts) | yes | yes | yes |  |
 | `players/jerseyColors.ts teamPalette` | [unit/players/jerseyColors.test.ts](unit/players/jerseyColors.test.ts), [unit/players/jerseyDesigns.test.ts](unit/players/jerseyDesigns.test.ts), [unit/progression/cosmeticTeams.test.ts](unit/progression/cosmeticTeams.test.ts) | yes | yes | n/a: takes a team name; unknown names fall back to the rule like jerseyColors |  |
 | `players/jerseyDesigns.ts jerseyArt` | [unit/players/jerseyDesigns.test.ts](unit/players/jerseyDesigns.test.ts) | yes | yes | yes |  |
 | `players/jerseyEras.ts jerseyEra` | [unit/players/jerseyEras.test.ts](unit/players/jerseyEras.test.ts) | yes | yes | yes |  |

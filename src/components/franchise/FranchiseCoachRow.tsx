@@ -34,7 +34,7 @@ export default function FranchiseCoachRow({
       <span className="w-6 shrink-0 text-center text-3xs font-bold" style={{ color: FRANCHISE_PINK }}>
         HC
       </span>
-      <CoachBadge team={coach.team} className="h-8 w-8 text-sm" />
+      <CoachBadge team={coach.team} className="h-8 w-8" />
       <div className="min-w-0 flex-1">
         <p className="truncate text-[13px] font-bold leading-tight text-white">{coach.name}</p>
         <p className="truncate text-3xs leading-tight text-neutral-500">
