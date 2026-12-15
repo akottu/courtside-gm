@@ -138,7 +138,15 @@ test("starters stand at their spots: point guard at the top, wings on the wings,
   const [pg, sg, sf, pf, c] = courtSpots(["PG", "SG", "SF", "PF", "C"]);
   assert.ok(pg.y > sg.y && sg.y > pf.y, "the guard is farthest from the rim, the bigs nearest");
   assert.ok(sf.x < 50 && sg.x > 50 && pf.x < 50 && c.x > 50);
-  assert.deepEqual(courtSpots(["Guard", "Wing", "Big"]), [pg, sg, c]);
+});
+
+test("a Blacktop three spreads out: the guard on top, the wing on the left wing, the big right of the rim", () => {
+  const [, , sf, , c] = courtSpots(["PG", "SG", "SF", "PF", "C"]);
+  const [g, w, b] = courtSpots(["G", "W", "B"]);
+  assert.deepEqual([w, b], [sf, c]);
+  assert.ok(w.x < 50 && b.x > 50, "the wing and the big on opposite sides of the guard");
+  assert.ok(g.y > w.y);
+  assert.deepEqual(courtSpots(["Guard", "Wing", "Big"]), [g, w, b]);
 });
 
 test("the Franchise team shown is the best-scoring finished month", () => {
