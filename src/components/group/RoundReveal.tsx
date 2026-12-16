@@ -7,6 +7,7 @@ import type { GroupBid, GroupHistoryEntry, GroupState } from "@/domain/pvp/group
 import { jerseyNumber } from "@/domain/types";
 import BidLadder from "./BidLadder";
 import TeamBidBars from "./TeamBidBars";
+import { kitSeason } from "@/domain/players/jerseyEras";
 
 /**
  * The player just settled in a round-by-round group draft, with every bid:
@@ -90,7 +91,7 @@ export default function RoundReveal({
       <div className="flex items-center gap-2.5">
         <PlayerSilhouette
           teams={entry.player.teams}
-          season={entry.player.season}
+          season={kitSeason(entry.player)}
           number={jerseyNumber(entry.player)}
           name={entry.player.name}
           className="h-10 w-10"

@@ -14,6 +14,7 @@ import {
 import { coachById, type FranchiseCoachView } from "@/domain/modes/franchiseCoach";
 import { facilityFor } from "@/domain/modes/fullGm";
 import { eraLabel, jerseyNumber, type Player } from "@/domain/types";
+import { kitSeason } from "@/domain/players/jerseyEras";
 
 /**
  * A player on the Franchise board: how long he's sure to stay, who he is
@@ -65,7 +66,7 @@ export default function FranchiseLotCard({
       <div className="flex items-center gap-2.5">
         <PlayerSilhouette
           teams={lot.player.teams}
-          season={lot.player.season}
+          season={kitSeason(lot.player)}
           number={jerseyNumber(lot.player)}
           name={lot.player.name}
           className="h-11 w-11"

@@ -12,6 +12,7 @@ import { categoryName } from "@/domain/simulation/stats";
 import playersData from "@/content/players.json";
 import type { Player } from "@/domain/types";
 import { jerseyNumber } from "@/domain/types";
+import { kitSeason } from "@/domain/players/jerseyEras";
 
 const ALL_PLAYERS = playersData as Player[];
 const playerMap = new Map(ALL_PLAYERS.map((p) => [p.id, p]));
@@ -72,7 +73,7 @@ export default function SharePageClient({ params }: Props) {
                 <div key={p.id} className="flex flex-col items-center gap-1">
                   <PlayerSilhouette
                     teams={p.teams}
-                    season={p.season}
+                    season={kitSeason(p)}
                     number={jerseyNumber(p)}
                     name={p.name}
                     className="h-14 w-14"

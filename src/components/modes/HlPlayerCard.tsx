@@ -1,6 +1,7 @@
 import PlayerSilhouette from "@/components/ui/PlayerSilhouette";
 import { tierText } from "@/components/ui/tierStyle";
 import { playerLine, jerseyNumber, type Player } from "@/domain/types";
+import { kitSeason } from "@/domain/players/jerseyEras";
 
 interface Props {
   player: Player;
@@ -22,7 +23,7 @@ export default function HlPlayerCard({ player, revealed, verdict = null, label }
     >
       <PlayerSilhouette
         teams={player.teams}
-        season={player.season}
+        season={kitSeason(player)}
         number={jerseyNumber(player)}
         name={player.name}
         className="h-14 w-14 sm:order-2 sm:h-24 sm:w-24"

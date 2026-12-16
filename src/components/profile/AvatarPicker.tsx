@@ -46,6 +46,7 @@ import PremiumSetNote from "./PremiumSetNote";
 import { kitToWear } from "@/domain/progression/teamKits";
 import LockerSlots from "./LockerSlots";
 import { bestTier } from "@/domain/progression/cosmeticTiers";
+import { kitSeason } from "@/domain/players/jerseyEras";
 
 type Tab = Slot | "title";
 
@@ -344,7 +345,7 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
                 >
                   <PlayerSilhouette
                     teams={p.teams}
-                    season={p.season}
+                    season={kitSeason(p)}
                     number={jerseyNumber(p)}
                     name={p.name}
                     className="h-12 w-12"

@@ -6,6 +6,7 @@ import PlayerSilhouette from "@/components/ui/PlayerSilhouette";
 import type { SealedBid } from "@/domain/pvp/pvp";
 import TierRating from "@/components/ui/TierRating";
 import { playerLine, STARTING_BUDGET, type Player, jerseyNumber } from "@/domain/types";
+import { kitSeason } from "@/domain/players/jerseyEras";
 
 type Line = { passed: boolean; amount: number };
 
@@ -118,7 +119,7 @@ export default function SealedListForm({
               <span className="w-5 shrink-0 text-center font-mono text-xs font-bold text-neutral-600">{i + 1}</span>
               <PlayerSilhouette
                 teams={p.teams}
-                season={p.season}
+                season={kitSeason(p)}
                 number={jerseyNumber(p)}
                 name={p.name}
                 className="h-9 w-9"

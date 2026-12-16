@@ -28,7 +28,7 @@ import {
 } from "./cosmeticTiers";
 import { isKitKey, kitKey, KITS, pinnyKit } from "./practiceKits";
 import { kitPrice, kitTeam } from "./teamKits";
-import { jerseyEra } from "@/domain/players/jerseyEras";
+import { jerseyEra, kitSeason } from "@/domain/players/jerseyEras";
 
 /**
  * The locker's five slots (jersey, name, ring, court, header): what's worn
@@ -156,8 +156,11 @@ export function wornItems(style: ProfileStyle): Record<Slot, WornItem | null> {
 }
 
 /** " · Purple" for a jersey worn in one of its team's other kits, named as its era names it. */
-function kitLabel(legend: { teams: string[]; season?: number }, uniform: ProfileStyle["uniform"]): string {
-  const era = uniform ? jerseyEra(kitTeam(legend.teams[0] ?? ""), legend.season) : null;
+function kitLabel(
+  legend: { teams: string[]; season?: number; era?: string },
+  uniform: ProfileStyle["uniform"],
+): string {
+  const era = uniform ? jerseyEra(kitTeam(legend.teams[0] ?? ""), kitSeason(legend)) : null;
   return era && uniform ? ` · ${era.kits[uniform].name}` : "";
 }
 
