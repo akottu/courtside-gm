@@ -128,6 +128,11 @@ const EMOJI_ICONS: Record<string, IconName> = {
   "🗺️": "map",
   "🌍": "public",
   "⚙️": "settings",
+  "🃏": "playing_cards",
+  "🎖️": "military_tech",
+  "🔓": "lock_open_right",
+  "🛣️": "road",
+  "🪃": "u_turn_left",
   // Daily pools that aren't a team or a jersey number
   "💍": "diamond",
   "🦍": "height",

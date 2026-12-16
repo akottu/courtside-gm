@@ -1103,3 +1103,8 @@ function legacyShuffle(n: number, period: string): number[] {
   }
   return indices;
 }
+
+/** Every mission there is or was, daily, weekly and monthly (a check that each has an icon reads them all). */
+export function allMissions(): readonly Pick<MissionDef, "id" | "name" | "emoji">[] {
+  return [...ALL_MISSIONS, ...ALL_WEEKLY_MISSIONS, ...ALL_MONTHLY_MISSIONS];
+}
