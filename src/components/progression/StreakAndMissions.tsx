@@ -6,6 +6,9 @@ import { useState } from "react";
 import { useAuth } from "@/hooks/AuthContext";
 import { useStreak } from "@/hooks/useStreak";
 import { useMissions } from "@/hooks/useMissions";
+import { useMissionContext } from "@/hooks/useMissionContext";
+import { missionGoal, missionRoute, type MissionContext } from "@/domain/progression/missionGoals";
+import MissionSheet from "./MissionSheet";
 import {
   currentDay,
   missionProgressLabel,
@@ -42,6 +45,9 @@ export default function StreakAndMissions() {
   const { streak, bestStreak, lastDate } = useStreak();
   const { report, failed } = useMissions();
   const [tab, setTab] = useState<Period>("daily");
+  // The mission opened (its sheet: what counts, how far along, where to play it).
+  const [open, setOpen] = useState<{ mission: MissionStatus; each: number } | null>(null);
+  const ctx = useMissionContext();
   const day = currentDay();
 
   if (!user) return null;
@@ -96,10 +102,18 @@ export default function StreakAndMissions() {
       <div className="grid gap-4 md:grid-cols-3">
         {PERIODS.map((p) => (
           <div key={p} className={`min-w-0 flex-col gap-2 ${tab === p ? "flex" : "hidden"} md:flex`}>
-            <MissionColumn period={p} report={report?.[p] ?? null} failed={failed} resets={resets[p]} />
+            <MissionColumn
+              period={p}
+              report={report?.[p] ?? null}
+              failed={failed}
+              resets={resets[p]}
+              ctx={ctx}
+              onOpen={(mission) => setOpen({ mission, each: report?.[p].each ?? 0 })}
+            />
           </div>
         ))}
       </div>
+      {open && ctx && <MissionSheet mission={open.mission} each={open.each} ctx={ctx} onClose={() => setOpen(null)} />}
     </section>
   );
 }
@@ -109,11 +123,16 @@ function MissionColumn({
   report,
   failed,
   resets,
+  ctx,
+  onOpen,
 }: {
   period: Period;
   report: MissionPeriodReport | null;
   failed: boolean;
   resets: string;
+  /** What the player has open (null while loading). */
+  ctx: MissionContext | null;
+  onOpen: (m: MissionStatus) => void;
 }) {
   const accent = ACCENT[period];
   const done = report?.missions.filter((m) => m.completed).length ?? 0;
@@ -139,7 +158,16 @@ function MissionColumn({
             [0, 1, 2].map((i) => <li key={i} className="h-24 animate-pulse rounded-xl bg-neutral-900/70" />)
           )
         ) : (
-          report.missions.map((m) => <MissionRow key={m.id} mission={m} period={period} each={report.each} />)
+          report.missions.map((m) => (
+            <MissionRow
+              key={m.id}
+              mission={m}
+              period={period}
+              each={report.each}
+              locked={!m.completed && ctx !== null && missionRoute(missionGoal(m.id), ctx).href === null}
+              onOpen={ctx ? () => onOpen(m) : undefined}
+            />
+          ))
         )}
       </ul>
       {report && (
@@ -157,42 +185,66 @@ function progressShare(m: MissionStatus): number {
   return Math.min(1, m.have / m.need);
 }
 
-function MissionRow({ mission: m, period, each }: { mission: MissionStatus; period: Period; each: number }) {
+function MissionRow({
+  mission: m,
+  period,
+  each,
+  locked,
+  onOpen,
+}: {
+  mission: MissionStatus;
+  period: Period;
+  each: number;
+  /** Out of reach: none of the pools or modes it needs are unlocked. */
+  locked: boolean;
+  /** Opens its sheet (once the player's unlocks have loaded). */
+  onOpen?: () => void;
+}) {
   const accent = ACCENT[period];
   return (
     // Every row the same height, in every column, whether it has a progress bar or a long description.
-    <li
-      className={`flex h-24 items-center gap-3 rounded-xl px-3 py-2 ${m.completed ? accent.bg : "bg-neutral-900/60"}`}
-    >
-      <EmojiIcon emoji={m.emoji} className={`shrink-0 text-lg ${m.completed ? accent.text : "text-neutral-500"}`} />
-      <span className="min-w-0 flex-1">
-        <span className={`block text-sm font-semibold ${m.completed ? accent.text : "text-neutral-200"}`}>
-          {m.name}
-        </span>
-        <span className="line-clamp-2 block text-xs leading-snug text-neutral-500" title={m.description}>
-          {m.description}
-        </span>
-        {!m.completed && (
-          <span className="mt-1 flex items-center gap-2">
-            <span
-              className="h-1 flex-1 overflow-hidden rounded-full bg-neutral-800"
-              role="progressbar"
-              aria-label={`${m.name} progress`}
-              aria-valuemin={0}
-              aria-valuemax={100}
-              aria-valuenow={Math.round(progressShare(m) * 100)}
-            >
-              <span className={`block h-full ${accent.bar}`} style={{ width: `${progressShare(m) * 100}%` }} />
-            </span>
-            <span className="shrink-0 font-mono text-2xs text-neutral-400">{missionProgressLabel(m)}</span>
+    <li>
+      <button
+        onClick={onOpen}
+        disabled={!onOpen}
+        aria-label={`${m.name}: ${m.description}`}
+        className={`flex h-24 w-full items-center gap-3 rounded-xl px-3 py-2 text-left transition ${
+          m.completed ? accent.bg : "bg-neutral-900/60 hover:bg-neutral-800/70"
+        }`}
+      >
+        <EmojiIcon emoji={m.emoji} className={`shrink-0 text-lg ${m.completed ? accent.text : "text-neutral-500"}`} />
+        <span className="min-w-0 flex-1">
+          <span className={`block text-sm font-semibold ${m.completed ? accent.text : "text-neutral-200"}`}>
+            {m.name}
           </span>
+          <span className="line-clamp-2 block text-xs leading-snug text-neutral-500">{m.description}</span>
+          {!m.completed && (
+            <span className="mt-1 flex items-center gap-2">
+              <span
+                className="h-1 flex-1 overflow-hidden rounded-full bg-neutral-800"
+                role="progressbar"
+                aria-label={`${m.name} progress`}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={Math.round(progressShare(m) * 100)}
+              >
+                <span className={`block h-full ${accent.bar}`} style={{ width: `${progressShare(m) * 100}%` }} />
+              </span>
+              <span className="shrink-0 font-mono text-2xs text-neutral-400">{missionProgressLabel(m)}</span>
+            </span>
+          )}
+        </span>
+        {m.completed ? (
+          <Icon name="check" className={`shrink-0 ${accent.text}`} />
+        ) : locked ? (
+          <span className="flex shrink-0 flex-col items-center text-neutral-500">
+            <Icon name="lock" />
+            <span className="text-4xs font-bold uppercase">Locked</span>
+          </span>
+        ) : (
+          <span className="shrink-0 font-mono text-xs font-bold text-brand-500/70">+{each}</span>
         )}
-      </span>
-      {m.completed ? (
-        <Icon name="check" className={`shrink-0 ${accent.text}`} />
-      ) : (
-        <span className="shrink-0 font-mono text-xs font-bold text-brand-500/70">+{each}</span>
-      )}
+      </button>
     </li>
   );
 }

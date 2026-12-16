@@ -8,6 +8,7 @@ import { random, withSeed } from "@/domain/rng";
 import { dailyTheme } from "./dailyThemes";
 import type { GameRecord } from "@/domain/gameRecord";
 import { MODE_CATALOG } from "@/domain/modes/catalog";
+import { inPoolGroup, POOL_GROUPS, poolGroupNames } from "./missionGoals";
 
 /** The only game columns missions read: select just these (rosters and logs are most of a row). */
 export const MISSION_COLUMNS =
@@ -178,17 +179,6 @@ function bounceBacks(games: MissionPlay[]): number {
 const bestTeam = (games: MissionPlay[]) =>
   Math.floor(Math.max(0, ...games.filter(rated).map((g) => g.user_avg_rating)) * 10) / 10;
 
-const LEGEND_POOLS = ["hall-of-fame", "all-stars", "champions", "nba-75"];
-const ANALYST_POOLS = [
-  "nick-wright-50",
-  "simmons-pyramid",
-  "espn-100",
-  "ringer-top-40",
-  "backpicks-goat",
-  "hoopshype-25",
-];
-const AWARD_POOLS = ["mvps", "all-nba", "all-defense", "roty", "dpoy", "scoring-champs"];
-
 /**
  * The first period of each kind with the missions added and retired on
  * Dec 7, 2026 (progress for every mission, none that reward playing less,
@@ -337,18 +327,18 @@ const ALL_MISSIONS: MissionDef[] = [
   {
     id: "legends-win",
     name: "Legend Status",
-    description: "Win in a Legends pool",
+    description: `Win in ${POOL_GROUPS.legends.label}: ${poolGroupNames("legends")}`,
     emoji: "👑",
     need: 1,
-    have: (games) => count(games, (g) => won(g) && LEGEND_POOLS.includes(pool(g))),
+    have: (games) => count(games, (g) => won(g) && inPoolGroup("legends", pool(g))),
   },
   {
     id: "decade-win",
     name: "Time Traveler",
-    description: "Win in a decade pool",
+    description: `Win in ${POOL_GROUPS.decades.label}: ${poolGroupNames("decades")}`,
     emoji: "⏰",
     need: 1,
-    have: (games) => count(games, (g) => won(g) && pool(g).endsWith("-stars")),
+    have: (games) => count(games, (g) => won(g) && inPoolGroup("decades", pool(g))),
   },
   {
     id: "modern-win",
@@ -356,39 +346,39 @@ const ALL_MISSIONS: MissionDef[] = [
     description: "Win in the Modern Day pool",
     emoji: "📱",
     need: 1,
-    have: (games) => count(games, (g) => won(g) && pool(g) === "modern-day"),
+    have: (games) => count(games, (g) => won(g) && inPoolGroup("modern", pool(g))),
   },
   {
     id: "team-legends-win",
     name: "Franchise Pride",
-    description: "Win in a team legends pool",
+    description: `Win in ${POOL_GROUPS.teamLegends.label}: ${poolGroupNames("teamLegends", 3)}`,
     emoji: "🏟️",
     need: 1,
-    have: (games) => count(games, (g) => won(g) && pool(g).endsWith("-legends")),
+    have: (games) => count(games, (g) => won(g) && inPoolGroup("teamLegends", pool(g))),
   },
   {
     id: "jersey-win",
     name: "Number Game",
-    description: "Win in a jersey number pool",
+    description: `Win in ${POOL_GROUPS.jerseys.label}: ${poolGroupNames("jerseys")}`,
     emoji: "👕",
     need: 1,
-    have: (games) => count(games, (g) => won(g) && pool(g).startsWith("jersey-")),
+    have: (games) => count(games, (g) => won(g) && inPoolGroup("jerseys", pool(g))),
   },
   {
     id: "analyst-win",
     name: "Expert Approved",
-    description: "Win in an analyst list pool",
+    description: `Win in ${POOL_GROUPS.analysts.label}: ${poolGroupNames("analysts", 3)}`,
     emoji: "📋",
     need: 1,
-    have: (games) => count(games, (g) => won(g) && ANALYST_POOLS.includes(pool(g))),
+    have: (games) => count(games, (g) => won(g) && inPoolGroup("analysts", pool(g))),
   },
   {
     id: "awards-win",
     name: "Hardware",
-    description: "Win in an awards pool",
+    description: `Win in ${POOL_GROUPS.awards.label}: ${poolGroupNames("awards", 3)}`,
     emoji: "🏅",
     need: 1,
-    have: (games) => count(games, (g) => won(g) && AWARD_POOLS.includes(pool(g))),
+    have: (games) => count(games, (g) => won(g) && inPoolGroup("awards", pool(g))),
   },
 
   // --- HEAD-TO-HEAD ---
@@ -701,26 +691,26 @@ const ALL_WEEKLY_MISSIONS: MissionDef[] = [
   {
     id: "w-legends",
     name: "Hall of Famer",
-    description: "Win in 3 different team legends pools",
+    description: `Win in 3 different teams' Legends pools: ${poolGroupNames("teamLegends", 3)}`,
     emoji: "🏛️",
     need: 3,
-    have: (games) => distinct(games, (g) => won(g) && pool(g).endsWith("-legends"), pool),
+    have: (games) => distinct(games, (g) => won(g) && inPoolGroup("teamLegends", pool(g)), pool),
   },
   {
     id: "w-decades-3",
     name: "Time Machine",
-    description: "Win in 3 different decade pools",
+    description: `Win in 3 different decade pools: ${poolGroupNames("decades")}`,
     emoji: "⏳",
     need: 3,
-    have: (games) => distinct(games, (g) => won(g) && pool(g).endsWith("-stars"), pool),
+    have: (games) => distinct(games, (g) => won(g) && inPoolGroup("decades", pool(g)), pool),
   },
   {
     id: "w-awards-2",
     name: "Trophy Case",
-    description: "Win in 2 different awards pools",
+    description: `Win in 2 different awards pools: ${poolGroupNames("awards", 3)}`,
     emoji: "🏆",
     need: 2,
-    have: (games) => distinct(games, (g) => won(g) && AWARD_POOLS.includes(pool(g)), pool),
+    have: (games) => distinct(games, (g) => won(g) && inPoolGroup("awards", pool(g)), pool),
   },
 
   // --- HEAD-TO-HEAD ---
@@ -806,7 +796,7 @@ const ALL_WEEKLY_MISSIONS: MissionDef[] = [
   },
   {
     id: "w-pools-wins-6",
-    name: "World Tour",
+    name: "Globetrotter",
     description: "Win in 6 different pools this week",
     emoji: "🌍",
     since: "2026-W11-30",
