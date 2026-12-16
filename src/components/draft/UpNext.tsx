@@ -2,6 +2,7 @@ import PlayerSilhouette from "@/components/ui/PlayerSilhouette";
 import { tierText } from "@/components/ui/tierStyle";
 import type { DraftState } from "@/domain/draft/draft";
 import { jerseyNumber } from "@/domain/types";
+import { kitSeason } from "@/domain/players/jerseyEras";
 
 /**
  * Open Book: every player still to come, in the order they'll come up (a
@@ -26,7 +27,7 @@ export default function UpNext({ draft }: { draft: DraftState }) {
               <span className="w-3 shrink-0 text-center font-mono text-3xs text-neutral-500">{i + 1}</span>
               <PlayerSilhouette
                 teams={p.teams}
-                season={p.season}
+                season={kitSeason(p)}
                 number={jerseyNumber(p)}
                 name={p.name}
                 className="h-6 w-6"

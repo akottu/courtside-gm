@@ -6,6 +6,7 @@ import type { LineupSeat } from "@/domain/progression/bestLineups";
 import { jerseyNumber, playerLine } from "@/domain/types";
 import { playerAdjustments } from "@/domain/draft/adjustments";
 import NetAdjustment from "@/components/ui/NetAdjustment";
+import { kitSeason } from "@/domain/players/jerseyEras";
 
 const CARD_FILL = "linear-gradient(to bottom, #171717, #0a0a0a)";
 
@@ -18,7 +19,7 @@ export default function LineupTradingCard({ seat }: { seat: LineupSeat }) {
   const { player: p, label, paid, penalty, chem, note } = seat;
   const border = tierBorder(p.rating, CARD_FILL, true);
   const rating = tierText(p.rating, true);
-  const { body, trim } = jerseyColors(p.teams);
+  const { body, trim } = jerseyColors(p.teams, p.name, undefined, kitSeason(p));
   return (
     <div
       className={`relative flex h-full flex-col overflow-hidden rounded-2xl border-2 ${border.className}`}
@@ -36,7 +37,7 @@ export default function LineupTradingCard({ seat }: { seat: LineupSeat }) {
         </div>
         <PlayerSilhouette
           teams={p.teams}
-          season={p.season}
+          season={kitSeason(p)}
           number={jerseyNumber(p)}
           name={p.name}
           className="-mt-1 h-24 w-24"

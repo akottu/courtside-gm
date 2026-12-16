@@ -55,6 +55,7 @@ import type { CategoryId } from "@/domain/types";
 import { useScrollIntoView } from "@/hooks/useScrollIntoView";
 import PageSkeleton from "@/components/ui/PageSkeleton";
 import CenteredMessage from "@/components/ui/CenteredMessage";
+import { kitSeason } from "@/domain/players/jerseyEras";
 
 /** Its draft is saved at every step, so a refresh picks it up where it was (src/data/activeGame). A solo run can't be resigned. */
 const GAME = { mode: "playoff-run", label: "Playoff Run", solo: true };
@@ -227,7 +228,7 @@ function RoundReveal({ h, state }: { h: GroupHistoryEntry; state: GroupState }) 
       <div className="flex items-center gap-2.5">
         <PlayerSilhouette
           teams={h.player.teams}
-          season={h.player.season}
+          season={kitSeason(h.player)}
           number={jerseyNumber(h.player)}
           name={h.player.name}
           className="h-10 w-10"

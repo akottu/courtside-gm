@@ -149,12 +149,13 @@ const LOCKER_TEAM_KITS: Record<string, TeamKits> = {
         to: 2017,
         label: "Kobe era",
         kits: {
+          // White numbers outlined in purple came back to the gold with this set (1999-2000).
           home: kit("Gold", {
             body: "#FDB927",
             trim: "#552583",
             inner: W,
-            number: "#552583",
-            numberOutline: W,
+            number: W,
+            numberOutline: "#552583",
             detail: d({ kind: "sidePanels", color: "#552583", line: W, narrow: true }),
           }),
           away: kit("White", {
@@ -3746,4 +3747,24 @@ export function jerseyEra(team: string, season?: number): JerseyEra | null {
     kits.eras.find((e) => (e.from === undefined || season >= e.from) && (e.to === undefined || season <= e.to)) ??
     kits.eras[kits.eras.length - 1]
   );
+}
+
+/** A decade, as a player's era names it ("1990s"). */
+const DECADE = /^(\d{4})s$/;
+/** Players still active: their era runs into this decade, and they wear today's look. */
+const CURRENT_DECADE = "2020s";
+
+/**
+ * The season whose jersey a player wears: his own season for a season version ("2009 Kobe Bryant"); for a whole
+ * career ("1990s-2010s"), the middle of it, so Kobe wears the Lakers of his era and not today's; none (today's
+ * look) for a player whose career runs into the current decade, or an era it can't read.
+ */
+export function kitSeason(p: { season?: number; era?: string }): number | undefined {
+  if (p.season !== undefined) return p.season;
+  const decades = (p.era ?? "").split("-").map((d) => DECADE.exec(d.trim())?.[1]);
+  if (decades.length === 0 || decades.some((d) => d === undefined)) return undefined;
+  if (`${decades.at(-1)}s` === CURRENT_DECADE) return undefined;
+  const first = Number(decades[0]);
+  const last = Number(decades.at(-1)) + 9;
+  return Math.round((first + last) / 2);
 }

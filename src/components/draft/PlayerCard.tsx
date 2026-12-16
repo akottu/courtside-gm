@@ -8,6 +8,7 @@ import NetAdjustment from "@/components/ui/NetAdjustment";
 import { tierBorder, tierRing, tierText } from "@/components/ui/tierStyle";
 import { playerLine, ROSTER_POSITIONS, jerseyNumber } from "@/domain/types";
 import type { Player } from "@/domain/types";
+import { kitSeason } from "@/domain/players/jerseyEras";
 
 // The card backgrounds (neutral-900 to neutral-950), drawn inside the metal border.
 const ROW_FILL = "linear-gradient(to right, #171717, #0a0a0a)";
@@ -90,7 +91,7 @@ export default function PlayerCard({
         {/* Jersey */}
         <PlayerSilhouette
           teams={player.teams}
-          season={player.season}
+          season={kitSeason(player)}
           number={jerseyNumber(player)}
           name={player.name}
           className="h-8 w-8 shrink-0"
@@ -144,7 +145,7 @@ export default function PlayerCard({
           {/* Jersey — full height left column */}
           <PlayerSilhouette
             teams={player.teams}
-            season={player.season}
+            season={kitSeason(player)}
             number={jerseyNumber(player)}
             name={player.name}
             className="h-16 w-16 shrink-0"
@@ -232,7 +233,7 @@ export default function PlayerCard({
       <div className="flex flex-col items-center gap-3 text-center">
         <PlayerSilhouette
           teams={player.teams}
-          season={player.season}
+          season={kitSeason(player)}
           number={jerseyNumber(player)}
           name={player.name}
           className="h-24 w-24"

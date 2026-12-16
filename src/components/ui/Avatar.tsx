@@ -15,6 +15,7 @@ import Glints, { type GlintSpot } from "./Glints";
 import { jerseyAvatarPlayer, jerseyKey } from "@/domain/players/jerseyAvatar";
 import { pinnyKit } from "@/domain/progression/practiceKits";
 import { jerseyNumber } from "@/domain/types";
+import { kitSeason } from "@/domain/players/jerseyEras";
 
 function initials(name: string): string {
   const parts = name.trim().split(/\s+/).filter(Boolean);
@@ -198,7 +199,7 @@ function Picture({
       >
         <PlayerSilhouette
           teams={legend.teams}
-          season={legend.season}
+          season={kitSeason(legend)}
           colorway={kit}
           number={jerseyNumber(legend)}
           name={legend.name}
