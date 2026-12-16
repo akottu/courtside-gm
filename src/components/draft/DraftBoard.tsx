@@ -39,6 +39,7 @@ import { takenFrom } from "./PoolPlayersSheet";
 import { draftModeId } from "@/domain/modes/modeRules";
 import type { GameOrigin } from "@/hooks/gameOrigin";
 import { jerseyNumber, ROSTER_SIZE } from "@/domain/types";
+import { kitSeason } from "@/domain/players/jerseyEras";
 
 interface DraftBoardProps {
   draft: DraftState;
@@ -450,7 +451,7 @@ export function RevealPanel({
       <div className="flex items-center gap-2.5">
         <PlayerSilhouette
           teams={reveal.player.teams}
-          season={reveal.player.season}
+          season={kitSeason(reveal.player)}
           number={jerseyNumber(reveal.player)}
           name={reveal.player.name}
           className="h-10 w-10"

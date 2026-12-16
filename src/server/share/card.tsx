@@ -8,6 +8,7 @@ import { JERSEY_PATH, jerseyColors, type JerseyLook } from "@/domain/players/jer
 import { jerseyArt } from "@/domain/players/jerseyDesigns";
 import type { Player } from "@/domain/types";
 import { jerseyNumber } from "@/domain/types";
+import { kitSeason } from "@/domain/players/jerseyEras";
 
 /**
  * Link-preview cards (1200x630) for iMessage, Slack, Discord and X. Every
@@ -79,6 +80,7 @@ function lastName(name: string) {
 function Jersey({
   teams,
   name,
+  season,
   number,
   size,
   mystery = false,
@@ -86,6 +88,8 @@ function Jersey({
 }: {
   teams?: string[];
   name?: string;
+  /** The season whose jersey he wears (kitSeason). */
+  season?: number;
   number: string;
   size: number;
   mystery?: boolean;
@@ -93,7 +97,7 @@ function Jersey({
 }) {
   const look: JerseyLook = mystery
     ? { body: "#262626", trim: "#737373", number: "#737373" }
-    : jerseyColors(teams, name);
+    : jerseyColors(teams, name, undefined, season);
   const { body, trim, number: numberColor, inner, numberOutline } = look;
   const art = jerseyArt(look.detail);
   const artId = `share-${(teams?.[0] ?? "").replace(/[^A-Za-z0-9]/g, "")}`;
@@ -163,7 +167,7 @@ function Lineup({ ids, size = 150, category = "" }: { ids: number[]; size?: numb
     <div style={{ display: "flex", gap: 4, marginLeft: -22 }}>
       {players.slice(0, 5).map((p) => (
         <div key={p.id} style={{ display: "flex", flexDirection: "column", alignItems: "center", width: size + 16 }}>
-          <Jersey teams={p.teams} name={p.name} number={jerseyNumber(p)} size={size} />
+          <Jersey teams={p.teams} name={p.name} season={kitSeason(p)} number={jerseyNumber(p)} size={size} />
           <div style={{ display: "flex", marginTop: -size * 0.06, fontSize: 30, fontWeight: 800, color: "#e5e5e5" }}>
             {lastName(p.name)}
           </div>
@@ -310,7 +314,14 @@ function Card(d: CardData) {
                       transform: `rotate(${f.rotate}deg)`,
                     }}
                   >
-                    <Jersey teams={p.teams} name={p.name} number={jerseyNumber(p)} size={f.size} shadow />
+                    <Jersey
+                      teams={p.teams}
+                      name={p.name}
+                      season={kitSeason(p)}
+                      number={jerseyNumber(p)}
+                      size={f.size}
+                      shadow
+                    />
                     <div
                       style={{
                         display: "flex",

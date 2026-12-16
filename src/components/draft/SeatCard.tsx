@@ -4,6 +4,7 @@ import TierRating from "@/components/ui/TierRating";
 import { CHEMISTRY, OUT_OF_POSITION, type Adjustment } from "@/domain/draft/adjustments";
 import { jerseyNumber, type RosterEntry } from "@/domain/types";
 import NoteChip, { type PlayerNote } from "./NoteChip";
+import { kitSeason } from "@/domain/players/jerseyEras";
 
 /**
  * One seat of a lineup as a card standing at its spot on the court (SeatCourt): his position (top left) and price
@@ -81,7 +82,7 @@ export default function SeatCard({
       {!noPrice && <span className={`${corner} -right-1.5 font-mono text-brand-400`}>${entry.paid}</span>}
       <PlayerSilhouette
         teams={p.teams}
-        season={p.season}
+        season={kitSeason(p)}
         number={jerseyNumber(p)}
         name={p.name}
         className="h-9 w-9 md:h-12 md:w-12"

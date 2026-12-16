@@ -6,6 +6,7 @@ import type { ProfileStyle } from "@/domain/progression/cosmetics";
 import { freeKit, kitItem, kitsForSale, kitTeam, ownsKit } from "@/domain/progression/teamKits";
 import { jerseyNumber, type Player } from "@/domain/types";
 import TileOverlay from "./TileOverlay";
+import { kitSeason } from "@/domain/players/jerseyEras";
 
 /**
  * The worn jersey's team kits: its free one and the two the team sells, each drawn in the jersey's own era. A kit
@@ -32,7 +33,7 @@ export default function KitShop({
   const team = kitTeam(player.teams[0] ?? "");
   const free = freeKit(team);
   const forSale = kitsForSale(team);
-  const era = jerseyEra(team, player.season);
+  const era = jerseyEra(team, kitSeason(player));
   if (!free || !era || forSale.length === 0) return null;
   const worn = style.uniform ?? free;
   const price = COINS.TEAM_KIT_PRICE;
@@ -62,7 +63,7 @@ export default function KitShop({
             >
               <PlayerSilhouette
                 teams={player.teams}
-                season={player.season}
+                season={kitSeason(player)}
                 colorway={kit}
                 number={jerseyNumber(player)}
                 name={player.name}

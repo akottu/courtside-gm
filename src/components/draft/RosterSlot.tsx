@@ -9,6 +9,7 @@ import { teamAbbrev, countryCode } from "@/domain/draft/chemistry";
 import TierRating from "@/components/ui/TierRating";
 import { ROSTER_POSITIONS, jerseyNumber, playerLine } from "@/domain/types";
 import type { RosterEntry } from "@/domain/types";
+import { kitSeason } from "@/domain/players/jerseyEras";
 
 interface RosterSlotProps {
   entry: RosterEntry | null;
@@ -118,7 +119,7 @@ export default function RosterSlot({
       >
         <PlayerSilhouette
           teams={entry.player.teams}
-          season={entry.player.season}
+          season={kitSeason(entry.player)}
           number={jerseyNumber(entry.player)}
           name={entry.player.name}
           className="h-9 w-9"
