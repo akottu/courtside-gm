@@ -50,8 +50,9 @@ export function useBrowser(): () => Browser {
 
 /**
  * A fresh browser context (its own storage) with page errors collected. The
- * draft tutorial is marked seen, and so is the new-player welcome unless
- * `onboarded: false` (for journeys about those dialogs).
+ * draft tutorial is marked seen, and the browser has been to the site before
+ * unless `onboarded: false` (for journeys about a first visit, which sends a
+ * guest from the home page into a first draft).
  */
 async function freshPage(browser: Browser, { onboarded = true } = {}): Promise<JourneyPage> {
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
@@ -70,8 +71,8 @@ async function freshPage(browser: Browser, { onboarded = true } = {}): Promise<J
   return { page, context, pageErrors };
 }
 
-/** A signed-out visitor's page. */
-export const visitorPage = (browser: Browser) => freshPage(browser);
+/** A signed-out visitor's page; `onboarded: false` for one that has never been here. */
+export const visitorPage = (browser: Browser, options: { onboarded?: boolean } = {}) => freshPage(browser, options);
 
 /**
  * Starting state: a new player (real account on the local stack, signed in with
