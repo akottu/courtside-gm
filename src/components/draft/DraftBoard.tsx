@@ -127,8 +127,6 @@ export default function DraftBoard({
   }, [draft.phase]);
   const oppRosterName = opponent === "CPU" ? "CPU Roster" : `${opponent}'s Roster`;
   const filled = (roster: DraftState["userRoster"]) => roster.filter(Boolean).length;
-  // A side's money on its tab, where there's money (not Snake Draft or You Cut, I Choose).
-  const money = (budget: number) => (draft.snake || draft.cut ? "" : `$${budget} · `);
 
   // Package Deal drafts pairs, but you see players: your best five so far in
   // their positions, and the sixth who'd be cut.
@@ -248,13 +246,18 @@ export default function DraftBoard({
                 {
                   id: "mine",
                   label: "Your Roster",
-                  meta: `${money(draft.userBudget)}${pkg ? `${filled(draft.userRoster) * 2}/6` : `${filled(draft.userRoster)}/${draft.userRoster.length}`}`,
+                  // Spots filled only: the budgets are at the top of the page.
+                  meta: pkg
+                    ? `${filled(draft.userRoster) * 2}/6`
+                    : `${filled(draft.userRoster)}/${draft.userRoster.length}`,
                   activeClass: "bg-brand-500/15 text-brand-400",
                 },
                 {
                   id: "opp",
                   label: oppRosterName,
-                  meta: `${money(draft.cpuBudget)}${pkg ? `${filled(draft.cpuRoster) * 2}/6` : `${filled(draft.cpuRoster)}/${draft.cpuRoster.length}`}`,
+                  meta: pkg
+                    ? `${filled(draft.cpuRoster) * 2}/6`
+                    : `${filled(draft.cpuRoster)}/${draft.cpuRoster.length}`,
                   activeClass: "bg-neutral-800 text-neutral-200",
                 },
               ]}
