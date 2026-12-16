@@ -5,11 +5,12 @@ import { jerseyEra, TEAM_KITS } from "@/domain/players/jerseyEras";
 
 // ── Happy ────────────────────────────────────────────────────────────
 
-test("a season wears its era: Magic's 1987 Lakers are the Forum's, Kobe's 2009 the side panels'", () => {
-  assert.equal(jerseyEra("Lakers", 1987)?.label, "Forum");
+test("a season wears its era: West's 1972 Lakers are the Forum's, Magic's 1987 Showtime's, Kobe's 2009 the side panels'", () => {
+  assert.equal(jerseyEra("Lakers", 1972)?.label, "Forum");
+  assert.equal(jerseyEra("Lakers", 1987)?.label, "Showtime");
   assert.equal(jerseyEra("Lakers", 2009)?.label, "Kobe era");
   assert.equal(jerseyEra("Lakers", 2020)?.label, "Modern");
-  assert.equal(jerseyEra("Lakers", 1999)?.label, "Forum", "an era's last season is still in it");
+  assert.equal(jerseyEra("Lakers", 1999)?.label, "Showtime", "an era's last season is still in it");
   assert.equal(jerseyEra("Lakers", 2000)?.label, "Kobe era", "and the next era's first is in that one");
 });
 
