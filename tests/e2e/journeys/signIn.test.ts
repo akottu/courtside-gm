@@ -46,15 +46,13 @@ test("signing out from the account menu leaves a visitor, also after a reload", 
   await jp.context.close();
 });
 
-test("a brand-new player is welcomed once: they can skip the welcome, and it doesn't come back", async () => {
+test("a brand-new player back from sign-in stays on the home page: no first draft, no popup, also after a reload", async () => {
   const jp = await signedInPage(browser(), `${uniqueTag()} New GM`, { onboarded: false });
-  const welcome = jp.page.getByRole("dialog");
-  await welcome.getByRole("button", { name: /Skip/ }).click();
-  await welcome.waitFor({ state: "hidden" });
   await jp.page.reload();
   await jp.page.getByRole("button", { name: "Account menu" }).waitFor();
+  assert.equal(new URL(jp.page.url()).pathname, "/");
   assert.equal(await jp.page.getByRole("dialog").count(), 0);
-  assertNoPageErrors(jp, "welcome");
+  assertNoPageErrors(jp, "new player home");
   await jp.context.close();
 });
 
