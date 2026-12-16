@@ -113,10 +113,43 @@ const LOCKER_TEAM_KITS: Record<string, TeamKits> = {
           }),
         },
       },
+      // The first purple-and-gold set: white numbers, a purple shadow on the gold and a gold one on the purple.
       {
         from: 1968,
-        to: 1999,
+        to: 1978,
         label: "Forum",
+        kits: {
+          home: kit("Gold", {
+            body: "#FFC72C",
+            trim: "#4A2A7F",
+            inner: W,
+            number: W,
+            numberOutline: "#4A2A7F",
+            detail: d({ kind: "plain" }),
+          }),
+          away: kit("White", {
+            body: W,
+            trim: "#4A2A7F",
+            inner: "#FFC72C",
+            number: "#4A2A7F",
+            numberOutline: "#FFC72C",
+            detail: d({ kind: "plain" }),
+          }),
+          alt: kit("Purple", {
+            body: "#4A2A7F",
+            trim: "#FFC72C",
+            inner: W,
+            number: W,
+            numberOutline: "#FFC72C",
+            detail: d({ kind: "plain" }),
+          }),
+        },
+      },
+      // Showtime (1978-79 on): purple numbers with white shadows on the gold, gold with white on the purple.
+      {
+        from: 1979,
+        to: 1999,
+        label: "Showtime",
         kits: {
           home: kit("Gold", {
             body: "#FFC72C",
@@ -158,20 +191,22 @@ const LOCKER_TEAM_KITS: Record<string, TeamKits> = {
             numberOutline: "#552583",
             detail: d({ kind: "sidePanels", color: "#552583", line: W, narrow: true }),
           }),
+          // The Sunday whites (2002 on): purple numbers outlined in gold, gold panels trimmed in purple.
           away: kit("White", {
             body: W,
             trim: "#552583",
             inner: "#FDB927",
-            number: "#FDB927",
-            numberOutline: "#552583",
+            number: "#552583",
+            numberOutline: "#FDB927",
             detail: d({ kind: "sidePanels", color: "#FDB927", line: "#552583", narrow: true }),
           }),
+          // The purple road: white numbers outlined in gold, gold panels trimmed in white.
           alt: kit("Purple", {
             body: "#552583",
             trim: "#FDB927",
             inner: W,
-            number: "#FDB927",
-            numberOutline: W,
+            number: W,
+            numberOutline: "#FDB927",
             detail: d({ kind: "sidePanels", color: "#FDB927", line: W, narrow: true }),
           }),
         },

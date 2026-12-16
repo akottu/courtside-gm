@@ -25,6 +25,21 @@ test("one decade: the middle of it", () => {
   assert.equal(kitSeason({ era: "1960s" }), 1965);
 });
 
+test("Kobe's era, all three: gold with white numbers, the Sunday white with purple, the road purple with white", () => {
+  const kit = (k: "home" | "away" | "alt") => {
+    const c = jerseyColors(["Lakers"], "Kobe Bryant", k, 2009);
+    return [c.body, c.number, c.numberOutline];
+  };
+  assert.deepEqual(kit("home"), ["#FDB927", "#FFFFFF", "#552583"]);
+  assert.deepEqual(kit("away"), ["#FFFFFF", "#552583", "#FDB927"]);
+  assert.deepEqual(kit("alt"), ["#552583", "#FFFFFF", "#FDB927"]);
+});
+
+test("the Lakers' gold through the years: white numbers (Forum), purple (Showtime), white again (Kobe)", () => {
+  const number = (season: number) => jerseyColors(["Lakers"], "", "home", season).number;
+  assert.deepEqual([number(1972), number(1987), number(2009)], ["#FFFFFF", "#4A2A7F", "#FFFFFF"]);
+});
+
 // ── Sad ─────────────────────────────────────────────────────────────
 
 test("a career still going (into the 2020s) wears today's look", () => {
