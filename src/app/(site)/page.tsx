@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { createClient } from "@supabase/supabase-js";
+import FirstVisitGate from "@/components/home/FirstVisitGate";
 import HomePage from "@/components/home/HomePage";
 import { getAdminClient } from "@/server/supabaseAdmin";
 import { COINS } from "@/domain/progression/coins";
@@ -35,5 +36,10 @@ async function seed(): Promise<HomeSeed | null> {
 }
 
 export default async function Page() {
-  return <HomePage seed={await seed()} builtAt={Date.now()} />;
+  return (
+    <>
+      <FirstVisitGate />
+      <HomePage seed={await seed()} builtAt={Date.now()} />
+    </>
+  );
 }

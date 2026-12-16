@@ -29,6 +29,7 @@ import ShareButton, { lineupIds } from "@/components/results/ShareButton";
 import ShareCardButton from "@/components/results/ShareCardButton";
 import StoryVideoButton from "@/components/results/StoryVideoButton";
 import ShareMenu from "@/components/results/ShareMenu";
+import FirstDraftResult from "@/components/results/FirstDraftResult";
 import { ROSTER_POSITIONS, type RosterEntry } from "@/domain/types";
 import { ResultActions } from "@/components/draft/ModeResults";
 import { useGameOrigin } from "@/hooks/gameOrigin";
@@ -55,7 +56,7 @@ export default function ResultsPage() {
   const clipboard = useCopyToClipboard();
   const origin = useGameOrigin();
   const { user, displayName, avatarUrl } = useAuth();
-  const { draft, series, challengeWeek, dailyDate, beatMyLineupId, fromLink, draftPool } = useGame();
+  const { draft, series, challengeWeek, dailyDate, beatMyLineupId, fromLink, firstDraft, draftPool } = useGame();
   const myStyle = useMyStyle();
   const [challengeUrl, setChallengeUrl] = useState<string | null>(null);
   const [challengeCreating, setChallengeCreating] = useState(false);
@@ -132,6 +133,10 @@ export default function ResultsPage() {
     setChallengeCreating(false);
   }
 
+  // Full navigation, as for Play again below.
+  const go = (href: string) => {
+    window.location.href = href;
+  };
   function handlePlayAgain() {
     // Full navigation, a deliberate exception to "use router.push": this page
     // replaceStates its URL to /game/<id>, after which a client push failed
@@ -165,6 +170,7 @@ export default function ResultsPage() {
 
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-[1040px] flex-col gap-8 px-4 py-6 sm:px-6 sm:py-8">
+      {firstDraft && <FirstDraftResult series={series} onRunItBack={handlePlayAgain} onGo={go} />}
       <div>
         <SeriesResult
           series={series}
@@ -304,7 +310,7 @@ export default function ResultsPage() {
         onSaved={setSavedGameId}
       />
 
-      {!user && <SignInNudge />}
+      {!user && !firstDraft && <SignInNudge />}
 
       {/* Draft Highlights */}
       <DraftHighlights

@@ -10,7 +10,7 @@ What players see. Data comes in through props or hooks; actions go out through c
 | Folder | Holds |
 |---|---|
 | `ui/` | Shared pieces: `index.tsx` (cards, buttons, page header), `Icon`, `Avatar`, `Modal`, `CenteredMessage`, `CopyFallback`, `PageSkeleton`, badges, sounds, icon paths |
-| `site/` | Site chrome: header, notification bell, onboarding, error reporter, legal page |
+| `site/` | Site chrome: header, notification bell, error reporter, legal page |
 | `draft/` | The draft screen: board, player cards, bidding, roster |
 | `results/` | After a game: series result, save indicators, rating change, sharing |
 | `play/` | Choosing a game: mode pickers, setup, open games |

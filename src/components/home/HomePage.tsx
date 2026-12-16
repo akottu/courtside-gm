@@ -7,7 +7,6 @@ import DailyThemeCard from "@/components/progression/DailyThemeCard";
 import DevNotesLink from "@/components/site/DevNotesLink";
 import GlobalChat from "@/components/social/GlobalChat";
 import MuteButton from "@/components/ui/MuteButton";
-import OnboardingOverlay from "@/components/site/OnboardingOverlay";
 import StreakAndMissions from "@/components/progression/StreakAndMissions";
 import WeeklyChallenge from "@/components/progression/WeeklyChallenge";
 import OnlineNowCard from "./OnlineNowCard";
@@ -20,6 +19,7 @@ import ModeOfTheWeekCard from "@/components/progression/ModeOfTheWeekCard";
 import YourMoveCard, { useYourMoves } from "./YourMoveCard";
 import { PageMain } from "@/components/ui";
 import { useAuth } from "@/hooks/AuthContext";
+import { useFirstVisit } from "@/hooks/useFirstVisit";
 import { useState } from "react";
 import { ROSTER_SIZE, STARTING_BUDGET } from "@/domain/types";
 import { SERIES_GAMES } from "@/domain/simulation/simulation";
@@ -45,6 +45,8 @@ export default function HomePage({
 }) {
   const { user, loading } = useAuth();
   const { moves } = useYourMoves();
+  // A guest's first visit goes straight into a first draft instead (src/domain/draft/firstDraft).
+  useFirstVisit();
   // Two cards a row: side by side, a row's two standings open and close together so their rows line up.
   // Stacked on a phone, each card opens on its own.
   const [open, setOpen] = useState({ weekly: false, daily: false, mode: false, franchise: false });
@@ -59,7 +61,6 @@ export default function HomePage({
   return (
     <HomeSeedProvider value={seed}>
       <HomeBuiltAtProvider value={builtAt}>
-        <OnboardingOverlay />
         <PageMain className="gap-7 pt-7">
           {!loading && !user ? (
             <section className="flex flex-col gap-4">

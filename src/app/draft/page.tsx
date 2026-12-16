@@ -8,6 +8,7 @@ import { canUserBid } from "@/domain/draft/draft";
 import { useGame } from "@/hooks/GameContext";
 import DraftBoard from "@/components/draft/DraftBoard";
 import DraftTutorial from "@/components/draft/DraftTutorial";
+import FirstDraftCoach from "@/components/draft/FirstDraftCoach";
 import { useAuth } from "@/hooks/AuthContext";
 import { currentChallenge } from "@/domain/progression/weeklyChallenge";
 import { fetchChallenge } from "@/data/lineupChallenges";
@@ -57,6 +58,8 @@ function DraftPageInner() {
   const beatMyLineupParam = searchParams.get("beatMyLineup");
   const starsOnly = searchParams.get("stars") === "1";
   const scrubsOnly = searchParams.get("scrubs") === "1";
+  // A guest's first draft (src/domain/draft/firstDraft): its pool opened for them, coached on the board.
+  const firstParam = searchParams.get("first") === "1";
   // A challenge link must be for the week that's open right now, and needs a
   // signed-in player so the run can go on the standings.
   const challenge = challengeParam ? currentChallenge() : null;
@@ -80,6 +83,7 @@ function DraftPageInner() {
     challengeWeek,
     dailyDate,
     beatMyLineupId,
+    firstDraft,
   } = useGame();
   const [simulated, setSimulated] = useState(false);
   const initializedRef = useRef(false);
@@ -163,7 +167,7 @@ function DraftPageInner() {
     }
     // Pool unlock check — skip for weekly challenges, replays (user just played this pool)
     // and shared pool links (?try=1: a creator's list, played by their audience before it's unlocked).
-    const isReplay = searchParams.get("replay") === "1" || searchParams.get("try") === "1";
+    const isReplay = searchParams.get("replay") === "1" || searchParams.get("try") === "1" || firstParam;
     if (
       !challenge &&
       !isReplay &&
@@ -182,7 +186,15 @@ function DraftPageInner() {
     // The Weekly Challenge's CPU is the week's (src/domain/progression/boardLevels challengeCpu).
     const difficulty: CpuDifficulty = challenge ? challengeCpu(challenge.week) : baseDifficulty;
     initializedRef.current = true;
-    startDraft(validCategory, challenge?.week ?? null, challenge ? true : starsOnly, difficulty, scrubsOnly, isReplay);
+    startDraft(
+      validCategory,
+      challenge?.week ?? null,
+      challenge ? true : starsOnly,
+      difficulty,
+      scrubsOnly,
+      isReplay,
+      firstParam && !challenge,
+    );
   }, [
     beatMyLineupParam,
     startChallengeDraft,
@@ -198,6 +210,7 @@ function DraftPageInner() {
     startDailyDraft,
     starsOnly,
     scrubsOnly,
+    firstParam,
     wins,
     winsLoading,
     purchasedPools,
@@ -295,9 +308,10 @@ function DraftPageInner() {
 
   return (
     <>
-      <DraftTutorial />
+      {!firstDraft && <DraftTutorial />}
       <DraftBoard
         draft={draft}
+        top={firstDraft ? <FirstDraftCoach draft={draft} /> : undefined}
         categoryName={challengeWeek ? <>Weekly Challenge · {catName}</> : catName}
         onBid={submitUserBid}
         onPass={submitUserPass}
