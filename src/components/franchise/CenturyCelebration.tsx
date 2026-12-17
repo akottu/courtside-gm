@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
-import Icon from "@/components/ui/Icon";
+import FlickerFlame from "@/components/ui/FlickerFlame";
 import Modal from "@/components/ui/Modal";
 import { CENTURY_POWER } from "@/domain/modes/franchise";
 import CenturyPower from "./CenturyPower";
@@ -61,7 +61,7 @@ export default function CenturyCelebration({
             />
           ))}
         </div>
-        <Icon name="local_fire_department" className="text-4xl text-orange-400" />
+        <FlickerFlame className="text-5xl" />
         <p
           id="century-h"
           className="mt-1 text-3xl font-black uppercase tracking-wider text-white"

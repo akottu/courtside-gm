@@ -114,8 +114,10 @@ export const COINS = {
   FRANCHISE_FINALIST: 25000,
   FRANCHISE_SEMIFINAL: 12500,
   FRANCHISE_QUARTERFINAL: 5000,
-  /** The Triple Digits: a Franchise team's first 100 power of the month (src/domain/modes/franchise CENTURY_POWER). */
+  /** Triple Digits: a Franchise team's first 100 power of a month (src/domain/modes/franchise CENTURY_POWER); the
+   *  first time a GM ever gets there it's worth what winning the league is. */
   FRANCHISE_CENTURY: 10000,
+  FRANCHISE_CENTURY_FIRST: 50000,
 } as const;
 
 /** The ledger sources of board prizes (Daily Draft, Weekly Challenge, Mode of the Week, Franchise playoffs and its

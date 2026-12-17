@@ -1,6 +1,7 @@
 /**
  * Action: a GM's Franchise team reaches 100 power (Triple Digits; markCentury, on POST /api/franchise view and
- * claim). The first time this month the team is marked (century_at), paid COINS.FRANCHISE_CENTURY once, the
+ * claim). The first time this month the team is marked (century_at), paid once (COINS.FRANCHISE_CENTURY_FIRST the
+ * first time ever, COINS.FRANCHISE_CENTURY after), the
  * response says so (the page celebrates), and every other GM in the league gets a 'franchise' notification.
  * Runs against the local Supabase stack: real sign-in, real database, the real route.
  *
@@ -14,7 +15,7 @@ import assert from "node:assert/strict";
 import { franchisePlayers } from "@/domain/modes/franchise";
 import { COINS } from "@/domain/progression/coins";
 import { newSignedInPlayer, post, useLocalStack, type TestPlayer } from "../../helpers/localSupabase";
-import { FRANCHISE_STARS, awardsOf, insertTeam, profileOf } from "../../helpers/economyApi";
+import { FRANCHISE_STARS, awardsOf, insertAward, insertTeam, profileOf } from "../../helpers/economyApi";
 
 const { admin } = useLocalStack();
 let POST: (request: Request) => Promise<Response>;
@@ -76,11 +77,11 @@ describe("Triple Digits", { concurrency: true }, () => {
     assert.equal(res.status, 200);
     const json = await res.json();
     assert.ok(json.me.score >= 100, `the stacked team is at ${json.me.score}`);
-    assert.deepEqual(json.century, { coins: COINS.FRANCHISE_CENTURY });
+    assert.deepEqual(json.century, { coins: COINS.FRANCHISE_CENTURY_FIRST }, "the first time ever: the big prize");
     assert.ok(await centuryAt(gm.id), "the team is marked");
     assert.deepEqual(
       (await awardsOf(gm.id)).filter((a) => a.source === "franchise_century"),
-      [{ source: "franchise_century", ref: MONTH, amount: COINS.FRANCHISE_CENTURY }],
+      [{ source: "franchise_century", ref: MONTH, amount: COINS.FRANCHISE_CENTURY_FIRST }],
     );
     assert.ok(
       json.league.find((t: { userId: string }) => t.userId === gm.id)?.century,
@@ -96,6 +97,26 @@ describe("Triple Digits", { concurrency: true }, () => {
     const again = await (await view(gm)).json();
     assert.equal(again.century, null);
     assert.equal((await awardsOf(gm.id)).filter((a) => a.source === "franchise_century").length, 1);
+  });
+
+  test("a GM who got there in an earlier month gets the monthly prize this time", async () => {
+    const gm = await newSignedInPlayer();
+    await insertAward(gm.id, {
+      source: "franchise_century",
+      ref: "2025-08",
+      amount: COINS.FRANCHISE_CENTURY_FIRST,
+      day: "2025-08",
+    });
+    await insertTeam(MONTH, gm.id, { joined_day: 0, roster: STACKED });
+    const json = await (await view(gm)).json();
+    assert.deepEqual(json.century, { coins: COINS.FRANCHISE_CENTURY });
+    assert.deepEqual(
+      (await awardsOf(gm.id)).filter((a) => a.source === "franchise_century").map((a) => [a.ref, a.amount]),
+      [
+        ["2025-08", COINS.FRANCHISE_CENTURY_FIRST],
+        [MONTH, COINS.FRANCHISE_CENTURY],
+      ],
+    );
   });
 
   // ── Sad path ────────────────────────────────────────────────────────────────

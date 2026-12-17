@@ -33,6 +33,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import FranchiseLotCard from "@/components/franchise/FranchiseLotCard";
 import CenturyCelebration from "@/components/franchise/CenturyCelebration";
 import CenturyPower from "@/components/franchise/CenturyPower";
+import FlickerFlame from "@/components/ui/FlickerFlame";
 
 type FPlayer = FranchisePlayerView;
 /** A lot on the board: a player, or (at most one at a time) a head coach. */
@@ -371,7 +372,7 @@ export default function FranchisePage() {
                           title="Triple Digits: reached 100 power this month"
                           className="inline-flex shrink-0 items-center gap-0.5 rounded-full bg-orange-500/15 px-1.5 py-px text-3xs font-black text-orange-300"
                         >
-                          <Icon name="local_fire_department" />
+                          <FlickerFlame />
                           100
                         </span>
                       )}
