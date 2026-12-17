@@ -62,20 +62,33 @@ export async function fetchGroupEvents(
   if (after) q = q.gt("last_move_at", after);
   const { data: groups, error: groupError } = await q;
   if (groupError) return { ok: false, error: groupError.message };
+  // Some group modes (Gauntlet) keep no seat list: their size is the number of members, and the seed is unknown (0).
+  const unseated = (groups ?? []).filter((gm) => !((gm.seats ?? []) as unknown[]).length).map((gm) => gm.id as string);
+  const memberCount = new Map<string, number>();
+  if (unseated.length) {
+    const { data: members, error: memberError } = await client
+      .from("group_members")
+      .select("match_id")
+      .in("match_id", unseated);
+    if (memberError) return { ok: false, error: memberError.message };
+    for (const m of members ?? [])
+      memberCount.set(m.match_id as string, (memberCount.get(m.match_id as string) ?? 0) + 1);
+  }
   const events: AchievementEvent[] = [];
   for (const gm of groups ?? []) {
     const seats = (gm.seats ?? []) as { userId: string }[];
-    const seat = seats.findIndex((s) => s.userId === userId);
     const seeds = ((gm.results as { seeds?: number[] } | null)?.seeds ?? []) as number[];
     const place = (mem ?? []).find((m) => m.match_id === gm.id)?.place as number;
-    if (seat < 0 || !place) continue;
+    if (!place) continue;
+    const seat = seats.findIndex((s) => s.userId === userId);
+    if (seats.length && seat < 0) continue;
     events.push({
       kind: "group",
       at: iso(gm.last_move_at as string),
       id: gm.id as string,
-      size: seats.length,
+      size: seats.length || (memberCount.get(gm.id as string) ?? 0),
       place,
-      seed: seeds.indexOf(seat) + 1,
+      seed: seat >= 0 ? seeds.indexOf(seat) + 1 : 0,
     });
   }
   return { ok: true, value: events };

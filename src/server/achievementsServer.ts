@@ -157,11 +157,30 @@ export async function backPayAchievements(db: SupabaseClient, userId: string): P
 }
 
 /**
+ * Once: everyone is replayed again from the start, after Group Gauntlet finishes (which keep no seat list)
+ * started counting. Safe: unlocks and coins already recorded are never recorded twice.
+ */
+export const REPLAY_AGAIN_ID = "2026-12-17-achievements-replay-gauntlet-groups";
+
+/**
  * One pass: GMs never replayed yet (a few a pass), then everyone with something new, then back pay
  * when it's on. Stops at `deadline`; whatever's left is picked up next pass.
  */
 export async function recordAchievements(db: SupabaseClient, deadline: number, now = Date.now()): Promise<string[]> {
   const log: string[] = [];
+  const { data: replayedAgain, error: onceError } = await db
+    .from("one_time_updates")
+    .select("id")
+    .eq("id", REPLAY_AGAIN_ID)
+    .maybeSingle();
+  if (onceError) throw new Error(`one_time_updates: ${onceError.message}`);
+  if (!replayedAgain) {
+    const { error: clearError } = await db.from("achievement_progress").delete().not("user_id", "is", null);
+    if (clearError) throw new Error(`achievement_progress: ${clearError.message}`);
+    const { error: markError } = await db.from("one_time_updates").insert({ id: REPLAY_AGAIN_ID });
+    if (markError) throw new Error(`one_time_updates: ${markError.message}`);
+    log.push("achievements: replaying everyone again (Group Gauntlet finishes now count)");
+  }
   const { data: rows, error } = await db
     .from("achievement_progress")
     .select("user_id, totals, last_at, back_paid")
