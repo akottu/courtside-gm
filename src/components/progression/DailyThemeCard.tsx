@@ -190,8 +190,7 @@ export default function DailyThemeCard({
       </div>
       {mine ? (
         <p className="text-[15px] text-neutral-200">
-          {past ? "You finished" : "You\u2019re"} <span className="font-bold text-emerald-300">{ordinal(myRank)}</span>{" "}
-          &middot; team {mine.avgRating.toFixed(1)}
+          {past ? "Finished" : "Ranked"} <span className="font-bold text-emerald-300">{ordinal(myRank)}</span>
           {myRank <= PAID && (
             <span className="ml-1.5">
               &middot; {past ? "won" : "on track for"} <Coins amount={REWARDS[myRank - 1]} />
