@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import NetAdjustment from "@/components/ui/NetAdjustment";
 import PlayerSilhouette from "@/components/ui/PlayerSilhouette";
 import TierRating from "@/components/ui/TierRating";
@@ -5,12 +8,14 @@ import { CHEMISTRY, OUT_OF_POSITION, type Adjustment } from "@/domain/draft/adju
 import { jerseyNumber, type RosterEntry } from "@/domain/types";
 import NoteChip, { type PlayerNote } from "./NoteChip";
 import { kitSeason } from "@/domain/players/jerseyEras";
+import SeatCardZoom from "./SeatCardZoom";
 
 /**
  * One seat of a lineup as a card standing at its spot on the court (SeatCourt): his position (top left) and price
  * (top right), the jersey, the name, the rating and the net of his adjustments (tap for which), its outline red
  * when he's out of position, green with chemistry, yellow with both. Small on a phone (the last name only), a little
- * bigger from md up. An open seat is a dashed card with its position; one a pick can go in pulses and places him.
+ * bigger from md up. Tap him for his full card (SeatCardZoom), tap that to shrink it back. An open seat is a dashed
+ * card with its position; one a pick can go in pulses and places him.
  */
 export default function SeatCard({
   entry,
@@ -39,6 +44,9 @@ export default function SeatCard({
   showRating?: boolean;
   note?: PlayerNote;
 }) {
+  // His full card, blown up (a tap on him).
+  const [zoomed, setZoomed] = useState(false);
+
   const size = "w-16 md:w-24";
   if (!entry) {
     const open = "flex aspect-[4/5] flex-col items-center justify-center rounded-xl border-2 border-dashed";
@@ -80,19 +88,25 @@ export default function SeatCard({
     >
       <span className={`${corner} -left-1.5 text-white`}>{label}</span>
       {!noPrice && <span className={`${corner} -right-1.5 font-mono text-brand-400`}>${entry.paid}</span>}
-      <PlayerSilhouette
-        teams={p.teams}
-        season={kitSeason(p)}
-        number={jerseyNumber(p)}
-        name={p.name}
-        className="h-9 w-9 md:h-12 md:w-12"
-      />
-      <span className="mt-0.5 w-full truncate text-center text-3xs font-bold leading-tight text-white md:hidden">
-        {last}
-      </span>
-      <span className="mt-0.5 line-clamp-2 hidden w-full text-center text-2xs font-bold leading-tight text-white md:block">
-        {p.name}
-      </span>
+      <button
+        onClick={() => setZoomed(true)}
+        aria-label={`${p.name}: see his full card`}
+        className="flex w-full cursor-zoom-in flex-col items-center"
+      >
+        <PlayerSilhouette
+          teams={p.teams}
+          season={kitSeason(p)}
+          number={jerseyNumber(p)}
+          name={p.name}
+          className="h-9 w-9 md:h-12 md:w-12"
+        />
+        <span className="mt-0.5 w-full truncate text-center text-3xs font-bold leading-tight text-white md:hidden">
+          {last}
+        </span>
+        <span className="mt-0.5 line-clamp-2 hidden w-full text-center text-2xs font-bold leading-tight text-white md:block">
+          {p.name}
+        </span>
+      </button>
       {note && (
         <span className="mt-0.5 hidden md:block">
           <NoteChip note={note} />
@@ -103,6 +117,17 @@ export default function SeatCard({
           <TierRating rating={p.rating} shown={p.rating} className={figure} />
           {adjustments.length > 0 && <NetAdjustment items={adjustments} className={figure} />}
         </span>
+      )}
+      {zoomed && (
+        <SeatCardZoom
+          entry={entry}
+          label={label}
+          adjustments={adjustments}
+          noPrice={noPrice}
+          showRating={showRating}
+          note={note}
+          onClose={() => setZoomed(false)}
+        />
       )}
     </div>
   );

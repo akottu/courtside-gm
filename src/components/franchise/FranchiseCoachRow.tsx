@@ -3,8 +3,13 @@ import { liftsShort, type FranchiseCoachView } from "@/domain/modes/franchiseCoa
 import { FRANCHISE_PINK } from "@/components/franchise/franchiseColors";
 import { tierText } from "@/components/ui/tierStyle";
 import AdjustmentGap from "./AdjustmentGap";
+import NetAdjustment from "@/components/ui/NetAdjustment";
+import { CHEMISTRY } from "@/domain/draft/adjustments";
 
-/** A Franchise team's head coach, the 14th spot, at the head of its roster: what his style lifts, and what he cost. */
+/**
+ * A Franchise team's head coach, the 14th spot, at the head of its roster: what his style lifts, what he cost, and,
+ * like a player's, his chemistry with the players from his team (it raises his lift).
+ */
 export default function FranchiseCoachRow({
   coach,
   empty = "No head coach yet · hire one off the board",
@@ -57,7 +62,15 @@ export default function FranchiseCoachRow({
         >
           {coach.rating}
         </span>
-        {columns && <AdjustmentGap />}
+        {coach.chemistry > 0 ? (
+          // His own chemistry with his team's players, in the column the players' net sits in.
+          <NetAdjustment
+            items={[{ label: CHEMISTRY, amount: coach.chemistry }]}
+            className="w-8 text-3xs sm:w-9 sm:text-2xs"
+          />
+        ) : (
+          columns && <AdjustmentGap />
+        )}
       </div>
     </div>
   );

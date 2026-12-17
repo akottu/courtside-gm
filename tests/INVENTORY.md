@@ -6,7 +6,7 @@ Every action a player or the server can take, read from the code, and the tests 
 - **Tests** (generated): the test files that import the rule, reach the route and name the op, visit the page, or name the database function or table. Guard tests (`api/guards/`) cover every route's refusal of callers without credentials.
 - **Happy / Sad / Invalid** (written by people): `yes` when a test in the Tests column checks that path, `missing`, or `n/a: <reason>` when the path can't happen. **Notes** (written by people): anything a reader needs, e.g. “only reached through X”.
 
-**1011 actions: 989 have all three paths, 22 are missing at least one, 0 are unreviewed.**
+**1013 actions: 991 have all three paths, 22 are missing at least one, 0 are unreviewed.**
 
 ## API /api/account/admin
 
@@ -444,6 +444,7 @@ Every action a player or the server can take, read from the code, and the tests 
 | `draft/adjustments.ts signed` | [unit/draft/adjustments.test.ts](unit/draft/adjustments.test.ts) | yes | yes | n/a: any number is signed |  |
 | `draft/chemistry.ts chemistryBonuses` | [unit/draft/chemistryBonuses.test.ts](unit/draft/chemistryBonuses.test.ts), [unit/draft/singleFranchisePool.test.ts](unit/draft/singleFranchisePool.test.ts) | yes | yes | yes |  |
 | `draft/chemistry.ts chemistryBoost` | [unit/draft/chemistryBoost.test.ts](unit/draft/chemistryBoost.test.ts), [unit/group/cpuSeats.test.ts](unit/group/cpuSeats.test.ts), [unit/group/scoreEliminationRound.test.ts](unit/group/scoreEliminationRound.test.ts), [unit/modes/gmTeamStrength.test.ts](unit/modes/gmTeamStrength.test.ts), [unit/modes/liveTeamScore.test.ts](unit/modes/liveTeamScore.test.ts), [unit/modes/modeStrength.test.ts](unit/modes/modeStrength.test.ts), [unit/modes/perfectScore.test.ts](unit/modes/perfectScore.test.ts), [unit/modes/rosterLiveScore.test.ts](unit/modes/rosterLiveScore.test.ts) | yes | yes | yes | A zero-length roster ([]) gives NaN; untested. |
+| `draft/chemistry.ts coachChemistry` | [unit/modes/franchiseCoach.test.ts](unit/modes/franchiseCoach.test.ts) | yes | yes | yes |  |
 | `draft/chemistry.ts countryCode` | [unit/draft/countryCode.test.ts](unit/draft/countryCode.test.ts) | yes | yes | yes |  |
 | `draft/chemistry.ts isSingleFranchisePool` | [unit/draft/singleFranchisePool.test.ts](unit/draft/singleFranchisePool.test.ts) | yes | yes | yes | team legends pool off; mixed and rivalry pools on |
 | `draft/chemistry.ts teamAbbrev` | [unit/draft/teamAbbrev.test.ts](unit/draft/teamAbbrev.test.ts) | yes | yes | yes |  |
@@ -583,6 +584,7 @@ Every action a player or the server can take, read from the code, and the tests 
 | `modes/franchiseCoach.ts allCoaches` | [api/franchise/hireCoach.test.ts](api/franchise/hireCoach.test.ts), [unit/modes/franchiseCoach.test.ts](unit/modes/franchiseCoach.test.ts), [unit/progression/bestLineups.test.ts](unit/progression/bestLineups.test.ts) | yes | n/a: a fixed list | n/a: takes no input |  |
 | `modes/franchiseCoach.ts coachBoost` | [unit/modes/franchiseCoach.test.ts](unit/modes/franchiseCoach.test.ts) | yes | n/a: every rating gives a boost; below 60 it is 0 by clamp | n/a: takes a typed rating from the coaches list |  |
 | `modes/franchiseCoach.ts coachById` | [unit/modes/franchiseCoach.test.ts](unit/modes/franchiseCoach.test.ts) | yes | yes | yes |  |
+| `modes/franchiseCoach.ts coachLift` | [unit/modes/franchiseCoach.test.ts](unit/modes/franchiseCoach.test.ts) | yes | yes | n/a: a coach and a list |  |
 | `modes/franchiseCoach.ts coachOpeningPrice` | [unit/modes/franchiseCoach.test.ts](unit/modes/franchiseCoach.test.ts) | yes | n/a: always opens at a price | n/a: takes a coach from the list |  |
 | `modes/franchiseCoach.ts coachSeats` | [unit/modes/franchiseCoach.test.ts](unit/modes/franchiseCoach.test.ts) | yes | yes | n/a: takes typed seats |  |
 | `modes/franchiseCoach.ts coachView` | [unit/modes/franchiseCoach.test.ts](unit/modes/franchiseCoach.test.ts), [unit/progression/bestLineups.test.ts](unit/progression/bestLineups.test.ts) | yes | n/a: always a view | n/a: takes a coach from the list |  |

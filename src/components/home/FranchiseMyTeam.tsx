@@ -49,7 +49,7 @@ export default function FranchiseMyTeam({
       <FranchiseRoster
         players={players}
         paid={team.roster.map((l) => ({ id: l.player_id, paid: l.paid ?? 0 }))}
-        coach={coach ? coachView(coach, team.coach?.paid) : null}
+        coach={coach ? coachView(coach, team.coach?.paid, players) : null}
         coachEmpty={current ? undefined : "No head coach"}
         month={month}
         startersOnly
