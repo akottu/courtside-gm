@@ -6,17 +6,16 @@ import Coins from "@/components/ui/Coins";
 import { EVENT_ICONS } from "@/components/home/eventSymbols";
 import EventInfo, { prizeLine } from "@/components/home/EventInfo";
 import Icon, { EmojiIcon } from "@/components/ui/Icon";
-import { PoolLabel } from "@/components/ui/TeamBadge";
 import { btnOutline } from "@/components/ui";
 import { useAuth } from "@/hooks/AuthContext";
 import { useMounted } from "@/hooks/useMounted";
 import { useModeWeekCard } from "@/hooks/useModeOfTheWeek";
 import { useHomeNow } from "@/components/home/HomeSeed";
-import { CPU_TIER_COLORS, DIFFICULTY_LABELS } from "@/domain/cpu/cpu";
+import { DIFFICULTY_LABELS } from "@/domain/cpu/cpu";
 import { MODE_CATALOG } from "@/domain/modes/catalog";
 import { MODE_WEEK_PRIZES } from "@/domain/progression/coins";
 import { timeLeft } from "@/domain/progression/weeklyChallenge";
-import ModeWeekStandings, { weekResult } from "./ModeWeekStandings";
+import ModeWeekStandings from "./ModeWeekStandings";
 import UnrankedRow from "./UnrankedRow";
 
 const ordinal = (n: number) => {
@@ -29,10 +28,10 @@ const btnMode =
   "inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-[14px] bg-red-400 px-5 text-[15px] font-extrabold text-red-950 transition hover:bg-red-300 active:scale-[0.98]";
 
 /**
- * Mode of the Week on the home page: this week's mode and CPU level, today's
- * pool (the Daily Draft's), time left, a Play button (today's first try is
- * ranked; later ones are practice), and the standings of each player's best
- * day, this week's live and last week's final.
+ * Mode of the Week on the home page: this week's mode, time left, your rank and
+ * prize, a Play button (today's first try is ranked; later ones are practice),
+ * and the standings of each player's best day, this week's live and last week's
+ * final. The CPU level and the daily pool are in the info sheet and the draft.
  */
 export default function ModeOfTheWeekCard({ expanded, onToggle }: { expanded: boolean; onToggle: () => void }) {
   const { enabled, loading, user, signInWithGoogle, displayName, avatarUrl } = useAuth();
@@ -60,7 +59,9 @@ export default function ModeOfTheWeekCard({ expanded, onToggle }: { expanded: bo
       }`}
     >
       <EventInfo title="the Mode of the Week" color="#fca5a5">
-        <li>One mode all week, Thursday to Wednesday, against a set CPU level, the same for everyone.</li>
+        <li>
+          One mode all week, Thursday to Wednesday, against a {DIFFICULTY_LABELS[shown.cpu]} CPU, the same for everyone.
+        </li>
         <li>Each day uses that day&rsquo;s Daily Draft pool.</li>
         <li>Your first game each day is your ranked try. Any more that day are practice.</li>
         <li>Your best day counts. The board ranks it by result, then margin, then team power.</li>
@@ -77,16 +78,6 @@ export default function ModeOfTheWeekCard({ expanded, onToggle }: { expanded: bo
             {mode && <EmojiIcon emoji={mode.emoji} style={{ color: mode.color }} />}
             {mode?.name ?? shown.mode}
           </p>
-          <p className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-sm text-neutral-300">
-            {past ? <span>A new pool each day</span> : <PoolLabel id={today.pool} />}
-            <span>
-              &middot; vs a{" "}
-              <span className="font-semibold" style={{ color: CPU_TIER_COLORS[shown.cpu] }}>
-                {DIFFICULTY_LABELS[shown.cpu]}
-              </span>{" "}
-              CPU
-            </span>
-          </p>
         </div>
         <span className="inline-flex shrink-0 items-center gap-1 text-xs text-neutral-400">
           {past ? (
@@ -102,8 +93,7 @@ export default function ModeOfTheWeekCard({ expanded, onToggle }: { expanded: bo
       </div>
       {me ? (
         <p className="text-[15px] text-neutral-200">
-          {past ? "You finished" : "You’re"} <span className="font-bold text-red-300">{ordinal(myRank)}</span> &middot;
-          best day {weekResult(me)}, team {me.team_rating.toFixed(1)}
+          {past ? "Finished" : "Ranked"} <span className="font-bold text-red-300">{ordinal(myRank)}</span>
           {myRank <= MODE_WEEK_PRIZES.length && (
             <span className="ml-1.5">
               &middot; {past ? "won" : "on track for"} <Coins amount={MODE_WEEK_PRIZES[myRank - 1]} />

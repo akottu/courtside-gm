@@ -167,9 +167,7 @@ export default function WeeklyChallenge({
       </div>
       {mine ? (
         <p className="text-[15px] text-neutral-200">
-          {past ? "You finished" : "You\u2019re"} <span className="font-bold text-sky-300">{ordinal(myRank)}</span>{" "}
-          &middot; best {mine.user_won ? "win" : "loss"} {mine.series_result}, team{" "}
-          {Number(mine.team_rating).toFixed(1)}
+          {past ? "Finished" : "Ranked"} <span className="font-bold text-sky-300">{ordinal(myRank)}</span>
           {myRank <= REWARDS.length && (
             <span className="ml-1.5">
               &middot; {past ? "won" : "on track for"} <Coins amount={REWARDS[myRank - 1]} />
