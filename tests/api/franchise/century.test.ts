@@ -1,6 +1,7 @@
 /**
  * Action: a GM's Franchise team reaches 100 power (Triple Digits; markCentury, on POST /api/franchise view and
- * claim). The first time this month the team is marked (century_at), paid COINS.FRANCHISE_CENTURY once, the
+ * claim). The first time this month the team is marked (century_at), paid once (COINS.FRANCHISE_CENTURY_FIRST the
+ * first time ever, COINS.FRANCHISE_CENTURY after), the
  * response says so (the page celebrates), and every other GM in the league gets a 'franchise' notification.
  * Runs against the local Supabase stack: real sign-in, real database, the real route.
  *
@@ -13,8 +14,8 @@ import { after, before, describe, mock, test } from "node:test";
 import assert from "node:assert/strict";
 import { franchisePlayers } from "@/domain/modes/franchise";
 import { COINS } from "@/domain/progression/coins";
-import { newSignedInPlayer, post, useLocalStack, type TestPlayer } from "../../helpers/localSupabase";
-import { FRANCHISE_STARS, awardsOf, insertTeam, profileOf } from "../../helpers/economyApi";
+import { newSignedInPlayer, post, uniqueTag, useLocalStack, type TestPlayer } from "../../helpers/localSupabase";
+import { FRANCHISE_STARS, awardsOf, insertAward, insertTeam } from "../../helpers/economyApi";
 
 const { admin } = useLocalStack();
 let POST: (request: Request) => Promise<Response>;
@@ -49,14 +50,18 @@ async function centuryAt(userId: string): Promise<string | null> {
   return (data?.century_at as string | null) ?? null;
 }
 
-/** The 'franchise' notifications a GM has (they're sent without waiting: give them a moment). */
-async function leagueNews(userId: string): Promise<{ title: string; body: string; link: string }[]> {
+/**
+ * The 'franchise' notifications titled `title` that a GM has (they're sent without waiting: give them a moment).
+ * Other tests' GMs share this month's league, so the title picks out the news this test is about.
+ */
+async function leagueNews(userId: string, title: string): Promise<{ title: string; body: string; link: string }[]> {
   for (let i = 0; i < 20; i++) {
     const { data } = await admin
       .from("in_app_notifications")
       .select("title, body, link")
       .eq("user_id", userId)
-      .eq("type", "franchise");
+      .eq("type", "franchise")
+      .eq("title", title);
     if (data && data.length > 0) return data as { title: string; body: string; link: string }[];
     await new Promise((r) => setTimeout(r, 100));
   }
@@ -69,6 +74,10 @@ describe("Triple Digits", { concurrency: true }, () => {
   test("a team at 100+ joins once: marked, paid, celebrated, and the rest of the league is told", async () => {
     const gm = await newSignedInPlayer();
     const rival = await newSignedInPlayer();
+    // A name of its own: the other test's GM also hits 100 in this month's league and tells the rival too.
+    const name = `GM ${uniqueTag()}`;
+    const { error } = await admin.from("profiles").update({ display_name: name }).eq("id", gm.id);
+    if (error) throw new Error(error.message);
     await insertTeam(MONTH, gm.id, { joined_day: 0, roster: STACKED });
     await insertTeam(MONTH, rival.id, { joined_day: 0 });
 
@@ -76,26 +85,44 @@ describe("Triple Digits", { concurrency: true }, () => {
     assert.equal(res.status, 200);
     const json = await res.json();
     assert.ok(json.me.score >= 100, `the stacked team is at ${json.me.score}`);
-    assert.deepEqual(json.century, { coins: COINS.FRANCHISE_CENTURY });
+    assert.deepEqual(json.century, { coins: COINS.FRANCHISE_CENTURY_FIRST }, "the first time ever: the big prize");
     assert.ok(await centuryAt(gm.id), "the team is marked");
     assert.deepEqual(
       (await awardsOf(gm.id)).filter((a) => a.source === "franchise_century"),
-      [{ source: "franchise_century", ref: MONTH, amount: COINS.FRANCHISE_CENTURY }],
+      [{ source: "franchise_century", ref: MONTH, amount: COINS.FRANCHISE_CENTURY_FIRST }],
     );
     assert.ok(
       json.league.find((t: { userId: string }) => t.userId === gm.id)?.century,
       "the league shows the team in the club",
     );
-    const name = (await profileOf<{ display_name: string }>(gm.id, "display_name")).display_name;
-    const news = await leagueNews(rival.id);
+    const news = await leagueNews(rival.id, `${name} hit triple digits`);
     assert.equal(news.length, 1);
-    assert.equal(news[0].title, `${name} hit triple digits`);
     assert.equal(news[0].link, "/franchise");
 
     // Again: already in the club, nothing more.
     const again = await (await view(gm)).json();
     assert.equal(again.century, null);
     assert.equal((await awardsOf(gm.id)).filter((a) => a.source === "franchise_century").length, 1);
+  });
+
+  test("a GM who got there in an earlier month gets the monthly prize this time", async () => {
+    const gm = await newSignedInPlayer();
+    await insertAward(gm.id, {
+      source: "franchise_century",
+      ref: "2025-08",
+      amount: COINS.FRANCHISE_CENTURY_FIRST,
+      day: "2025-08",
+    });
+    await insertTeam(MONTH, gm.id, { joined_day: 0, roster: STACKED });
+    const json = await (await view(gm)).json();
+    assert.deepEqual(json.century, { coins: COINS.FRANCHISE_CENTURY });
+    assert.deepEqual(
+      (await awardsOf(gm.id)).filter((a) => a.source === "franchise_century").map((a) => [a.ref, a.amount]),
+      [
+        ["2025-08", COINS.FRANCHISE_CENTURY_FIRST],
+        [MONTH, COINS.FRANCHISE_CENTURY],
+      ],
+    );
   });
 
   // ── Sad path ────────────────────────────────────────────────────────────────
