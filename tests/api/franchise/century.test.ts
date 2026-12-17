@@ -50,14 +50,18 @@ async function centuryAt(userId: string): Promise<string | null> {
   return (data?.century_at as string | null) ?? null;
 }
 
-/** The 'franchise' notifications a GM has (they're sent without waiting: give them a moment). */
-async function leagueNews(userId: string): Promise<{ title: string; body: string; link: string }[]> {
+/**
+ * The 'franchise' notifications titled `title` that a GM has (they're sent without waiting: give them a moment).
+ * Other tests' GMs share this month's league, so the title picks out the news this test is about.
+ */
+async function leagueNews(userId: string, title: string): Promise<{ title: string; body: string; link: string }[]> {
   for (let i = 0; i < 20; i++) {
     const { data } = await admin
       .from("in_app_notifications")
       .select("title, body, link")
       .eq("user_id", userId)
-      .eq("type", "franchise");
+      .eq("type", "franchise")
+      .eq("title", title);
     if (data && data.length > 0) return data as { title: string; body: string; link: string }[];
     await new Promise((r) => setTimeout(r, 100));
   }
@@ -88,9 +92,8 @@ describe("Triple Digits", { concurrency: true }, () => {
       "the league shows the team in the club",
     );
     const name = (await profileOf<{ display_name: string }>(gm.id, "display_name")).display_name;
-    const news = await leagueNews(rival.id);
+    const news = await leagueNews(rival.id, `${name} hit triple digits`);
     assert.equal(news.length, 1);
-    assert.equal(news[0].title, `${name} hit triple digits`);
     assert.equal(news[0].link, "/franchise");
 
     // Again: already in the club, nothing more.
