@@ -105,6 +105,11 @@ test("a player whose full roster a weak player wouldn't improve can still buy hi
     tier: "bench",
   });
   await openFranchise(jp);
+  // The 13 best are over 100 power: the first visit celebrates Triple Digits. Close it to get to the board.
+  await jp.page
+    .getByRole("dialog", { name: /triple digits/i })
+    .getByRole("button", { name: "Let's go" })
+    .click();
   const card = cardOf(jp, player.name);
   await card.getByText("Wouldn't help you").waitFor();
   await card.getByRole("button", { name: "Cycle spot for $1" }).click();
