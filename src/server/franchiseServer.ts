@@ -10,6 +10,8 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { HttpError } from "./apiServer";
+import { notify, notifyMany } from "./notify";
+import { COINS } from "@/domain/progression/coins";
 import { BOTS, botRoll, isBot } from "@/domain/pvp/bots";
 import {
   BOARD_PLAYERS,
@@ -34,6 +36,7 @@ import {
   previousMonth,
   FRANCHISE_PLAYOFF_TEAMS,
   franchisePrize,
+  isCentury,
   type BracketSeries,
   type FinalStanding,
   type MonthResult,
@@ -450,6 +453,7 @@ export async function league(db: SupabaseClient, month: string) {
     .limit(2000);
   const teams = (data ?? []) as Pick<TeamRow, "user_id" | "roster" | "coach" | "spent" | "joined_day">[];
   const ids = teams.map((t) => t.user_id);
+  const century = await centuryTeams(db, month);
   // Days each GM has shown up, for the money they have left.
   const shown = new Map<string, number>();
   const { data: checkins } = await db.from("franchise_checkins").select("user_id").eq("month", month).limit(100000);
@@ -473,6 +477,8 @@ export async function league(db: SupabaseClient, month: string) {
         name: names.get(t.user_id)?.name ?? "GM",
         avatar: names.get(t.user_id)?.avatar ?? null,
         bot: isBot(t.user_id),
+        /** In Triple Digits this month (reached 100 power). */
+        century: century.has(t.user_id),
         score: franchiseScore(players, money, month, coach),
         spent: t.spent,
         money,
@@ -626,6 +632,73 @@ export async function finishMonth(db: SupabaseClient, month: string): Promise<vo
       if (!error) await db.rpc("award_coins_server", { uid: s.userId, amount: prize(s.userId) });
     }
   }
+}
+
+// ── The Triple Digits ───────────────────────────────────────────────
+
+/**
+ * A team at 100 power (isCentury) for the first time this month joins Triple Digits: it's marked
+ * (franchise_teams.century_at, set once), paid COINS.FRANCHISE_CENTURY, and everyone else in the league is told.
+ * Returns the prize when it joined just now (the page celebrates), null otherwise. Never fails a claim or a view:
+ * before db/changes/2026-12-17-1-franchise-century.sql has run, nobody joins.
+ */
+export async function markCentury(
+  db: SupabaseClient,
+  userId: string,
+  power: number,
+  now = new Date(),
+): Promise<{ coins: number } | null> {
+  if (!isCentury(power)) return null;
+  const month = franchiseMonth(now);
+  const { data: joined, error } = await db
+    .from("franchise_teams")
+    .update({ century_at: now.toISOString() })
+    .eq("month", month)
+    .eq("user_id", userId)
+    .is("century_at", null)
+    .select("user_id");
+  if (error || !joined || joined.length !== 1) return null;
+
+  // The prize, once (the ledger row), like the playoff prizes.
+  const coins = COINS.FRANCHISE_CENTURY;
+  const { error: ledger } = await db
+    .from("coin_awards")
+    .insert({ user_id: userId, source: "franchise_century", ref: month, amount: coins, day: month });
+  if (!ledger) await db.rpc("award_coins_server", { uid: userId, amount: coins });
+
+  const shown = power.toFixed(1);
+  notify(
+    userId,
+    "coins",
+    `Triple Digits: +${coins.toLocaleString("en-US")} coins`,
+    `Your team hit ${shown} power.`,
+    "/franchise",
+  );
+  const [{ data: me }, { data: teams }] = await Promise.all([
+    db.from("profiles").select("display_name").eq("id", userId).maybeSingle(),
+    db.from("franchise_teams").select("user_id").eq("month", month).neq("user_id", userId).limit(2000),
+  ]);
+  const name = (me?.display_name as string | undefined) || "A GM";
+  const others = (teams ?? []).map((t) => t.user_id as string).filter((id) => !isBot(id));
+  notifyMany(
+    others,
+    "franchise",
+    `${name} hit triple digits`,
+    `${shown} power in Franchise of the Month.`,
+    "/franchise",
+  );
+  return { coins: ledger ? 0 : coins };
+}
+
+/** The teams in Triple Digits this month (empty before the change script has run). */
+async function centuryTeams(db: SupabaseClient, month: string): Promise<Set<string>> {
+  const { data, error } = await db
+    .from("franchise_teams")
+    .select("user_id")
+    .eq("month", month)
+    .not("century_at", "is", null)
+    .limit(2000);
+  return new Set(error ? [] : (data ?? []).map((t) => t.user_id as string));
 }
 
 /** Early in a month, the first visitor finishes last month. */

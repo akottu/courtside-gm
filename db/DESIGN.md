@@ -122,7 +122,7 @@ Drafts for 2–8 players (Playoff Run, The Cut, Sealed List: `mode`), with guest
 | `chat_messages` | Chat inside one match or one group (exactly one parent). `display_name` is set from the sender's profile by `chat_name_from_profile()`. `team` (Tag Team) makes a message its team's only | Browser sends own, in a match or group they play in (or host); a team message only to their own team | Everyone, except a team message: that team's GMs only |
 | `global_chat` | The site-wide chat. `user_name` is set from the sender's profile by `chat_name_from_profile()` | Browser sends own | Everyone |
 | `referrals` | Who invited whom from an invite link (`?ref=<username>`): one row per new player, recorded within a week of signing up. Either player deleted → row deleted | Server (`/api/account/referral`; paid in `src/server/referrals.ts`) | Server |
-| `in_app_notifications` | The bell menu: type, title, body, same-site link, read. `type` must be one of the 8 kinds `src/server/notify.ts` sends | Server (`src/server/notify.ts`); marked read via `/api/notifications` | The player |
+| `in_app_notifications` | The bell menu: type, title, body, same-site link, read. `type` must be one of the 9 kinds `src/server/notify.ts` sends (`franchise`: a team in your league reached 100 power) | Server (`src/server/notify.ts`); marked read via `/api/notifications` | The player |
 
 ### 07 Economy
 
@@ -139,7 +139,7 @@ Server writes (`src/server/franchiseServer.ts`, `/api/franchise`); everyone read
 
 | Table | Purpose |
 |---|---|
-| `franchise_teams` | One team per GM per month: roster, head coach (`coach`), spent, version |
+| `franchise_teams` | One team per GM per month: roster, head coach (`coach`), spent, version, and when it first reached 100 power (`century_at`, Triple Digits) |
 | `franchise_checkins` | Each day a GM opened the board (only the GM reads their own) |
 | `franchise_lots` | Every lot ever on a month's board, each a player's season version (`season`) or a head coach (`coach`), never both; a unique index allows one open lot per slot, which stops two servers refilling the same slot |
 | `franchise_results` | A finished month's standings and bracket |

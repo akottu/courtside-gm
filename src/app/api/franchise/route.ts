@@ -10,6 +10,7 @@ import {
   league,
   monthResult,
   myFranchise,
+  markCentury,
   showUp,
   tidyBoard,
 } from "@/server/franchiseServer";
@@ -28,6 +29,16 @@ export const dynamic = "force-dynamic";
  *   POST { action: "view" }   the same, plus your team (opening it counts as showing up today)
  *   POST { action: "claim", lotId }
  */
+/** The board with you in Triple Digits when you've just joined it (the league was read before you did). */
+function joined<B extends { league: { userId: string; century: boolean }[] }>(
+  board: B,
+  userId: string,
+  century: unknown,
+): B {
+  if (!century) return board;
+  return { ...board, league: board.league.map((t) => (t.userId === userId ? { ...t, century: true } : t)) };
+}
+
 async function overview(db: NonNullable<ReturnType<typeof getAdminClient>>) {
   const now = new Date();
   const month = franchiseMonth(now);
@@ -94,12 +105,16 @@ export async function POST(request: Request) {
       const team = await showUp(db, user.id);
       // Your team and the board at once (the page waits on both).
       const [me, board] = await Promise.all([myFranchise(db, team), overview(db)]);
-      return NextResponse.json({ claimed, me, ...board });
+      // Reaching 100 power for the first time this month: Triple Digits (the page celebrates).
+      const century = await markCentury(db, user.id, me.score);
+      return NextResponse.json({ claimed, me, century, ...joined(board, user.id, century) });
     }
     if (body?.action === "view") {
       const team = await showUp(db, user.id);
       const [me, board] = await Promise.all([myFranchise(db, team), overview(db)]);
-      return NextResponse.json({ me, ...board });
+      // Unspent money builds facilities, so a team can reach 100 between claims: checked on each visit too.
+      const century = await markCentury(db, user.id, me.score);
+      return NextResponse.json({ me, century, ...joined(board, user.id, century) });
     }
     throw new HttpError(400, "Bad request.");
   } catch (err) {

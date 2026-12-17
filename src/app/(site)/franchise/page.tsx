@@ -31,6 +31,8 @@ import { postAsUser } from "@/data/getAccessToken";
 import type { Player } from "@/domain/types";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import FranchiseLotCard from "@/components/franchise/FranchiseLotCard";
+import CenturyCelebration from "@/components/franchise/CenturyCelebration";
+import CenturyPower from "@/components/franchise/CenturyPower";
 
 type FPlayer = FranchisePlayerView;
 /** A lot on the board: a player, or (at most one at a time) a head coach. */
@@ -46,6 +48,8 @@ interface Team {
   name: string;
   avatar: string | null;
   bot: boolean;
+  /** In Triple Digits this month (reached 100 power). */
+  century?: boolean;
   score: number;
   spent: number;
   /** Money left to spend. */
@@ -89,6 +93,8 @@ export default function FranchisePage() {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const [toast, setToast] = useState<{ text: string; good: boolean } | null>(null);
+  // Just joined Triple Digits (100 power): the celebration, with the prize.
+  const [century, setCentury] = useState<{ power: number; coins: number } | null>(null);
   const [now, setNow] = useState(() => Date.now());
   const [open, setOpen] = useState<string | null>(null);
   /** A finished month to look back at, or null for this month, live. */
@@ -105,10 +111,13 @@ export default function FranchisePage() {
 
   const load = useCallback(async () => {
     if (user) {
-      const r = await postAsUser<Overview>("/api/franchise", { action: "view" });
+      const r = await postAsUser<Overview & { century?: { coins: number } | null }>("/api/franchise", {
+        action: "view",
+      });
       if (r.ok) {
         setData(r);
         setMe(r.me ?? null);
+        if (r.century && r.me) setCentury({ power: r.me.score, coins: r.century.coins });
         setError(null);
         writeCached(`franchise:${user.id}`, r);
       } else setError(r.error);
@@ -151,12 +160,14 @@ export default function FranchisePage() {
           cut: FPlayer | null;
           after: number;
         };
+        century?: { coins: number } | null;
       }
     >("/api/franchise", { action: "claim", lotId: lot.id });
     setBusy(null);
     if (r.ok) {
       setData(r);
       setMe(r.me ?? null);
+      if (r.century && r.me) setCentury({ power: r.me.score, coins: r.century.coins });
       const c = r.claimed;
       setToast({
         good: true,
@@ -242,7 +253,7 @@ export default function FranchisePage() {
                 />
                 <Stat
                   label="Power"
-                  value={me.score.toFixed(1)}
+                  value={<CenturyPower power={me.score} />}
                   sub={`roster ${rosterScore(myPlayers, data?.month, coachById(me.coach?.id)).toFixed(1)} + facilities ${facility.now.bonus}`}
                 />
                 <Stat
@@ -262,6 +273,9 @@ export default function FranchisePage() {
               </div>
             ) : (
               <div className="h-16 animate-pulse rounded-lg bg-neutral-900" />
+            )}
+            {century && (
+              <CenturyCelebration power={century.power} coins={century.coins} onClose={() => setCentury(null)} />
             )}
             {toast && (
               <p
@@ -350,13 +364,24 @@ export default function FranchisePage() {
                       {i + 1}
                     </span>
                     <Avatar name={t.name} url={t.avatar} size={28} className="relative" />
-                    <span className="relative min-w-0 flex-1 truncate text-sm font-semibold">{t.name}</span>
+                    <span className="relative flex min-w-0 flex-1 items-center gap-1.5">
+                      <span className="truncate text-sm font-semibold">{t.name}</span>
+                      {t.century && (
+                        <span
+                          title="Triple Digits: reached 100 power this month"
+                          className="inline-flex shrink-0 items-center gap-0.5 rounded-full bg-orange-500/15 px-1.5 py-px text-3xs font-black text-orange-300"
+                        >
+                          <Icon name="local_fire_department" />
+                          100
+                        </span>
+                      )}
+                    </span>
                     <span className="relative text-right text-xs text-neutral-400">
                       <span className="hidden sm:inline">{t.roster.length} of 13 · </span>
                       <span className="font-mono text-emerald-400">${t.money ?? 0}</span>
                       <span className="hidden sm:inline"> left</span>
                     </span>
-                    <span className="relative w-14 text-right font-mono text-sm font-bold">{t.score.toFixed(1)}</span>
+                    <CenturyPower power={t.score} className="relative w-14 text-right font-mono text-sm font-bold" />
                     <Icon
                       name={open === t.userId ? "keyboard_arrow_up" : "keyboard_arrow_down"}
                       className="relative text-neutral-500"
@@ -400,7 +425,7 @@ export default function FranchisePage() {
   );
 }
 
-function Stat({ label, value, sub }: { label: string; value: string; sub?: string }) {
+function Stat({ label, value, sub }: { label: string; value: React.ReactNode; sub?: string }) {
   return (
     <div className="rounded-[14px] border border-neutral-800 bg-[#0f0f0f] px-3 py-2.5">
       <p className="text-2xs font-bold uppercase tracking-[0.12em] text-neutral-500">{label}</p>

@@ -51,10 +51,11 @@ export const CATEGORY_ORDER: AchievementCategory[] = [
   "Legends",
 ];
 
-/** A finished series (vs CPU or head-to-head), or a finished group draft. */
+/** A finished series (vs CPU or head-to-head), a finished group draft, or a Franchise team's first 100 power of a month. */
 export type AchievementEvent =
   | { kind: "game"; at: string; game: GameRecord }
-  | { kind: "group"; at: string; id: string; size: number; place: number; seed: number };
+  | { kind: "group"; at: string; id: string; size: number; place: number; seed: number }
+  | { kind: "century"; at: string; month: string };
 
 /** Running totals across everything replayed so far (this event included). */
 export interface Totals {
@@ -197,6 +198,13 @@ add(
   "Win a series in every player pool. Unlocks the Prism name color.",
   (e, t) => won(e) && POOLS.every(([p]) => (t.wonByPool[p] ?? 0) > 0),
   { kind: "color", id: "PRISM" },
+);
+add(
+  "Milestones",
+  "triple-digits",
+  "Triple Digits",
+  "Reach 100 power in Franchise of the Month.",
+  (e) => e.kind === "century",
 );
 
 // Series drama (20)
@@ -4123,7 +4131,7 @@ export function evaluateAchievements(events: AchievementEvent[]): Map<string, st
           t.beaten[opp] = (t.beaten[opp] ?? 0) + 1;
         } else t.h2hStreak = 0;
       }
-    } else {
+    } else if (e.kind === "group") {
       t.groupsPlayed++;
       if (e.place === 1) t.groupsWon++;
     }
