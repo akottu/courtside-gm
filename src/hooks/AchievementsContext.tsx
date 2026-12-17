@@ -87,6 +87,14 @@ async function loadEvents(uid: string): Promise<{ events: AchievementEvent[]; ga
       });
     }
   }
+  // Franchise months in which the team reached 100 power (Triple Digits). None before its schema change.
+  const { data: centuries } = await supabase
+    .from("franchise_teams")
+    .select("month, century_at")
+    .eq("user_id", uid)
+    .not("century_at", "is", null);
+  for (const c of centuries ?? [])
+    events.push({ kind: "century", at: c.century_at as string, month: c.month as string });
   return { events, games: allGames };
 }
 

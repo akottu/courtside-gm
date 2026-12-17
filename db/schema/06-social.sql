@@ -331,7 +331,7 @@ create table if not exists public.in_app_notifications (
 );
 alter table public.in_app_notifications drop constraint if exists in_app_notifications_type_valid;
 alter table public.in_app_notifications add constraint in_app_notifications_type_valid check (
-  type in ('match_invite', 'group_invite', 'your_turn', 'match_complete', 'challenge', 'challenge_available', 'friend_request', 'coins')
+  type in ('match_invite', 'group_invite', 'your_turn', 'match_complete', 'challenge', 'challenge_available', 'friend_request', 'coins', 'franchise')
 );
 create index if not exists in_app_notifications_user_idx on public.in_app_notifications (user_id, read, created_at desc);
 

@@ -866,3 +866,58 @@ body {
     animation: none !important;
   }
 }
+
+/* Triple Digits (a Franchise team at 100+ power): its power in fire colors, a glow pulsing behind it
+   (CenturyPower). The glow is an opacity animation, so the compositor runs it. */
+.century-text {
+  background: linear-gradient(100deg, #fde68a 0%, #fb923c 30%, #f43f5e 55%, #e879f9 80%, #fde68a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.century-glow {
+  color: transparent;
+  text-shadow:
+    0 0 10px rgb(251 146 60 / 0.9),
+    0 0 22px rgb(244 63 94 / 0.6);
+  animation: century-glow 2.4s ease-in-out infinite;
+}
+@keyframes century-glow {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+/* The celebration's burst: each piece flies out from the middle and fades (transform and opacity only). */
+@keyframes century-burst {
+  0% {
+    transform: translate(0, 0) rotate(0deg) scale(0.6);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(1);
+    opacity: 0;
+  }
+}
+@keyframes century-pop {
+  0% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .century-glow {
+    animation: none;
+    opacity: 0.7;
+  }
+}

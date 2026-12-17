@@ -12,8 +12,11 @@ create table if not exists public.franchise_teams (
   spent integer not null default 0,
   version integer not null default 0,
   created_at timestamptz not null default now(),
+  -- When the team first reached 100 power this month (Triple Digits), or null.
+  century_at timestamptz,
   primary key (month, user_id)
 );
+alter table public.franchise_teams add column if not exists century_at timestamptz;
 create index if not exists franchise_teams_user_idx on public.franchise_teams (user_id);
 
 -- Each day a GM opens the board (each is worth $10 after the first).

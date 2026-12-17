@@ -278,6 +278,14 @@ export function franchiseScore(players: Player[], moneyLeft = 0, month?: string,
   return Math.round((rosterScore(players, month, coach) + facilityFor(moneyLeft).bonus) * 10) / 10;
 }
 
+/**
+ * The Triple Digits: a team's power (franchiseScore) at 100 or more. The first time each month a team gets there,
+ * it's marked, paid COINS.FRANCHISE_CENTURY, and the rest of the league hears about it; its power is shown in the
+ * Triple Digits's own colors while it stays there.
+ */
+export const CENTURY_POWER = 100;
+export const isCentury = (power: number): boolean => power >= CENTURY_POWER;
+
 /** The facilities this much money builds, and the next tier up (null at the top). */
 export function franchiseFacility(moneyLeft: number): { now: Facility; next: Facility | null } {
   const now = facilityFor(moneyLeft);

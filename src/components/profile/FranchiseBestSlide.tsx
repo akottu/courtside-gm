@@ -40,6 +40,7 @@ export default function FranchiseBestSlide({
         label="Franchise of the Month"
         sub={`${monthLabel(team.month)} · ${result ? `#${result.rank} of ${result.teams}` : "this month so far"}`}
         rating={score}
+        century
         result={null}
         link={
           <Link href="/franchise" className="text-xs font-semibold text-brand-400 hover:text-brand-300">

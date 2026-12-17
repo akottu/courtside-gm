@@ -114,11 +114,19 @@ export const COINS = {
   FRANCHISE_FINALIST: 25000,
   FRANCHISE_SEMIFINAL: 12500,
   FRANCHISE_QUARTERFINAL: 5000,
+  /** The Triple Digits: a Franchise team's first 100 power of the month (src/domain/modes/franchise CENTURY_POWER). */
+  FRANCHISE_CENTURY: 10000,
 } as const;
 
-/** The ledger sources of board prizes (Daily Draft, Weekly Challenge, Mode of the Week, Franchise playoffs):
- *  not held to the daily cap, and not counted toward it. */
-export const PRIZE_SOURCES = ["daily_place", "weekly_place", "mode_week_place", "franchise"] as const;
+/** The ledger sources of board prizes (Daily Draft, Weekly Challenge, Mode of the Week, Franchise playoffs and its
+ *  Triple Digits): not held to the daily cap, and not counted toward it. */
+export const PRIZE_SOURCES = [
+  "daily_place",
+  "weekly_place",
+  "mode_week_place",
+  "franchise",
+  "franchise_century",
+] as const;
 
 /** What the Daily Draft board pays, 1st to 5th (the day after). */
 export const DAILY_PRIZES = [COINS.DAILY_1ST, COINS.DAILY_2ND, COINS.DAILY_3RD, COINS.DAILY_4TH, COINS.DAILY_5TH];
