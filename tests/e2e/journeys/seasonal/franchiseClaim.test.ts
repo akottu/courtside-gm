@@ -3,8 +3,9 @@
  * /franchise (each card's "Claim for $N" posts { action: "claim" } to
  * /api/franchise). A player who can afford him signs him: the money left goes
  * down by his price, he's on their roster, and the lot is theirs. A player who
- * can't afford him, or whose roster he wouldn't improve, gets a disabled
- * button; one someone else just claimed is refused with the app's message.
+ * can't afford him gets a disabled button; one whose roster he wouldn't
+ * improve can still buy him to cycle the spot (he leaves the board, the roster
+ * stays the same); one someone else just claimed is refused with the app's message.
  *
  * Shared board: the app reads the real clock, so this is the real month's
  * board. Each test lists a lot of its own in a spot far past the board's
@@ -89,7 +90,7 @@ test("a player who can't afford a star sees how much more they need, the button 
   await jp.context.close();
 });
 
-test("a player whose full roster a weak player wouldn't improve sees 'Wouldn't help', disabled, and nothing is claimed", async () => {
+test("a player whose full roster a weak player wouldn't improve can still buy him to cycle the spot: paid, off the board, roster the same", async () => {
   const { jp, id } = await playerWith(browser());
   const month = franchiseMonth();
   const best = [...franchisePlayers()].sort((a, b) => b.rating - a.rating).slice(0, GM_ROSTER_SIZE);
@@ -104,16 +105,17 @@ test("a player whose full roster a weak player wouldn't improve sees 'Wouldn't h
     tier: "bench",
   });
   await openFranchise(jp);
-  const button = cardOf(jp, player.name).getByRole("button", { name: "Wouldn't help" });
-  await button.waitFor();
-  assert.equal(await button.isDisabled(), true);
-  await button.click({ force: true });
-  await jp.page.waitForTimeout(1500);
-  assert.deepEqual(await lotOf(lotId), { claimed_by: null, price_paid: null, dropped_at: null });
+  const card = cardOf(jp, player.name);
+  await card.getByText("Wouldn't help you").waitFor();
+  await card.getByRole("button", { name: "Cycle spot for $1" }).click();
+  await jp.page.getByText(`Bought ${player.name} for $1. He's off the board, and his spot has someone new.`).waitFor();
+  assert.deepEqual(await lotOf(lotId), { claimed_by: id, price_paid: 1, dropped_at: null });
+  const team = (await teamOf(month, id))!;
   assert.deepEqual(
-    (await teamOf(month, id))!.roster.map((l) => l.player_id),
+    team.roster.map((l) => l.player_id),
     best.map((p) => p.id),
   );
+  assert.equal(team.spent, GM_ROSTER_SIZE + 1);
   assertNoPageErrors(jp, "wouldn't help");
   await jp.context.close();
 });

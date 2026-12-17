@@ -160,6 +160,8 @@ export default function FranchisePage() {
           price: number;
           cut: FPlayer | null;
           after: number;
+          /** He wouldn't have helped: bought only to take him off the board. */
+          cycled?: boolean;
         };
         century?: { coins: number } | null;
       }
@@ -172,9 +174,11 @@ export default function FranchisePage() {
       const c = r.claimed;
       setToast({
         good: true,
-        text: c.coach
-          ? `Hired ${c.coach.name} for $${c.price}${c.replaced ? `. ${c.replaced.name} moves on` : ""}. Power ${c.after.toFixed(1)}.`
-          : `Signed ${c.player?.name} for $${c.price}${c.cut ? `. ${c.cut.name} makes way` : ""}. Power ${c.after.toFixed(1)}.`,
+        text: c.cycled
+          ? `Bought ${c.coach?.name ?? c.player?.name} for $${c.price}. He's off the board, and his spot has someone new.`
+          : c.coach
+            ? `Hired ${c.coach.name} for $${c.price}${c.replaced ? `. ${c.replaced.name} moves on` : ""}. Power ${c.after.toFixed(1)}.`
+            : `Signed ${c.player?.name} for $${c.price}${c.cut ? `. ${c.cut.name} makes way` : ""}. Power ${c.after.toFixed(1)}.`,
       });
     } else {
       setToast({ good: false, text: r.error });
@@ -412,14 +416,15 @@ export default function FranchisePage() {
       <section className="text-xs leading-relaxed text-neutral-500">
         <p>
           How it works: you start with $50, and every other day you open the board adds ${DAILY_MONEY} (join late and
-          you start with $5 more for each day already gone). Claim anyone you can afford, as often as you like. Your 13
-          are scored like Full GM: starters, Star and Co-Stars count most, and empty spots play as minimum contracts.
-          Your head coach is the 14th spot: his style lifts part of the roster (the guards, the wings, the bigs, the
-          bench, your Star, or all five starters at half) by +1 to +4, more for a better coach. Hiring a new one
-          replaces him. Money you don&rsquo;t spend builds facilities, as in Full GM: $5 left is a Practice Gym (+1 to
-          your score), up to an Elite Campus at $40 (+5), and they play in the playoffs too. With 13 signed, a new
-          player replaces whoever your team misses least. The same player can be on many teams. At the end of the month
-          the top 8 play a bracket of best-of-seven series.
+          you start with $5 more for each day already gone). Claim anyone you can afford, as often as you like. Someone
+          who wouldn&rsquo;t help you can still be bought: he leaves the board, so nobody else gets him, and a new
+          player takes his spot. Your 13 are scored like Full GM: starters, Star and Co-Stars count most, and empty
+          spots play as minimum contracts. Your head coach is the 14th spot: his style lifts part of the roster (the
+          guards, the wings, the bigs, the bench, your Star, or all five starters at half) by +1 to +4, more for a
+          better coach. Hiring a new one replaces him. Money you don&rsquo;t spend builds facilities, as in Full GM: $5
+          left is a Practice Gym (+1 to your score), up to an Elite Campus at $40 (+5), and they play in the playoffs
+          too. With 13 signed, a new player replaces whoever your team misses least. The same player can be on many
+          teams. At the end of the month the top 8 play a bracket of best-of-seven series.
         </p>
       </section>
     </PageMain>

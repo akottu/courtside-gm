@@ -88,21 +88,36 @@ describe("hiring a head coach off the board", { concurrency: true }, () => {
     assert.deepEqual(await coachOf(MONTH, gm.id), { coach: { id: BEST.id, paid: 10 }, spent: 13 });
   });
 
-  // ── Sad path ──────────────────────────────────────────────────────────────────
-
-  test("a coach who wouldn't make the team better (a weaker one, or their own) is refused (400) and nothing changes", async () => {
+  test("a coach who wouldn't help can still be hired: paid, off the board, and the team keeps its coach", async () => {
     const gm = await newSignedInPlayer();
     await insertTeam(MONTH, gm.id, {
       joined_day: 14,
       spent: 10,
       coach: { id: BEST.id, paid: 10, at: AT.toISOString() },
     });
-    for (const id of [WEAKER.id, BEST.id]) {
-      const lotId = await coachLot(id, { startPrice: 2 });
-      const err = await errorOf(await claim({ action: "claim", lotId }, gm));
-      assert.deepEqual(err, { status: 400, error: "He wouldn't make your team any better." });
-      assert.deepEqual(await lotOf(lotId), { claimed_by: null, price_paid: null, dropped_at: null });
-    }
+    const lotId = await coachLot(WEAKER.id, { startPrice: 2 });
+    const res = await claim({ action: "claim", lotId }, gm);
+    assert.equal(res.status, 200);
+    const json = await res.json();
+    assert.equal(json.claimed.cycled, true);
+    assert.equal(json.claimed.coach.id, WEAKER.id);
+    assert.deepEqual(await lotOf(lotId), { claimed_by: gm.id, price_paid: 2, dropped_at: null });
+    assert.deepEqual(await coachOf(MONTH, gm.id), { coach: { id: BEST.id, paid: 10 }, spent: 12 });
+  });
+
+  // ── Sad path ──────────────────────────────────────────────────────────────────
+
+  test("their own coach is refused (400) and nothing changes", async () => {
+    const gm = await newSignedInPlayer();
+    await insertTeam(MONTH, gm.id, {
+      joined_day: 14,
+      spent: 10,
+      coach: { id: BEST.id, paid: 10, at: AT.toISOString() },
+    });
+    const lotId = await coachLot(BEST.id, { startPrice: 2 });
+    const err = await errorOf(await claim({ action: "claim", lotId }, gm));
+    assert.deepEqual(err, { status: 400, error: "He's already your coach." });
+    assert.deepEqual(await lotOf(lotId), { claimed_by: null, price_paid: null, dropped_at: null });
     assert.deepEqual(await coachOf(MONTH, gm.id), { coach: { id: BEST.id, paid: 10 }, spent: 10 });
   });
 

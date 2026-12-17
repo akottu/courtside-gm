@@ -32,6 +32,7 @@ import {
   tierOf,
   planClaim,
   planCoach,
+  rosterScore,
   versionKey,
   previousMonth,
   FRANCHISE_PLAYOFF_TEAMS,
@@ -339,8 +340,10 @@ export async function claimLot(db: SupabaseClient, userId: string, lotId: string
   const shown = await daysShown(db, month, userId);
   const money = franchiseMoney(team.joined_day, shown, team.spent);
   if (money < price) throw new HttpError(400, `He costs $${price} and you have $${money}.`);
+  if (rosterPlayers(team).some((p) => p.id === player.id)) throw new HttpError(400, "He's already on your team.");
   const plan = planClaim(rosterPlayers(team), player, month, teamCoach(team));
-  if (!plan) throw new HttpError(400, "He wouldn't make your team any better.");
+  // He wouldn't make the team better: buying him just takes him off the board and opens the spot.
+  if (!plan) return { ...(await cycleLot(db, userId, team, l, price, now)), player: publicPlayer(player), coach: null };
 
   // First come, first served: only one claim can take the lot.
   const { data: took } = await db
@@ -390,8 +393,44 @@ export async function claimLot(db: SupabaseClient, userId: string, lotId: string
 }
 
 /**
- * Hiring the coach on a lot: he replaces the team's coach (what the old one cost stays spent). Refused when he
- * wouldn't make the team better. The same first-come and roster-version checks as signing a player.
+ * Buying a lot that wouldn't make the team better: the GM pays for it and it leaves the board (nobody else can
+ * have him, and the spot is refilled), but the team is the same. The same first-come and roster-version checks as
+ * signing a player. Shared by players and coaches; the caller adds who it was.
+ */
+async function cycleLot(db: SupabaseClient, userId: string, team: TeamRow, l: LotRow, price: number, now: Date) {
+  const month = team.month;
+  const { data: took } = await db
+    .from("franchise_lots")
+    .update({ claimed_by: userId, claimed_at: now.toISOString(), price_paid: price })
+    .eq("id", l.id)
+    .is("claimed_by", null)
+    .is("dropped_at", null)
+    .select("id");
+  if (!took || took.length !== 1) throw new HttpError(409, "Someone just claimed him. The board has a new player.");
+  const { data: saved } = await db
+    .from("franchise_teams")
+    .update({ spent: team.spent + price, version: team.version + 1 })
+    .eq("month", month)
+    .eq("user_id", userId)
+    .eq("version", team.version)
+    .select("version");
+  if (!saved || saved.length !== 1) {
+    const { error } = await db
+      .from("franchise_lots")
+      .update({ claimed_by: null, claimed_at: null, price_paid: null })
+      .eq("id", l.id);
+    if (error) await db.from("franchise_lots").update({ dropped_at: now.toISOString() }).eq("id", l.id);
+    throw new HttpError(409, "Your team just changed. Try again.");
+  }
+  await tidyBoard(db, month, now.getTime());
+  const score = rosterScore(rosterPlayers(team), month, teamCoach(team));
+  return { price, cut: null, cycled: true as const, before: score, after: score };
+}
+
+/**
+ * Hiring the coach on a lot: he replaces the team's coach (what the old one cost stays spent). When he wouldn't
+ * make the team better, hiring him only takes him off the board (cycleLot). The same first-come and roster-version
+ * checks as signing a player.
  */
 async function hireCoach(db: SupabaseClient, userId: string, team: TeamRow, l: LotRow, now: Date) {
   const month = team.month;
@@ -402,8 +441,13 @@ async function hireCoach(db: SupabaseClient, userId: string, team: TeamRow, l: L
   const money = franchiseMoney(team.joined_day, shown, team.spent);
   if (money < price) throw new HttpError(400, `He costs $${price} and you have $${money}.`);
   const current = teamCoach(team);
+  if (current?.id === coach.id) throw new HttpError(400, "He's already your coach.");
   const plan = planCoach(rosterPlayers(team), current, coach, month);
-  if (!plan) throw new HttpError(400, "He wouldn't make your team any better.");
+  if (!plan) {
+    // He wouldn't make the team better: hiring him just takes him off the board and opens the spot.
+    const cycled = await cycleLot(db, userId, team, l, price, now);
+    return { ...cycled, player: null, coach: coachView(coach, price, rosterPlayers(team)), replaced: null };
+  }
 
   const { data: took } = await db
     .from("franchise_lots")
