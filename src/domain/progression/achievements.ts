@@ -3667,7 +3667,7 @@ add(
 add("Milestones", "hundred-achievements", "Achievement Hunter", "Unlock 100 achievements.", (e, t) => {
   void e;
   void t;
-  return false; // This is checked separately in the UI — can't self-reference
+  return false; // Counted by stepAchievements (UNLOCK_COUNT_ACHIEVEMENTS): a test can't see the unlocks
 });
 add("Milestones", "two-fifty-achievements", "Completionist", "Unlock 250 achievements.", (e, t) => {
   void e;
@@ -4073,43 +4073,73 @@ export function achievementsToShow(
   };
 }
 
-// Weekly challenge first tries are found in a pre-pass over all games.
+// Set for the game being checked: whether it was the GM's first try in its weekly challenge, and won.
 let firstTryWin = new Set<string>();
 
-/** Replays everything, oldest first. Returns each unlocked achievement's unlock time. */
-export function evaluateAchievements(events: AchievementEvent[]): Map<string, string> {
-  const sorted = [...events].sort((a, b) => a.at.localeCompare(b.at));
-  const firstOfWeek = new Map<string, GameRecord>();
-  for (const e of sorted)
-    if (isGame(e) && e.game.challenge_week && !firstOfWeek.has(e.game.challenge_week))
-      firstOfWeek.set(e.game.challenge_week, e.game);
-  firstTryWin = new Set(
-    Array.from(firstOfWeek.values())
-      .filter((x) => x.user_won)
-      .map((x) => x.id),
-  );
+/**
+ * "Unlock N achievements": their own tests can't count unlocks, so stepAchievements checks
+ * them after each event, against everything unlocked so far.
+ */
+const UNLOCK_COUNT_ACHIEVEMENTS: [id: string, count: number][] = [
+  ["hundred-achievements", 100],
+  ["two-fifty-achievements", 250],
+  ["five-hundred-achievements", 500],
+  ["all-achievements", 1000],
+];
 
-  const t: Totals = {
-    played: 0,
-    won: 0,
-    wonByPool: {},
-    sweeps: 0,
-    streak: 0,
-    lowerRatedWins: 0,
-    h2hPlayed: 0,
-    h2hWon: 0,
-    h2hStreak: 0,
-    beaten: {},
-    groupsPlayed: 0,
-    groupsWon: 0,
-    challengeWeeks: new Set(),
-    playedByMode: {},
-    wonByCpu: {},
+/**
+ * Where a replay has got to: the running totals and what's unlocked (each with when). Saved
+ * between runs (progressToJson) so the server can carry on with only the events since.
+ */
+export interface AchievementProgress {
+  totals: Totals;
+  unlocked: Map<string, string>;
+  /** The newest event replayed (its `at`), or null before any. */
+  lastAt: string | null;
+}
+
+export function newProgress(): AchievementProgress {
+  return {
+    totals: {
+      played: 0,
+      won: 0,
+      wonByPool: {},
+      sweeps: 0,
+      streak: 0,
+      lowerRatedWins: 0,
+      h2hPlayed: 0,
+      h2hWon: 0,
+      h2hStreak: 0,
+      beaten: {},
+      groupsPlayed: 0,
+      groupsWon: 0,
+      challengeWeeks: new Set(),
+      playedByMode: {},
+      wonByCpu: {},
+    },
+    unlocked: new Map(),
+    lastAt: null,
   };
-  const unlocked = new Map<string, string>();
+}
+
+/**
+ * Replays `events` (oldest first) on top of `progress`, which it updates. Returns the ids
+ * unlocked by these events, in the order they unlocked. Events at or before `progress.lastAt`
+ * are skipped: they were replayed already.
+ */
+export function stepAchievements(progress: AchievementProgress, events: AchievementEvent[]): string[] {
+  const sorted = [...events]
+    .filter((e) => progress.lastAt === null || e.at > progress.lastAt)
+    .sort((a, b) => a.at.localeCompare(b.at));
+  const t = progress.totals;
+  const unlocked = progress.unlocked;
+  const fresh: string[] = [];
   for (const e of sorted) {
+    firstTryWin = new Set();
     if (isGame(e)) {
       const x = e.game;
+      // The first game of a challenge week is the GM's first try at it.
+      if (x.challenge_week && !t.challengeWeeks.has(x.challenge_week) && x.user_won) firstTryWin = new Set([x.id]);
       t.played++;
       const m = e.game.mode ?? "cpu";
       t.playedByMode[m] = (t.playedByMode[m] ?? 0) + 1;
@@ -4138,13 +4168,66 @@ export function evaluateAchievements(events: AchievementEvent[]): Map<string, st
     for (const a of A) {
       if (unlocked.has(a.id)) continue;
       try {
-        if (a.test(e, t)) unlocked.set(a.id, e.at);
+        if (a.test(e, t)) {
+          unlocked.set(a.id, e.at);
+          fresh.push(a.id);
+        }
       } catch {
         // A malformed old row shouldn't stop the rest from being checked.
       }
     }
+    for (const [id, count] of UNLOCK_COUNT_ACHIEVEMENTS)
+      if (!unlocked.has(id) && unlocked.size >= count) {
+        unlocked.set(id, e.at);
+        fresh.push(id);
+      }
+    progress.lastAt = e.at;
   }
-  return unlocked;
+  firstTryWin = new Set();
+  return fresh;
+}
+
+/** Replays everything, oldest first. Returns each unlocked achievement's unlock time. */
+export function evaluateAchievements(events: AchievementEvent[]): Map<string, string> {
+  const progress = newProgress();
+  stepAchievements(progress, events);
+  return progress.unlocked;
+}
+
+/** Progress as JSON (for achievement_progress.totals): the totals, with the set as a list. */
+export interface TotalsJson extends Omit<Totals, "challengeWeeks"> {
+  challengeWeeks: string[];
+}
+
+export function totalsToJson(t: Totals): TotalsJson {
+  return { ...t, challengeWeeks: Array.from(t.challengeWeeks) };
+}
+
+/** Progress from what was saved: the totals, the unlocks (id → when) and the newest event replayed. */
+export function progressFromJson(
+  totals: TotalsJson | null,
+  unlocked: Iterable<[string, string]>,
+  lastAt: string | null,
+): AchievementProgress {
+  const progress = newProgress();
+  if (totals) progress.totals = { ...progress.totals, ...totals, challengeWeeks: new Set(totals.challengeWeeks ?? []) };
+  progress.unlocked = new Map(unlocked);
+  progress.lastAt = lastAt;
+  return progress;
+}
+
+/**
+ * What the GM has unlocked: what the server saved from their whole history (achievement_unlocks,
+ * kept by the bot pass) plus what this browser works out from their latest games, which shows
+ * an unlock the moment a game ends. The earlier time wins where both have one.
+ */
+export function mergeUnlocks(saved: Map<string, string>, computed: Map<string, string>): Map<string, string> {
+  const merged = new Map(saved);
+  computed.forEach((at, id) => {
+    const had = merged.get(id);
+    if (!had || new Date(at).getTime() < new Date(had).getTime()) merged.set(id, at);
+  });
+  return merged;
 }
 
 /** Everything a set of unlocks lets a GM wear. */
@@ -4170,4 +4253,15 @@ export function unlockedRewards(unlocked: Map<string, string> | Set<string>) {
 export function premiumUnlock(slot: "color" | "ring" | "court" | "header", key: string): AchievementInfo | undefined {
   const hit = PREMIUM_UNLOCKS.find(([, r]) => r.kind === slot && r.id === key);
   return hit ? achievementById.get(hit[0]) : undefined;
+}
+
+/**
+ * The achievement a cosmetic purchase needs first ("court:usa" → the one that unlocks the Team USA
+ * court), or undefined when anyone can buy it. Upgrades ("court:usa@2") need the item itself instead.
+ */
+export function purchaseNeedsAchievement(item: string): AchievementInfo | undefined {
+  const [slot, key] = item.split(":");
+  if (!key || key.includes("@")) return undefined;
+  if (slot !== "color" && slot !== "ring" && slot !== "court" && slot !== "header") return undefined;
+  return premiumUnlock(slot, key);
 }

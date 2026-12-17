@@ -94,3 +94,30 @@ end;
 $$;
 revoke all on function public.update_daily_streak(uuid) from public, anon, authenticated;
 grant execute on function public.update_daily_streak(uuid) to service_role;
+
+-- Achievements, kept on the server (src/server/achievementsServer.ts, run by the bot pass): each GM's
+-- running totals and the newest event replayed, so a pass replays only what's new, and every unlock,
+-- permanently. Coins for each unlock are in coin_awards (source 'achievement', ref = the achievement id).
+create table if not exists public.achievement_progress (
+  user_id uuid primary key references public.profiles (id) on delete cascade,
+  totals jsonb not null,               -- src/domain/progression/achievements TotalsJson
+  last_at timestamptz,                 -- the newest event replayed
+  back_paid boolean not null default false, -- unlocks from before achievements paid coins have been paid for
+  updated_at timestamptz not null default now()
+);
+alter table public.achievement_progress enable row level security;
+revoke all on public.achievement_progress from anon, authenticated;
+
+create table if not exists public.achievement_unlocks (
+  user_id uuid not null references public.profiles (id) on delete cascade,
+  achievement_id text not null,
+  unlocked_at timestamptz not null,    -- when the event that unlocked it happened
+  recorded_at timestamptz not null default now(),
+  primary key (user_id, achievement_id)
+);
+alter table public.achievement_unlocks enable row level security;
+revoke all on public.achievement_unlocks from anon, authenticated;
+grant select on public.achievement_unlocks to authenticated;
+drop policy if exists "Players read own achievement unlocks" on public.achievement_unlocks;
+create policy "Players read own achievement unlocks" on public.achievement_unlocks
+  for select to authenticated using (user_id = (select auth.uid()));

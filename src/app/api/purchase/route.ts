@@ -5,6 +5,7 @@ import { buyItem, cosmeticCost, type BuyResult } from "@/server/shop";
 import { getPoolCost, isPoolTierUnlocked } from "@/domain/progression/poolUnlocks";
 import { MODE_UNLOCK_GAMES, modeItem, modeUnlock, playsWord } from "@/domain/progression/modeUnlocks";
 import { modeStatusFor } from "@/server/modeUnlocks";
+import { purchaseNeedsAchievement } from "@/domain/progression/achievements";
 
 // Every database read here is fresh: Next would otherwise keep a fetch whose URL repeats.
 export const fetchCache = "force-no-store";
@@ -46,6 +47,20 @@ export async function POST(request: Request) {
     } else if (body.kind === "cosmetic") {
       const cost = cosmeticCost(body.id);
       if (cost === null) throw new HttpError(400, "Unknown item.");
+      // A Premium item unlocked by an achievement: the server's record of the GM's unlocks decides
+      // (achievement_unlocks, kept by the bot pass from their whole history).
+      const needs = purchaseNeedsAchievement(body.id);
+      if (needs) {
+        const { data: earned, error } = await db
+          .from("achievement_unlocks")
+          .select("achievement_id")
+          .eq("user_id", user.id)
+          .eq("achievement_id", needs.id)
+          .maybeSingle();
+        if (error) throw new HttpError(500, "Couldn't check your achievements. Try again.");
+        if (!earned)
+          throw new HttpError(403, `Earn "${needs.name}" first. A new unlock takes up to 20 minutes to be confirmed.`);
+      }
       result = await buyItem(db, user.id, "purchased_cosmetics", body.id, cost);
     } else if (body.kind === "mode") {
       // A mode on sale: enough games in the one before it (src/domain/progression/modeUnlocks).

@@ -132,6 +132,8 @@ Server only (`src/server/rewards.ts`, `/api/games/rewards`, `/api/purchase`, cro
 |---|---|
 | `coin_awards` | Every coin award, once. PK (`user_id`, `source`, `ref`) stops the same award twice; the 10,000-a-day cap is summed by `day` |
 | `email_sends` | One email of each kind per player per Eastern day |
+| `achievement_progress` | Each GM's achievement running totals (`totals`, as `TotalsJson`) and the newest event replayed (`last_at`), so the bot pass replays only what's new; `back_paid` once unlocks from before achievements paid coins are paid for. Server only (`src/server/achievementsServer.ts`) |
+| `achievement_unlocks` | Every achievement a GM has unlocked, permanently, with when (`unlocked_at`, the unlocking event's time). Written by the bot pass; the GM reads their own (the achievements page, `/api/purchase` checks Premium unlocks) |
 
 ### 08 Franchise of the Month
 

@@ -10,7 +10,7 @@ import { COINS } from "@/domain/progression/coins";
 import { cosmeticPrice, tierOnePrice } from "@/domain/progression/lockerSlots";
 import { tierPrice } from "@/domain/progression/cosmeticTiers";
 import { errorOf, post, useLocalStack, type TestPlayer } from "../../helpers/localSupabase";
-import { playerWithProfile, profileOf, raceBefore, writeTo } from "../../helpers/economyApi";
+import { earnAchievements, playerWithProfile, profileOf, raceBefore, writeTo } from "../../helpers/economyApi";
 
 const { admin } = useLocalStack();
 // Imported after useLocalStack(): the route's admin client reads the local stack's settings on first use.
@@ -95,6 +95,7 @@ describe("buying a cosmetic", { concurrency: true }, () => {
     const [I, II] = COINS.PREMIUM_PRICES;
     const set = ["color:dynasty", "ring:dynasty", "header:set-dynasty", "court:set-dynasty"];
     const player = await playerWith(I + II + 7);
+    await earnAchievements(player.id, ["won-500"]); // the set's achievement (Win 500 series)
     assert.equal((await buy({ kind: "cosmetic", id: "ring:dynasty" }, player)).status, 200);
     assert.deepEqual(await wallet(player), { coins: II + 7, cosmetics: set });
     assert.equal((await buy({ kind: "cosmetic", id: "court:set-dynasty@2" }, player)).status, 200);
@@ -103,6 +104,7 @@ describe("buying a cosmetic", { concurrency: true }, () => {
 
   test("a player with one piece of a set (from before sets were sold whole) buying another gets the rest, once", async () => {
     const player = await playerWith(COINS.PREMIUM_PRICES[0], ["color:GOLD"]);
+    await earnAchievements(player.id, ["won-1000"]);
     assert.equal((await buy({ kind: "cosmetic", id: "header:set-gold" }, player)).status, 200);
     assert.deepEqual(await wallet(player), {
       coins: 0,
@@ -112,6 +114,7 @@ describe("buying a cosmetic", { concurrency: true }, () => {
 
   test("a court and a header are bought at their own prices", async () => {
     const player = await playerWith(tierOnePrice("court", "BOS")! + tierOnePrice("header", "aurora")!);
+    await earnAchievements(player.id, ["ch-weeks-26"]); // the Aurora banner's achievement
     assert.equal((await buy({ kind: "cosmetic", id: "court:BOS" }, player)).status, 200);
     assert.equal((await buy({ kind: "cosmetic", id: "header:aurora" }, player)).status, 200);
     assert.deepEqual(await wallet(player), { coins: 0, cosmetics: ["court:BOS", "header:aurora"] });
@@ -151,6 +154,16 @@ describe("buying a cosmetic", { concurrency: true }, () => {
     const player = await playerWith(tierOnePrice("jersey", "12-lakers-8")! + 5, ["jersey:12"]);
     assert.equal((await buy({ kind: "cosmetic", id: "jersey:12-lakers-8" }, player)).status, 200);
     assert.deepEqual(await wallet(player), { coins: 5, cosmetics: ["jersey:12", "jersey:12-lakers-8"] });
+  });
+
+  test("a Premium item whose achievement the server hasn't recorded is refused (403) and charges nothing", async () => {
+    // The browser may think it's earned (its own count of the latest games); the server's record decides.
+    const player = await playerWith(COINS.PREMIUM_PRICES[0], []);
+    await earnAchievements(player.id, ["won-1"]); // some other achievement
+    const err = await errorOf(await buy({ kind: "cosmetic", id: "court:usa" }, player));
+    assert.equal(err.status, 403);
+    assert.match(err.error, /^Earn "Well Rounded" first\./);
+    assert.deepEqual(await wallet(player), { coins: COINS.PREMIUM_PRICES[0], cosmetics: [] });
   });
 
   test("a jersey's tier II without the jersey is refused (409) and charges nothing", async () => {

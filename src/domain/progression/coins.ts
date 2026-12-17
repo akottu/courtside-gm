@@ -118,6 +118,11 @@ export const COINS = {
    *  first time a GM ever gets there it's worth twice what winning the league is. */
   FRANCHISE_CENTURY: 10000,
   FRANCHISE_CENTURY_FIRST: 100000,
+  /** An achievement, once, by its tier (src/content/achievementTiers.json; src/domain/progression/achievementTiers). */
+  ACHIEVEMENT_BRONZE: 25,
+  ACHIEVEMENT_SILVER: 100,
+  ACHIEVEMENT_GOLD: 500,
+  ACHIEVEMENT_PLATINUM: 2500,
 } as const;
 
 /** The ledger sources of board prizes (Daily Draft, Weekly Challenge, Mode of the Week, Franchise playoffs and its

@@ -5,6 +5,7 @@ import {
   achievementById,
   achievementsToShow,
   evaluateAchievements,
+  mergeUnlocks,
   unlockedRewards,
   type AchievementEvent,
   type AchievementInfo,
@@ -15,6 +16,7 @@ import { buildStyle, NAME_COLORS, parseStyle, RINGS, type ProfileStyle } from "@
 import { kitForId } from "@/domain/progression/practiceKits";
 import { COURTS, HEADERS } from "@/domain/progression/premiumCosmetics";
 import { loadUserGames } from "@/data/gameHistory";
+import { fetchCenturyEvents, fetchGroupEvents, fetchSavedUnlocks } from "@/data/achievementEvents";
 import type { GameRecord } from "@/domain/gameRecord";
 import { jerseyAvatarValue } from "@/domain/players/jerseyAvatar";
 import { supabase } from "@/data/supabase";
@@ -51,7 +53,8 @@ const seenKey = (uid: string) => `cgm-achievements-seen:${uid}`;
 /**
  * Every achievement event: the games (from this browser's copy plus any played
  * since, src/data/gameHistory, so a page load or a game just finished costs a
- * few rows, not the whole history again) and finishes in group games.
+ * few rows, not the whole history again), finishes in group games and Triple Digits.
+ * Only the latest games are kept here; what's older is in the saved unlocks.
  */
 async function loadEvents(uid: string): Promise<{ events: AchievementEvent[]; games: GameRecord[] } | null> {
   if (!supabase) return null;
@@ -59,44 +62,17 @@ async function loadEvents(uid: string): Promise<{ events: AchievementEvent[]; ga
   if (!fetched.ok) return null;
   const allGames = fetched.games;
   const events: AchievementEvent[] = allGames.map((game) => ({ kind: "game", at: game.played_at, game }));
-  const { data: mem } = await supabase
-    .from("group_members")
-    .select("match_id, place")
-    .eq("user_id", uid)
-    .not("place", "is", null);
-  const ids = (mem ?? []).map((m) => m.match_id as string);
-  if (ids.length) {
-    const { data: groups } = await supabase
-      .from("group_matches")
-      .select("id, results, last_move_at, seats:state->seats")
-      .in("id", ids)
-      .eq("status", "done");
-    for (const gm of groups ?? []) {
-      const seats = (gm.seats ?? []) as { userId: string }[];
-      const seat = seats.findIndex((s) => s.userId === uid);
-      const seeds = ((gm.results as { seeds?: number[] } | null)?.seeds ?? []) as number[];
-      const place = (mem ?? []).find((m) => m.match_id === gm.id)?.place as number;
-      if (seat < 0 || !place) continue;
-      events.push({
-        kind: "group",
-        at: gm.last_move_at as string,
-        id: gm.id as string,
-        size: seats.length,
-        place,
-        seed: seeds.indexOf(seat) + 1,
-      });
-    }
-  }
-  // Franchise months in which the team reached 100 power (Triple Digits). None before its schema change.
-  const { data: centuries } = await supabase
-    .from("franchise_teams")
-    .select("month, century_at")
-    .eq("user_id", uid)
-    .not("century_at", "is", null);
-  for (const c of centuries ?? [])
-    events.push({ kind: "century", at: c.century_at as string, month: c.month as string });
+  const [groups, centuries] = await Promise.all([
+    fetchGroupEvents(supabase, uid, null),
+    fetchCenturyEvents(supabase, uid, null),
+  ]);
+  if (groups.ok) events.push(...groups.value);
+  if (centuries.ok) events.push(...centuries.value);
   return { events, games: allGames };
 }
+
+/** Saved unlocks older than this that the browser hadn't worked out itself are added quietly, without a toast. */
+const QUIET_AFTER_MS = 2 * 24 * 60 * 60 * 1000;
 
 export function AchievementsProvider({ children }: { children: ReactNode }) {
   const { user, avatarUrl, setAvatar } = useAuth();
@@ -110,9 +86,14 @@ export function AchievementsProvider({ children }: { children: ReactNode }) {
     if (!uid || loading.current) return;
     loading.current = true;
     try {
-      const loaded = await loadEvents(uid);
+      const [loaded, saved] = await Promise.all([
+        loadEvents(uid),
+        supabase ? fetchSavedUnlocks(supabase, uid) : Promise.resolve(null),
+      ]);
       if (!loaded) return;
-      const next = evaluateAchievements(loaded.events);
+      const computed = evaluateAchievements(loaded.events);
+      const savedUnlocks = saved?.ok ? saved.value : new Map<string, string>();
+      const next = mergeUnlocks(savedUnlocks, computed);
       setUnlocked(next);
       // Toast only what this device hasn't shown yet. The very first time,
       // everything already earned is summed up in one toast instead.
@@ -123,6 +104,14 @@ export function AchievementsProvider({ children }: { children: ReactNode }) {
         seen = Array.isArray(parsed) ? parsed.filter((id): id is string => typeof id === "string") : null;
       } catch {
         seen = null;
+      }
+      // Old unlocks the server found in games this browser doesn't look at (past the latest few
+      // hundred) join quietly instead of as a pile of toasts.
+      if (seen !== null) {
+        const quiet = Array.from(savedUnlocks.entries())
+          .filter(([id, at]) => !computed.has(id) && Date.now() - new Date(at).getTime() > QUIET_AFTER_MS)
+          .map(([id]) => id);
+        seen = [...seen, ...quiet];
       }
       const { fresh, summary: earned, shown } = achievementsToShow(seen, Array.from(next.keys()));
       if (earned !== null) setSummary(earned);
