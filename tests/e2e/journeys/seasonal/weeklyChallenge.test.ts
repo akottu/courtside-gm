@@ -44,10 +44,15 @@ test("a player plays this week's challenge from the home page: saved with the we
 
   await jp.page.goto(appUrl("/"));
   const card = weeklyCard(jp);
-  await card
-    .getByText(new RegExp(`You’re \\d+(st|nd|rd|th) · best ${played.won ? "win" : "loss"} ${result}`))
-    .waitFor();
+  await card.getByText(/Ranked \d+(st|nd|rd|th)/).waitFor();
   await card.getByRole("link", { name: "Try again" }).waitFor();
+  // The standings show the result from this player's side ("W 4-1", "L 2-4"; saved winner-first).
+  const [hi, lo] = result.split("-");
+  await card.getByRole("button", { name: /Standings/ }).click();
+  await card
+    .getByText(played.won ? `W ${hi}-${lo}` : `L ${lo}-${hi}`, { exact: true })
+    .first()
+    .waitFor();
   assertNoPageErrors(jp, "Weekly challenge");
   await jp.context.close();
 });

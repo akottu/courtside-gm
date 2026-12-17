@@ -45,15 +45,17 @@ test("a player plays today's Daily Draft from the home page: saved as today's da
   const card = dailyCard(jp);
   // Since the new board rules every game is on the board (wins first); before them, only wins were.
   if (played.won || dailyRanksLosses(today.date)) {
-    // On the board: "You're <place> · team <score>" (the final team score, chemistry in, as the results
-    // screen shows it), and the button offers another go.
+    // On the board: "Ranked <place>", the button offers another go, and the standings show the final team
+    // score (chemistry in, as the results screen shows it).
     const score = Number(game.user_final_rating ?? game.user_avg_rating).toFixed(1);
-    await card.getByText(new RegExp(`You’re \\d+(st|nd|rd|th) · team ${score}`)).waitFor();
+    await card.getByText(/Ranked \d+(st|nd|rd|th)/).waitFor();
     await card.getByRole("link", { name: "Try again" }).waitFor();
+    await card.getByRole("button", { name: /Standings/ }).click();
+    await card.getByText(score, { exact: true }).first().waitFor();
   } else {
     // Under the old rules only wins counted on the daily board.
     await card.getByRole("link", { name: "Play today’s draft" }).waitFor();
-    assert.doesNotMatch(await textOf(jp, "main"), /You’re \d+(st|nd|rd|th) · team/);
+    assert.doesNotMatch(await card.innerText(), /Ranked \d+(st|nd|rd|th)/);
   }
   assertNoPageErrors(jp, "Daily Draft");
   await jp.context.close();
@@ -67,7 +69,9 @@ test("a player already on today's board is offered Try again, which starts a fre
   await savedGameOf(id, { category: today.themeId, user_avg_rating: 70, user_final_rating: 71.5 });
   await jp.page.reload();
   const card = dailyCard(jp);
-  await card.getByText(/You’re \d+(st|nd|rd|th) · team 71\.5/).waitFor();
+  await card.getByText(/Ranked \d+(st|nd|rd|th)/).waitFor();
+  await card.getByRole("button", { name: /Standings/ }).click();
+  await card.getByText("71.5", { exact: true }).first().waitFor();
   await card.getByRole("link", { name: "Try again" }).click();
 
   await jp.page.waitForURL((u) => u.pathname === "/draft" && u.searchParams.get("daily") === today.date);
