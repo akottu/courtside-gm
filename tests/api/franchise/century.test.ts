@@ -14,8 +14,8 @@ import { after, before, describe, mock, test } from "node:test";
 import assert from "node:assert/strict";
 import { franchisePlayers } from "@/domain/modes/franchise";
 import { COINS } from "@/domain/progression/coins";
-import { newSignedInPlayer, post, useLocalStack, type TestPlayer } from "../../helpers/localSupabase";
-import { FRANCHISE_STARS, awardsOf, insertAward, insertTeam, profileOf } from "../../helpers/economyApi";
+import { newSignedInPlayer, post, uniqueTag, useLocalStack, type TestPlayer } from "../../helpers/localSupabase";
+import { FRANCHISE_STARS, awardsOf, insertAward, insertTeam } from "../../helpers/economyApi";
 
 const { admin } = useLocalStack();
 let POST: (request: Request) => Promise<Response>;
@@ -74,6 +74,10 @@ describe("Triple Digits", { concurrency: true }, () => {
   test("a team at 100+ joins once: marked, paid, celebrated, and the rest of the league is told", async () => {
     const gm = await newSignedInPlayer();
     const rival = await newSignedInPlayer();
+    // A name of its own: the other test's GM also hits 100 in this month's league and tells the rival too.
+    const name = `GM ${uniqueTag()}`;
+    const { error } = await admin.from("profiles").update({ display_name: name }).eq("id", gm.id);
+    if (error) throw new Error(error.message);
     await insertTeam(MONTH, gm.id, { joined_day: 0, roster: STACKED });
     await insertTeam(MONTH, rival.id, { joined_day: 0 });
 
@@ -91,7 +95,6 @@ describe("Triple Digits", { concurrency: true }, () => {
       json.league.find((t: { userId: string }) => t.userId === gm.id)?.century,
       "the league shows the team in the club",
     );
-    const name = (await profileOf<{ display_name: string }>(gm.id, "display_name")).display_name;
     const news = await leagueNews(rival.id, `${name} hit triple digits`);
     assert.equal(news.length, 1);
     assert.equal(news[0].link, "/franchise");
