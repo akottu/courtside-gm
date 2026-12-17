@@ -1,6 +1,6 @@
 # src/content/: static content
 
-Data the game ships with: `players.json` (every player), `pools/*.json` (the themed pools), `pool-order.json`, `devNotes.ts` (the weekly notes page), `site.ts` (site name, URL, contact).
+Data the game ships with: `players.json` (every player), `achievementTiers.json` (each achievement's reward tier), `pools/*.json` (the themed pools), `pool-order.json`, `devNotes.ts` (the weekly notes page), `site.ts` (site name, URL, contact).
 
 **May import:** `domain/` types only.
 

@@ -14,6 +14,7 @@ import { openModeFor } from "@/domain/progression/modeUnlocks";
 import { botShop } from "./botWardrobe";
 import { fetchUserGames } from "@/data/gameRecords";
 import { payRatingHour } from "./ratingPay";
+import { recordAchievements } from "./achievementsServer";
 import { backpayBots } from "./botBackpay";
 import { rateOldGames, rateOldGauntletRounds } from "./cpuRating";
 import { payDailyDraft, payFeaturedGm, payWeeklyChallenge } from "./leaderboardPayouts";
@@ -55,6 +56,8 @@ const GROUP_MODES: GroupMode[] = ["sealed-list", "read-the-room", "tag-team", "g
 
 /** The one-time back pay gets this much of a pass; what's left continues next pass. */
 const BACKPAY_BUDGET_MS = 25_000;
+/** Achievements (replays, unlocks, coins) get this much of a pass; what's left continues next pass. */
+const ACHIEVEMENTS_BUDGET_MS = 15_000;
 /** A pass stops starting games after this long, to finish inside the route's minute. */
 const PASS_BUDGET_MS = 40_000;
 
@@ -109,6 +112,14 @@ export async function runBotTick(
     if (paid) log.push(paid);
     return null;
   });
+
+  // 0a. Achievements: replay what's new for each GM, save unlocks, pay their coins. GitHub Actions
+  //     passes only: replays read whole histories, which is never Vercel's work.
+  if (opts.schedule)
+    await step("achievements", async () => {
+      log.push(...(await recordAchievements(db, Date.now() + ACHIEVEMENTS_BUDGET_MS, now)));
+      return null;
+    });
 
   // 0b. Once: pay the AI GMs for what they did before they were paid like people.
   if (opts.schedule)

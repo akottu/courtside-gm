@@ -25,6 +25,17 @@ export async function playerWithProfile(profile: Record<string, unknown>): Promi
   return player;
 }
 
+/** Starting state: the server has recorded these achievements as the player's (achievement_unlocks). */
+export async function earnAchievements(userId: string, ids: string[]): Promise<void> {
+  const at = new Date().toISOString();
+  check(
+    await db()
+      .from("achievement_unlocks")
+      .insert(ids.map((id) => ({ user_id: userId, achievement_id: id, unlocked_at: at }))),
+    "achievement_unlocks",
+  );
+}
+
 /** Ending state: these columns of the player's profile, as stored. */
 export async function profileOf<T = Record<string, unknown>>(id: string, columns: string): Promise<T> {
   return check(await db().from("profiles").select(columns).eq("id", id).single(), "profile") as T;
