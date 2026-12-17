@@ -295,11 +295,11 @@ export function franchiseLineupSeats(
   const players = lines.map((l) => playerOf(l.player_id, l.season)).filter((p): p is Player => p !== null);
   const seated = seatGm(players);
   // As the team's score counts them: the coach is one more teammate of his team's players, and lifts the
-  // players his style reaches.
+  // players his style reaches (by his rating plus his own chemistry with them).
   const coach = coachById(team.coach?.id);
   const chem = chemistryBonuses(seated, undefined, coach?.team);
   const lifted = new Set(coach ? liftedSeats(coach.style, seated) : []);
-  const lift: Adjustment[] = coach ? [{ label: COACH, amount: coachView(coach).boost }] : [];
+  const lift: Adjustment[] = coach ? [{ label: COACH, amount: coachView(coach, undefined, players).boost }] : [];
   return seated.flatMap((e, i) =>
     e
       ? [

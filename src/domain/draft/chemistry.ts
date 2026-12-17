@@ -85,6 +85,16 @@ export function chemistryBonuses(roster: Roster, category?: string, coachTeam?: 
   return teamBonuses;
 }
 
+/**
+ * A Franchise head coach's own chemistry: like a player, +N when he and the players from his team make a group of N
+ * (with two of his team's players, +3); nothing with none of them. It raises the rating his lift is worked from
+ * (coachSeats).
+ */
+export function coachChemistry(players: readonly Pick<Player, "teams">[], coachTeam?: string): number {
+  if (!coachTeam) return 0;
+  return bonusForCount(players.filter((p) => p.teams[0] === coachTeam).length + 1);
+}
+
 /** Total chemistry-adjusted team strength (average effective rating + chemistry). */
 export function chemistryBoost(roster: Roster, category?: string, coachTeam?: string): number {
   const bonuses = chemistryBonuses(roster, category, coachTeam);

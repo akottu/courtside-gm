@@ -307,7 +307,7 @@ export async function myFranchise(db: SupabaseClient, team: TeamRow) {
     spent: team.spent,
     money: franchiseMoney(team.joined_day, shown, team.spent),
     score: franchiseScore(players, franchiseMoney(team.joined_day, shown, team.spent), team.month, coach),
-    coach: coach ? coachView(coach, team.coach?.paid) : null,
+    coach: coach ? coachView(coach, team.coach?.paid, players) : null,
     roster: team.roster
       .map((l) => {
         const p = franchisePlayer(l.player_id, l.season);
@@ -431,10 +431,10 @@ async function hireCoach(db: SupabaseClient, userId: string, team: TeamRow, l: L
   await tidyBoard(db, month, now.getTime());
   return {
     player: null,
-    coach: coachView(coach, price),
+    coach: coachView(coach, price, rosterPlayers(team)),
     price,
     cut: null,
-    replaced: current ? coachView(current, team.coach?.paid) : null,
+    replaced: current ? coachView(current, team.coach?.paid, rosterPlayers(team)) : null,
     before: plan.before,
     after: plan.after,
   };
@@ -476,7 +476,7 @@ export async function league(db: SupabaseClient, month: string) {
         score: franchiseScore(players, money, month, coach),
         spent: t.spent,
         money,
-        coach: coach ? coachView(coach, t.coach?.paid) : null,
+        coach: coach ? coachView(coach, t.coach?.paid, players) : null,
         roster: t.roster
           .map((l) => {
             const p = franchisePlayer(l.player_id, l.season);

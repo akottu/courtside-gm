@@ -9,7 +9,8 @@
  * The coaches are in src/content/coaches.ts.
  */
 import { COACHES } from "@/content/coaches";
-import type { RosterEntry } from "@/domain/types";
+import { coachChemistry } from "@/domain/draft/chemistry";
+import type { Player, RosterEntry } from "@/domain/types";
 import { designateStars } from "./fullGm";
 
 export type CoachStyle = "pace" | "triangle" | "defense" | "development" | "star" | "motion";
@@ -75,10 +76,21 @@ export function liftedSeats(style: CoachStyle, seated: (RosterEntry | null)[]): 
   }
 }
 
+/**
+ * Rating points a coach adds to each player his style reaches on this roster: his boost, worked from his rating plus
+ * his own chemistry with the players from his team (coachChemistry), times his style's share.
+ */
+export function coachLift(coach: Coach, players: readonly Pick<Player, "teams">[]): number {
+  return coachBoost(coach.rating + coachChemistry(players, coach.team)) * COACH_STYLES[coach.style].share;
+}
+
 /** A seated roster with the coach's lift on the players his style reaches (unchanged with no coach). */
 export function coachSeats(seated: (RosterEntry | null)[], coach: Coach | null): (RosterEntry | null)[] {
   if (!coach) return seated;
-  const lift = coachBoost(coach.rating) * COACH_STYLES[coach.style].share;
+  const lift = coachLift(
+    coach,
+    seated.flatMap((e) => (e ? [e.player] : [])),
+  );
   const seats = new Set(liftedSeats(coach.style, seated));
   return seated.map((e, i) =>
     e && seats.has(i) ? { ...e, player: { ...e.player, rating: Math.round((e.player.rating + lift) * 10) / 10 } } : e,
@@ -111,14 +123,17 @@ export interface FranchiseCoachView {
   styleLabel: string;
   /** "your starting wings". */
   lifts: string;
-  /** Rating points each lifted player gets. */
+  /** Rating points each lifted player gets (with his chemistry, on his team's roster). */
   boost: number;
+  /** His own chemistry with the players from his team on the roster (0 with none, or no roster given). */
+  chemistry: number;
   team: string;
   /** What the team paid for him. */
   paid?: number;
 }
 
-export function coachView(c: Coach, paid?: number): FranchiseCoachView {
+/** A coach as shown; `players`: his team's roster, for his chemistry and the lift it makes (none: on the board). */
+export function coachView(c: Coach, paid?: number, players: readonly Pick<Player, "teams">[] = []): FranchiseCoachView {
   return {
     id: c.id,
     name: c.name,
@@ -126,7 +141,8 @@ export function coachView(c: Coach, paid?: number): FranchiseCoachView {
     style: c.style,
     styleLabel: COACH_STYLES[c.style].label,
     lifts: COACH_STYLES[c.style].lifts,
-    boost: Math.round(coachBoost(c.rating) * COACH_STYLES[c.style].share * 10) / 10,
+    boost: Math.round(coachLift(c, players) * 10) / 10,
+    chemistry: coachChemistry(players, c.team),
     team: c.team,
     ...(paid !== undefined ? { paid } : {}),
   };

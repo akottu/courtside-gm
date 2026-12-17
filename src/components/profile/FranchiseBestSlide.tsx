@@ -52,7 +52,7 @@ export default function FranchiseBestSlide({
       ) : !ready ? (
         <div className="aspect-[50/47] animate-pulse rounded-2xl bg-neutral-900/60" aria-label="Loading the team" />
       ) : (
-        <LineupCourt court={court} seats={seats} coach={coach ? coachView(coach, team.coach?.paid) : null} />
+        <LineupCourt court={court} seats={seats} coach={coach ? coachView(coach, team.coach?.paid, players) : null} />
       )}
     </div>
   );

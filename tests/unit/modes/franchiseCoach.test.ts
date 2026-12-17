@@ -8,6 +8,7 @@ import {
   allCoaches,
   coachBoost,
   coachById,
+  coachLift,
   coachOpeningPrice,
   coachSeats,
   coachView,
@@ -17,6 +18,7 @@ import {
   type Coach,
 } from "@/domain/modes/franchiseCoach";
 import { seatGm } from "@/domain/modes/fullGm";
+import { coachChemistry } from "@/domain/draft/chemistry";
 import { getPool } from "@/domain/players/pools";
 import { DEFAULT_POOL, type Player } from "@/domain/types";
 
@@ -73,6 +75,21 @@ test("a coach from one of the players' teams also adds chemistry: the roster sco
     rosterScore(PLAYERS, "2026-12", theirs) > rosterScore(PLAYERS, "2026-12", elsewhere),
     `${rosterScore(PLAYERS, "2026-12", theirs)} vs ${rosterScore(PLAYERS, "2026-12", elsewhere)}`,
   );
+});
+
+test("a coach has chemistry like a player: with two of his team's players he's +3, and lifts as if rated 3 higher", () => {
+  const pistons = { teams: ["Pistons"] };
+  const larry = { ...coach("defense", 85), team: "Pistons" };
+  const roster = [pistons, pistons, { teams: ["Lakers"] }];
+  assert.equal(coachChemistry(roster, "Pistons"), 3);
+  assert.equal(coachLift(larry, roster), coachBoost(88));
+  const v = coachView(larry, 7, roster);
+  assert.deepEqual([v.chemistry, v.boost], [3, coachBoost(88)]);
+  // On the seated roster: his bigs get the bigger lift.
+  const ours = { ...larry, team: "Test Team" };
+  const seated = seatGm(PLAYERS.map((p, i) => (i < 2 ? { ...p, teams: ["Test Team"] } : p)));
+  const lifted = coachSeats(seated, ours);
+  assert.equal(lifted[3]!.player.rating, Math.round((seated[3]!.player.rating + coachBoost(88)) * 10) / 10);
 });
 
 test("hiring a better coach is a plan; hiring the same one, or a worse one, isn't", () => {
@@ -146,6 +163,16 @@ test("each style's lift fits one short line: no 'your' on the side lifts, and no
 
 test("an unknown style has no short lift", () => {
   assert.equal(liftsShort("zone"), "");
+});
+
+test("a coach with none of his team's players has no chemistry; one of them makes a pair (+2)", () => {
+  assert.equal(coachChemistry([{ teams: ["Lakers"] }], "Pistons"), 0);
+  assert.equal(coachChemistry([{ teams: ["Pistons"] }], "Pistons"), 2);
+  assert.equal(coachView(coach("pace", 85)).chemistry, 0, "on the board, with no roster: none");
+});
+
+test("a coach with no team has no chemistry", () => {
+  assert.equal(coachChemistry([{ teams: ["Pistons"] }], undefined), 0);
 });
 
 test("no coach changes nothing", () => {

@@ -16,7 +16,7 @@ const signed = (n: number) => `${n >= 0 ? "+" : "−"}${Math.abs(n).toFixed(1)}`
  * The bottom of a Franchise board card, the same height on every card: one
  * short line (a coach's boost, or who a player would replace; empty
  * otherwise), then what claiming him does to your power in three columns:
- * talent added, facilities lost, and the net. `plan` null: nothing to show
+ * what it adds to your lineup, facilities lost, and the net. `plan` null: nothing to show
  * (signed out, wouldn't help, can't afford), shown as dashes.
  */
 export default function LotStats({
@@ -31,7 +31,7 @@ export default function LotStats({
     <div className="flex flex-col gap-1.5">
       <p className="h-4 truncate text-2xs leading-4 text-neutral-300">{line}</p>
       <div className="flex justify-between gap-1.5">
-        <Stat label="Talent" value={plan ? signed(plan.talent) : "–"} className="text-emerald-400" />
+        <Stat label="Lineup" value={plan ? signed(plan.talent) : "–"} className="text-emerald-400" />
         <Stat
           label="Facilities"
           value={plan ? (plan.facilities > 0 ? `−${plan.facilities}` : "0") : "–"}

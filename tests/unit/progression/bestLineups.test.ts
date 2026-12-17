@@ -196,7 +196,10 @@ test("a Franchise team's seats count its coach: one more teammate of his team's 
   assert.equal(mine(seats).chem, 2);
   const lifted = seats.filter((s) => s.extra?.length);
   assert.ok(lifted.length > 0, "his style lifts some seat");
-  for (const s of lifted) assert.deepEqual(s.extra, [{ label: COACH, amount: coachView(coach).boost }]);
+  // His lift counts his own chemistry with that player (+2): more than his lift alone.
+  const lift = coachView(coach, undefined, his).boost;
+  assert.ok(lift > coachView(coach).boost);
+  for (const s of lifted) assert.deepEqual(s.extra, [{ label: COACH, amount: lift }]);
   assert.ok(without.every((s) => !s.extra));
 });
 

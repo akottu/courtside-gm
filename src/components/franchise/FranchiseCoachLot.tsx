@@ -4,7 +4,7 @@ import { FRANCHISE_PINK } from "@/components/franchise/franchiseColors";
 import CoachBadge from "./CoachBadge";
 import LotStats from "./LotStats";
 import { hoursBeforeItCanLeave, leaveInLabel, lotPrice, planCoach } from "@/domain/modes/franchise";
-import { coachById, liftsShort, type FranchiseCoachView } from "@/domain/modes/franchiseCoach";
+import { coachById, coachView, liftsShort, type FranchiseCoachView } from "@/domain/modes/franchiseCoach";
 import { facilityFor } from "@/domain/modes/fullGm";
 import type { Player } from "@/domain/types";
 
@@ -40,6 +40,8 @@ export default function FranchiseCoachLot({
   const short = me ? price > me.money : false;
   const facilityLoss = me ? facilityFor(me.money).bonus - facilityFor(Math.max(0, me.money - price)).bonus : 0;
   const rating = tierText(c.rating);
+  // His lift on your team: with his chemistry with your players from his team.
+  const mine = hiring && me ? coachView(hiring, undefined, myPlayers) : c;
   let action = "Hire";
   if (!signedIn) action = "Sign in to hire";
   else if (me && !plan) action = me.coach?.id === c.id ? "Your coach" : "Wouldn't help";
@@ -78,9 +80,10 @@ export default function FranchiseCoachLot({
         line={
           <>
             <span className="font-mono font-bold" style={{ color: FRANCHISE_PINK }}>
-              +{c.boost}
+              +{mine.boost}
             </span>{" "}
             to {liftsShort(c.style) || c.lifts}
+            {mine.chemistry > 0 && <> · +{mine.chemistry} chemistry</>}
           </>
         }
         plan={plan ? { talent: plan.after - plan.before, facilities: facilityLoss } : null}
