@@ -1,5 +1,6 @@
 "use client";
 
+import RankLine from "./RankLine";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Coins from "@/components/ui/Coins";
@@ -17,12 +18,6 @@ import { MODE_WEEK_PRIZES } from "@/domain/progression/coins";
 import { timeLeft } from "@/domain/progression/weeklyChallenge";
 import ModeWeekStandings from "./ModeWeekStandings";
 import UnrankedRow from "./UnrankedRow";
-
-const ordinal = (n: number) => {
-  const s = ["th", "st", "nd", "rd"];
-  const v = n % 100;
-  return n + (s[(v - 20) % 10] || s[v] || s[0]);
-};
 
 const btnMode =
   "inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-[14px] bg-red-400 px-5 text-[15px] font-extrabold text-red-950 transition hover:bg-red-300 active:scale-[0.98]";
@@ -92,14 +87,14 @@ export default function ModeOfTheWeekCard({ expanded, onToggle }: { expanded: bo
         </span>
       </div>
       {me ? (
-        <p className="text-[15px] text-neutral-200">
-          {past ? "Finished" : "Ranked"} <span className="font-bold text-red-300">{ordinal(myRank)}</span>
-          {myRank <= MODE_WEEK_PRIZES.length && (
-            <span className="ml-1.5">
-              &middot; {past ? "won" : "on track for"} <Coins amount={MODE_WEEK_PRIZES[myRank - 1]} />
-            </span>
-          )}
-        </p>
+        <RankLine
+          past={past}
+          rank={myRank}
+          rankClass="text-red-300"
+          seriesResult={me.series_result}
+          won={me.user_won}
+          power={me.team_rating}
+        />
       ) : !past && mine === "started" ? (
         <p className="text-[15px] text-neutral-300">
           You started today&rsquo;s ranked try but didn&rsquo;t finish it. Replays are practice until tomorrow.

@@ -1,5 +1,6 @@
 "use client";
 
+import RankLine from "./RankLine";
 import { ThemeMark } from "@/components/ui/TeamBadge";
 import RowHeader from "@/components/ui/RowHeader";
 import GmLabel from "@/components/ui/GmLabel";
@@ -24,12 +25,6 @@ import { readCached, useIsoLayoutEffect, writeCached } from "@/hooks/useCachedSt
 import { loadDailyBoard, type DailyEntry } from "@/data/homeLoaders";
 import { useHomeNow, useHomeSeed } from "@/components/home/HomeSeed";
 import UnrankedRow from "./UnrankedRow";
-
-function ordinal(n: number): string {
-  const s = ["th", "st", "nd", "rd"];
-  const v = n % 100;
-  return n + (s[(v - 20) % 10] || s[v] || s[0]);
-}
 
 type LeaderboardEntry = DailyEntry;
 
@@ -189,14 +184,14 @@ export default function DailyThemeCard({
         </span>
       </div>
       {mine ? (
-        <p className="text-[15px] text-neutral-200">
-          {past ? "Finished" : "Ranked"} <span className="font-bold text-emerald-300">{ordinal(myRank)}</span>
-          {myRank <= PAID && (
-            <span className="ml-1.5">
-              &middot; {past ? "won" : "on track for"} <Coins amount={REWARDS[myRank - 1]} />
-            </span>
-          )}
-        </p>
+        <RankLine
+          past={past}
+          rank={myRank}
+          rankClass="text-emerald-300"
+          seriesResult={mine.seriesResult}
+          won={mine.userWon}
+          power={mine.avgRating}
+        />
       ) : past && user && ranked ? (
         <p className="text-[15px] text-neutral-300">
           {boardNewRules ? "You didn\u2019t play yesterday\u2019s draft." : "You didn\u2019t win a draft yesterday."}

@@ -1,11 +1,6 @@
 "use client";
 
-function ordinal(n: number): string {
-  const s = ["th", "st", "nd", "rd"];
-  const v = n % 100;
-  return n + (s[(v - 20) % 10] || s[v] || s[0]);
-}
-
+import RankLine from "./RankLine";
 import { refreshOnReturn } from "@/hooks/pollWhileVisible";
 import { PoolLabel } from "@/components/ui/TeamBadge";
 import { EVENT_ICONS } from "@/components/home/eventSymbols";
@@ -166,14 +161,14 @@ export default function WeeklyChallenge({
         </span>
       </div>
       {mine ? (
-        <p className="text-[15px] text-neutral-200">
-          {past ? "Finished" : "Ranked"} <span className="font-bold text-sky-300">{ordinal(myRank)}</span>
-          {myRank <= REWARDS.length && (
-            <span className="ml-1.5">
-              &middot; {past ? "won" : "on track for"} <Coins amount={REWARDS[myRank - 1]} />
-            </span>
-          )}
-        </p>
+        <RankLine
+          past={past}
+          rank={myRank}
+          rankClass="text-sky-300"
+          seriesResult={mine.series_result}
+          won={mine.user_won}
+          power={Number(mine.team_rating)}
+        />
       ) : past && user && rows ? (
         <p className="text-[15px] text-neutral-300">You didn&rsquo;t play last week&rsquo;s challenge.</p>
       ) : (
