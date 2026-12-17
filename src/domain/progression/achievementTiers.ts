@@ -43,10 +43,10 @@ export const ACHIEVEMENT_PAY_SOURCE = "achievement";
 export const ACHIEVEMENT_PAY_FROM = "2026-12-17T20:00:00.000Z";
 
 /**
- * Back pay for unlocks from before ACHIEVEMENT_PAY_FROM: off until the owner decides; then
- * each GM is paid once, up to `cap` coins (null: in full).
+ * Back pay for unlocks from before ACHIEVEMENT_PAY_FROM: each GM is paid once, up to `cap`
+ * coins (null: in full). In full, as the owner decided (December 17, 2026).
  */
-export const ACHIEVEMENT_BACK_PAY: { enabled: boolean; cap: number | null } = { enabled: false, cap: null };
+export const ACHIEVEMENT_BACK_PAY: { enabled: boolean; cap: number | null } = { enabled: true, cap: null };
 
 /**
  * What to pay for a GM's unlocks (ids in the order they unlocked), at most `cap` coins in
