@@ -14,7 +14,15 @@
 import { after, before, describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { mock } from "node:test";
-import { LOT_LIFE_HOURS, START_MONEY, LATE_MONEY, franchisePlayers, lotPrice } from "@/domain/modes/franchise";
+import {
+  LOT_LIFE_HOURS,
+  START_MONEY,
+  LATE_MONEY,
+  franchisePlayer,
+  franchisePlayers,
+  lotPrice,
+  planClaim,
+} from "@/domain/modes/franchise";
 import { GM_ROSTER_SIZE } from "@/domain/modes/fullGm";
 import { errorOf, newSignedInPlayer, post, useLocalStack, type TestPlayer } from "../../helpers/localSupabase";
 import {
@@ -101,6 +109,35 @@ describe("claiming a player off the board", { concurrency: true }, () => {
     assert.equal((await claim({ action: "claim", lotId, price: 1, userId: "someone" }, gm)).status, 200);
     assert.equal((await lotOf(lotId)).price_paid, price);
     assert.deepEqual(asTeam(await teamOf(MONTH, gm.id)), { roster: [[STAR.id, price]], spent: price, version: 1 });
+  });
+
+  test("a player who wouldn't help can still be bought: paid, off the board for everyone, and the roster is the same", async () => {
+    const gm = await newSignedInPlayer();
+    // The 13 best, with their seasons (as claims store them), and a weak player they don't want.
+    const best = [...franchisePlayers()].sort((a, b) => b.rating - a.rating).slice(0, GM_ROSTER_SIZE);
+    const roster = best.map((p) => ({ player_id: p.id, season: p.season, paid: 1, at: AT.toISOString() }));
+    await insertTeam(MONTH, gm.id, { joined_day: DAY, roster, spent: GM_ROSTER_SIZE });
+    const weak = franchisePlayers().find((p) => {
+      const listed = franchisePlayer(p.id, null);
+      return p.rating < 60 && listed && !planClaim(best, listed, MONTH);
+    })!;
+    const lotId = await lot({ playerId: weak.id, startPrice: 4 });
+
+    const res = await claim({ action: "claim", lotId }, gm);
+    assert.equal(res.status, 200);
+    const json = await res.json();
+    assert.equal(json.claimed.cycled, true);
+    assert.equal(json.claimed.player.id, weak.id);
+    assert.equal(json.claimed.price, 4);
+    assert.ok(!json.board.some((l: { id: string }) => l.id === lotId), "he's off the board");
+    assert.deepEqual(await lotOf(lotId), { claimed_by: gm.id, price_paid: 4, dropped_at: null });
+    const team = await teamOf(MONTH, gm.id);
+    assert.deepEqual(
+      team!.roster.map((l) => l.player_id),
+      best.map((p) => p.id),
+      "the roster is the same",
+    );
+    assert.equal(team!.spent, GM_ROSTER_SIZE + 4);
   });
 
   test("on a full roster, a better player replaces the one he makes least needed", async () => {
@@ -192,7 +229,7 @@ describe("claiming a player off the board", { concurrency: true }, () => {
     assert.deepEqual(asTeam(await teamOf(MONTH, gm.id)), { roster: [], spent: 0, version: 0 });
   });
 
-  test("a player who wouldn't make the team better (he's already on it) is refused (400) and stays on the board", async () => {
+  test("a player already on the team is refused (400) and stays on the board", async () => {
     const gm = await newSignedInPlayer();
     await insertTeam(MONTH, gm.id, {
       joined_day: DAY,
@@ -202,7 +239,7 @@ describe("claiming a player off the board", { concurrency: true }, () => {
     const lotId = await lot({ startPrice: 10 });
     assert.deepEqual(await errorOf(await claim({ action: "claim", lotId }, gm)), {
       status: 400,
-      error: "He wouldn't make your team any better.",
+      error: "He's already on your team.",
     });
     assert.equal((await lotOf(lotId)).claimed_by, null);
     assert.deepEqual(asTeam(await teamOf(MONTH, gm.id)), { roster: [[STAR.id, 5]], spent: 5, version: 0 });

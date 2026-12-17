@@ -1,6 +1,6 @@
 import { card } from "@/components/ui";
 import { tierText } from "@/components/ui/tierStyle";
-import { FRANCHISE_PINK } from "@/components/franchise/franchiseColors";
+import { CYCLE_HINT, FRANCHISE_PINK, lotButton } from "@/components/franchise/franchiseColors";
 import CoachBadge from "./CoachBadge";
 import LotStats from "./LotStats";
 import { hoursBeforeItCanLeave, leaveInLabel, lotPrice, planCoach } from "@/domain/modes/franchise";
@@ -11,7 +11,8 @@ import type { Player } from "@/domain/types";
 /**
  * A head coach on the Franchise board: his style and what it lifts, his
  * price, what hiring him does for your team (he replaces your coach), and
- * the button to hire him.
+ * the button to hire him (or, when he wouldn't help, to hire him anyway and
+ * cycle the spot).
  */
 export default function FranchiseCoachLot({
   lot,
@@ -42,10 +43,14 @@ export default function FranchiseCoachLot({
   const rating = tierText(c.rating);
   // His lift on your team: with his chemistry with your players from his team.
   const mine = hiring && me ? coachView(hiring, undefined, myPlayers) : c;
+  const yours = me?.coach?.id === c.id;
+  // He wouldn't help: he can still be hired, which only takes him off the board and opens the spot.
+  const cycle = !!me && !!hiring && !plan && !yours;
   let action = "Hire";
   if (!signedIn) action = "Sign in to hire";
-  else if (me && !plan) action = me.coach?.id === c.id ? "Your coach" : "Wouldn't help";
+  else if (me && yours) action = "Your coach";
   else if (short) action = `Need $${price - (me?.money ?? 0)} more`;
+  else if (cycle) action = "Cycle";
   return (
     <article className={`${card} flex flex-col gap-2.5 p-3.5`} style={{ borderColor: `${FRANCHISE_PINK}66` }}>
       <p
@@ -86,15 +91,27 @@ export default function FranchiseCoachLot({
             {mine.chemistry > 0 && <> · +{mine.chemistry} chemistry</>}
           </>
         }
-        plan={plan ? { talent: plan.after - plan.before, facilities: facilityLoss } : null}
+        plan={
+          plan
+            ? { talent: plan.after - plan.before, facilities: facilityLoss }
+            : cycle
+              ? { talent: 0, facilities: facilityLoss }
+              : null
+        }
       />
       <button
         onClick={onHire}
-        disabled={!signedIn || !me || !plan || short || busy}
-        title={me?.coach && plan ? `Replaces ${me.coach.name}` : undefined}
-        className="mt-auto min-h-10 rounded-xl bg-fuchsia-500 px-3 text-sm font-bold text-neutral-950 transition hover:bg-fuchsia-400 disabled:bg-neutral-800 disabled:text-neutral-400"
+        disabled={!signedIn || !me || (!plan && !cycle) || short || busy}
+        title={cycle ? CYCLE_HINT : me?.coach && plan ? `Replaces ${me.coach.name}` : undefined}
+        className={lotButton(cycle)}
       >
-        {busy ? "Hiring…" : action === "Hire" ? `Hire for $${price}` : action}
+        {busy
+          ? "Hiring…"
+          : action === "Hire"
+            ? `Hire for $${price}`
+            : action === "Cycle"
+              ? `Cycle spot for $${price}`
+              : action}
       </button>
     </article>
   );

@@ -1,7 +1,7 @@
 import PlayerSilhouette from "@/components/ui/PlayerSilhouette";
 import { card } from "@/components/ui";
 import { tierText } from "@/components/ui/tierStyle";
-import { FRANCHISE_PINK } from "./franchiseColors";
+import { CYCLE_HINT, FRANCHISE_PINK, lotButton } from "./franchiseColors";
 import LotStats from "./LotStats";
 import { asFranchisePlayer } from "./FranchiseRoster";
 import {
@@ -19,7 +19,8 @@ import { kitSeason } from "@/domain/players/jerseyEras";
 /**
  * A player on the Franchise board: how long he's sure to stay, who he is
  * (rating, position, team and season), his price as it falls, what claiming
- * him does to your power (LotStats), and the button to claim him.
+ * him does to your power (LotStats), and the button to claim him (or, when
+ * he wouldn't help, to buy him anyway and cycle the spot).
  */
 export default function FranchiseLotCard({
   lot,
@@ -50,10 +51,14 @@ export default function FranchiseLotCard({
   const facilityLoss = me ? facilityFor(me.money).bonus - facilityFor(Math.max(0, me.money - price)).bonus : 0;
   // The rating in its tier's metal, as on a draft card.
   const rating = tierText(lot.player.rating);
+  const onTeam = myPlayers.some((p) => p.id === lot.player.id);
+  // He wouldn't help: he can still be bought, which only takes him off the board and opens the spot.
+  const cycle = !!me && !plan && !onTeam;
   let action = "Claim";
   if (!signedIn) action = "Sign in to claim";
-  else if (me && !plan) action = myPlayers.some((p) => p.id === lot.player.id) ? "On your team" : "Wouldn't help";
+  else if (me && onTeam) action = "On your team";
   else if (short) action = `Need $${price - (me?.money ?? 0)} more`;
+  else if (cycle) action = "Cycle";
   return (
     <article className={`${card} flex flex-col gap-2.5 p-3.5`} style={{ borderColor: `${FRANCHISE_PINK}55` }}>
       <p
@@ -91,15 +96,28 @@ export default function FranchiseLotCard({
         )}
       </div>
       <LotStats
-        line={plan?.cut ? `Replaces ${plan.cut.name}` : undefined}
-        plan={plan ? { talent: plan.after - plan.before, facilities: facilityLoss } : null}
+        line={plan?.cut ? `Replaces ${plan.cut.name}` : cycle ? "Wouldn't help you" : undefined}
+        plan={
+          plan
+            ? { talent: plan.after - plan.before, facilities: facilityLoss }
+            : cycle
+              ? { talent: 0, facilities: facilityLoss }
+              : null
+        }
       />
       <button
         onClick={onClaim}
-        disabled={!signedIn || !me || !plan || short || busy}
-        className="mt-auto min-h-10 rounded-xl bg-fuchsia-500 px-3 text-sm font-bold text-neutral-950 transition hover:bg-fuchsia-400 disabled:bg-neutral-800 disabled:text-neutral-400"
+        disabled={!signedIn || !me || (!plan && !cycle) || short || busy}
+        title={cycle ? CYCLE_HINT : undefined}
+        className={lotButton(cycle)}
       >
-        {busy ? "Claiming…" : action === "Claim" ? `Claim for $${price}` : action}
+        {busy
+          ? "Claiming…"
+          : action === "Claim"
+            ? `Claim for $${price}`
+            : action === "Cycle"
+              ? `Cycle spot for $${price}`
+              : action}
       </button>
     </article>
   );
