@@ -26,7 +26,7 @@ export default function FranchiseStandings({ result, meId }: { result: MonthResu
               aria-expanded={isOpen}
               className={`relative flex min-h-12 w-full items-center gap-3 overflow-hidden rounded-lg py-2 pr-1 text-left ${t.userId === meId ? "text-brand-300" : "text-white"}`}
             >
-              <RowHeader style={t.avatar} />
+              <RowHeader style={t.avatar} full={t.userId === meId} />
               <span
                 className={`relative w-7 text-right font-mono text-sm ${t.rank <= FRANCHISE_PLAYOFF_TEAMS ? "font-bold text-brand-400" : "text-neutral-500"}`}
               >

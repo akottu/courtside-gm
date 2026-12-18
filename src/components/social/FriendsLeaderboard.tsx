@@ -127,7 +127,7 @@ export default function FriendsLeaderboard() {
                 isMe ? "border-brand-500/30 bg-brand-500/5" : "border-neutral-800 bg-neutral-900/50"
               }`}
             >
-              <RowHeader style={s.avatarUrl} />
+              <RowHeader style={s.avatarUrl} full={isMe} />
               <span className="relative w-5 text-center text-xs font-bold text-neutral-500">{i + 1}</span>
               {isMe ? (
                 <span className="relative text-sm font-bold text-brand-400">You</span>

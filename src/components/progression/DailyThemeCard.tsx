@@ -278,7 +278,7 @@ export default function DailyThemeCard({
                           : "border-neutral-800 bg-neutral-900/40 hover:border-brand-500/40"
                       }`}
                     >
-                      <RowHeader style={e.avatarUrl} />
+                      <RowHeader style={e.avatarUrl} full={isMe} />
                       <span className="relative w-5 shrink-0 text-center font-mono text-xs font-bold text-neutral-500">
                         {i + 1}
                       </span>
