@@ -45,8 +45,8 @@ export const COINS = {
   // Invite links: when a friend you invited finishes their first game, you get
   // REFERRAL_REWARD and they get REFERRAL_WELCOME. Paid for at most
   // MAX_PAID_REFERRALS friends, and only for accounts under REFERRAL_WINDOW_DAYS old.
-  REFERRAL_REWARD: 300,
-  REFERRAL_WELCOME: 200,
+  REFERRAL_REWARD: 1000,
+  REFERRAL_WELCOME: 500,
   MAX_PAID_REFERRALS: 10,
   REFERRAL_WINDOW_DAYS: 7,
 
