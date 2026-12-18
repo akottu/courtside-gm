@@ -6,6 +6,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState, ty
 import type { Session, User } from "@supabase/supabase-js";
 import { GM_NAME_MAX, GM_NAME_MIN, shortName } from "@/domain/account/gmName";
 import { isSupabaseConfigured, supabase } from "@/data/supabase";
+import { fetchMyProfile, forgetMyProfile } from "@/data/myProfile";
 import { claimStoredReferral, rememberReferralParam } from "@/data/referral";
 
 export interface Profile {
@@ -79,15 +80,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     // Others see only a profile's public columns; the player's whole row comes from get_my_profile().
     // A phone waking a page often drops the first request ("Load failed"): try again before saying so.
-    let { data, error: selectError } = await supabase.rpc("get_my_profile").maybeSingle();
+    let { data, error: selectError } = await fetchMyProfile(supabase, current.id);
     for (let attempt = 1; attempt <= PROFILE_RETRIES && selectError && isNetworkError(selectError.message); attempt++) {
       await new Promise((r) => setTimeout(r, 1000 * 2 ** (attempt - 1)));
-      ({ data, error: selectError } = await supabase.rpc("get_my_profile").maybeSingle());
+      ({ data, error: selectError } = await fetchMyProfile(supabase, current.id, { fresh: true }));
     }
 
     if (data) {
       setError(null);
-      const p = data as Profile;
+      const p = data as unknown as Profile;
       // The DB trigger uses the full Google name ("Daniel G.") — fix it up
       // to the short GM name format if no username has been set yet.
       if (!p.username && supabase && backfilledFor.current !== current.id) {
@@ -143,11 +144,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (!supabase) return;
     let active = true;
 
+    // Supabase announces the session again whenever the tab comes back into view (and on each token
+    // refresh). For the same player that changes nothing: keeping the same user object stops every part of
+    // the page that depends on it from loading again.
+    let appliedFor: string | null | undefined;
     const applySession = (session: Session | null) => {
       if (!active) return;
       const nextUser = session?.user ?? null;
-      setUser(nextUser);
       setLoading(false);
+      if (appliedFor !== undefined && (nextUser?.id ?? null) === appliedFor) return;
+      appliedFor = nextUser?.id ?? null;
+      setUser(nextUser);
       if (nextUser) {
         void loadProfile(nextUser);
         // An invite link followed before signing in (src/data/referral). Fails quietly:
@@ -155,6 +162,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         void claimStoredReferral().catch(() => {});
       } else {
         setProfile(null);
+        forgetMyProfile();
         backfilledFor.current = null;
       }
     };
