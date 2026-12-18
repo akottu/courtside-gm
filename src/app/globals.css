@@ -973,3 +973,9 @@ body {
     transform: scale(0.55, 0.5) translateY(8%);
   }
 }
+
+/* A standings row's banner off screen (RowHeader): its motion waits until the row scrolls into view. */
+.banner-still,
+.banner-still * {
+  animation-play-state: paused !important;
+}

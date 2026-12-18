@@ -29,46 +29,72 @@ export default function HeaderBanner({
   className?: string;
   children?: ReactNode;
 }) {
+  if (!bannerOf(splitTier(header).id)) return <div className={className}>{children}</div>;
+  return (
+    <div className="relative overflow-hidden rounded-2xl">
+      <BannerArt header={header} className={faded ? "opacity-80" : ""} mask={faded ? FADE : undefined} />
+      <div className={`relative ${className}`}>{children}</div>
+    </div>
+  );
+}
+
+/**
+ * The banner itself, filling its (relative) parent: its design and, by tier, its motion. Shared by the
+ * profile's banner (HeaderBanner) and the one behind each standings row (RowHeader). `mask` fades it
+ * (a CSS mask image); nothing is drawn for no banner.
+ */
+export function BannerArt({
+  header,
+  className = "",
+  mask,
+  lite = false,
+}: {
+  header?: string | null;
+  className?: string;
+  mask?: string;
+  /** Only the banner's own design and motion (its flow, sweep, sliding stripes), without its scene or tier
+   *  effects: for a row in a long list, where dozens of full banners would keep a phone busy. */
+  lite?: boolean;
+}) {
   const worn = splitTier(header);
   const h = bannerOf(worn.id);
-  if (!worn.id || !h) return <div className={className}>{children}</div>;
+  if (!worn.id || !h) return null;
   // Tiers II to V: the banner's kind's own ladder (solids, gradients, teams: BANNER_LADDERS). What it does at tier
   // I (a Drift's flow, the Spotlight's sweep) it keeps.
   // A Premium banner has its own scene instead, a layer more each tier from II.
   const Scene = BANNER_SCENE_ART[worn.id];
-  const effects = Scene ? new Set<BannerEffect>() : bannerTierShow(bannerKind(worn.id), worn.tier);
+  const ladder = Scene ? new Set<BannerEffect>() : bannerTierShow(bannerKind(worn.id), worn.tier);
+  // Lite keeps only the stripes sliding (the banner's own design moving), not the effects over it.
+  const effects = lite ? new Set<BannerEffect>(ladder.has("slide") ? ["slide"] : []) : ladder;
   const image = bannerImage(h.css);
   const slides = effects.has("slide") && loopsAround(image);
   const hexes = Array.from(new Set(h.css.match(/#[0-9A-Fa-f]{6}/g) ?? ["#FFFFFF"]));
   return (
-    <div className="relative overflow-hidden rounded-2xl">
-      <div
-        className={`pointer-events-none absolute inset-0 ${faded ? "opacity-80" : ""}`}
-        style={faded ? { maskImage: FADE, WebkitMaskImage: FADE } : undefined}
-        aria-hidden
-      >
-        {/* Its own design throughout: a Drift flows; a team's stripes slide left for good from tier II. */}
-        {slides ? (
-          <div
-            className="banner-slide-left absolute inset-y-0 left-0 w-[200%]"
-            style={{ backgroundImage: image, backgroundSize: "50% 100%", backgroundRepeat: "repeat-x" }}
-          />
-        ) : (
-          <div className={`absolute inset-0 ${h.flow ? "cosmetic-flow" : ""}`} style={{ backgroundImage: image }} />
-        )}
-        {h.sweep && (
-          <div className="absolute inset-0 overflow-hidden">
-            <div className="cosmetic-sweep absolute inset-y-0 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/30 to-transparent" />
-          </div>
-        )}
-        {Scene && worn.tier > 1 && <Scene layers={worn.tier - 1} />}
-        {/* Dark on the left, where the name sits. */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/35 via-black/10 to-transparent" />
-        {effects.size > 0 && (
-          <BannerTierFx effects={effects} accent={bannerAccent(hexes)} colors={[...hexes, "#FFFFFF"]} />
-        )}
-      </div>
-      <div className={`relative ${className}`}>{children}</div>
+    <div
+      className={`pointer-events-none absolute inset-0 ${className}`}
+      style={mask ? { maskImage: mask, WebkitMaskImage: mask } : undefined}
+      aria-hidden
+    >
+      {/* Its own design throughout: a Drift flows; a team's stripes slide left for good from tier II. */}
+      {slides ? (
+        <div
+          className="banner-slide-left absolute inset-y-0 left-0 w-[200%]"
+          style={{ backgroundImage: image, backgroundSize: "50% 100%", backgroundRepeat: "repeat-x" }}
+        />
+      ) : (
+        <div className={`absolute inset-0 ${h.flow ? "cosmetic-flow" : ""}`} style={{ backgroundImage: image }} />
+      )}
+      {h.sweep && (
+        <div className="absolute inset-0 overflow-hidden">
+          <div className="cosmetic-sweep absolute inset-y-0 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/30 to-transparent" />
+        </div>
+      )}
+      {Scene && !lite && worn.tier > 1 && <Scene layers={worn.tier - 1} />}
+      {/* Dark on the left, where the name sits. */}
+      <div className="absolute inset-0 bg-gradient-to-r from-black/35 via-black/10 to-transparent" />
+      {effects.size > 0 && !lite && (
+        <BannerTierFx effects={effects} accent={bannerAccent(hexes)} colors={[...hexes, "#FFFFFF"]} />
+      )}
     </div>
   );
 }
