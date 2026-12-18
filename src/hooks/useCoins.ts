@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useAuth } from "./AuthContext";
 import { supabase } from "@/data/supabase";
+import { fetchMyProfile } from "@/data/myProfile";
 import { readCached, useIsoLayoutEffect, writeCached } from "./useCachedState";
 
 interface CoinState {
@@ -61,36 +62,38 @@ export function useCoins(): CoinState {
     };
   }, [userId, apply]);
 
-  const load = useCallback(async () => {
-    // Still finding out who you are: not "signed out with nothing unlocked" yet.
-    if (authLoading) return;
-    if (!user || !supabase) {
-      setLoading(false);
-      return;
-    }
-    // Coins and purchases are private: only get_my_profile() returns them.
-    const { data } = await supabase
-      .rpc("get_my_profile")
-      .select("coins, purchased_pools, purchased_cosmetics, unlocked_pools")
-      .single();
+  const load = useCallback(
+    async (fresh = false) => {
+      // Still finding out who you are: not "signed out with nothing unlocked" yet.
+      if (authLoading) return;
+      if (!userId || !supabase) {
+        setLoading(false);
+        return;
+      }
+      // Coins and purchases are private: only get_my_profile() returns them. Every copy of this hook on a page
+      // shares one fetch (fetchMyProfile); a refresh after a purchase or a game asks again.
+      const { data } = await fetchMyProfile(supabase, userId, { fresh });
 
-    if (data) {
-      const c: CoinData = {
-        coins: (data.coins as number) ?? 0,
-        pools: (data.purchased_pools as string[]) ?? [],
-        cosmetics: (data.purchased_cosmetics as string[]) ?? [],
-        unlocked: (data.unlocked_pools as string[]) ?? [],
-      };
-      apply(c);
-      writeCached(`coins:${user.id}`, c);
-      for (const take of Array.from(copies)) take(user.id, c);
-    }
-    setLoading(false);
-  }, [user, authLoading, apply]);
+      if (data) {
+        const c: CoinData = {
+          coins: (data.coins as number) ?? 0,
+          pools: (data.purchased_pools as string[]) ?? [],
+          cosmetics: (data.purchased_cosmetics as string[]) ?? [],
+          unlocked: (data.unlocked_pools as string[]) ?? [],
+        };
+        apply(c);
+        writeCached(`coins:${userId}`, c);
+        for (const take of Array.from(copies)) take(userId, c);
+      }
+      setLoading(false);
+    },
+    [userId, authLoading, apply],
+  );
 
   useEffect(() => {
     void load();
   }, [load]);
 
-  return { coins, purchasedPools, purchasedCosmetics, unlockedPools, loading, refresh: load };
+  const refresh = useCallback(() => load(true), [load]);
+  return { coins, purchasedPools, purchasedCosmetics, unlockedPools, loading, refresh };
 }

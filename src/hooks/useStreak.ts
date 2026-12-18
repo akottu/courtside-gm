@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "./AuthContext";
 import { supabase } from "@/data/supabase";
+import { fetchMyProfile } from "@/data/myProfile";
 
 export interface StreakData {
   streak: number;
@@ -31,10 +32,7 @@ export function useStreak(): StreakData {
     let cancelled = false;
     (async () => {
       // The last day played and best streak are private: only get_my_profile() returns them.
-      const { data: profile } = await supabase
-        .rpc("get_my_profile")
-        .select("streak_count, streak_last_date, best_streak")
-        .single();
+      const { data: profile } = await fetchMyProfile(supabase, user.id);
       if (!cancelled && profile) {
         // Check if streak is still active (last played yesterday or today in Eastern)
         const lastDate = profile.streak_last_date as string | null;
@@ -70,7 +68,7 @@ export function useStreak(): StreakData {
     return () => {
       cancelled = true;
     };
-  }, [user]);
+  }, [user?.id]); // eslint-disable-line react-hooks/exhaustive-deps -- only the player matters, not a fresh copy of the same user
 
   return data;
 }
