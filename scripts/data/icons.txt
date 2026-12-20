@@ -1,6 +1,7 @@
 # Material Symbols the app uses. Rebuild src/components/ui/iconPaths.ts after editing (see scripts/data/build-icons.mjs).
 
 # Modes
+balance
 domino_mask
 sell
 ads_click

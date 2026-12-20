@@ -11,7 +11,8 @@ test("every day's poll offers two different modes from the poll's list", () => {
   for (const day of DAYS) {
     const [a, b] = pollFor(day).options;
     assert.notEqual(a, b, day);
-    assert.ok(POLL_MODES.includes(a) && POLL_MODES.includes(b), day);
+    const listed = (m: string) => (POLL_MODES as readonly string[]).includes(m);
+    assert.ok(listed(a) && listed(b), day);
   }
 });
 
@@ -38,6 +39,12 @@ test("every mode on New game can come up (The Cut as 'cut'), and each does at le
 
 test("a day already voted on keeps its pair when modes are added: Dec 10, 2026 is Full GM v Sealed List", () => {
   assert.deepEqual(pollFor("2026-12-10").options, ["full-gm", "sealed-list"]);
+});
+
+test("a replaced mode keeps its place in polls before the day it was replaced, and the new mode takes it from then", () => {
+  // Open Book was on Dec 11, 2026's poll; Give and Take took its place on Dec 20.
+  assert.deepEqual(pollFor("2026-12-11").options, ["open-book", "bidding-war"]);
+  assert.deepEqual(pollFor("2026-12-21").options, ["give-and-take", "deficit"]);
 });
 
 // Sad and invalid paths don't apply: every day has a poll, and the day key comes from pollDay() on the

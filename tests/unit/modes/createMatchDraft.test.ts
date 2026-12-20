@@ -4,6 +4,7 @@ import { test } from "node:test";
 import { getDraftRules } from "@/domain/draft/draftRules";
 import { GAME_MODES, createMatchDraft, startingBudgets } from "@/domain/modes/modes";
 import { pairOf } from "@/domain/modes/packageDeal";
+import { giveTakePairOf } from "@/domain/modes/giveAndTake";
 import { getPool } from "@/domain/players/pools";
 import { withSeed } from "@/domain/rng";
 import { DEFAULT_POOL } from "@/domain/types";
@@ -12,8 +13,17 @@ test("every mode draws its own pool size of distinct players, from the chosen po
   const inPool = new Set(getPool(DEFAULT_POOL).map((p) => p.id));
   for (const m of GAME_MODES) {
     const d = withSeed(`match-${m.id}`, () => createMatchDraft(m.id, DEFAULT_POOL));
-    // Package Deal's board holds pairs: each stand-in is two of the pool's players.
-    const players = m.id === "package-deal" ? d.pool.flatMap((p) => pairOf(d, p.id) ?? []) : d.pool;
+    // Package Deal's and Give and Take's boards hold pairs: each stand-in is two of the pool's players.
+    const pairOfGiveTake = (id: number) => {
+      const pair = giveTakePairOf(d, id);
+      return pair ? [pair.better, pair.worse] : [];
+    };
+    const players =
+      m.id === "package-deal"
+        ? d.pool.flatMap((p) => pairOf(d, p.id) ?? [])
+        : d.giveTake
+          ? d.pool.flatMap((p) => pairOfGiveTake(p.id))
+          : d.pool;
     assert.equal(players.length, m.poolSize, m.id);
     assert.equal(new Set(players.map((p) => p.id)).size, players.length, `${m.id}: no player twice`);
     assert.ok(

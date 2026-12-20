@@ -28,7 +28,11 @@ const MODES: [string, string, string][] = [
   ["Sunk Cost", "/sunk-cost", "$50 each, and a bid you lose is still spent."],
   ["X-Factor", "/x-factor", "Every player carries a trait that might swing a game."],
   ["Second Price", "/second-price", "The top bid wins but pays the runner-up's bid."],
-  ["Open Book", "/open-book", "See every player and the order they come up in, then plan your bids."],
+  [
+    "Give and Take",
+    "/give-and-take",
+    "Five pairs, one per position, all shown up front. Win the bid and the better one is yours; they get the other.",
+  ],
   ["Luxury Tax", "/luxury-tax", "Spend past $25, up to $50, but every dollar over costs power."],
   [
     "Steal",

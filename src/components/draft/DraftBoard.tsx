@@ -151,9 +151,12 @@ export default function DraftBoard({
           ? `Pick ${Math.min(drafted + 1, draft.snake.order.length)} of ${draft.snake.order.length}`
           : draft.pick && draft.phase !== "auto-awarding"
             ? `Pick ${Math.min(drafted + 1, draft.pool.length)} of ${draft.pool.length}`
-            : draft.currentPlayer && draft.phase !== "nominating"
-              ? `${draft.packages ? "Pair" : "Player"} ${Math.min(drafted + 1, draft.pool.length)} of ${draft.pool.length}`
-              : undefined;
+            : draft.giveTake && draft.currentPlayer
+              ? // Give and Take fills a spot on both rosters each round.
+                `Pair ${Math.min(draft.history.length + 1, draft.pool.length)} of ${draft.pool.length}`
+              : draft.currentPlayer && draft.phase !== "nominating"
+                ? `${draft.packages ? "Pair" : "Player"} ${Math.min(drafted + 1, draft.pool.length)} of ${draft.pool.length}`
+                : undefined;
 
   // Each side's roster slots: the first five as cards standing on the court, the rest (Full GM's bench) rows under it.
   const userSlots = userShown.map((entry, i) => (
@@ -479,7 +482,10 @@ export function RevealPanel({
           {reveal.coinFlip ? " (coin flip)" : ""}
         </p>
       ) : reveal.coinFlip && reveal.winner ? (
-        <CoinFlipAnimation winner={reveal.winner} />
+        <>
+          <CoinFlipAnimation winner={reveal.winner} />
+          {reveal.given && <GivenLine reveal={reveal} opponent={opponent} />}
+        </>
       ) : (
         <>
           {reveal.tie && <p className="text-xs text-brand-400">No decision — back of the queue.</p>}
@@ -508,7 +514,32 @@ export function RevealPanel({
           >
             {winnerText}
           </p>
+          {reveal.given && <GivenLine reveal={reveal} opponent={opponent} />}
         </>
+      )}
+      {compact && reveal.given && <GivenLine reveal={reveal} opponent={opponent} />}
+    </div>
+  );
+}
+
+/** Give and Take: who got which player of the pair, and how a tie was decided. */
+function GivenLine({ reveal, opponent }: { reveal: NonNullable<DraftState["reveal"]>; opponent: string }) {
+  if (!reveal.given || !reveal.winner) return null;
+  const mine = reveal.winner === "user";
+  const yours = mine ? reveal.given.better : reveal.given.worse;
+  const theirs = mine ? reveal.given.worse : reveal.given.better;
+  return (
+    <div className="flex flex-col gap-0.5 text-sm">
+      <p className="text-neutral-200">
+        You get <span className="font-bold text-white">{yours.name}</span> ({yours.rating})
+      </p>
+      <p className="text-neutral-400">
+        {opponent} gets <span className="font-semibold text-neutral-200">{theirs.name}</span> ({theirs.rating})
+      </p>
+      {reveal.moneyTie && (
+        <p className="text-xs font-semibold text-amber-300">
+          Equal bids: {mine ? "you" : opponent} had more money left
+        </p>
       )}
     </div>
   );

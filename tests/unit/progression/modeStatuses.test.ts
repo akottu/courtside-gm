@@ -5,7 +5,7 @@
 // it's owned ("mode:<id>", bought or kept from before).
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { MODE_UNLOCK_GAMES, modeItem, modeStatuses, type ModePlays } from "@/domain/progression/modeUnlocks";
+import { MODE_UNLOCK_GAMES, modeItem, modeStatuses, ownsMode, type ModePlays } from "@/domain/progression/modeUnlocks";
 
 const NONE: ModePlays = { saved: {}, rated: {} };
 const status = (plays: ModePlays, owned: string[], id: string) => modeStatuses(plays, owned).find((s) => s.id === id)!;
@@ -94,4 +94,21 @@ test("Gauntlet rounds aren't runs: twelve saved rounds with no finished run put 
 test("owned items that aren't modes and games in unknown modes open nothing", () => {
   const plays = { saved: { "not-a-mode": 99 }, rated: { "not-a-mode": 99 } };
   assert.deepEqual(ids(plays, ["downhill", "ring:gold", "mode:not-a-mode"], "unlocked"), ["standard"]);
+});
+
+test("owning a mode that was replaced owns its replacement: Open Book opens Give and Take, and nothing else", () => {
+  const owned = [modeItem("open-book")];
+  const s = status(NONE, owned, "give-and-take");
+  assert.equal(s.unlocked, true);
+  assert.equal(s.via, "owned");
+  assert.deepEqual(ids(NONE, owned, "unlocked").sort(), ["give-and-take", "standard"]);
+  assert.equal(status(NONE, [], "give-and-take").unlocked, false, "without it, Give and Take is locked like any mode");
+});
+
+test("ownsMode: a mode owned directly or through the mode it replaced; nothing for another mode's item or a bad id", () => {
+  assert.equal(ownsMode(new Set([modeItem("give-and-take")]), "give-and-take"), true);
+  assert.equal(ownsMode(new Set([modeItem("open-book")]), "give-and-take"), true);
+  assert.equal(ownsMode(new Set([modeItem("open-book")]), "nomination"), false);
+  assert.equal(ownsMode(new Set(["open-book"]), "give-and-take"), false, "the item needs its mode: prefix");
+  assert.equal(ownsMode(new Set(), ""), false);
 });

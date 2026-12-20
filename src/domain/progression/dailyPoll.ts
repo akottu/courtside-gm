@@ -27,7 +27,7 @@ export const POLL_MODES = [
   "playoff-run",
   "cut",
   "second-price",
-  "open-book",
+  "give-and-take",
   "luxury-tax",
   "steal",
   "bidding-war",
@@ -49,15 +49,21 @@ export const POLL_MODES = [
   "read-the-room",
   "tag-team",
 ] as const;
-export type PollMode = (typeof POLL_MODES)[number];
+/**
+ * Modes that took another's place in the list: on the days before `from` the
+ * old mode keeps its place, so a poll already voted on keeps its pair.
+ */
+const REPLACED = [{ mode: "give-and-take", old: "open-book", from: "2026-12-20" }] as const;
+type RetiredPollMode = (typeof REPLACED)[number]["old"];
+export type PollMode = (typeof POLL_MODES)[number] | RetiredPollMode;
 
 /**
  * Modes added after the poll went live, and the first day they can come up.
  * A day's pair can't change once people have voted on it.
  */
-const ADDED: Partial<Record<PollMode, string>> = {
+const ADDED: Partial<Record<(typeof POLL_MODES)[number], string>> = {
   downhill: "2026-11-27",
-  "open-book": "2026-12-11",
+  "give-and-take": "2026-12-11",
   "luxury-tax": "2026-12-11",
   steal: "2026-12-11",
   "bidding-war": "2026-12-11",
@@ -104,7 +110,8 @@ export function pollFor(day: string): DailyPoll {
   const h = hash(`poll:${day}`);
   const a = h % n;
   const b = (a + 1 + ((h >>> 8) % (n - 1))) % n;
-  return { id: day, question: "Which mode do you like better?", options: [modes[a], modes[b]] };
+  const asOf = (m: PollMode): PollMode => REPLACED.find((r) => r.mode === m && day < r.from)?.old ?? m;
+  return { id: day, question: "Which mode do you like better?", options: [asOf(modes[a]), asOf(modes[b])] };
 }
 
 /** How many bots vote on a day's poll by midnight: every bot account, once (an even number). */

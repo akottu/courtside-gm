@@ -21,6 +21,7 @@ export const SAVED_GAME_MODES = [
   "xfactor",
   "second-price",
   "open-book",
+  "give-and-take",
   "luxury-tax",
   "steal",
   "bidding-war",

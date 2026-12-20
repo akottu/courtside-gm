@@ -10,10 +10,11 @@ import ModeResults, { ResultActions } from "@/components/draft/ModeResults";
 import { rerunUrl, useGameOrigin } from "@/hooks/gameOrigin";
 import ModeSaveIndicator from "@/components/results/ModeSaveIndicator";
 import { chemistryBoost } from "@/domain/draft/chemistry";
-import { createModeDraft, rulesOf } from "@/domain/draft/draft";
+import { rulesOf } from "@/domain/draft/draft";
 import { historyOf, serializeModeRoster, seriesLogOf } from "@/domain/modes/modeRecord";
-import { drawPool, isValidPoolId } from "@/domain/players/pools";
-import { MIN_RANDOM_POOL, pickRandomPool } from "@/domain/players/randomPool";
+import { createGiveTakeDraft, giveTakePairOf, GIVE_TAKE_MODE, GIVE_TAKE_PAIRS } from "@/domain/modes/giveAndTake";
+import { isValidPoolId, poolSize } from "@/domain/players/pools";
+import { pickRandomPool } from "@/domain/players/randomPool";
 import { useOwnedPools } from "@/hooks/OwnedPools";
 import { seedBrowserGame } from "@/domain/rng";
 import { simulateSeries, teamStrength } from "@/domain/simulation/simulation";
@@ -22,35 +23,39 @@ import { useModeWeekRun } from "@/hooks/useModeOfTheWeek";
 import PageSkeleton from "@/components/ui/PageSkeleton";
 import NewGamePerUrl from "@/components/draft/NewGamePerUrl";
 import CenteredMessage from "@/components/ui/CenteredMessage";
-import UpNext from "@/components/draft/UpNext";
+import PlayerCard from "@/components/draft/PlayerCard";
+import GiveTakePairCard from "@/components/draft/GiveTakePairCard";
+import GiveTakeBoard from "@/components/draft/GiveTakeBoard";
 
 const DEFAULT_DIFFICULTY: CpuDifficulty = "starter";
+/** Five pairs need ten different players. */
+const PLAYERS_NEEDED = GIVE_TAKE_PAIRS * 2;
 
 /** Saved at every step, so a refresh picks the game up where it was (src/data/activeGame). */
-const GAME = { mode: "open-book", label: "Open Book" };
+const GAME = { mode: GIVE_TAKE_MODE, label: "Give and Take" };
 
-export default function OpenBookPage() {
+export default function GiveAndTakePage() {
   return (
     <Suspense fallback={<PageSkeleton />}>
       <NewGamePerUrl>
-        <OpenBookInner />
+        <GiveAndTakeInner />
       </NewGamePerUrl>
     </Suspense>
   );
 }
 
 /**
- * Open Book: the standard 5-man, $25 auction with nothing hidden: you see
- * every player still to come and the order they'll come up in, so you can
- * plan every bid (the CPU always could).
+ * Give and Take: five pairs, one per position, all shown up front. Win a
+ * pair's bid and you get its better player; the other one goes to the CPU.
+ * Lose it and it's the other way round (src/domain/modes/giveAndTake).
  */
-function OpenBookInner() {
+function GiveAndTakeInner() {
   const canPlay = useOwnedPools();
   const router = useRouter();
   const params = useSearchParams();
   // Custom games vs a CPU pass ?category= and ?diff=; random and Starter otherwise.
   // Mode of the Week (?week=): its pool, CPU level and seed, the same for everyone.
-  const modeWeek = useModeWeekRun("open-book");
+  const modeWeek = useModeWeekRun(GIVE_TAKE_MODE);
   const week = modeWeek?.week ?? null;
   const DIFFICULTY = week?.cpu ?? parseDifficulty(params.get("diff"), DEFAULT_DIFFICULTY);
   const { draft, setDraft, bid, pass, place, resume } = useModeDraft(null, undefined, GAME);
@@ -66,17 +71,20 @@ function OpenBookInner() {
       setDraft(saved.draft);
       return;
     }
-    seedBrowserGame(week?.seed ?? `open-book-${Date.now()}`);
+    seedBrowserGame(week?.seed ?? `give-and-take-${Date.now()}`);
     const requested = week?.pool ?? params.get("category");
-    const poolId = requested && isValidPoolId(requested) ? requested : pickRandomPool(MIN_RANDOM_POOL, canPlay);
-    setDraft(createModeDraft({ category: poolId, pool: drawPool(poolId), difficulty: DIFFICULTY, mode: "open-book" }));
+    const poolId =
+      requested && isValidPoolId(requested) && poolSize(requested) >= PLAYERS_NEEDED
+        ? requested
+        : pickRandomPool(PLAYERS_NEEDED, canPlay);
+    setDraft(createGiveTakeDraft(poolId, DIFFICULTY));
   }, [canPlay, week, setDraft, params, DIFFICULTY, resume]);
 
   const done = draft?.phase === "done";
   const series = useMemo(
     () =>
       draft && done
-        ? simulateSeries(draft.userRoster, draft.cpuRoster, draft.category, `open-book-${draft.category}`)
+        ? simulateSeries(draft.userRoster, draft.cpuRoster, draft.category, `give-and-take-${draft.category}`)
         : null,
     [draft, done],
   );
@@ -84,7 +92,7 @@ function OpenBookInner() {
   if (!draft) {
     return (
       <CenteredMessage busy fullScreen>
-        Setting up the auction…
+        Setting up the pairs…
       </CenteredMessage>
     );
   }
@@ -93,16 +101,20 @@ function OpenBookInner() {
     return (
       <DraftBoard
         draft={draft}
+        renderBiddingCard={(standIn) => {
+          const pair = giveTakePairOf(draft, standIn.id);
+          return pair ? <GiveTakePairCard pair={pair} /> : <PlayerCard player={standIn} showRating size="md" />;
+        }}
         categoryName={
           <>
-            <IconText text="👀 Open Book · " />
+            <IconText text="⚖️ Give and Take · " />
             <PoolLabel id={draft.category} />
           </>
         }
         onBid={bid}
         onPass={pass}
         onPlace={place}
-        belowCard={<UpNext draft={draft} />}
+        belowCard={<GiveTakeBoard draft={draft} />}
       />
     );
   }
@@ -127,7 +139,7 @@ function OpenBookInner() {
           modeWeek={modeWeek}
           difficulty={DIFFICULTY}
           params={{
-            mode: "open-book",
+            mode: GIVE_TAKE_MODE,
             category: draft.category,
             userRoster: serializeModeRoster(draft.userRoster, labels),
             cpuRoster: serializeModeRoster(draft.cpuRoster, labels),
@@ -141,7 +153,11 @@ function OpenBookInner() {
         />
       }
       actions={
-        <ResultActions origin={origin} mode="open-book" onRunItBack={() => router.push(rerunUrl(draft.category))} />
+        <ResultActions
+          origin={origin}
+          mode={GIVE_TAKE_MODE}
+          onRunItBack={() => router.push(rerunUrl(draft.category))}
+        />
       }
     />
   );

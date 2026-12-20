@@ -37,6 +37,7 @@ import { peopleBid, recordedBidder, type RecordedDraft } from "./people";
 import type { Player } from "@/domain/types";
 import { GM_BUDGET, GM_POOL_SIZE } from "@/domain/modes/fullGm";
 import { createPackageDraft } from "@/domain/modes/packageDeal";
+import { createGiveTakeDraft } from "@/domain/modes/giveAndTake";
 import { drawPool, getPool } from "@/domain/players/pools";
 import { resolveSealed } from "@/domain/pvp/pvpEngine";
 import { random, withSeed } from "@/domain/rng";
@@ -76,6 +77,7 @@ export const ARENA_MODES = [
   "stock-market",
   "franchise-tag",
   "pick-auction",
+  "give-and-take",
 ] as const satisfies readonly BrainMode[];
 export type ArenaMode = (typeof ARENA_MODES)[number];
 
@@ -203,6 +205,9 @@ function newDraft(mode: ArenaMode, poolId: string, seed: string): DraftState {
       break;
     case "package-deal":
       s = { ...createPackageDraft(poolId, "starter"), mode };
+      break;
+    case "give-and-take":
+      s = createGiveTakeDraft(poolId, "starter");
       break;
     case "xfactor":
       s = withXFactor(createModeDraft({ ...base, pool: drawPool(poolId) }));

@@ -107,6 +107,7 @@ const EMOJI_ICONS: Record<string, IconName> = {
   "🕯️": "candle",
   "🗡️": "swords",
   "👀": "visibility",
+  "⚖️": "balance",
   "🏃": "directions_run",
   // Missions
   "🧹": "cleaning_services",

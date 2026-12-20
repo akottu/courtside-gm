@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { ACHIEVEMENTS } from "@/domain/progression/achievements";
-import { MODE_UNLOCKS } from "@/domain/progression/modeUnlocks";
+import { MODE_UNLOCKS, REPLACED_MODES } from "@/domain/progression/modeUnlocks";
 
 const BY_ID = new Map(MODE_UNLOCKS.map((m) => [m.id, m]));
 
@@ -37,10 +37,10 @@ test("every mode but Standard costs coins, never less than the mode it opens fro
   }
 });
 
-test("every mode opened by playing a mode with CPU games has its achievement", () => {
+test("every mode opened by playing a mode with CPU games has its achievement (a replacement keeps the old mode's)", () => {
   const ids = new Set(ACHIEVEMENTS.map((a) => a.id));
   for (const m of MODE_UNLOCKS.filter((x) => x.after && BY_ID.get(x.after)?.savedMode))
-    assert.ok(ids.has(`mode-${m.id}`), m.id);
+    assert.ok(ids.has(`mode-${REPLACED_MODES[m.id] ?? m.id}`), m.id);
 });
 
 test("every mode's CPU games are saved under a mode the games table accepts", () => {

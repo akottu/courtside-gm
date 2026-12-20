@@ -4,15 +4,15 @@ import ModeGate from "@/components/modes/ModeGate";
 import PoolDataGate from "@/components/players/PoolDataGate";
 
 export const metadata: Metadata = pageMeta({
-  path: "/open-book",
-  title: "Open Book — See the Whole NBA Draft Pool",
+  path: "/give-and-take",
+  title: "Give and Take — Win the Pair, Hand Them the Rest",
   description:
-    "See every NBA player in the pool and the order they come up, then plan every bid. An auction draft against the CPU with nothing hidden.",
+    "Five pairs of NBA players, one per position, all shown up front. Win a bid and the better one is yours; the other goes to your opponent.",
 });
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <ModeGate mode="open-book">
+    <ModeGate mode="give-and-take">
       <PoolDataGate>{children}</PoolDataGate>
     </ModeGate>
   );

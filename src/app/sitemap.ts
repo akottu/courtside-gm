@@ -32,7 +32,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       "sunk-cost",
       "x-factor",
       "second-price",
-      "open-book",
+      "give-and-take",
       "luxury-tax",
       "steal",
       "bidding-war",
