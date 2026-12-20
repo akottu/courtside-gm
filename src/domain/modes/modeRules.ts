@@ -282,7 +282,7 @@ const STEPS: Record<string, RuleStep[]> = {
     BLIND,
     {
       title: "Build a team, not a list",
-      text: `On top of the usual chemistry, your five earn power for what they share: a famous duo +${LOCKER.DUO}, rivals turned teammates +${LOCKER.RIVALS}, two from the same team's same season +${LOCKER.SAME_SEASON}, two who played for the same franchise in the same era +${LOCKER.TEAMMATES}, all five from one decade +${LOCKER.ERA_SQUAD}, ${LOCKER.RINGS_NEEDED}+ champions +${LOCKER.RINGS}, a Finals MVP +${LOCKER.CLUTCH}, everyone at his own position +${LOCKER.TRUE_FIVE}, and each ${LOCKER.BARGAIN_MIN_RATING}+ player won for $${LOCKER.BARGAIN_MAX_PRICE} or less +${LOCKER.BARGAIN}. A DPOY takes ${LOCKER.ANCHOR} off the other team.`,
+      text: `On top of the usual chemistry, your five earn power for what they share: a famous duo +${LOCKER.DUO}, rivals turned teammates +${LOCKER.RIVALS}, two from the same team's same season +${LOCKER.SAME_SEASON}, two who played together +${LOCKER.TEAMMATES}, all five from one decade +${LOCKER.ERA_SQUAD}, ${LOCKER.RINGS_NEEDED}+ champions +${LOCKER.RINGS}, a Finals MVP +${LOCKER.CLUTCH}, everyone at his own position +${LOCKER.TRUE_FIVE}, and each ${LOCKER.BARGAIN_MIN_RATING}+ player won for $${LOCKER.BARGAIN_MAX_PRICE} or less +${LOCKER.BARGAIN}. A DPOY takes ${LOCKER.ANCHOR} off the other team.`,
     },
     {
       title: "Too many cooks",
