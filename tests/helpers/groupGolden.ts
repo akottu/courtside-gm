@@ -65,11 +65,14 @@ export const groupDrafts: Golden<Job> = {
 // six MVP seasons to 95, pool data only. All drafts: b0a27231…fe420c23.
 // Dec 12 2026: Bill Russell's 1965 rated 99 (was 96) and Moses Malone's 1983 98 (was 99), pool data
 // only. All drafts: c6bd0ec1…9608c39ee.
+// Dec 20 2026: one label per award (Sixth Man of the Year, Rookie of the Year, Most Improved, DPOY,
+// All-Defense), pool data only: the seats' players carry their accolades. With accolades left out
+// of the digest, before and after are identical (8e20554b…cac557a8). All drafts: fed69eb0…20b418a.
 export const GROUP_DRAFT_DIGESTS = [
-  "781bd2ea45d2e9afdef75e7f2e6a54790ee3d02fefdb06661ea8722c3b1d6d48",
-  "a436fa31bde12668f912d5aa6871e977b90e1f691a9c74ccc8271ec4b2b72b08",
-  "2b2807a163a2b33718b5e9db4159e39706546db6486cb5bc0927521bc6ecec7d",
-  "c7ec5d3052348320c0187440ef17adc8d0646e8ddb20f973723ff3e5ededf241",
+  "e4629fb7ac6dba67f9337483d0d37fa6e1d8bd725d30318b434a189c0b7a539a",
+  "744369284cb38cf198d064e4cef610d93d8d0fa670c618d9b72bcfb056f39fe6",
+  "b25f2316b79c6bc55c12d054d51acbce61f817c9b97f8c88f2f486a7f4b39aae",
+  "6bff5d7b9b2f2334d7a2ee7cdbe0d0f174db4685a4958d4ade78af5081198444",
 ];
 
 if (require.main === module) goldenMain(groupDrafts, "group drafts");
