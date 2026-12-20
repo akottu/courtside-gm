@@ -6,7 +6,7 @@ Every action a player or the server can take, read from the code, and the tests 
 - **Tests** (generated): the test files that import the rule, reach the route and name the op, visit the page, or name the database function or table. Guard tests (`api/guards/`) cover every route's refusal of callers without credentials.
 - **Happy / Sad / Invalid** (written by people): `yes` when a test in the Tests column checks that path, `missing`, or `n/a: <reason>` when the path can't happen. **Notes** (written by people): anything a reader needs, e.g. “only reached through X”.
 
-**1025 actions: 1003 have all three paths, 22 are missing at least one, 0 are unreviewed.**
+**1028 actions: 1006 have all three paths, 22 are missing at least one, 0 are unreviewed.**
 
 ## API /api/account/admin
 
@@ -956,6 +956,9 @@ Every action a player or the server can take, read from the code, and the tests 
 | `progression/premiumCosmetics.ts premiumSetOf` | [unit/progression/premiumSetOf.test.ts](unit/progression/premiumSetOf.test.ts) | yes | yes | yes | unit/progression/premiumSetOf: every piece finds its set; sad: story court, scene banner, jersey, a key in the wrong slot; invalid: empty or unknown key. |
 | `progression/premiumCosmetics.ts setItem` | [unit/progression/premiumPrice.test.ts](unit/progression/premiumPrice.test.ts) | yes | n/a: it only names the item | n/a: the set is typed |  |
 | `progression/premiumCosmetics.ts setPieces` | [unit/progression/premiumSetOf.test.ts](unit/progression/premiumSetOf.test.ts) | yes | n/a: every set has four pieces | n/a: the set is typed | unit/progression/premiumSetOf: four pieces per set, Meadow's in order (color, ring kept as citrus, banner, court). |
+| `progression/rankShare.ts rankShareText` | [unit/progression/rankShareText.test.ts](unit/progression/rankShareText.test.ts) | yes | yes | yes | Happy: today's win with theme; sad: a closed board reads "Finished" and a loss from the GM's side; invalid: an empty result or NaN power is left out. Journey seasonal/dailyDraft shares from the card. |
+| `progression/rankShare.ts resultFromSide` | [unit/progression/rankShareText.test.ts](unit/progression/rankShareText.test.ts) | yes | yes | n/a: callers check the format (rankShareText) |  |
+| `progression/rankShare.ts siteLink` | [unit/progression/rankShareText.test.ts](unit/progression/rankShareText.test.ts) | yes | n/a: any path makes a link | yes | A path without the leading slash still makes a good link. |
 | `progression/ratingPay.ts activeSince` | [unit/progression/placesOnBoards.test.ts](unit/progression/placesOnBoards.test.ts), [unit/progression/ratingActiveSince.test.ts](unit/progression/ratingActiveSince.test.ts) | yes | n/a: date arithmetic with no refusal case | n/a: now is always the server or browser clock | unit/progression/ratingActiveSince.test.ts: exactly 14 x 24 h to the ms (also across the November clock change), the edge game is on ratingBoard and 1 ms earlier is not, now untouched. |
 | `progression/ratingPay.ts hourlyCoins` | [unit/progression/hourlyRatingCoins.test.ts](unit/progression/hourlyRatingCoins.test.ts), [unit/progression/ratingHourlyPrizes.test.ts](unit/progression/ratingHourlyPrizes.test.ts) | yes | yes | yes |  |
 | `progression/ratingPay.ts hourlyPrizes` | [unit/progression/ratingHourlyPrizes.test.ts](unit/progression/ratingHourlyPrizes.test.ts) | yes | n/a: a lookup with no refusal case | yes | unit/progression/ratingHourlyPrizes.test.ts: 5 prizes biggest first, Standard bigger place for place, shown = paid (hourlyCoins); unknown/empty/wrong-case mode gets the smaller prizes. |

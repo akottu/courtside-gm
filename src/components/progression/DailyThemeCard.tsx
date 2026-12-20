@@ -1,6 +1,8 @@
 "use client";
 
 import RankLine from "./RankLine";
+import ShareRankButton from "./ShareRankButton";
+import { rankShareText, siteLink } from "@/domain/progression/rankShare";
 import { ThemeMark } from "@/components/ui/TeamBadge";
 import RowHeader from "@/components/ui/RowHeader";
 import GmLabel from "@/components/ui/GmLabel";
@@ -207,6 +209,20 @@ export default function DailyThemeCard({
         <Link href={`/draft?daily=${dateLabel}`} className={`${btnDaily} min-h-[46px] flex-1`}>
           {mine && !past ? "Try again" : "Play today’s draft"}
         </Link>
+        {mine && (
+          <ShareRankButton
+            text={rankShareText({
+              board: "daily",
+              label: shownTheme.name,
+              past,
+              rank: myRank,
+              seriesResult: mine.seriesResult,
+              won: mine.userWon,
+              power: mine.avgRating,
+            })}
+            url={siteLink(`/draft?daily=${dateLabel}`)}
+          />
+        )}
         <button onClick={toggle} aria-expanded={expanded} className={`${btnOutline} min-h-[46px]`}>
           Standings <Icon name={expanded ? "keyboard_arrow_up" : "keyboard_arrow_down"} />
         </button>
