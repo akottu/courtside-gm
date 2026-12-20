@@ -27,6 +27,7 @@ import { takenFrom } from "@/components/draft/PoolPlayersSheet";
 import ChemistryOffNote from "@/components/draft/ChemistryOffNote";
 import FallingMatchClock from "@/components/draft/FallingMatchClock";
 import UpNext from "@/components/draft/UpNext";
+import LockerRoomPanel from "@/components/draft/LockerRoomPanel";
 import GiveTakePairCard from "@/components/draft/GiveTakePairCard";
 import GiveTakeBoard from "@/components/draft/GiveTakeBoard";
 import { giveTakePairOf } from "@/domain/modes/giveAndTake";
@@ -911,6 +912,8 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                   )}
                   {/* Open Book (matches from before Dec 20 2026): both GMs see every player still to come, in order. */}
                   {matchMode(match) === "open-book" && <UpNext draft={s} />}
+                  {/* Locker Room: what the player up would do for each side, and each side's bonuses. */}
+                  {s.lockerRoom && <LockerRoomPanel draft={s} opponent={opp} />}
                   {matchMode(match) === "luxury-tax" && <LuxuryTaxMeter draft={s} opponent={opp} />}
                   {s.war ? (
                     // Bidding War: raise $1 or drop out on your turn, on the server's clock.
@@ -1188,6 +1191,7 @@ function FinishedMatch({
             </div>
             {shown.market && <MarketMoves draft={shown} opponent={opp} />}
             {mode === "full-gm" && <FullGmFrontOffice draft={s} opponent={opp} />}
+            {s.lockerRoom && <LockerRoomPanel draft={s} opponent={opp} final />}
           </div>
         }
         actions={

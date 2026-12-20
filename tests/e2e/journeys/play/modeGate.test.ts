@@ -49,7 +49,7 @@ const GATED: { path: string; id: string }[] = [
   { path: "/downhill", id: "downhill" },
   { path: "/one-man-show", id: "one-man-show" },
   { path: "/snake-draft", id: "snake-draft" },
-  { path: "/mulligan", id: "mulligan" },
+  { path: "/locker-room", id: "locker-room" },
   { path: "/pick-auction", id: "pick-auction" },
   { path: "/stock-market", id: "stock-market" },
 ];

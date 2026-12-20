@@ -26,6 +26,7 @@ export const MODE_INFO: Record<string, { name: string; icon: IconName; color: st
   "second-price": { name: "Second Price", icon: "counter_2", color: ALT_MODE_COLOR },
   "open-book": { name: "Open Book", icon: "visibility", color: ALT_MODE_COLOR },
   "give-and-take": { name: "Give and Take", icon: "balance", color: ALT_MODE_COLOR },
+  "locker-room": { name: "Locker Room", icon: "door_open", color: ALT_MODE_COLOR },
   "luxury-tax": { name: "Luxury Tax", icon: "diamond", color: ALT_MODE_COLOR },
   steal: { name: "Steal", icon: "back_hand", color: ALT_MODE_COLOR },
   "bidding-war": { name: "Bidding War", icon: "gavel", color: ALT_MODE_COLOR },

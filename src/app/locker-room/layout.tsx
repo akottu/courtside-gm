@@ -4,15 +4,15 @@ import ModeGate from "@/components/modes/ModeGate";
 import PoolDataGate from "@/components/players/PoolDataGate";
 
 export const metadata: Metadata = pageMeta({
-  path: "/mulligan",
-  title: "Mulligan — Call a Do-Over in an NBA Auction Draft",
+  path: "/locker-room",
+  title: "Locker Room — Build a Team, Not a List",
   description:
-    "A blind-bid NBA draft where, once a draft, you can cancel a sale you lost and bid on the player again, with both first bids showing. Against the CPU, a friend or online.",
+    "An NBA auction draft where famous duos, rivals, ring culture, eras and bargains add power, and too many stars cost it. Against the CPU, a friend or online.",
 });
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <ModeGate mode="mulligan">
+    <ModeGate mode="locker-room">
       <PoolDataGate>{children}</PoolDataGate>
     </ModeGate>
   );

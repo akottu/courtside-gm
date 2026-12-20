@@ -48,7 +48,7 @@ alter table public.matches add constraint matches_mode_valid check (
     'standard', 'blacktop', 'full-gm', 'deficit', 'mystery', 'nomination', 'sunk-cost', 'xfactor',
     'second-price', 'package-deal', 'downhill', 'falling-price', 'open-book', 'luxury-tax', 'steal',
     'bidding-war', 'one-man-show', 'snake-draft', 'mulligan', 'cut-and-choose', 'stock-market', 'franchise-tag',
-    'pick-auction', 'give-and-take'
+    'pick-auction', 'give-and-take', 'locker-room'
   )
 );
 

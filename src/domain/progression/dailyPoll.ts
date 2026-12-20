@@ -37,7 +37,7 @@ export const POLL_MODES = [
   "downhill",
   "one-man-show",
   "snake-draft",
-  "mulligan",
+  "locker-room",
   "pick-auction",
   "stock-market",
   "cinderella",
@@ -53,7 +53,10 @@ export const POLL_MODES = [
  * Modes that took another's place in the list: on the days before `from` the
  * old mode keeps its place, so a poll already voted on keeps its pair.
  */
-const REPLACED = [{ mode: "give-and-take", old: "open-book", from: "2026-12-20" }] as const;
+const REPLACED = [
+  { mode: "give-and-take", old: "open-book", from: "2026-12-20" },
+  { mode: "locker-room", old: "mulligan", from: "2026-12-21" },
+] as const;
 type RetiredPollMode = (typeof REPLACED)[number]["old"];
 export type PollMode = (typeof POLL_MODES)[number] | RetiredPollMode;
 
@@ -69,7 +72,7 @@ const ADDED: Partial<Record<(typeof POLL_MODES)[number], string>> = {
   "bidding-war": "2026-12-11",
   "one-man-show": "2026-12-11",
   "snake-draft": "2026-12-11",
-  mulligan: "2026-12-11",
+  "locker-room": "2026-12-11",
   "pick-auction": "2026-12-11",
   "stock-market": "2026-12-11",
   cinderella: "2026-12-11",

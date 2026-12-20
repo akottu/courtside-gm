@@ -59,6 +59,7 @@ import { facilityFor, gmSpread, gmTeamStrength } from "@/domain/modes/fullGm";
 import { ONE_MAN_REST_WEIGHT, ONE_MAN_STAR_WEIGHT, oneManAdjust } from "@/domain/modes/oneManShow";
 import { luckWinProbability, standardSpread } from "@/domain/simulation/luck";
 import { expandPackageRoster } from "@/domain/modes/packageDeal";
+import { lockerRoomAdjust } from "@/domain/modes/lockerRoom";
 import { withSeed } from "@/domain/rng";
 import { chooseHints, isMysteryDraft, mysteryView } from "./mysteryBrain";
 import type { HintType } from "@/domain/modes/mystery";
@@ -93,6 +94,7 @@ export const BRAIN_MODES = [
   "franchise-tag",
   "pick-auction",
   "give-and-take",
+  "locker-room",
 ] as const;
 export type BrainMode = (typeof BRAIN_MODES)[number];
 
@@ -101,6 +103,7 @@ export function cpuModeOf(state: DraftState): BrainMode {
   if (state.mode && (BRAIN_MODES as readonly string[]).includes(state.mode)) return state.mode as BrainMode;
   if (state.packages) return "package-deal";
   if (state.giveTake) return "give-and-take";
+  if (state.lockerRoom) return "locker-room";
   const rules = rulesOf(state).id;
   if (rules === "blacktop") return "blacktop";
   if (rules === "full-gm") return "full-gm";
@@ -458,6 +461,12 @@ export function cpuWinChance(state: DraftState): number {
     const lean = oneManAdjust({ userRoster: user, cpuRoster: cpu });
     tax.user -= lean.user;
     tax.cpu -= lean.cpu;
+  }
+  // Locker Room: each side's bonuses, less the other side's anchor.
+  if (state.lockerRoom) {
+    const adj = lockerRoomAdjust({ userRoster: user, cpuRoster: cpu, category: state.category });
+    tax.user -= adj.user;
+    tax.cpu -= adj.cpu;
   }
   const gap =
     teamStrength(cpu) +

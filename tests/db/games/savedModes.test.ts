@@ -31,6 +31,7 @@ describe("games/savedModes", () => {
     "second-price": true,
     "open-book": true,
     "give-and-take": true,
+    "locker-room": true,
     "luxury-tax": true,
     steal: true,
     "bidding-war": true,

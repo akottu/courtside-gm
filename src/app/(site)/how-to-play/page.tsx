@@ -68,7 +68,11 @@ const MODES: [string, string, string][] = [
     "/snake-draft",
     "No money: take turns picking from a board of twelve, 1-2-2-2-2-1, like a real draft.",
   ],
-  ["Mulligan", "/mulligan", "Once a draft, lose a player you bid on and call a do-over: he goes straight back up."],
+  [
+    "Locker Room",
+    "/locker-room",
+    "Famous duos, rivals, rings, eras and bargains add power; too many stars cost it. Build a team, not a list.",
+  ],
   [
     "Pick Auction",
     "/pick-auction",

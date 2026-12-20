@@ -78,6 +78,7 @@ export const ARENA_MODES = [
   "franchise-tag",
   "pick-auction",
   "give-and-take",
+  "locker-room",
 ] as const satisfies readonly BrainMode[];
 export type ArenaMode = (typeof ARENA_MODES)[number];
 
@@ -208,6 +209,9 @@ function newDraft(mode: ArenaMode, poolId: string, seed: string): DraftState {
       break;
     case "give-and-take":
       s = createGiveTakeDraft(poolId, "starter");
+      break;
+    case "locker-room":
+      s = { ...createModeDraft({ ...base, pool: drawPool(poolId) }), lockerRoom: true };
       break;
     case "xfactor":
       s = withXFactor(createModeDraft({ ...base, pool: drawPool(poolId) }));

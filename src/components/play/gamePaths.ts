@@ -15,7 +15,7 @@ export const CPU_GAME_PATHS: ReadonlySet<string> = new Set([
   "/full-gm",
   "/gauntlet",
   "/luxury-tax",
-  "/mulligan",
+  "/locker-room",
   "/mystery",
   "/nomination",
   "/one-man-show",

@@ -28,6 +28,7 @@ import type { CpuDifficulty } from "@/domain/cpu/cpu";
 import { random } from "@/domain/rng";
 import { createPackageDraft, expandPackageRoster, PACKAGE_PAIRS } from "./packageDeal";
 import { createGiveTakeDraft, GIVE_TAKE_PAIRS } from "./giveAndTake";
+import { lockerRoomAdjust, lockerRoomBonuses, ownBonus } from "./lockerRoom";
 import { withXFactor } from "./xfactor";
 import { xfactorSeries } from "./xfactorSeries";
 import { simulateSeries, teamStrength, type SeriesResult } from "@/domain/simulation/simulation";
@@ -76,7 +77,8 @@ export type GameModeId =
   | "stock-market"
   | "franchise-tag"
   | "pick-auction"
-  | "give-and-take";
+  | "give-and-take"
+  | "locker-room";
 
 /** Sunk Cost: $50 each, since lost bids are spent too. */
 export const SUNK_COST_BUDGET = 50;
@@ -319,6 +321,19 @@ export const GAME_MODES: GameModeDef[] = [
     poolSize: 10,
     // A mulligan is called after a sale, which a list written up front can't do.
     sealed: false,
+    // Replaced by Locker Room (Dec 20 2026: a small rule that changed little); kept so games already made in it still show.
+    available: false,
+  },
+  {
+    id: "locker-room",
+    name: "Locker Room",
+    emoji: "🚪",
+    color: ALT_MODE_COLOR,
+    tagline: "Duos, rivals, rings, eras and bargains add power · too many stars cost it",
+    rules: "standard",
+    budget: STARTING_BUDGET,
+    poolSize: 10,
+    sealed: true,
     available: true,
   },
   {
@@ -543,6 +558,7 @@ export function createMatchDraft(modeId: GameModeId, category: string, xfactor =
     ...(mode.id === "downhill" ? { downhill: { user: null, cpu: null } } : {}),
     ...(mode.id === "one-man-show" ? { oneManShow: true } : {}),
     ...(mode.id === "mulligan" ? { mulligan: freshMulligans() } : {}),
+    ...(mode.id === "locker-room" ? { lockerRoom: true } : {}),
   };
   // Stock Market: the market opens on the board as dealt (opening ratings, first arrows).
   if (mode.id === "stock-market") return withMarket(full);
@@ -597,6 +613,9 @@ export function modeStrength(
   if (mode.id === "luxury-tax")
     return teamStrength(roster) + chemistryBoost(roster, category) - luxuryTax(spentOn(roster));
   if (mode.id === "one-man-show") return oneManStrength(roster) + chemistryBoost(roster, category);
+  // Locker Room: its own bonuses (an opposing anchor comes off in the series: lockerRoomAdjust).
+  if (mode.id === "locker-room")
+    return teamStrength(roster) + chemistryBoost(roster, category) + ownBonus(lockerRoomBonuses(roster, category));
   return teamStrength(roster) + chemistryBoost(roster, category);
 }
 
@@ -629,6 +648,11 @@ export function simulateMatchSeries(modeId: GameModeId, state: DraftState): Seri
   }
   if (mode.id === "one-man-show") {
     return simulateSeries(state.userRoster, state.cpuRoster, state.category, "pvp", { adjust: oneManAdjust(state) });
+  }
+  if (mode.id === "locker-room") {
+    return simulateSeries(state.userRoster, state.cpuRoster, state.category, "pvp", {
+      adjust: lockerRoomAdjust(state),
+    });
   }
   return simulateSeries(state.userRoster, state.cpuRoster, state.category, "pvp");
 }
