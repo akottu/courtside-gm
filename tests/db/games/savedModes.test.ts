@@ -30,6 +30,7 @@ describe("games/savedModes", () => {
     xfactor: true,
     "second-price": true,
     "open-book": true,
+    "give-and-take": true,
     "luxury-tax": true,
     steal: true,
     "bidding-war": true,

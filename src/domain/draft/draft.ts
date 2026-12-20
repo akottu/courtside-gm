@@ -6,6 +6,8 @@ import type { MulliganOffer, MulliganState } from "@/domain/modes/mulligan";
 import { marketAfterSale, marketView, type MarketState } from "@/domain/modes/stockMarket";
 import { tagPrice, type Tags } from "@/domain/modes/franchiseTag";
 import type { PickAuctionState } from "@/domain/modes/pickAuction";
+import type { GiveTakeState } from "@/domain/modes/giveAndTake";
+import { giveTakeBid } from "@/domain/cpu/giveTakeBrain";
 import { drawFromPool } from "@/domain/players/categories";
 import {
   brainBid,
@@ -56,6 +58,10 @@ export interface RevealInfo {
   lostBid?: number;
   /** Pick Auction: the bids tied and the winner had the edge. */
   pickTie?: boolean;
+  /** Give and Take: the pair, the better player the winner got and the other player the other side got. */
+  given?: { better: Player; worse: Player };
+  /** Give and Take: the bids were equal and the winner had more money left. */
+  moneyTie?: boolean;
   /** Franchise Tag: he was tagged (by these sides), so the winner paid `price` for a bid of `bid`. */
   tagged?: { by: Side[]; bid: number; price: number };
   // Sealed lists only: a bid this side had listed but could no longer
@@ -189,6 +195,8 @@ export interface DraftState {
   downhill?: { user: number | null; cpu: number | null };
   /** One-Man Show (src/domain/modes/oneManShow): the power counts its best player double, the rest half. */
   oneManShow?: boolean;
+  /** Give and Take: each stand-in's pair, one per position (src/domain/modes/giveAndTake). */
+  giveTake?: GiveTakeState;
   /** Package Deal: each stand-in player id's real pair of players (src/domain/modes/packageDeal). */
   packages?: Record<number, [Player, Player]>;
   /** X-Factor (Custom Games only): every pool player's trait and its chance per game (src/domain/modes/xfactor). */
@@ -387,6 +395,8 @@ function normalizeAction(action: BidAction, budget: number): { passed: boolean; 
  * (flipPerspective) with their own difficulty.
  */
 export function cpuActionFor(state: DraftState, difficulty: CpuDifficulty | undefined = state.difficulty): BidAction {
+  // Give and Take: a bid on the gap between the pair's two players.
+  if (state.giveTake) return state.phase === "bidding" ? giveTakeBid(state, difficulty) : { passed: true };
   // Pick Auction: a bid for the next pick, on what the player it would take is worth to it.
   if (state.pick) return state.phase === "bidding" ? brainPickBid(state, difficulty) : { passed: true };
   if (!state.currentPlayer) return { passed: true };
@@ -454,6 +464,8 @@ function downhillClamp(state: DraftState, side: Side, action: BidAction): BidAct
 export function resolveRound(state: DraftState, userAction: BidAction, cpuAction: BidAction): DraftState {
   // Pick Auction: the bids are for the next pick; the winner then chooses a player.
   if (state.pick) return resolvePickBids(state, userAction, cpuAction);
+  // Give and Take: the winner gets the pair's better player, the other side the other one.
+  if (state.giveTake) return resolveGiveTakeBids(state, userAction, cpuAction);
   const resolved = resolveBids(state, userAction, cpuAction);
   // Franchise Tag: a tagged player's price changes (half for his tagger, double for the other GM).
   const sold =
@@ -498,6 +510,73 @@ function resolvePickBids(state: DraftState, userAction: BidAction, cpuAction: Bi
       edge: tie ? otherSide(edge) : edge,
       won: { side, price, userBid: u.bid, cpuBid: c.bid, userPassed: u.passed, cpuPassed: c.passed, tie },
     },
+  };
+}
+
+/**
+ * Give and Take: both bids are in for the pair up. The higher pays its bid (a
+ * pass is $0) and gets the better player; the other side gets the other one
+ * for free, both at the pair's position. Equal bids go to the side with more
+ * money left, then a coin flip. Every pair is settled the first time: nothing
+ * goes back in the queue.
+ */
+function resolveGiveTakeBids(state: DraftState, userAction: BidAction, cpuAction: BidAction): DraftState {
+  if (state.phase !== "bidding" || !state.currentPlayer || !state.giveTake) return state;
+  const pair = state.giveTake.pairs[state.currentPlayer.id];
+  if (!pair) return state;
+  const u = normalizeAction(userAction, state.userBudget);
+  const c = normalizeAction(cpuAction, state.cpuBudget);
+  let winner: Side;
+  let moneyTie = false;
+  let coinFlip = false;
+  if (u.bid !== c.bid) winner = u.bid > c.bid ? "user" : "cpu";
+  else if (state.userBudget !== state.cpuBudget) {
+    winner = state.userBudget > state.cpuBudget ? "user" : "cpu";
+    moneyTie = true;
+  } else {
+    winner = random(`give-take-flip:${pair.id}`) < 0.5 ? "user" : "cpu";
+    coinFlip = true;
+  }
+  const price = winner === "user" ? u.bid : c.bid;
+  const bids = {
+    userBid: u.bid,
+    cpuBid: c.bid,
+    ...(u.passed ? { userPassed: true as const } : {}),
+    ...(c.passed ? { cpuPassed: true as const } : {}),
+  };
+  const seat = (roster: Roster, entry: RosterEntry): Roster => {
+    const next = [...roster];
+    const slot =
+      next[pair.slot] === null ? pair.slot : bestSlotForPosition(entry.player.positions, next, rulesOf(state));
+    if (slot >= 0) next[slot] = entry;
+    return next;
+  };
+  const won: RosterEntry = { player: pair.better, paid: price, ...bids };
+  const given: RosterEntry = { player: pair.worse, paid: 0, ...bids, auto: true };
+  const reveal: RevealInfo = {
+    player: state.currentPlayer,
+    userBid: u.bid,
+    cpuBid: c.bid,
+    userPassed: u.passed,
+    cpuPassed: c.passed,
+    winner,
+    amountPaid: price,
+    tie: false,
+    coinFlip,
+    given: { better: pair.better, worse: pair.worse },
+    ...(moneyTie ? { moneyTie: true } : {}),
+  };
+  return {
+    ...state,
+    userRoster: seat(state.userRoster, winner === "user" ? won : given),
+    cpuRoster: seat(state.cpuRoster, winner === "cpu" ? won : given),
+    ...(winner === "user" ? { userBudget: state.userBudget - price } : { cpuBudget: state.cpuBudget - price }),
+    phase: "revealing",
+    reveal,
+    pendingEntry: null,
+    placementOptions: null,
+    pendingSide: null,
+    history: [...state.history, { ...reveal, round: state.history.length + 1, autoAwarded: false }],
   };
 }
 

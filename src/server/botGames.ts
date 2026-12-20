@@ -102,7 +102,7 @@ export const BOT_MODES = [
   "sunk-cost",
   "xfactor",
   "second-price",
-  "open-book",
+  "give-and-take",
   "luxury-tax",
   "steal",
   "bidding-war",
@@ -124,7 +124,7 @@ export const BOT_MODES = [
 const ARENA_BOT_MODES = [
   "xfactor",
   "second-price",
-  "open-book",
+  "give-and-take",
   "luxury-tax",
   "steal",
   "bidding-war",

@@ -132,6 +132,21 @@ const STEPS: Record<string, RuleStep[]> = {
     PLACE,
     SERIES,
   ],
+  "give-and-take": [
+    {
+      title: "Five pairs, all shown",
+      text: `Ten players in ${ROSTER_SIZE} pairs, one pair per position, PG to C. You see every pair, and the order they come up in, from the start. $${STARTING_BUDGET} each.`,
+    },
+    {
+      title: "Win the bid, get the better one",
+      text: "You both bid blind on each pair, or pass ($0). The higher bid pays and gets the better player; the other side gets the other one for free. Equal bids go to whoever has more money left, then a coin flip.",
+    },
+    {
+      title: "Bid on the gap",
+      text: "Every pair fills a spot on both rosters, so a pair is worth the gap between its two players. Money left at the end is worth nothing.",
+    },
+    SERIES,
+  ],
   "luxury-tax": [
     {
       title: `Spend past $${LUX_SOFT_CAP}`,

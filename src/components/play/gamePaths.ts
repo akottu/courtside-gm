@@ -19,7 +19,7 @@ export const CPU_GAME_PATHS: ReadonlySet<string> = new Set([
   "/mystery",
   "/nomination",
   "/one-man-show",
-  "/open-book",
+  "/give-and-take",
   "/package-deal",
   "/pick-auction",
   "/playoff-run",

@@ -92,6 +92,7 @@ export const BRAIN_MODES = [
   "stock-market",
   "franchise-tag",
   "pick-auction",
+  "give-and-take",
 ] as const;
 export type BrainMode = (typeof BRAIN_MODES)[number];
 
@@ -99,6 +100,7 @@ export type BrainMode = (typeof BRAIN_MODES)[number];
 export function cpuModeOf(state: DraftState): BrainMode {
   if (state.mode && (BRAIN_MODES as readonly string[]).includes(state.mode)) return state.mode as BrainMode;
   if (state.packages) return "package-deal";
+  if (state.giveTake) return "give-and-take";
   const rules = rulesOf(state).id;
   if (rules === "blacktop") return "blacktop";
   if (rules === "full-gm") return "full-gm";
@@ -324,6 +326,9 @@ export function setTestSkill(skill: Skill | null): void {
 function skillFor(mode: BrainMode, tier: CpuTier): Skill {
   return testSkill ?? skillAt(sharpnessOf(mode, tier));
 }
+
+/** A level's skill in a mode (or the arena's test skill), for brains outside this file (src/domain/cpu/giveTakeBrain). */
+export const brainSkill = (mode: BrainMode, tier: CpuTier): Skill => skillFor(mode, tier);
 
 // ── Private randomness (never touches the game's streams) ──────────
 

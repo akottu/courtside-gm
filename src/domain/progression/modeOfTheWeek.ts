@@ -45,7 +45,7 @@ export const MODE_WEEK_MODES: GameMode[] = [
  * come when the change ships.
  */
 export const MODE_WEEK_JOINERS: { from: string; modes: GameMode[] }[] = [
-  { from: "2026-12-17", modes: ["open-book", "luxury-tax", "steal", "bidding-war"] },
+  { from: "2026-12-17", modes: ["give-and-take", "luxury-tax", "steal", "bidding-war"] },
   { from: "2026-12-24", modes: ["one-man-show"] },
   { from: "2026-12-31", modes: ["snake-draft", "mulligan", "pick-auction", "stock-market"] },
 ];

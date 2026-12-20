@@ -27,6 +27,9 @@ import { takenFrom } from "@/components/draft/PoolPlayersSheet";
 import ChemistryOffNote from "@/components/draft/ChemistryOffNote";
 import FallingMatchClock from "@/components/draft/FallingMatchClock";
 import UpNext from "@/components/draft/UpNext";
+import GiveTakePairCard from "@/components/draft/GiveTakePairCard";
+import GiveTakeBoard from "@/components/draft/GiveTakeBoard";
+import { giveTakePairOf } from "@/domain/modes/giveAndTake";
 import LuxuryTaxMeter from "@/components/draft/LuxuryTaxMeter";
 import SnakePicker from "@/components/draft/SnakePicker";
 import PickAuctionBoard from "@/components/draft/PickAuctionBoard";
@@ -619,8 +622,14 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                       : last.winner === "cpu"
                         ? `${opp} won`
                         : "tie, back in the pool"}
-                    {last.coinFlip ? " (coin flip)" : ""}
+                    {last.coinFlip ? " (coin flip)" : last.moneyTie ? " (more money left)" : ""}
                   </span>
+                  {last.given && last.winner ? (
+                    <span className="text-neutral-300">
+                      {" "}
+                      · you get {(last.winner === "user" ? last.given.better : last.given.worse).name}
+                    </span>
+                  ) : null}
                   {last.stolen ? (
                     <span className="text-amber-300">
                       {" "}
@@ -891,10 +900,16 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                         onBuy={(hint) => void act({ op: "hint", id: match.id, hint }).then(() => void hints.reload())}
                       />
                     </>
+                  ) : s.giveTake && giveTakePairOf(s, s.currentPlayer.id) ? (
+                    // Give and Take: the pair up, then all five pairs and how each went.
+                    <>
+                      <GiveTakePairCard pair={giveTakePairOf(s, s.currentPlayer.id)!} opponent={opp} />
+                      <GiveTakeBoard draft={s} opponent={opp} />
+                    </>
                   ) : (
                     <PlayerCard key={s.currentPlayer.id} player={s.currentPlayer} showRating size="md" />
                   )}
-                  {/* Open Book: both GMs see every player still to come, in order. */}
+                  {/* Open Book (matches from before Dec 20 2026): both GMs see every player still to come, in order. */}
                   {matchMode(match) === "open-book" && <UpNext draft={s} />}
                   {matchMode(match) === "luxury-tax" && <LuxuryTaxMeter draft={s} opponent={opp} />}
                   {s.war ? (

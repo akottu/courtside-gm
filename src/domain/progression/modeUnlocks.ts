@@ -53,7 +53,7 @@ export const MODE_UNLOCKS: ModeUnlock[] = [
   mode("deficit", "Deficit", "standard", 1),
   mode("full-gm", "Full GM", "blacktop", 2),
   mode("nomination", "Nomination", "mystery", 2),
-  mode("open-book", "Open Book", "mystery", 2),
+  mode("give-and-take", "Give and Take", "mystery", 2),
   mode("one-man-show", "One-Man Show", "blacktop", 2),
   mode("sunk-cost", "Sunk Cost", "deficit", 2),
   mode("mulligan", "Mulligan", "deficit", 2),
@@ -93,7 +93,7 @@ export const LEGACY_AFTER: Record<string, string> = {
   "full-gm": "blacktop",
   gauntlet: "blacktop",
   nomination: "mystery",
-  "open-book": "mystery",
+  "give-and-take": "mystery",
   "one-man-show": "blacktop",
   "sunk-cost": "deficit",
   mulligan: "deficit",
@@ -133,6 +133,20 @@ export const playsWord = (id: string | null, n: number) =>
 /** The purchased_cosmetics item for owning a mode. */
 export const modeItem = (id: string) => `mode:${id}`;
 
+/**
+ * Modes that took another's place: owning the old one (bought, or kept from
+ * before) owns the new one, so nobody loses a mode they paid for.
+ */
+export const REPLACED_MODES: Record<string, string> = {
+  "give-and-take": "open-book",
+};
+
+/** Whether `owned` (purchased_cosmetics) owns a mode, directly or through the mode it replaced. */
+export function ownsMode(owned: ReadonlySet<string>, id: string): boolean {
+  const old = REPLACED_MODES[id];
+  return owned.has(modeItem(id)) || (old !== undefined && owned.has(modeItem(old)));
+}
+
 /** What a player has played, from their saved games (by games.mode) and ratings (by format). */
 export interface ModePlays {
   saved: Record<string, number>;
@@ -171,7 +185,7 @@ export function modeStatuses(plays: ModePlays, owned: readonly string[]): ModeSt
   return MODE_UNLOCKS.map((m) => {
     const parent = m.after ? BY_ID.get(m.after) : undefined;
     const progress = Math.min(MODE_UNLOCK_GAMES, playsIn(plays, parent));
-    const via: ModeStatus["via"] = !m.after ? "free" : have.has(modeItem(m.id)) ? "owned" : null;
+    const via: ModeStatus["via"] = !m.after ? "free" : ownsMode(have, m.id) ? "owned" : null;
     return {
       id: m.id,
       name: m.name,

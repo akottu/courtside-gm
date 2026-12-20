@@ -27,6 +27,7 @@ import { drawPool, getPool } from "@/domain/players/pools";
 import type { CpuDifficulty } from "@/domain/cpu/cpu";
 import { random } from "@/domain/rng";
 import { createPackageDraft, expandPackageRoster, PACKAGE_PAIRS } from "./packageDeal";
+import { createGiveTakeDraft, GIVE_TAKE_PAIRS } from "./giveAndTake";
 import { withXFactor } from "./xfactor";
 import { xfactorSeries } from "./xfactorSeries";
 import { simulateSeries, teamStrength, type SeriesResult } from "@/domain/simulation/simulation";
@@ -74,7 +75,8 @@ export type GameModeId =
   | "cut-and-choose"
   | "stock-market"
   | "franchise-tag"
-  | "pick-auction";
+  | "pick-auction"
+  | "give-and-take";
 
 /** Sunk Cost: $50 each, since lost bids are spent too. */
 export const SUNK_COST_BUDGET = 50;
@@ -216,6 +218,20 @@ export const GAME_MODES: GameModeDef[] = [
     budget: STARTING_BUDGET,
     poolSize: 10,
     sealed: true,
+    // Replaced by Give and Take (Dec 20 2026: it was Standard with the order shown); kept so games already made in it still show.
+    available: false,
+  },
+  {
+    id: "give-and-take",
+    name: "Give and Take",
+    emoji: "⚖️",
+    color: ALT_MODE_COLOR,
+    tagline: "Five pairs, one per position, all shown · win the bid, get the better one; they get the other",
+    rules: "standard",
+    budget: STARTING_BUDGET,
+    poolSize: GIVE_TAKE_PAIRS * 2,
+    // Pairs, not players: a sealed list of player bids doesn't fit.
+    sealed: false,
     available: true,
   },
   {
@@ -428,6 +444,7 @@ const SHORT_NAMES: Partial<Record<GameModeId, string>> = {
   "second-price": "2nd Price",
   "package-deal": "Package",
   "bidding-war": "Bid War",
+  "give-and-take": "Give & Take",
 };
 
 /** Every rating a player has: the 1v1 modes, the CPU-only modes, then the two group modes. Keys match ratings.format. */
@@ -478,6 +495,10 @@ export function createMatchDraft(modeId: GameModeId, category: string, xfactor =
     // Pairs stand in for players (src/domain/modes/packageDeal); both GMs are people.
     const draft = createPackageDraft(category, "starter");
     return { ...draft, mode: mode.id, economyBudget: mode.budget, humans: ["user", "cpu"] };
+  }
+  if (mode.id === "give-and-take") {
+    // Pairs stand in for players here too (src/domain/modes/giveAndTake).
+    return { ...createGiveTakeDraft(category, "starter"), economyBudget: mode.budget, humans: ["user", "cpu"] };
   }
   const pool =
     mode.id === "blacktop" || mode.id === "full-gm"

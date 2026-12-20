@@ -1,7 +1,7 @@
 /**
  * Journey: the game-mode pages load for a visitor, set up for that mode:
  * the CPU draft modes (/draft, /blacktop, /deficit, /downhill, /one-man-show, /snake-draft, /mulligan, /pick-auction, /stock-market, /falling-price,
- * /bidding-war, /full-gm, /luxury-tax, /mystery, /nomination, /open-book, /package-deal, /second-price, /steal, /sunk-cost,
+ * /bidding-war, /full-gm, /luxury-tax, /mystery, /nomination, /give-and-take, /package-deal, /second-price, /steal, /sunk-cost,
  * /x-factor) with the pool asked for, the runs (/gauntlet,
  * /playoff-run) at their start, and /sealed-list, /read-the-room and /tag-team, group games only, which
  * explains itself and sends the player to set one up.
@@ -46,7 +46,7 @@ const DRAFT_MODES: { path: string; label: string; id: string }[] = [
   { path: "/bidding-war", label: "Bidding War", id: "bidding-war" },
   { path: "/mystery", label: "Mystery", id: "mystery" },
   { path: "/nomination", label: "Nomination", id: "nomination" },
-  { path: "/open-book", label: "Open Book", id: "open-book" },
+  { path: "/give-and-take", label: "Give and Take", id: "give-and-take" },
   { path: "/package-deal", label: "Package Deal", id: "package-deal" },
   { path: "/second-price", label: "Second Price", id: "second-price" },
   { path: "/sunk-cost", label: "Sunk Cost", id: "sunk-cost" },

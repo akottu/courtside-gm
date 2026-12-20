@@ -13,10 +13,10 @@ import { poolSize } from "@/domain/players/pools";
 import { withSeed } from "@/domain/rng";
 import { ROSTER_SIZE } from "@/domain/types";
 
-/** Players a game of this mode really deals from a big pool (a Package Deal pair is two). */
+/** Players a game of this mode really deals from a big pool (a Package Deal or Give and Take pair is two). */
 function dealt(modeId: (typeof GAME_MODES)[number]["id"]): number {
   const d = withSeed(`needed-${modeId}`, () => createMatchDraft(modeId, "all-decades"));
-  return d.packages ? Object.keys(d.packages).length * 2 : d.pool.length;
+  return d.packages || d.giveTake ? Object.keys(d.packages ?? d.giveTake!.pairs).length * 2 : d.pool.length;
 }
 
 // ── Happy path ────────────────────────────────────────────────────────────────
