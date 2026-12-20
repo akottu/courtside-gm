@@ -18,15 +18,14 @@ import { newGm } from "../../../helpers/playMatch";
 
 const browser = useBrowser();
 
-/** Two players from the same franchise in `pool`, and one from a franchise none of the others share. */
+/** Two players from the same franchise in `pool` (none of `skipTeams`), and one from another franchise. */
 function teammatesAndLoner(pool: Player[], skipTeams: string[]): { pair: [Player, Player]; loner: Player } {
   const byTeam = new Map<string, Player[]>();
   for (const p of pool) byTeam.set(p.teams[0], [...(byTeam.get(p.teams[0]) ?? []), p]);
   const team = Array.from(byTeam.keys()).find((t) => !skipTeams.includes(t) && byTeam.get(t)!.length >= 2)!;
   const [a, b] = byTeam.get(team)!;
-  const loner = pool.find(
-    (p) => p.teams[0] !== team && !skipTeams.includes(p.teams[0]) && byTeam.get(p.teams[0])!.length === 1,
-  )!;
+  // Chemistry is per roster: he only needs no teammate on his own.
+  const loner = pool.find((p) => p.teams[0] !== team && !skipTeams.includes(p.teams[0]))!;
   return { pair: [a, b], loner };
 }
 
