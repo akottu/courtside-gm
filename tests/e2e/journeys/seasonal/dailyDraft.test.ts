@@ -14,7 +14,7 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { appUrl, assertNoPageErrors, useBrowser, type JourneyPage } from "../../../helpers/journey";
+import { appUrl, assertNoPageErrors, BASE_URL, useBrowser, type JourneyPage } from "../../../helpers/journey";
 import { savedGameOf, textOf } from "../../../helpers/journeyPages";
 import { playToResult, savedSeriesResult } from "../../../helpers/playDraft";
 import { gamesOf, playerWith, todaysDaily } from "../../../helpers/journeyFlows";
@@ -85,6 +85,31 @@ test("a player already on today's board is offered Try again, which starts a fre
     .waitFor();
   assert.equal((await gamesOf(id)).length, 1, "the earlier game is untouched");
   assertNoPageErrors(jp, "Try again");
+  await jp.context.close();
+});
+
+test("a player on today's board shares their rank: their place, the theme, result and power, and a link to play it", async () => {
+  const today = todaysDaily();
+  const { jp, id } = await playerWith(browser(), { path: "/" });
+  await jp.context.grantPermissions(["clipboard-read", "clipboard-write"], { origin: BASE_URL });
+  // No share sheet, so the share is copied (Chromium on Linux has none; this makes it certain).
+  await jp.page.addInitScript(() => Object.defineProperty(navigator, "share", { value: undefined }));
+  // Starting state: a 4-2 win in today's Daily Draft with a final team score of 71.5.
+  await savedGameOf(id, { category: today.themeId, user_avg_rating: 70, user_final_rating: 71.5 });
+  await jp.page.reload();
+  const card = dailyCard(jp);
+  await card.getByText(/Ranked \d+(st|nd|rd|th)/).waitFor();
+  await card.getByRole("button", { name: "Share your rank" }).click();
+  await card.getByRole("button", { name: "Copied your rank" }).waitFor();
+
+  const copied = await jp.page.evaluate(() => navigator.clipboard.readText());
+  const themeName = today.themeName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  assert.match(
+    copied,
+    new RegExp(`^Ranked \\d+(st|nd|rd|th) on today's Daily Draft \\(${themeName}\\) · W 4-2 · Power 71\\.5`),
+  );
+  assert.ok(copied.endsWith(`/draft?daily=${today.date}`), copied);
+  assertNoPageErrors(jp, "share rank");
   await jp.context.close();
 });
 

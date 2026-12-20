@@ -1,6 +1,8 @@
 "use client";
 
 import RankLine from "./RankLine";
+import ShareRankButton from "./ShareRankButton";
+import { rankShareText, siteLink } from "@/domain/progression/rankShare";
 import { refreshOnReturn } from "@/hooks/pollWhileVisible";
 import { PoolLabel } from "@/components/ui/TeamBadge";
 import { EVENT_ICONS } from "@/components/home/eventSymbols";
@@ -186,6 +188,20 @@ export default function WeeklyChallenge({
           <button onClick={() => void signInWithGoogle()} className={`${btnWeekly} min-h-[46px] flex-1`}>
             Sign in to play
           </button>
+        )}
+        {mine && (
+          <ShareRankButton
+            text={rankShareText({
+              board: "weekly",
+              label: shownWeek.categoryName,
+              past,
+              rank: myRank,
+              seriesResult: mine.series_result,
+              won: mine.user_won,
+              power: Number(mine.team_rating),
+            })}
+            url={siteLink(`/draft?challenge=${thisWeek.week}`)}
+          />
         )}
         <button onClick={toggle} aria-expanded={expanded} className={`${btnOutline} min-h-[46px]`}>
           Standings <Icon name={expanded ? "keyboard_arrow_up" : "keyboard_arrow_down"} />

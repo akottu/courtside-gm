@@ -1,6 +1,8 @@
 "use client";
 
 import RankLine from "./RankLine";
+import ShareRankButton from "./ShareRankButton";
+import { rankShareText, siteLink } from "@/domain/progression/rankShare";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Coins from "@/components/ui/Coins";
@@ -114,6 +116,20 @@ export default function ModeOfTheWeekCard({ expanded, onToggle }: { expanded: bo
           <button onClick={() => void signInWithGoogle()} className={btnMode}>
             Sign in to play
           </button>
+        )}
+        {me && (
+          <ShareRankButton
+            text={rankShareText({
+              board: "modeWeek",
+              label: mode?.name ?? shown.mode,
+              past,
+              rank: myRank,
+              seriesResult: me.series_result,
+              won: me.user_won,
+              power: me.team_rating,
+            })}
+            url={siteLink(href)}
+          />
         )}
         <button onClick={onToggle} aria-expanded={expanded} className={`${btnOutline} min-h-[46px]`}>
           Standings <Icon name={expanded ? "keyboard_arrow_up" : "keyboard_arrow_down"} />

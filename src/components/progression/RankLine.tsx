@@ -1,10 +1,5 @@
 import { ordinal } from "@/domain/progression/ratingPay";
-
-/** "W 4-1" or "L 2-4", from the player's side (series results are saved winner-first, "4-1"). */
-export function resultFromSide(seriesResult: string, won: boolean): string {
-  const [hi, lo] = seriesResult.split("-");
-  return won ? `W ${hi}-${lo}` : `L ${lo}-${hi}`;
-}
+import { resultFromSide } from "@/domain/progression/rankShare";
 
 /**
  * The player's line on a board card (Daily Draft, Weekly Challenge, Mode of the Week):
