@@ -22,6 +22,11 @@ export const TUTORIAL_SEEN_KEY = "courtside-gm-tutorial-seen";
 export const FIRST_VISIT_ATTRIBUTE = "data-first-visit";
 /** How long the home page stays hidden at most, should the move to the draft never come. */
 export const FIRST_VISIT_HIDE_MS = 4000;
+/**
+ * Session storage: where a first visit came from (document.referrer), kept across the move into the first draft,
+ * which is a full page load whose referrer is the home page (src/data/track visitSource).
+ */
+export const LANDING_REFERRER_KEY = "cgm-landing-referrer";
 /** A signed-in browser's Supabase session (sb-<project>-auth-token). */
 export const SESSION_KEY = /^sb-.+-auth-token$/;
 /** Search engines and page checkers: they get the home page, never a draft. */

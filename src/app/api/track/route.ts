@@ -9,7 +9,7 @@ export const fetchCache = "force-no-store";
  * the page and a few small properties. Written with the service role into
  * funnel_events, which nobody can read or write from the browser.
  */
-const EVENTS = new Set(["visit", "came_back", "draft_started", "draft_finished", "shared"]);
+const EVENTS = new Set(["visit", "came_back", "draft_started", "draft_finished", "shared", "first_draft_shown"]);
 
 export async function POST(request: Request) {
   const raw = await request.text();

@@ -1,6 +1,6 @@
 /**
  * Journey: a guest's first visit (src/domain/draft/firstDraft). The home page sends someone who has never been
- * here straight into a first draft (the 50 greatest, a Pro CPU) with no popups, a line of coaching above the board
+ * here straight into a first draft, before any of its own JavaScript loads (FirstVisitGate), (the 50 greatest, a Pro CPU) with no popups, a line of coaching above the board
  * that follows the bidding, and at the end a result that points to running it back and today's draft. After that
  * first look the home page stays the home page.
  */
@@ -58,6 +58,21 @@ test("a first draft played to the end shows how it went and where to go next", a
   await card.getByRole("button", { name: "Today's draft" }).waitFor();
   await card.getByRole("button", { name: /Sign in with Google/ }).waitFor();
   assertNoPageErrors(jp, "first draft result");
+  await jp.context.close();
+});
+
+test("a first visit from a link keeps the link's query (utm_source…) on its way into the first draft", async () => {
+  const jp = await visitorPage(browser(), { onboarded: false });
+  await jp.page.goto(appUrl("/?utm_source=reddit"));
+  await jp.page.waitForURL(/\/draft\?/);
+  const url = new URL(jp.page.url());
+  assert.equal(url.searchParams.get("utm_source"), "reddit");
+  assert.equal(url.searchParams.get("first"), "1");
+  await jp.page
+    .getByRole("status")
+    .filter({ hasText: /Your first draft/i })
+    .waitFor();
+  assertNoPageErrors(jp, "first visit from a link");
   await jp.context.close();
 });
 

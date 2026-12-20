@@ -1,3 +1,7 @@
+"use client";
+
+import { useEffect } from "react";
+import { trackFirstDraftShown } from "@/data/track";
 import { firstDraftCoach, type CoachLine } from "@/domain/draft/firstDraft";
 import type { DraftState } from "@/domain/draft/draft";
 
@@ -12,9 +16,10 @@ const TONE: Record<CoachLine["tone"], { box: string; title: string }> = {
 /**
  * A guest's first draft: one line of coaching above the board in place of a how-to-play popup (firstDraftCoach),
  * saying how the auction works, then after each sale who got him, for what, and what's left to spend on whom.
- * Read out when it changes.
+ * Read out when it changes. Its first showing is when the guest first sees the board (trackFirstDraftShown).
  */
 export default function FirstDraftCoach({ draft }: { draft: DraftState }) {
+  useEffect(() => trackFirstDraftShown(), []);
   const line = firstDraftCoach(draft);
   if (!line) return null;
   const tone = TONE[line.tone];
