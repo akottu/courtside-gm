@@ -20,6 +20,99 @@ export interface DevNote {
 
 export const DEV_NOTES: DevNote[] = [
   {
+    id: "2026-12-13",
+    range: "Dec 13 – 19, 2026",
+    headline: "Lineups stand on the court, achievements pay coins, and Franchise teams chase Triple Digits.",
+    added: [
+      [
+        "Lineups on the court",
+        "On the draft board and the results, starters now stand on the court as cards at their spots: the point guard at the top of the arc, the wings on the wings, the bigs by the rim. A card is outlined red when he's out of position, green with chemistry and yellow with both. Your Franchise team and the best teams on your profile look the same, on phones too.",
+      ],
+      [
+        "Tap a card for the full player",
+        "Tap a starter on the court to open his full card: a big jersey, position, price, season and team, rating, accolades and X-Factor. Tap again to shrink it back.",
+      ],
+      [
+        "Achievements pay coins",
+        "Every achievement now pays once, by its tier: 25 for Bronze, 100 for Silver, 500 for Gold and 2,500 for Platinum. The ones you already had are paid too, in full.",
+      ],
+      [
+        "Triple Digits",
+        "Get your Franchise team to 100 power and its number burns in fire colors on your team, the league table and your profile. The first time you ever do it pays 100,000 coins, and the first time in any later month pays 10,000. Everyone else in the league hears about it, and there's an achievement for it.",
+      ],
+      [
+        "Premium sets",
+        "Sixteen matching looks, from Inferno and Lightning to Dynasty and Championship Gold, each a name color, ring, banner and court unlocked by one achievement. One purchase gets all four pieces, from 10,000 coins, and an upgrade raises all four. If you already owned a piece, you have the rest of its set.",
+      ],
+      [
+        "Courts that tell a story",
+        "Twelve Premium courts, including Heat Check, The Finals, Rucker Park and Theme Park, play out a story from tier III, like a fire that burns Heat Check's floor until a phoenix brings it back. Other courts have new effects at each tier, and every court now has a hoop.",
+      ],
+      [
+        "Build your own banner and court",
+        "Pick a style and your own colors: fades, blends, three colors or stripes for banners; a solid, fading, striped or checked lane for courts. You buy a style once, and each color you own can go in it.",
+      ],
+      [
+        "A coached first draft",
+        "New players land straight in a draft against a Pro CPU, with a line of coaching above the board on how the auction works and what just happened. It replaces the welcome popup.",
+      ],
+    ],
+    changed: [
+      [
+        "Invites pay more",
+        "When a friend signs up from your invite link and finishes a game, you get 1,000 coins (was 300) and they get 500 (was 200). Still up to 10 friends.",
+      ],
+      [
+        "Cycle a spot in Franchise",
+        "You can now buy a player or coach who wouldn't help your team. You pay his price and your team stays the same, but he's off the board, nobody else gets him, and a new name takes the spot.",
+      ],
+      [
+        "Coaches have chemistry",
+        "A Franchise head coach now gets chemistry from players of his own team, like a teammate would, and it makes his lift bigger.",
+      ],
+      [
+        "One number for bonuses and penalties",
+        "Player rows now show a single net number, green for a bonus and red for a penalty, in place of separate out-of-position and chemistry columns. Hover or tap it to see what it adds up from.",
+      ],
+      [
+        "Missions tell you where to go",
+        "Tap a mission to see its full description, every pool or mode that counts, your progress, and a button to play it. A mission you can't do yet is marked Locked and says where to unlock what it needs.",
+      ],
+      [
+        "Your rank on the challenge cards",
+        "The Daily Draft, Weekly Challenge and Mode of the Week cards now show your rank, result and power. The prizes are in the standings.",
+      ],
+      [
+        "Banners in the standings",
+        "Each GM's banner now runs across the whole row and moves, and your own row gets its full effects. Before, many Premium banners barely showed there.",
+      ],
+      [
+        "Truer jerseys",
+        "Career players wear the jersey of their own era instead of today's. The Lakers' Kobe-era, Showtime and earlier Forum sets, the Bulls' road jersey and the Spurs' 2000s road jersey are closer to the real ones. Player jerseys are also about a third bigger, and coaches wear a suit.",
+      ],
+    ],
+    fixed: [
+      [
+        "Achievements from older games",
+        "Achievements only counted your latest 500 games, so ones earned earlier could disappear. They now count your whole history and stay unlocked for good. The achievements for unlocking 100, 250, 500 and all of them work now, and Group Gauntlet finishes count.",
+      ],
+      [
+        "Chemistry in head-to-head drafts",
+        "Roster cards in drafts against other players didn't show chemistry. It always counted in the power and the series; now you can see it.",
+      ],
+      [
+        "Perfect Team puzzles with no answer",
+        "A few practice puzzles had no five players that fit the $25 budget, so every team was refused. Every puzzle can be solved now.",
+      ],
+      [
+        "Wrong price on Premium upgrades",
+        "The locker showed 20,000 coins for a tier II Premium upgrade that costs 15,000. It now shows what you'll pay.",
+      ],
+      ["Missing mission symbols", "A few missions, like Jack of All Trades and Road Warrior, had no symbol. They all do now."],
+      ["Blacktop's wing", "The wing now stands on the left side of the floor, opposite the big, instead of crowding the same side."],
+    ],
+  },
+  {
     id: "2026-12-06",
     range: "Dec 6 – 12, 2026",
     headline: "Two new solo runs, Cinderella and Survivor, and Sealed List ends in a playoff.",
