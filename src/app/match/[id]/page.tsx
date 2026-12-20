@@ -51,6 +51,7 @@ import { liveTeamScore } from "@/domain/modes/liveScore";
 import InviteByName from "@/components/social/InviteByName";
 import PlayerCard from "@/components/draft/PlayerCard";
 import RosterSlot from "@/components/draft/RosterSlot";
+import { chemistryBonuses, teammatePairs } from "@/domain/draft/chemistry";
 import LiveClock from "@/components/play/LiveClock";
 import SealedListForm from "@/components/draft/SealedListForm";
 import SiteHeader from "@/components/site/SiteHeader";
@@ -477,6 +478,16 @@ function MatchPageInner({ params }: { params: { id: string } }) {
   // Downhill: no bid above the last one you won with.
   const bidCap = s.downhill ? Math.min(s.userBudget, downhillCap(s, "user")) : s.userBudget;
 
+  // Each side's chemistry, shown on its cards (+N and the green outline) as on every solo draft board. It's in
+  // both teams' power either way.
+  const chemistryFor = (roster: typeof s.userRoster) => {
+    const slots = new Set<number>();
+    teammatePairs(roster, s.category).forEach((info) => info.slots.forEach((slot) => slots.add(slot)));
+    return { bonuses: chemistryBonuses(roster, s.category), slots };
+  };
+  const myChem = chemistryFor(s.userRoster);
+  const oppChem = chemistryFor(s.cpuRoster);
+
   // Each side's roster slots: the first five on the court, the rest (Full GM's bench) under it.
   const mySlots = s.userRoster.map((entry, i) => (
     <RosterSlot
@@ -488,6 +499,9 @@ function MatchPageInner({ params }: { params: { id: string } }) {
       placeable={Boolean(myPlacement) && (s.placementOptions?.includes(i) ?? false) && !busy}
       penalty={penaltyMode && s.pendingEntry ? rules.penalty(s.pendingEntry.player.positions, i) : undefined}
       onPlace={(slot) => void act({ op: "place", id: match.id, slot })}
+      chemistrySlots={myChem.slots}
+      chemistryBonus={myChem.bonuses[i]}
+      category={s.category}
       noPrice={!!s.snake || !!s.cut}
       note={s.oneManShow ? oneManNote(s.userRoster, i) : s.market ? marketNote(s, "user", i) : undefined}
     />
@@ -499,6 +513,9 @@ function MatchPageInner({ params }: { params: { id: string } }) {
       index={i}
       slotLabel={slotLabelOf(i)}
       slotPenalty={rules.penalty}
+      chemistrySlots={oppChem.slots}
+      chemistryBonus={oppChem.bonuses[i]}
+      category={s.category}
       noPrice={!!s.snake || !!s.cut}
       note={s.oneManShow ? oneManNote(s.cpuRoster, i) : s.market ? marketNote(s, "cpu", i) : undefined}
     />
