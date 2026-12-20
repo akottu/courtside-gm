@@ -23,6 +23,8 @@ import {
 import { COINS } from "@/domain/progression/coins";
 import { useMyFranchiseMonths } from "@/hooks/useFranchiseHistory";
 import FranchiseMyTeam from "./FranchiseMyTeam";
+import CenturyPower from "@/components/franchise/CenturyPower";
+import { ordinal } from "@/domain/progression/ratingPay";
 import { useHomeNow, useHomeSeed } from "./HomeSeed";
 
 /**
@@ -110,12 +112,23 @@ export default function FranchiseCard({ expanded, onToggle }: { expanded: boolea
           <Icon name="schedule" /> {mounted ? `${daysLeft} day${daysLeft === 1 ? "" : "s"} left` : null}
         </span>
       </div>
-      <p className="text-[15px] text-neutral-300">
+      <p className={`text-[15px] ${standing?.rank ? "text-neutral-200" : "text-neutral-300"}`}>
         {standing?.rank ? (
+          // Like the other boards' cards (RankLine): "Ranked 1st · Power 102.0 · Money $45".
           <>
-            You&rsquo;re <span className="font-bold text-fuchsia-300">#{standing.rank}</span> of {standing.teams}{" "}
-            &middot; power {standing.score?.toFixed(1)}
-            {standing.money !== undefined && <> &middot; ${standing.money} left</>}
+            Ranked <span className="font-bold text-fuchsia-300">{ordinal(standing.rank)}</span>
+            {standing.score !== undefined && standing.score !== null && (
+              <>
+                <span className="text-neutral-500"> &middot; </span>
+                Power <CenturyPower power={standing.score} className="font-mono font-bold" plainClass="text-white" />
+              </>
+            )}
+            {standing.money !== undefined && (
+              <>
+                <span className="text-neutral-500"> &middot; </span>
+                Money <span className="font-mono font-bold text-white">${standing.money}</span>
+              </>
+            )}
           </>
         ) : (
           "Build a 13-man team from one live board · prices drop at random · first to claim gets him"
@@ -153,8 +166,8 @@ export default function FranchiseCard({ expanded, onToggle }: { expanded: boolea
               "Your starting five and coach so far · standings and the bench are on the board"
             ) : lastResult ? (
               <>
-                Finished <span className="font-semibold text-fuchsia-300">#{lastResult.rank}</span> of{" "}
-                {lastResult.teams} · power {lastResult.score.toFixed(1)} · your starting five and coach
+                Finished <span className="font-semibold text-fuchsia-300">{ordinal(lastResult.rank)}</span> · Power{" "}
+                {lastResult.score.toFixed(1)} · your starting five and coach
               </>
             ) : (
               "Your starting five and coach"

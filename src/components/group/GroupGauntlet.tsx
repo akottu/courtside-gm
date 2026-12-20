@@ -1,5 +1,6 @@
 "use client";
 
+import RoundStrip from "./RoundStrip";
 import GroupInfoButtons from "./GroupInfoButtons";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { takeGoParam } from "@/hooks/takeGoParam";
@@ -545,22 +546,23 @@ function Hub({
                       <Coins amount={groupPlaceCoins(s.place, standings.length)} className="text-[13px]" />
                     )}
                   </div>
-                  <div aria-label="Power by round" className="flex gap-1.5 pl-[44px]">
-                    {Array.from({ length: rounds }, (_, i) => {
-                      const round = i + 1;
-                      const l = s.log.find((x) => x.round === round);
-                      const live = !l && stillIn && round === el.round && !done;
-                      const visible = l && !l.forfeit && canSee(s.userId, round);
-                      const wentOut = s.outRound === round;
-                      const open = detail?.userId === s.userId && detail.round === round;
-                      return (
-                        <button
-                          key={round}
-                          disabled={!visible}
-                          aria-pressed={visible ? open : undefined}
-                          onClick={() => setDetail(open ? null : { userId: s.userId, round })}
-                          title={`Round ${round} · ${eliminationRoundTier(g, round).name} CPU`}
-                          className={`flex h-[30px] min-w-0 flex-1 items-center justify-center rounded-lg font-mono text-xs font-bold tabular-nums ${
+                  <div className="pl-[44px]">
+                    {/* Up to the round they went out in (or this one): no empty boxes after a cut. */}
+                    <RoundStrip
+                      rounds={Array.from({ length: s.outRound ?? rounds }, (_, i) => {
+                        const round = i + 1;
+                        const l = s.log.find((x) => x.round === round);
+                        const live = !l && stillIn && round === el.round && !done;
+                        const visible = Boolean(l && !l.forfeit && canSee(s.userId, round));
+                        const wentOut = s.outRound === round;
+                        const open = detail?.userId === s.userId && detail.round === round;
+                        return {
+                          round,
+                          title: `Round ${round} · ${eliminationRoundTier(g, round).name} CPU`,
+                          disabled: !visible,
+                          pressed: open,
+                          onClick: () => setDetail(open ? null : { userId: s.userId, round }),
+                          className: `${
                             l
                               ? wentOut
                                 ? "bg-[#3a1212] text-red-300"
@@ -570,9 +572,8 @@ function Hub({
                               : live
                                 ? "bg-[#2a2208] text-brand-400"
                                 : "bg-[#141414]"
-                          } ${visible ? "ring-1 ring-transparent hover:ring-neutral-500" : ""} ${open ? "!ring-neutral-200" : ""}`}
-                        >
-                          {l ? (
+                          } ${visible ? "ring-1 ring-transparent hover:ring-neutral-500" : ""} ${open ? "!ring-neutral-200" : ""}`,
+                          content: l ? (
                             l.forfeit ? (
                               "—"
                             ) : visible ? (
@@ -584,10 +585,10 @@ function Hub({
                             "…"
                           ) : (
                             ""
-                          )}
-                        </button>
-                      );
-                    })}
+                          ),
+                        };
+                      })}
+                    />
                   </div>
                   {detail?.userId === s.userId && (
                     <RoundDetail
