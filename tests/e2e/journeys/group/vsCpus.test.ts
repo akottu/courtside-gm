@@ -72,7 +72,9 @@ test("a player plays round 1 of The Cut against seven CPUs: the standings show t
     .filter({ has: p.jp.page.getByText("You", { exact: true }) })
     .filter({ has: p.jp.page.getByLabel("Power by round") });
   await row.getByText(me.status === "out" ? "Cut in R1" : "Your turn", { exact: true }).waitFor({ timeout: 30_000 });
-  assert.equal((await row.getByLabel("Power by round").getByRole("button").first().innerText()).trim(), score);
+  // Round 1's box: its label ("R1") over the score.
+  const round1 = row.getByLabel("Power by round").getByRole("button", { name: "Round 1", exact: true });
+  assert.equal((await round1.locator("span").last().innerText()).trim(), score);
   const cut = g.elimination.results.find((r) => r.round === 1)!;
   assert.equal(cut.out.includes(p.id), me.status === "out");
   assertNoPageErrors(p.jp, "The Cut standings");
