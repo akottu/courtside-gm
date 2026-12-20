@@ -4,10 +4,10 @@
  * bonuses (in team power) for what its players have in common, and pays for
  * too many stars:
  *
- *  - Same franchise, same era: two players who both played for a franchise
- *    in the same decade, beyond their main team (main-team chemistry already
- *    counts those). The data has no years per team, so this is "both were
- *    Lakers in the '90s", not "were on the same roster".
+ *  - Teammates: two players who played together, from their seasons in all
+ *    the pools (src/domain/players/tenure). For a player with no seasons, two
+ *    who played for the same franchise in the same decade, beyond their main
+ *    team (main-team chemistry already counts those).
  *  - Same team, same season: two season versions from the same team's same
  *    season (counts instead of career teammates).
  *  - Famous duos and rivals turned teammates: pairs from short lists.
@@ -19,9 +19,10 @@
  *  - Bargains: a player rated 85+ won for $3 or less.
  *  - Too many cooks: each player rated 95+ past the third costs power.
  *
- * Teammate bonuses are off in single-franchise pools, as chemistry is.
+ * In single-franchise pools (as for chemistry) only real teammates count.
  */
 import { isSingleFranchisePool } from "@/domain/draft/chemistry";
+import { hasSeasons, teammatesOn } from "@/domain/players/tenure";
 import { ROSTER_POSITIONS, ROSTER_SIZE, type Player, type Roster, type RosterEntry } from "@/domain/types";
 
 export const LOCKER_ROOM_MODE = "locker-room";
@@ -131,8 +132,9 @@ export function lockerRoomBonuses(roster: Roster, category?: string): LockerBonu
       out.push({ id: `rivals:${pairKey(a, b)}`, label: `Rivals united: ${name}`, power: LOCKER.RIVALS });
     }
 
-  // Teammates: off in single-franchise pools, where everyone's a teammate.
-  if (!isSingleFranchisePool(category)) {
+  // Teammates. In a single-franchise pool everyone shares the franchise, so only real teammates count there.
+  const oneFranchise = isSingleFranchisePool(category);
+  {
     for (let i = 0; i < players.length; i++)
       for (let j = i + 1; j < players.length; j++) {
         const [a, b] = [players[i], players[j]];
@@ -146,8 +148,20 @@ export function lockerRoomBonuses(roster: Roster, category?: string): LockerBonu
           });
           continue;
         }
-        // Main-team chemistry already counts two players whose main team is the same.
-        if (a.teams[0] && a.teams[0] === b.teams[0]) continue;
+        // Teammates: stints on the same team whose years overlap (src/domain/players/tenure).
+        if (hasSeasons(a.id) && hasSeasons(b.id)) {
+          const together = teammatesOn(a.id, b.id);
+          if (together)
+            out.push({
+              id: `mates:${pairKey(a.id, b.id)}`,
+              label: `Teammates: ${a.name} & ${b.name} (${together.team})`,
+              power: LOCKER.TEAMMATES,
+            });
+          continue;
+        }
+        // A player with no seasons to go on: the same franchise in the same decade, beyond their main team
+        // (main-team chemistry already counts two whose main team is the same).
+        if (oneFranchise || (a.teams[0] && a.teams[0] === b.teams[0])) continue;
         const shared = a.teams.find((t) => b.teams.includes(t));
         const overlap = decades(a).some((d) => decades(b).includes(d));
         if (shared && overlap)

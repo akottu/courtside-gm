@@ -6,7 +6,7 @@ Every action a player or the server can take, read from the code, and the tests 
 - **Tests** (generated): the test files that import the rule, reach the route and name the op, visit the page, or name the database function or table. Guard tests (`api/guards/`) cover every route's refusal of callers without credentials.
 - **Happy / Sad / Invalid** (written by people): `yes` when a test in the Tests column checks that path, `missing`, or `n/a: <reason>` when the path can't happen. **Notes** (written by people): anything a reader needs, e.g. “only reached through X”.
 
-**1043 actions: 1021 have all three paths, 22 are missing at least one, 0 are unreviewed.**
+**1047 actions: 1025 have all three paths, 22 are missing at least one, 0 are unreviewed.**
 
 ## API /api/account/admin
 
@@ -802,6 +802,10 @@ Every action a player or the server can take, read from the code, and the tests 
 | `players/randomPool.ts viablePools` | [api/match/create.test.ts](api/match/create.test.ts), [api/perfect-team/attempt.test.ts](api/perfect-team/attempt.test.ts), [api/perfect-team/next.test.ts](api/perfect-team/next.test.ts), [e2e/journeys/puzzles/perfectTeam.test.ts](e2e/journeys/puzzles/perfectTeam.test.ts), [unit/players/pickRandomPool.test.ts](unit/players/pickRandomPool.test.ts), [unit/players/viablePools.test.ts](unit/players/viablePools.test.ts) | yes | yes | yes |  |
 | `players/teamColors.ts colorsForPlayer` | [unit/players/colorsForPlayer.test.ts](unit/players/colorsForPlayer.test.ts) | yes | yes | yes | unit/players/colorsForPlayer.test.ts. |
 | `players/teamColors.ts colorsForTeam` | [unit/players/colorsForTeam.test.ts](unit/players/colorsForTeam.test.ts) | yes | yes | yes | unit/players/colorsForTeam.test.ts. colorsForTeam("toString") returns Object.prototype.toString, but team names only come from content (jerseyAvatarPlayer only uses a stored team the player has), so not reachable. |
+| `players/tenure.ts hasSeasons` | [unit/players/tenure.test.ts](unit/players/tenure.test.ts) | yes | n/a: a lookup with no refusal case | yes | Invalid: a player with no seasons. |
+| `players/tenure.ts stintsFrom` | [unit/players/tenure.test.ts](unit/players/tenure.test.ts) | yes | n/a: any sightings make stints | yes | Sightings in any order; a season on another team ends a stint; none make none. |
+| `players/tenure.ts stintsOf` | [unit/players/tenure.test.ts](unit/players/tenure.test.ts) | yes | n/a: a lookup with no refusal case | yes |  |
+| `players/tenure.ts teammatesOn` | [unit/players/tenure.test.ts](unit/players/tenure.test.ts) | yes | yes | yes | Happy: overlapping stints from different seasons, real pairs. Sad: same franchise, different years. Invalid: no seasons, himself. |
 | `players/tiers.ts getTier` | [unit/cpu/mysteryHintChoice.test.ts](unit/cpu/mysteryHintChoice.test.ts), [unit/modes/mysteryHintReveal.test.ts](unit/modes/mysteryHintReveal.test.ts), [unit/players/tierGradient.test.ts](unit/players/tierGradient.test.ts), [unit/progression/playerTier.test.ts](unit/progression/playerTier.test.ts) | yes | yes | yes | Two todo tests: a rating between tiers (87.5, 94.5, 77.5) and a rating above 99 return White (violations.md: getTier puts ratings between tiers in White). Latent: every content rating is a whole number 0-99 today. |
 | `players/tiers.ts tierGradient` | [unit/players/tierGradient.test.ts](unit/players/tierGradient.test.ts) | yes | yes | n/a: takes a Tier, and every caller gets it from getTier(), which always returns a real tier | unit/players/tierGradient: a 99 card's gradient runs through its tier's stops in order; sad = a 40 (matte) card's gradient is its own, none of the metals'; no two tiers share a gradient. |
 

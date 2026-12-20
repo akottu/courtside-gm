@@ -129,3 +129,21 @@ test("a full roster leaves nothing to gain from another player", () => {
   const full = rosterOf(["PG", "SG", "SF", "PF", "C"].map((pos) => p({}, 80, pos)));
   assert.deepEqual(lockerRoomGain(full, p({ id: 28 }), "all-decades"), { added: [], change: 0 });
 });
+
+test("real teammates count from their seasons, even with the same main team: Jordan and Rodman (Bulls)", () => {
+  const jordan = p({ id: 1, teams: ["Bulls"], season: 1991, era: "1990s" });
+  const rodman = p({ id: 183, teams: ["Bulls"], season: 1997, era: "1990s" });
+  const b = lockerRoomBonuses(rosterOf([jordan, rodman, null, null, null]), "all-decades");
+  assert.deepEqual(
+    b.map((x) => [x.id, x.label, x.power]),
+    [["mates:1-183", `Teammates: ${jordan.name} & ${rodman.name} (Bulls)`, LOCKER.TEAMMATES]],
+  );
+  // Real teammates count even in a single-franchise pool (Bulls Legends), where sharing a franchise means nothing.
+  assert.deepEqual(ids(rosterOf([jordan, rodman, null, null, null]), "bulls-legends"), ["mates:1-183"]);
+});
+
+test("the same franchise in different years isn't teammates: Magic and Rodman share the Lakers but never overlapped", () => {
+  const magic = p({ id: 6, teams: ["Lakers"], era: "1980s-1990s" });
+  const rodman = p({ id: 183, teams: ["Pistons", "Lakers"], era: "1980s-2000s" });
+  assert.deepEqual(ids(rosterOf([magic, rodman, null, null, null])), []);
+});
