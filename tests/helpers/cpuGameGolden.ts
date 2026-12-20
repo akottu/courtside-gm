@@ -88,11 +88,16 @@ export const cpuGames: Golden<{ seed: string; cat: string; policy: number }> = {
 // Drake to Celebrity; Bo Cruz to the Celtics and Kermit Wilts to the 76ers, as in Hustle). Only
 // the games that deal one of them move (g1 and g56 in every pool, parts 2 and 1); with the old
 // players.json the old digests come back. All games: 550baee4…f945dde83.
+// Dec 20 2026: one label per award in the pools and players.json ("2x Sixth Man", "6MOY" and
+// "6th Man of the Year" are all "Sixth Man of the Year" now; ROY, MIP, Defensive POY and
+// All-Defensive likewise). The players in these games carry their accolades, so every part's
+// digest moves; with accolades left out of the digest, before and after are identical
+// (55b6ba37…a611a76), so no game played differently. All games: b705f7d6…a1260feeb.
 export const CPU_GAME_DIGESTS = [
-  "74f5be54a4e80bfaa05f05ad47e5bc1c7cb6e725fe65301a0a7a99579e91785f",
-  "916ee92572f0a4a024e48dc34b28e677d2883f6625f0f670738bd9845bb40f7e",
-  "a817146fb95778e770ac38458c882a545332308a0082295b4f16cc14fa184b04",
-  "7c508b25cc3cf0a71b67f272e8b3a613a09554213622271822d074684266ac9c",
+  "dcee8b2584d7bd25173e0321a99eccd705d00fa77c452cb4427bbad30155a16f",
+  "cb14b63ce549e22a1cb5eab01a7ef28b92c1e387ec97510eea2631957979fd70",
+  "f1a94aee361d78d9181c9df268e002aa5b4e430d1e06ab49e43d89873f0202e3",
+  "688b5df3781047088fd3dde5473a757edc7f535a2e4e28c1108e0a7f4abe0d1d",
 ];
 
 if (require.main === module) goldenMain(cpuGames, "games");
