@@ -32,6 +32,7 @@ export const SAVED_GAME_MODES = [
   "one-man-show",
   "snake-draft",
   "mulligan",
+  "locker-room",
   "cut-and-choose",
   "franchise-tag",
   "pick-auction",

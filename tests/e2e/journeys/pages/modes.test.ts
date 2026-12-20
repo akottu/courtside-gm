@@ -1,6 +1,6 @@
 /**
  * Journey: the game-mode pages load for a visitor, set up for that mode:
- * the CPU draft modes (/draft, /blacktop, /deficit, /downhill, /one-man-show, /snake-draft, /mulligan, /pick-auction, /stock-market, /falling-price,
+ * the CPU draft modes (/draft, /blacktop, /deficit, /downhill, /one-man-show, /snake-draft, /locker-room, /pick-auction, /stock-market, /falling-price,
  * /bidding-war, /full-gm, /luxury-tax, /mystery, /nomination, /give-and-take, /package-deal, /second-price, /steal, /sunk-cost,
  * /x-factor) with the pool asked for, the runs (/gauntlet,
  * /playoff-run) at their start, and /sealed-list, /read-the-room and /tag-team, group games only, which
@@ -36,7 +36,7 @@ const DRAFT_MODES: { path: string; label: string; id: string }[] = [
   { path: "/downhill", label: "Downhill", id: "downhill" },
   { path: "/one-man-show", label: "One-Man Show", id: "one-man-show" },
   { path: "/snake-draft", label: "Snake Draft", id: "snake-draft" },
-  { path: "/mulligan", label: "Mulligan", id: "mulligan" },
+  { path: "/locker-room", label: "Locker Room", id: "locker-room" },
   { path: "/pick-auction", label: "Pick Auction", id: "pick-auction" },
   { path: "/stock-market", label: "Stock Market", id: "stock-market" },
   { path: "/falling-price", label: "Falling Price", id: "falling-price" },

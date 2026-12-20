@@ -45,6 +45,9 @@ test("a replaced mode keeps its place in polls before the day it was replaced, a
   // Open Book was on Dec 11, 2026's poll; Give and Take took its place on Dec 20.
   assert.deepEqual(pollFor("2026-12-11").options, ["open-book", "bidding-war"]);
   assert.deepEqual(pollFor("2026-12-21").options, ["give-and-take", "deficit"]);
+  // Mulligan was on Dec 18's; Locker Room took its place on Dec 21.
+  assert.deepEqual(pollFor("2026-12-18").options, ["gauntlet", "mulligan"]);
+  assert.deepEqual(pollFor("2026-12-22").options, ["locker-room", "second-price"]);
 });
 
 // Sad and invalid paths don't apply: every day has a poll, and the day key comes from pollDay() on the

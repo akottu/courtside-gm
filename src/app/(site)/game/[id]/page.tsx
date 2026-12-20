@@ -56,6 +56,7 @@ const MODE_LABELS: Record<string, string> = {
   "one-man-show": "🎤 One-Man Show",
   "snake-draft": "🐍 Snake Draft",
   mulligan: "🔂 Mulligan",
+  "locker-room": "🚪 Locker Room",
   "cut-and-choose": "🍰 You Cut, I Choose",
   "franchise-tag": "🏷️ Franchise Tag",
   "pick-auction": "👆 Pick Auction",
@@ -87,6 +88,7 @@ function playAgainHref(game: GameRecord): string | null {
       "one-man-show",
       "snake-draft",
       "mulligan",
+      "locker-room",
       "pick-auction",
       "stock-market",
     ].includes(mode)

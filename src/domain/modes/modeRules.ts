@@ -22,6 +22,7 @@ import { MARKET_MOVERS, MARKET_MOVE_MAX, MARKET_MOVE_MIN, MARKET_TREND_HIT } fro
 import { HINT_COSTS } from "./mystery";
 import { SUNK_COST_BUDGET } from "./modes";
 import { STEAL_COUNT } from "./steal";
+import { LOCKER } from "./lockerRoom";
 
 const BLIND: RuleStep = {
   title: "Blind bids, one player at a time",
@@ -274,6 +275,19 @@ const STEPS: Record<string, RuleStep[]> = {
       text: `Lose a player you bid on and you can call your mulligan (${MULLIGAN_COUNT} a draft): the sale's off, the winner gets their money back, and he goes straight back up for fresh blind bids, with both first bids showing. A player can only be redone once.`,
     },
     PLACE,
+    SERIES,
+  ],
+  "locker-room": [
+    DEAL("Ten players"),
+    BLIND,
+    {
+      title: "Build a team, not a list",
+      text: `On top of the usual chemistry, your five earn power for what they share: a famous duo +${LOCKER.DUO}, rivals turned teammates +${LOCKER.RIVALS}, two from the same team's same season +${LOCKER.SAME_SEASON}, two who played for the same franchise in the same era +${LOCKER.TEAMMATES}, all five from one decade +${LOCKER.ERA_SQUAD}, ${LOCKER.RINGS_NEEDED}+ champions +${LOCKER.RINGS}, a Finals MVP +${LOCKER.CLUTCH}, everyone at his own position +${LOCKER.TRUE_FIVE}, and each ${LOCKER.BARGAIN_MIN_RATING}+ player won for $${LOCKER.BARGAIN_MAX_PRICE} or less +${LOCKER.BARGAIN}. A DPOY takes ${LOCKER.ANCHOR} off the other team.`,
+    },
+    {
+      title: "Too many cooks",
+      text: `More than ${LOCKER.STARS_ALLOWED} players rated ${LOCKER.STAR_RATING}+ costs ${LOCKER.COOKS} power for each one past the ${LOCKER.STARS_ALLOWED === 3 ? "third" : `${LOCKER.STARS_ALLOWED}th`}.`,
+    },
     SERIES,
   ],
   "snake-draft": [

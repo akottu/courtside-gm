@@ -11,6 +11,7 @@ import { oneManStrength } from "@/domain/modes/oneManShow";
 import { teamStrength } from "@/domain/simulation/simulation";
 import { DEFAULT_POOL } from "@/domain/types";
 import { blacktopTeam, entry, gmTeam, madeUpPlayer, namedRoster, rosterOf } from "../../helpers/draft";
+import { lockerRoomBonuses, ownBonus } from "@/domain/modes/lockerRoom";
 
 // Two teammates: their chemistry counts in a mixed pool and is off in a single-franchise one,
 // so these tests also check the pool is passed through.
@@ -37,14 +38,22 @@ test("Full GM's strength is its own sim's strength for the game's pool", () => {
   assert.ok(modeStrength("full-gm", team, MIXED) > modeStrength("full-gm", team, SINGLE_FRANCHISE));
 });
 
-test("every five-man mode adds chemistry to the standard strength (One-Man Show to its own)", () => {
+test("every five-man mode adds chemistry to the standard strength (One-Man Show and Locker Room to their own)", () => {
   const team = namedRoster("Magic Johnson", "Kobe Bryant", "Kevin Durant", "Kevin Garnett", "Hakeem Olajuwon");
   const expected = teamStrength(team) + chemistryBoost(team, "hall-of-fame");
   assert.equal(
     modeStrength("one-man-show", team, "hall-of-fame"),
     oneManStrength(team) + chemistryBoost(team, "hall-of-fame"),
   );
-  for (const m of GAME_MODES.filter((g) => g.rules === "standard" && g.id !== "one-man-show")) {
+  // Locker Room adds its bonuses (this five: rings, a Finals MVP and more).
+  assert.equal(
+    modeStrength("locker-room", team, "hall-of-fame"),
+    expected + ownBonus(lockerRoomBonuses(team, "hall-of-fame")),
+  );
+  assert.ok(ownBonus(lockerRoomBonuses(team, "hall-of-fame")) > 0);
+  for (const m of GAME_MODES.filter(
+    (g) => g.rules === "standard" && g.id !== "one-man-show" && g.id !== "locker-room",
+  )) {
     assert.equal(modeStrength(m.id, team, "hall-of-fame"), expected, m.id);
   }
   assert.ok(chemistryBoost(team, "hall-of-fame") > 0, "the team has chemistry to add");

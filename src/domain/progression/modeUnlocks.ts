@@ -56,14 +56,14 @@ export const MODE_UNLOCKS: ModeUnlock[] = [
   mode("give-and-take", "Give and Take", "mystery", 2),
   mode("one-man-show", "One-Man Show", "blacktop", 2),
   mode("sunk-cost", "Sunk Cost", "deficit", 2),
-  mode("mulligan", "Mulligan", "deficit", 2),
+  mode("locker-room", "Locker Room", "deficit", 2),
   mode("xfactor", "X-Factor", "full-gm", 3),
   mode("second-price", "Second Price", "nomination", 3),
   mode("snake-draft", "Snake Draft", "nomination", 3),
   mode("pick-auction", "Pick Auction", "nomination", 3),
   mode("falling-price", "Falling Price", "sunk-cost", 3),
   mode("luxury-tax", "Luxury Tax", "sunk-cost", 3),
-  mode("stock-market", "Stock Market", "mulligan", 3),
+  mode("stock-market", "Stock Market", "locker-room", 3),
   mode("package-deal", "Package Deal", "falling-price", 4),
   mode("downhill", "Downhill", "falling-price", 4),
   mode("steal", "Steal", "second-price", 4),
@@ -96,7 +96,7 @@ export const LEGACY_AFTER: Record<string, string> = {
   "give-and-take": "mystery",
   "one-man-show": "blacktop",
   "sunk-cost": "deficit",
-  mulligan: "deficit",
+  "locker-room": "deficit",
   xfactor: "full-gm",
   "playoff-run": "gauntlet",
   cinderella: "gauntlet",
@@ -108,7 +108,7 @@ export const LEGACY_AFTER: Record<string, string> = {
   "tag-team": "sealed-list",
   "falling-price": "sunk-cost",
   "luxury-tax": "sunk-cost",
-  "stock-market": "mulligan",
+  "stock-market": "locker-room",
   "group-gauntlet": "playoff-run",
   survivor: "playoff-run",
   "package-deal": "falling-price",
@@ -139,6 +139,7 @@ export const modeItem = (id: string) => `mode:${id}`;
  */
 export const REPLACED_MODES: Record<string, string> = {
   "give-and-take": "open-book",
+  "locker-room": "mulligan",
 };
 
 /** Whether `owned` (purchased_cosmetics) owns a mode, directly or through the mode it replaced. */

@@ -195,6 +195,8 @@ export interface DraftState {
   downhill?: { user: number | null; cpu: number | null };
   /** One-Man Show (src/domain/modes/oneManShow): the power counts its best player double, the rest half. */
   oneManShow?: boolean;
+  /** Locker Room (src/domain/modes/lockerRoom): each roster's bonuses count in its power. */
+  lockerRoom?: boolean;
   /** Give and Take: each stand-in's pair, one per position (src/domain/modes/giveAndTake). */
   giveTake?: GiveTakeState;
   /** Package Deal: each stand-in player id's real pair of players (src/domain/modes/packageDeal). */

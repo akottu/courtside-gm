@@ -10,6 +10,7 @@ import { effectiveRating } from "@/domain/draft/positionPenalty";
 import { blacktopTeamStrength } from "./blacktop";
 import { facilityFor, gmTeamStrength } from "./fullGm";
 import { expandPackageRoster } from "./packageDeal";
+import { lockerRoomAdjust } from "./lockerRoom";
 import type { Roster, Side } from "@/domain/types";
 
 /** Average effective rating of the filled slots plus chemistry; null with nobody yet. */
@@ -37,7 +38,11 @@ export function liveTeamScore(state: DraftState, side: Side): number | null {
       );
     case "package":
       return standardLive(expandPackageRoster(state, roster).roster, state.category);
-    default:
-      return standardLive(roster, state.category);
+    default: {
+      const live = standardLive(roster, state.category);
+      // Locker Room: the bonuses so far, less the other side's anchor.
+      if (live === null || !state.lockerRoom) return live;
+      return live + lockerRoomAdjust(state)[side];
+    }
   }
 }

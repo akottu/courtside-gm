@@ -108,6 +108,7 @@ test("owning a mode that was replaced owns its replacement: Open Book opens Give
 test("ownsMode: a mode owned directly or through the mode it replaced; nothing for another mode's item or a bad id", () => {
   assert.equal(ownsMode(new Set([modeItem("give-and-take")]), "give-and-take"), true);
   assert.equal(ownsMode(new Set([modeItem("open-book")]), "give-and-take"), true);
+  assert.equal(ownsMode(new Set([modeItem("mulligan")]), "locker-room"), true);
   assert.equal(ownsMode(new Set([modeItem("open-book")]), "nomination"), false);
   assert.equal(ownsMode(new Set(["open-book"]), "give-and-take"), false, "the item needs its mode: prefix");
   assert.equal(ownsMode(new Set(), ""), false);

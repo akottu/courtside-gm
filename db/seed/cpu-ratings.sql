@@ -10,7 +10,7 @@ from (values
   ('xfactor'), ('second-price'), ('package-deal'), ('falling-price'), ('downhill'), ('solo-gauntlet'),
   ('open-book'), ('luxury-tax'), ('steal'), ('bidding-war'),
   ('one-man-show'), ('snake-draft'), ('mulligan'), ('cut-and-choose'), ('stock-market'), ('franchise-tag'), ('pick-auction'),
-  ('give-and-take')
+  ('give-and-take'), ('locker-room')
 ) as m(mode)
 cross join (values
   ('rookie', 300), ('pro', 600), ('starter', 900), ('all-star', 1200),

@@ -2,6 +2,7 @@
 
 # Modes
 balance
+door_open
 domino_mask
 sell
 ads_click
