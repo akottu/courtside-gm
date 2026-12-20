@@ -1,0 +1,61 @@
+/**
+ * Journey: in a head-to-head draft, both rosters on /match/<id> show each player's team chemistry, as every
+ * solo draft board does: teammates get "Chemistry +2" in their adjustments (tap the net for which). It was
+ * already in both teams' power; the cards didn't show it.
+ *
+ * Starting state: a round-by-round match between two GMs with two teammates already on each roster, stored
+ * directly. Sad: a player with no teammate on his roster gets no chemistry. Invalid input: n/a, nothing typed.
+ */
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import type { DraftState } from "@/domain/draft/draft";
+import type { Player, RosterEntry } from "@/domain/types";
+import { getPool } from "@/domain/players/pools";
+import { appUrl, assertNoPageErrors, useBrowser } from "../../../helpers/journey";
+import { useLocalStack } from "../../../helpers/localSupabase";
+import { activeMatch } from "../../../helpers/matchApi";
+import { newGm } from "../../../helpers/playMatch";
+
+const browser = useBrowser();
+
+/** Two players from the same franchise in `pool`, and one from a franchise none of the others share. */
+function teammatesAndLoner(pool: Player[], skipTeams: string[]): { pair: [Player, Player]; loner: Player } {
+  const byTeam = new Map<string, Player[]>();
+  for (const p of pool) byTeam.set(p.teams[0], [...(byTeam.get(p.teams[0]) ?? []), p]);
+  const team = Array.from(byTeam.keys()).find((t) => !skipTeams.includes(t) && byTeam.get(t)!.length >= 2)!;
+  const [a, b] = byTeam.get(team)!;
+  const loner = pool.find(
+    (p) => p.teams[0] !== team && !skipTeams.includes(p.teams[0]) && byTeam.get(p.teams[0])!.length === 1,
+  )!;
+  return { pair: [a, b], loner };
+}
+
+const entry = (player: Player): RosterEntry => ({ player, paid: 2, userBid: 2, cpuBid: 1 });
+
+test("both rosters show chemistry on teammates' cards, and none on a player with no teammate", async () => {
+  const host = await newGm(browser());
+  const guest = await newGm(browser());
+  const match = await activeMatch(host.id, guest.id);
+  const pool = getPool(match.category) as Player[];
+  const mine = teammatesAndLoner(pool, []);
+  const theirs = teammatesAndLoner(pool, [mine.pair[0].teams[0], mine.loner.teams[0]]);
+  const state = match.state as DraftState;
+  state.userRoster = [entry(mine.pair[0]), entry(mine.pair[1]), entry(mine.loner), null, null];
+  state.cpuRoster = [entry(theirs.pair[0]), entry(theirs.pair[1]), entry(theirs.loner), null, null];
+  const { error } = await useLocalStack().admin.from("matches").update({ state }).eq("id", match.id);
+  if (error) throw new Error(error.message);
+
+  const page = host.jp.page;
+  await page.goto(appUrl(`/match/${match.id}`));
+  const chemistry = page.getByRole("button", { name: /Chemistry \+2/ });
+  await chemistry.first().waitFor();
+  assert.equal(await chemistry.count(), 4, "two teammates on each roster");
+  for (const loner of [mine.loner, theirs.loner]) {
+    const row = page
+      .locator("div.flex-1")
+      .filter({ has: page.getByText(loner.name, { exact: true }) })
+      .last(); // the innermost: the row itself, not a container around both rosters
+    assert.equal(await row.getByRole("button", { name: /Chemistry/ }).count(), 0, `${loner.name} has no teammate`);
+  }
+  assertNoPageErrors(host.jp, "roster chemistry");
+});
