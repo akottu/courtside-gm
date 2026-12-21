@@ -6,7 +6,7 @@ Every action a player or the server can take, read from the code, and the tests 
 - **Tests** (generated): the test files that import the rule, reach the route and name the op, visit the page, or name the database function or table. Guard tests (`api/guards/`) cover every route's refusal of callers without credentials.
 - **Happy / Sad / Invalid** (written by people): `yes` when a test in the Tests column checks that path, `missing`, or `n/a: <reason>` when the path can't happen. **Notes** (written by people): anything a reader needs, e.g. “only reached through X”.
 
-**1053 actions: 1031 have all three paths, 22 are missing at least one, 0 are unreviewed.**
+**1054 actions: 1032 have all three paths, 22 are missing at least one, 0 are unreviewed.**
 
 ## API /api/account/admin
 
@@ -524,6 +524,7 @@ Every action a player or the server can take, read from the code, and the tests 
 | `modes/blacktop.ts optimalBlacktopAssignment` | [unit/modes/blacktopSeating.test.ts](unit/modes/blacktopSeating.test.ts) | yes | yes | yes | sad: 1-2 players, more than three seats only the first three; invalid: empty list |
 | `modes/blacktop.ts simulateBlacktopGame` | [unit/modes/blacktopGame.test.ts](unit/modes/blacktopGame.test.ts) | yes | n/a: a game sim refuses nothing; every pair of strengths plays to 21 | n/a: file header: "No invalid-input path: it takes two numbers and a game number from the series code; zero strength is the edge case tested." | tie-break and 200-possession cap are not checked |
 | `modes/blacktop.ts simulateBlacktopSeries` | [unit/modes/blacktopSeries.test.ts](unit/modes/blacktopSeries.test.ts), [unit/recap/gameNarrative.test.ts](unit/recap/gameNarrative.test.ts), [unit/savedGame/rebuild.test.ts](unit/savedGame/rebuild.test.ts), [unit/simulation/xfactorSeries.test.ts](unit/simulation/xfactorSeries.test.ts) | yes | n/a: a series sim refuses nothing | yes | invalid: two empty rosters still play one game; the odds test compares against luckWinProbability(blacktopSpread), whose value is now checked directly in blacktopSpread.test.ts |
+| `modes/bracketRounds.ts roundLabel` | [unit/modes/roundLabel.test.ts](unit/modes/roundLabel.test.ts) | yes | yes | n/a: round counts come from the bracket | Happy: full and short names for 16 teams. Sad: smaller and bigger brackets. |
 | `modes/catalog.ts cpuStartHref` | [unit/modes/newGameStart.test.ts](unit/modes/newGameStart.test.ts) | yes | n/a: every mode has a link | yes | Odd pool ids are escaped |
 | `modes/catalog.ts defaultOpponentFor` | [unit/modes/newGameModes.test.ts](unit/modes/newGameModes.test.ts) | yes | yes | yes |  |
 | `modes/catalog.ts friendModeChoice` | [unit/modes/newGameStart.test.ts](unit/modes/newGameStart.test.ts) | yes | n/a: a lookup with a fallthrough | n/a: any id passes through |  |

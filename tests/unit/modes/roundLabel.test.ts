@@ -1,8 +1,8 @@
-// A bracket round's name (roundLabel in src/components/results/BracketView): in full over a desktop column, short
+// A bracket round's name (roundLabel in src/domain/modes/bracketRounds): in full over a desktop column, short
 // on a phone's tab, so four tabs fit the same width.
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { roundLabel } from "@/components/results/BracketView";
+import { roundLabel } from "@/domain/modes/bracketRounds";
 
 const names = (total: number, short: boolean) => Array.from({ length: total }, (_, i) => roundLabel(total, i, short));
 

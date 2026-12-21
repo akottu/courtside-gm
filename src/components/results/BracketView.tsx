@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { roundLabel } from "@/domain/modes/bracketRounds";
 
 /** One team in a bracket series. */
 export interface BracketSide {
@@ -32,20 +33,6 @@ export interface BracketViewProps {
   /** Makes every series a button. */
   onSelect?: (round: number, index: number) => void;
 }
-
-/** A round's name: in full over a desktop column, short on a phone's tab so every tab fits the same width. */
-export const roundLabel = (total: number, ri: number, short = false) =>
-  total - ri === 1
-    ? "Final"
-    : total - ri === 2
-      ? short
-        ? "Semis"
-        : "Semifinals"
-      : total - ri === 3
-        ? short
-          ? "Quarters"
-          : "Quarterfinals"
-        : `${short ? "Rd" : "Round"} of ${2 ** (total - ri)}`;
 
 function TeamRow({ side, plain }: { side: BracketSide; plain: boolean }) {
   const nameCls = `min-w-0 flex-1 truncate text-left text-sm font-semibold ${
