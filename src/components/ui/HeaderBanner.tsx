@@ -71,7 +71,7 @@ export function BannerArt({
   const hexes = Array.from(new Set(h.css.match(/#[0-9A-Fa-f]{6}/g) ?? ["#FFFFFF"]));
   return (
     <div
-      className={`pointer-events-none absolute inset-0 ${className}`}
+      className={`fx-hold pointer-events-none absolute inset-0 ${className}`}
       style={mask ? { maskImage: mask, WebkitMaskImage: mask } : undefined}
       aria-hidden
     >

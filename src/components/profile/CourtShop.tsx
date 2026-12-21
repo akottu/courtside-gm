@@ -67,7 +67,7 @@ export default function CourtShop({
               return (
                 <button
                   key={id}
-                  className={`relative h-28 overflow-hidden rounded-xl border-2 text-left ${worn ? "border-brand-500" : "border-transparent hover:border-neutral-600"} ${have ? "" : "[&>:not(.tile-lock)]:opacity-40"}`}
+                  className={`fx-preview relative h-28 overflow-hidden rounded-xl border-2 text-left ${worn ? "border-brand-500" : "border-transparent hover:border-neutral-600"} ${have ? "" : "[&>:not(.tile-lock)]:opacity-40"}`}
                   disabled={busy || (!have && !locked && !canBuy)}
                   title={locked && unlock ? `Earn "${unlock.name}": ${unlock.description}` : undefined}
                   onClick={() =>

@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import StoryStage from "./StoryStage";
-import { type Acts, ON, OFF, animations, rand, stays, timing, type Cycle, drawnPieces } from "./storyKit";
+import { type Acts, ON, OFF, animations, rand, stays, timing, type Cycle, drawnPieces, STILL_BEFORE } from "./storyKit";
 import Drawn from "./Drawn";
 
 /** A raindrop falling across the frame (a stop every quarter, so drops start all through their fall). */
@@ -94,7 +94,7 @@ export default function BlacktopStory({ acts }: { acts: Acts }) {
   ]);
 
   return (
-    <StoryStage css={css}>
+    <StoryStage css={css} still={t.pass - STILL_BEFORE}>
       <Defs />
       {storm &&
         PUDDLES.map(([x, y, r], k) => (

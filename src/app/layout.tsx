@@ -14,6 +14,7 @@ import { AuthProvider } from "@/hooks/AuthContext";
 import { GameProvider } from "@/hooks/GameContext";
 import ActiveGameGate from "@/components/play/ActiveGameGate";
 import { SitePresenceProvider } from "@/hooks/sitePresence";
+import { EFFECTS_BOOT } from "@/domain/progression/effects";
 
 // Geist Sans: only the player silhouettes' lettering uses it (components/ui/PlayerSilhouette),
 // so it isn't preloaded; the page text is the system font (globals.css).
@@ -136,12 +137,15 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en">
+    // data-fx (the effects setting) is set by the inline script below before the page paints.
+    <html lang="en" suppressHydrationWarning>
       <body
         suppressHydrationWarning
         className={`${geistSans.variable} ${recapFont.variable} antialiased bg-background text-white`}
       >
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        {/* The effects setting on <html data-fx> before anything paints (src/domain/progression/effects). */}
+        <script dangerouslySetInnerHTML={{ __html: EFFECTS_BOOT }} />
         <PoolDataSetup />
         <AuthProvider>
           <AchievementsProvider>

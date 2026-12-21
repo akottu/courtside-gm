@@ -237,7 +237,7 @@ export default function CourtLines({
   const stroke = { stroke: line, strokeWidth: 2, fill: "none", vectorEffect: "non-scaling-stroke" as const };
   return (
     <div
-      className="pointer-events-none absolute inset-0"
+      className="fx-hold pointer-events-none absolute inset-0"
       style={{ background: apron?.pattern ? `${apron.pattern},${apron.color}` : apron?.color, borderRadius: "inherit" }}
       aria-hidden
     >

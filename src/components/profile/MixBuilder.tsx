@@ -109,7 +109,8 @@ export default function MixBuilder({
         })}
       </div>
 
-      <div className="mt-3">
+      {/* The preview plays while the pointer is over it, whatever the effects setting. */}
+      <div className="fx-preview mt-3">
         {slot === "header" ? (
           <HeaderBanner header={withTier(id, tier)} className="flex items-center gap-3 px-4 py-3">
             <span className="truncate text-sm font-bold text-white" style={nameStyle(style.color, style.colorTier)}>

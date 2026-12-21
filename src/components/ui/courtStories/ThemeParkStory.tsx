@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import StoryStage from "./StoryStage";
-import { type Acts, ON, OFF, animations, rand, route, stays, timing } from "./storyKit";
+import { type Acts, ON, OFF, animations, rand, route, stays, timing, STILL_BEFORE } from "./storyKit";
 
 /**
  * Theme Park's story, an act at a time (tiers III to V), every act ending with a huge bunch of balloons drifting up
@@ -151,7 +151,7 @@ export default function ThemeParkStory({ acts }: { acts: Acts }) {
 
   const riot = acts >= 2;
   return (
-    <StoryStage css={css}>
+    <StoryStage css={css} still={t.pass - STILL_BEFORE}>
       <Defs />
       {riot && (
         <>

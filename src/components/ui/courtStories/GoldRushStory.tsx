@@ -1,6 +1,18 @@
 import type { CSSProperties } from "react";
 import StoryStage from "./StoryStage";
-import { type Acts, ON, OFF, along, animations, curve, rand, timing, type Cycle, drawnPieces } from "./storyKit";
+import {
+  type Acts,
+  ON,
+  OFF,
+  along,
+  animations,
+  curve,
+  rand,
+  timing,
+  type Cycle,
+  drawnPieces,
+  STILL_BEFORE,
+} from "./storyKit";
 import Drawn from "./Drawn";
 
 /** A coin spinning. */
@@ -127,7 +139,7 @@ export default function GoldRushStory({ acts }: { acts: Acts }) {
   ]);
 
   return (
-    <StoryStage css={css}>
+    <StoryStage css={css} still={t.pass - STILL_BEFORE}>
       <Defs />
       {acts === 3 &&
         LANDINGS.map((l, k) => {
