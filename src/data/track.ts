@@ -2,6 +2,7 @@
 
 import { track as vercelTrack } from "@vercel/analytics";
 import { getAccessToken } from "./getAccessToken";
+import { LANDING_REFERRER_KEY } from "@/domain/draft/firstDraft";
 
 /**
  * Funnel tracking: does a visitor start a draft, finish it, share it, and
@@ -15,7 +16,7 @@ import { getAccessToken } from "./getAccessToken";
  * (undo with ?notrack=0). Bots never run in a browser, so they're never counted.
  */
 
-export type FunnelEvent = "visit" | "came_back" | "draft_started" | "draft_finished" | "shared";
+export type FunnelEvent = "visit" | "came_back" | "draft_started" | "draft_finished" | "shared" | "first_draft_shown";
 type Props = Record<string, string | number | boolean | null>;
 
 const VID_KEY = "cgm-vid";
@@ -128,8 +129,18 @@ function visitSource(): string | null {
 
 function referrerHost(): string | null {
   try {
-    if (!document.referrer) return null;
-    const host = new URL(document.referrer).hostname;
+    // A first visit moved into its first draft (FirstVisitGate) kept where it came from: the draft page's own
+    // referrer is the home page.
+    let landed: string | null = null;
+    try {
+      landed = sessionStorage.getItem(LANDING_REFERRER_KEY);
+      if (landed !== null) sessionStorage.removeItem(LANDING_REFERRER_KEY);
+    } catch {
+      landed = null; // Session storage blocked: the page's own referrer it is.
+    }
+    const from = landed ?? document.referrer;
+    if (!from) return null;
+    const host = new URL(from).hostname;
     return host === window.location.hostname ? null : host.replace(/^www\./, "").slice(0, 60);
   } catch {
     return null;
@@ -184,6 +195,17 @@ function openDrafts(): OpenDrafts {
 }
 
 const draftKey = (pathname: string) => (placeOf(pathname) === "cpu" ? "/draft" : pathname);
+
+/**
+ * A first draft's board is on screen: how long it took from the start of the page load (ms), so the funnel can
+ * tell a guest who never saw the board from one who saw it and didn't bid. Once per page load.
+ */
+let firstDraftShown = false;
+export function trackFirstDraftShown() {
+  if (typeof window === "undefined" || firstDraftShown) return;
+  firstDraftShown = true;
+  track("first_draft_shown", { ms: Math.round(performance.now()) });
+}
 
 /** At every bid or pass; only the first in a draft sends anything. */
 export function trackDraftStarted() {

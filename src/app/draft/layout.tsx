@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/app/_shared/seo";
 import PoolDataGate from "@/components/players/PoolDataGate";
+import { POOL_DATA_URL } from "@/domain/players/poolIndex.generated";
 
 export const metadata: Metadata = pageMeta({
   path: "/draft",
@@ -10,5 +11,11 @@ export const metadata: Metadata = pageMeta({
 });
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return <PoolDataGate>{children}</PoolDataGate>;
+  return (
+    <>
+      {/* The players start downloading with the page, not after its JavaScript (a first visit lands here). */}
+      <link rel="preload" href={POOL_DATA_URL} as="fetch" crossOrigin="anonymous" />
+      <PoolDataGate>{children}</PoolDataGate>
+    </>
+  );
 }
