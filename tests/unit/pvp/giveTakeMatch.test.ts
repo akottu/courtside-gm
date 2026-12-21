@@ -11,13 +11,14 @@ const BID = (amount: number) => ({ passed: false as const, amount });
 
 // ── Happy ───────────────────────────────────────────────────────────
 
-test("a Give and Take match opens on the PG pair, both GMs people, all five pairs on the board", () => {
+test("a Give and Take match opens on the first pair dealt, both GMs people, one pair at each position", () => {
   const m = modeMatch("gt-h2h", "give-and-take");
   const s = m.state!;
   assert.equal(s.phase, "bidding");
   assert.deepEqual(s.humans, ["user", "cpu"]);
   assert.equal(s.pool.length, 5);
-  assert.equal(giveTakePairOf(s, s.currentPlayer!.id)?.position, "PG");
+  assert.equal(s.currentPlayer!.id, s.pool[0].id);
+  assert.deepEqual(s.pool.map((p) => giveTakePairOf(s, p.id)?.position).sort(), ["C", "PF", "PG", "SF", "SG"]);
 });
 
 test("the guest outbids the host: the guest gets the better player and pays, the host the other one free", () => {
@@ -28,7 +29,7 @@ test("the guest outbids the host: the guest gets the better player and pays, the
   assert.equal(m.state!.userRoster[pair.slot]?.player.id, pair.worse.id);
   assert.deepEqual([m.state!.userBudget, m.state!.cpuBudget], [25, 19]);
   assert.equal(m.state!.phase, "bidding", "straight on to the next pair");
-  assert.equal(giveTakePairOf(m.state!, m.state!.currentPlayer!.id)?.position, "SG");
+  assert.equal(m.state!.currentPlayer!.id, m0.state!.pool[1].id, "the second pair dealt is up next");
 });
 
 test("five rounds of bids finish the match with two full rosters", () => {

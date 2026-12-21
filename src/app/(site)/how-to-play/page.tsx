@@ -31,7 +31,7 @@ const MODES: [string, string, string][] = [
   [
     "Give and Take",
     "/give-and-take",
-    "Five pairs, one per position, all shown up front. Win the bid and the better one is yours; they get the other.",
+    "Five pairs, one per position, in a random order. Win the bid and the better one is yours; they get the other.",
   ],
   ["Luxury Tax", "/luxury-tax", "Spend past $25, up to $50, but every dollar over costs power."],
   [
