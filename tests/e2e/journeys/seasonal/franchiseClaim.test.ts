@@ -59,7 +59,8 @@ test("a player who can afford a star claims him: the money drops by his price, h
   await office.getByText(`$${money - 20}`, { exact: true }).waitFor({ timeout: 10_000 });
   await jp.page
     .getByRole("region", { name: "Your roster" })
-    .getByText(player.name)
+    // His seat card (its name is on two lines, so by the card's button).
+    .getByRole("button", { name: `${player.name}: see his full card` })
     .first()
     .waitFor({ timeout: 10_000 });
   assert.equal(await card.count(), 0, "he's off the board");
