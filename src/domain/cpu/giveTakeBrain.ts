@@ -2,8 +2,9 @@
  * The CPU in Give and Take (src/domain/modes/giveAndTake). Every pair fills a
  * spot on both rosters, so a pair is worth its swing: what the better player
  * adds over the other one, counted twice (once for the side that gets him,
- * once for the side that doesn't). The CPU splits its money across the pairs
- * left by their swings and bids the current pair's share.
+ * once for the side that doesn't). The CPU sees only the pair up now, like
+ * the player: it counts each pair still to come at the swing of a typical
+ * pair from the pool, splits its money by swings and bids this pair's share.
  *
  * Levels differ the way they do everywhere (CPU_LADDER, brainSkill): a
  * weaker CPU misjudges ratings (its eye), spends too much on the first pairs
@@ -16,6 +17,8 @@ import { chemistryBoost } from "@/domain/draft/chemistry";
 import type { GiveTakePair } from "@/domain/modes/giveAndTake";
 import { eyeAt, normalizeDifficulty, type CpuDifficulty, type CpuTier } from "./cpu";
 import { brainSkill, gauss } from "./cpuBrain";
+import { onePerPlayer } from "@/domain/players/categories";
+import { getPool } from "@/domain/players/pools";
 import { ROSTER_SIZE, type Player, type Roster } from "@/domain/types";
 
 /** From this sharpness on (All-Star and up), a CPU counts chemistry in a pair's swing. */
@@ -26,6 +29,27 @@ const NOTHING_SWING = 0.15;
 /** The most this side ever needs to bid: the other side's money if it has less (ties go to more money), else one more. */
 export function giveTakeMostToWin(state: Pick<DraftState, "userBudget" | "cpuBudget">): number {
   return state.cpuBudget > state.userBudget ? state.userBudget : state.userBudget + 1;
+}
+
+const typicalGaps = new Map<string, number>();
+
+/**
+ * The rating gap between two players drawn at random from a pool (the mean
+ * absolute difference of its ratings): what the CPU expects of a pair it
+ * hasn't seen yet.
+ */
+export function typicalPairGap(poolId: string): number {
+  const known = typicalGaps.get(poolId);
+  if (known !== undefined) return known;
+  const ratings = onePerPlayer(getPool(poolId))
+    .map((p) => p.rating)
+    .sort((a, b) => a - b);
+  const n = ratings.length;
+  // Sorted, the i-th rating is above i others and below n - 1 - i: sum of |a - b| over all pairs, then the mean.
+  const total = ratings.reduce((sum, r, i) => sum + r * (2 * i - (n - 1)), 0);
+  const gap = n > 1 ? total / ((n * (n - 1)) / 2) : 0;
+  typicalGaps.set(poolId, gap);
+  return gap;
 }
 
 /** A roster with this player at the pair's spot (or nothing changed if it's taken). */
@@ -70,18 +94,19 @@ export function giveTakeBid(state: DraftState, difficulty?: CpuDifficulty): BidA
   // Sharp enough (its eye no worse than an All-Star's) to count chemistry too.
   const sharp = skill.eye <= eyeAt(CHEMISTRY_EYE);
 
-  const left = [current, ...state.queue.flatMap((p) => (pairs[p.id] ? [pairs[p.id]] : []))];
-  const swings = left.map((pair, i) => pairSwing(state, pair, rating, sharp && i === 0));
-  const swing = swings[0];
+  // The pairs to come are unseen: each counts as a typical pair from the pool.
+  const toCome = state.queue.filter((p) => pairs[p.id]).length;
+  const swing = pairSwing(state, current, rating, sharp);
+  const swings = [swing, ...Array<number>(toCome).fill((2 * typicalPairGap(state.category)) / ROSTER_SIZE)];
   const most = Math.min(state.cpuBudget, giveTakeMostToWin(state));
   // The last pair: anything left is worth nothing after it.
-  if (left.length === 1) return { passed: false, amount: swing < NOTHING_SWING ? 0 : most };
+  if (swings.length === 1) return { passed: false, amount: swing < NOTHING_SWING ? 0 : most };
   if (swing < NOTHING_SWING) return { passed: false, amount: 0 };
 
   const total = swings.reduce((sum, s) => sum + s, 0);
-  const share = total > 0 ? swing / total : 1 / left.length;
+  const share = total > 0 ? swing / total : 1 / swings.length;
   // A beginner's habit: too much on the first pairs up.
-  const rush = 1 + skill.rush * ((left.length - 1) / (ROSTER_SIZE - 1));
+  const rush = 1 + skill.rush * ((swings.length - 1) / (ROSTER_SIZE - 1));
   const sloppy = Math.exp(0.5 * skill.waste * gauss(`${key}:waste:${state.history.length}`));
   const amount = Math.round(state.cpuBudget * share * rush * sloppy);
   return { passed: false, amount: Math.max(0, Math.min(most, amount)) };

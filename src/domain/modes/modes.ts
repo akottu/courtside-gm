@@ -228,7 +228,7 @@ export const GAME_MODES: GameModeDef[] = [
     name: "Give and Take",
     emoji: "⚖️",
     color: ALT_MODE_COLOR,
-    tagline: "Five pairs, one per position, all shown · win the bid, get the better one; they get the other",
+    tagline: "Five pairs, one per position, random order · win the bid, get the better one; they get the other",
     rules: "standard",
     budget: STARTING_BUDGET,
     poolSize: GIVE_TAKE_PAIRS * 2,

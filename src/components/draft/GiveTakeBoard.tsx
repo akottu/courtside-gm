@@ -1,20 +1,21 @@
 import { tierText } from "@/components/ui/tierStyle";
 import type { DraftState } from "@/domain/draft/draft";
-import { giveTakeBoard, pairGap, type PairOutcome } from "@/domain/modes/giveAndTake";
+import { giveTakeBoard, giveTakeToCome, pairGap, type PairOutcome } from "@/domain/modes/giveAndTake";
 import type { Player } from "@/domain/types";
 
 /**
- * Give and Take: all five pairs, shown from the start in the order they come
- * up, with how each one went. Plan where your money goes: what's left at the
- * end is worth nothing.
+ * Give and Take: the pairs so far, in the order they came up, with how each
+ * one went, and the positions still to come (not who, nor in what order).
+ * What's left at the end is worth nothing.
  */
 export default function GiveTakeBoard({ draft, opponent = "CPU" }: { draft: DraftState; opponent?: string }) {
   const rows = giveTakeBoard(draft);
+  const toCome = giveTakeToCome(draft);
   if (rows.length === 0) return null;
   return (
     <section aria-labelledby="give-take-h" className="flex w-full flex-col gap-1.5">
       <h2 id="give-take-h" className="text-2xs font-bold uppercase tracking-[0.14em] text-neutral-400">
-        All five pairs · in order
+        Pairs so far
       </h2>
       <ol className="flex flex-col gap-1.5">
         {rows.map(({ pair, outcome, current }) => (
@@ -39,6 +40,17 @@ export default function GiveTakeBoard({ draft, opponent = "CPU" }: { draft: Draf
           </li>
         ))}
       </ol>
+      {toCome.length > 0 && (
+        <p className="rounded-lg border border-dashed border-neutral-800 px-2 py-1.5 text-xs text-neutral-400">
+          Still to come, in a random order:{" "}
+          <span className="font-mono font-bold text-neutral-300">{toCome.join(" · ")}</span>
+          <span className="block text-3xs text-neutral-500">
+            {toCome.length === 1
+              ? "The last pair: spend what you need on this one."
+              : "Who's in them stays hidden until they're up."}
+          </span>
+        </p>
+      )}
     </section>
   );
 }

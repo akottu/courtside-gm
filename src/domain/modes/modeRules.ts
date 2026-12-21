@@ -135,8 +135,8 @@ const STEPS: Record<string, RuleStep[]> = {
   ],
   "give-and-take": [
     {
-      title: "Five pairs, all shown",
-      text: `Ten players in ${ROSTER_SIZE} pairs, one pair per position, PG to C. You see every pair, and the order they come up in, from the start. $${STARTING_BUDGET} each.`,
+      title: "Five pairs, one at a time",
+      text: `Ten players in ${ROSTER_SIZE} pairs, one pair per position, coming up in a random order. You see each pair only when it's up, and which positions are still to come. $${STARTING_BUDGET} each.`,
     },
     {
       title: "Win the bid, get the better one",

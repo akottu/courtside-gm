@@ -1,5 +1,5 @@
 // Give and Take (src/domain/modes/giveAndTake, resolveRound in src/domain/draft/draft): five pairs, one per
-// position, all on the board from the start. The higher bid pays and gets the better player; the other side gets
+// position, coming up one at a time in a random order, each unseen until it's up. The higher bid pays and gets the better player; the other side gets
 // the other one for free. Equal bids go to the side with more money left, then a coin flip.
 import assert from "node:assert/strict";
 import { test } from "node:test";
@@ -9,6 +9,7 @@ import {
   drawGiveTakePairs,
   giveTakeBoard,
   giveTakePairOf,
+  giveTakeToCome,
   GIVE_TAKE_PAIRS,
   pairGap,
 } from "@/domain/modes/giveAndTake";
@@ -24,18 +25,12 @@ const round = (d: DraftState, user: Parameters<typeof resolveRound>[1], cpu: Par
 
 // ── Happy ───────────────────────────────────────────────────────────
 
-test("a draft deals five pairs, one at each position in order, ten different players, better one first", () => {
+test("a draft deals five pairs, one at each position, ten different players, better one first", () => {
   const d = fresh("gt-deal");
   assert.equal(d.pool.length, GIVE_TAKE_PAIRS);
   const pairs = d.pool.map((p) => giveTakePairOf(d, p.id)!);
-  assert.deepEqual(
-    pairs.map((p) => p.position),
-    [...ROSTER_POSITIONS],
-  );
-  assert.deepEqual(
-    pairs.map((p) => p.slot),
-    [0, 1, 2, 3, 4],
-  );
+  assert.deepEqual(pairs.map((p) => p.position).sort(), [...ROSTER_POSITIONS].sort());
+  for (const p of pairs) assert.equal(ROSTER_POSITIONS[p.slot], p.position, `${p.position} goes to its own spot`);
   const ids = pairs.flatMap((p) => [p.better.id, p.worse.id]);
   assert.equal(new Set(ids).size, 10, "no player twice");
   for (const p of pairs) {
@@ -45,8 +40,23 @@ test("a draft deals five pairs, one at each position in order, ten different pla
     assert.equal(p.better.positions[0], p.position);
     assert.equal(p.worse.positions[0], p.position);
   }
-  assert.equal(d.currentPlayer?.id, pairs[0].id, "the PG pair is up first");
+  assert.equal(d.currentPlayer?.id, pairs[0].id, "the first pair dealt is up first");
   assert.deepEqual(fresh("gt-deal").pool, d.pool, "the same seed deals the same pairs");
+});
+
+test("the pairs come up in a random order: different drafts start at different positions and run in different orders", () => {
+  const orders = Array.from({ length: 30 }, (_, i) =>
+    fresh(`gt-order-${i}`)
+      .pool.map((p) => p.positions[0])
+      .join(" "),
+  );
+  const firsts = new Set(orders.map((o) => o.split(" ")[0]));
+  assert.equal(firsts.size, ROSTER_POSITIONS.length, `every position comes up first sometimes: ${Array.from(firsts)}`);
+  assert.ok(new Set(orders).size > 20, "orders vary");
+  assert.ok(
+    orders.filter((o) => o === ROSTER_POSITIONS.join(" ")).length < 5,
+    "PG to C is no more likely than any order",
+  );
 });
 
 test("the higher bid pays and gets the better player at the pair's spot; the other side gets the other one free", () => {
@@ -112,15 +122,28 @@ test("five rounds finish the draft: both rosters full, all ten players placed on
   }
 });
 
-test("the board lists every pair in order with how it went", () => {
+test("the board shows the pairs that have come up, in order, with how they went, and only the positions still to come", () => {
   let d = fresh("gt-board");
+  const first = pairUp(d);
+  assert.deepEqual(
+    giveTakeBoard(d).map((r) => [r.pair.id, r.current]),
+    [[first.id, true]],
+    "at the start, only the pair up now",
+  );
   d = settle(round(d, BID(6), BID(2)));
   const rows = giveTakeBoard(d);
-  assert.equal(rows.length, 5);
+  assert.equal(rows.length, 2);
+  assert.equal(rows[0].pair.id, first.id);
   assert.deepEqual(rows[0].outcome, { winner: "user", price: 6, how: "bid" });
+  assert.equal(rows[1].pair.id, pairUp(d).id);
   assert.equal(rows[1].current, true);
   assert.equal(rows[1].outcome, null);
-  assert.ok(rows.slice(2).every((r) => !r.current && r.outcome === null));
+  // The other three: their positions, PG to C, not the order they'll come up in.
+  const seen = new Set([first.position, pairUp(d).position]);
+  assert.deepEqual(
+    giveTakeToCome(d),
+    ROSTER_POSITIONS.filter((p) => !seen.has(p)),
+  );
 });
 
 // ── Sad ─────────────────────────────────────────────────────────────
@@ -154,6 +177,18 @@ test("seen from the other side, the pair's outcome flips with it", () => {
   assert.equal(advanceAfterReveal(d).phase, "bidding");
 });
 
+test("after the last pair nothing is still to come, and the board shows all five in the order they came up", () => {
+  let d = fresh("gt-board-end");
+  const order = d.pool.map((p) => p.id);
+  for (let i = 0; i < GIVE_TAKE_PAIRS; i++) d = settle(round(d, BID(1), BID(2)));
+  assert.deepEqual(giveTakeToCome(d), []);
+  assert.deepEqual(
+    giveTakeBoard(d).map((r) => r.pair.id),
+    order,
+  );
+  assert.ok(giveTakeBoard(d).every((r) => r.outcome && !r.current));
+});
+
 // ── Invalid ─────────────────────────────────────────────────────────
 
 test("a pool too small for ten different players can't be dealt", () => {
@@ -178,4 +213,11 @@ test("a round on a finished draft, or with nobody up, changes nothing", () => {
   for (let i = 0; i < 5; i++) d = settle(round(d, BID(1), BID(0)));
   assert.equal(d.phase, "done");
   assert.equal(round(d, BID(1), BID(1)), d);
+});
+
+test("a draft that isn't Give and Take has no pairs on the board and none to come", () => {
+  const d = fresh("gt-other");
+  const plain = { ...d, giveTake: undefined };
+  assert.deepEqual(giveTakeBoard(plain), []);
+  assert.deepEqual(giveTakeToCome(plain), []);
 });

@@ -45,7 +45,7 @@ export default function GiveAndTakePage() {
 }
 
 /**
- * Give and Take: five pairs, one per position, all shown up front. Win a
+ * Give and Take: five pairs, one per position, in a random order. Win a
  * pair's bid and you get its better player; the other one goes to the CPU.
  * Lose it and it's the other way round (src/domain/modes/giveAndTake).
  */

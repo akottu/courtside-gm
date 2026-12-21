@@ -1,6 +1,7 @@
 /**
- * Give and Take: five pairs, one at each position (PG, SG, SF, PF, C), all
- * shown before the bidding starts. Both GMs bid blind on each pair in turn
+ * Give and Take: five pairs, one at each position (PG, SG, SF, PF, C), coming
+ * up one at a time in a random order. Nobody sees a pair before it's up, only
+ * which positions are still to come. Both GMs bid blind on each pair in turn
  * ($25 each, a pass is $0). The higher bid pays and gets the better player of
  * the pair; the other player goes to the other side for free. Equal bids go
  * to the GM with more money left, and a coin flip if that's equal too. Every
@@ -49,9 +50,10 @@ export function giveTakePairOf(state: Pick<DraftState, "giveTake">, id: number):
 export const pairGap = (pair: GiveTakePair) => pair.better.rating - pair.worse.rating;
 
 /**
- * The five pairs for a pool, seeded: two players at each position, natural
- * there if the pool has them (his first position), else any who can play it,
- * else anyone left. Null when the pool has fewer than ten different players.
+ * The five pairs for a pool, seeded, in the order they come up (random, not PG
+ * to C): two players at each position, natural there if the pool has them (his
+ * first position), else any who can play it, else anyone left. Null when the
+ * pool has fewer than ten different players.
  */
 export function drawGiveTakePairs(poolId: string): GiveTakePair[] | null {
   const all = [...onePerPlayer(getPool(poolId))];
@@ -73,7 +75,12 @@ export function drawGiveTakePairs(poolId: string): GiveTakePair[] | null {
     const [better, worse] = b.rating > a.rating ? [b, a] : [a, b];
     pairs.push({ id: PAIR_ID_BASE + slot, slot, position, better, worse });
   });
-  return pairs.length === GIVE_TAKE_PAIRS ? pairs : null;
+  if (pairs.length !== GIVE_TAKE_PAIRS) return null;
+  for (let i = pairs.length - 1; i > 0; i--) {
+    const j = Math.floor(random(`give-take-order:${poolId}:${i}`) * (i + 1));
+    [pairs[i], pairs[j]] = [pairs[j], pairs[i]];
+  }
+  return pairs;
 }
 
 /** One Player standing in for a pair on the board: the better player's look, both names. */
@@ -111,7 +118,11 @@ export interface PairOutcome {
   how: "bid" | "money" | "flip";
 }
 
-/** Every pair in board order, with how it went once it's been bid on (from the draft's history). */
+/**
+ * The pairs that are up or have been, in the order they came up, with how each
+ * went once it's been bid on (from the draft's history). Pairs still to come
+ * aren't in it: see giveTakeToCome.
+ */
 export function giveTakeBoard(
   state: Pick<DraftState, "giveTake" | "pool" | "history" | "currentPlayer">,
 ): { pair: GiveTakePair; outcome: PairOutcome | null; current: boolean }[] {
@@ -120,10 +131,26 @@ export function giveTakeBoard(
     const pair = giveTakePairOf(state, standInPlayer.id);
     if (!pair) return [];
     const h = byPair.get(pair.id);
+    const current = state.currentPlayer?.id === pair.id;
+    if (!h && !current) return [];
     const outcome: PairOutcome | null =
       h && h.winner
         ? { winner: h.winner, price: h.amountPaid, how: h.coinFlip ? "flip" : h.moneyTie ? "money" : "bid" }
         : null;
-    return [{ pair, outcome, current: state.currentPlayer?.id === pair.id }];
+    return [{ pair, outcome, current }];
   });
+}
+
+/**
+ * The positions of the pairs still to come, PG to C whatever order they'll
+ * come up in: what a GM may know about them.
+ */
+export function giveTakeToCome(state: Pick<DraftState, "giveTake" | "queue">): string[] {
+  return state.queue
+    .flatMap((p) => {
+      const pair = giveTakePairOf(state, p.id);
+      return pair ? [pair] : [];
+    })
+    .sort((a, b) => a.slot - b.slot)
+    .map((pair) => pair.position);
 }

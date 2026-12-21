@@ -4,11 +4,13 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { cpuActionFor, settle, resolveRound, type DraftState } from "@/domain/draft/draft";
 import { createGiveTakeDraft, giveTakePairOf, type GiveTakePair } from "@/domain/modes/giveAndTake";
-import { giveTakeBid, giveTakeMostToWin, pairSwing } from "@/domain/cpu/giveTakeBrain";
+import { giveTakeBid, giveTakeMostToWin, pairSwing, typicalPairGap } from "@/domain/cpu/giveTakeBrain";
 import { brainSkill, skillAt } from "@/domain/cpu/cpuBrain";
 import { matchup } from "@/domain/cpu/cpuArena";
+import { onePerPlayer } from "@/domain/players/categories";
+import { getPool } from "@/domain/players/pools";
 import { withSeed } from "@/domain/rng";
-import { DEFAULT_POOL, type Player } from "@/domain/types";
+import { DEFAULT_POOL, ROSTER_POSITIONS, type Player } from "@/domain/types";
 
 const fresh = (seed: string) => withSeed(seed, () => createGiveTakeDraft(DEFAULT_POOL, "legend"));
 const amount = (a: ReturnType<typeof giveTakeBid>) => (a.passed ? 0 : a.amount);
@@ -34,7 +36,7 @@ test("on the last pair the CPU spends what it takes to win: the other side's mon
   let d = fresh("gtb-last");
   for (let i = 0; i < 4; i++)
     d = settle(withSeed(`r${i}`, () => resolveRound(d, { passed: false, amount: 1 }, { passed: false, amount: 2 })));
-  assert.equal(d.queue.length, 0, "starting state: the C pair is the last one up");
+  assert.equal(d.queue.length, 0, "starting state: the fifth pair is the last one up");
   d = withPairUp(d, 90, 80);
   // The CPU spent $8 and has $17; the user spent nothing and has $25: it can't win, so it goes all in.
   assert.equal(amount(giveTakeBid(d, "legend")), Math.min(d.cpuBudget, giveTakeMostToWin(d)));
@@ -50,6 +52,35 @@ test("the CPU is wired in: cpuActionFor bids Give and Take's way on a Give and T
 test("stronger levels beat weaker ones over many drafts (Legend over Rookie)", () => {
   const p = matchup("give-and-take", "legend", "rookie", 30, "gtb-arena");
   assert.ok(p > 0.55, `Legend's chance against a Rookie: ${p.toFixed(2)}`);
+});
+
+test("the CPU can't see the pairs to come: swapping their players doesn't change its bid", () => {
+  const d = fresh("gtb-unseen");
+  const before = amount(giveTakeBid(d, "legend"));
+  // Every pair still to come made huge (99 over 60) or even (80 and 80).
+  const remade = (better: number, worse: number): DraftState => {
+    const pairs = { ...d.giveTake!.pairs };
+    for (const p of d.queue) {
+      const pair = pairs[p.id];
+      pairs[p.id] = { ...pair, better: { ...pair.better, rating: better }, worse: { ...pair.worse, rating: worse } };
+    }
+    return { ...d, giveTake: { pairs } };
+  };
+  assert.equal(amount(giveTakeBid(remade(99, 60), "legend")), before);
+  assert.equal(amount(giveTakeBid(remade(80, 80), "legend")), before);
+});
+
+test("an unseen pair counts as a typical gap from the pool: the mean difference between two of its players", () => {
+  const ratings = onePerPlayer(getPool(DEFAULT_POOL)).map((p) => p.rating);
+  let sum = 0;
+  let n = 0;
+  for (let i = 0; i < ratings.length; i++)
+    for (let j = i + 1; j < ratings.length; j++) {
+      sum += Math.abs(ratings[i] - ratings[j]);
+      n++;
+    }
+  assert.ok(Math.abs(typicalPairGap(DEFAULT_POOL) - sum / n) < 1e-9);
+  assert.equal(typicalPairGap("no-such-pool"), 0, "an empty pool has no gap");
 });
 
 // ── Sad ─────────────────────────────────────────────────────────────
@@ -88,11 +119,17 @@ test("a pair's swing is a fifth of its gap for each side, and a sharp CPU adds w
   const pair = { ...dealt, worse: { ...dealt.worse, teams: ["Nowhere"] } };
   const plain = pairSwing(d, pair, (p) => p.rating, false);
   assert.ok(Math.abs(plain - (2 * (pair.better.rating - pair.worse.rating)) / 5) < 1e-9);
-  // The CPU already has a teammate of the better player (same first team) at C: his chemistry counts.
-  const mate: Player = { ...pair.worse, id: 1_000_001, teams: [pair.better.teams[0]], positions: ["C"] };
+  // The CPU already has a teammate of the better player (same first team) at another spot: his chemistry counts.
+  const other = (pair.slot + 1) % ROSTER_POSITIONS.length;
+  const mate: Player = {
+    ...pair.worse,
+    id: 1_000_001,
+    teams: [pair.better.teams[0]],
+    positions: [ROSTER_POSITIONS[other]],
+  };
   const withMate = {
     ...d,
-    cpuRoster: d.cpuRoster.map((e, i) => (i === 4 ? { player: mate, paid: 0, userBid: 0, cpuBid: 0 } : e)),
+    cpuRoster: d.cpuRoster.map((e, i) => (i === other ? { player: mate, paid: 0, userBid: 0, cpuBid: 0 } : e)),
   };
   assert.ok(pairSwing(withMate, pair, (p) => p.rating, true) > plain, "the teammate makes the better one worth more");
   assert.equal(
