@@ -138,34 +138,69 @@ function OpponentLine({ team }: { team: BracketTeam }) {
 /** Your six rounds: whom you beat (or lost to), whom you face now, and the rounds still to come. */
 function Ladder({ bracket }: { bracket: Bracket }) {
   const path = yourPath(bracket);
+  const steps = CINDERELLA_ROUNDS.map((r, i) => {
+    const game = path[i];
+    const them = game ? (game.a.you ? game.b : game.a) : null;
+    const won = !!game?.winner?.you;
+    const lost = !!game?.winner && !won;
+    const current = !!game && !game.winner;
+    const score = game?.score
+      ? won
+        ? `W ${game.score[0]}-${game.score[1]}`
+        : `L ${game.score[1]}-${game.score[0]}`
+      : null;
+    const box = current
+      ? "border-amber-300 bg-amber-300/5"
+      : lost
+        ? "border-red-400/60 bg-red-500/5"
+        : won
+          ? "border-amber-300/30"
+          : "border-neutral-800 bg-surface";
+    const roundTone = won ? "text-amber-300" : current ? "text-white" : "text-neutral-500";
+    return { r, them, won, current, score, box, roundTone };
+  });
   return (
-    <ol aria-label="Your path" className="m-0 flex list-none gap-1.5 p-0">
-      {CINDERELLA_ROUNDS.map((r, i) => {
-        const game = path[i];
-        const them = game ? (game.a.you ? game.b : game.a) : null;
-        const won = !!game?.winner?.you;
-        const lost = !!game?.winner && !won;
-        const current = !!game && !game.winner;
-        return (
+    <>
+      {/* A phone: a row per round, the opponent and result on one line. */}
+      <ol aria-label="Your path" className="m-0 flex list-none flex-col gap-1 p-0 sm:hidden">
+        {steps.map(({ r, them, won, current, score, box, roundTone }) => (
           <li
             key={r.name}
             aria-current={current ? "step" : undefined}
-            className={`flex min-w-0 flex-1 flex-col gap-0.5 rounded-xl border px-1.5 py-2 text-center ${
-              current
-                ? "border-amber-300 bg-amber-300/5"
-                : lost
-                  ? "border-red-400/60 bg-red-500/5"
-                  : won
-                    ? "border-amber-300/30"
-                    : "border-neutral-800 bg-surface"
-            }`}
+            className={`flex min-h-9 items-center gap-2.5 rounded-lg border px-3 py-1.5 ${box}`}
           >
-            <span
-              className={`truncate text-3xs font-bold uppercase tracking-wide ${won ? "text-amber-300" : current ? "text-white" : "text-neutral-500"}`}
-            >
-              <span className="sm:hidden">{r.short}</span>
-              <span className="hidden sm:inline">{r.name}</span>
-            </span>
+            <span className={`w-11 shrink-0 text-3xs font-bold uppercase tracking-wide ${roundTone}`}>{r.short}</span>
+            {them ? (
+              <span className="flex min-w-0 flex-1 items-baseline gap-1.5">
+                <span className="min-w-0 truncate text-xs text-neutral-200">
+                  ({them.seed}) {them.name}
+                </span>
+                {them.level && (
+                  <span className="shrink-0 text-3xs font-semibold" style={{ color: cpuTierColor(them.level) }}>
+                    {DIFFICULTY_LABELS[them.level]}
+                  </span>
+                )}
+              </span>
+            ) : (
+              <span className="flex-1 text-xs text-neutral-600">To be decided</span>
+            )}
+            {score && (
+              <span className={`shrink-0 font-mono text-xs font-bold ${won ? "text-green-300" : "text-red-300"}`}>
+                {score}
+              </span>
+            )}
+          </li>
+        ))}
+      </ol>
+      {/* Wider: a column per round. */}
+      <ol aria-label="Your path" className="m-0 hidden list-none gap-1.5 p-0 sm:flex">
+        {steps.map(({ r, them, won, current, score, box, roundTone }) => (
+          <li
+            key={r.name}
+            aria-current={current ? "step" : undefined}
+            className={`flex min-w-0 flex-1 flex-col gap-0.5 rounded-xl border px-1.5 py-2 text-center ${box}`}
+          >
+            <span className={`truncate text-3xs font-bold uppercase tracking-wide ${roundTone}`}>{r.name}</span>
             <span className="truncate text-3xs text-neutral-300">{them ? `(${them.seed}) ${them.name}` : "?"}</span>
             {them?.level ? (
               <span className="truncate text-3xs font-semibold" style={{ color: cpuTierColor(them.level) }}>
@@ -174,15 +209,13 @@ function Ladder({ bracket }: { bracket: Bracket }) {
             ) : (
               <span className="text-3xs text-neutral-600">·</span>
             )}
-            {game?.score && (
-              <span className={`font-mono text-2xs font-bold ${won ? "text-green-300" : "text-red-300"}`}>
-                {won ? `W ${game.score[0]}-${game.score[1]}` : `L ${game.score[1]}-${game.score[0]}`}
-              </span>
+            {score && (
+              <span className={`font-mono text-2xs font-bold ${won ? "text-green-300" : "text-red-300"}`}>{score}</span>
             )}
           </li>
-        );
-      })}
-    </ol>
+        ))}
+      </ol>
+    </>
   );
 }
 
