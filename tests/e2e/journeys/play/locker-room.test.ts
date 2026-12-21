@@ -1,7 +1,7 @@
 /**
  * Journey: playing Locker Room against the CPU: the standard 5-man draft where duos, rivals, eras, rings and
  * bargains add power and too many stars cost it. A player who owns Mulligan (the mode it replaced) can play it,
- * sees the locker room panel, plays to the result and the game is saved with its coins; old /mulligan links land
+ * sees what the player up would do, plays to the result and the game is saved with its coins; old /mulligan links land
  * on it; an unknown pool in the URL starts the game on a real pool.
  * The signed-out visitor's game: tests/e2e/journeys/play/visitor.test.ts.
  */
@@ -23,8 +23,9 @@ test("a player who owned Mulligan plays Locker Room to its result: one game save
   );
   const game = await assertSavedAsShown(g, { mode: "locker-room", category: "modern-day" });
   assert.equal(game.user_roster.length, 5);
-  // The results list each side's locker room.
-  await g.jp.page.getByRole("heading", { name: "Locker room" }).waitFor();
+  // The bonuses are lines on the lineup cards, not a list of their own.
+  await g.jp.page.getByRole("heading", { name: "Final lineups" }).waitFor();
+  assert.equal(await g.jp.page.getByRole("heading", { name: "Locker room" }).count(), 0);
   await g.jp.context.close();
 });
 
@@ -33,7 +34,7 @@ test("the board shows what the player up would do for each side, and an old /mul
   await jp.page.waitForURL((u) => u.pathname === "/locker-room");
   await jp.page.getByRole("heading", { name: "Locker room" }).waitFor();
   await jp.page.getByText(/^You \+ /).waitFor();
-  await jp.page.getByText("Yours", { exact: true }).waitFor();
+  assert.equal(await jp.page.getByText("Yours", { exact: true }).count(), 0, "no list of bonuses beside it");
   await jp.context.close();
 });
 

@@ -23,6 +23,7 @@
  *
  * In single-franchise pools (as for chemistry) only real teammates count.
  */
+import type { Adjustment } from "@/domain/draft/adjustments";
 import { isSingleFranchisePool } from "@/domain/draft/chemistry";
 import { hasSeasons, teammatesOn } from "@/domain/players/tenure";
 import { ROSTER_POSITIONS, ROSTER_SIZE, type Player, type Roster, type RosterEntry } from "@/domain/types";
@@ -97,6 +98,9 @@ export interface LockerBonus {
   power: number;
   /** Defensive anchor: its power comes off the other team instead. */
   againstOpponent?: boolean;
+  /** Who earned it (the anchor: the DPOY himself), and how each one's line reads on his card. */
+  players: number[];
+  items: Record<number, string>;
 }
 
 const decadeOf = (era: string) => Number(era.slice(0, 4)) || 0;
@@ -115,6 +119,16 @@ const has = (p: Player, pattern: RegExp) => honours(p).some((a) => pattern.test(
 /** An award as accolades write it, once or more ("Champion", "4x Champion"), not a description ("DPOY candidate"). */
 const award = (label: string) => new RegExp(`^(\\d+x )?${label}$`);
 const pairKey = (a: number, b: number) => `${Math.min(a, b)}-${Math.max(a, b)}`;
+/** Who earned a bonus, each with the same line on his card. */
+const each = (players: Player[], item: string) => ({
+  players: players.map((p) => p.id),
+  items: Object.fromEntries(players.map((p) => [p.id, item])),
+});
+/** A pair's bonus, each line naming the other one ("Teammates with Magic Johnson"). */
+const both = (a: Player, b: Player, item: (other: Player) => string) => ({
+  players: [a.id, b.id],
+  items: { [a.id]: item(b), [b.id]: item(a) },
+});
 
 /** The bonuses a roster has earned so far (a partial roster earns what it can already show). */
 export function lockerRoomBonuses(roster: Roster, category?: string): LockerBonus[] {
@@ -128,12 +142,28 @@ export function lockerRoomBonuses(roster: Roster, category?: string): LockerBonu
   for (const [a, b, name] of FAMOUS_DUOS)
     if (ids.has(a) && ids.has(b)) {
       listed.add(pairKey(a, b));
-      out.push({ id: `duo:${pairKey(a, b)}`, label: `Famous duo: ${name}`, power: LOCKER.DUO });
+      out.push({
+        id: `duo:${pairKey(a, b)}`,
+        label: `Famous duo: ${name}`,
+        power: LOCKER.DUO,
+        ...each(
+          players.filter((p) => p.id === a || p.id === b),
+          `Famous duo: ${name}`,
+        ),
+      });
     }
   for (const [a, b, name] of RIVALS)
     if (ids.has(a) && ids.has(b)) {
       listed.add(pairKey(a, b));
-      out.push({ id: `rivals:${pairKey(a, b)}`, label: `Rivals united: ${name}`, power: LOCKER.RIVALS });
+      out.push({
+        id: `rivals:${pairKey(a, b)}`,
+        label: `Rivals united: ${name}`,
+        power: LOCKER.RIVALS,
+        ...each(
+          players.filter((p) => p.id === a || p.id === b),
+          `Rivals united: ${name}`,
+        ),
+      });
     }
 
   // Teammates. In a single-franchise pool everyone shares the franchise, so only real teammates count there.
@@ -149,6 +179,7 @@ export function lockerRoomBonuses(roster: Roster, category?: string): LockerBonu
             id: `season:${pairKey(a.id, b.id)}`,
             label: `Same team, same season: ${a.name} & ${b.name}`,
             power: LOCKER.SAME_SEASON,
+            ...both(a, b, (o) => `Same season with ${o.name}`),
           });
           continue;
         }
@@ -160,6 +191,7 @@ export function lockerRoomBonuses(roster: Roster, category?: string): LockerBonu
               id: `mates:${pairKey(a.id, b.id)}`,
               label: `Teammates: ${a.name} & ${b.name} (${together.team})`,
               power: LOCKER.TEAMMATES,
+              ...both(a, b, (o) => `Teammates with ${o.name}`),
             });
           continue;
         }
@@ -173,6 +205,7 @@ export function lockerRoomBonuses(roster: Roster, category?: string): LockerBonu
             id: `mates:${pairKey(a.id, b.id)}`,
             label: `${shared} in the same era: ${a.name} & ${b.name}`,
             power: LOCKER.TEAMMATES,
+            ...both(a, b, (o) => `${shared} with ${o.name}`),
           });
       }
   }
@@ -180,16 +213,37 @@ export function lockerRoomBonuses(roster: Roster, category?: string): LockerBonu
   if (players.length === ROSTER_SIZE) {
     const first = decadeOf(players[0].era);
     if (first > 0 && players.every((p) => decadeOf(p.era) === first))
-      out.push({ id: "era", label: `Era squad: all ${first}s players`, power: LOCKER.ERA_SQUAD });
+      out.push({
+        id: "era",
+        label: `Era squad: all ${first}s players`,
+        power: LOCKER.ERA_SQUAD,
+        ...each(players, `Era squad (${first}s)`),
+      });
     if (roster.every((e, i) => e && e.player.positions[0] === ROSTER_POSITIONS[i]))
-      out.push({ id: "true-five", label: "True five: everyone at his own position", power: LOCKER.TRUE_FIVE });
+      out.push({
+        id: "true-five",
+        label: "True five: everyone at his own position",
+        power: LOCKER.TRUE_FIVE,
+        ...each(players, "True five"),
+      });
   }
 
-  const champions = players.filter((p) => has(p, award("Champion"))).length;
-  if (champions >= LOCKER.RINGS_NEEDED)
-    out.push({ id: "rings", label: `Ring culture: ${champions} champions`, power: LOCKER.RINGS });
+  const champions = players.filter((p) => has(p, award("Champion")));
+  if (champions.length >= LOCKER.RINGS_NEEDED)
+    out.push({
+      id: "rings",
+      label: `Ring culture: ${champions.length} champions`,
+      power: LOCKER.RINGS,
+      ...each(champions, `Ring culture (${champions.length} champions)`),
+    });
   const closer = players.find((p) => has(p, award("Finals MVP")));
-  if (closer) out.push({ id: "clutch", label: `Clutch: ${closer.name}, Finals MVP`, power: LOCKER.CLUTCH });
+  if (closer)
+    out.push({
+      id: "clutch",
+      label: `Clutch: ${closer.name}, Finals MVP`,
+      power: LOCKER.CLUTCH,
+      ...each([closer], "Clutch (Finals MVP)"),
+    });
   const anchor = players.find((p) => has(p, award("DPOY")));
   if (anchor)
     out.push({
@@ -197,6 +251,7 @@ export function lockerRoomBonuses(roster: Roster, category?: string): LockerBonu
       label: `Defensive anchor: ${anchor.name} takes ${LOCKER.ANCHOR} off their power`,
       power: LOCKER.ANCHOR,
       againstOpponent: true,
+      ...each([anchor], `${anchor.name}'s defense (DPOY)`),
     });
 
   for (const e of entries)
@@ -205,16 +260,50 @@ export function lockerRoomBonuses(roster: Roster, category?: string): LockerBonu
         id: `bargain:${e.player.id}`,
         label: `Bargain: ${e.player.name} for $${e.paid}`,
         power: LOCKER.BARGAIN,
+        ...each([e.player], `Bargain ($${e.paid})`),
       });
 
-  const stars = players.filter((p) => p.rating >= LOCKER.STAR_RATING).length;
-  if (stars > LOCKER.STARS_ALLOWED)
+  const stars = players.filter((p) => p.rating >= LOCKER.STAR_RATING);
+  if (stars.length > LOCKER.STARS_ALLOWED)
     out.push({
       id: "cooks",
-      label: `Too many cooks: ${stars} players rated ${LOCKER.STAR_RATING}+`,
-      power: -LOCKER.COOKS * (stars - LOCKER.STARS_ALLOWED),
+      label: `Too many cooks: ${stars.length} players rated ${LOCKER.STAR_RATING}+`,
+      power: -LOCKER.COOKS * (stars.length - LOCKER.STARS_ALLOWED),
+      ...each(stars, `Too many cooks (${stars.length} stars)`),
     });
   return out;
+}
+
+/** A team-power amount as points on players' ratings: a point of power is a point on each of the five. */
+const toPoints = (power: number, players: number) => Math.round(((power * ROSTER_SIZE) / players) * 10) / 10;
+
+/**
+ * Each side's Locker Room bonuses as lines on its players' cards, next to out
+ * of position and chemistry: a bonus's power split, as rating points, among
+ * the players who earned it. The other side's defensive anchor comes off each
+ * of this side's players. Indexed by roster spot; an open spot has none.
+ */
+export function lockerRoomSeatAdjustments(state: { userRoster: Roster; cpuRoster: Roster; category: string }): {
+  user: Adjustment[][];
+  cpu: Adjustment[][];
+} {
+  const user = lockerRoomBonuses(state.userRoster, state.category);
+  const cpu = lockerRoomBonuses(state.cpuRoster, state.category);
+  const lines = (roster: Roster, own: LockerBonus[], theirs: LockerBonus[]): Adjustment[][] => {
+    const seated = roster.filter(Boolean).length;
+    return roster.map((e) => {
+      if (!e) return [];
+      const id = e.player.id;
+      const mine = own
+        .filter((b) => !b.againstOpponent && b.items[id])
+        .map((b) => ({ label: b.items[id], amount: toPoints(b.power, b.players.length) }));
+      const against = theirs
+        .filter((b) => b.againstOpponent)
+        .map((b) => ({ label: `Against ${b.items[b.players[0]]}`, amount: -toPoints(b.power, seated) }));
+      return [...mine, ...against];
+    });
+  };
+  return { user: lines(state.userRoster, user, cpu), cpu: lines(state.cpuRoster, cpu, user) };
 }
 
 /** What a roster's bonuses add to its own power (the anchor aside). */

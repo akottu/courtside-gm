@@ -412,7 +412,8 @@ export async function assertSavedAsShown(
   assert.equal(game.category, expected.category);
   assert.equal(game.user_won, g.played.won, `screen said "${g.played.headline}"`);
   assert.equal(game.series_result, expected.seriesResult ?? savedSeriesResult(g.played.score));
-  const screen = await g.jp.page.locator("main").first().innerText();
+  // Whitespace as one space: a seat card puts the first name and the rest on two lines.
+  const screen = (await g.jp.page.locator("main").first().innerText()).replace(/\s+/g, " ");
   assert.ok(game.user_roster.length > 0, "the saved roster is empty");
   for (const slot of game.user_roster) assert.ok(screen.includes(slot.name), `${slot.name} is saved but not on screen`);
   assert.ok(g.coinsShown > 0, "the result screen shows no coins earned");

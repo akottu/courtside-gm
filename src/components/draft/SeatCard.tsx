@@ -4,17 +4,17 @@ import { useState } from "react";
 import NetAdjustment from "@/components/ui/NetAdjustment";
 import PlayerSilhouette from "@/components/ui/PlayerSilhouette";
 import TierRating from "@/components/ui/TierRating";
-import { CHEMISTRY, OUT_OF_POSITION, type Adjustment } from "@/domain/draft/adjustments";
-import { jerseyNumber, type RosterEntry } from "@/domain/types";
+import type { Adjustment } from "@/domain/draft/adjustments";
+import { jerseyNumber, nameLines, type RosterEntry } from "@/domain/types";
 import NoteChip, { type PlayerNote } from "./NoteChip";
 import { kitSeason } from "@/domain/players/jerseyEras";
 import SeatCardZoom from "./SeatCardZoom";
 
 /**
  * One seat of a lineup as a card standing at its spot on the court (SeatCourt): his position (top left) and price
- * (top right), the jersey, the name, the rating and the net of his adjustments (tap for which), its outline red
- * when he's out of position, green with chemistry, yellow with both. Small on a phone (the last name only), a little
- * bigger from md up. Tap him for his full card (SeatCardZoom), tap that to shrink it back. An open seat is a dashed
+ * (top right), the jersey, the name, the rating and the net of his adjustments (tap for which). Small on a phone
+ * (the last name only), a little bigger from md up, with a line for his first name and one for the rest, so every
+ * card is the same size whatever his name. Tap him for his full card (SeatCardZoom), tap that to shrink it back. An open seat is a dashed
  * card with its position; one a pick can go in pulses and places him.
  */
 export default function SeatCard({
@@ -34,7 +34,7 @@ export default function SeatCard({
   /** The seat's position ("PG", Blacktop's "G"). */
   label: string;
   index: number;
-  /** What acts on him (out of position, chemistry, ...): his net, and his card's outline. */
+  /** What acts on him (out of position, chemistry, ...): his net, tap for which. */
   adjustments?: Adjustment[];
   placeable?: boolean;
   /** Points he'd lose here (shown on the seat while placing). */
@@ -68,23 +68,13 @@ export default function SeatCard({
   }
   const p = entry.player;
   const last = p.name.split(" ").slice(-1)[0];
-  // The outline says what's acting on him: red out of position, green chemistry, yellow both.
-  const offPosition = adjustments.some((a) => a.label === OUT_OF_POSITION);
-  const chemistry = adjustments.some((a) => a.label === CHEMISTRY);
-  const outline =
-    offPosition && chemistry
-      ? "border-yellow-400/80"
-      : offPosition
-        ? "border-red-500/80"
-        : chemistry
-          ? "border-emerald-400/70"
-          : "border-white/15";
+  const { first, rest } = nameLines(p.name);
   const corner = "absolute -top-1.5 rounded-md bg-black/80 px-1 py-px text-4xs font-bold md:text-3xs";
   // The rating and the net side by side, the same size on the same line.
   const figure = "font-mono text-2xs font-bold leading-none md:text-xs";
   return (
     <div
-      className={`relative flex flex-col items-center rounded-xl border bg-neutral-950/80 px-1 pb-1.5 pt-1.5 backdrop-blur-sm ${size} ${outline}`}
+      className={`relative flex flex-col items-center rounded-xl border border-white/15 bg-neutral-950/80 px-1 pb-1.5 pt-1.5 backdrop-blur-sm ${size}`}
     >
       <span className={`${corner} -left-1.5 text-white`}>{label}</span>
       {!noPrice && <span className={`${corner} -right-1.5 font-mono text-brand-400`}>${entry.paid}</span>}
@@ -103,8 +93,12 @@ export default function SeatCard({
         <span className="mt-0.5 w-full truncate text-center text-3xs font-bold leading-tight text-white md:hidden">
           {last}
         </span>
-        <span className="mt-0.5 line-clamp-2 hidden w-full text-center text-2xs font-bold leading-tight text-white md:block">
-          {p.name}
+        {/* Always two lines of the same height, first name then the rest; a long one in smaller type to fit. */}
+        <span className="mt-0.5 hidden w-full text-center font-bold text-white md:block">
+          <span className={`block truncate leading-[14px] ${nameSize(first)}`}>{first || "\u00a0"}</span>
+          <span className={`block truncate leading-[14px] ${nameSize(rest)}`} title={p.name}>
+            {rest}
+          </span>
         </span>
       </button>
       {note && (
@@ -131,4 +125,11 @@ export default function SeatCard({
       )}
     </div>
   );
+}
+
+/** A name line's type size: smaller as it gets longer, so "Gilgeous-Alexander" fits the card. */
+function nameSize(line: string): string {
+  if (line.length <= 12) return "text-2xs";
+  if (line.length <= 15) return "text-4xs";
+  return "text-[8px]";
 }

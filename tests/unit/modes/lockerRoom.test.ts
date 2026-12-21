@@ -7,6 +7,7 @@ import {
   lockerRoomAdjust,
   lockerRoomBonuses,
   lockerRoomGain,
+  lockerRoomSeatAdjustments,
   ownBonus,
   anchorPenalty,
 } from "@/domain/modes/lockerRoom";
@@ -153,4 +154,57 @@ test('a season version counts what he won that season: a 1980 champion is a ring
   const off = (id: number) => p({ id, season: 1975, accolades: ["2x Champion"], seasonAccolades: [] });
   assert.ok(ids(rosterOf([champ(9001), champ(9002), champ(9003), null, null])).includes("rings"));
   assert.ok(!ids(rosterOf([off(9001), off(9002), off(9003), null, null])).includes("rings"));
+});
+
+// ── Lines on the cards ──────────────────────────────────────────────
+
+test("a roster's bonuses show as lines on the players who earned them, adding up to its power in rating points", () => {
+  const jordan = p({ id: 1, name: "Michael Jordan" }, 80, "SG");
+  const pippen = p({ id: 28, name: "Scottie Pippen" }, 80, "SF");
+  const user = rosterOf([null, jordan, pippen, null, null]);
+  const cpu = rosterOf([p({}), null, null, null, null]);
+  const lines = lockerRoomSeatAdjustments({ userRoster: user, cpuRoster: cpu, category: "all-decades" });
+  // A duo's power, split between the two, as points on each one's rating (a point of power is five rating points).
+  const each = (LOCKER.DUO * 5) / 2;
+  assert.deepEqual(lines.user[1], [{ label: "Famous duo: Jordan & Pippen", amount: each }]);
+  assert.deepEqual(lines.user[2], [{ label: "Famous duo: Jordan & Pippen", amount: each }]);
+  assert.deepEqual(lines.user[0], [], "an open spot has none");
+  assert.deepEqual(lines.cpu[0], [], "the other side earned nothing");
+  const points = lines.user.flat().reduce((sum, a) => sum + a.amount, 0);
+  assert.equal(points / 5, lockerRoomAdjust({ userRoster: user, cpuRoster: cpu, category: "all-decades" }).user);
+});
+
+test("a pair of teammates each get a line naming the other; the other side's anchor comes off every seated player", () => {
+  const a = p({ name: "Dwyane Wade", teams: ["Heat"], season: 2013, era: "2010s" });
+  const b = p({ name: "Chris Bosh", teams: ["Heat"], season: 2013, era: "2010s" });
+  const user = rosterOf([a, b, null, null, null]);
+  const cpu = rosterOf([p({ name: "Ben Wallace", accolades: ["4x DPOY"] }), null, null, null, null]);
+  const lines = lockerRoomSeatAdjustments({ userRoster: user, cpuRoster: cpu, category: "all-decades" });
+  const against = { label: "Against Ben Wallace's defense (DPOY)", amount: -(LOCKER.ANCHOR * 5) / 2 };
+  assert.deepEqual(lines.user[0], [
+    { label: "Same season with Chris Bosh", amount: (LOCKER.SAME_SEASON * 5) / 2 },
+    against,
+  ]);
+  assert.deepEqual(lines.user[1], [
+    { label: "Same season with Dwyane Wade", amount: (LOCKER.SAME_SEASON * 5) / 2 },
+    against,
+  ]);
+  assert.deepEqual(lines.cpu[0], [], "the anchor's own card has no line: his bonus is on the other side");
+});
+
+test("too many cooks is a minus on each of the stars, and nothing on an empty roster", () => {
+  // From different decades, so they're no era squad.
+  const stars = [95, 96, 97, 98, 99].map((r, i) => p({ era: `${1960 + 10 * i}s` }, r));
+  const lines = lockerRoomSeatAdjustments({
+    userRoster: rosterOf(stars, 10),
+    cpuRoster: rosterOf([], 0),
+    category: "",
+  });
+  for (const seat of lines.user)
+    assert.deepEqual(seat, [{ label: "Too many cooks (5 stars)", amount: -(2 * LOCKER.COOKS * 5) / 5 }]);
+  const empty = rosterOf([null, null, null, null, null]);
+  assert.deepEqual(lockerRoomSeatAdjustments({ userRoster: empty, cpuRoster: empty, category: "" }), {
+    user: [[], [], [], [], []],
+    cpu: [[], [], [], [], []],
+  });
 });

@@ -156,8 +156,6 @@ function LockerRoomInner() {
           onRunItBack={() => router.push(rerunUrl(draft.category))}
         />
       }
-    >
-      <LockerRoomPanel draft={draft} final />
-    </ModeResults>
+    />
   );
 }

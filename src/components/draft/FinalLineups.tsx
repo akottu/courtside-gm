@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { playerAdjustments } from "@/domain/draft/adjustments";
+import { playerAdjustments, type Adjustment } from "@/domain/draft/adjustments";
 import { chemistryBonuses } from "@/domain/draft/chemistry";
 import { ROSTER_SIZE, type RosterEntry, type Side } from "@/domain/types";
 import { type PlayerNote } from "./NoteChip";
@@ -22,6 +22,8 @@ export interface LineupSide {
   priced: boolean;
   /** One player kept off the lineup, faded under it (Mulligan's, Sunk Cost's). */
   benched?: RosterEntry | null;
+  /** A mode's own lines on each seat's card, after out of position and chemistry (Locker Room's bonuses). */
+  extras?: Adjustment[][];
 }
 
 /**
@@ -93,7 +95,13 @@ export default function FinalLineups({
               label={position(i)}
               index={i}
               adjustments={
-                entry ? playerAdjustments({ penalty: penalty(entry.player.positions, i), chemistry: chem[i] }) : []
+                entry
+                  ? playerAdjustments({
+                      penalty: penalty(entry.player.positions, i),
+                      chemistry: chem[i],
+                      extra: side.extras?.[i],
+                    })
+                  : []
               }
               noPrice={!side.priced}
               note={noteFor?.(tab, i)}
