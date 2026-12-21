@@ -63,12 +63,12 @@ function Mirror({ id, paint }: { id: string; paint: string }) {
     <g>
       <defs>
         <linearGradient id={`${id}-fade`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor={paint} stopOpacity=".42" />
+          <stop offset="0" stopColor={paint} stopOpacity=".55" />
           <stop offset="1" stopColor={paint} stopOpacity="0" />
         </linearGradient>
         <linearGradient id={`${id}-gloss`} x1="0" y1="0" x2="1" y2="1">
           <stop offset=".25" stopColor="#fff" stopOpacity="0" />
-          <stop offset=".45" stopColor="#fff" stopOpacity=".2" />
+          <stop offset=".45" stopColor="#fff" stopOpacity=".3" />
           <stop offset=".6" stopColor="#fff" stopOpacity="0" />
         </linearGradient>
       </defs>

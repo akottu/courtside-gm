@@ -11,7 +11,7 @@ import {
   timing,
   type Cycle,
   drawnPieces,
-  STILL_BEFORE,
+  stillAt,
 } from "./storyKit";
 import Drawn from "./Drawn";
 
@@ -139,7 +139,7 @@ export default function GoldRushStory({ acts }: { acts: Acts }) {
   ]);
 
   return (
-    <StoryStage css={css} still={t.pass - STILL_BEFORE}>
+    <StoryStage css={css} still={stillAt("gold", acts, t)}>
       <Defs />
       {acts === 3 &&
         LANDINGS.map((l, k) => {

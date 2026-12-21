@@ -237,3 +237,29 @@ export function fireFrames(n = FIRE_FRAMES): Cycle[] {
     ];
   });
 }
+
+/**
+ * The moment each court's story holds on when effects are still (StoryStage's `still`), as a fraction of its loop,
+ * for acts 1, 2 and 3 (tiers III, IV and V): picked frame by frame so each act shows what it adds (act 1 its crossing
+ * coming on without covering the court; acts 2 and 3 their story at its fullest) and no two tiers look alike.
+ */
+const STILL_FRACTIONS: Record<string, [number, number, number]> = {
+  finals: [0.45, 0.35, 0.6],
+  "heat-check": [0.75, 0.5, 0.25],
+  "ring-season": [0.35, 0.3, 0.75],
+  usa: [0.5, 0.45, 0.55],
+  "theme-park": [0.65, 0.35, 0.55],
+  rucker: [0.65, 0.45, 0.55],
+  "all-star": [0.65, 0.35, 0.35],
+  gold: [0.45, 0.35, 0.45],
+  midnight: [0.45, 0.55, 0.6],
+  "hall-of-fame": [0.65, 0.45, 0.55],
+  blacktop: [0.45, 0.45, 0.55],
+  marble: [0.65, 0.45, 0.65],
+};
+
+/** Seconds into its loop a story holds on when effects are still (STILL_FRACTIONS); just before the crossing for one not listed. */
+export function stillAt(story: string, acts: Acts, t: Pick<Timing, "pass" | "loop">): number {
+  const f = STILL_FRACTIONS[story]?.[acts - 1];
+  return f === undefined ? t.pass - STILL_BEFORE : f * t.loop;
+}

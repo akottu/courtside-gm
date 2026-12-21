@@ -20,6 +20,8 @@ import {
   parseTierItem,
   SLOTS,
   TIER_BLURBS,
+  TIER_TRIM,
+  TRIM_LABELS,
   tierItem,
   tierPrice,
   type Slot,
@@ -291,9 +293,13 @@ const STORY_BLURBS: Record<UpperTier, string> = {
   5: "the whole story",
 };
 
-/** What an item's tier adds, in a few words, for the locker: by slot, by kind for banners, by story for courts. */
+/**
+ * What an item's tier adds, in a few words, for the locker: by slot, by kind for banners, by story for courts. A
+ * court's or banner's starts with its trim ("Gold trim · LED lines").
+ */
 export function tierBlurb(slot: Slot, key: string, tier: UpperTier): string {
-  if (slot === "header") return BANNER_SCENES[key]?.[tier - 2] ?? BANNER_BLURBS[bannerKind(key)][tier];
-  if (slot === "court" && COURTS[key]?.story) return STORY_BLURBS[tier];
+  const trim = `${TRIM_LABELS[TIER_TRIM[tier]]} · `;
+  if (slot === "header") return trim + (BANNER_SCENES[key]?.[tier - 2] ?? BANNER_BLURBS[bannerKind(key)][tier]);
+  if (slot === "court") return trim + (COURTS[key]?.story ? STORY_BLURBS[tier] : TIER_BLURBS.court[tier]);
   return TIER_BLURBS[slot][tier];
 }

@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import StoryStage from "./StoryStage";
-import { type Acts, ON, OFF, animations, rand, timing, type Cycle, STILL_BEFORE } from "./storyKit";
+import { type Acts, ON, OFF, animations, rand, timing, type Cycle, stillAt } from "./storyKit";
 
 /** A star's glint (held stops so glints start all through the turn). */
 const GLINT: Cycle = [
@@ -105,7 +105,7 @@ export default function TeamUsaStory({ acts }: { acts: Acts }) {
   ]);
 
   return (
-    <StoryStage css={css} still={t.pass - STILL_BEFORE}>
+    <StoryStage css={css} still={stillAt("usa", acts, t)}>
       <Defs />
       {acts >= 2 &&
         MEDALS.map((m, i) => (

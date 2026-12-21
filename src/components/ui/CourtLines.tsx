@@ -4,6 +4,7 @@ import { courtTierShow, type Tier } from "@/domain/progression/cosmeticTiers";
 import { STORIES } from "./courtStories/stories";
 import CourtConfetti from "./CourtConfetti";
 import CourtTierFx from "./CourtTierFx";
+import TierTrim from "./TierTrim";
 import Spotlights from "./Spotlights";
 
 /**
@@ -353,6 +354,8 @@ export default function CourtLines({
         {effects.has("confetti") && <CourtConfetti colors={confettiColors(court, accent)} />}
         {Story && acts > 0 && <Story acts={acts as 1 | 2 | 3} />}
       </div>
+      {/* From tier II, a metal edge round the whole court: its tier at a glance. */}
+      <TierTrim tier={tier} />
     </div>
   );
 }

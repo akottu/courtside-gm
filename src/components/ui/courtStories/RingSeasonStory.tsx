@@ -1,17 +1,6 @@
 import type { CSSProperties } from "react";
 import StoryStage from "./StoryStage";
-import {
-  type Acts,
-  ON,
-  OFF,
-  animations,
-  rand,
-  timing,
-  type Cycle,
-  fireFrames,
-  FIRE_FRAMES,
-  STILL_BEFORE,
-} from "./storyKit";
+import { type Acts, ON, OFF, animations, rand, timing, type Cycle, fireFrames, FIRE_FRAMES, stillAt } from "./storyKit";
 import Flicker from "./Flicker";
 
 /** A bubble in the molten gold swelling and bursting, eased out by hand. */
@@ -151,7 +140,7 @@ export default function RingSeasonStory({ acts }: { acts: Acts }) {
   ]);
 
   return (
-    <StoryStage css={css} still={t.pass - STILL_BEFORE}>
+    <StoryStage css={css} still={stillAt("ring-season", acts, t)}>
       <Defs />
       {acts >= 2 && (
         <>
