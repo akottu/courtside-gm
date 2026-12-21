@@ -1,5 +1,5 @@
 /**
- * Journey: playing Give and Take against the CPU: five pairs, one per position, all on the board from the start;
+ * Journey: playing Give and Take against the CPU: five pairs, one per position, each shown only when it's up;
  * the higher bid gets the better player of each pair and the other side gets the other one.
  * A player who owns Open Book (the mode it replaced) can play it, plays to the result, and the game is saved
  * with its coins; old /open-book links land on it; an unknown pool in the URL starts the game on a real pool.
@@ -27,12 +27,14 @@ test("a player who owned Open Book plays Give and Take to its result: one game s
   await g.jp.context.close();
 });
 
-test("the board shows all five pairs, the one up first, and an old /open-book link lands here", async () => {
+test("the board shows only the pair up now and the four positions still to come, and an old /open-book link lands here", async () => {
   const jp = await visitorOn(browser(), "/open-book?category=modern-day");
   await jp.page.waitForURL((u) => u.pathname === "/give-and-take");
-  await jp.page.getByRole("heading", { name: "All five pairs · in order" }).waitFor();
+  await jp.page.getByRole("heading", { name: "Pairs so far" }).waitFor();
   await jp.page.getByText("Pair 1 of 5").first().waitFor();
-  assert.equal(await jp.page.locator('[aria-labelledby="give-take-h"] li').count(), 5);
+  assert.equal(await jp.page.locator('[aria-labelledby="give-take-h"] li').count(), 1);
+  const toCome = await jp.page.getByText(/^Still to come, in a random order:/).innerText();
+  assert.equal(toCome.split("\n")[0].split(":")[1].split("·").length, 4, toCome);
   await jp.page.getByText("Win the bid, he’s yours").waitFor();
   await jp.context.close();
 });
