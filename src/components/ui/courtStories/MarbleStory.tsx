@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import StoryStage from "./StoryStage";
-import { type Acts, ON, OFF, animations, rand, timing, type Cycle, STILL_BEFORE } from "./storyKit";
+import { type Acts, ON, OFF, animations, rand, timing, type Cycle, stillAt } from "./storyKit";
 import type { Stops } from "./storyKeyframes";
 
 /** A chip flying off the chisel, eased out by hand (stops every quarter). */
@@ -144,7 +144,7 @@ export default function MarbleStory({ acts }: { acts: Acts }) {
   ]);
 
   return (
-    <StoryStage css={css} still={t.pass - STILL_BEFORE}>
+    <StoryStage css={css} still={stillAt("marble", acts, t)}>
       <Defs />
       {acts >= 2 &&
         SPOTS.map(([x, y], k) => (

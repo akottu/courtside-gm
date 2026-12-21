@@ -1,5 +1,5 @@
 import StoryStage from "./StoryStage";
-import { type Acts, ON, OFF, animations, rand, stays, timing, type Cycle, STILL_BEFORE } from "./storyKit";
+import { type Acts, ON, OFF, animations, rand, stays, timing, type Cycle, stillAt } from "./storyKit";
 
 /** A camera flash (held stops so flashes start all through the turn). */
 const FLASH: Cycle = [
@@ -70,7 +70,7 @@ export default function HallOfFameStory({ acts }: { acts: Acts }) {
   ]);
 
   return (
-    <StoryStage css={css} still={t.pass - STILL_BEFORE}>
+    <StoryStage css={css} still={stillAt("hall-of-fame", acts, t)}>
       <Defs />
       {acts >= 2 && (
         <>

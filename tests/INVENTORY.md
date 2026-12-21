@@ -6,7 +6,7 @@ Every action a player or the server can take, read from the code, and the tests 
 - **Tests** (generated): the test files that import the rule, reach the route and name the op, visit the page, or name the database function or table. Guard tests (`api/guards/`) cover every route's refusal of callers without credentials.
 - **Happy / Sad / Invalid** (written by people): `yes` when a test in the Tests column checks that path, `missing`, or `n/a: <reason>` when the path can't happen. **Notes** (written by people): anything a reader needs, e.g. “only reached through X”.
 
-**1053 actions: 1031 have all three paths, 22 are missing at least one, 0 are unreviewed.**
+**1054 actions: 1032 have all three paths, 22 are missing at least one, 0 are unreviewed.**
 
 ## API /api/account/admin
 
@@ -889,6 +889,7 @@ Every action a player or the server can take, read from the code, and the tests 
 | `progression/cosmeticTiers.ts tierItem` | [unit/progression/cosmeticTiers.test.ts](unit/progression/cosmeticTiers.test.ts) | yes | n/a: three fixed tiers, typed | n/a: the type allows only 1-3 |  |
 | `progression/cosmeticTiers.ts tierNeeds` | [unit/progression/cosmeticTiers.test.ts](unit/progression/cosmeticTiers.test.ts), [unit/progression/premiumPrice.test.ts](unit/progression/premiumPrice.test.ts) | yes | yes | yes |  |
 | `progression/cosmeticTiers.ts tierPrice` | [api/purchase/buyCosmetic.test.ts](api/purchase/buyCosmetic.test.ts), [unit/progression/cosmeticTiers.test.ts](unit/progression/cosmeticTiers.test.ts), [unit/progression/lockerSlots.test.ts](unit/progression/lockerSlots.test.ts), [unit/progression/premiumPrice.test.ts](unit/progression/premiumPrice.test.ts) | yes | yes | n/a: prices are constants and tiers typed |  |
+| `progression/cosmeticTiers.ts trimOf` | [unit/progression/tierTrim.test.ts](unit/progression/tierTrim.test.ts) | yes | yes | n/a: tiers are typed 1 to 5 | Happy: II to V silver, gold, diamond, prism. Sad: tier I has none. |
 | `progression/cosmeticTiers.ts withTier` | [unit/progression/cosmeticTiers.test.ts](unit/progression/cosmeticTiers.test.ts) | yes | yes | n/a: takes typed tiers |  |
 | `progression/dailyPoll.ts botCounts` | [unit/progression/dailyPollBotVotes.test.ts](unit/progression/dailyPollBotVotes.test.ts), [unit/progression/dailyPollShownCounts.test.ts](unit/progression/dailyPollShownCounts.test.ts) | yes | yes | yes | No callers outside dailyPoll.ts (used by shownCounts); could stop being exported. |
 | `progression/dailyPoll.ts botVotes` | [api/poll/read.test.ts](api/poll/read.test.ts), [unit/progression/dailyPollBotVotes.test.ts](unit/progression/dailyPollBotVotes.test.ts), [unit/progression/dailyPollShownCounts.test.ts](unit/progression/dailyPollShownCounts.test.ts) | yes | n/a: takes no arguments | n/a: takes no arguments | dailyPollBotVotes.test.ts now pins it to the bot accounts: even, and more than BOT_IDS.length - 2 (8 instead of 10 fails). No callers outside dailyPoll.ts. |

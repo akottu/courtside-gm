@@ -11,7 +11,7 @@ import {
   drawnPieces,
   fireFrames,
   FIRE_FRAMES,
-  STILL_BEFORE,
+  stillAt,
 } from "./storyKit";
 import Flicker from "./Flicker";
 import Drawn from "./Drawn";
@@ -130,7 +130,7 @@ export default function AllStarStory({ acts }: { acts: Acts }) {
   ]);
 
   return (
-    <StoryStage css={css} still={t.pass - STILL_BEFORE}>
+    <StoryStage css={css} still={stillAt("all-star", acts, t)}>
       <Defs />
       {acts >= 2 && (
         <>

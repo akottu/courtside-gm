@@ -204,6 +204,20 @@ export const TIER_BLURBS: Record<Slot, Record<UpperTier, string>> = {
   header: BANNER_BLURBS.gradient,
 };
 
+/**
+ * A court's or banner's trim: from tier II a metal edge round it, the same metals as a jersey's sheens, so the tier
+ * reads at a glance even held still (src/components/ui/TierTrim).
+ */
+export type TierTrim = "silver" | "gold" | "diamond" | "prism";
+export const TIER_TRIM: Record<UpperTier, TierTrim> = { 2: "silver", 3: "gold", 4: "diamond", 5: "prism" };
+export const TRIM_LABELS: Record<TierTrim, string> = {
+  silver: "Silver trim",
+  gold: "Gold trim",
+  diamond: "Diamond trim",
+  prism: "Prism trim",
+};
+export const trimOf = (tier: Tier): TierTrim | null => (tier === 1 ? null : TIER_TRIM[tier]);
+
 /** A worn court or header with its tier, as one value ("BOS", "BOS@3") for the parts that draw it. */
 export const withTier = (id: string | undefined, tier: UpperTier | undefined): string | undefined =>
   id ? (tier ? `${id}@${tier}` : id) : undefined;

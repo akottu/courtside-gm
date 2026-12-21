@@ -996,3 +996,74 @@ html:not([data-fx="full"]) .fx-preview:hover .fx-hold,
 html:not([data-fx="full"]) .fx-preview:hover .fx-hold * {
   animation-play-state: running !important;
 }
+
+/* Held still, each tier effect takes its best pose rather than whatever moment its loop is at, so every tier
+   reads at a glance without motion: the city's name lit, every LED bulb on, the center mark glowing with its
+   rings caught on the way out, a gloss band across the floor, the spotlights crossing, a banner's edge aglow, its
+   rings out, its lightning on, its arena lights up and some camera flashes going off. */
+html:not([data-fx="full"]) .fx-hold .court-city-glow {
+  animation: none;
+  opacity: 1;
+}
+html:not([data-fx="full"]) .fx-hold .court-led {
+  animation: none;
+  opacity: 1;
+}
+html:not([data-fx="full"]) .fx-hold .court-pulse-mark {
+  animation: none;
+  opacity: 0.75;
+}
+html:not([data-fx="full"]) .fx-hold .court-pulse-ring {
+  animation: none;
+  transform: scale(0.32);
+  opacity: 1;
+}
+html:not([data-fx="full"]) .fx-hold :nth-child(3) > .court-pulse-ring {
+  transform: scale(0.62);
+  opacity: 0.45;
+}
+html:not([data-fx="full"]) .fx-hold .cosmetic-sweep {
+  animation: none;
+  left: 32%;
+}
+html:not([data-fx="full"]) .fx-hold .cosmetic-spotlight {
+  animation: none;
+  transform: translateX(10%);
+}
+html:not([data-fx="full"]) .fx-hold .cosmetic-spotlight + .cosmetic-spotlight {
+  transform: translateX(175%);
+}
+html:not([data-fx="full"]) .fx-hold .banner-edge {
+  animation: none;
+  box-shadow: inset 0 0 16px 2px var(--banner-accent);
+}
+html:not([data-fx="full"]) .fx-hold .banner-ring {
+  animation: none;
+  transform: translate(-50%, -50%) scale(0.22);
+  opacity: 1;
+}
+html:not([data-fx="full"]) .fx-hold .banner-ring[data-k="1"] {
+  transform: translate(-50%, -50%) scale(0.55);
+  opacity: 0.45;
+}
+html:not([data-fx="full"]) .fx-hold .banner-sweep {
+  animation: none;
+  left: 30%;
+}
+html:not([data-fx="full"]) .fx-hold .banner-crackle {
+  animation: none;
+  opacity: 0.9;
+}
+html:not([data-fx="full"]) .fx-hold .banner-light {
+  animation: none;
+  opacity: 1;
+}
+html:not([data-fx="full"]) .fx-hold .banner-flash[data-lit] {
+  animation: none;
+  opacity: 1;
+  transform: scale(1);
+}
+html:not([data-fx="full"]) .fx-hold .banner-rise {
+  width: 4px !important;
+  height: 4px !important;
+}

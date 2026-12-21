@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import StoryStage from "./StoryStage";
-import { type Acts, ON, OFF, animations, rand, route, stays, timing, type Cycle, STILL_BEFORE } from "./storyKit";
+import { type Acts, ON, OFF, animations, rand, route, stays, timing, type Cycle, stillAt } from "./storyKit";
 
 /** A fan on the sideline bobbing. */
 const BOB: Cycle = [
@@ -123,7 +123,7 @@ export default function RuckerStory({ acts }: { acts: Acts }) {
   ]);
 
   return (
-    <StoryStage css={css} still={t.pass - STILL_BEFORE}>
+    <StoryStage css={css} still={stillAt("rucker", acts, t)}>
       {acts >= 2 && (
         <>
           <g style={sidelines}>

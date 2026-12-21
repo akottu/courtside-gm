@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 /** A number from 0 to 1 for item i's trait k: the same on the server and in the browser. */
 export const rand = (i: number, k: number) => {
@@ -16,6 +16,9 @@ export default function SceneStage({ css, children }: { css: string; children: R
   return (
     <svg
       className="banner-motion pointer-events-none absolute inset-0 h-full w-full"
+      // Held still (globals.css, "Effects"), a scene shows the moment 0.8s in: its fireworks, shooting stars and
+      // flames caught mid-way rather than not yet started.
+      style={{ "--fx-still": "-0.8s" } as CSSProperties}
       viewBox="0 0 400 50"
       preserveAspectRatio="xMidYMax meet"
       overflow="visible"

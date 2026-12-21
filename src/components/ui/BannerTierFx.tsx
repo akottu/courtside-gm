@@ -59,6 +59,7 @@ export default function BannerTierFx({
         [0, 1].map((k) => (
           <div
             key={k}
+            data-k={k}
             className="banner-ring banner-motion absolute rounded-full"
             style={{ border: `2px solid ${accent}`, boxShadow: `0 0 10px ${accent}`, animationDelay: `${-k * 1.2}s` }}
           />
@@ -191,6 +192,8 @@ export default function BannerTierFx({
         Array.from({ length: 10 }, (_, i) => (
           <div
             key={i}
+            // Held still, every third flash is caught going off (globals.css, "Effects").
+            data-lit={i % 3 === 0 ? "" : undefined}
             className="banner-flash banner-motion absolute"
             style={{
               left: `${rand(i, 13) * 95}%`,

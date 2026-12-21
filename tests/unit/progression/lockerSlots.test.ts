@@ -263,8 +263,8 @@ test("a category a slot doesn't have gives no grids", () => {
   assert.deepEqual(lockerItems("ring", "galaxy"), []);
 });
 
-test("a banner's tier blurb is its kind's: a team's, a solid's or a gradient's, a Premium one's its scene; a story court's is its story", () => {
-  assert.equal(tierBlurb("header", "aurora", 4), BANNER_SCENES.aurora[2]);
+test("a banner's tier blurb is its trim and its kind's: a team's, a solid's or a gradient's, a Premium one's its scene; a story court's is its story", () => {
+  assert.equal(tierBlurb("header", "aurora", 4), `Diamond trim · ${BANNER_SCENES.aurora[2]}`);
   assert.deepEqual(
     [
       tierBlurb("header", "LAL", 3),
@@ -274,15 +274,20 @@ test("a banner's tier blurb is its kind's: a team's, a solid's or a gradient's, 
       tierBlurb("court", "LAL", 3),
     ],
     [
-      BANNER_BLURBS.team[3],
-      BANNER_BLURBS.solid[5],
-      BANNER_BLURBS.gradient[2],
-      "its story, act one",
-      TIER_BLURBS.court[3],
+      `Gold trim · ${BANNER_BLURBS.team[3]}`,
+      `Prism trim · ${BANNER_BLURBS.solid[5]}`,
+      `Silver trim · ${BANNER_BLURBS.gradient[2]}`,
+      "Gold trim · its story, act one",
+      `Gold trim · ${TIER_BLURBS.court[3]}`,
     ],
   );
 });
 
+test("other slots' blurbs carry no trim: a ring's and a name's are their own", () => {
+  assert.equal(tierBlurb("ring", "gold", 2), TIER_BLURBS.ring[2]);
+  assert.ok(!tierBlurb("color", "voltage", 5).includes("trim"));
+});
+
 test("a banner nobody knows gets the gradients' blurb rather than failing", () => {
-  assert.equal(tierBlurb("header", "nope", 4), BANNER_BLURBS.gradient[4]);
+  assert.equal(tierBlurb("header", "nope", 4), `Diamond trim · ${BANNER_BLURBS.gradient[4]}`);
 });

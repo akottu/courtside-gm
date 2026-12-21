@@ -30,7 +30,7 @@ export default function RowHeader({ style, full = false }: { style: string | nul
   }, [header]);
   if (!header) return null;
   return (
-    <span ref={ref} className={`absolute inset-0 ${inView ? "" : "banner-still"}`} aria-hidden>
+    <span ref={ref} className={`absolute inset-0 rounded-[inherit] ${inView ? "" : "banner-still"}`} aria-hidden>
       <BannerArt header={header} className="opacity-60" mask={MASK} lite={!full && effects === "full"} />
     </span>
   );

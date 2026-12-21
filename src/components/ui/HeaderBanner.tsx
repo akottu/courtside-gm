@@ -3,6 +3,7 @@ import { bannerImage, loopsAround } from "@/domain/progression/cosmetics";
 import { bannerKind, bannerOf } from "@/domain/progression/cosmeticMixes";
 import { bannerTierShow, splitTier, type BannerEffect } from "@/domain/progression/cosmeticTiers";
 import BannerTierFx from "./BannerTierFx";
+import TierTrim from "./TierTrim";
 import { BANNER_SCENE_ART } from "./bannerScenes/scenes";
 
 /** A faded header: full at the top-left, gone by the bottom-right corner. */
@@ -71,7 +72,7 @@ export function BannerArt({
   const hexes = Array.from(new Set(h.css.match(/#[0-9A-Fa-f]{6}/g) ?? ["#FFFFFF"]));
   return (
     <div
-      className={`fx-hold pointer-events-none absolute inset-0 ${className}`}
+      className={`fx-hold pointer-events-none absolute inset-0 rounded-[inherit] ${className}`}
       style={mask ? { maskImage: mask, WebkitMaskImage: mask } : undefined}
       aria-hidden
     >
@@ -95,6 +96,8 @@ export function BannerArt({
       {effects.size > 0 && !lite && (
         <BannerTierFx effects={effects} accent={bannerAccent(hexes)} colors={[...hexes, "#FFFFFF"]} />
       )}
+      {/* From tier II, a metal edge round it: its tier at a glance. */}
+      <TierTrim tier={worn.tier} width={2} />
     </div>
   );
 }

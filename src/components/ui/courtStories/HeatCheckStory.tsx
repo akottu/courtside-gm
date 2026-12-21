@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import { keyframes, type Stops } from "./storyKeyframes";
-import { littleLoops, drawnPieces, PIECES, fireFrames, FIRE_FRAMES, STILL_BEFORE, type Cycle } from "./storyKit";
+import { littleLoops, drawnPieces, PIECES, fireFrames, FIRE_FRAMES, stillAt, type Cycle } from "./storyKit";
 import Flicker from "./Flicker";
 import Drawn from "./Drawn";
 import FireBird, { WINGBEAT, WINGBEAT_LATE } from "./FireBird";
@@ -189,8 +189,8 @@ export default function HeatCheckStory({ acts }: { acts: Acts }) {
   return (
     <svg
       className="court-story pointer-events-none absolute inset-0 h-full w-full"
-      // When effects are still, it holds just before the bird crosses: the whole act on the court at once.
-      style={{ "--fx-still": `${-(plan(acts).pass - STILL_BEFORE)}s` } as CSSProperties}
+      // When effects are still, it holds on its act's best moment (stillAt).
+      style={{ "--fx-still": `${-stillAt("heat-check", acts, plan(acts))}s` } as CSSProperties}
       viewBox="0 0 100 100"
       preserveAspectRatio="xMidYMid slice"
       aria-hidden
