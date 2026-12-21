@@ -26,6 +26,7 @@ import { tagging } from "@/domain/modes/franchiseTag";
 import { oneManNote } from "./oneManNote";
 import { marketNote } from "./marketNote";
 import { chemistryBonuses, teammatePairs } from "@/domain/draft/chemistry";
+import { lockerRoomSeatAdjustments } from "@/domain/modes/lockerRoom";
 import { canUserBid, downhillCap, openSlots, rulesOf, type DraftState } from "@/domain/draft/draft";
 import { getDraftRules } from "@/domain/draft/draftRules";
 import type { RosterEntry } from "@/domain/types";
@@ -138,6 +139,10 @@ export default function DraftBoard({
   const cpuShown = pkg ? pkg.cpu.roster : draft.cpuRoster;
   const userChem = chemistryFor(userShown, draft.category);
   const cpuChem = chemistryFor(cpuShown, draft.category);
+  // Locker Room's bonuses, as lines on the players who earned them.
+  const locker = draft.lockerRoom
+    ? lockerRoomSeatAdjustments({ userRoster: userShown, cpuRoster: cpuShown, category: draft.category })
+    : null;
 
   // "Player 7 of 10" while there's a player up.
   const drafted = filled(draft.userRoster) + filled(draft.cpuRoster);
@@ -177,6 +182,7 @@ export default function DraftBoard({
       noPrice={!!draft.snake || !!draft.cut}
       note={draft.oneManShow ? oneManNote(userShown, i) : draft.market ? marketNote(draft, "user", i) : undefined}
       look={i < ROSTER_SIZE ? "card" : "row"}
+      extraAdjustments={locker?.user[i]}
     />
   ));
   const cpuSlots = cpuShown.map((entry, i) => (
@@ -194,6 +200,7 @@ export default function DraftBoard({
       noPrice={!!draft.snake || !!draft.cut}
       note={draft.oneManShow ? oneManNote(cpuShown, i) : draft.market ? marketNote(draft, "cpu", i) : undefined}
       look={i < ROSTER_SIZE ? "card" : "row"}
+      extraAdjustments={locker?.cpu[i]}
     />
   ));
 

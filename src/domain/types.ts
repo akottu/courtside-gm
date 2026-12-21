@@ -127,3 +127,10 @@ export const STARTING_BUDGET = 25;
 export const DEFAULT_POOL: CategoryId = "modern-day";
 // Slot 0 = PG ... slot 4 = C.
 export const ROSTER_POSITIONS = ["PG", "SG", "SF", "PF", "C"] as const;
+
+/** A name as the card's two lines: the first word, then the rest ("Otto" / "Porter Jr."); a one-word name sits on the second. */
+export function nameLines(name: string): { first: string; rest: string } {
+  const words = name.trim().split(/\s+/);
+  if (words.length < 2) return { first: "", rest: words[0] ?? "" };
+  return { first: words[0], rest: words.slice(1).join(" ") };
+}

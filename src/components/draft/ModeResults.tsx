@@ -18,6 +18,7 @@ import { rulesOf, type DraftState } from "@/domain/draft/draft";
 import { designateStars, gmImpact } from "@/domain/modes/fullGm";
 import type { SeriesResult as SimSeries } from "@/domain/simulation/simulation";
 import type { RosterEntry, Side } from "@/domain/types";
+import { lockerRoomSeatAdjustments } from "@/domain/modes/lockerRoom";
 import FinalLineups, { powerLine, type LineupSide } from "./FinalLineups";
 import { useMyStyle } from "@/hooks/AchievementsContext";
 import { useSeriesRecap } from "@/hooks/useSeriesRecap";
@@ -174,6 +175,8 @@ export default function ModeResults({
 
   const userPlayers = draft.userRoster.filter(Boolean) as RosterEntry[];
 
+  // Locker Room's bonuses, as lines on the players who earned them.
+  const locker = draft.lockerRoom ? lockerRoomSeatAdjustments(draft) : null;
   // Each side's lineup on its court, one at a time (FinalLineups).
   const lineupSide = (side: Side): LineupSide => {
     const mine = side === "user";
@@ -185,6 +188,7 @@ export default function ModeResults({
       power: powerLine(baseRating(roster), mine ? userStrength : cpuStrength),
       priced: (mine || opponentDrafted) && !noMoney,
       benched: benched?.[side],
+      extras: locker?.[side],
     };
   };
 

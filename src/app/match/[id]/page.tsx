@@ -1191,7 +1191,6 @@ function FinishedMatch({
             </div>
             {shown.market && <MarketMoves draft={shown} opponent={opp} />}
             {mode === "full-gm" && <FullGmFrontOffice draft={s} opponent={opp} />}
-            {s.lockerRoom && <LockerRoomPanel draft={s} opponent={opp} final />}
           </div>
         }
         actions={

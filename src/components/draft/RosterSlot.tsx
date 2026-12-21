@@ -2,7 +2,7 @@ import NoteChip, { type PlayerNote } from "./NoteChip";
 import SeatCard from "./SeatCard";
 import PlayerSilhouette from "@/components/ui/PlayerSilhouette";
 import TraitChip from "@/components/ui/TraitChip";
-import { playerAdjustments } from "@/domain/draft/adjustments";
+import { playerAdjustments, type Adjustment } from "@/domain/draft/adjustments";
 import { penaltyForSlot } from "@/domain/draft/positionPenalty";
 import NetAdjustment from "@/components/ui/NetAdjustment";
 import { teamAbbrev, countryCode } from "@/domain/draft/chemistry";
@@ -35,6 +35,8 @@ interface RosterSlotProps {
   note?: PlayerNote;
   /** "card": a card standing at its spot on the court (SeatCard, in a SeatCourt); "row" (the default): a row. */
   look?: "row" | "card";
+  /** A mode's own lines after out of position and chemistry (Locker Room's bonuses). */
+  extraAdjustments?: Adjustment[];
 }
 
 export default function RosterSlot({
@@ -52,6 +54,7 @@ export default function RosterSlot({
   note,
   onPlace,
   look = "row",
+  extraAdjustments,
 }: RosterSlotProps) {
   const positionLabel = slotLabel ?? ROSTER_POSITIONS[index];
 
@@ -68,6 +71,7 @@ export default function RosterSlot({
             ? playerAdjustments({
                 penalty: slotPenaltyFn(entry.player.positions, index),
                 chemistry: teammates ? chemistryBonus : 0,
+                extra: extraAdjustments,
               })
             : []
         }
@@ -110,13 +114,7 @@ export default function RosterSlot({
           : null;
 
     slot = (
-      <div
-        className={`flex min-h-[52px] w-full items-center gap-2.5 rounded-xl border px-2.5 py-2 ${
-          hasChemistry
-            ? "border-emerald-500/40 bg-emerald-500/5 [.on-court_&]:bg-neutral-950/55"
-            : "border-neutral-800 bg-[#141414] [.on-court_&]:border-neutral-700/70 [.on-court_&]:bg-neutral-950/55"
-        } [.on-court_&]:backdrop-blur-sm`}
-      >
+      <div className="flex min-h-[52px] w-full items-center gap-2.5 rounded-xl border border-neutral-800 bg-[#141414] px-2.5 py-2 [.on-court_&]:border-neutral-700/70 [.on-court_&]:bg-neutral-950/55 [.on-court_&]:backdrop-blur-sm">
         <PlayerSilhouette
           teams={entry.player.teams}
           season={kitSeason(entry.player)}
@@ -153,7 +151,11 @@ export default function RosterSlot({
                     className="w-6 text-right font-mono text-sm font-bold"
                   />
                   <NetAdjustment
-                    items={playerAdjustments({ penalty: slotPenalty, chemistry: hasChemistry ? chemistryBonus : 0 })}
+                    items={playerAdjustments({
+                      penalty: slotPenalty,
+                      chemistry: hasChemistry ? chemistryBonus : 0,
+                      extra: extraAdjustments,
+                    })}
                     className="w-7 text-3xs"
                   />
                 </>
