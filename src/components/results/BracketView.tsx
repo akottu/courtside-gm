@@ -33,14 +33,19 @@ export interface BracketViewProps {
   onSelect?: (round: number, index: number) => void;
 }
 
-const roundLabel = (total: number, ri: number) =>
+/** A round's name: in full over a desktop column, short on a phone's tab so every tab fits the same width. */
+export const roundLabel = (total: number, ri: number, short = false) =>
   total - ri === 1
     ? "Final"
     : total - ri === 2
-      ? "Semifinals"
+      ? short
+        ? "Semis"
+        : "Semifinals"
       : total - ri === 3
-        ? "Quarterfinals"
-        : `Round of ${2 ** (total - ri)}`;
+        ? short
+          ? "Quarters"
+          : "Quarterfinals"
+        : `${short ? "Rd" : "Round"} of ${2 ** (total - ri)}`;
 
 function TeamRow({ side, plain }: { side: BracketSide; plain: boolean }) {
   const nameCls = `min-w-0 flex-1 truncate text-left text-sm font-semibold ${
@@ -184,13 +189,14 @@ function MobileBracket({ rounds, selected, onSelect }: BracketViewProps) {
             key={i}
             type="button"
             onClick={() => setActive(i)}
-            className={`flex-1 py-2.5 text-center text-2xs font-bold uppercase tracking-wider transition ${
+            // Every tab the same width (basis 0), whatever its name.
+            className={`min-w-0 flex-1 basis-0 truncate px-1 py-2.5 text-center text-2xs font-bold uppercase tracking-wider transition ${
               i === active
                 ? "border-b-2 border-brand-500 bg-brand-500/15 text-brand-400"
                 : "text-neutral-500 hover:text-neutral-300"
             }`}
           >
-            {roundLabel(total, i)}
+            {roundLabel(total, i, true)}
           </button>
         ))}
       </div>
