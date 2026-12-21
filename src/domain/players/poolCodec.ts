@@ -52,6 +52,7 @@ const DETAIL_KEYS = [
   "era",
   "teams",
   "accolades",
+  "seasonAccolades",
   "country",
   "rings",
   "draftYear",

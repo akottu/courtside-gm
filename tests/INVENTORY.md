@@ -6,7 +6,7 @@ Every action a player or the server can take, read from the code, and the tests 
 - **Tests** (generated): the test files that import the rule, reach the route and name the op, visit the page, or name the database function or table. Guard tests (`api/guards/`) cover every route's refusal of callers without credentials.
 - **Happy / Sad / Invalid** (written by people): `yes` when a test in the Tests column checks that path, `missing`, or `n/a: <reason>` when the path can't happen. **Notes** (written by people): anything a reader needs, e.g. “only reached through X”.
 
-**1047 actions: 1025 have all three paths, 22 are missing at least one, 0 are unreviewed.**
+**1048 actions: 1026 have all three paths, 22 are missing at least one, 0 are unreviewed.**
 
 ## API /api/account/admin
 
@@ -749,6 +749,7 @@ Every action a player or the server can take, read from the code, and the tests 
 
 | Action | Tests | Happy | Sad | Invalid | Notes |
 |---|---|---|---|---|---|
+| `players/cardAccolades.ts cardAccolades` | [unit/players/cardAccolades.test.ts](unit/players/cardAccolades.test.ts) | yes | yes | yes | Happy: season chips + career line; career for no season. Sad: a season with nothing; the line left out when it would repeat. Invalid: a version missing its season awards. |
 | `players/categories.ts asInPool` | [unit/players/asInPool.test.ts](unit/players/asInPool.test.ts) | yes | yes | yes | unit/players/asInPool.test.ts. Pool ids that are Object built-in names (toString, constructor) leave him as he is; the id comes from the public share link. |
 | `players/categories.ts drawFromPool` | [unit/players/onePerPlayer.test.ts](unit/players/onePerPlayer.test.ts), [unit/players/poolDraw.test.ts](unit/players/poolDraw.test.ts) | yes | yes | yes | Invalid (empty list -> []) is only reached through drawPool("no-such-pool") in the same file. |
 | `players/categories.ts onePerPlayer` | [unit/players/onePerPlayer.test.ts](unit/players/onePerPlayer.test.ts) | yes | yes | yes | repeats (Dunk Contest raw entries) dealt once each; no repeats returns the same array; empty stays empty |

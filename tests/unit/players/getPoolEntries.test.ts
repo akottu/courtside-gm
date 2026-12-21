@@ -5,10 +5,9 @@
  * Invalid input is the sad path: an unknown id has no cards.
  */
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { test } from "node:test";
 import { getPoolEntries } from "@/domain/players/pools";
+import { poolFile } from "../../helpers/poolFiles";
 
 // ── Happy path ────────────────────────────────────────────────────────────────
 
@@ -23,8 +22,7 @@ test("a pool's cards include both versions of a player with two cards", () => {
 });
 
 test("a pool's cards are exactly its content file", () => {
-  const file = JSON.parse(readFileSync(join(process.cwd(), "src/content/pools/clutch.json"), "utf8"));
-  assert.deepEqual(getPoolEntries("clutch"), file);
+  assert.deepEqual(getPoolEntries("clutch"), poolFile("clutch"));
 });
 
 // ── Sad path ──────────────────────────────────────────────────────────────────

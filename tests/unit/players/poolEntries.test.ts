@@ -1,15 +1,12 @@
 /**
- * Action: a pool's entries, exactly as in src/content/pools/<id>.json
+ * Action: a pool's entries, exactly as in src/content/pools/<id>.json (with each season's awards added)
  * (poolEntries, behind getPool, getPoolEntries and the daily themes), every
  * version of a player included.
  */
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { test } from "node:test";
 import { poolEntries } from "@/domain/players/poolData";
-
-const file = (id: string) => JSON.parse(readFileSync(join(process.cwd(), "src/content/pools", `${id}.json`), "utf8"));
+import { poolFile as file } from "../../helpers/poolFiles";
 
 // ── Happy path ────────────────────────────────────────────────────────────────
 

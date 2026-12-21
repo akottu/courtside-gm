@@ -147,3 +147,10 @@ test("the same franchise in different years isn't teammates: Magic and Rodman sh
   const rodman = p({ id: 183, teams: ["Pistons", "Lakers"], era: "1980s-2000s" });
   assert.deepEqual(ids(rosterOf([magic, rodman, null, null, null])), []);
 });
+
+test('a season version counts what he won that season: a 1980 champion is a ring, a career "2x Champion" on a 1975 card isn\'t', () => {
+  const champ = (id: number) => p({ id, season: 1980, accolades: ["2x Champion"], seasonAccolades: ["Champion"] });
+  const off = (id: number) => p({ id, season: 1975, accolades: ["2x Champion"], seasonAccolades: [] });
+  assert.ok(ids(rosterOf([champ(9001), champ(9002), champ(9003), null, null])).includes("rings"));
+  assert.ok(!ids(rosterOf([off(9001), off(9002), off(9003), null, null])).includes("rings"));
+});
