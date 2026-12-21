@@ -15,6 +15,8 @@
  *  - Ring culture: three or more champions.
  *  - Clutch: a Finals MVP.
  *  - Defensive anchor: a DPOY takes power off the other team.
+ *    (For a season version, these are what he won that season: a 1980
+ *    Kareem is a champion, a 1975 one isn't.)
  *  - True five: every player at his own first position.
  *  - Bargains: a player rated 85+ won for $3 or less.
  *  - Too many cooks: each player rated 95+ past the third costs power.
@@ -107,7 +109,9 @@ function decades(p: Player): number[] {
   for (let d = a; d <= b && d > 0; d += 10) out.push(d);
   return out;
 }
-const has = (p: Player, pattern: RegExp) => p.accolades.some((a) => pattern.test(a));
+/** A season version's honours that season (src/content/seasonAwards); a player without one, his career's. */
+const honours = (p: Player) => (p.season !== undefined ? (p.seasonAccolades ?? []) : p.accolades);
+const has = (p: Player, pattern: RegExp) => honours(p).some((a) => pattern.test(a));
 /** An award as accolades write it, once or more ("Champion", "4x Champion"), not a description ("DPOY candidate"). */
 const award = (label: string) => new RegExp(`^(\\d+x )?${label}$`);
 const pairKey = (a: number, b: number) => `${Math.min(a, b)}-${Math.max(a, b)}`;

@@ -7,7 +7,9 @@
  *    data: the pool ids in order, each pool's size, and the data file's URL;
  *  - src/domain/players/jerseyIndex.generated.ts: the locker's jerseys, every team and
  *    number worn in a version rated 90+ (src/domain/players/jerseyCatalog).
- * Run after changing any pool file (a test fails if you forget):
+ * Season versions get what they won that season from src/content/seasonAwards.json
+ * (scripts/data/build-season-awards.ts).
+ * Run after changing any pool file or seasonAwards.json (a test fails if you forget):
  *
  *   npx tsx scripts/data/build-pool-data.ts
  *
@@ -36,8 +38,20 @@ const listed = (JSON.parse(readFileSync(orderFile, "utf8")) as string[]).filter(
 const order = [...listed, ...onDisk.filter((id) => !listed.includes(id))];
 if (order.length !== listed.length) writeFileSync(orderFile, JSON.stringify(order, null, 1) + "\n");
 
+/** What each season version won that season (scripts/data/build-season-awards.ts), added to its entries. */
+const seasonAwards = JSON.parse(readFileSync(join(root, "src/content/seasonAwards.json"), "utf8")) as Record<
+  string,
+  Record<string, string[]>
+>;
+const withSeasonAwards = (e: PoolEntry): PoolEntry => {
+  const won = e.season ? seasonAwards[e.playerId]?.[e.season] : undefined;
+  return won ? { ...e, seasonAccolades: won } : e;
+};
 const files = Object.fromEntries(
-  order.map((id) => [id, JSON.parse(readFileSync(join(dir, `${id}.json`), "utf8")) as PoolEntry[]]),
+  order.map((id) => [
+    id,
+    (JSON.parse(readFileSync(join(dir, `${id}.json`), "utf8")) as PoolEntry[]).map(withSeasonAwards),
+  ]),
 );
 const compact = encodePools(order, files);
 const json = JSON.stringify(compact);

@@ -11,6 +11,7 @@ import type { Adjustment } from "@/domain/draft/adjustments";
 import { kitSeason } from "@/domain/players/jerseyEras";
 import { jerseyNumber, playerLine, type RosterEntry } from "@/domain/types";
 import NoteChip, { type PlayerNote } from "./NoteChip";
+import Accolades from "@/components/draft/Accolades";
 
 // The card's fill inside its metal border (as PlayerCard's full card).
 const CARD_FILL = "linear-gradient(to bottom, #171717, #0a0a0a)";
@@ -80,18 +81,7 @@ export default function SeatCardZoom({
             <NoteChip note={note} />
           </span>
         )}
-        {p.accolades.length > 0 && (
-          <ul className="mt-3 flex max-h-16 flex-wrap justify-center gap-1.5 overflow-hidden">
-            {p.accolades.map((a) => (
-              <li
-                key={a}
-                className="rounded-full border border-brand-500/30 bg-brand-500/10 px-2.5 py-0.5 text-xs font-medium text-brand-300"
-              >
-                {a}
-              </li>
-            ))}
-          </ul>
-        )}
+        <Accolades player={p} size="md" center className="mt-3 max-h-24 overflow-hidden" />
         <TraitNote playerId={p.id} className="mt-3 w-full text-left" />
         <p className="mt-auto pt-2 text-3xs uppercase tracking-widest text-neutral-600">Tap to shrink</p>
       </div>

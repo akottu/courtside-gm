@@ -19,7 +19,10 @@ export interface Player {
   poolRatings?: Partial<Record<string, number>>;
   /** Per-pool jersey overrides, e.g. { "2010s-stars": { team: "Thunder", number: 35 } }. */
   poolJerseys?: Partial<Record<string, { team: string; number: number }>>;
+  /** Honours: a season version's are his career so far ("6x MVP" on a 1980 card), others' his whole career. */
   accolades: string[];
+  /** A season version's: what he won that season ("MVP", "Champion", "All-NBA 1st"), from src/content/seasonAwards. */
+  seasonAccolades?: string[];
   categories: string[];
   /** Home country ("USA", "France"…): same-country chemistry in the International pool. */
   country?: string;
@@ -62,6 +65,8 @@ export interface PoolEntry {
   draftYear: number | null;
   /** The season this entry is (its end year: 2009 is 2008-09), with that season's team, rating and honours so far. */
   season?: number;
+  /** What he won that season (not in the pool files: build-pool-data adds it from src/content/seasonAwards.json). */
+  seasonAccolades?: string[];
 }
 
 /** The number on his jersey as worn: "00" or "23". */
@@ -91,6 +96,7 @@ export function poolEntryToPlayer(entry: PoolEntry): Player {
     teams: [entry.team, ...entry.teams.filter((t) => t !== entry.team)],
     rating: entry.rating,
     accolades: entry.accolades,
+    ...(entry.season ? { seasonAccolades: entry.seasonAccolades ?? [] } : {}),
     categories: [], // not needed in per-pool system
     country: entry.country,
   };

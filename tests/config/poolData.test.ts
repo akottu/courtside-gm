@@ -1,4 +1,4 @@
-/** Configuration: the generated compact pool data matches every file in src/content/pools. */
+/** Configuration: the generated compact pool data matches every file in src/content/pools (plus seasonAwards.json). */
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -7,6 +7,7 @@ import { poolEntries, poolIds } from "@/domain/players/poolData";
 import { POOL_DATA_JSON } from "@/domain/players/poolData.generated";
 import { POOL_DATA_URL, POOL_SIZES } from "@/domain/players/poolIndex.generated";
 import { getPool } from "@/domain/players/pools";
+import { poolFile } from "../helpers/poolFiles";
 
 const DIR = join(process.cwd(), "src/content/pools");
 
@@ -19,7 +20,7 @@ test("config: the generated pool data has exactly the pools in src/content/pools
 
 test("config: every pool's generated entries equal its content file (run scripts/data/build-pool-data.ts if not)", () => {
   for (const id of poolIds()) {
-    assert.deepEqual(poolEntries(id), JSON.parse(readFileSync(join(DIR, `${id}.json`), "utf8")), `${id} changed`);
+    assert.deepEqual(poolEntries(id), poolFile(id), `${id} changed`);
   }
 });
 

@@ -9,6 +9,7 @@ import { tierBorder, tierRing, tierText } from "@/components/ui/tierStyle";
 import { playerLine, ROSTER_POSITIONS, jerseyNumber } from "@/domain/types";
 import type { Player } from "@/domain/types";
 import { kitSeason } from "@/domain/players/jerseyEras";
+import Accolades from "@/components/draft/Accolades";
 
 // The card backgrounds (neutral-900 to neutral-950), drawn inside the metal border.
 const ROW_FILL = "linear-gradient(to right, #171717, #0a0a0a)";
@@ -155,18 +156,7 @@ export default function PlayerCard({
           <div className="min-w-0 flex-1">
             <h3 className="truncate text-base font-bold leading-tight text-white">{player.name}</h3>
             <p className="text-xs leading-snug text-neutral-400">{playerLine(player)}</p>
-            {player.accolades.length > 0 && (
-              <div className="mt-1 flex flex-wrap gap-1">
-                {player.accolades.map((a) => (
-                  <span
-                    key={a}
-                    className="rounded-full border border-brand-500/30 bg-brand-500/10 px-2 py-0.5 text-3xs font-medium text-brand-300"
-                  >
-                    {a}
-                  </span>
-                ))}
-              </div>
-            )}
+            <Accolades player={player} size="sm" className="mt-1" />
           </div>
 
           {/* Rating */}
@@ -244,16 +234,7 @@ export default function PlayerCard({
           <p className="text-sm text-neutral-400">{playerLine(player)}</p>
         </div>
 
-        <div className="flex flex-wrap justify-center gap-1.5">
-          {player.accolades.map((a) => (
-            <span
-              key={a}
-              className="rounded-full border border-brand-500/30 bg-brand-500/10 px-2.5 py-1 text-xs font-medium text-brand-300"
-            >
-              {a}
-            </span>
-          ))}
-        </div>
+        <Accolades player={player} size="lg" center />
       </div>
 
       {hasBids && (

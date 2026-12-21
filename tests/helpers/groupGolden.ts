@@ -68,11 +68,14 @@ export const groupDrafts: Golden<Job> = {
 // Dec 20 2026: one label per award (Sixth Man of the Year, Rookie of the Year, Most Improved, DPOY,
 // All-Defense), pool data only: the seats' players carry their accolades. With accolades left out
 // of the digest, before and after are identical (8e20554b…cac557a8). All drafts: fed69eb0…20b418a.
+// Dec 21 2026: season versions carry what they won that season (seasonAccolades), pool data only.
+// With accolades and seasonAccolades left out of the digest, before and after are identical
+// (8e20554b…cac557a8). All drafts: 05e7403e…14d81708.
 export const GROUP_DRAFT_DIGESTS = [
-  "e4629fb7ac6dba67f9337483d0d37fa6e1d8bd725d30318b434a189c0b7a539a",
-  "744369284cb38cf198d064e4cef610d93d8d0fa670c618d9b72bcfb056f39fe6",
-  "b25f2316b79c6bc55c12d054d51acbce61f817c9b97f8c88f2f486a7f4b39aae",
-  "6bff5d7b9b2f2334d7a2ee7cdbe0d0f174db4685a4958d4ade78af5081198444",
+  "374aabb71d88b9e1fd9206f73266ce96792a87328d5b40a271b614584c7721c7",
+  "e8be952ac69ca21b88a8090501dc6fc60a46fe87cc8f9e2818be5d53db4defbd",
+  "8c214e0eaeff3dd37ab1af2143b93ddb9ca4955ec8a8af70472a0265b8721232",
+  "fb5c3e46764ad9ebfead6dac5317e60eccd6c464885f82e5115d5393c6239f1b",
 ];
 
 if (require.main === module) goldenMain(groupDrafts, "group drafts");
