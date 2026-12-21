@@ -17,6 +17,7 @@ import FriendsLeaderboard from "@/components/social/FriendsLeaderboard";
 import FriendsList from "@/components/social/FriendsList";
 import GmLabel from "@/components/ui/GmLabel";
 import NotificationPrefs from "@/components/profile/NotificationPrefs";
+import EffectsSetting from "@/components/profile/EffectsSetting";
 import InviteFriends from "@/components/profile/InviteFriends";
 import DeleteAccount from "@/components/profile/DeleteAccount";
 import SavedGameCard from "@/components/results/SavedGameCard";
@@ -394,6 +395,7 @@ export default function ProfilePage() {
           {/* Account setting, independent of the tabs */}
           <InviteFriends />
           <NotificationPrefs />
+          <EffectsSetting />
           <DeleteAccount />
 
           <Link href="/" className="mx-auto text-sm font-semibold text-neutral-500 transition hover:text-brand-400">

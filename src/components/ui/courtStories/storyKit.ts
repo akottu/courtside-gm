@@ -14,6 +14,8 @@ import { keyframes, type Stops } from "./storyKeyframes";
 export type Acts = 1 | 2 | 3;
 export const ON = "opacity:1";
 export const OFF = "opacity:0";
+/** When effects are still, a story holds this long before its crossing: the whole act on the court at once. */
+export const STILL_BEFORE = 0.15;
 
 /** When the crossing comes (`pass`), when it covers the court (the reset), and how long the loop runs. */
 export interface Timing {

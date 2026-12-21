@@ -979,3 +979,20 @@ body {
 .banner-still * {
   animation-play-state: paused !important;
 }
+
+/* Effects (the profile's setting, <html data-fx>: src/domain/progression/effects). Unless it's Full, a court or
+   banner (.fx-hold) holds still on one moment of its animations, which costs a phone nothing. A story or scene
+   that sets --fx-still holds on that moment of its loop (all of its animations share one loop and start
+   together, so one delay picks the frame); everything else holds on its start. A preview in the shop or the
+   locker (.fx-preview) plays while the pointer is over it. */
+html:not([data-fx="full"]) .fx-hold,
+html:not([data-fx="full"]) .fx-hold * {
+  animation-play-state: paused !important;
+}
+html:not([data-fx="full"]) .fx-hold [style*="--fx-still"] * {
+  animation-delay: var(--fx-still) !important;
+}
+html:not([data-fx="full"]) .fx-preview:hover .fx-hold,
+html:not([data-fx="full"]) .fx-preview:hover .fx-hold * {
+  animation-play-state: running !important;
+}
