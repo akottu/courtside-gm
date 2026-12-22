@@ -1,0 +1,70 @@
+{
+  "_about": "Soundtracks for the videos. The audio itself is not in git (the repo is public; see README). Each entry says how to rebuild it, how to credit it, and where its beats and sections fall. Beat k falls at t0 + k * P seconds.",
+  "no-filter": {
+    "title": "No Filter",
+    "artist": "NEFFEX",
+    "mood": "hype",
+    "credit": "Music: NEFFEX - No Filter",
+    "license": "NEFFEX releases his music free for creators to use with credit; put the credit line in every description.",
+    "original": "NEFFEX - No Filter.mp3 (2:43, 150 BPM)",
+    "recipe": "music/recipes/no_filter.sh",
+    "modes": ["standard", "bidding-war", "falling-price", "package-deal"],
+    "edits": {
+      "2m": {
+        "file": "no-filter-2m.wav",
+        "seconds": 120.01,
+        "bpm": 200.37,
+        "P": 0.29946,
+        "t0": 0.043,
+        "sections_beats": {
+          "first drop": 43,
+          "breakdown": 111,
+          "big drop": 143,
+          "breakdown 2": 271,
+          "final drop": 303,
+          "outro": 367
+        },
+        "template": "templates/landscape",
+        "note": "The song to 2:40.29, sped to 2:00 with pitch kept."
+      },
+      "short": {
+        "file": "no-filter-short.wav",
+        "seconds": 59.15,
+        "bpm": 200.37,
+        "P": 0.29946,
+        "t0": 0.0,
+        "sections_beats": {
+          "build-up (one bar)": -4,
+          "drop": 0,
+          "breakdown": 64,
+          "final drop": 96,
+          "outro": 160
+        },
+        "template": "templates/short",
+        "note": "Beat 0 is the drop, 1.198s in; the template's clock runs from the drop (PRE = 4 beats)."
+      }
+    }
+  },
+  "anxiety": {
+    "title": "Anxiety",
+    "artist": "NEFFEX",
+    "mood": "suspense",
+    "credit": "Music: NEFFEX - Anxiety",
+    "license": "NEFFEX releases his music free for creators to use with credit; put the credit line in every description.",
+    "original": "NEFFEX - Anxiety.mp3 (3:17, 140 BPM)",
+    "recipe": "music/recipes/anxiety.py",
+    "modes": ["mystery", "sealed-list", "second-price", "nomination", "the-cut"],
+    "edits": {
+      "2m": {
+        "file": "anxiety-2m.wav",
+        "seconds": 120.0,
+        "bpm": 214.0,
+        "P": 0.280391,
+        "t0": 0.0239,
+        "voice_plan": "High (sped-up) and deep (an octave under) voices, line by line: see PLAN in the recipe. Hook both 0:00, deep 0:15.7, verse high 0:18.1, deep/high/deep/high from 0:36, both 0:54, high 1:12, deep/high/deep/high from 1:21, both 1:39, last line high 1:54.",
+        "sections_beats": null,
+        "note": "Sped up 1.53x like a tape (pitch up ~7.35 semitones) after cutting the fast-rap phrase (bars 72-79). Choose the template's sections when the first suspense video is made: run tools/analyze_track.py on the built file."
+      }
+    }
+  }
+}

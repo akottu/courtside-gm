@@ -1,0 +1,96 @@
+{
+  "_note": "The recorded Standard Draft (vs the Pro CPU, Dec 2026) as it appeared on the board then; chips and lines as the cards showed them.",
+  "dropChips": ["All-Star"],
+  "players": [
+    {
+      "name": "Gordon Hayward",
+      "team": "Jazz",
+      "year": 2015,
+      "rating": 88,
+      "pos": ["SF", "SG"],
+      "chips": [],
+      "by": null
+    },
+    {
+      "name": "Scottie Pippen",
+      "team": "Bulls",
+      "year": 1996,
+      "rating": 95,
+      "pos": ["SF", "PG"],
+      "chips": ["Champion", "All-NBA 1st", "All-Defense 1st", "All-Star"],
+      "by": "By 1996: 4x Champion · 5x All-NBA · 6x All-Star"
+    },
+    {
+      "name": "Baron Davis",
+      "team": "Hornets",
+      "year": 2004,
+      "rating": 90,
+      "pos": ["PG", "SG"],
+      "chips": ["All-Star"],
+      "by": null
+    },
+    {
+      "name": "Vern Mikkelsen",
+      "team": "Lakers",
+      "year": 1953,
+      "rating": 86,
+      "pos": ["PF"],
+      "chips": ["Champion", "All-NBA 2nd", "All-Star"],
+      "by": null
+    },
+    {
+      "name": "Johnny Green",
+      "team": "Royals",
+      "year": 1970,
+      "rating": 85,
+      "pos": ["PF"],
+      "chips": [],
+      "by": null
+    },
+    {
+      "name": "Steven Adams",
+      "team": "Thunder",
+      "year": 2018,
+      "rating": 86,
+      "pos": ["C"],
+      "chips": [],
+      "by": null
+    },
+    {
+      "name": "Kevin Martin",
+      "team": "Kings",
+      "year": 2008,
+      "rating": 85,
+      "pos": ["SG", "PG"],
+      "chips": [],
+      "by": null
+    },
+    {
+      "name": "Damon Jones",
+      "team": "Heat",
+      "year": 2005,
+      "rating": 86,
+      "pos": ["PG"],
+      "chips": [],
+      "by": null
+    },
+    {
+      "name": "Allan Houston",
+      "team": "Knicks",
+      "year": 2000,
+      "rating": 88,
+      "pos": ["SG"],
+      "chips": ["All-Star"],
+      "by": null
+    },
+    {
+      "name": "Sam Perkins",
+      "team": "SuperSonics",
+      "year": 1995,
+      "rating": 86,
+      "pos": ["PF", "C"],
+      "chips": [],
+      "by": null
+    }
+  ]
+}
