@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#0C0C0E"/>
+  <!-- Basketball -->
+  <circle cx="27" cy="33" r="19" fill="#E8812A"/>
+  <g fill="none" stroke="#1A0F06" stroke-width="2.6" stroke-linecap="round">
+    <circle cx="27" cy="33" r="19"/>
+    <path d="M8 33 H46"/>
+    <path d="M27 14 V52"/>
+    <path d="M13.5 19.5 Q22 33 13.5 46.5"/>
+    <path d="M40.5 19.5 Q32 33 40.5 46.5"/>
+  </g>
+  <!-- Pen, signing across the ball -->
+  <g transform="translate(-3 5) rotate(45 44 30) translate(44 30) scale(0.82) translate(-44 -30)">
+    <rect x="40" y="4" width="8" height="34" rx="2" fill="#F5C242" stroke="#0C0C0E" stroke-width="2"/>
+    <rect x="40" y="4" width="8" height="6" rx="2" fill="#B8860B" stroke="#0C0C0E" stroke-width="2"/>
+    <path d="M40 38 L44 47 L48 38 Z" fill="#F3E7C9" stroke="#0C0C0E" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M43 44.5 L44 47 L45 44.5 Z" fill="#0C0C0E"/>
+  </g>
+</svg>

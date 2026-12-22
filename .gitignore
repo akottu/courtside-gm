@@ -38,3 +38,8 @@ next-env.d.ts
 
 # Claude Code personal settings for this project (not shared)
 /.claude/settings.local.json
+
+# Videos: songs and renders stay out of the (public) repo; see video/README.md
+video/**/*.wav
+video/**/*.mp3
+video/**/*.mp4
