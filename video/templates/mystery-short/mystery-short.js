@@ -92,7 +92,6 @@ const GAMES = [
   [137, 136],
 ];
 const STAMP = { won: ["Won", "#fbbf24"], lost: ["Lost", "#f87171"], steal: ["Steal", "#34d399"] };
-const LINE = { won: "#fbbf24", lost: "#f87171", steal: "#34d399", tie: "#d4d4d4" };
 
 // ── Scenes ─────────────────────────────────────────────────────────
 const scenes = [];
@@ -105,14 +104,18 @@ const next = (beats, draw) => {
 const scene = (t0, t1, draw) => scenes.push({ t0, t1, draw });
 
 // Lineups go straight onto the background court (page coords: 19px a foot, baselines at y 67 and 1853,
-// the half-court line at 960). You take the top half; in the lineups shot they take the bottom half.
+// the half-court line at 960). You always take the bottom half, nearest the viewer; they take the top.
 const FT = 19,
   CX0 = 65,
   TOP = 67,
   BOT = 1853,
   HALF = 960;
+const LIFT = 70; // the bottom team sits 70px up from its real spots, so the bigs clear YouTube's caption
 const SPOT = { PF: [15.5, 12.6], C: [34.5, 12.6], SF: [8, 27.6], SG: [42, 27.6], PG: [25, 37.4] }; // feet from the left sideline, from the baseline
-const spotXY = (pos, top = true) => [CX0 + SPOT[pos][0] * FT, top ? TOP + SPOT[pos][1] * FT : BOT - SPOT[pos][1] * FT];
+const spotXY = (pos, top = true) => [
+  CX0 + SPOT[pos][0] * FT,
+  top ? TOP + SPOT[pos][1] * FT : BOT - SPOT[pos][1] * FT - LIFT,
+];
 function team(slots, top = true, pulses = {}, k = 1.75) {
   return Object.keys(SPOT)
     .map((pos) => {
@@ -124,39 +127,29 @@ function team(slots, top = true, pulses = {}, k = 1.75) {
 }
 const tab = (inner, pos, size) =>
   `<div class="abs barlow" style="${pos};font-size:${size}px;line-height:1;background:rgba(7,7,7,.92);padding:10px 22px 4px;border-radius:16px;box-shadow:0 0 0 2px rgba(251,191,36,.18)">${inner}</div>`;
-// During the draft: your five on the top half, both budgets just above the half-court line.
-function sides(t, you, them, youPulse = {}, themPulse = {}, { youBudget = 14, themBudget = 25 } = {}) {
-  let h = team(you, true, youPulse);
-  h += tab(
-    `<span style="color:#a3a3a3">You</span> <span class="amber">$${youBudget}</span>`,
-    "left:90px;top:840px",
-    74,
-  );
-  h += tab(`<span style="color:#a3a3a3">Them</span> $${themBudget}`, "right:90px;top:840px", 74);
+// The draft screen, top to bottom: the draft log, their bid row, the card, a line of text, your bid row,
+// then your five on the bottom half of the court.
+const LOG_Y = 128,
+  THEM_Y = 262,
+  CARD_Y = 418,
+  TXT_Y = 730,
+  YOU_Y = 808;
+// bids: [yours, theirs] or null; tb: when they show; drops: who paid what, when.
+function board(
+  t,
+  you,
+  youPulse,
+  { youBudget, themBudget, bids = null, tb = Infinity, kind = null, youDrop = null, themDrop = null },
+) {
+  let h = team(you, false, youPulse);
+  h += bidRow(t, { who: "them", y: THEM_Y, budget: themBudget, bid: bids && bids[1], tb, kind, drop: themDrop });
+  h += bidRow(t, { who: "you", y: YOU_Y, budget: youBudget, bid: bids && bids[0], tb, kind, drop: youDrop });
   return h;
 }
-const CARD_Y = 1000;
-const card = (t, tb, name, quick = false) =>
-  pop(t, tb, playerCard(name, 40, CARD_Y, 1000), {
-    y: CARD_Y + 120,
-    from: quick ? 1.15 : 0.7,
-    dur: quick ? 0.12 : 0.18,
-  });
-const bidLine = (t, tb, you, them, kind) =>
-  pop(
-    t,
-    tb,
-    centerText(
-      `<span style="color:#a3a3a3;font-size:64px">You</span> ${you} <span style="color:#525252;font-size:64px">vs</span> ${them} <span style="color:#a3a3a3;font-size:64px">Them</span>`,
-      CARD_Y + 300,
-      130,
-      `color:${LINE[kind]}`,
-    ),
-    { y: CARD_Y + 360, from: 1.4, dur: 0.14 },
-  );
-const label = (s) => centerText(s, 170, 50, "letter-spacing:.22em;color:#fbbf24");
+const say = (t, tb, s, size = 84, extra = "") =>
+  pop(t, tb, centerText(s, TXT_Y - 10, size, extra), { y: TXT_Y + 30, from: 1.5, dur: 0.14 });
 
-// The draft log: one jersey per round, yours in gold, theirs in red; their last four came free.
+// The draft log along the top: one jersey per round, yours in gold, theirs in red; their last four came free.
 const LOG = [
   ["LeBron James", "steal"],
   ["Moses Malone", "won"],
@@ -171,27 +164,28 @@ const LOG = [
 ];
 const LOGC = { won: "#fbbf24", steal: "#34d399", lost: "#f87171" };
 function draftLog(t, n, tb = -1) {
-  let h = centerText("Draft log", 1450, 36, "color:#737373;letter-spacing:.24em");
+  let h = centerText("Draft log", LOG_Y - 40, 28, "color:#737373;letter-spacing:.24em");
   const step = 100,
     x0 = (W - LOG.length * step) / 2 + 10;
   LOG.forEach(([name, kind], i) => {
     const x = x0 + i * step;
     if (i >= n)
-      return (h += `<div class="abs" style="left:${x}px;top:1500px;width:84px;height:100px;border-radius:14px;border:3px dashed #4a4a4a;background:rgba(255,255,255,.03)"></div>`);
+      return (h += `<div class="abs" style="left:${x}px;top:${LOG_Y}px;width:84px;height:92px;border-radius:14px;border:3px dashed #4a4a4a;background:rgba(255,255,255,.03)"></div>`);
     const p = i === n - 1 && tb >= 0 ? (popAt(t, tb, 0.16) ?? 0) : 1;
-    h += `<div class="abs" style="left:${x}px;top:1500px;width:84px;height:100px;border-radius:14px;background:#111;border:3px solid ${LOGC[kind]};display:flex;align-items:center;justify-content:center;transform:scale(${1.6 - 0.6 * p});opacity:${clamp(p * 2)};box-shadow:0 0 18px -4px ${LOGC[kind]}">${jersey(name, 64)}</div>`;
+    h += `<div class="abs" style="left:${x}px;top:${LOG_Y}px;width:84px;height:92px;border-radius:14px;background:#111;border:3px solid ${LOGC[kind]};display:flex;align-items:center;justify-content:center;transform:scale(${1.6 - 0.6 * p});opacity:${clamp(p * 2)};box-shadow:0 0 18px -4px ${LOGC[kind]}">${jersey(name, 60)}</div>`;
   });
   return h;
 }
 const MC = [40, CARD_Y, 1000]; // where the card sits
 const HB = [80, CARD_Y + 190]; // where hint price tags pop: over the card's lower left
 
-// 0. The build-up: a hidden card. Would you bid blind?
+// 0. The build-up: a hidden card, two sealed bids. Would you bid blind?
 scene(-PRE, 0, (t) => {
   const u = clamp((t + PRE) / PRE);
-  let h = sides(t, {}, {}, {}, {}, { youBudget: 25, themBudget: 25 });
-  h += `<div class="abs" style="inset:0;transform-origin:540px 1150px;transform:scale(${1 + 0.03 * u * u})">${mysteryCard("LeBron James", {}, ...MC)}</div>`;
-  h += centerText("Would you bid<br>on a mystery?", 1300, 100, "color:#fbbf24");
+  let h = board(t, {}, {}, { youBudget: 25, themBudget: 25, bids: ["$1", "Pass"], kind: "steal", tb: 1 * P });
+  h += draftLog(t, 0);
+  h += `<div class="abs" style="inset:0;transform-origin:540px ${CARD_Y + 135}px;transform:scale(${1 + 0.03 * u * u})">${mysteryCard("LeBron James", {}, ...MC)}</div>`;
+  h += centerText("Would you bid<br>on a mystery?", 1120, 150, "color:#fbbf24");
   h += hintBuy(t, -PRE * 0.45, "Tier −$2", ...HB);
   return h;
 });
@@ -221,23 +215,22 @@ const ROUNDS = [
 ];
 next(32, (t, b) => {
   let you = {},
-    them = {},
     yb = 23,
     tb = 25,
     pulse = null,
     logN = 0,
-    logAt = -1,
-    r = ROUNDS[0];
+    logAt = -1;
+  let r = ROUNDS[0];
   ROUNDS.forEach((x, i) => {
     if (t >= b(x[0])) r = x;
     if (t >= b(x[7] + 0.5)) {
       const [side, slot] = x[8];
       if (side === "you") you = { ...you, [slot]: USER_FINAL[slot] };
-      else them = { ...them, [slot]: CPU_FINAL[slot] };
       [yb, tb] = x[9];
-      pulse = { side, slot, at: b(x[7] + 0.5) };
+      const at = b(x[7] + 0.5);
+      pulse = { side, slot, at, drop: { amt: Number((side === "you" ? x[4] : x[5]).slice(1)), at } };
       logN = i + 1;
-      logAt = b(x[7] + 0.5);
+      logAt = at;
     }
   });
   const [s, name, hints, bidB, yv, tv, kind, flip] = r;
@@ -246,15 +239,17 @@ next(32, (t, b) => {
   const known = {};
   for (const [hb, , fact] of hints) if (t >= b(hb)) known[fact] = true;
   const pp = pulse ? pulseAt(t, pulse.at) : 0;
-  let h = sides(
-    t,
-    you,
-    them,
-    pulse && pulse.side === "you" ? { [pulse.slot]: pp } : {},
-    {},
-    { youBudget: yb, themBudget: tb },
-  );
-  if (t < b(28)) {
+  const drawing = t < b(28);
+  let h = board(t, you, pulse && pulse.side === "you" ? { [pulse.slot]: pp } : {}, {
+    youBudget: yb,
+    themBudget: tb,
+    bids: drawing ? [yv, tv] : null,
+    tb: b(bidB),
+    kind,
+    youDrop: pulse && pulse.side === "you" ? pulse.drop : null,
+    themDrop: pulse && pulse.side === "them" ? pulse.drop : null,
+  });
+  if (drawing) {
     h += flipCard(
       t,
       b(flip),
@@ -264,33 +259,18 @@ next(32, (t, b) => {
       hints.length ? pulseAt(t, b(Math.max(0, hints[hints.length - 1][0]))) : 0,
     );
     for (const [hb, label] of hints) if (label) h += hintBuy(t, b(hb), label, ...HB);
-    if (s === 0 && t < b(bidB))
-      h += pop(t, b(0), centerText(`<span style="color:#e879f9">Galaxy</span> tier`, CARD_Y + 300, 120), {
-        y: CARD_Y + 360,
-        from: 1.5,
-        dur: 0.14,
-      });
-    if (s === 7 && t >= b(8.25) && t < b(bidB))
-      h += pop(t, b(8.25), centerText(`Rating <span style="color:#d8b4fe">98</span>`, CARD_Y + 300, 120), {
-        y: CARD_Y + 360,
-        from: 1.5,
-        dur: 0.14,
-      });
-    if (s === 20 && t < b(bidB))
-      h += pop(t, b(20), centerText("Last $2. No hints.", CARD_Y + 300, 110), {
-        y: CARD_Y + 360,
-        from: 1.4,
-        dur: 0.14,
-      });
-    if (t >= b(bidB)) h += bidLine(t, b(bidB), yv, tv, kind);
+    if (s === 0 && t < b(bidB)) h += say(t, b(0), `<span style="color:#e879f9">Galaxy</span> tier`);
+    if (s === 7 && t >= b(8.25) && t < b(bidB)) h += say(t, b(8.25), `Rating <span style="color:#d8b4fe">98</span>`);
+    if (s === 20 && t < b(bidB)) h += say(t, b(20), "Last $2. No hints.", 72);
+    // The verdict in the gap between the card and your row.
     const [lab, col] = STAMP[kind];
-    h += stamp(t, b(bidB), lab, col, 900, CARD_Y + 8, 88, kind === "lost" ? 7 : -7);
+    h += stamp(t, b(bidB), lab, col, W / 2, TXT_Y + 34, 84, kind === "lost" ? 3 : -3);
   } else {
     h += pop(
       t,
       b(28),
-      centerText('Roster full.<br><span style="color:#d4d4d4">Their last four: free.</span>', CARD_Y + 60, 130),
-      { y: CARD_Y + 200 },
+      centerText('Roster full.<br><span style="color:#d4d4d4">Their last four: free.</span>', CARD_Y + 40, 110),
+      { y: CARD_Y + 150 },
     );
     logN = 10;
     logAt = b(28);
@@ -298,8 +278,7 @@ next(32, (t, b) => {
   h += draftLog(t, logN, logAt);
   return h;
 });
-// 2. The break: one court, two teams; the power counts up.
-const BWK = 1.75;
+// 2. The break: one court, two teams (them on top, you on the bottom); the power counts up.
 scene(B2, D3, (t) => {
   const tb = (n) => B2 + n * P;
   const order = ["PG", "SG", "SF", "PF", "C"];
@@ -309,12 +288,13 @@ scene(B2, D3, (t) => {
   const f = (v) => v.toFixed(1);
   const pw = t < tb(2) ? ["–", "–"] : t < tb(8) ? [f(95.0 * easeOut(u)), f(92.6 * easeOut(u))] : ["95.0", "92.6"];
   let h = `<div class="abs" style="left:0;width:${W}px;top:36px;display:flex;justify-content:center">${tab(t < tb(8) ? "Lineups locked" : "Best of seven · Simulated", "position:relative;letter-spacing:.2em;color:#fbbf24", 44)}</div>`;
-  h += pop(t, tb(0), team(USER_FINAL, true, pul), { y: 480, from: 0.85 });
-  h += pop(t, tb(1), team(CPU_FINAL, false, pul), { y: 1400, from: 0.85 });
-  h += tab(`<span style="color:#a3a3a3">You</span> <span class="amber">${pw[0]}</span>`, "left:90px;top:840px", 74);
-  h += tab(`<span style="color:#a3a3a3">Them</span> ${pw[1]}`, "left:90px;top:985px", 74);
+  h += pop(t, tb(0), team(USER_FINAL, false, pul), { y: 1400, from: 0.85 });
+  h += pop(t, tb(1), team(CPU_FINAL, true, pul), { y: 480, from: 0.85 });
+  h += tab(`<span style="color:#a3a3a3">Them</span> ${pw[1]}`, "left:90px;top:840px", 74);
+  h += tab(`<span style="color:#a3a3a3">You</span> <span class="amber">${pw[0]}</span>`, "left:90px;top:985px", 74);
   return h;
 });
+
 // 3. The final drop: the series (a game every two beats), Game 7 by one, the win.
 scene(D3, OUT, (t) => {
   const b = (n) => D3 + n * P;
@@ -462,26 +442,19 @@ function drawBg(t) {
   const E = energy(t);
   g.fillStyle = "#070707";
   g.fillRect(0, 0, 1160, 2000);
-  const glow = 0.22 + 0.25 * E * (0.4 * kick + 0.6 * barKick);
+  const glow = 0.22 + 0.12 * E * (0.4 * kick + 0.6 * barKick);
   const grd = g.createRadialGradient(580, 1000, 50, 580, 1000, 1000);
   grd.addColorStop(0, `rgba(120,80,10,${glow})`);
   grd.addColorStop(1, "rgba(7,7,7,0)");
   g.fillStyle = grd;
   g.fillRect(0, 0, 1160, 2000);
   const base = 0.06 + 0.1 * E * barKick + 0.04 * kick * E;
-  const lit = 0.55 + 0.35 * clamp(E * (0.4 * kick + 0.6 * barKick));
+  const lit = 0.55 + 0.15 * clamp(E * (0.4 * kick + 0.6 * barKick));
   if (t >= 0 && t < B2) {
-    drawCourt(lit, 0, 1000);
-    drawCourt(base, 1000, 2000);
+    drawCourt(base, 0, 1000);
+    drawCourt(lit, 1000, 2000);
   } else if (t >= B2 && t < D3) drawCourt(0.5 + 0.3 * kick * E);
   else drawCourt(base);
-  const k = beatIndex(t);
-  for (let i = 0; i < 27; i++) {
-    const r = (((Math.sin((i + 1) * 12.9898 + k * 78.233) * 43758.5453) % 1) + 1) % 1;
-    const hgt = (8 + r * 70) * E * (0.25 + 0.75 * kick);
-    g.fillStyle = `rgba(251,191,36,${0.18 + 0.25 * kick * E})`;
-    g.fillRect(44 + i * 40.5, 2000 - 40 - hgt, 26, hgt);
-  }
 }
 
 // ── Seek ───────────────────────────────────────────────────────────
@@ -492,11 +465,7 @@ window.seek = function (video) {
   drawBg(time);
   const sc = scenes.find((s) => time >= s.t0 && time < s.t1) ?? scenes[scenes.length - 1];
   stage.innerHTML = sc.draw(time);
-  const { kick, barKick, barNo } = kicks(time);
-  const E = energy(time);
-  const s = 1 + E * (0.012 * kick + 0.028 * barKick);
-  const rot = E * 0.45 * barKick * (barNo % 2 ? 1 : -1);
-  stage.style.transform = `translateY(${-E * 7 * kick}px) rotate(${rot}deg) scale(${s})`;
+  stage.style.transform = "none"; // no whole-frame shake: viewers found it hard to watch
   bg.style.transform = stage.style.transform;
   fade.style.opacity = time > END - 1.3 ? clamp((time - (END - 1.3)) / 1.2) : 0;
   return Promise.all([...document.images].map((i) => (i.complete ? Promise.resolve() : i.decode().catch(() => {}))));

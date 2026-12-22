@@ -144,7 +144,7 @@ const budgets = (t, tb, you, cpu) =>
   pop(
     t,
     tb,
-    `<div class="abs barlow" style="right:96px;top:52px;font-size:40px;text-align:right;line-height:1"><span style="color:#a3a3a3;font-size:28px">You</span> <span class="amber">$${you}</span> &nbsp; <span style="color:#a3a3a3;font-size:28px">Them</span> $${cpu}</div>`,
+    `<div class="abs barlow" style="right:96px;top:52px;font-size:40px;text-align:right;line-height:1"><span style="color:#a3a3a3;font-size:28px">You</span> <span class="amber">$${you}</span> <span style="color:#8a8a8a;font-size:24px">left</span> &nbsp; <span style="color:#a3a3a3;font-size:28px">Them</span> $${cpu} <span style="color:#8a8a8a;font-size:24px">left</span></div>`,
     { x: 1700, y: 80 },
   );
 let t = D1;
@@ -293,14 +293,29 @@ const LX = 400,
   CW = 520;
 const pulseAt = (t, tb) => (t >= tb ? Math.exp(-(t - tb) / 0.25) : 0);
 // Who's where as the draft goes (each lands in the spot he ends up in).
-function sides(t, b, you, them, youPulse = {}, themPulse = {}, { youBudget = 14, themBudget = 25, power = null } = {}) {
+function sides(
+  t,
+  b,
+  you,
+  them,
+  youPulse = {},
+  themPulse = {},
+  { youBudget = 14, themBudget = 25, power = null, youDrop = null, themDrop = null } = {},
+) {
   const gl = glowAt(t);
   let h = court(you, LX, CY, CW, { glow: gl, pulses: youPulse });
   h += court(them, RX, CY, CW, { glow: gl, pulses: themPulse });
   h += text("You", 120, 520, 56, "color:#a3a3a3;letter-spacing:.12em");
-  h += text(`<span class="amber">$${youBudget}</span>`, 120, 580, 120);
+  h += text(
+    `<span class="amber" style="position:relative">$${youBudget}${spendFloat(t, youDrop)}</span>`,
+    120,
+    580,
+    120,
+  );
+  h += text("left", 124, 694, 40, "color:#8a8a8a;letter-spacing:.14em");
   h += text("Them", 1580, 520, 56, "color:#a3a3a3;letter-spacing:.12em");
-  h += text(`$${themBudget}`, 1580, 580, 120);
+  h += text(`<span style="position:relative">$${themBudget}${spendFloat(t, themDrop)}</span>`, 1580, 580, 120);
+  h += text("left", 1584, 694, 40, "color:#8a8a8a;letter-spacing:.14em");
   if (power) {
     h += text("Power", 120, 760, 36, "color:#a3a3a3;letter-spacing:.16em");
     h += text(`<span class="amber">${power[0]}</span>`, 120, 800, 110);
@@ -317,23 +332,14 @@ const themSlot = {
   "Sam Perkins": "C",
   "Gordon Hayward": "PF",
 };
-const bidLine = (t, tb, you, cpu, color) =>
-  pop(
-    t,
-    tb,
-    centerText(
-      `<span style="color:#a3a3a3;font-size:44px">You</span> ${you} <span style="color:#525252;font-size:44px">vs</span> ${cpu} <span style="color:#a3a3a3;font-size:44px">Them</span>`,
-      372,
-      84,
-      `color:${color}`,
-    ),
-    { y: 410, from: 1.4, dur: 0.14 },
-  );
+// The bids: yours over your court, theirs over theirs; the winner's lights up.
+const bidLine = (t, tb, you, cpu, kind) => sideBids(t, tb, you, cpu, kind, LX + CW / 2, RX + CW / 2, 340, 84);
 
 // Pippen lands.
 next(8, (t, t0, b) => {
   const you = t >= b(2) ? { SF: PIP } : {};
-  let h = slide(t, b(0), sides(t, b, you, {}, { SF: pulseAt(t, b(2)) }), 0, 60);
+  const paid = { youBudget: t >= b(2) ? 14 : 25, youDrop: { amt: 11, at: b(2) } };
+  let h = slide(t, b(0), sides(t, b, you, {}, { SF: pulseAt(t, b(2)) }, {}, paid), 0, 60);
   h += pop(t, b(2), centerText(`<span class="amber">SF</span> · Scottie Pippen · $11`, 170, 110), { y: 220 });
   return h;
 });
@@ -377,18 +383,17 @@ ROUNDS4.forEach(([name, kind, yb, cb, budget, beats, slot], i) => {
       landed ? themAfter : themBefore,
       slot ? { [slot]: p } : {},
       kind === "lost" ? { [themSlot[name]]: p } : {},
-      { youBudget: landed && slot ? budget - 1 : budget, themBudget: landed ? themAfter$ : themBefore$ },
+      {
+        youBudget: landed && slot ? budget - Number(yb.slice(1)) : budget,
+        themBudget: landed ? themAfter$ : themBefore$,
+        youDrop: slot ? { amt: Number(yb.slice(1)), at: b(ld) } : null,
+        themDrop: kind === "lost" ? { amt: Number(cb.slice(1)), at: b(ld) } : null,
+      },
     );
     const quick = beats === 4;
     h += pop(t, b(0), playerCard(name, 510, 90, 900), { y: 220, from: quick ? 1.15 : 0.7, dur: quick ? 0.12 : 0.18 });
     const [lab, col] = STAMP[kind];
-    h += bidLine(
-      t,
-      b(rv),
-      yb,
-      cb,
-      kind === "lost" ? "#f87171" : kind === "tie" ? "#d4d4d4" : kind === "steal" ? "#34d399" : "#fbbf24",
-    );
+    h += bidLine(t, b(rv), yb, cb, kind);
     h += stamp(t, b(rv), lab, col, 1540, 110, 90, i % 2 ? 7 : -7);
     return h;
   });
@@ -620,21 +625,13 @@ function drawBg(t) {
   const E = energy(t);
   g.fillStyle = "#070707";
   g.fillRect(0, 0, 2000, 1160);
-  const glow = 0.22 + 0.25 * E * (0.4 * kick + 0.6 * barKick);
+  const glow = 0.22 + 0.12 * E * (0.4 * kick + 0.6 * barKick);
   const grd = g.createRadialGradient(1000, 600, 50, 1000, 600, 900);
   grd.addColorStop(0, `rgba(120,80,10,${glow})`);
   grd.addColorStop(1, "rgba(7,7,7,0)");
   g.fillStyle = grd;
   g.fillRect(0, 0, 2000, 1160);
   drawCourt(0.06 + 0.1 * E * barKick + 0.04 * kick * E);
-  // Equalizer along the bottom, on the beat.
-  const k = beatIndex(t);
-  for (let i = 0; i < 48; i++) {
-    const r = (((Math.sin((i + 1) * 12.9898 + k * 78.233) * 43758.5453) % 1) + 1) % 1;
-    const hgt = (8 + r * 70) * E * (0.25 + 0.75 * kick);
-    g.fillStyle = `rgba(251,191,36,${0.18 + 0.25 * kick * E})`;
-    g.fillRect(40 + i * 40.5, 1160 - 40 - hgt, 26, hgt);
-  }
 }
 
 // ── Seek ───────────────────────────────────────────────────────────
@@ -644,12 +641,7 @@ window.seek = function (time) {
   drawBg(time);
   const sc = scenes.find((s) => time >= s.t0 && time < s.t1) ?? scenes[scenes.length - 1];
   stage.innerHTML = sc.draw(time);
-  const { kick, barKick, barNo } = kicks(time);
-  const E = energy(time);
-  const s = 1 + E * (0.012 * kick + 0.028 * barKick);
-  const rot = E * 0.45 * barKick * (barNo % 2 ? 1 : -1);
-  const ty = -E * 7 * kick;
-  stage.style.transform = `translateY(${ty}px) rotate(${rot}deg) scale(${s})`;
+  stage.style.transform = "none"; // no whole-frame shake: viewers found it hard to watch
   fade.style.opacity = time < 0.35 ? 1 - time / 0.35 : time > END - 1.4 ? clamp((time - (END - 1.4)) / 1.3) : 0;
   return Promise.all([...document.images].map((i) => (i.complete ? Promise.resolve() : i.decode().catch(() => {}))));
 };
