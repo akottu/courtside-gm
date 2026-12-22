@@ -189,7 +189,7 @@ const roundLayout = (t, b, name, you, cpu, kind, slots, { pulseSlot = null, pb =
 };
 
 next(8, (t, t0, b) => {
-  let h = "";
+  let h = hit(t, b(0));
   h += slide(t, b(0), court({}, 110, 180, 720, { glow: glowAt(t) }), -120, 0);
   h += slide(t, b(2), playerCard("Gordon Hayward", 910, 220, 900), 120, 0);
   h += pop(t, b(4), text(`You <span class="amber">$25</span>`, 990, 520, 150));
@@ -281,7 +281,7 @@ scene(B1, D2, (t) => {
 t = D2;
 next(8, (t, t0, b) => {
   let h = pop(t, b(0), bidResult("Scottie Pippen", "$11", "$9", "won", 410, 230, 1100), { y: 440, from: 0.3 });
-  h += stamp(t, b(0), "Sold", "#fbbf24", 1450, 250, 170, -10);
+  h += stamp(t, b(0), "Sold", "#fbbf24", 1450, 250, 170, -10) + hit(t, b(0));
   h += slide(t, b(4), centerText("By two dollars.", 820, 90), 0, 30);
   return h;
 });
@@ -395,6 +395,7 @@ ROUNDS4.forEach(([name, kind, yb, cb, budget, beats, slot], i) => {
     const [lab, col] = STAMP[kind];
     h += bidLine(t, b(rv), yb, cb, kind);
     h += stamp(t, b(rv), lab, col, 1540, 110, 90, i % 2 ? 7 : -7);
+    if (kind === "steal") h += hit(t, b(rv), 0.8);
     return h;
   });
 });
@@ -486,8 +487,7 @@ scene(D3, OUT, (t) => {
         <div class="barlow" style="font-size:44px;margin-top:4px;color:${win ? "#fbbf24" : "#f87171"}">${win ? "W" : "L"}</div></div>`;
     });
     if (t >= bt(gamesStart)) {
-      const kk = kicks(t).kick;
-      h += `<div class="abs barlow" style="left:0;width:1920px;top:720px;text-align:center;font-size:170px;transform:scale(${1 + 0.05 * kk})"><span class="amber">${w}</span> – ${l}</div>`;
+      h += `<div class="abs barlow" style="left:0;width:1920px;top:720px;text-align:center;font-size:170px"><span class="amber">${w}</span> – ${l}</div>`;
       h += centerText("You · Them", 900, 40, "color:#a3a3a3;letter-spacing:.2em");
     }
     // Game 7 takes the stage.
@@ -495,6 +495,7 @@ scene(D3, OUT, (t) => {
     if (t >= g7) {
       h = `<div class="abs" style="inset:0;opacity:.18">${h}</div>`;
       h += pop(t, g7, centerText("Game 7", 170, 120, "color:#fbbf24;letter-spacing:.2em"), { y: 230 });
+      h += hit(t, g7 + 2 * P);
       h += pop(t, g7 + 2 * P, centerText(`<span class="amber">133</span> – 127`, 330, 330), {
         y: 480,
         from: 1.6,
@@ -503,6 +504,7 @@ scene(D3, OUT, (t) => {
     }
   } else {
     const tb = bt(gamesStart + 36);
+    h += hit(t, tb) + hit(t, tb + 4 * P, 0.7);
     h += pop(t, tb, centerText("You win<br>the series", 160, 250), { y: 400, from: 1.7, dur: 0.16 });
     h += stamp(t, tb + 4 * P, "4–3", "#fbbf24", 960, 800, 200, -6);
     // Confetti in the team's colours, falling from the win.
@@ -641,7 +643,7 @@ window.seek = function (time) {
   drawBg(time);
   const sc = scenes.find((s) => time >= s.t0 && time < s.t1) ?? scenes[scenes.length - 1];
   stage.innerHTML = sc.draw(time);
-  stage.style.transform = "none"; // no whole-frame shake: viewers found it hard to watch
+  stage.style.transform = frameHit(); // still, except a punch on the big moments (hit)
   fade.style.opacity = time < 0.35 ? 1 - time / 0.35 : time > END - 1.4 ? clamp((time - (END - 1.4)) / 1.3) : 0;
   return Promise.all([...document.images].map((i) => (i.complete ? Promise.resolve() : i.decode().catch(() => {}))));
 };

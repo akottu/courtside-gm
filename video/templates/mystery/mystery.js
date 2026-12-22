@@ -223,7 +223,7 @@ scene(FULL, VERSE, (t) => {
       dur: 0.14,
     });
   if (t >= b(6)) h += bidLine(t, b(6), "$1", "Pass", "steal");
-  h += stamp(t, b(6), "Steal", "#34d399", 1540, 110, 90, -7);
+  h += stamp(t, b(6), "Steal", "#34d399", 1540, 110, 90, -7) + hit(t, b(6), 0.8);
   return h;
 });
 
@@ -356,7 +356,7 @@ scene(HEAVY, BREAK, (t) => {
       },
     );
     h += flipCard(t, b(0) - 0.13, "Bill Russell", {}, ...CARD);
-    h += stamp(t, b(0), "Won", "#fbbf24", 1540, 110, 90, -7);
+    h += stamp(t, b(0), "Won", "#fbbf24", 1540, 110, 90, -7) + hit(t, b(0));
     if (t >= b(2) && t < b(8))
       h += pop(t, b(2), centerText(`Bill Russell. <span class="amber">For $2.</span>`, 380, 84), {
         y: 420,
@@ -427,8 +427,7 @@ scene(VERSE2, FINAL, (t) => {
   const r = tiles(t, b, 6);
   h += r.h;
   if (t >= b(4)) {
-    const kk = kicks(t).kick;
-    h += `<div class="abs barlow" style="left:0;width:1920px;top:740px;text-align:center;font-size:150px;line-height:1;transform:scale(${1 + 0.05 * kk})"><span style="color:#a3a3a3;font-size:60px;vertical-align:middle">You</span>&nbsp;&nbsp;<span class="amber">${r.w}</span> – ${r.l}&nbsp;&nbsp;<span style="color:#a3a3a3;font-size:60px;vertical-align:middle">Them</span></div>`;
+    h += `<div class="abs barlow" style="left:0;width:1920px;top:740px;text-align:center;font-size:150px;line-height:1"><span style="color:#a3a3a3;font-size:60px;vertical-align:middle">You</span>&nbsp;&nbsp;<span class="amber">${r.w}</span> – ${r.l}&nbsp;&nbsp;<span style="color:#a3a3a3;font-size:60px;vertical-align:middle">Them</span></div>`;
   }
   if (t >= b(28)) h += pop(t, b(28), centerText("Game 7", 930, 80, "color:#fbbf24;letter-spacing:.2em"), { y: 970 });
   return h;
@@ -440,12 +439,14 @@ scene(FINAL, END, (t) => {
   let h = "";
   if (t < b(8)) {
     h += pop(t, b(0), centerText("Game 7", 150, 120, "color:#fbbf24;letter-spacing:.2em"), { y: 210 });
+    h += hit(t, b(0));
     h += pop(t, b(0), centerText(`<span class="amber">137</span> – 136`, 320, 330), { y: 480, from: 1.6, dur: 0.16 });
     h += slide(t, b(4), centerText("By one point.", 760, 90), 0, 30);
     return h;
   }
   if (t < b(16)) {
     const tb = b(8);
+    h += hit(t, tb) + hit(t, tb + 4 * P, 0.7);
     h += pop(t, tb, centerText("You win<br>the series", 160, 250), { y: 400, from: 1.7, dur: 0.16 });
     h += stamp(t, tb + 4 * P, "4–3", "#fbbf24", 960, 800, 200, -6);
     let c = "";
@@ -560,7 +561,7 @@ window.seek = function (time) {
   drawBg(time);
   const sc = scenes.find((s) => time >= s.t0 && time < s.t1) ?? scenes[scenes.length - 1];
   stage.innerHTML = sc.draw(time);
-  stage.style.transform = "none"; // no whole-frame shake: viewers found it hard to watch
+  stage.style.transform = frameHit(); // still, except a punch on the big moments (hit)
   fade.style.opacity = time < 0.35 ? 1 - time / 0.35 : time > END - 1.4 ? clamp((time - (END - 1.4)) / 1.3) : 0;
   return Promise.all([...document.images].map((i) => (i.complete ? Promise.resolve() : i.decode().catch(() => {}))));
 };

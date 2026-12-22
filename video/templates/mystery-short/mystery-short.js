@@ -265,6 +265,7 @@ next(32, (t, b) => {
     // The verdict in the gap between the card and your row.
     const [lab, col] = STAMP[kind];
     h += stamp(t, b(bidB), lab, col, W / 2, TXT_Y + 34, 84, kind === "lost" ? 3 : -3);
+    if (s === 0 || s === 20) h += hit(t, b(bidB), s === 0 ? 0.8 : 1); // LeBron for $1, Russell for $2
   } else {
     h += pop(
       t,
@@ -275,7 +276,7 @@ next(32, (t, b) => {
     logN = 10;
     logAt = b(28);
   }
-  h += draftLog(t, logN, logAt);
+  h += draftLog(t, logN, logAt) + hit(t, b(0)); // the drop
   return h;
 });
 // 2. The break: one court, two teams (them on top, you on the bottom); the power counts up.
@@ -316,11 +317,10 @@ scene(D3, OUT, (t) => {
         <span style="font-size:76px;width:70px;text-align:right;color:${win ? "#fbbf24" : "#f87171"}">${win ? "W" : "L"}</span></div>`;
     });
     if (t >= b(1)) {
-      const kk = kicks(t).kick;
-      h += `<div class="abs barlow" style="left:0;width:${W}px;top:400px;text-align:center;font-size:170px;line-height:1;transform:scale(${1 + 0.05 * kk})"><span style="color:#a3a3a3;font-size:72px;vertical-align:middle">You</span>&nbsp;&nbsp;<span class="amber">${w}</span> – ${l}&nbsp;&nbsp;<span style="color:#a3a3a3;font-size:72px;vertical-align:middle">Them</span></div>`;
+      h += `<div class="abs barlow" style="left:0;width:${W}px;top:400px;text-align:center;font-size:170px;line-height:1"><span style="color:#a3a3a3;font-size:72px;vertical-align:middle">You</span>&nbsp;&nbsp;<span class="amber">${w}</span> – ${l}&nbsp;&nbsp;<span style="color:#a3a3a3;font-size:72px;vertical-align:middle">Them</span></div>`;
     }
     if (t >= b(14)) {
-      h = `<div class="abs" style="inset:0;opacity:.16">${h}</div>`;
+      h = `<div class="abs" style="inset:0;opacity:.16">${h}</div>` + hit(t, b(14));
       h += pop(t, b(14), centerText('Game 7<br><span class="amber">137</span> – 136', 600, 200, "color:#fbbf24"), {
         y: 800,
         from: 1.6,
@@ -331,6 +331,7 @@ scene(D3, OUT, (t) => {
     return h;
   }
   const tb = b(16);
+  h += hit(t, tb) + hit(t, tb + 4 * P, 0.7);
   h += pop(t, tb, centerText("You win<br>the series", 560, 200), { y: 760, from: 1.7, dur: 0.16 });
   h += stamp(t, tb + 4 * P, "4–3", "#fbbf24", W / 2, 1180, 240, -6);
   h += slide(
@@ -465,7 +466,7 @@ window.seek = function (video) {
   drawBg(time);
   const sc = scenes.find((s) => time >= s.t0 && time < s.t1) ?? scenes[scenes.length - 1];
   stage.innerHTML = sc.draw(time);
-  stage.style.transform = "none"; // no whole-frame shake: viewers found it hard to watch
+  stage.style.transform = frameHit(); // still, except a punch on the big moments (hit)
   bg.style.transform = stage.style.transform;
   fade.style.opacity = time > END - 1.3 ? clamp((time - (END - 1.3)) / 1.2) : 0;
   return Promise.all([...document.images].map((i) => (i.complete ? Promise.resolve() : i.decode().catch(() => {}))));

@@ -56,6 +56,21 @@ function bidResult(name, you, cpu, kind, x, y, w) {
     </div></div>`;
 }
 
+// ── Big-moment hits ────────────────────────────────────────────────
+// The whole frame punches once on the moments that matter (the drop, "Sold", a steal, Game 7, the win), and
+// stays still the rest of the time. Scenes call hit(t, tb) as they draw (it returns "", so h += hit(...)
+// works); seek reads frameHit() after drawing and scales the stage by it.
+let HIT = 0;
+function hit(t, tb, strength = 1) {
+  if (t >= tb) HIT = Math.max(HIT, strength * Math.exp(-(t - tb) / 0.22));
+  return "";
+}
+function frameHit() {
+  const k = HIT;
+  HIT = 0;
+  return k < 0.01 ? "none" : `scale(${1 + 0.06 * k}) rotate(${-0.9 * k}deg)`;
+}
+
 // ── Bids revealed (both templates) ─────────────────────────────────
 // Who won a round, and in what colour: you in gold (green for a steal), them in red, a tie in grey.
 const WIN_COL = { won: "#fbbf24", steal: "#34d399", lost: "#f87171", tie: "#a3a3a3" };
