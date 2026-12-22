@@ -3,7 +3,8 @@
 //   npx tsx video/tools/make_players.tsx video/games/<game>/players.json video/games/<game>/players.js
 // Each entry: { name, team, year, rating, pos: ["SF","PG"], chips?: [...], by?: "By 1996: ..." }.
 // chips and by default to the site's card honours for that season (cardAccolades); "dropChips" at the top
-// level removes chips by name from every card (the trailer drops "All-Star" to keep cards on one line).
+// level removes chips by name from every card (the trailer drops "All-Star" to keep cards on one line),
+// "maxChips" keeps only the first few, and "careerLine": false drops the dim "By 1996: ..." line.
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { readFileSync, writeFileSync } from "node:fs";
@@ -26,7 +27,12 @@ interface Entry {
   by?: string | null;
 }
 const [inPath, outPath] = process.argv.slice(2);
-const input = JSON.parse(readFileSync(inPath, "utf8")) as { dropChips?: string[]; players: Entry[] };
+const input = JSON.parse(readFileSync(inPath, "utf8")) as {
+  dropChips?: string[];
+  maxChips?: number;
+  careerLine?: boolean;
+  players: Entry[];
+};
 // Every season version in every pool, to find this player in this season (or, failing that, any season).
 const everyone: Player[] = allPoolIds().flatMap((id) => poolVersions(id));
 const out: Record<string, unknown> = {};
@@ -39,7 +45,9 @@ for (const e of input.players) {
   const svg = markup.slice(markup.indexOf("<svg"), markup.lastIndexOf("</svg>") + 6);
   const honours = cardAccolades({ ...p, season: e.year });
   const tier = getTier(e.rating);
-  const chips = (e.chips ?? honours.chips).filter((c) => !(input.dropChips ?? []).includes(c));
+  const chips = (e.chips ?? honours.chips)
+    .filter((c) => !(input.dropChips ?? []).includes(c))
+    .slice(0, input.maxChips ?? Infinity);
   out[e.name] = {
     name: e.name,
     team: e.team,
@@ -52,7 +60,7 @@ for (const e of input.players) {
     color: tier.color,
     tier: tier.name,
     chips,
-    by: e.by === undefined ? honours.byThen : e.by,
+    by: input.careerLine === false ? null : e.by === undefined ? honours.byThen : e.by,
   };
 }
 writeFileSync(outPath, `window.PLAYERS = ${JSON.stringify(out)};\n`);

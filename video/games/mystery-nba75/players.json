@@ -1,0 +1,78 @@
+{
+  "_note": "A Mystery game played on the engine (NBA 75 pool, All-Star CPU), seed trailer-mystery-nba-75-44.",
+  "dropChips": ["All-Star"],
+  "players": [
+    {
+      "name": "Lenny Wilkens",
+      "team": "Hawks",
+      "year": 1968,
+      "rating": 88,
+      "pos": ["PG"]
+    },
+    {
+      "name": "Hal Greer",
+      "team": "76ers",
+      "year": 1968,
+      "rating": 89,
+      "pos": ["SG"]
+    },
+    {
+      "name": "LeBron James",
+      "team": "Heat",
+      "year": 2013,
+      "rating": 99,
+      "pos": ["PF", "SF"]
+    },
+    {
+      "name": "Bill Russell",
+      "team": "Celtics",
+      "year": 1965,
+      "rating": 99,
+      "pos": ["C"]
+    },
+    {
+      "name": "Moses Malone",
+      "team": "76ers",
+      "year": 1983,
+      "rating": 98,
+      "pos": ["C"]
+    },
+    {
+      "name": "Jason Kidd",
+      "team": "Nets",
+      "year": 2002,
+      "rating": 94,
+      "pos": ["PG"]
+    },
+    {
+      "name": "Earl Monroe",
+      "team": "Bullets",
+      "year": 1969,
+      "rating": 89,
+      "pos": ["SG", "PG"]
+    },
+    {
+      "name": "Julius Erving",
+      "team": "76ers",
+      "year": 1981,
+      "rating": 95,
+      "pos": ["SF"]
+    },
+    {
+      "name": "John Havlicek",
+      "team": "Celtics",
+      "year": 1973,
+      "rating": 92,
+      "pos": ["SF", "SG"]
+    },
+    {
+      "name": "Karl Malone",
+      "team": "Jazz",
+      "year": 1997,
+      "rating": 95,
+      "pos": ["PF", "C"]
+    }
+  ],
+  "maxChips": 2,
+  "careerLine": false
+}

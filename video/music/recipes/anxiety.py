@@ -5,6 +5,8 @@ Rebuilds the 2:00 soundtrack from the original song (not kept in git; see video/
   3. speed both up 1.5285x like a tape (pitch rises ~7.35 semitones) so the song lands on exactly 2:00;
      the "deep" voice is the same voice stretched to the new tempo but an octave under the high one
   4. mix the voices line by line (PLAN below), fade out the last 2s, level to -14 LUFS
+  5. the Short (anxiety-short.wav, 50.4s): one bar of build-up (rising from 30%) into the heavy drop at 0:53.86,
+     the drop, the bass-free break, then the final drop to the end; leveled again
 usage: python3 video/music/recipes/anxiety.py "NEFFEX - Anxiety.mp3" <out dir> [stems dir to reuse]
 needs: pip install "audio-separator[cpu]" audioread soundfile numpy; ffmpeg with rubberband
 """
@@ -73,3 +75,9 @@ if peak > 0.98: mix *= 0.98 / peak
 f = int(2.0 * sr); mix[-f:] *= np.linspace(1, 0, f)[:, None]
 sf.write(f"{tmp}/mix.wav", mix, sr)
 subprocess.run([os.path.join(here, "../../tools/normalize.sh"), f"{tmp}/mix.wav", os.path.join(out, "anxiety-2m.wav")], check=True)
+
+# 5. The Short, cut from the 2:00 version on its phrase lines (each 4.486s; the groove's beat is 0.5608s).
+two = os.path.join(out, "anxiety-2m.wav")
+subprocess.run(["python3", os.path.join(here, "../../tools/edit_times.py"), two, f"{tmp}/short.wav",
+                "51.618-53.860,53.860-71.803,71.803-80.775,98.718-120.0", "2.0", "1"], check=True)
+subprocess.run([os.path.join(here, "../../tools/normalize.sh"), f"{tmp}/short.wav", os.path.join(out, "anxiety-short.wav")], check=True)
