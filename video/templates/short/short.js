@@ -217,7 +217,7 @@ next(8, (t, b) => {
   const { barKick } = kicks(t);
   let h = header + board(t, {}, {}, { youBudget: 25, themBudget: 25, ...PIP_BIDS, tb: b(0) });
   h += hookCard(barKick);
-  h += stamp(t, b(0), "Sold", "#fbbf24", 900, CARD_Y + 10, 110, -10);
+  h += stamp(t, b(0), "Sold", "#fbbf24", 900, CARD_Y + 10, 110, -10) + hit(t, b(0));
   h += pop(t, b(0), centerText(`<span class="amber">$11</span>`, 1080, 400), { y: 1280, from: 1.7, dur: 0.16 });
   h += say(t, b(4), "Blind bids. Both at once.");
   return h;
@@ -287,6 +287,7 @@ ROUNDS.forEach(([name, kind, yb, cb, budget, beats, slot], i) => {
     const [lab, col] = STAMP[kind];
     const word = kind === "tie" && i === 1 ? "Tie · back in the pool" : lab;
     h += stamp(t, b(rv), word, col, W / 2, TXT_Y + 34, word.length > 6 ? 60 : 84, kind === "lost" ? 3 : -3);
+    if (kind === "steal") h += hit(t, b(rv), 0.8);
     return h;
   });
 });
@@ -363,13 +364,13 @@ scene(D3, OUT, (t) => {
         <span style="font-size:76px;width:70px;text-align:right;color:${win ? "#fbbf24" : "#f87171"}">${win ? "W" : "L"}</span></div>`;
     });
     if (t >= b(g0)) {
-      const kk = kicks(t).kick;
-      h += `<div class="abs barlow" style="left:0;width:${W}px;top:400px;text-align:center;font-size:170px;line-height:1;transform:scale(${1 + 0.05 * kk})"><span style="color:#a3a3a3;font-size:72px;letter-spacing:.08em;vertical-align:middle">You</span>&nbsp;&nbsp;<span class="amber">${w}</span> – ${l}&nbsp;&nbsp;<span style="color:#a3a3a3;font-size:72px;letter-spacing:.08em;vertical-align:middle">Them</span></div>`;
+      h += `<div class="abs barlow" style="left:0;width:${W}px;top:400px;text-align:center;font-size:170px;line-height:1"><span style="color:#a3a3a3;font-size:72px;letter-spacing:.08em;vertical-align:middle">You</span>&nbsp;&nbsp;<span class="amber">${w}</span> – ${l}&nbsp;&nbsp;<span style="color:#a3a3a3;font-size:72px;letter-spacing:.08em;vertical-align:middle">Them</span></div>`;
     }
     const g7 = b(g0 + 28);
     if (t >= g7) {
       h = `<div class="abs" style="inset:0;opacity:.16">${h}</div>`;
       h += pop(t, g7, centerText("Game 7", 520, 150, "color:#fbbf24;letter-spacing:.2em"), { y: 590 });
+      h += hit(t, g7 + 2 * P);
       h += pop(t, g7 + 2 * P, centerText(`<span class="amber">133</span><br>127`, 720, 360), {
         y: 1050,
         from: 1.6,
@@ -378,6 +379,7 @@ scene(D3, OUT, (t) => {
     }
   } else {
     const tb = b(g0 + 36);
+    h += hit(t, tb) + hit(t, tb + 4 * P, 0.7);
     h += pop(t, tb, centerText("You win<br>the series", 560, 200), { y: 760, from: 1.7, dur: 0.16 });
     h += stamp(t, tb + 4 * P, "4–3", "#fbbf24", W / 2, 1180, 240, -6);
     let c = "";
@@ -522,7 +524,7 @@ window.seek = function (video) {
   drawBg(time);
   const sc = scenes.find((s) => time >= s.t0 && time < s.t1) ?? scenes[scenes.length - 1];
   stage.innerHTML = sc.draw(time);
-  stage.style.transform = "none"; // no whole-frame shake: viewers found it hard to watch
+  stage.style.transform = frameHit(); // still, except a punch on the big moments (hit)
   bg.style.transform = stage.style.transform;
   fade.style.opacity = time > END - 1.3 ? clamp((time - (END - 1.3)) / 1.2) : 0;
   return Promise.all([...document.images].map((i) => (i.complete ? Promise.resolve() : i.decode().catch(() => {}))));

@@ -44,7 +44,7 @@ Every soundtrack is leveled to **-14 LUFS, true peak -1 dB** (`tools/normalize.s
 
 ## How the pages work
 
-A template is a page whose `window.seek(t)` draws the frame at `t` seconds (it returns a promise: images decoded) and whose `window.SECTIONS` lists where each render file starts. Scenes are functions of time; nothing animates on its own, so every frame is exact. `kicks(t)` gives the beat and downbeat pulses; `energy(t)` scales them by section (quiet parts move less). The beat moves only the background glow, the court lines and single pieces as they land (a card, a token, a bid), never the whole frame. The background court is a canvas drawn to NBA proportions.
+A template is a page whose `window.seek(t)` draws the frame at `t` seconds (it returns a promise: images decoded) and whose `window.SECTIONS` lists where each render file starts. Scenes are functions of time; nothing animates on its own, so every frame is exact. `kicks(t)` gives the beat and downbeat pulses; `energy(t)` scales them by section (quiet parts move less). The beat moves only the background glow, the court lines and single pieces as they land (a card, a token, a bid); the whole frame moves only on a `hit`. The background court is a canvas drawn to NBA proportions.
 
 ## Soundtracks: speed up, don't splice
 
@@ -52,7 +52,7 @@ Getting a song to 2:00 by speeding it up (pitch kept, or tape-style like Anxiety
 
 ## Look and rules learned so far
 
-- **No whole-frame shake or zoom on the beat, and no equalizer bars.** First viewers (Dec 2026) all found them hard to watch. The beat lives in the glow, the court lines and the piece that just landed.
+- **No whole-frame shake or zoom on the beat, and no equalizer bars.** First viewers (Dec 2026) all found them hard to watch. The beat lives in the glow, the court lines and the piece that just landed. The whole frame punches only on the big moments, about 5 a video (`hit(t, tb)`: the drop, "Sold", a steal, Game 7, the win).
 - **You on the bottom, them on top** in Shorts: their bid row above the card, yours below it, your five on the bottom half of the court (nearest the viewer). In trailers, each side's bid sits over its own court (`sideBids`).
 - **Bids reveal like players land:** sealed `?` until both slam in at once, then the winner's number lights up in its colour (you gold, a steal green, them red) and throws a ring; the loser's goes grey (`bidNum`, `bidRow` in `shared/components.js`).
 - Money shows as "$14 left", and a "−$9" floats off when someone pays.
