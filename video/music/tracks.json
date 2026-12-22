@@ -63,7 +63,35 @@
         "t0": 0.0239,
         "voice_plan": "High (sped-up) and deep (an octave under) voices, line by line: see PLAN in the recipe. Hook both 0:00, deep 0:15.7, verse high 0:18.1, deep/high/deep/high from 0:36, both 0:54, high 1:12, deep/high/deep/high from 1:21, both 1:39, last line high 1:54.",
         "sections_beats": null,
-        "note": "Sped up 1.53x like a tape (pitch up ~7.35 semitones) after cutting the fast-rap phrase (bars 72-79). Choose the template's sections when the first suspense video is made: run tools/analyze_track.py on the built file."
+        "note": "Sped up 1.53x like a tape (pitch up ~7.35 semitones) after cutting the fast-rap phrase (bars 72-79). The groove's beat is 2P = 0.5608s; phrase lines every 4.486s from t0. Used by templates/mystery.",
+        "sections_seconds": {
+          "intro": 0.024,
+          "eerie (no bass)": 8.997,
+          "build": 17.97,
+          "first full": 26.94,
+          "verse": 35.92,
+          "heavy drop": 53.86,
+          "break (no bass)": 71.8,
+          "verse 2": 80.78,
+          "final drop": 98.72,
+          "end": 116.66
+        },
+        "template": "templates/mystery"
+      },
+      "short": {
+        "file": "anxiety-short.wav",
+        "seconds": 50.43,
+        "beat": 0.560782,
+        "t0": 0.0,
+        "sections_beats": {
+          "build-up (one bar)": -4,
+          "heavy drop": 0,
+          "break": 32,
+          "final drop": 48,
+          "end card": 80
+        },
+        "template": "templates/mystery-short",
+        "note": "Beat 0 is the drop, 2.243s in (PRE = 4 beats)."
       }
     }
   }

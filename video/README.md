@@ -6,6 +6,7 @@ Trailers and Shorts for the Zoltaba YouTube channel: a draft played on the site,
 |---|---|
 | `templates/landscape/` | The 2:00 trailer (1920x1080): intro and title, the draft with both courts side by side, lineups, the series, the recap and end card. |
 | `templates/short/` | The ~59s Short (1080x1920): opens one bar before the drop, your lineup on the background court during the draft, both teams on one court for the lineups, the series, the end card. |
+| `templates/mystery/`, `templates/mystery-short/` | Mystery's trailer and Short on Anxiety: the hidden-player card (`shared/mystery-card.js`), hints bought on the beat, the card flipping to reveal him. |
 | `shared/` | What both use: `components.js` (player card, bid result, court, bid pad) and `assets/` (Barlow and Geist fonts, the app icon). |
 | `games/<game>/` | One game's players: `players.json` (who, which season and team, rating, chips) and `players.js`, made from it by `tools/make_players.tsx`. |
 | `music/` | `tracks.json` (every soundtrack: credit, beats, sections, which modes use it) and `recipes/` (rebuild each soundtrack from the original song). |
@@ -42,6 +43,10 @@ Every soundtrack is leveled to **-14 LUFS, true peak -1 dB** (`tools/normalize.s
 ## How the pages work
 
 A template is a page whose `window.seek(t)` draws the frame at `t` seconds (it returns a promise: images decoded) and whose `window.SECTIONS` lists where each render file starts. Scenes are functions of time; nothing animates on its own, so every frame is exact. `kicks(t)` gives the beat and downbeat pulses that make everything bounce; `energy(t)` scales them by section (quiet parts move less). The background court is a canvas drawn to NBA proportions; in the Short the court moves with the stage so the players stay on their spots.
+
+## Soundtracks: speed up, don't splice
+
+Getting a song to 2:00 by speeding it up (pitch kept, or tape-style like Anxiety) is seamless. Cutting out sections can leave audible hiccups even on phrase lines (the music on either side doesn't always match); only cut where you've listened and it's clean. Go through new tracks one at a time, by ear.
 
 ## Look and rules learned so far
 
