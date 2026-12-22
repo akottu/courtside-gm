@@ -6,7 +6,7 @@ const ratingNum = (p, size) =>
   `<span class="tiernum" style="font-size:${size}px;background-image:${p.grad}">${p.rating}</span>`;
 
 // The draft card: tier-metal border, jersey, name, line, honours, rating. `lit` = index of the chip lit up.
-function playerCard(name, x, y, w, { lit = -1, litKick = 0, glow = 1, dw = 1000 } = {}) {
+function playerCard(name, x, y, w, { lit = -1, litKick = 0, glow = 1, dw = 1000, by = true } = {}) {
   const p = PL[name];
   const s = w / dw; // laid out dw px wide, then scaled
   const chips = p.chips
@@ -23,7 +23,7 @@ function playerCard(name, x, y, w, { lit = -1, litKick = 0, glow = 1, dw = 1000 
         <div class="pname">${p.name}</div>
         <div class="pline">${posLine(p)}</div>
         ${p.chips.length ? `<div class="pchips">${chips}</div>` : ""}
-        ${p.by ? `<div class="pby">${p.by}</div>` : ""}
+        ${by && p.by ? `<div class="pby">${p.by}</div>` : ""}
       </div>
       <div class="prate">${ratingNum(p, 120)}</div>
     </div></div>`;
@@ -41,7 +41,9 @@ function bidResult(name, you, cpu, kind, x, y, w) {
   const [msg, col] = VERDICT[kind];
   const youWin = kind === "won" || kind === "steal";
   const cpuWin = kind === "lost";
-  const big = (v, win) => `<div class="rnum" style="color:${win ? "#fafafa" : "#737373"}">${v}</div>`;
+  // The winning number in the winner's colour, glowing; the other grey.
+  const big = (v, win) =>
+    `<div class="rnum" style="color:${win ? WIN_COL[kind] : "#737373"};${win ? `text-shadow:0 0 34px ${WIN_COL[kind]}` : ""}">${v}</div>`;
   return `<div class="abs" style="left:${x}px;top:${y}px;width:1000px;transform-origin:0 0;transform:scale(${s})">
     <div class="rcard">
       <div class="rhead">${jersey(name, 64)}<span>${PL[name].name}</span></div>
@@ -52,6 +54,60 @@ function bidResult(name, you, cpu, kind, x, y, w) {
       </div>
       <div class="rmsg" style="color:${col}">${msg}</div>
     </div></div>`;
+}
+
+// ── Bids revealed (both templates) ─────────────────────────────────
+// Who won a round, and in what colour: you in gold (green for a steal), them in red, a tie in grey.
+const WIN_COL = { won: "#fbbf24", steal: "#34d399", lost: "#f87171", tie: "#a3a3a3" };
+const winner = (kind) => (kind === "won" || kind === "steal" ? "you" : kind === "lost" ? "them" : null);
+// One side's bid. Sealed ("?") until tb, when both slam in at once; a beat later the winner's number lights up
+// in its colour, pulses and throws a ring (like a player landing on the court), and the loser's goes grey.
+// Needs the page's clamp, easeOut, popAt and pulseAt.
+function bidNum(t, tb, value, side, kind) {
+  if (t < tb) return `<span style="color:#525252">?</span>`;
+  const p = popAt(t, tb, 0.14) ?? 0;
+  const won = winner(kind) === side;
+  const settle = tb + 0.14;
+  const pu = won ? pulseAt(t, settle) : 0;
+  const s = (2.1 - 1.1 * p) * (1 + 0.22 * pu);
+  const fade = clamp((t - settle) / 0.2);
+  const col = won ? WIN_COL[kind] : t < settle ? "#fafafa" : `rgba(115,115,115,${1 - 0.2 * fade})`;
+  const glow = won && t >= settle ? `text-shadow:0 0 ${18 + 40 * pu}px ${WIN_COL[kind]}` : "";
+  let ring = "";
+  if (won && t >= settle && t < settle + 0.5) {
+    const u = (t - settle) / 0.5;
+    const d = 0.6 + 1.4 * easeOut(u);
+    ring = `<span style="position:absolute;left:50%;top:50%;width:1.3em;height:1.3em;border-radius:50%;border:.05em solid ${WIN_COL[kind]};transform:translate(-50%,-50%) scale(${d});opacity:${1 - u}"></span>`;
+  }
+  const small = value === "Pass" ? "font-size:.55em;letter-spacing:.06em;" : "";
+  return `<span style="position:relative;display:inline-block;transform:scale(${s});opacity:${clamp(p * 2)};color:${col};${glow};${small}">${value}${ring}</span>`;
+}
+// Money leaving a budget: "−$9" floats up from it and fades.
+function spendFloat(t, drop) {
+  if (!drop || !drop.amt || t < drop.at || t > drop.at + 0.9) return "";
+  const u = (t - drop.at) / 0.9;
+  return `<span style="position:absolute;left:100%;top:${-8 - 24 * u}px;margin-left:18px;font-size:.62em;color:#f87171;opacity:${clamp(2.5 - 2.5 * u)};white-space:nowrap">−$${drop.amt}</span>`;
+}
+// A Short's bid row: one side's name, money left and bid. Them on top, you underneath, nearest your court.
+// bid: null for an empty slot; tb: when the bids show; drop: {amt, at} when this side pays.
+function bidRow(t, { who, y, budget, bid = null, tb = Infinity, kind = null, drop = null, x = 70, w = 940 }) {
+  const you = who === "you";
+  const lit = bid !== null && t >= tb + 0.14 && winner(kind) === who;
+  const pu = lit ? pulseAt(t, tb + 0.14) : 0;
+  const ring = lit ? WIN_COL[kind] : "rgba(251,191,36,.18)";
+  const glow = lit ? `,0 0 ${24 + 60 * pu}px -6px ${WIN_COL[kind]}` : "";
+  return `<div class="abs barlow" style="left:${x}px;top:${y}px;width:${w}px;height:124px;box-sizing:border-box;border-radius:24px;background:rgba(7,7,7,.92);box-shadow:0 0 0 3px ${ring}${glow};display:flex;align-items:center;padding:8px 34px 0;line-height:1">
+    <span style="font-size:66px;color:#a3a3a3;width:180px">${you ? "You" : "Them"}</span>
+    <span style="position:relative;font-size:74px;color:${you ? "#fbbf24" : "#fafafa"}">$${budget}<span style="font-size:38px;color:#8a8a8a;margin-left:12px;letter-spacing:.08em">left</span>${spendFloat(t, drop)}</span>
+    <span style="flex:1"></span>
+    ${bid === null ? "" : `<span style="font-size:34px;color:#737373;letter-spacing:.14em;margin-right:18px">Bid</span><span style="width:210px;text-align:center;font-size:104px">${bidNum(t, tb, bid, who, kind)}</span>`}
+  </div>`;
+}
+// The trailer's version: each side's bid over its own court (you on the left, them on the right).
+function sideBids(t, tb, you, them, kind, lx, rx, y, size = 96) {
+  const one = (x, label, v, side) =>
+    `<div class="abs barlow" style="left:${x - 200}px;top:${y}px;width:400px;text-align:center;line-height:1"><div style="font-size:${size * 0.42}px;color:#a3a3a3;letter-spacing:.14em">${label}</div><div style="font-size:${size}px;margin-top:6px">${bidNum(t, tb, v, side, kind)}</div></div>`;
+  return one(lx, "You bid", you, "you") + one(rx, "They bid", them, "them");
 }
 
 // The court: our own, dark floor with gold lines that glow with the beat. Natural size 500 x 480.

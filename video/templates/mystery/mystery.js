@@ -111,28 +111,22 @@ const LX = 400,
   RX = 1000,
   CY = 480,
   CW = 520;
-function sides(t, you, them, youPulse = {}, themPulse = {}, yb = 25, tb = 25) {
+// drop: {side, amt, at} when the winner pays.
+function sides(t, you, them, youPulse = {}, themPulse = {}, yb = 25, tb = 25, drop = null) {
   const gl = glowAt(t);
+  const d = (side) => (drop && drop.side === side ? drop : null);
   let h = court(you, LX, CY, CW, { glow: gl, pulses: youPulse });
   h += court(them, RX, CY, CW, { glow: gl, pulses: themPulse });
   h += text("You", 120, 520, 56, "color:#a3a3a3;letter-spacing:.12em");
-  h += text(`<span class="amber">$${yb}</span>`, 120, 580, 120);
+  h += text(`<span class="amber" style="position:relative">$${yb}${spendFloat(t, d("you"))}</span>`, 120, 580, 120);
+  h += text("left", 124, 694, 40, "color:#8a8a8a;letter-spacing:.14em");
   h += text("Them", 1580, 520, 56, "color:#a3a3a3;letter-spacing:.12em");
-  h += text(`$${tb}`, 1580, 580, 120);
+  h += text(`<span style="position:relative">$${tb}${spendFloat(t, d("them"))}</span>`, 1580, 580, 120);
+  h += text("left", 1584, 694, 40, "color:#8a8a8a;letter-spacing:.14em");
   return h;
 }
-const bidLine = (t, tb, you, them, kind) =>
-  pop(
-    t,
-    tb,
-    centerText(
-      `<span style="color:#a3a3a3;font-size:44px">You</span> ${you} <span style="color:#525252;font-size:44px">vs</span> ${them} <span style="color:#a3a3a3;font-size:44px">Them</span>`,
-      380,
-      84,
-      `color:${LINE[kind]}`,
-    ),
-    { y: 420, from: 1.4, dur: 0.14 },
-  );
+// The bids: yours over your court, theirs over theirs; the winner's lights up.
+const bidLine = (t, tb, you, them, kind) => sideBids(t, tb, you, them, kind, LX + CW / 2, RX + CW / 2, 345, 84);
 const CARD = [460, 70, 1000];
 
 // ── Scenes ─────────────────────────────────────────────────────────
@@ -215,7 +209,11 @@ scene(FULL, VERSE, (t) => {
   const known = t >= b(4) ? { tier: true } : {};
   const you = t >= b(9) ? { SF: USER_FINAL.SF } : {};
   let h = roundTag(t, b(0), "Round 1");
-  h += sides(t, you, {}, { SF: pulseAt(t, b(9)) }, {}, t >= b(9) ? 22 : t >= b(2) ? 23 : 25, t >= b(9) ? 23 : 25);
+  h += sides(t, you, {}, { SF: pulseAt(t, b(9)) }, {}, t >= b(9) ? 22 : t >= b(2) ? 23 : 25, t >= b(9) ? 23 : 25, {
+    side: "you",
+    amt: 1,
+    at: b(9),
+  });
   h += flipCard(t, b(8), "LeBron James", known, ...CARD, pulseAt(t, b(4)));
   h += hintBuy(t, b(2), "Tier −$2");
   if (t >= b(4) && t < b(6))
@@ -269,6 +267,7 @@ scene(VERSE, HEAVY, (t) => {
       else them = { ...them, [slot]: CPU_FINAL[slot] };
       [yb, tb] = after;
       pulse = { side, slot, at: b(flip + 1) };
+      pulse.drop = { side, amt: Number((side === "you" ? r[4] : r[5]).slice(1)), at: pulse.at };
     }
   }
   // Hints come off your budget the moment they're bought.
@@ -308,6 +307,7 @@ scene(VERSE, HEAVY, (t) => {
       pulse && pulse.side === "them" ? { [pulse.slot]: pp } : {},
       yb,
       tb,
+      pulse && pulse.drop,
     ) + h;
   return h;
 });
@@ -341,7 +341,20 @@ scene(HEAVY, BREAK, (t) => {
         them[slot] = CPU_FINAL[slot];
         themPulse[slot] = pulseAt(t, b(at));
       }
-    let h = sides(t, t >= b(1) ? you : { ...you, PF: null }, them, { PF: pulseAt(t, b(1)) }, themPulse, 0, 17);
+    let h = sides(
+      t,
+      t >= b(1) ? you : { ...you, PF: null },
+      them,
+      { PF: pulseAt(t, b(1)) },
+      themPulse,
+      t >= b(1) ? 0 : 2,
+      17,
+      {
+        side: "you",
+        amt: 2,
+        at: b(1),
+      },
+    );
     h += flipCard(t, b(0) - 0.13, "Bill Russell", {}, ...CARD);
     h += stamp(t, b(0), "Won", "#fbbf24", 1540, 110, 90, -7);
     if (t >= b(2) && t < b(8))
@@ -526,24 +539,18 @@ function drawCourt(alpha) {
   g.restore();
 }
 function drawBg(t) {
-  const { kick, barKick, k } = kicks(t);
+  const { kick, barKick } = kicks(t);
   const E = energy(t);
   g.fillStyle = "#070707";
   g.fillRect(0, 0, 2000, 1160);
   // Mystery's glow is purple-gold: the hidden tiers.
-  const glow = 0.22 + 0.25 * E * (0.4 * kick + 0.6 * barKick);
+  const glow = 0.22 + 0.12 * E * (0.4 * kick + 0.6 * barKick);
   const grd = g.createRadialGradient(1000, 600, 50, 1000, 600, 900);
   grd.addColorStop(0, `rgba(110,60,120,${glow})`);
   grd.addColorStop(1, "rgba(7,7,7,0)");
   g.fillStyle = grd;
   g.fillRect(0, 0, 2000, 1160);
   drawCourt(0.06 + 0.1 * E * barKick + 0.04 * kick * E);
-  for (let i = 0; i < 48; i++) {
-    const r = (((Math.sin((i + 1) * 12.9898 + k * 78.233) * 43758.5453) % 1) + 1) % 1;
-    const hgt = (8 + r * 70) * E * (0.25 + 0.75 * kick);
-    g.fillStyle = `rgba(251,191,36,${0.18 + 0.25 * kick * E})`;
-    g.fillRect(40 + i * 40.5, 1160 - 40 - hgt, 26, hgt);
-  }
 }
 
 // ── Seek ───────────────────────────────────────────────────────────
@@ -553,9 +560,7 @@ window.seek = function (time) {
   drawBg(time);
   const sc = scenes.find((s) => time >= s.t0 && time < s.t1) ?? scenes[scenes.length - 1];
   stage.innerHTML = sc.draw(time);
-  const { kick, barKick, barNo } = kicks(time);
-  const E = energy(time);
-  stage.style.transform = `translateY(${-E * 7 * kick}px) rotate(${E * 0.45 * barKick * (barNo % 2 ? 1 : -1)}deg) scale(${1 + E * (0.012 * kick + 0.028 * barKick)})`;
+  stage.style.transform = "none"; // no whole-frame shake: viewers found it hard to watch
   fade.style.opacity = time < 0.35 ? 1 - time / 0.35 : time > END - 1.4 ? clamp((time - (END - 1.4)) / 1.3) : 0;
   return Promise.all([...document.images].map((i) => (i.complete ? Promise.resolve() : i.decode().catch(() => {}))));
 };
