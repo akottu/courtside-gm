@@ -72,6 +72,7 @@ function setBeat(t, kicksFn, energyFn) {
   });
   BEAT = {
     ...kk,
+    t,
     E,
     sinceBar: kk.barKick > 1e-4 ? -0.14 * Math.log(kk.barKick) : 9,
     beats,
@@ -99,45 +100,70 @@ function whip(t, tb, html, dist = 900, dur = 0.2) {
   const x = dist * (1 - back(u));
   return `<div class="abs" style="inset:0;transform:translateX(${x}px) skewX(${-10 * (1 - u)}deg);opacity:${clamp(u * 3)}">${html}</div>`;
 }
-// The heartbeat: on every beat a ring of light leaves the court's centre circle and rolls out across the floor,
-// lighting the court lines as it passes; a bar's downbeat sends a big one and flashes the circle itself.
+// The heartbeat: rings of light leave the court's centre circle on the drums and roll out across the floor,
+// lighting the court lines as they pass. It follows the music, not a metronome: each ring is as big, bright and
+// far-reaching as its drum hit is hard, the circle glows with how loud the music is, and quiet parts barely
+// move. The template loads its soundtrack's music/env/<track>.js (tools/audio_env.py); window.AUDIO_OFFSET is
+// how far the template's clock runs behind the audio (a Short that opens before its t = 0).
 // (cx, cy, r0): the centre circle on the background canvas; drawLit(alpha) draws the court's lines.
+const AENV = typeof window !== "undefined" ? window.AUDIO_ENV : null;
+const audioT = () => BEAT.t + ((typeof window !== "undefined" && window.AUDIO_OFFSET) || 0);
+function loudAt(at) {
+  if (!AENV) return BEAT.E * 0.6;
+  return (AENV.loud[Math.max(0, Math.floor(at * AENV.fps))] ?? 0) / 255;
+}
+// The drum hits in (at - span, at], newest first, as {age, s}.
+function hitsBefore(at, span) {
+  if (!AENV) return BEAT.beats.filter((b) => b.age <= span).map((b) => ({ age: b.age, s: (b.bar ? 1 : 0.45) * b.E }));
+  const H = AENV.hits;
+  let lo = 0,
+    hi = H.length;
+  while (lo < hi) {
+    const m = (lo + hi) >> 1;
+    if (H[m][0] <= at) lo = m + 1;
+    else hi = m;
+  }
+  const out = [];
+  for (let k = lo - 1; k >= 0 && at - H[k][0] <= span; k--) out.push({ age: at - H[k][0], s: H[k][1] });
+  return out;
+}
 function drawPulse(ctx, w, h, cx, cy, r0, drawLit) {
   const reach = Math.hypot(Math.max(cx, w - cx), Math.max(cy, h - cy));
-  // The circle fills with light on each beat.
-  const b0 = BEAT.beats[0];
-  if (b0) {
-    const f = Math.exp(-b0.age / (b0.bar ? 0.2 : 0.12)) * (b0.bar ? 1 : 0.45) * b0.E;
-    const grd = ctx.createRadialGradient(cx, cy, 0, cx, cy, r0 * 1.4);
-    grd.addColorStop(0, `rgba(251,191,36,${0.45 * f})`);
-    grd.addColorStop(0.7, `rgba(251,160,30,${0.18 * f})`);
+  const at = audioT();
+  const hits = hitsBefore(at, 1.3);
+  // The circle glows with the music's loudness, and flashes on each hit.
+  const flash = Math.max(0.35 * Math.pow(loudAt(at), 1.5), ...hits.map(({ age, s }) => s * Math.exp(-age / 0.16)));
+  if (flash > 0.02) {
+    const grd = ctx.createRadialGradient(cx, cy, 0, cx, cy, r0 * (1.2 + 0.5 * flash));
+    grd.addColorStop(0, `rgba(251,191,36,${0.55 * flash})`);
+    grd.addColorStop(0.7, `rgba(251,160,30,${0.2 * flash})`);
     grd.addColorStop(1, "rgba(251,160,30,0)");
     ctx.fillStyle = grd;
     ctx.beginPath();
-    ctx.arc(cx, cy, r0 * 1.4, 0, 6.283);
+    ctx.arc(cx, cy, r0 * (1.2 + 0.5 * flash), 0, 6.283);
     ctx.fill();
   }
-  for (const { age, bar, E } of BEAT.beats) {
-    const life = bar ? 1.1 : 0.7;
-    if (age > life || E < 0.15) continue;
+  for (const { age, s } of hits) {
+    const life = 0.45 + 0.8 * s;
+    if (age > life || s < 0.05) continue;
     const u = age / life;
-    const r = r0 + (reach - r0) * (bar ? 1 : 0.55) * (1 - Math.pow(1 - u, 2));
-    const a = (bar ? 1 : 0.45) * E * Math.pow(1 - u, 1.6);
-    const band = bar ? 70 : 40;
+    const r = r0 + (reach - r0) * (0.2 + 0.8 * s) * (1 - Math.pow(1 - u, 2));
+    const a = (0.2 + 0.8 * s) * Math.pow(1 - u, 1.6);
+    const band = 25 + 60 * s;
     // The court lines light up inside the ring's band.
     ctx.save();
     ctx.beginPath();
     ctx.arc(cx, cy, r + 8, 0, 6.283);
     ctx.arc(cx, cy, Math.max(0, r - band), 0, 6.283, true);
     ctx.clip();
-    drawLit(Math.min(1, 0.9 * a));
+    drawLit(Math.min(1, 0.95 * a));
     ctx.restore();
     // The ring itself, glowing.
     ctx.save();
     ctx.shadowColor = "rgba(251,191,36,.9)";
-    ctx.shadowBlur = bar ? 30 : 16;
-    ctx.strokeStyle = `rgba(253,224,140,${Math.min(0.9, 0.7 * a)})`;
-    ctx.lineWidth = (bar ? 9 : 5) * (1 - 0.6 * u);
+    ctx.shadowBlur = 10 + 28 * s;
+    ctx.strokeStyle = `rgba(253,224,140,${Math.min(0.95, 0.75 * a)})`;
+    ctx.lineWidth = (3 + 8 * s) * (1 - 0.6 * u);
     ctx.beginPath();
     ctx.arc(cx, cy, r, 0, 6.283);
     ctx.stroke();

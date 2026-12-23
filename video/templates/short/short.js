@@ -518,6 +518,7 @@ const stage = document.getElementById("stage");
 const fade = document.getElementById("fade");
 window.seek = function (video) {
   const time = video - PRE;
+  window.AUDIO_OFFSET = PRE; // the soundtrack starts at video 0, PRE before this clock's 0
   setBeat(time, kicks, energy);
   drawBg(time);
   const sc = scenes.find((s) => time >= s.t0 && time < s.t1) ?? scenes[scenes.length - 1];
