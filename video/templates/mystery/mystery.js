@@ -294,7 +294,7 @@ scene(VERSE, HEAVY, (t) => {
     h += roundTag(t, b(24), "Round 6");
     h += mysteryCard("Bill Russell", {}, ...CARD);
     if (t < b(28)) h += pop(t, b(25), centerText("Your last $2. No hints.", 380, 84), { y: 420, from: 1.4, dur: 0.14 });
-    h += bidLine(t, b(28), "$2", "$1", "won");
+    if (t >= b(28)) h += bidLine(t, b(28), "$2", "$1", "won"); // no sealed "?" under the line above
     h += stamp(t, b(28), "Won", "#fbbf24", 1540, 110, 90, -7);
   }
   const pp = pulse ? pulseAt(t, pulse.at) : 0;
@@ -552,12 +552,14 @@ function drawBg(t) {
   g.fillStyle = grd;
   g.fillRect(0, 0, 2000, 1160);
   drawCourt(0.06 + 0.1 * E * barKick + 0.04 * kick * E);
+  drawSparks(g, t, 2000, 1160);
 }
 
 // ── Seek ───────────────────────────────────────────────────────────
 const stage = document.getElementById("stage");
 const fade = document.getElementById("fade");
 window.seek = function (time) {
+  setBeat(time, kicks, energy);
   drawBg(time);
   const sc = scenes.find((s) => time >= s.t0 && time < s.t1) ?? scenes[scenes.length - 1];
   stage.innerHTML = sc.draw(time);

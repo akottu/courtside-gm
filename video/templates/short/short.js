@@ -152,12 +152,8 @@ function board(
   h += bidRow(t, { who: "you", y: YOU_Y, budget: youBudget, bid: bids && bids[0], tb, kind, drop: youDrop });
   return h;
 }
-const card = (t, tb, name, quick = false) =>
-  pop(t, tb, playerCard(name, 40, CARD_Y, 1000), {
-    y: CARD_Y + 135,
-    from: quick ? 1.15 : 0.7,
-    dur: quick ? 0.12 : 0.18,
-  });
+// Each round's card flies in from the right.
+const card = (t, tb, name, quick = false) => whip(t, tb, playerCard(name, 40, CARD_Y, 1000), 1100, quick ? 0.16 : 0.22);
 const say = (t, tb, s, size = 60) =>
   slide(
     t,
@@ -195,7 +191,7 @@ function draftLog(t, n, tb = -1) {
     }
     const p = i === n - 1 && tb >= 0 ? (popAt(t, tb, 0.16) ?? 0) : 1;
     const s = 1.6 - 0.6 * p;
-    h += `<div class="abs" style="left:${x}px;top:${LOG_Y}px;width:80px;height:92px;border-radius:14px;background:#111;border:3px solid ${LOGC[kind]};display:flex;align-items:center;justify-content:center;transform:scale(${s});opacity:${clamp(p * 2)};box-shadow:0 0 18px -4px ${LOGC[kind]}">${jersey(name, 60)}</div>`;
+    h += `<div class="abs" style="left:${x}px;top:${LOG_Y}px;width:80px;height:92px;border-radius:14px;background:#111;border:3px solid ${LOGC[kind]};display:flex;align-items:center;justify-content:center;transform:translateY(${-14 * ripple(i)}px) scale(${s});opacity:${clamp(p * 2)};box-shadow:0 0 18px -4px ${LOGC[kind]}">${jersey(name, 60)}</div>`;
   });
   return h;
 }
@@ -514,6 +510,7 @@ function drawBg(t) {
     drawCourt(lit, 1000, 2000);
   } else if (t >= B2 && t < D3) drawCourt(0.5 + 0.3 * kick * E);
   else drawCourt(base);
+  drawSparks(g, t, 1160, 2000);
 }
 
 // ── Seek ───────────────────────────────────────────────────────────
@@ -521,6 +518,7 @@ const stage = document.getElementById("stage");
 const fade = document.getElementById("fade");
 window.seek = function (video) {
   const time = video - PRE;
+  setBeat(time, kicks, energy);
   drawBg(time);
   const sc = scenes.find((s) => time >= s.t0 && time < s.t1) ?? scenes[scenes.length - 1];
   stage.innerHTML = sc.draw(time);

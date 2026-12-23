@@ -17,7 +17,7 @@ function playerCard(name, x, y, w, { lit = -1, litKick = 0, glow = 1, dw = 1000,
     })
     .join("");
   return `<div class="abs" style="left:${x}px;top:${y}px;width:${dw}px;transform-origin:0 0;transform:scale(${s})">
-    <div class="pcard" style="background-image:linear-gradient(to bottom,#171717,#0a0a0a),${p.grad};box-shadow:0 0 ${46 * glow}px -6px ${p.color}aa,0 30px 80px rgba(0,0,0,.7)">
+    <div class="pcard" style="transform:scale(${1 + 0.014 * BEAT.E * BEAT.kick});background-image:linear-gradient(to bottom,#171717,#0a0a0a),${p.grad};box-shadow:0 0 ${46 * glow * (1 + 0.5 * BEAT.E * BEAT.kick)}px -6px ${p.color}aa,0 30px 80px rgba(0,0,0,.7)">
       ${jersey(name, 170)}
       <div class="pmid">
         <div class="pname">${p.name}</div>
@@ -54,6 +54,65 @@ function bidResult(name, you, cpu, kind, x, y, w) {
       </div>
       <div class="rmsg" style="color:${col}">${msg}</div>
     </div></div>`;
+}
+
+// ── Motion on the beat, piece by piece ───────────────────────────
+// The frame stays still (it only punches on a hit); the pieces move instead: players hop together on every
+// beat, the card breathes, the draft log ripples on each bar, sparks rise and burst on each bar.
+// seek calls setBeat before drawing.
+let BEAT = { k: 0, kick: 0, barKick: 0, E: 0, sinceBar: 9 };
+function setBeat(t, kicksFn, energyFn) {
+  const kk = kicksFn(t);
+  const E = Math.min(1.2, Math.max(0, energyFn(t)));
+  BEAT = { ...kk, E, sinceBar: kk.barKick > 1e-4 ? -0.14 * Math.log(kk.barKick) : 9 };
+}
+const hopOf = () => 9 * BEAT.E * BEAT.kick; // every player, together, on every beat
+// The i-th piece of a row, a wave that runs left to right just after each downbeat.
+function ripple(i, gap = 0.035) {
+  const d = BEAT.sinceBar - i * gap;
+  return d < 0 || d > 0.6 ? 0 : BEAT.E * Math.exp(-d / 0.09);
+}
+// A piece flying in from the right at tb (a new card each round), landing with a small overshoot.
+function whip(t, tb, html, dist = 900, dur = 0.2) {
+  if (t < tb) return "";
+  const u = clamp((t - tb) / dur);
+  const x = dist * (1 - back(u));
+  return `<div class="abs" style="inset:0;transform:translateX(${x}px) skewX(${-10 * (1 - u)}deg);opacity:${clamp(u * 3)}">${html}</div>`;
+}
+// Sparks rising through the background: brighter as the song builds and on each beat.
+function drawSparks(ctx, t, w, h, col = "251,191,36") {
+  const E = BEAT.E;
+  if (E < 0.2) return;
+  for (let i = 0; i < 70; i++) {
+    const r = (n) => (((Math.sin(i * 91.7 + n * 47.3) * 43758.5453) % 1) + 1) % 1;
+    const sp = 70 + 110 * r(1);
+    const y = h + 40 - ((t * sp + r(2) * (h + 80)) % (h + 80));
+    const x = r(3) * w + 24 * Math.sin(t * (0.6 + r(4)) + i);
+    const a = (0.08 + 0.22 * r(5)) * E * (0.7 + 0.6 * BEAT.kick);
+    ctx.fillStyle = `rgba(${col},${Math.min(0.6, a)})`;
+    ctx.beginPath();
+    ctx.arc(x, y, 1.5 + 2.5 * r(6), 0, 6.283);
+    ctx.fill();
+  }
+  // On each bar, a burst out from the middle of the frame.
+  const d = BEAT.sinceBar;
+  if (d > 0.7) return;
+  const bar = Math.floor(BEAT.k / 4);
+  const u = d / 0.7;
+  ctx.lineCap = "round";
+  for (let i = 0; i < 72; i++) {
+    const r = (n) => (((Math.sin(i * 12.9898 + bar * 78.233 + n * 37.719) * 43758.5453) % 1) + 1) % 1;
+    const ang = r(1) * 6.283;
+    const reach = (0.18 + 0.55 * r(2)) * Math.min(w, h) * (1 - Math.pow(1 - u, 3));
+    const len = (26 + 40 * r(4)) * (1 - u);
+    const [c, sn] = [Math.cos(ang), Math.sin(ang)];
+    ctx.strokeStyle = `rgba(${col},${Math.min(0.95, (1 - u) * (0.5 + 0.5 * r(3)) * E)})`;
+    ctx.lineWidth = 3 + 3 * r(5);
+    ctx.beginPath();
+    ctx.moveTo(w / 2 + c * reach, h / 2 + sn * reach);
+    ctx.lineTo(w / 2 + c * (reach - len), h / 2 + sn * (reach - len));
+    ctx.stroke();
+  }
 }
 
 // ── Big-moment hits ────────────────────────────────────────────────
@@ -165,7 +224,7 @@ function token(pos, entry, pulse = 0) {
   const p = PL[name];
   const [first, ...rest] = p.name.split(" ");
   const s = 1 + 0.12 * pulse;
-  return `<div class="tok" style="left:${cx - 56}px;top:${cy - 64}px;transform:scale(${s});border-color:${p.color}88;box-shadow:0 0 ${10 + 30 * pulse}px -2px ${p.color}88">
+  return `<div class="tok" style="left:${cx - 56}px;top:${cy - 64}px;transform:translateY(${-hopOf()}px) scale(${s});border-color:${p.color}88;box-shadow:0 0 ${10 + 30 * pulse}px -2px ${p.color}88">
     <span class="tpos">${pos}</span>${bid !== undefined ? `<span class="tbid">$${bid}</span>` : ""}
     ${jersey(name, 52)}
     <div class="tname">${first}<br>${rest.join(" ")}</div>
