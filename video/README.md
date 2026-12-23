@@ -2,15 +2,15 @@
 
 Trailers and Shorts for the Zoltaba YouTube channel: a draft played on the site, redrawn in the game's own style and cut to the beat of a soundtrack. Nothing here is part of the app; it isn't built, deployed or imported by `src/`.
 
-| Folder | What's in it |
-|---|---|
-| `templates/landscape/` | The 2:00 trailer (1920x1080): intro and title, the draft with both courts side by side, lineups, the series, the recap and end card. |
-| `templates/short/` | The ~59s Short (1080x1920): opens one bar before the drop; during the draft the log on top, their bid row, the card, your bid row and your lineup on the bottom half of the background court; both teams on one court for the lineups; the series; the end card. |
-| `templates/mystery/`, `templates/mystery-short/` | Mystery's trailer and Short on Anxiety: the hidden-player card (`shared/mystery-card.js`), hints bought on the beat, the card flipping to reveal him. |
-| `shared/` | What both use: `components.js` (player card, bid result, bid rows and revealed bids, court, bid pad) and `assets/` (Barlow and Geist fonts, the app icon). |
-| `games/<game>/` | One game's players: `players.json` (who, which season and team, rating, chips) and `players.js`, made from it by `tools/make_players.tsx`. |
-| `music/` | `tracks.json` (every soundtrack: credit, beats, sections, which modes use it) and `recipes/` (rebuild each soundtrack from the original song). |
-| `tools/` | Render, stills, track analysis, editing and loudness tools. |
+| Folder                                           | What's in it                                                                                                                                                                                                                                                     |
+| ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `templates/landscape/`                           | The 2:00 trailer (1920x1080): intro and title, the draft with both courts side by side, lineups, the series, the recap and end card.                                                                                                                             |
+| `templates/short/`                               | The ~59s Short (1080x1920): opens one bar before the drop; during the draft the log on top, their bid row, the card, your bid row and your lineup on the bottom half of the background court; both teams on one court for the lineups; the series; the end card. |
+| `templates/mystery/`, `templates/mystery-short/` | Mystery's trailer and Short on Anxiety: the hidden-player card (`shared/mystery-card.js`), hints bought on the beat, the card flipping to reveal him.                                                                                                            |
+| `shared/`                                        | What both use: `components.js` (player card, bid result, bid rows and revealed bids, court, bid pad) and `assets/` (Barlow and Geist fonts, the app icon).                                                                                                       |
+| `games/<game>/`                                  | One game's players: `players.json` (who, which season and team, rating, chips) and `players.js`, made from it by `tools/make_players.tsx`.                                                                                                                       |
+| `music/`                                         | `tracks.json` (every soundtrack: credit, beats, sections, which modes use it) and `recipes/` (rebuild each soundtrack from the original song).                                                                                                                   |
+| `tools/`                                         | Render, stills, track analysis, editing and loudness tools.                                                                                                                                                                                                      |
 
 ## Where the audio lives
 
@@ -52,7 +52,7 @@ Getting a song to 2:00 by speeding it up (pitch kept, or tape-style like Anxiety
 
 ## Look and rules learned so far
 
-- **No whole-frame shake or zoom on the beat, and no equalizer bars.** First viewers (Dec 2026) all found them hard to watch. The beat lives in the glow, the court lines and the piece that just landed. The whole frame punches only on the big moments, about 5 a video (`hit(t, tb)`: the drop, "Sold", a steal, Game 7, the win). Instead the pieces move (`setBeat` in each `seek`): your players hop on the beat and theirs on the off beat, the card breathes, each round's card flies in from the right (`whip`), the draft log ripples on each bar, and a pulse leaves the court's centre circle on every beat, lighting the court lines as it rolls out, with a big one on each bar (`drawPulse`). The young audience scrolls fast, so the frame should never look still.
+- **No whole-frame shake or zoom on the beat, and no equalizer bars.** First viewers (Dec 2026) all found them hard to watch. The beat lives in the glow, the court lines and the piece that just landed. The whole frame punches only on the big moments, about 5 a video (`hit(t, tb)`: the drop, "Sold", a steal, Game 7, the win). Instead the pieces move (`setBeat` in each `seek`): on each beat two random players a side hop, together, the card breathes, each round's card flies in from the right (`whip`), the draft log ripples on each bar, and a pulse leaves the court's centre circle on every beat, lighting the court lines as it rolls out, with a big one on each bar (`drawPulse`). The young audience scrolls fast, so the frame should never look still.
 - **You on the bottom, them on top** in Shorts: their bid row above the card, yours below it, your five on the bottom half of the court (nearest the viewer). In trailers, each side's bid sits over its own court (`sideBids`).
 - **Bids reveal like players land:** sealed `?` until both slam in at once, then the winner's number lights up in its colour (you gold, a steal green, them red) and throws a ring; the loser's goes grey (`bidNum`, `bidRow` in `shared/components.js`).
 - Money shows as "$14 left", and a "−$9" floats off when someone pays.

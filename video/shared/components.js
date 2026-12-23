@@ -60,12 +60,11 @@ function bidResult(name, you, cpu, kind, x, y, w) {
 // The frame stays still (it only punches on a hit); the pieces move instead: players hop together on every
 // beat, the card breathes, the draft log ripples on each bar, sparks rise and burst on each bar.
 // seek calls setBeat before drawing.
-let BEAT = { k: 0, kick: 0, barKick: 0, E: 0, sinceBar: 9, offKick: 0, beats: [] };
+let BEAT = { k: 0, kick: 0, barKick: 0, E: 0, sinceBar: 9, beats: [] };
 function setBeat(t, kicksFn, energyFn) {
   const kk = kicksFn(t);
   const E = Math.min(1.2, Math.max(0, energyFn(t)));
   const since = -0.09 * Math.log(Math.max(kk.kick, 1e-12)); // time since this beat
-  const off = (((since - P / 2) % P) + P) % P; // time since the last off beat (halfway between beats)
   // The last few beats, for the pulse rings: how long ago, and whether each was a bar's downbeat.
   const beats = [0, 1, 2, 3].map((j) => {
     const age = since + j * P;
@@ -75,12 +74,19 @@ function setBeat(t, kicksFn, energyFn) {
     ...kk,
     E,
     sinceBar: kk.barKick > 1e-4 ? -0.14 * Math.log(kk.barKick) : 9,
-    offKick: Math.exp(-off / 0.09),
     beats,
   };
 }
-// Players hop: yours on the beat, theirs on the off beat (halfway between), so the two sides bounce in turn.
-const hopOf = (side = "you") => 9 * BEAT.E * (side === "them" ? BEAT.offKick : BEAT.kick);
+// Players hop together on the beat, but only two a side each beat, picked at random (seeded by the beat, so
+// every render of a frame is the same).
+const HOP_POS = ["PG", "SG", "SF", "PF", "C"];
+function hoppers(k, side) {
+  const r = (n) => (((Math.sin(k * 12.9898 + (side === "them" ? 4.1 : 0) + n * 78.233) * 43758.5453) % 1) + 1) % 1;
+  const a = Math.floor(r(1) * 5);
+  const b = (a + 1 + Math.floor(r(2) * 4)) % 5;
+  return [HOP_POS[a], HOP_POS[b]];
+}
+const hopOf = (side = "you", pos = "") => (hoppers(BEAT.k, side).includes(pos) ? 10 * BEAT.E * BEAT.kick : 0);
 // The i-th piece of a row, a wave that runs left to right just after each downbeat.
 function ripple(i, gap = 0.035) {
   const d = BEAT.sinceBar - i * gap;
@@ -248,7 +254,7 @@ function token(pos, entry, pulse = 0, side = "you") {
   const p = PL[name];
   const [first, ...rest] = p.name.split(" ");
   const s = 1 + 0.12 * pulse;
-  return `<div class="tok" style="left:${cx - 56}px;top:${cy - 64}px;transform:translateY(${-hopOf(side)}px) scale(${s});border-color:${p.color}88;box-shadow:0 0 ${10 + 30 * pulse}px -2px ${p.color}88">
+  return `<div class="tok" style="left:${cx - 56}px;top:${cy - 64}px;transform:translateY(${-hopOf(side, pos)}px) scale(${s});border-color:${p.color}88;box-shadow:0 0 ${10 + 30 * pulse}px -2px ${p.color}88">
     <span class="tpos">${pos}</span>${bid !== undefined ? `<span class="tbid">$${bid}</span>` : ""}
     ${jersey(name, 52)}
     <div class="tname">${first}<br>${rest.join(" ")}</div>
