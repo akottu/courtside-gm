@@ -31,8 +31,8 @@ function mysteryCard(name, known, x, y, w, glow = 0) {
     : `<span class="mrate">?</span>`;
   const shadow = tierOn ? `0 0 ${46 + 60 * glow}px -6px ${p.color}` : "0 30px 80px rgba(0,0,0,.7)";
   return `<div class="abs" style="left:${x}px;top:${y}px;width:1000px;transform-origin:0 0;transform:scale(${w / 1000})">
-    <div class="mcard" style="background-image:linear-gradient(to bottom,#151515,#090909),${border};box-shadow:${shadow}">
-      <div class="msil">${SIL}<span class="q">?</span></div>
+    <div class="mcard" style="transform:scale(${1 + 0.014 * BEAT.E * BEAT.kick});background-image:linear-gradient(to bottom,#151515,#090909),${border};box-shadow:${shadow}">
+      <div class="msil">${SIL}<span class="q" style="display:inline-block;transform:translateY(${-8 * BEAT.E * BEAT.kick}px)">?</span></div>
       <div style="flex:1"><div class="mname">Mystery player</div><div class="mfacts">${facts}</div></div>
       <div>${rate}</div>
     </div></div>`;

@@ -52,7 +52,7 @@ Getting a song to 2:00 by speeding it up (pitch kept, or tape-style like Anxiety
 
 ## Look and rules learned so far
 
-- **No whole-frame shake or zoom on the beat, and no equalizer bars.** First viewers (Dec 2026) all found them hard to watch. The beat lives in the glow, the court lines and the piece that just landed. The whole frame punches only on the big moments, about 5 a video (`hit(t, tb)`: the drop, "Sold", a steal, Game 7, the win).
+- **No whole-frame shake or zoom on the beat, and no equalizer bars.** First viewers (Dec 2026) all found them hard to watch. The beat lives in the glow, the court lines and the piece that just landed. The whole frame punches only on the big moments, about 5 a video (`hit(t, tb)`: the drop, "Sold", a steal, Game 7, the win). Instead the pieces move (`setBeat` in each `seek`): players hop together on every beat, the card breathes, each round's card flies in from the right (`whip`), the draft log ripples on each bar, and sparks rise and burst out from the middle on each bar (`drawSparks`). The young audience scrolls fast, so the frame should never look still.
 - **You on the bottom, them on top** in Shorts: their bid row above the card, yours below it, your five on the bottom half of the court (nearest the viewer). In trailers, each side's bid sits over its own court (`sideBids`).
 - **Bids reveal like players land:** sealed `?` until both slam in at once, then the winner's number lights up in its colour (you gold, a steal green, them red) and throws a ring; the loser's goes grey (`bidNum`, `bidRow` in `shared/components.js`).
 - Money shows as "$14 left", and a "−$9" floats off when someone pays.

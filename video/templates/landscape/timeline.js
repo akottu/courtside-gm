@@ -391,7 +391,7 @@ ROUNDS4.forEach(([name, kind, yb, cb, budget, beats, slot], i) => {
       },
     );
     const quick = beats === 4;
-    h += pop(t, b(0), playerCard(name, 510, 90, 900), { y: 220, from: quick ? 1.15 : 0.7, dur: quick ? 0.12 : 0.18 });
+    h += whip(t, b(0), playerCard(name, 510, 90, 900), 1400, quick ? 0.16 : 0.22); // flies in from the right
     const [lab, col] = STAMP[kind];
     h += bidLine(t, b(rv), yb, cb, kind);
     h += stamp(t, b(rv), lab, col, 1540, 110, 90, i % 2 ? 7 : -7);
@@ -634,12 +634,14 @@ function drawBg(t) {
   g.fillStyle = grd;
   g.fillRect(0, 0, 2000, 1160);
   drawCourt(0.06 + 0.1 * E * barKick + 0.04 * kick * E);
+  drawSparks(g, t, 2000, 1160);
 }
 
 // ── Seek ───────────────────────────────────────────────────────────
 const stage = document.getElementById("stage");
 const fade = document.getElementById("fade");
 window.seek = function (time) {
+  setBeat(time, kicks, energy);
   drawBg(time);
   const sc = scenes.find((s) => time >= s.t0 && time < s.t1) ?? scenes[scenes.length - 1];
   stage.innerHTML = sc.draw(time);

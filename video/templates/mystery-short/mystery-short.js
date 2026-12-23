@@ -172,7 +172,7 @@ function draftLog(t, n, tb = -1) {
     if (i >= n)
       return (h += `<div class="abs" style="left:${x}px;top:${LOG_Y}px;width:84px;height:92px;border-radius:14px;border:3px dashed #4a4a4a;background:rgba(255,255,255,.03)"></div>`);
     const p = i === n - 1 && tb >= 0 ? (popAt(t, tb, 0.16) ?? 0) : 1;
-    h += `<div class="abs" style="left:${x}px;top:${LOG_Y}px;width:84px;height:92px;border-radius:14px;background:#111;border:3px solid ${LOGC[kind]};display:flex;align-items:center;justify-content:center;transform:scale(${1.6 - 0.6 * p});opacity:${clamp(p * 2)};box-shadow:0 0 18px -4px ${LOGC[kind]}">${jersey(name, 60)}</div>`;
+    h += `<div class="abs" style="left:${x}px;top:${LOG_Y}px;width:84px;height:92px;border-radius:14px;background:#111;border:3px solid ${LOGC[kind]};display:flex;align-items:center;justify-content:center;transform:translateY(${-14 * ripple(i)}px) scale(${1.6 - 0.6 * p});opacity:${clamp(p * 2)};box-shadow:0 0 18px -4px ${LOGC[kind]}">${jersey(name, 60)}</div>`;
   });
   return h;
 }
@@ -456,6 +456,7 @@ function drawBg(t) {
     drawCourt(lit, 1000, 2000);
   } else if (t >= B2 && t < D3) drawCourt(0.5 + 0.3 * kick * E);
   else drawCourt(base);
+  drawSparks(g, t, 1160, 2000);
 }
 
 // ── Seek ───────────────────────────────────────────────────────────
@@ -463,6 +464,7 @@ const stage = document.getElementById("stage");
 const fade = document.getElementById("fade");
 window.seek = function (video) {
   const time = video - PRE;
+  setBeat(time, kicks, energy);
   drawBg(time);
   const sc = scenes.find((s) => time >= s.t0 && time < s.t1) ?? scenes[scenes.length - 1];
   stage.innerHTML = sc.draw(time);
