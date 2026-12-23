@@ -13,7 +13,7 @@ import { RATING_BOARDS } from "@/domain/modes/modes";
 
 export const RATING_PAY_PLACES = 5;
 export const RATING_BOARD_MIN_GAMES = 5;
-export const RATING_ACTIVE_DAYS = 14;
+export const RATING_ACTIVE_DAYS = 30; // about a month
 /** Coins an hour for 1st..5th. */
 export const RATING_HOURLY = {
   standard: [25, 20, 15, 10, 5],
