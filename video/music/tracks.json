@@ -102,41 +102,39 @@
     "credit": "Music: NEFFEX - Go Down Swinging",
     "license": "NEFFEX releases his music free for creators to use with credit; put the credit line in every description.",
     "original": "NEFFEX - Go Down Swinging.mp3 (2:59, 94 BPM)",
-    "recipe": "tools/speed_track.sh <mp3> go-down-swinging 176.0 61.32 2.553",
+    "recipe": "music/recipes/go_down_swinging.py <mp3>",
     "modes": ["deficit"],
     "edits": {
       "2m": {
         "file": "go-down-swinging-2m.wav",
-        "seconds": 120.0,
-        "bpm": 137.87,
-        "P": 0.4352,
-        "t0": 0.9004,
-        "sections_beats": {
-          "first hook": 28,
-          "verse 1": 60,
-          "second hook": 92,
-          "verse 2": 124,
-          "breakdown": 160,
-          "final hook (big drop)": 188,
-          "outro": 252
+        "seconds": 119.5,
+        "bpm": 105.44,
+        "P": 0.56905,
+        "t0": 1.1681,
+        "sections_bars": {
+          "first hook": 7,
+          "verse": 15,
+          "breakdown": 23,
+          "final hook (big drop)": 31,
+          "outro": 47
         },
         "template": "templates/deficit",
-        "note": "The song to 2:56 sped x1.467 to 2:00, pitch kept, no cuts. Beat 0 (0.90s) is a bar line; the first hook lands on beat 28 (13.09s), the big drop on beat 188 (82.72s)."
+        "note": "Version B: verse 1 and the second hook cut out (bars 15-31 of the original, one cut on a bar line), the rest sped up 1.1218x with pitch kept (rubberband). Bar n starts at t0 + n * 4P."
       },
       "short": {
         "file": "go-down-swinging-short.wav",
         "seconds": 60.0,
-        "bpm": 137.87,
-        "P": 0.4352,
-        "t0": 0.869,
-        "sections_beats": {
-          "second hook": 0,
-          "verse 2": 32,
-          "breakdown": 68,
-          "final hook (big drop)": 96
+        "bpm": 105.44,
+        "P": 0.56905,
+        "t0": 0.0,
+        "sections_bars": {
+          "first hook (its last bar)": 0,
+          "verse": 2,
+          "breakdown": 10,
+          "final hook (big drop)": 18
         },
         "template": "templates/deficit-short",
-        "note": "The 2:00 version from 0:40.07 (half a bar before its second hook), rising in over the first bar, fading at the end."
+        "note": "The 2:00 version from its bar 13 (0:30.76), rising from 30% over the first bar, fading over the last 2.5s."
       }
     }
   }
