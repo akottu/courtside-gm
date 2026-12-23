@@ -60,13 +60,27 @@ function bidResult(name, you, cpu, kind, x, y, w) {
 // The frame stays still (it only punches on a hit); the pieces move instead: players hop together on every
 // beat, the card breathes, the draft log ripples on each bar, sparks rise and burst on each bar.
 // seek calls setBeat before drawing.
-let BEAT = { k: 0, kick: 0, barKick: 0, E: 0, sinceBar: 9 };
+let BEAT = { k: 0, kick: 0, barKick: 0, E: 0, sinceBar: 9, offKick: 0, beats: [] };
 function setBeat(t, kicksFn, energyFn) {
   const kk = kicksFn(t);
   const E = Math.min(1.2, Math.max(0, energyFn(t)));
-  BEAT = { ...kk, E, sinceBar: kk.barKick > 1e-4 ? -0.14 * Math.log(kk.barKick) : 9 };
+  const since = -0.09 * Math.log(Math.max(kk.kick, 1e-12)); // time since this beat
+  const off = (((since - P / 2) % P) + P) % P; // time since the last off beat (halfway between beats)
+  // The last few beats, for the pulse rings: how long ago, and whether each was a bar's downbeat.
+  const beats = [0, 1, 2, 3].map((j) => {
+    const age = since + j * P;
+    return { age, bar: kicksFn(t - age + 0.001).barKick > 0.5, E: Math.min(1.2, energyFn(t - age + 0.001)) };
+  });
+  BEAT = {
+    ...kk,
+    E,
+    sinceBar: kk.barKick > 1e-4 ? -0.14 * Math.log(kk.barKick) : 9,
+    offKick: Math.exp(-off / 0.09),
+    beats,
+  };
 }
-const hopOf = () => 9 * BEAT.E * BEAT.kick; // every player, together, on every beat
+// Players hop: yours on the beat, theirs on the off beat (halfway between), so the two sides bounce in turn.
+const hopOf = (side = "you") => 9 * BEAT.E * (side === "them" ? BEAT.offKick : BEAT.kick);
 // The i-th piece of a row, a wave that runs left to right just after each downbeat.
 function ripple(i, gap = 0.035) {
   const d = BEAT.sinceBar - i * gap;
@@ -79,39 +93,49 @@ function whip(t, tb, html, dist = 900, dur = 0.2) {
   const x = dist * (1 - back(u));
   return `<div class="abs" style="inset:0;transform:translateX(${x}px) skewX(${-10 * (1 - u)}deg);opacity:${clamp(u * 3)}">${html}</div>`;
 }
-// Sparks rising through the background: brighter as the song builds and on each beat.
-function drawSparks(ctx, t, w, h, col = "251,191,36") {
-  const E = BEAT.E;
-  if (E < 0.2) return;
-  for (let i = 0; i < 70; i++) {
-    const r = (n) => (((Math.sin(i * 91.7 + n * 47.3) * 43758.5453) % 1) + 1) % 1;
-    const sp = 70 + 110 * r(1);
-    const y = h + 40 - ((t * sp + r(2) * (h + 80)) % (h + 80));
-    const x = r(3) * w + 24 * Math.sin(t * (0.6 + r(4)) + i);
-    const a = (0.08 + 0.22 * r(5)) * E * (0.7 + 0.6 * BEAT.kick);
-    ctx.fillStyle = `rgba(${col},${Math.min(0.6, a)})`;
+// The heartbeat: on every beat a ring of light leaves the court's centre circle and rolls out across the floor,
+// lighting the court lines as it passes; a bar's downbeat sends a big one and flashes the circle itself.
+// (cx, cy, r0): the centre circle on the background canvas; drawLit(alpha) draws the court's lines.
+function drawPulse(ctx, w, h, cx, cy, r0, drawLit) {
+  const reach = Math.hypot(Math.max(cx, w - cx), Math.max(cy, h - cy));
+  // The circle fills with light on each beat.
+  const b0 = BEAT.beats[0];
+  if (b0) {
+    const f = Math.exp(-b0.age / (b0.bar ? 0.2 : 0.12)) * (b0.bar ? 1 : 0.45) * b0.E;
+    const grd = ctx.createRadialGradient(cx, cy, 0, cx, cy, r0 * 1.4);
+    grd.addColorStop(0, `rgba(251,191,36,${0.45 * f})`);
+    grd.addColorStop(0.7, `rgba(251,160,30,${0.18 * f})`);
+    grd.addColorStop(1, "rgba(251,160,30,0)");
+    ctx.fillStyle = grd;
     ctx.beginPath();
-    ctx.arc(x, y, 1.5 + 2.5 * r(6), 0, 6.283);
+    ctx.arc(cx, cy, r0 * 1.4, 0, 6.283);
     ctx.fill();
   }
-  // On each bar, a burst out from the middle of the frame.
-  const d = BEAT.sinceBar;
-  if (d > 0.7) return;
-  const bar = Math.floor(BEAT.k / 4);
-  const u = d / 0.7;
-  ctx.lineCap = "round";
-  for (let i = 0; i < 72; i++) {
-    const r = (n) => (((Math.sin(i * 12.9898 + bar * 78.233 + n * 37.719) * 43758.5453) % 1) + 1) % 1;
-    const ang = r(1) * 6.283;
-    const reach = (0.18 + 0.55 * r(2)) * Math.min(w, h) * (1 - Math.pow(1 - u, 3));
-    const len = (26 + 40 * r(4)) * (1 - u);
-    const [c, sn] = [Math.cos(ang), Math.sin(ang)];
-    ctx.strokeStyle = `rgba(${col},${Math.min(0.95, (1 - u) * (0.5 + 0.5 * r(3)) * E)})`;
-    ctx.lineWidth = 3 + 3 * r(5);
+  for (const { age, bar, E } of BEAT.beats) {
+    const life = bar ? 1.1 : 0.7;
+    if (age > life || E < 0.15) continue;
+    const u = age / life;
+    const r = r0 + (reach - r0) * (bar ? 1 : 0.55) * (1 - Math.pow(1 - u, 2));
+    const a = (bar ? 1 : 0.45) * E * Math.pow(1 - u, 1.6);
+    const band = bar ? 70 : 40;
+    // The court lines light up inside the ring's band.
+    ctx.save();
     ctx.beginPath();
-    ctx.moveTo(w / 2 + c * reach, h / 2 + sn * reach);
-    ctx.lineTo(w / 2 + c * (reach - len), h / 2 + sn * (reach - len));
+    ctx.arc(cx, cy, r + 8, 0, 6.283);
+    ctx.arc(cx, cy, Math.max(0, r - band), 0, 6.283, true);
+    ctx.clip();
+    drawLit(Math.min(1, 0.9 * a));
+    ctx.restore();
+    // The ring itself, glowing.
+    ctx.save();
+    ctx.shadowColor = "rgba(251,191,36,.9)";
+    ctx.shadowBlur = bar ? 30 : 16;
+    ctx.strokeStyle = `rgba(253,224,140,${Math.min(0.9, 0.7 * a)})`;
+    ctx.lineWidth = (bar ? 9 : 5) * (1 - 0.6 * u);
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, 6.283);
     ctx.stroke();
+    ctx.restore();
   }
 }
 
@@ -216,7 +240,7 @@ function courtSvg(glow) {
   </svg>`;
 }
 // A player on the court: jersey, name on two lines, rating (and his penalty), the price paid.
-function token(pos, entry, pulse = 0) {
+function token(pos, entry, pulse = 0, side = "you") {
   const [cx, cy] = SLOT_XY[pos];
   if (!entry)
     return `<div class="tok empty" style="left:${cx - 48}px;top:${cy - 52}px"><div class="tempty">${pos}</div></div>`;
@@ -224,17 +248,17 @@ function token(pos, entry, pulse = 0) {
   const p = PL[name];
   const [first, ...rest] = p.name.split(" ");
   const s = 1 + 0.12 * pulse;
-  return `<div class="tok" style="left:${cx - 56}px;top:${cy - 64}px;transform:translateY(${-hopOf()}px) scale(${s});border-color:${p.color}88;box-shadow:0 0 ${10 + 30 * pulse}px -2px ${p.color}88">
+  return `<div class="tok" style="left:${cx - 56}px;top:${cy - 64}px;transform:translateY(${-hopOf(side)}px) scale(${s});border-color:${p.color}88;box-shadow:0 0 ${10 + 30 * pulse}px -2px ${p.color}88">
     <span class="tpos">${pos}</span>${bid !== undefined ? `<span class="tbid">$${bid}</span>` : ""}
     ${jersey(name, 52)}
     <div class="tname">${first}<br>${rest.join(" ")}</div>
     <div class="trate">${ratingNum(p, 17)}${adj ? `<span class="tadj">${adj}</span>` : ""}</div></div>`;
 }
 // slots: { PF: {name,bid,adj} | null, ... }; pulseSlot: the slot that just filled; glow 0..1 with the beat.
-function court(slots, x, y, w, { pulseSlot = null, pulse = 0, glow = 0, pulses = {} } = {}) {
+function court(slots, x, y, w, { pulseSlot = null, pulse = 0, glow = 0, pulses = {}, side = "you" } = {}) {
   const s = w / 500;
   const toks = Object.keys(SLOT_XY)
-    .map((k) => token(k, slots[k], Math.max(k === pulseSlot ? pulse : 0, pulses[k] ?? 0)))
+    .map((k) => token(k, slots[k], Math.max(k === pulseSlot ? pulse : 0, pulses[k] ?? 0), side))
     .join("");
   return `<div class="abs" style="left:${x}px;top:${y}px;width:500px;height:480px;transform-origin:0 0;transform:scale(${s});filter:drop-shadow(0 30px 60px rgba(0,0,0,.6))">${courtSvg(glow)}${toks}</div>`;
 }

@@ -121,7 +121,7 @@ function team(slots, top = true, pulses = {}, k = 1.75) {
     .map((pos) => {
       const [x, y] = spotXY(pos, top);
       const [cx, cy] = SLOT_XY[pos];
-      return `<div class="abs" style="left:${x}px;top:${y}px;transform:scale(${k});transform-origin:0 0"><div class="abs" style="left:${-cx}px;top:${-cy}px">${token(pos, slots[pos], pulses[pos] ?? 0)}</div></div>`;
+      return `<div class="abs" style="left:${x}px;top:${y}px;transform:scale(${k});transform-origin:0 0"><div class="abs" style="left:${-cx}px;top:${-cy}px">${token(pos, slots[pos], pulses[pos] ?? 0, top ? "them" : "you")}</div></div>`;
     })
     .join("");
 }
@@ -456,7 +456,7 @@ function drawBg(t) {
     drawCourt(lit, 1000, 2000);
   } else if (t >= B2 && t < D3) drawCourt(0.5 + 0.3 * kick * E);
   else drawCourt(base);
-  drawSparks(g, t, 1160, 2000);
+  drawPulse(g, 1160, 2000, 580, 1000, 114, (a) => drawCourt(a)); // the heartbeat from the centre circle
 }
 
 // ── Seek ───────────────────────────────────────────────────────────
