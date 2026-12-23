@@ -304,7 +304,7 @@ function sides(
 ) {
   const gl = glowAt(t);
   let h = court(you, LX, CY, CW, { glow: gl, pulses: youPulse });
-  h += court(them, RX, CY, CW, { glow: gl, pulses: themPulse });
+  h += court(them, RX, CY, CW, { glow: gl, pulses: themPulse, side: "them" });
   h += text("You", 120, 520, 56, "color:#a3a3a3;letter-spacing:.12em");
   h += text(
     `<span class="amber" style="position:relative">$${youBudget}${spendFloat(t, youDrop)}</span>`,
@@ -416,7 +416,7 @@ const BIG = { L: 70, R: 990, Y: 190, W: 860 };
 function bigCourts(t, you, them, pul, { power = null, header = "", headerTb = null } = {}) {
   const gl = glowAt(t);
   let h = court(you, BIG.L, BIG.Y, BIG.W, { glow: gl, pulses: pul });
-  h += court(them, BIG.R, BIG.Y, BIG.W, { glow: gl, pulses: pul });
+  h += court(them, BIG.R, BIG.Y, BIG.W, { glow: gl, pulses: pul, side: "them" });
   const pw = (v, amber) => (v === null ? "" : ` <span class="${amber ? "amber" : ""}">${v}</span>`);
   h += text(`<span style="color:#a3a3a3">You</span>${pw(power && power[0], true)}`, BIG.L, 44, 120);
   h += `<div class="abs barlow" style="right:${1920 - BIG.R - BIG.W}px;top:44px;font-size:120px;line-height:.92;text-align:right"><span style="color:#a3a3a3">Them</span>${pw(power && power[1], false)}</div>`;
@@ -634,7 +634,7 @@ function drawBg(t) {
   g.fillStyle = grd;
   g.fillRect(0, 0, 2000, 1160);
   drawCourt(0.06 + 0.1 * E * barKick + 0.04 * kick * E);
-  drawSparks(g, t, 2000, 1160);
+  drawPulse(g, 2000, 1160, 1000, 580, 102, (a) => drawCourt(a)); // the heartbeat from the centre circle
 }
 
 // ── Seek ───────────────────────────────────────────────────────────
