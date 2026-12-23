@@ -1,25 +1,28 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { netAdjustment, signed, type Adjustment } from "@/domain/draft/adjustments";
+import { popoverPlace } from "@/components/ui/popoverPlace";
 
 /**
  * A player's adjustments as one number: green for a net bonus, red for a net penalty, nothing with none. Hover
  * or tap it for the list it adds up from ("Out of position −3 · Chemistry +2 · Coach +1"). The list floats over
- * the page (not inside the row), so a court's edge never cuts it off.
+ * the page (not inside the row), so a court's edge never cuts it off, and it's kept inside the screen: it hangs
+ * below the number, ending at its right edge, and slides right (or flips above) when there's no room.
  */
 export default function NetAdjustment({ items, className = "" }: { items: Adjustment[]; className?: string }) {
   const [open, setOpen] = useState(false);
-  const [at, setAt] = useState<{ left: number; top: number } | null>(null);
+  const [at, setAt] = useState<{ left: number; right: number; top: number; bottom: number } | null>(null);
   const button = useRef<HTMLButtonElement>(null);
+  const tip = useRef<HTMLDivElement>(null);
   const net = netAdjustment(items);
 
   useEffect(() => {
     if (!open) return;
     const place = () => {
       const r = button.current?.getBoundingClientRect();
-      if (r) setAt({ left: r.right, top: r.bottom + 4 });
+      if (r) setAt({ left: r.left, right: r.right, top: r.top, bottom: r.bottom });
     };
     place();
     const close = (e: Event) => {
@@ -38,6 +41,19 @@ export default function NetAdjustment({ items, className = "" }: { items: Adjust
       document.removeEventListener("keydown", close);
     };
   }, [open]);
+
+  // Keep the list on screen: measured after it renders, then moved before the browser paints.
+  useLayoutEffect(() => {
+    const el = tip.current;
+    if (!el || !at) return;
+    const { left, top } = popoverPlace(
+      at,
+      { width: el.offsetWidth, height: el.offsetHeight },
+      { width: window.innerWidth, height: window.innerHeight },
+    );
+    el.style.left = `${left}px`;
+    el.style.top = `${top}px`;
+  });
 
   // Nothing to adjust: keep the column's width so every row's numbers line up.
   if (items.length === 0) return <span aria-hidden className={className} />;
@@ -66,14 +82,17 @@ export default function NetAdjustment({ items, className = "" }: { items: Adjust
         at &&
         createPortal(
           <div
+            ref={tip}
             role="tooltip"
-            className="pointer-events-none fixed z-popover -translate-x-full rounded-lg border border-neutral-700 bg-neutral-900/95 px-2.5 py-1.5 text-2xs shadow-lg"
-            style={{ left: at.left, top: at.top }}
+            className="pointer-events-none fixed z-popover max-w-[calc(100vw-16px)] rounded-lg border border-neutral-700 bg-neutral-900/95 px-2.5 py-1.5 text-2xs shadow-lg"
+            style={{ left: at.right, top: at.bottom + 4 }}
           >
             {items.map((a) => (
-              <p key={a.label} className="flex justify-between gap-3 whitespace-nowrap">
+              <p key={a.label} className="flex justify-between gap-3">
                 <span className="text-neutral-300">{a.label}</span>
-                <span className={`font-bold tabular-nums ${a.amount > 0 ? "text-emerald-400" : "text-red-400"}`}>
+                <span
+                  className={`shrink-0 whitespace-nowrap font-bold tabular-nums ${a.amount > 0 ? "text-emerald-400" : "text-red-400"}`}
+                >
                   {signed(a.amount)}
                 </span>
               </p>
