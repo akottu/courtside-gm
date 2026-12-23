@@ -1,0 +1,358 @@
+{
+  "score": 11.5,
+  "trailed": true,
+  "seed": "trailer-deficit-nba-75-145",
+  "short": 10,
+  "rounds": [
+    {
+      "name": "Sam Jones",
+      "rating": 92,
+      "pos": ["SG"],
+      "team": "Celtics",
+      "season": 1966,
+      "userBid": 2,
+      "cpuBid": 4,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "cpu",
+      "tie": false,
+      "paid": 4,
+      "before": {
+        "you": 10,
+        "them": 25
+      }
+    },
+    {
+      "name": "Jerry West",
+      "rating": 94,
+      "pos": ["PG", "SG"],
+      "team": "Lakers",
+      "season": 1970,
+      "userBid": 2,
+      "cpuBid": 5,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "cpu",
+      "tie": false,
+      "paid": 5,
+      "before": {
+        "you": 10,
+        "them": 21
+      }
+    },
+    {
+      "name": "James Worthy",
+      "rating": 89,
+      "pos": ["SF", "PF"],
+      "team": "Lakers",
+      "season": 1989,
+      "userBid": 1,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": true,
+      "winner": "user",
+      "tie": false,
+      "paid": 1,
+      "before": {
+        "you": 10,
+        "them": 16
+      }
+    },
+    {
+      "name": "Patrick Ewing",
+      "rating": 91,
+      "pos": ["C"],
+      "team": "Knicks",
+      "season": 1993,
+      "userBid": 1,
+      "cpuBid": 2,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "cpu",
+      "tie": false,
+      "paid": 2,
+      "before": {
+        "you": 9,
+        "them": 16
+      }
+    },
+    {
+      "name": "Karl Malone",
+      "rating": 94,
+      "pos": ["PF", "SF", "C"],
+      "team": "Jazz",
+      "season": 1998,
+      "userBid": 2,
+      "cpuBid": 10,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "cpu",
+      "tie": false,
+      "paid": 10,
+      "before": {
+        "you": 9,
+        "them": 14
+      }
+    },
+    {
+      "name": "Wes Unseld",
+      "rating": 90,
+      "pos": ["C", "PF"],
+      "team": "Bullets",
+      "season": 1975,
+      "userBid": 1,
+      "cpuBid": 1,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": null,
+      "tie": true,
+      "paid": 0,
+      "before": {
+        "you": 9,
+        "them": 4
+      }
+    },
+    {
+      "name": "Shaquille O'Neal",
+      "rating": 97,
+      "pos": ["C"],
+      "team": "Lakers",
+      "season": 2002,
+      "userBid": 4,
+      "cpuBid": 3,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "user",
+      "tie": false,
+      "paid": 4,
+      "before": {
+        "you": 9,
+        "them": 4
+      }
+    },
+    {
+      "name": "Dirk Nowitzki",
+      "rating": 94,
+      "pos": ["PF", "C"],
+      "team": "Mavericks",
+      "season": 2007,
+      "userBid": 2,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "user",
+      "tie": false,
+      "paid": 2,
+      "before": {
+        "you": 5,
+        "them": 4
+      }
+    },
+    {
+      "name": "Billy Cunningham",
+      "rating": 90,
+      "pos": ["SF", "PF"],
+      "team": "76ers",
+      "season": 1971,
+      "userBid": 1,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": true,
+      "winner": "user",
+      "tie": false,
+      "paid": 1,
+      "before": {
+        "you": 3,
+        "them": 4
+      }
+    },
+    {
+      "name": "George Gervin",
+      "rating": 92,
+      "pos": ["SG", "SF"],
+      "team": "Spurs",
+      "season": 1978,
+      "userBid": 2,
+      "cpuBid": 2,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": null,
+      "tie": true,
+      "paid": 0,
+      "before": {
+        "you": 2,
+        "them": 4
+      }
+    },
+    {
+      "name": "Wes Unseld",
+      "rating": 90,
+      "pos": ["C", "PF"],
+      "team": "Bullets",
+      "season": 1975,
+      "userBid": 2,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": true,
+      "winner": "user",
+      "tie": false,
+      "paid": 2,
+      "before": {
+        "you": 2,
+        "them": 4
+      }
+    }
+  ],
+  "s": {
+    "games": [
+      {
+        "game": 1,
+        "userScore": 131,
+        "cpuScore": 139,
+        "userWin": false,
+        "userHomeCourt": true
+      },
+      {
+        "game": 2,
+        "userScore": 132,
+        "cpuScore": 135,
+        "userWin": false,
+        "userHomeCourt": true
+      },
+      {
+        "game": 3,
+        "userScore": 133,
+        "cpuScore": 132,
+        "userWin": true,
+        "userHomeCourt": false
+      },
+      {
+        "game": 4,
+        "userScore": 135,
+        "cpuScore": 139,
+        "userWin": false,
+        "userHomeCourt": false
+      },
+      {
+        "game": 5,
+        "userScore": 133,
+        "cpuScore": 129,
+        "userWin": true,
+        "userHomeCourt": true
+      },
+      {
+        "game": 6,
+        "userScore": 138,
+        "cpuScore": 135,
+        "userWin": true,
+        "userHomeCourt": false
+      },
+      {
+        "game": 7,
+        "userScore": 140,
+        "cpuScore": 136,
+        "userWin": true,
+        "userHomeCourt": true
+      }
+    ],
+    "userWins": 4,
+    "cpuWins": 3,
+    "winner": "user"
+  },
+  "us": 91,
+  "cs": 92.6,
+  "user": [
+    {
+      "name": "James Worthy",
+      "rating": 89,
+      "pos": ["SF", "PF"],
+      "team": "Lakers",
+      "season": 1989,
+      "paid": 1,
+      "auto": false
+    },
+    {
+      "name": "Billy Cunningham",
+      "rating": 90,
+      "pos": ["SF", "PF"],
+      "team": "76ers",
+      "season": 1971,
+      "paid": 1,
+      "auto": false
+    },
+    {
+      "name": "Wes Unseld",
+      "rating": 90,
+      "pos": ["C", "PF"],
+      "team": "Bullets",
+      "season": 1975,
+      "paid": 2,
+      "auto": false
+    },
+    {
+      "name": "Dirk Nowitzki",
+      "rating": 94,
+      "pos": ["PF", "C"],
+      "team": "Mavericks",
+      "season": 2007,
+      "paid": 2,
+      "auto": false
+    },
+    {
+      "name": "Shaquille O'Neal",
+      "rating": 97,
+      "pos": ["C"],
+      "team": "Lakers",
+      "season": 2002,
+      "paid": 4,
+      "auto": false
+    }
+  ],
+  "cpu": [
+    {
+      "name": "Jerry West",
+      "rating": 94,
+      "pos": ["PG", "SG"],
+      "team": "Lakers",
+      "season": 1970,
+      "paid": 5,
+      "auto": false
+    },
+    {
+      "name": "Sam Jones",
+      "rating": 92,
+      "pos": ["SG"],
+      "team": "Celtics",
+      "season": 1966,
+      "paid": 4,
+      "auto": false
+    },
+    {
+      "name": "George Gervin",
+      "rating": 92,
+      "pos": ["SG", "SF"],
+      "team": "Spurs",
+      "season": 1978,
+      "paid": 0,
+      "auto": true
+    },
+    {
+      "name": "Karl Malone",
+      "rating": 94,
+      "pos": ["PF", "SF", "C"],
+      "team": "Jazz",
+      "season": 1998,
+      "paid": 10,
+      "auto": false
+    },
+    {
+      "name": "Patrick Ewing",
+      "rating": 91,
+      "pos": ["C"],
+      "team": "Knicks",
+      "season": 1993,
+      "paid": 2,
+      "auto": false
+    }
+  ]
+}
