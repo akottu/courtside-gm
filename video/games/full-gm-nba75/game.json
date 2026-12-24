@@ -1,0 +1,682 @@
+{
+  "score": 14,
+  "bigSplash": 56,
+  "steal": true,
+  "seed": "trailer-full-gm-nba-75-168",
+  "style": 0,
+  "rounds": [
+    {
+      "name": "Chris Paul",
+      "rating": 94,
+      "pos": ["PG"],
+      "team": "Clippers",
+      "season": 2015,
+      "userBid": 9,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": true,
+      "winner": "user",
+      "tie": false,
+      "paid": 9,
+      "before": {
+        "you": 100,
+        "them": 100
+      }
+    },
+    {
+      "name": "Shaquille O'Neal",
+      "rating": 97,
+      "pos": ["C"],
+      "team": "Lakers",
+      "season": 2002,
+      "userBid": 23,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": true,
+      "winner": "user",
+      "tie": false,
+      "paid": 23,
+      "before": {
+        "you": 91,
+        "them": 100
+      }
+    },
+    {
+      "name": "Kareem Abdul-Jabbar",
+      "rating": 96,
+      "pos": ["C"],
+      "team": "Lakers",
+      "season": 1980,
+      "userBid": 7,
+      "cpuBid": 56,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "cpu",
+      "tie": false,
+      "paid": 56,
+      "before": {
+        "you": 68,
+        "them": 100
+      }
+    },
+    {
+      "name": "Dirk Nowitzki",
+      "rating": 95,
+      "pos": ["PF", "C"],
+      "team": "Mavericks",
+      "season": 2011,
+      "userBid": 7,
+      "cpuBid": 8,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "cpu",
+      "tie": false,
+      "paid": 8,
+      "before": {
+        "you": 68,
+        "them": 44
+      }
+    },
+    {
+      "name": "Giannis Antetokounmpo",
+      "rating": 96,
+      "pos": ["PF", "C", "SF"],
+      "team": "Bucks",
+      "season": 2020,
+      "userBid": 7,
+      "cpuBid": 5,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "user",
+      "tie": false,
+      "paid": 7,
+      "before": {
+        "you": 68,
+        "them": 36
+      }
+    },
+    {
+      "name": "John Havlicek",
+      "rating": 92,
+      "pos": ["SF", "SG"],
+      "team": "Celtics",
+      "season": 1973,
+      "userBid": 7,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": true,
+      "winner": "user",
+      "tie": false,
+      "paid": 7,
+      "before": {
+        "you": 61,
+        "them": 36
+      }
+    },
+    {
+      "name": "Dolph Schayes",
+      "rating": 89,
+      "pos": ["PF", "C"],
+      "team": "Nationals",
+      "season": 1955,
+      "userBid": 2,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": true,
+      "winner": "user",
+      "tie": false,
+      "paid": 2,
+      "before": {
+        "you": 54,
+        "them": 36
+      }
+    },
+    {
+      "name": "Tim Duncan",
+      "rating": 99,
+      "pos": ["PF", "C"],
+      "team": "Spurs",
+      "season": 2003,
+      "userBid": 20,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": true,
+      "winner": "user",
+      "tie": false,
+      "paid": 20,
+      "before": {
+        "you": 52,
+        "them": 36
+      }
+    },
+    {
+      "name": "Russell Westbrook",
+      "rating": 94,
+      "pos": ["PG", "SG"],
+      "team": "Thunder",
+      "season": 2016,
+      "userBid": 5,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": true,
+      "winner": "user",
+      "tie": false,
+      "paid": 5,
+      "before": {
+        "you": 32,
+        "them": 36
+      }
+    },
+    {
+      "name": "Isiah Thomas",
+      "rating": 92,
+      "pos": ["PG"],
+      "team": "Pistons",
+      "season": 1990,
+      "userBid": 5,
+      "cpuBid": 2,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "user",
+      "tie": false,
+      "paid": 5,
+      "before": {
+        "you": 27,
+        "them": 36
+      }
+    },
+    {
+      "name": "George Mikan",
+      "rating": 91,
+      "pos": ["C"],
+      "team": "Lakers",
+      "season": 1954,
+      "userBid": 2,
+      "cpuBid": 5,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "cpu",
+      "tie": false,
+      "paid": 5,
+      "before": {
+        "you": 22,
+        "them": 36
+      }
+    },
+    {
+      "name": "Dominique Wilkins",
+      "rating": 90,
+      "pos": ["SF"],
+      "team": "Hawks",
+      "season": 1993,
+      "userBid": 2,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": true,
+      "winner": "user",
+      "tie": false,
+      "paid": 2,
+      "before": {
+        "you": 22,
+        "them": 31
+      }
+    },
+    {
+      "name": "Nate Thurmond",
+      "rating": 88,
+      "pos": ["C"],
+      "team": "Warriors",
+      "season": 1974,
+      "userBid": 2,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": true,
+      "winner": "user",
+      "tie": false,
+      "paid": 2,
+      "before": {
+        "you": 20,
+        "them": 31
+      }
+    },
+    {
+      "name": "Nate Archibald",
+      "rating": 91,
+      "pos": ["PG"],
+      "team": "Kings",
+      "season": 1973,
+      "userBid": 1,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": true,
+      "winner": "user",
+      "tie": false,
+      "paid": 1,
+      "before": {
+        "you": 18,
+        "them": 31
+      }
+    },
+    {
+      "name": "Paul Pierce",
+      "rating": 93,
+      "pos": ["SF", "SG"],
+      "team": "Celtics",
+      "season": 2008,
+      "userBid": 10,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": true,
+      "winner": "user",
+      "tie": false,
+      "paid": 10,
+      "before": {
+        "you": 17,
+        "them": 31
+      }
+    },
+    {
+      "name": "Larry Bird",
+      "rating": 98,
+      "pos": ["PF", "SF"],
+      "team": "Celtics",
+      "season": 1984,
+      "userBid": 7,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "user",
+      "tie": false,
+      "paid": 7,
+      "before": {
+        "you": 7,
+        "them": 31
+      }
+    },
+    {
+      "name": "David Robinson",
+      "free": true
+    },
+    {
+      "name": "Elgin Baylor",
+      "free": true
+    },
+    {
+      "name": "Dave DeBusschere",
+      "free": true
+    },
+    {
+      "name": "James Worthy",
+      "free": true
+    },
+    {
+      "name": "Pete Maravich",
+      "free": true
+    },
+    {
+      "name": "Elvin Hayes",
+      "free": true
+    },
+    {
+      "name": "Billy Cunningham",
+      "free": true
+    },
+    {
+      "name": "John Stockton",
+      "free": true
+    },
+    {
+      "name": "Wes Unseld",
+      "free": true
+    }
+  ],
+  "s": {
+    "games": [
+      {
+        "game": 1,
+        "userScore": 136,
+        "cpuScore": 140,
+        "userWin": false,
+        "userHomeCourt": true
+      },
+      {
+        "game": 2,
+        "userScore": 138,
+        "cpuScore": 137,
+        "userWin": true,
+        "userHomeCourt": true
+      },
+      {
+        "game": 3,
+        "userScore": 140,
+        "cpuScore": 139,
+        "userWin": true,
+        "userHomeCourt": false
+      },
+      {
+        "game": 4,
+        "userScore": 133,
+        "cpuScore": 142,
+        "userWin": false,
+        "userHomeCourt": false
+      },
+      {
+        "game": 5,
+        "userScore": 135,
+        "cpuScore": 146,
+        "userWin": false,
+        "userHomeCourt": true
+      },
+      {
+        "game": 6,
+        "userScore": 136,
+        "cpuScore": 135,
+        "userWin": true,
+        "userHomeCourt": false
+      },
+      {
+        "game": 7,
+        "userScore": 138,
+        "cpuScore": 135,
+        "userWin": true,
+        "userHomeCourt": true
+      }
+    ],
+    "userWins": 4,
+    "cpuWins": 3,
+    "winner": "user"
+  },
+  "stars": {
+    "user": {
+      "starIndex": 3,
+      "coStarIndices": [2, 4]
+    },
+    "cpu": {
+      "starIndex": 4,
+      "coStarIndices": [3, 1]
+    }
+  },
+  "left": {
+    "user": 0,
+    "cpu": 31
+  },
+  "facility": {
+    "user": {
+      "min": 0,
+      "name": "No facilities",
+      "bonus": 0
+    },
+    "cpu": {
+      "min": 30,
+      "name": "Sports Science Center",
+      "bonus": 4
+    }
+  },
+  "us": 96.43967611336033,
+  "cs": 98.85910931174091,
+  "user": [
+    {
+      "slot": "PG",
+      "name": "Chris Paul",
+      "rating": 94,
+      "pos": ["PG"],
+      "team": "Clippers",
+      "season": 2015,
+      "paid": 9,
+      "auto": false
+    },
+    {
+      "slot": "SG",
+      "name": "Giannis Antetokounmpo",
+      "rating": 96,
+      "pos": ["PF", "C", "SF"],
+      "team": "Bucks",
+      "season": 2020,
+      "paid": 7,
+      "auto": false
+    },
+    {
+      "slot": "SF",
+      "name": "Larry Bird",
+      "rating": 98,
+      "pos": ["PF", "SF"],
+      "team": "Celtics",
+      "season": 1984,
+      "paid": 7,
+      "auto": false
+    },
+    {
+      "slot": "PF",
+      "name": "Tim Duncan",
+      "rating": 99,
+      "pos": ["PF", "C"],
+      "team": "Spurs",
+      "season": 2003,
+      "paid": 20,
+      "auto": false
+    },
+    {
+      "slot": "C",
+      "name": "Shaquille O'Neal",
+      "rating": 97,
+      "pos": ["C"],
+      "team": "Lakers",
+      "season": 2002,
+      "paid": 23,
+      "auto": false
+    },
+    {
+      "slot": "6th",
+      "name": "Russell Westbrook",
+      "rating": 94,
+      "pos": ["PG", "SG"],
+      "team": "Thunder",
+      "season": 2016,
+      "paid": 5,
+      "auto": false
+    },
+    {
+      "slot": "7th",
+      "name": "Paul Pierce",
+      "rating": 93,
+      "pos": ["SF", "SG"],
+      "team": "Celtics",
+      "season": 2008,
+      "paid": 10,
+      "auto": false
+    },
+    {
+      "slot": "8th",
+      "name": "John Havlicek",
+      "rating": 92,
+      "pos": ["SF", "SG"],
+      "team": "Celtics",
+      "season": 1973,
+      "paid": 7,
+      "auto": false
+    },
+    {
+      "slot": "9th",
+      "name": "Isiah Thomas",
+      "rating": 92,
+      "pos": ["PG"],
+      "team": "Pistons",
+      "season": 1990,
+      "paid": 5,
+      "auto": false
+    },
+    {
+      "slot": "10th",
+      "name": "Nate Archibald",
+      "rating": 91,
+      "pos": ["PG"],
+      "team": "Kings",
+      "season": 1973,
+      "paid": 1,
+      "auto": false
+    },
+    {
+      "slot": "11th",
+      "name": "Dominique Wilkins",
+      "rating": 90,
+      "pos": ["SF"],
+      "team": "Hawks",
+      "season": 1993,
+      "paid": 2,
+      "auto": false
+    },
+    {
+      "slot": "12th",
+      "name": "Dolph Schayes",
+      "rating": 89,
+      "pos": ["PF", "C"],
+      "team": "Nationals",
+      "season": 1955,
+      "paid": 2,
+      "auto": false
+    },
+    {
+      "slot": "13th",
+      "name": "Nate Thurmond",
+      "rating": 88,
+      "pos": ["C"],
+      "team": "Warriors",
+      "season": 1974,
+      "paid": 2,
+      "auto": false
+    }
+  ],
+  "cpu": [
+    {
+      "slot": "PG",
+      "name": "John Stockton",
+      "rating": 92,
+      "pos": ["PG"],
+      "team": "Jazz",
+      "season": 1995,
+      "paid": 0,
+      "auto": false
+    },
+    {
+      "slot": "SG",
+      "name": "Dirk Nowitzki",
+      "rating": 95,
+      "pos": ["PF", "C"],
+      "team": "Mavericks",
+      "season": 2011,
+      "paid": 8,
+      "auto": false
+    },
+    {
+      "slot": "SF",
+      "name": "David Robinson",
+      "rating": 95,
+      "pos": ["C"],
+      "team": "Spurs",
+      "season": 1995,
+      "paid": 0,
+      "auto": false
+    },
+    {
+      "slot": "PF",
+      "name": "Kareem Abdul-Jabbar",
+      "rating": 96,
+      "pos": ["C"],
+      "team": "Lakers",
+      "season": 1980,
+      "paid": 56,
+      "auto": false
+    },
+    {
+      "slot": "C",
+      "name": "Moses Malone",
+      "rating": 98,
+      "pos": ["C"],
+      "team": "76ers",
+      "season": 1983,
+      "paid": 0,
+      "auto": false
+    },
+    {
+      "slot": "6th",
+      "name": "Wes Unseld",
+      "rating": 91,
+      "pos": ["C", "PF"],
+      "team": "Bullets",
+      "season": 1969,
+      "paid": 0,
+      "auto": false
+    },
+    {
+      "slot": "7th",
+      "name": "Elgin Baylor",
+      "rating": 91,
+      "pos": ["SF"],
+      "team": "Lakers",
+      "season": 1968,
+      "paid": 0,
+      "auto": false
+    },
+    {
+      "slot": "8th",
+      "name": "George Mikan",
+      "rating": 91,
+      "pos": ["C"],
+      "team": "Lakers",
+      "season": 1954,
+      "paid": 5,
+      "auto": false
+    },
+    {
+      "slot": "9th",
+      "name": "James Worthy",
+      "rating": 91,
+      "pos": ["SF", "PF"],
+      "team": "Lakers",
+      "season": 1988,
+      "paid": 0,
+      "auto": false
+    },
+    {
+      "slot": "10th",
+      "name": "Elvin Hayes",
+      "rating": 90,
+      "pos": ["PF", "C"],
+      "team": "Bullets",
+      "season": 1979,
+      "paid": 0,
+      "auto": false
+    },
+    {
+      "slot": "11th",
+      "name": "Billy Cunningham",
+      "rating": 90,
+      "pos": ["SF", "PF"],
+      "team": "76ers",
+      "season": 1971,
+      "paid": 0,
+      "auto": false
+    },
+    {
+      "slot": "12th",
+      "name": "Pete Maravich",
+      "rating": 89,
+      "pos": ["SG", "PG"],
+      "team": "Jazz",
+      "season": 1977,
+      "paid": 0,
+      "auto": false
+    },
+    {
+      "slot": "13th",
+      "name": "Dave DeBusschere",
+      "rating": 88,
+      "pos": ["PF", "SF"],
+      "team": "Knicks",
+      "season": 1973,
+      "paid": 0,
+      "auto": false
+    }
+  ],
+  "_note": "A Full GM game played on the engine (NBA 75 pool, All-Star CPU, 13-man rosters, $100 each), seed trailer-full-gm-nba-75-168: made by video/tools/play_full_gm.ts."
+}
