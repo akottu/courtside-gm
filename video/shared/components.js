@@ -292,7 +292,7 @@ function token(pos, entry, pulse = 0, side = "you") {
   return `<div class="tok" style="left:${cx - 56}px;top:${cy - 64}px;transform:translateY(${-hopOf(side, pos)}px) scale(${s});border-color:${p.color}88;box-shadow:0 0 ${10 + 30 * pulse}px -2px ${p.color}88">
     <span class="tpos">${pos}</span>${bid !== undefined ? `<span class="tbid">$${bid}</span>` : ""}
     ${jersey(name, 52)}
-    <div class="tname">${first}<br>${rest.join(" ")}</div>
+    <div class="tname">${first}<br><span style="white-space:nowrap;${rest.join(" ").length > 10 ? "font-size:.84em" : ""}">${rest.join(" ")}</span></div>
     <div class="trate">${ratingNum(p, 17)}${adj ? `<span class="tadj">${adj}</span>` : ""}</div></div>`;
 }
 // slots: { PF: {name,bid,adj} | null, ... }; pulseSlot: the slot that just filled; glow 0..1 with the beat.
@@ -319,4 +319,38 @@ function bidPad(n, x, y, w, kick = 0) {
     <div class="pad"><div class="padtop"><span>Your bid</span><b>$${n}</b></div>
       <div class="keys">${kk}</div>
       <div class="padbtm"><div class="pass">Pass</div><div class="bid">Bid $${n}</div></div></div></div>`;
+}
+
+// ── Full GM's bench ───────────────────────────────────────────────
+const BENCH = ["6th", "7th", "8th", "9th", "10th", "11th", "12th", "13th"];
+// One bench spot: its label, jersey, last name, rating and price; dashed and empty until he lands.
+function benchChip(label, entry, x, y, size = 100, pulse = 0) {
+  const r = size * 0.14,
+    h = size * 1.12;
+  if (!entry)
+    return `<div class="abs" style="left:${x}px;top:${y}px;width:${size}px;height:${h}px;box-sizing:border-box;border-radius:${r}px;border:3px dashed #3f3f3f;background:rgba(255,255,255,.03);display:flex;align-items:center;justify-content:center"><span class="barlow" style="font-size:${size * 0.24}px;color:#525252">${label}</span></div>`;
+  const p = PL[entry.name];
+  const last = p.name.split(" ").slice(-1)[0];
+  const s = 1 + 0.15 * pulse;
+  return `<div class="abs" style="left:${x}px;top:${y}px;width:${size}px;height:${h}px;box-sizing:border-box;border-radius:${r}px;background:#111;border:3px solid ${p.color}88;box-shadow:0 0 ${8 + 28 * pulse}px -2px ${p.color}aa;transform:scale(${s});text-align:center;overflow:hidden">
+    <span class="barlow" style="position:absolute;left:${size * 0.07}px;top:${size * 0.05}px;font-size:${size * 0.15}px;color:#a3a3a3">${label}</span>
+    ${entry.bid !== undefined ? `<span class="barlow" style="position:absolute;right:${size * 0.07}px;top:${size * 0.05}px;font-size:${size * 0.15}px;color:${entry.bid ? "#fbbf24" : "#34d399"}">$${entry.bid}</span>` : ""}
+    <div style="display:flex;justify-content:center;margin-top:${size * 0.22}px">${jersey(entry.name, size * 0.4)}</div>
+    <div style="font-family:Geist;font-weight:700;font-size:${size * 0.13}px;line-height:1.15;color:#e5e5e5;white-space:nowrap;margin-top:${size * 0.03}px">${last}</div>
+    <div style="line-height:1">${ratingNum(p, size * 0.17)}</div></div>`;
+}
+// The bench as a grid: slots { "6th": {name,bid} | null, ... }, cols across, w wide.
+function benchGrid(slots, x, y, w, { cols = 4, pulses = {}, gap = 0.14 } = {}) {
+  const cell = w / cols;
+  const size = cell * (1 - gap);
+  return BENCH.map((k, i) =>
+    benchChip(
+      k,
+      slots[k],
+      x + (i % cols) * cell + (cell - size) / 2,
+      y + Math.floor(i / cols) * (size * 1.12 + cell * gap),
+      size,
+      pulses[k] ?? 0,
+    ),
+  ).join("");
 }

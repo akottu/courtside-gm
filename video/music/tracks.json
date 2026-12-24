@@ -182,5 +182,49 @@
         "note": "The 2:00 version from its bar 28 (0:54.87), rising from 30% over the first bar, fading over the last 2.5s."
       }
     }
+  },
+  "til-i-hear-em-say": {
+    "title": "Til I Hear 'Em Say",
+    "artist": "NEFFEX",
+    "mood": "anthem",
+    "credit": "Music: NEFFEX - Til I Hear 'Em Say",
+    "license": "NEFFEX releases his music free for creators to use with credit; put the credit line in every description.",
+    "original": "NEFFEX - Til I Hear 'Em Say.mp3 (2:24, 88 BPM)",
+    "recipe": "music/recipes/til_i_hear_em_say.py <mp3>",
+    "modes": ["full-gm"],
+    "edits": {
+      "2m": {
+        "file": "til-i-hear-em-say-2m.wav",
+        "seconds": 120.0,
+        "bpm": 88.0,
+        "P": 0.6818,
+        "t0": 0.036,
+        "sections_bars": {
+          "verse": 4,
+          "full beat": 8,
+          "quiet": 12,
+          "hook": 20,
+          "quiet 2": 28,
+          "last hook": 36,
+          "end": 44
+        },
+        "template": "templates/full-gm",
+        "note": "Version A: the second verse and its full beat (bars 28-36 of the original) cut out on a bar line, at the original speed. Bar n starts at t0 + n * 4P."
+      },
+      "short": {
+        "file": "til-i-hear-em-say-short.wav",
+        "seconds": 60.0,
+        "bpm": 88.0,
+        "P": 0.6818,
+        "t0": 0.0,
+        "sections_bars": {
+          "hook": 0,
+          "quiet": 8,
+          "last hook": 16
+        },
+        "template": "templates/full-gm-short",
+        "note": "The 2:00 version from its bar 20 (0:54.58), rising from 30% over the first bar, fading over the last 2.5s."
+      }
+    }
   }
 }
