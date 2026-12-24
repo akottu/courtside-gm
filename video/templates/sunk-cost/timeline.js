@@ -162,7 +162,7 @@ bars(4, 8, (t, bn) => {
   // Bar 4 the label, bar 5 the name, bars 6 and 7 two tiles each (beat 1 and beat 3); swelling into the drop.
   const h = modeTitleCard(
     t,
-    4,
+    10,
     "Sunk Cost",
     [
       ["Budget", "$50", "#fbbf24"],
