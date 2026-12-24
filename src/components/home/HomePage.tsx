@@ -9,7 +9,6 @@ import GlobalChat from "@/components/social/GlobalChat";
 import MuteButton from "@/components/ui/MuteButton";
 import StreakAndMissions from "@/components/progression/StreakAndMissions";
 import WeeklyChallenge from "@/components/progression/WeeklyChallenge";
-import OnlineNowCard from "./OnlineNowCard";
 import PlayCard from "./PlayCard";
 import GmOfTheDay from "./GmOfTheDay";
 import DailyPoll from "./DailyPoll";
@@ -93,10 +92,9 @@ export default function HomePage({
 
           <YourMoveCard moves={moves} />
 
-          {/* Play again, then anything to jump into online (only when there is), then the featured GM and the poll. */}
+          {/* Play again, then the featured GM and the poll. */}
           <div className="flex flex-col gap-3">
             <PlayCard />
-            <OnlineNowCard />
             <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
               <GmOfTheDay />
               <DailyPoll />
@@ -107,11 +105,11 @@ export default function HomePage({
             <h2 id="today-h" className="sr-only">
               Today
             </h2>
+            {/* One grid, so a card that isn't shown (the weekly ones when sign-in is off) leaves no gap: the
+                rest pack two to a row, the daily draft beside Franchise of the Month. */}
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-y-2.5">
               <DailyThemeCard expanded={open.daily} onToggle={() => toggleStandings("daily")} />
               <WeeklyChallenge expanded={open.weekly} onToggle={() => toggleStandings("weekly")} />
-            </div>
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-y-2.5">
               <ModeOfTheWeekCard expanded={open.mode} onToggle={() => toggleStandings("mode")} />
               <FranchiseCard expanded={open.franchise} onToggle={() => toggleStandings("franchise")} />
             </div>
