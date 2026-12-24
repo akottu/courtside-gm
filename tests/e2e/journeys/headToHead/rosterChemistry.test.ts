@@ -46,15 +46,24 @@ test("both rosters show chemistry on teammates' cards, and none on a player with
 
   const page = host.jp.page;
   await page.goto(appUrl(`/match/${match.id}`));
+  // One roster at a time, each starter a card on the court: yours first, then theirs from its tab.
   const chemistry = page.getByRole("button", { name: /Chemistry \+2/ });
+  const lonerHasNone = async (loner: Player) => {
+    const card = page
+      .locator("div")
+      .filter({ has: page.getByRole("button", { name: `${loner.name}: see his full card` }) })
+      .last(); // the innermost: the card itself, not a container around the court
+    assert.equal(await card.getByRole("button", { name: /Chemistry/ }).count(), 0, `${loner.name} has no teammate`);
+  };
   await chemistry.first().waitFor();
-  assert.equal(await chemistry.count(), 4, "two teammates on each roster");
-  for (const loner of [mine.loner, theirs.loner]) {
-    const row = page
-      .locator("div.flex-1")
-      .filter({ has: page.getByText(loner.name, { exact: true }) })
-      .last(); // the innermost: the row itself, not a container around both rosters
-    assert.equal(await row.getByRole("button", { name: /Chemistry/ }).count(), 0, `${loner.name} has no teammate`);
-  }
+  assert.equal(await chemistry.count(), 2, "two teammates on your roster");
+  await lonerHasNone(mine.loner);
+  await page
+    .getByRole("tab", { name: /Roster/ })
+    .nth(1)
+    .click();
+  await page.getByRole("button", { name: `${theirs.loner.name}: see his full card` }).waitFor();
+  assert.equal(await chemistry.count(), 2, "two teammates on theirs");
+  await lonerHasNone(theirs.loner);
   assertNoPageErrors(host.jp, "roster chemistry");
 });
