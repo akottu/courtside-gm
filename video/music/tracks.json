@@ -226,5 +226,50 @@
         "note": "The 2:00 version from its bar 20 (0:54.58), rising from 30% over the first bar, fading over the last 2.5s."
       }
     }
+  },
+  "free-me": {
+    "title": "Free Me",
+    "artist": "NEFFEX",
+    "mood": "free",
+    "credit": "Music: NEFFEX - Free Me",
+    "license": "NEFFEX releases his music free for creators to use with credit; put the credit line in every description.",
+    "original": "NEFFEX - Free Me.mp3 (2:17, 150 BPM)",
+    "recipe": "music/recipes/free_me.py <mp3> <out dir> A",
+    "modes": ["snake-draft"],
+    "edits": {
+      "2m": {
+        "file": "free-me-2m.wav",
+        "seconds": 120.0,
+        "bpm": 152.03,
+        "P": 0.394622,
+        "t0": 0.0474,
+        "sections_bars": {
+          "verse": 4,
+          "pre-hook": 12,
+          "hook": 20,
+          "break": 36,
+          "verse 2": 44,
+          "pre-hook 2": 52,
+          "last hook": 60,
+          "end": 76
+        },
+        "template": "templates/snake",
+        "note": "Version A: the second half of verse 1 (bars 12-20 of the original) cut out on a bar line, the rest sped up 1.0135x with pitch kept (rubberband). Bar n starts at t0 + n * 4P. Version B (verse 2 cut) moves the sections; templates/snake reads them from window.SNAKE_SECTIONS."
+      },
+      "short": {
+        "file": "free-me-short.wav",
+        "seconds": 60.0,
+        "bpm": 152.03,
+        "P": 0.394622,
+        "t0": 0.0,
+        "sections_bars": {
+          "hook": 0,
+          "pre-hook 2": 16,
+          "last hook": 24
+        },
+        "template": "templates/snake-short",
+        "note": "Its own edit: the first hook (bars 28-44 of the original), then the second pre-hook and the last hook (60-84), at the same speed, rising from 30% over the first bar, fading over the last 2.5s."
+      }
+    }
   }
 }

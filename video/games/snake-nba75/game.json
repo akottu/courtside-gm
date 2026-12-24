@@ -1,0 +1,291 @@
+{
+  "score": 8.700000000000001,
+  "theyGotBest": true,
+  "seed": "trailer-snake-nba-75-146",
+  "style": 0,
+  "first": "cpu",
+  "board": [
+    {
+      "id": 256,
+      "name": "Dave Bing",
+      "rating": 90,
+      "pos": ["PG", "SG"],
+      "team": "Pistons",
+      "season": 1971
+    },
+    {
+      "id": 259,
+      "name": "Dave DeBusschere",
+      "rating": 88,
+      "pos": ["PF", "SF"],
+      "team": "Knicks",
+      "season": 1974
+    },
+    {
+      "id": 91,
+      "name": "Willis Reed",
+      "rating": 96,
+      "pos": ["C", "PF"],
+      "team": "Knicks",
+      "season": 1970
+    },
+    {
+      "id": 7,
+      "name": "Larry Bird",
+      "rating": 99,
+      "pos": ["SF", "PF"],
+      "team": "Celtics",
+      "season": 1986
+    },
+    {
+      "id": 47,
+      "name": "Anthony Davis",
+      "rating": 95,
+      "pos": ["PF", "C"],
+      "team": "Lakers",
+      "season": 2020
+    },
+    {
+      "id": 255,
+      "name": "Paul Arizin",
+      "rating": 88,
+      "pos": ["SF", "SG"],
+      "team": "Warriors",
+      "season": 1956
+    },
+    {
+      "id": 37,
+      "name": "Clyde Drexler",
+      "rating": 92,
+      "pos": ["SG"],
+      "team": "Trail Blazers",
+      "season": 1991
+    },
+    {
+      "id": 257,
+      "name": "Bob Cousy",
+      "rating": 88,
+      "pos": ["PG"],
+      "team": "Celtics",
+      "season": 1961
+    },
+    {
+      "id": 263,
+      "name": "Sam Jones",
+      "rating": 92,
+      "pos": ["SG"],
+      "team": "Celtics",
+      "season": 1966
+    },
+    {
+      "id": 270,
+      "name": "Wes Unseld",
+      "rating": 91,
+      "pos": ["C", "PF"],
+      "team": "Bullets",
+      "season": 1969
+    },
+    {
+      "id": 6,
+      "name": "Magic Johnson",
+      "rating": 96,
+      "pos": ["SG", "PG", "SF"],
+      "team": "Lakers",
+      "season": 1982
+    },
+    {
+      "id": 1,
+      "name": "Michael Jordan",
+      "rating": 99,
+      "pos": ["SG"],
+      "team": "Bulls",
+      "season": 1991
+    }
+  ],
+  "picks": [
+    {
+      "side": "cpu",
+      "name": "Larry Bird",
+      "rating": 99
+    },
+    {
+      "side": "user",
+      "name": "Michael Jordan",
+      "rating": 99
+    },
+    {
+      "side": "user",
+      "name": "Willis Reed",
+      "rating": 96
+    },
+    {
+      "side": "cpu",
+      "name": "Magic Johnson",
+      "rating": 96
+    },
+    {
+      "side": "cpu",
+      "name": "Anthony Davis",
+      "rating": 95
+    },
+    {
+      "side": "user",
+      "name": "Wes Unseld",
+      "rating": 91
+    },
+    {
+      "side": "user",
+      "name": "Clyde Drexler",
+      "rating": 92
+    },
+    {
+      "side": "cpu",
+      "name": "Dave Bing",
+      "rating": 90
+    },
+    {
+      "side": "cpu",
+      "name": "Sam Jones",
+      "rating": 92
+    },
+    {
+      "side": "user",
+      "name": "Dave DeBusschere",
+      "rating": 88
+    }
+  ],
+  "leftOver": ["Paul Arizin", "Bob Cousy"],
+  "s": {
+    "games": [
+      {
+        "game": 1,
+        "userScore": 142,
+        "cpuScore": 138,
+        "userWin": true,
+        "userHomeCourt": true
+      },
+      {
+        "game": 2,
+        "userScore": 125,
+        "cpuScore": 141,
+        "userWin": false,
+        "userHomeCourt": true
+      },
+      {
+        "game": 3,
+        "userScore": 129,
+        "cpuScore": 140,
+        "userWin": false,
+        "userHomeCourt": false
+      },
+      {
+        "game": 4,
+        "userScore": 142,
+        "cpuScore": 141,
+        "userWin": true,
+        "userHomeCourt": false
+      },
+      {
+        "game": 5,
+        "userScore": 142,
+        "cpuScore": 139,
+        "userWin": true,
+        "userHomeCourt": true
+      },
+      {
+        "game": 6,
+        "userScore": 136,
+        "cpuScore": 143,
+        "userWin": false,
+        "userHomeCourt": false
+      },
+      {
+        "game": 7,
+        "userScore": 139,
+        "cpuScore": 134,
+        "userWin": true,
+        "userHomeCourt": true
+      }
+    ],
+    "userWins": 4,
+    "cpuWins": 3,
+    "winner": "user"
+  },
+  "us": 93.6,
+  "cs": 96,
+  "user": [
+    {
+      "slot": "PG",
+      "name": "Clyde Drexler",
+      "rating": 92,
+      "pos": ["SG"],
+      "pen": 2
+    },
+    {
+      "slot": "SG",
+      "name": "Michael Jordan",
+      "rating": 99,
+      "pos": ["SG"],
+      "pen": 0
+    },
+    {
+      "slot": "SF",
+      "name": "Dave DeBusschere",
+      "rating": 88,
+      "pos": ["PF", "SF"],
+      "pen": 0
+    },
+    {
+      "slot": "PF",
+      "name": "Wes Unseld",
+      "rating": 91,
+      "pos": ["C", "PF"],
+      "pen": 0
+    },
+    {
+      "slot": "C",
+      "name": "Willis Reed",
+      "rating": 96,
+      "pos": ["C", "PF"],
+      "pen": 0
+    }
+  ],
+  "cpu": [
+    {
+      "slot": "PG",
+      "name": "Dave Bing",
+      "rating": 90,
+      "pos": ["PG", "SG"],
+      "pen": 0
+    },
+    {
+      "slot": "SG",
+      "name": "Sam Jones",
+      "rating": 92,
+      "pos": ["SG"],
+      "pen": 0
+    },
+    {
+      "slot": "SF",
+      "name": "Magic Johnson",
+      "rating": 96,
+      "pos": ["SG", "PG", "SF"],
+      "pen": 0
+    },
+    {
+      "slot": "PF",
+      "name": "Larry Bird",
+      "rating": 99,
+      "pos": ["SF", "PF"],
+      "pen": 0
+    },
+    {
+      "slot": "C",
+      "name": "Anthony Davis",
+      "rating": 95,
+      "pos": ["PF", "C"],
+      "pen": 0
+    }
+  ],
+  "_note": "A Snake Draft game played on the engine (NBA 75 pool, All-Star CPU, no money, twelve on the board), seed trailer-snake-nba-75-146: made by video/tools/play_snake.ts."
+}
