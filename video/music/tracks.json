@@ -137,5 +137,50 @@
         "note": "The 2:00 version from its bar 13 (0:30.76), rising from 30% over the first bar, fading over the last 2.5s."
       }
     }
+  },
+  "no-turning-back": {
+    "title": "No Turning Back",
+    "artist": "NEFFEX",
+    "mood": "all in",
+    "credit": "Music: NEFFEX - No Turning Back",
+    "license": "NEFFEX releases his music free for creators to use with credit; put the credit line in every description.",
+    "original": "NEFFEX - No Turning Back.mp3 (2:34, 120 BPM)",
+    "recipe": "music/recipes/no_turning_back.py <mp3>",
+    "modes": ["sunk-cost"],
+    "edits": {
+      "2m": {
+        "file": "no-turning-back-2m.wav",
+        "seconds": 120.0,
+        "bpm": 122.52,
+        "P": 0.4897,
+        "t0": 0.0235,
+        "sections_bars": {
+          "drop": 8,
+          "full beat": 12,
+          "loud verse": 28,
+          "break (no hats)": 36,
+          "build": 40,
+          "final": 44,
+          "last hit": 60
+        },
+        "template": "templates/sunk-cost",
+        "note": "Bars 28-44 of the original cut out (one cut on a bar line), the rest sped up 1.021x with pitch kept (rubberband). Bar n starts at t0 + n * 4P."
+      },
+      "short": {
+        "file": "no-turning-back-short.wav",
+        "seconds": 60.0,
+        "bpm": 122.52,
+        "P": 0.4897,
+        "t0": 0.0,
+        "sections_bars": {
+          "loud verse": 0,
+          "break (no hats)": 8,
+          "build": 12,
+          "final": 16
+        },
+        "template": "templates/sunk-cost-short",
+        "note": "The 2:00 version from its bar 28 (0:54.87), rising from 30% over the first bar, fading over the last 2.5s."
+      }
+    }
   }
 }

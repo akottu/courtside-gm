@@ -218,9 +218,18 @@ function spendFloat(t, drop) {
   const u = (t - drop.at) / 0.9;
   return `<span style="position:absolute;left:100%;top:${-8 - 24 * u}px;margin-left:18px;font-size:.62em;color:#f87171;opacity:${clamp(2.5 - 2.5 * u)};white-space:nowrap">−$${drop.amt}</span>`;
 }
+// Sunk Cost: money a side loses on a bid it didn't win, "−$9" in orange, floating up the same way.
+function burnFloat(t, drop) {
+  if (!drop || !drop.amt || t < drop.at || t > drop.at + 1.1) return "";
+  const u = (t - drop.at) / 1.1;
+  return `<span style="position:absolute;left:100%;top:${-8 - 28 * u}px;margin-left:18px;font-size:.62em;color:#fb923c;opacity:${clamp(2.5 - 2.5 * u)};white-space:nowrap;text-shadow:0 0 18px rgba(251,146,60,.6)">−$${drop.amt}</span>`;
+}
 // A Short's bid row: one side's name, money left and bid. Them on top, you underneath, nearest your court.
 // bid: null for an empty slot; tb: when the bids show; drop: {amt, at} when this side pays.
-function bidRow(t, { who, y, budget, bid = null, tb = Infinity, kind = null, drop = null, x = 70, w = 940 }) {
+function bidRow(
+  t,
+  { who, y, budget, bid = null, tb = Infinity, kind = null, drop = null, burn = null, x = 70, w = 940 },
+) {
   const you = who === "you";
   const lit = bid !== null && t >= tb + 0.14 && winner(kind) === who;
   const pu = lit ? pulseAt(t, tb + 0.14) : 0;
@@ -228,7 +237,7 @@ function bidRow(t, { who, y, budget, bid = null, tb = Infinity, kind = null, dro
   const glow = lit ? `,0 0 ${24 + 60 * pu}px -6px ${WIN_COL[kind]}` : "";
   return `<div class="abs barlow" style="left:${x}px;top:${y}px;width:${w}px;height:124px;box-sizing:border-box;border-radius:24px;background:rgba(7,7,7,.92);box-shadow:0 0 0 3px ${ring}${glow};display:flex;align-items:center;padding:8px 34px 0;line-height:1">
     <span style="font-size:66px;color:#a3a3a3;width:180px">${you ? "You" : "Them"}</span>
-    <span style="position:relative;font-size:74px;color:${you ? "#fbbf24" : "#fafafa"}">$${budget}<span style="font-size:38px;color:#8a8a8a;margin-left:12px;letter-spacing:.08em">left</span>${spendFloat(t, drop)}</span>
+    <span style="position:relative;font-size:74px;color:${you ? "#fbbf24" : "#fafafa"}">$${budget}<span style="font-size:38px;color:#8a8a8a;margin-left:12px;letter-spacing:.08em">left</span>${spendFloat(t, drop)}${burnFloat(t, burn)}</span>
     <span style="flex:1"></span>
     ${bid === null ? "" : `<span style="font-size:34px;color:#737373;letter-spacing:.14em;margin-right:18px">Bid</span><span style="width:210px;text-align:center;font-size:104px">${bidNum(t, tb, bid, who, kind)}</span>`}
   </div>`;
