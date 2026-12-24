@@ -163,8 +163,9 @@ test("/gauntlet shows the climb and a button to start a run", async () => {
 
 test("/playoff-run starts the sixteen-GM draft: your roster against fifteen CPU GMs", async () => {
   const jp = await visitorOn(browser(), "/playoff-run");
-  await jp.page.getByRole("heading", { name: "Your Roster" }).waitFor();
-  await jp.page.getByRole("heading", { name: "The Field" }).waitFor();
+  // Your roster on a court and the field, one at a time, switched with tabs.
+  await jp.page.getByRole("tab", { name: /Your Roster/ }).waitFor();
+  await jp.page.getByRole("tab", { name: /The Field/ }).waitFor();
   assert.match(await textOf(jp), /Playoff Run · .+ 15 CPU GMs/);
   assertNoPageErrors(jp, "/playoff-run");
   await jp.context.close();

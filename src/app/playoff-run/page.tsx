@@ -15,6 +15,8 @@ import ModeSaveIndicator from "@/components/results/ModeSaveIndicator";
 import PlayerCard from "@/components/draft/PlayerCard";
 import PlayerSilhouette from "@/components/ui/PlayerSilhouette";
 import RosterSlot from "@/components/draft/RosterSlot";
+import SeatCourt from "@/components/draft/SeatCourt";
+import { ROSTER_POSITIONS, ROSTER_SIZE } from "@/domain/types";
 import { chemistryBoost, chemistryBonuses, teammatePairs } from "@/domain/draft/chemistry";
 import {
   cpuTierColor,
@@ -492,7 +494,7 @@ function PlayoffRunInner() {
     const richest = Math.max(...state.seats.slice(1).map((s) => s.budget));
     const left = (state.queue ?? []).length;
     return (
-      <main className="mx-auto flex min-h-screen max-w-5xl flex-col">
+      <main className="mx-auto flex min-h-screen w-full max-w-[1180px] flex-col">
         <div className="sticky top-0 z-sticky border-b border-neutral-800 bg-background/90 backdrop-blur">
           <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
             <div className="flex flex-col">
@@ -536,41 +538,48 @@ function PlayoffRunInner() {
             total={state.pool.length}
           />
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-[1fr_minmax(0,320px)_1fr]">
-            <RosterTabs
-              className="order-2"
-              value={rosterTab}
-              onChange={setRosterTab}
-              tabs={[
-                {
-                  id: "mine",
-                  label: "Your Roster",
-                  meta: `${me.roster.filter(Boolean).length}/${me.roster.length}`,
-                  activeClass: "bg-brand-500/15 text-brand-400",
-                },
-                {
-                  id: "field",
-                  label: "The Field",
-                  meta: `${state.seats.length - 1} GMs`,
-                  activeClass: "bg-neutral-800 text-neutral-200",
-                },
-              ]}
-            />
-
-            <div className={`order-3 min-w-0 md:order-1 ${rosterTab !== "mine" ? "hidden md:block" : ""}`}>
-              <h2 className="mb-2 hidden text-sm font-semibold text-neutral-400 md:block">Your Roster</h2>
-              <div className="flex flex-col gap-2">
-                {me.roster.map((entry, i) => (
-                  <RosterSlot
-                    key={i}
-                    entry={entry}
-                    index={i}
-                    chemistrySlots={myChem.slots}
-                    chemistryBonus={myChem.bonuses[i]}
-                    category={state.category}
-                  />
-                ))}
-              </div>
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
+            {/* One panel at a time, switched with tabs: your roster standing on a court as cards (as in every 1v1:
+                DraftBoard), or the field; the player up and the bid pad beside it (above it on a phone). */}
+            <div className="order-2 flex min-w-0 flex-col gap-3 md:order-1">
+              <RosterTabs
+                always
+                value={rosterTab}
+                onChange={setRosterTab}
+                tabs={[
+                  {
+                    id: "mine",
+                    label: "Your Roster",
+                    meta: `${me.roster.filter(Boolean).length}/${me.roster.length}`,
+                    activeClass: "bg-brand-500/15 text-brand-400",
+                  },
+                  {
+                    id: "field",
+                    label: "The Field",
+                    meta: `${state.seats.length - 1} GMs`,
+                    activeClass: "bg-neutral-800 text-neutral-200",
+                  },
+                ]}
+              />
+              {rosterTab === "mine" ? (
+                <SeatCourt
+                  court={undefined}
+                  labels={me.roster.slice(0, ROSTER_SIZE).map((_, i) => ROSTER_POSITIONS[i])}
+                  seats={me.roster.slice(0, ROSTER_SIZE).map((entry, i) => (
+                    <RosterSlot
+                      key={i}
+                      entry={entry}
+                      index={i}
+                      chemistrySlots={myChem.slots}
+                      chemistryBonus={myChem.bonuses[i]}
+                      category={state.category}
+                      look="card"
+                    />
+                  ))}
+                />
+              ) : (
+                <FieldPanel state={state} />
+              )}
             </div>
 
             <div ref={centerRef} className="order-1 flex min-w-0 flex-col items-center gap-4 md:order-2">
@@ -594,11 +603,6 @@ function PlayoffRunInner() {
               ) : (
                 <p className="py-10 text-sm text-neutral-500">The CPU GMs are finishing the draft…</p>
               )}
-            </div>
-
-            <div className={`order-4 min-w-0 md:order-3 ${rosterTab !== "field" ? "hidden md:block" : ""}`}>
-              <h2 className="mb-2 hidden text-sm font-semibold text-neutral-400 md:block">The Field</h2>
-              <FieldPanel state={state} />
             </div>
           </div>
 

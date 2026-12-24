@@ -55,6 +55,7 @@ import { liveTeamScore } from "@/domain/modes/liveScore";
 import InviteByName from "@/components/social/InviteByName";
 import PlayerCard from "@/components/draft/PlayerCard";
 import RosterSlot from "@/components/draft/RosterSlot";
+import SeatCourt from "@/components/draft/SeatCourt";
 import { chemistryBonuses, teammatePairs } from "@/domain/draft/chemistry";
 import LiveClock from "@/components/play/LiveClock";
 import SealedListForm from "@/components/draft/SealedListForm";
@@ -62,7 +63,6 @@ import SiteHeader from "@/components/site/SiteHeader";
 import { useAuth } from "@/hooks/AuthContext";
 import { useMyStyle } from "@/hooks/AchievementsContext";
 import { useGmStyle } from "@/hooks/useGmStyle";
-import CourtFloor from "@/components/ui/CourtFloor";
 import { downhillCap, openSlots, rulesOf, type HistoryEntry } from "@/domain/draft/draft";
 import ModeRuleNote from "@/components/draft/ModeRuleNote";
 import ModeResults, { ResultActions } from "@/components/draft/ModeResults";
@@ -492,7 +492,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
   const myChem = chemistryFor(s.userRoster);
   const oppChem = chemistryFor(s.cpuRoster);
 
-  // Each side's roster slots: the first five on the court, the rest (Full GM's bench) under it.
+  // Each side's roster slots: the first five as cards standing on the court, the rest (Full GM's bench) rows under it.
   const mySlots = s.userRoster.map((entry, i) => (
     <RosterSlot
       key={i}
@@ -508,6 +508,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
       category={s.category}
       noPrice={!!s.snake || !!s.cut}
       note={s.oneManShow ? oneManNote(s.userRoster, i) : s.market ? marketNote(s, "user", i) : undefined}
+      look={i < ROSTER_SIZE ? "card" : "row"}
     />
   ));
   const oppSlots = s.cpuRoster.map((entry, i) => (
@@ -522,12 +523,13 @@ function MatchPageInner({ params }: { params: { id: string } }) {
       category={s.category}
       noPrice={!!s.snake || !!s.cut}
       note={s.oneManShow ? oneManNote(s.cpuRoster, i) : s.market ? marketNote(s, "cpu", i) : undefined}
+      look={i < ROSTER_SIZE ? "card" : "row"}
     />
   ));
 
   return (
     <XFactorProvider value={match.state?.xfactor}>
-      <main className="mx-auto flex min-h-screen max-w-4xl flex-col">
+      <main className="mx-auto flex min-h-screen w-full max-w-[1180px] flex-col">
         <Header
           userBudget={s.userBudget}
           cpuBudget={s.cpuBudget}
@@ -566,44 +568,49 @@ function MatchPageInner({ params }: { params: { id: string } }) {
           {s.market && <MarketTicker draft={s} />}
           {s.tags && <TagStatus draft={s} opponent={opp} />}
           <ChemistryOffNote category={s.category} />
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-[1fr_minmax(0,320px)_1fr]">
-            {/* Mobile: one roster at a time, with how full each is */}
-            <RosterTabs
-              className="order-2"
-              value={rosterTab}
-              onChange={setRosterTab}
-              tabs={[
-                {
-                  id: "mine",
-                  label: "Your Roster",
-                  meta: `${filledCount(s.userRoster)}/${s.userRoster.length}`,
-                  activeClass: "bg-brand-500/15 text-brand-400",
-                },
-                {
-                  id: "opp",
-                  label: `${opp}\u2019s Roster`,
-                  meta: `${filledCount(s.cpuRoster)}/${s.cpuRoster.length}`,
-                  activeClass: "bg-neutral-800 text-neutral-200",
-                },
-              ]}
-            />
-            <div className={`order-3 min-w-0 md:order-1 ${rosterTab !== "mine" ? "hidden md:block" : ""}`}>
-              <h2 className="mb-2 hidden text-sm font-semibold text-neutral-400 md:block">
-                Your Roster{" "}
-                <span className="font-mono text-xs text-neutral-500">
-                  {filledCount(s.userRoster)}/{s.userRoster.length}
-                </span>
-              </h2>
-              <CourtFloor
-                court={wornCourt(myStyle)}
-                className="flex flex-col gap-2"
-                bench={mySlots.length > ROSTER_SIZE ? mySlots.slice(ROSTER_SIZE) : undefined}
-              >
-                {mySlots.slice(0, ROSTER_SIZE)}
-              </CourtFloor>
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
+            {/* One roster at a time, switched with tabs, on a court wide enough for each starter to stand at his
+                spot as a card (as on every game against the CPU: DraftBoard); the player up and the bid pad beside it
+                (above it on a phone). */}
+            <div className="order-2 flex min-w-0 flex-col gap-3 md:order-1">
+              <h2 className="sr-only">{rosterTab === "mine" ? "Your roster" : `${opp}\u2019s roster`}</h2>
+              <RosterTabs
+                always
+                value={rosterTab}
+                onChange={setRosterTab}
+                tabs={[
+                  {
+                    id: "mine",
+                    label: "Your Roster",
+                    meta: `${filledCount(s.userRoster)}/${s.userRoster.length}`,
+                    activeClass: "bg-brand-500/15 text-brand-400",
+                  },
+                  {
+                    id: "opp",
+                    label: `${opp}\u2019s Roster`,
+                    meta: `${filledCount(s.cpuRoster)}/${s.cpuRoster.length}`,
+                    activeClass: "bg-neutral-800 text-neutral-200",
+                  },
+                ]}
+              />
+              {rosterTab === "mine" ? (
+                <SeatCourt
+                  court={wornCourt(myStyle)}
+                  labels={s.userRoster.slice(0, ROSTER_SIZE).map((_, i) => rules.slotLabels[i])}
+                  seats={mySlots.slice(0, ROSTER_SIZE)}
+                  bench={mySlots.length > ROSTER_SIZE ? mySlots.slice(ROSTER_SIZE) : undefined}
+                />
+              ) : (
+                <SeatCourt
+                  court={wornCourt(oppStyle)}
+                  labels={s.cpuRoster.slice(0, ROSTER_SIZE).map((_, i) => rules.slotLabels[i])}
+                  seats={oppSlots.slice(0, ROSTER_SIZE)}
+                  bench={oppSlots.length > ROSTER_SIZE ? oppSlots.slice(ROSTER_SIZE) : undefined}
+                />
+              )}
             </div>
 
-            <div ref={centerRef} className="order-1 flex flex-col items-center gap-4 md:order-2">
+            <div ref={centerRef} className="order-1 flex min-w-0 flex-col items-center gap-4 md:order-2">
               <SeatNotice match={match} userId={user.id} opp={opp} />
               {last && !s.snake && !s.cut && (
                 <p
@@ -1066,22 +1073,6 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                 </button>
               )}
               <MatchExits match={match} userId={user.id} opp={opp} busy={busy} act={act} />
-            </div>
-
-            <div className={`order-4 min-w-0 md:order-3 ${rosterTab !== "opp" ? "hidden md:block" : ""}`}>
-              <h2 className="mb-2 hidden truncate text-sm font-semibold text-neutral-400 md:block">
-                {opp}&rsquo;s Roster{" "}
-                <span className="font-mono text-xs text-neutral-500">
-                  {filledCount(s.cpuRoster)}/{s.cpuRoster.length}
-                </span>
-              </h2>
-              <CourtFloor
-                court={wornCourt(oppStyle)}
-                className="flex flex-col gap-2"
-                bench={oppSlots.length > ROSTER_SIZE ? oppSlots.slice(ROSTER_SIZE) : undefined}
-              >
-                {oppSlots.slice(0, ROSTER_SIZE)}
-              </CourtFloor>
             </div>
           </div>
 

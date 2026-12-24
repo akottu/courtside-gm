@@ -5,6 +5,8 @@ import GameNav from "@/components/play/GameNav";
 import { backTargetOf } from "@/components/play/BackButton";
 import RosterTabs from "@/components/draft/RosterTabs";
 import RosterSlot from "@/components/draft/RosterSlot";
+import SeatCourt from "@/components/draft/SeatCourt";
+import { ROSTER_POSITIONS, ROSTER_SIZE } from "@/domain/types";
 import type { GroupMatchRow, GroupMemberRow, RoundBid } from "@/hooks/groupClient";
 import { groupOpenSlots, groupPlacementOptions, groupToPlace, type GroupState } from "@/domain/pvp/groupDraft";
 import { penaltyForSlot } from "@/domain/draft/positionPenalty";
@@ -128,7 +130,7 @@ export default function GroupRounds({
   return (
     <>
       <GroupTopBar left={topLeft} right={topRight} title={title} category={match.category} />
-      <main className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 py-6">
+      <main className="mx-auto flex w-full max-w-[1180px] flex-col gap-6 px-4 py-6">
         <GroupInfoButtons
           taken={takenFrom(
             state.seats.map((s, i) => ({
@@ -140,50 +142,59 @@ export default function GroupRounds({
         />
         <RoundsHeader tiles={tiles} drafted={drafted} total={state.pool.length} />
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-[1fr_minmax(0,340px)_1fr]">
-          <RosterTabs
-            className="order-2"
-            value={panel}
-            onChange={setPanel}
-            tabs={[
-              {
-                id: "mine",
-                label: teams ? "Your Team" : "Your Roster",
-                meta: `${mine?.roster.filter(Boolean).length ?? 0}/${mine?.roster.length ?? 5}`,
-                activeClass: "bg-brand-500/15 text-brand-400",
-              },
-              {
-                id: "others",
-                label: teams ? "Their Team" : "The Field",
-                meta: teams ? `$${topRight.amount}` : `${others.length} GMs`,
-                activeClass: "bg-neutral-800 text-neutral-200",
-              },
-            ]}
-          />
-
-          <div className={`order-3 min-w-0 md:order-1 ${panel !== "mine" ? "hidden md:block" : ""}`}>
-            {teams && myTeam !== null ? (
-              <TeamRosterPanel state={state} team={myTeam} me={me} category={match.category} />
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
+          {/* One panel at a time, switched with tabs: your roster standing on a court as cards (as in every 1v1:
+              DraftBoard), or the field; the player up and the bids beside it (above it on a phone). */}
+          <div className="order-2 flex min-w-0 flex-col gap-3 md:order-1">
+            <RosterTabs
+              always
+              value={panel}
+              onChange={setPanel}
+              tabs={[
+                {
+                  id: "mine",
+                  label: teams ? "Your Team" : "Your Roster",
+                  meta: `${mine?.roster.filter(Boolean).length ?? 0}/${mine?.roster.length ?? 5}`,
+                  activeClass: "bg-brand-500/15 text-brand-400",
+                },
+                {
+                  id: "others",
+                  label: teams ? "Their Team" : "The Field",
+                  meta: teams ? `$${topRight.amount}` : `${others.length} GMs`,
+                  activeClass: "bg-neutral-800 text-neutral-200",
+                },
+              ]}
+            />
+            {panel === "mine" ? (
+              teams && myTeam !== null ? (
+                <TeamRosterPanel state={state} team={myTeam} me={me} category={match.category} />
+              ) : (
+                <>
+                  <SeatCourt
+                    court={undefined}
+                    labels={(mine?.roster ?? []).slice(0, ROSTER_SIZE).map((_, i) => ROSTER_POSITIONS[i])}
+                    seats={(mine?.roster ?? []).slice(0, ROSTER_SIZE).map((entry, i) => (
+                      <RosterSlot
+                        key={i}
+                        entry={entry}
+                        index={i}
+                        category={match.category}
+                        placeable={Boolean(toPlace) && options.includes(i) && !busy}
+                        penalty={penaltyMode && toPlace ? penaltyForSlot(toPlace.player.positions, i) : undefined}
+                        onPlace={onPlace}
+                        look="card"
+                      />
+                    ))}
+                  />
+                  <p className="text-2xs text-neutral-600">
+                    When only one slot makes sense, your player goes there on their own.
+                  </p>
+                </>
+              )
+            ) : teams && myTeam !== null ? (
+              <TeamRosterPanel state={state} team={1 - myTeam} me={me} category={match.category} />
             ) : (
-              <>
-                <h2 className="mb-2 hidden text-sm font-semibold text-neutral-400 md:block">Your Roster</h2>
-                <div className="flex flex-col gap-2">
-                  {mine?.roster.map((entry, i) => (
-                    <RosterSlot
-                      key={i}
-                      entry={entry}
-                      index={i}
-                      category={match.category}
-                      placeable={Boolean(toPlace) && options.includes(i) && !busy}
-                      penalty={penaltyMode && toPlace ? penaltyForSlot(toPlace.player.positions, i) : undefined}
-                      onPlace={onPlace}
-                    />
-                  ))}
-                </div>
-                <p className="mt-2 text-2xs text-neutral-600">
-                  When only one slot makes sense, your player goes there on their own.
-                </p>
-              </>
+              <GroupFieldPanel match={match} state={state} members={members} me={me} />
             )}
           </div>
 
@@ -219,17 +230,6 @@ export default function GroupRounds({
             )}
             <GameNav origin={backTargetOf(match)} />
             {errorLine}
-          </div>
-
-          <div className={`order-4 min-w-0 md:order-3 ${panel !== "others" ? "hidden md:block" : ""}`}>
-            {teams && myTeam !== null ? (
-              <TeamRosterPanel state={state} team={1 - myTeam} me={me} category={match.category} />
-            ) : (
-              <>
-                <h2 className="mb-2 hidden text-sm font-semibold text-neutral-400 md:block">The Field</h2>
-                <GroupFieldPanel match={match} state={state} members={members} me={me} />
-              </>
-            )}
           </div>
         </div>
 
