@@ -23,7 +23,7 @@ for s in g["stages"]:
     for k in ("retired", "signed"):
         add(s.get(k))
     ro = lambda side: {k: (dict(name=e["name"], bid=e["paid"]) if e else None) for k, e in s[side].items()}
-    stages.append(dict(label=s["label"], sub=(f"vs {s['opp']} · " if s.get("opp") else "vs a ") + f"{LABEL.get(s['level'], s['level'])} CPU", user=ro("user"), cpu=ro("cpu"), us=s["us"], cs=s["cs"],
+    stages.append(dict(label=s["label"], sub=(f"vs {s['opp']} · " if s.get("opp") else ("vs an " if LABEL.get(s['level'], 'x')[0] in "AEIOU" else "vs a ")) + f"{LABEL.get(s['level'], s['level'])} CPU", user=ro("user"), cpu=ro("cpu"), us=s["us"], cs=s["cs"],
                        games=s["games"], won=s["won"], retired=s.get("retired") and s["retired"]["name"], signed=s.get("signed") and s["signed"]["name"]))
 json.dump({"dropChips": ["All-Star"], "maxChips": 2, "careerLine": False, "players": list(seen.values())}, open(os.path.join(out, "players.json"), "w"), indent=1)
 if g["mode"] == "survivor":

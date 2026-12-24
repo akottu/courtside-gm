@@ -188,7 +188,7 @@ window.V = {
     },
     {
       label: "Round 4",
-      sub: "vs a All-Star CPU",
+      sub: "vs an All-Star CPU",
       user: {
         PG: {
           name: "Dave DeBusschere",
@@ -251,7 +251,7 @@ window.V = {
     },
     {
       label: "Round 5",
-      sub: "vs a All-Star CPU",
+      sub: "vs an All-Star CPU",
       user: {
         PG: {
           name: "Dave DeBusschere",
@@ -312,7 +312,7 @@ window.V = {
     },
     {
       label: "Round 6",
-      sub: "vs a All-Star CPU",
+      sub: "vs an All-Star CPU",
       user: {
         PG: {
           name: "Dave DeBusschere",
@@ -373,7 +373,7 @@ window.V = {
     },
     {
       label: "Round 7",
-      sub: "vs a All-NBA CPU",
+      sub: "vs an All-NBA CPU",
       user: {
         PG: {
           name: "Dave DeBusschere",

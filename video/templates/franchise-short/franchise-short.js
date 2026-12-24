@@ -201,7 +201,9 @@ STAGES.forEach((s, n) => {
 // The win.
 bars(WIN_AT, END_AT, (t, bn, b3) => {
   let h = hit(t, bn(0));
-  h += pop(t, bn(0), centerText(V.win.title, 460, 200), { y: 660, from: 1.7, dur: 0.16 });
+  // As big as fits the width: 200 px, less for a long line.
+  const wsz = Math.min(200, Math.floor(2100 / Math.max(...V.win.title.split("<br>").map((x) => x.length))));
+  h += pop(t, bn(0), centerText(V.win.title, 460, wsz), { y: 660, from: 1.7, dur: 0.16 });
   h += stamp(t, b3(0), V.win.stamp, "#fbbf24", W / 2, 1060, 220, -6) + hit(t, b3(0), 0.6);
   if (V.short?.winLine ?? V.win.line)
     h += slide(

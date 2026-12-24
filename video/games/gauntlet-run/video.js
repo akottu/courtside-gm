@@ -922,7 +922,7 @@ window.V = {
     },
     {
       label: "Round 16",
-      sub: "vs a All-Star CPU",
+      sub: "vs an All-Star CPU",
       user: {
         PG: {
           name: "Stephen Curry",
@@ -985,7 +985,7 @@ window.V = {
     },
     {
       label: "Round 17",
-      sub: "vs a All-Star CPU",
+      sub: "vs an All-Star CPU",
       user: {
         PG: {
           name: "Shai Gilgeous-Alexander",
@@ -1046,7 +1046,7 @@ window.V = {
     },
     {
       label: "Round 18",
-      sub: "vs a All-Star CPU",
+      sub: "vs an All-Star CPU",
       user: {
         PG: {
           name: "John Havlicek",
@@ -1109,7 +1109,7 @@ window.V = {
     },
     {
       label: "Round 19",
-      sub: "vs a All-Star CPU",
+      sub: "vs an All-Star CPU",
       user: {
         PG: {
           name: "Sherman Douglas",
@@ -1172,7 +1172,7 @@ window.V = {
     },
     {
       label: "Round 20",
-      sub: "vs a All-Star CPU",
+      sub: "vs an All-Star CPU",
       user: {
         PG: {
           name: "Stephen Curry",
@@ -1232,7 +1232,7 @@ window.V = {
     },
     {
       label: "Round 21",
-      sub: "vs a All-NBA CPU",
+      sub: "vs an All-NBA CPU",
       user: {
         PG: {
           name: "Gary Payton",
@@ -1291,11 +1291,11 @@ window.V = {
       won: true,
       retired: null,
       signed: null,
-      note: "All-NBA. Twenty in a row.",
+      note: "The All-NBA level. 21 in a row.",
     },
     {
       label: "Round 22",
-      sub: "vs a All-NBA CPU",
+      sub: "vs an All-NBA CPU",
       user: {
         PG: {
           name: "Oscar Robertson",
@@ -1358,7 +1358,7 @@ window.V = {
     },
     {
       label: "Round 23",
-      sub: "vs a All-NBA CPU",
+      sub: "vs an All-NBA CPU",
       user: {
         PG: {
           name: "Kawhi Leonard",
@@ -1419,7 +1419,7 @@ window.V = {
     },
     {
       label: "Round 24",
-      sub: "vs a All-NBA CPU",
+      sub: "vs an All-NBA CPU",
       user: {
         PG: {
           name: "Dwyane Wade",
@@ -1479,7 +1479,7 @@ window.V = {
     },
     {
       label: "Round 25",
-      sub: "vs a All-NBA CPU",
+      sub: "vs an All-NBA CPU",
       user: {
         PG: {
           name: "Chris Paul",
