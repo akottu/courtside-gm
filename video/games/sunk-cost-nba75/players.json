@@ -1,8 +1,6 @@
 {
   "_note": "A Sunk Cost game played on the engine (NBA 75 pool, All-Star CPU, $50 each, every bid spent), seed trailer-sunk-cost-nba-75-11: made by video/tools/play_sunk_cost.ts.",
-  "dropChips": [
-    "All-Star"
-  ],
+  "dropChips": ["All-Star"],
   "maxChips": 2,
   "careerLine": false,
   "players": [
@@ -11,98 +9,70 @@
       "team": "Celtics",
       "year": 1974,
       "rating": 94,
-      "pos": [
-        "SF",
-        "SG"
-      ]
+      "pos": ["SF", "SG"]
     },
     {
       "name": "Dennis Rodman",
       "team": "Pistons",
       "year": 1990,
       "rating": 89,
-      "pos": [
-        "SF",
-        "PF"
-      ]
+      "pos": ["SF", "PF"]
     },
     {
       "name": "LeBron James",
       "team": "Heat",
       "year": 2013,
       "rating": 99,
-      "pos": [
-        "PF",
-        "SF"
-      ]
+      "pos": ["PF", "SF"]
     },
     {
       "name": "Shaquille O'Neal",
       "team": "Lakers",
       "year": 2002,
       "rating": 97,
-      "pos": [
-        "C"
-      ]
+      "pos": ["C"]
     },
     {
       "name": "Hakeem Olajuwon",
       "team": "Rockets",
       "year": 1994,
       "rating": 99,
-      "pos": [
-        "C"
-      ]
+      "pos": ["C"]
     },
     {
       "name": "Earl Monroe",
       "team": "Knicks",
       "year": 1977,
       "rating": 87,
-      "pos": [
-        "SG",
-        "PG"
-      ]
+      "pos": ["SG", "PG"]
     },
     {
       "name": "Dwyane Wade",
       "team": "Heat",
       "year": 2006,
       "rating": 96,
-      "pos": [
-        "SG",
-        "PG"
-      ]
+      "pos": ["SG", "PG"]
     },
     {
       "name": "George Gervin",
       "team": "Spurs",
       "year": 1978,
       "rating": 92,
-      "pos": [
-        "SG",
-        "SF"
-      ]
+      "pos": ["SG", "SF"]
     },
     {
       "name": "Carmelo Anthony",
       "team": "Knicks",
       "year": 2014,
       "rating": 89,
-      "pos": [
-        "PF",
-        "SF"
-      ]
+      "pos": ["PF", "SF"]
     },
     {
       "name": "Karl Malone",
       "team": "Jazz",
       "year": 1997,
       "rating": 95,
-      "pos": [
-        "PF",
-        "C"
-      ]
+      "pos": ["PF", "C"]
     }
   ]
 }
