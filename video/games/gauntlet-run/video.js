@@ -1797,4 +1797,10 @@ window.V = {
     winLine: "28 in a row.",
     stages: [0, 5, 10, 15, 20, 25, 27],
   },
+  cold: {
+    stage: 25,
+    label: "Round 26",
+    line: "The Hall of Fame CPU. Game 7.",
+    tease: "How far can you go?",
+  },
 };

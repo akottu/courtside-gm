@@ -155,4 +155,9 @@ window.V = {
     winLine: "From 1–3 down.",
   },
   holdLine: "Six players. Five spots.",
+  cold: {
+    round: 4,
+    line: "Hakeem and Giannis. $4 for both.",
+    tease: "Then: down 1–3.",
+  },
 };

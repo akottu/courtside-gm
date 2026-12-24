@@ -1,14 +1,34 @@
 {
   "rounds": {
-    "0": { "line": "Dame. Ice Water: +15 in Games 5–7." },
-    "2": { "key": true, "line": "Durant cancels one of their buffs, half the time." },
-    "3": { "key": true, "line": "Kawhi cancels one of yours. Their nerfs, gone." },
-    "5": { "line": "Tied: Bird goes back in the pool." },
-    "7": { "key": true, "line": "LeBron for $3. Star-Struck, but it's LeBron." }
+    "0": {
+      "line": "Dame. Ice Water: +15 in Games 5–7."
+    },
+    "2": {
+      "key": true,
+      "line": "Durant cancels one of their buffs, half the time."
+    },
+    "3": {
+      "key": true,
+      "line": "Kawhi cancels one of yours. Their nerfs, gone."
+    },
+    "5": {
+      "line": "Tied: Bird goes back in the pool."
+    },
+    "7": {
+      "key": true,
+      "line": "LeBron for $3. Star-Struck, but it's LeBron."
+    }
   },
-  "lineup": { "header": "Even, on paper", "line": "Every trait rolls its chance, every game." },
-  "series": { "lead": "Down 1–3. Then 3–3." },
-  "win": { "line": "Durant's Momentum Killer, in Game 7." },
+  "lineup": {
+    "header": "Even, on paper",
+    "line": "Every trait rolls its chance, every game."
+  },
+  "series": {
+    "lead": "Down 1–3. Then 3–3."
+  },
+  "win": {
+    "line": "Durant's Momentum Killer, in Game 7."
+  },
   "recap": {
     "title": "The traits decided it",
     "tiles": [
@@ -21,5 +41,10 @@
     "hook": "Every player has a trait",
     "line": "Buffs. Nerfs. Every game.",
     "winLine": "Durant's trait, in Game 7."
+  },
+  "cold": {
+    "round": 7,
+    "line": "LeBron for $3. Star-Struck.",
+    "tease": "Every player has a trait."
   }
 }

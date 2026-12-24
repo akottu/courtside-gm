@@ -120,19 +120,43 @@ const bars = (n0, n1, draw) =>
       ),
   });
 
-// 1. Logo, from the start to the title.
+const wordmark = () =>
+  `<div class="abs barlow" style="right:60px;top:1000px;font-size:40px;opacity:.85">Courtside <span class="amber">GM</span></div>`;
+// 1. A cold open, from the first frame to the title (V.cold): one stage of the run, its name and opponent at
+// once, the result on beat 3, and on bar 2 a tease of how far it goes.
+const COLD = firstDrop - TITLE;
 scenes.push({
   t0: 0,
-  t1: barAt(firstDrop - TITLE),
+  t1: barAt(COLD),
   n0: 0,
   draw: (t) => {
-    const a = Math.max(0, firstDrop - TITLE - 3);
-    const iconS = popAt(t, barAt(a), 0.35);
-    let h = "";
-    if (iconS !== null)
-      h += `<div class="abs" style="left:830px;top:180px;width:260px;height:260px;transform:scale(${0.5 + 0.5 * iconS});opacity:${clamp(iconS)}"><img src="../../shared/assets/icon.svg" style="width:260px;height:260px;border-radius:56px;box-shadow:0 30px 120px rgba(245,158,11,.4)"></div>`;
-    h += pop(t, barAt(a), centerText(`Courtside <span class="amber">GM</span>`, 500, 200), { y: 600 });
-    h += slide(t, barAt(a + 1), centerText("Draft legends. Bid blind. Win the series.", 730, 46, sub), 0, 30);
+    const s = V.stages[V.cold.stage];
+    const g = s.games;
+    const sc =
+      g.length > 1
+        ? `${g.filter((x) => x[0] > x[1]).length}–${g.filter((x) => x[0] < x[1]).length}`
+        : `${g[0][0]}–${g[0][1]}`;
+    let h = wordmark();
+    h += pop(t, 0.02, centerText(V.cold.label ?? s.label, 120, 150), { y: 190 });
+    if (s.sub) h += slide(t, P / 2, centerText(s.sub, 280, 50, sub), 0, 14);
+    h += hit(t, on3(0), 0.8);
+    h += pop(
+      t,
+      on3(0),
+      centerText(sc, 360, 260, `color:${s.won ? "#fbbf24" : "#f87171"};text-shadow:0 0 40px rgba(251,191,36,.5)`),
+      {
+        y: 480,
+        from: 1.6,
+        dur: 0.16,
+      },
+    );
+    h += pop(t, barAt(1), centerText(V.cold.line, 690, 90), { y: 730, from: 1.4, dur: 0.16 });
+    if (V.cold.tease && COLD >= 3)
+      h += pop(t, barAt(COLD - 1), centerText(V.cold.tease, 840, 76, "color:#fbbf24"), {
+        y: 870,
+        from: 1.4,
+        dur: 0.16,
+      });
     return h;
   },
 });

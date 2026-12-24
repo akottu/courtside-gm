@@ -155,4 +155,9 @@ window.V = {
     winLine: "From 0–3 down.",
   },
   holdLine: "They kept all $25.",
+  cold: {
+    round: 1,
+    line: "Jordan for $8. He counts double.",
+    tease: "Then: down 0–3.",
+  },
 };

@@ -322,4 +322,9 @@ window.V = {
     line: "Raise a dollar at a time.",
     winLine: "From 1–3 down.",
   },
+  cold: {
+    round: 4,
+    line: "Steph Curry. One dollar. They never raised.",
+    tease: "Then: down 1–3.",
+  },
 };

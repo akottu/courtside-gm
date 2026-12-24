@@ -1,5 +1,6 @@
 // The owner's real December 2026 Franchise of the Month claims, replayed through the engine (tools/play_franchise.ts).
 window.V = {
+  cold: { step: 12, line: "LeBron, listed at $52. Claimed for $17.", tease: "Build it all month. Hit 100." },
   no: 14,
   name: "Franchise of the Month",
   song: "built-to-last",

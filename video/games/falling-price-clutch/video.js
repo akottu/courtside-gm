@@ -341,4 +341,9 @@ window.V = {
     line: "First to grab him gets him.",
     winLine: "Durant for $0. Series won.",
   },
+  cold: {
+    round: 5,
+    line: "Durant falls all the way to $0.",
+    tease: "Wait too long and he's gone.",
+  },
 };

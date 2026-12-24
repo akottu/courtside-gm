@@ -159,4 +159,9 @@ window.V = {
     line: "Stars only. Best try counts.",
     winLine: "No stars bought. Series won.",
   },
+  cold: {
+    round: 0,
+    line: "The All-NBA CPU spends $13 on Pippen.",
+    tease: "One draft. All week.",
+  },
 };

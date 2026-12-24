@@ -125,19 +125,37 @@ const bars = (n0, n1, draw) =>
       ),
   });
 
-// 1. Logo (the half-bar pickup and bars 0-2): bar 0 the logo, bar 1 the line.
+const wordmark = () =>
+  `<div class="abs barlow" style="right:60px;top:1000px;font-size:40px;opacity:.85">Courtside <span class="amber">GM</span></div>`;
+// A cold open: one round of the game from the first frame (the card at once, the bids, a line, a tease).
+function coldRound(t, t0, name, you, them, kind, line, tease, teaseAt) {
+  let h = wordmark();
+  h += whip(t, t0 + 0.02, playerCard(name, 460, 90, 1000, { by: false }), 1400, 0.18);
+  const tb = t0 + 0.6;
+  h += sideBids(t, tb, you, them, kind, 660, 1260, 450, 84);
+  const [lab, col] = STAMP[kind];
+  h += stamp(t, tb, lab, col, 1540, 110, 90, 7);
+  h += hit(t, t0 + 1.2, 0.6);
+  h += pop(t, t0 + 1.2, centerText(line, 660, line.length > 26 ? 96 : 120), { y: 720, from: 1.4, dur: 0.16 });
+  if (tease) h += pop(t, teaseAt, centerText(tease, 850, 76, "color:#fbbf24"), { y: 890, from: 1.4, dur: 0.16 });
+  return h;
+}
+// 1. Cold open (the pickup and bars 0-2): the Shaq round, then a tease.
 scenes.push({
   t0: 0,
   t1: barAt(3),
-  draw: (t) => {
-    const iconS = popAt(t, barAt(0), 0.35);
-    let h = "";
-    if (iconS !== null)
-      h += `<div class="abs" style="left:830px;top:180px;width:260px;height:260px;transform:scale(${0.5 + 0.5 * iconS});opacity:${clamp(iconS)}"><img src="../../shared/assets/icon.svg" style="width:260px;height:260px;border-radius:56px;box-shadow:0 30px 120px rgba(245,158,11,.4)"></div>`;
-    h += pop(t, barAt(0), centerText(`Courtside <span class="amber">GM</span>`, 500, 200), { y: 600 });
-    h += slide(t, barAt(1), centerText("Draft legends. Bid blind. Win the series.", 730, 46, sub), 0, 30);
-    return h;
-  },
+  draw: (t) =>
+    coldRound(
+      t,
+      0,
+      "Shaquille O'Neal",
+      "$4",
+      "$3",
+      "won",
+      "Shaq. For four dollars.",
+      "You start $15 behind.",
+      barAt(2),
+    ),
 });
 // 2. Title, bars 3-6: bar 3 the mode, bar 4 the hole, bars 5 and 6 two tiles each; swelling into the drop.
 bars(3, 7, (t, bn) => {

@@ -288,4 +288,10 @@ window.V = {
     line: "Then a 16-team bracket.",
     winLine: "Champions, in Game 7.",
   },
+  cold: {
+    stage: 3,
+    label: "The Finals",
+    line: "Game 7: 136–132.",
+    tease: "16 GMs. One draft.",
+  },
 };

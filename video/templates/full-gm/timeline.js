@@ -158,17 +158,36 @@ const bars = (n0, n1, draw) =>
       ),
   });
 
-// 1. Logo and title, the quiet intro (bars 0-3): bar 0 the logo, bar 1 the line, bar 2 the mode, bar 3 the
-// rules, two tiles on beat 1 and two on beat 3.
-bars(0, 2, (t, bn) => {
-  const iconS = popAt(t, bn(0), 0.35);
-  let h = "";
-  if (iconS !== null)
-    h += `<div class="abs" style="left:830px;top:180px;width:260px;height:260px;transform:scale(${0.5 + 0.5 * iconS});opacity:${clamp(iconS)}"><img src="../../shared/assets/icon.svg" style="width:260px;height:260px;border-radius:56px;box-shadow:0 30px 120px rgba(245,158,11,.4)"></div>`;
-  h += pop(t, bn(0), centerText(`Courtside <span class="amber">GM</span>`, 500, 200), { y: 600 });
-  h += slide(t, bn(1), centerText("Draft legends. Bid blind. Win the series.", 730, 46, sub), 0, 30);
+const wordmark = () =>
+  `<div class="abs barlow" style="right:60px;top:1000px;font-size:40px;opacity:.85">Courtside <span class="amber">GM</span></div>`;
+// A cold open: one round of the game from the first frame (the card at once, the bids, a line, a tease).
+function coldRound(t, t0, name, you, them, kind, line, tease, teaseAt) {
+  let h = wordmark();
+  h += whip(t, t0 + 0.02, playerCard(name, 460, 90, 1000, { by: false }), 1400, 0.18);
+  const tb = t0 + 0.6;
+  h += sideBids(t, tb, you, them, kind, 660, 1260, 450, 84);
+  const [lab, col] = STAMP[kind];
+  h += stamp(t, tb, lab, col, 1540, 110, 90, 7);
+  h += hit(t, t0 + 1.2, 0.6);
+  h += pop(t, t0 + 1.2, centerText(line, 660, line.length > 26 ? 96 : 120), { y: 720, from: 1.4, dur: 0.16 });
+  if (tease) h += pop(t, teaseAt, centerText(tease, 850, 76, "color:#fbbf24"), { y: 890, from: 1.4, dur: 0.16 });
   return h;
-});
+}
+// 1. Cold open (bars 0-1): the Kareem round, then a tease. Then the title (bars 2-3): the mode on bar 2,
+// the rules on bar 3, two tiles on beat 1 and two on beat 3.
+bars(0, 2, (t, bn) =>
+  coldRound(
+    t,
+    0,
+    "Kareem Abdul-Jabbar",
+    "$7",
+    "$56",
+    "lost",
+    "They spend $56 on Kareem.",
+    "You have $100 for thirteen.",
+    bn(1) + P,
+  ),
+);
 bars(2, 4, (t, bn, b3) => {
   // Bar 2 the label, its beat 3 the name, bar 3 the tiles (two on beat 1, two on beat 3).
   const h = modeTitleCard(

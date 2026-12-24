@@ -1,16 +1,30 @@
 {
   "rounds": {
-    "0": { "line": "Zion for $3. Every bid from here must be lower." },
-    "2": { "key": true, "line": "$1 on Kobe. They bid $2." },
-    "3": { "line": "Down to $0 bids." },
-    "9": { "key": true, "line": "LeBron James. For $0. They passed." }
+    "0": {
+      "line": "Zion for $3. Every bid from here must be lower."
+    },
+    "2": {
+      "key": true,
+      "line": "$1 on Kobe. They bid $2."
+    },
+    "3": {
+      "line": "Down to $0 bids."
+    },
+    "9": {
+      "key": true,
+      "line": "LeBron James. For $0. They passed."
+    }
   },
   "lineup": {
     "header": "Underdogs by four",
     "line": "Everyone plays Downhill this week. First game each day is ranked."
   },
-  "series": { "lead": "Down 2–3. Now 3–3." },
-  "win": { "line": "Four points of power down. Won anyway." },
+  "series": {
+    "lead": "Down 2–3. Now 3–3."
+  },
+  "win": {
+    "line": "Four points of power down. Won anyway."
+  },
   "recap": {
     "title": "All downhill",
     "tiles": [
@@ -23,5 +37,10 @@
     "hook": "This week: Downhill",
     "line": "Every bid lower than your last.",
     "winLine": "LeBron for $0. Series won."
+  },
+  "cold": {
+    "round": 9,
+    "line": "LeBron James. For $0.",
+    "tease": "Every bid lower than your last."
   }
 }

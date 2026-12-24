@@ -1,13 +1,32 @@
 {
   "rounds": {
-    "0": { "key": true, "line": "They grab LeBron at $15. The price never moved." },
-    "2": { "key": true, "line": "Shaq, at $8. You grab first." },
-    "4": { "key": true, "line": "Kareem at $8." },
-    "5": { "key": true, "line": "Durant falls all the way to $0." }
+    "0": {
+      "key": true,
+      "line": "They grab LeBron at $15. The price never moved."
+    },
+    "2": {
+      "key": true,
+      "line": "Shaq, at $8. You grab first."
+    },
+    "4": {
+      "key": true,
+      "line": "Kareem at $8."
+    },
+    "5": {
+      "key": true,
+      "line": "Durant falls all the way to $0."
+    }
   },
-  "lineup": { "header": "Underdogs", "line": "Shaq, Kareem, Durant, Reggie, Billups. Every dollar spent." },
-  "series": { "lead": "Down 2–3. Now 3–3." },
-  "win": { "line": "Durant, for nothing. A ring anyway." },
+  "lineup": {
+    "header": "Underdogs",
+    "line": "Shaq, Kareem, Durant, Reggie, Billups. Every dollar spent."
+  },
+  "series": {
+    "lead": "Down 2–3. Now 3–3."
+  },
+  "win": {
+    "line": "Durant, for nothing. A ring anyway."
+  },
   "recap": {
     "title": "Waited for it",
     "tiles": [
@@ -20,5 +39,10 @@
     "hook": "The price is falling",
     "line": "First to grab him gets him.",
     "winLine": "Durant for $0. Series won."
+  },
+  "cold": {
+    "round": 5,
+    "line": "Durant falls all the way to $0.",
+    "tease": "Wait too long and he's gone."
   }
 }

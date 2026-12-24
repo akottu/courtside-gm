@@ -193,19 +193,41 @@ const bars = (n0, n1, draw) =>
       ),
   });
 
-// 1. Logo, from the start to the title.
+const wordmark = () =>
+  `<div class="abs barlow" style="right:60px;top:1000px;font-size:40px;opacity:.85">Courtside <span class="amber">GM</span></div>`;
+// 1. A cold open, from the first frame to the title (V.cold): the game's best round (the card at once, the bids
+// on beat 2), its line on beat 3, and on bar 2 a tease of what's coming. The logo is only a wordmark here.
+const COLD = firstDrop - TITLE;
 scenes.push({
   t0: 0,
-  t1: barAt(firstDrop - TITLE),
+  t1: barAt(COLD),
   n0: 0,
   draw: (t) => {
-    const a = Math.max(0, firstDrop - TITLE - 3);
-    const iconS = popAt(t, barAt(a), 0.35);
-    let h = "";
-    if (iconS !== null)
-      h += `<div class="abs" style="left:830px;top:180px;width:260px;height:260px;transform:scale(${0.5 + 0.5 * iconS});opacity:${clamp(iconS)}"><img src="../../shared/assets/icon.svg" style="width:260px;height:260px;border-radius:56px;box-shadow:0 30px 120px rgba(245,158,11,.4)"></div>`;
-    h += pop(t, barAt(a), centerText(`Courtside <span class="amber">GM</span>`, 500, 200), { y: 600 });
-    h += slide(t, barAt(a + 1), centerText("Draft legends. Bid blind. Win the series.", 730, 46, sub), 0, 30);
+    const bn = (k) => barAt(k),
+      b3 = (k) => on3(k);
+    const r = ROUNDS[V.cold.round];
+    let h = wordmark();
+    h += card(t, r, 0.02, 0.18);
+    h += extrasFor(t, r, 0.02);
+    const tb = bn(0) + P;
+    h += sideBids(t, tb, money(r.you), money(r.them), r.kind, LX + CW / 2, RX + CW / 2, 340, 84);
+    if ((r.show ?? V.show) === "second" && r.pays !== undefined && r.kind !== "tie")
+      h += pop(
+        t,
+        b3(0),
+        chip(`Pays $${r.pays}`, (r.kind === "lost" ? RX : LX) + CW / 2 - 110, 478, 40, "#34d399", "#06130d"),
+        {
+          x: 960,
+          y: 500,
+        },
+      );
+    const [lab, col] = r.stamp ?? STAMP[r.kind];
+    h += stamp(t, tb, lab, col, 1540, 110, 90, 7);
+    h += hit(t, b3(0), 0.6);
+    const line = V.cold.line ?? r.line;
+    h += pop(t, b3(0), centerText(line, 600, line.length > 30 ? 86 : 110), { y: 660, from: 1.4, dur: 0.16 });
+    if (V.cold.tease && COLD >= 3)
+      h += pop(t, bn(COLD - 1), centerText(V.cold.tease, 800, 80, "color:#fbbf24"), { y: 840, from: 1.4, dur: 0.16 });
     return h;
   },
 });

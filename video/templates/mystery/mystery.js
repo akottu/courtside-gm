@@ -134,15 +134,25 @@ const scenes = [];
 const scene = (t0, t1, draw) => scenes.push({ t0, t1, draw });
 const bAt = (t0) => (n) => t0 + n * P;
 
-// 1. Logo, then the title (intro: dark, low).
+const wordmark = () =>
+  `<div class="abs barlow" style="right:60px;top:1000px;font-size:40px;opacity:.85">Courtside <span class="amber">GM</span></div>`;
+// 1. A cold open (the last round, a hidden player revealed), then the title (intro: dark, low).
 scene(INTRO, EERIE, (t) => {
   const b = bAt(INTRO);
   let h = "";
   if (t < b(8)) {
-    const s = popAt(t, b(1), 0.35);
-    if (s !== null)
-      h += `<div class="abs" style="left:830px;top:200px;width:260px;height:260px;transform:scale(${0.5 + 0.5 * s});opacity:${clamp(s)}"><img src="../../shared/assets/icon.svg" style="width:260px;height:260px;border-radius:56px;box-shadow:0 30px 120px rgba(245,158,11,.4)"></div>`;
-    h += pop(t, b(3), centerText(`Courtside <span class="amber">GM</span>`, 520, 200), { y: 620 });
+    // Cold open: the last round, $2 and no hints, a hidden card; the bids, then it flips: Bill Russell.
+    h += wordmark();
+    h += whip(t, 0.02, flipCard(t, b(5), "Bill Russell", {}, ...CARD), 1400, 0.18);
+    if (t < b(3)) h += pop(t, 0.3, centerText("Your last $2. No hints.", 520, 96), { y: 560, from: 1.4, dur: 0.14 });
+    if (t >= b(3)) h += bidLine(t, b(3), "$2", "$1", "won");
+    h += stamp(t, b(3), "Won", "#fbbf24", 1540, 110, 90, -7);
+    h += hit(t, b(5), 0.8);
+    h += pop(t, b(5) + 0.2, centerText(`It's <span class="amber">Bill Russell</span>.`, 620, 130), {
+      y: 680,
+      from: 1.4,
+      dur: 0.16,
+    });
     return h;
   }
   h += slide(t, b(8), centerText("Game mode 02", 140, 48, "letter-spacing:.32em;color:#fbbf24"), 0, -20);
