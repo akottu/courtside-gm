@@ -172,27 +172,19 @@ bars(0, SEC.verse, (t, bn) => {
 });
 // 2. Title (4 bars from the verse): the mode, the rule, two tiles a bar.
 bars(SEC.verse, SEC.verse + 4, (t, bn) => {
-  let h = slide(t, bn(0), centerText("Game mode · Snake Draft", 150, 48, "letter-spacing:.32em;color:#fbbf24"), 0, -20);
-  h += pop(t, bn(1), centerText("No money.<br>Just picks.", 230, 230), { y: 450 });
-  const tiles = [
-    ["The board", "12 players", "#fafafa"],
-    ["Each side", "5 picks", "#fbbf24"],
-    ["The order", "1-2-2-2-2-1", "#fafafa"],
-    ["Left over", "2 sit out", "#a3a3a3"],
-  ];
-  const TW = 380,
-    GAP = 30,
-    X0 = (1920 - (4 * TW + 3 * GAP)) / 2;
-  tiles.forEach(([k, v, col], i) => {
-    const tb = bn(2 + (i >> 1)) + (i & 1) * 2 * P;
-    const x = X0 + i * (TW + GAP);
-    h += pop(
-      t,
-      tb,
-      `<div class="tile abs" style="left:${x}px;top:760px;width:${TW}px;height:170px;text-align:center;padding:24px 20px"><div class="h barlow">${k}</div><div class="n barlow" style="font-size:64px;margin-top:14px;white-space:nowrap;color:${col}">${v}</div></div>`,
-      { x: x + TW / 2, y: 845 },
-    );
-  });
+  // The label, the name a bar later, then two tiles a bar (beat 1 and beat 3).
+  const h = modeTitleCard(
+    t,
+    6,
+    "Snake Draft",
+    [
+      ["Budget", "None", "#fbbf24"],
+      ["Board", "12 players"],
+      ["Each side", "5 picks"],
+      ["Pool", "NBA 75"],
+    ],
+    { label: bn(0), name: bn(1), tiles: (i) => bn(2 + (i >> 1)) + (i & 1) * 2 * P },
+  );
   const swell = 1 + 0.05 * easeOut((t - bn(3)) / BAR) * (t > bn(3) ? 1 : 0);
   return `<div class="abs" style="inset:0;transform:scale(${swell})">${h}</div>`;
 });
