@@ -1,0 +1,356 @@
+{
+ "score": 14,
+ "themBurned": 31,
+ "youBurned": 4,
+ "seed": "trailer-sunk-cost-nba-75-11",
+ "pickiness": 3,
+ "rounds": [
+  {
+   "name": "LeBron James",
+   "rating": 99,
+   "pos": [
+    "PF",
+    "SF"
+   ],
+   "team": "Heat",
+   "season": 2013,
+   "userBid": 15,
+   "cpuBid": 11,
+   "userPassed": false,
+   "cpuPassed": false,
+   "winner": "user",
+   "tie": false,
+   "paid": 15,
+   "before": {
+    "you": 50,
+    "them": 50
+   },
+   "after": {
+    "you": 35,
+    "them": 39
+   }
+  },
+  {
+   "name": "Carmelo Anthony",
+   "rating": 89,
+   "pos": [
+    "PF",
+    "SF"
+   ],
+   "team": "Knicks",
+   "season": 2014,
+   "userBid": 0,
+   "cpuBid": 0,
+   "userPassed": true,
+   "cpuPassed": true,
+   "winner": null,
+   "tie": true,
+   "paid": 0,
+   "before": {
+    "you": 35,
+    "them": 39
+   },
+   "after": {
+    "you": 35,
+    "them": 39
+   }
+  },
+  {
+   "name": "Hakeem Olajuwon",
+   "rating": 99,
+   "pos": [
+    "C"
+   ],
+   "team": "Rockets",
+   "season": 1994,
+   "userBid": 13,
+   "cpuBid": 9,
+   "userPassed": false,
+   "cpuPassed": false,
+   "winner": "user",
+   "tie": false,
+   "paid": 13,
+   "before": {
+    "you": 35,
+    "them": 39
+   },
+   "after": {
+    "you": 22,
+    "them": 30
+   }
+  },
+  {
+   "name": "Shaquille O'Neal",
+   "rating": 97,
+   "pos": [
+    "C"
+   ],
+   "team": "Lakers",
+   "season": 2002,
+   "userBid": 11,
+   "cpuBid": 9,
+   "userPassed": false,
+   "cpuPassed": false,
+   "winner": "user",
+   "tie": false,
+   "paid": 11,
+   "before": {
+    "you": 22,
+    "them": 30
+   },
+   "after": {
+    "you": 11,
+    "them": 21
+   }
+  },
+  {
+   "name": "George Gervin",
+   "rating": 92,
+   "pos": [
+    "SG",
+    "SF"
+   ],
+   "team": "Spurs",
+   "season": 1978,
+   "userBid": 4,
+   "cpuBid": 12,
+   "userPassed": false,
+   "cpuPassed": false,
+   "winner": "cpu",
+   "tie": false,
+   "paid": 12,
+   "before": {
+    "you": 11,
+    "them": 21
+   },
+   "after": {
+    "you": 7,
+    "them": 9
+   }
+  },
+  {
+   "name": "John Havlicek",
+   "rating": 94,
+   "pos": [
+    "SF",
+    "SG"
+   ],
+   "team": "Celtics",
+   "season": 1974,
+   "userBid": 5,
+   "cpuBid": 2,
+   "userPassed": false,
+   "cpuPassed": false,
+   "winner": "user",
+   "tie": false,
+   "paid": 5,
+   "before": {
+    "you": 7,
+    "them": 9
+   },
+   "after": {
+    "you": 2,
+    "them": 7
+   }
+  },
+  {
+   "name": "Dennis Rodman",
+   "rating": 89,
+   "pos": [
+    "SF",
+    "PF"
+   ],
+   "team": "Pistons",
+   "season": 1990,
+   "userBid": 2,
+   "cpuBid": 0,
+   "userPassed": false,
+   "cpuPassed": true,
+   "winner": "user",
+   "tie": false,
+   "paid": 2,
+   "before": {
+    "you": 2,
+    "them": 7
+   },
+   "after": {
+    "you": 0,
+    "them": 7
+   }
+  }
+ ],
+ "s": {
+  "games": [
+   {
+    "game": 1,
+    "userScore": 138,
+    "cpuScore": 133,
+    "userWin": true,
+    "userHomeCourt": true
+   },
+   {
+    "game": 2,
+    "userScore": 138,
+    "cpuScore": 136,
+    "userWin": true,
+    "userHomeCourt": true
+   },
+   {
+    "game": 3,
+    "userScore": 128,
+    "cpuScore": 141,
+    "userWin": false,
+    "userHomeCourt": false
+   },
+   {
+    "game": 4,
+    "userScore": 139,
+    "cpuScore": 141,
+    "userWin": false,
+    "userHomeCourt": false
+   },
+   {
+    "game": 5,
+    "userScore": 148,
+    "cpuScore": 142,
+    "userWin": true,
+    "userHomeCourt": true
+   },
+   {
+    "game": 6,
+    "userScore": 141,
+    "cpuScore": 138,
+    "userWin": true,
+    "userHomeCourt": false
+   }
+  ],
+  "userWins": 4,
+  "cpuWins": 2,
+  "winner": "user"
+ },
+ "us": 94.4,
+ "cs": 92.6,
+ "user": [
+  {
+   "name": "John Havlicek",
+   "rating": 94,
+   "pos": [
+    "SF",
+    "SG"
+   ],
+   "team": "Celtics",
+   "season": 1974,
+   "paid": 5,
+   "auto": false
+  },
+  {
+   "name": "Dennis Rodman",
+   "rating": 89,
+   "pos": [
+    "SF",
+    "PF"
+   ],
+   "team": "Pistons",
+   "season": 1990,
+   "paid": 2,
+   "auto": false
+  },
+  {
+   "name": "LeBron James",
+   "rating": 99,
+   "pos": [
+    "PF",
+    "SF"
+   ],
+   "team": "Heat",
+   "season": 2013,
+   "paid": 15,
+   "auto": false
+  },
+  {
+   "name": "Shaquille O'Neal",
+   "rating": 97,
+   "pos": [
+    "C"
+   ],
+   "team": "Lakers",
+   "season": 2002,
+   "paid": 11,
+   "auto": false
+  },
+  {
+   "name": "Hakeem Olajuwon",
+   "rating": 99,
+   "pos": [
+    "C"
+   ],
+   "team": "Rockets",
+   "season": 1994,
+   "paid": 13,
+   "auto": false
+  }
+ ],
+ "cpu": [
+  {
+   "name": "Earl Monroe",
+   "rating": 87,
+   "pos": [
+    "SG",
+    "PG"
+   ],
+   "team": "Knicks",
+   "season": 1977,
+   "paid": 0,
+   "auto": true
+  },
+  {
+   "name": "Dwyane Wade",
+   "rating": 96,
+   "pos": [
+    "SG",
+    "PG"
+   ],
+   "team": "Heat",
+   "season": 2006,
+   "paid": 0,
+   "auto": true
+  },
+  {
+   "name": "George Gervin",
+   "rating": 92,
+   "pos": [
+    "SG",
+    "SF"
+   ],
+   "team": "Spurs",
+   "season": 1978,
+   "paid": 12,
+   "auto": false
+  },
+  {
+   "name": "Carmelo Anthony",
+   "rating": 89,
+   "pos": [
+    "PF",
+    "SF"
+   ],
+   "team": "Knicks",
+   "season": 2014,
+   "paid": 0,
+   "auto": true
+  },
+  {
+   "name": "Karl Malone",
+   "rating": 95,
+   "pos": [
+    "PF",
+    "C"
+   ],
+   "team": "Jazz",
+   "season": 1997,
+   "paid": 0,
+   "auto": true
+  }
+ ],
+ "_note": "A Sunk Cost game played on the engine (NBA 75 pool, All-Star CPU, $50 each, every bid spent), seed trailer-sunk-cost-nba-75-11: made by video/tools/play_sunk_cost.ts."
+}
