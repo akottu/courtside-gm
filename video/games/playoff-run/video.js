@@ -252,7 +252,7 @@ window.V = {
   ],
   no: 18,
   name: "Playoff Run",
-  song: "winning",
+  song: "go",
   tiles: [
     ["GMs", "16"],
     ["One board", "80 players"],

@@ -126,7 +126,7 @@ function sides(t, you, them, youPulse = {}, themPulse = {}, yb = 25, tb = 25, dr
   return h;
 }
 // The bids: yours over your court, theirs over theirs; the winner's lights up.
-const bidLine = (t, tb, you, them, kind) => sideBids(t, tb, you, them, kind, LX + CW / 2, RX + CW / 2, 345, 84);
+const bidLine = (t, tb, you, them, kind) => sideBids(t, tb, you, them, kind, LX + CW / 2, RX + CW / 2, 340, 84);
 const CARD = [460, 70, 1000];
 
 // ── Scenes ─────────────────────────────────────────────────────────
@@ -483,7 +483,7 @@ scene(FINAL, END, (t) => {
       h += pop(
         t,
         b(19 + i),
-        `<div class="tile abs" style="left:${x}px;top:520px;width:400px;text-align:center"><div class="h barlow">${k}</div><div class="n barlow ${a ? "amber" : ""}">${v}</div><div class="d">${d}</div></div>`,
+        `<div class="tile abs" style="left:${x}px;top:520px;height:230px;display:flex;flex-direction:column;justify-content:center;width:400px;text-align:center"><div class="h barlow">${k}</div><div class="n barlow ${a ? "amber" : ""}">${v}</div><div class="d">${d}</div></div>`,
         { x: x + 200, y: 640 },
       );
     });

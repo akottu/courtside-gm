@@ -3,7 +3,7 @@ window.V = {
   cold: { step: 12, line: "LeBron, listed at $52. Claimed for $17.", tease: "Build it all month. Hit 100." },
   no: 14,
   name: "Franchise of the Month",
-  song: "built-to-last",
+  song: "believe",
   tiles: [
     ["One board", "Everyone"],
     ["Prices", "Drop"],

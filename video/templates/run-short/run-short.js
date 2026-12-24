@@ -91,9 +91,9 @@ const HOOK = BAR < 2 ? 2 : 1;
 const ENDCARD = Math.max(2, Math.ceil(5.5 / BAR));
 let WIN = Math.max(1, Math.ceil(3.5 / BAR));
 const STAGES = (V.short?.stages ?? V.stages.map((_, i) => i)).map((i) => ({ ...V.stages[i], idx: i }));
-const SB = BAR < 2 ? 3 : 2; // bars a stage
+const SB0 = BAR < 2 ? 3 : 2; // bars a stage, at least
 const CLIMAX = (() => {
-  const need = HOOK + SB * (STAGES.length - 1) + (SB - 1);
+  const need = HOOK + SB0 * (STAGES.length - 1) + (SB0 - 1);
   const ok = SECS.filter((s) => s.level === "loud" && s.bar + 1 + WIN + ENDCARD <= NB && s.bar >= need);
   const c = ok.length ? ok[ok.length - 1].bar : 0;
   return c >= need ? c : NB - ENDCARD - WIN - 1;
@@ -102,6 +102,8 @@ WIN = Math.max(WIN, Math.min(3, NB - CLIMAX - 1 - ENDCARD - 1));
 const WIN_AT = CLIMAX + 1;
 const END_AT = WIN_AT + WIN;
 // Stages back from the climax: the last stage's result bar is the climax.
+// The stages share every bar from the hook to the climax, so the run starts right after the hook.
+const SB = Math.max(SB0, Math.floor((CLIMAX + 1 - HOOK) / STAGES.length));
 const RUN_AT = CLIMAX + 1 - SB * STAGES.length;
 const FIRST = Math.max(HOOK, RUN_AT);
 console.log(`short bars ${NB}: run ${FIRST}-${CLIMAX + 1}, climax ${CLIMAX}, end ${END_AT}`);
@@ -125,10 +127,10 @@ const FT = 19,
   BOT = 1853;
 const LIFT = 70; // clear of YouTube's caption
 const SPOT = Object.fromEntries(Object.entries(SLOT_XY).map(([k, [x, y]]) => [k, [x / 10, (y * 47) / 480 + 0.1]]));
-// Squeezed toward the baselines (0.68), so the middle of the court is free for the round's name and result.
+// Squeezed toward the baselines (0.78: as far as the cards go without touching), so the middle of the court is free for the round's name and result.
 const spotXY = (pos, top = true) => [
   CX0 + SPOT[pos][0] * FT,
-  top ? TOP + 10 + SPOT[pos][1] * FT * 0.68 : BOT - SPOT[pos][1] * FT * 0.68 - LIFT,
+  top ? TOP + 10 + SPOT[pos][1] * FT * 0.78 : BOT - SPOT[pos][1] * FT * 0.78 - LIFT,
 ];
 function team(slots, top = true, pulses = {}, k = NS === 3 ? 2 : 1.75) {
   return Object.keys(SPOT)
@@ -147,6 +149,15 @@ function path(t, upTo, litAt = -1) {
   const W0 = Math.min(940, n * 150),
     x0 = (W - W0) / 2,
     step = W0 / n;
+  // One size for every label, small enough that the longest fits beside its neighbours (Barlow caps: ~0.47em a letter).
+  const named = (V.pathLabels ?? []).map((l, i) => [l, i]).filter(([l]) => l);
+  const labelPx = Math.min(
+    24,
+    ...named.map(([l, i], k) => {
+      const gap = Math.min(named[k + 1] ? named[k + 1][1] - i : 99, k ? i - named[k - 1][1] : 99);
+      return Math.floor((gap * step - 16) / (0.47 * l.length));
+    }),
+  );
   let h = "";
   for (let i = 0; i < n; i++) {
     const s = V.stages[i];
@@ -155,7 +166,7 @@ function path(t, upTo, litAt = -1) {
     const pu = i === upTo && litAt >= 0 ? pulseAt(t, litAt) : 0;
     h += `<div class="abs" style="left:${x0 + i * step + step * 0.1}px;top:70px;width:${step * 0.8}px;height:14px;border-radius:7px;background:${col};box-shadow:0 0 ${done ? 10 + 30 * pu : 0}px ${col}"></div>`;
     if (V.pathLabels)
-      h += `<div class="abs barlow" style="left:${x0 + i * step}px;width:${step}px;top:96px;text-align:center;font-size:24px;color:${done || i === upTo ? "#d4d4d4" : "#525252"}">${V.pathLabels[i] ?? ""}</div>`;
+      h += `<div class="abs barlow" style="left:${x0 + i * step + step / 2 - 100}px;width:200px;top:96px;text-align:center;white-space:nowrap;font-size:${labelPx}px;color:${done || i === upTo ? "#d4d4d4" : "#525252"}">${V.pathLabels[i] ?? ""}</div>`;
   }
   return h;
 }

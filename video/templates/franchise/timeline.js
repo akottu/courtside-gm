@@ -236,8 +236,29 @@ function drawStep(t, i, bn, b3, len, last) {
   const gl = glowAt(t);
   const team = landed ? after : before;
   let h = calendar(t, s.day, bn(0));
-  h += court(Object.fromEntries(SEATS.slice(0, 5).map((k) => [k, team[k]])), 70, 170, 600, { glow: gl, pulses: pul });
-  h += benchGrid(Object.fromEntries(BENCH.map((k) => [k, team[k]])), 700, 190, 470, { cols: 4, pulses: pul });
+  // The court, big, on the left; the bench in two columns beside it, each spot the size of a court card
+  // (112x129 at the court's scale); the head coach under the court.
+  const CW = 700,
+    K = CW / 500,
+    CS = 112 * K,
+    TALL = 129 / 112,
+    GAP = 14;
+  h += court(Object.fromEntries(SEATS.slice(0, 5).map((k) => [k, team[k]])), 50, 140, CW, { glow: gl, pulses: pul });
+  BENCH.forEach((k, j) => {
+    h += benchChip(
+      k,
+      team[k],
+      790 + (j % 2) * (CS + GAP),
+      140 + Math.floor(j / 2) * (CS * TALL + GAP),
+      CS,
+      pul[k] ?? 0,
+      TALL,
+    );
+  });
+  const coachOf = (n) => STEPS.slice(0, n).reduce((c, x) => x.coach ?? c, null);
+  const coach = coachOf(landed ? i + 1 : i);
+  const coachPulse = landed && s.coach ? pulseAt(t, L) : 0;
+  h += coachChip(coach, 50 + (CW - CS) / 2, 140 + 480 * K + 24, CS, coachPulse, TALL);
   // The card, at its listed price, then the price falls to what was paid.
   if (s.name) h += whip(t, bn(0), playerCard(s.name, 1215, 170, 640, { by: false }), 900, 0.2);
   else
@@ -319,7 +340,7 @@ bars(RC, OUT, (t, bn, b3) => {
     h += pop(
       t,
       tb,
-      `<div class="tile abs" style="left:${x}px;top:520px;width:${TW}px;text-align:center"><div class="h barlow">${k}</div><div class="n barlow ${a ? "amber" : ""}" style="${String(v).length > 7 ? "font-size:64px" : ""}">${v}</div><div class="d">${d}</div></div>`,
+      `<div class="tile abs" style="left:${x}px;top:520px;height:230px;display:flex;flex-direction:column;justify-content:center;width:${TW}px;text-align:center"><div class="h barlow">${k}</div><div class="n barlow ${a ? "amber" : ""}" style="${String(v).length > 7 ? "font-size:64px" : ""}">${v}</div><div class="d">${d}</div></div>`,
       { x: x + TW / 2, y: 640 },
     );
   });

@@ -506,7 +506,7 @@ bars(48, 55, (t, bn, b3) => {
     h += pop(
       t,
       bn(1 + i),
-      `<div class="tile abs" style="left:${x}px;top:520px;width:${TW}px;text-align:center"><div class="h barlow">${k}</div><div class="n barlow" style="color:${col}">${v}</div><div class="d">${d}</div></div>`,
+      `<div class="tile abs" style="left:${x}px;top:520px;height:230px;display:flex;flex-direction:column;justify-content:center;width:${TW}px;text-align:center"><div class="h barlow">${k}</div><div class="n barlow" style="color:${col}">${v}</div><div class="d">${d}</div></div>`,
       { x: x + TW / 2, y: 640 },
     );
   });

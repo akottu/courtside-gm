@@ -244,10 +244,11 @@ function bidRow(
     ${bid === null ? "" : `<span style="font-size:34px;color:#737373;letter-spacing:.14em;margin-right:18px">Bid</span><span style="width:210px;text-align:center;font-size:104px">${bidNum(t, tb, bid, who, kind)}</span>`}
   </div>`;
 }
-// The trailer's version: each side's bid over its own court (you on the left, them on the right).
+// The trailer's version: each side's bid over its own court (you on the left, them on the right), the label and
+// the amount on one line.
 function sideBids(t, tb, you, them, kind, lx, rx, y, size = 96) {
   const one = (x, label, v, side) =>
-    `<div class="abs barlow" style="left:${x - 200}px;top:${y}px;width:400px;text-align:center;line-height:1"><div style="font-size:${size * 0.42}px;color:#a3a3a3;letter-spacing:.14em">${label}</div><div style="font-size:${size}px;margin-top:6px">${bidNum(t, tb, v, side, kind)}</div></div>`;
+    `<div class="abs barlow" style="left:${x - 260}px;top:${y + size * 0.75}px;width:520px;height:${size * 0.86}px;display:flex;align-items:center;justify-content:center;gap:${size * 0.22}px;line-height:1;white-space:nowrap"><span style="font-size:${size * 0.42}px;color:#a3a3a3;letter-spacing:.14em;padding-top:${size * 0.06}px">${label}</span><span style="font-size:${size * 0.86}px;min-width:${size * 1.4}px;text-align:center">${bidNum(t, tb, v, side, kind)}</span></div>`;
   return one(lx, "You bid", you, "you") + one(rx, "They bid", them, "them");
 }
 
@@ -286,7 +287,7 @@ function courtSvg(glow) {
 function token(pos, entry, pulse = 0, side = "you") {
   const [cx, cy] = SLOT_XY[pos];
   if (!entry)
-    return `<div class="tok empty" style="left:${cx - 48}px;top:${cy - 52}px"><div class="tempty">${pos}</div></div>`;
+    return `<div class="tok empty" style="left:${cx - 56}px;top:${cy - 64}px"><div class="tempty">${pos}</div></div>`;
   const { name, bid, adj } = entry;
   const p = PL[name];
   const [first, ...rest] = p.name.split(" ");
@@ -326,9 +327,10 @@ function bidPad(n, x, y, w, kick = 0) {
 // ── Full GM's bench ───────────────────────────────────────────────
 const BENCH = ["6th", "7th", "8th", "9th", "10th", "11th", "12th", "13th"];
 // One bench spot: its label, jersey, last name, rating and price; dashed and empty until he lands.
-function benchChip(label, entry, x, y, size = 100, pulse = 0) {
+// tall: height over width (1.12; 129/112 matches a court card).
+function benchChip(label, entry, x, y, size = 100, pulse = 0, tall = 1.12) {
   const r = size * 0.14,
-    h = size * 1.12;
+    h = size * tall;
   if (!entry)
     return `<div class="abs" style="left:${x}px;top:${y}px;width:${size}px;height:${h}px;box-sizing:border-box;border-radius:${r}px;border:3px dashed #3f3f3f;background:rgba(255,255,255,.03);display:flex;align-items:center;justify-content:center"><span class="barlow" style="font-size:${size * 0.24}px;color:#525252">${label}</span></div>`;
   const p = PL[entry.name];
@@ -340,6 +342,18 @@ function benchChip(label, entry, x, y, size = 100, pulse = 0) {
     <div style="display:flex;justify-content:center;margin-top:${size * 0.22}px">${jersey(entry.name, size * 0.4)}</div>
     <div style="font-family:Geist;font-weight:700;font-size:${size * 0.13}px;line-height:1.15;color:#e5e5e5;white-space:nowrap;margin-top:${size * 0.03}px">${last}</div>
     <div style="line-height:1">${ratingNum(p, size * 0.17)}</div></div>`;
+}
+// The head coach's spot, the same size as a bench chip: dashed "HC" until he's hired, then his name.
+function coachChip(name, x, y, size = 100, pulse = 0, tall = 1.12) {
+  const r = size * 0.14,
+    h = size * tall;
+  if (!name)
+    return `<div class="abs" style="left:${x}px;top:${y}px;width:${size}px;height:${h}px;box-sizing:border-box;border-radius:${r}px;border:3px dashed #3f3f3f;background:rgba(255,255,255,.03);display:flex;align-items:center;justify-content:center"><span class="barlow" style="font-size:${size * 0.24}px;color:#525252">HC</span></div>`;
+  const [first, ...rest] = name.split(" ");
+  return `<div class="abs" style="left:${x}px;top:${y}px;width:${size}px;height:${h}px;box-sizing:border-box;border-radius:${r}px;background:#111;border:3px solid #fbbf2488;box-shadow:0 0 ${8 + 28 * pulse}px -2px #fbbf24aa;transform:scale(${1 + 0.15 * pulse});text-align:center;overflow:hidden">
+    <span class="barlow" style="position:absolute;left:${size * 0.07}px;top:${size * 0.05}px;font-size:${size * 0.15}px;color:#a3a3a3">HC</span>
+    <div style="font-size:${size * 0.3}px;line-height:1;margin-top:${size * 0.24}px">📋</div>
+    <div style="font-family:Geist;font-weight:700;font-size:${size * 0.13}px;line-height:1.15;color:#e5e5e5;margin-top:${size * 0.06}px">${first}<br>${rest.join(" ")}</div></div>`;
 }
 // The bench as a grid: slots { "6th": {name,bid} | null, ... }, cols across, w wide.
 function benchGrid(slots, x, y, w, { cols = 4, pulses = {}, gap = 0.14 } = {}) {
@@ -361,6 +375,14 @@ function benchGrid(slots, x, y, w, { cols = 4, pulses = {}, gap = 0.14 } = {}) {
 // "Game mode 03" on top, the mode's name huge, four tiles of its numbers, as in the Mystery trailer. at.label,
 // at.name and at.tiles(i) say when each piece comes in. tiles: [label, value, colour?]. Needs the page's pop,
 // slide and centerText.
+// A tile value's size: 64px, smaller when a long value would spill past the tile's 340px of room
+// (Barlow Condensed is about half an em a character; the arrow a full one).
+function tileSize(v) {
+  const s = String(v);
+  const ems = [...s].reduce((w, c) => w + (c === "→" ? 1 : c === " " ? 0.25 : 0.5), 0);
+  return Math.min(64, Math.floor(330 / ems));
+}
+
 function modeTitleCard(t, no, name, tiles, at) {
   let h = slide(
     t,
@@ -383,7 +405,7 @@ function modeTitleCard(t, no, name, tiles, at) {
     h += pop(
       t,
       at.tiles(i),
-      `<div class="tile abs" style="left:${x}px;top:760px;width:${TW}px;height:170px;text-align:center;padding:24px 20px"><div class="h barlow">${k}</div><div class="n barlow" style="font-size:64px;margin-top:14px;white-space:nowrap;color:${col ?? "#fafafa"}">${v}</div></div>`,
+      `<div class="tile abs" style="left:${x}px;top:760px;width:${TW}px;height:170px;text-align:center;padding:24px 20px"><div class="h barlow">${k}</div><div class="n barlow" style="font-size:${tileSize(v)}px;margin-top:${14 + (64 - tileSize(v)) / 2}px;white-space:nowrap;color:${col ?? "#fafafa"}">${v}</div></div>`,
       { x: x + TW / 2, y: 845 },
     );
   });

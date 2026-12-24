@@ -133,15 +133,18 @@ bars(0, FIRST, (t, bn, b3) => {
   return h;
 });
 const SEATS = ["PG", "SG", "SF", "PF", "C", ...BENCH];
-function roster13(names, pulses, y0) {
-  // Thirteen chips: the five starters, then the bench, in rows of five, four and four.
-  const rows = [SEATS.slice(0, 5), SEATS.slice(5, 9), SEATS.slice(9)];
+function roster13(names, pulses, y0, coach = null, coachPulse = 0) {
+  // Thirteen chips and the head coach: the five starters, then the bench, in rows of five, four and four plus the coach.
+  const rows = [SEATS.slice(0, 5), SEATS.slice(5, 9), [...SEATS.slice(9), "HC"]];
   let h = "";
   rows.forEach((row, r) => {
     const size = 168,
       gap = 22,
       x0 = (W - row.length * size - (row.length - 1) * gap) / 2;
     row.forEach((k, j) => {
+      const x = x0 + j * (size + gap),
+        y = y0 + r * (size * 1.12 + gap);
+      if (k === "HC") return (h += coachChip(coach, x, y, size, coachPulse));
       const i = SEATS.indexOf(k);
       const n = names[i];
       h += benchChip(
@@ -193,7 +196,8 @@ STAGES.forEach((s, n) => {
       760,
       century ? 170 : 140,
     );
-    h += roster13(names, pul, 1020);
+    const coach = V.steps.slice(0, landed ? s.idx + 1 : s.idx).reduce((c, x) => x.coach ?? c, null);
+    h += roster13(names, pul, 1020, coach, landed && V.steps[s.idx].coach ? pulseAt(t, L) : 0);
     if (last && century) h += hit(t, L) + stamp(t, L + P, "Triple Digits", "#fb923c", W / 2, 960, 90, -5);
     return h;
   });

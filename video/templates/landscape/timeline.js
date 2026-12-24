@@ -545,7 +545,7 @@ scene(OUT, OUT + 5.2, (t) => {
     h += pop(
       t,
       OUT + (8 + i * 4) * P,
-      `<div class="tile abs" style="left:${x}px;top:520px;width:400px;text-align:center"><div class="h barlow">${k}</div><div class="n barlow ${a ? "amber" : ""}">${v}</div><div class="d">${d}</div></div>`,
+      `<div class="tile abs" style="left:${x}px;top:520px;height:230px;display:flex;flex-direction:column;justify-content:center;width:400px;text-align:center"><div class="h barlow">${k}</div><div class="n barlow ${a ? "amber" : ""}">${v}</div><div class="d">${d}</div></div>`,
       { x: x + 200, y: 640 },
     );
   });

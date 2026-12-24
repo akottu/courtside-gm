@@ -1730,7 +1730,7 @@ window.V = {
   ],
   no: 8,
   name: "Gauntlet",
-  song: "winning",
+  song: "go",
   tiles: [
     ["Every round", "New draft"],
     ["CPU", "Tougher"],

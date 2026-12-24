@@ -1,0 +1,160 @@
+{
+  "name": "dreaming-on",
+  "source": "new-dreaming-on.mp3",
+  "bpm": 150.0,
+  "original": {
+    "P": 0.4,
+    "t0": 0.042,
+    "bars": 101,
+    "end_bar": 101,
+    "sections": [
+      {
+        "bar": 0,
+        "bars": 4,
+        "level": "mid"
+      },
+      {
+        "bar": 4,
+        "bars": 8,
+        "level": "mid"
+      },
+      {
+        "bar": 12,
+        "bars": 8,
+        "level": "loud"
+      },
+      {
+        "bar": 20,
+        "bars": 4,
+        "level": "mid"
+      },
+      {
+        "bar": 24,
+        "bars": 4,
+        "level": "mid"
+      },
+      {
+        "bar": 28,
+        "bars": 16,
+        "level": "loud"
+      },
+      {
+        "bar": 44,
+        "bars": 8,
+        "level": "mid"
+      },
+      {
+        "bar": 52,
+        "bars": 8,
+        "level": "loud"
+      },
+      {
+        "bar": 60,
+        "bars": 4,
+        "level": "mid"
+      },
+      {
+        "bar": 64,
+        "bars": 4,
+        "level": "mid"
+      },
+      {
+        "bar": 68,
+        "bars": 16,
+        "level": "loud"
+      },
+      {
+        "bar": 84,
+        "bars": 17,
+        "level": "mid"
+      }
+    ]
+  },
+  "cut": [44, 64],
+  "speed": 1.08015,
+  "2m": {
+    "P": 0.370319,
+    "t0": 0.0389,
+    "bars": 81.01,
+    "sections": [
+      {
+        "bar": 0,
+        "bars": 4,
+        "level": "mid"
+      },
+      {
+        "bar": 4,
+        "bars": 8,
+        "level": "mid"
+      },
+      {
+        "bar": 12,
+        "bars": 8,
+        "level": "loud"
+      },
+      {
+        "bar": 20,
+        "bars": 4,
+        "level": "mid"
+      },
+      {
+        "bar": 24,
+        "bars": 4,
+        "level": "mid"
+      },
+      {
+        "bar": 28,
+        "bars": 16,
+        "level": "loud"
+      },
+      {
+        "bar": 44,
+        "bars": 4,
+        "level": "mid"
+      },
+      {
+        "bar": 48,
+        "bars": 16,
+        "level": "loud"
+      },
+      {
+        "bar": 64,
+        "bars": 17,
+        "level": "mid"
+      }
+    ]
+  },
+  "short": {
+    "P": 0.370319,
+    "t0": 0.0,
+    "from_bar": 24,
+    "bars": 40.51,
+    "sections": [
+      {
+        "bar": 0,
+        "bars": 4,
+        "level": "mid"
+      },
+      {
+        "bar": 4,
+        "bars": 16,
+        "level": "loud"
+      },
+      {
+        "bar": 20,
+        "bars": 4,
+        "level": "mid"
+      },
+      {
+        "bar": 24,
+        "bars": 16,
+        "level": "loud"
+      },
+      {
+        "bar": 40,
+        "bars": 17,
+        "level": "mid"
+      }
+    ]
+  }
+}

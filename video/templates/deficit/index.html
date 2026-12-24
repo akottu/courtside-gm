@@ -140,6 +140,7 @@
       .pcard {
         display: flex;
         align-items: center;
+        min-height: 333px; /* a card with chips: cards without them are as tall */
         gap: 44px;
         padding: 44px 52px;
         border: 6px solid transparent;
@@ -245,6 +246,8 @@
       .tok {
         position: absolute;
         width: 112px;
+        height: 129px; /* every slot, filled or empty, the same size */
+        box-sizing: border-box;
         padding: 9px 4px 7px;
         border-radius: 14px;
         background: rgba(12, 10, 8, 0.82);
@@ -255,8 +258,8 @@
         font-family: Geist, sans-serif;
       }
       .tok.empty {
-        width: 96px;
-        height: 104px;
+        width: 112px;
+        height: 129px;
         border: 1.5px dashed rgba(251, 191, 36, 0.35);
         background: rgba(12, 10, 8, 0.55);
         justify-content: center;

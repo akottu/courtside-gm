@@ -1,7 +1,7 @@
 {
   "no": 8,
   "name": "Gauntlet",
-  "song": "winning",
+  "song": "go",
   "keepStages": 28,
   "tiles": [
     ["Every round", "New draft"],

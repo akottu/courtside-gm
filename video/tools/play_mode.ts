@@ -28,6 +28,9 @@ import { fallingOpenPrice } from "@/domain/modes/fallingPrice";
 import { startWar, warRaise, warDrop, cpuWarMove, canRaise } from "@/domain/modes/biddingWar";
 import { random, seedBrowserGame, withSeed } from "@/domain/rng";
 import { withMarket } from "@/domain/modes/stockMarket";
+import { freshSteals } from "@/domain/modes/steal";
+import { createGiveTakeDraft, giveTakePairOf } from "@/domain/modes/giveAndTake";
+import { decideSteal } from "@/domain/draft/draft";
 import { createModeDraft } from "@/domain/draft/draft";
 import { drawPool } from "@/domain/players/pools";
 import { simulateSeries } from "@/domain/simulation/simulation";
@@ -60,6 +63,12 @@ function play(seed: string) {
   seedBrowserGame(seed);
   let d: DraftState;
   if (MODE === "package-deal") d = createPackageDraft(POOL, DIFF as never);
+  else if (MODE === "steal")
+    d = {
+      ...createModeDraft({ category: POOL, pool: drawPool(POOL), difficulty: DIFF as never, mode: "steal" }),
+      steal: freshSteals(),
+    };
+  else if (MODE === "give-and-take") d = createGiveTakeDraft(POOL, DIFF as never);
   else if (MODE === "stock-market")
     d = withMarket(
       createModeDraft({ category: POOL, pool: drawPool(POOL), difficulty: DIFF as never, mode: "stock-market" }),
@@ -135,6 +144,10 @@ function play(seed: string) {
           if (def)
             extra.trait = { name: def.name, emoji: def.emoji, kind: def.kind, text: def.text, chance: tr!.chance };
         }
+        if (MODE === "give-and-take") {
+          const pr = giveTakePairOf(d, p.id);
+          if (pr) extra.pair = [info(pr.better), info(pr.worse)];
+        }
         if (MODE === "package-deal") {
           const pair = pairOf(d, p.id);
           if (pair) extra.pair = pair.map(info);
@@ -149,6 +162,11 @@ function play(seed: string) {
       nominatedBy = null;
       if (d.phase === "revealing" && d.reveal) {
         const rv = d.reveal;
+        if (MODE === "give-and-take" && extra.pair) {
+          const [b, w] = extra.pair as { name: string }[];
+          extra.youGets = [rv.winner === "user" ? b.name : w.name];
+          extra.themGets = [rv.winner === "user" ? w.name : b.name];
+        }
         rounds.push({
           ...info(rv.player),
           userBid: rv.userBid,
@@ -164,8 +182,21 @@ function play(seed: string) {
       }
       continue;
     }
-    if (d.phase === "revealing") d = advanceAfterReveal(d);
-    else if (d.phase === "auto-awarding") d = awardNextFreePlayer(d);
+    if (d.phase === "stealing") {
+      // Steal: you take a star they just won (or a pricey one); the CPU's own steals happen in advanceAfterReveal.
+      const offer = d.steal!.offer!;
+      const take = offer.player.rating >= 93 || (offer.paid ?? 0) >= 7;
+      if (take) Object.assign(rounds[rounds.length - 1], { stolenBy: "you" });
+      d = decideSteal(d, "user", take);
+      continue;
+    }
+    if (d.phase === "revealing") {
+      const left = d.steal?.left.cpu;
+      d = advanceAfterReveal(d);
+      if (d.steal && left !== undefined && d.steal.left.cpu < left)
+        Object.assign(rounds[rounds.length - 1], { stolenBy: "them" });
+      continue;
+    } else if (d.phase === "auto-awarding") d = awardNextFreePlayer(d);
     else if (d.phase === "placing") d = placeUserPick(d, (d.placementOptions ?? [0])[0]);
     else break;
   }

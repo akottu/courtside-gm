@@ -2,7 +2,7 @@
 window.V = {
   no: 12,
   name: "Weekly Challenge",
-  song: "built-to-last",
+  song: "believe",
   tiles: [
     ["Stars only", "80+"],
     ["Same CPU", "All week"],

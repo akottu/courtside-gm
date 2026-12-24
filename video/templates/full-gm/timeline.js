@@ -244,7 +244,7 @@ function sides(t, you, them, youPulse = {}, themPulse = {}, m) {
 }
 const roundTag = (t, tb, s) => pop(t, tb, chip(s, 96, 64, 30), { x: 200, y: 90 });
 const bidLine = (t, tb, you, cpu, kind) =>
-  sideBids(t, tb, you, cpu, kind, SIDE.you.court + CW / 2, SIDE.them.court + CW / 2, 250, 76);
+  sideBids(t, tb, you, cpu, kind, SIDE.you.court + CW / 2, SIDE.them.court + CW / 2, 256, 76);
 const CARD = (t, tb, name, quick) => whip(t, tb, playerCard(name, 560, 40, 800), 1400, quick ? 0.16 : 0.22);
 
 // The draft. Each round: name, kind, your bid, their bid; laid out bar by bar below. In Full GM the winner
@@ -544,7 +544,7 @@ bars(39, 42, (t, bn, b3) => {
     h += pop(
       t,
       (i % 2 ? b3 : bn)(1 + (i >> 1)),
-      `<div class="tile abs" style="left:${x}px;top:520px;width:${TW}px;text-align:center"><div class="h barlow">${k}</div><div class="n barlow" style="color:${col}">${v}</div><div class="d">${d}</div></div>`,
+      `<div class="tile abs" style="left:${x}px;top:520px;height:230px;display:flex;flex-direction:column;justify-content:center;width:${TW}px;text-align:center"><div class="h barlow">${k}</div><div class="n barlow" style="color:${col}">${v}</div><div class="d">${d}</div></div>`,
       { x: x + TW / 2, y: 640 },
     );
   });
