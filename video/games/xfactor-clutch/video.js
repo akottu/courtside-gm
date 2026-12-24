@@ -251,4 +251,9 @@ window.V = {
     line: "Buffs. Nerfs. Every game.",
     winLine: "Durant's trait, in Game 7.",
   },
+  cold: {
+    round: 7,
+    line: "LeBron for $3. Star-Struck.",
+    tease: "Every player has a trait.",
+  },
 };

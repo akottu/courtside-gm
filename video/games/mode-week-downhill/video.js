@@ -192,4 +192,9 @@ window.V = {
     line: "Every bid lower than your last.",
     winLine: "LeBron for $0. Series won.",
   },
+  cold: {
+    round: 9,
+    line: "LeBron James. For $0.",
+    tease: "Every bid lower than your last.",
+  },
 };

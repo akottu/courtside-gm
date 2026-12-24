@@ -475,4 +475,10 @@ window.V = {
     winLine: "Seven rounds survived.",
     stages: [0, 1, 2, 4, 6],
   },
+  cold: {
+    stage: 6,
+    label: "Round 7",
+    line: "Seven stars retired to get here.",
+    tease: "Win, and your best player walks.",
+  },
 };

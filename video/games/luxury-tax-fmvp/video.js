@@ -150,4 +150,9 @@ window.V = {
     line: "Every dollar over $25 costs power.",
     winLine: "Paid the tax. Won the series.",
   },
+  cold: {
+    round: 0,
+    line: "They spend all $25 on Magic.",
+    tease: "Go past $25 and pay in power.",
+  },
 };

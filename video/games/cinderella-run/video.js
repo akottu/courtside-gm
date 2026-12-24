@@ -377,4 +377,10 @@ window.V = {
     line: "One game a round. Lose once, you're out.",
     winLine: "The 16 seed. Champions.",
   },
+  cold: {
+    stage: 0,
+    label: "The 16 seed vs the 1 seed",
+    line: "Round of 64. One game.",
+    tease: "Five more to the title.",
+  },
 };

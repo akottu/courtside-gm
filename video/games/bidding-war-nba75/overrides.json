@@ -1,14 +1,35 @@
 {
   "rounds": {
-    "0": { "key": true, "line": "Bird. Seven raises in, they blink." },
-    "2": { "line": "They go to $10 for Moses." },
-    "3": { "key": true, "line": "Bill Russell for $4." },
-    "4": { "key": true, "line": "Steph Curry. For one dollar. They never raised." },
-    "5": { "key": true, "line": "Thirteen raises. They take Iverson at $13." }
+    "0": {
+      "key": true,
+      "line": "Bird. Seven raises in, they blink."
+    },
+    "2": {
+      "line": "They go to $10 for Moses."
+    },
+    "3": {
+      "key": true,
+      "line": "Bill Russell for $4."
+    },
+    "4": {
+      "key": true,
+      "line": "Steph Curry. For one dollar. They never raised."
+    },
+    "5": {
+      "key": true,
+      "line": "Thirteen raises. They take Iverson at $13."
+    }
   },
-  "lineup": { "header": "Underdogs by a hair", "line": "Bird, Russell, Curry. And $11 left over." },
-  "series": { "lead": "Down 0–2. Down 1–3. Now 3–3." },
-  "win": { "line": "Down 1–3. Won the last three." },
+  "lineup": {
+    "header": "Underdogs by a hair",
+    "line": "Bird, Russell, Curry. And $11 left over."
+  },
+  "series": {
+    "lead": "Down 0–2. Down 1–3. Now 3–3."
+  },
+  "win": {
+    "line": "Down 1–3. Won the last three."
+  },
   "recap": {
     "title": "Never blinked",
     "tiles": [
@@ -17,5 +38,14 @@
       ["Iverson", "$13", "What they paid", false]
     ]
   },
-  "short": { "hook": "No blind bids", "line": "Raise a dollar at a time.", "winLine": "From 1–3 down." }
+  "short": {
+    "hook": "No blind bids",
+    "line": "Raise a dollar at a time.",
+    "winLine": "From 1–3 down."
+  },
+  "cold": {
+    "round": 4,
+    "line": "Steph Curry. One dollar. They never raised.",
+    "tease": "Then: down 1–3."
+  }
 }

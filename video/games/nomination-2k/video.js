@@ -177,4 +177,9 @@ window.V = {
     line: "Then you both bid blind.",
     winLine: "Your picks. Your series.",
   },
+  cold: {
+    round: 1,
+    line: "They put Durant up. Then pay $12 for him.",
+    tease: "You pick who's up.",
+  },
 };

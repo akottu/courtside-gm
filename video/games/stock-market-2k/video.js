@@ -262,4 +262,9 @@ window.V = {
     line: "After every sale. The series plays the close.",
     winLine: "From 1–3 down.",
   },
+  cold: {
+    round: 1,
+    line: "They buy Harden at 95.",
+    tease: "He closes at 88.",
+  },
 };

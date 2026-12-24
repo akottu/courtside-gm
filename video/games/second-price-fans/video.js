@@ -184,4 +184,9 @@ window.V = {
     line: "The top bid wins. It pays the other bid.",
     winLine: "Bid big. Pay small.",
   },
+  cold: {
+    round: 7,
+    line: "$12 on Garnett. He costs $1.",
+    tease: "The top bid pays the other bid.",
+  },
 };

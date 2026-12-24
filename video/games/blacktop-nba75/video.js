@@ -134,4 +134,9 @@ window.V = {
     line: "$15 each. One game to 21.",
     winLine: "Magic, LeBron, the Mailman.",
   },
+  cold: {
+    round: 0,
+    line: "Magic, by one dollar.",
+    tease: "Then one game to 21.",
+  },
 };

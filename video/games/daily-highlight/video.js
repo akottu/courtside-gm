@@ -151,4 +151,9 @@ window.V = {
     line: "The same for everyone.",
     winLine: "On today's board.",
   },
+  cold: {
+    round: 1,
+    line: "They go to $13 for Kobe.",
+    tease: "Same pool for everyone today.",
+  },
 };

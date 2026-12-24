@@ -160,14 +160,34 @@ const bars = (n0, n1, draw) =>
       ),
   });
 
-// 1. Logo (bars 0-3, the quiet intro): bar 0 the logo, bar 2 the line.
+const wordmark = () =>
+  `<div class="abs barlow" style="right:60px;top:1000px;font-size:40px;opacity:.85">Courtside <span class="amber">GM</span></div>`;
+// A cold open: one round of the game from the first frame (the card at once, the bids, a line, a tease).
+function coldRound(t, t0, name, you, them, kind, line, tease, teaseAt) {
+  let h = wordmark();
+  h += whip(t, t0 + 0.02, playerCard(name, 510, 90, 900), 1400, 0.18);
+  const tb = t0 + 0.6;
+  h += sideBids(t, tb, you, them, kind, 660, 1260, 340, 84);
+  const [lab, col] = STAMP[kind];
+  h += stamp(t, tb, lab, col, 1540, 110, 90, 7);
+  h += hit(t, t0 + 1.2, 0.6);
+  h += pop(t, t0 + 1.2, centerText(line, 600, line.length > 26 ? 96 : 120), { y: 660, from: 1.4, dur: 0.16 });
+  if (tease) h += pop(t, teaseAt, centerText(tease, 800, 76, "color:#fbbf24"), { y: 840, from: 1.4, dur: 0.16 });
+  return h;
+}
+// 1. Cold open (the quiet intro): they take Bird first; you answer with Jordan; then a tease.
 bars(0, SEC.verse, (t, bn) => {
-  const iconS = popAt(t, bn(0), 0.35);
-  let h = "";
-  if (iconS !== null)
-    h += `<div class="abs" style="left:830px;top:180px;width:260px;height:260px;transform:scale(${0.5 + 0.5 * iconS});opacity:${clamp(iconS)}"><img src="../../shared/assets/icon.svg" style="width:260px;height:260px;border-radius:56px;box-shadow:0 30px 120px rgba(245,158,11,.4)"></div>`;
-  h += pop(t, bn(0), centerText(`Courtside <span class="amber">GM</span>`, 500, 200), { y: 600 });
-  h += slide(t, bn(2), centerText("Draft legends. Win the series.", 730, 46, sub), 0, 30);
+  let h = wordmark();
+  const jt = bn(Math.min(1, SEC.verse - 1)) + 2 * P;
+  h += whip(t, 0.02, playerCard("Larry Bird", 960 + 30, 120, 860), 1400, 0.18);
+  h += pop(t, 0.6, chip("Their pick", 1250, 70, 30, "#404040", "#fafafa"), { x: 1400, y: 90 });
+  h += whip(t, jt, playerCard("Michael Jordan", 70, 120, 860), -1400, 0.18);
+  h += pop(t, jt + 0.3, chip("Your pick", 330, 70, 30), { x: 480, y: 90 });
+  h += pop(t, 1.0, centerText("They take Bird first.", 520, 110), { y: 580, from: 1.4, dur: 0.16 });
+  h += pop(t, jt + 0.4, centerText("You answer: Jordan.", 680, 110, "color:#fbbf24"), { y: 740, from: 1.4, dur: 0.16 });
+  h += hit(t, jt, 0.7);
+  if (SEC.verse >= 3)
+    h += pop(t, bn(SEC.verse - 1), centerText("No money. Just picks.", 860, 66, "color:#d4d4d4"), { y: 890 });
   return h;
 });
 // 2. Title (4 bars from the verse): the mode, the rule, two tiles a bar.
