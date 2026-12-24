@@ -12,8 +12,6 @@ import type { IconName } from "./iconPaths";
 export const card = "rounded-[18px] border border-neutral-800 bg-surface";
 /** The amber card for the main thing to play. */
 export const playCard = "rounded-[22px] border border-brand-700 bg-brand-tint";
-/** The teal card for online and live things. */
-export const onlineCard = "rounded-[22px] border border-[#1e3a3a] bg-[#0b1414]";
 
 /** Buttons. Every one is at least 44px tall. */
 export const btnPrimary =

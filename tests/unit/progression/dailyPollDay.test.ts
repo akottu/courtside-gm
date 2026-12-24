@@ -1,6 +1,6 @@
 /**
  * Action: which day's poll is running (pollDay: the key for every poll vote in
- * /api/poll, botTick, DailyPoll and OnlineNowCard). Polls change at midnight
+ * /api/poll, botTick and DailyPoll). Polls change at midnight
  * Eastern, following daylight saving, whatever the machine's time zone.
  *
  * Sad path: none, every instant has an Eastern day. Invalid input: none, it's
