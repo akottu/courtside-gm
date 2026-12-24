@@ -178,8 +178,8 @@ bars(2, 4, (t, bn, b3) => {
     [
       ["Budget", "$100", "#fbbf24"],
       ["Roster", "13 players"],
+      ["Best player", "Counts ×2", "#fbbf24"],
       ["Money left", "Facilities", "#34d399"],
-      ["Pool", "NBA 75"],
     ],
     { label: bn(0), name: b3(0), tiles: (i) => (i < 2 ? bn(1) : b3(1)) + (i % 2) * 0.12 },
   );
@@ -187,14 +187,16 @@ bars(2, 4, (t, bn, b3) => {
   return `<div class="abs" style="inset:0;transform:scale(${swell})">${h}</div>`;
 });
 
-// The draft board: both sides, each a purse, a court for the five and a bench for the eight.
+// The draft board: both sides, each a purse on the outside, a court for the five and, next to it on the
+// inside, the bench in two columns of four.
 const SIDE = {
-  you: { purse: 70, court: 290, label: "You" },
-  them: { purse: 1660, court: 1230, label: "Them" },
+  you: { purse: 30, court: 230, bench: 740, label: "You" },
+  them: { purse: 1705, court: 1190, bench: 970, label: "Them" },
 };
-const CW = 400,
-  CY = 400,
-  BY = 800;
+const CW = 500,
+  CY = 390,
+  BY = 380,
+  BW = 210;
 const starters = (slots) => Object.fromEntries(Object.entries(slots).filter(([k]) => !BENCH.includes(k)));
 function sides(t, you, them, youPulse = {}, themPulse = {}, m) {
   const gl = glowAt(t);
@@ -205,14 +207,14 @@ function sides(t, you, them, youPulse = {}, themPulse = {}, m) {
   ]) {
     const S = SIDE[who];
     h += court(starters(slots), S.court, CY, CW, { glow: gl, pulses: pul, side: who });
-    h += benchGrid(slots, S.court, BY, CW, { pulses: pul });
+    h += benchGrid(slots, S.bench, BY, BW, { cols: 2, pulses: pul });
     const amber = who === "you";
     h += text(S.label, S.purse, 420, 50, "color:#a3a3a3;letter-spacing:.12em");
     h += text(
       `<span class="${amber ? "amber" : ""}" style="position:relative">$${m[who + "Cash"]}${spendFloat(t, m[who + "Spend"])}</span>`,
       S.purse,
       476,
-      104,
+      96,
     );
     h += text("left", S.purse + 4, 574, 36, "color:#8a8a8a;letter-spacing:.14em");
     const n = Object.keys(slots).length;
@@ -332,7 +334,7 @@ for (const [bar, what, line] of PLAN) {
     if (cur.name === "Larry Bird" || cur.name === "Kareem Abdul-Jabbar") h += hit(t, at(cur));
     else if (cur.name === "Tim Duncan" || cur.name === "Shaquille O'Neal") h += hit(t, at(cur), 0.7);
     if (line) h += slide(t, b3(0), centerText(line, 330, 50, "color:#fafafa"), 0, 16);
-    if (cur.name === "Larry Bird") h += stamp(t, b3(0) + P, "13 / 13", "#fbbf24", 960, 640, 70, -4);
+    if (cur.name === "Larry Bird") h += stamp(t, b3(0) + P, "13 / 13", "#fbbf24", 960, 960, 70, -4);
     return h;
   });
 }
@@ -372,17 +374,33 @@ bars(18, 20, (t, bn, b3) => {
 });
 
 // Both teams at full size: the court and the bench.
-const BIG = { L: 220, R: 1140, Y: 150, W: 560, BY: 745 };
-function bigTeams(t, pul, { power = null, header = "", headerTb = null } = {}) {
+// Both teams at full size: the court, the bench in two rows of four under it, and the stars' multipliers.
+const BIG = { L: 110, R: 1150, Y: 130, W: 660, BY: 778, BW: 540 };
+// Full GM's stars (src/domain/modes/fullGm designateStars): the best weighted player counts ×2, the next two ×1.5.
+const STARS = {
+  you: { PF: "×2", SF: "×1.5", C: "×1.5" },
+  them: { C: "×2", PF: "×1.5", SG: "×1.5" },
+};
+// Their multipliers, shown on the tokens once they're named: the lineup with each star's entry marked.
+const withStars = (final, side) =>
+  Object.fromEntries(Object.entries(final).map(([k, e]) => [k, STARS[side][k] ? { ...e, star: STARS[side][k] } : e]));
+function bigTeams(t, pul, { power = null, header = "", headerTb = null, starsAt = null } = {}) {
   const gl = glowAt(t);
-  let h = court(starters(USER_FINAL), BIG.L, BIG.Y, BIG.W, { glow: gl, pulses: pul });
-  h += court(starters(CPU_FINAL), BIG.R, BIG.Y, BIG.W, { glow: gl, pulses: pul, side: "them" });
-  h += benchGrid(USER_FINAL, 40, BIG.BY, 900, { cols: 8, gap: 0.1, pulses: pul });
-  h += benchGrid(CPU_FINAL, 980, BIG.BY, 900, { cols: 8, gap: 0.1, pulses: pul });
+  const on = starsAt !== null && t >= starsAt;
+  const you = on ? withStars(USER_FINAL, "you") : USER_FINAL,
+    them = on ? withStars(CPU_FINAL, "them") : CPU_FINAL;
+  const sp = (side) => ({
+    ...pul,
+    ...(on ? Object.fromEntries(Object.keys(STARS[side]).map((k) => [k, pulseAt(t, starsAt)])) : {}),
+  });
+  let h = court(starters(you), BIG.L, BIG.Y, BIG.W, { glow: gl, pulses: sp("you") });
+  h += court(starters(them), BIG.R, BIG.Y, BIG.W, { glow: gl, pulses: sp("them"), side: "them" });
+  h += benchGrid(USER_FINAL, BIG.L + (BIG.W - BIG.BW) / 2, BIG.BY, BIG.BW, { cols: 4, gap: 0.12, pulses: pul });
+  h += benchGrid(CPU_FINAL, BIG.R + (BIG.W - BIG.BW) / 2, BIG.BY, BIG.BW, { cols: 4, gap: 0.12, pulses: pul });
   const pw = (v, amber) => (v === null ? "" : ` <span class="${amber ? "amber" : ""}">${v}</span>`);
-  h += text(`<span style="color:#a3a3a3">You</span>${pw(power && power[0], true)}`, 90, 40, 100);
-  h += `<div class="abs barlow" style="right:90px;top:40px;font-size:100px;line-height:.92;text-align:right"><span style="color:#a3a3a3">Them</span>${pw(power && power[1], false)}</div>`;
-  if (header) h += pop(t, headerTb, centerText(header, 64, 46, "letter-spacing:.2em;color:#fbbf24"), { y: 90 });
+  h += text(`<span style="color:#a3a3a3">You</span>${pw(power && power[0], true)}`, 90, 24, 92);
+  h += `<div class="abs barlow" style="right:90px;top:24px;font-size:92px;line-height:.92;text-align:right"><span style="color:#a3a3a3">Them</span>${pw(power && power[1], false)}</div>`;
+  if (header) h += pop(t, headerTb, centerText(header, 56, 36, "letter-spacing:.12em;color:#fbbf24"), { y: 80 });
   return h;
 }
 // 2. The hook, bars 20-21: the teams, the power counting up over bar 20; bar 21 the verdict.
@@ -393,12 +411,21 @@ bars(20, 22, (t, bn, b3) => {
   const u = clamp((t - bn(0)) / BAR);
   const fmt = (v) => v.toFixed(1);
   const power = t < bn(1) ? [fmt(96.4 * easeOut(u)), fmt(98.9 * easeOut(u))] : POWER;
-  let h = pop(t, bn(0), bigTeams(t, pul, { power, header: t >= bn(1) ? "The underdog" : "", headerTb: bn(1) }), {
-    from: 0.55,
-    dur: 0.22,
-  });
+  let h = pop(
+    t,
+    bn(0),
+    bigTeams(t, pul, {
+      power,
+      header: t >= bn(1) ? "Best player ×2 · next two ×1.5" : "",
+      headerTb: bn(1),
+      starsAt: bn(1),
+    }),
+    {
+      from: 0.55,
+      dur: 0.22,
+    },
+  );
   h += hit(t, bn(0), 0.6);
-  h += slide(t, b3(1), centerText("Moses Malone cost them $0, and their facilities add 4.", 1018, 40, sub), 0, 16);
   return h;
 });
 

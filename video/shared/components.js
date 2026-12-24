@@ -293,7 +293,7 @@ function token(pos, entry, pulse = 0, side = "you") {
     <span class="tpos">${pos}</span>${bid !== undefined ? `<span class="tbid">$${bid}</span>` : ""}
     ${jersey(name, 52)}
     <div class="tname">${first}<br><span style="white-space:nowrap;${rest.join(" ").length > 10 ? "font-size:.84em" : ""}">${rest.join(" ")}</span></div>
-    <div class="trate">${ratingNum(p, 17)}${adj ? `<span class="tadj">${adj}</span>` : ""}</div></div>`;
+    <div class="trate">${ratingNum(p, 17)}${adj ? `<span class="tadj">${adj}</span>` : ""}${entry.star ? `<span class="barlow" style="margin-left:5px;padding:2px 5px 0;border-radius:6px;font-size:15px;line-height:1;background:${entry.star === "×2" ? "#fbbf24" : "#2a1d05"};color:${entry.star === "×2" ? "#0a0a0a" : "#fbbf24"};border:1px solid #fbbf24">${entry.star === "×2" ? "★" : ""}${entry.star}</span>` : ""}</div></div>`;
 }
 // slots: { PF: {name,bid,adj} | null, ... }; pulseSlot: the slot that just filled; glow 0..1 with the beat.
 function court(slots, x, y, w, { pulseSlot = null, pulse = 0, glow = 0, pulses = {}, side = "you" } = {}) {
