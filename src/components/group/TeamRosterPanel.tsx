@@ -1,4 +1,6 @@
 import RosterSlot from "@/components/draft/RosterSlot";
+import SeatCourt from "@/components/draft/SeatCourt";
+import { ROSTER_POSITIONS, ROSTER_SIZE } from "@/domain/types";
 import type { GroupState } from "@/domain/pvp/groupDraft";
 import { teamMoney, teamRoster, teamSeats } from "@/domain/pvp/tagTeam";
 
@@ -18,6 +20,7 @@ export default function TeamRosterPanel({
   category: string;
 }) {
   const yours = me >= 0 && state.teams?.[me] === team;
+  const roster = teamRoster(state, team);
   return (
     <div className="flex flex-col gap-2">
       <div className="flex items-baseline justify-between gap-2">
@@ -37,11 +40,21 @@ export default function TeamRosterPanel({
           </li>
         ))}
       </ul>
-      <div className="flex flex-col gap-2">
-        {teamRoster(state, team).map((entry, i) => (
-          <RosterSlot key={i} entry={entry} index={i} category={category} />
+      {/* The roster they share, standing on a court as cards (as every 1v1 shows a roster: SeatCourt). */}
+      <SeatCourt
+        court={undefined}
+        labels={roster.slice(0, ROSTER_SIZE).map((_, i) => ROSTER_POSITIONS[i])}
+        seats={roster.slice(0, ROSTER_SIZE).map((entry, i) => (
+          <RosterSlot key={i} entry={entry} index={i} category={category} look="card" />
         ))}
-      </div>
+        bench={
+          roster.length > ROSTER_SIZE
+            ? roster
+                .slice(ROSTER_SIZE)
+                .map((entry, i) => <RosterSlot key={i} entry={entry} index={ROSTER_SIZE + i} category={category} />)
+            : undefined
+        }
+      />
     </div>
   );
 }
