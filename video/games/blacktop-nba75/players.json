@@ -1,0 +1,49 @@
+{
+  "dropChips": ["All-Star"],
+  "maxChips": 2,
+  "careerLine": false,
+  "players": [
+    {
+      "name": "Magic Johnson",
+      "team": "Lakers",
+      "year": 1982,
+      "rating": 96,
+      "pos": ["SG", "PG", "SF"]
+    },
+    {
+      "name": "David Robinson",
+      "team": "Spurs",
+      "year": 1995,
+      "rating": 95,
+      "pos": ["C"]
+    },
+    {
+      "name": "LeBron James",
+      "team": "Heat",
+      "year": 2013,
+      "rating": 99,
+      "pos": ["PF", "SF"]
+    },
+    {
+      "name": "Karl Malone",
+      "team": "Jazz",
+      "year": 1997,
+      "rating": 95,
+      "pos": ["PF", "C"]
+    },
+    {
+      "name": "Kobe Bryant",
+      "team": "Lakers",
+      "year": 2009,
+      "rating": 99,
+      "pos": ["SG"]
+    },
+    {
+      "name": "Anthony Davis",
+      "team": "Lakers",
+      "year": 2020,
+      "rating": 95,
+      "pos": ["PF", "C"]
+    }
+  ]
+}

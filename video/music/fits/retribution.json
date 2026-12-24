@@ -1,0 +1,145 @@
+{
+  "name": "retribution",
+  "source": "retribution.mp3",
+  "bpm": 150.0,
+  "original": {
+    "P": 0.4,
+    "t0": 1.236,
+    "bars": 89,
+    "end_bar": 89,
+    "sections": [
+      {
+        "bar": 0,
+        "bars": 8,
+        "level": "mid"
+      },
+      {
+        "bar": 8,
+        "bars": 16,
+        "level": "mid"
+      },
+      {
+        "bar": 24,
+        "bars": 4,
+        "level": "quiet"
+      },
+      {
+        "bar": 28,
+        "bars": 4,
+        "level": "mid"
+      },
+      {
+        "bar": 32,
+        "bars": 16,
+        "level": "loud"
+      },
+      {
+        "bar": 48,
+        "bars": 12,
+        "level": "loud"
+      },
+      {
+        "bar": 60,
+        "bars": 4,
+        "level": "loud"
+      },
+      {
+        "bar": 64,
+        "bars": 16,
+        "level": "loud"
+      },
+      {
+        "bar": 80,
+        "bars": 4,
+        "level": "mid"
+      },
+      {
+        "bar": 84,
+        "bars": 5,
+        "level": "quiet"
+      }
+    ]
+  },
+  "cut": [48, 60],
+  "speed": 1.03677,
+  "2m": {
+    "P": 0.385815,
+    "t0": 1.1922,
+    "bars": 77.76,
+    "sections": [
+      {
+        "bar": 0,
+        "bars": 8,
+        "level": "mid"
+      },
+      {
+        "bar": 8,
+        "bars": 16,
+        "level": "mid"
+      },
+      {
+        "bar": 24,
+        "bars": 4,
+        "level": "quiet"
+      },
+      {
+        "bar": 28,
+        "bars": 4,
+        "level": "mid"
+      },
+      {
+        "bar": 32,
+        "bars": 16,
+        "level": "loud"
+      },
+      {
+        "bar": 48,
+        "bars": 4,
+        "level": "loud"
+      },
+      {
+        "bar": 52,
+        "bars": 16,
+        "level": "loud"
+      },
+      {
+        "bar": 68,
+        "bars": 4,
+        "level": "mid"
+      },
+      {
+        "bar": 72,
+        "bars": 5,
+        "level": "quiet"
+      }
+    ]
+  },
+  "short": {
+    "P": 0.385815,
+    "t0": 0.0,
+    "from_bar": 28,
+    "bars": 38.88,
+    "sections": [
+      {
+        "bar": 0,
+        "bars": 4,
+        "level": "mid"
+      },
+      {
+        "bar": 4,
+        "bars": 16,
+        "level": "loud"
+      },
+      {
+        "bar": 20,
+        "bars": 4,
+        "level": "loud"
+      },
+      {
+        "bar": 24,
+        "bars": 16,
+        "level": "loud"
+      }
+    ]
+  }
+}

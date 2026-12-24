@@ -1,0 +1,280 @@
+{
+  "score": 12.6,
+  "trailed": true,
+  "seed": "trailer-falling-price-clutch-10",
+  "mode": "falling-price",
+  "pool": "clutch",
+  "rounds": [
+    {
+      "name": "LeBron James",
+      "rating": 99,
+      "pos": ["PF", "SF"],
+      "team": "Heat",
+      "season": 2013,
+      "userBid": 0,
+      "cpuBid": 15,
+      "userPassed": true,
+      "cpuPassed": false,
+      "winner": "cpu",
+      "tie": false,
+      "paid": 15,
+      "before": {
+        "you": 25,
+        "them": 25
+      },
+      "open": 15
+    },
+    {
+      "name": "Reggie Miller",
+      "rating": 91,
+      "pos": ["SG"],
+      "team": "Pacers",
+      "season": 1995,
+      "userBid": 5,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": true,
+      "winner": "user",
+      "tie": false,
+      "paid": 5,
+      "before": {
+        "you": 25,
+        "them": 10
+      },
+      "open": 15
+    },
+    {
+      "name": "Shaquille O'Neal",
+      "rating": 99,
+      "pos": ["C"],
+      "team": "Lakers",
+      "season": 2000,
+      "userBid": 8,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": true,
+      "winner": "user",
+      "tie": false,
+      "paid": 8,
+      "before": {
+        "you": 20,
+        "them": 10
+      },
+      "open": 15
+    },
+    {
+      "name": "Chauncey Billups",
+      "rating": 92,
+      "pos": ["PG"],
+      "team": "Pistons",
+      "season": 2004,
+      "userBid": 4,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": true,
+      "winner": "user",
+      "tie": false,
+      "paid": 4,
+      "before": {
+        "you": 12,
+        "them": 10
+      },
+      "open": 12
+    },
+    {
+      "name": "Kareem Abdul-Jabbar",
+      "rating": 96,
+      "pos": ["C"],
+      "team": "Lakers",
+      "season": 1980,
+      "userBid": 8,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": true,
+      "winner": "user",
+      "tie": false,
+      "paid": 8,
+      "before": {
+        "you": 8,
+        "them": 10
+      },
+      "open": 10
+    },
+    {
+      "name": "Kevin Durant",
+      "rating": 95,
+      "pos": ["SF", "PF"],
+      "team": "Thunder",
+      "season": 2014,
+      "userBid": 0,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": true,
+      "winner": "user",
+      "tie": false,
+      "paid": 0,
+      "before": {
+        "you": 0,
+        "them": 10
+      },
+      "open": 10
+    }
+  ],
+  "s": {
+    "games": [
+      {
+        "game": 1,
+        "userScore": 139,
+        "cpuScore": 138,
+        "userWin": true,
+        "userHomeCourt": true
+      },
+      {
+        "game": 2,
+        "userScore": 138,
+        "cpuScore": 142,
+        "userWin": false,
+        "userHomeCourt": true
+      },
+      {
+        "game": 3,
+        "userScore": 138,
+        "cpuScore": 144,
+        "userWin": false,
+        "userHomeCourt": false
+      },
+      {
+        "game": 4,
+        "userScore": 141,
+        "cpuScore": 140,
+        "userWin": true,
+        "userHomeCourt": false
+      },
+      {
+        "game": 5,
+        "userScore": 132,
+        "cpuScore": 140,
+        "userWin": false,
+        "userHomeCourt": true
+      },
+      {
+        "game": 6,
+        "userScore": 140,
+        "cpuScore": 139,
+        "userWin": true,
+        "userHomeCourt": false
+      },
+      {
+        "game": 7,
+        "userScore": 142,
+        "cpuScore": 138,
+        "userWin": true,
+        "userHomeCourt": true
+      }
+    ],
+    "userWins": 4,
+    "cpuWins": 3,
+    "winner": "user"
+  },
+  "us": 95,
+  "cs": 96,
+  "left": {
+    "user": 0,
+    "cpu": 10
+  },
+  "user": {
+    "PG": {
+      "name": "Chauncey Billups",
+      "rating": 92,
+      "pos": ["PG"],
+      "team": "Pistons",
+      "season": 2004,
+      "paid": 4,
+      "auto": false
+    },
+    "SG": {
+      "name": "Reggie Miller",
+      "rating": 91,
+      "pos": ["SG"],
+      "team": "Pacers",
+      "season": 1995,
+      "paid": 5,
+      "auto": false
+    },
+    "SF": {
+      "name": "Kevin Durant",
+      "rating": 95,
+      "pos": ["SF", "PF"],
+      "team": "Thunder",
+      "season": 2014,
+      "paid": 0,
+      "auto": false
+    },
+    "PF": {
+      "name": "Kareem Abdul-Jabbar",
+      "rating": 96,
+      "pos": ["C"],
+      "team": "Lakers",
+      "season": 1980,
+      "paid": 8,
+      "auto": false
+    },
+    "C": {
+      "name": "Shaquille O'Neal",
+      "rating": 99,
+      "pos": ["C"],
+      "team": "Lakers",
+      "season": 2000,
+      "paid": 8,
+      "auto": false
+    }
+  },
+  "cpu": {
+    "PG": {
+      "name": "Stephen Curry",
+      "rating": 98,
+      "pos": ["PG"],
+      "team": "Warriors",
+      "season": 2016,
+      "paid": 0,
+      "auto": true
+    },
+    "SG": {
+      "name": "Sam Jones",
+      "rating": 92,
+      "pos": ["SG"],
+      "team": "Celtics",
+      "season": 1965,
+      "paid": 0,
+      "auto": true
+    },
+    "SF": {
+      "name": "Paul Pierce",
+      "rating": 93,
+      "pos": ["SF", "SG"],
+      "team": "Celtics",
+      "season": 2008,
+      "paid": 0,
+      "auto": true
+    },
+    "PF": {
+      "name": "LeBron James",
+      "rating": 99,
+      "pos": ["PF", "SF"],
+      "team": "Heat",
+      "season": 2013,
+      "paid": 15,
+      "auto": false
+    },
+    "C": {
+      "name": "Dirk Nowitzki",
+      "rating": 94,
+      "pos": ["PF", "C"],
+      "team": "Mavericks",
+      "season": 2007,
+      "paid": 0,
+      "auto": true
+    }
+  },
+  "cut": {}
+}

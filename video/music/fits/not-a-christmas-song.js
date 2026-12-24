@@ -1,0 +1,47 @@
+(window.FITS = window.FITS || {})["not-a-christmas-song"] = {
+  name: "not-a-christmas-song",
+  source: "not-a-christmas-song.mp3",
+  bpm: 90.0,
+  original: {
+    P: 0.666667,
+    t0: 1.0327,
+    bars: 68,
+    end_bar: 68,
+    sections: [
+      { bar: 0, bars: 4, level: "mid" },
+      { bar: 4, bars: 12, level: "loud" },
+      { bar: 16, bars: 8, level: "loud" },
+      { bar: 24, bars: 16, level: "loud" },
+      { bar: 40, bars: 8, level: "mid" },
+      { bar: 48, bars: 8, level: "mid" },
+      { bar: 56, bars: 8, level: "loud" },
+      { bar: 64, bars: 4, level: "mid" },
+    ],
+  },
+  cut: [24, 48],
+  speed: 0.98618,
+  "2m": {
+    P: 0.676007,
+    t0: 1.0471,
+    bars: 44.38,
+    sections: [
+      { bar: 0, bars: 4, level: "mid" },
+      { bar: 4, bars: 12, level: "loud" },
+      { bar: 16, bars: 8, level: "loud" },
+      { bar: 24, bars: 8, level: "mid" },
+      { bar: 32, bars: 8, level: "loud" },
+      { bar: 40, bars: 4, level: "mid" },
+    ],
+  },
+  short: {
+    P: 0.676007,
+    t0: 0.0,
+    from_bar: 16,
+    bars: 22.19,
+    sections: [
+      { bar: 0, bars: 8, level: "loud" },
+      { bar: 8, bars: 8, level: "mid" },
+      { bar: 16, bars: 8, level: "loud" },
+    ],
+  },
+};

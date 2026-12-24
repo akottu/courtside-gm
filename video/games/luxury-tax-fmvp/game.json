@@ -1,0 +1,282 @@
+{
+  "score": 12.6,
+  "trailed": true,
+  "seed": "trailer-luxury-tax-finals-mvps-79",
+  "mode": "luxury-tax",
+  "pool": "finals-mvps",
+  "rounds": [
+    {
+      "name": "Magic Johnson",
+      "rating": 96,
+      "pos": ["SG", "PG", "SF"],
+      "team": "Lakers",
+      "season": 1982,
+      "userBid": 10,
+      "cpuBid": 25,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "cpu",
+      "tie": false,
+      "paid": 25,
+      "before": {
+        "you": 50,
+        "them": 50
+      }
+    },
+    {
+      "name": "James Worthy",
+      "rating": 91,
+      "pos": ["SF", "PF"],
+      "team": "Lakers",
+      "season": 1988,
+      "userBid": 5,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": true,
+      "winner": "user",
+      "tie": false,
+      "paid": 5,
+      "before": {
+        "you": 50,
+        "them": 25
+      }
+    },
+    {
+      "name": "Kawhi Leonard",
+      "rating": 95,
+      "pos": ["SF", "SG"],
+      "team": "Raptors",
+      "season": 2019,
+      "userBid": 8,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": true,
+      "winner": "user",
+      "tie": false,
+      "paid": 8,
+      "before": {
+        "you": 45,
+        "them": 25
+      }
+    },
+    {
+      "name": "Shaquille O'Neal",
+      "rating": 99,
+      "pos": ["C"],
+      "team": "Lakers",
+      "season": 2000,
+      "userBid": 14,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "user",
+      "tie": false,
+      "paid": 14,
+      "before": {
+        "you": 37,
+        "them": 25
+      }
+    },
+    {
+      "name": "Shai Gilgeous-Alexander",
+      "rating": 99,
+      "pos": ["PG", "SG"],
+      "team": "Thunder",
+      "season": 2025,
+      "userBid": 4,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": true,
+      "winner": "user",
+      "tie": false,
+      "paid": 4,
+      "before": {
+        "you": 23,
+        "them": 25
+      }
+    },
+    {
+      "name": "Jaylen Brown",
+      "rating": 90,
+      "pos": ["SF", "SG"],
+      "team": "Celtics",
+      "season": 2024,
+      "userBid": 0,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": true,
+      "winner": "user",
+      "tie": false,
+      "paid": 0,
+      "before": {
+        "you": 19,
+        "them": 25
+      }
+    }
+  ],
+  "s": {
+    "games": [
+      {
+        "game": 1,
+        "userScore": 141,
+        "cpuScore": 146,
+        "userWin": false,
+        "userHomeCourt": true
+      },
+      {
+        "game": 2,
+        "userScore": 142,
+        "cpuScore": 134,
+        "userWin": true,
+        "userHomeCourt": true
+      },
+      {
+        "game": 3,
+        "userScore": 133,
+        "cpuScore": 131,
+        "userWin": true,
+        "userHomeCourt": false
+      },
+      {
+        "game": 4,
+        "userScore": 133,
+        "cpuScore": 144,
+        "userWin": false,
+        "userHomeCourt": false
+      },
+      {
+        "game": 5,
+        "userScore": 134,
+        "cpuScore": 133,
+        "userWin": true,
+        "userHomeCourt": true
+      },
+      {
+        "game": 6,
+        "userScore": 129,
+        "cpuScore": 138,
+        "userWin": false,
+        "userHomeCourt": false
+      },
+      {
+        "game": 7,
+        "userScore": 138,
+        "cpuScore": 135,
+        "userWin": true,
+        "userHomeCourt": true
+      }
+    ],
+    "userWins": 4,
+    "cpuWins": 3,
+    "winner": "user"
+  },
+  "us": 95.1,
+  "cs": 97.2,
+  "left": {
+    "user": 19,
+    "cpu": 25
+  },
+  "user": {
+    "PG": {
+      "name": "Shai Gilgeous-Alexander",
+      "rating": 99,
+      "pos": ["PG", "SG"],
+      "team": "Thunder",
+      "season": 2025,
+      "paid": 4,
+      "auto": false
+    },
+    "SG": {
+      "name": "Kawhi Leonard",
+      "rating": 95,
+      "pos": ["SF", "SG"],
+      "team": "Raptors",
+      "season": 2019,
+      "paid": 8,
+      "auto": false
+    },
+    "SF": {
+      "name": "Jaylen Brown",
+      "rating": 90,
+      "pos": ["SF", "SG"],
+      "team": "Celtics",
+      "season": 2024,
+      "paid": 0,
+      "auto": false
+    },
+    "PF": {
+      "name": "James Worthy",
+      "rating": 91,
+      "pos": ["SF", "PF"],
+      "team": "Lakers",
+      "season": 1988,
+      "paid": 5,
+      "auto": false
+    },
+    "C": {
+      "name": "Shaquille O'Neal",
+      "rating": 99,
+      "pos": ["C"],
+      "team": "Lakers",
+      "season": 2000,
+      "paid": 14,
+      "auto": false
+    }
+  },
+  "cpu": {
+    "PG": {
+      "name": "Jalen Brunson",
+      "rating": 92,
+      "pos": ["PG"],
+      "team": "Knicks",
+      "season": 2026,
+      "paid": 0,
+      "auto": true
+    },
+    "SG": {
+      "name": "Dwyane Wade",
+      "rating": 96,
+      "pos": ["SG", "PG"],
+      "team": "Heat",
+      "season": 2006,
+      "paid": 0,
+      "auto": true
+    },
+    "SF": {
+      "name": "Magic Johnson",
+      "rating": 96,
+      "pos": ["SG", "PG", "SF"],
+      "team": "Lakers",
+      "season": 1982,
+      "paid": 25,
+      "auto": false
+    },
+    "PF": {
+      "name": "LeBron James",
+      "rating": 99,
+      "pos": ["PF", "SF"],
+      "team": "Heat",
+      "season": 2013,
+      "paid": 0,
+      "auto": true
+    },
+    "C": {
+      "name": "Giannis Antetokounmpo",
+      "rating": 99,
+      "pos": ["PF", "SF", "C"],
+      "team": "Bucks",
+      "season": 2021,
+      "paid": 0,
+      "auto": true
+    }
+  },
+  "cut": {},
+  "tax": {
+    "user": 0.5,
+    "cpu": 0
+  },
+  "spent": {
+    "user": 31,
+    "cpu": 25
+  }
+}

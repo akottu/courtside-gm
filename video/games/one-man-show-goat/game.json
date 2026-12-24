@@ -1,0 +1,262 @@
+{
+  "score": 12.6,
+  "trailed": true,
+  "seed": "trailer-one-man-show-goat-debate-27",
+  "mode": "one-man-show",
+  "pool": "goat-debate",
+  "rounds": [
+    {
+      "name": "Oscar Robertson",
+      "rating": 93,
+      "pos": ["PG"],
+      "team": "Royals",
+      "season": 1966,
+      "userBid": 7,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "user",
+      "tie": false,
+      "paid": 7,
+      "before": {
+        "you": 25,
+        "them": 25
+      }
+    },
+    {
+      "name": "Michael Jordan",
+      "rating": 99,
+      "pos": ["SG"],
+      "team": "Bulls",
+      "season": 1991,
+      "userBid": 8,
+      "cpuBid": 6,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "user",
+      "tie": false,
+      "paid": 8,
+      "before": {
+        "you": 18,
+        "them": 25
+      }
+    },
+    {
+      "name": "Shaquille O'Neal",
+      "rating": 97,
+      "pos": ["C"],
+      "team": "Lakers",
+      "season": 2002,
+      "userBid": 6,
+      "cpuBid": 2,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "user",
+      "tie": false,
+      "paid": 6,
+      "before": {
+        "you": 10,
+        "them": 25
+      }
+    },
+    {
+      "name": "Kevin Durant",
+      "rating": 95,
+      "pos": ["SF", "PF"],
+      "team": "Thunder",
+      "season": 2014,
+      "userBid": 3,
+      "cpuBid": 1,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "user",
+      "tie": false,
+      "paid": 3,
+      "before": {
+        "you": 4,
+        "them": 25
+      }
+    },
+    {
+      "name": "Tim Duncan",
+      "rating": 96,
+      "pos": ["PF", "C"],
+      "team": "Spurs",
+      "season": 2005,
+      "userBid": 1,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": true,
+      "winner": "user",
+      "tie": false,
+      "paid": 1,
+      "before": {
+        "you": 1,
+        "them": 25
+      }
+    }
+  ],
+  "s": {
+    "games": [
+      {
+        "game": 1,
+        "userScore": 134,
+        "cpuScore": 137,
+        "userWin": false,
+        "userHomeCourt": true
+      },
+      {
+        "game": 2,
+        "userScore": 135,
+        "cpuScore": 138,
+        "userWin": false,
+        "userHomeCourt": true
+      },
+      {
+        "game": 3,
+        "userScore": 134,
+        "cpuScore": 145,
+        "userWin": false,
+        "userHomeCourt": false
+      },
+      {
+        "game": 4,
+        "userScore": 144,
+        "cpuScore": 136,
+        "userWin": true,
+        "userHomeCourt": false
+      },
+      {
+        "game": 5,
+        "userScore": 139,
+        "cpuScore": 136,
+        "userWin": true,
+        "userHomeCourt": true
+      },
+      {
+        "game": 6,
+        "userScore": 140,
+        "cpuScore": 137,
+        "userWin": true,
+        "userHomeCourt": false
+      },
+      {
+        "game": 7,
+        "userScore": 150,
+        "cpuScore": 146,
+        "userWin": true,
+        "userHomeCourt": true
+      }
+    ],
+    "userWins": 4,
+    "cpuWins": 3,
+    "winner": "user"
+  },
+  "us": 97.125,
+  "cs": 97.925,
+  "left": {
+    "user": 0,
+    "cpu": 25
+  },
+  "user": {
+    "PG": {
+      "name": "Oscar Robertson",
+      "rating": 93,
+      "pos": ["PG"],
+      "team": "Royals",
+      "season": 1966,
+      "paid": 7,
+      "auto": false
+    },
+    "SG": {
+      "name": "Michael Jordan",
+      "rating": 99,
+      "pos": ["SG"],
+      "team": "Bulls",
+      "season": 1991,
+      "paid": 8,
+      "auto": false,
+      "star": true
+    },
+    "SF": {
+      "name": "Kevin Durant",
+      "rating": 95,
+      "pos": ["SF", "PF"],
+      "team": "Thunder",
+      "season": 2014,
+      "paid": 3,
+      "auto": false
+    },
+    "PF": {
+      "name": "Tim Duncan",
+      "rating": 96,
+      "pos": ["PF", "C"],
+      "team": "Spurs",
+      "season": 2005,
+      "paid": 1,
+      "auto": false
+    },
+    "C": {
+      "name": "Shaquille O'Neal",
+      "rating": 97,
+      "pos": ["C"],
+      "team": "Lakers",
+      "season": 2002,
+      "paid": 6,
+      "auto": false
+    }
+  },
+  "cpu": {
+    "PG": {
+      "name": "Jerry West",
+      "rating": 94,
+      "pos": ["PG", "SG"],
+      "team": "Lakers",
+      "season": 1970,
+      "paid": 0,
+      "auto": true
+    },
+    "SG": {
+      "name": "Kobe Bryant",
+      "rating": 96,
+      "pos": ["SG", "SF"],
+      "team": "Lakers",
+      "season": 2010,
+      "paid": 0,
+      "auto": true
+    },
+    "SF": {
+      "name": "LeBron James",
+      "rating": 99,
+      "pos": ["PF", "SF"],
+      "team": "Heat",
+      "season": 2013,
+      "paid": 0,
+      "auto": true,
+      "star": true
+    },
+    "PF": {
+      "name": "Hakeem Olajuwon",
+      "rating": 95,
+      "pos": ["C"],
+      "team": "Rockets",
+      "season": 1993,
+      "paid": 0,
+      "auto": true
+    },
+    "C": {
+      "name": "Moses Malone",
+      "rating": 98,
+      "pos": ["C"],
+      "team": "76ers",
+      "season": 1983,
+      "paid": 0,
+      "auto": true
+    }
+  },
+  "cut": {},
+  "adjust": {
+    "user": 1.125,
+    "cpu": 1.125
+  }
+}

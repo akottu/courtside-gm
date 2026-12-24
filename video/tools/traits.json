@@ -1,0 +1,202 @@
+{
+ "hot-hand": {
+  "name": "Hot Hand",
+  "emoji": "🔥",
+  "kind": "buff"
+ },
+ "sniper": {
+  "name": "Sniper",
+  "emoji": "🎯",
+  "kind": "buff"
+ },
+ "ice-water": {
+  "name": "Ice Water",
+  "emoji": "🧊",
+  "kind": "buff"
+ },
+ "iron-man": {
+  "name": "Iron Man",
+  "emoji": "💪",
+  "kind": "buff"
+ },
+ "home-cookin": {
+  "name": "Home Cookin'",
+  "emoji": "🏠",
+  "kind": "buff"
+ },
+ "contract-year": {
+  "name": "Contract Year",
+  "emoji": "💰",
+  "kind": "buff"
+ },
+ "chip-on-shoulder": {
+  "name": "Chip on Shoulder",
+  "emoji": "😤",
+  "kind": "buff"
+ },
+ "rookie-leap": {
+  "name": "Rookie Leap",
+  "emoji": "🌟",
+  "kind": "buff"
+ },
+ "floor-general": {
+  "name": "Floor General",
+  "emoji": "📣",
+  "kind": "buff"
+ },
+ "old-friends": {
+  "name": "Old Friends",
+  "emoji": "🤝",
+  "kind": "buff"
+ },
+ "era-brothers": {
+  "name": "Era Brothers",
+  "emoji": "🕰️",
+  "kind": "buff"
+ },
+ "alpha": {
+  "name": "Alpha",
+  "emoji": "👑",
+  "kind": "buff"
+ },
+ "coach-on-floor": {
+  "name": "Coach on the Floor",
+  "emoji": "🧠",
+  "kind": "buff"
+ },
+ "sixth-man": {
+  "name": "Sixth Man",
+  "emoji": "🔄",
+  "kind": "buff"
+ },
+ "frugal": {
+  "name": "Frugal",
+  "emoji": "💸",
+  "kind": "buff"
+ },
+ "lockdown": {
+  "name": "Lockdown",
+  "emoji": "🛡️",
+  "kind": "buff"
+ },
+ "trash-talker": {
+  "name": "Trash Talker",
+  "emoji": "🗣️",
+  "kind": "buff"
+ },
+ "rim-protector": {
+  "name": "Rim Protector",
+  "emoji": "🚫",
+  "kind": "buff"
+ },
+ "momentum-killer": {
+  "name": "Momentum Killer",
+  "emoji": "🧯",
+  "kind": "buff"
+ },
+ "hostile-crowd": {
+  "name": "Hostile Crowd",
+  "emoji": "🏟️",
+  "kind": "buff"
+ },
+ "crashing-out": {
+  "name": "Crashing Out",
+  "emoji": "💥",
+  "kind": "nerf"
+ },
+ "injury-prone": {
+  "name": "Injury Prone",
+  "emoji": "🚑",
+  "kind": "nerf"
+ },
+ "ego": {
+  "name": "Ego",
+  "emoji": "🎭",
+  "kind": "nerf"
+ },
+ "slow-starter": {
+  "name": "Slow Starter",
+  "emoji": "😴",
+  "kind": "nerf"
+ },
+ "choker": {
+  "name": "Choker",
+  "emoji": "😰",
+  "kind": "nerf"
+ },
+ "bad-traveler": {
+  "name": "Bad Traveler",
+  "emoji": "✈️",
+  "kind": "nerf"
+ },
+ "overpaid": {
+  "name": "Overpaid",
+  "emoji": "🤑",
+  "kind": "nerf"
+ },
+ "cold-streak": {
+  "name": "Cold Streak",
+  "emoji": "🥶",
+  "kind": "nerf"
+ },
+ "old-legs": {
+  "name": "Old Legs",
+  "emoji": "🧓",
+  "kind": "nerf"
+ },
+ "distracted": {
+  "name": "Distracted",
+  "emoji": "📱",
+  "kind": "nerf"
+ },
+ "locker-room-cancer": {
+  "name": "Locker Room Cancer",
+  "emoji": "☣️",
+  "kind": "nerf"
+ },
+ "out-of-era": {
+  "name": "Out of His Era",
+  "emoji": "⌛",
+  "kind": "nerf"
+ },
+ "too-many-cooks": {
+  "name": "Too Many Cooks",
+  "emoji": "🍳",
+  "kind": "nerf"
+ },
+ "ball-hog": {
+  "name": "Ball Hog",
+  "emoji": "🔒",
+  "kind": "nerf"
+ },
+ "no-spacing": {
+  "name": "No Spacing",
+  "emoji": "🧱",
+  "kind": "nerf"
+ },
+ "bad-vibes": {
+  "name": "Bad Vibes",
+  "emoji": "🌧️",
+  "kind": "nerf"
+ },
+ "wild-card": {
+  "name": "Wild Card",
+  "emoji": "🎲",
+  "kind": "nerf"
+ },
+ "old-rival": {
+  "name": "Old Rival",
+  "emoji": "⚔️",
+  "kind": "nerf"
+ },
+ "star-struck": {
+  "name": "Star-Struck",
+  "emoji": "👀",
+  "kind": "nerf"
+ },
+ "fast-break-liability": {
+  "name": "Fast Break Liability",
+  "emoji": "🏃",
+  "kind": "nerf"
+ }
+}

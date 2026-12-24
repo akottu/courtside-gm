@@ -1,0 +1,140 @@
+{
+  "name": "thats-what-it-takes",
+  "source": "thats-what-it-takes.mp3",
+  "bpm": 105.0,
+  "original": {
+    "P": 0.571429,
+    "t0": 0.141,
+    "bars": 73,
+    "end_bar": 73,
+    "sections": [
+      {
+        "bar": 0,
+        "bars": 4,
+        "level": "quiet"
+      },
+      {
+        "bar": 4,
+        "bars": 8,
+        "level": "quiet"
+      },
+      {
+        "bar": 12,
+        "bars": 8,
+        "level": "mid"
+      },
+      {
+        "bar": 20,
+        "bars": 8,
+        "level": "loud"
+      },
+      {
+        "bar": 28,
+        "bars": 8,
+        "level": "loud"
+      },
+      {
+        "bar": 36,
+        "bars": 16,
+        "level": "loud"
+      },
+      {
+        "bar": 52,
+        "bars": 8,
+        "level": "loud"
+      },
+      {
+        "bar": 60,
+        "bars": 8,
+        "level": "loud"
+      },
+      {
+        "bar": 68,
+        "bars": 5,
+        "level": "quiet"
+      }
+    ]
+  },
+  "cut": [40, 60],
+  "speed": 1.0105,
+  "2m": {
+    "P": 0.565492,
+    "t0": 0.1395,
+    "bars": 53.05,
+    "sections": [
+      {
+        "bar": 0,
+        "bars": 4,
+        "level": "quiet"
+      },
+      {
+        "bar": 4,
+        "bars": 8,
+        "level": "quiet"
+      },
+      {
+        "bar": 12,
+        "bars": 8,
+        "level": "mid"
+      },
+      {
+        "bar": 20,
+        "bars": 8,
+        "level": "loud"
+      },
+      {
+        "bar": 28,
+        "bars": 8,
+        "level": "loud"
+      },
+      {
+        "bar": 36,
+        "bars": 16,
+        "level": "loud"
+      },
+      {
+        "bar": 40,
+        "bars": 8,
+        "level": "loud"
+      },
+      {
+        "bar": 48,
+        "bars": 5,
+        "level": "quiet"
+      }
+    ]
+  },
+  "short": {
+    "P": 0.565492,
+    "t0": 0.0,
+    "from_bar": 24,
+    "bars": 26.53,
+    "sections": [
+      {
+        "bar": 0,
+        "bars": 8,
+        "level": "loud"
+      },
+      {
+        "bar": 4,
+        "bars": 8,
+        "level": "loud"
+      },
+      {
+        "bar": 12,
+        "bars": 16,
+        "level": "loud"
+      },
+      {
+        "bar": 16,
+        "bars": 8,
+        "level": "loud"
+      },
+      {
+        "bar": 24,
+        "bars": 5,
+        "level": "quiet"
+      }
+    ]
+  }
+}

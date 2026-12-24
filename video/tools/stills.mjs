@@ -9,6 +9,7 @@ mkdirSync(out, { recursive: true });
 const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
 const page = await browser.newPage({ viewport: { width, height } });
 page.on("pageerror", (e) => console.log("page error:", e.message));
+page.on("console", (m) => console.log("console:", m.text()));
 await page.goto(url);
 await page.evaluate(() => window.ready);
 for (const t of times.map(Number)) {

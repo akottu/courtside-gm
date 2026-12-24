@@ -1,0 +1,364 @@
+{
+  "score": 12.6,
+  "trailed": true,
+  "seed": "trailer-downhill-2k-covers-183",
+  "mode": "downhill",
+  "pool": "2k-covers",
+  "rounds": [
+    {
+      "name": "Zion Williamson",
+      "rating": 88,
+      "pos": ["PF"],
+      "team": "Pelicans",
+      "season": 2023,
+      "userBid": 3,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": true,
+      "winner": "user",
+      "tie": false,
+      "paid": 3,
+      "before": {
+        "you": 25,
+        "them": 25
+      }
+    },
+    {
+      "name": "Pau Gasol",
+      "rating": 91,
+      "pos": ["C", "PF"],
+      "team": "Lakers",
+      "season": 2009,
+      "userBid": 2,
+      "cpuBid": 3,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "cpu",
+      "tie": false,
+      "paid": 3,
+      "before": {
+        "you": 22,
+        "them": 25
+      }
+    },
+    {
+      "name": "Kobe Bryant",
+      "rating": 99,
+      "pos": ["SG"],
+      "team": "Lakers",
+      "season": 2009,
+      "userBid": 1,
+      "cpuBid": 2,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "cpu",
+      "tie": false,
+      "paid": 2,
+      "before": {
+        "you": 22,
+        "them": 22
+      }
+    },
+    {
+      "name": "Danilo Gallinari",
+      "rating": 87,
+      "pos": ["SF", "PF"],
+      "team": "Clippers",
+      "season": 2019,
+      "userBid": 0,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": true,
+      "winner": "user",
+      "tie": false,
+      "paid": 0,
+      "before": {
+        "you": 22,
+        "them": 20
+      }
+    },
+    {
+      "name": "Marc Gasol",
+      "rating": 91,
+      "pos": ["C"],
+      "team": "Grizzlies",
+      "season": 2013,
+      "userBid": 0,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": true,
+      "winner": "user",
+      "tie": false,
+      "paid": 0,
+      "before": {
+        "you": 22,
+        "them": 20
+      }
+    },
+    {
+      "name": "Derrick Rose",
+      "rating": 95,
+      "pos": ["PG"],
+      "team": "Bulls",
+      "season": 2011,
+      "userBid": 0,
+      "cpuBid": 1,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "cpu",
+      "tie": false,
+      "paid": 1,
+      "before": {
+        "you": 22,
+        "them": 20
+      }
+    },
+    {
+      "name": "Chris Paul",
+      "rating": 94,
+      "pos": ["PG"],
+      "team": "Clippers",
+      "season": 2015,
+      "userBid": 0,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": null,
+      "tie": true,
+      "paid": 0,
+      "before": {
+        "you": 22,
+        "them": 19
+      }
+    },
+    {
+      "name": "Michael Jordan",
+      "rating": 99,
+      "pos": ["SG"],
+      "team": "Bulls",
+      "season": 1991,
+      "userBid": 0,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": null,
+      "tie": true,
+      "paid": 0,
+      "before": {
+        "you": 22,
+        "them": 19
+      }
+    },
+    {
+      "name": "Blake Griffin",
+      "rating": 91,
+      "pos": ["PF"],
+      "team": "Clippers",
+      "season": 2015,
+      "userBid": 0,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": null,
+      "tie": true,
+      "paid": 0,
+      "before": {
+        "you": 22,
+        "them": 19
+      }
+    },
+    {
+      "name": "LeBron James",
+      "rating": 99,
+      "pos": ["SF", "PF", "PG"],
+      "team": "Heat",
+      "season": 2012,
+      "userBid": 0,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": true,
+      "winner": "user",
+      "tie": false,
+      "paid": 0,
+      "before": {
+        "you": 22,
+        "them": 19
+      }
+    },
+    {
+      "name": "Chris Paul",
+      "rating": 94,
+      "pos": ["PG"],
+      "team": "Clippers",
+      "season": 2015,
+      "userBid": 0,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": true,
+      "winner": "user",
+      "tie": false,
+      "paid": 0,
+      "before": {
+        "you": 22,
+        "them": 19
+      }
+    }
+  ],
+  "s": {
+    "games": [
+      {
+        "game": 1,
+        "userScore": 135,
+        "cpuScore": 142,
+        "userWin": false,
+        "userHomeCourt": true
+      },
+      {
+        "game": 2,
+        "userScore": 131,
+        "cpuScore": 130,
+        "userWin": true,
+        "userHomeCourt": true
+      },
+      {
+        "game": 3,
+        "userScore": 137,
+        "cpuScore": 132,
+        "userWin": true,
+        "userHomeCourt": false
+      },
+      {
+        "game": 4,
+        "userScore": 126,
+        "cpuScore": 138,
+        "userWin": false,
+        "userHomeCourt": false
+      },
+      {
+        "game": 5,
+        "userScore": 138,
+        "cpuScore": 140,
+        "userWin": false,
+        "userHomeCourt": true
+      },
+      {
+        "game": 6,
+        "userScore": 142,
+        "cpuScore": 140,
+        "userWin": true,
+        "userHomeCourt": false
+      },
+      {
+        "game": 7,
+        "userScore": 137,
+        "cpuScore": 132,
+        "userWin": true,
+        "userHomeCourt": true
+      }
+    ],
+    "userWins": 4,
+    "cpuWins": 3,
+    "winner": "user"
+  },
+  "us": 92.2,
+  "cs": 96.19999999999999,
+  "left": {
+    "user": 22,
+    "cpu": 19
+  },
+  "user": {
+    "PG": {
+      "name": "LeBron James",
+      "rating": 99,
+      "pos": ["SF", "PF", "PG"],
+      "team": "Heat",
+      "season": 2012,
+      "paid": 0,
+      "auto": false
+    },
+    "SG": {
+      "name": "Chris Paul",
+      "rating": 94,
+      "pos": ["PG"],
+      "team": "Clippers",
+      "season": 2015,
+      "paid": 0,
+      "auto": false
+    },
+    "SF": {
+      "name": "Danilo Gallinari",
+      "rating": 87,
+      "pos": ["SF", "PF"],
+      "team": "Clippers",
+      "season": 2019,
+      "paid": 0,
+      "auto": false
+    },
+    "PF": {
+      "name": "Zion Williamson",
+      "rating": 88,
+      "pos": ["PF"],
+      "team": "Pelicans",
+      "season": 2023,
+      "paid": 3,
+      "auto": false
+    },
+    "C": {
+      "name": "Marc Gasol",
+      "rating": 91,
+      "pos": ["C"],
+      "team": "Grizzlies",
+      "season": 2013,
+      "paid": 0,
+      "auto": false
+    }
+  },
+  "cpu": {
+    "PG": {
+      "name": "Derrick Rose",
+      "rating": 95,
+      "pos": ["PG"],
+      "team": "Bulls",
+      "season": 2011,
+      "paid": 1,
+      "auto": false
+    },
+    "SG": {
+      "name": "Kobe Bryant",
+      "rating": 99,
+      "pos": ["SG"],
+      "team": "Lakers",
+      "season": 2009,
+      "paid": 2,
+      "auto": false
+    },
+    "SF": {
+      "name": "Michael Jordan",
+      "rating": 99,
+      "pos": ["SG"],
+      "team": "Bulls",
+      "season": 1991,
+      "paid": 0,
+      "auto": true
+    },
+    "PF": {
+      "name": "Blake Griffin",
+      "rating": 91,
+      "pos": ["PF"],
+      "team": "Clippers",
+      "season": 2015,
+      "paid": 0,
+      "auto": true
+    },
+    "C": {
+      "name": "Pau Gasol",
+      "rating": 91,
+      "pos": ["C", "PF"],
+      "team": "Lakers",
+      "season": 2009,
+      "paid": 3,
+      "auto": false
+    }
+  },
+  "cut": {}
+}

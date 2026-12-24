@@ -11,6 +11,9 @@ Trailers and Shorts for the Zoltaba YouTube channel: a draft played on the site,
 | `templates/full-gm/`, `templates/full-gm-short/` | Full GM on Til I Hear 'Em Say: 13-man rosters with a bench (`benchGrid`), $100 each; they spend $56 on Kareem and get ten free, you spread it over thirteen, Bird for $7, down 2–3, win in 7. Played on the engine with `tools/play_full_gm.ts`. |
 | `templates/snake/`, `templates/snake-short/` | Snake Draft on Free Me: no money, a board of twelve and the 1-2-2-2-2-1 order along the top; they take Bird first, you answer with Jordan and Willis Reed, Game 7 position by position, you win in 7. Played on the engine with `tools/play_snake.ts`. |
 | `templates/mystery/`, `templates/mystery-short/` | Mystery's trailer and Short on Anxiety: the hidden-player card (`shared/mystery-card.js`), hints bought on the beat, the card flipping to reveal him.                                                                                                            |
+| `templates/auction/`, `templates/auction-short/` | Any 1v1 auction mode, laid out on its song by itself: `?g=<game folder>` loads the game's `video.js` (window.V: title card, hook, rounds, lineups, series, recap) and the song's bars and sections (`music/fits/<song>.js`). The hook lands on the first drop, the deciding game on the last big drop, the draft fills the bars between. Each mode's way of bidding: sealed, second price (`pays`), rising (Bidding War), falling (Falling Price), pairs (Package Deal), traits (X-Factor), "put up by" (Nomination), market ticks (Stock Market), 3-on-3 and one game to 21 (Blacktop). Used for Blacktop, X-Factor, Nomination, Bidding War, Package Deal, Second Price, Falling Price, One-Man Show, Luxury Tax, Stock Market and the Daily Draft, Weekly Challenge and Mode of the Week. |
+| `templates/run/`, `templates/run-short/` | The solo runs (Gauntlet, Cinderella, Survivor, Playoff Run): a path of rounds along the top, each round's teams, power and result, quick rounds four to a bar, the last one on the climax. |
+| `templates/franchise/`, `templates/franchise-short/` | Franchise of the Month: a month of real claims (read with a `select`, replayed through the engine's claim rules by `tools/play_franchise.ts`), the calendar, prices dropping, the 13 seats, the power climbing to Triple Digits. |
 | `shared/`                                        | What both use: `components.js` (player card, bid result, bid rows and revealed bids, court, bid pad) and `assets/` (Barlow and Geist fonts, the app icon).                                                                                                       |
 | `games/<game>/`                                  | One game's players: `players.json` (who, which season and team, rating, chips) and `players.js`, made from it by `tools/make_players.tsx`.                                                                                                                       |
 | `music/`                                         | `tracks.json` (every soundtrack: credit, beats, sections, which modes use it) and `recipes/` (rebuild each soundtrack from the original song).                                                                                                                   |
@@ -45,6 +48,21 @@ Every soundtrack is leveled to **-14 LUFS, true peak -1 dB** (`tools/normalize.s
    ffmpeg -i /tmp/video.mp4 -i /tmp/music/no-filter-2m.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -t 120 -movflags +faststart trailer.mp4
    ```
    The Short: `templates/short/`, `1080x1920`, sections `0 1 2 3`, `no-filter-short.wav`, `-shortest`. Render runs about 10 minutes for a trailer, 5 for a Short; re-render just the sections you changed (`render.mjs ... 3,4`).
+
+## Making a mode's video from a played game
+
+```bash
+python3 video/tools/fit_song.py song.mp3 <song> <music dir>            # <song>-2m.wav, <song>-short.wav (-14 LUFS), music/fits/<song>.js
+python3 video/tools/audio_env.py <music dir>/<song>-2m.wav video/music/env/<song>-2m.js   # and -short
+npx tsx video/tools/play_mode.ts <mode> <pool> all-star 250 sims.json  # plays the mode on the engine; the best games
+python3 video/tools/make_video.py sims.json <seed> video/games/<g> video/games/<g>/overrides.json   # video.js (+ players.json)
+npx tsx video/tools/make_players.tsx video/games/<g>/players.json video/games/<g>/players.js
+node video/tools/plan.mjs "http://localhost:8095/templates/auction/index.html?g=<g>"  # where each part lands, in bars
+```
+
+`overrides.json` holds the words (lines on rounds, the recap, the Short's hook); the rest comes from the game.
+Solo runs: `play_run.ts` (Gauntlet, Cinderella, Survivor; `USER_BRAIN=legend` bids for you as a Legend CPU would),
+`play_playoff.ts`, then `make_run.py`.
 
 ## How the pages work
 

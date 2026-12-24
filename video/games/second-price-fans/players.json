@@ -1,0 +1,77 @@
+{
+  "dropChips": ["All-Star"],
+  "maxChips": 2,
+  "careerLine": false,
+  "players": [
+    {
+      "name": "Michael Jordan",
+      "team": "Bulls",
+      "year": 1997,
+      "rating": 98,
+      "pos": ["SG"]
+    },
+    {
+      "name": "Luka Doncic",
+      "team": "Lakers",
+      "year": 2026,
+      "rating": 93,
+      "pos": ["PG", "SG"]
+    },
+    {
+      "name": "LeBron James",
+      "team": "Lakers",
+      "year": 2023,
+      "rating": 91,
+      "pos": ["PF", "SF"]
+    },
+    {
+      "name": "Stephen Curry",
+      "team": "Warriors",
+      "year": 2015,
+      "rating": 97,
+      "pos": ["PG"]
+    },
+    {
+      "name": "George Gervin",
+      "team": "Spurs",
+      "year": 1980,
+      "rating": 91,
+      "pos": ["SG", "SF"]
+    },
+    {
+      "name": "Yao Ming",
+      "team": "Rockets",
+      "year": 2006,
+      "rating": 89,
+      "pos": ["C"]
+    },
+    {
+      "name": "Grant Hill",
+      "team": "Pistons",
+      "year": 1995,
+      "rating": 87,
+      "pos": ["SF"]
+    },
+    {
+      "name": "Kevin Garnett",
+      "team": "Celtics",
+      "year": 2008,
+      "rating": 96,
+      "pos": ["PF", "C"]
+    },
+    {
+      "name": "Rick Barry",
+      "team": "Warriors",
+      "year": 1976,
+      "rating": 91,
+      "pos": ["SF"]
+    },
+    {
+      "name": "Moses Malone",
+      "team": "76ers",
+      "year": 1984,
+      "rating": 88,
+      "pos": ["C"]
+    }
+  ]
+}

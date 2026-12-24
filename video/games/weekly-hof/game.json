@@ -1,0 +1,292 @@
+{
+  "score": 9.8,
+  "trailed": true,
+  "seed": "trailer-standard-hall-of-fame-65",
+  "mode": "standard",
+  "pool": "hall-of-fame",
+  "rounds": [
+    {
+      "name": "Scottie Pippen",
+      "rating": 95,
+      "pos": ["SF", "PG"],
+      "team": "Bulls",
+      "season": 1996,
+      "userBid": 7,
+      "cpuBid": 13,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "cpu",
+      "tie": false,
+      "paid": 13,
+      "before": {
+        "you": 25,
+        "them": 25
+      }
+    },
+    {
+      "name": "Magic Johnson",
+      "rating": 99,
+      "pos": ["PG", "SF", "SG"],
+      "team": "Lakers",
+      "season": 1987,
+      "userBid": 7,
+      "cpuBid": 9,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "cpu",
+      "tie": false,
+      "paid": 9,
+      "before": {
+        "you": 25,
+        "them": 12
+      }
+    },
+    {
+      "name": "Artis Gilmore",
+      "rating": 91,
+      "pos": ["C"],
+      "team": "Colonels",
+      "season": 1973,
+      "userBid": 4,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": true,
+      "winner": "user",
+      "tie": false,
+      "paid": 4,
+      "before": {
+        "you": 25,
+        "them": 3
+      }
+    },
+    {
+      "name": "Sidney Moncrief",
+      "rating": 93,
+      "pos": ["SG", "PG"],
+      "team": "Bucks",
+      "season": 1983,
+      "userBid": 6,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": true,
+      "winner": "user",
+      "tie": false,
+      "paid": 6,
+      "before": {
+        "you": 21,
+        "them": 3
+      }
+    },
+    {
+      "name": "Chris Webber",
+      "rating": 91,
+      "pos": ["PF", "C"],
+      "team": "Kings",
+      "season": 2001,
+      "userBid": 5,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": true,
+      "winner": "user",
+      "tie": false,
+      "paid": 5,
+      "before": {
+        "you": 15,
+        "them": 3
+      }
+    },
+    {
+      "name": "Dave Bing",
+      "rating": 90,
+      "pos": ["PG", "SG"],
+      "team": "Pistons",
+      "season": 1971,
+      "userBid": 4,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": true,
+      "winner": "user",
+      "tie": false,
+      "paid": 4,
+      "before": {
+        "you": 10,
+        "them": 3
+      }
+    },
+    {
+      "name": "Gus Johnson",
+      "rating": 89,
+      "pos": ["PF", "SF"],
+      "team": "Bullets",
+      "season": 1971,
+      "userBid": 6,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": true,
+      "winner": "user",
+      "tie": false,
+      "paid": 6,
+      "before": {
+        "you": 6,
+        "them": 3
+      }
+    }
+  ],
+  "s": {
+    "games": [
+      {
+        "game": 1,
+        "userScore": 139,
+        "cpuScore": 128,
+        "userWin": true,
+        "userHomeCourt": true
+      },
+      {
+        "game": 2,
+        "userScore": 142,
+        "cpuScore": 143,
+        "userWin": false,
+        "userHomeCourt": true
+      },
+      {
+        "game": 3,
+        "userScore": 133,
+        "cpuScore": 139,
+        "userWin": false,
+        "userHomeCourt": false
+      },
+      {
+        "game": 4,
+        "userScore": 137,
+        "cpuScore": 133,
+        "userWin": true,
+        "userHomeCourt": false
+      },
+      {
+        "game": 5,
+        "userScore": 141,
+        "cpuScore": 132,
+        "userWin": true,
+        "userHomeCourt": true
+      },
+      {
+        "game": 6,
+        "userScore": 128,
+        "cpuScore": 140,
+        "userWin": false,
+        "userHomeCourt": false
+      },
+      {
+        "game": 7,
+        "userScore": 136,
+        "cpuScore": 133,
+        "userWin": true,
+        "userHomeCourt": true
+      }
+    ],
+    "userWins": 4,
+    "cpuWins": 3,
+    "winner": "user"
+  },
+  "us": 90.8,
+  "cs": 92.19999999999999,
+  "left": {
+    "user": 0,
+    "cpu": 3
+  },
+  "user": {
+    "PG": {
+      "name": "Sidney Moncrief",
+      "rating": 93,
+      "pos": ["SG", "PG"],
+      "team": "Bucks",
+      "season": 1983,
+      "paid": 6,
+      "auto": false
+    },
+    "SG": {
+      "name": "Dave Bing",
+      "rating": 90,
+      "pos": ["PG", "SG"],
+      "team": "Pistons",
+      "season": 1971,
+      "paid": 4,
+      "auto": false
+    },
+    "SF": {
+      "name": "Gus Johnson",
+      "rating": 89,
+      "pos": ["PF", "SF"],
+      "team": "Bullets",
+      "season": 1971,
+      "paid": 6,
+      "auto": false
+    },
+    "PF": {
+      "name": "Chris Webber",
+      "rating": 91,
+      "pos": ["PF", "C"],
+      "team": "Kings",
+      "season": 2001,
+      "paid": 5,
+      "auto": false
+    },
+    "C": {
+      "name": "Artis Gilmore",
+      "rating": 91,
+      "pos": ["C"],
+      "team": "Colonels",
+      "season": 1973,
+      "paid": 4,
+      "auto": false
+    }
+  },
+  "cpu": {
+    "PG": {
+      "name": "Scottie Pippen",
+      "rating": 95,
+      "pos": ["SF", "PG"],
+      "team": "Bulls",
+      "season": 1996,
+      "paid": 13,
+      "auto": false
+    },
+    "SG": {
+      "name": "Carl Braun",
+      "rating": 84,
+      "pos": ["SG", "PG"],
+      "team": "Knicks",
+      "season": 1954,
+      "paid": 0,
+      "auto": true
+    },
+    "SF": {
+      "name": "Magic Johnson",
+      "rating": 99,
+      "pos": ["PG", "SF", "SG"],
+      "team": "Lakers",
+      "season": 1987,
+      "paid": 9,
+      "auto": false
+    },
+    "PF": {
+      "name": "Toni Kukoc",
+      "rating": 86,
+      "pos": ["SF", "PF"],
+      "team": "Bulls",
+      "season": 1999,
+      "paid": 0,
+      "auto": true
+    },
+    "C": {
+      "name": "Jerry Lucas",
+      "rating": 89,
+      "pos": ["C", "PF"],
+      "team": "Knicks",
+      "season": 1972,
+      "paid": 0,
+      "auto": true
+    }
+  },
+  "cut": {}
+}

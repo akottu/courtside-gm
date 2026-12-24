@@ -1,0 +1,24 @@
+{
+  "rounds": {
+    "0": { "key": true, "line": "You bid $9 on Jordan. You pay their $7." },
+    "3": { "line": "They bid $10 on Curry. They pay your $8." },
+    "7": { "key": true, "line": "$12 on Garnett. They passed. He costs $1." },
+    "8": { "key": true, "line": "$13 on Rick Barry. You pay their $1." }
+  },
+  "lineup": { "header": "Underdogs by a hair", "line": "Jordan, Garnett, Gervin, Barry, Hill. $12 still in the bank." },
+  "series": { "lead": "Down 1–3. Now 3–3." },
+  "win": { "line": "Bid what he's worth. Pay what they think." },
+  "recap": {
+    "title": "Paid their price",
+    "tiles": [
+      ["Series", "4–3", "From 1–3 down", true],
+      ["Garnett", "$1", "Bid $12", false],
+      ["You spent", "$13", "Bid $41 in all", false]
+    ]
+  },
+  "short": {
+    "hook": "Win at their price",
+    "line": "The top bid wins. It pays the other bid.",
+    "winLine": "Bid big. Pay small."
+  }
+}

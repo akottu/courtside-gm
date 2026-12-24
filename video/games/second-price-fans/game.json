@@ -1,0 +1,328 @@
+{
+  "score": 12.2,
+  "trailed": true,
+  "seed": "trailer-second-price-fan-favorites-94",
+  "mode": "second-price",
+  "pool": "fan-favorites",
+  "rounds": [
+    {
+      "name": "Michael Jordan",
+      "rating": 98,
+      "pos": ["SG"],
+      "team": "Bulls",
+      "season": 1997,
+      "userBid": 9,
+      "cpuBid": 7,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "user",
+      "tie": false,
+      "paid": 7,
+      "before": {
+        "you": 25,
+        "them": 25
+      }
+    },
+    {
+      "name": "Luka Doncic",
+      "rating": 93,
+      "pos": ["PG", "SG"],
+      "team": "Lakers",
+      "season": 2026,
+      "userBid": 5,
+      "cpuBid": 6,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "cpu",
+      "tie": false,
+      "paid": 5,
+      "before": {
+        "you": 18,
+        "them": 25
+      }
+    },
+    {
+      "name": "LeBron James",
+      "rating": 91,
+      "pos": ["PF", "SF"],
+      "team": "Lakers",
+      "season": 2023,
+      "userBid": 3,
+      "cpuBid": 9,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "cpu",
+      "tie": false,
+      "paid": 3,
+      "before": {
+        "you": 18,
+        "them": 20
+      }
+    },
+    {
+      "name": "Stephen Curry",
+      "rating": 97,
+      "pos": ["PG"],
+      "team": "Warriors",
+      "season": 2015,
+      "userBid": 8,
+      "cpuBid": 10,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "cpu",
+      "tie": false,
+      "paid": 8,
+      "before": {
+        "you": 18,
+        "them": 17
+      }
+    },
+    {
+      "name": "George Gervin",
+      "rating": 91,
+      "pos": ["SG", "SF"],
+      "team": "Spurs",
+      "season": 1980,
+      "userBid": 5,
+      "cpuBid": 3,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "user",
+      "tie": false,
+      "paid": 3,
+      "before": {
+        "you": 18,
+        "them": 9
+      }
+    },
+    {
+      "name": "Yao Ming",
+      "rating": 89,
+      "pos": ["C"],
+      "team": "Rockets",
+      "season": 2006,
+      "userBid": 2,
+      "cpuBid": 7,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "cpu",
+      "tie": false,
+      "paid": 2,
+      "before": {
+        "you": 15,
+        "them": 9
+      }
+    },
+    {
+      "name": "Grant Hill",
+      "rating": 87,
+      "pos": ["SF"],
+      "team": "Pistons",
+      "season": 1995,
+      "userBid": 2,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": true,
+      "winner": "user",
+      "tie": false,
+      "paid": 1,
+      "before": {
+        "you": 15,
+        "them": 7
+      }
+    },
+    {
+      "name": "Kevin Garnett",
+      "rating": 96,
+      "pos": ["PF", "C"],
+      "team": "Celtics",
+      "season": 2008,
+      "userBid": 12,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": true,
+      "winner": "user",
+      "tie": false,
+      "paid": 1,
+      "before": {
+        "you": 14,
+        "them": 7
+      }
+    },
+    {
+      "name": "Rick Barry",
+      "rating": 91,
+      "pos": ["SF"],
+      "team": "Warriors",
+      "season": 1976,
+      "userBid": 13,
+      "cpuBid": 1,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "user",
+      "tie": false,
+      "paid": 1,
+      "before": {
+        "you": 13,
+        "them": 7
+      }
+    }
+  ],
+  "s": {
+    "games": [
+      {
+        "game": 1,
+        "userScore": 138,
+        "cpuScore": 137,
+        "userWin": true,
+        "userHomeCourt": true
+      },
+      {
+        "game": 2,
+        "userScore": 136,
+        "cpuScore": 137,
+        "userWin": false,
+        "userHomeCourt": true
+      },
+      {
+        "game": 3,
+        "userScore": 131,
+        "cpuScore": 136,
+        "userWin": false,
+        "userHomeCourt": false
+      },
+      {
+        "game": 4,
+        "userScore": 128,
+        "cpuScore": 132,
+        "userWin": false,
+        "userHomeCourt": false
+      },
+      {
+        "game": 5,
+        "userScore": 138,
+        "cpuScore": 135,
+        "userWin": true,
+        "userHomeCourt": true
+      },
+      {
+        "game": 6,
+        "userScore": 142,
+        "cpuScore": 137,
+        "userWin": true,
+        "userHomeCourt": false
+      },
+      {
+        "game": 7,
+        "userScore": 139,
+        "cpuScore": 123,
+        "userWin": true,
+        "userHomeCourt": true
+      }
+    ],
+    "userWins": 4,
+    "cpuWins": 3,
+    "winner": "user"
+  },
+  "us": 91.8,
+  "cs": 92,
+  "left": {
+    "user": 12,
+    "cpu": 7
+  },
+  "user": {
+    "PG": {
+      "name": "George Gervin",
+      "rating": 91,
+      "pos": ["SG", "SF"],
+      "team": "Spurs",
+      "season": 1980,
+      "paid": 3,
+      "auto": false
+    },
+    "SG": {
+      "name": "Michael Jordan",
+      "rating": 98,
+      "pos": ["SG"],
+      "team": "Bulls",
+      "season": 1997,
+      "paid": 7,
+      "auto": false
+    },
+    "SF": {
+      "name": "Rick Barry",
+      "rating": 91,
+      "pos": ["SF"],
+      "team": "Warriors",
+      "season": 1976,
+      "paid": 1,
+      "auto": false
+    },
+    "PF": {
+      "name": "Grant Hill",
+      "rating": 87,
+      "pos": ["SF"],
+      "team": "Pistons",
+      "season": 1995,
+      "paid": 1,
+      "auto": false
+    },
+    "C": {
+      "name": "Kevin Garnett",
+      "rating": 96,
+      "pos": ["PF", "C"],
+      "team": "Celtics",
+      "season": 2008,
+      "paid": 1,
+      "auto": false
+    }
+  },
+  "cpu": {
+    "PG": {
+      "name": "Stephen Curry",
+      "rating": 97,
+      "pos": ["PG"],
+      "team": "Warriors",
+      "season": 2015,
+      "paid": 8,
+      "auto": false
+    },
+    "SG": {
+      "name": "Luka Doncic",
+      "rating": 93,
+      "pos": ["PG", "SG"],
+      "team": "Lakers",
+      "season": 2026,
+      "paid": 5,
+      "auto": false
+    },
+    "SF": {
+      "name": "LeBron James",
+      "rating": 91,
+      "pos": ["PF", "SF"],
+      "team": "Lakers",
+      "season": 2023,
+      "paid": 3,
+      "auto": false
+    },
+    "PF": {
+      "name": "Moses Malone",
+      "rating": 88,
+      "pos": ["C"],
+      "team": "76ers",
+      "season": 1984,
+      "paid": 0,
+      "auto": true
+    },
+    "C": {
+      "name": "Yao Ming",
+      "rating": 89,
+      "pos": ["C"],
+      "team": "Rockets",
+      "season": 2006,
+      "paid": 2,
+      "auto": false
+    }
+  },
+  "cut": {}
+}

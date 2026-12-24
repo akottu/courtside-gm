@@ -271,5 +271,556 @@
         "note": "Its own edit: the first hook (bars 28-44 of the original), then the second pre-hook and the last hook (60-84), at the same speed, rising from 30% over the first bar, fading over the last 2.5s."
       }
     }
+  },
+  "what-you-gonna-be": {
+    "title": "What You Gonna Be",
+    "artist": "NEFFEX",
+    "mood": "hype",
+    "credit": "Music: NEFFEX - What You Gonna Be",
+    "license": "NEFFEX releases his music free for creators to use with credit; put the credit line in every description.",
+    "original": "What You Gonna Be.mp3 (104.987 BPM, 69 bars)",
+    "recipe": "python3 video/tools/fit_song.py <song>.mp3 what-you-gonna-be <out dir>",
+    "modes": ["blacktop"],
+    "edits": {
+      "2m": {
+        "file": "what-you-gonna-be-2m.wav",
+        "seconds": 120,
+        "bpm": 106.0,
+        "P": 0.566024,
+        "t0": 0.0267,
+        "sections_bars": {
+          "0": "quiet",
+          "4": "mid",
+          "20": "mid",
+          "28": "loud",
+          "36": "mid",
+          "40": "mid",
+          "44": "loud"
+        },
+        "template": "templates/auction (or run, franchise)",
+        "note": "Bars [36, 52) cut, then x1.00967 to 2:00 (music/fits/what-you-gonna-be.json)."
+      },
+      "short": {
+        "file": "what-you-gonna-be-short.wav",
+        "seconds": 60,
+        "bpm": 106.0,
+        "P": 0.566024,
+        "t0": 0.0,
+        "sections_bars": {
+          "0": "mid",
+          "2": "loud",
+          "10": "mid",
+          "14": "mid",
+          "18": "loud"
+        },
+        "template": "templates/auction-short (or run-short, franchise-short)",
+        "note": "From the 2:00 edit's bar 26, rising in over a bar."
+      }
+    }
+  },
+  "go": {
+    "title": "Go",
+    "artist": "NEFFEX",
+    "mood": "hype",
+    "credit": "Music: NEFFEX - Go",
+    "license": "NEFFEX releases his music free for creators to use with credit; put the credit line in every description.",
+    "original": "Go.mp3 (90.0 BPM, 59 bars)",
+    "recipe": "python3 video/tools/fit_song.py <song>.mp3 go <out dir>",
+    "modes": ["xfactor"],
+    "edits": {
+      "2m": {
+        "file": "go-2m.wav",
+        "seconds": 120,
+        "bpm": 87.25,
+        "P": 0.687663,
+        "t0": 1.7467,
+        "sections_bars": {
+          "0": "quiet",
+          "4": "mid",
+          "8": "mid",
+          "24": "loud",
+          "32": "loud",
+          "40": "quiet"
+        },
+        "template": "templates/auction (or run, franchise)",
+        "note": "Bars [32, 48) cut, then x0.96947 to 2:00 (music/fits/go.json)."
+      },
+      "short": {
+        "file": "go-short.wav",
+        "seconds": 60,
+        "bpm": 87.25,
+        "P": 0.687663,
+        "t0": 0.0,
+        "sections_bars": {
+          "0": "mid",
+          "4": "loud",
+          "12": "loud",
+          "20": "quiet"
+        },
+        "template": "templates/auction-short (or run-short, franchise-short)",
+        "note": "From the 2:00 edit's bar 20, rising in over a bar."
+      }
+    }
+  },
+  "statement": {
+    "title": "Statement",
+    "artist": "NEFFEX",
+    "mood": "hype",
+    "credit": "Music: NEFFEX - Statement",
+    "license": "NEFFEX releases his music free for creators to use with credit; put the credit line in every description.",
+    "original": "Statement.mp3 (95.0 BPM, 73 bars)",
+    "recipe": "python3 video/tools/fit_song.py <song>.mp3 statement <out dir>",
+    "modes": ["nomination"],
+    "edits": {
+      "2m": {
+        "file": "statement-2m.wav",
+        "seconds": 120,
+        "bpm": 98.01,
+        "P": 0.6122,
+        "t0": 0.032,
+        "sections_bars": {
+          "0": "mid",
+          "4": "loud",
+          "12": "mid",
+          "20": "loud",
+          "32": "mid",
+          "36": "loud",
+          "44": "mid"
+        },
+        "template": "templates/auction (or run, franchise)",
+        "note": "Bars [32, 56) cut, then x1.03165 to 2:00 (music/fits/statement.json)."
+      },
+      "short": {
+        "file": "statement-short.wav",
+        "seconds": 60,
+        "bpm": 98.01,
+        "P": 0.6122,
+        "t0": 0.0,
+        "sections_bars": {
+          "0": "loud",
+          "12": "mid",
+          "16": "loud",
+          "24": "mid"
+        },
+        "template": "templates/auction-short (or run-short, franchise-short)",
+        "note": "From the 2:00 edit's bar 20, rising in over a bar."
+      }
+    }
+  },
+  "retribution": {
+    "title": "Retribution",
+    "artist": "NEFFEX",
+    "mood": "hype",
+    "credit": "Music: NEFFEX - Retribution",
+    "license": "NEFFEX releases his music free for creators to use with credit; put the credit line in every description.",
+    "original": "Retribution.mp3 (150.0 BPM, 89 bars)",
+    "recipe": "python3 video/tools/fit_song.py <song>.mp3 retribution <out dir>",
+    "modes": ["bidding-war"],
+    "edits": {
+      "2m": {
+        "file": "retribution-2m.wav",
+        "seconds": 120,
+        "bpm": 155.51,
+        "P": 0.385815,
+        "t0": 1.1922,
+        "sections_bars": {
+          "0": "mid",
+          "8": "mid",
+          "24": "quiet",
+          "28": "mid",
+          "32": "loud",
+          "48": "loud",
+          "52": "loud",
+          "68": "mid",
+          "72": "quiet"
+        },
+        "template": "templates/auction (or run, franchise)",
+        "note": "Bars [48, 60) cut, then x1.03677 to 2:00 (music/fits/retribution.json)."
+      },
+      "short": {
+        "file": "retribution-short.wav",
+        "seconds": 60,
+        "bpm": 155.51,
+        "P": 0.385815,
+        "t0": 0.0,
+        "sections_bars": {
+          "0": "mid",
+          "4": "loud",
+          "20": "loud",
+          "24": "loud"
+        },
+        "template": "templates/auction-short (or run-short, franchise-short)",
+        "note": "From the 2:00 edit's bar 28, rising in over a bar."
+      }
+    }
+  },
+  "thats-what-it-takes": {
+    "title": "That's What It Takes",
+    "artist": "NEFFEX",
+    "mood": "hype",
+    "credit": "Music: NEFFEX - That's What It Takes",
+    "license": "NEFFEX releases his music free for creators to use with credit; put the credit line in every description.",
+    "original": "That's What It Takes.mp3 (105.0 BPM, 73 bars)",
+    "recipe": "python3 video/tools/fit_song.py <song>.mp3 thats-what-it-takes <out dir>",
+    "modes": ["package-deal"],
+    "edits": {
+      "2m": {
+        "file": "thats-what-it-takes-2m.wav",
+        "seconds": 120,
+        "bpm": 106.1,
+        "P": 0.565492,
+        "t0": 0.1395,
+        "sections_bars": {
+          "0": "quiet",
+          "4": "quiet",
+          "12": "mid",
+          "20": "loud",
+          "28": "loud",
+          "36": "loud",
+          "40": "loud",
+          "48": "quiet"
+        },
+        "template": "templates/auction (or run, franchise)",
+        "note": "Bars [40, 60) cut, then x1.0105 to 2:00 (music/fits/thats-what-it-takes.json)."
+      },
+      "short": {
+        "file": "thats-what-it-takes-short.wav",
+        "seconds": 60,
+        "bpm": 106.1,
+        "P": 0.565492,
+        "t0": 0.0,
+        "sections_bars": {
+          "0": "loud",
+          "4": "loud",
+          "12": "loud",
+          "16": "loud",
+          "24": "quiet"
+        },
+        "template": "templates/auction-short (or run-short, franchise-short)",
+        "note": "From the 2:00 edit's bar 24, rising in over a bar."
+      }
+    }
+  },
+  "take-me-back": {
+    "title": "Take Me Back",
+    "artist": "NEFFEX",
+    "mood": "hype",
+    "credit": "Music: NEFFEX - Take Me Back",
+    "license": "NEFFEX releases his music free for creators to use with credit; put the credit line in every description.",
+    "original": "Take Me Back.mp3 (80.0 BPM, 64 bars)",
+    "recipe": "python3 video/tools/fit_song.py <song>.mp3 take-me-back <out dir>",
+    "modes": ["second-price"],
+    "edits": {
+      "2m": {
+        "file": "take-me-back-2m.wav",
+        "seconds": 120,
+        "bpm": 80.0,
+        "P": 0.749963,
+        "t0": 0.03,
+        "sections_bars": {
+          "0": "quiet",
+          "4": "loud",
+          "12": "mid",
+          "20": "mid",
+          "28": "loud",
+          "36": "mid"
+        },
+        "template": "templates/auction (or run, franchise)",
+        "note": "Bars [28, 52) cut, then x1.00005 to 2:00 (music/fits/take-me-back.json)."
+      },
+      "short": {
+        "file": "take-me-back-short.wav",
+        "seconds": 60,
+        "bpm": 80.0,
+        "P": 0.749963,
+        "t0": 0.0,
+        "sections_bars": {
+          "0": "mid",
+          "4": "mid",
+          "12": "loud",
+          "20": "mid"
+        },
+        "template": "templates/auction-short (or run-short, franchise-short)",
+        "note": "From the 2:00 edit's bar 16, rising in over a bar."
+      }
+    }
+  },
+  "losing-my-mind": {
+    "title": "Losing My Mind",
+    "artist": "NEFFEX",
+    "mood": "hype",
+    "credit": "Music: NEFFEX - Losing My Mind",
+    "license": "NEFFEX releases his music free for creators to use with credit; put the credit line in every description.",
+    "original": "Losing My Mind.mp3 (140.0 BPM, 104 bars)",
+    "recipe": "python3 video/tools/fit_song.py <song>.mp3 losing-my-mind <out dir>",
+    "modes": ["falling-price"],
+    "edits": {
+      "2m": {
+        "file": "losing-my-mind-2m.wav",
+        "seconds": 120,
+        "bpm": 144.01,
+        "P": 0.416636,
+        "t0": 0.0321,
+        "sections_bars": {
+          "0": "quiet",
+          "8": "mid",
+          "16": "loud",
+          "28": "loud",
+          "32": "mid",
+          "40": "loud",
+          "48": "loud",
+          "56": "loud",
+          "64": "quiet"
+        },
+        "template": "templates/auction (or run, franchise)",
+        "note": "Bars [40, 72) cut, then x1.02865 to 2:00 (music/fits/losing-my-mind.json)."
+      },
+      "short": {
+        "file": "losing-my-mind-short.wav",
+        "seconds": 60,
+        "bpm": 144.01,
+        "P": 0.416636,
+        "t0": 0.0,
+        "sections_bars": {
+          "0": "mid",
+          "8": "loud",
+          "16": "loud",
+          "24": "loud",
+          "32": "quiet"
+        },
+        "template": "templates/auction-short (or run-short, franchise-short)",
+        "note": "From the 2:00 edit's bar 32, rising in over a bar."
+      }
+    }
+  },
+  "locked-in": {
+    "title": "Locked In",
+    "artist": "NEFFEX",
+    "mood": "hype",
+    "credit": "Music: NEFFEX - Locked In",
+    "license": "NEFFEX releases his music free for creators to use with credit; put the credit line in every description.",
+    "original": "Locked In.mp3 (159.0 BPM, 82 bars)",
+    "recipe": "python3 video/tools/fit_song.py <song>.mp3 locked-in <out dir>",
+    "modes": ["one-man-show"],
+    "edits": {
+      "2m": {
+        "file": "locked-in-2m.wav",
+        "seconds": 120,
+        "bpm": 163.05,
+        "P": 0.367991,
+        "t0": 0.7828,
+        "sections_bars": {
+          "0": "quiet",
+          "4": "quiet",
+          "8": "loud",
+          "12": "loud",
+          "20": "loud",
+          "24": "mid",
+          "40": "loud",
+          "56": "mid",
+          "72": "mid",
+          "76": "quiet"
+        },
+        "template": "templates/auction (or run, franchise)",
+        "note": "Bars [12, 12) cut, then x1.02546 to 2:00 (music/fits/locked-in.json)."
+      },
+      "short": {
+        "file": "locked-in-short.wav",
+        "seconds": 60,
+        "bpm": 163.05,
+        "P": 0.367991,
+        "t0": 0.0,
+        "sections_bars": {
+          "0": "loud",
+          "4": "mid",
+          "20": "loud",
+          "36": "mid"
+        },
+        "template": "templates/auction-short (or run-short, franchise-short)",
+        "note": "From the 2:00 edit's bar 20, rising in over a bar."
+      }
+    }
+  },
+  "not-a-christmas-song": {
+    "title": "This Is Not a Christmas Song",
+    "artist": "NEFFEX",
+    "mood": "hype",
+    "credit": "Music: NEFFEX - This Is Not a Christmas Song",
+    "license": "NEFFEX releases his music free for creators to use with credit; put the credit line in every description.",
+    "original": "This Is Not a Christmas Song.mp3 (90.0 BPM, 68 bars)",
+    "recipe": "python3 video/tools/fit_song.py <song>.mp3 not-a-christmas-song <out dir>",
+    "modes": ["luxury-tax"],
+    "edits": {
+      "2m": {
+        "file": "not-a-christmas-song-2m.wav",
+        "seconds": 120,
+        "bpm": 88.76,
+        "P": 0.676007,
+        "t0": 1.0471,
+        "sections_bars": {
+          "0": "mid",
+          "4": "loud",
+          "16": "loud",
+          "24": "mid",
+          "32": "loud",
+          "40": "mid"
+        },
+        "template": "templates/auction (or run, franchise)",
+        "note": "Bars [24, 48) cut, then x0.98618 to 2:00 (music/fits/not-a-christmas-song.json)."
+      },
+      "short": {
+        "file": "not-a-christmas-song-short.wav",
+        "seconds": 60,
+        "bpm": 88.76,
+        "P": 0.676007,
+        "t0": 0.0,
+        "sections_bars": {
+          "0": "loud",
+          "8": "mid",
+          "16": "loud"
+        },
+        "template": "templates/auction-short (or run-short, franchise-short)",
+        "note": "From the 2:00 edit's bar 16, rising in over a bar."
+      }
+    }
+  },
+  "built-to-last": {
+    "title": "Built to Last",
+    "artist": "NEFFEX",
+    "mood": "hype",
+    "credit": "Music: NEFFEX - Built to Last",
+    "license": "NEFFEX releases his music free for creators to use with credit; put the credit line in every description.",
+    "original": "Built to Last.mp3 (140.0 BPM, 104 bars)",
+    "recipe": "python3 video/tools/fit_song.py <song>.mp3 built-to-last <out dir>",
+    "modes": ["daily", "weekly-challenge", "franchise", "mode-of-the-week"],
+    "edits": {
+      "2m": {
+        "file": "built-to-last-2m.wav",
+        "seconds": 120,
+        "bpm": 136.26,
+        "P": 0.440338,
+        "t0": 0.2528,
+        "sections_bars": {
+          "0": "mid",
+          "8": "quiet",
+          "12": "quiet",
+          "16": "loud",
+          "20": "loud",
+          "32": "loud",
+          "36": "loud",
+          "52": "mid",
+          "60": "mid"
+        },
+        "template": "templates/auction (or run, franchise)",
+        "note": "Bars [32, 68) cut, then x0.97328 to 2:00 (music/fits/built-to-last.json)."
+      },
+      "short": {
+        "file": "built-to-last-short.wav",
+        "seconds": 60,
+        "bpm": 136.26,
+        "P": 0.440338,
+        "t0": 0.0,
+        "sections_bars": {
+          "0": "loud",
+          "4": "loud",
+          "16": "loud",
+          "20": "loud"
+        },
+        "template": "templates/auction-short (or run-short, franchise-short)",
+        "note": "From the 2:00 edit's bar 16, rising in over a bar."
+      }
+    }
+  },
+  "winning": {
+    "title": "Winning",
+    "artist": "NEFFEX",
+    "mood": "hype",
+    "credit": "Music: NEFFEX - Winning",
+    "license": "NEFFEX releases his music free for creators to use with credit; put the credit line in every description.",
+    "original": "Winning.mp3 (84.5 BPM, 42 bars)",
+    "recipe": "python3 video/tools/fit_song.py <song>.mp3 winning <out dir>",
+    "modes": ["gauntlet", "cinderella", "survivor", "playoff-run"],
+    "edits": {
+      "2m": {
+        "file": "winning-2m.wav",
+        "seconds": 120,
+        "bpm": 84.01,
+        "P": 0.714178,
+        "t0": 0.0302,
+        "sections_bars": {
+          "0": "mid",
+          "16": "mid",
+          "20": "loud",
+          "24": "mid",
+          "36": "mid"
+        },
+        "template": "templates/auction (or run, franchise)",
+        "note": "Bars [24, 24) cut, then x0.99423 to 2:00 (music/fits/winning.json)."
+      },
+      "short": {
+        "file": "winning-short.wav",
+        "seconds": 60,
+        "bpm": 84.01,
+        "P": 0.714178,
+        "t0": 0.0,
+        "sections_bars": {
+          "0": "mid",
+          "8": "mid",
+          "12": "loud",
+          "16": "mid"
+        },
+        "template": "templates/auction-short (or run-short, franchise-short)",
+        "note": "From the 2:00 edit's bar 8, rising in over a bar."
+      }
+    }
+  },
+  "changing": {
+    "title": "Changing",
+    "artist": "NEFFEX",
+    "mood": "hype",
+    "credit": "Music: NEFFEX - Changing",
+    "license": "NEFFEX releases his music free for creators to use with credit; put the credit line in every description.",
+    "original": "Changing.mp3 (155.0 BPM, 99 bars)",
+    "recipe": "python3 video/tools/fit_song.py <song>.mp3 changing <out dir>",
+    "modes": ["stock-market"],
+    "edits": {
+      "2m": {
+        "file": "changing-2m.wav",
+        "seconds": 120,
+        "bpm": 155.51,
+        "P": 0.385823,
+        "t0": 1.1904,
+        "sections_bars": {
+          "0": "mid",
+          "4": "mid",
+          "8": "mid",
+          "12": "mid",
+          "16": "loud",
+          "44": "loud",
+          "56": "loud",
+          "60": "loud",
+          "72": "mid",
+          "76": "quiet"
+        },
+        "template": "templates/auction (or run, franchise)",
+        "note": "Bars [44, 64) cut, then x1.0033 to 2:00 (music/fits/changing.json)."
+      },
+      "short": {
+        "file": "changing-short.wav",
+        "seconds": 60,
+        "bpm": 155.51,
+        "P": 0.385823,
+        "t0": 0.0,
+        "sections_bars": {
+          "0": "loud",
+          "8": "loud",
+          "20": "loud",
+          "24": "loud",
+          "36": "mid"
+        },
+        "template": "templates/auction-short (or run-short, franchise-short)",
+        "note": "From the 2:00 edit's bar 36, rising in over a bar."
+      }
+    }
   }
 }

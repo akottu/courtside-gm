@@ -1,0 +1,77 @@
+{
+  "dropChips": ["All-Star"],
+  "maxChips": 2,
+  "careerLine": false,
+  "players": [
+    {
+      "name": "Shaquille O'Neal",
+      "team": "Lakers",
+      "year": 2002,
+      "rating": 97,
+      "pos": ["C"]
+    },
+    {
+      "name": "Kobe Bryant",
+      "team": "Lakers",
+      "year": 2009,
+      "rating": 99,
+      "pos": ["SG"]
+    },
+    {
+      "name": "Aaron Gordon",
+      "team": "Nuggets",
+      "year": 2024,
+      "rating": 87,
+      "pos": ["PF", "SF"]
+    },
+    {
+      "name": "Scottie Pippen",
+      "team": "Bulls",
+      "year": 1995,
+      "rating": 93,
+      "pos": ["SF", "PG"]
+    },
+    {
+      "name": "Baron Davis",
+      "team": "Warriors",
+      "year": 2007,
+      "rating": 90,
+      "pos": ["PG"]
+    },
+    {
+      "name": "Dwight Howard",
+      "team": "Magic",
+      "year": 2011,
+      "rating": 94,
+      "pos": ["C"]
+    },
+    {
+      "name": "Kevin Johnson",
+      "team": "Suns",
+      "year": 1991,
+      "rating": 90,
+      "pos": ["PG"]
+    },
+    {
+      "name": "Zach LaVine",
+      "team": "Bulls",
+      "year": 2022,
+      "rating": 87,
+      "pos": ["SG", "SF"]
+    },
+    {
+      "name": "Julius Erving",
+      "team": "76ers",
+      "year": 1981,
+      "rating": 95,
+      "pos": ["SF"]
+    },
+    {
+      "name": "LeBron James",
+      "team": "Heat",
+      "year": 2013,
+      "rating": 99,
+      "pos": ["PF", "SF"]
+    }
+  ]
+}

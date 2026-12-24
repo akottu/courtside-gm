@@ -1,0 +1,46 @@
+{
+  "rounds": {
+    "0": {
+      "line": "Bird and Jo Jo White go to them for $12."
+    },
+    "1": {
+      "key": true,
+      "line": "Dirk and Duncan. $17 for both."
+    },
+    "2": {
+      "key": true,
+      "line": "Kawhi and DJ for $4."
+    },
+    "3": {
+      "line": "LeBron and Dumars: theirs, for $5."
+    },
+    "4": {
+      "key": true,
+      "line": "Hakeem and Giannis. They passed. $4."
+    }
+  },
+  "lineup": {
+    "header": "Underdogs by a hair",
+    "line": "Six players, five spots: Hakeem sits."
+  },
+  "series": {
+    "lead": "Down 1–3. Now 3–3."
+  },
+  "win": {
+    "line": "Down 1–3. Won the last three."
+  },
+  "recap": {
+    "title": "Two for one",
+    "tiles": [
+      ["Series", "4–3", "From 1–3 down", true],
+      ["Hakeem + Giannis", "$4", "They passed", false],
+      ["On the bench", "Hakeem", "Your sixth man", false]
+    ]
+  },
+  "short": {
+    "hook": "Two for one",
+    "line": "Every bid buys a pair.",
+    "winLine": "From 1–3 down."
+  },
+  "holdLine": "Six players. Five spots."
+}

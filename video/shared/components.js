@@ -80,11 +80,13 @@ function setBeat(t, kicksFn, energyFn) {
 }
 // Players hop together on the beat, but only two a side each beat, picked at random (seeded by the beat, so
 // every render of a frame is the same).
-const HOP_POS = ["PG", "SG", "SF", "PF", "C"];
+// A template can set window.SLOT_XY first for another set of spots (Blacktop: G, W, B).
+const HOP_POS = Object.keys(window.SLOT_XY ?? { PG: 0, SG: 0, SF: 0, PF: 0, C: 0 });
 function hoppers(k, side) {
   const r = (n) => (((Math.sin(k * 12.9898 + (side === "them" ? 4.1 : 0) + n * 78.233) * 43758.5453) % 1) + 1) % 1;
-  const a = Math.floor(r(1) * 5);
-  const b = (a + 1 + Math.floor(r(2) * 4)) % 5;
+  const n = HOP_POS.length;
+  const a = Math.floor(r(1) * n);
+  const b = (a + 1 + Math.floor(r(2) * (n - 1))) % n;
   return [HOP_POS[a], HOP_POS[b]];
 }
 const hopOf = (side = "you", pos = "") => (hoppers(BEAT.k, side).includes(pos) ? 10 * BEAT.E * BEAT.kick : 0);
@@ -250,7 +252,7 @@ function sideBids(t, tb, you, them, kind, lx, rx, y, size = 96) {
 }
 
 // The court: our own, dark floor with gold lines that glow with the beat. Natural size 500 x 480.
-const SLOT_XY = { PF: [150, 128], C: [350, 128], SF: [76, 262], SG: [424, 262], PG: [250, 372] };
+const SLOT_XY = window.SLOT_XY ?? { PF: [150, 128], C: [350, 128], SF: [76, 262], SG: [424, 262], PG: [250, 372] };
 function courtSvg(glow) {
   const a = 0.55 + 0.45 * glow;
   const line = `stroke="rgba(251,191,36,${a})" stroke-width="3" fill="none"`;
@@ -293,7 +295,7 @@ function token(pos, entry, pulse = 0, side = "you") {
     <span class="tpos">${pos}</span>${bid !== undefined ? `<span class="tbid">$${bid}</span>` : ""}
     ${jersey(name, 52)}
     <div class="tname">${first}<br><span style="white-space:nowrap;${rest.join(" ").length > 10 ? "font-size:.84em" : ""}">${rest.join(" ")}</span></div>
-    <div class="trate">${ratingNum(p, 17)}${adj ? `<span class="tadj">${adj}</span>` : ""}${entry.star ? `<span class="barlow" style="margin-left:5px;padding:2px 5px 0;border-radius:6px;font-size:15px;line-height:1;background:${entry.star === "×2" ? "#fbbf24" : "#2a1d05"};color:${entry.star === "×2" ? "#0a0a0a" : "#fbbf24"};border:1px solid #fbbf24">${entry.star === "×2" ? "★" : ""}${entry.star}</span>` : ""}</div></div>`;
+    <div class="trate">${ratingNum(entry.rating ? { ...p, rating: entry.rating } : p, 17)}${adj ? `<span class="tadj">${adj}</span>` : ""}${entry.star ? `<span class="barlow" style="margin-left:5px;padding:2px 5px 0;border-radius:6px;font-size:15px;line-height:1;background:${entry.star === "×2" ? "#fbbf24" : "#2a1d05"};color:${entry.star === "×2" ? "#0a0a0a" : "#fbbf24"};border:1px solid #fbbf24">${entry.star === "×2" ? "★" : ""}${entry.star}</span>` : ""}</div></div>`;
 }
 // slots: { PF: {name,bid,adj} | null, ... }; pulseSlot: the slot that just filled; glow 0..1 with the beat.
 function court(slots, x, y, w, { pulseSlot = null, pulse = 0, glow = 0, pulses = {}, side = "you" } = {}) {
@@ -367,7 +369,12 @@ function modeTitleCard(t, no, name, tiles, at) {
     0,
     -20,
   );
-  h += pop(t, at.name, centerText(name, 230, name.length > 9 ? 250 : 300), { y: 400 });
+  h += pop(
+    t,
+    at.name,
+    centerText(name, name.length > 16 ? 290 : 230, name.length > 16 ? 170 : name.length > 9 ? 250 : 300),
+    { y: 400 },
+  );
   const TW = 380,
     GAP = 30,
     X0 = (1920 - (4 * TW + 3 * GAP)) / 2;

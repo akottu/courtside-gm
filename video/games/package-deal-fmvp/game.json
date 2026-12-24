@@ -1,0 +1,346 @@
+{
+  "score": 12.6,
+  "trailed": true,
+  "seed": "trailer-package-deal-finals-mvps-243",
+  "mode": "package-deal",
+  "pool": "finals-mvps",
+  "rounds": [
+    {
+      "name": "Larry Bird + Jo Jo White",
+      "rating": 95,
+      "pos": ["PF", "SF", "PG", "SG"],
+      "team": "Celtics",
+      "userBid": 11,
+      "cpuBid": 12,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "cpu",
+      "tie": false,
+      "paid": 12,
+      "before": {
+        "you": 25,
+        "them": 25
+      },
+      "pair": [
+        {
+          "name": "Larry Bird",
+          "rating": 98,
+          "pos": ["PF", "SF"],
+          "team": "Celtics",
+          "season": 1984
+        },
+        {
+          "name": "Jo Jo White",
+          "rating": 91,
+          "pos": ["PG", "SG"],
+          "team": "Celtics",
+          "season": 1976
+        }
+      ]
+    },
+    {
+      "name": "Dirk Nowitzki + Tim Duncan",
+      "rating": 96,
+      "pos": ["PF", "C"],
+      "team": "Mavericks",
+      "userBid": 17,
+      "cpuBid": 13,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "user",
+      "tie": false,
+      "paid": 17,
+      "before": {
+        "you": 25,
+        "them": 13
+      },
+      "pair": [
+        {
+          "name": "Dirk Nowitzki",
+          "rating": 95,
+          "pos": ["PF", "C"],
+          "team": "Mavericks",
+          "season": 2011
+        },
+        {
+          "name": "Tim Duncan",
+          "rating": 96,
+          "pos": ["PF", "C"],
+          "team": "Spurs",
+          "season": 1999
+        }
+      ]
+    },
+    {
+      "name": "Dennis Johnson + Kawhi Leonard",
+      "rating": 92,
+      "pos": ["SG", "PG", "SF"],
+      "team": "SuperSonics",
+      "userBid": 4,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "user",
+      "tie": false,
+      "paid": 4,
+      "before": {
+        "you": 8,
+        "them": 13
+      },
+      "pair": [
+        {
+          "name": "Dennis Johnson",
+          "rating": 92,
+          "pos": ["SG", "PG"],
+          "team": "SuperSonics",
+          "season": 1979
+        },
+        {
+          "name": "Kawhi Leonard",
+          "rating": 92,
+          "pos": ["SF", "SG"],
+          "team": "Spurs",
+          "season": 2014
+        }
+      ]
+    },
+    {
+      "name": "LeBron James + Joe Dumars",
+      "rating": 95,
+      "pos": ["PF", "SF", "SG"],
+      "team": "Heat",
+      "userBid": 4,
+      "cpuBid": 5,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "cpu",
+      "tie": false,
+      "paid": 5,
+      "before": {
+        "you": 4,
+        "them": 13
+      },
+      "pair": [
+        {
+          "name": "LeBron James",
+          "rating": 99,
+          "pos": ["PF", "SF"],
+          "team": "Heat",
+          "season": 2013
+        },
+        {
+          "name": "Joe Dumars",
+          "rating": 91,
+          "pos": ["SG"],
+          "team": "Pistons",
+          "season": 1989
+        }
+      ]
+    },
+    {
+      "name": "Hakeem Olajuwon + Giannis Antetokounmpo",
+      "rating": 97,
+      "pos": ["C", "PF", "SF"],
+      "team": "Rockets",
+      "userBid": 4,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": true,
+      "winner": "user",
+      "tie": false,
+      "paid": 4,
+      "before": {
+        "you": 4,
+        "them": 8
+      },
+      "pair": [
+        {
+          "name": "Hakeem Olajuwon",
+          "rating": 94,
+          "pos": ["C"],
+          "team": "Rockets",
+          "season": 1995
+        },
+        {
+          "name": "Giannis Antetokounmpo",
+          "rating": 99,
+          "pos": ["PF", "SF", "C"],
+          "team": "Bucks",
+          "season": 2021
+        }
+      ]
+    }
+  ],
+  "s": {
+    "games": [
+      {
+        "game": 1,
+        "userScore": 131,
+        "cpuScore": 142,
+        "userWin": false,
+        "userHomeCourt": true
+      },
+      {
+        "game": 2,
+        "userScore": 133,
+        "cpuScore": 135,
+        "userWin": false,
+        "userHomeCourt": true
+      },
+      {
+        "game": 3,
+        "userScore": 133,
+        "cpuScore": 132,
+        "userWin": true,
+        "userHomeCourt": false
+      },
+      {
+        "game": 4,
+        "userScore": 137,
+        "cpuScore": 138,
+        "userWin": false,
+        "userHomeCourt": false
+      },
+      {
+        "game": 5,
+        "userScore": 143,
+        "cpuScore": 140,
+        "userWin": true,
+        "userHomeCourt": true
+      },
+      {
+        "game": 6,
+        "userScore": 143,
+        "cpuScore": 136,
+        "userWin": true,
+        "userHomeCourt": false
+      },
+      {
+        "game": 7,
+        "userScore": 141,
+        "cpuScore": 138,
+        "userWin": true,
+        "userHomeCourt": true
+      }
+    ],
+    "userWins": 4,
+    "cpuWins": 3,
+    "winner": "user"
+  },
+  "us": 95.6,
+  "cs": 95.8,
+  "left": {
+    "user": 0,
+    "cpu": 8
+  },
+  "user": {
+    "PG": {
+      "name": "Dennis Johnson",
+      "rating": 92,
+      "pos": ["SG", "PG"],
+      "team": "SuperSonics",
+      "season": 1979,
+      "paid": 2,
+      "auto": false
+    },
+    "SG": {
+      "name": "Kawhi Leonard",
+      "rating": 92,
+      "pos": ["SF", "SG"],
+      "team": "Spurs",
+      "season": 2014,
+      "paid": 2,
+      "auto": false
+    },
+    "SF": {
+      "name": "Giannis Antetokounmpo",
+      "rating": 99,
+      "pos": ["PF", "SF", "C"],
+      "team": "Bucks",
+      "season": 2021,
+      "paid": 2,
+      "auto": false
+    },
+    "PF": {
+      "name": "Dirk Nowitzki",
+      "rating": 95,
+      "pos": ["PF", "C"],
+      "team": "Mavericks",
+      "season": 2011,
+      "paid": 9,
+      "auto": false
+    },
+    "C": {
+      "name": "Tim Duncan",
+      "rating": 96,
+      "pos": ["PF", "C"],
+      "team": "Spurs",
+      "season": 1999,
+      "paid": 8,
+      "auto": false
+    }
+  },
+  "cpu": {
+    "PG": {
+      "name": "Tony Parker",
+      "rating": 91,
+      "pos": ["PG"],
+      "team": "Spurs",
+      "season": 2007,
+      "paid": 0,
+      "auto": true
+    },
+    "SG": {
+      "name": "Jo Jo White",
+      "rating": 91,
+      "pos": ["PG", "SG"],
+      "team": "Celtics",
+      "season": 1976,
+      "paid": 6,
+      "auto": false
+    },
+    "SF": {
+      "name": "Paul Pierce",
+      "rating": 93,
+      "pos": ["SF", "SG"],
+      "team": "Celtics",
+      "season": 2008,
+      "paid": 0,
+      "auto": true
+    },
+    "PF": {
+      "name": "Larry Bird",
+      "rating": 98,
+      "pos": ["PF", "SF"],
+      "team": "Celtics",
+      "season": 1984,
+      "paid": 6,
+      "auto": false
+    },
+    "C": {
+      "name": "LeBron James",
+      "rating": 99,
+      "pos": ["PF", "SF"],
+      "team": "Heat",
+      "season": 2013,
+      "paid": 3,
+      "auto": false
+    }
+  },
+  "cut": {
+    "you": {
+      "name": "Hakeem Olajuwon",
+      "rating": 94,
+      "pos": ["C"],
+      "team": "Rockets",
+      "season": 1995
+    },
+    "them": {
+      "name": "Joe Dumars",
+      "rating": 91,
+      "pos": ["SG"],
+      "team": "Pistons",
+      "season": 1989
+    }
+  }
+}

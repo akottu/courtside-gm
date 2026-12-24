@@ -1,0 +1,50 @@
+{
+  "no": 29,
+  "name": "Survivor",
+  "song": "winning",
+  "keepStages": 7,
+  "tiles": [
+    ["Draft", "Once"],
+    ["Win a series", "Your best retires", "#f87171"],
+    ["Replace him", "Free agents"],
+    ["Every round", "Tougher CPU"]
+  ],
+  "hook": {
+    "big": "Win, and he retires",
+    "size": 200,
+    "line": "One draft. Every series you win, your best player walks."
+  },
+  "intro": {
+    "a": "How long can it last?",
+    "b": "Your best player retires after every win. Sign a free agent. Go again."
+  },
+  "pathLen": 7,
+  "pathLabels": ["Round 1", "Round 2", "Round 3", "Round 4", "Round 5", "Round 6", "Round 7"],
+  "stages": {
+    "0": {
+      "key": true
+    },
+    "6": {
+      "stamp": "Survived"
+    }
+  },
+  "win": {
+    "title": "Seven rounds",
+    "stamp": "7–0",
+    "line": "Bird, Hakeem, Moses, Kareem, Duncan, Westbrook, Kawhi: all retired."
+  },
+  "recap": {
+    "title": "Outlasted them all",
+    "tiles": [
+      ["Series won", "7", "Starter to All-NBA", true],
+      ["Retired", "7 stars", "One after every win", false],
+      ["Out in", "Round 8", "To the All-NBA CPU", false]
+    ]
+  },
+  "short": {
+    "hook": "Win, and he retires",
+    "line": "Your best player walks after every win.",
+    "winLine": "Seven rounds survived.",
+    "stages": [0, 1, 2, 4, 6]
+  }
+}

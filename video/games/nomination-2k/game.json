@@ -1,0 +1,318 @@
+{
+  "score": 11.1,
+  "trailed": true,
+  "seed": "trailer-nomination-2k-covers-5",
+  "mode": "nomination",
+  "pool": "2k-covers",
+  "rounds": [
+    {
+      "name": "Larry Bird",
+      "rating": 99,
+      "pos": ["SF", "PF"],
+      "team": "Celtics",
+      "season": 1986,
+      "userBid": 11,
+      "cpuBid": 6,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "user",
+      "tie": false,
+      "paid": 11,
+      "before": {
+        "you": 25,
+        "them": 25
+      },
+      "nominatedBy": "you"
+    },
+    {
+      "name": "Kevin Durant",
+      "rating": 95,
+      "pos": ["SF", "PF"],
+      "team": "Warriors",
+      "season": 2018,
+      "userBid": 4,
+      "cpuBid": 12,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "cpu",
+      "tie": false,
+      "paid": 12,
+      "before": {
+        "you": 14,
+        "them": 25
+      },
+      "nominatedBy": "them"
+    },
+    {
+      "name": "Shaquille O'Neal",
+      "rating": 97,
+      "pos": ["C"],
+      "team": "Lakers",
+      "season": 2002,
+      "userBid": 6,
+      "cpuBid": 4,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "user",
+      "tie": false,
+      "paid": 6,
+      "before": {
+        "you": 14,
+        "them": 13
+      },
+      "nominatedBy": "you"
+    },
+    {
+      "name": "Dirk Nowitzki",
+      "rating": 95,
+      "pos": ["PF", "C"],
+      "team": "Mavericks",
+      "season": 2011,
+      "userBid": 3,
+      "cpuBid": 2,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "user",
+      "tie": false,
+      "paid": 3,
+      "before": {
+        "you": 8,
+        "them": 13
+      },
+      "nominatedBy": "them"
+    },
+    {
+      "name": "Dwyane Wade",
+      "rating": 96,
+      "pos": ["SG", "PG"],
+      "team": "Heat",
+      "season": 2006,
+      "userBid": 4,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": true,
+      "winner": "user",
+      "tie": false,
+      "paid": 4,
+      "before": {
+        "you": 5,
+        "them": 13
+      },
+      "nominatedBy": "you"
+    },
+    {
+      "name": "Paul George",
+      "rating": 92,
+      "pos": ["SF", "PF", "SG"],
+      "team": "Pacers",
+      "season": 2016,
+      "userBid": 1,
+      "cpuBid": 1,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": null,
+      "tie": true,
+      "paid": 0,
+      "before": {
+        "you": 1,
+        "them": 13
+      },
+      "nominatedBy": "them"
+    },
+    {
+      "name": "Allen Iverson",
+      "rating": 91,
+      "pos": ["PG", "SG"],
+      "team": "76ers",
+      "season": 2005,
+      "userBid": 1,
+      "cpuBid": 1,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": null,
+      "tie": true,
+      "paid": 0,
+      "before": {
+        "you": 1,
+        "them": 13
+      },
+      "nominatedBy": "you"
+    },
+    {
+      "name": "Zion Williamson",
+      "rating": 89,
+      "pos": ["PF"],
+      "team": "Pelicans",
+      "season": 2021,
+      "userBid": 1,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": true,
+      "winner": "user",
+      "tie": false,
+      "paid": 1,
+      "before": {
+        "you": 1,
+        "them": 13
+      },
+      "nominatedBy": "them"
+    }
+  ],
+  "s": {
+    "games": [
+      {
+        "game": 1,
+        "userScore": 134,
+        "cpuScore": 135,
+        "userWin": false,
+        "userHomeCourt": true
+      },
+      {
+        "game": 2,
+        "userScore": 143,
+        "cpuScore": 136,
+        "userWin": true,
+        "userHomeCourt": true
+      },
+      {
+        "game": 3,
+        "userScore": 137,
+        "cpuScore": 142,
+        "userWin": false,
+        "userHomeCourt": false
+      },
+      {
+        "game": 4,
+        "userScore": 138,
+        "cpuScore": 137,
+        "userWin": true,
+        "userHomeCourt": false
+      },
+      {
+        "game": 5,
+        "userScore": 141,
+        "cpuScore": 142,
+        "userWin": false,
+        "userHomeCourt": true
+      },
+      {
+        "game": 6,
+        "userScore": 138,
+        "cpuScore": 129,
+        "userWin": true,
+        "userHomeCourt": false
+      },
+      {
+        "game": 7,
+        "userScore": 137,
+        "cpuScore": 135,
+        "userWin": true,
+        "userHomeCourt": true
+      }
+    ],
+    "userWins": 4,
+    "cpuWins": 3,
+    "winner": "user"
+  },
+  "us": 94.4,
+  "cs": 91.8,
+  "left": {
+    "user": 0,
+    "cpu": 13
+  },
+  "user": {
+    "PG": {
+      "name": "Dwyane Wade",
+      "rating": 96,
+      "pos": ["SG", "PG"],
+      "team": "Heat",
+      "season": 2006,
+      "paid": 4,
+      "auto": false
+    },
+    "SG": {
+      "name": "Larry Bird",
+      "rating": 99,
+      "pos": ["SF", "PF"],
+      "team": "Celtics",
+      "season": 1986,
+      "paid": 11,
+      "auto": false
+    },
+    "SF": {
+      "name": "Zion Williamson",
+      "rating": 89,
+      "pos": ["PF"],
+      "team": "Pelicans",
+      "season": 2021,
+      "paid": 1,
+      "auto": false
+    },
+    "PF": {
+      "name": "Dirk Nowitzki",
+      "rating": 95,
+      "pos": ["PF", "C"],
+      "team": "Mavericks",
+      "season": 2011,
+      "paid": 3,
+      "auto": false
+    },
+    "C": {
+      "name": "Shaquille O'Neal",
+      "rating": 97,
+      "pos": ["C"],
+      "team": "Lakers",
+      "season": 2002,
+      "paid": 6,
+      "auto": false
+    }
+  },
+  "cpu": {
+    "PG": {
+      "name": "Kyrie Irving",
+      "rating": 90,
+      "pos": ["PG", "SG"],
+      "team": "Celtics",
+      "season": 2018,
+      "paid": 0,
+      "auto": true
+    },
+    "SG": {
+      "name": "Allen Iverson",
+      "rating": 91,
+      "pos": ["PG", "SG"],
+      "team": "76ers",
+      "season": 2005,
+      "paid": 0,
+      "auto": true
+    },
+    "SF": {
+      "name": "Paul George",
+      "rating": 92,
+      "pos": ["SF", "PF", "SG"],
+      "team": "Pacers",
+      "season": 2016,
+      "paid": 0,
+      "auto": true
+    },
+    "PF": {
+      "name": "Kevin Durant",
+      "rating": 95,
+      "pos": ["SF", "PF"],
+      "team": "Warriors",
+      "season": 2018,
+      "paid": 12,
+      "auto": false
+    },
+    "C": {
+      "name": "Pau Gasol",
+      "rating": 91,
+      "pos": ["C", "PF"],
+      "team": "Lakers",
+      "season": 2010,
+      "paid": 0,
+      "auto": true
+    }
+  },
+  "cut": {}
+}

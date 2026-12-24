@@ -1,0 +1,77 @@
+{
+  "dropChips": ["All-Star"],
+  "maxChips": 2,
+  "careerLine": false,
+  "players": [
+    {
+      "name": "Zion Williamson",
+      "team": "Pelicans",
+      "year": 2023,
+      "rating": 88,
+      "pos": ["PF"]
+    },
+    {
+      "name": "Pau Gasol",
+      "team": "Lakers",
+      "year": 2009,
+      "rating": 91,
+      "pos": ["C", "PF"]
+    },
+    {
+      "name": "Kobe Bryant",
+      "team": "Lakers",
+      "year": 2009,
+      "rating": 99,
+      "pos": ["SG"]
+    },
+    {
+      "name": "Danilo Gallinari",
+      "team": "Clippers",
+      "year": 2019,
+      "rating": 87,
+      "pos": ["SF", "PF"]
+    },
+    {
+      "name": "Marc Gasol",
+      "team": "Grizzlies",
+      "year": 2013,
+      "rating": 91,
+      "pos": ["C"]
+    },
+    {
+      "name": "Derrick Rose",
+      "team": "Bulls",
+      "year": 2011,
+      "rating": 95,
+      "pos": ["PG"]
+    },
+    {
+      "name": "Chris Paul",
+      "team": "Clippers",
+      "year": 2015,
+      "rating": 94,
+      "pos": ["PG"]
+    },
+    {
+      "name": "Michael Jordan",
+      "team": "Bulls",
+      "year": 1991,
+      "rating": 99,
+      "pos": ["SG"]
+    },
+    {
+      "name": "Blake Griffin",
+      "team": "Clippers",
+      "year": 2015,
+      "rating": 91,
+      "pos": ["PF"]
+    },
+    {
+      "name": "LeBron James",
+      "team": "Heat",
+      "year": 2012,
+      "rating": 99,
+      "pos": ["SF", "PF", "PG"]
+    }
+  ]
+}

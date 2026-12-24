@@ -1,0 +1,65 @@
+{
+  "rounds": {
+    "0": {
+      "key": true,
+      "line": "Magic, by one dollar."
+    },
+    "1": {
+      "line": "They take the Admiral for $7."
+    },
+    "2": {
+      "key": true,
+      "line": "LeBron for $6. They didn't bid."
+    },
+    "3": {
+      "line": "The Mailman, free. Kobe and AD go to them."
+    }
+  },
+  "lineup": {
+    "header": "Underdogs by a hair",
+    "line": "You spent all $15. They kept $8."
+  },
+  "series": {
+    "title": "One game to 21",
+    "point": "20\u201320. Next bucket wins."
+  },
+  "win": {
+    "title": "You win",
+    "line": "Magic, LeBron, the Mailman. Twenty-one to twenty."
+  },
+  "recap": {
+    "title": "Won by one",
+    "tiles": [
+      ["Final", "21\u201320", "One game to 21", true],
+      ["Magic", "$9", "Won by $1", false],
+      ["LeBron", "$6", "Nobody else bid", false]
+    ]
+  },
+  "pool": ["Magic Johnson", "LeBron James", "Karl Malone", "Kobe Bryant", "Anthony Davis", "David Robinson"],
+  "poolTitle": "Six players. Three each.",
+  "poolLine": "$15 to spend. Nobody gets them all.",
+  "posNames": {
+    "G": "Guard",
+    "W": "Wing",
+    "B": "Big"
+  },
+  "interludes": [
+    {
+      "after": 0,
+      "a": "$6 left. Two spots.",
+      "b": "They haven't spent a dollar.",
+      "bStyle": "color:#f87171"
+    },
+    {
+      "after": 1,
+      "a": "LeBron is next.",
+      "b": "Nobody else can afford him.",
+      "aStyle": "color:#fbbf24"
+    }
+  ],
+  "short": {
+    "hook": "3 on 3",
+    "line": "$15 each. One game to 21.",
+    "winLine": "Magic, LeBron, the Mailman."
+  }
+}

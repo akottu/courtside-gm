@@ -1,0 +1,159 @@
+{
+  "score": 10.6,
+  "trailed": false,
+  "seed": "trailer-blacktop-nba-75-261",
+  "mode": "blacktop",
+  "pool": "nba-75",
+  "rounds": [
+    {
+      "name": "Magic Johnson",
+      "rating": 96,
+      "pos": ["SG", "PG", "SF"],
+      "team": "Lakers",
+      "season": 1982,
+      "userBid": 9,
+      "cpuBid": 8,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "user",
+      "tie": false,
+      "paid": 9,
+      "before": {
+        "you": 15,
+        "them": 15
+      }
+    },
+    {
+      "name": "David Robinson",
+      "rating": 95,
+      "pos": ["C"],
+      "team": "Spurs",
+      "season": 1995,
+      "userBid": 4,
+      "cpuBid": 7,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "cpu",
+      "tie": false,
+      "paid": 7,
+      "before": {
+        "you": 6,
+        "them": 15
+      }
+    },
+    {
+      "name": "LeBron James",
+      "rating": 99,
+      "pos": ["PF", "SF"],
+      "team": "Heat",
+      "season": 2013,
+      "userBid": 6,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "user",
+      "tie": false,
+      "paid": 6,
+      "before": {
+        "you": 6,
+        "them": 8
+      }
+    },
+    {
+      "name": "Karl Malone",
+      "rating": 95,
+      "pos": ["PF", "C"],
+      "team": "Jazz",
+      "season": 1997,
+      "userBid": 0,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": true,
+      "winner": "user",
+      "tie": false,
+      "paid": 0,
+      "before": {
+        "you": 0,
+        "them": 8
+      }
+    }
+  ],
+  "s": {
+    "games": [
+      {
+        "game": 1,
+        "userScore": 21,
+        "cpuScore": 20,
+        "userWin": true
+      }
+    ],
+    "userWins": 1,
+    "cpuWins": 0,
+    "winner": "user"
+  },
+  "us": 96.66666666666667,
+  "cs": 97,
+  "left": {
+    "user": 0,
+    "cpu": 8
+  },
+  "user": {
+    "G": {
+      "name": "Magic Johnson",
+      "rating": 96,
+      "pos": ["SG", "PG", "SF"],
+      "team": "Lakers",
+      "season": 1982,
+      "paid": 9,
+      "auto": false
+    },
+    "W": {
+      "name": "LeBron James",
+      "rating": 99,
+      "pos": ["PF", "SF"],
+      "team": "Heat",
+      "season": 2013,
+      "paid": 6,
+      "auto": false
+    },
+    "B": {
+      "name": "Karl Malone",
+      "rating": 95,
+      "pos": ["PF", "C"],
+      "team": "Jazz",
+      "season": 1997,
+      "paid": 0,
+      "auto": false
+    }
+  },
+  "cpu": {
+    "G": {
+      "name": "Kobe Bryant",
+      "rating": 99,
+      "pos": ["SG"],
+      "team": "Lakers",
+      "season": 2009,
+      "paid": 0,
+      "auto": true
+    },
+    "W": {
+      "name": "Anthony Davis",
+      "rating": 95,
+      "pos": ["PF", "C"],
+      "team": "Lakers",
+      "season": 2020,
+      "paid": 0,
+      "auto": true
+    },
+    "B": {
+      "name": "David Robinson",
+      "rating": 95,
+      "pos": ["C"],
+      "team": "Spurs",
+      "season": 1995,
+      "paid": 7,
+      "auto": false
+    }
+  },
+  "cut": {}
+}

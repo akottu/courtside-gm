@@ -1,0 +1,306 @@
+{
+  "score": 12.6,
+  "trailed": true,
+  "seed": "trailer-bidding-war-nba-75-142",
+  "mode": "bidding-war",
+  "pool": "nba-75",
+  "rounds": [
+    {
+      "name": "Larry Bird",
+      "rating": 99,
+      "pos": ["SF", "PF"],
+      "team": "Celtics",
+      "season": 1986,
+      "userBid": 7,
+      "cpuBid": 6,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "user",
+      "tie": false,
+      "paid": 7,
+      "before": {
+        "you": 25,
+        "them": 25
+      },
+      "opener": "user",
+      "raises": ["you", "them", "you", "them", "you", "them", "you", "them-out"]
+    },
+    {
+      "name": "Earl Monroe",
+      "rating": 87,
+      "pos": ["SG", "PG"],
+      "team": "Knicks",
+      "season": 1977,
+      "userBid": 1,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": true,
+      "winner": "user",
+      "tie": false,
+      "paid": 1,
+      "before": {
+        "you": 18,
+        "them": 25
+      },
+      "opener": "cpu",
+      "raises": ["them-out", "you"]
+    },
+    {
+      "name": "Moses Malone",
+      "rating": 98,
+      "pos": ["C"],
+      "team": "76ers",
+      "season": 1983,
+      "userBid": 9,
+      "cpuBid": 10,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "cpu",
+      "tie": false,
+      "paid": 10,
+      "before": {
+        "you": 17,
+        "them": 25
+      },
+      "opener": "user",
+      "raises": ["you", "them", "you", "them", "you", "them", "you", "them", "you", "them", "you-out"]
+    },
+    {
+      "name": "Bill Russell",
+      "rating": 99,
+      "pos": ["C"],
+      "team": "Celtics",
+      "season": 1965,
+      "userBid": 4,
+      "cpuBid": 3,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "user",
+      "tie": false,
+      "paid": 4,
+      "before": {
+        "you": 17,
+        "them": 15
+      },
+      "opener": "cpu",
+      "raises": ["them", "you", "them", "you", "them-out"]
+    },
+    {
+      "name": "Stephen Curry",
+      "rating": 97,
+      "pos": ["PG"],
+      "team": "Warriors",
+      "season": 2015,
+      "userBid": 1,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": true,
+      "winner": "user",
+      "tie": false,
+      "paid": 1,
+      "before": {
+        "you": 13,
+        "them": 15
+      },
+      "opener": "user",
+      "raises": ["you", "them-out"]
+    },
+    {
+      "name": "Allen Iverson",
+      "rating": 95,
+      "pos": ["SG", "PG"],
+      "team": "76ers",
+      "season": 2001,
+      "userBid": 12,
+      "cpuBid": 13,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "cpu",
+      "tie": false,
+      "paid": 13,
+      "before": {
+        "you": 12,
+        "them": 15
+      },
+      "opener": "cpu",
+      "raises": ["them", "you", "them", "you", "them", "you", "them", "you", "them", "you", "them", "you", "them"]
+    },
+    {
+      "name": "Dolph Schayes",
+      "rating": 89,
+      "pos": ["PF", "C"],
+      "team": "Nationals",
+      "season": 1958,
+      "userBid": 1,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": true,
+      "winner": "user",
+      "tie": false,
+      "paid": 1,
+      "before": {
+        "you": 12,
+        "them": 2
+      },
+      "opener": "user",
+      "raises": ["you", "them-out"]
+    }
+  ],
+  "s": {
+    "games": [
+      {
+        "game": 1,
+        "userScore": 128,
+        "cpuScore": 147,
+        "userWin": false,
+        "userHomeCourt": true
+      },
+      {
+        "game": 2,
+        "userScore": 132,
+        "cpuScore": 136,
+        "userWin": false,
+        "userHomeCourt": true
+      },
+      {
+        "game": 3,
+        "userScore": 148,
+        "cpuScore": 141,
+        "userWin": true,
+        "userHomeCourt": false
+      },
+      {
+        "game": 4,
+        "userScore": 134,
+        "cpuScore": 139,
+        "userWin": false,
+        "userHomeCourt": false
+      },
+      {
+        "game": 5,
+        "userScore": 139,
+        "cpuScore": 132,
+        "userWin": true,
+        "userHomeCourt": true
+      },
+      {
+        "game": 6,
+        "userScore": 139,
+        "cpuScore": 135,
+        "userWin": true,
+        "userHomeCourt": false
+      },
+      {
+        "game": 7,
+        "userScore": 135,
+        "cpuScore": 134,
+        "userWin": true,
+        "userHomeCourt": true
+      }
+    ],
+    "userWins": 4,
+    "cpuWins": 3,
+    "winner": "user"
+  },
+  "us": 95,
+  "cs": 95.39999999999999,
+  "left": {
+    "user": 11,
+    "cpu": 2
+  },
+  "user": {
+    "PG": {
+      "name": "Stephen Curry",
+      "rating": 97,
+      "pos": ["PG"],
+      "team": "Warriors",
+      "season": 2015,
+      "paid": 1,
+      "auto": false
+    },
+    "SG": {
+      "name": "Earl Monroe",
+      "rating": 87,
+      "pos": ["SG", "PG"],
+      "team": "Knicks",
+      "season": 1977,
+      "paid": 1,
+      "auto": false
+    },
+    "SF": {
+      "name": "Larry Bird",
+      "rating": 99,
+      "pos": ["SF", "PF"],
+      "team": "Celtics",
+      "season": 1986,
+      "paid": 7,
+      "auto": false
+    },
+    "PF": {
+      "name": "Dolph Schayes",
+      "rating": 89,
+      "pos": ["PF", "C"],
+      "team": "Nationals",
+      "season": 1958,
+      "paid": 1,
+      "auto": false
+    },
+    "C": {
+      "name": "Bill Russell",
+      "rating": 99,
+      "pos": ["C"],
+      "team": "Celtics",
+      "season": 1965,
+      "paid": 4,
+      "auto": false
+    }
+  },
+  "cpu": {
+    "PG": {
+      "name": "Gary Payton",
+      "rating": 93,
+      "pos": ["PG"],
+      "team": "SuperSonics",
+      "season": 2000,
+      "paid": 0,
+      "auto": true
+    },
+    "SG": {
+      "name": "Allen Iverson",
+      "rating": 95,
+      "pos": ["SG", "PG"],
+      "team": "76ers",
+      "season": 2001,
+      "paid": 13,
+      "auto": false
+    },
+    "SF": {
+      "name": "Rick Barry",
+      "rating": 96,
+      "pos": ["SF"],
+      "team": "Warriors",
+      "season": 1975,
+      "paid": 0,
+      "auto": true
+    },
+    "PF": {
+      "name": "Kevin McHale",
+      "rating": 91,
+      "pos": ["PF", "C"],
+      "team": "Celtics",
+      "season": 1987,
+      "paid": 0,
+      "auto": true
+    },
+    "C": {
+      "name": "Moses Malone",
+      "rating": 98,
+      "pos": ["C"],
+      "team": "76ers",
+      "season": 1983,
+      "paid": 10,
+      "auto": false
+    }
+  },
+  "cut": {}
+}

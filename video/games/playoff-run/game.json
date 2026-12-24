@@ -1,0 +1,450 @@
+{
+  "seed": "trailer-playoff-b3",
+  "mode": "playoff-run",
+  "stages": [
+    {
+      "label": "Round of 16",
+      "opp": "(15) Lindqvist",
+      "level": "starter",
+      "user": {
+        "PG": {
+          "name": "Jason Kidd",
+          "rating": 92,
+          "pos": ["PG"],
+          "team": "Nets",
+          "season": 2003,
+          "paid": 2
+        },
+        "SG": {
+          "name": "Hal Greer",
+          "rating": 89,
+          "pos": ["SG"],
+          "team": "76ers",
+          "season": 1968,
+          "paid": 0
+        },
+        "SF": {
+          "name": "Magic Johnson",
+          "rating": 96,
+          "pos": ["SG", "PG", "SF"],
+          "team": "Lakers",
+          "season": 1982,
+          "paid": 20
+        },
+        "PF": {
+          "name": "James Worthy",
+          "rating": 89,
+          "pos": ["SF", "PF"],
+          "team": "Lakers",
+          "season": 1989,
+          "paid": 3
+        },
+        "C": {
+          "name": "Yao Ming",
+          "rating": 89,
+          "pos": ["C"],
+          "team": "Rockets",
+          "season": 2006,
+          "paid": 0
+        }
+      },
+      "cpu": {
+        "PG": {
+          "name": "Guy Rodgers",
+          "rating": 84,
+          "pos": ["PG", "SG"],
+          "team": "Bulls",
+          "season": 1967,
+          "paid": 0
+        },
+        "SG": {
+          "name": "Jerry West",
+          "rating": 94,
+          "pos": ["SG", "PG"],
+          "team": "Lakers",
+          "season": 1969,
+          "paid": 0
+        },
+        "SF": {
+          "name": "Andy Phillip",
+          "rating": 84,
+          "pos": ["PG", "SG"],
+          "team": "Warriors",
+          "season": 1951,
+          "paid": 0
+        },
+        "PF": {
+          "name": "Tom Sanders",
+          "rating": 85,
+          "pos": ["PF", "SF"],
+          "team": "Celtics",
+          "season": 1966,
+          "paid": 25
+        },
+        "C": {
+          "name": "Bob Houbregs",
+          "rating": 81,
+          "pos": ["C", "PF"],
+          "team": "Pistons",
+          "season": 1956,
+          "paid": 0
+        }
+      },
+      "us": 91.8,
+      "cs": 85.2,
+      "games": [
+        [140, 131],
+        [134, 132],
+        [134, 125],
+        [134, 125]
+      ],
+      "won": true
+    },
+    {
+      "label": "Quarterfinals",
+      "opp": "(10) Castellanos",
+      "level": "all-star",
+      "user": {
+        "PG": {
+          "name": "Jason Kidd",
+          "rating": 92,
+          "pos": ["PG"],
+          "team": "Nets",
+          "season": 2003,
+          "paid": 2
+        },
+        "SG": {
+          "name": "Hal Greer",
+          "rating": 89,
+          "pos": ["SG"],
+          "team": "76ers",
+          "season": 1968,
+          "paid": 0
+        },
+        "SF": {
+          "name": "Magic Johnson",
+          "rating": 96,
+          "pos": ["SG", "PG", "SF"],
+          "team": "Lakers",
+          "season": 1982,
+          "paid": 20
+        },
+        "PF": {
+          "name": "James Worthy",
+          "rating": 89,
+          "pos": ["SF", "PF"],
+          "team": "Lakers",
+          "season": 1989,
+          "paid": 3
+        },
+        "C": {
+          "name": "Yao Ming",
+          "rating": 89,
+          "pos": ["C"],
+          "team": "Rockets",
+          "season": 2006,
+          "paid": 0
+        }
+      },
+      "cpu": {
+        "PG": {
+          "name": "Maurice Cheeks",
+          "rating": 90,
+          "pos": ["PG"],
+          "team": "76ers",
+          "season": 1986,
+          "paid": 0
+        },
+        "SG": {
+          "name": "Walt Frazier",
+          "rating": 92,
+          "pos": ["PG"],
+          "team": "Knicks",
+          "season": 1974,
+          "paid": 0
+        },
+        "SF": {
+          "name": "John Havlicek",
+          "rating": 94,
+          "pos": ["SF", "SG"],
+          "team": "Celtics",
+          "season": 1974,
+          "paid": 25
+        },
+        "PF": {
+          "name": "Rick Barry",
+          "rating": 96,
+          "pos": ["SF"],
+          "team": "Warriors",
+          "season": 1975,
+          "paid": 0
+        },
+        "C": {
+          "name": "Buddy Jeannette",
+          "rating": 84,
+          "pos": ["SF"],
+          "team": "Bullets",
+          "season": 1948,
+          "paid": 0
+        }
+      },
+      "us": 91.8,
+      "cs": 89.4,
+      "games": [
+        [138, 128],
+        [132, 131],
+        [134, 129],
+        [142, 137]
+      ],
+      "won": true
+    },
+    {
+      "label": "Semifinals",
+      "opp": "(11) Delgado",
+      "level": "hall-of-fame",
+      "user": {
+        "PG": {
+          "name": "Jason Kidd",
+          "rating": 92,
+          "pos": ["PG"],
+          "team": "Nets",
+          "season": 2003,
+          "paid": 2
+        },
+        "SG": {
+          "name": "Hal Greer",
+          "rating": 89,
+          "pos": ["SG"],
+          "team": "76ers",
+          "season": 1968,
+          "paid": 0
+        },
+        "SF": {
+          "name": "Magic Johnson",
+          "rating": 96,
+          "pos": ["SG", "PG", "SF"],
+          "team": "Lakers",
+          "season": 1982,
+          "paid": 20
+        },
+        "PF": {
+          "name": "James Worthy",
+          "rating": 89,
+          "pos": ["SF", "PF"],
+          "team": "Lakers",
+          "season": 1989,
+          "paid": 3
+        },
+        "C": {
+          "name": "Yao Ming",
+          "rating": 89,
+          "pos": ["C"],
+          "team": "Rockets",
+          "season": 2006,
+          "paid": 0
+        }
+      },
+      "cpu": {
+        "PG": {
+          "name": "Slater Martin",
+          "rating": 80,
+          "pos": ["PG"],
+          "team": "Lakers",
+          "season": 1955,
+          "paid": 0
+        },
+        "SG": {
+          "name": "Kobe Bryant",
+          "rating": 99,
+          "pos": ["SG"],
+          "team": "Lakers",
+          "season": 2009,
+          "paid": 23
+        },
+        "SF": {
+          "name": "Don Nelson",
+          "rating": 86,
+          "pos": ["PF", "SF"],
+          "team": "Celtics",
+          "season": 1970,
+          "paid": 1
+        },
+        "PF": {
+          "name": "Amar'e Stoudemire",
+          "rating": 89,
+          "pos": ["C", "PF"],
+          "team": "Suns",
+          "season": 2008,
+          "paid": 0
+        },
+        "C": {
+          "name": "Vlade Divac",
+          "rating": 87,
+          "pos": ["C"],
+          "team": "Kings",
+          "season": 2003,
+          "paid": 1
+        }
+      },
+      "us": 91.8,
+      "cs": 89,
+      "games": [
+        [140, 134],
+        [143, 136],
+        [138, 129],
+        [136, 135]
+      ],
+      "won": true
+    },
+    {
+      "label": "Finals",
+      "opp": "(8) Mbeki",
+      "level": "rookie",
+      "user": {
+        "PG": {
+          "name": "Jason Kidd",
+          "rating": 92,
+          "pos": ["PG"],
+          "team": "Nets",
+          "season": 2003,
+          "paid": 2
+        },
+        "SG": {
+          "name": "Hal Greer",
+          "rating": 89,
+          "pos": ["SG"],
+          "team": "76ers",
+          "season": 1968,
+          "paid": 0
+        },
+        "SF": {
+          "name": "Magic Johnson",
+          "rating": 96,
+          "pos": ["SG", "PG", "SF"],
+          "team": "Lakers",
+          "season": 1982,
+          "paid": 20
+        },
+        "PF": {
+          "name": "James Worthy",
+          "rating": 89,
+          "pos": ["SF", "PF"],
+          "team": "Lakers",
+          "season": 1989,
+          "paid": 3
+        },
+        "C": {
+          "name": "Yao Ming",
+          "rating": 89,
+          "pos": ["C"],
+          "team": "Rockets",
+          "season": 2006,
+          "paid": 0
+        }
+      },
+      "cpu": {
+        "PG": {
+          "name": "David Thompson",
+          "rating": 91,
+          "pos": ["SG", "SF"],
+          "team": "Nuggets",
+          "season": 1978,
+          "paid": 0
+        },
+        "SG": {
+          "name": "Chris Mullin",
+          "rating": 89,
+          "pos": ["SF", "SG"],
+          "team": "Warriors",
+          "season": 1992,
+          "paid": 21
+        },
+        "SF": {
+          "name": "Dave DeBusschere",
+          "rating": 88,
+          "pos": ["PF", "SF"],
+          "team": "Knicks",
+          "season": 1974,
+          "paid": 4
+        },
+        "PF": {
+          "name": "Billy Cunningham",
+          "rating": 90,
+          "pos": ["SF", "PF"],
+          "team": "76ers",
+          "season": 1970,
+          "paid": 0
+        },
+        "C": {
+          "name": "Nate Thurmond",
+          "rating": 88,
+          "pos": ["C"],
+          "team": "Warriors",
+          "season": 1974,
+          "paid": 0
+        }
+      },
+      "us": 91.8,
+      "cs": 89.6,
+      "games": [
+        [141, 123],
+        [138, 137],
+        [131, 132],
+        [135, 138],
+        [139, 136],
+        [135, 138],
+        [136, 132]
+      ],
+      "won": true
+    }
+  ],
+  "picks": [
+    {
+      "name": "Magic Johnson",
+      "rating": 96,
+      "pos": ["SG", "PG", "SF"],
+      "team": "Lakers",
+      "season": 1982,
+      "paid": 20,
+      "how": "bid"
+    },
+    {
+      "name": "James Worthy",
+      "rating": 89,
+      "pos": ["SF", "PF"],
+      "team": "Lakers",
+      "season": 1989,
+      "paid": 3,
+      "how": "bid"
+    },
+    {
+      "name": "Jason Kidd",
+      "rating": 92,
+      "pos": ["PG"],
+      "team": "Nets",
+      "season": 2003,
+      "paid": 2,
+      "how": "bid"
+    },
+    {
+      "name": "Yao Ming",
+      "rating": 89,
+      "pos": ["C"],
+      "team": "Rockets",
+      "season": 2006,
+      "paid": 0,
+      "how": "priority"
+    },
+    {
+      "name": "Hal Greer",
+      "rating": 89,
+      "pos": ["SG"],
+      "team": "76ers",
+      "season": 1968,
+      "paid": 0,
+      "how": "priority"
+    }
+  ],
+  "mySeed": 2,
+  "category": "hall-of-fame"
+}
