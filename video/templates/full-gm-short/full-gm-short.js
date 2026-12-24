@@ -360,9 +360,16 @@ bars(8, 9, (t, bn, b3) => {
   const u = clamp((t - bn(0)) / (2 * P));
   const f = (v) => v.toFixed(1);
   const pw = t < b3(0) ? [f(96.4 * easeOut(u)), f(98.9 * easeOut(u))] : ["96.4", "98.9"];
-  let h = `<div class="abs" style="left:0;width:${W}px;top:36px;display:flex;justify-content:center">${tab(t < b3(0) ? "Lineups locked" : "The underdog", "position:relative;letter-spacing:.2em;color:#fbbf24", 44)}</div>`;
-  h += pop(t, bn(0), team(starters(USER_FINAL), false, pul), { y: 1400, from: 0.85 });
-  h += pop(t, bn(0), team(CPU_FINAL, true, pul), { y: 480, from: 0.85 });
+  // On beat 3 the stars are named: the best player counts ×2, the next two ×1.5 (src/domain/modes/fullGm).
+  const on = t >= b3(0);
+  const star = (final, marks) =>
+    Object.fromEntries(Object.entries(final).map(([k, e]) => [k, on && marks[k] ? { ...e, star: marks[k] } : e]));
+  const you = star(starters(USER_FINAL), { PF: "×2", SF: "×1.5", C: "×1.5" }),
+    them = star(CPU_FINAL, { C: "×2", PF: "×1.5", SG: "×1.5" });
+  if (on) for (const k of ["PF", "SF", "C", "SG"]) pul[k] = Math.max(pul[k] ?? 0, pulseAt(t, b3(0)));
+  let h = `<div class="abs" style="left:0;width:${W}px;top:36px;display:flex;justify-content:center">${tab(on ? "Best ×2 · next two ×1.5" : "Lineups locked", "position:relative;letter-spacing:.12em;color:#fbbf24", 44)}</div>`;
+  h += pop(t, bn(0), team(you, false, pul), { y: 1400, from: 0.85 });
+  h += pop(t, bn(0), team(them, true, pul), { y: 480, from: 0.85 });
   h += tab(`<span style="color:#a3a3a3">Them</span> ${pw[1]}`, "left:90px;top:840px", 74);
   h += tab(`<span style="color:#a3a3a3">You</span> <span class="amber">${pw[0]}</span>`, "left:90px;top:985px", 74);
   return h;
