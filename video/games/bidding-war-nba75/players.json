@@ -1,0 +1,77 @@
+{
+  "dropChips": ["All-Star"],
+  "maxChips": 2,
+  "careerLine": false,
+  "players": [
+    {
+      "name": "Larry Bird",
+      "team": "Celtics",
+      "year": 1986,
+      "rating": 99,
+      "pos": ["SF", "PF"]
+    },
+    {
+      "name": "Earl Monroe",
+      "team": "Knicks",
+      "year": 1977,
+      "rating": 87,
+      "pos": ["SG", "PG"]
+    },
+    {
+      "name": "Moses Malone",
+      "team": "76ers",
+      "year": 1983,
+      "rating": 98,
+      "pos": ["C"]
+    },
+    {
+      "name": "Bill Russell",
+      "team": "Celtics",
+      "year": 1965,
+      "rating": 99,
+      "pos": ["C"]
+    },
+    {
+      "name": "Stephen Curry",
+      "team": "Warriors",
+      "year": 2015,
+      "rating": 97,
+      "pos": ["PG"]
+    },
+    {
+      "name": "Allen Iverson",
+      "team": "76ers",
+      "year": 2001,
+      "rating": 95,
+      "pos": ["SG", "PG"]
+    },
+    {
+      "name": "Dolph Schayes",
+      "team": "Nationals",
+      "year": 1958,
+      "rating": 89,
+      "pos": ["PF", "C"]
+    },
+    {
+      "name": "Gary Payton",
+      "team": "SuperSonics",
+      "year": 2000,
+      "rating": 93,
+      "pos": ["PG"]
+    },
+    {
+      "name": "Rick Barry",
+      "team": "Warriors",
+      "year": 1975,
+      "rating": 96,
+      "pos": ["SF"]
+    },
+    {
+      "name": "Kevin McHale",
+      "team": "Celtics",
+      "year": 1987,
+      "rating": 91,
+      "pos": ["PF", "C"]
+    }
+  ]
+}

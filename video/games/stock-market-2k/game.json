@@ -1,0 +1,394 @@
+{
+  "score": 12.6,
+  "trailed": true,
+  "seed": "trailer-stock-market-2k-covers-201",
+  "mode": "stock-market",
+  "pool": "2k-covers",
+  "rounds": [
+    {
+      "name": "Giannis Antetokounmpo",
+      "rating": 99,
+      "pos": ["PF", "SF", "C"],
+      "team": "Bucks",
+      "season": 2021,
+      "userBid": 9,
+      "cpuBid": 5,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "user",
+      "tie": false,
+      "paid": 9,
+      "before": {
+        "you": 25,
+        "them": 25
+      },
+      "ticks": [
+        {
+          "name": "Devin Booker",
+          "delta": -1,
+          "rating": 89
+        },
+        {
+          "name": "Vince Carter",
+          "delta": 3,
+          "rating": 94
+        }
+      ]
+    },
+    {
+      "name": "James Harden",
+      "rating": 95,
+      "pos": ["PG", "SG"],
+      "team": "Rockets",
+      "season": 2019,
+      "userBid": 5,
+      "cpuBid": 6,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "cpu",
+      "tie": false,
+      "paid": 6,
+      "before": {
+        "you": 16,
+        "them": 25
+      },
+      "ticks": [
+        {
+          "name": "Giannis Antetokounmpo",
+          "delta": 0,
+          "rating": 99
+        },
+        {
+          "name": "James Harden",
+          "delta": -3,
+          "rating": 92
+        }
+      ]
+    },
+    {
+      "name": "Dwyane Wade",
+      "rating": 96,
+      "pos": ["SG", "PG"],
+      "team": "Heat",
+      "season": 2006,
+      "userBid": 8,
+      "cpuBid": 4,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "user",
+      "tie": false,
+      "paid": 8,
+      "before": {
+        "you": 16,
+        "them": 19
+      },
+      "ticks": [
+        {
+          "name": "Kevin Durant",
+          "delta": -3,
+          "rating": 92
+        },
+        {
+          "name": "Devin Booker",
+          "delta": 1,
+          "rating": 90
+        }
+      ]
+    },
+    {
+      "name": "Devin Booker",
+      "rating": 90,
+      "pos": ["SG", "SF"],
+      "team": "Suns",
+      "season": 2022,
+      "userBid": 2,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "user",
+      "tie": false,
+      "paid": 2,
+      "before": {
+        "you": 8,
+        "them": 19
+      },
+      "ticks": [
+        {
+          "name": "Zion Williamson",
+          "delta": -3,
+          "rating": 85
+        },
+        {
+          "name": "Paul George",
+          "delta": 2,
+          "rating": 94
+        }
+      ]
+    },
+    {
+      "name": "Shaquille O'Neal",
+      "rating": 99,
+      "pos": ["C"],
+      "team": "Lakers",
+      "season": 2000,
+      "userBid": 5,
+      "cpuBid": 5,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": null,
+      "tie": true,
+      "paid": 0,
+      "before": {
+        "you": 6,
+        "them": 19
+      }
+    },
+    {
+      "name": "Paul George",
+      "rating": 94,
+      "pos": ["SF", "PF", "SG"],
+      "team": "Pacers",
+      "season": 2016,
+      "userBid": 3,
+      "cpuBid": 5,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "cpu",
+      "tie": false,
+      "paid": 5,
+      "before": {
+        "you": 6,
+        "them": 19
+      },
+      "ticks": [
+        {
+          "name": "James Harden",
+          "delta": -2,
+          "rating": 90
+        },
+        {
+          "name": "Dwyane Wade",
+          "delta": 1,
+          "rating": 97
+        }
+      ]
+    },
+    {
+      "name": "Zion Williamson",
+      "rating": 85,
+      "pos": ["PF"],
+      "team": "Pelicans",
+      "season": 2023,
+      "userBid": 2,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": true,
+      "winner": "user",
+      "tie": false,
+      "paid": 2,
+      "before": {
+        "you": 6,
+        "them": 14
+      },
+      "ticks": [
+        {
+          "name": "Paul George",
+          "delta": 1,
+          "rating": 95
+        },
+        {
+          "name": "Shaquille O'Neal",
+          "delta": 0,
+          "rating": 99
+        }
+      ]
+    },
+    {
+      "name": "Vince Carter",
+      "rating": 94,
+      "pos": ["SG", "SF"],
+      "team": "Nets",
+      "season": 2006,
+      "userBid": 4,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "user",
+      "tie": false,
+      "paid": 4,
+      "before": {
+        "you": 4,
+        "them": 14
+      },
+      "ticks": [
+        {
+          "name": "Paul George",
+          "delta": 1,
+          "rating": 96
+        },
+        {
+          "name": "James Harden",
+          "delta": -2,
+          "rating": 88
+        }
+      ]
+    }
+  ],
+  "s": {
+    "games": [
+      {
+        "game": 1,
+        "userScore": 146,
+        "cpuScore": 132,
+        "userWin": true,
+        "userHomeCourt": true
+      },
+      {
+        "game": 2,
+        "userScore": 133,
+        "cpuScore": 134,
+        "userWin": false,
+        "userHomeCourt": true
+      },
+      {
+        "game": 3,
+        "userScore": 140,
+        "cpuScore": 141,
+        "userWin": false,
+        "userHomeCourt": false
+      },
+      {
+        "game": 4,
+        "userScore": 128,
+        "cpuScore": 134,
+        "userWin": false,
+        "userHomeCourt": false
+      },
+      {
+        "game": 5,
+        "userScore": 133,
+        "cpuScore": 131,
+        "userWin": true,
+        "userHomeCourt": true
+      },
+      {
+        "game": 6,
+        "userScore": 137,
+        "cpuScore": 133,
+        "userWin": true,
+        "userHomeCourt": false
+      },
+      {
+        "game": 7,
+        "userScore": 139,
+        "cpuScore": 138,
+        "userWin": true,
+        "userHomeCourt": true
+      }
+    ],
+    "userWins": 4,
+    "cpuWins": 3,
+    "winner": "user"
+  },
+  "us": 93,
+  "cs": 94.6,
+  "left": {
+    "user": 0,
+    "cpu": 14
+  },
+  "user": {
+    "PG": {
+      "name": "Dwyane Wade",
+      "rating": 97,
+      "pos": ["SG", "PG"],
+      "team": "Heat",
+      "season": 2006,
+      "paid": 8,
+      "auto": false
+    },
+    "SG": {
+      "name": "Vince Carter",
+      "rating": 94,
+      "pos": ["SG", "SF"],
+      "team": "Nets",
+      "season": 2006,
+      "paid": 4,
+      "auto": false
+    },
+    "SF": {
+      "name": "Devin Booker",
+      "rating": 90,
+      "pos": ["SG", "SF"],
+      "team": "Suns",
+      "season": 2022,
+      "paid": 2,
+      "auto": false
+    },
+    "PF": {
+      "name": "Zion Williamson",
+      "rating": 85,
+      "pos": ["PF"],
+      "team": "Pelicans",
+      "season": 2023,
+      "paid": 2,
+      "auto": false
+    },
+    "C": {
+      "name": "Giannis Antetokounmpo",
+      "rating": 99,
+      "pos": ["PF", "SF", "C"],
+      "team": "Bucks",
+      "season": 2021,
+      "paid": 9,
+      "auto": false
+    }
+  },
+  "cpu": {
+    "PG": {
+      "name": "James Harden",
+      "rating": 88,
+      "pos": ["PG", "SG"],
+      "team": "Rockets",
+      "season": 2019,
+      "paid": 6,
+      "auto": false
+    },
+    "SG": {
+      "name": "Paul George",
+      "rating": 96,
+      "pos": ["SF", "PF", "SG"],
+      "team": "Pacers",
+      "season": 2016,
+      "paid": 5,
+      "auto": false
+    },
+    "SF": {
+      "name": "Larry Bird",
+      "rating": 98,
+      "pos": ["PF", "SF"],
+      "team": "Celtics",
+      "season": 1984,
+      "paid": 0,
+      "auto": true
+    },
+    "PF": {
+      "name": "Kevin Durant",
+      "rating": 92,
+      "pos": ["SF", "PF"],
+      "team": "Thunder",
+      "season": 2014,
+      "paid": 0,
+      "auto": true
+    },
+    "C": {
+      "name": "Shaquille O'Neal",
+      "rating": 99,
+      "pos": ["C"],
+      "team": "Lakers",
+      "season": 2000,
+      "paid": 0,
+      "auto": true
+    }
+  },
+  "cut": {}
+}

@@ -1,0 +1,875 @@
+{
+  "dropChips": ["All-Star"],
+  "maxChips": 2,
+  "careerLine": false,
+  "players": [
+    {
+      "name": "Kobe Bryant",
+      "team": "Lakers",
+      "year": 2009,
+      "rating": 99,
+      "pos": ["SG"]
+    },
+    {
+      "name": "Kevin Durant",
+      "team": "Thunder",
+      "year": 2014,
+      "rating": 95,
+      "pos": ["SF", "PF"]
+    },
+    {
+      "name": "Dirk Nowitzki",
+      "team": "Mavericks",
+      "year": 2011,
+      "rating": 95,
+      "pos": ["PF", "C"]
+    },
+    {
+      "name": "Victor Wembanyama",
+      "team": "Spurs",
+      "year": 2026,
+      "rating": 96,
+      "pos": ["C"]
+    },
+    {
+      "name": "Kareem Abdul-Jabbar",
+      "team": "Bucks",
+      "year": 1971,
+      "rating": 99,
+      "pos": ["C"]
+    },
+    {
+      "name": "Derrick Rose",
+      "team": "Bulls",
+      "year": 2011,
+      "rating": 95,
+      "pos": ["PG"]
+    },
+    {
+      "name": "Damian Lillard",
+      "team": "Trail Blazers",
+      "year": 2020,
+      "rating": 91,
+      "pos": ["PG"]
+    },
+    {
+      "name": "Vince Carter",
+      "team": "Nets",
+      "year": 2006,
+      "rating": 91,
+      "pos": ["SG", "SF"]
+    },
+    {
+      "name": "Carmelo Anthony",
+      "team": "Knicks",
+      "year": 2014,
+      "rating": 89,
+      "pos": ["PF", "SF"]
+    },
+    {
+      "name": "Pau Gasol",
+      "team": "Lakers",
+      "year": 2009,
+      "rating": 91,
+      "pos": ["C", "PF"]
+    },
+    {
+      "name": "Jason Kidd",
+      "team": "Nets",
+      "year": 2002,
+      "rating": 94,
+      "pos": ["PG"]
+    },
+    {
+      "name": "Kevin McHale",
+      "team": "Celtics",
+      "year": 1987,
+      "rating": 91,
+      "pos": ["PF", "C"]
+    },
+    {
+      "name": "Moses Malone",
+      "team": "76ers",
+      "year": 1983,
+      "rating": 98,
+      "pos": ["C"]
+    },
+    {
+      "name": "Dave Cowens",
+      "team": "Celtics",
+      "year": 1976,
+      "rating": 93,
+      "pos": ["C"]
+    },
+    {
+      "name": "Earl Monroe",
+      "team": "Knicks",
+      "year": 1977,
+      "rating": 87,
+      "pos": ["SG", "PG"]
+    },
+    {
+      "name": "Bill Sharman",
+      "team": "Celtics",
+      "year": 1958,
+      "rating": 87,
+      "pos": ["SG"]
+    },
+    {
+      "name": "Dennis Rodman",
+      "team": "Pistons",
+      "year": 1992,
+      "rating": 89,
+      "pos": ["PF", "SF"]
+    },
+    {
+      "name": "James Worthy",
+      "team": "Lakers",
+      "year": 1989,
+      "rating": 89,
+      "pos": ["SF", "PF"]
+    },
+    {
+      "name": "Stephon Marbury",
+      "team": "Nets",
+      "year": 1999,
+      "rating": 88,
+      "pos": ["PG"]
+    },
+    {
+      "name": "Kerry Kittles",
+      "team": "Nets",
+      "year": 1998,
+      "rating": 85,
+      "pos": ["SG"]
+    },
+    {
+      "name": "Cliff Robinson",
+      "team": "Trail Blazers",
+      "year": 1994,
+      "rating": 86,
+      "pos": ["C", "PF", "SF"]
+    },
+    {
+      "name": "Jerome Kersey",
+      "team": "Trail Blazers",
+      "year": 1991,
+      "rating": 87,
+      "pos": ["SF"]
+    },
+    {
+      "name": "Hot Rod Williams",
+      "team": "Cavaliers",
+      "year": 1990,
+      "rating": 86,
+      "pos": ["PF", "C"]
+    },
+    {
+      "name": "Pervis Ellison",
+      "team": "Bullets",
+      "year": 1992,
+      "rating": 86,
+      "pos": ["C"]
+    },
+    {
+      "name": "Bill Laimbeer",
+      "team": "Pistons",
+      "year": 1990,
+      "rating": 86,
+      "pos": ["C"]
+    },
+    {
+      "name": "Stephen Curry",
+      "team": "Warriors",
+      "year": 2015,
+      "rating": 97,
+      "pos": ["PG"]
+    },
+    {
+      "name": "Magic Johnson",
+      "team": "Lakers",
+      "year": 1985,
+      "rating": 94,
+      "pos": ["PG", "SF", "SG"]
+    },
+    {
+      "name": "Julius Erving",
+      "team": "76ers",
+      "year": 1978,
+      "rating": 92,
+      "pos": ["SF"]
+    },
+    {
+      "name": "LeBron James",
+      "team": "Heat",
+      "year": 2014,
+      "rating": 95,
+      "pos": ["PF", "SF"]
+    },
+    {
+      "name": "Bob McAdoo",
+      "team": "Braves",
+      "year": 1975,
+      "rating": 93,
+      "pos": ["C", "PF"]
+    },
+    {
+      "name": "Luka Doncic",
+      "team": "Lakers",
+      "year": 2026,
+      "rating": 93,
+      "pos": ["PG", "SG"]
+    },
+    {
+      "name": "Giannis Antetokounmpo",
+      "team": "Bucks",
+      "year": 2025,
+      "rating": 94,
+      "pos": ["PF", "C", "SF"]
+    },
+    {
+      "name": "Dwight Howard",
+      "team": "Magic",
+      "year": 2009,
+      "rating": 94,
+      "pos": ["C"]
+    },
+    {
+      "name": "Maurice Cheeks",
+      "team": "76ers",
+      "year": 1986,
+      "rating": 90,
+      "pos": ["PG"]
+    },
+    {
+      "name": "Jerry West",
+      "team": "Lakers",
+      "year": 1970,
+      "rating": 94,
+      "pos": ["PG", "SG"]
+    },
+    {
+      "name": "Chris Bosh",
+      "team": "Heat",
+      "year": 2011,
+      "rating": 89,
+      "pos": ["PF", "C"]
+    },
+    {
+      "name": "Zelmo Beaty",
+      "team": "Stars",
+      "year": 1971,
+      "rating": 93,
+      "pos": ["C", "PF"]
+    },
+    {
+      "name": "Dikembe Mutombo",
+      "team": "Hawks",
+      "year": 1999,
+      "rating": 90,
+      "pos": ["C"]
+    },
+    {
+      "name": "Carl Braun",
+      "team": "Knicks",
+      "year": 1953,
+      "rating": 82,
+      "pos": ["SG", "PG"]
+    },
+    {
+      "name": "Pete Maravich",
+      "team": "Jazz",
+      "year": 1976,
+      "rating": 88,
+      "pos": ["SG", "PG"]
+    },
+    {
+      "name": "Buddy Jeannette",
+      "team": "Bullets",
+      "year": 1948,
+      "rating": 84,
+      "pos": ["SF"]
+    },
+    {
+      "name": "Rudy Tomjanovich",
+      "team": "Rockets",
+      "year": 1975,
+      "rating": 88,
+      "pos": ["PF", "SF"]
+    },
+    {
+      "name": "Oscar Robertson",
+      "team": "Royals",
+      "year": 1966,
+      "rating": 93,
+      "pos": ["PG"]
+    },
+    {
+      "name": "Michael Jordan",
+      "team": "Bulls",
+      "year": 1991,
+      "rating": 99,
+      "pos": ["SG"]
+    },
+    {
+      "name": "Larry Bird",
+      "team": "Celtics",
+      "year": 1984,
+      "rating": 98,
+      "pos": ["PF", "SF"]
+    },
+    {
+      "name": "Tim Duncan",
+      "team": "Spurs",
+      "year": 2003,
+      "rating": 99,
+      "pos": ["PF", "C"]
+    },
+    {
+      "name": "Chauncey Billups",
+      "team": "Pistons",
+      "year": 2004,
+      "rating": 92,
+      "pos": ["PG"]
+    },
+    {
+      "name": "Isiah Thomas",
+      "team": "Pistons",
+      "year": 1985,
+      "rating": 92,
+      "pos": ["PG"]
+    },
+    {
+      "name": "Hakeem Olajuwon",
+      "team": "Rockets",
+      "year": 1994,
+      "rating": 99,
+      "pos": ["C"]
+    },
+    {
+      "name": "Kawhi Leonard",
+      "team": "Spurs",
+      "year": 2017,
+      "rating": 95,
+      "pos": ["SF", "SG"]
+    },
+    {
+      "name": "Paul Pierce",
+      "team": "Celtics",
+      "year": 2002,
+      "rating": 91,
+      "pos": ["SG", "SF"]
+    },
+    {
+      "name": "Robert Horry",
+      "team": "Lakers",
+      "year": 2002,
+      "rating": 87,
+      "pos": ["PF", "SF"]
+    },
+    {
+      "name": "Bill Russell",
+      "team": "Celtics",
+      "year": 1966,
+      "rating": 93,
+      "pos": ["C"]
+    },
+    {
+      "name": "John Havlicek",
+      "team": "Celtics",
+      "year": 1974,
+      "rating": 94,
+      "pos": ["SF", "SG"]
+    },
+    {
+      "name": "Nikola Jokic",
+      "team": "Nuggets",
+      "year": 2023,
+      "rating": 99,
+      "pos": ["C"]
+    },
+    {
+      "name": "Shaquille O'Neal",
+      "team": "Lakers",
+      "year": 2002,
+      "rating": 97,
+      "pos": ["C"]
+    },
+    {
+      "name": "Tony Parker",
+      "team": "Spurs",
+      "year": 2007,
+      "rating": 91,
+      "pos": ["PG"]
+    },
+    {
+      "name": "Chris Paul",
+      "team": "Hornets",
+      "year": 2008,
+      "rating": 96,
+      "pos": ["PG"]
+    },
+    {
+      "name": "Kevin Garnett",
+      "team": "Celtics",
+      "year": 2008,
+      "rating": 96,
+      "pos": ["PF", "C"]
+    },
+    {
+      "name": "Devin Booker",
+      "team": "Suns",
+      "year": 2023,
+      "rating": 90,
+      "pos": ["SG", "SF"]
+    },
+    {
+      "name": "Paul George",
+      "team": "Thunder",
+      "year": 2019,
+      "rating": 94,
+      "pos": ["SF", "SG", "PF"]
+    },
+    {
+      "name": "Zion Williamson",
+      "team": "Pelicans",
+      "year": 2021,
+      "rating": 89,
+      "pos": ["PF"]
+    },
+    {
+      "name": "Billy Cunningham",
+      "team": "76ers",
+      "year": 1970,
+      "rating": 90,
+      "pos": ["SF", "PF"]
+    },
+    {
+      "name": "Bob Pettit",
+      "team": "Hawks",
+      "year": 1963,
+      "rating": 91,
+      "pos": ["PF", "C"]
+    },
+    {
+      "name": "Bill Walton",
+      "team": "Trail Blazers",
+      "year": 1977,
+      "rating": 95,
+      "pos": ["C"]
+    },
+    {
+      "name": "Lenny Wilkens",
+      "team": "Cavaliers",
+      "year": 1973,
+      "rating": 87,
+      "pos": ["PG"]
+    },
+    {
+      "name": "Darrell Armstrong",
+      "team": "Magic",
+      "year": 1999,
+      "rating": 89,
+      "pos": ["PG"]
+    },
+    {
+      "name": "Rod Strickland",
+      "team": "Wizards",
+      "year": 1998,
+      "rating": 88,
+      "pos": ["PG"]
+    },
+    {
+      "name": "Chris Morris",
+      "team": "Nets",
+      "year": 1993,
+      "rating": 86,
+      "pos": ["SF"]
+    },
+    {
+      "name": "Larry Johnson",
+      "team": "Knicks",
+      "year": 1999,
+      "rating": 85,
+      "pos": ["PF", "SF"]
+    },
+    {
+      "name": "Arvydas Sabonis",
+      "team": "Trail Blazers",
+      "year": 1998,
+      "rating": 88,
+      "pos": ["C"]
+    },
+    {
+      "name": "Jeff Hornacek",
+      "team": "Jazz",
+      "year": 1995,
+      "rating": 88,
+      "pos": ["SG"]
+    },
+    {
+      "name": "Steve Smith",
+      "team": "Heat",
+      "year": 1994,
+      "rating": 87,
+      "pos": ["SG"]
+    },
+    {
+      "name": "Reggie Williams",
+      "team": "Nuggets",
+      "year": 1992,
+      "rating": 86,
+      "pos": ["SF"]
+    },
+    {
+      "name": "Detlef Schrempf",
+      "team": "Pacers",
+      "year": 1992,
+      "rating": 88,
+      "pos": ["PF", "SF"]
+    },
+    {
+      "name": "Oliver Miller",
+      "team": "Suns",
+      "year": 1994,
+      "rating": 85,
+      "pos": ["C", "PF"]
+    },
+    {
+      "name": "David Thompson",
+      "team": "Nuggets",
+      "year": 1977,
+      "rating": 90,
+      "pos": ["SG", "SF"]
+    },
+    {
+      "name": "Grant Hill",
+      "team": "Pistons",
+      "year": 1996,
+      "rating": 90,
+      "pos": ["SF"]
+    },
+    {
+      "name": "Rick Barry",
+      "team": "Warriors",
+      "year": 1976,
+      "rating": 91,
+      "pos": ["SF"]
+    },
+    {
+      "name": "Steve Nash",
+      "team": "Suns",
+      "year": 2007,
+      "rating": 93,
+      "pos": ["PG"]
+    },
+    {
+      "name": "Jack Sikma",
+      "team": "SuperSonics",
+      "year": 1982,
+      "rating": 90,
+      "pos": ["C", "PF"]
+    },
+    {
+      "name": "Yao Ming",
+      "team": "Rockets",
+      "year": 2006,
+      "rating": 89,
+      "pos": ["C"]
+    },
+    {
+      "name": "Calvin Murphy",
+      "team": "Rockets",
+      "year": 1971,
+      "rating": 86,
+      "pos": ["PG", "SG"]
+    },
+    {
+      "name": "Mitch Richmond",
+      "team": "Kings",
+      "year": 1998,
+      "rating": 89,
+      "pos": ["SG"]
+    },
+    {
+      "name": "Wilt Chamberlain",
+      "team": "Lakers",
+      "year": 1972,
+      "rating": 95,
+      "pos": ["C"]
+    },
+    {
+      "name": "Dennis Johnson",
+      "team": "SuperSonics",
+      "year": 1979,
+      "rating": 92,
+      "pos": ["SG", "PG"]
+    },
+    {
+      "name": "Wes Unseld",
+      "team": "Bullets",
+      "year": 1978,
+      "rating": 87,
+      "pos": ["C", "PF"]
+    },
+    {
+      "name": "Shai Gilgeous-Alexander",
+      "team": "Thunder",
+      "year": 2025,
+      "rating": 99,
+      "pos": ["PG", "SG"]
+    },
+    {
+      "name": "Ben Simmons",
+      "team": "76ers",
+      "year": 2020,
+      "rating": 89,
+      "pos": ["PG"]
+    },
+    {
+      "name": "Ben Wallace",
+      "team": "Pistons",
+      "year": 2004,
+      "rating": 93,
+      "pos": ["C", "PF"]
+    },
+    {
+      "name": "George Mikan",
+      "team": "Lakers",
+      "year": 1954,
+      "rating": 91,
+      "pos": ["C"]
+    },
+    {
+      "name": "Ray Allen",
+      "team": "Bucks",
+      "year": 2001,
+      "rating": 92,
+      "pos": ["SG"]
+    },
+    {
+      "name": "Sherman Douglas",
+      "team": "Heat",
+      "year": 1991,
+      "rating": 85,
+      "pos": ["PG"]
+    },
+    {
+      "name": "Brevin Knight",
+      "team": "Cavaliers",
+      "year": 1998,
+      "rating": 88,
+      "pos": ["PG"]
+    },
+    {
+      "name": "Bernard King",
+      "team": "Bullets",
+      "year": 1991,
+      "rating": 87,
+      "pos": ["SF"]
+    },
+    {
+      "name": "Larry Nance",
+      "team": "Cavaliers",
+      "year": 1992,
+      "rating": 89,
+      "pos": ["PF", "C"]
+    },
+    {
+      "name": "Brad Daugherty",
+      "team": "Cavaliers",
+      "year": 1992,
+      "rating": 89,
+      "pos": ["C"]
+    },
+    {
+      "name": "Byron Scott",
+      "team": "Lakers",
+      "year": 1991,
+      "rating": 85,
+      "pos": ["SG"]
+    },
+    {
+      "name": "Joe Dumars",
+      "team": "Pistons",
+      "year": 1990,
+      "rating": 89,
+      "pos": ["SG"]
+    },
+    {
+      "name": "Charles Smith",
+      "team": "Clippers",
+      "year": 1990,
+      "rating": 85,
+      "pos": ["PF", "SF"]
+    },
+    {
+      "name": "Vin Baker",
+      "team": "SuperSonics",
+      "year": 1998,
+      "rating": 87,
+      "pos": ["C", "PF"]
+    },
+    {
+      "name": "Mark West",
+      "team": "Suns",
+      "year": 1990,
+      "rating": 85,
+      "pos": ["C"]
+    },
+    {
+      "name": "Gary Payton",
+      "team": "SuperSonics",
+      "year": 1998,
+      "rating": 93,
+      "pos": ["PG"]
+    },
+    {
+      "name": "Louie Dampier",
+      "team": "Colonels",
+      "year": 1969,
+      "rating": 80,
+      "pos": ["PG"]
+    },
+    {
+      "name": "Dan Issel",
+      "team": "Colonels",
+      "year": 1973,
+      "rating": 89,
+      "pos": ["PF", "C"]
+    },
+    {
+      "name": "Willis Reed",
+      "team": "Knicks",
+      "year": 1970,
+      "rating": 96,
+      "pos": ["C", "PF"]
+    },
+    {
+      "name": "Vlade Divac",
+      "team": "Kings",
+      "year": 2003,
+      "rating": 87,
+      "pos": ["C"]
+    },
+    {
+      "name": "Vinnie Johnson",
+      "team": "Pistons",
+      "year": 1989,
+      "rating": 84,
+      "pos": ["SG"]
+    },
+    {
+      "name": "Dwyane Wade",
+      "team": "Heat",
+      "year": 2006,
+      "rating": 96,
+      "pos": ["SG", "PG"]
+    },
+    {
+      "name": "DeMar DeRozan",
+      "team": "Raptors",
+      "year": 2018,
+      "rating": 88,
+      "pos": ["SG", "SF", "PF"]
+    },
+    {
+      "name": "Marc Gasol",
+      "team": "Grizzlies",
+      "year": 2013,
+      "rating": 91,
+      "pos": ["C"]
+    },
+    {
+      "name": "Nate Archibald",
+      "team": "Kings",
+      "year": 1973,
+      "rating": 91,
+      "pos": ["PG"]
+    },
+    {
+      "name": "George Gervin",
+      "team": "Spurs",
+      "year": 1978,
+      "rating": 92,
+      "pos": ["SG", "SF"]
+    },
+    {
+      "name": "Charlie Ward",
+      "team": "Knicks",
+      "year": 1998,
+      "rating": 88,
+      "pos": ["PG"]
+    },
+    {
+      "name": "Shareef Abdur-Rahim",
+      "team": "Grizzlies",
+      "year": 1999,
+      "rating": 85,
+      "pos": ["SF", "PF"]
+    },
+    {
+      "name": "Horace Grant",
+      "team": "Bulls",
+      "year": 1992,
+      "rating": 90,
+      "pos": ["PF"]
+    },
+    {
+      "name": "John Stockton",
+      "team": "Jazz",
+      "year": 1991,
+      "rating": 92,
+      "pos": ["PG"]
+    },
+    {
+      "name": "Buck Williams",
+      "team": "Trail Blazers",
+      "year": 1992,
+      "rating": 86,
+      "pos": ["PF", "C"]
+    },
+    {
+      "name": "Charles Barkley",
+      "team": "Suns",
+      "year": 1994,
+      "rating": 91,
+      "pos": ["PF", "C", "SF"]
+    },
+    {
+      "name": "Joe Fulks",
+      "team": "Warriors",
+      "year": 1947,
+      "rating": 88,
+      "pos": ["PF"]
+    },
+    {
+      "name": "Mel Daniels",
+      "team": "Muskies",
+      "year": 1968,
+      "rating": 89,
+      "pos": ["C"]
+    },
+    {
+      "name": "Hal Greer",
+      "team": "76ers",
+      "year": 1968,
+      "rating": 89,
+      "pos": ["SG"]
+    },
+    {
+      "name": "\u0160ar\u016bnas Mar\u010diulionis",
+      "team": "Warriors",
+      "year": 1993,
+      "rating": 83,
+      "pos": ["SF", "SG"]
+    },
+    {
+      "name": "Adrian Dantley",
+      "team": "Jazz",
+      "year": 1981,
+      "rating": 90,
+      "pos": ["SF"]
+    }
+  ]
+}

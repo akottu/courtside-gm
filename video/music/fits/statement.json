@@ -1,0 +1,130 @@
+{
+  "name": "statement",
+  "source": "statement.mp3",
+  "bpm": 95.0,
+  "original": {
+    "P": 0.631579,
+    "t0": 0.033,
+    "bars": 73,
+    "end_bar": 73,
+    "sections": [
+      {
+        "bar": 0,
+        "bars": 4,
+        "level": "mid"
+      },
+      {
+        "bar": 4,
+        "bars": 8,
+        "level": "loud"
+      },
+      {
+        "bar": 12,
+        "bars": 8,
+        "level": "mid"
+      },
+      {
+        "bar": 20,
+        "bars": 12,
+        "level": "loud"
+      },
+      {
+        "bar": 32,
+        "bars": 16,
+        "level": "loud"
+      },
+      {
+        "bar": 48,
+        "bars": 8,
+        "level": "loud"
+      },
+      {
+        "bar": 56,
+        "bars": 4,
+        "level": "mid"
+      },
+      {
+        "bar": 60,
+        "bars": 8,
+        "level": "loud"
+      },
+      {
+        "bar": 68,
+        "bars": 5,
+        "level": "mid"
+      }
+    ]
+  },
+  "cut": [32, 56],
+  "speed": 1.03165,
+  "2m": {
+    "P": 0.6122,
+    "t0": 0.032,
+    "bars": 49.0,
+    "sections": [
+      {
+        "bar": 0,
+        "bars": 4,
+        "level": "mid"
+      },
+      {
+        "bar": 4,
+        "bars": 8,
+        "level": "loud"
+      },
+      {
+        "bar": 12,
+        "bars": 8,
+        "level": "mid"
+      },
+      {
+        "bar": 20,
+        "bars": 12,
+        "level": "loud"
+      },
+      {
+        "bar": 32,
+        "bars": 4,
+        "level": "mid"
+      },
+      {
+        "bar": 36,
+        "bars": 8,
+        "level": "loud"
+      },
+      {
+        "bar": 44,
+        "bars": 5,
+        "level": "mid"
+      }
+    ]
+  },
+  "short": {
+    "P": 0.6122,
+    "t0": 0.0,
+    "from_bar": 20,
+    "bars": 24.5,
+    "sections": [
+      {
+        "bar": 0,
+        "bars": 12,
+        "level": "loud"
+      },
+      {
+        "bar": 12,
+        "bars": 4,
+        "level": "mid"
+      },
+      {
+        "bar": 16,
+        "bars": 8,
+        "level": "loud"
+      },
+      {
+        "bar": 24,
+        "bars": 5,
+        "level": "mid"
+      }
+    ]
+  }
+}

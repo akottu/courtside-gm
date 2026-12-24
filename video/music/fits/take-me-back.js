@@ -1,0 +1,48 @@
+(window.FITS = window.FITS || {})["take-me-back"] = {
+  name: "take-me-back",
+  source: "take-me-back.mp3",
+  bpm: 80.0,
+  original: {
+    P: 0.75,
+    t0: 0.03,
+    bars: 64,
+    end_bar: 64,
+    sections: [
+      { bar: 0, bars: 4, level: "quiet" },
+      { bar: 4, bars: 8, level: "loud" },
+      { bar: 12, bars: 8, level: "mid" },
+      { bar: 20, bars: 8, level: "mid" },
+      { bar: 28, bars: 8, level: "loud" },
+      { bar: 36, bars: 16, level: "mid" },
+      { bar: 52, bars: 8, level: "loud" },
+      { bar: 60, bars: 4, level: "mid" },
+    ],
+  },
+  cut: [28, 52],
+  speed: 1.00005,
+  "2m": {
+    P: 0.749963,
+    t0: 0.03,
+    bars: 40.0,
+    sections: [
+      { bar: 0, bars: 4, level: "quiet" },
+      { bar: 4, bars: 8, level: "loud" },
+      { bar: 12, bars: 8, level: "mid" },
+      { bar: 20, bars: 8, level: "mid" },
+      { bar: 28, bars: 8, level: "loud" },
+      { bar: 36, bars: 4, level: "mid" },
+    ],
+  },
+  short: {
+    P: 0.749963,
+    t0: 0.0,
+    from_bar: 16,
+    bars: 20.0,
+    sections: [
+      { bar: 0, bars: 8, level: "mid" },
+      { bar: 4, bars: 8, level: "mid" },
+      { bar: 12, bars: 8, level: "loud" },
+      { bar: 20, bars: 4, level: "mid" },
+    ],
+  },
+};

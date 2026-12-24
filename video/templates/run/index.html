@@ -1,0 +1,412 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face {
+        font-family: Barlow;
+        src: url(../../shared/assets/BarlowCondensed-Bold.woff2);
+        font-weight: 700;
+      }
+      @font-face {
+        font-family: Barlow;
+        src: url(../../shared/assets/BarlowCondensed-SemiBold.woff2);
+        font-weight: 600;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #070707;
+      }
+      body {
+        font-family: Inter, system-ui, sans-serif;
+        color: #fafafa;
+      }
+      #root {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+      }
+      #bg {
+        position: absolute;
+        inset: -40px;
+      }
+      #stage {
+        position: absolute;
+        inset: 0;
+        transform-origin: 50% 50%;
+      }
+      .abs {
+        position: absolute;
+      }
+      .panel {
+        position: absolute;
+        overflow: hidden;
+        border-radius: 18px;
+        box-shadow:
+          0 24px 70px rgba(0, 0, 0, 0.65),
+          0 0 0 2px rgba(255, 255, 255, 0.06);
+        background: #0b0b0b;
+      }
+      .panel img {
+        position: absolute;
+        left: 0;
+        top: 0;
+        transform-origin: 0 0;
+      }
+      .barlow {
+        font-family: Barlow, "Arial Narrow", sans-serif;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+      .amber {
+        color: #fbbf24;
+      }
+      .tile {
+        background: #141414;
+        border: 2px solid #2a2a2a;
+        border-radius: 22px;
+        padding: 22px 34px;
+      }
+      .tile .h {
+        font-size: 26px;
+        letter-spacing: 0.14em;
+        color: #a3a3a3;
+      }
+      .tile .n {
+        font-size: 84px;
+        margin-top: 4px;
+        line-height: 1;
+      }
+      .tile .d {
+        font-size: 28px;
+        color: #d4d4d4;
+        margin-top: 6px;
+      }
+      .stamp {
+        position: absolute;
+        white-space: nowrap; /* stamps stay on one line */
+        font-family: Barlow, sans-serif;
+        font-weight: 700;
+        text-transform: uppercase;
+        border: 8px solid currentColor;
+        border-radius: 18px;
+        padding: 4px 30px 0;
+        line-height: 1;
+        background: rgba(8, 8, 8, 0.72);
+      }
+      .chip {
+        display: inline-block;
+        font-family: Barlow, sans-serif;
+        font-weight: 700;
+        text-transform: uppercase;
+        background: #f59e0b;
+        color: #111;
+        border-radius: 10px;
+      }
+
+      @font-face {
+        font-family: Geist;
+        src: url(../../shared/assets/GeistVF.woff);
+        font-weight: 100 900;
+      }
+      :root {
+        --font-geist-sans: Geist;
+      }
+      .jz svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      .jz {
+        flex-shrink: 0;
+      }
+      .tiernum {
+        font-family: Geist, sans-serif;
+        font-weight: 800;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        line-height: 1;
+        letter-spacing: -0.02em;
+      }
+      .pcard {
+        display: flex;
+        align-items: center;
+        gap: 44px;
+        padding: 44px 52px;
+        border: 6px solid transparent;
+        border-radius: 44px;
+        background-origin: padding-box, border-box;
+        background-clip: padding-box, border-box;
+        font-family: Geist, sans-serif;
+      }
+      .pmid {
+        flex: 1;
+        min-width: 0;
+      }
+      .pname {
+        font-size: 56px;
+        font-weight: 700;
+        color: #fff;
+        line-height: 1.1;
+        letter-spacing: -0.01em;
+      }
+      .pline {
+        font-size: 34px;
+        color: #a3a3a3;
+        margin-top: 6px;
+      }
+      .pchips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 18px;
+      }
+      .pchip {
+        font-size: 26px;
+        font-weight: 600;
+        color: #fcd34d;
+        border: 2px solid rgba(245, 158, 11, 0.35);
+        background: rgba(245, 158, 11, 0.1);
+        border-radius: 999px;
+        padding: 6px 20px;
+        transition: none;
+      }
+      .pchip.on {
+        background: #f59e0b;
+        color: #111;
+        border-color: #fbbf24;
+        box-shadow: 0 0 24px rgba(245, 158, 11, 0.6);
+      }
+      .pby {
+        font-size: 26px;
+        color: #737373;
+        margin-top: 14px;
+      }
+      .prate {
+        flex-shrink: 0;
+      }
+      .rcard {
+        background: linear-gradient(to bottom, #1a1a1a, #0d0d0d);
+        border: 3px solid #2e2e2e;
+        border-radius: 40px;
+        padding: 34px 40px 38px;
+        text-align: center;
+        font-family: Geist, sans-serif;
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+      }
+      .rhead {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        font-size: 36px;
+        color: #d4d4d4;
+        font-weight: 600;
+      }
+      .rrow {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 70px;
+        margin-top: 18px;
+      }
+      .rcol {
+        width: 260px;
+      }
+      .rlab {
+        font-size: 28px;
+        color: #8a8a8a;
+      }
+      .rnum {
+        font-size: 104px;
+        font-weight: 800;
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+      }
+      .rvs {
+        font-size: 34px;
+        color: #525252;
+        padding-top: 30px;
+      }
+      .rmsg {
+        font-size: 40px;
+        font-weight: 700;
+        margin-top: 10px;
+      }
+      .tok {
+        position: absolute;
+        width: 112px;
+        padding: 9px 4px 7px;
+        border-radius: 14px;
+        background: rgba(12, 10, 8, 0.82);
+        border: 1.5px solid;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        font-family: Geist, sans-serif;
+      }
+      .tok.empty {
+        width: 96px;
+        height: 104px;
+        border: 1.5px dashed rgba(251, 191, 36, 0.35);
+        background: rgba(12, 10, 8, 0.55);
+        justify-content: center;
+      }
+      .tempty {
+        font-family: Barlow, sans-serif;
+        font-weight: 700;
+        font-size: 30px;
+        color: rgba(251, 191, 36, 0.45);
+      }
+      .tpos {
+        position: absolute;
+        left: -7px;
+        top: -8px;
+        background: #0a0a0a;
+        border: 1.5px solid rgba(251, 191, 36, 0.6);
+        color: #fbbf24;
+        font-size: 11px;
+        font-weight: 800;
+        border-radius: 7px;
+        padding: 2px 6px;
+      }
+      .tbid {
+        position: absolute;
+        right: -7px;
+        top: -8px;
+        background: #0a0a0a;
+        border: 1.5px solid #333;
+        color: #fbbf24;
+        font-size: 11px;
+        font-weight: 800;
+        border-radius: 7px;
+        padding: 2px 6px;
+      }
+      .tname {
+        font-size: 15px;
+        font-weight: 700;
+        color: #fff;
+        text-align: center;
+        line-height: 1.15;
+        margin-top: 4px;
+      }
+      .trate {
+        margin-top: 3px;
+        display: flex;
+        gap: 6px;
+        align-items: baseline;
+      }
+      .tadj {
+        font-size: 14px;
+        font-weight: 700;
+        color: #f87171;
+      }
+      .pad {
+        background: linear-gradient(#171717, #0d0d0d);
+        border: 3px solid #2e2e2e;
+        border-radius: 34px;
+        padding: 26px;
+        font-family: Geist, sans-serif;
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+      }
+      .padtop {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        background: #0a0a0a;
+        border: 2px solid #f59e0b;
+        border-radius: 18px;
+        padding: 12px 22px;
+      }
+      .padtop span {
+        color: #a3a3a3;
+        font-size: 22px;
+      }
+      .padtop b {
+        color: #fbbf24;
+        font-size: 44px;
+      }
+      .keys {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-top: 18px;
+      }
+      .key {
+        background: #262626;
+        border-radius: 14px;
+        text-align: center;
+        font-size: 30px;
+        font-weight: 700;
+        padding: 14px 0;
+        color: #e5e5e5;
+      }
+      .key.max {
+        color: #fbbf24;
+      }
+      .key.hit {
+        background: #f59e0b;
+        color: #111;
+      }
+      .padbtm {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 12px;
+        margin-top: 18px;
+      }
+      .pass {
+        background: #1f1f1f;
+        border: 2px solid #333;
+        border-radius: 14px;
+        text-align: center;
+        font-size: 28px;
+        font-weight: 700;
+        padding: 14px 0;
+        color: #d4d4d4;
+      }
+      .bid {
+        background: #f59e0b;
+        border-radius: 14px;
+        text-align: center;
+        font-size: 28px;
+        font-weight: 800;
+        padding: 14px 0;
+        color: #111;
+      }
+      #fade {
+        position: absolute;
+        inset: 0;
+        background: #000;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <canvas id="bg" width="2000" height="1160"></canvas>
+      <div id="stage"></div>
+      <div id="fade"></div>
+    </div>
+    <!-- ?g=<game folder>: its players (tools/make_players.tsx) and video.js (the mode's words, the game, its song). -->
+    <script>
+      window.GAME_DIR = "../../games/" + new URLSearchParams(location.search).get("g");
+      document.write(`<script src="${GAME_DIR}/players.js"><\/script><script src="${GAME_DIR}/video.js"><\/script>`);
+    </script>
+    <script>
+      document.write(
+        `<script src="../../music/env/${V.song}-2m.js"><\/script><script src="../../music/fits/${V.song}.js"><\/script>`,
+      );
+    </script>
+    <script src="../../shared/components.js"></script>
+    <script src="timeline.js"></script>
+  </body>
+</html>

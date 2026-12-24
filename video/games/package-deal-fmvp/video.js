@@ -1,0 +1,158 @@
+// Made by tools/make_video.py from game.json (trailer-package-deal-finals-mvps-243); edit overrides.json and rerun, not this file.
+window.V = {
+  no: 13,
+  name: "Package Deal",
+  song: "thats-what-it-takes",
+  tiles: [
+    ["Players", "In pairs"],
+    ["One bid", "Buys both"],
+    ["Your six", "Best 5 play"],
+    ["Series", "Best of 7"],
+  ],
+  hook: {
+    big: "Two for one",
+    size: 240,
+    line: "Every bid buys a pair. Your worst one sits.",
+  },
+  show: "sealed",
+  budgets: [25, 25],
+  rounds: [
+    {
+      name: "Larry Bird + Jo Jo White",
+      kind: "lost",
+      you: "$11",
+      them: "$12",
+      paid: 12,
+      pair: ["Larry Bird", "Jo Jo White"],
+      lands: ["Larry Bird", "Jo Jo White"],
+      key: true,
+      line: "Bird and Jo Jo White go to them for $12.",
+    },
+    {
+      name: "Dirk Nowitzki + Tim Duncan",
+      kind: "won",
+      you: "$17",
+      them: "$13",
+      paid: 17,
+      pair: ["Dirk Nowitzki", "Tim Duncan"],
+      lands: ["Dirk Nowitzki", "Tim Duncan"],
+      key: true,
+      line: "Dirk and Duncan. $17 for both.",
+    },
+    {
+      name: "Dennis Johnson + Kawhi Leonard",
+      kind: "steal",
+      you: "$4",
+      them: "$0",
+      paid: 4,
+      pair: ["Dennis Johnson", "Kawhi Leonard"],
+      lands: ["Dennis Johnson", "Kawhi Leonard"],
+      key: true,
+      line: "Kawhi and DJ for $4.",
+    },
+    {
+      name: "LeBron James + Joe Dumars",
+      kind: "lost",
+      you: "$4",
+      them: "$5",
+      paid: 5,
+      pair: ["LeBron James", "Joe Dumars"],
+      lands: ["LeBron James", "Joe Dumars"],
+      key: false,
+      line: "LeBron and Dumars: theirs, for $5.",
+    },
+    {
+      name: "Hakeem Olajuwon + Giannis Antetokounmpo",
+      kind: "steal",
+      you: "$4",
+      them: "Pass",
+      paid: 4,
+      pair: ["Hakeem Olajuwon", "Giannis Antetokounmpo"],
+      lands: ["Hakeem Olajuwon", "Giannis Antetokounmpo"],
+      key: true,
+      line: "Hakeem and Giannis. They passed. $4.",
+    },
+  ],
+  user: {
+    PG: {
+      name: "Dennis Johnson",
+      bid: 2,
+    },
+    SG: {
+      name: "Kawhi Leonard",
+      bid: 2,
+    },
+    SF: {
+      name: "Giannis Antetokounmpo",
+      bid: 2,
+    },
+    PF: {
+      name: "Dirk Nowitzki",
+      bid: 9,
+    },
+    C: {
+      name: "Tim Duncan",
+      bid: 8,
+    },
+  },
+  cpu: {
+    PG: {
+      name: "Tony Parker",
+      bid: 0,
+    },
+    SG: {
+      name: "Jo Jo White",
+      bid: 6,
+    },
+    SF: {
+      name: "Paul Pierce",
+      bid: 0,
+    },
+    PF: {
+      name: "Larry Bird",
+      bid: 6,
+    },
+    C: {
+      name: "LeBron James",
+      bid: 3,
+    },
+  },
+  power: [95.6, 95.8],
+  lineup: {
+    header: "Underdogs by a hair",
+    line: "Six players, five spots: Hakeem sits.",
+  },
+  series: {
+    type: "bo7",
+    games: [
+      [131, 142],
+      [133, 135],
+      [133, 132],
+      [137, 138],
+      [143, 140],
+      [143, 136],
+      [141, 138],
+    ],
+    notes: null,
+    lead: "Down 1–3. Now 3–3.",
+  },
+  win: {
+    title: "You win<br>the series",
+    stamp: "4–3",
+    line: "Down 1–3. Won the last three.",
+  },
+  recap: {
+    title: "Two for one",
+    tiles: [
+      ["Series", "4–3", "From 1–3 down", true],
+      ["Hakeem + Giannis", "$4", "They passed", false],
+      ["On the bench", "Hakeem", "Your sixth man", false],
+    ],
+  },
+  short: {
+    hook: "Two for one",
+    line: "Every bid buys a pair.",
+    winLine: "From 1–3 down.",
+  },
+  holdLine: "Six players. Five spots.",
+};

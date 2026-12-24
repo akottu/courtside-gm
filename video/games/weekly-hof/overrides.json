@@ -1,0 +1,43 @@
+{
+  "rounds": {
+    "0": {
+      "key": true,
+      "line": "The All-NBA CPU spends $13 on Pippen."
+    },
+    "1": {
+      "key": true,
+      "line": "And $9 on Magic."
+    },
+    "2": {
+      "line": "Artis Gilmore, $4. Nobody else bid."
+    },
+    "3": {
+      "key": true,
+      "line": "Sidney Moncrief, $6."
+    },
+    "6": {
+      "line": "Five players. All $25 spent."
+    }
+  },
+  "lineup": {
+    "header": "Underdogs",
+    "line": "Same pool, same CPU for everyone all week. Your best try counts."
+  },
+  "series": {},
+  "win": {
+    "line": "No stars bought. Series won."
+  },
+  "recap": {
+    "title": "Spread it out",
+    "tiles": [
+      ["Series", "4–3", "Seven games", true],
+      ["They spent", "$22", "On Pippen and Magic", false],
+      ["Top 5", "Paid", "1st: 5,000 coins", false]
+    ]
+  },
+  "short": {
+    "hook": "One draft. All week.",
+    "line": "Stars only. Best try counts.",
+    "winLine": "No stars bought. Series won."
+  }
+}

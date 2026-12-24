@@ -1,0 +1,115 @@
+{
+  "name": "go",
+  "source": "go.mp3",
+  "bpm": 90.0,
+  "original": {
+    "P": 0.666667,
+    "t0": 1.6933,
+    "bars": 59,
+    "end_bar": 59,
+    "sections": [
+      {
+        "bar": 0,
+        "bars": 4,
+        "level": "quiet"
+      },
+      {
+        "bar": 4,
+        "bars": 4,
+        "level": "mid"
+      },
+      {
+        "bar": 8,
+        "bars": 16,
+        "level": "mid"
+      },
+      {
+        "bar": 24,
+        "bars": 8,
+        "level": "loud"
+      },
+      {
+        "bar": 32,
+        "bars": 16,
+        "level": "mid"
+      },
+      {
+        "bar": 48,
+        "bars": 8,
+        "level": "loud"
+      },
+      {
+        "bar": 56,
+        "bars": 3,
+        "level": "quiet"
+      }
+    ]
+  },
+  "cut": [32, 48],
+  "speed": 0.96947,
+  "2m": {
+    "P": 0.687663,
+    "t0": 1.7467,
+    "bars": 43.63,
+    "sections": [
+      {
+        "bar": 0,
+        "bars": 4,
+        "level": "quiet"
+      },
+      {
+        "bar": 4,
+        "bars": 4,
+        "level": "mid"
+      },
+      {
+        "bar": 8,
+        "bars": 16,
+        "level": "mid"
+      },
+      {
+        "bar": 24,
+        "bars": 8,
+        "level": "loud"
+      },
+      {
+        "bar": 32,
+        "bars": 8,
+        "level": "loud"
+      },
+      {
+        "bar": 40,
+        "bars": 3,
+        "level": "quiet"
+      }
+    ]
+  },
+  "short": {
+    "P": 0.687663,
+    "t0": 0.0,
+    "from_bar": 20,
+    "bars": 21.81,
+    "sections": [
+      {
+        "bar": 0,
+        "bars": 16,
+        "level": "mid"
+      },
+      {
+        "bar": 4,
+        "bars": 8,
+        "level": "loud"
+      },
+      {
+        "bar": 12,
+        "bars": 8,
+        "level": "loud"
+      },
+      {
+        "bar": 20,
+        "bars": 3,
+        "level": "quiet"
+      }
+    ]
+  }
+}

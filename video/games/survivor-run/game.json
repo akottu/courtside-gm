@@ -1,0 +1,1173 @@
+{
+  "score": 7,
+  "wins": 7,
+  "seed": "trailer-survivor-1",
+  "mode": "survivor",
+  "pool": "nba-75",
+  "stages": [
+    {
+      "round": 1,
+      "label": "Round 1",
+      "level": "starter",
+      "rounds": [
+        {
+          "name": "Dave Bing",
+          "rating": 88,
+          "pos": ["PG", "SG"],
+          "team": "Pistons",
+          "season": 1968,
+          "userBid": 0,
+          "cpuBid": 0,
+          "userPassed": true,
+          "cpuPassed": true,
+          "winner": null,
+          "tie": true,
+          "paid": 0,
+          "before": {
+            "you": 25,
+            "them": 25
+          }
+        },
+        {
+          "name": "Hakeem Olajuwon",
+          "rating": 99,
+          "pos": ["C"],
+          "team": "Rockets",
+          "season": 1994,
+          "userBid": 9,
+          "cpuBid": 1,
+          "userPassed": false,
+          "cpuPassed": false,
+          "winner": "user",
+          "tie": false,
+          "paid": 9,
+          "before": {
+            "you": 25,
+            "them": 25
+          }
+        },
+        {
+          "name": "Jerry Lucas",
+          "rating": 89,
+          "pos": ["PF", "C"],
+          "team": "Warriors",
+          "season": 1971,
+          "userBid": 1,
+          "cpuBid": 6,
+          "userPassed": false,
+          "cpuPassed": false,
+          "winner": "cpu",
+          "tie": false,
+          "paid": 6,
+          "before": {
+            "you": 16,
+            "them": 25
+          }
+        },
+        {
+          "name": "Moses Malone",
+          "rating": 98,
+          "pos": ["C"],
+          "team": "76ers",
+          "season": 1983,
+          "userBid": 8,
+          "cpuBid": 0,
+          "userPassed": false,
+          "cpuPassed": true,
+          "winner": "user",
+          "tie": false,
+          "paid": 8,
+          "before": {
+            "you": 16,
+            "them": 19
+          }
+        },
+        {
+          "name": "Billy Cunningham",
+          "rating": 90,
+          "pos": ["SF", "PF"],
+          "team": "76ers",
+          "season": 1971,
+          "userBid": 2,
+          "cpuBid": 9,
+          "userPassed": false,
+          "cpuPassed": false,
+          "winner": "cpu",
+          "tie": false,
+          "paid": 9,
+          "before": {
+            "you": 8,
+            "them": 19
+          }
+        },
+        {
+          "name": "Pete Maravich",
+          "rating": 89,
+          "pos": ["SG", "PG"],
+          "team": "Jazz",
+          "season": 1977,
+          "userBid": 3,
+          "cpuBid": 3,
+          "userPassed": false,
+          "cpuPassed": false,
+          "winner": null,
+          "tie": true,
+          "paid": 0,
+          "before": {
+            "you": 8,
+            "them": 10
+          }
+        },
+        {
+          "name": "Larry Bird",
+          "rating": 99,
+          "pos": ["SF", "PF"],
+          "team": "Celtics",
+          "season": 1986,
+          "userBid": 5,
+          "cpuBid": 3,
+          "userPassed": false,
+          "cpuPassed": false,
+          "winner": "user",
+          "tie": false,
+          "paid": 5,
+          "before": {
+            "you": 8,
+            "them": 10
+          }
+        },
+        {
+          "name": "Charles Barkley",
+          "rating": 93,
+          "pos": ["SF", "PF", "C"],
+          "team": "76ers",
+          "season": 1991,
+          "userBid": 3,
+          "cpuBid": 1,
+          "userPassed": false,
+          "cpuPassed": false,
+          "winner": "user",
+          "tie": false,
+          "paid": 3,
+          "before": {
+            "you": 3,
+            "them": 10
+          }
+        },
+        {
+          "name": "Robert Parish",
+          "rating": 90,
+          "pos": ["C"],
+          "team": "Celtics",
+          "season": 1982,
+          "userBid": 0,
+          "cpuBid": 0,
+          "userPassed": false,
+          "cpuPassed": false,
+          "winner": "cpu",
+          "tie": false,
+          "paid": 0,
+          "before": {
+            "you": 0,
+            "them": 10
+          }
+        },
+        {
+          "name": "Dave DeBusschere",
+          "rating": 88,
+          "pos": ["PF", "SF"],
+          "team": "Knicks",
+          "season": 1974,
+          "userBid": 0,
+          "cpuBid": 0,
+          "userPassed": false,
+          "cpuPassed": true,
+          "winner": "user",
+          "tie": false,
+          "paid": 0,
+          "before": {
+            "you": 0,
+            "them": 10
+          }
+        }
+      ],
+      "user": {
+        "PG": {
+          "name": "Dave DeBusschere",
+          "rating": 88,
+          "pos": ["PF", "SF"],
+          "team": "Knicks",
+          "season": 1974,
+          "paid": 0,
+          "auto": false
+        },
+        "SG": {
+          "name": "Charles Barkley",
+          "rating": 93,
+          "pos": ["SF", "PF", "C"],
+          "team": "76ers",
+          "season": 1991,
+          "paid": 3,
+          "auto": false
+        },
+        "SF": {
+          "name": "Larry Bird",
+          "rating": 99,
+          "pos": ["SF", "PF"],
+          "team": "Celtics",
+          "season": 1986,
+          "paid": 5,
+          "auto": false
+        },
+        "PF": {
+          "name": "Moses Malone",
+          "rating": 98,
+          "pos": ["C"],
+          "team": "76ers",
+          "season": 1983,
+          "paid": 8,
+          "auto": false
+        },
+        "C": {
+          "name": "Hakeem Olajuwon",
+          "rating": 99,
+          "pos": ["C"],
+          "team": "Rockets",
+          "season": 1994,
+          "paid": 9,
+          "auto": false
+        }
+      },
+      "cpu": {
+        "PG": {
+          "name": "Dave Bing",
+          "rating": 88,
+          "pos": ["PG", "SG"],
+          "team": "Pistons",
+          "season": 1968,
+          "paid": 0,
+          "auto": true
+        },
+        "SG": {
+          "name": "Pete Maravich",
+          "rating": 89,
+          "pos": ["SG", "PG"],
+          "team": "Jazz",
+          "season": 1977,
+          "paid": 0,
+          "auto": true
+        },
+        "SF": {
+          "name": "Billy Cunningham",
+          "rating": 90,
+          "pos": ["SF", "PF"],
+          "team": "76ers",
+          "season": 1971,
+          "paid": 9,
+          "auto": false
+        },
+        "PF": {
+          "name": "Jerry Lucas",
+          "rating": 89,
+          "pos": ["PF", "C"],
+          "team": "Warriors",
+          "season": 1971,
+          "paid": 6,
+          "auto": false
+        },
+        "C": {
+          "name": "Robert Parish",
+          "rating": 90,
+          "pos": ["C"],
+          "team": "Celtics",
+          "season": 1982,
+          "paid": 0,
+          "auto": false
+        }
+      },
+      "us": 94.4,
+      "cs": 89.2,
+      "games": [
+        [139, 132],
+        [137, 130],
+        [142, 139],
+        [150, 135]
+      ],
+      "won": true,
+      "retired": {
+        "name": "Larry Bird",
+        "rating": 99,
+        "pos": ["SF", "PF"],
+        "team": "Celtics",
+        "season": 1986
+      },
+      "signed": {
+        "name": "Kareem Abdul-Jabbar",
+        "rating": 96,
+        "pos": ["C"],
+        "team": "Lakers",
+        "season": 1980
+      }
+    },
+    {
+      "round": 2,
+      "label": "Round 2",
+      "level": "starter",
+      "rounds": [],
+      "user": {
+        "PG": {
+          "name": "Dave DeBusschere",
+          "rating": 88,
+          "pos": ["PF", "SF"],
+          "team": "Knicks",
+          "season": 1974,
+          "paid": 0,
+          "auto": false
+        },
+        "SG": {
+          "name": "Charles Barkley",
+          "rating": 93,
+          "pos": ["SF", "PF", "C"],
+          "team": "76ers",
+          "season": 1991,
+          "paid": 3,
+          "auto": false
+        },
+        "SF": {
+          "name": "Kareem Abdul-Jabbar",
+          "rating": 96,
+          "pos": ["C"],
+          "team": "Lakers",
+          "season": 1980,
+          "paid": 0,
+          "auto": false
+        },
+        "PF": {
+          "name": "Moses Malone",
+          "rating": 98,
+          "pos": ["C"],
+          "team": "76ers",
+          "season": 1983,
+          "paid": 8,
+          "auto": false
+        },
+        "C": {
+          "name": "Hakeem Olajuwon",
+          "rating": 99,
+          "pos": ["C"],
+          "team": "Rockets",
+          "season": 1994,
+          "paid": 9,
+          "auto": false
+        }
+      },
+      "cpu": {
+        "PG": {
+          "name": "Nate Archibald",
+          "rating": 89,
+          "pos": ["PG"],
+          "team": "Kings",
+          "season": 1975,
+          "paid": 4,
+          "auto": false
+        },
+        "SG": {
+          "name": "Lenny Wilkens",
+          "rating": 87,
+          "pos": ["PG"],
+          "team": "Cavaliers",
+          "season": 1973,
+          "paid": 0,
+          "auto": true
+        },
+        "SF": {
+          "name": "Jerry West",
+          "rating": 94,
+          "pos": ["SG", "PG"],
+          "team": "Lakers",
+          "season": 1969,
+          "paid": 0,
+          "auto": false
+        },
+        "PF": {
+          "name": "Charles Barkley",
+          "rating": 95,
+          "pos": ["PF", "C", "SF"],
+          "team": "Suns",
+          "season": 1993,
+          "paid": 0,
+          "auto": false
+        },
+        "C": {
+          "name": "Bob McAdoo",
+          "rating": 91,
+          "pos": ["C", "PF"],
+          "team": "Braves",
+          "season": 1974,
+          "paid": 7,
+          "auto": false
+        }
+      },
+      "us": 92.8,
+      "cs": 90.4,
+      "games": [
+        [137, 136],
+        [139, 127],
+        [133, 137],
+        [144, 134],
+        [137, 145],
+        [136, 142],
+        [140, 129]
+      ],
+      "won": true,
+      "retired": {
+        "name": "Hakeem Olajuwon",
+        "rating": 99,
+        "pos": ["C"],
+        "team": "Rockets",
+        "season": 1994
+      },
+      "signed": {
+        "name": "Tim Duncan",
+        "rating": 96,
+        "pos": ["PF", "C"],
+        "team": "Spurs",
+        "season": 2005
+      }
+    },
+    {
+      "round": 3,
+      "label": "Round 3",
+      "level": "starter",
+      "rounds": [],
+      "user": {
+        "PG": {
+          "name": "Dave DeBusschere",
+          "rating": 88,
+          "pos": ["PF", "SF"],
+          "team": "Knicks",
+          "season": 1974,
+          "paid": 0,
+          "auto": false
+        },
+        "SG": {
+          "name": "Charles Barkley",
+          "rating": 93,
+          "pos": ["SF", "PF", "C"],
+          "team": "76ers",
+          "season": 1991,
+          "paid": 3,
+          "auto": false
+        },
+        "SF": {
+          "name": "Kareem Abdul-Jabbar",
+          "rating": 96,
+          "pos": ["C"],
+          "team": "Lakers",
+          "season": 1980,
+          "paid": 0,
+          "auto": false
+        },
+        "PF": {
+          "name": "Moses Malone",
+          "rating": 98,
+          "pos": ["C"],
+          "team": "76ers",
+          "season": 1983,
+          "paid": 8,
+          "auto": false
+        },
+        "C": {
+          "name": "Tim Duncan",
+          "rating": 96,
+          "pos": ["PF", "C"],
+          "team": "Spurs",
+          "season": 2005,
+          "paid": 0,
+          "auto": false
+        }
+      },
+      "cpu": {
+        "PG": {
+          "name": "Nate Archibald",
+          "rating": 89,
+          "pos": ["PG"],
+          "team": "Kings",
+          "season": 1975,
+          "paid": 0,
+          "auto": false
+        },
+        "SG": {
+          "name": "Julius Erving",
+          "rating": 95,
+          "pos": ["SF"],
+          "team": "76ers",
+          "season": 1981,
+          "paid": 5,
+          "auto": false
+        },
+        "SF": {
+          "name": "Elvin Hayes",
+          "rating": 92,
+          "pos": ["PF", "C"],
+          "team": "Bullets",
+          "season": 1975,
+          "paid": 0,
+          "auto": false
+        },
+        "PF": {
+          "name": "George Mikan",
+          "rating": 91,
+          "pos": ["C"],
+          "team": "Lakers",
+          "season": 1954,
+          "paid": 2,
+          "auto": false
+        },
+        "C": {
+          "name": "Patrick Ewing",
+          "rating": 91,
+          "pos": ["C"],
+          "team": "Knicks",
+          "season": 1993,
+          "paid": 1,
+          "auto": false
+        }
+      },
+      "us": 92.2,
+      "cs": 90.4,
+      "games": [
+        [134, 136],
+        [138, 135],
+        [138, 131],
+        [136, 129],
+        [136, 134]
+      ],
+      "won": true,
+      "retired": {
+        "name": "Moses Malone",
+        "rating": 98,
+        "pos": ["C"],
+        "team": "76ers",
+        "season": 1983
+      },
+      "signed": {
+        "name": "Kawhi Leonard",
+        "rating": 95,
+        "pos": ["SF", "SG"],
+        "team": "Spurs",
+        "season": 2017
+      }
+    },
+    {
+      "round": 4,
+      "label": "Round 4",
+      "level": "all-star",
+      "rounds": [],
+      "user": {
+        "PG": {
+          "name": "Dave DeBusschere",
+          "rating": 88,
+          "pos": ["PF", "SF"],
+          "team": "Knicks",
+          "season": 1974,
+          "paid": 0,
+          "auto": false
+        },
+        "SG": {
+          "name": "Charles Barkley",
+          "rating": 93,
+          "pos": ["SF", "PF", "C"],
+          "team": "76ers",
+          "season": 1991,
+          "paid": 3,
+          "auto": false
+        },
+        "SF": {
+          "name": "Kareem Abdul-Jabbar",
+          "rating": 96,
+          "pos": ["C"],
+          "team": "Lakers",
+          "season": 1980,
+          "paid": 0,
+          "auto": false
+        },
+        "PF": {
+          "name": "Kawhi Leonard",
+          "rating": 95,
+          "pos": ["SF", "SG"],
+          "team": "Spurs",
+          "season": 2017,
+          "paid": 0,
+          "auto": false
+        },
+        "C": {
+          "name": "Tim Duncan",
+          "rating": 96,
+          "pos": ["PF", "C"],
+          "team": "Spurs",
+          "season": 2005,
+          "paid": 0,
+          "auto": false
+        }
+      },
+      "cpu": {
+        "PG": {
+          "name": "James Harden",
+          "rating": 95,
+          "pos": ["PG", "SG"],
+          "team": "Rockets",
+          "season": 2019,
+          "paid": 0,
+          "auto": true
+        },
+        "SG": {
+          "name": "Pete Maravich",
+          "rating": 89,
+          "pos": ["SG", "PG"],
+          "team": "Jazz",
+          "season": 1977,
+          "paid": 0,
+          "auto": true
+        },
+        "SF": {
+          "name": "Hakeem Olajuwon",
+          "rating": 95,
+          "pos": ["C"],
+          "team": "Rockets",
+          "season": 1993,
+          "paid": 0,
+          "auto": false
+        },
+        "PF": {
+          "name": "James Worthy",
+          "rating": 89,
+          "pos": ["SF", "PF"],
+          "team": "Lakers",
+          "season": 1989,
+          "paid": 9,
+          "auto": false
+        },
+        "C": {
+          "name": "Dave DeBusschere",
+          "rating": 88,
+          "pos": ["PF", "SF"],
+          "team": "Knicks",
+          "season": 1974,
+          "paid": 0,
+          "auto": true
+        }
+      },
+      "us": 91.6,
+      "cs": 90.6,
+      "games": [
+        [135, 132],
+        [127, 137],
+        [135, 133],
+        [139, 140],
+        [129, 127],
+        [124, 133],
+        [137, 130]
+      ],
+      "won": true,
+      "retired": {
+        "name": "Kareem Abdul-Jabbar",
+        "rating": 96,
+        "pos": ["C"],
+        "team": "Lakers",
+        "season": 1980
+      },
+      "signed": {
+        "name": "Russell Westbrook",
+        "rating": 95,
+        "pos": ["PG", "SG"],
+        "team": "Thunder",
+        "season": 2017
+      }
+    },
+    {
+      "round": 5,
+      "label": "Round 5",
+      "level": "all-star",
+      "rounds": [],
+      "user": {
+        "PG": {
+          "name": "Dave DeBusschere",
+          "rating": 88,
+          "pos": ["PF", "SF"],
+          "team": "Knicks",
+          "season": 1974,
+          "paid": 0,
+          "auto": false
+        },
+        "SG": {
+          "name": "Charles Barkley",
+          "rating": 93,
+          "pos": ["SF", "PF", "C"],
+          "team": "76ers",
+          "season": 1991,
+          "paid": 3,
+          "auto": false
+        },
+        "SF": {
+          "name": "Russell Westbrook",
+          "rating": 95,
+          "pos": ["PG", "SG"],
+          "team": "Thunder",
+          "season": 2017,
+          "paid": 0,
+          "auto": false
+        },
+        "PF": {
+          "name": "Kawhi Leonard",
+          "rating": 95,
+          "pos": ["SF", "SG"],
+          "team": "Spurs",
+          "season": 2017,
+          "paid": 0,
+          "auto": false
+        },
+        "C": {
+          "name": "Tim Duncan",
+          "rating": 96,
+          "pos": ["PF", "C"],
+          "team": "Spurs",
+          "season": 2005,
+          "paid": 0,
+          "auto": false
+        }
+      },
+      "cpu": {
+        "PG": {
+          "name": "Stephen Curry",
+          "rating": 97,
+          "pos": ["PG"],
+          "team": "Warriors",
+          "season": 2015,
+          "paid": 0,
+          "auto": false
+        },
+        "SG": {
+          "name": "Jason Kidd",
+          "rating": 92,
+          "pos": ["PG"],
+          "team": "Nets",
+          "season": 2003,
+          "paid": 0,
+          "auto": false
+        },
+        "SF": {
+          "name": "Bill Sharman",
+          "rating": 87,
+          "pos": ["SG"],
+          "team": "Celtics",
+          "season": 1959,
+          "paid": 0,
+          "auto": true
+        },
+        "PF": {
+          "name": "Anthony Davis",
+          "rating": 95,
+          "pos": ["PF", "C"],
+          "team": "Lakers",
+          "season": 2020,
+          "paid": 4,
+          "auto": false
+        },
+        "C": {
+          "name": "Jerry Lucas",
+          "rating": 89,
+          "pos": ["PF", "C"],
+          "team": "Warriors",
+          "season": 1971,
+          "paid": 0,
+          "auto": false
+        }
+      },
+      "us": 92,
+      "cs": 92,
+      "games": [
+        [142, 132],
+        [129, 133],
+        [135, 134],
+        [134, 128],
+        [138, 132]
+      ],
+      "won": true,
+      "retired": {
+        "name": "Tim Duncan",
+        "rating": 96,
+        "pos": ["PF", "C"],
+        "team": "Spurs",
+        "season": 2005
+      },
+      "signed": {
+        "name": "David Robinson",
+        "rating": 94,
+        "pos": ["C"],
+        "team": "Spurs",
+        "season": 1996
+      }
+    },
+    {
+      "round": 6,
+      "label": "Round 6",
+      "level": "all-star",
+      "rounds": [],
+      "user": {
+        "PG": {
+          "name": "Dave DeBusschere",
+          "rating": 88,
+          "pos": ["PF", "SF"],
+          "team": "Knicks",
+          "season": 1974,
+          "paid": 0,
+          "auto": false
+        },
+        "SG": {
+          "name": "Charles Barkley",
+          "rating": 93,
+          "pos": ["SF", "PF", "C"],
+          "team": "76ers",
+          "season": 1991,
+          "paid": 3,
+          "auto": false
+        },
+        "SF": {
+          "name": "Russell Westbrook",
+          "rating": 95,
+          "pos": ["PG", "SG"],
+          "team": "Thunder",
+          "season": 2017,
+          "paid": 0,
+          "auto": false
+        },
+        "PF": {
+          "name": "Kawhi Leonard",
+          "rating": 95,
+          "pos": ["SF", "SG"],
+          "team": "Spurs",
+          "season": 2017,
+          "paid": 0,
+          "auto": false
+        },
+        "C": {
+          "name": "David Robinson",
+          "rating": 94,
+          "pos": ["C"],
+          "team": "Spurs",
+          "season": 1996,
+          "paid": 0,
+          "auto": false
+        }
+      },
+      "cpu": {
+        "PG": {
+          "name": "Dave Bing",
+          "rating": 90,
+          "pos": ["PG", "SG"],
+          "team": "Pistons",
+          "season": 1971,
+          "paid": 5,
+          "auto": false
+        },
+        "SG": {
+          "name": "Dominique Wilkins",
+          "rating": 90,
+          "pos": ["SF"],
+          "team": "Hawks",
+          "season": 1993,
+          "paid": 0,
+          "auto": false
+        },
+        "SF": {
+          "name": "James Worthy",
+          "rating": 89,
+          "pos": ["SF", "PF"],
+          "team": "Lakers",
+          "season": 1989,
+          "paid": 1,
+          "auto": false
+        },
+        "PF": {
+          "name": "Charles Barkley",
+          "rating": 95,
+          "pos": ["PF", "C", "SF"],
+          "team": "Suns",
+          "season": 1993,
+          "paid": 3,
+          "auto": false
+        },
+        "C": {
+          "name": "Giannis Antetokounmpo",
+          "rating": 96,
+          "pos": ["PF", "C", "SF"],
+          "team": "Bucks",
+          "season": 2020,
+          "paid": 16,
+          "auto": false
+        }
+      },
+      "us": 91.6,
+      "cs": 91.6,
+      "games": [
+        [138, 137],
+        [138, 135],
+        [126, 139],
+        [137, 135],
+        [132, 130]
+      ],
+      "won": true,
+      "retired": {
+        "name": "Russell Westbrook",
+        "rating": 95,
+        "pos": ["PG", "SG"],
+        "team": "Thunder",
+        "season": 2017
+      },
+      "signed": {
+        "name": "Clyde Drexler",
+        "rating": 94,
+        "pos": ["SG"],
+        "team": "Trail Blazers",
+        "season": 1992
+      }
+    },
+    {
+      "round": 7,
+      "label": "Round 7",
+      "level": "superstar",
+      "rounds": [],
+      "user": {
+        "PG": {
+          "name": "Dave DeBusschere",
+          "rating": 88,
+          "pos": ["PF", "SF"],
+          "team": "Knicks",
+          "season": 1974,
+          "paid": 0,
+          "auto": false
+        },
+        "SG": {
+          "name": "Charles Barkley",
+          "rating": 93,
+          "pos": ["SF", "PF", "C"],
+          "team": "76ers",
+          "season": 1991,
+          "paid": 3,
+          "auto": false
+        },
+        "SF": {
+          "name": "Clyde Drexler",
+          "rating": 94,
+          "pos": ["SG"],
+          "team": "Trail Blazers",
+          "season": 1992,
+          "paid": 0,
+          "auto": false
+        },
+        "PF": {
+          "name": "Kawhi Leonard",
+          "rating": 95,
+          "pos": ["SF", "SG"],
+          "team": "Spurs",
+          "season": 2017,
+          "paid": 0,
+          "auto": false
+        },
+        "C": {
+          "name": "David Robinson",
+          "rating": 94,
+          "pos": ["C"],
+          "team": "Spurs",
+          "season": 1996,
+          "paid": 0,
+          "auto": false
+        }
+      },
+      "cpu": {
+        "PG": {
+          "name": "Clyde Drexler",
+          "rating": 92,
+          "pos": ["SG"],
+          "team": "Trail Blazers",
+          "season": 1991,
+          "paid": 0,
+          "auto": true
+        },
+        "SG": {
+          "name": "Larry Bird",
+          "rating": 98,
+          "pos": ["PF", "SF"],
+          "team": "Celtics",
+          "season": 1984,
+          "paid": 12,
+          "auto": false
+        },
+        "SF": {
+          "name": "Dolph Schayes",
+          "rating": 89,
+          "pos": ["PF", "C"],
+          "team": "Nationals",
+          "season": 1958,
+          "paid": 0,
+          "auto": false
+        },
+        "PF": {
+          "name": "Wes Unseld",
+          "rating": 91,
+          "pos": ["C", "PF"],
+          "team": "Bullets",
+          "season": 1969,
+          "paid": 0,
+          "auto": false
+        },
+        "C": {
+          "name": "Robert Parish",
+          "rating": 90,
+          "pos": ["C"],
+          "team": "Celtics",
+          "season": 1982,
+          "paid": 12,
+          "auto": false
+        }
+      },
+      "us": 91.4,
+      "cs": 91.6,
+      "games": [
+        [141, 128],
+        [130, 134],
+        [132, 138],
+        [128, 137],
+        [141, 135],
+        [141, 133],
+        [139, 134]
+      ],
+      "won": true,
+      "retired": {
+        "name": "Kawhi Leonard",
+        "rating": 95,
+        "pos": ["SF", "SG"],
+        "team": "Spurs",
+        "season": 2017
+      },
+      "signed": {
+        "name": "Scottie Pippen",
+        "rating": 93,
+        "pos": ["SF", "PG"],
+        "team": "Bulls",
+        "season": 1995
+      }
+    },
+    {
+      "round": 8,
+      "label": "Round 8",
+      "level": "superstar",
+      "rounds": [],
+      "user": {
+        "PG": {
+          "name": "Dave DeBusschere",
+          "rating": 88,
+          "pos": ["PF", "SF"],
+          "team": "Knicks",
+          "season": 1974,
+          "paid": 0,
+          "auto": false
+        },
+        "SG": {
+          "name": "Charles Barkley",
+          "rating": 93,
+          "pos": ["SF", "PF", "C"],
+          "team": "76ers",
+          "season": 1991,
+          "paid": 3,
+          "auto": false
+        },
+        "SF": {
+          "name": "Clyde Drexler",
+          "rating": 94,
+          "pos": ["SG"],
+          "team": "Trail Blazers",
+          "season": 1992,
+          "paid": 0,
+          "auto": false
+        },
+        "PF": {
+          "name": "Scottie Pippen",
+          "rating": 93,
+          "pos": ["SF", "PG"],
+          "team": "Bulls",
+          "season": 1995,
+          "paid": 0,
+          "auto": false
+        },
+        "C": {
+          "name": "David Robinson",
+          "rating": 94,
+          "pos": ["C"],
+          "team": "Spurs",
+          "season": 1996,
+          "paid": 0,
+          "auto": false
+        }
+      },
+      "cpu": {
+        "PG": {
+          "name": "Walt Frazier",
+          "rating": 92,
+          "pos": ["PG"],
+          "team": "Knicks",
+          "season": 1974,
+          "paid": 4,
+          "auto": false
+        },
+        "SG": {
+          "name": "Pete Maravich",
+          "rating": 89,
+          "pos": ["SG", "PG"],
+          "team": "Jazz",
+          "season": 1977,
+          "paid": 2,
+          "auto": false
+        },
+        "SF": {
+          "name": "Michael Jordan",
+          "rating": 98,
+          "pos": ["SG"],
+          "team": "Bulls",
+          "season": 1998,
+          "paid": 10,
+          "auto": false
+        },
+        "PF": {
+          "name": "Wes Unseld",
+          "rating": 91,
+          "pos": ["C", "PF"],
+          "team": "Bullets",
+          "season": 1969,
+          "paid": 6,
+          "auto": false
+        },
+        "C": {
+          "name": "Anthony Davis",
+          "rating": 94,
+          "pos": ["PF", "C"],
+          "team": "Pelicans",
+          "season": 2018,
+          "paid": 0,
+          "auto": true
+        }
+      },
+      "us": 90.2,
+      "cs": 92.4,
+      "games": [
+        [130, 135],
+        [138, 139],
+        [136, 131],
+        [132, 133],
+        [131, 142]
+      ],
+      "won": false
+    }
+  ]
+}

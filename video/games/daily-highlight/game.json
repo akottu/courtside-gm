@@ -1,0 +1,274 @@
+{
+  "score": 9.8,
+  "trailed": false,
+  "seed": "trailer-standard-highlight-reel-0",
+  "mode": "standard",
+  "pool": "highlight-reel",
+  "rounds": [
+    {
+      "name": "Shaquille O'Neal",
+      "rating": 97,
+      "pos": ["C"],
+      "team": "Lakers",
+      "season": 2002,
+      "userBid": 8,
+      "cpuBid": 6,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "user",
+      "tie": false,
+      "paid": 8,
+      "before": {
+        "you": 25,
+        "them": 25
+      }
+    },
+    {
+      "name": "Kobe Bryant",
+      "rating": 99,
+      "pos": ["SG"],
+      "team": "Lakers",
+      "season": 2009,
+      "userBid": 9,
+      "cpuBid": 13,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "cpu",
+      "tie": false,
+      "paid": 13,
+      "before": {
+        "you": 17,
+        "them": 25
+      }
+    },
+    {
+      "name": "Aaron Gordon",
+      "rating": 87,
+      "pos": ["PF", "SF"],
+      "team": "Nuggets",
+      "season": 2024,
+      "userBid": 2,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "user",
+      "tie": false,
+      "paid": 2,
+      "before": {
+        "you": 17,
+        "them": 12
+      }
+    },
+    {
+      "name": "Scottie Pippen",
+      "rating": 93,
+      "pos": ["SF", "PG"],
+      "team": "Bulls",
+      "season": 1995,
+      "userBid": 8,
+      "cpuBid": 4,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "user",
+      "tie": false,
+      "paid": 8,
+      "before": {
+        "you": 15,
+        "them": 12
+      }
+    },
+    {
+      "name": "Baron Davis",
+      "rating": 90,
+      "pos": ["PG"],
+      "team": "Warriors",
+      "season": 2007,
+      "userBid": 3,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": true,
+      "winner": "user",
+      "tie": false,
+      "paid": 3,
+      "before": {
+        "you": 7,
+        "them": 12
+      }
+    },
+    {
+      "name": "Dwight Howard",
+      "rating": 94,
+      "pos": ["C"],
+      "team": "Magic",
+      "season": 2011,
+      "userBid": 4,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": true,
+      "winner": "user",
+      "tie": false,
+      "paid": 4,
+      "before": {
+        "you": 4,
+        "them": 12
+      }
+    }
+  ],
+  "s": {
+    "games": [
+      {
+        "game": 1,
+        "userScore": 140,
+        "cpuScore": 137,
+        "userWin": true,
+        "userHomeCourt": true
+      },
+      {
+        "game": 2,
+        "userScore": 131,
+        "cpuScore": 137,
+        "userWin": false,
+        "userHomeCourt": true
+      },
+      {
+        "game": 3,
+        "userScore": 135,
+        "cpuScore": 134,
+        "userWin": true,
+        "userHomeCourt": false
+      },
+      {
+        "game": 4,
+        "userScore": 131,
+        "cpuScore": 138,
+        "userWin": false,
+        "userHomeCourt": false
+      },
+      {
+        "game": 5,
+        "userScore": 134,
+        "cpuScore": 133,
+        "userWin": true,
+        "userHomeCourt": true
+      },
+      {
+        "game": 6,
+        "userScore": 129,
+        "cpuScore": 135,
+        "userWin": false,
+        "userHomeCourt": false
+      },
+      {
+        "game": 7,
+        "userScore": 143,
+        "cpuScore": 137,
+        "userWin": true,
+        "userHomeCourt": true
+      }
+    ],
+    "userWins": 4,
+    "cpuWins": 3,
+    "winner": "user"
+  },
+  "us": 91.4,
+  "cs": 93.2,
+  "left": {
+    "user": 0,
+    "cpu": 12
+  },
+  "user": {
+    "PG": {
+      "name": "Scottie Pippen",
+      "rating": 93,
+      "pos": ["SF", "PG"],
+      "team": "Bulls",
+      "season": 1995,
+      "paid": 8,
+      "auto": false
+    },
+    "SG": {
+      "name": "Baron Davis",
+      "rating": 90,
+      "pos": ["PG"],
+      "team": "Warriors",
+      "season": 2007,
+      "paid": 3,
+      "auto": false
+    },
+    "SF": {
+      "name": "Aaron Gordon",
+      "rating": 87,
+      "pos": ["PF", "SF"],
+      "team": "Nuggets",
+      "season": 2024,
+      "paid": 2,
+      "auto": false
+    },
+    "PF": {
+      "name": "Dwight Howard",
+      "rating": 94,
+      "pos": ["C"],
+      "team": "Magic",
+      "season": 2011,
+      "paid": 4,
+      "auto": false
+    },
+    "C": {
+      "name": "Shaquille O'Neal",
+      "rating": 97,
+      "pos": ["C"],
+      "team": "Lakers",
+      "season": 2002,
+      "paid": 8,
+      "auto": false
+    }
+  },
+  "cpu": {
+    "PG": {
+      "name": "Kevin Johnson",
+      "rating": 90,
+      "pos": ["PG"],
+      "team": "Suns",
+      "season": 1991,
+      "paid": 0,
+      "auto": true
+    },
+    "SG": {
+      "name": "Kobe Bryant",
+      "rating": 99,
+      "pos": ["SG"],
+      "team": "Lakers",
+      "season": 2009,
+      "paid": 13,
+      "auto": false
+    },
+    "SF": {
+      "name": "Zach LaVine",
+      "rating": 87,
+      "pos": ["SG", "SF"],
+      "team": "Bulls",
+      "season": 2022,
+      "paid": 0,
+      "auto": true
+    },
+    "PF": {
+      "name": "Julius Erving",
+      "rating": 95,
+      "pos": ["SF"],
+      "team": "76ers",
+      "season": 1981,
+      "paid": 0,
+      "auto": true
+    },
+    "C": {
+      "name": "LeBron James",
+      "rating": 99,
+      "pos": ["PF", "SF"],
+      "team": "Heat",
+      "season": 2013,
+      "paid": 0,
+      "auto": true
+    }
+  },
+  "cut": {}
+}

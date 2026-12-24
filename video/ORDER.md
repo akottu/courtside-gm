@@ -16,23 +16,23 @@ isn't all 1v1; the group modes last, because they need several people online at 
 | 04 | Full GM | 1v1 | Til I Hear 'Em Say |
 | 05 | Daily Draft | challenge | Built to Last |
 | 06 | Deficit | 1v1 | Go Down Swinging |
-| 07 | X-Factor | 1v1 | |
+| 07 | X-Factor | 1v1 | Go |
 | 08 | Gauntlet | solo | Winning |
-| 09 | Nomination | 1v1 | |
+| 09 | Nomination | 1v1 | Statement |
 | 10 | Sunk Cost | 1v1 | No Turning Back |
-| 11 | Bidding War | 1v1 | |
+| 11 | Bidding War | 1v1 | Retribution |
 | 12 | Weekly Challenge | challenge | Built to Last |
-| 13 | Package Deal | 1v1 | |
+| 13 | Package Deal | 1v1 | That's What It Takes |
 | 14 | Franchise of the Month | challenge | Built to Last |
 | 15 | Snake Draft | 1v1 | Free Me |
-| 16 | Second Price | 1v1 | |
+| 16 | Second Price | 1v1 | Take Me Back |
 | 17 | Perfect Team | puzzle | |
 | 18 | Playoff Run | solo | Winning |
-| 19 | Falling Price | 1v1 | |
-| 20 | One-Man Show | 1v1 | |
+| 19 | Falling Price | 1v1 | Losing My Mind |
+| 20 | One-Man Show | 1v1 | Locked In |
 | 21 | Mode of the Week | challenge | Built to Last |
 | 22 | Higher or Lower | puzzle | |
-| 23 | Luxury Tax | 1v1 | |
+| 23 | Luxury Tax | 1v1 | This Is Not a Christmas Song |
 | 24 | Cinderella | solo | Winning |
 | 25 | Steal | 1v1 | |
 | 26 | Downhill | 1v1 | |
@@ -43,13 +43,17 @@ isn't all 1v1; the group modes last, because they need several people online at 
 | 31 | Pick Auction | 1v1 | |
 | 32 | Rescue Job | puzzle | |
 | 33 | Stock Market | 1v1 | Changing |
-| 34 | Story Mode | solo | Winning |
+| 34 | Story Mode | solo | Winning (the mode isn't built yet: no video until it is) |
 | 35 | The Cut | group | |
 | 36 | Sealed List | group | |
 | 37 | Read the Room | group | |
 | 38 | Tag Team | group | |
 
-Songs in hand for the open 1v1 slots from 07 to 23 (X-Factor, Nomination, Bidding War, Package Deal, Second Price,
-Falling Price, One-Man Show, Luxury Tax): Go, Statement, That's What It Takes, Retribution, Take Me Back, Losing My
-Mind, Locked In, This Is Not a Christmas Song. Still to find: Steal, Downhill, Give and Take, Locker Room, Pick
-Auction, one puzzle song, one group song. Trailers use songs with vocals only.
+Made: 01-16, 18-21, 23, 24, 29 and 33 (trailer and Short each). The 1v1 modes are made from
+`templates/auction` (+ `-short`), the solo runs from `templates/run`, Franchise of the Month from
+`templates/franchise`; each game folder's `video.js` is made by `tools/make_video.py` / `make_run.py` from a game
+played on the engine (`tools/play_mode.ts`, `play_run.ts`, `play_playoff.ts`; Franchise replays a real month's
+claims, `play_franchise.ts`), and each song's bars by `tools/fit_song.py`.
+
+Still to find songs for: Steal, Downhill, Give and Take, Locker Room, Pick Auction, one puzzle song, one group song.
+Trailers use songs with vocals only.

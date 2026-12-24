@@ -1,0 +1,140 @@
+{
+  "dropChips": ["All-Star"],
+  "maxChips": 2,
+  "careerLine": false,
+  "players": [
+    {
+      "name": "Kareem Abdul-Jabbar",
+      "team": "Bucks",
+      "year": 1971,
+      "rating": 99,
+      "pos": ["C"]
+    },
+    {
+      "name": "Jo Jo White",
+      "team": "Celtics",
+      "year": 1976,
+      "rating": 91,
+      "pos": ["PG", "SG"]
+    },
+    {
+      "name": "Joel Embiid",
+      "team": "76ers",
+      "year": 2023,
+      "rating": 95,
+      "pos": ["C"]
+    },
+    {
+      "name": "Blake Griffin",
+      "team": "Clippers",
+      "year": 2011,
+      "rating": 88,
+      "pos": ["PF", "C"]
+    },
+    {
+      "name": "Phil Chenier",
+      "team": "Bullets",
+      "year": 1975,
+      "rating": 90,
+      "pos": ["SG"]
+    },
+    {
+      "name": "Pau Gasol",
+      "team": "Grizzlies",
+      "year": 2006,
+      "rating": 88,
+      "pos": ["PF", "C"]
+    },
+    {
+      "name": "Shareef Abdur-Rahim",
+      "team": "Grizzlies",
+      "year": 1999,
+      "rating": 85,
+      "pos": ["SF", "PF"]
+    },
+    {
+      "name": "Danny Ainge",
+      "team": "Celtics",
+      "year": 1986,
+      "rating": 86,
+      "pos": ["SG", "PG"]
+    },
+    {
+      "name": "Dave Bing",
+      "team": "Pistons",
+      "year": 1968,
+      "rating": 88,
+      "pos": ["PG", "SG"]
+    },
+    {
+      "name": "Malik Beasley",
+      "team": "Pistons",
+      "year": 2025,
+      "rating": 81,
+      "pos": ["SG", "PG"]
+    },
+    {
+      "name": "Eddie Jones",
+      "team": "Lakers",
+      "year": 1998,
+      "rating": 90,
+      "pos": ["SG", "SF"]
+    },
+    {
+      "name": "LeBron James",
+      "team": "Cavaliers",
+      "year": 2009,
+      "rating": 98,
+      "pos": ["SF", "PF", "PG"]
+    },
+    {
+      "name": "Adrian Dantley",
+      "team": "Pistons",
+      "year": 1988,
+      "rating": 88,
+      "pos": ["SF"]
+    },
+    {
+      "name": "James Posey",
+      "team": "Grizzlies",
+      "year": 2004,
+      "rating": 87,
+      "pos": ["SG", "SF"]
+    },
+    {
+      "name": "Joe Dumars",
+      "team": "Pistons",
+      "year": 1991,
+      "rating": 89,
+      "pos": ["SG"]
+    },
+    {
+      "name": "Tony Parker",
+      "team": "Spurs",
+      "year": 2012,
+      "rating": 91,
+      "pos": ["PG"]
+    },
+    {
+      "name": "Terry Cummings",
+      "team": "Bucks",
+      "year": 1985,
+      "rating": 90,
+      "pos": ["PF", "SF"]
+    },
+    {
+      "name": "Bob Dandridge",
+      "team": "Bucks",
+      "year": 1971,
+      "rating": 86,
+      "pos": ["SF", "PF"]
+    },
+    {
+      "name": "Shai Gilgeous-Alexander",
+      "team": "Thunder",
+      "year": 2024,
+      "rating": 95,
+      "pos": ["PG", "SG"]
+    }
+  ]
+}

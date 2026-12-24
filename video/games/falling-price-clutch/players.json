@@ -1,0 +1,77 @@
+{
+  "dropChips": ["All-Star"],
+  "maxChips": 2,
+  "careerLine": false,
+  "players": [
+    {
+      "name": "LeBron James",
+      "team": "Heat",
+      "year": 2013,
+      "rating": 99,
+      "pos": ["PF", "SF"]
+    },
+    {
+      "name": "Reggie Miller",
+      "team": "Pacers",
+      "year": 1995,
+      "rating": 91,
+      "pos": ["SG"]
+    },
+    {
+      "name": "Shaquille O'Neal",
+      "team": "Lakers",
+      "year": 2000,
+      "rating": 99,
+      "pos": ["C"]
+    },
+    {
+      "name": "Chauncey Billups",
+      "team": "Pistons",
+      "year": 2004,
+      "rating": 92,
+      "pos": ["PG"]
+    },
+    {
+      "name": "Kareem Abdul-Jabbar",
+      "team": "Lakers",
+      "year": 1980,
+      "rating": 96,
+      "pos": ["C"]
+    },
+    {
+      "name": "Kevin Durant",
+      "team": "Thunder",
+      "year": 2014,
+      "rating": 95,
+      "pos": ["SF", "PF"]
+    },
+    {
+      "name": "Stephen Curry",
+      "team": "Warriors",
+      "year": 2016,
+      "rating": 98,
+      "pos": ["PG"]
+    },
+    {
+      "name": "Sam Jones",
+      "team": "Celtics",
+      "year": 1965,
+      "rating": 92,
+      "pos": ["SG"]
+    },
+    {
+      "name": "Paul Pierce",
+      "team": "Celtics",
+      "year": 2008,
+      "rating": 93,
+      "pos": ["SF", "SG"]
+    },
+    {
+      "name": "Dirk Nowitzki",
+      "team": "Mavericks",
+      "year": 2007,
+      "rating": 94,
+      "pos": ["PF", "C"]
+    }
+  ]
+}

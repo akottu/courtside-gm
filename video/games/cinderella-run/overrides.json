@@ -1,0 +1,37 @@
+{
+  "no": 24,
+  "name": "Cinderella",
+  "song": "winning",
+  "tiles": [
+    ["You are", "The 16 seed"],
+    ["Bracket", "64 teams"],
+    ["Each round", "One game", "#f87171"],
+    ["Lose once", "You're out"]
+  ],
+  "hook": { "big": "The 16 seed", "size": 240, "line": "64 teams. One game a round. Lose once and it's over." },
+  "intro": { "a": "Six rounds to the title", "b": "A fresh draft every round. Full money every time." },
+  "pathLen": 6,
+  "pathLabels": ["R64", "R32", "Sweet 16", "Elite 8", "Final 4", "Final"],
+  "stages": {
+    "0": { "them": "The 1 seed", "note": "The 1 seed, by one point.", "key": true },
+    "1": { "them": "The 8 seed", "note": "By one again." },
+    "2": { "them": "The 4 seed", "note": "The Sweet 16 bought you a Sports Science Center." },
+    "3": { "them": "The 3 seed", "note": "Elite Eight. Down on power, up eleven." },
+    "4": { "them": "The 4 seed", "note": "The Final Four, with an Elite Campus." },
+    "5": { "them": "The 5 seed", "stamp": "Champions" }
+  },
+  "win": { "title": "Cinderella", "stamp": "6–0", "line": "The 16 seed. Champions." },
+  "recap": {
+    "title": "Underdog every round",
+    "tiles": [
+      ["Run", "6–0", "Round of 64 to the title", true],
+      ["Round of 64", "143–142", "Over the 1 seed", false],
+      ["Power", "Lower", "In all six games", false]
+    ]
+  },
+  "short": {
+    "hook": "The 16 seed",
+    "line": "One game a round. Lose once, you're out.",
+    "winLine": "The 16 seed. Champions."
+  }
+}

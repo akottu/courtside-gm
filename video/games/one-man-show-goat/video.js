@@ -1,0 +1,158 @@
+// Made by tools/make_video.py from game.json (trailer-one-man-show-goat-debate-27); edit overrides.json and rerun, not this file.
+window.V = {
+  no: 20,
+  name: "One-Man Show",
+  song: "locked-in",
+  tiles: [
+    ["Your best", "Counts ×2", "#fbbf24"],
+    ["The rest", "Count ×½"],
+    ["Budget", "$25"],
+    ["Series", "Best of 7"],
+  ],
+  hook: {
+    big: "One star. Four helpers.",
+    size: 170,
+    line: "Your best player counts double. Everyone else counts half.",
+  },
+  show: "sealed",
+  budgets: [25, 25],
+  rounds: [
+    {
+      name: "Oscar Robertson",
+      kind: "steal",
+      you: "$7",
+      them: "$0",
+      paid: 7,
+      key: true,
+      line: "The Big O, for $7. They bid nothing.",
+    },
+    {
+      name: "Michael Jordan",
+      kind: "won",
+      you: "$8",
+      them: "$6",
+      paid: 8,
+      key: true,
+      line: "Jordan for $8. Your star: he counts double.",
+    },
+    {
+      name: "Shaquille O'Neal",
+      kind: "won",
+      you: "$6",
+      them: "$2",
+      paid: 6,
+      key: true,
+      line: "Shaq for $6.",
+    },
+    {
+      name: "Kevin Durant",
+      kind: "won",
+      you: "$3",
+      them: "$1",
+      paid: 3,
+      key: false,
+      line: "Durant. For $3.",
+    },
+    {
+      name: "Tim Duncan",
+      kind: "steal",
+      you: "$1",
+      them: "Pass",
+      paid: 1,
+      key: true,
+      line: "Duncan for $1.",
+    },
+  ],
+  user: {
+    PG: {
+      name: "Oscar Robertson",
+      bid: 7,
+      star: "×½",
+    },
+    SG: {
+      name: "Michael Jordan",
+      bid: 8,
+      star: "×2",
+    },
+    SF: {
+      name: "Kevin Durant",
+      bid: 3,
+      star: "×½",
+    },
+    PF: {
+      name: "Tim Duncan",
+      bid: 1,
+      star: "×½",
+    },
+    C: {
+      name: "Shaquille O'Neal",
+      bid: 6,
+      star: "×½",
+    },
+  },
+  cpu: {
+    PG: {
+      name: "Jerry West",
+      bid: 0,
+      star: "×½",
+    },
+    SG: {
+      name: "Kobe Bryant",
+      bid: 0,
+      star: "×½",
+    },
+    SF: {
+      name: "LeBron James",
+      bid: 0,
+      star: "×2",
+    },
+    PF: {
+      name: "Hakeem Olajuwon",
+      bid: 0,
+      star: "×½",
+    },
+    C: {
+      name: "Moses Malone",
+      bid: 0,
+      star: "×½",
+    },
+  },
+  power: [97.1, 97.9],
+  lineup: {
+    header: "They spent $0",
+    line: "Jordan counts ×2. Everyone else counts half. Their star: LeBron.",
+  },
+  series: {
+    type: "bo7",
+    games: [
+      [134, 137],
+      [135, 138],
+      [134, 145],
+      [144, 136],
+      [139, 136],
+      [140, 137],
+      [150, 146],
+    ],
+    notes: null,
+    lead: "Down 0–3. Now 3–3.",
+  },
+  win: {
+    title: "You win<br>the series",
+    stamp: "4–3",
+    line: "Down 0–3. Won four straight.",
+  },
+  recap: {
+    title: "Jordan carried it",
+    tiles: [
+      ["Series", "4–3", "From 0–3 down", true],
+      ["Your star", "Jordan", "Counts ×2 · $8", false],
+      ["They spent", "$0", "Free legends, lost anyway", false],
+    ],
+  },
+  short: {
+    hook: "Your star counts double",
+    line: "Everyone else counts half.",
+    winLine: "From 0–3 down.",
+  },
+  holdLine: "They kept all $25.",
+};

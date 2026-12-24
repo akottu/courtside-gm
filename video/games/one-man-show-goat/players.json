@@ -1,0 +1,77 @@
+{
+  "dropChips": ["All-Star"],
+  "maxChips": 2,
+  "careerLine": false,
+  "players": [
+    {
+      "name": "Oscar Robertson",
+      "team": "Royals",
+      "year": 1966,
+      "rating": 93,
+      "pos": ["PG"]
+    },
+    {
+      "name": "Michael Jordan",
+      "team": "Bulls",
+      "year": 1991,
+      "rating": 99,
+      "pos": ["SG"]
+    },
+    {
+      "name": "Shaquille O'Neal",
+      "team": "Lakers",
+      "year": 2002,
+      "rating": 97,
+      "pos": ["C"]
+    },
+    {
+      "name": "Kevin Durant",
+      "team": "Thunder",
+      "year": 2014,
+      "rating": 95,
+      "pos": ["SF", "PF"]
+    },
+    {
+      "name": "Tim Duncan",
+      "team": "Spurs",
+      "year": 2005,
+      "rating": 96,
+      "pos": ["PF", "C"]
+    },
+    {
+      "name": "Jerry West",
+      "team": "Lakers",
+      "year": 1970,
+      "rating": 94,
+      "pos": ["PG", "SG"]
+    },
+    {
+      "name": "Kobe Bryant",
+      "team": "Lakers",
+      "year": 2010,
+      "rating": 96,
+      "pos": ["SG", "SF"]
+    },
+    {
+      "name": "LeBron James",
+      "team": "Heat",
+      "year": 2013,
+      "rating": 99,
+      "pos": ["PF", "SF"]
+    },
+    {
+      "name": "Hakeem Olajuwon",
+      "team": "Rockets",
+      "year": 1993,
+      "rating": 95,
+      "pos": ["C"]
+    },
+    {
+      "name": "Moses Malone",
+      "team": "76ers",
+      "year": 1983,
+      "rating": 98,
+      "pos": ["C"]
+    }
+  ]
+}

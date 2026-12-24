@@ -1,0 +1,91 @@
+{
+  "dropChips": ["All-Star"],
+  "maxChips": 2,
+  "careerLine": false,
+  "players": [
+    {
+      "name": "Larry Bird",
+      "team": "Celtics",
+      "year": 1984,
+      "rating": 98,
+      "pos": ["PF", "SF"]
+    },
+    {
+      "name": "Jo Jo White",
+      "team": "Celtics",
+      "year": 1976,
+      "rating": 91,
+      "pos": ["PG", "SG"]
+    },
+    {
+      "name": "Dirk Nowitzki",
+      "team": "Mavericks",
+      "year": 2011,
+      "rating": 95,
+      "pos": ["PF", "C"]
+    },
+    {
+      "name": "Tim Duncan",
+      "team": "Spurs",
+      "year": 1999,
+      "rating": 96,
+      "pos": ["PF", "C"]
+    },
+    {
+      "name": "Dennis Johnson",
+      "team": "SuperSonics",
+      "year": 1979,
+      "rating": 92,
+      "pos": ["SG", "PG"]
+    },
+    {
+      "name": "Kawhi Leonard",
+      "team": "Spurs",
+      "year": 2014,
+      "rating": 92,
+      "pos": ["SF", "SG"]
+    },
+    {
+      "name": "LeBron James",
+      "team": "Heat",
+      "year": 2013,
+      "rating": 99,
+      "pos": ["PF", "SF"]
+    },
+    {
+      "name": "Joe Dumars",
+      "team": "Pistons",
+      "year": 1989,
+      "rating": 91,
+      "pos": ["SG"]
+    },
+    {
+      "name": "Hakeem Olajuwon",
+      "team": "Rockets",
+      "year": 1995,
+      "rating": 94,
+      "pos": ["C"]
+    },
+    {
+      "name": "Giannis Antetokounmpo",
+      "team": "Bucks",
+      "year": 2021,
+      "rating": 99,
+      "pos": ["PF", "SF", "C"]
+    },
+    {
+      "name": "Tony Parker",
+      "team": "Spurs",
+      "year": 2007,
+      "rating": 91,
+      "pos": ["PG"]
+    },
+    {
+      "name": "Paul Pierce",
+      "team": "Celtics",
+      "year": 2008,
+      "rating": 93,
+      "pos": ["SF", "SG"]
+    }
+  ]
+}

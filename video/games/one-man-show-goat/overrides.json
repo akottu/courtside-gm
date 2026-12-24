@@ -1,0 +1,43 @@
+{
+  "rounds": {
+    "0": {
+      "line": "The Big O, for $7. They bid nothing."
+    },
+    "1": {
+      "key": true,
+      "line": "Jordan for $8. Your star: he counts double."
+    },
+    "2": {
+      "key": true,
+      "line": "Shaq for $6."
+    },
+    "4": {
+      "key": true,
+      "line": "Duncan for $1."
+    }
+  },
+  "lineup": {
+    "header": "They spent $0",
+    "line": "Jordan counts ×2. Everyone else counts half. Their star: LeBron."
+  },
+  "series": {
+    "lead": "Down 0–3. Now 3–3."
+  },
+  "win": {
+    "line": "Down 0–3. Won four straight."
+  },
+  "recap": {
+    "title": "Jordan carried it",
+    "tiles": [
+      ["Series", "4–3", "From 0–3 down", true],
+      ["Your star", "Jordan", "Counts ×2 · $8", false],
+      ["They spent", "$0", "Free legends, lost anyway", false]
+    ]
+  },
+  "short": {
+    "hook": "Your star counts double",
+    "line": "Everyone else counts half.",
+    "winLine": "From 0–3 down."
+  },
+  "holdLine": "They kept all $25."
+}

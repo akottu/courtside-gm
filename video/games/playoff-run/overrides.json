@@ -1,0 +1,59 @@
+{
+  "no": 18,
+  "name": "Playoff Run",
+  "song": "winning",
+  "tiles": [
+    ["GMs", "16"],
+    ["One board", "80 players"],
+    ["Then", "A bracket"],
+    ["Every round", "Best of 7"]
+  ],
+  "hook": {
+    "big": "16 GMs. One draft.",
+    "size": 200,
+    "line": "You and 15 CPU GMs bid on one 80-player board. Then a 16-team bracket."
+  },
+  "intro": {
+    "a": "Seeded 2nd",
+    "b": "Magic for $20. Worthy $3, Kidd $2. Yao and Hal Greer for $0."
+  },
+  "pathLen": 4,
+  "pathLabels": ["Round of 16", "Quarters", "Semis", "Finals"],
+  "stages": {
+    "0": {
+      "them": "The 15 seed",
+      "note": "A sweep."
+    },
+    "1": {
+      "them": "The 10 seed",
+      "note": "Another sweep."
+    },
+    "2": {
+      "them": "The 11 seed",
+      "note": "Three sweeps in a row."
+    },
+    "3": {
+      "them": "The 8 seed",
+      "note": "The Finals go seven. 136–132 in Game 7.",
+      "stamp": "Champions"
+    }
+  },
+  "win": {
+    "title": "Champions",
+    "stamp": "16–3",
+    "line": "Three sweeps, then a Game 7."
+  },
+  "recap": {
+    "title": "Best of 16",
+    "tiles": [
+      ["Run", "16–3", "Four rounds", true],
+      ["Magic", "$20", "Your biggest bid", false],
+      ["Finals", "4–3", "Game 7: 136–132", false]
+    ]
+  },
+  "short": {
+    "hook": "16 GMs. One draft.",
+    "line": "Then a 16-team bracket.",
+    "winLine": "Champions, in Game 7."
+  }
+}

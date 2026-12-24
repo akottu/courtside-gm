@@ -1,0 +1,446 @@
+{
+  "score": 14.1,
+  "trailed": true,
+  "seed": "trailer-xfactor-clutch-186",
+  "mode": "xfactor",
+  "pool": "clutch",
+  "rounds": [
+    {
+      "name": "Damian Lillard",
+      "rating": 91,
+      "pos": ["PG"],
+      "team": "Trail Blazers",
+      "season": 2020,
+      "userBid": 5,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "user",
+      "tie": false,
+      "paid": 5,
+      "before": {
+        "you": 25,
+        "them": 25
+      },
+      "trait": {
+        "name": "Ice Water",
+        "emoji": "\ud83e\uddca",
+        "kind": "buff",
+        "text": "+15 in Games 5\u20137",
+        "chance": 20
+      }
+    },
+    {
+      "name": "Hakeem Olajuwon",
+      "rating": 95,
+      "pos": ["C"],
+      "team": "Rockets",
+      "season": 1993,
+      "userBid": 5,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": true,
+      "winner": "user",
+      "tie": false,
+      "paid": 5,
+      "before": {
+        "you": 20,
+        "them": 25
+      },
+      "trait": {
+        "name": "Rookie Leap",
+        "emoji": "\ud83c\udf1f",
+        "kind": "buff",
+        "text": "+4 in Game 1, +2 more each game",
+        "chance": 25
+      }
+    },
+    {
+      "name": "Kevin Durant",
+      "rating": 95,
+      "pos": ["SF", "PF"],
+      "team": "Warriors",
+      "season": 2018,
+      "userBid": 6,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": true,
+      "winner": "user",
+      "tie": false,
+      "paid": 6,
+      "before": {
+        "you": 15,
+        "them": 25
+      },
+      "trait": {
+        "name": "Momentum Killer",
+        "emoji": "\ud83e\uddef",
+        "kind": "buff",
+        "text": "Cancels one of the opponent's buffs",
+        "chance": 50
+      }
+    },
+    {
+      "name": "Kawhi Leonard",
+      "rating": 95,
+      "pos": ["SF", "SG"],
+      "team": "Raptors",
+      "season": 2019,
+      "userBid": 6,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": true,
+      "winner": "user",
+      "tie": false,
+      "paid": 6,
+      "before": {
+        "you": 9,
+        "them": 25
+      },
+      "trait": {
+        "name": "Coach on the Floor",
+        "emoji": "\ud83e\udde0",
+        "kind": "buff",
+        "text": "Cancels one nerf on his team",
+        "chance": 30
+      }
+    },
+    {
+      "name": "Bill Russell",
+      "rating": 93,
+      "pos": ["C"],
+      "team": "Celtics",
+      "season": 1966,
+      "userBid": 3,
+      "cpuBid": 4,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "cpu",
+      "tie": false,
+      "paid": 4,
+      "before": {
+        "you": 3,
+        "them": 25
+      },
+      "trait": {
+        "name": "Home Cookin'",
+        "emoji": "\ud83c\udfe0",
+        "kind": "buff",
+        "text": "+8 in home games",
+        "chance": 25
+      }
+    },
+    {
+      "name": "Larry Bird",
+      "rating": 98,
+      "pos": ["PF", "SF"],
+      "team": "Celtics",
+      "season": 1984,
+      "userBid": 3,
+      "cpuBid": 3,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": null,
+      "tie": true,
+      "paid": 0,
+      "before": {
+        "you": 3,
+        "them": 21
+      },
+      "trait": {
+        "name": "Fast Break Liability",
+        "emoji": "\ud83c\udfc3",
+        "kind": "nerf",
+        "text": "\u22128 against a team with more guards",
+        "chance": 25
+      }
+    },
+    {
+      "name": "Paul Pierce",
+      "rating": 91,
+      "pos": ["SG", "SF"],
+      "team": "Celtics",
+      "season": 2002,
+      "userBid": 3,
+      "cpuBid": 3,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": null,
+      "tie": true,
+      "paid": 0,
+      "before": {
+        "you": 3,
+        "them": 21
+      },
+      "trait": {
+        "name": "Chip on Shoulder",
+        "emoji": "\ud83d\ude24",
+        "kind": "buff",
+        "text": "+12 after a loss",
+        "chance": 10
+      }
+    },
+    {
+      "name": "LeBron James",
+      "rating": 99,
+      "pos": ["PF", "SF"],
+      "team": "Heat",
+      "season": 2013,
+      "userBid": 3,
+      "cpuBid": 2,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "user",
+      "tie": false,
+      "paid": 3,
+      "before": {
+        "you": 3,
+        "them": 21
+      },
+      "trait": {
+        "name": "Star-Struck",
+        "emoji": "\ud83d\udc40",
+        "kind": "nerf",
+        "text": "\u22126 if the opponent's best player is rated higher",
+        "chance": 15
+      }
+    }
+  ],
+  "s": {
+    "games": [
+      {
+        "game": 1,
+        "userScore": 142,
+        "cpuScore": 143,
+        "userWin": false,
+        "userHomeCourt": true
+      },
+      {
+        "game": 2,
+        "userScore": 141,
+        "cpuScore": 130,
+        "userWin": true,
+        "userHomeCourt": true
+      },
+      {
+        "game": 3,
+        "userScore": 142,
+        "cpuScore": 147,
+        "userWin": false,
+        "userHomeCourt": false
+      },
+      {
+        "game": 4,
+        "userScore": 139,
+        "cpuScore": 141,
+        "userWin": false,
+        "userHomeCourt": false
+      },
+      {
+        "game": 5,
+        "userScore": 143,
+        "cpuScore": 136,
+        "userWin": true,
+        "userHomeCourt": true
+      },
+      {
+        "game": 6,
+        "userScore": 138,
+        "cpuScore": 125,
+        "userWin": true,
+        "userHomeCourt": false
+      },
+      {
+        "game": 7,
+        "userScore": 137,
+        "cpuScore": 131,
+        "userWin": true,
+        "userHomeCourt": true
+      }
+    ],
+    "userWins": 4,
+    "cpuWins": 3,
+    "winner": "user",
+    "xfactor": [
+      [
+        {
+          "side": "user",
+          "playerId": 16,
+          "player": "Kevin Durant",
+          "trait": "momentum-killer",
+          "effect": "cancels Pierce's Chip on Shoulder"
+        }
+      ],
+      [
+        {
+          "side": "user",
+          "playerId": 42,
+          "player": "Kawhi Leonard",
+          "trait": "coach-on-floor",
+          "effect": "cancels James's Star-Struck"
+        }
+      ],
+      [
+        {
+          "side": "cpu",
+          "playerId": 73,
+          "player": "Joe Johnson",
+          "trait": "old-friends",
+          "effect": "team +4.5"
+        },
+        {
+          "side": "cpu",
+          "playerId": 5,
+          "player": "Bill Russell",
+          "trait": "home-cookin",
+          "effect": "+8 at home"
+        }
+      ],
+      [
+        {
+          "side": "cpu",
+          "playerId": 73,
+          "player": "Joe Johnson",
+          "trait": "old-friends",
+          "effect": "team +4.5"
+        },
+        {
+          "side": "cpu",
+          "playerId": 10,
+          "player": "Tim Duncan",
+          "trait": "injury-prone",
+          "effect": "sat out"
+        }
+      ],
+      [],
+      [
+        {
+          "side": "cpu",
+          "playerId": 10,
+          "player": "Tim Duncan",
+          "trait": "injury-prone",
+          "effect": "sat out"
+        }
+      ],
+      [
+        {
+          "side": "user",
+          "playerId": 16,
+          "player": "Kevin Durant",
+          "trait": "momentum-killer",
+          "effect": "cancels Johnson's Old Friends"
+        },
+        {
+          "side": "cpu",
+          "playerId": 73,
+          "player": "Joe Johnson",
+          "trait": "old-friends",
+          "effect": "cancelled",
+          "cancelled": true,
+          "by": "Durant's Momentum Killer"
+        }
+      ]
+    ]
+  },
+  "us": 95,
+  "cs": 95.2,
+  "left": {
+    "user": 0,
+    "cpu": 21
+  },
+  "user": {
+    "PG": {
+      "name": "Damian Lillard",
+      "rating": 91,
+      "pos": ["PG"],
+      "team": "Trail Blazers",
+      "season": 2020,
+      "paid": 5,
+      "auto": false
+    },
+    "SG": {
+      "name": "Kawhi Leonard",
+      "rating": 95,
+      "pos": ["SF", "SG"],
+      "team": "Raptors",
+      "season": 2019,
+      "paid": 6,
+      "auto": false
+    },
+    "SF": {
+      "name": "LeBron James",
+      "rating": 99,
+      "pos": ["PF", "SF"],
+      "team": "Heat",
+      "season": 2013,
+      "paid": 3,
+      "auto": false
+    },
+    "PF": {
+      "name": "Kevin Durant",
+      "rating": 95,
+      "pos": ["SF", "PF"],
+      "team": "Warriors",
+      "season": 2018,
+      "paid": 6,
+      "auto": false
+    },
+    "C": {
+      "name": "Hakeem Olajuwon",
+      "rating": 95,
+      "pos": ["C"],
+      "team": "Rockets",
+      "season": 1993,
+      "paid": 5,
+      "auto": false
+    }
+  },
+  "cpu": {
+    "PG": {
+      "name": "Paul Pierce",
+      "rating": 91,
+      "pos": ["SG", "SF"],
+      "team": "Celtics",
+      "season": 2002,
+      "paid": 0,
+      "auto": true
+    },
+    "SG": {
+      "name": "Joe Johnson",
+      "rating": 88,
+      "pos": ["SG", "SF"],
+      "team": "Hawks",
+      "season": 2010,
+      "paid": 0,
+      "auto": true
+    },
+    "SF": {
+      "name": "Larry Bird",
+      "rating": 98,
+      "pos": ["PF", "SF"],
+      "team": "Celtics",
+      "season": 1984,
+      "paid": 0,
+      "auto": true
+    },
+    "PF": {
+      "name": "Tim Duncan",
+      "rating": 99,
+      "pos": ["PF", "C"],
+      "team": "Spurs",
+      "season": 2003,
+      "paid": 0,
+      "auto": true
+    },
+    "C": {
+      "name": "Bill Russell",
+      "rating": 93,
+      "pos": ["C"],
+      "team": "Celtics",
+      "season": 1966,
+      "paid": 4,
+      "auto": false
+    }
+  },
+  "cut": {}
+}

@@ -1,0 +1,77 @@
+{
+  "dropChips": ["All-Star"],
+  "maxChips": 2,
+  "careerLine": false,
+  "players": [
+    {
+      "name": "Scottie Pippen",
+      "team": "Bulls",
+      "year": 1996,
+      "rating": 95,
+      "pos": ["SF", "PG"]
+    },
+    {
+      "name": "Magic Johnson",
+      "team": "Lakers",
+      "year": 1987,
+      "rating": 99,
+      "pos": ["PG", "SF", "SG"]
+    },
+    {
+      "name": "Artis Gilmore",
+      "team": "Colonels",
+      "year": 1973,
+      "rating": 91,
+      "pos": ["C"]
+    },
+    {
+      "name": "Sidney Moncrief",
+      "team": "Bucks",
+      "year": 1983,
+      "rating": 93,
+      "pos": ["SG", "PG"]
+    },
+    {
+      "name": "Chris Webber",
+      "team": "Kings",
+      "year": 2001,
+      "rating": 91,
+      "pos": ["PF", "C"]
+    },
+    {
+      "name": "Dave Bing",
+      "team": "Pistons",
+      "year": 1971,
+      "rating": 90,
+      "pos": ["PG", "SG"]
+    },
+    {
+      "name": "Gus Johnson",
+      "team": "Bullets",
+      "year": 1971,
+      "rating": 89,
+      "pos": ["PF", "SF"]
+    },
+    {
+      "name": "Carl Braun",
+      "team": "Knicks",
+      "year": 1954,
+      "rating": 84,
+      "pos": ["SG", "PG"]
+    },
+    {
+      "name": "Toni Kukoc",
+      "team": "Bulls",
+      "year": 1999,
+      "rating": 86,
+      "pos": ["SF", "PF"]
+    },
+    {
+      "name": "Jerry Lucas",
+      "team": "Knicks",
+      "year": 1972,
+      "rating": 89,
+      "pos": ["C", "PF"]
+    }
+  ]
+}

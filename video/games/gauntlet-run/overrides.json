@@ -1,0 +1,159 @@
+{
+  "no": 8,
+  "name": "Gauntlet",
+  "song": "winning",
+  "keepStages": 28,
+  "tiles": [
+    ["Every round", "New draft"],
+    ["CPU", "Tougher"],
+    ["7 levels", "Rookie → Legend"],
+    ["Lose once", "Run over", "#f87171"]
+  ],
+  "hook": {
+    "big": "How far can you go?",
+    "size": 200,
+    "line": "A fresh draft every round, against a tougher CPU. One loss ends it."
+  },
+  "intro": {
+    "a": "Rookie to Legend",
+    "b": "Five rounds at each level. Then Legend, forever."
+  },
+  "pathLen": 28,
+  "pathLabels": [
+    "Rookie",
+    "",
+    "",
+    "",
+    "",
+    "Pro",
+    "",
+    "",
+    "",
+    "",
+    "Starter",
+    "",
+    "",
+    "",
+    "",
+    "All-Star",
+    "",
+    "",
+    "",
+    "",
+    "All-NBA",
+    "",
+    "",
+    "",
+    "",
+    "HoF",
+    "",
+    ""
+  ],
+  "quickTitle": "Keep going",
+  "stages": {
+    "1": {
+      "quick": true
+    },
+    "2": {
+      "quick": true
+    },
+    "3": {
+      "quick": true
+    },
+    "4": {
+      "quick": true
+    },
+    "6": {
+      "quick": true
+    },
+    "7": {
+      "quick": true
+    },
+    "8": {
+      "quick": true
+    },
+    "9": {
+      "quick": true
+    },
+    "11": {
+      "quick": true
+    },
+    "12": {
+      "quick": true
+    },
+    "13": {
+      "quick": true
+    },
+    "14": {
+      "quick": true
+    },
+    "16": {
+      "quick": true
+    },
+    "17": {
+      "quick": true
+    },
+    "18": {
+      "quick": true
+    },
+    "19": {
+      "quick": true
+    },
+    "21": {
+      "quick": true
+    },
+    "22": {
+      "quick": true
+    },
+    "23": {
+      "quick": true
+    },
+    "24": {
+      "quick": true
+    },
+    "26": {
+      "quick": true
+    },
+    "0": {
+      "note": "A fresh draft every round. The CPU gets tougher every five."
+    },
+    "5": {
+      "note": "Pro CPUs now.",
+      "key": true
+    },
+    "10": {
+      "note": "Starter level."
+    },
+    "15": {
+      "note": "All-Stars. Every series closer."
+    },
+    "20": {
+      "note": "The All-NBA level. 21 in a row."
+    },
+    "25": {
+      "note": "The Hall of Fame level. Game 7."
+    },
+    "27": {
+      "note": "Round 28: won in 7. One round later, out in 7."
+    }
+  },
+  "win": {
+    "title": "28 in a row",
+    "stamp": "Round 28",
+    "line": "Then the Hall of Fame CPU won a Game 7."
+  },
+  "recap": {
+    "title": "Run over. Run it back.",
+    "tiles": [
+      ["Rounds won", "28", "Rookie to Hall of Fame", true],
+      ["Out in", "Round 29", "Game 7, 128–134", false],
+      ["Next level", "Legend", "Two rounds away", false]
+    ]
+  },
+  "short": {
+    "hook": "How far can you go?",
+    "line": "New draft every round. Tougher CPU.",
+    "winLine": "28 in a row.",
+    "stages": [0, 5, 10, 15, 20, 25, 27]
+  }
+}

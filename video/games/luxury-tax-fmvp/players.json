@@ -1,0 +1,77 @@
+{
+  "dropChips": ["All-Star"],
+  "maxChips": 2,
+  "careerLine": false,
+  "players": [
+    {
+      "name": "Magic Johnson",
+      "team": "Lakers",
+      "year": 1982,
+      "rating": 96,
+      "pos": ["SG", "PG", "SF"]
+    },
+    {
+      "name": "James Worthy",
+      "team": "Lakers",
+      "year": 1988,
+      "rating": 91,
+      "pos": ["SF", "PF"]
+    },
+    {
+      "name": "Kawhi Leonard",
+      "team": "Raptors",
+      "year": 2019,
+      "rating": 95,
+      "pos": ["SF", "SG"]
+    },
+    {
+      "name": "Shaquille O'Neal",
+      "team": "Lakers",
+      "year": 2000,
+      "rating": 99,
+      "pos": ["C"]
+    },
+    {
+      "name": "Shai Gilgeous-Alexander",
+      "team": "Thunder",
+      "year": 2025,
+      "rating": 99,
+      "pos": ["PG", "SG"]
+    },
+    {
+      "name": "Jaylen Brown",
+      "team": "Celtics",
+      "year": 2024,
+      "rating": 90,
+      "pos": ["SF", "SG"]
+    },
+    {
+      "name": "Jalen Brunson",
+      "team": "Knicks",
+      "year": 2026,
+      "rating": 92,
+      "pos": ["PG"]
+    },
+    {
+      "name": "Dwyane Wade",
+      "team": "Heat",
+      "year": 2006,
+      "rating": 96,
+      "pos": ["SG", "PG"]
+    },
+    {
+      "name": "LeBron James",
+      "team": "Heat",
+      "year": 2013,
+      "rating": 99,
+      "pos": ["PF", "SF"]
+    },
+    {
+      "name": "Giannis Antetokounmpo",
+      "team": "Bucks",
+      "year": 2021,
+      "rating": 99,
+      "pos": ["PF", "SF", "C"]
+    }
+  ]
+}
