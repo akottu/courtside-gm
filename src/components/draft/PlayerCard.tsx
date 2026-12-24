@@ -162,7 +162,11 @@ export default function PlayerCard({
           {/* Rating */}
           {showRating && (
             <div className="flex shrink-0 flex-col items-center">
-              <span className={`text-2xl font-extrabold ${ratingText.className}`} style={ratingText.style}>
+              {/* Big, like the cards in the videos: the number fills the card's height instead of floating in it. */}
+              <span
+                className={`text-4xl font-extrabold leading-none tracking-tight tabular-nums sm:text-5xl ${ratingText.className}`}
+                style={ratingText.style}
+              >
                 {player.rating}
               </span>
             </div>
