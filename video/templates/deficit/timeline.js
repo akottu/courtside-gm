@@ -141,27 +141,19 @@ scenes.push({
 });
 // 2. Title, bars 3-6: bar 3 the mode, bar 4 the hole, bars 5 and 6 two tiles each; swelling into the drop.
 bars(3, 7, (t, bn) => {
-  let h = slide(t, bn(0), centerText("Game mode · Deficit", 150, 48, "letter-spacing:.32em;color:#fbbf24"), 0, -20);
-  h += pop(t, bn(1), centerText("Start in<br>a hole", 230, 250), { y: 460 });
-  const tiles = [
-    ["You start with", "$10", "#f87171"],
-    ["They start with", "$25", "#fafafa"],
-    ["Roster", "5 players", "#fafafa"],
-    ["Series", "Best of 7", "#fafafa"],
-  ];
-  const TW = 380,
-    GAP = 30,
-    X0 = (1920 - (4 * TW + 3 * GAP)) / 2;
-  tiles.forEach(([k, v, col], i) => {
-    const tb = bn(2 + (i >> 1)) + (i & 1) * 2 * P; // two tiles a bar: beat 1 and its follow-through on 3
-    const x = X0 + i * (TW + GAP);
-    h += pop(
-      t,
-      tb,
-      `<div class="tile abs" style="left:${x}px;top:760px;width:${TW}px;height:170px;text-align:center;padding:24px 20px"><div class="h barlow">${k}</div><div class="n barlow" style="font-size:64px;margin-top:14px;white-space:nowrap;color:${col}">${v}</div></div>`,
-      { x: x + TW / 2, y: 845 },
-    );
-  });
+  // Bar 3 the label, bar 4 the name, bars 5 and 6 two tiles each (beat 1 and beat 3); swelling into the drop.
+  const h = modeTitleCard(
+    t,
+    3,
+    "Deficit",
+    [
+      ["Your budget", "$10", "#f87171"],
+      ["Theirs", "$25"],
+      ["Roster", "5 players"],
+      ["Pool", "NBA 75"],
+    ],
+    { label: bn(0), name: bn(1), tiles: (i) => bn(2 + (i >> 1)) + (i & 1) * 2 * P },
+  );
   const swell = 1 + 0.06 * easeOut((t - bn(3)) / BAR) * (t > bn(3) ? 1 : 0);
   return `<div class="abs" style="inset:0;transform:scale(${swell})">${h}</div>`;
 });

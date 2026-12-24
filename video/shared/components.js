@@ -354,3 +354,31 @@ function benchGrid(slots, x, y, w, { cols = 4, pulses = {}, gap = 0.14 } = {}) {
     ),
   ).join("");
 }
+
+// ── The mode's title card (every trailer) ─────────────────────────
+// "Game mode 03" on top, the mode's name huge, four tiles of its numbers, as in the Mystery trailer. at.label,
+// at.name and at.tiles(i) say when each piece comes in. tiles: [label, value, colour?]. Needs the page's pop,
+// slide and centerText.
+function modeTitleCard(t, no, name, tiles, at) {
+  let h = slide(
+    t,
+    at.label,
+    centerText(`Game mode ${String(no).padStart(2, "0")}`, 140, 48, "letter-spacing:.32em;color:#fbbf24"),
+    0,
+    -20,
+  );
+  h += pop(t, at.name, centerText(name, 230, name.length > 9 ? 250 : 300), { y: 400 });
+  const TW = 380,
+    GAP = 30,
+    X0 = (1920 - (4 * TW + 3 * GAP)) / 2;
+  tiles.forEach(([k, v, col], i) => {
+    const x = X0 + i * (TW + GAP);
+    h += pop(
+      t,
+      at.tiles(i),
+      `<div class="tile abs" style="left:${x}px;top:760px;width:${TW}px;height:170px;text-align:center;padding:24px 20px"><div class="h barlow">${k}</div><div class="n barlow" style="font-size:64px;margin-top:14px;white-space:nowrap;color:${col ?? "#fafafa"}">${v}</div></div>`,
+      { x: x + TW / 2, y: 845 },
+    );
+  });
+  return h;
+}
