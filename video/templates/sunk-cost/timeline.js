@@ -143,19 +143,50 @@ const bars = (n0, n1, draw) =>
       ),
   });
 
-// 1. Logo, bars 0-3 (the quiet intro): bar 0 the logo, bar 2 the line.
-scenes.push({
-  t0: 0,
-  t1: barAt(4),
-  draw: (t) => {
-    const iconS = popAt(t, barAt(0), 0.35);
-    let h = "";
-    if (iconS !== null)
-      h += `<div class="abs" style="left:830px;top:180px;width:260px;height:260px;transform:scale(${0.5 + 0.5 * iconS});opacity:${clamp(iconS)}"><img src="../../shared/assets/icon.svg" style="width:260px;height:260px;border-radius:56px;box-shadow:0 30px 120px rgba(245,158,11,.4)"></div>`;
-    h += pop(t, barAt(0), centerText(`Courtside <span class="amber">GM</span>`, 500, 200), { y: 600 });
-    h += slide(t, barAt(2), centerText("Draft legends. Bid blind. Win the series.", 730, 46, sub), 0, 30);
-    return h;
-  },
+// 1. Cold open, bars 0-3 (the quiet intro): the game from the first frame, no logo (it's on the end card).
+// Bars 0-1: the LeBron round, the card at once, the bids on beat 2, their lost $11 burning on beat 3; bar 1
+// says so. Bars 2-3: every bid they lost, a beat each, and the total.
+const wordmark = (t) =>
+  `<div class="abs barlow" style="right:60px;top:1000px;font-size:40px;opacity:.85">Courtside <span class="amber">GM</span></div>`;
+bars(0, 2, (t, bn, b3) => {
+  let h = wordmark(t);
+  h += whip(t, 0.02, playerCard("LeBron James", 510, 90, 900), 1400, 0.18);
+  h += bidLine(t, bn(0) + P, "$15", "$11", "won");
+  h += stamp(t, bn(0) + P, "Won", "#fbbf24", 1540, 110, 90, 7);
+  h += hit(t, b3(0), 0.6);
+  h += pop(t, b3(0), centerText(`They lost the bid.`, 560, 110), { y: 610 });
+  h += pop(t, bn(1), centerText(`They still pay <span style="color:${BURN}">$11</span>.`, 700, 130), {
+    y: 760,
+    from: 1.5,
+    dur: 0.16,
+  });
+  return h;
+});
+bars(2, 4, (t, bn, b3) => {
+  let h = wordmark(t);
+  const lost = [
+    ["LeBron", 11],
+    ["Hakeem", 9],
+    ["Shaq", 9],
+    ["Havlicek", 2],
+  ];
+  lost.forEach(([n, v], i) => {
+    const x = 180 + i * 400;
+    h += pop(
+      t,
+      bn(0) + i * P,
+      `<div class="tile abs" style="left:${x}px;top:200px;width:360px;text-align:center"><div class="h barlow">Lost bid · ${n}</div><div class="n barlow" style="color:${BURN}">−$${v}</div><div class="d">Paid anyway</div></div>`,
+      { x: x + 180, y: 300, from: 1.5, dur: 0.16 },
+    );
+  });
+  h += hit(t, bn(1), 0.6);
+  h += pop(t, bn(1), centerText(`<span style="color:${BURN}">$31</span> burned. Zero players.`, 600, 130), {
+    y: 660,
+    from: 1.5,
+    dur: 0.16,
+  });
+  h += slide(t, b3(1), centerText("Can you spend smarter?", 800, 60, "color:#d4d4d4"), 0, 20);
+  return h;
 });
 // 2. Title, bars 4-7: bar 4 the mode, bar 5 the rule, bars 6 and 7 two tiles each; swelling into the drop.
 bars(4, 8, (t, bn) => {
