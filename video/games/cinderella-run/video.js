@@ -341,7 +341,7 @@ window.V = {
   ],
   no: 24,
   name: "Cinderella",
-  song: "winning",
+  song: "go",
   tiles: [
     ["You are", "The 16 seed"],
     ["Bracket", "64 teams"],

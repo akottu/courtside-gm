@@ -325,25 +325,25 @@
     "credit": "Music: NEFFEX - Go",
     "license": "NEFFEX releases his music free for creators to use with credit; put the credit line in every description.",
     "original": "Go.mp3 (90.0 BPM, 59 bars)",
-    "recipe": "python3 video/tools/fit_song.py <song>.mp3 go <out dir>",
+    "recipe": "python3 video/tools/fit_song.py <song>.mp3 go <out dir> --cut 32-44 --short 20 (then keep the earlier Short: its json entry and go-short.wav)",
     "modes": ["xfactor"],
     "edits": {
       "2m": {
         "file": "go-2m.wav",
         "seconds": 120,
-        "bpm": 87.25,
-        "P": 0.687663,
-        "t0": 1.7467,
+        "bpm": 95.25,
+        "P": 0.629908,
+        "t0": 1.6,
         "sections_bars": {
           "0": "quiet",
           "4": "mid",
           "8": "mid",
           "24": "loud",
-          "32": "loud",
-          "40": "quiet"
+          "36": "loud",
+          "44": "quiet"
         },
         "template": "templates/auction (or run, franchise)",
-        "note": "Bars [32, 48) cut, then x0.96947 to 2:00 (music/fits/go.json)."
+        "note": "Bars [32, 44) cut, then x1.05836 to 2:00 (music/fits/go.json)."
       },
       "short": {
         "file": "go-short.wav",
@@ -358,7 +358,7 @@
           "20": "quiet"
         },
         "template": "templates/auction-short (or run-short, franchise-short)",
-        "note": "From the 2:00 edit's bar 20, rising in over a bar."
+        "note": "From the earlier x0.96947 edit's bar 20, rising in over a bar (kept when the 2:00 cut moved to [32, 44): the old cut skipped the build into the second chorus)."
       }
     }
   },
@@ -692,7 +692,7 @@
     "license": "NEFFEX releases his music free for creators to use with credit; put the credit line in every description.",
     "original": "Built to Last.mp3 (140.0 BPM, 104 bars)",
     "recipe": "python3 video/tools/fit_song.py <song>.mp3 built-to-last <out dir>",
-    "modes": ["daily", "weekly-challenge", "franchise", "mode-of-the-week"],
+    "modes": [],
     "edits": {
       "2m": {
         "file": "built-to-last-2m.wav",
@@ -739,7 +739,7 @@
     "license": "NEFFEX releases his music free for creators to use with credit; put the credit line in every description.",
     "original": "Winning.mp3 (84.5 BPM, 42 bars)",
     "recipe": "python3 video/tools/fit_song.py <song>.mp3 winning <out dir>",
-    "modes": ["gauntlet", "cinderella", "survivor", "playoff-run"],
+    "modes": [],
     "edits": {
       "2m": {
         "file": "winning-2m.wav",
@@ -820,6 +820,280 @@
         },
         "template": "templates/auction-short (or run-short, franchise-short)",
         "note": "From the 2:00 edit's bar 36, rising in over a bar."
+      }
+    }
+  },
+  "enough": {
+    "title": "Enough",
+    "artist": "NEFFEX",
+    "mood": "hype",
+    "credit": "Music: NEFFEX - Enough",
+    "license": "NEFFEX releases his music free for creators to use with credit; put the credit line in every description.",
+    "original": "Enough.mp3 (104.987 BPM, 63 bars)",
+    "recipe": "python3 video/tools/fit_song.py <song>.mp3 enough <out dir> --speed 1.1",
+    "modes": ["story-mode"],
+    "edits": {
+      "2m": {
+        "file": "enough-2m.wav",
+        "seconds": 120,
+        "bpm": 111.01,
+        "P": 0.540515,
+        "t0": 1.1094,
+        "sections_bars": {
+          "0": "quiet",
+          "4": "mid",
+          "12": "mid",
+          "20": "loud",
+          "36": "mid",
+          "40": "loud",
+          "52": "quiet"
+        },
+        "template": "templates/auction (or run, franchise)",
+        "note": "Bars [36, 44) cut, then x1.05732 to 2:00 (music/fits/enough.json)."
+      },
+      "short": {
+        "file": "enough-short.wav",
+        "seconds": 60,
+        "bpm": 111.01,
+        "P": 0.540515,
+        "t0": 0.0,
+        "sections_bars": {
+          "0": "loud",
+          "16": "mid",
+          "20": "loud"
+        },
+        "template": "templates/auction-short (or run-short, franchise-short)",
+        "note": "From the 2:00 edit's bar 20, rising in over a bar."
+      }
+    }
+  },
+  "believe": {
+    "title": "Believe",
+    "artist": "NEFFEX",
+    "mood": "uplifting",
+    "credit": "Music: NEFFEX - Believe",
+    "license": "NEFFEX releases his music free for creators to use with credit; put the credit line in every description.",
+    "original": "Believe.mp3 (119.985 BPM, 77 bars)",
+    "recipe": "python3 video/tools/fit_song.py <song>.mp3 believe <out dir> --speed 1.08 --cut 52-64",
+    "modes": ["daily", "weekly", "mode-week", "franchise"],
+    "edits": {
+      "2m": {
+        "file": "believe-2m.wav",
+        "seconds": 120,
+        "bpm": 131.51,
+        "P": 0.456243,
+        "t0": 1.3988,
+        "sections_bars": {
+          "0": "quiet",
+          "4": "mid",
+          "20": "mid",
+          "28": "mid",
+          "32": "mid",
+          "36": "loud",
+          "60": "quiet"
+        },
+        "template": "templates/auction (or run, franchise)",
+        "note": "Bars [52, 64) cut, then x1.09605 to 2:00 (music/fits/believe.json)."
+      },
+      "short": {
+        "file": "believe-short.wav",
+        "seconds": 60,
+        "bpm": 131.51,
+        "P": 0.456243,
+        "t0": 0.0,
+        "sections_bars": {
+          "0": "mid",
+          "8": "mid",
+          "12": "mid",
+          "16": "loud"
+        },
+        "template": "templates/auction-short (or run-short, franchise-short)",
+        "note": "From the 2:00 edit's bar 20, rising in over a bar."
+      }
+    }
+  },
+  "ruthless": {
+    "title": "Ruthless",
+    "artist": "NEFFEX",
+    "mood": "hype",
+    "credit": "Music: NEFFEX - Ruthless",
+    "license": "NEFFEX releases his music free for creators to use with credit; put the credit line in every description.",
+    "original": "Ruthless.mp3 (150.0 BPM, 140 bars)",
+    "recipe": "python3 video/tools/fit_song.py <song>.mp3 ruthless <out dir> --speed 1.08",
+    "modes": ["gauntlet", "cinderella", "survivor", "playoff-run"],
+    "edits": {
+      "2m": {
+        "file": "ruthless-2m.wav",
+        "seconds": 120,
+        "bpm": 168.02,
+        "P": 0.357103,
+        "t0": 0.0348,
+        "sections_bars": {
+          "0": "mid",
+          "4": "mid",
+          "36": "mid",
+          "44": "mid",
+          "52": "loud",
+          "60": "loud",
+          "68": "loud",
+          "76": "loud"
+        },
+        "template": "templates/auction (or run, franchise)",
+        "note": "Bars [68, 124) cut, then x1.12012 to 2:00 (music/fits/ruthless.json)."
+      },
+      "short": {
+        "file": "ruthless-short.wav",
+        "seconds": 60,
+        "bpm": 168.02,
+        "P": 0.357103,
+        "t0": 0.0,
+        "sections_bars": {
+          "0": "mid",
+          "2": "mid",
+          "10": "loud",
+          "18": "loud",
+          "26": "loud",
+          "34": "loud"
+        },
+        "template": "templates/auction-short (or run-short, franchise-short)",
+        "note": "From the 2:00 edit's bar 42, rising in over a bar."
+      }
+    }
+  },
+  "a-year-ago": {
+    "title": "A Year Ago",
+    "artist": "NEFFEX",
+    "mood": "reflective",
+    "credit": "Music: NEFFEX - A Year Ago",
+    "license": "NEFFEX releases his music free for creators to use with credit; put the credit line in every description.",
+    "original": "A Year Ago.mp3 (90.0 BPM, 64 bars)",
+    "recipe": "python3 video/tools/fit_song.py <song>.mp3 a-year-ago <out dir> --speed 1.08",
+    "modes": [],
+    "edits": {
+      "2m": {
+        "file": "a-year-ago-2m.wav",
+        "seconds": 120,
+        "bpm": 97.01,
+        "P": 0.618471,
+        "t0": 1.2759,
+        "sections_bars": {
+          "0": "quiet",
+          "4": "mid",
+          "16": "mid",
+          "24": "loud",
+          "40": "loud",
+          "44": "mid"
+        },
+        "template": "templates/auction (or run, franchise)",
+        "note": "Bars [40, 56) cut, then x1.07793 to 2:00 (music/fits/a-year-ago.json)."
+      },
+      "short": {
+        "file": "a-year-ago-short.wav",
+        "seconds": 60,
+        "bpm": 97.01,
+        "P": 0.618471,
+        "t0": 0.0,
+        "sections_bars": {
+          "0": "loud",
+          "16": "loud",
+          "20": "mid"
+        },
+        "template": "templates/auction-short (or run-short, franchise-short)",
+        "note": "From the 2:00 edit's bar 24, rising in over a bar."
+      }
+    }
+  },
+  "addict": {
+    "title": "Addict",
+    "artist": "NEFFEX",
+    "mood": "hype",
+    "credit": "Music: NEFFEX - Addict",
+    "license": "NEFFEX releases his music free for creators to use with credit; put the credit line in every description.",
+    "original": "Addict.mp3 (150.0 BPM, 122 bars)",
+    "recipe": "python3 video/tools/fit_song.py <song>.mp3 addict <out dir> --speed 1.08",
+    "modes": [],
+    "edits": {
+      "2m": {
+        "file": "addict-2m.wav",
+        "seconds": 120,
+        "bpm": 164.27,
+        "P": 0.365261,
+        "t0": 0.2164,
+        "sections_bars": {
+          "0": "mid",
+          "8": "mid",
+          "24": "mid",
+          "28": "quiet",
+          "32": "mid",
+          "36": "mid",
+          "40": "loud",
+          "56": "loud",
+          "64": "loud"
+        },
+        "template": "templates/auction (or run, franchise)",
+        "note": "Bars [64, 104) cut, then x1.09511 to 2:00 (music/fits/addict.json)."
+      },
+      "short": {
+        "file": "addict-short.wav",
+        "seconds": 60,
+        "bpm": 164.27,
+        "P": 0.365261,
+        "t0": 0.0,
+        "sections_bars": {
+          "0": "loud",
+          "16": "loud",
+          "24": "loud"
+        },
+        "template": "templates/auction-short (or run-short, franchise-short)",
+        "note": "From the 2:00 edit's bar 40, rising in over a bar."
+      }
+    }
+  },
+  "dreaming-on": {
+    "title": "Dreaming On",
+    "artist": "NEFFEX",
+    "mood": "hype",
+    "credit": "Music: NEFFEX - Dreaming On",
+    "license": "NEFFEX releases his music free for creators to use with credit; put the credit line in every description.",
+    "original": "Dreaming On.mp3 (150.0 BPM, 101 bars)",
+    "recipe": "python3 video/tools/fit_song.py <song>.mp3 dreaming-on <out dir> --speed 1.08",
+    "modes": [],
+    "edits": {
+      "2m": {
+        "file": "dreaming-on-2m.wav",
+        "seconds": 120,
+        "bpm": 162.02,
+        "P": 0.370319,
+        "t0": 0.0389,
+        "sections_bars": {
+          "0": "mid",
+          "4": "mid",
+          "12": "loud",
+          "20": "mid",
+          "24": "mid",
+          "28": "loud",
+          "44": "mid",
+          "48": "loud",
+          "64": "mid"
+        },
+        "template": "templates/auction (or run, franchise)",
+        "note": "Bars [44, 64) cut, then x1.08015 to 2:00 (music/fits/dreaming-on.json)."
+      },
+      "short": {
+        "file": "dreaming-on-short.wav",
+        "seconds": 60,
+        "bpm": 162.02,
+        "P": 0.370319,
+        "t0": 0.0,
+        "sections_bars": {
+          "0": "mid",
+          "4": "loud",
+          "20": "mid",
+          "24": "loud",
+          "40": "mid"
+        },
+        "template": "templates/auction-short (or run-short, franchise-short)",
+        "note": "From the 2:00 edit's bar 24, rising in over a bar."
       }
     }
   }

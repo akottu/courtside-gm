@@ -253,6 +253,15 @@ function path(t, upTo, litAt = -1) {
   const W0 = Math.min(1500, n * 120),
     x0 = (1920 - W0) / 2,
     step = W0 / n;
+  // One size for every label, small enough that the longest fits beside its neighbours (Barlow caps: ~0.47em a letter).
+  const named = (V.pathLabels ?? []).map((l, i) => [l, i]).filter(([l]) => l);
+  const labelPx = Math.min(
+    22,
+    ...named.map(([l, i], k) => {
+      const gap = Math.min(named[k + 1] ? named[k + 1][1] - i : 99, k ? i - named[k - 1][1] : 99);
+      return Math.floor((gap * step - 16) / (0.47 * l.length));
+    }),
+  );
   let h = "";
   for (let i = 0; i < n; i++) {
     const s = STAGES[i];
@@ -261,7 +270,7 @@ function path(t, upTo, litAt = -1) {
     const pu = i === upTo && litAt >= 0 ? pulseAt(t, litAt) : 0;
     h += `<div class="abs" style="left:${x0 + i * step + step * 0.1}px;top:44px;width:${step * 0.8}px;height:12px;border-radius:6px;background:${col};box-shadow:0 0 ${done ? 10 + 30 * pu : 0}px ${col};transform:scaleY(${1 + 1.2 * pu})"></div>`;
     if (V.pathLabels)
-      h += `<div class="abs barlow" style="left:${x0 + i * step}px;width:${step}px;top:66px;text-align:center;font-size:22px;letter-spacing:.06em;color:${done || i === upTo ? "#d4d4d4" : "#525252"}">${V.pathLabels[i] ?? ""}</div>`;
+      h += `<div class="abs barlow" style="left:${x0 + i * step + step / 2 - 100}px;width:200px;top:66px;text-align:center;white-space:nowrap;font-size:${labelPx}px;letter-spacing:.06em;color:${done || i === upTo ? "#d4d4d4" : "#525252"}">${V.pathLabels[i] ?? ""}</div>`;
   }
   return h;
 }
@@ -420,7 +429,7 @@ bars(RC, OUT, (t, bn, b3) => {
     h += pop(
       t,
       tb,
-      `<div class="tile abs" style="left:${x}px;top:520px;width:${TW}px;text-align:center"><div class="h barlow">${k}</div><div class="n barlow ${a ? "amber" : ""}" style="${String(v).length > 7 ? "font-size:64px" : ""}">${v}</div><div class="d">${d}</div></div>`,
+      `<div class="tile abs" style="left:${x}px;top:520px;height:230px;display:flex;flex-direction:column;justify-content:center;width:${TW}px;text-align:center"><div class="h barlow">${k}</div><div class="n barlow ${a ? "amber" : ""}" style="${String(v).length > 7 ? "font-size:64px" : ""}">${v}</div><div class="d">${d}</div></div>`,
       { x: x + TW / 2, y: 640 },
     );
   });

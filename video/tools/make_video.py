@@ -9,7 +9,7 @@ MODES = {
     "blacktop": dict(no=3, name="Blacktop", song="what-you-gonna-be", short_song="what-you-gonna-be",
         tiles=[["Teams", "3 on 3"], ["Budget", "$15 each"], ["Pool", "6 players"], ["Game", "To 21"]],
         hook=dict(big="3 on 3", line="$15 each. Six players. One game to 21.")),
-    "xfactor": dict(no=7, name="X-Factor", song="go",
+    "xfactor": dict(no=7, name="X-Factor", song="ruthless",
         tiles=[["Every player", "A trait"], ["Buffs", "+ power", "#34d399"], ["Nerfs", "− power", "#f87171"], ["Series", "Best of 7"]],
         hook=dict(big="Every player has a trait", size=150, line="It might win you a game. It might lose you one.")),
     "nomination": dict(no=9, name="Nomination", song="statement",
@@ -33,14 +33,23 @@ MODES = {
     "stock-market": dict(no=33, name="Stock Market", song="changing",
         tiles=[["Ratings", "Move", "#34d399"], ["After", "Every sale"], ["Budget", "$25"], ["Series", "Closing ratings"]],
         hook=dict(big="Buy low. Close high.", size=200, line="After every sale, ratings move. The series plays the closing bell.")),
+    "steal": dict(no=25, name="Steal", song="addict",
+        tiles=[["Twice a draft", "Steal"], ["Take a player", "They just won"], ["He's free", "Their money's gone", "#f87171"], ["Series", "Best of 7"]],
+        hook=dict(big="Take what they won", size=200, line="Twice a draft, take a player they just won. Free. Their money's gone.")),
+    "downhill": dict(no=26, name="Downhill", song="dreaming-on",
+        tiles=[["Every bid", "Lower", "#f87171"], ["Than your", "Last one"], ["Budget", "$25"], ["Series", "Best of 7"]],
+        hook=dict(big="Only downhill", size=220, line="Every bid has to be lower than your last one. Spend big early, or wait.")),
+    "give-and-take": dict(no=28, name="Give and Take", song="winning", pairChip="Winner takes the better one",
+        tiles=[["Five pairs", "One a position"], ["Win the bid", "The better one"], ["They get", "The other"], ["Series", "Best of 7"]],
+        hook=dict(big="Win one, give one", size=200, line="Five pairs. Win the bid and take the better player. They get the other.")),
     # The challenges: a Standard draft (or the week's mode) framed by its board.
-    "daily": dict(no=5, name="Daily Draft", song="built-to-last",
+    "daily": dict(no=5, name="Daily Draft", song="believe",
         tiles=[["New pool", "Every day"], ["Same for", "Everyone"], ["Your best", "Counts"], ["1st place", "1,000 coins", "#fbbf24"]],
         hook=dict(big="Today's pool", size=240, line="One themed pool, the same for everyone. Midnight, it's gone.")),
-    "weekly": dict(no=12, name="Weekly Challenge", song="built-to-last",
+    "weekly": dict(no=12, name="Weekly Challenge", song="believe",
         tiles=[["Stars only", "80+"], ["Same CPU", "All week"], ["Tries", "Unlimited"], ["1st place", "5,000 coins", "#fbbf24"]],
         hook=dict(big="One draft. All week.", size=200, line="Stars only, the same CPU for everyone. Your best try counts.")),
-    "mode-week": dict(no=21, name="Mode of the Week", song="built-to-last",
+    "mode-week": dict(no=21, name="Mode of the Week", song="believe",
         tiles=[["One mode", "All week"], ["Same CPU", "Everyone"], ["Ranked try", "Once a day"], ["1st place", "10,000 coins", "#fbbf24"]],
         hook=dict(big="This week: Downhill", size=200, line="Every bid has to be lower than your last.")),
     "luxury-tax": dict(no=23, name="Luxury Tax", song="not-a-christmas-song",
@@ -88,6 +97,11 @@ for i, r in enumerate(g["rounds"]):
         x["lands"] = x["pair"]
     if r.get("trait"):
         x["trait"] = r["trait"]
+    for k in ("stolenBy", "youGets", "themGets"):
+        if r.get(k):
+            x[k] = r[k]
+    if g["mode"] == "steal" and kind == "steal":
+        x["stamp"] = ["Won", "#fbbf24"]  # "Steal" means a theft in this mode
     if r.get("ticks"):
         x["ticks"] = r["ticks"]
     if r.get("nominatedBy"):
@@ -150,7 +164,7 @@ best = max((e for e in g["user"].values() if e), key=lambda e: e["rating"])
 spent = lambda side: sum(e["paid"] for e in g[side].values() if e)
 power = [round(g["us"], 1), round(g["cs"], 1)]
 V = dict(
-    no=M["no"], name=M["name"], song=M["song"], tiles=M["tiles"], hook=M["hook"], show=M.get("show", "sealed"),
+    no=M["no"], name=M["name"], song=M["song"], **({"pairChip": M["pairChip"]} if M.get("pairChip") else {}), tiles=M["tiles"], hook=M["hook"], show=M.get("show", "sealed"),
     budgets=[budget, budget], rounds=rounds, user=user, cpu=cpu, power=power,
     lineup=dict(header="The underdogs" if power[0] < power[1] else "On paper: yours", line=None),
     series=dict(type="to21" if g["mode"] == "blacktop" else "bo7", games=games, notes=notes),

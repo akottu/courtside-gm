@@ -438,7 +438,7 @@ window.V = {
   ],
   no: 29,
   name: "Survivor",
-  song: "winning",
+  song: "go",
   tiles: [
     ["Draft", "Once"],
     ["Win a series", "Your best retires", "#f87171"],

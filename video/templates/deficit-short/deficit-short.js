@@ -330,8 +330,16 @@ bars(11, 13, (t, bn, b3) => {
   let h = `<div class="abs" style="left:0;width:${W}px;top:36px;display:flex;justify-content:center">${tab(t < bn(1) ? "Lineups locked" : "Still the underdog", "position:relative;letter-spacing:.2em;color:#fbbf24", 44)}</div>`;
   h += pop(t, bn(0), team(USER_FINAL, false, pul), { y: 1400, from: 0.85 });
   h += pop(t, bn(0), team(CPU_FINAL, true, pul), { y: 480, from: 0.85 });
-  h += tab(`<span style="color:#a3a3a3">Them</span> ${pw[1]}`, "left:90px;top:840px", 74);
-  h += tab(`<span style="color:#a3a3a3">You</span> <span class="amber">${pw[0]}</span>`, "left:90px;top:985px", 74);
+  h += tab(
+    `<span style="color:#a3a3a3">Them</span> ${pw[1]}`,
+    "left:90px;top:840px;width:340px;box-sizing:border-box",
+    74,
+  );
+  h += tab(
+    `<span style="color:#a3a3a3">You</span> <span class="amber">${pw[0]}</span>`,
+    "left:90px;top:985px;width:340px;box-sizing:border-box",
+    74,
+  );
   return h;
 });
 bars(13, 18, (t, bn, b3) => {

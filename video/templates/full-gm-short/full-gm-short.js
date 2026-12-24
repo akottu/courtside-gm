@@ -370,8 +370,16 @@ bars(8, 9, (t, bn, b3) => {
   let h = `<div class="abs" style="left:0;width:${W}px;top:36px;display:flex;justify-content:center">${tab(on ? "Best ×2 · next two ×1.5" : "Lineups locked", "position:relative;letter-spacing:.12em;color:#fbbf24", 44)}</div>`;
   h += pop(t, bn(0), team(you, false, pul), { y: 1400, from: 0.85 });
   h += pop(t, bn(0), team(them, true, pul), { y: 480, from: 0.85 });
-  h += tab(`<span style="color:#a3a3a3">Them</span> ${pw[1]}`, "left:90px;top:840px", 74);
-  h += tab(`<span style="color:#a3a3a3">You</span> <span class="amber">${pw[0]}</span>`, "left:90px;top:985px", 74);
+  h += tab(
+    `<span style="color:#a3a3a3">Them</span> ${pw[1]}`,
+    "left:90px;top:840px;width:340px;box-sizing:border-box",
+    74,
+  );
+  h += tab(
+    `<span style="color:#a3a3a3">You</span> <span class="amber">${pw[0]}</span>`,
+    "left:90px;top:985px;width:340px;box-sizing:border-box",
+    74,
+  );
   return h;
 });
 const seriesRows = (t, upTo, at) => {

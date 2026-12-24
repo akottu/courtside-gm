@@ -364,7 +364,7 @@ function card(t, r, tc, dur, scale = 1, lit = -1) {
     const w = 760 * scale;
     let h = whip(t, tc, playerCard(r.pair[0], 170, 118, w, { by: false }), 1400, dur);
     h += whip(t, tc + 0.08, playerCard(r.pair[1], 990, 118, w, { by: false }), 1400, dur);
-    h += slide(t, tc + P, chip("One bid buys both", 810, 40, 32), 0, -16);
+    h += slide(t, tc + P, chip(V.pairChip ?? "One bid buys both", 960 - (V.pairChip ? 220 : 150), 40, 32), 0, -16);
     return h;
   }
   return whip(t, tc, playerCard(r.name, 960 - 450 * scale, 90, 900 * scale, { lit, litKick: BEAT.kick }), 1400, dur);
@@ -399,6 +399,14 @@ let youNow = {},
   roundNo = 0;
 const lastRound = ROUNDS.length - 1;
 let halfQueue = [];
+// Who each player goes to: the winner's (the pair, for Package Deal), or as the round says (Give and Take: the
+// better one to the winner, the other to the loser; Steal: whoever stole him).
+function landsOf(r, youWin, themWin) {
+  const won = r.lands ?? [r.name];
+  const you = r.youGets ?? (r.stolenBy === "you" ? [r.name] : r.stolenBy === "them" ? [] : youWin ? won : []);
+  const them = r.themGets ?? (r.stolenBy === "them" ? [r.name] : r.stolenBy === "you" ? [] : themWin ? won : []);
+  return { you, them };
+}
 function roundState(r) {
   roundNo++;
   const youBefore = { ...youNow },
@@ -409,9 +417,9 @@ function roundState(r) {
     themWin = r.kind === "lost";
   const paid =
     r.paid ?? (youWin ? Number(String(r.you).replace("$", "")) : themWin ? Number(String(r.them).replace("$", "")) : 0);
-  const names = r.lands ?? [r.name];
-  const ySlots = youWin ? names.map((n) => slotOf(V.user, n)).filter(Boolean) : [];
-  const tSlots = themWin ? names.map((n) => slotOf(V.cpu, n)).filter(Boolean) : [];
+  const L = landsOf(r, youWin, themWin);
+  const ySlots = L.you.map((n) => slotOf(V.user, n)).filter(Boolean);
+  const tSlots = L.them.map((n) => slotOf(V.cpu, n)).filter(Boolean);
   for (const s of ySlots) youNow = { ...youNow, [s]: V.user[s] };
   for (const s of tSlots) themNow = { ...themNow, [s]: V.cpu[s] };
   if (youWin) youCash -= paid;
@@ -469,6 +477,20 @@ function drawRound(t, r, st, tc, tb, tl, len) {
   const st$ = show === "rising" || show === "falling" ? tl : tb;
   h += stamp(t, st$, lab, col, 1540, 110, 90, st.no % 2 ? 7 : -7);
   if (r.key) h += hit(t, st$, r.kind === "lost" ? 0.6 : 1);
+  if (r.stolenBy && landed) {
+    // Steal: he goes to the other side for nothing, and the winner's money is gone.
+    h += stamp(
+      t,
+      tl,
+      r.stolenBy === "you" ? "You steal him" : "Stolen",
+      r.stolenBy === "you" ? "#34d399" : "#f87171",
+      960,
+      470,
+      80,
+      -5,
+    );
+    h += hit(t, tl, 0.8);
+  }
   if (r.line && landed && len >= 1)
     h += slide(t, tl, centerText(r.line, r.ticks ? 972 : 990, 50, "color:#fafafa"), 0, 20);
   if (r.ticks && landed) {
@@ -486,7 +508,10 @@ function drawRound(t, r, st, tc, tb, tl, len) {
           "#0a0a0a",
         )
           .replace("chip abs", "chip")
-          .replace("left:0px;top:0px;", "position:relative;");
+          .replace(
+            "left:0px;top:0px;",
+            "position:relative;width:380px;box-sizing:border-box;text-align:center;white-space:nowrap;",
+          );
       })
       .join("");
     h += slide(
@@ -789,7 +814,7 @@ bars(RC, OUT, (t, bn, b3) => {
     h += pop(
       t,
       tb,
-      `<div class="tile abs" style="left:${x}px;top:520px;width:${TW}px;text-align:center"><div class="h barlow">${k}</div><div class="n barlow ${a ? "amber" : ""}" style="${String(v).length > 7 ? "font-size:64px" : ""}">${v}</div><div class="d">${d}</div></div>`,
+      `<div class="tile abs" style="left:${x}px;top:520px;height:230px;display:flex;flex-direction:column;justify-content:center;width:${TW}px;text-align:center"><div class="h barlow">${k}</div><div class="n barlow ${a ? "amber" : ""}" style="${String(v).length > 7 ? "font-size:64px" : ""}">${v}</div><div class="d">${d}</div></div>`,
       { x: x + TW / 2, y: 640 },
     );
   });

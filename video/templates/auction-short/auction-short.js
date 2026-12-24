@@ -241,12 +241,22 @@ const slotOf = (final, name) => Object.keys(final).find((k) => final[k] && final
 let youNow = {},
   youCash = V.budgets[0],
   themCash = V.budgets[1];
+// Who each player goes to: the winner's (the pair, for Package Deal), or as the round says (Give and Take: the
+// better one to the winner, the other to the loser; Steal: whoever stole him).
+function landsOf(r, youWin, themWin) {
+  const won = r.lands ?? [r.name];
+  const you = r.youGets ?? (r.stolenBy === "you" ? [r.name] : r.stolenBy === "them" ? [] : youWin ? won : []);
+  const them = r.themGets ?? (r.stolenBy === "them" ? [r.name] : r.stolenBy === "you" ? [] : themWin ? won : []);
+  return { you, them };
+}
 const states = ROUNDS.map((r, i) => {
   const before = { you: { ...youNow }, y$: youCash, t$: themCash };
   const youWin = r.kind === "won" || r.kind === "steal",
     themWin = r.kind === "lost";
   const paid = r.paid ?? 0;
-  const ySlots = youWin ? (r.lands ?? [r.name]).map((n) => slotOf(V.user, n)).filter(Boolean) : [];
+  const ySlots = landsOf(r, youWin, themWin)
+    .you.map((n) => slotOf(V.user, n))
+    .filter(Boolean);
   for (const s of ySlots) youNow = { ...youNow, [s]: V.user[s] };
   if (youWin) youCash -= paid;
   if (themWin) themCash -= paid;
@@ -281,8 +291,15 @@ function drawRound(t, i, n, tc, tl, quick, tbids = null) {
     themDrop: st.themWin && st.paid ? { amt: st.paid, at: tl } : null,
   });
   if (r.pair) {
-    h += whip(t, tc, playerCard(r.pair[0], 40, CARD_Y - 20, 1000, { by: false }), 1100, 0.16);
-    h += `<div class="abs" style="inset:0;transform:translateY(150px)">${whip(t, tc + 0.1, playerCard(r.pair[1], 40, CARD_Y - 20, 1000, { by: false }), 1100, 0.16)}</div>`;
+    // The pair, stacked between the bid rows (Them ends at THEM_Y + 124, You starts at YOU_Y), each card the same
+    // size and clear of both rows and of each other.
+    const top = THEM_Y + 124 + 16,
+      room = YOU_Y - 16 - top,
+      ch = (room - 16) / 2,
+      cw = (ch / 333) * 1000,
+      cx = (W - cw) / 2;
+    h += whip(t, tc, playerCard(r.pair[0], cx, top, cw, { by: false }), 1100, 0.16);
+    h += whip(t, tc + 0.1, playerCard(r.pair[1], cx, top + ch + 16, cw, { by: false }), 1100, 0.16);
   } else {
     const lit = tbids ? Math.min(9, Math.floor((t - tc) / P) - 1) : -1;
     h += whip(
@@ -357,6 +374,17 @@ function drawRound(t, i, n, tc, tl, quick, tbids = null) {
       );
   }
   if (r.key) h += hit(t, tb, r.kind === "lost" ? 0.6 : 1);
+  if (r.stolenBy && t >= tl)
+    h += stamp(
+      t,
+      tl,
+      r.stolenBy === "you" ? "You steal him" : "Stolen",
+      r.stolenBy === "you" ? "#34d399" : "#f87171",
+      W / 2,
+      CARD_Y + 60,
+      80,
+      -5,
+    );
   if (st.last) h += stamp(t, tl, "Rosters full", "#fbbf24", W / 2, CARD_Y + 135, 90, -5);
   return h;
 }
@@ -364,14 +392,17 @@ function drawRound(t, i, n, tc, tl, quick, tbids = null) {
   let k = HOOK;
   const list = shown.idx;
   if (POOLB) {
-    // Blacktop: the whole pool, a card a beat.
+    // Blacktop: the whole pool, a card a beat, stacked from under the title to the bottom without overlapping.
+    const POOL_STEP = Math.min(225, 1560 / V.pool.length),
+      POOL_W = Math.min(900, ((POOL_STEP - 18) / 333) * 1000);
     bars(k, k + 1, (t, bn, b3) => {
       let h = centerText(V.poolTitle ?? "The pool", 150, 90);
       V.pool.forEach((name, i) => {
         h += whip(
           t,
           bn(0) + (i * 3 * P) / V.pool.length,
-          playerCard(name, 90, 300 + i * 225, 900, { by: false }),
+          // a card per row, the same size, none covering another
+          playerCard(name, (W - POOL_W) / 2, 290 + i * POOL_STEP, POOL_W, { by: false }),
           1100,
           0.16,
         );
@@ -425,10 +456,14 @@ bars(LINEUP_AT, SERIES_AT, (t, bn, b3) => {
   h += pop(t, bn(0), team(V.user, false, pul), { y: 1400, from: 0.85 });
   h += pop(t, bn(0), team(V.cpu, true, pul), { y: 480, from: 0.85 });
   const tx = NS === 3 ? "left:50%;transform:translateX(-50%)" : "left:90px";
-  h += tab(`<span style="color:#a3a3a3">Them</span> ${pw[1]}`, `${tx};top:${NS === 3 ? 820 : 840}px`, 74);
+  h += tab(
+    `<span style="color:#a3a3a3">Them</span> ${pw[1]}`,
+    `${tx};top:${NS === 3 ? 820 : 840}px;width:340px;box-sizing:border-box`,
+    74,
+  );
   h += tab(
     `<span style="color:#a3a3a3">You</span> <span class="amber">${pw[0]}</span>`,
-    `${tx};top:${NS === 3 ? 950 : 985}px`,
+    `${tx};top:${NS === 3 ? 950 : 985}px;width:340px;box-sizing:border-box`,
     74,
   );
   return h;

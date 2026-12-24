@@ -2,7 +2,7 @@
 window.V = {
   no: 7,
   name: "X-Factor",
-  song: "go",
+  song: "ruthless",
   tiles: [
     ["Every player", "A trait"],
     ["Buffs", "+ power", "#34d399"],

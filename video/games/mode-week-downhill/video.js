@@ -2,7 +2,7 @@
 window.V = {
   no: 21,
   name: "Mode of the Week",
-  song: "built-to-last",
+  song: "believe",
   tiles: [
     ["One mode", "All week"],
     ["Same CPU", "Everyone"],

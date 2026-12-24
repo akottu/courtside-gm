@@ -180,9 +180,25 @@ bars(0, SEC.verse, (t, bn) => {
   let h = wordmark();
   const jt = bn(Math.min(1, SEC.verse - 1)) + 2 * P;
   h += whip(t, 0.02, playerCard("Larry Bird", 960 + 30, 120, 860), 1400, 0.18);
-  h += pop(t, 0.6, chip("Their pick", 1250, 70, 30, "#404040", "#fafafa"), { x: 1400, y: 90 });
+  h += pop(
+    t,
+    0.6,
+    chip("Their pick", 1250, 70, 30, "#404040", "#fafafa").replace(
+      "font-size:",
+      "width:150px;box-sizing:border-box;text-align:center;font-size:",
+    ),
+    { x: 1400, y: 90 },
+  );
   h += whip(t, jt, playerCard("Michael Jordan", 70, 120, 860), -1400, 0.18);
-  h += pop(t, jt + 0.3, chip("Your pick", 330, 70, 30), { x: 480, y: 90 });
+  h += pop(
+    t,
+    jt + 0.3,
+    chip("Your pick", 330, 70, 30).replace(
+      "font-size:",
+      "width:150px;box-sizing:border-box;text-align:center;font-size:",
+    ),
+    { x: 480, y: 90 },
+  );
   h += pop(t, 1.0, centerText("They take Bird first.", 520, 110), { y: 580, from: 1.4, dur: 0.16 });
   h += pop(t, jt + 0.4, centerText("You answer: Jordan.", 680, 110, "color:#fbbf24"), { y: 740, from: 1.4, dur: 0.16 });
   h += hit(t, jt, 0.7);
@@ -493,7 +509,7 @@ bars(L + 4, L + 9, (t, bn, b3) => {
     h += pop(
       t,
       bn(1 + i),
-      `<div class="tile abs" style="left:${x}px;top:520px;width:${TW}px;text-align:center"><div class="h barlow">${k}</div><div class="n barlow" style="color:${col}">${v}</div><div class="d">${d}</div></div>`,
+      `<div class="tile abs" style="left:${x}px;top:520px;height:230px;display:flex;flex-direction:column;justify-content:center;width:${TW}px;text-align:center"><div class="h barlow">${k}</div><div class="n barlow" style="color:${col}">${v}</div><div class="d">${d}</div></div>`,
       { x: x + TW / 2, y: 640 },
     );
   });
