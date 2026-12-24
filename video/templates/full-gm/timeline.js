@@ -173,7 +173,7 @@ bars(2, 4, (t, bn, b3) => {
   // Bar 2 the label, its beat 3 the name, bar 3 the tiles (two on beat 1, two on beat 3).
   const h = modeTitleCard(
     t,
-    5,
+    4,
     "Full GM",
     [
       ["Budget", "$100", "#fbbf24"],

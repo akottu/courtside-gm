@@ -175,7 +175,7 @@ bars(SEC.verse, SEC.verse + 4, (t, bn) => {
   // The label, the name a bar later, then two tiles a bar (beat 1 and beat 3).
   const h = modeTitleCard(
     t,
-    6,
+    15,
     "Snake Draft",
     [
       ["Budget", "None", "#fbbf24"],

@@ -190,17 +190,19 @@ scene(-PRE, 0, (t) => {
   return h;
 });
 // 1. The draft (the heavy drop).
+// Every round starts on beat 1 of a bar (a multiple of 4 beats): the card, then what follows from it on the
+// later beats (a hint, the bids on beat 3, the flip on beat 4).
 const ROUNDS = [
   // start, name, hints [[beat, label, fact]], bid beat, you, them, kind, flip beat, [side, slot], [you $, them $]
-  [0, "LeBron James", [[-1, "", "tier"]], 1, "$1", "Pass", "steal", 3, ["you", "SF"], [22, 23]],
+  [0, "LeBron James", [[-1, "", "tier"]], 2, "$1", "Pass", "steal", 3, ["you", "SF"], [22, 23]],
   [
-    7,
+    4,
     "Moses Malone",
     [
-      [7.5, "Tier −$2", "tier"],
-      [8.25, "Rating −$3", "rating"],
+      [6, "Tier −$2", "tier"],
+      [8, "Rating −$3", "rating"],
     ],
-    9,
+    10,
     "$12",
     "$5",
     "won",
@@ -208,10 +210,10 @@ const ROUNDS = [
     ["you", "C"],
     [5, 21],
   ],
-  [14, "Lenny Wilkens", [], 14.5, "$1", "Pass", "won", 15.5, ["you", "PG"], [4, 21]],
-  [16, "Jason Kidd", [], 16.5, "$1", "$2", "lost", 17.5, ["them", "PG"], [3, 19]],
-  [18, "Hal Greer", [], 18.5, "$1", "$0", "won", 19.5, ["you", "SG"], [2, 17]],
-  [20, "Bill Russell", [], 22, "$2", "$1", "won", 24, ["you", "PF"], [0, 17]],
+  [12, "Lenny Wilkens", [], 14, "$1", "Pass", "won", 15, ["you", "PG"], [4, 21]],
+  [16, "Jason Kidd", [], 18, "$1", "$2", "lost", 19, ["them", "PG"], [3, 19]],
+  [20, "Hal Greer", [], 22, "$1", "$0", "won", 23, ["you", "SG"], [2, 17]],
+  [24, "Bill Russell", [], 26, "$2", "$1", "won", 27, ["you", "PF"], [0, 17]],
 ];
 next(32, (t, b) => {
   let you = {},
@@ -260,12 +262,12 @@ next(32, (t, b) => {
     );
     for (const [hb, label] of hints) if (label) h += hintBuy(t, b(hb), label, ...HB);
     if (s === 0 && t < b(bidB)) h += say(t, b(0), `<span style="color:#e879f9">Galaxy</span> tier`);
-    if (s === 7 && t >= b(8.25) && t < b(bidB)) h += say(t, b(8.25), `Rating <span style="color:#d8b4fe">98</span>`);
-    if (s === 20 && t < b(bidB)) h += say(t, b(20), "Last $2. No hints.", 72);
+    if (s === 4 && t >= b(8) && t < b(bidB)) h += say(t, b(8), `Rating <span style="color:#d8b4fe">98</span>`);
+    if (s === 24 && t < b(bidB)) h += say(t, b(24), "Last $2. No hints.", 72);
     // The verdict in the gap between the card and your row.
     const [lab, col] = STAMP[kind];
     h += stamp(t, b(bidB), lab, col, W / 2, TXT_Y + 34, 84, kind === "lost" ? 3 : -3);
-    if (s === 0 || s === 20) h += hit(t, b(bidB), s === 0 ? 0.8 : 1); // LeBron for $1, Russell for $2
+    if (s === 0 || s === 24) h += hit(t, b(bidB), s === 0 ? 0.8 : 1); // LeBron for $1, Russell for $2
   } else {
     h += pop(
       t,
@@ -290,13 +292,13 @@ scene(B2, D3, (t) => {
   const pw = t < tb(2) ? ["–", "–"] : t < tb(8) ? [f(95.0 * easeOut(u)), f(92.6 * easeOut(u))] : ["95.0", "92.6"];
   let h = `<div class="abs" style="left:0;width:${W}px;top:36px;display:flex;justify-content:center">${tab(t < tb(8) ? "Lineups locked" : "Best of seven · Simulated", "position:relative;letter-spacing:.2em;color:#fbbf24", 44)}</div>`;
   h += pop(t, tb(0), team(USER_FINAL, false, pul), { y: 1400, from: 0.85 });
-  h += pop(t, tb(1), team(CPU_FINAL, true, pul), { y: 480, from: 0.85 });
+  h += pop(t, tb(2), team(CPU_FINAL, true, pul), { y: 480, from: 0.85 });
   h += tab(`<span style="color:#a3a3a3">Them</span> ${pw[1]}`, "left:90px;top:840px", 74);
   h += tab(`<span style="color:#a3a3a3">You</span> <span class="amber">${pw[0]}</span>`, "left:90px;top:985px", 74);
   return h;
 });
 
-// 3. The final drop: the series (a game every two beats), Game 7 by one, the win.
+// 3. The final drop: the series (a game every two beats, from beat 3), Game 7 by one, the win.
 scene(D3, OUT, (t) => {
   const b = (n) => D3 + n * P;
   let h = "";
@@ -305,7 +307,7 @@ scene(D3, OUT, (t) => {
     let w = 0,
       l = 0;
     GAMES.forEach(([a, c], i) => {
-      const tb = b(1 + i * 2);
+      const tb = b(2 + i * 2);
       if (t < tb) return;
       const win = a > c;
       win ? w++ : l++;
@@ -316,7 +318,7 @@ scene(D3, OUT, (t) => {
         <span style="font-size:96px;flex:1;text-align:center"><span style="color:${win ? "#fbbf24" : "#737373"}">${a}</span> <span style="color:#525252">–</span> <span style="color:${win ? "#737373" : "#fca5a5"}">${c}</span></span>
         <span style="font-size:76px;width:70px;text-align:right;color:${win ? "#fbbf24" : "#f87171"}">${win ? "W" : "L"}</span></div>`;
     });
-    if (t >= b(1)) {
+    if (t >= b(2)) {
       h += `<div class="abs barlow" style="left:0;width:${W}px;top:400px;text-align:center;font-size:170px;line-height:1"><span style="color:#a3a3a3;font-size:72px;vertical-align:middle">You</span>&nbsp;&nbsp;<span class="amber">${w}</span> – ${l}&nbsp;&nbsp;<span style="color:#a3a3a3;font-size:72px;vertical-align:middle">Them</span></div>`;
     }
     if (t >= b(14)) {

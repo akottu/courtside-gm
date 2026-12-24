@@ -27,7 +27,7 @@ python3 video/music/recipes/anxiety.py "NEFFEX - Anxiety.mp3" /tmp/music # anxie
 
 An instrumental of any built soundtrack (for an A/B, or under parts heavy with text): `audio-separator built.wav --model_filename UVR-MDX-NET-Inst_HQ_3.onnx --output_format WAV --output_dir stems` (~5 min), then level the `(Instrumental)` stem with `tools/normalize.sh`.
 
-Every soundtrack is leveled to **-14 LUFS, true peak -1 dB** (`tools/normalize.sh`): YouTube plays everything at about -14, so louder only risks clipping, and every video sounds the same level.
+Every soundtrack is leveled to **-14 LUFS, true peak -1 dB** (`tools/normalize.sh`): YouTube plays everything at about -14, so louder only risks clipping, and every video sounds the same level. Quieter would stay quiet (YouTube turns loud videos down but never turns quiet ones up). Shorts also fade in over their first 0.6 s when the audio is added (`afade=t=in:d=0.6`), so someone scrolling onto one isn't hit with a full-volume first beat. The posting order and each trailer's number are in [ORDER.md](ORDER.md).
 
 ## Making a video
 
