@@ -115,4 +115,28 @@ export const TRAILERS: readonly Trailer[] = [
     shortId: "6iVLEykSWFo",
     shortPostedAt: "2027-01-06T21:00:00-05:00",
   },
+  {
+    mode: "Franchise of the Month",
+    youtubeId: "XIqGotMYMzo",
+    postedAt: "2027-01-07T15:00:00-05:00",
+    href: "/franchise",
+    shortId: "wB_F7ebq7Tk",
+    shortPostedAt: "2027-01-07T21:00:00-05:00",
+  },
+  {
+    mode: "Snake Draft",
+    youtubeId: "dkN83Mrgk-0",
+    postedAt: "2027-01-08T15:00:00-05:00",
+    href: "/snake-draft",
+    shortId: "kVf7_WX0awQ",
+    shortPostedAt: "2027-01-08T21:00:00-05:00",
+  },
+  {
+    mode: "Second Price",
+    youtubeId: "wBg1M2aTiqI",
+    postedAt: "2027-01-09T15:00:00-05:00",
+    href: "/second-price",
+    shortId: "Ak2JcGYgco4",
+    shortPostedAt: "2027-01-09T21:00:00-05:00",
+  },
 ];
