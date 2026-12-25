@@ -36,5 +36,21 @@ export const TRAILERS: readonly Trailer[] = [
     shortId: "kDdkmct0k90",
     shortPostedAt: "2026-12-27T21:00:00-05:00",
   },
-  { mode: "Full GM", youtubeId: "UNV1uC5aqo0", postedAt: "2026-12-28T15:00:00-05:00", href: "/full-gm" },
+  {
+    mode: "Full GM",
+    youtubeId: "UNV1uC5aqo0",
+    postedAt: "2026-12-28T15:00:00-05:00",
+    href: "/full-gm",
+    shortId: "QbJ2yKcsZVQ",
+    shortPostedAt: "2026-12-28T21:00:00-05:00",
+  },
+  // Daily Draft's page changes every day (/draft?daily=<date>): the home page's Daily Draft card is right there.
+  {
+    mode: "Daily Draft",
+    youtubeId: "jgsK0CB-VG0",
+    postedAt: "2026-12-29T15:00:00-05:00",
+    shortId: "weksrjciypg",
+    shortPostedAt: "2026-12-29T21:00:00-05:00",
+  },
+  { mode: "Deficit", youtubeId: "2Fg6mUhTJ-s", postedAt: "2026-12-30T15:00:00-05:00", href: "/deficit" },
 ];
