@@ -67,6 +67,19 @@ const stamp = (t, tb, label, color, x, y, size = 120, rot = -8) => {
   const s = 1.9 - 0.9 * p;
   return `<div class="stamp" style="left:${x}px;top:${y}px;font-size:${size}px;color:${color};transform:translate(-50%,-50%) rotate(${rot}deg) scale(${s});opacity:${clamp(p * 2)}">${label}</div>`;
 };
+// Where a round's stamp goes: off the card's top-right corner; above the right card when two cards share the row.
+const STAMP_AT = (r) => (r.pair ? [1770, 64] : [1540, 110]);
+const stealStamp = (t, r, at, x, y, size, rot) =>
+  stamp(
+    t,
+    at,
+    r.stolenBy === "you" ? "You steal him" : "Stolen",
+    r.stolenBy === "you" ? "#34d399" : "#f87171",
+    x,
+    y,
+    size,
+    rot,
+  );
 const chip = (s, x, y, size = 34, bg = "#f59e0b", fg = "#111") =>
   `<div class="chip abs" style="left:${x}px;top:${y}px;font-size:${size}px;padding:${size * 0.18}px ${size * 0.5}px ${size * 0.08}px;background:${bg};color:${fg}">${s}</div>`;
 const pulseAt = (t, tb) => (t >= tb ? Math.exp(-(t - tb) / 0.25) : 0);
@@ -80,6 +93,8 @@ const STAMP = {
   tie: ["Tie", "#d4d4d4"],
   steal: ["Steal", "#34d399"],
 };
+// A mode can rename a stamp (Steal: a pass is just "Won", so "Steal" means a real steal).
+Object.assign(STAMP, V.stamps ?? {});
 const money = (v) => (typeof v === "number" ? `$${v}` : v);
 
 // ── The plan: which bars each part gets ────────────────────────────
@@ -222,8 +237,12 @@ scenes.push({
         },
       );
     const [lab, col] = r.stamp ?? STAMP[r.kind];
-    h += stamp(t, tb, lab, col, 1540, 110, 90, 7);
+    // A stolen player: the steal replaces the stamp when the line lands.
+    const [sx, sy] = STAMP_AT(r);
+    if (!(r.stolenBy && t >= b3(0))) h += stamp(t, tb, lab, col, sx, sy, 90, 7);
+    if (r.stolenBy) h += stealStamp(t, r, b3(0), sx, sy, 90, 7);
     h += hit(t, b3(0), 0.6);
+    h += topTags(t, r, b3(0), t >= b3(0));
     const line = V.cold.line ?? r.line;
     h += pop(t, b3(0), centerText(line, 600, line.length > 30 ? 86 : 110), { y: 660, from: 1.4, dur: 0.16 });
     if (V.cold.tease && COLD >= 3)
@@ -324,6 +343,35 @@ function bidsFor(t, r, tb, tl, span) {
   return "";
 }
 // Extras on a round: X-Factor's trait, Nomination's "put up by".
+// Chips across the top once a round lands: who took the pick (Pick Auction), what a player adds to the winner's
+// locker room (Locker Room: green for a bonus, red for too many stars).
+function topTags(t, r, tl, landed) {
+  if (!landed) return "";
+  const tags = [
+    ...(r.pickedBy
+      ? [{ text: r.pickedBy === "you" ? "Your pick" : "Their pick", bg: r.pickedBy === "you" ? "#f59e0b" : "#404040" }]
+      : []),
+    ...(r.tags ?? []).map((g) => ({
+      text: r.kind === "lost" ? `Them · ${g.text}` : g.text,
+      bg: g.good ? "#34d399" : "#f87171",
+    })),
+  ];
+  if (!tags.length) return "";
+  const chips = tags
+    .map((g) =>
+      chip(g.text, 0, 0, 32, g.bg, g.bg === "#404040" ? "#fafafa" : "#0a0a0a")
+        .replace("chip abs", "chip")
+        .replace("left:0px;top:0px;", "position:relative;white-space:nowrap;"),
+    )
+    .join("");
+  return slide(
+    t,
+    tl,
+    `<div class="abs" style="left:0;width:1920px;top:28px;display:flex;justify-content:center;gap:16px">${chips}</div>`,
+    0,
+    -16,
+  );
+}
 function extrasFor(t, r, tc) {
   let h = "";
   if (r.trait) {
@@ -469,26 +517,22 @@ function drawRound(t, r, st, tc, tb, tl, len) {
   );
   // A round with time to spare lights the player's honours one a beat, from beat 2.
   const lit = len >= 2 ? Math.floor((t - tc) / P) - 1 : -1;
-  h += card(t, r, tc, len >= 1 ? 0.22 : 0.16, 1, Math.min(lit, 9));
+  // Pick Auction: the pick is up for bid; the player only appears once the winner takes him.
+  if (r.pickedBy && !landed) h += whip(t, tc, pickCard(st.no, 960 - 450, 90, 900), 1400, len >= 1 ? 0.22 : 0.16);
+  else h += card(t, r, r.pickedBy ? tl : tc, len >= 1 ? 0.22 : 0.16, 1, Math.min(lit, 9));
+  h += topTags(t, r, tl, landed);
   h += extrasFor(t, r, tc);
   h += bidsFor(t, r, tb, tl, len);
   const [lab, col] = r.stamp ?? STAMP[r.kind];
   const show = r.show ?? V.show ?? "sealed";
   const st$ = show === "rising" || show === "falling" ? tl : tb;
-  h += stamp(t, st$, lab, col, 1540, 110, 90, st.no % 2 ? 7 : -7);
+  // Steal: once he's taken, the stamp in the card's corner turns into the steal (never over the bids).
+  const [sx, sy] = STAMP_AT(r);
+  if (!(r.stolenBy && landed)) h += stamp(t, st$, lab, col, sx, sy, 90, st.no % 2 ? 7 : -7);
   if (r.key) h += hit(t, st$, r.kind === "lost" ? 0.6 : 1);
   if (r.stolenBy && landed) {
-    // Steal: he goes to the other side for nothing, and the winner's money is gone.
-    h += stamp(
-      t,
-      tl,
-      r.stolenBy === "you" ? "You steal him" : "Stolen",
-      r.stolenBy === "you" ? "#34d399" : "#f87171",
-      960,
-      470,
-      80,
-      -5,
-    );
+    // He goes to the other side for nothing, and the winner's money is gone.
+    h += stealStamp(t, r, tl, sx, sy, 90, st.no % 2 ? 7 : -7);
     h += hit(t, tl, 0.8);
   }
   if (r.line && landed && len >= 1)
@@ -523,7 +567,10 @@ function drawRound(t, r, st, tc, tb, tl, len) {
     );
   }
   if (st.last) {
-    h += stamp(t, tl, "Rosters full", "#fbbf24", 960, 1030, 60, -4);
+    // Under the line when there's one would cover it: then beside the courts, under their budget.
+    h += r.line
+      ? stamp(t, tl, "Rosters full", "#fbbf24", 1745, 860, 52, -6)
+      : stamp(t, tl, "Rosters full", "#fbbf24", 960, 1030, 60, -4);
     freeY.forEach((k) => {
       const [x, y] = SLOT_XY[k];
       h += stamp(t, tl, "Free", "#34d399", LX + (x + 30) * (CW / 500), CY + (y - 60) * (CW / 500), 30, 8);

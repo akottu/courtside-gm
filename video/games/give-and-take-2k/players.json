@@ -1,0 +1,77 @@
+{
+  "dropChips": ["All-Star"],
+  "maxChips": 2,
+  "careerLine": false,
+  "players": [
+    {
+      "name": "Kevin Garnett",
+      "team": "Timberwolves",
+      "year": 2004,
+      "rating": 96,
+      "pos": ["PF", "C"]
+    },
+    {
+      "name": "Dirk Nowitzki",
+      "team": "Mavericks",
+      "year": 2007,
+      "rating": 94,
+      "pos": ["PF", "C"]
+    },
+    {
+      "name": "Magic Johnson",
+      "team": "Lakers",
+      "year": 1987,
+      "rating": 99,
+      "pos": ["PG", "SF", "SG"]
+    },
+    {
+      "name": "Shai Gilgeous-Alexander",
+      "team": "Thunder",
+      "year": 2025,
+      "rating": 99,
+      "pos": ["PG", "SG"]
+    },
+    {
+      "name": "Kareem Abdul-Jabbar",
+      "team": "Bucks",
+      "year": 1971,
+      "rating": 99,
+      "pos": ["C"]
+    },
+    {
+      "name": "Shaquille O'Neal",
+      "team": "Lakers",
+      "year": 2000,
+      "rating": 99,
+      "pos": ["C"]
+    },
+    {
+      "name": "Kevin Durant",
+      "team": "Thunder",
+      "year": 2014,
+      "rating": 95,
+      "pos": ["SF", "PF"]
+    },
+    {
+      "name": "Paul George",
+      "team": "Thunder",
+      "year": 2019,
+      "rating": 94,
+      "pos": ["SF", "SG", "PF"]
+    },
+    {
+      "name": "Kobe Bryant",
+      "team": "Lakers",
+      "year": 2009,
+      "rating": 99,
+      "pos": ["SG"]
+    },
+    {
+      "name": "Devin Booker",
+      "team": "Suns",
+      "year": 2022,
+      "rating": 90,
+      "pos": ["SG", "SF"]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "rounds": {
+    "1": {
+      "key": true,
+      "line": "$12 on LeBron. They steal him. Your $12 is gone."
+    },
+    "4": {
+      "line": "Magic for $3. Stolen too."
+    },
+    "5": {
+      "key": true,
+      "line": "They pay $4 for Garnett. You steal him."
+    },
+    "8": {
+      "key": true,
+      "line": "They pay $5 for Kobe. Your second steal."
+    }
+  },
+  "lineup": {
+    "header": "Two steals, two stars",
+    "line": "Kobe and Garnett, free. Ewing, Pierce and Arizin for $10."
+  },
+  "series": {
+    "lead": "Lost Game 1 by one. Then three straight."
+  },
+  "win": {
+    "line": "Kobe and Garnett, stolen. Series won."
+  },
+  "recap": {
+    "title": "Stole it back",
+    "tiles": [
+      ["Series", "4–2", "Lost Game 1 by one", true],
+      ["Kobe", "$0", "They paid $5", false],
+      ["LeBron", "$12", "Your money, their player", false]
+    ]
+  },
+  "short": {
+    "hook": "Take what they won",
+    "line": "Twice a draft, take a player they just won.",
+    "winLine": "Stolen, then won."
+  },
+  "cold": {
+    "round": 1,
+    "line": "$12 on LeBron. They steal him.",
+    "tease": "Twice a draft, take what they just won."
+  },
+  "stamps": {
+    "steal": ["Won", "#fbbf24"]
+  }
+}

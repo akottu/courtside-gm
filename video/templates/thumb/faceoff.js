@@ -33,7 +33,7 @@ const paddle = (label, amt, mine, cx, y, rot) => `
     ${
       mine
         ? `<div style="${F};font-size:${amtSize(amt, 320)}px;line-height:.86;color:#fff;-webkit-text-stroke:10px ${INK};paint-order:stroke;text-shadow:0 16px 0 ${INK}">${amt}</div>`
-        : `<div style="display:inline-block;${F};font-size:${amtSize(amt, 300)}px;line-height:.86;color:${INK};background:#fff;border-radius:40px;padding:34px 64px 8px;box-shadow:0 16px 0 ${INK}">${amt}</div>`
+        : `<div style="display:inline-block;${F};font-size:${T.cpuSize ?? amtSize(amt, 300)}px;line-height:.86;color:${INK};background:#fff;border-radius:40px;padding:34px 64px 8px;box-shadow:0 16px 0 ${INK}">${amt}</div>`
     }
   </div>`;
 

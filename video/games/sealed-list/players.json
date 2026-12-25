@@ -1,0 +1,77 @@
+{
+  "dropChips": ["All-Star"],
+  "maxChips": 2,
+  "careerLine": false,
+  "players": [
+    {
+      "name": "Patrick Ewing",
+      "team": "Knicks",
+      "year": 1992,
+      "rating": 91,
+      "pos": ["C"]
+    },
+    {
+      "name": "LeBron James",
+      "team": "Heat",
+      "year": 2013,
+      "rating": 99,
+      "pos": ["PF", "SF"]
+    },
+    {
+      "name": "Bob Cousy",
+      "team": "Celtics",
+      "year": 1962,
+      "rating": 87,
+      "pos": ["PG"]
+    },
+    {
+      "name": "Paul Pierce",
+      "team": "Celtics",
+      "year": 2008,
+      "rating": 93,
+      "pos": ["SF", "SG"]
+    },
+    {
+      "name": "Magic Johnson",
+      "team": "Lakers",
+      "year": 1982,
+      "rating": 96,
+      "pos": ["SG", "PG", "SF"]
+    },
+    {
+      "name": "Kevin Garnett",
+      "team": "Timberwolves",
+      "year": 2004,
+      "rating": 96,
+      "pos": ["PF", "C"]
+    },
+    {
+      "name": "Dolph Schayes",
+      "team": "Nationals",
+      "year": 1958,
+      "rating": 89,
+      "pos": ["PF", "C"]
+    },
+    {
+      "name": "Sam Jones",
+      "team": "Celtics",
+      "year": 1966,
+      "rating": 92,
+      "pos": ["SG"]
+    },
+    {
+      "name": "Kobe Bryant",
+      "team": "Lakers",
+      "year": 2009,
+      "rating": 99,
+      "pos": ["SG"]
+    },
+    {
+      "name": "Paul Arizin",
+      "team": "Warriors",
+      "year": 1956,
+      "rating": 88,
+      "pos": ["SF", "SG"]
+    }
+  ]
+}

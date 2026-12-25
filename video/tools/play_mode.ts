@@ -3,7 +3,7 @@
 // to a JSON file in the shape the auction templates read. From the repo root:
 //   npx tsx video/tools/play_mode.ts <mode> <pool> <cpu level> <games> <out.json>
 // Modes: blacktop, xfactor, nomination, bidding-war, package-deal, second-price, falling-price, one-man-show,
-// luxury-tax.
+// luxury-tax, steal, give-and-take, stock-market, downhill, locker-room, pick-auction.
 import {
   advanceAfterReveal,
   awardNextFreePlayer,
@@ -35,6 +35,7 @@ import { createModeDraft } from "@/domain/draft/draft";
 import { drawPool } from "@/domain/players/pools";
 import { simulateSeries } from "@/domain/simulation/simulation";
 import type { Player, Roster } from "@/domain/types";
+import { lockerRoomAdjust, lockerRoomBonuses, lockerRoomGain } from "@/domain/modes/lockerRoom";
 import { writeFileSync } from "node:fs";
 
 const [MODE, POOL = "nba-75", DIFF = "all-star", N = "300", OUT = "/tmp/sims.json"] = process.argv.slice(2);
@@ -78,10 +79,50 @@ function play(seed: string) {
   const rounds: Record<string, unknown>[] = [];
   let nominatedBy: string | null = null;
   let guard = 0;
+  let pickBefore: { you: number; them: number } | null = null;
   while (d.phase !== "done" && guard++ < 300) {
+    if (MODE === "pick-auction" && d.phase === "bidding" && d.pick && !d.pick.won) {
+      // Pick Auction: you bid for the next pick on what the best player left is worth to you.
+      const left = d.queue.filter((p) => !d.history.some((h) => h.player.id === p.id));
+      const best = [...left].sort((a, b) => b.rating - a.rating)[0];
+      pickBefore = { you: d.userBudget, them: d.cpuBudget };
+      const mine = best ? value(d, best, random(`trailer-jitter:${d.history.length}`)) : 0;
+      d = submitUserAction(d, { passed: false, amount: Math.min(mine, d.userBudget) });
+      continue;
+    }
     if (d.phase === "nominating") {
       const side = d.nomination!.next;
       let pick: Player | null;
+      if (MODE === "pick-auction") {
+        const won = d.pick!.won!;
+        if (side === "cpu") pick = cpuNominationFor(d);
+        else {
+          // Your pick: the best player left who fits an open spot (any player can play out of position).
+          const left = d.queue.filter((p) => !d.history.some((h) => h.player.id === p.id));
+          pick = [...left].sort((a, b) => b.rating - a.rating)[0] ?? null;
+        }
+        if (!pick) break;
+        const n0 = d.history.length;
+        d = nominate(d, side, pick.id);
+        if (d.history.length > n0) {
+          const rv = d.history[d.history.length - 1];
+          rounds.push({
+            ...info(rv.player),
+            userBid: won.userBid,
+            cpuBid: won.cpuBid,
+            userPassed: won.userPassed,
+            cpuPassed: won.cpuPassed,
+            winner: rv.winner,
+            tie: false,
+            pickTie: won.tie,
+            paid: rv.amountPaid,
+            before: pickBefore,
+            pickedBy: side === "user" ? "you" : "them",
+          });
+        }
+        if (d.phase === "revealing") d = advanceAfterReveal(d);
+        continue;
+      }
       if (side === "cpu") pick = cpuNominationFor(d);
       else {
         // You put up the best player still there that you can afford to chase, or a bait star.
@@ -99,7 +140,15 @@ function play(seed: string) {
       const before = { you: d.userBudget, them: d.cpuBudget };
       const jitter = random(`trailer-jitter:${d.history.length}`);
       const extra: Record<string, unknown> = {};
-      const mine = value(d, p, jitter);
+      const gain = MODE === "locker-room" ? lockerRoomGain(d.userRoster, p, d.category) : null;
+      const mine = value(d, p, jitter) + (gain && gain.change > 0 ? Math.round(gain.change * 2) : 0);
+      if (MODE === "locker-room") {
+        const theirs = lockerRoomGain(d.cpuRoster, p, d.category);
+        extra.adds = {
+          you: gain!.added.map((b) => ({ label: b.label, power: b.power })),
+          them: theirs.added.map((b) => ({ label: b.label, power: b.power })),
+        };
+      }
       const ticks0 = d.market?.ticks.length ?? 0;
       if (MODE === "bidding-war") {
         // Raise $1 at a time while the next dollar is within what he's worth to you.
@@ -221,7 +270,9 @@ function play(seed: string) {
   else if (MODE === "luxury-tax") {
     const tx = luxuryTaxes(d);
     s = simulateSeries(user, cpu, cat, `luxury-tax-${cat}`, { adjust: { user: -tx.user, cpu: -tx.cpu } });
-  } else s = simulateSeries(user, cpu, cat, `${MODE}-${cat}`);
+  } else if (MODE === "locker-room")
+    s = simulateSeries(user, cpu, cat, `locker-room-${cat}`, { adjust: lockerRoomAdjust(d) });
+  else s = simulateSeries(user, cpu, cat, `${MODE}-${cat}`);
 
   const slots = MODE === "blacktop" ? SLOTS3 : SLOTS5;
   const roster = (r: Roster, side: "user" | "cpu") =>
@@ -243,6 +294,14 @@ function play(seed: string) {
     extraEnd.spent = { user: spentOn(d.userRoster), cpu: spentOn(d.cpuRoster) };
   }
   if (MODE === "one-man-show") extraEnd.adjust = oneManAdjust(d);
+  if (MODE === "locker-room") {
+    const names = (ids: number[]) =>
+      ids.map((id) => [...user, ...cpu].find((e) => e?.player.id === id)?.player.name).filter(Boolean);
+    const list = (r: Roster) =>
+      lockerRoomBonuses(r, cat).map((b) => ({ label: b.label, power: b.power, players: names(b.players) }));
+    extraEnd.adjust = lockerRoomAdjust(d);
+    extraEnd.bonuses = { user: list(user), cpu: list(cpu) };
+  }
   const us = modeStrength(MODE as never, user, cat, d.userBudget, pk);
   const cs = modeStrength(MODE as never, cpu, cat, d.cpuBudget, pk);
   return {

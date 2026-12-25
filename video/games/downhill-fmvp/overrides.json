@@ -1,0 +1,25 @@
+{
+  "rounds": {
+    "0": { "key": true, "line": "They go $13 on Shai. Your $7 sets the ceiling." },
+    "3": { "line": "Hakeem for $4." },
+    "4": { "key": true, "line": "Jordan for $3. They pass." },
+    "5": { "key": true, "line": "Magic for $2. Every bid a dollar lower." }
+  },
+  "lineup": { "header": "7, 6, 5, 4, 3, 2", "line": "Duncan, Curry, Hakeem, Jordan, Magic. $20 for all five." },
+  "series": { "lead": "Up 3–1. Then 3–3." },
+  "win": { "line": "Every bid lower. Game 7 anyway." },
+  "recap": {
+    "title": "Down the stairs",
+    "tiles": [
+      ["Series", "4–3", "Won Game 7", true],
+      ["Jordan", "$3", "Your fifth bid", false],
+      ["Their Shai", "$13", "Half their budget", false]
+    ]
+  },
+  "short": {
+    "hook": "Only downhill",
+    "line": "Every bid lower than your last.",
+    "winLine": "Seven, six, five, four, three, two."
+  },
+  "cold": { "round": 4, "line": "Jordan for $3.", "tease": "Every bid lower than your last." }
+}

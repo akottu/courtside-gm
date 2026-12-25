@@ -1,0 +1,326 @@
+{
+  "score": 10.6,
+  "trailed": true,
+  "seed": "trailer-pick-auction-nba-75-96",
+  "mode": "pick-auction",
+  "pool": "nba-75",
+  "rounds": [
+    {
+      "name": "Giannis Antetokounmpo",
+      "rating": 99,
+      "pos": ["PF", "SF", "C"],
+      "team": "Bucks",
+      "season": 2021,
+      "userBid": 10,
+      "cpuBid": 5,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "user",
+      "tie": false,
+      "pickTie": false,
+      "paid": 10,
+      "before": {
+        "you": 25,
+        "them": 25
+      },
+      "pickedBy": "you"
+    },
+    {
+      "name": "Karl Malone",
+      "rating": 95,
+      "pos": ["PF", "C"],
+      "team": "Jazz",
+      "season": 1997,
+      "userBid": 7,
+      "cpuBid": 11,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "cpu",
+      "tie": false,
+      "pickTie": false,
+      "paid": 11,
+      "before": {
+        "you": 15,
+        "them": 25
+      },
+      "pickedBy": "them"
+    },
+    {
+      "name": "Michael Jordan",
+      "rating": 98,
+      "pos": ["SG"],
+      "team": "Bulls",
+      "season": 1998,
+      "userBid": 8,
+      "cpuBid": 4,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "user",
+      "tie": false,
+      "pickTie": false,
+      "paid": 8,
+      "before": {
+        "you": 15,
+        "them": 14
+      },
+      "pickedBy": "you"
+    },
+    {
+      "name": "David Robinson",
+      "rating": 95,
+      "pos": ["C"],
+      "team": "Spurs",
+      "season": 1995,
+      "userBid": 3,
+      "cpuBid": 6,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "cpu",
+      "tie": false,
+      "pickTie": false,
+      "paid": 6,
+      "before": {
+        "you": 7,
+        "them": 14
+      },
+      "pickedBy": "them"
+    },
+    {
+      "name": "Scottie Pippen",
+      "rating": 93,
+      "pos": ["SF", "PG"],
+      "team": "Bulls",
+      "season": 1995,
+      "userBid": 3,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": true,
+      "winner": "user",
+      "tie": false,
+      "pickTie": false,
+      "paid": 3,
+      "before": {
+        "you": 7,
+        "them": 8
+      },
+      "pickedBy": "you"
+    },
+    {
+      "name": "Sam Jones",
+      "rating": 92,
+      "pos": ["SG"],
+      "team": "Celtics",
+      "season": 1965,
+      "userBid": 2,
+      "cpuBid": 4,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "cpu",
+      "tie": false,
+      "pickTie": false,
+      "paid": 4,
+      "before": {
+        "you": 4,
+        "them": 8
+      },
+      "pickedBy": "them"
+    },
+    {
+      "name": "Damian Lillard",
+      "rating": 91,
+      "pos": ["PG"],
+      "team": "Trail Blazers",
+      "season": 2020,
+      "userBid": 1,
+      "cpuBid": 1,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "cpu",
+      "tie": false,
+      "pickTie": true,
+      "paid": 1,
+      "before": {
+        "you": 4,
+        "them": 4
+      },
+      "pickedBy": "them"
+    },
+    {
+      "name": "Patrick Ewing",
+      "rating": 91,
+      "pos": ["C"],
+      "team": "Knicks",
+      "season": 1993,
+      "userBid": 2,
+      "cpuBid": 3,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "cpu",
+      "tie": false,
+      "pickTie": false,
+      "paid": 3,
+      "before": {
+        "you": 4,
+        "them": 3
+      },
+      "pickedBy": "them"
+    }
+  ],
+  "s": {
+    "games": [
+      {
+        "game": 1,
+        "userScore": 139,
+        "cpuScore": 133,
+        "userWin": true,
+        "userHomeCourt": true
+      },
+      {
+        "game": 2,
+        "userScore": 139,
+        "cpuScore": 131,
+        "userWin": true,
+        "userHomeCourt": true
+      },
+      {
+        "game": 3,
+        "userScore": 128,
+        "cpuScore": 137,
+        "userWin": false,
+        "userHomeCourt": false
+      },
+      {
+        "game": 4,
+        "userScore": 128,
+        "cpuScore": 133,
+        "userWin": false,
+        "userHomeCourt": false
+      },
+      {
+        "game": 5,
+        "userScore": 134,
+        "cpuScore": 136,
+        "userWin": false,
+        "userHomeCourt": true
+      },
+      {
+        "game": 6,
+        "userScore": 139,
+        "cpuScore": 136,
+        "userWin": true,
+        "userHomeCourt": false
+      },
+      {
+        "game": 7,
+        "userScore": 139,
+        "cpuScore": 134,
+        "userWin": true,
+        "userHomeCourt": true
+      }
+    ],
+    "userWins": 4,
+    "cpuWins": 3,
+    "winner": "user"
+  },
+  "us": 93.6,
+  "cs": 92,
+  "left": {
+    "user": 4,
+    "cpu": 0
+  },
+  "user": {
+    "PG": {
+      "name": "Nate Archibald",
+      "rating": 91,
+      "pos": ["PG"],
+      "team": "Kings",
+      "season": 1973,
+      "paid": 0,
+      "auto": true
+    },
+    "SG": {
+      "name": "Michael Jordan",
+      "rating": 98,
+      "pos": ["SG"],
+      "team": "Bulls",
+      "season": 1998,
+      "paid": 8,
+      "auto": false
+    },
+    "SF": {
+      "name": "Earl Monroe",
+      "rating": 87,
+      "pos": ["SG", "PG"],
+      "team": "Knicks",
+      "season": 1977,
+      "paid": 0,
+      "auto": true
+    },
+    "PF": {
+      "name": "Scottie Pippen",
+      "rating": 93,
+      "pos": ["SF", "PG"],
+      "team": "Bulls",
+      "season": 1995,
+      "paid": 3,
+      "auto": false
+    },
+    "C": {
+      "name": "Giannis Antetokounmpo",
+      "rating": 99,
+      "pos": ["PF", "SF", "C"],
+      "team": "Bucks",
+      "season": 2021,
+      "paid": 10,
+      "auto": false
+    }
+  },
+  "cpu": {
+    "PG": {
+      "name": "Damian Lillard",
+      "rating": 91,
+      "pos": ["PG"],
+      "team": "Trail Blazers",
+      "season": 2020,
+      "paid": 1,
+      "auto": false
+    },
+    "SG": {
+      "name": "Sam Jones",
+      "rating": 92,
+      "pos": ["SG"],
+      "team": "Celtics",
+      "season": 1965,
+      "paid": 4,
+      "auto": false
+    },
+    "SF": {
+      "name": "Karl Malone",
+      "rating": 95,
+      "pos": ["PF", "C"],
+      "team": "Jazz",
+      "season": 1997,
+      "paid": 11,
+      "auto": false
+    },
+    "PF": {
+      "name": "Patrick Ewing",
+      "rating": 91,
+      "pos": ["C"],
+      "team": "Knicks",
+      "season": 1993,
+      "paid": 3,
+      "auto": false
+    },
+    "C": {
+      "name": "David Robinson",
+      "rating": 95,
+      "pos": ["C"],
+      "team": "Spurs",
+      "season": 1995,
+      "paid": 6,
+      "auto": false
+    }
+  },
+  "cut": {}
+}

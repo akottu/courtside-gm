@@ -82,6 +82,8 @@ const STAMP = {
   tie: ["Tie", "#d4d4d4"],
   steal: ["Steal", "#34d399"],
 };
+// A mode can rename a stamp (Steal: a pass is just "Won", so "Steal" means a real steal).
+Object.assign(STAMP, V.stamps ?? {});
 const money = (v) => (typeof v === "number" ? `$${v}` : v);
 
 // ── The plan ───────────────────────────────────────────────────────
@@ -302,13 +304,24 @@ function drawRound(t, i, n, tc, tl, quick, tbids = null) {
     h += whip(t, tc + 0.1, playerCard(r.pair[1], cx, top + ch + 16, cw, { by: false }), 1100, 0.16);
   } else {
     const lit = tbids ? Math.min(9, Math.floor((t - tc) / P) - 1) : -1;
-    h += whip(
-      t,
-      tc,
-      playerCard(r.name, 40, CARD_Y, 1000, { by: false, lit, litKick: BEAT.kick }),
-      1100,
-      quick ? 0.16 : 0.22,
-    );
+    // Pick Auction: the pick is up for bid; the player only appears once the winner takes him.
+    if (r.pickedBy && t < tl) h += whip(t, tc, pickCard(n + 1, 40, CARD_Y, 1000), 1100, quick ? 0.16 : 0.22);
+    else
+      h += whip(
+        t,
+        r.pickedBy ? tl : tc,
+        playerCard(r.name, 40, CARD_Y, 1000, { by: false, lit, litKick: BEAT.kick }),
+        1100,
+        quick ? 0.16 : 0.22,
+      );
+  }
+  // Once it lands: who took the pick, or what he adds to the winner's locker room (one chip, the first).
+  if (t >= tl && (r.pickedBy || r.tags?.length)) {
+    const g = r.pickedBy
+      ? { text: r.pickedBy === "you" ? "Your pick" : "Their pick", bg: r.pickedBy === "you" ? "#f59e0b" : "#404040" }
+      : { text: r.tags.map((x) => x.text).join(" · "), bg: r.tags.every((x) => x.good) ? "#34d399" : "#f87171" };
+    // On the card's top edge, clear of the row above.
+    h += slide(t, tl, cchip(g.text, CARD_Y - 22, 28, g.bg, g.bg === "#404040" ? "#fafafa" : "#0a0a0a"), 0, -12);
   }
   h += draftLog(t, n + 1, tb);
   if (r.trait)
@@ -364,7 +377,12 @@ function drawRound(t, i, n, tc, tl, quick, tbids = null) {
             ? "You drop out"
             : "They drop out"
           : lab;
-    h += stamp(t, tb, word, col, W / 2, TXT_Y + 34, word.length > 6 ? 64 : 84, r.kind === "lost" ? 3 : -3);
+    // A stolen player: the steal takes the stamp's place when he's taken.
+    if (!(r.stolenBy && t >= tl))
+      h += r.pair
+        ? // A pair fills the space between the rows: the stamp goes beside the two cards, on the right.
+          stamp(t, tb, word, col, 950, (THEM_Y + 140 + YOU_Y - 16) / 2, word.length > 6 ? 50 : 72, 8)
+        : stamp(t, tb, word, col, W / 2, TXT_Y + 34, word.length > 6 ? 64 : 84, r.kind === "lost" ? 3 : -3);
     if (show === "second" && r.pays !== undefined && r.kind !== "tie")
       h += pop(
         t,
@@ -381,11 +399,12 @@ function drawRound(t, i, n, tc, tl, quick, tbids = null) {
       r.stolenBy === "you" ? "You steal him" : "Stolen",
       r.stolenBy === "you" ? "#34d399" : "#f87171",
       W / 2,
-      CARD_Y + 60,
-      80,
-      -5,
+      TXT_Y + 34,
+      64,
+      r.stolenBy === "you" ? -3 : 3,
     );
-  if (st.last) h += stamp(t, tl, "Rosters full", "#fbbf24", W / 2, CARD_Y + 135, 90, -5);
+  // No "Rosters full" stamp here: it can only sit on the card, the bids or the court's players, and the next scene
+  // says "Rosters set." anyway.
   return h;
 }
 {

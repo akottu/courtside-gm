@@ -1,0 +1,84 @@
+{
+  "dropChips": ["All-Star"],
+  "maxChips": 2,
+  "careerLine": false,
+  "players": [
+    {
+      "name": "Nikola Jokic",
+      "team": "Nuggets",
+      "year": 2023,
+      "rating": 99,
+      "pos": ["C"]
+    },
+    {
+      "name": "Kevin Durant",
+      "team": "Warriors",
+      "year": 2018,
+      "rating": 95,
+      "pos": ["SF", "PF"]
+    },
+    {
+      "name": "Luka Doncic",
+      "team": "Mavericks",
+      "year": 2024,
+      "rating": 95,
+      "pos": ["PG", "SG"]
+    },
+    {
+      "name": "Jayson Tatum",
+      "team": "Celtics",
+      "year": 2022,
+      "rating": 92,
+      "pos": ["SF", "PF"]
+    },
+    {
+      "name": "Blake Griffin",
+      "team": "Clippers",
+      "year": 2015,
+      "rating": 91,
+      "pos": ["PF"]
+    },
+    {
+      "name": "Devin Booker",
+      "team": "Suns",
+      "year": 2022,
+      "rating": 90,
+      "pos": ["SG", "SF"]
+    },
+    {
+      "name": "Klay Thompson",
+      "team": "Warriors",
+      "year": 2015,
+      "rating": 90,
+      "pos": ["SG", "SF"]
+    },
+    {
+      "name": "Tyrese Haliburton",
+      "team": "Pacers",
+      "year": 2024,
+      "rating": 90,
+      "pos": ["PG", "SG"]
+    },
+    {
+      "name": "Zion Williamson",
+      "team": "Pelicans",
+      "year": 2021,
+      "rating": 89,
+      "pos": ["PF"]
+    },
+    {
+      "name": "Jrue Holiday",
+      "team": "Bucks",
+      "year": 2018,
+      "rating": 89,
+      "pos": ["SG", "SF", "PG"]
+    },
+    {
+      "name": "Dejounte Murray",
+      "team": "Hawks",
+      "year": 2022,
+      "rating": 89,
+      "pos": ["PG", "SG"]
+    }
+  ]
+}

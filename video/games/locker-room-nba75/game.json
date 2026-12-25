@@ -1,0 +1,420 @@
+{
+  "score": 10.6,
+  "trailed": true,
+  "seed": "trailer-locker-room-nba-75-135",
+  "mode": "locker-room",
+  "pool": "nba-75",
+  "rounds": [
+    {
+      "name": "Kevin Durant",
+      "rating": 95,
+      "pos": ["SF", "PF"],
+      "team": "Thunder",
+      "season": 2014,
+      "userBid": 7,
+      "cpuBid": 4,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "user",
+      "tie": false,
+      "paid": 7,
+      "before": {
+        "you": 25,
+        "them": 25
+      },
+      "adds": {
+        "you": [],
+        "them": []
+      }
+    },
+    {
+      "name": "David Robinson",
+      "rating": 95,
+      "pos": ["C"],
+      "team": "Spurs",
+      "season": 1995,
+      "userBid": 5,
+      "cpuBid": 8,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "cpu",
+      "tie": false,
+      "paid": 8,
+      "before": {
+        "you": 18,
+        "them": 25
+      },
+      "adds": {
+        "you": [],
+        "them": []
+      }
+    },
+    {
+      "name": "Kevin McHale",
+      "rating": 90,
+      "pos": ["PF", "C"],
+      "team": "Celtics",
+      "season": 1988,
+      "userBid": 5,
+      "cpuBid": 5,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": null,
+      "tie": true,
+      "paid": 0,
+      "before": {
+        "you": 18,
+        "them": 17
+      },
+      "adds": {
+        "you": [],
+        "them": []
+      }
+    },
+    {
+      "name": "Dwyane Wade",
+      "rating": 96,
+      "pos": ["SG", "PG"],
+      "team": "Heat",
+      "season": 2006,
+      "userBid": 9,
+      "cpuBid": 12,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "cpu",
+      "tie": false,
+      "paid": 12,
+      "before": {
+        "you": 18,
+        "them": 17
+      },
+      "adds": {
+        "you": [
+          {
+            "label": "Clutch: Dwyane Wade, Finals MVP",
+            "power": 0.5
+          }
+        ],
+        "them": [
+          {
+            "label": "Clutch: Dwyane Wade, Finals MVP",
+            "power": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "name": "Dirk Nowitzki",
+      "rating": 95,
+      "pos": ["PF", "C"],
+      "team": "Mavericks",
+      "season": 2011,
+      "userBid": 8,
+      "cpuBid": 2,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "user",
+      "tie": false,
+      "paid": 8,
+      "before": {
+        "you": 18,
+        "them": 5
+      },
+      "adds": {
+        "you": [
+          {
+            "label": "Clutch: Dirk Nowitzki, Finals MVP",
+            "power": 0.5
+          }
+        ],
+        "them": []
+      }
+    },
+    {
+      "name": "Nate Archibald",
+      "rating": 91,
+      "pos": ["PG"],
+      "team": "Kings",
+      "season": 1973,
+      "userBid": 3,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": true,
+      "winner": "user",
+      "tie": false,
+      "paid": 3,
+      "before": {
+        "you": 10,
+        "them": 5
+      },
+      "adds": {
+        "you": [],
+        "them": []
+      }
+    },
+    {
+      "name": "Bill Walton",
+      "rating": 95,
+      "pos": ["C"],
+      "team": "Trail Blazers",
+      "season": 1977,
+      "userBid": 4,
+      "cpuBid": 2,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "user",
+      "tie": false,
+      "paid": 4,
+      "before": {
+        "you": 7,
+        "them": 5
+      },
+      "adds": {
+        "you": [],
+        "them": []
+      }
+    },
+    {
+      "name": "Michael Jordan",
+      "rating": 99,
+      "pos": ["SG"],
+      "team": "Bulls",
+      "season": 1991,
+      "userBid": 3,
+      "cpuBid": 2,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "user",
+      "tie": false,
+      "paid": 3,
+      "before": {
+        "you": 3,
+        "them": 5
+      },
+      "adds": {
+        "you": [
+          {
+            "label": "True five: everyone at his own position",
+            "power": 0.8
+          },
+          {
+            "label": "Ring culture: 3 champions",
+            "power": 0.8
+          },
+          {
+            "label": "Too many cooks: 4 players rated 95+",
+            "power": -1
+          }
+        ],
+        "them": []
+      }
+    }
+  ],
+  "s": {
+    "games": [
+      {
+        "game": 1,
+        "userScore": 149,
+        "cpuScore": 139,
+        "userWin": true,
+        "userHomeCourt": true
+      },
+      {
+        "game": 2,
+        "userScore": 137,
+        "cpuScore": 139,
+        "userWin": false,
+        "userHomeCourt": true
+      },
+      {
+        "game": 3,
+        "userScore": 140,
+        "cpuScore": 145,
+        "userWin": false,
+        "userHomeCourt": false
+      },
+      {
+        "game": 4,
+        "userScore": 128,
+        "cpuScore": 144,
+        "userWin": false,
+        "userHomeCourt": false
+      },
+      {
+        "game": 5,
+        "userScore": 146,
+        "cpuScore": 142,
+        "userWin": true,
+        "userHomeCourt": true
+      },
+      {
+        "game": 6,
+        "userScore": 135,
+        "cpuScore": 130,
+        "userWin": true,
+        "userHomeCourt": false
+      },
+      {
+        "game": 7,
+        "userScore": 145,
+        "cpuScore": 137,
+        "userWin": true,
+        "userHomeCourt": true
+      }
+    ],
+    "userWins": 4,
+    "cpuWins": 3,
+    "winner": "user"
+  },
+  "us": 96.9,
+  "cs": 94.7,
+  "left": {
+    "user": 0,
+    "cpu": 5
+  },
+  "user": {
+    "PG": {
+      "name": "Nate Archibald",
+      "rating": 91,
+      "pos": ["PG"],
+      "team": "Kings",
+      "season": 1973,
+      "paid": 3,
+      "auto": false
+    },
+    "SG": {
+      "name": "Michael Jordan",
+      "rating": 99,
+      "pos": ["SG"],
+      "team": "Bulls",
+      "season": 1991,
+      "paid": 3,
+      "auto": false
+    },
+    "SF": {
+      "name": "Kevin Durant",
+      "rating": 95,
+      "pos": ["SF", "PF"],
+      "team": "Thunder",
+      "season": 2014,
+      "paid": 7,
+      "auto": false
+    },
+    "PF": {
+      "name": "Dirk Nowitzki",
+      "rating": 95,
+      "pos": ["PF", "C"],
+      "team": "Mavericks",
+      "season": 2011,
+      "paid": 8,
+      "auto": false
+    },
+    "C": {
+      "name": "Bill Walton",
+      "rating": 95,
+      "pos": ["C"],
+      "team": "Trail Blazers",
+      "season": 1977,
+      "paid": 4,
+      "auto": false
+    }
+  },
+  "cpu": {
+    "PG": {
+      "name": "Walt Frazier",
+      "rating": 93,
+      "pos": ["PG"],
+      "team": "Knicks",
+      "season": 1970,
+      "paid": 0,
+      "auto": true
+    },
+    "SG": {
+      "name": "Dwyane Wade",
+      "rating": 96,
+      "pos": ["SG", "PG"],
+      "team": "Heat",
+      "season": 2006,
+      "paid": 12,
+      "auto": false
+    },
+    "SF": {
+      "name": "Charles Barkley",
+      "rating": 93,
+      "pos": ["SF", "PF", "C"],
+      "team": "76ers",
+      "season": 1991,
+      "paid": 0,
+      "auto": true
+    },
+    "PF": {
+      "name": "Kevin McHale",
+      "rating": 90,
+      "pos": ["PF", "C"],
+      "team": "Celtics",
+      "season": 1988,
+      "paid": 0,
+      "auto": true
+    },
+    "C": {
+      "name": "David Robinson",
+      "rating": 95,
+      "pos": ["C"],
+      "team": "Spurs",
+      "season": 1995,
+      "paid": 8,
+      "auto": false
+    }
+  },
+  "cut": {},
+  "adjust": {
+    "user": 1.9,
+    "cpu": 1.3
+  },
+  "bonuses": {
+    "user": [
+      {
+        "label": "True five: everyone at his own position",
+        "power": 0.8,
+        "players": ["Nate Archibald", "Michael Jordan", "Kevin Durant", "Dirk Nowitzki", "Bill Walton"]
+      },
+      {
+        "label": "Ring culture: 3 champions",
+        "power": 0.8,
+        "players": ["Michael Jordan", "Dirk Nowitzki", "Bill Walton"]
+      },
+      {
+        "label": "Clutch: Michael Jordan, Finals MVP",
+        "power": 0.5,
+        "players": ["Michael Jordan"]
+      },
+      {
+        "label": "Bargain: Nate Archibald for $3",
+        "power": 0.4,
+        "players": ["Nate Archibald"]
+      },
+      {
+        "label": "Bargain: Michael Jordan for $3",
+        "power": 0.4,
+        "players": ["Michael Jordan"]
+      },
+      {
+        "label": "Too many cooks: 4 players rated 95+",
+        "power": -1,
+        "players": ["Michael Jordan", "Kevin Durant", "Dirk Nowitzki", "Bill Walton"]
+      }
+    ],
+    "cpu": [
+      {
+        "label": "True five: everyone at his own position",
+        "power": 0.8,
+        "players": ["Walt Frazier", "Dwyane Wade", "Charles Barkley", "Kevin McHale", "David Robinson"]
+      },
+      {
+        "label": "Clutch: Dwyane Wade, Finals MVP",
+        "power": 0.5,
+        "players": ["Dwyane Wade"]
+      }
+    ]
+  }
+}

@@ -1,0 +1,343 @@
+{
+  "score": 11.1,
+  "trailed": true,
+  "seed": "trailer-steal-nba-75-78",
+  "mode": "steal",
+  "pool": "nba-75",
+  "rounds": [
+    {
+      "name": "Patrick Ewing",
+      "rating": 91,
+      "pos": ["C"],
+      "team": "Knicks",
+      "season": 1992,
+      "userBid": 4,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": true,
+      "winner": "user",
+      "tie": false,
+      "paid": 4,
+      "before": {
+        "you": 25,
+        "them": 25
+      }
+    },
+    {
+      "name": "LeBron James",
+      "rating": 99,
+      "pos": ["PF", "SF"],
+      "team": "Heat",
+      "season": 2013,
+      "userBid": 12,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": true,
+      "winner": "user",
+      "tie": false,
+      "paid": 12,
+      "before": {
+        "you": 21,
+        "them": 25
+      },
+      "stolenBy": "them"
+    },
+    {
+      "name": "Bob Cousy",
+      "rating": 87,
+      "pos": ["PG"],
+      "team": "Celtics",
+      "season": 1962,
+      "userBid": 1,
+      "cpuBid": 1,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": null,
+      "tie": true,
+      "paid": 0,
+      "before": {
+        "you": 9,
+        "them": 25
+      }
+    },
+    {
+      "name": "Paul Pierce",
+      "rating": 93,
+      "pos": ["SF", "SG"],
+      "team": "Celtics",
+      "season": 2008,
+      "userBid": 2,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": true,
+      "winner": "user",
+      "tie": false,
+      "paid": 2,
+      "before": {
+        "you": 9,
+        "them": 25
+      }
+    },
+    {
+      "name": "Magic Johnson",
+      "rating": 96,
+      "pos": ["SG", "PG", "SF"],
+      "team": "Lakers",
+      "season": 1982,
+      "userBid": 3,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": true,
+      "winner": "user",
+      "tie": false,
+      "paid": 3,
+      "before": {
+        "you": 7,
+        "them": 25
+      },
+      "stolenBy": "them"
+    },
+    {
+      "name": "Kevin Garnett",
+      "rating": 96,
+      "pos": ["PF", "C"],
+      "team": "Timberwolves",
+      "season": 2004,
+      "userBid": 3,
+      "cpuBid": 4,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "cpu",
+      "tie": false,
+      "paid": 4,
+      "before": {
+        "you": 4,
+        "them": 25
+      },
+      "stolenBy": "you"
+    },
+    {
+      "name": "Dolph Schayes",
+      "rating": 89,
+      "pos": ["PF", "C"],
+      "team": "Nationals",
+      "season": 1958,
+      "userBid": 1,
+      "cpuBid": 4,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "cpu",
+      "tie": false,
+      "paid": 4,
+      "before": {
+        "you": 4,
+        "them": 21
+      }
+    },
+    {
+      "name": "Sam Jones",
+      "rating": 92,
+      "pos": ["SG"],
+      "team": "Celtics",
+      "season": 1966,
+      "userBid": 1,
+      "cpuBid": 3,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "cpu",
+      "tie": false,
+      "paid": 3,
+      "before": {
+        "you": 4,
+        "them": 17
+      }
+    },
+    {
+      "name": "Kobe Bryant",
+      "rating": 99,
+      "pos": ["SG"],
+      "team": "Lakers",
+      "season": 2009,
+      "userBid": 4,
+      "cpuBid": 5,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "cpu",
+      "tie": false,
+      "paid": 5,
+      "before": {
+        "you": 4,
+        "them": 14
+      },
+      "stolenBy": "you"
+    },
+    {
+      "name": "Paul Arizin",
+      "rating": 88,
+      "pos": ["SF", "SG"],
+      "team": "Warriors",
+      "season": 1956,
+      "userBid": 4,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": true,
+      "winner": "user",
+      "tie": false,
+      "paid": 4,
+      "before": {
+        "you": 4,
+        "them": 9
+      }
+    }
+  ],
+  "s": {
+    "games": [
+      {
+        "game": 1,
+        "userScore": 136,
+        "cpuScore": 137,
+        "userWin": false,
+        "userHomeCourt": true
+      },
+      {
+        "game": 2,
+        "userScore": 136,
+        "cpuScore": 124,
+        "userWin": true,
+        "userHomeCourt": true
+      },
+      {
+        "game": 3,
+        "userScore": 134,
+        "cpuScore": 133,
+        "userWin": true,
+        "userHomeCourt": false
+      },
+      {
+        "game": 4,
+        "userScore": 134,
+        "cpuScore": 132,
+        "userWin": true,
+        "userHomeCourt": false
+      },
+      {
+        "game": 5,
+        "userScore": 135,
+        "cpuScore": 146,
+        "userWin": false,
+        "userHomeCourt": true
+      },
+      {
+        "game": 6,
+        "userScore": 136,
+        "cpuScore": 135,
+        "userWin": true,
+        "userHomeCourt": false
+      }
+    ],
+    "userWins": 4,
+    "cpuWins": 2,
+    "winner": "user"
+  },
+  "us": 93,
+  "cs": 93.39999999999999,
+  "left": {
+    "user": 0,
+    "cpu": 9
+  },
+  "user": {
+    "PG": {
+      "name": "Kobe Bryant",
+      "rating": 99,
+      "pos": ["SG"],
+      "team": "Lakers",
+      "season": 2009,
+      "paid": 0,
+      "auto": false
+    },
+    "SG": {
+      "name": "Paul Pierce",
+      "rating": 93,
+      "pos": ["SF", "SG"],
+      "team": "Celtics",
+      "season": 2008,
+      "paid": 2,
+      "auto": false
+    },
+    "SF": {
+      "name": "Paul Arizin",
+      "rating": 88,
+      "pos": ["SF", "SG"],
+      "team": "Warriors",
+      "season": 1956,
+      "paid": 4,
+      "auto": false
+    },
+    "PF": {
+      "name": "Kevin Garnett",
+      "rating": 96,
+      "pos": ["PF", "C"],
+      "team": "Timberwolves",
+      "season": 2004,
+      "paid": 0,
+      "auto": false
+    },
+    "C": {
+      "name": "Patrick Ewing",
+      "rating": 91,
+      "pos": ["C"],
+      "team": "Knicks",
+      "season": 1992,
+      "paid": 4,
+      "auto": false
+    }
+  },
+  "cpu": {
+    "PG": {
+      "name": "Bob Cousy",
+      "rating": 87,
+      "pos": ["PG"],
+      "team": "Celtics",
+      "season": 1962,
+      "paid": 0,
+      "auto": true
+    },
+    "SG": {
+      "name": "Sam Jones",
+      "rating": 92,
+      "pos": ["SG"],
+      "team": "Celtics",
+      "season": 1966,
+      "paid": 3,
+      "auto": false
+    },
+    "SF": {
+      "name": "Magic Johnson",
+      "rating": 96,
+      "pos": ["SG", "PG", "SF"],
+      "team": "Lakers",
+      "season": 1982,
+      "paid": 0,
+      "auto": false
+    },
+    "PF": {
+      "name": "LeBron James",
+      "rating": 99,
+      "pos": ["PF", "SF"],
+      "team": "Heat",
+      "season": 2013,
+      "paid": 0,
+      "auto": false
+    },
+    "C": {
+      "name": "Dolph Schayes",
+      "rating": 89,
+      "pos": ["PF", "C"],
+      "team": "Nationals",
+      "season": 1958,
+      "paid": 4,
+      "auto": false
+    }
+  },
+  "cut": {}
+}

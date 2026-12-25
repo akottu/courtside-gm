@@ -1,0 +1,274 @@
+{
+  "score": 11.1,
+  "trailed": true,
+  "seed": "trailer-downhill-finals-mvps-39",
+  "mode": "downhill",
+  "pool": "finals-mvps",
+  "rounds": [
+    {
+      "name": "Shai Gilgeous-Alexander",
+      "rating": 99,
+      "pos": ["PG", "SG"],
+      "team": "Thunder",
+      "season": 2025,
+      "userBid": 7,
+      "cpuBid": 13,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "cpu",
+      "tie": false,
+      "paid": 13,
+      "before": {
+        "you": 25,
+        "them": 25
+      }
+    },
+    {
+      "name": "Tim Duncan",
+      "rating": 96,
+      "pos": ["PF", "C"],
+      "team": "Spurs",
+      "season": 2005,
+      "userBid": 6,
+      "cpuBid": 1,
+      "userPassed": false,
+      "cpuPassed": false,
+      "winner": "user",
+      "tie": false,
+      "paid": 6,
+      "before": {
+        "you": 25,
+        "them": 12
+      }
+    },
+    {
+      "name": "Stephen Curry",
+      "rating": 94,
+      "pos": ["PG"],
+      "team": "Warriors",
+      "season": 2022,
+      "userBid": 5,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": true,
+      "winner": "user",
+      "tie": false,
+      "paid": 5,
+      "before": {
+        "you": 19,
+        "them": 12
+      }
+    },
+    {
+      "name": "Hakeem Olajuwon",
+      "rating": 99,
+      "pos": ["C"],
+      "team": "Rockets",
+      "season": 1994,
+      "userBid": 4,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": true,
+      "winner": "user",
+      "tie": false,
+      "paid": 4,
+      "before": {
+        "you": 14,
+        "them": 12
+      }
+    },
+    {
+      "name": "Michael Jordan",
+      "rating": 99,
+      "pos": ["SG"],
+      "team": "Bulls",
+      "season": 1992,
+      "userBid": 3,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": true,
+      "winner": "user",
+      "tie": false,
+      "paid": 3,
+      "before": {
+        "you": 10,
+        "them": 12
+      }
+    },
+    {
+      "name": "Magic Johnson",
+      "rating": 94,
+      "pos": ["SG", "PG", "SF"],
+      "team": "Lakers",
+      "season": 1980,
+      "userBid": 2,
+      "cpuBid": 0,
+      "userPassed": false,
+      "cpuPassed": true,
+      "winner": "user",
+      "tie": false,
+      "paid": 2,
+      "before": {
+        "you": 7,
+        "them": 12
+      }
+    }
+  ],
+  "s": {
+    "games": [
+      {
+        "game": 1,
+        "userScore": 141,
+        "cpuScore": 148,
+        "userWin": false,
+        "userHomeCourt": true
+      },
+      {
+        "game": 2,
+        "userScore": 139,
+        "cpuScore": 134,
+        "userWin": true,
+        "userHomeCourt": true
+      },
+      {
+        "game": 3,
+        "userScore": 135,
+        "cpuScore": 134,
+        "userWin": true,
+        "userHomeCourt": false
+      },
+      {
+        "game": 4,
+        "userScore": 136,
+        "cpuScore": 135,
+        "userWin": true,
+        "userHomeCourt": false
+      },
+      {
+        "game": 5,
+        "userScore": 135,
+        "cpuScore": 136,
+        "userWin": false,
+        "userHomeCourt": true
+      },
+      {
+        "game": 6,
+        "userScore": 135,
+        "cpuScore": 141,
+        "userWin": false,
+        "userHomeCourt": false
+      },
+      {
+        "game": 7,
+        "userScore": 145,
+        "cpuScore": 137,
+        "userWin": true,
+        "userHomeCourt": true
+      }
+    ],
+    "userWins": 4,
+    "cpuWins": 3,
+    "winner": "user"
+  },
+  "us": 96.4,
+  "cs": 96,
+  "left": {
+    "user": 5,
+    "cpu": 12
+  },
+  "user": {
+    "PG": {
+      "name": "Stephen Curry",
+      "rating": 94,
+      "pos": ["PG"],
+      "team": "Warriors",
+      "season": 2022,
+      "paid": 5,
+      "auto": false
+    },
+    "SG": {
+      "name": "Michael Jordan",
+      "rating": 99,
+      "pos": ["SG"],
+      "team": "Bulls",
+      "season": 1992,
+      "paid": 3,
+      "auto": false
+    },
+    "SF": {
+      "name": "Magic Johnson",
+      "rating": 94,
+      "pos": ["SG", "PG", "SF"],
+      "team": "Lakers",
+      "season": 1980,
+      "paid": 2,
+      "auto": false
+    },
+    "PF": {
+      "name": "Tim Duncan",
+      "rating": 96,
+      "pos": ["PF", "C"],
+      "team": "Spurs",
+      "season": 2005,
+      "paid": 6,
+      "auto": false
+    },
+    "C": {
+      "name": "Hakeem Olajuwon",
+      "rating": 99,
+      "pos": ["C"],
+      "team": "Rockets",
+      "season": 1994,
+      "paid": 4,
+      "auto": false
+    }
+  },
+  "cpu": {
+    "PG": {
+      "name": "LeBron James",
+      "rating": 99,
+      "pos": ["SF", "PF", "PG"],
+      "team": "Cavaliers",
+      "season": 2016,
+      "paid": 0,
+      "auto": true
+    },
+    "SG": {
+      "name": "Shai Gilgeous-Alexander",
+      "rating": 99,
+      "pos": ["PG", "SG"],
+      "team": "Thunder",
+      "season": 2025,
+      "paid": 13,
+      "auto": false
+    },
+    "SF": {
+      "name": "Rick Barry",
+      "rating": 96,
+      "pos": ["SF"],
+      "team": "Warriors",
+      "season": 1975,
+      "paid": 0,
+      "auto": true
+    },
+    "PF": {
+      "name": "Wes Unseld",
+      "rating": 87,
+      "pos": ["C", "PF"],
+      "team": "Bullets",
+      "season": 1978,
+      "paid": 0,
+      "auto": true
+    },
+    "C": {
+      "name": "Giannis Antetokounmpo",
+      "rating": 99,
+      "pos": ["PF", "SF", "C"],
+      "team": "Bucks",
+      "season": 2021,
+      "paid": 0,
+      "auto": true
+    }
+  },
+  "cut": {}
+}
