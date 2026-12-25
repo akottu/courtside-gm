@@ -11,4 +11,6 @@ import type { Trailer } from "@/domain/site/trailers";
  *   shortId: "abcdEFGhijk", shortPostedAt: "2026-12-26T12:00:00-05:00",
  * },
  */
-export const TRAILERS: readonly Trailer[] = [];
+export const TRAILERS: readonly Trailer[] = [
+  { mode: "Standard", youtubeId: "9ot1fGKmsU0", postedAt: "2026-12-25T15:00:00-05:00", href: "/play/cpu" },
+];
