@@ -23,6 +23,8 @@ import {
   poolPuzzleId,
   puzzlePlayers,
   puzzleStartRating,
+  offeredPuzzleNumber,
+  POOL_PUZZLE_FIRST,
   PUZZLES_PER_POOL,
   type PuzzleRef,
 } from "@/domain/modes/perfectPuzzles";
@@ -62,7 +64,7 @@ async function hasRow(id: string): Promise<boolean> {
 const POOL_PUZZLES = withSeed("api-perfect-team-next", () =>
   Array.from({ length: 2_000 }, () => ({
     pool: Math.floor(random("pool") * POOLS.length),
-    n: 1 + Math.floor(random("n") * PUZZLES_PER_POOL),
+    n: offeredPuzzleNumber(random("n")),
   })),
 );
 let nextPuzzle = 0;
@@ -97,9 +99,9 @@ async function onlyDrawing<T>(a: Fresh, b: Fresh, fn: () => Promise<T>): Promise
   const mid = (i: number, count: number) => (i + 0.5) / count;
   const cycle = [
     mid(a.pool, POOLS.length),
-    mid(a.n - 1, PUZZLES_PER_POOL),
+    mid(a.n - POOL_PUZZLE_FIRST, PUZZLES_PER_POOL),
     mid(b.pool, POOLS.length),
-    mid(b.n - 1, PUZZLES_PER_POOL),
+    mid(b.n - POOL_PUZZLE_FIRST, PUZZLES_PER_POOL),
   ];
   const real = Math.random;
   let calls = 0;

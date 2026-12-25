@@ -74,11 +74,7 @@ export function useBeatTheNumber(practiceId: string | null) {
     if (daily) {
       writeCached(`beat:${id}`, picked);
       recordDay(
-        r.toPar === null
-          ? "Lost the series"
-          : r.toPar === 0
-            ? "Even par"
-            : `${r.toPar > 0 ? "+" : ""}${r.toPar} to par`,
+        r.toPar === null ? "Lost the series" : r.toPar === 0 ? "Par" : `${r.toPar > 0 ? "+" : ""}${r.toPar} to par`,
       );
     }
     if (!user) return;

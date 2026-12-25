@@ -25,11 +25,11 @@ test("the dearest five cost more than par", () => {
 });
 
 test("golf-style text and the share line", () => {
-  assert.equal(toParText(0), "E");
+  assert.equal(toParText(0), "Par");
   assert.equal(toParText(3), "+3");
   assert.equal(toParText(-2), "−2");
   const line = beatShare(P, playBeat(P, parIds)!);
-  assert.match(line, /^Courtside GM · Power Golf · 2026-12-03\n⛳ \$\d+ \(E\) · won 4-\d$/);
+  assert.match(line, /^Courtside GM · Power Golf · 2026-12-03\n⛳ \$\d+ \(Par\) · won 4-\d$/);
 });
 
 // ── Sad ──────────────────────────────────────────────────────────────

@@ -12,7 +12,8 @@
  */
 import { CPU_TIER_IDS, type CpuTier } from "@/domain/cpu/cpu";
 import { gauss, skillAt } from "@/domain/cpu/cpuBrain";
-import { drawPool } from "@/domain/players/pools";
+import { onePerPlayer, shuffle } from "@/domain/players/categories";
+import { drawPool, getPool } from "@/domain/players/pools";
 import { CPU_START_RATINGS, expectedScore } from "@/domain/pvp/rating";
 import { withSeed } from "@/domain/rng";
 import {
@@ -25,8 +26,21 @@ import {
   type PricedPlayer,
 } from "./perfectTeam";
 
-/** How many rated draws each pool has. */
+/** How many rated draws each pool has, on each board. */
 export const PUZZLES_PER_POOL = 200;
+/** A puzzle's board: the players to choose from. */
+export const PERFECT_BOARD = 15;
+/** The board before PERFECT_BOARD: a regular draft pool (10). Puzzles drawn on it keep it, so their ratings fit. */
+export const OLD_BOARD = 10;
+/**
+ * Pool puzzles numbered from here (201 to 400) are drawn on the PERFECT_BOARD board and are the ones offered now;
+ * 1 to 200 keep the old one, so the attempts and ratings they've earned stay true.
+ */
+export const POOL_PUZZLE_FIRST = PUZZLES_PER_POOL + 1;
+/** Daily puzzles from this Eastern day on get the PERFECT_BOARD board; earlier days keep theirs. */
+export const PERFECT_BOARD_FROM = "2026-12-26";
+/** The number a pool puzzle on the current board takes, for a random `r` in [0, 1). */
+export const offeredPuzzleNumber = (r: number) => POOL_PUZZLE_FIRST + Math.floor(r * PUZZLES_PER_POOL);
 /** Within this many points of perfect is a draw. */
 export const PUZZLE_DRAW_MARGIN = 1;
 /** How far one result moves a puzzle's rating (everyone plays it, so each result says little). */
@@ -45,6 +59,8 @@ export interface PuzzleRef {
   /** The seed its players and prices are drawn from. */
   seed: string;
   daily: boolean;
+  /** How many players it deals: PERFECT_BOARD, or OLD_BOARD for puzzles drawn before it. */
+  board: number;
 }
 
 /** A number from a string, the same everywhere: picks today's pool. */
@@ -76,11 +92,20 @@ export function parsePuzzleId(id: string, pools: string[], today: string): Puzzl
   if (!head || !tail || extra !== undefined || pools.length === 0) return null;
   if (head === "d") {
     if (!isCalendarDate(tail) || tail > today) return null;
-    return { id, category: pools[hash(`perfect-${tail}`) % pools.length], seed: `perfect-team-${tail}`, daily: true };
+    const board = tail >= PERFECT_BOARD_FROM ? PERFECT_BOARD : OLD_BOARD;
+    return {
+      id,
+      category: pools[hash(`perfect-${tail}`) % pools.length],
+      seed: `perfect-team-${tail}`,
+      daily: true,
+      board,
+    };
   }
   const n = Number(tail);
-  if (!pools.includes(head) || !Number.isInteger(n) || n < 1 || n > PUZZLES_PER_POOL || String(n) !== tail) return null;
-  return { id, category: head, seed: `perfect-team-${head}-${n}`, daily: false };
+  if (!pools.includes(head) || !Number.isInteger(n) || n < 1 || n > 2 * PUZZLES_PER_POOL || String(n) !== tail)
+    return null;
+  const board = n >= POOL_PUZZLE_FIRST ? PERFECT_BOARD : OLD_BOARD;
+  return { id, category: head, seed: `perfect-team-${head}-${n}`, daily: false, board };
 }
 
 /** How many draws a puzzle gets to find players with a five that fits the budget (one almost always does). */
@@ -96,11 +121,29 @@ const someFiveFits = (priced: PricedPlayer[]) =>
  * be solved, so the puzzle draws again under the same seed until one fits.
  */
 export function puzzlePlayers(ref: PuzzleRef): PricedPlayer[] {
+  const draw = () => (ref.board === OLD_BOARD ? drawPool(ref.category) : drawBoard(ref.category, ref.board));
   return withSeed(ref.seed, () => {
-    let priced = pricePool(drawPool(ref.category));
-    for (let i = 1; i < PUZZLE_DRAWS && !someFiveFits(priced); i++) priced = pricePool(drawPool(ref.category));
+    let priced = pricePool(draw());
+    for (let i = 1; i < PUZZLE_DRAWS && !someFiveFits(priced); i++) priced = pricePool(draw());
     return priced;
   });
+}
+
+const POSITIONS = ["PG", "SG", "SF", "PF", "C"] as const;
+/**
+ * A board of `size` players from the pool, one version of each: the same number at each first position (three
+ * each for 15), topped up from the rest when a position runs short, in a shuffled order.
+ */
+function drawBoard(category: string, size: number): ReturnType<typeof drawPool> {
+  const pool = onePerPlayer(getPool(category));
+  const per = Math.floor(size / POSITIONS.length);
+  const byPosition = POSITIONS.map((pos) => shuffle(pool.filter((p) => p.positions[0] === pos)));
+  const board = byPosition.flatMap((players) => players.splice(0, per));
+  for (const p of shuffle(byPosition.flat())) {
+    if (board.length >= size) break;
+    board.push(p);
+  }
+  return shuffle(board);
 }
 
 /** Win, draw or loss for a power against the best one. */

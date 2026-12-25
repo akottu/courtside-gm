@@ -212,8 +212,8 @@ export function playBeat(puzzle: BeatPuzzle, ids: number[]): BeatResult | null {
   return { won, cost, toPar: won ? cost - puzzle.par : null, series };
 }
 
-/** "E", "+3", "−2" (golf style). */
-export const toParText = (n: number) => (n === 0 ? "E" : n > 0 ? `+${n}` : `−${-n}`);
+/** "Par" (spent exactly par), "+3" (over), "−2" (under), golf style. Not golf's "E": it read as a grade. */
+export const toParText = (n: number) => (n === 0 ? "Par" : n > 0 ? `+${n}` : `−${-n}`);
 
 /** A share line: the day, the score against par, and the series. */
 export function beatShare(puzzle: BeatPuzzle, result: BeatResult): string {

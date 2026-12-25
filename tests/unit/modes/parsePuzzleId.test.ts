@@ -4,7 +4,17 @@
 // numbered draws (all-stars~7); anything else, and days still to come, refused.
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { PUZZLES_PER_POOL, dailyPuzzleId, parsePuzzleId, poolPuzzleId } from "@/domain/modes/perfectPuzzles";
+import {
+  dailyPuzzleId,
+  OLD_BOARD,
+  offeredPuzzleNumber,
+  parsePuzzleId,
+  PERFECT_BOARD,
+  PERFECT_BOARD_FROM,
+  POOL_PUZZLE_FIRST,
+  poolPuzzleId,
+  PUZZLES_PER_POOL,
+} from "@/domain/modes/perfectPuzzles";
 import { POOLS, TODAY } from "../../helpers/perfectPuzzles";
 
 // ── Happy ────────────────────────────────────────────────────────────
@@ -15,7 +25,26 @@ test("a pool puzzle is that pool's numbered draw, seeded as the old ?category=&n
     category: "all-stars",
     seed: "perfect-team-all-stars-7",
     daily: false,
+    board: OLD_BOARD,
   });
+});
+
+test("pool puzzles numbered past the first set deal the bigger board; the first set keeps the board they had", () => {
+  assert.equal(parsePuzzleId(`all-stars~${PUZZLES_PER_POOL}`, POOLS, TODAY)!.board, OLD_BOARD);
+  assert.equal(parsePuzzleId(`all-stars~${POOL_PUZZLE_FIRST}`, POOLS, TODAY)!.board, PERFECT_BOARD);
+  assert.equal(parsePuzzleId(`all-stars~${2 * PUZZLES_PER_POOL}`, POOLS, TODAY)!.board, PERFECT_BOARD);
+});
+
+test("the next puzzle offered is always on the bigger board, across every number", () => {
+  assert.equal(offeredPuzzleNumber(0), POOL_PUZZLE_FIRST);
+  assert.equal(offeredPuzzleNumber(0.999999), 2 * PUZZLES_PER_POOL);
+});
+
+test("a day's puzzle deals the bigger board from its first day on; the days before keep theirs", () => {
+  const day = PERFECT_BOARD_FROM;
+  const before = new Date(Date.parse(`${day}T12:00:00Z`) - 86_400_000).toISOString().slice(0, 10);
+  assert.equal(parsePuzzleId(dailyPuzzleId(day), POOLS, day)!.board, PERFECT_BOARD);
+  assert.equal(parsePuzzleId(dailyPuzzleId(before), POOLS, day)!.board, OLD_BOARD);
 });
 
 test("the first and last draws of a pool are puzzles", () => {
@@ -51,7 +80,7 @@ test("a pool that isn't in the puzzle list is refused, and with no pools there a
 });
 
 test("a draw number past the pool's puzzles is refused", () => {
-  assert.equal(parsePuzzleId(`all-stars~${PUZZLES_PER_POOL + 1}`, POOLS, TODAY), null);
+  assert.equal(parsePuzzleId(`all-stars~${2 * PUZZLES_PER_POOL + 1}`, POOLS, TODAY), null);
 });
 
 // ── Invalid input ────────────────────────────────────────────────────
