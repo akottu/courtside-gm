@@ -6,7 +6,7 @@ Every action a player or the server can take, read from the code, and the tests 
 - **Tests** (generated): the test files that import the rule, reach the route and name the op, visit the page, or name the database function or table. Guard tests (`api/guards/`) cover every route's refusal of callers without credentials.
 - **Happy / Sad / Invalid** (written by people): `yes` when a test in the Tests column checks that path, `missing`, or `n/a: <reason>` when the path can't happen. **Notes** (written by people): anything a reader needs, e.g. “only reached through X”.
 
-**1055 actions: 1033 have all three paths, 22 are missing at least one, 0 are unreviewed.**
+**1059 actions: 1037 have all three paths, 22 are missing at least one, 0 are unreviewed.**
 
 ## API /api/account/admin
 
@@ -1209,6 +1209,10 @@ Every action a player or the server can take, read from the code, and the tests 
 | `site/analyticsReport.ts easternDayHour` | [api/admin/analytics.test.ts](api/admin/analytics.test.ts), [unit/site/easternDayHour.test.ts](unit/site/easternDayHour.test.ts) | yes | yes | yes |  |
 | `site/funnelReport.ts buildFunnelReport` | [unit/site/funnelReport.test.ts](unit/site/funnelReport.test.ts) | yes | yes | yes | The night after clocks spring forward, the daily rows still include the day before. |
 | `site/funnelReport.ts dayKey` | [unit/site/funnelDayKey.test.ts](unit/site/funnelDayKey.test.ts) | yes | n/a: date formatting with no refusal case | yes | unit/site/funnelDayKey.test.ts: EST/EDT boundaries, offset times, a non-date gives no day key. No callers outside funnelReport.ts (could stop being exported). |
+| `site/trailers.ts latestTrailer` | [unit/site/latestTrailer.test.ts](unit/site/latestTrailer.test.ts) | yes | yes | yes |  |
+| `site/trailers.ts trailerEmbed` | [unit/site/trailerUrls.test.ts](unit/site/trailerUrls.test.ts) | yes | n/a: a link builder has no failure case | yes |  |
+| `site/trailers.ts trailerLink` | [unit/site/trailerUrls.test.ts](unit/site/trailerUrls.test.ts) | yes | n/a: a link builder has no failure case | yes |  |
+| `site/trailers.ts trailerThumb` | [unit/site/trailerUrls.test.ts](unit/site/trailerUrls.test.ts) | yes | n/a: a link builder has no failure case | yes |  |
 
 ## Game rules: top level
 

@@ -19,6 +19,7 @@ import { puzzleRatingChange } from "@/domain/modes/perfectPuzzles";
 import { kFor, RATING_START } from "@/domain/pvp/rating";
 import { puzzleCoins } from "@/domain/progression/coins";
 import { coinsOf } from "../../helpers/payoutApi";
+import { awardsOf } from "../../helpers/economyApi";
 import { errorOf, newSignedInPlayer, post, useLocalStack, type TestPlayer } from "../../helpers/localSupabase";
 
 const { admin } = useLocalStack();
@@ -68,10 +69,19 @@ describe("higher-lower", { concurrency: true }, () => {
     const me = await newSignedInPlayer();
     const [before] = await coinsOf([me.id]);
     const first = (await (await record(finished(today(), 6), me)).json()) as { rating: { coins?: number } };
-    assert.equal(first.rating.coins, puzzleCoins(0.5));
+    // The puzzle's own award is a draw's coins. The run may also finish one of the day's missions (which missions
+    // they are depends on the day), and those pay too: the reply's coins are everything this run credited.
+    const awards = await awardsOf(me.id);
+    assert.deepEqual(
+      awards.filter((a) => a.source === "puzzle").map((a) => a.amount),
+      [puzzleCoins(0.5)],
+    );
+    const credited = awards.reduce((n, a) => n + a.amount, 0);
+    assert.equal(first.rating.coins, credited);
     const again = (await (await record(finished(today(), 12), me)).json()) as { rating: { rated: boolean } };
     assert.equal(again.rating.rated, false);
-    assert.deepEqual(await coinsOf([me.id]), [before + puzzleCoins(0.5)]);
+    assert.deepEqual(await awardsOf(me.id), awards, "the second run adds nothing to the ledger");
+    assert.deepEqual(await coinsOf([me.id]), [before + credited]);
   });
 
   test("the best is the caller's best run ever, when an earlier one was longer", async () => {

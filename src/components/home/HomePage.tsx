@@ -11,7 +11,8 @@ import StreakAndMissions from "@/components/progression/StreakAndMissions";
 import WeeklyChallenge from "@/components/progression/WeeklyChallenge";
 import PlayCard from "./PlayCard";
 import GmOfTheDay from "./GmOfTheDay";
-import DailyPoll from "./DailyPoll";
+import FeaturedGame from "./FeaturedGame";
+import TrailerSlot from "./TrailerSlot";
 import FranchiseCard from "./FranchiseCard";
 import TodaysPuzzles from "./TodaysPuzzles";
 import ModeOfTheWeekCard from "@/components/progression/ModeOfTheWeekCard";
@@ -92,12 +93,16 @@ export default function HomePage({
 
           <YourMoveCard moves={moves} />
 
-          {/* Play again, then the featured GM and the poll. */}
+          {/* Play again, then the featured GM and featured game beside the newest trailer. */}
           <div className="flex flex-col gap-3">
             <PlayCard />
             <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-              <GmOfTheDay />
-              <DailyPoll />
+              <div className="flex min-w-0 flex-col gap-3">
+                <GmOfTheDay />
+                {/* Stretches to the trailer's height beside it. */}
+                <FeaturedGame className="md:flex-1" />
+              </div>
+              <TrailerSlot />
             </div>
           </div>
 
