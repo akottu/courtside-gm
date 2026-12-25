@@ -391,22 +391,69 @@
         background: #000;
         pointer-events: none;
       }
-    
+
       /* ── The thumbnail ─────────────────────────────────────────────── */
-      #thumb { position: absolute; inset: 0; overflow: hidden;
-        background: radial-gradient(ellipse 60% 75% at 72% 52%, #3a2706 0%, #160f05 42%, #070707 78%); }
-      .court-bg { position: absolute; inset: 0; opacity: .5; }
-      .badge { position: absolute; left: 92px; top: 86px; font-family: Barlow, sans-serif; font-weight: 700;
-        font-size: 52px; letter-spacing: .14em; padding: 14px 30px 8px; border-radius: 18px; background: #fbbf24;
-        color: #0a0a0a; text-transform: uppercase; box-shadow: 0 10px 40px rgba(251, 191, 36, .35); }
-      .head { position: absolute; left: 86px; font-family: Barlow, sans-serif; font-weight: 700; line-height: .86;
-        text-transform: uppercase; letter-spacing: -.01em; text-shadow: 0 10px 40px rgba(0, 0, 0, .8); }
-      .mark { position: absolute; left: 92px; bottom: 70px; font-family: Barlow, sans-serif; font-weight: 700;
-        font-size: 44px; letter-spacing: .04em; color: #fafafa; }
-      .mark b { color: #fbbf24; }
-      .stamp { position: absolute; font-family: Barlow, sans-serif; font-weight: 700; line-height: 1;
-        border: 10px solid currentColor; border-radius: 22px; padding: 18px 34px 8px; background: rgba(7, 7, 7, .9);
-        text-transform: uppercase; box-shadow: 0 20px 60px rgba(0, 0, 0, .6); }
+      #thumb {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        background: radial-gradient(ellipse 60% 75% at 72% 52%, #3a2706 0%, #160f05 42%, #070707 78%);
+      }
+      .court-bg {
+        position: absolute;
+        inset: 0;
+        opacity: 0.5;
+      }
+      .badge {
+        position: absolute;
+        left: 92px;
+        top: 86px;
+        font-family: Barlow, sans-serif;
+        font-weight: 700;
+        font-size: 52px;
+        letter-spacing: 0.14em;
+        padding: 14px 30px 8px;
+        border-radius: 18px;
+        background: #fbbf24;
+        color: #0a0a0a;
+        text-transform: uppercase;
+        box-shadow: 0 10px 40px rgba(251, 191, 36, 0.35);
+      }
+      .head {
+        position: absolute;
+        left: 86px;
+        font-family: Barlow, sans-serif;
+        font-weight: 700;
+        line-height: 0.86;
+        text-transform: uppercase;
+        letter-spacing: -0.01em;
+        text-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+      }
+      .mark {
+        position: absolute;
+        left: 92px;
+        bottom: 70px;
+        font-family: Barlow, sans-serif;
+        font-weight: 700;
+        font-size: 44px;
+        letter-spacing: 0.04em;
+        color: #fafafa;
+      }
+      .mark b {
+        color: #fbbf24;
+      }
+      .stamp {
+        position: absolute;
+        font-family: Barlow, sans-serif;
+        font-weight: 700;
+        line-height: 1;
+        border: 10px solid currentColor;
+        border-radius: 22px;
+        padding: 18px 34px 8px;
+        background: rgba(7, 7, 7, 0.9);
+        text-transform: uppercase;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+      }
     </style>
   </head>
   <body>
