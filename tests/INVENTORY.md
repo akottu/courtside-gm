@@ -6,7 +6,7 @@ Every action a player or the server can take, read from the code, and the tests 
 - **Tests** (generated): the test files that import the rule, reach the route and name the op, visit the page, or name the database function or table. Guard tests (`api/guards/`) cover every route's refusal of callers without credentials.
 - **Happy / Sad / Invalid** (written by people): `yes` when a test in the Tests column checks that path, `missing`, or `n/a: <reason>` when the path can't happen. **Notes** (written by people): anything a reader needs, e.g. “only reached through X”.
 
-**1061 actions: 1039 have all three paths, 22 are missing at least one, 0 are unreviewed.**
+**1062 actions: 1040 have all three paths, 22 are missing at least one, 0 are unreviewed.**
 
 ## API /api/account/admin
 
@@ -841,6 +841,7 @@ Every action a player or the server can take, read from the code, and the tests 
 | `progression/bestLineups.ts lineupSeats` | [unit/progression/bestLineups.test.ts](unit/progression/bestLineups.test.ts) | yes | n/a: any saved roster has seats | n/a: takes a saved game row |  |
 | `progression/bestLineups.ts modeIdOf` | [unit/group/groupGames.test.ts](unit/group/groupGames.test.ts), [unit/progression/bestLineups.test.ts](unit/progression/bestLineups.test.ts) | yes | n/a: every row has a mode id | yes |  |
 | `progression/bestLineups.ts resultLine` | [unit/progression/bestLineups.test.ts](unit/progression/bestLineups.test.ts) | yes | yes | n/a: takes a saved game row |  |
+| `progression/bestLineups.ts seatScale` | [unit/progression/bestLineups.test.ts](unit/progression/bestLineups.test.ts) | yes | yes | yes | sad: cards that already fit keep their size; invalid: nothing laid out yet |
 | `progression/bestLineups.ts vsPoolLine` | [unit/progression/bestLineups.test.ts](unit/progression/bestLineups.test.ts) | yes | yes | n/a: takes a best lineup bestLineups built | bestLineups.test.ts: below a top 5, above a Blacktop top 3; sad: a pool that's gone says nothing |
 | `progression/boardLevels.ts boardLevel` | [unit/progression/boardLevels.test.ts](unit/progression/boardLevels.test.ts) | yes | n/a: every id draws a level | n/a: any id string is a valid key |  |
 | `progression/boardLevels.ts challengeCpu` | [unit/progression/boardLevels.test.ts](unit/progression/boardLevels.test.ts) | yes | yes | n/a: takes a week id |  |
