@@ -27,6 +27,8 @@ import { readCached, useIsoLayoutEffect, writeCached } from "@/hooks/useCachedSt
 import { loadDailyBoard, type DailyEntry } from "@/data/homeLoaders";
 import { useHomeNow, useHomeSeed } from "@/components/home/HomeSeed";
 import UnrankedRow from "./UnrankedRow";
+import { useMounted } from "@/hooks/useMounted";
+import { timeLeft } from "@/domain/progression/weeklyChallenge";
 
 type LeaderboardEntry = DailyEntry;
 
@@ -63,7 +65,19 @@ export default function DailyThemeCard({
   const router = useRouter();
   const { user, displayName, avatarUrl } = useAuth();
   // Today: midnight ET of the day the home page says it is (when it was built, until the browser takes over).
-  const dayStart = easternDayStart(useHomeNow()).getTime();
+  const homeNow = useHomeNow();
+  const dayStart = easternDayStart(homeNow).getTime();
+  // The time to the reset, where the other challenge cards show theirs. It waits for the browser (the cached page
+  // may be from an earlier hour) and ticks each minute, like the weekly card's.
+  const [now, setNow] = useState(homeNow);
+  const mounted = useMounted();
+  useEffect(() => {
+    setNow(new Date());
+    const t = setInterval(() => setNow(new Date()), 60_000);
+    return () => clearInterval(t);
+  }, []);
+  // Tomorrow's midnight ET: today's start plus a day and a bit, floored to its midnight (safe across DST).
+  const resetsAt = easternDayStart(new Date(easternDayStart(now).getTime() + 26 * 3600_000));
   const { theme, dateLabel } = useMemo(() => dailyTheme(new Date(dayStart + 12 * 3600_000)), [dayStart]);
   // Yesterday's board: the theme of the day before today's midnight ET.
   const yesterday = useMemo(() => ({ theme: dailyTheme(new Date(dayStart - 12 * 3600_000)).theme }), [dayStart]);
@@ -180,7 +194,7 @@ export default function DailyThemeCard({
             </>
           ) : (
             <>
-              <Icon name="schedule" /> resets midnight ET
+              <Icon name="schedule" /> {mounted ? timeLeft(resetsAt, now) : null}
             </>
           )}
         </span>

@@ -111,7 +111,7 @@ export default function FranchiseRoster({
   const coachRow =
     coach !== undefined ? (
       <li key="coach" className="min-w-0 md:col-span-2">
-        <FranchiseCoachRow coach={coach} empty={coachEmpty} columns={adjustments} />
+        <FranchiseCoachRow coach={coach} empty={coachEmpty} columns={adjustments} chemistry={adjustments} />
       </li>
     ) : null;
   // On a court: the five starters standing at their spots as cards (SeatCard), the coach and the other eight on

@@ -14,12 +14,15 @@ export default function FranchiseCoachRow({
   coach,
   empty = "No head coach yet · hire one off the board",
   columns = false,
+  chemistry = true,
 }: {
   coach: FranchiseCoachView | null | undefined;
   /** Leave room for the players' penalty and chemistry columns, so his price and rating line up with theirs. */
   columns?: boolean;
   /** What an empty coach's spot says (a finished month's: just that there was none). */
   empty?: string;
+  /** Show his chemistry bonus (off where the players' rows don't show theirs, like the home card's team). */
+  chemistry?: boolean;
 }) {
   if (!coach)
     return (
@@ -62,7 +65,7 @@ export default function FranchiseCoachRow({
         >
           {coach.rating}
         </span>
-        {coach.chemistry > 0 ? (
+        {chemistry && coach.chemistry > 0 ? (
           // His own chemistry with his team's players, in the column the players' net sits in.
           <NetAdjustment
             items={[{ label: CHEMISTRY, amount: coach.chemistry }]}
