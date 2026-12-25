@@ -1,6 +1,6 @@
 import { card } from "@/components/ui";
 import { tierText } from "@/components/ui/tierStyle";
-import { CYCLE_HINT, FRANCHISE_PINK, lotButton } from "@/components/franchise/franchiseColors";
+import { CYCLE_HINT, FRANCHISE_COLOR, lotButton } from "@/components/franchise/franchiseColors";
 import CoachBadge from "./CoachBadge";
 import LotStats from "./LotStats";
 import { hoursBeforeItCanLeave, leaveInLabel, lotPrice, planCoach } from "@/domain/modes/franchise";
@@ -52,10 +52,10 @@ export default function FranchiseCoachLot({
   else if (short) action = `Need $${price - (me?.money ?? 0)} more`;
   else if (cycle) action = "Cycle";
   return (
-    <article className={`${card} flex flex-col gap-2.5 p-3.5`} style={{ borderColor: `${FRANCHISE_PINK}66` }}>
+    <article className={`${card} flex flex-col gap-2.5 p-3.5`} style={{ borderColor: `${FRANCHISE_COLOR}66` }}>
       <p
         className="text-2xs font-bold uppercase tracking-[0.12em]"
-        style={{ color: staysFor > 0 ? FRANCHISE_PINK : "#f87171" }}
+        style={{ color: staysFor > 0 ? FRANCHISE_COLOR : "#f87171" }}
         title="Each lot leaves at a random time, 2 to 3 days after it's listed"
       >
         {staysFor > 0 ? `Here ${leaveInLabel(staysFor)} more` : "Leaving soon"}
@@ -84,7 +84,7 @@ export default function FranchiseCoachLot({
       <LotStats
         line={
           <>
-            <span className="font-mono font-bold" style={{ color: FRANCHISE_PINK }}>
+            <span className="font-mono font-bold" style={{ color: FRANCHISE_COLOR }}>
               +{mine.boost}
             </span>{" "}
             to {liftsShort(c.style) || c.lifts}

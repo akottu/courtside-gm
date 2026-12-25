@@ -68,11 +68,11 @@ export default function FranchiseCard({ expanded, onToggle }: { expanded: boolea
   return (
     <section
       aria-labelledby="franchise-h"
-      className={`relative flex w-full min-w-0 flex-col gap-2.5 rounded-[18px] border border-fuchsia-900/60 bg-[#140b16] p-5 text-left md:grid md:grid-rows-subgrid ${
+      className={`relative flex w-full min-w-0 flex-col gap-2.5 rounded-[18px] border border-orange-900/60 bg-[#170e08] p-5 text-left md:grid md:grid-rows-subgrid ${
         expanded ? "md:row-span-6" : "md:row-span-3"
       }`}
     >
-      <EventInfo title="Franchise of the Month" color="#f0abfc">
+      <EventInfo title="Franchise of the Month" color="#fdba74">
         <li>Build a 13-man team over the calendar month from one live board everyone shares.</li>
         <li>
           The board always has {BOARD_PLAYERS} players and a head coach. Each drops in price a few times at random, and
@@ -100,11 +100,11 @@ export default function FranchiseCard({ expanded, onToggle }: { expanded: boolea
       </EventInfo>
       <div className="flex flex-wrap-reverse items-start justify-between gap-x-3 gap-y-1 pr-7 md:self-start">
         <div className="min-w-0">
-          <h2 id="franchise-h" className="text-xs font-bold uppercase tracking-[0.14em] text-fuchsia-300">
+          <h2 id="franchise-h" className="text-xs font-bold uppercase tracking-[0.14em] text-orange-300">
             Franchise of the month
           </h2>
           <p className="mt-1.5 flex items-center gap-2 text-[22px] font-extrabold text-white">
-            <Icon name={EVENT_ICONS.franchise} className="text-fuchsia-300" />
+            <Icon name={EVENT_ICONS.franchise} className="text-orange-300" />
             {monthName(month)}
           </p>
         </div>
@@ -116,7 +116,7 @@ export default function FranchiseCard({ expanded, onToggle }: { expanded: boolea
         {standing?.rank ? (
           // Like the other boards' cards (RankLine): "Ranked 1st · Power 102.0 · Money $45".
           <>
-            Ranked <span className="font-bold text-fuchsia-300">{ordinal(standing.rank)}</span>
+            Ranked <span className="font-bold text-orange-300">{ordinal(standing.rank)}</span>
             {standing.score !== undefined && standing.score !== null && (
               <>
                 <span className="text-neutral-500"> &middot; </span>
@@ -137,7 +137,7 @@ export default function FranchiseCard({ expanded, onToggle }: { expanded: boolea
       <div className="mt-1 flex items-start gap-2">
         <Link
           href="/franchise"
-          className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-[14px] bg-fuchsia-500 px-5 text-[15px] font-extrabold text-neutral-950 transition hover:bg-fuchsia-400"
+          className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-[14px] bg-orange-500 px-5 text-[15px] font-extrabold text-neutral-950 transition hover:bg-orange-400"
         >
           {standing?.rank ? "Open the board" : "See the board"}
         </Link>
@@ -166,7 +166,7 @@ export default function FranchiseCard({ expanded, onToggle }: { expanded: boolea
               "Your starting five and coach so far · standings and the bench are on the board"
             ) : lastResult ? (
               <>
-                Finished <span className="font-semibold text-fuchsia-300">{ordinal(lastResult.rank)}</span> · Power{" "}
+                Finished <span className="font-semibold text-orange-300">{ordinal(lastResult.rank)}</span> · Power{" "}
                 {lastResult.score.toFixed(1)} · your starting five and coach
               </>
             ) : (
