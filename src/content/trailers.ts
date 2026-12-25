@@ -97,5 +97,7 @@ export const TRAILERS: readonly Trailer[] = [
     youtubeId: "QNXX9QVFNZ0",
     postedAt: "2027-01-04T15:00:00-05:00",
     href: "/bidding-war",
+    shortId: "aruDDpT3UaY",
+    shortPostedAt: "2027-01-04T21:00:00-05:00",
   },
 ];
