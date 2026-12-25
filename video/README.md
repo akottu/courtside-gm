@@ -90,3 +90,13 @@ Getting a song to 2:00 by speeding it up (pitch kept, or tape-style like Anxiety
 ## Posting
 
 Plan: a backlog first, uploaded to YouTube as **Private**; at launch each gets a publish time (noon ET) and YouTube releases it. Long videos alternate mode trailers and real drafts; Shorts daily. The YouTube upload connector takes a public URL to the file (at most 100 MB).
+
+## Thumbnails
+
+Each full trailer gets a face-off thumbnail (1920×1080 JPG): the screen split on a diagonal in the mode's two colors, the star's card on the seam under a short ribbon hook, your bid against theirs (theirs a "?" when the trailer reveals it), roster slots or budgets underneath. Each one's content comes from that trailer's cold open and lives in `templates/thumb/thumbs.js`; the layout is `templates/thumb/faceoff.js`. With the server on :8095:
+
+```bash
+CHROME_PATH=<chrome> node video/tools/thumbs_all.mjs <out dir> [id ...]   # "NN - <Mode> - Thumbnail.jpg"
+```
+
+Rules: three to five words in the ribbon; the bottom-right corner stays clear (YouTube puts the length there); no real photos, jerseys only. Shorts get no custom thumbnail (the Shorts feed doesn't show one, and uploading one needs the Partner Program): pick a frame from the first second or two.
