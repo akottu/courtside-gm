@@ -1,0 +1,77 @@
+{
+  "dropChips": ["All-Star"],
+  "maxChips": 2,
+  "careerLine": false,
+  "players": [
+    {
+      "name": "Shai Gilgeous-Alexander",
+      "team": "Thunder",
+      "year": 2025,
+      "rating": 99,
+      "pos": ["PG", "SG"]
+    },
+    {
+      "name": "Tim Duncan",
+      "team": "Spurs",
+      "year": 2005,
+      "rating": 96,
+      "pos": ["PF", "C"]
+    },
+    {
+      "name": "Stephen Curry",
+      "team": "Warriors",
+      "year": 2022,
+      "rating": 94,
+      "pos": ["PG"]
+    },
+    {
+      "name": "Hakeem Olajuwon",
+      "team": "Rockets",
+      "year": 1994,
+      "rating": 99,
+      "pos": ["C"]
+    },
+    {
+      "name": "Michael Jordan",
+      "team": "Bulls",
+      "year": 1992,
+      "rating": 99,
+      "pos": ["SG"]
+    },
+    {
+      "name": "Magic Johnson",
+      "team": "Lakers",
+      "year": 1980,
+      "rating": 94,
+      "pos": ["SG", "PG", "SF"]
+    },
+    {
+      "name": "LeBron James",
+      "team": "Cavaliers",
+      "year": 2016,
+      "rating": 99,
+      "pos": ["SF", "PF", "PG"]
+    },
+    {
+      "name": "Rick Barry",
+      "team": "Warriors",
+      "year": 1975,
+      "rating": 96,
+      "pos": ["SF"]
+    },
+    {
+      "name": "Wes Unseld",
+      "team": "Bullets",
+      "year": 1978,
+      "rating": 87,
+      "pos": ["C", "PF"]
+    },
+    {
+      "name": "Giannis Antetokounmpo",
+      "team": "Bucks",
+      "year": 2021,
+      "rating": 99,
+      "pos": ["PF", "SF", "C"]
+    }
+  ]
+}

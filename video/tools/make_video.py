@@ -42,6 +42,12 @@ MODES = {
     "give-and-take": dict(no=28, name="Give and Take", song="winning", pairChip="Winner takes the better one",
         tiles=[["Five pairs", "One a position"], ["Win the bid", "The better one"], ["They get", "The other"], ["Series", "Best of 7"]],
         hook=dict(big="Win one, give one", size=200, line="Five pairs. Win the bid and take the better player. They get the other.")),
+    "locker-room": dict(no=30, name="Locker Room", song="something-you-could-never-own",
+        tiles=[["Duos, rings", "Add power", "#34d399"], ["Rivals, eras", "Add power"], ["Too many stars", "Cost it", "#f87171"], ["Series", "Best of 7"]],
+        hook=dict(big="Chemistry counts", size=200, line="Duos, rivals, rings and bargains add power. Too many stars cost it.")),
+    "pick-auction": dict(no=31, name="Pick Auction", song="till-im-on-top",
+        tiles=[["Bid for", "The pick"], ["Not", "A player"], ["Winner takes", "Anyone left", "#fbbf24"], ["Series", "Best of 7"]],
+        hook=dict(big="Bid on the pick", size=200, line="Win the bid, then take anyone left on the board.")),
     # The challenges: a Standard draft (or the week's mode) framed by its board.
     "daily": dict(no=5, name="Daily Draft", song="believe",
         tiles=[["New pool", "Every day"], ["Same for", "Everyone"], ["Your best", "Counts"], ["1st place", "1,000 coins", "#fbbf24"]],
@@ -106,6 +112,14 @@ for i, r in enumerate(g["rounds"]):
         x["ticks"] = r["ticks"]
     if r.get("nominatedBy"):
         x["nominatedBy"] = r["nominatedBy"]
+    if r.get("pickedBy"):
+        x["pickedBy"] = r["pickedBy"]
+        if r.get("pickTie"):
+            x["pickTie"] = True
+    if g["mode"] == "locker-room" and w:
+        # What he adds to the winner's locker room: "Ring culture +0.8", "Too many cooks −1.0".
+        adds = r.get("adds", {}).get("you" if w == "user" else "them", [])
+        x["tags"] = [dict(text=f"{a['label'].split(':')[0]} {'+' if a['power'] >= 0 else '−'}{abs(a['power']):.1f}", good=a["power"] >= 0) for a in adds]
     if g["mode"] == "second-price" and w:
         x["pays"] = r["paid"]
         # The winner bid more than he pays: show his own bid, then the price.

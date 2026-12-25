@@ -1,0 +1,77 @@
+{
+  "dropChips": ["All-Star"],
+  "maxChips": 2,
+  "careerLine": false,
+  "players": [
+    {
+      "name": "Latrell Sprewell",
+      "team": "Warriors",
+      "year": 1994,
+      "rating": 88,
+      "pos": ["SG", "SF"]
+    },
+    {
+      "name": "Tyson Chandler",
+      "team": "Knicks",
+      "year": 2012,
+      "rating": 88,
+      "pos": ["C"]
+    },
+    {
+      "name": "Sidney Moncrief",
+      "team": "Bucks",
+      "year": 1983,
+      "rating": 93,
+      "pos": ["SG", "PG"]
+    },
+    {
+      "name": "Karl Malone",
+      "team": "Jazz",
+      "year": 1998,
+      "rating": 94,
+      "pos": ["PF", "SF", "C"]
+    },
+    {
+      "name": "Larry Bird",
+      "team": "Celtics",
+      "year": 1982,
+      "rating": 94,
+      "pos": ["PF", "SF"]
+    },
+    {
+      "name": "Giannis Antetokounmpo",
+      "team": "Bucks",
+      "year": 2021,
+      "rating": 99,
+      "pos": ["PF", "SF", "C"]
+    },
+    {
+      "name": "Joel Embiid",
+      "team": "76ers",
+      "year": 2019,
+      "rating": 93,
+      "pos": ["C"]
+    },
+    {
+      "name": "Hakeem Olajuwon",
+      "team": "Rockets",
+      "year": 1994,
+      "rating": 99,
+      "pos": ["C"]
+    },
+    {
+      "name": "Chauncey Billups",
+      "team": "Pistons",
+      "year": 2006,
+      "rating": 92,
+      "pos": ["PG"]
+    },
+    {
+      "name": "Walt Frazier",
+      "team": "Knicks",
+      "year": 1971,
+      "rating": 92,
+      "pos": ["PG"]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "rounds": {
+    "0": { "key": true, "line": "$10 for the first pick. You take Giannis." },
+    "1": { "line": "They win pick 2 at $11: Karl Malone." },
+    "2": { "key": true, "line": "$8 for pick 3. You take Jordan." },
+    "6": { "key": true, "line": "Tied at $1. The edge decides: Lillard to them." }
+  },
+  "lineup": { "header": "Bought the picks", "line": "Giannis, Jordan, Pippen. Monroe and Archibald free." },
+  "series": { "lead": "Up 2–0. Then down 2–3." },
+  "win": { "line": "Won the last two." },
+  "recap": {
+    "title": "Pick by pick",
+    "tiles": [
+      ["Series", "4–3", "From 2–3 down", true],
+      ["Pick 3", "$8", "Jordan", false],
+      ["Pick 1", "$10", "Giannis", false]
+    ]
+  },
+  "short": { "hook": "Bid on the pick", "line": "Win the bid, then take anyone left.", "winLine": "Pick 3: Jordan." },
+  "cold": { "round": 2, "line": "$8 for pick 3. Jordan.", "tease": "Win the pick, take anyone left." }
+}

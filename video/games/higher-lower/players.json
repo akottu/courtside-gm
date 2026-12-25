@@ -1,0 +1,77 @@
+{
+  "dropChips": ["All-Star"],
+  "maxChips": 2,
+  "careerLine": false,
+  "players": [
+    {
+      "name": "Brian Shaw",
+      "team": "Lakers",
+      "year": 2000,
+      "rating": 72,
+      "pos": ["SG", "PG"]
+    },
+    {
+      "name": "Kyle Anderson",
+      "team": "Spurs",
+      "year": 2018,
+      "rating": 85,
+      "pos": ["SF", "PF"]
+    },
+    {
+      "name": "Scottie Pippen",
+      "team": "Bulls",
+      "year": 1998,
+      "rating": 91,
+      "pos": ["SF", "PF", "PG"]
+    },
+    {
+      "name": "Willis Reed",
+      "team": "Knicks",
+      "year": 1965,
+      "rating": 78,
+      "pos": ["C", "PF"]
+    },
+    {
+      "name": "Goran Dragic",
+      "team": "Heat",
+      "year": 2018,
+      "rating": 84,
+      "pos": ["PG", "SG"]
+    },
+    {
+      "name": "Tim Hardaway",
+      "team": "Heat",
+      "year": 1999,
+      "rating": 88,
+      "pos": ["PG"]
+    },
+    {
+      "name": "Scott Wedman",
+      "team": "Kings",
+      "year": 1979,
+      "rating": 85,
+      "pos": ["SF"]
+    },
+    {
+      "name": "Jon McGlocklin",
+      "team": "Bucks",
+      "year": 1969,
+      "rating": 82,
+      "pos": ["SG"]
+    },
+    {
+      "name": "Kevin Durant",
+      "team": "Nets",
+      "year": 2021,
+      "rating": 91,
+      "pos": ["PF", "C", "SF"]
+    },
+    {
+      "name": "Austin Reaves",
+      "team": "Lakers",
+      "year": 2026,
+      "rating": 85,
+      "pos": ["SG", "SF", "PG"]
+    }
+  ]
+}

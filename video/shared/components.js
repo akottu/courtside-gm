@@ -29,6 +29,51 @@ function playerCard(name, x, y, w, { lit = -1, litKick = 0, glow = 1, dw = 1000,
     </div></div>`;
 }
 
+// A small player card for the explainer trailers (puzzles, group modes): jersey, name, rating, and a tag on its
+// bottom edge (a price, a bid, a power). Every one the same size: 300 x 380 at w = 300. c = {name, tag, tagColor,
+// hide (a "?" in his place), color (the border; his tier's by default)}.
+function miniCard(c, x, y, w = 300) {
+  const p = PL[c.name];
+  const s = w / 300;
+  const hide = c.hide;
+  const col = c.color ?? (hide ? "#52525b" : p.color);
+  const nm = hide ? "?" : p.name;
+  const nsize = nm.length > 18 ? 30 : nm.length > 13 ? 34 : 40;
+  const tag = c.tag
+    ? `<div style="position:absolute;left:0;right:0;bottom:-24px;display:flex;justify-content:center"><span class="chip" style="position:relative;font-size:32px;padding:6px 18px 2px;background:${c.tagColor ?? "#f59e0b"};color:${c.tagFg ?? "#0a0a0a"};white-space:nowrap">${c.tag}</span></div>`
+    : "";
+  const shirt = hide
+    ? `<div style="width:150px;height:150px;border-radius:28px;background:#1f1f23;border:3px dashed #52525b;display:flex;align-items:center;justify-content:center;font-family:Barlow;font-weight:700;font-size:110px;color:#a1a1aa">?</div>`
+    : jersey(c.name, 150);
+  const rate = hide
+    ? `<span class="tiernum" style="font-size:64px;background-image:linear-gradient(110deg,#a1a1aa,#fafafa,#a1a1aa)">?</span>`
+    : ratingNum(p, 64);
+  return `<div class="abs" style="left:${x}px;top:${y}px;width:300px;height:380px;transform-origin:0 0;transform:scale(${s})">
+    <div style="position:absolute;inset:0;border-radius:26px;border:3px solid ${col};background:linear-gradient(to bottom,#171717,#0a0a0a);box-shadow:0 0 ${c.glow ? 60 : 30}px -8px ${c.glow ? "#fbbf24" : col}${c.glow ? "" : "88"},0 24px 60px rgba(0,0,0,.6);opacity:${c.dim ? 0.35 : 1}">
+      <div style="position:absolute;left:0;right:0;top:22px;display:flex;justify-content:center">${shirt}</div>
+      <div class="barlow" style="position:absolute;left:12px;right:12px;top:184px;height:76px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:${nsize}px;line-height:1.05;color:#fafafa">${nm}</div>
+      <div style="position:absolute;left:0;right:0;top:266px;text-align:center;font-family:Geist;font-weight:900">${rate}</div>
+      ${tag}
+    </div>
+    ${c.mark ? `<div class="stamp" style="left:150px;top:150px;font-size:60px;color:${c.markColor ?? "#fbbf24"};transform:translate(-50%,-50%) rotate(-8deg)">${c.mark}</div>` : ""}
+  </div>`;
+}
+
+// Pick Auction: the card before anyone's taken: the pick itself is up for bid. Same frame and size as a player's.
+function pickCard(no, x, y, w) {
+  const s = w / 1000;
+  return `<div class="abs" style="left:${x}px;top:${y}px;width:1000px;transform-origin:0 0;transform:scale(${s})">
+    <div class="pcard" style="transform:scale(${1 + 0.014 * BEAT.E * BEAT.kick});background-image:linear-gradient(to bottom,#171717,#0a0a0a),linear-gradient(110deg,#78716c,#fbbf24,#fafafa,#fbbf24,#78716c);box-shadow:0 0 46px -6px #fbbf24aa,0 30px 80px rgba(0,0,0,.7)">
+      <div class="jz" style="width:170px;height:170px;display:flex;align-items:center;justify-content:center;font-family:Barlow;font-weight:700;font-size:118px;color:#fbbf24">#${no}</div>
+      <div class="pmid">
+        <div class="pname">Pick ${no}</div>
+        <div class="pline">The winner takes anyone left</div>
+        <div class="pchips"><span class="pchip on">Any player</span><span class="pchip">Any position</span></div>
+      </div>
+      <div class="prate"><span class="tiernum" style="font-size:120px;background-image:linear-gradient(110deg,#a3a3a3,#fafafa,#a3a3a3)">?</span></div>
+    </div></div>`;
+}
+
 // The bid result: who bid what and who gets him.
 const VERDICT = {
   won: ["You win the bid!", "#fbbf24"],

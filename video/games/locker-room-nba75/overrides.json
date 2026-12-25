@@ -1,0 +1,27 @@
+{
+  "rounds": {
+    "3": { "key": true, "line": "They pay $12 for Wade. A Finals MVP: clutch." },
+    "4": { "key": true, "line": "Dirk for $8. Another Finals MVP." },
+    "7": { "key": true, "line": "Jordan for $3. A true five. And too many stars." }
+  },
+  "lineup": {
+    "header": "Chemistry +1.9 vs +1.3",
+    "line": "A true five, three rings, two bargains. And one star too many."
+  },
+  "series": { "lead": "Down 1–3. Won the last three." },
+  "win": { "line": "Too many stars. Won anyway." },
+  "recap": {
+    "title": "Chemistry counts",
+    "tiles": [
+      ["Series", "4–3", "From 1–3 down", true],
+      ["Jordan", "$3", "And too many cooks", false],
+      ["Chemistry", "+1.9", "Theirs +1.3", false]
+    ]
+  },
+  "short": {
+    "hook": "Chemistry counts",
+    "line": "Duos, rings and bargains add power. Too many stars cost it.",
+    "winLine": "One star too many. Won anyway."
+  },
+  "cold": { "round": 7, "line": "Jordan for $3.", "tease": "Then: one star too many." }
+}

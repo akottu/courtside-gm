@@ -49,11 +49,13 @@ isn't all 1v1; the group modes last, because they need several people online at 
 | 37  | Read the Room          | group     | Never Coming Down (The Soundlings) |
 | 38  | Tag Team               | group     | Never Coming Down (The Soundlings) |
 
-Made: 01-16, 18-21, 23, 24, 29 and 33 (trailer and Short each). The 1v1 modes are made from
-`templates/auction` (+ `-short`), the solo runs from `templates/run`, Franchise of the Month from
-`templates/franchise`; each game folder's `video.js` is made by `tools/make_video.py` / `make_run.py` from a game
-played on the engine (`tools/play_mode.ts`, `play_run.ts`, `play_playoff.ts`; Franchise replays a real month's
-claims, `play_franchise.ts`), and each song's bars by `tools/fit_song.py`.
+Made: all 38 (trailer and Short each). The 1v1 modes are made from `templates/auction` (+ `-short`), the solo
+runs from `templates/run`, Franchise of the Month from `templates/franchise`; each game folder's `video.js` is made
+by `tools/make_video.py` / `make_run.py` from a game played on the engine (`tools/play_mode.ts`, `play_run.ts`,
+`play_playoff.ts`; Franchise replays a real month's claims, `play_franchise.ts`), and each song's bars by
+`tools/fit_song.py`. The daily puzzles, Story Mode's teaser and the group modes are explainers
+(`templates/explainer` + `-short`): steps with player cards, from a day's real puzzles (`tools/puzzle_dump.ts`) or,
+for the group modes, the rules shown on example cards.
 
 Every mode has a song.
 Trailers use songs with vocals only.

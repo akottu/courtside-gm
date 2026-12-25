@@ -1,0 +1,77 @@
+{
+  "dropChips": ["All-Star"],
+  "maxChips": 2,
+  "careerLine": false,
+  "players": [
+    {
+      "name": "Kevin Durant",
+      "team": "Thunder",
+      "year": 2014,
+      "rating": 95,
+      "pos": ["SF", "PF"]
+    },
+    {
+      "name": "David Robinson",
+      "team": "Spurs",
+      "year": 1995,
+      "rating": 95,
+      "pos": ["C"]
+    },
+    {
+      "name": "Kevin McHale",
+      "team": "Celtics",
+      "year": 1988,
+      "rating": 90,
+      "pos": ["PF", "C"]
+    },
+    {
+      "name": "Dwyane Wade",
+      "team": "Heat",
+      "year": 2006,
+      "rating": 96,
+      "pos": ["SG", "PG"]
+    },
+    {
+      "name": "Dirk Nowitzki",
+      "team": "Mavericks",
+      "year": 2011,
+      "rating": 95,
+      "pos": ["PF", "C"]
+    },
+    {
+      "name": "Nate Archibald",
+      "team": "Kings",
+      "year": 1973,
+      "rating": 91,
+      "pos": ["PG"]
+    },
+    {
+      "name": "Bill Walton",
+      "team": "Trail Blazers",
+      "year": 1977,
+      "rating": 95,
+      "pos": ["C"]
+    },
+    {
+      "name": "Michael Jordan",
+      "team": "Bulls",
+      "year": 1991,
+      "rating": 99,
+      "pos": ["SG"]
+    },
+    {
+      "name": "Walt Frazier",
+      "team": "Knicks",
+      "year": 1970,
+      "rating": 93,
+      "pos": ["PG"]
+    },
+    {
+      "name": "Charles Barkley",
+      "team": "76ers",
+      "year": 1991,
+      "rating": 93,
+      "pos": ["SF", "PF", "C"]
+    }
+  ]
+}

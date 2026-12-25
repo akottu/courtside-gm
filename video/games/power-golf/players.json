@@ -1,0 +1,147 @@
+{
+  "dropChips": ["All-Star"],
+  "maxChips": 2,
+  "careerLine": false,
+  "players": [
+    {
+      "name": "LeBron James",
+      "team": "Heat",
+      "year": 2013,
+      "rating": 99,
+      "pos": ["PF", "SF"]
+    },
+    {
+      "name": "Wilt Chamberlain",
+      "team": "Warriors",
+      "year": 1964,
+      "rating": 95,
+      "pos": ["C"]
+    },
+    {
+      "name": "George Gervin",
+      "team": "Spurs",
+      "year": 1978,
+      "rating": 92,
+      "pos": ["SG", "SF"]
+    },
+    {
+      "name": "Bob Dandridge",
+      "team": "Bullets",
+      "year": 1979,
+      "rating": 91,
+      "pos": ["SF", "PF"]
+    },
+    {
+      "name": "Andrei Kirilenko",
+      "team": "Jazz",
+      "year": 2004,
+      "rating": 91,
+      "pos": ["PF", "SF"]
+    },
+    {
+      "name": "Domantas Sabonis",
+      "team": "Kings",
+      "year": 2023,
+      "rating": 90,
+      "pos": ["C", "PF"]
+    },
+    {
+      "name": "Dan Issel",
+      "team": "Colonels",
+      "year": 1973,
+      "rating": 89,
+      "pos": ["PF", "C"]
+    },
+    {
+      "name": "Lenny Wilkens",
+      "team": "Hawks",
+      "year": 1968,
+      "rating": 88,
+      "pos": ["PG"]
+    },
+    {
+      "name": "Kiki Vandeweghe",
+      "team": "Nuggets",
+      "year": 1984,
+      "rating": 88,
+      "pos": ["PF", "SF"]
+    },
+    {
+      "name": "Walt Bellamy",
+      "team": "Packers",
+      "year": 1962,
+      "rating": 87,
+      "pos": ["C"]
+    },
+    {
+      "name": "Larry Foust",
+      "team": "Pistons",
+      "year": 1956,
+      "rating": 85,
+      "pos": ["C"]
+    },
+    {
+      "name": "Maurice Stokes",
+      "team": "Royals",
+      "year": 1957,
+      "rating": 84,
+      "pos": ["PF", "C"]
+    },
+    {
+      "name": "Phil Smith",
+      "team": "Warriors",
+      "year": 1977,
+      "rating": 84,
+      "pos": ["SG"]
+    },
+    {
+      "name": "Mack Calvin",
+      "team": "Nuggets",
+      "year": 1975,
+      "rating": 83,
+      "pos": ["PG"]
+    },
+    {
+      "name": "Joe Caldwell",
+      "team": "Hawks",
+      "year": 1969,
+      "rating": 82,
+      "pos": ["SG", "SF"]
+    },
+    {
+      "name": "Tim Hardaway",
+      "team": "Heat",
+      "year": 1998,
+      "rating": 91,
+      "pos": ["PG"]
+    },
+    {
+      "name": "Brandon Roy",
+      "team": "Trail Blazers",
+      "year": 2008,
+      "rating": 88,
+      "pos": ["SG"]
+    },
+    {
+      "name": "Paul Arizin",
+      "team": "Warriors",
+      "year": 1952,
+      "rating": 87,
+      "pos": ["SF", "SG"]
+    },
+    {
+      "name": "Detlef Schrempf",
+      "team": "Pacers",
+      "year": 1993,
+      "rating": 88,
+      "pos": ["PF", "SF"]
+    },
+    {
+      "name": "David Lee",
+      "team": "Warriors",
+      "year": 2013,
+      "rating": 88,
+      "pos": ["PF", "C"]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "rounds": {
+    "0": {
+      "key": true,
+      "line": "$11 to choose: Garnett. Dirk goes to them."
+    },
+    "1": {
+      "line": "$7 for Magic. They get Shai."
+    },
+    "2": {
+      "key": true,
+      "line": "Kareem or Shaq? $5 for Kareem. Shaq goes to them."
+    },
+    "4": {
+      "key": true,
+      "line": "Kobe or Booker. They win at $1. You get Booker."
+    }
+  },
+  "lineup": {
+    "header": "Every pair split",
+    "line": "They spent $1 and got Shaq, Shai, Dirk, George and Kobe."
+  },
+  "series": {
+    "lead": "Down 1–3. Won the last three."
+  },
+  "win": {
+    "line": "Gave them Shaq. Won anyway."
+  },
+  "recap": {
+    "title": "Win one, give one",
+    "tiles": [
+      ["Series", "4–3", "From 1–3 down", true],
+      ["They spent", "$1", "And got Shaq free", false],
+      ["Kareem", "$5", "Over Shaq", false]
+    ]
+  },
+  "short": {
+    "hook": "Win one, give one",
+    "line": "Win the bid, take the better player. They get the other.",
+    "winLine": "Gave them Shaq. Won anyway."
+  },
+  "cold": {
+    "round": 2,
+    "line": "Kareem or Shaq. $5 for Kareem.",
+    "tease": "They get the other one."
+  },
+  "stamps": {
+    "steal": ["Won", "#fbbf24"]
+  }
+}
