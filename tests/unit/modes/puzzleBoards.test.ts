@@ -58,7 +58,7 @@ test("Power Golf places the winners by spend against par; a lost series has no p
     rows.map((r) => [r.place, r.result]),
     [
       [1, "$31 · −7"],
-      [2, "$38 · E"],
+      [2, "$38 · Par"],
       [3, "$41 · +3"],
       [null, "lost 4-2"],
     ],
@@ -143,7 +143,7 @@ test("the account's tries read as each puzzle words them in the browser", () => 
   );
 });
 
-test("a try that fell short reads as such: a team score, over par, even par, a lost series, a sunk rescue", () => {
+test("a try that fell short reads as such: a team score, over par, par, a lost series, a sunk rescue", () => {
   assert.deepEqual(
     myPuzzleDays([
       { format: "perfect-team", result: { score: 85.04, result: 0.5 } },
@@ -153,7 +153,7 @@ test("a try that fell short reads as such: a team score, over par, even par, a l
     { "perfect-team": "Power 85.0", "beat-the-number": "+3 to par", "rescue-job": "Lost 4-1" },
   );
   assert.deepEqual(myPuzzleDays([{ format: "beat-the-number", result: { won: true, cost: 38, par: 38 } }]), {
-    "beat-the-number": "Even par",
+    "beat-the-number": "Par",
   });
   assert.deepEqual(myPuzzleDays([{ format: "beat-the-number", result: { won: false, cost: 20, par: 38 } }]), {
     "beat-the-number": "Lost the series",

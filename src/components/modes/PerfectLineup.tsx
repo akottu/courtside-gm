@@ -1,5 +1,6 @@
 import PlayerCard from "@/components/draft/PlayerCard";
 import { ROSTER_POSITIONS } from "@/domain/types";
+import { lineupRowKey } from "./lineupRowKey";
 import type { PerfectBreakdown } from "@/domain/modes/perfectTeam";
 
 interface Props {
@@ -35,7 +36,7 @@ export default function PerfectLineup({ title, breakdown, highlight = false }: P
         {roster.map((entry, i) =>
           entry ? (
             <PlayerCard
-              key={entry.player.id}
+              key={lineupRowKey(entry, i)}
               player={entry.player}
               size="row"
               slotIndex={i}
@@ -43,7 +44,7 @@ export default function PerfectLineup({ title, breakdown, highlight = false }: P
             />
           ) : (
             <div
-              key={i}
+              key={lineupRowKey(null, i)}
               className="flex min-h-12 items-center gap-2 rounded-xl border-2 border-dashed border-neutral-800 px-2 text-xs text-neutral-500"
             >
               <span className="w-6 text-center text-3xs font-bold text-neutral-400">{ROSTER_POSITIONS[i]}</span>

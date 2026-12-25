@@ -56,7 +56,7 @@ export default function BeatNumberBoard({
         <PerfectLineup title="The team to beat" breakdown={target} />
       </div>
 
-      <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+      <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
         {puzzle.market.map(({ player, price }) => {
           const on = picked.includes(player.id);
           const blocked = !on && full;

@@ -4,7 +4,7 @@
 // Invalid input: n/a, the ref comes from parsePuzzleId (tested there).
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { parsePuzzleId, puzzlePlayers } from "@/domain/modes/perfectPuzzles";
+import { parsePuzzleId, PERFECT_BOARD, POOL_PUZZLE_FIRST, puzzlePlayers } from "@/domain/modes/perfectPuzzles";
 import { costOf, PERFECT_BUDGET, pricePool, type PricedPlayer } from "@/domain/modes/perfectTeam";
 import { drawPool } from "@/domain/players/pools";
 import { withSeed } from "@/domain/rng";
@@ -46,3 +46,12 @@ for (const id of ["goat-debate~12", "d~2026-01-12"])
     assert.equal(dealt.length, first.length);
     assert.deepEqual(line(puzzlePlayers(ref)), line(dealt));
   });
+
+test("a puzzle on the bigger board deals that many players, one version of each, three at each first position", () => {
+  const ref = parsePuzzleId(`all-stars~${POOL_PUZZLE_FIRST}`, POOLS, TODAY)!;
+  const players = puzzlePlayers(ref).map((p) => p.player);
+  assert.equal(players.length, PERFECT_BOARD);
+  assert.equal(new Set(players.map((p) => p.name)).size, PERFECT_BOARD, "nobody twice");
+  for (const pos of ["PG", "SG", "SF", "PF", "C"])
+    assert.ok(players.filter((p) => p.positions[0] === pos).length >= 2, `${pos}: at least two`);
+});

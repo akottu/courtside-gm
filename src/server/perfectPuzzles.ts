@@ -9,7 +9,7 @@ import {
   puzzleRatingChange,
   puzzleResult,
   puzzleStartRating,
-  PUZZLES_PER_POOL,
+  offeredPuzzleNumber,
   cpuPuzzlePicks,
   type PuzzleRef,
   type PuzzleResult,
@@ -88,10 +88,8 @@ export async function nextPuzzle(db: SupabaseClient, userId: string): Promise<{ 
   const seen = new Set<string>();
   for (let i = 0; i < CANDIDATES * 3 && candidates.length < CANDIDATES; i++) {
     // Server-side choice of which puzzle to offer: not game randomness, so plain Math.random.
-    const id = poolPuzzleId(
-      pools[Math.floor(Math.random() * pools.length)],
-      1 + Math.floor(Math.random() * PUZZLES_PER_POOL),
-    );
+    // Only puzzles on the current board (offeredPuzzleNumber): the older ones stay playable by link.
+    const id = poolPuzzleId(pools[Math.floor(Math.random() * pools.length)], offeredPuzzleNumber(Math.random()));
     if (seen.has(id)) continue;
     seen.add(id);
     candidates.push(parsePuzzleId(id, pools, today)!);

@@ -135,7 +135,7 @@ export function myPuzzleDays(rows: readonly MyPuzzleDayRaw[]): Partial<Record<Da
         break;
       case "beat-the-number": {
         const toPar = (r.cost ?? 0) - (r.par ?? 0);
-        out[format] = !r.won ? "Lost the series" : toPar === 0 ? "Even par" : `${toPar > 0 ? "+" : ""}${toPar} to par`;
+        out[format] = !r.won ? "Lost the series" : toPar === 0 ? "Par" : `${toPar > 0 ? "+" : ""}${toPar} to par`;
         break;
       }
       case "rescue-job":
