@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import Icon from "@/components/ui/Icon";
 import { card } from "@/components/ui";
 import { TRAILERS } from "@/content/trailers";
-import { latestTrailer, trailerEmbed, trailerLink, trailerThumb } from "@/domain/site/trailers";
+import { latestTrailer, shortLink, trailerEmbed, trailerLink, trailerThumb } from "@/domain/site/trailers";
 import { useHomeNow } from "./HomeSeed";
 
 /**
@@ -18,6 +18,7 @@ export default function TrailerSlot() {
   const [now, setNow] = useState(homeNow);
   useEffect(() => setNow(new Date()), []);
   const trailer = latestTrailer(TRAILERS, now);
+  const short = trailer ? shortLink(trailer, now) : null;
   const [playing, setPlaying] = useState(false);
   useEffect(() => setPlaying(false), [trailer?.youtubeId]);
 
@@ -76,13 +77,29 @@ export default function TrailerSlot() {
           </span>
         </button>
       )}
-      {trailer?.href && (
-        <Link
-          href={trailer.href}
-          className="flex items-center justify-end gap-1 text-xs font-bold text-brand-400 transition hover:text-brand-300"
-        >
-          Play {trailer.mode} <Icon name="arrow_forward" />
-        </Link>
+      {trailer && (trailer.href || short) && (
+        <div className="flex items-center justify-between gap-3 text-xs font-bold">
+          {short ? (
+            <a
+              href={short}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1 text-neutral-400 transition hover:text-white"
+            >
+              <Icon name="smart_display" /> Watch the Short
+            </a>
+          ) : (
+            <span />
+          )}
+          {trailer.href && (
+            <Link
+              href={trailer.href}
+              className="flex items-center gap-1 text-brand-400 transition hover:text-brand-300"
+            >
+              Play {trailer.mode} <Icon name="arrow_forward" />
+            </Link>
+          )}
+        </div>
       )}
     </section>
   );
