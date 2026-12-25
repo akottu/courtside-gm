@@ -60,4 +60,28 @@ export const TRAILERS: readonly Trailer[] = [
     shortId: "fsNvO4Z5n44",
     shortPostedAt: "2026-12-30T21:00:00-05:00",
   },
+  {
+    mode: "X-Factor",
+    youtubeId: "ZkK_4_LCTjQ",
+    postedAt: "2026-12-31T15:00:00-05:00",
+    href: "/x-factor",
+    shortId: "DKs0EKlxlMQ",
+    shortPostedAt: "2026-12-31T21:00:00-05:00",
+  },
+  {
+    mode: "Gauntlet",
+    youtubeId: "IjJdrnbJa40",
+    postedAt: "2027-01-01T15:00:00-05:00",
+    href: "/gauntlet",
+    shortId: "x0sVhfiZkEU",
+    shortPostedAt: "2027-01-01T21:00:00-05:00",
+  },
+  {
+    mode: "Nomination",
+    youtubeId: "aKPxCYzNu0k",
+    postedAt: "2027-01-02T15:00:00-05:00",
+    href: "/nomination",
+    shortId: "KNGSHEyBaxM",
+    shortPostedAt: "2027-01-02T21:00:00-05:00",
+  },
 ];
