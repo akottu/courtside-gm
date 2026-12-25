@@ -100,4 +100,19 @@ export const TRAILERS: readonly Trailer[] = [
     shortId: "aruDDpT3UaY",
     shortPostedAt: "2027-01-04T21:00:00-05:00",
   },
+  {
+    mode: "Weekly Challenge",
+    youtubeId: "DJDcI3F_aPc",
+    postedAt: "2027-01-05T15:00:00-05:00",
+    shortId: "qWItdlBsOTU",
+    shortPostedAt: "2027-01-05T21:00:00-05:00",
+  },
+  {
+    mode: "Package Deal",
+    youtubeId: "zyyXQPWSeac",
+    postedAt: "2027-01-06T15:00:00-05:00",
+    href: "/package-deal",
+    shortId: "6iVLEykSWFo",
+    shortPostedAt: "2027-01-06T21:00:00-05:00",
+  },
 ];
