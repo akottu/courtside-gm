@@ -11,6 +11,9 @@ export type Trailer = {
   postedAt: string;
   /** Where to play the mode, if it has its own page. */
   href?: string;
+  /** Its Short's video id, and when the Short goes public (it posts after the trailer). */
+  shortId?: string;
+  shortPostedAt?: string;
 };
 
 /** The newest trailer posted by `now`, or null before the first one. */
@@ -33,3 +36,11 @@ export const trailerEmbed = (t: Trailer) =>
 
 /** The video on YouTube itself. */
 export const trailerLink = (t: Trailer) => `https://www.youtube.com/watch?v=${encodeURIComponent(t.youtubeId)}`;
+
+/** The trailer's Short on YouTube, once it's public; null before then or if it has none. */
+export function shortLink(t: Trailer, now: Date): string | null {
+  if (!t.shortId) return null;
+  const at = t.shortPostedAt === undefined ? Date.parse(t.postedAt) : Date.parse(t.shortPostedAt);
+  if (!Number.isFinite(at) || at > now.getTime()) return null;
+  return `https://www.youtube.com/shorts/${encodeURIComponent(t.shortId)}`;
+}
