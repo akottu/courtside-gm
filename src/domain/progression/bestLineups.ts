@@ -244,6 +244,29 @@ export function courtSpots(labels: readonly string[]): CourtSpot[] {
   });
 }
 
+/**
+ * How far the starters' cards on a court have to shrink so no two overlap (1: they fit as they are). Two cards
+ * clear each other when the distance between their spots is at least a card's width across, or a card's height
+ * down, plus `gap`. `court` and `card` are in the same units (pixels on the page); a card or court with no size
+ * yet (not laid out) needs no shrinking.
+ */
+export function seatScale(
+  spots: readonly CourtSpot[],
+  court: { width: number; height: number },
+  card: { width: number; height: number },
+  gap = 4,
+): number {
+  if (!(card.width > 0 && card.height > 0 && court.width > 0 && court.height > 0)) return 1;
+  let scale = 1;
+  for (let i = 0; i < spots.length; i++)
+    for (let j = i + 1; j < spots.length; j++) {
+      const across = (Math.abs(spots[i].x - spots[j].x) / 100) * court.width - gap;
+      const down = (Math.abs(spots[i].y - spots[j].y) / 100) * court.height - gap;
+      scale = Math.min(scale, Math.max(across / card.width, down / card.height));
+    }
+  return Math.max(0, scale);
+}
+
 /** A GM's Franchise of the Month team in one month, as franchise_teams holds it. */
 export interface FranchiseMonthTeam {
   month: string;

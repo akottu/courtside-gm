@@ -17,6 +17,7 @@ import {
   vsPoolLine,
   modeIdOf,
   resultLine,
+  seatScale,
 } from "@/domain/progression/bestLineups";
 import { GM_POSITIONS } from "@/domain/modes/fullGm";
 import { allCoaches, coachView } from "@/domain/modes/franchiseCoach";
@@ -138,6 +139,36 @@ test("starters stand at their spots: point guard at the top, wings on the wings,
   const [pg, sg, sf, pf, c] = courtSpots(["PG", "SG", "SF", "PF", "C"]);
   assert.ok(pg.y > sg.y && sg.y > pf.y, "the guard is farthest from the rim, the bigs nearest");
   assert.ok(sf.x < 50 && sg.x > 50 && pf.x < 50 && c.x > 50);
+});
+
+// The Franchise roster's court beside its bench: about 500 px across (50:47), cards 128 x 165.
+const FIVE = courtSpots(["PG", "SG", "SF", "PF", "C"]);
+const COURT = { width: 500, height: 470 };
+/** Whether any two cards, scaled by `s`, overlap at their spots. */
+const overlap = (court: typeof COURT, card: { width: number; height: number }, s: number) =>
+  FIVE.some((a, i) =>
+    FIVE.slice(i + 1).some(
+      (b) =>
+        (Math.abs(a.x - b.x) / 100) * court.width < card.width * s &&
+        (Math.abs(a.y - b.y) / 100) * court.height < card.height * s,
+    ),
+  );
+
+test("cards too big for their court shrink, all by the same amount, until no two overlap", () => {
+  const card = { width: 128, height: 165 };
+  assert.ok(overlap(COURT, card, 1), "at full size the wing and the big beside him overlap");
+  const s = seatScale(FIVE, COURT, card);
+  assert.ok(s < 1 && s > 0.5, `shrunk, not shrunk away: ${s}`);
+  assert.ok(!overlap(COURT, card, s), "shrunk, none overlap");
+});
+
+test("cards that already fit their court keep their size", () => {
+  assert.equal(seatScale(FIVE, { width: 1100, height: 1034 }, { width: 128, height: 165 }), 1);
+});
+
+test("before the court or the cards are laid out (no size yet), nothing shrinks", () => {
+  assert.equal(seatScale(FIVE, { width: 0, height: 0 }, { width: 128, height: 165 }), 1);
+  assert.equal(seatScale(FIVE, COURT, { width: 0, height: 0 }), 1);
 });
 
 test("a Blacktop three spreads out: the guard on top, the wing on the left wing, the big right of the rim", () => {
