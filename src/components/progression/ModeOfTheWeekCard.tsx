@@ -65,28 +65,29 @@ export default function ModeOfTheWeekCard({ expanded, onToggle }: { expanded: bo
         <li>Free to play even if the mode or the pool is locked for you.</li>
         <li>When the week ends, the top five are paid: {prizeLine(MODE_WEEK_PRIZES)}.</li>
       </EventInfo>
-      <div className="flex flex-wrap-reverse items-start justify-between gap-x-3 gap-y-1 pr-7 md:self-start">
-        <div className="min-w-0">
-          <h2 id="mode-week-h" className="text-xs font-bold uppercase tracking-[0.14em] text-pink-300">
-            <Icon name={EVENT_ICONS.modeWeek} className="mr-1 text-sm" /> Mode of the week
-            {past && <span className="text-pink-300/60"> &middot; last week</span>}
-          </h2>
-          <p className="mt-1.5 flex items-center gap-2 text-[22px] font-extrabold text-white">
+      {/* The countdown sits on the title's line, at every width. */}
+      <div className="min-w-0 pr-7 md:self-start">
+        <h2 id="mode-week-h" className="text-xs font-bold uppercase tracking-[0.14em] text-pink-300">
+          <Icon name={EVENT_ICONS.modeWeek} className="mr-1 text-sm" /> Mode of the week
+          {past && <span className="text-pink-300/60"> &middot; last week</span>}
+        </h2>
+        <div className="mt-1.5 flex items-center justify-between gap-3">
+          <p className="min-w-0 flex items-center gap-2 text-[22px] font-extrabold text-white">
             {mode && <EmojiIcon emoji={mode.emoji} style={{ color: mode.color }} />}
             {mode?.name ?? shown.mode}
           </p>
+          <span className="inline-flex shrink-0 items-center gap-1 text-xs text-neutral-400">
+            {past ? (
+              <>
+                <Icon name="flag" /> Final
+              </>
+            ) : (
+              <>
+                <Icon name="schedule" /> {mounted ? timeLeft(week.endsAt, now) : null}
+              </>
+            )}
+          </span>
         </div>
-        <span className="inline-flex shrink-0 items-center gap-1 text-xs text-neutral-400">
-          {past ? (
-            <>
-              <Icon name="flag" /> Final
-            </>
-          ) : (
-            <>
-              <Icon name="schedule" /> {mounted ? timeLeft(week.endsAt, now) : null}
-            </>
-          )}
-        </span>
       </div>
       {me ? (
         <RankLine

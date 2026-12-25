@@ -98,19 +98,20 @@ export default function FranchiseCard({ expanded, onToggle }: { expanded: boolea
           quarterfinalists {COINS.FRANCHISE_QUARTERFINAL}.
         </li>
       </EventInfo>
-      <div className="flex flex-wrap-reverse items-start justify-between gap-x-3 gap-y-1 pr-7 md:self-start">
-        <div className="min-w-0">
-          <h2 id="franchise-h" className="text-xs font-bold uppercase tracking-[0.14em] text-orange-300">
-            Franchise of the month
-          </h2>
-          <p className="mt-1.5 flex items-center gap-2 text-[22px] font-extrabold text-white">
+      {/* The countdown sits on the title's line, at every width. */}
+      <div className="min-w-0 pr-7 md:self-start">
+        <h2 id="franchise-h" className="text-xs font-bold uppercase tracking-[0.14em] text-orange-300">
+          Franchise of the month
+        </h2>
+        <div className="mt-1.5 flex items-center justify-between gap-3">
+          <p className="min-w-0 flex items-center gap-2 text-[22px] font-extrabold text-white">
             <Icon name={EVENT_ICONS.franchise} className="text-orange-300" />
             {monthName(month)}
           </p>
+          <span className="inline-flex shrink-0 items-center gap-1 text-xs text-neutral-400">
+            <Icon name="schedule" /> {mounted ? `${daysLeft} day${daysLeft === 1 ? "" : "s"} left` : null}
+          </span>
         </div>
-        <span className="inline-flex shrink-0 items-center gap-1 text-xs text-neutral-400">
-          <Icon name="schedule" /> {mounted ? `${daysLeft} day${daysLeft === 1 ? "" : "s"} left` : null}
-        </span>
       </div>
       <p className={`text-[15px] ${standing?.rank ? "text-neutral-200" : "text-neutral-300"}`}>
         {standing?.rank ? (
