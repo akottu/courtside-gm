@@ -84,4 +84,18 @@ export const TRAILERS: readonly Trailer[] = [
     shortId: "KNGSHEyBaxM",
     shortPostedAt: "2027-01-02T21:00:00-05:00",
   },
+  {
+    mode: "Sunk Cost",
+    youtubeId: "xeqhl4zoiiw",
+    postedAt: "2027-01-03T15:00:00-05:00",
+    href: "/sunk-cost",
+    shortId: "-zizKXjPeZU",
+    shortPostedAt: "2027-01-03T21:00:00-05:00",
+  },
+  {
+    mode: "Bidding War",
+    youtubeId: "QNXX9QVFNZ0",
+    postedAt: "2027-01-04T15:00:00-05:00",
+    href: "/bidding-war",
+  },
 ];
