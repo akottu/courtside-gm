@@ -52,5 +52,12 @@ export const TRAILERS: readonly Trailer[] = [
     shortId: "weksrjciypg",
     shortPostedAt: "2026-12-29T21:00:00-05:00",
   },
-  { mode: "Deficit", youtubeId: "2Fg6mUhTJ-s", postedAt: "2026-12-30T15:00:00-05:00", href: "/deficit" },
+  {
+    mode: "Deficit",
+    youtubeId: "2Fg6mUhTJ-s",
+    postedAt: "2026-12-30T15:00:00-05:00",
+    href: "/deficit",
+    shortId: "fsNvO4Z5n44",
+    shortPostedAt: "2026-12-30T21:00:00-05:00",
+  },
 ];
