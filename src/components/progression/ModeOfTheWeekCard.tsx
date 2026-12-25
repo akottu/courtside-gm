@@ -22,7 +22,7 @@ import ModeWeekStandings from "./ModeWeekStandings";
 import UnrankedRow from "./UnrankedRow";
 
 const btnMode =
-  "inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-[14px] bg-red-400 px-5 text-[15px] font-extrabold text-red-950 transition hover:bg-red-300 active:scale-[0.98]";
+  "inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-[14px] bg-pink-400 px-5 text-[15px] font-extrabold text-pink-950 transition hover:bg-pink-300 active:scale-[0.98]";
 
 /**
  * Mode of the Week on the home page: this week's mode, time left, your rank and
@@ -51,11 +51,11 @@ export default function ModeOfTheWeekCard({ expanded, onToggle }: { expanded: bo
   return (
     <section
       aria-labelledby="mode-week-h"
-      className={`relative flex w-full min-w-0 flex-col gap-2.5 rounded-[18px] border border-red-900/60 bg-[#170c0b] p-5 text-left md:grid md:grid-rows-subgrid ${
+      className={`relative flex w-full min-w-0 flex-col gap-2.5 rounded-[18px] border border-pink-900/60 bg-[#170b12] p-5 text-left md:grid md:grid-rows-subgrid ${
         expanded ? "md:row-span-6" : "md:row-span-3"
       }`}
     >
-      <EventInfo title="the Mode of the Week" color="#fca5a5">
+      <EventInfo title="the Mode of the Week" color="#f9a8d4">
         <li>
           One mode all week, Thursday to Wednesday, against a {DIFFICULTY_LABELS[shown.cpu]} CPU, the same for everyone.
         </li>
@@ -67,9 +67,9 @@ export default function ModeOfTheWeekCard({ expanded, onToggle }: { expanded: bo
       </EventInfo>
       <div className="flex flex-wrap-reverse items-start justify-between gap-x-3 gap-y-1 pr-7 md:self-start">
         <div className="min-w-0">
-          <h2 id="mode-week-h" className="text-xs font-bold uppercase tracking-[0.14em] text-red-300">
+          <h2 id="mode-week-h" className="text-xs font-bold uppercase tracking-[0.14em] text-pink-300">
             <Icon name={EVENT_ICONS.modeWeek} className="mr-1 text-sm" /> Mode of the week
-            {past && <span className="text-red-300/60"> &middot; last week</span>}
+            {past && <span className="text-pink-300/60"> &middot; last week</span>}
           </h2>
           <p className="mt-1.5 flex items-center gap-2 text-[22px] font-extrabold text-white">
             {mode && <EmojiIcon emoji={mode.emoji} style={{ color: mode.color }} />}
@@ -92,7 +92,7 @@ export default function ModeOfTheWeekCard({ expanded, onToggle }: { expanded: bo
         <RankLine
           past={past}
           rank={myRank}
-          rankClass="text-red-300"
+          rankClass="text-pink-300"
           seriesResult={me.series_result}
           won={me.user_won}
           power={me.team_rating}

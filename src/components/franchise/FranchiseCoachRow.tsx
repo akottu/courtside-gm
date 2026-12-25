@@ -1,6 +1,6 @@
 import CoachBadge from "./CoachBadge";
 import { liftsShort, type FranchiseCoachView } from "@/domain/modes/franchiseCoach";
-import { FRANCHISE_PINK } from "@/components/franchise/franchiseColors";
+import { FRANCHISE_COLOR } from "@/components/franchise/franchiseColors";
 import { tierText } from "@/components/ui/tierStyle";
 import AdjustmentGap from "./AdjustmentGap";
 import NetAdjustment from "@/components/ui/NetAdjustment";
@@ -34,9 +34,9 @@ export default function FranchiseCoachRow({
   return (
     <div
       className="flex min-w-0 items-center gap-1.5 rounded-xl border-2 bg-gradient-to-r from-neutral-900 to-neutral-950 px-1.5 py-1.5"
-      style={{ borderColor: `${FRANCHISE_PINK}55` }}
+      style={{ borderColor: `${FRANCHISE_COLOR}55` }}
     >
-      <span className="w-6 shrink-0 text-center text-3xs font-bold" style={{ color: FRANCHISE_PINK }}>
+      <span className="w-6 shrink-0 text-center text-3xs font-bold" style={{ color: FRANCHISE_COLOR }}>
         HC
       </span>
       <CoachBadge team={coach.team} className="h-8 w-8" />
@@ -44,7 +44,7 @@ export default function FranchiseCoachRow({
         <p className="truncate text-[13px] font-bold leading-tight text-white">{coach.name}</p>
         <p className="truncate text-3xs leading-tight text-neutral-500">
           {coach.team} · {coach.styleLabel} ·{" "}
-          <span className="font-mono font-bold" style={{ color: FRANCHISE_PINK }}>
+          <span className="font-mono font-bold" style={{ color: FRANCHISE_COLOR }}>
             +{coach.boost}
           </span>{" "}
           to {liftsShort(coach.style) || coach.lifts}
