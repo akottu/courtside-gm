@@ -70,7 +70,7 @@ window.THUMBS = {
     mode: "X-Factor",
     hero: "LeBron James",
     sub: "TRAIT: STAR-STRUCK",
-    top: "SECRET TRAITS",
+    top: "TRAITS SWING GAMES",
     you: "$3",
     sides: ["pink", "indigo"],
   },
