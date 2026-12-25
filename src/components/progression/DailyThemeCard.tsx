@@ -176,28 +176,29 @@ export default function DailyThemeCard({
         <li>The top five are paid the next day: {prizeLine(REWARDS)}.</li>
         <li>Free to play even if the pool is locked for you.</li>
       </EventInfo>
-      <div className="flex flex-wrap-reverse items-start justify-between gap-x-3 gap-y-1 pr-7 md:self-start">
-        <div className="min-w-0">
-          <h2 id="daily-h" className="text-xs font-bold uppercase tracking-[0.14em] text-emerald-300">
-            <Icon name={EVENT_ICONS.daily} className="mr-1 text-sm" /> Daily draft
-            {past && <span className="text-emerald-300/60"> &middot; yesterday</span>}
-          </h2>
-          <p className="mt-1.5 flex items-center gap-2.5 text-[22px] font-extrabold text-white">
+      {/* The countdown sits on the title's line, at every width. */}
+      <div className="min-w-0 pr-7 md:self-start">
+        <h2 id="daily-h" className="text-xs font-bold uppercase tracking-[0.14em] text-emerald-300">
+          <Icon name={EVENT_ICONS.daily} className="mr-1 text-sm" /> Daily draft
+          {past && <span className="text-emerald-300/60"> &middot; yesterday</span>}
+        </h2>
+        <div className="mt-1.5 flex items-center justify-between gap-3">
+          <p className="min-w-0 flex items-center gap-2.5 text-[22px] font-extrabold text-white">
             <ThemeMark theme={shownTheme} className="text-[26px]" />
             <span className="min-w-0">{shownTheme.name}</span>
           </p>
+          <span className="inline-flex shrink-0 items-center gap-1 text-xs text-neutral-400">
+            {past ? (
+              <>
+                <Icon name="flag" /> Final
+              </>
+            ) : (
+              <>
+                <Icon name="schedule" /> {mounted ? timeLeft(resetsAt, now) : null}
+              </>
+            )}
+          </span>
         </div>
-        <span className="inline-flex shrink-0 items-center gap-1 text-xs text-neutral-400">
-          {past ? (
-            <>
-              <Icon name="flag" /> Final
-            </>
-          ) : (
-            <>
-              <Icon name="schedule" /> {mounted ? timeLeft(resetsAt, now) : null}
-            </>
-          )}
-        </span>
       </div>
       {mine ? (
         <RankLine
