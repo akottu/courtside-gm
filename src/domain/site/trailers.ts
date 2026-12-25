@@ -27,12 +27,12 @@ export function latestTrailer(list: readonly Trailer[], now: Date): Trailer | nu
   return best;
 }
 
-/** The video's thumbnail (YouTube's 480x360 one, letterboxed to 16:9 by the page). */
-export const trailerThumb = (t: Trailer) => `https://i.ytimg.com/vi/${encodeURIComponent(t.youtubeId)}/hqdefault.jpg`;
-
-/** The player, privacy-enhanced (no cookies until it plays), starting at once since it loads on a click. */
+/**
+ * The player, privacy-enhanced (no cookies until it plays). No autoplay: the viewer presses YouTube's own play
+ * button, so the play counts as a view on YouTube.
+ */
 export const trailerEmbed = (t: Trailer) =>
-  `https://www.youtube-nocookie.com/embed/${encodeURIComponent(t.youtubeId)}?autoplay=1&rel=0`;
+  `https://www.youtube-nocookie.com/embed/${encodeURIComponent(t.youtubeId)}?rel=0`;
 
 /** The video on YouTube itself. */
 export const trailerLink = (t: Trailer) => `https://www.youtube.com/watch?v=${encodeURIComponent(t.youtubeId)}`;

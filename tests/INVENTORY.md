@@ -6,7 +6,7 @@ Every action a player or the server can take, read from the code, and the tests 
 - **Tests** (generated): the test files that import the rule, reach the route and name the op, visit the page, or name the database function or table. Guard tests (`api/guards/`) cover every route's refusal of callers without credentials.
 - **Happy / Sad / Invalid** (written by people): `yes` when a test in the Tests column checks that path, `missing`, or `n/a: <reason>` when the path can't happen. **Notes** (written by people): anything a reader needs, e.g. “only reached through X”.
 
-**1062 actions: 1040 have all three paths, 22 are missing at least one, 0 are unreviewed.**
+**1061 actions: 1039 have all three paths, 22 are missing at least one, 0 are unreviewed.**
 
 ## API /api/account/admin
 
@@ -1215,7 +1215,6 @@ Every action a player or the server can take, read from the code, and the tests 
 | `site/trailers.ts shortLink` | [unit/site/trailerUrls.test.ts](unit/site/trailerUrls.test.ts) | yes | yes | yes |  |
 | `site/trailers.ts trailerEmbed` | [unit/site/trailerUrls.test.ts](unit/site/trailerUrls.test.ts) | yes | n/a: a link builder has no failure case | yes |  |
 | `site/trailers.ts trailerLink` | [unit/site/trailerUrls.test.ts](unit/site/trailerUrls.test.ts) | yes | n/a: a link builder has no failure case | yes |  |
-| `site/trailers.ts trailerThumb` | [unit/site/trailerUrls.test.ts](unit/site/trailerUrls.test.ts) | yes | n/a: a link builder has no failure case | yes |  |
 
 ## Game rules: top level
 

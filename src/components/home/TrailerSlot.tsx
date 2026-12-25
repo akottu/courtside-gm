@@ -5,12 +5,13 @@ import { useEffect, useState } from "react";
 import Icon from "@/components/ui/Icon";
 import { card } from "@/components/ui";
 import { TRAILERS } from "@/content/trailers";
-import { latestTrailer, shortLink, trailerEmbed, trailerLink, trailerThumb } from "@/domain/site/trailers";
+import { latestTrailer, shortLink, trailerEmbed, trailerLink } from "@/domain/site/trailers";
 import { useHomeNow } from "./HomeSeed";
 
 /**
- * The home page's trailer: the newest mode trailer on YouTube. It shows the video's picture and loads YouTube's
- * player only when it's played, so the page stays light. Before the first trailer, it says they're coming.
+ * The home page's trailer: the newest mode trailer in YouTube's own player, so a play is a click on YouTube's button
+ * and counts as a view there. The player loads lazily, as it scrolls near. Before the first trailer, it says they're
+ * coming.
  */
 export default function TrailerSlot() {
   const homeNow = useHomeNow();
@@ -19,8 +20,6 @@ export default function TrailerSlot() {
   useEffect(() => setNow(new Date()), []);
   const trailer = latestTrailer(TRAILERS, now);
   const short = trailer ? shortLink(trailer, now) : null;
-  const [playing, setPlaying] = useState(false);
-  useEffect(() => setPlaying(false), [trailer?.youtubeId]);
 
   return (
     <section aria-labelledby="trailer-h" className={`${card} flex min-w-0 flex-col gap-2.5 px-4 py-3`}>
@@ -49,33 +48,16 @@ export default function TrailerSlot() {
           <p className="text-sm font-bold text-neutral-300">Coming soon</p>
           <p className="text-xs text-neutral-500">A trailer for every game mode, a new one each day.</p>
         </div>
-      ) : playing ? (
+      ) : (
         <iframe
+          key={trailer.youtubeId}
           src={trailerEmbed(trailer)}
           title={`${trailer.mode} trailer`}
+          loading="lazy"
           className="aspect-video w-full rounded-xl border-0 bg-black"
-          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+          allow="encrypted-media; picture-in-picture; fullscreen"
           allowFullScreen
         />
-      ) : (
-        <button
-          type="button"
-          onClick={() => setPlaying(true)}
-          aria-label={`Play the ${trailer.mode} trailer`}
-          className="group relative aspect-video w-full overflow-hidden rounded-xl bg-black"
-        >
-          {/* YouTube's own thumbnail, straight from its image host: next/image would proxy it through Vercel. */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={trailerThumb(trailer)}
-            alt=""
-            loading="lazy"
-            className="h-full w-full object-cover opacity-90 transition group-hover:opacity-100"
-          />
-          <span className="absolute inset-0 m-auto flex h-14 w-14 items-center justify-center rounded-full bg-brand-500 text-3xl text-neutral-950 shadow-lg transition group-hover:scale-105">
-            <Icon name="play_arrow" />
-          </span>
-        </button>
       )}
       {trailer && (trailer.href || short) && (
         <div className="flex items-center justify-between gap-3 text-xs font-bold">
