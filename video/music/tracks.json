@@ -326,7 +326,7 @@
     "license": "NEFFEX releases his music free for creators to use with credit; put the credit line in every description.",
     "original": "Go.mp3 (90.0 BPM, 59 bars)",
     "recipe": "python3 video/tools/fit_song.py <song>.mp3 go <out dir> --cut 32-44 --short 20 (then keep the earlier Short: its json entry and go-short.wav)",
-    "modes": ["xfactor"],
+    "modes": ["gauntlet", "cinderella", "survivor", "playoff-run"],
     "edits": {
       "2m": {
         "file": "go-2m.wav",
@@ -739,7 +739,7 @@
     "license": "NEFFEX releases his music free for creators to use with credit; put the credit line in every description.",
     "original": "Winning.mp3 (84.5 BPM, 42 bars)",
     "recipe": "python3 video/tools/fit_song.py <song>.mp3 winning <out dir>",
-    "modes": [],
+    "modes": ["give-and-take"],
     "edits": {
       "2m": {
         "file": "winning-2m.wav",
@@ -831,7 +831,7 @@
     "license": "NEFFEX releases his music free for creators to use with credit; put the credit line in every description.",
     "original": "Enough.mp3 (104.987 BPM, 63 bars)",
     "recipe": "python3 video/tools/fit_song.py <song>.mp3 enough <out dir> --speed 1.1",
-    "modes": ["story-mode"],
+    "modes": ["perfect-team", "higher-or-lower", "power-golf", "rescue-job"],
     "edits": {
       "2m": {
         "file": "enough-2m.wav",
@@ -920,7 +920,7 @@
     "license": "NEFFEX releases his music free for creators to use with credit; put the credit line in every description.",
     "original": "Ruthless.mp3 (150.0 BPM, 140 bars)",
     "recipe": "python3 video/tools/fit_song.py <song>.mp3 ruthless <out dir> --speed 1.08",
-    "modes": ["gauntlet", "cinderella", "survivor", "playoff-run"],
+    "modes": ["xfactor"],
     "edits": {
       "2m": {
         "file": "ruthless-2m.wav",
@@ -968,7 +968,7 @@
     "license": "NEFFEX releases his music free for creators to use with credit; put the credit line in every description.",
     "original": "A Year Ago.mp3 (90.0 BPM, 64 bars)",
     "recipe": "python3 video/tools/fit_song.py <song>.mp3 a-year-ago <out dir> --speed 1.08",
-    "modes": [],
+    "modes": ["story-mode"],
     "edits": {
       "2m": {
         "file": "a-year-ago-2m.wav",
@@ -1011,7 +1011,7 @@
     "license": "NEFFEX releases his music free for creators to use with credit; put the credit line in every description.",
     "original": "Addict.mp3 (150.0 BPM, 122 bars)",
     "recipe": "python3 video/tools/fit_song.py <song>.mp3 addict <out dir> --speed 1.08",
-    "modes": [],
+    "modes": ["steal"],
     "edits": {
       "2m": {
         "file": "addict-2m.wav",
@@ -1057,7 +1057,7 @@
     "license": "NEFFEX releases his music free for creators to use with credit; put the credit line in every description.",
     "original": "Dreaming On.mp3 (150.0 BPM, 101 bars)",
     "recipe": "python3 video/tools/fit_song.py <song>.mp3 dreaming-on <out dir> --speed 1.08",
-    "modes": [],
+    "modes": ["downhill"],
     "edits": {
       "2m": {
         "file": "dreaming-on-2m.wav",
@@ -1094,6 +1094,144 @@
         },
         "template": "templates/auction-short (or run-short, franchise-short)",
         "note": "From the 2:00 edit's bar 24, rising in over a bar."
+      }
+    }
+  },
+  "something-you-could-never-own": {
+    "title": "Something You Could Never Own",
+    "artist": "NEFFEX",
+    "mood": "hype",
+    "credit": "Music: NEFFEX - Something You Could Never Own",
+    "license": "NEFFEX releases his music free for creators to use with credit; put the credit line in every description.",
+    "original": "Something You Could Never Own.mp3 (150.0 BPM, 104 bars)",
+    "recipe": "python3 video/tools/fit_song.py <song>.mp3 something-you-could-never-own <out dir> --speed 1.08",
+    "modes": ["locker-room"],
+    "edits": {
+      "2m": {
+        "file": "something-you-could-never-own-2m.wav",
+        "seconds": 120,
+        "bpm": 160.02,
+        "P": 0.374947,
+        "t0": 0.0394,
+        "sections_bars": {
+          "0": "mid",
+          "4": "mid",
+          "8": "loud",
+          "16": "loud",
+          "24": "mid",
+          "32": "loud",
+          "40": "loud",
+          "56": "loud",
+          "72": "mid"
+        },
+        "template": "templates/auction",
+        "note": "Bars [56, 80) cut, then x1.06682 to 2:00 (music/fits/something-you-could-never-own.json)."
+      },
+      "short": {
+        "file": "something-you-could-never-own-short.wav",
+        "seconds": 60,
+        "bpm": 160.02,
+        "P": 0.374947,
+        "t0": 0.0,
+        "sections_bars": {
+          "0": "loud",
+          "8": "loud",
+          "24": "loud",
+          "40": "mid"
+        },
+        "template": "templates/auction-short",
+        "note": "From the 2:00 edit's bar 32, rising in over a bar."
+      }
+    }
+  },
+  "till-im-on-top": {
+    "title": "Till I'm on Top",
+    "artist": "NEFFEX",
+    "mood": "hype",
+    "credit": "Music: NEFFEX - Till I'm on Top",
+    "license": "NEFFEX releases his music free for creators to use with credit; put the credit line in every description.",
+    "original": "Till I'm on Top.mp3 (90.0 BPM, 63 bars)",
+    "recipe": "python3 video/tools/fit_song.py <song>.mp3 till-im-on-top <out dir> --speed 1.08",
+    "modes": ["pick-auction"],
+    "edits": {
+      "2m": {
+        "file": "till-im-on-top-2m.wav",
+        "seconds": 120,
+        "bpm": 95.5,
+        "P": 0.628243,
+        "t0": 1.913,
+        "sections_bars": {
+          "0": "mid",
+          "4": "loud",
+          "16": "mid",
+          "20": "loud",
+          "24": "mid",
+          "32": "loud",
+          "40": "mid"
+        },
+        "template": "templates/auction (or run)",
+        "note": "Bars [24, 40) cut, then x1.06116 to 2:00 (music/fits/till-im-on-top.json)."
+      },
+      "short": {
+        "file": "till-im-on-top-short.wav",
+        "seconds": 60,
+        "bpm": 95.5,
+        "P": 0.628243,
+        "t0": 0.0,
+        "sections_bars": {
+          "0": "loud",
+          "4": "mid",
+          "12": "loud",
+          "20": "mid"
+        },
+        "template": "templates/auction-short (or run-short)",
+        "note": "From the 2:00 edit's bar 20, rising in over a bar."
+      }
+    }
+  },
+  "never-coming-down": {
+    "title": "Never Coming Down",
+    "artist": "The Soundlings",
+    "mood": "hype",
+    "credit": "Music: The Soundlings - Never Coming Down",
+    "license": "Check the license where it was downloaded before posting, and use the credit line it asks for.",
+    "original": "Never Coming Down.mp3 (145.0 BPM, 86 bars)",
+    "recipe": "python3 video/tools/fit_song.py <song>.mp3 never-coming-down <out dir> --speed 1.08",
+    "modes": ["the-cut", "sealed-list", "read-the-room", "tag-team"],
+    "edits": {
+      "2m": {
+        "file": "never-coming-down-2m.wav",
+        "seconds": 120,
+        "bpm": 156.01,
+        "P": 0.38458,
+        "t0": 0.0335,
+        "sections_bars": {
+          "0": "quiet",
+          "8": "mid",
+          "12": "mid",
+          "28": "loud",
+          "36": "mid",
+          "40": "loud",
+          "52": "loud",
+          "64": "loud"
+        },
+        "template": "templates/auction (or run)",
+        "note": "Bars [64, 72) cut, then x1.07596 to 2:00 (music/fits/never-coming-down.json)."
+      },
+      "short": {
+        "file": "never-coming-down-short.wav",
+        "seconds": 60,
+        "bpm": 156.01,
+        "P": 0.38458,
+        "t0": 0.0,
+        "sections_bars": {
+          "0": "mid",
+          "4": "loud",
+          "16": "loud",
+          "28": "loud"
+        },
+        "template": "templates/auction-short (or run-short)",
+        "note": "From the 2:00 edit's bar 36, rising in over a bar."
       }
     }
   }

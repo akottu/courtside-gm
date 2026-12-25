@@ -39,15 +39,15 @@ isn't all 1v1; the group modes last, because they need several people online at 
 | 27  | Power Golf             | puzzle    | Enough                                                      |
 | 28  | Give and Take          | 1v1       | Winning                                                     |
 | 29  | Survivor               | solo      | Go                                                          |
-| 30  | Locker Room            | 1v1       |                                                             |
-| 31  | Pick Auction           | 1v1       |                                                             |
+| 30  | Locker Room            | 1v1       | Something You Could Never Own |
+| 31  | Pick Auction           | 1v1       | Till I'm on Top |
 | 32  | Rescue Job             | puzzle    | Enough                                                      |
 | 33  | Stock Market           | 1v1       | Changing                                                    |
 | 34  | Story Mode             | solo      | A Year Ago (the mode isn't built yet: a coming-soon teaser) |
-| 35  | The Cut                | group     |                                                             |
-| 36  | Sealed List            | group     |                                                             |
-| 37  | Read the Room          | group     |                                                             |
-| 38  | Tag Team               | group     |                                                             |
+| 35  | The Cut                | group     | Never Coming Down (The Soundlings) |
+| 36  | Sealed List            | group     | Never Coming Down (The Soundlings) |
+| 37  | Read the Room          | group     | Never Coming Down (The Soundlings) |
+| 38  | Tag Team               | group     | Never Coming Down (The Soundlings) |
 
 Made: 01-16, 18-21, 23, 24, 29 and 33 (trailer and Short each). The 1v1 modes are made from
 `templates/auction` (+ `-short`), the solo runs from `templates/run`, Franchise of the Month from
@@ -55,5 +55,5 @@ Made: 01-16, 18-21, 23, 24, 29 and 33 (trailer and Short each). The 1v1 modes ar
 played on the engine (`tools/play_mode.ts`, `play_run.ts`, `play_playoff.ts`; Franchise replays a real month's
 claims, `play_franchise.ts`), and each song's bars by `tools/fit_song.py`.
 
-Still to find songs for: Steal, Downhill, Give and Take, Locker Room, Pick Auction, one puzzle song, one group song.
+Every mode has a song.
 Trailers use songs with vocals only.
