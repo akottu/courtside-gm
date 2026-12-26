@@ -56,12 +56,12 @@ describe("buying a mode", { concurrency: true }, () => {
   // ── Happy path ──────────────────────────────────────────────────────────────
 
   test("a player who has put a mode on sale and can afford it buys it: its price is taken once and it's kept with what they own", async () => {
-    const player = await playerWith(BLACKTOP.cost + 50, ["ring:bronze"]);
+    const player = await playerWith(BLACKTOP.cost + 50, ["ring:TANGERINE"]);
     await gamesIn(player.id, "cpu");
     const res = await buy({ kind: "mode", id: "blacktop" }, player);
     assert.equal(res.status, 200);
     assert.deepEqual(await res.json(), { ok: true });
-    assert.deepEqual(await wallet(player), { coins: 50, owned: ["ring:bronze", modeItem("blacktop")] });
+    assert.deepEqual(await wallet(player), { coins: 50, owned: ["ring:TANGERINE", modeItem("blacktop")] });
   });
 
   test("a last-tier mode on sale (Falling Price games) can be bought with nothing before it open, for exactly its price", async () => {

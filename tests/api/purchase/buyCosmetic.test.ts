@@ -1,6 +1,6 @@
 /**
- * Action: a signed-in player buys a cosmetic (a ring, a name color or a jersey, or a premium ring or color,
- * court or header; a premium set's piece buys all four of the set's pieces) or a tier II or III of any of them
+ * Action: a signed-in player buys a cosmetic (a ring, a name color or a jersey, a Premium ring or name color, or a
+ * Premium court or header; a Premium set's piece buys both of the set's pieces) or a higher tier of any of them
  * with coins (POST /api/purchase, { kind: "cosmetic", id }). Runs against the
  * local Supabase stack: real sign-in, real database, the real route.
  */
@@ -8,7 +8,6 @@ import { test, before, describe } from "node:test";
 import assert from "node:assert/strict";
 import { COINS } from "@/domain/progression/coins";
 import { cosmeticPrice, tierOnePrice } from "@/domain/progression/lockerSlots";
-import { tierPrice } from "@/domain/progression/cosmeticTiers";
 import { errorOf, post, useLocalStack, type TestPlayer } from "../../helpers/localSupabase";
 import { earnAchievements, playerWithProfile, profileOf, raceBefore, writeTo } from "../../helpers/economyApi";
 
@@ -19,8 +18,8 @@ before(async () => {
   ({ POST } = await import("@/app/api/purchase/route"));
 });
 
-const RING = "ring:bronze";
-const RING_COST = tierOnePrice("ring", "bronze")!;
+const RING = "ring:TANGERINE";
+const RING_COST = tierOnePrice("ring", "TANGERINE")!;
 const COLOR = "color:ATL";
 const COLOR_COST = tierOnePrice("color", "ATL")!;
 /** Michael Jordan's jersey (players.json id 1): a Galaxy jersey, at the Galaxy price. */
@@ -91,12 +90,12 @@ describe("buying a cosmetic", { concurrency: true }, () => {
     assert.deepEqual(await wallet(player), { coins: 1000, cosmetics: [RING] });
   });
 
-  test("a premium set's ring buys the whole set at tier I for one price; its court at II upgrades all three", async () => {
+  test("a premium set's banner buys the whole set at tier I for one price; its court at II upgrades both", async () => {
     const [I, II] = COINS.PREMIUM_PRICES;
-    const set = ["ring:dynasty", "header:set-dynasty", "court:set-dynasty"];
+    const set = ["header:set-dynasty", "court:set-dynasty"];
     const player = await playerWith(I + II + 7);
     await earnAchievements(player.id, ["won-500"]); // the set's achievement (Win 500 series)
-    assert.equal((await buy({ kind: "cosmetic", id: "ring:dynasty" }, player)).status, 200);
+    assert.equal((await buy({ kind: "cosmetic", id: "header:set-dynasty" }, player)).status, 200);
     assert.deepEqual(await wallet(player), { coins: II + 7, cosmetics: set });
     assert.equal((await buy({ kind: "cosmetic", id: "court:set-dynasty@2" }, player)).status, 200);
     assert.deepEqual(await wallet(player), { coins: 7, cosmetics: [...set, ...set.map((id) => `${id}@2`)] });
@@ -110,13 +109,21 @@ describe("buying a cosmetic", { concurrency: true }, () => {
     assert.deepEqual(await wallet(player), { coins: 3, cosmetics: ["color:dynasty", "color:dynasty@2"] });
   });
 
-  test("a player with a set's old name color buying a piece gets the set's three pieces, and keeps the name color", async () => {
+  test("a Premium ring is just bought, with no achievement, at its own price, and comes on its own", async () => {
+    const [I, II] = COINS.RING_PRICES.premium;
+    const player = await playerWith(I + II + 3);
+    assert.equal((await buy({ kind: "cosmetic", id: "ring:dynasty" }, player)).status, 200);
+    assert.equal((await buy({ kind: "cosmetic", id: "ring:dynasty@2" }, player)).status, 200);
+    assert.deepEqual(await wallet(player), { coins: 3, cosmetics: ["ring:dynasty", "ring:dynasty@2"] });
+  });
+
+  test("a player with a set's old name color buying a piece gets the set's two pieces, and keeps the name color", async () => {
     const player = await playerWith(COINS.PREMIUM_PRICES[0], ["color:GOLD"]);
     await earnAchievements(player.id, ["won-1000"]);
     assert.equal((await buy({ kind: "cosmetic", id: "header:set-gold" }, player)).status, 200);
     assert.deepEqual(await wallet(player), {
       coins: 0,
-      cosmetics: ["color:GOLD", "ring:championship", "header:set-gold", "court:set-gold"],
+      cosmetics: ["color:GOLD", "header:set-gold", "court:set-gold"],
     });
   });
 
@@ -128,14 +135,14 @@ describe("buying a cosmetic", { concurrency: true }, () => {
     assert.deepEqual(await wallet(player), { coins: 0, cosmetics: ["court:BOS", "header:aurora"] });
   });
 
-  test("an achievement ring, a jersey and a court each upgrade to II, then III, at their own tier prices", async () => {
+  test("a solid ring, a jersey and a court each upgrade to II, then III, at their own tier prices", async () => {
     const items = [RING, JERSEY, "court:BOS"];
     const steps = items.flatMap((id) => [`${id}@2`, `${id}@3`]);
     const cost = steps.reduce((sum, id) => sum + cosmeticPrice(id)!, 0);
     const player = await playerWith(cost + 3, items);
     for (const id of steps) assert.equal((await buy({ kind: "cosmetic", id }, player)).status, 200, id);
     assert.deepEqual(await wallet(player), { coins: 3, cosmetics: [...items, ...steps] });
-    assert.equal(cosmeticPrice(`${RING}@2`), tierPrice(RING_COST, 2));
+    assert.equal(cosmeticPrice(`${RING}@2`), COINS.RING_PRICES.solid[1]);
   });
 
   test("a jersey goes on past III: IV and V, each at its own tier price; past V isn't for sale", async () => {
@@ -209,7 +216,8 @@ describe("buying a cosmetic", { concurrency: true }, () => {
       "jersey:999999999",
       "jersey:999999999@2",
       "jersey:12-lakers-9",
-      "ring:bronze@6",
+      "ring:TANGERINE@6",
+      "ring:bronze",
       "hat:bronze",
       "ring",
     ]) {

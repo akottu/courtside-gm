@@ -19,7 +19,7 @@ import { eventually, playerWith, profileRow } from "../../../helpers/journeyFlow
 
 const browser = useBrowser();
 
-const RING = "bronze";
+const RING = "TANGERINE";
 const LABEL = RINGS[RING].label;
 const II = cosmeticPrice(`ring:${RING}@2`)!;
 const III = cosmeticPrice(`ring:${RING}@3`)!;

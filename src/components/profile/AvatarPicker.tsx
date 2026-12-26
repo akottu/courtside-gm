@@ -9,7 +9,7 @@ import { ACHIEVEMENTS } from "@/domain/progression/achievements";
 import { useAchievements } from "@/hooks/AchievementsContext";
 import { useAuth } from "@/hooks/AuthContext";
 import { useCoins } from "@/hooks/useCoins";
-import { buildStyle, FAMILY_OF, NAME_COLORS, RINGS, type ProfileStyle } from "@/domain/progression/cosmetics";
+import { buildStyle, NAME_COLORS, RINGS, type ProfileStyle } from "@/domain/progression/cosmetics";
 import { JERSEY_MIN_RATING } from "@/domain/players/jerseyCatalog";
 import {
   CATEGORY_LABELS,
@@ -417,18 +417,15 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
       {tab === "ring" &&
         ringGroups.map((group, g) => (
           <Fragment key={g}>
-            {category === "colors" && FAMILY_OF.ring[group[0]] && (
-              <p className="-mb-1 mt-4 text-3xs font-semibold uppercase tracking-widest text-neutral-500">
-                {FAMILY_OF.ring[group[0]]}
-              </p>
-            )}
-            <div className="mt-3 grid grid-cols-4 gap-2 sm:grid-cols-8">
+            <div
+              className={`mt-3 grid grid-cols-4 gap-2 ${category === "colors" ? "sm:grid-cols-6" : "sm:grid-cols-8"}`}
+            >
               {group.map((id) => {
                 const free = isKitKey(id);
                 const price = tierOnePrice("ring", id) ?? 0;
                 const purchased = free || isPurchased(`ring:${id}`);
-                // Only Premium is earned first (anything bought before that rule stays theirs).
-                const achievementEarned = purchased || category !== "premium" || rewards.rings.has(id);
+                // Every ring is just bought, Premium ones included.
+                const achievementEarned = true;
                 const owned = achievementEarned && purchased;
                 const canBuy = achievementEarned && !purchased && coins >= price;
                 const state = stateOf(achievementEarned, purchased);
@@ -460,7 +457,9 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
                   </button>
                 );
               })}
-              <Hooks count={emptyHooks("ring", group.length)} />
+              <Hooks
+                count={category === "colors" ? emptyHooks("ringSolid", group.length) : emptyHooks("ring", group.length)}
+              />
             </div>
           </Fragment>
         ))}

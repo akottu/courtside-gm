@@ -1,17 +1,16 @@
 import { COINS } from "./coins";
 
 /**
- * Every cosmetic comes in five tiers (SLOT_TOP_TIER). Tier I is got the way it
- * always was (earned through its achievement and bought, or bought outright for
- * premium ones); II to V are upgrades bought on top, each needing the one below.
- * Higher tiers move: what II to IV add depends on the slot (see the effect
- * ladders) and skips anything the item already does at tier I; V is each slot's
- * most dynamic effect, in the item's own colors. Jerseys have their own ladder
- * of sheens: silver, gold, diamond, prism.
+ * Every cosmetic comes in five tiers (SLOT_TOP_TIER). Tier I is bought (a few
+ * Premium courts and banners are earned through an achievement first); II to V
+ * are upgrades bought on top, each needing the one below. Names and rings build
+ * up a look at a time and only move at V (nameColors.ts, ringStyles.ts); courts
+ * and banners climb their ladders below. Jerseys have their own ladder of
+ * sheens: silver, gold, diamond, prism.
  *
  * Owned tiers are cosmetic ids in profiles.purchased_cosmetics: tier I is the
- * bare id ("ring:gold", "jersey:23", "court:BOS"), the others carry "@2" to
- * "@5" ("ring:gold@2"). The tier worn lives in the style (cosmetics.ts).
+ * bare id ("ring:SKY", "jersey:23", "court:BOS"), the others carry "@2" to
+ * "@5" ("ring:SKY@2"). The tier worn lives in the style (cosmetics.ts).
  */
 
 export type Tier = 1 | 2 | 3 | 4 | 5;
@@ -42,11 +41,11 @@ export function tierPrice(base: number, tier: Tier): number {
   return base * COINS.TIER_PRICE_STEPS[tier - 1];
 }
 
-/** The cosmetic id for an item's tier ("ring:gold", "ring:gold@2"). */
+/** The cosmetic id for an item's tier ("ring:SKY", "ring:SKY@2"). */
 export const tierItem = (slot: Slot, key: string, tier: Tier): string =>
   `${slot}:${key}${tier === 1 ? "" : `@${tier}`}`;
 
-/** "ring:gold@2" -> { slot: "ring", key: "gold", tier: 2 }; null for anything else. */
+/** "ring:SKY@2" -> { slot: "ring", key: "SKY", tier: 2 }; null for anything else. */
 export function parseTierItem(id: string): { slot: Slot; key: string; tier: Tier } | null {
   const m = /^(jersey|color|ring|court|header):([A-Za-z0-9_-]+)(?:@([2-5]))?$/.exec(id);
   if (!m) return null;
@@ -75,25 +74,6 @@ export function bestTier(slot: Slot, key: string, owned: readonly string[]): Upp
 }
 
 /**
- * The effects an item shows at a tier: what it has at tier I, plus one more
- * from the slot's ladder for each tier from II to IV (skipping those it already
- * has), and at V the ladder's last rung, whatever the item does.
- */
-export function tierEffects<E extends string>(ladder: readonly E[], base: readonly E[], tier: Tier): Set<E> {
-  const on = new Set(base);
-  const top = ladder[ladder.length - 1];
-  let extra = Math.min(tier, 4) - 1;
-  for (const effect of ladder.slice(0, -1)) {
-    if (extra === 0) break;
-    if (on.has(effect)) continue;
-    on.add(effect);
-    extra--;
-  }
-  if (tier === 5) on.add(top);
-  return on;
-}
-
-/**
  * What a court shows at a tier. A court with a story (the Premium ones): spotlights from II, then its story an act
  * at a time, III to V (one, two, then all three acts). Any other court climbs COURT_LADDER, keeping each tier's
  * effects on the way up. Either way it keeps what it does at tier I.
@@ -112,16 +92,6 @@ export function courtTierShow(
   return { effects, acts: tier <= 2 ? 0 : ((tier - 2) as 1 | 2 | 3) };
 }
 
-/**
- * What higher tiers add, by slot, in order; the last rung is tier V's: a name's
- * shine (a light gliding across the letters as its glow swells), a ring's comet
- * of light inside a halo of its own colors, a court's or banner's spotlights. A rung before it that an
- * item can only reach because it already does an earlier one at tier I
- * ("glints" on a court that shimmers, a banner that flows) keeps every tier
- * adding something.
- */
-export const RING_EFFECTS = ["spin", "glow", "glints", "halo"] as const;
-export const NAME_EFFECTS = ["flow", "glow", "glints", "shine"] as const;
 /**
  * A court's effects. Tier I looks some Premium courts have: "shimmer" (a polished floor with a light sweeping
  * across) and "glow" (glowing lines). The rest are what tiers add (COURT_LADDER): "mirror" (the floor reflects the
@@ -199,7 +169,8 @@ export const TIER_BLURBS: Record<Slot, Record<UpperTier, string>> = {
   jersey: { 2: "silver sheen", 3: "gold sheen", 4: "diamond sheen", 5: "prism" },
   // Names differ by kind: nameColors NAME_TIER_BLURBS.
   color: { 2: "", 3: "", 4: "", 5: "" },
-  ring: { 2: "spins", 3: "spins faster and glows", 4: "adds glints", 5: "a comet circles it" },
+  // Rings differ by kind: ringStyles RING_TIER_BLURBS.
+  ring: { 2: "", 3: "", 4: "", 5: "" },
   court: { 2: "mirror shine, the city glows", 3: "LED lines", 4: "center pulse", 5: "spotlights and confetti" },
   // Banners differ by kind: BANNER_BLURBS.
   header: BANNER_BLURBS.gradient,

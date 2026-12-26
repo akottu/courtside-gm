@@ -28,10 +28,10 @@ const richWardrobe = (overrides: Partial<Wardrobe> = {}): Wardrobe => ({
 /** The shop's price for a cosmetic id, or undefined if the shop doesn't sell it. */
 const shopPrice = (item: string): number | undefined => cosmeticPrice(item) ?? undefined;
 
-/** Whether an item needs an achievement first: a jersey, or a Premium ring, court or banner (names are just bought). */
+/** Whether an item needs an achievement first: a jersey, or a Premium court or banner (names and rings are just bought). */
 function needsUnlock(item: string): boolean {
   const it = parseTierItem(item);
-  return !it || it.slot === "jersey" || (it.slot !== "color" && isPremiumItem(it.slot, it.key));
+  return !it || it.slot === "jersey" || (it.slot !== "color" && it.slot !== "ring" && isPremiumItem(it.slot, it.key));
 }
 
 // ── Happy ───────────────────────────────────────────────────────────
@@ -68,9 +68,20 @@ test("a bot with no picture yet buys a jersey and puts it on, even with only the
   assert.ok(first?.wear?.avatar?.startsWith("jersey:"), JSON.stringify(first));
 });
 
+test("a bot that has earned nothing still buys Premium rings and their upgrades: rings are just bought", () => {
+  const premium = new Set<string>();
+  for (const bot of BOTS)
+    for (let visit = 0; visit < 200; visit++) {
+      const item = planBotErrand(bot, richWardrobe({ achievements: [], pools: [] }), visit)?.buy?.item ?? "";
+      const it = parseTierItem(item);
+      if (it?.slot === "ring" && isPremiumItem("ring", it.key)) premium.add(item);
+    }
+  assert.ok(premium.size > 0, "some bot bought a Premium ring");
+});
+
 // ── Sad ─────────────────────────────────────────────────────────────
 
-test("a bot that has earned nothing and has no pools on offer buys only what needs no achievement (Colors, Teams, any name)", () => {
+test("a bot that has earned nothing and has no pools on offer buys only what needs no achievement (Colors, Teams, any name or ring)", () => {
   for (const bot of BOTS) {
     for (let visit = 0; visit < 40; visit++) {
       const a = planBotErrand(bot, richWardrobe({ achievements: [], pools: [] }), visit);
@@ -128,11 +139,12 @@ test("a bot never buys a premium upgrade without the tier below, and never steps
     for (let visit = 0; visit < 200; visit++) {
       const fresh = planBotErrand(bot, richWardrobe(), visit);
       assert.ok(!/@[23]$/.test(fresh?.buy?.item ?? ""), `${bot.name} skipped a tier: ${fresh?.buy?.item}`);
-      const owner = richWardrobe({ cosmetics: ["ring:dynasty", "ring:dynasty@2", "ring:dynasty@3", "ring:eclipse"] });
+      const owner = richWardrobe({ cosmetics: ["ring:dynasty", "ring:dynasty@2", "ring:dynasty@3", "ring:prism"] });
       const a = planBotErrand(bot, owner, visit);
       if (a?.wear?.ring === "dynasty") assert.equal(a.wear.ringTier, 3, `${bot.name} stepped down`);
       if (a?.buy?.item.endsWith("@2") || a?.buy?.item.endsWith("@3")) {
-        assert.equal(a.buy.item, "ring:eclipse@2", `${bot.name} upgraded without the tier below`);
+        // Only Prism's II (it owns Prism's I); or a Premium name's II, with its I in hand (none is).
+        assert.equal(a.buy.item, "ring:prism@2", `${bot.name} upgraded without the tier below`);
         upgrades++;
       }
     }

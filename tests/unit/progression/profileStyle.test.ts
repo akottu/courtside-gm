@@ -43,6 +43,12 @@ test("an unknown color or ring, a title over 40 characters and a non-string avat
   const stored = `style:${JSON.stringify({ a: "jersey:1", c: "NOT-A-COLOR", r: "not-a-ring", t: "x".repeat(41) })}`;
   assert.deepEqual(parseStyle(stored), { avatar: "jersey:1" });
   assert.deepEqual(parseStyle(`style:${JSON.stringify({ a: 5, c: COLOR })}`), { avatar: null, color: COLOR });
+  assert.deepEqual(parseStyle('style:{"a":"jersey:1","r":"cherry","rt":2}'), { avatar: "jersey:1" }, "a retired ring");
+  assert.deepEqual(
+    parseStyle('style:{"a":"jersey:1","r":"toString"}'),
+    { avatar: "jersey:1" },
+    "a name off the prototype",
+  );
 });
 
 // ── Premium (ring and color tiers, court, header) ────────────────────
@@ -135,10 +141,10 @@ test("a kit dresses every slot not chosen: the pinny, its name color, ring, cour
 });
 
 test("what's chosen is worn over the kit, and a kit's look reads back as it was built", () => {
-  const s = parseStyle('style:{"d":"moss","a":"jersey:1","r":"cherry","k":"BOS"}');
+  const s = parseStyle('style:{"d":"moss","a":"jersey:1","r":"HOTRED","k":"BOS"}');
   assert.deepEqual(
     [s.avatar, s.ring, s.court, s.color, s.header],
-    ["jersey:1", "cherry", "BOS", "kit-moss", "kit-moss"],
+    ["jersey:1", "HOTRED", "BOS", "kit-moss", "kit-moss"],
   );
   assert.deepEqual(parseStyle(buildStyle(s)), s);
 });
@@ -155,12 +161,12 @@ test("a default has no tiers", () => {
 });
 
 test("an unknown kit is ignored, and a value with no kit (a guest, the CPU) keeps its empty slots", () => {
-  assert.deepEqual(parseStyle('style:{"d":"neon","r":"cherry"}'), { avatar: null, ring: "cherry" });
+  assert.deepEqual(parseStyle('style:{"d":"neon","r":"HOTRED"}'), { avatar: null, ring: "HOTRED" });
   assert.deepEqual(parseStyle(null), { avatar: null });
 });
 
 test("every slot's tier reads back up to V; past V is dropped", () => {
-  const s = parseStyle('style:{"a":"jersey:1","at":5,"r":"cherry","rt":4,"c":"glacier","ct":6}');
+  const s = parseStyle('style:{"a":"jersey:1","at":5,"r":"HOTRED","rt":4,"c":"glacier","ct":6}');
   assert.deepEqual([s.avatarTier, s.ringTier, s.colorTier], [5, 4, undefined]);
 });
 
