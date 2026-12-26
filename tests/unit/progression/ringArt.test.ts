@@ -1,9 +1,9 @@
 /**
  * Action: an avatar ring drawn at its tier (ringArt, src/domain/progression/ringStyles.ts; components/ui/Avatar
  * draws its layers). Each kind builds up a look at a time, and only tier V moves:
- * - solid: plain, outlined, net, a shine, the shine circling;
- * - team: alternating panels, a split, the split with a stripe of the third color round it, thirds, the thirds turning;
- * - premium: beads, a segmented gradient, a gradient, the gradient with a shine, the colors turning.
+ * - solid: plain, outlined, net, four quadrants with a shine, the quadrants turning left as the shine circles right;
+ * - team: alternating panels, a split, a thin border of the third color between the halves, thirds, the thirds turning;
+ * - premium: beads, segments each one solid color, the gradient in segments, a gradient, the colors turning.
  * The fine details (an outline's edges, a net's lines, a segmented gradient's gaps) stay a pixel or more at any size.
  *
  * Sad path: no ring, or a practice kit's (one plain color at any tier). Invalid input: a retired, unknown or
@@ -11,7 +11,7 @@
  */
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { RINGS, ringArt, type RingArt } from "@/domain/progression/ringStyles";
+import { RINGS, ringArt, segments, type RingArt } from "@/domain/progression/ringStyles";
 import { NAME_COLORS, outlineTint } from "@/domain/progression/nameColors";
 import { kitKey } from "@/domain/progression/practiceKits";
 
@@ -32,7 +32,7 @@ test("the rings match the names: the same twelve solids and team colors, and eac
   assert.deepEqual([count("solid"), count("team"), count("premium")], [12, 40, 16]);
 });
 
-test("a solid (Sky Hook): plain, then outlined in a pale tint, then a net of its dark shade, then a shine", () => {
+test("a solid (Sky Hook): plain, outlined in a pale tint, a net of its dark shade, then four quadrants with a shine", () => {
   const [color, dark] = RINGS.SKY.colors;
   assert.deepEqual(ringArt("SKY", 1), { layers: [{ background: color }] });
   const two = ringArt("SKY", 2, 44)!;
@@ -45,15 +45,27 @@ test("a solid (Sky Hook): plain, then outlined in a pale tint, then a net of its
   assert.equal(net.layers[0].background, color);
   assert.equal((net.layers[1].background.match(/repeating-linear-gradient/g) ?? []).length, 2, "lines both ways");
   assert.ok(net.layers[1].background.includes(`${dark} 0 max(1px,`), "lines never under a pixel");
-  const four = ringArt("SKY", 4)!;
-  assert.deepEqual([four.layers[0].background, four.layers[1].light, four.layers[1].spin], [color, true, undefined]);
+  const four = ringArt("SKY", 4, 44)!;
+  assert.deepEqual(
+    four.layers.map((l) => [l.background === color, l.mask, !!l.light, l.spin]),
+    [
+      [true, segments(4, 44), false, undefined],
+      [false, segments(4, 44), true, undefined],
+    ],
+    "the color and its shine both cut into the same four quadrants, held still",
+  );
   assert.ok(![1, 2, 3, 4].some((t) => moves(ringArt("SKY", t as 1))), "only tier V moves");
 });
 
-test("a solid's tier V is its plain color with the shine circling it", () => {
-  const five = ringArt("SKY", 5)!;
-  assert.equal(five.layers[0].background, RINGS.SKY.colors[0]);
-  assert.deepEqual([five.layers[1].spin, five.layers[1].light], ["cw", true]);
+test("a solid's tier V turns its quadrants left while the shine circles right", () => {
+  const five = ringArt("SKY", 5, 44)!;
+  assert.deepEqual(
+    five.layers.map((l) => [l.mask, l.spin, !!l.light]),
+    [
+      [segments(4, 44), "ccw", false],
+      [undefined, "cw", true],
+    ],
+  );
 });
 
 test("a small ring's outline is still a pixel each side: a third of its 3px band", () => {
@@ -61,15 +73,22 @@ test("a small ring's outline is still a pixel each side: a third of its 3px band
   assert.ok(Math.abs(from - 1 / 3) < 1e-9 && Math.abs(to - 2 / 3) < 1e-9, `${from} ${to}`);
 });
 
-test("a team (Lakers): panels of two colors, a split, a stripe of the third round the split, then thirds", () => {
+test("a team (Lakers): panels of two colors, a split, a thin border of the third where the halves meet, then thirds", () => {
   const [gold, purple, white] = RINGS.LAL.colors;
   assert.deepEqual(hexes(ringArt("LAL", 1)), [gold, purple]);
   assert.deepEqual(hexes(ringArt("LAL", 2)), [gold, purple]);
-  const three = ringArt("LAL", 3)!;
-  assert.deepEqual(hexes(three), [gold, purple, white]);
-  assert.deepEqual(three.layers[1].band, [1 / 3, 2 / 3], "the stripe round the middle of the band");
+  const three = ringArt("LAL", 3, 44)!;
+  assert.deepEqual(hexes(three), [gold, purple, white, white], "a border at each of the two seams");
+  assert.equal(three.layers[1].band, undefined, "across the whole band, not a stripe round it");
   assert.deepEqual(hexes(ringArt("LAL", 4)), [gold, purple, white]);
   assert.ok(![1, 2, 3, 4].some((t) => moves(ringArt("LAL", t as 1))), "only tier V moves");
+});
+
+test("a small ring's borders between the halves are wider in degrees, so they're still a pixel and a half", () => {
+  const width = (size: number) =>
+    Number(/ 0 ([\d.]+)deg,transparent/.exec(ringArt("LAL", 3, size)!.layers[1].background)![1]);
+  assert.ok(width(20) > width(44));
+  assert.ok((width(20) / 360) * Math.PI * 20 >= 1.49);
 });
 
 test("a team's tier V turns its thirds", () => {
@@ -81,28 +100,37 @@ test("a team's tier V turns its thirds", () => {
   assert.equal(five.layers[0].spin, "cw");
 });
 
-test("a Premium ring (Inferno): beads at I, a segmented gradient at II, a gradient at III, the gradient with a shine at IV", () => {
+test("a Premium ring (Inferno): beads, solid-color segments, the gradient in segments, then a gradient", () => {
   const colors = RINGS.inferno.colors;
+  const [red, orange, yellow] = colors;
   assert.deepEqual(ringArt("inferno", 1), { layers: [], beads: colors });
   const two = ringArt("inferno", 2, 44)!;
-  assert.match(
-    two.layers[0].mask!,
-    /^repeating-conic-gradient\(#000 0 26\.74deg,transparent 26\.74deg 30deg\)$/,
-    "12 segments",
+  assert.equal(two.layers[0].mask, segments(12, 44), "twelve segments");
+  assert.deepEqual(
+    hexes(two),
+    Array.from({ length: 12 }, (_, i) => [red, orange, yellow][i % 3]),
+    "each one color, in turn",
   );
-  assert.deepEqual(hexes(two), [...colors, colors[0]], "a gradient that loops round");
-  assert.deepEqual(ringArt("inferno", 3), { layers: [{ background: two.layers[0].background }] });
-  const four = ringArt("inferno", 4)!;
-  assert.deepEqual([four.layers[0].background, four.layers[1].light], [two.layers[0].background, true]);
+  const three = ringArt("inferno", 3, 44)!;
+  assert.deepEqual([hexes(three), three.layers[0].mask], [[red, orange, yellow, red], segments(12, 44)]);
+  assert.deepEqual(ringArt("inferno", 4), { layers: [{ background: three.layers[0].background }] });
   assert.ok(![1, 2, 3, 4].some((t) => moves(ringArt("inferno", t as 1))), "only tier V moves");
 });
 
-test("a small ring's segments have wider gaps, so they still show (at least a pixel and a quarter at the edge)", () => {
-  const gap = (size: number) =>
-    30 - Number(/transparent ([\d.]+)deg/.exec(ringArt("inferno", 2, size)!.layers[0].mask!)![1]);
-  assert.ok(gap(20) > gap(44), `${gap(20)}deg at 20px, ${gap(44)}deg at 44px`);
-  assert.ok((gap(20) / 360) * Math.PI * 20 >= 1.249);
-  assert.equal(gap(200), 3, "never under a tenth of a segment");
+test("a five-color gradient (Prism) has ten segments, twice through its colors", () => {
+  assert.equal(ringArt("prism", 2, 44)!.layers[0].mask, segments(10, 44));
+  assert.equal(hexes(ringArt("prism", 2, 44)).length, 10);
+});
+
+test("segments keep a gap of a pixel and a quarter at the ring's edge, never under a tenth of a segment", () => {
+  const gap = (n: number, size: number) => {
+    const [, end, step] = /#000 0 ([\d.]+)deg,transparent [\d.]+deg ([\d.]+)deg/.exec(segments(n, size))!.map(Number);
+    return step - end;
+  };
+  assert.ok((gap(12, 20) / 360) * Math.PI * 20 >= 1.249, "at 20px");
+  assert.ok(gap(12, 20) > gap(12, 44), "wider in degrees on a small ring");
+  assert.ok(Math.abs(gap(12, 400) - 3) < 0.01, "a tenth of a segment on a big one");
+  assert.ok(Math.abs(gap(4, 400) - 9) < 0.01);
 });
 
 test("a Premium ring's tier V turns its colors round, with no shine", () => {

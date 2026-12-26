@@ -14,16 +14,17 @@ import type { Tier, UpperTier } from "./cosmeticTiers";
  * - team: a franchise's three colors;
  * - premium: a gradient of three or more clearly different colors.
  *
- * The tiers build up, one look at a time (never stacked effects), and only tier V moves. Each tier is the ring's
- * side of the same look a name has at that tier (nameColors.ts):
- * - solid: plain, outlined, net (a crosshatch), a shine, the shine circling;
- * - team: alternating panels of the first two colors (a name's alternating letters), a split, the split with a
- *   stripe of the third color round it (a name's jersey stripes), thirds, the thirds turning;
- * - premium: beads in the colors in turn (a name's letters), a segmented gradient (a name's sliced gradient), a
- *   gradient, the gradient with a shine, the colors turning round (a name's colors sliding along).
+ * The tiers build up, one look at a time (never stacked effects), and only tier V moves. They go tier for tier
+ * with a name's (nameColors.ts): the same idea on a ring as on letters where one fits both.
+ * - solid: plain, outlined, net (a crosshatch), four quadrants with a shine, the quadrants turning one way as the
+ *   shine circles the other;
+ * - team: alternating panels of the first two colors (a name's alternating letters), a split, the split with a thin
+ *   border of the third color where the halves meet (a name's jersey stripes), thirds, the thirds turning;
+ * - premium: beads in the colors in turn (a name's letters), segments each one solid color, the gradient cut into
+ *   segments, a gradient, the colors turning round (a name's colors sliding along).
  *
  * Every look is drawn to show at the smallest sizes too: the band is never under 3px (ringBand), and a net's lines
- * and a segmented gradient's gaps are at least a pixel wide whatever the size.
+ * and the gaps between segments are at least a pixel wide whatever the size.
  *
  * What a ring looks like (ringArt) is plain data, layers of CSS backgrounds; components/ui/Avatar draws it.
  */
@@ -80,9 +81,9 @@ export const ringOf = (id: string | undefined): Ring | undefined =>
 
 /** What each tier of a ring looks like, by kind, in a few words (the locker's tier chips). */
 export const RING_TIER_BLURBS: Record<Exclude<RingKind, "kit">, Record<UpperTier, string>> = {
-  solid: { 2: "outline", 3: "net", 4: "shine", 5: "the shine circling" },
-  team: { 2: "split", 3: "a stripe round the split", 4: "thirds", 5: "the thirds turning" },
-  premium: { 2: "segmented gradient", 3: "gradient", 4: "gradient with a shine", 5: "the colors turning" },
+  solid: { 2: "outline", 3: "net", 4: "quadrants with a shine", 5: "quadrants and shine circling" },
+  team: { 2: "split", 3: "a border between the halves", 4: "thirds", 5: "the thirds turning" },
+  premium: { 2: "segments", 3: "segmented gradient", 4: "gradient", 5: "the colors turning" },
 };
 
 /** How thick a ring's band is round a picture `size` pixels wide: never under 3px, so its look shows. */
@@ -147,43 +148,69 @@ export function ringArt(id: string | undefined, tier: Tier = 1, size = 44): Ring
           `repeating-linear-gradient(${angle}deg,${dark} 0 max(1px,1.6%),transparent max(1px,1.6%) max(4px,6.5%))`;
         return { layers: [{ background: color }, { background: `${lines(45)},${lines(-45)}` }] };
       }
-      if (tier === 4) return { layers: [{ background: color }, { background: SHINE, light: true }] };
-      return { layers: [{ background: color }, { background: TRAVELLING_LIGHT, spin: "cw", light: true }] };
+      // Four quadrants of the color with a shine on them; at V the quadrants turn left as the shine circles right.
+      const quadrants = { background: color, mask: segments(4, size) };
+      if (tier === 4) return { layers: [quadrants, { background: SHINE, light: true, mask: segments(4, size) }] };
+      return {
+        layers: [
+          { ...quadrants, spin: "ccw" },
+          { background: TRAVELLING_LIGHT, spin: "cw", light: true },
+        ],
+      };
     }
     case "team": {
       const [a, b, third] = c;
       if (tier === 1) return { layers: [{ background: panels(a, b) }] };
       if (tier === 2) return { layers: [{ background: `conic-gradient(from ${SPLIT_FROM}deg,${a} 0 50%,${b} 50%)` }] };
-      // The split with a stripe of the third color round the middle of the band, a third of it wide.
-      if (tier === 3)
+      // The split with a thin border of the third color where the halves meet (like a name's jersey stripes).
+      if (tier === 3) {
+        const w = gapDegrees(size, 1.5);
+        const from = SPLIT_FROM - w / 2;
         return {
           layers: [
             { background: `conic-gradient(from ${SPLIT_FROM}deg,${a} 0 50%,${b} 50%)` },
-            { background: third, band: [1 / 3, 2 / 3] },
+            {
+              background: `conic-gradient(from ${from}deg,${third} 0 ${w}deg,transparent ${w}deg 180deg,${third} 180deg ${180 + w}deg,transparent ${180 + w}deg)`,
+            },
           ],
         };
+      }
       const thirds = `conic-gradient(from ${SPLIT_FROM}deg,${a} 0 33.34%,${b} 33.34% 66.67%,${third} 66.67%)`;
       return { layers: [{ background: thirds, ...(tier === 5 ? { spin: "cw" as const } : {}) }] };
     }
     case "premium": {
       if (tier === 1) return { layers: [], beads: c };
+      // About twelve segments, a whole number of times through the colors: at II each one solid color, at III the
+      // gradient cut into them.
+      const n = Math.max(1, Math.round(12 / c.length)) * c.length;
       if (tier === 2) {
-        // Twelve segments, a gap after each at least a pixel and a quarter wide at the ring's edge.
-        const end = +(30 - Math.max(3, (360 * 1.25) / (Math.PI * size))).toFixed(2);
-        return {
-          layers: [
-            {
-              background: conic(c),
-              mask: `repeating-conic-gradient(#000 0 ${end}deg,transparent ${end}deg 30deg)`,
-            },
-          ],
-        };
+        const step = 360 / n;
+        const stops = Array.from(
+          { length: n },
+          (_, i) => `${c[i % c.length]} ${+(i * step).toFixed(2)}deg ${+((i + 1) * step).toFixed(2)}deg`,
+        );
+        return { layers: [{ background: `conic-gradient(${stops.join(",")})`, mask: segments(n, size) }] };
       }
-      if (tier === 3) return { layers: [{ background: conic(c) }] };
-      if (tier === 4) return { layers: [{ background: conic(c) }, { background: SHINE, light: true }] };
+      if (tier === 3) return { layers: [{ background: conic(c), mask: segments(n, size) }] };
+      if (tier === 4) return { layers: [{ background: conic(c) }] };
       return { layers: [{ background: conic(c), spin: "cw" }] };
     }
   }
+}
+
+/** The width, in degrees, of a gap or border `px` pixels wide at the edge of a ring `size` pixels wide. */
+function gapDegrees(size: number, px: number): number {
+  return +((360 * px) / (Math.PI * size)).toFixed(2);
+}
+
+/**
+ * A mask cutting a ring into `n` equal segments, the gap after each at least a pixel and a quarter wide at the
+ * ring's edge (and never under a tenth of a segment), so the segments show at any size.
+ */
+export function segments(n: number, size: number): string {
+  const step = 360 / n;
+  const end = +(step - Math.max(step / 10, gapDegrees(size, 1.25))).toFixed(2);
+  return `repeating-conic-gradient(#000 0 ${end}deg,transparent ${end}deg ${+step.toFixed(2)}deg)`;
 }
 
 /**

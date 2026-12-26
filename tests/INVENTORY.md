@@ -6,7 +6,7 @@ Every action a player or the server can take, read from the code, and the tests 
 - **Tests** (generated): the test files that import the rule, reach the route and name the op, visit the page, or name the database function or table. Guard tests (`api/guards/`) cover every route's refusal of callers without credentials.
 - **Happy / Sad / Invalid** (written by people): `yes` when a test in the Tests column checks that path, `missing`, or `n/a: <reason>` when the path can't happen. **Notes** (written by people): anything a reader needs, e.g. “only reached through X”.
 
-**1069 actions: 1047 have all three paths, 22 are missing at least one, 0 are unreviewed.**
+**1070 actions: 1048 have all three paths, 22 are missing at least one, 0 are unreviewed.**
 
 ## API /api/account/admin
 
@@ -1005,6 +1005,7 @@ Every action a player or the server can take, read from the code, and the tests 
 | `progression/ringStyles.ts ringArt` | [unit/progression/ringArt.test.ts](unit/progression/ringArt.test.ts) | yes | yes | yes |  |
 | `progression/ringStyles.ts ringBand` | [unit/progression/ringBand.test.ts](unit/progression/ringBand.test.ts) | yes | yes | n/a: sizes are the components' own numbers |  |
 | `progression/ringStyles.ts ringOf` | [unit/progression/ringOf.test.ts](unit/progression/ringOf.test.ts) | yes | yes | yes |  |
+| `progression/ringStyles.ts segments` | [unit/progression/ringArt.test.ts](unit/progression/ringArt.test.ts) | yes | yes | n/a: counts and sizes are the ring code's own numbers |  |
 | `progression/shop.ts affordableUnlocks` | [unit/progression/shop.test.ts](unit/progression/shop.test.ts) | yes | yes | yes | Sad: too few coins, open modes and free pools left out. Invalid: negative coins open nothing. |
 | `progression/shop.ts isShopTab` | [unit/progression/shop.test.ts](unit/progression/shop.test.ts) | yes | n/a: a type guard; every refusal is invalid input | yes | Empty, wrong case, null and undefined are not tabs. |
 | `progression/shop.ts poolShop` | [unit/progression/shop.test.ts](unit/progression/shop.test.ts) | yes | yes | yes | Sad: owning every pool leaves nothing for sale or to earn. Invalid: unknown ids in purchases change nothing. |
