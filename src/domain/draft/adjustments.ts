@@ -35,13 +35,21 @@ export function playerAdjustments({
   return list.filter((a) => a.amount !== 0);
 }
 
-/** The net of a player's adjustments, to a tenth. */
-export function netAdjustment(adjustments: Adjustment[]): number {
-  return Math.round(adjustments.reduce((sum, a) => sum + a.amount, 0) * 10) / 10;
+/** An amount as players see it: to the nearest whole point, a half rounding away from zero (1.5 is 2, −1.5 is −2). */
+export function wholePoints(amount: number): number {
+  // To a tenth first, so a sum like 1.4999999 that's really 1.5 rounds up.
+  const tenths = Math.round(Math.abs(amount) * 10) / 10;
+  return Math.sign(amount) * Math.round(tenths) || 0;
 }
 
-/** A signed amount as the row writes it: "+2", "-3", "+1.5", "0". */
+/** The net of a player's adjustments, as the row shows it: to the nearest whole point. */
+export function netAdjustment(adjustments: Adjustment[]): number {
+  return wholePoints(adjustments.reduce((sum, a) => sum + a.amount, 0));
+}
+
+/** A signed amount as the row writes it, to the nearest whole point: "+2", "−3", "0". */
 export function signed(amount: number): string {
-  if (amount === 0) return "0";
-  return `${amount > 0 ? "+" : "−"}${Math.abs(amount)}`;
+  const whole = wholePoints(amount);
+  if (whole === 0) return "0";
+  return `${whole > 0 ? "+" : "−"}${Math.abs(whole)}`;
 }

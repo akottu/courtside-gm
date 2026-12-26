@@ -6,7 +6,7 @@ Every action a player or the server can take, read from the code, and the tests 
 - **Tests** (generated): the test files that import the rule, reach the route and name the op, visit the page, or name the database function or table. Guard tests (`api/guards/`) cover every route's refusal of callers without credentials.
 - **Happy / Sad / Invalid** (written by people): `yes` when a test in the Tests column checks that path, `missing`, or `n/a: <reason>` when the path can't happen. **Notes** (written by people): anything a reader needs, e.g. “only reached through X”.
 
-**1063 actions: 1041 have all three paths, 22 are missing at least one, 0 are unreviewed.**
+**1064 actions: 1042 have all three paths, 22 are missing at least one, 0 are unreviewed.**
 
 ## API /api/account/admin
 
@@ -447,6 +447,7 @@ Every action a player or the server can take, read from the code, and the tests 
 | `draft/adjustments.ts netAdjustment` | [unit/draft/adjustments.test.ts](unit/draft/adjustments.test.ts) | yes | yes | yes |  |
 | `draft/adjustments.ts playerAdjustments` | [unit/draft/adjustments.test.ts](unit/draft/adjustments.test.ts) | yes | yes | yes |  |
 | `draft/adjustments.ts signed` | [unit/draft/adjustments.test.ts](unit/draft/adjustments.test.ts) | yes | yes | n/a: any number is signed |  |
+| `draft/adjustments.ts wholePoints` | [unit/draft/adjustments.test.ts](unit/draft/adjustments.test.ts) | yes | yes | yes |  |
 | `draft/chemistry.ts chemistryBonuses` | [unit/draft/chemistryBonuses.test.ts](unit/draft/chemistryBonuses.test.ts), [unit/draft/singleFranchisePool.test.ts](unit/draft/singleFranchisePool.test.ts) | yes | yes | yes |  |
 | `draft/chemistry.ts chemistryBoost` | [unit/draft/chemistryBoost.test.ts](unit/draft/chemistryBoost.test.ts), [unit/group/cpuSeats.test.ts](unit/group/cpuSeats.test.ts), [unit/group/scoreEliminationRound.test.ts](unit/group/scoreEliminationRound.test.ts), [unit/modes/gmTeamStrength.test.ts](unit/modes/gmTeamStrength.test.ts), [unit/modes/liveTeamScore.test.ts](unit/modes/liveTeamScore.test.ts), [unit/modes/modeStrength.test.ts](unit/modes/modeStrength.test.ts), [unit/modes/perfectScore.test.ts](unit/modes/perfectScore.test.ts), [unit/modes/rosterLiveScore.test.ts](unit/modes/rosterLiveScore.test.ts) | yes | yes | yes | A zero-length roster ([]) gives NaN; untested. |
 | `draft/chemistry.ts coachChemistry` | [unit/modes/franchiseCoach.test.ts](unit/modes/franchiseCoach.test.ts) | yes | yes | yes |  |
