@@ -12,9 +12,9 @@ import SeatCardZoom from "./SeatCardZoom";
 
 /**
  * One seat of a lineup as a card standing at its spot on the court (SeatCourt): his position (top left) and price
- * (top right), the jersey, the name, the rating, and the net of his adjustments in a chip on the middle of the
- * bottom edge (tap for which). The Star (⭐) and Co-Stars (🌟) wear a gold ring and their star on the middle of the
- * top edge, so a phone, which hides the weight chip, still shows who they are. Small on a phone
+ * (top right), his weight chip (×2, ×1.5, ×1) on the middle of the top edge, the jersey, the name, the rating, and
+ * the net of his adjustments in a chip on the middle of the bottom edge (tap for which). The Star (⭐) and Co-Stars
+ * (🌟) wear a gold ring; on a phone, where the top edge has no room for the chip, their star sits there instead. Small on a phone
  * (the last name only), a little bigger from md up, with a line for his first name and one for the rest, so every
  * card is the same size whatever his name; bigger again from lg up, where the court is wide and a small card gets
  * lost on it. Tap him for his full card (SeatCardZoom), tap that to shrink it back. An open seat is a dashed
@@ -82,16 +82,23 @@ export default function SeatCard({
   const ring = role === "star" ? "ring-2 ring-brand-400" : role === "costar" ? "ring-1 ring-brand-400/60" : "";
   return (
     <div
-      className={`relative flex flex-col items-center rounded-xl border border-white/15 bg-neutral-950/80 px-1 pb-2.5 pt-1.5 backdrop-blur-sm lg:pb-3 ${ring} ${size}`}
+      // With a weight chip on the top edge, the jersey sits a little lower (md up), clear of it.
+      className={`relative flex flex-col items-center rounded-xl border border-white/15 bg-neutral-950/80 px-1 pb-2.5 pt-1.5 backdrop-blur-sm lg:pb-3 ${note ? "md:pt-3 lg:pt-4" : ""} ${ring} ${size}`}
     >
       <span className={`${corner} -left-1.5 text-white`}>{label}</span>
+      {/* On a phone, the Star's and Co-Stars' emoji on the top edge, as the roster's legend writes them. */}
       {role && (
         <span
           aria-label={role === "star" ? "Star" : "Co-Star"}
-          className="absolute -top-2.5 left-1/2 -translate-x-1/2 text-xs leading-none drop-shadow md:text-sm lg:-top-3 lg:text-base"
+          className="absolute -top-2.5 left-1/2 -translate-x-1/2 text-xs leading-none drop-shadow md:hidden"
         >
-          {/* The emoji themselves, as the roster's legend writes them ("⭐ Star ×2, 🌟 Co-Stars ×1.5"). */}
           {role === "star" ? "⭐" : "🌟"}
+        </span>
+      )}
+      {/* From md up, the weight chip itself on the middle of the top edge, on the same dark as the corners. */}
+      {note && (
+        <span className="absolute -top-2 left-1/2 hidden -translate-x-1/2 whitespace-nowrap rounded-md bg-black/85 leading-none md:block lg:-top-2.5">
+          <NoteChip note={note} />
         </span>
       )}
       {!noPrice && <span className={`${corner} -right-1.5 font-mono text-brand-400`}>${entry.paid}</span>}
@@ -120,11 +127,6 @@ export default function SeatCard({
           </span>
         </span>
       </button>
-      {note && (
-        <span className="mt-0.5 hidden md:block">
-          <NoteChip note={note} />
-        </span>
-      )}
       {showRating && (
         <span className="mt-1 flex w-full justify-center">
           <TierRating rating={p.rating} shown={p.rating} className={figure} />
