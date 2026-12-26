@@ -28,7 +28,7 @@ function LeaderboardRow({ row, rank, isMe }: { row: LBRow; rank: number; isMe: b
           isMe ? "border-brand-500/50 bg-brand-500/5" : "border-neutral-800 bg-neutral-900/40"
         }`}
       >
-        <RowHeader style={row.avatar_url} full={isMe} />
+        <RowHeader style={row.avatar_url} />
         <span className="relative w-5 shrink-0 text-center font-mono text-xs font-bold text-neutral-500">{rank}</span>
         <Avatar name={row.display_name} url={row.avatar_url} size={26} className="relative" />
         <span className="relative flex min-w-0 flex-1 flex-col text-left">

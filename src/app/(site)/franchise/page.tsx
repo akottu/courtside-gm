@@ -362,7 +362,7 @@ export default function FranchisePage() {
                     aria-expanded={open === t.userId}
                     className={`relative flex min-h-12 w-full items-center gap-3 overflow-hidden rounded-lg py-2 pr-1 text-left ${t.userId === user?.id ? "text-brand-300" : "text-white"}`}
                   >
-                    <RowHeader style={t.avatar} full={t.userId === user?.id} />
+                    <RowHeader style={t.avatar} />
                     <span
                       className={`relative w-7 text-right font-mono text-sm ${i < FRANCHISE_PLAYOFF_TEAMS ? "font-bold text-brand-400" : "text-neutral-500"}`}
                     >

@@ -40,50 +40,53 @@ const SWEEP = "linear-gradient(90deg,transparent,rgba(255,255,255,.35),transpare
  * The banner itself, filling its (relative) parent: its design at its tier, and at V its motion. Shared by the
  * profile's banner (HeaderBanner) and the one behind each standings row (RowHeader). `mask` fades it (a CSS mask
  * image); nothing is drawn for no banner.
+ *
+ * Tier V moves for everyone, whatever the Effects setting short of Off (globals.css, .banner-v), and only by
+ * transforms, which the graphics card does on its own: dozens of them on a page cost a phone next to nothing. A row
+ * off the screen holds still (RowHeader).
  */
 export function BannerArt({
   header,
   className = "",
   mask,
-  lite = false,
 }: {
   header?: string | null;
   className?: string;
   mask?: string;
-  /** Only the banner's own design, held still: for a row in a long list, where dozens of moving banners would keep
-   *  a phone busy. */
-  lite?: boolean;
 }) {
   const worn = splitTier(header);
   const art = bannerArt(worn.id, worn.tier);
   if (!worn.id || !art) return null;
-  const moving = !lite && art.motion;
   return (
     <div
       className={`fx-hold pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit] ${className}`}
       style={mask ? { maskImage: mask, WebkitMaskImage: mask } : undefined}
       aria-hidden
     >
-      <div
-        className={`absolute inset-0 ${moving === "flow" ? "cosmetic-flow" : ""}`}
-        style={{ backgroundImage: art.background, ...(art.motion === "flow" ? { backgroundSize: "200% 100%" } : {}) }}
-      />
-      {/* A solid at V: its four panels slide left as a shine sweeps right (held still: the panels, no shine). */}
+      {art.motion === "flow" ? (
+        // A Premium banner at V: its colors flow along, drawn twice as wide and slid (it ends on its first color).
+        <div
+          className="banner-v banner-v-flow absolute inset-y-0 left-0 w-[200%]"
+          style={{ backgroundImage: art.background, backgroundSize: "50% 100%", backgroundRepeat: "repeat-x" }}
+        />
+      ) : (
+        <div className="absolute inset-0" style={{ backgroundImage: art.background }} />
+      )}
+      {/* A solid at V: its four panels slide left as a shine sweeps right. */}
       {art.motion === "panels" && (
         <>
           <div
-            className={`absolute inset-y-0 left-0 w-[200%] ${moving ? "banner-slide-left" : ""}`}
+            className="banner-v banner-slide-left absolute inset-y-0 left-0 w-[200%]"
             style={{ backgroundImage: PANEL_GAPS, backgroundSize: "50% 100%" }}
           />
-          {moving && <div className="cosmetic-sweep absolute inset-y-0 w-1/3" style={{ backgroundImage: SWEEP }} />}
+          <div className="banner-v banner-v-sweep absolute inset-y-0 left-0 w-1/3" style={{ backgroundImage: SWEEP }} />
         </>
       )}
       {/* A team at V: its two jersey stripes move across the split (held still: at the seam, as at tier III). */}
       {art.motion === "stripes" && art.stripe && (
         <div
-          className={`absolute inset-y-0 w-1/3 ${moving ? "cosmetic-sweep" : ""}`}
+          className="banner-v banner-v-sweep banner-v-stripes absolute inset-y-0 left-0 w-1/3"
           style={{
-            left: moving ? undefined : "38%",
             backgroundImage: `linear-gradient(115deg,transparent 0 38%,${art.stripe} 38% 46%,transparent 46% 51%,${art.stripe} 51% 59%,transparent 59%)`,
           }}
         />
