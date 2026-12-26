@@ -2,7 +2,7 @@ import PlayerSilhouette from "./PlayerSilhouette";
 import type { Kit } from "@/domain/players/jerseyEras";
 import PracticePinny from "./PracticePinny";
 import { parseStyle, ringArt, RINGS } from "@/domain/progression/cosmetics";
-import { beadCount, mix, ropeStrands, type RingLayer } from "@/domain/progression/ringStyles";
+import { beadCount, ringBand, type RingLayer } from "@/domain/progression/ringStyles";
 import { jerseyFoil, jerseySparkles, TIER_NAMES, type Tier } from "@/domain/progression/cosmeticTiers";
 import { jerseyGroup } from "@/domain/progression/lockerSlots";
 import { jerseyAvatarPlayer, jerseyKey } from "@/domain/players/jerseyAvatar";
@@ -34,7 +34,7 @@ interface AvatarProps {
  */
 export default function Avatar({ name, url, size = 32, className = "" }: AvatarProps) {
   const style = parseStyle(url);
-  const pad = Math.max(2, Math.round(size * 0.09));
+  const pad = ringBand(size);
   const ring = style.ring ? RINGS[style.ring] : undefined;
   const picture = (inner: number, extra = "") => (
     <Picture
@@ -47,7 +47,7 @@ export default function Avatar({ name, url, size = 32, className = "" }: AvatarP
     />
   );
   const tier: Tier = style.ringTier ?? 1;
-  const art = ringArt(style.ring, tier);
+  const art = ringArt(style.ring, tier, size);
   if (!ring || !art) return picture(size, className);
   // A ring: the picture sits inside a band of the ring's art (src/domain/progression/ringStyles ringArt), each
   // layer a circle the size of the ring, cut to its part of the band. Only tier V moves.
@@ -67,7 +67,6 @@ export default function Avatar({ name, url, size = 32, className = "" }: AvatarP
           />
         ))}
         {art.beads && <Beads colors={art.beads} inner={inner} />}
-        {art.rope && <Rope color={art.rope[0]} dark={art.rope[1]} inner={inner} />}
       </span>
       {picture(size - pad * 2, "relative")}
     </span>
@@ -88,31 +87,6 @@ function layerStyle(layer: RingLayer, inner: number, size: number) {
     ...(mask ? { WebkitMaskImage: mask, maskImage: mask } : {}),
     ...(layer.light ? { mixBlendMode: "screen" as const } : {}),
   };
-}
-
-/** A rope round the band: strands of the color laid on the slant, each lit along its top and edged in the dark. */
-function Rope({ color, dark, inner }: { color: string; dark: string; inner: number }) {
-  const count = ropeStrands(inner);
-  const mid = 25 * (1 + inner);
-  const half = 25 * (1 - inner);
-  const light = mix(color, "#FFFFFF", 0.5);
-  return (
-    <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full">
-      {Array.from({ length: count }, (_, i) => {
-        const deg = (i / count) * 360;
-        const rad = ((deg - 90) * Math.PI) / 180;
-        const [x, y] = [50 + mid * Math.cos(rad), 50 + mid * Math.sin(rad)];
-        // Each strand leans 40 degrees off the band's own direction (the tangent there).
-        const lean = deg + 40;
-        return (
-          <g key={i} transform={`translate(${x} ${y}) rotate(${lean})`}>
-            <ellipse rx={half * 0.62} ry={half * 1.05} fill={color} stroke={dark} strokeWidth={half * 0.12} />
-            <ellipse cx={-half * 0.18} rx={half * 0.16} ry={half * 0.7} fill={light} fillOpacity={0.7} />
-          </g>
-        );
-      })}
-    </svg>
-  );
 }
 
 /** Beads round the middle of the band, in their colors in turn, each with a glint of light on it. */
