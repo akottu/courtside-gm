@@ -223,6 +223,8 @@ export const TRAILERS: readonly Trailer[] = [
     youtubeId: "ghHu72WOOtw",
     postedAt: "2027-01-20T15:00:00-05:00",
     href: "/beat-the-number",
+    shortId: "--tCjmdXM64",
+    shortPostedAt: "2027-01-20T21:00:00-05:00",
   },
   {
     mode: "Give and Take",
@@ -270,6 +272,18 @@ export const TRAILERS: readonly Trailer[] = [
     mode: "Story Mode",
     youtubeId: "W4Oq7bf14zE",
     postedAt: "2027-01-27T15:00:00-05:00",
+  },
+  {
+    mode: "The Cut",
+    youtubeId: "l533rRz2L1w",
+    postedAt: "2027-01-28T15:00:00-05:00",
+    href: "/the-cut",
+  },
+  {
+    mode: "Sealed List",
+    youtubeId: "xfp7Spchnw0",
+    postedAt: "2027-01-29T15:00:00-05:00",
+    href: "/sealed-list",
   },
   {
     mode: "Read the Room",
