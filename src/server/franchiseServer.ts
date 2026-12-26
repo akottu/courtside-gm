@@ -13,6 +13,7 @@ import { HttpError } from "./apiServer";
 import { notify, notifyMany } from "./notify";
 import { COINS } from "@/domain/progression/coins";
 import { BOTS, botRoll, isBot } from "@/domain/pvp/bots";
+import { botLotScore, botSpendPlan } from "@/domain/modes/franchiseBotSpend";
 import {
   BOARD_PLAYERS,
   FRANCHISE_HISTORY_MONTHS,
@@ -801,34 +802,35 @@ export async function franchiseBots(db: SupabaseClient, now = new Date()): Promi
   let lots = await tidyBoard(db, month, now.getTime());
   const daysLeft = Math.max(0.25, (monthEnd(month).getTime() - now.getTime()) / 86_400_000);
   for (const bot of BOTS) {
-    let team = await showUp(db, bot.id, now);
+    const team = await showUp(db, bot.id, now);
     const open = GM_ROSTER_SIZE - team.roster.length;
+    // A team with no coach yet counts him as one more spot to fill.
+    const toFill = open + (team.coach ? 0 : 1);
+    const plan = botSpendPlan({
+      money: franchiseMoney(team.joined_day, await daysShown(db, month, bot.id), team.spent),
+      daysLeft,
+      openSpots: open,
+      toFill,
+    });
     // How far behind it is: the spots it still has to fill against the days
     // left, at about three signings a day. Near 0 it can wait for bargains;
     // at 1 (a month that started late, or the last days) it pays up.
     const urgency = Math.min(1, open / (daysLeft * 3));
     // Each bot has its own hour to check in and skips about one day in ten,
-    // unless it's running out of time.
+    // unless it's running out of time or sitting on money it would waste.
     const checkHour = Math.floor(botRoll(bot.id, "franchise-hour") * 24);
-    if (urgency < 0.5 && (botRoll(bot.id, month, day, "skip") < 0.1 || hour < checkHour)) continue;
+    const relaxed = urgency < 0.5 && plan.flush < 0.5;
+    if (relaxed && (botRoll(bot.id, month, day, "skip") < 0.1 || hour < checkHour)) continue;
     const sharp = Math.max(0, ["pro", "starter", "all-star", "superstar", "hall-of-fame"].indexOf(bot.skill) / 4);
     // 0.8–1.2 of what he's worth, the sharper bots holding out for better
-    // bargains; the further behind, the more it will pay (up to about double).
-    const appetite = 1.05 - 0.25 * sharp + 0.15 * botRoll(bot.id, month, day, "appetite") + urgency;
-    // Paced to finish with room to spare: about twice the signings a
-    // day it needs, spread over the bot passes (one every 20 minutes, 72 a day).
-    // A team with no coach yet counts him as one more spot to fill.
-    const toFill = open + (team.coach ? 0 : 1);
-    const pace = Math.min(1, (2 * toFill) / daysLeft / 72);
+    // bargains; the further behind, and the more money it would otherwise
+    // waste, the more it will pay (src/domain/modes/franchiseBotSpend).
+    const appetite = 1.05 - 0.25 * sharp + 0.15 * botRoll(bot.id, month, day, "appetite") + urgency + plan.flush;
     const pass = Math.floor(now.getTime() / (20 * 60 * 1000));
-    const signings = toFill > 0 && botRoll(bot.id, "franchise-pass", pass) < pace ? 1 : 0;
-    for (let n = 0; n < signings; n++) {
-      const shown = await daysShown(db, month, bot.id);
-      const money = franchiseMoney(team.joined_day, shown, team.spent);
-      const spots = GM_ROSTER_SIZE - team.roster.length;
-      // Never so much on one player that the rest of the roster can't be filled.
-      const most = spots > 1 ? Math.max(1, Math.floor((money / spots) * 2.5)) : money;
-      let best: { lot: LotRow; gain: number; price: number } | null = null;
+    // At most one signing a pass: the chance of shopping at all sets the pace.
+    if (botRoll(bot.id, "franchise-pass", pass) < plan.shopChance) {
+      const { spendable, mostForOne, flush } = plan;
+      let best: { lot: LotRow; score: number; price: number } | null = null;
       for (const lot of lots) {
         const price = lotPrice(lot.id, lot.start_price, lot.listed_at, now.getTime());
         // A coach: worth it at about what he'd open at, and only if he lifts the team.
@@ -837,24 +839,24 @@ export async function franchiseBots(db: SupabaseClient, now = new Date()): Promi
         const p = coach || lot.player_id === null ? null : franchisePlayer(lot.player_id, lot.season);
         if (!coach && !p) continue;
         const worth = coach ? fairPrice(coach.rating - 8) : fairPrice(p!.rating);
-        if (price > money || price > most || price > worth * appetite) continue;
-        const plan = coach
+        if (price > spendable || price > mostForOne || price > worth * appetite) continue;
+        const change = coach
           ? planCoach(rosterPlayers(team), teamCoach(team), coach, month)
           : planClaim(rosterPlayers(team), p!, month, teamCoach(team));
-        if (!plan) continue;
-        const gain = (plan.after - plan.before) / Math.max(1, price);
-        if (!best || gain > best.gain) best = { lot, gain, price };
+        if (!change) continue;
+        const score = botLotScore(change.after - change.before, price, flush);
+        if (!best || score > best.score) best = { lot, score, price };
       }
-      if (!best) break;
-      try {
-        const r = await claimLot(db, bot.id, best.lot.id, now);
-        log.push(
-          `franchise: ${bot.name} ${r.coach ? `hired ${r.coach.name}` : `claimed ${r.player?.name}`} for $${r.price}`,
-        );
-        lots = await openLots(db, month);
-        team = (await teamOf(db, month, bot.id)) ?? team;
-      } catch {
-        break; // someone beat it to him
+      if (best) {
+        try {
+          const r = await claimLot(db, bot.id, best.lot.id, now);
+          log.push(
+            `franchise: ${bot.name} ${r.coach ? `hired ${r.coach.name}` : `claimed ${r.player?.name}`} for $${r.price}`,
+          );
+          lots = await openLots(db, month);
+        } catch {
+          // Someone beat it to him (or he left the board): it shops again next pass.
+        }
       }
     }
   }
