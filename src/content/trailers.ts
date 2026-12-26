@@ -302,11 +302,15 @@ export const TRAILERS: readonly Trailer[] = [
     youtubeId: "eFTe4m1nNmQ",
     postedAt: "2027-01-30T15:00:00-05:00",
     href: "/read-the-room",
+    shortId: "Rf6ioRdyolk",
+    shortPostedAt: "2027-01-30T21:00:00-05:00",
   },
   {
     mode: "Tag Team",
     youtubeId: "bqwoghd6xLY",
     postedAt: "2027-01-31T15:00:00-05:00",
     href: "/tag-team",
+    shortId: "c-H_zJnaCbE",
+    shortPostedAt: "2027-01-31T21:00:00-05:00",
   },
 ];
