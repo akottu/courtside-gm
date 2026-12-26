@@ -91,9 +91,9 @@ describe("buying a cosmetic", { concurrency: true }, () => {
     assert.deepEqual(await wallet(player), { coins: 1000, cosmetics: [RING] });
   });
 
-  test("a premium set's ring buys the whole set at tier I for one price; its court at II upgrades all four", async () => {
+  test("a premium set's ring buys the whole set at tier I for one price; its court at II upgrades all three", async () => {
     const [I, II] = COINS.PREMIUM_PRICES;
-    const set = ["color:dynasty", "ring:dynasty", "header:set-dynasty", "court:set-dynasty"];
+    const set = ["ring:dynasty", "header:set-dynasty", "court:set-dynasty"];
     const player = await playerWith(I + II + 7);
     await earnAchievements(player.id, ["won-500"]); // the set's achievement (Win 500 series)
     assert.equal((await buy({ kind: "cosmetic", id: "ring:dynasty" }, player)).status, 200);
@@ -102,7 +102,15 @@ describe("buying a cosmetic", { concurrency: true }, () => {
     assert.deepEqual(await wallet(player), { coins: 7, cosmetics: [...set, ...set.map((id) => `${id}@2`)] });
   });
 
-  test("a player with one piece of a set (from before sets were sold whole) buying another gets the rest, once", async () => {
+  test("a Premium name color is just bought, with no achievement, at its own price, and comes on its own", async () => {
+    const [I, II] = COINS.NAME_PRICES.premium;
+    const player = await playerWith(I + II + 3);
+    assert.equal((await buy({ kind: "cosmetic", id: "color:dynasty" }, player)).status, 200);
+    assert.equal((await buy({ kind: "cosmetic", id: "color:dynasty@2" }, player)).status, 200);
+    assert.deepEqual(await wallet(player), { coins: 3, cosmetics: ["color:dynasty", "color:dynasty@2"] });
+  });
+
+  test("a player with a set's old name color buying a piece gets the set's three pieces, and keeps the name color", async () => {
     const player = await playerWith(COINS.PREMIUM_PRICES[0], ["color:GOLD"]);
     await earnAchievements(player.id, ["won-1000"]);
     assert.equal((await buy({ kind: "cosmetic", id: "header:set-gold" }, player)).status, 200);
