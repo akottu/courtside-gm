@@ -4,7 +4,7 @@ import { FRANCHISE_COLOR } from "@/components/franchise/franchiseColors";
 import { tierText } from "@/components/ui/tierStyle";
 import AdjustmentGap from "./AdjustmentGap";
 import NetAdjustment from "@/components/ui/NetAdjustment";
-import { CHEMISTRY } from "@/domain/draft/adjustments";
+import { CHEMISTRY, signed } from "@/domain/draft/adjustments";
 
 /**
  * A Franchise team's head coach, the 14th spot, at the head of its roster: what his style lifts, what he cost, and,
@@ -48,7 +48,7 @@ export default function FranchiseCoachRow({
         <p className="truncate text-3xs leading-tight text-neutral-500">
           {coach.team} · {coach.styleLabel} ·{" "}
           <span className="font-mono font-bold" style={{ color: FRANCHISE_COLOR }}>
-            +{coach.boost}
+            {signed(coach.boost)}
           </span>{" "}
           to {liftsShort(coach.style) || coach.lifts}
         </p>
