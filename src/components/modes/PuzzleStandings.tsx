@@ -120,7 +120,7 @@ function DayRow({ row, me }: { row: DayBoardRow; me: boolean }) {
           me ? "border-violet-400/50 bg-violet-400/5" : "border-neutral-800/60 bg-neutral-900/30"
         }`}
       >
-        <RowHeader style={row.avatarUrl} full={me} />
+        <RowHeader style={row.avatarUrl} />
         <span className="relative w-5 shrink-0 text-center font-mono text-3xs font-bold text-neutral-500">
           {row.place ?? "–"}
         </span>

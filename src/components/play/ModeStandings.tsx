@@ -98,7 +98,7 @@ export default function ModeStandings({ modeId }: { modeId: string }) {
                     isMe ? "border-brand-500/40 bg-brand-500/5" : "border-neutral-800/60 bg-neutral-900/30"
                   }`}
                 >
-                  <RowHeader style={row.avatar_url} full={isMe} />
+                  <RowHeader style={row.avatar_url} />
                   <span className="relative w-4 shrink-0 text-center font-mono text-3xs font-bold text-neutral-500">
                     {i + 1}
                   </span>

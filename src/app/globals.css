@@ -493,7 +493,9 @@ body {
   animation: court-confetti-spin-back 1.2s linear infinite;
 }
 
-/* A solid banner's panels sliding left at tier V (drawn twice as wide, so the loop never shows). */
+/* A banner's tier V (.banner-v, BannerArt): a solid's panels sliding left (drawn twice as wide, so the loop never
+   shows) as a light sweeps right, a team's two stripes sweeping across, a Premium one's colors flowing along. All by
+   transform, which the graphics card does on its own. */
 @keyframes banner-slide-left {
   from {
     transform: translateX(0);
@@ -507,14 +509,39 @@ body {
   animation: banner-slide-left 5s linear infinite;
 }
 
+.banner-v-flow {
+  animation: banner-slide-left 8s linear infinite;
+}
+
+/* A third of the banner wide, from wholly off its left edge to wholly off its right. */
+@keyframes banner-v-sweep {
+  from {
+    transform: translateX(-180%);
+  }
+  to {
+    transform: translateX(345%);
+  }
+}
+
+.banner-v-sweep {
+  animation: banner-v-sweep 3.5s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   /* A court's story is all motion: without it, the court as it is. */
   .court-story {
     display: none;
   }
   .court-city-glow,
-  .banner-slide-left {
+  .banner-v {
     animation: none;
+  }
+  /* Held still: the light a third of the way across, a team's stripes at the seam. */
+  .banner-v-sweep {
+    transform: translateX(96%);
+  }
+  .banner-v-stripes {
+    transform: translateX(114%);
   }
   .tier-shine,
   .animate-ticker,
@@ -662,6 +689,21 @@ html:not([data-fx="full"]) .fx-hold [style*="--fx-still"] * {
 html:not([data-fx="full"]) .fx-preview:hover .fx-hold,
 html:not([data-fx="full"]) .fx-preview:hover .fx-hold * {
   animation-play-state: running !important;
+}
+/* A banner's tier V moves for everyone short of Effects Off (it's what tier V is), but not off the screen. */
+html[data-fx="moments"] .fx-hold .banner-v {
+  animation-play-state: running !important;
+}
+html[data-fx] .banner-still .fx-hold .banner-v {
+  animation-play-state: paused !important;
+}
+/* With Effects Off, held still like the rest: the light a third of the way across, a team's stripes at the seam. */
+html[data-fx="off"] .fx-hold .banner-v-sweep {
+  animation: none;
+  transform: translateX(96%);
+}
+html[data-fx="off"] .fx-hold .banner-v-stripes {
+  transform: translateX(114%);
 }
 
 /* Held still, each tier effect takes its best pose rather than whatever moment its loop is at, so every tier
