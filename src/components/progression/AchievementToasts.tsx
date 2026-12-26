@@ -7,12 +7,13 @@ import { useEffect } from "react";
 import PlayerSilhouette from "@/components/ui/PlayerSilhouette";
 import { useAchievements } from "@/hooks/AchievementsContext";
 import { ACHIEVEMENT_COUNT, type Reward } from "@/domain/progression/achievements";
-import { RINGS, nameStyle } from "@/domain/progression/cosmetics";
+import { RINGS } from "@/domain/progression/cosmetics";
 import { COURTS, HEADERS } from "@/domain/progression/premiumCosmetics";
 import type { Player } from "@/domain/types";
 import playersData from "@/content/players.json";
 import { jerseyNumber } from "@/domain/types";
 import { kitSeason } from "@/domain/players/jerseyEras";
+import NameText from "@/components/ui/NameText";
 
 const PLAYERS = new Map((playersData as Player[]).map((p) => [p.id, p]));
 
@@ -56,11 +57,7 @@ export function RewardPreview({ reward, size = 40 }: { reward: Reward; size?: nu
         style={{ width: size, height: size * 0.5, background: HEADERS[reward.id]?.css }}
       />
     );
-  return (
-    <span className="text-lg font-extrabold" style={nameStyle(reward.id)}>
-      Aa
-    </span>
-  );
+  return <NameText text="Aa" color={reward.id} className="text-lg font-extrabold" />;
 }
 
 /** Toasts for newly unlocked achievements. Rendered once, inside AchievementsProvider (app/layout.tsx). */

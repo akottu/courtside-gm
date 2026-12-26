@@ -9,14 +9,7 @@ import { ACHIEVEMENTS } from "@/domain/progression/achievements";
 import { useAchievements } from "@/hooks/AchievementsContext";
 import { useAuth } from "@/hooks/AuthContext";
 import { useCoins } from "@/hooks/useCoins";
-import {
-  buildStyle,
-  FAMILY_OF,
-  nameStyle,
-  NAME_COLORS,
-  RINGS,
-  type ProfileStyle,
-} from "@/domain/progression/cosmetics";
+import { buildStyle, FAMILY_OF, NAME_COLORS, RINGS, type ProfileStyle } from "@/domain/progression/cosmetics";
 import { JERSEY_MIN_RATING } from "@/domain/players/jerseyCatalog";
 import {
   CATEGORY_LABELS,
@@ -47,6 +40,7 @@ import { kitToWear } from "@/domain/progression/teamKits";
 import LockerSlots from "./LockerSlots";
 import { bestTier } from "@/domain/progression/cosmeticTiers";
 import { kitSeason } from "@/domain/players/jerseyEras";
+import NameText from "@/components/ui/NameText";
 
 type Tab = Slot | "title";
 
@@ -199,9 +193,13 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
         <div className="flex min-w-0 items-center gap-3">
           <Avatar name={displayName} url={buildStyle(style)} size={44} />
           <div className="min-w-0">
-            <p className="truncate text-sm font-bold" style={nameStyle(style.color, style.colorTier)}>
-              {displayName}
-            </p>
+            <NameText
+              as="p"
+              text={displayName}
+              color={style.color}
+              tier={style.colorTier}
+              className="truncate text-sm font-bold"
+            />
           </div>
         </div>
         {!alwaysOpen && (
@@ -381,8 +379,8 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
               const free = isKitKey(id);
               const price = tierOnePrice("color", id) ?? 0;
               const purchased = free || isPurchased(`color:${id}`);
-              // Only Premium is earned first (anything bought before that rule stays theirs).
-              const achievementEarned = purchased || category !== "premium" || rewards.colors.has(id);
+              // Every name color is just bought, Premium ones included.
+              const achievementEarned = true;
               const owned = achievementEarned && purchased;
               const canBuy = achievementEarned && !purchased && coins >= price;
               const state = stateOf(achievementEarned, purchased);
@@ -399,9 +397,7 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
                     else if (canBuy) void buyAndWear(`color:${id}`, { color: id, colorTier: undefined });
                   }}
                 >
-                  <span className="max-w-full truncate text-sm font-bold" style={nameStyle(id)}>
-                    {displayName}
-                  </span>
+                  <NameText text={displayName} color={id} className="max-w-full truncate text-sm font-bold" />
                   <span className="text-3xs text-neutral-500">{labelOf(NAME_COLORS, id)}</span>
                   {state !== "owned" && (
                     <TileOverlay

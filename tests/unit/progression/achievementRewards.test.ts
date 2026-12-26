@@ -1,4 +1,5 @@
-// What a GM's unlocked achievements let them wear (unlockedRewards): jerseys, name colors and rings.
+// What a GM's unlocked achievements let them wear (unlockedRewards): jerseys and Premium rings, courts and banners
+// (every name color is just bought).
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { AVATAR_PLAYERS } from "@/domain/players/jerseyAvatar";
@@ -6,20 +7,20 @@ import { premiumUnlock, unlockedRewards } from "@/domain/progression/achievement
 
 const LEGEND = AVATAR_PLAYERS[0];
 
-test("a legend achievement gives that player's jersey; a Premium one its name color, ring, court or banner", () => {
+test("a legend achievement gives that player's jersey; a Premium one its ring, court or banner (never a name color)", () => {
   const r = unlockedRewards(new Set([`legend-${LEGEND.id}`, "grand-tour", "won-750", "sweeps-40"]));
   assert.deepEqual(Array.from(r.jerseys), [LEGEND.id]);
-  assert.deepEqual(Array.from(r.colors), ["PRISM"]);
+  assert.deepEqual(Array.from(r.colors), []);
   assert.deepEqual(Array.from(r.rings), ["prism"]);
   assert.deepEqual(Array.from(r.courts).sort(), ["finals", "set-prism"]);
   assert.deepEqual(Array.from(r.headers).sort(), ["band-lava", "set-prism"]);
 });
 
-test("a Premium set's name color, ring, banner and court all come from its one achievement", () => {
+test("a Premium set's ring, banner and court all come from its one achievement", () => {
   const r = unlockedRewards(new Set(["won-1000"]));
   assert.deepEqual(
     [Array.from(r.colors), Array.from(r.rings), Array.from(r.headers), Array.from(r.courts)],
-    [["GOLD"], ["championship"], ["set-gold"], ["set-gold"]],
+    [[], ["championship"], ["set-gold"], ["set-gold"]],
   );
 });
 
@@ -45,17 +46,20 @@ test("ids that aren't achievements give nothing to wear", () => {
 
 // ── Which achievement unlocks a Premium item (premiumUnlock) ─────────
 
-test("a Premium item names the achievement that unlocks it; a set's four items name the same one", () => {
+test("a Premium item names the achievement that unlocks it; a set's three items name the same one", () => {
   assert.deepEqual(
     [
       premiumUnlock("ring", "dynasty")?.id,
-      premiumUnlock("color", "dynasty")?.id,
       premiumUnlock("header", "set-dynasty")?.id,
       premiumUnlock("court", "set-dynasty")?.id,
       premiumUnlock("court", "marble")?.id,
     ],
-    ["won-500", "won-500", "won-500", "won-500", "ch-weeks-40"],
+    ["won-500", "won-500", "won-500", "ch-weeks-40"],
   );
+});
+
+test("a Premium name color is just bought: no achievement unlocks it", () => {
+  for (const key of ["dynasty", "inferno", "fireice"]) assert.equal(premiumUnlock("color", key), undefined, key);
 });
 
 test("an item that's just bought, or the same key in another slot, has no unlock", () => {

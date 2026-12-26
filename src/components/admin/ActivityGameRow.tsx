@@ -1,8 +1,9 @@
 import Link from "next/link";
 import Avatar from "@/components/ui/Avatar";
-import { nameStyle, parseStyle } from "@/domain/progression/cosmetics";
+import { parseStyle } from "@/domain/progression/cosmetics";
 import { savedModeName, type ActivityGame } from "@/domain/site/activityFeed";
 import { categoryName } from "@/domain/simulation/stats";
+import NameText from "@/components/ui/NameText";
 
 const BADGE: Record<ActivityGame["who"], { label: string; className: string } | null> = {
   person: null,
@@ -36,9 +37,8 @@ export default function ActivityGameRow({ game, now }: { game: ActivityGame; now
           <Link
             href={`/profile/${game.userId}`}
             className="pointer-events-auto truncate font-semibold text-white hover:underline"
-            style={nameStyle(style.color, style.colorTier)}
           >
-            {game.name}
+            <NameText text={game.name} color={style.color} tier={style.colorTier} />
           </Link>
           {badge && (
             <span

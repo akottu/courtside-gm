@@ -6,7 +6,7 @@ Every action a player or the server can take, read from the code, and the tests 
 - **Tests** (generated): the test files that import the rule, reach the route and name the op, visit the page, or name the database function or table. Guard tests (`api/guards/`) cover every route's refusal of callers without credentials.
 - **Happy / Sad / Invalid** (written by people): `yes` when a test in the Tests column checks that path, `missing`, or `n/a: <reason>` when the path can't happen. **Notes** (written by people): anything a reader needs, e.g. “only reached through X”.
 
-**1064 actions: 1042 have all three paths, 22 are missing at least one, 0 are unreviewed.**
+**1065 actions: 1043 have all three paths, 22 are missing at least one, 0 are unreviewed.**
 
 ## API /api/account/admin
 
@@ -876,7 +876,6 @@ Every action a player or the server can take, read from the code, and the tests 
 | `progression/cosmetics.ts flowGradient` | [unit/progression/nameFlow.test.ts](unit/progression/nameFlow.test.ts) | yes | n/a: always returns a gradient | yes |  |
 | `progression/cosmetics.ts franchiseOf` | [unit/progression/franchiseOf.test.ts](unit/progression/franchiseOf.test.ts) | yes | yes | yes | unit/progression/franchiseOf.test.ts: every current team, old names, 'A/B' names, defunct/movie teams null, null/empty/wrong case/Object built-ins null. |
 | `progression/cosmetics.ts loopsAround` | [unit/progression/nameFlow.test.ts](unit/progression/nameFlow.test.ts) | yes | yes | yes |  |
-| `progression/cosmetics.ts nameStyle` | [unit/progression/nameFlow.test.ts](unit/progression/nameFlow.test.ts), [unit/progression/nameStyle.test.ts](unit/progression/nameStyle.test.ts) | yes | yes | yes | unit/progression/nameStyle.test.ts. nameStyle("toString") gives { color: undefined } (renders as no style, harmless); parseStyle accepts c:"toString" for the same reason as the Object built-in names entry. |
 | `progression/cosmetics.ts parseStyle` | [e2e/journeys/shop/buyCosmetic.test.ts](e2e/journeys/shop/buyCosmetic.test.ts), [e2e/journeys/shop/upgradeTier.test.ts](e2e/journeys/shop/upgradeTier.test.ts), [unit/progression/cosmeticMixes.test.ts](unit/progression/cosmeticMixes.test.ts), [unit/progression/lockerSlots.test.ts](unit/progression/lockerSlots.test.ts), [unit/progression/profileStyle.test.ts](unit/progression/profileStyle.test.ts) | yes | yes | yes |  |
 | `progression/cosmetics.ts ringMotion` | [unit/progression/ringMotion.test.ts](unit/progression/ringMotion.test.ts) | yes | yes | yes |  |
 | `progression/cosmetics.ts sideCourts` | [unit/progression/sideCourts.test.ts](unit/progression/sideCourts.test.ts) | yes | yes | n/a: takes the courts a page passes, typed |  |
@@ -909,7 +908,7 @@ Every action a player or the server can take, read from the code, and the tests 
 | `progression/franchises.ts cosmeticTeamLook` | [unit/progression/cosmeticTeams.test.ts](unit/progression/cosmeticTeams.test.ts) | yes | n/a: any id falls back to its team look | n/a: takes an id |  |
 | `progression/franchises.ts isCosmeticTeam` | [unit/progression/cosmeticTeams.test.ts](unit/progression/cosmeticTeams.test.ts) | yes | yes | yes |  |
 | `progression/lockerSlots.ts cosmeticPrice` | [api/purchase/buyCosmetic.test.ts](api/purchase/buyCosmetic.test.ts), [e2e/journeys/shop/upgradeTier.test.ts](e2e/journeys/shop/upgradeTier.test.ts), [unit/bots/botErrand.test.ts](unit/bots/botErrand.test.ts), [unit/progression/lockerSlots.test.ts](unit/progression/lockerSlots.test.ts), [unit/progression/premiumPrice.test.ts](unit/progression/premiumPrice.test.ts), [unit/progression/teamKits.test.ts](unit/progression/teamKits.test.ts) | yes | yes | yes |  |
-| `progression/lockerSlots.ts emptyHooks` | [unit/progression/emptyHooks.test.ts](unit/progression/emptyHooks.test.ts) | yes | n/a: every count has a top-up | n/a: grids typed |  |
+| `progression/lockerSlots.ts emptyHooks` | [unit/progression/emptyHooks.test.ts](unit/progression/emptyHooks.test.ts), [unit/progression/lockerSlots.test.ts](unit/progression/lockerSlots.test.ts) | yes | n/a: every count has a top-up | n/a: grids typed |  |
 | `progression/lockerSlots.ts isGradientItem` | [unit/progression/lockerSlots.test.ts](unit/progression/lockerSlots.test.ts) | yes | n/a: every color and ring is one or the other | n/a: slots typed |  |
 | `progression/lockerSlots.ts itemCategory` | [unit/progression/lockerSlots.test.ts](unit/progression/lockerSlots.test.ts) | yes | yes | n/a: slots typed; every table key is checked |  |
 | `progression/lockerSlots.ts jerseyGroup` | [e2e/journeys/shop/buyCosmetic.test.ts](e2e/journeys/shop/buyCosmetic.test.ts), [unit/progression/lockerSlots.test.ts](unit/progression/lockerSlots.test.ts) | yes | yes | n/a: keys are strings |  |
@@ -968,6 +967,8 @@ Every action a player or the server can take, read from the code, and the tests 
 | `progression/modeUnlocks.ts playsIn` | [unit/progression/playsIn.test.ts](unit/progression/playsIn.test.ts) | yes | yes | yes | unit/progression/playsIn: Standard counts saved 'cpu' games and rated 'standard'; the larger of CPU and rated, not the sum. Sad: nothing played is 0; other modes' games (and a 'standard' saved key) don't count; The Cut has nothing to count. Invalid: no mode (undefined) is 0. |
 | `progression/modeUnlocks.ts playsWord` | [e2e/journeys/play/modeGate.test.ts](e2e/journeys/play/modeGate.test.ts), [unit/progression/playsIn.test.ts](unit/progression/playsIn.test.ts) | yes | n/a: a fixed word per mode | yes | Gauntlet runs, other modes games; null (no mode before) is games. |
 | `progression/modeUnlocks.ts poolOpensMode` | [unit/progression/poolOpensMode.test.ts](unit/progression/poolOpensMode.test.ts) | yes | yes | yes | unit/progression/poolOpensMode: every family pool opens Package Deal; sad: other pools don't, a family pool opens no other mode; invalid: null, empty and built-in names open nothing. |
+| `progression/nameColors.ts nameLetters` | [unit/progression/nameLetters.test.ts](unit/progression/nameLetters.test.ts) | yes | yes | yes |  |
+| `progression/nameColors.ts nameStyle` | [unit/progression/nameStyle.test.ts](unit/progression/nameStyle.test.ts) | yes | yes | yes |  |
 | `progression/openPools.ts poolOpenToEveryone` | [unit/progression/poolOpenToEveryone.test.ts](unit/progression/poolOpenToEveryone.test.ts) | yes | yes | yes | Over 21 days: the daily (Standard), the challenge with its week and the Mode of the Week's pool in its mode are open; other pools, the daily in another mode, the challenge without or with another week aren't; unknown pool or mode never. |
 | `progression/parseGmTitle.ts parseGmTitle` | [unit/progression/gmTitle.test.ts](unit/progression/gmTitle.test.ts) | yes | yes | yes |  |
 | `progression/poolUnlocks.ts checkPoolUnlocks` | [api/pools/sync.test.ts](api/pools/sync.test.ts), [unit/progression/rosterPoolUnlocks.test.ts](unit/progression/rosterPoolUnlocks.test.ts) | yes | yes | yes | An empty or all-unknown roster unlocks nothing. todo test: wings checks SF only. |
@@ -980,7 +981,7 @@ Every action a player or the server can take, read from the code, and the tests 
 | `progression/practiceKits.ts kitById` | [unit/progression/practiceKits.test.ts](unit/progression/practiceKits.test.ts) | yes | yes | yes |  |
 | `progression/practiceKits.ts kitForId` | [unit/progression/practiceKits.test.ts](unit/progression/practiceKits.test.ts) | yes | n/a: any id gets a kit | n/a: takes a string id |  |
 | `progression/practiceKits.ts kitHeaderCss` | [unit/progression/practiceKits.test.ts](unit/progression/practiceKits.test.ts) | yes | n/a: every kit has a header | n/a: takes a kit |  |
-| `progression/practiceKits.ts kitKey` | [unit/progression/practiceKits.test.ts](unit/progression/practiceKits.test.ts) | yes | n/a: typed kit ids | n/a: typed kit ids |  |
+| `progression/practiceKits.ts kitKey` | [unit/progression/nameStyle.test.ts](unit/progression/nameStyle.test.ts), [unit/progression/practiceKits.test.ts](unit/progression/practiceKits.test.ts) | yes | n/a: typed kit ids | n/a: typed kit ids |  |
 | `progression/practiceKits.ts pinnyAvatar` | [unit/progression/practiceKits.test.ts](unit/progression/practiceKits.test.ts) | yes | n/a: typed kit ids | n/a: typed kit ids |  |
 | `progression/practiceKits.ts pinnyKit` | [unit/progression/practiceKits.test.ts](unit/progression/practiceKits.test.ts) | yes | yes | yes |  |
 | `progression/premiumCosmetics.ts isPremiumItem` | [unit/bots/botErrand.test.ts](unit/bots/botErrand.test.ts), [unit/progression/premiumPrice.test.ts](unit/progression/premiumPrice.test.ts) | yes | yes | yes |  |

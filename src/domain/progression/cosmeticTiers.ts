@@ -197,7 +197,8 @@ export const jerseySparkles = (tier: Tier): boolean => tier === 5;
 /** What each tier does, in a few words, for the locker. */
 export const TIER_BLURBS: Record<Slot, Record<UpperTier, string>> = {
   jersey: { 2: "silver sheen", 3: "gold sheen", 4: "diamond sheen", 5: "prism" },
-  color: { 2: "flows", 3: "flows and glows", 4: "adds glints", 5: "shines and pulses" },
+  // Names differ by kind: nameColors NAME_TIER_BLURBS.
+  color: { 2: "", 3: "", 4: "", 5: "" },
   ring: { 2: "spins", 3: "spins faster and glows", 4: "adds glints", 5: "a comet circles it" },
   court: { 2: "mirror shine, the city glows", 3: "LED lines", 4: "center pulse", 5: "spotlights and confetti" },
   // Banners differ by kind: BANNER_BLURBS.

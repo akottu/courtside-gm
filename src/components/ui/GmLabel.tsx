@@ -1,5 +1,6 @@
 import { achievementById } from "@/domain/progression/achievements";
-import { nameStyle, parseStyle } from "@/domain/progression/cosmetics";
+import { parseStyle } from "@/domain/progression/cosmetics";
+import NameText from "@/components/ui/NameText";
 
 /**
  * A GM's name in their unlocked name color, with their equipped title
@@ -21,9 +22,7 @@ export default function GmLabel({
   const title = showTitle && s.title ? achievementById.get(s.title)?.name : undefined;
   return (
     <span className={`min-w-0 ${title ? "flex flex-col leading-tight" : ""} ${className}`}>
-      <span className="truncate" style={nameStyle(s.color, s.colorTier)}>
-        {name}
-      </span>
+      <NameText text={name} color={s.color} tier={s.colorTier} className="truncate" />
       {title && (
         <span className="truncate text-3xs font-semibold uppercase tracking-wide text-neutral-500">{title}</span>
       )}

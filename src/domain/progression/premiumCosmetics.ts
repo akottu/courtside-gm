@@ -1,3 +1,4 @@
+import { PREMIUM_NAME_IDS } from "./nameColors";
 import { COSMETIC_TEAMS, cosmeticTeamLook, RETRO_TEAMS } from "./franchises";
 import { type Slot } from "./cosmeticTiers";
 import { kitHeaderCss, kitKey, KITS } from "./practiceKits";
@@ -815,18 +816,18 @@ export const BANNER_SCENES: Record<string, [string, string, string, string]> = {
 // ---------------------------------------------------------------------------
 
 /**
- * The Premium sets: sixteen looks, each a name color, a ring, a banner and a court of the same name, all four
- * unlocked by one achievement (src/domain/progression/achievements PREMIUM_UNLOCKS) and bought together: buying any
- * one of them, at any tier, gets all four at that tier (src/domain/progression/lockerSlots purchasePieces).
+ * The Premium sets: sixteen looks, each a ring, a banner and a court of the same name, all three unlocked by one
+ * achievement (src/domain/progression/achievements PREMIUM_UNLOCKS) and bought together: buying any one of them,
+ * at any tier, gets all three at that tier (src/domain/progression/lockerSlots purchasePieces). Premium name colors
+ * are their own (nameColors PREMIUM_NAMES), bought on their own.
  * Easiest to earn first, and so plainest first. `colors` are the look's own, brightest first.
  */
 export interface PremiumSet {
   key: string;
   label: string;
-  /** The achievement that unlocks all four. */
+  /** The achievement that unlocks all three. */
   achievement: string;
-  /** The name color's and the ring's ids (older ones kept theirs). */
-  color: string;
+  /** The ring's id (older ones kept theirs). */
   ring: string;
   colors: string[];
   /** The set's court: its floor, how its lane is painted, its center mark, and a band darker than its colors. */
@@ -847,7 +848,6 @@ export const PREMIUM_SETS: PremiumSet[] = [
     key: "spirit",
     label: "Team Spirit",
     achievement: "chem-full",
-    color: "spirit",
     ring: "spirit",
     colors: ["#FDB927", "#CE1141", "#1D428A", "#007A33", "#552583"],
     court: { apron: "SPIRIT", floor: "parquet", paintStyle: "stripes", centerShape: "star", band: "#1D428A", lines: W },
@@ -856,7 +856,6 @@ export const PREMIUM_SETS: PremiumSet[] = [
     key: "inferno",
     label: "Inferno",
     achievement: "sweep-15-ring",
-    color: "inferno",
     ring: "inferno",
     colors: ["#FACC15", "#F97316", "#DC2626"],
     court: {
@@ -872,7 +871,6 @@ export const PREMIUM_SETS: PremiumSet[] = [
     key: "lightning",
     label: "Lightning",
     achievement: "streak-10",
-    color: "lightning",
     ring: "lightning",
     colors: ["#FDE047", "#60A5FA", "#1E3A8A"],
     court: {
@@ -889,7 +887,6 @@ export const PREMIUM_SETS: PremiumSet[] = [
     key: "meadow",
     label: "Meadow",
     achievement: "theme-wins-100",
-    color: "meadow",
     ring: "citrus",
     colors: ["#FACC15", "#84CC16", "#22C55E"],
     court: { floor: "maple", paintStyle: "dots", centerShape: "circle", band: "#14532D", lines: W },
@@ -898,7 +895,6 @@ export const PREMIUM_SETS: PremiumSet[] = [
     key: "dusk",
     label: "Dusk",
     achievement: "giant-killer-25",
-    color: "dusk",
     ring: "dusk",
     colors: ["#F59E0B", "#DB2777", "#7C3AED"],
     court: { floor: "walnut", paintStyle: "gradient", centerShape: "mountain", band: "#2E1065", lines: "#FDE68A" },
@@ -907,7 +903,6 @@ export const PREMIUM_SETS: PremiumSet[] = [
     key: "lagoon",
     label: "Lagoon",
     achievement: "won-250",
-    color: "lagoon",
     ring: "lagoon",
     colors: ["#5EEAD4", "#06B6D4", "#1D4ED8"],
     court: { floor: "blonde", paintStyle: "honeycomb", centerShape: "double", band: "#134E4A", lines: W },
@@ -916,7 +911,6 @@ export const PREMIUM_SETS: PremiumSet[] = [
     key: "voltage",
     label: "Voltage",
     achievement: "group-win-10-total",
-    color: "voltage",
     ring: "voltage",
     colors: ["#A3E635", "#22D3EE", "#F0ABFC"],
     court: { floor: "neon", paintStyle: "gradient", centerShape: "hex", band: "#0B0B1A", lines: "#A3E635", glow: true },
@@ -925,7 +919,6 @@ export const PREMIUM_SETS: PremiumSet[] = [
     key: "aurora",
     label: "Aurora",
     achievement: "ch-weeks-15",
-    color: "AURORA",
     ring: "aurora",
     colors: ["#34D399", "#60A5FA", "#A78BFA"],
     court: {
@@ -941,7 +934,6 @@ export const PREMIUM_SETS: PremiumSet[] = [
     key: "neon",
     label: "Neon",
     achievement: "played-400",
-    color: "neon",
     ring: "neon",
     colors: ["#F472B6", "#22D3EE", "#818CF8"],
     court: {
@@ -957,7 +949,6 @@ export const PREMIUM_SETS: PremiumSet[] = [
     key: "nebula",
     label: "Nebula",
     achievement: "won-400-ring",
-    color: "nebula",
     ring: "nebula",
     colors: ["#F472B6", "#22D3EE", "#4C1D95"],
     court: { floor: "ebony", paintStyle: "rays", centerShape: "star", band: "#1E1B4B", lines: "#F0ABFC", glow: true },
@@ -966,7 +957,6 @@ export const PREMIUM_SETS: PremiumSet[] = [
     key: "prism",
     label: "Prism",
     achievement: "grand-tour",
-    color: "PRISM",
     ring: "prism",
     colors: ["#FBBF24", "#34D399", "#60A5FA", "#C084FC", "#F87171"],
     court: { floor: "cream", paintStyle: "stripes", centerShape: "diamond", band: "#4C1D95", lines: "#7C3AED" },
@@ -975,7 +965,6 @@ export const PREMIUM_SETS: PremiumSet[] = [
     key: "dynasty",
     label: "Dynasty",
     achievement: "won-500",
-    color: "dynasty",
     ring: "dynasty",
     colors: ["#FDE68A", "#FACC15", "#7C3AED"],
     court: {
@@ -991,7 +980,6 @@ export const PREMIUM_SETS: PremiumSet[] = [
     key: "sunset",
     label: "Sunset",
     achievement: "played-750",
-    color: "SUNSET",
     ring: "sunset",
     colors: ["#F97316", "#EC4899", "#8B5CF6"],
     court: { floor: "blonde", paintStyle: "gradient", centerShape: "sunburst", band: "#7C2D12", lines: W },
@@ -1000,7 +988,6 @@ export const PREMIUM_SETS: PremiumSet[] = [
     key: "glacier",
     label: "Glacier",
     achievement: "streak-30",
-    color: "glacier",
     ring: "glacier",
     colors: ["#E0F2FE", "#38BDF8", "#0EA5E9"],
     court: {
@@ -1016,7 +1003,6 @@ export const PREMIUM_SETS: PremiumSet[] = [
     key: "eclipse",
     label: "Eclipse",
     achievement: "h2h-win-100",
-    color: "eclipse",
     ring: "eclipse",
     colors: ["#FDE68A", "#F97316", "#0F172A"],
     court: {
@@ -1032,7 +1018,6 @@ export const PREMIUM_SETS: PremiumSet[] = [
     key: "gold",
     label: "Championship Gold",
     achievement: "won-1000",
-    color: "GOLD",
     ring: "championship",
     colors: ["#FFF1B8", "#F5D06F", "#E0A526"],
     court: {
@@ -1092,15 +1077,14 @@ export const SCENE_BANNERS = [
  * and is on the Premium price ladder (COINS.PREMIUM_PRICES).
  */
 export const PREMIUM_ITEMS: Record<Exclude<Slot, "jersey">, readonly string[]> = {
-  color: PREMIUM_SETS.map((s) => s.color),
+  color: PREMIUM_NAME_IDS,
   ring: PREMIUM_SETS.map((s) => s.ring),
   court: [...STORY_COURTS, ...PREMIUM_SETS.map(setItem)],
   header: [...SCENE_BANNERS, ...PREMIUM_SETS.map(setItem)],
 };
 
-/** A set's four pieces, as [slot, key]: its name color, ring, banner and court. */
+/** A set's three pieces, as [slot, key]: its ring, banner and court. */
 export const setPieces = (set: PremiumSet): [Slot, string][] => [
-  ["color", set.color],
   ["ring", set.ring],
   ["header", setItem(set)],
   ["court", setItem(set)],

@@ -1,6 +1,7 @@
 // What a cosmetic costs in the shop and what an upgrade needs first (cosmeticPrice, lockerSlots.ts; tierNeeds,
-// cosmeticTiers.ts): one rule for every slot, the server's price list. Colors: a solid 500, a gradient of one
-// color family 1,000; Teams 2,500; Premium 10,000 up to 100,000; II to V of the others at 2, 4, 10 and 20 times I.
+// cosmeticTiers.ts): the server's price list. Names by kind, a gentle ramp a tier at a time (a solid 1,000 to 3,000,
+// a team's 2,500 to 7,500, a Premium name 10,000 to 30,000). Rings, courts and banners by tab: Colors a solid 500, a
+// gradient of one color family 1,000; Teams 2,500; Premium 10,000 up to 100,000; II to V at 2, 4, 10 and 20 times I.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { COINS } from "@/domain/progression/coins";
@@ -15,17 +16,21 @@ const prices = (slot: "color" | "ring" | "court" | "header", key: string) =>
 
 // ── Happy ────────────────────────────────────────────────────────────
 
-test("a solid color costs 500 in every slot, a one-family gradient 1,000, a team's 2,500, a style to build in its own", () => {
+test("a name's five tiers climb gently by kind: 10,000 for a solid, 25,000 for a team's, 100,000 for a Premium name", () => {
+  assert.deepEqual(prices("color", "SKY"), [1000, 1500, 2000, 2500, 3000]);
+  assert.deepEqual(prices("color", "ATL"), [2500, 3750, 5000, 6250, 7500], "a retro team costs what a franchise does");
+  assert.deepEqual(prices("color", "KEN"), [2500, 3750, 5000, 6250, 7500]);
+  assert.deepEqual(prices("color", "inferno"), [10_000, 15_000, 20_000, 25_000, 30_000]);
+  const total = (key: string) => prices("color", key).reduce((a, b) => a! + b!, 0);
+  assert.deepEqual([total("SKY"), total("ATL"), total("inferno")], [10_000, 25_000, 100_000]);
+});
+
+test("a ring, court or banner in a solid color costs 500, a one-family gradient 1,000, a team's 2,500, a style to build in its own", () => {
   assert.deepEqual(
-    [
-      cosmeticPrice("color:SKY"),
-      cosmeticPrice("ring:red-solid"),
-      cosmeticPrice("court:court-red"),
-      cosmeticPrice("header:band-blue"),
-    ],
-    [solid, solid, solid, solid],
+    [cosmeticPrice("ring:red-solid"), cosmeticPrice("court:court-red"), cosmeticPrice("header:band-blue")],
+    [solid, solid, solid],
   );
-  assert.deepEqual([cosmeticPrice("color:ROYAL"), cosmeticPrice("ring:blue-swirl")], [gradient, gradient]);
+  assert.deepEqual([cosmeticPrice("ring:blue-swirl")], [gradient]);
   assert.deepEqual(
     [
       cosmeticPrice("header:mix-blend"),
@@ -41,9 +46,8 @@ test("a solid color costs 500 in every slot, a one-family gradient 1,000, a team
     ],
   );
   assert.deepEqual(
-    [cosmeticPrice("color:ATL"), cosmeticPrice("ring:LAL"), cosmeticPrice("court:BOS"), cosmeticPrice("header:SEA")],
-    [team, team, team, team],
-    "a retro team costs what a franchise does",
+    [cosmeticPrice("ring:LAL"), cosmeticPrice("court:BOS"), cosmeticPrice("header:SEA")],
+    [team, team, team],
   );
 });
 
@@ -52,15 +56,17 @@ test("Colors and Teams upgrades cost tier I times 2, 4, 10 and 20", () => {
   assert.deepEqual(prices("court", "BOS"), [2500, 5000, 10_000, 25_000, 50_000]);
 });
 
-test("every Premium item, in every slot, is on the same ladder: 10,000 up to 100,000", () => {
-  for (const [slot, keys] of Object.entries(PREMIUM_ITEMS) as [keyof typeof PREMIUM_ITEMS, readonly string[]][])
-    for (const key of keys) assert.deepEqual(prices(slot, key), [...COINS.PREMIUM_PRICES], `${slot}:${key}`);
+test("every Premium ring, court and banner is on the same ladder: 10,000 up to 100,000", () => {
+  for (const slot of ["ring", "court", "header"] as const)
+    for (const key of PREMIUM_ITEMS[slot])
+      assert.deepEqual(prices(slot, key), [...COINS.PREMIUM_PRICES], `${slot}:${key}`);
+  for (const key of PREMIUM_ITEMS.color) assert.deepEqual(prices("color", key), [...COINS.NAME_PRICES.premium], key);
   assert.deepEqual([...COINS.PREMIUM_PRICES], [10_000, 15_000, 25_000, 50_000, 100_000]);
 });
 
 test("a matching ring and name color are two items, each bought on its own", () => {
   assert.equal(cosmeticPrice("ring:dynasty"), COINS.PREMIUM_PRICES[0]);
-  assert.equal(cosmeticPrice("color:dynasty"), COINS.PREMIUM_PRICES[0]);
+  assert.equal(cosmeticPrice("color:dynasty"), COINS.NAME_PRICES.premium[0]);
   assert.equal(tierNeeds("color:dynasty@2"), "color:dynasty", "the name color's upgrade needs the name color");
 });
 
@@ -71,12 +77,12 @@ test("an upgrade needs the tier right below it; tier I needs nothing", () => {
   );
 });
 
-test("the Premium shelf: the sets' names, rings, banners and courts, the story courts and the scene banners", () => {
+test("the Premium shelf: the Premium names, the sets' rings, banners and courts, the story courts and the scene banners", () => {
   assert.deepEqual(
     [
       isPremiumItem("ring", "nebula"),
       isPremiumItem("color", "PRISM"),
-      isPremiumItem("color", "GOLD"),
+      isPremiumItem("color", "fireice"),
       isPremiumItem("court", "marble"),
       isPremiumItem("header", "band-lava"),
     ],
@@ -90,24 +96,28 @@ test("the Premium shelf: the sets' names, rings, banners and courts, the story c
 
 // ── Sad ──────────────────────────────────────────────────────────────
 
-test("a one-family gradient, a team's item, a jersey and a practice kit aren't Premium", () => {
+test("a one-family gradient, a team's item, a jersey, a practice kit and a retired Premium name aren't Premium", () => {
   assert.deepEqual(
     [
+      isPremiumItem("color", "GOLD"),
+      isPremiumItem("color", "LAL"),
       isPremiumItem("ring", "blue-swirl"),
       isPremiumItem("court", "BOS"),
       isPremiumItem("header", "mix-fade"),
       isPremiumItem("jersey", "12"),
       isPremiumItem("header", "kit-fog"),
     ],
-    [false, false, false, false, false],
+    [false, false, false, false, false, false, false],
   );
 });
 
-test("a practice kit's default and the dropped Neon court aren't for sale", () => {
+test("a practice kit's default, the dropped Neon court and the retired name colors aren't for sale", () => {
   assert.deepEqual(
     [cosmeticPrice("header:kit-fog"), cosmeticPrice("court:kit-fog"), cosmeticPrice("court:neon")],
     [null, null, null],
   );
+  for (const id of ["color:kit-fog", "color:BLAZE", "color:ROSE@2", "color:voltage", "color:GOLD@3"])
+    assert.equal(cosmeticPrice(id), null, id);
 });
 
 // ── Invalid ──────────────────────────────────────────────────────────
@@ -121,6 +131,8 @@ test("unknown items, a tier past V or written @1, and names off the prototype ha
     "ring:dynasty@1",
     "",
     "ring:constructor",
+    "color:toString",
+    "color:SKY@6",
   ])
     assert.equal(cosmeticPrice(id), null, id);
   for (const key of ["constructor", "toString"]) assert.equal(isPremiumItem("court", key), false, key);
@@ -136,16 +148,11 @@ test("a banner's kind: a team's, a solid color's, or a gradient's (gradients, ki
   ]);
 });
 
-test("a set's banner and court are named for it, and are Premium like its name color and ring", () => {
+test("a set's banner and court are named for it, and are Premium like its ring", () => {
   const set = PREMIUM_SETS.find((s) => s.key === "inferno")!;
   assert.equal(setItem(set), "set-inferno");
   assert.deepEqual(
-    [
-      isPremiumItem("header", setItem(set)),
-      isPremiumItem("court", setItem(set)),
-      isPremiumItem("color", set.color),
-      isPremiumItem("ring", set.ring),
-    ],
-    [true, true, true, true],
+    [isPremiumItem("header", setItem(set)), isPremiumItem("court", setItem(set)), isPremiumItem("ring", set.ring)],
+    [true, true, true],
   );
 });

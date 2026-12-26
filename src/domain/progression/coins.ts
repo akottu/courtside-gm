@@ -68,8 +68,15 @@ export const COINS = {
   JERSEY_COSTS: { platinum: 250, diamond: 1000, galaxy: 2500 } as const,
   /** One of a team's two other kits (home, away or alt), bought once: every jersey of that team, in every era. */
   TEAM_KIT_PRICE: 1000,
-  /** Tier I of a name color, ring, court or banner by its tab: a solid color, a gradient within one color
-   *  family (the locker's Colors), a team's. Premium is PREMIUM_PRICES. */
+  /** Each tier of a name color, I to V, by its kind (src/domain/progression/nameColors): a gentle ramp, the five
+   *  together 10,000 for a solid, 25,000 for a team's and 100,000 for a Premium name. */
+  NAME_PRICES: {
+    solid: [1000, 1500, 2000, 2500, 3000],
+    team: [2500, 3750, 5000, 6250, 7500],
+    premium: [10000, 15000, 20000, 25000, 30000],
+  } as const,
+  /** Tier I of a ring, court or banner by its tab: a solid color, a gradient within one color family (the
+   *  locker's Colors), a team's. Premium is PREMIUM_PRICES; names are NAME_PRICES. */
   SHOP_PRICES: { solid: 500, gradient: 1000, team: 2500 } as const,
   /** Tier I of a style to build banners and courts in (src/domain/progression/cosmeticMixes), bought once for every
    *  build in it; its tiers go up from there like any other cosmetic's. */
@@ -80,11 +87,11 @@ export const COINS = {
   /** Most coins one player can earn per Eastern day from games, missions and streaks (hourly standings pay and
    *  board prizes aside: PRIZE_SOURCES). */
   DAILY_CAP: 10000,
-  /** The locker's Premium items (anything multicolor, every special court): tier I to V, each upgrade paid on its
-   *  own, and each one unlocked by a hard achievement first. Every Premium item costs the same. */
+  /** The locker's Premium rings, courts and banners (anything multicolor, every special court): tier I to V, each
+   *  upgrade paid on its own, and each one unlocked by a hard achievement first. Every one costs the same. */
   PREMIUM_PRICES: [10000, 15000, 25000, 50000, 100000] as const,
-  /** Every other cosmetic's tiers (src/domain/progression/cosmeticTiers): tier I's price times these, each
-   *  upgrade paid on its own (500 -> 1,000, 2,000, 5,000, 10,000). */
+  /** Every other ring's, court's, banner's and jersey's tiers (src/domain/progression/cosmeticTiers): tier I's
+   *  price times these, each upgrade paid on its own (500 -> 1,000, 2,000, 5,000, 10,000). */
   TIER_PRICE_STEPS: [1, 2, 4, 10, 20] as const,
 
   // Daily draft leaderboard (top 5 by power, wins only)

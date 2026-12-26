@@ -2,6 +2,7 @@ import { isLockerJerseyKey, jerseyAvatarPlayer, jerseyKey } from "@/domain/playe
 import { JERSEYS } from "@/domain/players/jerseyIndex.generated";
 import { COINS } from "./coins";
 import { COLOR_FAMILIES, FAMILY_OF, NAME_COLORS, RINGS, type ProfileStyle } from "./cosmetics";
+import { NAME_TIER_BLURBS, SOLID_NAMES } from "./nameColors";
 import { cosmeticTeamIndex, isCosmeticTeam } from "./franchises";
 import { bannerKind, bannerOf, courtOf, ownedAs } from "./cosmeticMixes";
 import {
@@ -53,15 +54,16 @@ export function jerseyGroup(key: string): JerseyGroup | null {
 }
 
 /**
- * Tier I's price of an item, or null if there's no such item for sale. One rule for every slot: a jersey by
- * its group (src/domain/players/jerseyCatalog); a name color, ring, court or banner by its tab: a solid color,
- * a gradient within one color family, a team's (COINS.SHOP_PRICES), or Premium (COINS.PREMIUM_PRICES). The
- * practice kits' defaults are everyone's and never sold.
+ * Tier I's price of an item, or null if there's no such item for sale. A jersey by its group
+ * (src/domain/players/jerseyCatalog); a name color by its kind (COINS.NAME_PRICES); a ring, court or banner by its
+ * tab: a solid color, a gradient within one color family, a team's (COINS.SHOP_PRICES), or Premium
+ * (COINS.PREMIUM_PRICES). The practice kits' defaults are everyone's and never sold.
  */
 export function tierOnePrice(slot: Slot, key: string): number | null {
   if (isKitKey(key)) return null;
   if (slot === "jersey") return isLockerJerseyKey(key) ? COINS.JERSEY_COSTS[jerseyGroup(key)!] : null;
   if (!itemExists(slot, key)) return null;
+  if (slot === "color") return namePrice(key, 1);
   if (isPremiumItem(slot, key)) return COINS.PREMIUM_PRICES[0];
   if (isCosmeticTeam(key)) return COINS.SHOP_PRICES.team;
   // A style to build in ("mix-blend").
@@ -71,6 +73,12 @@ export function tierOnePrice(slot: Slot, key: string): number | null {
     return prices[mix[1]] ?? null;
   }
   return isGradientItem(slot, key) ? COINS.SHOP_PRICES.gradient : COINS.SHOP_PRICES.solid;
+}
+
+/** A name color's price at a tier, by its kind (null for a practice kit's, which is never sold). */
+function namePrice(key: string, tier: Tier): number | null {
+  const kind = NAME_COLORS[key]?.kind;
+  return kind && kind !== "kit" ? COINS.NAME_PRICES[kind][tier - 1] : null;
 }
 
 /** Whether a name color, ring, court or banner of that key exists. */
@@ -95,6 +103,7 @@ export function cosmeticPrice(id: string): number | null {
   if (!item) return null;
   const base = tierOnePrice(item.slot, item.key);
   if (base === null) return null;
+  if (item.slot === "color") return namePrice(item.key, item.tier);
   // Premium items have their own ladder (10,000 up to 100,000).
   return isPremiumItem(item.slot, item.key) ? COINS.PREMIUM_PRICES[item.tier - 1] : tierPrice(base, item.tier);
 }
@@ -216,7 +225,8 @@ export function itemCategory(slot: Slot, key: string): LockerCategory {
 export function isGradientItem(slot: Exclude<Slot, "jersey">, key: string): boolean {
   switch (slot) {
     case "color":
-      return !!NAME_COLORS[key]?.gradient;
+      // Names are priced by kind (nameColors), not by being a gradient: only Premium names are.
+      return false;
     case "ring":
       return !!RINGS[key]?.css.includes("gradient");
     case "court":
@@ -267,9 +277,11 @@ export function lockerItems(slot: Exclude<Slot, "jersey">, category: LockerCateg
     ...group.filter((id) => !isGradientItem(slot, id)),
     ...group.filter((id) => isGradientItem(slot, id)),
   ];
-  // Names and rings: a row per color family, its solid first, then its gradients.
-  if (slot === "color" || slot === "ring") {
-    const families = FAMILY_OF[slot];
+  // Names: the solids in their order (nameColors SOLID_NAMES).
+  if (slot === "color") return [SOLID_NAMES.map(([id]) => id)];
+  // Rings: a row per color family, its solid first, then its gradients.
+  if (slot === "ring") {
+    const families = FAMILY_OF.ring;
     // Within a family, in the order FAMILY_OF lists them (light to dark, plain to flashy).
     const order = Object.keys(families);
     const byOrder = (a: string, b: string) => order.indexOf(a) - order.indexOf(b);
@@ -301,5 +313,9 @@ export function tierBlurb(slot: Slot, key: string, tier: UpperTier): string {
   const trim = `${TRIM_LABELS[TIER_TRIM[tier]]} · `;
   if (slot === "header") return trim + (BANNER_SCENES[key]?.[tier - 2] ?? BANNER_BLURBS[bannerKind(key)][tier]);
   if (slot === "court") return trim + (COURTS[key]?.story ? STORY_BLURBS[tier] : TIER_BLURBS.court[tier]);
+  if (slot === "color") {
+    const kind = NAME_COLORS[key]?.kind;
+    return kind && kind !== "kit" ? NAME_TIER_BLURBS[kind][tier] : "";
+  }
   return TIER_BLURBS[slot][tier];
 }
