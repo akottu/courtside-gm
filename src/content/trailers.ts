@@ -144,6 +144,8 @@ export const TRAILERS: readonly Trailer[] = [
     youtubeId: "stx6sndPeUw",
     postedAt: "2027-01-10T15:00:00-05:00",
     href: "/perfect-team",
+    shortId: "mIk9o0EC4Ac",
+    shortPostedAt: "2027-01-10T21:00:00-05:00",
   },
   {
     mode: "Playoff Run",
