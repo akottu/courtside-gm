@@ -1,6 +1,6 @@
 import { COSMETIC_TEAMS } from "./franchises";
 import { kitKey, KITS } from "./practiceKits";
-import { PREMIUM_NAMES, SOLID_NAMES, TEAM_NAME_COLORS } from "./nameColors";
+import { outlineTint, PREMIUM_NAMES, SOLID_NAMES, TEAM_NAME_COLORS } from "./nameColors";
 import type { Tier, UpperTier } from "./cosmeticTiers";
 
 /**
@@ -14,12 +14,17 @@ import type { Tier, UpperTier } from "./cosmeticTiers";
  * - team: a franchise's three colors;
  * - premium: a gradient of three or more clearly different colors.
  *
- * The tiers build up, one look at a time (never stacked effects), and only tier V moves:
- * - solid: plain, rope (a braided cord), net (a crosshatch), a triple ring, a shine circling the plain ring;
- * - team: alternating panels of the first two colors, a split, the split piped in the third color, thirds, the
- *   thirds turning;
- * - premium: beads in the colors in turn, a segmented gradient, a smooth gradient, a double gradient ring, the
- *   two rings of the double turning opposite ways.
+ * The tiers build up, one look at a time (never stacked effects), and only tier V moves. They go tier for tier
+ * with a name's (nameColors.ts): the same idea on a ring as on letters where one fits both.
+ * - solid: plain, outlined, net (a crosshatch), four quadrants with a shine, the quadrants turning one way as the
+ *   shine circles the other;
+ * - team: alternating panels of the first two colors (a name's alternating letters), a split, the split with a thin
+ *   border of the third color where the halves meet (a name's jersey stripes), thirds, the thirds turning;
+ * - premium: beads in the colors in turn (a name's letters), segments each one solid color, the gradient cut into
+ *   segments, a gradient, the colors turning round (a name's colors sliding along).
+ *
+ * Every look is drawn to show at the smallest sizes too: the band is never under 3px (ringBand), and a net's lines
+ * and the gaps between segments are at least a pixel wide whatever the size.
  *
  * What a ring looks like (ringArt) is plain data, layers of CSS backgrounds; components/ui/Avatar draws it.
  */
@@ -76,10 +81,13 @@ export const ringOf = (id: string | undefined): Ring | undefined =>
 
 /** What each tier of a ring looks like, by kind, in a few words (the locker's tier chips). */
 export const RING_TIER_BLURBS: Record<Exclude<RingKind, "kit">, Record<UpperTier, string>> = {
-  solid: { 2: "rope", 3: "net", 4: "triple ring", 5: "a shine circling it" },
-  team: { 2: "split", 3: "piping on the split", 4: "thirds", 5: "the thirds turning" },
-  premium: { 2: "segmented gradient", 3: "gradient", 4: "double ring", 5: "the two rings turning" },
+  solid: { 2: "outline", 3: "net", 4: "quadrants with a shine", 5: "quadrants and shine circling" },
+  team: { 2: "split", 3: "a border between the halves", 4: "thirds", 5: "the thirds turning" },
+  premium: { 2: "segments", 3: "segmented gradient", 4: "gradient", 5: "the colors turning" },
 };
+
+/** How thick a ring's band is round a picture `size` pixels wide: never under 3px, so its look shows. */
+export const ringBand = (size: number): number => Math.max(3, Math.round(size * 0.09));
 
 /**
  * One layer of a ring, drawn over the ones before it. Positions across the band run from 0 (its inner edge, by
@@ -102,8 +110,6 @@ export interface RingArt {
   layers: RingLayer[];
   /** Beads round the band, in these colors in turn (a Premium ring at tier I). */
   beads?: readonly string[];
-  /** A rope round the band: strands of the color twisted on the slant, shaded with the dark (a solid at tier II). */
-  rope?: readonly [color: string, dark: string];
 }
 
 /** The two halves of a team's split meet on a diagonal, like a team name's split. */
@@ -114,26 +120,14 @@ function panels(a: string, b: string): string {
 }
 /** A light that travels round the ring, its tail fading behind it. */
 const TRAVELLING_LIGHT = "conic-gradient(transparent 0 62%,rgba(255,255,255,.75) 88%,transparent 100%)";
-
-/** The color part way from one hex to another ("#EF4444" toward white by 0.45). */
-export function mix(from: string, to: string, t: number): string {
-  const rgb = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
-  const [a, b] = [rgb(from), rgb(to)];
-  return `#${a
-    .map((x, i) =>
-      Math.round(x + (b[i] - x) * t)
-        .toString(16)
-        .padStart(2, "0"),
-    )
-    .join("")
-    .toUpperCase()}`;
-}
+/** A shine held still at the top left of the ring, like a name's shine across the top of its letters. */
+const SHINE = "conic-gradient(from 250deg,transparent 0,rgba(255,255,255,.75) 9%,transparent 21% 100%)";
 
 /**
- * How a ring is drawn at a tier, as layers (null for no ring, or one that isn't sold any more). Tier V is the only
- * one that moves; with reduced motion it holds still (globals.css).
+ * How a ring is drawn at a tier round a picture `size` pixels wide, as layers (null for no ring, or one that isn't
+ * sold any more). Tier V is the only one that moves; with reduced motion it holds still (globals.css).
  */
-export function ringArt(id: string | undefined, tier: Tier = 1): RingArt | null {
+export function ringArt(id: string | undefined, tier: Tier = 1, size = 44): RingArt | null {
   const ring = ringOf(id);
   if (!ring) return null;
   const c = ring.colors;
@@ -143,66 +137,80 @@ export function ringArt(id: string | undefined, tier: Tier = 1): RingArt | null 
     case "solid": {
       const [color, dark] = c;
       if (tier === 1) return { layers: [{ background: color }] };
-      // Rope: the strands lie on its dark shade, which shows between them.
-      if (tier === 2) return { layers: [{ background: dark }], rope: [color, dark] };
+      if (tier === 2) {
+        // An outline: a pale tint of its color a pixel wide along both edges of the band, like a name's outline.
+        const edge = Math.min(0.34, 1 / ringBand(size));
+        return { layers: [{ background: outlineTint(color) }, { background: color, band: [edge, 1 - edge] }] };
+      }
       if (tier === 3) {
-        // Net: a crosshatch of its dark shade over the color.
-        const lines = (angle: number) => `repeating-linear-gradient(${angle}deg,${dark} 0 1.8%,transparent 1.8% 6.5%)`;
+        // Net: a crosshatch of its dark shade over the color, the lines at least a pixel wide and four apart.
+        const lines = (angle: number) =>
+          `repeating-linear-gradient(${angle}deg,${dark} 0 max(1px,1.6%),transparent max(1px,1.6%) max(4px,6.5%))`;
         return { layers: [{ background: color }, { background: `${lines(45)},${lines(-45)}` }] };
       }
-      if (tier === 4)
-        // Three thin rings of the color, its dark shade between them.
-        return {
-          layers: [
-            { background: dark },
-            { background: color, band: [0, 0.26] },
-            { background: color, band: [0.37, 0.63] },
-            { background: color, band: [0.74, 1] },
-          ],
-        };
-      return { layers: [{ background: color }, { background: TRAVELLING_LIGHT, spin: "cw", light: true }] };
+      // Four quadrants of the color with a shine on them; at V the quadrants turn left as the shine circles right.
+      const quadrants = { background: color, mask: segments(4, size) };
+      if (tier === 4) return { layers: [quadrants, { background: SHINE, light: true, mask: segments(4, size) }] };
+      return {
+        layers: [
+          { ...quadrants, spin: "ccw" },
+          { background: TRAVELLING_LIGHT, spin: "cw", light: true },
+        ],
+      };
     }
     case "team": {
       const [a, b, third] = c;
       if (tier === 1) return { layers: [{ background: panels(a, b) }] };
       if (tier === 2) return { layers: [{ background: `conic-gradient(from ${SPLIT_FROM}deg,${a} 0 50%,${b} 50%)` }] };
-      if (tier === 3)
+      // The split with a thin border of the third color where the halves meet (like a name's jersey stripes).
+      if (tier === 3) {
+        const w = gapDegrees(size, 1.5);
+        const from = SPLIT_FROM - w / 2;
         return {
           layers: [
+            { background: `conic-gradient(from ${SPLIT_FROM}deg,${a} 0 50%,${b} 50%)` },
             {
-              background: `conic-gradient(from ${SPLIT_FROM}deg,${third} 0 2%,${a} 2% 48%,${third} 48% 52%,${b} 52% 98%,${third} 98%)`,
+              background: `conic-gradient(from ${from}deg,${third} 0 ${w}deg,transparent ${w}deg 180deg,${third} 180deg ${180 + w}deg,transparent ${180 + w}deg)`,
             },
           ],
         };
+      }
       const thirds = `conic-gradient(from ${SPLIT_FROM}deg,${a} 0 33.34%,${b} 33.34% 66.67%,${third} 66.67%)`;
       return { layers: [{ background: thirds, ...(tier === 5 ? { spin: "cw" as const } : {}) }] };
     }
     case "premium": {
       if (tier === 1) return { layers: [], beads: c };
-      // Twelve segments, a gap of a tenth of a segment after each.
-      if (tier === 2)
-        return {
-          layers: [{ background: conic(c), mask: "repeating-conic-gradient(#000 0 27deg,transparent 27deg 30deg)" }],
-        };
-      if (tier === 3) return { layers: [{ background: conic(c) }] };
-      // Two rings, the inner one's colors half way round from the outer's; at V they turn opposite ways.
-      const moving = tier === 5;
-      return {
-        layers: [
-          { background: conic(c, 180), band: [0, 0.44], ...(moving ? { spin: "ccw" as const } : {}) },
-          { background: conic(c), band: [0.56, 1], ...(moving ? { spin: "cw" as const } : {}) },
-        ],
-      };
+      // About twelve segments, a whole number of times through the colors: at II each one solid color, at III the
+      // gradient cut into them.
+      const n = Math.max(1, Math.round(12 / c.length)) * c.length;
+      if (tier === 2) {
+        const step = 360 / n;
+        const stops = Array.from(
+          { length: n },
+          (_, i) => `${c[i % c.length]} ${+(i * step).toFixed(2)}deg ${+((i + 1) * step).toFixed(2)}deg`,
+        );
+        return { layers: [{ background: `conic-gradient(${stops.join(",")})`, mask: segments(n, size) }] };
+      }
+      if (tier === 3) return { layers: [{ background: conic(c), mask: segments(n, size) }] };
+      if (tier === 4) return { layers: [{ background: conic(c) }] };
+      return { layers: [{ background: conic(c), spin: "cw" }] };
     }
   }
 }
 
+/** The width, in degrees, of a gap or border `px` pixels wide at the edge of a ring `size` pixels wide. */
+function gapDegrees(size: number, px: number): number {
+  return +((360 * px) / (Math.PI * size)).toFixed(2);
+}
+
 /**
- * How many strands twist round a rope ring whose band starts `inner` of the way out: each crosses the band on the
- * slant, about two to every bead's width.
+ * A mask cutting a ring into `n` equal segments, the gap after each at least a pixel and a quarter wide at the
+ * ring's edge (and never under a tenth of a segment), so the segments show at any size.
  */
-export function ropeStrands(inner: number): number {
-  return Math.round((2.2 * Math.PI * (1 + inner)) / (1 - inner));
+export function segments(n: number, size: number): string {
+  const step = 360 / n;
+  const end = +(step - Math.max(step / 10, gapDegrees(size, 1.25))).toFixed(2);
+  return `repeating-conic-gradient(#000 0 ${end}deg,transparent ${end}deg ${+step.toFixed(2)}deg)`;
 }
 
 /**

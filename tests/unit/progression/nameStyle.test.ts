@@ -1,16 +1,17 @@
 /**
  * Action: a GM's name drawn in their name color at its tier (nameStyle, src/domain/progression/nameColors.ts;
  * used through NameText everywhere a name shows). Each kind builds up a look at a time, and only tier V moves:
- * - solid: plain, outline, two-tone, shine, a shine moving down;
+ * - solid: plain, a pale outline, a dark outline (its dark shade), shine, the shine moving down;
  * - team: (letters alternating two colors: nameLetters), a diagonal split, the split with jersey stripes in the
  *   third color, diagonal thirds, the thirds sliding;
- * - premium: (letter by letter: nameLetters), color blocks, diagonal blocks, a diagonal gradient, sliding.
+ * - premium: (letter by letter: nameLetters), color blocks, hollow letters outlined in the gradient, a diagonal
+ *   gradient, sliding.
  *
  * Sad path: no color gives no style. Invalid input: an unknown, wrong-case or built-in id.
  */
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { NAME_COLORS, nameStyle } from "@/domain/progression/nameColors";
+import { NAME_COLORS, nameStyle, outlineTint } from "@/domain/progression/nameColors";
 import { kitKey } from "@/domain/progression/practiceKits";
 
 const CLIP = { WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" };
@@ -25,21 +26,20 @@ test("a practice kit's name is its plain color at any tier", () => {
   assert.deepEqual(nameStyle(kit, 5), { color: NAME_COLORS[kit].colors[0] });
 });
 
-test("a solid (Sky Hook): plain, then an outline in its dark shade, then two-tone, then a shine", () => {
+test("a solid (Sky Hook): plain, an outline in a pale tint, the same outline in its dark shade, then a shine", () => {
   const [color, dark] = NAME_COLORS.SKY.colors;
   assert.deepEqual(nameStyle("SKY", 1), { color });
+  const outlined = (s: { filter?: unknown }) => String(s.filter).split("drop-shadow").length - 1;
   const two = nameStyle("SKY", 2);
-  assert.equal(two.color, color);
-  assert.equal(String(two.filter).split("drop-shadow").length - 1, 4, "an outline all round");
-  assert.ok(String(two.filter).includes(dark));
   const three = nameStyle("SKY", 3);
+  assert.deepEqual([two.color, three.color], [color, color]);
+  assert.deepEqual([outlined(two), outlined(three)], [4, 4], "an outline all round");
+  assert.ok(String(two.filter).includes(outlineTint(color)), "II: the pale tint");
+  assert.ok(String(three.filter).includes(dark) && !String(three.filter).includes(outlineTint(color)), "III: the dark");
   const four = nameStyle("SKY", 4);
-  assert.ok(String(three.backgroundImage).startsWith("linear-gradient(180deg,rgba(255,255,255,.35) 0 52%"));
   assert.ok(String(four.backgroundImage).startsWith("linear-gradient(180deg,rgba(255,255,255,.55) 0 28%"));
-  for (const s of [three, four]) {
-    assert.deepEqual(hexes(s), [color, color], "light laid over the name's own color");
-    assert.equal(s.color, "transparent");
-  }
+  assert.deepEqual(hexes(four), [color, color], "light laid over the name's own color");
+  assert.equal(four.color, "transparent");
   assert.ok(![1, 2, 3, 4].some((t) => moves(nameStyle("SKY", t as 1))), "only tier V moves");
 });
 
@@ -88,17 +88,21 @@ test("no team name has black in it, nor any color too dark to read on the page",
     }
 });
 
-test("a Premium name (Inferno): color blocks at II, at an angle at III, a diagonal gradient at IV", () => {
+test("a Premium name (Inferno): color blocks at II, hollow letters outlined in the gradient at III, the gradient at IV", () => {
   const [red, orange, yellow] = NAME_COLORS.inferno.colors;
   assert.deepEqual(nameStyle("inferno", 2), {
     backgroundImage: `linear-gradient(90deg,${red} 0% 33.33%,${orange} 33.33% 66.67%,${yellow} 66.67% 100%)`,
     ...CLIP,
   });
-  assert.ok(String(nameStyle("inferno", 3).backgroundImage).startsWith(`linear-gradient(115deg,${red} 0% 33.33%`));
-  assert.deepEqual(nameStyle("inferno", 4), {
-    backgroundImage: `linear-gradient(115deg,${red},${orange},${yellow})`,
+  const diagonal = `linear-gradient(115deg,${red},${orange},${yellow})`;
+  assert.deepEqual(nameStyle("inferno", 3), {
+    backgroundImage: diagonal,
     ...CLIP,
+    WebkitTextFillColor: "var(--background,#0A0A0A)",
+    WebkitTextStroke: "1.6px transparent",
   });
+  assert.deepEqual(nameStyle("inferno", 4), { backgroundImage: diagonal, ...CLIP });
+  assert.ok(![2, 3, 4].some((t) => moves(nameStyle("inferno", t as 2))), "only tier V moves");
 });
 
 test("a Premium name's tier V slides its gradient along, ending on its first color so it loops", () => {

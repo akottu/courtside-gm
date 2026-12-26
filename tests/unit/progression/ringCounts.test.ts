@@ -1,12 +1,12 @@
 /**
- * Action: how many beads (a Premium ring at tier I) and rope strands (a solid at tier II) go round a ring, by how far
- * out its band starts (beadCount, ropeStrands, src/domain/progression/ringStyles.ts).
+ * Action: how many beads (a Premium ring at tier I) go round a ring, by how far out its band starts (beadCount,
+ * src/domain/progression/ringStyles.ts).
  *
  * Sad path: a thicker band fits fewer. Invalid input: a band too thick to fit one each still gets one per color.
  */
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { beadCount, ropeStrands } from "@/domain/progression/ringStyles";
+import { beadCount } from "@/domain/progression/ringStyles";
 
 // ── Happy path ────────────────────────────────────────────────────────────────
 
@@ -16,15 +16,10 @@ test("beads fill the band side by side, a whole number of times through the colo
   assert.equal(beadCount(4, 0.82) % 4, 0);
 });
 
-test("a rope has about two strands to every bead", () => {
-  assert.equal(ropeStrands(0.82), Math.round((2.2 * Math.PI * 1.82) / 0.18));
-});
-
 // ── Sad path ──────────────────────────────────────────────────────────────────
 
-test("a thicker band fits fewer beads and strands", () => {
+test("a thicker band fits fewer beads", () => {
   assert.ok(beadCount(3, 0.6) < beadCount(3, 0.82));
-  assert.ok(ropeStrands(0.6) < ropeStrands(0.82));
 });
 
 // ── Invalid input ─────────────────────────────────────────────────────────────

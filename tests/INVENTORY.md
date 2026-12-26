@@ -6,7 +6,7 @@ Every action a player or the server can take, read from the code, and the tests 
 - **Tests** (generated): the test files that import the rule, reach the route and name the op, visit the page, or name the database function or table. Guard tests (`api/guards/`) cover every route's refusal of callers without credentials.
 - **Happy / Sad / Invalid** (written by people): `yes` when a test in the Tests column checks that path, `missing`, or `n/a: <reason>` when the path can't happen. **Notes** (written by people): anything a reader needs, e.g. “only reached through X”.
 
-**1068 actions: 1046 have all three paths, 22 are missing at least one, 0 are unreviewed.**
+**1070 actions: 1048 have all three paths, 22 are missing at least one, 0 are unreviewed.**
 
 ## API /api/account/admin
 
@@ -965,8 +965,10 @@ Every action a player or the server can take, read from the code, and the tests 
 | `progression/modeUnlocks.ts playsIn` | [unit/progression/playsIn.test.ts](unit/progression/playsIn.test.ts) | yes | yes | yes | unit/progression/playsIn: Standard counts saved 'cpu' games and rated 'standard'; the larger of CPU and rated, not the sum. Sad: nothing played is 0; other modes' games (and a 'standard' saved key) don't count; The Cut has nothing to count. Invalid: no mode (undefined) is 0. |
 | `progression/modeUnlocks.ts playsWord` | [e2e/journeys/play/modeGate.test.ts](e2e/journeys/play/modeGate.test.ts), [unit/progression/playsIn.test.ts](unit/progression/playsIn.test.ts) | yes | n/a: a fixed word per mode | yes | Gauntlet runs, other modes games; null (no mode before) is games. |
 | `progression/modeUnlocks.ts poolOpensMode` | [unit/progression/poolOpensMode.test.ts](unit/progression/poolOpensMode.test.ts) | yes | yes | yes | unit/progression/poolOpensMode: every family pool opens Package Deal; sad: other pools don't, a family pool opens no other mode; invalid: null, empty and built-in names open nothing. |
+| `progression/nameColors.ts mix` | [unit/progression/colorMix.test.ts](unit/progression/colorMix.test.ts) | yes | yes | n/a: hex colors from the tables |  |
 | `progression/nameColors.ts nameLetters` | [unit/progression/nameLetters.test.ts](unit/progression/nameLetters.test.ts) | yes | yes | yes |  |
 | `progression/nameColors.ts nameStyle` | [unit/progression/nameStyle.test.ts](unit/progression/nameStyle.test.ts) | yes | yes | yes |  |
+| `progression/nameColors.ts outlineTint` | [unit/progression/colorMix.test.ts](unit/progression/colorMix.test.ts), [unit/progression/nameStyle.test.ts](unit/progression/nameStyle.test.ts), [unit/progression/ringArt.test.ts](unit/progression/ringArt.test.ts) | yes | n/a: any color has a tint | n/a: hex colors from the tables |  |
 | `progression/openPools.ts poolOpenToEveryone` | [unit/progression/poolOpenToEveryone.test.ts](unit/progression/poolOpenToEveryone.test.ts) | yes | yes | yes | Over 21 days: the daily (Standard), the challenge with its week and the Mode of the Week's pool in its mode are open; other pools, the daily in another mode, the challenge without or with another week aren't; unknown pool or mode never. |
 | `progression/parseGmTitle.ts parseGmTitle` | [unit/progression/gmTitle.test.ts](unit/progression/gmTitle.test.ts) | yes | yes | yes |  |
 | `progression/poolUnlocks.ts checkPoolUnlocks` | [api/pools/sync.test.ts](api/pools/sync.test.ts), [unit/progression/rosterPoolUnlocks.test.ts](unit/progression/rosterPoolUnlocks.test.ts) | yes | yes | yes | An empty or all-unknown roster unlocks nothing. todo test: wings checks SF only. |
@@ -1000,10 +1002,10 @@ Every action a player or the server can take, read from the code, and the tests 
 | `progression/ratingPay.ts ratingPayments` | [unit/progression/ratingPayments.test.ts](unit/progression/ratingPayments.test.ts) | yes | yes | yes |  |
 | `progression/referrals.ts inviteUrl` | [unit/progression/inviteUrl.test.ts](unit/progression/inviteUrl.test.ts) | yes | n/a: every code makes a link; whether it names anyone is decided when it's claimed (api/account/referral) | yes | unit/progression/inviteUrl: origin/?ref=<username>, a profile id reads back unchanged, any origin; invalid: &, #, spaces, %, /, ?, +, accents escaped and read back exactly, no fragment, path stays /. |
 | `progression/ringStyles.ts beadCount` | [unit/progression/ringCounts.test.ts](unit/progression/ringCounts.test.ts) | yes | yes | yes |  |
-| `progression/ringStyles.ts mix` | [unit/progression/ringMix.test.ts](unit/progression/ringMix.test.ts) | yes | yes | n/a: hex colors from the tables |  |
 | `progression/ringStyles.ts ringArt` | [unit/progression/ringArt.test.ts](unit/progression/ringArt.test.ts) | yes | yes | yes |  |
+| `progression/ringStyles.ts ringBand` | [unit/progression/ringBand.test.ts](unit/progression/ringBand.test.ts) | yes | yes | n/a: sizes are the components' own numbers |  |
 | `progression/ringStyles.ts ringOf` | [unit/progression/ringOf.test.ts](unit/progression/ringOf.test.ts) | yes | yes | yes |  |
-| `progression/ringStyles.ts ropeStrands` | [unit/progression/ringCounts.test.ts](unit/progression/ringCounts.test.ts) | yes | yes | n/a: takes where the band starts, from the avatar's size |  |
+| `progression/ringStyles.ts segments` | [unit/progression/ringArt.test.ts](unit/progression/ringArt.test.ts) | yes | yes | n/a: counts and sizes are the ring code's own numbers |  |
 | `progression/shop.ts affordableUnlocks` | [unit/progression/shop.test.ts](unit/progression/shop.test.ts) | yes | yes | yes | Sad: too few coins, open modes and free pools left out. Invalid: negative coins open nothing. |
 | `progression/shop.ts isShopTab` | [unit/progression/shop.test.ts](unit/progression/shop.test.ts) | yes | n/a: a type guard; every refusal is invalid input | yes | Empty, wrong case, null and undefined are not tabs. |
 | `progression/shop.ts poolShop` | [unit/progression/shop.test.ts](unit/progression/shop.test.ts) | yes | yes | yes | Sad: owning every pool leaves nothing for sale or to earn. Invalid: unknown ids in purchases change nothing. |
