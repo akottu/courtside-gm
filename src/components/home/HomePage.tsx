@@ -31,9 +31,9 @@ const STEPS = [
 ];
 
 /**
- * Home: one Play button that repeats your last game, what's happening
- * online, today's challenges, and every mode. Anything waiting on you sits
- * on top.
+ * Home: one Play button that repeats your last game, today's challenges and
+ * missions, then the featured GM, featured game and newest trailer. Anything
+ * waiting on you sits on top.
  */
 export default function HomePage({
   seed = null,
@@ -93,18 +93,7 @@ export default function HomePage({
 
           <YourMoveCard moves={moves} />
 
-          {/* Play again, then the featured GM and featured game beside the newest trailer. */}
-          <div className="flex flex-col gap-3">
-            <PlayCard />
-            <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-              <div className="flex min-w-0 flex-col gap-3">
-                <GmOfTheDay />
-                {/* Stretches to the trailer's height beside it. */}
-                <FeaturedGame className="md:flex-1" />
-              </div>
-              <TrailerSlot />
-            </div>
-          </div>
+          <PlayCard />
 
           <section aria-labelledby="today-h" className="flex flex-col gap-3">
             <h2 id="today-h" className="sr-only">
@@ -121,6 +110,16 @@ export default function HomePage({
             <TodaysPuzzles />
             <StreakAndMissions />
           </section>
+
+          {/* The featured GM and featured game beside the newest trailer. */}
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+            <div className="flex min-w-0 flex-col gap-3">
+              <GmOfTheDay />
+              {/* Stretches to the trailer's height beside it. */}
+              <FeaturedGame className="md:flex-1" />
+            </div>
+            <TrailerSlot />
+          </div>
 
           <footer className="flex flex-wrap items-center justify-between gap-3 text-[13px] text-neutral-400">
             <nav aria-label="About" className="flex flex-wrap items-center gap-x-4 gap-y-1 font-semibold">
