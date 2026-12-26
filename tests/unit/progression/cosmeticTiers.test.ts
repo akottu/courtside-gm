@@ -12,9 +12,7 @@ import {
   bannerTierShow,
   ownedTier,
   parseTierItem,
-  RING_EFFECTS,
   splitTier,
-  tierEffects,
   tierItem,
   tierNeeds,
   tierPrice,
@@ -48,20 +46,6 @@ test("the tier owned is the highest bought, and the one worn on picking an item 
   const owned = ["ring:gold", "ring:gold@2", "color:ATL"];
   assert.deepEqual([ownedTier("ring", "gold", owned), ownedTier("color", "ATL", owned)], [2, 1]);
   assert.deepEqual([bestTier("ring", "gold", owned), bestTier("color", "ATL", owned)], [2, undefined]);
-});
-
-test("each tier adds the next effect on the slot's ladder, and V the slot's top one", () => {
-  assert.deepEqual(
-    ([1, 2, 3, 4, 5] as const).map((t) => Array.from(tierEffects(RING_EFFECTS, [], t))),
-    [[], ["spin"], ["spin", "glow"], ["spin", "glow", "glints"], ["spin", "glow", "glints", "halo"]],
-  );
-});
-
-test("an item that already does something at tier I gets the next thing on the ladder instead, and still the top one at V", () => {
-  // A ring that already glows: II adds the spin, then glints, V the halo.
-  assert.deepEqual(Array.from(tierEffects(RING_EFFECTS, ["glow"], 2)).sort(), ["glow", "spin"]);
-  assert.deepEqual(Array.from(tierEffects(RING_EFFECTS, ["glow"], 4)).sort(), ["glints", "glow", "spin"]);
-  assert.deepEqual(Array.from(tierEffects(RING_EFFECTS, ["glow"], 5)).sort(), ["glints", "glow", "halo", "spin"]);
 });
 
 test("each kind of banner climbs its own ladder, adding each tier's decorations on top of the ones below", () => {

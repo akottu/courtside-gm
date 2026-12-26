@@ -12,7 +12,8 @@ import {
   LOCKER_GRIDS,
   lockerItems,
 } from "@/domain/progression/lockerSlots";
-import { COLOR_FAMILIES, FAMILY_OF, NAME_COLORS, RINGS } from "@/domain/progression/cosmetics";
+import { COLOR_FAMILIES, NAME_COLORS, RINGS } from "@/domain/progression/cosmetics";
+import { SOLID_NAMES } from "@/domain/progression/nameColors";
 import { COURT_FAMILY, COURTS, HEADER_FAMILY, HEADERS } from "@/domain/progression/premiumCosmetics";
 import { COSMETIC_TEAMS } from "@/domain/progression/franchises";
 
@@ -23,6 +24,7 @@ test("the components lay the grids out with those columns", () => {
     ["jersey", picker],
     ["color", picker],
     ["ring", picker],
+    ["ringSolid", picker],
     ["court", courts],
   ] as const) {
     const [phone, wide] = LOCKER_GRIDS[grid].columns;
@@ -33,7 +35,7 @@ test("the components lay the grids out with those columns", () => {
 test("every grid draws its empty hooks after its items", () => {
   const picker = readFileSync("src/components/profile/AvatarPicker.tsx", "utf8");
   const courts = readFileSync("src/components/profile/CourtShop.tsx", "utf8");
-  for (const grid of ["jersey", "color", "ring"]) assert.ok(picker.includes(`emptyHooks("${grid}"`), grid);
+  for (const grid of ["jersey", "color", "ring", "ringSolid"]) assert.ok(picker.includes(`emptyHooks("${grid}"`), grid);
   assert.ok(courts.includes('emptyHooks("court"'));
 });
 
@@ -43,7 +45,7 @@ test("each jersey group fills whole rows of 4 and 8: Galaxy, Diamond and Platinu
   for (const [group, n] of Object.entries(sizes)) assert.equal(n % 8, 0, `${group}: ${n}`);
 });
 
-test("every category fills whole rows (names and banners in 4s, rings in 8s, courts in 4s), but Colors rings (a row per family) and Colors courts and banners (a pair per family)", () => {
+test("every category fills whole rows (names and banners in 4s, rings in 8s but their Colors in 12s, courts in 4s), but Colors courts and banners (a pair per family)", () => {
   const per = (slot: "color" | "ring" | "court" | "header", keys: string[]) => {
     const n: Record<string, number> = {};
     for (const k of keys) {
@@ -60,23 +62,14 @@ test("every category fills whole rows (names and banners in 4s, rings in 8s, cou
     ["header", HEADERS],
   ] as const)
     for (const [cat, n] of Object.entries(per(slot, Object.keys(table))))
-      if (!((slot === "ring" || slot === "court" || slot === "header") && cat === "colors"))
-        assert.equal(n % row[slot], 0, `${slot} ${cat}: ${n}`);
+      if (!((slot === "court" || slot === "header") && cat === "colors"))
+        assert.equal(n % (slot === "ring" && cat === "colors" ? 12 : row[slot]), 0, `${slot} ${cat}: ${n}`);
 });
 
-test("in Colors every ring has a color family, each led by its one solid, a family fitting one row", () => {
-  const inColors = Object.keys(RINGS).filter((k) => itemCategory("ring", k) === "colors");
-  assert.deepEqual(
-    inColors.filter((k) => !FAMILY_OF.ring[k]),
-    [],
-    "every Colors ring has a family",
-  );
-  for (const group of lockerItems("ring", "colors")) {
-    assert.equal(group.filter((k) => !isGradientItem("ring", k)).length, 1, `${group[0]}: one solid`);
-    assert.ok(!isGradientItem("ring", group[0]), `${group[0]}: the solid first`);
-    assert.ok(group.length <= 8, `${group[0]}: ${group.length}`);
-  }
-  assert.equal(lockerItems("ring", "colors").length, COLOR_FAMILIES.length);
+test("in Colors the rings are the twelve solids, one grid of them in the names' order; every multicolor ring is a team's or Premium", () => {
+  assert.deepEqual(lockerItems("ring", "colors"), [SOLID_NAMES.map(([id]) => id)]);
+  const multicolor = Object.keys(RINGS).filter((k) => RINGS[k].colors.length > 2);
+  assert.ok(multicolor.every((k) => ["teams", "premium"].includes(itemCategory("ring", k))));
 });
 
 test("in Colors the names are solids only, one grid of them; every gradient name is Premium", () => {

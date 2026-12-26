@@ -2,7 +2,8 @@
  * Action: a GM's name drawn in their name color at its tier (nameStyle, src/domain/progression/nameColors.ts;
  * used through NameText everywhere a name shows). Each kind builds up a look at a time, and only tier V moves:
  * - solid: plain, outline, two-tone, shine, a shine moving down;
- * - team: one team color, a diagonal split, sleeve stripes, the stripes in two colors, the stripes moving;
+ * - team: (letters alternating two colors: nameLetters), a diagonal split, the split with jersey stripes in the
+ *   third color, diagonal thirds, the thirds sliding;
  * - premium: (letter by letter: nameLetters), color blocks, diagonal blocks, a diagonal gradient, sliding.
  *
  * Sad path: no color gives no style. Invalid input: an unknown, wrong-case or built-in id.
@@ -49,24 +50,42 @@ test("a solid's tier V is a band of light moving slowly down through its own col
   assert.deepEqual(hexes(five), [NAME_COLORS.SKY.colors[0], NAME_COLORS.SKY.colors[0]]);
 });
 
-test("a team (Lakers): one team color, then split diagonally between two, then sleeve stripes in a third", () => {
-  const [gold, purple, white, black] = NAME_COLORS.LAL.colors;
-  assert.deepEqual(nameStyle("LAL", 1), { color: gold });
+test("a team (Lakers): split diagonally at II, jersey stripes in the third color at III, diagonal thirds at IV", () => {
+  const [gold, purple, white] = NAME_COLORS.LAL.colors;
   assert.deepEqual(nameStyle("LAL", 2), {
     backgroundImage: `linear-gradient(115deg,${gold} 0 52%,${purple} 52% 100%)`,
     ...CLIP,
   });
-  assert.deepEqual(hexes(nameStyle("LAL", 3)), [white, white, gold, purple], "both stripes the third color");
-  assert.deepEqual(hexes(nameStyle("LAL", 4)), [white, black, gold, purple], "the stripes in two colors");
+  assert.deepEqual(
+    hexes(nameStyle("LAL", 3)),
+    [white, white, gold, purple],
+    "both stripes the third color, over the split",
+  );
+  assert.deepEqual(nameStyle("LAL", 4), {
+    backgroundImage: `linear-gradient(115deg,${gold} 0% 33.33%,${purple} 33.33% 66.67%,${white} 66.67% 100%)`,
+    ...CLIP,
+  });
+  assert.ok(![2, 3, 4].some((t) => moves(nameStyle("LAL", t as 2))), "only tier V moves");
 });
 
-test("a team's tier V: the two-color stripes drift down through the split, a line at a time", () => {
-  const [gold, purple, white, black] = NAME_COLORS.LAL.colors;
+test("a team's tier V slides its thirds along, twice over so they loop without a seam", () => {
+  const [gold, purple, white] = NAME_COLORS.LAL.colors;
   const five = nameStyle("LAL", 5);
-  assert.deepEqual(hexes(five), [white, black, gold, purple]);
-  assert.equal(five.animation, "cosmetic-name-stripes 6s linear infinite");
-  assert.equal(five.backgroundSize, "100% 1.4em,100% 100%");
-  assert.equal(five.backgroundRepeat, "repeat-y,no-repeat");
+  assert.deepEqual(hexes(five), [gold, purple, white, gold, purple, white]);
+  assert.equal(five.backgroundSize, "200% 100%");
+  assert.equal(five.animation, "cosmetic-name-slide 8s linear infinite");
+});
+
+test("no team name has black in it, nor any color too dark to read on the page", () => {
+  const lum = (hex: string) => {
+    const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  for (const [id, n] of Object.entries(NAME_COLORS))
+    if (n.kind === "team") {
+      assert.equal(n.colors.length, 3, id);
+      for (const c of n.colors) assert.ok(lum(c) > 0.12, `${n.label}: ${c}`);
+    }
 });
 
 test("a Premium name (Inferno): color blocks at II, at an angle at III, a diagonal gradient at IV", () => {
@@ -90,8 +109,9 @@ test("a Premium name's tier V slides its gradient along, ending on its first col
   assert.equal(five.animation, "cosmetic-name-slide 8s linear infinite");
 });
 
-test("one style can't color each letter, so a Premium name's tier I is its first color (NameText does the rest)", () => {
+test("one style can't color each letter, so a Premium or team name's tier I is its first color (NameText does the rest)", () => {
   assert.deepEqual(nameStyle("PRISM", 1), { color: NAME_COLORS.PRISM.colors[0] });
+  assert.deepEqual(nameStyle("LAL", 1), { color: NAME_COLORS.LAL.colors[0] });
 });
 
 // ── Sad path ──────────────────────────────────────────────────────────────────

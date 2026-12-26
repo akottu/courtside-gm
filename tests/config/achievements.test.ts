@@ -1,5 +1,5 @@
-// Configuration: achievements agree with the players, rings, courts and banners they hand out (name colors are just
-// bought).
+// Configuration: achievements agree with the players, courts and banners they hand out (name colors and rings are
+// just bought).
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import playersData from "@/content/players.json";
@@ -28,16 +28,16 @@ test("every reward is a real player's jersey or a real name color, ring, court o
     }
 });
 
-test("every Premium ring, court and banner is some achievement's reward, and nothing else is; no name color is", () => {
+test("every Premium court and banner is some achievement's reward, and nothing else is; no name color or ring is", () => {
   const all = unlockedRewards(new Set(ACHIEVEMENTS.map((a) => a.id)));
-  const earned = { ring: all.rings, court: all.courts, header: all.headers };
-  for (const slot of ["ring", "court", "header"] as const)
+  const earned = { court: all.courts, header: all.headers };
+  for (const slot of ["court", "header"] as const)
     assert.deepEqual(Array.from(earned[slot]).sort(), [...PREMIUM_ITEMS[slot]].sort(), slot);
-  assert.deepEqual(Array.from(all.colors), []);
+  assert.deepEqual([Array.from(all.colors), Array.from(all.rings)], [[], []]);
 });
 
 test("PREMIUM_UNLOCKS and the Premium shelf list the same items in the same order, each achievement easier than the next", () => {
-  for (const slot of ["ring", "court", "header"] as const)
+  for (const slot of ["court", "header"] as const)
     assert.deepEqual(
       PREMIUM_UNLOCKS.filter(([, r]) => r.kind === slot).map(([, r]) => (r as { id: string }).id),
       [...PREMIUM_ITEMS[slot]],
@@ -48,7 +48,7 @@ test("PREMIUM_UNLOCKS and the Premium shelf list the same items in the same orde
 test("an achievement that unlocks a Premium set says so in one line", () => {
   assert.match(
     achievementById.get("won-1000")!.description,
-    /Unlocks the Championship Gold ring, the Championship Gold banner and the Championship Gold court\.$/,
+    /Unlocks the Championship Gold banner and the Championship Gold court\.$/,
   );
   assert.match(achievementById.get("won-750")!.description, /Unlocks The Finals court\.$/);
 });
@@ -61,18 +61,15 @@ test("every achievement has a name of its own", () => {
   );
 });
 
-test("each Premium set is one achievement for a ring, banner and court all named for it", () => {
+test("each Premium set is one achievement for a banner and court both named for it", () => {
   for (const set of PREMIUM_SETS) {
     const unlocks = PREMIUM_UNLOCKS.filter(([id]) => id === set.achievement);
     assert.deepEqual(
       unlocks.map(([, r]) => r.kind),
-      ["ring", "header", "court"],
+      ["header", "court"],
       set.label,
     );
-    assert.deepEqual(
-      [RINGS[set.ring].label, HEADERS[setItem(set)].label, COURTS[setItem(set)].label],
-      [set.label, set.label, set.label],
-    );
+    assert.deepEqual([HEADERS[setItem(set)].label, COURTS[setItem(set)].label], [set.label, set.label]);
   }
   assert.equal(new Set(PREMIUM_SETS.map((s) => s.achievement)).size, PREMIUM_SETS.length, "one set each");
 });

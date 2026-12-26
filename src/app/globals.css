@@ -191,8 +191,8 @@ body {
   animation: tier-shine-border 4.5s ease-in-out infinite;
 }
 
-/* Cosmetic tiers (src/domain/progression/cosmeticTiers): rings spin, name colors and headers flow,
-   tier III rings and courts pulse, a light or a holo rainbow slides across jerseys, a light sweeps across courts and headers. */
+/* Cosmetic tiers (src/domain/progression/cosmeticTiers): a ring's tier V turns, headers flow, a light or a holo
+   rainbow slides across jerseys, a light sweeps across courts and headers. */
 @keyframes cosmetic-flow {
   to {
     background-position: 200% 0;
@@ -202,12 +202,6 @@ body {
 @keyframes cosmetic-spin {
   to {
     transform: rotate(360deg);
-  }
-}
-
-@keyframes cosmetic-pulse {
-  50% {
-    box-shadow: 0 0 12px 2px var(--cosmetic-glow);
   }
 }
 
@@ -226,69 +220,9 @@ body {
   animation: cosmetic-spin 4s linear infinite;
 }
 
-.cosmetic-spin-fast {
-  animation: cosmetic-spin 2.5s linear infinite;
-}
-
-/* The Colors rings' own motions from tier II (RingMotion; Avatar runs them faster from III). */
+/* A ring layer turning the other way (src/domain/progression/ringStyles: a Premium ring's inner ring at V). */
 .cosmetic-spin-back {
   animation: cosmetic-spin 4s linear infinite reverse;
-}
-
-@keyframes cosmetic-ember {
-  50% {
-    filter: brightness(1.5) saturate(1.25);
-  }
-}
-
-.cosmetic-ember {
-  animation: cosmetic-ember 2.8s ease-in-out infinite;
-}
-
-@keyframes cosmetic-pearl {
-  0%,
-  100% {
-    opacity: 0;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
-.cosmetic-pearl {
-  animation: cosmetic-pearl 3s ease-in-out infinite;
-}
-
-/* A band three times the ring's width: it starts wholly off one side and ends wholly off the other. */
-@keyframes cosmetic-sheen {
-  from {
-    background-position: 150% 0;
-  }
-  to {
-    background-position: -50% 0;
-  }
-}
-
-.cosmetic-sheen {
-  animation: cosmetic-sheen 2.6s linear infinite;
-}
-
-@keyframes cosmetic-whirl {
-  0%,
-  100% {
-    transform: rotate(0deg);
-  }
-  50% {
-    transform: rotate(-270deg);
-  }
-}
-
-.cosmetic-whirl {
-  animation: cosmetic-whirl 3.2s ease-in-out infinite;
-}
-
-.cosmetic-spin-slow {
-  animation: cosmetic-spin 8s linear infinite;
 }
 
 /* A banner's design sways side to side (tier II), drawn a quarter wider than the banner so it never leaves it. */
@@ -307,8 +241,8 @@ body {
 }
 
 /* A name's tier V (src/domain/progression/nameColors nameStyle), the only tier that moves: a solid's band of
-   light moving down through the letters (then a pause), a team's sleeve stripes drifting down, a Premium name's
-   colors sliding along. */
+   light moving down through the letters (then a pause), a team's thirds or a Premium name's colors sliding
+   along. */
 @keyframes cosmetic-name-drop {
   0% {
     background-position:
@@ -319,19 +253,6 @@ body {
   100% {
     background-position:
       0 0,
-      0 0;
-  }
-}
-
-@keyframes cosmetic-name-stripes {
-  from {
-    background-position:
-      0 0,
-      0 0;
-  }
-  to {
-    background-position:
-      0 1.4em,
       0 0;
   }
 }
@@ -376,24 +297,6 @@ body {
   transform: translateX(-128.57%);
   will-change: transform;
   animation: cosmetic-spotlight 5s ease-in-out infinite;
-}
-
-/* Tier V of a ring: a halo of its own colors turning against it and breathing (with the comet). */
-@keyframes cosmetic-breathe {
-  50% {
-    opacity: 0.45;
-  }
-}
-
-/* Tier V of a ring: a comet of light racing round the band, faster than the ring turns. */
-.cosmetic-comet {
-  animation: cosmetic-spin 1.3s linear infinite;
-}
-
-.cosmetic-halo {
-  animation:
-    cosmetic-spin 6s linear infinite reverse,
-    cosmetic-breathe 2.4s ease-in-out infinite;
 }
 
 /* A jersey's tier: a light (II) or a holo rainbow (III) slides across it, clipped to the jersey
@@ -810,19 +713,10 @@ body {
   .tier-shine,
   .animate-ticker,
   .cosmetic-spin,
-  .cosmetic-spin-fast,
   .cosmetic-spin-back,
-  .cosmetic-ember,
-  .cosmetic-pearl,
-  .cosmetic-sheen,
-  .cosmetic-whirl,
-  .cosmetic-spin-slow,
   .cosmetic-sway,
   .cosmetic-slide,
   .cosmetic-spotlight,
-  .cosmetic-halo,
-  .cosmetic-comet,
-  .cosmetic-pulse,
   .cosmetic-flow,
   .cosmetic-sweep,
   .cosmetic-foil,

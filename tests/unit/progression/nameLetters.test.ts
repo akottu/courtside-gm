@@ -1,6 +1,7 @@
 /**
  * Action: the color of each letter of a name drawn letter by letter (nameLetters, src/domain/progression/
- * nameColors.ts; NameText draws it): a Premium name at tier I takes its colors in turn.
+ * nameColors.ts; NameText draws it): a Premium name at tier I takes its colors in turn, a team name at tier I its
+ * first two.
  *
  * Sad path: any other name or tier is one style (null). Invalid input: no or an unknown color.
  */
@@ -21,15 +22,21 @@ test("a five-color gradient (Prism) uses all five before starting over", () => {
   assert.deepEqual(nameLetters("PRISM", 1, "abcdefg"), [...prism, prism[0], prism[1]]);
 });
 
+test("a team name at tier I alternates its first two colors, never its third", () => {
+  const [gold, purple] = NAME_COLORS.LAL.colors;
+  assert.deepEqual(nameLetters("LAL", 1, "Kobe"), [gold, purple, gold, purple]);
+});
+
 test("a space doesn't use up a color: the next letter takes the next one", () => {
   assert.deepEqual(nameLetters("inferno", 1, "ab cd"), [red, orange, red, yellow, red]);
 });
 
 // ── Sad path ──────────────────────────────────────────────────────────────────
 
-test("a Premium name past tier I, and any solid, team or kit name, is drawn with one style", () => {
+test("a Premium or team name past tier I, and any solid or kit name, is drawn with one style", () => {
   assert.equal(nameLetters("inferno", 2, "siddyb"), null);
-  for (const id of ["SKY", "LAL", "kit-fog"]) assert.equal(nameLetters(id, 1, "siddyb"), null, id);
+  assert.equal(nameLetters("LAL", 2, "siddyb"), null);
+  for (const id of ["SKY", "kit-fog"]) assert.equal(nameLetters(id, 1, "siddyb"), null, id);
 });
 
 // ── Invalid input ─────────────────────────────────────────────────────────────

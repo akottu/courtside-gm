@@ -1,8 +1,9 @@
 import { isLockerJerseyKey, jerseyAvatarPlayer, jerseyKey } from "@/domain/players/jerseyAvatar";
 import { JERSEYS } from "@/domain/players/jerseyIndex.generated";
 import { COINS } from "./coins";
-import { COLOR_FAMILIES, FAMILY_OF, NAME_COLORS, RINGS, type ProfileStyle } from "./cosmetics";
+import { NAME_COLORS, RINGS, type ProfileStyle } from "./cosmetics";
 import { NAME_TIER_BLURBS, SOLID_NAMES } from "./nameColors";
+import { RING_TIER_BLURBS, ringOf, SOLID_RING_IDS } from "./ringStyles";
 import { cosmeticTeamIndex, isCosmeticTeam } from "./franchises";
 import { bannerKind, bannerOf, courtOf, ownedAs } from "./cosmeticMixes";
 import {
@@ -55,15 +56,16 @@ export function jerseyGroup(key: string): JerseyGroup | null {
 
 /**
  * Tier I's price of an item, or null if there's no such item for sale. A jersey by its group
- * (src/domain/players/jerseyCatalog); a name color by its kind (COINS.NAME_PRICES); a ring, court or banner by its
- * tab: a solid color, a gradient within one color family, a team's (COINS.SHOP_PRICES), or Premium
- * (COINS.PREMIUM_PRICES). The practice kits' defaults are everyone's and never sold.
+ * (src/domain/players/jerseyCatalog); a name color or ring by its kind (COINS.NAME_PRICES, COINS.RING_PRICES); a
+ * court or banner by its tab: a solid color, a gradient within one color family, a team's (COINS.SHOP_PRICES), or
+ * Premium (COINS.PREMIUM_PRICES). The practice kits' defaults are everyone's and never sold.
  */
 export function tierOnePrice(slot: Slot, key: string): number | null {
   if (isKitKey(key)) return null;
   if (slot === "jersey") return isLockerJerseyKey(key) ? COINS.JERSEY_COSTS[jerseyGroup(key)!] : null;
   if (!itemExists(slot, key)) return null;
   if (slot === "color") return namePrice(key, 1);
+  if (slot === "ring") return ringPrice(key, 1);
   if (isPremiumItem(slot, key)) return COINS.PREMIUM_PRICES[0];
   if (isCosmeticTeam(key)) return COINS.SHOP_PRICES.team;
   // A style to build in ("mix-blend").
@@ -81,6 +83,12 @@ function namePrice(key: string, tier: Tier): number | null {
   return kind && kind !== "kit" ? COINS.NAME_PRICES[kind][tier - 1] : null;
 }
 
+/** A ring's price at a tier, by its kind (null for a practice kit's, which is never sold). */
+function ringPrice(key: string, tier: Tier): number | null {
+  const kind = ringOf(key)?.kind;
+  return kind && kind !== "kit" ? COINS.RING_PRICES[kind][tier - 1] : null;
+}
+
 /** Whether a name color, ring, court or banner of that key exists. */
 function itemExists(slot: Exclude<Slot, "jersey">, key: string): boolean {
   const has = (table: object) => Object.prototype.hasOwnProperty.call(table, key);
@@ -96,7 +104,7 @@ function itemExists(slot: Exclude<Slot, "jersey">, key: string): boolean {
   }
 }
 
-/** What a cosmetic id costs at its tier ("ring:gold@2"), or a team's kit ("uniform:lakers:alt"), or null if it isn't one. */
+/** What a cosmetic id costs at its tier ("ring:SKY@2"), or a team's kit ("uniform:lakers:alt"), or null if it isn't one. */
 export function cosmeticPrice(id: string): number | null {
   if (id.startsWith("uniform:")) return kitPrice(id);
   const item = parseTierItem(id);
@@ -104,13 +112,14 @@ export function cosmeticPrice(id: string): number | null {
   const base = tierOnePrice(item.slot, item.key);
   if (base === null) return null;
   if (item.slot === "color") return namePrice(item.key, item.tier);
+  if (item.slot === "ring") return ringPrice(item.key, item.tier);
   // Premium items have their own ladder (10,000 up to 100,000).
   return isPremiumItem(item.slot, item.key) ? COINS.PREMIUM_PRICES[item.tier - 1] : tierPrice(base, item.tier);
 }
 
 /**
- * What one purchase of a cosmetic gives. A Premium set's piece (its name color, ring, banner or court) at any tier
- * gives all four of the set's pieces at that tier, for that one price; anything else is just itself.
+ * What one purchase of a cosmetic gives. A Premium set's piece (its banner or court) at any tier gives both of the
+ * set's pieces at that tier, for that one price; anything else is just itself.
  */
 export function purchasePieces(id: string): string[] {
   const item = parseTierItem(id);
@@ -209,7 +218,7 @@ export const SLOT_CATEGORIES: Record<Slot, readonly LockerCategory[]> = {
   header: ["default", "colors", "teams", "premium"],
 };
 
-/** The category an item is shown under in its slot ("ring", "gold" -> "colors"). */
+/** The category an item is shown under in its slot ("ring", "SKY" -> "colors"). */
 export function itemCategory(slot: Slot, key: string): LockerCategory {
   if (isKitKey(key) || pinnyKit(key)) return "default";
   if (slot === "jersey") return jerseyGroup(key) ?? "platinum";
@@ -225,10 +234,9 @@ export function itemCategory(slot: Slot, key: string): LockerCategory {
 export function isGradientItem(slot: Exclude<Slot, "jersey">, key: string): boolean {
   switch (slot) {
     case "color":
-      // Names are priced by kind (nameColors), not by being a gradient: only Premium names are.
-      return false;
     case "ring":
-      return !!RINGS[key]?.css.includes("gradient");
+      // Names and rings are priced by kind (nameColors, ringStyles), not by being a gradient: only Premium ones are.
+      return false;
     case "court":
       return COURTS[key]?.paintStyle === "gradient";
     case "header":
@@ -241,12 +249,15 @@ export function isGradientItem(slot: Exclude<Slot, "jersey">, key: string): bool
  * last row is topped up with blank tiles (emptyHooks) so it's never ragged.
  * The classes in the locker's components match these (tests/config/lockerGrids).
  */
-export const LOCKER_GRIDS: Record<"jersey" | "color" | "ring" | "court", { columns: [number, number] }> = {
-  jersey: { columns: [4, 8] },
-  color: { columns: [2, 4] },
-  ring: { columns: [4, 8] },
-  court: { columns: [2, 4] },
-};
+export const LOCKER_GRIDS: Record<"jersey" | "color" | "ring" | "ringSolid" | "court", { columns: [number, number] }> =
+  {
+    jersey: { columns: [4, 8] },
+    color: { columns: [2, 4] },
+    ring: { columns: [4, 8] },
+    // The twelve solid rings: two rows of six on a wide screen, three of four on a phone.
+    ringSolid: { columns: [4, 6] },
+    court: { columns: [2, 4] },
+  };
 
 /** Blank tiles after a grid's items so its last row is full at both widths: 0 when they already fill their rows. */
 export function emptyHooks(grid: keyof typeof LOCKER_GRIDS, items: number): number {
@@ -263,8 +274,8 @@ export const unlockHint = (description: string): string =>
 
 /**
  * A locker category's items in the order the locker shows them, as grids: the defaults in the kits' order;
- * Colors as a grid per color family for names and rings (red to pink, then the neutrals; each its solid, then its
- * gradients); courts and banners one run of the families, each its solid then its gradient; the teams A to Z (the Vancouver Grizzlies beside the
+ * Colors: the twelve solids for names and rings (nameColors SOLID_NAMES); courts and banners one run of the
+ * families, each its solid then its gradient; the teams A to Z (the Vancouver Grizzlies beside the
  * Grizzlies); Premium easiest to earn first, courts and banners in two (their stories or scenes, then the sets: PREMIUM_SECTIONS).
  */
 export function lockerItems(slot: Exclude<Slot, "jersey">, category: LockerCategory): string[][] {
@@ -273,23 +284,9 @@ export function lockerItems(slot: Exclude<Slot, "jersey">, category: LockerCateg
   const table = { color: NAME_COLORS, ring: RINGS, court: COURTS, header: HEADERS }[slot];
   const ids = Object.keys(table).filter((id) => itemCategory(slot, id) === category);
   if (category === "teams") return [ids.sort((a, b) => cosmeticTeamIndex(a) - cosmeticTeamIndex(b))];
-  const solidFirst = (group: string[]) => [
-    ...group.filter((id) => !isGradientItem(slot, id)),
-    ...group.filter((id) => isGradientItem(slot, id)),
-  ];
-  // Names: the solids in their order (nameColors SOLID_NAMES).
-  if (slot === "color") return [SOLID_NAMES.map(([id]) => id)];
-  // Rings: a row per color family, its solid first, then its gradients.
-  if (slot === "ring") {
-    const families = FAMILY_OF.ring;
-    // Within a family, in the order FAMILY_OF lists them (light to dark, plain to flashy).
-    const order = Object.keys(families);
-    const byOrder = (a: string, b: string) => order.indexOf(a) - order.indexOf(b);
-    return [
-      ...COLOR_FAMILIES.map((f) => solidFirst(ids.filter((id) => families[id] === f).sort(byOrder))),
-      ids.filter((id) => !families[id]),
-    ].filter((g) => g.length > 0);
-  }
+  // Names and rings: the solids in their order (nameColors SOLID_NAMES); no other category has any.
+  if (slot === "color") return category === "colors" ? [SOLID_NAMES.map(([id]) => id)] : [];
+  if (slot === "ring") return category === "colors" ? [[...SOLID_RING_IDS]] : [];
   // Courts and banners: one run of the families, each its solid then its gradient (for courts, two families to a
   // row on a wide screen).
   const family = slot === "court" ? COURT_FAMILY : HEADER_FAMILY;
@@ -316,6 +313,10 @@ export function tierBlurb(slot: Slot, key: string, tier: UpperTier): string {
   if (slot === "color") {
     const kind = NAME_COLORS[key]?.kind;
     return kind && kind !== "kit" ? NAME_TIER_BLURBS[kind][tier] : "";
+  }
+  if (slot === "ring") {
+    const kind = ringOf(key)?.kind;
+    return kind && kind !== "kit" ? RING_TIER_BLURBS[kind][tier] : "";
   }
   return TIER_BLURBS[slot][tier];
 }

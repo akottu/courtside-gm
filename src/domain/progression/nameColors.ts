@@ -9,15 +9,17 @@ import type { Tier, UpperTier } from "./cosmeticTiers";
  * Four kinds:
  * - kit: the practice kits' muted defaults, free, with no tiers;
  * - solid: one color (and a dark shade of it for the outline);
- * - team: a franchise's colors, the two that read best on the dark page for the letters, a third and fourth
- *   for the sleeve stripes (the darker ones sit inside the letters, where they show);
+ * - team: a franchise's three colors, all of them bright enough to read on the dark page (never black: a team
+ *   whose third color is black or a dark navy has white, silver or a brighter blue in its place);
  * - premium: a gradient of three or more clearly different colors (only Premium names are gradients).
  *
  * The tiers build up, one look at a time (never stacked effects), and only tier V moves:
  * - solid: plain, outline, two-tone, shine, a shine moving slowly down;
- * - team: one team color, a diagonal split, sleeve stripes, the stripes in two colors, the stripes moving down;
+ * - team: the letters alternating two team colors, a diagonal split, the split with jersey stripes in the third
+ *   color, the three colors in diagonal thirds, the thirds sliding along;
  * - premium: each letter its own color, color blocks, diagonal blocks, a diagonal gradient, the gradient sliding
- *   along. Letter by letter can't be one style, so a name shows it through nameLetters (components/ui/NameText).
+ *   along. Letter by letter can't be one style, so a name shows it through nameLetters (components/ui/NameText):
+ *   a team name at tier I and a Premium name at tier I.
  */
 
 export type NameKind = "kit" | "solid" | "team" | "premium";
@@ -26,7 +28,7 @@ export interface NameColor {
   label: string;
   kind: NameKind;
   /**
-   * kit: [text]; solid: [color, dark shade]; team: [letters, split, first stripe, second stripe];
+   * kit: [text]; solid: [color, dark shade]; team: its three colors, the first two the split's;
    * premium: the gradient's colors, three or more.
    */
   colors: readonly string[];
@@ -48,48 +50,48 @@ export const SOLID_NAMES: [id: string, label: string, color: string, dark: strin
   ["SNOW", "Snow White", "#FAFAFA", "#3F3F46"],
 ];
 
-/** Each team's name colors: [letters, split, first stripe, second stripe], by its id (franchises COSMETIC_TEAMS). */
-export const TEAM_NAME_COLORS: Record<string, readonly [string, string, string, string]> = {
-  PHI: ["#1D8FE0", "#ED174C", "#FFFFFF", "#0A2A66"],
-  CHB: ["#F9423A", "#1FB8D6", "#FFFFFF", "#0C2340"],
-  BUF: ["#3B82F6", "#F58426", "#FFFFFF", "#0B2A5B"],
-  MIL: ["#1F9D55", "#EEE1C6", "#0077C0", "#00471B"],
-  WSB: ["#E0284E", "#FFFFFF", "#1D4ED8", "#0A1F44"],
-  CHI: ["#E0284E", "#FFFFFF", "#000000", "#7A0A24"],
-  CLE: ["#C21A54", "#FDBB30", "#041E42", "#FFFFFF"],
-  BOS: ["#22A35A", "#FFFFFF", "#BA9653", "#0B3D20"],
-  LAC: ["#E0284E", "#3B82F6", "#FFFFFF", "#0A0A0A"],
-  KEN: ["#22A35A", "#FDBB30", "#FFFFFF", "#0B3D20"],
-  MEM: ["#7D96C9", "#F5B112", "#12173F", "#FFFFFF"],
-  VAN: ["#00B2A9", "#E43C40", "#BC7844", "#FFFFFF"],
-  ATL: ["#E03A3E", "#C1D32F", "#FFFFFF", "#26282A"],
-  MIA: ["#E11D48", "#F9A01B", "#000000", "#FFFFFF"],
-  CHA: ["#00A3B8", "#7C5CDB", "#FFFFFF", "#1D1160"],
-  UTA: ["#7C4DCC", "#00A9B7", "#C77E3A", "#FFFFFF"],
-  SAC: ["#8B5CF6", "#A2AAAD", "#000000", "#FFFFFF"],
-  NYK: ["#F58426", "#1E88E5", "#FFFFFF", "#0B2A5B"],
-  LAL: ["#FDB927", "#8B5CF6", "#FFFFFF", "#111111"],
-  ORL: ["#2B9BE0", "#C4CED4", "#000000", "#FFFFFF"],
-  DAL: ["#2B7FC2", "#B8C4CA", "#002B5E", "#FFFFFF"],
-  SYR: ["#E0284E", "#FDBB30", "#FFFFFF", "#0C2340"],
-  BKN: ["#FFFFFF", "#A1A1AA", "#000000", "#52525B"],
-  DEN: ["#FEC524", "#3B6FD4", "#8B2131", "#FFFFFF"],
-  IND: ["#FDBB30", "#2F5DA8", "#BEC0C2", "#002D62"],
-  NOP: ["#B4975A", "#3B5BA9", "#C8102E", "#FFFFFF"],
-  DET: ["#3B66E0", "#E0284E", "#FFFFFF", "#002D62"],
-  TOR: ["#E0284E", "#B4975A", "#000000", "#FFFFFF"],
-  HOU: ["#E0284E", "#C4CED4", "#000000", "#FFFFFF"],
-  CIN: ["#2F6BD6", "#FFFFFF", "#C8102E", "#002B5C"],
-  STL: ["#F37021", "#3B5BA9", "#C4CED4", "#FFFFFF"],
-  SAS: ["#C4CED4", "#FFFFFF", "#000000", "#52525B"],
-  VIR: ["#E03A3E", "#FFFFFF", "#003DA5", "#0A0A0A"],
-  PHX: ["#E56020", "#8B5CF6", "#F9AD1B", "#000000"],
-  SEA: ["#FFC200", "#1F9D55", "#FFFFFF", "#00653A"],
-  OKC: ["#1E90E0", "#EF3B24", "#FDBB30", "#002D62"],
-  MIN: ["#78BE20", "#3D7DC8", "#0C2340", "#FFFFFF"],
-  POR: ["#E03A3E", "#FFFFFF", "#000000", "#A1A1AA"],
-  GSW: ["#FFC72C", "#3B6FD4", "#FFFFFF", "#1D428A"],
-  WAS: ["#E31837", "#2F5DA8", "#FFFFFF", "#C4CED4"],
+/** Each team's three colors, by its id (franchises COSMETIC_TEAMS): its names and its rings (ringStyles). */
+export const TEAM_NAME_COLORS: Record<string, readonly [string, string, string]> = {
+  PHI: ["#1D8FE0", "#ED174C", "#FFFFFF"],
+  CHB: ["#F9423A", "#1FB8D6", "#FFFFFF"],
+  BUF: ["#3B82F6", "#F58426", "#FFFFFF"],
+  MIL: ["#1F9D55", "#EEE1C6", "#0077C0"],
+  WSB: ["#E0284E", "#FFFFFF", "#1D4ED8"],
+  CHI: ["#E0284E", "#FFFFFF", "#C4CED4"],
+  CLE: ["#C21A54", "#FDBB30", "#3B6FD4"],
+  BOS: ["#22A35A", "#FFFFFF", "#BA9653"],
+  LAC: ["#E0284E", "#3B82F6", "#FFFFFF"],
+  KEN: ["#22A35A", "#FDBB30", "#FFFFFF"],
+  MEM: ["#7D96C9", "#F5B112", "#4F63C9"],
+  VAN: ["#00B2A9", "#E43C40", "#BC7844"],
+  ATL: ["#E03A3E", "#C1D32F", "#FFFFFF"],
+  MIA: ["#E11D48", "#F9A01B", "#FFFFFF"],
+  CHA: ["#00A3B8", "#7C5CDB", "#FFFFFF"],
+  UTA: ["#7C4DCC", "#00A9B7", "#C77E3A"],
+  SAC: ["#8B5CF6", "#A2AAAD", "#FFFFFF"],
+  NYK: ["#F58426", "#1E88E5", "#FFFFFF"],
+  LAL: ["#FDB927", "#8B5CF6", "#FFFFFF"],
+  ORL: ["#2B9BE0", "#C4CED4", "#FFFFFF"],
+  DAL: ["#2B7FC2", "#B8C4CA", "#FFFFFF"],
+  SYR: ["#E0284E", "#FDBB30", "#FFFFFF"],
+  BKN: ["#FFFFFF", "#71717A", "#C4CED4"],
+  DEN: ["#FEC524", "#3B6FD4", "#C8384A"],
+  IND: ["#FDBB30", "#2F5DA8", "#BEC0C2"],
+  NOP: ["#B4975A", "#3B5BA9", "#C8102E"],
+  DET: ["#3B66E0", "#E0284E", "#FFFFFF"],
+  TOR: ["#E0284E", "#B4975A", "#FFFFFF"],
+  HOU: ["#E0284E", "#C4CED4", "#FFFFFF"],
+  CIN: ["#2F6BD6", "#FFFFFF", "#C8102E"],
+  STL: ["#F37021", "#3B5BA9", "#C4CED4"],
+  SAS: ["#C4CED4", "#FFFFFF", "#8A8D8F"],
+  VIR: ["#E03A3E", "#FFFFFF", "#3B7BE0"],
+  PHX: ["#E56020", "#8B5CF6", "#F9AD1B"],
+  SEA: ["#FFC200", "#1F9D55", "#FFFFFF"],
+  OKC: ["#1E90E0", "#EF3B24", "#FDBB30"],
+  MIN: ["#78BE20", "#3D7DC8", "#9EA2A2"],
+  POR: ["#E03A3E", "#FFFFFF", "#A1A1AA"],
+  GSW: ["#FFC72C", "#3B6FD4", "#FFFFFF"],
+  WAS: ["#E31837", "#2F5DA8", "#FFFFFF"],
 };
 
 /** The Premium names, in the order the locker shows them (four rows of four). */
@@ -132,7 +134,7 @@ export const NAME_COLORS: Record<string, NameColor> = {
 /** What each tier of a name looks like, by kind, in a few words (the locker's tier chips). */
 export const NAME_TIER_BLURBS: Record<Exclude<NameKind, "kit">, Record<UpperTier, string>> = {
   solid: { 2: "outline", 3: "two-tone", 4: "shine", 5: "a shine moving down" },
-  team: { 2: "diagonal split", 3: "sleeve stripes", 4: "two-color stripes", 5: "the stripes moving" },
+  team: { 2: "diagonal split", 3: "jersey stripes", 4: "diagonal thirds", 5: "the thirds sliding along" },
   premium: { 2: "color blocks", 3: "diagonal blocks", 4: "diagonal gradient", 5: "the colors sliding along" },
 };
 
@@ -151,13 +153,10 @@ const flat = (c: string) => `linear-gradient(${c},${c})`;
 /** An outline a sixteenth of the letters' height all round (1px at 15px). */
 const outline = (c: string) =>
   [`0.06em 0`, `-0.06em 0`, `0 0.06em`, `0 -0.06em`].map((at) => `drop-shadow(${at} 0 ${c})`).join(" ");
-/** A team's sleeve stripes: two bands just above the bottom of the letters. */
-const stripes = (a: string, b: string) =>
-  `linear-gradient(180deg,transparent 0 52%,${a} 52% 58%,transparent 58% 63%,${b} 63% 69%,transparent 69% 100%)`;
-/** The same stripes on a tile one line tall, repeated down the letters so they can move (cosmetic-name-stripes). */
-const stripeTile = (a: string, b: string) =>
-  `linear-gradient(180deg,transparent 0 30%,${a} 30% 37%,transparent 37% 44%,${b} 44% 51%,transparent 51% 100%)`;
-/** A Premium name's colors as equal blocks with hard edges, at an angle (90: side by side). */
+/** A team's jersey stripes: two bands of one color just above the bottom of the letters. */
+const stripes = (c: string) =>
+  `linear-gradient(180deg,transparent 0 52%,${c} 52% 58%,transparent 58% 63%,${c} 63% 69%,transparent 69% 100%)`;
+/** Colors as equal blocks with hard edges, at an angle (90: side by side): a team name's thirds, a Premium name's blocks. */
 const blocks = (colors: readonly string[], angle: number) => {
   const w = 100 / colors.length;
   const stops = colors.map((c, i) => `${c} ${+(i * w).toFixed(2)}% ${+((i + 1) * w).toFixed(2)}%`);
@@ -189,16 +188,17 @@ export function nameStyle(colorId: string | undefined, tier: Tier = 1): CSSPrope
         ...CLIP,
       };
     case "team": {
+      // Tier I alternates its first two colors letter by letter (nameLetters); one style can only give the first.
       if (tier === 1) return { color: c[0] };
       const split = `linear-gradient(${DIAGONAL}deg,${c[0]} 0 52%,${c[1]} 52% 100%)`;
       if (tier === 2) return { backgroundImage: split, ...CLIP };
-      if (tier === 3) return { backgroundImage: `${stripes(c[2], c[2])},${split}`, ...CLIP };
-      if (tier === 4) return { backgroundImage: `${stripes(c[2], c[3])},${split}`, ...CLIP };
+      if (tier === 3) return { backgroundImage: `${stripes(c[2])},${split}`, ...CLIP };
+      if (tier === 4) return { backgroundImage: blocks(c, DIAGONAL), ...CLIP };
+      // The thirds twice over, drawn twice as wide, so they slide round without a seam.
       return {
-        backgroundImage: `${stripeTile(c[2], c[3])},${split}`,
-        backgroundSize: "100% 1.4em,100% 100%",
-        backgroundRepeat: "repeat-y,no-repeat",
-        animation: "cosmetic-name-stripes 6s linear infinite",
+        backgroundImage: blocks([...c, ...c], 90),
+        backgroundSize: "200% 100%",
+        animation: "cosmetic-name-slide 8s linear infinite",
         ...CLIP,
       };
     }
@@ -219,12 +219,14 @@ export function nameStyle(colorId: string | undefined, tier: Tier = 1): CSSPrope
 }
 
 /**
- * The color of each letter, when a name is drawn letter by letter (a Premium name at tier I: its colors in turn,
- * starting over after the last), or null when one style draws it (nameStyle). Spaces don't use up a color.
+ * The color of each letter, when a name is drawn letter by letter, at tier I: a Premium name's colors in turn, a
+ * team name's first two, starting over after the last. Null when one style draws it (nameStyle). Spaces don't use
+ * up a color.
  */
 export function nameLetters(colorId: string | undefined, tier: Tier = 1, text: string): string[] | null {
   const name = nameColorOf(colorId);
-  if (!name || name.kind !== "premium" || tier !== 1) return null;
+  if (!name || tier !== 1 || (name.kind !== "premium" && name.kind !== "team")) return null;
+  const colors = name.kind === "team" ? name.colors.slice(0, 2) : name.colors;
   let n = 0;
-  return Array.from(text).map((ch) => (ch.trim() ? name.colors[n++ % name.colors.length] : name.colors[0]));
+  return Array.from(text).map((ch) => (ch.trim() ? colors[n++ % colors.length] : colors[0]));
 }
