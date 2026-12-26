@@ -1,24 +1,23 @@
 // What one purchase of a cosmetic gives (purchasePieces, src/domain/progression/lockerSlots.ts): a Premium set's
-// piece (its banner or court) gives both at its tier; anything else, a Premium name color or ring included, is just
-// itself.
+// piece at its tier: a set is its court now, so that court alone; anything else, a Premium name color, ring or
+// banner included, is just itself.
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { purchasePieces } from "@/domain/progression/lockerSlots";
 
 // ── Happy ────────────────────────────────────────────────────────────
 
-test("either piece of the Inferno set, at tier III, gives the banner and court at tier III", () => {
-  const set = ["header:set-inferno@3", "court:set-inferno@3"];
-  for (const id of set) assert.deepEqual(purchasePieces(id), set, id);
+test("the Inferno set's court at tier III is just that court at tier III", () => {
+  assert.deepEqual(purchasePieces("court:set-inferno@3"), ["court:set-inferno@3"]);
 });
 
 test("a set whose key isn't its name (Championship Gold: gold) gives its own pieces", () => {
-  assert.deepEqual(purchasePieces("court:set-gold"), ["header:set-gold", "court:set-gold"]);
+  assert.deepEqual(purchasePieces("court:set-gold"), ["court:set-gold"]);
 });
 
 // ── Sad ──────────────────────────────────────────────────────────────
 
-test("a story court, a scene banner, a Premium name color or ring and plain cosmetics that share a set's name are bought alone", () => {
+test("a story court, a Premium name color, ring or banner and plain cosmetics that share a set's name are bought alone", () => {
   for (const id of [
     "court:gold",
     "header:sunset@2",

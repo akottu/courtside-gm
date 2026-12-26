@@ -22,7 +22,7 @@ const METALS: Record<Trim, { image: string; glow: string }> = {
 };
 
 /**
- * A court's or banner's trim from tier II (TIER_TRIM): a metal edge round it, silver, gold, diamond, then prism, the
+ * A court's trim from tier II (TIER_TRIM): a metal edge round it, silver, gold, diamond, then prism, the
  * same metals as a jersey's sheens. Still, so a tier shows at a glance whatever the effects setting. Put it last in
  * a `relative` box with rounded corners; `width` is the edge's thickness in pixels.
  */

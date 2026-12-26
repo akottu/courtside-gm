@@ -45,7 +45,8 @@ test("with a cap, back pay stops at it: the last one paid is cut to land on the 
 
 test("a Premium item unlocked by an achievement needs it; an upgrade, a Premium ring, a team court or a jersey doesn't", () => {
   assert.equal(purchaseNeedsAchievement("court:usa")?.id, "pools-10x10");
-  assert.equal(purchaseNeedsAchievement("header:set-dynasty")?.id, "won-500");
+  assert.equal(purchaseNeedsAchievement("court:set-dynasty")?.id, "won-500");
+  assert.equal(purchaseNeedsAchievement("header:dynasty"), undefined, "Premium banners are just bought");
   assert.equal(purchaseNeedsAchievement("ring:dynasty"), undefined, "Premium rings are just bought");
   assert.equal(purchaseNeedsAchievement("court:usa@2"), undefined, "an upgrade needs the item itself");
   assert.equal(purchaseNeedsAchievement("court:BOS"), undefined);

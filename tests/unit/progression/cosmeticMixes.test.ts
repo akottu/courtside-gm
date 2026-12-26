@@ -1,7 +1,8 @@
+// Courts a GM builds (src/domain/progression/cosmeticMixes.ts): a style and a color for each part. Banners aren't
+// built any more (they're bannerStyles' twelve solids, forty teams and sixteen gradients).
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  bannerOf,
   courtOf,
   mixColorItem,
   mixId,
@@ -12,31 +13,20 @@ import {
 } from "@/domain/progression/cosmeticMixes";
 import { parseStyle, buildStyle } from "@/domain/progression/cosmetics";
 import { wornItems } from "@/domain/progression/lockerSlots";
-import { HEADERS } from "@/domain/progression/premiumCosmetics";
 
 // ── Happy ────────────────────────────────────────────────────────────
 
 test("a build's id is its style and a color for each part, and reads back", () => {
-  const id = mixId("blend3", ["red", "white", "blue"]);
-  assert.equal(id, "mix-blend3.red.white.blue");
-  assert.equal(mixStyleItem("blend3"), "mix-blend3", "what's bought for it");
-  assert.deepEqual(parseMix("header", id), { slot: "header", style: "blend3", colors: ["red", "white", "blue"] });
-  assert.deepEqual(parseMix("court", "mix-stripes.green.white.yellow.blue")?.colors, [
-    "green",
-    "white",
-    "yellow",
-    "blue",
-  ]);
-});
-
-test("a built banner is drawn in its colors, named for them, and its tiers are its style's", () => {
-  assert.deepEqual(bannerOf("mix-blend.red.purple"), {
-    label: "Red → Purple",
-    css: "linear-gradient(120deg,#DC2626,#7C3AED)",
+  const id = mixId("stripes", ["green", "white", "yellow", "blue"]);
+  assert.equal(id, "mix-stripes.green.white.yellow.blue");
+  assert.equal(mixStyleItem("stripes"), "mix-stripes", "what's bought for it");
+  assert.deepEqual(parseMix("court", id), {
+    slot: "court",
+    style: "stripes",
+    colors: ["green", "white", "yellow", "blue"],
   });
-  assert.equal(bannerOf("band-red"), HEADERS["band-red"], "a banner from the table is itself");
-  assert.equal(ownedAs("header", "mix-blend.red.purple"), "mix-blend");
-  assert.equal(ownedAs("header", "band-red"), "band-red");
+  assert.equal(ownedAs("court", id), "mix-stripes");
+  assert.equal(ownedAs("court", "court-red"), "court-red");
 });
 
 test("a built court is a maple gym with the lane, band and center in its colors", () => {
@@ -49,22 +39,19 @@ test("a built court is a maple gym with the lane, band and center in its colors"
 });
 
 test("a GM can wear a build once they own its style and every color in it (white is everyone's)", () => {
-  const owned = ["header:mix-stripes", "header:band-blue", "header:band-red"];
-  assert.equal(ownsMix("header", "mix-stripes.blue.white.red", owned), true);
-  assert.deepEqual(
-    [mixColorItem("header", "red"), mixColorItem("court", "red"), mixColorItem("court", "white")],
-    ["band-red", "court-red", null],
-  );
+  const owned = ["court:mix-stripes", "court:court-blue", "court:court-red", "court:court-yellow"];
+  assert.equal(ownsMix("court", "mix-stripes.blue.white.red.yellow", owned), true);
+  assert.deepEqual([mixColorItem("court", "red"), mixColorItem("court", "white")], ["court-red", null]);
 });
 
 test("a worn build is kept in the style and listed under its style, with its own name", () => {
-  const style = parseStyle(buildStyle({ avatar: null, header: "mix-blend.red.purple", headerTier: 3 }));
-  assert.equal(style.header, "mix-blend.red.purple");
-  assert.deepEqual(wornItems(style).header, {
-    slot: "header",
-    key: "mix-blend",
-    id: "mix-blend.red.purple",
-    label: "Red → Purple",
+  const style = parseStyle(buildStyle({ avatar: null, court: "mix-solid.red.blue.yellow", courtTier: 3 }));
+  assert.equal(style.court, "mix-solid.red.blue.yellow");
+  assert.deepEqual(wornItems(style).court, {
+    slot: "court",
+    key: "mix-solid",
+    id: "mix-solid.red.blue.yellow",
+    label: "Custom solid lane",
     tier: 3,
   });
 });
@@ -72,28 +59,28 @@ test("a worn build is kept in the style and listed under its style, with its own
 // ── Sad ──────────────────────────────────────────────────────────────
 
 test("a build is off without its style or any of its colors", () => {
-  assert.equal(ownsMix("header", "mix-blend.red.purple", ["header:band-red", "header:band-purple"]), false);
-  assert.equal(ownsMix("header", "mix-blend.red.purple", ["header:mix-blend", "header:band-red"]), false);
+  assert.equal(ownsMix("court", "mix-solid.red.red.red", ["court:court-red"]), false);
+  assert.equal(ownsMix("court", "mix-solid.red.blue.red", ["court:mix-solid", "court:court-red"]), false);
   assert.equal(ownsMix("court", "mix-solid.red.red.red", ["header:mix-solid", "header:band-red"]), false);
+});
+
+test("a banner built before banners were redone isn't one any more", () => {
+  assert.equal(parseStyle(buildStyle({ avatar: null, header: "mix-blend.red.purple" })).header, undefined);
 });
 
 // ── Invalid input ────────────────────────────────────────────────────
 
 test("an id that isn't a build for the slot isn't one, and isn't kept in a style", () => {
   for (const id of [
-    "mix-blend.red",
-    "mix-blend.red.purple.blue",
-    "mix-blend.white.red",
-    "mix-solid.red.red.red",
-    "mix-glitter.red.blue",
-    "mix-blend.red.gold",
-    "mix-blend",
-    "blend.red.purple",
+    "mix-solid.red",
+    "mix-solid.red.red.red.red",
+    "mix-solid.white.red.red",
+    "mix-glitter.red.blue.red",
+    "mix-solid.red.gold.red",
+    "mix-solid",
+    "solid.red.red.red",
   ])
-    assert.equal(parseMix("header", id), null, id);
-  assert.equal(parseMix("court", "mix-solid.white.red.red"), null, "no white lane under white lines");
-  assert.equal(bannerOf("mix-blend.white.red"), undefined);
-  assert.equal(courtOf("mix-solid.white.red.red"), undefined);
-  assert.equal(ownsMix("header", "mix-blend.red.gold", ["header:mix-blend", "header:band-red"]), false);
-  assert.equal(parseStyle(buildStyle({ avatar: null, header: "mix-blend.red.gold" })).header, undefined);
+    assert.equal(parseMix("court", id), null, id);
+  assert.equal(courtOf("mix-solid.white.red.red"), undefined, "no white lane under white lines");
+  assert.equal(parseStyle(buildStyle({ avatar: null, court: "mix-solid.red.gold.red" })).court, undefined);
 });

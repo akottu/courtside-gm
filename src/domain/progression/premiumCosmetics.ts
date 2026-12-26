@@ -1,8 +1,9 @@
 import { PREMIUM_NAME_IDS } from "./nameColors";
 import { PREMIUM_RING_IDS } from "./ringStyles";
-import { COSMETIC_TEAMS, cosmeticTeamLook, RETRO_TEAMS } from "./franchises";
+import { PREMIUM_BANNER_IDS } from "./bannerStyles";
+import { COSMETIC_TEAMS, RETRO_TEAMS } from "./franchises";
 import { type Slot } from "./cosmeticTiers";
-import { kitHeaderCss, kitKey, KITS } from "./practiceKits";
+import { kitKey, KITS } from "./practiceKits";
 import { COLOR_FAMILIES, FAMILY_SHADES, type ColorFamily } from "./colorFamilies";
 
 /**
@@ -16,10 +17,9 @@ import { COLOR_FAMILIES, FAMILY_SHADES, type ColorFamily } from "./colorFamilies
  *   franchise's at the first price, specials at the second, the Finals
  *   floor at the third; four more are earned first (a win streak, Daily
  *   Draft themes) and then bought.
- * - Headers: the banner across the top of a GM's profile. Every franchise's
- *   at the first price, moving ones at the second, the Spotlight at the third.
+ * - Banners live in bannerStyles.ts.
  *
- * Courts and headers have tiers II to V too, like every cosmetic
+ * Courts have tiers II to V too, like every cosmetic
  * (src/domain/progression/cosmeticTiers.ts).
  *
  * Bought items are cosmetic ids in profiles.purchased_cosmetics:
@@ -697,135 +697,20 @@ export const COURTS: Record<string, Court> = {
 // Headers
 // ---------------------------------------------------------------------------
 
-export interface Header {
-  label: string;
-  /** CSS background. */
-  css: string;
-  /** The background drifts sideways (drawn twice as wide). */
-  flow?: boolean;
-  /** A light sweeps across it. */
-  sweep?: boolean;
-  /** A plain color or gradient band (the locker's Colors), not a team's or a premium one. */
-  plain?: boolean;
-}
-
-/**
- * The Colors banners: a solid banner for each of the color families (their main shade) and black. Each also
- * unlocks its color for building banners of your own (src/domain/progression/cosmeticMixes).
- */
-export type BannerFamily = ColorFamily | "black";
-export const COLOR_HEADERS: [BannerFamily, string][] = [
-  ...COLOR_FAMILIES.map((f): [BannerFamily, string] => [f, FAMILY_SHADES[f][1]]),
-  ["black", "#18181B"],
-];
-
-/** Each Colors banner's family ("band-red" -> "red"), in the order the tab shows them. */
-export const HEADER_FAMILY: Record<string, BannerFamily> = Object.fromEntries(
-  COLOR_HEADERS.map(([family]) => [`band-${family}`, family]),
-);
-
-/** The Colors banners; the banner styles a GM builds in (cosmeticMixes), as the items bought, a sample of each;
- *  then the flowing Drift ones (Premium). */
-const HEADER_COLORS: Record<string, Header> = {
-  ...Object.fromEntries(
-    COLOR_HEADERS.map(([family, css]) => [
-      `band-${family}`,
-      { label: family[0].toUpperCase() + family.slice(1), css, plain: true },
-    ]),
-  ),
-  "mix-fade": { label: "Custom fade", css: "linear-gradient(120deg,#1E3A8A,#2563EB)", plain: true },
-  "mix-blend": { label: "Custom blend", css: "linear-gradient(120deg,#2563EB,#7C3AED)", plain: true },
-  "mix-blend3": { label: "Custom three-color", css: "linear-gradient(120deg,#DC2626,#EA580C,#EAB308)", plain: true },
-  "mix-stripes": {
-    label: "Custom stripes",
-    css: "linear-gradient(115deg,#2563EB 0%,#2563EB 58%,#F4F4F5 58%,#F4F4F5 66%,#DC2626 66%,#DC2626 72%,#2563EB 72%)",
-    plain: true,
-  },
-  // Flowing gradients: the colors drift across from tier I (each starts and ends on one color, so it loops).
-  "band-lagoon": {
-    label: "Deep Sea",
-    css: "linear-gradient(90deg,#042F2E,#0E7490,#0F766E,#1D4ED8,#042F2E)",
-    flow: true,
-  },
-  "band-lava": {
-    label: "Lava Drift",
-    css: "linear-gradient(90deg,#450A0A,#B91C1C,#EA580C,#9A3412,#450A0A)",
-    flow: true,
-  },
-  "band-dusk": {
-    label: "City Lights",
-    css: "linear-gradient(90deg,#1E1B4B,#6D28D9,#BE185D,#4C1D95,#1E1B4B)",
-    flow: true,
-  },
-  "band-meadow": {
-    label: "Wildflower",
-    css: "linear-gradient(90deg,#052E16,#15803D,#A16207,#166534,#052E16)",
-    flow: true,
-  },
-};
-
-function teamBanner(id: string): string {
-  const { body, trim, inner } = cosmeticTeamLook(id);
-  return `linear-gradient(115deg,${body} 0%,${body} 58%,${trim} 58%,${trim} 66%,${inner} 66%,${inner} 72%,${body} 72%)`;
-}
-
-export const HEADERS: Record<string, Header> = {
-  // The practice kits' defaults: a dark band lightly tinted. Free, everyone's.
-  ...Object.fromEntries(KITS.map((k) => [kitKey(k.id), { label: k.label, css: kitHeaderCss(k) }])),
-  ...Object.fromEntries(COSMETIC_TEAMS.map((t) => [t.id, { label: t.team, css: teamBanner(t.id) }])),
-  ...HEADER_COLORS,
-  aurora: {
-    label: "Polar Lights",
-    css: "linear-gradient(90deg,#064E3B,#0EA5E9,#7C3AED,#10B981,#064E3B)",
-    flow: true,
-  },
-  sunset: {
-    label: "Sunset Strip",
-    css: "linear-gradient(90deg,#7C2D12,#F97316,#EC4899,#7C3AED,#7C2D12)",
-    flow: true,
-  },
-  arena: {
-    label: "Arena Lights",
-    css: "linear-gradient(90deg,#020617,#1E3A8A,#020617,#312E81,#020617)",
-    flow: true,
-  },
-  spotlight: {
-    label: "Spotlight",
-    css: "linear-gradient(120deg,#1C1917,#78350F 40%,#D4A017 50%,#78350F 60%,#1C1917)",
-    sweep: true,
-  },
-};
-
-/**
- * Each Premium banner's scene, told a layer at a time from tier II (src/components/ui/bannerScenes): what II, III,
- * IV and V add. None borrows the other banners' decorations.
- */
-export const BANNER_SCENES: Record<string, [string, string, string, string]> = {
-  "band-lava": ["magma veins glow", "bubbles pop", "embers rise", "a river of lava"],
-  "band-dusk": ["the sun goes down", "a city skyline", "stars come out", "shooting stars"],
-  "band-lagoon": ["light ripples through", "bubbles", "a school of fish", "a manta ray"],
-  "band-meadow": ["grass sways", "fireflies", "butterflies", "petals on the breeze"],
-  sunset: ["a striped retro sun", "a neon grid", "palm trees", "birds heading home"],
-  arena: ["the ribbon board scrolls", "lasers", "fireworks", "flame jets"],
-  spotlight: ["velvet curtains", "gold dust", "marquee lights", "a starburst"],
-  aurora: ["northern lights", "stars", "snow", "peaks and pines"],
-};
-
 // ---------------------------------------------------------------------------
 // Buying
 // ---------------------------------------------------------------------------
 
 /**
- * The Premium sets: sixteen looks, each a banner and a court of the same name, both unlocked by one achievement
- * (src/domain/progression/achievements PREMIUM_UNLOCKS) and bought together: buying either, at any tier, gets both
- * at that tier (src/domain/progression/lockerSlots purchasePieces). Premium name colors and rings are their own
- * (nameColors PREMIUM_NAMES, ringStyles), bought on their own.
+ * The Premium sets: sixteen courts, each unlocked by its achievement (src/domain/progression/achievements
+ * PREMIUM_UNLOCKS). Premium name colors, rings and banners are their own (nameColors PREMIUM_NAMES, ringStyles,
+ * bannerStyles), just bought.
  * Easiest to earn first, and so plainest first. `colors` are the look's own, brightest first.
  */
 export interface PremiumSet {
   key: string;
   label: string;
-  /** The achievement that unlocks both. */
+  /** The achievement that unlocks its court. */
   achievement: string;
   colors: string[];
   /** The set's court: its floor, how its lane is painted, its center mark, and a band darker than its colors. */
@@ -1014,18 +899,13 @@ export const PREMIUM_SETS: PremiumSet[] = [
   },
 ];
 
-/** The set banners' and courts' ids ("set-inferno"). */
+/** The set courts' ids ("set-inferno"). */
 export const setItem = (set: PremiumSet): string => `set-${set.key}`;
 
-// The sets' banners and courts, in the tables with the rest. A banner drifts through its colors (a loop: it ends
-// on the color it starts with); a court is its floor with the lane, the center mark and the lines in them.
+// The sets' courts, in the table with the rest: a court is its floor with the lane, the center mark and the lines in
+// them.
 for (const set of PREMIUM_SETS) {
   const [a, b, c] = set.colors;
-  HEADERS[setItem(set)] = {
-    label: set.label,
-    css: `linear-gradient(90deg,${set.court.band},${[...set.colors, set.court.band].join(",")})`,
-    flow: true,
-  };
   const { floor, paintStyle, centerShape, band, lines, glow, shimmer } = set.court;
   COURTS[setItem(set)] = {
     label: set.label,
@@ -1042,43 +922,36 @@ for (const set of PREMIUM_SETS) {
   };
 }
 
-/** The story courts (each its own achievement, src/components/ui/courtStories) and the scene banners (each its
- *  own, src/components/ui/bannerScenes): the Premium items that aren't a set's. Easiest to earn first. */
+/** The story courts (each its own achievement, src/components/ui/courtStories): the Premium courts that aren't a
+ *  set's. Easiest to earn first. */
 export const STORY_COURTS = [
   ...["ring-season", "usa", "theme-park", "rucker", "heat-check", "all-star"],
   ...["gold", "midnight", "hall-of-fame", "finals", "blacktop", "marble"],
 ] as const;
-export const SCENE_BANNERS = [
-  ...["band-lava", "band-dusk", "band-lagoon", "band-meadow"],
-  ...["sunset", "arena", "spotlight", "aurora"],
-] as const;
 
 /**
- * The locker's Premium items, by slot: the Premium name colors and rings (just bought, on their own ramps); the
- * story courts then the sets' courts; the scene banners then the sets' banners, each court and banner unlocked by
- * a hard achievement first and on the Premium price ladder (COINS.PREMIUM_PRICES).
+ * The locker's Premium items, by slot: the Premium name colors, rings and banners (just bought, on their own ramps);
+ * the story courts then the sets' courts, each unlocked by a hard achievement first and on the Premium price ladder
+ * (COINS.PREMIUM_PRICES).
  */
 export const PREMIUM_ITEMS: Record<Exclude<Slot, "jersey">, readonly string[]> = {
   color: PREMIUM_NAME_IDS,
   ring: PREMIUM_RING_IDS,
   court: [...STORY_COURTS, ...PREMIUM_SETS.map(setItem)],
-  header: [...SCENE_BANNERS, ...PREMIUM_SETS.map(setItem)],
+  header: PREMIUM_BANNER_IDS,
 };
 
-/** A set's two pieces, as [slot, key]: its banner and court. */
-export const setPieces = (set: PremiumSet): [Slot, string][] => [
-  ["header", setItem(set)],
-  ["court", setItem(set)],
-];
+/** A set's pieces, as [slot, key]: its court. */
+export const setPieces = (set: PremiumSet): [Slot, string][] => [["court", setItem(set)]];
 
 const SET_OF_PIECE = new Map(
   PREMIUM_SETS.flatMap((set) => setPieces(set).map(([slot, key]) => [`${slot}:${key}`, set])),
 );
 
-/** The Premium set this item is a piece of (null for a story court, a scene banner or anything else). */
+/** The Premium set this item is a piece of (null for a story court or anything else). */
 export const premiumSetOf = (slot: Slot, key: string): PremiumSet | null => SET_OF_PIECE.get(`${slot}:${key}`) ?? null;
 
-/** How the Premium tab groups a slot's items: courts and banners show their stories or scenes, then the sets. */
+/** How the Premium tab groups a slot's items: courts show their stories, then the sets. */
 export const PREMIUM_SECTIONS: Record<Exclude<Slot, "jersey">, [title: string | null, ids: readonly string[]][]> = {
   color: [[null, PREMIUM_ITEMS.color]],
   ring: [[null, PREMIUM_ITEMS.ring]],
@@ -1086,10 +959,7 @@ export const PREMIUM_SECTIONS: Record<Exclude<Slot, "jersey">, [title: string | 
     ["Stories", STORY_COURTS],
     ["Sets", PREMIUM_SETS.map(setItem)],
   ],
-  header: [
-    ["Scenes", SCENE_BANNERS],
-    ["Sets", PREMIUM_SETS.map(setItem)],
-  ],
+  header: [[null, PREMIUM_ITEMS.header]],
 };
 const PREMIUM_LOOKUP = new Map(Object.entries(PREMIUM_ITEMS).map(([slot, keys]) => [slot, new Set(keys)]));
 

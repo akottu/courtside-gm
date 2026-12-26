@@ -9,7 +9,6 @@ import {
   jerseyFoil,
   jerseySparkles,
   slotTiers,
-  bannerTierShow,
   ownedTier,
   parseTierItem,
   splitTier,
@@ -46,21 +45,6 @@ test("the tier owned is the highest bought, and the one worn on picking an item 
   const owned = ["ring:gold", "ring:gold@2", "color:ATL"];
   assert.deepEqual([ownedTier("ring", "gold", owned), ownedTier("color", "ATL", owned)], [2, 1]);
   assert.deepEqual([bestTier("ring", "gold", owned), bestTier("color", "ATL", owned)], [2, undefined]);
-});
-
-test("each kind of banner climbs its own ladder, adding each tier's decorations on top of the ones below", () => {
-  assert.deepEqual(
-    ([1, 2, 3, 4, 5] as const).map((t) => Array.from(bannerTierShow("team", t))),
-    [
-      [],
-      ["slide", "arena"],
-      ["slide", "arena", "crowd"],
-      ["slide", "arena", "crowd", "flashes"],
-      ["slide", "arena", "crowd", "flashes", "spotlight"],
-    ],
-  );
-  assert.deepEqual(Array.from(bannerTierShow("solid", 5)), ["gloss", "edge", "led", "rings", "confetti"]);
-  assert.deepEqual(Array.from(bannerTierShow("gradient", 3)), ["sweep", "glitter"]);
 });
 
 test("a worn court or header and its tier travel as one value and split back", () => {

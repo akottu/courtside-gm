@@ -13,7 +13,8 @@ import { botRoll, type Bot } from "./bots";
 import { achievementById, unlockedRewards } from "@/domain/progression/achievements";
 import { franchiseOf, FRANCHISES, NAME_COLORS, RINGS, type ProfileStyle } from "@/domain/progression/cosmetics";
 import { COINS } from "@/domain/progression/coins";
-import { COURTS, HEADERS, ownedTier, PREMIUM_ITEMS, TIER_NAMES, tierItem } from "@/domain/progression/premiumCosmetics";
+import { COURTS, ownedTier, PREMIUM_ITEMS, TIER_NAMES, tierItem } from "@/domain/progression/premiumCosmetics";
+import { BANNERS } from "@/domain/progression/bannerStyles";
 import { tierNeeds, type UpperTier } from "@/domain/progression/cosmeticTiers";
 import { AVATAR_JERSEYS, jerseyAvatarPlayer, jerseyAvatarValue } from "@/domain/players/jerseyAvatar";
 import { cosmeticPrice, tierOnePrice } from "@/domain/progression/lockerSlots";
@@ -162,7 +163,7 @@ function premiumShelf(taste: BotTaste): Item[] {
       patch: { court: taste.team },
     });
   }
-  const header = HEADERS[taste.team];
+  const header = BANNERS[taste.team];
   if (header) {
     items.push({
       id: `header:${taste.team}`,

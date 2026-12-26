@@ -191,8 +191,8 @@ body {
   animation: tier-shine-border 4.5s ease-in-out infinite;
 }
 
-/* Cosmetic tiers (src/domain/progression/cosmeticTiers): a ring's tier V turns, headers flow, a light or a holo
-   rainbow slides across jerseys, a light sweeps across courts and headers. */
+/* Cosmetic tiers (src/domain/progression/cosmeticTiers): a ring's tier V turns, a banner's tier V moves, a light or
+   a holo rainbow slides across jerseys, a light sweeps across courts. */
 @keyframes cosmetic-flow {
   to {
     background-position: 200% 0;
@@ -214,6 +214,18 @@ body {
   to {
     left: 115%;
   }
+}
+
+/* A banner's colors flowing along (a Premium banner at tier V: drawn twice as wide, ending on its first color). */
+.cosmetic-flow {
+  background-size: 200% 100%;
+  animation: cosmetic-flow 8s linear infinite;
+}
+
+/* A light sweeping across a court's polished floor, or a solid banner at tier V. */
+.cosmetic-sweep {
+  left: -60%;
+  animation: cosmetic-sweep 3.5s ease-in-out infinite;
 }
 
 .cosmetic-spin {
@@ -481,207 +493,7 @@ body {
   animation: court-confetti-spin-back 1.2s linear infinite;
 }
 
-/* A banner's tiers (BANNER_LADDERS, BannerTierFx): every one loops without a seam. --banner-accent is a light color of
-   the banner's own. */
-@keyframes banner-edge {
-  0%,
-  100% {
-    box-shadow: inset 0 0 8px 0 var(--banner-accent);
-  }
-  50% {
-    box-shadow: inset 0 0 18px 2px var(--banner-accent);
-  }
-}
-
-.banner-edge {
-  animation: banner-edge 2.4s ease-in-out infinite;
-}
-
-@keyframes banner-led {
-  to {
-    stroke-dashoffset: -48;
-  }
-}
-
-.banner-led {
-  animation: banner-led 1.4s linear infinite;
-}
-
-@keyframes banner-ring {
-  0% {
-    transform: translate(-50%, -50%) scale(0.1);
-    opacity: 0;
-  }
-  15% {
-    opacity: 0.8;
-  }
-  100% {
-    transform: translate(-50%, -50%) scale(1);
-    opacity: 0;
-  }
-}
-
-.banner-ring {
-  left: 78%;
-  top: 50%;
-  width: 420px;
-  height: 420px;
-  mix-blend-mode: screen;
-  animation: banner-ring 2.4s linear infinite;
-}
-
-@keyframes banner-fall {
-  0% {
-    transform: translate3d(0, -12px, 0) rotate(0);
-  }
-  100% {
-    transform: translate3d(var(--dx), calc(100cqh + 14px), 0) rotate(540deg);
-  }
-}
-
-.banner-fall {
-  transform: translate3d(0, -12px, 0);
-  animation: banner-fall 2s linear infinite;
-}
-
-@keyframes banner-sweep {
-  0% {
-    left: -40%;
-  }
-  100% {
-    left: 120%;
-  }
-}
-
-.banner-sweep {
-  left: -40%;
-  animation: banner-sweep 3s ease-in-out infinite;
-}
-
-@keyframes banner-rise {
-  0% {
-    transform: translateY(10px);
-    opacity: 0;
-  }
-  20% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(-80px);
-    opacity: 0;
-  }
-}
-
-.banner-rise {
-  opacity: 0;
-  animation: banner-rise 3s linear infinite;
-}
-
-@keyframes banner-streak {
-  0% {
-    left: -15%;
-    opacity: 0;
-  }
-  20% {
-    opacity: 0.7;
-  }
-  100% {
-    left: 110%;
-    opacity: 0;
-  }
-}
-
-.banner-streak {
-  left: -15%;
-  animation: banner-streak 1.2s linear infinite;
-}
-
-@keyframes banner-chevron {
-  0% {
-    left: -10%;
-    opacity: 0;
-  }
-  30%,
-  70% {
-    opacity: 0.85;
-  }
-  100% {
-    left: 105%;
-    opacity: 0;
-  }
-}
-
-.banner-chevron {
-  left: -10%;
-  animation: banner-chevron 2.4s linear infinite;
-}
-
-@keyframes banner-crackle {
-  0%,
-  100% {
-    opacity: 0;
-  }
-  5%,
-  15% {
-    opacity: 1;
-  }
-  10% {
-    opacity: 0.3;
-  }
-}
-
-.banner-crackle {
-  opacity: 0;
-  animation: banner-crackle 1.2s linear infinite;
-}
-
-@keyframes banner-light {
-  0%,
-  100% {
-    opacity: 0.55;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
-.banner-light {
-  animation: banner-light 1.8s ease-in-out infinite;
-}
-
-@keyframes banner-bob {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-3px);
-  }
-}
-
-.banner-bob {
-  animation: banner-bob 0.7s ease-in-out infinite;
-}
-
-@keyframes banner-flash {
-  0%,
-  86%,
-  100% {
-    opacity: 0;
-    transform: scale(0.3);
-  }
-  90% {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-.banner-flash {
-  opacity: 0;
-  animation: banner-flash 1.5s linear infinite;
-}
-
-/* A team's stripes sliding left for good (drawn twice as wide, so the loop never shows). */
+/* A solid banner's panels sliding left at tier V (drawn twice as wide, so the loop never shows). */
 @keyframes banner-slide-left {
   from {
     transform: translateX(0);
@@ -701,14 +513,8 @@ body {
     display: none;
   }
   .court-city-glow,
-  .banner-edge,
-  .banner-light,
   .banner-slide-left {
     animation: none;
-  }
-  /* A banner's moving decorations: without them, the banner as it is. */
-  .banner-motion {
-    display: none;
   }
   .tier-shine,
   .animate-ticker,
@@ -860,8 +666,8 @@ html:not([data-fx="full"]) .fx-preview:hover .fx-hold * {
 
 /* Held still, each tier effect takes its best pose rather than whatever moment its loop is at, so every tier
    reads at a glance without motion: the city's name lit, every LED bulb on, the center mark glowing with its
-   rings caught on the way out, a gloss band across the floor, the spotlights crossing, a banner's edge aglow, its
-   rings out, its lightning on, its arena lights up and some camera flashes going off. */
+   rings caught on the way out, a gloss band across the floor, the spotlights crossing; a banner's light across it
+   and its jersey stripes at the seam. */
 html:not([data-fx="full"]) .fx-hold .court-city-glow {
   animation: none;
   opacity: 1;
@@ -893,38 +699,4 @@ html:not([data-fx="full"]) .fx-hold .cosmetic-spotlight {
 }
 html:not([data-fx="full"]) .fx-hold .cosmetic-spotlight + .cosmetic-spotlight {
   transform: translateX(175%);
-}
-html:not([data-fx="full"]) .fx-hold .banner-edge {
-  animation: none;
-  box-shadow: inset 0 0 16px 2px var(--banner-accent);
-}
-html:not([data-fx="full"]) .fx-hold .banner-ring {
-  animation: none;
-  transform: translate(-50%, -50%) scale(0.22);
-  opacity: 1;
-}
-html:not([data-fx="full"]) .fx-hold .banner-ring[data-k="1"] {
-  transform: translate(-50%, -50%) scale(0.55);
-  opacity: 0.45;
-}
-html:not([data-fx="full"]) .fx-hold .banner-sweep {
-  animation: none;
-  left: 30%;
-}
-html:not([data-fx="full"]) .fx-hold .banner-crackle {
-  animation: none;
-  opacity: 0.9;
-}
-html:not([data-fx="full"]) .fx-hold .banner-light {
-  animation: none;
-  opacity: 1;
-}
-html:not([data-fx="full"]) .fx-hold .banner-flash[data-lit] {
-  animation: none;
-  opacity: 1;
-  transform: scale(1);
-}
-html:not([data-fx="full"]) .fx-hold .banner-rise {
-  width: 4px !important;
-  height: 4px !important;
 }

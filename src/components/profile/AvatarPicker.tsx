@@ -480,7 +480,6 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
         <HeaderShop
           category={category}
           displayName={displayName}
-          unlocked={unlocked ? rewards.headers : null}
           style={style}
           owned={purchasedCosmetics}
           coins={coins}

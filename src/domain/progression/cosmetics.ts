@@ -3,7 +3,8 @@ import { KITS as TEAM_KIT_NAMES, type Kit } from "@/domain/players/jerseyEras";
 import { SLOT_TOP_TIER, withTier, type Slot, type UpperTier } from "./cosmeticTiers";
 import { isKitKey, kitById, kitKey, pinnyAvatar, pinnyKit, type KitId } from "./practiceKits";
 import { COLOR_FAMILIES, FAMILY_SHADES, type ColorFamily } from "./colorFamilies";
-import { bannerOf, courtOf } from "./cosmeticMixes";
+import { courtOf } from "./cosmeticMixes";
+import { bannerOf } from "./bannerStyles";
 
 export { COLOR_FAMILIES, FAMILY_SHADES, type ColorFamily };
 
@@ -48,7 +49,7 @@ export interface ProfileStyle {
   uniform?: Kit;
   /** The court behind the GM's roster (COURTS). */
   court?: string;
-  /** The banner across their profile (HEADERS). */
+  /** The banner across their profile (bannerStyles BANNERS). */
   header?: string;
   /** The court's tier past I. */
   courtTier?: UpperTier;
@@ -66,7 +67,7 @@ export function parseStyle(value: string | null | undefined): ProfileStyle {
     const str = (v: unknown) => (typeof v === "string" && v ? v : undefined);
     const ring = ringOf(str(raw.r)) ? (raw.r as string) : undefined;
     const color = str(raw.c) && NAME_COLORS[raw.c as string] ? (raw.c as string) : undefined;
-    // A court or banner from the tables, or one built (cosmeticMixes).
+    // A court from the table or one built (cosmeticMixes); a banner from its table.
     const court = str(raw.k) && courtOf(raw.k as string) ? (raw.k as string) : undefined;
     const header = str(raw.h) && bannerOf(raw.h as string) ? (raw.h as string) : undefined;
     const kit = kitById(raw.d)?.id;
@@ -192,40 +193,6 @@ export function franchiseOf(team: string | null | undefined): string | null {
   const first = team.split("/")[0].trim();
   const name = HISTORICAL[first] ?? first;
   return FRANCHISES.find((f) => f.team === name)?.id ?? null;
-}
-
-/** The first hex color in a CSS color or gradient. */
-export function firstHex(css: string): string {
-  return /#[0-9A-Fa-f]{6}/.exec(css)?.[0] ?? "#FFFFFF";
-}
-
-/** Whether a gradient ends on the color it starts with, so copies of it side by side meet without a seam. */
-export function loopsAround(css: string): boolean {
-  const hexes = css.match(/#[0-9A-Fa-f]{6}/g);
-  return !!hexes && hexes.length > 1 && hexes[0].toUpperCase() === hexes[hexes.length - 1].toUpperCase();
-}
-
-/** A color or gradient as a gradient that loops (ends on the color it starts with), for flowing. */
-/**
- * A banner's art as a background image: a solid banner ("#1E3A8A") is drawn as a flat gradient of its color, and
- * once it moves (tier II up) as its color with a lighter band running through, so the motion shows.
- */
-export function bannerImage(css: string, moving = false): string {
-  if (!/^#[0-9A-Fa-f]{6}$/.test(css)) return css;
-  return moving ? flowGradient(css) : `linear-gradient(${css},${css})`;
-}
-
-export function flowGradient(css: string): string {
-  const hexes = css.match(/#[0-9A-Fa-f]{6}/g) ?? ["#FFFFFF"];
-  const loops = hexes.length > 1 && hexes[0].toUpperCase() === hexes[hexes.length - 1].toUpperCase();
-  const stops = hexes.length === 1 ? [hexes[0], lighten(hexes[0]), hexes[0]] : loops ? hexes : [...hexes, hexes[0]];
-  return `linear-gradient(90deg,${stops.join(",")})`;
-}
-
-function lighten(hex: string): string {
-  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
-  const m = (c: number) => Math.round(c + (255 - c) * 0.6);
-  return `#${[m(r), m(g), m(b)].map((c) => c.toString(16).padStart(2, "0")).join("")}`.toUpperCase();
 }
 
 // ---------------------------------------------------------------------------
