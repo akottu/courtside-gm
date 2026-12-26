@@ -28,10 +28,10 @@ const richWardrobe = (overrides: Partial<Wardrobe> = {}): Wardrobe => ({
 /** The shop's price for a cosmetic id, or undefined if the shop doesn't sell it. */
 const shopPrice = (item: string): number | undefined => cosmeticPrice(item) ?? undefined;
 
-/** Whether an item needs an achievement first: a jersey, or anything on the Premium shelf. */
+/** Whether an item needs an achievement first: a jersey, or a Premium ring, court or banner (names are just bought). */
 function needsUnlock(item: string): boolean {
   const it = parseTierItem(item);
-  return !it || it.slot === "jersey" || isPremiumItem(it.slot, it.key);
+  return !it || it.slot === "jersey" || (it.slot !== "color" && isPremiumItem(it.slot, it.key));
 }
 
 // ── Happy ───────────────────────────────────────────────────────────
@@ -70,7 +70,7 @@ test("a bot with no picture yet buys a jersey and puts it on, even with only the
 
 // ── Sad ─────────────────────────────────────────────────────────────
 
-test("a bot that has earned nothing and has no pools on offer buys only Colors and Teams items, which need no achievement", () => {
+test("a bot that has earned nothing and has no pools on offer buys only what needs no achievement (Colors, Teams, any name)", () => {
   for (const bot of BOTS) {
     for (let visit = 0; visit < 40; visit++) {
       const a = planBotErrand(bot, richWardrobe({ achievements: [], pools: [] }), visit);
@@ -142,7 +142,7 @@ test("a bot never buys a premium upgrade without the tier below, and never steps
 
 // ── Invalid input ───────────────────────────────────────────────────
 
-test("achievement ids that don't exist unlock nothing: the bot buys only Colors and Teams items and takes no title", () => {
+test("achievement ids that don't exist unlock nothing: the bot buys only what needs no achievement and takes no title", () => {
   for (const bot of BOTS) {
     for (let visit = 0; visit < 40; visit++) {
       const a = planBotErrand(bot, richWardrobe({ achievements: ["no-such-achievement"], pools: [] }), visit);

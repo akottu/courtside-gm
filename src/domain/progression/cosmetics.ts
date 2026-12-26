@@ -1,8 +1,6 @@
-import type { CSSProperties } from "react";
 import { jerseyAvatarPlayer, NO_AVATAR } from "@/domain/players/jerseyAvatar";
 import { KITS as TEAM_KIT_NAMES, type Kit } from "@/domain/players/jerseyEras";
-import type { Tier } from "./premiumCosmetics";
-import { NAME_EFFECTS, SLOT_TOP_TIER, tierEffects, withTier, type Slot, type UpperTier } from "./cosmeticTiers";
+import { SLOT_TOP_TIER, withTier, type Slot, type UpperTier } from "./cosmeticTiers";
 import { isKitKey, kitById, kitKey, KITS, pinnyAvatar, pinnyKit, type KitId } from "./practiceKits";
 import { COLOR_FAMILIES, FAMILY_SHADES, type ColorFamily } from "./colorFamilies";
 import { bannerOf, courtOf } from "./cosmeticMixes";
@@ -170,19 +168,11 @@ export const wornHeader = (style: ProfileStyle | null | undefined): string | und
   withTier(style?.header, style?.headerTier);
 
 // ---------------------------------------------------------------------------
-// Name colors: one per franchise, a gradient of its three jersey colors (body,
-// outline, piping), each lightened just enough to read on the dark background,
-// so teams that share a main color still look different. Plus two specials.
+// Name colors live in nameColors.ts: re-exported here, where the rest of the style is.
 // ---------------------------------------------------------------------------
 
-export interface NameColor {
-  label: string;
-  /** A solid color, or a CSS gradient for the specials. */
-  css: string;
-  gradient?: boolean;
-  /** The glow from tier III up, when it isn't the first color. */
-  glow?: string;
-}
+export { NAME_COLORS, nameStyle, type NameColor, type NameKind } from "./nameColors";
+import { NAME_COLORS } from "./nameColors";
 
 export { FRANCHISES } from "./franchises";
 import { COSMETIC_TEAMS, cosmeticTeamLook, FRANCHISES } from "./franchises";
@@ -202,180 +192,6 @@ export function franchiseOf(team: string | null | undefined): string | null {
   const first = team.split("/")[0].trim();
   const name = HISTORICAL[first] ?? first;
   return FRANCHISES.find((f) => f.team === name)?.id ?? null;
-}
-
-// Mix toward white until the color has 4.5:1 contrast on the page background.
-function luminance(hex: string): number {
-  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
-  const lin = (c: number) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
-  return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
-}
-function readable(hex: string, bg = "#0A0A0A"): string {
-  const bgL = luminance(bg);
-  let mix = 0;
-  let out = hex;
-  while (mix <= 1) {
-    const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
-    const m = (c: number) => Math.round(c + (255 - c) * mix);
-    out = `#${[m(r), m(g), m(b)].map((c) => c.toString(16).padStart(2, "0")).join("")}`;
-    if ((luminance(out) + 0.05) / (bgL + 0.05) >= 4.5) return out.toUpperCase();
-    mix += 0.05;
-  }
-  return out.toUpperCase();
-}
-
-function teamGradient(id: string): string {
-  const { body, trim, inner } = cosmeticTeamLook(id);
-  const stops = [body, trim, inner].map((c) => readable(c));
-  return `linear-gradient(90deg,${stops[0]} 0%,${stops[0]} 30%,${stops[1]} 60%,${stops[2]} 100%)`;
-}
-
-export const NAME_COLORS: Record<string, NameColor> = {
-  // --- the practice kits' defaults: free, everyone's ---
-  ...Object.fromEntries(KITS.map((k) => [kitKey(k.id), { label: k.label, css: k.text }])),
-  // --- every team's colors, A to Z (the 30 franchises and the retro teams) ---
-  ...Object.fromEntries(COSMETIC_TEAMS.map((t) => [t.id, { label: t.team, css: teamGradient(t.id), gradient: true }])),
-  COMEBACK: {
-    label: "Comeback Orange",
-    css: "linear-gradient(90deg,#F97316,#FDBA74,#EA580C)",
-    gradient: true,
-  },
-  DEVOTION: { label: "Devotion Pink", css: "#F472B6" },
-  FROST: { label: "Frost", css: "linear-gradient(90deg,#40E0D0,#E0FFFC,#14B8A6)", gradient: true },
-  TOXIC: { label: "Toxic Green", css: "#4ADE80" },
-  MINT: { label: "Mint Fresh", css: "linear-gradient(90deg,#4ADE80,#DCFCE7,#16A34A)", gradient: true },
-  SKY: { label: "Sky Blue", css: "#38BDF8" },
-  LEMON: { label: "Lemonade", css: "#FDE047" },
-  HOTRED: { label: "Hot Hand", css: "#EF4444" },
-  TANGERINE: { label: "Tangerine", css: "#FB923C" },
-  SPLASH: { label: "Splash Turquoise", css: "#40E0D0" },
-  VIOLET: { label: "Purple Reign", css: "#A78BFA" },
-  ROYAL: { label: "Royal Purple", css: "linear-gradient(90deg,#A855F7,#E9D5FF,#7C3AED)", gradient: true },
-  MIDNIGHT: { label: "Riptide", css: "linear-gradient(90deg,#3B82F6,#BFDBFE,#2563EB)", gradient: true },
-  SUNSET: { label: "Sunset", css: "linear-gradient(90deg,#F97316,#EC4899,#8B5CF6)", gradient: true },
-  BLAZE: { label: "Blaze", css: "linear-gradient(90deg,#B91C1C,#F87171,#DC2626)", gradient: true },
-  ROSE: { label: "Rose Gold", css: "linear-gradient(90deg,#FDA4AF,#FFF1F2,#E8B4B8)", gradient: true },
-  GOLD: {
-    label: "Championship Gold",
-    css: "linear-gradient(90deg,#F5D06F,#FFF1B8,#E0A526)",
-    gradient: true,
-  },
-  SUNBURST: { label: "Sunburst", css: "linear-gradient(90deg,#FDE047,#FEFCE8,#EAB308)", gradient: true },
-  PRISM: {
-    label: "Prism",
-    css: "linear-gradient(90deg,#F87171,#FBBF24,#34D399,#60A5FA,#C084FC)",
-    gradient: true,
-  },
-  AURORA: {
-    label: "Aurora",
-    css: "linear-gradient(90deg,#34D399,#60A5FA,#A78BFA)",
-    gradient: true,
-  },
-  // Each matches the ring, banner and court of the same name (a Premium set, premiumCosmetics PREMIUM_SETS) and is
-  // unlocked with them, but is bought on its own.
-  spirit: {
-    label: "Team Spirit",
-    css: "linear-gradient(90deg,#FDB927,#CE1141,#60A5FA,#22C55E,#FDB927)",
-    gradient: true,
-    glow: "#FDB927",
-  },
-  inferno: { label: "Inferno", css: "linear-gradient(90deg,#DC2626,#F97316,#FACC15,#F97316,#DC2626)", gradient: true },
-  lightning: {
-    label: "Lightning",
-    css: "linear-gradient(90deg,#FDE047,#FFFFFF,#60A5FA,#FDE047)",
-    gradient: true,
-    glow: "#FDE047",
-  },
-  meadow: { label: "Meadow", css: "linear-gradient(90deg,#84CC16,#FACC15,#22C55E,#84CC16)", gradient: true },
-  dusk: { label: "Dusk", css: "linear-gradient(90deg,#F59E0B,#DB2777,#A78BFA,#F59E0B)", gradient: true },
-  lagoon: {
-    label: "Lagoon",
-    css: "linear-gradient(90deg,#5EEAD4,#06B6D4,#60A5FA,#5EEAD4)",
-    gradient: true,
-    glow: "#06B6D4",
-  },
-  neon: {
-    label: "Neon",
-    css: "linear-gradient(90deg,#F472B6,#22D3EE,#818CF8,#F472B6)",
-    gradient: true,
-    glow: "#F472B6",
-  },
-  nebula: { label: "Nebula", css: "linear-gradient(90deg,#F472B6,#C084FC,#22D3EE,#F472B6)", gradient: true },
-  dynasty: { label: "Dynasty", css: "linear-gradient(90deg,#FACC15,#C084FC,#FDE68A,#A855F7,#FACC15)", gradient: true },
-  eclipse: {
-    label: "Eclipse",
-    css: "linear-gradient(90deg,#FB923C,#FDE68A,#F97316,#FBBF24,#FB923C)",
-    gradient: true,
-    glow: "#F97316",
-  },
-  glacier: {
-    label: "Glacier",
-    css: "linear-gradient(90deg,#BAE6FD,#FFFFFF,#38BDF8,#E0F2FE,#BAE6FD)",
-    gradient: true,
-    glow: "#38BDF8",
-  },
-  voltage: {
-    label: "Voltage",
-    css: "linear-gradient(90deg,#A3E635,#22D3EE,#F0ABFC,#A3E635)",
-    gradient: true,
-    glow: "#22D3EE",
-  },
-};
-
-/** Tier IV of a name: white specks drifting through the letters (a 13 by 9 px tile; see globals.css). */
-const NAME_GLINTS = "radial-gradient(circle at 30% 40%,#FFFFFF 0 1.3px,transparent 2.1px)";
-/**
- * Tier V of a name: a white light gliding across the letters, drawn three times as wide as the name so
- * it starts and ends the loop off the name.
- */
-const NAME_SHINE = "linear-gradient(100deg,transparent 0 42%,rgba(255,255,255,0.9) 50%,transparent 58% 100%)";
-
-/**
- * Inline style for a GM's name in their chosen color (empty if none), at its tier. II moves: a solid color pulses
- * between itself and white (from IV only part way, so what's laid over it shows), a gradient's colors flow. III adds a bright glow; IV a light band running across and a
- * brighter glow that swells; V glints drifting through the letters too. Every layer is clipped to the letters.
- */
-export function nameStyle(colorId: string | undefined, tier?: Tier): CSSProperties {
-  const plain = colorId ? NAME_COLORS[colorId] : undefined;
-  const css = plain?.css;
-  if (!css) return {};
-  const clip = { WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" } as const;
-  const effects = tierEffects(NAME_EFFECTS, [], tier ?? 1);
-  if (!effects.has("flow")) return plain?.gradient ? { backgroundImage: css, ...clip } : { color: css };
-  const glowColor = plain?.glow ?? firstHex(css);
-  // A solid's color is the background's own color, pulsing to white; a gradient drawn twice as wide drifts across
-  // (it starts and ends on one color, so it loops).
-  const base = plain?.gradient
-    ? { layer: flowGradient(css), size: "200% 100%", move: "cosmetic-flow 4s linear infinite" }
-    : { layer: null, size: null, move: "cosmetic-name-pulse 2.4s ease-in-out infinite" };
-  const solid = base.layer === null;
-  // II and III pulse all the way to white; from IV only part way, so the white band and glints still show on it.
-  const pulseTo = effects.has("glints") ? mix(css, "#FFFFFF", 0.35) : "#FFFFFF";
-  const color = solid ? { backgroundColor: css, ["--name-pulse" as string]: pulseTo } : {};
-  if (!effects.has("glints"))
-    return {
-      ...(solid ? {} : { backgroundImage: base.layer!, backgroundSize: base.size! }),
-      ...color,
-      animation: base.move,
-      ...(effects.has("glow") ? { filter: `drop-shadow(0 0 8px ${glowColor}dd)` } : {}),
-      ...clip,
-    };
-  // IV and V: a light band runs across over the moving color, and the glow swells.
-  const layers = [NAME_SHINE, ...(effects.has("shine") ? [NAME_GLINTS] : []), ...(solid ? [] : [base.layer!])];
-  const sizes = ["300% 100%", ...(effects.has("shine") ? ["13px 9px"] : []), ...(solid ? [] : [base.size!])];
-  const band = `cosmetic-name-band-${effects.has("shine") ? "glints" : "plain"}${solid ? "" : "-flow"}`;
-  return {
-    backgroundImage: layers.join(","),
-    backgroundSize: sizes.join(","),
-    ...color,
-    animation: [
-      `${band} 4s linear infinite`,
-      ...(solid ? [base.move] : []),
-      "cosmetic-name-glow 2.4s ease-in-out infinite",
-    ].join(", "),
-    ["--name-glow" as string]: `${glowColor}ee`,
-    ...clip,
-  };
 }
 
 /** The first hex color in a CSS color or gradient. */
@@ -521,25 +337,7 @@ const COLOR_RINGS: Record<string, Ring> = Object.fromEntries(
 );
 
 /** Each Colors name color's and ring's family (teams and Premium have none), in the order the tab shows them. */
-export const FAMILY_OF: Record<"color" | "ring", Record<string, ColorFamily>> = {
-  color: {
-    HOTRED: "red",
-    BLAZE: "red",
-    TANGERINE: "orange",
-    COMEBACK: "orange",
-    LEMON: "yellow",
-    SUNBURST: "yellow",
-    TOXIC: "green",
-    MINT: "green",
-    SPLASH: "turquoise",
-    FROST: "turquoise",
-    SKY: "blue",
-    MIDNIGHT: "blue",
-    VIOLET: "purple",
-    ROYAL: "purple",
-    DEVOTION: "pink",
-    ROSE: "pink",
-  },
+export const FAMILY_OF: Record<"ring", Record<string, ColorFamily>> = {
   ring: Object.fromEntries(COLOR_RING_SLOTS.map(([id, family]) => [id, family])),
 };
 

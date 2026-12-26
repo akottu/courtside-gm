@@ -6,17 +6,16 @@ import { PREMIUM_SETS, premiumSetOf, setPieces } from "@/domain/progression/prem
 
 // ── Happy ────────────────────────────────────────────────────────────
 
-test("each of a set's four pieces finds that set, and no piece is in two sets", () => {
+test("each of a set's three pieces finds that set, and no piece is in two sets", () => {
   for (const set of PREMIUM_SETS) {
-    assert.equal(setPieces(set).length, 4, set.key);
+    assert.equal(setPieces(set).length, 3, set.key);
     for (const [slot, key] of setPieces(set)) assert.equal(premiumSetOf(slot, key)?.key, set.key, `${slot}:${key}`);
   }
 });
 
-test("Meadow's pieces are its meadow name color, its ring (kept as citrus), and its set banner and court", () => {
+test("Meadow's pieces are its ring (kept as citrus) and its set banner and court", () => {
   const meadow = PREMIUM_SETS.find((s) => s.key === "meadow")!;
   assert.deepEqual(setPieces(meadow), [
-    ["color", "meadow"],
     ["ring", "citrus"],
     ["header", "set-meadow"],
     ["court", "set-meadow"],
@@ -25,8 +24,10 @@ test("Meadow's pieces are its meadow name color, its ring (kept as citrus), and 
 
 // ── Sad ──────────────────────────────────────────────────────────────
 
-test("a story court, a scene banner, a jersey or a piece's key in another slot is no set's", () => {
+test("a story court, a scene banner, a jersey, a Premium name color or a piece's key in another slot is no set's", () => {
   for (const [slot, key] of [
+    ["color", "inferno"],
+    ["color", "meadow"],
     ["court", "gold"],
     ["header", "sunset"],
     ["jersey", "1"],

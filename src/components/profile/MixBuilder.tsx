@@ -2,7 +2,7 @@ import { useState } from "react";
 import CourtLines from "@/components/ui/CourtLines";
 import HeaderBanner from "@/components/ui/HeaderBanner";
 import Icon from "@/components/ui/Icon";
-import { nameStyle, type ProfileStyle } from "@/domain/progression/cosmetics";
+import { type ProfileStyle } from "@/domain/progression/cosmetics";
 import { bestTier, withTier } from "@/domain/progression/cosmeticTiers";
 import {
   courtOf,
@@ -19,6 +19,7 @@ import {
   type MixSlot,
 } from "@/domain/progression/cosmeticMixes";
 import { tierOnePrice } from "@/domain/progression/lockerSlots";
+import NameText from "@/components/ui/NameText";
 
 const cap = (w: string) => w[0].toUpperCase() + w.slice(1);
 
@@ -113,9 +114,12 @@ export default function MixBuilder({
       <div className="fx-preview mt-3">
         {slot === "header" ? (
           <HeaderBanner header={withTier(id, tier)} className="flex items-center gap-3 px-4 py-3">
-            <span className="truncate text-sm font-bold text-white" style={nameStyle(style.color, style.colorTier)}>
-              {displayName}
-            </span>
+            <NameText
+              text={displayName}
+              color={style.color}
+              tier={style.colorTier}
+              className="truncate text-sm font-bold text-white"
+            />
           </HeaderBanner>
         ) : (
           <div className="relative mx-auto h-40 max-w-xs overflow-hidden rounded-xl">

@@ -306,64 +306,42 @@ body {
   animation: cosmetic-sway 7s ease-in-out infinite alternate;
 }
 
-/* A name's tiers IV and V (src/domain/progression/cosmetics nameStyle): glints drift through the
-   letters over the flowing color, and at V a prism band sweeps across. One keyframe per layer stack. */
-/* A solid name's color pulsing to white and back (tier II on). */
-@keyframes cosmetic-name-pulse {
-  50% {
-    background-color: var(--name-pulse, #ffffff);
-  }
-}
-
-/* IV and V: the light band (three times the name's width) runs across, starting and ending off the name; glints
-   (V) drift, and a gradient name's colors flow under them. One keyframe per set of layers. */
-@keyframes cosmetic-name-band-plain {
-  from {
-    background-position: 0% 0;
-  }
-  to {
-    background-position: 100% 0;
-  }
-}
-
-@keyframes cosmetic-name-band-plain-flow {
-  from {
+/* A name's tier V (src/domain/progression/nameColors nameStyle), the only tier that moves: a solid's band of
+   light moving down through the letters (then a pause), a team's sleeve stripes drifting down, a Premium name's
+   colors sliding along. */
+@keyframes cosmetic-name-drop {
+  0% {
     background-position:
-      0% 0,
+      0 100%,
       0 0;
   }
-  to {
+  70%,
+  100% {
     background-position:
-      100% 0,
-      200% 0;
-  }
-}
-
-@keyframes cosmetic-name-band-glints {
-  from {
-    background-position:
-      0% 0,
+      0 0,
       0 0;
   }
-  to {
-    background-position:
-      100% 0,
-      52px 18px;
-  }
 }
 
-@keyframes cosmetic-name-band-glints-flow {
+@keyframes cosmetic-name-stripes {
   from {
     background-position:
-      0% 0,
       0 0,
       0 0;
   }
   to {
     background-position:
-      100% 0,
-      52px 18px,
-      200% 0;
+      0 1.4em,
+      0 0;
+  }
+}
+
+@keyframes cosmetic-name-slide {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 200% 0;
   }
 }
 
@@ -416,17 +394,6 @@ body {
   animation:
     cosmetic-spin 6s linear infinite reverse,
     cosmetic-breathe 2.4s ease-in-out infinite;
-}
-
-/* Tier V of a name: its glow swells and settles (the color comes from --name-glow). */
-@keyframes cosmetic-name-glow {
-  0%,
-  100% {
-    filter: drop-shadow(0 0 7px var(--name-glow));
-  }
-  50% {
-    filter: drop-shadow(0 0 16px var(--name-glow));
-  }
 }
 
 /* A jersey's tier: a light (II) or a holo rainbow (III) slides across it, clipped to the jersey

@@ -3,12 +3,13 @@ import { bestTier } from "@/domain/progression/cosmeticTiers";
 import MixBuilder from "./MixBuilder";
 import TileOverlay from "./TileOverlay";
 import { useState } from "react";
-import { nameStyle, type ProfileStyle } from "@/domain/progression/cosmetics";
+import { type ProfileStyle } from "@/domain/progression/cosmetics";
 import { HEADERS, PREMIUM_SECTIONS } from "@/domain/progression/premiumCosmetics";
 import { premiumUnlock } from "@/domain/progression/achievements";
 import { lockerItems, tierOnePrice, unlockHint, type LockerCategory } from "@/domain/progression/lockerSlots";
 import { isKitKey } from "@/domain/progression/practiceKits";
 import PremiumSetNote from "./PremiumSetNote";
+import NameText from "@/components/ui/NameText";
 
 /** The locker's banners in one category: the banner across the top of your profile. */
 export default function HeaderShop({
@@ -74,12 +75,12 @@ export default function HeaderShop({
                   }
                 >
                   <HeaderBanner header={id} className="flex items-center justify-between gap-3 px-4 py-3">
-                    <span
+                    <NameText
+                      text={displayName}
+                      color={style.color}
+                      tier={style.colorTier}
                       className="truncate text-sm font-bold text-white"
-                      style={nameStyle(style.color, style.colorTier)}
-                    >
-                      {displayName}
-                    </span>
+                    />
                     <span className="shrink-0 rounded-md bg-black/60 px-2 py-0.5 text-2xs font-semibold text-white">
                       {h.label} {worn && <span className="text-neutral-300">· Wearing</span>}
                     </span>

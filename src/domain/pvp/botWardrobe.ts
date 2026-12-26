@@ -115,10 +115,9 @@ function shelf(kind: "avatar" | "color" | "ring", w: Wardrobe, taste: BotTaste):
       };
     });
   }
-  // Colors and Teams are just bought; a Premium one only once it's earned.
+  // Every name color is just bought, Premium ones included.
   if (kind === "color") {
     return Object.keys(NAME_COLORS)
-      .filter((id) => !isPremiumItem("color", id) || rewards.colors.has(id))
       .filter((id) => tierOnePrice("color", id) !== null)
       .sort()
       .map((id) => {
@@ -156,8 +155,8 @@ const same = (a: ProfileStyle, b: ProfileStyle) =>
   a.header === b.header;
 
 /**
- * The bigger buys: its team's court and banner, and the tiers of a ring or
- * name color set it has earned (src/domain/progression/premiumCosmetics).
+ * The bigger buys: its team's court and banner, the tiers of a Premium ring it
+ * has earned and of a Premium name color (src/domain/progression/premiumCosmetics).
  */
 function premiumShelf(taste: BotTaste, w: Wardrobe): Item[] {
   const rewards = unlockedRewards(new Set(w.achievements));
@@ -184,9 +183,10 @@ function premiumShelf(taste: BotTaste, w: Wardrobe): Item[] {
   }
   // Every tier is on the shelf, so a visit always picks the same thing; an upgrade it can't make yet (the
   // tier below isn't owned) is no errand. Running a visit again then finds it bought and worn.
-  // The Premium rings and name colors it has earned, upgraded (tier I is on the plain shelf).
+  // The Premium rings it has earned and the Premium name colors, upgraded (tier I is on the plain shelf).
   for (const type of ["ring", "color"] as const) {
-    const earned = type === "ring" ? rewards.rings : rewards.colors;
+    // A Premium ring once it's earned; any Premium name color (they're just bought).
+    const earned = type === "ring" ? rewards.rings : new Set(PREMIUM_ITEMS.color);
     for (const key of PREMIUM_ITEMS[type].filter((k) => earned.has(k))) {
       const label = (type === "ring" ? RINGS : NAME_COLORS)[key].label;
       for (const tier of [2, 3] as const) {

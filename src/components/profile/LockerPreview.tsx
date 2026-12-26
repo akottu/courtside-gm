@@ -1,10 +1,11 @@
 import Avatar from "@/components/ui/Avatar";
 import CourtLines from "@/components/ui/CourtLines";
 import HeaderBanner from "@/components/ui/HeaderBanner";
-import { buildStyle, nameStyle, type ProfileStyle } from "@/domain/progression/cosmetics";
+import { buildStyle, type ProfileStyle } from "@/domain/progression/cosmetics";
 import { withTier } from "@/domain/progression/cosmeticTiers";
 import type { WornItem } from "@/domain/progression/lockerSlots";
 import { courtOf } from "@/domain/progression/cosmeticMixes";
+import NameText from "@/components/ui/NameText";
 
 /** A small picture of what's worn in a slot, moving at its tier. */
 export default function LockerPreview({
@@ -29,9 +30,12 @@ export default function LockerPreview({
       return <Avatar name={displayName} url={buildStyle(style)} size={40} />;
     case "color":
       return (
-        <span className="max-w-full truncate text-xs font-bold" style={nameStyle(item.key, item.tier)}>
-          {displayName ?? "GM"}
-        </span>
+        <NameText
+          text={displayName ?? "GM"}
+          color={item.key}
+          tier={item.tier}
+          className="max-w-full truncate text-xs font-bold"
+        />
       );
     case "court":
       return (

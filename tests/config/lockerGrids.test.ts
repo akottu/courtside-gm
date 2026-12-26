@@ -64,29 +64,29 @@ test("every category fills whole rows (names and banners in 4s, rings in 8s, cou
         assert.equal(n % row[slot], 0, `${slot} ${cat}: ${n}`);
 });
 
-test("in Colors every name color and ring has a color family, each led by its one solid; a ring family fits one row", () => {
-  for (const [slot, table] of [
-    ["color", NAME_COLORS],
-    ["ring", RINGS],
-  ] as const) {
-    const inColors = Object.keys(table).filter((k) => itemCategory(slot, k) === "colors");
-    assert.deepEqual(
-      inColors.filter((k) => !FAMILY_OF[slot][k]),
-      [],
-      `${slot}: every Colors item has a family`,
-    );
-    for (const group of lockerItems(slot, "colors")) {
-      assert.equal(group.filter((k) => !isGradientItem(slot, k)).length, 1, `${slot} ${group[0]}: one solid`);
-      assert.ok(!isGradientItem(slot, group[0]), `${slot} ${group[0]}: the solid first`);
-      if (slot === "ring") assert.ok(group.length <= 8, `${group[0]}: ${group.length}`);
-    }
-  }
-  // Name colors: each family is a solid and its gradient.
+test("in Colors every ring has a color family, each led by its one solid, a family fitting one row", () => {
+  const inColors = Object.keys(RINGS).filter((k) => itemCategory("ring", k) === "colors");
   assert.deepEqual(
-    lockerItems("color", "colors").map((g) => g.length),
-    COLOR_FAMILIES.filter((f) => f !== "silver").map(() => 2),
+    inColors.filter((k) => !FAMILY_OF.ring[k]),
+    [],
+    "every Colors ring has a family",
   );
+  for (const group of lockerItems("ring", "colors")) {
+    assert.equal(group.filter((k) => !isGradientItem("ring", k)).length, 1, `${group[0]}: one solid`);
+    assert.ok(!isGradientItem("ring", group[0]), `${group[0]}: the solid first`);
+    assert.ok(group.length <= 8, `${group[0]}: ${group.length}`);
+  }
   assert.equal(lockerItems("ring", "colors").length, COLOR_FAMILIES.length);
+});
+
+test("in Colors the names are solids only, one grid of them; every gradient name is Premium", () => {
+  const solids = Object.keys(NAME_COLORS).filter((k) => itemCategory("color", k) === "colors");
+  assert.deepEqual(lockerItems("color", "colors"), [solids]);
+  assert.ok(solids.every((k) => NAME_COLORS[k].kind === "solid"));
+  const gradients = Object.keys(NAME_COLORS).filter(
+    (k) => NAME_COLORS[k].colors.length > 2 && NAME_COLORS[k].kind !== "team",
+  );
+  assert.ok(gradients.every((k) => itemCategory("color", k) === "premium"));
 });
 
 test("the teams are A to Z, the Vancouver Grizzlies beside the Grizzlies, 40 in all", () => {
