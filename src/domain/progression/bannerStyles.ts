@@ -18,7 +18,7 @@ import type { Tier, UpperTier } from "./cosmeticTiers";
  * - solid: plain, a pale outline round the edge, a net of its dark shade, four panels with a shine, the panels
  *   sliding left as the shine sweeps right;
  * - team: diagonal stripes of its first two colors, a split, the split with two jersey stripes of the third color
- *   at the seam, those with a frame of the third color, the two stripes moving across the split;
+ *   at the seam, those with a frame of the third color, the frame with the two stripes moving across the split;
  * - premium: dots in its colors along the top, color blocks, the gradient sliced into strips, a gradient, the colors
  *   flowing along.
  *
@@ -93,7 +93,7 @@ export const bannerOf = (id: string | undefined): Banner | undefined =>
 /** What each tier of a banner looks like, by kind, in a few words (the locker's tier chips). */
 export const BANNER_TIER_BLURBS: Record<Exclude<BannerKind, "kit">, Record<UpperTier, string>> = {
   solid: { 2: "pale outline", 3: "net", 4: "panels with a shine", 5: "panels and shine moving" },
-  team: { 2: "split", 3: "jersey stripes", 4: "stripes and a frame", 5: "the stripes moving across" },
+  team: { 2: "split", 3: "jersey stripes", 4: "stripes and a frame", 5: "the frame, the stripes moving across" },
   premium: { 2: "color blocks", 3: "sliced gradient", 4: "gradient", 5: "the colors flowing" },
 };
 
@@ -155,7 +155,8 @@ export function bannerArt(id: string | undefined, tier: Tier = 1): BannerArt | n
       if (tier === 2) return { background: split(a, b) };
       if (tier === 3) return { background: jerseyStripes(a, b, third) };
       if (tier === 4) return { background: jerseyStripes(a, b, third), frame: third };
-      return { background: split(a, b), motion: "stripes", stripe: third };
+      // Tier IV's frame stays; its two stripes move across the split.
+      return { background: split(a, b), frame: third, motion: "stripes", stripe: third };
     }
     case "premium": {
       if (tier === 1) return { background: flat(dotGround(c[0])), dots: c };

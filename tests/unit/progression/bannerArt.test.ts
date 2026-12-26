@@ -60,10 +60,13 @@ test("a team (Lakers): stripes of two colors, a split, jersey stripes of the thi
   assert.deepEqual(bannerArt("LAL", 4), { ...three, frame: white }, "tier III with a frame of the third color");
 });
 
-test("a team's tier V moves its two stripes across the split", () => {
+test("a team's tier V keeps tier IV's frame and moves its two stripes across the split", () => {
   const [gold, purple, white] = BANNERS.LAL.colors;
   const five = bannerArt("LAL", 5)!;
-  assert.deepEqual([hexes(five.background), five.motion, five.stripe], [[gold, purple], "stripes", white]);
+  assert.deepEqual(
+    [hexes(five.background), five.frame, five.motion, five.stripe],
+    [[gold, purple], white, "stripes", white],
+  );
 });
 
 test("a Premium banner (Inferno): dots along the top, color blocks, the gradient in strips, then a gradient", () => {
