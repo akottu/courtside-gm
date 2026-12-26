@@ -1,4 +1,4 @@
-// Configuration: achievements agree with the players, courts and banners they hand out (name colors and rings are
+// Configuration: achievements agree with the players and courts they hand out (name colors, rings and banners are
 // just bought).
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -6,7 +6,8 @@ import playersData from "@/content/players.json";
 import { JERSEY_PLAYERS } from "@/domain/players/jerseyIndex.generated";
 import { achievementById, ACHIEVEMENTS, PREMIUM_UNLOCKS, unlockedRewards } from "@/domain/progression/achievements";
 import { NAME_COLORS, RINGS } from "@/domain/progression/cosmetics";
-import { COURTS, HEADERS, PREMIUM_ITEMS, PREMIUM_SETS, setItem } from "@/domain/progression/premiumCosmetics";
+import { COURTS, PREMIUM_ITEMS, PREMIUM_SETS, setItem } from "@/domain/progression/premiumCosmetics";
+import { BANNERS } from "@/domain/progression/bannerStyles";
 import type { Player } from "@/domain/types";
 
 test("no two achievements share an id", () => {
@@ -20,7 +21,7 @@ test("no two achievements share an id", () => {
 test("every reward is a real player's jersey or a real name color, ring, court or banner", () => {
   // players.json, or a locker player who is only in the pools (JERSEY_PLAYERS).
   const playerIds = new Set([...(playersData as Player[]), ...JERSEY_PLAYERS].map((p) => p.id));
-  const tables = { color: NAME_COLORS, ring: RINGS, court: COURTS, header: HEADERS };
+  const tables = { color: NAME_COLORS, ring: RINGS, court: COURTS, header: BANNERS };
   for (const a of ACHIEVEMENTS)
     for (const r of a.rewards ?? []) {
       if (r.kind === "jersey") assert.ok(playerIds.has(r.playerId), a.id);
@@ -28,28 +29,26 @@ test("every reward is a real player's jersey or a real name color, ring, court o
     }
 });
 
-test("every Premium court and banner is some achievement's reward, and nothing else is; no name color or ring is", () => {
+test("every Premium court is some achievement's reward, and nothing else is; no name color, ring or banner is", () => {
   const all = unlockedRewards(new Set(ACHIEVEMENTS.map((a) => a.id)));
-  const earned = { court: all.courts, header: all.headers };
-  for (const slot of ["court", "header"] as const)
-    assert.deepEqual(Array.from(earned[slot]).sort(), [...PREMIUM_ITEMS[slot]].sort(), slot);
-  assert.deepEqual([Array.from(all.colors), Array.from(all.rings)], [[], []]);
+  assert.deepEqual(Array.from(all.courts).sort(), [...PREMIUM_ITEMS.court].sort());
+  assert.deepEqual([Array.from(all.colors), Array.from(all.rings), Array.from(all.headers)], [[], [], []]);
 });
 
 test("PREMIUM_UNLOCKS and the Premium shelf list the same items in the same order, each achievement easier than the next", () => {
-  for (const slot of ["court", "header"] as const)
-    assert.deepEqual(
-      PREMIUM_UNLOCKS.filter(([, r]) => r.kind === slot).map(([, r]) => (r as { id: string }).id),
-      [...PREMIUM_ITEMS[slot]],
-      slot,
-    );
+  assert.deepEqual(
+    PREMIUM_UNLOCKS.filter(([, r]) => r.kind === "court").map(([, r]) => (r as { id: string }).id),
+    [...PREMIUM_ITEMS.court],
+  );
+  assert.deepEqual(
+    PREMIUM_UNLOCKS.filter(([, r]) => r.kind !== "court"),
+    [],
+    "courts only",
+  );
 });
 
 test("an achievement that unlocks a Premium set says so in one line", () => {
-  assert.match(
-    achievementById.get("won-1000")!.description,
-    /Unlocks the Championship Gold banner and the Championship Gold court\.$/,
-  );
+  assert.match(achievementById.get("won-1000")!.description, /Unlocks the Championship Gold court\.$/);
   assert.match(achievementById.get("won-750")!.description, /Unlocks The Finals court\.$/);
 });
 
@@ -61,15 +60,15 @@ test("every achievement has a name of its own", () => {
   );
 });
 
-test("each Premium set is one achievement for a banner and court both named for it", () => {
+test("each Premium set is one achievement for a court named for it", () => {
   for (const set of PREMIUM_SETS) {
     const unlocks = PREMIUM_UNLOCKS.filter(([id]) => id === set.achievement);
     assert.deepEqual(
       unlocks.map(([, r]) => r.kind),
-      ["header", "court"],
+      ["court"],
       set.label,
     );
-    assert.deepEqual([HEADERS[setItem(set)].label, COURTS[setItem(set)].label], [set.label, set.label]);
+    assert.equal(COURTS[setItem(set)].label, set.label);
   }
   assert.equal(new Set(PREMIUM_SETS.map((s) => s.achievement)).size, PREMIUM_SETS.length, "one set each");
 });
@@ -81,7 +80,7 @@ test("no two looks share a name unless they're one set, one color family, one te
   for (const [k, v] of Object.entries(NAME_COLORS)) add(v.label, `color:${k}`);
   for (const [k, v] of Object.entries(RINGS)) add(v.label, `ring:${k}`);
   for (const [k, v] of Object.entries(COURTS)) add(v.label, `court:${k}`);
-  for (const [k, v] of Object.entries(HEADERS)) add(v.label, `header:${k}`);
+  for (const [k, v] of Object.entries(BANNERS)) add(v.label, `header:${k}`);
   for (const a of ACHIEVEMENTS) add(a.name, `achievement:${a.id}`);
   const sets = new Set(PREMIUM_SETS.map((s) => s.label.toLowerCase()));
   const clashes = Array.from(owners).filter(

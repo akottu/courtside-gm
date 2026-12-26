@@ -1,6 +1,6 @@
 /**
  * Action: a signed-in player buys a cosmetic (a ring, a name color or a jersey, a Premium ring or name color, or a
- * Premium court or header; a Premium set's piece buys both of the set's pieces) or a higher tier of any of them
+ * Premium court or banner) or a higher tier of any of them
  * with coins (POST /api/purchase, { kind: "cosmetic", id }). Runs against the
  * local Supabase stack: real sign-in, real database, the real route.
  */
@@ -90,15 +90,14 @@ describe("buying a cosmetic", { concurrency: true }, () => {
     assert.deepEqual(await wallet(player), { coins: 1000, cosmetics: [RING] });
   });
 
-  test("a premium set's banner buys the whole set at tier I for one price; its court at II upgrades both", async () => {
+  test("a premium set's court is bought once its achievement is earned, and upgraded on its own", async () => {
     const [I, II] = COINS.PREMIUM_PRICES;
-    const set = ["header:set-dynasty", "court:set-dynasty"];
     const player = await playerWith(I + II + 7);
     await earnAchievements(player.id, ["won-500"]); // the set's achievement (Win 500 series)
-    assert.equal((await buy({ kind: "cosmetic", id: "header:set-dynasty" }, player)).status, 200);
-    assert.deepEqual(await wallet(player), { coins: II + 7, cosmetics: set });
+    assert.equal((await buy({ kind: "cosmetic", id: "court:set-dynasty" }, player)).status, 200);
+    assert.deepEqual(await wallet(player), { coins: II + 7, cosmetics: ["court:set-dynasty"] });
     assert.equal((await buy({ kind: "cosmetic", id: "court:set-dynasty@2" }, player)).status, 200);
-    assert.deepEqual(await wallet(player), { coins: 7, cosmetics: [...set, ...set.map((id) => `${id}@2`)] });
+    assert.deepEqual(await wallet(player), { coins: 7, cosmetics: ["court:set-dynasty", "court:set-dynasty@2"] });
   });
 
   test("a Premium name color is just bought, with no achievement, at its own price, and comes on its own", async () => {
@@ -117,19 +116,23 @@ describe("buying a cosmetic", { concurrency: true }, () => {
     assert.deepEqual(await wallet(player), { coins: 3, cosmetics: ["ring:dynasty", "ring:dynasty@2"] });
   });
 
-  test("a player with a set's old name color buying a piece gets the set's two pieces, and keeps the name color", async () => {
-    const player = await playerWith(COINS.PREMIUM_PRICES[0], ["color:GOLD"]);
-    await earnAchievements(player.id, ["won-1000"]);
-    assert.equal((await buy({ kind: "cosmetic", id: "header:set-gold" }, player)).status, 200);
-    assert.deepEqual(await wallet(player), {
-      coins: 0,
-      cosmetics: ["color:GOLD", "header:set-gold", "court:set-gold"],
-    });
+  test("a Premium banner is just bought, with no achievement, at its own price, and comes on its own", async () => {
+    const [I, II] = COINS.BANNER_PRICES.premium;
+    const player = await playerWith(I + II + 3);
+    assert.equal((await buy({ kind: "cosmetic", id: "header:dynasty" }, player)).status, 200);
+    assert.equal((await buy({ kind: "cosmetic", id: "header:dynasty@2" }, player)).status, 200);
+    assert.deepEqual(await wallet(player), { coins: 3, cosmetics: ["header:dynasty", "header:dynasty@2"] });
   });
 
-  test("a court and a header are bought at their own prices", async () => {
+  test("a set's retired banner isn't for sale (400) and charges nothing", async () => {
+    const player = await playerWith(COINS.PREMIUM_PRICES[0]);
+    await earnAchievements(player.id, ["won-1000"]);
+    assert.equal((await errorOf(await buy({ kind: "cosmetic", id: "header:set-gold" }, player))).status, 400);
+    assert.deepEqual(await wallet(player), { coins: COINS.PREMIUM_PRICES[0], cosmetics: [] });
+  });
+
+  test("a court and a banner are bought at their own prices", async () => {
     const player = await playerWith(tierOnePrice("court", "BOS")! + tierOnePrice("header", "aurora")!);
-    await earnAchievements(player.id, ["ch-weeks-26"]); // the Aurora banner's achievement
     assert.equal((await buy({ kind: "cosmetic", id: "court:BOS" }, player)).status, 200);
     assert.equal((await buy({ kind: "cosmetic", id: "header:aurora" }, player)).status, 200);
     assert.deepEqual(await wallet(player), { coins: 0, cosmetics: ["court:BOS", "header:aurora"] });

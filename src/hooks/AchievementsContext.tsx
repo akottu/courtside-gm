@@ -14,7 +14,8 @@ import {
 import { useAuth } from "./AuthContext";
 import { buildStyle, NAME_COLORS, parseStyle, RINGS, type ProfileStyle } from "@/domain/progression/cosmetics";
 import { kitForId } from "@/domain/progression/practiceKits";
-import { COURTS, HEADERS } from "@/domain/progression/premiumCosmetics";
+import { COURTS } from "@/domain/progression/premiumCosmetics";
+import { BANNERS } from "@/domain/progression/bannerStyles";
 import { loadUserGames } from "@/data/gameHistory";
 import { fetchCenturyEvents, fetchGroupEvents, fetchSavedUnlocks } from "@/data/achievementEvents";
 import type { GameRecord } from "@/domain/gameRecord";
@@ -208,6 +209,6 @@ export function rewardLabel(reward: Reward): string {
   }
   if (reward.kind === "color") return `${NAME_COLORS[reward.id]?.label ?? reward.id} name color`;
   if (reward.kind === "court") return `${COURTS[reward.id]?.label ?? reward.id} court`;
-  if (reward.kind === "header") return `${HEADERS[reward.id]?.label ?? reward.id} banner`;
+  if (reward.kind === "header") return `${BANNERS[reward.id]?.label ?? reward.id} banner`;
   return `${RINGS[reward.id]?.label ?? reward.id} ring`;
 }

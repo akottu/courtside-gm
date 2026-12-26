@@ -5,20 +5,10 @@ import { NAME_COLORS, RINGS, type ProfileStyle } from "./cosmetics";
 import { NAME_TIER_BLURBS, SOLID_NAMES } from "./nameColors";
 import { RING_TIER_BLURBS, ringOf, SOLID_RING_IDS } from "./ringStyles";
 import { cosmeticTeamIndex, isCosmeticTeam } from "./franchises";
-import { bannerKind, bannerOf, courtOf, ownedAs } from "./cosmeticMixes";
+import { courtOf, ownedAs } from "./cosmeticMixes";
+import { BANNER_TIER_BLURBS, BANNERS, bannerOf, SOLID_BANNER_IDS } from "./bannerStyles";
+import { COURT_FAMILY, COURTS, isPremiumItem, PREMIUM_SECTIONS, premiumSetOf, setPieces } from "./premiumCosmetics";
 import {
-  COURT_FAMILY,
-  COURTS,
-  HEADER_FAMILY,
-  HEADERS,
-  isPremiumItem,
-  PREMIUM_SECTIONS,
-  BANNER_SCENES,
-  premiumSetOf,
-  setPieces,
-} from "./premiumCosmetics";
-import {
-  BANNER_BLURBS,
   parseTierItem,
   SLOTS,
   TIER_BLURBS,
@@ -56,9 +46,9 @@ export function jerseyGroup(key: string): JerseyGroup | null {
 
 /**
  * Tier I's price of an item, or null if there's no such item for sale. A jersey by its group
- * (src/domain/players/jerseyCatalog); a name color or ring by its kind (COINS.NAME_PRICES, COINS.RING_PRICES); a
- * court or banner by its tab: a solid color, a gradient within one color family, a team's (COINS.SHOP_PRICES), or
- * Premium (COINS.PREMIUM_PRICES). The practice kits' defaults are everyone's and never sold.
+ * (src/domain/players/jerseyCatalog); a name color, ring or banner by its kind (COINS.NAME_PRICES, RING_PRICES,
+ * BANNER_PRICES); a court by its tab: a solid color, a gradient within one color family, a team's
+ * (COINS.SHOP_PRICES), or Premium (COINS.PREMIUM_PRICES). The practice kits' defaults are everyone's and never sold.
  */
 export function tierOnePrice(slot: Slot, key: string): number | null {
   if (isKitKey(key)) return null;
@@ -66,11 +56,12 @@ export function tierOnePrice(slot: Slot, key: string): number | null {
   if (!itemExists(slot, key)) return null;
   if (slot === "color") return namePrice(key, 1);
   if (slot === "ring") return ringPrice(key, 1);
+  if (slot === "header") return bannerPrice(key, 1);
   if (isPremiumItem(slot, key)) return COINS.PREMIUM_PRICES[0];
   if (isCosmeticTeam(key)) return COINS.SHOP_PRICES.team;
   // A style to build in ("mix-blend").
   const mix = /^mix-([a-z0-9]+)$/.exec(key);
-  if (mix && (slot === "header" || slot === "court")) {
+  if (mix && slot === "court") {
     const prices: Record<string, number> = COINS.MIX_PRICES[slot];
     return prices[mix[1]] ?? null;
   }
@@ -89,6 +80,12 @@ function ringPrice(key: string, tier: Tier): number | null {
   return kind && kind !== "kit" ? COINS.RING_PRICES[kind][tier - 1] : null;
 }
 
+/** A banner's price at a tier, by its kind (null for a practice kit's, which is never sold). */
+function bannerPrice(key: string, tier: Tier): number | null {
+  const kind = bannerOf(key)?.kind;
+  return kind && kind !== "kit" ? COINS.BANNER_PRICES[kind][tier - 1] : null;
+}
+
 /** Whether a name color, ring, court or banner of that key exists. */
 function itemExists(slot: Exclude<Slot, "jersey">, key: string): boolean {
   const has = (table: object) => Object.prototype.hasOwnProperty.call(table, key);
@@ -100,7 +97,7 @@ function itemExists(slot: Exclude<Slot, "jersey">, key: string): boolean {
     case "court":
       return has(COURTS);
     case "header":
-      return has(HEADERS);
+      return has(BANNERS);
   }
 }
 
@@ -113,13 +110,14 @@ export function cosmeticPrice(id: string): number | null {
   if (base === null) return null;
   if (item.slot === "color") return namePrice(item.key, item.tier);
   if (item.slot === "ring") return ringPrice(item.key, item.tier);
+  if (item.slot === "header") return bannerPrice(item.key, item.tier);
   // Premium items have their own ladder (10,000 up to 100,000).
   return isPremiumItem(item.slot, item.key) ? COINS.PREMIUM_PRICES[item.tier - 1] : tierPrice(base, item.tier);
 }
 
 /**
- * What one purchase of a cosmetic gives. A Premium set's piece (its banner or court) at any tier gives both of the
- * set's pieces at that tier, for that one price; anything else is just itself.
+ * What one purchase of a cosmetic gives: a Premium set's pieces at its tier (a set is its court now, so just that),
+ * anything else just itself.
  */
 export function purchasePieces(id: string): string[] {
   const item = parseTierItem(id);
@@ -131,9 +129,9 @@ export function purchasePieces(id: string): string[] {
 export interface WornItem {
   slot: Slot;
   /** The item's key in its table ("gold", "BOS", "kit-fog", a jersey's player id, "pinny:fog"): what's bought, and
-   *  its tiers. A built banner or court's is its style ("mix-blend"). */
+   *  its tiers. A built court's is its style ("mix-fade"). */
   key: string;
-  /** What's worn, when it isn't the key: a built banner or court ("mix-blend.red.purple"). */
+  /** What's worn, when it isn't the key: a built court ("mix-fade.red.red.red"). */
   id?: string;
   label: string;
   tier: Tier;
@@ -145,8 +143,8 @@ export interface WornItem {
 export function wornItems(style: ProfileStyle): Record<Slot, WornItem | null> {
   const item = (slot: Slot, key: string | undefined, label: string | undefined, tier: UpperTier | undefined) =>
     key && label ? { slot, key, label, tier: (tier ?? 1) as Tier, ...(isKitKey(key) ? { default: true } : {}) } : null;
-  // A court or banner: its tiers are its style's when it's built.
-  const built = (slot: "court" | "header", id: string | undefined, label: string | undefined, tier?: UpperTier) => {
+  // A court: its tiers are its style's when it's built.
+  const built = (slot: "court", id: string | undefined, label: string | undefined, tier?: UpperTier) => {
     const worn = item(slot, id && ownedAs(slot, id), label, tier);
     return worn && id && worn.key !== id ? { ...worn, id } : worn;
   };
@@ -170,7 +168,7 @@ export function wornItems(style: ProfileStyle): Record<Slot, WornItem | null> {
     color: item("color", style.color, labelOf(style.color, NAME_COLORS), style.colorTier),
     ring: item("ring", style.ring, labelOf(style.ring, RINGS), style.ringTier),
     court: built("court", style.court, courtOf(style.court)?.label, style.courtTier),
-    header: built("header", style.header, bannerOf(style.header)?.label, style.headerTier),
+    header: item("header", style.header, bannerOf(style.header)?.label, style.headerTier),
   };
   return Object.fromEntries(SLOTS.map((s) => [s, worn[s]])) as Record<Slot, WornItem | null>;
 }
@@ -240,7 +238,8 @@ export function isGradientItem(slot: Exclude<Slot, "jersey">, key: string): bool
     case "court":
       return COURTS[key]?.paintStyle === "gradient";
     case "header":
-      return !!HEADERS[key]?.css.includes("gradient");
+      // Banners are priced by kind (bannerStyles), like names and rings.
+      return false;
   }
 }
 
@@ -274,24 +273,24 @@ export const unlockHint = (description: string): string =>
 
 /**
  * A locker category's items in the order the locker shows them, as grids: the defaults in the kits' order;
- * Colors: the twelve solids for names and rings (nameColors SOLID_NAMES); courts and banners one run of the
+ * Colors: the twelve solids for names, rings and banners (nameColors SOLID_NAMES); courts one run of the
  * families, each its solid then its gradient; the teams A to Z (the Vancouver Grizzlies beside the
- * Grizzlies); Premium easiest to earn first, courts and banners in two (their stories or scenes, then the sets: PREMIUM_SECTIONS).
+ * Grizzlies); Premium easiest to earn first, courts in two (their stories, then the sets: PREMIUM_SECTIONS).
  */
 export function lockerItems(slot: Exclude<Slot, "jersey">, category: LockerCategory): string[][] {
   if (category === "default") return [KITS.map((k) => kitKey(k.id))];
   if (category === "premium") return PREMIUM_SECTIONS[slot].map(([, ids]) => [...ids]);
-  const table = { color: NAME_COLORS, ring: RINGS, court: COURTS, header: HEADERS }[slot];
+  const table = { color: NAME_COLORS, ring: RINGS, court: COURTS, header: BANNERS }[slot];
   const ids = Object.keys(table).filter((id) => itemCategory(slot, id) === category);
   if (category === "teams") return [ids.sort((a, b) => cosmeticTeamIndex(a) - cosmeticTeamIndex(b))];
   // Names and rings: the solids in their order (nameColors SOLID_NAMES); no other category has any.
   if (slot === "color") return category === "colors" ? [SOLID_NAMES.map(([id]) => id)] : [];
   if (slot === "ring") return category === "colors" ? [[...SOLID_RING_IDS]] : [];
-  // Courts and banners: one run of the families, each its solid then its gradient (for courts, two families to a
+  if (slot === "header") return category === "colors" ? [[...SOLID_BANNER_IDS]] : [];
+  // Courts: one run of the families, each its solid then its gradient (two families to a
   // row on a wide screen).
-  const family = slot === "court" ? COURT_FAMILY : HEADER_FAMILY;
-  const order = Object.keys(family);
-  return [ids.filter((id) => family[id]).sort((a, b) => order.indexOf(a) - order.indexOf(b))];
+  const order = Object.keys(COURT_FAMILY);
+  return [ids.filter((id) => COURT_FAMILY[id]).sort((a, b) => order.indexOf(a) - order.indexOf(b))];
 }
 
 /** A Premium court's story tiers, in a few words. */
@@ -303,12 +302,15 @@ const STORY_BLURBS: Record<UpperTier, string> = {
 };
 
 /**
- * What an item's tier adds, in a few words, for the locker: by slot, by kind for banners, by story for courts. A
- * court's or banner's starts with its trim ("Gold trim · LED lines").
+ * What an item's tier adds, in a few words, for the locker: by slot, by kind for names, rings and banners, by story
+ * for courts. A court's starts with its trim ("Gold trim · LED lines").
  */
 export function tierBlurb(slot: Slot, key: string, tier: UpperTier): string {
   const trim = `${TRIM_LABELS[TIER_TRIM[tier]]} · `;
-  if (slot === "header") return trim + (BANNER_SCENES[key]?.[tier - 2] ?? BANNER_BLURBS[bannerKind(key)][tier]);
+  if (slot === "header") {
+    const kind = bannerOf(key)?.kind;
+    return kind && kind !== "kit" ? BANNER_TIER_BLURBS[kind][tier] : "";
+  }
   if (slot === "court") return trim + (COURTS[key]?.story ? STORY_BLURBS[tier] : TIER_BLURBS.court[tier]);
   if (slot === "color") {
     const kind = NAME_COLORS[key]?.kind;

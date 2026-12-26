@@ -1,9 +1,8 @@
 import { useState } from "react";
 import CourtLines from "@/components/ui/CourtLines";
-import HeaderBanner from "@/components/ui/HeaderBanner";
 import Icon from "@/components/ui/Icon";
 import { type ProfileStyle } from "@/domain/progression/cosmetics";
-import { bestTier, withTier } from "@/domain/progression/cosmeticTiers";
+import { bestTier } from "@/domain/progression/cosmeticTiers";
 import {
   courtOf,
   MIX_COLORS,
@@ -19,18 +18,16 @@ import {
   type MixSlot,
 } from "@/domain/progression/cosmeticMixes";
 import { tierOnePrice } from "@/domain/progression/lockerSlots";
-import NameText from "@/components/ui/NameText";
 
 const cap = (w: string) => w[0].toUpperCase() + w.slice(1);
 
 /**
- * Build your own banner or court, like a jersey kit: pick a style, then a color for each of its parts, and see it
- * as you go. A style is bought once for every build in it; each color is unlocked by owning its solid in the same
- * tab (white is everyone's). src/domain/progression/cosmeticMixes.
+ * Build your own court, like a jersey kit: pick a style, then a color for each of its parts, and see it as you go. A
+ * style is bought once for every build in it; each color is unlocked by owning its solid court (white is
+ * everyone's). src/domain/progression/cosmeticMixes.
  */
 export default function MixBuilder({
   slot,
-  displayName,
   style,
   owned,
   coins,
@@ -39,7 +36,6 @@ export default function MixBuilder({
   onWear,
 }: {
   slot: MixSlot;
-  displayName?: string | null;
   style: ProfileStyle;
   owned: string[];
   coins: number;
@@ -47,7 +43,7 @@ export default function MixBuilder({
   onBuy: (item: string, patch: Partial<ProfileStyle>) => void;
   onWear: (patch: Partial<ProfileStyle>) => void;
 }) {
-  const wornId = slot === "header" ? style.header : style.court;
+  const wornId = style.court;
   const worn = wornId ? parseMix(slot, wornId) : null;
   const unlockedColor = (c: MixColor) => {
     const item = mixColorItem(slot, c);
@@ -71,8 +67,7 @@ export default function MixBuilder({
   const price = tierOnePrice(slot, item) ?? 0;
   const missing = current.filter((c) => !unlockedColor(c));
   const tier = bestTier(slot, item, owned);
-  const patch: Partial<ProfileStyle> =
-    slot === "header" ? { header: id, headerTier: tier } : { court: id, courtTier: tier };
+  const patch: Partial<ProfileStyle> = { court: id, courtTier: tier };
 
   const pick = (s: string) => {
     setPicked(s);
@@ -84,8 +79,8 @@ export default function MixBuilder({
     <section className="mt-4 rounded-2xl border border-neutral-800 bg-neutral-900/60 p-3">
       <h3 className="text-sm font-bold text-white">Build your own</h3>
       <p className="mt-0.5 text-2xs text-neutral-500">
-        Buy a style once, then build it in any colors you own: each {slot === "header" ? "banner" : "court"} above
-        unlocks its color. White is everyone&apos;s.
+        Buy a style once, then build it in any colors you own: each court above unlocks its color. White is
+        everyone&apos;s.
       </p>
 
       <div className="mt-2 flex flex-wrap gap-1.5" role="radiogroup" aria-label="Style">
@@ -112,20 +107,9 @@ export default function MixBuilder({
 
       {/* The preview plays while the pointer is over it, whatever the effects setting. */}
       <div className="fx-preview mt-3">
-        {slot === "header" ? (
-          <HeaderBanner header={withTier(id, tier)} className="flex items-center gap-3 px-4 py-3">
-            <NameText
-              text={displayName}
-              color={style.color}
-              tier={style.colorTier}
-              className="truncate text-sm font-bold text-white"
-            />
-          </HeaderBanner>
-        ) : (
-          <div className="relative mx-auto h-40 max-w-xs overflow-hidden rounded-xl">
-            <CourtLines court={courtOf(id)!} fit="height" tier={tier ?? 1} />
-          </div>
-        )}
+        <div className="relative mx-auto h-40 max-w-xs overflow-hidden rounded-xl">
+          <CourtLines court={courtOf(id)!} fit="height" tier={tier ?? 1} />
+        </div>
       </div>
 
       {parts.map((part, i) => (
@@ -141,7 +125,7 @@ export default function MixBuilder({
                   role="radio"
                   aria-checked={on}
                   aria-label={`${cap(c)}${open ? "" : " (locked)"}`}
-                  title={open ? cap(c) : `${cap(c)}: buy the ${cap(c)} ${slot === "header" ? "banner" : "court"} first`}
+                  title={open ? cap(c) : `${cap(c)}: buy the ${cap(c)} court first`}
                   className={`relative h-7 w-7 rounded-full border-2 ${on ? "border-brand-500" : "border-neutral-700"}`}
                   style={{ background: MIX_SHADES[c][1] }}
                   onClick={() => paint(i, c)}
@@ -161,7 +145,7 @@ export default function MixBuilder({
       <div className="mt-3 flex items-center justify-between gap-2">
         <span className="text-2xs text-neutral-500">
           {missing.length > 0
-            ? `Unlock ${missing.map(cap).join(", ")} first: buy ${missing.length === 1 ? "its" : "their"} solid ${slot === "header" ? "banner" : "court"}.`
+            ? `Unlock ${missing.map(cap).join(", ")} first: buy ${missing.length === 1 ? "its" : "their"} solid court.`
             : ownsStyle
               ? `${MIX_STYLE_LABELS[slot][picked]} is yours.`
               : `${MIX_STYLE_LABELS[slot][picked]} unlocks every build in it.`}

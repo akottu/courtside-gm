@@ -3949,9 +3949,8 @@ for (const [id, name, description, test] of PREMIUM_GOALS)
   if (!A.some((a) => a.id === id)) add("Milestones", id, name, description, test);
 
 /**
- * Each Premium item and the achievement that unlocks it. A Premium set (premiumCosmetics PREMIUM_SETS) is one
- * achievement for its banner and court; each story court and scene banner has its own. Name colors and rings are
- * just bought, Premium ones included.
+ * Each Premium court and the achievement that unlocks it: a Premium set's (premiumCosmetics PREMIUM_SETS) and each
+ * story court's. Name colors, rings and banners are just bought, Premium ones included.
  * Easiest first within a slot: the harder the achievement, the flashier the item.
  */
 export const PREMIUM_UNLOCKS: [achievement: string, reward: Reward, label: string][] = [
@@ -3968,18 +3967,8 @@ export const PREMIUM_UNLOCKS: [achievement: string, reward: Reward, label: strin
   ["won-750", { kind: "court", id: "finals" }, "The Finals court"],
   ["blacktop-250", { kind: "court", id: "blacktop" }, "Blacktop court"],
   ["ch-weeks-40", { kind: "court", id: "marble" }, "Marble court"],
-  // Scene banners
-  ["sweeps-40", { kind: "header", id: "band-lava" }, "Lava Drift banner"],
-  ["giant-killer-40", { kind: "header", id: "band-dusk" }, "City Lights banner"],
-  ["theme-wins-250", { kind: "header", id: "band-lagoon" }, "Deep Sea banner"],
-  ["full-gm-100", { kind: "header", id: "band-meadow" }, "Wildflower banner"],
-  ["played-1000", { kind: "header", id: "sunset" }, "Sunset Strip banner"],
-  ["h2h-win-75", { kind: "header", id: "arena" }, "Arena Lights banner"],
-  ["group-win-15-total", { kind: "header", id: "spotlight" }, "Spotlight banner"],
-  ["ch-weeks-26", { kind: "header", id: "aurora" }, "Polar Lights banner"],
   // The sets
   ...PREMIUM_SETS.flatMap((set): [string, Reward, string][] => [
-    [set.achievement, { kind: "header", id: setItem(set) }, `${set.label} banner`],
     [set.achievement, { kind: "court", id: setItem(set) }, `${set.label} court`],
   ]),
 ];
@@ -4039,7 +4028,7 @@ for (const [id, reward, label] of PREMIUM_UNLOCKS) {
   a.reward ??= reward;
   unlockLabels.set(id, [...(unlockLabels.get(id) ?? []), label.startsWith("The ") ? label : `the ${label}`]);
 }
-// One line for everything an achievement unlocks: "Unlocks the Dynasty banner and the Dynasty court."
+// One line for everything an achievement unlocks: "Unlocks the Dynasty court."
 for (const [id, labels] of Array.from(unlockLabels)) {
   const a = A.find((x) => x.id === id)!;
   const list = labels.length > 1 ? `${labels.slice(0, -1).join(", ")} and ${labels.at(-1)}` : labels[0];
