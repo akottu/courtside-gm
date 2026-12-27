@@ -71,10 +71,10 @@ export const LEGEND_KITS: Record<string, EraKits> = {
     alt: k(W, G, P, "LAKERS", P, G, P, G), // designed
     city: k(K, G, P, "SHOWTIME", G, P, G, P, "panels", P), // designed
   },
-  // From 1999-2000: white numbers on gold, side stripes; the white "Sunday" alternate from 2002-03; "Hollywood
+  // From 1999-2000: purple numbers outlined white on gold, side stripes; the white "Sunday" alternate from 2002-03; "Hollywood
   // Nights" black (2013-17) as the City jersey.
   "Lakers|Kobe era": {
-    home: k(G, P, W, "LAKERS", P, W, W, P, "panels", P),
+    home: k(G, P, W, "LAKERS", P, W, P, W, "panels", P),
     away: k(P, G, W, "LAKERS", G, W, G, W, "panels", G),
     alt: k(W, G, P, "LAKERS", G, P, G, P),
     city: k(K, G, P, "LAKERS", G, P, P, G),

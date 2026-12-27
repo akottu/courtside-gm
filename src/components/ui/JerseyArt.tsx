@@ -145,7 +145,7 @@ export default function JerseyArt({
   const wordSize = word && word.length > 8 ? 7 : 9;
   const fit =
     word && word.length > 7 ? { textLength: Math.min(44, word.length * 6.2), lengthAdjust: "spacingAndGlyphs" } : {};
-  const numY = disc ? (word ? 56 : 50) : word ? 68 : 61;
+  const numY = disc ? (word ? 57.5 : 51.5) : word ? 68 : 61;
   const numSize = disc
     ? word
       ? n.length > 1
