@@ -18,6 +18,7 @@ import {
   jerseyGroup,
   lockerItems,
   SLOT_CATEGORIES,
+  slotTierPatch,
   tierOnePrice,
   wornItems,
   type JerseyGroup,
@@ -26,7 +27,7 @@ import {
 } from "@/domain/progression/lockerSlots";
 import { isKitKey, KITS, pinnyAvatar } from "@/domain/progression/practiceKits";
 import PracticePinny from "@/components/ui/PracticePinny";
-import type { Slot } from "@/domain/progression/cosmeticTiers";
+import { SLOT_LABELS, TIER_NAMES, type Slot } from "@/domain/progression/cosmeticTiers";
 import { AVATAR_JERSEYS, jerseyAvatarPlayer, jerseyAvatarValue, jerseyKey } from "@/domain/players/jerseyAvatar";
 import { COINS } from "@/domain/progression/coins";
 import { supabase } from "@/data/supabase";
@@ -36,7 +37,8 @@ import CourtShop from "./CourtShop";
 import HeaderShop from "./HeaderShop";
 import KitShop from "./KitShop";
 import { kitToWear } from "@/domain/progression/teamKits";
-import LockerSlots from "./LockerSlots";
+import LockerShowcase from "./LockerShowcase";
+import LockerUpgrades, { type TierPeek } from "./LockerUpgrades";
 import { bestTier } from "@/domain/progression/cosmeticTiers";
 import { kitSeason } from "@/domain/players/jerseyEras";
 import NameText from "@/components/ui/NameText";
@@ -79,6 +81,8 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
   // The locked tile tapped to show how to earn it (one at a time).
   const [revealed, setRevealed] = useState<string | null>(null);
   const reveal = (id: string) => setRevealed((r) => (r === id ? null : id));
+  // A tier being tried on in the showcase (LockerUpgrades), owned or not; nothing is saved.
+  const [peek, setPeek] = useState<TierPeek | null>(null);
 
   // Which achievement unlocks each reward — stores both name and description.
   const unlockerOf = useMemo(() => {
@@ -126,6 +130,7 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
     const worn = wornItems(style)[t];
     setCategory(worn ? itemCategory(t, worn.key) : "default");
   };
+  const shown: ProfileStyle = peek ? { ...style, ...slotTierPatch(peek.slot, peek.tier) } : style;
   const current = jerseyAvatarPlayer(style.avatar);
   const currentKey = jerseyKey(style.avatar);
   const groupJerseys = jerseys.filter(({ key }) => jerseyGroup(key) === category);
@@ -138,6 +143,7 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
     if (!supabase || buying) return;
     setBuying(true);
     setError(null);
+    setPeek(null);
     const res = await postAsUser("/api/purchase", { kind: "cosmetic", id: cosmeticId });
     if (!res.ok) {
       setError(res.error);
@@ -152,6 +158,7 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
   }
 
   async function wear(patch: Partial<ProfileStyle>) {
+    setPeek(null);
     setSaving(true);
     setError(await equip(patch));
     setSaving(false);
@@ -188,35 +195,37 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
 
   return (
     <section className="w-full rounded-2xl border border-neutral-800 bg-neutral-900/60 p-4">
-      <div className="flex items-center justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-3">
-          <Avatar name={displayName} url={buildStyle(style)} size={44} />
-          <div className="min-w-0">
-            <NameText
-              as="p"
-              text={displayName}
-              color={style.color}
-              tier={style.colorTier}
-              className="truncate text-sm font-bold"
-            />
-          </div>
-        </div>
-        {!alwaysOpen && (
+      {!alwaysOpen && (
+        <div className="mb-2 flex justify-end">
           <button
             onClick={() => setOpen(false)}
             className="text-xs font-semibold text-neutral-500 hover:text-neutral-300"
           >
             Done
           </button>
+        </div>
+      )}
+      <div className="relative">
+        <LockerShowcase displayName={displayName} style={shown} />
+        {peek && (
+          <button
+            type="button"
+            onClick={() => setPeek(null)}
+            className="absolute right-2 top-2 flex items-center gap-1 rounded-full bg-neutral-950/85 px-2.5 py-1 text-2xs font-bold text-brand-300 ring-1 ring-brand-500/60"
+          >
+            Trying on {SLOT_LABELS[peek.slot]} {TIER_NAMES[peek.tier]} <Icon name="close" />
+          </button>
         )}
       </div>
 
-      <LockerSlots
+      <LockerUpgrades
         displayName={displayName}
         style={style}
         owned={purchasedCosmetics}
         coins={coins}
         busy={saving || buying}
+        peek={peek}
+        onPeek={setPeek}
         onPick={(slot) => setTab(slot)}
         onBuy={(item, patch) => void buyAndWear(item, patch)}
         onWear={(patch) => void wear(patch)}
@@ -228,8 +237,8 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
             ["jersey", "Jersey"],
             ["color", "Name"],
             ["ring", "Ring"],
-            ["court", "Court"],
             ["header", "Banner"],
+            ["court", "Court"],
           ] as [Tab, string][]
         ).map(([t, label]) => (
           <button

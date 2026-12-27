@@ -82,14 +82,19 @@ export function BannerArt({
           <div className="banner-v banner-v-sweep absolute inset-y-0 left-0 w-1/3" style={{ backgroundImage: SWEEP }} />
         </>
       )}
-      {/* A team at V: its two jersey stripes move across the split (held still: at the seam, as at tier III). */}
+      {/* A team at V: its two jersey stripes move across the split (held still: at the seam, as at tier III). Each
+          stripe is a bar slanted like the split (skewed, not a gradient in the moving box), so it runs the banner's
+          whole height whatever the banner's shape. */}
       {art.motion === "stripes" && art.stripe && (
-        <div
-          className="banner-v banner-v-sweep banner-v-stripes absolute inset-y-0 left-0 w-1/3"
-          style={{
-            backgroundImage: `linear-gradient(115deg,transparent 0 38%,${art.stripe} 38% 46%,transparent 46% 51%,${art.stripe} 51% 59%,transparent 59%)`,
-          }}
-        />
+        <div className="banner-v banner-v-sweep banner-v-stripes absolute inset-y-0 left-0 w-1/3">
+          {["38%", "51%"].map((left) => (
+            <div
+              key={left}
+              className="absolute inset-y-0 w-[8%] -skew-x-[25deg]"
+              style={{ left, backgroundColor: art.stripe }}
+            />
+          ))}
+        </div>
       )}
       {art.dots && <Dots colors={art.dots} />}
       {/* Dark on the left, where the name sits, so it reads on a banner in its own colors. */}

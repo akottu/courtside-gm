@@ -80,8 +80,8 @@ test("each slot shows what's worn and at which tier", () => {
       ["jersey", "1", "Michael Jordan", 3],
       ["color", "ATL", NAME_COLORS.ATL.label, 1],
       ["ring", "dynasty", "Dynasty", 2],
-      ["court", "BOS", COURTS.BOS.label, 1],
       ["header", "aurora", BANNERS.aurora.label, 3],
+      ["court", "BOS", COURTS.BOS.label, 1],
     ],
   );
 });

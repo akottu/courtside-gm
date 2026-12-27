@@ -21,7 +21,7 @@ export const TIER_NAMES: Record<Tier, string> = { 1: "I", 2: "II", 3: "III", 4: 
 
 /** The five things a GM wears, in the order the locker shows them. */
 export type Slot = "jersey" | "color" | "ring" | "court" | "header";
-export const SLOTS: readonly Slot[] = ["jersey", "color", "ring", "court", "header"];
+export const SLOTS: readonly Slot[] = ["jersey", "color", "ring", "header", "court"];
 export const SLOT_LABELS: Record<Slot, string> = {
   jersey: "Jersey",
   color: "Name",
