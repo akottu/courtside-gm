@@ -527,6 +527,11 @@ body {
   animation: banner-v-sweep 3.5s ease-in-out infinite;
 }
 
+/* A team's two stripes cross slowly: once every fourteen seconds. */
+.banner-v-sweep.banner-v-stripes {
+  animation-duration: 14s;
+}
+
 @media (prefers-reduced-motion: reduce) {
   /* A court's story is all motion: without it, the court as it is. */
   .court-story {
