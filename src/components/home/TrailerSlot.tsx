@@ -13,7 +13,7 @@ import { useHomeNow } from "./HomeSeed";
  * and counts as a view there. The player loads lazily, as it scrolls near. Before the first trailer, it says they're
  * coming.
  */
-export default function TrailerSlot() {
+export default function TrailerSlot({ className = "" }: { className?: string }) {
   const homeNow = useHomeNow();
   // The page may be cached from earlier: the browser's clock picks the trailer once it's here.
   const [now, setNow] = useState(homeNow);
@@ -22,7 +22,7 @@ export default function TrailerSlot() {
   const short = trailer ? shortLink(trailer, now) : null;
 
   return (
-    <section aria-labelledby="trailer-h" className={`${card} flex min-w-0 flex-col gap-2.5 px-4 py-3`}>
+    <section aria-labelledby="trailer-h" className={`${card} flex min-w-0 flex-col gap-2.5 px-4 py-3 ${className}`}>
       <h2
         id="trailer-h"
         className="flex items-baseline justify-between gap-2 text-3xs font-bold uppercase tracking-[0.16em] text-neutral-500"
