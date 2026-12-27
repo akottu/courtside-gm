@@ -25,9 +25,11 @@ export default function TeamOfTheWeek({ className = "" }: { className?: string }
         )}
       </h2>
       {!team ? (
-        <p className="text-sm text-neutral-400">No teams built last week. Build one this week and it could be here.</p>
+        <p className="my-auto text-sm text-neutral-400">
+          No teams built last week. Build one this week and it could be here.
+        </p>
       ) : (
-        <Link href={`/game/${team.gameId}`} className="group flex min-w-0 flex-col gap-2 rounded-lg transition">
+        <Link href={`/game/${team.gameId}`} className="group my-auto flex min-w-0 flex-col gap-2 rounded-lg transition">
           <span className="flex min-w-0 items-center gap-3">
             <Avatar name={team.name} url={team.avatarUrl} size={32} />
             <span className="min-w-0 flex-1">

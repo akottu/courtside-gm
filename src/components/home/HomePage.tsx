@@ -32,9 +32,9 @@ const STEPS = [
 ];
 
 /**
- * Home: one Play button that repeats your last game, then the featured GM,
- * last week's featured games and team of the week beside the newest trailer,
- * then today's challenges and missions. Anything waiting on you sits on top.
+ * Home: one Play button that repeats your last game, then last week's
+ * featured games and team of the week beside the newest trailer and the
+ * featured GM, then today's challenges and missions. Anything waiting on you sits on top.
  */
 export default function HomePage({
   seed = null,
@@ -96,15 +96,17 @@ export default function HomePage({
 
           <PlayCard />
 
-          {/* The featured GM, last week's featured games and team of the week beside the newest trailer. */}
+          {/* Last week's featured games and team of the week beside the newest trailer and the featured GM. Each
+              column's last card stretches, so both end on one line. */}
           <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
             <div className="flex min-w-0 flex-col gap-3">
-              <GmOfTheDay />
               <FeaturedGame />
-              <TeamOfTheWeek />
+              <TeamOfTheWeek className="md:flex-1" />
             </div>
-            {/* Its own height: the column beside it runs longer. */}
-            <TrailerSlot className="md:self-start" />
+            <div className="flex min-w-0 flex-col gap-3">
+              <TrailerSlot />
+              <GmOfTheDay className="md:flex-1" />
+            </div>
           </div>
 
           <section aria-labelledby="today-h" className="flex flex-col gap-3">

@@ -19,7 +19,7 @@ type Gm = FeaturedGm;
  * Draft is called out. The same for everyone all day, and it pays
  * COINS.FEATURED_GM (src/server/leaderboardPayouts payFeaturedGm).
  */
-export default function GmOfTheDay() {
+export default function GmOfTheDay({ className = "" }: { className?: string }) {
   const seed = useHomeSeed();
   const day = easternDay(useHomeNow());
   // The page arrives with it (or last visit's shows) while a fresh one loads.
@@ -42,11 +42,11 @@ export default function GmOfTheDay() {
     };
   }, [setGm]);
 
-  if (gm === undefined) return <div className={`${card} min-h-[76px] animate-pulse`} />;
+  if (gm === undefined) return <div className={`${card} min-h-[76px] animate-pulse ${className}`} />;
 
   // One slim row: who, their record yesterday, and the way to their profile.
   return (
-    <section aria-labelledby="gotd-h" className={`${card} flex min-w-0 flex-col gap-1.5 px-4 py-3`}>
+    <section aria-labelledby="gotd-h" className={`${card} flex min-w-0 flex-col gap-1.5 px-4 py-3 ${className}`}>
       <h2
         id="gotd-h"
         className="flex items-baseline justify-between gap-2 text-3xs font-bold uppercase tracking-[0.16em] text-neutral-500"
@@ -57,11 +57,13 @@ export default function GmOfTheDay() {
         </span>
       </h2>
       {gm === null ? (
-        <p className="text-sm text-neutral-400">Nobody played yesterday. Win a few today and it could be you.</p>
+        <p className="my-auto text-sm text-neutral-400">
+          Nobody played yesterday. Win a few today and it could be you.
+        </p>
       ) : (
         <Link
           href={`/profile/${gm.userId}`}
-          className="group flex min-w-0 items-center gap-3 rounded-lg transition"
+          className="group my-auto flex min-w-0 items-center gap-3 rounded-lg transition"
           title={[
             `Best team ${gm.best.toFixed(1)}`,
             gm.wonDaily ? "won the Daily Draft" : "",
