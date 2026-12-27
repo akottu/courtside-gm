@@ -13,6 +13,7 @@ import PlayCard from "./PlayCard";
 import GmOfTheDay from "./GmOfTheDay";
 import FeaturedGame from "./FeaturedGame";
 import TrailerSlot from "./TrailerSlot";
+import TeamOfTheWeek from "./TeamOfTheWeek";
 import FranchiseCard from "./FranchiseCard";
 import TodaysPuzzles from "./TodaysPuzzles";
 import ModeOfTheWeekCard from "@/components/progression/ModeOfTheWeekCard";
@@ -31,9 +32,9 @@ const STEPS = [
 ];
 
 /**
- * Home: one Play button that repeats your last game, today's challenges and
- * missions, then the featured GM, featured game and newest trailer. Anything
- * waiting on you sits on top.
+ * Home: one Play button that repeats your last game, then the featured GM,
+ * last week's featured games and team of the week beside the newest trailer,
+ * then today's challenges and missions. Anything waiting on you sits on top.
  */
 export default function HomePage({
   seed = null,
@@ -95,6 +96,17 @@ export default function HomePage({
 
           <PlayCard />
 
+          {/* The featured GM, last week's featured games and team of the week beside the newest trailer. */}
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+            <div className="flex min-w-0 flex-col gap-3">
+              <GmOfTheDay />
+              <FeaturedGame />
+              <TeamOfTheWeek />
+            </div>
+            {/* Its own height: the column beside it runs longer. */}
+            <TrailerSlot className="md:self-start" />
+          </div>
+
           <section aria-labelledby="today-h" className="flex flex-col gap-3">
             <h2 id="today-h" className="sr-only">
               Today
@@ -110,16 +122,6 @@ export default function HomePage({
             <TodaysPuzzles />
             <StreakAndMissions />
           </section>
-
-          {/* The featured GM and featured game beside the newest trailer. */}
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-            <div className="flex min-w-0 flex-col gap-3">
-              <GmOfTheDay />
-              {/* Stretches to the trailer's height beside it. */}
-              <FeaturedGame className="md:flex-1" />
-            </div>
-            <TrailerSlot />
-          </div>
 
           <footer className="flex flex-wrap items-center justify-between gap-3 text-[13px] text-neutral-400">
             <nav aria-label="About" className="flex flex-wrap items-center gap-x-4 gap-y-1 font-semibold">

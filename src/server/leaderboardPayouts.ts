@@ -18,6 +18,8 @@ import { dailyTheme } from "@/domain/progression/dailyThemes";
 import { fetchChallengeStandings } from "@/data/gameRecords";
 import { easternMidnight, loadDailyBoard, loadFeaturedGm } from "@/data/homeLoaders";
 import { isBot } from "@/domain/pvp/bots";
+import { loadFeaturedGames } from "@/data/featuredLoaders";
+import { featuredWeek } from "@/domain/progression/featuredGames";
 import { notify } from "./notify";
 
 const WEEKLY_PRIZES = CHALLENGE_PRIZES;
@@ -116,6 +118,36 @@ export async function payFeaturedGm(db: SupabaseClient, now = new Date()): Promi
       "/",
     );
   return [`featured gm ${ref}: ${gm.name} +${COINS.FEATURED_GM}`];
+}
+
+const FEATURED_LABEL = { closest: "closest series", upset: "biggest upset", strongest: "strongest teams" } as const;
+
+/**
+ * Last week's Featured Games (the home page's, by the same rule: src/data/featuredLoaders loadFeaturedGames): each
+ * real person who played one gets COINS.FEATURED_GAME for it, once (ref "<week's Monday>:<kind>").
+ */
+export async function payFeaturedGames(db: SupabaseClient, now = new Date()): Promise<string[]> {
+  const { ref } = featuredWeek(now);
+  // The closest series is always picked when there's any game: once it's paid, the week is done.
+  if (await paidAlready(db, "featured_game", `${ref}:closest`)) return [];
+  const { games } = await loadFeaturedGames(db, now);
+  const log: string[] = [];
+  for (const g of games) {
+    for (const userId of g.people) {
+      if (isBot(userId)) continue;
+      if (!(await pay(db, userId, "featured_game", `${ref}:${g.kind}`, COINS.FEATURED_GAME))) continue;
+      const won = g.winner.userId === userId;
+      notify(
+        userId,
+        "coins",
+        `Your game was featured: +${COINS.FEATURED_GAME} coins`,
+        `Last week's ${FEATURED_LABEL[g.kind]}: ${g.winner.name} ${won ? "(you) " : ""}beat ${g.loser.name}${won ? "" : " (you)"} ${g.seriesResult}.`,
+        `/game/${g.gameId}`,
+      );
+      log.push(`featured game ${ref} ${g.kind}: ${userId} +${COINS.FEATURED_GAME}`);
+    }
+  }
+  return log;
 }
 
 /** Last week's Weekly Challenge, once the week has closed. */
