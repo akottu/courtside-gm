@@ -20,6 +20,65 @@ export interface DevNote {
 
 export const DEV_NOTES: DevNote[] = [
   {
+    id: "2026-12-20",
+    range: "Dec 20 – 26, 2026",
+    headline: "Every mode gets a trailer, names, rings and banners are redone to match, and court cards show up in every game.",
+    added: [
+      [
+        "Mode trailers on the home page",
+        "The newest mode trailer now plays on the home page, where the daily poll used to be, with a link to its Short once that's out. A new one goes up each day, and they play on YouTube's own player.",
+      ],
+      [
+        "Court cards in every game",
+        "Online 1v1, group drafts, Tag Team and Playoff Run now show rosters like games against the CPU: one roster at a time with tabs, each starter a card standing at his spot on the court. Cards are bigger on wide screens.",
+      ],
+      [
+        "Star and Co-Stars on lineup cards",
+        "Lineup cards mark your Star and Co-Stars with a star on the top edge, and the bonus sits centered on the bottom edge as a whole number.",
+      ],
+    ],
+    changed: [
+      [
+        "Names, rings and banners redone",
+        "All three now come in the same 12 solids, 40 teams and 16 Premium gradients, and are simply bought a tier at a time. Each tier adds one piece to the look, and only tier V moves. A solid costs 1,000 to 3,000 a tier, a team's 2,500 to 7,500 and a Premium one 10,000 to 30,000.",
+      ],
+      [
+        "Retired looks paid back",
+        "Some old name colors, rings and banners are gone. If you owned one, you now wear the matching new look at the same tier where there is one, got back what you paid over its price, and have a notification saying what came back. Premium sets are their courts now.",
+      ],
+      [
+        "Tier V banners move for everyone",
+        "Tier V banners now move for everyone who hasn't turned effects off. Team banners at tier V keep tier IV's frame, and their two stripes cross every 14 seconds instead of every 3.5.",
+      ],
+      [
+        "Perfect Team on a bigger board",
+        "Perfect Team now deals 15 players, three at each position, instead of 10, starting with the Dec 26 daily puzzle. The board shows three columns on desktop, and Power Golf at par now just says Par.",
+      ],
+      [
+        "Rival Franchise teams spend their money",
+        "CPU teams in Franchise of the Month no longer sit on cash they can't use. They keep back only what they need for the Elite Campus and pay up for players and upgrades when they have money to spare.",
+      ],
+      [
+        "A tidier home page",
+        "The today cards pack two to a row with no gaps, every card's countdown sits on its title's line (the Daily Draft's included), and the online card is gone (the same list is under New game → Online). Franchise of the Month is now orange and Mode of the Week pink.",
+      ],
+      [
+        "Bigger rating on the bid card",
+        "The rating on the player up for bid is much bigger, so it's easy to read at a glance.",
+      ],
+    ],
+    fixed: [
+      [
+        "Overlapping court cards",
+        "On small courts, like the Franchise roster beside its bench, starters' cards could overlap. They now shrink together until none do, counting their corner chips and stars.",
+      ],
+      [
+        "Leftover Open rows in Perfect Team",
+        "Picking certain players could leave extra \"Open\" rows behind in Perfect Team's lineup. They're gone.",
+      ],
+    ],
+  },
+  {
     id: "2026-12-13",
     range: "Dec 13 – 19, 2026",
     headline: "Lineups stand on the court, achievements pay coins, and Franchise teams chase Triple Digits.",
