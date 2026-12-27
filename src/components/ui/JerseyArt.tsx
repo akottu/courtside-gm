@@ -7,13 +7,17 @@ const W = "#FFFFFF";
 const K = "#111111";
 const VARSITY = "var(--font-varsity), ui-sans-serif, system-ui, sans-serif";
 
+/** The outline layers' stroke widths: each shows half of (outline - fill) round the letters, a thin edge. */
+const WORD_OUTLINE = 1.6;
+const NUMBER_OUTLINE = 4;
+
 /** The arc the word sits on, over the number. */
 const ARC = "M27 47 Q50 33 73 47";
 
 /**
  * A locker jersey (src/domain/progression/jerseyKits) at one tier: its colors and pattern, the word arched over
  * the number (a team name, EAST or WEST, or the GM's own name on Premium) and the number, both in the varsity block
- * with a thick outline. A Premium jersey's gradient runs side to side through the whole jersey, every part showing
+ * with a thin outline. A Premium jersey's gradient runs side to side through the whole jersey, every part showing
  * the color where it sits. A word whose letters and outline both vanish into the jersey turns white or black, with
  * its own color as the outline. `disc`: the jersey stands in a spotlight on a dark floor (an avatar's picture).
  */
@@ -121,21 +125,21 @@ export default function JerseyArt({
       break;
   }
 
-  // Readable: the word's and number's letters or their outline must stand out on what's behind them (4.5:1); if
-  // neither does, the letters turn white or black and their own color becomes the outline.
+  // Readable: with a thin outline, the letters themselves must stand out on what's behind them (the word 4.5:1, the
+  // number alike: 4.5:1); if they don't, they turn white or black and their own color becomes the outline. Letters
+  // whose outline is about their own color run together into a blob: they get a white or black outline.
   const bodyColor = kit.body === GRADIENT ? (kit.gradient?.[0] ?? K) : kit.body;
   const bandColor = kit.accent ?? kit.inner ?? kit.trim;
   const behindNumber = kit.pattern === "band" && bandColor !== GRADIENT ? bandColor : bodyColor;
-  // Letters whose outline is about their own color run together into a blob: they get a white or black outline.
   const apart = (fill: string, outline: string): [string, string] =>
     contrast(fill, outline) >= 1.6 ? [fill, outline] : [fill, contrast(W, fill) >= contrast(K, fill) ? W : K];
-  const readable = (fill: string, outline: string, behind: string): [string, string] => {
+  const readable = (fill: string, outline: string, behind: string, needed: number): [string, string] => {
     if (fill === GRADIENT || outline === GRADIENT) return [fill, outline];
-    if (contrast(fill, behind) >= 4.5 || contrast(outline, behind) >= 4.5) return apart(fill, outline);
+    if (contrast(fill, behind) >= needed) return apart(fill, outline);
     return [contrast(W, behind) >= contrast(K, behind) ? W : K, fill];
   };
-  const [wordFill, wordOutline] = readable(kit.wordColor, kit.wordOutline, bodyColor);
-  const [numFill, numOutline] = readable(kit.num, kit.numOutline, behindNumber);
+  const [wordFill, wordOutline] = readable(kit.wordColor, kit.wordOutline, bodyColor, 4.5);
+  const [numFill, numOutline] = readable(kit.num, kit.numOutline, behindNumber, 4.5);
   const wordSize = word && word.length > 8 ? 7 : 9;
   const fit =
     word && word.length > 7 ? { textLength: Math.min(44, word.length * 6.2), lengthAdjust: "spacingAndGlyphs" } : {};
@@ -145,7 +149,8 @@ export default function JerseyArt({
   const svg = (
     <svg
       viewBox="8 4 84 94"
-      className={disc ? "absolute left-1/2 top-[53%] h-[96%] w-[96%] -translate-x-1/2 -translate-y-1/2" : className}
+      // In the disc: the top three quarters of the jersey, its hem below the ring.
+      className={disc ? "absolute left-1/2 top-[5%] h-[106%] w-full -translate-x-1/2" : className}
       role="img"
       aria-label={label}
       overflow="visible"
@@ -177,7 +182,7 @@ export default function JerseyArt({
       )}
       {word && (
         <g style={{ fontFamily: VARSITY }} fontSize={wordSize} letterSpacing=".05em" textAnchor="middle">
-          <text fill={paint(wordOutline)} stroke={paint(wordOutline)} strokeWidth="3.2" strokeLinejoin="round">
+          <text fill={paint(wordOutline)} stroke={paint(wordOutline)} strokeWidth={WORD_OUTLINE} strokeLinejoin="round">
             <textPath href={`#${id}a`} startOffset="50%" {...fit}>
               {word}
             </textPath>
@@ -196,7 +201,7 @@ export default function JerseyArt({
             y={numY}
             fill={paint(numOutline)}
             stroke={paint(numOutline)}
-            strokeWidth="7"
+            strokeWidth={NUMBER_OUTLINE}
             strokeLinejoin="round"
           >
             {n}
@@ -213,12 +218,19 @@ export default function JerseyArt({
     <span
       className={`relative block overflow-hidden rounded-full ${className}`}
       style={{
+        // A spotlight from above: a cone of warm light on a dark floor.
         background:
-          "radial-gradient(ellipse 55% 75% at 50% -5%, rgba(255,244,214,.55), rgba(255,244,214,.1) 55%, transparent 75%), radial-gradient(circle at 50% 110%, #262626, #0b0b0b 70%)",
+          "radial-gradient(ellipse 62% 70% at 50% -8%, rgba(255,242,210,.85), rgba(255,236,190,.32) 45%, rgba(255,236,190,.06) 70%, transparent 80%), radial-gradient(circle at 50% 100%, #2b2b2b, #080808 72%)",
         boxShadow: "inset 0 0 0 1px #0a0a0a",
       }}
     >
       {svg}
+      {/* The light falling on the jersey's shoulders, fading down it. */}
+      <span
+        aria-hidden
+        className="pointer-events-none absolute inset-0"
+        style={{ background: "radial-gradient(ellipse 70% 55% at 50% 0%, rgba(255,246,220,.22), transparent 75%)" }}
+      />
     </span>
   );
 }
