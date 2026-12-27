@@ -8,6 +8,7 @@ import { COSMETIC_TEAMS } from "./franchises";
 import { PREMIUM_NAMES, SOLID_NAMES } from "./nameColors";
 import { allStarKit, conferenceOf, WORLD_2026_PLAYERS } from "./allStarJerseys";
 import { LEGEND_CITY, LEGEND_KITS } from "./legendKits";
+import { courtLook } from "./courtStyles";
 
 /**
  * The locker's jerseys and how each looks at each tier (drawn by components/ui/JerseyArt).
@@ -96,7 +97,7 @@ export const JERSEY_TIER_NAMES: Record<JerseyKind, Record<Tier, string>> = {
     4: "gradient sash",
     5: "blackout",
   },
-  teams: { 1: "home", 2: "road", 3: "alternate", 4: "City", 5: "All-Star" },
+  teams: { 1: "home", 2: "road", 3: "alternate", 4: "City", 5: "Cup" },
   legend: { 1: "home", 2: "road", 3: "alternate", 4: "City", 5: "All-Star" },
 };
 
@@ -228,6 +229,29 @@ function teamTier(
   return fix?.[which] ?? fromKitLook(era.kits[which], team);
 }
 
+/**
+ * A team's NBA Cup jersey, matched to its Cup court (courtStyles, tier IV): at the 2025 Cup the home team wore the
+ * jersey in its court's apron color. The apron's color for the body, its wordmark and ink for the word and number, the
+ * painted floor's color down the sides.
+ */
+function cupKit(teamId: string, team: string): JerseyKit {
+  const cup = courtLook(teamId, 4);
+  if (!cup) return teamTier(team, undefined, 3);
+  const floor = cup.floorColor ?? cup.key;
+  return {
+    body: cup.apron.color,
+    trim: cup.apron.ink,
+    inner: floor,
+    pattern: "panels",
+    accent: floor,
+    word: cup.apron.text || teamWord(team),
+    wordColor: cup.apron.ink,
+    wordOutline: floor,
+    num: cup.apron.ink,
+    numOutline: floor,
+  };
+}
+
 /** A legend jersey's look at a tier, with his number. */
 function legendKit(v: JerseyVariant, tier: Tier): JerseyKit {
   return teamTier(v.team, v.season, tier, {
@@ -243,8 +267,8 @@ export function jerseyKit(key: string, tier: Tier): JerseyKit | null {
   const premium = PREMIUM.get(key);
   if (premium) return premiumKit(premium.colors, tier);
   const team = TEAM.get(key);
-  // A team's jersey today; its All-Star jersey is the last game's with East and West (2024).
-  if (team) return teamTier(team.team, undefined, tier, { allStarSeason: 2024 });
+  // A team's jersey today; its tier V is its NBA Cup jersey.
+  if (team) return tier === 5 ? cupKit(team.id, team.team) : teamTier(team.team, undefined, tier);
   const legend = LEGEND_KEYS.get(key);
   return legend ? legendKit(legend, tier) : null;
 }

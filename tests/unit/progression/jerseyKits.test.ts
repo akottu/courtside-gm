@@ -1,5 +1,6 @@
 // The locker's jersey looks (src/domain/progression/jerseyKits.ts, allStarJerseys.ts): which kind a key is, each
-// kind's five tiers, the GM's number, and the conference and All-Star jersey a team's season wears.
+// kind's five tiers (a team's V its NBA Cup jersey, a legend's his season's All-Star jersey), the GM's number, and
+// the conference and All-Star jersey a team's season wears.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
@@ -9,6 +10,7 @@ import {
   designedJerseyLabel,
   GRADIENT,
   isJerseyNumber,
+  JERSEY_TIER_NAMES,
   jerseyKind,
   jerseyKit,
   NAME_MARK,
@@ -16,6 +18,7 @@ import {
   TEAM_JERSEY_IDS,
 } from "@/domain/progression/jerseyKits";
 import { allStarKit, conferenceOf } from "@/domain/progression/allStarJerseys";
+import { courtLook } from "@/domain/progression/courtStyles";
 
 const TIERS = [1, 2, 3, 4, 5] as const;
 
@@ -59,11 +62,13 @@ test("a Premium jersey arches the GM's name on every tier, one gradient through 
   );
 });
 
-test("a Teams jersey arches the team's name; its tier V is the last East-West All-Star jersey", () => {
-  const lakers = jerseyKit("t-LAL", 1)!;
-  assert.equal(lakers.word, "LAKERS");
-  assert.deepEqual(jerseyKit("t-LAL", 5), allStarKit(2024, "west"));
-  assert.deepEqual(jerseyKit("t-BOS", 5), allStarKit(2024, "east"));
+test("a Teams jersey arches the team's name; its tier V is its NBA Cup jersey, in its Cup court's colors", () => {
+  assert.equal(jerseyKit("t-LAL", 1)!.word, "LAKERS");
+  const cup = jerseyKit("t-LAL", 5)!;
+  const court = courtLook("LAL", 4)!;
+  assert.deepEqual([cup.body, cup.word, cup.num], [court.apron.color, court.apron.text, court.apron.ink]);
+  assert.equal(JERSEY_TIER_NAMES.teams[5], "Cup");
+  assert.notDeepEqual(jerseyKit("t-LAL", 5), allStarKit(2024, "west"), "not an All-Star jersey");
 });
 
 test("a legend's tier V is his season's All-Star jersey for his conference", () => {

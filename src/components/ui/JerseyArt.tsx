@@ -13,6 +13,8 @@ const NUMBER_OUTLINE = 4;
 
 /** The arc the word sits on, over the number. */
 const ARC = "M27 47 Q50 33 73 47";
+/** In the ring, only the jersey's top two thirds show, so the word and number sit higher. */
+const DISC_ARC = "M29 40 Q50 29 71 40";
 
 /**
  * A locker jersey (src/domain/progression/jerseyKits) at one tier: its colors and pattern, the word arched over
@@ -143,14 +145,28 @@ export default function JerseyArt({
   const wordSize = word && word.length > 8 ? 7 : 9;
   const fit =
     word && word.length > 7 ? { textLength: Math.min(44, word.length * 6.2), lengthAdjust: "spacingAndGlyphs" } : {};
-  const numY = word ? 68 : 61;
-  const numSize = word ? (n.length > 1 ? 25 : 30) : n.length > 1 ? 31 : 37;
+  const numY = disc ? (word ? 56 : 50) : word ? 68 : 61;
+  const numSize = disc
+    ? word
+      ? n.length > 1
+        ? 22
+        : 26
+      : n.length > 1
+        ? 27
+        : 32
+    : word
+      ? n.length > 1
+        ? 25
+        : 30
+      : n.length > 1
+        ? 31
+        : 37;
 
   const svg = (
     <svg
       viewBox="8 4 84 94"
-      // In the disc: the top three quarters of the jersey, its hem below the ring.
-      className={disc ? "absolute left-1/2 top-[5%] h-[106%] w-full -translate-x-1/2" : className}
+      // In the disc: the top two thirds of the jersey, the rest below the ring.
+      className={disc ? "absolute left-1/2 top-[4%] h-[140%] w-[125%] -translate-x-1/2" : className}
       role="img"
       aria-label={label}
       overflow="visible"
@@ -166,7 +182,7 @@ export default function JerseyArt({
             ))}
           </linearGradient>
         )}
-        {word && <path id={`${id}a`} d={ARC} />}
+        {word && <path id={`${id}a`} d={disc ? DISC_ARC : ARC} />}
       </defs>
       <path d={JERSEY_PATH} fill={paint(kit.body)} />
       <g clipPath={`url(#${id}c)`}>{art}</g>
