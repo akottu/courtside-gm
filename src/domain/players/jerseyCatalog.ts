@@ -16,10 +16,19 @@ export const JERSEY_MIN_RATING = 90;
  * whose best version is rated 89, added so the 90+ jerseys (221 in Dec 2026)
  * fill whole rows at 4 and 8 across. Earned the same way (win a series with him).
  */
+/** The movie teams' players (the Monstars, the Goon Squad) have ids from FICTIONAL_ID up: no Legends jerseys. */
+export const FICTIONAL_ID = 90000;
+const isFictional = (playerId: number) => playerId >= FICTIONAL_ID;
+/** The movie teams' players who had Legends jerseys before they were retired (Pound, Chronos): they keep their
+ *  Legends achievements. */
+export const MOVIE_LEGENDS: readonly number[] = [90001, 90020];
+
 export const JERSEY_EXTRAS: readonly { playerId: number; team: string; number: number }[] = [
   { playerId: 34, team: "Mavericks", number: 13 }, // Steve Nash, 2002
   { playerId: 35, team: "Celtics", number: 20 }, // Ray Allen, 2011
   { playerId: 93, team: "Jazz", number: 7 }, // Pete Maravich, New Orleans 1977
+  { playerId: 183, team: "Pistons", number: 10 }, // Dennis Rodman, 1989
+  { playerId: 61, team: "Raptors", number: 4 }, // Chris Bosh, 2008
 ];
 const isExtra = (playerId: number, team: string, number: number) =>
   JERSEY_EXTRAS.some((x) => x.playerId === playerId && isTeam(x.team, team) && x.number === number);
@@ -56,7 +65,8 @@ const slug = (team: string) =>
 
 /**
  * Every jersey from these pool entries: one per player, team and number with a
- * version at JERSEY_MIN_RATING or more, plus JERSEY_EXTRAS. Best players first
+ * version at JERSEY_MIN_RATING or more, plus JERSEY_EXTRAS. The movie teams' players (the Monstars, the Goon Squad)
+ * aren't Legends. Best players first
  * (their best version), each player's main jersey first, then his others in
  * the order of his teams.
  */
@@ -67,7 +77,7 @@ export function jerseyCatalog(entries: readonly PoolEntry[], players: readonly P
   for (const e of entries) {
     const p = byId.get(e.playerId);
     const team = firstTeam(e.team);
-    if (!p || (e.rating < JERSEY_MIN_RATING && !isExtra(p.id, team, e.number))) continue;
+    if (!p || isFictional(p.id) || (e.rating < JERSEY_MIN_RATING && !isExtra(p.id, team, e.number))) continue;
     best.set(p.id, Math.max(best.get(p.id) ?? 0, e.rating));
     const number = e.doubleZero ? "00" : String(e.number);
     const main = isTeam(p.teams[0] ?? "", team) && p.number === e.number && !!p.doubleZero === !!e.doubleZero;
@@ -107,7 +117,8 @@ export function jerseyCatalog(entries: readonly PoolEntry[], players: readonly P
 /**
  * The players with a 90+ version who are only in the pools, not in
  * players.json (Joakim Noah, Brandon Roy, Chronos…): each as his best version,
- * so the locker can show his jerseys and the Legends achievement can name him.
+ * so the locker can show his jerseys and the Legends achievement can name him
+ * (a movie team's player has the achievement but no jerseys).
  * Built into jerseyIndex.generated.ts beside the jerseys.
  */
 export function jerseyPlayers(entries: readonly PoolEntry[], players: readonly Player[]): Player[] {

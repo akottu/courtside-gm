@@ -1,0 +1,142 @@
+// The locker's jersey looks (src/domain/progression/jerseyKits.ts, allStarJerseys.ts): which kind a key is, each
+// kind's five tiers, the GM's number, and the conference and All-Star jersey a team's season wears.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import {
+  avatarJerseyKey,
+  COLOR_JERSEY_IDS,
+  designedJerseyAvatar,
+  designedJerseyLabel,
+  GRADIENT,
+  isJerseyNumber,
+  jerseyKind,
+  jerseyKit,
+  NAME_MARK,
+  PREMIUM_JERSEY_IDS,
+  TEAM_JERSEY_IDS,
+} from "@/domain/progression/jerseyKits";
+import { allStarKit, conferenceOf } from "@/domain/progression/allStarJerseys";
+
+const TIERS = [1, 2, 3, 4, 5] as const;
+
+// ── Happy ────────────────────────────────────────────────────────────
+
+test("each key is its kind: twelve Colors, sixteen Premium, a Teams jersey per locker team, and the legends", () => {
+  assert.deepEqual([COLOR_JERSEY_IDS.length, PREMIUM_JERSEY_IDS.length, TEAM_JERSEY_IDS.length], [12, 16, 32]);
+  assert.deepEqual(["c-SKY", "p-inferno", "t-LAL", "1", "12-lakers-8"].map(jerseyKind), [
+    "colors",
+    "premium",
+    "teams",
+    "legend",
+    "legend",
+  ]);
+});
+
+test("a Colors jersey's tiers are five separate looks, with the number and no name", () => {
+  const kits = TIERS.map((t) => jerseyKit("c-SKY", t)!);
+  assert.deepEqual(
+    kits.map((k) => k.pattern),
+    ["panels", "halftone", "band", "sash", "pins"],
+  );
+  for (const k of kits) assert.equal(k.word, undefined);
+});
+
+test("a pale Colors jersey gets a dark number, so it reads", () => {
+  for (const pale of ["c-LEMON", "c-SNOW"]) assert.notEqual(jerseyKit(pale, 1)!.num.toUpperCase(), "#FFFFFF", pale);
+  assert.equal(jerseyKit("c-HOTRED", 1)!.num.toUpperCase(), "#FFFFFF", "a strong color keeps a white number");
+});
+
+test("a Premium jersey arches the GM's name on every tier, one gradient through it, and V is blackout", () => {
+  const kits = TIERS.map((t) => jerseyKit("p-inferno", t)!);
+  for (const k of kits) {
+    assert.equal(k.word, NAME_MARK);
+    assert.equal(k.trim, GRADIENT);
+    assert.ok((k.gradient?.length ?? 0) >= 2);
+  }
+  assert.deepEqual(
+    kits.map((k) => k.num),
+    ["#FFFFFF", "#FFFFFF", "#FFFFFF", "#FFFFFF", GRADIENT],
+  );
+});
+
+test("a Teams jersey arches the team's name; its tier V is the last East-West All-Star jersey", () => {
+  const lakers = jerseyKit("t-LAL", 1)!;
+  assert.equal(lakers.word, "LAKERS");
+  assert.deepEqual(jerseyKit("t-LAL", 5), allStarKit(2024, "west"));
+  assert.deepEqual(jerseyKit("t-BOS", 5), allStarKit(2024, "east"));
+});
+
+test("a legend's tier V is his season's All-Star jersey for his conference", () => {
+  // Jordan's Bulls #23, best in 1996: the East.
+  assert.deepEqual(jerseyKit("1", 5), allStarKit(1996, "east"));
+});
+
+test("a designed jersey's picture value reads back as its key", () => {
+  for (const key of ["c-SKY", "p-inferno", "t-LAL"]) assert.equal(avatarJerseyKey(designedJerseyAvatar(key)), key);
+  assert.equal(avatarJerseyKey("jersey:12:Lakers:8"), "12-lakers-8");
+});
+
+test("teams play in their conference, and the ones that switched by the season", () => {
+  assert.deepEqual(
+    [
+      conferenceOf("Lakers", 2010),
+      conferenceOf("Celtics", 2010),
+      conferenceOf("Bulls", 1975),
+      conferenceOf("Bulls", 1990),
+      conferenceOf("Spurs", 1978),
+      conferenceOf("Spurs", 1999),
+      conferenceOf("Hornets", 2008),
+      conferenceOf("Hornets", 2016),
+    ],
+    ["west", "east", "west", "east", "east", "west", "west", "east"],
+  );
+});
+
+test("the East and West wear different All-Star jerseys, and 2026's World team its own", () => {
+  assert.notDeepEqual(allStarKit(2004, "east"), allStarKit(2004, "west"));
+  assert.notDeepEqual(allStarKit(2026, "west", true), allStarKit(2026, "west"));
+});
+
+test("a designed jersey is named for its color, gradient or team", () => {
+  assert.deepEqual(["c-SKY", "p-inferno", "t-LAL"].map(designedJerseyLabel), ["Sky Hook", "Inferno", "Lakers"]);
+});
+
+// ── Sad ──────────────────────────────────────────────────────────────
+
+test("a season with no game of its own wears the latest earlier year's (1999's lockout: 1998's)", () => {
+  assert.deepEqual(allStarKit(1999, "east"), allStarKit(1998, "east"));
+  assert.deepEqual(allStarKit(1940, "west"), allStarKit(1951, "west"), "before the first game: the first");
+});
+
+test("a World jersey only counts from 2026; a team with no season plays in today's conference", () => {
+  assert.deepEqual(allStarKit(2020, "east", true), allStarKit(2020, "east"));
+  assert.equal(conferenceOf("Bulls", undefined), "east");
+});
+
+// ── Invalid ──────────────────────────────────────────────────────────
+
+test("a key that isn't a locker jersey has no kind and no look", () => {
+  for (const key of ["c-NOPE", "p-nope", "t-XXX", "zz", "", "90001"]) {
+    assert.equal(jerseyKind(key), null, key);
+    assert.equal(jerseyKit(key, 1), null, key);
+  }
+  assert.equal(jerseyKind(null), null);
+  assert.equal(avatarJerseyKey("jersey:c-NOPE"), null);
+  assert.equal(designedJerseyLabel("c-NOPE"), undefined);
+  assert.equal(designedJerseyLabel("1"), undefined, "a legend is named for its player, not here");
+  assert.equal(avatarJerseyKey("https://example.com/me.png"), null);
+});
+
+test("a GM's number is 0 to 99 or 00, nothing else", () => {
+  assert.deepEqual(["0", "7", "23", "99", "00"].map(isJerseyNumber), [true, true, true, true, true]);
+  assert.deepEqual(["", "07", "100", "-1", "1.5", "ab", 7, null].map(isJerseyNumber), [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+  ]);
+});

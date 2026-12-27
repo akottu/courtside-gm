@@ -24,6 +24,14 @@ const geistSans = localFont({
   weight: "100 900",
   preload: false,
 });
+// Graduate: the varsity block on every locker jersey's name and number (components/ui/JerseyArt), so it isn't
+// preloaded (SIL Open Font License, app/fonts/Graduate-OFL.txt).
+const varsityFont = localFont({
+  src: "./fonts/Graduate-Regular.woff2",
+  variable: "--font-varsity",
+  weight: "400",
+  preload: false,
+});
 // The recap's headline face: Barlow Condensed, a broadcast-style condensed
 // sans with full accented Latin (SIL Open Font License, app/fonts/BarlowCondensed-OFL.txt).
 const recapFont = localFont({
@@ -141,7 +149,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body
         suppressHydrationWarning
-        className={`${geistSans.variable} ${recapFont.variable} antialiased bg-background text-white`}
+        className={`${geistSans.variable} ${recapFont.variable} ${varsityFont.variable} antialiased bg-background text-white`}
       >
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         {/* The effects setting on <html data-fx> before anything paints (src/domain/progression/effects). */}

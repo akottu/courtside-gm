@@ -5,7 +5,7 @@
  */
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { isTeam, JERSEY_MIN_RATING, jerseyCatalog, jerseyPlayers } from "@/domain/players/jerseyCatalog";
+import { FICTIONAL_ID, isTeam, JERSEY_MIN_RATING, jerseyCatalog, jerseyPlayers } from "@/domain/players/jerseyCatalog";
 import type { Player, PoolEntry } from "@/domain/types";
 
 const player = (id: number, name: string, number: number, teams: string[]) =>
@@ -92,6 +92,17 @@ test("a team or number only worn in versions under the bar isn't a jersey", () =
   assert.deepEqual(
     c.map((v) => v.team),
     ["Thunder"],
+  );
+});
+
+test("a movie team's player (the Monstars, the Goon Squad) has no Legends jersey, however he's rated", () => {
+  const monstar = player(FICTIONAL_ID + 1, "Pound", 1, ["Monstars"]);
+  const entries = [entry(monstar, "Monstars", 1, 99, { teams: ["Monstars"] })];
+  assert.deepEqual(jerseyCatalog(entries, [monstar]), []);
+  // He's still a locker player, so his Legends achievement can name him.
+  assert.deepEqual(
+    jerseyPlayers(entries, []).map((p) => p.id),
+    [FICTIONAL_ID + 1],
   );
 });
 

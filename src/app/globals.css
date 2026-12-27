@@ -291,36 +291,6 @@ body {
   animation: cosmetic-slide 6s linear infinite;
 }
 
-/* A jersey's tier: a light (II) or a holo rainbow (III) slides across it, clipped to the jersey
-   (PlayerSilhouette). In the SVG's own units: from off its left edge to past its right, then a pause. */
-@keyframes cosmetic-foil {
-  0% {
-    transform: translateX(0);
-  }
-  55%,
-  100% {
-    transform: translateX(150px);
-  }
-}
-
-@keyframes cosmetic-foil-holo {
-  0% {
-    transform: translateX(0);
-  }
-  70%,
-  100% {
-    transform: translateX(170px);
-  }
-}
-
-.cosmetic-foil {
-  animation: cosmetic-foil 3s ease-in-out infinite;
-}
-
-.cosmetic-foil-holo {
-  animation: cosmetic-foil-holo 4s linear infinite;
-}
-
 /* A diamond jersey's glints: each twinkles in turn (a jersey's tier IV). */
 @keyframes cosmetic-glint {
   0%,
@@ -401,8 +371,6 @@ body {
   .cosmetic-sway,
   .cosmetic-slide,
   .cosmetic-flow,
-  .cosmetic-foil,
-  .cosmetic-foil-holo,
   .cosmetic-glint,
   [style*="cosmetic-flow"],
   [style*="cosmetic-name"] {

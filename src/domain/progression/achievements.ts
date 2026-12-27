@@ -4,6 +4,8 @@ import { FRANCHISES, franchiseOf } from "./cosmetics";
 import { RETRO_TEAMS } from "./franchises";
 import type { GameRecord, SavedRosterSlot } from "@/domain/gameRecord";
 import { AVATAR_JERSEYS, AVATAR_PLAYERS } from "@/domain/players/jerseyAvatar";
+import { JERSEY_PLAYERS } from "@/domain/players/jerseyIndex.generated";
+import { MOVIE_LEGENDS } from "@/domain/players/jerseyCatalog";
 import { STARTING_BUDGET, type Player } from "@/domain/types";
 
 /**
@@ -2622,6 +2624,10 @@ const LEGEND_PLAYERS = [
     .filter((id) => !AVATAR_PLAYERS.some((p) => p.id === id))
     // A locker player who is only in the pools (Joakim Noah) isn't in players.json.
     .map((id) => PLAYERS.get(id) ?? LOCKER_PLAYER.get(id)!),
+  // The movie teams' players who had Legends jerseys keep their achievements, with no jerseys to unlock.
+  ...MOVIE_LEGENDS.filter((id) => !AVATAR_PLAYERS.some((a) => a.id === id)).map(
+    (id) => PLAYERS.get(id) ?? JERSEY_PLAYERS.find((p) => p.id === id)!,
+  ),
 ];
 for (const p of LEGEND_PLAYERS) {
   const jerseys = JERSEY_COUNTS.get(p.id) ?? 0;

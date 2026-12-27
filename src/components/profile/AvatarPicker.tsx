@@ -4,43 +4,35 @@ import { postAsUser } from "@/data/getAccessToken";
 import Icon from "@/components/ui/Icon";
 import { Fragment, useMemo, useState } from "react";
 import Avatar from "@/components/ui/Avatar";
-import PlayerSilhouette from "@/components/ui/PlayerSilhouette";
 import { ACHIEVEMENTS } from "@/domain/progression/achievements";
 import { useAchievements } from "@/hooks/AchievementsContext";
 import { useAuth } from "@/hooks/AuthContext";
 import { useCoins } from "@/hooks/useCoins";
 import { buildStyle, NAME_COLORS, RINGS, type ProfileStyle } from "@/domain/progression/cosmetics";
-import { JERSEY_MIN_RATING } from "@/domain/players/jerseyCatalog";
 import {
   CATEGORY_LABELS,
   emptyHooks,
   itemCategory,
-  jerseyGroup,
   lockerItems,
   SLOT_CATEGORIES,
   slotTierPatch,
   tierOnePrice,
   wornItems,
-  type JerseyGroup,
   type LockerCategory,
   unlockHint,
 } from "@/domain/progression/lockerSlots";
 import { isKitKey, KITS, pinnyAvatar } from "@/domain/progression/practiceKits";
 import PracticePinny from "@/components/ui/PracticePinny";
 import { SLOT_LABELS, TIER_NAMES, type Slot } from "@/domain/progression/cosmeticTiers";
-import { AVATAR_JERSEYS, jerseyAvatarPlayer, jerseyAvatarValue, jerseyKey } from "@/domain/players/jerseyAvatar";
-import { COINS } from "@/domain/progression/coins";
 import { supabase } from "@/data/supabase";
-import { jerseyNumber } from "@/domain/types";
 import TileOverlay from "./TileOverlay";
 import CourtShop from "./CourtShop";
 import HeaderShop from "./HeaderShop";
-import KitShop from "./KitShop";
-import { kitToWear } from "@/domain/progression/teamKits";
+import JerseyShop from "./JerseyShop";
+import LegendShop from "./LegendShop";
 import LockerShowcase from "./LockerShowcase";
 import LockerUpgrades, { type TierPeek } from "./LockerUpgrades";
 import { bestTier } from "@/domain/progression/cosmeticTiers";
-import { kitSeason } from "@/domain/players/jerseyEras";
 import NameText from "@/components/ui/NameText";
 
 type Tab = Slot | "title";
@@ -75,7 +67,6 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
   const [buying, setBuying] = useState(false);
   const [tab, setTabState] = useState<Tab>("jersey");
   const [category, setCategory] = useState<LockerCategory>("default");
-  const [query, setQuery] = useState("");
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   // The locked tile tapped to show how to earn it (one at a time).
@@ -109,19 +100,6 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
     return isOwned ? `✓ ${info.name}` : info.description;
   }
 
-  const jerseys = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    const list = q
-      ? AVATAR_JERSEYS.filter(
-          ({ player: p }) => p.name.toLowerCase().includes(q) || p.teams[0]?.toLowerCase().includes(q),
-        )
-      : AVATAR_JERSEYS;
-    // Earned first, then the rest.
-    return [...list].sort(
-      (a, b) => Number(rewards.jerseys.has(b.player.id)) - Number(rewards.jerseys.has(a.player.id)),
-    );
-  }, [query, rewards.jerseys]);
-
   if (!user) return null;
   /** Open a slot's tab at the category of what's worn in it. */
   const setTab = (t: Tab) => {
@@ -131,9 +109,6 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
     setCategory(worn ? itemCategory(t, worn.key) : "default");
   };
   const shown: ProfileStyle = peek ? { ...style, ...slotTierPatch(peek.slot, peek.tier) } : style;
-  const current = jerseyAvatarPlayer(style.avatar);
-  const currentKey = jerseyKey(style.avatar);
-  const groupJerseys = jerseys.filter(({ key }) => jerseyGroup(key) === category);
 
   /** Whether a cosmetic has been purchased (or is free). */
   const isPurchased = (cosmeticId: string) => purchasedCosmetics.includes(cosmeticId);
@@ -283,7 +258,7 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
                   key={k.id}
                   className={tile(style.avatar === avatar)}
                   disabled={saving}
-                  onClick={() => void wear({ avatar, avatarTier: undefined, uniform: undefined })}
+                  onClick={() => void wear({ avatar, avatarTier: undefined })}
                 >
                   <PracticePinny kit={k} className="h-12 w-12" />
                   <span className="w-full truncate text-center text-3xs text-neutral-400">{k.label}</span>
@@ -294,9 +269,10 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
           </div>
         </>
       )}
-      {tab === "jersey" && current && (
-        <KitShop
-          player={current}
+      {tab === "jersey" && (category === "colors" || category === "teams" || category === "premium") && (
+        <JerseyShop
+          category={category}
+          displayName={displayName}
           style={style}
           owned={purchasedCosmetics}
           coins={coins}
@@ -305,78 +281,20 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
           onWear={(patch) => void wear(patch)}
         />
       )}
-      {tab === "jersey" && category !== "default" && (
-        <>
-          <input
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search players or teams"
-            aria-label="Search players or teams"
-            className="mt-3 w-full rounded-lg border border-neutral-700 bg-neutral-950 px-3 py-2 text-[16px] text-white placeholder:text-neutral-600 focus:border-brand-500 focus:outline-none"
-          />
-          <p className="mt-2 text-2xs text-neutral-600">
-            {CATEGORY_LABELS[category]}: every team and number a player wore in a season rated{" "}
-            {category === "galaxy" ? "99" : category === "diamond" ? "95 to 98" : `${JERSEY_MIN_RATING} to 94`}, each{" "}
-            <Icon name="toll" /> {COINS.JERSEY_COSTS[category as JerseyGroup].toLocaleString()}. Win a series with him
-            to earn his jerseys.
-          </p>
-          <div className="mt-2 grid max-h-80 grid-cols-4 gap-2 overflow-y-auto pr-1 sm:grid-cols-8">
-            {groupJerseys.map(({ key, player: p }) => {
-              const achievementEarned = rewards.jerseys.has(p.id) || current?.id === p.id;
-              const item = `jersey:${key}`;
-              const purchased = isPurchased(item);
-              const owned = achievementEarned && purchased;
-              const price = COINS.JERSEY_COSTS[category as JerseyGroup];
-              const canBuy = achievementEarned && !purchased && coins >= price;
-              const state = stateOf(achievementEarned, purchased);
-              const tip =
-                tipFor(`jersey:${p.id}`, owned) ||
-                (owned ? "" : !achievementEarned ? `Win a series with ${p.name}` : `${price} coins to unlock`);
-              return (
-                <button
-                  key={key}
-                  title={tip}
-                  className={tile(currentKey === key, state)}
-                  disabled={saving || buying || (state === "earned" && !canBuy)}
-                  onClick={() => {
-                    const avatar = jerseyAvatarValue(p);
-                    // The kit worn carries over to another jersey of a team whose kit he owns.
-                    const uniform = kitToWear(p.teams[0] ?? "", style.uniform, purchasedCosmetics);
-                    if (state === "locked") reveal(item);
-                    else if (owned)
-                      void wear({ avatar, avatarTier: bestTier("jersey", key, purchasedCosmetics), uniform });
-                    else if (canBuy) void buyAndWear(item, { avatar, avatarTier: undefined, uniform });
-                  }}
-                >
-                  <PlayerSilhouette
-                    teams={p.teams}
-                    season={kitSeason(p)}
-                    number={jerseyNumber(p)}
-                    name={p.name}
-                    className="h-12 w-12"
-                    disc
-                  />
-                  <span className="w-full truncate text-center text-3xs text-neutral-400">
-                    {p.name.split(" ").slice(-1)[0]}
-                  </span>
-                  <span className="-mt-1 w-full truncate text-center text-4xs text-neutral-600">{p.teams[0]}</span>
-                  {state !== "owned" && (
-                    <TileOverlay
-                      state={state}
-                      price={price}
-                      affordable={canBuy}
-                      hint={hintFor(`jersey:${p.id}`) ?? `Win a series with ${p.name}.`}
-                      revealed={revealed === item}
-                      small
-                    />
-                  )}
-                </button>
-              );
-            })}
-            {/* Blank hooks top up the last row, so the grid stays even (not while searching). */}
-            {!query.trim() && <Hooks count={emptyHooks("jersey", groupJerseys.length)} />}
-          </div>
-        </>
+      {tab === "jersey" && category === "legends" && (
+        <LegendShop
+          style={style}
+          owned={purchasedCosmetics}
+          coins={coins}
+          busy={saving || buying}
+          earned={rewards.jerseys}
+          revealed={revealed}
+          hintFor={hintFor}
+          tipFor={tipFor}
+          onReveal={reveal}
+          onBuy={(item, patch) => void buyAndWear(item, patch)}
+          onWear={(patch) => void wear(patch)}
+        />
       )}
 
       {tab === "color" &&
