@@ -35,3 +35,15 @@ test("a trailer with no video id or an unreadable posting time is never linked",
   assert.equal(modeTrailer([t("Mystery", "someday")], "Mystery", NOW), null);
   assert.equal(modeTrailer(LIST, "", NOW), null);
 });
+
+test("a mode's rules link its trailer only once its Short is up too (the Short's 9 PM)", () => {
+  const blacktop: Trailer = {
+    mode: "Blacktop",
+    youtubeId: "id-Blacktop",
+    postedAt: "2026-12-27T15:00:00-05:00",
+    shortId: "short-Blacktop",
+    shortPostedAt: "2026-12-27T21:00:00-05:00",
+  };
+  assert.equal(modeTrailer([blacktop], "Blacktop", new Date("2026-12-27T16:45:00-05:00")), null);
+  assert.equal(modeTrailer([blacktop], "Blacktop", new Date("2026-12-27T21:00:00-05:00"))?.youtubeId, "id-Blacktop");
+});

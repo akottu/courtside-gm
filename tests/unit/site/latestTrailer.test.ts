@@ -44,3 +44,22 @@ test("an entry with no video id or an unreadable time is skipped, not shown", ()
   ];
   assert.equal(latestTrailer(list, new Date("2027-01-05T00:00:00Z"))?.mode, "Standard");
 });
+
+// ── The batch goes on the site at the Short's 9 PM ───────────────────────────
+
+const batch = (mode: string, day: string): Trailer => ({
+  mode,
+  youtubeId: `id-${mode}`,
+  postedAt: `${day}T15:00:00-05:00`,
+  shortId: `short-${mode}`,
+  shortPostedAt: `${day}T21:00:00-05:00`,
+});
+const BATCHES = [batch("Mystery", "2026-12-26"), batch("Blacktop", "2026-12-27")];
+
+test("between the trailer's 3 PM and its Short's 9 PM, the slot keeps the day before's batch", () => {
+  assert.equal(latestTrailer(BATCHES, new Date("2026-12-27T16:45:00-05:00"))?.mode, "Mystery");
+});
+
+test("at the Short's 9 PM the slot moves to the new batch, trailer and Short together", () => {
+  assert.equal(latestTrailer(BATCHES, new Date("2026-12-27T21:00:00-05:00"))?.mode, "Blacktop");
+});

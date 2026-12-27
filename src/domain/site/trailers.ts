@@ -1,6 +1,7 @@
 /**
- * The game modes' trailers on YouTube. The home page shows the newest one that is already up
- * (src/content/trailers.ts lists them as they're posted).
+ * The game modes' trailers on YouTube. The site shows the newest batch that is all up: a trailer and its Short go on
+ * the site together, once the later of the two is public (the Short, at 9 PM Eastern). src/content/trailers.ts lists
+ * them as they're scheduled.
  */
 export type Trailer = {
   /** The mode, as players know it: "Standard", "Blacktop". */
@@ -16,24 +17,35 @@ export type Trailer = {
   shortPostedAt?: string;
 };
 
-/** The newest trailer posted by `now`, or null before the first one. */
+/**
+ * When a trailer goes on the site: once it and its Short are both public, so the site moves to the next batch all at
+ * once (the Short's 9 PM). NaN if a time can't be read.
+ */
+function onSiteAt(t: Trailer): number {
+  const trailer = Date.parse(t.postedAt);
+  if (!t.shortId || t.shortPostedAt === undefined) return trailer;
+  return Math.max(trailer, Date.parse(t.shortPostedAt));
+}
+
+const onSite = (t: Trailer, now: Date) => {
+  const at = onSiteAt(t);
+  return Boolean(t.youtubeId) && Number.isFinite(at) && at <= now.getTime();
+};
+
+/** The newest trailer on the site by `now` (onSiteAt), or null before the first one. */
 export function latestTrailer(list: readonly Trailer[], now: Date): Trailer | null {
   let best: Trailer | null = null;
   for (const t of list) {
-    const at = Date.parse(t.postedAt);
-    if (!Number.isFinite(at) || at > now.getTime() || !t.youtubeId) continue;
-    if (!best || at > Date.parse(best.postedAt)) best = t;
+    if (onSite(t, now) && (!best || onSiteAt(t) > onSiteAt(best))) best = t;
   }
   return best;
 }
 
-/** A mode's own trailer once it's public ("Mystery"), or null: the mode's rules link to it. */
+/** A mode's own trailer once it's on the site ("Mystery"), or null: the mode's rules link to it. */
 export function modeTrailer(list: readonly Trailer[], mode: string, now: Date): Trailer | null {
   const name = mode.trim().toLowerCase();
   const t = list.find((x) => x.mode.toLowerCase() === name);
-  if (!t || !t.youtubeId) return null;
-  const at = Date.parse(t.postedAt);
-  return Number.isFinite(at) && at <= now.getTime() ? t : null;
+  return t && onSite(t, now) ? t : null;
 }
 
 /**
