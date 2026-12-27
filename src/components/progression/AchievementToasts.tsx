@@ -8,7 +8,7 @@ import PlayerSilhouette from "@/components/ui/PlayerSilhouette";
 import { useAchievements } from "@/hooks/AchievementsContext";
 import { ACHIEVEMENT_COUNT, type Reward } from "@/domain/progression/achievements";
 import { RINGS } from "@/domain/progression/cosmetics";
-import { COURTS } from "@/domain/progression/premiumCosmetics";
+import { COURTS } from "@/domain/progression/courtStyles";
 import { BANNERS } from "@/domain/progression/bannerStyles";
 import type { Player } from "@/domain/types";
 import playersData from "@/content/players.json";
@@ -43,11 +43,11 @@ export function RewardPreview({ reward, size = 40 }: { reward: Reward; size?: nu
     );
   }
   if (reward.kind === "court") {
-    const court = COURTS[reward.id];
+    const court = COURTS[reward.id]?.tiers[0];
     return (
       <span
         className="inline-block rounded-md border-2"
-        style={{ width: size, height: size * 0.7, background: court?.paint, borderColor: court?.trim }}
+        style={{ width: size, height: size * 0.7, background: court?.key, borderColor: court?.apron.color }}
       />
     );
   }

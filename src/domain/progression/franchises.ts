@@ -42,10 +42,10 @@ export interface TeamLook {
 }
 
 /**
- * Teams from the league's past with their own name color, ring, banner and court in the locker, beside
- * the 30 franchises (40 in all, so every grid fills its rows). Each is earned by winning a series with
- * one of its players (`dataTeam` as the pools name the team; `untilSeason` for a name the franchise
- * still uses, like the Vancouver Grizzlies).
+ * Teams from the league's past, each with an achievement for winning a series with one of its players
+ * (`dataTeam` as the pools name the team; `untilSeason` for a name the franchise still uses, like the
+ * Vancouver Grizzlies). Two of them also have a name color, ring, banner and court in the locker
+ * (COSMETIC_RETRO_IDS).
  */
 export const RETRO_TEAMS: {
   id: string;
@@ -131,10 +131,20 @@ export const RETRO_TEAMS: {
 /** How a team sorts in the locker: by name, the Vancouver Grizzlies beside the Grizzlies. */
 const sortName = (team: string) => (team === "Vancouver Grizzlies" ? "Grizzlies Vancouver" : team);
 
-/** Every team with cosmetics in the locker (name color, ring, banner, court), A to Z by team name. */
+/** The retro teams with cosmetics: two, so the 32 teams fill every locker grid (2, 4 and 8 to a row). The others
+ *  are achievements only. */
+export const COSMETIC_RETRO_IDS: readonly string[] = ["SEA", "CHB"];
+
+/** Every team with cosmetics in the locker (name color, ring, banner, court), A to Z by team name: the 30
+ *  franchises and the two cosmetic retro teams. */
 export const COSMETIC_TEAMS: { id: string; team: string; city: string; retro: boolean }[] = [
   ...FRANCHISES.map((f) => ({ id: f.id, team: f.team, city: f.city, retro: false })),
-  ...RETRO_TEAMS.map((r) => ({ id: r.id, team: r.team, city: r.city, retro: true })),
+  ...RETRO_TEAMS.filter((r) => COSMETIC_RETRO_IDS.includes(r.id)).map((r) => ({
+    id: r.id,
+    team: r.team,
+    city: r.city,
+    retro: true,
+  })),
 ].sort((a, b) => sortName(a.team).localeCompare(sortName(b.team), "en", { numeric: true }));
 
 /** Whether an id is a team's in the locker (a franchise's or a retro team's). */

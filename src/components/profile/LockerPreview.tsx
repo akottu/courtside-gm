@@ -1,13 +1,13 @@
 import Avatar from "@/components/ui/Avatar";
-import CourtLines from "@/components/ui/CourtLines";
+import CourtArt from "@/components/ui/CourtArt";
 import HeaderBanner from "@/components/ui/HeaderBanner";
 import { buildStyle, type ProfileStyle } from "@/domain/progression/cosmetics";
 import { withTier } from "@/domain/progression/cosmeticTiers";
 import type { WornItem } from "@/domain/progression/lockerSlots";
-import { courtOf } from "@/domain/progression/cosmeticMixes";
+import { courtLook } from "@/domain/progression/courtStyles";
 import NameText from "@/components/ui/NameText";
 
-/** A small picture of what's worn in a slot, moving at its tier. */
+/** A small picture of what's worn in a slot, at its tier. */
 export default function LockerPreview({
   item,
   style,
@@ -40,12 +40,15 @@ export default function LockerPreview({
     case "court":
       return (
         <span className="relative block h-10 w-14 overflow-hidden rounded-md">
-          <CourtLines court={courtOf(item.id ?? item.key)!} fit="height" tier={item.tier} />
+          {(() => {
+            const look = courtLook(item.key, item.tier);
+            return look && <CourtArt look={look} fit="height" mini />;
+          })()}
         </span>
       );
     case "header":
       return (
-        <HeaderBanner header={withTier(item.id ?? item.key, style.headerTier)} className="h-10 w-14">
+        <HeaderBanner header={withTier(item.key, style.headerTier)} className="h-10 w-14">
           {null}
         </HeaderBanner>
       );

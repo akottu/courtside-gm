@@ -1,12 +1,12 @@
-// Configuration: achievements agree with the players and courts they hand out (name colors, rings and banners are
+// Configuration: achievements agree with the jerseys they hand out (name colors, rings, banners and courts are all
 // just bought).
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import playersData from "@/content/players.json";
 import { JERSEY_PLAYERS } from "@/domain/players/jerseyIndex.generated";
-import { achievementById, ACHIEVEMENTS, PREMIUM_UNLOCKS, unlockedRewards } from "@/domain/progression/achievements";
+import { ACHIEVEMENTS, unlockedRewards } from "@/domain/progression/achievements";
 import { NAME_COLORS, RINGS } from "@/domain/progression/cosmetics";
-import { COURTS, PREMIUM_ITEMS, PREMIUM_SETS, setItem } from "@/domain/progression/premiumCosmetics";
+import { COURTS } from "@/domain/progression/courtStyles";
 import { BANNERS } from "@/domain/progression/bannerStyles";
 import type { Player } from "@/domain/types";
 
@@ -29,27 +29,12 @@ test("every reward is a real player's jersey or a real name color, ring, court o
     }
 });
 
-test("every Premium court is some achievement's reward, and nothing else is; no name color, ring or banner is", () => {
+test("no achievement hands out a name color, ring, court or banner: only jerseys are earned", () => {
   const all = unlockedRewards(new Set(ACHIEVEMENTS.map((a) => a.id)));
-  assert.deepEqual(Array.from(all.courts).sort(), [...PREMIUM_ITEMS.court].sort());
-  assert.deepEqual([Array.from(all.colors), Array.from(all.rings), Array.from(all.headers)], [[], [], []]);
-});
-
-test("PREMIUM_UNLOCKS and the Premium shelf list the same items in the same order, each achievement easier than the next", () => {
   assert.deepEqual(
-    PREMIUM_UNLOCKS.filter(([, r]) => r.kind === "court").map(([, r]) => (r as { id: string }).id),
-    [...PREMIUM_ITEMS.court],
+    [Array.from(all.colors), Array.from(all.rings), Array.from(all.courts), Array.from(all.headers)],
+    [[], [], [], []],
   );
-  assert.deepEqual(
-    PREMIUM_UNLOCKS.filter(([, r]) => r.kind !== "court"),
-    [],
-    "courts only",
-  );
-});
-
-test("an achievement that unlocks a Premium set says so in one line", () => {
-  assert.match(achievementById.get("won-1000")!.description, /Unlocks the Championship Gold court\.$/);
-  assert.match(achievementById.get("won-750")!.description, /Unlocks The Finals court\.$/);
 });
 
 test("every achievement has a name of its own", () => {
@@ -60,20 +45,7 @@ test("every achievement has a name of its own", () => {
   );
 });
 
-test("each Premium set is one achievement for a court named for it", () => {
-  for (const set of PREMIUM_SETS) {
-    const unlocks = PREMIUM_UNLOCKS.filter(([id]) => id === set.achievement);
-    assert.deepEqual(
-      unlocks.map(([, r]) => r.kind),
-      ["court"],
-      set.label,
-    );
-    assert.equal(COURTS[setItem(set)].label, set.label);
-  }
-  assert.equal(new Set(PREMIUM_SETS.map((s) => s.achievement)).size, PREMIUM_SETS.length, "one set each");
-});
-
-test("no two looks share a name unless they're one set, one color family, one team or one practice kit", () => {
+test("no two looks of one kind share a name, and no achievement shares a look's name", () => {
   const owners = new Map<string, string[]>();
   const add = (label: string, who: string) =>
     owners.set(label.toLowerCase(), [...(owners.get(label.toLowerCase()) ?? []), who]);
@@ -82,11 +54,10 @@ test("no two looks share a name unless they're one set, one color family, one te
   for (const [k, v] of Object.entries(COURTS)) add(v.label, `court:${k}`);
   for (const [k, v] of Object.entries(BANNERS)) add(v.label, `header:${k}`);
   for (const a of ACHIEVEMENTS) add(a.name, `achievement:${a.id}`);
-  const sets = new Set(PREMIUM_SETS.map((s) => s.label.toLowerCase()));
   const clashes = Array.from(owners).filter(
-    ([label, who]) =>
+    ([, who]) =>
       new Set(who.map((w) => w.split(":")[0])).size < who.length ||
-      (who.length > 1 && !sets.has(label) && who.some((w) => w.startsWith("achievement:"))),
+      (who.length > 1 && who.some((w) => w.startsWith("achievement:"))),
   );
   assert.deepEqual(clashes, []);
 });

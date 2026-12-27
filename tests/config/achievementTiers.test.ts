@@ -1,9 +1,9 @@
-// Every achievement has a reward tier (src/content/achievementTiers.json), the file names no achievement
-// that doesn't exist, and one that unlocks a Premium item is Gold or Platinum.
+// Every achievement has a reward tier (src/content/achievementTiers.json), and the file names no achievement
+// that doesn't exist.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import tiers from "@/content/achievementTiers.json";
-import { ACHIEVEMENTS, PREMIUM_UNLOCKS } from "@/domain/progression/achievements";
+import { ACHIEVEMENTS } from "@/domain/progression/achievements";
 import { ACHIEVEMENT_TIERS, achievementTier } from "@/domain/progression/achievementTiers";
 
 test("every achievement has a tier, and every tier in the file is a real one", () => {
@@ -21,11 +21,4 @@ test("the tier file names only achievements that exist", () => {
     Object.keys(tiers).filter((id) => !ids.has(id)),
     [],
   );
-});
-
-test("an achievement that unlocks a Premium item is Gold or Platinum", () => {
-  const low = PREMIUM_UNLOCKS.map(([id]) => id).filter(
-    (id) => !["gold", "platinum"].includes(achievementTier(id) ?? ""),
-  );
-  assert.deepEqual(Array.from(new Set(low)), []);
 });

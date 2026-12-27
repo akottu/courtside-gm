@@ -291,26 +291,6 @@ body {
   animation: cosmetic-slide 6s linear infinite;
 }
 
-/* Tier V of a court or banner: two soft beams of light crossing the floor, one each way, off both edges
-   at either end of the loop. */
-/* A beam 35% of its box wide (Spotlights), crossing from 45% of the box off its left edge to 110% across: moved,
-   not laid out again, so nothing is repainted (in the beam's own widths: -45/35 to 110/35). */
-@keyframes cosmetic-spotlight {
-  from {
-    transform: translateX(-128.57%);
-  }
-  to {
-    transform: translateX(314.29%);
-  }
-}
-
-.cosmetic-spotlight {
-  left: 0;
-  transform: translateX(-128.57%);
-  will-change: transform;
-  animation: cosmetic-spotlight 5s ease-in-out infinite;
-}
-
 /* A jersey's tier: a light (II) or a holo rainbow (III) slides across it, clipped to the jersey
    (PlayerSilhouette). In the SVG's own units: from off its left edge to past its right, then a pause. */
 @keyframes cosmetic-foil {
@@ -364,135 +344,6 @@ body {
   animation: cosmetic-glint 2.4s ease-in-out infinite;
 }
 
-/* A court's tiers (COURT_LADDER, CourtTierFx): the city's name glowing on the apron (II), lights running along the
-   lines (III), the center mark's beat and the ring of light each beat sends across the floor (IV). Each is drawn
-   once and only faded or moved (opacity, transform), on a layer of its own: anything that has to be drawn again
-   every frame (a text-shadow, a stroke's dash, an SVG shape's transform) keeps the court repainting, and scrolled
-   back into view it shows blank until the browser catches up. */
-@keyframes court-city-glow {
-  0%,
-  100% {
-    opacity: 0;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
-/* A glowing copy over the city's name, faded in and out. */
-.court-city-glow {
-  opacity: 0;
-  will-change: opacity;
-  animation: court-city-glow 2.4s ease-in-out infinite;
-}
-
-/* Marquee lights: three sets of bulbs along the lines, each lit in turn, so the light runs along them. */
-@keyframes court-led {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  33.3%,
-  66.6% {
-    opacity: 0.15;
-  }
-}
-
-.court-led {
-  will-change: opacity;
-  animation: court-led 1.2s linear infinite;
-}
-
-@keyframes court-pulse-mark {
-  0%,
-  100% {
-    opacity: 0.2;
-  }
-  50% {
-    opacity: 0.65;
-  }
-}
-
-/* A ring of light: grows in from the mark and fades out at the floor's edges, so one ending is never seen. */
-@keyframes court-pulse-ring {
-  0% {
-    transform: scale(0.1);
-    opacity: 0;
-  }
-  15% {
-    transform: scale(0.22);
-    opacity: 0.8;
-  }
-  100% {
-    transform: scale(1);
-    opacity: 0;
-  }
-}
-
-.court-pulse-mark {
-  will-change: opacity;
-  animation: court-pulse-mark 2.4s ease-in-out infinite;
-}
-
-.court-pulse-ring {
-  will-change: transform, opacity;
-  animation: court-pulse-ring 2.4s linear infinite;
-}
-
-/* Tier V's confetti (CourtConfetti): sheets of it, each two floors tall with the same pieces in both halves, falling
-   one floor and starting again (so the floor always shows one copy or the other: no seam), swaying side to side
-   (--sw), each piece turning on its own axis (--ax). */
-@keyframes court-confetti-fall {
-  from {
-    transform: translateY(-50%);
-  }
-  to {
-    transform: translateY(0);
-  }
-}
-
-.court-confetti-fall {
-  transform: translateY(-50%);
-  will-change: transform;
-  animation: court-confetti-fall 3s linear infinite;
-}
-
-@keyframes court-confetti-sway {
-  0%,
-  100% {
-    transform: translateX(calc(-1 * var(--sw)));
-  }
-  50% {
-    transform: translateX(var(--sw));
-  }
-}
-
-.court-confetti-sway {
-  animation: court-confetti-sway 3s ease-in-out infinite;
-}
-
-/* The tumbling pieces all turn on the same 1.2s beat (pieces on beats of their own keep the main thread busy), some
-   one way and some back the other. */
-@keyframes court-confetti-spin {
-  to {
-    transform: rotate3d(1, var(--ax), 0.3, 360deg);
-  }
-}
-
-@keyframes court-confetti-spin-back {
-  to {
-    transform: rotate3d(1, var(--ax), 0.3, -360deg);
-  }
-}
-
-.court-confetti-spin {
-  animation: court-confetti-spin 1.2s linear infinite;
-}
-
-.court-confetti-spin-back {
-  animation: court-confetti-spin-back 1.2s linear infinite;
-}
-
 /* A banner's tier V (.banner-v, BannerArt): a solid's panels sliding left (drawn twice as wide, so the loop never
    shows) as a light sweeps right, a team's two stripes sweeping across, a Premium one's colors flowing along. All by
    transform, which the graphics card does on its own. */
@@ -533,11 +384,6 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  /* A court's story is all motion: without it, the court as it is. */
-  .court-story {
-    display: none;
-  }
-  .court-city-glow,
   .banner-v {
     animation: none;
   }
@@ -554,9 +400,7 @@ body {
   .cosmetic-spin-back,
   .cosmetic-sway,
   .cosmetic-slide,
-  .cosmetic-spotlight,
   .cosmetic-flow,
-  .cosmetic-sweep,
   .cosmetic-foil,
   .cosmetic-foil-holo,
   .cosmetic-glint,
@@ -679,17 +523,12 @@ body {
   animation-play-state: paused !important;
 }
 
-/* Effects (the profile's setting, <html data-fx>: src/domain/progression/effects). Unless it's Full, a court or
-   banner (.fx-hold) holds still on one moment of its animations, which costs a phone nothing. A story or scene
-   that sets --fx-still holds on that moment of its loop (all of its animations share one loop and start
-   together, so one delay picks the frame); everything else holds on its start. A preview in the shop or the
+/* Effects (the profile's setting, <html data-fx>: src/domain/progression/effects). Unless it's Full, a banner
+   (.fx-hold) holds still on the start of its animations, which costs a phone nothing. A preview in the shop or the
    locker (.fx-preview) plays while the pointer is over it. */
 html:not([data-fx="full"]) .fx-hold,
 html:not([data-fx="full"]) .fx-hold * {
   animation-play-state: paused !important;
-}
-html:not([data-fx="full"]) .fx-hold [style*="--fx-still"] * {
-  animation-delay: var(--fx-still) !important;
 }
 html:not([data-fx="full"]) .fx-preview:hover .fx-hold,
 html:not([data-fx="full"]) .fx-preview:hover .fx-hold * {
@@ -709,41 +548,4 @@ html[data-fx="off"] .fx-hold .banner-v-sweep {
 }
 html[data-fx="off"] .fx-hold .banner-v-stripes {
   transform: translateX(114%);
-}
-
-/* Held still, each tier effect takes its best pose rather than whatever moment its loop is at, so every tier
-   reads at a glance without motion: the city's name lit, every LED bulb on, the center mark glowing with its
-   rings caught on the way out, a gloss band across the floor, the spotlights crossing; a banner's light across it
-   and its jersey stripes at the seam. */
-html:not([data-fx="full"]) .fx-hold .court-city-glow {
-  animation: none;
-  opacity: 1;
-}
-html:not([data-fx="full"]) .fx-hold .court-led {
-  animation: none;
-  opacity: 1;
-}
-html:not([data-fx="full"]) .fx-hold .court-pulse-mark {
-  animation: none;
-  opacity: 0.75;
-}
-html:not([data-fx="full"]) .fx-hold .court-pulse-ring {
-  animation: none;
-  transform: scale(0.32);
-  opacity: 1;
-}
-html:not([data-fx="full"]) .fx-hold :nth-child(3) > .court-pulse-ring {
-  transform: scale(0.62);
-  opacity: 0.45;
-}
-html:not([data-fx="full"]) .fx-hold .cosmetic-sweep {
-  animation: none;
-  left: 32%;
-}
-html:not([data-fx="full"]) .fx-hold .cosmetic-spotlight {
-  animation: none;
-  transform: translateX(10%);
-}
-html:not([data-fx="full"]) .fx-hold .cosmetic-spotlight + .cosmetic-spotlight {
-  transform: translateX(175%);
 }
