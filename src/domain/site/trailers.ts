@@ -27,6 +27,15 @@ export function latestTrailer(list: readonly Trailer[], now: Date): Trailer | nu
   return best;
 }
 
+/** A mode's own trailer once it's public ("Mystery"), or null: the mode's rules link to it. */
+export function modeTrailer(list: readonly Trailer[], mode: string, now: Date): Trailer | null {
+  const name = mode.trim().toLowerCase();
+  const t = list.find((x) => x.mode.toLowerCase() === name);
+  if (!t || !t.youtubeId) return null;
+  const at = Date.parse(t.postedAt);
+  return Number.isFinite(at) && at <= now.getTime() ? t : null;
+}
+
 /**
  * The player, privacy-enhanced (no cookies until it plays). No autoplay: the viewer presses YouTube's own play
  * button, so the play counts as a view on YouTube.

@@ -146,21 +146,8 @@ export default function JerseyArt({
   const fit =
     word && word.length > 7 ? { textLength: Math.min(44, word.length * 6.2), lengthAdjust: "spacingAndGlyphs" } : {};
   const numY = disc ? (word ? 56 : 50) : word ? 68 : 61;
-  const numSize = disc
-    ? word
-      ? n.length > 1
-        ? 22
-        : 26
-      : n.length > 1
-        ? 27
-        : 32
-    : word
-      ? n.length > 1
-        ? 25
-        : 30
-      : n.length > 1
-        ? 31
-        : 37;
+  // One size whatever the number's length: a single digit stands as tall as two.
+  const numSize = disc ? (word ? 22 : 27) : word ? 25 : 31;
 
   const svg = (
     <svg
