@@ -1,0 +1,224 @@
+import { useId, type ReactNode } from "react";
+import { JERSEY_PATH } from "@/domain/players/jerseyColors";
+import { contrast } from "@/domain/progression/courtPaint";
+import { GRADIENT, NAME_MARK, type JerseyKit } from "@/domain/progression/jerseyKits";
+
+const W = "#FFFFFF";
+const K = "#111111";
+const VARSITY = "var(--font-varsity), ui-sans-serif, system-ui, sans-serif";
+
+/** The arc the word sits on, over the number. */
+const ARC = "M27 47 Q50 33 73 47";
+
+/**
+ * A locker jersey (src/domain/progression/jerseyKits) at one tier: its colors and pattern, the word arched over
+ * the number (a team name, EAST or WEST, or the GM's own name on Premium) and the number, both in the varsity block
+ * with a thick outline. A Premium jersey's gradient runs side to side through the whole jersey, every part showing
+ * the color where it sits. A word whose letters and outline both vanish into the jersey turns white or black, with
+ * its own color as the outline. `disc`: the jersey stands in a spotlight on a dark floor (an avatar's picture).
+ */
+export default function JerseyArt({
+  kit,
+  number,
+  name,
+  disc = false,
+  className = "",
+  label,
+}: {
+  kit: JerseyKit;
+  /** The number on the front; empty for none (a teammate beside the GM in the showcase). */
+  number: string;
+  /** The GM's name, for a Premium jersey's arched word. */
+  name?: string | null;
+  disc?: boolean;
+  className?: string;
+  /** What the picture is, for screen readers. */
+  label?: string;
+}) {
+  const id = useId().replace(/:/g, "");
+  const grad = `url(#${id}g)`;
+  const paint = (c: string | undefined) => (c === GRADIENT ? grad : c);
+  const word = kit.word === NAME_MARK ? (name ?? "").toUpperCase().slice(0, 16) : kit.word;
+  const n = number.slice(0, 2);
+  const art: ReactNode[] = [];
+  const accent = paint(kit.accent ?? kit.inner ?? kit.trim);
+  const premium = kit.trim === GRADIENT;
+  switch (kit.pattern) {
+    case "panels":
+      art.push(
+        premium ? (
+          <path key="p" d="M17 28h12v66H17zM71 28h12v66H71z" fill={accent} />
+        ) : (
+          <path key="p" d="M18 30h8v62h-8zM74 30h8v62h-8z" fill={accent} />
+        ),
+      );
+      break;
+    case "halftone": {
+      const dots: string[] = [];
+      for (let y = premium ? 30 : 58; y < 96; y += 3.4)
+        for (let x = 18; x < 84; x += 3.4) {
+          const r = Math.max(0, (y - (premium ? 30 : 56)) / (premium ? 66 : 38)) * 1.7;
+          const cx = x + (Math.round(y / 3.4) % 2 ? 1.7 : 0);
+          if (r > 0.2)
+            dots.push(
+              `M${(cx - r).toFixed(2)} ${y.toFixed(2)}a${r.toFixed(2)} ${r.toFixed(2)} 0 1 0 ${(2 * r).toFixed(2)} 0a${r.toFixed(2)} ${r.toFixed(2)} 0 1 0 ${(-2 * r).toFixed(2)} 0`,
+            );
+        }
+      art.push(<path key="h" d={dots.join("")} fill={accent} />);
+      break;
+    }
+    case "band":
+      art.push(<rect key="b" x="0" y="50" width="100" height="27" fill={accent} />);
+      if (!premium) art.push(<path key="bl" d="M0 48h100v1.6H0zM0 77.4h100v1.6H0z" fill={W} />);
+      break;
+    case "sash":
+      art.push(<path key="s" d="M12 82 L88 32 L88 46 L12 96 Z" fill={accent} />);
+      break;
+    case "pins": {
+      const xs: string[] = [];
+      for (let x = 26; x < 76; x += 4.4) xs.push(`M${x.toFixed(1)} 0h.9v100h-.9z`);
+      art.push(<path key="pin" d={xs.join("")} fill={accent} opacity={premium ? 0.4 : 0.6} />);
+      break;
+    }
+    case "zig":
+      [80, 86, 92].forEach((y, i) =>
+        art.push(
+          <path
+            key={`z${i}`}
+            d={`M0 ${y} ${Array.from({ length: 13 }, (_, j) => `L${j * 8 + 8} ${j % 2 ? y : y - 6}`).join(" ")} V100 H0 Z`}
+            fill={[accent, paint(kit.trim), paint(kit.inner ?? kit.trim)][i]}
+          />,
+        ),
+      );
+      break;
+    case "flames":
+      art.push(
+        <path
+          key="f"
+          d="M18 92 Q24 70 20 50 Q30 62 28 40 Q36 60 34 92 Z M82 92 Q76 70 80 50 Q70 62 72 40 Q64 60 66 92 Z"
+          fill={accent}
+        />,
+        <path
+          key="f2"
+          d="M18 92 Q24 76 22 62 Q28 72 28 56 Q32 72 30 92 Z M82 92 Q76 76 78 62 Q72 72 72 56 Q68 72 70 92 Z"
+          fill={paint(kit.trim)}
+        />,
+      );
+      break;
+    case "stars":
+      art.push(
+        <path
+          key="st"
+          d={[32, 44, 56, 68]
+            .map((x) => `M${x} 84.8 l.66 1.54h1.54l-1.21.99.44 1.54-1.43-.88-1.43.88.44-1.54-1.21-.99h1.54z`)
+            .join("")}
+          fill={accent}
+        />,
+      );
+      break;
+    case "flag":
+      art.push(<path key="fl" d="M0 40h100v5H0zM0 79h100v5H0z" fill={accent} />);
+      break;
+  }
+
+  // Readable: the word's and number's letters or their outline must stand out on what's behind them (4.5:1); if
+  // neither does, the letters turn white or black and their own color becomes the outline.
+  const bodyColor = kit.body === GRADIENT ? (kit.gradient?.[0] ?? K) : kit.body;
+  const bandColor = kit.accent ?? kit.inner ?? kit.trim;
+  const behindNumber = kit.pattern === "band" && bandColor !== GRADIENT ? bandColor : bodyColor;
+  // Letters whose outline is about their own color run together into a blob: they get a white or black outline.
+  const apart = (fill: string, outline: string): [string, string] =>
+    contrast(fill, outline) >= 1.6 ? [fill, outline] : [fill, contrast(W, fill) >= contrast(K, fill) ? W : K];
+  const readable = (fill: string, outline: string, behind: string): [string, string] => {
+    if (fill === GRADIENT || outline === GRADIENT) return [fill, outline];
+    if (contrast(fill, behind) >= 4.5 || contrast(outline, behind) >= 4.5) return apart(fill, outline);
+    return [contrast(W, behind) >= contrast(K, behind) ? W : K, fill];
+  };
+  const [wordFill, wordOutline] = readable(kit.wordColor, kit.wordOutline, bodyColor);
+  const [numFill, numOutline] = readable(kit.num, kit.numOutline, behindNumber);
+  const wordSize = word && word.length > 8 ? 7 : 9;
+  const fit =
+    word && word.length > 7 ? { textLength: Math.min(44, word.length * 6.2), lengthAdjust: "spacingAndGlyphs" } : {};
+  const numY = word ? 68 : 61;
+  const numSize = word ? (n.length > 1 ? 25 : 30) : n.length > 1 ? 31 : 37;
+
+  const svg = (
+    <svg
+      viewBox="8 4 84 94"
+      className={disc ? "absolute left-1/2 top-[53%] h-[96%] w-[96%] -translate-x-1/2 -translate-y-1/2" : className}
+      role="img"
+      aria-label={label}
+      overflow="visible"
+    >
+      <defs>
+        <clipPath id={`${id}c`}>
+          <path d={JERSEY_PATH} />
+        </clipPath>
+        {kit.gradient && (
+          <linearGradient id={`${id}g`} gradientUnits="userSpaceOnUse" x1="18" y1="50" x2="82" y2="50">
+            {kit.gradient.map((c, i) => (
+              <stop key={i} offset={i / Math.max(1, kit.gradient!.length - 1)} stopColor={c} />
+            ))}
+          </linearGradient>
+        )}
+        {word && <path id={`${id}a`} d={ARC} />}
+      </defs>
+      <path d={JERSEY_PATH} fill={paint(kit.body)} />
+      <g clipPath={`url(#${id}c)`}>{art}</g>
+      <path
+        d={JERSEY_PATH}
+        fill="none"
+        stroke={paint(kit.trim)}
+        strokeWidth={kit.inner && !premium ? 5 : 3.6}
+        strokeLinejoin="round"
+      />
+      {kit.inner && !premium && (
+        <path d={JERSEY_PATH} fill="none" stroke={kit.inner} strokeWidth="1.8" strokeLinejoin="round" />
+      )}
+      {word && (
+        <g style={{ fontFamily: VARSITY }} fontSize={wordSize} letterSpacing=".05em" textAnchor="middle">
+          <text fill={paint(wordOutline)} stroke={paint(wordOutline)} strokeWidth="3.2" strokeLinejoin="round">
+            <textPath href={`#${id}a`} startOffset="50%" {...fit}>
+              {word}
+            </textPath>
+          </text>
+          <text fill={paint(wordFill)} stroke={paint(wordFill)} strokeWidth=".7">
+            <textPath href={`#${id}a`} startOffset="50%" {...fit}>
+              {word}
+            </textPath>
+          </text>
+        </g>
+      )}
+      {n && (
+        <g style={{ fontFamily: VARSITY }} fontSize={numSize} textAnchor="middle" dominantBaseline="middle">
+          <text
+            x="50"
+            y={numY}
+            fill={paint(numOutline)}
+            stroke={paint(numOutline)}
+            strokeWidth="7"
+            strokeLinejoin="round"
+          >
+            {n}
+          </text>
+          <text x="50" y={numY} fill={paint(numFill)} stroke={paint(numFill)} strokeWidth="2.2" strokeLinejoin="round">
+            {n}
+          </text>
+        </g>
+      )}
+    </svg>
+  );
+  if (!disc) return svg;
+  return (
+    <span
+      className={`relative block overflow-hidden rounded-full ${className}`}
+      style={{
+        background:
+          "radial-gradient(ellipse 55% 75% at 50% -5%, rgba(255,244,214,.55), rgba(255,244,214,.1) 55%, transparent 75%), radial-gradient(circle at 50% 110%, #262626, #0b0b0b 70%)",
+        boxShadow: "inset 0 0 0 1px #0a0a0a",
+      }}
+    >
+      {svg}
+    </span>
+  );
+}

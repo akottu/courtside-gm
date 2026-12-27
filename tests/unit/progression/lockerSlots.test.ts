@@ -11,6 +11,7 @@ import {
   itemCategory,
   jerseyGroup,
   jerseyGroupOf,
+  jerseyItems,
   lockerItems,
   SLOT_CATEGORIES,
   slotTierPatch,
@@ -98,6 +99,62 @@ test("another of his jerseys is its own jersey at the jersey price, named with i
   assert.deepEqual([worn?.key, worn?.label, worn?.tier], ["12-lakers-8", "Kobe Bryant #8", 2]);
 });
 
+test("a Colors, Teams or Premium jersey costs its kind's ramp at each tier", () => {
+  assert.deepEqual(
+    [
+      cosmeticPrice("jersey:c-SKY"),
+      cosmeticPrice("jersey:c-SKY@5"),
+      cosmeticPrice("jersey:t-LAL@2"),
+      cosmeticPrice("jersey:p-inferno@3"),
+    ],
+    [
+      COINS.JERSEY_PRICES.colors[0],
+      COINS.JERSEY_PRICES.colors[4],
+      COINS.JERSEY_PRICES.teams[1],
+      COINS.JERSEY_PRICES.premium[2],
+    ],
+  );
+});
+
+test("a designed jersey is worn under its own name, at its tier", () => {
+  const worn = (avatar: string, avatarTier?: 2 | 3) => {
+    const j = wornItems({ avatar, avatarTier }).jersey;
+    return [j?.key, j?.label, j?.tier];
+  };
+  assert.deepEqual(worn("jersey:c-SKY", 3), ["c-SKY", "Sky Hook", 3]);
+  assert.deepEqual(worn("jersey:t-LAL"), ["t-LAL", "Lakers", 1]);
+  assert.deepEqual(worn("jersey:p-inferno", 2), ["p-inferno", "Inferno", 2]);
+});
+
+test("the jersey's tabs are Default, Colors, Teams, Premium and Legends; Legends come in three groups that fill their rows", () => {
+  assert.deepEqual(SLOT_CATEGORIES.jersey, ["default", "colors", "teams", "premium", "legends"]);
+  const legends = jerseyItems("legends");
+  assert.deepEqual(
+    legends.map((g) => g.group),
+    ["galaxy", "diamond", "platinum"],
+  );
+  for (const g of legends) {
+    assert.ok(g.keys.length > 0, g.group);
+    assert.equal(emptyHooks("jersey", g.keys.length), 0, `${g.group}: ${g.keys.length}`);
+    for (const key of g.keys) assert.equal(jerseyGroup(key), g.group, key);
+  }
+  assert.equal(emptyHooks("jerseySolid", jerseyItems("colors")[0].keys.length), 0);
+  assert.equal(emptyHooks("jersey", jerseyItems("teams")[0].keys.length), 0);
+  assert.equal(emptyHooks("jersey", jerseyItems("premium")[0].keys.length), 0);
+});
+
+test("a jersey's tier blurb is its kind's look at that tier", () => {
+  assert.deepEqual(
+    [
+      tierBlurb("jersey", "c-SKY", 2),
+      tierBlurb("jersey", "p-inferno", 5),
+      tierBlurb("jersey", "t-LAL", 4),
+      tierBlurb("jersey", "1", 5),
+    ],
+    ["halftone hem", "blackout", "City", "All-Star"],
+  );
+});
+
 // ── Sad ──────────────────────────────────────────────────────────────
 
 test("a photo, initials or nothing chosen leaves a slot empty", () => {
@@ -114,6 +171,10 @@ test("unknown items, a jersey not in the locker (no 90+ version), and names off 
     "jersey:abc",
     "jersey:12-lakers-9",
     "jersey:150",
+    "jersey:c-NOPE",
+    "jersey:t-XXX",
+    "jersey:p-nope",
+    "jersey:c-SKY@6",
     "color:toString",
     "court:constructor@2",
     "court:usa",
@@ -151,6 +212,9 @@ test("every item sits in one of its slot's categories, defaults first", () => {
     [
       itemCategory("jersey", "pinny:fog"),
       itemCategory("jersey", "1"),
+      itemCategory("jersey", "c-SKY"),
+      itemCategory("jersey", "t-LAL"),
+      itemCategory("jersey", "p-inferno"),
       itemCategory("color", "kit-fog"),
       itemCategory("color", "DEVOTION"),
       itemCategory("color", "SUNSET"),
@@ -170,7 +234,10 @@ test("every item sits in one of its slot's categories, defaults first", () => {
     ],
     [
       "default",
-      "galaxy",
+      "legends",
+      "colors",
+      "teams",
+      "premium",
       "default",
       "colors",
       "premium",
@@ -203,6 +270,7 @@ test("jerseys split by their best season: Galaxy 99, Diamond 95 to 98, Platinum 
   assert.equal(jerseyGroup("1"), "galaxy");
   assert.equal(tierOnePrice("jersey", "1"), COINS.JERSEY_COSTS.galaxy);
   assert.equal(jerseyGroup("not-a-jersey"), null);
+  assert.equal(jerseyGroup("c-SKY"), null, "a Colors jersey isn't a Legend");
   assert.ok(
     COINS.JERSEY_COSTS.platinum < COINS.JERSEY_COSTS.diamond && COINS.JERSEY_COSTS.diamond < COINS.JERSEY_COSTS.galaxy,
   );
@@ -283,6 +351,8 @@ test("Teams is one grid in the teams' order, and Default is the practice kits", 
 });
 
 test("a category a slot doesn't have gives no grids", () => {
+  assert.deepEqual(jerseyItems("default"), []);
+  assert.deepEqual(jerseyItems("diamond"), []);
   assert.deepEqual([lockerItems("ring", "galaxy"), lockerItems("color", "platinum")], [[], []]);
 });
 

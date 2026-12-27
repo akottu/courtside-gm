@@ -22,7 +22,7 @@ export default function LockerPreview({
       return (
         <Avatar
           name={displayName}
-          url={buildStyle({ avatar: style.avatar, avatarTier: style.avatarTier, uniform: style.uniform })}
+          url={buildStyle({ avatar: style.avatar, avatarTier: style.avatarTier, number: style.number })}
           size={40}
         />
       );

@@ -73,27 +73,10 @@ export function bestTier(slot: Slot, key: string, owned: readonly string[]): Upp
   return t === 0 || t === 1 ? undefined : t;
 }
 
-/**
- * A jersey's sheen at each tier past I: II silver, III gold, then from IV its group's own (a Platinum jersey's
- * platinum, a Diamond's diamond, a Galaxy's prism); V keeps that sheen and adds sparkles of its color
- * (jerseySparkles). Each sheen replaces the last.
- */
-export type JerseyFoil = "silver" | "gold" | "platinum" | "diamond" | "prism";
-const TOP_FOIL: Record<"platinum" | "diamond" | "galaxy", JerseyFoil> = {
-  platinum: "platinum",
-  diamond: "diamond",
-  galaxy: "prism",
-};
-export const jerseyFoil = (
-  tier: Tier,
-  group: "platinum" | "diamond" | "galaxy" = "platinum",
-): JerseyFoil | undefined => (tier === 1 ? undefined : tier === 2 ? "silver" : tier === 3 ? "gold" : TOP_FOIL[group]);
-/** Whether a jersey's tier sparkles: V, in its sheen's color. */
-export const jerseySparkles = (tier: Tier): boolean => tier === 5;
-
 /** What each tier does, in a few words, for the locker. */
 export const TIER_BLURBS: Record<Slot, Record<UpperTier, string>> = {
-  jersey: { 2: "silver sheen", 3: "gold sheen", 4: "diamond sheen", 5: "prism" },
+  // Jerseys differ by kind: jerseyKits JERSEY_TIER_NAMES.
+  jersey: { 2: "", 3: "", 4: "", 5: "" },
   // Names differ by kind: nameColors NAME_TIER_BLURBS.
   color: { 2: "", 3: "", 4: "", 5: "" },
   // Rings differ by kind: ringStyles RING_TIER_BLURBS.

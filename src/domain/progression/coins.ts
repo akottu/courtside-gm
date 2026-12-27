@@ -66,7 +66,14 @@ export const COINS = {
   JERSEY_COST: 250, // A Platinum jersey (JERSEY_COSTS)
   /** A jersey's tier I by its group in the locker (its best season's rating tier): every jersey in a group costs the same. */
   JERSEY_COSTS: { platinum: 250, diamond: 1000, galaxy: 2500 } as const,
-  /** One of a team's two other kits (home, away or alt), bought once: every jersey of that team, in every era. */
+  /** A Colors, Teams or Premium jersey's tiers I to V (src/domain/progression/jerseyKits), the same gentle ramps as
+   *  the name colors. A Legend's tiers are JERSEY_COSTS times TIER_PRICE_STEPS. */
+  JERSEY_PRICES: {
+    colors: [1000, 1500, 2000, 2500, 3000],
+    teams: [2500, 3750, 5000, 6250, 7500],
+    premium: [10000, 15000, 20000, 25000, 30000],
+  } as const,
+  /** Retired: what a team's kit cost when kits were sold (refunds; tiers are the kits now). */
   TEAM_KIT_PRICE: 1000,
   /** Each tier of a name color, I to V, by its kind (src/domain/progression/nameColors): a gentle ramp, the five
    *  together 10,000 for a solid, 25,000 for a team's and 100,000 for a Premium name. */

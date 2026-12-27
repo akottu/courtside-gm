@@ -5,8 +5,6 @@ import assert from "node:assert/strict";
 import { COINS } from "@/domain/progression/coins";
 import {
   bestTier,
-  jerseyFoil,
-  jerseySparkles,
   slotTiers,
   ownedTier,
   parseTierItem,
@@ -104,26 +102,6 @@ test("a jersey's tiers IV and V cost tier I's price times their step", () => {
     [4, 5].map((t) => tierPrice(COINS.JERSEY_COST, t as 4 | 5)),
     [COINS.JERSEY_COST * COINS.TIER_PRICE_STEPS[3], COINS.JERSEY_COST * COINS.TIER_PRICE_STEPS[4]],
   );
-});
-
-test("a jersey's sheen at each tier: none, silver, gold, then its group's own from IV", () => {
-  const tiers = [1, 2, 3, 4, 5] as const;
-  assert.deepEqual(
-    tiers.map((t) => jerseyFoil(t, "galaxy")),
-    [undefined, "silver", "gold", "prism", "prism"],
-  );
-  assert.deepEqual(
-    [jerseyFoil(4, "diamond"), jerseyFoil(4, "platinum"), jerseyFoil(5, "diamond"), jerseyFoil(5, "platinum")],
-    ["diamond", "platinum", "diamond", "platinum"],
-  );
-});
-
-test("only tier V sparkles", () => {
-  assert.deepEqual(([1, 2, 3, 4, 5] as const).map(jerseySparkles), [false, false, false, false, true]);
-});
-
-test("a jersey without a known group takes the platinum sheen from IV", () => {
-  assert.equal(jerseyFoil(4), "platinum");
 });
 
 test("the jersey tier owned and worn reaches V", () => {

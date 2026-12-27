@@ -1,14 +1,12 @@
-import PlayerSilhouette from "./PlayerSilhouette";
-import type { Kit } from "@/domain/players/jerseyEras";
+import JerseyArt from "./JerseyArt";
 import PracticePinny from "./PracticePinny";
 import { parseStyle, ringArt, RINGS } from "@/domain/progression/cosmetics";
 import { beadCount, ringBand, type RingLayer } from "@/domain/progression/ringStyles";
-import { jerseyFoil, jerseySparkles, TIER_NAMES, type Tier } from "@/domain/progression/cosmeticTiers";
-import { jerseyGroup } from "@/domain/progression/lockerSlots";
-import { jerseyAvatarPlayer, jerseyKey } from "@/domain/players/jerseyAvatar";
+import { TIER_NAMES, type Tier } from "@/domain/progression/cosmeticTiers";
+import { jerseyAvatarPlayer } from "@/domain/players/jerseyAvatar";
 import { pinnyKit } from "@/domain/progression/practiceKits";
+import { avatarJerseyKey, DEFAULT_NUMBER, designedJerseyLabel, jerseyKit } from "@/domain/progression/jerseyKits";
 import { jerseyNumber } from "@/domain/types";
-import { kitSeason } from "@/domain/players/jerseyEras";
 
 function initials(name: string): string {
   const parts = name.trim().split(/\s+/).filter(Boolean);
@@ -42,7 +40,7 @@ export default function Avatar({ name, url, size = 32, className = "" }: AvatarP
       url={style.avatar}
       size={inner}
       tier={style.avatarTier ?? 1}
-      kit={style.uniform}
+      number={style.number}
       className={extra}
     />
   );
@@ -115,41 +113,34 @@ function Picture({
   url,
   size,
   tier,
-  kit,
+  number,
   className = "",
 }: {
   name: string | null;
   url: string | null;
   size: number;
-  /** A jersey's tier: II silver, III gold, IV its group's sheen, V that sheen sparkling (jerseyFoil). */
+  /** A jersey's tier (src/domain/progression/jerseyKits): which of its five looks. */
   tier: Tier;
-  /** The jersey's kit when it isn't the team's free one. */
-  kit?: Kit;
+  /** The GM's number, for a jersey that isn't a legend's. */
+  number?: string;
   className?: string;
 }) {
   const label = name ?? "GM";
   const dimension = { width: size, height: size };
 
-  const legend = jerseyAvatarPlayer(url);
-  if (legend) {
-    const foil = jerseyFoil(tier, jerseyGroup(jerseyKey(url) ?? "") ?? undefined);
+  const key = avatarJerseyKey(url);
+  const kit = key ? jerseyKit(key, tier) : null;
+  if (key && kit) {
+    const legend = jerseyAvatarPlayer(url);
+    const shown = legend ? String(jerseyNumber(legend)) : (number ?? DEFAULT_NUMBER);
+    const what = legend ? `${legend.name} #${jerseyNumber(legend)}` : `${designedJerseyLabel(key)} #${shown}`;
     return (
       <span
         style={dimension}
         className={`inline-block shrink-0 ${className}`}
-        title={`${label} · ${legend.name} #${jerseyNumber(legend)}${tier === 1 ? "" : ` ${TIER_NAMES[tier]}`}`}
+        title={`${label} · ${what}${tier === 1 ? "" : ` ${TIER_NAMES[tier]}`}`}
       >
-        <PlayerSilhouette
-          teams={legend.teams}
-          season={kitSeason(legend)}
-          colorway={kit}
-          number={jerseyNumber(legend)}
-          name={legend.name}
-          className="h-full w-full"
-          disc
-          foil={foil}
-          sparkles={jerseySparkles(tier)}
-        />
+        <JerseyArt kit={kit} number={shown} name={name} disc className="h-full w-full" label={`${label} · ${what}`} />
       </span>
     );
   }

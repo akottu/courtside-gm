@@ -4,7 +4,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import playersData from "@/content/players.json";
-import { JERSEY_MIN_RATING, jerseyCatalog, jerseyPlayers } from "@/domain/players/jerseyCatalog";
+import { FICTIONAL_ID, JERSEY_MIN_RATING, jerseyCatalog, jerseyPlayers } from "@/domain/players/jerseyCatalog";
 import { AVATAR_JERSEYS } from "@/domain/players/jerseyAvatar";
 import { JERSEY_PLAYERS, JERSEYS } from "@/domain/players/jerseyIndex.generated";
 import { TEAM_KITS } from "@/domain/players/jerseyEras";
@@ -31,12 +31,14 @@ test("config: every pool version rated 90+ has its jersey in the locker, named a
     .flatMap((f) => JSON.parse(readFileSync(join(DIR, f), "utf8")) as PoolEntry[]);
   const lockerIds = new Set(AVATAR_JERSEYS.map((j) => j.player.id));
   const names = new Map(AVATAR_JERSEYS.map((j) => [j.player.id, j.player.name]));
-  const missing = entries.filter((e) => e.rating >= JERSEY_MIN_RATING && !lockerIds.has(e.playerId));
+  // The movie teams' players (the Monstars, the Goon Squad) have no Legends jerseys.
+  const real = entries.filter((e) => e.playerId < FICTIONAL_ID);
+  const missing = real.filter((e) => e.rating >= JERSEY_MIN_RATING && !lockerIds.has(e.playerId));
   assert.deepEqual(
     missing.map((e) => e.name),
     [],
   );
-  const renamed = entries.filter((e) => e.rating >= JERSEY_MIN_RATING && names.get(e.playerId) !== e.name);
+  const renamed = real.filter((e) => e.rating >= JERSEY_MIN_RATING && names.get(e.playerId) !== e.name);
   assert.deepEqual(
     renamed.map((e) => `${e.name} is "${names.get(e.playerId)}"`),
     [],

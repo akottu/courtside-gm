@@ -1,26 +1,5 @@
 import { JERSEY_PATH, jerseyColors } from "@/domain/players/jerseyColors";
 import { jerseyArt } from "@/domain/players/jerseyDesigns";
-import type { JerseyFoil } from "@/domain/progression/cosmeticTiers";
-
-/** Where a tier V jersey's sparkles twinkle in and out: four-pointed stars around the number. */
-const GLINTS: [number, number, number][] = [
-  [30, 36, 0],
-  [70, 44, 0.4],
-  [36, 78, 0.8],
-  [66, 80, 1.2],
-  [50, 28, 1.6],
-  [24, 60, 2.0],
-];
-/** The sparkles' color, the sheen's own (a prism's go round its colors). */
-const SPARKLE: Record<JerseyFoil, string[]> = {
-  silver: ["#F8FAFC"],
-  gold: ["#FFE89A"],
-  platinum: ["#F5F3FF"],
-  diamond: ["#DDF7FF"],
-  prism: ["#FF8FB0", "#FFE680", "#7DFFD0", "#7DCBFF", "#D38CFF"],
-};
-const glint = (x: number, y: number) =>
-  `M${x} ${y - 5} L${x + 1.4} ${y - 1.4} L${x + 5} ${y} L${x + 1.4} ${y + 1.4} L${x} ${y + 5} L${x - 1.4} ${y + 1.4} L${x - 5} ${y} L${x - 1.4} ${y - 1.4} Z`;
 
 interface PlayerSilhouetteProps {
   teams: string[] | undefined;
@@ -29,11 +8,6 @@ interface PlayerSilhouetteProps {
   name?: string;
   /** Tailwind sizing for the square frame, e.g. "h-24 w-24". */
   className?: string;
-  /** A jersey's tier past I (jerseyFoil): a silver (II) or gold (III) sheen sweeps across it, then from IV its
-   *  group's: platinum, diamond, or a prism's rainbow. */
-  foil?: JerseyFoil;
-  /** Tier V: sparkles of the sheen's color twinkle in and out. */
-  sparkles?: boolean;
   /** One of the team's other kits ("home", "alt") or colorways ("white"), or the usual jersey. */
   colorway?: string;
   /** The season he wore it (its end year): picks the team's look of that era (src/domain/players/jerseyEras.ts). */
@@ -45,59 +19,11 @@ interface PlayerSilhouetteProps {
   disc?: boolean;
 }
 
-/** The light that sweeps across a jersey: silver, gold, icy, or a prism's rainbow. */
-const FOIL_STOPS: Record<JerseyFoil, [string, string, number][]> = {
-  silver: [
-    ["0", "#94A3B8", 0],
-    ["0.35", "#CBD5E1", 0.7],
-    ["0.5", "#F8FAFC", 0.9],
-    ["0.65", "#94A3B8", 0.7],
-    ["1", "#94A3B8", 0],
-  ],
-  gold: [
-    ["0", "#FFD54A", 0],
-    ["0.35", "#FFE89A", 0.7],
-    ["0.5", "#FFF6D6", 0.9],
-    ["0.65", "#F5B800", 0.7],
-    ["1", "#F5B800", 0],
-  ],
-  platinum: [
-    ["0", "#E9E5FF", 0],
-    ["0.3", "#F1EEFF", 0.8],
-    ["0.5", "#FFFFFF", 1],
-    ["0.7", "#D9D4F5", 0.8],
-    ["1", "#D9D4F5", 0],
-  ],
-  diamond: [
-    ["0", "#BFEFFF", 0],
-    ["0.35", "#DDF7FF", 0.75],
-    ["0.5", "#FFFFFF", 0.95],
-    ["0.65", "#A8E4FF", 0.75],
-    ["1", "#A8E4FF", 0],
-  ],
-  prism: [
-    ["0", "#FF5C8A", 0],
-    ["0.2", "#FF5C8A", 0.6],
-    ["0.4", "#FFD84D", 0.6],
-    ["0.6", "#4DFFB8", 0.6],
-    ["0.8", "#4DB8FF", 0.6],
-    ["1", "#B84DFF", 0],
-  ],
-};
-
 /** A number's outline color: the first of these that isn't the number's own color (white failing that). */
 function outlineFor(number: string, candidates: (string | undefined)[]): string {
   const same = (a: string, b: string) => a.toUpperCase() === b.toUpperCase();
   return candidates.find((c): c is string => !!c && !same(c, number)) ?? "#FFFFFF";
 }
-
-/** The edge each metal sheen draws round the jersey. */
-const EDGE: Record<Exclude<JerseyFoil, "prism">, string> = {
-  silver: "#CBD5E1",
-  gold: "#F5C542",
-  platinum: "#E4E0FF",
-  diamond: "#BDEBFF",
-};
 
 /**
  * Team-colored jersey with the player's number, used in place of a player
@@ -109,8 +35,6 @@ export default function PlayerSilhouette({
   number,
   name,
   className = "",
-  foil,
-  sparkles,
   colorway,
   season,
   disc,
@@ -123,7 +47,6 @@ export default function PlayerSilhouette({
   const label = number === undefined ? "" : String(number);
   const team = (teams?.[0] ?? "").replace(/[^A-Za-z0-9]/g, "");
   // Ids for the clips and gradients: the same jersey always draws the same defs.
-  const foilId = foil && `foil-${foil}-${label}-${team}${colorway ? `-${colorway}` : ""}`;
   const artId =
     (art.shapes.length > 0 || art.fade) &&
     `jersey-${team}${colorway ? `-${colorway}` : ""}${season ? `-${season}` : ""}`;
@@ -151,18 +74,6 @@ export default function PlayerSilhouette({
                 <stop offset={art.fade.end} stopColor={art.fade.to} />
               </linearGradient>
             )}
-          </defs>
-        )}
-        {foilId && (
-          <defs>
-            <clipPath id={`${foilId}-clip`}>
-              <path d={JERSEY_PATH} />
-            </clipPath>
-            <linearGradient id={`${foilId}-light`} x1="0" y1="0" x2="1" y2="0.35">
-              {FOIL_STOPS[foil!].map(([offset, color, opacity]) => (
-                <stop key={offset} offset={offset} stopColor={color} stopOpacity={opacity} />
-              ))}
-            </linearGradient>
           </defs>
         )}
         <g transform={disc ? "translate(50 52) scale(0.82) translate(-50 -50)" : undefined}>
@@ -206,33 +117,6 @@ export default function PlayerSilhouette({
               {label}
             </text>
           )}
-          {foilId && (
-            <g clipPath={`url(#${foilId}-clip)`}>
-              <rect
-                className={foil === "prism" ? "cosmetic-foil-holo" : "cosmetic-foil"}
-                x={foil === "prism" ? -60 : -40}
-                y="0"
-                width={foil === "prism" ? 60 : 40}
-                height="100"
-                fill={`url(#${foilId}-light)`}
-              />
-            </g>
-          )}
-          {/* Every sheen but the prism gets an edge of its metal. */}
-          {foil && foil !== "prism" && (
-            <path d={JERSEY_PATH} fill="none" stroke={EDGE[foil]} strokeWidth="2" strokeLinejoin="round" />
-          )}
-          {foil &&
-            sparkles &&
-            GLINTS.map(([x, y, delay], i) => (
-              <path
-                key={`${x}-${y}`}
-                d={glint(x, y)}
-                fill={SPARKLE[foil][i % SPARKLE[foil].length]}
-                className="cosmetic-glint"
-                style={{ animationDelay: `${delay}s` }}
-              />
-            ))}
         </g>
       </svg>
     </div>

@@ -35,11 +35,11 @@ const EARNED_BY = ACHIEVEMENTS.find((a) => a.reward?.kind === "jersey" && a.rewa
 
 type Look = { coins: number; purchased_cosmetics: string[]; avatar_url: string | null };
 
-/** The jersey's tile in the Shop's Style tab (where the player starts), under its group's chip. */
+/** The jersey's tile in the Shop's Style tab (where the player starts), under the Legends chip. */
 async function jerseyTile(jp: JourneyPage) {
   await jp.page
     .getByRole("group", { name: "Categories" })
-    .getByRole("button", { name: CATEGORY_LABELS[GROUP] })
+    .getByRole("button", { name: CATEGORY_LABELS.legends })
     .click();
   return jp.page.getByRole("button", { name: new RegExp(`^${LEGEND.name}, number ${LEGEND.number}`) });
 }

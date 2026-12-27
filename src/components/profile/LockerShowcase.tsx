@@ -54,7 +54,12 @@ export default function LockerShowcase({ displayName, style }: { displayName: st
                 className="absolute -translate-x-1/2 -translate-y-1/2 drop-shadow-[0_2px_3px_rgba(0,0,0,0.6)]"
                 style={{ left: `${(s.x / 50) * 100}%`, top: `${(s.y / 47) * 100}%`, width: s.you ? "18%" : "13%" }}
               >
-                <ShowcaseJersey style={style} numbered={Boolean(s.you)} className="aspect-[84/92] w-full" />
+                <ShowcaseJersey
+                  style={style}
+                  name={displayName}
+                  numbered={Boolean(s.you)}
+                  className="aspect-[84/94] w-full"
+                />
               </div>
             ))}
           </div>
