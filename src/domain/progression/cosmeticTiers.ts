@@ -1,12 +1,12 @@
 import { COINS } from "./coins";
 
 /**
- * Every cosmetic comes in five tiers (SLOT_TOP_TIER). Tier I is bought (a few
- * Premium courts are earned through an achievement first); II to V are upgrades
- * bought on top, each needing the one below. Names, rings and banners build up a
- * look at a time and only move at V (nameColors.ts, ringStyles.ts,
- * bannerStyles.ts); courts climb their ladder below. Jerseys have their own
- * ladder of sheens: silver, gold, diamond, prism.
+ * Every cosmetic comes in five tiers (SLOT_TOP_TIER). Tier I is bought; II to V
+ * are upgrades bought on top, each needing the one below. Names, rings and
+ * banners build up a look at a time and only move at V (nameColors.ts,
+ * ringStyles.ts, bannerStyles.ts); a court is a whole different floor at each
+ * tier and never moves (courtStyles.ts). Jerseys have their own ladder of
+ * sheens: silver, gold, diamond, prism.
  *
  * Owned tiers are cosmetic ids in profiles.purchased_cosmetics: tier I is the
  * bare id ("ring:SKY", "jersey:23", "court:BOS"), the others carry "@2" to
@@ -74,40 +74,6 @@ export function bestTier(slot: Slot, key: string, owned: readonly string[]): Upp
 }
 
 /**
- * What a court shows at a tier. A court with a story (the Premium ones): spotlights from II, then its story an act
- * at a time, III to V (one, two, then all three acts). Any other court climbs COURT_LADDER, keeping each tier's
- * effects on the way up. Either way it keeps what it does at tier I.
- */
-export function courtTierShow(
-  hasStory: boolean,
-  base: readonly CourtEffect[],
-  tier: Tier,
-): { effects: Set<CourtEffect>; acts: 0 | 1 | 2 | 3 } {
-  const effects = new Set(base);
-  if (!hasStory) {
-    for (const t of [2, 3, 4, 5] as const) if (t <= tier) COURT_LADDER[t].forEach((e) => effects.add(e));
-    return { effects, acts: 0 };
-  }
-  if (tier >= 2) effects.add("spotlight");
-  return { effects, acts: tier <= 2 ? 0 : ((tier - 2) as 1 | 2 | 3) };
-}
-
-/**
- * A court's effects. Tier I looks some Premium courts have: "shimmer" (a polished floor with a light sweeping
- * across) and "glow" (glowing lines). The rest are what tiers add (COURT_LADDER): "mirror" (the floor reflects the
- * lane, under a gloss), "cityGlow" (the city's name on the apron glows), "led" (lights running along the lines),
- * "pulse" (the center mark pulses, sending a shimmer across the floor each time), "spotlight", "confetti" (bursts of
- * it in the court's colors).
- */
-export type CourtEffect = "shimmer" | "glow" | "mirror" | "cityGlow" | "led" | "pulse" | "spotlight" | "confetti";
-/** What each tier adds to a court without a story, on top of the tiers below it. */
-export const COURT_LADDER: Record<UpperTier, readonly CourtEffect[]> = {
-  2: ["mirror", "cityGlow"],
-  3: ["led"],
-  4: ["pulse"],
-  5: ["spotlight", "confetti"],
-};
-/**
  * A jersey's sheen at each tier past I: II silver, III gold, then from IV its group's own (a Platinum jersey's
  * platinum, a Diamond's diamond, a Galaxy's prism); V keeps that sheen and adds sparkles of its color
  * (jerseySparkles). Each sheen replaces the last.
@@ -132,24 +98,11 @@ export const TIER_BLURBS: Record<Slot, Record<UpperTier, string>> = {
   color: { 2: "", 3: "", 4: "", 5: "" },
   // Rings differ by kind: ringStyles RING_TIER_BLURBS.
   ring: { 2: "", 3: "", 4: "", 5: "" },
-  court: { 2: "mirror shine, the city glows", 3: "LED lines", 4: "center pulse", 5: "spotlights and confetti" },
+  // Courts: courtStyles COURT_TIER_BLURBS.
+  court: { 2: "", 3: "", 4: "", 5: "" },
   // Banners differ by kind: bannerStyles BANNER_TIER_BLURBS.
   header: { 2: "", 3: "", 4: "", 5: "" },
 };
-
-/**
- * A court's trim: from tier II a metal edge round it, the same metals as a jersey's sheens, so the tier
- * reads at a glance even held still (src/components/ui/TierTrim).
- */
-export type TierTrim = "silver" | "gold" | "diamond" | "prism";
-export const TIER_TRIM: Record<UpperTier, TierTrim> = { 2: "silver", 3: "gold", 4: "diamond", 5: "prism" };
-export const TRIM_LABELS: Record<TierTrim, string> = {
-  silver: "Silver trim",
-  gold: "Gold trim",
-  diamond: "Diamond trim",
-  prism: "Prism trim",
-};
-export const trimOf = (tier: Tier): TierTrim | null => (tier === 1 ? null : TIER_TRIM[tier]);
 
 /** A worn court or header with its tier, as one value ("BOS", "BOS@3") for the parts that draw it. */
 export const withTier = (id: string | undefined, tier: UpperTier | undefined): string | undefined =>

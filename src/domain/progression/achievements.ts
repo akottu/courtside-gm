@@ -2,7 +2,6 @@ import { LEGACY_AFTER, MODE_UNLOCK_GAMES, MODE_UNLOCKS, REPLACED_MODES } from ".
 import playersData from "@/content/players.json";
 import { FRANCHISES, franchiseOf } from "./cosmetics";
 import { RETRO_TEAMS } from "./franchises";
-import { PREMIUM_SETS, setItem } from "./premiumCosmetics";
 import type { GameRecord, SavedRosterSlot } from "@/domain/gameRecord";
 import { AVATAR_JERSEYS, AVATAR_PLAYERS } from "@/domain/players/jerseyAvatar";
 import { STARTING_BUDGET, type Player } from "@/domain/types";
@@ -3949,31 +3948,6 @@ for (const [id, name, description, test] of PREMIUM_GOALS)
   if (!A.some((a) => a.id === id)) add("Milestones", id, name, description, test);
 
 /**
- * Each Premium court and the achievement that unlocks it: a Premium set's (premiumCosmetics PREMIUM_SETS) and each
- * story court's. Name colors, rings and banners are just bought, Premium ones included.
- * Easiest first within a slot: the harder the achievement, the flashier the item.
- */
-export const PREMIUM_UNLOCKS: [achievement: string, reward: Reward, label: string][] = [
-  // Story courts
-  ["daily-champions-5", { kind: "court", id: "ring-season" }, "Ring Season court"],
-  ["pools-10x10", { kind: "court", id: "usa" }, "Team USA court"],
-  ["daily-15-themes", { kind: "court", id: "theme-park" }, "Theme Park court"],
-  ["beat-legend-10", { kind: "court", id: "rucker" }, "Rucker Park court"],
-  ["streak-25", { kind: "court", id: "heat-check" }, "Heat Check court"],
-  ["daily-all-themes", { kind: "court", id: "all-star" }, "All-Star court"],
-  ["beat-top-100", { kind: "court", id: "gold" }, "Gold Rush court"],
-  ["group-win-8", { kind: "court", id: "midnight" }, "Midnight court"],
-  ["beat-hof-25", { kind: "court", id: "hall-of-fame" }, "Hall of Fame court"],
-  ["won-750", { kind: "court", id: "finals" }, "The Finals court"],
-  ["blacktop-250", { kind: "court", id: "blacktop" }, "Blacktop court"],
-  ["ch-weeks-40", { kind: "court", id: "marble" }, "Marble court"],
-  // The sets
-  ...PREMIUM_SETS.flatMap((set): [string, Reward, string][] => [
-    [set.achievement, { kind: "court", id: setItem(set) }, `${set.label} court`],
-  ]),
-];
-
-/**
  * New names for achievements whose name another achievement, a set or a court already had (the ids keep): every
  * achievement and every Premium look has a name of its own.
  */
@@ -4012,7 +3986,8 @@ const RENAMED: Record<string, string> = {
 };
 for (const a of A) if (RENAMED[a.id]) a.name = RENAMED[a.id];
 
-// Every other color and ring reward is gone (with its "Unlocks the …" line): those items are just bought now.
+// Every color, ring, court and banner reward is gone (with its "Unlocks the …" line): those items are just bought
+// now. Only jerseys are earned.
 for (const a of A) {
   if (a.reward && a.reward.kind !== "jersey") {
     delete a.reward;
@@ -4020,21 +3995,6 @@ for (const a of A) {
   }
   if (a.reward) a.rewards = [a.reward];
 }
-const unlockLabels = new Map<string, string[]>();
-for (const [id, reward, label] of PREMIUM_UNLOCKS) {
-  const a = A.find((x) => x.id === id);
-  if (!a) throw new Error(`No achievement ${id} for the ${label}`);
-  a.rewards = [...(a.rewards ?? []), reward];
-  a.reward ??= reward;
-  unlockLabels.set(id, [...(unlockLabels.get(id) ?? []), label.startsWith("The ") ? label : `the ${label}`]);
-}
-// One line for everything an achievement unlocks: "Unlocks the Dynasty court."
-for (const [id, labels] of Array.from(unlockLabels)) {
-  const a = A.find((x) => x.id === id)!;
-  const list = labels.length > 1 ? `${labels.slice(0, -1).join(", ")} and ${labels.at(-1)}` : labels[0];
-  a.description = `${a.description} Unlocks ${list}.`;
-}
-
 export const ACHIEVEMENTS: AchievementInfo[] = A.map(({ test: _test, ...info }) => {
   void _test;
   return info;
@@ -4235,21 +4195,4 @@ export function unlockedRewards(unlocked: Map<string, string> | Set<string>) {
       else headers.add(r.id);
     }
   return { jerseys, colors, rings, courts, headers };
-}
-
-/** The achievement that unlocks a Premium item ("ring", "galaxy"), or undefined for anything else. */
-export function premiumUnlock(slot: "color" | "ring" | "court" | "header", key: string): AchievementInfo | undefined {
-  const hit = PREMIUM_UNLOCKS.find(([, r]) => r.kind === slot && r.id === key);
-  return hit ? achievementById.get(hit[0]) : undefined;
-}
-
-/**
- * The achievement a cosmetic purchase needs first ("court:usa" → the one that unlocks the Team USA
- * court), or undefined when anyone can buy it. Upgrades ("court:usa@2") need the item itself instead.
- */
-export function purchaseNeedsAchievement(item: string): AchievementInfo | undefined {
-  const [slot, key] = item.split(":");
-  if (!key || key.includes("@")) return undefined;
-  if (slot !== "color" && slot !== "ring" && slot !== "court" && slot !== "header") return undefined;
-  return premiumUnlock(slot, key);
 }

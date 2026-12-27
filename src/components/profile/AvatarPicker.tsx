@@ -35,7 +35,6 @@ import TileOverlay from "./TileOverlay";
 import CourtShop from "./CourtShop";
 import HeaderShop from "./HeaderShop";
 import KitShop from "./KitShop";
-import PremiumSetNote from "./PremiumSetNote";
 import { kitToWear } from "@/domain/progression/teamKits";
 import LockerSlots from "./LockerSlots";
 import { bestTier } from "@/domain/progression/cosmeticTiers";
@@ -263,7 +262,6 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
       )}
       {error && <p className="mt-2 text-xs text-red-400">{error}</p>}
       {unlocked === null && <p className="mt-3 text-xs text-neutral-600">Checking your games&hellip;</p>}
-      {(tab === "color" || tab === "ring") && category === "premium" && <PremiumSetNote className="mt-3" />}
 
       {tab === "jersey" && category === "default" && (
         <>
@@ -467,7 +465,6 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
       {tab === "court" && (
         <CourtShop
           category={category}
-          unlocked={unlocked ? rewards.courts : null}
           style={style}
           owned={purchasedCosmetics}
           coins={coins}

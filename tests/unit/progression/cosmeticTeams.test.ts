@@ -1,6 +1,7 @@
 /**
- * Action: the locker's teams (src/domain/progression/franchises.ts): the 30 franchises and the retro
- * teams, their place A to Z, and their colors for name colors, rings, banners and courts.
+ * Action: the locker's teams (src/domain/progression/franchises.ts): the 30 franchises and two retro
+ * teams (the SuperSonics and the Bobcats), their place A to Z, and their colors for name colors, rings, banners and
+ * courts.
  *
  * Sad path: an id that isn't a team's. Invalid input: an empty id.
  */
@@ -14,7 +15,8 @@ import { cosmeticTeamIndex, cosmeticTeamLook, isCosmeticTeam, RETRO_TEAMS } from
 test("franchises and retro teams are both locker teams, in A to Z order", () => {
   assert.ok(isCosmeticTeam("LAL") && isCosmeticTeam("SEA"));
   assert.ok(cosmeticTeamIndex("PHI") < cosmeticTeamIndex("BOS"), "76ers first");
-  assert.equal(cosmeticTeamIndex("VAN"), cosmeticTeamIndex("MEM") + 1, "Vancouver beside Memphis");
+  assert.equal(cosmeticTeamIndex("CHB"), cosmeticTeamIndex("PHI") + 1, "the Bobcats right after the 76ers, by name");
+  assert.equal(isCosmeticTeam("VAN"), false, "the other retro teams aren't locker teams");
 });
 
 test("a franchise's colors are its team look; a retro team's are its own", () => {

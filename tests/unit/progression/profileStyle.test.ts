@@ -67,7 +67,7 @@ test("a premium look (set ring and color with tiers, court, header) reads back e
 });
 
 test("a court or header alone is enough to store a style, not just the avatar", () => {
-  assert.deepEqual(parseStyle(buildStyle({ avatar: "none", court: "finals" })), { avatar: "none", court: "finals" });
+  assert.deepEqual(parseStyle(buildStyle({ avatar: "none", court: "dynasty" })), { avatar: "none", court: "dynasty" });
   assert.deepEqual(parseStyle(buildStyle({ avatar: null, header: "LAL" })), { avatar: null, header: "LAL" });
 });
 

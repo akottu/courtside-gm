@@ -3,7 +3,6 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { HttpError } from "./apiServer";
 import { cosmeticPrice } from "@/domain/progression/lockerSlots";
 import { tierNeeds } from "@/domain/progression/cosmeticTiers";
-import { purchasePieces } from "@/domain/progression/lockerSlots";
 
 export type ShopColumn = "purchased_pools" | "purchased_cosmetics";
 export type BuyResult = "bought" | "owned" | "poor" | "needs";
@@ -17,8 +16,7 @@ export function cosmeticCost(id: string): number | null {
 }
 
 /**
- * Deduct `cost` and append `item` to the profile's `column` (with the rest of
- * its Premium set, if it's a set's piece: purchasePieces), unless already
+ * Deduct `cost` and append `item` to the profile's `column`, unless already
  * owned, or (an upgrade to tier II to V) the tier below it isn't ("needs").
  * Compare-and-swap on the coin balance, so two purchases at once can't both
  * spend the same coins. Used by /api/purchase and by the AI GMs' shopping.
@@ -35,17 +33,14 @@ export async function buyItem(
     if (!profile) throw new HttpError(404, "Profile not found.");
     const row = profile as unknown as Record<string, unknown>;
     const owned = (row[column] as string[] | null) ?? [];
-    // A Premium set's piece comes with the rest of the set (purchasePieces).
-    const pieces = column === "purchased_cosmetics" ? purchasePieces(item) : [item];
-    const missing = pieces.filter((piece) => !owned.includes(piece));
-    if (missing.length === 0) return "owned";
+    if (owned.includes(item)) return "owned";
     const needs = column === "purchased_cosmetics" ? tierNeeds(item) : null;
     if (needs && !owned.includes(needs)) return "needs";
     const coins = Number(row.coins ?? 0);
     if (coins < cost) return "poor";
     const { data: updated } = await db
       .from("profiles")
-      .update({ coins: coins - cost, [column]: [...owned, ...missing] })
+      .update({ coins: coins - cost, [column]: [...owned, item] })
       .eq("id", userId)
       .eq("coins", coins)
       .select("id");

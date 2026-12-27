@@ -3,7 +3,6 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { COINS } from "@/domain/progression/coins";
 import { achievementCoins, achievementTier, backPayPlan } from "@/domain/progression/achievementTiers";
-import { purchaseNeedsAchievement } from "@/domain/progression/achievements";
 
 // From src/content/achievementTiers.json: one of each tier.
 const BRONZE = "won-1";
@@ -41,15 +40,4 @@ test("with a cap, back pay stops at it: the last one paid is cut to land on the 
     plan.reduce((s, p) => s + p.coins, 0),
     cap,
   );
-});
-
-test("a Premium item unlocked by an achievement needs it; an upgrade, a Premium ring, a team court or a jersey doesn't", () => {
-  assert.equal(purchaseNeedsAchievement("court:usa")?.id, "pools-10x10");
-  assert.equal(purchaseNeedsAchievement("court:set-dynasty")?.id, "won-500");
-  assert.equal(purchaseNeedsAchievement("header:dynasty"), undefined, "Premium banners are just bought");
-  assert.equal(purchaseNeedsAchievement("ring:dynasty"), undefined, "Premium rings are just bought");
-  assert.equal(purchaseNeedsAchievement("court:usa@2"), undefined, "an upgrade needs the item itself");
-  assert.equal(purchaseNeedsAchievement("court:BOS"), undefined);
-  assert.equal(purchaseNeedsAchievement("jersey:1"), undefined);
-  assert.equal(purchaseNeedsAchievement("nonsense"), undefined);
 });

@@ -14,7 +14,7 @@ import {
 import { useAuth } from "./AuthContext";
 import { buildStyle, NAME_COLORS, parseStyle, RINGS, type ProfileStyle } from "@/domain/progression/cosmetics";
 import { kitForId } from "@/domain/progression/practiceKits";
-import { COURTS } from "@/domain/progression/premiumCosmetics";
+import { COURTS } from "@/domain/progression/courtStyles";
 import { BANNERS } from "@/domain/progression/bannerStyles";
 import { loadUserGames } from "@/data/gameHistory";
 import { fetchCenturyEvents, fetchGroupEvents, fetchSavedUnlocks } from "@/data/achievementEvents";

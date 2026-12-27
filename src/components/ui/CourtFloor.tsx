@@ -1,14 +1,18 @@
 import type { ReactNode } from "react";
-import CourtLines from "./CourtLines";
-import type { Court, Floor } from "@/domain/progression/premiumCosmetics";
-import { courtOf } from "@/domain/progression/cosmeticMixes";
+import CourtArt from "./CourtArt";
+import { courtLook, type CourtLook } from "@/domain/progression/courtStyles";
+import { contrast, firstHex, floorBase } from "@/domain/progression/courtPaint";
 import { splitTier } from "@/domain/progression/cosmeticTiers";
 
-const LIGHT_FLOORS: ReadonlySet<Floor> = new Set<Floor>(["marble", "cream", "blonde", "grey", "gold"]);
+/** A light floor (white shows on it less than black does) needs a deeper wash for the roster's text to read. */
+const lightFloor = (look: CourtLook) => {
+  const f = floorBase(look);
+  return contrast("#FFFFFF", f) < contrast("#0A0A0A", f);
+};
 
 /**
- * A GM's court (src/domain/progression/premiumCosmetics) drawn behind what's
- * inside it: a half court at its true shape (CourtLines), never shorter than
+ * A GM's court (src/domain/progression/courtStyles) drawn behind what's
+ * inside it: a half court at its true shape (CourtArt), never shorter than
  * one, with the roster centered on it, clear of the city band and the lines.
  * A light wash keeps the roster readable; the rows on it go see-through
  * (`on-court`, PlayerCard) so the floor shows. With no court it draws nothing
@@ -38,7 +42,7 @@ export default function CourtFloor({
   children: ReactNode;
 }) {
   const worn = splitTier(court);
-  const c = courtOf(worn.id);
+  const c = courtLook(worn.id, worn.tier);
   if (!c) {
     const body = (
       <>
@@ -51,10 +55,10 @@ export default function CourtFloor({
   // As a card (frame), the court is the whole card's background; as a panel, its own rounded box.
   const surface = (
     <div className={`on-court relative overflow-hidden ${frame ?? "rounded-2xl px-4 pb-6 pt-8"}`}>
-      <CourtLines court={c} tier={worn.tier} />
+      <CourtArt look={c} />
       {/* Light floors need a deeper wash for the roster's text to read. */}
       <div
-        className={`pointer-events-none absolute inset-0 ${LIGHT_FLOORS.has(c.floor) ? "bg-neutral-950/55" : "bg-neutral-950/30"}`}
+        className={`pointer-events-none absolute inset-0 ${lightFloor(c) ? "bg-neutral-950/55" : "bg-neutral-950/30"}`}
         aria-hidden
       />
       {/* At least a half court tall (50:47), the roster centered on it, inside the boundary: clear of the city
@@ -77,16 +81,16 @@ export default function CourtFloor({
   );
 }
 
-/** The bench under a court: in the court's paint with its trim. Always just "Bench", whatever the court. */
-function CourtBench({ court, className, children }: { court?: Court; className: string; children: ReactNode }) {
+/** The bench under a court: in its lane's color, edged in its band's. Always just "Bench", whatever the court. */
+function CourtBench({ court, className, children }: { court?: CourtLook; className: string; children: ReactNode }) {
   return (
     <div
       className={`on-court relative mt-3 overflow-hidden rounded-2xl border-t-4 px-3 pb-3 pt-2 ${court ? "" : "border-neutral-800 bg-neutral-900/50"}`}
       style={
         court
           ? {
-              borderColor: court.trim,
-              background: `linear-gradient(180deg, ${court.paint}, ${court.apron?.color ?? court.paint})`,
+              borderColor: court.keyEdge ?? court.apron.color,
+              background: `linear-gradient(180deg, ${firstHex(court.key, court.apron.color)}, ${court.apron.color})`,
             }
           : undefined
       }
@@ -116,9 +120,9 @@ export function Bench({
   className?: string;
   children: ReactNode;
 }) {
-  const id = splitTier(court).id;
+  const worn = splitTier(court);
   return (
-    <CourtBench court={courtOf(id ?? undefined)} className={className}>
+    <CourtBench court={courtLook(worn.id, worn.tier)} className={className}>
       {children}
     </CourtBench>
   );

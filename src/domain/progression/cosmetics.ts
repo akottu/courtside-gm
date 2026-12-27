@@ -3,7 +3,7 @@ import { KITS as TEAM_KIT_NAMES, type Kit } from "@/domain/players/jerseyEras";
 import { SLOT_TOP_TIER, withTier, type Slot, type UpperTier } from "./cosmeticTiers";
 import { isKitKey, kitById, kitKey, pinnyAvatar, pinnyKit, type KitId } from "./practiceKits";
 import { COLOR_FAMILIES, FAMILY_SHADES, type ColorFamily } from "./colorFamilies";
-import { courtOf } from "./cosmeticMixes";
+import { courtOf } from "./courtStyles";
 import { bannerOf } from "./bannerStyles";
 
 export { COLOR_FAMILIES, FAMILY_SHADES, type ColorFamily };
@@ -24,8 +24,7 @@ export { COLOR_FAMILIES, FAMILY_SHADES, type ColorFamily };
  * ever empty, and a photo is never shown (the kit's pinny is). Only a value
  * with no kit (a guest, the CPU) has empty slots.
  *
- * Name colors and rings are just bought; some Premium courts and banners are earned through an achievement first
- * (src/domain/progression/achievements.ts PREMIUM_UNLOCKS).
+ * Name colors, rings, banners and courts are just bought.
  */
 
 export interface ProfileStyle {
@@ -67,7 +66,7 @@ export function parseStyle(value: string | null | undefined): ProfileStyle {
     const str = (v: unknown) => (typeof v === "string" && v ? v : undefined);
     const ring = ringOf(str(raw.r)) ? (raw.r as string) : undefined;
     const color = str(raw.c) && NAME_COLORS[raw.c as string] ? (raw.c as string) : undefined;
-    // A court from the table or one built (cosmeticMixes); a banner from its table.
+    // A court and a banner from their tables.
     const court = str(raw.k) && courtOf(raw.k as string) ? (raw.k as string) : undefined;
     const header = str(raw.h) && bannerOf(raw.h as string) ? (raw.h as string) : undefined;
     const kit = kitById(raw.d)?.id;

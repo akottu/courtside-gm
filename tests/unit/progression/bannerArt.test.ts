@@ -27,7 +27,7 @@ test("the banners match the names: the same twelve solids and team colors, and e
     assert.deepEqual([banner.label, banner.colors], [name.label, name.colors], id);
   }
   const count = (kind: string) => Object.values(BANNERS).filter((b) => b.kind === kind).length;
-  assert.deepEqual([count("solid"), count("team"), count("premium")], [12, 40, 16]);
+  assert.deepEqual([count("solid"), count("team"), count("premium")], [12, 32, 16]);
 });
 
 test("a solid (Sky Hook): plain, outlined in a pale tint, a net of its dark shade, then four panels with a shine", () => {

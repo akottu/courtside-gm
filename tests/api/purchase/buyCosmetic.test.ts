@@ -9,7 +9,7 @@ import assert from "node:assert/strict";
 import { COINS } from "@/domain/progression/coins";
 import { cosmeticPrice, tierOnePrice } from "@/domain/progression/lockerSlots";
 import { errorOf, post, useLocalStack, type TestPlayer } from "../../helpers/localSupabase";
-import { earnAchievements, playerWithProfile, profileOf, raceBefore, writeTo } from "../../helpers/economyApi";
+import { playerWithProfile, profileOf, raceBefore, writeTo } from "../../helpers/economyApi";
 
 const { admin } = useLocalStack();
 // Imported after useLocalStack(): the route's admin client reads the local stack's settings on first use.
@@ -90,14 +90,13 @@ describe("buying a cosmetic", { concurrency: true }, () => {
     assert.deepEqual(await wallet(player), { coins: 1000, cosmetics: [RING] });
   });
 
-  test("a premium set's court is bought once its achievement is earned, and upgraded on its own", async () => {
-    const [I, II] = COINS.PREMIUM_PRICES;
+  test("a Premium court is just bought, with no achievement, at its own price, and upgraded on its own", async () => {
+    const [I, II] = COINS.COURT_PRICES.premium;
     const player = await playerWith(I + II + 7);
-    await earnAchievements(player.id, ["won-500"]); // the set's achievement (Win 500 series)
-    assert.equal((await buy({ kind: "cosmetic", id: "court:set-dynasty" }, player)).status, 200);
-    assert.deepEqual(await wallet(player), { coins: II + 7, cosmetics: ["court:set-dynasty"] });
-    assert.equal((await buy({ kind: "cosmetic", id: "court:set-dynasty@2" }, player)).status, 200);
-    assert.deepEqual(await wallet(player), { coins: 7, cosmetics: ["court:set-dynasty", "court:set-dynasty@2"] });
+    assert.equal((await buy({ kind: "cosmetic", id: "court:dynasty" }, player)).status, 200);
+    assert.deepEqual(await wallet(player), { coins: II + 7, cosmetics: ["court:dynasty"] });
+    assert.equal((await buy({ kind: "cosmetic", id: "court:dynasty@2" }, player)).status, 200);
+    assert.deepEqual(await wallet(player), { coins: 7, cosmetics: ["court:dynasty", "court:dynasty@2"] });
   });
 
   test("a Premium name color is just bought, with no achievement, at its own price, and comes on its own", async () => {
@@ -124,11 +123,11 @@ describe("buying a cosmetic", { concurrency: true }, () => {
     assert.deepEqual(await wallet(player), { coins: 3, cosmetics: ["header:dynasty", "header:dynasty@2"] });
   });
 
-  test("a set's retired banner isn't for sale (400) and charges nothing", async () => {
-    const player = await playerWith(COINS.PREMIUM_PRICES[0]);
-    await earnAchievements(player.id, ["won-1000"]);
-    assert.equal((await errorOf(await buy({ kind: "cosmetic", id: "header:set-gold" }, player))).status, 400);
-    assert.deepEqual(await wallet(player), { coins: COINS.PREMIUM_PRICES[0], cosmetics: [] });
+  test("a retired court (a set's, a story's) and a retired team's name color aren't for sale (400) and charge nothing", async () => {
+    const player = await playerWith(100_000);
+    for (const id of ["court:set-gold", "court:usa", "court:mix-fade", "color:VAN", "court:VIR"])
+      assert.equal((await errorOf(await buy({ kind: "cosmetic", id }, player))).status, 400, id);
+    assert.deepEqual(await wallet(player), { coins: 100_000, cosmetics: [] });
   });
 
   test("a court and a banner are bought at their own prices", async () => {
@@ -172,16 +171,6 @@ describe("buying a cosmetic", { concurrency: true }, () => {
     const player = await playerWith(tierOnePrice("jersey", "12-lakers-8")! + 5, ["jersey:12"]);
     assert.equal((await buy({ kind: "cosmetic", id: "jersey:12-lakers-8" }, player)).status, 200);
     assert.deepEqual(await wallet(player), { coins: 5, cosmetics: ["jersey:12", "jersey:12-lakers-8"] });
-  });
-
-  test("a Premium item whose achievement the server hasn't recorded is refused (403) and charges nothing", async () => {
-    // The browser may think it's earned (its own count of the latest games); the server's record decides.
-    const player = await playerWith(COINS.PREMIUM_PRICES[0], []);
-    await earnAchievements(player.id, ["won-1"]); // some other achievement
-    const err = await errorOf(await buy({ kind: "cosmetic", id: "court:usa" }, player));
-    assert.equal(err.status, 403);
-    assert.match(err.error, /^Earn "Well Rounded" first\./);
-    assert.deepEqual(await wallet(player), { coins: COINS.PREMIUM_PRICES[0], cosmetics: [] });
   });
 
   test("a jersey's tier II without the jersey is refused (409) and charges nothing", async () => {

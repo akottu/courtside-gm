@@ -5,16 +5,10 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { JERSEYS } from "@/domain/players/jerseyIndex.generated";
-import {
-  isGradientItem,
-  itemCategory,
-  jerseyGroupOf,
-  LOCKER_GRIDS,
-  lockerItems,
-} from "@/domain/progression/lockerSlots";
-import { COLOR_FAMILIES, NAME_COLORS, RINGS } from "@/domain/progression/cosmetics";
+import { itemCategory, jerseyGroupOf, LOCKER_GRIDS, lockerItems } from "@/domain/progression/lockerSlots";
+import { NAME_COLORS, RINGS } from "@/domain/progression/cosmetics";
 import { SOLID_NAMES } from "@/domain/progression/nameColors";
-import { COURT_FAMILY, COURTS } from "@/domain/progression/premiumCosmetics";
+import { COURTS } from "@/domain/progression/courtStyles";
 import { BANNERS } from "@/domain/progression/bannerStyles";
 import { COSMETIC_TEAMS } from "@/domain/progression/franchises";
 
@@ -46,7 +40,7 @@ test("each jersey group fills whole rows of 4 and 8: Galaxy, Diamond and Platinu
   for (const [group, n] of Object.entries(sizes)) assert.equal(n % 8, 0, `${group}: ${n}`);
 });
 
-test("every category fills whole rows (names and banners in 4s, rings in 8s but their Colors in 12s, courts in 4s), but Colors courts (a pair per family)", () => {
+test("every category fills whole rows (names, banners and courts in 4s, rings in 8s but their Colors in 12s)", () => {
   const per = (slot: "color" | "ring" | "court" | "header", keys: string[]) => {
     const n: Record<string, number> = {};
     for (const k of keys) {
@@ -63,8 +57,7 @@ test("every category fills whole rows (names and banners in 4s, rings in 8s but 
     ["header", BANNERS],
   ] as const)
     for (const [cat, n] of Object.entries(per(slot, Object.keys(table))))
-      if (!(slot === "court" && cat === "colors"))
-        assert.equal(n % (slot === "ring" && cat === "colors" ? 12 : row[slot]), 0, `${slot} ${cat}: ${n}`);
+      assert.equal(n % (slot === "ring" && cat === "colors" ? 12 : row[slot]), 0, `${slot} ${cat}: ${n}`);
 });
 
 test("in Colors the rings are the twelve solids, one grid of them in the names' order; every multicolor ring is a team's or Premium", () => {
@@ -89,21 +82,18 @@ test("in Colors the names are solids only, one grid of them; every gradient name
   assert.ok(gradients.every((k) => itemCategory("color", k) === "premium"));
 });
 
-test("the teams are A to Z, the Vancouver Grizzlies beside the Grizzlies, 40 in all", () => {
+test("the teams are A to Z, 32 in all: the 30 franchises, the SuperSonics and the Bobcats", () => {
   const names = COSMETIC_TEAMS.map((t) => t.team);
-  assert.equal(names.length, 40);
+  assert.equal(names.length, 32);
   assert.equal(names[0], "76ers");
-  assert.equal(names[names.indexOf("Grizzlies") + 1], "Vancouver Grizzlies");
+  assert.deepEqual(
+    COSMETIC_TEAMS.filter((t) => t.retro).map((t) => t.id),
+    ["CHB", "SEA"],
+  );
 });
 
-test("in Colors every court (besides the styles to build in) is a solid with a color family, in family order, then black", () => {
-  for (const [slot, table, family] of [["court", COURTS, COURT_FAMILY]] as const) {
-    const inColors = Object.keys(table).filter((k) => itemCategory(slot, k) === "colors" && !k.startsWith("mix-"));
-    assert.deepEqual(
-      inColors.filter((k) => !family[k] || isGradientItem(slot, k)),
-      [],
-      slot,
-    );
-    assert.deepEqual(Object.values(family), [...COLOR_FAMILIES, "black"], slot);
-  }
+test("in Colors the courts are the twelve solids in the names' order; every other court is a kit's, a team's or Premium", () => {
+  assert.deepEqual(lockerItems("court", "colors"), [SOLID_NAMES.map(([id]) => id)]);
+  const others = Object.keys(COURTS).filter((k) => COURTS[k].kind !== "solid");
+  assert.ok(others.every((k) => ["default", "teams", "premium"].includes(itemCategory("court", k))));
 });
