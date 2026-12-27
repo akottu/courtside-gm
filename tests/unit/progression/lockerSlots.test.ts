@@ -148,10 +148,10 @@ test("a jersey's tier blurb is its kind's look at that tier", () => {
     [
       tierBlurb("jersey", "c-SKY", 2),
       tierBlurb("jersey", "p-inferno", 5),
-      tierBlurb("jersey", "t-LAL", 4),
+      tierBlurb("jersey", "t-LAL", 5),
       tierBlurb("jersey", "1", 5),
     ],
-    ["halftone hem", "blackout", "City", "All-Star"],
+    ["halftone hem", "blackout", "Cup", "All-Star"],
   );
 });
 
