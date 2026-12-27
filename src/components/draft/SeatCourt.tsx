@@ -8,6 +8,30 @@ import { kitKey } from "@/domain/progression/practiceKits";
 /** Measures before paint in the browser (no flash of overlapping cards); a plain effect on the server, where it can't. */
 const useBeforePaint = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
+/**
+ * A card's size with what hangs off its edges (the position and price in its top corners, the star on its top edge,
+ * the net under it), unscaled: the box they all fit in, so neighbours' chips don't overlap either. Only the
+ * absolutely placed pieces stick out; a fixed one (the zoomed card) isn't part of it.
+ */
+function cardExtent(card: HTMLElement): { width: number; height: number } {
+  const box = card.getBoundingClientRect();
+  if (!card.offsetWidth || !box.width) return { width: card.offsetWidth, height: card.offsetHeight };
+  // The scale the card is drawn at now (its offset size ignores the transform), to undo it.
+  const k = box.width / card.offsetWidth;
+  let [left, top, right, bottom] = [box.left, box.top, box.right, box.bottom];
+  for (const piece of Array.from(card.querySelectorAll<HTMLElement>("*"))) {
+    const r = piece.getBoundingClientRect();
+    if (!r.width || !r.height || getComputedStyle(piece).position !== "absolute") continue;
+    [left, top, right, bottom] = [
+      Math.min(left, r.left),
+      Math.min(top, r.top),
+      Math.max(right, r.right),
+      Math.max(bottom, r.bottom),
+    ];
+  }
+  return { width: (right - left) / k, height: (bottom - top) / k };
+}
+
 /** The court a GM with none of their own plays on: the practice gym's plain maple. */
 const GYM = kitKey("fog");
 
@@ -45,9 +69,10 @@ export default function SeatCourt({
       const cards = Array.from(el.children)
         .map((c) => c.firstElementChild as HTMLElement | null)
         .filter(Boolean);
+      const sizes = cards.map((c) => cardExtent(c!));
       const card = {
-        width: Math.max(0, ...cards.map((c) => c!.offsetWidth)),
-        height: Math.max(0, ...cards.map((c) => c!.offsetHeight)),
+        width: Math.max(0, ...sizes.map((c) => c.width)),
+        height: Math.max(0, ...sizes.map((c) => c.height)),
       };
       setScale(Math.min(1, seatScale(spots, { width: el.clientWidth, height: el.clientHeight }, card)));
     };
