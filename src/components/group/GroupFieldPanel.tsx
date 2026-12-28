@@ -2,6 +2,7 @@ import { IconText } from "@/components/ui/Icon";
 import TierRating from "@/components/ui/TierRating";
 import { groupBidders, type GroupState } from "@/domain/pvp/groupDraft";
 import { owesMove, type GroupMatchRow, type GroupMemberRow } from "@/hooks/groupClient";
+import { surname } from "@/domain/players/names";
 
 /**
  * The other GMs in a group draft: each one's money, how full their roster is,
@@ -65,7 +66,7 @@ export default function GroupFieldPanel({
               <p className="mt-1 truncate text-2xs text-neutral-400">
                 {players.map((e, j) => (
                   <span key={j} className="mr-1.5">
-                    {e!.player.name.split(" ").pop()} <TierRating rating={e!.player.rating} />
+                    {surname(e!.player.name)} <TierRating rating={e!.player.rating} />
                   </span>
                 ))}
               </p>

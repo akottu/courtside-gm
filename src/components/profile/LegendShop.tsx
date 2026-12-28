@@ -12,6 +12,7 @@ import { jerseyKit } from "@/domain/progression/jerseyKits";
 import { emptyHooks, jerseyGroup, type JerseyGroup } from "@/domain/progression/lockerSlots";
 import { jerseyNumber } from "@/domain/types";
 import TileOverlay from "./TileOverlay";
+import { surname } from "@/domain/players/names";
 
 const GROUPS: { group: JerseyGroup; label: string; ratings: string }[] = [
   { group: "galaxy", label: "Galaxy", ratings: "99" },
@@ -124,9 +125,7 @@ export default function LegendShop({
                           label={`${p.name}, number ${jerseyNumber(p)}`}
                         />
                       )}
-                      <span className="w-full truncate text-center text-3xs text-neutral-400">
-                        {p.name.split(" ").slice(-1)[0]}
-                      </span>
+                      <span className="w-full truncate text-center text-3xs text-neutral-400">{surname(p.name)}</span>
                       <span className="-mt-1 w-full truncate text-center text-4xs text-neutral-600">{p.teams[0]}</span>
                       {state !== "owned" && (
                         <TileOverlay

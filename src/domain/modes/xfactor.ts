@@ -354,7 +354,7 @@ export function xfactorGame(
         break;
       case "sixth-man": {
         const w = worst(mine);
-        if (w) apply(() => (one(side, w.i, 10), `${w.e.player.name.split(" ").slice(-1)[0]} +10`));
+        if (w) apply(() => (one(side, w.i, 10), `${surname(w.e.player.name)} +10`));
         break;
       }
       case "frugal": {
@@ -364,7 +364,7 @@ export function xfactorGame(
       }
       case "lockdown": {
         const b = best(theirs);
-        if (b) apply(() => (one(other(side), b.i, -8), `${b.e.player.name.split(" ").slice(-1)[0]} −8`));
+        if (b) apply(() => (one(other(side), b.i, -8), `${surname(b.e.player.name)} −8`));
         break;
       }
       case "trash-talker": {

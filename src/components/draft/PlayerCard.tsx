@@ -230,6 +230,7 @@ export default function PlayerCard({
           season={kitSeason(player)}
           number={jerseyNumber(player)}
           name={player.name}
+          lettered
           className="h-24 w-24"
         />
 

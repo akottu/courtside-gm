@@ -14,6 +14,7 @@ import {
   jerseyKind,
   jerseyKit,
   NAME_MARK,
+  playerKit,
   PREMIUM_JERSEY_IDS,
   TEAM_JERSEY_IDS,
 } from "@/domain/progression/jerseyKits";
@@ -178,4 +179,22 @@ test("an era's season ranges: the kits for a season over the era's own", () => {
   assert.equal(eraKitsFor(era, 1975)!.home, home);
   assert.equal(eraKitsFor(era, undefined)!.home, home, "no season (the Teams tab): the era's own");
   assert.equal(eraKitsFor(undefined, 1965), undefined);
+});
+
+// ── A player's card jersey (playerKit) ───────────────────────────────────────
+
+test("a player wears one of his team's real kits of that season, the same one every time", () => {
+  const morris = playerKit("Knicks", 2020, "Marcus Morris Sr.|2020");
+  assert.deepEqual(morris, playerKit("Knicks", 2020, "Marcus Morris Sr.|2020"));
+  assert.ok(morris, "a Knicks kit");
+});
+
+test("a board isn't all one kit: players of one team and season wear different ones", () => {
+  const bodies = new Set(["a", "b", "c", "d", "e", "f", "g", "h"].map((s) => playerKit("Celtics", 2008, s)!.body));
+  assert.ok(bodies.size > 1, "more than one kit");
+});
+
+test("a team with no kits or no team gives no card jersey (the old drawing stands in)", () => {
+  assert.equal(playerKit("Nowhere Nomads", 1996, "x|1996"), null);
+  assert.equal(playerKit(undefined, 2020, "x"), null);
 });

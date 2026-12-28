@@ -4,9 +4,9 @@ import Icon from "@/components/ui/Icon";
 import PlayerCard from "./PlayerCard";
 import type { DraftState } from "@/domain/draft/draft";
 import { SNAKE_POOL_SIZE, snakeOnClock, snakePicks } from "@/domain/modes/snakeDraft";
+import { surname } from "@/domain/players/names";
 
 /** Last name, for the pick strip ("Siakam"). */
-const surname = (name: string) => name.split(" ").slice(-1)[0];
 
 /**
  * Snake Draft: the pick order (whose turn each pick is, with who went), the

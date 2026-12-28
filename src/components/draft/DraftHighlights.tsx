@@ -1,4 +1,5 @@
 import type { RosterEntry } from "@/domain/types";
+import { surname } from "@/domain/players/names";
 
 interface DraftHighlightsProps {
   /** The user's drafted players. */
@@ -23,7 +24,7 @@ function value(entry: RosterEntry, budget: number): number {
   return entry.player.rating - (40 * entry.paid) / budget;
 }
 
-const lastName = (name: string) => name.split(" ").pop();
+const lastName = surname;
 
 /**
  * Biggest Steal / MVP / Biggest Spend tiles on every results screen, always
