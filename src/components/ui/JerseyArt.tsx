@@ -2,14 +2,19 @@ import { useId, type ReactNode } from "react";
 import { JERSEY_PATH } from "@/domain/players/jerseyColors";
 import { contrast } from "@/domain/progression/courtPaint";
 import { GRADIENT, NAME_MARK, type JerseyKit } from "@/domain/progression/jerseyKits";
+import { DEFAULT_JERSEY_FONT, type JerseyFont } from "@/domain/progression/jerseyFonts";
 
 const W = "#FFFFFF";
 const K = "#111111";
-const VARSITY = "var(--font-varsity), ui-sans-serif, system-ui, sans-serif";
+/** A jersey font's family (src/app/fonts/jerseyFonts.ts defines the variables). */
+const fontFamily = (font: JerseyFont) => `var(--font-jersey-${font}), ui-sans-serif, system-ui, sans-serif`;
 
 /** The outline layers' stroke widths: each shows half of (outline - fill) round the letters, a thin edge. */
-const WORD_OUTLINE = 1.6;
-const NUMBER_OUTLINE = 4;
+const WORD_OUTLINE = 1.2;
+const NUMBER_OUTLINE = 2.4;
+/** The fill layers' own stroke, which thickens every letter; kept thin so the lettering reads light. */
+const WORD_FILL = 0.3;
+const NUMBER_FILL = 0.6;
 
 type Arc = { d: string; length: number };
 /** A word's arc (a quadratic curve from a over c to b) and its length, so a squeezed word can be centered on it. */
@@ -32,8 +37,8 @@ const DISC_ARC = arc([29, 40], [50, 29], [71, 40]);
 
 /**
  * A locker jersey (src/domain/progression/jerseyKits) at one tier: its colors and pattern, the word arched over
- * the number (a team name, EAST or WEST, or the GM's own name on Premium) and the number, both in the varsity block
- * with a thin outline. A Premium jersey's gradient runs side to side through the whole jersey, every part showing
+ * the number (a team name, EAST or WEST, or the GM's own name on Premium) and the number, both in the kit's font
+ * (jerseyFonts) with a thin outline. A Premium jersey's gradient runs side to side through the whole jersey, every part showing
  * the color where it sits. A word whose letters and outline both vanish into the jersey turns white or black, with
  * its own color as the outline. `disc`: the jersey stands in a spotlight on a dark floor (an avatar's picture).
  */
@@ -42,7 +47,6 @@ export default function JerseyArt({
   number,
   name,
   disc = false,
-  plain = false,
   className = "",
   label,
 }: {
@@ -52,8 +56,6 @@ export default function JerseyArt({
   /** The GM's name, for a Premium jersey's arched word. */
   name?: string | null;
   disc?: boolean;
-  /** The number alone, no word: a jersey too small for its lettering to read (a player on a board). */
-  plain?: boolean;
   className?: string;
   /** What the picture is, for screen readers. */
   label?: string;
@@ -61,8 +63,9 @@ export default function JerseyArt({
   const id = useId().replace(/:/g, "");
   const grad = `url(#${id}g)`;
   const paint = (c: string | undefined) => (c === GRADIENT ? grad : c);
-  const word = plain ? undefined : kit.word === NAME_MARK ? (name ?? "").toUpperCase().slice(0, 16) : kit.word;
+  const word = kit.word === NAME_MARK ? (name ?? "").toUpperCase().slice(0, 16) : kit.word;
   const n = number.slice(0, 2);
+  const family = fontFamily(kit.font ?? DEFAULT_JERSEY_FONT);
   const art: ReactNode[] = [];
   const accent = paint(kit.accent ?? kit.inner ?? kit.trim);
   const premium = kit.trim === GRADIENT;
@@ -212,7 +215,7 @@ export default function JerseyArt({
       )}
       {word && (
         <g
-          style={{ fontFamily: VARSITY }}
+          style={{ fontFamily: family }}
           fontSize={wordSize}
           letterSpacing=".05em"
           textAnchor={fitted ? "start" : "middle"}
@@ -222,7 +225,7 @@ export default function JerseyArt({
               {word}
             </textPath>
           </text>
-          <text fill={paint(wordFill)} stroke={paint(wordFill)} strokeWidth=".7">
+          <text fill={paint(wordFill)} stroke={paint(wordFill)} strokeWidth={WORD_FILL}>
             <textPath href={`#${id}a`} {...place}>
               {word}
             </textPath>
@@ -230,7 +233,7 @@ export default function JerseyArt({
         </g>
       )}
       {n && (
-        <g style={{ fontFamily: VARSITY }} fontSize={numSize} textAnchor="middle" dominantBaseline="middle">
+        <g style={{ fontFamily: family }} fontSize={numSize} textAnchor="middle" dominantBaseline="middle">
           <text
             x="50"
             y={numY}
@@ -241,7 +244,14 @@ export default function JerseyArt({
           >
             {n}
           </text>
-          <text x="50" y={numY} fill={paint(numFill)} stroke={paint(numFill)} strokeWidth="2.2" strokeLinejoin="round">
+          <text
+            x="50"
+            y={numY}
+            fill={paint(numFill)}
+            stroke={paint(numFill)}
+            strokeWidth={NUMBER_FILL}
+            strokeLinejoin="round"
+          >
             {n}
           </text>
         </g>

@@ -6,7 +6,7 @@ Every action a player or the server can take, read from the code, and the tests 
 - **Tests** (generated): the test files that import the rule, reach the route and name the op, visit the page, or name the database function or table. Guard tests (`api/guards/`) cover every route's refusal of callers without credentials.
 - **Happy / Sad / Invalid** (written by people): `yes` when a test in the Tests column checks that path, `missing`, or `n/a: <reason>` when the path can't happen. **Notes** (written by people): anything a reader needs, e.g. “only reached through X”.
 
-**1068 actions: 1045 have all three paths, 23 are missing at least one, 0 are unreviewed.**
+**1069 actions: 1046 have all three paths, 23 are missing at least one, 0 are unreviewed.**
 
 ## API /api/account/admin
 
@@ -905,13 +905,14 @@ Every action a player or the server can take, read from the code, and the tests 
 | `progression/franchises.ts cosmeticTeamIndex` | [unit/progression/cosmeticTeams.test.ts](unit/progression/cosmeticTeams.test.ts) | yes | yes | yes |  |
 | `progression/franchises.ts cosmeticTeamLook` | [unit/progression/cosmeticTeams.test.ts](unit/progression/cosmeticTeams.test.ts) | yes | n/a: any id falls back to its team look | n/a: takes an id |  |
 | `progression/franchises.ts isCosmeticTeam` | [unit/progression/cosmeticTeams.test.ts](unit/progression/cosmeticTeams.test.ts) | yes | yes | yes |  |
+| `progression/jerseyFonts.ts eraFont` | [unit/progression/jerseyFonts.test.ts](unit/progression/jerseyFonts.test.ts) | yes | yes | yes |  |
 | `progression/jerseyKits.ts avatarJerseyKey` | [unit/progression/jerseyKits.test.ts](unit/progression/jerseyKits.test.ts) | yes | yes | yes |  |
 | `progression/jerseyKits.ts designedJerseyAvatar` | [unit/progression/jerseyKits.test.ts](unit/progression/jerseyKits.test.ts) | yes | n/a: builds a string | n/a: builds a string |  |
 | `progression/jerseyKits.ts designedJerseyLabel` | [unit/progression/jerseyKits.test.ts](unit/progression/jerseyKits.test.ts) | yes | yes | yes |  |
 | `progression/jerseyKits.ts isJerseyNumber` | [unit/progression/jerseyKits.test.ts](unit/progression/jerseyKits.test.ts) | yes | yes | yes |  |
 | `progression/jerseyKits.ts jerseyKind` | [unit/progression/jerseyKits.test.ts](unit/progression/jerseyKits.test.ts) | yes | yes | yes |  |
-| `progression/jerseyKits.ts jerseyKit` | [unit/progression/jerseyKits.test.ts](unit/progression/jerseyKits.test.ts) | yes | yes | yes |  |
-| `progression/jerseyKits.ts playerKit` | [unit/progression/jerseyKits.test.ts](unit/progression/jerseyKits.test.ts) | yes | yes | yes |  |
+| `progression/jerseyKits.ts jerseyKit` | [unit/progression/jerseyFonts.test.ts](unit/progression/jerseyFonts.test.ts), [unit/progression/jerseyKits.test.ts](unit/progression/jerseyKits.test.ts) | yes | yes | yes |  |
+| `progression/jerseyKits.ts playerKit` | [unit/progression/jerseyFonts.test.ts](unit/progression/jerseyFonts.test.ts), [unit/progression/jerseyKits.test.ts](unit/progression/jerseyKits.test.ts) | yes | yes | yes |  |
 | `progression/legendKits.ts eraKitsFor` | [unit/progression/jerseyKits.test.ts](unit/progression/jerseyKits.test.ts) | yes | yes | yes |  |
 | `progression/legendKitTools.ts k` | none | missing | missing | missing |  |
 | `progression/lockerSlots.ts cosmeticPrice` | [api/purchase/buyCosmetic.test.ts](api/purchase/buyCosmetic.test.ts), [e2e/journeys/shop/upgradeTier.test.ts](e2e/journeys/shop/upgradeTier.test.ts), [unit/bots/botErrand.test.ts](unit/bots/botErrand.test.ts), [unit/progression/lockerSlots.test.ts](unit/progression/lockerSlots.test.ts), [unit/progression/premiumPrice.test.ts](unit/progression/premiumPrice.test.ts) | yes | yes | yes |  |

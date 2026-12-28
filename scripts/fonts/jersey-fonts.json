@@ -1,0 +1,72 @@
+{
+  "about": "The fonts on locker jerseys (src/components/ui/JerseyArt), each a lightened copy of a free font (SIL Open Font License) made by lighten_font.py. source: an @fontsource package's latin file (npm i @fontsource/<package>) or a file in this repo. lighter: how much thinner its strokes are, in percent. Rebuild: python3 scripts/fonts/build_jersey_fonts.py <folder with node_modules/@fontsource>",
+  "fonts": [
+    { "key": "classic", "name": "Classic", "source": "src/app/fonts/CourtsideVarsity-Regular.woff2", "lighter": 15 },
+    {
+      "key": "rounded",
+      "name": "Rounded",
+      "source": "changa-one/files/changa-one-latin-400-normal.woff2",
+      "lighter": 30
+    },
+    { "key": "retro", "name": "Retro", "source": "shrikhand/files/shrikhand-latin-400-normal.woff2", "lighter": 30 },
+    { "key": "slant", "name": "Slant", "source": "fugaz-one/files/fugaz-one-latin-400-normal.woff2", "lighter": 30 },
+    {
+      "key": "italic",
+      "name": "Italic",
+      "source": "racing-sans-one/files/racing-sans-one-latin-400-normal.woff2",
+      "lighter": 30
+    },
+    { "key": "square", "name": "Square", "source": "russo-one/files/russo-one-latin-400-normal.woff2", "lighter": 15 },
+    { "key": "wide", "name": "Wide", "source": "audiowide/files/audiowide-latin-400-normal.woff2", "lighter": 15 },
+    {
+      "key": "angled",
+      "name": "Angled",
+      "source": "chakra-petch/files/chakra-petch-latin-700-normal.woff2",
+      "lighter": 15
+    },
+    {
+      "key": "condensed",
+      "name": "Condensed",
+      "source": "saira-condensed/files/saira-condensed-latin-900-normal.woff2",
+      "lighter": 0
+    },
+    {
+      "key": "tall",
+      "name": "Tall",
+      "source": "big-shoulders-display/files/big-shoulders-display-latin-900-normal.woff2",
+      "lighter": 15
+    },
+    {
+      "key": "block",
+      "name": "Block",
+      "source": "protest-strike/files/protest-strike-latin-400-normal.woff2",
+      "lighter": 15
+    },
+    {
+      "key": "rough",
+      "name": "Rough",
+      "source": "protest-guerrilla/files/protest-guerrilla-latin-400-normal.woff2",
+      "lighter": 15
+    },
+    { "key": "comic", "name": "Comic", "source": "bangers/files/bangers-latin-400-normal.woff2", "lighter": 30 },
+    { "key": "brush", "name": "Brush", "source": "knewave/files/knewave-latin-400-normal.woff2", "lighter": 30 },
+    { "key": "soft", "name": "Soft", "source": "lilita-one/files/lilita-one-latin-400-normal.woff2", "lighter": 30 },
+    { "key": "deco", "name": "Deco", "source": "righteous/files/righteous-latin-400-normal.woff2", "lighter": 15 },
+    { "key": "western", "name": "Western", "source": "rye/files/rye-latin-400-normal.woff2", "lighter": 15 },
+    { "key": "euro", "name": "Euro", "source": "saira/files/saira-latin-800-normal.woff2", "lighter": 15 },
+    { "key": "tight", "name": "Tight", "source": "squada-one/files/squada-one-latin-400-normal.woff2", "lighter": 15 },
+    {
+      "key": "racer",
+      "name": "Racer",
+      "source": "contrail-one/files/contrail-one-latin-400-normal.woff2",
+      "lighter": 15
+    },
+    {
+      "key": "stencil",
+      "name": "Stencil",
+      "source": "saira-stencil-one/files/saira-stencil-one-latin-400-normal.woff2",
+      "lighter": 15
+    },
+    { "key": "fat", "name": "Fat", "source": "bagel-fat-one/files/bagel-fat-one-latin-400-normal.woff2", "lighter": 30 }
+  ]
+}
