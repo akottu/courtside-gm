@@ -24,10 +24,10 @@ const geistSans = localFont({
   weight: "100 900",
   preload: false,
 });
-// Graduate: the varsity block on every locker jersey's name and number (components/ui/JerseyArt), so it isn't
-// preloaded (SIL Open Font License, app/fonts/Graduate-OFL.txt).
+// Courtside Varsity (Graduate with an open zero): the varsity block on every locker jersey's name and number (components/ui/JerseyArt), so it isn't
+// preloaded (SIL Open Font License, app/fonts/CourtsideVarsity-OFL.txt).
 const varsityFont = localFont({
-  src: "./fonts/Graduate-Regular.woff2",
+  src: "./fonts/CourtsideVarsity-Regular.woff2",
   variable: "--font-varsity",
   weight: "400",
   preload: false,

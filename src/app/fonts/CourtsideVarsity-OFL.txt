@@ -1,3 +1,6 @@
+Courtside Varsity is a modified version of Graduate: the dot inside the zero is removed, so a small 0 doesn't read
+as an 8. Renamed as the license's Reserved Font Name requires.
+
 Copyright 2012 The Graduate Project Authors (https://github.com/etunni/graduate) with Reserved Font Name "Graduate"
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
