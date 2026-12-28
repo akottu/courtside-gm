@@ -1,3 +1,5 @@
+import JerseyArt from "./JerseyArt";
+import { playerKit } from "@/domain/progression/jerseyKits";
 import { JERSEY_PATH, jerseyColors } from "@/domain/players/jerseyColors";
 import { jerseyArt } from "@/domain/players/jerseyDesigns";
 
@@ -17,6 +19,8 @@ interface PlayerSilhouetteProps {
    * and fills its box: on a court, a disc behind every row read as a black circle.
    */
   disc?: boolean;
+  /** Big enough for the team's lettering (the up-for-bid card): the arched team name over the number. */
+  lettered?: boolean;
 }
 
 /** A number's outline color: the first of these that isn't the number's own color (white failing that). */
@@ -38,13 +42,27 @@ export default function PlayerSilhouette({
   colorway,
   season,
   disc,
+  lettered = false,
 }: PlayerSilhouetteProps) {
+  // One of his team's real kits of that season (src/domain/progression/jerseyKits playerKit), the same one every time.
+  const label = number === undefined ? "" : String(number);
+  const kit = !colorway && !disc ? playerKit(teams?.[0], season, `${name ?? ""}|${season ?? ""}`) : null;
+  if (kit) {
+    return (
+      <JerseyArt
+        kit={kit}
+        number={label}
+        plain={!lettered}
+        className={`relative shrink-0 ${className}`}
+        label={name ? `${name}${label ? `, number ${label}` : ""}` : "Player"}
+      />
+    );
+  }
   const look = jerseyColors(teams, name, colorway, season);
   const { body, trim, number: numberColor, inner, detail } = look;
   // Every number gets a thin outline: the design's own, or whichever of its colors stands apart from the number.
   const numberOutline = look.numberOutline ?? outlineFor(numberColor, [inner, trim, body]);
   const art = jerseyArt(detail);
-  const label = number === undefined ? "" : String(number);
   const team = (teams?.[0] ?? "").replace(/[^A-Za-z0-9]/g, "");
   // Ids for the clips and gradients: the same jersey always draws the same defs.
   const artId =

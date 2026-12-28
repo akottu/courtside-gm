@@ -9,6 +9,7 @@ import { jerseyNumber, nameLines, type RosterEntry } from "@/domain/types";
 import NoteChip, { type PlayerNote } from "./NoteChip";
 import { kitSeason } from "@/domain/players/jerseyEras";
 import SeatCardZoom from "./SeatCardZoom";
+import { surname } from "@/domain/players/names";
 
 /**
  * One seat of a lineup as a card standing at its spot on the court (SeatCourt): his position (top left) and price
@@ -73,7 +74,7 @@ export default function SeatCard({
     );
   }
   const p = entry.player;
-  const last = p.name.split(" ").slice(-1)[0];
+  const last = surname(p.name);
   const { first, rest } = nameLines(p.name);
   const corner =
     "absolute -top-1.5 rounded-md bg-black/80 px-1 py-px text-4xs font-bold md:text-3xs lg:-top-2 lg:text-2xs";

@@ -255,6 +255,19 @@ function cupKit(teamId: string, team: string): JerseyKit {
   };
 }
 
+/**
+ * The jersey a player wears on his card: one of his team's real kits of that season, picked by `seed` (his name and
+ * season) so he always wears the same one and a board isn't all one color: home, road or alternate, and from 2017-18
+ * the City too. Null for a team with no kits (the movie teams).
+ */
+export function playerKit(team: string | undefined, season: number | undefined, seed: string): JerseyKit | null {
+  if (!team || !jerseyEra(team, season)) return null;
+  let h = 0;
+  for (let i = 0; i < seed.length; i++) h = (h * 31 + seed.charCodeAt(i)) >>> 0;
+  const tiers: Tier[] = season !== undefined && season >= 2018 ? [1, 2, 3, 4] : [1, 2, 3];
+  return teamTier(team, season, tiers[h % tiers.length]);
+}
+
 /** A legend jersey's look at a tier, with his number. */
 function legendKit(v: JerseyVariant, tier: Tier): JerseyKit {
   return teamTier(v.team, v.season, tier, {

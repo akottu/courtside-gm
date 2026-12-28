@@ -59,6 +59,7 @@ export default function SeatCardZoom({
           season={kitSeason(p)}
           number={jerseyNumber(p)}
           name={p.name}
+          lettered
           className="h-28 w-28 shrink-0"
         />
         <h2 id={titleId} className="mt-3 line-clamp-2 text-xl font-extrabold leading-tight text-white">

@@ -42,6 +42,7 @@ export default function JerseyArt({
   number,
   name,
   disc = false,
+  plain = false,
   className = "",
   label,
 }: {
@@ -51,6 +52,8 @@ export default function JerseyArt({
   /** The GM's name, for a Premium jersey's arched word. */
   name?: string | null;
   disc?: boolean;
+  /** The number alone, no word: a jersey too small for its lettering to read (a player on a board). */
+  plain?: boolean;
   className?: string;
   /** What the picture is, for screen readers. */
   label?: string;
@@ -58,7 +61,7 @@ export default function JerseyArt({
   const id = useId().replace(/:/g, "");
   const grad = `url(#${id}g)`;
   const paint = (c: string | undefined) => (c === GRADIENT ? grad : c);
-  const word = kit.word === NAME_MARK ? (name ?? "").toUpperCase().slice(0, 16) : kit.word;
+  const word = plain ? undefined : kit.word === NAME_MARK ? (name ?? "").toUpperCase().slice(0, 16) : kit.word;
   const n = number.slice(0, 2);
   const art: ReactNode[] = [];
   const accent = paint(kit.accent ?? kit.inner ?? kit.trim);

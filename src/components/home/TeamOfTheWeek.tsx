@@ -6,6 +6,7 @@ import Icon from "@/components/ui/Icon";
 import { card } from "@/components/ui";
 import { categoryName } from "@/domain/simulation/stats";
 import { useTeamOfTheWeek } from "@/hooks/useWeeklyFeatures";
+import { surname } from "@/domain/players/names";
 
 /** Team of the week: the strongest team a real person built last week, its five players, and a link to its game. */
 export default function TeamOfTheWeek({ className = "" }: { className?: string }) {
@@ -46,7 +47,7 @@ export default function TeamOfTheWeek({ className = "" }: { className?: string }
             {team.roster.map((p) => (
               <li key={`${p.name}${p.position}`} className="min-w-0 rounded-md bg-white/[0.04] px-1.5 py-1 text-center">
                 <span className="block text-4xs font-bold uppercase tracking-wide text-neutral-500">{p.position}</span>
-                <span className="block truncate text-2xs font-bold text-white">{p.name.split(" ").slice(-1)[0]}</span>
+                <span className="block truncate text-2xs font-bold text-white">{surname(p.name)}</span>
                 {p.season && (
                   <span className="block text-4xs text-neutral-500">&rsquo;{String(p.season).slice(-2)}</span>
                 )}

@@ -58,6 +58,7 @@ import { useScrollIntoView } from "@/hooks/useScrollIntoView";
 import PageSkeleton from "@/components/ui/PageSkeleton";
 import CenteredMessage from "@/components/ui/CenteredMessage";
 import { kitSeason } from "@/domain/players/jerseyEras";
+import { surname } from "@/domain/players/names";
 
 /** Its draft is saved at every step, so a refresh picks it up where it was (src/data/activeGame). A solo run can't be resigned. */
 const GAME = { mode: "playoff-run", label: "Playoff Run", solo: true };
@@ -390,7 +391,7 @@ function FieldPanel({ state }: { state: GroupState }) {
               <p className="mt-1 truncate text-2xs text-neutral-400">
                 {players.map((e, j) => (
                   <span key={j} className="mr-1.5">
-                    {e!.player.name.split(" ").pop()} <TierRating rating={e!.player.rating} />
+                    {surname(e!.player.name)} <TierRating rating={e!.player.rating} />
                   </span>
                 ))}
               </p>

@@ -1,6 +1,7 @@
 import type { DraftState } from "@/domain/draft/draft";
 import { lockerRoomGain } from "@/domain/modes/lockerRoom";
 import type { Player, Roster } from "@/domain/types";
+import { surname } from "@/domain/players/names";
 
 const signed = (n: number) => `${n >= 0 ? "+" : "−"}${Math.abs(n).toFixed(1)}`;
 
@@ -34,7 +35,7 @@ export default function LockerRoomPanel({
 function Gain({ who, roster, player, category }: { who: string; roster: Roster; player: Player; category: string }) {
   if (!roster.some((e) => e === null)) return null;
   const { added, change } = lockerRoomGain(roster, player, category);
-  const name = player.name.split(" ").slice(-1)[0];
+  const name = surname(player.name);
   if (added.length === 0)
     return (
       <p className="text-neutral-400">
