@@ -52,7 +52,7 @@ test("a practice kit's court has one look, whatever tier is asked, and a blank b
   assert.equal(one!.apron.text, "");
 });
 
-test("a team with nothing won yet shows no trophies, stars or pennants", () => {
+test("a team with nothing won yet shows no trophies, stars, banners or jerseys", () => {
   const honors = courtLook("CHB", 1)!.honors!;
   assert.deepEqual([honors.titles, honors.cups, honors.finalsLost], [0, 0, 0]);
 });

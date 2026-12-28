@@ -59,7 +59,7 @@ export interface CourtLook {
    *  `texture` is drawn over the color (sand, brick, a park's green). */
   apron: { color: string; text: string; ink: string; stripes?: readonly string[]; texture?: string };
   /** A team's honors, on its arena floors: championships (trophies) then NBA Cups (stars) then Finals lost
-   *  (pennants), bottom left; retired numbers (banners), bottom right. */
+   *  (banners), bottom left; retired numbers (mini jerseys), bottom right. */
   honors?: CourtHonors;
   /** An outdoor park court: a chain-link fence round it unless `fence` is false. */
   outdoor?: boolean;
