@@ -39,6 +39,13 @@ test("a player's card jersey wears his team's font of that season, an ABA team's
   assert.equal(playerKit("Oaks", 1969, "Rick Barry|1969")?.font, "retro");
 });
 
+test("the movie and celebrity teams wear their films' fonts: Semi-Pro's ABA Tropics retro, the Monstars cartoon", () => {
+  assert.equal(playerKit("Flint Tropics", undefined, "Jackie Moon|")?.font, "retro");
+  assert.equal(playerKit("Monstars", undefined, "Pound|")?.font, "comic");
+  assert.equal(playerKit("Celebrity", undefined, "Drake|")?.font, "square");
+  assert.equal(playerKit("Harlem", undefined, "Uncle Drew|")?.font, DEFAULT_JERSEY_FONT);
+});
+
 // ── Sad ──────────────────────────────────────────────────────────────
 
 test("a team or era without its own font wears the classic block", () => {
