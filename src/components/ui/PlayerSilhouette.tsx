@@ -19,8 +19,6 @@ interface PlayerSilhouetteProps {
    * and fills its box: on a court, a disc behind every row read as a black circle.
    */
   disc?: boolean;
-  /** Big enough for the team's lettering (the up-for-bid card): the arched team name over the number. */
-  lettered?: boolean;
 }
 
 /** A number's outline color: the first of these that isn't the number's own color (white failing that). */
@@ -42,7 +40,6 @@ export default function PlayerSilhouette({
   colorway,
   season,
   disc,
-  lettered = false,
 }: PlayerSilhouetteProps) {
   // One of his team's real kits of that season (src/domain/progression/jerseyKits playerKit), the same one every time.
   const label = number === undefined ? "" : String(number);
@@ -52,7 +49,6 @@ export default function PlayerSilhouette({
       <JerseyArt
         kit={kit}
         number={label}
-        plain={!lettered}
         className={`relative shrink-0 ${className}`}
         label={name ? `${name}${label ? `, number ${label}` : ""}` : "Player"}
       />

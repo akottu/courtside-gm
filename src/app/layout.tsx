@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PREVIEW, SCREENSHOTS } from "@/app/_shared/seo";
 import localFont from "next/font/local";
+import { jerseyFontVariables } from "@/app/fonts/jerseyFonts";
 import { Analytics } from "@vercel/analytics/react";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
@@ -22,14 +23,6 @@ const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
   variable: "--font-geist-sans",
   weight: "100 900",
-  preload: false,
-});
-// Courtside Varsity (Graduate with an open zero): the varsity block on every locker jersey's name and number (components/ui/JerseyArt), so it isn't
-// preloaded (SIL Open Font License, app/fonts/CourtsideVarsity-OFL.txt).
-const varsityFont = localFont({
-  src: "./fonts/CourtsideVarsity-Regular.woff2",
-  variable: "--font-varsity",
-  weight: "400",
   preload: false,
 });
 // The recap's headline face: Barlow Condensed, a broadcast-style condensed
@@ -149,7 +142,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body
         suppressHydrationWarning
-        className={`${geistSans.variable} ${recapFont.variable} ${varsityFont.variable} antialiased bg-background text-white`}
+        className={`${geistSans.variable} ${recapFont.variable} ${jerseyFontVariables} antialiased bg-background text-white`}
       >
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         {/* The effects setting on <html data-fx> before anything paints (src/domain/progression/effects). */}

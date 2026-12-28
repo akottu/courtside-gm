@@ -9,11 +9,12 @@ import { PREMIUM_NAMES, SOLID_NAMES } from "./nameColors";
 import { allStarKit, conferenceOf, WORLD_2026_PLAYERS } from "./allStarJerseys";
 import { eraKitsFor, LEGEND_CITY, LEGEND_KITS } from "./legendKits";
 import { courtLook } from "./courtStyles";
+import { COLORS_FONT, CUP_FONT, eraFont, PREMIUM_FONTS, type JerseyFont } from "./jerseyFonts";
 
 /**
  * The locker's jerseys and how each looks at each tier (drawn by components/ui/JerseyArt).
  *
- * - **Colors** (the twelve solids, "c-SKY"): the number alone, in the varsity block; the tiers are five looks in
+ * - **Colors** (the twelve solids, "c-SKY"): the number alone; the tiers are five looks in
  *   the jersey's color and its dark shade: side panels, halftone hem, chest band, sash, pinstripes.
  * - **Premium** (the sixteen gradients, "p-inferno"): the GM's name arched over the number; one side-to-side
  *   gradient runs through the whole jersey (every part shows the color where it sits), and the tiers are the Colors
@@ -24,7 +25,8 @@ import { courtLook } from "./courtStyles";
  *   home, road and alternate (src/domain/players/jerseyEras, corrected by legendKits), its City jersey, and that
  *   season's All-Star jersey for his conference (allStarJerseys).
  *
- * Every name and number is in the varsity block; a team name or a GM's name is arched over the number.
+ * A team name or a GM's name is arched over the number, in the jersey's font (jerseyFonts): a team's era's, the Cup's,
+ * the house font on Colors, each Premium design's own.
  */
 
 export type KitPattern =
@@ -51,6 +53,8 @@ export interface JerseyKit {
   wordOutline: string;
   num: string;
   numOutline: string;
+  /** The lettering's font (jerseyFonts); the classic block when left out. */
+  font?: JerseyFont;
 }
 
 export type JerseyKind = "colors" | "premium" | "teams" | "legend";
@@ -120,12 +124,13 @@ function colorsKit(color: string, dark: string, tier: Tier): JerseyKit {
     wordOutline: dark,
     num: pale ? dark : W,
     numOutline: pale ? W : dark,
+    font: COLORS_FONT,
   };
 }
 
 /** A Premium jersey: black with the gradient in the tier's look and on the trim; blackout puts it on the name and
  *  number too. */
-function premiumKit(colors: readonly string[], tier: Tier): JerseyKit {
+function premiumKit(colors: readonly string[], tier: Tier, font: JerseyFont | undefined): JerseyKit {
   const blackout = tier === 5;
   return {
     body: K,
@@ -138,6 +143,7 @@ function premiumKit(colors: readonly string[], tier: Tier): JerseyKit {
     wordOutline: K,
     num: blackout ? GRADIENT : W,
     numOutline: K,
+    ...(font ? { font } : {}),
   };
 }
 
@@ -221,15 +227,18 @@ function teamTier(
     const year = opts.allStarSeason ?? season ?? 2024;
     return allStarKit(year, conferenceOf(team, year), opts.world);
   }
+  // Home, road, alternate and City all wear the era's font.
+  const font = eraFont(team, era.label);
   if (tier === 4)
-    return (
-      (opts.legendKey && LEGEND_CITY[opts.legendKey]) ||
-      (season === undefined ? fix?.teamsCity : undefined) ||
-      fix?.city ||
-      designedCity(era.kits.home, era.kits.away, team)
-    );
+    return {
+      ...((opts.legendKey && LEGEND_CITY[opts.legendKey]) ||
+        (season === undefined ? fix?.teamsCity : undefined) ||
+        fix?.city ||
+        designedCity(era.kits.home, era.kits.away, team)),
+      font,
+    };
   const which = tier === 1 ? "home" : tier === 2 ? "away" : "alt";
-  return fix?.[which] ?? fromKitLook(era.kits[which], team);
+  return { ...(fix?.[which] ?? fromKitLook(era.kits[which], team)), font };
 }
 
 /**
@@ -252,6 +261,7 @@ function cupKit(teamId: string, team: string): JerseyKit {
     wordOutline: floor,
     num: cup.apron.ink,
     numOutline: floor,
+    font: CUP_FONT,
   };
 }
 
@@ -281,7 +291,7 @@ export function jerseyKit(key: string, tier: Tier): JerseyKit | null {
   const solid = SOLID.get(key);
   if (solid) return colorsKit(solid.color, solid.dark, tier);
   const premium = PREMIUM.get(key);
-  if (premium) return premiumKit(premium.colors, tier);
+  if (premium) return premiumKit(premium.colors, tier, PREMIUM_FONTS[key.slice(PREMIUM_PREFIX.length)]);
   const team = TEAM.get(key);
   // A team's jersey today; its tier V is its NBA Cup jersey.
   if (team) return tier === 5 ? cupKit(team.id, team.team) : teamTier(team.team, undefined, tier);
