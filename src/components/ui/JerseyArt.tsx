@@ -11,10 +11,24 @@ const VARSITY = "var(--font-varsity), ui-sans-serif, system-ui, sans-serif";
 const WORD_OUTLINE = 1.6;
 const NUMBER_OUTLINE = 4;
 
+type Arc = { d: string; length: number };
+/** A word's arc (a quadratic curve from a over c to b) and its length, so a squeezed word can be centered on it. */
+function arc(a: [number, number], c: [number, number], b: [number, number]): Arc {
+  let length = 0;
+  let [px, py] = a;
+  for (let i = 1; i <= 64; i++) {
+    const t = i / 64;
+    const x = (1 - t) ** 2 * a[0] + 2 * (1 - t) * t * c[0] + t ** 2 * b[0];
+    const y = (1 - t) ** 2 * a[1] + 2 * (1 - t) * t * c[1] + t ** 2 * b[1];
+    length += Math.hypot(x - px, y - py);
+    [px, py] = [x, y];
+  }
+  return { d: `M${a[0]} ${a[1]} Q${c[0]} ${c[1]} ${b[0]} ${b[1]}`, length };
+}
 /** The arc the word sits on, over the number. */
-const ARC = "M27 47 Q50 33 73 47";
+const ARC = arc([27, 47], [50, 33], [73, 47]);
 /** In the ring, only the jersey's top two thirds show, so the word and number sit higher. */
-const DISC_ARC = "M29 40 Q50 29 71 40";
+const DISC_ARC = arc([29, 40], [50, 29], [71, 40]);
 
 /**
  * A locker jersey (src/domain/progression/jerseyKits) at one tier: its colors and pattern, the word arched over
@@ -143,8 +157,17 @@ export default function JerseyArt({
   const [wordFill, wordOutline] = readable(kit.wordColor, kit.wordOutline, bodyColor, 4.5);
   const [numFill, numOutline] = readable(kit.num, kit.numOutline, behindNumber, 4.5);
   const wordSize = word && word.length > 8 ? 7 : 9;
-  const fit =
-    word && word.length > 7 ? { textLength: Math.min(44, word.length * 6.2), lengthAdjust: "spacingAndGlyphs" } : {};
+  // A long word is squeezed to a set length. Safari stretches textLength from the anchor rather than around it, so a
+  // squeezed word starts where it must to be centered instead of being anchored in the middle.
+  const path = disc ? DISC_ARC : ARC;
+  const fitted = word && word.length > 7 ? Math.min(44, word.length * 6.2) : null;
+  const place = fitted
+    ? {
+        startOffset: (path.length - fitted) / 2,
+        textLength: fitted,
+        lengthAdjust: "spacingAndGlyphs",
+      }
+    : { startOffset: "50%" };
   const numY = disc ? (word ? 56 : 50) : word ? 68 : 61;
   // One size whatever the number's length: a single digit stands as tall as two.
   const numSize = disc ? (word ? 22 : 27) : word ? 25 : 31;
@@ -169,7 +192,7 @@ export default function JerseyArt({
             ))}
           </linearGradient>
         )}
-        {word && <path id={`${id}a`} d={disc ? DISC_ARC : ARC} />}
+        {word && <path id={`${id}a`} d={path.d} />}
       </defs>
       <path d={JERSEY_PATH} fill={paint(kit.body)} />
       <g clipPath={`url(#${id}c)`}>{art}</g>
@@ -184,14 +207,19 @@ export default function JerseyArt({
         <path d={JERSEY_PATH} fill="none" stroke={kit.inner} strokeWidth="1.8" strokeLinejoin="round" />
       )}
       {word && (
-        <g style={{ fontFamily: VARSITY }} fontSize={wordSize} letterSpacing=".05em" textAnchor="middle">
+        <g
+          style={{ fontFamily: VARSITY }}
+          fontSize={wordSize}
+          letterSpacing=".05em"
+          textAnchor={fitted ? "start" : "middle"}
+        >
           <text fill={paint(wordOutline)} stroke={paint(wordOutline)} strokeWidth={WORD_OUTLINE} strokeLinejoin="round">
-            <textPath href={`#${id}a`} startOffset="50%" {...fit}>
+            <textPath href={`#${id}a`} {...place}>
               {word}
             </textPath>
           </text>
           <text fill={paint(wordFill)} stroke={paint(wordFill)} strokeWidth=".7">
-            <textPath href={`#${id}a`} startOffset="50%" {...fit}>
+            <textPath href={`#${id}a`} {...place}>
               {word}
             </textPath>
           </text>
