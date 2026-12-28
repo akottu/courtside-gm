@@ -7,7 +7,7 @@ import type { Tier } from "./cosmeticTiers";
 import { COSMETIC_TEAMS } from "./franchises";
 import { PREMIUM_NAMES, SOLID_NAMES } from "./nameColors";
 import { allStarKit, conferenceOf, WORLD_2026_PLAYERS } from "./allStarJerseys";
-import { LEGEND_CITY, LEGEND_KITS } from "./legendKits";
+import { eraKitsFor, LEGEND_CITY, LEGEND_KITS } from "./legendKits";
 import { courtLook } from "./courtStyles";
 
 /**
@@ -216,14 +216,17 @@ function teamTier(
 ): JerseyKit {
   const era = jerseyEra(team, season);
   if (!era || !TEAM_KITS[team]) return colorsKit("#3A3D42", K, 1);
-  const fix = LEGEND_KITS[`${team}|${era.label}`];
+  const fix = eraKitsFor(LEGEND_KITS[`${team}|${era.label}`], season);
   if (tier === 5) {
     const year = opts.allStarSeason ?? season ?? 2024;
     return allStarKit(year, conferenceOf(team, year), opts.world);
   }
   if (tier === 4)
     return (
-      (opts.legendKey && LEGEND_CITY[opts.legendKey]) || fix?.city || designedCity(era.kits.home, era.kits.away, team)
+      (opts.legendKey && LEGEND_CITY[opts.legendKey]) ||
+      (season === undefined ? fix?.teamsCity : undefined) ||
+      fix?.city ||
+      designedCity(era.kits.home, era.kits.away, team)
     );
   const which = tier === 1 ? "home" : tier === 2 ? "away" : "alt";
   return fix?.[which] ?? fromKitLook(era.kits[which], team);

@@ -19,6 +19,8 @@ import {
 } from "@/domain/progression/jerseyKits";
 import { allStarKit, conferenceOf } from "@/domain/progression/allStarJerseys";
 import { courtLook } from "@/domain/progression/courtStyles";
+import { eraKitsFor } from "@/domain/progression/legendKits";
+import { JERSEYS } from "@/domain/players/jerseyIndex.generated";
 
 const TIERS = [1, 2, 3, 4, 5] as const;
 
@@ -144,4 +146,36 @@ test("a GM's number is 0 to 99 or 00, nothing else", () => {
     false,
     false,
   ]);
+});
+
+// ── Legends' researched kits (legendKits) ───────────────────────────────────
+
+const legendKey = (team: string, season: number) => JERSEYS.find((v) => v.team === team && v.season === season)!.key;
+
+test("a legend wears his own season's kits where a team's changed inside one era", () => {
+  // Russell, 1964-65: "BOSTON" on the green road. Pierce, 2007-08: the green "BOSTON" alternate with black panels.
+  assert.equal(jerseyKit(legendKey("Celtics", 1965), 2)!.word, "BOSTON");
+  const pierceAlt = jerseyKit(legendKey("Celtics", 2008), 3)!;
+  assert.deepEqual([pierceAlt.word, pierceAlt.pattern], ["BOSTON", "panels"]);
+  // The Teams tab wears today's: the black Statement.
+  assert.equal(jerseyKit("t-BOS", 3)!.body, "#111111");
+});
+
+test("today's City jersey is the Teams tab's, while a legend wears his own season's City", () => {
+  const today = jerseyKit("t-BOS", 4)!;
+  assert.deepEqual([today.word, today.body], ["BOSTON", "#FFFFFF"]);
+  // Kemba Walker, 2019-20: green, a gold "BOSTON".
+  assert.deepEqual([jerseyKit(legendKey("Celtics", 2020), 4)!.body], ["#007A33"]);
+  // A season before City jerseys doesn't borrow today's.
+  assert.notDeepEqual(jerseyKit(legendKey("Celtics", 1986), 4), today);
+});
+
+test("an era's season ranges: the kits for a season over the era's own", () => {
+  const home = jerseyKit("c-SKY", 1)!;
+  const away = jerseyKit("c-SNOW", 1)!;
+  const era = { home, seasons: [{ from: 1960, to: 1970, kits: { home: away } }] };
+  assert.equal(eraKitsFor(era, 1965)!.home, away);
+  assert.equal(eraKitsFor(era, 1975)!.home, home);
+  assert.equal(eraKitsFor(era, undefined)!.home, home, "no season (the Teams tab): the era's own");
+  assert.equal(eraKitsFor(undefined, 1965), undefined);
 });
