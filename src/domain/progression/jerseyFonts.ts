@@ -111,6 +111,16 @@ export const ERA_FONTS: Record<string, Record<string, JerseyFont>> = {
   Pelicans: { Pelicans: "tall" },
   Bobcats: { "Bobcats orange": "square", "Bobcats blue": "square", Cats: "square" },
   Braves: { Buffalo: "rounded" },
+  // The movie teams, in their films' look; Harlem, Hickory, Western University and Big State keep the classic block.
+  "Flint Tropics": { Tropics: "retro" }, // Semi-Pro: the 1976 ABA
+  "Venice Beach": { "Venice Beach": "slant" }, // White Men Can't Jump, 1992
+  Monstars: { Monstars: "comic" },
+  "Toon Squad": { "Toon Squad": "comic" },
+  "Goon Squad": { "Goon Squad": "angled" }, // Space Jam 2's digital Serververse
+  Beavers: { Beavers: "rounded" }, // Teen Wolf, 1985
+  Knights: { "Los Angeles": "square" }, // Like Mike, 2002
+  // The celebrity game: an event jersey, in the house font.
+  Celebrity: { "All-Star Celebrity": "square" },
 };
 
 /** ABA teams: every era in the retro script of the red, white and blue ball. */
