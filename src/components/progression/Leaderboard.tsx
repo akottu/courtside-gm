@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import RowHeader from "@/components/ui/RowHeader";
+import GmTitle from "@/components/ui/GmTitle";
 import GmLabel from "@/components/ui/GmLabel";
 import Link from "next/link";
 import Avatar from "@/components/ui/Avatar";
@@ -36,9 +37,7 @@ function LeaderboardRow({ row, rank, isMe }: { row: LBRow; rank: number; isMe: b
             <GmLabel name={row.display_name} style={row.avatar_url} className="text-sm font-semibold text-white" />
             {isMe && <span className="text-3xs font-bold uppercase text-brand-400">you</span>}
           </span>
-          {row.gm_title && (
-            <span className="text-3xs font-bold uppercase tracking-wide text-neutral-500">{row.gm_title}</span>
-          )}
+          {row.gm_title && <GmTitle title={row.gm_title} />}
         </span>
         <span
           className={`shrink-0 font-mono text-sm font-bold ${row.net_wins > 0 ? "text-brand-400" : row.net_wins === 0 ? "text-neutral-400" : "text-red-400"}`}

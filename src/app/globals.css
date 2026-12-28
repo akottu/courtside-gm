@@ -17,6 +17,12 @@ body {
   .text-balance {
     text-wrap: balance;
   }
+  /* A dark halo for small text drawn on a GM's banner (GmTitle), so it reads on light, striped or bright ones. */
+  .text-halo {
+    text-shadow:
+      0 0 3px rgb(0 0 0 / 0.95),
+      0 1px 2px rgb(0 0 0 / 0.9);
+  }
 }
 
 @keyframes slide-in {
