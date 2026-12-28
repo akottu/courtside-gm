@@ -1,4 +1,9 @@
-import type { JerseyKit, KitPattern } from "./jerseyKits";
+import type { JerseyKit } from "./jerseyKits";
+import { k, K, W, type EraKits } from "./legendKitTools";
+import { EAST_CITY, EAST_KITS } from "./legendKitsEast";
+import { WEST_CITY, WEST_KITS } from "./legendKitsWest";
+
+export type { EraKits };
 
 /**
  * Legends' jerseys as they really were, where the team's era kits (src/domain/players/jerseyEras) are only
@@ -10,46 +15,19 @@ import type { JerseyKit, KitPattern } from "./jerseyKits";
  * Keys: "<team>|<era label>" as jerseyEras names them ("Lakers|Showtime").
  */
 
-/** A kit: body, trim, inner, word and its color and outline, number and outline, pattern and accent. */
-const k = (
-  body: string,
-  trim: string,
-  inner: string,
-  word: string,
-  wordColor: string,
-  wordOutline: string,
-  num: string,
-  numOutline: string,
-  pattern: KitPattern = "none",
-  accent?: string,
-): JerseyKit => ({
-  body,
-  trim,
-  inner,
-  pattern,
-  ...(accent ? { accent } : {}),
-  word,
-  wordColor,
-  wordOutline,
-  num,
-  numOutline,
-});
-
-const W = "#FFFFFF";
-const K = "#111111";
 const P = "#552583";
 const G = "#FDB927";
 const PB = "#7BAFD4";
 const MN = "#1D3E8E";
 
-export interface EraKits {
-  home?: JerseyKit;
-  away?: JerseyKit;
-  alt?: JerseyKit;
-  city?: JerseyKit;
+/** An era's kits for a season: its own, with any season range's over them. */
+export function eraKitsFor(era: EraKits | undefined, season: number | undefined): EraKits | undefined {
+  if (!era?.seasons || season === undefined) return era;
+  const range = era.seasons.find((r) => (r.from ?? 0) <= season && season <= (r.to ?? 9999));
+  return range ? { ...era, ...range.kits } : era;
 }
 
-export const LEGEND_KITS: Record<string, EraKits> = {
+const LAKERS_KITS: Record<string, EraKits> = {
   // Minneapolis: white with powder blue and gold at home, powder blue with gold and MPLS on the road.
   "Lakers|Minneapolis": {
     home: k(W, PB, G, "LAKERS", MN, G, MN, G),
@@ -80,15 +58,19 @@ export const LEGEND_KITS: Record<string, EraKits> = {
     city: k(K, G, P, "LAKERS", G, P, P, G),
   },
   // Nike: Association white, Icon gold, Statement purple with black side stripes.
+  // From 2025-26 the Statement keeps a gold drop shadow behind white letters and loses its black side panels; the City
+  // is California Dream (black, gold letters, purple numbers).
   "Lakers|Modern": {
     home: k(W, P, G, "LAKERS", P, G, P, G),
     away: k(G, P, W, "LAKERS", P, W, P, W),
-    alt: k(P, G, K, "LAKERS", G, W, G, W, "panels", K),
+    alt: k(P, G, W, "LAKERS", W, G, W, G),
+    teamsCity: k(K, G, P, "LAKERS", G, P, P, G),
+    seasons: [{ to: 2025, kits: { alt: k(P, G, K, "LAKERS", G, W, G, W, "panels", K) } }],
   },
 };
 
 /** Each legend jersey's own season's City jersey (2017-18 on), by its locker key. */
-export const LEGEND_CITY: Record<string, JerseyKit> = {
+const LAKERS_CITY: Record<string, JerseyKit> = {
   // 2019-20 (Shaq): gold, white letters and numbers shadowed purple.
   "2-lakers-23": k(G, P, W, "LAKERS", W, P, W, P),
   "47": k(G, P, W, "LAKERS", W, P, W, P),
@@ -97,3 +79,6 @@ export const LEGEND_CITY: Record<string, JerseyKit> = {
   // 2025-26 (California Dream): black, gold letters, purple numbers.
   "43-lakers-77": k(K, G, P, "LAKERS", G, P, P, G),
 };
+
+export const LEGEND_KITS: Record<string, EraKits> = { ...LAKERS_KITS, ...EAST_KITS, ...WEST_KITS };
+export const LEGEND_CITY: Record<string, JerseyKit> = { ...LAKERS_CITY, ...EAST_CITY, ...WEST_CITY };

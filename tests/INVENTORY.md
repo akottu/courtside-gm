@@ -6,7 +6,7 @@ Every action a player or the server can take, read from the code, and the tests 
 - **Tests** (generated): the test files that import the rule, reach the route and name the op, visit the page, or name the database function or table. Guard tests (`api/guards/`) cover every route's refusal of callers without credentials.
 - **Happy / Sad / Invalid** (written by people): `yes` when a test in the Tests column checks that path, `missing`, or `n/a: <reason>` when the path can't happen. **Notes** (written by people): anything a reader needs, e.g. “only reached through X”.
 
-**1064 actions: 1042 have all three paths, 22 are missing at least one, 0 are unreviewed.**
+**1066 actions: 1043 have all three paths, 23 are missing at least one, 0 are unreviewed.**
 
 ## API /api/account/admin
 
@@ -910,6 +910,8 @@ Every action a player or the server can take, read from the code, and the tests 
 | `progression/jerseyKits.ts isJerseyNumber` | [unit/progression/jerseyKits.test.ts](unit/progression/jerseyKits.test.ts) | yes | yes | yes |  |
 | `progression/jerseyKits.ts jerseyKind` | [unit/progression/jerseyKits.test.ts](unit/progression/jerseyKits.test.ts) | yes | yes | yes |  |
 | `progression/jerseyKits.ts jerseyKit` | [unit/progression/jerseyKits.test.ts](unit/progression/jerseyKits.test.ts) | yes | yes | yes |  |
+| `progression/legendKits.ts eraKitsFor` | [unit/progression/jerseyKits.test.ts](unit/progression/jerseyKits.test.ts) | yes | yes | yes |  |
+| `progression/legendKitTools.ts k` | none | missing | missing | missing |  |
 | `progression/lockerSlots.ts cosmeticPrice` | [api/purchase/buyCosmetic.test.ts](api/purchase/buyCosmetic.test.ts), [e2e/journeys/shop/upgradeTier.test.ts](e2e/journeys/shop/upgradeTier.test.ts), [unit/bots/botErrand.test.ts](unit/bots/botErrand.test.ts), [unit/progression/lockerSlots.test.ts](unit/progression/lockerSlots.test.ts), [unit/progression/premiumPrice.test.ts](unit/progression/premiumPrice.test.ts) | yes | yes | yes |  |
 | `progression/lockerSlots.ts emptyHooks` | [unit/progression/emptyHooks.test.ts](unit/progression/emptyHooks.test.ts), [unit/progression/lockerSlots.test.ts](unit/progression/lockerSlots.test.ts) | yes | n/a: every count has a top-up | n/a: grids typed |  |
 | `progression/lockerSlots.ts itemCategory` | [unit/progression/lockerSlots.test.ts](unit/progression/lockerSlots.test.ts) | yes | yes | n/a: slots typed; every table key is checked |  |
