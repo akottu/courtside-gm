@@ -32,9 +32,9 @@ const STEPS = [
 ];
 
 /**
- * Home: one Play button that repeats your last game, then the newest trailer
- * and the featured GM beside last week's featured games and team of the week,
- * then today's challenges and missions. Anything waiting on you sits on top.
+ * Home: one Play button that repeats your last game, today's challenges and
+ * missions, then the newest trailer and the featured GM beside last week's
+ * featured games and team of the week. Anything waiting on you sits on top.
  */
 export default function HomePage({
   seed = null,
@@ -96,19 +96,6 @@ export default function HomePage({
 
           <PlayCard />
 
-          {/* The newest trailer and the featured GM beside last week's featured games and team of the week. Each
-              column's last card stretches, so both end on one line. */}
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-            <div className="flex min-w-0 flex-col gap-3">
-              <TrailerSlot />
-              <GmOfTheDay className="md:flex-1" />
-            </div>
-            <div className="flex min-w-0 flex-col gap-3">
-              <FeaturedGame />
-              <TeamOfTheWeek className="md:flex-1" />
-            </div>
-          </div>
-
           <section aria-labelledby="today-h" className="flex flex-col gap-3">
             <h2 id="today-h" className="sr-only">
               Today
@@ -124,6 +111,19 @@ export default function HomePage({
             <TodaysPuzzles />
             <StreakAndMissions />
           </section>
+
+          {/* The newest trailer and the featured GM beside last week's featured games and team of the week. Each
+              column's last card stretches, so both end on one line. */}
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+            <div className="flex min-w-0 flex-col gap-3">
+              <TrailerSlot />
+              <GmOfTheDay className="md:flex-1" />
+            </div>
+            <div className="flex min-w-0 flex-col gap-3">
+              <FeaturedGame />
+              <TeamOfTheWeek className="md:flex-1" />
+            </div>
+          </div>
 
           <footer className="flex flex-wrap items-center justify-between gap-3 text-[13px] text-neutral-400">
             <nav aria-label="About" className="flex flex-wrap items-center gap-x-4 gap-y-1 font-semibold">
