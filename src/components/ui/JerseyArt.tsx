@@ -171,7 +171,8 @@ export default function JerseyArt({
         lengthAdjust: "spacingAndGlyphs",
       }
     : { startOffset: "50%" };
-  const numY = disc ? (word ? 56 : 50) : word ? 68 : 61;
+  // Without a word, the number sits in the middle of the body below the armholes.
+  const numY = disc ? (word ? 56 : 50) : word ? 68 : 66;
   // One size whatever the number's length: a single digit stands as tall as two.
   const numSize = disc ? (word ? 22 : 27) : word ? 25 : 31;
 
