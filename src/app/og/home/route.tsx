@@ -12,7 +12,9 @@ import type { LetteringOutliner } from "@/domain/progression/jerseyText";
 // The site's link preview (1200x630): the wordmark, the pitch, and a starting five of legends' jerseys on a half
 // court under a spotlight. ?d=YYYY-MM-DD draws that day's five (the home page links today's, so a shared link
 // shows the five of the day it was shared); without it, today's.
-export const runtime = "edge";
+// Node, not edge: the drawing engine plus the fonts went over Vercel's 1 MB edge-function limit (Hobby), which
+// failed every deploy. Each day's image is drawn once and cached, so the CPU is small.
+export const runtime = "nodejs";
 
 const W = 1200;
 const H = 630;

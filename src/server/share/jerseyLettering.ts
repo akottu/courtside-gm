@@ -1,5 +1,8 @@
 import "server-only";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import opentype from "opentype.js";
+import { toArrayBuffer } from "@/server/share/cardFonts";
 import type { JerseyFont } from "@/domain/progression/jerseyFonts";
 import { arcLayout, pointOnArc, type JerseyText, type LetteringOutliner } from "@/domain/progression/jerseyText";
 
@@ -10,39 +13,38 @@ import { arcLayout, pointOnArc, type JerseyText, type LetteringOutliner } from "
  * along its arc, letter-spaced, squeezed when it's long.
  */
 
-// Each font is its own file next to this one, bundled with the route that draws the card.
-const FONT_URLS: Record<JerseyFont, URL> = {
-  classic: new URL("./jersey/classic.woff", import.meta.url),
-  rounded: new URL("./jersey/rounded.woff", import.meta.url),
-  retro: new URL("./jersey/retro.woff", import.meta.url),
-  slant: new URL("./jersey/slant.woff", import.meta.url),
-  italic: new URL("./jersey/italic.woff", import.meta.url),
-  square: new URL("./jersey/square.woff", import.meta.url),
-  wide: new URL("./jersey/wide.woff", import.meta.url),
-  angled: new URL("./jersey/angled.woff", import.meta.url),
-  condensed: new URL("./jersey/condensed.woff", import.meta.url),
-  tall: new URL("./jersey/tall.woff", import.meta.url),
-  block: new URL("./jersey/block.woff", import.meta.url),
-  rough: new URL("./jersey/rough.woff", import.meta.url),
-  comic: new URL("./jersey/comic.woff", import.meta.url),
-  brush: new URL("./jersey/brush.woff", import.meta.url),
-  soft: new URL("./jersey/soft.woff", import.meta.url),
-  deco: new URL("./jersey/deco.woff", import.meta.url),
-  western: new URL("./jersey/western.woff", import.meta.url),
-  euro: new URL("./jersey/euro.woff", import.meta.url),
-  tight: new URL("./jersey/tight.woff", import.meta.url),
-  racer: new URL("./jersey/racer.woff", import.meta.url),
-  stencil: new URL("./jersey/stencil.woff", import.meta.url),
-  fat: new URL("./jersey/fat.woff", import.meta.url),
+// Each font is its own file in ./jersey, read from disk (traced into the route by next.config.mjs).
+const DIR = join(process.cwd(), "src/server/share/jersey");
+const FONT_FILES: Record<JerseyFont, string> = {
+  classic: "classic.woff",
+  rounded: "rounded.woff",
+  retro: "retro.woff",
+  slant: "slant.woff",
+  italic: "italic.woff",
+  square: "square.woff",
+  wide: "wide.woff",
+  angled: "angled.woff",
+  condensed: "condensed.woff",
+  tall: "tall.woff",
+  block: "block.woff",
+  rough: "rough.woff",
+  comic: "comic.woff",
+  brush: "brush.woff",
+  soft: "soft.woff",
+  deco: "deco.woff",
+  western: "western.woff",
+  euro: "euro.woff",
+  tight: "tight.woff",
+  racer: "racer.woff",
+  stencil: "stencil.woff",
+  fat: "fat.woff",
 };
 
 const loaded = new Map<JerseyFont, Promise<opentype.Font>>();
 function load(font: JerseyFont): Promise<opentype.Font> {
   let f = loaded.get(font);
   if (!f) {
-    f = fetch(FONT_URLS[font])
-      .then((r) => r.arrayBuffer())
-      .then((b) => opentype.parse(b));
+    f = readFile(join(DIR, FONT_FILES[font])).then((b) => opentype.parse(toArrayBuffer(b)));
     loaded.set(font, f);
   }
   return f;
