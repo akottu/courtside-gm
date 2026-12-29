@@ -1,11 +1,13 @@
-import { CARD_SIZE, renderCard } from "@/server/share/card";
+import { CARD_SIZE, renderShareCard } from "@/app/_shared/shareCard";
 import { groupCard } from "@/server/share/matchCards";
 
-export const runtime = "edge";
+// Node, not edge: the card's drawing engine and fonts are over Vercel's 1 MB edge limit (see og/home).
+export const runtime = "nodejs";
 export const alt = "Courtside GM invite";
 export const size = CARD_SIZE;
 export const contentType = "image/png";
 
 export default async function Image({ params }: { params: { id: string } }) {
-  return renderCard(await groupCard(params.id));
+  // An invite becomes a final score, so a preview is good for a few minutes.
+  return renderShareCard(await groupCard(params.id), "public, max-age=60, s-maxage=300");
 }
