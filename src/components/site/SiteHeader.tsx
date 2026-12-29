@@ -1,6 +1,7 @@
 "use client";
 
 import Icon from "@/components/ui/Icon";
+import Wordmark from "@/components/ui/Wordmark";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { shopHref } from "@/domain/progression/shop";
@@ -125,11 +126,8 @@ export default function SiteHeader() {
   return (
     <header className="sticky top-0 z-header border-b border-neutral-900 bg-background/85 backdrop-blur">
       <div className="mx-auto flex max-w-[1120px] items-center justify-between gap-3 px-4 py-3 sm:px-6">
-        <Link
-          href="/"
-          className="font-jersey text-[19px] uppercase tracking-wide text-neutral-200 transition hover:text-brand-400"
-        >
-          Courtside GM
+        <Link href="/" className="text-white transition hover:opacity-85">
+          <Wordmark className="text-[22px] sm:text-[24px]" />
         </Link>
 
         <div className="flex items-center gap-2 sm:gap-3">
