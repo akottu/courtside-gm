@@ -107,22 +107,20 @@ function Drawn({ month, maskId }: { month: number; maskId: string }) {
           d="M11 6.2V3.6c0-.7.5-1.2 1.2-1.2h1.6V4H13v2.2c-.3 0-.7-.1-1-.1s-.7 0-1 .1ZM12 6.2c-.9 0-1.6.2-2.2.5C8.8 6.2 7.6 6 6.4 6.5 3.6 7.6 2.4 10.4 2.4 13.4s1.5 6.6 5.5 7.1c1.4.2 2.8-.1 4.1-.5 1.3.4 2.7.7 4.1.5 4-.5 5.5-4.1 5.5-7.1s-1.2-5.8-4-6.9c-1.2-.5-2.4-.3-3.4.2-.6-.3-1.3-.5-2.2-.5ZM8.3 10.4l1.9 2.9H6.4Zm7.4 0 1.9 2.9h-3.8ZM6.6 15h10.8l-1.6 2.8-1.6-1.1-2.2 1.3-2.2-1.3-1.6 1.1Z"
         />
       );
-    case 11: // A roast turkey on a platter, a drumstick up, with a gap around the leg and a line for the wing.
+    case 11: // A roast turkey on a platter, a thin bone sticking up off it and a line for the wing.
       return (
         <>
           <mask id={maskId}>
             <rect width="24" height="24" fill="#fff" />
-            <path d="M12.6 13.2 17.6 8.8" stroke="#000" strokeWidth="6.2" strokeLinecap="round" />
-            <circle cx="19.3" cy="7.4" r="3.1" fill="#000" />
             <path d="M6 13.6q3.2 2.2 6.6 1.2" fill="none" stroke="#000" strokeWidth="1.2" strokeLinecap="round" />
           </mask>
           <path
             mask={`url(#${maskId})`}
             d="M3.2 15.4c0-4 3.6-6.9 8.2-6.9 3.7 0 6.8 1.7 8 4.3.5 1.1.2 2.4-.7 3.2-1.3 1.2-3.4 1.8-7.4 1.8-4.8 0-8.1-.8-8.1-2.4Z"
           />
-          <path d="M12.6 13.2 17.6 8.8" stroke="currentColor" strokeWidth="3.8" strokeLinecap="round" />
-          <circle cx="18.9" cy="7" r="1.5" />
-          <circle cx="19.8" cy="8.5" r="1.5" />
+          <path d="M16.2 10.2 18.7 7.4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+          <circle cx="18.8" cy="6.5" r="1.05" />
+          <circle cx="19.7" cy="7.5" r="1.05" />
           <g stroke="currentColor" strokeLinecap="round">
             <path d="M1.6 19.4h20.8" strokeWidth="1.8" />
             <path d="M5.5 21.8h13" strokeWidth="1.4" />
