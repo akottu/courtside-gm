@@ -237,5 +237,3 @@ u_turn_left
 local_florist
 icecream
 rainy
-surfing
-nest_eco_leaf
