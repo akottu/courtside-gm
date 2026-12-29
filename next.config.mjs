@@ -4,8 +4,14 @@ const nextConfig = {
   // doesn't touch the dev server's .next (scripts/test/journeys.ts).
   distDir: process.env.NEXT_DIST_DIR || ".next",
   experimental: {
-    // The link preview reads its fonts from disk at run time (src/server/share/cardFonts.ts, jerseyLettering.ts).
-    outputFileTracingIncludes: { "/og/home": ["./src/server/share/fonts/*.woff", "./src/server/share/jersey/*.woff"] },
+    // The link-preview cards read their fonts from disk at run time (src/server/share/cardFonts.ts,
+    // jerseyLettering.ts): the site card, share links, and match, group and challenge previews.
+    outputFileTracingIncludes: Object.fromEntries(
+      ["/og/home", "/share/og", "/match/**", "/group/**", "/challenge/**"].map((route) => [
+        route,
+        ["./src/server/share/fonts/*.woff", "./src/server/share/jersey/*.woff"],
+      ]),
+    ),
   },
   async redirects() {
     return [

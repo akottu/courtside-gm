@@ -6,7 +6,7 @@ Every action a player or the server can take, read from the code, and the tests 
 - **Tests** (generated): the test files that import the rule, reach the route and name the op, visit the page, or name the database function or table. Guard tests (`api/guards/`) cover every route's refusal of callers without credentials.
 - **Happy / Sad / Invalid** (written by people): `yes` when a test in the Tests column checks that path, `missing`, or `n/a: <reason>` when the path can't happen. **Notes** (written by people): anything a reader needs, e.g. “only reached through X”.
 
-**1074 actions: 1051 have all three paths, 23 are missing at least one, 0 are unreviewed.**
+**1081 actions: 1058 have all three paths, 23 are missing at least one, 0 are unreviewed.**
 
 ## API /api/account/admin
 
@@ -1223,6 +1223,13 @@ Every action a player or the server can take, read from the code, and the tests 
 | `site/funnelReport.ts dayKey` | [unit/site/funnelDayKey.test.ts](unit/site/funnelDayKey.test.ts) | yes | n/a: date formatting with no refusal case | yes | unit/site/funnelDayKey.test.ts: EST/EDT boundaries, offset times, a non-date gives no day key. No callers outside funnelReport.ts (could stop being exported). |
 | `site/previewJerseys.ts colorFamily` | [unit/site/previewJerseys.test.ts](unit/site/previewJerseys.test.ts) | yes | yes | n/a: a kit's own hex color |  |
 | `site/previewJerseys.ts previewJerseys` | [unit/site/previewJerseys.test.ts](unit/site/previewJerseys.test.ts) | yes | n/a: the list is fixed and every day draws five (checked over 60 days) | yes |  |
+| `site/shareCards.ts cardFromParams` | [unit/site/shareCardFromParams.test.ts](unit/site/shareCardFromParams.test.ts) | yes | yes | yes |  |
+| `site/shareCards.ts cardJerseys` | [unit/site/shareCardJerseys.test.ts](unit/site/shareCardJerseys.test.ts) | yes | yes | yes |  |
+| `site/shareCards.ts cardText` | [unit/site/shareCardText.test.ts](unit/site/shareCardText.test.ts) | yes | yes | yes |  |
+| `site/shareCards.ts headlineSize` | [unit/site/shareCardHeadline.test.ts](unit/site/shareCardHeadline.test.ts) | yes | yes | yes |  |
+| `site/shareCards.ts lineupJerseys` | [unit/site/shareCardJerseys.test.ts](unit/site/shareCardJerseys.test.ts) | yes | yes | yes |  |
+| `site/shareCards.ts shareDescription` | [unit/site/shareCardTitle.test.ts](unit/site/shareCardTitle.test.ts) | yes | yes | yes |  |
+| `site/shareCards.ts shareTitle` | [unit/site/shareCardTitle.test.ts](unit/site/shareCardTitle.test.ts) | yes | yes | yes |  |
 | `site/trailers.ts latestTrailer` | [unit/site/latestTrailer.test.ts](unit/site/latestTrailer.test.ts) | yes | yes | yes |  |
 | `site/trailers.ts modeTrailer` | [unit/site/modeTrailer.test.ts](unit/site/modeTrailer.test.ts) | yes | yes | yes |  |
 | `site/trailers.ts shortLink` | [unit/site/trailerUrls.test.ts](unit/site/trailerUrls.test.ts) | yes | yes | yes |  |

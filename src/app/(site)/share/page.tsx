@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { cardFromParams } from "@/server/share/card";
+import { cardFromParams, shareDescription, shareTitle } from "@/domain/site/shareCards";
 import SharePageClient from "./SharePageClient";
 
 type Search = Record<string, string | string[] | undefined>;
@@ -10,26 +10,11 @@ function toParams(search: Search): URLSearchParams {
   return q;
 }
 
-function titleFor(q: URLSearchParams): string {
-  const card = cardFromParams(q);
-  switch (card.kind) {
-    case "result":
-      return `${card.won ? "Won" : "Lost"} ${card.score} vs ${card.opponent} on Courtside GM`;
-    case "challenge":
-      return `#${card.rank} of ${card.of} in this week's Courtside GM challenge`;
-    case "group-final":
-      return card.place === 1
-        ? `Won a ${card.size}-GM draft on Courtside GM`
-        : `Finished ${card.place} of ${card.size} on Courtside GM`;
-    default:
-      return "Courtside GM";
-  }
-}
-
 export async function generateMetadata({ searchParams }: { searchParams: Search }): Promise<Metadata> {
   const q = toParams(searchParams);
-  const title = titleFor(q);
-  const description = "A blind-bid NBA draft: $25, five legends, then a 7-game series. Think you can beat this lineup?";
+  const card = cardFromParams(q);
+  const title = shareTitle(card);
+  const description = shareDescription(card);
   const image = `/share/og?${q.toString()}`;
   return {
     // Each title already names the site; the root template would add " | Courtside GM" again.
