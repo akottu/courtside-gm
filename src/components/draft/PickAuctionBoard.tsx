@@ -46,7 +46,7 @@ export default function PickAuctionBoard({
         <p className="animate-pop text-center text-xs text-neutral-400" key={made}>
           {last.winner === "user" ? "You took" : `${opponent} took`}{" "}
           <span className="font-semibold text-neutral-100">{last.player.name}</span> for{" "}
-          <span className="font-mono">${last.amountPaid}</span>
+          <span className="font-money">${last.amountPaid}</span>
         </p>
       )}
 

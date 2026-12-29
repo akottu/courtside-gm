@@ -86,7 +86,7 @@ export default function FunnelPage() {
             ].map(([label, n]) => (
               <div key={label} className={`${card} p-4`}>
                 <p className="text-xs font-bold uppercase tracking-[0.14em] text-neutral-400">{label}</p>
-                <p className="mt-1 font-mono text-3xl font-extrabold text-white">{n}</p>
+                <p className="mt-1 font-bignum text-3xl font-extrabold text-white">{n}</p>
               </div>
             ))}
           </div>
@@ -98,7 +98,7 @@ export default function FunnelPage() {
                 <li key={s.label} className="flex flex-col gap-1">
                   <div className="flex items-baseline justify-between gap-3 text-sm">
                     <span className="text-neutral-200">{s.label}</span>
-                    <span className="font-mono text-neutral-300">
+                    <span className="font-num text-neutral-300">
                       {s.n} <span className="text-neutral-500">· {pct(s.n, s.of)}</span>
                     </span>
                   </div>
@@ -112,7 +112,7 @@ export default function FunnelPage() {
               ))}
             </ol>
             <p className="text-sm text-neutral-400">
-              Came back within 7 days: <span className="font-mono text-white">{f.cameBackWeek}</span> of the{" "}
+              Came back within 7 days: <span className="font-num text-white">{f.cameBackWeek}</span> of the{" "}
               {f.weekCohort} who arrived at least a week ago ({pct(f.cameBackWeek, f.weekCohort)}).
             </p>
           </section>
@@ -199,7 +199,7 @@ function Table({ head, rows, empty }: { head: string[]; rows: (string | number)[
           {rows.map((r) => (
             <tr key={String(r[0])} className="border-t border-neutral-800">
               {r.map((c, i) => (
-                <td key={i} className={`py-2 ${i ? "text-right font-mono text-neutral-200" : "text-neutral-300"}`}>
+                <td key={i} className={`py-2 ${i ? "text-right font-num text-neutral-200" : "text-neutral-300"}`}>
                   {c}
                 </td>
               ))}

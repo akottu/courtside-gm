@@ -15,7 +15,7 @@ export default function MarketQuote({ draft, player }: { draft: DraftState; play
   const trend = m.trend[player.id];
   return (
     <div className="flex w-full items-center justify-between gap-3 rounded-xl border border-neutral-800 bg-neutral-950 px-3 py-2 text-xs">
-      <div className="font-mono">
+      <div className="font-num">
         <span className="text-neutral-500">Open</span> <span className="text-neutral-300">{open}</span>{" "}
         <span className="text-neutral-500">Now</span> <span className="font-bold text-white">{player.rating}</span>{" "}
         <span className={change > 0 ? "text-emerald-400" : change < 0 ? "text-red-400" : "text-neutral-500"}>

@@ -5,7 +5,7 @@ function Stat({ label, value, className }: { label: string; value: string; class
   return (
     <div className="flex flex-col">
       <span className="text-3xs font-bold uppercase tracking-wide text-neutral-500">{label}</span>
-      <span className={`font-mono text-xs font-bold ${className}`}>{value}</span>
+      <span className={`font-num text-xs font-bold ${className}`}>{value}</span>
     </div>
   );
 }

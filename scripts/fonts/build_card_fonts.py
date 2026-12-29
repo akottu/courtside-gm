@@ -1,6 +1,8 @@
 """Build the link-preview cards' fonts (src/server/share/fonts): static WOFF copies of the site's fonts, since
-Satori (next/og) reads neither WOFF2 nor variable fonts. Barlow Condensed Bold for headings, Dosis 500 and 700 for
-text, Oxanium 600 for numbers and 800 for the wordmark's GM, Barlow Condensed Black Italic for COURTSIDE. All SIL Open Font License (src/app/fonts).
+Satori (next/og) reads neither WOFF2 nor variable fonts. The site's styles (tailwind.config.ts): Bungee for the
+headline (title), Rye for the label over it, Zilla Slab for text, Titillium Web Bold for the button, Oxanium 600 for
+numbers and 800 for the score and the wordmark's GM, Barlow Condensed Black Italic for COURTSIDE.
+All SIL Open Font License (src/app/fonts).
 
 Usage: python3 scripts/fonts/build_card_fonts.py   (needs fonttools and brotli)"""
 import os
@@ -19,10 +21,14 @@ def save(font, name):
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    save(TTFont(os.path.join(FONTS, "BarlowCondensed-Bold.woff2")), "barlow-condensed-700.woff")
+    for src, name in [
+        ("Bungee-Regular.woff2", "bungee-400.woff"),
+        ("Rye-Regular.woff2", "rye-400.woff"),
+        ("ZillaSlab-400.woff2", "zilla-slab-400.woff"),
+        ("TitilliumWeb-700.woff2", "titillium-web-700.woff"),
+    ]:
+        save(TTFont(os.path.join(FONTS, src)), name)
     for src, name, weight in [
-        ("Dosis-Variable.woff2", "dosis-500.woff", 500),
-        ("Dosis-Variable.woff2", "dosis-700.woff", 700),
         ("Oxanium-Variable.woff2", "oxanium-600.woff", 600),
         ("Oxanium-Variable.woff2", "oxanium-800.woff", 800),
     ]:

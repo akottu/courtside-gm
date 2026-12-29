@@ -58,7 +58,7 @@ export default function DeleteAccount() {
           <p className="text-sm font-semibold text-white">Delete your account for good?</p>
           <p className="text-xs text-neutral-400">
             Your profile, every game, your ratings, coins, unlocked pools, Franchise team, friends and messages are
-            deleted. This can&apos;t be undone. Type <span className="font-mono font-bold text-white">DELETE</span> to
+            deleted. This can&apos;t be undone. Type <span className="font-badge font-bold text-white">DELETE</span> to
             confirm.
           </p>
           <input
@@ -66,7 +66,7 @@ export default function DeleteAccount() {
             onChange={(e) => setTyped(e.target.value)}
             aria-label="Type DELETE to confirm"
             autoComplete="off"
-            className="min-h-10 rounded-lg border border-neutral-700 bg-neutral-950 px-3 font-mono text-sm text-white"
+            className="min-h-10 rounded-lg border border-neutral-700 bg-neutral-950 px-3 text-sm text-white"
           />
           <div className="flex gap-2">
             <button

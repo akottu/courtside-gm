@@ -179,7 +179,7 @@ export function PoolLabel({
   return (
     <span className={`inline-flex min-w-0 max-w-full items-center gap-1.5 align-bottom ${className}`}>
       <PoolMark id={id} className={markClassName} />
-      <span className="min-w-0 truncate">{label}</span>
+      <span className="min-w-0 truncate font-mode">{label}</span>
     </span>
   );
 }

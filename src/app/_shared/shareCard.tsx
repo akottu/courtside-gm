@@ -153,8 +153,8 @@ function Card({ text, five, outline }: { text: CardText; five: readonly CardJers
         {text.label && (
           <div
             style={{
-              fontFamily: "Barlow Condensed",
-              fontSize: 26,
+              fontFamily: "Rye",
+              fontSize: 24,
               letterSpacing: 3,
               textTransform: "uppercase",
               color: BRAND_TEXT,
@@ -168,9 +168,9 @@ function Card({ text, five, outline }: { text: CardText; five: readonly CardJers
           <div
             key={i}
             style={{
-              fontFamily: "Barlow Condensed",
+              fontFamily: "Bungee",
               fontSize: size,
-              lineHeight: 0.98,
+              lineHeight: 1.02,
               color: i === 0 ? "#fff" : BRAND_TEXT,
             }}
           >
@@ -195,8 +195,8 @@ function Card({ text, five, outline }: { text: CardText; five: readonly CardJers
         {text.sub && (
           <div
             style={{
-              fontFamily: "Dosis",
-              fontWeight: 500,
+              fontFamily: "Zilla Slab",
+              fontWeight: 400,
               fontSize: text.sub.length > 34 ? 26 : 30,
               lineHeight: 1.25,
               color: "#E5E5E5",
@@ -211,8 +211,9 @@ function Card({ text, five, outline }: { text: CardText; five: readonly CardJers
         <div
           style={{
             display: "flex",
-            fontFamily: "Barlow Condensed",
-            fontSize: 32,
+            fontFamily: "Titillium Web",
+            fontWeight: 700,
+            fontSize: 30,
             color: "#000",
             background: BRAND,
             borderRadius: 999,

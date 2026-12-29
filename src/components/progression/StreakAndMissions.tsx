@@ -141,7 +141,7 @@ function MissionColumn({
       <div className="flex items-baseline justify-between gap-2">
         <h3 className="text-[15px] font-extrabold text-white">
           {LABEL[period]}{" "}
-          <span className={`font-mono text-sm ${done === 3 ? accent.text : "text-neutral-400"}`}>{done}/3</span>
+          <span className={`font-num text-sm ${done === 3 ? accent.text : "text-neutral-400"}`}>{done}/3</span>
         </h3>
         <span className="text-xs text-neutral-500">{resets}</span>
       </div>
@@ -230,7 +230,7 @@ function MissionRow({
               >
                 <span className={`block h-full ${accent.bar}`} style={{ width: `${progressShare(m) * 100}%` }} />
               </span>
-              <span className="shrink-0 font-mono text-2xs text-neutral-400">{missionProgressLabel(m)}</span>
+              <span className="shrink-0 font-num text-2xs text-neutral-400">{missionProgressLabel(m)}</span>
             </span>
           )}
         </span>
@@ -242,7 +242,7 @@ function MissionRow({
             <span className="text-4xs font-bold uppercase">Locked</span>
           </span>
         ) : (
-          <span className="shrink-0 font-mono text-xs font-bold text-brand-500/70">+{each}</span>
+          <span className="shrink-0 font-num text-xs font-bold text-brand-500/70">+{each}</span>
         )}
       </button>
     </li>

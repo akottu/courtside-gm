@@ -26,7 +26,7 @@ export default function PerfectLineup({ title, breakdown, highlight = false }: P
     >
       <div className="flex items-center justify-between gap-2 px-1">
         <h2 className="text-sm font-bold text-white">{title}</h2>
-        <span className="flex gap-1 pr-1.5 text-4xs font-bold uppercase tracking-wider text-neutral-500 sm:gap-2.5">
+        <span className="flex gap-1 pr-1.5 font-tablehead text-4xs font-bold uppercase tracking-wider text-neutral-500 sm:gap-2.5">
           <span className="w-7 text-right sm:w-8">Rtg</span>
           <span className="w-6 text-right sm:w-7">Pos</span>
           <span className="w-7 text-right sm:w-8">Chem</span>
@@ -47,18 +47,20 @@ export default function PerfectLineup({ title, breakdown, highlight = false }: P
               key={lineupRowKey(null, i)}
               className="flex min-h-12 items-center gap-2 rounded-xl border-2 border-dashed border-neutral-800 px-2 text-xs text-neutral-500"
             >
-              <span className="w-6 text-center text-3xs font-bold text-neutral-400">{ROSTER_POSITIONS[i]}</span>
+              <span className="w-6 text-center font-badge text-3xs font-bold text-neutral-400">
+                {ROSTER_POSITIONS[i]}
+              </span>
               Open
             </div>
           ),
         )}
       </div>
       <p className="px-1 text-xs text-neutral-400">
-        Ratings after position <span className="font-bold font-mono text-white">{strength.toFixed(1)}</span> + chemistry{" "}
-        <span className={`font-bold font-mono ${chemistry > 0 ? "text-emerald-400" : "text-neutral-500"}`}>
+        Ratings after position <span className="font-bold font-num text-white">{strength.toFixed(1)}</span> + chemistry{" "}
+        <span className={`font-bold font-num ${chemistry > 0 ? "text-emerald-400" : "text-neutral-500"}`}>
           {chemistry.toFixed(1)}
         </span>{" "}
-        = <span className="font-black font-mono text-white">{score.toFixed(1)}</span>
+        = <span className="font-black font-num text-white">{score.toFixed(1)}</span>
       </p>
       {groups.length > 0 ? (
         <ul className="flex flex-col gap-0.5 px-1 text-xs text-emerald-400">

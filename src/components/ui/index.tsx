@@ -15,17 +15,17 @@ export const playCard = "rounded-[22px] border border-brand-700 bg-brand-tint";
 
 /** Buttons. Every one is at least 44px tall. */
 export const btnPrimary =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-[14px] bg-brand-500 px-5 text-[15px] font-extrabold text-neutral-950 transition hover:bg-brand-400 active:scale-[0.98] disabled:opacity-50";
+  "inline-flex font-button min-h-12 items-center justify-center gap-2 rounded-[14px] bg-brand-500 px-5 text-[15px] font-extrabold text-neutral-950 transition hover:bg-brand-400 active:scale-[0.98] disabled:opacity-50";
 export const btnOutline =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-neutral-700 px-4 text-sm font-semibold text-neutral-200 transition hover:border-neutral-500 hover:text-white disabled:opacity-50";
+  "inline-flex font-button min-h-11 items-center justify-center gap-2 rounded-xl border border-neutral-700 px-4 text-sm font-semibold text-neutral-200 transition hover:border-neutral-500 hover:text-white disabled:opacity-50";
 /** The weekly challenge's button (sky, like weekly missions). */
 export const btnWeekly =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-[14px] bg-sky-400 px-5 text-[15px] font-extrabold text-sky-950 transition hover:bg-sky-300 active:scale-[0.98] disabled:opacity-50";
+  "inline-flex font-button min-h-12 items-center justify-center gap-2 rounded-[14px] bg-sky-400 px-5 text-[15px] font-extrabold text-sky-950 transition hover:bg-sky-300 active:scale-[0.98] disabled:opacity-50";
 /** The daily draft's button (emerald, like daily missions). */
 export const btnDaily =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-[14px] bg-emerald-400 px-5 text-[15px] font-extrabold text-emerald-950 transition hover:bg-emerald-300 active:scale-[0.98] disabled:opacity-50";
+  "inline-flex font-button min-h-12 items-center justify-center gap-2 rounded-[14px] bg-emerald-400 px-5 text-[15px] font-extrabold text-emerald-950 transition hover:bg-emerald-300 active:scale-[0.98] disabled:opacity-50";
 export const btnTeal =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-[14px] bg-teal-400 px-5 text-[15px] font-extrabold text-teal-950 transition hover:bg-teal-300 active:scale-[0.98] disabled:opacity-50";
+  "inline-flex font-button min-h-12 items-center justify-center gap-2 rounded-[14px] bg-teal-400 px-5 text-[15px] font-extrabold text-teal-950 transition hover:bg-teal-300 active:scale-[0.98] disabled:opacity-50";
 
 /** The small, tracked-out label over a section. */
 export function SectionLabel({
@@ -40,7 +40,7 @@ export function SectionLabel({
   id?: string;
 }) {
   return (
-    <As id={id} className={`text-xs font-bold uppercase tracking-[0.16em] text-neutral-400 ${className}`}>
+    <As id={id} className={`font-label text-xs font-bold uppercase tracking-[0.16em] text-neutral-400 ${className}`}>
       {children}
     </As>
   );
@@ -76,7 +76,7 @@ export function PageHeader({
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div className="min-w-0">
             {title && (
-              <h1 className="text-3xl font-display font-extrabold tracking-tight text-white sm:text-[34px]">{title}</h1>
+              <h1 className="text-3xl font-title font-extrabold tracking-tight text-white sm:text-[34px]">{title}</h1>
             )}
             {subtitle && <p className="mt-1.5 text-[15px] text-neutral-400">{subtitle}</p>}
           </div>

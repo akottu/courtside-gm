@@ -35,13 +35,13 @@ export default function RoundRobinTable({ results, state, mySeat, selected, onSe
                 key={row.seat}
                 className={`border-t border-neutral-800/70 ${row.seat === mySeat ? "bg-brand-500/5" : ""}`}
               >
-                <td className="px-3 py-2 font-mono text-xs text-neutral-500">{results.place[row.seat]}</td>
+                <td className="px-3 py-2 font-num text-xs text-neutral-500">{results.place[row.seat]}</td>
                 <td className="px-3 py-2 font-semibold text-white">{name(row.seat)}</td>
-                <td className="px-3 py-2 text-right font-mono text-neutral-200">
+                <td className="px-3 py-2 text-right font-num text-neutral-200">
                   {row.wins}–{row.losses}
                 </td>
                 <td
-                  className={`px-3 py-2 text-right font-mono ${row.pointDiff > 0 ? "text-emerald-400" : row.pointDiff < 0 ? "text-red-400" : "text-neutral-400"}`}
+                  className={`px-3 py-2 text-right font-num ${row.pointDiff > 0 ? "text-emerald-400" : row.pointDiff < 0 ? "text-red-400" : "text-neutral-400"}`}
                 >
                   {row.pointDiff > 0 ? "+" : ""}
                   {row.pointDiff}
@@ -78,7 +78,7 @@ export default function RoundRobinTable({ results, state, mySeat, selected, onSe
                 >
                   {name(g.a)}
                 </span>
-                <span className="flex items-center justify-center font-mono text-neutral-300">
+                <span className="flex items-center justify-center font-num text-neutral-300">
                   <span className={`w-6 text-right ${g.winner === g.a ? "font-bold text-white" : ""}`}>{aWins}</span>
                   <span className="w-5 text-center text-neutral-600">–</span>
                   <span className={`w-6 text-left ${g.winner === g.b ? "font-bold text-white" : ""}`}>{bWins}</span>

@@ -151,7 +151,7 @@ function PlayoffHeader({
       <div className="grid grid-cols-3 divide-x divide-rose-400/15">
         {tiles.map((t) => (
           <div key={t.small} className="px-2 py-2.5 text-center">
-            <p className="font-mono text-sm font-bold text-rose-200 sm:text-base">
+            <p className="font-num text-sm font-bold text-rose-200 sm:text-base">
               <IconText text={t.big} />
             </p>
             <p className="mt-0.5 text-3xs leading-tight text-neutral-500 sm:text-2xs">{t.small}</p>
@@ -163,7 +163,7 @@ function PlayoffHeader({
         <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-neutral-800">
           <div className="h-full rounded-full bg-rose-400 transition-all" style={{ width: `${pct}%` }} />
         </div>
-        <span className="shrink-0 font-mono text-2xs text-neutral-400">
+        <span className="shrink-0 font-num text-2xs text-neutral-400">
           {total - drafted} of {total} left
         </span>
       </div>
@@ -236,7 +236,7 @@ function RoundReveal({ h, state }: { h: GroupHistoryEntry; state: GroupState }) 
           name={h.player.name}
           className="h-10 w-10"
         />
-        <p className="text-sm text-neutral-400">{h.player.name}</p>
+        <p className="font-player text-sm text-neutral-400">{h.player.name}</p>
       </div>
       <div className="grid w-full grid-cols-2 gap-x-4 gap-y-1 text-sm">
         {bids.map((b) => (
@@ -251,7 +251,7 @@ function RoundReveal({ h, state }: { h: GroupHistoryEntry; state: GroupState }) 
             }`}
           >
             <span className="truncate">{nameOf(state, b.seat)}</span>
-            <span className="font-mono">{b.passed ? "Pass" : `$${b.amount}`}</span>
+            <span className="font-money">{b.passed ? "Pass" : `$${b.amount}`}</span>
           </div>
         ))}
       </div>
@@ -328,8 +328,8 @@ function GroupHistory({ state, defaultOpen = true }: { state: GroupState; defaul
                   <span className="flex h-6 w-6 items-center justify-center justify-self-center rounded-full bg-neutral-700/60 text-2xs font-bold text-neutral-300">
                     {h.round}
                   </span>
-                  <TierRating rating={h.player.rating} className="text-center font-mono text-sm font-bold" />
-                  <span className="truncate text-sm font-medium text-neutral-100">{h.player.name}</span>
+                  <TierRating rating={h.player.rating} className="text-center font-num text-sm font-bold" />
+                  <span className="font-player truncate text-sm font-medium text-neutral-100">{h.player.name}</span>
                   <span className="flex justify-center">
                     {h.how === "free" || !mine ? (
                       <span className="text-xs text-neutral-600">–</span>
@@ -384,7 +384,7 @@ function FieldPanel({ state }: { state: GroupState }) {
               </span>
             </div>
             <div className="mt-0.5 flex items-center justify-between text-2xs text-neutral-500">
-              <span className="font-mono text-brand-400">${seat.budget}</span>
+              <span className="font-money text-brand-400">${seat.budget}</span>
               <span>{players.length}/5</span>
             </div>
             {players.length > 0 && (
@@ -500,7 +500,7 @@ function PlayoffRunInner() {
           <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
             <div className="flex flex-col">
               <span className="text-xs text-neutral-500">You</span>
-              <span className="font-mono text-lg font-bold text-brand-400">${me.budget}</span>
+              <span className="font-money text-lg font-bold text-brand-400">${me.budget}</span>
               <span className="text-2xs text-neutral-500">{groupOpenSlots(state, ME)} slots left</span>
             </div>
             <div className="text-center">
@@ -513,7 +513,7 @@ function PlayoffRunInner() {
             </div>
             <div className="flex flex-col items-end">
               <span className="text-xs text-neutral-500">{CPU_GMS.length} CPU GMs</span>
-              <span className="font-mono text-lg font-bold text-brand-400">${richest}</span>
+              <span className="font-money text-lg font-bold text-brand-400">${richest}</span>
               <span className="text-2xs text-neutral-500">richest rival</span>
             </div>
           </div>
@@ -709,7 +709,7 @@ function PlayoffRunInner() {
             <p className="text-xs font-bold uppercase tracking-widest text-neutral-400">
               <Icon name="trophy" /> Playoff Run · #{mySeed} seed
             </p>
-            <p className={`mt-1 text-xl font-display font-extrabold ${champion ? "text-brand-400" : "text-red-400"}`}>
+            <p className={`mt-1 text-xl font-title font-extrabold ${champion ? "text-brand-400" : "text-red-400"}`}>
               {champion ? "You won the bracket!" : `Eliminated in the ${roundName} by ${oppName}`}
             </p>
             <p className="mt-1 text-xs text-neutral-500">
@@ -720,7 +720,7 @@ function PlayoffRunInner() {
 
           {/* The whole bracket, right under your result: tap any series to see its games. */}
           <div className="mt-6">
-            <h2 className="text-center text-2xl font-display font-extrabold text-white">The Bracket</h2>
+            <h2 className="text-center text-2xl font-cardtitle font-extrabold text-white">The Bracket</h2>
             <p className="mb-4 mt-1 text-center text-xs text-neutral-500">
               Every series is its own best-of-7 · tap one to see its games and box scores
             </p>

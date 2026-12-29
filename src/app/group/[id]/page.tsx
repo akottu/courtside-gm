@@ -72,10 +72,10 @@ function Shell({ children, wide = false }: { children: React.ReactNode; wide?: b
 /** A seat's rating move: "1097 → 1111 +14", or just the change when the end rating wasn't kept. */
 function RatingMove({ member }: { member?: GroupMemberRow }) {
   const change = member?.rating_change;
-  if (change == null) return <span className="w-28 shrink-0 text-right font-mono text-2xs text-neutral-600">–</span>;
+  if (change == null) return <span className="w-28 shrink-0 text-right font-num text-2xs text-neutral-600">–</span>;
   const after = member?.rating_after;
   return (
-    <span className="w-28 shrink-0 whitespace-nowrap text-right font-mono text-2xs text-neutral-400">
+    <span className="w-28 shrink-0 whitespace-nowrap text-right font-num text-2xs text-neutral-400">
       {after != null && (
         <>
           {after - change} → <span className="text-neutral-200">{after}</span>{" "}
@@ -146,7 +146,7 @@ function GuestRejoinCode({ code }: { code: string }) {
       title="To rejoin from another device, enter your name and this code"
     >
       <p className="text-3xs font-bold uppercase tracking-widest text-neutral-500">Rejoin code</p>
-      <p className="font-mono text-sm font-bold tracking-[0.2em] text-lime-300">{code}</p>
+      <p className="font-num text-sm font-bold tracking-[0.2em] text-lime-300">{code}</p>
     </div>
   );
 }
@@ -328,7 +328,7 @@ function GroupPageInner({
     return (
       <Shell>
         <div className="flex flex-col items-center gap-5 py-12 text-center">
-          <h1 className="text-2xl font-display font-extrabold text-white">
+          <h1 className="text-2xl font-title font-extrabold text-white">
             You&rsquo;re invited to{" "}
             {spectatorMatch?.mode === "gauntlet"
               ? "The Cut"
@@ -360,7 +360,7 @@ function GroupPageInner({
                 placeholder="Rejoin code"
                 maxLength={8}
                 autoCapitalize="characters"
-                className="rounded-xl border border-neutral-700 bg-neutral-900 px-4 py-3 text-center font-mono text-[16px] font-semibold uppercase tracking-[0.2em] text-white placeholder-neutral-600 focus:border-lime-400 focus:outline-none"
+                className="rounded-xl border border-neutral-700 bg-neutral-900 px-4 py-3 text-center font-num text-[16px] font-semibold uppercase tracking-[0.2em] text-white placeholder-neutral-600 focus:border-lime-400 focus:outline-none"
               />
             )}
             <button
@@ -399,7 +399,7 @@ function GroupPageInner({
     return (
       <Shell>
         <div className="flex flex-col items-center gap-3 py-16 text-center">
-          <h1 className="text-2xl font-display font-extrabold text-white">
+          <h1 className="text-2xl font-title font-extrabold text-white">
             {match ? "Match cancelled" : "Match not found"}
           </h1>
           {!match && error && error !== "not_found" && <p className="text-sm text-neutral-400">{error}</p>}
@@ -452,7 +452,7 @@ function GroupPageInner({
               </>
             )}
           </p>
-          <h1 className="mt-1 text-2xl font-display font-extrabold text-white">
+          <h1 className="mt-1 text-2xl font-title font-extrabold text-white">
             {members.length} of {match.size} GMs in
           </h1>
           {gauntlet ? (
@@ -614,7 +614,7 @@ function GroupPageInner({
         />
 
         <p className="text-center text-xs text-neutral-500">
-          or join code <span className="font-mono text-base font-bold tracking-widest text-lime-300">{match.code}</span>
+          or join code <span className="font-num text-base font-bold tracking-widest text-lime-300">{match.code}</span>
         </p>
 
         <div className="flex flex-wrap justify-center gap-3">
@@ -701,7 +701,7 @@ function GroupPageInner({
             Group draft &middot; <PoolLabel id={match.category} name={cat} /> &middot; {match.size} GMs &middot;
             you&rsquo;re hosting
           </p>
-          <h1 className="mt-1 text-2xl font-display font-extrabold text-white">
+          <h1 className="mt-1 text-2xl font-title font-extrabold text-white">
             {sealed ? `${members.length - waiting.length} of ${members.length} lists in` : "Draft in progress"}
           </h1>
         </div>
@@ -764,7 +764,7 @@ function GroupPageInner({
     return (
       <Shell>
         <div className="flex flex-col items-center gap-3 py-16 text-center">
-          <h1 className="text-2xl font-display font-extrabold text-white">This draft is already underway</h1>
+          <h1 className="text-2xl font-title font-extrabold text-white">This draft is already underway</h1>
           <BackButton to={backTargetOf(match)} />
         </div>
       </Shell>
@@ -806,7 +806,7 @@ function GroupPageInner({
         <p className="text-xs font-bold uppercase tracking-widest text-lime-400">
           Group draft &middot; <PoolLabel id={match.category} name={cat} /> &middot; {match.size} GMs
         </p>
-        <h1 className="mt-1 text-2xl font-display font-extrabold text-white">Submit your sealed list</h1>
+        <h1 className="mt-1 text-2xl font-title font-extrabold text-white">Submit your sealed list</h1>
       </div>
       {!live && match.list_deadline && (
         <div className="-mt-1 flex justify-center">
@@ -995,8 +995,8 @@ function HostBidView({ matchId }: { matchId: string }) {
                       const playerBids = data.bids[p.id] ?? [];
                       return (
                         <tr key={p.id} className="border-b border-neutral-800/50">
-                          <td className="py-1.5 pr-3 font-semibold text-white">{p.name}</td>
-                          <td className="py-1.5 pr-3 text-right font-mono text-neutral-400">{p.rating}</td>
+                          <td className="font-player py-1.5 pr-3 font-semibold text-white">{p.name}</td>
+                          <td className="py-1.5 pr-3 text-right font-num text-neutral-400">{p.rating}</td>
                           <td className="py-1.5">
                             {playerBids.length === 0 ? (
                               <span className="text-neutral-700">—</span>
@@ -1005,7 +1005,7 @@ function HostBidView({ matchId }: { matchId: string }) {
                                 {playerBids.map((b, i) => (
                                   <span key={i}>
                                     {i > 0 && <span className="text-neutral-700">, </span>}
-                                    <span className="text-brand-400">${b.amount}</span>
+                                    <span className="font-money text-brand-400">${b.amount}</span>
                                     <span className="text-neutral-500"> {b.name}</span>
                                   </span>
                                 ))}
@@ -1107,7 +1107,7 @@ function GroupResultsView({
           <p id="champion-h" className="text-xs uppercase tracking-widest text-neutral-400">
             Champion
           </p>
-          <p className="mt-1 text-3xl font-display font-extrabold text-lime-300">
+          <p className="mt-1 text-3xl font-title font-extrabold text-lime-300">
             {state.teams
               ? // Tag Team: the winning team, and who was on it.
                 `Team ${state.teams[results.champion] + 1}${me >= 0 && state.teams[me] === state.teams[results.champion] ? " (you!)" : ""}`
@@ -1215,14 +1215,14 @@ function GroupResultsView({
                 key={s.seat}
                 className={`flex items-center gap-3 rounded-xl border px-4 py-2.5 ${s.seat === me ? "border-brand-500/50 bg-brand-500/5" : "border-neutral-800 bg-neutral-900/40"}`}
               >
-                <span className="w-9 shrink-0 font-mono text-xs font-bold text-neutral-500">{ordinal(s.place)}</span>
+                <span className="w-9 shrink-0 font-num text-xs font-bold text-neutral-500">{ordinal(s.place)}</span>
                 <Link
                   href={`/profile/${s.userId}`}
                   className="min-w-0 flex-1 truncate text-sm font-semibold text-white hover:text-lime-300 transition"
                 >
                   {s.name}
                 </Link>
-                <span className="shrink-0 font-mono text-2xs text-neutral-500">
+                <span className="shrink-0 font-num text-2xs text-neutral-500">
                   {results.table
                     ? (() => {
                         const row = results.table.find((r) => r.seat === s.seat);
@@ -1231,7 +1231,7 @@ function GroupResultsView({
                     : `#${results.seeds.indexOf(s.seat) + 1}`}
                 </span>
                 {rated && <RatingMove member={members.find((m) => m.user_id === s.userId)} />}
-                <span className="w-14 shrink-0 text-right font-mono text-2xs text-brand-400">
+                <span className="w-14 shrink-0 text-right font-num text-2xs text-brand-400">
                   {isCpu ? <span className="text-neutral-600">–</span> : <Coins amount={coins} />}
                 </span>
               </li>
@@ -1268,7 +1268,7 @@ function GroupResultsView({
                         </>
                       )}
                     </p>
-                    <span className="font-mono text-xs text-neutral-500 pr-0.5">${s.budget} left</span>
+                    <span className="font-money text-xs text-neutral-500 pr-0.5">${s.budget} left</span>
                   </div>
                   <div className="flex flex-col gap-1.5">
                     {s.roster.map((entry, i) =>
@@ -1339,8 +1339,8 @@ function DraftHistorySection({ state, me }: { state: GroupState; me: number }) {
               const isSkip = h.how === "requeued";
               return (
                 <li key={h.round} className={isSkip ? "text-neutral-600" : ""}>
-                  <span className="font-mono text-neutral-600">{h.round}.</span>{" "}
-                  <span className="font-semibold text-neutral-300">{h.player.name}</span>
+                  <span className="font-num text-neutral-600">{h.round}.</span>{" "}
+                  <span className="font-player font-semibold text-neutral-300">{h.player.name}</span>
                   {isSkip ? (
                     <span className="text-neutral-600"> — everyone passed</span>
                   ) : (
@@ -1350,7 +1350,7 @@ function DraftHistorySection({ state, me }: { state: GroupState; me: number }) {
                       <span className={h.winner === me ? "font-bold text-brand-400" : "text-white"}>
                         {h.winner === me ? "You" : state.seats[h.winner!].name}
                       </span>
-                      <span className="text-brand-500"> ${h.amountPaid}</span>
+                      <span className="font-money text-brand-500"> ${h.amountPaid}</span>
                       {h.how === "priority" && <span className="text-neutral-600"> (tiebreak)</span>}
                       {h.how === "free" && <span className="text-neutral-600"> (free)</span>}
                       {h.bids.length > 1 &&

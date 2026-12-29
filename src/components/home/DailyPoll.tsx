@@ -135,7 +135,7 @@ export default function DailyPoll() {
                   <Icon name={info.icon} className="shrink-0" style={{ color: info.color }} />
                   <span className="truncate text-sm font-bold text-white">{info.name}</span>
                 </span>
-                {voted && <span className="font-mono text-sm font-bold text-neutral-200">{pct}%</span>}
+                {voted && <span className="font-num text-sm font-bold text-neutral-200">{pct}%</span>}
               </span>
             </button>
           );

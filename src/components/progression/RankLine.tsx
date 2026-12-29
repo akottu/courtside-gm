@@ -24,14 +24,14 @@ export default function RankLine({
 }) {
   return (
     <p className="text-[15px] text-neutral-200">
-      {past ? "Finished" : "Ranked"} <span className={`font-mono font-bold ${rankClass}`}>{ordinal(rank)}</span>
+      {past ? "Finished" : "Ranked"} <span className={`font-num font-bold ${rankClass}`}>{ordinal(rank)}</span>
       <span className="text-neutral-500"> &middot; </span>
       Result{" "}
-      <span className={`font-mono font-bold ${won ? "text-emerald-400" : "text-red-400"}`}>
+      <span className={`font-num font-bold ${won ? "text-emerald-400" : "text-red-400"}`}>
         {resultFromSide(seriesResult, won)}
       </span>
       <span className="text-neutral-500"> &middot; </span>
-      Power <span className="font-mono font-bold text-white">{power.toFixed(1)}</span>
+      Power <span className="font-num font-bold text-white">{power.toFixed(1)}</span>
     </p>
   );
 }

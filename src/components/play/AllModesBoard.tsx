@@ -45,7 +45,7 @@ export default function AllModesBoard({ modes, onPick }: { modes: ModeInfo[]; on
                           <>
                             <Avatar name={top.display_name} url={top.avatar_url} size={20} />
                             <span className="min-w-0 flex-1 truncate text-xs text-neutral-300">{top.display_name}</span>
-                            <span className="shrink-0 font-mono text-xs font-bold text-brand-400">
+                            <span className="shrink-0 font-num text-xs font-bold text-brand-400">
                               <IconText text={leaderValue(top, m.id)} />
                             </span>
                           </>

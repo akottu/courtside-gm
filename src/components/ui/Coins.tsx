@@ -8,7 +8,7 @@ import Icon from "./Icon";
  */
 export default function Coins({ amount, per, className = "" }: { amount: number; per?: "hr"; className?: string }) {
   return (
-    <span className={`whitespace-nowrap font-mono font-bold text-brand-400 ${className}`}>
+    <span className={`whitespace-nowrap font-money font-bold text-brand-400 ${className}`}>
       <Icon name="toll" className="mr-0.5" />
       {amount.toLocaleString()}
       {per && <span className="font-sans font-semibold text-brand-400/70">/{per}</span>}

@@ -10,10 +10,10 @@ export default function RatingResult({ rating }: { rating: CpuRatingResult }) {
   return (
     <div className="flex flex-wrap items-center justify-center gap-x-1.5 text-xs text-neutral-400">
       <span>{MODE_INFO[rating.format]?.name ?? "Mode"} rating</span>
-      <span className="font-mono text-neutral-300">{rating.before}</span>
+      <span className="font-num text-neutral-300">{rating.before}</span>
       <span aria-hidden>→</span>
-      <span className="font-mono font-bold text-white">{rating.after}</span>
-      <span className={`font-mono font-bold ${up ? "text-emerald-400" : "text-red-400"}`}>
+      <span className="font-num font-bold text-white">{rating.after}</span>
+      <span className={`font-num font-bold ${up ? "text-emerald-400" : "text-red-400"}`}>
         ({up ? "+" : "−"}
         {Math.abs(rating.change)})
       </span>

@@ -50,7 +50,7 @@ export default function ModeRatings({
             <li key={m.id} className="flex items-center gap-2.5 border-b border-neutral-900 py-2.5 last:border-0">
               <EmojiIcon emoji={m.emoji} style={{ color: m.color }} />
               <span className="min-w-0 flex-1 truncate text-sm font-semibold text-white">{m.name}</span>
-              <span className="w-12 text-right font-mono text-sm font-bold text-white">{r.rating}</span>
+              <span className="w-12 text-right font-num text-sm font-bold text-white">{r.rating}</span>
             </li>
           );
         })}
@@ -87,7 +87,7 @@ export default function ModeRatings({
                   </div>
                   <div className="text-right">
                     <p
-                      className={`font-mono font-bold ${featured ? "text-[28px]" : "text-[17px]"} ${r ? "text-white" : "text-neutral-600"}`}
+                      className={`font-bignum font-bold ${featured ? "text-[28px]" : "text-[17px]"} ${r ? "text-white" : "text-neutral-600"}`}
                     >
                       {r ? r.rating : ELO_START}
                     </p>

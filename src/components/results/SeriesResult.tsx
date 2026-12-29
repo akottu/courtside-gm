@@ -161,7 +161,7 @@ function Recap({
         </div>
         <div className={loading ? "animate-pulse opacity-60" : ""}>
           {headline && (
-            <h3 className="font-recap text-[28px] font-bold uppercase leading-[1.05] tracking-[0.01em] text-brand-100 text-balance sm:text-[38px]">
+            <h3 className="font-recaphead text-[28px] font-bold uppercase leading-[1.05] tracking-[0.01em] text-brand-100 text-balance sm:text-[38px]">
               {headline}
             </h3>
           )}
@@ -217,7 +217,7 @@ export default function SeriesResult({
       }`}
     >
       <h1
-        className={`font-display text-[32px] font-black uppercase italic leading-tight sm:text-[44px] ${userWonSeries ? "text-brand-400" : "text-neutral-200"}`}
+        className={`font-title text-[32px] font-black uppercase italic leading-tight sm:text-[44px] ${userWonSeries ? "text-brand-400" : "text-neutral-200"}`}
       >
         <IconText text={headline.replace(/!$/, "")} />
       </h1>
@@ -259,16 +259,18 @@ export default function SeriesResult({
               const row = (
                 <>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="shrink-0 text-sm font-medium text-neutral-400">
+                    <span className="shrink-0 font-sans text-sm font-medium text-neutral-400">
                       {gameLabel ? gameLabel(g.game) : `Game ${g.game}`}
                     </span>
-                    <span className="min-w-0 flex-1 text-center font-mono text-[13px] text-white sm:text-sm">
+                    <span className="min-w-0 flex-1 text-center font-num text-[13px] text-white sm:text-sm">
                       <span className="whitespace-nowrap">
-                        {userLabel} <strong className="font-mono text-base">{g.userScore}</strong>
+                        <span className="font-team">{userLabel}</span>{" "}
+                        <strong className="font-num text-base">{g.userScore}</strong>
                       </span>{" "}
                       —{" "}
                       <span className="whitespace-nowrap">
-                        {oppLabel} <strong className="font-mono text-base">{g.cpuScore}</strong>
+                        <span className="font-team">{oppLabel}</span>{" "}
+                        <strong className="font-num text-base">{g.cpuScore}</strong>
                       </span>
                     </span>
                     <span className={`shrink-0 text-lg font-bold ${g.userWin ? "text-emerald-400" : "text-red-500"}`}>

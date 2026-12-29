@@ -96,9 +96,9 @@ export default function FranchiseRoster({
           <div className="flex h-full min-h-[48px] items-center gap-1.5 rounded-xl border-2 border-dashed border-neutral-800 px-1.5 text-xs">
             <span className="w-6 shrink-0 text-center text-3xs font-bold text-neutral-600">{GM_POSITIONS[i]}</span>
             <span className="min-w-0 flex-1 truncate italic text-neutral-600">Open · minimum contract</span>
-            <span className="font-mono text-2xs text-neutral-600">×{+gmImpact(i, stars).multiplier.toFixed(2)}</span>
+            <span className="font-num text-2xs text-neutral-600">×{+gmImpact(i, stars).multiplier.toFixed(2)}</span>
             <span className="flex shrink-0 items-center gap-1 sm:gap-2.5">
-              <span className="w-7 text-right font-mono text-[13px] font-extrabold text-neutral-600 sm:w-8 sm:text-sm">
+              <span className="w-7 text-right font-num text-[13px] font-extrabold text-neutral-600 sm:w-8 sm:text-sm">
                 {fillerRating(month)}
               </span>
               {adjustments && <AdjustmentGap />}

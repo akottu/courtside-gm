@@ -151,10 +151,10 @@ function TeamColumn({
     >
       <h3 className="flex items-center justify-between px-1 text-2xs font-bold uppercase tracking-widest text-neutral-400">
         <span>
-          {label} <span className="font-mono normal-case tracking-normal text-neutral-500">{players.length}</span>
+          {label} <span className="font-num normal-case tracking-normal text-neutral-500">{players.length}</span>
         </span>
         {full && (
-          <span className="font-mono text-xs normal-case tracking-normal text-white">
+          <span className="font-num text-xs normal-case tracking-normal text-white">
             Team {cutTeamScore(draft, players).toFixed(1)}
           </span>
         )}

@@ -61,7 +61,7 @@ export default function LiveClock({
     <div className="flex flex-col items-center">
       <span className="text-2xs font-bold uppercase tracking-widest text-neutral-500">{label}</span>
       <span
-        className={`mt-1 rounded-full border font-mono font-bold ${small ? "px-3 py-0.5 text-sm" : "px-4 py-1 text-xl"} ${
+        className={`mt-1 rounded-full border font-num font-bold ${small ? "px-3 py-0.5 text-sm" : "px-4 py-1 text-xl"} ${
           warn
             ? "animate-pulse border-red-500/60 bg-red-500/10 text-red-300"
             : "border-brand-500/50 bg-brand-500/10 text-brand-300"

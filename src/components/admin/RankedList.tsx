@@ -10,7 +10,7 @@ export default function RankedList({ title, rows, empty }: { title: string; rows
           {rows.slice(0, 8).map(([name, n]) => (
             <li key={name} className="flex justify-between border-b border-neutral-900 py-1.5 text-sm last:border-0">
               <span className="truncate text-neutral-300">{name}</span>
-              <span className="font-mono text-white">{n}</span>
+              <span className="font-num text-white">{n}</span>
             </li>
           ))}
         </ul>

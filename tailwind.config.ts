@@ -1,6 +1,11 @@
 import type { Config } from "tailwindcss";
 import colors from "tailwindcss/colors";
 
+/** A font-<style> family: its font (a --font-<name> variable from src/app/fonts/siteFonts.ts), then fallbacks. */
+function font(name: string, ...fallbacks: string[]): string[] {
+  return [`var(--font-${name})`, ...fallbacks];
+}
+
 const config: Config = {
   content: [
     // Everything under src/: hooks and contexts render class names too.
@@ -8,16 +13,53 @@ const config: Config = {
   ],
   theme: {
     extend: {
-      // The site's type (src/app/layout.tsx): Dosis for text, Barlow Condensed for headings and the biggest text,
-      // Oxanium for numbers (font-mono: coins, prices, bids, ratings, scores, timers).
+      // The site's type: one style per kind of text, each a font-<style> class (fonts in src/app/fonts/siteFonts.ts).
+      // Use these, never a font by name (tests/config/fontStyles.test.ts). Body text needs no class.
       fontFamily: {
-        sans: ["var(--font-dosis)", "system-ui", "sans-serif"],
-        display: ["var(--font-recap)", "Arial Narrow", "system-ui", "sans-serif"],
-        recap: ["var(--font-recap)", "Arial Narrow", "system-ui", "sans-serif"],
-        mono: ["var(--font-oxanium)", "ui-monospace", "SFMono-Regular", "monospace"],
+        /** Body text: paragraphs, descriptions, anything without a style of its own. */
+        sans: font("zilla-slab", "Georgia", "serif"),
+        /** Page titles (one per page) and the series result headline. Capitals only. */
+        title: font("bungee", "Impact", "sans-serif"),
+        /** Card, section and challenge titles. Capitals only. */
+        cardtitle: font("bungee-inline", "Impact", "sans-serif"),
+        /** Small all-caps labels over a section or a value: TODAY'S PUZZLE, RUN OVER, SERIES. */
+        label: font("rye", "Georgia", "serif"),
+        /** A GM's nickname, the title they earned ("SWEEP SURGEON"). */
+        nickname: font("metal-mania", "Georgia", "serif"),
+        /** Column headers in tables and box scores. */
+        tablehead: font("graduate", "Georgia", "serif"),
+        /** Small print: meta lines, hints, footnotes, timestamps. */
+        small: font("barlow-condensed", "Arial Narrow", "sans-serif"),
+        /** A player's name. Capitals only. */
+        player: font("bebas-neue", "Arial Narrow", "sans-serif"),
+        /** A GM's name (it wears their name decor). */
+        username: font("russo-one", "Arial", "sans-serif"),
+        /** Game modes and player pools. Capitals only. */
+        mode: font("bungee-inline", "Impact", "sans-serif"),
+        /** Team names: Your Squad, CPU Squad. */
+        team: font("russo-one", "Arial", "sans-serif"),
+        /** Buttons and button-like links. */
+        button: font("titillium-web", "Arial", "sans-serif"),
+        /** Tabs, toggles and small pills. */
+        tab: font("titillium-web", "Arial", "sans-serif"),
+        /** Money: budgets, bids, prices, coins, and the bid keypad. */
+        money: font("oxanium", "ui-monospace", "monospace"),
+        /** Badges, chips and tags: YOU, NEW, positions, traits. */
+        badge: font("graduate", "Georgia", "serif"),
+        /** Hero numbers: a rating on a player's card, a big streak or score. */
+        bignum: font("oxanium", "ui-monospace", "monospace"),
+        /** Every other number: ratings in lists, ranks, scores, stats, timers, counts. */
+        num: font("graduate", "Georgia", "serif"),
+        /** A recap's headline. */
+        recaphead: font("bangers", "Impact", "sans-serif"),
+        /** A recap's story. */
+        recapstory: font("zilla-slab", "Georgia", "serif"),
+        /** The wordmark's COURTSIDE (components/ui/Wordmark). */
+        logo: font("barlow-condensed", "Arial Narrow", "sans-serif"),
+        /** The wordmark's GM. */
+        "logo-gm": font("oxanium", "ui-monospace", "monospace"),
       },
-      // Small print below text-xs (12px). Font size only; half a pixel up from the text-[11px] values they replaced,
-      // because Dosis runs narrow.
+      // Small print below text-xs (12px). Font size only; half a pixel up from the text-[11px] values they replaced.
       fontSize: {
         "2xs": "11.5px",
         "3xs": "10.5px",

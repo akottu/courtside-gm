@@ -75,10 +75,7 @@ export default function PlayCard() {
         <p className="text-3xs font-bold uppercase tracking-[0.16em] text-brand-400">
           {first ? "Your first draft" : "Play again"}
         </p>
-        <h2
-          id="play-h"
-          className="mt-0.5 flex min-w-0 items-center gap-2 text-xl font-display font-extrabold text-white"
-        >
+        <h2 id="play-h" className="mt-0.5 flex min-w-0 items-center gap-2 text-xl font-mode font-extrabold text-white">
           <Icon name={info.icon} className="shrink-0" style={{ color: info.color }} />
           <span className="truncate">{info.name}</span>
         </h2>
@@ -98,7 +95,7 @@ export default function PlayCard() {
         <Link
           href={ready ? setupHref(s) : "#"}
           aria-disabled={!ready}
-          className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-brand-500 px-7 text-lg font-extrabold text-neutral-950 transition hover:bg-brand-400 active:scale-[0.99]"
+          className="font-button flex min-h-12 items-center justify-center gap-2 rounded-xl bg-brand-500 px-7 text-lg font-extrabold text-neutral-950 transition hover:bg-brand-400 active:scale-[0.99]"
         >
           <Icon name="play_arrow" /> Play
         </Link>

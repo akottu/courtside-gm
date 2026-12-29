@@ -26,7 +26,7 @@ export default function GiveTakeBoard({ draft, opponent = "CPU" }: { draft: Draf
               current ? "border-amber-400/60 bg-amber-400/10" : "border-neutral-800 bg-surface"
             }`}
           >
-            <span className="w-6 shrink-0 text-center font-mono text-3xs font-bold text-neutral-500">
+            <span className="w-6 shrink-0 text-center font-num text-3xs font-bold text-neutral-500">
               {pair.position}
             </span>
             <span className="flex min-w-0 flex-1 flex-col">
@@ -34,7 +34,7 @@ export default function GiveTakeBoard({ draft, opponent = "CPU" }: { draft: Draf
               <Name player={pair.worse} dim />
             </span>
             <span className="shrink-0 text-right">
-              <span className="block font-mono text-xs font-bold text-amber-300">+{pairGap(pair)}</span>
+              <span className="block font-num text-xs font-bold text-amber-300">+{pairGap(pair)}</span>
               <Status outcome={outcome} current={current} opponent={opponent} />
             </span>
           </li>
@@ -43,7 +43,7 @@ export default function GiveTakeBoard({ draft, opponent = "CPU" }: { draft: Draf
       {toCome.length > 0 && (
         <p className="rounded-lg border border-dashed border-neutral-800 px-2 py-1.5 text-xs text-neutral-400">
           Still to come, in a random order:{" "}
-          <span className="font-mono font-bold text-neutral-300">{toCome.join(" · ")}</span>
+          <span className="font-num font-bold text-neutral-300">{toCome.join(" · ")}</span>
           <span className="block text-3xs text-neutral-500">
             {toCome.length === 1
               ? "The last pair: spend what you need on this one."
@@ -62,7 +62,7 @@ function Name({ player, dim = false }: { player: Player; dim?: boolean }) {
       <span className={`min-w-0 truncate text-xs font-semibold ${dim ? "text-neutral-400" : "text-neutral-200"}`}>
         {player.name}
       </span>
-      <span className={`shrink-0 font-mono text-xs font-bold ${rating.className}`} style={rating.style}>
+      <span className={`shrink-0 font-num text-xs font-bold ${rating.className}`} style={rating.style}>
         {player.rating}
       </span>
     </span>

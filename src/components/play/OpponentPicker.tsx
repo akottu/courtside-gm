@@ -29,11 +29,11 @@ export default function OpponentPicker({ value, onChange }: { value: Opponent; o
               on ? tone.picked : "border-neutral-800 bg-surface hover:border-neutral-600"
             }`}
           >
-            <span className="flex items-center gap-2 text-[15px] font-extrabold text-white sm:text-base">
+            <span className="flex items-center gap-2 font-mode text-[15px] text-white sm:text-base">
               <Icon name={o.icon} className={on ? tone.text : "text-neutral-400"} />
               {o.name}
             </span>
-            <span className="text-xs leading-snug text-neutral-400">{o.sub}</span>
+            <span className="font-small text-xs leading-snug text-neutral-400">{o.sub}</span>
           </button>
         );
       })}

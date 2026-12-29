@@ -74,7 +74,7 @@ export default function NetAdjustment({ items, className = "" }: { items: Adjust
         // Hover opens it with a mouse; a tap (which a phone also reports as hovering) only toggles it.
         onPointerEnter={(e) => e.pointerType === "mouse" && setOpen(true)}
         onPointerLeave={(e) => e.pointerType === "mouse" && setOpen(false)}
-        className={`text-right font-bold font-mono underline decoration-dotted decoration-1 underline-offset-2 ${tone} ${className}`}
+        className={`text-right font-bold font-num underline decoration-dotted decoration-1 underline-offset-2 ${tone} ${className}`}
       >
         {signed(net)}
       </button>
@@ -91,7 +91,7 @@ export default function NetAdjustment({ items, className = "" }: { items: Adjust
               <p key={a.label} className="flex justify-between gap-3">
                 <span className="text-neutral-300">{a.label}</span>
                 <span
-                  className={`shrink-0 whitespace-nowrap font-bold font-mono ${a.amount > 0 ? "text-emerald-400" : "text-red-400"}`}
+                  className={`shrink-0 whitespace-nowrap font-bold font-num ${a.amount > 0 ? "text-emerald-400" : "text-red-400"}`}
                 >
                   {signed(a.amount)}
                 </span>

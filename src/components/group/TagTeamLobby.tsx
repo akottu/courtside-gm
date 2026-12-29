@@ -37,7 +37,7 @@ export default function TagTeamLobby({
           <section key={team} className="flex flex-col gap-1.5 rounded-2xl border border-neutral-800 bg-surface p-3">
             <h2 className="flex items-baseline justify-between text-sm font-extrabold text-white">
               Team {team + 1}
-              <span className="font-mono text-2xs font-semibold text-neutral-400">
+              <span className="font-money text-2xs font-semibold text-neutral-400">
                 ${TAG_TEAM_BUDGET}
                 {on.length > 0 ? ` · $${share}${on.length > 1 ? " each" : ""}` : ""}
               </span>

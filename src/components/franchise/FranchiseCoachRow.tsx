@@ -47,7 +47,7 @@ export default function FranchiseCoachRow({
         <p className="truncate text-[13px] font-bold leading-tight text-white">{coach.name}</p>
         <p className="truncate text-3xs leading-tight text-neutral-500">
           {coach.team} · {coach.styleLabel} ·{" "}
-          <span className="font-mono font-bold" style={{ color: FRANCHISE_COLOR }}>
+          <span className="font-num font-bold" style={{ color: FRANCHISE_COLOR }}>
             {signed(coach.boost)}
           </span>{" "}
           to {liftsShort(coach.style) || coach.lifts}
@@ -55,12 +55,12 @@ export default function FranchiseCoachRow({
       </div>
       <div className="flex shrink-0 items-center gap-1 sm:gap-2.5">
         {coach.paid !== undefined && (
-          <span className="w-7 text-right font-mono text-3xs font-bold text-brand-400 sm:w-8 sm:text-2xs">
+          <span className="font-money w-7 text-right text-3xs font-bold text-brand-400 sm:w-8 sm:text-2xs">
             ${coach.paid}
           </span>
         )}
         <span
-          className={`w-7 text-right font-mono text-[13px] font-extrabold sm:w-8 sm:text-sm ${ratingText.className}`}
+          className={`w-7 text-right font-num text-[13px] font-extrabold sm:w-8 sm:text-sm ${ratingText.className}`}
           style={ratingText.style}
         >
           {coach.rating}

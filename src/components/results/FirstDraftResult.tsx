@@ -28,7 +28,7 @@ export default function FirstDraftResult({
       className="mx-auto w-full max-w-md rounded-3xl border border-brand-500/40 bg-brand-500/10 p-5 text-center"
     >
       <p className="text-2xs font-bold uppercase tracking-widest text-brand-400">Your first draft</p>
-      <h2 id="first-draft-h" className="mt-1 text-3xl font-display font-black text-white">
+      <h2 id="first-draft-h" className="mt-1 text-3xl font-title font-black text-white">
         {firstDraftHeadline(series.userWins, series.cpuWins)} · {series.userWins}-{series.cpuWins}
       </h2>
       <ol aria-label="Each game" className="mt-3 flex justify-center gap-1.5">

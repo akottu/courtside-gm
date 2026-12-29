@@ -28,7 +28,7 @@ export default function FranchiseStandings({ result, meId }: { result: MonthResu
             >
               <RowHeader style={t.avatar} />
               <span
-                className={`relative w-7 text-right font-mono text-sm ${t.rank <= FRANCHISE_PLAYOFF_TEAMS ? "font-bold text-brand-400" : "text-neutral-500"}`}
+                className={`relative w-7 text-right font-num text-sm ${t.rank <= FRANCHISE_PLAYOFF_TEAMS ? "font-bold text-brand-400" : "text-neutral-500"}`}
               >
                 {t.rank}
               </span>
@@ -40,11 +40,11 @@ export default function FranchiseStandings({ result, meId }: { result: MonthResu
               {typeof t.money === "number" && (
                 <span className="relative text-right text-xs text-neutral-400">
                   <span className="hidden sm:inline">{t.roster?.length ?? 0} of 13 · </span>
-                  <span className="font-mono">${t.money}</span>
+                  <span className="font-money">${t.money}</span>
                   <span className="hidden sm:inline"> left</span>
                 </span>
               )}
-              <span className="relative w-14 text-right font-mono text-sm font-bold">{t.score.toFixed(1)}</span>
+              <span className="relative w-14 text-right font-num text-sm font-bold">{t.score.toFixed(1)}</span>
               <span className="relative w-14 text-right text-xs">
                 {prizeOf(t) > 0 ? <Coins amount={prizeOf(t)} /> : <span className="text-neutral-600">–</span>}
               </span>
@@ -53,7 +53,7 @@ export default function FranchiseStandings({ result, meId }: { result: MonthResu
             {isOpen && (
               <div className="flex flex-col gap-2 pb-3 sm:pl-10">
                 {typeof t.money === "number" && (
-                  <p className="text-xs text-neutral-400">
+                  <p className="font-money text-xs text-neutral-400">
                     ${t.spent ?? 0} spent · ${t.money} left · {facilityFor(t.money).name}
                     {facilityFor(t.money).bonus > 0 && ` (+${facilityFor(t.money).bonus})`}
                   </p>

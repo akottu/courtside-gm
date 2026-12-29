@@ -147,7 +147,7 @@ export default function WeeklyChallenge({
           {past && <span className="text-sky-300/60"> &middot; last week</span>}
         </h2>
         <div className="mt-1.5 flex items-center justify-between gap-3">
-          <p className="min-w-0 text-[22px] font-display font-extrabold text-white">
+          <p className="min-w-0 text-[22px] font-cardtitle font-extrabold text-white">
             <PoolLabel id={shownWeek.category} name={shownWeek.categoryName} />
           </p>
           <span className="inline-flex shrink-0 items-center gap-1 text-xs text-neutral-400">
@@ -158,7 +158,7 @@ export default function WeeklyChallenge({
             ) : (
               <>
                 <Icon name="schedule" />{" "}
-                <span className="font-mono">{mounted ? timeLeft(thisWeek.endsAt, now) : null}</span>
+                <span className="font-num">{mounted ? timeLeft(thisWeek.endsAt, now) : null}</span>
               </>
             )}
           </span>

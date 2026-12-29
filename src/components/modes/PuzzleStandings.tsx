@@ -121,7 +121,7 @@ function DayRow({ row, me }: { row: DayBoardRow; me: boolean }) {
         }`}
       >
         <RowHeader style={row.avatarUrl} />
-        <span className="relative w-5 shrink-0 text-center font-mono text-3xs font-bold text-neutral-500">
+        <span className="relative w-5 shrink-0 text-center font-num text-3xs font-bold text-neutral-500">
           {row.place ?? "–"}
         </span>
         <Avatar name={row.name} url={row.avatarUrl} size={22} className="relative" />
@@ -130,13 +130,13 @@ function DayRow({ row, me }: { row: DayBoardRow; me: boolean }) {
           {me && <span className="ml-1 text-4xs font-bold uppercase text-violet-300">you</span>}
         </span>
         <span
-          className={`relative w-24 shrink-0 truncate text-right font-mono text-xs font-bold ${
+          className={`relative w-24 shrink-0 truncate text-right font-num text-xs font-bold ${
             row.place === null ? "text-red-400" : "text-violet-300"
           }`}
         >
           {row.result}
         </span>
-        <span className="relative w-14 shrink-0 text-right font-mono text-xs text-neutral-400">{row.time ?? "–"}</span>
+        <span className="relative w-14 shrink-0 text-right font-num text-xs text-neutral-400">{row.time ?? "–"}</span>
       </Link>
     </li>
   );

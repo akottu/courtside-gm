@@ -65,7 +65,7 @@ export default function HomePage({
         <PageMain className="gap-7 pt-7">
           {!loading && !user ? (
             <section className="flex flex-col gap-4">
-              <h1 className="text-[46px] font-display font-extrabold leading-[0.95] tracking-tight text-white sm:text-[60px]">
+              <h1 className="text-[46px] font-title font-extrabold leading-[0.95] tracking-tight text-white sm:text-[60px]">
                 Draft your squad.
                 <br />
                 <span className="text-brand-500">Outsmart the market.</span>
@@ -78,7 +78,7 @@ export default function HomePage({
                 {STEPS.map(([title, text], i) => (
                   <li key={title} className="rounded-2xl border border-neutral-800 bg-surface px-4 py-3">
                     <p className="text-sm font-bold text-white">
-                      <span className="font-mono text-brand-400">{i + 1}</span> · {title}
+                      <span className="font-num text-brand-400">{i + 1}</span> · {title}
                     </p>
                     <p className="mt-0.5 text-[13px] text-neutral-400">{text}</p>
                   </li>

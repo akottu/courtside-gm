@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PREVIEW, PREVIEW_DESCRIPTION, PREVIEW_TITLE, SCREENSHOTS } from "@/app/_shared/seo";
 import localFont from "next/font/local";
 import { jerseyFontVariables } from "@/app/fonts/jerseyFonts";
+import { siteFontVariables } from "@/app/fonts/siteFonts";
 import { Analytics } from "@vercel/analytics/react";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
@@ -17,21 +18,6 @@ import ActiveGameGate from "@/components/play/ActiveGameGate";
 import { SitePresenceProvider } from "@/hooks/sitePresence";
 import { EFFECTS_BOOT } from "@/domain/progression/effects";
 
-// The site's type (SIL Open Font License, app/fonts/*-OFL.txt): Dosis for text (globals.css), Barlow Condensed
-// for headings and the biggest text (font-display; its black italic for the wordmark and the result headline),
-// Oxanium for numbers (font-mono).
-const dosisFont = localFont({
-  src: "./fonts/Dosis-Variable.woff2",
-  variable: "--font-dosis",
-  weight: "200 800",
-  display: "swap",
-});
-const oxaniumFont = localFont({
-  src: "./fonts/Oxanium-Variable.woff2",
-  variable: "--font-oxanium",
-  weight: "200 800",
-  display: "swap",
-});
 // Geist Sans: only the player silhouettes' lettering uses it (components/ui/PlayerSilhouette),
 // so it isn't preloaded.
 const geistSans = localFont({
@@ -40,19 +26,6 @@ const geistSans = localFont({
   weight: "100 900",
   preload: false,
 });
-// Headings (font-display) and the recap's headline: Barlow Condensed, a broadcast-style condensed
-// sans with full accented Latin (SIL Open Font License, app/fonts/BarlowCondensed-OFL.txt).
-const recapFont = localFont({
-  src: [
-    { path: "./fonts/BarlowCondensed-SemiBold.woff2", weight: "600", style: "normal" },
-    { path: "./fonts/BarlowCondensed-Bold.woff2", weight: "700", style: "normal" },
-    // Latin subset only: the wordmark and the series result headline.
-    { path: "./fonts/BarlowCondensed-BlackItalic.woff2", weight: "900", style: "italic" },
-  ],
-  variable: "--font-recap",
-  display: "swap",
-});
-
 const DESCRIPTION =
   "Free NBA draft game: blind-bid on legends with a $25 budget, build a 5-man roster, and sim a best-of-7 series. 100+ player pools, 15+ game modes, daily drafts, and rated online play. No download required.";
 
@@ -159,7 +132,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body
         suppressHydrationWarning
-        className={`${dosisFont.variable} ${oxaniumFont.variable} ${geistSans.variable} ${recapFont.variable} ${jerseyFontVariables} antialiased bg-background text-white`}
+        className={`${siteFontVariables} ${geistSans.variable} ${jerseyFontVariables} antialiased bg-background text-white`}
       >
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         {/* The effects setting on <html data-fx> before anything paints (src/domain/progression/effects). */}

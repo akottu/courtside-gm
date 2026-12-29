@@ -80,7 +80,7 @@ function ModeGateInner({
           <ModeUnlockActions status={status} buy={buy} />
           <Link
             href={backHref}
-            className="inline-flex min-h-11 items-center rounded-xl border border-neutral-700 px-4 font-semibold text-neutral-200 hover:border-neutral-500"
+            className="font-button inline-flex min-h-11 items-center rounded-xl border border-neutral-700 px-4 font-semibold text-neutral-200 hover:border-neutral-500"
           >
             Back to New game
           </Link>

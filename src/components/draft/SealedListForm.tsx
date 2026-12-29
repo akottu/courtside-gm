@@ -116,7 +116,7 @@ export default function SealedListForm({
                 line.passed ? "border-neutral-900 bg-neutral-950 opacity-60" : "border-neutral-800 bg-neutral-900/50"
               }`}
             >
-              <span className="w-5 shrink-0 text-center font-mono text-xs font-bold text-neutral-600">{i + 1}</span>
+              <span className="w-5 shrink-0 text-center font-num text-xs font-bold text-neutral-600">{i + 1}</span>
               <PlayerSilhouette
                 teams={p.teams}
                 season={kitSeason(p)}
@@ -125,12 +125,12 @@ export default function SealedListForm({
                 className="h-9 w-9"
               />
               <span className="min-w-[9rem] flex-1">
-                <span className="block truncate text-sm font-bold text-white">{p.name}</span>
+                <span className="font-player block truncate text-sm font-bold text-white">{p.name}</span>
                 <span className="block truncate text-2xs text-neutral-500">{playerLine(p)}</span>
               </span>
               <TierRating rating={p.rating} className="shrink-0 text-xs font-bold" />
               {locked ? (
-                <span className="w-16 shrink-0 text-right font-mono text-sm font-bold text-brand-400">
+                <span className="w-16 shrink-0 text-right font-money text-sm font-bold text-brand-400">
                   {line.passed ? "Pass" : `$${line.amount}`}
                 </span>
               ) : (
@@ -154,7 +154,7 @@ export default function SealedListForm({
                       const n = Number(e.target.value.replace(/[^0-9]/g, "") || "0");
                       set(p.id, { amount: Math.min(budget, n) });
                     }}
-                    className="h-8 w-11 rounded-lg border border-neutral-800 bg-neutral-950 text-center font-mono text-[16px] font-bold text-white focus:border-brand-500 focus:outline-none disabled:text-neutral-700"
+                    className="h-8 w-11 rounded-lg border border-neutral-800 bg-neutral-950 text-center font-money text-[16px] font-bold text-white focus:border-brand-500 focus:outline-none disabled:text-neutral-700"
                   />
                   <button
                     type="button"
@@ -185,7 +185,7 @@ export default function SealedListForm({
 
       <div className="sticky bottom-0 -mx-1 flex flex-col gap-2 rounded-xl border border-neutral-800 bg-background/95 px-4 py-3 backdrop-blur">
         <p className="text-center text-xs text-neutral-400">
-          Listed <span className={`font-mono font-bold ${over ? "text-brand-400" : "text-white"}`}>${total}</span>{" "}
+          Listed <span className={`font-money font-bold ${over ? "text-brand-400" : "text-white"}`}>${total}</span>{" "}
           across {bidCount} {bidCount === 1 ? "player" : "players"}
           {over && ` · more than $${budget}, so later bids may be dropped`}
         </p>

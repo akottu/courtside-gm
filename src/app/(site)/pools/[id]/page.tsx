@@ -51,7 +51,7 @@ export default function PoolDetailPage({ params }: { params: { id: string } }) {
         · {pool.group}
       </nav>
       <header className="flex flex-col gap-2">
-        <h1 className="text-3xl font-display font-extrabold text-white" style={{ textWrap: "balance" }}>
+        <h1 className="text-3xl font-title font-extrabold text-white" style={{ textWrap: "balance" }}>
           {pool.name} NBA Draft
         </h1>
         <p className="text-[15px] leading-relaxed text-neutral-300">
@@ -88,11 +88,11 @@ export default function PoolDetailPage({ params }: { params: { id: string } }) {
             <tbody>
               {shown.map((p) => (
                 <tr key={`${p.id}-${p.season ?? ""}`} className="border-t border-neutral-800/70">
-                  <td className="px-3 py-2 font-semibold text-white">{p.name}</td>
-                  <td className="px-3 py-2 text-right font-mono font-bold">
+                  <td className="font-player px-3 py-2 font-semibold text-white">{p.name}</td>
+                  <td className="px-3 py-2 text-right font-num font-bold">
                     <TierRating rating={p.rating} />
                   </td>
-                  <td className="px-3 py-2 text-neutral-400">{p.positions.join("/")}</td>
+                  <td className="px-3 py-2 font-badge text-neutral-400">{p.positions.join("/")}</td>
                   <td className="px-3 py-2 text-neutral-400">{eraLabel(p)}</td>
                   <td className="px-3 py-2 text-neutral-400">{p.teams[0] ?? ""}</td>
                 </tr>

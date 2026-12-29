@@ -5,8 +5,8 @@
 export default function Wordmark({ className = "" }: { className?: string }) {
   return (
     <span className={`inline-flex items-baseline gap-[0.2em] leading-none ${className}`}>
-      <span className="font-display font-black uppercase italic tracking-tight">Courtside</span>
-      <span className="font-mono text-[0.8em] font-extrabold tracking-tight text-brand-500">GM</span>
+      <span className="font-logo font-black uppercase italic tracking-tight">Courtside</span>
+      <span className="font-logo-gm text-[0.8em] font-extrabold tracking-tight text-brand-500">GM</span>
     </span>
   );
 }

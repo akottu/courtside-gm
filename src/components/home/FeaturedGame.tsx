@@ -73,7 +73,7 @@ export default function FeaturedGame({ className = "" }: { className?: string })
                       {kind.why(g)} · {modeName(g.mode)} · {categoryName(g.category)}
                     </span>
                   </span>
-                  <span className="shrink-0 font-mono text-lg font-extrabold text-brand-400">{g.seriesResult}</span>
+                  <span className="shrink-0 font-num text-lg font-extrabold text-brand-400">{g.seriesResult}</span>
                   <Icon name="arrow_forward" className="shrink-0 text-neutral-500 group-hover:text-white" />
                 </Link>
               </li>

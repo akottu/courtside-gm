@@ -65,7 +65,7 @@ export default function FranchiseCoachLot({
         <div className="min-w-0">
           <p className="truncate text-sm font-bold leading-tight text-white">{c.name}</p>
           <p className="truncate text-xs leading-tight text-neutral-400">
-            <span className={`font-mono font-bold ${rating.className}`} style={rating.style}>
+            <span className={`font-num font-bold ${rating.className}`} style={rating.style}>
               {c.rating}
             </span>{" "}
             · HC
@@ -76,15 +76,15 @@ export default function FranchiseCoachLot({
         </div>
       </div>
       <div className="flex items-baseline justify-between">
-        <span className="font-mono text-2xl font-extrabold text-white">${price}</span>
+        <span className="font-money text-2xl font-extrabold text-white">${price}</span>
         {price < lot.startPrice && (
-          <span className="font-mono text-xs text-neutral-500 line-through">${lot.startPrice}</span>
+          <span className="font-money text-xs text-neutral-500 line-through">${lot.startPrice}</span>
         )}
       </div>
       <LotStats
         line={
           <>
-            <span className="font-mono font-bold" style={{ color: FRANCHISE_COLOR }}>
+            <span className="font-num font-bold" style={{ color: FRANCHISE_COLOR }}>
               +{mine.boost}
             </span>{" "}
             to {liftsShort(c.style) || c.lifts}

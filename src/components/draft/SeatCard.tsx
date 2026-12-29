@@ -60,7 +60,7 @@ export default function SeatCard({
         onClick={() => onPlace?.(index)}
         className={`${open} ${size} animate-pulse border-brand-400 bg-brand-500/20 text-brand-200 transition hover:bg-brand-500/30`}
       >
-        <span className="text-sm font-black md:text-base lg:text-lg">{label}</span>
+        <span className="font-badge text-sm md:text-base lg:text-lg">{label}</span>
         <span className="text-4xs font-bold md:text-3xs lg:text-2xs">Place here</span>
         {placePenalty ? (
           <span className="text-4xs font-bold text-red-300 md:text-3xs lg:text-2xs">-{placePenalty}</span>
@@ -68,7 +68,7 @@ export default function SeatCard({
       </button>
     ) : (
       <div className={`${open} ${size} border-white/25 bg-black/35 text-white/60 backdrop-blur-sm`}>
-        <span className="text-sm font-black md:text-base lg:text-lg">{label}</span>
+        <span className="font-badge text-sm md:text-base lg:text-lg">{label}</span>
         <span className="text-4xs md:text-3xs lg:text-2xs">Open</span>
       </div>
     );
@@ -79,7 +79,7 @@ export default function SeatCard({
   const corner =
     "absolute -top-1.5 rounded-md bg-black/80 px-1 py-px text-4xs font-bold md:text-3xs lg:-top-2 lg:text-2xs";
   // The rating, and the net in the chip under it, the same size.
-  const figure = "font-mono text-2xs font-bold leading-none md:text-xs lg:text-sm";
+  const figure = "font-num text-2xs font-bold leading-none md:text-xs lg:text-sm";
   // A weight note ("⭐ ×2", "🌟 ×1.5", "×1") is the star on the top edge alone; the Star and Co-Stars are the ones
   // with a star in theirs.
   const weight = !!note && note.text.includes("×");
@@ -89,7 +89,7 @@ export default function SeatCard({
     <div
       className={`relative flex flex-col items-center rounded-xl border border-white/15 bg-neutral-950/80 px-1 pb-2.5 pt-1.5 backdrop-blur-sm lg:pb-3 ${ring} ${size}`}
     >
-      <span className={`${corner} -left-1.5 text-white`}>{label}</span>
+      <span className={`${corner} -left-1.5 font-badge text-white`}>{label}</span>
       {role && (
         <span
           aria-label={role === "star" ? "Star" : "Co-Star"}
@@ -99,7 +99,7 @@ export default function SeatCard({
           {role === "star" ? "⭐" : "🌟"}
         </span>
       )}
-      {!noPrice && <span className={`${corner} -right-1.5 font-mono text-brand-400`}>${entry.paid}</span>}
+      {!noPrice && <span className={`${corner} -right-1.5 font-money text-brand-400`}>${entry.paid}</span>}
       <button
         onClick={() => setZoomed(true)}
         aria-label={`${p.name}: see his full card`}
@@ -112,11 +112,11 @@ export default function SeatCard({
           name={p.name}
           className="h-9 w-9 md:h-12 md:w-12 lg:h-16 lg:w-16"
         />
-        <span className="mt-0.5 w-full truncate text-center text-3xs font-bold leading-tight text-white md:hidden">
+        <span className="mt-0.5 w-full truncate text-center font-player text-2xs leading-tight text-white md:hidden">
           {last}
         </span>
         {/* Always two lines of the same height, first name then the rest; a long one in smaller type to fit. */}
-        <span className="mt-0.5 hidden w-full text-center font-bold text-white md:block">
+        <span className="mt-0.5 hidden w-full text-center font-player text-white md:block">
           <span className={`block truncate leading-[14px] lg:leading-[18px] ${nameSize(first)}`}>
             {first || "\u00a0"}
           </span>

@@ -43,7 +43,7 @@ export default function TeamBidBars({
                 {me >= 0 && teams[me] === team ? "Your team" : `Team ${team + 1}`}
                 {won && <span className="ml-1.5 text-4xs uppercase tracking-widest text-brand-300">wins</span>}
               </span>
-              <span className={`font-mono text-sm font-bold ${won ? "text-brand-200" : "text-neutral-200"}`}>
+              <span className={`font-money text-sm font-bold ${won ? "text-brand-200" : "text-neutral-200"}`}>
                 ${totals[team]}
               </span>
             </div>

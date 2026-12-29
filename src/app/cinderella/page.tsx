@@ -120,7 +120,7 @@ const bracketOf = (run: SavedRun) =>
 function OpponentLine({ team }: { team: BracketTeam }) {
   return (
     <span>
-      <span className="font-bold text-white">{teamLabel(team)}</span>
+      <span className="font-team text-white">{teamLabel(team)}</span>
       {team.level && (
         <>
           {" "}
@@ -185,7 +185,7 @@ function Ladder({ bracket }: { bracket: Bracket }) {
               <span className="flex-1 text-xs text-neutral-600">To be decided</span>
             )}
             {score && (
-              <span className={`shrink-0 font-mono text-xs font-bold ${won ? "text-green-300" : "text-red-300"}`}>
+              <span className={`shrink-0 font-num text-xs font-bold ${won ? "text-green-300" : "text-red-300"}`}>
                 {score}
               </span>
             )}
@@ -210,7 +210,7 @@ function Ladder({ bracket }: { bracket: Bracket }) {
               <span className="text-3xs text-neutral-600">·</span>
             )}
             {score && (
-              <span className={`font-mono text-2xs font-bold ${won ? "text-green-300" : "text-red-300"}`}>{score}</span>
+              <span className={`font-num text-2xs font-bold ${won ? "text-green-300" : "text-red-300"}`}>{score}</span>
             )}
           </li>
         ))}
@@ -236,7 +236,7 @@ function Hub({ run, onPlay, onNewRun }: { run: SavedRun; onPlay: () => void; onN
               <Icon name="wand_stars" className="text-base" /> Cinderella · {REGIONS[bracket.region]} region
               {won > 0 ? " · your run" : ""}
             </p>
-            <h1 className="mt-2 text-[34px] font-display font-extrabold tracking-tight text-white sm:text-[40px]">
+            <h1 className="mt-2 text-[34px] font-title font-extrabold tracking-tight text-white sm:text-[40px]">
               {won > 0 ? `Into the ${next.name}` : "Can the 16 seed go all the way?"}
             </h1>
             {bracket.opponent && (
@@ -250,7 +250,7 @@ function Hub({ run, onPlay, onNewRun }: { run: SavedRun; onPlay: () => void; onN
           <div className="flex min-w-0 flex-[1_1_260px] flex-col gap-2">
             <button
               onClick={onPlay}
-              className="inline-flex min-h-[60px] items-center justify-center gap-2.5 rounded-2xl bg-amber-300 text-xl font-display font-extrabold text-neutral-950 transition hover:bg-amber-200 active:scale-[0.98]"
+              className="inline-flex min-h-[60px] items-center justify-center gap-2.5 rounded-2xl bg-amber-300 text-xl font-button font-extrabold text-neutral-950 transition hover:bg-amber-200 active:scale-[0.98]"
             >
               <Icon name="play_arrow" className="text-2xl" /> {won > 0 ? `Play the ${next.name}` : "Start a run"}
             </button>

@@ -101,7 +101,8 @@ Pick the smallest home for each piece of state:
 ## 9. Images and fonts
 
 - Use `next/image` for images, except where a plain `<img>` is required (document why in a comment, as `Avatar.tsx` does).
-- Fonts are loaded once in the root layout with `next/font`. Don't load fonts that nothing uses.
+- Fonts are loaded once in the root layout with `next/font` (`src/app/fonts/siteFonts.ts`). Don't load fonts that nothing uses.
+- Text is set in a named style, one per kind of text: `font-title`, `font-cardtitle`, `font-label`, `font-player`, `font-username`, `font-money`, `font-num`… (`tailwind.config.ts` says what each is for). Body text needs no class. Never name a font in a class or style; a test checks (`tests/config/fontStyles.test.ts`). Some elements get a style by default (`globals.css`): `h1` is a title, `h2`/`h3` card titles, buttons and tabs the button style, `th` table headers, small text (`text-xs` and below) small print, all-caps text a section label. A class always wins over the default. Give an element one style class, never two.
 
 ## 10. Performance
 

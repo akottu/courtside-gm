@@ -48,9 +48,11 @@ export default function RoundStrip({ rounds }: { rounds: StripRound[] }) {
           aria-label={`Round ${r.round}`}
           onClick={r.onClick}
           title={r.title}
-          className={`flex h-[38px] min-w-0 flex-col items-center justify-center rounded-lg font-mono tabular-nums ${r.className}`}
+          className={`flex h-[38px] min-w-0 flex-col items-center justify-center rounded-lg font-num tabular-nums ${r.className}`}
         >
-          <span className="font-sans text-[9px] font-bold uppercase leading-none text-neutral-500">R{r.round}</span>
+          <span className="font-tablehead text-[9px] font-bold uppercase leading-none text-neutral-500">
+            R{r.round}
+          </span>
           <span className="mt-0.5 text-xs font-bold leading-none">{r.content}</span>
         </button>
       ))}

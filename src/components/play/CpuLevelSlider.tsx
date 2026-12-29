@@ -53,7 +53,7 @@ export default function CpuLevelSlider({
         </div>
         <div className="shrink-0 text-right">
           <p className="text-3xs font-bold uppercase tracking-[0.14em] text-neutral-500">Rating</p>
-          <p className="font-mono text-lg font-bold leading-tight text-white">
+          <p className="font-num text-lg font-bold leading-tight text-white">
             {random ? `${low}–${high}` : ratingOf(level)}
           </p>
         </div>

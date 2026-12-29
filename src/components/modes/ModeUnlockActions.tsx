@@ -62,7 +62,7 @@ export default function ModeUnlockActions({
         {status.after && MODE_HREF[status.after] && (
           <Link
             href={MODE_HREF[status.after]}
-            className="inline-flex min-h-9 items-center rounded-full border border-neutral-700 px-3.5 text-xs font-semibold text-neutral-200 hover:border-neutral-500"
+            className="font-button inline-flex min-h-9 items-center rounded-full border border-neutral-700 px-3.5 text-xs font-semibold text-neutral-200 hover:border-neutral-500"
           >
             Play {status.afterName}
           </Link>

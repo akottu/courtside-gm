@@ -184,7 +184,7 @@ export default function DailyThemeCard({
           {past && <span className="text-emerald-300/60"> &middot; yesterday</span>}
         </h2>
         <div className="mt-1.5 flex items-center justify-between gap-3">
-          <p className="min-w-0 flex items-center gap-2.5 text-[22px] font-display font-extrabold text-white">
+          <p className="min-w-0 flex items-center gap-2.5 text-[22px] font-cardtitle font-extrabold text-white">
             <ThemeMark theme={shownTheme} className="text-[26px]" />
             <span className="min-w-0">{shownTheme.name}</span>
           </p>
@@ -195,7 +195,7 @@ export default function DailyThemeCard({
               </>
             ) : (
               <>
-                <Icon name="schedule" /> <span className="font-mono">{mounted ? timeLeft(resetsAt, now) : null}</span>
+                <Icon name="schedule" /> <span className="font-num">{mounted ? timeLeft(resetsAt, now) : null}</span>
               </>
             )}
           </span>
@@ -311,7 +311,7 @@ export default function DailyThemeCard({
                       }`}
                     >
                       <RowHeader style={e.avatarUrl} />
-                      <span className="relative w-5 shrink-0 text-center font-mono text-xs font-bold text-neutral-500">
+                      <span className="relative w-5 shrink-0 text-center font-num text-xs font-bold text-neutral-500">
                         {i + 1}
                       </span>
                       <Avatar name={e.displayName} url={e.avatarUrl} size={26} className="relative" />
@@ -330,14 +330,14 @@ export default function DailyThemeCard({
                         {e.gmTitle && <GmTitle title={e.gmTitle} />}
                       </Link>
                       <span
-                        className={`w-14 shrink-0 text-right font-mono text-xs font-bold ${
+                        className={`w-14 shrink-0 text-right font-num text-xs font-bold ${
                           e.userWon ? "text-emerald-400" : "text-red-400"
                         }`}
                       >
                         {formatResult(e.seriesResult, e.userWon)}
                       </span>
                       <span className="flex w-14 shrink-0 flex-col items-end leading-tight">
-                        <span className="font-mono text-sm font-bold text-brand-400">{e.avgRating.toFixed(1)}</span>
+                        <span className="font-num text-sm font-bold text-brand-400">{e.avgRating.toFixed(1)}</span>
                         {i < PAID && <Coins amount={REWARDS[i]} className="text-3xs" />}
                       </span>
                     </li>

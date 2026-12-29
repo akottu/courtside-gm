@@ -63,7 +63,7 @@ function FrontOffice({
         ) : (
           <span className="text-neutral-500">None</span>
         )}
-        <span className="ml-1.5 text-2xs text-neutral-500">${moneyLeft} left</span>
+        <span className="font-money ml-1.5 text-2xs text-neutral-500">${moneyLeft} left</span>
       </OfficeRow>
     </div>
   );
@@ -82,7 +82,7 @@ function RuleTiles() {
     <div className="grid grid-cols-3 divide-x divide-amber-400/15">
       {tiles.map((t) => (
         <div key={t.small} className="px-2 py-2.5 text-center">
-          <p className="font-mono text-sm font-bold text-amber-200 sm:text-base">
+          <p className="font-num text-sm font-bold text-amber-200 sm:text-base">
             <IconText text={t.big} />
           </p>
           <p className="mt-0.5 text-3xs leading-tight text-neutral-500 sm:text-2xs">
@@ -127,11 +127,11 @@ function FacilitiesMeter({ moneyLeft }: { moneyLeft: number }) {
             <div key={t.name} title={t.name} className="text-center">
               <div className={`h-1.5 rounded-full ${lit ? "bg-amber-400" : "bg-neutral-800"}`} />
               <p
-                className={`mt-1 font-mono text-2xs font-bold ${t === current ? "text-amber-300" : lit ? "text-amber-400/60" : "text-neutral-600"}`}
+                className={`mt-1 font-num text-2xs font-bold ${t === current ? "text-amber-300" : lit ? "text-amber-400/60" : "text-neutral-600"}`}
               >
                 +{t.bonus}
               </p>
-              <p className="text-4xs text-neutral-600">${t.min}+ left</p>
+              <p className="font-money text-4xs text-neutral-600">${t.min}+ left</p>
             </div>
           );
         })}
@@ -175,7 +175,7 @@ export function FullGmFrontOffice({ draft, opponent }: { draft: DraftState; oppo
       </div>
       <div className="flex flex-wrap justify-center gap-1 border-t border-amber-400/15 px-3 py-2">
         {WEIGHT_CHIPS.map((c) => (
-          <span key={c} className="rounded-md bg-neutral-900 px-1.5 py-0.5 font-mono text-3xs text-neutral-500">
+          <span key={c} className="rounded-md bg-neutral-900 px-1.5 py-0.5 font-num text-3xs text-neutral-500">
             {c}
           </span>
         ))}

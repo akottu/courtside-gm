@@ -315,7 +315,7 @@ function Hub({
           {done ? (
             <div className="mx-auto mt-3 max-w-md rounded-2xl border-2 border-lime-400/60 bg-lime-400/10 px-6 py-5">
               <p className="text-xs uppercase tracking-widest text-neutral-400">Last one standing</p>
-              <p className="mt-1 text-3xl font-display font-extrabold text-lime-300">
+              <p className="mt-1 text-3xl font-title font-extrabold text-lime-300">
                 {winner?.userId === userId ? "You!" : winner?.name}
               </p>
               <p className="mt-1 text-sm text-neutral-400">
@@ -325,7 +325,7 @@ function Hub({
               {myRating && <RatingLine label="Gauntlet rating" change={myRating.change} after={myRating.after} />}
             </div>
           ) : (
-            <h1 className="mt-1 text-2xl font-display font-extrabold text-white">
+            <h1 className="mt-1 text-2xl font-title font-extrabold text-white">
               {next !== null
                 ? `Round ${next}: ${tierOf(next).name} CPU`
                 : me
@@ -381,9 +381,7 @@ function Hub({
                   className={`rounded-xl border px-3 py-2.5 ${s.userId === userId ? "border-red-500/50 bg-red-500/5" : "border-neutral-800 bg-neutral-900/40"}`}
                 >
                   <div className="flex items-center gap-2">
-                    <span className="w-8 shrink-0 font-mono text-xs font-bold text-neutral-500">
-                      {ordinal(s.place)}
-                    </span>
+                    <span className="w-8 shrink-0 font-num text-xs font-bold text-neutral-500">{ordinal(s.place)}</span>
                     <span className="min-w-0 flex-1 truncate text-sm font-semibold text-white">
                       {s.userId === userId ? "You" : s.name}
                       {s.cpu && <span className="ml-1.5 text-3xs font-bold uppercase text-neutral-500">cpu</span>}
@@ -391,7 +389,7 @@ function Hub({
                     <span className="shrink-0 text-2xs text-neutral-400">{statusLine(s)}</span>
                     {done && (
                       <span
-                        className={`w-10 shrink-0 text-right font-mono text-2xs font-bold ${delta === null ? "" : delta >= 0 ? "text-emerald-400" : "text-red-400"}`}
+                        className={`w-10 shrink-0 text-right font-num text-2xs font-bold ${delta === null ? "" : delta >= 0 ? "text-emerald-400" : "text-red-400"}`}
                       >
                         {delta === null ? "" : `${delta >= 0 ? "+" : ""}${delta}`}
                       </span>
@@ -508,7 +506,7 @@ function RoundDetail({ matchId, userId, round }: { matchId: string; userId: stri
         {side("Team", draft.userRoster, gauntletStrength(draft.userRoster, draft.category))}
         {side(`${tier.name} CPU`, draft.cpuRoster, gauntletStrength(draft.cpuRoster, draft.category))}
       </div>
-      <p className="text-center font-mono text-3xs text-neutral-500">
+      <p className="text-center font-num text-3xs text-neutral-500">
         {series.games.map((gm) => `${gm.userScore}-${gm.cpuScore}`).join(" · ")}
       </p>
     </div>

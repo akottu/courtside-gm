@@ -127,7 +127,7 @@ export default function RosterSlot({
             position, chemistry: tap for which). Nothing shifts when one appears. */}
         <div className="min-w-0 flex-1">
           <div className="flex min-w-0 items-center gap-1.5">
-            <p className="truncate text-sm font-semibold text-white">{entry.player.name}</p>
+            <p className="font-player truncate text-sm font-semibold text-white">{entry.player.name}</p>
             {note && <NoteChip note={note} />}
             {badge && (
               <span
@@ -142,13 +142,13 @@ export default function RosterSlot({
           <div className="flex items-center justify-between gap-2">
             <p className="min-w-0 truncate text-xs text-neutral-400">{playerLine(entry.player)}</p>
             <div className="flex shrink-0 items-center gap-1.5">
-              {!noPrice && <span className="w-7 text-right font-mono text-xs text-brand-400">${entry.paid}</span>}
+              {!noPrice && <span className="w-7 text-right font-money text-xs text-brand-400">${entry.paid}</span>}
               {showRating ? (
                 <>
                   <TierRating
                     rating={entry.player.rating}
                     shown={entry.player.rating}
-                    className="w-6 text-right font-mono text-sm font-bold"
+                    className="w-6 text-right font-num text-sm font-bold"
                   />
                   <NetAdjustment
                     items={playerAdjustments({

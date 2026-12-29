@@ -59,7 +59,7 @@ export default function ChallengePage({ params }: { params: { id: string } }) {
       <main className="mx-auto flex min-h-screen max-w-lg flex-col gap-8 px-4 py-8">
         <div className="text-center">
           <p className="text-xs font-bold uppercase tracking-widest text-brand-400">Challenge Result</p>
-          <h1 className="mt-2 text-2xl font-display font-extrabold text-white">
+          <h1 className="mt-2 text-2xl font-title font-extrabold text-white">
             {challengeWinner === "tie"
               ? "Tied!"
               : challengeWinner === "creator"
@@ -90,7 +90,7 @@ export default function ChallengePage({ params }: { params: { id: string } }) {
         <div className="flex flex-col items-center gap-3">
           <Link
             href="/"
-            className="rounded-xl bg-brand-500 px-6 py-3 font-bold text-black transition hover:bg-brand-400 active:scale-[0.98]"
+            className="font-button rounded-xl bg-brand-500 px-6 py-3 font-bold text-black transition hover:bg-brand-400 active:scale-[0.98]"
           >
             Play Courtside GM
           </Link>
@@ -105,7 +105,7 @@ export default function ChallengePage({ params }: { params: { id: string } }) {
       <div className="flex flex-col items-center gap-3">
         <Avatar name={challenge.creator_name} url={challenge.creator_avatar} size={64} />
         <div>
-          <h1 className="text-xl font-display font-extrabold text-white">
+          <h1 className="text-xl font-title font-extrabold text-white">
             <GmLabel name={challenge.creator_name} style={challenge.creator_avatar} />
           </h1>
           <p className="mt-1 text-sm text-neutral-400">challenged you</p>
@@ -116,12 +116,12 @@ export default function ChallengePage({ params }: { params: { id: string } }) {
         <p className="text-xs font-bold uppercase tracking-widest text-brand-400">Their Result</p>
         <div className="mt-3 flex items-center justify-center gap-6">
           <div>
-            <p className="font-mono text-3xl font-extrabold text-white">{creatorRating}</p>
+            <p className="font-bignum text-3xl font-extrabold text-white">{creatorRating}</p>
             <p className="text-2xs text-neutral-500">power</p>
           </div>
           <div className="h-10 w-px bg-neutral-800" />
           <div>
-            <p className={`font-mono text-3xl font-extrabold ${creatorWon ? "text-emerald-400" : "text-red-400"}`}>
+            <p className={`font-bignum text-3xl font-extrabold ${creatorWon ? "text-emerald-400" : "text-red-400"}`}>
               {creatorWon ? "W" : "L"} {creatorRecord}
             </p>
             <p className="text-2xs text-neutral-500">vs CPU</p>
@@ -188,9 +188,9 @@ function ComparisonCard({
       {isWinner && <span className="text-xs font-bold uppercase tracking-widest text-brand-400">Winner</span>}
       <Avatar name={name} url={avatar} size={48} />
       <p className="truncate text-sm font-bold text-white">{name}</p>
-      <p className="font-mono text-2xl font-extrabold text-brand-400">{rating}</p>
+      <p className="font-bignum text-2xl font-extrabold text-brand-400">{rating}</p>
       <p className="text-2xs text-neutral-500">power</p>
-      <p className={`font-mono text-sm font-bold ${won ? "text-emerald-400" : "text-red-400"}`}>
+      <p className={`font-num text-sm font-bold ${won ? "text-emerald-400" : "text-red-400"}`}>
         {won ? "W" : "L"} {record}
       </p>
     </div>

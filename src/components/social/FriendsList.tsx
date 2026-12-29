@@ -28,7 +28,7 @@ function FriendCard({
         <Avatar name={f.display_name} url={f.avatar_url} size={32} />
         <div className="min-w-0">
           <p className="truncate text-sm font-bold text-white">{f.display_name}</p>
-          {f.gm_title && <p className="truncate text-3xs text-neutral-500 uppercase">{f.gm_title}</p>}
+          {f.gm_title && <p className="truncate font-nickname text-3xs text-neutral-500 uppercase">{f.gm_title}</p>}
         </div>
       </Link>
       <div className="flex items-center gap-1.5 shrink-0">

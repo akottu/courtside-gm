@@ -21,7 +21,7 @@ export default function AchievementsPanel() {
     <section id="achievements" className="scroll-mt-24 rounded-2xl border border-neutral-800 bg-neutral-900/60 p-5">
       <div className="flex items-baseline justify-between gap-3">
         <h2 className="text-sm font-bold uppercase tracking-widest text-brand-400">Achievements</h2>
-        <span className="font-mono text-sm font-bold text-white">
+        <span className="font-num text-sm font-bold text-white">
           {unlocked ? count : "…"} <span className="text-neutral-500">/ {ACHIEVEMENT_COUNT}</span>
         </span>
       </div>
@@ -44,7 +44,7 @@ export default function AchievementsPanel() {
                 className="flex w-full items-center justify-between px-4 py-3 text-left"
               >
                 <span className="text-sm font-semibold text-white">{cat}</span>
-                <span className="flex items-center gap-3 font-mono text-xs text-neutral-500">
+                <span className="flex items-center gap-3 font-num text-xs text-neutral-500">
                   {got}/{list.length}
                   <span>
                     <Icon name={open ? "keyboard_arrow_up" : "keyboard_arrow_down"} />

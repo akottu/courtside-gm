@@ -16,7 +16,7 @@ export default function OnlineLobbySeats({ mode }: { mode: GroupLobbyMode }) {
         <span className="text-xs font-semibold text-neutral-400">
           {lobby?.member ? "You're in the open lobby" : "Open lobby"}
         </span>
-        <span className="font-mono text-sm font-bold text-teal-300">
+        <span className="font-num text-sm font-bold text-teal-300">
           {lobby ? joined : "–"}/{size}
         </span>
       </div>

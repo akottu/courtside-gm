@@ -19,7 +19,7 @@ export default function ModeRatingLine({
       {ratings === null ? (
         <span className="h-4 w-10 animate-pulse rounded bg-neutral-800" />
       ) : rating ? (
-        <span className={`font-mono text-base font-bold ${tone}`}>
+        <span className={`font-num text-base font-bold ${tone}`}>
           {rating.rating}
           <span className="ml-1.5 font-sans text-2xs font-semibold text-neutral-500">
             {rating.wins}–{rating.losses}

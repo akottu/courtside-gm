@@ -30,7 +30,7 @@ export default function ModeTileRating({
   // Boards ranked by something before rating (Gauntlet's streak, Playoff Run's titles) show it first.
   const lead = places?.[format]?.lead;
   return (
-    <span title="Your rating" className={`font-mono font-bold ${tone}`}>
+    <span title="Your rating" className={`font-num font-bold ${tone}`}>
       {lead && (
         <span className="mr-1.5 font-sans text-[0.8em] text-white" title="What its standings rank by first">
           {/* Its icon from the icon set, never the raw emoji. */}

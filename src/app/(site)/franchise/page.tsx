@@ -364,7 +364,7 @@ export default function FranchisePage() {
                   >
                     <RowHeader style={t.avatar} />
                     <span
-                      className={`relative w-7 text-right font-mono text-sm ${i < FRANCHISE_PLAYOFF_TEAMS ? "font-bold text-brand-400" : "text-neutral-500"}`}
+                      className={`relative w-7 text-right font-num text-sm ${i < FRANCHISE_PLAYOFF_TEAMS ? "font-bold text-brand-400" : "text-neutral-500"}`}
                     >
                       {i + 1}
                     </span>
@@ -383,10 +383,10 @@ export default function FranchisePage() {
                     </span>
                     <span className="relative text-right text-xs text-neutral-400">
                       <span className="hidden sm:inline">{t.roster.length} of 13 · </span>
-                      <span className="font-mono text-emerald-400">${t.money ?? 0}</span>
+                      <span className="font-money text-emerald-400">${t.money ?? 0}</span>
                       <span className="hidden sm:inline"> left</span>
                     </span>
-                    <CenturyPower power={t.score} className="relative w-14 text-right font-mono text-sm font-bold" />
+                    <CenturyPower power={t.score} className="relative w-14 text-right font-num text-sm font-bold" />
                     <Icon
                       name={open === t.userId ? "keyboard_arrow_up" : "keyboard_arrow_down"}
                       className="relative text-neutral-500"
@@ -435,7 +435,7 @@ function Stat({ label, value, sub }: { label: string; value: React.ReactNode; su
   return (
     <div className="rounded-[14px] border border-neutral-800 bg-[#0f0f0f] px-3 py-2.5">
       <p className="text-2xs font-bold uppercase tracking-[0.12em] text-neutral-500">{label}</p>
-      <p className="font-mono text-xl font-bold text-white">{value}</p>
+      <p className="font-bignum text-xl font-bold text-white">{value}</p>
       {sub && <p className="text-2xs text-neutral-400">{sub}</p>}
     </div>
   );

@@ -20,7 +20,7 @@ export default function TeamOfTheWeek({ className = "" }: { className?: string }
       >
         <span className="truncate">Team of the week · last week</span>
         {team && (
-          <span className="shrink-0 font-mono text-xs font-bold normal-case tracking-normal text-brand-400">
+          <span className="shrink-0 font-num text-xs font-bold normal-case tracking-normal text-brand-400">
             {team.power.toFixed(1)} power
           </span>
         )}
