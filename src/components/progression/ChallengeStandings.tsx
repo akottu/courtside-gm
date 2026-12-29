@@ -37,7 +37,7 @@ export default function ChallengeStandings({ rows, meId, limit = 10 }: Challenge
         }`}
       >
         <RowHeader style={row.avatar_url} />
-        <span className="relative w-5 shrink-0 text-center font-mono text-xs font-bold text-neutral-500">{rank}</span>
+        <span className="relative w-5 shrink-0 text-center font-num text-xs font-bold text-neutral-500">{rank}</span>
         <Avatar name={row.display_name} url={row.avatar_url} size={26} className="relative" />
         <Link
           href={`/profile/${row.user_id}`}
@@ -49,11 +49,11 @@ export default function ChallengeStandings({ rows, meId, limit = 10 }: Challenge
           </span>
           {row.gm_title && <GmTitle title={row.gm_title} />}
         </Link>
-        <span className="hidden w-14 shrink-0 text-center font-mono text-xs text-neutral-400 sm:inline">
+        <span className="hidden w-14 shrink-0 text-center font-num text-xs text-neutral-400 sm:inline">
           {row.tries_to_best}
         </span>
         <span
-          className={`w-14 shrink-0 text-right font-mono text-xs font-bold ${
+          className={`w-14 shrink-0 text-right font-num text-xs font-bold ${
             row.user_won ? "text-emerald-400" : "text-red-400"
           }`}
         >
@@ -63,11 +63,11 @@ export default function ChallengeStandings({ rows, meId, limit = 10 }: Challenge
           className="flex w-14 shrink-0 flex-col items-end leading-tight"
           title="Your power vs the CPU team you faced"
         >
-          <span className="font-mono text-sm font-bold text-brand-400">{Number(row.team_rating).toFixed(1)}</span>
+          <span className="font-num text-sm font-bold text-brand-400">{Number(row.team_rating).toFixed(1)}</span>
           {rank <= CHALLENGE_REWARDS.length ? (
             <Coins amount={CHALLENGE_REWARDS[rank - 1]} className="text-3xs" />
           ) : row.cpu_rating != null ? (
-            <span className="font-mono text-3xs text-neutral-500">vs {Number(row.cpu_rating).toFixed(1)}</span>
+            <span className="font-num text-3xs text-neutral-500">vs {Number(row.cpu_rating).toFixed(1)}</span>
           ) : null}
         </span>
       </li>

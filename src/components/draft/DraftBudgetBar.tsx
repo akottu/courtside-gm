@@ -23,7 +23,7 @@ function ScoreLine({ score }: { score: number | null | undefined }) {
   if (score === undefined) return null;
   return (
     <p className="whitespace-nowrap text-xs text-neutral-400">
-      Power <span className="font-mono font-bold text-white">{score === null ? "–" : score.toFixed(1)}</span>
+      Power <span className="font-num font-bold text-white">{score === null ? "–" : score.toFixed(1)}</span>
     </p>
   );
 }
@@ -44,7 +44,7 @@ export default function Header({
       <div className="mx-auto grid max-w-[1180px] grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-4 py-2.5 sm:px-6 sm:py-3">
         <div className="min-w-0">
           <p className="text-2xs font-bold uppercase tracking-[0.14em] text-neutral-400">You</p>
-          <p className="font-mono text-[22px] font-bold leading-tight text-brand-400 sm:text-[28px]">
+          <p className="font-money text-[22px] font-bold leading-tight text-brand-400 sm:text-[28px]">
             {userFigure ?? `$${userBudget}`}
           </p>
           <ScoreLine score={userScore} />
@@ -67,7 +67,7 @@ export default function Header({
 
         <div className="min-w-0 text-right">
           <p className="truncate text-2xs font-bold uppercase tracking-[0.14em] text-neutral-400">{opponent}</p>
-          <p className="font-mono text-[22px] font-bold leading-tight text-neutral-100 sm:text-[28px]">
+          <p className="font-money text-[22px] font-bold leading-tight text-neutral-100 sm:text-[28px]">
             {cpuFigure ?? `$${cpuBudget}`}
           </p>
           <ScoreLine score={cpuScore} />

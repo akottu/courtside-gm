@@ -86,7 +86,9 @@ export default function PlayerCard({
         {ring && <span aria-hidden className={ringClass(ring.className)} style={ring.style} />}
         {/* Position badge */}
         {assignedPosition && (
-          <span className="w-6 shrink-0 text-center text-3xs font-bold text-neutral-400">{assignedPosition}</span>
+          <span className="w-6 shrink-0 text-center font-badge text-3xs font-bold text-neutral-400">
+            {assignedPosition}
+          </span>
         )}
 
         {/* Jersey */}
@@ -101,7 +103,7 @@ export default function PlayerCard({
         {/* Name + info */}
         <div className="min-w-0 flex-1">
           <div className="flex min-w-0 items-center gap-1.5">
-            <p className="truncate text-[13px] font-bold leading-tight text-white">{player.name}</p>
+            <p className="font-player truncate text-[13px] font-bold leading-tight text-white">{player.name}</p>
             {note && <NoteChip note={note} />}
           </div>
           <p className="truncate text-3xs leading-tight text-neutral-500">{playerLine(player)}</p>
@@ -112,12 +114,12 @@ export default function PlayerCard({
         {showRating && (
           <div className="flex shrink-0 items-center gap-1 sm:gap-2.5">
             {yourBid !== undefined && (
-              <span className="w-7 text-right font-mono text-3xs font-bold text-brand-400 sm:w-8 sm:text-2xs">
+              <span className="font-money w-7 text-right text-3xs font-bold text-brand-400 sm:w-8 sm:text-2xs">
                 ${yourBid}
               </span>
             )}
             <span
-              className={`w-7 text-right font-mono text-[13px] font-extrabold sm:w-8 sm:text-sm ${ratingText.className}`}
+              className={`w-7 text-right font-num text-[13px] font-extrabold sm:w-8 sm:text-sm ${ratingText.className}`}
               style={ratingText.style}
             >
               {player.rating}
@@ -154,7 +156,7 @@ export default function PlayerCard({
 
           {/* Name + position/era + accolades */}
           <div className="min-w-0 flex-1">
-            <h3 className="truncate text-base font-bold leading-tight text-white">{player.name}</h3>
+            <h3 className="font-player truncate text-base font-bold leading-tight text-white">{player.name}</h3>
             <p className="text-xs leading-snug text-neutral-400">{playerLine(player)}</p>
             <Accolades player={player} size="sm" className="mt-1" />
           </div>
@@ -165,7 +167,7 @@ export default function PlayerCard({
               {/* As tall as the jersey beside it: Oxanium's digits are 0.69em tall, so 72px makes them about 50px, the
                   jersey's drawn height in its 64px box. */}
               <span
-                className={`font-mono text-[72px] font-extrabold leading-[0.8] tracking-tight ${ratingText.className}`}
+                className={`font-bignum text-[72px] font-extrabold leading-[0.8] tracking-tight ${ratingText.className}`}
                 style={ratingText.style}
               >
                 {player.rating}
@@ -196,7 +198,7 @@ export default function PlayerCard({
       {hasTop && (
         <div className="flex flex-wrap items-center justify-between gap-1.5">
           {assignedPosition ? (
-            <span className={`${chip} border-neutral-500/40 text-white`}>{assignedPosition}</span>
+            <span className={`${chip} border-neutral-500/40 font-badge text-white`}>{assignedPosition}</span>
           ) : (
             <span />
           )}
@@ -235,7 +237,7 @@ export default function PlayerCard({
         />
 
         <div className="min-w-0 max-w-full">
-          <h3 className="text-xl font-bold text-white">{player.name}</h3>
+          <h3 className="font-player text-xl font-bold text-white">{player.name}</h3>
           <p className="text-sm text-neutral-400">{playerLine(player)}</p>
         </div>
 
@@ -246,7 +248,7 @@ export default function PlayerCard({
         <div className="flex items-center justify-between gap-1.5">
           {yourBid !== undefined ? (
             <span
-              className={`${chip} border-emerald-400/40 text-emerald-400`}
+              className={`${chip} border-emerald-400/40 font-money text-emerald-400`}
               title={autoAssigned ? "Assigned automatically — no bids" : "Your bid"}
             >
               {autoAssigned ? "–" : youPassed ? "Pass" : `$${yourBid}`}
@@ -256,7 +258,7 @@ export default function PlayerCard({
           )}
           {opponentBid !== undefined && (
             <span
-              className={`${chip} border-sky-400/40 text-sky-400`}
+              className={`${chip} border-sky-400/40 font-money text-sky-400`}
               title={autoAssigned ? "Assigned automatically — no bids" : "Opponent's bid"}
             >
               {autoAssigned ? "–" : opponentPassed ? "Pass" : `$${opponentBid}`}

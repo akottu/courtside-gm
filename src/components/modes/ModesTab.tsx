@@ -79,7 +79,7 @@ export default function ModesTab() {
                       {unlocked && (
                         <Link
                           href={href}
-                          className="inline-flex min-h-9 shrink-0 items-center rounded-full border border-neutral-700 px-3.5 text-xs font-semibold text-neutral-200 hover:border-neutral-500"
+                          className="font-button inline-flex min-h-9 shrink-0 items-center rounded-full border border-neutral-700 px-3.5 text-xs font-semibold text-neutral-200 hover:border-neutral-500"
                         >
                           Play
                         </Link>

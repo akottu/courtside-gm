@@ -30,7 +30,7 @@ export default function FranchiseSeriesDetail({ result, series }: { result: Mont
               <span className={`truncate text-right ${g.a > g.b ? "font-bold text-white" : "text-neutral-400"}`}>
                 {name(a)}
               </span>
-              <span className="whitespace-nowrap text-center font-mono">
+              <span className="whitespace-nowrap text-center font-num">
                 <span
                   className={`inline-block w-8 text-right ${g.a > g.b ? "font-bold text-white" : "text-neutral-500"}`}
                 >

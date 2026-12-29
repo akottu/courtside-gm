@@ -10,37 +10,48 @@
 body {
   color: var(--foreground);
   background: var(--background);
-  /* Dosis (layout.tsx), a touch heavier than regular so its thin strokes hold up on the dark background. */
-  font-family:
-    var(--font-dosis),
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    Roboto,
-    Helvetica,
-    Arial,
-    sans-serif;
-  font-weight: 500;
+  /* Body text (font-sans, tailwind.config.ts). */
+  font-family: theme("fontFamily.sans");
+  font-weight: 400;
+  /* Most of the site's fonts come in one weight: show that weight, never a smeared fake bold. */
+  font-synthesis-weight: none;
 }
 
-/* The site's type by role (layout.tsx):
-   - Barlow Condensed (the display face): headings, big titles by name (font-display), and every all-caps label
-     (DAILY DRAFT, RUN OVER, a GM's title, a YOU badge), so all labels match.
-   - Dosis: everything else, buttons, tabs and inputs included.
-   - Oxanium (font-mono): numbers. */
+/* The site's type: one style per kind of text, a font-<style> class each (tailwind.config.ts lists them).
+   The defaults below give common elements their style; a class always wins over them. */
 @layer base {
-  h1,
+  h1 {
+    font-family: theme("fontFamily.title");
+  }
   h2,
   h3 {
-    font-family: theme("fontFamily.display");
+    font-family: theme("fontFamily.cardtitle");
+  }
+  th {
+    font-family: theme("fontFamily.tablehead");
+  }
+  button,
+  [role="tab"] {
+    font-family: theme("fontFamily.button");
+  }
+  /* Small print, unless it has a style of its own. */
+  :where(.text-xs, .text-2xs, .text-3xs, .text-4xs) {
+    font-family: theme("fontFamily.small");
+  }
+  /* An all-caps line is a section label, unless it has a style of its own. */
+  :where(.uppercase) {
+    font-family: theme("fontFamily.label");
+  }
+  /* So is an all-caps heading (the eyebrow over a card). */
+  :where(h2, h3).uppercase {
+    font-family: theme("fontFamily.label");
   }
 }
 @layer utilities {
-  .uppercase:not(.font-mono, .font-mono *) {
-    font-family: theme("fontFamily.display");
-  }
   /* Numbers line up in columns and don't jump as they count. */
-  .font-mono {
+  .font-money,
+  .font-num,
+  .font-bignum {
     font-variant-numeric: tabular-nums;
   }
   .text-balance {

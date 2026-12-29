@@ -23,20 +23,20 @@ export default function RatingLine({
   const tone = change > 0 ? "text-emerald-400" : change < 0 ? "text-red-400" : "text-neutral-400";
   const diff = `(${change > 0 ? "+" : change < 0 ? "−" : "±"}${Math.abs(change)})`;
   return (
-    <p className="mx-auto mt-2 grid w-fit grid-cols-[auto_4ch_1.25rem_4ch_6ch] items-baseline gap-x-2 text-sm font-mono">
+    <p className="mx-auto mt-2 grid w-fit grid-cols-[auto_4ch_1.25rem_4ch_6ch] items-baseline gap-x-2 text-sm font-num">
       <span className="pr-1 text-right font-semibold text-neutral-400">{label}</span>
       {before === null ? (
         <span className="col-span-3" />
       ) : (
         <>
-          <span className="text-right font-mono text-neutral-500">{before}</span>
+          <span className="text-right font-num text-neutral-500">{before}</span>
           <span aria-hidden className="text-center text-neutral-600">
             <Icon name="arrow_forward" />
           </span>
-          <span className="text-right font-mono font-bold text-white">{shown}</span>
+          <span className="text-right font-num font-bold text-white">{shown}</span>
         </>
       )}
-      <span className={`text-left font-mono font-bold ${tone}`}>{diff}</span>
+      <span className={`text-left font-num font-bold ${tone}`}>{diff}</span>
     </p>
   );
 }

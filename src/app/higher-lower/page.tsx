@@ -33,7 +33,7 @@ function HigherLowerInner() {
         <GameInfoButtons mode="higher-lower" className="-mb-3" />
         <div className="flex flex-col gap-1">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-violet-300">Puzzle</p>
-          <h1 className="text-2xl font-display font-extrabold text-white">Higher or Lower</h1>
+          <h1 className="text-2xl font-title font-extrabold text-white">Higher or Lower</h1>
           <p className="text-sm text-neutral-400">
             Is the next player rated higher or lower? One wrong guess ends the run, and the ratings get closer the
             longer you go. Arrow keys work too.

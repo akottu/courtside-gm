@@ -44,7 +44,7 @@ export default function BeatTheNumber() {
           </p>
           {!g.reopened && <PuzzleClock seconds={seconds} done={!!result} />}
         </div>
-        <h1 className="text-2xl font-display font-extrabold text-white">
+        <h1 className="text-2xl font-title font-extrabold text-white">
           Power Golf · <PoolLabel id={puzzle.pool} />
         </h1>
         <p className="text-sm text-neutral-400">
@@ -63,7 +63,7 @@ export default function BeatTheNumber() {
             result.won ? "border-violet-400/40 bg-violet-400/5" : "border-neutral-700 bg-neutral-900/60"
           }`}
         >
-          <p className="text-3xl font-display font-black text-white">
+          <p className="text-3xl font-title font-black text-white">
             {result.won
               ? `$${result.cost} · ${toParText(result.toPar ?? 0)}`
               : `Lost ${result.series.cpuWins}-${result.series.userWins}`}

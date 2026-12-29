@@ -20,7 +20,7 @@ export default function UnrankedRow({
     <>
       {below && <li className="text-center text-xs text-neutral-700">&middot; &middot; &middot;</li>}
       <li className="flex h-[54px] items-center gap-3 rounded-xl border border-brand-500/40 bg-brand-500/5 px-3">
-        <span className="w-5 shrink-0 text-center font-mono text-xs font-bold text-neutral-500">–</span>
+        <span className="w-5 shrink-0 text-center font-num text-xs font-bold text-neutral-500">–</span>
         <Avatar name={name} url={avatar} size={26} />
         <span className="flex min-w-0 flex-1 flex-col">
           <span className="flex min-w-0 items-center gap-1.5">

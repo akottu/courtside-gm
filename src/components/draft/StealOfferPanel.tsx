@@ -40,11 +40,11 @@ export default function StealOfferPanel({
         {free ? (
           <>
             {" "}
-            for <span className="font-mono font-bold text-white">${paid}</span>. Steal him?
+            for <span className="font-money font-bold text-white">${paid}</span>. Steal him?
           </>
         ) : (
           <>
-            . Steal him for <span className="font-mono font-bold text-white">${offer.price}</span>?
+            . Steal him for <span className="font-money font-bold text-white">${offer.price}</span>?
           </>
         )}
       </p>

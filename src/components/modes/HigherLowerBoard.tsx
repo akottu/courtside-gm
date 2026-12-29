@@ -72,11 +72,11 @@ export default function HigherLowerBoard({ daily }: { daily: boolean }) {
     <div className="flex flex-col gap-5">
       <div className="flex items-center justify-between rounded-2xl border border-neutral-800 bg-surface px-4 py-3">
         <p className="text-sm text-neutral-300">
-          Streak <span className="text-2xl font-black font-mono text-white">{hl.streak}</span>
+          Streak <span className="text-2xl font-black font-bignum text-white">{hl.streak}</span>
         </p>
         <PuzzleClock seconds={seconds} done={over} />
         <p className="text-sm text-neutral-400">
-          Best <span className="font-bold font-mono text-white">{Math.max(hl.best, hl.board?.best ?? 0)}</span>
+          Best <span className="font-bold font-num text-white">{Math.max(hl.best, hl.board?.best ?? 0)}</span>
         </p>
       </div>
 
@@ -171,7 +171,7 @@ function Finished({
     <div className="flex flex-col gap-4">
       <div className="flex flex-col items-center gap-3 rounded-2xl border border-violet-400/40 bg-violet-400/5 px-5 py-5 text-center">
         <p className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">Run over</p>
-        <p className="text-4xl font-display font-black text-white">{streak} in a row</p>
+        <p className="text-4xl font-title font-black text-white">{streak} in a row</p>
         <p className="text-sm text-neutral-300">Your best: {best}</p>
         <p className="text-sm text-neutral-400">{note}</p>
         {rating}

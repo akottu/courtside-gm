@@ -40,7 +40,7 @@ function TeamRow({ side, plain }: { side: BracketSide; plain: boolean }) {
   }`;
   return (
     <div className={`flex items-center gap-1.5 px-3 py-1.5 ${side.won ? "bg-brand-500/10" : ""}`}>
-      <span className="w-5 shrink-0 text-center font-mono text-3xs font-bold text-neutral-600">{side.seed}</span>
+      <span className="w-5 shrink-0 text-center font-num text-3xs font-bold text-neutral-600">{side.seed}</span>
       {plain || !side.href ? (
         <span className={nameCls}>{side.name}</span>
       ) : (
@@ -50,13 +50,13 @@ function TeamRow({ side, plain }: { side: BracketSide; plain: boolean }) {
       )}
       {side.rating !== undefined && (
         <span
-          className={`shrink-0 font-mono text-3xs font-bold ${side.favorite ? "text-emerald-400" : "text-red-400/60"}`}
+          className={`shrink-0 font-num text-3xs font-bold ${side.favorite ? "text-emerald-400" : "text-red-400/60"}`}
         >
           {side.rating.toFixed(1)}
         </span>
       )}
       {side.wins !== null && (
-        <span className={`shrink-0 font-mono text-sm font-bold ${side.won ? "text-brand-400" : "text-neutral-600"}`}>
+        <span className={`shrink-0 font-num text-sm font-bold ${side.won ? "text-brand-400" : "text-neutral-600"}`}>
           {side.wins}
         </span>
       )}

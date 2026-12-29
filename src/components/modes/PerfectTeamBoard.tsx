@@ -76,20 +76,20 @@ export default function PerfectTeamBoard({
     <div className="flex flex-col gap-5">
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-neutral-800 bg-surface px-4 py-3">
         <p className="text-sm text-neutral-300">
-          <span className="font-bold text-white">
+          <span className="font-money font-bold text-white">
             ${left} of ${PERFECT_BUDGET} left
           </span>{" "}
           · {picks.length} of {PERFECT_ROSTER} picked
         </p>
         <p className="text-sm text-neutral-300">
           Power{" "}
-          <span className="text-lg font-black font-mono text-white">{score === null ? "—" : score.toFixed(1)}</span>
+          <span className="text-lg font-black font-num text-white">{score === null ? "—" : score.toFixed(1)}</span>
         </p>
       </div>
 
       {locked && best && percent !== null && score !== null && (
         <div className="flex flex-col gap-2 rounded-2xl border border-violet-400/40 bg-violet-400/5 px-5 py-4 text-center">
-          <p className="text-3xl font-display font-black text-white">
+          <p className="text-3xl font-title font-black text-white">
             {perfect ? "Perfect team!" : `${(best.score - score).toFixed(1)} short of perfect`}
           </p>
           <p className="text-sm text-neutral-300">
@@ -144,7 +144,7 @@ export default function PerfectTeamBoard({
                 } disabled:cursor-not-allowed ${blocked ? "opacity-40" : ""}`}
               >
                 <span
-                  className={`w-9 text-center font-mono text-xl font-black ${rating.className}`}
+                  className={`w-9 text-center font-num text-xl font-black ${rating.className}`}
                   style={rating.style}
                 >
                   {player.rating}
@@ -156,7 +156,7 @@ export default function PerfectTeamBoard({
                   </span>
                   <span className="truncate text-xs text-neutral-400">{playerLine(player)}</span>
                 </span>
-                <span className="text-lg font-black font-mono text-brand-300">${price}</span>
+                <span className="text-lg font-black font-money text-brand-300">${price}</span>
               </button>
             </li>
           );

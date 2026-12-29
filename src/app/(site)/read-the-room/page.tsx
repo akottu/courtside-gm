@@ -29,7 +29,7 @@ export default function ReadTheRoomPage() {
         <p className="text-3xs font-bold uppercase tracking-widest" style={{ color: GROUP_MODE_COLOR }}>
           Group game · {ROOM_MIN}–{GROUP_MAX} GMs
         </p>
-        <h1 className="flex items-center gap-2 text-3xl font-display font-extrabold text-white">
+        <h1 className="flex items-center gap-2 text-3xl font-title font-extrabold text-white">
           <Icon name="my_location" style={{ color: GROUP_MODE_COLOR }} /> Read the Room
         </h1>
         <p className="text-[15px] leading-relaxed text-neutral-300">
@@ -68,7 +68,7 @@ export default function ReadTheRoomPage() {
                 }`}
                 style={middle ? { borderColor: GROUP_MODE_COLOR } : undefined}
               >
-                <span className="font-mono text-lg font-extrabold text-white">${bid}</span>
+                <span className="font-money text-lg font-extrabold text-white">${bid}</span>
                 <span className="text-2xs text-neutral-400">{who}</span>
                 {middle && (
                   <span
@@ -100,7 +100,7 @@ export default function ReadTheRoomPage() {
         </p>
         <Link
           href={`${FRIEND_HREF}&mode=read-the-room`}
-          className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-[14px] border border-neutral-700 px-5 text-[15px] font-extrabold text-neutral-100 transition hover:bg-white/5"
+          className="font-button inline-flex min-h-12 shrink-0 items-center justify-center rounded-[14px] border border-neutral-700 px-5 text-[15px] font-extrabold text-neutral-100 transition hover:bg-white/5"
         >
           Set up with friends
         </Link>

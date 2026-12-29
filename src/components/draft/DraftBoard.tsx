@@ -474,12 +474,14 @@ export function RevealPanel({
       <div className="flex items-center gap-6">
         <div>
           <p className="text-xs text-neutral-500">You</p>
-          <p className="font-mono text-2xl font-bold text-white">{reveal.userPassed ? "Pass" : `$${reveal.userBid}`}</p>
+          <p className="font-money text-2xl font-bold text-white">
+            {reveal.userPassed ? "Pass" : `$${reveal.userBid}`}
+          </p>
         </div>
         <span className="text-neutral-600">vs</span>
         <div>
           <p className="max-w-[6rem] truncate text-xs text-neutral-500">{opponent}</p>
-          <p className="font-mono text-2xl font-bold text-white">{reveal.cpuPassed ? "Pass" : `$${reveal.cpuBid}`}</p>
+          <p className="font-money text-2xl font-bold text-white">{reveal.cpuPassed ? "Pass" : `$${reveal.cpuBid}`}</p>
         </div>
       </div>
 

@@ -101,7 +101,7 @@ export default function TagTeamResults({
           <p className="text-xs font-bold uppercase tracking-widest text-neutral-400">
             <Icon name="group" /> Tag Team · {gms(mine)}
           </p>
-          <p className={`mt-1 text-xl font-display font-extrabold ${won ? "text-brand-400" : "text-red-400"}`}>
+          <p className={`mt-1 text-xl font-title font-extrabold ${won ? "text-brand-400" : "text-red-400"}`}>
             {won ? "Your team won the series!" : "Your team lost the series"}
           </p>
           {me >= 0 && (

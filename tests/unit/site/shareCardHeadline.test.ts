@@ -6,9 +6,8 @@ import { headlineSize } from "@/domain/site/shareCards";
 // ── Happy ────────────────────────────────────────────────────────────
 
 test("short lines get the full size, lower when a big score sits under them", () => {
-  assert.equal(headlineSize(["Draft NBA legends.", "Win the series."], false), 72);
-  assert.equal(headlineSize(["akottu", "won"], false), 84);
-  assert.equal(headlineSize(["akottu", "won"], true), 72);
+  assert.equal(headlineSize(["akottu", "won"], false), 72);
+  assert.equal(headlineSize(["akottu", "won"], true), 60);
 });
 
 test("the longest line sets the size, and longer lines get smaller", () => {
@@ -19,8 +18,8 @@ test("the longest line sets the size, and longer lines get smaller", () => {
 
 // ── Sad ──────────────────────────────────────────────────────────────
 
-test("a very long line bottoms out at 46 instead of shrinking to nothing", () => {
-  assert.equal(headlineSize(["x".repeat(200)], false), 46);
+test("a very long line bottoms out at 32 instead of shrinking to nothing", () => {
+  assert.equal(headlineSize(["x".repeat(200)], false), 32);
 });
 
 // ── Invalid input ────────────────────────────────────────────────────
@@ -28,6 +27,6 @@ test("a very long line bottoms out at 46 instead of shrinking to nothing", () =>
 test("empty lines still give a size within the range", () => {
   for (const lines of [[], [""], ["", ""]]) {
     const s = headlineSize(lines, false);
-    assert.ok(s >= 46 && s <= 84, `${JSON.stringify(lines)}: ${s}`);
+    assert.ok(s >= 32 && s <= 72, `${JSON.stringify(lines)}: ${s}`);
   }
 });

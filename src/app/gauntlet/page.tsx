@@ -230,10 +230,10 @@ function GauntletHub({ run, onPlay, onNewRun }: { run: SavedRun; onPlay: () => v
             <p className="inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.14em] text-rose-300">
               <Icon name="local_fire_department" className="text-rose-400" /> Gauntlet{streak > 0 ? " · your run" : ""}
             </p>
-            <h1 className="mt-2 text-[34px] font-display font-extrabold tracking-tight text-white sm:text-[40px]">
+            <h1 className="mt-2 text-[34px] font-title font-extrabold tracking-tight text-white sm:text-[40px]">
               {streak > 0 ? (
                 <>
-                  <span className="font-mono text-rose-300">{streak}</span> {streak === 1 ? "win" : "wins"} in a row
+                  <span className="font-num text-rose-300">{streak}</span> {streak === 1 ? "win" : "wins"} in a row
                 </>
               ) : (
                 "How far can you go?"
@@ -249,7 +249,7 @@ function GauntletHub({ run, onPlay, onNewRun }: { run: SavedRun; onPlay: () => v
           <div className="flex min-w-0 flex-[1_1_260px] flex-col gap-2">
             <button
               onClick={onPlay}
-              className="inline-flex min-h-[60px] items-center justify-center gap-2.5 rounded-2xl bg-rose-400 text-xl font-display font-extrabold text-neutral-950 transition hover:bg-rose-300 active:scale-[0.98]"
+              className="inline-flex min-h-[60px] items-center justify-center gap-2.5 rounded-2xl bg-rose-400 text-xl font-button font-extrabold text-neutral-950 transition hover:bg-rose-300 active:scale-[0.98]"
             >
               <Icon name="play_arrow" className="text-2xl" /> {streak > 0 ? `Play round ${run.round}` : "Start a run"}
             </button>
@@ -304,11 +304,11 @@ function RunLog({ results }: { results: RoundResult[] }) {
     <ul className="mt-2 list-none p-0">
       {results.map((r) => (
         <li key={r.round} className="flex items-center gap-3 border-b border-[#1c1c1c] py-2.5 text-sm last:border-0">
-          <span className="w-8 font-mono text-neutral-400">R{r.round}</span>
+          <span className="w-8 font-num text-neutral-400">R{r.round}</span>
           <PoolLabel id={r.poolId} className="min-w-0 flex-1" />
           <span className="w-[84px] text-neutral-400">{r.tierName}</span>
           <span
-            className={`w-10 text-right font-mono font-bold ${r.series.winner === "user" ? "text-green-300" : "text-red-300"}`}
+            className={`w-10 text-right font-num font-bold ${r.series.winner === "user" ? "text-green-300" : "text-red-300"}`}
           >
             {r.series.userWins}-{r.series.cpuWins}
           </span>

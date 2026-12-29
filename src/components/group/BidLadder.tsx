@@ -53,7 +53,7 @@ export default function BidLadder({
                   />
                 </span>
                 <span
-                  className={`text-right font-mono text-sm ${won ? "font-bold text-brand-200" : "text-neutral-300"}`}
+                  className={`text-right font-money text-sm ${won ? "font-bold text-brand-200" : "text-neutral-300"}`}
                 >
                   ${b.amount}
                 </span>

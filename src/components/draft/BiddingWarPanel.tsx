@@ -49,7 +49,7 @@ export default function BiddingWarPanel({
       <p className="text-2xs font-bold uppercase tracking-[0.16em] text-amber-300">
         <Icon name="gavel" /> Bidding war
       </p>
-      <p className="font-mono text-4xl font-extrabold text-white" aria-live="polite">
+      <p className="font-money text-4xl font-extrabold text-white" aria-live="polite">
         ${war.price}
       </p>
       <p className="text-sm text-neutral-300">

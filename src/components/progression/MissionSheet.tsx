@@ -82,8 +82,8 @@ export default function MissionSheet({
             <span className="font-semibold text-emerald-400">Done</span>
           ) : (
             <>
-              Progress <span className="font-mono text-neutral-200">{missionProgressLabel(m)}</span> · worth{" "}
-              <span className="font-mono font-bold text-brand-400">+{each}</span>
+              Progress <span className="font-num text-neutral-200">{missionProgressLabel(m)}</span> · worth{" "}
+              <span className="font-num font-bold text-brand-400">+{each}</span>
             </>
           )}
         </p>

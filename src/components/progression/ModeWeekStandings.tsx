@@ -64,7 +64,7 @@ function Row({ row, rank, isMe }: { row: ModeWeekRow; rank: number; isMe: boolea
       }`}
     >
       <RowHeader style={row.avatar_url} />
-      <span className="relative w-5 shrink-0 text-center font-mono text-xs font-bold text-neutral-500">{rank}</span>
+      <span className="relative w-5 shrink-0 text-center font-num text-xs font-bold text-neutral-500">{rank}</span>
       <Avatar name={row.display_name} url={row.avatar_url} size={26} className="relative" />
       <Link
         href={`/profile/${row.user_id}`}
@@ -76,16 +76,16 @@ function Row({ row, rank, isMe }: { row: ModeWeekRow; rank: number; isMe: boolea
         </span>
         {row.gm_title && <GmTitle title={row.gm_title} />}
       </Link>
-      <span className="hidden w-14 shrink-0 text-center font-mono text-xs text-neutral-400 sm:inline">{row.days}</span>
+      <span className="hidden w-14 shrink-0 text-center font-num text-xs text-neutral-400 sm:inline">{row.days}</span>
       <span
-        className={`w-14 shrink-0 text-right font-mono text-xs font-bold ${
+        className={`w-14 shrink-0 text-right font-num text-xs font-bold ${
           row.user_won ? "text-emerald-400" : "text-red-400"
         }`}
       >
         {weekResult(row)}
       </span>
       <span className="flex w-14 shrink-0 flex-col items-end leading-tight" title="Final power">
-        <span className="font-mono text-sm font-bold text-brand-400">{row.team_rating.toFixed(1)}</span>
+        <span className="font-num text-sm font-bold text-brand-400">{row.team_rating.toFixed(1)}</span>
         {rank <= MODE_WEEK_PRIZES.length && <Coins amount={MODE_WEEK_PRIZES[rank - 1]} className="text-3xs" />}
       </span>
     </li>

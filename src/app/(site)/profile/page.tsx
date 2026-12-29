@@ -35,7 +35,7 @@ function StatTile({ label, value, sub }: { label: string; value: string; sub?: s
   return (
     <div className="rounded-[18px] border border-neutral-800 bg-surface px-4 py-3.5">
       <p className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">{label}</p>
-      <p className="mt-1.5 font-mono text-[26px] font-bold text-white">{value}</p>
+      <p className="mt-1.5 font-bignum text-[26px] font-bold text-white">{value}</p>
       {sub && <p className="truncate text-[13px] text-neutral-400">{sub}</p>}
     </div>
   );
@@ -108,7 +108,7 @@ export default function ProfilePage() {
         <p className="py-20 text-center text-sm text-neutral-500">Loading your profile&hellip;</p>
       ) : !user ? (
         <div className="flex flex-col items-center gap-4 py-20 text-center">
-          <h1 className="text-2xl font-display font-extrabold text-white">Sign in to see your profile</h1>
+          <h1 className="text-2xl font-title font-extrabold text-white">Sign in to see your profile</h1>
           <p className="max-w-sm text-sm text-neutral-400">
             Your record, best rosters and full game history are saved to your account once you sign in.
           </p>
@@ -129,12 +129,12 @@ export default function ProfilePage() {
           >
             <Avatar name={displayName} url={avatarUrl} size={76} className="shrink-0" />
             <div className="min-w-0 flex-1">
-              <h1 className="text-[30px] font-display font-extrabold tracking-tight text-white sm:text-[34px]">
+              <h1 className="text-[30px] font-title font-extrabold tracking-tight text-white sm:text-[34px]">
                 <GmLabel name={displayName ?? "GM"} style={avatarUrl} />
               </h1>
               {gmTitle && (
                 <div>
-                  <p className="text-base font-bold text-brand-200">&ldquo;{gmTitle}&rdquo;</p>
+                  <p className="font-nickname text-lg text-brand-200">&ldquo;{gmTitle}&rdquo;</p>
                   {gmTitleReason &&
                     gmTitleReason.length < 80 &&
                     !/keeping to|distinctive|1-3 words|actually,/i.test(gmTitleReason) && (
@@ -187,7 +187,7 @@ export default function ProfilePage() {
             {/* Your look, pools and modes all live in the Shop. */}
             <Link
               href={shopHref("style")}
-              className="flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-neutral-800 px-4 text-sm font-semibold text-neutral-300 transition hover:border-neutral-600"
+              className="font-button flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-neutral-800 px-4 text-sm font-semibold text-neutral-300 transition hover:border-neutral-600"
             >
               <Icon name="storefront" /> Shop
             </Link>
@@ -224,7 +224,7 @@ export default function ProfilePage() {
                   </p>
                   <Link
                     href="/"
-                    className="rounded-xl bg-brand-500 px-5 py-2.5 font-bold text-black transition hover:bg-brand-400"
+                    className="font-button rounded-xl bg-brand-500 px-5 py-2.5 font-bold text-black transition hover:bg-brand-400"
                   >
                     Draft a squad
                   </Link>
@@ -309,10 +309,10 @@ export default function ProfilePage() {
                           <span className="flex min-w-0 flex-1">
                             <PoolLabel id={rec.category} name={rec.name} className="text-sm font-semibold text-white" />
                           </span>
-                          <span className="w-12 shrink-0 text-right font-mono text-sm text-neutral-300">
+                          <span className="w-12 shrink-0 text-right font-num text-sm text-neutral-300">
                             {rec.wins}&ndash;{rec.losses}
                           </span>
-                          <span className="w-14 shrink-0 text-right font-mono text-sm text-neutral-400">
+                          <span className="w-14 shrink-0 text-right font-num text-sm text-neutral-400">
                             {rec.winPct}%
                           </span>
                         </li>
@@ -340,7 +340,7 @@ export default function ProfilePage() {
                             className="flex min-h-11 items-center justify-between border-b border-neutral-900 last:border-0"
                           >
                             <span className="text-sm font-semibold text-white">vs {rec.name}</span>
-                            <span className="font-mono text-sm text-neutral-300">
+                            <span className="font-num text-sm text-neutral-300">
                               {rec.wins}-{rec.losses}
                             </span>
                           </li>

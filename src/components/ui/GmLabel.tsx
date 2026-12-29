@@ -24,7 +24,9 @@ export default function GmLabel({
     <span className={`min-w-0 ${title ? "flex flex-col leading-tight" : ""} ${className}`}>
       <NameText text={name} color={s.color} tier={s.colorTier} className="truncate" />
       {title && (
-        <span className="truncate text-3xs font-semibold uppercase tracking-wide text-neutral-500">{title}</span>
+        <span className="truncate font-nickname text-3xs font-semibold uppercase tracking-wide text-neutral-500">
+          {title}
+        </span>
       )}
     </span>
   );

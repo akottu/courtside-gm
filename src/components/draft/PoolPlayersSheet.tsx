@@ -135,9 +135,9 @@ export default function PoolPlayersSheet({
                 key={`${p.id}-${p.name}-${p.season ?? ""}`}
                 className="flex items-center gap-3 border-b border-neutral-900 px-2 py-2 last:border-0"
               >
-                <span className="w-5 shrink-0 text-right font-mono text-3xs text-neutral-600">{i + 1}</span>
+                <span className="w-5 shrink-0 text-right font-num text-3xs text-neutral-600">{i + 1}</span>
                 <div className={`min-w-0 flex-1 ${gone && !(took && took.mine) ? "opacity-50" : ""}`}>
-                  <p className="truncate text-sm font-semibold text-neutral-100">{p.name}</p>
+                  <p className="font-player truncate text-sm font-semibold text-neutral-100">{p.name}</p>
                   <p className="truncate text-2xs text-neutral-500">{playerLine(p)}</p>
                 </div>
                 {took && (
@@ -149,7 +149,7 @@ export default function PoolPlayersSheet({
                     {took.by} · ${took.paid}
                   </span>
                 )}
-                <TierRating rating={p.rating} className="shrink-0 font-mono text-base font-bold" />
+                <TierRating rating={p.rating} className="shrink-0 font-num text-base font-bold" />
               </li>
             );
           })}

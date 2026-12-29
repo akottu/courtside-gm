@@ -99,14 +99,14 @@ export default function YourMoveCard({ moves }: { moves: Move[] }) {
         {moves.length > 1 && (
           <Link
             href={ONLINE_HREF}
-            className="inline-flex min-h-12 items-center rounded-[14px] border border-neutral-700 px-4 text-sm font-semibold text-neutral-200 hover:border-neutral-500"
+            className="font-button inline-flex min-h-12 items-center rounded-[14px] border border-neutral-700 px-4 text-sm font-semibold text-neutral-200 hover:border-neutral-500"
           >
             All {moves.length}
           </Link>
         )}
         <Link
           href={top.href}
-          className="inline-flex min-h-12 items-center rounded-[14px] bg-red-500 px-5 text-[15px] font-extrabold text-white transition hover:bg-red-400"
+          className="font-button inline-flex min-h-12 items-center rounded-[14px] bg-red-500 px-5 text-[15px] font-extrabold text-white transition hover:bg-red-400"
         >
           Continue
         </Link>

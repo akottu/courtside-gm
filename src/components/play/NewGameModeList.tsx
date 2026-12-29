@@ -34,7 +34,7 @@ export default function NewGameModeList({
         return (
           <div key={group.kind} role="radiogroup" aria-label={group.name}>
             <p className="mb-2 flex flex-wrap items-baseline gap-x-2">
-              <span className="text-sm font-extrabold text-white">{group.name}</span>
+              <span className="font-mode text-sm text-white">{group.name}</span>
               <span className="text-xs text-neutral-500">{group.sub[opponent]}</span>
             </p>
             {/* Two columns at every width (Standard spans the top, bigger); a tile is the mode's
@@ -105,7 +105,7 @@ function ModeTile({
         />
         <span className="flex min-w-0 flex-1 flex-col gap-0.5">
           <span
-            className={`flex min-w-0 items-center gap-1 font-extrabold leading-tight text-white ${
+            className={`flex min-w-0 items-center gap-1 font-mode leading-tight text-white ${
               wide ? "text-lg" : "text-[13px]"
             }`}
           >

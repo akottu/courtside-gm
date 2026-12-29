@@ -144,7 +144,7 @@ export default function BarChart({
                 <svg width="8" height="8" aria-hidden>
                   <rect width="8" height="8" rx="2" className={s.fill} />
                 </svg>
-                {s.name} <span className="font-mono text-white">{s.values[shown] ?? 0}</span>
+                {s.name} <span className="font-num text-white">{s.values[shown] ?? 0}</span>
               </p>
             ))}
           </div>

@@ -72,7 +72,7 @@ export default function ModeOfTheWeekCard({ expanded, onToggle }: { expanded: bo
           {past && <span className="text-pink-300/60"> &middot; last week</span>}
         </h2>
         <div className="mt-1.5 flex items-center justify-between gap-3">
-          <p className="min-w-0 flex items-center gap-2 text-[22px] font-display font-extrabold text-white">
+          <p className="min-w-0 flex items-center gap-2 text-[22px] font-cardtitle font-extrabold text-white">
             {mode && <EmojiIcon emoji={mode.emoji} style={{ color: mode.color }} />}
             {mode?.name ?? shown.mode}
           </p>
@@ -83,8 +83,7 @@ export default function ModeOfTheWeekCard({ expanded, onToggle }: { expanded: bo
               </>
             ) : (
               <>
-                <Icon name="schedule" />{" "}
-                <span className="font-mono">{mounted ? timeLeft(week.endsAt, now) : null}</span>
+                <Icon name="schedule" /> <span className="font-num">{mounted ? timeLeft(week.endsAt, now) : null}</span>
               </>
             )}
           </span>

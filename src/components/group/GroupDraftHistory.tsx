@@ -71,12 +71,14 @@ export default function GroupDraftHistory({ state, me }: { state: GroupState; me
                   <span className="flex h-6 w-6 items-center justify-center justify-self-center rounded-full bg-neutral-700/60 text-2xs font-bold text-neutral-300">
                     {h.round}
                   </span>
-                  <TierRating rating={h.player.rating} className="text-center font-mono text-sm font-bold" />
+                  <TierRating rating={h.player.rating} className="text-center font-num text-sm font-bold" />
                   <span className="min-w-0 leading-tight">
-                    <span className="block truncate text-sm font-medium text-neutral-100">{h.player.name}</span>
+                    <span className="font-player block truncate text-sm font-medium text-neutral-100">
+                      {h.player.name}
+                    </span>
                     <span className="block truncate text-2xs text-neutral-500">{playerLine(h.player)}</span>
                   </span>
-                  <span className="text-center font-mono text-xs text-neutral-300">
+                  <span className="text-center font-num text-xs text-neutral-300">
                     {h.how === "free" || !mine ? "–" : mine.passed ? "pass" : `$${mine.amount}`}
                   </span>
                   <span
@@ -118,12 +120,12 @@ function TeamBids({ state, me, h }: { state: GroupState; me: number; h: GroupHis
             <span
               className={`w-24 shrink-0 font-bold ${team === myTeam && me >= 0 ? "text-brand-400" : "text-neutral-300"}`}
             >
-              {label} <span className="font-mono">${total}</span>
+              {label} <span className="font-money">${total}</span>
             </span>
             {bids.map(({ seat, b }) => (
               <span key={seat} className="whitespace-nowrap">
                 {seatName(seat)}{" "}
-                <span className="font-mono text-neutral-200">{!b ? "–" : b.passed ? "pass" : `$${b.amount}`}</span>
+                <span className="font-money text-neutral-200">{!b ? "–" : b.passed ? "pass" : `$${b.amount}`}</span>
               </span>
             ))}
           </p>

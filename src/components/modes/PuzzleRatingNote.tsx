@@ -36,8 +36,8 @@ export default function PuzzleRatingNote({ attempt, signedIn, onSignIn }: Props)
   return (
     <p className="text-sm text-neutral-300">
       <span className={`font-extrabold ${tone}`}>{RESULT[o.result]}</span> against a puzzle rated {o.puzzleRating}. Your
-      puzzle rating: <span className="font-black font-mono text-white">{o.rating}</span>{" "}
-      <span className={`font-bold font-mono ${o.change >= 0 ? "text-emerald-400" : "text-red-400"}`}>
+      puzzle rating: <span className="font-black font-num text-white">{o.rating}</span>{" "}
+      <span className={`font-bold font-num ${o.change >= 0 ? "text-emerald-400" : "text-red-400"}`}>
         ({o.change >= 0 ? "+" : ""}
         {o.change})
       </span>

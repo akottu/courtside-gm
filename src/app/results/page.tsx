@@ -181,8 +181,8 @@ export default function ResultsPage() {
                 <PoolLabel id={category} /> · vs CPU
               </p>
               <p className="text-[15px] text-neutral-200">
-                Power <strong className="font-mono">{userFinal.toFixed(1)}</strong> vs{" "}
-                <span className="font-mono">{cpuFinal.toFixed(1)}</span>
+                Power <strong className="font-num">{userFinal.toFixed(1)}</strong> vs{" "}
+                <span className="font-num">{cpuFinal.toFixed(1)}</span>
               </p>
             </>
           }
@@ -257,7 +257,7 @@ export default function ResultsPage() {
           {beatMyLineupId && (
             <Link
               href={`/challenge/${beatMyLineupId}`}
-              className="rounded-xl border border-brand-500/50 bg-brand-500/10 px-4 py-2.5 text-sm font-bold text-brand-300 transition hover:bg-brand-500/20"
+              className="font-button rounded-xl border border-brand-500/50 bg-brand-500/10 px-4 py-2.5 text-sm font-bold text-brand-300 transition hover:bg-brand-500/20"
             >
               See challenge results <Icon name="arrow_forward" />
             </Link>

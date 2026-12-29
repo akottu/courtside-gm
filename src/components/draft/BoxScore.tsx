@@ -10,7 +10,7 @@ export default function BoxScore({ box, userLabel, oppLabel }: { box: GameBox; u
     <div className="flex flex-col gap-3 px-3 pb-3 pt-1 sm:px-4">
       {box.user.quarters && box.cpu.quarters && (
         <div className="overflow-x-auto">
-          <table className="w-full font-mono text-2xs">
+          <table className="w-full font-num text-2xs">
             <thead>
               <tr className="text-neutral-600">
                 <th className="py-1 text-left font-semibold"> </th>
@@ -30,7 +30,7 @@ export default function BoxScore({ box, userLabel, oppLabel }: { box: GameBox; u
                 ] as const
               ).map(([label, team, color]) => (
                 <tr key={label} className="border-t border-neutral-800/70">
-                  <td className={`max-w-0 truncate py-1 pr-2 text-left font-sans font-semibold ${color}`}>{label}</td>
+                  <td className={`max-w-0 truncate py-1 pr-2 text-left font-team ${color}`}>{label}</td>
                   {team.quarters!.map((q, i) => (
                     <td key={i} className="py-1 text-right text-neutral-400">
                       {q}
@@ -59,7 +59,7 @@ function TeamTable({ label, team, accent }: { label: string; team: TeamBox; acce
       <table className="w-full table-fixed text-2xs">
         <thead>
           <tr className="text-neutral-600">
-            <th className={`truncate px-2 py-1.5 text-left text-3xs font-bold uppercase tracking-wider ${accent}`}>
+            <th className={`truncate px-2 py-1.5 text-left font-team text-3xs uppercase tracking-wider ${accent}`}>
               {label}
             </th>
             <th className="w-9 py-1.5 text-right font-semibold">PTS</th>
@@ -67,11 +67,11 @@ function TeamTable({ label, team, accent }: { label: string; team: TeamBox; acce
             <th className="w-10 py-1.5 pr-2 text-right font-semibold">AST</th>
           </tr>
         </thead>
-        <tbody className="font-mono">
+        <tbody className="font-num">
           {team.lines.map((l) => (
             <tr key={`${l.slot}-${l.name}`} className="border-t border-neutral-800/60">
-              <td className="truncate px-2 py-1 font-sans text-neutral-200">
-                <span className="mr-1.5 inline-block w-7 font-mono text-4xs text-neutral-600">{l.slot}</span>
+              <td className="truncate px-2 py-1 font-player text-neutral-200">
+                <span className="mr-1.5 inline-block w-7 font-num text-4xs text-neutral-600">{l.slot}</span>
                 {l.name}
               </td>
               <td className={`py-1 text-right ${l.pts === top ? "font-bold text-white" : "text-neutral-300"}`}>
@@ -82,7 +82,7 @@ function TeamTable({ label, team, accent }: { label: string; team: TeamBox; acce
             </tr>
           ))}
           <tr className="border-t border-neutral-700 font-bold">
-            <td className="px-2 py-1 font-sans text-3xs uppercase tracking-wider text-neutral-500">Totals</td>
+            <td className="px-2 py-1 font-tablehead text-3xs uppercase tracking-wider text-neutral-500">Totals</td>
             <td className="py-1 text-right text-white">{team.pts}</td>
             <td className="py-1 text-right text-neutral-300">{team.reb}</td>
             <td className="py-1 pr-2 text-right text-neutral-300">{team.ast}</td>

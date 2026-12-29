@@ -45,7 +45,7 @@ export default function TheCutPage() {
         <p className="text-3xs font-bold uppercase tracking-widest" style={{ color: CUT_COLOR }}>
           Last GM standing
         </p>
-        <h1 className="flex items-center gap-2 text-3xl font-display font-extrabold text-white">
+        <h1 className="flex items-center gap-2 text-3xl font-title font-extrabold text-white">
           <Icon name="content_cut" style={{ color: CUT_COLOR }} /> The Cut
         </h1>
         <p className="text-[15px] leading-relaxed text-neutral-300">

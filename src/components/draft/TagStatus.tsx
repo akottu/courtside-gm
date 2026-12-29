@@ -27,7 +27,7 @@ export default function TagStatus({ draft, opponent = "CPU" }: { draft: DraftSta
         <p className="font-bold text-amber-300">He&rsquo;s your tag: win him and you pay half your bid.</p>
       )}
       {sales.map((h) => (
-        <p key={h.round} className="font-mono text-2xs text-neutral-400">
+        <p key={h.round} className="font-num text-2xs text-neutral-400">
           {h.player.name} ({h.winner === "user" ? "you" : opponent}): bid ${h.tagged!.bid}, paid ${h.tagged!.price}
           {h.tagged!.price < h.tagged!.bid ? ", half for his tagger" : ""}
           {h.tagged!.price > h.tagged!.bid ? ", double: the other GM's tag" : ""}

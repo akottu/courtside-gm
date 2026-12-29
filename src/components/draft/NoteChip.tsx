@@ -6,7 +6,7 @@ export type PlayerNote = { text: string; tone: "star" | "costar" | "plain" | "di
 export default function NoteChip({ note }: { note: PlayerNote }) {
   return (
     <span
-      className={`shrink-0 rounded px-1 py-px font-mono text-4xs font-bold leading-none ${
+      className={`shrink-0 rounded px-1 py-px font-num text-4xs font-bold leading-none ${
         note.tone === "star"
           ? "bg-brand-400/20 text-brand-300"
           : note.tone === "costar"

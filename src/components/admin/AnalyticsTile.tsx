@@ -5,7 +5,7 @@ export default function AnalyticsTile({ label, value, sub }: { label: string; va
   return (
     <div className={`${card} px-3.5 py-3`}>
       <p className="text-2xs font-bold uppercase tracking-[0.12em] text-neutral-500">{label}</p>
-      <p className="font-mono text-2xl font-bold text-white">{value}</p>
+      <p className="font-bignum text-2xl font-bold text-white">{value}</p>
       <p className="text-2xs text-neutral-400">{sub}</p>
     </div>
   );

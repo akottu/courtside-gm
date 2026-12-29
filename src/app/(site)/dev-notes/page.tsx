@@ -33,7 +33,7 @@ export default function DevNotesPage() {
       <main className="mx-auto flex min-h-screen max-w-2xl flex-col gap-8 px-4 py-10">
         <header className="text-center">
           <p className="text-3xs font-bold uppercase tracking-widest text-brand-400">Dev Notes</p>
-          <h1 className="mt-1 text-3xl font-display font-extrabold text-white" style={{ textWrap: "balance" }}>
+          <h1 className="mt-1 text-3xl font-title font-extrabold text-white" style={{ textWrap: "balance" }}>
             What&apos;s new in Courtside GM
           </h1>
           <p className="mt-2 text-sm text-neutral-500">Every week&apos;s updates, in one place.</p>
@@ -42,7 +42,7 @@ export default function DevNotesPage() {
         {DEV_NOTES.map((note, i) => (
           <article key={note.id} className="rounded-2xl border border-neutral-800 bg-neutral-900/40 p-5 sm:p-6">
             <div className="flex items-center justify-between gap-3">
-              <p className="font-mono text-xs font-semibold text-neutral-500">{note.range}</p>
+              <p className="font-num text-xs font-semibold text-neutral-500">{note.range}</p>
               {i === 0 && (
                 <span className="rounded-full border border-brand-500/40 bg-brand-500/10 px-2.5 py-0.5 text-3xs font-bold uppercase tracking-wider text-brand-400">
                   Latest

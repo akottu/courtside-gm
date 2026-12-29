@@ -36,12 +36,12 @@ export default function BeatNumberBoard({
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-neutral-800 bg-surface px-4 py-3 text-sm text-neutral-300">
         <p>
-          Spent <span className="text-lg font-black font-mono text-white">${spent}</span> · par{" "}
-          <span className="font-bold text-violet-300">${puzzle.par}</span>
+          Spent <span className="text-lg font-black font-money text-white">${spent}</span> · par{" "}
+          <span className="font-money font-bold text-violet-300">${puzzle.par}</span>
         </p>
         <p>
-          Your power <span className="font-black font-mono text-white">{full ? mine.score.toFixed(1) : "—"}</span> vs{" "}
-          <span className="font-black font-mono text-white">{puzzle.targetScore.toFixed(1)}</span>
+          Your power <span className="font-black font-num text-white">{full ? mine.score.toFixed(1) : "—"}</span> vs{" "}
+          <span className="font-black font-num text-white">{puzzle.targetScore.toFixed(1)}</span>
           {/* Days before the score decided it (dice did) make no such promise. */}
           {full && scoreDecides(puzzle.id) && (
             <span className={`ml-2 text-xs font-bold ${ahead ? "text-emerald-300" : "text-neutral-400"}`}>
@@ -72,19 +72,19 @@ export default function BeatNumberBoard({
                 } disabled:cursor-not-allowed ${blocked ? "opacity-40" : ""}`}
               >
                 <span
-                  className={`w-9 text-center font-mono text-xl font-black ${rating.className}`}
+                  className={`w-9 text-center font-num text-xl font-black ${rating.className}`}
                   style={rating.style}
                 >
                   {player.rating}
                 </span>
                 <span className="flex min-w-0 flex-1 flex-col">
-                  <span className="flex items-center gap-1 truncate font-bold text-white">
+                  <span className="flex items-center gap-1 truncate font-player text-white">
                     {player.name}
                     {on && <Icon name="check" className="text-violet-300" />}
                   </span>
                   <span className="truncate text-xs text-neutral-400">{playerLine(player)}</span>
                 </span>
-                <span className="text-lg font-black font-mono text-brand-300">${price}</span>
+                <span className="text-lg font-black font-money text-brand-300">${price}</span>
               </button>
             </li>
           );

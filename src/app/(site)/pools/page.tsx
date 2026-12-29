@@ -16,7 +16,7 @@ export default function PoolsPage() {
   return (
     <main className="mx-auto flex w-full max-w-4xl flex-col gap-8 px-4 pb-16 pt-6">
       <header className="flex flex-col gap-2">
-        <h1 className="text-3xl font-display font-extrabold text-white">NBA player pools</h1>
+        <h1 className="text-3xl font-title font-extrabold text-white">NBA player pools</h1>
         <p className="max-w-2xl text-[15px] leading-relaxed text-neutral-300">
           Every draft is dealt from one pool. {pools.length} pools, from today&apos;s stars to 1960s legends, every
           franchise&apos;s greats, award winners and rivalries. Some are free from the start; the rest unlock as you
@@ -38,7 +38,7 @@ export default function PoolsPage() {
                     className="flex h-full flex-col gap-1 rounded-xl border border-neutral-800 bg-surface p-3.5 transition hover:border-neutral-600"
                   >
                     <span className="flex items-baseline justify-between gap-2">
-                      <span className="font-bold text-white">{p.name}</span>
+                      <span className="font-mode text-white">{p.name}</span>
                       <span className="shrink-0 text-2xs font-semibold text-neutral-500">
                         {p.playerCount} players{p.unlock.free ? " · free" : ""}
                       </span>

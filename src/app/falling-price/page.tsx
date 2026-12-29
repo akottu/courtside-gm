@@ -257,7 +257,7 @@ function FallingClock({
     <div className="flex w-full flex-col gap-3 rounded-2xl border border-neutral-800 bg-neutral-900 p-4">
       <div className="flex items-baseline justify-between">
         <span className="text-sm text-neutral-400">{count > 0 ? "Opens at" : "Price now"}</span>
-        <span className="font-mono text-5xl font-extrabold text-brand-400" aria-live="polite">
+        <span className="font-money text-5xl font-extrabold text-brand-400" aria-live="polite">
           ${price}
         </span>
       </div>
@@ -266,7 +266,7 @@ function FallingClock({
           {Array.from({ length: COUNTDOWN }, (_, i) => COUNTDOWN - i).map((n) => (
             <span
               key={n}
-              className={`flex h-11 w-11 items-center justify-center rounded-full border-2 font-mono text-xl font-extrabold transition ${
+              className={`flex h-11 w-11 items-center justify-center rounded-full border-2 font-num text-xl font-extrabold transition ${
                 n === count
                   ? "scale-110 border-amber-400 bg-amber-400/15 text-white"
                   : n > count

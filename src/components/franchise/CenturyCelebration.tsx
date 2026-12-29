@@ -64,19 +64,19 @@ export default function CenturyCelebration({
         <FlickerFlame className="text-5xl" />
         <p
           id="century-h"
-          className="mt-1 text-3xl font-display font-black uppercase tracking-wider text-white"
+          className="mt-1 text-3xl font-title font-black uppercase tracking-wider text-white"
           style={{ animation: "century-pop 600ms ease-out both" }}
         >
           Triple digits
         </p>
-        <CenturyPower power={power} className="mt-2 font-mono text-6xl font-black" />
+        <CenturyPower power={power} className="mt-2 font-bignum text-6xl font-black" />
         <p className="mt-1 text-xs font-bold uppercase tracking-[0.2em] text-neutral-400">power</p>
         <p className="mt-4 text-sm text-neutral-300">
           Your team hit <strong className="text-white">{CENTURY_POWER}+ power</strong> in Franchise of the Month. The
           whole league just heard about it.
         </p>
         {coins > 0 && (
-          <p className="mt-3 rounded-full bg-amber-500/15 px-4 py-1.5 font-mono text-lg font-black text-amber-300">
+          <p className="mt-3 rounded-full bg-amber-500/15 px-4 py-1.5 font-num text-lg font-black text-amber-300">
             +{coins.toLocaleString("en-US")} coins
           </p>
         )}

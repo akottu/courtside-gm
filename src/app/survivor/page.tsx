@@ -148,7 +148,7 @@ function Hub({ run, onPlay, onNewRun }: { run: SavedRun | null; onPlay: () => vo
             <p className="inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.14em] text-emerald-300">
               <Icon name="candle" className="text-base" /> Survivor{streak > 0 ? " · your run" : ""}
             </p>
-            <h1 className="mt-2 text-[34px] font-display font-extrabold tracking-tight text-white sm:text-[40px]">
+            <h1 className="mt-2 text-[34px] font-title font-extrabold tracking-tight text-white sm:text-[40px]">
               {streak > 0 ? `${wins(streak)} and counting` : "How long can one team last?"}
             </h1>
             <p className="mt-1.5 text-[15px] text-neutral-200">
@@ -161,7 +161,7 @@ function Hub({ run, onPlay, onNewRun }: { run: SavedRun | null; onPlay: () => vo
           <div className="flex min-w-0 flex-[1_1_260px] flex-col gap-2">
             <button
               onClick={onPlay}
-              className="inline-flex min-h-[60px] items-center justify-center gap-2.5 rounded-2xl bg-emerald-300 text-xl font-display font-extrabold text-neutral-950 transition hover:bg-emerald-200 active:scale-[0.98]"
+              className="inline-flex min-h-[60px] items-center justify-center gap-2.5 rounded-2xl bg-emerald-300 text-xl font-button font-extrabold text-neutral-950 transition hover:bg-emerald-200 active:scale-[0.98]"
             >
               <Icon name="play_arrow" className="text-2xl" /> {streak > 0 ? "Pick up the run" : "Start a run"}
             </button>
@@ -207,7 +207,7 @@ function Replace({ run, onSign }: { run: SavedRun; onSign: (player: Player | nul
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-emerald-300">
             {wins(run.round - 1)} · round {run.round} next
           </p>
-          <h1 className="text-2xl font-display font-extrabold text-white">{retiree.name} retires</h1>
+          <h1 className="text-2xl font-title font-extrabold text-white">{retiree.name} retires</h1>
           <p className="text-sm text-neutral-400">
             Your best player ({retiree.rating}) hangs it up. Pick his replacement at {labels[slot]}; a player out of
             position plays below his rating.
@@ -227,9 +227,9 @@ function Replace({ run, onSign }: { run: SavedRun; onSign: (player: Player | nul
                       onClick={() => onSign(p)}
                       className="flex w-full items-center gap-3 rounded-xl border border-neutral-800 bg-surface px-4 py-2.5 text-left transition hover:border-emerald-400/60"
                     >
-                      <span className="min-w-0 flex-1 truncate font-semibold text-white">{p.name}</span>
+                      <span className="font-player min-w-0 flex-1 truncate font-semibold text-white">{p.name}</span>
                       <span className="text-2xs text-neutral-500">{p.positions.join("/")}</span>
-                      <span className="w-20 text-right font-mono text-sm text-neutral-300">
+                      <span className="w-20 text-right font-num text-sm text-neutral-300">
                         {p.rating}
                         {here !== p.rating && <span className="text-red-300"> → {Math.round(here)}</span>}
                       </span>
@@ -518,12 +518,12 @@ function SurvivorInner() {
                 key={r.round}
                 className="flex items-center gap-3 border-b border-[#1c1c1c] py-2.5 text-sm last:border-0"
               >
-                <span className="w-8 font-mono text-neutral-400">R{r.round}</span>
+                <span className="w-8 font-num text-neutral-400">R{r.round}</span>
                 <span className="min-w-0 flex-1 truncate text-neutral-400">
                   {r.retired ? `${r.retired} out${r.signed ? `, ${r.signed} in` : ""}` : ""}
                 </span>
                 <span
-                  className={`w-10 text-right font-mono font-bold ${r.series.winner === "user" ? "text-green-300" : "text-red-300"}`}
+                  className={`w-10 text-right font-num font-bold ${r.series.winner === "user" ? "text-green-300" : "text-red-300"}`}
                 >
                   {r.series.userWins}-{r.series.cpuWins}
                 </span>

@@ -61,7 +61,7 @@ export default function GroupSeriesView({
           className={`mb-2 flex items-baseline justify-between px-1 text-xs font-bold uppercase tracking-[0.16em] ${seat === me ? "text-brand-400" : "text-neutral-400"}`}
         >
           <span className="truncate">{seat === me ? "Your Squad" : `${state.seats[seat].name} Squad`}</span>
-          <span className="font-mono text-sm normal-case tracking-normal text-neutral-300">
+          <span className="font-num text-sm normal-case tracking-normal text-neutral-300">
             {strengths[seat].toFixed(1)}
           </span>
         </p>
@@ -104,8 +104,8 @@ export default function GroupSeriesView({
         gamesTitle={`${name(left)} vs ${name(right)}`}
         bannerExtra={
           <p className="text-[15px] text-neutral-200">
-            Power <strong className="font-mono">{strengths[left].toFixed(1)}</strong> vs{" "}
-            <span className="font-mono">{strengths[right].toFixed(1)}</span>
+            Power <strong className="font-num">{strengths[left].toFixed(1)}</strong> vs{" "}
+            <span className="font-num">{strengths[right].toFixed(1)}</span>
           </p>
         }
       />

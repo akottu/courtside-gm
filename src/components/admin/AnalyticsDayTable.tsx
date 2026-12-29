@@ -37,7 +37,7 @@ export default function AnalyticsDayTable({
             <tr
               key={d.day}
               onClick={() => onSelect(d.day)}
-              className={`cursor-pointer border-t border-neutral-900 font-mono hover:bg-neutral-900 ${d.day === selected ? "bg-neutral-900 text-white" : "text-neutral-300"}`}
+              className={`cursor-pointer border-t border-neutral-900 font-num hover:bg-neutral-900 ${d.day === selected ? "bg-neutral-900 text-white" : "text-neutral-300"}`}
             >
               <td className="whitespace-nowrap py-2 pr-3 text-left font-sans">
                 <button type="button" onClick={() => onSelect(d.day)} className="font-semibold">

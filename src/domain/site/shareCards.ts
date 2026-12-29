@@ -236,13 +236,13 @@ export function cardJerseys(d: CardData): readonly CardJersey[] | null {
 }
 
 /**
- * The headline's size in px: as big as fits the card's left column (about 560px; Barlow Condensed Bold averages
- * about 0.43em a character), 84 at most, 46 at least. A card with a big score under it tops out lower.
+ * The headline's size in px: as big as fits the card's left column (about 560px; Bungee, the title style, averages
+ * about 0.64em a character), 72 at most, 32 at least. A card with a big score under it tops out lower.
  */
 export function headlineSize(lines: readonly string[], withScore: boolean): number {
   const longest = Math.max(1, ...lines.map((l) => l.length));
-  const fit = Math.floor(560 / (0.43 * longest));
-  return Math.max(46, Math.min(withScore ? 72 : 84, fit));
+  const fit = Math.floor(560 / (0.64 * longest));
+  return Math.max(32, Math.min(withScore ? 60 : 72, fit));
 }
 
 /** Parses the public share link's query string (/share?k=…) into a card. Anything unknown is the site card. */

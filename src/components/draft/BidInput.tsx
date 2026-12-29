@@ -123,7 +123,7 @@ export default function BidInput({
   }
 
   const numpadBtn =
-    "flex items-center justify-center rounded-xl text-xl font-bold transition active:scale-95 select-none";
+    "flex items-center justify-center rounded-xl font-money text-xl font-bold transition active:scale-95 select-none";
 
   return (
     <div className="w-full rounded-[22px] border border-neutral-800 bg-surface p-4 sm:p-[18px]">
@@ -141,7 +141,7 @@ export default function BidInput({
       <div className="mb-3 flex items-baseline justify-between">
         <span className="text-sm text-neutral-400">Your bid</span>
         <div className="flex items-baseline gap-0.5">
-          <span className="font-mono text-4xl font-bold text-brand-400">${amount}</span>
+          <span className="font-money text-4xl font-bold text-brand-400">${amount}</span>
           <span className="h-6 w-0.5 animate-pulse bg-brand-400/60" />
         </div>
       </div>
@@ -196,7 +196,7 @@ export default function BidInput({
             playPassSound();
             onPass();
           }}
-          className="min-h-14 w-1/3 rounded-[14px] border border-neutral-700 text-base font-semibold text-neutral-200 transition hover:border-neutral-500 active:scale-[0.98]"
+          className="min-h-14 w-1/3 rounded-[14px] font-money border border-neutral-700 text-base font-semibold text-neutral-200 transition hover:border-neutral-500 active:scale-[0.98]"
         >
           Pass
         </button>
@@ -206,7 +206,7 @@ export default function BidInput({
             playTap();
             onSubmit(amount);
           }}
-          className="min-h-14 w-2/3 rounded-[14px] bg-brand-500 text-lg font-extrabold text-neutral-950 transition hover:bg-brand-400 active:scale-[0.98]"
+          className="min-h-14 w-2/3 rounded-[14px] font-money bg-brand-500 text-lg font-extrabold text-neutral-950 transition hover:bg-brand-400 active:scale-[0.98]"
         >
           Bid ${amount}
         </button>

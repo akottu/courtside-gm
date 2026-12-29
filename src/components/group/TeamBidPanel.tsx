@@ -54,7 +54,7 @@ export default function TeamBidPanel({
               <span className="min-w-0 truncate text-neutral-300">
                 {seat === me ? "You" : s.name} <span className="text-neutral-600">(${s.budget} left)</span>
               </span>
-              <span className={`shrink-0 font-mono ${b && !b.passed ? "text-white" : "text-neutral-500"}`}>
+              <span className={`shrink-0 font-money ${b && !b.passed ? "text-white" : "text-neutral-500"}`}>
                 {status}
               </span>
             </li>
@@ -63,7 +63,7 @@ export default function TeamBidPanel({
       </ul>
       <p className="mt-1 flex justify-between border-t border-neutral-800 pt-1 text-sm font-bold text-white">
         <span>{waiting ? "Team bid so far" : "Team bid"}</span>
-        <span className="font-mono">${total}</span>
+        <span className="font-money">${total}</span>
       </p>
       <p className="mt-1 text-2xs text-neutral-500">
         Your bids add up to the team&rsquo;s. The higher team total wins him, and each of you pays only your own part.

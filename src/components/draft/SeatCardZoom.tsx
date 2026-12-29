@@ -52,8 +52,8 @@ export default function SeatCardZoom({
         }`}
         style={border?.style}
       >
-        <span className={`${corner} left-3 text-white`}>{label}</span>
-        {!noPrice && <span className={`${corner} right-3 font-mono text-brand-400`}>${entry.paid}</span>}
+        <span className={`${corner} left-3 font-badge text-white`}>{label}</span>
+        {!noPrice && <span className={`${corner} right-3 font-money text-brand-400`}>${entry.paid}</span>}
         <PlayerSilhouette
           teams={p.teams}
           season={kitSeason(p)}
@@ -61,17 +61,17 @@ export default function SeatCardZoom({
           name={p.name}
           className="h-28 w-28 shrink-0"
         />
-        <h2 id={titleId} className="mt-3 line-clamp-2 text-xl font-display font-extrabold leading-tight text-white">
+        <h2 id={titleId} className="mt-3 line-clamp-2 text-xl font-player font-extrabold leading-tight text-white">
           {p.name}
         </h2>
         <p className="mt-1 text-sm text-neutral-400">{playerLine(p)}</p>
         {showRating && (
           <p className="mt-3 flex items-baseline justify-center gap-3">
-            <TierRating rating={p.rating} shown={p.rating} className="font-mono text-4xl font-black leading-none" />
+            <TierRating rating={p.rating} shown={p.rating} className="font-bignum text-4xl font-black leading-none" />
             {adjustments.length > 0 && (
               // Its own tap: the breakdown, not shrinking the card.
               <span onClick={(e) => e.stopPropagation()}>
-                <NetAdjustment items={adjustments} className="font-mono text-2xl font-black leading-none" />
+                <NetAdjustment items={adjustments} className="font-bignum text-2xl font-black leading-none" />
               </span>
             )}
           </p>

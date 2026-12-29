@@ -24,7 +24,7 @@ export default function UpNext({ draft }: { draft: DraftState }) {
               key={`${p.id}-${i}`}
               className="flex min-w-0 items-center gap-1.5 rounded-lg border border-neutral-800 bg-surface py-1 pl-1 pr-2"
             >
-              <span className="w-3 shrink-0 text-center font-mono text-3xs text-neutral-500">{i + 1}</span>
+              <span className="w-3 shrink-0 text-center font-num text-3xs text-neutral-500">{i + 1}</span>
               <PlayerSilhouette
                 teams={p.teams}
                 season={kitSeason(p)}
@@ -32,8 +32,10 @@ export default function UpNext({ draft }: { draft: DraftState }) {
                 name={p.name}
                 className="h-6 w-6"
               />
-              <span className="min-w-0 flex-1 truncate text-xs font-semibold text-neutral-200">{p.name}</span>
-              <span className={`shrink-0 font-mono text-xs font-bold ${rating.className}`} style={rating.style}>
+              <span className="font-player min-w-0 flex-1 truncate text-xs font-semibold text-neutral-200">
+                {p.name}
+              </span>
+              <span className={`shrink-0 font-num text-xs font-bold ${rating.className}`} style={rating.style}>
                 {p.rating}
               </span>
               <span className="shrink-0 text-3xs text-neutral-500">{p.positions[0]}</span>

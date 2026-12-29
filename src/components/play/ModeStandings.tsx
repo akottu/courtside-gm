@@ -99,7 +99,7 @@ export default function ModeStandings({ modeId }: { modeId: string }) {
                   }`}
                 >
                   <RowHeader style={row.avatar_url} />
-                  <span className="relative w-4 shrink-0 text-center font-mono text-3xs font-bold text-neutral-500">
+                  <span className="relative w-4 shrink-0 text-center font-num text-3xs font-bold text-neutral-500">
                     {i + 1}
                   </span>
                   <Avatar name={row.display_name} url={row.avatar_url} size={22} className="relative" />
@@ -111,7 +111,7 @@ export default function ModeStandings({ modeId }: { modeId: string }) {
                     row.stats.map((cell, ci) => (
                       <span
                         key={ci}
-                        className={`w-12 shrink-0 whitespace-nowrap text-center font-mono text-2xs font-bold sm:w-14 sm:text-xs ${
+                        className={`w-12 shrink-0 whitespace-nowrap text-center font-num text-2xs font-bold sm:w-14 sm:text-xs ${
                           cell.empty
                             ? "text-neutral-600"
                             : (cell.main ?? ci === 0)
@@ -123,12 +123,12 @@ export default function ModeStandings({ modeId }: { modeId: string }) {
                       </span>
                     ))
                   ) : mode.id === "gauntlet" && row.best_streak != null ? (
-                    <span className="w-12 shrink-0 text-center font-mono text-xs font-bold text-brand-400 sm:w-14">
+                    <span className="w-12 shrink-0 text-center font-num text-xs font-bold text-brand-400 sm:w-14">
                       <Icon name="local_fire_department" /> {row.best_streak}
                     </span>
                   ) : (
                     <span
-                      className={`w-12 shrink-0 text-center font-mono text-xs font-bold sm:w-14 ${
+                      className={`w-12 shrink-0 text-center font-num text-xs font-bold sm:w-14 ${
                         row.net_wins > 0 ? "text-brand-400" : row.net_wins === 0 ? "text-neutral-400" : "text-red-400"
                       }`}
                     >
@@ -177,7 +177,7 @@ function MyStandingRow({
     <div className="mt-1 flex flex-col gap-1">
       {below && <p className="text-center text-xs text-neutral-700">&middot; &middot; &middot;</p>}
       <div className="flex items-center gap-2.5 rounded-lg border border-brand-500/40 bg-brand-500/5 px-3 py-1.5">
-        <span className="w-4 shrink-0 text-center font-mono text-3xs font-bold text-neutral-500">
+        <span className="w-4 shrink-0 text-center font-num text-3xs font-bold text-neutral-500">
           {mine.place ?? "–"}
         </span>
         <Avatar name={name} url={avatar} size={22} />
@@ -188,7 +188,7 @@ function MyStandingRow({
           </span>
           {note && <span className="truncate text-4xs text-neutral-500">{note}</span>}
         </span>
-        <span className="w-12 shrink-0 text-center font-mono text-xs font-bold text-brand-400 sm:w-14">
+        <span className="w-12 shrink-0 text-center font-num text-xs font-bold text-brand-400 sm:w-14">
           {mine.rating ?? "–"}
         </span>
         <span className="w-14 shrink-0" />

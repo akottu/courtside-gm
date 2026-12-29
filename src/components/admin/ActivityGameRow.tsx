@@ -97,13 +97,13 @@ function Result({ game }: { game: ActivityGame }) {
   return (
     <>
       <span
-        className={`font-mono text-sm font-bold ${game.won === null ? "text-neutral-200" : game.won ? "text-emerald-400" : "text-red-400"}`}
+        className={`font-num text-sm font-bold ${game.won === null ? "text-neutral-200" : game.won ? "text-emerald-400" : "text-red-400"}`}
       >
         {game.won === null ? "" : game.won ? "W " : "L "}
         {game.score}
       </span>
       {game.ratingChange !== null && (
-        <span className="font-mono text-xs text-neutral-400">
+        <span className="font-num text-xs text-neutral-400">
           {game.ratingChange > 0 ? "+" : ""}
           {game.ratingChange}
         </span>

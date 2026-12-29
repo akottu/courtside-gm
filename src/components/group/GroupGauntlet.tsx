@@ -306,13 +306,13 @@ function RoundLockedIn({
           <p className="text-xs font-bold uppercase tracking-[0.16em] text-lime-300">Round {round} locked in</p>
           <div className="mt-3 flex items-end justify-center gap-10">
             <div>
-              <p className="font-mono text-[40px] font-extrabold leading-none tabular-nums text-white">
+              <p className="font-bignum text-[40px] font-extrabold leading-none tabular-nums text-white">
                 {(log.score ?? 0).toFixed(1)}
               </p>
               <p className="mt-1.5 text-xs font-bold uppercase tracking-[0.14em] text-neutral-400">Power</p>
             </div>
             <div>
-              <p className="font-mono text-[40px] font-extrabold leading-none tabular-nums text-neutral-300">
+              <p className="font-bignum text-[40px] font-extrabold leading-none tabular-nums text-neutral-300">
                 {money(log.moneyLeft)}
               </p>
               <p className="mt-1.5 text-xs font-bold uppercase tracking-[0.14em] text-neutral-400">Money left</p>
@@ -432,7 +432,7 @@ function Hub({
             {done ? (
               <>
                 <p className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">Last one standing</p>
-                <h1 className="text-[34px] font-display font-extrabold tracking-tight text-lime-200 sm:text-[36px]">
+                <h1 className="text-[34px] font-title font-extrabold tracking-tight text-lime-200 sm:text-[36px]">
                   {winner ? (winner.userId === userId ? "You!" : winner.name) : "Nobody"}
                 </h1>
                 <p className="text-[15px] text-[#cbd5d5]">
@@ -443,7 +443,7 @@ function Hub({
               </>
             ) : (
               <>
-                <h1 className="text-[30px] font-display font-extrabold tracking-tight text-white sm:text-[36px]">
+                <h1 className="text-[30px] font-title font-extrabold tracking-tight text-white sm:text-[36px]">
                   {heading}
                 </h1>
                 <p className="text-[15px] text-[#cbd5d5]">{sub}</p>
@@ -480,7 +480,7 @@ function Hub({
                   <button
                     onClick={onPlay}
                     disabled={busy}
-                    className="inline-flex min-h-[60px] items-center justify-center gap-2.5 rounded-2xl bg-lime-400 text-xl font-display font-extrabold text-neutral-950 transition hover:bg-lime-300 active:scale-[0.98] disabled:opacity-50"
+                    className="inline-flex min-h-[60px] items-center justify-center gap-2.5 rounded-2xl bg-lime-400 text-xl font-button font-extrabold text-neutral-950 transition hover:bg-lime-300 active:scale-[0.98] disabled:opacity-50"
                   >
                     <Icon name="play_arrow" className="text-2xl" />
                     {busy ? "Loading…" : me?.inRound === toPlay ? `Resume round ${toPlay}` : `Play round ${toPlay}`}
@@ -525,7 +525,7 @@ function Hub({
                   className={`flex flex-col gap-2 rounded-2xl border px-3.5 py-3 ${isMe ? "border-lime-400 bg-[#140f1f]" : "border-neutral-800 bg-surface"} ${s.status === "out" ? "opacity-70" : ""}`}
                 >
                   <div className="flex items-center gap-2.5">
-                    <span className="w-[34px] shrink-0 font-mono text-[13px] font-bold text-neutral-400">
+                    <span className="w-[34px] shrink-0 font-num text-[13px] font-bold text-neutral-400">
                       {stillIn ? "—" : ordinal(s.place)}
                     </span>
                     <span className="min-w-0 flex-1 truncate text-[15px] font-bold text-white">
@@ -539,7 +539,7 @@ function Hub({
                     </span>
                     {done && (
                       <span
-                        className={`w-10 shrink-0 text-right font-mono text-[13px] font-bold ${delta === null ? "" : delta >= 0 ? "text-emerald-400" : "text-red-400"}`}
+                        className={`w-10 shrink-0 text-right font-num text-[13px] font-bold ${delta === null ? "" : delta >= 0 ? "text-emerald-400" : "text-red-400"}`}
                       >
                         {delta === null ? "" : `${delta >= 0 ? "+" : ""}${delta}`}
                       </span>

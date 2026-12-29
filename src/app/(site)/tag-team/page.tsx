@@ -20,7 +20,7 @@ export default function TagTeamPage() {
         <p className="text-3xs font-bold uppercase tracking-widest" style={{ color: GROUP_MODE_COLOR }}>
           Group game · {GROUP_MIN}–{GROUP_MAX} GMs on two teams
         </p>
-        <h1 className="flex items-center gap-2 text-3xl font-display font-extrabold text-white">
+        <h1 className="flex items-center gap-2 text-3xl font-title font-extrabold text-white">
           <Icon name="handshake" style={{ color: GROUP_MODE_COLOR }} /> Tag Team
         </h1>
         <p className="text-[15px] leading-relaxed text-neutral-300">
@@ -59,7 +59,7 @@ export default function TagTeamPage() {
         </p>
         <Link
           href={`${FRIEND_HREF}&mode=tag-team`}
-          className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-[14px] border border-neutral-700 px-5 text-[15px] font-extrabold text-neutral-100 transition hover:bg-white/5"
+          className="font-button inline-flex min-h-12 shrink-0 items-center justify-center rounded-[14px] border border-neutral-700 px-5 text-[15px] font-extrabold text-neutral-100 transition hover:bg-white/5"
         >
           Set up with friends
         </Link>

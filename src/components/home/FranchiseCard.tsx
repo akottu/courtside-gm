@@ -104,13 +104,13 @@ export default function FranchiseCard({ expanded, onToggle }: { expanded: boolea
           Franchise of the month
         </h2>
         <div className="mt-1.5 flex items-center justify-between gap-3">
-          <p className="min-w-0 flex items-center gap-2 text-[22px] font-display font-extrabold text-white">
+          <p className="min-w-0 flex items-center gap-2 text-[22px] font-cardtitle font-extrabold text-white">
             <Icon name={EVENT_ICONS.franchise} className="text-orange-300" />
             {monthName(month)}
           </p>
           <span className="inline-flex shrink-0 items-center gap-1 text-xs text-neutral-400">
             <Icon name="schedule" />{" "}
-            <span className="font-mono">{mounted ? `${daysLeft} day${daysLeft === 1 ? "" : "s"} left` : null}</span>
+            <span className="font-num">{mounted ? `${daysLeft} day${daysLeft === 1 ? "" : "s"} left` : null}</span>
           </span>
         </div>
       </div>
@@ -118,17 +118,17 @@ export default function FranchiseCard({ expanded, onToggle }: { expanded: boolea
         {standing?.rank ? (
           // Like the other boards' cards (RankLine): "Ranked 1st · Power 102.0 · Money $45".
           <>
-            Ranked <span className="font-mono font-bold text-orange-300">{ordinal(standing.rank)}</span>
+            Ranked <span className="font-num font-bold text-orange-300">{ordinal(standing.rank)}</span>
             {standing.score !== undefined && standing.score !== null && (
               <>
                 <span className="text-neutral-500"> &middot; </span>
-                Power <CenturyPower power={standing.score} className="font-mono font-bold" plainClass="text-white" />
+                Power <CenturyPower power={standing.score} className="font-num font-bold" plainClass="text-white" />
               </>
             )}
             {standing.money !== undefined && (
               <>
                 <span className="text-neutral-500"> &middot; </span>
-                Money <span className="font-mono font-bold text-white">${standing.money}</span>
+                Money <span className="font-money font-bold text-white">${standing.money}</span>
               </>
             )}
           </>
@@ -139,7 +139,7 @@ export default function FranchiseCard({ expanded, onToggle }: { expanded: boolea
       <div className="mt-1 flex items-start gap-2">
         <Link
           href="/franchise"
-          className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-[14px] bg-orange-500 px-5 text-[15px] font-extrabold text-neutral-950 transition hover:bg-orange-400"
+          className="font-button inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-[14px] bg-orange-500 px-5 text-[15px] font-extrabold text-neutral-950 transition hover:bg-orange-400"
         >
           {standing?.rank ? "Open the board" : "See the board"}
         </Link>

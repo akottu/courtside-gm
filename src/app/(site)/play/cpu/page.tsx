@@ -462,7 +462,7 @@ export default function CpuPage() {
                     key={r.id}
                     href={r.href}
                     title={r.tagline}
-                    className="inline-flex min-h-11 min-w-0 items-center gap-2 rounded-xl border border-dashed border-neutral-800 px-3.5 text-sm font-semibold text-neutral-300 transition hover:border-neutral-600"
+                    className="font-button inline-flex min-h-11 min-w-0 items-center gap-2 rounded-xl border border-dashed border-neutral-800 px-3.5 text-sm font-semibold text-neutral-300 transition hover:border-neutral-600"
                   >
                     <Icon name={info.icon} className="shrink-0" style={{ color: info.color }} />{" "}
                     <span className="truncate">{info.name}</span>
@@ -487,7 +487,7 @@ export default function CpuPage() {
                     {tier.full}
                   </span>
                   {cpuRatings[tier.value] !== undefined && (
-                    <span className="font-mono text-neutral-400"> · rated {cpuRatings[tier.value]}</span>
+                    <span className="font-num text-neutral-400"> · rated {cpuRatings[tier.value]}</span>
                   )}{" "}
                   · {tier.desc}
                 </p>
@@ -525,7 +525,7 @@ export default function CpuPage() {
                   >
                     {t.label}
                   </span>
-                  <span className="font-mono text-3xs text-neutral-500">
+                  <span className="font-num text-3xs text-neutral-500">
                     {cpuRatings[t.value] ?? CPU_START_RATINGS[t.value as keyof typeof CPU_START_RATINGS]}
                   </span>
                 </button>
@@ -547,7 +547,7 @@ export default function CpuPage() {
                 >
                   Random
                 </span>
-                <span className="font-mono text-3xs text-neutral-500">?</span>
+                <span className="font-num text-3xs text-neutral-500">?</span>
               </button>
             </div>
           </section>
@@ -557,7 +557,7 @@ export default function CpuPage() {
               <SectionLabel id="quick-h">Quick pick</SectionLabel>
               <div className="grid gap-3 sm:grid-cols-3">
                 <div className={`${playCard} flex min-h-[132px] flex-col justify-between gap-3.5 p-4`}>
-                  <span className="flex items-center gap-2.5 text-xl font-display font-extrabold text-white">
+                  <span className="flex items-center gap-2.5 text-xl font-mode font-extrabold text-white">
                     <Icon name="casino" className="text-brand-400" /> Random pool
                   </span>
                   <button

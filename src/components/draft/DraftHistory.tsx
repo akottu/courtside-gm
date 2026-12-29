@@ -37,7 +37,9 @@ function BidBadge({ amount, passed, dropped }: { amount?: number; passed?: boole
   if (amount === 0)
     return <span className="rounded-full bg-neutral-700/60 px-1.5 py-0.5 text-xs text-neutral-300">$0</span>;
   return (
-    <span className="rounded-full bg-brand-900/40 px-1.5 py-0.5 text-xs font-semibold text-brand-300">${amount}</span>
+    <span className="font-money rounded-full bg-brand-900/40 px-1.5 py-0.5 text-xs font-semibold text-brand-300">
+      ${amount}
+    </span>
   );
 }
 
@@ -133,7 +135,9 @@ export default function DraftHistory({
       </button>
       {open && (
         <div className="border-t border-neutral-800 px-2 py-3 sm:px-4">
-          <div className={`${GRID} px-2 pb-1.5 text-3xs font-bold uppercase tracking-wider text-neutral-600 sm:px-3`}>
+          <div
+            className={`${GRID} px-2 pb-1.5 font-tablehead text-3xs font-bold uppercase tracking-wider text-neutral-600 sm:px-3`}
+          >
             <span className="text-center">#</span>
             <span className="text-center">Ovr</span>
             <span>Player</span>
@@ -180,14 +184,16 @@ export default function DraftHistory({
                   {packages?.[entry.player.id] ? (
                     <span className="flex flex-col items-center leading-tight">
                       {packages[entry.player.id].map((p) => (
-                        <TierRating key={p.id} rating={p.rating} className="font-mono text-xs font-bold" />
+                        <TierRating key={p.id} rating={p.rating} className="font-num text-xs font-bold" />
                       ))}
                     </span>
                   ) : (
-                    <TierRating rating={entry.player.rating} className="text-center font-mono text-sm font-bold" />
+                    <TierRating rating={entry.player.rating} className="text-center font-num text-sm font-bold" />
                   )}
                   <span className="min-w-0 leading-tight">
-                    <span className="block truncate text-sm font-medium text-neutral-100">{entry.player.name}</span>
+                    <span className="font-player block truncate text-sm font-medium text-neutral-100">
+                      {entry.player.name}
+                    </span>
                     <span className="block truncate text-2xs text-neutral-500">
                       {packages?.[entry.player.id]
                         ? packages[entry.player.id].map(playerLine).join(" + ")

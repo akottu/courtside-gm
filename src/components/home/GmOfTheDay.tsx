@@ -74,16 +74,16 @@ export default function GmOfTheDay({ className = "" }: { className?: string }) {
         >
           <Avatar name={gm.name} url={gm.avatarUrl} size={32} />
           <span className="min-w-0 flex-1">
-            <span className="block truncate text-[15px] font-extrabold text-white group-hover:text-brand-300">
+            <span className="block truncate font-username text-[15px] text-white group-hover:text-brand-300">
               {gm.name}
             </span>
             {gm.title && (
-              <span className="block truncate text-3xs font-bold uppercase tracking-wide text-neutral-500">
+              <span className="block truncate font-nickname text-3xs font-bold uppercase tracking-wide text-neutral-500">
                 {gm.title}
               </span>
             )}
           </span>
-          <span className="shrink-0 font-mono text-xl font-extrabold text-brand-400">
+          <span className="shrink-0 font-num text-xl font-extrabold text-brand-400">
             {gm.wins}-{gm.losses}
           </span>
           <Icon name="arrow_forward" className="shrink-0 text-neutral-500 group-hover:text-white" />

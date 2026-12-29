@@ -44,7 +44,7 @@ export default function GroupTopBar({
       <div className="mx-auto flex max-w-5xl items-center gap-3 px-4 py-3">
         <div className="flex min-w-0 flex-1 basis-0 flex-col items-start">
           <span className="max-w-full truncate text-xs text-neutral-500">{left.label}</span>
-          <span className="font-mono text-lg font-bold text-brand-400">${left.amount}</span>
+          <span className="font-money text-lg font-bold text-brand-400">${left.amount}</span>
           <Note note={left.note} />
         </div>
         <div className="min-w-0 max-w-[40%] shrink text-center">
@@ -60,7 +60,7 @@ export default function GroupTopBar({
         </div>
         <div className="flex min-w-0 flex-1 basis-0 flex-col items-end text-right">
           <span className="max-w-full truncate text-xs text-neutral-500">{right.label}</span>
-          <span className="font-mono text-lg font-bold text-neutral-200">${right.amount}</span>
+          <span className="font-money text-lg font-bold text-neutral-200">${right.amount}</span>
           <Note note={right.note} />
         </div>
       </div>

@@ -30,7 +30,7 @@ function LeaderboardRow({ row, rank, isMe }: { row: LBRow; rank: number; isMe: b
         }`}
       >
         <RowHeader style={row.avatar_url} />
-        <span className="relative w-5 shrink-0 text-center font-mono text-xs font-bold text-neutral-500">{rank}</span>
+        <span className="relative w-5 shrink-0 text-center font-num text-xs font-bold text-neutral-500">{rank}</span>
         <Avatar name={row.display_name} url={row.avatar_url} size={26} className="relative" />
         <span className="relative flex min-w-0 flex-1 flex-col text-left">
           <span className="flex min-w-0 items-center gap-1.5">
@@ -40,7 +40,7 @@ function LeaderboardRow({ row, rank, isMe }: { row: LBRow; rank: number; isMe: b
           {row.gm_title && <GmTitle title={row.gm_title} />}
         </span>
         <span
-          className={`shrink-0 font-mono text-sm font-bold ${row.net_wins > 0 ? "text-brand-400" : row.net_wins === 0 ? "text-neutral-400" : "text-red-400"}`}
+          className={`shrink-0 font-num text-sm font-bold ${row.net_wins > 0 ? "text-brand-400" : row.net_wins === 0 ? "text-neutral-400" : "text-red-400"}`}
         >
           {row.net_wins > 0 ? "+" : ""}
           {row.net_wins}

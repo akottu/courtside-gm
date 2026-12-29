@@ -26,8 +26,10 @@ function Side({ team, game }: { team: BracketTeam; game: BracketGame }) {
         lost ? "text-neutral-500" : "text-neutral-100"
       }`}
     >
-      <span className="w-4 shrink-0 text-right font-mono text-neutral-500">{team.seed}</span>
-      <span className={`min-w-0 flex-1 truncate ${won ? "font-bold" : ""}`}>{team.you ? "You" : team.name}</span>
+      <span className="w-4 shrink-0 text-right font-num text-neutral-500">{team.seed}</span>
+      <span className={`min-w-0 flex-1 truncate font-team ${won ? "font-bold" : ""}`}>
+        {team.you ? "You" : team.name}
+      </span>
       {team.level && !lost && (
         <span
           className="hidden size-1.5 shrink-0 rounded-full sm:inline-block"
@@ -35,7 +37,7 @@ function Side({ team, game }: { team: BracketTeam; game: BracketGame }) {
           title={DIFFICULTY_LABELS[team.level]}
         />
       )}
-      <span className="w-6 shrink-0 text-right font-mono tabular-nums">{points ?? ""}</span>
+      <span className="w-6 shrink-0 text-right font-num tabular-nums">{points ?? ""}</span>
     </div>
   );
 }

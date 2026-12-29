@@ -97,7 +97,7 @@ export default function AchievementToasts() {
               <Link
                 href="/profile#achievements"
                 onClick={onDismissAll}
-                className="rounded-lg bg-brand-500 px-3 py-1.5 text-xs font-bold text-black"
+                className="font-button rounded-lg bg-brand-500 px-3 py-1.5 text-xs font-bold text-black"
               >
                 See them &amp; equip
               </Link>

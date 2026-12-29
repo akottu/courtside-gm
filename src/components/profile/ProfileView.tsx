@@ -26,7 +26,7 @@ function StatTile({ label, value, sub }: { label: string; value: string; sub?: s
   return (
     <div className="rounded-xl border border-neutral-800 bg-neutral-900/50 px-4 py-3">
       <p className="text-2xs font-semibold uppercase tracking-widest text-neutral-500">{label}</p>
-      <p className="mt-1 font-mono text-2xl font-extrabold text-brand-400">{value}</p>
+      <p className="mt-1 font-bignum text-2xl font-extrabold text-brand-400">{value}</p>
       {sub && <p className="text-2xs text-neutral-500">{sub}</p>}
     </div>
   );
@@ -106,12 +106,12 @@ export default function ProfileView({ userId }: { userId: string }) {
         <div className="flex min-w-0 flex-1 basis-full items-center gap-4 sm:basis-auto sm:gap-5">
           <Avatar name={profile.display_name} url={profile.avatar_url} size={76} className="shrink-0" />
           <div className="min-w-0 flex-1">
-            <h1 className="text-[30px] font-display font-extrabold tracking-tight text-white sm:text-[34px]">
+            <h1 className="text-[30px] font-title font-extrabold tracking-tight text-white sm:text-[34px]">
               <GmLabel name={profile.display_name} style={profile.avatar_url} />
             </h1>
             {profile.gm_title && (
               <div>
-                <p className="text-base font-bold text-brand-200">&ldquo;{profile.gm_title}&rdquo;</p>
+                <p className="font-nickname text-lg text-brand-200">&ldquo;{profile.gm_title}&rdquo;</p>
                 {profile.gm_title_reason &&
                   (profile.gm_title_reason as string).length < 80 &&
                   !/keeping to|distinctive|1-3 words|actually,/i.test(profile.gm_title_reason as string) && (

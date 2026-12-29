@@ -44,7 +44,7 @@ export default function SavedGameCard({ game }: { game: GameRecord }) {
         </span>
 
         <span className="shrink-0 text-right">
-          <span className="block font-mono text-sm font-bold text-neutral-200">{shownResult(game)}</span>
+          <span className="block font-num text-sm font-bold text-neutral-200">{shownResult(game)}</span>
           <span className="block text-2xs text-neutral-500">
             Power {Number(game.user_final_rating ?? game.user_avg_rating).toFixed(1)}
           </span>
