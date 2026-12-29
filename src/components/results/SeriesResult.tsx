@@ -217,7 +217,7 @@ export default function SeriesResult({
       }`}
     >
       <h1
-        className={`font-jersey text-[32px] leading-tight sm:text-[44px] ${userWonSeries ? "text-brand-400" : "text-neutral-200"}`}
+        className={`font-display text-[32px] font-black uppercase italic leading-tight sm:text-[44px] ${userWonSeries ? "text-brand-400" : "text-neutral-200"}`}
       >
         <IconText text={headline.replace(/!$/, "")} />
       </h1>
