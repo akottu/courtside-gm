@@ -75,7 +75,9 @@ export function PageHeader({
       {(title || right) && (
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div className="min-w-0">
-            {title && <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-[34px]">{title}</h1>}
+            {title && (
+              <h1 className="text-3xl font-display font-extrabold tracking-tight text-white sm:text-[34px]">{title}</h1>
+            )}
             {subtitle && <p className="mt-1.5 text-[15px] text-neutral-400">{subtitle}</p>}
           </div>
           {right}

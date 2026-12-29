@@ -25,7 +25,7 @@ export default function CenteredMessage({
       className={`mx-auto flex ${fullScreen ? "min-h-screen" : "min-h-[60vh]"} max-w-md flex-col items-center justify-center gap-4 px-4 text-center`}
     >
       {eyebrow && <p className="text-3xs font-bold uppercase tracking-widest text-brand-400">{eyebrow}</p>}
-      {title && <h1 className="text-2xl font-extrabold text-white">{title}</h1>}
+      {title && <h1 className="text-2xl font-display font-extrabold text-white">{title}</h1>}
       {children && <div className={title ? "text-sm text-neutral-400" : "text-sm text-neutral-500"}>{children}</div>}
       {action}
     </main>

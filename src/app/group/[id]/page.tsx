@@ -328,7 +328,7 @@ function GroupPageInner({
     return (
       <Shell>
         <div className="flex flex-col items-center gap-5 py-12 text-center">
-          <h1 className="text-2xl font-extrabold text-white">
+          <h1 className="text-2xl font-display font-extrabold text-white">
             You&rsquo;re invited to{" "}
             {spectatorMatch?.mode === "gauntlet"
               ? "The Cut"
@@ -399,7 +399,9 @@ function GroupPageInner({
     return (
       <Shell>
         <div className="flex flex-col items-center gap-3 py-16 text-center">
-          <h1 className="text-2xl font-extrabold text-white">{match ? "Match cancelled" : "Match not found"}</h1>
+          <h1 className="text-2xl font-display font-extrabold text-white">
+            {match ? "Match cancelled" : "Match not found"}
+          </h1>
           {!match && error && error !== "not_found" && <p className="text-sm text-neutral-400">{error}</p>}
           <BackButton to={match ? backTargetOf(match) : "home"} />
         </div>
@@ -450,7 +452,7 @@ function GroupPageInner({
               </>
             )}
           </p>
-          <h1 className="mt-1 text-2xl font-extrabold text-white">
+          <h1 className="mt-1 text-2xl font-display font-extrabold text-white">
             {members.length} of {match.size} GMs in
           </h1>
           {gauntlet ? (
@@ -699,7 +701,7 @@ function GroupPageInner({
             Group draft &middot; <PoolLabel id={match.category} name={cat} /> &middot; {match.size} GMs &middot;
             you&rsquo;re hosting
           </p>
-          <h1 className="mt-1 text-2xl font-extrabold text-white">
+          <h1 className="mt-1 text-2xl font-display font-extrabold text-white">
             {sealed ? `${members.length - waiting.length} of ${members.length} lists in` : "Draft in progress"}
           </h1>
         </div>
@@ -762,7 +764,7 @@ function GroupPageInner({
     return (
       <Shell>
         <div className="flex flex-col items-center gap-3 py-16 text-center">
-          <h1 className="text-2xl font-extrabold text-white">This draft is already underway</h1>
+          <h1 className="text-2xl font-display font-extrabold text-white">This draft is already underway</h1>
           <BackButton to={backTargetOf(match)} />
         </div>
       </Shell>
@@ -804,7 +806,7 @@ function GroupPageInner({
         <p className="text-xs font-bold uppercase tracking-widest text-lime-400">
           Group draft &middot; <PoolLabel id={match.category} name={cat} /> &middot; {match.size} GMs
         </p>
-        <h1 className="mt-1 text-2xl font-extrabold text-white">Submit your sealed list</h1>
+        <h1 className="mt-1 text-2xl font-display font-extrabold text-white">Submit your sealed list</h1>
       </div>
       {!live && match.list_deadline && (
         <div className="-mt-1 flex justify-center">
@@ -1105,7 +1107,7 @@ function GroupResultsView({
           <p id="champion-h" className="text-xs uppercase tracking-widest text-neutral-400">
             Champion
           </p>
-          <p className="mt-1 text-3xl font-extrabold text-lime-300">
+          <p className="mt-1 text-3xl font-display font-extrabold text-lime-300">
             {state.teams
               ? // Tag Team: the winning team, and who was on it.
                 `Team ${state.teams[results.champion] + 1}${me >= 0 && state.teams[me] === state.teams[results.champion] ? " (you!)" : ""}`

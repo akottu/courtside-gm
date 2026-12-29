@@ -30,7 +30,7 @@ export default function HlPlayerCard({ player, revealed, verdict = null, label }
       />
       <div className="min-w-0 flex-1 sm:order-3 sm:flex-none">
         <p className="text-2xs font-bold uppercase tracking-[0.16em] text-neutral-500 sm:hidden">{label}</p>
-        <p className="text-lg font-extrabold text-white sm:text-2xl" style={{ textWrap: "balance" }}>
+        <p className="text-lg font-display font-extrabold text-white sm:text-2xl" style={{ textWrap: "balance" }}>
           {player.name}
         </p>
         <p className="mt-0.5 text-xs text-neutral-400 sm:text-sm">{playerLine(player)}</p>

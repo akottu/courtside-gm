@@ -148,7 +148,7 @@ function Hub({ run, onPlay, onNewRun }: { run: SavedRun | null; onPlay: () => vo
             <p className="inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.14em] text-emerald-300">
               <Icon name="candle" className="text-base" /> Survivor{streak > 0 ? " · your run" : ""}
             </p>
-            <h1 className="mt-2 text-[34px] font-extrabold tracking-tight text-white sm:text-[40px]">
+            <h1 className="mt-2 text-[34px] font-display font-extrabold tracking-tight text-white sm:text-[40px]">
               {streak > 0 ? `${wins(streak)} and counting` : "How long can one team last?"}
             </h1>
             <p className="mt-1.5 text-[15px] text-neutral-200">
@@ -161,7 +161,7 @@ function Hub({ run, onPlay, onNewRun }: { run: SavedRun | null; onPlay: () => vo
           <div className="flex min-w-0 flex-[1_1_260px] flex-col gap-2">
             <button
               onClick={onPlay}
-              className="inline-flex min-h-[60px] items-center justify-center gap-2.5 rounded-2xl bg-emerald-300 text-xl font-extrabold text-neutral-950 transition hover:bg-emerald-200 active:scale-[0.98]"
+              className="inline-flex min-h-[60px] items-center justify-center gap-2.5 rounded-2xl bg-emerald-300 text-xl font-display font-extrabold text-neutral-950 transition hover:bg-emerald-200 active:scale-[0.98]"
             >
               <Icon name="play_arrow" className="text-2xl" /> {streak > 0 ? "Pick up the run" : "Start a run"}
             </button>
@@ -207,7 +207,7 @@ function Replace({ run, onSign }: { run: SavedRun; onSign: (player: Player | nul
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-emerald-300">
             {wins(run.round - 1)} · round {run.round} next
           </p>
-          <h1 className="text-2xl font-extrabold text-white">{retiree.name} retires</h1>
+          <h1 className="text-2xl font-display font-extrabold text-white">{retiree.name} retires</h1>
           <p className="text-sm text-neutral-400">
             Your best player ({retiree.rating}) hangs it up. Pick his replacement at {labels[slot]}; a player out of
             position plays below his rating.

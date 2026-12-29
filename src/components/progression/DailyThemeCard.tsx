@@ -184,7 +184,7 @@ export default function DailyThemeCard({
           {past && <span className="text-emerald-300/60"> &middot; yesterday</span>}
         </h2>
         <div className="mt-1.5 flex items-center justify-between gap-3">
-          <p className="min-w-0 flex items-center gap-2.5 text-[22px] font-extrabold text-white">
+          <p className="min-w-0 flex items-center gap-2.5 text-[22px] font-display font-extrabold text-white">
             <ThemeMark theme={shownTheme} className="text-[26px]" />
             <span className="min-w-0">{shownTheme.name}</span>
           </p>

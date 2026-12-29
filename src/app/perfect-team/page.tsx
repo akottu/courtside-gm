@@ -107,7 +107,7 @@ function PerfectTeamInner() {
             {/* Not over a try reopened on its recap: its time is on the board. */}
             {!restored && <PuzzleClock seconds={seconds} done={lockedIn} />}
           </div>
-          <h1 className="text-2xl font-extrabold text-white">
+          <h1 className="text-2xl font-display font-extrabold text-white">
             Perfect Team · <PoolLabel id={ref.category} />
           </h1>
           <p className="text-sm text-neutral-400">

@@ -89,7 +89,7 @@ export default function PerfectTeamBoard({
 
       {locked && best && percent !== null && score !== null && (
         <div className="flex flex-col gap-2 rounded-2xl border border-violet-400/40 bg-violet-400/5 px-5 py-4 text-center">
-          <p className="text-3xl font-black text-white">
+          <p className="text-3xl font-display font-black text-white">
             {perfect ? "Perfect team!" : `${(best.score - score).toFixed(1)} short of perfect`}
           </p>
           <p className="text-sm text-neutral-300">

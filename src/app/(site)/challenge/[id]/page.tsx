@@ -59,7 +59,7 @@ export default function ChallengePage({ params }: { params: { id: string } }) {
       <main className="mx-auto flex min-h-screen max-w-lg flex-col gap-8 px-4 py-8">
         <div className="text-center">
           <p className="text-xs font-bold uppercase tracking-widest text-brand-400">Challenge Result</p>
-          <h1 className="mt-2 text-2xl font-extrabold text-white">
+          <h1 className="mt-2 text-2xl font-display font-extrabold text-white">
             {challengeWinner === "tie"
               ? "Tied!"
               : challengeWinner === "creator"
@@ -105,7 +105,7 @@ export default function ChallengePage({ params }: { params: { id: string } }) {
       <div className="flex flex-col items-center gap-3">
         <Avatar name={challenge.creator_name} url={challenge.creator_avatar} size={64} />
         <div>
-          <h1 className="text-xl font-extrabold text-white">
+          <h1 className="text-xl font-display font-extrabold text-white">
             <GmLabel name={challenge.creator_name} style={challenge.creator_avatar} />
           </h1>
           <p className="mt-1 text-sm text-neutral-400">challenged you</p>

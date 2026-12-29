@@ -557,7 +557,7 @@ export default function CpuPage() {
               <SectionLabel id="quick-h">Quick pick</SectionLabel>
               <div className="grid gap-3 sm:grid-cols-3">
                 <div className={`${playCard} flex min-h-[132px] flex-col justify-between gap-3.5 p-4`}>
-                  <span className="flex items-center gap-2.5 text-xl font-extrabold text-white">
+                  <span className="flex items-center gap-2.5 text-xl font-display font-extrabold text-white">
                     <Icon name="casino" className="text-brand-400" /> Random pool
                   </span>
                   <button

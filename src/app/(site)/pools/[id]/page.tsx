@@ -51,7 +51,7 @@ export default function PoolDetailPage({ params }: { params: { id: string } }) {
         · {pool.group}
       </nav>
       <header className="flex flex-col gap-2">
-        <h1 className="text-3xl font-extrabold text-white" style={{ textWrap: "balance" }}>
+        <h1 className="text-3xl font-display font-extrabold text-white" style={{ textWrap: "balance" }}>
           {pool.name} NBA Draft
         </h1>
         <p className="text-[15px] leading-relaxed text-neutral-300">

@@ -64,7 +64,7 @@ export default function CenturyCelebration({
         <FlickerFlame className="text-5xl" />
         <p
           id="century-h"
-          className="mt-1 text-3xl font-black uppercase tracking-wider text-white"
+          className="mt-1 text-3xl font-display font-black uppercase tracking-wider text-white"
           style={{ animation: "century-pop 600ms ease-out both" }}
         >
           Triple digits

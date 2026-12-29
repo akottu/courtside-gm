@@ -64,7 +64,7 @@ export default function SharePageClient({ params }: Props) {
           <p className="text-xs font-bold uppercase tracking-widest text-brand-400">
             {catLabel} &middot; vs {opponent}
           </p>
-          <p className={`mt-2 text-4xl font-extrabold ${won ? "text-emerald-400" : "text-red-400"}`}>
+          <p className={`mt-2 text-4xl font-display font-extrabold ${won ? "text-emerald-400" : "text-red-400"}`}>
             {won ? "Won" : "Lost"} {score}
           </p>
           {lineup.length > 0 && (
@@ -123,7 +123,7 @@ export default function SharePageClient({ params }: Props) {
         unoptimized
         className="w-full rounded-2xl border border-neutral-800"
       />
-      <h1 className="text-2xl font-extrabold text-white">Think you can beat that?</h1>
+      <h1 className="text-2xl font-display font-extrabold text-white">Think you can beat that?</h1>
       <p className="text-sm text-neutral-400">
         Courtside GM is a blind-bid NBA draft. $25, five roster slots, then your lineup plays a 7-game series.
       </p>

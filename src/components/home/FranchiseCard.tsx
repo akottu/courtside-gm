@@ -104,7 +104,7 @@ export default function FranchiseCard({ expanded, onToggle }: { expanded: boolea
           Franchise of the month
         </h2>
         <div className="mt-1.5 flex items-center justify-between gap-3">
-          <p className="min-w-0 flex items-center gap-2 text-[22px] font-extrabold text-white">
+          <p className="min-w-0 flex items-center gap-2 text-[22px] font-display font-extrabold text-white">
             <Icon name={EVENT_ICONS.franchise} className="text-orange-300" />
             {monthName(month)}
           </p>
