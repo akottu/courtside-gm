@@ -109,7 +109,8 @@ export default function FranchiseCard({ expanded, onToggle }: { expanded: boolea
             {monthName(month)}
           </p>
           <span className="inline-flex shrink-0 items-center gap-1 text-xs text-neutral-400">
-            <Icon name="schedule" /> {mounted ? `${daysLeft} day${daysLeft === 1 ? "" : "s"} left` : null}
+            <Icon name="schedule" />{" "}
+            <span className="font-mono">{mounted ? `${daysLeft} day${daysLeft === 1 ? "" : "s"} left` : null}</span>
           </span>
         </div>
       </div>
@@ -117,7 +118,7 @@ export default function FranchiseCard({ expanded, onToggle }: { expanded: boolea
         {standing?.rank ? (
           // Like the other boards' cards (RankLine): "Ranked 1st · Power 102.0 · Money $45".
           <>
-            Ranked <span className="font-bold text-orange-300">{ordinal(standing.rank)}</span>
+            Ranked <span className="font-mono font-bold text-orange-300">{ordinal(standing.rank)}</span>
             {standing.score !== undefined && standing.score !== null && (
               <>
                 <span className="text-neutral-500"> &middot; </span>

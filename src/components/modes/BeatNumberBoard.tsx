@@ -36,12 +36,12 @@ export default function BeatNumberBoard({
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-neutral-800 bg-surface px-4 py-3 text-sm text-neutral-300">
         <p>
-          Spent <span className="text-lg font-black tabular-nums text-white">${spent}</span> · par{" "}
+          Spent <span className="text-lg font-black font-mono text-white">${spent}</span> · par{" "}
           <span className="font-bold text-violet-300">${puzzle.par}</span>
         </p>
         <p>
-          Your power <span className="font-black tabular-nums text-white">{full ? mine.score.toFixed(1) : "—"}</span> vs{" "}
-          <span className="font-black tabular-nums text-white">{puzzle.targetScore.toFixed(1)}</span>
+          Your power <span className="font-black font-mono text-white">{full ? mine.score.toFixed(1) : "—"}</span> vs{" "}
+          <span className="font-black font-mono text-white">{puzzle.targetScore.toFixed(1)}</span>
           {/* Days before the score decided it (dice did) make no such promise. */}
           {full && scoreDecides(puzzle.id) && (
             <span className={`ml-2 text-xs font-bold ${ahead ? "text-emerald-300" : "text-neutral-400"}`}>
@@ -71,7 +71,10 @@ export default function BeatNumberBoard({
                   on ? "border-violet-400 bg-violet-400/10" : "border-neutral-800 bg-surface hover:border-neutral-600"
                 } disabled:cursor-not-allowed ${blocked ? "opacity-40" : ""}`}
               >
-                <span className={`w-9 text-center text-xl font-black ${rating.className}`} style={rating.style}>
+                <span
+                  className={`w-9 text-center font-mono text-xl font-black ${rating.className}`}
+                  style={rating.style}
+                >
                   {player.rating}
                 </span>
                 <span className="flex min-w-0 flex-1 flex-col">
@@ -81,7 +84,7 @@ export default function BeatNumberBoard({
                   </span>
                   <span className="truncate text-xs text-neutral-400">{playerLine(player)}</span>
                 </span>
-                <span className="text-lg font-black tabular-nums text-brand-300">${price}</span>
+                <span className="text-lg font-black font-mono text-brand-300">${price}</span>
               </button>
             </li>
           );

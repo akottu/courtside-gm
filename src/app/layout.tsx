@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PREVIEW, SCREENSHOTS } from "@/app/_shared/seo";
+import { PREVIEW, PREVIEW_DESCRIPTION, PREVIEW_TITLE, SCREENSHOTS } from "@/app/_shared/seo";
 import localFont from "next/font/local";
 import { jerseyFontVariables } from "@/app/fonts/jerseyFonts";
 import { Analytics } from "@vercel/analytics/react";
@@ -74,8 +74,8 @@ const KEYWORDS = [
   "courtside gm",
 ];
 
-// What link previews show (iMessage, Slack, Discord, X): this title and
-// description, plus a real draft screenshot (PREVIEW, src/app/_shared/seo).
+// What link previews show (iMessage, Slack, Discord, X): a plain title and line, plus the site's card of
+// legends' jerseys (PREVIEW, src/app/_shared/seo). Search results use the title and description above them.
 // Match, group and challenge links have their own cards (their opengraph-image.tsx).
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.courtsidegm.com"),
@@ -91,15 +91,15 @@ export const metadata: Metadata = {
     type: "website",
     url: "https://www.courtsidegm.com",
     siteName: "Courtside GM",
-    title: "Courtside GM — Free NBA Draft Game | Blind Bid on Legends",
-    description: DESCRIPTION,
+    title: PREVIEW_TITLE,
+    description: PREVIEW_DESCRIPTION,
     locale: "en_US",
     images: PREVIEW,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Courtside GM — Free NBA Draft Game",
-    description: DESCRIPTION,
+    title: PREVIEW_TITLE,
+    description: PREVIEW_DESCRIPTION,
     images: [PREVIEW[0].url],
   },
   // No canonical here: it would be inherited by every page and point them all

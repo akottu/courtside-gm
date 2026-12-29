@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { SITE_NAME } from "@/content/site";
+import { STARTING_BUDGET, ROSTER_SIZE } from "@/domain/types";
+import { SERIES_GAMES } from "@/domain/simulation/simulation";
 
 /**
  * Real gameplay screenshots (public/screenshots, taken by scripts/share/capture-screenshots.mjs): the
@@ -12,11 +14,18 @@ export const SCREENSHOTS = [
 ];
 
 /**
- * The link preview: the draft screenshot. A page that sets its own openGraph
- * replaces the parent's whole object, images included, so every page names it
- * again or links from that page show a blank globe.
+ * The link preview: the site's card (app/og/home), a starting five of legends' jerseys on a court. A page that sets
+ * its own openGraph replaces the parent's whole object, images included, so every page names it again or links
+ * from that page show a blank globe. The home page links the dated card (previewFor), so a link shows that day's five.
  */
-export const PREVIEW = [SCREENSHOTS[0]];
+export const PREVIEW = [
+  { url: "/og/home", width: 1200, height: 630, alt: `${SITE_NAME}: draft NBA legends, win the series` },
+];
+export const previewFor = (day: string) => [{ ...PREVIEW[0], url: `/og/home?d=${day}` }];
+
+/** What a shared link to the site says under the card: plain words, not search keywords. */
+export const PREVIEW_TITLE = `${SITE_NAME}: draft NBA legends, win the series`;
+export const PREVIEW_DESCRIPTION = `Bid on legends with $${STARTING_BUDGET}, build a ${ROSTER_SIZE}-man lineup and play a best-of-${SERIES_GAMES}. Free in your browser, about five minutes a draft.`;
 
 /**
  * A page's metadata: its own title, description, canonical URL and link

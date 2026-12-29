@@ -209,7 +209,7 @@ export default function GameSaveIndicator(props: GameSaveIndicatorProps) {
         <p className="text-xs font-bold uppercase tracking-widest text-brand-400">Weekly Challenge</p>
         {standing ? (
           <>
-            <p className="text-2xl font-extrabold text-white">{ordinal(standing.rank)}</p>
+            <p className="font-mono text-2xl font-extrabold text-white">{ordinal(standing.rank)}</p>
             <p className="text-xs text-neutral-400">
               Your best: {standing.row.user_won ? "win" : "loss"} {standing.row.series_result}, team{" "}
               {standing.row.team_rating.toFixed(1)} on try {standing.row.tries_to_best} &middot; {standing.row.attempts}{" "}

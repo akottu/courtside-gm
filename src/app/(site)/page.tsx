@@ -4,10 +4,34 @@ import FirstVisitGate from "@/components/home/FirstVisitGate";
 import HomePage from "@/components/home/HomePage";
 import { getAdminClient } from "@/server/supabaseAdmin";
 import { COINS } from "@/domain/progression/coins";
+import { currentDay } from "@/domain/progression/missions";
+import { PREVIEW_DESCRIPTION, PREVIEW_TITLE, previewFor } from "@/app/_shared/seo";
+import { SITE_NAME, SITE_URL } from "@/content/site";
 import { loadHomeSeed, type HomeSeed } from "@/data/homeLoaders";
 
-// The home page's own canonical (the root layout sets none, so other pages don't inherit it).
-export const metadata: Metadata = { alternates: { canonical: "/" } };
+// The home page's own canonical (the root layout sets none, so other pages don't inherit it), and today's card:
+// the page rebuilds every half hour (revalidate), so a link shared today shows today's five (app/og/home).
+export function generateMetadata(): Metadata {
+  const images = previewFor(currentDay());
+  return {
+    alternates: { canonical: "/" },
+    openGraph: {
+      type: "website",
+      url: SITE_URL,
+      siteName: SITE_NAME,
+      title: PREVIEW_TITLE,
+      description: PREVIEW_DESCRIPTION,
+      locale: "en_US",
+      images,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: PREVIEW_TITLE,
+      description: PREVIEW_DESCRIPTION,
+      images: [images[0].url],
+    },
+  };
+}
 
 /**
  * Built on the server with the public cards already filled in (drafts today,

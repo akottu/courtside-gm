@@ -1,11 +1,11 @@
 // The gameplay screenshots the site shares (SCREENSHOTS, src/app/_shared/seo.ts): each is in public/ as a
-// PNG of the size it's declared at, so link previews and the structured data never point at a missing or
-// mis-sized image. Retake them with scripts/share/capture-screenshots.mjs.
+// PNG of the size it's declared at, so the structured data never points at a missing or mis-sized image.
+// Retake them with scripts/share/capture-screenshots.mjs. And the link preview, the site's card.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { PREVIEW, SCREENSHOTS } from "@/app/_shared/seo";
+import { PREVIEW, previewFor, SCREENSHOTS } from "@/app/_shared/seo";
 
 /** A PNG's width and height, from its header. */
 function pngSize(file: string): { width: number; height: number } {
@@ -22,7 +22,9 @@ test("every shared screenshot is in public/ at the size it's declared", () => {
   }
 });
 
-test("the link preview is one of the screenshots, at the size previews expect", () => {
-  assert.ok(SCREENSHOTS.includes(PREVIEW[0]));
+test("the link preview is the site's card (app/og/home), at the size previews expect; a dated one for a day", () => {
+  assert.equal(PREVIEW[0].url, "/og/home");
+  assert.ok(existsSync(join(process.cwd(), "src/app/og/home/route.tsx")));
   assert.deepEqual([PREVIEW[0].width, PREVIEW[0].height], [1200, 630]);
+  assert.deepEqual(previewFor("2027-01-05"), [{ ...PREVIEW[0], url: "/og/home?d=2027-01-05" }]);
 });
