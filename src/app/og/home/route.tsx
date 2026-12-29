@@ -98,31 +98,13 @@ function Jersey({ j, at, outline }: { j: PreviewJersey; at: (typeof FAN)[number]
 
 function Wordmark() {
   return (
-    <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+    <div style={{ display: "flex", alignItems: "baseline", gap: 8 }}>
       <div
-        style={{
-          fontFamily: "Barlow Condensed",
-          fontSize: 40,
-          color: "#fff",
-          letterSpacing: -0.5,
-          transform: "skewX(-10deg)",
-        }}
+        style={{ fontFamily: "Barlow Condensed", fontWeight: 900, fontStyle: "italic", fontSize: 44, color: "#fff" }}
       >
         COURTSIDE
       </div>
-      <div
-        style={{
-          display: "flex",
-          fontFamily: "Courtside Varsity",
-          fontSize: 34,
-          color: "#000",
-          background: BRAND,
-          borderRadius: 7,
-          padding: "2px 10px 0",
-        }}
-      >
-        GM
-      </div>
+      <div style={{ fontFamily: "Oxanium", fontWeight: 800, fontSize: 35, color: BRAND, letterSpacing: -0.5 }}>GM</div>
     </div>
   );
 }

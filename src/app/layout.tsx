@@ -18,8 +18,8 @@ import { SitePresenceProvider } from "@/hooks/sitePresence";
 import { EFFECTS_BOOT } from "@/domain/progression/effects";
 
 // The site's type (SIL Open Font License, app/fonts/*-OFL.txt): Dosis for text (globals.css), Barlow Condensed
-// for headings and the biggest text (font-display), Oxanium for numbers (font-mono). The wordmark and the result
-// headline are in Courtside Varsity, the classic jersey block at full weight (font-jersey).
+// for headings and the biggest text (font-display; its black italic for the wordmark and the result headline),
+// Oxanium for numbers (font-mono).
 const dosisFont = localFont({
   src: "./fonts/Dosis-Variable.woff2",
   variable: "--font-dosis",
@@ -31,11 +31,6 @@ const oxaniumFont = localFont({
   variable: "--font-oxanium",
   weight: "200 800",
   display: "swap",
-});
-const varsityFont = localFont({
-  src: "./fonts/CourtsideVarsity-Regular.woff2",
-  variable: "--font-varsity",
-  weight: "400",
 });
 // Geist Sans: only the player silhouettes' lettering uses it (components/ui/PlayerSilhouette),
 // so it isn't preloaded.
@@ -51,6 +46,8 @@ const recapFont = localFont({
   src: [
     { path: "./fonts/BarlowCondensed-SemiBold.woff2", weight: "600", style: "normal" },
     { path: "./fonts/BarlowCondensed-Bold.woff2", weight: "700", style: "normal" },
+    // Latin subset only: the wordmark and the series result headline.
+    { path: "./fonts/BarlowCondensed-BlackItalic.woff2", weight: "900", style: "italic" },
   ],
   variable: "--font-recap",
   display: "swap",
@@ -162,7 +159,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body
         suppressHydrationWarning
-        className={`${dosisFont.variable} ${oxaniumFont.variable} ${varsityFont.variable} ${geistSans.variable} ${recapFont.variable} ${jerseyFontVariables} antialiased bg-background text-white`}
+        className={`${dosisFont.variable} ${oxaniumFont.variable} ${geistSans.variable} ${recapFont.variable} ${jerseyFontVariables} antialiased bg-background text-white`}
       >
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         {/* The effects setting on <html data-fx> before anything paints (src/domain/progression/effects). */}

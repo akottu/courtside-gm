@@ -1,6 +1,6 @@
 """Build the link-preview cards' fonts (src/server/share/fonts): static WOFF copies of the site's fonts, since
 Satori (next/og) reads neither WOFF2 nor variable fonts. Barlow Condensed Bold for headings, Dosis 500 and 700 for
-text, Oxanium 600 for numbers, Courtside Varsity for the wordmark's GM. All SIL Open Font License (src/app/fonts).
+text, Oxanium 600 for numbers and 800 for the wordmark's GM, Barlow Condensed Black Italic for COURTSIDE. All SIL Open Font License (src/app/fonts).
 
 Usage: python3 scripts/fonts/build_card_fonts.py   (needs fonttools and brotli)"""
 import os
@@ -24,9 +24,10 @@ def main():
         ("Dosis-Variable.woff2", "dosis-500.woff", 500),
         ("Dosis-Variable.woff2", "dosis-700.woff", 700),
         ("Oxanium-Variable.woff2", "oxanium-600.woff", 600),
+        ("Oxanium-Variable.woff2", "oxanium-800.woff", 800),
     ]:
         save(instancer.instantiateVariableFont(TTFont(os.path.join(FONTS, src)), {"wght": weight}), name)
-    save(TTFont(os.path.join(FONTS, "CourtsideVarsity-Regular.woff2")), "varsity.woff")
+    save(TTFont(os.path.join(FONTS, "BarlowCondensed-BlackItalic.woff2")), "barlow-condensed-900-italic.woff")
 
 
 if __name__ == "__main__":

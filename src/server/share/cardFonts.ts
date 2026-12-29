@@ -4,8 +4,8 @@ import { join } from "node:path";
 
 /**
  * The link-preview cards' fonts (static WOFF copies of the site's: scripts/fonts/build_card_fonts.py), in the shape
- * next/og takes. Barlow Condensed for headings, Dosis for text, Oxanium for numbers, Courtside Varsity for the
- * wordmark's GM.
+ * next/og takes. Barlow Condensed for headings, Dosis for text, Oxanium for numbers (800 for the
+ * wordmark's GM), Barlow Condensed Black Italic for the wordmark's COURTSIDE.
  * The files are read from disk: the route runs on Node (an edge bundle with them went over Vercel's 1 MB limit),
  * and next.config.mjs traces src/server/share into it.
  */
@@ -15,17 +15,18 @@ const FILES = [
   { name: "Dosis", weight: 500, file: "dosis-500.woff" },
   { name: "Dosis", weight: 700, file: "dosis-700.woff" },
   { name: "Oxanium", weight: 600, file: "oxanium-600.woff" },
-  { name: "Courtside Varsity", weight: 400, file: "varsity.woff" },
+  { name: "Oxanium", weight: 800, file: "oxanium-800.woff" },
+  { name: "Barlow Condensed", weight: 900, style: "italic", file: "barlow-condensed-900-italic.woff" },
 ] as const;
 
-let loaded: Promise<{ name: string; data: ArrayBuffer; weight: 400 | 500 | 600 | 700; style: "normal" }[]> | null =
-  null;
+type CardFont = { name: string; data: ArrayBuffer; weight: 500 | 600 | 700 | 800 | 900; style: "normal" | "italic" };
+let loaded: Promise<CardFont[]> | null = null;
 export function cardFonts() {
   loaded ??= Promise.all(
     FILES.map(async (f) => ({
       name: f.name,
       weight: f.weight,
-      style: "normal" as const,
+      style: "style" in f ? f.style : ("normal" as const),
       data: toArrayBuffer(await readFile(join(DIR, f.file))),
     })),
   );

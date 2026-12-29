@@ -27,7 +27,7 @@ body {
    - Barlow Condensed (the display face): headings, big titles by name (font-display), and every all-caps label
      (DAILY DRAFT, RUN OVER, a GM's title, a YOU badge), so all labels match.
    - Dosis: everything else, buttons, tabs and inputs included.
-   - Oxanium (font-mono): numbers. Courtside Varsity (font-jersey): the wordmark's GM and the result headline. */
+   - Oxanium (font-mono): numbers. */
 @layer base {
   h1,
   h2,
@@ -36,7 +36,7 @@ body {
   }
 }
 @layer utilities {
-  .uppercase:not(.font-mono, .font-jersey, .font-mono *) {
+  .uppercase:not(.font-mono, .font-mono *) {
     font-family: theme("fontFamily.display");
   }
   /* Numbers line up in columns and don't jump as they count. */

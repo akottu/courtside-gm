@@ -9,14 +9,12 @@ const config: Config = {
   theme: {
     extend: {
       // The site's type (src/app/layout.tsx): Dosis for text, Barlow Condensed for headings and the biggest text,
-      // Oxanium for numbers (font-mono: coins, prices, bids, ratings, scores, timers), Courtside Varsity (the classic
-      // jersey block at full weight) for the wordmark and the result headline.
+      // Oxanium for numbers (font-mono: coins, prices, bids, ratings, scores, timers).
       fontFamily: {
         sans: ["var(--font-dosis)", "system-ui", "sans-serif"],
         display: ["var(--font-recap)", "Arial Narrow", "system-ui", "sans-serif"],
         recap: ["var(--font-recap)", "Arial Narrow", "system-ui", "sans-serif"],
         mono: ["var(--font-oxanium)", "ui-monospace", "SFMono-Regular", "monospace"],
-        jersey: ["var(--font-varsity)", "var(--font-recap)", "system-ui", "sans-serif"],
       },
       // Small print below text-xs (12px). Font size only; half a pixel up from the text-[11px] values they replaced,
       // because Dosis runs narrow.
