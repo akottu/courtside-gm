@@ -60,7 +60,7 @@ export default function FranchiseCoachRow({
           </span>
         )}
         <span
-          className={`w-7 text-right text-[13px] font-extrabold sm:w-8 sm:text-sm ${ratingText.className}`}
+          className={`w-7 text-right font-mono text-[13px] font-extrabold sm:w-8 sm:text-sm ${ratingText.className}`}
           style={ratingText.style}
         >
           {coach.rating}

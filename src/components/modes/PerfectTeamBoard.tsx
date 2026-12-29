@@ -83,7 +83,7 @@ export default function PerfectTeamBoard({
         </p>
         <p className="text-sm text-neutral-300">
           Power{" "}
-          <span className="text-lg font-black tabular-nums text-white">{score === null ? "—" : score.toFixed(1)}</span>
+          <span className="text-lg font-black font-mono text-white">{score === null ? "—" : score.toFixed(1)}</span>
         </p>
       </div>
 
@@ -143,7 +143,10 @@ export default function PerfectTeamBoard({
                   on ? "border-violet-400 bg-violet-400/10" : "border-neutral-800 bg-surface hover:border-neutral-600"
                 } disabled:cursor-not-allowed ${blocked ? "opacity-40" : ""}`}
               >
-                <span className={`w-9 text-center text-xl font-black ${rating.className}`} style={rating.style}>
+                <span
+                  className={`w-9 text-center font-mono text-xl font-black ${rating.className}`}
+                  style={rating.style}
+                >
                   {player.rating}
                 </span>
                 <span className="flex min-w-0 flex-1 flex-col">
@@ -153,7 +156,7 @@ export default function PerfectTeamBoard({
                   </span>
                   <span className="truncate text-xs text-neutral-400">{playerLine(player)}</span>
                 </span>
-                <span className="text-lg font-black tabular-nums text-brand-300">${price}</span>
+                <span className="text-lg font-black font-mono text-brand-300">${price}</span>
               </button>
             </li>
           );

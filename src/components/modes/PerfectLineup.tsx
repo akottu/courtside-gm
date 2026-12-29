@@ -54,12 +54,11 @@ export default function PerfectLineup({ title, breakdown, highlight = false }: P
         )}
       </div>
       <p className="px-1 text-xs text-neutral-400">
-        Ratings after position <span className="font-bold tabular-nums text-white">{strength.toFixed(1)}</span> +
-        chemistry{" "}
-        <span className={`font-bold tabular-nums ${chemistry > 0 ? "text-emerald-400" : "text-neutral-500"}`}>
+        Ratings after position <span className="font-bold font-mono text-white">{strength.toFixed(1)}</span> + chemistry{" "}
+        <span className={`font-bold font-mono ${chemistry > 0 ? "text-emerald-400" : "text-neutral-500"}`}>
           {chemistry.toFixed(1)}
         </span>{" "}
-        = <span className="font-black tabular-nums text-white">{score.toFixed(1)}</span>
+        = <span className="font-black font-mono text-white">{score.toFixed(1)}</span>
       </p>
       {groups.length > 0 ? (
         <ul className="flex flex-col gap-0.5 px-1 text-xs text-emerald-400">

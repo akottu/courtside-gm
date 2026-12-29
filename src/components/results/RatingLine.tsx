@@ -23,7 +23,7 @@ export default function RatingLine({
   const tone = change > 0 ? "text-emerald-400" : change < 0 ? "text-red-400" : "text-neutral-400";
   const diff = `(${change > 0 ? "+" : change < 0 ? "−" : "±"}${Math.abs(change)})`;
   return (
-    <p className="mx-auto mt-2 grid w-fit grid-cols-[auto_4ch_1.25rem_4ch_6ch] items-baseline gap-x-2 text-sm tabular-nums">
+    <p className="mx-auto mt-2 grid w-fit grid-cols-[auto_4ch_1.25rem_4ch_6ch] items-baseline gap-x-2 text-sm font-mono">
       <span className="pr-1 text-right font-semibold text-neutral-400">{label}</span>
       {before === null ? (
         <span className="col-span-3" />
