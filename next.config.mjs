@@ -3,6 +3,10 @@ const nextConfig = {
   // The browser journeys build the app into their own folder, so a build for them
   // doesn't touch the dev server's .next (scripts/test/journeys.ts).
   distDir: process.env.NEXT_DIST_DIR || ".next",
+  experimental: {
+    // The link preview reads its fonts from disk at run time (src/server/share/cardFonts.ts, jerseyLettering.ts).
+    outputFileTracingIncludes: { "/og/home": ["./src/server/share/fonts/*.woff", "./src/server/share/jersey/*.woff"] },
+  },
   async redirects() {
     return [
       // X-Factor is its own mode at /x-factor. It used to be a setting played on
