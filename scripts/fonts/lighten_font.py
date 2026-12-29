@@ -11,7 +11,7 @@ from fontTools.pens.recordingPen import DecomposingRecordingPen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.fontBuilder import FontBuilder
 
-CHARS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ .'-&!"
+CHARS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ .,:;'\"-&!?/+#%()$"
 SCALE = 8  # clipper works in integers
 
 

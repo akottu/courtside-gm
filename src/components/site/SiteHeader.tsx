@@ -127,7 +127,7 @@ export default function SiteHeader() {
       <div className="mx-auto flex max-w-[1120px] items-center justify-between gap-3 px-4 py-3 sm:px-6">
         <Link
           href="/"
-          className="text-[17px] font-bold tracking-tight text-neutral-200 transition hover:text-brand-400"
+          className="font-jersey text-[19px] uppercase tracking-wide text-neutral-200 transition hover:text-brand-400"
         >
           Courtside GM
         </Link>

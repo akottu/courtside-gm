@@ -217,7 +217,7 @@ export default function SeriesResult({
       }`}
     >
       <h1
-        className={`text-[34px] font-extrabold leading-none tracking-tight sm:text-[48px] ${userWonSeries ? "text-brand-400" : "text-neutral-200"}`}
+        className={`font-jersey text-[32px] leading-tight sm:text-[44px] ${userWonSeries ? "text-brand-400" : "text-neutral-200"}`}
       >
         <IconText text={headline.replace(/!$/, "")} />
       </h1>
@@ -264,11 +264,11 @@ export default function SeriesResult({
                     </span>
                     <span className="min-w-0 flex-1 text-center font-mono text-[13px] text-white sm:text-sm">
                       <span className="whitespace-nowrap">
-                        {userLabel} <strong className="text-base">{g.userScore}</strong>
+                        {userLabel} <strong className="font-mono text-base">{g.userScore}</strong>
                       </span>{" "}
                       —{" "}
                       <span className="whitespace-nowrap">
-                        {oppLabel} <strong className="text-base">{g.cpuScore}</strong>
+                        {oppLabel} <strong className="font-mono text-base">{g.cpuScore}</strong>
                       </span>
                     </span>
                     <span className={`shrink-0 text-lg font-bold ${g.userWin ? "text-emerald-400" : "text-red-500"}`}>

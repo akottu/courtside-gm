@@ -157,7 +157,8 @@ export default function WeeklyChallenge({
               </>
             ) : (
               <>
-                <Icon name="schedule" /> {mounted ? timeLeft(thisWeek.endsAt, now) : null}
+                <Icon name="schedule" />{" "}
+                <span className="font-mono">{mounted ? timeLeft(thisWeek.endsAt, now) : null}</span>
               </>
             )}
           </span>
