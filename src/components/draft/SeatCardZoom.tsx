@@ -67,7 +67,7 @@ export default function SeatCardZoom({
         <p className="mt-1 text-sm text-neutral-400">{playerLine(p)}</p>
         {showRating && (
           <p className="mt-3 flex items-baseline justify-center gap-3">
-            <TierRating rating={p.rating} shown={p.rating} className="font-bignum text-4xl font-black leading-none" />
+            <TierRating rating={p.rating} shown={p.rating} className="font-rating text-4xl font-black leading-none" />
             {adjustments.length > 0 && (
               // Its own tap: the breakdown, not shrinking the card.
               <span onClick={(e) => e.stopPropagation()}>

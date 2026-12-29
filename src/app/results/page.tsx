@@ -181,8 +181,8 @@ export default function ResultsPage() {
                 <PoolLabel id={category} /> · vs CPU
               </p>
               <p className="text-[15px] text-neutral-200">
-                Power <strong className="font-num">{userFinal.toFixed(1)}</strong> vs{" "}
-                <span className="font-num">{cpuFinal.toFixed(1)}</span>
+                Power <strong className="font-rating">{userFinal.toFixed(1)}</strong> vs{" "}
+                <span className="font-rating">{cpuFinal.toFixed(1)}</span>
               </p>
             </>
           }

@@ -10,7 +10,9 @@ import GmLabel from "@/components/ui/GmLabel";
 import { EVENT_ICONS } from "@/components/home/eventSymbols";
 import EventInfo, { prizeLine } from "@/components/home/EventInfo";
 import Icon from "@/components/ui/Icon";
-import { btnDaily, btnOutline } from "@/components/ui";
+import ChallengeCard from "@/components/home/ChallengeCard";
+import ChallengeHeading from "@/components/home/ChallengeHeading";
+import { challengeButton, challengeSideButton } from "@/components/home/challengeTones";
 
 import { Fragment, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -151,12 +153,7 @@ export default function DailyThemeCard({
   const mine = myRank > 0 && ranked ? ranked[myRank - 1] : null;
 
   return (
-    <section
-      aria-labelledby="daily-h"
-      className={`relative flex w-full min-w-0 flex-col gap-2.5 rounded-[18px] border border-emerald-900/60 bg-[#08140f] p-5 text-left md:grid md:grid-rows-subgrid ${
-        expanded ? "md:row-span-6" : "md:row-span-3"
-      }`}
-    >
+    <ChallengeCard tone="daily" labelledBy="daily-h" expanded={expanded}>
       <EventInfo title="the Daily Draft" color="#6ee7b7">
         <li>A new themed pool every day, the same for everyone. It resets at midnight Eastern.</li>
         <li>
@@ -177,30 +174,20 @@ export default function DailyThemeCard({
         <li>The top five are paid the next day: {prizeLine(REWARDS)}.</li>
         <li>Free to play even if the pool is locked for you.</li>
       </EventInfo>
-      {/* The countdown sits on the title's line, at every width. */}
-      <div className="min-w-0 pr-7 md:self-start">
-        <h2 id="daily-h" className="text-xs font-bold uppercase tracking-[0.14em] text-emerald-300">
-          <Icon name={EVENT_ICONS.daily} className="mr-1 text-sm" /> Daily draft
-          {past && <span className="text-emerald-300/60"> &middot; yesterday</span>}
-        </h2>
-        <div className="mt-1.5 flex items-center justify-between gap-3">
-          <p className="min-w-0 flex items-center gap-2.5 text-[22px] font-cardtitle font-extrabold text-white">
+      <ChallengeHeading
+        tone="daily"
+        id="daily-h"
+        icon={EVENT_ICONS.daily}
+        label="Daily draft"
+        note={past ? "yesterday" : null}
+        title={
+          <>
             <ThemeMark theme={shownTheme} className="text-[26px]" />
             <span className="min-w-0">{shownTheme.name}</span>
-          </p>
-          <span className="inline-flex shrink-0 items-center gap-1 text-xs text-neutral-400">
-            {past ? (
-              <>
-                <Icon name="flag" /> Final
-              </>
-            ) : (
-              <>
-                <Icon name="schedule" /> <span className="font-num">{mounted ? timeLeft(resetsAt, now) : null}</span>
-              </>
-            )}
-          </span>
-        </div>
-      </div>
+          </>
+        }
+        clock={{ final: past, text: mounted ? timeLeft(resetsAt, now) : null }}
+      />
       {mine ? (
         <RankLine
           past={past}
@@ -222,7 +209,7 @@ export default function DailyThemeCard({
         </p>
       )}
       <div className="mt-1 flex items-start gap-2">
-        <Link href={`/draft?daily=${dateLabel}`} className={`${btnDaily} min-h-[46px] flex-1`}>
+        <Link href={`/draft?daily=${dateLabel}`} className={challengeButton("daily")}>
           {mine && !past ? "Try again" : "Play today’s draft"}
         </Link>
         {mine && (
@@ -239,7 +226,7 @@ export default function DailyThemeCard({
             url={siteLink(`/draft?daily=${dateLabel}`)}
           />
         )}
-        <button onClick={toggle} aria-expanded={expanded} className={`${btnOutline} min-h-[46px]`}>
+        <button onClick={toggle} aria-expanded={expanded} className={challengeSideButton}>
           Standings <Icon name={expanded ? "keyboard_arrow_up" : "keyboard_arrow_down"} />
         </button>
       </div>
@@ -337,7 +324,7 @@ export default function DailyThemeCard({
                         {formatResult(e.seriesResult, e.userWon)}
                       </span>
                       <span className="flex w-14 shrink-0 flex-col items-end leading-tight">
-                        <span className="font-num text-sm font-bold text-brand-400">{e.avgRating.toFixed(1)}</span>
+                        <span className="font-rating text-sm font-bold text-brand-400">{e.avgRating.toFixed(1)}</span>
                         {i < PAID && <Coins amount={REWARDS[i]} className="text-3xs" />}
                       </span>
                     </li>
@@ -356,6 +343,6 @@ export default function DailyThemeCard({
           )}
         </>
       )}
-    </section>
+    </ChallengeCard>
   );
 }

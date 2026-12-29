@@ -119,7 +119,7 @@ export default function PlayerCard({
               </span>
             )}
             <span
-              className={`w-7 text-right font-num text-[13px] font-extrabold sm:w-8 sm:text-sm ${ratingText.className}`}
+              className={`w-7 text-right font-rating text-[13px] font-extrabold sm:w-8 sm:text-sm ${ratingText.className}`}
               style={ratingText.style}
             >
               {player.rating}
@@ -167,7 +167,7 @@ export default function PlayerCard({
               {/* As tall as the jersey beside it: Oxanium's digits are 0.69em tall, so 72px makes them about 50px, the
                   jersey's drawn height in its 64px box. */}
               <span
-                className={`font-bignum text-[72px] font-extrabold leading-[0.8] tracking-tight ${ratingText.className}`}
+                className={`font-rating text-[72px] font-extrabold leading-[0.8] tracking-tight ${ratingText.className}`}
                 style={ratingText.style}
               >
                 {player.rating}

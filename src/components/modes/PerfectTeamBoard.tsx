@@ -83,7 +83,7 @@ export default function PerfectTeamBoard({
         </p>
         <p className="text-sm text-neutral-300">
           Power{" "}
-          <span className="text-lg font-black font-num text-white">{score === null ? "—" : score.toFixed(1)}</span>
+          <span className="text-lg font-black font-rating text-white">{score === null ? "—" : score.toFixed(1)}</span>
         </p>
       </div>
 
@@ -144,7 +144,7 @@ export default function PerfectTeamBoard({
                 } disabled:cursor-not-allowed ${blocked ? "opacity-40" : ""}`}
               >
                 <span
-                  className={`w-9 text-center font-num text-xl font-black ${rating.className}`}
+                  className={`w-9 text-center font-rating text-xl font-black ${rating.className}`}
                   style={rating.style}
                 >
                   {player.rating}

@@ -996,7 +996,7 @@ function HostBidView({ matchId }: { matchId: string }) {
                       return (
                         <tr key={p.id} className="border-b border-neutral-800/50">
                           <td className="font-player py-1.5 pr-3 font-semibold text-white">{p.name}</td>
-                          <td className="py-1.5 pr-3 text-right font-num text-neutral-400">{p.rating}</td>
+                          <td className="py-1.5 pr-3 text-right font-rating text-neutral-400">{p.rating}</td>
                           <td className="py-1.5">
                             {playerBids.length === 0 ? (
                               <span className="text-neutral-700">—</span>

@@ -71,7 +71,7 @@ export default function GroupDraftHistory({ state, me }: { state: GroupState; me
                   <span className="flex h-6 w-6 items-center justify-center justify-self-center rounded-full bg-neutral-700/60 text-2xs font-bold text-neutral-300">
                     {h.round}
                   </span>
-                  <TierRating rating={h.player.rating} className="text-center font-num text-sm font-bold" />
+                  <TierRating rating={h.player.rating} className="text-center font-rating text-sm font-bold" />
                   <span className="min-w-0 leading-tight">
                     <span className="font-player block truncate text-sm font-medium text-neutral-100">
                       {h.player.name}

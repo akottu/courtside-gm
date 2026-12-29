@@ -65,7 +65,7 @@ export default function FranchiseCoachLot({
         <div className="min-w-0">
           <p className="truncate font-player text-sm leading-tight text-white">{c.name}</p>
           <p className="truncate text-xs leading-tight text-neutral-400">
-            <span className={`font-num font-bold ${rating.className}`} style={rating.style}>
+            <span className={`font-rating font-bold ${rating.className}`} style={rating.style}>
               {c.rating}
             </span>{" "}
             · HC

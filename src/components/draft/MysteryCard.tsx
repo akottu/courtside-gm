@@ -36,7 +36,7 @@ export default function MysteryCard({ revealed }: { revealed: RevealedHints }) {
           </div>
         </div>
         <span
-          className="shrink-0 font-bignum text-2xl font-extrabold"
+          className="shrink-0 font-rating text-2xl font-extrabold"
           style={{ color: revealed.tierColor ?? "#525252" }}
         >
           {revealed.rating ?? "??"}

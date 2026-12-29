@@ -89,7 +89,7 @@ export default function PoolDetailPage({ params }: { params: { id: string } }) {
               {shown.map((p) => (
                 <tr key={`${p.id}-${p.season ?? ""}`} className="border-t border-neutral-800/70">
                   <td className="font-player px-3 py-2 font-semibold text-white">{p.name}</td>
-                  <td className="px-3 py-2 text-right font-num font-bold">
+                  <td className="px-3 py-2 text-right font-rating font-bold">
                     <TierRating rating={p.rating} />
                   </td>
                   <td className="px-3 py-2 font-badge text-neutral-400">{p.positions.join("/")}</td>

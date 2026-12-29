@@ -41,9 +41,9 @@ export default function LineupHeader({
       <div className="flex items-baseline gap-3">
         {rating !== null &&
           (century ? (
-            <CenturyPower power={rating} className="font-bignum text-2xl font-extrabold" plainClass="text-white" />
+            <CenturyPower power={rating} className="font-rating text-2xl font-extrabold" plainClass="text-white" />
           ) : (
-            <span className="font-bignum text-2xl font-extrabold text-white">{rating.toFixed(1)}</span>
+            <span className="font-rating text-2xl font-extrabold text-white">{rating.toFixed(1)}</span>
           ))}
         {result && (
           <span className={`text-xs font-semibold ${result.won ? "text-emerald-400" : "text-red-400"}`}>

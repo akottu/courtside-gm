@@ -40,8 +40,8 @@ export default function BeatNumberBoard({
           <span className="font-money font-bold text-violet-300">${puzzle.par}</span>
         </p>
         <p>
-          Your power <span className="font-black font-num text-white">{full ? mine.score.toFixed(1) : "—"}</span> vs{" "}
-          <span className="font-black font-num text-white">{puzzle.targetScore.toFixed(1)}</span>
+          Your power <span className="font-black font-rating text-white">{full ? mine.score.toFixed(1) : "—"}</span> vs{" "}
+          <span className="font-black font-rating text-white">{puzzle.targetScore.toFixed(1)}</span>
           {/* Days before the score decided it (dice did) make no such promise. */}
           {full && scoreDecides(puzzle.id) && (
             <span className={`ml-2 text-xs font-bold ${ahead ? "text-emerald-300" : "text-neutral-400"}`}>
@@ -72,7 +72,7 @@ export default function BeatNumberBoard({
                 } disabled:cursor-not-allowed ${blocked ? "opacity-40" : ""}`}
               >
                 <span
-                  className={`w-9 text-center font-num text-xl font-black ${rating.className}`}
+                  className={`w-9 text-center font-rating text-xl font-black ${rating.className}`}
                   style={rating.style}
                 >
                   {player.rating}

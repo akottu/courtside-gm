@@ -79,7 +79,7 @@ export default function FranchiseLotCard({
         <div className="min-w-0">
           <p className="font-player truncate text-sm font-bold leading-tight text-white">{lot.player.name}</p>
           <p className="truncate text-xs leading-tight text-neutral-400">
-            <span className={`font-num font-bold ${rating.className}`} style={rating.style}>
+            <span className={`font-rating font-bold ${rating.className}`} style={rating.style}>
               {lot.player.rating}
             </span>{" "}
             · {lot.player.positions.join("/")}

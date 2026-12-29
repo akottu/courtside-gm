@@ -33,7 +33,7 @@ const H = CARD_SIZE.height;
 const BRAND = "#F59E0B";
 const BRAND_TEXT = "#FBBF24";
 /** The wordmark's GM (tailwind.config.ts gold). */
-const GOLD = "#FBBF24";
+const GOLD = "#F59E0B";
 
 /** The five's places: the middle (biggest) one first, then inner left, inner right, outer left, outer right. */
 const FAN = [

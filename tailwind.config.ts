@@ -46,9 +46,11 @@ const config: Config = {
         money: font("oxanium", "ui-monospace", "monospace"),
         /** Badges, chips and tags: YOU, NEW, positions, traits. */
         badge: font("graduate", "Georgia", "serif"),
-        /** Hero numbers: a rating on a player's card, a big streak or score. */
+        /** Hero numbers: a big streak, score or GM rating. */
         bignum: font("oxanium", "ui-monospace", "monospace"),
-        /** Every other number: ratings in lists, ranks, scores, stats, timers, counts. */
+        /** A player's rating and a team's power, at every size (a card's big rating, a list's, Power 83.4). */
+        rating: font("oxanium", "ui-monospace", "monospace"),
+        /** Every other number: ranks, scores, stats, timers, counts, a GM's rating. */
         num: font("graduate", "Georgia", "serif"),
         /** A recap's headline. */
         recaphead: font("bangers", "Impact", "sans-serif"),
@@ -69,8 +71,8 @@ const config: Config = {
       colors: {
         /** The page (also --background in globals.css). */
         background: "#0a0a0a",
-        /** The wordmark's GM and the favicon. */
-        gold: "#fbbf24",
+        /** The wordmark's GM and the favicon (amber, like brand-500). */
+        gold: "#f59e0b",
         foreground: "var(--foreground)",
         /** The site's accent: calls to action, highlights, selection. Change the brand here. */
         brand: {

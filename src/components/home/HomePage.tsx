@@ -65,7 +65,7 @@ export default function HomePage({
         <PageMain className="gap-7 pt-7">
           {!loading && !user ? (
             <section className="flex flex-col gap-4">
-              <h1 className="text-[46px] font-title font-extrabold leading-[0.95] tracking-tight text-white sm:text-[60px]">
+              <h1 className="font-title text-[28px] leading-[1.05] text-white sm:text-[44px]">
                 Draft your squad.
                 <br />
                 <span className="text-brand-500">Outsmart the market.</span>
@@ -86,9 +86,9 @@ export default function HomePage({
               </ol>
             </section>
           ) : (
-            // One centered line at every width: the line is about 13.3em wide in the display face, so the size is the
-            // page's width (less its padding) over 14, up to 48px on wide screens.
-            <h1 className="whitespace-nowrap text-center text-[clamp(16px,calc((100vw-40px)/14),48px)] font-extrabold leading-tight tracking-tight text-white">
+            // One small centered line at every width: the line is about 24em wide in the title face (Bungee), so the
+            // size is the page's width (less its padding) over 25, up to 26px on wide screens.
+            <h1 className="whitespace-nowrap text-center text-[clamp(12px,calc((100vw-40px)/25),26px)] leading-tight text-white">
               Draft your squad. <span className="text-brand-500">Outsmart the market.</span>
             </h1>
           )}
