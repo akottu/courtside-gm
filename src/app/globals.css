@@ -10,10 +10,36 @@
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  /* Dosis (layout.tsx), a touch heavier than regular so its thin strokes hold up on the dark background. */
+  font-family:
+    var(--font-dosis),
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    Helvetica,
+    Arial,
+    sans-serif;
+  font-weight: 500;
 }
 
+/* Headings, and the extrabold and black text that does a heading's job (card titles, big buttons), are in the
+   display face; numbers set in font-mono keep it. */
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: theme("fontFamily.display");
+  }
+}
 @layer utilities {
+  :is(.font-extrabold, .font-black):not(.font-mono, .font-mono *, .font-jersey) {
+    font-family: theme("fontFamily.display");
+  }
+  /* Numbers line up in columns and don't jump as they count. */
+  .font-mono {
+    font-variant-numeric: tabular-nums;
+  }
   .text-balance {
     text-wrap: balance;
   }

@@ -24,7 +24,7 @@ export default function RankLine({
 }) {
   return (
     <p className="text-[15px] text-neutral-200">
-      {past ? "Finished" : "Ranked"} <span className={`font-bold ${rankClass}`}>{ordinal(rank)}</span>
+      {past ? "Finished" : "Ranked"} <span className={`font-mono font-bold ${rankClass}`}>{ordinal(rank)}</span>
       <span className="text-neutral-500"> &middot; </span>
       Result{" "}
       <span className={`font-mono font-bold ${won ? "text-emerald-400" : "text-red-400"}`}>

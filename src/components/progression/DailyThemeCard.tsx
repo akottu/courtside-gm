@@ -195,7 +195,7 @@ export default function DailyThemeCard({
               </>
             ) : (
               <>
-                <Icon name="schedule" /> {mounted ? timeLeft(resetsAt, now) : null}
+                <Icon name="schedule" /> <span className="font-mono">{mounted ? timeLeft(resetsAt, now) : null}</span>
               </>
             )}
           </span>

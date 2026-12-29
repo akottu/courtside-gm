@@ -83,7 +83,8 @@ export default function ModeOfTheWeekCard({ expanded, onToggle }: { expanded: bo
               </>
             ) : (
               <>
-                <Icon name="schedule" /> {mounted ? timeLeft(week.endsAt, now) : null}
+                <Icon name="schedule" />{" "}
+                <span className="font-mono">{mounted ? timeLeft(week.endsAt, now) : null}</span>
               </>
             )}
           </span>
