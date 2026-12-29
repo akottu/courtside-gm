@@ -6,6 +6,7 @@ import { EVENT_ICONS } from "@/components/home/eventSymbols";
 import EventInfo from "@/components/home/EventInfo";
 import Icon from "@/components/ui/Icon";
 import ChallengeCard from "@/components/home/ChallengeCard";
+import MonthMark from "@/components/franchise/MonthMark";
 import ChallengeHeading from "@/components/home/ChallengeHeading";
 import { challengeButton, challengeSideButton } from "@/components/home/challengeTones";
 import { useAuth } from "@/hooks/AuthContext";
@@ -100,7 +101,12 @@ export default function FranchiseCard({ expanded, onToggle }: { expanded: boolea
         id="franchise-h"
         icon={EVENT_ICONS.franchise}
         label="Franchise of the month"
-        title={monthName(month)}
+        title={
+          <>
+            <MonthMark month={month} className="text-orange-300" />
+            {monthName(month)}
+          </>
+        }
         clock={{ text: mounted ? `${daysLeft} day${daysLeft === 1 ? "" : "s"} left` : null }}
       />
       <p className={`text-[15px] ${standing?.rank ? "text-neutral-200" : "text-neutral-300"}`}>

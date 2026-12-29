@@ -232,3 +232,9 @@ playing_cards
 lock_open_right
 road
 u_turn_left
+
+# Franchise months (components/franchise/MonthMark)
+umbrella
+local_florist
+beach_access
+icecream
