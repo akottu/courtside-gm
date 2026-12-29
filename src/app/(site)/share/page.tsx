@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { cardFromParams, shareDescription, shareTitle } from "@/domain/site/shareCards";
+import { PREVIEW_TITLE } from "@/app/_shared/seo";
 import SharePageClient from "./SharePageClient";
 
 type Search = Record<string, string | string[] | undefined>;
@@ -13,7 +14,8 @@ function toParams(search: Search): URLSearchParams {
 export async function generateMetadata({ searchParams }: { searchParams: Search }): Promise<Metadata> {
   const q = toParams(searchParams);
   const card = cardFromParams(q);
-  const title = shareTitle(card);
+  // Nothing to show: the site's own title, the same as the home page's.
+  const title = card.kind === "default" ? PREVIEW_TITLE : shareTitle(card);
   const description = shareDescription(card);
   const image = `/share/og?${q.toString()}`;
   return {

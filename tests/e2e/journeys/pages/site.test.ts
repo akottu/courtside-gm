@@ -18,6 +18,7 @@ import { categoryName } from "@/domain/simulation/stats";
 import type { Player } from "@/domain/types";
 import { appUrl, assertNoPageErrors, signedInPage, useBrowser, visitorPage } from "../../../helpers/journey";
 import { textOf, visitorOn } from "../../../helpers/journeyPages";
+import { PREVIEW_TITLE } from "@/app/_shared/seo";
 
 const browser = useBrowser();
 const PLAYERS = playersData as Player[];
@@ -97,7 +98,10 @@ test("/share with made-up player ids and no kind shows the plain invite, with no
 test("/share with no result to show has the site's name as its title, once", async () => {
   const jp = await visitorOn(browser(), "/share?k=nonsense");
   await jp.page.getByRole("heading", { name: "Think you can beat that?" }).waitFor();
-  assert.equal(await jp.page.title(), "Courtside GM");
+  // The site's own title (the home page's), with the name in it once: not "… | Courtside GM" on top.
+  const title = await jp.page.title();
+  assert.equal(title, PREVIEW_TITLE);
+  assert.equal(title.split("Courtside GM").length - 1, 1, title);
   await jp.context.close();
 });
 
