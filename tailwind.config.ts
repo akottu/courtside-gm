@@ -54,10 +54,11 @@ const config: Config = {
         recaphead: font("bangers", "Impact", "sans-serif"),
         /** A recap's story. */
         recapstory: font("zilla-slab", "Georgia", "serif"),
-        /** The wordmark's COURTSIDE (components/ui/Wordmark). */
-        logo: font("barlow-condensed", "Arial Narrow", "sans-serif"),
+        /** The wordmark's COURTSIDE (components/ui/Wordmark), and the stripe laid over it. */
+        logo: font("bungee", "Impact", "sans-serif"),
+        "logo-stripe": font("bungee-inline", "Impact", "sans-serif"),
         /** The wordmark's GM. */
-        "logo-gm": font("oxanium", "ui-monospace", "monospace"),
+        "logo-gm": font("bungee", "Impact", "sans-serif"),
       },
       // Small print below text-xs (12px). Font size only; half a pixel up from the text-[11px] values they replaced.
       fontSize: {
@@ -68,6 +69,8 @@ const config: Config = {
       colors: {
         /** The page (also --background in globals.css). */
         background: "#0a0a0a",
+        /** The wordmark's GM and the favicon. */
+        gold: "#fbbf24",
         foreground: "var(--foreground)",
         /** The site's accent: calls to action, highlights, selection. Change the brand here. */
         brand: {

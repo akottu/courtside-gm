@@ -23,13 +23,12 @@ const bungee = localFont({
   weight: "400",
   display: "swap",
 });
-// Card and challenge titles, modes and pools.
+// Card and challenge titles, modes and pools, and the wordmark's stripe.
 const bungeeInline = localFont({
   src: "./BungeeInline-Regular.woff2",
   variable: "--font-bungee-inline",
   weight: "400",
   display: "swap",
-  preload: false,
 });
 // Section labels.
 const rye = localFont({
@@ -54,15 +53,13 @@ const graduate = localFont({
   weight: "400",
   display: "swap",
 });
-// Small print, and the wordmark's black italic.
+// Small print.
 const barlowCondensed = localFont({
   src: [
     { path: "./BarlowCondensed-Regular.woff2", weight: "400", style: "normal" },
     { path: "./BarlowCondensed-Medium.woff2", weight: "500", style: "normal" },
     { path: "./BarlowCondensed-SemiBold.woff2", weight: "600", style: "normal" },
     { path: "./BarlowCondensed-Bold.woff2", weight: "700", style: "normal" },
-    // Latin subset only: the wordmark.
-    { path: "./BarlowCondensed-BlackItalic.woff2", weight: "900", style: "italic" },
   ],
   variable: "--font-barlow-condensed",
   display: "swap",
