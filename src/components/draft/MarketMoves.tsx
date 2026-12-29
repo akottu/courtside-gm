@@ -17,10 +17,10 @@ const CLOSED_COLS =
 
 /** A move as "+3", "−2" or "±0" (or "–" for no move at all), with its color. */
 function Move({ delta, none = "–" }: { delta: number | null; none?: string }) {
-  if (delta === null) return <span className="text-right font-num text-2xs text-neutral-700">{none}</span>;
+  if (delta === null) return <span className="text-right font-rating text-2xs text-neutral-700">{none}</span>;
   const cls = delta > 0 ? "text-emerald-400" : delta < 0 ? "text-red-400" : "text-neutral-500";
   return (
-    <span className={`text-right font-num text-2xs font-bold ${cls}`}>
+    <span className={`text-right font-rating text-2xs font-bold ${cls}`}>
       {delta > 0 ? `+${delta}` : delta < 0 ? `−${-delta}` : "±0"}
     </span>
   );
@@ -111,7 +111,7 @@ export default function MarketMoves({
                   >
                     {whose || (onBlock ? "Up" : "–")}
                   </span>
-                  <span className="text-right font-num text-2xs text-neutral-400">{opened}</span>
+                  <span className="text-right font-rating text-2xs text-neutral-400">{opened}</span>
                   <Move delta={p.rating - opened} />
                   <Move delta={lastMove(p.id)} />
                   <Sparkline
@@ -120,7 +120,7 @@ export default function MarketMoves({
                     height={closed ? 22 : 14}
                     className={closed ? "h-5 w-full" : "h-3.5 w-full sm:h-4"}
                   />
-                  <TierRating rating={p.rating} className="text-right font-num text-xs font-bold" />
+                  <TierRating rating={p.rating} className="text-right font-rating text-xs font-bold" />
                   {closed ? null : (
                     <Icon
                       name={up ? "trending_up" : "trending_down"}

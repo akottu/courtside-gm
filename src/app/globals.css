@@ -50,6 +50,7 @@ body {
 @layer utilities {
   /* Numbers line up in columns and don't jump as they count. */
   .font-money,
+  .font-rating,
   .font-num,
   .font-bignum {
     font-variant-numeric: tabular-nums;

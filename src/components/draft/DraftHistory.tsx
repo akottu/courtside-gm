@@ -184,11 +184,11 @@ export default function DraftHistory({
                   {packages?.[entry.player.id] ? (
                     <span className="flex flex-col items-center leading-tight">
                       {packages[entry.player.id].map((p) => (
-                        <TierRating key={p.id} rating={p.rating} className="font-num text-xs font-bold" />
+                        <TierRating key={p.id} rating={p.rating} className="font-rating text-xs font-bold" />
                       ))}
                     </span>
                   ) : (
-                    <TierRating rating={entry.player.rating} className="text-center font-num text-sm font-bold" />
+                    <TierRating rating={entry.player.rating} className="text-center font-rating text-sm font-bold" />
                   )}
                   <span className="min-w-0 leading-tight">
                     <span className="font-player block truncate text-sm font-medium text-neutral-100">

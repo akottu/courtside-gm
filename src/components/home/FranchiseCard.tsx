@@ -5,7 +5,9 @@ import { useEffect, useMemo, useState } from "react";
 import { EVENT_ICONS } from "@/components/home/eventSymbols";
 import EventInfo from "@/components/home/EventInfo";
 import Icon from "@/components/ui/Icon";
-import { btnOutline } from "@/components/ui";
+import ChallengeCard from "@/components/home/ChallengeCard";
+import ChallengeHeading from "@/components/home/ChallengeHeading";
+import { challengeButton, challengeSideButton } from "@/components/home/challengeTones";
 import { useAuth } from "@/hooks/AuthContext";
 import { useFranchiseTable } from "@/hooks/useFranchiseTable";
 import { useMounted } from "@/hooks/useMounted";
@@ -66,12 +68,7 @@ export default function FranchiseCard({ expanded, onToggle }: { expanded: boolea
   const lastResult = mine.status === "done" ? (mine.data?.results.find((r) => r.month === lastMonth) ?? null) : null;
 
   return (
-    <section
-      aria-labelledby="franchise-h"
-      className={`relative flex w-full min-w-0 flex-col gap-2.5 rounded-[18px] border border-orange-900/60 bg-[#170e08] p-5 text-left md:grid md:grid-rows-subgrid ${
-        expanded ? "md:row-span-6" : "md:row-span-3"
-      }`}
-    >
+    <ChallengeCard tone="franchise" labelledBy="franchise-h" expanded={expanded}>
       <EventInfo title="Franchise of the Month" color="#fdba74">
         <li>Build a 13-man team over the calendar month from one live board everyone shares.</li>
         <li>
@@ -98,22 +95,14 @@ export default function FranchiseCard({ expanded, onToggle }: { expanded: boolea
           quarterfinalists {COINS.FRANCHISE_QUARTERFINAL}.
         </li>
       </EventInfo>
-      {/* The countdown sits on the title's line, at every width. */}
-      <div className="min-w-0 pr-7 md:self-start">
-        <h2 id="franchise-h" className="text-xs font-bold uppercase tracking-[0.14em] text-orange-300">
-          Franchise of the month
-        </h2>
-        <div className="mt-1.5 flex items-center justify-between gap-3">
-          <p className="min-w-0 flex items-center gap-2 text-[22px] font-cardtitle font-extrabold text-white">
-            <Icon name={EVENT_ICONS.franchise} className="text-orange-300" />
-            {monthName(month)}
-          </p>
-          <span className="inline-flex shrink-0 items-center gap-1 text-xs text-neutral-400">
-            <Icon name="schedule" />{" "}
-            <span className="font-num">{mounted ? `${daysLeft} day${daysLeft === 1 ? "" : "s"} left` : null}</span>
-          </span>
-        </div>
-      </div>
+      <ChallengeHeading
+        tone="franchise"
+        id="franchise-h"
+        icon={EVENT_ICONS.franchise}
+        label="Franchise of the month"
+        title={monthName(month)}
+        clock={{ text: mounted ? `${daysLeft} day${daysLeft === 1 ? "" : "s"} left` : null }}
+      />
       <p className={`text-[15px] ${standing?.rank ? "text-neutral-200" : "text-neutral-300"}`}>
         {standing?.rank ? (
           // Like the other boards' cards (RankLine): "Ranked 1st · Power 102.0 · Money $45".
@@ -122,7 +111,7 @@ export default function FranchiseCard({ expanded, onToggle }: { expanded: boolea
             {standing.score !== undefined && standing.score !== null && (
               <>
                 <span className="text-neutral-500"> &middot; </span>
-                Power <CenturyPower power={standing.score} className="font-num font-bold" plainClass="text-white" />
+                Power <CenturyPower power={standing.score} className="font-rating font-bold" plainClass="text-white" />
               </>
             )}
             {standing.money !== undefined && (
@@ -137,13 +126,10 @@ export default function FranchiseCard({ expanded, onToggle }: { expanded: boolea
         )}
       </p>
       <div className="mt-1 flex items-start gap-2">
-        <Link
-          href="/franchise"
-          className="font-button inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-[14px] bg-orange-500 px-5 text-[15px] font-extrabold text-neutral-950 transition hover:bg-orange-400"
-        >
+        <Link href="/franchise" className={challengeButton("franchise")}>
           {standing?.rank ? "Open the board" : "See the board"}
         </Link>
-        <button onClick={onToggle} aria-expanded={expanded} className={`${btnOutline} min-h-[46px]`}>
+        <button onClick={onToggle} aria-expanded={expanded} className={challengeSideButton}>
           Your team <Icon name={expanded ? "keyboard_arrow_up" : "keyboard_arrow_down"} />
         </button>
       </div>
@@ -186,6 +172,6 @@ export default function FranchiseCard({ expanded, onToggle }: { expanded: boolea
           )}
         </>
       )}
-    </section>
+    </ChallengeCard>
   );
 }

@@ -9,7 +9,9 @@ import Coins from "@/components/ui/Coins";
 import { EVENT_ICONS } from "@/components/home/eventSymbols";
 import EventInfo, { prizeLine } from "@/components/home/EventInfo";
 import Icon, { EmojiIcon } from "@/components/ui/Icon";
-import { btnOutline } from "@/components/ui";
+import ChallengeCard from "@/components/home/ChallengeCard";
+import ChallengeHeading from "@/components/home/ChallengeHeading";
+import { challengeButton, challengeSideButton } from "@/components/home/challengeTones";
 import { useAuth } from "@/hooks/AuthContext";
 import { useMounted } from "@/hooks/useMounted";
 import { useModeWeekCard } from "@/hooks/useModeOfTheWeek";
@@ -20,9 +22,6 @@ import { MODE_WEEK_PRIZES } from "@/domain/progression/coins";
 import { timeLeft } from "@/domain/progression/weeklyChallenge";
 import ModeWeekStandings from "./ModeWeekStandings";
 import UnrankedRow from "./UnrankedRow";
-
-const btnMode =
-  "inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-[14px] bg-pink-400 px-5 text-[15px] font-extrabold text-pink-950 transition hover:bg-pink-300 active:scale-[0.98]";
 
 /**
  * Mode of the Week on the home page: this week's mode, time left, your rank and
@@ -49,12 +48,7 @@ export default function ModeOfTheWeekCard({ expanded, onToggle }: { expanded: bo
   if (!enabled) return null;
 
   return (
-    <section
-      aria-labelledby="mode-week-h"
-      className={`relative flex w-full min-w-0 flex-col gap-2.5 rounded-[18px] border border-pink-900/60 bg-[#170b12] p-5 text-left md:grid md:grid-rows-subgrid ${
-        expanded ? "md:row-span-6" : "md:row-span-3"
-      }`}
-    >
+    <ChallengeCard tone="mode" labelledBy="mode-week-h" expanded={expanded}>
       <EventInfo title="the Mode of the Week" color="#f9a8d4">
         <li>
           One mode all week, Thursday to Wednesday, against a {DIFFICULTY_LABELS[shown.cpu]} CPU, the same for everyone.
@@ -65,30 +59,20 @@ export default function ModeOfTheWeekCard({ expanded, onToggle }: { expanded: bo
         <li>Free to play even if the mode or the pool is locked for you.</li>
         <li>When the week ends, the top five are paid: {prizeLine(MODE_WEEK_PRIZES)}.</li>
       </EventInfo>
-      {/* The countdown sits on the title's line, at every width. */}
-      <div className="min-w-0 pr-7 md:self-start">
-        <h2 id="mode-week-h" className="text-xs font-bold uppercase tracking-[0.14em] text-pink-300">
-          <Icon name={EVENT_ICONS.modeWeek} className="mr-1 text-sm" /> Mode of the week
-          {past && <span className="text-pink-300/60"> &middot; last week</span>}
-        </h2>
-        <div className="mt-1.5 flex items-center justify-between gap-3">
-          <p className="min-w-0 flex items-center gap-2 text-[22px] font-cardtitle font-extrabold text-white">
+      <ChallengeHeading
+        tone="mode"
+        id="mode-week-h"
+        icon={EVENT_ICONS.modeWeek}
+        label="Mode of the week"
+        note={past ? "last week" : null}
+        title={
+          <>
             {mode && <EmojiIcon emoji={mode.emoji} style={{ color: mode.color }} />}
             {mode?.name ?? shown.mode}
-          </p>
-          <span className="inline-flex shrink-0 items-center gap-1 text-xs text-neutral-400">
-            {past ? (
-              <>
-                <Icon name="flag" /> Final
-              </>
-            ) : (
-              <>
-                <Icon name="schedule" /> <span className="font-num">{mounted ? timeLeft(week.endsAt, now) : null}</span>
-              </>
-            )}
-          </span>
-        </div>
-      </div>
+          </>
+        }
+        clock={{ final: past, text: mounted ? timeLeft(week.endsAt, now) : null }}
+      />
       {me ? (
         <RankLine
           past={past}
@@ -110,11 +94,11 @@ export default function ModeOfTheWeekCard({ expanded, onToggle }: { expanded: bo
       )}
       <div className="mt-1 flex items-start gap-2">
         {loading ? null : user ? (
-          <Link href={href} className={btnMode}>
+          <Link href={href} className={challengeButton("mode")}>
             {past ? "Play this week’s" : mine === "none" || mine === null ? "Play today’s" : "Practice"}
           </Link>
         ) : (
-          <button onClick={() => void signInWithGoogle()} className={btnMode}>
+          <button onClick={() => void signInWithGoogle()} className={challengeButton("mode")}>
             Sign in to play
           </button>
         )}
@@ -132,7 +116,7 @@ export default function ModeOfTheWeekCard({ expanded, onToggle }: { expanded: bo
             url={siteLink(href)}
           />
         )}
-        <button onClick={onToggle} aria-expanded={expanded} className={`${btnOutline} min-h-[46px]`}>
+        <button onClick={onToggle} aria-expanded={expanded} className={challengeSideButton}>
           Standings <Icon name={expanded ? "keyboard_arrow_up" : "keyboard_arrow_down"} />
         </button>
       </div>
@@ -185,6 +169,6 @@ export default function ModeOfTheWeekCard({ expanded, onToggle }: { expanded: bo
           )}
         </>
       )}
-    </section>
+    </ChallengeCard>
   );
 }

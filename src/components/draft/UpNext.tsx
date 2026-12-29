@@ -35,7 +35,7 @@ export default function UpNext({ draft }: { draft: DraftState }) {
               <span className="font-player min-w-0 flex-1 truncate text-xs font-semibold text-neutral-200">
                 {p.name}
               </span>
-              <span className={`shrink-0 font-num text-xs font-bold ${rating.className}`} style={rating.style}>
+              <span className={`shrink-0 font-rating text-xs font-bold ${rating.className}`} style={rating.style}>
                 {p.rating}
               </span>
               <span className="shrink-0 text-3xs text-neutral-500">{p.positions[0]}</span>

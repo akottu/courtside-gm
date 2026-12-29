@@ -62,7 +62,7 @@ function Name({ player, dim = false }: { player: Player; dim?: boolean }) {
       <span className={`min-w-0 truncate text-xs font-semibold ${dim ? "text-neutral-400" : "text-neutral-200"}`}>
         {player.name}
       </span>
-      <span className={`shrink-0 font-num text-xs font-bold ${rating.className}`} style={rating.style}>
+      <span className={`shrink-0 font-rating text-xs font-bold ${rating.className}`} style={rating.style}>
         {player.rating}
       </span>
     </span>

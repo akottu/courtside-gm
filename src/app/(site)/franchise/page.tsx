@@ -386,7 +386,7 @@ export default function FranchisePage() {
                       <span className="font-money text-emerald-400">${t.money ?? 0}</span>
                       <span className="hidden sm:inline"> left</span>
                     </span>
-                    <CenturyPower power={t.score} className="relative w-14 text-right font-num text-sm font-bold" />
+                    <CenturyPower power={t.score} className="relative w-14 text-right font-rating text-sm font-bold" />
                     <Icon
                       name={open === t.userId ? "keyboard_arrow_up" : "keyboard_arrow_down"}
                       className="relative text-neutral-500"

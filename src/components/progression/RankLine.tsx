@@ -31,7 +31,7 @@ export default function RankLine({
         {resultFromSide(seriesResult, won)}
       </span>
       <span className="text-neutral-500"> &middot; </span>
-      Power <span className="font-num font-bold text-white">{power.toFixed(1)}</span>
+      Power <span className="font-rating font-bold text-white">{power.toFixed(1)}</span>
     </p>
   );
 }

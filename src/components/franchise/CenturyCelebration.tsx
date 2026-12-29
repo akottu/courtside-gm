@@ -69,7 +69,7 @@ export default function CenturyCelebration({
         >
           Triple digits
         </p>
-        <CenturyPower power={power} className="mt-2 font-bignum text-6xl font-black" />
+        <CenturyPower power={power} className="mt-2 font-rating text-6xl font-black" />
         <p className="mt-1 text-xs font-bold uppercase tracking-[0.2em] text-neutral-400">power</p>
         <p className="mt-4 text-sm text-neutral-300">
           Your team hit <strong className="text-white">{CENTURY_POWER}+ power</strong> in Franchise of the Month. The

@@ -148,7 +148,7 @@ export default function RosterSlot({
                   <TierRating
                     rating={entry.player.rating}
                     shown={entry.player.rating}
-                    className="w-6 text-right font-num text-sm font-bold"
+                    className="w-6 text-right font-rating text-sm font-bold"
                   />
                   <NetAdjustment
                     items={playerAdjustments({

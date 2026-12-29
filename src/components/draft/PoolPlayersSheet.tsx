@@ -149,7 +149,7 @@ export default function PoolPlayersSheet({
                     {took.by} · ${took.paid}
                   </span>
                 )}
-                <TierRating rating={p.rating} className="shrink-0 font-num text-base font-bold" />
+                <TierRating rating={p.rating} className="shrink-0 font-rating text-base font-bold" />
               </li>
             );
           })}

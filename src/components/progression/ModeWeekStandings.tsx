@@ -85,7 +85,7 @@ function Row({ row, rank, isMe }: { row: ModeWeekRow; rank: number; isMe: boolea
         {weekResult(row)}
       </span>
       <span className="flex w-14 shrink-0 flex-col items-end leading-tight" title="Final power">
-        <span className="font-num text-sm font-bold text-brand-400">{row.team_rating.toFixed(1)}</span>
+        <span className="font-rating text-sm font-bold text-brand-400">{row.team_rating.toFixed(1)}</span>
         {rank <= MODE_WEEK_PRIZES.length && <Coins amount={MODE_WEEK_PRIZES[rank - 1]} className="text-3xs" />}
       </span>
     </li>

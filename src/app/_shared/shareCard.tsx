@@ -32,6 +32,8 @@ const W = CARD_SIZE.width;
 const H = CARD_SIZE.height;
 const BRAND = "#F59E0B";
 const BRAND_TEXT = "#FBBF24";
+/** The wordmark's GM (tailwind.config.ts gold). */
+const GOLD = "#F59E0B";
 
 /** The five's places: the middle (biggest) one first, then inner left, inner right, outer left, outer right. */
 const FAN = [
@@ -92,13 +94,15 @@ function Floor() {
 
 function Wordmark() {
   return (
-    <div style={{ display: "flex", alignItems: "baseline", gap: 8 }}>
-      <div
-        style={{ fontFamily: "Barlow Condensed", fontWeight: 900, fontStyle: "italic", fontSize: 44, color: "#fff" }}
-      >
+    <div style={{ display: "flex", alignItems: "baseline", gap: 9 }}>
+      {/* COURTSIDE in Bungee with Bungee Inline over it in dark grey: only the inline stripe shows white. */}
+      <div style={{ display: "flex", position: "relative", fontFamily: "Bungee", fontSize: 38, color: "#fff" }}>
         COURTSIDE
+        <div style={{ position: "absolute", left: 0, top: 0, fontFamily: "Bungee Inline", color: "#262626" }}>
+          COURTSIDE
+        </div>
       </div>
-      <div style={{ fontFamily: "Oxanium", fontWeight: 800, fontSize: 35, color: BRAND, letterSpacing: -0.5 }}>GM</div>
+      <div style={{ fontFamily: "Bungee", fontSize: 30, color: GOLD }}>GM</div>
     </div>
   );
 }

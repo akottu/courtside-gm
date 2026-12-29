@@ -328,7 +328,7 @@ function GroupHistory({ state, defaultOpen = true }: { state: GroupState; defaul
                   <span className="flex h-6 w-6 items-center justify-center justify-self-center rounded-full bg-neutral-700/60 text-2xs font-bold text-neutral-300">
                     {h.round}
                   </span>
-                  <TierRating rating={h.player.rating} className="text-center font-num text-sm font-bold" />
+                  <TierRating rating={h.player.rating} className="text-center font-rating text-sm font-bold" />
                   <span className="font-player truncate text-sm font-medium text-neutral-100">{h.player.name}</span>
                   <span className="flex justify-center">
                     {h.how === "free" || !mine ? (

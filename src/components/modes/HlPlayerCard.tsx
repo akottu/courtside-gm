@@ -37,7 +37,7 @@ export default function HlPlayerCard({ player, revealed, verdict = null, label }
       </div>
       <p className="order-1 hidden text-2xs font-bold uppercase tracking-[0.16em] text-neutral-500 sm:block">{label}</p>
       <p
-        className={`shrink-0 font-bignum text-[64px] font-black leading-[0.8] tracking-tight sm:order-4 sm:text-7xl ${revealed ? rating.className : "text-neutral-600"}`}
+        className={`shrink-0 font-rating text-[64px] font-black leading-[0.8] tracking-tight sm:order-4 sm:text-7xl ${revealed ? rating.className : "text-neutral-600"}`}
         style={revealed ? rating.style : undefined}
         aria-live="polite"
       >

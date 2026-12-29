@@ -23,7 +23,7 @@ export default function MarketTicker({ draft }: { draft: DraftState }) {
   if (!draft.market) return null;
   const recent = [...draft.market.ticks].reverse().slice(0, 12);
   return (
-    <div className="flex items-center gap-3 overflow-hidden rounded-xl border border-neutral-800 bg-neutral-950 py-2 pl-3 font-num text-xs">
+    <div className="flex items-center gap-3 overflow-hidden rounded-xl border border-neutral-800 bg-neutral-950 py-2 pl-3 font-rating text-xs">
       <span className="z-10 shrink-0 bg-neutral-950 pr-1 font-label text-3xs font-bold uppercase tracking-widest text-neutral-500">
         {draft.phase === "done" ? "Closing bell" : "Market"}
       </span>

@@ -10,7 +10,9 @@ import EventInfo, { prizeLine } from "@/components/home/EventInfo";
 import { DIFFICULTY_LABELS } from "@/domain/cpu/cpu";
 import { challengeCpu, challengeFreshRolls } from "@/domain/progression/boardLevels";
 import Icon from "@/components/ui/Icon";
-import { btnOutline, btnWeekly } from "@/components/ui";
+import ChallengeCard from "@/components/home/ChallengeCard";
+import ChallengeHeading from "@/components/home/ChallengeHeading";
+import { challengeButton, challengeSideButton } from "@/components/home/challengeTones";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import ChallengeStandings from "./ChallengeStandings";
@@ -114,12 +116,7 @@ export default function WeeklyChallenge({
   const mine = myRank > 0 && rows ? rows[myRank - 1] : null;
 
   return (
-    <section
-      aria-labelledby="weekly-h"
-      className={`relative flex w-full min-w-0 flex-col gap-2.5 rounded-[18px] border border-sky-900/60 bg-[#08121a] p-5 text-left md:grid md:grid-rows-subgrid ${
-        expanded ? "md:row-span-6" : "md:row-span-3"
-      }`}
-    >
+    <ChallengeCard tone="weekly" labelledBy="weekly-h" expanded={expanded}>
       <EventInfo title="the Weekly Challenge" color="#7dd3fc">
         {challengeFreshRolls(shownWeek.week) ? (
           <>
@@ -140,30 +137,15 @@ export default function WeeklyChallenge({
         <li>A new challenge starts every Saturday at midnight Eastern.</li>
         <li>When the week ends, the top five are paid: {prizeLine(REWARDS)}.</li>
       </EventInfo>
-      {/* The countdown sits on the title's line, at every width. */}
-      <div className="min-w-0 pr-7 md:self-start">
-        <h2 id="weekly-h" className="text-xs font-bold uppercase tracking-[0.14em] text-sky-300">
-          <Icon name={EVENT_ICONS.weekly} className="mr-1 text-sm" /> Weekly challenge
-          {past && <span className="text-sky-300/60"> &middot; last week</span>}
-        </h2>
-        <div className="mt-1.5 flex items-center justify-between gap-3">
-          <p className="min-w-0 text-[22px] font-cardtitle font-extrabold text-white">
-            <PoolLabel id={shownWeek.category} name={shownWeek.categoryName} />
-          </p>
-          <span className="inline-flex shrink-0 items-center gap-1 text-xs text-neutral-400">
-            {past ? (
-              <>
-                <Icon name="flag" /> Final
-              </>
-            ) : (
-              <>
-                <Icon name="schedule" />{" "}
-                <span className="font-num">{mounted ? timeLeft(thisWeek.endsAt, now) : null}</span>
-              </>
-            )}
-          </span>
-        </div>
-      </div>
+      <ChallengeHeading
+        tone="weekly"
+        id="weekly-h"
+        icon={EVENT_ICONS.weekly}
+        label="Weekly challenge"
+        note={past ? "last week" : null}
+        title={<PoolLabel id={shownWeek.category} name={shownWeek.categoryName} />}
+        clock={{ final: past, text: mounted ? timeLeft(thisWeek.endsAt, now) : null }}
+      />
       {mine ? (
         <RankLine
           past={past}
@@ -183,11 +165,11 @@ export default function WeeklyChallenge({
       )}
       <div className="mt-1 flex items-start gap-2">
         {loading ? null : user ? (
-          <Link href={`/draft?challenge=${thisWeek.week}`} className={`${btnWeekly} min-h-[46px] flex-1`}>
+          <Link href={`/draft?challenge=${thisWeek.week}`} className={challengeButton("weekly")}>
             {past ? "Play this week’s" : mine ? "Try again" : "Play"}
           </Link>
         ) : (
-          <button onClick={() => void signInWithGoogle()} className={`${btnWeekly} min-h-[46px] flex-1`}>
+          <button onClick={() => void signInWithGoogle()} className={challengeButton("weekly")}>
             Sign in to play
           </button>
         )}
@@ -205,7 +187,7 @@ export default function WeeklyChallenge({
             url={siteLink(`/draft?challenge=${thisWeek.week}`)}
           />
         )}
-        <button onClick={toggle} aria-expanded={expanded} className={`${btnOutline} min-h-[46px]`}>
+        <button onClick={toggle} aria-expanded={expanded} className={challengeSideButton}>
           Standings <Icon name={expanded ? "keyboard_arrow_up" : "keyboard_arrow_down"} />
         </button>
       </div>
@@ -253,6 +235,6 @@ export default function WeeklyChallenge({
           )}
         </>
       )}
-    </section>
+    </ChallengeCard>
   );
 }

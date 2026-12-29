@@ -27,7 +27,7 @@ export default function FranchiseCoachRow({
   if (!coach)
     return (
       <div className="flex min-h-[48px] items-center gap-1.5 rounded-xl border-2 border-dashed border-neutral-800 px-1.5 text-xs">
-        <span className="w-6 shrink-0 text-center text-3xs font-bold text-neutral-600">HC</span>
+        <span className="w-6 shrink-0 text-center font-badge text-3xs text-neutral-600">HC</span>
         <span className="min-w-0 flex-1 truncate italic text-neutral-600">{empty}</span>
       </div>
     );
@@ -39,12 +39,12 @@ export default function FranchiseCoachRow({
       className="flex min-w-0 items-center gap-1.5 rounded-xl border-2 bg-gradient-to-r from-neutral-900 to-neutral-950 px-1.5 py-1.5"
       style={{ borderColor: `${FRANCHISE_COLOR}55` }}
     >
-      <span className="w-6 shrink-0 text-center text-3xs font-bold" style={{ color: FRANCHISE_COLOR }}>
+      <span className="w-6 shrink-0 text-center font-badge text-3xs" style={{ color: FRANCHISE_COLOR }}>
         HC
       </span>
       <CoachBadge team={coach.team} className="h-8 w-8" />
       <div className="min-w-0 flex-1">
-        <p className="truncate text-[13px] font-bold leading-tight text-white">{coach.name}</p>
+        <p className="truncate font-player text-[13px] leading-tight text-white">{coach.name}</p>
         <p className="truncate text-3xs leading-tight text-neutral-500">
           {coach.team} · {coach.styleLabel} ·{" "}
           <span className="font-num font-bold" style={{ color: FRANCHISE_COLOR }}>
@@ -60,7 +60,7 @@ export default function FranchiseCoachRow({
           </span>
         )}
         <span
-          className={`w-7 text-right font-num text-[13px] font-extrabold sm:w-8 sm:text-sm ${ratingText.className}`}
+          className={`w-7 text-right font-rating text-[13px] font-extrabold sm:w-8 sm:text-sm ${ratingText.className}`}
           style={ratingText.style}
         >
           {coach.rating}

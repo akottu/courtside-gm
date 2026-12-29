@@ -1,19 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#0C0C0E"/>
-  <!-- Basketball -->
-  <circle cx="27" cy="33" r="19" fill="#E8812A"/>
-  <g fill="none" stroke="#1A0F06" stroke-width="2.6" stroke-linecap="round">
-    <circle cx="27" cy="33" r="19"/>
-    <path d="M8 33 H46"/>
-    <path d="M27 14 V52"/>
-    <path d="M13.5 19.5 Q22 33 13.5 46.5"/>
-    <path d="M40.5 19.5 Q32 33 40.5 46.5"/>
-  </g>
-  <!-- Pen, signing across the ball -->
-  <g transform="translate(-3 5) rotate(45 44 30) translate(44 30) scale(0.82) translate(-44 -30)">
-    <rect x="40" y="4" width="8" height="34" rx="2" fill="#F5C242" stroke="#0C0C0E" stroke-width="2"/>
-    <rect x="40" y="4" width="8" height="6" rx="2" fill="#B8860B" stroke="#0C0C0E" stroke-width="2"/>
-    <path d="M40 38 L44 47 L48 38 Z" fill="#F3E7C9" stroke="#0C0C0E" stroke-width="2" stroke-linejoin="round"/>
-    <path d="M43 44.5 L44 47 L45 44.5 Z" fill="#0C0C0E"/>
-  </g>
+  <!-- Courtside GM: GM in Bungee (the wordmark's GM), dark on an amber tile. -->
+  <rect width="64" height="64" rx="14" fill="#F59E0B"/>
+  <path transform="translate(7.13 43.58) scale(0.03217)" fill="#0C0C0E" d="M619 0H304Q178 0 118.0 -50.0Q58 -100 58 -204V-516Q58 -620 118.0 -670.0Q178 -720 304 -720H554Q590 -720 590 -684V-563Q590 -527 554 -527H346Q285 -527 285 -477V-238Q285 -189 331 -189H428V-345Q428 -381 464 -381H619Q655 -381 655 -345V-36Q655 0 619 0Z M962 0H813Q777 0 777 -36V-684Q777 -720 813 -720H974Q1004 -720 1020 -690L1110 -527Q1115 -518 1118.5 -514.0Q1122 -510 1128 -510H1137Q1143 -510 1146.5 -514.0Q1150 -518 1155 -527L1244 -690Q1260 -720 1290 -720H1452Q1488 -720 1488 -684V-36Q1488 0 1452 0H1298Q1262 0 1262 -36V-388L1203 -279Q1186 -247 1150 -247H1110Q1074 -247 1057 -279L998 -388V-36Q998 0 962 0Z"/>
 </svg>

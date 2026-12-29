@@ -79,7 +79,7 @@ export default function SeatCard({
   const corner =
     "absolute -top-1.5 rounded-md bg-black/80 px-1 py-px text-4xs font-bold md:text-3xs lg:-top-2 lg:text-2xs";
   // The rating, and the net in the chip under it, the same size.
-  const figure = "font-num text-2xs font-bold leading-none md:text-xs lg:text-sm";
+  const figure = "font-rating text-2xs font-bold leading-none md:text-xs lg:text-sm";
   // A weight note ("⭐ ×2", "🌟 ×1.5", "×1") is the star on the top edge alone; the Star and Co-Stars are the ones
   // with a star in theirs.
   const weight = !!note && note.text.includes("×");
