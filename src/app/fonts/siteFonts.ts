@@ -23,12 +23,13 @@ const bungee = localFont({
   weight: "400",
   display: "swap",
 });
-// Card and challenge titles, modes and pools, and the wordmark's stripe.
+// Card and challenge titles, modes and pools.
 const bungeeInline = localFont({
   src: "./BungeeInline-Regular.woff2",
   variable: "--font-bungee-inline",
   weight: "400",
   display: "swap",
+  preload: false,
 });
 // Section labels.
 const rye = localFont({
