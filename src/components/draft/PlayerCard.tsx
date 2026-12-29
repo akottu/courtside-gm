@@ -162,9 +162,10 @@ export default function PlayerCard({
           {/* Rating */}
           {showRating && (
             <div className="flex shrink-0 flex-col items-center">
-              {/* Big, like the cards in the videos: the number fills the card's height instead of floating in it. */}
+              {/* As tall as the jersey beside it: Oxanium's digits are 0.69em tall, so 72px makes them about 50px, the
+                  jersey's drawn height in its 64px box. */}
               <span
-                className={`font-mono text-4xl font-extrabold leading-none tracking-tight sm:text-5xl ${ratingText.className}`}
+                className={`font-mono text-[72px] font-extrabold leading-[0.8] tracking-tight ${ratingText.className}`}
                 style={ratingText.style}
               >
                 {player.rating}
