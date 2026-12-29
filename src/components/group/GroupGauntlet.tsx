@@ -432,7 +432,7 @@ function Hub({
             {done ? (
               <>
                 <p className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">Last one standing</p>
-                <h1 className="text-[34px] font-extrabold tracking-tight text-lime-200 sm:text-[36px]">
+                <h1 className="text-[34px] font-display font-extrabold tracking-tight text-lime-200 sm:text-[36px]">
                   {winner ? (winner.userId === userId ? "You!" : winner.name) : "Nobody"}
                 </h1>
                 <p className="text-[15px] text-[#cbd5d5]">
@@ -443,7 +443,9 @@ function Hub({
               </>
             ) : (
               <>
-                <h1 className="text-[30px] font-extrabold tracking-tight text-white sm:text-[36px]">{heading}</h1>
+                <h1 className="text-[30px] font-display font-extrabold tracking-tight text-white sm:text-[36px]">
+                  {heading}
+                </h1>
                 <p className="text-[15px] text-[#cbd5d5]">{sub}</p>
                 <TierLadder g={g} round={el.round} />
               </>
@@ -478,7 +480,7 @@ function Hub({
                   <button
                     onClick={onPlay}
                     disabled={busy}
-                    className="inline-flex min-h-[60px] items-center justify-center gap-2.5 rounded-2xl bg-lime-400 text-xl font-extrabold text-neutral-950 transition hover:bg-lime-300 active:scale-[0.98] disabled:opacity-50"
+                    className="inline-flex min-h-[60px] items-center justify-center gap-2.5 rounded-2xl bg-lime-400 text-xl font-display font-extrabold text-neutral-950 transition hover:bg-lime-300 active:scale-[0.98] disabled:opacity-50"
                   >
                     <Icon name="play_arrow" className="text-2xl" />
                     {busy ? "Loading…" : me?.inRound === toPlay ? `Resume round ${toPlay}` : `Play round ${toPlay}`}

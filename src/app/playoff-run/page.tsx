@@ -709,7 +709,7 @@ function PlayoffRunInner() {
             <p className="text-xs font-bold uppercase tracking-widest text-neutral-400">
               <Icon name="trophy" /> Playoff Run · #{mySeed} seed
             </p>
-            <p className={`mt-1 text-xl font-extrabold ${champion ? "text-brand-400" : "text-red-400"}`}>
+            <p className={`mt-1 text-xl font-display font-extrabold ${champion ? "text-brand-400" : "text-red-400"}`}>
               {champion ? "You won the bracket!" : `Eliminated in the ${roundName} by ${oppName}`}
             </p>
             <p className="mt-1 text-xs text-neutral-500">
@@ -720,7 +720,7 @@ function PlayoffRunInner() {
 
           {/* The whole bracket, right under your result: tap any series to see its games. */}
           <div className="mt-6">
-            <h2 className="text-center text-2xl font-extrabold text-white">The Bracket</h2>
+            <h2 className="text-center text-2xl font-display font-extrabold text-white">The Bracket</h2>
             <p className="mb-4 mt-1 text-center text-xs text-neutral-500">
               Every series is its own best-of-7 · tap one to see its games and box scores
             </p>

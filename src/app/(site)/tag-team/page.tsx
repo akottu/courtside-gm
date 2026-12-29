@@ -20,7 +20,7 @@ export default function TagTeamPage() {
         <p className="text-3xs font-bold uppercase tracking-widest" style={{ color: GROUP_MODE_COLOR }}>
           Group game · {GROUP_MIN}–{GROUP_MAX} GMs on two teams
         </p>
-        <h1 className="flex items-center gap-2 text-3xl font-extrabold text-white">
+        <h1 className="flex items-center gap-2 text-3xl font-display font-extrabold text-white">
           <Icon name="handshake" style={{ color: GROUP_MODE_COLOR }} /> Tag Team
         </h1>
         <p className="text-[15px] leading-relaxed text-neutral-300">

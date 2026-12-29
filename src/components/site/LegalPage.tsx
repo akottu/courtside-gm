@@ -20,7 +20,7 @@ export default function LegalPage({
     <main className="mx-auto flex w-full max-w-2xl flex-col gap-8 px-4 pb-16 pt-8">
       <header>
         <p className="text-3xs font-bold uppercase tracking-widest text-brand-400">{eyebrow}</p>
-        <h1 className="mt-1 text-3xl font-extrabold text-white" style={{ textWrap: "balance" }}>
+        <h1 className="mt-1 text-3xl font-display font-extrabold text-white" style={{ textWrap: "balance" }}>
           {title}
         </h1>
         {dated && <p className="mt-1 text-xs text-neutral-500">Last updated {LEGAL_UPDATED}</p>}

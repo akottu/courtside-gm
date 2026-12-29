@@ -23,8 +23,11 @@ body {
   font-weight: 500;
 }
 
-/* Headings, and the extrabold and black text that does a heading's job (card titles, big buttons), are in the
-   display face; numbers set in font-mono keep it. */
+/* The site's type by role (layout.tsx):
+   - Barlow Condensed (the display face): headings, big titles by name (font-display), and every all-caps label
+     (DAILY DRAFT, RUN OVER, a GM's title, a YOU badge), so all labels match.
+   - Dosis: everything else, buttons, tabs and inputs included.
+   - Oxanium (font-mono): numbers. Courtside Varsity (font-jersey): the wordmark's GM and the result headline. */
 @layer base {
   h1,
   h2,
@@ -33,7 +36,7 @@ body {
   }
 }
 @layer utilities {
-  :is(.font-extrabold, .font-black):not(.font-mono, .font-mono *, .font-jersey) {
+  .uppercase:not(.font-mono, .font-jersey, .font-mono *) {
     font-family: theme("fontFamily.display");
   }
   /* Numbers line up in columns and don't jump as they count. */

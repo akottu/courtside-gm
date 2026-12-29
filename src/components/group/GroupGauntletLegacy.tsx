@@ -315,7 +315,7 @@ function Hub({
           {done ? (
             <div className="mx-auto mt-3 max-w-md rounded-2xl border-2 border-lime-400/60 bg-lime-400/10 px-6 py-5">
               <p className="text-xs uppercase tracking-widest text-neutral-400">Last one standing</p>
-              <p className="mt-1 text-3xl font-extrabold text-lime-300">
+              <p className="mt-1 text-3xl font-display font-extrabold text-lime-300">
                 {winner?.userId === userId ? "You!" : winner?.name}
               </p>
               <p className="mt-1 text-sm text-neutral-400">
@@ -325,7 +325,7 @@ function Hub({
               {myRating && <RatingLine label="Gauntlet rating" change={myRating.change} after={myRating.after} />}
             </div>
           ) : (
-            <h1 className="mt-1 text-2xl font-extrabold text-white">
+            <h1 className="mt-1 text-2xl font-display font-extrabold text-white">
               {next !== null
                 ? `Round ${next}: ${tierOf(next).name} CPU`
                 : me

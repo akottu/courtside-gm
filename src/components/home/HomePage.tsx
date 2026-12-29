@@ -65,7 +65,7 @@ export default function HomePage({
         <PageMain className="gap-7 pt-7">
           {!loading && !user ? (
             <section className="flex flex-col gap-4">
-              <h1 className="text-[46px] font-extrabold leading-[0.95] tracking-tight text-white sm:text-[60px]">
+              <h1 className="text-[46px] font-display font-extrabold leading-[0.95] tracking-tight text-white sm:text-[60px]">
                 Draft your squad.
                 <br />
                 <span className="text-brand-500">Outsmart the market.</span>

@@ -171,7 +171,7 @@ function Finished({
     <div className="flex flex-col gap-4">
       <div className="flex flex-col items-center gap-3 rounded-2xl border border-violet-400/40 bg-violet-400/5 px-5 py-5 text-center">
         <p className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">Run over</p>
-        <p className="text-4xl font-black text-white">{streak} in a row</p>
+        <p className="text-4xl font-display font-black text-white">{streak} in a row</p>
         <p className="text-sm text-neutral-300">Your best: {best}</p>
         <p className="text-sm text-neutral-400">{note}</p>
         {rating}

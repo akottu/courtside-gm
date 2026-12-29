@@ -108,7 +108,7 @@ export default function ProfilePage() {
         <p className="py-20 text-center text-sm text-neutral-500">Loading your profile&hellip;</p>
       ) : !user ? (
         <div className="flex flex-col items-center gap-4 py-20 text-center">
-          <h1 className="text-2xl font-extrabold text-white">Sign in to see your profile</h1>
+          <h1 className="text-2xl font-display font-extrabold text-white">Sign in to see your profile</h1>
           <p className="max-w-sm text-sm text-neutral-400">
             Your record, best rosters and full game history are saved to your account once you sign in.
           </p>
@@ -129,7 +129,7 @@ export default function ProfilePage() {
           >
             <Avatar name={displayName} url={avatarUrl} size={76} className="shrink-0" />
             <div className="min-w-0 flex-1">
-              <h1 className="text-[30px] font-extrabold tracking-tight text-white sm:text-[34px]">
+              <h1 className="text-[30px] font-display font-extrabold tracking-tight text-white sm:text-[34px]">
                 <GmLabel name={displayName ?? "GM"} style={avatarUrl} />
               </h1>
               {gmTitle && (
