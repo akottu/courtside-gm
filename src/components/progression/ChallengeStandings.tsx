@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import RowHeader from "@/components/ui/RowHeader";
+import GmTitle from "@/components/ui/GmTitle";
 import GmLabel from "@/components/ui/GmLabel";
 import Avatar from "@/components/ui/Avatar";
 import Coins from "@/components/ui/Coins";
@@ -46,9 +47,7 @@ export default function ChallengeStandings({ rows, meId, limit = 10 }: Challenge
             <GmLabel name={row.display_name} style={row.avatar_url} className="text-sm font-semibold text-white" />
             {isMe && <span className="text-3xs font-bold uppercase text-brand-400">you</span>}
           </span>
-          {row.gm_title && (
-            <span className="truncate text-3xs font-bold uppercase tracking-wide text-neutral-500">{row.gm_title}</span>
-          )}
+          {row.gm_title && <GmTitle title={row.gm_title} />}
         </Link>
         <span className="hidden w-14 shrink-0 text-center font-mono text-xs text-neutral-400 sm:inline">
           {row.tries_to_best}

@@ -5,6 +5,7 @@ import ShareRankButton from "./ShareRankButton";
 import { rankShareText, siteLink } from "@/domain/progression/rankShare";
 import { ThemeMark } from "@/components/ui/TeamBadge";
 import RowHeader from "@/components/ui/RowHeader";
+import GmTitle from "@/components/ui/GmTitle";
 import GmLabel from "@/components/ui/GmLabel";
 import { EVENT_ICONS } from "@/components/home/eventSymbols";
 import EventInfo, { prizeLine } from "@/components/home/EventInfo";
@@ -326,11 +327,7 @@ export default function DailyThemeCard({
                           />
                           {isMe && <span className="text-3xs font-bold uppercase text-brand-400">you</span>}
                         </span>
-                        {e.gmTitle && (
-                          <span className="truncate text-3xs font-bold uppercase tracking-wide text-neutral-500">
-                            {e.gmTitle}
-                          </span>
-                        )}
+                        {e.gmTitle && <GmTitle title={e.gmTitle} />}
                       </Link>
                       <span
                         className={`w-14 shrink-0 text-right font-mono text-xs font-bold ${
