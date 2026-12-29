@@ -234,7 +234,8 @@ road
 u_turn_left
 
 # Franchise months (components/franchise/MonthMark)
-umbrella
 local_florist
-beach_access
 icecream
+rainy
+surfing
+nest_eco_leaf
