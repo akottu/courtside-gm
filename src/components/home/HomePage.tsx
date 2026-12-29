@@ -65,7 +65,7 @@ export default function HomePage({
         <PageMain className="gap-7 pt-7">
           {!loading && !user ? (
             <section className="flex flex-col gap-4">
-              <h1 className="text-[34px] font-extrabold leading-tight tracking-tight text-white sm:text-[44px]">
+              <h1 className="text-[46px] font-extrabold leading-[0.95] tracking-tight text-white sm:text-[60px]">
                 Draft your squad.
                 <br />
                 <span className="text-brand-500">Outsmart the market.</span>
@@ -86,9 +86,10 @@ export default function HomePage({
               </ol>
             </section>
           ) : (
-            // One line on a phone too: the size follows the screen's width up to the desktop size.
-            <h1 className="whitespace-nowrap text-[4.7vw] font-extrabold tracking-tight text-white sm:text-[28px]">
-              Draft your squad. <span className="text-brand-500">Outsmart the market.</span>
+            <h1 className="text-[46px] font-extrabold leading-[0.95] tracking-tight text-white sm:text-[60px]">
+              Draft your squad.
+              <br />
+              <span className="text-brand-500">Outsmart the market.</span>
             </h1>
           )}
 
