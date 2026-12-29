@@ -86,10 +86,10 @@ export default function HomePage({
               </ol>
             </section>
           ) : (
-            <h1 className="text-[46px] font-extrabold leading-[0.95] tracking-tight text-white sm:text-[60px]">
-              Draft your squad.
-              <br />
-              <span className="text-brand-500">Outsmart the market.</span>
+            // One centered line at every width: the line is about 13.3em wide in the display face, so the size is the
+            // page's width (less its padding) over 14, up to 48px on wide screens.
+            <h1 className="whitespace-nowrap text-center text-[clamp(16px,calc((100vw-40px)/14),48px)] font-extrabold leading-tight tracking-tight text-white">
+              Draft your squad. <span className="text-brand-500">Outsmart the market.</span>
             </h1>
           )}
 
