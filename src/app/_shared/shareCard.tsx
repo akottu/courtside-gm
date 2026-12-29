@@ -94,15 +94,9 @@ function Floor() {
 
 function Wordmark() {
   return (
-    <div style={{ display: "flex", alignItems: "baseline", gap: 9 }}>
-      {/* COURTSIDE in Bungee with Bungee Inline over it in dark grey: only the inline stripe shows white. */}
-      <div style={{ display: "flex", position: "relative", fontFamily: "Bungee", fontSize: 38, color: "#fff" }}>
-        COURTSIDE
-        <div style={{ position: "absolute", left: 0, top: 0, fontFamily: "Bungee Inline", color: "#262626" }}>
-          COURTSIDE
-        </div>
-      </div>
-      <div style={{ fontFamily: "Bungee", fontSize: 30, color: GOLD }}>GM</div>
+    <div style={{ display: "flex", fontFamily: "Bungee", fontSize: 38, color: "#fff" }}>
+      COURTSIDE
+      <span style={{ color: GOLD }}>GM</span>
     </div>
   );
 }

@@ -5,15 +5,13 @@ import { join } from "node:path";
 /**
  * The link-preview cards' fonts (static WOFF copies of the site's: scripts/fonts/build_card_fonts.py), in the shape
  * next/og takes, in the site's styles (tailwind.config.ts): Bungee for the headline, Rye for the label over it, Zilla Slab
- * for text, Titillium Web for the button, Oxanium for numbers (800 for the score), and Bungee Inline for the wordmark's
- * stripe (its COURTSIDE and GM are Bungee).
+ * for text, Titillium Web for the button, Oxanium for numbers (800 for the score). The wordmark is Bungee too.
  * The files are read from disk: the route runs on Node (an edge bundle with them went over Vercel's 1 MB limit),
  * and next.config.mjs traces src/server/share into it.
  */
 const DIR = join(process.cwd(), "src/server/share/fonts");
 const FILES = [
   { name: "Bungee", weight: 400, file: "bungee-400.woff" },
-  { name: "Bungee Inline", weight: 400, file: "bungee-inline-400.woff" },
   { name: "Rye", weight: 400, file: "rye-400.woff" },
   { name: "Zilla Slab", weight: 400, file: "zilla-slab-400.woff" },
   { name: "Titillium Web", weight: 700, file: "titillium-web-700.woff" },
