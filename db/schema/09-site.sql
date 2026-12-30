@@ -1,5 +1,5 @@
 -- 09 Site features outside the game itself: the weekly tournament, the
--- daily poll and the visitor funnel. Needs 05 (groups) for tournaments.
+-- daily poll, the visitor funnel and the home page's weekly features. Needs 05 (groups) for tournaments.
 
 -- The weekly tournament (app/api/tournament). Hidden from the site until
 -- the feature ships. Server only writes.
@@ -62,3 +62,21 @@ revoke all on public.funnel_events from anon, authenticated;
 
 -- The AI GMs run from GitHub Actions (.github/workflows/bots.yml), not from a
 -- database job calling the site: nothing here schedules anything.
+
+-- The home page's weekly features (src/domain/progression/weeklyFeatures): last week's featured GMs, teams and
+-- games, worked out once by the bots job (src/server/weeklyFeatures) and kept as one row per week, keyed by the
+-- week's Monday ("2026-12-21"). Everyone reads it; the server writes it.
+create table if not exists public.weekly_features (
+  week text primary key,
+  features jsonb not null,
+  created_at timestamptz not null default now()
+);
+
+alter table public.weekly_features enable row level security;
+revoke all on public.weekly_features from anon, authenticated;
+grant select on public.weekly_features to anon, authenticated;
+drop policy if exists "Anyone reads the weekly features" on public.weekly_features;
+create policy "Anyone reads the weekly features"
+  on public.weekly_features for select
+  to anon, authenticated
+  using (true);

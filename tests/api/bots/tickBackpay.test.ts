@@ -166,8 +166,13 @@ test("a person ahead of the bot on an old Daily Draft isn't back paid; the bot g
   await passAt(GET, at, [person, BOT], { schedule: true, games: ids });
 
   assert.deepEqual(await paidFrom([BOT], "daily_place", YEAR), [[0, easternDay(twoDaysAgo), DAILY_PRIZES[1]]]);
-  assert.deepEqual(await ledgerOf([person]), []);
-  assert.deepEqual(await coinsOf([person]), [personBefore]);
+  // The person's only coins can be last week's features (paid to people, tested in tickBoardPay), never back pay.
+  const personRows = await ledgerOf([person]);
+  assert.deepEqual(
+    personRows.filter((r) => r.source !== "feature"),
+    [],
+  );
+  assert.deepEqual(await coinsOf([person]), [personBefore + ledgerTotal(personRows)]);
 });
 
 test("a pass outside the schedule doesn't pay back pay", async () => {

@@ -20,6 +20,24 @@ export interface DevNote {
 
 export const DEV_NOTES: DevNote[] = [
   {
+    id: "2026-12-27",
+    range: "Dec 27, 2026 – Jan 2, 2027",
+    headline: "Weekly features on the home page, and a new look for the whole site.",
+    added: [
+      [
+        "Featured GMs, teams and games",
+        "Beside the trailer, the home page now features last week's standouts: GMs (most wins, best record, biggest climb, Legend slayer and more), teams (strongest, best bargain, underdog champs, time travelers and more) and online series (closest, biggest upset, biggest comeback, rivalry and more). They change every Monday, and each feature pays 100 coins. Team-only and position-only pools don't count for Franchise loyalists or Out of position.",
+      ],
+    ],
+    changed: [
+      [
+        "A new look",
+        "Every kind of text has its own font now, from player names to prices, ratings and badges. The wordmark and the site icon are new, and each Franchise month has its own icon.",
+      ],
+    ],
+    fixed: [],
+  },
+  {
     id: "2026-12-20",
     range: "Dec 20 – 26, 2026",
     headline: "Every mode gets a trailer, names, rings and banners are redone to match, and court cards show up in every game.",

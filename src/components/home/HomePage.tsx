@@ -10,10 +10,8 @@ import MuteButton from "@/components/ui/MuteButton";
 import StreakAndMissions from "@/components/progression/StreakAndMissions";
 import WeeklyChallenge from "@/components/progression/WeeklyChallenge";
 import PlayCard from "./PlayCard";
-import GmOfTheDay from "./GmOfTheDay";
-import FeaturedGame from "./FeaturedGame";
 import TrailerSlot from "./TrailerSlot";
-import TeamOfTheWeek from "./TeamOfTheWeek";
+import WeeklyFeatures from "./WeeklyFeatures";
 import FranchiseCard from "./FranchiseCard";
 import TodaysPuzzles from "./TodaysPuzzles";
 import ModeOfTheWeekCard from "@/components/progression/ModeOfTheWeekCard";
@@ -113,16 +111,12 @@ export default function HomePage({
             <StreakAndMissions />
           </section>
 
-          {/* The newest trailer and the featured GM beside last week's featured games and team of the week. Each
-              column's last card stretches, so both end on one line. */}
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-            <div className="flex min-w-0 flex-col gap-3">
-              <TrailerSlot />
-              <GmOfTheDay className="md:flex-1" />
-            </div>
-            <div className="flex min-w-0 flex-col gap-3">
-              <FeaturedGame />
-              <TeamOfTheWeek className="md:flex-1" />
+          {/* The newest trailer, then last week's features. On wide screens the features sit beside the trailer
+              and end flush with it: the trailer sets the row's height and the three cards share it. */}
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+            <TrailerSlot />
+            <div className="relative min-w-0">
+              <WeeklyFeatures className="md:absolute md:inset-0" />
             </div>
           </div>
 

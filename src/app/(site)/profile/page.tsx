@@ -54,7 +54,7 @@ export default function ProfilePage() {
   const gmTitle = mine.status === "done" ? (mine.data?.gmTitle ?? null) : null;
   const gmTitleReason = mine.status === "done" ? (mine.data?.gmTitleReason ?? null) : null;
 
-  // Every game against the CPU, in any mode (as the home page's Featured GM counts them).
+  // Every game against the CPU, in any mode (as the home page's Featured GMs count them).
   const allCpuGames = useMemo(() => (games ?? []).filter((g) => !isHeadToHead(g)), [games]);
   // Rated CPU games remember the level played; the record can be narrowed to one level.
   const [cpuLevel, setCpuLevel] = useState<string>("all");

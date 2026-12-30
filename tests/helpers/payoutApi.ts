@@ -10,7 +10,7 @@
  *    ratings, games, the coin ledger) and no matches, group games or one-time
  *    updates (withView scopes them);
  *  - holds every write except the coin ledger and award_coins_server, which
- *    reach the database: what was paid is the stored ending state checked
+ *    reach the database (the week's features are answered as saved, not stored): what was paid is the stored ending state checked
  *    (and get_challenge_leaderboard, a read that's called with a POST).
  * The Weekly Challenge's standings come from a database function the scope
  * can't reach, so those tests play a week far off and remove their games.
@@ -59,6 +59,8 @@ export async function passAt(
   const { result, passed } = await withView(
     {
       holdWrites: true,
+      // The week's features are saved before they're paid: answered as saved, so the pass pays from what it built.
+      answerInserts: ["weekly_features"],
       // get_challenge_leaderboard only reads, but every database function is called with a POST.
       passWrites: ["coin_awards", "rpc/award_coins_server", "rpc/get_challenge_leaderboard"],
       scope: {
