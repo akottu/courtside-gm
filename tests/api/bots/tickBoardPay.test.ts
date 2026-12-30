@@ -174,48 +174,6 @@ test("a second pass after yesterday's Daily Draft was paid pays nobody again", a
   assert.deepEqual(await coinsOf(ids), coins);
 });
 
-// ── Weekly features ───────────────────────────────────────────────────────────
-
-/** 09:00 Eastern on a Tuesday in April or May 2095, two weeks apart for each features test. */
-let featureWeeks = 0;
-const nextTuesday = () => new Date(Date.UTC(2095, 3, 5 + 14 * featureWeeks++, 13));
-
-test("a pass pays last week's features, COINS.FEATURED each, once", async () => {
-  const at = nextTuesday();
-  const week = featuredWeek(at);
-  const ids = await players(3);
-  const midweek = (h: number) => new Date(week.from.getTime() + (30 + h) * HOUR).toISOString();
-  // Player 0 won three games, player 1 one, player 2 lost: player 0 has the most wins and the most money left
-  // over across his wins (no roster spent anything), the two GM features these games give.
-  await addGames([
-    ...[0, 1, 2].map((k) => ({ user_id: ids[0], played_at: midweek(k) })),
-    { user_id: ids[1], played_at: midweek(0) },
-    { user_id: ids[2], user_won: false, series_result: "2-4", played_at: midweek(0) },
-  ]);
-  const before = await coinsOf(ids);
-
-  await passAt(GET, at, ids);
-  await passAt(GET, new Date(at.getTime() + 2 * 60_000), ids);
-
-  assert.deepEqual(await paidFrom(ids, "feature"), [
-    [0, `${week.ref}:gm:most-wins`, COINS.FEATURED],
-    [0, `${week.ref}:gm:penny-pincher`, COINS.FEATURED],
-  ]);
-  assert.deepEqual(await gained(ids, before), [2 * COINS.FEATURED, 0, 0]);
-});
-
-test("a pass pays no features for this week's games, which haven't closed", async () => {
-  const at = nextTuesday();
-  const ids = await players(1);
-  await addGames(
-    [0, 1].map((k) => ({ user_id: ids[0], played_at: new Date(at.getTime() - (k + 1) * HOUR).toISOString() })),
-  );
-
-  await passAt(GET, at, ids);
-
-  assert.deepEqual(await paidFrom(ids, "feature"), []);
-});
-
 // ── Weekly Challenge ──────────────────────────────────────────────────────────
 
 test("a POST pass pays last week's Weekly Challenge top five by margin then team rating; the sixth nothing", async () => {
@@ -264,4 +222,47 @@ test("a second pass after last week's Weekly Challenge was paid pays nobody agai
 
   assert.deepEqual(await ledgerOf(ids), ledger);
   assert.deepEqual(await coinsOf(ids), coins);
+});
+
+// ── Weekly features ───────────────────────────────────────────────────────────
+// Last in the file and latest in time: the tick won't run a pass at a time before one it has already run.
+
+/** 09:00 Eastern on a Tuesday in April or May 2095, two weeks apart for each features test. */
+let featureWeeks = 0;
+const nextTuesday = () => new Date(Date.UTC(2095, 3, 5 + 14 * featureWeeks++, 13));
+
+test("a pass pays last week's features, COINS.FEATURED each, once", async () => {
+  const at = nextTuesday();
+  const week = featuredWeek(at);
+  const ids = await players(3);
+  const midweek = (h: number) => new Date(week.from.getTime() + (30 + h) * HOUR).toISOString();
+  // Player 0 won three games, player 1 one, player 2 lost: player 0 has the most wins and the most money left
+  // over across his wins (no roster spent anything), the two GM features these games give.
+  await addGames([
+    ...[0, 1, 2].map((k) => ({ user_id: ids[0], played_at: midweek(k) })),
+    { user_id: ids[1], played_at: midweek(0) },
+    { user_id: ids[2], user_won: false, series_result: "2-4", played_at: midweek(0) },
+  ]);
+  const before = await coinsOf(ids);
+
+  await passAt(GET, at, ids);
+  await passAt(GET, new Date(at.getTime() + 2 * 60_000), ids);
+
+  assert.deepEqual(await paidFrom(ids, "feature"), [
+    [0, `${week.ref}:gm:most-wins`, COINS.FEATURED],
+    [0, `${week.ref}:gm:penny-pincher`, COINS.FEATURED],
+  ]);
+  assert.deepEqual(await gained(ids, before), [2 * COINS.FEATURED, 0, 0]);
+});
+
+test("a pass pays no features for this week's games, which haven't closed", async () => {
+  const at = nextTuesday();
+  const ids = await players(1);
+  await addGames(
+    [0, 1].map((k) => ({ user_id: ids[0], played_at: new Date(at.getTime() - (k + 1) * HOUR).toISOString() })),
+  );
+
+  await passAt(GET, at, ids);
+
+  assert.deepEqual(await paidFrom(ids, "feature"), []);
 });

@@ -27,7 +27,8 @@ test("/ shows a visitor the pitch, a way to play, and today's Daily Draft pool",
   const before = dailyTheme(new Date()).theme.name;
   const jp = await visitorOn(browser(), "/");
   await jp.page.getByRole("heading", { level: 1, name: /Draft your squad\.\s*Outsmart the market\./ }).waitFor();
-  await jp.page.getByRole("heading", { name: /Daily Draft/i }).waitFor();
+  // The Daily Draft card's own heading (a trailer's heading can name the Daily Draft too).
+  await jp.page.getByRole("heading", { name: /^Daily Draft$/i }).waitFor();
   const after = dailyTheme(new Date()).theme.name;
   const text = await textOf(jp, "main");
   assert.ok(text.includes(before) || text.includes(after), `shows today's theme (${before})`);
