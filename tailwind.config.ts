@@ -23,11 +23,11 @@ const config: Config = {
         /** Card, section and challenge titles. Capitals only. */
         cardtitle: font("bungee-inline", "Impact", "sans-serif"),
         /** Small all-caps labels over a section or a value: TODAY'S PUZZLE, RUN OVER, SERIES. */
-        label: font("rye", "Georgia", "serif"),
+        label: font("russo-one", "Arial", "sans-serif"),
         /** A GM's nickname, the title they earned ("SWEEP SURGEON"). */
         nickname: font("metal-mania", "Georgia", "serif"),
         /** Column headers in tables and box scores. */
-        tablehead: font("graduate", "Georgia", "serif"),
+        tablehead: font("share-tech", "Arial Narrow", "sans-serif"),
         /** Small print: meta lines, hints, footnotes, timestamps. */
         small: font("barlow-condensed", "Arial Narrow", "sans-serif"),
         /** A player's name. Capitals only. */
@@ -45,13 +45,15 @@ const config: Config = {
         /** Money: budgets, bids, prices, coins, and the bid keypad. */
         money: font("oxanium", "ui-monospace", "monospace"),
         /** Badges, chips and tags: YOU, NEW, positions, traits. */
-        badge: font("graduate", "Georgia", "serif"),
+        badge: font("share-tech", "Arial Narrow", "sans-serif"),
         /** Hero numbers: a big streak, score or GM rating. */
         bignum: font("oxanium", "ui-monospace", "monospace"),
-        /** A player's rating and a team's power, at every size (a card's big rating, a list's, Power 83.4). */
+        /** A player's rating and a team's power (a list's rating, a court card's, Power 83.4). */
         rating: font("oxanium", "ui-monospace", "monospace"),
+        /** The big rating on the draft card: heavy and narrow, so its metal shows and it sits beside the jersey. */
+        bigrating: font("bebas-neue", "Arial Narrow", "sans-serif"),
         /** Every other number: ranks, scores, stats, timers, counts, a GM's rating. */
-        num: font("graduate", "Georgia", "serif"),
+        num: font("share-tech", "Arial Narrow", "sans-serif"),
         /** A recap's headline. */
         recaphead: font("bangers", "Impact", "sans-serif"),
         /** A recap's story. */

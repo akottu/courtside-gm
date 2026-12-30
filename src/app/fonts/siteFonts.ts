@@ -31,14 +31,6 @@ const bungeeInline = localFont({
   display: "swap",
   preload: false,
 });
-// Section labels.
-const rye = localFont({
-  src: "./Rye-Regular.woff2",
-  variable: "--font-rye",
-  weight: "400",
-  display: "swap",
-  preload: false,
-});
 // Player nicknames.
 const metalMania = localFont({
   src: "./MetalMania-Regular.woff2",
@@ -48,9 +40,9 @@ const metalMania = localFont({
   preload: false,
 });
 // Table headers, badges and everyday numbers.
-const graduate = localFont({
-  src: "./Graduate-Regular.woff2",
-  variable: "--font-graduate",
+const shareTech = localFont({
+  src: "./ShareTech-Regular.woff2",
+  variable: "--font-share-tech",
   weight: "400",
   display: "swap",
 });
@@ -73,7 +65,7 @@ const bebasNeue = localFont({
   display: "swap",
   preload: false,
 });
-// Usernames and team names.
+// Usernames, team names and section labels.
 const russoOne = localFont({
   src: "./RussoOne-Regular.woff2",
   variable: "--font-russo-one",
@@ -111,9 +103,8 @@ export const siteFontVariables = [
   zillaSlab,
   bungee,
   bungeeInline,
-  rye,
   metalMania,
-  graduate,
+  shareTech,
   barlowCondensed,
   bebasNeue,
   russoOne,

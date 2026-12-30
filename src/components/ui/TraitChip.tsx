@@ -33,7 +33,7 @@ export default function TraitChip({ playerId }: { playerId: number }) {
   return (
     <span
       title={`${t.name} (${t.chance}% each game): ${t.text}`}
-      className={`inline-flex max-w-full shrink-0 items-center gap-1 truncate rounded-full border font-badge px-1.5 py-px text-3xs font-semibold leading-tight ${tone}`}
+      className={`inline-flex max-w-full shrink-0 items-center gap-1 truncate rounded-full border font-badge px-1.5 py-px uppercase tracking-wide text-3xs font-semibold leading-tight ${tone}`}
     >
       <span>
         <EmojiIcon emoji={t.emoji} />

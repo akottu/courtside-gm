@@ -151,7 +151,7 @@ function Card({ text, five, outline }: { text: CardText; five: readonly CardJers
         {text.label && (
           <div
             style={{
-              fontFamily: "Rye",
+              fontFamily: "Russo One",
               fontSize: 24,
               letterSpacing: 3,
               textTransform: "uppercase",
