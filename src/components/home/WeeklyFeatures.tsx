@@ -136,8 +136,9 @@ export default function WeeklyFeatures({ className = "" }: { className?: string 
               <Category>{GAME_CATEGORIES[p.category]}</Category>
               <span className="flex min-w-0 items-center gap-3">
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-sm font-bold text-white group-hover:text-brand-300">
-                    {p.winner.name} <span className="font-normal text-neutral-500">beat</span> {p.loser.name}
+                  {/* The two names in the username font, as the GM and team cards show theirs. */}
+                  <span className="block truncate font-username text-[15px] text-white group-hover:text-brand-300">
+                    {p.winner.name} <span className="font-sans text-sm text-neutral-500">beat</span> {p.loser.name}
                   </span>
                   <span className="block truncate text-2xs text-neutral-500">{p.detail}</span>
                 </span>
