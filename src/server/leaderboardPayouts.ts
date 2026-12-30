@@ -16,10 +16,10 @@ import { previousChallenge } from "@/domain/progression/weeklyChallenge";
 import { CHALLENGE_PRIZES, COINS, DAILY_PRIZES } from "@/domain/progression/coins";
 import { dailyTheme } from "@/domain/progression/dailyThemes";
 import { fetchChallengeStandings } from "@/data/gameRecords";
-import { easternMidnight, loadDailyBoard, loadFeaturedGm } from "@/data/homeLoaders";
+import { easternMidnight, loadDailyBoard } from "@/data/homeLoaders";
 import { isBot } from "@/domain/pvp/bots";
-import { loadFeaturedGames } from "@/data/featuredLoaders";
-import { featuredWeek } from "@/domain/progression/featuredGames";
+import { featuredWeek, GAME_CATEGORIES, GM_CATEGORIES, TEAM_CATEGORIES } from "@/domain/progression/weeklyFeatures";
+import { publishWeeklyFeatures } from "./weeklyFeatures";
 import { notify } from "./notify";
 
 const WEEKLY_PRIZES = CHALLENGE_PRIZES;
@@ -99,53 +99,52 @@ export async function payDailyBoard(
 }
 
 /**
- * Yesterday's Featured GM (the home page's GM of the Day, by the same rule:
- * src/data/homeLoaders loadFeaturedGm) gets COINS.FEATURED_GM, once.
+ * Last week's features (src/server/weeklyFeatures): every real person featured gets COINS.FEATURED for each feature,
+ * once (ref "<week's Monday>:<kind>:<category>"). Works the week's features out first if this is the first pass
+ * since they closed.
  */
-export async function payFeaturedGm(db: SupabaseClient, now = new Date()): Promise<string[]> {
-  const from = easternMidnight(new Date(easternMidnight(now).getTime() - 12 * 3600_000));
-  const ref = from.toISOString().slice(0, 10);
-  if (await paidAlready(db, "featured_gm", ref)) return [];
-  const gm = await loadFeaturedGm(db, now);
-  if (!gm) return [];
-  if (!(await pay(db, gm.userId, "featured_gm", ref, COINS.FEATURED_GM))) return [];
-  if (!isBot(gm.userId))
-    notify(
-      gm.userId,
-      "coins",
-      `You're today's Featured GM: +${COINS.FEATURED_GM} coins`,
-      `${gm.wins}-${gm.losses} yesterday${gm.wonDaily ? ", and the Daily Draft" : ""}.`,
-      "/",
-    );
-  return [`featured gm ${ref}: ${gm.name} +${COINS.FEATURED_GM}`];
-}
-
-const FEATURED_LABEL = { closest: "closest series", upset: "biggest upset", strongest: "strongest teams" } as const;
-
-/**
- * Last week's Featured Games (the home page's, by the same rule: src/data/featuredLoaders loadFeaturedGames): each
- * real person who played one gets COINS.FEATURED_GAME for it, once (ref "<week's Monday>:<kind>").
- */
-export async function payFeaturedGames(db: SupabaseClient, now = new Date()): Promise<string[]> {
+export async function payWeeklyFeatures(db: SupabaseClient, now = new Date()): Promise<string[]> {
   const { ref } = featuredWeek(now);
-  // The closest series is always picked when there's any game: once it's paid, the week is done.
-  if (await paidAlready(db, "featured_game", `${ref}:closest`)) return [];
-  const { games } = await loadFeaturedGames(db, now);
-  const log: string[] = [];
-  for (const g of games) {
-    for (const userId of g.people) {
-      if (isBot(userId)) continue;
-      if (!(await pay(db, userId, "featured_game", `${ref}:${g.kind}`, COINS.FEATURED_GAME))) continue;
-      const won = g.winner.userId === userId;
-      notify(
+  const features = await publishWeeklyFeatures(db, now);
+  const owed: { userId: string; key: string; title: string; body: string; href: string }[] = [];
+  for (const p of features.gms)
+    owed.push({
+      userId: p.userId,
+      key: `gm:${p.category}`,
+      title: `You're a Featured GM: ${GM_CATEGORIES[p.category]}`,
+      body: `${p.stat}. ${p.detail}.`,
+      href: "/",
+    });
+  for (const p of features.teams)
+    owed.push({
+      userId: p.userId,
+      key: `team:${p.category}`,
+      title: `Your team was featured: ${TEAM_CATEGORIES[p.category]}`,
+      body: `${p.stat}. ${p.detail}.`,
+      href: `/game/${p.gameId}`,
+    });
+  for (const p of features.games)
+    for (const userId of p.people)
+      owed.push({
         userId,
-        "coins",
-        `Your game was featured: +${COINS.FEATURED_GAME} coins`,
-        `Last week's ${FEATURED_LABEL[g.kind]}: ${g.winner.name} ${won ? "(you) " : ""}beat ${g.loser.name}${won ? "" : " (you)"} ${g.seriesResult}.`,
-        `/game/${g.gameId}`,
-      );
-      log.push(`featured game ${ref} ${g.kind}: ${userId} +${COINS.FEATURED_GAME}`);
-    }
+        key: `game:${p.category}`,
+        title: `Your game was featured: ${GAME_CATEGORIES[p.category]}`,
+        body: `${p.winner.name} beat ${p.loser.name} ${p.seriesResult}. ${p.detail}.`,
+        href: `/game/${p.gameId}`,
+      });
+  const people = owed.filter((o) => !isBot(o.userId));
+  // Paid already: one cheap count rather than trying every payment again each pass.
+  const { count } = await db
+    .from("coin_awards")
+    .select("user_id", { count: "exact", head: true })
+    .eq("source", "feature")
+    .like("ref", `${ref}:%`);
+  if ((count ?? 0) >= people.length) return [];
+  const log: string[] = [];
+  for (const o of people) {
+    if (!(await pay(db, o.userId, "feature", `${ref}:${o.key}`, COINS.FEATURED))) continue;
+    notify(o.userId, "coins", `${o.title}: +${COINS.FEATURED} coins`, o.body, o.href);
+    log.push(`feature ${ref} ${o.key}: ${o.userId} +${COINS.FEATURED}`);
   }
   return log;
 }

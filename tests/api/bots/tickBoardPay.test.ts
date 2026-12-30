@@ -5,7 +5,8 @@
  * rating, get DAILY_PRIZES) and last week's Weekly Challenge (closed Sunday
  * midnight Eastern; its top 5 get CHALLENGE_PRIZES). Each prize is one
  * coin_awards row keyed by place-board and day or week, so a board is paid
- * once however often the tick runs.
+ * once however often the tick runs. Last week's features (src/server/weeklyFeatures) are paid the same way,
+ * COINS.FEATURED a feature; the board tests count coins besides them, since a board's games can be features too.
  *
  * Isolation (tests/helpers/payoutApi): the clock is frozen in 2095, the pass
  * sees only this test's players' games and ledger rows, and every write but
@@ -22,6 +23,7 @@ import assert from "node:assert/strict";
 import { CHALLENGE_PRIZES, COINS, DAILY_PRIZES } from "@/domain/progression/coins";
 import { dailyTheme } from "@/domain/progression/dailyThemes";
 import { currentChallenge, previousChallenge } from "@/domain/progression/weeklyChallenge";
+import { featuredWeek } from "@/domain/progression/weeklyFeatures";
 import { easternDay } from "@/data/homeLoaders";
 import { newLocalAccount, useLocalStack } from "../../helpers/localSupabase";
 import { addGames, viewStack, type GameRow } from "../../helpers/adminCronApi";
@@ -83,6 +85,13 @@ const challengeWin = (userId: string, at: Date, rating: number, seriesResult = "
 };
 
 const gained = async (ids: string[], before: number[]) => (await coinsOf(ids)).map((c, i) => c - before[i]);
+/** Coins gained besides the weekly features (a board's games can also be last week's features; tested below). */
+const gainedBesidesFeatures = async (ids: string[], before: number[]) => {
+  const features = await paidFrom(ids, "feature");
+  return (await gained(ids, before)).map(
+    (g, i) => g - features.filter(([who]) => who === i).reduce((sum, [, , amount]) => sum + amount, 0),
+  );
+};
 
 // ── Daily Draft ───────────────────────────────────────────────────────────────
 
@@ -107,8 +116,7 @@ test("a pass pays yesterday's Daily Draft top five by team rating, once each; th
     await paidFrom(ids, "daily_place"),
     DAILY_PRIZES.map((amount, place) => [place, ref, amount]),
   );
-  // Player 7 (the Gauntlet win with the best team) is also yesterday's Featured GM.
-  assert.deepEqual(await gained(ids, before), [...DAILY_PRIZES, 0, 0, COINS.FEATURED_GM]);
+  assert.deepEqual(await gainedBesidesFeatures(ids, before), [...DAILY_PRIZES, 0, 0, 0]);
 });
 
 test("a pass ranks yesterday's Daily Draft by result, then margin, then team: a sweep over a better 4-3 team, losses paid below the wins", async () => {
@@ -158,7 +166,7 @@ test("a second pass after yesterday's Daily Draft was paid pays nobody again", a
   await addGames([dailyWin(ids[0], yesterday, 90), dailyWin(ids[1], yesterday, 80)]);
   await passAt(GET, at, ids); // starting state: the board was paid
   const [ledger, coins] = [await ledgerOf(ids), await coinsOf(ids)];
-  assert.equal(ledger.length, 3, "the first pass paid both places and the Featured GM");
+  assert.equal((await paidFrom(ids, "daily_place")).length, 2, "the first pass paid both places");
 
   await passAt(GET, new Date(at.getTime() + 2 * 60_000), ids);
 
@@ -166,49 +174,46 @@ test("a second pass after yesterday's Daily Draft was paid pays nobody again", a
   assert.deepEqual(await coinsOf(ids), coins);
 });
 
-// ── Featured GM ───────────────────────────────────────────────────────────────
+// ── Weekly features ───────────────────────────────────────────────────────────
 
-test("a pass pays yesterday's Featured GM (most wins, then record, then best team), once", async () => {
-  const at = nextMorning();
-  const yesterday = new Date(at.getTime() - 24 * HOUR);
+/** 09:00 Eastern on a Tuesday in April or May 2095, two weeks apart for each features test. */
+let featureWeeks = 0;
+const nextTuesday = () => new Date(Date.UTC(2095, 3, 5 + 14 * featureWeeks++, 13));
+
+test("a pass pays last week's features, COINS.FEATURED each, once", async () => {
+  const at = nextTuesday();
+  const week = featuredWeek(at);
   const ids = await players(3);
-  // Player 1 has the most wins (two Blacktop wins); player 0 one win with a better team; player 2 a loss.
+  const midweek = (h: number) => new Date(week.from.getTime() + (30 + h) * HOUR).toISOString();
+  // Player 0 won three games, player 1 one, player 2 lost: player 0 has the most wins and the most money left
+  // over across his wins (no roster spent anything), the two GM features these games give.
   await addGames([
-    { user_id: ids[0], mode: "blacktop", user_won: true, user_avg_rating: 95, played_at: yesterday.toISOString() },
-    ...[0, 1].map((k) => ({
-      user_id: ids[1],
-      mode: "blacktop",
-      user_won: true,
-      user_avg_rating: 80,
-      played_at: new Date(yesterday.getTime() + k * HOUR).toISOString(),
-    })),
-    { user_id: ids[2], mode: "blacktop", user_won: false, user_avg_rating: 99, played_at: yesterday.toISOString() },
+    ...[0, 1, 2].map((k) => ({ user_id: ids[0], played_at: midweek(k) })),
+    { user_id: ids[1], played_at: midweek(0) },
+    { user_id: ids[2], user_won: false, series_result: "2-4", played_at: midweek(0) },
   ]);
   const before = await coinsOf(ids);
 
   await passAt(GET, at, ids);
   await passAt(GET, new Date(at.getTime() + 2 * 60_000), ids);
 
-  assert.deepEqual(await paidFrom(ids, "featured_gm"), [[1, easternDay(yesterday), COINS.FEATURED_GM]]);
-  assert.deepEqual(await gained(ids, before), [0, COINS.FEATURED_GM, 0]);
+  assert.deepEqual(await paidFrom(ids, "feature"), [
+    [0, `${week.ref}:gm:most-wins`, COINS.FEATURED],
+    [0, `${week.ref}:gm:penny-pincher`, COINS.FEATURED],
+  ]);
+  assert.deepEqual(await gained(ids, before), [2 * COINS.FEATURED, 0, 0]);
 });
 
-test("a pass pays no Featured GM for today, which hasn't closed", async () => {
-  const at = nextMorning();
+test("a pass pays no features for this week's games, which haven't closed", async () => {
+  const at = nextTuesday();
   const ids = await players(1);
-  await addGames([
-    {
-      user_id: ids[0],
-      mode: "blacktop",
-      user_won: true,
-      user_avg_rating: 95,
-      played_at: new Date(at.getTime() - HOUR).toISOString(),
-    },
-  ]);
+  await addGames(
+    [0, 1].map((k) => ({ user_id: ids[0], played_at: new Date(at.getTime() - (k + 1) * HOUR).toISOString() })),
+  );
 
   await passAt(GET, at, ids);
 
-  assert.deepEqual(await paidFrom(ids, "featured_gm"), []);
+  assert.deepEqual(await paidFrom(ids, "feature"), []);
 });
 
 // ── Weekly Challenge ──────────────────────────────────────────────────────────
@@ -230,7 +235,7 @@ test("a POST pass pays last week's Weekly Challenge top five by margin then team
     await paidFrom(ids, "weekly_place"),
     CHALLENGE_PRIZES.map((amount, place) => [place, lastWeek.week, amount]),
   );
-  assert.deepEqual(await gained(ids, before), [...CHALLENGE_PRIZES, 0]);
+  assert.deepEqual(await gainedBesidesFeatures(ids, before), [...CHALLENGE_PRIZES, 0]);
 });
 
 test("a pass doesn't pay this week's Weekly Challenge, which hasn't closed", async () => {
@@ -253,7 +258,7 @@ test("a second pass after last week's Weekly Challenge was paid pays nobody agai
   await addGames([challengeWin(ids[0], playedAt, 90), challengeWin(ids[1], playedAt, 80)]);
   await passAt(GET, at, ids); // starting state: the week was paid
   const [ledger, coins] = [await ledgerOf(ids), await coinsOf(ids)];
-  assert.equal(ledger.length, 2, "the first pass paid both");
+  assert.equal((await paidFrom(ids, "weekly_place")).length, 2, "the first pass paid both");
 
   await passAt(GET, new Date(at.getTime() + 2 * 60_000), ids);
 

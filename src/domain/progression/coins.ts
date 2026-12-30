@@ -53,8 +53,7 @@ export const COINS = {
   // Streaks
   STREAK_DAY: 25, // Per day of streak maintained
   POLL_VOTE: 100, // Voting on the home page's daily poll (signed in), once a day
-  FEATURED_GM: 100, // Being yesterday's Featured GM (GM of the Day), paid once the day's closed
-  FEATURED_GAME: 500, // Playing in one of last week's Featured Games (src/domain/progression/featuredGames), each
+  FEATURED: 100, // Each of last week's features you're in (src/domain/progression/weeklyFeatures): a GM, team or game
   GAUNTLET_LEVEL: 150, // Gauntlet: each level cleared (every 5 rounds won in a row, and every 5 Legend rounds after)
   PLAYOFF_RUN_TITLE: 300, // Playoff Run vs CPUs: on top of 100 a round won, for winning the title
   CINDERELLA_TITLE: 400, // Cinderella: on top of each round's game coins, for cutting down the nets

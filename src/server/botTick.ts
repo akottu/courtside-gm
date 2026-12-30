@@ -17,7 +17,7 @@ import { payRatingHour } from "./ratingPay";
 import { recordAchievements } from "./achievementsServer";
 import { backpayBots } from "./botBackpay";
 import { rateOldGames, rateOldGauntletRounds } from "./cpuRating";
-import { payDailyDraft, payFeaturedGames, payFeaturedGm, payWeeklyChallenge } from "./leaderboardPayouts";
+import { payDailyDraft, payWeeklyChallenge, payWeeklyFeatures } from "./leaderboardPayouts";
 import { payModeWeek } from "./modeWeek";
 import { botDue, botPlan, botRoll, botWindow, BOT_IDS, isBot, onlineBots } from "@/domain/pvp/bots";
 import {
@@ -411,19 +411,15 @@ export async function runBotTick(
     return null;
   });
 
-  // 10. Leaderboards that have closed pay out: yesterday's Daily Draft and
-  //     Featured GM, last week's Featured Games, Weekly Challenge and Mode of the Week (once each;
+  // 10. Leaderboards that have closed pay out: yesterday's Daily Draft, last week's features (worked out
+  //     and saved the first time), Weekly Challenge and Mode of the Week (once each;
   //     src/server/leaderboardPayouts, src/server/modeWeek).
   await step("daily payout", async () => {
     log.push(...(await payDailyDraft(db, new Date(now))));
     return null;
   });
-  await step("featured gm payout", async () => {
-    log.push(...(await payFeaturedGm(db, new Date(now))));
-    return null;
-  });
-  await step("featured games payout", async () => {
-    log.push(...(await payFeaturedGames(db, new Date(now))));
+  await step("weekly features", async () => {
+    log.push(...(await payWeeklyFeatures(db, new Date(now))));
     return null;
   });
   await step("weekly payout", async () => {

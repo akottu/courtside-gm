@@ -63,7 +63,7 @@ export default function ProfileView({ userId }: { userId: string }) {
     }
   }, [username]);
 
-  // Every game against the CPU, in any mode (as the home page's Featured GM counts them); against
+  // Every game against the CPU, in any mode (as the home page's Featured GMs count them); against
   // other GMs: head to head, and the series of group games.
   const cpuGames = useMemo(() => (games ?? []).filter((g) => !vsGms(g)), [games]);
   const pvpGames = useMemo(() => (games ?? []).filter(vsGms), [games]);
