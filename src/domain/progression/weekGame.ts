@@ -15,6 +15,8 @@ export type WeekGameRecord = GameRecord & {
 };
 
 const H2H = new Set(["pvp_async", "pvp_live"]);
+/** Full GM's reserves (src/domain/modes/fullGm GM_POSITION_LABELS): not on the floor. */
+const BENCH = /^(\d+th Man|Bench)$/;
 
 export function weekGameFromRecord(r: WeekGameRecord): WeekGame {
   const h2h = H2H.has(r.mode ?? "");
@@ -68,13 +70,16 @@ export function weekGameFromRecord(r: WeekGameRecord): WeekGame {
     oppPower: Number(rebuilt.cpuStrength) || 0,
     budget,
     spent,
-    roster: (r.user_roster ?? []).map((s) => ({
-      name: s.name,
-      team: s.team ?? "",
-      season: typeof s.season === "number" ? s.season : null,
-      positions: Array.isArray(s.positions) ? s.positions : [],
-      assigned: s.position_assigned ?? "",
-    })),
+    // The players on the floor: Full GM's bench is left out, and its "Start PG" is a PG.
+    roster: (r.user_roster ?? [])
+      .filter((s) => !BENCH.test(s.position_assigned ?? ""))
+      .map((s) => ({
+        name: s.name,
+        team: s.team ?? "",
+        season: typeof s.season === "number" ? s.season : null,
+        positions: Array.isArray(s.positions) ? s.positions : [],
+        assigned: (s.position_assigned ?? "").replace(/^Start /, ""),
+      })),
     scores: series.games.map((g) => ({ user: g.userScore, opp: g.cpuScore })),
     topGame,
     topShare,

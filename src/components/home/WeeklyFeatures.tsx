@@ -15,6 +15,12 @@ import { useHomeSeed } from "./HomeSeed";
 import FeatureRotator, { ROTATE_MS } from "./FeatureRotator";
 
 const surname = (name: string) => name.split(" ").slice(-1)[0] ?? name;
+/** The five on the floor (a week saved before rosters left out Full GM's bench can hold all 13). */
+const starters = <T extends { position: string }>(roster: T[]) =>
+  roster
+    .filter((r) => !/^(\d+th Man|Bench)$/.test(r.position))
+    .slice(0, 5)
+    .map((r) => ({ ...r, position: r.position.replace(/^Start /, "") }));
 const nobody: FeaturedPerson = { name: "GM", avatarUrl: null, title: null };
 
 /** A pick's category, over its main line. */
@@ -98,14 +104,20 @@ export default function WeeklyFeatures({ className = "" }: { className?: string 
                     <span className="block truncate text-2xs text-neutral-500">
                       {p.detail}
                       {/* On wide screens the roster is one line here; on a phone it's the tiles below. */}
-                      <span className="hidden md:inline"> · {p.roster.map((r) => surname(r.name)).join(", ")}</span>
+                      <span className="hidden md:inline">
+                        {" "}
+                        ·{" "}
+                        {starters(p.roster)
+                          .map((r) => surname(r.name))
+                          .join(", ")}
+                      </span>
                     </span>
                   </span>
                   <span className="shrink-0 font-money text-lg font-bold text-brand-400">{p.stat}</span>
                   <Icon name="arrow_forward" className="shrink-0 text-neutral-500 group-hover:text-white" />
                 </span>
                 <ol className="grid grid-cols-5 gap-1.5 md:hidden">
-                  {p.roster.map((r) => (
+                  {starters(p.roster).map((r) => (
                     <li
                       key={`${r.name}${r.position}`}
                       className="min-w-0 rounded-md bg-white/[0.04] px-1.5 py-1 text-center"

@@ -11,7 +11,7 @@ import { weekGameFromRecord, type WeekGameRecord } from "@/domain/progression/we
 import { withSeed } from "@/domain/rng";
 import { draftBoxScores } from "@/domain/simulation/draftBoxScores";
 import { simulateSeries } from "@/domain/simulation/simulation";
-import { PLAYERS, baseRow, playOut } from "../../../helpers/savedGame";
+import { PLAYERS, baseRow, playOut, savedSlot } from "../../../helpers/savedGame";
 
 /** A Standard CPU game played to the end and saved the way the game page saves it. */
 const played = (seed: string): WeekGameRecord =>
@@ -74,6 +74,16 @@ test("a head-to-head game's mode is its match mode; a CPU game's is its own mode
 
 test("the budget the game started with wins over the mode's usual budget", () => {
   assert.equal(weekGameFromRecord(rec({ start_budget: 40 })).budget, 40);
+});
+
+test("a Full GM roster is read as its starting five: the bench is left out and Start PG is a PG", () => {
+  const labels = ["Start PG", "Start SG", "Start SF", "Start PF", "Start C", "6th Man", "7th Man", "8th Man", "Bench"];
+  const roster = labels.map((position_assigned, i) => ({ ...savedSlot(i + 1, "PG"), position_assigned }));
+  const g = weekGameFromRecord({ ...rec({ user_roster: roster }), mode: "full-gm" });
+  assert.deepEqual(
+    g.roster.map((p) => p.assigned),
+    ["PG", "SG", "SF", "PF", "C"],
+  );
 });
 
 // ── Sad path ──────────────────────────────────────────────────────────────────

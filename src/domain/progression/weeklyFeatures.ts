@@ -284,7 +284,16 @@ export function pickFeaturedGms(games: readonly WeekGame[], isBot: (id: string) 
   return picks;
 }
 
-const outOfPosition = (g: WeekGame) => g.roster.filter((p) => p.assigned && !p.positions.includes(p.assigned)).length;
+/** The positions a slot takes: its own (PG…C), or for Blacktop's three slots the positions that fit them
+ *  (src/domain/modes/blacktop). A slot it doesn't know takes none, so it never counts as out of position. */
+const BLACKTOP_FITS: Record<string, readonly string[]> = { Guard: ["PG", "SG"], Wing: ["SF"], Big: ["PF", "C"] };
+const slotFits = (slot: string): readonly string[] =>
+  BLACKTOP_FITS[slot] ?? ((ROSTER_POSITIONS as readonly string[]).includes(slot) ? [slot] : []);
+const outOfPosition = (g: WeekGame) =>
+  g.roster.filter((p) => {
+    const fits = slotFits(p.assigned);
+    return fits.length > 0 && !fits.some((pos) => p.positions.includes(pos));
+  }).length;
 const eraSpan = (g: WeekGame) => {
   const seasons = g.roster.map((p) => p.season).filter((s): s is number => typeof s === "number");
   return seasons.length >= 2 ? Math.max(...seasons) - Math.min(...seasons) : 0;
@@ -385,7 +394,7 @@ export function pickFeaturedTeams(
     "out-of-position",
     wins.filter((g) => !lean(g.category).onePosition),
     outOfPosition,
-    (g) => `${outOfPosition(g)} of 5`,
+    (g) => `${outOfPosition(g)} of ${g.roster.length}`,
     () => "Playing out of position, and still won",
   );
   return picks;
