@@ -13,6 +13,7 @@ import { colorsForPlayer } from "@/domain/players/teamColors";
 import { jerseyNumber, playerLine, type RosterEntry } from "@/domain/types";
 import NoteChip, { type PlayerNote } from "./NoteChip";
 import Accolades from "@/components/draft/Accolades";
+import { usePlayerHonours } from "@/hooks/usePlayerHonours";
 
 // The card's fill inside its metal border (as PlayerCard's full card).
 const CARD_FILL = "linear-gradient(to bottom, #171717, #0a0a0a)";
@@ -45,6 +46,8 @@ export default function SeatCardZoom({
   onClose: () => void;
 }) {
   const p = entry.player;
+  // His accolades, looked up if he came without them (a Franchise roster).
+  const honoured = usePlayerHonours(p);
   const titleId = useId();
   const border = showRating ? tierBorder(p.rating, CARD_FILL, true) : null;
   const team = colorsForPlayer(p.teams);
@@ -119,7 +122,7 @@ export default function SeatCardZoom({
             <NoteChip note={note} />
           </span>
         )}
-        <Accolades player={p} size="md" center className="mt-2.5 max-h-20 overflow-hidden" />
+        <Accolades player={honoured} size="md" center className="mt-2.5 max-h-20 overflow-hidden" />
         <TraitNote playerId={p.id} className="mt-2.5 w-full text-left" />
         <p className="mt-auto pb-3 pt-2 text-3xs uppercase tracking-widest text-neutral-600">Tap to shrink</p>
       </div>

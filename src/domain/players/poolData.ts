@@ -106,3 +106,13 @@ export function versionEntries(): PoolEntry[] {
     .filter(([k]) => k.includes("@") || !versioned.has(Number(k)))
     .map(([, { pool, i }]) => decodeEntry(d, pool, d.pools[pool][i]));
 }
+
+/**
+ * A player's honours as the pools have them (his career, and that season's for a season version), or null if no
+ * pool has him. For players carried without them (a Franchise roster keeps only what its math reads).
+ */
+export function playerHonours(id: number, season?: number): { accolades: string[]; seasonAccolades?: string[] } | null {
+  const players = load().players;
+  const p = (season !== undefined ? players[`${id}@${season}`] : undefined) ?? players[String(id)];
+  return p ? { accolades: p.accolades, seasonAccolades: p.seasonAccolades } : null;
+}
