@@ -683,8 +683,8 @@ export async function finishMonth(db: SupabaseClient, month: string): Promise<vo
 
 /**
  * A team at 100 power (isCentury) for the first time this month joins Triple Digits: it's marked
- * (franchise_teams.century_at, set once), paid (COINS.FRANCHISE_CENTURY_FIRST the GM's first time ever,
- * COINS.FRANCHISE_CENTURY after), and everyone else in the league is told.
+ * (franchise_teams.century_at, set once), paid COINS.FRANCHISE_CENTURY if it's the GM's first time ever (nothing in
+ * later months), and everyone else in the league is told.
  * Returns the prize when it joined just now (the page celebrates), null otherwise. Never fails a claim or a view:
  * before db/changes/2026-12-17-1-franchise-century.sql has run, nobody joins.
  */
@@ -705,26 +705,36 @@ export async function markCentury(
     .select("user_id");
   if (error || !joined || joined.length !== 1) return null;
 
-  // The prize, once a month (the ledger row), like the playoff prizes; the first time ever, the big one.
-  const { count: before } = await db
+  // The prize, the first time ever only (a ledger row from any earlier month means it was paid).
+  const { count: before, error: counted } = await db
     .from("coin_awards")
     .select("ref", { count: "exact", head: true })
     .eq("user_id", userId)
     .eq("source", "franchise_century");
-  const coins = before ? COINS.FRANCHISE_CENTURY : COINS.FRANCHISE_CENTURY_FIRST;
-  const { error: ledger } = await db
-    .from("coin_awards")
-    .insert({ user_id: userId, source: "franchise_century", ref: month, amount: coins, day: month });
-  if (!ledger) await db.rpc("award_coins_server", { uid: userId, amount: coins });
+  let coins = 0;
+  if (!counted && !before) {
+    const { error: ledger } = await db.from("coin_awards").insert({
+      user_id: userId,
+      source: "franchise_century",
+      ref: month,
+      amount: COINS.FRANCHISE_CENTURY,
+      day: month,
+    });
+    if (!ledger) {
+      await db.rpc("award_coins_server", { uid: userId, amount: COINS.FRANCHISE_CENTURY });
+      coins = COINS.FRANCHISE_CENTURY;
+    }
+  }
 
   const shown = power.toFixed(1);
-  notify(
-    userId,
-    "coins",
-    `Triple Digits: +${coins.toLocaleString("en-US")} coins`,
-    `Your team hit ${shown} power.`,
-    "/franchise",
-  );
+  if (coins > 0)
+    notify(
+      userId,
+      "coins",
+      `Triple Digits: +${coins.toLocaleString("en-US")} coins`,
+      `Your team hit ${shown} power.`,
+      "/franchise",
+    );
   const [{ data: me }, { data: teams }] = await Promise.all([
     db.from("profiles").select("display_name").eq("id", userId).maybeSingle(),
     db.from("franchise_teams").select("user_id").eq("month", month).neq("user_id", userId).limit(2000),
@@ -738,7 +748,7 @@ export async function markCentury(
     `${shown} power in Franchise of the Month.`,
     "/franchise",
   );
-  return { coins: ledger ? 0 : coins };
+  return { coins };
 }
 
 /** The teams in Triple Digits this month (empty before the change script has run). */

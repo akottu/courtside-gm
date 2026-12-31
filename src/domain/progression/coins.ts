@@ -134,10 +134,9 @@ export const COINS = {
   FRANCHISE_FINALIST: 25000,
   FRANCHISE_SEMIFINAL: 12500,
   FRANCHISE_QUARTERFINAL: 5000,
-  /** Triple Digits: a Franchise team's first 100 power of a month (src/domain/modes/franchise CENTURY_POWER); the
-   *  first time a GM ever gets there it's worth twice what winning the league is. */
+  /** Triple Digits: the first time a GM's Franchise team ever reaches 100 power (src/domain/modes/franchise
+   *  CENTURY_POWER). Paid once ever; later months still celebrate and tell the league, without coins. */
   FRANCHISE_CENTURY: 10000,
-  FRANCHISE_CENTURY_FIRST: 100000,
   /** An achievement, once, by its tier (src/content/achievementTiers.json; src/domain/progression/achievementTiers). */
   ACHIEVEMENT_BRONZE: 25,
   ACHIEVEMENT_SILVER: 100,

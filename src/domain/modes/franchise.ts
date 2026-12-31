@@ -280,7 +280,7 @@ export function franchiseScore(players: Player[], moneyLeft = 0, month?: string,
 
 /**
  * Triple Digits: a team's power (franchiseScore) at 100 or more. The first time each month a team gets there, it's
- * marked, paid (COINS.FRANCHISE_CENTURY_FIRST the GM's first time ever, COINS.FRANCHISE_CENTURY after), and the
+ * marked, paid COINS.FRANCHISE_CENTURY if it's the GM's first time ever (nothing after), and the
  * rest of the league hears about it; its power burns in fire colors while it stays there.
  */
 export const CENTURY_POWER = 100;

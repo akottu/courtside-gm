@@ -1,7 +1,7 @@
 /**
  * Action: a GM's Franchise team reaches 100 power (Triple Digits; markCentury, on POST /api/franchise view and
- * claim). The first time this month the team is marked (century_at), paid once (COINS.FRANCHISE_CENTURY_FIRST the
- * first time ever, COINS.FRANCHISE_CENTURY after), the
+ * claim). The first time this month the team is marked (century_at), paid COINS.FRANCHISE_CENTURY only the first
+ * time ever (later months: no coins), the
  * response says so (the page celebrates), and every other GM in the league gets a 'franchise' notification.
  * Runs against the local Supabase stack: real sign-in, real database, the real route.
  *
@@ -85,11 +85,11 @@ describe("Triple Digits", { concurrency: true }, () => {
     assert.equal(res.status, 200);
     const json = await res.json();
     assert.ok(json.me.score >= 100, `the stacked team is at ${json.me.score}`);
-    assert.deepEqual(json.century, { coins: COINS.FRANCHISE_CENTURY_FIRST }, "the first time ever: the big prize");
+    assert.deepEqual(json.century, { coins: COINS.FRANCHISE_CENTURY }, "the first time ever: the prize");
     assert.ok(await centuryAt(gm.id), "the team is marked");
     assert.deepEqual(
       (await awardsOf(gm.id)).filter((a) => a.source === "franchise_century"),
-      [{ source: "franchise_century", ref: MONTH, amount: COINS.FRANCHISE_CENTURY_FIRST }],
+      [{ source: "franchise_century", ref: MONTH, amount: COINS.FRANCHISE_CENTURY }],
     );
     assert.ok(
       json.league.find((t: { userId: string }) => t.userId === gm.id)?.century,
@@ -105,23 +105,21 @@ describe("Triple Digits", { concurrency: true }, () => {
     assert.equal((await awardsOf(gm.id)).filter((a) => a.source === "franchise_century").length, 1);
   });
 
-  test("a GM who got there in an earlier month gets the monthly prize this time", async () => {
+  test("a GM who got there in an earlier month joins again (celebrated, marked) but isn't paid again", async () => {
     const gm = await newSignedInPlayer();
     await insertAward(gm.id, {
       source: "franchise_century",
       ref: "2025-08",
-      amount: COINS.FRANCHISE_CENTURY_FIRST,
+      amount: COINS.FRANCHISE_CENTURY,
       day: "2025-08",
     });
     await insertTeam(MONTH, gm.id, { joined_day: 0, roster: STACKED });
     const json = await (await view(gm)).json();
-    assert.deepEqual(json.century, { coins: COINS.FRANCHISE_CENTURY });
+    assert.deepEqual(json.century, { coins: 0 });
+    assert.ok(await centuryAt(gm.id), "the team is marked");
     assert.deepEqual(
       (await awardsOf(gm.id)).filter((a) => a.source === "franchise_century").map((a) => [a.ref, a.amount]),
-      [
-        ["2025-08", COINS.FRANCHISE_CENTURY_FIRST],
-        [MONTH, COINS.FRANCHISE_CENTURY],
-      ],
+      [["2025-08", COINS.FRANCHISE_CENTURY]],
     );
   });
 
