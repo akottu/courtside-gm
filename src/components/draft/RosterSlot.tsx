@@ -68,7 +68,7 @@ export default function RosterSlot({
   if (look === "card") {
     const teammates = (chemistrySlots?.has(index) ?? false) && !!chemistryBonus;
     // The position on the card's chip; a mode's note on the seat (Full GM's "6th · ×0.8") goes on an open seat and
-    // into a bench player's full card.
+    // only (a filled seat's weight comes in its note).
     const [position, slotNote] = positionLabel.split(" · ");
     return (
       <SeatCard
@@ -91,7 +91,7 @@ export default function RosterSlot({
         onPlace={onPlace}
         noPrice={noPrice}
         showRating={showRating}
-        note={note ?? (fill && slotNote ? { text: slotNote, tone: "plain" } : undefined)}
+        note={note}
         tag={tag}
       />
     );

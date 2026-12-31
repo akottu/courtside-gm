@@ -5,6 +5,7 @@ import SeatCourt from "@/components/draft/SeatCourt";
 import BenchGrid from "@/components/draft/BenchGrid";
 import { Bench } from "@/components/ui/CourtFloor";
 import { designateStars, GM_POSITIONS, gmImpact, gmPenalty, seatGm } from "@/domain/modes/fullGm";
+import { gmImpactNote } from "@/components/draft/gmImpactNote";
 import { chemistryBonuses } from "@/domain/draft/chemistry";
 import AdjustmentGap from "./AdjustmentGap";
 import { coachById, liftedSeats, type FranchiseCoachView } from "@/domain/modes/franchiseCoach";
@@ -68,13 +69,7 @@ export default function FranchiseRoster({
   const adjustments = !startersOnly;
   const cost = new Map(paid.map((p) => [p.id, p.paid ?? 0]));
   // Each spot's weight in the power, as on a Full GM result: the Star ×2, Co-Stars ×1.5.
-  const impactNote = (i: number): { text: string; tone: "star" | "costar" | "plain" | "dim" } => {
-    const { multiplier, role } = gmImpact(i, stars);
-    return {
-      text: `${role === "star" ? "⭐ " : role === "costar" ? "🌟 " : ""}×${+multiplier.toFixed(2)}`,
-      tone: role === "star" ? "star" : role === "costar" ? "costar" : multiplier >= 0.6 ? "plain" : "dim",
-    };
-  };
+  const impactNote = (i: number) => gmImpactNote(i, stars);
   const spot = (i: number) => {
     const e = seated[i];
     return (
