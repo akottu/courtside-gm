@@ -19,7 +19,7 @@ export default function Coins({
   className?: string;
 }) {
   return (
-    <span className={`whitespace-nowrap font-money font-bold text-brand-400 ${className}`}>
+    <span className={`whitespace-nowrap font-coins font-bold text-brand-400 ${className}`}>
       {plus && "+"}
       <Icon name="toll" className="mr-0.5" />
       {amount.toLocaleString()}

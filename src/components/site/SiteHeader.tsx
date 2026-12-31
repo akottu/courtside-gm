@@ -141,7 +141,7 @@ export default function SiteHeader() {
                   href={shopHref()}
                   title="Coins"
                   aria-label={`${coins.toLocaleString()} coins: open the Shop`}
-                  className="flex items-center gap-1.5 rounded-full bg-brand-selected px-3 py-1.5 font-money text-sm font-bold text-brand-400"
+                  className="flex items-center gap-1.5 rounded-full bg-brand-selected px-3 py-1.5 font-coins text-sm font-bold text-brand-400"
                 >
                   <Icon name="toll" /> {coins.toLocaleString()}
                 </Link>

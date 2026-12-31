@@ -76,7 +76,7 @@ const titilliumWeb = localFont({
   variable: "--font-titillium-web",
   display: "swap",
 });
-// Money (budgets, bids, prices, coins), the bid keypad, ratings, table headers and every other number.
+// Coins, a team's power, table headers and every other number.
 const oxanium = localFont({
   src: "./Oxanium-Variable.woff2",
   variable: "--font-oxanium",
@@ -98,7 +98,7 @@ const jaini = localFont({
   weight: "400",
   display: "swap",
 });
-// Money (budgets, bids, prices, coins, the bid keypad) and a team's power.
+// Money in a draft: budgets, bids, prices paid and the bid keypad.
 const zcool = localFont({
   src: "./ZcoolQingKeHuangYou-Regular.woff2",
   variable: "--font-zcool",

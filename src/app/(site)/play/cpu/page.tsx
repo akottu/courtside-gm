@@ -239,8 +239,9 @@ function PoolCardBody({
         <span
           className={`flex items-center gap-1.5 text-xs font-bold ${canAfford ? "text-brand-400" : "text-neutral-400"}`}
         >
-          <Icon name="toll" />{" "}
-          {canAfford ? `Unlock for ${cost.toLocaleString()}` : `${cost.toLocaleString()} to unlock`}
+          <Icon name="toll" /> {canAfford ? "Unlock for " : ""}
+          <span className="font-coins">{cost.toLocaleString()}</span>
+          {canAfford ? "" : " to unlock"}
         </span>
       </button>
     );
