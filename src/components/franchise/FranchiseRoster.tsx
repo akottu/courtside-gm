@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import PlayerCard from "@/components/draft/PlayerCard";
 import SeatCard from "@/components/draft/SeatCard";
 import SeatCourt from "@/components/draft/SeatCourt";
+import BenchGrid from "@/components/draft/BenchGrid";
 import { Bench } from "@/components/ui/CourtFloor";
 import { designateStars, GM_POSITIONS, gmImpact, gmPenalty, seatGm } from "@/domain/modes/fullGm";
 import { chemistryBonuses } from "@/domain/draft/chemistry";
@@ -144,31 +145,30 @@ export default function FranchiseRoster({
         />
         <Bench court={court} className="flex flex-col gap-1.5 md:-mt-3">
           {coachRow && <ul className="flex min-w-0 flex-col">{coachRow}</ul>}
-          <ul className="grid min-w-0 grid-cols-4 gap-x-3 gap-y-5 px-1.5 pb-2 pt-3" aria-label="Bench">
+          <BenchGrid>
             {seated.slice(STARTERS).map((e, k) => {
               const i = STARTERS + k;
               return (
-                <li key={e ? e.player.id : `open-${i}`} className="min-w-0">
-                  <SeatCard
-                    fill
-                    entry={e ? { player: e.player, paid: cost.get(e.player.id) ?? 0 } : null}
-                    label={GM_POSITIONS[i]}
-                    index={i}
-                    adjustments={
-                      e
-                        ? playerAdjustments({
-                            penalty: gmPenalty(e.player.positions, i),
-                            chemistry: chem[i],
-                            extra: lifted.has(i) && coach ? [{ label: COACH, amount: coach.boost }] : [],
-                          })
-                        : []
-                    }
-                    note={impactNote(i)}
-                  />
-                </li>
+                <SeatCard
+                  key={e ? e.player.id : `open-${i}`}
+                  fill
+                  entry={e ? { player: e.player, paid: cost.get(e.player.id) ?? 0 } : null}
+                  label={GM_POSITIONS[i]}
+                  index={i}
+                  adjustments={
+                    e
+                      ? playerAdjustments({
+                          penalty: gmPenalty(e.player.positions, i),
+                          chemistry: chem[i],
+                          extra: lifted.has(i) && coach ? [{ label: COACH, amount: coach.boost }] : [],
+                        })
+                      : []
+                  }
+                  note={impactNote(i)}
+                />
               );
             })}
-          </ul>
+          </BenchGrid>
         </Bench>
       </div>
     );

@@ -39,6 +39,7 @@ export default function SeatCard({
   note,
   tag,
   fill = false,
+  slotNote,
 }: {
   /** Who sits here and what he cost (null: open). */
   entry: Pick<RosterEntry, "player" | "paid"> | null;
@@ -58,6 +59,8 @@ export default function SeatCard({
   tag?: SeatTag | null;
   /** Take its cell's width (a bench grid) rather than the court's fixed card width. */
   fill?: boolean;
+  /** What the seat itself is worth, shown on it while it's open (Full GM's "×0.8"). */
+  slotNote?: string;
 }) {
   // His full card, blown up (a tap on him).
   const [zoomed, setZoomed] = useState(false);
@@ -71,6 +74,7 @@ export default function SeatCard({
         className={`${open} ${size} animate-pulse border-brand-400 bg-brand-500/20 text-brand-200 transition hover:bg-brand-500/30`}
       >
         <span className="font-badge text-sm md:text-base lg:text-lg">{label}</span>
+        {slotNote && <span className="font-num text-4xs md:text-3xs lg:text-2xs">{slotNote}</span>}
         <span className="text-4xs font-bold md:text-3xs lg:text-2xs">Place here</span>
         {placePenalty ? (
           <span className="text-4xs font-bold text-red-300 md:text-3xs lg:text-2xs">-{placePenalty}</span>
@@ -79,6 +83,7 @@ export default function SeatCard({
     ) : (
       <div className={`${open} ${size} border-white/25 bg-black/35 text-white/60 backdrop-blur-sm`}>
         <span className="font-badge text-sm md:text-base lg:text-lg">{label}</span>
+        {slotNote && <span className="font-num text-4xs md:text-3xs lg:text-2xs">{slotNote}</span>}
         <span className="text-4xs md:text-3xs lg:text-2xs">Open</span>
       </div>
     );

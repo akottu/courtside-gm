@@ -10,6 +10,7 @@ import RosterTabs from "./RosterTabs";
 import type { SeatTag } from "@/domain/draft/seatTag";
 import SeatCard from "./SeatCard";
 import SeatCourt from "./SeatCourt";
+import BenchGrid from "./BenchGrid";
 
 /** One side of a finished game, as its lineup shows. */
 export interface LineupSide {
@@ -29,7 +30,7 @@ export interface LineupSide {
 
 /**
  * The final lineups of a game, one side at a time (tabs): its starters as cards at their spots on its court, the
- * rest (Full GM's bench) in rows under it. Every result screen shows them this way.
+ * rest (Full GM's bench) as cards on the bench under it. Every result screen shows them this way.
  */
 export default function FinalLineups({
   user,
@@ -59,22 +60,30 @@ export default function FinalLineups({
   const chem = chemistryBonuses(side.roster, category);
   const position = (i: number) => slotLabel(tab, i).split(" · ")[0];
   const starters = side.roster.slice(0, ROSTER_SIZE);
+  // The bench (Full GM's 6th to 13th) as cards, four to a row; a tap opens a player's full card with his weight.
   const bench = side.roster.slice(ROSTER_SIZE).map((entry, j) => {
     const i = ROSTER_SIZE + j;
-    return entry ? (
-      <PlayerCard
+    return (
+      <SeatCard
         key={i}
-        player={entry.player}
-        showRating
-        yourBid={side.priced ? entry.paid : undefined}
-        slotIndex={i}
-        positionLabel={slotLabel(tab, i)}
-        penalty={penalty(entry.player.positions, i)}
-        chemistryBonus={chem[i] || undefined}
+        fill
+        entry={entry}
+        label={position(i)}
+        index={i}
+        adjustments={
+          entry
+            ? playerAdjustments({
+                penalty: penalty(entry.player.positions, i),
+                chemistry: chem[i],
+                extra: side.extras?.[i],
+              })
+            : []
+        }
+        noPrice={!side.priced}
         note={noteFor?.(tab, i)}
-        size="row"
+        tag={tagFor?.(tab, i)}
       />
-    ) : null;
+    );
   });
   return (
     <div className="flex flex-col gap-3">
@@ -112,7 +121,7 @@ export default function FinalLineups({
               tag={tagFor?.(tab, i)}
             />
           ))}
-          bench={bench.length > 0 ? bench : undefined}
+          bench={bench.length > 0 ? <BenchGrid>{bench}</BenchGrid> : undefined}
           below={
             side.benched && (
               <div className="opacity-60">
