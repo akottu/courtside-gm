@@ -318,6 +318,22 @@ export function createDraft(category: CategoryId | string, players: Player[], hu
 
 /** Create a draft from a pre-filtered player pool (e.g. daily themed drafts).
  *  When preserveOrder is true, the pool is used as-is (for challenge links). */
+/**
+ * The same players up for bid in a new order, before anyone's been bid on: a Weekly Challenge try after the first
+ * draws the week's ten (the same for everyone) and then shuffles them with its own roll. Unchanged once the draft
+ * has begun.
+ */
+export function reshuffled(state: DraftState): DraftState {
+  if (state.history.length > 0 || !state.currentPlayer) return state;
+  const players = [state.currentPlayer, ...state.queue];
+  for (let i = players.length - 1; i > 0; i--) {
+    const j = Math.floor(random("up-next-order") * (i + 1));
+    [players[i], players[j]] = [players[j], players[i]];
+  }
+  const [currentPlayer, ...queue] = players;
+  return { ...state, currentPlayer, queue, pool: players };
+}
+
 export function createDraftFromPool(
   category: CategoryId | string,
   pool: Player[],

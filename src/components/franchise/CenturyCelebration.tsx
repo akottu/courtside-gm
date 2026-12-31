@@ -72,8 +72,8 @@ export default function CenturyCelebration({
         <CenturyPower power={power} className="mt-2 font-power text-6xl font-black" />
         <p className="mt-1 text-xs font-bold uppercase tracking-[0.2em] text-neutral-400">power</p>
         <p className="mt-4 text-sm text-neutral-300">
-          Your team hit <strong className="text-white">{CENTURY_POWER}+ power</strong> in Franchise of the Month. The
-          whole league just heard about it.
+          Your team hit <strong className="text-white">{CENTURY_POWER}+ power</strong> in The Franchise. The whole
+          league just heard about it.
         </p>
         {coins > 0 && (
           <p className="mt-3 rounded-full bg-amber-500/15 px-4 py-1.5 font-num text-lg font-black text-amber-300">

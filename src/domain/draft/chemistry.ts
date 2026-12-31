@@ -15,7 +15,7 @@ import type { Player, Roster } from "@/domain/types";
  * Off in single-franchise pools (the team legends pools), where every roster
  * is a full stack and the bonus would mean nothing.
  *
- * Franchise of the Month's head coach counts as one more teammate of the
+ * The Franchise's head coach counts as one more teammate of the
  * players from his team (`coachTeam`): with two Lakers he makes a group of
  * three (+3 each), and one Laker and a Lakers coach are a pair (+2).
  */

@@ -140,8 +140,8 @@ export default function SeatCard({
       {showRating && (
         <span className="mt-1 grid w-full grid-cols-[20px_1fr_20px] md:grid-cols-[26px_1fr_26px] lg:grid-cols-[34px_1fr_34px]">
           {/* Two ends of one fixed width, the mode's tag in the left and the net in the right, on the card's own dark
-              (the metal is the middle's alone), so the rating always sits in the middle; a wider number gets smaller
-              type, never a wider end. */}
+              (the metal is the middle's alone, its four corners rounded alike), so the rating always sits in the
+              middle; a wider number gets smaller type, never a wider end. */}
           <span className="flex">
             {tag && (
               <span className={end}>
@@ -150,7 +150,7 @@ export default function SeatCard({
             )}
           </span>
           <span
-            className="py-0.5 text-center font-rating text-lg leading-none text-neutral-950 [text-shadow:0_1px_0_rgb(255_255_255/0.35)] md:text-2xl lg:py-1 lg:text-3xl"
+            className="rounded-lg py-0.5 text-center font-rating text-lg leading-none text-neutral-950 [text-shadow:0_1px_0_rgb(255_255_255/0.35)] md:text-2xl lg:py-1 lg:text-3xl"
             style={{ backgroundImage: tierGradient(getTier(p.rating)) }}
           >
             {p.rating}

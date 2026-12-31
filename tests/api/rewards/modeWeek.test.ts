@@ -1,9 +1,10 @@
 /**
- * Action: a player saves their Mode of the Week game and claims its rewards
+ * Action: a player saves their Weekly Mode game and claims its rewards
  * with the try's token (POST /api/games/rewards, { gameId, flow: "mode",
  * modeWeekToken }). The server links the game to the try when it's the
  * player's own game in the week's mode and that day's pool, saved after the
- * try opened, and the try has no game yet (src/server/modeWeek.ts linkModeWeekGame).
+ * try opened; a token that already has its game opens another try for a new
+ * one (a replay from the same page) (src/server/modeWeek.ts linkModeWeekGame).
  * Runs against the local Supabase stack; the week is the real current one.
  */
 import { before, describe, test } from "node:test";
@@ -42,14 +43,15 @@ const weekGame = (userId: string, over: { category?: string; mode?: string } = {
     ...over,
   });
 
-/** Ending state: the game the player's try is linked to. */
-async function linkedGame(userId: string): Promise<string | null> {
-  const { data, error } = await admin.from("mode_week_entries").select("game_id").eq("user_id", userId).single();
+/** Ending state: the games the player's tries are linked to (null for an open try), sorted. */
+async function linkedGames(userId: string): Promise<(string | null)[]> {
+  const { data, error } = await admin.from("mode_week_entries").select("game_id").eq("user_id", userId);
   if (error) throw new Error(error.message);
-  return data.game_id as string | null;
+  return data.map((t) => t.game_id as string | null).sort();
 }
+const linkedGame = async (userId: string) => (await linkedGames(userId))[0] ?? null;
 
-describe("rewards for a Mode of the Week game", { concurrency: true }, () => {
+describe("rewards for a Weekly Mode game", { concurrency: true }, () => {
   // ── Happy path ──────────────────────────────────────────────────────────────
 
   test("the try's token links the saved game, and the reply says it counts", async () => {
@@ -61,16 +63,24 @@ describe("rewards for a Mode of the Week game", { concurrency: true }, () => {
     assert.equal(await linkedGame(me.id), gameId);
   });
 
-  // ── Sad path ────────────────────────────────────────────────────────────────
-
-  test("a second game with the same token doesn't replace the first", async () => {
+  test("a second game on the same token (a replay from the page) counts as a try of its own", async () => {
     const { me, token } = await playerWithTry();
     const first = await weekGame(me.id);
     await claim({ gameId: first, flow: "mode", modeWeekToken: token }, me);
     const second = await weekGame(me.id);
     const res = await claim({ gameId: second, flow: "mode", modeWeekToken: token }, me);
-    assert.equal(((await res.json()) as { modeWeek: boolean }).modeWeek, false);
-    assert.equal(await linkedGame(me.id), first);
+    assert.equal(((await res.json()) as { modeWeek: boolean }).modeWeek, true);
+    assert.deepEqual(await linkedGames(me.id), [first, second].sort());
+  });
+
+  // ── Sad path ────────────────────────────────────────────────────────────────
+
+  test("the same game claimed twice is on the board once", async () => {
+    const { me, token } = await playerWithTry();
+    const gameId = await weekGame(me.id);
+    await claim({ gameId, flow: "mode", modeWeekToken: token }, me);
+    await claim({ gameId, flow: "mode", modeWeekToken: token }, me);
+    assert.deepEqual(await linkedGames(me.id), [gameId]);
   });
 
   test("a game in another pool doesn't count", async () => {

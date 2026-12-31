@@ -1,7 +1,7 @@
 /**
  * The pages a game against the CPU is played on. While a game is unfinished,
  * opening any other of these shows "Finish your game first"
- * (src/components/play/ActiveGameGate). Daily puzzles, Franchise of the Month
+ * (src/components/play/ActiveGameGate). Daily puzzles, The Franchise
  * and matches you're already in aren't here: they stay open.
  */
 export const CPU_GAME_PATHS: ReadonlySet<string> = new Set([

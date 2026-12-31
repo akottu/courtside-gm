@@ -7,6 +7,7 @@ import {
   advanceAfterReveal,
   awardNextFreePlayer,
   createDraft,
+  reshuffled,
   createDraftFromPool,
   placeUserPick,
   submitUserAction,
@@ -150,12 +151,16 @@ export function GameProvider({ children }: { children: ReactNode }) {
       let pool = getPool(cat);
       if (starsOnly) pool = pool.filter((p) => p.rating >= 80);
       else if (scrubsOnly) pool = pool.filter((p) => p.rating < 80);
-      const d = createDraft(cat, pool);
+      let d = createDraft(cat, pool);
       d.difficulty = difficulty;
-      // A Weekly Challenge try on the new rules: the week's pool (drawn above), then its own roll for the
-      // CPU's bids and the series (src/domain/progression/boardLevels challengeFreshRolls).
+      // A Weekly Challenge try on the new rules: the week's ten players (drawn above, the same for everyone), then
+      // its own roll for their order, the CPU's bids and the series (src/domain/progression/boardLevels
+      // challengeFreshRolls).
       const roll = week && challengeFreshRolls(week) ? `${challengeSeed(week)}#${crypto.randomUUID()}` : null;
-      if (roll) seedBrowserGame(roll);
+      if (roll) {
+        seedBrowserGame(roll);
+        d = reshuffled(d);
+      }
       setRollSeed(roll);
       setDraftPool(d.pool);
       setDraft(d);

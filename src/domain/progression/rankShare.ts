@@ -14,7 +14,7 @@ export type RankBoard = "daily" | "weekly" | "modeWeek";
 const BOARD_NAMES: Record<RankBoard, { now: string; past: string }> = {
   daily: { now: "today's Daily Draft", past: "yesterday's Daily Draft" },
   weekly: { now: "this week's Weekly Challenge", past: "last week's Weekly Challenge" },
-  modeWeek: { now: "this week's Mode of the Week", past: "last week's Mode of the Week" },
+  modeWeek: { now: "today's Weekly Mode", past: "yesterday's Weekly Mode" },
 };
 
 /**

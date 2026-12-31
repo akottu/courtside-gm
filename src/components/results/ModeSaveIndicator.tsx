@@ -1,5 +1,6 @@
 "use client";
 
+import { MODE_WEEK_TRIES_PER_DAY } from "@/domain/progression/modeOfTheWeek";
 import Coins from "@/components/ui/Coins";
 import { useHoldRecap } from "@/hooks/recapLock";
 import RatingResult from "./RatingResult";
@@ -26,7 +27,7 @@ interface ModeSaveIndicatorProps {
   run?: RunSeries[];
   /** A run's round this game was (Gauntlet levels, Cinderella's title, Survivor milestones; checked on the server). */
   gauntletRound?: number;
-  /** Mode of the Week: the try this game is (its token makes it the ranked one). */
+  /** Weekly Mode: the try this game is (its token puts it on the day's board). */
   modeWeek?: ModeWeekRun | null;
 }
 
@@ -52,7 +53,7 @@ export default function ModeSaveIndicator({
     capped: boolean;
   } | null>(null);
   const [rating, setRating] = useState<CpuRatingResult | null>(null);
-  // Mode of the Week: whether this game became the ranked try (null until the server says).
+  // Weekly Mode: whether this game became the ranked try (null until the server says).
   const [counted, setCounted] = useState<boolean | null>(null);
 
   const paramsRef = useRef(params);
@@ -192,8 +193,8 @@ export default function ModeSaveIndicator({
       {modeWeek && (
         <p className="text-neutral-400">
           {counted
-            ? "Your Mode of the Week try is in. See where you stand on the home page."
-            : "Practice run: only your first Mode of the Week try is ranked."}
+            ? "Your Weekly Mode game is in: your best one today is on the board. See where you stand on the home page."
+            : `Practice run: this game isn't on today's board (there are ${MODE_WEEK_TRIES_PER_DAY} tries a day).`}
         </p>
       )}
     </div>

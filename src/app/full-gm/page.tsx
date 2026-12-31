@@ -53,7 +53,7 @@ function FullGmInner() {
   const router = useRouter();
   const params = useSearchParams();
   // Custom games vs a CPU pass ?diff=; the mode's own default otherwise.
-  // Mode of the Week (?week=): its pool, CPU level and seed, the same for everyone.
+  // The Weekly Mode (?week=): its pool and CPU level; each try draws its own players.
   const modeWeek = useModeWeekRun("full-gm");
   const week = modeWeek?.week ?? null;
   const DIFFICULTY = week?.cpu ?? parseDifficulty(params.get("diff"), DEFAULT_DIFFICULTY);
@@ -72,7 +72,7 @@ function FullGmInner() {
     }
     const requested = week?.pool ?? params.get("category");
     const poolId = requested && isValidPoolId(requested) ? requested : pickRandomPool(GM_POOL_SIZE, canPlay);
-    seedBrowserGame(week?.seed ?? `fullgm-${Date.now()}`);
+    seedBrowserGame(week ? `${week.seed}-${Date.now()}` : `fullgm-${Date.now()}`);
     const pool = [...getPool(poolId)].sort(() => random("gm-shuffle") - 0.5).slice(0, GM_POOL_SIZE);
     if (pool.length < GM_POOL_SIZE) {
       router.replace("/full-gm?category=legends");

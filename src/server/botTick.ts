@@ -76,7 +76,7 @@ const BOT_BUYS_PER_ERRAND = 3;
 const BOT_PUZZLE_CHANCE = 0.5;
 /** A bot with this many coins after a purchase goes for a second one. */
 const BOT_RICH = 2_500;
-/** The window (minutes after midnight, Eastern) in which each online bot plays its Mode of the Week try. */
+/** The window (minutes after midnight, Eastern) in which each online bot plays its Weekly Mode try. */
 const BOT_MODE_WEEK_FROM = 9 * 60;
 const BOT_MODE_WEEK_TO = 21 * 60;
 /** The window (minutes past midnight Eastern) in which each bot plays its daily rounds. */
@@ -321,7 +321,7 @@ export async function runBotTick(
     return closed.length ? true : false;
   });
 
-  // 7. Franchise of the Month: the bots' front offices check the board (at most every 20 minutes).
+  // 7. The Franchise: the bots' front offices check the board (at most every 20 minutes).
   try {
     // A month's playoffs are played soon after midnight, not when someone first opens the page.
     await finishLastMonthIfNeeded(db, new Date(now));
@@ -369,7 +369,7 @@ export async function runBotTick(
     }
   }
 
-  // 8d. Mode of the Week: each online bot plays the day's ranked try once, at
+  // 8d. Weekly Mode: each online bot plays the day's ranked try once, at
   //     its own time of day (between BOT_MODE_WEEK_FROM and BOT_MODE_WEEK_TO
   //     Eastern), so the week's board has company before the evening.
   if (opts.schedule) {
@@ -379,7 +379,7 @@ export async function runBotTick(
         BOT_MODE_WEEK_FROM +
         Math.floor(botRoll(bot.id, "mode-week", clock.day) * (BOT_MODE_WEEK_TO - BOT_MODE_WEEK_FROM));
       if (clock.minutes < at) continue;
-      await step(`${bot.name} mode of the week`, async () => {
+      await step(`${bot.name} weekly mode`, async () => {
         const did = await botPlayModeWeek(db, bot, new Date(now));
         if (did) log.push(did);
         return null;
@@ -412,7 +412,7 @@ export async function runBotTick(
   });
 
   // 10. Leaderboards that have closed pay out: yesterday's Daily Draft, last week's features (worked out
-  //     and saved the first time), Weekly Challenge and Mode of the Week (once each;
+  //     and saved the first time), Weekly Challenge and Weekly Mode (once each;
   //     src/server/leaderboardPayouts, src/server/modeWeek).
   await step("daily payout", async () => {
     log.push(...(await payDailyDraft(db, new Date(now))));
@@ -426,7 +426,7 @@ export async function runBotTick(
     log.push(...(await payWeeklyChallenge(db, new Date(now))));
     return null;
   });
-  await step("mode of the week payout", async () => {
+  await step("weekly mode payout", async () => {
     log.push(...(await payModeWeek(db, new Date(now))));
     return null;
   });

@@ -1,7 +1,7 @@
 /**
- * Mode of the Week tries (db/schema/02-games.sql): public.mode_week_entries
- * and get_mode_week_leaderboard(p_week, p_limit). The server opens and links
- * one try a day; the browser reads only its own, and everyone reads the board,
+ * Weekly Mode tries (db/schema/02-games.sql): public.mode_week_entries and
+ * get_mode_week_leaderboard(p_week, p_limit), an older week's board. The server
+ * opens and links each try; the browser reads only its own, and everyone reads the board,
  * which keeps each player's best day and ranks wins first, then series margin,
  * then final team score. Each test uses a week id only it uses, inside its own
  * rolled-back transaction.
@@ -153,18 +153,24 @@ describe("games/modeWeekEntries", () => {
     );
   });
 
-  test("one try per player per day", async () => {
+  test("a player may try a day many times, each try its own row, and the week counts days, not tries", async () => {
     const week = `t-${randomUUID()}`;
-    const err = await asCaller(db, { as: "visitor" }, async (tx) => {
-      const me = await tryAt(tx, week);
-      return asOwner(tx, () =>
-        attempt(tx, "insert into public.mode_week_entries (week, day, user_id) values ($1, $2, $3)", [
-          week,
-          "2026-12-05",
-          me,
-        ]),
+    const me = await newPlayer(db);
+    const got = await asCaller(db, { as: "visitor" }, async (tx) => {
+      await tryAt(tx, week, { series_result: "4-3", user_won: true }, me, "2026-12-05");
+      await tryAt(tx, week, { series_result: "4-0", user_won: true }, me, "2026-12-05");
+      const tokens = await asOwner(
+        tx,
+        async () =>
+          (await tx.query<{ token: string }>("select token from public.mode_week_entries where week = $1", [week]))
+            .rows,
       );
+      return { tokens, rows: await board(tx, week) };
     });
-    assert.match(err ?? "", /duplicate key/);
+    assert.equal(new Set(got.tokens.map((t) => t.token)).size, 2);
+    assert.deepEqual(
+      got.rows.map((r) => [r.user_id, r.series_result, Number(r.days)]),
+      [[me, "4-0", 1]],
+    );
   });
 });

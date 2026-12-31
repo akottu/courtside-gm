@@ -1,7 +1,7 @@
 import type { Coach } from "@/domain/modes/franchiseCoach";
 
 /**
- * Franchise of the Month's head coaches (src/domain/modes/franchiseCoach): a
+ * The Franchise's head coaches (src/domain/modes/franchiseCoach): a
  * rating, the team he's best known for (his colors on the board), and one
  * style, the part of a roster he lifts. Ratings are the game's own call.
  */

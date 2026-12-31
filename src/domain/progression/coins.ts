@@ -122,14 +122,14 @@ export const COINS = {
   CHALLENGE_4TH: 750,
   CHALLENGE_5TH: 375,
 
-  // Mode of the Week leaderboard (one ranked try each: wins, then margin, then power)
+  // Weekly Mode leaderboard (one ranked try each: wins, then margin, then power)
   MODE_WEEK_1ST: 10000,
   MODE_WEEK_2ND: 5000,
   MODE_WEEK_3RD: 3000,
   MODE_WEEK_4TH: 1500,
   MODE_WEEK_5TH: 750,
 
-  // Franchise of the Month playoffs (the top 8 teams by score)
+  // The Franchise playoffs (the top 8 teams by score)
   FRANCHISE_CHAMPION: 50000,
   FRANCHISE_FINALIST: 25000,
   FRANCHISE_SEMIFINAL: 12500,
@@ -144,7 +144,7 @@ export const COINS = {
   ACHIEVEMENT_PLATINUM: 2500,
 } as const;
 
-/** The ledger sources of board prizes (Daily Draft, Weekly Challenge, Mode of the Week, Franchise playoffs and its
+/** The ledger sources of board prizes (Daily Draft, Weekly Challenge, Weekly Mode, Franchise playoffs and its
  *  Triple Digits): not held to the daily cap, and not counted toward it. */
 export const PRIZE_SOURCES = [
   "daily_place",
@@ -165,7 +165,8 @@ export const CHALLENGE_PRIZES = [
   COINS.CHALLENGE_5TH,
 ];
 
-/** What the Mode of the Week board pays, 1st to 5th (when the week ends). */
+/** What a Weekly Mode week's board paid, 1st to 5th, when it closed (weeks before MODE_WEEK_DAILY_FROM; since, each
+ *  day pays DAILY_PRIZES). */
 export const MODE_WEEK_PRIZES = [
   COINS.MODE_WEEK_1ST,
   COINS.MODE_WEEK_2ND,

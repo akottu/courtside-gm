@@ -65,13 +65,13 @@ Who writes, in the tables below: **Server** = API routes and server modules with
 | Table | Purpose | Writes | Read |
 |---|---|---|---|
 | `games` | Every finished game against the CPU, in any mode, and each player's side of a finished head-to-head match: rosters, ratings, series result, draft and series logs, recap, (for rated games) the CPU level and rating change, and (head-to-head and group rows, `match_mode`) the mode the match or group was played in, for the profile's Best Teams. Group games' series are saved here too, one row per series per account (mode `group`, `group_match_id` → `group_matches` set null, `group_series` naming the series; unique per group, user and series): history only, so missions, win counts for unlocks, bot back pay, the weekly features and the activity feed leave `mode = 'group'` out. FK `user_id` → `profiles` (cascade) | Server: `/api/games` saves a player's CPU game (refused in a mode they haven't opened) and `/api/games/rewards` sets the rating columns; head-to-head and group engines save theirs | Everyone |
-| `mode_week_entries` | Each player's ranked try at each day of a Mode of the Week (`week` is the Thursday it starts, `day` the Eastern day): when it started, its one-time token, and the game it became. FK `user_id` → `profiles` (cascade), `game_id` → `games` (set null) | Server (`/api/mode-week` opens it; `/api/games/rewards` links the game) | The player (own) |
+| `mode_week_entries` | Each try a player makes at a day of the Weekly Mode (`week` is the Thursday it starts, `day` the Eastern day), keyed by its one-time `token`: when it started and the game it became. Up to `MODE_WEEK_TRIES_PER_DAY` a day (before the week of 2026-12-31, only the first). FK `user_id` → `profiles` (cascade), `game_id` → `games` (set null) | Server (`/api/mode-week` opens it; `/api/games/rewards` links the game) | The player (own) |
 
 - `games_match_mode_h2h`: `match_mode` is set only on head-to-head rows (`pvp_async`, `pvp_live`) and group rows (`group`). `games_group_rows`: a row has `group_series` exactly when its mode is `group`. Rows saved before 2026-12-11 were filled from their match by `changes/2026-12-11-2-games-match-mode.sql`; one with no match that fits stays null.
 - `games_mode_valid` lists every mode a game can be saved under. A new mode must be added here and in a `changes/` script before it ships. It still allows `career` (Story Mode, whose `/career` page was removed 2026-12-04): old games keep that mode, but `/api/games` no longer saves new ones. `cinderella` and `survivor` (solo runs) were added 2026-12-06.
 - `resigned`: a game against the CPU resigned during the draft (2026-12-11): saved as a loss with what was drafted, rated as a loss, paid no coins.
 - Indexes: per player by date, by category, by mode; weekly challenge by week.
-- `mode_week_entries`: one per player per day (the first try that day). A try that never saved a game has no `game_id` and isn't on the board.
+- `mode_week_entries`: one per try (weeks before 2026-12-31: one per player per day, the first try). A try that never saved a game has no `game_id` and isn't on the board.
 
 ### 03 Ratings
 
@@ -168,6 +168,7 @@ Server writes (`src/server/franchiseServer.ts`, `/api/franchise`); everyone read
 | `get_leaderboard(min_games, limit)` | Net wins vs the CPU (capped at 100 rows) | Everyone |
 | `get_challenge_leaderboard(week, limit)` | Best weekly-challenge run per player (capped at 200), with the final team score (chemistry in) | Everyone |
 | `get_mode_week_leaderboard(week, limit)` | A Mode of the Week's board: each player's best day (capped at 200), by wins, then series margin (a one-game mode's points margin, shown as its score), then final team score, with days played | Everyone |
+| `get_mode_week_day_leaderboard(day, limit)` | A Weekly Mode day's board (weeks from 2026-12-31 pay each day): each player's ranked try that day (capped at 200), ranked like the week's board | Everyone |
 | `get_beat_number_board(day, limit)` | A day's Power Golf tries: winners by least spent, then the losses; ties by how long the try took (`seconds`), then who was first (capped at 200) | Everyone |
 | `get_rescue_job_board(day, limit)` | A day's Rescue Job tries: wins first, then by team score; ties by time taken, then who was first (capped at 200) | Everyone |
 | `get_higher_lower_board(day, limit)` | A day's Higher or Lower runs (each player's first): longest streak, then time taken, then who was first (capped at 200) | Everyone |

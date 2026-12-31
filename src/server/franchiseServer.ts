@@ -1,5 +1,5 @@
 /**
- * Franchise of the Month on the server: the board, claims, money, the
+ * The Franchise on the server: the board, claims, money, the
  * league, the bots' front offices, and finishing a month with its playoffs.
  * The rules are in src/domain/modes/franchise.ts.
  *
@@ -125,7 +125,7 @@ async function openLots(db: SupabaseClient, month: string): Promise<LotRow[]> {
     .eq("month", month)
     .is("claimed_by", null)
     .is("dropped_at", null);
-  if (error) throw new HttpError(503, "Franchise of the Month isn't set up yet (db/schema/08-franchise.sql).");
+  if (error) throw new HttpError(503, "The Franchise isn't set up yet (db/schema/08-franchise.sql).");
   return (data ?? []) as LotRow[];
 }
 
@@ -298,7 +298,7 @@ export async function showUp(db: SupabaseClient, userId: string, now = new Date(
       .upsert({ month, user_id: userId, joined_day: day }, { onConflict: "month,user_id", ignoreDuplicates: true });
     team = await teamOf(db, month, userId);
   }
-  if (!team) throw new HttpError(503, "Franchise of the Month isn't set up yet (db/schema/08-franchise.sql).");
+  if (!team) throw new HttpError(503, "The Franchise isn't set up yet (db/schema/08-franchise.sql).");
   return team;
 }
 
@@ -741,13 +741,7 @@ export async function markCentury(
   ]);
   const name = (me?.display_name as string | undefined) || "A GM";
   const others = (teams ?? []).map((t) => t.user_id as string).filter((id) => !isBot(id));
-  notifyMany(
-    others,
-    "franchise",
-    `${name} hit triple digits`,
-    `${shown} power in Franchise of the Month.`,
-    "/franchise",
-  );
+  notifyMany(others, "franchise", `${name} hit triple digits`, `${shown} power in The Franchise.`, "/franchise");
   return { coins };
 }
 

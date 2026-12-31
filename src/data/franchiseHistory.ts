@@ -5,7 +5,7 @@ import type { FranchiseMonthResult, FranchiseMonthTeam } from "@/domain/progress
 const MONTHS = 24;
 
 /**
- * A GM's Franchise of the Month teams and where they finished (both tables are
+ * A GM's Franchise teams and where they finished (both tables are
  * public), for their profile's best teams. Only the finished months they were
  * in are read, and each month's standings once.
  */

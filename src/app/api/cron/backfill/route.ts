@@ -28,7 +28,7 @@ const BOT_IDS = BOTS.map((b) => b.id);
  * - Alternative modes: at least one real, rated bot game per mode per day,
  *   the bot rotating daily (src/server/botGames); the online bots play more through
  *   the day (src/server/botTick)
- * - Mode of the Week: until 5 GMs have played today's ranked try, bots play it
+ * - Weekly Mode: until 5 GMs have played today's ranked try, bots play it
  *   (the online bots also play theirs through the day)
  * - Group games past their deadline get closed and settled (src/server/groupCron)
  */
@@ -137,7 +137,7 @@ export async function GET(request: Request) {
     results.push(`alt modes error: ${(e as Error).message}`);
   }
 
-  // ── Mode of the Week: until 5 GMs have played today's try, bots play it ──
+  // ── Weekly Mode: until 5 GMs have played today's try, bots play it ──
   try {
     const now = new Date();
     const run = modeWeekDay(currentModeWeek(now), easternDay(now));
@@ -149,11 +149,11 @@ export async function GET(request: Request) {
       .not("game_id", "is", null);
     const played = new Set((tries ?? []).map((t) => t.user_id as string));
     for (const bot of BOTS.filter((b) => !played.has(b.id)).slice(0, Math.max(0, 5 - played.size))) {
-      results.push((await botPlayModeWeek(sb, bot, now)) ?? `${bot.name} mode of the week: already played`);
+      results.push((await botPlayModeWeek(sb, bot, now)) ?? `${bot.name} weekly mode: already played`);
     }
-    if (played.size >= 5) results.push(`mode of the week: ${played.size} tries today, no backfill needed`);
+    if (played.size >= 5) results.push(`weekly mode: ${played.size} tries today, no backfill needed`);
   } catch (e) {
-    results.push(`mode of the week error: ${(e as Error).message}`);
+    results.push(`weekly mode error: ${(e as Error).message}`);
   }
 
   // ── The bots' activity (also run all day by scripts/bots/tick.ts) ──────

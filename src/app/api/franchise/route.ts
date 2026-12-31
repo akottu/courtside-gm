@@ -23,7 +23,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 /**
- * Franchise of the Month (src/domain/modes/franchise.ts).
+ * The Franchise (src/domain/modes/franchise.ts).
  *   GET                       the board, the league and the months already finished
  *   GET ?view=results&month=YYYY-MM   a finished month: final standings with rosters, the playoffs, the champion
  *   POST { action: "view" }   the same, plus your team (opening it counts as showing up today)

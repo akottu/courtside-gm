@@ -305,7 +305,7 @@ export function playBotGame(
   gauntletRound = 1,
   /** The CPU level it plays (the 1v1 modes; runs pick their own). */
   opponent?: CpuDifficulty,
-  /** The pool to draft from (Mode of the Week's day); a random one that fits otherwise. */
+  /** The pool to draft from (Weekly Mode's day); a random one that fits otherwise. */
   pool?: string,
   /** The pools a random one is drawn from: the bot's own. */
   canPlay: PoolCheck = everyPool,
@@ -679,7 +679,7 @@ export async function playAndSaveBotGame(
   mode: BotMode | "standard",
   seed: string,
   playedAt?: string,
-  /** Mode of the Week: the day's pool and CPU level, and the try the game counts as. */
+  /** Weekly Mode: the day's pool and CPU level, and the try the game counts as. */
   week?: { id: string; day: string; pool: string; cpu: CpuDifficulty },
 ): Promise<string> {
   // Cinderella starts over after the title (six wins in a row).
@@ -709,13 +709,10 @@ export async function playAndSaveBotGame(
     .single();
   if (error || !data) return `${bot.name} ${mode}: ${error?.message ?? "not saved"}`;
   if (week) {
-    // The bot's one ranked try today, already played: it goes on the week's board like anyone's.
+    // The bot's try today, already played: it goes on the day's board like anyone's.
     const entry = await db
       .from("mode_week_entries")
-      .upsert(
-        { week: week.id, day: week.day, user_id: bot.id, game_id: data.id },
-        { onConflict: "week,day,user_id", ignoreDuplicates: true },
-      );
+      .insert({ week: week.id, day: week.day, user_id: bot.id, game_id: data.id });
     if (entry.error) return `${bot.name} ${mode}: saved, not on the week's board (${entry.error.message})`;
   }
   // Paid and rated like anyone's game: game coins, Gauntlet levels, streak and
@@ -741,8 +738,8 @@ export async function playAndSaveBotGame(
 const isBotMode = (m: string): m is BotMode => (BOT_MODES as readonly string[]).includes(m);
 
 /**
- * A bot's try at today's Mode of the Week, once a day: the day's mode, pool
- * and CPU level, saved and put on the week's board like a person's ranked try.
+ * A bot's try at today's Weekly Mode, once a day: the day's mode, pool and CPU
+ * level, saved and put on the day's board like a person's try.
  * Null when it has already played today (or the week's mode isn't one bots play).
  */
 export async function botPlayModeWeek(db: SupabaseClient, bot: Bot, now: Date): Promise<string | null> {
@@ -755,14 +752,14 @@ export async function botPlayModeWeek(db: SupabaseClient, bot: Bot, now: Date): 
     .eq("week", week.id)
     .eq("day", run.day)
     .eq("user_id", bot.id)
-    .maybeSingle();
-  if (error) return `${bot.name} mode of the week: ${error.message}`;
-  if (had) return null;
+    .limit(1);
+  if (error) return `${bot.name} weekly mode: ${error.message}`;
+  if ((had ?? []).length > 0) return null;
   const line = await playAndSaveBotGame(db, bot, run.mode, `${run.seed}:${bot.id}`, now.toISOString(), {
     id: week.id,
     day: run.day,
     pool: run.pool,
     cpu: run.cpu,
   });
-  return `mode of the week: ${line}`;
+  return `weekly mode: ${line}`;
 }
