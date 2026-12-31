@@ -37,6 +37,7 @@ export default function FinalLineups({
   slotLabel,
   penalty,
   noteFor,
+  pickFor,
   benchedLabel,
 }: {
   user: LineupSide;
@@ -47,6 +48,8 @@ export default function FinalLineups({
   /** Points a player loses in seat i. */
   penalty: (positions: string[], i: number) => number;
   noteFor?: (side: Side, i: number) => PlayerNote | undefined;
+  /** The pick the player in seat i went at on the board. */
+  pickFor?: (side: Side, i: number) => number | undefined;
   /** The seat a benched player is shown under ("Benched"). */
   benchedLabel?: string;
 }) {
@@ -105,6 +108,7 @@ export default function FinalLineups({
               }
               noPrice={!side.priced}
               note={noteFor?.(tab, i)}
+              pick={pickFor?.(tab, i)}
             />
           ))}
           bench={bench.length > 0 ? bench : undefined}
