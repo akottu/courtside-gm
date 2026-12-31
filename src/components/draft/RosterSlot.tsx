@@ -36,6 +36,8 @@ interface RosterSlotProps {
   note?: PlayerNote;
   /** What the mode says about him, for a card's plate (src/domain/draft/seatTag). */
   tag?: SeatTag | null;
+  /** A bench card: it takes its cell's width (BenchGrid). */
+  fill?: boolean;
   /** "card": a card standing at its spot on the court (SeatCard, in a SeatCourt); "row" (the default): a row. */
   look?: "row" | "card";
   /** A mode's own lines after out of position and chemistry (Locker Room's bonuses). */
@@ -58,17 +60,22 @@ export default function RosterSlot({
   tag,
   onPlace,
   look = "row",
+  fill = false,
   extraAdjustments,
 }: RosterSlotProps) {
   const positionLabel = slotLabel ?? ROSTER_POSITIONS[index];
 
   if (look === "card") {
     const teammates = (chemistrySlots?.has(index) ?? false) && !!chemistryBonus;
+    // The position on the card's chip; a mode's note on the seat (Full GM's "6th · ×0.8") goes on an open seat and
+    // into a bench player's full card.
+    const [position, slotNote] = positionLabel.split(" · ");
     return (
       <SeatCard
         entry={entry}
-        // Just the position: a mode's note on the seat ("SG · ×1.5") is for the row's wider label.
-        label={positionLabel.split(" · ")[0]}
+        label={position}
+        slotNote={slotNote}
+        fill={fill}
         index={index}
         adjustments={
           entry && showRating
@@ -84,7 +91,7 @@ export default function RosterSlot({
         onPlace={onPlace}
         noPrice={noPrice}
         showRating={showRating}
-        note={note}
+        note={note ?? (fill && slotNote ? { text: slotNote, tone: "plain" } : undefined)}
         tag={tag}
       />
     );

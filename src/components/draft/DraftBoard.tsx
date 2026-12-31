@@ -16,6 +16,7 @@ import NominationPicker, { NominatedBy, NominationWaiting } from "./NominationPi
 import RosterTabs from "./RosterTabs";
 import { seatTag, type SeatTagExtras } from "@/domain/draft/seatTag";
 import SeatCourt from "./SeatCourt";
+import BenchGrid from "./BenchGrid";
 import StealOfferPanel from "./StealOfferPanel";
 import MulliganOfferPanel from "./MulliganOfferPanel";
 import MulliganRedoNote from "./MulliganRedoNote";
@@ -167,7 +168,8 @@ export default function DraftBoard({
                 ? `${draft.packages ? "Pair" : "Player"} ${Math.min(drafted + 1, draft.pool.length)} of ${draft.pool.length}`
                 : undefined;
 
-  // Each side's roster slots: the first five as cards standing on the court, the rest (Full GM's bench) rows under it.
+  // Each side's roster slots: the first five as cards standing on the court, the rest (Full GM's bench) as cards on
+  // the bench under it, four to a row.
   const userSlots = userShown.map((entry, i) => (
     <RosterSlot
       key={i}
@@ -186,7 +188,8 @@ export default function DraftBoard({
       noPrice={!!draft.snake || !!draft.cut}
       note={draft.oneManShow ? oneManNote(userShown, i) : draft.market ? marketNote(draft, "user", i) : undefined}
       tag={seatTag(draft, "user", userShown, i, tagExtras)}
-      look={i < ROSTER_SIZE ? "card" : "row"}
+      look="card"
+      fill={i >= ROSTER_SIZE}
       extraAdjustments={locker?.user[i]}
     />
   ));
@@ -205,7 +208,8 @@ export default function DraftBoard({
       noPrice={!!draft.snake || !!draft.cut}
       note={draft.oneManShow ? oneManNote(cpuShown, i) : draft.market ? marketNote(draft, "cpu", i) : undefined}
       tag={seatTag(draft, "cpu", cpuShown, i, tagExtras)}
-      look={i < ROSTER_SIZE ? "card" : "row"}
+      look="card"
+      fill={i >= ROSTER_SIZE}
       extraAdjustments={locker?.cpu[i]}
     />
   ));
@@ -283,7 +287,9 @@ export default function DraftBoard({
                 court={userCourt}
                 labels={shownRules.slotLabels.slice(0, Math.min(ROSTER_SIZE, userShown.length))}
                 seats={userSlots.slice(0, ROSTER_SIZE)}
-                bench={userSlots.length > ROSTER_SIZE ? userSlots.slice(ROSTER_SIZE) : undefined}
+                bench={
+                  userSlots.length > ROSTER_SIZE ? <BenchGrid>{userSlots.slice(ROSTER_SIZE)}</BenchGrid> : undefined
+                }
                 below={pkg && <CutSlot entry={pkg.user.cut} category={draft.category} />}
               />
             ) : (
@@ -291,7 +297,7 @@ export default function DraftBoard({
                 court={oppCourt}
                 labels={shownRules.slotLabels.slice(0, Math.min(ROSTER_SIZE, cpuShown.length))}
                 seats={cpuSlots.slice(0, ROSTER_SIZE)}
-                bench={cpuSlots.length > ROSTER_SIZE ? cpuSlots.slice(ROSTER_SIZE) : undefined}
+                bench={cpuSlots.length > ROSTER_SIZE ? <BenchGrid>{cpuSlots.slice(ROSTER_SIZE)}</BenchGrid> : undefined}
                 below={pkg && <CutSlot entry={pkg.cpu.cut} category={draft.category} />}
               />
             )}
