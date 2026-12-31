@@ -57,7 +57,7 @@ body {
   .font-bignum {
     font-variant-numeric: tabular-nums;
   }
-  /* Jaini and ZCOOL come in one weight; a faked bold would smear them, so font-bold leaves them as drawn. */
+  /* Spicy Rice and ZCOOL come in one weight; a faked bold would smear them, so font-bold leaves them as drawn. */
   .font-rating,
   .font-bigrating,
   .font-money {

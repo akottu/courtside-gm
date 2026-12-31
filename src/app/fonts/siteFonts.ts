@@ -92,9 +92,9 @@ const teko = localFont({
   preload: false,
 });
 // Player ratings, big and small.
-const jaini = localFont({
-  src: "./Jaini-Regular.woff2",
-  variable: "--font-jaini",
+const spicyRice = localFont({
+  src: "./SpicyRice-Regular.woff2",
+  variable: "--font-spicy-rice",
   weight: "400",
   display: "swap",
 });
@@ -125,7 +125,7 @@ export const siteFontVariables = [
   titilliumWeb,
   oxanium,
   teko,
-  jaini,
+  spicyRice,
   zcool,
   bangers,
 ]

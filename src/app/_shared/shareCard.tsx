@@ -178,9 +178,9 @@ function Card({ text, five, outline }: { text: CardText; five: readonly CardJers
         {text.score && (
           <div
             style={{
-              fontFamily: "Jaini",
+              fontFamily: "Spicy Rice",
               fontWeight: 400,
-              fontSize: 112,
+              fontSize: 100,
               lineHeight: 1,
               color: "#fff",
               marginTop: 8,
