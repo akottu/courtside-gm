@@ -2,7 +2,6 @@
 
 import ShopNudge from "@/components/shop/ShopNudge";
 import { sideCourts, wornCourt } from "@/domain/progression/cosmetics";
-import { pickOrder } from "@/domain/draft/pickOrder";
 import { type PlayerNote } from "./NoteChip";
 import { oneManNote } from "./oneManNote";
 import { marketNote } from "./marketNote";
@@ -140,8 +139,6 @@ export default function ModeResults({
     : undefined;
   // Stock Market: how each player moved since he was bought.
   const market = draft.market ? (side: Side, i: number) => marketNote(draft, side, i) : undefined;
-  // The pick each player went at, for his card's plate when the mode has nothing else to say.
-  const picks = pickOrder(draft.history);
   const noteFor =
     rowNote ??
     oneMan ??
@@ -240,10 +237,6 @@ export default function ModeResults({
           slotLabel={(side, i) => (positionLabel ? positionLabel(side, i, rules.slotLabels[i]) : rules.slotLabels[i])}
           penalty={rules.penalty}
           noteFor={noteFor}
-          pickFor={(side, i) => {
-            const e = (side === "user" ? draft.userRoster : draft.cpuRoster)[i];
-            return e ? picks.get(e.player.id) : undefined;
-          }}
           benchedLabel={benched?.label}
         />
       </section>
