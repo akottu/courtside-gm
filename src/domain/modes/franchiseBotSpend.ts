@@ -1,5 +1,5 @@
 /**
- * How a Franchise of the Month bot spends its money.
+ * How a The Franchise bot spends its money.
  *
  * Money left when the month ends only builds facilities, and those stop at the
  * Elite Campus ($40): every dollar past that is wasted. So a bot plans to

@@ -4,7 +4,6 @@ import GmTitle from "@/components/ui/GmTitle";
 import GmLabel from "@/components/ui/GmLabel";
 import Avatar from "@/components/ui/Avatar";
 import Coins from "@/components/ui/Coins";
-import { MODE_WEEK_PRIZES } from "@/domain/progression/coins";
 import type { ModeWeekRow } from "@/hooks/useModeOfTheWeek";
 
 /** "W 4-2" or "L 2-4", from the player's side (series_result is winner-first). */
@@ -14,17 +13,21 @@ export function weekResult(row: Pick<ModeWeekRow, "series_result" | "user_won">)
 }
 
 /**
- * A Mode of the Week board: each player's best day, the top `limit` plus the
- * viewer's own row if it's lower. Rows are the same height as the Daily
- * Draft's and the Weekly Challenge's, so boards side by side line up.
+ * A Weekly Mode day's board: each player's best try that day, the top `limit`
+ * plus the viewer's own row if it's lower, with what each paid place wins.
+ * Rows are the same height as the Daily Draft's and the Weekly Challenge's, so
+ * boards side by side line up.
  */
 export default function ModeWeekStandings({
   rows,
   meId,
+  prizes,
   limit = 5,
 }: {
   rows: ModeWeekRow[];
   meId: string | null;
+  /** What 1st, 2nd… are paid (none for a day that wasn't paid on its own). */
+  prizes: readonly number[];
   limit?: number;
 }) {
   const myIndex = meId ? rows.findIndex((r) => r.user_id === meId) : -1;
@@ -37,26 +40,23 @@ export default function ModeWeekStandings({
       >
         <span className="w-5 shrink-0 text-center">#</span>
         <span className="flex-1 pl-[38px]">GM</span>
-        <span className="hidden w-14 shrink-0 text-center sm:inline" title="Days played this week">
-          Days
-        </span>
         <span className="w-14 shrink-0 text-right">Best</span>
         <span className="w-14 shrink-0 text-right">Team</span>
       </li>
       {shown.map(({ row, rank }) => (
-        <Row key={row.user_id} row={row} rank={rank} isMe={row.user_id === meId} />
+        <Row key={row.user_id} row={row} rank={rank} isMe={row.user_id === meId} prize={prizes[rank - 1]} />
       ))}
       {myIndex >= limit && (
         <>
           <li className="text-center text-xs text-neutral-700">&middot; &middot; &middot;</li>
-          <Row row={rows[myIndex]} rank={myIndex + 1} isMe />
+          <Row row={rows[myIndex]} rank={myIndex + 1} isMe prize={prizes[myIndex]} />
         </>
       )}
     </ol>
   );
 }
 
-function Row({ row, rank, isMe }: { row: ModeWeekRow; rank: number; isMe: boolean }) {
+function Row({ row, rank, isMe, prize }: { row: ModeWeekRow; rank: number; isMe: boolean; prize?: number }) {
   return (
     <li
       className={`relative flex h-[54px] items-center gap-3 overflow-hidden rounded-xl border px-3 ${
@@ -76,7 +76,6 @@ function Row({ row, rank, isMe }: { row: ModeWeekRow; rank: number; isMe: boolea
         </span>
         {row.gm_title && <GmTitle title={row.gm_title} />}
       </Link>
-      <span className="hidden w-14 shrink-0 text-center font-num text-xs text-neutral-400 sm:inline">{row.days}</span>
       <span
         className={`w-14 shrink-0 text-right font-num text-xs font-bold ${
           row.user_won ? "text-emerald-400" : "text-red-400"
@@ -86,7 +85,7 @@ function Row({ row, rank, isMe }: { row: ModeWeekRow; rank: number; isMe: boolea
       </span>
       <span className="flex w-14 shrink-0 flex-col items-end leading-tight" title="Final power">
         <span className="font-power text-sm font-bold text-brand-400">{row.team_rating.toFixed(1)}</span>
-        {rank <= MODE_WEEK_PRIZES.length && <Coins amount={MODE_WEEK_PRIZES[rank - 1]} className="text-3xs" />}
+        {prize !== undefined && <Coins amount={prize} className="text-3xs" />}
       </span>
     </li>
   );

@@ -3,14 +3,15 @@
 import { refreshOnReturn } from "./pollWhileVisible";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { fetchModeWeekStandings, fetchMyModeWeek, type ModeWeekRow } from "@/data/modeWeekBoard";
+import { fetchModeWeekDayStandings, fetchMyModeWeek, type ModeWeekRow } from "@/data/modeWeekBoard";
 import { keepModeWeekToken, keptModeWeekToken, startModeWeekTry } from "@/data/modeWeekStart";
 import { supabase } from "@/data/supabase";
 import {
-  currentModeWeek,
   currentModeWeekDay,
+  dayBefore,
+  modeWeekDay,
+  modeWeekOfDay,
   openModeWeek,
-  previousModeWeek,
   type ModeWeekDay,
 } from "@/domain/progression/modeOfTheWeek";
 import { useAuth } from "./AuthContext";
@@ -18,24 +19,26 @@ import { useAuth } from "./AuthContext";
 export type { ModeWeekRow };
 
 /**
- * The home card's state: this week and last, today's pool, the board of the
- * week shown, and whether the player has had today's ranked try ("none",
- * "started", "played").
+ * The home card's state: today's run of the week (its mode, pool and CPU), the
+ * day shown (today, or yesterday's final board), that day's board, and whether
+ * the player has started or played a try today ("none", "started", "played").
  */
-export function useModeWeekCard(tab: "this" | "last", startAt?: Date) {
+export function useModeWeekCard(tab: "today" | "yesterday", startAt?: Date) {
   const { user } = useAuth();
   // Starts at `startAt` (the cached home page's build time), so the first render matches the server's.
   const [now, setNow] = useState(() => startAt ?? new Date());
-  // Ticks the countdown and rolls over to the new week Wednesday night.
+  // Ticks the countdown and rolls over to the new day at midnight.
   useEffect(() => {
     setNow(new Date());
     const t = setInterval(() => setNow(new Date()), 60_000);
     return () => clearInterval(t);
   }, []);
-  const week = useMemo(() => currentModeWeek(now), [now]);
   const today = useMemo(() => currentModeWeekDay(now), [now]);
-  const last = useMemo(() => previousModeWeek(now), [now]);
-  const shown = tab === "this" ? week : last;
+  const yesterday = useMemo(() => {
+    const day = dayBefore(today.day);
+    return modeWeekDay(modeWeekOfDay(day), day);
+  }, [today.day]);
+  const shown = tab === "today" ? today : yesterday;
 
   const [boards, setBoards] = useState<Record<string, ModeWeekRow[]>>({});
   const [failed, setFailed] = useState(false);
@@ -44,19 +47,19 @@ export function useModeWeekCard(tab: "this" | "last", startAt?: Date) {
     const client = supabase;
     let active = true;
     const load = () =>
-      void fetchModeWeekStandings(client, shown.id).then((r) => {
+      void fetchModeWeekDayStandings(client, shown.day).then((r) => {
         if (!active) return;
-        if (r.ok) setBoards((b) => ({ ...b, [shown.id]: r.rows }));
+        if (r.ok) setBoards((b) => ({ ...b, [shown.day]: r.rows }));
         setFailed(!r.ok);
       });
     load();
-    // A closed week can't change.
-    const stopPolling = tab === "this" ? refreshOnReturn(load) : null;
+    // Yesterday's board is final.
+    const stopPolling = tab === "today" ? refreshOnReturn(load) : null;
     return () => {
       active = false;
       stopPolling?.();
     };
-  }, [shown.id, tab]);
+  }, [shown.day, tab]);
 
   const [mine, setMine] = useState<"none" | "started" | "played" | null>(null);
   const uid = user?.id ?? null;
@@ -71,7 +74,7 @@ export function useModeWeekCard(tab: "this" | "last", startAt?: Date) {
     };
   }, [uid, today.id, today.day]);
 
-  return { now, week, today, last, shown, rows: boards[shown.id] ?? null, failed, mine };
+  return { now, today, shown, rows: boards[shown.day] ?? null, failed, mine };
 }
 
 export interface ModeWeekRun {
@@ -84,9 +87,9 @@ export interface ModeWeekRun {
 }
 
 /**
- * On a mode's page: today's Mode of the Week, when the page was opened with
- * its ?week= (null otherwise). Starting it asks the server for the ranked
- * try; only the first start of the day gets one.
+ * On a mode's page: today's Weekly Mode, when the page was opened with its
+ * ?week= (null otherwise). Opening it asks the server for a try's token (each
+ * game saved with it counts, until the day's tries run out).
  */
 export function useModeWeekRun(mode: string): ModeWeekRun | null {
   const params = useSearchParams();

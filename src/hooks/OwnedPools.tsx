@@ -7,7 +7,7 @@ const everyPool = () => true;
 /**
  * Which pools a game started on this page may be drawn from. A mode's page
  * sits in a ModeGate, which provides the pools the signed-in player owns
- * (unlocked and bought); outside one (signed out, Mode of the Week, a pool
+ * (unlocked and bought); outside one (signed out, Weekly Mode, a pool
  * that opens the mode) every pool.
  */
 const OwnedPoolsContext = createContext<(poolId: string) => boolean>(everyPool);

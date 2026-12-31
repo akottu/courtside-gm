@@ -102,11 +102,11 @@ export default function HomePage({
               Today
             </h2>
             {/* One grid, so a card that isn't shown (the weekly ones when sign-in is off) leaves no gap: the
-                rest pack two to a row, the daily draft beside Franchise of the Month. */}
+                rest pack two to a row, the daily draft beside The Franchise. */}
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-y-2.5">
               <DailyThemeCard expanded={open.daily} onToggle={() => toggleStandings("daily")} />
-              <WeeklyChallenge expanded={open.weekly} onToggle={() => toggleStandings("weekly")} />
               <ModeOfTheWeekCard expanded={open.mode} onToggle={() => toggleStandings("mode")} />
+              <WeeklyChallenge expanded={open.weekly} onToggle={() => toggleStandings("weekly")} />
               <FranchiseCard expanded={open.franchise} onToggle={() => toggleStandings("franchise")} />
             </div>
             <TodaysPuzzles />

@@ -1,5 +1,5 @@
 /**
- * Franchise of the Month: every GM builds one 13-man Full GM roster and hires
+ * The Franchise: every GM builds one 13-man Full GM roster and hires
  * a head coach (the 14th spot, src/domain/modes/franchiseCoach) over a
  * calendar month, from one live board everybody shares.
  *

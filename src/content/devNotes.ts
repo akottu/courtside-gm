@@ -31,6 +31,18 @@ export const DEV_NOTES: DevNote[] = [
     ],
     changed: [
       [
+        "The Weekly Mode pays every day",
+        "Mode of the Week is now the Weekly Mode: the same mode all week, but every day has its own board. Play as often as you like, each try draws its own players from the day's pool, your best game counts, and each day's top five are paid the next morning, like the Daily Draft.",
+      ],
+      [
+        "Fresh orders in the Weekly Challenge",
+        "Each Weekly Challenge try brings up the week's same ten players in a new order.",
+      ],
+      [
+        "Franchise of the Month is now The Franchise",
+        "Same game, shorter name. The home cards' countdowns sit by their info buttons, and the Weekly Mode comes before the Weekly Challenge.",
+      ],
+      [
         "A new look",
         "Every kind of text has its own font now, from player names to prices, ratings and badges. The wordmark and the site icon are new, and each Franchise month has its own icon.",
       ],

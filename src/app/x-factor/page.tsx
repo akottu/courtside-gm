@@ -46,7 +46,7 @@ function XFactorInner() {
   const canPlay = useOwnedPools();
   const router = useRouter();
   const params = useSearchParams();
-  // Mode of the Week (?week=): its pool, CPU level and seed, the same for everyone.
+  // The Weekly Mode (?week=): its pool and CPU level; each try draws its own players.
   const modeWeek = useModeWeekRun("xfactor");
   const week = modeWeek?.week ?? null;
   const difficulty = week?.cpu ?? parseDifficulty(params.get("diff"), "starter");
@@ -56,7 +56,7 @@ function XFactorInner() {
 
   useEffect(() => {
     if (seedRef.current) return;
-    seedRef.current = week?.seed ?? `xfactor-${Date.now()}`;
+    seedRef.current = week ? `${week.seed}-${Date.now()}` : `xfactor-${Date.now()}`;
     const saved = resume();
     if (saved) {
       setDraft(saved.draft);

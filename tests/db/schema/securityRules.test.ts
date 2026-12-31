@@ -37,6 +37,7 @@ describe("schema/securityRules", () => {
     "get_challenge_leaderboard(text,integer)": "02-games: weekly challenge, each player's best run of the week",
     "get_leaderboard(integer,integer)": "02-games: classic leaderboard, net wins against the CPU",
     "get_mode_week_leaderboard(text,integer)": "02-games: Mode of the Week, each player's ranked try",
+    "get_mode_week_day_leaderboard(text,integer)": "02-games: the Weekly Mode, each player's ranked try that day",
     "get_profile_by_username(text)": "01-profiles: public profile pages (/u/<username>)",
     "is_group_member(uuid)": "05-groups: the group policies call it (answers for the caller)",
     "is_group_team_member(uuid,smallint)": "05-groups: Tag Team's team chat policies call it (answers for the caller)",

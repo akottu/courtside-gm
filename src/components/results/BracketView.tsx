@@ -203,7 +203,7 @@ function MobileBracket({ rounds, selected, onSelect }: BracketViewProps) {
 
 /**
  * A playoff bracket: horizontal with connector lines on wide screens, one
- * round at a time on a phone. Playoff Run and Franchise of the Month both draw
+ * round at a time on a phone. Playoff Run and The Franchise both draw
  * theirs with it.
  */
 export default function BracketView(props: BracketViewProps) {

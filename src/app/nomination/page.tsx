@@ -48,7 +48,7 @@ function NominationInner() {
   const router = useRouter();
   const params = useSearchParams();
   // Custom games vs a CPU pass ?category= and ?diff=; random and Starter otherwise.
-  // Mode of the Week (?week=): its pool, CPU level and seed, the same for everyone.
+  // The Weekly Mode (?week=): its pool and CPU level; each try draws its own players.
   const modeWeek = useModeWeekRun("nomination");
   const week = modeWeek?.week ?? null;
   const DIFFICULTY = week?.cpu ?? parseDifficulty(params.get("diff"), DEFAULT_DIFFICULTY);
@@ -65,7 +65,7 @@ function NominationInner() {
       setDraft(saved.draft);
       return;
     }
-    seedBrowserGame(week?.seed ?? `nomination-${Date.now()}`);
+    seedBrowserGame(week ? `${week.seed}-${Date.now()}` : `nomination-${Date.now()}`);
     const requested = week?.pool ?? params.get("category");
     const poolId = requested && isValidPoolId(requested) ? requested : pickRandomPool(MIN_RANDOM_POOL, canPlay);
     const first = random("nominate-first") < 0.5 ? "user" : "cpu";

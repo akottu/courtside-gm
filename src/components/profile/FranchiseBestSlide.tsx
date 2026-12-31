@@ -14,7 +14,7 @@ import LineupCourt from "./LineupCourt";
 import LineupHeader from "./LineupHeader";
 
 /**
- * A GM's best Franchise of the Month team on their court: the 13 seated as in
+ * A GM's best The Franchise team on their court: the 13 seated as in
  * the league, the head coach at the head of the bench. Its players come from the
  * pool data, loaded when this slide is first shown.
  */
@@ -37,7 +37,7 @@ export default function FranchiseBestSlide({
       <LineupHeader
         icon="castle"
         color={FRANCHISE_COLOR}
-        label="Franchise of the Month"
+        label="The Franchise"
         sub={`${monthLabel(team.month)} · ${result ? `#${result.rank} of ${result.teams}` : "this month so far"}`}
         rating={score}
         century

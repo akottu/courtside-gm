@@ -200,13 +200,7 @@ add(
   (e, t) => won(e) && POOLS.every(([p]) => (t.wonByPool[p] ?? 0) > 0),
   { kind: "color", id: "PRISM" },
 );
-add(
-  "Milestones",
-  "triple-digits",
-  "Triple Digits",
-  "Reach 100 power in Franchise of the Month.",
-  (e) => e.kind === "century",
-);
+add("Milestones", "triple-digits", "Triple Digits", "Reach 100 power in The Franchise.", (e) => e.kind === "century");
 
 // Series drama (20)
 add(

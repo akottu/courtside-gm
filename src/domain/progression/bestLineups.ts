@@ -19,8 +19,8 @@ import { coachById, coachView, liftedSeats } from "@/domain/modes/franchiseCoach
  * in each mode they've played, against the CPU or other GMs (a head-to-head
  * game counts in the mode its match was played in, a group game's series in
  * the group's mode), and against the CPU in the Daily Draft, the Weekly
- * Challenge and the Mode of the Week. Highest rated, won or lost (the card says
- * which). Franchise of the Month is added beside these from its own tables
+ * Challenge and the Weekly Mode. Highest rated, won or lost (the card says
+ * which). The Franchise is added beside these from its own tables
  * (bestFranchiseMonth).
  */
 export interface BestLineup {
@@ -52,7 +52,7 @@ export const isGroupGameRow = (g: Pick<GameRecord, "mode">): boolean => g.mode =
 /** Played against other GMs: head to head, or a group game's series. */
 const vsGms = (g: GameRecord) => isHeadToHead(g) || isGroupGameRow(g);
 
-/** A game on its week's Mode of the Week draft: that week's mode, on that day's pool. */
+/** A game on its week's Weekly Mode draft: that week's mode, on that day's pool. */
 export function isModeOfTheWeekGame(g: Pick<GameRecord, "mode" | "category" | "played_at">): boolean {
   const at = new Date(g.played_at);
   const week = currentModeWeek(at);
@@ -122,7 +122,7 @@ export function bestLineups(games: readonly GameRecord[]): BestLineup[] {
   );
   add(
     "mode-week",
-    "Mode of the Week",
+    "Weekly Mode",
     cpu.filter((g) => !g.challenge_week && isModeOfTheWeekGame(g)),
     (g) => `${modeName(modeIdOf(g))} · ${where(g)}`,
   );
@@ -267,7 +267,7 @@ export function seatScale(
   return Math.max(0, scale);
 }
 
-/** A GM's Franchise of the Month team in one month, as franchise_teams holds it. */
+/** A GM's Franchise team in one month, as franchise_teams holds it. */
 export interface FranchiseMonthTeam {
   month: string;
   roster: { player_id: number; season?: number | null; paid?: number }[];

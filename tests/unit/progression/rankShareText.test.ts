@@ -31,7 +31,7 @@ test("a closed board reads as finished, and a loss reads from the GM's side", ()
   });
   assert.equal(
     text,
-    "Finished 11th on last week's Mode of the Week (Second Price) · L 3-4 · Power 88.0 on Courtside GM. Can you beat it?",
+    "Finished 11th on yesterday's Weekly Mode (Second Price) · L 3-4 · Power 88.0 on Courtside GM. Can you beat it?",
   );
 });
 

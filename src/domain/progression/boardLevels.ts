@@ -3,7 +3,7 @@ import { random, withSeed } from "@/domain/rng";
 
 /**
  * The CPU level each prize board plays, drawn from its range once per day
- * (Daily Draft) or week (Weekly Challenge, Mode of the Week), so everyone on
+ * (Daily Draft) or week (Weekly Challenge, Weekly Mode), so everyone on
  * one board faces the same CPU. Each board's range starts at its first new
  * day or week; before it, the board's old level stands.
  */
@@ -22,7 +22,7 @@ export type Board = keyof typeof BOARD_LEVELS;
 export const BOARD_RULES_FROM = "2026-12-13";
 /** The first Weekly Challenge on the new rules: its range, and a fresh roll each try. */
 export const CHALLENGE_RULES_FROM = "2026-W51";
-/** The first Mode of the Week (weeks start Thursdays) on its range. */
+/** The first Weekly Mode (weeks start Thursdays) on its range. */
 export const MODE_WEEK_LEVELS_FROM = "2026-12-17";
 
 /** A board's level for one day or week (`id`: "2026-12-13", "2026-W51"), the same for everyone. */
@@ -45,7 +45,7 @@ export const challengeCpu = (week: string): CpuTier =>
  */
 export const challengeFreshRolls = (week: string): boolean => week >= CHALLENGE_RULES_FROM;
 
-/** Mode of the Week's CPU for a week that starts on or after its new rules (`id`: its Thursday, "2026-12-17"). */
+/** Weekly Mode's CPU for a week that starts on or after its new rules (`id`: its Thursday, "2026-12-17"). */
 export const modeWeekCpu = (id: string): CpuTier | null =>
   id >= MODE_WEEK_LEVELS_FROM ? boardLevel("modeWeek", id) : null;
 

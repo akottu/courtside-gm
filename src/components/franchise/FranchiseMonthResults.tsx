@@ -20,7 +20,7 @@ import FranchiseSeriesDetail from "./FranchiseSeriesDetail";
 import FranchiseStandings from "./FranchiseStandings";
 import PrizeLine from "@/components/progression/PrizeLine";
 
-/** A finished Franchise of the Month: the champion, the playoffs (tap a series for its games) and the final standings. */
+/** A finished Franchise month: the champion, the playoffs (tap a series for its games) and the final standings. */
 export default function FranchiseMonthResults({ month }: { month: string }) {
   const state = useFranchiseMonth(month);
   if (state.status === "loading")

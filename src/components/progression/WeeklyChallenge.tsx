@@ -120,10 +120,11 @@ export default function WeeklyChallenge({
       <EventInfo title="the Weekly Challenge" color="#7dd3fc">
         {challengeFreshRolls(shownWeek.week) ? (
           <>
-            <li>One pool everyone drafts all week, stars only (80+), against the same CPU level.</li>
+            <li>The same ten players for everyone all week, stars only (80+), against the same CPU level.</li>
             <li>This week&apos;s CPU is {DIFFICULTY_LABELS[challengeCpu(shownWeek.week)]}. Sign in to play.</li>
             <li>
-              Try as often as you like: each try, the CPU bids and the series play out fresh. Your best try counts.
+              Try as often as you like: each try, the ten come up in a new order, and the CPU&apos;s bids and the series
+              play out fresh. Your best try counts.
             </li>
           </>
         ) : (

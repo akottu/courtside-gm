@@ -48,7 +48,7 @@ function BlacktopInner() {
   const router = useRouter();
   const params = useSearchParams();
   // Custom games vs a CPU pass ?diff=; the mode's own default otherwise.
-  // Mode of the Week (?week=): its pool, CPU level and seed, the same for everyone.
+  // The Weekly Mode (?week=): its pool and CPU level; each try draws its own players.
   const modeWeek = useModeWeekRun("blacktop");
   const week = modeWeek?.week ?? null;
   const DIFFICULTY = week?.cpu ?? parseDifficulty(params.get("diff"), DEFAULT_DIFFICULTY);
@@ -67,7 +67,7 @@ function BlacktopInner() {
     }
     const requested = week?.pool ?? params.get("category");
     const poolId = requested && isValidPoolId(requested) ? requested : pickRandomPool(BLACKTOP_POOL_SIZE, canPlay);
-    seedBrowserGame(week?.seed ?? `blacktop-${Date.now()}`);
+    seedBrowserGame(week ? `${week.seed}-${Date.now()}` : `blacktop-${Date.now()}`);
     const pool = [...getPool(poolId)].sort(() => random("bt-shuffle") - 0.5).slice(0, BLACKTOP_POOL_SIZE);
     if (pool.length < BLACKTOP_POOL_SIZE) {
       router.replace("/");

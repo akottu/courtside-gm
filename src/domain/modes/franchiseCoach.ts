@@ -1,5 +1,5 @@
 /**
- * Franchise of the Month's head coach, the 14th spot. A coach has a rating
+ * The Franchise's head coach, the 14th spot. A coach has a rating
  * and one style: the part of the roster he lifts, by coachBoost(rating) rating
  * points each (about +1 from a 70 coach to +4 from a 99). Each style lifts
  * about as much of the team's weight as the others: two starters (Pace &

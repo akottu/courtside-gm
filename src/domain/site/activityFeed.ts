@@ -31,7 +31,7 @@ const titleCase = (id: string) =>
     .map((w) => w[0].toUpperCase() + w.slice(1))
     .join(" ");
 
-/** Franchise of the Month: not a catalog mode; its plays are the players claimed off the board (franchise_lots). */
+/** The Franchise: not a catalog mode; its plays are the players claimed off the board (franchise_lots). */
 export const FRANCHISE = "franchise";
 
 /** A group game's mode (group_matches.mode) as the feed shows it: "group:<mode>". */

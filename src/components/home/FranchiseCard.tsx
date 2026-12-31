@@ -31,7 +31,7 @@ import { ordinal } from "@/domain/progression/ratingPay";
 import { useHomeNow, useHomeSeed } from "./HomeSeed";
 
 /**
- * Franchise of the Month on the home page, laid out like the cards beside it:
+ * The Franchise on the home page, laid out like the cards beside it:
  * the month, where your team ranks, the way in, and your team: this month's
  * starting five and head coach so far, or last month's and where it finished.
  * The standings are on the board.
@@ -70,7 +70,7 @@ export default function FranchiseCard({ expanded, onToggle }: { expanded: boolea
 
   return (
     <ChallengeCard tone="franchise" labelledBy="franchise-h" expanded={expanded}>
-      <EventInfo title="Franchise of the Month" color="#fdba74">
+      <EventInfo title="The Franchise" color="#fdba74">
         <li>Build a 13-man team over the calendar month from one live board everyone shares.</li>
         <li>
           The board always has {BOARD_PLAYERS} players and a head coach. Each drops in price a few times at random, and
@@ -100,7 +100,7 @@ export default function FranchiseCard({ expanded, onToggle }: { expanded: boolea
         tone="franchise"
         id="franchise-h"
         icon={EVENT_ICONS.franchise}
-        label="Franchise of the month"
+        label="The Franchise"
         title={
           <>
             <MonthMark month={month} className="text-orange-300" />

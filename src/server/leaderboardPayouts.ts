@@ -9,7 +9,7 @@ import "server-only";
  * often this runs. Prizes aren't held to the daily coin cap (they're the
  * point of the board). Places are as the board showed them, and AI GMs are
  * paid for theirs like anyone.
- * (Franchise of the Month pays out in src/server/franchiseServer finishMonth.)
+ * (The Franchise pays out in src/server/franchiseServer finishMonth.)
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { previousChallenge } from "@/domain/progression/weeklyChallenge";

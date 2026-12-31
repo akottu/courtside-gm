@@ -1,5 +1,5 @@
 /**
- * Franchise of the Month's color (Tailwind orange-300, as on its home card):
+ * The Franchise's color (Tailwind orange-300, as on its home card):
  * every lot on the board, player or coach, wears it.
  */
 export const FRANCHISE_COLOR = "#fdba74";

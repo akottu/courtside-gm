@@ -1,9 +1,11 @@
 /**
- * Mode of the Week: one alternative mode against the CPU all week, at one CPU
- * level. Each day it's played on that day's Daily Draft pool, with a seeded
- * draft that's the same for everyone that day. A player gets one ranked try a
- * day (replays are practice) and their best day is the one on the board; the
- * top 5 are paid when the week closes. It's free even if the mode is locked.
+ * The Weekly Mode (once "Weekly Mode"): one alternative mode against the
+ * CPU all week, at one CPU level. Each day it's played on that day's Daily
+ * Draft pool, with a seeded draft that's the same for everyone that day. A
+ * player gets one ranked try a day (replays are practice), and each day has its
+ * own board, its top 5 paid the next day like the Daily Draft's. Weeks before
+ * MODE_WEEK_DAILY_FROM had one board of each player's best day, paid when the
+ * week closed. It's free even if the mode is locked.
  *
  * A week runs from Thursday 12:00 AM Eastern (Wednesday night) to the next.
  * Its id is that Thursday's date ("2026-12-03"). The mode rotates through
@@ -64,7 +66,7 @@ export interface ModeWeek {
   endsAt: Date;
 }
 
-/** One day of a week: its pool and the draft's seed, the same for everyone that day. */
+/** One day of a week: its pool, and the base of its seed (each try adds its own, so every try draws its own players). */
 export interface ModeWeekDay extends ModeWeek {
   /** The Eastern day ("2026-12-05"). */
   day: string;
@@ -175,3 +177,30 @@ export function countsForDay(
     played < dayEnds + 6 * 3_600_000 // a try started before midnight may finish just after it
   );
 }
+
+/** The first week whose days each have their own board, paid the next day (before: one board, paid at the week's end). */
+export const MODE_WEEK_DAILY_FROM = "2026-12-31";
+
+/** How many tries a player may make at a day (each its own draw from the pool; the best one counts). */
+export const MODE_WEEK_TRIES_PER_DAY = 30;
+
+/** Whether a week's days are each paid on their own (from MODE_WEEK_DAILY_FROM on). */
+export const paysDaily = (weekId: string): boolean => weekId >= MODE_WEEK_DAILY_FROM;
+
+/** The Eastern day before a day ("2026-12-31" → "2026-12-30"). */
+export function dayBefore(day: string): string {
+  const m = ID.exec(day);
+  if (!m) throw new Error(`not a day: ${day}`);
+  return dateOf(new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])) - DAY_MS));
+}
+
+/** When an Eastern day ends: the next midnight Eastern. */
+export function dayEndsAt(day: string): Date {
+  const m = ID.exec(day);
+  if (!m) throw new Error(`not a day: ${day}`);
+  const next = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])) + DAY_MS);
+  return new Date(easternMidnight(next.getUTCFullYear(), next.getUTCMonth(), next.getUTCDate()));
+}
+
+/** The week a day falls in. */
+export const modeWeekOfDay = (day: string): ModeWeek => currentModeWeek(new Date(`${day}T17:00:00Z`));
