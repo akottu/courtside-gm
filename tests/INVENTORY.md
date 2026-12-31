@@ -6,7 +6,7 @@ Every action a player or the server can take, read from the code, and the tests 
 - **Tests** (generated): the test files that import the rule, reach the route and name the op, visit the page, or name the database function or table. Guard tests (`api/guards/`) cover every route's refusal of callers without credentials.
 - **Happy / Sad / Invalid** (written by people): `yes` when a test in the Tests column checks that path, `missing`, or `n/a: <reason>` when the path can't happen. **Notes** (written by people): anything a reader needs, e.g. “only reached through X”.
 
-**1089 actions: 1066 have all three paths, 23 are missing at least one, 0 are unreviewed.**
+**1090 actions: 1067 have all three paths, 23 are missing at least one, 0 are unreviewed.**
 
 ## API /api/account/admin
 
@@ -492,6 +492,7 @@ Every action a player or the server can take, read from the code, and the tests 
 | `draft/firstDraft.ts firstDraftCoach` | [unit/draft/firstDraft.test.ts](unit/draft/firstDraft.test.ts) | yes | yes | yes |  |
 | `draft/firstDraft.ts firstDraftHeadline` | [unit/draft/firstDraft.test.ts](unit/draft/firstDraft.test.ts) | yes | yes | yes |  |
 | `draft/firstDraft.ts startsFirstDraft` | [unit/draft/firstDraft.test.ts](unit/draft/firstDraft.test.ts) | yes | yes | yes |  |
+| `draft/pickOrder.ts pickOrder` | [unit/draft/pickOrder.test.ts](unit/draft/pickOrder.test.ts) | yes | yes | n/a: takes a typed history; an empty board gives no picks | players get their round; sad: a re-sold player keeps the later sale, an unsold round is skipped |
 | `draft/positionPenalty.ts effectiveRating` | [unit/draft/effectiveRating.test.ts](unit/draft/effectiveRating.test.ts) | yes | yes | yes | Sad = floor at 0; invalid = negative rating -> 0, out-of-range slot -> no penalty. |
 | `draft/positionPenalty.ts optimalAssignment` | [unit/draft/optimalAssignment.test.ts](unit/draft/optimalAssignment.test.ts) | yes | yes | yes | The header says unknown positions are "covered below", but no test covers them. |
 | `draft/positionPenalty.ts penaltyForSlot` | [unit/draft/optimalAssignment.test.ts](unit/draft/optimalAssignment.test.ts), [unit/draft/penaltyForSlot.test.ts](unit/draft/penaltyForSlot.test.ts), [unit/simulation/boxScore.test.ts](unit/simulation/boxScore.test.ts) | yes | yes | yes | penaltyForSlot.test: 0/2/5/8/12, nearest position, unknown beside known; invalid = slot 5 / -1, unknown or no positions -> 0. |

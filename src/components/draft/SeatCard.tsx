@@ -10,12 +10,16 @@ import { kitSeason } from "@/domain/players/jerseyEras";
 import SeatCardZoom from "./SeatCardZoom";
 import { surname } from "@/domain/players/names";
 import { getTier, tierGradient } from "@/domain/players/tiers";
+import { EmojiIcon } from "@/components/ui/Icon";
+import { useTrait } from "@/components/ui/TraitChip";
+import { withoutEmoji } from "@/domain/site/plainText";
 
 /**
  * One seat of a lineup as a card standing at its spot on the court (SeatCourt): his position (top left) and price
  * (top right), the jersey, the name, and a plate across the bottom in his tier's metal with the rating stamped in
- * the middle and the net of his adjustments (tap for which) at its right end. The right end keeps its room, and the
- * left end the same, when he has none, so the rating is always centered. The Star (⭐) and Co-Stars (🌟) wear a gold ring and their star on the middle of the
+ * the middle, the net of his adjustments (tap for which) in its bottom-right corner, and in its bottom-left corner
+ * whatever the mode says about him: its short note (his weight ×2, Stock Market's ▲3), else his X-Factor trait, else
+ * the pick he went at. Both corners keep their room when empty, so the rating is always centered. The Star (⭐) and Co-Stars (🌟) wear a gold ring and their star on the middle of the
  * top edge; that's all the card says of a player's weight (×2, ×1.5, ×1...), which his full card spells out, so the
  * card stays short. Any other note (Stock Market's ▲ +3) sits under his name from md up. Small on a phone
  * (the last name only), a little bigger from md up, with a line for his first name and one for the rest, so every
@@ -34,6 +38,7 @@ export default function SeatCard({
   noPrice = false,
   showRating = true,
   note,
+  pick,
 }: {
   /** Who sits here and what he cost (null: open). */
   entry: Pick<RosterEntry, "player" | "paid"> | null;
@@ -49,9 +54,12 @@ export default function SeatCard({
   noPrice?: boolean;
   showRating?: boolean;
   note?: PlayerNote;
+  /** The pick he went at on the board (1 for the first player up), for the plate's left corner. */
+  pick?: number;
 }) {
   // His full card, blown up (a tap on him).
   const [zoomed, setZoomed] = useState(false);
+  const trait = useTrait(entry?.player.id ?? -1);
 
   const size = "w-16 md:w-24 lg:w-32";
   if (!entry) {
@@ -84,6 +92,19 @@ export default function SeatCard({
   const weight = !!note && note.text.includes("×");
   const role = note?.text.includes("⭐") ? "star" : note?.text.includes("🌟") ? "costar" : null;
   const ring = role === "star" ? "ring-2 ring-brand-400" : role === "costar" ? "ring-1 ring-brand-400/60" : "";
+  // The plate's left corner: the mode's note if it's short enough to fit, else his trait, else his pick.
+  const short = note ? plateNote(note) : null;
+  const tagBox = short ? (
+    <span className={short.className}>{short.text}</span>
+  ) : trait ? (
+    <span title={`${trait.name} (${trait.chance}% each game): ${trait.text}`} aria-label={`X-Factor: ${trait.name}`}>
+      <EmojiIcon emoji={trait.emoji} className={trait.kind === "buff" ? "text-emerald-300" : "text-red-300"} />
+    </span>
+  ) : pick ? (
+    <span className="text-neutral-300" title={`Pick ${pick}`}>
+      #{pick}
+    </span>
+  ) : null;
   return (
     <div
       className={`relative flex flex-col items-center rounded-xl border border-white/15 bg-neutral-950/80 pt-1.5 backdrop-blur-sm ${showRating ? "" : "pb-2.5 lg:pb-3"} ${ring} ${size}`}
@@ -124,7 +145,7 @@ export default function SeatCard({
           </span>
         </span>
       </button>
-      {note && !weight && (
+      {note && !weight && !(showRating && short) && (
         <span className="mt-0.5 hidden md:block">
           <NoteChip note={note} />
         </span>
@@ -134,8 +155,15 @@ export default function SeatCard({
           className="mt-1 grid w-full grid-cols-[1fr_auto_1fr] rounded-b-[11px]"
           style={{ backgroundImage: tierGradient(getTier(p.rating)) }}
         >
-          {/* Two equal ends, the net in the right one, so the rating sits in the middle with or without it. */}
-          <span aria-hidden />
+          {/* Two equal ends, the mode's tag in the left one and the net in the right, so the rating sits in the middle. */}
+          <span className="flex min-w-0 justify-start">
+            {tagBox && (
+              // A dark box filling the plate's bottom-left corner, its corner rounded with the card's.
+              <span className="flex items-center rounded-bl-[11px] rounded-tr-md bg-black/80 px-0.5 font-rating text-[10px] leading-none md:px-1 md:text-xs lg:text-base">
+                {tagBox}
+              </span>
+            )}
+          </span>
           <span className="py-0.5 font-rating text-lg leading-none text-neutral-950 [text-shadow:0_1px_0_rgb(255_255_255/0.35)] md:text-2xl lg:py-1 lg:text-3xl">
             {p.rating}
           </span>
@@ -173,4 +201,26 @@ function nameSize(line: string): string {
   if (line.length <= 12) return "text-2xs lg:text-sm";
   if (line.length <= 15) return "text-4xs lg:text-xs";
   return "text-[8px] lg:text-2xs";
+}
+
+/**
+ * A mode's note as the plate's corner tag, if it's short enough to fit there ("×2", "▲3", "±0"), colored by what it
+ * says: gold for the Star's weight, green for a rise, red for a fall, dim for a light weight. Longer notes ("signed
+ * before") stay a chip under his name.
+ */
+function plateNote(note: PlayerNote): { text: string; className: string } | null {
+  const text = withoutEmoji(note.text)
+    .replace(/([▲▼])\s*[+−-]?/, "$1")
+    .replace(/\s+/g, "");
+  if (text.length > 4) return null;
+  const className = text.startsWith("▲")
+    ? "text-emerald-400"
+    : text.startsWith("▼")
+      ? "text-red-400"
+      : note.tone === "star" || note.tone === "costar"
+        ? "text-brand-400"
+        : note.tone === "dim"
+          ? "text-neutral-500"
+          : "text-neutral-200";
+  return { text, className };
 }
