@@ -16,7 +16,8 @@ import { draftBoxScores } from "@/domain/simulation/draftBoxScores";
 import SeriesResult from "@/components/results/SeriesResult";
 import { PoolLabel } from "@/components/ui/TeamBadge";
 import { rulesOf, type DraftState } from "@/domain/draft/draft";
-import { designateStars, gmImpact } from "@/domain/modes/fullGm";
+import { designateStars } from "@/domain/modes/fullGm";
+import { gmImpactNote } from "./gmImpactNote";
 import type { SeriesResult as SimSeries } from "@/domain/simulation/simulation";
 import type { RosterEntry, Side } from "@/domain/types";
 import { lockerRoomSeatAdjustments } from "@/domain/modes/lockerRoom";
@@ -147,16 +148,7 @@ export default function ModeResults({
     rowNote ??
     oneMan ??
     market ??
-    (gmStars
-      ? (side: Side, i: number): PlayerNote => {
-          const { multiplier, role } = gmImpact(i, gmStars[side]);
-          const text = `${role === "star" ? "⭐ " : role === "costar" ? "🌟 " : ""}×${+multiplier.toFixed(2)}`;
-          return {
-            text,
-            tone: role === "star" ? "star" : role === "costar" ? "costar" : multiplier >= 0.6 ? "plain" : "dim",
-          };
-        }
-      : undefined);
+    (gmStars ? (side: Side, i: number): PlayerNote => gmImpactNote(i, gmStars[side]) : undefined);
 
   useEffect(() => {
     if (savedRecap !== undefined) return;

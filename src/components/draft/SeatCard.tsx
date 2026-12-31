@@ -18,9 +18,9 @@ import SeatTagMark from "./SeatTagMark";
  * One seat of a lineup as a card standing at its spot on the court (SeatCourt): his position (top left) and price
  * (top right), the jersey, the name, and a bar across the bottom: the rating stamped on his tier's metal in the
  * middle, the mode's tag (src/domain/draft/seatTag) in the left end and the net of his adjustments (tap for which)
- * in the right, both ends one fixed width on the card's own dark, so the rating is always centered. The Star (⭐) and Co-Stars (🌟) wear a gold ring and their star on the middle of the
- * top edge; that's all the card says of a player's weight (×2, ×1.5, ×1...), which his full card spells out, so the
- * card stays short. Any other note sits under his name from md up (Stock Market's move is the left end's instead). Small on a phone
+ * in the right, both ends one fixed width on the card's own dark, so the rating is always centered. A mode that weights
+ * seats (Full GM, The Franchise, One-Man Show) has his weight in the left end when there's no tag for it (×2.0 for the
+ * Star, ×1.5 for a Co-Star, ×.8 for a 6th man; nothing for ×1); the Star and Co-Stars also wear a gold ring. Any other note sits under his name from md up (Stock Market's move is the left end's instead). Small on a phone
  * (the last name only), a little bigger from md up, with a line for his first name and one for the rest, so every
  * card is the same size whatever his name; bigger again from lg up, where the court is wide and a small card gets
  * lost on it. Tap him for his full card (SeatCardZoom), tap that to shrink it back. An open seat is a dashed
@@ -93,9 +93,11 @@ export default function SeatCard({
   const { first, rest } = nameLines(p.name);
   const corner =
     "absolute -top-1.5 rounded-md bg-black/80 px-1 py-px text-4xs font-bold md:text-3xs lg:-top-2 lg:text-2xs";
-  // A weight note ("⭐ ×2", "🌟 ×1.5", "×1") is the star on the top edge alone; the Star and Co-Stars are the ones
-  // with a star in theirs.
+  // A weight note ("⭐ ×2", "🌟 ×1.5", "×0.8", "×1") is the number in the rating bar's left end, when the mode has
+  // no tag for him there and it isn't ×1; the Star and Co-Stars are the ones with a star in theirs, and wear a ring.
   const weight = !!note && note.text.includes("×");
+  const multiplier = weight ? Number(note.text.match(/×\s*([\d.]+)/)?.[1]) : NaN;
+  const weightShown = Number.isFinite(multiplier) && multiplier !== 1 ? weightLabel(multiplier) : null;
   const role = note?.text.includes("⭐") ? "star" : note?.text.includes("🌟") ? "costar" : null;
   const ring = role === "star" ? "ring-2 ring-brand-400" : role === "costar" ? "ring-1 ring-brand-400/60" : "";
   // A plate end: the whole end in the card's dark, its mark centered.
@@ -106,15 +108,6 @@ export default function SeatCard({
       className={`relative flex flex-col items-center rounded-xl border border-white/15 bg-neutral-950/80 pt-1.5 backdrop-blur-sm ${showRating ? "" : "pb-2.5 lg:pb-3"} ${ring} ${size}`}
     >
       <span className={`${corner} -left-1.5 font-badge text-white`}>{label}</span>
-      {role && (
-        <span
-          aria-label={role === "star" ? "Star" : "Co-Star"}
-          className="absolute -top-2.5 left-1/2 -translate-x-1/2 text-xs leading-none drop-shadow md:text-sm lg:-top-3 lg:text-base"
-        >
-          {/* The emoji themselves, as the roster's legend writes them ("⭐ Star ×2, 🌟 Co-Stars ×1.5"). */}
-          {role === "star" ? "⭐" : "🌟"}
-        </span>
-      )}
       {!noPrice && <span className={`${corner} -right-1.5 font-money text-brand-400`}>${entry.paid}</span>}
       <button
         onClick={() => setZoomed(true)}
@@ -159,7 +152,23 @@ export default function SeatCard({
           {/* The metal runs the whole bar; two dark ends of one fixed width bulge into it, their inner corners
               rounded alike top and bottom: the mode's tag in the left, the net in the right. The rating always sits
               in the middle; a wider number gets smaller type, never a wider end. */}
-          <span className={`${end} rounded-r-lg`}>{tag && <SeatTagMark tag={tag} />}</span>
+          <span className={`${end} rounded-r-lg`}>
+            {/* A mode's own tag wins; a weight wins over an any-mode one (a coin flip, a free player). */}
+            {tag && (!weightShown || tag.kind === "star") ? (
+              <SeatTagMark tag={tag} />
+            ) : (
+              weightShown && (
+                <span
+                  aria-label={`Counts ${weightShown} in the power`}
+                  className={`font-num font-bold ${role ? "text-brand-400" : "text-neutral-200"} ${
+                    weightShown.length > 3 ? "text-[8px] md:text-[10px] lg:text-sm" : ""
+                  }`}
+                >
+                  {weightShown}
+                </span>
+              )
+            )}
+          </span>
           <span className="py-0.5 text-center font-rating text-lg leading-none text-neutral-950 [text-shadow:0_1px_0_rgb(255_255_255/0.35)] md:text-2xl lg:py-1 lg:text-3xl">
             {p.rating}
           </span>
@@ -194,6 +203,11 @@ function nameSize(line: string): string {
   if (line.length <= 12) return "text-2xs lg:text-sm";
   if (line.length <= 15) return "text-4xs lg:text-xs";
   return "text-[8px] lg:text-2xs";
+}
+
+/** A weight as the bar's left end shows it: one decimal from ×1 up ("×2.0", "×1.5"), under it without the 0 (×.8). */
+export function weightLabel(multiplier: number): string {
+  return multiplier >= 1 ? `×${multiplier.toFixed(1)}` : `×${String(+multiplier.toFixed(2)).replace(/^0/, "")}`;
 }
 
 /** A net of two digits or more (−10), which gets smaller type to fit the plate's end. */

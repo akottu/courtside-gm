@@ -26,6 +26,8 @@ import CutChoosePanel from "./CutChoosePanel";
 import TagPicker from "./TagPicker";
 import { tagging } from "@/domain/modes/franchiseTag";
 import { oneManNote } from "./oneManNote";
+import { gmImpactNote } from "./gmImpactNote";
+import { designateStars } from "@/domain/modes/fullGm";
 import { marketNote } from "./marketNote";
 import { chemistryBonuses, teammatePairs } from "@/domain/draft/chemistry";
 import { lockerRoomSeatAdjustments } from "@/domain/modes/lockerRoom";
@@ -170,6 +172,9 @@ export default function DraftBoard({
 
   // Each side's roster slots: the first five as cards standing on the court, the rest (Full GM's bench) as cards on
   // the bench under it, four to a row.
+  // Full GM: each seat's weight in the power (the Star ×2, Co-Stars ×1.5, the bench's slot weights) as it stands now.
+  const gmStars =
+    shownRules.id === "full-gm" ? { user: designateStars(userShown), cpu: designateStars(cpuShown) } : null;
   const userSlots = userShown.map((entry, i) => (
     <RosterSlot
       key={i}
@@ -186,7 +191,15 @@ export default function DraftBoard({
       category={draft.category}
       onPlace={onPlace}
       noPrice={!!draft.snake || !!draft.cut}
-      note={draft.oneManShow ? oneManNote(userShown, i) : draft.market ? marketNote(draft, "user", i) : undefined}
+      note={
+        draft.oneManShow
+          ? oneManNote(userShown, i)
+          : draft.market
+            ? marketNote(draft, "user", i)
+            : gmStars && userShown[i]
+              ? gmImpactNote(i, gmStars.user)
+              : undefined
+      }
       tag={seatTag(draft, "user", userShown, i, tagExtras)}
       look="card"
       fill={i >= ROSTER_SIZE}
@@ -206,7 +219,15 @@ export default function DraftBoard({
       chemistryBonus={cpuChem.bonuses[i]}
       category={draft.category}
       noPrice={!!draft.snake || !!draft.cut}
-      note={draft.oneManShow ? oneManNote(cpuShown, i) : draft.market ? marketNote(draft, "cpu", i) : undefined}
+      note={
+        draft.oneManShow
+          ? oneManNote(cpuShown, i)
+          : draft.market
+            ? marketNote(draft, "cpu", i)
+            : gmStars && cpuShown[i]
+              ? gmImpactNote(i, gmStars.cpu)
+              : undefined
+      }
       tag={seatTag(draft, "cpu", cpuShown, i, tagExtras)}
       look="card"
       fill={i >= ROSTER_SIZE}
