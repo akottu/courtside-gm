@@ -131,10 +131,28 @@ test("two from one team aren't Franchise loyalists; a roster in position isn't O
   assert.equal(pickOf(games, "out-of-position"), undefined);
 });
 
+test("a Blacktop guard in the Guard slot isn't out of position; a center there is", () => {
+  const three = (assigned: string[], positions: string[][]) =>
+    assigned.map((a, i) => ({ name: `B${i}`, team: `T${i}`, season: 2020, positions: positions[i], assigned: a }));
+  const inPlace = weekGame({ mode: "blacktop", roster: three(["Guard", "Wing", "Big"], [["SG"], ["SF"], ["C"]]) });
+  const misfit = weekGame({ mode: "blacktop", roster: three(["Guard", "Wing", "Big"], [["C"], ["SF"], ["C"]]) });
+  assert.equal(pickOf([weekGame({ power: 99 }), inPlace], "out-of-position"), undefined);
+  const pick = pickOf([weekGame({ power: 99 }), misfit], "out-of-position");
+  assert.deepEqual([pick?.gameId, pick?.stat], [misfit.id, "1 of 3"]);
+});
+
 // ── Invalid input ─────────────────────────────────────────────────────────────
 
 test("a saved win with no roster (an old or odd row) is never featured", () => {
   assert.deepEqual(pickFeaturedTeams([weekGame({ roster: [], power: 99 })], isBot, plain), []);
+});
+
+test("a slot it doesn't know (a bench label) never counts as out of position", () => {
+  const games = [
+    weekGame({ power: 99 }),
+    weekGame({ roster: roster([{ assigned: "Bench" }, { assigned: "6th Man" }]) }),
+  ];
+  assert.equal(pickOf(games, "out-of-position"), undefined);
 });
 
 test("a roster with no seasons saved isn't a Time travelers team", () => {
