@@ -1,4 +1,5 @@
 import { cardAccolades } from "@/domain/players/cardAccolades";
+import { teamAccentOnDark } from "@/domain/players/teamColors";
 import type { Player } from "@/domain/types";
 
 const CHIP = {
@@ -10,19 +11,45 @@ const CHIP = {
 /**
  * A player's honours on a card: what a season version won that season as chips, and his career so far in a dim
  * line under them (cardAccolades); a player without a season, his career as chips.
+ *
+ * `fixed` (the draft card you bid on): square tags with a team-colored edge in a space two rows tall, whatever he
+ * won (more than fits is cut at two rows), and the career line on one line, so the card never changes height.
  */
 export default function Accolades({
   player,
   size = "md",
   center = false,
+  fixed = false,
   className = "",
 }: {
-  player: Pick<Player, "season" | "accolades" | "seasonAccolades">;
+  player: Pick<Player, "season" | "accolades" | "seasonAccolades" | "teams">;
   size?: keyof typeof CHIP;
+  fixed?: boolean;
   center?: boolean;
   className?: string;
 }) {
   const { chips, byThen } = cardAccolades(player);
+  if (fixed) {
+    const edge = teamAccentOnDark(player.teams);
+    return (
+      <div className={`flex flex-col gap-1 ${className}`}>
+        <ul className="flex h-[38px] flex-wrap content-start gap-1 overflow-hidden" aria-label="Honours">
+          {chips.map((a) => (
+            <li
+              key={a}
+              className="h-[17px] rounded-[3px] border-l-[3px] bg-neutral-800/80 px-1.5 font-badge text-3xs font-bold uppercase leading-[17px] tracking-wide text-neutral-100"
+              style={{ borderLeftColor: edge }}
+            >
+              {a}
+            </li>
+          ))}
+        </ul>
+        <p className="truncate text-3xs text-neutral-500" title={byThen ?? undefined}>
+          {byThen ?? "\u00a0"}
+        </p>
+      </div>
+    );
+  }
   if (chips.length === 0 && !byThen) return null;
   return (
     <div className={`flex flex-col gap-1 ${center ? "items-center text-center" : ""} ${className}`}>

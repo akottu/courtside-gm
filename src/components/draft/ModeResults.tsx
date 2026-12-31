@@ -218,8 +218,8 @@ export default function ModeResults({
               <PoolLabel id={draft.category} /> · vs {opponent}
             </p>
             <p className="text-[15px] text-neutral-200">
-              Power <strong className="font-rating">{userStrength.toFixed(1)}</strong> vs{" "}
-              <span className="font-rating">{cpuStrength.toFixed(1)}</span>
+              Power <strong className="font-power">{userStrength.toFixed(1)}</strong> vs{" "}
+              <span className="font-power">{cpuStrength.toFixed(1)}</span>
             </p>
           </>
         }

@@ -44,7 +44,7 @@ export default function FranchiseStandings({ result, meId }: { result: MonthResu
                   <span className="hidden sm:inline"> left</span>
                 </span>
               )}
-              <span className="relative w-14 text-right font-rating text-sm font-bold">{t.score.toFixed(1)}</span>
+              <span className="relative w-14 text-right font-power text-sm font-bold">{t.score.toFixed(1)}</span>
               <span className="relative w-14 text-right text-xs">
                 {prizeOf(t) > 0 ? <Coins amount={prizeOf(t)} /> : <span className="text-neutral-600">–</span>}
               </span>

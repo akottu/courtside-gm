@@ -6,7 +6,7 @@ Every action a player or the server can take, read from the code, and the tests 
 - **Tests** (generated): the test files that import the rule, reach the route and name the op, visit the page, or name the database function or table. Guard tests (`api/guards/`) cover every route's refusal of callers without credentials.
 - **Happy / Sad / Invalid** (written by people): `yes` when a test in the Tests column checks that path, `missing`, or `n/a: <reason>` when the path can't happen. **Notes** (written by people): anything a reader needs, e.g. “only reached through X”.
 
-**1086 actions: 1063 have all three paths, 23 are missing at least one, 0 are unreviewed.**
+**1088 actions: 1065 have all three paths, 23 are missing at least one, 0 are unreviewed.**
 
 ## API /api/account/admin
 
@@ -757,7 +757,8 @@ Every action a player or the server can take, read from the code, and the tests 
 
 | Action | Tests | Happy | Sad | Invalid | Notes |
 |---|---|---|---|---|---|
-| `players/cardAccolades.ts cardAccolades` | [unit/players/cardAccolades.test.ts](unit/players/cardAccolades.test.ts) | yes | yes | yes | Happy: season chips + career line; career for no season. Sad: a season with nothing; the line left out when it would repeat. Invalid: a version missing its season awards. |
+| `players/cardAccolades.ts cardAccolades` | [unit/players/cardAccolades.test.ts](unit/players/cardAccolades.test.ts), [unit/players/shortAccolade.test.ts](unit/players/shortAccolade.test.ts) | yes | yes | yes | Happy: season chips + career line; career for no season. Sad: a season with nothing; the line left out when it would repeat. Invalid: a version missing its season awards. |
+| `players/cardAccolades.ts shortAccolade` | [unit/players/shortAccolade.test.ts](unit/players/shortAccolade.test.ts) | yes | yes | yes | ROTY, 6MOY, MIP, Dunk Champ, 3PT Champ, All-NBA 1st; count kept; a season card short in chips and career line; sad: names without a short form and nicknames that contain one unchanged; invalid: empty |
 | `players/categories.ts asInPool` | [unit/players/asInPool.test.ts](unit/players/asInPool.test.ts) | yes | yes | yes | unit/players/asInPool.test.ts. Pool ids that are Object built-in names (toString, constructor) leave him as he is; the id comes from the public share link. |
 | `players/categories.ts drawFromPool` | [unit/players/onePerPlayer.test.ts](unit/players/onePerPlayer.test.ts), [unit/players/poolDraw.test.ts](unit/players/poolDraw.test.ts) | yes | yes | yes | Invalid (empty list -> []) is only reached through drawPool("no-such-pool") in the same file. |
 | `players/categories.ts onePerPlayer` | [unit/cpu/giveTakeBid.test.ts](unit/cpu/giveTakeBid.test.ts), [unit/players/onePerPlayer.test.ts](unit/players/onePerPlayer.test.ts) | yes | yes | yes | repeats (Dunk Contest raw entries) dealt once each; no repeats returns the same array; empty stays empty |
@@ -812,6 +813,7 @@ Every action a player or the server can take, read from the code, and the tests 
 | `players/randomPool.ts viablePools` | [api/match/create.test.ts](api/match/create.test.ts), [api/perfect-team/attempt.test.ts](api/perfect-team/attempt.test.ts), [api/perfect-team/next.test.ts](api/perfect-team/next.test.ts), [e2e/journeys/puzzles/perfectTeam.test.ts](e2e/journeys/puzzles/perfectTeam.test.ts), [unit/players/pickRandomPool.test.ts](unit/players/pickRandomPool.test.ts), [unit/players/viablePools.test.ts](unit/players/viablePools.test.ts) | yes | yes | yes |  |
 | `players/teamColors.ts colorsForPlayer` | [unit/players/colorsForPlayer.test.ts](unit/players/colorsForPlayer.test.ts) | yes | yes | yes | unit/players/colorsForPlayer.test.ts. |
 | `players/teamColors.ts colorsForTeam` | [unit/players/colorsForTeam.test.ts](unit/players/colorsForTeam.test.ts) | yes | yes | yes | unit/players/colorsForTeam.test.ts. colorsForTeam("toString") returns Object.prototype.toString, but team names only come from content (jerseyAvatarPlayer only uses a stored team the player has), so not reachable. |
+| `players/teamColors.ts teamAccentOnDark` | [unit/players/teamAccentOnDark.test.ts](unit/players/teamAccentOnDark.test.ts) | yes | yes | yes | primary (Celtics), secondary (Heat, Nets); sad: both too dark, amber (Jazz); invalid: no team or unknown, default grey |
 | `players/tenure.ts hasSeasons` | [unit/players/tenure.test.ts](unit/players/tenure.test.ts) | yes | n/a: a lookup with no refusal case | yes | Invalid: a player with no seasons. |
 | `players/tenure.ts stintsFrom` | [unit/players/tenure.test.ts](unit/players/tenure.test.ts) | yes | n/a: any sightings make stints | yes | Sightings in any order; a season on another team ends a stint; none make none. |
 | `players/tenure.ts stintsOf` | [unit/players/tenure.test.ts](unit/players/tenure.test.ts) | yes | n/a: a lookup with no refusal case | yes |  |

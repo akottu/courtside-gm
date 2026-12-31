@@ -104,8 +104,8 @@ export default function GroupSeriesView({
         gamesTitle={`${name(left)} vs ${name(right)}`}
         bannerExtra={
           <p className="text-[15px] text-neutral-200">
-            Power <strong className="font-rating">{strengths[left].toFixed(1)}</strong> vs{" "}
-            <span className="font-rating">{strengths[right].toFixed(1)}</span>
+            Power <strong className="font-power">{strengths[left].toFixed(1)}</strong> vs{" "}
+            <span className="font-power">{strengths[right].toFixed(1)}</span>
           </p>
         }
       />

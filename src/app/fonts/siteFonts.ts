@@ -83,6 +83,28 @@ const oxanium = localFont({
   weight: "200 800",
   display: "swap",
 });
+// The player's name on the draft card.
+const teko = localFont({
+  src: "./Teko-600.woff2",
+  variable: "--font-teko",
+  weight: "600",
+  display: "swap",
+  preload: false,
+});
+// Player ratings, big and small.
+const jaini = localFont({
+  src: "./Jaini-Regular.woff2",
+  variable: "--font-jaini",
+  weight: "400",
+  display: "swap",
+});
+// Money (budgets, bids, prices, coins, the bid keypad) and a team's power.
+const zcool = localFont({
+  src: "./ZcoolQingKeHuangYou-Regular.woff2",
+  variable: "--font-zcool",
+  weight: "400",
+  display: "swap",
+});
 // Recap headlines.
 const bangers = localFont({
   src: "./Bangers-Regular.woff2",
@@ -102,6 +124,9 @@ export const siteFontVariables = [
   russoOne,
   titilliumWeb,
   oxanium,
+  teko,
+  jaini,
+  zcool,
   bangers,
 ]
   .map((f) => f.variable)

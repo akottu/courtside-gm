@@ -1,3 +1,5 @@
+import { contrast } from "@/domain/progression/courtPaint";
+
 export interface TeamColors {
   primary: string;
   secondary: string;
@@ -105,6 +107,12 @@ export function colorsForTeam(team: string | undefined): TeamColors {
   if (!team) return DEFAULT_TEAM_COLORS;
   const first = team.split("/")[0].trim();
   return TEAM_COLORS[first] ?? TEAM_COLORS[team.trim()] ?? DEFAULT_TEAM_COLORS;
+}
+
+/** A player's team color that reads on a dark card: the primary, else the secondary, else amber. */
+export function teamAccentOnDark(teams: string[] | undefined): string {
+  const { primary, secondary } = colorsForPlayer(teams);
+  return [primary, secondary].find((c) => contrast(c, "#171717") >= 2.5) ?? "#F59E0B";
 }
 
 /** Colors for a player, from the first team they're listed with. */

@@ -117,7 +117,7 @@ export default function FranchiseCard({ expanded, onToggle }: { expanded: boolea
             {standing.score !== undefined && standing.score !== null && (
               <>
                 <span className="text-neutral-500"> &middot; </span>
-                Power <CenturyPower power={standing.score} className="font-rating font-bold" plainClass="text-white" />
+                Power <CenturyPower power={standing.score} className="font-power font-bold" plainClass="text-white" />
               </>
             )}
             {standing.money !== undefined && (
