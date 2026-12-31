@@ -2,6 +2,7 @@
 
 import ShopNudge from "@/components/shop/ShopNudge";
 import { sideCourts, wornCourt } from "@/domain/progression/cosmetics";
+import { seatTag, type SeatTagExtras } from "@/domain/draft/seatTag";
 import { type PlayerNote } from "./NoteChip";
 import { oneManNote } from "./oneManNote";
 import { marketNote } from "./marketNote";
@@ -52,6 +53,8 @@ interface ModeResultsProps {
   positionLabel?: (side: Side, slotIndex: number, fallback: string) => string;
   /** A chip after each player's name (Full GM's impact multiplier). */
   rowNote?: (side: Side, slotIndex: number) => PlayerNote | undefined;
+  /** What only the page knows for the seat tags (Rescue Job's signed players, Survivor's retiring star). */
+  tagExtras?: SeatTagExtras;
   /** Mode status shown above the lineups (Gauntlet tier progress…). */
   status?: ReactNode;
   /** Extra sections after the games (a Gauntlet run log…). */
@@ -121,6 +124,7 @@ export default function ModeResults({
   selfName = "You",
   historyView,
   courts,
+  tagExtras,
 }: ModeResultsProps) {
   const rules = rulesOf(draft);
   const myStyle = useMyStyle();
@@ -237,6 +241,7 @@ export default function ModeResults({
           slotLabel={(side, i) => (positionLabel ? positionLabel(side, i, rules.slotLabels[i]) : rules.slotLabels[i])}
           penalty={rules.penalty}
           noteFor={noteFor}
+          tagFor={(side, i) => seatTag(draft, side, side === "user" ? draft.userRoster : draft.cpuRoster, i, tagExtras)}
           benchedLabel={benched?.label}
         />
       </section>

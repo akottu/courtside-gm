@@ -113,3 +113,13 @@ test("Nomination drafts played to the end alternate nominators and finish with f
     assert.ok(s.userRoster.every(Boolean) && s.cpuRoster.every(Boolean), `draft ${k}: rosters full`);
   }
 });
+
+test("a sale remembers who nominated him", () => {
+  const s = nominate(fresh("nom-by", "user"), "user", fresh("nom-by", "user").queue[2].id);
+
+  const sold = withSeed("nom-by-bids", () =>
+    resolveRound(s, { passed: false, amount: 4 }, { passed: false, amount: 1 }),
+  );
+
+  assert.equal(sold.history.at(-1)!.nominatedBy, "user");
+});

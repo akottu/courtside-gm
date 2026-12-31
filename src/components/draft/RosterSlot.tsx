@@ -1,4 +1,5 @@
 import NoteChip, { type PlayerNote } from "./NoteChip";
+import type { SeatTag } from "@/domain/draft/seatTag";
 import SeatCard from "./SeatCard";
 import PlayerSilhouette from "@/components/ui/PlayerSilhouette";
 import TraitChip from "@/components/ui/TraitChip";
@@ -33,6 +34,8 @@ interface RosterSlotProps {
   noPrice?: boolean;
   /** A chip after the name (One-Man Show's ⭐ ×2 / ×0.5). */
   note?: PlayerNote;
+  /** What the mode says about him, for a card's plate (src/domain/draft/seatTag). */
+  tag?: SeatTag | null;
   /** "card": a card standing at its spot on the court (SeatCard, in a SeatCourt); "row" (the default): a row. */
   look?: "row" | "card";
   /** A mode's own lines after out of position and chemistry (Locker Room's bonuses). */
@@ -52,6 +55,7 @@ export default function RosterSlot({
   slotPenalty: slotPenaltyFn = penaltyForSlot,
   noPrice = false,
   note,
+  tag,
   onPlace,
   look = "row",
   extraAdjustments,
@@ -81,6 +85,7 @@ export default function RosterSlot({
         noPrice={noPrice}
         showRating={showRating}
         note={note}
+        tag={tag}
       />
     );
   }

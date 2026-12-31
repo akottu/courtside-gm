@@ -7,6 +7,7 @@ import { ROSTER_SIZE, type RosterEntry, type Side } from "@/domain/types";
 import { type PlayerNote } from "./NoteChip";
 import PlayerCard from "./PlayerCard";
 import RosterTabs from "./RosterTabs";
+import type { SeatTag } from "@/domain/draft/seatTag";
 import SeatCard from "./SeatCard";
 import SeatCourt from "./SeatCourt";
 
@@ -37,6 +38,7 @@ export default function FinalLineups({
   slotLabel,
   penalty,
   noteFor,
+  tagFor,
   benchedLabel,
 }: {
   user: LineupSide;
@@ -47,6 +49,8 @@ export default function FinalLineups({
   /** Points a player loses in seat i. */
   penalty: (positions: string[], i: number) => number;
   noteFor?: (side: Side, i: number) => PlayerNote | undefined;
+  /** What the mode says about the player in seat i, for his card's plate (src/domain/draft/seatTag). */
+  tagFor?: (side: Side, i: number) => SeatTag | null;
   /** The seat a benched player is shown under ("Benched"). */
   benchedLabel?: string;
 }) {
@@ -105,6 +109,7 @@ export default function FinalLineups({
               }
               noPrice={!side.priced}
               note={noteFor?.(tab, i)}
+              tag={tagFor?.(tab, i)}
             />
           ))}
           bench={bench.length > 0 ? bench : undefined}

@@ -81,6 +81,10 @@ export interface HistoryEntry extends RevealInfo {
   stolen?: { by: Side; price: number };
   /** Mulligan: this side called it, so this sale was cancelled and he went straight back up. */
   mulliganed?: { by: Side };
+  /** Nomination: the side that put him up for bid. */
+  nominatedBy?: Side;
+  /** Mystery: the sides that had bought a hint on him when he sold. */
+  hinted?: Side[];
 }
 
 // The free transfer currently being shown. Once one side's roster fills up,
@@ -210,6 +214,16 @@ export interface DraftState {
   mode?: string;
   /** Mystery: the hints each side bought on the player up now, and its total spent on hints (src/domain/cpu/mysteryBrain). */
   mysteryHints?: MysteryHints;
+}
+
+/** What a sale's history entry keeps of how he came up: who nominated him (Nomination), who'd bought hints (Mystery). */
+function saleContext(state: DraftState, playerId: number): Pick<HistoryEntry, "nominatedBy" | "hinted"> {
+  const by = state.nomination?.by;
+  const hinted = (["user", "cpu"] as Side[]).filter((side) => {
+    const m = state.mysteryHints?.[side];
+    return m?.playerId === playerId && m.hints.length > 0;
+  });
+  return { ...(by ? { nominatedBy: by } : {}), ...(hinted.length > 0 ? { hinted } : {}) };
 }
 
 export function rulesOf(state: Pick<DraftState, "rules">): DraftRules {
@@ -716,7 +730,10 @@ function resolveBids(state: DraftState, userAction: BidAction, cpuAction: BidAct
     coinFlip,
     ...(loserBid > 0 ? { lostBid: loserBid } : {}),
   };
-  const history = [...state.history, { ...reveal, round: state.history.length + 1, autoAwarded: false }];
+  const history = [
+    ...state.history,
+    { ...reveal, round: state.history.length + 1, autoAwarded: false, ...saleContext(state, reveal.player.id) },
+  ];
 
   if (winner !== null) {
     const isUser = winner === "user";

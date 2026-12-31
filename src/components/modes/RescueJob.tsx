@@ -32,7 +32,7 @@ export default function RescueJob() {
   const { puzzle, draft, series, scores } = g;
   const startedAt = usePuzzleStart("rescue-job", g.daily);
   const seconds = usePuzzleTimer(startedAt, !!series);
-  // The players already signed when you took over, marked on the results.
+  // The players already signed when you took over, marked with a pen on their cards.
   const signed = useMemo(
     () => new Set([...puzzle.start.userRoster, ...puzzle.start.cpuRoster].flatMap((e) => (e ? [e.player.id] : []))),
     [puzzle],
@@ -55,6 +55,7 @@ export default function RescueJob() {
     return (
       <DraftBoard
         draft={draft}
+        tagExtras={{ signedBefore: signed }}
         categoryName={
           <>
             <IconText text="🛟 Rescue Job · " />
@@ -97,10 +98,7 @@ export default function RescueJob() {
       cpuStrength={scores.cpu}
       recapSeries={series}
       resultText={won ? `RESCUED ${series.userWins}-${series.cpuWins}` : `SANK ${series.userWins}-${series.cpuWins}`}
-      rowNote={(side, i) => {
-        const e = (side === "user" ? draft.userRoster : draft.cpuRoster)[i];
-        return e && signed.has(e.player.id) ? { text: "signed before", tone: "dim" } : undefined;
-      }}
+      tagExtras={{ signedBefore: signed }}
       status={status}
       actions={
         <div className="flex flex-col gap-2.5">

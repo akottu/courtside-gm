@@ -40,6 +40,8 @@ import CenteredMessage from "@/components/ui/CenteredMessage";
 
 /** The run's draft is saved at every step, so a refresh picks it up where it was (src/data/activeGame). A solo run can't be resigned. */
 const GAME = { mode: "survivor", label: "Survivor", solo: true };
+/** Your best player's card carries the sailboat: he retires if you win. */
+const SURVIVOR_TAGS = { retiring: true };
 
 export default function SurvivorPage() {
   return (
@@ -416,6 +418,7 @@ function SurvivorInner() {
     if (!draft) return <CenteredMessage busy>Setting up Survivor…</CenteredMessage>;
     return (
       <DraftBoard
+        tagExtras={SURVIVOR_TAGS}
         draft={draft}
         categoryName="Survivor · the draft"
         modeId="survivor"
@@ -442,6 +445,7 @@ function SurvivorInner() {
 
   return (
     <ModeResults
+      tagExtras={SURVIVOR_TAGS}
       key={`${shown.run?.seed ?? "draft"}:${round}`}
       draft={d}
       series={series}
