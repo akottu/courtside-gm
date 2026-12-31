@@ -1,5 +1,6 @@
 "use client";
 
+import { withoutEmoji } from "@/domain/site/plainText";
 import { EmojiIcon } from "@/components/ui/Icon";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
@@ -35,8 +36,10 @@ function NotifRow({ n, onRead }: { n: Notification; onRead: () => void }) {
     >
       <EmojiIcon emoji={icon} className="mt-0.5 text-base leading-none text-brand-400" />
       <div className="min-w-0 flex-1">
-        <p className={`text-xs leading-snug ${n.read ? "text-neutral-400" : "text-white font-semibold"}`}>{n.title}</p>
-        {n.body && <p className="mt-0.5 text-3xs leading-snug text-neutral-500">{n.body}</p>}
+        <p className={`text-xs leading-snug ${n.read ? "text-neutral-400" : "text-white font-semibold"}`}>
+          {withoutEmoji(n.title)}
+        </p>
+        {n.body && <p className="mt-0.5 text-3xs leading-snug text-neutral-500">{withoutEmoji(n.body)}</p>}
         <p className="mt-0.5 text-3xs text-neutral-600">{timeAgo(n.created_at)}</p>
       </div>
       {!n.read && <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-brand-400" />}

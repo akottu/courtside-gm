@@ -1,5 +1,6 @@
 "use client";
 
+import Coins from "@/components/ui/Coins";
 import Link from "next/link";
 import Icon, { EmojiIcon } from "@/components/ui/Icon";
 import Modal from "@/components/ui/Modal";
@@ -83,7 +84,7 @@ export default function MissionSheet({
           ) : (
             <>
               Progress <span className="font-num text-neutral-200">{missionProgressLabel(m)}</span> · worth{" "}
-              <span className="font-num font-bold text-brand-400">+{each}</span>
+              <Coins amount={each} plus />
             </>
           )}
         </p>

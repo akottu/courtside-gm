@@ -2,6 +2,7 @@
 
 import Icon, { EmojiIcon } from "@/components/ui/Icon";
 import { card } from "@/components/ui";
+import Coins from "@/components/ui/Coins";
 import { useState } from "react";
 import { useAuth } from "@/hooks/AuthContext";
 import { useStreak } from "@/hooks/useStreak";
@@ -172,7 +173,7 @@ function MissionColumn({
       </ul>
       {report && (
         <p className="text-2xs text-neutral-500">
-          All three: <span className="font-semibold text-brand-500/80">+{report.bonus} bonus</span>
+          All three: <Coins amount={report.bonus} plus className="text-xs" /> bonus
         </p>
       )}
     </>
@@ -242,7 +243,7 @@ function MissionRow({
             <span className="text-4xs font-bold uppercase">Locked</span>
           </span>
         ) : (
-          <span className="shrink-0 font-num text-xs font-bold text-brand-500/70">+{each}</span>
+          <Coins amount={each} plus className="shrink-0 text-xs" />
         )}
       </button>
     </li>

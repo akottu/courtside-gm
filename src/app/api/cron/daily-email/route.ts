@@ -68,7 +68,7 @@ export async function GET(request: Request) {
   notifyMany(
     allActiveIds,
     "challenge_available",
-    `Today's Daily Draft: ${daily.theme.emoji} ${daily.theme.name}`,
+    `Today's Daily Draft: ${daily.theme.name}`,
     daily.theme.description,
     "/",
   );

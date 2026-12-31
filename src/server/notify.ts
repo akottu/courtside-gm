@@ -1,17 +1,24 @@
 import "server-only";
 import { getAdminClient } from "./supabaseAdmin";
+import { withoutEmoji } from "@/domain/site/plainText";
 
 /**
  * Fire-and-forget: insert an in-app notification for a user.
  * Safe to call from any server-side route; silently no-ops if the
- * table isn't there yet or the insert fails.
+ * table isn't there yet or the insert fails. Titles and bodies are saved without emoji (withoutEmoji).
  */
 export function notify(userId: string, type: string, title: string, body?: string | null, link?: string | null): void {
   const db = getAdminClient();
   if (!db || !userId) return;
   void db
     .from("in_app_notifications")
-    .insert({ user_id: userId, type, title, body: body ?? null, link: link ?? null })
+    .insert({
+      user_id: userId,
+      type,
+      title: withoutEmoji(title),
+      body: body ? withoutEmoji(body) : null,
+      link: link ?? null,
+    })
     .then(null, () => {});
 }
 
@@ -30,8 +37,8 @@ export function notifyMany(
   const rows = userIds.map((uid) => ({
     user_id: uid,
     type,
-    title,
-    body: body ?? null,
+    title: withoutEmoji(title),
+    body: body ? withoutEmoji(body) : null,
     link: link ?? null,
   }));
   void db

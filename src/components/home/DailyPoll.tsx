@@ -1,5 +1,6 @@
 "use client";
 
+import Coins from "@/components/ui/Coins";
 import { useEffect, useState } from "react";
 import Icon from "@/components/ui/Icon";
 import { modeInfo } from "./modeInfo";
@@ -96,9 +97,11 @@ export default function DailyPoll() {
         <span className="truncate">Daily poll · {data.poll.question}</span>
         <span className="shrink-0 font-normal normal-case tracking-normal">
           {paid > 0 ? (
-            <span className="font-bold text-brand-400">+{paid} coins</span>
+            <Coins amount={paid} plus />
           ) : !voted && user ? (
-            <span className="font-bold text-brand-400">Vote: +{COINS.POLL_VOTE} coins</span>
+            <span className="font-bold text-brand-400">
+              Vote: <Coins amount={COINS.POLL_VOTE} plus />
+            </span>
           ) : (
             <>
               {total} vote{total === 1 ? "" : "s"}
