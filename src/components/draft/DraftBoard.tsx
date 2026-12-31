@@ -14,7 +14,6 @@ import RosterSlot from "./RosterSlot";
 import { useMyStyle } from "@/hooks/AchievementsContext";
 import NominationPicker, { NominatedBy, NominationWaiting } from "./NominationPicker";
 import RosterTabs from "./RosterTabs";
-import { pickOrder } from "@/domain/draft/pickOrder";
 import SeatCourt from "./SeatCourt";
 import StealOfferPanel from "./StealOfferPanel";
 import MulliganOfferPanel from "./MulliganOfferPanel";
@@ -165,7 +164,6 @@ export default function DraftBoard({
                 : undefined;
 
   // Each side's roster slots: the first five as cards standing on the court, the rest (Full GM's bench) rows under it.
-  const picks = pickOrder(draft.history);
   const userSlots = userShown.map((entry, i) => (
     <RosterSlot
       key={i}
@@ -183,7 +181,6 @@ export default function DraftBoard({
       onPlace={onPlace}
       noPrice={!!draft.snake || !!draft.cut}
       note={draft.oneManShow ? oneManNote(userShown, i) : draft.market ? marketNote(draft, "user", i) : undefined}
-      pick={entry ? picks.get(entry.player.id) : undefined}
       look={i < ROSTER_SIZE ? "card" : "row"}
       extraAdjustments={locker?.user[i]}
     />
@@ -202,7 +199,6 @@ export default function DraftBoard({
       category={draft.category}
       noPrice={!!draft.snake || !!draft.cut}
       note={draft.oneManShow ? oneManNote(cpuShown, i) : draft.market ? marketNote(draft, "cpu", i) : undefined}
-      pick={entry ? picks.get(entry.player.id) : undefined}
       look={i < ROSTER_SIZE ? "card" : "row"}
       extraAdjustments={locker?.cpu[i]}
     />

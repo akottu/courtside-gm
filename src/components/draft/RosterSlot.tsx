@@ -33,8 +33,6 @@ interface RosterSlotProps {
   noPrice?: boolean;
   /** A chip after the name (One-Man Show's ⭐ ×2 / ×0.5). */
   note?: PlayerNote;
-  /** The pick he went at on the board (a card's plate shows it when the mode has nothing else to say). */
-  pick?: number;
   /** "card": a card standing at its spot on the court (SeatCard, in a SeatCourt); "row" (the default): a row. */
   look?: "row" | "card";
   /** A mode's own lines after out of position and chemistry (Locker Room's bonuses). */
@@ -54,7 +52,6 @@ export default function RosterSlot({
   slotPenalty: slotPenaltyFn = penaltyForSlot,
   noPrice = false,
   note,
-  pick,
   onPlace,
   look = "row",
   extraAdjustments,
@@ -84,7 +81,6 @@ export default function RosterSlot({
         noPrice={noPrice}
         showRating={showRating}
         note={note}
-        pick={pick}
       />
     );
   }
