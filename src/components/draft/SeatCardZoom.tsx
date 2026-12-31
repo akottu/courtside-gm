@@ -9,18 +9,22 @@ import { TraitNote } from "@/components/ui/TraitChip";
 import { tierBorder } from "@/components/ui/tierStyle";
 import type { Adjustment } from "@/domain/draft/adjustments";
 import { kitSeason } from "@/domain/players/jerseyEras";
+import { colorsForPlayer } from "@/domain/players/teamColors";
 import { jerseyNumber, playerLine, type RosterEntry } from "@/domain/types";
 import NoteChip, { type PlayerNote } from "./NoteChip";
 import Accolades from "@/components/draft/Accolades";
 
 // The card's fill inside its metal border (as PlayerCard's full card).
 const CARD_FILL = "linear-gradient(to bottom, #171717, #0a0a0a)";
+// The slice of court in the window: boards of two woods.
+const WOOD = "repeating-linear-gradient(90deg, #6b4f2e 0 18px, #5f4527 18px 36px)";
 
 /**
- * A seat card blown up (tap a SeatCard): the same player as a full card, every one the same size whoever he is.
- * His position and price in the corners, a big jersey, his name, position, season or era and team, the rating and
- * the net of his adjustments (tap it for which), his accolades and X-Factor. A tap anywhere on it, outside it, or
- * Escape shrinks it back.
+ * A seat card blown up (tap a SeatCard): the same player as a trading card, every one the same size whoever he is.
+ * A window at the top shows his jersey on a slice of court in his team's colors, with his rating and position in a
+ * shield in its top-left corner (the net of his adjustments, tap it for which, on the shield's top-right corner)
+ * and his price in the other. A nameplate under the window holds his name, position, season or era and team; then
+ * any note, his accolades and X-Factor. A tap anywhere on it, outside it, or Escape shrinks it back.
  */
 export default function SeatCardZoom({
   entry,
@@ -42,48 +46,70 @@ export default function SeatCardZoom({
   const p = entry.player;
   const titleId = useId();
   const border = showRating ? tierBorder(p.rating, CARD_FILL, true) : null;
-  const corner = "absolute top-3 rounded-lg bg-black/70 px-2 py-1 text-sm font-bold";
+  const team = colorsForPlayer(p.teams);
   return (
     <Modal labelledBy={titleId} onClose={onClose} className="!w-fit !max-w-none">
       <div
         onClick={onClose}
-        className={`relative flex h-[28rem] w-72 cursor-zoom-out flex-col items-center overflow-hidden rounded-3xl border-2 bg-gradient-to-b from-neutral-900 to-neutral-950 px-5 pb-4 pt-12 text-center ${
+        className={`relative flex h-[28rem] w-72 cursor-zoom-out flex-col items-center overflow-hidden rounded-3xl border-2 bg-gradient-to-b from-neutral-900 to-neutral-950 px-3.5 pt-3.5 text-center ${
           border ? border.className : "border-neutral-700"
         }`}
         style={border?.style}
       >
-        <span className={`${corner} left-3 font-badge text-white`}>{label}</span>
-        {!noPrice && <span className={`${corner} right-3 font-money text-brand-400`}>${entry.paid}</span>}
-        <PlayerSilhouette
-          teams={p.teams}
-          season={kitSeason(p)}
-          number={jerseyNumber(p)}
-          name={p.name}
-          className="h-28 w-28 shrink-0"
-        />
-        <h2 id={titleId} className="mt-3 line-clamp-2 text-xl font-player font-extrabold leading-tight text-white">
-          {p.name}
-        </h2>
-        <p className="mt-1 text-sm text-neutral-400">{playerLine(p)}</p>
-        {showRating && (
-          <p className="mt-3 flex items-baseline justify-center gap-3">
-            <TierRating rating={p.rating} shown={p.rating} className="font-rating text-4xl font-black leading-none" />
-            {adjustments.length > 0 && (
+        {/* The window: his jersey on a slice of court, in his team's colors. */}
+        <div
+          className="relative h-52 w-full shrink-0 overflow-hidden rounded-2xl shadow-[inset_0_0_0_2px_rgb(255_255_255/0.2)]"
+          style={{ backgroundImage: `linear-gradient(160deg, ${team.primary}, ${team.secondary} 120%)` }}
+        >
+          <div aria-hidden className="absolute inset-x-0 bottom-0 h-16 opacity-90" style={{ backgroundImage: WOOD }} />
+          <div className="absolute bottom-5 left-1/2 -translate-x-1/2 drop-shadow-[0_6px_8px_rgba(0,0,0,0.55)]">
+            <PlayerSilhouette
+              teams={p.teams}
+              season={kitSeason(p)}
+              number={jerseyNumber(p)}
+              name={p.name}
+              className="h-32 w-32"
+            />
+          </div>
+          <div className="absolute left-2.5 top-2.5">
+            <div className="flex h-[4.75rem] w-16 flex-col items-center bg-neutral-950 pt-1 [clip-path:polygon(0_0,100%_0,100%_72%,50%_100%,0_72%)]">
+              {showRating ? (
+                <TierRating rating={p.rating} shown={p.rating} shine className="font-rating text-[38px] leading-none" />
+              ) : (
+                <span className="font-rating text-[38px] leading-none text-neutral-500">?</span>
+              )}
+              <span className="font-badge text-sm font-bold text-white">{label}</span>
+            </div>
+            {showRating && adjustments.length > 0 && (
               // Its own tap: the breakdown, not shrinking the card.
-              <span onClick={(e) => e.stopPropagation()}>
-                <NetAdjustment items={adjustments} className="font-bignum text-2xl font-black leading-none" />
+              <span
+                onClick={(e) => e.stopPropagation()}
+                className="absolute -right-3 -top-1.5 rounded-md bg-black/85 px-1 py-0.5 leading-none"
+              >
+                <NetAdjustment items={adjustments} className="text-sm leading-none" />
               </span>
             )}
-          </p>
-        )}
+          </div>
+          {!noPrice && (
+            <span className="absolute right-2.5 top-2.5 rounded-lg bg-black/70 px-2 py-1 font-money text-base text-brand-400">
+              ${entry.paid}
+            </span>
+          )}
+        </div>
+        <div className="relative -mt-3.5 w-full rounded-xl border border-white/15 bg-neutral-950 px-2 py-1.5">
+          <h2 id={titleId} className="truncate font-player text-2xl leading-tight text-white">
+            {p.name}
+          </h2>
+          <p className="text-sm text-neutral-400">{playerLine(p)}</p>
+        </div>
         {note && (
           <span className="mt-2">
             <NoteChip note={note} />
           </span>
         )}
-        <Accolades player={p} size="md" center className="mt-3 max-h-24 overflow-hidden" />
-        <TraitNote playerId={p.id} className="mt-3 w-full text-left" />
-        <p className="mt-auto pt-2 text-3xs uppercase tracking-widest text-neutral-600">Tap to shrink</p>
+        <Accolades player={p} size="md" center className="mt-2.5 max-h-20 overflow-hidden" />
+        <TraitNote playerId={p.id} className="mt-2.5 w-full text-left" />
+        <p className="mt-auto pb-3 pt-2 text-3xs uppercase tracking-widest text-neutral-600">Tap to shrink</p>
       </div>
     </Modal>
   );

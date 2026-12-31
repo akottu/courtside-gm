@@ -43,7 +43,7 @@ const config: Config = {
         /** Tabs, toggles and small pills. */
         tab: font("titillium-web", "Arial", "sans-serif"),
         /** Money in a draft: budgets, bids, prices paid, and the bid keypad (coins are font-coins). */
-        money: font("zcool", "Arial Narrow", "sans-serif"),
+        money: font("oxanium", "ui-monospace", "monospace"),
         /** Badges, chips and tags: YOU, NEW, positions, traits. */
         badge: font("barlow-condensed", "Arial Narrow", "sans-serif"),
         /** Hero numbers: a big streak, score or GM rating. */

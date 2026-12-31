@@ -219,9 +219,7 @@ function Card({ text, five, outline }: { text: CardText; five: readonly CardJers
         >
           {text.cta}
         </div>
-        <div style={{ fontFamily: "ZCOOL QingKe HuangYou", fontWeight: 400, fontSize: 30, color: "#D4D4D4" }}>
-          courtsidegm.com
-        </div>
+        <div style={{ fontFamily: "Oxanium", fontWeight: 600, fontSize: 26, color: "#D4D4D4" }}>courtsidegm.com</div>
       </div>
     </div>
   );

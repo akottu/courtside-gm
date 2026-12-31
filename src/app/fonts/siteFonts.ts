@@ -76,7 +76,7 @@ const titilliumWeb = localFont({
   variable: "--font-titillium-web",
   display: "swap",
 });
-// Coins, a team's power, table headers and every other number.
+// Money (budgets, bids, prices, the bid keypad), coins, a team's power, table headers and every other number.
 const oxanium = localFont({
   src: "./Oxanium-Variable.woff2",
   variable: "--font-oxanium",
@@ -95,13 +95,6 @@ const teko = localFont({
 const spicyRice = localFont({
   src: "./SpicyRice-Regular.woff2",
   variable: "--font-spicy-rice",
-  weight: "400",
-  display: "swap",
-});
-// Money in a draft: budgets, bids, prices paid and the bid keypad.
-const zcool = localFont({
-  src: "./ZcoolQingKeHuangYou-Regular.woff2",
-  variable: "--font-zcool",
   weight: "400",
   display: "swap",
 });
@@ -126,7 +119,6 @@ export const siteFontVariables = [
   oxanium,
   teko,
   spicyRice,
-  zcool,
   bangers,
 ]
   .map((f) => f.variable)

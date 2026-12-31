@@ -57,10 +57,9 @@ body {
   .font-bignum {
     font-variant-numeric: tabular-nums;
   }
-  /* Spicy Rice and ZCOOL come in one weight; a faked bold would smear them, so font-bold leaves them as drawn. */
+  /* Spicy Rice comes in one weight; a faked bold would smear it, so font-bold leaves it as drawn. */
   .font-rating,
-  .font-bigrating,
-  .font-money {
+  .font-bigrating {
     font-synthesis: none;
   }
   .text-balance {
