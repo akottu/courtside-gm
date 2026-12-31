@@ -1,6 +1,6 @@
 """Build the link-preview cards' fonts (src/server/share/fonts): static WOFF copies of the site's fonts, since
 Satori (next/og) reads neither WOFF2 nor variable fonts. The site's styles (tailwind.config.ts): Bungee for the
-headline (title), Russo One for the label over it, Zilla Slab for text, Titillium Web Bold for the button, Jaini (the
+headline (title), Russo One for the label over it, Zilla Slab for text, Titillium Web Bold for the button, Spicy Rice (the
 rating face) for the big score and ZCOOL QingKe HuangYou (the money face) for the address under it (the wordmark is Bungee).
 All SIL Open Font License (src/app/fonts).
 
@@ -25,7 +25,7 @@ def main():
         ("RussoOne-Regular.woff2", "russo-one-400.woff"),
         ("ZillaSlab-400.woff2", "zilla-slab-400.woff"),
         ("TitilliumWeb-700.woff2", "titillium-web-700.woff"),
-        ("Jaini-Regular.woff2", "jaini-400.woff"),
+        ("SpicyRice-Regular.woff2", "spicy-rice-400.woff"),
         ("ZcoolQingKeHuangYou-Regular.woff2", "zcool-400.woff"),
     ]:
         save(TTFont(os.path.join(FONTS, src)), name)

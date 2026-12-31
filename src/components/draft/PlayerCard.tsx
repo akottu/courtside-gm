@@ -172,7 +172,7 @@ export default function PlayerCard({
                   gets 0.12em more above and below (padding) for the digits' tops, taken back with a negative margin
                   so nothing moves. */}
               <span
-                className={`-my-[0.12em] py-[0.12em] font-bigrating text-[78px] leading-[0.66] ${ratingText.className}`}
+                className={`-my-[0.12em] py-[0.12em] font-bigrating text-[68px] leading-[0.66] ${ratingText.className}`}
                 style={ratingText.style}
               >
                 {player.rating}
