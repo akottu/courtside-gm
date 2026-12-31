@@ -165,9 +165,11 @@ export default function PlayerCard({
           {showRating && (
             <div className="flex shrink-0 flex-col items-center">
               {/* As tall as the jersey beside it: Bebas Neue's digits are 0.7em tall, so 72px makes them about 50px, the
-                  jersey's drawn height in its 64px box. */}
+                  jersey's drawn height in its 64px box. The metal is a background clipped to the text, and a background
+                  only paints the box: at leading 0.8 the digits' tops sit on the box's top edge and were cut, so the
+                  box gets 0.1em more above and below (padding), taken back with a negative margin so nothing moves. */}
               <span
-                className={`font-bigrating text-[72px] leading-[0.8] ${ratingText.className}`}
+                className={`-my-[0.1em] py-[0.1em] font-bigrating text-[72px] leading-[0.8] ${ratingText.className}`}
                 style={ratingText.style}
               >
                 {player.rating}
