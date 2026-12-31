@@ -37,7 +37,7 @@ export default function FranchiseBestSlide({
       <LineupHeader
         icon="castle"
         color={FRANCHISE_COLOR}
-        label="The Franchise"
+        label="Monthly Franchise"
         sub={`${monthLabel(team.month)} · ${result ? `#${result.rank} of ${result.teams}` : "this month so far"}`}
         rating={score}
         century

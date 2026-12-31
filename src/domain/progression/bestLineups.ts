@@ -52,11 +52,11 @@ export const isGroupGameRow = (g: Pick<GameRecord, "mode">): boolean => g.mode =
 /** Played against other GMs: head to head, or a group game's series. */
 const vsGms = (g: GameRecord) => isHeadToHead(g) || isGroupGameRow(g);
 
-/** A game on its week's Weekly Mode draft: that week's mode, on that day's pool. */
+/** A game on its day's Daily Mode draft (before Jan 1, 2027, its week's mode), on that day's pool. */
 export function isModeOfTheWeekGame(g: Pick<GameRecord, "mode" | "category" | "played_at">): boolean {
   const at = new Date(g.played_at);
-  const week = currentModeWeek(at);
-  return modeIdOf(g) === week.mode && g.category === modeWeekDay(week, easternDay(at)).pool;
+  const run = modeWeekDay(currentModeWeek(at), easternDay(at));
+  return modeIdOf(g) === run.mode && g.category === run.pool;
 }
 
 const DAY = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "America/New_York" });
@@ -122,7 +122,7 @@ export function bestLineups(games: readonly GameRecord[]): BestLineup[] {
   );
   add(
     "mode-week",
-    "Weekly Mode",
+    "Daily Mode",
     cpu.filter((g) => !g.challenge_week && isModeOfTheWeekGame(g)),
     (g) => `${modeName(modeIdOf(g))} · ${where(g)}`,
   );

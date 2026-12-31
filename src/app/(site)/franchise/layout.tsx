@@ -3,7 +3,7 @@ import { pageMeta } from "@/app/_shared/seo";
 
 export const metadata: Metadata = pageMeta({
   path: "/franchise",
-  title: "The Franchise — Build a 13-Man NBA Team",
+  title: "Monthly Franchise — Build a 13-Man NBA Team",
   description:
     "Build a 13-man NBA team over a month from one live board everyone shares. Prices fall every hour, first to claim gets him, and the top 8 play for the title.",
 });

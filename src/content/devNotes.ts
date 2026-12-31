@@ -31,6 +31,14 @@ export const DEV_NOTES: DevNote[] = [
     ],
     changed: [
       [
+        "The Weekly Mode is now the Daily Mode",
+        "From Jan 1 there's a new mode every day instead of one all week, each with its own CPU level. Everything else stays: play as often as you like, your best game counts, and each day's top five are paid the next morning.",
+      ],
+      [
+        "The Franchise is now the Monthly Franchise",
+        "Same game, same board, a name that says how long a season lasts.",
+      ],
+      [
         "The Weekly Mode pays every day",
         "Mode of the Week is now the Weekly Mode: the same mode all week, but every day has its own board. Play as often as you like, each try draws its own players from the day's pool, your best game counts, and each day's top five are paid the next morning, like the Daily Draft.",
       ],

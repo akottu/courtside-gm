@@ -163,7 +163,7 @@ async function payDayBoard(db: SupabaseClient, day: string, now: Date): Promise<
   if (await paidAlready(db, day)) return [];
   const result = await fetchModeWeekDayStandings(db, day, DAILY_PRIZES.length);
   if (!result.ok) return [`weekly mode ${day}: ${result.error}`];
-  return payPlaces(db, result.rows, DAILY_PRIZES, day, now, "yesterday's Weekly Mode", `weekly mode ${day}`);
+  return payPlaces(db, result.rows, DAILY_PRIZES, day, now, "yesterday's Daily Mode", `weekly mode ${day}`);
 }
 
 /** Pays an older week's board of best days, when the week has closed. */

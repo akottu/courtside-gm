@@ -46,8 +46,8 @@ export default function TermsPage() {
 
       <LegalSection title="AI GMs">
         <p>
-          Some GMs in online games, leaderboards and The Franchise are AI GMs we run, so there&apos;s always a game to
-          play. They play by the same rules as everyone else.
+          Some GMs in online games, leaderboards and the Monthly Franchise are AI GMs we run, so there&apos;s always a
+          game to play. They play by the same rules as everyone else.
         </p>
       </LegalSection>
 

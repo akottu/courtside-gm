@@ -195,7 +195,7 @@ export default function FranchisePage() {
   return (
     <PageMain>
       <PageHeader
-        title="The Franchise"
+        title="Monthly Franchise"
         subtitle={
           data
             ? `${data.monthName} · day ${data.day} of ${data.days} · the top 8 play for the title in ${daysLeft} day${daysLeft === 1 ? "" : "s"}`

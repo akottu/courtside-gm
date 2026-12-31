@@ -193,7 +193,7 @@ export default function ModeSaveIndicator({
       {modeWeek && (
         <p className="text-neutral-400">
           {counted
-            ? "Your Weekly Mode game is in: your best one today is on the board. See where you stand on the home page."
+            ? "Your Daily Mode game is in: your best one today is on the board. See where you stand on the home page."
             : `Practice run: this game isn't on today's board (there are ${MODE_WEEK_TRIES_PER_DAY} tries a day).`}
         </p>
       )}

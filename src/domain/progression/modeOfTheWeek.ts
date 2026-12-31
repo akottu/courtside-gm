@@ -1,6 +1,7 @@
 /**
- * The Weekly Mode (once "Weekly Mode"): one alternative mode against the
- * CPU all week, at one CPU level. Each day it's played on that day's Daily
+ * The Daily Mode (once the Weekly Mode): one alternative mode against the CPU,
+ * a new one each day from MODE_DAILY_FROM (before, one mode all week), at one
+ * CPU level. Each day it's played on that day's Daily
  * Draft pool, with a seeded draft that's the same for everyone that day. A
  * player gets one ranked try a day (replays are practice), and each day has its
  * own board, its top 5 paid the next day like the Daily Draft's. Weeks before
@@ -18,7 +19,7 @@ import { random, withSeed } from "@/domain/rng";
 import { poolPlayersNeeded } from "@/domain/modes/poolNeeds";
 import type { GameMode } from "@/domain/modes/modeRecord";
 import { dailyTheme } from "./dailyThemes";
-import { modeWeekCpu } from "./boardLevels";
+import { boardLevel, modeWeekCpu } from "./boardLevels";
 import { eastern, easternMidnight } from "./weeklyChallenge";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -74,6 +75,15 @@ export interface ModeWeekDay extends ModeWeek {
   seed: string;
 }
 
+/**
+ * The first Eastern day with its own mode and CPU level (Friday Jan 1, 2027): the Daily Mode. Days before it play
+ * their week's mode. Weeks stay as they were (ids, the rotation's joiners), so stored tries keep their week.
+ */
+export const MODE_DAILY_FROM = "2027-01-01";
+
+/** Whether a day ("2027-01-02") has its own mode, not its week's. */
+const hasDailyMode = (day: string): boolean => day >= MODE_DAILY_FROM;
+
 const ID = /^(\d{4})-(\d{2})-(\d{2})$/;
 const pad = (n: number) => String(n).padStart(2, "0");
 const dateOf = (t: Date) => `${t.getUTCFullYear()}-${pad(t.getUTCMonth() + 1)}-${pad(t.getUTCDate())}`;
@@ -114,13 +124,27 @@ export function easternDay(now: Date): string {
 export function modeWeekDay(week: ModeWeek, day: string): ModeWeekDay {
   const noon = new Date(`${day}T17:00:00Z`); // midday Eastern, whatever the season
   const daily = dailyTheme(noon).theme.id;
-  const needed = poolPlayersNeeded(week.mode);
+  const own = hasDailyMode(day) ? dailyModeOf(week, day) : week;
+  const needed = poolPlayersNeeded(own.mode);
   const fits = STABLE_POOLS.filter((p) => poolSize(p) >= needed);
   const pool =
     poolSize(daily) >= needed
       ? daily
       : withSeed(`mode-week-${week.id}:${day}`, () => fits[Math.floor(random("mode-week-pool") * fits.length)]);
-  return { ...week, day, pool, seed: `mode-week-${week.id}-${day}` };
+  return { ...week, mode: own.mode, cpu: own.cpu, day, pool, seed: `mode-week-${week.id}-${day}` };
+}
+
+/**
+ * A Daily Mode day's mode and CPU: the next mode in the rotation (as it stood that day's week) each day, so no
+ * two days in a row repeat, and a CPU level drawn from the board's range for the day.
+ */
+function dailyModeOf(week: ModeWeek, day: string): { mode: GameMode; cpu: CpuTier } {
+  const m = ID.exec(day);
+  if (!m) throw new Error(`not a day: ${day}`);
+  // Days since 1970, so the rotation never resets.
+  const n = Math.round(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])) / DAY_MS);
+  const rotation = modeWeekRotation(week.id);
+  return { mode: rotation[n % rotation.length], cpu: boardLevel("modeWeek", day) };
 }
 
 /** The week under way at `now`. */

@@ -109,7 +109,7 @@ test("/play/online for a visitor is New game with Online picked, asking to sign 
 test("/franchise shows a signed-in player their own front office and roster", async () => {
   const jp = await signedInPage(browser(), `${uniqueTag()} Owner GM`);
   await jp.page.goto(appUrl("/franchise"));
-  await jp.page.getByRole("heading", { level: 1, name: "The Franchise" }).waitFor();
+  await jp.page.getByRole("heading", { level: 1, name: "Monthly Franchise" }).waitFor();
   const office = jp.page.getByRole("region", { name: "Your front office" });
   await office.getByText("Money").waitFor();
   assert.match(await office.innerText(), /Power/i);
@@ -120,7 +120,7 @@ test("/franchise shows a signed-in player their own front office and roster", as
 
 test("/franchise shows a visitor the board but asks them to sign in for a front office", async () => {
   const jp = await visitorOn(browser(), "/franchise");
-  await jp.page.getByRole("heading", { level: 1, name: "The Franchise" }).waitFor();
+  await jp.page.getByRole("heading", { level: 1, name: "Monthly Franchise" }).waitFor();
   await jp.page.getByText(/Sign in to get \$\d+ and start claiming/).waitFor();
   await jp.page.getByRole("heading", { name: "The board" }).waitFor();
   assert.equal(await jp.page.getByRole("heading", { name: "Your roster" }).count(), 0);
