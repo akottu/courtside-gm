@@ -64,11 +64,8 @@ export default function FeatureRotator({
         className="flex items-baseline justify-between gap-2 text-3xs font-bold uppercase tracking-[0.16em] text-neutral-500"
       >
         <span className="truncate">{label}</span>
-        <span
-          className="shrink-0 font-money font-bold normal-case tracking-normal text-brand-400"
-          title={`${coins} coins for each feature`}
-        >
-          +<Coins amount={coins} />
+        <span className="shrink-0 normal-case tracking-normal" title={`${coins} coins for each feature`}>
+          <Coins amount={coins} plus />
         </span>
       </h2>
       {count === 0 ? (

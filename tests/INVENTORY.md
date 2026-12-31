@@ -6,7 +6,7 @@ Every action a player or the server can take, read from the code, and the tests 
 - **Tests** (generated): the test files that import the rule, reach the route and name the op, visit the page, or name the database function or table. Guard tests (`api/guards/`) cover every route's refusal of callers without credentials.
 - **Happy / Sad / Invalid** (written by people): `yes` when a test in the Tests column checks that path, `missing`, or `n/a: <reason>` when the path can't happen. **Notes** (written by people): anything a reader needs, e.g. “only reached through X”.
 
-**1085 actions: 1062 have all three paths, 23 are missing at least one, 0 are unreviewed.**
+**1086 actions: 1063 have all three paths, 23 are missing at least one, 0 are unreviewed.**
 
 ## API /api/account/admin
 
@@ -1224,6 +1224,7 @@ Every action a player or the server can take, read from the code, and the tests 
 | `site/analyticsReport.ts easternDayHour` | [api/admin/analytics.test.ts](api/admin/analytics.test.ts), [unit/site/easternDayHour.test.ts](unit/site/easternDayHour.test.ts) | yes | yes | yes |  |
 | `site/funnelReport.ts buildFunnelReport` | [unit/site/funnelReport.test.ts](unit/site/funnelReport.test.ts) | yes | yes | yes | The night after clocks spring forward, the daily rows still include the day before. |
 | `site/funnelReport.ts dayKey` | [unit/site/funnelDayKey.test.ts](unit/site/funnelDayKey.test.ts) | yes | n/a: date formatting with no refusal case | yes | unit/site/funnelDayKey.test.ts: EST/EDT boundaries, offset times, a non-date gives no day key. No callers outside funnelReport.ts (could stop being exported). |
+| `site/plainText.ts withoutEmoji` | [unit/site/withoutEmoji.test.ts](unit/site/withoutEmoji.test.ts) | yes | yes | yes | theme emoji out of a title; ZWJ, skin tone, flag, keycap; no space before punctuation; sad: plain text and ©®™ unchanged; invalid: only emoji, empty |
 | `site/previewJerseys.ts colorFamily` | [unit/site/previewJerseys.test.ts](unit/site/previewJerseys.test.ts) | yes | yes | n/a: a kit's own hex color |  |
 | `site/previewJerseys.ts previewJerseys` | [unit/site/previewJerseys.test.ts](unit/site/previewJerseys.test.ts) | yes | n/a: the list is fixed and every day draws five (checked over 60 days) | yes |  |
 | `site/shareCards.ts cardFromParams` | [unit/site/shareCardFromParams.test.ts](unit/site/shareCardFromParams.test.ts) | yes | yes | yes |  |

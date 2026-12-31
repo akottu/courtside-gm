@@ -1,10 +1,10 @@
 "use client";
 
+import Coins from "@/components/ui/Coins";
 import { useHoldRecap } from "@/hooks/recapLock";
 import RatingResult from "./RatingResult";
 import type { CpuRatingResult, RunSeries } from "@/domain/cpu/cpuRating";
 import { postAsUser } from "@/data/getAccessToken";
-import Icon from "@/components/ui/Icon";
 import DailyCapNote from "./DailyCapNote";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
@@ -179,8 +179,7 @@ export default function ModeSaveIndicator({
       </div>
       {coinsEarned && coinsEarned.total > 0 && (
         <div className="flex items-center gap-1.5 text-brand-400">
-          <span className="text-sm font-bold">+{coinsEarned.total}</span>
-          <Icon name="toll" className="text-2xs text-brand-400/60" />
+          <Coins amount={coinsEarned.total} plus className="text-sm" />
           {coinsEarned.breakdown.length > 1 && (
             <span className="text-3xs text-neutral-500">
               ({coinsEarned.breakdown.map((b) => `${b.label} +${b.amount}`).join(", ")})

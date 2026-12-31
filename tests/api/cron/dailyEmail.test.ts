@@ -119,7 +119,7 @@ test("active players get today's Daily Draft notification and, with email on, th
     assert.equal(e.headers["List-Unsubscribe-Post"], "List-Unsubscribe=One-Click");
   });
   assert.ok(sorted.some((e) => e.html.includes(`Hey Regular ${tag}`)));
-  const note = { title: `Today's Daily Draft: ${theme.emoji} ${theme.name}`, body: theme.description, link: "/" };
+  const note = { title: `Today's Daily Draft: ${theme.name}`, body: theme.description, link: "/" };
   assert.deepEqual(await dailyDraftNotes(regular), [note]);
   assert.deepEqual(await dailyDraftNotes(newcomer), [note]);
   assert.deepEqual(await dailyDraftNotes(quiet), [note]);

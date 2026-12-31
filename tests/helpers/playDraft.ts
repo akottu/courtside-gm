@@ -372,7 +372,8 @@ export async function playSignedIn(
   // The coins line sits under the "saved" line, in the indicator's own box (ModeSaveIndicator, GameSaveIndicator).
   const indicator = saved.locator("xpath=ancestor::div[2]");
   const coinsText = await indicator
-    .getByText(/^\+\d+$/)
+    // The Coins mark: "+", the coin icon, the amount, and " coins" for screen readers.
+    .getByText(/^\+[\d,]+( coins)?$/)
     .innerText({ timeout: 10_000 })
     .catch((e: Error) => {
       throw new Error(
@@ -391,7 +392,7 @@ export async function playSignedIn(
     player,
     coinsBefore,
     played,
-    coinsShown: Number(coinsText.slice(1)),
+    coinsShown: Number(coinsText.replace(/[^\d]/g, "")),
     games: (data ?? []) as SavedGameRow[],
     coinsAfter: await coinsOf(player.id),
   };

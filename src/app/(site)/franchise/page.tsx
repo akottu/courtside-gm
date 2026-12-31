@@ -13,6 +13,8 @@ import {
   BOARD_SIZE,
   DAILY_MONEY,
   FRANCHISE_PLAYOFF_TEAMS,
+  LATE_MONEY,
+  START_MONEY,
   FRANCHISE_PRIZES,
   LOT_LIFE_HOURS,
   franchiseFacility,
@@ -22,6 +24,7 @@ import {
   type FranchisePlayerView,
   type LotTier,
 } from "@/domain/modes/franchise";
+import { FACILITY_TIERS, GM_ROSTER_SIZE } from "@/domain/modes/fullGm";
 import FranchiseMonthResults from "@/components/franchise/FranchiseMonthResults";
 import FranchiseCoachLot from "@/components/franchise/FranchiseCoachLot";
 import { coachById, type FranchiseCoachView } from "@/domain/modes/franchiseCoach";
@@ -403,23 +406,55 @@ export default function FranchisePage() {
         </>
       )}
 
-      <section className="text-xs leading-relaxed text-neutral-500">
-        <p>
-          How it works: you start with $50, and every other day you open the board adds ${DAILY_MONEY} (join late and
-          you start with $5 more for each day already gone). Claim anyone you can afford, as often as you like. Someone
-          who wouldn&rsquo;t help you can still be bought: he leaves the board, so nobody else gets him, and a new
-          player takes his spot. Your 13 are scored like Full GM: starters, Star and Co-Stars count most, and empty
-          spots play as minimum contracts. Your head coach is the 14th spot: his style lifts part of the roster (the
-          guards, the wings, the bigs, the bench, your Star, or all five starters at half) by +1 to +4, more for a
-          better coach. Hiring a new one replaces him. Money you don&rsquo;t spend builds facilities, as in Full GM: $5
-          left is a Practice Gym (+1 to your score), up to an Elite Campus at $40 (+5), and they play in the playoffs
-          too. With 13 signed, a new player replaces whoever your team misses least. The same player can be on many
-          teams. At the end of the month the top 8 play a bracket of best-of-seven series.
-        </p>
+      <section aria-labelledby="how-h" className={`${card} flex flex-col gap-3 p-[18px]`}>
+        <SectionLabel id="how-h">How it works</SectionLabel>
+        <ol className="grid gap-x-6 gap-y-4 sm:grid-cols-2">
+          {HOW_IT_WORKS.map((rule, i) => (
+            <li key={rule.title} className="flex gap-3">
+              <span className="w-5 shrink-0 pt-0.5 font-num text-xs font-bold text-brand-400">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span className="min-w-0">
+                <span className="block text-sm font-bold text-white">{rule.title}</span>
+                <span className="block text-sm leading-relaxed text-neutral-400">{rule.text}</span>
+              </span>
+            </li>
+          ))}
+        </ol>
       </section>
     </PageMain>
   );
 }
+
+const [GYM, CAMPUS] = [FACILITY_TIERS[1], FACILITY_TIERS[FACILITY_TIERS.length - 1]];
+
+/** The rules under the board, one short rule each (the numbers from src/domain/modes/franchise). */
+const HOW_IT_WORKS: { title: string; text: string }[] = [
+  {
+    title: "Your money",
+    text: `You start with $${START_MONEY}, and each day you come back adds $${DAILY_MONEY}. Join late and you start with $${LATE_MONEY} more for each day already gone.`,
+  },
+  {
+    title: "Claiming players",
+    text: "Claim anyone you can afford, as often as you like. The same player can be on many teams. Buy someone who wouldn’t help you and he leaves the board, so nobody else gets him; a new player takes his spot.",
+  },
+  {
+    title: `Your ${GM_ROSTER_SIZE}`,
+    text: `Scored like Full GM: starters, your Star and Co-Stars count most, and empty spots play as minimum contracts. With ${GM_ROSTER_SIZE} signed, a new player replaces whoever your team misses least.`,
+  },
+  {
+    title: "Your head coach",
+    text: `The ${GM_ROSTER_SIZE + 1}th spot. His style lifts part of the roster (the guards, the wings, the bigs, the bench, your Star, or all five starters at half) by +1 to +4, more for a better coach. Hiring a new one replaces him.`,
+  },
+  {
+    title: "Facilities",
+    text: `Money you don’t spend builds them, as in Full GM: $${GYM.min} left is a ${GYM.name} (+${GYM.bonus}), up to an ${CAMPUS.name} at $${CAMPUS.min} (+${CAMPUS.bonus}). They count in the playoffs too.`,
+  },
+  {
+    title: "The playoffs",
+    text: `At the end of the month the top ${FRANCHISE_PLAYOFF_TEAMS} play a bracket of best-of-seven series.`,
+  },
+];
 
 function Stat({ label, value, sub }: { label: string; value: React.ReactNode; sub?: string }) {
   return (
