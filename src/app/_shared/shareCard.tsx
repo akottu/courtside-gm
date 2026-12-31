@@ -178,13 +178,12 @@ function Card({ text, five, outline }: { text: CardText; five: readonly CardJers
         {text.score && (
           <div
             style={{
-              fontFamily: "Oxanium",
-              fontWeight: 800,
-              fontSize: 96,
+              fontFamily: "Jaini",
+              fontWeight: 400,
+              fontSize: 112,
               lineHeight: 1,
               color: "#fff",
               marginTop: 8,
-              letterSpacing: -2,
             }}
           >
             {text.score}
@@ -220,7 +219,9 @@ function Card({ text, five, outline }: { text: CardText; five: readonly CardJers
         >
           {text.cta}
         </div>
-        <div style={{ fontFamily: "Oxanium", fontWeight: 600, fontSize: 26, color: "#D4D4D4" }}>courtsidegm.com</div>
+        <div style={{ fontFamily: "ZCOOL QingKe HuangYou", fontWeight: 400, fontSize: 30, color: "#D4D4D4" }}>
+          courtsidegm.com
+        </div>
       </div>
     </div>
   );

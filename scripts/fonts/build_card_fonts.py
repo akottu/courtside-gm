@@ -1,13 +1,12 @@
 """Build the link-preview cards' fonts (src/server/share/fonts): static WOFF copies of the site's fonts, since
 Satori (next/og) reads neither WOFF2 nor variable fonts. The site's styles (tailwind.config.ts): Bungee for the
-headline (title), Russo One for the label over it, Zilla Slab for text, Titillium Web Bold for the button, Oxanium 600 for
-numbers and 800 for the score (the wordmark is Bungee).
+headline (title), Russo One for the label over it, Zilla Slab for text, Titillium Web Bold for the button, Jaini (the
+rating face) for the big score and ZCOOL QingKe HuangYou (the money face) for the address under it (the wordmark is Bungee).
 All SIL Open Font License (src/app/fonts).
 
 Usage: python3 scripts/fonts/build_card_fonts.py   (needs fonttools and brotli)"""
 import os
 from fontTools.ttLib import TTFont
-from fontTools.varLib import instancer
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 FONTS = os.path.join(ROOT, "src", "app", "fonts")
@@ -26,13 +25,10 @@ def main():
         ("RussoOne-Regular.woff2", "russo-one-400.woff"),
         ("ZillaSlab-400.woff2", "zilla-slab-400.woff"),
         ("TitilliumWeb-700.woff2", "titillium-web-700.woff"),
+        ("Jaini-Regular.woff2", "jaini-400.woff"),
+        ("ZcoolQingKeHuangYou-Regular.woff2", "zcool-400.woff"),
     ]:
         save(TTFont(os.path.join(FONTS, src)), name)
-    for src, name, weight in [
-        ("Oxanium-Variable.woff2", "oxanium-600.woff", 600),
-        ("Oxanium-Variable.woff2", "oxanium-800.woff", 800),
-    ]:
-        save(instancer.instantiateVariableFont(TTFont(os.path.join(FONTS, src)), {"wght": weight}), name)
 
 
 if __name__ == "__main__":
