@@ -8,6 +8,7 @@ import DailyThemeCard from "@/components/progression/DailyThemeCard";
 import DevNotesLink from "@/components/site/DevNotesLink";
 import GlobalChat from "@/components/social/GlobalChat";
 import MuteButton from "@/components/ui/MuteButton";
+import BrandIcon from "@/components/ui/BrandIcon";
 import StreakAndMissions from "@/components/progression/StreakAndMissions";
 import WeeklyChallenge from "@/components/progression/WeeklyChallenge";
 import PlayCard from "./PlayCard";
@@ -132,19 +133,22 @@ export default function HomePage({
               <Link href="/terms" className="transition hover:text-brand-400">
                 Terms
               </Link>
+            </nav>
+            <span className="flex items-center gap-2">
+              {/* Instagram and YouTube as round buttons beside the sound one. */}
               {SOCIAL_LINKS.map((s) => (
                 <a
                   key={s.label}
                   href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="transition hover:text-brand-400"
+                  title={s.label}
+                  aria-label={s.label}
+                  className="rounded-full border border-neutral-800 px-3 py-2 text-xs text-neutral-400 transition hover:border-neutral-600 hover:text-neutral-300"
                 >
-                  {s.label}
+                  <BrandIcon name={s.icon} />
                 </a>
               ))}
-            </nav>
-            <span className="flex items-center gap-2">
               <MuteButton />
               <DevNotesLink />
             </span>
