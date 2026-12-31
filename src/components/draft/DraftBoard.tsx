@@ -14,6 +14,7 @@ import RosterSlot from "./RosterSlot";
 import { useMyStyle } from "@/hooks/AchievementsContext";
 import NominationPicker, { NominatedBy, NominationWaiting } from "./NominationPicker";
 import RosterTabs from "./RosterTabs";
+import { seatTag, type SeatTagExtras } from "@/domain/draft/seatTag";
 import SeatCourt from "./SeatCourt";
 import StealOfferPanel from "./StealOfferPanel";
 import MulliganOfferPanel from "./MulliganOfferPanel";
@@ -72,6 +73,8 @@ interface DraftBoardProps {
   /** The courts drawn behind each roster (premium cosmetics). Leave out for yours behind both rosters (the
    *  CPU plays on your court); a head-to-head page passes both (sideCourts). */
   courts?: { user?: string | null; opp?: string | null };
+  /** What only the page knows for the seat tags (Rescue Job's signed players, Survivor's retiring star). */
+  tagExtras?: SeatTagExtras;
 }
 
 function chemistryFor(roster: Roster, category: string) {
@@ -107,6 +110,7 @@ export default function DraftBoard({
   onSteal,
   modeId,
   courts,
+  tagExtras,
 }: DraftBoardProps) {
   const rules = rulesOf(draft);
   const myStyle = useMyStyle();
@@ -181,6 +185,7 @@ export default function DraftBoard({
       onPlace={onPlace}
       noPrice={!!draft.snake || !!draft.cut}
       note={draft.oneManShow ? oneManNote(userShown, i) : draft.market ? marketNote(draft, "user", i) : undefined}
+      tag={seatTag(draft, "user", userShown, i, tagExtras)}
       look={i < ROSTER_SIZE ? "card" : "row"}
       extraAdjustments={locker?.user[i]}
     />
@@ -199,6 +204,7 @@ export default function DraftBoard({
       category={draft.category}
       noPrice={!!draft.snake || !!draft.cut}
       note={draft.oneManShow ? oneManNote(cpuShown, i) : draft.market ? marketNote(draft, "cpu", i) : undefined}
+      tag={seatTag(draft, "cpu", cpuShown, i, tagExtras)}
       look={i < ROSTER_SIZE ? "card" : "row"}
       extraAdjustments={locker?.cpu[i]}
     />

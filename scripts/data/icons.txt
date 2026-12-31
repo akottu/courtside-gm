@@ -237,3 +237,9 @@ u_turn_left
 local_florist
 icecream
 rainy
+ink_pen
+sailing
+swap_horiz
+receipt_long
+warning
+redeem
