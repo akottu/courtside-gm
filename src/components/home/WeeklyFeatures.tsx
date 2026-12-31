@@ -26,9 +26,7 @@ const nobody: FeaturedPerson = { name: "GM", avatarUrl: null, title: null };
 /** A pick's category, over its main line. */
 function Category({ children }: { children: string }) {
   return (
-    <span className="block truncate font-small text-3xs font-bold uppercase tracking-wide text-neutral-500">
-      {children}
-    </span>
+    <span className="block truncate font-label text-3xs uppercase tracking-[0.12em] text-neutral-500">{children}</span>
   );
 }
 

@@ -5,5 +5,10 @@
 export const SITE_URL = "https://www.courtsidegm.com";
 export const SITE_NAME = "Courtside GM";
 export const CONTACT_EMAIL = "support@courtsidegm.com";
+/** Where the mode trailers and Reels are posted. */
+export const SOCIAL_LINKS = [
+  { label: "Instagram", href: "https://www.instagram.com/courtsidegmgame/" },
+  { label: "YouTube", href: "https://www.youtube.com/@zoltaba" },
+] as const;
 /** When the privacy policy and terms last changed. */
 export const LEGAL_UPDATED = "November 27, 2026";

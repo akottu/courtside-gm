@@ -1,5 +1,6 @@
 "use client";
 
+import { SOCIAL_LINKS } from "@/content/site";
 import { HomeBuiltAtProvider, HomeSeedProvider } from "./HomeSeed";
 import type { HomeSeed } from "@/data/homeLoaders";
 import Link from "next/link";
@@ -121,7 +122,7 @@ export default function HomePage({
           </div>
 
           <footer className="flex flex-wrap items-center justify-between gap-3 text-[13px] text-neutral-400">
-            <nav aria-label="About" className="flex flex-wrap items-center gap-x-4 gap-y-1 font-semibold">
+            <nav aria-label="About" className="flex flex-wrap items-center gap-x-4 gap-y-1 font-tab font-semibold">
               <Link href="/how-to-play" className="transition hover:text-brand-400">
                 How to play
               </Link>
@@ -131,6 +132,17 @@ export default function HomePage({
               <Link href="/terms" className="transition hover:text-brand-400">
                 Terms
               </Link>
+              {SOCIAL_LINKS.map((s) => (
+                <a
+                  key={s.label}
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition hover:text-brand-400"
+                >
+                  {s.label}
+                </a>
+              ))}
             </nav>
             <span className="flex items-center gap-2">
               <MuteButton />
