@@ -38,6 +38,7 @@ export default function SeatCard({
   showRating = true,
   note,
   tag,
+  fill = false,
 }: {
   /** Who sits here and what he cost (null: open). */
   entry: Pick<RosterEntry, "player" | "paid"> | null;
@@ -55,11 +56,13 @@ export default function SeatCard({
   note?: PlayerNote;
   /** What the mode says about him, in the plate's bottom-left corner (src/domain/draft/seatTag). */
   tag?: SeatTag | null;
+  /** Take its cell's width (a bench grid) rather than the court's fixed card width. */
+  fill?: boolean;
 }) {
   // His full card, blown up (a tap on him).
   const [zoomed, setZoomed] = useState(false);
 
-  const size = "w-16 md:w-24 lg:w-32";
+  const size = fill ? "w-full" : "w-16 md:w-24 lg:w-32";
   if (!entry) {
     const open = "flex aspect-[4/5] flex-col items-center justify-center rounded-xl border-2 border-dashed";
     return placeable ? (
@@ -90,8 +93,9 @@ export default function SeatCard({
   const weight = !!note && note.text.includes("×");
   const role = note?.text.includes("⭐") ? "star" : note?.text.includes("🌟") ? "costar" : null;
   const ring = role === "star" ? "ring-2 ring-brand-400" : role === "costar" ? "ring-1 ring-brand-400/60" : "";
-  // A plate end: the whole end, on the card's own dark, its mark centered.
-  const end = "flex w-full items-center justify-center font-rating text-[10px] leading-none md:text-xs lg:text-base";
+  // A plate end: the whole end in the card's dark, its mark centered.
+  const end =
+    "flex items-center justify-center bg-neutral-900 font-rating text-[10px] leading-none md:text-xs lg:text-base";
   return (
     <div
       className={`relative flex flex-col items-center rounded-xl border border-white/15 bg-neutral-950/80 pt-1.5 backdrop-blur-sm ${showRating ? "" : "pb-2.5 lg:pb-3"} ${ring} ${size}`}
@@ -138,32 +142,29 @@ export default function SeatCard({
         </span>
       )}
       {showRating && (
-        <span className="mt-1 grid w-full grid-cols-[20px_1fr_20px] md:grid-cols-[26px_1fr_26px] lg:grid-cols-[34px_1fr_34px]">
-          {/* Two ends of one fixed width, the mode's tag in the left and the net in the right, on the card's own dark
-              (the metal is the middle's alone, its four corners rounded alike), so the rating always sits in the
-              middle; a wider number gets smaller type, never a wider end. */}
-          <span className="flex">
-            {tag && (
-              <span className={end}>
-                <SeatTagMark tag={tag} />
-              </span>
-            )}
-          </span>
-          <span
-            className="rounded-lg py-0.5 text-center font-rating text-lg leading-none text-neutral-950 [text-shadow:0_1px_0_rgb(255_255_255/0.35)] md:text-2xl lg:py-1 lg:text-3xl"
-            style={{ backgroundImage: tierGradient(getTier(p.rating)) }}
-          >
+        <span
+          className={`mt-1 grid w-full overflow-hidden rounded-b-[11px] ${
+            // A bench card's width follows its cell, so its ends are a share of it.
+            fill
+              ? "grid-cols-[24%_1fr_24%]"
+              : "grid-cols-[20px_1fr_20px] md:grid-cols-[26px_1fr_26px] lg:grid-cols-[34px_1fr_34px]"
+          }`}
+          style={{ backgroundImage: tierGradient(getTier(p.rating)) }}
+        >
+          {/* The metal runs the whole bar; two dark ends of one fixed width bulge into it, their inner corners
+              rounded alike top and bottom: the mode's tag in the left, the net in the right. The rating always sits
+              in the middle; a wider number gets smaller type, never a wider end. */}
+          <span className={`${end} rounded-r-lg`}>{tag && <SeatTagMark tag={tag} />}</span>
+          <span className="py-0.5 text-center font-rating text-lg leading-none text-neutral-950 [text-shadow:0_1px_0_rgb(255_255_255/0.35)] md:text-2xl lg:py-1 lg:text-3xl">
             {p.rating}
           </span>
-          <span className="flex">
+          <span className={`${end} rounded-l-lg`}>
             {adjustments.length > 0 && (
-              <span className={end}>
-                <NetAdjustment
-                  items={adjustments}
-                  face="font-rating"
-                  className={wideNet(adjustments) ? "text-[8px] md:text-[10px] lg:text-sm" : ""}
-                />
-              </span>
+              <NetAdjustment
+                items={adjustments}
+                face="font-rating"
+                className={wideNet(adjustments) ? "text-[8px] md:text-[10px] lg:text-sm" : ""}
+              />
             )}
           </span>
         </span>
