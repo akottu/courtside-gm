@@ -3,18 +3,19 @@
 import { useState } from "react";
 import NetAdjustment from "@/components/ui/NetAdjustment";
 import PlayerSilhouette from "@/components/ui/PlayerSilhouette";
-import TierRating from "@/components/ui/TierRating";
 import type { Adjustment } from "@/domain/draft/adjustments";
 import { jerseyNumber, nameLines, type RosterEntry } from "@/domain/types";
 import NoteChip, { type PlayerNote } from "./NoteChip";
 import { kitSeason } from "@/domain/players/jerseyEras";
 import SeatCardZoom from "./SeatCardZoom";
 import { surname } from "@/domain/players/names";
+import { getTier, tierGradient } from "@/domain/players/tiers";
 
 /**
  * One seat of a lineup as a card standing at its spot on the court (SeatCourt): his position (top left) and price
- * (top right), the jersey, the name, the rating, and the net of his adjustments in a chip on the middle of the
- * bottom edge (tap for which). The Star (⭐) and Co-Stars (🌟) wear a gold ring and their star on the middle of the
+ * (top right), the jersey, the name, and a plate across the bottom in his tier's metal with the rating stamped in
+ * the middle and the net of his adjustments (tap for which) at its right end. The right end keeps its room, and the
+ * left end the same, when he has none, so the rating is always centered. The Star (⭐) and Co-Stars (🌟) wear a gold ring and their star on the middle of the
  * top edge; that's all the card says of a player's weight (×2, ×1.5, ×1...), which his full card spells out, so the
  * card stays short. Any other note (Stock Market's ▲ +3) sits under his name from md up. Small on a phone
  * (the last name only), a little bigger from md up, with a line for his first name and one for the rest, so every
@@ -78,8 +79,6 @@ export default function SeatCard({
   const { first, rest } = nameLines(p.name);
   const corner =
     "absolute -top-1.5 rounded-md bg-black/80 px-1 py-px text-4xs font-bold md:text-3xs lg:-top-2 lg:text-2xs";
-  // The rating, and the net in the chip under it, the same size.
-  const figure = "font-rating text-2xs font-bold leading-none md:text-xs lg:text-sm";
   // A weight note ("⭐ ×2", "🌟 ×1.5", "×1") is the star on the top edge alone; the Star and Co-Stars are the ones
   // with a star in theirs.
   const weight = !!note && note.text.includes("×");
@@ -87,7 +86,7 @@ export default function SeatCard({
   const ring = role === "star" ? "ring-2 ring-brand-400" : role === "costar" ? "ring-1 ring-brand-400/60" : "";
   return (
     <div
-      className={`relative flex flex-col items-center rounded-xl border border-white/15 bg-neutral-950/80 px-1 pb-2.5 pt-1.5 backdrop-blur-sm lg:pb-3 ${ring} ${size}`}
+      className={`relative flex flex-col items-center rounded-xl border border-white/15 bg-neutral-950/80 pt-1.5 backdrop-blur-sm ${showRating ? "" : "pb-2.5 lg:pb-3"} ${ring} ${size}`}
     >
       <span className={`${corner} -left-1.5 font-badge text-white`}>{label}</span>
       {role && (
@@ -103,7 +102,7 @@ export default function SeatCard({
       <button
         onClick={() => setZoomed(true)}
         aria-label={`${p.name}: see his full card`}
-        className="flex w-full cursor-zoom-in flex-col items-center"
+        className="flex w-full cursor-zoom-in flex-col items-center px-1"
       >
         <PlayerSilhouette
           teams={p.teams}
@@ -131,13 +130,22 @@ export default function SeatCard({
         </span>
       )}
       {showRating && (
-        <span className="mt-1 flex w-full justify-center">
-          <TierRating rating={p.rating} shown={p.rating} className={figure} />
-        </span>
-      )}
-      {showRating && adjustments.length > 0 && (
-        <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-black/85 px-1 py-px leading-none lg:-bottom-2.5">
-          <NetAdjustment items={adjustments} className={figure} />
+        <span
+          className="mt-1 grid w-full grid-cols-[1fr_auto_1fr] items-center rounded-b-[11px] px-0.5 py-0.5 lg:py-1"
+          style={{ backgroundImage: tierGradient(getTier(p.rating)) }}
+        >
+          {/* Two equal ends, the net in the right one, so the rating sits in the middle with or without it. */}
+          <span aria-hidden />
+          <span className="font-rating text-lg leading-none text-neutral-950 [text-shadow:0_1px_0_rgb(255_255_255/0.35)] md:text-2xl lg:text-3xl">
+            {p.rating}
+          </span>
+          <span className="flex min-w-0 justify-end">
+            {adjustments.length > 0 && (
+              <span className="rounded-sm bg-black/80 px-px leading-none md:px-0.5">
+                <NetAdjustment items={adjustments} className="text-[8px] leading-none md:text-3xs lg:text-2xs" />
+              </span>
+            )}
+          </span>
         </span>
       )}
       {zoomed && (
