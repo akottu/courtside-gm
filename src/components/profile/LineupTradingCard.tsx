@@ -30,7 +30,9 @@ export default function LineupTradingCard({ seat }: { seat: LineupSeat }) {
         style={{ background: `linear-gradient(160deg, ${body}, ${trim}55 70%, #0a0a0a)` }}
       >
         <div className="flex w-full items-center justify-between px-2">
-          <span className="rounded-md bg-black/50 px-1.5 py-0.5 font-badge text-2xs font-bold text-white">{label}</span>
+          <span className="rounded-md bg-black/50 px-1.5 py-0.5 font-badge text-2xs uppercase tracking-wide text-white">
+            {label}
+          </span>
           <span
             className={`font-rating text-3xl font-black leading-none drop-shadow ${rating.className}`}
             style={rating.style}

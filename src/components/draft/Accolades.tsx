@@ -31,7 +31,7 @@ export default function Accolades({
           {chips.map((a) => (
             <li
               key={a}
-              className={`rounded-full border border-brand-500/30 bg-brand-500/10 font-badge text-brand-300 ${CHIP[size]}`}
+              className={`rounded-full border border-brand-500/30 bg-brand-500/10 font-badge uppercase tracking-wide text-brand-300 ${CHIP[size]}`}
             >
               {a}
             </li>
