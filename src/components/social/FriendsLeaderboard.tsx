@@ -140,7 +140,7 @@ export default function FriendsLeaderboard() {
               <div className="ml-auto flex items-center gap-3 text-xs">
                 <span className="text-emerald-400 font-semibold">{s.wins}W</span>
                 <span className="text-neutral-500">{s.losses}L</span>
-                <span className="font-rating font-bold text-brand-400">{s.avgRating.toFixed(1)}</span>
+                <span className="font-power font-bold text-brand-400">{s.avgRating.toFixed(1)}</span>
               </div>
             </div>
           );

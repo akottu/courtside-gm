@@ -43,15 +43,19 @@ const config: Config = {
         /** Tabs, toggles and small pills. */
         tab: font("titillium-web", "Arial", "sans-serif"),
         /** Money: budgets, bids, prices, coins, and the bid keypad. */
-        money: font("oxanium", "ui-monospace", "monospace"),
+        money: font("zcool", "Arial Narrow", "sans-serif"),
         /** Badges, chips and tags: YOU, NEW, positions, traits. */
         badge: font("barlow-condensed", "Arial Narrow", "sans-serif"),
         /** Hero numbers: a big streak, score or GM rating. */
         bignum: font("oxanium", "ui-monospace", "monospace"),
-        /** A player's rating and a team's power (a list's rating, a court card's, Power 83.4). */
-        rating: font("oxanium", "ui-monospace", "monospace"),
-        /** The big rating on the draft card: heavy and narrow, so its metal shows and it sits beside the jersey. */
-        bigrating: font("bebas-neue", "Arial Narrow", "sans-serif"),
+        /** A player's rating (a list's rating, a court card's, the 92 on a trading card). */
+        rating: font("jaini", "Arial Narrow", "sans-serif"),
+        /** A team's power and a lineup's rating (Power 83.4): the money font, as a team's worth. */
+        power: font("zcool", "Arial Narrow", "sans-serif"),
+        /** The big rating on the draft card: the rating font, sized so its metal shows beside the jersey. */
+        bigrating: font("jaini", "Arial Narrow", "sans-serif"),
+        /** The player's name on the draft card you bid on (everywhere else it's font-player). */
+        bigname: font("teko", "Arial Narrow", "sans-serif"),
         /** Every other number: ranks, scores, stats, timers, counts, a GM's rating. */
         num: font("oxanium", "ui-monospace", "monospace"),
         /** A recap's headline. */

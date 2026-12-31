@@ -23,7 +23,7 @@ function ScoreLine({ score }: { score: number | null | undefined }) {
   if (score === undefined) return null;
   return (
     <p className="whitespace-nowrap text-xs text-neutral-400">
-      Power <span className="font-rating font-bold text-white">{score === null ? "–" : score.toFixed(1)}</span>
+      Power <span className="font-power font-bold text-white">{score === null ? "–" : score.toFixed(1)}</span>
     </p>
   );
 }

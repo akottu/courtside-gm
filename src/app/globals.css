@@ -51,9 +51,17 @@ body {
   /* Numbers line up in columns and don't jump as they count. */
   .font-money,
   .font-rating,
+  .font-power,
   .font-num,
   .font-bignum {
     font-variant-numeric: tabular-nums;
+  }
+  /* Jaini and ZCOOL come in one weight; a faked bold would smear them, so font-bold leaves them as drawn. */
+  .font-rating,
+  .font-bigrating,
+  .font-power,
+  .font-money {
+    font-synthesis: none;
   }
   .text-balance {
     text-wrap: balance;

@@ -33,7 +33,7 @@ export default function ChallengeHeading({
         <p className="flex min-w-0 items-center gap-2.5 font-cardtitle text-[22px] text-white">{title}</p>
         <span className="inline-flex shrink-0 items-center gap-1 text-xs text-neutral-400">
           <Icon name={clock.final ? "flag" : "schedule"} />{" "}
-          <span className="font-rating">{clock.final ? "Final" : clock.text}</span>
+          <span className="font-num">{clock.final ? "Final" : clock.text}</span>
         </span>
       </div>
     </div>

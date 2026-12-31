@@ -156,20 +156,23 @@ export default function PlayerCard({
 
           {/* Name + position/era + accolades */}
           <div className="min-w-0 flex-1">
-            <h3 className="font-player truncate text-base font-bold leading-tight text-white">{player.name}</h3>
+            <h3 className="truncate font-bigname text-xl font-semibold uppercase leading-none tracking-wide text-white">
+              {player.name}
+            </h3>
             <p className="text-xs leading-snug text-neutral-400">{playerLine(player)}</p>
-            <Accolades player={player} size="sm" className="mt-1" />
+            <Accolades player={player} size="sm" fixed className="mt-1" />
           </div>
 
           {/* Rating */}
           {showRating && (
             <div className="flex shrink-0 flex-col items-center">
-              {/* As tall as the jersey beside it: Bebas Neue's digits are 0.7em tall, so 72px makes them about 50px, the
-                  jersey's drawn height in its 64px box. The metal is a background clipped to the text, and a background
-                  only paints the box: at leading 0.8 the digits' tops sit on the box's top edge and were cut, so the
-                  box gets 0.1em more above and below (padding), taken back with a negative margin so nothing moves. */}
+              {/* As tall as the jersey beside it: Teko's digits are 0.64em tall, so 78px makes them about 50px, the
+                  jersey's drawn height in its 64px box, and leading 0.66 makes the box about as tall as the digits.
+                  The metal is a background clipped to the text, and a background only paints the box, so the box
+                  gets 0.12em more above and below (padding) for the digits' tops, taken back with a negative margin
+                  so nothing moves. */}
               <span
-                className={`-my-[0.1em] py-[0.1em] font-bigrating text-[72px] leading-[0.8] ${ratingText.className}`}
+                className={`-my-[0.12em] py-[0.12em] font-bigrating text-[78px] leading-[0.66] ${ratingText.className}`}
                 style={ratingText.style}
               >
                 {player.rating}

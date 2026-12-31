@@ -83,7 +83,7 @@ export default function PerfectTeamBoard({
         </p>
         <p className="text-sm text-neutral-300">
           Power{" "}
-          <span className="text-lg font-black font-rating text-white">{score === null ? "—" : score.toFixed(1)}</span>
+          <span className="text-lg font-black font-power text-white">{score === null ? "—" : score.toFixed(1)}</span>
         </p>
       </div>
 
