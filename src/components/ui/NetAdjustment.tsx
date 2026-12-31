@@ -13,11 +13,11 @@ import { popoverPlace } from "@/components/ui/popoverPlace";
  */
 export default function NetAdjustment({
   items,
-  face = "font-num font-bold underline decoration-dotted decoration-1 underline-offset-2",
+  face = "font-rating underline decoration-dotted decoration-1 underline-offset-2",
   className = "",
 }: {
   items: Adjustment[];
-  /** Its typeface and marking: the number face with a dotted underline (it opens a list), or the rating's face, plain, on a card. */
+  /** Its typeface and marking: the rating's face with a dotted underline (it opens a list), or plain, on a court card. */
   face?: string;
   className?: string;
 }) {

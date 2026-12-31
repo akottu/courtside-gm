@@ -114,8 +114,9 @@ export default function FranchiseRoster({
         <FranchiseCoachRow coach={coach} empty={coachEmpty} columns={adjustments} chemistry={adjustments} />
       </li>
     ) : null;
-  // On a court: the five starters standing at their spots as cards (SeatCard), the coach and the other eight on
-  // its bench (under it on a phone, beside it on a wide screen, so the court stays a sensible size).
+  // On a court: the five starters standing at their spots as cards (SeatCard), and on its bench (under it on a
+  // phone, beside it on a wide screen, so the court stays a sensible size) the coach's row over the other eight as
+  // cards too, two rows of four; a tap on a card opens his full card (his weight, his honours).
   if (court && !startersOnly) {
     return (
       <div className="grid min-w-0 grid-cols-1 gap-x-3 md:grid-cols-2 md:items-start">
@@ -142,9 +143,31 @@ export default function FranchiseRoster({
           ))}
         />
         <Bench court={court} className="flex flex-col gap-1.5 md:-mt-3">
-          <ul className="flex min-w-0 flex-col gap-1.5">
-            {coachRow}
-            {seated.slice(STARTERS).map((_, i) => spot(STARTERS + i))}
+          {coachRow && <ul className="flex min-w-0 flex-col">{coachRow}</ul>}
+          <ul className="grid min-w-0 grid-cols-4 gap-x-3 gap-y-5 px-1.5 pb-2 pt-3" aria-label="Bench">
+            {seated.slice(STARTERS).map((e, k) => {
+              const i = STARTERS + k;
+              return (
+                <li key={e ? e.player.id : `open-${i}`} className="min-w-0">
+                  <SeatCard
+                    fill
+                    entry={e ? { player: e.player, paid: cost.get(e.player.id) ?? 0 } : null}
+                    label={GM_POSITIONS[i]}
+                    index={i}
+                    adjustments={
+                      e
+                        ? playerAdjustments({
+                            penalty: gmPenalty(e.player.positions, i),
+                            chemistry: chem[i],
+                            extra: lifted.has(i) && coach ? [{ label: COACH, amount: coach.boost }] : [],
+                          })
+                        : []
+                    }
+                    note={impactNote(i)}
+                  />
+                </li>
+              );
+            })}
           </ul>
         </Bench>
       </div>
