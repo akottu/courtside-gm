@@ -16,11 +16,11 @@ import SeatTagMark from "./SeatTagMark";
 
 /**
  * One seat of a lineup as a card standing at its spot on the court (SeatCourt): his position (top left) and price
- * (top right), the jersey, the name, and a plate across the bottom in his tier's metal with the rating stamped in
- * the middle and the net of his adjustments (tap for which) at its right end. The right end keeps its room, and the
- * left end the same, when he has none, so the rating is always centered. The Star (⭐) and Co-Stars (🌟) wear a gold ring and their star on the middle of the
+ * (top right), the jersey, the name, and a bar across the bottom: the rating stamped on his tier's metal in the
+ * middle, the mode's tag (src/domain/draft/seatTag) in the left end and the net of his adjustments (tap for which)
+ * in the right, both ends one fixed width on the card's own dark, so the rating is always centered. The Star (⭐) and Co-Stars (🌟) wear a gold ring and their star on the middle of the
  * top edge; that's all the card says of a player's weight (×2, ×1.5, ×1...), which his full card spells out, so the
- * card stays short. Any other note (Stock Market's ▲ +3) sits under his name from md up. Small on a phone
+ * card stays short. Any other note sits under his name from md up (Stock Market's move is the left end's instead). Small on a phone
  * (the last name only), a little bigger from md up, with a line for his first name and one for the rest, so every
  * card is the same size whatever his name; bigger again from lg up, where the court is wide and a small card gets
  * lost on it. Tap him for his full card (SeatCardZoom), tap that to shrink it back. An open seat is a dashed
@@ -90,9 +90,8 @@ export default function SeatCard({
   const weight = !!note && note.text.includes("×");
   const role = note?.text.includes("⭐") ? "star" : note?.text.includes("🌟") ? "costar" : null;
   const ring = role === "star" ? "ring-2 ring-brand-400" : role === "costar" ? "ring-1 ring-brand-400/60" : "";
-  // A plate end's dark box: the whole end, its mark centered.
-  const end =
-    "flex w-full items-center justify-center bg-black/80 font-rating text-[10px] leading-none md:text-xs lg:text-base";
+  // A plate end: the whole end, on the card's own dark, its mark centered.
+  const end = "flex w-full items-center justify-center font-rating text-[10px] leading-none md:text-xs lg:text-base";
   return (
     <div
       className={`relative flex flex-col items-center rounded-xl border border-white/15 bg-neutral-950/80 pt-1.5 backdrop-blur-sm ${showRating ? "" : "pb-2.5 lg:pb-3"} ${ring} ${size}`}
@@ -139,27 +138,26 @@ export default function SeatCard({
         </span>
       )}
       {showRating && (
-        <span
-          className="mt-1 grid w-full grid-cols-[20px_1fr_20px] rounded-b-[11px] md:grid-cols-[26px_1fr_26px] lg:grid-cols-[34px_1fr_34px]"
-          style={{ backgroundImage: tierGradient(getTier(p.rating)) }}
-        >
-          {/* Two ends of one fixed width, the mode's tag in the left and the net in the right, so the rating always
-              sits in the middle; a wider number gets smaller type, never a wider end. */}
+        <span className="mt-1 grid w-full grid-cols-[20px_1fr_20px] md:grid-cols-[26px_1fr_26px] lg:grid-cols-[34px_1fr_34px]">
+          {/* Two ends of one fixed width, the mode's tag in the left and the net in the right, on the card's own dark
+              (the metal is the middle's alone), so the rating always sits in the middle; a wider number gets smaller
+              type, never a wider end. */}
           <span className="flex">
             {tag && (
-              // A dark box filling the plate's bottom-left corner, its corner rounded with the card's.
-              <span className={`${end} rounded-bl-[11px] rounded-tr-md`}>
+              <span className={end}>
                 <SeatTagMark tag={tag} />
               </span>
             )}
           </span>
-          <span className="py-0.5 text-center font-rating text-lg leading-none text-neutral-950 [text-shadow:0_1px_0_rgb(255_255_255/0.35)] md:text-2xl lg:py-1 lg:text-3xl">
+          <span
+            className="py-0.5 text-center font-rating text-lg leading-none text-neutral-950 [text-shadow:0_1px_0_rgb(255_255_255/0.35)] md:text-2xl lg:py-1 lg:text-3xl"
+            style={{ backgroundImage: tierGradient(getTier(p.rating)) }}
+          >
             {p.rating}
           </span>
           <span className="flex">
             {adjustments.length > 0 && (
-              // A dark box filling the plate's bottom-right corner, its corner rounded with the card's.
-              <span className={`${end} rounded-br-[11px] rounded-tl-md`}>
+              <span className={end}>
                 <NetAdjustment
                   items={adjustments}
                   face="font-rating"
