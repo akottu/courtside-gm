@@ -713,15 +713,13 @@ export async function markCentury(
     .eq("source", "franchise_century");
   let coins = 0;
   if (!counted && !before) {
-    const { error: ledger } = await db
-      .from("coin_awards")
-      .insert({
-        user_id: userId,
-        source: "franchise_century",
-        ref: month,
-        amount: COINS.FRANCHISE_CENTURY,
-        day: month,
-      });
+    const { error: ledger } = await db.from("coin_awards").insert({
+      user_id: userId,
+      source: "franchise_century",
+      ref: month,
+      amount: COINS.FRANCHISE_CENTURY,
+      day: month,
+    });
     if (!ledger) {
       await db.rpc("award_coins_server", { uid: userId, amount: COINS.FRANCHISE_CENTURY });
       coins = COINS.FRANCHISE_CENTURY;
