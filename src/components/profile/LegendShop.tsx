@@ -87,7 +87,9 @@ export default function LegendShop({
               <h3 className="mb-1.5 text-3xs font-bold uppercase tracking-widest text-neutral-400">
                 {label}{" "}
                 <span className="font-normal normal-case tracking-normal text-neutral-600">· rated {ratings} ·</span>{" "}
-                <Icon name="toll" /> {COINS.JERSEY_COSTS[group].toLocaleString()}
+                <span className="font-coins">
+                  <Icon name="toll" /> {COINS.JERSEY_COSTS[group].toLocaleString()}
+                </span>
               </h3>
               <div className="grid grid-cols-4 gap-2 sm:grid-cols-8">
                 {jerseys.map(({ key, player: p }) => {

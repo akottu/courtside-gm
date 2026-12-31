@@ -42,7 +42,7 @@ const config: Config = {
         button: font("titillium-web", "Arial", "sans-serif"),
         /** Tabs, toggles and small pills. */
         tab: font("titillium-web", "Arial", "sans-serif"),
-        /** Money: budgets, bids, prices, coins, and the bid keypad. */
+        /** Money in a draft: budgets, bids, prices paid, and the bid keypad (coins are font-coins). */
         money: font("zcool", "Arial Narrow", "sans-serif"),
         /** Badges, chips and tags: YOU, NEW, positions, traits. */
         badge: font("barlow-condensed", "Arial Narrow", "sans-serif"),
@@ -50,8 +50,10 @@ const config: Config = {
         bignum: font("oxanium", "ui-monospace", "monospace"),
         /** A player's rating (a list's rating, a court card's, the 92 on a trading card). */
         rating: font("jaini", "Arial Narrow", "sans-serif"),
-        /** A team's power and a lineup's rating (Power 83.4): the money font, as a team's worth. */
-        power: font("zcool", "Arial Narrow", "sans-serif"),
+        /** A team's power and a lineup's rating (Power 83.4). */
+        power: font("oxanium", "ui-monospace", "monospace"),
+        /** Coins: a balance, a price in the Shop, a reward (+100). */
+        coins: font("oxanium", "ui-monospace", "monospace"),
         /** The big rating on the draft card: the rating font, sized so its metal shows beside the jersey. */
         bigrating: font("jaini", "Arial Narrow", "sans-serif"),
         /** The player's name on the draft card you bid on (everywhere else it's font-player). */
