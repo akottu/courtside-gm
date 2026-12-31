@@ -131,18 +131,23 @@ export default function SeatCard({
       )}
       {showRating && (
         <span
-          className="mt-1 grid w-full grid-cols-[1fr_auto_1fr] items-center rounded-b-[11px] px-0.5 py-0.5 lg:py-1"
+          className="mt-1 grid w-full grid-cols-[1fr_auto_1fr] rounded-b-[11px]"
           style={{ backgroundImage: tierGradient(getTier(p.rating)) }}
         >
           {/* Two equal ends, the net in the right one, so the rating sits in the middle with or without it. */}
           <span aria-hidden />
-          <span className="font-rating text-lg leading-none text-neutral-950 [text-shadow:0_1px_0_rgb(255_255_255/0.35)] md:text-2xl lg:text-3xl">
+          <span className="py-0.5 font-rating text-lg leading-none text-neutral-950 [text-shadow:0_1px_0_rgb(255_255_255/0.35)] md:text-2xl lg:py-1 lg:text-3xl">
             {p.rating}
           </span>
           <span className="flex min-w-0 justify-end">
             {adjustments.length > 0 && (
-              <span className="rounded-sm bg-black/80 px-px leading-none md:px-0.5">
-                <NetAdjustment items={adjustments} className="text-[8px] leading-none md:text-3xs lg:text-2xs" />
+              // A dark box filling the plate's bottom-right corner, its corner rounded with the card's.
+              <span className="flex items-center rounded-tl-md rounded-br-[11px] bg-black/80 px-0.5 md:px-1">
+                <NetAdjustment
+                  items={adjustments}
+                  face="font-rating"
+                  className="text-[10px] leading-none md:text-xs lg:text-base"
+                />
               </span>
             )}
           </span>

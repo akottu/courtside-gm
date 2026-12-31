@@ -11,7 +11,16 @@ import { popoverPlace } from "@/components/ui/popoverPlace";
  * the page (not inside the row), so a court's edge never cuts it off, and it's kept inside the screen: it hangs
  * below the number, ending at its right edge, and slides right (or flips above) when there's no room.
  */
-export default function NetAdjustment({ items, className = "" }: { items: Adjustment[]; className?: string }) {
+export default function NetAdjustment({
+  items,
+  face = "font-num font-bold underline decoration-dotted decoration-1 underline-offset-2",
+  className = "",
+}: {
+  items: Adjustment[];
+  /** Its typeface and marking: the number face with a dotted underline (it opens a list), or the rating's face, plain, on a card. */
+  face?: string;
+  className?: string;
+}) {
   const [open, setOpen] = useState(false);
   const [at, setAt] = useState<{ left: number; right: number; top: number; bottom: number } | null>(null);
   const button = useRef<HTMLButtonElement>(null);
@@ -74,7 +83,7 @@ export default function NetAdjustment({ items, className = "" }: { items: Adjust
         // Hover opens it with a mouse; a tap (which a phone also reports as hovering) only toggles it.
         onPointerEnter={(e) => e.pointerType === "mouse" && setOpen(true)}
         onPointerLeave={(e) => e.pointerType === "mouse" && setOpen(false)}
-        className={`text-right font-bold font-num underline decoration-dotted decoration-1 underline-offset-2 ${tone} ${className}`}
+        className={`text-right ${face} ${tone} ${className}`}
       >
         {signed(net)}
       </button>
