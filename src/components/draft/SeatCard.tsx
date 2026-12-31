@@ -20,7 +20,7 @@ import SeatTagMark from "./SeatTagMark";
  * middle, the mode's tag (src/domain/draft/seatTag) in the left end and the net of his adjustments (tap for which)
  * in the right, both ends one fixed width on the card's own dark, so the rating is always centered. A mode that weights
  * seats (Full GM, The Franchise, One-Man Show) has his weight in the left end when there's no tag for it (×2.0 for the
- * Star, ×1.5 for a Co-Star, ×.8 for a 6th man; nothing for ×1); the Star and Co-Stars also wear a gold ring. Any other note sits under his name from md up (Stock Market's move is the left end's instead). Small on a phone
+ * Star, ×1.5 for a Co-Star, ×0.8 for a 6th man; nothing for ×1); the Star and Co-Stars also wear a gold ring. Any other note sits under his name from md up (Stock Market's move is the left end's instead). Small on a phone
  * (the last name only), a little bigger from md up, with a line for his first name and one for the rest, so every
  * card is the same size whatever his name; bigger again from lg up, where the court is wide and a small card gets
  * lost on it. Tap him for his full card (SeatCardZoom), tap that to shrink it back. An open seat is a dashed
@@ -205,9 +205,10 @@ function nameSize(line: string): string {
   return "text-[8px] lg:text-2xs";
 }
 
-/** A weight as the bar's left end shows it: one decimal from ×1 up ("×2.0", "×1.5"), under it without the 0 (×.8). */
+/** A weight as the bar's left end shows it: at least one decimal ("×2.0", "×1.5", "×0.8", "×0.25"). */
 export function weightLabel(multiplier: number): string {
-  return multiplier >= 1 ? `×${multiplier.toFixed(1)}` : `×${String(+multiplier.toFixed(2)).replace(/^0/, "")}`;
+  const n = +multiplier.toFixed(2);
+  return `×${Number.isInteger(n * 10) ? n.toFixed(1) : n}`;
 }
 
 /** A net of two digits or more (−10), which gets smaller type to fit the plate's end. */
