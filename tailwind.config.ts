@@ -27,7 +27,7 @@ const config: Config = {
         /** A GM's nickname, the title they earned ("SWEEP SURGEON"). */
         nickname: font("metal-mania", "Georgia", "serif"),
         /** Column headers in tables and box scores. */
-        tablehead: font("share-tech", "Arial Narrow", "sans-serif"),
+        tablehead: font("oxanium", "ui-monospace", "monospace"),
         /** Small print: meta lines, hints, footnotes, timestamps. */
         small: font("barlow-condensed", "Arial Narrow", "sans-serif"),
         /** A player's name. Capitals only. */
@@ -45,7 +45,7 @@ const config: Config = {
         /** Money: budgets, bids, prices, coins, and the bid keypad. */
         money: font("oxanium", "ui-monospace", "monospace"),
         /** Badges, chips and tags: YOU, NEW, positions, traits. */
-        badge: font("share-tech", "Arial Narrow", "sans-serif"),
+        badge: font("barlow-condensed", "Arial Narrow", "sans-serif"),
         /** Hero numbers: a big streak, score or GM rating. */
         bignum: font("oxanium", "ui-monospace", "monospace"),
         /** A player's rating and a team's power (a list's rating, a court card's, Power 83.4). */
@@ -53,7 +53,7 @@ const config: Config = {
         /** The big rating on the draft card: heavy and narrow, so its metal shows and it sits beside the jersey. */
         bigrating: font("bebas-neue", "Arial Narrow", "sans-serif"),
         /** Every other number: ranks, scores, stats, timers, counts, a GM's rating. */
-        num: font("share-tech", "Arial Narrow", "sans-serif"),
+        num: font("oxanium", "ui-monospace", "monospace"),
         /** A recap's headline. */
         recaphead: font("bangers", "Impact", "sans-serif"),
         /** A recap's story. */
