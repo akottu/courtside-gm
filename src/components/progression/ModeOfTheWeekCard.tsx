@@ -53,10 +53,8 @@ export default function ModeOfTheWeekCard({ expanded, onToggle }: { expanded: bo
 
   return (
     <ChallengeCard tone="mode" labelledBy="mode-week-h" expanded={expanded}>
-      <EventInfo title="the Weekly Mode" color="#f9a8d4">
-        <li>
-          One mode all week, Thursday to Wednesday, against a {DIFFICULTY_LABELS[today.cpu]} CPU, the same for everyone.
-        </li>
+      <EventInfo title="the Daily Mode" color="#f9a8d4">
+        <li>A new mode every day, against a {DIFFICULTY_LABELS[today.cpu]} CPU today, the same for everyone.</li>
         <li>Each day uses that day&rsquo;s Daily Draft pool, and every try draws its own players.</li>
         <li>
           Play as many times as you like (up to {MODE_WEEK_TRIES_PER_DAY} a day). Your best game each day is the one on
@@ -70,7 +68,7 @@ export default function ModeOfTheWeekCard({ expanded, onToggle }: { expanded: bo
         tone="mode"
         id="mode-week-h"
         icon={EVENT_ICONS.modeWeek}
-        label="Weekly mode"
+        label="Daily mode"
         note={past ? "yesterday" : null}
         title={
           <>
