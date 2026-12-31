@@ -34,6 +34,10 @@ export const DEV_NOTES: DevNote[] = [
         "A new look",
         "Every kind of text has its own font now, from player names to prices, ratings and badges. The wordmark and the site icon are new, and each Franchise month has its own icon.",
       ],
+      [
+        "Triple Digits pays once",
+        "Getting your Franchise team to 100 power now pays 10,000 coins the first time you ever do it. Later months still light up your power and tell the league, without coins.",
+      ],
     ],
     fixed: [],
   },
