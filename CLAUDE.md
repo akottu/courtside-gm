@@ -71,6 +71,10 @@ Imports across folders use `@/…` (`@/` is `src/`); `../` imports are not allow
 - **No `window.location.href` for internal navigation;** use `<Link>` / `router.push`.
 - **"Today" is Eastern time;** use `currentDay()` in `src/domain/progression/missions.ts` rather than a new date helper.
 - Constants for game numbers (`src/domain/types.ts`, `src/domain/progression/coins.ts`); no magic numbers in UI copy.
+- **One source of truth:** every number, label, rule, route and look is defined once and imported (architecture-standards §7).
+- **Looks come from the UI kit** (`src/components/kit/`): each role on screen is one part, the only place its font, size and shape are set; screens pass it placement only (react-standards §12).
+- **Composition, not inheritance:** a family of variants is an interface in `domain/` with a registry; no `if (mode === "…")` outside that mode's files (architecture-standards §8).
+- **Docs move with the code:** a folder's CLAUDE.md names every file in it, and `tests/config/folderDocs.test.ts` fails when one drifts (architecture-standards §9).
 
 ## Free-plan limits (read before adding anything that runs on its own)
 

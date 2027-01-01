@@ -40,7 +40,7 @@ Neither is needed to run the game or `npm test`.
 | `npm run test:e2e` | Browser smoke test against a running app (`BASE_URL`) |
 | `npm run test:journeys` | Browser journeys: starts the app on the local Supabase stack (`supabase start` first) |
 
-CI runs lint, the Prettier check, typecheck, tests and the build on every pull request.
+CI runs lint, the Prettier check, typecheck, tests, the build, the API tests and the browser journeys on every pull request.
 
 ## Configuration
 
@@ -75,24 +75,35 @@ The app is layered: pages → UI components → hooks → data access, with API 
 | Folder | Contents |
 |---|---|
 | `src/app/` | Pages (App Router), and `src/app/api/` server routes and cron jobs |
-| `src/components/` | UI components, grouped by feature |
+| `src/components/` | UI components, grouped by feature; `kit/` is the UI kit, the one place each look is set |
 | `src/hooks/` | React state and contexts |
 | `src/data/` | Browser calls to Supabase, our API and browser storage |
 | `src/server/` | Server-only code: admin database, rewards, email, AI, game engines' writes |
 | `src/domain/` | Pure game rules, shared by browser, server and tests |
 | `src/content/` | Player data, pool definitions, dev notes (pools compile into `src/domain/players/poolData.generated.ts` via `scripts/data/build-pool-data.ts`) |
 | `db/` | Database: `schema/` (run in order), `changes/` (scripts for production), `seed/`, `tools/`, [DESIGN.md](db/DESIGN.md) |
-| `tests/` | Unit tests; `tests/e2e/` browser checks |
-| `scripts/` | `data/` generators, `cpu/` CPU tuning tools, `ops/` one-off maintenance |
+| `tests/` | `unit/`, `config/`, `db/` (PGlite), `api/` (local Supabase) and `e2e/` (browser); [INVENTORY.md](tests/INVENTORY.md) lists every action and how it's tested |
+| `scripts/` | `data/` generators, `cpu/` CPU tuning tools, `bots/` the bot passes (run by GitHub Actions), `ops/` one-off maintenance, `test/` test tooling |
 | `docs/` | Standards and design notes |
 
-Each folder under `src/` has a CLAUDE.md with its rules.
+Each folder under `src/` has a CLAUDE.md saying what it's responsible for, what it may import, and what each file holds; a test keeps them in step with the code.
+
+## The rules in one screen
+
+- **Layers:** pages → components → hooks → data; API routes → server; everything may use the pure game rules in `domain/`. ESLint refuses an import that goes the wrong way.
+- **The server decides** coins, prices, unlocks, ratings and who is calling. The browser is never trusted.
+- **One source of truth:** every number, label, rule and look is defined once and imported.
+- **One home for every look:** each role on screen (a label, a button, a card, a board row) is one part in the UI kit, and screens pass it only placement.
+- **Composition, not inheritance:** variants (modes now, other sports later) implement an interface in `domain/` and register in one place; screens don't branch on which one they have.
+- **Every action is tested** on its happy, sad and invalid-input paths, and every test is shown to fail when its behaviour breaks.
+- **The numbers only get better:** coverage, duplication, lint exceptions and the other measures in [architecture-standards §10](docs/standards/architecture-standards.md) have floors that ratchet.
 
 Before contributing, read:
 
 - [docs/standards/architecture-standards.md](docs/standards/architecture-standards.md)
 - [docs/standards/coding-standards.md](docs/standards/coding-standards.md)
 - [docs/standards/react-standards.md](docs/standards/react-standards.md)
+- [docs/standards/testing-standards.md](docs/standards/testing-standards.md)
 - [CLAUDE.md](CLAUDE.md), the short version, also used by Claude Code
 
 ## Deployment

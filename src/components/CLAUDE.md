@@ -23,6 +23,7 @@ What players see. Data comes in through props or hooks; actions go out through c
 ## Rules
 
 - See [docs/standards/react-standards.md](../../docs/standards/react-standards.md).
+- **Looks come from `kit/`.** A label, button, card or board row is a kit part; a feature composes kit parts and passes them placement only (react-standards §12).
 - **One component per file,** named after it; keep components under ~250 lines.
 - **No game numbers in copy:** read them from `domain/` constants.
 - **Navigation** with `<Link>` / `router.push`, not `window.location.href`.

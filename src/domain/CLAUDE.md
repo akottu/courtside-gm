@@ -12,6 +12,7 @@ Pure TypeScript: the draft, CPU bidding, the simulation, chemistry, modes, ratin
 - **Seeding:** on the server and in tests, only inside `withSeed(seed, () => …)`. It's synchronous on purpose (an async callback is a type error and throws): a seed held across an `await` leaks into other requests. Do the awaits outside. The browser seeds the page's one game with `seedBrowserGame(seed)`, which does nothing on the server.
 - **No hidden time.** Take `now` as an argument.
 - **Test it.** New rules get a test in `tests/`.
+- **A family of variants is an interface with a registry** (`modes/catalog.ts` is the model): each variant implements it, callers use the interface, and no code outside a mode's files branches on which mode it is (architecture-standards §8).
 - **Constants live with their rule** (`draft/draftRules.ts`, `progression/coins.ts`) and the UI reads them; never retype a number in UI copy.
 
 ## Folders
@@ -27,7 +28,7 @@ Pure TypeScript: the draft, CPU bidding, the simulation, chemistry, modes, ratin
 | `progression/` | Achievements, missions, coins, cosmetics, pool unlocks, daily themes, weekly challenge, daily poll |
 | `recap/` | Series narratives and recap templates |
 | `account/`, `site/` | GM names; the funnel report |
-| `types.ts`, `gameRecord.ts`, `rng.ts`, `ids.ts` | Shared types, the saved-game shape, seeded randomness, the row-id (UUID) check |
+| `types.ts`, `gameRecord.ts`, `rng.ts`, `ids.ts`, `ordinal.ts` | Shared types, the saved-game shape, seeded randomness, the row-id (UUID) check, places as 1st/2nd/3rd |
 
 ## Example (illustrative)
 

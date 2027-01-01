@@ -117,7 +117,7 @@ Known remaining gap: CPU and mode game results are still computed in the browser
 | A route / page | `src/app/<route>/page.tsx` |
 | An API endpoint or cron job | `src/app/api/<name>/route.ts` |
 | A visual component | `src/components/<feature>/` |
-| A shared button, card, layout piece | `src/components/ui/` |
+| A shared label, button, card, board row (anything with a look) | `src/components/kit/` (react-standards §12) |
 | A React hook or context | `src/hooks/` |
 | A game rule (pure function) | `src/domain/<feature>/` |
 | A browser call to Supabase, `/api/*` or browser storage | `src/data/` |
@@ -142,7 +142,7 @@ Decision guide for a new function:
 ```
 src/
   app/          pages, layouts, API routes (app/api/), metadata helpers (app/_shared/)
-  components/   ui, site, draft, results, play, group, home, social, profile, progression
+  components/   kit (the UI kit), ui, site, draft, results, play, group, home, social, profile, progression, …
   hooks/        AuthContext, GameContext, AchievementsContext, use*.ts, match/group hooks
   data/         supabase (browser client), gameRecords, modeSave, lineupChallenges, homeLoaders, track, …
   server/       apiServer, supabaseAdmin, rewards, matchServer, group*, franchiseServer, email, AI, share/
@@ -152,3 +152,40 @@ db/             schema/, changes/, seed/, tools/, DESIGN.md
 scripts/        data/, cpu/, ops/
 tests/          unit tests; e2e/ browser checks
 ```
+
+---
+
+## 7. One source of truth
+
+Every fact lives in exactly one place and everything else imports it: a game number (`STARTING_BUDGET`), a label ("Weekly Challenge"), a rule (who wins a tie), a look (the eyebrow style), a route (`RULES_HREF`). A second copy is a bug even while the two agree, because the next change will only reach one of them.
+
+- Before writing something, search for it. If it exists, import it; if it nearly fits, extend it.
+- Duplication is measured (`npx jscpd src`, section 10). It may not grow.
+
+## 8. Sharing behaviour: composition and interfaces
+
+- **No class inheritance.** `extends` is only for `Error` subclasses (`HttpError`, `MatchRuleError`). Components, hooks and domain code share behaviour by composition: a component takes `children` or named slots, a hook calls other hooks, a function takes the pieces it needs as arguments.
+- **A family of variants is an interface in `domain/`** with one implementation per variant and a registry from id to implementation. `MODE_CATALOG` (`domain/modes/catalog.ts`) is the model: each mode describes itself there, and screens list modes from it rather than naming them.
+- **Callers depend on the interface, not the variant.** No `if (mode === "blacktop")` outside that mode's own files: the difference becomes a field or a function on the interface. Today there are 207 such branches; the count is measured and may only go down.
+- **Adding a variant** (a mode now, a sport later) means implementing the interface and registering it, with no edits to the screens that use it.
+
+## 9. Every folder explains itself
+
+- **Each source folder has a CLAUDE.md** saying what the folder is responsible for, what it may import, and a table naming every file (or a named group of files) and what it holds. Someone new reads the folder's doc, not the code, to find where a thing lives.
+- The root [README.md](../../README.md) is the map: what the game is, how to run it, the layers, and which doc to read for what.
+- **Checked in CI** (`tests/config/folderDocs.test.ts`): every folder under `src/components`, `src/domain`, `src/server`, `src/hooks`, `src/data` and `src/content` that holds code has a doc; every file name a doc mentions exists; every file in a folder is named in its doc. Folders not there yet are listed in the test, and the lists only shrink.
+- Change the doc in the same PR as the code it describes.
+
+## 10. The numbers the code is held to
+
+Each one is measured and has a floor or a ceiling that only moves the good way ("ratchets"): when a PR improves a number, it raises the floor in the same PR. Refactor phase 0 wires them all into CI; until a measure is there, run it by hand before a PR that touches it.
+
+| Measure | How |
+|---|---|
+| Line, branch and function coverage per layer | `npm run test:coverage` |
+| Mutation score for `domain/` | a test that passes with the code broken isn't a test |
+| Duplication | `npx jscpd src` |
+| Lint exceptions, open violations | `.eslintrc.json` overrides, [violations.md](violations.md) |
+| Mode branches outside a mode's files | section 8 |
+| Components over 250 lines, pages over 300, files over 400 | section 4 of coding-standards |
+| Folders without a complete doc | section 9 |

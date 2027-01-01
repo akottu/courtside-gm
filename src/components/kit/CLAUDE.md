@@ -1,8 +1,7 @@
 # src/components/kit/: the UI kit
 
 One component per role on screen, and the only place that role's look is set: its font, size, case, spacing and
-shape. Screens use these and pass only a colour or a layout class, never a font or a size. See the "Rules of the
-refactor" in the refactor plan and react-standards §11.
+shape. Screens use these and pass only a colour or a layout class, never a font or a size. See react-standards §12 (the kit) and §11 (the design details).
 
 **May import:** `ui/` (Icon), `domain/` types and pure helpers.
 **Never:** hooks with data, `data/`, anything sport- or mode-specific. A kit part draws; it doesn't fetch.
