@@ -60,7 +60,7 @@ interface AvatarPickerProps {
 }
 
 export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps = {}) {
-  const { user, displayName } = useAuth();
+  const { user, displayName, profile } = useAuth();
   const { unlocked, rewards, style, equip } = useAchievements();
   const { coins, purchasedCosmetics, refresh: refreshCoins } = useCoins();
   const [open, setOpen] = useState(alwaysOpen);
@@ -181,7 +181,7 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
         </div>
       )}
       <div className="relative">
-        <LockerShowcase displayName={displayName} style={shown} />
+        <LockerShowcase displayName={displayName} nickname={profile?.gm_title ?? null} style={shown} />
         {peek && (
           <button
             type="button"

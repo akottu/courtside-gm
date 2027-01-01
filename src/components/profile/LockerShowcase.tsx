@@ -19,10 +19,19 @@ const SPOTS: readonly { x: number; y: number; you?: boolean }[] = [
 
 /**
  * Everything a GM wears, together, the way others see it: their banner across the top with their ring, jersey and
- * name on it, and their court below with five players in their jersey. `style` is what to show, which may be a tier
+ * name on it (their nickname under it, and the title they wear, in the nickname font, as their profile and lists show), and their court below with five players in their jersey. `style` is what to show, which may be a tier
  * being tried on rather than the one worn (LockerUpgrades).
  */
-export default function LockerShowcase({ displayName, style }: { displayName: string | null; style: ProfileStyle }) {
+export default function LockerShowcase({
+  displayName,
+  nickname = null,
+  style,
+}: {
+  displayName: string | null;
+  /** Their nickname ("The Creator"), as their profile shows it. */
+  nickname?: string | null;
+  style: ProfileStyle;
+}) {
   const court = courtLook(style.court, style.courtTier ?? 1);
   const pad = court ? 2 * (court.apron.stripes?.length ?? 0) : 0;
   const title = style.title ? achievementById.get(style.title)?.name : undefined;
@@ -40,7 +49,10 @@ export default function LockerShowcase({ displayName, style }: { displayName: st
               tier={style.colorTier}
               className="truncate text-base font-bold"
             />
-            {title && <p className="truncate text-3xs font-bold uppercase tracking-widest text-neutral-300">{title}</p>}
+            {nickname && <p className="truncate font-nickname text-base text-brand-200">&ldquo;{nickname}&rdquo;</p>}
+            {title && (
+              <p className="truncate font-nickname text-3xs uppercase tracking-wide text-neutral-300">{title}</p>
+            )}
           </div>
         </div>
       </div>

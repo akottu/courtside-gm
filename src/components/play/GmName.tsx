@@ -25,7 +25,7 @@ export default function GmName({ prompt = "You appear as" }: { prompt?: string }
   }
 
   return (
-    <div className="text-center text-xs text-neutral-500">
+    <div className="text-center text-sm text-neutral-500">
       {editing ? (
         <span className="inline-flex items-center gap-2">
           <input
@@ -46,7 +46,7 @@ export default function GmName({ prompt = "You appear as" }: { prompt?: string }
         </span>
       ) : (
         <>
-          {prompt} <span className="font-semibold text-neutral-200">{displayName}</span> &middot;{" "}
+          {prompt} <span className="font-username text-base text-neutral-100">{displayName}</span> &middot;{" "}
           <button
             onClick={() => {
               setValue(displayName ?? "");
