@@ -125,10 +125,7 @@ function DayRow({ row, me }: { row: DayBoardRow; me: boolean }) {
           {row.place ?? "–"}
         </span>
         <Avatar name={row.name} url={row.avatarUrl} size={22} className="relative" />
-        <span className="relative min-w-0 flex-1 truncate text-xs font-semibold text-white">
-          {row.name}
-          {me && <span className="ml-1 text-4xs font-bold uppercase text-violet-300">you</span>}
-        </span>
+        <span className="relative min-w-0 flex-1 truncate text-xs font-semibold text-white">{row.name}</span>
         <span
           className={`relative w-24 shrink-0 truncate text-right font-num text-xs font-bold ${
             row.place === null ? "text-red-400" : "text-violet-300"

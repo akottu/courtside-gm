@@ -143,24 +143,24 @@ export default function ModeOfTheWeekCard({ expanded, onToggle }: { expanded: bo
           </p>
           {failed ? (
             <p className="text-xs text-neutral-600 md:self-start">Standings are unavailable right now.</p>
-          ) : rows === null ? (
-            <div className="flex flex-col gap-1.5 md:self-start">
-              {[0, 1, 2].map((i) => (
-                <div key={i} className="h-[50px] animate-pulse rounded-xl bg-neutral-900/70" />
-              ))}
-            </div>
-          ) : rows.length === 0 ? (
-            <p className="rounded-xl border border-neutral-800 bg-neutral-900/40 px-4 py-5 text-center text-xs text-neutral-500 md:self-start">
-              {past ? "Nobody played yesterday." : "No tries yet today. Be the first on the board."}
-            </p>
           ) : (
             <div className="min-w-0 md:self-start">
-              <ModeWeekStandings rows={rows} meId={user?.id ?? null} prizes={prizes} />
-              {user && !me && !past && (
-                <ol className="mt-1.5 flex flex-col gap-1.5">
-                  <UnrankedRow name={displayName ?? "You"} avatar={avatarUrl} note="No finished game yet today" below />
-                </ol>
-              )}
+              <ModeWeekStandings
+                rows={rows}
+                meId={user?.id ?? null}
+                prizes={prizes}
+                emptyNote={past ? "Nobody played yesterday." : "No tries yet today. Be the first on the board."}
+                after={
+                  rows && user && !me && !past ? (
+                    <UnrankedRow
+                      name={displayName ?? "You"}
+                      avatar={avatarUrl}
+                      note="No finished game yet today"
+                      below
+                    />
+                  ) : undefined
+                }
+              />
             </div>
           )}
         </>

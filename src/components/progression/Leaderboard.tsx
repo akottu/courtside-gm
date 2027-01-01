@@ -35,7 +35,6 @@ function LeaderboardRow({ row, rank, isMe }: { row: LBRow; rank: number; isMe: b
         <span className="relative flex min-w-0 flex-1 flex-col text-left">
           <span className="flex min-w-0 items-center gap-1.5">
             <GmLabel name={row.display_name} style={row.avatar_url} className="text-sm font-semibold text-white" />
-            {isMe && <span className="text-3xs font-bold uppercase text-brand-400">you</span>}
           </span>
           {row.gm_title && <GmTitle title={row.gm_title} />}
         </span>
