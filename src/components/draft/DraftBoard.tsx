@@ -14,6 +14,7 @@ import RosterSlot from "./RosterSlot";
 import { useMyStyle } from "@/hooks/AchievementsContext";
 import NominationPicker, { NominatedBy, NominationWaiting } from "./NominationPicker";
 import RosterTabs from "./RosterTabs";
+import { rosterTabStats } from "./rosterStats";
 import { seatTag, type SeatTagExtras } from "@/domain/draft/seatTag";
 import SeatCourt from "./SeatCourt";
 import BenchGrid from "./BenchGrid";
@@ -243,8 +244,6 @@ export default function DraftBoard({
         cpuBudget={draft.cpuBudget}
         categoryName={categoryName}
         opponent={opponent}
-        userScore={liveTeamScore(draft, "user")}
-        cpuScore={liveTeamScore(draft, "cpu")}
         // Snake Draft has no money: each side's picks so far instead.
         {...(draft.snake
           ? {
@@ -287,18 +286,35 @@ export default function DraftBoard({
                 {
                   id: "mine",
                   label: "Your Roster",
-                  // Spots filled only: the budgets are at the top of the page.
-                  meta: pkg
-                    ? `${filled(draft.userRoster) * 2}/6`
-                    : `${filled(draft.userRoster)}/${draft.userRoster.length}`,
+                  stats: rosterTabStats({
+                    money: draft.userBudget,
+                    figure: draft.snake
+                      ? null
+                      : draft.cut
+                        ? [cutter === "user" ? "Cutter" : "Chooser", "Role"]
+                        : undefined,
+                    filled: pkg ? filled(draft.userRoster) * 2 : filled(draft.userRoster),
+                    spots: pkg ? 6 : draft.userRoster.length,
+                    power: liveTeamScore(draft, "user"),
+                    mine: true,
+                  }),
                   activeClass: "bg-brand-500/15 text-brand-400",
                 },
                 {
                   id: "opp",
                   label: oppRosterName,
-                  meta: pkg
-                    ? `${filled(draft.cpuRoster) * 2}/6`
-                    : `${filled(draft.cpuRoster)}/${draft.cpuRoster.length}`,
+                  stats: rosterTabStats({
+                    money: draft.cpuBudget,
+                    figure: draft.snake
+                      ? null
+                      : draft.cut
+                        ? [cutter === "cpu" ? "Cutter" : "Chooser", "Role"]
+                        : undefined,
+                    filled: pkg ? filled(draft.cpuRoster) * 2 : filled(draft.cpuRoster),
+                    spots: pkg ? 6 : draft.cpuRoster.length,
+                    power: liveTeamScore(draft, "cpu"),
+                    mine: false,
+                  }),
                   activeClass: "bg-neutral-800 text-neutral-200",
                 },
               ]}

@@ -10,32 +10,21 @@ interface HeaderProps {
   opponent?: string;
   /** "Player 7 of 10", in place of the site name. */
   progress?: string;
-  /** Each side's power with the players won so far (null: nobody yet). */
-  userScore?: number | null;
-  cpuScore?: number | null;
   /** Shown in place of each side's money, in a mode without any (Snake Draft: picks made). */
   userFigure?: string;
   cpuFigure?: string;
 }
 
-/** "Power 87.4" on one line, or a dash before the side has anyone. (Open slots are on the roster tabs.) */
-function ScoreLine({ score }: { score: number | null | undefined }) {
-  if (score === undefined) return null;
-  return (
-    <p className="whitespace-nowrap text-xs text-neutral-400">
-      Power <span className="font-power font-bold text-white">{score === null ? "–" : score.toFixed(1)}</span>
-    </p>
-  );
-}
-
+/**
+ * The draft's sticky header: the progress and the pool in the middle, and each side's money on its side, small, so
+ * it stays on screen while you bid. Spots and power are on the roster tabs (rosterTabStats), under each name.
+ */
 export default function Header({
   userBudget,
   cpuBudget,
   categoryName,
   opponent = "CPU",
   progress,
-  userScore,
-  cpuScore,
   userFigure,
   cpuFigure,
 }: HeaderProps) {
@@ -44,10 +33,9 @@ export default function Header({
       <div className="mx-auto grid max-w-[1180px] grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-4 py-2.5 sm:px-6 sm:py-3">
         <div className="min-w-0">
           <p className="text-2xs font-bold uppercase tracking-[0.14em] text-neutral-400">You</p>
-          <p className="font-money text-[22px] font-bold leading-tight text-brand-400 sm:text-[28px]">
+          <p className="font-money text-lg font-bold leading-tight text-brand-400 sm:text-xl">
             {userFigure ?? `$${userBudget}`}
           </p>
-          <ScoreLine score={userScore} />
         </div>
 
         <div className="min-w-0 text-center">
@@ -67,10 +55,9 @@ export default function Header({
 
         <div className="min-w-0 text-right">
           <p className="truncate text-2xs font-bold uppercase tracking-[0.14em] text-neutral-400">{opponent}</p>
-          <p className="font-money text-[22px] font-bold leading-tight text-neutral-100 sm:text-[28px]">
+          <p className="font-money text-lg font-bold leading-tight text-neutral-100 sm:text-xl">
             {cpuFigure ?? `$${cpuBudget}`}
           </p>
-          <ScoreLine score={cpuScore} />
         </div>
       </div>
     </div>

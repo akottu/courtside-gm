@@ -51,6 +51,7 @@ import StealOfferPanel from "@/components/draft/StealOfferPanel";
 import BiddingWarPanel from "@/components/draft/BiddingWarPanel";
 import { WAR_LIVE_SECONDS } from "@/domain/modes/biddingWar";
 import RosterTabs from "@/components/draft/RosterTabs";
+import { rosterTabStats } from "@/components/draft/rosterStats";
 import { liveTeamScore } from "@/domain/modes/liveScore";
 import InviteByName from "@/components/social/InviteByName";
 import PlayerCard from "@/components/draft/PlayerCard";
@@ -535,8 +536,6 @@ function MatchPageInner({ params }: { params: { id: string } }) {
           cpuBudget={s.cpuBudget}
           categoryName={`vs ${opp} · ${cat}${match.format === "live" ? " · Live" : ""}`}
           opponent={opp}
-          userScore={liveTeamScore(s, "user")}
-          cpuScore={liveTeamScore(s, "cpu")}
           // Snake Draft has no money: each side's picks so far instead.
           {...(s.snake
             ? {
@@ -582,13 +581,35 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                   {
                     id: "mine",
                     label: "Your Roster",
-                    meta: `${filledCount(s.userRoster)}/${s.userRoster.length}`,
+                    stats: rosterTabStats({
+                      money: s.userBudget,
+                      figure: s.snake
+                        ? null
+                        : s.cut
+                          ? [s.cut.cutter === "user" ? "Cutter" : "Chooser", "Role"]
+                          : undefined,
+                      filled: filledCount(s.userRoster),
+                      spots: s.userRoster.length,
+                      power: liveTeamScore(s, "user"),
+                      mine: true,
+                    }),
                     activeClass: "bg-brand-500/15 text-brand-400",
                   },
                   {
                     id: "opp",
                     label: `${opp}\u2019s Roster`,
-                    meta: `${filledCount(s.cpuRoster)}/${s.cpuRoster.length}`,
+                    stats: rosterTabStats({
+                      money: s.cpuBudget,
+                      figure: s.snake
+                        ? null
+                        : s.cut
+                          ? [s.cut.cutter === "cpu" ? "Cutter" : "Chooser", "Role"]
+                          : undefined,
+                      filled: filledCount(s.cpuRoster),
+                      spots: s.cpuRoster.length,
+                      power: liveTeamScore(s, "cpu"),
+                      mine: false,
+                    }),
                     activeClass: "bg-neutral-800 text-neutral-200",
                   },
                 ]}
