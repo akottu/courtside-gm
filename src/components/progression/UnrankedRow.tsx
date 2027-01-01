@@ -23,10 +23,7 @@ export default function UnrankedRow({
         <span className="w-5 shrink-0 text-center font-num text-xs font-bold text-neutral-500">–</span>
         <Avatar name={name} url={avatar} size={26} />
         <span className="flex min-w-0 flex-1 flex-col">
-          <span className="flex min-w-0 items-center gap-1.5">
-            <span className="truncate text-sm font-semibold text-white">{name}</span>
-            <span className="text-3xs font-bold uppercase text-brand-400">you</span>
-          </span>
+          <span className="truncate text-sm font-semibold text-white">{name}</span>
           <span className="truncate text-3xs font-bold uppercase tracking-wide text-neutral-500">{note}</span>
         </span>
       </li>

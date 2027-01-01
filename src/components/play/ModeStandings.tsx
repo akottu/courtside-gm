@@ -105,7 +105,6 @@ export default function ModeStandings({ modeId }: { modeId: string }) {
                   <Avatar name={row.display_name} url={row.avatar_url} size={22} className="relative" />
                   <span className="relative flex min-w-0 flex-1 items-center text-xs font-semibold text-white">
                     <GmLabel name={row.display_name} style={row.avatar_url} />
-                    {isMe && <span className="ml-1 text-4xs font-bold uppercase text-brand-400">you</span>}
                   </span>
                   {row.stats ? (
                     row.stats.map((cell, ci) => (
@@ -182,10 +181,7 @@ function MyStandingRow({
         </span>
         <Avatar name={name} url={avatar} size={22} />
         <span className="flex min-w-0 flex-1 flex-col">
-          <span className="truncate text-xs font-semibold text-white">
-            {name}
-            <span className="ml-1 text-4xs font-bold uppercase text-brand-400">you</span>
-          </span>
+          <span className="truncate text-xs font-semibold text-white">{name}</span>
           {note && <span className="truncate text-4xs text-neutral-500">{note}</span>}
         </span>
         <span className="w-12 shrink-0 text-center font-num text-xs font-bold text-brand-400 sm:w-14">

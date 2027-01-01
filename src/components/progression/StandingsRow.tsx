@@ -7,8 +7,8 @@ import RowHeader from "@/components/ui/RowHeader";
 import { BOARD_ROW } from "./StandingsBoard";
 
 /**
- * One GM's place on a standings board: the place, their picture and name (a link to their profile), "you" on the
- * viewer's own row, their nickname, then the board's own columns (`children`, each `w-14`, lined up under
+ * One GM's place on a standings board: the place, their picture and name (a link to their profile), the viewer's own row highlighted,
+ * their nickname, then the board's own columns (`children`, each `w-14`, lined up under
  * StandingsBoard's headers). `onOpen`: the whole row opens something (the game it ranked), except the name's link.
  */
 export default function StandingsRow({
@@ -50,10 +50,7 @@ export default function StandingsRow({
         href={`/profile/${userId}`}
         className="relative flex min-w-0 flex-1 cursor-pointer flex-col text-left underline-offset-2 transition hover:underline"
       >
-        <span className="flex min-w-0 items-center gap-1.5">
-          <GmLabel name={name} style={avatar} className="text-sm font-semibold text-white" />
-          {isMe && <span className="text-3xs font-bold uppercase text-brand-400">you</span>}
-        </span>
+        <GmLabel name={name} style={avatar} className="text-sm font-semibold text-white" />
         {nickname && <GmTitle title={nickname} />}
       </Link>
       {children}
