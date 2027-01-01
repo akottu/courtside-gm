@@ -15,6 +15,8 @@ export interface Profile {
   avatar_url: string | null;
   username: string | null;
   created_at: string;
+  /** The nickname the AI gave them ("The Creator"), once it has. */
+  gm_title?: string | null;
 }
 
 interface AuthContextValue {
