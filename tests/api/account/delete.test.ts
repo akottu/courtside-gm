@@ -1,8 +1,8 @@
 /**
  * Action: a signed-in player deletes their account (POST /api/account/delete).
  * The account and everything that cascades from it go; the places that keep
- * a name or id without a cascade are cleared first: group seats and claimed
- * challenges show "Deleted GM", poll votes are removed. Runs against the
+ * a name or id without a cascade are cleared first: group seats and challenge
+ * tries show "Deleted GM", poll votes are removed. Runs against the
  * local Supabase stack. Only accounts the test made are ever deleted.
  *
  * Invalid input: n/a, the route reads no body; the caller (their token) is the only input.
@@ -57,8 +57,8 @@ async function groupWithSeats(host: TestPlayer, member: TestPlayer): Promise<str
   return group.id;
 }
 
-/** Starting state: a challenge `creator` made; `challenger` (if given) has taken it. Returns its id. */
-async function challenge(creator: TestPlayer, challenger?: TestPlayer): Promise<string> {
+/** Starting state: a challenge `creator` made; `taker` (if given) has taken it. Returns its id. */
+async function challenge(creator: TestPlayer, taker?: TestPlayer): Promise<string> {
   const row = check(
     await admin
       .from("challenges")
@@ -68,26 +68,32 @@ async function challenge(creator: TestPlayer, challenger?: TestPlayer): Promise<
         category: "modern-day",
         pool: [],
         creator_roster: [],
-        creator_series: [],
+        creator_series: {},
         creator_team_rating: 80,
-        ...(challenger
-          ? {
-              challenger_id: challenger.id,
-              challenger_name: "Leaving GM",
-              challenger_avatar: "https://example.test/a.png",
-            }
-          : {}),
       })
       .select("id")
       .single(),
     "challenge",
   ) as { id: string };
+  if (taker)
+    check(
+      await admin.from("challenge_attempts").insert({
+        challenge_id: row.id,
+        user_id: taker.id,
+        name: "Leaving GM",
+        avatar: "https://example.test/a.png",
+        roster: [],
+        series: {},
+        team_rating: 70,
+      }),
+      "attempt",
+    );
   return row.id;
 }
 
 // ── Happy path ────────────────────────────────────────────────────────────────
 
-test("deleting an account removes it and its profile; its seats and claimed challenges show 'Deleted GM'; its poll votes go", async () => {
+test("deleting an account removes it and its profile; its seats and challenge tries show 'Deleted GM'; its poll votes go", async () => {
   const [leaving, other] = await Promise.all([newSignedInPlayer(), newSignedInPlayer()]);
   const groupId = await groupWithSeats(other, leaving);
   const ownChallenge = await challenge(leaving);
@@ -114,16 +120,13 @@ test("deleting an account removes it and its profile; its seats and claimed chal
     { user_id: leaving.id, name: "Deleted GM" },
     { user_id: other.id, name: "Host" },
   ]);
-  const challenges = check(
-    await admin
-      .from("challenges")
-      .select("id, challenger_id, challenger_name, challenger_avatar")
-      .in("id", [ownChallenge, claimed]),
-    "challenges",
+  const challenges = check(await admin.from("challenges").select("id").in("id", [ownChallenge, claimed]), "challenges");
+  assert.deepEqual(challenges, [{ id: claimed }], "their own challenge went; the one they took stays");
+  const tries = check(
+    await admin.from("challenge_attempts").select("user_id, name, avatar").eq("challenge_id", claimed),
+    "tries",
   );
-  assert.deepEqual(challenges, [
-    { id: claimed, challenger_id: null, challenger_name: "Deleted GM", challenger_avatar: null },
-  ]);
+  assert.deepEqual(tries, [{ user_id: null, name: "Deleted GM", avatar: null }]);
   const votes = check(await admin.from("poll_votes").select("voter").eq("poll", day), "votes");
   assert.deepEqual(votes, [{ voter: other.id }]);
   // The other player is untouched.

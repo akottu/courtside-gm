@@ -27,6 +27,15 @@ export async function authedUser(db: SupabaseClient, request: Request) {
   return data.user;
 }
 
+/**
+ * The signed-in caller when the request carries a token, or null for a visitor with none (a route open to guests).
+ * A token that's there but expired is still a 401: the browser should refresh it, not be treated as a guest.
+ */
+export async function optionalUser(db: SupabaseClient, request: Request) {
+  if (!request.headers.get("authorization")) return null;
+  return authedUser(db, request);
+}
+
 /** Signed in AND listed in the `admins` table, or a 401/403 HttpError. */
 export async function requireAdmin(db: SupabaseClient, request: Request) {
   const user = await authedUser(db, request);

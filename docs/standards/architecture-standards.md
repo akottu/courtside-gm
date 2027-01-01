@@ -87,6 +87,8 @@ Known remaining gap: CPU and mode game results are still computed in the browser
 | `/api/recap` | AI recap for signed-out players too | Payload validated to a fixed shape; per-caller limit (4/min, 40/day) kept in one server instance's memory, so the real ceiling is the Anthropic account spend limit |
 | `/api/unsubscribe` | Opened from an email | HMAC-signed link |
 | `/api/group/guest` | Guests join group drafts without an account | Rejoin code derived by HMAC from the guest id |
+| `/api/challenges` (POST) | Guests make "beat my lineup" challenges too, the main way a result is shared | 8 KB body; a real pool and roster, rebuilt from the player data (src/domain/pvp/lineupChallenge); 10 a minute and 200 a day per caller (one instance's memory) |
+| `/api/challenges/[id]/attempts` (POST) | Guests take challenges too | The same checks, players only from the challenge's pool, one try per signed-in player, CHALLENGE_MAX_ATTEMPTS per challenge |
 
 ---
 

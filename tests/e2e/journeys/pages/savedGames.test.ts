@@ -2,7 +2,7 @@
  * Journey: pages for one saved thing, opened from a link. /game/<id> replays a
  * saved game's result (its owner gets "Run it back"; anyone else sees it as the
  * owner's game). /challenge/<id> shows a "beat my lineup" challenge (others can
- * accept it; its maker can only share it). Unknown ids get the page's own
+ * take it; its maker can only share it). Unknown ids get the page's own
  * "not found" message.
  */
 import { test } from "node:test";
@@ -63,29 +63,28 @@ test("/game/<malformed id> says the game isn't found, not that the connection fa
   await jp.context.close();
 });
 
-test("/challenge/<id> shows a visitor who challenged them, their result, and Accept Challenge", async () => {
+test("/challenge/<id> shows a visitor who challenged them, their result on the board, and Take the challenge", async () => {
   const creator = uniqueName("Challenger GM");
   const creatorId = await localProfileNamed(creator);
   const id = await challengeBy(creatorId, creator);
   const jp = await visitorOn(browser(), `/challenge/${id}`);
-  await jp.page.getByRole("heading", { level: 1, name: creator }).waitFor();
+  await jp.page.getByRole("heading", { level: 1, name: `${creator} challenged you` }).waitFor();
   const text = await textOf(jp, "main");
-  assert.match(text, /challenged you/);
   assert.match(text, /71\.5/);
   assert.match(text, /W 4-1/);
-  await jp.page.getByRole("button", { name: "Accept Challenge" }).click();
+  await jp.page.getByRole("button", { name: "Take the challenge" }).click();
   await jp.page.waitForURL((u) => u.pathname === "/draft" && u.searchParams.get("beatMyLineup") === id);
   assertNoPageErrors(jp, "/challenge/<id>");
   await jp.context.close();
 });
 
-test("/challenge/<id> opened by its own maker offers the link to share, not Accept Challenge", async () => {
+test("/challenge/<id> opened by its own maker offers the link to share, not Take the challenge", async () => {
   const jp = await signedInPage(browser(), uniqueAccountName());
   const id = await challengeBy(playerId(jp), await settledName(playerId(jp)));
   await jp.page.goto(appUrl(`/challenge/${id}`));
-  await jp.page.getByText("This is your own challenge. Share the link!").waitFor();
-  await jp.page.getByRole("button", { name: /Copy challenge link/ }).waitFor();
-  assert.equal(await jp.page.getByRole("button", { name: "Accept Challenge" }).count(), 0);
+  await jp.page.getByRole("heading", { level: 1, name: "Can they beat your five?" }).waitFor();
+  await jp.page.getByRole("button", { name: /Copy the link/ }).waitFor();
+  assert.equal(await jp.page.getByRole("button", { name: "Take the challenge" }).count(), 0);
   assertNoPageErrors(jp, "/challenge/<own id>");
   await jp.context.close();
 });

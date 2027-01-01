@@ -1,13 +1,11 @@
 "use client";
 
-import { trackShare } from "@/data/track";
 import { PoolLabel } from "@/components/ui/TeamBadge";
-import Icon, { IconText } from "@/components/ui/Icon";
-import { useEffect, useState } from "react";
+import Icon from "@/components/ui/Icon";
+import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import CopyFallback from "@/components/ui/CopyFallback";
-import { useCopyToClipboard } from "@/hooks/useCopyToClipboard";
 import { useGame } from "@/hooks/GameContext";
 import { useAuth } from "@/hooks/AuthContext";
 import { teamStrength } from "@/domain/simulation/simulation";
@@ -18,7 +16,6 @@ import { wornCourt } from "@/domain/progression/cosmetics";
 import { useMyStyle } from "@/hooks/AchievementsContext";
 import FinalLineups, { powerLine } from "@/components/draft/FinalLineups";
 import { useSeriesRecap } from "@/hooks/useSeriesRecap";
-import { createChallenge, completeChallenge } from "@/data/lineupChallenges";
 
 import { draftBoxScores } from "@/domain/simulation/draftBoxScores";
 import SeriesResult from "@/components/results/SeriesResult";
@@ -30,6 +27,10 @@ import ShareButton, { lineupIds } from "@/components/results/ShareButton";
 import ShareCardButton from "@/components/results/ShareCardButton";
 import StoryVideoButton from "@/components/results/StoryVideoButton";
 import ShareMenu from "@/components/results/ShareMenu";
+import ChallengeCallout from "@/components/results/ChallengeCallout";
+import { useChallengeLink } from "@/hooks/useChallengeLink";
+import { useSubmitChallengeAttempt } from "@/hooks/useSubmitChallengeAttempt";
+import { challengeDraftFrom } from "@/domain/pvp/lineupChallenge";
 import FirstDraftResult from "@/components/results/FirstDraftResult";
 import { ROSTER_POSITIONS, type RosterEntry } from "@/domain/types";
 import { ResultActions } from "@/components/draft/ModeResults";
@@ -54,14 +55,10 @@ function SignInNudge() {
 
 export default function ResultsPage() {
   const router = useRouter();
-  const clipboard = useCopyToClipboard();
   const origin = useGameOrigin();
-  const { user, displayName, avatarUrl } = useAuth();
+  const { user, displayName } = useAuth();
   const { draft, series, challengeWeek, dailyDate, beatMyLineupId, fromLink, firstDraft, draftPool } = useGame();
   const myStyle = useMyStyle();
-  const [challengeUrl, setChallengeUrl] = useState<string | null>(null);
-  const [challengeCreating, setChallengeCreating] = useState(false);
-  const [challengeSubmitted, setChallengeSubmitted] = useState(false);
   const [savedGameId, setSavedGameId] = useState<string | null>(null);
 
   // Once the game is saved, silently update the URL so refresh loads /game/<id>
@@ -104,35 +101,26 @@ export default function ResultsPage() {
       : undefined,
   });
 
-  // If this was a "Beat my lineup" challenge, submit the result
-  useEffect(() => {
-    if (!beatMyLineupId || !draft || !series || !user || challengeSubmitted) return;
-    setChallengeSubmitted(true);
-    void completeChallenge(beatMyLineupId, user.id, displayName ?? "Challenger", avatarUrl, draft.userRoster, series);
-  }, [beatMyLineupId, draft, series, user, displayName, avatarUrl, challengeSubmitted]);
+  // This draft as a challenge would keep it (the players dealt, the five, the score): what "Challenge a friend"
+  // sends, or, after a challenge's draft, the try saved to its board. The Weekly Challenge is already the same draft
+  // for everyone, so it's not sent as one.
+  const challengeDraft = useMemo(
+    () =>
+      draft && series && draftPool && !challengeWeek
+        ? challengeDraftFrom(draft.category, draftPool, draft.userRoster, series)
+        : null,
+    [draft, series, draftPool, challengeWeek],
+  );
+  const challengeLink = useChallengeLink(
+    beatMyLineupId ? null : challengeDraft,
+    series
+      ? `Can you beat my five? I went ${series.winner === "user" ? "W" : "L"} ${series.userWins}-${series.cpuWins} on Courtside GM.`
+      : "",
+  );
+  const attempt = useSubmitChallengeAttempt(beatMyLineupId, beatMyLineupId ? challengeDraft : null);
 
   if (!draft || !series) return null;
   const category = draft.category;
-
-  async function handleCreateChallenge() {
-    if (!user || !draft || !series || !draftPool) return;
-    setChallengeCreating(true);
-    const result = await createChallenge(
-      user.id,
-      displayName ?? "GM",
-      avatarUrl,
-      category,
-      draftPool,
-      draft.userRoster,
-      series,
-    );
-    if (result.ok) {
-      const url = `${window.location.origin}/challenge/${result.id}`;
-      setChallengeUrl(url);
-      if (await clipboard.copy(url)) trackShare("challenge");
-    }
-    setChallengeCreating(false);
-  }
 
   // Full navigation, as for Play again below.
   const go = (href: string) => {
@@ -169,6 +157,42 @@ export default function ResultsPage() {
   // Draft highlights
   const userPlayers = draft.userRoster.filter(Boolean).map((e) => e!);
 
+  // Every way to share the result, in the Share menu.
+  const shareWays = (
+    <>
+      <StoryVideoButton
+        roster={draft.userRoster}
+        series={series}
+        teamScore={userFinal}
+        category={category}
+        gmName={displayName ?? "GM"}
+      />
+      <ShareCardButton
+        roster={draft.userRoster}
+        series={series}
+        avgRating={userFinal}
+        category={category}
+        playerName={displayName ?? "GM"}
+      />
+      {!challengeWeek && (
+        <ShareButton
+          gameId={savedGameId}
+          label="Share a link"
+          params={{
+            k: "result",
+            w: series.winner === "user" ? 1 : 0,
+            s: `${series.userWins}-${series.cpuWins}`,
+            o: "CPU",
+            c: category,
+            p: lineupIds(draft.userRoster),
+          }}
+          text={`${series.winner === "user" ? "Won" : "Lost"} ${series.userWins}-${series.cpuWins} on Courtside GM. Beat my lineup:`}
+        />
+      )}
+      <CopyScoreBlock series={series} userRoster={draft.userRoster} category={category} challengeWeek={challengeWeek} />
+    </>
+  );
+
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-[1040px] flex-col gap-8 px-4 py-6 sm:px-6 sm:py-8">
       {firstDraft && <FirstDraftResult series={series} onRunItBack={handlePlayAgain} onGo={go} />}
@@ -193,77 +217,35 @@ export default function ResultsPage() {
           onRequestAIRecap={recap.fetchAI}
           boxScores={draftBoxScores(draft, series.games)}
         />
-        <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
-          <ShareMenu>
-            <StoryVideoButton
-              roster={draft.userRoster}
-              series={series}
-              teamScore={userFinal}
-              category={category}
-              gmName={displayName ?? "GM"}
+        {challengeDraft && !beatMyLineupId ? (
+          // The main ask after a draft: send this five to a friend to beat; every other way to share sits under it.
+          <div className="mt-4">
+            <ChallengeCallout
+              state={challengeLink.state}
+              onChallenge={() => void challengeLink.send()}
+              more={
+                <>
+                  {challengeLink.copyFailed && (
+                    <CopyFallback text={challengeLink.copyFailed} label="Copy your challenge link" />
+                  )}
+                  <ShareMenu quiet>{shareWays}</ShareMenu>
+                </>
+              }
             />
-            <ShareCardButton
-              roster={draft.userRoster}
-              series={series}
-              avgRating={userFinal}
-              category={category}
-              playerName={displayName ?? "GM"}
-            />
-            {!challengeWeek && (
-              <ShareButton
-                gameId={savedGameId}
-                label="Share a link"
-                params={{
-                  k: "result",
-                  w: series.winner === "user" ? 1 : 0,
-                  s: `${series.userWins}-${series.cpuWins}`,
-                  o: "CPU",
-                  c: category,
-                  p: lineupIds(draft.userRoster),
-                }}
-                text={`${series.winner === "user" ? "Won" : "Lost"} ${series.userWins}-${series.cpuWins} on Courtside GM. Beat my lineup:`}
-              />
+          </div>
+        ) : (
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
+            <ShareMenu>{shareWays}</ShareMenu>
+            {beatMyLineupId && (
+              <Link
+                href={`/challenge/${beatMyLineupId}`}
+                className="font-button rounded-xl border border-brand-500/50 bg-brand-500/10 px-4 py-2.5 text-sm font-bold text-brand-300 transition hover:bg-brand-500/20"
+              >
+                {attempt.state === "failed" ? attempt.error : "See the challenge board"} <Icon name="arrow_forward" />
+              </Link>
             )}
-            <CopyScoreBlock
-              series={series}
-              userRoster={draft.userRoster}
-              category={category}
-              challengeWeek={challengeWeek}
-            />
-          </ShareMenu>
-          {user &&
-            draftPool &&
-            !challengeWeek &&
-            !beatMyLineupId &&
-            (challengeUrl && clipboard.failed ? (
-              <CopyFallback text={challengeUrl} label="Copy your challenge link" />
-            ) : challengeUrl ? (
-              <button
-                onClick={() => {
-                  void clipboard.copy(challengeUrl).then((ok) => ok && trackShare("challenge"));
-                }}
-                className="rounded-xl border border-emerald-500/50 bg-emerald-500/10 px-4 py-2.5 text-sm font-bold text-emerald-300 transition hover:bg-emerald-500/20"
-              >
-                Link copied! Tap to copy again
-              </button>
-            ) : (
-              <button
-                onClick={() => void handleCreateChallenge()}
-                disabled={challengeCreating}
-                className="rounded-xl border border-brand-500/50 bg-brand-500/10 px-4 py-2.5 text-sm font-bold text-brand-300 transition hover:bg-brand-500/20 disabled:opacity-50"
-              >
-                <IconText text={challengeCreating ? "Creating…" : "🔗 Challenge a friend"} />
-              </button>
-            ))}
-          {beatMyLineupId && (
-            <Link
-              href={`/challenge/${beatMyLineupId}`}
-              className="font-button rounded-xl border border-brand-500/50 bg-brand-500/10 px-4 py-2.5 text-sm font-bold text-brand-300 transition hover:bg-brand-500/20"
-            >
-              See challenge results <Icon name="arrow_forward" />
-            </Link>
-          )}
-        </div>
+          </div>
+        )}
       </div>
 
       <section aria-labelledby="lineups-h" className="flex flex-col gap-3">

@@ -158,10 +158,11 @@ grant execute on function public.decline_friend_request(uuid) to authenticated;
 grant execute on function public.remove_friend(uuid) to authenticated;
 grant execute on function public.get_friends(uuid) to authenticated;
 
--- "Beat my lineup": a saved draft anyone can try to beat (src/data/lineupChallenges.ts).
+-- "Beat my lineup": a saved draft anyone can try to beat (src/domain/pvp/lineupChallenge). A guest's challenge has no
+-- creator account. The server writes both tables (/api/challenges, src/server/lineupChallenges.ts); anyone reads them.
 create table if not exists public.challenges (
   id uuid primary key default gen_random_uuid(),
-  creator_id uuid not null references auth.users (id) on delete cascade,
+  creator_id uuid references auth.users (id) on delete cascade,
   creator_name text not null,
   creator_avatar text,
   category text not null,
@@ -169,51 +170,46 @@ create table if not exists public.challenges (
   creator_roster jsonb not null,
   creator_series jsonb not null,
   creator_team_rating numeric not null,
-  challenger_id uuid references auth.users (id) on delete set null,
-  challenger_name text,
-  challenger_avatar text,
-  challenger_roster jsonb,
-  challenger_series jsonb,
-  challenger_team_rating numeric,
-  completed_at timestamptz,
   created_at timestamptz not null default now()
 );
 create index if not exists challenges_creator_idx on public.challenges (creator_id);
-create index if not exists challenges_challenger_idx on public.challenges (challenger_id) where challenger_id is not null;
 
 alter table public.challenges enable row level security;
 revoke all on public.challenges from anon, authenticated;
 grant select on public.challenges to anon, authenticated;
-grant insert on public.challenges to authenticated;
--- Claiming fills in only the challenger's side.
-grant update (
-  challenger_id, challenger_name, challenger_avatar, challenger_roster, challenger_series,
-  challenger_team_rating, completed_at
-) on public.challenges to authenticated;
 
 drop policy if exists "Anyone can read challenges" on public.challenges;
 create policy "Anyone can read challenges"
   on public.challenges for select
   using (true);
-drop policy if exists "Signed-in users can create challenges" on public.challenges;
-create policy "Signed-in users can create challenges"
-  on public.challenges for insert
-  -- A new challenge is unclaimed: nobody can be put down as having taken (and lost) it.
-  with check (
-    auth.uid() = creator_id
-    and challenger_id is null
-    and challenger_name is null
-    and challenger_avatar is null
-    and challenger_roster is null
-    and challenger_series is null
-    and challenger_team_rating is null
-    and completed_at is null
-  );
-drop policy if exists "Signed-in users can claim unclaimed challenges" on public.challenges;
-create policy "Signed-in users can claim unclaimed challenges"
-  on public.challenges for update
-  using (challenger_id is null and auth.uid() != creator_id)
-  with check (auth.uid() = challenger_id);
+
+-- Each try at a challenge: many people can take one link. A signed-in player's one try counts (the first); a
+-- guest's has no account. Deleting an account keeps its tries as "Deleted GM" (the account delete route).
+create table if not exists public.challenge_attempts (
+  id uuid primary key default gen_random_uuid(),
+  challenge_id uuid not null references public.challenges (id) on delete cascade,
+  user_id uuid references auth.users (id) on delete set null,
+  name text not null,
+  avatar text,
+  roster jsonb not null,
+  series jsonb not null,
+  team_rating numeric not null,
+  created_at timestamptz not null default now(),
+  constraint challenge_attempts_name_length check (char_length(name) between 1 and 24)
+);
+create index if not exists challenge_attempts_challenge_id_idx on public.challenge_attempts (challenge_id, created_at);
+create index if not exists challenge_attempts_user_id_idx on public.challenge_attempts (user_id) where user_id is not null;
+create unique index if not exists challenge_attempts_challenge_id_user_id_idx
+  on public.challenge_attempts (challenge_id, user_id) where user_id is not null;
+
+alter table public.challenge_attempts enable row level security;
+revoke all on public.challenge_attempts from anon, authenticated;
+grant select on public.challenge_attempts to anon, authenticated;
+
+drop policy if exists "Anyone can read challenge attempts" on public.challenge_attempts;
+create policy "Anyone can read challenge attempts"
+  on public.challenge_attempts for select
+  using (true);
 
 -- Chat inside a head-to-head match or a group.
 -- display_name is the sender's GM name, set here (chat_name_from_profile), whatever the browser sends.

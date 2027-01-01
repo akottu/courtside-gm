@@ -1,95 +1,78 @@
 import { supabase } from "./supabase";
-import { teamStrength } from "@/domain/simulation/simulation";
-import type { Player, Roster } from "@/domain/types";
-import type { SeriesResult } from "@/domain/simulation/simulation";
+import { postAsCaller } from "./getAccessToken";
+import type { ChallengeDraftInput, ChallengeSeries } from "@/domain/pvp/lineupChallenge";
+import type { Roster } from "@/domain/types";
 
+/** A "beat my lineup" challenge as the challenge page reads it (src/domain/pvp/lineupChallenge). */
 export interface Challenge {
   id: string;
-  creator_id: string;
+  /** Null for a guest's challenge. */
+  creator_id: string | null;
   creator_name: string;
   creator_avatar: string | null;
   category: string;
-  pool: number[]; // player IDs in draft order
+  /** The players dealt, by id, in the order they came up. */
+  pool: number[];
   creator_roster: Roster;
-  creator_series: SeriesResult;
+  creator_series: ChallengeSeries;
   creator_team_rating: number;
-  challenger_id: string | null;
-  challenger_name: string | null;
-  challenger_avatar: string | null;
-  challenger_roster: Roster | null;
-  challenger_series: SeriesResult | null;
-  challenger_team_rating: number | null;
-  completed_at: string | null;
   created_at: string;
 }
 
-/** Create a "Beat my lineup" challenge from a finished game. */
-export async function createChallenge(
-  creatorId: string,
-  creatorName: string,
-  creatorAvatar: string | null,
-  category: string,
-  pool: Player[],
-  userRoster: Roster,
-  series: SeriesResult,
-): Promise<{ ok: true; id: string } | { ok: false; error: string }> {
-  if (!supabase) return { ok: false, error: "Not connected" };
-
-  const { data, error } = await supabase
-    .from("challenges")
-    .insert({
-      creator_id: creatorId,
-      creator_name: creatorName,
-      creator_avatar: creatorAvatar,
-      category,
-      pool: pool.map((p) => p.id),
-      creator_roster: userRoster,
-      creator_series: series,
-      creator_team_rating: teamStrength(userRoster),
-    })
-    .select("id")
-    .single();
-
-  if (error) return { ok: false, error: error.message };
-  return { ok: true, id: data.id };
+/** One try at a challenge. */
+export interface ChallengeAttempt {
+  id: string;
+  user_id: string | null;
+  name: string;
+  avatar: string | null;
+  roster: Roster;
+  series: ChallengeSeries;
+  team_rating: number;
+  created_at: string;
 }
 
-/** Fetch a challenge by ID. */
+type Result<T> = { ok: true } & T;
+
+/** Makes a challenge from a finished draft (/api/challenges): signed in, or as a guest with an optional name. */
+export async function createChallenge(
+  draft: ChallengeDraftInput,
+  guestName?: string | null,
+): Promise<Result<{ id: string }> | { ok: false; error: string }> {
+  return postAsCaller<{ id: string }>("/api/challenges", { draft, name: guestName ?? undefined });
+}
+
+/** Saves a try at a challenge (/api/challenges/[id]/attempts). */
+export async function submitAttempt(
+  challengeId: string,
+  draft: ChallengeDraftInput,
+  guestName?: string | null,
+): Promise<Result<{ id: string }> | { ok: false; error: string }> {
+  return postAsCaller<{ id: string }>(`/api/challenges/${encodeURIComponent(challengeId)}/attempts`, {
+    draft,
+    name: guestName ?? undefined,
+  });
+}
+
+/** A challenge and its tries, oldest first (everyone may read both). */
 export async function fetchChallenge(
   id: string,
-): Promise<{ ok: true; challenge: Challenge } | { ok: false; error: string }> {
+): Promise<{ ok: true; challenge: Challenge; attempts: ChallengeAttempt[] } | { ok: false; error: string }> {
   if (!supabase) return { ok: false, error: "Not connected" };
-
-  const { data, error } = await supabase.from("challenges").select("*").eq("id", id).single();
-
-  if (error || !data) return { ok: false, error: error?.message ?? "Not found" };
-  return { ok: true, challenge: data as Challenge };
-}
-
-/** Submit the challenger's result. */
-export async function completeChallenge(
-  challengeId: string,
-  challengerId: string,
-  challengerName: string,
-  challengerAvatar: string | null,
-  challengerRoster: Roster,
-  challengerSeries: SeriesResult,
-): Promise<{ ok: true } | { ok: false; error: string }> {
-  if (!supabase) return { ok: false, error: "Not connected" };
-
-  const { error } = await supabase
-    .from("challenges")
-    .update({
-      challenger_id: challengerId,
-      challenger_name: challengerName,
-      challenger_avatar: challengerAvatar,
-      challenger_roster: challengerRoster,
-      challenger_series: challengerSeries,
-      challenger_team_rating: teamStrength(challengerRoster),
-      completed_at: new Date().toISOString(),
-    })
-    .eq("id", challengeId);
-
-  if (error) return { ok: false, error: error.message };
-  return { ok: true };
+  const [c, a] = await Promise.all([
+    supabase
+      .from("challenges")
+      .select(
+        "id, creator_id, creator_name, creator_avatar, category, pool, creator_roster, creator_series, creator_team_rating, created_at",
+      )
+      .eq("id", id)
+      .single(),
+    supabase
+      .from("challenge_attempts")
+      .select("id, user_id, name, avatar, roster, series, team_rating, created_at")
+      .eq("challenge_id", id)
+      .order("created_at"),
+  ]);
+  if (c.error || !c.data) return { ok: false, error: c.error?.message ?? "Not found" };
+  if (a.error) return { ok: false, error: a.error.message };
+  return { ok: true, challenge: c.data as Challenge, attempts: (a.data ?? []) as ChallengeAttempt[] };
 }

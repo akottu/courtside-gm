@@ -1,14 +1,13 @@
 /**
- * Table public.challenges (db/schema/06-social.sql), "Beat my lineup", as
- * src/data/lineupChallenges.ts uses it: anyone reads a challenge; a signed-in
- * player creates their own; another signed-in player claims an unclaimed one
- * by filling in only the challenger's columns, as themselves.
+ * Tables public.challenges and public.challenge_attempts (db/schema/06-social.sql), "Beat my lineup": anyone reads a
+ * challenge and its tries; only the server writes them (/api/challenges), so no browser can create, take, change or
+ * delete one. A challenge's tries go with it; a taker's deleted account leaves their try without an account.
  */
 import { after, before, describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import type { PGlite } from "@electric-sql/pglite";
-import { asCaller, newPlayer, schemaDb } from "../../helpers/db";
+import { newPlayer, schemaDb } from "../../helpers/db";
 import { failureOf, player, selectAs, visitor } from "../../helpers/dbTrust/socialSite";
 
 // One describe per file, so its before/after open and close its database around
@@ -23,143 +22,100 @@ describe("social/challenges", () => {
   const CREATE = `insert into public.challenges
   (id, creator_id, creator_name, category, pool, creator_roster, creator_series, creator_team_rating)
   values ($1, $2, 'Creator', 'modern-day', '[]', '[]', '{}', 80)`;
-  const CLAIM = `update public.challenges set challenger_id = $2, challenger_name = 'Challenger',
-  challenger_roster = '[]', challenger_series = '{}', challenger_team_rating = 82, completed_at = now()
-  where id = $1`;
+  const TAKE = `insert into public.challenge_attempts (challenge_id, user_id, name, roster, series, team_rating)
+  values ($1, $2, 'Taker', '[]', '{}', 82)`;
 
-  /** Starting state: a stored, unclaimed challenge made by `creator`. */
-  async function storedChallenge(creator: string): Promise<string> {
+  /** Starting state: a challenge the server stored, made by `creator` (null: a guest). */
+  async function storedChallenge(creator: string | null): Promise<string> {
     const id = randomUUID();
     await db.query(CREATE, [id, creator]);
     return id;
   }
 
-  async function challenge(id: string) {
-    const r = await db.query<{ creator_id: string; challenger_id: string | null; creator_team_rating: string }>(
-      "select creator_id, challenger_id, creator_team_rating from public.challenges where id = $1",
-      [id],
-    );
-    return r.rows[0];
-  }
+  const attempts = async (id: string) =>
+    (
+      await db.query<{ user_id: string | null }>(
+        "select user_id from public.challenge_attempts where challenge_id = $1",
+        [id],
+      )
+    ).rows;
 
   // ── Happy path ────────────────────────────────────────────────────────────────
 
-  test("a signed-out visitor can read a challenge", async () => {
+  test("a signed-out visitor reads a challenge and every try at it", async () => {
     const id = await storedChallenge(await newPlayer(db));
-    const rows = await selectAs<{ id: string }>(db, visitor, "select id from public.challenges where id = $1", [id]);
-    assert.deepEqual(
-      rows.map((r) => r.id),
+    await db.query(TAKE, [id, await newPlayer(db)]);
+    await db.query(TAKE, [id, null]);
+    const c = await selectAs<{ id: string }>(db, visitor, "select id from public.challenges where id = $1", [id]);
+    const a = await selectAs<{ name: string }>(
+      db,
+      visitor,
+      "select name from public.challenge_attempts where challenge_id = $1",
       [id],
     );
+    assert.deepEqual(
+      c.map((r) => r.id),
+      [id],
+    );
+    assert.equal(a.length, 2);
   });
 
-  test("a signed-in player creates a challenge of their own", async () => {
-    const me = await newPlayer(db);
-    const id = randomUUID();
-    const stored = await asCaller(db, player(me), async (tx) => {
-      await tx.query(CREATE, [id, me]);
-      return (await tx.query<{ creator_id: string }>("select creator_id from public.challenges where id = $1", [id]))
-        .rows;
-    });
-    assert.deepEqual(stored, [{ creator_id: me }]);
+  test("a guest's challenge has no creator account, and many guests can take one", async () => {
+    const id = await storedChallenge(null);
+    await db.query(TAKE, [id, null]);
+    await db.query(TAKE, [id, null]);
+    assert.deepEqual(await attempts(id), [{ user_id: null }, { user_id: null }]);
   });
 
-  test("another player claims an unclaimed challenge as themselves", async () => {
-    const [creator, me] = [await newPlayer(db), await newPlayer(db)];
-    const id = await storedChallenge(creator);
-    const r = await asCaller(db, player(me), (tx) => tx.query(CLAIM, [id, me]));
-    assert.equal(r.affectedRows, 1);
+  test("deleting a challenge takes its tries with it", async () => {
+    const id = await storedChallenge(null);
+    await db.query(TAKE, [id, await newPlayer(db)]);
+    await db.query("delete from public.challenges where id = $1", [id]);
+    assert.deepEqual(await attempts(id), []);
   });
 
   // ── Sad path ─────────────────────────────────────────────────────────────────
 
-  test("a player can't create a challenge in someone else's name", async () => {
-    const [me, victim] = [await newPlayer(db), await newPlayer(db)];
-    const id = randomUUID();
-    assert.match((await failureOf(db, player(me), CREATE, [id, victim])) ?? "", /row-level security/);
-    assert.equal(await challenge(id), undefined);
-  });
-
-  test("a signed-out visitor can't create a challenge", async () => {
-    const someone = await newPlayer(db);
-    const id = randomUUID();
-    assert.match((await failureOf(db, visitor, CREATE, [id, someone])) ?? "", /permission denied/);
-    assert.equal(await challenge(id), undefined);
-  });
-
-  test("the creator can't claim their own challenge", async () => {
+  test("no browser can create a challenge, signed in or not", async () => {
     const me = await newPlayer(db);
-    const id = await storedChallenge(me);
-    const r = await asCaller(db, player(me), (tx) => tx.query(CLAIM, [id, me]));
-    assert.equal(r.affectedRows, 0);
+    for (const who of [player(me), visitor]) {
+      const id = randomUUID();
+      assert.match((await failureOf(db, who, CREATE, [id, me])) ?? "", /permission denied/);
+    }
   });
 
-  test("a challenge someone already claimed can't be claimed again", async () => {
-    const [creator, first, second] = [await newPlayer(db), await newPlayer(db), await newPlayer(db)];
-    const id = await storedChallenge(creator);
-    await db.query("update public.challenges set challenger_id = $2 where id = $1", [id, first]);
-    const r = await asCaller(db, player(second), (tx) => tx.query(CLAIM, [id, second]));
-    assert.equal(r.affectedRows, 0);
-    assert.equal((await challenge(id)).challenger_id, first);
-  });
-
-  test("a player can't claim a challenge in someone else's name", async () => {
-    const [creator, me, victim] = [await newPlayer(db), await newPlayer(db), await newPlayer(db)];
-    const id = await storedChallenge(creator);
-    assert.match((await failureOf(db, player(me), CLAIM, [id, victim])) ?? "", /row-level security/);
-    assert.equal((await challenge(id)).challenger_id, null);
-  });
-
-  test("a challenger can't change the creator's side of a challenge", async () => {
+  test("no browser can take a challenge, change it or delete it: only the server writes", async () => {
     const [creator, me] = [await newPlayer(db), await newPlayer(db)];
     const id = await storedChallenge(creator);
-    const err = await failureOf(db, player(me), "update public.challenges set creator_team_rating = 1 where id = $1", [
-      id,
-    ]);
-    assert.match(err ?? "", /permission denied/);
-    assert.equal(Number((await challenge(id)).creator_team_rating), 80);
+    assert.match((await failureOf(db, player(me), TAKE, [id, me])) ?? "", /permission denied/);
+    assert.match((await failureOf(db, visitor, TAKE, [id, null])) ?? "", /permission denied/);
+    for (const sql of [
+      "update public.challenges set creator_team_rating = 1 where id = $1",
+      "delete from public.challenges where id = $1",
+    ])
+      assert.match((await failureOf(db, player(creator), sql, [id])) ?? "", /permission denied/, sql);
+    assert.deepEqual(await attempts(id), []);
   });
 
-  test("a creator can't delete a challenge from the browser", async () => {
-    const me = await newPlayer(db);
-    const id = await storedChallenge(me);
-    assert.match(
-      (await failureOf(db, player(me), "delete from public.challenges where id = $1", [id])) ?? "",
-      /permission denied/,
-    );
-    assert.ok(await challenge(id));
-  });
-
-  test("a new challenge can't arrive already claimed by another player", async () => {
-    const [me, victim] = [await newPlayer(db), await newPlayer(db)];
-    const err = await failureOf(
-      db,
-      player(me),
-      `insert into public.challenges (creator_id, creator_name, category, pool, creator_roster, creator_series,
-         creator_team_rating, challenger_id, challenger_team_rating, completed_at)
-       values ($1, 'Me', 'modern-day', '[]', '[]', '{}', 99, $2, 10, now())`,
-      [me, victim],
-    );
-    assert.notEqual(err, null, "the forged, already-claimed challenge was stored");
+  test("a signed-in player's second try at one challenge is refused by the database too", async () => {
+    const [creator, me] = [await newPlayer(db), await newPlayer(db)];
+    const id = await storedChallenge(creator);
+    await db.query(TAKE, [id, me]);
+    await assert.rejects(db.query(TAKE, [id, me]), /duplicate key/);
+    assert.equal((await attempts(id)).length, 1);
   });
 
   // ── Invalid input ────────────────────────────────────────────────────────────
 
-  test("a challenge without a pool is refused", async () => {
-    const me = await newPlayer(db);
-    const err = await failureOf(
-      db,
-      player(me),
-      `insert into public.challenges (creator_id, creator_name, category, creator_roster, creator_series, creator_team_rating)
-     values ($1, 'Me', 'modern-day', '[]', '{}', 80)`,
-      [me],
-    );
-    assert.match(err ?? "", /null value in column "pool"/);
+  test("a try with no name, or a name longer than a GM name can be, is refused", async () => {
+    const id = await storedChallenge(null);
+    const sql = `insert into public.challenge_attempts (challenge_id, name, roster, series, team_rating)
+      values ($1, $2, '[]', '{}', 50)`;
+    await assert.rejects(db.query(sql, [id, ""]), /challenge_attempts_name_length/);
+    await assert.rejects(db.query(sql, [id, "x".repeat(25)]), /challenge_attempts_name_length/);
   });
 
-  test("claiming a challenge id that doesn't exist changes nothing", async () => {
-    const me = await newPlayer(db);
-    const r = await asCaller(db, player(me), (tx) => tx.query(CLAIM, [randomUUID(), me]));
-    assert.equal(r.affectedRows, 0);
+  test("a try at a challenge that doesn't exist is refused", async () => {
+    await assert.rejects(db.query(TAKE, [randomUUID(), null]), /foreign key/);
   });
 });

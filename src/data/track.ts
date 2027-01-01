@@ -16,7 +16,8 @@ import { LANDING_REFERRER_KEY } from "@/domain/draft/firstDraft";
  * (undo with ?notrack=0). Bots never run in a browser, so they're never counted.
  */
 
-export type FunnelEvent = "visit" | "came_back" | "draft_started" | "draft_finished" | "shared" | "first_draft_shown";
+export type FunnelEvent =
+  "visit" | "came_back" | "draft_started" | "draft_finished" | "shared" | "share_opened" | "first_draft_shown";
 type Props = Record<string, string | number | boolean | null>;
 
 const VID_KEY = "cgm-vid";
@@ -234,6 +235,12 @@ export function trackDraftFinished(extra: Props = {}) {
 export function trackShare(what: "card" | "score" | "challenge" | "invite" | "profile" | "video" | "rank") {
   if (typeof window === "undefined") return;
   track("shared", { what, place: placeOf(window.location.pathname) });
+}
+
+/** A result's "more ways to share" menu opened: with the shares, it tells looking-and-leaving from never looking. */
+export function trackShareMenuOpened() {
+  if (typeof window === "undefined") return;
+  track("share_opened", { place: placeOf(window.location.pathname) });
 }
 
 /** ?notrack=1 opts this browser out for good; ?notrack=0 opts back in. */

@@ -25,6 +25,8 @@ test("a player with no team this month sees an empty court, five open spots, and
   const { jp } = await playerWith(browser(), { path: "/" });
   const card = await openYourTeam(jp);
   await card.getByText("No team yet · claim a player off the board to start one").waitFor();
+  // The hint shows at once; the court waits for the pool data, so wait for its first spot before counting.
+  await card.getByText("Open", { exact: true }).first().waitFor();
   assert.equal(await card.getByText("Open", { exact: true }).count(), 5, "the five starting spots are open");
   assertNoPageErrors(jp, "no Franchise team");
   await jp.context.close();
