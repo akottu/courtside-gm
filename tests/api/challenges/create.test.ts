@@ -17,6 +17,12 @@ before(async () => {
   ({ POST } = await import("@/app/api/challenges/route"));
 });
 
+async function profileName(id: string): Promise<string> {
+  const { data, error } = await admin.from("profiles").select("display_name").eq("id", id).single();
+  if (error) throw new Error(error.message);
+  return data.display_name as string;
+}
+
 const make = (body: unknown, caller: Caller) => POST(challengePost("/api/challenges", body, caller));
 
 async function madeId(res: Response): Promise<string> {
@@ -30,10 +36,10 @@ async function madeId(res: Response): Promise<string> {
 test("a signed-in player makes a challenge: saved as theirs, under their profile's name, with the real players", async () => {
   const player = await newSignedInPlayer("Maker GM");
   const draft = realDraft();
-  const row = await challengeRow(await madeId(await make({ draft }, player)));
+  const row = await challengeRow(await madeId(await make({ draft, name: "Not Me" }, player)));
   assert.ok(row);
   assert.equal(row.creator_id, player.id);
-  assert.equal(row.creator_name, "Maker GM");
+  assert.equal(row.creator_name, await profileName(player.id), "the profile's name, not the one in the body");
   assert.deepEqual(row.pool, draft.pool);
   assert.deepEqual(row.creator_series, draft.series);
   const real = new Map(getPool(DEFAULT_POOL).map((p) => [p.id, p.rating]));
@@ -81,7 +87,7 @@ test("invalid drafts are refused (400) with the reason: a player who wasn't deal
   for (const [bad, error] of [
     [{ ...draft, roster: [{ playerId: 999_999_999, paid: 1 }, ...draft.roster.slice(1)] }, /wasn't dealt/],
     [{ ...draft, category: "made-up-pool" }, /player pool/],
-    [{ ...draft, series: { winner: "user", userWins: 3, cpuWins: 0 } }, /real score/],
+    [{ ...draft, series: { winner: "user", userWins: 3, cpuWins: 0 } }, /doesn't match its winner/],
   ] as const) {
     const res = await errorOf(await make({ draft: bad }, newGuest()));
     assert.equal(res.status, 400);

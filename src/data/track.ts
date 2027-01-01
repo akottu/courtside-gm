@@ -17,13 +17,7 @@ import { LANDING_REFERRER_KEY } from "@/domain/draft/firstDraft";
  */
 
 export type FunnelEvent =
-  | "visit"
-  | "came_back"
-  | "draft_started"
-  | "draft_finished"
-  | "shared"
-  | "share_opened"
-  | "first_draft_shown";
+  "visit" | "came_back" | "draft_started" | "draft_finished" | "shared" | "share_opened" | "first_draft_shown";
 type Props = Record<string, string | number | boolean | null>;
 
 const VID_KEY = "cgm-vid";

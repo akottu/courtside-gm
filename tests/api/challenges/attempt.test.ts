@@ -35,7 +35,8 @@ test("a signed-in player takes a challenge: their try is on its board, as them",
   assert.equal((await take(id, { draft: realDraft(false) }, taker)).status, 200);
   const [attempt] = await attemptsOf(id);
   assert.equal(attempt.user_id, taker.id);
-  assert.equal(attempt.name, "Taker GM");
+  const { data } = await admin.from("profiles").select("display_name").eq("id", taker.id).single();
+  assert.equal(attempt.name, data!.display_name, "under their profile's name");
   assert.deepEqual(attempt.series, realDraft(false).series);
 });
 
