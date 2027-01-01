@@ -8,6 +8,7 @@ import Avatar from "@/components/ui/Avatar";
 import Coins from "@/components/ui/Coins";
 import { CHALLENGE_PRIZES as CHALLENGE_REWARDS } from "@/domain/progression/coins";
 import type { ChallengeStandingRow } from "@/data/gameRecords";
+import { boardSlots } from "@/domain/progression/boardSlots";
 
 function formatResult(row: ChallengeStandingRow): string {
   // series_result is winner-first; show it from this player's side.
@@ -18,14 +19,13 @@ function formatResult(row: ChallengeStandingRow): string {
 interface ChallengeStandingsProps {
   rows: ChallengeStandingRow[];
   meId: string | null;
-  /** Show at most this many rows, plus the viewer's own row if it falls below. */
+  /** Rows tall: the top this many, or the top ones less two, a gap and the viewer's own row if it falls below. */
   limit?: number;
 }
 
 export default function ChallengeStandings({ rows, meId, limit = 10 }: ChallengeStandingsProps) {
   const myIndex = meId ? rows.findIndex((r) => r.user_id === meId) : -1;
-  const shown = rows.slice(0, limit);
-  const showMeBelow = myIndex >= limit;
+  const slots = boardSlots(rows.length, myIndex, limit);
 
   const renderRow = (row: ChallengeStandingRow, rank: number) => {
     const isMe = row.user_id === meId;
@@ -91,12 +91,19 @@ export default function ChallengeStandings({ rows, meId, limit = 10 }: Challenge
         <span className="w-14 shrink-0 text-right">Result</span>
         <span className="w-14 shrink-0 text-right">Team</span>
       </li>
-      {shown.map((row, i) => renderRow(row, i + 1))}
-      {showMeBelow && (
-        <>
-          <li className="text-center text-xs text-neutral-700">&middot; &middot; &middot;</li>
-          {renderRow(rows[myIndex], myIndex + 1)}
-        </>
+      {/* The top places, or the top three, a gap and you when you're further down: the same height either way. */}
+      {slots.map((s) =>
+        s === "gap" ? (
+          <li
+            key="gap"
+            aria-hidden
+            className="flex h-[54px] items-center justify-center text-base tracking-[0.4em] text-neutral-600"
+          >
+            &middot;&middot;&middot;
+          </li>
+        ) : (
+          renderRow(rows[s], s + 1)
+        ),
       )}
     </ol>
   );

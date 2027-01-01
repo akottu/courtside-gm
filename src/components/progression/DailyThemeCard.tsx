@@ -1,5 +1,6 @@
 "use client";
 
+import { boardSlots } from "@/domain/progression/boardSlots";
 import RankLine from "./RankLine";
 import ShareRankButton from "./ShareRankButton";
 import { rankShareText, siteLink } from "@/domain/progression/rankShare";
@@ -278,14 +279,23 @@ export default function DailyThemeCard({
                 <span className="w-14 shrink-0 text-right">Result</span>
                 <span className="w-14 shrink-0 text-right">Team</span>
               </li>
-              {[
-                ...entries.map((e, i) => ({ e, i })),
-                ...(mine && myRank > PAID ? [{ e: mine, i: myRank - 1 }] : []),
-              ].map(({ e, i }) => {
+              {/* The top five, or the top three, a gap and you when you're further down: the same height either way. */}
+              {boardSlots(ranked?.length ?? 0, myRank - 1, PAID).map((slot) => {
+                if (slot === "gap")
+                  return (
+                    <li
+                      key="gap"
+                      aria-hidden
+                      className="flex h-[54px] items-center justify-center text-base tracking-[0.4em] text-neutral-600"
+                    >
+                      &middot;&middot;&middot;
+                    </li>
+                  );
+                const e = ranked![slot];
+                const i = slot;
                 const isMe = user?.id === e.userId;
                 return (
                   <Fragment key={e.gameId}>
-                    {i >= PAID && <li className="text-center text-xs text-neutral-700">&middot; &middot; &middot;</li>}
                     <li
                       onClick={(ev) => {
                         if ((ev.target as HTMLElement).closest("a")) return;

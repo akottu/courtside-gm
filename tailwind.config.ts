@@ -17,7 +17,7 @@ const config: Config = {
       // Use these, never a font by name (tests/config/fontStyles.test.ts). Body text needs no class.
       fontFamily: {
         /** Body text: paragraphs, descriptions, anything without a style of its own. */
-        sans: font("zilla-slab", "Georgia", "serif"),
+        sans: font("titillium-web", "Arial", "sans-serif"),
         /** Page titles (one per page) and the series result headline. Capitals only. */
         title: font("bungee", "Impact", "sans-serif"),
         /** Card, section and challenge titles. Capitals only. */
@@ -63,7 +63,7 @@ const config: Config = {
         /** A recap's headline. */
         recaphead: font("bangers", "Impact", "sans-serif"),
         /** A recap's story. */
-        recapstory: font("zilla-slab", "Georgia", "serif"),
+        recapstory: font("titillium-web", "Arial", "sans-serif"),
         /** The wordmark (components/ui/Wordmark). */
         logo: font("bungee", "Impact", "sans-serif"),
       },

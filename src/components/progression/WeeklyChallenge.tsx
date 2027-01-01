@@ -21,7 +21,6 @@ import { useAuth } from "@/hooks/AuthContext";
 import { useMounted } from "@/hooks/useMounted";
 import { currentChallenge, previousChallenge, timeLeft } from "@/domain/progression/weeklyChallenge";
 import { CHALLENGE_PRIZES } from "@/domain/progression/coins";
-import Coins from "@/components/ui/Coins";
 import { fetchChallengeStandings, type ChallengeStandingRow } from "@/data/gameRecords";
 import { isSupabaseConfigured, supabase } from "@/data/supabase";
 import { readCached, useIsoLayoutEffect, writeCached } from "@/hooks/useCachedState";
@@ -160,8 +159,7 @@ export default function WeeklyChallenge({
         <p className="text-[15px] text-neutral-300">You didn&rsquo;t play last week&rsquo;s challenge.</p>
       ) : (
         <p className="text-[15px] text-neutral-300">
-          Same draft for everyone &middot; stars only &middot; your best try counts &middot; 1st wins{" "}
-          <Coins amount={REWARDS[0]} />
+          Same draft for everyone &middot; stars only &middot; your best try counts
         </p>
       )}
       <div className="mt-1 flex items-start gap-2">
