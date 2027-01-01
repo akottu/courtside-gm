@@ -35,8 +35,6 @@ interface GameContextValue {
   fromLink: boolean;
   /** A guest's first draft (src/domain/draft/firstDraft): coached on the board, its result points onward. */
   firstDraft: boolean;
-  /** The pool of players used in this draft (for challenge link creation). */
-  draftPool: Player[] | null;
   startDraft: (
     category: CategoryId | string,
     challengeWeek?: string | null,
@@ -78,7 +76,6 @@ export function GameProvider({ children }: { children: ReactNode }) {
   const [beatMyLineupId, setBeatMyLineupId] = useState<string | null>(null);
   const [fromLink, setFromLink] = useState(false);
   const [firstDraft, setFirstDraft] = useState(false);
-  const [draftPool, setDraftPool] = useState<Player[] | null>(null);
   // The seed this game draws from after its pool (a Weekly Challenge try's own roll), kept for a resume.
   const [rollSeed, setRollSeed] = useState<string | null>(null);
 
@@ -96,7 +93,6 @@ export function GameProvider({ children }: { children: ReactNode }) {
     dailyDate,
     beatMyLineupId,
     // The whole pool drafted from (a Beat My Lineup link is made from it).
-    draftPool,
     // From a shared pool link or a replay: the server lets its pool through.
     fromLink,
     firstDraft,
@@ -111,7 +107,6 @@ export function GameProvider({ children }: { children: ReactNode }) {
       challengeWeek?: string | null;
       dailyDate?: string | null;
       beatMyLineupId?: string | null;
-      draftPool?: Player[] | null;
       fromLink?: boolean;
       firstDraft?: boolean;
       rollSeed?: string | null;
@@ -122,7 +117,6 @@ export function GameProvider({ children }: { children: ReactNode }) {
     setChallengeWeek(extra.challengeWeek ?? null);
     setDailyDate(extra.dailyDate ?? null);
     setBeatMyLineupId(extra.beatMyLineupId ?? null);
-    setDraftPool(extra.draftPool ?? saved.draft.pool);
     setFromLink(extra.fromLink === true);
     setFirstDraft(extra.firstDraft === true);
     setSeries(null);
@@ -162,7 +156,6 @@ export function GameProvider({ children }: { children: ReactNode }) {
         d = reshuffled(d);
       }
       setRollSeed(roll);
-      setDraftPool(d.pool);
       setDraft(d);
     },
     [setDraft],
@@ -178,7 +171,6 @@ export function GameProvider({ children }: { children: ReactNode }) {
       setFirstDraft(false);
       setCategory(themeId);
       setSeries(null);
-      setDraftPool(pool);
       setRollSeed(null);
       setDraft(createDraftFromPool(themeId, pool, ["user"], false, dailyCpu(dateLabel)));
     },
@@ -196,7 +188,6 @@ export function GameProvider({ children }: { children: ReactNode }) {
       setFirstDraft(false);
       setCategory(category);
       setSeries(null);
-      setDraftPool(pool);
       setDraft(createDraftFromPool(category, pool, ["user"], true));
     },
     [setDraft],
@@ -244,7 +235,6 @@ export function GameProvider({ children }: { children: ReactNode }) {
     setBeatMyLineupId(null);
     setFromLink(false);
     setFirstDraft(false);
-    setDraftPool(null);
     setCategory(null);
     setDraft(null);
     setSeries(null);
@@ -262,7 +252,6 @@ export function GameProvider({ children }: { children: ReactNode }) {
         beatMyLineupId,
         fromLink,
         firstDraft,
-        draftPool,
         startDraft,
         startDailyDraft,
         startChallengeDraft,
