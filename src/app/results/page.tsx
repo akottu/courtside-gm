@@ -19,6 +19,8 @@ import { useSeriesRecap } from "@/hooks/useSeriesRecap";
 
 import { draftBoxScores } from "@/domain/simulation/draftBoxScores";
 import SeriesResult from "@/components/results/SeriesResult";
+import WinChanceBar from "@/components/results/WinChanceBar";
+import { seriesOddsGoingIn } from "@/domain/simulation/goingIn";
 import DraftHighlights from "@/components/draft/DraftHighlights";
 import DraftHistory from "@/components/draft/DraftHistory";
 import GameSaveIndicator from "@/components/results/GameSaveIndicator";
@@ -209,6 +211,10 @@ export default function ResultsPage() {
                 Power <strong className="font-power">{userFinal.toFixed(1)}</strong> vs{" "}
                 <span className="font-power">{cpuFinal.toFixed(1)}</span>
               </p>
+              <WinChanceBar
+                odds={seriesOddsGoingIn(draft.userRoster, draft.cpuRoster, category)}
+                won={series.winner === "user"}
+              />
             </>
           }
           narrative={recap.text}
