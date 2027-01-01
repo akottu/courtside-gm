@@ -1,6 +1,6 @@
 # src/app/: pages and API routes
 
-Next.js App Router. A folder is a URL: `app/profile/page.tsx` is `/profile`; `app/api/purchase/route.ts` is `POST /api/purchase`.
+Next.js App Router. A folder is a URL: `app/results/page.tsx` is `/results`; `app/api/purchase/route.ts` is `POST /api/purchase`.
 
 **`(site)/`** is a route group (not part of the URL): `app/(site)/profile/page.tsx` is still `/profile`. Its `layout.tsx` renders the site header, so pages inside it don't. Draft screens, `match/`, `group/` and `results/` stay outside because they hide the header during a draft.
 

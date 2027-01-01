@@ -11,7 +11,7 @@ How pages, components and hooks are written in Courtside GM (Next.js 14 App Rout
 - **Props in, events out.** A component receives data through props and reports actions through callback props (`onBid`, `onClose`). It does not fetch data or call Supabase itself.
 - **Type props** with a `type` or `interface` next to the component. Optional props have sensible defaults.
 - **Keep components small.** Over ~250 lines, split it into sub-components or move logic into a hook.
-- **Group by feature.** Components used by one feature live in its folder (`components/draft/`, `components/group/`). Shared building blocks (button, modal, page shell, centered message) live in `src/components/ui/index`.
+- **Group by feature.** Components used by one feature live in its folder (`components/draft/`, `components/group/`). Anything with a role on screen that more than one feature uses (a label, a button, a card, a board row) is a kit part in `src/components/kit/` (section 12). `components/ui/` holds the shared pieces not yet moved into the kit, and the helpers that draw nothing themselves (icons, sounds, popover placement).
 - No unused props, and no components that nothing imports.
 
 ## 2. Pages (App Router)
@@ -95,7 +95,7 @@ Pick the smallest home for each piece of state:
 - **Font sizes come from the scale.** Small print is `text-2xs` (11px), `text-3xs` (10px), `text-4xs` (9px); no `text-[11px]`. A display size used once may stay arbitrary; give it a token when it repeats.
 - **Z-index comes from the named scale:** `z-sticky` (10), `z-header` (20), `z-popover` (30), `z-float` (40), `z-overlay` (50), `z-toast` (60). Dialogs use `<Modal>`, which sits above all of them without a z-index.
 - **Rule numbers in copy** come from the constants: `STARTING_BUDGET`, `ROSTER_SIZE`, `DEFAULT_POOL` (`domain/types.ts`), `SERIES_GAMES` (`domain/simulation/simulation.ts`).
-- Repeated class strings (primary button, card) become a shared component in `src/components/ui/index`, not a copied constant.
+- Repeated class strings (primary button, card) become a kit part (section 12), not a copied constant.
 - Responsive: mobile first; add `sm:`/`md:` for larger screens.
 
 ## 9. Images and fonts
@@ -119,3 +119,16 @@ Check every change at phone (390), tablet (820) and desktop (1280) widths before
 - **Type by role** (section 9): body and tips in the body font; ratings, rating adjustments and weights (×1.5) in the rating font; money, coins, power and other numbers in their number styles; player names in `font-player` (capitals); GM names in `font-username`; all-caps eyebrows in `font-label`. Small print (`text-xs` and below) is for meta lines only, never for a sentence someone is meant to read: hints like "Tap a series to…" are `text-sm` body text.
 - **Matching sizes.** Things side by side line up: cards in a row are the same height (a short board shows placeholder rows or a gap row to keep its height), the ends of a rating bar are one fixed width on every card, court and bench alike, and a column of numbers shares one width.
 - **Say less.** No prize amounts repeated where the standings already show them, no emojis in notifications, no labels that restate the obvious.
+
+## 12. The UI kit: one home for every look
+
+The kit (`src/components/kit/`, listed in its CLAUDE.md) is how "same thing, same look" stays true as the site grows.
+
+- **Everything on screen has a role,** and each role is one kit part: text (title, card title, eyebrow, body, meta line, player name, GM name, money, rating, stat), actions (button in its variants, icon action, text link), containers (card, panel, well, dialog) and game parts (player card, court, bench, standings row, tip, chip).
+- **The part is the only place its look is set:** font, size, case, letter-spacing, weight, padding, radius, border and its default colours. A screen never restates any of them.
+- **Variants are a closed, typed list:** `<Button variant="primary" | "secondary" | "quiet" | "danger">`, `<Eyebrow tone="brand">`. A new look is a new variant in the part, reviewed once, never a class added at one call site.
+- **`className` on a kit part is for placement only:** margin, width, grid or flex placement, `hidden`/`md:block`. Never a font, size, colour or padding; the lint rule checks.
+- **Compose, don't fork.** A feature builds its piece out of kit parts (`FranchiseCard` is a `Card` with an `Eyebrow` and a `Board`). If a kit part nearly fits, add the variant or slot it lacks; don't copy it.
+- **Adding a role:** only when no existing one fits. Add the part and its row in kit/CLAUDE.md, show it on the kit page, and move every hand-styled copy onto it in the same PR, so there is never an old and a new way side by side.
+- **The kit page** (`/admin/kit`, built in refactor phase 0) shows every part in every variant; check it at 390, 820 and 1280 after changing a part, since the change lands everywhere at once.
+- **Enforced** (from refactor phase 0): outside `kit/` a lint rule refuses font-role classes (`font-title`, `font-label`…) and text sizes (`text-xs`…). Files not yet moved are listed in `.eslintrc.json`, and the list only shrinks.
