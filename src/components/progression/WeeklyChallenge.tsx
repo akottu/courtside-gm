@@ -212,24 +212,21 @@ export default function WeeklyChallenge({
           </p>
           {failed ? (
             <p className="text-xs text-neutral-600 md:self-start">Standings are unavailable right now.</p>
-          ) : rows === null ? (
-            <div className="flex flex-col gap-1.5 md:self-start">
-              {Array.from({ length: 3 }).map((_, i) => (
-                <div key={i} className="h-[54px] animate-pulse rounded-xl bg-neutral-900/70" />
-              ))}
-            </div>
-          ) : rows.length === 0 ? (
-            <p className="rounded-xl border border-neutral-800 bg-neutral-900/40 px-4 py-5 text-center text-xs text-neutral-500 md:self-start">
-              {tab === "this" ? "No entries yet. Be the first on the board." : "Nobody played last week's challenge."}
-            </p>
           ) : (
             <div className="min-w-0 md:self-start">
-              <ChallengeStandings rows={rows} meId={user?.id ?? null} limit={5} />
-              {user && !mine && !past && (
-                <ol className="mt-1.5 flex flex-col gap-1.5">
-                  <UnrankedRow name={displayName ?? "You"} avatar={avatarUrl} note="No try yet this week" below />
-                </ol>
-              )}
+              <ChallengeStandings
+                rows={rows}
+                meId={user?.id ?? null}
+                limit={5}
+                emptyNote={
+                  tab === "this" ? "No entries yet. Be the first on the board." : "Nobody played last week's challenge."
+                }
+                after={
+                  rows && user && !mine && !past ? (
+                    <UnrankedRow name={displayName ?? "You"} avatar={avatarUrl} note="No try yet this week" below />
+                  ) : undefined
+                }
+              />
             </div>
           )}
         </>

@@ -1,6 +1,6 @@
 /**
  * A home card's short standings (src/domain/progression/boardSlots): the top five, or the top three, a gap and the
- * viewer when they're further down, always five rows tall.
+ * viewer when they're further down, always five rows tall; with `fill`, a short board's free places are open rows.
  */
 import assert from "node:assert/strict";
 import { test } from "node:test";
@@ -21,9 +21,20 @@ test("a board shorter than five shows everyone", () => {
   assert.deepEqual(boardSlots(0, -1, 5), []);
 });
 
+test("with fill, a short board shows everyone, then an open row for each free place, five rows in all", () => {
+  assert.deepEqual(boardSlots(2, 1, 5, true), [0, 1, "open", "open", "open"]);
+  assert.deepEqual(boardSlots(0, -1, 5, true), ["open", "open", "open", "open", "open"]);
+});
+
+test("with fill, a full board and a viewer below it are unchanged: fill only adds open places", () => {
+  assert.deepEqual(boardSlots(12, 3, 5, true), [0, 1, 2, 3, 4]);
+  assert.deepEqual(boardSlots(12, 7, 5, true), [0, 1, 2, "gap", 7]);
+});
+
 test("nonsense sizes show nothing, and a place past the board's end is ignored", () => {
   assert.deepEqual(boardSlots(10, 2, 2), []);
   assert.deepEqual(boardSlots(-1, 0, 5), []);
   assert.deepEqual(boardSlots(5.5, 0, 5), []);
   assert.deepEqual(boardSlots(6, 9, 5), [0, 1, 2, 3, 4]);
+  assert.deepEqual(boardSlots(10, 2, 2, true), [], "fill can't rescue a nonsense size");
 });

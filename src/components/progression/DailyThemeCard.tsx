@@ -1,13 +1,9 @@
 "use client";
 
-import { boardSlots } from "@/domain/progression/boardSlots";
 import RankLine from "./RankLine";
 import ShareRankButton from "./ShareRankButton";
-import { rankShareText, siteLink } from "@/domain/progression/rankShare";
+import { rankShareText, resultFromSide, siteLink } from "@/domain/progression/rankShare";
 import { ThemeMark } from "@/components/ui/TeamBadge";
-import RowHeader from "@/components/ui/RowHeader";
-import GmTitle from "@/components/ui/GmTitle";
-import GmLabel from "@/components/ui/GmLabel";
 import { EVENT_ICONS } from "@/components/home/eventSymbols";
 import EventInfo, { prizeLine } from "@/components/home/EventInfo";
 import Icon from "@/components/ui/Icon";
@@ -15,10 +11,9 @@ import ChallengeCard from "@/components/home/ChallengeCard";
 import ChallengeHeading from "@/components/home/ChallengeHeading";
 import { challengeButton, challengeSideButton } from "@/components/home/challengeTones";
 
-import { Fragment, useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import Avatar from "@/components/ui/Avatar";
 import { useAuth } from "@/hooks/AuthContext";
 import { dailyTheme } from "@/domain/progression/dailyThemes";
 import { dailyCpu, dailyRanksLosses } from "@/domain/progression/boardLevels";
@@ -31,6 +26,8 @@ import { readCached, useIsoLayoutEffect, writeCached } from "@/hooks/useCachedSt
 import { loadDailyBoard, type DailyEntry } from "@/data/homeLoaders";
 import { useHomeNow, useHomeSeed } from "@/components/home/HomeSeed";
 import UnrankedRow from "./UnrankedRow";
+import StandingsBoard, { type BoardColumn } from "./StandingsBoard";
+import StandingsRow from "./StandingsRow";
 import { useMounted } from "@/hooks/useMounted";
 import { timeLeft } from "@/domain/progression/weeklyChallenge";
 
@@ -38,6 +35,7 @@ type LeaderboardEntry = DailyEntry;
 
 const REWARDS = DAILY_PRIZES;
 const PAID = REWARDS.length;
+const COLUMNS: BoardColumn[] = [{ label: "Result" }, { label: "Team" }];
 
 type Tab = "today" | "yesterday";
 
@@ -47,11 +45,6 @@ function easternDayStart(now: Date): Date {
   const diffMs = now.getTime() - inEastern.getTime();
   inEastern.setHours(0, 0, 0, 0);
   return new Date(inEastern.getTime() + diffMs);
-}
-
-function formatResult(result: string, won: boolean): string {
-  const [hi, lo] = result.split("-");
-  return won ? `W ${hi}-${lo}` : `L ${lo}-${hi}`;
 }
 
 /**
@@ -103,7 +96,6 @@ export default function DailyThemeCard({
     setBoards({});
   }
   const ranked = boards[tab] ?? null;
-  const entries = ranked ? ranked.slice(0, PAID) : null;
   const [ownExpanded, setOwnExpanded] = useState(false);
   const expanded = expandedProp ?? ownExpanded;
   const toggle = onToggle ?? (() => setOwnExpanded((v) => !v));
@@ -252,105 +244,60 @@ export default function DailyThemeCard({
             {past ? "Ranked" : "Live standings · ranked"} by{" "}
             {boardNewRules ? "result, then power" : "power · wins only"}
           </p>
-          {entries === null ? (
-            <div className="flex flex-col gap-1.5 md:self-start">
-              {Array.from({ length: 3 }).map((_, i) => (
-                <div key={i} className="h-[54px] animate-pulse rounded-xl bg-neutral-900/70" />
-              ))}
-            </div>
-          ) : entries.length === 0 ? (
-            <p className="rounded-xl md:self-start border border-neutral-800 bg-neutral-900/40 px-4 py-5 text-center text-xs text-neutral-500">
-              {tab === "today"
-                ? newRules
-                  ? "No games yet today. Be the first on the board."
-                  : "No wins yet today. Be the first on the board."
-                : boardNewRules
-                  ? "Nobody played yesterday's draft."
-                  : "Nobody won yesterday's draft."}
-            </p>
-          ) : (
-            <ol className="flex flex-col gap-1.5 md:self-start">
-              <li
-                aria-hidden
-                className="flex items-center gap-3 px-3 text-3xs font-bold uppercase tracking-wider text-neutral-600"
-              >
-                <span className="w-5 shrink-0 text-center">#</span>
-                <span className="flex-1 pl-[38px]">GM</span>
-                <span className="w-14 shrink-0 text-right">Result</span>
-                <span className="w-14 shrink-0 text-right">Team</span>
-              </li>
-              {/* The top five, or the top three, a gap and you when you're further down: the same height either way. */}
-              {boardSlots(ranked?.length ?? 0, myRank - 1, PAID).map((slot) => {
-                if (slot === "gap")
-                  return (
-                    <li
-                      key="gap"
-                      aria-hidden
-                      className="flex h-[54px] items-center justify-center text-base tracking-[0.4em] text-neutral-600"
-                    >
-                      &middot;&middot;&middot;
-                    </li>
-                  );
-                const e = ranked![slot];
-                const i = slot;
-                const isMe = user?.id === e.userId;
+          <div className="min-w-0 md:self-start">
+            <StandingsBoard
+              columns={COLUMNS}
+              rows={ranked ? ranked.length : null}
+              myIndex={myRank - 1}
+              limit={PAID}
+              emptyNote={
+                tab === "today"
+                  ? newRules
+                    ? "No games yet today. Be the first on the board."
+                    : "No wins yet today. Be the first on the board."
+                  : boardNewRules
+                    ? "Nobody played yesterday's draft."
+                    : "Nobody won yesterday's draft."
+              }
+              renderRow={(i) => {
+                const e = ranked![i];
                 return (
-                  <Fragment key={e.gameId}>
-                    <li
-                      onClick={(ev) => {
-                        if ((ev.target as HTMLElement).closest("a")) return;
-                        router.push(`/game/${e.gameId}`);
-                      }}
-                      className={`relative flex h-[54px] cursor-pointer items-center gap-3 overflow-hidden rounded-xl border px-3 transition ${
-                        isMe
-                          ? "border-brand-500/50 bg-brand-500/5 hover:border-brand-500/40"
-                          : "border-neutral-800 bg-neutral-900/40 hover:border-brand-500/40"
+                  <StandingsRow
+                    key={e.gameId}
+                    rank={i + 1}
+                    userId={e.userId}
+                    name={e.displayName}
+                    avatar={e.avatarUrl}
+                    nickname={e.gmTitle}
+                    isMe={user?.id === e.userId}
+                    onOpen={() => router.push(`/game/${e.gameId}`)}
+                  >
+                    <span
+                      className={`w-14 shrink-0 text-right font-num text-xs font-bold ${
+                        e.userWon ? "text-emerald-400" : "text-red-400"
                       }`}
                     >
-                      <RowHeader style={e.avatarUrl} />
-                      <span className="relative w-5 shrink-0 text-center font-num text-xs font-bold text-neutral-500">
-                        {i + 1}
-                      </span>
-                      <Avatar name={e.displayName} url={e.avatarUrl} size={26} className="relative" />
-                      <Link
-                        href={`/profile/${e.userId}`}
-                        className="relative flex min-w-0 flex-1 cursor-pointer flex-col text-left underline-offset-2 transition hover:underline"
-                      >
-                        <span className="flex min-w-0 items-center gap-1.5">
-                          <GmLabel
-                            name={e.displayName}
-                            style={e.avatarUrl}
-                            className="text-sm font-semibold text-white"
-                          />
-                          {isMe && <span className="text-3xs font-bold uppercase text-brand-400">you</span>}
-                        </span>
-                        {e.gmTitle && <GmTitle title={e.gmTitle} />}
-                      </Link>
-                      <span
-                        className={`w-14 shrink-0 text-right font-num text-xs font-bold ${
-                          e.userWon ? "text-emerald-400" : "text-red-400"
-                        }`}
-                      >
-                        {formatResult(e.seriesResult, e.userWon)}
-                      </span>
-                      <span className="flex w-14 shrink-0 flex-col items-end leading-tight">
-                        <span className="font-power text-sm font-bold text-brand-400">{e.avgRating.toFixed(1)}</span>
-                        {i < PAID && <Coins amount={REWARDS[i]} className="text-3xs" />}
-                      </span>
-                    </li>
-                  </Fragment>
+                      {resultFromSide(e.seriesResult, e.userWon)}
+                    </span>
+                    <span className="flex w-14 shrink-0 flex-col items-end leading-tight">
+                      <span className="font-power text-sm font-bold text-brand-400">{e.avgRating.toFixed(1)}</span>
+                      {i < PAID && <Coins amount={REWARDS[i]} className="text-3xs" />}
+                    </span>
+                  </StandingsRow>
                 );
-              })}
-              {user && !mine && !past && (
-                <UnrankedRow
-                  name={displayName ?? "You"}
-                  avatar={avatarUrl}
-                  note={newRules ? "No game yet today" : "No win yet today"}
-                  below={entries.length > 0}
-                />
-              )}
-            </ol>
-          )}
+              }}
+              after={
+                ranked && user && !mine && !past ? (
+                  <UnrankedRow
+                    name={displayName ?? "You"}
+                    avatar={avatarUrl}
+                    note={newRules ? "No game yet today" : "No win yet today"}
+                    below
+                  />
+                ) : undefined
+              }
+            />
+          </div>
         </>
       )}
     </ChallengeCard>
