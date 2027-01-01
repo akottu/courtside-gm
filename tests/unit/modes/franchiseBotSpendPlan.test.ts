@@ -4,6 +4,7 @@
  * much it can spend now, how flush it is, the most it pays for one lot, and
  * how likely it is to shop in a pass.
  */
+import { BOT_PASSES_PER_DAY } from "@/domain/pvp/botSchedule";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { botSpendPlan } from "@/domain/modes/franchiseBotSpend";
@@ -34,8 +35,8 @@ test("early in the month with 13 spots to fill it isn't flush, spreads its money
   assert.equal(plan.flush, 0);
   // 2.5 shares of $50 over 13 spots.
   assert.equal(plan.mostForOne, 9);
-  // Twice the 14 signings it needs over 30 days, spread over 72 passes a day.
-  close(plan.shopChance, 28 / 30 / 72);
+  // Twice the 14 signings it needs over 30 days, spread over the day's passes.
+  close(plan.shopChance, 28 / 30 / BOT_PASSES_PER_DAY);
 });
 
 test("money piling up past what its open spots need makes it pay more for one and shop more often", () => {
@@ -44,7 +45,7 @@ test("money piling up past what its open spots need makes it pay more for one an
   close(plan.flush, 0.8);
   // As much as it likes, short of the $1 each the other 4 spots need.
   assert.equal(plan.mostForOne, 116);
-  close(plan.shopChance, 10 / 15 / 72 + 0.25 * 0.8);
+  close(plan.shopChance, 10 / 15 / BOT_PASSES_PER_DAY + 0.25 * 0.8);
 });
 
 // ── Sad ──────────────────────────────────────────────────────────────

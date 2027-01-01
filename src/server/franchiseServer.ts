@@ -805,7 +805,7 @@ export async function finishedMonths(db: SupabaseClient): Promise<{ month: strin
 let lastBotPass = 0;
 
 /**
- * The bots' front offices (from src/server/botTick, at most every 20 minutes):
+ * The bots' front offices (from src/server/botTick, once a pass, about hourly):
  * each shows up most days, and claims a player when his price has fallen
  * far enough below what he's worth to it and he makes its team better.
  * Sharper bots wait for better bargains.

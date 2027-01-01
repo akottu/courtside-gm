@@ -1,14 +1,16 @@
-# The AI GMs run here, not on the site: a pass every 20 minutes (src/server/botTick,
+# The AI GMs run here, not on the site: a pass about hourly (src/server/botTick,
 # also playing the day's scheduled games) and the nightly backfill
 # (src/app/api/cron/backfill). On the site their CPU time counted against the
 # host's free allowance and got the site paused; GitHub Actions are free for
 # this public repo. Needs the repo secrets NEXT_PUBLIC_SUPABASE_URL and
-# SUPABASE_SERVICE_ROLE_KEY. GitHub may run a scheduled job late or skip one;
-# a pass only does what's already due, so a late one catches up.
+# SUPABASE_SERVICE_ROLE_KEY. The passes are started by a cron-job.org job every 59
+# minutes (workflow_dispatch; CLAUDE.md, "What starts the bots"): GitHub's own
+# schedule ran late or not at all, and on top of the job it only added passes, each
+# a burst of database requests. The nightly backfill keeps its schedule here. A
+# pass only does what's already due, so a late one catches up.
 name: Bots
 on:
   schedule:
-    - cron: "*/20 * * * *"
     - cron: "50 4 * * *"
   workflow_dispatch:
     inputs:

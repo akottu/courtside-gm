@@ -451,26 +451,26 @@ function tellOpponent(m: MatchRow, botId: string | null) {
   if (opp) notify(opp, "your_turn", `${name ?? "Your opponent"} made a move`, "It's your turn", `/match/${m.id}`);
 }
 
-async function playCpuSeats(db: SupabaseClient, id: string): Promise<void> {
+async function playCpuSeats(db: SupabaseClient, id: string): Promise<MatchRow | null> {
   for (let step = 0; step < 12; step++) {
     const m = await loadMatch(db, id);
-    if (m.status !== "active" || !m.state) return;
+    if (m.status !== "active" || !m.state) return m;
     const cpu = cpuSides(m);
-    if (cpu.length === 0) return;
+    if (cpu.length === 0) return m;
     // The CPU covering for two absent people calls it off; two bots play it out.
     if (cpu.length === 2 && !botVsBot(m)) {
       await writeMatch(db, m, { status: "cancelled" });
-      return;
+      return null;
     }
     const s = m.state;
     if (s.phase === "nominating" && s.nomination) {
       // A CPU or bot seat's turn to nominate: it puts a player up and bids on them in one move.
       const nominator = s.nomination.next;
       const uid = m[seat(nominator).id];
-      if (!cpu.includes(nominator) || !seatReady(m, uid)) return;
+      if (!cpu.includes(nominator) || !seatReady(m, uid)) return m;
       const skill = botOf(uid ?? "")?.skill ?? "all-star";
       const pid = cpuNominationIdFor(m, nominator, skill);
-      if (pid === null) return;
+      if (pid === null) return m;
       const patch = nominatePatch(m, uid as string, pid);
       if (!(await writeMatch(db, m, patch))) continue;
       if (s.snake || s.cut || s.pick || tagging(s)) {
@@ -489,9 +489,9 @@ async function playCpuSeats(db: SupabaseClient, id: string): Promise<void> {
       continue;
     }
     if (s.phase === "placing") {
-      if (!s.pendingSide || !cpu.includes(s.pendingSide)) return;
+      if (!s.pendingSide || !cpu.includes(s.pendingSide)) return m;
       const placer = m[seat(s.pendingSide).id];
-      if (!seatReady(m, placer)) return;
+      if (!seatReady(m, placer)) return m;
       const patch = autoPlacePatch(m);
       if (await writeMatch(db, m, patch)) {
         await finishMatch(db, m, patch);
@@ -501,9 +501,9 @@ async function playCpuSeats(db: SupabaseClient, id: string): Promise<void> {
     }
     if (s.phase === "stealing") {
       // A CPU or bot seat decides on a steal at its own level.
-      if (!s.pendingSide || !cpu.includes(s.pendingSide)) return;
+      if (!s.pendingSide || !cpu.includes(s.pendingSide)) return m;
       const thief = m[seat(s.pendingSide).id];
-      if (!seatReady(m, thief)) return;
+      if (!seatReady(m, thief)) return m;
       const patch = stealPatch(m, thief as string, cpuStealFor(m, botOf(thief ?? "")?.skill ?? "all-star"));
       if (await writeMatch(db, m, patch)) {
         await finishMatch(db, m, patch);
@@ -513,9 +513,9 @@ async function playCpuSeats(db: SupabaseClient, id: string): Promise<void> {
     }
     if (s.phase === "bidding" && s.war) {
       // Bidding War: a CPU or bot seat on its turn raises within its bid on him, or drops out.
-      if (!cpu.includes(s.war.turn)) return;
+      if (!cpu.includes(s.war.turn)) return m;
       const uid = m[seat(s.war.turn).id];
-      if (!seatReady(m, uid)) return;
+      if (!seatReady(m, uid)) return m;
       const patch = warPatch(m, uid as string, cpuWarRaises(m, botOf(uid ?? "")?.skill ?? "all-star"));
       if (await writeMatch(db, m, patch)) {
         await finishMatch(db, m, patch);
@@ -524,7 +524,7 @@ async function playCpuSeats(db: SupabaseClient, id: string): Promise<void> {
       continue;
     }
     const owed = sidesOwing(m).filter((side) => cpu.includes(side) && seatReady(m, m[seat(side).id]));
-    if (s.phase !== "bidding" || owed.length === 0) return;
+    if (s.phase !== "bidding" || owed.length === 0) return m;
     for (const side of owed) {
       const uid = m[seat(side).id];
       // A bot plays at its own skill; the CPU covering for an absent player, at All-Star.
@@ -552,6 +552,8 @@ async function playCpuSeats(db: SupabaseClient, id: string): Promise<void> {
     if (m.format === "sealed") await resolveLists(db, id, m.turn);
     else await resolveBids(db, id, m.turn);
   }
+  // Twelve moves made: the match changed since it was last read.
+  return null;
 }
 
 /** A player moved: they're back in charge of their seat and their miss count clears. */
@@ -1374,8 +1376,8 @@ export async function closeBotMatch(db: SupabaseClient, matchId: string): Promis
  * out, as a waiting player would.
  */
 export async function botNudge(db: SupabaseClient, matchId: string): Promise<void> {
-  await playCpuSeats(db, matchId);
-  const match = await loadMatch(db, matchId);
+  // The match as the seats last read it, when nothing moved since; read again only if something did.
+  const match = (await playCpuSeats(db, matchId)) ?? (await loadMatch(db, matchId));
   const botId = isBot(match.host_id) ? match.host_id : isBot(match.guest_id) ? (match.guest_id as string) : null;
   // Two bots never call time on each other: their seats just move on the next pass.
   if (!botId || botVsBot(match) || !canCallTime(match, botId)) return;

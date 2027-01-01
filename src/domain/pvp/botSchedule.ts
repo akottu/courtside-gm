@@ -24,10 +24,17 @@ export const BOT_MAX_LIVE_DUELS = 3;
 export const BOT_STANDARD_SHARE = 0.4;
 
 /**
+ * Bot passes a day: cron-job.org starts one every 59 minutes (CLAUDE.md, "What starts the bots"). The chances of
+ * what a pass does (errands, puzzles, Franchise shopping) are per pass, so they read this to keep a day's total.
+ * Every pass is a burst of database requests, and the free plan caps the log lines those make.
+ */
+export const BOT_PASSES_PER_DAY = 24;
+
+/**
  * The 1v1 modes bots play each other in, and open for people to join: every
  * head-to-head mode on offer that plays turn by turn (no people to hide
  * Mystery's players from). Falling Price and Bidding War are live only
- * online, which bots, moving every 20 minutes, can't play.
+ * online, which bots, moving once a pass (about hourly), can't play.
  */
 export const BOT_DUEL_MODES: GameModeId[] = GAME_MODES.filter(
   (m) => m.available && !LIVE_ONLY_MODES.includes(m.id),

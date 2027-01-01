@@ -972,24 +972,21 @@ export async function openOnlineLobby(db: SupabaseClient, mode: GroupMode, hostI
 
 /** The open Online lobbies (one per mode, normally), with who's in each. */
 export async function openOnlineLobbies(db: SupabaseClient) {
+  // One request: each lobby with its members embedded (group_members.match_id references group_matches), not one more
+  // request per lobby; every request is a line in the database's logs, which the free plan caps.
   const { data } = await db
     .from("group_matches")
-    .select("id, mode, created_at")
+    .select("id, mode, created_at, group_members(user_id)")
     .eq("status", "waiting")
     .eq("visibility", "public")
     .in("size", [ONLINE_GROUP_SIZE, TAG_ONLINE_SIZE])
     .order("created_at", { ascending: true });
-  const out: { id: string; mode: GroupMode; createdAt: string; memberIds: string[] }[] = [];
-  for (const row of data ?? []) {
-    const { data: members } = await db.from("group_members").select("user_id").eq("match_id", row.id);
-    out.push({
-      id: row.id as string,
-      mode: groupModeOf(row as Pick<GroupRow, "mode">),
-      createdAt: row.created_at as string,
-      memberIds: (members ?? []).map((m) => m.user_id as string),
-    });
-  }
-  return out;
+  return (data ?? []).map((row) => ({
+    id: row.id as string,
+    mode: groupModeOf(row as Pick<GroupRow, "mode">),
+    createdAt: row.created_at as string,
+    memberIds: ((row.group_members ?? []) as { user_id: string }[]).map((m) => m.user_id),
+  }));
 }
 
 /** A bot submits its sealed list in an Online Playoff Run, drafted at its own skill. */
