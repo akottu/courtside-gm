@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { poolPage, poolPages } from "@/domain/players/poolPages";
 import { pageMeta } from "@/app/_shared/seo";
-import { SITE_URL } from "@/content/site";
+import { RULES_HREF, SITE_URL } from "@/content/site";
 import TierRating from "@/components/ui/TierRating";
 import PoolPlayCallout from "@/components/progression/PoolPlayCallout";
 import { eraLabel } from "@/domain/types";
@@ -111,8 +111,8 @@ export default function PoolDetailPage({ params }: { params: { id: string } }) {
         <Link href="/pools" className="hover:text-brand-400">
           All player pools
         </Link>
-        <Link href="/how-to-play" className="hover:text-brand-400">
-          How to play
+        <Link href={RULES_HREF} className="hover:text-brand-400">
+          Rules
         </Link>
         <Link href="/" className="hover:text-brand-400">
           Home

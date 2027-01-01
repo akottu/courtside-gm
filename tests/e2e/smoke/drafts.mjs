@@ -163,7 +163,7 @@ async function blacktop() {
 }
 
 async function staticPages() {
-  for (const path of ["/", "/play/cpu", "/pools", "/how-to-play"]) {
+  for (const path of ["/", "/play/cpu", "/pools", "/rules"]) {
     const res = await page.goto(`${BASE_URL}${path}`);
     if (!res || res.status() !== 200) fail(`${path}: HTTP ${res?.status() ?? "no response"}`);
     const h1 = page.locator("h1").first();

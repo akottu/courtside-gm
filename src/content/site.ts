@@ -11,4 +11,9 @@ export const SOCIAL_LINKS = [
   { label: "YouTube", icon: "youtube", href: "https://www.youtube.com/@zoltaba" },
 ] as const;
 /** When the privacy policy and terms last changed. */
-export const LEGAL_UPDATED = "November 27, 2026";
+export const LEGAL_UPDATED = "January 1, 2027";
+/** The rules and FAQ page. */
+export const RULES_HREF = "/rules";
+/** The one Privacy & Terms page (the privacy policy is its #privacy part). */
+export const TERMS_HREF = "/terms";
+export const PRIVACY_HREF = "/terms#privacy";
