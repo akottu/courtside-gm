@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Eyebrow from "@/components/kit/Eyebrow";
 import { LEGAL_UPDATED, RULES_HREF, TERMS_HREF } from "@/content/site";
 
 /** A plain reading page for the privacy policy, terms and the like. */
@@ -11,7 +12,8 @@ export default function LegalPage({
 }: {
   /** Show "Last updated" (the legal pages). */
   dated?: boolean;
-  eyebrow: string;
+  /** The label over the title; left out where it would repeat the title. */
+  eyebrow?: string;
   title: string;
   intro: React.ReactNode;
   children: React.ReactNode;
@@ -19,7 +21,7 @@ export default function LegalPage({
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-col gap-8 px-4 pb-16 pt-8">
       <header>
-        <p className="text-3xs font-bold uppercase tracking-widest text-brand-400">{eyebrow}</p>
+        {eyebrow && <Eyebrow className="text-brand-400">{eyebrow}</Eyebrow>}
         <h1 className="mt-1 text-3xl font-title font-extrabold text-white" style={{ textWrap: "balance" }}>
           {title}
         </h1>

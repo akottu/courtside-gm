@@ -97,9 +97,9 @@ export default function RulesPage() {
           <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
           <p>
             A blind-bid NBA draft. You and your opponent each get{" "}
-            <strong className="text-white">${STARTING_BUDGET}</strong>. {DRAFT_POOL_SIZE} players are dealt from a
-            pool, and they come up one at a time. Bid in secret; the higher bid gets him. Fill {ROSTER_SIZE} spots, PG
-            to C, then your teams play a simulated best-of-{SERIES_GAMES}.{" "}
+            <strong className="text-white">${STARTING_BUDGET}</strong>. {DRAFT_POOL_SIZE} players are dealt from a pool,
+            and they come up one at a time. Bid in secret; the higher bid gets him. Fill {ROSTER_SIZE} spots, PG to C,
+            then your teams play a simulated best-of-{SERIES_GAMES}.{" "}
             <Link href="/draft" className="font-semibold text-brand-400">
               Start a draft
             </Link>
@@ -110,9 +110,7 @@ export default function RulesPage() {
     >
       <LegalSection title="Strategy in one minute">
         <ul>
-          <li>
-            Every dollar you spend on one player is a dollar you don&apos;t have for the next {ROSTER_SIZE - 1}.
-          </li>
+          <li>Every dollar you spend on one player is a dollar you don&apos;t have for the next {ROSTER_SIZE - 1}.</li>
           <li>
             Your opponent sees the same players and has the same money. Guess what they&apos;ll pay, not just what
             he&apos;s worth.
@@ -144,8 +142,8 @@ export default function RulesPage() {
           <h3 className="font-bold text-white">All month</h3>
           <ul>
             <li>
-              <Link href="/franchise">Monthly Franchise</Link>: build a {GM_ROSTER_SIZE}-man team over the month from a live board
-              everyone shares
+              <Link href="/franchise">Monthly Franchise</Link>: build a {GM_ROSTER_SIZE}-man team over the month from a
+              live board everyone shares
             </li>
           </ul>
         </div>

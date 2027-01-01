@@ -14,7 +14,6 @@ const mail = <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>;
 export default function PrivacyAndTermsPage() {
   return (
     <LegalPage
-      eyebrow="Privacy & Terms"
       title="Privacy & Terms"
       intro={
         <p>
@@ -66,8 +65,8 @@ export default function PrivacyAndTermsPage() {
         <LegalSection level={3} title="No guarantees">
           <p>
             The game is provided as it is. We work to keep it running and your progress safe, but we can&apos;t promise
-            it&apos;ll always be available or bug-free, and we may change or end features. To the extent the law
-            allows, we&apos;re not liable for losses from using the game.
+            it&apos;ll always be available or bug-free, and we may change or end features. To the extent the law allows,
+            we&apos;re not liable for losses from using the game.
           </p>
         </LegalSection>
       </LegalPart>
@@ -89,8 +88,8 @@ export default function PrivacyAndTermsPage() {
             </li>
             <li>
               <strong>Usage:</strong> pages visited and basic device information, through Vercel Analytics and Google
-              Analytics (which uses cookies), and our own count of visits, drafts started and finished, and shares,
-              tied only to a random id kept in your browser, never to your name or email.
+              Analytics (which uses cookies), and our own count of visits, drafts started and finished, and shares, tied
+              only to a random id kept in your browser, never to your name or email.
             </li>
             <li>
               <strong>Your browser&apos;s storage:</strong> settings like sound, your last CPU level and drafts in
