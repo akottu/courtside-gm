@@ -61,7 +61,7 @@ export default function ResultsPage() {
   const router = useRouter();
   const origin = useGameOrigin();
   const { user, displayName } = useAuth();
-  const { draft, series, challengeWeek, dailyDate, beatMyLineupId, fromLink, firstDraft, draftPool } = useGame();
+  const { draft, series, challengeWeek, dailyDate, beatMyLineupId, fromLink, firstDraft } = useGame();
   const myStyle = useMyStyle();
   const [savedGameId, setSavedGameId] = useState<string | null>(null);
 
@@ -110,10 +110,11 @@ export default function ResultsPage() {
   // for everyone, so it's not sent as one.
   const challengeDraft = useMemo(
     () =>
-      draft && series && draftPool && !challengeWeek
-        ? challengeDraftFrom(draft.category, draftPool, draft.userRoster, series)
+      // The ten players this draft dealt, in the order they came up (a Daily Draft's whole day's pool is bigger).
+      draft && series && !challengeWeek
+        ? challengeDraftFrom(draft.category, draft.pool, draft.userRoster, series)
         : null,
-    [draft, series, draftPool, challengeWeek],
+    [draft, series, challengeWeek],
   );
   const challengeLink = useChallengeLink(
     beatMyLineupId ? null : challengeDraft,

@@ -9,12 +9,15 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { drawPool } from "@/domain/players/pools";
+import { createDraftFromPool } from "@/domain/draft/draft";
+import { dailyTheme } from "@/domain/progression/dailyThemes";
 import { withSeed } from "@/domain/rng";
 import { teamStrength } from "@/domain/simulation/simulation";
 import { DEFAULT_POOL, ROSTER_SIZE } from "@/domain/types";
 import {
   CHALLENGE_GUEST_NAME,
   CHALLENGE_MAX_PAID,
+  CHALLENGE_MAX_POOL,
   challengeDraftFrom,
   challengeName,
   challengeRoster,
@@ -167,4 +170,21 @@ test("the board ranks a series win above a loss, then the stronger team, then wh
     ranked.map((x) => x.id),
     ["win-first", "win-later", "win-weak", "loss-strong"],
   );
+});
+
+test("a Daily Draft's challenge carries the ten players it dealt, not the day's whole pool, and that's a real list", () => {
+  // Jan 1, 2027's Daily Draft (Trash Talkers) has far more players than a challenge may carry.
+  const day = dailyTheme(new Date("2027-01-01T17:00:00Z"));
+  assert.ok(day.pool.length > CHALLENGE_MAX_POOL, `${day.pool.length} players in the day's pool`);
+  const draft = withSeed("daily-challenge", () => createDraftFromPool(day.theme.id, day.pool));
+  const roster = draft.userRoster.map((_, i) => ({ player: draft.pool[i], paid: 1, userBid: 1, cpuBid: 0 }));
+  const series = { winner: "user" as const, userWins: 4, cpuWins: 3 };
+  const sent = challengeDraftFrom(draft.category, draft.pool, roster, series);
+  assert.equal(sent.pool.length, draft.pool.length);
+  assert.equal(parseChallengeDraft(sent).ok, true);
+  // The day's whole pool is what the results page used to send: refused, so the challenge couldn't be made.
+  assert.deepEqual(parseChallengeDraft(challengeDraftFrom(draft.category, day.pool, roster, series)), {
+    ok: false,
+    error: "The players dealt aren't a real list.",
+  });
 });
