@@ -33,7 +33,7 @@ import { useHomeNow, useHomeSeed } from "./HomeSeed";
 /**
  * The Franchise on the home page, laid out like the cards beside it:
  * the month, where your team ranks, the way in, and your team: this month's
- * starting five and head coach so far, or last month's and where it finished.
+ * starting five so far, or last month's and where it finished.
  * The standings are on the board.
  */
 export default function FranchiseCard({ expanded, onToggle }: { expanded: boolean; onToggle: () => void }) {
@@ -156,15 +156,21 @@ export default function FranchiseCard({ expanded, onToggle }: { expanded: boolea
             ))}
           </div>
           <p className="text-2xs text-neutral-500 md:self-end">
-            {tab === "this" ? (
-              "Your starting five and coach so far · standings and the bench are on the board"
+            {teamShown === null ? (
+              tab === "this" ? (
+                "No team yet · claim a player off the board to start one"
+              ) : (
+                `You didn't have a team in ${monthName(lastMonth)}`
+              )
+            ) : tab === "this" ? (
+              "Your starting five so far · standings, the bench and your coach are on the board"
             ) : lastResult ? (
               <>
                 Finished <span className="font-semibold text-orange-300">{ordinal(lastResult.rank)}</span> · Power{" "}
-                {lastResult.score.toFixed(1)} · your starting five and coach
+                {lastResult.score.toFixed(1)} · your starting five
               </>
             ) : (
-              "Your starting five and coach"
+              "Your starting five"
             )}
           </p>
           {!user ? (
@@ -174,7 +180,7 @@ export default function FranchiseCard({ expanded, onToggle }: { expanded: boolea
           ) : mine.status === "failed" ? (
             <p className="text-xs text-neutral-600 md:self-start">Your team is unavailable right now.</p>
           ) : (
-            <FranchiseMyTeam month={shownMonth} team={teamShown} current={tab === "this"} />
+            <FranchiseMyTeam month={shownMonth} team={teamShown} />
           )}
         </>
       )}

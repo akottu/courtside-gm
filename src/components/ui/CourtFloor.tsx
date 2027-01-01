@@ -30,6 +30,7 @@ export default function CourtFloor({
   className = "",
   frame,
   bench,
+  floorClass,
   children,
 }: {
   /** The court id (COURTS) with its tier ("BOS", "BOS@3": withTier), or nothing for a plain background. */
@@ -39,6 +40,8 @@ export default function CourtFloor({
   frame?: string;
   /** The players off the court, on the bench under it. */
   bench?: ReactNode;
+  /** The floor's height, in place of the half court (50:47): for a court that must match something beside it. */
+  floorClass?: string;
   children: ReactNode;
 }) {
   const worn = splitTier(court);
@@ -64,7 +67,7 @@ export default function CourtFloor({
       {/* At least a half court tall (50:47), the roster centered on it, inside the boundary: clear of the city
           band (14px at the baseline, 6px elsewhere) and the lines. */}
       <div className={`relative grid grid-cols-1 ${frame ? "px-1.5 pb-3 pt-4" : ""}`}>
-        <div className="col-start-1 row-start-1 aspect-[50/47]" aria-hidden />
+        <div className={`col-start-1 row-start-1 ${floorClass ?? "aspect-[50/47]"}`} aria-hidden />
         <div className={`col-start-1 row-start-1 self-center ${className}`}>{children}</div>
       </div>
     </div>
