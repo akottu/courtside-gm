@@ -120,7 +120,7 @@ function DesktopBracket({ rounds, selected, onSelect }: BracketViewProps) {
           style={{ width: COL_W, marginRight: ri < total - 1 ? COL_GAP : 0 }}
         >
           <p
-            className="text-center text-3xs font-bold uppercase tracking-widest text-neutral-500"
+            className="text-center font-label text-xs uppercase tracking-[0.18em] text-neutral-400"
             style={{ height: LABEL_H }}
           >
             {roundLabel(total, ri)}

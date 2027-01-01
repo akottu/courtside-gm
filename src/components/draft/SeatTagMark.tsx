@@ -68,7 +68,7 @@ export default function SeatTagMark({ tag }: { tag: SeatTag }) {
     <TapTip
       label={detail ? `${title}: ${detail}` : title}
       className="flex h-full w-full items-center justify-center"
-      tipClassName="w-max max-w-[min(240px,calc(100vw-16px))] font-sans leading-snug"
+      tipClassName="w-max max-w-[min(240px,calc(100vw-16px))] leading-snug"
       tip={
         <>
           <p className="font-bold text-white">{title}</p>
