@@ -29,7 +29,7 @@ function sourceFiles(dir: string): string[] {
 /** Every font-<x> class in a file that isn't a weight or a known style: "file: font-x". */
 function unknownFontClasses(file: string, text: string, known: Set<string>): string[] {
   const found = new Set<string>();
-  // Not part of a longer name (--font-zilla-slab, a font's CSS variable) or a CSS property (font-size: 12px).
+  // Not part of a longer name (--font-titillium-web, a font's CSS variable) or a CSS property (font-size: 12px).
   for (const m of Array.from(text.matchAll(/(?<![\w-])font-(\[|[a-z][a-z0-9-]*)(?![\w-]*\s*:)/g))) {
     const name = m[1];
     if (name === "[") found.add(`${file}: font-[…] (a font by name)`);
@@ -61,7 +61,7 @@ test("config: every style names one of the site's fonts (a --font-<name> from sr
 test("config: the check catches a font by name, a retired style and a misspelled one (it isn't passing by matching nothing)", () => {
   const known = styles();
   const sample = `<p className="font-mono font-bold">1</p><p className="font-['Inter']">a</p><p className="font-plyer">b</p>
-    <p className="font-player font-extrabold" style={{ fontFamily: "var(--font-zilla-slab)" }}>c</p>
+    <p className="font-player font-extrabold" style={{ fontFamily: "var(--font-titillium-web)" }}>c</p>
     <style>.x { font-size: 12px; font-family: serif }</style>`;
   assert.deepEqual(unknownFontClasses("sample.tsx", sample, known), [
     "sample.tsx: font-mono",

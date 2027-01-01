@@ -6,7 +6,7 @@ Every action a player or the server can take, read from the code, and the tests 
 - **Tests** (generated): the test files that import the rule, reach the route and name the op, visit the page, or name the database function or table. Guard tests (`api/guards/`) cover every route's refusal of callers without credentials.
 - **Happy / Sad / Invalid** (written by people): `yes` when a test in the Tests column checks that path, `missing`, or `n/a: <reason>` when the path can't happen. **Notes** (written by people): anything a reader needs, e.g. “only reached through X”.
 
-**1096 actions: 1073 have all three paths, 23 are missing at least one, 0 are unreviewed.**
+**1097 actions: 1074 have all three paths, 23 are missing at least one, 0 are unreviewed.**
 
 ## API /api/account/admin
 
@@ -861,6 +861,7 @@ Every action a player or the server can take, read from the code, and the tests 
 | `progression/boardLevels.ts dailyRanksLosses` | [e2e/journeys/seasonal/dailyDraft.test.ts](e2e/journeys/seasonal/dailyDraft.test.ts), [unit/progression/boardLevels.test.ts](unit/progression/boardLevels.test.ts) | yes | yes | n/a: takes a day |  |
 | `progression/boardLevels.ts modeWeekCpu` | [unit/progression/boardLevels.test.ts](unit/progression/boardLevels.test.ts) | yes | yes | n/a: takes a week id |  |
 | `progression/boardLevels.ts seriesMargin` | [unit/progression/boardLevels.test.ts](unit/progression/boardLevels.test.ts) | yes | yes | yes |  |
+| `progression/boardSlots.ts boardSlots` | [unit/progression/boardSlots.test.ts](unit/progression/boardSlots.test.ts) | yes | yes | yes |  |
 | `progression/coins.ts gameCoins` | [unit/progression/gameCoins.test.ts](unit/progression/gameCoins.test.ts), [unit/progression/groupPlaceCoins.test.ts](unit/progression/groupPlaceCoins.test.ts) | yes | yes | yes |  |
 | `progression/coins.ts groupPlaceCoins` | [api/group/gauntletClose.test.ts](api/group/gauntletClose.test.ts), [api/group/sealedVsCpus.test.ts](api/group/sealedVsCpus.test.ts), [unit/progression/groupPlaceCoins.test.ts](unit/progression/groupPlaceCoins.test.ts) | yes | yes | yes | unit/progression/groupPlaceCoins.test.ts: 1st = a non-Standard win's coins, 2nd-8th = a loss's, 0/negative/fractional/NaN never get the winner's coins. GROUP_PRIZES agreeing with it is a configuration check (not written). |
 | `progression/coins.ts groupPrizeLines` | [unit/progression/groupPlaceCoins.test.ts](unit/progression/groupPlaceCoins.test.ts) | yes | n/a: a field always has prizes | yes | Labels 1st, 2nd… per prize (groupPlaceCoins.test). |

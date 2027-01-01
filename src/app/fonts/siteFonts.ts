@@ -5,17 +5,6 @@ import localFont from "next/font/local";
 // License, app/fonts/<Font>-OFL.txt). Each is a CSS variable, --font-<name>, that the styles read.
 // The fonts on nearly every page are preloaded; the rest load when a page first shows them.
 
-// Body text and recap stories.
-const zillaSlab = localFont({
-  src: [
-    { path: "./ZillaSlab-400.woff2", weight: "400", style: "normal" },
-    { path: "./ZillaSlab-400Italic.woff2", weight: "400", style: "italic" },
-    { path: "./ZillaSlab-600.woff2", weight: "600", style: "normal" },
-    { path: "./ZillaSlab-700.woff2", weight: "700", style: "normal" },
-  ],
-  variable: "--font-zilla-slab",
-  display: "swap",
-});
 // Page titles and the result headline (capitals only).
 const bungee = localFont({
   src: "./Bungee-Regular.woff2",
@@ -66,7 +55,7 @@ const russoOne = localFont({
   display: "swap",
   preload: false,
 });
-// Buttons, tabs and pills.
+// Body text, recap stories, buttons, tabs and pills.
 const titilliumWeb = localFont({
   src: [
     { path: "./TitilliumWeb-400.woff2", weight: "400", style: "normal" },
@@ -108,7 +97,6 @@ const bangers = localFont({
 });
 
 export const siteFontVariables = [
-  zillaSlab,
   bungee,
   bungeeInline,
   metalMania,

@@ -5,7 +5,6 @@ import ShareRankButton from "./ShareRankButton";
 import { rankShareText, siteLink } from "@/domain/progression/rankShare";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import Coins from "@/components/ui/Coins";
 import { EVENT_ICONS } from "@/components/home/eventSymbols";
 import EventInfo, { prizeLine } from "@/components/home/EventInfo";
 import Icon, { EmojiIcon } from "@/components/ui/Icon";
@@ -91,8 +90,7 @@ export default function ModeOfTheWeekCard({ expanded, onToggle }: { expanded: bo
         />
       ) : (
         <p className="text-[15px] text-neutral-300">
-          Today&rsquo;s Daily Draft pool &middot; play as often as you like, your best game counts &middot; 1st wins{" "}
-          <Coins amount={DAILY_PRIZES[0]} /> every day
+          Today&rsquo;s Daily Draft pool &middot; play as often as you like, your best game counts
         </p>
       )}
       <div className="mt-1 flex items-start gap-2">

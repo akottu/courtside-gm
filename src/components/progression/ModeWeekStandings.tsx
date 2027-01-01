@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { boardSlots } from "@/domain/progression/boardSlots";
 import RowHeader from "@/components/ui/RowHeader";
 import GmTitle from "@/components/ui/GmTitle";
 import GmLabel from "@/components/ui/GmLabel";
@@ -31,7 +32,7 @@ export default function ModeWeekStandings({
   limit?: number;
 }) {
   const myIndex = meId ? rows.findIndex((r) => r.user_id === meId) : -1;
-  const shown = rows.slice(0, limit).map((r, i) => ({ row: r, rank: i + 1 }));
+  const slots = boardSlots(rows.length, myIndex, limit);
   return (
     <ol className="flex flex-col gap-1.5">
       <li
@@ -43,14 +44,19 @@ export default function ModeWeekStandings({
         <span className="w-14 shrink-0 text-right">Best</span>
         <span className="w-14 shrink-0 text-right">Team</span>
       </li>
-      {shown.map(({ row, rank }) => (
-        <Row key={row.user_id} row={row} rank={rank} isMe={row.user_id === meId} prize={prizes[rank - 1]} />
-      ))}
-      {myIndex >= limit && (
-        <>
-          <li className="text-center text-xs text-neutral-700">&middot; &middot; &middot;</li>
-          <Row row={rows[myIndex]} rank={myIndex + 1} isMe prize={prizes[myIndex]} />
-        </>
+      {/* The top places, or the top three, a gap and you when you're further down: the same height either way. */}
+      {slots.map((s) =>
+        s === "gap" ? (
+          <li
+            key="gap"
+            aria-hidden
+            className="flex h-[54px] items-center justify-center text-base tracking-[0.4em] text-neutral-600"
+          >
+            &middot;&middot;&middot;
+          </li>
+        ) : (
+          <Row key={rows[s].user_id} row={rows[s]} rank={s + 1} isMe={rows[s].user_id === meId} prize={prizes[s]} />
+        ),
       )}
     </ol>
   );

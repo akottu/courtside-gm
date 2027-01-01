@@ -192,7 +192,7 @@ function Card({ text, five, outline }: { text: CardText; five: readonly CardJers
         {text.sub && (
           <div
             style={{
-              fontFamily: "Zilla Slab",
+              fontFamily: "Titillium Web",
               fontWeight: 400,
               fontSize: text.sub.length > 34 ? 26 : 30,
               lineHeight: 1.25,
