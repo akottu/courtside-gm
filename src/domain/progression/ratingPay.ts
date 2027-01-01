@@ -122,12 +122,7 @@ export function placesOnBoards(
   return places;
 }
 
-/** A place as a short ordinal: 1st, 2nd, 3rd, 4th, 11th, 21st, 112th. */
-export function ordinal(n: number): string {
-  const tens = n % 100;
-  const suffix = tens >= 11 && tens <= 13 ? "th" : (["th", "st", "nd", "rd"][n % 10] ?? "th");
-  return `${n}${suffix}`;
-}
+export { ordinal } from "@/domain/ordinal";
 
 /** The hour being paid, in UTC ("2026-12-01T06"). */
 export const payHour = (now: Date) => now.toISOString().slice(0, 13);

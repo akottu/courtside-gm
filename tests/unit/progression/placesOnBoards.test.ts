@@ -1,17 +1,17 @@
 /**
  * Action: New game shows the player's place next to each mode's rating
- * ("1953 (1st)"): placesOnBoards and ordinal (src/domain/progression/ratingPay.ts)
+ * ("1953 (1st)"): placesOnBoards (src/domain/progression/ratingPay.ts) and ordinal (src/domain/ordinal.ts)
  * place them on every board they're rated in, as the boards themselves do.
  */
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
   activeSince,
-  ordinal,
   placesOnBoards,
   RATING_BOARD_MIN_GAMES,
   type RatingStanding,
 } from "@/domain/progression/ratingPay";
+import { ordinal } from "@/domain/ordinal";
 
 const NOW = new Date("2026-12-10T12:00:00Z");
 const RECENT = new Date(NOW.getTime() - 3_600_000).toISOString();
