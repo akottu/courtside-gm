@@ -90,7 +90,7 @@ const MODES: [string, string, string][] = [
   ["Higher or Lower", "/higher-lower", "Is the next player rated higher or lower? Keep the streak going."],
   ["Playoff Run", "/playoff-run", "You and 15 CPU GMs draft one pool, then play a 16-team bracket."],
   ["The Cut", "/the-cut", "Every round, the lowest power is cut. Play seven CPU GMs or your friends."],
-  ["The Franchise", "/franchise", "Build a 13-man team over a month from a live board everyone shares."],
+  ["Monthly Franchise", "/franchise", "Build a 13-man team over a month from a live board everyone shares."],
 ];
 
 /** Questions and answers: shown on the page and given to search engines as an FAQ. */
@@ -129,7 +129,7 @@ const FAQ: [string, string][] = [
   ],
   [
     "Are the other GMs real people?",
-    "Most are. Some GMs in online games, leaderboards and The Franchise are AI GMs we run, so there's always a game to play.",
+    "Most are. Some GMs in online games, leaderboards and the Monthly Franchise are AI GMs we run, so there's always a game to play.",
   ],
   [
     `Is ${SITE_NAME} affiliated with the NBA?`,

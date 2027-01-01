@@ -88,7 +88,7 @@ const HOUR = 3600_000;
 /** The board as shown: the head coach first, then the players in their spots. */
 const coachFirst = (board: Lot[]): Lot[] => [...board].sort((a, b) => Number(!!b.coach) - Number(!!a.coach));
 
-/** The Franchise: one live board, one 13-man team, a month to build it. */
+/** The Monthly Franchise: one live board, one 13-man team, a month to build it. */
 export default function FranchisePage() {
   const { user, loading, signInWithGoogle } = useAuth();
   const [data, setData] = useState<Overview | null>(null);
@@ -195,7 +195,7 @@ export default function FranchisePage() {
   return (
     <PageMain>
       <PageHeader
-        title="The Franchise"
+        title="Monthly Franchise"
         subtitle={
           data
             ? `${data.monthName} · day ${data.day} of ${data.days} · the top 8 play for the title in ${daysLeft} day${daysLeft === 1 ? "" : "s"}`

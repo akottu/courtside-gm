@@ -39,7 +39,7 @@ export const DEV_NOTES: DevNote[] = [
         "Each Weekly Challenge try brings up the week's same ten players in a new order.",
       ],
       [
-        "Franchise of the Month is now The Franchise",
+        "Franchise of the Month is now the Monthly Franchise",
         "Same game, shorter name. The home cards' countdowns sit by their info buttons, and the Weekly Mode comes before the Weekly Challenge.",
       ],
       [
