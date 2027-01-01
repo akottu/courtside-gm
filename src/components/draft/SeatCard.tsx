@@ -141,12 +141,8 @@ export default function SeatCard({
       )}
       {showRating && (
         <span
-          className={`mt-1 grid w-full overflow-hidden rounded-b-[11px] ${
-            // A bench card's width follows its cell, so its ends are a share of it.
-            fill
-              ? "grid-cols-[24%_1fr_24%]"
-              : "grid-cols-[20px_1fr_20px] md:grid-cols-[26px_1fr_26px] lg:grid-cols-[34px_1fr_34px]"
-          }`}
+          // The same ends on the court and the bench, whatever the card's width.
+          className="mt-1 grid w-full grid-cols-[20px_1fr_20px] overflow-hidden rounded-b-[11px] md:grid-cols-[26px_1fr_26px] lg:grid-cols-[34px_1fr_34px]"
           // The metal three times across the bar, every other copy flipped so it flows on; the ends cover the outer
           // two, and the middle shows the sweep of the one in between.
           style={{ backgroundImage: mirroredMetal(getTier(p.rating).stops) }}
