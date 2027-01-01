@@ -44,6 +44,27 @@ test("/ shows a signed-in player their own missions", async () => {
   await jp.context.close();
 });
 
+test("/ on a wide screen opens a card's standings together with the card beside it, and only that one", async () => {
+  const jp = await signedInPage(browser(), `${uniqueTag()} Pairs GM`);
+  const card = (name: RegExp) => jp.page.getByRole("region", { name });
+  const toggle = (name: RegExp) => card(name).getByRole("button", { name: /^(Standings|Your team)/ });
+  const expanded = async (name: RegExp) => (await toggle(name).getAttribute("aria-expanded")) === "true";
+  const [daily, mode, weekly, franchise] = [/^Daily draft/, /^Weekly mode/, /^Weekly challenge/, /^Monthly Franchise/];
+
+  await toggle(daily).click();
+  await jp.page.waitForFunction(() => document.querySelectorAll('[aria-expanded="true"]').length >= 2);
+  assert.deepEqual(
+    [await expanded(daily), await expanded(mode), await expanded(weekly), await expanded(franchise)],
+    [true, true, false, false],
+    "the Daily Draft opens with Weekly Mode, the card beside it",
+  );
+  await toggle(weekly).click();
+  await jp.page.waitForFunction(() => document.querySelectorAll('[aria-expanded="true"]').length >= 4);
+  assert.equal(await expanded(franchise), true, "the Weekly Challenge opens with the Monthly Franchise beside it");
+  assertNoPageErrors(jp, "/ standings pairs");
+  await jp.context.close();
+});
+
 /** The Eastern day of a moment ("2026-12-03"). */
 const easternDay = (t: Date) => t.toLocaleDateString("en-CA", { timeZone: "America/New_York" });
 const HOUR = 60 * 60 * 1000;
