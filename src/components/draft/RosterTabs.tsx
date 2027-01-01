@@ -11,7 +11,7 @@ import type { ReactNode } from "react";
 export interface RosterTab<T extends string> {
   id: T;
   label: string;
-  /** Small right-hand note, e.g. "3/5" (a tab without stats). */
+  /** Small right-hand note, e.g. "3/5" (a tab without stats), on the label's baseline. */
   meta?: string;
   /** The roster's numbers under its name: rosterTabStats (rosterStats.ts). */
   stats?: RosterStat[];
@@ -53,7 +53,7 @@ export default function RosterTabs<T extends string>({
           aria-selected={value === t.id}
           onClick={() => onChange(t.id)}
           className={`flex min-w-0 flex-1 rounded-lg transition ${
-            t.stats ? "flex-col items-stretch gap-1 px-2 py-2" : "items-center justify-center gap-1.5 py-2"
+            t.stats ? "flex-col items-stretch gap-1 px-2 py-2" : "items-baseline justify-center gap-1.5 py-2"
           } text-xs font-bold ${value === t.id ? t.activeClass : "text-neutral-500 hover:text-neutral-300"}`}
         >
           <span className="truncate text-center">{t.label}</span>
