@@ -35,7 +35,7 @@ import LockerUpgrades, { type TierPeek } from "./LockerUpgrades";
 import { bestTier } from "@/domain/progression/cosmeticTiers";
 import NameText from "@/components/ui/NameText";
 
-type Tab = Slot | "title";
+type Tab = Slot;
 
 /** Owned, earned but not bought, or not earned yet. */
 type TileState = "owned" | "earned" | "locked";
@@ -52,7 +52,7 @@ function Hooks({ count }: { count: number }) {
   );
 }
 
-/** The locker: jerseys, name colors, rings and titles earned through achievements, and premium rings,
+/** The locker: jerseys, name colors and rings earned through achievements, and premium rings,
  *  name colors, courts and headers bought outright. */
 interface AvatarPickerProps {
   /** Render the editor expanded with no "Done" button (e.g. its own tab). */
@@ -104,7 +104,6 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
   /** Open a slot's tab at the category of what's worn in it. */
   const setTab = (t: Tab) => {
     setTabState(t);
-    if (t === "title") return;
     const worn = wornItems(style)[t];
     setCategory(worn ? itemCategory(t, worn.key) : "default");
   };
@@ -166,7 +165,6 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
         ? [lockerItems("color", category).flat()]
         : lockerItems("color", category);
   const ringGroups = tab === "ring" ? lockerItems("ring", category) : [];
-  const titles = ACHIEVEMENTS.filter((a) => unlocked?.has(a.id));
 
   return (
     <section className="w-full rounded-2xl border border-neutral-800 bg-neutral-900/60 p-4">
@@ -225,25 +223,23 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
           </button>
         ))}
       </div>
-      {tab !== "title" && (
-        <div
-          className="mt-2 grid gap-1"
-          style={{ gridTemplateColumns: `repeat(${SLOT_CATEGORIES[tab].length}, minmax(0, 1fr))` }}
-          role="group"
-          aria-label="Categories"
-        >
-          {SLOT_CATEGORIES[tab].map((c) => (
-            <button
-              key={c}
-              onClick={() => setCategory(c)}
-              aria-pressed={category === c}
-              className={`truncate rounded-full border px-1 py-1 text-center text-2xs font-semibold ${category === c ? "border-brand-500 bg-brand-500/10 text-brand-300" : "border-neutral-800 text-neutral-400 hover:border-neutral-600"}`}
-            >
-              {CATEGORY_LABELS[c]}
-            </button>
-          ))}
-        </div>
-      )}
+      <div
+        className="mt-2 grid gap-1"
+        style={{ gridTemplateColumns: `repeat(${SLOT_CATEGORIES[tab].length}, minmax(0, 1fr))` }}
+        role="group"
+        aria-label="Categories"
+      >
+        {SLOT_CATEGORIES[tab].map((c) => (
+          <button
+            key={c}
+            onClick={() => setCategory(c)}
+            aria-pressed={category === c}
+            className={`truncate rounded-full border px-1 py-1 text-center text-2xs font-semibold ${category === c ? "border-brand-500 bg-brand-500/10 text-brand-300" : "border-neutral-800 text-neutral-400 hover:border-neutral-600"}`}
+          >
+            {CATEGORY_LABELS[c]}
+          </button>
+        ))}
+      </div>
       {error && <p className="mt-2 text-xs text-red-400">{error}</p>}
       {unlocked === null && <p className="mt-3 text-xs text-neutral-600">Checking your games&hellip;</p>}
 
@@ -411,35 +407,6 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
           onBuy={(item, patch) => void buyAndWear(item, patch)}
           onWear={(patch) => void wear(patch)}
         />
-      )}
-
-      {tab === "title" && (
-        <div className="mt-3 flex max-h-80 flex-col gap-1.5 overflow-y-auto pr-1">
-          <p className="text-2xs text-neutral-600">
-            Any achievement you&rsquo;ve unlocked can be worn as a title under your name.
-          </p>
-          <button
-            className={`${tile(!style.title)} items-start px-3 py-2`}
-            disabled={saving}
-            onClick={() => void wear({ title: undefined })}
-          >
-            <span className="text-xs text-neutral-300">No title</span>
-          </button>
-          {titles.length === 0 && (
-            <p className="py-3 text-center text-xs text-neutral-600">Unlock an achievement to earn your first title.</p>
-          )}
-          {titles.map((a) => (
-            <button
-              key={a.id}
-              className={`${tile(style.title === a.id)} items-start px-3 py-2 text-left`}
-              disabled={saving}
-              onClick={() => void wear({ title: a.id })}
-            >
-              <span className="text-xs font-bold uppercase tracking-wide text-neutral-200">{a.name}</span>
-              <span className="text-3xs text-neutral-500">{a.description}</span>
-            </button>
-          ))}
-        </div>
       )}
     </section>
   );
