@@ -109,3 +109,13 @@ Pick the smallest home for each piece of state:
 - Large, rarely shown pieces (modals, charts, share-card generation) load with `next/dynamic` or a dynamic `import()`.
 - Lists use stable `key`s from data ids, never array indexes when items can move.
 - Don't wrap everything in `useMemo`/`useCallback`. Use them for expensive work or when a stable identity is actually needed (effect dependencies, memoized children).
+
+## 11. Design details (the owner checks these closely)
+
+Check every change at phone (390), tablet (820) and desktop (1280) widths before calling it done, and look at it, not just the code.
+
+- **Center things vertically.** An icon, arrow or chip beside text is centered on that text's line: use `<Icon>` (never a text glyph like `→`, which sits low in condensed faces) in a flex row with `items-center`, or `self-center` in a baseline grid. Numbers in a box are centered in it both ways.
+- **Same thing, same look, same component.** A roster is the court with its cards and the bench as cards (with the coach card) wherever it's shown: live, results, history. A tip is `TapTip`; a board is the standings rows. Don't build a one-off version of something that exists.
+- **Type by role** (section 9): body and tips in the body font; ratings, rating adjustments and weights (×1.5) in the rating font; money, coins, power and other numbers in their number styles; player names in `font-player` (capitals); GM names in `font-username`; all-caps eyebrows in `font-label`. Small print (`text-xs` and below) is for meta lines only, never for a sentence someone is meant to read: hints like "Tap a series to…" are `text-sm` body text.
+- **Matching sizes.** Things side by side line up: cards in a row are the same height (a short board shows placeholder rows or a gap row to keep its height), the ends of a rating bar are one fixed width on every card, court and bench alike, and a column of numbers shares one width.
+- **Say less.** No prize amounts repeated where the standings already show them, no emojis in notifications, no labels that restate the obvious.

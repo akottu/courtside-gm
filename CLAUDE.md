@@ -103,7 +103,7 @@ Read [db/CLAUDE.md](db/CLAUDE.md) first. Edit the area file in `db/schema/`, add
 
 - [docs/standards/architecture-standards.md](docs/standards/architecture-standards.md): layers, trust, where code goes
 - [docs/standards/coding-standards.md](docs/standards/coding-standards.md): TypeScript, naming, errors, API routes, tests
-- [docs/standards/react-standards.md](docs/standards/react-standards.md): components, pages, state, data loading, accessibility, styling
+- [docs/standards/react-standards.md](docs/standards/react-standards.md): components, pages, state, data loading, accessibility, styling, and the design details the owner checks (section 11: read it before any UI change)
 - [docs/standards/testing-standards.md](docs/standards/testing-standards.md): how tests are written, organized and judged; read before adding a test
 - [db/DESIGN.md](db/DESIGN.md): every table, who reads and writes it, run order
 - [docs/standards/violations.md](docs/standards/violations.md): known gaps and the phase that fixes each one; don't add new ones
