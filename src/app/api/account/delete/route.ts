@@ -14,8 +14,8 @@ export const runtime = "nodejs";
  * Deleting the auth user cascades to the profile, which cascades to games,
  * ratings, coins, head-to-head matches, Franchise teams, chat, friendships
  * and notifications. A few places keep a name or id without a cascade, so
- * those are cleared first: group seats and challenge links show "Deleted GM",
- * and a match's winner is unset.
+ * those are cleared first: group seats and challenge tries show "Deleted GM"
+ * (a try's account link is then unset by the cascade), and a match's winner is unset.
  */
 export async function POST(request: Request) {
   const db = getAdminClient();
@@ -28,10 +28,7 @@ export async function POST(request: Request) {
     const steps: PromiseLike<{ error: { message: string } | null }>[] = [
       db.from("matches").update({ winner_id: null }).eq("winner_id", uid),
       db.from("challenges").delete().eq("creator_id", uid),
-      db
-        .from("challenges")
-        .update({ challenger_id: null, challenger_name: "Deleted GM", challenger_avatar: null })
-        .eq("challenger_id", uid),
+      db.from("challenge_attempts").update({ name: "Deleted GM", avatar: null }).eq("user_id", uid),
       db.from("group_members").update({ name: "Deleted GM" }).eq("user_id", uid),
       db.from("chat_messages").delete().eq("user_id", uid),
       db.from("global_chat").delete().eq("user_id", uid),

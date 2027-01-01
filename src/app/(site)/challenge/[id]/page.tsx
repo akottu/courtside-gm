@@ -1,27 +1,38 @@
 "use client";
 
-import { trackShare } from "@/data/track";
-import Icon, { IconText } from "@/components/ui/Icon";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import Icon from "@/components/ui/Icon";
 import CenteredMessage from "@/components/ui/CenteredMessage";
 import CopyFallback from "@/components/ui/CopyFallback";
-import { useCopyToClipboard } from "@/hooks/useCopyToClipboard";
 import Avatar from "@/components/ui/Avatar";
 import GmLabel from "@/components/ui/GmLabel";
+import Eyebrow from "@/components/kit/Eyebrow";
+import StandingsBoard, { type BoardColumn } from "@/components/progression/StandingsBoard";
+import StandingsRow from "@/components/progression/StandingsRow";
 import { useAuth } from "@/hooks/AuthContext";
 import { useLineupChallenge } from "@/hooks/useLineupChallenge";
+import { useGuestName } from "@/hooks/useGuestName";
+import { useCopyToClipboard } from "@/hooks/useCopyToClipboard";
+import { trackShare } from "@/data/track";
+import { CHALLENGE_NAME_MAX, type ChallengeEntry } from "@/domain/pvp/lineupChallenge";
 
+const COLUMNS: BoardColumn[] = [{ label: "Result" }, { label: "Team" }];
+/** Rows the board keeps even when few have played, so it reads as a board with places to take. */
+const MIN_ROWS = 3;
+
+/**
+ * A "beat my lineup" challenge: who made it, everyone who's taken it ranked on one board, and the way in. Anyone can
+ * take it, signed in or as a guest (with a name for the board); a signed-in player's first try is the one that counts.
+ */
 export default function ChallengePage({ params }: { params: { id: string } }) {
   const router = useRouter();
-  const { user, signInWithGoogle } = useAuth();
+  const { user } = useAuth();
   const loaded = useLineupChallenge(params.id);
+  const [name, setName] = useGuestName();
 
-  if (loaded.status === "loading") {
-    return <CenteredMessage busy>Loading challenge…</CenteredMessage>;
-  }
-
-  if (loaded.status === "failed") {
+  if (loaded.status === "loading") return <CenteredMessage busy>Loading challenge…</CenteredMessage>;
+  if (loaded.status === "failed")
     return (
       <CenteredMessage
         title="Challenge not found"
@@ -34,182 +45,103 @@ export default function ChallengePage({ params }: { params: { id: string } }) {
         This link may have expired or is invalid.
       </CenteredMessage>
     );
-  }
 
-  const challenge = loaded.data;
-  const isCreator = user?.id === challenge.creator_id;
-  const isCompleted = challenge.completed_at !== null;
-  const creatorWon = challenge.creator_series?.winner === "user";
-  const creatorRecord = `${challenge.creator_series?.userWins ?? 0}-${challenge.creator_series?.cpuWins ?? 0}`;
-  const creatorRating = challenge.creator_team_rating?.toFixed(1) ?? "—";
+  const { challenge, board, mine, myAttempt } = loaded.data;
+  const isMine = (e: ChallengeEntry) => (e.id === "maker" ? mine : myAttempt?.id === e.id);
+  const canTake = !mine && !myAttempt;
 
-  // If the challenge is completed, show the comparison
-  if (isCompleted && challenge.challenger_series) {
-    const challengerWon = challenge.challenger_series.winner === "user";
-    const challengerRecord = `${challenge.challenger_series.userWins}-${challenge.challenger_series.cpuWins}`;
-    const challengerRating = challenge.challenger_team_rating?.toFixed(1) ?? "—";
-
-    // Determine who "won" the challenge: compare series result, then power
-    const creatorScore = (creatorWon ? 100 : 0) + (challenge.creator_team_rating ?? 0);
-    const challengerScore = (challengerWon ? 100 : 0) + (challenge.challenger_team_rating ?? 0);
-    const challengeWinner =
-      creatorScore > challengerScore ? "creator" : challengerScore > creatorScore ? "challenger" : "tie";
-
-    return (
-      <main className="mx-auto flex min-h-screen max-w-lg flex-col gap-8 px-4 py-8">
-        <div className="text-center">
-          <p className="text-xs font-bold uppercase tracking-widest text-brand-400">Challenge Result</p>
-          <h1 className="mt-2 text-2xl font-title font-extrabold text-white">
-            {challengeWinner === "tie"
-              ? "Tied!"
-              : challengeWinner === "creator"
-                ? `${challenge.creator_name} wins!`
-                : `${challenge.challenger_name} wins!`}
-          </h1>
-        </div>
-
-        <div className="grid grid-cols-2 gap-4">
-          <ComparisonCard
-            name={challenge.creator_name}
-            avatar={challenge.creator_avatar}
-            won={creatorWon}
-            record={creatorRecord}
-            rating={creatorRating}
-            isWinner={challengeWinner === "creator"}
-          />
-          <ComparisonCard
-            name={challenge.challenger_name ?? "Challenger"}
-            avatar={challenge.challenger_avatar}
-            won={challengerWon}
-            record={challengerRecord}
-            rating={challengerRating}
-            isWinner={challengeWinner === "challenger"}
-          />
-        </div>
-
-        <div className="flex flex-col items-center gap-3">
-          <Link
-            href="/"
-            className="font-button rounded-xl bg-brand-500 px-6 py-3 font-bold text-black transition hover:bg-brand-400 active:scale-[0.98]"
-          >
-            Play Courtside GM
-          </Link>
-        </div>
-      </main>
-    );
-  }
-
-  // Challenge not yet completed — show the challenge invitation
   return (
-    <main className="mx-auto flex min-h-screen max-w-md flex-col items-center justify-center gap-6 px-4 py-8 text-center">
-      <div className="flex flex-col items-center gap-3">
-        <Avatar name={challenge.creator_name} url={challenge.creator_avatar} size={64} />
-        <div>
-          <h1 className="text-xl font-title font-extrabold text-white">
-            <GmLabel name={challenge.creator_name} style={challenge.creator_avatar} />
+    <main className="mx-auto flex min-h-screen w-full max-w-lg flex-col gap-6 px-4 py-8">
+      <header className="flex items-center gap-3">
+        <Avatar name={challenge.creator_name} url={challenge.creator_avatar} size={48} />
+        <div className="min-w-0">
+          <Eyebrow className="text-brand-400">{mine ? "Your challenge" : "Beat my lineup"}</Eyebrow>
+          <h1 className="text-xl text-white">
+            {mine ? (
+              "Can they beat your five?"
+            ) : (
+              <>
+                <GmLabel name={challenge.creator_name} style={challenge.creator_avatar} /> challenged you
+              </>
+            )}
           </h1>
-          <p className="mt-1 text-sm text-neutral-400">challenged you</p>
+          <p className="text-sm text-neutral-400">The same players, the same money. The better result wins.</p>
         </div>
-      </div>
+      </header>
 
-      <div className="w-full rounded-2xl border border-brand-500/40 bg-brand-500/5 p-5">
-        <p className="text-xs font-bold uppercase tracking-widest text-brand-400">Their Result</p>
-        <div className="mt-3 flex items-center justify-center gap-6">
-          <div>
-            <p className="font-bignum text-3xl font-extrabold text-white">{creatorRating}</p>
-            <p className="text-2xs text-neutral-500">power</p>
-          </div>
-          <div className="h-10 w-px bg-neutral-800" />
-          <div>
-            <p className={`font-bignum text-3xl font-extrabold ${creatorWon ? "text-emerald-400" : "text-red-400"}`}>
-              {creatorWon ? "W" : "L"} {creatorRecord}
-            </p>
-            <p className="text-2xs text-neutral-500">vs CPU</p>
-          </div>
-        </div>
-        <p className="mt-3 text-sm text-neutral-300">Can you draft a better squad from the same player pool?</p>
-      </div>
+      <StandingsBoard
+        columns={COLUMNS}
+        rows={board.length}
+        myIndex={board.findIndex(isMine)}
+        limit={Math.max(MIN_ROWS, board.length)}
+        emptyNote=""
+        renderRow={(i) => {
+          const e = board[i];
+          return (
+            <StandingsRow key={e.id} rank={i + 1} userId={e.userId} name={e.name} avatar={e.avatar} isMe={isMine(e)}>
+              <span
+                className={`w-14 shrink-0 text-right font-num text-xs font-bold ${
+                  e.series.winner === "user" ? "text-emerald-400" : "text-red-400"
+                }`}
+              >
+                {e.series.winner === "user" ? "W" : "L"} {e.series.userWins}-{e.series.cpuWins}
+              </span>
+              <span className="w-14 shrink-0 text-right font-power text-sm font-bold text-brand-400">
+                {e.teamRating.toFixed(1)}
+              </span>
+            </StandingsRow>
+          );
+        }}
+      />
 
-      {isCreator ? (
-        <div className="flex flex-col items-center gap-2">
-          <p className="text-sm text-neutral-500">This is your own challenge. Share the link!</p>
-          <CopyLinkButton id={params.id} />
-        </div>
-      ) : (
-        <div className="flex flex-col items-center gap-3">
+      {canTake ? (
+        <div className="flex flex-col gap-3">
+          {!user && (
+            <label className="flex flex-col gap-1 text-sm text-neutral-300">
+              Your name on the board
+              <input
+                value={name}
+                onChange={(ev) => setName(ev.target.value)}
+                maxLength={CHALLENGE_NAME_MAX}
+                placeholder="Guest GM"
+                className="rounded-xl border border-neutral-700 bg-neutral-900 px-3 py-2.5 text-base text-white placeholder:text-neutral-600 focus:border-brand-500 focus:outline-none"
+              />
+            </label>
+          )}
           <button
             onClick={() => router.push(`/draft?beatMyLineup=${params.id}`)}
-            className="w-full max-w-xs rounded-xl bg-brand-500 py-3.5 text-lg font-bold text-black transition hover:bg-brand-400 active:scale-[0.98]"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-500 py-3.5 text-lg font-bold text-black transition hover:bg-brand-400 active:scale-[0.98]"
           >
-            Accept Challenge
+            <Icon name="swords" /> Take the challenge
           </button>
-          {!user && (
-            <p className="text-xs text-neutral-500">
-              <button
-                onClick={() => void signInWithGoogle()}
-                className="text-brand-400 hover:text-brand-300 underline underline-offset-2"
-              >
-                Sign in
-              </button>{" "}
-              to save your result to the leaderboard
-            </p>
-          )}
         </div>
+      ) : mine ? (
+        <ShareAgain id={params.id} />
+      ) : (
+        <p className="text-center text-sm text-neutral-400">
+          You&apos;re on the board. Your first try is the one that counts.
+        </p>
       )}
 
-      <Link href="/" className="text-sm font-semibold text-neutral-500 hover:text-brand-400 transition">
-        or just play on your own <Icon name="arrow_forward" />
+      <Link href="/" className="text-center text-sm font-semibold text-neutral-500 transition hover:text-brand-400">
+        Play Courtside GM <Icon name="arrow_forward" />
       </Link>
     </main>
   );
 }
 
-function ComparisonCard({
-  name,
-  avatar,
-  won,
-  record,
-  rating,
-  isWinner,
-}: {
-  name: string;
-  avatar: string | null;
-  won: boolean;
-  record: string;
-  rating: string;
-  isWinner: boolean;
-}) {
-  return (
-    <div
-      className={`flex flex-col items-center gap-2 rounded-2xl border p-4 ${
-        isWinner ? "border-brand-500/60 bg-brand-500/5" : "border-neutral-800 bg-neutral-900/40"
-      }`}
-    >
-      {isWinner && <span className="text-xs font-bold uppercase tracking-widest text-brand-400">Winner</span>}
-      <Avatar name={name} url={avatar} size={48} />
-      <p className="truncate text-sm font-bold text-white">{name}</p>
-      <p className="font-bignum text-2xl font-extrabold text-brand-400">{rating}</p>
-      <p className="text-2xs text-neutral-500">power</p>
-      <p className={`font-num text-sm font-bold ${won ? "text-emerald-400" : "text-red-400"}`}>
-        {won ? "W" : "L"} {record}
-      </p>
-    </div>
-  );
-}
-
-function CopyLinkButton({ id }: { id: string }) {
+/** On your own challenge: copy its link to send to someone else. */
+function ShareAgain({ id }: { id: string }) {
   const { copied, failed, copy } = useCopyToClipboard();
-  const url = `${typeof window !== "undefined" ? window.location.origin : ""}/challenge/${id}`;
-
   if (failed) return <CopyFallback text={failed} label="Copy the challenge link" />;
   return (
     <button
       onClick={() => {
-        void copy(url).then((ok) => ok && trackShare("challenge"));
+        void copy(`${window.location.origin}/challenge/${id}`).then((ok) => ok && trackShare("challenge"));
       }}
-      className="rounded-xl border border-brand-500/40 bg-brand-500/10 px-4 py-2.5 text-sm font-bold text-brand-300 transition hover:bg-brand-500/20"
+      className="flex w-full items-center justify-center gap-2 rounded-xl border border-brand-500/50 bg-brand-500/10 py-3 text-base font-bold text-brand-300 transition hover:bg-brand-500/20"
     >
-      <IconText text={copied ? "Copied! ✓" : "Copy challenge link"} />
+      <Icon name={copied ? "check" : "link"} /> {copied ? "Link copied! Send it to someone else" : "Copy the link"}
     </button>
   );
 }

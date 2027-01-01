@@ -22,7 +22,8 @@ export default function StandingsRow({
   children,
 }: {
   rank: number;
-  userId: string;
+  /** Their account, for the profile link; null for a guest (no profile, so no link). */
+  userId: string | null;
   name: string;
   avatar: string | null;
   nickname?: string | null;
@@ -46,13 +47,19 @@ export default function StandingsRow({
       <RowHeader style={avatar} />
       <span className="relative w-5 shrink-0 text-center font-num text-xs font-bold text-neutral-500">{rank}</span>
       <Avatar name={name} url={avatar} size={26} className="relative" />
-      <Link
-        href={`/profile/${userId}`}
-        className="relative flex min-w-0 flex-1 cursor-pointer flex-col text-left underline-offset-2 transition hover:underline"
-      >
-        <GmLabel name={name} style={avatar} className="text-sm font-semibold text-white" />
-        {nickname && <GmTitle title={nickname} />}
-      </Link>
+      {userId ? (
+        <Link
+          href={`/profile/${userId}`}
+          className="relative flex min-w-0 flex-1 cursor-pointer flex-col text-left underline-offset-2 transition hover:underline"
+        >
+          <GmLabel name={name} style={avatar} className="text-sm font-semibold text-white" />
+          {nickname && <GmTitle title={nickname} />}
+        </Link>
+      ) : (
+        <span className="relative flex min-w-0 flex-1 flex-col text-left">
+          <GmLabel name={name} style={avatar} className="text-sm font-semibold text-white" />
+        </span>
+      )}
       {children}
     </li>
   );

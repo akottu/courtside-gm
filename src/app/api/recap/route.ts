@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { callerKey, rateLimiter } from "@/server/rateLimit";
 import { buildPrompt as buildSeriesPrompt, SYSTEM_VS_CPU, writeRecap, type RecapPlayer } from "@/server/recapAI";
 import { RECAP_FORMATS, type RecapBoxLine } from "@/domain/recap/recapShared";
 
@@ -19,24 +20,7 @@ export const runtime = "nodejs";
 // Console is the real backstop.
 const RATE_LIMIT_PER_MINUTE = 4;
 const RATE_LIMIT_PER_DAY = 40;
-const RATE_WINDOW_MS = 60_000;
-const DAY_MS = 24 * 60 * 60 * 1000;
-const hits = new Map<string, number[]>();
-
-function rateLimited(key: string): boolean {
-  const now = Date.now();
-  const recent = (hits.get(key) ?? []).filter((t) => now - t < DAY_MS);
-  recent.push(now);
-  hits.set(key, recent);
-  if (hits.size > 5000) {
-    // Bound the map: drop keys with nothing left inside the day.
-    for (const [k, v] of Array.from(hits.entries())) {
-      if (v.every((t) => now - t >= DAY_MS)) hits.delete(k);
-    }
-  }
-  const lastMinute = recent.filter((t) => now - t < RATE_WINDOW_MS).length;
-  return lastMinute > RATE_LIMIT_PER_MINUTE || recent.length > RATE_LIMIT_PER_DAY;
-}
+const rateLimited = rateLimiter({ perMinute: RATE_LIMIT_PER_MINUTE, perDay: RATE_LIMIT_PER_DAY });
 
 interface RecapGame {
   game: number;
@@ -188,7 +172,7 @@ export async function POST(request: Request) {
   // client keeps its template recap.
   if (!process.env.ANTHROPIC_API_KEY) return NextResponse.json({ recap: null });
 
-  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
+  const ip = callerKey(request);
   if (rateLimited(ip)) return NextResponse.json({ recap: null });
 
   const recap = await writeRecap(SYSTEM_VS_CPU, buildPrompt(parsed), "recap");

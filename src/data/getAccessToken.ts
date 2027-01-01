@@ -20,6 +20,17 @@ export async function getAccessToken(): Promise<string | null> {
 }
 
 /**
+ * POST JSON to one of our API routes: as the signed-in user when there is one, else as a guest (a route that's open
+ * to guests). Resolves to the parsed response body, with `ok` false (and `error`) on failure.
+ */
+export async function postAsCaller<T = Record<string, unknown>>(
+  path: string,
+  body: unknown,
+): Promise<({ ok: true } & T) | { ok: false; error: string }> {
+  return post<T>(path, body, await getAccessToken());
+}
+
+/**
  * POST JSON to one of our API routes as the signed-in user. Resolves to the
  * parsed response body, with `ok` false (and `error`) on failure or when
  * signed out.
@@ -30,10 +41,18 @@ export async function postAsUser<T = Record<string, unknown>>(
 ): Promise<({ ok: true } & T) | { ok: false; error: string }> {
   const token = await getAccessToken();
   if (!token) return { ok: false, error: "Not signed in" };
+  return post<T>(path, body, token);
+}
+
+async function post<T>(
+  path: string,
+  body: unknown,
+  token: string | null,
+): Promise<({ ok: true } & T) | { ok: false; error: string }> {
   try {
     const res = await fetch(path, {
       method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+      headers: { "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) },
       body: JSON.stringify(body),
     });
     const data = (await res.json().catch(() => ({}))) as Record<string, unknown>;

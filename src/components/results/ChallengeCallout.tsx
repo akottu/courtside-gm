@@ -2,8 +2,7 @@
 
 import type { ReactNode } from "react";
 import Icon from "@/components/ui/Icon";
-
-export type ChallengeLinkState = "idle" | "creating" | "copied" | "shared" | "failed";
+import type { ChallengeLinkState } from "@/hooks/useChallengeLink";
 
 /**
  * The results page's main ask: send a friend this lineup to beat. They draft

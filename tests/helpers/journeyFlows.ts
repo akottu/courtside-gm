@@ -182,7 +182,7 @@ export async function lineupChallengeBy(creatorId: string, creatorName: string):
         category: DEFAULT_POOL,
         pool: pool.map((p) => p.id),
         creator_roster: row.user_roster,
-        creator_series: { winner: "user", userWins: 4, cpuWins: 1, games: [] },
+        creator_series: { winner: "user", userWins: 4, cpuWins: 1 },
         creator_team_rating: 71.5,
       })
       .select("id")
@@ -194,11 +194,10 @@ export async function lineupChallengeBy(creatorId: string, creatorName: string):
 
 export interface ChallengeRow {
   id: string;
-  creator_id: string;
-  challenger_id: string | null;
-  challenger_name: string | null;
-  challenger_series: { winner: string; userWins: number; cpuWins: number } | null;
-  completed_at: string | null;
+  creator_id: string | null;
+  creator_name: string;
+  pool: number[];
+  creator_series: { winner: string; userWins: number; cpuWins: number };
 }
 
 /** Ending state: the challenges a player made. */
@@ -206,20 +205,37 @@ export async function challengesBy(creatorId: string): Promise<ChallengeRow[]> {
   return must(
     await admin()
       .from("challenges")
-      .select("id, creator_id, challenger_id, challenger_name, challenger_series, completed_at")
+      .select("id, creator_id, creator_name, pool, creator_series")
       .eq("creator_id", creatorId),
     "challenges",
   ) as ChallengeRow[];
 }
 
-/** Ending state: one challenge by id. */
-export async function challengeRow(id: string): Promise<ChallengeRow> {
+/** Ending state: the challenges made under a name (a guest's have no account to find them by). */
+export async function challengesNamed(name: string): Promise<ChallengeRow[]> {
   return must(
     await admin()
       .from("challenges")
-      .select("id, creator_id, challenger_id, challenger_name, challenger_series, completed_at")
-      .eq("id", id)
-      .single(),
-    "challenge",
-  ) as ChallengeRow;
+      .select("id, creator_id, creator_name, pool, creator_series")
+      .eq("creator_name", name),
+    "challenges",
+  ) as ChallengeRow[];
+}
+
+export interface AttemptRow {
+  user_id: string | null;
+  name: string;
+  series: { winner: string; userWins: number; cpuWins: number };
+}
+
+/** Ending state: every try at a challenge, oldest first. */
+export async function attemptsAt(challengeId: string): Promise<AttemptRow[]> {
+  return must(
+    await admin()
+      .from("challenge_attempts")
+      .select("user_id, name, series")
+      .eq("challenge_id", challengeId)
+      .order("created_at"),
+    "tries",
+  ) as AttemptRow[];
 }
