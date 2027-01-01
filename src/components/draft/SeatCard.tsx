@@ -147,9 +147,10 @@ export default function SeatCard({
               ? "grid-cols-[24%_1fr_24%]"
               : "grid-cols-[20px_1fr_20px] md:grid-cols-[26px_1fr_26px] lg:grid-cols-[34px_1fr_34px]"
           }`}
-          style={{ backgroundImage: tierGradient(getTier(p.rating)) }}
+          // Behind the ends, the metal's first and last colors, so their rounded inner corners meet the middle's edges.
+          style={{ backgroundImage: metalEdges(getTier(p.rating).stops) }}
         >
-          {/* The metal runs the whole bar; two dark ends of one fixed width bulge into it, their inner corners
+          {/* Two dark ends of one fixed width bulge into the metal, their inner corners
               rounded alike top and bottom: the mode's tag in the left, the net in the right. The rating always sits
               in the middle; a wider number gets smaller type, never a wider end. */}
           <span className={`${end} rounded-r-lg`}>
@@ -169,7 +170,11 @@ export default function SeatCard({
               )
             )}
           </span>
-          <span className="py-0.5 text-center font-rating text-lg leading-none text-neutral-950 [text-shadow:0_1px_0_rgb(255_255_255/0.35)] md:text-2xl lg:py-1 lg:text-3xl">
+          {/* The whole metal in the middle, so every rating shows its full shine. */}
+          <span
+            style={{ backgroundImage: tierGradient(getTier(p.rating)) }}
+            className="py-0.5 text-center font-rating text-lg leading-none text-neutral-950 [text-shadow:0_1px_0_rgb(255_255_255/0.35)] md:text-2xl lg:py-1 lg:text-3xl"
+          >
             {p.rating}
           </span>
           <span className={`${end} rounded-l-lg`}>
@@ -203,6 +208,11 @@ function nameSize(line: string): string {
   if (line.length <= 12) return "text-2xs lg:text-sm";
   if (line.length <= 15) return "text-4xs lg:text-xs";
   return "text-[8px] lg:text-2xs";
+}
+
+/** The bar behind its ends: the metal's first color on the left half, its last on the right. */
+function metalEdges(stops: readonly string[]): string {
+  return `linear-gradient(90deg, ${stops[0]} 50%, ${stops[stops.length - 1]} 50%)`;
 }
 
 /** A weight as the bar's left end shows it: at least one decimal ("×2.0", "×1.5", "×0.8", "×0.25"). */
