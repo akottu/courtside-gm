@@ -31,7 +31,7 @@ test("the champion is told they won, with the champion's prize", () => {
   const n = franchiseFinishNote("2026-12", "t4", 4, 21, BRACKET, CHAMP);
   assert.equal(
     n.title,
-    `You won The Franchise, December 2026: +${COINS.FRANCHISE_CHAMPION.toLocaleString("en-US")} coins`,
+    `You won the Monthly Franchise, December 2026: +${COINS.FRANCHISE_CHAMPION.toLocaleString("en-US")} coins`,
   );
   assert.equal(n.body, "Finished 4th of 21 in the month, then won the playoffs.");
 });
@@ -40,7 +40,7 @@ test("a team knocked out is told the round, its prize, its place and who won", (
   const semi = franchiseFinishNote("2026-12", "t1", 1, 21, BRACKET, CHAMP);
   assert.equal(
     semi.title,
-    `The Franchise, December 2026: lost in the Semifinals, +${COINS.FRANCHISE_SEMIFINAL.toLocaleString("en-US")} coins`,
+    `Monthly Franchise, December 2026: lost in the Semifinals, +${COINS.FRANCHISE_SEMIFINAL.toLocaleString("en-US")} coins`,
   );
   assert.equal(semi.body, "Finished 1st of 21 in the month · tylerb won the title.");
   const final = franchiseFinishNote("2026-12", "t2", 2, 21, BRACKET, CHAMP);
@@ -51,12 +51,12 @@ test("a team knocked out is told the round, its prize, its place and who won", (
 
 test("a team outside the top 8 is told its place and that it missed the playoffs, with no coins", () => {
   const n = franchiseFinishNote("2026-12", "t12", 12, 21, BRACKET, CHAMP);
-  assert.equal(n.title, "The Franchise, December 2026: 12th of 21");
+  assert.equal(n.title, "Monthly Franchise, December 2026: 12th of 21");
   assert.equal(n.body, "Missed the playoffs (the top 8 play) · tylerb won the title.");
 });
 
 test("with no bracket and no champion (a month too small to play off), it still reads", () => {
   const n = franchiseFinishNote("2026-11", "solo", 1, 1, [], null);
-  assert.equal(n.title, "The Franchise, November 2026: 1st of 1");
+  assert.equal(n.title, "Monthly Franchise, November 2026: 1st of 1");
   assert.equal(n.body, "Too few teams for playoffs this month.");
 });

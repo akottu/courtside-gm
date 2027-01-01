@@ -70,7 +70,7 @@ export default function FranchiseCard({ expanded, onToggle }: { expanded: boolea
 
   return (
     <ChallengeCard tone="franchise" labelledBy="franchise-h" expanded={expanded}>
-      <EventInfo title="The Franchise" color="#fdba74">
+      <EventInfo title="Monthly Franchise" color="#fdba74">
         <li>Build a 13-man team over the calendar month from one live board everyone shares.</li>
         <li>
           The board always has {BOARD_PLAYERS} players and a head coach. Each drops in price a few times at random, and
@@ -100,7 +100,7 @@ export default function FranchiseCard({ expanded, onToggle }: { expanded: boolea
         tone="franchise"
         id="franchise-h"
         icon={EVENT_ICONS.franchise}
-        label="The Franchise"
+        label="Monthly Franchise"
         title={
           <>
             <MonthMark month={month} className="text-orange-300" />

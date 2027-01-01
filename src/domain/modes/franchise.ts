@@ -426,7 +426,7 @@ export function franchisePrize(id: string, bracket: BracketSeries[], champion: s
 
 /**
  * What a team's GM is told when a month is finished: where they placed in the month, how far they went in the
- * playoffs and what that paid, and who won the title ("The Franchise, December 2026: lost in the Semifinals, +12,500
+ * playoffs and what that paid, and who won the title ("Monthly Franchise, December 2026: lost in the Semifinals, +12,500
  * coins" / "Finished 1st of 21 · tylerb won the title."). `rank` is their place in the final standings (1 = first).
  */
 export function franchiseFinishNote(
@@ -443,19 +443,19 @@ export function franchiseFinishNote(
   const place = `Finished ${ordinal(rank)} of ${teams} in the month`;
   const rounds = Math.max(0, ...bracket.map((s) => s.round));
   if (champion && champion.id === id)
-    return { title: `You won The Franchise, ${label}: ${paid}`, body: `${place}, then won the playoffs.` };
+    return { title: `You won the Monthly Franchise, ${label}: ${paid}`, body: `${place}, then won the playoffs.` };
   const titleLine = champion ? ` · ${champion.name} won the title.` : ".";
   const lostIn = bracket.find((s) => (s.a === id || s.b === id) && s.winner !== id)?.round;
   if (lostIn === undefined)
     return {
-      title: `The Franchise, ${label}: ${ordinal(rank)} of ${teams}`,
+      title: `Monthly Franchise, ${label}: ${ordinal(rank)} of ${teams}`,
       body:
         bracket.length === 0
           ? "Too few teams for playoffs this month."
           : `Missed the playoffs (the top ${FRANCHISE_PLAYOFF_TEAMS} play)${titleLine}`,
     };
   const round = lostIn === rounds ? "in the Final" : `in the ${playoffRoundName(lostIn, rounds)}`;
-  return { title: `The Franchise, ${label}: lost ${round}, ${paid}`, body: `${place}${titleLine}` };
+  return { title: `Monthly Franchise, ${label}: lost ${round}, ${paid}`, body: `${place}${titleLine}` };
 }
 
 /** The playoff rounds' names, counted back from the final. */

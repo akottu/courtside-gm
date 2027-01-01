@@ -78,8 +78,8 @@ export default function PrivacyPage() {
 
       <LegalSection title="AI GMs">
         <p>
-          Some of the GMs you&apos;ll meet in online games, leaderboards and The Franchise are AI GMs that we run, so
-          there&apos;s always someone to play. They play by the same rules as everyone else.
+          Some of the GMs you&apos;ll meet in online games, leaderboards and the Monthly Franchise are AI GMs that we
+          run, so there&apos;s always someone to play. They play by the same rules as everyone else.
         </p>
       </LegalSection>
 
