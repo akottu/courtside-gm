@@ -3,6 +3,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { card } from "@/components/ui";
 import Coins from "@/components/ui/Coins";
+import Eyebrow from "@/components/kit/Eyebrow";
 
 /** How long each pick shows before the card slides to the next. */
 export const ROTATE_MS = 4000;
@@ -59,15 +60,12 @@ export default function FeatureRotator({
       onFocus={() => setHeld(true)}
       onBlur={() => setHeld(false)}
     >
-      <h2
-        id={id}
-        className="flex items-baseline justify-between gap-2 text-3xs font-bold uppercase tracking-[0.16em] text-neutral-500"
-      >
+      <Eyebrow as="h2" id={id} className="flex items-baseline justify-between gap-2 text-neutral-500">
         <span className="truncate">{label}</span>
         <span className="shrink-0 normal-case tracking-normal" title={`${coins} coins for each feature`}>
           <Coins amount={coins} plus />
         </span>
-      </h2>
+      </Eyebrow>
       {count === 0 ? (
         <p className="my-auto text-sm text-neutral-400">{empty}</p>
       ) : (
