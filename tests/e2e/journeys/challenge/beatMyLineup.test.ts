@@ -111,6 +111,7 @@ test("a player takes a challenge: same pool, their try on its board, both shown 
   await taker.jp.page.getByText("You're on the board.", { exact: false }).waitFor();
   for (const jp of [taker.jp, maker.jp]) {
     if (jp === maker.jp) await jp.page.goto(appUrl(`/challenge/${challengeId}`));
+    await jp.page.getByText(taker.name, { exact: false }).first().waitFor();
     const text = await textOf(jp, "main");
     assert.ok(text.includes(maker.name) && text.includes(taker.name), `both on the board: ${text}`);
     assert.equal(await jp.page.getByRole("button", { name: /Take the challenge/ }).count(), 0);
