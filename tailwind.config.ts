@@ -30,7 +30,7 @@ const config: Config = {
         tablehead: font("oxanium", "ui-monospace", "monospace"),
         /** Small print: meta lines, hints, footnotes, timestamps. */
         small: font("barlow-condensed", "Arial Narrow", "sans-serif"),
-        /** A player's name. Capitals only. */
+        /** A player's name, as written ("LeBron James"). */
         player: font("teko", "Arial Narrow", "sans-serif"),
         /** A GM's name (it wears their name decor). */
         username: font("russo-one", "Arial", "sans-serif"),

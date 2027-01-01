@@ -57,10 +57,6 @@ body {
   .font-bignum {
     font-variant-numeric: tabular-nums;
   }
-  /* A player's name is capitals only, in Teko as on the draft card. */
-  .font-player {
-    text-transform: uppercase;
-  }
   /* Spicy Rice comes in one weight; a faked bold would smear it, so font-bold leaves it as drawn. */
   .font-rating,
   .font-bigrating {
