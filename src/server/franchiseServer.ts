@@ -38,6 +38,7 @@ import {
   previousMonth,
   FRANCHISE_PLAYOFF_TEAMS,
   franchisePrize,
+  franchiseFinishNote,
   isCentury,
   type BracketSeries,
   type FinalStanding,
@@ -676,6 +677,13 @@ export async function finishMonth(db: SupabaseClient, month: string): Promise<vo
         .insert({ user_id: s.userId, source: "franchise", ref: month, amount: prize(s.userId), day: month });
       if (!error) await db.rpc("award_coins_server", { uid: s.userId, amount: prize(s.userId) });
     }
+    // Every GM in the league hears how their month ended (the AI GMs don't read notifications).
+    const champ = champion ? { id: champion, name: table.find((t) => t.userId === champion)?.name ?? "" } : null;
+    table.forEach((t, i) => {
+      if (t.bot) return;
+      const note = franchiseFinishNote(month, t.userId, i + 1, table.length, bracket, champ);
+      notify(t.userId, "franchise", note.title, note.body, "/franchise");
+    });
   }
 }
 
