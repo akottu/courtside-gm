@@ -26,7 +26,7 @@ export default function CoachCard({
 }) {
   if (!coach)
     return (
-      <div className="relative flex min-h-[60px] items-center rounded-xl border-2 border-dashed border-white/25 bg-black/35 px-3 text-xs md:min-h-[76px]">
+      <div className="relative flex min-h-[62px] items-center rounded-xl border-2 border-dashed border-white/25 bg-black/35 px-3 text-sm md:min-h-[74px]">
         <span className={`${corner} -left-1.5 font-badge text-white`}>HC</span>
         <span className="min-w-0 flex-1 truncate italic text-white/60">{empty}</span>
       </div>

@@ -47,6 +47,7 @@ export default function SeatCourt({
   seats,
   bench,
   below,
+  floorClass,
 }: {
   court: string | undefined;
   labels: readonly string[];
@@ -56,6 +57,8 @@ export default function SeatCourt({
   bench?: ReactNode;
   /** Under the court, off the bench (Package Deal's sixth, who'd be cut). */
   below?: ReactNode;
+  /** The floor's height in place of the half court (CourtFloor): the cards shrink to fit it. */
+  floorClass?: string;
 }) {
   const key = labels.join(",");
   const spots = useMemo(() => courtSpots(key.split(",")), [key]);
@@ -84,7 +87,7 @@ export default function SeatCourt({
   }, [spots, seats.length]);
   return (
     <div className="flex min-w-0 flex-col gap-2">
-      <CourtFloor court={court ?? GYM} className="relative !self-stretch" bench={bench}>
+      <CourtFloor court={court ?? GYM} className="relative !self-stretch" bench={bench} floorClass={floorClass}>
         <div ref={floor} className="absolute inset-0">
           {seats.map((seat, i) => (
             <div
