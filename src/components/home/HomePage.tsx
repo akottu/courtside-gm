@@ -1,6 +1,6 @@
 "use client";
 
-import { SOCIAL_LINKS } from "@/content/site";
+import { RULES_HREF, SOCIAL_LINKS, TERMS_HREF } from "@/content/site";
 import { HomeBuiltAtProvider, HomeSeedProvider } from "./HomeSeed";
 import type { HomeSeed } from "@/data/homeLoaders";
 import Link from "next/link";
@@ -15,6 +15,7 @@ import PlayCard from "./PlayCard";
 import TrailerSlot from "./TrailerSlot";
 import WeeklyFeatures from "./WeeklyFeatures";
 import FranchiseCard from "./FranchiseCard";
+import IconAction from "@/components/kit/IconAction";
 import { standingsPartners, type HomeBoard } from "./standingsPartners";
 import TodaysPuzzles from "./TodaysPuzzles";
 import ModeOfTheWeekCard from "@/components/progression/ModeOfTheWeekCard";
@@ -132,30 +133,18 @@ export default function HomePage({
 
           <footer className="flex flex-wrap items-center justify-between gap-3 text-[13px] text-neutral-400">
             <nav aria-label="About" className="flex flex-wrap items-center gap-x-4 gap-y-1 font-tab font-semibold">
-              <Link href="/how-to-play" className="transition hover:text-brand-400">
-                How to play
+              <Link href={RULES_HREF} className="transition hover:text-brand-400">
+                Rules
               </Link>
-              <Link href="/privacy" className="transition hover:text-brand-400">
-                Privacy
-              </Link>
-              <Link href="/terms" className="transition hover:text-brand-400">
-                Terms
+              <Link href={TERMS_HREF} className="transition hover:text-brand-400">
+                Privacy &amp; Terms
               </Link>
             </nav>
-            <span className="flex items-center gap-2">
-              {/* Instagram and YouTube as round buttons beside the sound one. */}
+            <span className="flex items-center gap-1">
               {SOCIAL_LINKS.map((s) => (
-                <a
-                  key={s.label}
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  title={s.label}
-                  aria-label={s.label}
-                  className="rounded-full border border-neutral-800 px-3 py-2 text-xs text-neutral-400 transition hover:border-neutral-600 hover:text-neutral-300"
-                >
+                <IconAction key={s.label} label={s.label} href={s.href} external>
                   <BrandIcon name={s.icon} />
-                </a>
+                </IconAction>
               ))}
               <MuteButton />
               <DevNotesLink />

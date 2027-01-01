@@ -17,7 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     page("", 1.0, "daily"),
     page("/draft", 0.9, "daily"),
-    page("/how-to-play", 0.9, "monthly"),
+    page("/rules", 0.9, "monthly"),
     page("/play/new", 0.8, "daily"),
     page("/play/cpu", 0.8),
     page("/franchise", 0.8, "daily"),
@@ -63,7 +63,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...poolPages().map((p) => page(`/pools/${p.id}`, 0.6, "monthly")),
 
     page("/dev-notes", 0.5),
-    page("/privacy", 0.2, "yearly"),
     page("/terms", 0.2, "yearly"),
   ];
 }

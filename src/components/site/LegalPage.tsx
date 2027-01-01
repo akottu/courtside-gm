@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LEGAL_UPDATED } from "@/content/site";
+import { LEGAL_UPDATED, RULES_HREF, TERMS_HREF } from "@/content/site";
 
 /** A plain reading page for the privacy policy, terms and the like. */
 export default function LegalPage({
@@ -31,25 +31,41 @@ export default function LegalPage({
         <Link href="/" className="hover:text-brand-400">
           Home
         </Link>
-        <Link href="/how-to-play" className="hover:text-brand-400">
-          How to play
+        <Link href={RULES_HREF} className="hover:text-brand-400">
+          Rules
         </Link>
-        <Link href="/privacy" className="hover:text-brand-400">
-          Privacy
-        </Link>
-        <Link href="/terms" className="hover:text-brand-400">
-          Terms
+        <Link href={TERMS_HREF} className="hover:text-brand-400">
+          Privacy &amp; Terms
         </Link>
       </nav>
     </main>
   );
 }
 
-/** One titled section of a legal page. */
-export function LegalSection({ title, children }: { title: string; children: React.ReactNode }) {
+/** One titled section of a reading page: an h2, or an h3 inside a LegalPart. */
+export function LegalSection({
+  title,
+  level = 2,
+  children,
+}: {
+  title: string;
+  level?: 2 | 3;
+  children: React.ReactNode;
+}) {
+  const Heading = level === 2 ? "h2" : "h3";
   return (
     <section className="flex flex-col gap-2.5 text-[15px] leading-relaxed text-neutral-300 [&_a]:font-semibold [&_a]:text-brand-400 [&_li]:ml-5 [&_li]:list-disc [&_strong]:text-white">
-      <h2 className="text-lg font-extrabold text-white">{title}</h2>
+      <Heading className="text-lg font-extrabold text-white">{title}</Heading>
+      {children}
+    </section>
+  );
+}
+
+/** A part of a reading page that holds several documents (Terms, then Privacy): its own heading and anchor. */
+export function LegalPart({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
+  return (
+    <section id={id} className="flex scroll-mt-20 flex-col gap-7">
+      <h2 className="border-b border-neutral-800 pb-2 text-2xl font-title text-white">{title}</h2>
       {children}
     </section>
   );

@@ -27,6 +27,9 @@ const nextConfig = {
       { source: "/open-book", destination: "/give-and-take", permanent: false },
       // Locker Room replaced Mulligan on Dec 20 2026.
       { source: "/mulligan", destination: "/locker-room", permanent: false },
+      // How to play became Rules, and Privacy joined Terms on one page, on Jan 1 2027.
+      { source: "/how-to-play", destination: "/rules", permanent: false },
+      { source: "/privacy", destination: "/terms#privacy", permanent: false },
       // /survival was the solo Gauntlet's name for an hour on Nov 25 2026, with a
       // permanent /gauntlet → /survival redirect that browsers may remember, so
       // /survival shows the Gauntlet page in place (see rewrites; a redirect back would loop).

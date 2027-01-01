@@ -44,7 +44,8 @@ export const CATEGORIES: Category[] = [
   },
 ];
 
-const DRAFT_POOL_SIZE = 10; // 5 per side
+/** Players dealt for a standard draft: two for each of the five spots. */
+export const DRAFT_POOL_SIZE = 10;
 const POSITIONS = ["PG", "SG", "SF", "PF", "C"] as const;
 const MAX_PER_POSITION = 3;
 
