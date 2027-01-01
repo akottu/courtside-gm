@@ -9,6 +9,7 @@ What players see. Data comes in through props or hooks; actions go out through c
 
 | Folder | Holds |
 |---|---|
+| `kit/` | The UI kit: one component per role on screen (Eyebrow…), the only place that role's font and size are set |
 | `ui/` | Shared pieces: `index.tsx` (cards, buttons, page header), `Icon`, `Avatar`, `Modal`, `CenteredMessage`, `CopyFallback`, `PageSkeleton`, badges, sounds, icon paths |
 | `site/` | Site chrome: header, notification bell, error reporter, legal page |
 | `draft/` | The draft screen: board, player cards, bidding, roster |

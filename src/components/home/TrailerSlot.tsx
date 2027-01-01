@@ -7,6 +7,7 @@ import { card } from "@/components/ui";
 import { TRAILERS } from "@/content/trailers";
 import { latestTrailer, shortLink, trailerEmbed, trailerLink } from "@/domain/site/trailers";
 import { useHomeNow } from "./HomeSeed";
+import Eyebrow from "@/components/kit/Eyebrow";
 
 /**
  * The home page's trailer: the newest mode trailer in YouTube's own player, so a play is a click on YouTube's button
@@ -23,10 +24,7 @@ export default function TrailerSlot({ className = "" }: { className?: string }) 
 
   return (
     <section aria-labelledby="trailer-h" className={`${card} flex min-w-0 flex-col gap-2.5 px-4 py-3 ${className}`}>
-      <h2
-        id="trailer-h"
-        className="flex items-baseline justify-between gap-2 text-3xs font-bold uppercase tracking-[0.16em] text-neutral-500"
-      >
+      <Eyebrow as="h2" id="trailer-h" className="flex items-baseline justify-between gap-2 text-neutral-500">
         <span className="truncate">
           <Icon name="smart_display" className="mr-1 text-xs text-brand-400" />
           {trailer ? <>New trailer · {trailer.mode}</> : "Mode trailers"}
@@ -41,7 +39,7 @@ export default function TrailerSlot({ className = "" }: { className?: string }) 
             YouTube
           </a>
         )}
-      </h2>
+      </Eyebrow>
       {!trailer ? (
         <div className="flex aspect-video flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-neutral-800 bg-neutral-950 px-6 text-center">
           <Icon name="movie" className="text-3xl text-neutral-600" />

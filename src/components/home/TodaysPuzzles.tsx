@@ -5,15 +5,16 @@ import Icon, { type IconName } from "@/components/ui/Icon";
 import { usePuzzleDays } from "@/hooks/usePuzzleDays";
 import { PUZZLE_MODE_COLOR } from "@/domain/modes/modes";
 import { PUZZLES } from "@/domain/modes/puzzles";
+import Eyebrow from "@/components/kit/Eyebrow";
 
 /** Today's puzzles on the home page: one tile each, marked once you've played today's. */
 export default function TodaysPuzzles() {
   const done = usePuzzleDays();
   return (
     <section aria-labelledby="puzzles-h" className="flex flex-col gap-2.5">
-      <h2 id="puzzles-h" className="text-xs font-bold uppercase tracking-[0.16em]" style={{ color: PUZZLE_MODE_COLOR }}>
+      <Eyebrow as="h2" id="puzzles-h" style={{ color: PUZZLE_MODE_COLOR }}>
         Today&apos;s puzzles
-      </h2>
+      </Eyebrow>
       <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
         {PUZZLES.map((p) => {
           const result = done[p.id];

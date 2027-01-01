@@ -12,6 +12,7 @@ import { readCached, useIsoLayoutEffect, writeCached } from "@/hooks/useCachedSt
 import { useAuth } from "@/hooks/AuthContext";
 import { useCoins } from "@/hooks/useCoins";
 import { COINS } from "@/domain/progression/coins";
+import Eyebrow from "@/components/kit/Eyebrow";
 
 interface Results {
   poll: Poll;
@@ -90,10 +91,7 @@ export default function DailyPoll() {
 
   return (
     <section aria-labelledby="poll-h" className={`${card} flex min-w-0 flex-col gap-1.5 px-4 py-3`}>
-      <h2
-        id="poll-h"
-        className="flex items-baseline justify-between gap-2 text-3xs font-bold uppercase tracking-[0.16em] text-neutral-500"
-      >
+      <Eyebrow as="h2" id="poll-h" className="flex items-baseline justify-between gap-2 text-neutral-500">
         <span className="truncate">Daily poll · {data.poll.question}</span>
         <span className="shrink-0 font-normal normal-case tracking-normal">
           {paid > 0 ? (
@@ -108,7 +106,7 @@ export default function DailyPoll() {
             </>
           )}
         </span>
-      </h2>
+      </Eyebrow>
       <div className="grid grid-cols-2 gap-2">
         {data.poll.options.map((mode, i) => {
           const info = modeInfo(mode);

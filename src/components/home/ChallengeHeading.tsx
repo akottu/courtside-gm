@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Icon, { type IconName } from "@/components/ui/Icon";
 import { TONES, type ChallengeTone } from "@/components/home/challengeTones";
+import Eyebrow from "@/components/kit/Eyebrow";
 
 /** The label ("Daily draft", with the event's icon) with the countdown at its end, by the info button; then the title. */
 export default function ChallengeHeading({
@@ -26,10 +27,10 @@ export default function ChallengeHeading({
   return (
     <div className="min-w-0 pr-7 md:self-start">
       <div className="flex items-center justify-between gap-3">
-        <h2 id={id} className={`min-w-0 font-label text-xs uppercase tracking-[0.14em] ${color}`}>
+        <Eyebrow as="h2" id={id} className={`min-w-0 ${color}`}>
           <Icon name={icon} className="mr-1 text-sm" /> {label}
           {note && <span className="opacity-60"> &middot; {note}</span>}
-        </h2>
+        </Eyebrow>
         <span className="inline-flex shrink-0 items-center gap-1 text-xs text-neutral-400">
           <Icon name={clock.final ? "flag" : "schedule"} />{" "}
           <span className="font-num">{clock.final ? "Final" : clock.text}</span>

@@ -9,6 +9,7 @@ import { useMyMatches } from "@/hooks/matchClient";
 import { isMyMove, matchMode, viewFor } from "@/domain/pvp/pvp";
 import { useCachedState } from "@/hooks/useCachedState";
 import { ONLINE_HREF } from "@/domain/modes/catalog";
+import Eyebrow from "@/components/kit/Eyebrow";
 
 interface Move {
   key: string;
@@ -88,10 +89,10 @@ export default function YourMoveCard({ moves }: { moves: Move[] }) {
     >
       <Icon name={info.icon} className="shrink-0 text-[28px]" style={{ color: info.color }} />
       <div className="min-w-0 flex-1">
-        <h2 id="move-h" className="text-xs font-bold uppercase tracking-[0.16em] text-red-300">
+        <Eyebrow as="h2" id="move-h" className="text-red-300">
           {top.live && <span className="mr-1.5 inline-block h-2 w-2 rounded-full bg-red-500 align-middle" />}
           Your move{moves.length > 1 ? ` · ${moves.length} games` : ""}
-        </h2>
+        </Eyebrow>
         <p className="mt-1 truncate text-lg font-extrabold text-white">{top.title}</p>
         <p className="text-sm text-neutral-300">{top.sub}</p>
       </div>
