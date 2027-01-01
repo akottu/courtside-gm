@@ -13,6 +13,7 @@ import { useAuth } from "@/hooks/AuthContext";
 import { teamStrength } from "@/domain/simulation/simulation";
 import { chemistryBoost } from "@/domain/draft/chemistry";
 import { penaltyForSlot } from "@/domain/draft/positionPenalty";
+import { seatTag } from "@/domain/draft/seatTag";
 import { wornCourt } from "@/domain/progression/cosmetics";
 import { useMyStyle } from "@/hooks/AchievementsContext";
 import FinalLineups, { powerLine } from "@/components/draft/FinalLineups";
@@ -287,6 +288,7 @@ export default function ResultsPage() {
           category={category}
           slotLabel={(_, i) => ROSTER_POSITIONS[i]}
           penalty={penaltyForSlot}
+          tagFor={(side, i) => seatTag(draft, side, side === "user" ? draft.userRoster : draft.cpuRoster, i)}
         />
       </section>
 
