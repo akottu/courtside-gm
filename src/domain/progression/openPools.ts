@@ -1,7 +1,7 @@
 /**
  * Pools a game may be played in without owning them, because everyone plays
  * them that day: the daily draft's pool (Standard), this week's challenge pool
- * (a game saved with its week), and the Weekly Mode's pool in that mode.
+ * (a game saved with its week), and the Daily Mode's pool in that mode.
  * The server lets a game in a locked pool through when one of these holds
  * (src/server/gameSave.ts).
  */

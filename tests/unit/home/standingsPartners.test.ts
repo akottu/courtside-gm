@@ -1,6 +1,6 @@
 /**
  * Action: pairing the home page's event cards, so a row's two Standings open together on a wide screen. The bug:
- * after the cards were reordered (Daily Draft beside Weekly Mode, Weekly Challenge beside Monthly Franchise), the
+ * after the cards were reordered (Daily Draft beside Daily Mode, Weekly Challenge beside Monthly Franchise), the
  * pairs were still the old ones, so a card opened the standings of the card below it (Jan 2027).
  *
  * Happy: all four cards shown, each pairs with the card beside it. Sad: the weekly cards hidden (no accounts), the

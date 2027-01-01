@@ -1,5 +1,5 @@
 /**
- * Action: a signed-in player starts today's Weekly Mode draft
+ * Action: a signed-in player starts today's Daily Mode draft
  * (POST /api/mode-week, { week }). Each start opens a try and hands back its
  * token, until the day's MODE_WEEK_TRIES_PER_DAY run out; then it's practice
  * (src/server/modeWeek.ts).

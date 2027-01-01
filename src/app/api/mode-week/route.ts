@@ -7,7 +7,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 /**
- * Starting this week's Weekly Mode draft. POST { week } →
+ * Starting today's Daily Mode draft. POST { week } →
  * { ranked: true, token } the first time (save the game with the token and it
  * counts), or { ranked: false, played } after that (practice).
  */

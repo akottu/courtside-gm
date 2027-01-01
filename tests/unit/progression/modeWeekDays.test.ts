@@ -1,4 +1,4 @@
-// The Weekly Mode's days (src/domain/progression/modeOfTheWeek.ts): which weeks pay each day, the day before a
+// The Daily Mode's days (src/domain/progression/modeOfTheWeek.ts): which weeks pay each day, the day before a
 // day, when a day ends, and the week a day falls in.
 import assert from "node:assert/strict";
 import { test } from "node:test";

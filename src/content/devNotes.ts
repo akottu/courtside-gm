@@ -31,6 +31,10 @@ export const DEV_NOTES: DevNote[] = [
     ],
     changed: [
       [
+        "The Daily Mode: a new mode every day",
+        "From Saturday, Jan 2 the Weekly Mode becomes the Daily Mode. Every day brings a different mode on its own pool (never the Daily Draft's), against a new opponent level, and every mode gets a turn before any comes back. Each day still has its own board, paid the next morning.",
+      ],
+      [
         "The Weekly Mode pays every day",
         "Mode of the Week is now the Weekly Mode: the same mode all week, but every day has its own board. Play as often as you like, each try draws its own players from the day's pool, your best game counts, and each day's top five are paid the next morning, like the Daily Draft.",
       ],

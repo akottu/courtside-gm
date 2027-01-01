@@ -1,6 +1,6 @@
 import "server-only";
 /**
- * The Weekly Mode on the server (src/domain/progression/modeOfTheWeek.ts):
+ * The Daily Mode on the server (src/domain/progression/modeOfTheWeek.ts):
  * opening a player's try, linking the game it becomes, and paying
  * the boards: each day's the next morning (weeks from MODE_WEEK_DAILY_FROM),
  * or an older week's board of best days when that week closed.
@@ -61,7 +61,7 @@ export async function startModeWeek(
 
 /**
  * Links a saved game to the try whose token it carries, if it's a fair try:
- * the player's own game, in the week's mode and that day's pool, saved after
+ * the player's own game, in that day's mode and pool, saved after
  * the try opened. A token that already has its game opens another try for this one (a replay from the same page,
  * weeks that pay each day); before, a try held one game. True when it now counts.
  */
@@ -135,7 +135,7 @@ async function anotherTry(
 const DAY_GRACE_MS = 6 * 3_600_000;
 
 /**
- * The Weekly Mode's payouts due at `now`: yesterday's board once its last tries are in (weeks that pay each day),
+ * The Daily Mode's payouts due at `now`: yesterday's board once its last tries are in (weeks that pay each day),
  * and last week's board of best days once it closed (weeks before MODE_WEEK_DAILY_FROM). Each prize once.
  */
 export async function payModeWeek(db: SupabaseClient, now: Date): Promise<string[]> {
@@ -162,8 +162,8 @@ async function paidAlready(db: SupabaseClient, ref: string): Promise<boolean> {
 async function payDayBoard(db: SupabaseClient, day: string, now: Date): Promise<string[]> {
   if (await paidAlready(db, day)) return [];
   const result = await fetchModeWeekDayStandings(db, day, DAILY_PRIZES.length);
-  if (!result.ok) return [`weekly mode ${day}: ${result.error}`];
-  return payPlaces(db, result.rows, DAILY_PRIZES, day, now, "yesterday's Weekly Mode", `weekly mode ${day}`);
+  if (!result.ok) return [`daily mode ${day}: ${result.error}`];
+  return payPlaces(db, result.rows, DAILY_PRIZES, day, now, "yesterday's Daily Mode", `daily mode ${day}`);
 }
 
 /** Pays an older week's board of best days, when the week has closed. */

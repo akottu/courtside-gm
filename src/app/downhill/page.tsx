@@ -49,7 +49,7 @@ function DownhillInner() {
   const router = useRouter();
   const params = useSearchParams();
   // Custom games vs a CPU pass ?category= and ?diff=; random and Starter otherwise.
-  // The Weekly Mode (?week=): its pool and CPU level; each try draws its own players.
+  // The Daily Mode (?week=): its pool and CPU level; each try draws its own players.
   const modeWeek = useModeWeekRun("downhill");
   const week = modeWeek?.week ?? null;
   const DIFFICULTY = week?.cpu ?? parseDifficulty(params.get("diff"), DEFAULT_DIFFICULTY);

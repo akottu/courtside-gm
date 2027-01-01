@@ -2,7 +2,7 @@ import { ordinal } from "@/domain/progression/ratingPay";
 import { resultFromSide } from "@/domain/progression/rankShare";
 
 /**
- * The player's line on a board card (Daily Draft, Weekly Challenge, Weekly Mode):
+ * The player's line on a board card (Daily Draft, Weekly Challenge, Daily Mode):
  * "Ranked 4th · Result W 4-1 · Power 89.2" ("Finished" for a board that's closed). The prize
  * for each place is in the card's standings.
  */

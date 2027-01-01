@@ -17,7 +17,7 @@ export const dynamic = "force-dynamic";
  * Coins, streak, missions and pool unlocks for a game the player just saved.
  * POST { gameId, flow: "cpu" | "mode", difficulty?, run?, gauntletRound?, modeWeekToken? }
  * Returns { total, breakdown, rating, modeWeek? } for the results screen;
- * modeWeek says whether the game became the player's ranked Weekly Mode try.
+ * modeWeek says whether the game became the player's ranked Daily Mode try.
  */
 export async function POST(request: Request) {
   const db = getAdminClient();
@@ -47,7 +47,7 @@ export async function POST(request: Request) {
     // Gauntlet: the round this game was (checked against the saved games).
     const gauntletRound = typeof body.gauntletRound === "number" ? body.gauntletRound : undefined;
     const rewards = await rewardGame(db, user.id, body.gameId, body.flow, difficulty, run, gauntletRound);
-    // Weekly Mode: the token from starting the week's draft makes this the ranked try.
+    // Daily Mode: the token from starting the day's draft makes this the ranked try.
     const token = typeof body.modeWeekToken === "string" && UUID.test(body.modeWeekToken) ? body.modeWeekToken : null;
     const modeWeek = token ? await linkModeWeekGame(db, user.id, body.gameId, token) : undefined;
     return NextResponse.json({ ...rewards, ...(modeWeek !== undefined ? { modeWeek } : {}) });

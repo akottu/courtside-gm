@@ -1,4 +1,4 @@
-/** Starting this week's Weekly Mode draft (POST /api/mode-week; src/server/modeWeek.ts). */
+/** Starting today's Daily Mode draft (POST /api/mode-week; src/server/modeWeek.ts). */
 import { postAsUser } from "./getAccessToken";
 
 export type ModeWeekStartResult =

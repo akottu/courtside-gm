@@ -1,15 +1,17 @@
 /**
- * The Weekly Mode (once "Weekly Mode"): one alternative mode against the
- * CPU all week, at one CPU level. Each day it's played on that day's Daily
- * Draft pool, with a seeded draft that's the same for everyone that day. A
- * player gets one ranked try a day (replays are practice), and each day has its
- * own board, its top 5 paid the next day like the Daily Draft's. Weeks before
- * MODE_WEEK_DAILY_FROM had one board of each player's best day, paid when the
- * week closed. It's free even if the mode is locked.
+ * The Daily Mode (once the Weekly Mode, before that Mode of the Week): an
+ * alternative mode against the same opponent for everyone. From
+ * DAILY_MODE_FROM each Eastern day has its own mode, opponent level and pool
+ * (dailyModeOf, dailyModePool); before it one mode ran all week on each day's
+ * Daily Draft pool. Each day has its own board, its top 5 paid the next day
+ * like the Daily Draft's (weeks before MODE_WEEK_DAILY_FROM had one board of
+ * each player's best day, paid when the week closed). It's free even if the
+ * mode is locked.
  *
- * A week runs from Thursday 12:00 AM Eastern (Wednesday night) to the next.
- * Its id is that Thursday's date ("2026-12-03"). The mode rotates through
- * MODE_WEEK_MODES in order; the CPU level is drawn from the id.
+ * Tries are still filed under a week (mode_week_entries.week): a week runs
+ * from Thursday 12:00 AM Eastern to the next, its id that Thursday's date
+ * ("2026-12-03"). Before the switch its mode rotated through MODE_WEEK_MODES in
+ * order and its level was drawn from the id.
  */
 import { CPU_TIER_IDS, type CpuTier } from "@/domain/cpu/cpu";
 import { poolSize } from "@/domain/players/pools";
@@ -18,7 +20,7 @@ import { random, withSeed } from "@/domain/rng";
 import { poolPlayersNeeded } from "@/domain/modes/poolNeeds";
 import type { GameMode } from "@/domain/modes/modeRecord";
 import { dailyTheme } from "./dailyThemes";
-import { modeWeekCpu } from "./boardLevels";
+import { boardLevel, modeWeekCpu } from "./boardLevels";
 import { eastern, easternMidnight } from "./weeklyChallenge";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -60,13 +62,17 @@ export function modeWeekRotation(weekId: string): GameMode[] {
 export interface ModeWeek {
   /** The Thursday it starts, Eastern ("2026-12-03"). */
   id: string;
+  /** The week's mode and level, for its days before DAILY_MODE_FROM. A day's own are on its ModeWeekDay. */
   mode: GameMode;
   cpu: CpuTier;
   startsAt: Date;
   endsAt: Date;
 }
 
-/** One day of a week: its pool, and the base of its seed (each try adds its own, so every try draws its own players). */
+/**
+ * One day of a week: its mode, level and pool (the week's until DAILY_MODE_FROM, the day's own from then), and the
+ * base of its seed (each try adds its own, so every try draws its own players).
+ */
 export interface ModeWeekDay extends ModeWeek {
   /** The Eastern day ("2026-12-05"). */
   day: string;
@@ -107,11 +113,16 @@ export function easternDay(now: Date): string {
 }
 
 /**
- * A day of a week: the Daily Draft's pool that day, or, when that pool is too
- * small for the week's mode (Full GM needs 26), one of the big pools drawn
- * from the day.
+ * A day of a week. From DAILY_MODE_FROM: the day's own mode, level and pool. Before it: the week's mode and level,
+ * on the Daily Draft's pool that day, or, when that pool is too small for the mode (Full GM needs 26), one of the
+ * big pools drawn from the day.
  */
 export function modeWeekDay(week: ModeWeek, day: string): ModeWeekDay {
+  const seed = `mode-week-${week.id}-${day}`;
+  if (isDailyMode(day)) {
+    const mode = dailyModeOf(day);
+    return { ...week, mode, cpu: boardLevel("modeWeek", day), day, pool: dailyModePool(mode, day), seed };
+  }
   const noon = new Date(`${day}T17:00:00Z`); // midday Eastern, whatever the season
   const daily = dailyTheme(noon).theme.id;
   const needed = poolPlayersNeeded(week.mode);
@@ -120,7 +131,75 @@ export function modeWeekDay(week: ModeWeek, day: string): ModeWeekDay {
     poolSize(daily) >= needed
       ? daily
       : withSeed(`mode-week-${week.id}:${day}`, () => fits[Math.floor(random("mode-week-pool") * fits.length)]);
-  return { ...week, day, pool, seed: `mode-week-${week.id}-${day}` };
+  return { ...week, day, pool, seed };
+}
+
+/** The first Eastern day with its own mode (the Daily Mode). Days before it kept their week's mode. */
+export const DAILY_MODE_FROM = "2027-01-02";
+
+/** Whether a day ("2027-01-02") has its own mode, level and pool. */
+const isDailyMode = (day: string): boolean => day >= DAILY_MODE_FROM;
+
+/**
+ * Modes that join the daily rotation from a day on. A cycle (one turn of every mode) uses the rotation as it stood
+ * on its first day, so adding a mode never changes a cycle under way; it joins at the next one. `from` must be a
+ * day still to come when the change ships.
+ */
+export const DAILY_MODE_JOINERS: { from: string; modes: GameMode[] }[] = [];
+
+/** Every mode in the daily rotation on a day: the weekly rotation's full list, then the daily joiners. */
+export function dailyModeRotation(day: string): GameMode[] {
+  return [
+    ...modeWeekRotation(MODE_WEEK_JOINERS[MODE_WEEK_JOINERS.length - 1].from),
+    ...DAILY_MODE_JOINERS.filter((j) => j.from <= day).flatMap((j) => j.modes),
+  ];
+}
+
+const dayNumber = (day: string): number => Math.round(Date.parse(`${day}T00:00:00Z`) / DAY_MS);
+const dayOf = (n: number): string => dateOf(new Date(n * DAY_MS));
+
+/** One cycle's order: every mode once, shuffled from the cycle's number, never starting with the mode before it. */
+function cycleOrder(modes: GameMode[], cycle: number, before: GameMode | null): GameMode[] {
+  const order = withSeed(`daily-mode:cycle-${cycle}`, () => {
+    const o = [...modes];
+    for (let i = o.length - 1; i > 0; i--) {
+      const j = Math.floor(random("daily-mode-order") * (i + 1));
+      [o[i], o[j]] = [o[j], o[i]];
+    }
+    return o;
+  });
+  if (order[0] === before && order.length > 1) [order[0], order[1]] = [order[1], order[0]];
+  return order;
+}
+
+/**
+ * A day's mode, from DAILY_MODE_FROM on. The days are cut into cycles, each playing every mode once in its own
+ * shuffled order, so a mode comes back about every three weeks, never twice in a row, and never on the same
+ * weekday each time.
+ */
+export function dailyModeOf(day: string): GameMode {
+  if (!ID.test(day) || !isDailyMode(day)) throw new Error(`not a Daily Mode day: ${day}`);
+  const first = dayNumber(DAILY_MODE_FROM);
+  const target = dayNumber(day);
+  let start = first;
+  let before: GameMode | null = null;
+  for (let cycle = 0; ; cycle++) {
+    const order = cycleOrder(dailyModeRotation(dayOf(start)), cycle, before);
+    if (target < start + order.length) return order[target - start];
+    before = order[order.length - 1];
+    start += order.length;
+  }
+}
+
+/**
+ * A Daily Mode day's pool: one of the big pools the mode fits, drawn from the day, and never the Daily Draft's pool
+ * that day, so the two daily games don't share a pool.
+ */
+function dailyModePool(mode: GameMode, day: string): string {
+  const daily = dailyTheme(new Date(`${day}T17:00:00Z`)).theme.id;
+  const needed = poolPlayersNeeded(mode);
+  const fits = STABLE_POOLS.filter((p) => p !== daily && poolSize(p) >= needed);
+  return withSeed(`daily-mode-pool:${day}`, () => fits[Math.floor(random("daily-mode-pool") * fits.length)]);
 }
 
 /** The week under way at `now`. */

@@ -8,7 +8,7 @@ import type { ModeWeekRow } from "@/hooks/useModeOfTheWeek";
 const COLUMNS: BoardColumn[] = [{ label: "Best" }, { label: "Team" }];
 
 /**
- * A Weekly Mode day's board: each player's best try that day, the top `limit`
+ * A Daily Mode day's board: each player's best try that day, the top `limit`
  * plus the viewer's own row if it's lower, with what each paid place wins.
  * Rows are the same height as the Daily Draft's and the Weekly Challenge's, so
  * boards side by side line up.

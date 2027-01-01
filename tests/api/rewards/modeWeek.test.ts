@@ -1,5 +1,5 @@
 /**
- * Action: a player saves their Weekly Mode game and claims its rewards
+ * Action: a player saves their Daily Mode game and claims its rewards
  * with the try's token (POST /api/games/rewards, { gameId, flow: "mode",
  * modeWeekToken }). The server links the game to the try when it's the
  * player's own game in the week's mode and that day's pool, saved after the
@@ -51,7 +51,7 @@ async function linkedGames(userId: string): Promise<(string | null)[]> {
 }
 const linkedGame = async (userId: string) => (await linkedGames(userId))[0] ?? null;
 
-describe("rewards for a Weekly Mode game", { concurrency: true }, () => {
+describe("rewards for a Daily Mode game", { concurrency: true }, () => {
   // ── Happy path ──────────────────────────────────────────────────────────────
 
   test("the try's token links the saved game, and the reply says it counts", async () => {

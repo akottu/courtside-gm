@@ -1,5 +1,5 @@
 /**
- * Weekly Mode tries (db/schema/02-games.sql): public.mode_week_entries and
+ * Daily Mode tries (db/schema/02-games.sql): public.mode_week_entries and
  * get_mode_week_leaderboard(p_week, p_limit), an older week's board. The server
  * opens and links each try; the browser reads only its own, and everyone reads the board,
  * which keeps each player's best day and ranks wins first, then series margin,
