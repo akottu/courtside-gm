@@ -37,8 +37,10 @@ test("a player with a team sees their five on the court, with no spot left open"
   await insertTeam(franchiseMonth(), id, { joined_day: dayOfMonth(), roster, spent: 10 });
   await jp.page.reload();
   const card = await openYourTeam(jp);
-  // Each card shows his surname (the court's cards are small); the seating itself is seatGm's (its own tests).
-  for (const p of picks) await card.getByText(p.name.split(" ").slice(-1)[0], { exact: false }).first().waitFor();
+  // Each card shows his surname (the court's cards are small; a phone and a wide screen each have their own copy of
+  // the name, so only the one on screen counts); the seating itself is seatGm's (its own tests).
+  for (const p of picks)
+    await card.getByText(p.name.split(" ").slice(-1)[0], { exact: false }).locator("visible=true").first().waitFor();
   assert.equal(await card.getByText("Open", { exact: true }).count(), 0, "no starting spot is open");
   assertNoPageErrors(jp, "Franchise team on the court");
   await jp.context.close();
