@@ -10,6 +10,7 @@ import { kitSeason } from "@/domain/players/jerseyEras";
 import SeatCardZoom from "./SeatCardZoom";
 import { surname } from "@/domain/players/names";
 import { getTier } from "@/domain/players/tiers";
+import { mirroredMetal } from "@/components/ui/tierStyle";
 import { netAdjustment } from "@/domain/draft/adjustments";
 import type { SeatTag } from "@/domain/draft/seatTag";
 import SeatTagMark from "./SeatTagMark";
@@ -158,7 +159,7 @@ export default function SeatCard({
               weightShown && (
                 <span
                   aria-label={`Counts ${weightShown} in the power`}
-                  className={`font-num font-bold ${role ? "text-brand-400" : "text-neutral-200"} ${
+                  className={`${role ? "text-brand-400" : "text-neutral-200"} ${
                     weightShown.length > 3 ? "text-[8px] md:text-[10px] lg:text-sm" : ""
                   }`}
                 >
@@ -201,12 +202,6 @@ function nameSize(line: string): string {
   if (line.length <= 12) return "text-2xs lg:text-sm";
   if (line.length <= 15) return "text-4xs lg:text-xs";
   return "text-[8px] lg:text-2xs";
-}
-
-/** A tier's metal three times over, the middle copy reversed, so it flows without a seam. */
-function mirroredMetal(stops: readonly string[]): string {
-  const back = [...stops].reverse();
-  return `linear-gradient(110deg, ${[...stops, ...back.slice(1), ...stops.slice(1)].join(", ")})`;
 }
 
 /** A weight as the bar's left end shows it: at least one decimal ("×2.0", "×1.5", "×0.8", "×0.25"). */

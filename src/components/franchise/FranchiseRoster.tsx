@@ -10,6 +10,7 @@ import { chemistryBonuses } from "@/domain/draft/chemistry";
 import AdjustmentGap from "./AdjustmentGap";
 import { coachById, liftedSeats, type FranchiseCoachView } from "@/domain/modes/franchiseCoach";
 import FranchiseCoachRow from "./FranchiseCoachRow";
+import CoachCard from "./CoachCard";
 import { fillerRating, type FranchisePlayerView } from "@/domain/modes/franchise";
 import type { Player } from "@/domain/types";
 import { COACH, playerAdjustments } from "@/domain/draft/adjustments";
@@ -111,7 +112,7 @@ export default function FranchiseRoster({
       </li>
     ) : null;
   // On a court: the five starters standing at their spots as cards (SeatCard), and on its bench (under it on a
-  // phone, beside it on a wide screen, so the court stays a sensible size) the coach's row over the other eight as
+  // phone, beside it on a wide screen, so the court stays a sensible size) the coach's card (on its side) over the other eight as
   // cards too, two rows of four; a tap on a card opens his full card (his weight, his honours).
   if (court && !startersOnly) {
     return (
@@ -139,7 +140,11 @@ export default function FranchiseRoster({
           ))}
         />
         <Bench court={court} className="flex flex-col gap-1.5 md:-mt-3">
-          {coachRow && <ul className="flex min-w-0 flex-col">{coachRow}</ul>}
+          {coach !== undefined && (
+            <div className="px-1.5 pt-2">
+              <CoachCard coach={coach} empty={coachEmpty} chemistry={adjustments} />
+            </div>
+          )}
           <BenchGrid>
             {seated.slice(STARTERS).map((e, k) => {
               const i = STARTERS + k;

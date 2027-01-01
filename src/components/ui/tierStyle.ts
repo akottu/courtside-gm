@@ -49,3 +49,12 @@ export function tierRing(rating: number, shine = false): { className: string; st
     style: { backgroundImage: `${moving ? SHEEN : NO_SHEEN}, ${tierGradient(tier)}` },
   };
 }
+
+/**
+ * A tier's metal three times over, the middle copy reversed, so it flows without a seam: a card's rating bar or plate,
+ * whose ends cover the outer copies and leave the middle's sweep showing.
+ */
+export function mirroredMetal(stops: readonly string[]): string {
+  const back = [...stops].reverse();
+  return `linear-gradient(110deg, ${[...stops, ...back.slice(1), ...stops.slice(1)].join(", ")})`;
+}
