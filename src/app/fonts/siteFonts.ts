@@ -72,10 +72,10 @@ const teko = localFont({
   display: "swap",
   preload: false,
 });
-// Player ratings, big and small.
-const spicyRice = localFont({
-  src: "./SpicyRice-Regular.woff2",
-  variable: "--font-spicy-rice",
+// Player ratings, big and small (thickened in globals.css: it comes in one weight).
+const aladin = localFont({
+  src: "./Aladin-Regular.woff2",
+  variable: "--font-aladin",
   weight: "400",
   display: "swap",
 });
@@ -97,7 +97,7 @@ export const siteFontVariables = [
   titilliumWeb,
   oxanium,
   teko,
-  spicyRice,
+  aladin,
   bangers,
 ]
   .map((f) => f.variable)

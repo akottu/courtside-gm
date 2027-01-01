@@ -57,10 +57,14 @@ body {
   .font-bignum {
     font-variant-numeric: tabular-nums;
   }
-  /* Spicy Rice comes in one weight; a faked bold would smear it, so font-bold leaves it as drawn. */
+  /* Aladin comes in one weight, too light at a court card's 10px. A thin outline in the text's own colour thickens
+     it evenly at every size (font-bold's faked bold would smear it, so that's off). The outline also widens the
+     metal of a tier rating (.tier-text), whose colour is the clipped gradient. */
   .font-rating,
   .font-bigrating {
     font-synthesis: none;
+    -webkit-text-stroke: max(0.45px, 0.02em) currentColor;
+    paint-order: stroke fill;
   }
   .text-balance {
     text-wrap: balance;
