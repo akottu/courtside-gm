@@ -3,7 +3,7 @@
  * anyone likes: everything a bot does is planned for a set moment in its
  * online window, and a pass only does what's due and not done yet.
  *
- * Runs from GitHub Actions every 20 minutes (scripts/bots/tick.ts,
+ * Runs from GitHub Actions about hourly (BOT_PASSES_PER_DAY; scripts/bots/tick.ts,
  * .github/workflows/bots.yml), off the site; /api/bots/tick runs it by hand.
  */
 import "server-only";
@@ -21,6 +21,7 @@ import { payDailyDraft, payWeeklyChallenge, payWeeklyFeatures } from "./leaderbo
 import { payModeWeek } from "./modeWeek";
 import { botDue, botPlan, botRoll, botWindow, BOT_IDS, isBot, onlineBots } from "@/domain/pvp/bots";
 import {
+  BOT_PASSES_PER_DAY,
   BOT_DUEL_MODES,
   BOT_MAX_LIVE_DUELS,
   BOT_MAX_SOLO_PER_PASS,
@@ -68,12 +69,10 @@ const PASS_BUDGET_MS = 40_000;
  * BOT_BUYS_PER_ERRAND things instead.
  */
 const BOT_ERRANDS_PER_DAY = 14;
-/** Scheduled passes a day (every 20 minutes), for the chance of an errand on each. */
-const SCHEDULED_PASSES_PER_DAY = 72;
 /** Purchases one errand can make, while the bot stays rich (BOT_RICH). */
 const BOT_BUYS_PER_ERRAND = 3;
-/** The chance an online bot plays a Perfect Team puzzle on a scheduled pass (every 20 minutes). */
-const BOT_PUZZLE_CHANCE = 0.5;
+/** The chance an online bot plays a Perfect Team puzzle on a scheduled pass (about hourly): every pass now. */
+const BOT_PUZZLE_CHANCE = 1;
 /** A bot with this many coins after a purchase goes for a second one. */
 const BOT_RICH = 2_500;
 /** The window (minutes after midnight, Eastern) in which each online bot plays its Daily Mode try. */
@@ -250,10 +249,10 @@ export async function runBotTick(
 
   // 3. Online lobbies: always one open per group mode, filling with online bots over the day.
   let lobbies = await openOnlineLobbies(db);
-  for (const mode of GROUP_MODES) {
-    if (!lobbies.some((l) => l.mode === mode)) await step(`opened ${mode} lobby`, () => openOnlineLobby(db, mode));
-  }
-  lobbies = await openOnlineLobbies(db);
+  const missing = GROUP_MODES.filter((mode) => !lobbies.some((l) => l.mode === mode));
+  for (const mode of missing) await step(`opened ${mode} lobby`, () => openOnlineLobby(db, mode));
+  // Listed again only when one was just opened (most passes open none).
+  if (missing.length) lobbies = await openOnlineLobbies(db);
   for (const lobby of lobbies) {
     // Bots don't bid round by round as a team, so a Tag Team lobby waits for people.
     if (lobby.mode === "tag-team") continue;
@@ -321,7 +320,7 @@ export async function runBotTick(
     return closed.length ? true : false;
   });
 
-  // 7. The Franchise: the bots' front offices check the board (at most every 20 minutes).
+  // 7. The Franchise: the bots' front offices check the board (once a pass).
   try {
     // A month's playoffs are played soon after midnight, not when someone first opens the page.
     await finishLastMonthIfNeeded(db, new Date(now));
@@ -330,13 +329,13 @@ export async function runBotTick(
     log.push(`franchise: ${(e as Error).message}`);
   }
 
-  // 8b. Shopping: on each scheduled pass (every 20 minutes) one bot, often an
+  // 8b. Shopping: on each scheduled pass (about hourly) one bot, often an
   //     online one, may run an errand: buy and wear what it has earned (jerseys,
   //     name colors, rings, titles, pools, modes). A bot with coins to spare buys
   //     more, up to BOT_BUYS_PER_ERRAND. About BOT_ERRANDS_PER_DAY a day across the bots.
   if (opts.schedule) {
     const slot = Math.floor(clock.minutes / 10);
-    if (botRoll("errand", clock.day, slot) < BOT_ERRANDS_PER_DAY / SCHEDULED_PASSES_PER_DAY) {
+    if (botRoll("errand", clock.day, slot) < BOT_ERRANDS_PER_DAY / BOT_PASSES_PER_DAY) {
       const bot = botForSlot(clock.day, `errand-${slot}`, online);
       await step(`${bot.name} shopping`, async () => {
         // Its history once for the whole errand (achievements don't change between purchases).

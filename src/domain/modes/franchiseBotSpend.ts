@@ -13,6 +13,7 @@
  *   and the more it goes for the biggest upgrade over the best bargain. A
  *   full roster keeps shopping for upgrades while it has money to spend.
  */
+import { BOT_PASSES_PER_DAY } from "@/domain/pvp/botSchedule";
 import { FACILITY_TIERS } from "./fullGm";
 import { DAILY_MONEY } from "./franchise";
 
@@ -24,8 +25,6 @@ export const BOT_SHOW_RATE = 0.9;
 export const BOT_FILL_COST = 8;
 /** Money past what it keeps back and needs for its open spots at which a bot is fully flush. */
 export const BOT_FLUSH_AT = 100;
-/** Bot passes a day (one every 20 minutes). */
-export const BOT_PASSES_PER_DAY = 72;
 /** The share of passes a fully flush bot shops in, on top of its pace. */
 export const BOT_FLUSH_SHOP = 0.25;
 
