@@ -1,5 +1,6 @@
-Copyright (c) 2011 by Brian J. Bonislawsky DBA Astigmatic (AOETI)
-(astigma@astigmatic.com), with Reserved Font Names "Spicy Rice"
+Copyright (c) 2011 Angel Koziupa (sudtipos@sudtipos.com),
+Copyright (c) 2011 Alejandro Paul (sudtipos@sudtipos.com), 
+with Reserved Font Name "Aladin"
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

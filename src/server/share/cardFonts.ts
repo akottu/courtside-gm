@@ -5,7 +5,7 @@ import { join } from "node:path";
 /**
  * The link-preview cards' fonts (static WOFF copies of the site's: scripts/fonts/build_card_fonts.py), in the shape
  * next/og takes, in the site's styles (tailwind.config.ts): Bungee for the headline, Russo One for the label over it, Titillium Web
- * for text, Titillium Web for the button, Spicy Rice (the rating face) for the big score and Oxanium (the
+ * for text, Titillium Web for the button, Aladin (the rating face) for the big score and Oxanium (the
  * money face) for the address. The wordmark is Bungee too.
  * The files are read from disk: the route runs on Node (an edge bundle with them went over Vercel's 1 MB limit),
  * and next.config.mjs traces src/server/share into it.
@@ -16,7 +16,7 @@ const FILES = [
   { name: "Russo One", weight: 400, file: "russo-one-400.woff" },
   { name: "Titillium Web", weight: 400, file: "titillium-web-400.woff" },
   { name: "Titillium Web", weight: 700, file: "titillium-web-700.woff" },
-  { name: "Spicy Rice", weight: 400, file: "spicy-rice-400.woff" },
+  { name: "Aladin", weight: 400, file: "aladin-400.woff" },
   { name: "Oxanium", weight: 600, file: "oxanium-600.woff" },
 ] as const;
 

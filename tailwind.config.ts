@@ -49,13 +49,13 @@ const config: Config = {
         /** Hero numbers: a big streak, score or GM rating. */
         bignum: font("oxanium", "ui-monospace", "monospace"),
         /** A player's rating (a list's rating, a court card's, the 92 on a trading card). */
-        rating: font("spicy-rice", "Arial Black", "sans-serif"),
+        rating: font("aladin", "Georgia", "serif"),
         /** A team's power and a lineup's rating (Power 83.4). */
         power: font("oxanium", "ui-monospace", "monospace"),
         /** Coins: a balance, a price in the Shop, a reward (+100). */
         coins: font("oxanium", "ui-monospace", "monospace"),
         /** The big rating on the draft card: the rating font, sized so its metal shows beside the jersey. */
-        bigrating: font("spicy-rice", "Arial Black", "sans-serif"),
+        bigrating: font("aladin", "Georgia", "serif"),
         /** The player's name on the draft card you bid on (everywhere else it's font-player). */
         bigname: font("teko", "Arial Narrow", "sans-serif"),
         /** Every other number: ranks, scores, stats, timers, counts, a GM's rating. */
