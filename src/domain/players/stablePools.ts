@@ -1,7 +1,7 @@
 /**
  * Big, well-known pools, written out rather than computed, for anything that
  * picks a pool from a seed and has to keep picking the same one (a week's
- * Weekly Mode, a day's Power Golf). Computing the list from every
+ * Daily Mode, a day's Power Golf). Computing the list from every
  * pool would change those picks whenever a pool is added. Every one has 26+
  * players. Add to the end only, and only on a day nothing is under way.
  */

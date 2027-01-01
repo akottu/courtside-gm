@@ -305,7 +305,7 @@ export function playBotGame(
   gauntletRound = 1,
   /** The CPU level it plays (the 1v1 modes; runs pick their own). */
   opponent?: CpuDifficulty,
-  /** The pool to draft from (Weekly Mode's day); a random one that fits otherwise. */
+  /** The pool to draft from (Daily Mode's day); a random one that fits otherwise. */
   pool?: string,
   /** The pools a random one is drawn from: the bot's own. */
   canPlay: PoolCheck = everyPool,
@@ -679,7 +679,7 @@ export async function playAndSaveBotGame(
   mode: BotMode | "standard",
   seed: string,
   playedAt?: string,
-  /** Weekly Mode: the day's pool and CPU level, and the try the game counts as. */
+  /** Daily Mode: the day's pool and CPU level, and the try the game counts as. */
   week?: { id: string; day: string; pool: string; cpu: CpuDifficulty },
 ): Promise<string> {
   // Cinderella starts over after the title (six wins in a row).
@@ -738,7 +738,7 @@ export async function playAndSaveBotGame(
 const isBotMode = (m: string): m is BotMode => (BOT_MODES as readonly string[]).includes(m);
 
 /**
- * A bot's try at today's Weekly Mode, once a day: the day's mode, pool and CPU
+ * A bot's try at today's Daily Mode, once a day: the day's mode, pool and CPU
  * level, saved and put on the day's board like a person's try.
  * Null when it has already played today (or the week's mode isn't one bots play).
  */
@@ -753,7 +753,7 @@ export async function botPlayModeWeek(db: SupabaseClient, bot: Bot, now: Date): 
     .eq("day", run.day)
     .eq("user_id", bot.id)
     .limit(1);
-  if (error) return `${bot.name} weekly mode: ${error.message}`;
+  if (error) return `${bot.name} daily mode: ${error.message}`;
   if ((had ?? []).length > 0) return null;
   const line = await playAndSaveBotGame(db, bot, run.mode, `${run.seed}:${bot.id}`, now.toISOString(), {
     id: week.id,
@@ -761,5 +761,5 @@ export async function botPlayModeWeek(db: SupabaseClient, bot: Bot, now: Date): 
     pool: run.pool,
     cpu: run.cpu,
   });
-  return `weekly mode: ${line}`;
+  return `daily mode: ${line}`;
 }

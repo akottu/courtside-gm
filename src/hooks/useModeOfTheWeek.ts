@@ -87,7 +87,7 @@ export interface ModeWeekRun {
 }
 
 /**
- * On a mode's page: today's Weekly Mode, when the page was opened with its
+ * On a mode's page: today's Daily Mode, when the page was opened with its
  * ?week= (null otherwise). Opening it asks the server for a try's token (each
  * game saved with it counts, until the day's tries run out).
  */

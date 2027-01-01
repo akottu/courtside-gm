@@ -1,7 +1,7 @@
 import { btnOutline } from "@/components/ui";
 
 /**
- * The home page's challenge cards (Daily draft, Weekly challenge, Weekly mode, The Franchise) share one
+ * The home page's challenge cards (Daily draft, Weekly challenge, Daily mode, The Franchise) share one
  * shell (ChallengeCard, ChallengeHeading) and these colors, so they look and read the same; each card only picks its
  * tone.
  */

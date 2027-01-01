@@ -1,5 +1,5 @@
 /**
- * A Weekly Mode day's board (db/schema/02-games.sql): get_mode_week_day_leaderboard(p_day, p_limit), which
+ * A Daily Mode day's board (db/schema/02-games.sql): get_mode_week_day_leaderboard(p_day, p_limit), which
  * weeks from 2026-12-31 rank and pay each day. Each player's best try that day, wins first, then series
  * margin, then final team score; another day's tries and unfinished ones aren't on it. Each test uses a day
  * only it uses, inside its own rolled-back transaction.

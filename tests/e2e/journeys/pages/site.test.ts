@@ -49,14 +49,14 @@ test("/ on a wide screen opens a card's standings together with the card beside 
   const card = (name: RegExp) => jp.page.getByRole("region", { name });
   const toggle = (name: RegExp) => card(name).getByRole("button", { name: /^(Standings|Your team)/ });
   const expanded = async (name: RegExp) => (await toggle(name).getAttribute("aria-expanded")) === "true";
-  const [daily, mode, weekly, franchise] = [/^Daily draft/, /^Weekly mode/, /^Weekly challenge/, /^Monthly Franchise/];
+  const [daily, mode, weekly, franchise] = [/^Daily draft/, /^Daily mode/, /^Weekly challenge/, /^Monthly Franchise/];
 
   await toggle(daily).click();
   await jp.page.waitForFunction(() => document.querySelectorAll('[aria-expanded="true"]').length >= 2);
   assert.deepEqual(
     [await expanded(daily), await expanded(mode), await expanded(weekly), await expanded(franchise)],
     [true, true, false, false],
-    "the Daily Draft opens with Weekly Mode, the card beside it",
+    "the Daily Draft opens with Daily Mode, the card beside it",
   );
   await toggle(weekly).click();
   await jp.page.waitForFunction(() => document.querySelectorAll('[aria-expanded="true"]').length >= 4);

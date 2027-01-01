@@ -122,7 +122,7 @@ export const COINS = {
   CHALLENGE_4TH: 750,
   CHALLENGE_5TH: 375,
 
-  // Weekly Mode leaderboard (one ranked try each: wins, then margin, then power)
+  // Daily Mode leaderboard (one ranked try each: wins, then margin, then power)
   MODE_WEEK_1ST: 10000,
   MODE_WEEK_2ND: 5000,
   MODE_WEEK_3RD: 3000,
@@ -144,7 +144,7 @@ export const COINS = {
   ACHIEVEMENT_PLATINUM: 2500,
 } as const;
 
-/** The ledger sources of board prizes (Daily Draft, Weekly Challenge, Weekly Mode, Franchise playoffs and its
+/** The ledger sources of board prizes (Daily Draft, Weekly Challenge, Daily Mode, Franchise playoffs and its
  *  Triple Digits): not held to the daily cap, and not counted toward it. */
 export const PRIZE_SOURCES = [
   "daily_place",

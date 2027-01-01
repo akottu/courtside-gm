@@ -23,7 +23,7 @@ import ModeUnlockActions from "./ModeUnlockActions";
  * started only in owned pools: a random one is drawn from them (useOwnedPools).
  * Signed-out visitors can try any mode and pool. A pool that is always played
  * in this mode (`poolOpensMode`, as ?category=) opens it regardless, and so
- * does this week's Weekly Mode (?week=), which is free to everyone.
+ * does today's Daily Mode (?week=), which is free to everyone.
  */
 export default function ModeGate(props: { mode: string; fullScreen?: boolean; children: React.ReactNode }) {
   return (

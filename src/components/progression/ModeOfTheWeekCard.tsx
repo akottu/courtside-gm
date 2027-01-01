@@ -24,11 +24,11 @@ import ModeWeekStandings from "./ModeWeekStandings";
 import UnrankedRow from "./UnrankedRow";
 
 /**
- * The Weekly Mode on the home page: this week's mode (the same all week), the
+ * The Daily Mode on the home page: today's mode (a new one every day), the
  * time left in today's board, your rank and prize, a Play button (every try
  * counts and your best one today is on the board), and the standings of today
- * (live) and yesterday (final). The CPU level and the daily pool are in the
- * info sheet and the draft.
+ * (live) and yesterday (final). The opponent's level and the day's pool are in
+ * the info sheet and the draft.
  */
 export default function ModeOfTheWeekCard({ expanded, onToggle }: { expanded: boolean; onToggle: () => void }) {
   const { enabled, loading, user, signInWithGoogle, displayName, avatarUrl } = useAuth();
@@ -52,11 +52,12 @@ export default function ModeOfTheWeekCard({ expanded, onToggle }: { expanded: bo
 
   return (
     <ChallengeCard tone="mode" labelledBy="mode-week-h" expanded={expanded}>
-      <EventInfo title="the Weekly Mode" color="#f9a8d4">
+      <EventInfo title="the Daily Mode" color="#f9a8d4">
         <li>
-          One mode all week, Thursday to Wednesday, against a {DIFFICULTY_LABELS[today.cpu]} CPU, the same for everyone.
+          A new mode every day, against a {DIFFICULTY_LABELS[today.cpu]} opponent, the same for everyone. Every mode
+          gets a turn before any comes back.
         </li>
-        <li>Each day uses that day&rsquo;s Daily Draft pool, and every try draws its own players.</li>
+        <li>Each day has its own pool, never the Daily Draft&rsquo;s, and every try draws its own players from it.</li>
         <li>
           Play as many times as you like (up to {MODE_WEEK_TRIES_PER_DAY} a day). Your best game each day is the one on
           the board.
@@ -69,7 +70,7 @@ export default function ModeOfTheWeekCard({ expanded, onToggle }: { expanded: bo
         tone="mode"
         id="mode-week-h"
         icon={EVENT_ICONS.modeWeek}
-        label="Weekly mode"
+        label="Daily mode"
         note={past ? "yesterday" : null}
         title={
           <>

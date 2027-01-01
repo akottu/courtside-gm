@@ -28,13 +28,13 @@ const SWIPE = 50;
 const LEADING = new Set(["standard", "daily", "weekly", "mode-week"]);
 /**
  * A chip's icon and color: each mode's own (modeInfo, as on Play and New game),
- * and the Daily Draft, Weekly Challenge, Weekly Mode and Franchise of the
+ * and the Daily Draft, Weekly Challenge, Daily Mode and Franchise of the
  * Month each their own symbol in their home card's color.
  */
 const EVENTS: Record<string, { icon: IconName; color: string }> = {
   daily: { icon: EVENT_ICONS.daily, color: "#6ee7b7" }, // emerald-300, the Daily Draft card's
   weekly: { icon: EVENT_ICONS.weekly, color: "#7dd3fc" }, // sky-300, the Weekly Challenge card's
-  "mode-week": { icon: EVENT_ICONS.modeWeek, color: "#f472b6" }, // pink-400, the Weekly Mode card's Play button
+  "mode-week": { icon: EVENT_ICONS.modeWeek, color: "#f472b6" }, // pink-400, the Daily Mode card's Play button
   [FRANCHISE]: { icon: EVENT_ICONS.franchise, color: FRANCHISE_COLOR },
 };
 
@@ -70,7 +70,7 @@ function GameSlide({ court, lineup }: { court: string | undefined; lineup: BestL
 
 /**
  * A GM's best teams on their profile, on their court: the best lineup they've
- * drafted in Standard, the Daily Draft, Weekly Challenge, Weekly Mode and
+ * drafted in Standard, the Daily Draft, Weekly Challenge, Daily Mode and
  * The Franchise, and in each other mode they've played. A chip for each;
  * swipe the court (or use the arrows) to go through them.
  */

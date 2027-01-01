@@ -46,7 +46,7 @@ function XFactorInner() {
   const canPlay = useOwnedPools();
   const router = useRouter();
   const params = useSearchParams();
-  // The Weekly Mode (?week=): its pool and CPU level; each try draws its own players.
+  // The Daily Mode (?week=): its pool and CPU level; each try draws its own players.
   const modeWeek = useModeWeekRun("xfactor");
   const week = modeWeek?.week ?? null;
   const difficulty = week?.cpu ?? parseDifficulty(params.get("diff"), "starter");

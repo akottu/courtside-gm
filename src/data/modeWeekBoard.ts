@@ -1,5 +1,5 @@
 /**
- * Weekly Mode reads: a day's board (get_mode_week_day_leaderboard: weeks from
+ * Daily Mode reads: a day's board (get_mode_week_day_leaderboard: weeks from
  * 2026-12-31 rank and pay each day), an older week's board of best days
  * (get_mode_week_leaderboard), both open to everyone and paid from by the
  * server, and the player's own try that day.

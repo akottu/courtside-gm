@@ -7,6 +7,7 @@ import { test } from "node:test";
 import {
   currentModeWeek,
   dayInWeek,
+  DAILY_MODE_FROM,
   MODE_WEEK_JOINERS,
   MODE_WEEK_MODES,
   modeWeekById,
@@ -68,12 +69,13 @@ test("modes joining later never change a week before they join (this week and la
   }
 });
 
-test("each day uses the Daily Draft's pool when it's big enough for the mode, and every day's pool fits", () => {
+test("before the Daily Mode, each day uses the Daily Draft's pool when it's big enough for the mode, and every day's pool fits", () => {
   const start = Date.parse("2026-12-05T17:00:00Z");
   let mirrored = 0;
-  for (let i = 0; i < 120; i++) {
+  for (let i = 0; ; i++) {
     const at = new Date(start + i * 24 * 3_600_000);
     const day = at.toISOString().slice(0, 10);
+    if (day >= DAILY_MODE_FROM) break; // from then each day has its own pool (dailyModeRotation.test.ts)
     const run = modeWeekDay(currentModeWeek(at), day);
     assert.ok(getPool(run.pool).length >= poolPlayersNeeded(run.mode), `${day} ${run.mode} ${run.pool}`);
     const daily = dailyTheme(at).theme.id;
@@ -82,7 +84,7 @@ test("each day uses the Daily Draft's pool when it's big enough for the mode, an
       mirrored++;
     }
   }
-  assert.ok(mirrored > 60);
+  assert.ok(mirrored > 20, `${mirrored} of the 28 days`);
 });
 
 test("a day's draft is the same for everyone: same week and day, same pool and seed; another day, another seed", () => {

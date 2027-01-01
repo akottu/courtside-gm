@@ -3,7 +3,8 @@ import { random, withSeed } from "@/domain/rng";
 
 /**
  * The CPU level each prize board plays, drawn from its range once per day
- * (Daily Draft) or week (Weekly Challenge, Weekly Mode), so everyone on
+ * (Daily Draft; Daily Mode from DAILY_MODE_FROM) or week (Weekly Challenge; the
+ * Weekly Mode before it), so everyone on
  * one board faces the same CPU. Each board's range starts at its first new
  * day or week; before it, the board's old level stands.
  */
@@ -45,7 +46,7 @@ export const challengeCpu = (week: string): CpuTier =>
  */
 export const challengeFreshRolls = (week: string): boolean => week >= CHALLENGE_RULES_FROM;
 
-/** Weekly Mode's CPU for a week that starts on or after its new rules (`id`: its Thursday, "2026-12-17"). */
+/** The Weekly Mode's CPU for a week that starts on or after its new rules (`id`: its Thursday, "2026-12-17"). */
 export const modeWeekCpu = (id: string): CpuTier | null =>
   id >= MODE_WEEK_LEVELS_FROM ? boardLevel("modeWeek", id) : null;
 

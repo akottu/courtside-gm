@@ -63,8 +63,8 @@ const FAQ: [string, string][] = [
     `Every game pays: ${COINS.CPU_WIN} for a win and ${COINS.CPU_LOSS} for a loss, ${COINS.STANDARD_MULTIPLIER} times that in Standard and Full GM and ${COINS.BLACKTOP_MULTIPLIER * 100}% of it in Blacktop, the same against anyone. Group games pay by place (${groupPrizes(8)[0]} for 1st of 8), and runs pay for getting far (${COINS.GAUNTLET_LEVEL} a Gauntlet level, ${COINS.PLAYOFF_RUN_TITLE} for a Playoff Run title, ${COINS.CINDERELLA_TITLE} for Cinderella's). Missions, the daily poll and the Daily Draft and Weekly Challenge boards pay too, and the top ${RATING_PAY_PLACES} in each mode's ratings earn coins every hour (${list(RATING_HOURLY.standard)} an hour in Standard, ${list(RATING_HOURLY.other)} in the others).`,
   ],
   [
-    "What are the Daily Draft, Weekly Mode, Weekly Challenge and Monthly Franchise?",
-    `The Daily Draft is a new themed pool every day, the same for everyone; your best game goes on the day's board and the top ${DAILY_PRIZES.length} are paid (${list(DAILY_PRIZES)}). The Weekly Mode is a different mode each week, played on that day's pool. The Weekly Challenge is one draft everyone plays against the same CPU, ranked by result, then power, then fewest tries; the top ${CHALLENGE_PRIZES.length} are paid. The Monthly Franchise is a ${GM_ROSTER_SIZE}-man team you build over the calendar month from one live board everyone shares.`,
+    "What are the Daily Draft, Daily Mode, Weekly Challenge and Monthly Franchise?",
+    `The Daily Draft is a new themed pool every day, the same for everyone; your best game goes on the day's board and the top ${DAILY_PRIZES.length} are paid (${list(DAILY_PRIZES)}). The Daily Mode is a different mode every day, on its own pool; your best game goes on the day's board. The Weekly Challenge is one draft everyone plays against the same CPU, ranked by result, then power, then fewest tries; the top ${CHALLENGE_PRIZES.length} are paid. The Monthly Franchise is a ${GM_ROSTER_SIZE}-man team you build over the calendar month from one live board everyone shares.`,
   ],
   [
     "Can I play with friends?",

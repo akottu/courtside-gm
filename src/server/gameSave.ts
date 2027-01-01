@@ -13,7 +13,7 @@ import { requirePoolOpen } from "./serverPoolCheck";
 /** Standard games are saved as "cpu"; the alternative modes by their id. */
 const CPU_MODES: ReadonlySet<string> = new Set(["cpu", ...SAVED_GAME_MODES]);
 
-/** How long after its day a Weekly Mode game may still be saved (started before midnight, finished after). */
+/** How long after its day a Daily Mode game may still be saved (started before midnight, finished after). */
 const MODE_WEEK_GRACE_MS = 12 * 3_600_000;
 
 const SERIES_RESULT = /^[0-9]+-[0-9]+$/;
@@ -84,7 +84,7 @@ export function gameRow(userId: string, body: unknown): Record<string, unknown> 
 /** Right now and just before (a game started before midnight, finished after). */
 const recently = (now: Date) => [now, new Date(now.getTime() - MODE_WEEK_GRACE_MS)];
 
-/** Whether `mode` is open to everyone right now as the Weekly Mode (or was, until just now). */
+/** Whether `mode` is open to everyone right now as the Daily Mode (or was, until just now). */
 function modeWeekOpens(mode: string, now: Date): boolean {
   return recently(now).some((t) => currentModeWeekDay(t).mode === mode);
 }
@@ -92,9 +92,9 @@ function modeWeekOpens(mode: string, now: Date): boolean {
 /**
  * Saves a finished game against the CPU for the caller. Refuses (403) a game in
  * a mode the player hasn't opened, as the mode's page does (ModeGate): unless it
- * is the Weekly Mode, or a pool that always opens the mode (poolOpensMode).
+ * is the Daily Mode, or a pool that always opens the mode (poolOpensMode).
  * Refuses (403) a game in a pool they don't own too, unless everyone plays that
- * pool today (the daily, the weekly challenge, the Weekly Mode), someone
+ * pool today (the daily, the weekly challenge, the Daily Mode), someone
  * else's "beat my lineup" challenge it was played against is in it
  * (`lineup_challenge`, not stored), or it's a Standard game from a shared pool
  * link or a replay (`from_link`, not stored).
