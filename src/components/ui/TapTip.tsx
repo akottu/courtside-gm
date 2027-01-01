@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import { popoverPlace } from "@/components/ui/popoverPlace";
 
 /**
- * Something small that explains itself: hover it with a mouse or tap it for `tip`. The tip floats over the page (not
+ * Something small that explains itself: hover it with a mouse or tap it for `tip`, in body text (font-sans). The tip floats over the page (not
  * inside its row or card), so a court's edge never cuts it off, and it's kept inside the screen (popoverPlace): it
  * hangs below, ending at the trigger's right edge, and slides or flips when there's no room. A tap outside it or
  * Escape closes it. The tap doesn't reach what the trigger sits in (a card that would open).
@@ -91,7 +91,7 @@ export default function TapTip({
           <div
             ref={float}
             role="tooltip"
-            className={`pointer-events-none fixed z-popover max-w-[calc(100vw-16px)] rounded-lg border border-neutral-700 bg-neutral-900/95 px-2.5 py-1.5 text-2xs shadow-lg ${tipClassName}`}
+            className={`pointer-events-none fixed z-popover max-w-[calc(100vw-16px)] rounded-lg border border-neutral-700 bg-neutral-900/95 px-2.5 py-1.5 font-sans text-xs shadow-lg ${tipClassName}`}
             style={{ left: at.right, top: at.bottom + 4 }}
           >
             {tip}

@@ -1,9 +1,10 @@
 import { facilityFor } from "@/domain/modes/fullGm";
+import { parseStyle, wornCourt } from "@/domain/progression/cosmetics";
 import { playoffRoundName, type BracketSeries, type MonthResult } from "@/domain/modes/franchise";
 import FranchiseRoster, { asFranchisePlayer } from "./FranchiseRoster";
 import { seriesWins } from "./FranchisePlayoffs";
 
-/** One playoff series: the score of every game, then both teams as they ended the month. */
+/** One playoff series: the score of every game, then both teams as they ended the month, on their courts. */
 export default function FranchiseSeriesDetail({ result, series }: { result: MonthResult; series: BracketSeries }) {
   const rounds = Math.max(0, ...result.bracket.map((s) => s.round));
   const [a, b] = [series.a, series.b].map((id) => result.standings.find((t) => t.userId === id));
@@ -51,15 +52,28 @@ export default function FranchiseSeriesDetail({ result, series }: { result: Mont
         <p className="text-xs text-neutral-500">Game-by-game scores weren&rsquo;t kept for this month.</p>
       )}
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="flex flex-col gap-6">
         {[a, b].map((t, i) =>
           t?.roster ? (
             <div key={t.userId} className="flex min-w-0 flex-col gap-2">
-              <p className="text-xs text-neutral-400">
-                <span className="font-bold text-white">{t.name}</span> · #{t.rank} · score {t.score.toFixed(1)}
-                {typeof t.money === "number" && ` · $${t.money} left (${facilityFor(t.money).name})`}
+              <p className="font-sans text-sm text-neutral-400">
+                <span className="font-username text-base text-white">{t.name}</span> · #{t.rank} · power{" "}
+                <span className="font-power font-bold text-white">{t.score.toFixed(1)}</span>
+                {typeof t.money === "number" && (
+                  <>
+                    {" "}
+                    · <span className="font-money font-bold text-brand-400">${t.money}</span> left (
+                    {facilityFor(t.money).name})
+                  </>
+                )}
               </p>
-              <FranchiseRoster players={t.roster.map(asFranchisePlayer)} paid={t.roster} coach={t.coach} oneColumn />
+              {/* As on the live page: the starters on their court, the coach and the bench as cards beside it. */}
+              <FranchiseRoster
+                players={t.roster.map(asFranchisePlayer)}
+                paid={t.roster}
+                coach={t.coach}
+                court={wornCourt(parseStyle(t.avatar ?? null))}
+              />
             </div>
           ) : (
             <p key={i} className="text-xs text-neutral-500">

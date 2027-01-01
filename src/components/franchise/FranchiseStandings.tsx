@@ -1,5 +1,6 @@
 "use client";
 
+import { parseStyle, wornCourt } from "@/domain/progression/cosmetics";
 import Avatar from "@/components/ui/Avatar";
 import RowHeader from "@/components/ui/RowHeader";
 import Icon from "@/components/ui/Icon";
@@ -62,7 +63,12 @@ export default function FranchiseStandings({ result, meId }: { result: MonthResu
                   t.roster.length === 0 ? (
                     <p className="text-xs text-neutral-500">No signings.</p>
                   ) : (
-                    <FranchiseRoster players={t.roster.map(asFranchisePlayer)} paid={t.roster} coach={t.coach} />
+                    <FranchiseRoster
+                      players={t.roster.map(asFranchisePlayer)}
+                      paid={t.roster}
+                      coach={t.coach}
+                      court={wornCourt(parseStyle(t.avatar ?? null))}
+                    />
                   )
                 ) : (
                   <p className="text-xs text-neutral-500">This roster wasn&rsquo;t kept for this month.</p>

@@ -94,7 +94,7 @@ function Loaded({ result }: { result: MonthResult }) {
         <section aria-labelledby="po-h" className={`${card} flex flex-col gap-3 p-4 sm:p-5`}>
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <SectionLabel id="po-h">Playoffs</SectionLabel>
-            <p className="text-xs text-neutral-400">Tap a series to see every game and both rosters.</p>
+            <p className="font-sans text-sm text-neutral-400">Tap a series to see every game and both rosters.</p>
           </div>
           <FranchisePlayoffs result={result} meId={meId} selected={selected} onSelect={setPicked} />
           {selected && <FranchiseSeriesDetail result={result} series={selected} />}
@@ -104,7 +104,7 @@ function Loaded({ result }: { result: MonthResult }) {
       <section aria-labelledby="fs-h" className={`${card} flex flex-col gap-2 p-4 sm:p-5`}>
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <SectionLabel id="fs-h">Final standings</SectionLabel>
-          <p className="text-xs text-neutral-400">Power when the month ended. Tap a team for its roster.</p>
+          <p className="font-sans text-sm text-neutral-400">Power when the month ended. Tap a team for its roster.</p>
         </div>
         <PrizeLine prizes={FRANCHISE_PRIZES} when="paid" note="By playoff finish." />
         <FranchiseStandings result={result} meId={meId} />
