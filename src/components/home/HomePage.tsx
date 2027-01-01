@@ -15,6 +15,7 @@ import PlayCard from "./PlayCard";
 import TrailerSlot from "./TrailerSlot";
 import WeeklyFeatures from "./WeeklyFeatures";
 import FranchiseCard from "./FranchiseCard";
+import { standingsPartners, type HomeBoard } from "./standingsPartners";
 import TodaysPuzzles from "./TodaysPuzzles";
 import ModeOfTheWeekCard from "@/components/progression/ModeOfTheWeekCard";
 import YourMoveCard, { useYourMoves } from "./YourMoveCard";
@@ -44,19 +45,26 @@ export default function HomePage({
   /** When the server built this page (ms): the cards' "today" until the browser takes over. */
   builtAt?: number | null;
 }) {
-  const { user, loading } = useAuth();
+  const { user, loading, enabled } = useAuth();
   const { moves } = useYourMoves();
   // A guest's first visit goes straight into a first draft instead (src/domain/draft/firstDraft).
   useFirstVisit();
   // Two cards a row: side by side, a row's two standings open and close together so their rows line up.
-  // Stacked on a phone, each card opens on its own.
-  const [open, setOpen] = useState({ weekly: false, daily: false, mode: false, franchise: false });
-  const partner = { daily: "weekly", weekly: "daily", mode: "franchise", franchise: "mode" } as const;
-  const toggleStandings = (which: keyof typeof partner) =>
+  // Stacked on a phone, each card opens on its own. The weekly cards need accounts; without them the daily
+  // draft sits beside the Franchise, so the pairs follow the cards actually shown.
+  const [open, setOpen] = useState<Record<HomeBoard, boolean>>({
+    daily: false,
+    mode: false,
+    weekly: false,
+    franchise: false,
+  });
+  const partners = standingsPartners(enabled ? ["daily", "mode", "weekly", "franchise"] : ["daily", "franchise"]);
+  const toggleStandings = (which: HomeBoard) =>
     setOpen((o) => {
       const next = !o[which];
+      const partner = partners[which];
       const sideBySide = typeof window !== "undefined" && window.matchMedia("(min-width: 768px)").matches;
-      return sideBySide ? { ...o, [which]: next, [partner[which]]: next } : { ...o, [which]: next };
+      return sideBySide && partner ? { ...o, [which]: next, [partner]: next } : { ...o, [which]: next };
     });
 
   return (
