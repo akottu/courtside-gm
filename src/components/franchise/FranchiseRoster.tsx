@@ -30,10 +30,10 @@ export const asFranchisePlayer = (p: FranchisePlayerView): Player =>
 /** The starters (the home card shows only them and the coach). */
 const STARTERS = 5;
 /**
- * The home card's court floor. Side by side (md up) it's short enough that the coach's card and the court together
- * are as tall as the five-place standings board beside them (316px); stacked on a phone it's the usual half court.
+ * The home card's court floor. Side by side (md up) the court is as tall as the five-place standings board beside
+ * it (316px with its padding); stacked on a phone it's the usual half court.
  */
-const HOME_COURT_FLOOR = "aspect-[50/47] md:aspect-auto md:h-[180px]";
+const HOME_COURT_FLOOR = "aspect-[50/47] md:aspect-auto md:h-[260px]";
 /** Rows in the first of the two columns: the coach when he's shown, the starters and the 6th man (7 of the 14). */
 const FIRST_COLUMN = STARTERS + 1;
 
@@ -55,7 +55,7 @@ export default function FranchiseRoster({
   oneColumn?: boolean;
   /** The Franchise month ("2027-01"), for what an open spot plays as. */
   month?: string;
-  /** Only the five starters and the coach, in one column (the home card). */
+  /** Only the five starters (the home card): on a court, without the coach; in rows, under the coach. */
   startersOnly?: boolean;
   /** What an empty coach's spot says (FranchiseCoachRow's default: hire one off the board). */
   coachEmpty?: string;
@@ -119,12 +119,11 @@ export default function FranchiseRoster({
   // On a court: the five starters standing at their spots as cards (SeatCard), and on its bench (under it on a
   // phone, beside it on a wide screen, so the court stays a sensible size) the coach's card (on its side) over the other eight as
   // cards too, two rows of four; a tap on a card opens his full card (his weight, his honours).
-  // The home card's starters on a court: the head coach's card, then the five on a floor short enough that the two
-  // together are as tall as the standings board beside them (HOME_COURT_FLOOR); the cards shrink to fit it.
+  // The home card's starters on a court, no coach: a floor as tall as the standings board beside it
+  // (HOME_COURT_FLOOR); the cards shrink to fit it.
   if (court && startersOnly) {
     return (
-      <div className="flex min-w-0 flex-col gap-1.5">
-        {coach !== undefined && <CoachCard coach={coach} empty={coachEmpty} chemistry={false} />}
+      <div className="min-w-0">
         <SeatCourt
           court={court}
           floorClass={HOME_COURT_FLOOR}

@@ -1,7 +1,7 @@
 /**
  * Journey: the home page's Monthly Franchise card, "Your team" (FranchiseMyTeam). A player with no team this month
- * sees an empty court, five open spots, and the coach's spot saying how to start one; a player with a team sees
- * their starting five on the court, beside the empty coach's spot.
+ * sees an empty court with five open spots and a line saying how to start one; a player with a team sees
+ * their starting five on the court.
  *
  * Invalid input doesn't apply: the card reads only the player's own team.
  */
@@ -24,7 +24,7 @@ async function openYourTeam(jp: JourneyPage) {
 test("a player with no team this month sees an empty court, five open spots, and how to start a team", async () => {
   const { jp } = await playerWith(browser(), { path: "/" });
   const card = await openYourTeam(jp);
-  await card.getByText("No team yet. Claim a player off the board to start one.").waitFor();
+  await card.getByText("No team yet · claim a player off the board to start one").waitFor();
   assert.equal(await card.getByText("Open", { exact: true }).count(), 5, "the five starting spots are open");
   assertNoPageErrors(jp, "no Franchise team");
   await jp.context.close();
