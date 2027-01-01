@@ -30,7 +30,7 @@ export default function RatingLine({
       ) : (
         <>
           <span className="text-right font-num text-neutral-500">{before}</span>
-          <span aria-hidden className="text-center text-neutral-600">
+          <span aria-hidden className="self-center text-center leading-none text-neutral-600">
             <Icon name="arrow_forward" />
           </span>
           <span className="text-right font-num font-bold text-white">{shown}</span>

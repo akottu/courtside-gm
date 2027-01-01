@@ -1,6 +1,7 @@
 "use client";
 
 import { MODE_INFO } from "@/components/home/modeInfo";
+import Icon from "@/components/ui/Icon";
 import { DIFFICULTY_LABELS } from "@/domain/cpu/cpu";
 import type { CpuRatingResult } from "@/domain/cpu/cpuRating";
 
@@ -11,7 +12,8 @@ export default function RatingResult({ rating }: { rating: CpuRatingResult }) {
     <div className="flex flex-wrap items-center justify-center gap-x-1.5 text-xs text-neutral-400">
       <span>{MODE_INFO[rating.format]?.name ?? "Mode"} rating</span>
       <span className="font-num text-neutral-300">{rating.before}</span>
-      <span aria-hidden>→</span>
+      {/* The arrow as an icon, centered on the numbers' line (a text "→" sits low in the condensed face). */}
+      <Icon name="arrow_forward" className="text-neutral-500" />
       <span className="font-num font-bold text-white">{rating.after}</span>
       <span className={`font-num font-bold ${up ? "text-emerald-400" : "text-red-400"}`}>
         ({up ? "+" : "−"}
