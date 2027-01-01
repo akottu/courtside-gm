@@ -39,14 +39,6 @@ const barlowCondensed = localFont({
   variable: "--font-barlow-condensed",
   display: "swap",
 });
-// Player names (capitals only).
-const bebasNeue = localFont({
-  src: "./BebasNeue-Regular.woff2",
-  variable: "--font-bebas-neue",
-  weight: "400",
-  display: "swap",
-  preload: false,
-});
 // Usernames, team names and section labels.
 const russoOne = localFont({
   src: "./RussoOne-Regular.woff2",
@@ -72,7 +64,7 @@ const oxanium = localFont({
   weight: "200 800",
   display: "swap",
 });
-// The player's name on the draft card.
+// Player names, everywhere (the draft card's too).
 const teko = localFont({
   src: "./Teko-600.woff2",
   variable: "--font-teko",
@@ -101,7 +93,6 @@ export const siteFontVariables = [
   bungeeInline,
   metalMania,
   barlowCondensed,
-  bebasNeue,
   russoOne,
   titilliumWeb,
   oxanium,

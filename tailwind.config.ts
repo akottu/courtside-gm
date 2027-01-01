@@ -31,7 +31,7 @@ const config: Config = {
         /** Small print: meta lines, hints, footnotes, timestamps. */
         small: font("barlow-condensed", "Arial Narrow", "sans-serif"),
         /** A player's name. Capitals only. */
-        player: font("bebas-neue", "Arial Narrow", "sans-serif"),
+        player: font("teko", "Arial Narrow", "sans-serif"),
         /** A GM's name (it wears their name decor). */
         username: font("russo-one", "Arial", "sans-serif"),
         /** Game modes and player pools. Capitals only. */
