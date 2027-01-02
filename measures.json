@@ -231,6 +231,11 @@
       "baseline": 311,
       "since": "2027-01-02"
     },
+    "mutation.domain.score": {
+      "floor": 65.5,
+      "baseline": 65.5,
+      "since": "2027-01-02"
+    },
     "size.componentsOver250": {
       "ceiling": 15,
       "baseline": 16,

@@ -11,8 +11,9 @@
 //   npm run test:changed -- --api     # include tests/api (needs `supabase start`)
 //   npm run test:changed -- --list    # print the files, don't run them
 import { execFileSync, spawnSync } from "node:child_process";
-import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
-import { dirname, join, relative } from "node:path";
+import { existsSync, readdirSync, statSync } from "node:fs";
+import { join, relative } from "node:path";
+import { importGraph } from "./reach";
 
 const ROOT = join(__dirname, "../..");
 const args = process.argv.slice(2);
@@ -43,48 +44,7 @@ const isTest = (f: string) => /\.test\.tsx?$/.test(f);
 const kinds = ["unit", "config", "db", "ui", ...(withApi ? ["api"] : [])];
 const testFiles = kinds.flatMap((k) => walk(join(ROOT, "tests", k)).filter(isTest));
 
-const EXTENSIONS = ["", ".ts", ".tsx", ".mjs", ".js", ".json", "/index.ts", "/index.tsx"];
-function resolve(spec: string, from: string): string | null {
-  let base: string;
-  if (spec.startsWith("@/")) base = join("src", spec.slice(2));
-  else if (spec.startsWith(".")) base = join(dirname(from), spec);
-  else if (/^tests\/.+\.ts$/.test(spec)) base = spec;
-  else return null; // a package
-  for (const ext of EXTENSIONS) {
-    const p = base + ext;
-    if (existsSync(join(ROOT, p)) && statSync(join(ROOT, p)).isFile()) return p;
-  }
-  return null;
-}
-
-const IMPORT = /(?:from\s+|import\s*\(\s*|require\s*\(\s*|import\s+)["']([^"']+)["']|["'](tests\/[^"']+\.ts)["']/g;
-const direct = new Map<string, string[]>();
-function importsOf(file: string): string[] {
-  let found = direct.get(file);
-  if (!found) {
-    found = /\.(ts|tsx|mjs|js)$/.test(file)
-      ? Array.from(readFileSync(join(ROOT, file), "utf8").matchAll(IMPORT))
-          .map((m) => resolve(m[1] ?? m[2], file))
-          .filter((p): p is string => p !== null)
-      : [];
-    direct.set(file, found);
-  }
-  return found;
-}
-
-/** Every file a test reaches through its imports, itself included. */
-function closure(test: string): Set<string> {
-  const seen = new Set<string>([test]);
-  const todo = [test];
-  for (let f = todo.pop(); f !== undefined; f = todo.pop()) {
-    for (const d of importsOf(f)) {
-      if (seen.has(d)) continue;
-      seen.add(d);
-      todo.push(d);
-    }
-  }
-  return seen;
-}
+const { closure } = importGraph(ROOT);
 
 const schemaChanged = Array.from(changed).some((f) => f.startsWith("db/schema/") || f.startsWith("supabase/"));
 const selected = testFiles.filter((t) => {

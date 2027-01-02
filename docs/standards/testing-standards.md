@@ -98,7 +98,7 @@ tests/
 
 - **The target is action completeness:** every inventory row has its three paths. That's what a PR is judged on.
 - **Line, branch and function coverage find gaps; they aren't the goal.** `npm run test:coverage` runs `npm test` with V8's coverage and checks each layer (`domain`, `server`, `data`, `hooks`, `components`, `app`, `api`, `content`) against its floor in `measures.json`. It counts every file in `src/`, not only the ones a test loads: a file no test reaches counts as wholly uncovered (how it's counted: architecture-standards §10). A PR that lowers a layer fails; one that raises it raises the floor in the same PR (`npm run measures -- --write`). An uncovered branch left after that is a deliberate, written choice.
-- **Mutation testing** runs periodically, not on every PR: it changes the code on purpose and lists changes no test caught. Each surviving change is either a missing test or dead code.
+- **Mutation testing** runs periodically, not on every PR (`npm run mutation`; `-- --write` records [MUTATION.md](../../tests/MUTATION.md) and the floor in `measures.json`): it changes the code on purpose and lists changes no test caught. Each surviving change is either a missing test or dead code. `npm run mutation -- src/domain/<folder>` tries one folder while you write its tests.
 
 ## 10. Commands
 
