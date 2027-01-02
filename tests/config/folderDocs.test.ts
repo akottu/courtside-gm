@@ -20,38 +20,10 @@ import {
 const ROOT = process.cwd();
 
 /** Folders with code and no CLAUDE.md yet. Write the doc, then remove the folder here. */
-const MISSING_DOC = new Set<string>([
-  "src/components/admin",
-  "src/components/draft",
-  "src/components/franchise",
-  "src/components/group",
-  "src/components/home",
-  "src/components/modes",
-  "src/components/play",
-  "src/components/players",
-  "src/components/profile",
-  "src/components/progression",
-  "src/components/results",
-  "src/components/shop",
-  "src/components/site",
-  "src/components/social",
-  "src/components/ui",
-  "src/domain/account",
-  "src/domain/cpu",
-  "src/domain/draft",
-  "src/domain/modes",
-  "src/domain/players",
-  "src/domain/progression",
-  "src/domain/pvp",
-  "src/domain/recap",
-
-  "src/domain/simulation",
-  "src/domain/site",
-  "src/server/share",
-]);
+const MISSING_DOC = new Set<string>([]);
 
 /** Folders whose doc doesn't yet name every file in them. Complete the doc, then remove the folder here. */
-const PARTIAL_DOC = new Set<string>(["src/data", "src/hooks", "src/server"]);
+const PARTIAL_DOC = new Set<string>([]);
 
 test("config: every folder that holds code has a CLAUDE.md (architecture-standards §9)", () => {
   const missing = codeFolders(ROOT).filter((dir) => !existsSync(join(ROOT, dir, "CLAUDE.md")) && !MISSING_DOC.has(dir));
