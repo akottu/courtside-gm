@@ -1,8 +1,10 @@
 "use client";
 
 import Eyebrow from "@/components/kit/Eyebrow";
+import ModeName from "@/components/kit/ModeName";
 import { PoolLabel } from "@/components/ui/TeamBadge";
 import { gameMode, GROUP_RATED_MODES } from "@/domain/modes/modes";
+import { groupModeKindOf, modeKindOf } from "@/domain/modes/catalog";
 import { useState } from "react";
 import Link from "next/link";
 import { useAuth } from "@/hooks/AuthContext";
@@ -30,7 +32,8 @@ function duelItem(m: MatchRow, userId: string): Item {
   const live = m.format === "live";
   const sub = (
     <>
-      {gameMode(m.mode).name} · <PoolLabel id={m.category} name={categoryName(m.category)} />
+      <ModeName kind={modeKindOf(m.mode)}>{gameMode(m.mode).name}</ModeName> ·{" "}
+      <PoolLabel id={m.category} name={categoryName(m.category)} />
       {/* Round by round is how games are played; only the other ways are named. */}
       {live ? " · Live" : m.format === "sealed" ? " · Sealed list" : ""}
     </>
@@ -58,7 +61,12 @@ function duelItem(m: MatchRow, userId: string): Item {
 function gauntletItem(g: GroupMatchRow & { myMove: boolean }, userId: string): Item {
   const players = g.gauntlet?.players ?? [];
   const n = players.length || g.size;
-  const base = { key: g.id, href: `/group/${g.id}`, sub: `The Cut · group of ${n}`, live: false, at: g.last_move_at };
+  const sub = (
+    <>
+      <ModeName kind={groupModeKindOf(g.mode)}>The Cut</ModeName> · group of {n}
+    </>
+  );
+  const base = { key: g.id, href: `/group/${g.id}`, sub, live: false, at: g.last_move_at };
   if (g.status === "waiting") return { ...base, text: "Lobby filling up", urgent: false, active: true };
   const me = players.find((p) => p.userId === userId);
   if (g.status === "active") {
@@ -104,7 +112,8 @@ function groupItem(g: GroupMatchRow & { myMove: boolean }, userId: string): Item
   const modeName = GROUP_RATED_MODES.find((x) => x.id === (g.mode ?? "playoff-run"))?.name ?? "Group game";
   const sub = (
     <>
-      {modeName} · <PoolLabel id={g.category} name={categoryName(g.category)} />
+      <ModeName kind={groupModeKindOf(g.mode)}>{modeName}</ModeName> ·{" "}
+      <PoolLabel id={g.category} name={categoryName(g.category)} />
       {style && ` · ${style}`} · group of {n}
     </>
   );

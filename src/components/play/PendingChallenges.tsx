@@ -1,12 +1,14 @@
 "use client";
 
 import Eyebrow from "@/components/kit/Eyebrow";
+import ModeName from "@/components/kit/ModeName";
 import { PoolLabel } from "@/components/ui/TeamBadge";
 import { EmojiIcon } from "@/components/ui/Icon";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { matchAction } from "@/hooks/matchClient";
 import { gameMode } from "@/domain/modes/modes";
+import { modeKindOf } from "@/domain/modes/catalog";
 import { usePendingChallenges } from "@/hooks/usePendingChallenges";
 
 /** Challenges waiting on your answer, at the top of New game's Online. */
@@ -48,7 +50,8 @@ export default function PendingChallenges() {
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-bold text-ink">{c.host_name}</p>
                 <p className="text-2xs leading-snug text-ink-faint">
-                  challenged you · <EmojiIcon emoji={mode.emoji} /> {mode.name} · <PoolLabel id={c.category} /> ·{" "}
+                  challenged you · <EmojiIcon emoji={mode.emoji} />{" "}
+                  <ModeName kind={modeKindOf(c.mode)}>{mode.name}</ModeName> · <PoolLabel id={c.category} /> ·{" "}
                   {c.format === "live" ? "Live" : c.format === "sealed" ? "Sealed list" : "Async"}
                 </p>
               </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import Eyebrow from "@/components/kit/Eyebrow";
+import ModeName from "@/components/kit/ModeName";
 import { useState } from "react";
 import { withGo } from "@/hooks/takeGoParam";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -162,8 +163,8 @@ export default function NewGame() {
     router.push(withGo(`/group/${res.data.id as string}`));
   }
 
+  // After the mode's name in the footer: "vs CPU · Starter".
   const summary = [
-    mode.name,
     OPPONENT_WORDS[opponent],
     versusCpu ? (level === "random" ? "Random level" : DIFFICULTY_LABELS[level]) : null,
   ]
@@ -221,7 +222,9 @@ export default function NewGame() {
             <div className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-4">
               <p className="flex items-center gap-2 text-lg font-extrabold text-ink">
                 <EmojiIcon emoji={mode.emoji} style={{ color: mode.color }} />
-                {mode.name}
+                <ModeName size="lg" kind={mode.kind}>
+                  {mode.name}
+                </ModeName>
               </p>
               {lock ? (
                 <>
@@ -295,7 +298,10 @@ export default function NewGame() {
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="min-w-0">
-            <p className="truncate text-[15px] font-bold text-ink">{summary}</p>
+            <p className="truncate text-[15px] font-bold text-ink">
+              <ModeName kind={mode.kind}>{mode.name}</ModeName>
+              {summary && ` · ${summary}`}
+            </p>
             {(online.error ?? startError) && (
               <p className="text-xs font-semibold text-danger">{online.error ?? startError}</p>
             )}

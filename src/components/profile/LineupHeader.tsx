@@ -2,12 +2,14 @@ import type { ReactNode } from "react";
 import Icon from "@/components/ui/Icon";
 import type { IconName } from "@/components/ui/iconPaths";
 import CenturyPower from "@/components/franchise/CenturyPower";
+import ModeName, { type ModeKind } from "@/components/kit/ModeName";
 
 /** Over a best team's court: which team it is, where it came from, its rating, how it did, and a link to it. */
 export default function LineupHeader({
   icon,
   color,
   label,
+  kind,
   sub,
   rating,
   result,
@@ -19,6 +21,8 @@ export default function LineupHeader({
   icon: IconName;
   color: string;
   label: string;
+  /** A mode's kind, which colours its name (none: the Daily Draft, Weekly Challenge, Daily Mode and Franchise, white). */
+  kind?: ModeKind;
   sub: string;
   rating: number | null;
   /** "Won 4–2" / "Lost 3–4" (null: no series, as in Franchise). */
@@ -33,7 +37,7 @@ export default function LineupHeader({
     <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1.5">
       <div className="min-w-0">
         <p className="text-base font-bold text-ink">
-          <Icon name={icon} style={{ color }} /> {label}
+          <Icon name={icon} style={{ color }} /> <ModeName kind={kind}>{label}</ModeName>
         </p>
         <p className="text-xs text-ink-muted">{sub}</p>
         {vsPool && <p className="text-2xs text-ink-faint">{vsPool}</p>}

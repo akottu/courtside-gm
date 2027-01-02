@@ -2,6 +2,7 @@
 
 import Title from "@/components/kit/Title";
 import Eyebrow from "@/components/kit/Eyebrow";
+import ModeName from "@/components/kit/ModeName";
 import { useProfileSummary } from "@/hooks/usePublicProfile";
 import { wornCourt } from "@/domain/progression/cosmetics";
 import { trackShare } from "@/data/track";
@@ -94,7 +95,7 @@ import { useTabTitle } from "@/hooks/useTabTitle";
 import { saveLastSetup } from "@/data/lastSetup";
 import { announcePlayed } from "@/hooks/AchievementsContext";
 import ShareButton, { lineupIds } from "@/components/results/ShareButton";
-import { FRIEND_HREF, ONLINE_HREF } from "@/domain/modes/catalog";
+import { FRIEND_HREF, modeKindOf, ONLINE_HREF } from "@/domain/modes/catalog";
 
 function Shell({ children }: { children: React.ReactNode }) {
   return (
@@ -246,7 +247,12 @@ function MatchPageInner({ params }: { params: { id: string } }) {
     );
   }
 
-  const cat = `${gameMode(matchMode(match)).name} · ${categoryName(match.category)}`;
+  const cat = (
+    <>
+      <ModeName kind={modeKindOf(matchMode(match))}>{gameMode(matchMode(match)).name}</ModeName> ·{" "}
+      {categoryName(match.category)}
+    </>
+  );
   const isHost = match.host_id === user.id;
   const errorLine = actionError && <p className="text-sm text-danger">{actionError}</p>;
 
@@ -1192,7 +1198,7 @@ function FinishedMatch({
           <div className="flex flex-col gap-3">
             <div className="text-center">
               <Eyebrow className="text-accent">
-                Head-to-head &middot; {gameMode(mode).name}
+                Head-to-head &middot; <ModeName kind={modeKindOf(mode)}>{gameMode(mode).name}</ModeName>
                 {match.xfactor ? (
                   <>
                     {" "}

@@ -8,6 +8,7 @@ import Icon from "@/components/ui/Icon";
 import type { IconName } from "@/components/ui/iconPaths";
 import type { GameRecord } from "@/domain/gameRecord";
 import { franchiseMonth } from "@/domain/modes/franchise";
+import { modeKindOf } from "@/domain/modes/catalog";
 import {
   bestFranchiseMonth,
   bestLineups,
@@ -54,6 +55,7 @@ function GameSlide({ court, lineup }: { court: string | undefined; lineup: BestL
       <LineupHeader
         {...iconOf(lineup.key)}
         label={lineup.label}
+        kind={EVENTS[lineup.key] ? undefined : modeKindOf(lineup.key)}
         sub={lineup.sub}
         rating={Number(g.user_avg_rating)}
         result={{ text: resultLine(g), won: g.user_won }}
