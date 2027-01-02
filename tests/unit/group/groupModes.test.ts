@@ -1,6 +1,7 @@
-// The group modes (src/domain/pvp/groupModes.ts GROUP_MODE_DEFS): what the server, the group screen and New game
-// read about each mode. Each def is checked against how the code said it before the defs (the branches copied
-// below, 2027-01-02), so moving the modes behind one table changed no word and no rule; then the lookups.
+// The group modes (src/domain/pvp/groupModes.ts GROUP_MODE_DEFS): what the server, the group screen, the home
+// page and New game read about each mode. Each def is checked against how the code said it before the defs (the
+// branches copied below, 2027-01-02), so moving the modes behind one table changed no word and no rule; then the
+// lookups.
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
@@ -52,6 +53,22 @@ const before = {
           : mode === "tag-team"
             ? "🤝 Tag Team · "
             : "🏆 Playoff Run · ",
+  yourMove: (mode: string) =>
+    mode === "gauntlet"
+      ? "The Cut · your round is up"
+      : mode === "sealed-list"
+        ? "Sealed List · group draft"
+        : mode === "read-the-room"
+          ? "Read the Room · group draft"
+          : mode === "tag-team"
+            ? "Tag Team · your team's bid"
+            : "Playoff Run · group draft",
+  lookId: (mode: string) =>
+    mode === "gauntlet"
+      ? "cut"
+      : mode === "sealed-list" || mode === "read-the-room" || mode === "tag-team"
+        ? mode
+        : "playoff-run",
   format: (mode: string, asked: MatchFormat): MatchFormat => {
     if (mode === "sealed-list") return "sealed";
     if (mode === "read-the-room" || mode === "tag-team") return asked === "live" ? "live" : "rounds";
@@ -114,6 +131,8 @@ test("every group mode's names and lobby words are word for word what they were"
     assert.equal(def.yourGame, before.yourGame(mode), mode);
     assert.equal(def.invitedTo, before.invitedTo(mode), mode);
     assert.equal(def.lobbyTag, before.lobbyTag(mode), mode);
+    assert.equal(def.yourMove, before.yourMove(mode), mode);
+    assert.equal(def.lookId, before.lookId(mode), mode);
     for (const size of [2, 5, 8]) assert.equal(def.lobbyPitch(size), before.lobbyPitch(mode, size), mode);
     assert.equal(def.biddingNote, before.biddingNote(mode), mode);
     assert.equal(def.finishNote, before.finishNote(mode), mode);

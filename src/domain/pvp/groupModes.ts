@@ -29,6 +29,10 @@ export interface GroupModeDef {
   invitedTo: string;
   /** The lobby's header, before the pool. */
   lobbyTag: string;
+  /** The home page's line when it's your move: "The Cut · your round is up". */
+  yourMove: string;
+  /** The look (name, icon, colour) the home page shows it with (src/components/home/modeInfo). */
+  lookId: string;
   /** The mode's id for unlocking and New game (src/domain/modes/catalog). */
   unlockId: string;
   /**
@@ -82,6 +86,8 @@ export const GROUP_MODE_DEFS = {
     yourGame: "Playoff Run",
     invitedTo: "a Playoff Run",
     lobbyTag: "🏆 Playoff Run · ",
+    yourMove: "Playoff Run · group draft",
+    lookId: "playoff-run",
     unlockId: "playoff-run",
     kind: "draft",
     onlineSize: null,
@@ -105,6 +111,8 @@ export const GROUP_MODE_DEFS = {
     yourGame: "game of The Cut",
     invitedTo: "The Cut",
     lobbyTag: "✂️ The Cut · ",
+    yourMove: "The Cut · your round is up",
+    lookId: "cut",
     unlockId: "group-gauntlet",
     kind: "elimination",
     onlineSize: ONLINE_GROUP_SIZE,
@@ -129,6 +137,8 @@ export const GROUP_MODE_DEFS = {
     yourGame: "Sealed List",
     invitedTo: "a Sealed List",
     lobbyTag: "📝 Sealed List · ",
+    yourMove: "Sealed List · group draft",
+    lookId: "sealed-list",
     unlockId: "sealed-list",
     kind: "draft",
     onlineSize: ONLINE_GROUP_SIZE,
@@ -153,6 +163,8 @@ export const GROUP_MODE_DEFS = {
     yourGame: "Read the Room",
     invitedTo: "a Read the Room",
     lobbyTag: "🎯 Read the Room · ",
+    yourMove: "Read the Room · group draft",
+    lookId: "read-the-room",
     unlockId: "read-the-room",
     kind: "draft",
     onlineSize: ONLINE_GROUP_SIZE,
@@ -177,6 +189,8 @@ export const GROUP_MODE_DEFS = {
     yourGame: "Tag Team",
     invitedTo: "a Tag Team",
     lobbyTag: "🤝 Tag Team · ",
+    yourMove: "Tag Team · your team's bid",
+    lookId: "tag-team",
     unlockId: "tag-team",
     kind: "draft",
     onlineSize: TAG_ONLINE_SIZE,
