@@ -6,7 +6,7 @@ Every action a player or the server can take, read from the code, and the tests 
 - **Tests** (generated): the test files that import the rule, reach the route and name the op, visit the page, or name the database function or table. Guard tests (`api/guards/`) cover every route's refusal of callers without credentials.
 - **Happy / Sad / Invalid** (written by people): `yes` when a test in the Tests column checks that path, `missing`, or `n/a: <reason>` when the path can't happen. **Notes** (written by people): anything a reader needs, e.g. “only reached through X”.
 
-**1115 actions: 1092 have all three paths, 23 are missing at least one, 0 are unreviewed.**
+**1211 actions: 1096 have all three paths, 115 are missing at least one, 0 are unreviewed.**
 
 ## API /api/account/admin
 
@@ -1299,6 +1299,112 @@ Every action a player or the server can take, read from the code, and the tests 
 | `types.ts nameLines` | [unit/players/nameLines.test.ts](unit/players/nameLines.test.ts) | yes | yes | yes | Happy: first word, then the rest. Sad: a one-word name on the second line. Invalid: extra spaces, empty name. |
 | `types.ts playerLine` | [unit/players/playerLine.test.ts](unit/players/playerLine.test.ts) | yes | yes | n/a: takes a player from the pool data | playerLine.test: season and team; era when no season; no team ends at the year. |
 | `types.ts poolEntryToPlayer` | [unit/modes/franchisePlayers.test.ts](unit/modes/franchisePlayers.test.ts), [unit/players/onePerPlayer.test.ts](unit/players/onePerPlayer.test.ts), [unit/players/poolEntryToPlayer.test.ts](unit/players/poolEntryToPlayer.test.ts) | yes | yes | n/a: entries come from generated pool data | poolEntryToPlayer.test: fields copied, pool team first and not repeated; sad = a pool team not in the list still first. Also checked via getPool in players/getPool.test. |
+
+## State: hooks
+
+| Action | Tests | Happy | Sad | Invalid | Notes |
+|---|---|---|---|---|---|
+| `AchievementsContext.tsx useAchievements` | none | missing | missing | missing |  |
+| `AchievementsContext.tsx useMyStyle` | none | missing | missing | missing |  |
+| `AuthContext.tsx useAuth` | none | missing | missing | missing |  |
+| `GameContext.tsx useGame` | none | missing | missing | missing |  |
+| `OwnedPools.tsx useOwnedPools` | none | missing | missing | missing |  |
+| `activeGame.ts useActiveGame` | none | missing | missing | missing |  |
+| `activeGame.ts useSaveActiveGame` | none | missing | missing | missing |  |
+| `activeGame.ts useSaveActiveState` | none | missing | missing | missing |  |
+| `gameOrigin.ts useGameOrigin` | none | missing | missing | missing |  |
+| `groupClient.ts useGroup` | none | missing | missing | missing |  |
+| `groupClient.ts useGroupRerun` | none | missing | missing | missing |  |
+| `groupClient.ts useMyGroups` | none | missing | missing | missing |  |
+| `matchClient.ts useMatch` | none | missing | missing | missing |  |
+| `matchClient.ts useMatchHints` | none | missing | missing | missing |  |
+| `matchClient.ts useMyMatches` | none | missing | missing | missing |  |
+| `recapLock.ts useHoldRecap` | none | missing | missing | missing |  |
+| `recapLock.ts useRecapBusy` | none | missing | missing | missing |  |
+| `sitePresence.tsx useOnlineCount` | none | missing | missing | missing |  |
+| `useAdminActivity.ts useAdminActivity` | none | missing | missing | missing |  |
+| `useAdminAnalytics.ts useAdminAnalytics` | none | missing | missing | missing |  |
+| `useAsync.ts useAsync` | [ui/hooks/useAsync.test.tsx](ui/hooks/useAsync.test.tsx) | yes | yes | yes |  |
+| `useBeatTheNumber.ts useBeatTheNumber` | none | missing | missing | missing |  |
+| `useBiddingWar.ts useBiddingWar` | none | missing | missing | missing |  |
+| `useCachedState.ts useCachedState` | none | missing | missing | missing |  |
+| `useChallengeLink.ts useChallengeLink` | none | missing | missing | missing |  |
+| `useChat.ts useChat` | none | missing | missing | missing |  |
+| `useCoins.ts useCoins` | none | missing | missing | missing |  |
+| `useCopyToClipboard.ts useCopyToClipboard` | none | missing | missing | missing |  |
+| `useCpuLevelChoice.ts useCpuLevelChoice` | none | missing | missing | missing |  |
+| `useCpuRatings.ts useCpuRatings` | none | missing | missing | missing |  |
+| `useDailyRating.ts useDailyRating` | none | missing | missing | missing |  |
+| `useDebouncedValue.ts useDebouncedValue` | [ui/hooks/useDebouncedValue.test.tsx](ui/hooks/useDebouncedValue.test.tsx) | yes | yes | n/a: any value is valid; the wait defaults to 250 ms (tested) |  |
+| `useEffectsLevel.ts useEffectsLevel` | none | missing | missing | missing |  |
+| `useEmailNotifications.ts useEmailNotifications` | none | missing | missing | missing |  |
+| `useFirstVisit.ts useFirstVisit` | none | missing | missing | missing |  |
+| `useFranchiseHistory.ts useFranchiseHistory` | none | missing | missing | missing |  |
+| `useFranchiseHistory.ts useMyFranchiseMonths` | none | missing | missing | missing |  |
+| `useFranchiseMonth.ts useFranchiseMonth` | none | missing | missing | missing |  |
+| `useFranchiseTable.ts useFranchiseTable` | none | missing | missing | missing |  |
+| `useFriendGame.ts useFriendGame` | none | missing | missing | missing |  |
+| `useFriends.ts useFriends` | none | missing | missing | missing |  |
+| `useGmStyle.ts useGmStyle` | none | missing | missing | missing |  |
+| `useGuestName.ts useGuestName` | none | missing | missing | missing |  |
+| `useHigherLower.ts useHigherLower` | none | missing | missing | missing |  |
+| `useLineupChallenge.ts useLineupChallenge` | none | missing | missing | missing |  |
+| `useMissionContext.ts useMissionContext` | none | missing | missing | missing |  |
+| `useMissions.ts useMissions` | none | missing | missing | missing |  |
+| `useModeDraft.ts useModeDraft` | none | missing | missing | missing |  |
+| `useModeLeaders.ts useModeLeaders` | none | missing | missing | missing |  |
+| `useModeOfTheWeek.ts useModeWeekCard` | none | missing | missing | missing |  |
+| `useModeOfTheWeek.ts useModeWeekRun` | none | missing | missing | missing |  |
+| `useModePlaces.ts useModePlaces` | none | missing | missing | missing |  |
+| `useModeRatings.ts useModeRatings` | none | missing | missing | missing |  |
+| `useModeStandings.ts useLoadStandingsAhead` | none | missing | missing | missing |  |
+| `useModeStandings.ts useModeStandings` | none | missing | missing | missing |  |
+| `useModeStandings.ts useMyStanding` | none | missing | missing | missing |  |
+| `useModeStatuses.ts useKnownModeStatuses` | none | missing | missing | missing |  |
+| `useModeStatuses.ts useModeStatuses` | none | missing | missing | missing |  |
+| `useMounted.ts useMounted` | none | missing | missing | missing |  |
+| `useMyGames.ts useMyGames` | none | missing | missing | missing |  |
+| `useNotifications.ts useNotifications` | none | missing | missing | missing |  |
+| `useOnReturn.ts useOnReturn` | none | missing | missing | missing |  |
+| `useOnline.ts useOnlineLobby` | none | missing | missing | missing |  |
+| `useOnline.ts useOpenGames` | none | missing | missing | missing |  |
+| `usePendingChallenges.ts usePendingChallenges` | none | missing | missing | missing |  |
+| `usePlayOnline.ts usePlayOnline` | none | missing | missing | missing |  |
+| `usePlayerHonours.ts usePlayerHonours` | none | missing | missing | missing |  |
+| `usePoolAccess.ts usePoolAccess` | none | missing | missing | missing |  |
+| `usePoolData.ts usePoolData` | none | missing | missing | missing |  |
+| `usePoolData.ts usePoolDataFallback` | none | missing | missing | missing |  |
+| `usePoolShop.ts usePoolShop` | none | missing | missing | missing |  |
+| `usePoolUnlockSync.ts usePoolUnlockSync` | none | missing | missing | missing |  |
+| `usePresence.ts usePresence` | none | missing | missing | missing |  |
+| `useProfileSearch.ts useProfileSearch` | none | missing | missing | missing |  |
+| `usePublicProfile.ts useProfileIdByUsername` | none | missing | missing | missing |  |
+| `usePublicProfile.ts useProfileSummary` | none | missing | missing | missing |  |
+| `usePublicProfile.ts usePublicProfile` | none | missing | missing | missing |  |
+| `usePuzzleDayBoard.ts usePuzzleDayBoard` | none | missing | missing | missing |  |
+| `usePuzzleDayBoard.ts usePuzzleStart` | none | missing | missing | missing |  |
+| `usePuzzleDays.ts useMyPuzzleTry` | none | missing | missing | missing |  |
+| `usePuzzleDays.ts usePuzzleDays` | none | missing | missing | missing |  |
+| `usePuzzleDays.ts useRecordPuzzleDay` | none | missing | missing | missing |  |
+| `usePuzzleRating.ts usePuzzleRating` | none | missing | missing | missing |  |
+| `usePuzzleTimer.ts usePuzzleTimer` | none | missing | missing | missing |  |
+| `useRescueJob.ts useRescueJob` | none | missing | missing | missing |  |
+| `useSavedGame.ts useSavedGame` | none | missing | missing | missing |  |
+| `useScrollIntoView.ts useScrollIntoView` | none | missing | missing | missing |  |
+| `useSeriesRecap.ts useSeriesRecap` | none | missing | missing | missing |  |
+| `useShopNudge.ts useShopNudge` | none | missing | missing | missing |  |
+| `useStreak.ts useStreak` | none | missing | missing | missing |  |
+| `useSubmitChallengeAttempt.ts useSubmitChallengeAttempt` | none | missing | missing | missing |  |
+| `useTabTitle.ts useTabTitle` | none | missing | missing | missing |  |
+| `useWeeklyFeatures.ts useWeeklyFeatures` | none | missing | missing | missing |  |
+| `useWins.ts useWins` | none | missing | missing | missing |  |
+
+## UI kit
+
+| Action | Tests | Happy | Sad | Invalid | Notes |
+|---|---|---|---|---|---|
+| `kit/Eyebrow` | [ui/components/kit/Eyebrow.test.tsx](ui/components/kit/Eyebrow.test.tsx) | yes | n/a: a label has no refused case; it always shows its text | n/a: its props are typed, and `as` is a closed list (p, h2, h3, span) |  |
+| `kit/IconAction` | [ui/components/kit/IconAction.test.tsx](ui/components/kit/IconAction.test.tsx) | yes | n/a: an action has no refused case; a button without a handler does nothing | yes |  |
 
 ## Database: 00-setup.sql
 

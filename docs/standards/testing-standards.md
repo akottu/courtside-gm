@@ -67,7 +67,7 @@ A known bug we aren't fixing yet gets the **correct** test marked `{ todo: "viol
 
 ## 7. The test inventory
 
-`tests/INVENTORY.md` lists every action a player or the server can take, one row each. The action list comes from the code (`scripts/test/inventory.ts`): every API route operation, every page, every exported game rule, every database table and function. Each row has the test files that reach it (generated) and a **happy / sad / invalid** column written by people: `yes`, `missing`, or `n/a: <reason>`. A test that only uses an action as setup doesn't make its path `yes`. A check (`npm run test:inventory`, part of `npm run check` and CI) fails when the code has an action the inventory doesn't list, a row's action is gone, the generated column is stale, or a path is unclassified, so a new action shows up automatically. `npm run test:inventory -- --write` adds and removes rows. **Every PR that adds or changes an action updates its row.**
+`tests/INVENTORY.md` lists every action a player or the server can take, one row each. The action list comes from the code (`scripts/test/inventory.ts`): every API route operation, every page, every exported game rule, every hook (`use…` in `src/hooks`), every UI kit part, every database table and function. Each row has the test files that reach it (generated) and a **happy / sad / invalid** column written by people: `yes`, `missing`, or `n/a: <reason>`. A test that only uses an action as setup doesn't make its path `yes`. A check (`npm run test:inventory`, part of `npm run check` and CI) fails when the code has an action the inventory doesn't list, a row's action is gone, the generated column is stale, or a path is unclassified, so a new action shows up automatically. `npm run test:inventory -- --write` adds and removes rows. **Every PR that adds or changes an action updates its row.**
 
 ## 8. Organization
 
@@ -76,6 +76,8 @@ tests/
   unit/<area>/<action>.test.ts    game rules (src/domain): draft/, cpu/, missions/, unlocks/, simulation/, modes/
   config/<area>.test.ts           constants, data tables and content files agree with each other
   db/<area>/<action>.test.ts      constraints, row-level security, database functions (PGlite)
+  ui/components/<folder>/<Part>.test.tsx, ui/hooks/<hook>.test.tsx
+                                  components and hooks on a browser page (happy-dom), through tests/helpers/ui.tsx
   api/<route>/<op>.test.ts        each route operation: happy / sad / invalid (local Supabase)
   e2e/smoke/                      the app loads and a game can be played; fast
   e2e/journeys/<journey>.mjs      full player flows: sign in, play and save, buy, head-to-head, group draft
@@ -88,34 +90,36 @@ tests/
 - **Files stay small.** Shared setup goes in `tests/helpers/`, not copied between files.
 - **Configuration tests are allowed, in `tests/config/` only.** They check that settings and data agree (every pool id in the unlock list is a real pool; the modes the code saves are the modes `db/schema` allows). They're labelled as configuration and never counted as behavior tests. A configuration test that only repeats a constant (`expect(SIZE).toBe(3)`) doesn't belong anywhere.
 - **Golden tests** (pinned simulation output) live in `tests/unit/` next to the rule they pin. An intended change re-records them in the same commit, with a dated note saying why and what changed.
+- **Component and hook tests** (`tests/ui/`) render with `render(t, <Part />)` or `renderHook(t, () => useThing())` from `tests/helpers/ui.tsx`: on a browser page (happy-dom), inside a fake Next.js router that records where the app navigated (`router.visits`), unmounted when the test ends. Assert what a player sees or gets, by role and text (`screen.getByRole("button", { name: "Sound on" })`), and what happened (a handler ran, the router went to `/dev-notes`), not a component's internals. `npm test` runs them in their own process, without the `react-server` condition the other tests use. Anything that reaches Supabase or our API is faked at the `data/` boundary, the way §3 fakes outside services.
 - **Hooks that open something go inside a `describe`.** `npm test` runs many files in one process, and there a file's top-level `before()` runs before every file's tests and its `after()` only after all of them, so every file's database (about 250 MB) would be open at once. Wrapped in one `describe` per file, they open and close around that file's tests. `tests/config/testLayout.test.ts` checks it.
 - **Tests are fast.** A test over 1 s or a file over 2 s (`npm run test:timing` flags them) needs a reason: fewer seeded runs that still fail under the mutation, results built once per file, or the work split across processes (as the golden tests are). The whole `npm test` should stay around half a minute.
 
 ## 9. Coverage
 
 - **The target is action completeness:** every inventory row has its three paths. That's what a PR is judged on.
-- **Line and branch coverage finds gaps; it isn't the goal.** `npm run test:coverage` reports it. Each directory has a floor that may only rise (CI fails if a PR lowers it). An uncovered branch left after that is a deliberate, written choice.
-- **Mutation testing** (Stryker) runs periodically, not on every PR: it changes the code on purpose and lists changes no test caught. Each surviving change is either a missing test or dead code.
+- **Line, branch and function coverage find gaps; they aren't the goal.** `npm run test:coverage` runs `npm test` with V8's coverage and checks each layer (`domain`, `server`, `data`, `hooks`, `components`, `app`, `api`, `content`) against its floor in `measures.json`. It counts every file in `src/`, not only the ones a test loads: a file no test reaches counts as wholly uncovered (how it's counted: architecture-standards §10). A PR that lowers a layer fails; one that raises it raises the floor in the same PR (`npm run measures -- --write`). An uncovered branch left after that is a deliberate, written choice.
+- **Mutation testing** runs periodically, not on every PR: it changes the code on purpose and lists changes no test caught. Each surviving change is either a missing test or dead code.
 
 ## 10. Commands
 
 | Command | Runs |
 |---|---|
-| `npm test` | unit, configuration and database tests (no Docker needed) |
+| `npm test` | unit, configuration, database and UI tests (no Docker needed) |
 | `npm run test:changed` | only the tests that reach a file changed since `main` (the quick loop while working; `npm test` before a commit) |
 | `npm run test:timing` | `npm test` with each file's and test's time, slow ones flagged |
-| `npm run test:isolated` | the same tests, one process per file (CI runs this, so a test can't pass on another file's leftovers) |
+| `npm run test:isolated` | the same tests, one process per file (so a test can't pass on another file's leftovers) |
 | `npm run test:api` | API tests against the local Supabase stack |
 | `npm run test:e2e` | browser smoke tests against a running app (`BASE_URL`) |
 | `npm run test:journeys` | browser journeys against the app and the local Supabase stack |
-| `npm run test:coverage` | `npm test` with a coverage report for `src/` |
+| `npm run test:coverage` | `npm test` with V8's coverage, then each layer's coverage against its floor (`measures.json`) |
+| `npm run measures` | every measure against its limit (`-- --code` without coverage, `-- --write` to lock in what improved, `-- --files` to list the files behind the counts) |
 | `npm run test:inventory` | checks the inventory lists every action in the code |
 
 ### What each kind of test needs
 
 | Tests | Needs |
 |---|---|
-| unit, configuration, database (`npm test`) | Node 22 only. Database tests use PGlite, in process |
+| unit, configuration, database, UI (`npm test`) | Node 22 only. Database tests use PGlite, in process; UI tests happy-dom |
 | API, browser journeys | Docker (Docker Desktop or OrbStack) and the Supabase CLI, for the local Supabase stack |
 | browser smoke test | A running build of the app and Playwright's Chromium (or the installed Google Chrome) |
 
@@ -128,4 +132,4 @@ CI (GitHub Actions) has Docker: the API tests and the full journey suite run the
 
 ## Status
 
-Adopted 2026-12-01. Built: the PGlite database setup (`tests/helpers/db.ts`, with Supabase's real role, `auth.uid()` and default-grant definitions, proven by `tests/db/supabase/`), the local Supabase stack (`supabase/config.jsonc` loads `db/schema/`; `tests/helpers/localSupabase.ts`), `npm run test:api` and its CI job. Also built: every test in the layout (`tests/config/testLayout.test.ts`), API tests for every route operation the old suite covered, the inventory and its check (`npm run test:inventory`), `test:changed` and `test:timing`. Also built: `npm run test:journeys` and its sign-in harness (`tests/helpers/journey.ts`). Not built yet: the per-directory coverage floors, and tests for the paths the inventory lists as `missing`.
+Adopted 2026-12-01. Built: the PGlite database setup (`tests/helpers/db.ts`, with Supabase's real role, `auth.uid()` and default-grant definitions, proven by `tests/db/supabase/`), the local Supabase stack (`supabase/config.jsonc` loads `db/schema/`; `tests/helpers/localSupabase.ts`), `npm run test:api` and its CI job. Also built: every test in the layout (`tests/config/testLayout.test.ts`), API tests for every route operation the old suite covered, the inventory and its check (`npm run test:inventory`), `test:changed` and `test:timing`. Also built: `npm run test:journeys` and its sign-in harness (`tests/helpers/journey.ts`). Built 2027-01-02: coverage per layer with floors (`npm run test:coverage`, `measures.json`), the component and hook tests (`tests/ui/`, `tests/helpers/ui.tsx`), hooks and UI kit parts in the inventory. Not built yet: tests for the paths the inventory lists as `missing`.

@@ -1,10 +1,11 @@
 name: CI
 
-# The quick check, on every pull request push: lint, format, types, the test inventory and the unit, config and
-# database tests. Pull requests only (the merge to main was already tested as the PR). Kept short on purpose: the
-# repo may go private, where GitHub Free includes about 2,000 Actions minutes a month and the bots use ~720 of
-# them (CLAUDE.md, "Free-plan limits"). The build isn't here: Vercel builds every pull request already (its
-# "Vercel Preview Comments" check). The API tests and browser journeys are in ci-full.yml, on the full-ci label.
+# The quick check, on every pull request push: lint, format, types, the test inventory, the unit, config, database
+# and UI tests, and the measures that may only get better (measures.json). Pull requests only (the merge to main
+# was already tested as the PR). Kept short on purpose: the repo may go private, where GitHub Free includes about
+# 2,000 Actions minutes a month and the bots use ~720 of them (CLAUDE.md, "Free-plan limits"). The build isn't
+# here: Vercel builds every pull request already (its "Vercel Preview Comments" check). The API tests and browser
+# journeys are in ci-full.yml, on the full-ci label.
 on:
   pull_request:
     paths-ignore:
@@ -37,4 +38,8 @@ jobs:
       - run: npm run format:check
       - run: npm run typecheck
       - run: npm run test:inventory
-      - run: npm test
+      # The unit, config, database and UI tests with V8's coverage, then each layer's coverage against its floor in
+      # measures.json; then the measures read from the code (duplication, file sizes, mode branches, docs…).
+      # Together about 30 s more than the tests alone (architecture-standards §10).
+      - run: npm run test:coverage
+      - run: npm run measures -- --code

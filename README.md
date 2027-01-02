@@ -27,20 +27,21 @@ Neither is needed to run the game or `npm test`.
 | Command | What it does |
 |---|---|
 | `npm run dev` | Local dev server |
-| `npm run check` | Lint, typecheck and tests (run before committing) |
+| `npm run check` | Lint, typecheck, the inventory, the tests with coverage, and every measure against its limit (run before committing) |
 | `npm run format` | Format with Prettier |
 | `npm run build` | Production build |
-| `npm test` | Unit, configuration and database tests (no Docker needed) |
+| `npm test` | Unit, configuration, database and UI (component and hook) tests (no Docker needed) |
 | `npm run test:changed` | Only the tests that reach what changed since `main` |
 | `npm run test:timing` | Tests with per-file and per-test times |
-| `npm run test:isolated` | The same tests, one process per file (what CI runs) |
+| `npm run test:isolated` | The same tests, one process per file |
 | `npm run test:inventory` | Checks `tests/INVENTORY.md` lists every action and how it's tested |
-| `npm run test:coverage` | Tests with a coverage report for `src/` |
+| `npm run test:coverage` | The tests with coverage, checked per layer against the floors in `measures.json` |
+| `npm run measures` | Every measure (coverage, duplication, file sizes, mode branches, lint exceptions, docs…) against its limit; `-- --write` locks in what improved |
 | `npm run test:api` | API tests against the local Supabase stack (`supabase start` first) |
 | `npm run test:e2e` | Browser smoke test against a running app (`BASE_URL`) |
 | `npm run test:journeys` | Browser journeys: starts the app on the local Supabase stack (`supabase start` first) |
 
-CI runs the quick check (lint, the Prettier check, typecheck, the inventory and the unit tests) on every pull request; the API tests and browser journeys run on pull requests labelled `full-ci`. Vercel builds every pull request.
+CI runs the quick check (lint, the Prettier check, typecheck, the inventory, the unit, config, database and UI tests with coverage, and the measures) on every pull request; the API tests and browser journeys run on pull requests labelled `full-ci`. Vercel builds every pull request.
 
 ## Configuration
 
@@ -82,8 +83,8 @@ The app is layered: pages → UI components → hooks → data access, with API 
 | `src/domain/` | Pure game rules, shared by browser, server and tests |
 | `src/content/` | Player data, pool definitions, dev notes (pools compile into `src/domain/players/poolData.generated.ts` via `scripts/data/build-pool-data.ts`) |
 | `db/` | Database: `schema/` (run in order), `changes/` (scripts for production), `seed/`, `tools/`, [DESIGN.md](db/DESIGN.md) |
-| `tests/` | `unit/`, `config/`, `db/` (PGlite), `api/` (local Supabase) and `e2e/` (browser); [INVENTORY.md](tests/INVENTORY.md) lists every action and how it's tested |
-| `scripts/` | `data/` generators, `cpu/` CPU tuning tools, `bots/` the bot passes (run by GitHub Actions), `ops/` one-off maintenance, `test/` test tooling |
+| `tests/` | `unit/`, `config/`, `db/` (PGlite), `ui/` (components and hooks, happy-dom), `api/` (local Supabase) and `e2e/` (browser); [INVENTORY.md](tests/INVENTORY.md) lists every action and how it's tested |
+| `scripts/` | `data/` generators, `cpu/` CPU tuning tools, `bots/` the bot passes (run by GitHub Actions), `ops/` one-off maintenance, `test/` test tooling, `measures/` the measures and their ratchet |
 | `docs/` | Standards and design notes |
 
 Each folder under `src/` has a CLAUDE.md saying what it's responsible for, what it may import, and what each file holds; a test keeps them in step with the code.
@@ -96,7 +97,7 @@ Each folder under `src/` has a CLAUDE.md saying what it's responsible for, what 
 - **One home for every look:** each role on screen (a label, a button, a card, a board row) is one part in the UI kit, and screens pass it only placement.
 - **Composition, not inheritance:** variants (modes now, other sports later) implement an interface in `domain/` and register in one place; screens don't branch on which one they have.
 - **Every action is tested** on its happy, sad and invalid-input paths, and every test is shown to fail when its behaviour breaks.
-- **The numbers only get better:** coverage, duplication, lint exceptions and the other measures in [architecture-standards §10](docs/standards/architecture-standards.md) have floors that ratchet.
+- **The numbers only get better:** coverage, duplication, lint exceptions and the other measures in [architecture-standards §10](docs/standards/architecture-standards.md) each have a floor or ceiling in [`measures.json`](measures.json) that only moves the good way; `npm run check` and CI fail when one slips, or when one improved and its limit wasn't moved (`npm run measures -- --write`).
 
 Before contributing, read:
 

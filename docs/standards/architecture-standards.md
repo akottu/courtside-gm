@@ -160,13 +160,13 @@ tests/          unit tests; e2e/ browser checks
 Every fact lives in exactly one place and everything else imports it: a game number (`STARTING_BUDGET`), a label ("Weekly Challenge"), a rule (who wins a tie), a look (the eyebrow style), a route (`RULES_HREF`). A second copy is a bug even while the two agree, because the next change will only reach one of them.
 
 - Before writing something, search for it. If it exists, import it; if it nearly fits, extend it.
-- Duplication is measured (`npx jscpd src`, section 10). It may not grow.
+- Duplication is measured (jscpd, `npm run measures`; section 10). It may not grow.
 
 ## 8. Sharing behaviour: composition and interfaces
 
 - **No class inheritance.** `extends` is only for `Error` subclasses (`HttpError`, `MatchRuleError`). Components, hooks and domain code share behaviour by composition: a component takes `children` or named slots, a hook calls other hooks, a function takes the pieces it needs as arguments.
 - **A family of variants is an interface in `domain/`** with one implementation per variant and a registry from id to implementation. `MODE_CATALOG` (`domain/modes/catalog.ts`) is the model: each mode describes itself there, and screens list modes from it rather than naming them.
-- **Callers depend on the interface, not the variant.** No `if (mode === "blacktop")` outside that mode's own files: the difference becomes a field or a function on the interface. Today there are 207 such branches; the count is measured and may only go down.
+- **Callers depend on the interface, not the variant.** No `if (mode === "blacktop")` outside that mode's own files: the difference becomes a field or a function on the interface. The count is measured (`modeBranches`, section 10; 265 on 2027-01-02; `npm run measures -- --code --files` lists them by file) and may only go down.
 - **Adding a variant** (a mode now, a sport later) means implementing the interface and registering it, with no edits to the screens that use it.
 
 ## 9. Every folder explains itself
@@ -178,14 +178,18 @@ Every fact lives in exactly one place and everything else imports it: a game num
 
 ## 10. The numbers the code is held to
 
-Each one is measured and has a floor or a ceiling that only moves the good way ("ratchets"): when a PR improves a number, it raises the floor in the same PR. Refactor phase 0 wires them all into CI; until a measure is there, run it by hand before a PR that touches it.
+Each one is measured and has a floor or a ceiling in [`measures.json`](../../measures.json) that only moves the good way ("ratchets"). `npm run check` and CI's quick check fail when a measure is worse than its limit, and also when one has clearly improved and its limit wasn't moved with it: run `npm run measures -- --write` and commit `measures.json` in the same PR. Writing never lowers a limit. The scripts are in `scripts/measures/` (its CLAUDE.md names each file).
 
-| Measure | How |
-|---|---|
-| Line, branch and function coverage per layer | `npm run test:coverage` |
-| Mutation score for `domain/` | a test that passes with the code broken isn't a test |
-| Duplication | `npx jscpd src` |
-| Lint exceptions, open violations | `.eslintrc.json` overrides, [violations.md](violations.md) |
-| Mode branches outside a mode's files | section 8 |
-| Components over 250 lines, pages over 300, files over 400 | section 4 of coding-standards |
-| Folders without a complete doc | section 9 |
+| Measure (`measures.json` name) | Limit | How it's measured | Baseline (2027-01-02) |
+|---|---|---|---|
+| Coverage per layer: files a test reaches, lines, branches, functions (`coverage.<layer>.*`) | floor | `npm run test:coverage`: the tests with V8's coverage, over every file in `src/` (below) | floors: domain 100 / 97.8 / 88.1 / 95.8; all of `src/` 24.2 / 38.1 / 29.4 / 44.1; components 3.2 / 0.6 / 0.2 / 0.4; hooks 2.6 / 0.8 / 0.3 / 1.8 |
+| Actions in the test inventory missing a tested path (`inventory.actionsMissingAPath`) | ceiling | the summary of `tests/INVENTORY.md` (testing-standards §7) | 115 of 1,211 |
+| Mode branches outside a mode's files (`modeBranches`) | ceiling | a `===`/`!==`/`case` on a name ending in `mode`/`Mode`/`modeId` against a string, outside that mode's own files (section 8) | 265 |
+| Components over 250 lines, pages over 300, files over 400 (`size.*`) | ceiling | line counts (react-standards §1, coding-standards §4) | 16, 12, 46 |
+| Duplication: clones and % of lines (`duplication.*`) | ceiling | jscpd 4 with `.jscpd.json` (TypeScript in `src/`, generated files left out) | 237 clones, 3.01% of lines (ceiling 3.1) |
+| Layer exceptions in `.eslintrc.json` (`lint.layerExceptions`) and `eslint-disable` comments (`lint.disableComments`) | ceiling | files named one by one in an override; comments in `src/` | 30; 20 |
+| Open violations (`violations.open`) | ceiling | unticked items in [violations.md](violations.md) | 27 |
+| Folders without a doc, or with one that misses files (`docs.*`) | ceiling | section 9 (`scripts/measures/folderDocs.ts`) | 26; 3 |
+| Mutation score for `domain/` | floor | a test that passes with the code broken isn't a test; run by hand (refactor phase 0c) | — |
+
+**How coverage is counted.** What counts comes from each file's TypeScript (`scripts/measures/codePoints.ts`): every function with a body, every arm of a branch (both sides of `?:`, an `if`'s then and else, the right side of `&&`/`||`/`??`, each `case`, `catch` and loop body) and every line a statement starts on. Whether a test ran it comes from the raw V8 coverage of each test process, read back through the source map (`v8Coverage.ts`). A file no test loads counts in full, none of it covered, so leaving a file untested never makes coverage look better. Only `npm test`'s tests count (unit, config, database, UI); the API tests and journeys reach `server/`, `app/api/` and the pages too, but they need Docker and don't run in the quick check. Coverage of the same code can differ by a few branches between runs (tests that draw players without a seed; violations.md, `getPool`), so a coverage floor allows 0.1 of a point either way before it fails or asks to be raised.

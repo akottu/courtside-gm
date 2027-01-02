@@ -14,24 +14,26 @@ A browser game for NBA fans. You're a GM with a budget: bid on all-time players 
 
 ```bash
 npm run dev           # local dev server
-npm run check         # lint + typecheck + tests: run before every commit
+npm run check         # lint + typecheck + inventory + tests with coverage + measures: run before every commit
 npm run format        # Prettier (CI fails on unformatted code)
 npm run build         # production build: run before a PR
 npm run test:changed  # only the tests that reach what changed since main (quick loop)
 npm run test:timing   # tests with per-file and per-test times, slow ones flagged
-npm run test:isolated # the same tests, one process per file (what CI runs)
+npm run test:isolated # the same tests, one process per file
 npm run test:inventory # tests/INVENTORY.md lists every action and how it's tested (--write to update)
-npm run test:coverage # tests with a coverage report for src/
+npm run test:coverage # tests with V8 coverage, each layer checked against its floor in measures.json
+npm run measures      # every measure against its limit (-- --write locks in what improved; -- --files lists the files)
 npm run test:api      # API tests against the local Supabase stack (supabase start first)
 npm run test:e2e      # browser smoke test against a running app (BASE_URL, default :3000)
 npm run test:journeys # browser journeys: starts the app on the local Supabase stack (supabase start first)
 ```
 
-CI runs on pull requests only (not again on the merge to main), kept short because a private repo gets about 2,000 Actions minutes a month: `.github/workflows/ci.yml` is the quick check on every push (lint, format check, typecheck, inventory, unit/config/database tests; Vercel builds every PR itself). `.github/workflows/ci-full.yml` runs the API tests and the browser journeys only on PRs labelled `full-ci`: add the label (`gh api repos/akottu/courtside-gm/issues/<N>/labels -f "labels[]=full-ci"`) to any PR that touches `src/server/`, `src/app/api/`, `src/data/`, `db/` or a player's flow through the site. A PR merges when `check`, `Vercel Preview Comments` and, with the label, `api` and `journeys` have passed.
+CI runs on pull requests only (not again on the merge to main), kept short because a private repo gets about 2,000 Actions minutes a month: `.github/workflows/ci.yml` is the quick check on every push (lint, format check, typecheck, inventory, unit/config/database/UI tests with coverage, the measures; Vercel builds every PR itself). `.github/workflows/ci-full.yml` runs the API tests and the browser journeys only on PRs labelled `full-ci`: add the label (`gh api repos/akottu/courtside-gm/issues/<N>/labels -f "labels[]=full-ci"`) to any PR that touches `src/server/`, `src/app/api/`, `src/data/`, `db/` or a player's flow through the site. A PR merges when `check`, `Vercel Preview Comments` and, with the label, `api` and `journeys` have passed.
 
 ## What to run before pushing
 
 - **Always:** `npm run check`. Also `npm run build` when pages or routes changed: CI doesn't build (Vercel does, after the push, so a broken build is found late).
+- **Measures only get better** (`measures.json`, architecture-standards §10): coverage per layer, duplication, oversized files, mode branches, lint exceptions, open violations, inventory gaps, folder docs. `npm run check` fails when one slips (add the tests, split the file, remove the branch) or when one improved without its limit moving (`npm run measures -- --write`, then commit `measures.json`). New code in a layer needs tests or that layer's coverage drops.
 - **Journeys:** only the files for the flows you changed (`npm run test:journeys -- --dev <file>`), never the full suite: CI runs every journey on `full-ci` PRs. Run one locally with `HEADED=1` to debug a journey that failed in CI. (The API tests and journeys need Docker: the owner's Mac has it; the Claude sessions don't, so they label the PR instead.)
 - **Mutation-check a journey** only when you've just written a new one.
 
