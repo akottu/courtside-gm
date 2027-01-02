@@ -6,7 +6,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { deficitHandicap } from "@/domain/pvp/pvpEngine";
-import { DEFICIT_ELO_PER_DOLLAR } from "@/domain/modes/modes";
+import { DEFICIT_ELO_PER_DOLLAR } from "@/domain/modes/deficit";
 import { activeMatch, aggressive, playMatch, thrifty } from "../../helpers/pvp";
 import { deficitMatch } from "../../helpers/corePvp";
 

@@ -15,7 +15,7 @@ import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { CPU_TIER_IDS, normalizeDifficulty, type CpuDifficulty, type CpuTier } from "@/domain/cpu/cpu";
 import { dailyTheme } from "@/domain/progression/dailyThemes";
-import { DEFICIT_ELO_PER_DOLLAR } from "@/domain/modes/modes";
+import { DEFICIT_ELO_PER_DOLLAR } from "@/domain/modes/deficit";
 import { SOLO_GAUNTLET_TIERS, soloGauntletRounds, soloGauntletTierIndex } from "@/domain/modes/soloGauntlet";
 import type { CpuRatingResult, RunSeries } from "@/domain/cpu/cpuRating";
 import { CPU_K, CPU_START_RATINGS, RATING_START, kFor, ratingChange } from "@/domain/pvp/rating";

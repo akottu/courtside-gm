@@ -2,14 +2,15 @@
 
 Each alternative mode's own rules, the catalog that lists every mode, and how mode games are saved and rebuilt. A mode runs on the shared draft engine (`domain/draft/`) and adds only what's its own. Pure, like all of `domain/` (see `src/domain/CLAUDE.md`).
 
-**Adding a mode** means a file here with its rules, its entry in `catalog.ts` (and `modes.ts` if it's rated head-to-head), its steps in `modeRules.ts`, and a `games_mode_valid` entry in `db/schema` before it ships. No screen should need to branch on the new mode's id (architecture-standards §8; refactor phase 2 moves the remaining branches onto a mode interface here).
+**Adding a mode** means a file here with its rules, its entry in `catalog.ts`, its steps in `modeRules.ts`, and a `games_mode_valid` entry in `db/schema` before it ships; a rated head-to-head mode also gets its `GAME_MODES` entry in `modes.ts` and its `ModeEngine` in `modeEngines.ts` (a type error until it has one). No screen should need to branch on the new mode's id (architecture-standards §8; refactor phase 2 moves the remaining branches onto the mode interfaces here).
 
 ## The lists every screen reads
 
 | File | Holds |
 |---|---|
 | `catalog.ts` | `MODE_CATALOG`: every mode you can start, in display order, with its name, look, page, pitch, kind (1v1, Solo, Group, Puzzle) and who it can be played against; the New game screen's choices and links |
-| `modes.ts` | The rated head-to-head modes (`GAME_MODES`, `GameModeId`): rules, budget, pool size, team strength and series, shared by the match server, the match screen, ratings and profiles; the kind colours |
+| `modes.ts` | The rated head-to-head modes (`GAME_MODES`, `GameModeId`): rules, budget, pool size, and the setup, team strength and series every screen and the server use (`createMatchDraft`, `modeStrength`, `simulateMatchSeries`, read from each mode's engine); the kind colours |
+| `modeEngines.ts` | `ModeEngine`, the interface for how a rated mode runs on the shared draft (its deal, budgets, start, strength, series), and `MODE_ENGINES`, one per mode |
 | `modeRules.ts` | How every mode plays, step by step, for the Rules button on each game screen |
 | `groupRules.ts` | The same steps for the group modes |
 | `modeRecord.ts` | How an alternative mode's game is written to `public.games` (`SAVED_GAME_MODES`, the roster, history and series shapes) |
@@ -25,6 +26,7 @@ Each alternative mode's own rules, the catalog that lists every mode, and how mo
 | File | Mode |
 |---|---|
 | `blacktop.ts` | Blacktop: 3v3, one game to 21, Guard / Wing / Big |
+| `deficit.ts` | Deficit: the short side's budget, and the rating handicap per dollar short |
 | `fullGm.ts` | Full GM: a 13-man roster, $100, slot weights, Star and Co-Stars |
 | `mystery.ts` | Mystery: players hidden until won, hints bought on the one up (and the masked copy head-to-head players see) |
 | `biddingWar.ts` | Bidding War: each player an open ascending auction, turn by turn on a clock |

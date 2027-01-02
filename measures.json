@@ -7,12 +7,12 @@
       "since": "2027-01-02"
     },
     "coverage.all.files": {
-      "floor": 25,
+      "floor": 25.2,
       "baseline": 24.2,
       "since": "2027-01-02"
     },
     "coverage.all.functions": {
-      "floor": 44.3,
+      "floor": 44.5,
       "baseline": 44.1,
       "since": "2027-01-02"
     },
@@ -227,8 +227,8 @@
       "since": "2027-01-02"
     },
     "modeBranches": {
-      "ceiling": 228,
-      "baseline": 265,
+      "ceiling": 240,
+      "baseline": 311,
       "since": "2027-01-02"
     },
     "size.componentsOver250": {

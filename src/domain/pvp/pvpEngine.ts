@@ -20,7 +20,8 @@ import {
 } from "@/domain/draft/draft";
 import { buildGameRecord, type NewGameRecord } from "@/domain/gameRecord";
 import { generateSeriesNarrative } from "@/domain/recap/narrative";
-import { createMatchDraft, DEFICIT_ELO_PER_DOLLAR, simulateMatchSeries, startingBudgets } from "@/domain/modes/modes";
+import { DEFICIT_ELO_PER_DOLLAR } from "@/domain/modes/deficit";
+import { createMatchDraft, simulateMatchSeries, startingBudgets } from "@/domain/modes/modes";
 import {
   eloChange,
   flipSeries,
