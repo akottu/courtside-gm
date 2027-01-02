@@ -5,7 +5,14 @@
  */
 import { SERIES_GAMES } from "@/domain/simulation/simulation";
 import { ROSTER_SIZE, STARTING_BUDGET } from "@/domain/types";
-import { KIND_COLORS, LIVE_ONLY_MODES, RATING_BOARDS, type GameModeId, type GroupLobbyMode } from "./modes";
+import {
+  GROUP_RATED_MODES,
+  KIND_COLORS,
+  LIVE_ONLY_MODES,
+  RATING_BOARDS,
+  type GameModeId,
+  type GroupLobbyMode,
+} from "./modes";
 import { SNAKE_PICKS_EACH, SNAKE_POOL_SIZE } from "./snakeDraft";
 
 export interface ModeInfo {
@@ -417,6 +424,17 @@ export function cpuStartHref(mode: ModeInfo, category: string, tier: string): st
 
 /** A friend game's id for a mode, as the group server takes it (The Cut is "gauntlet" there). */
 export const friendModeChoice = (id: string) => (id === "group-gauntlet" ? "gauntlet" : id);
+
+/**
+ * A mode's kind, which colours its name on a neutral surface (kit/ModeName), by its catalog id: a saved game's or a
+ * match's mode. A mode that isn't listed (Open Book, Mulligan and the others no longer offered) is head-to-head.
+ */
+export const modeKindOf = (id: string | null | undefined): ModeInfo["kind"] =>
+  MODE_CATALOG.find((m) => m.id === id)?.kind ?? "1v1";
+
+/** A group game's kind by its group mode (group_matches.mode: The Cut is "gauntlet" there, none is Playoff Run). */
+export const groupModeKindOf = (mode: string | null | undefined): ModeInfo["kind"] =>
+  GROUP_RATED_MODES.find((m) => m.id === (mode ?? "playoff-run"))?.kind ?? "1v1";
 
 /** What starting a game of `mode` against `opponent` does, and its button's words. */
 export function startCopy(opponent: Opponent, mode: ModeInfo): { note: string; cta: string } {

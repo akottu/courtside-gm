@@ -6,7 +6,7 @@ Every action a player or the server can take, read from the code, and the tests 
 - **Tests** (generated): the test files that import the rule, reach the route and name the op, visit the page, or name the database function or table. Guard tests (`api/guards/`) cover every route's refusal of callers without credentials.
 - **Happy / Sad / Invalid** (written by people): `yes` when a test in the Tests column checks that path, `missing`, or `n/a: <reason>` when the path can't happen. **Notes** (written by people): anything a reader needs, e.g. “only reached through X”.
 
-**1245 actions: 1130 have all three paths, 115 are missing at least one, 0 are unreviewed.**
+**1247 actions: 1132 have all three paths, 115 are missing at least one, 0 are unreviewed.**
 
 ## API /api/account/admin
 
@@ -543,6 +543,8 @@ Every action a player or the server can take, read from the code, and the tests 
 | `modes/catalog.ts cpuStartHref` | [unit/modes/newGameStart.test.ts](unit/modes/newGameStart.test.ts) | yes | n/a: every mode has a link | yes | Odd pool ids are escaped |
 | `modes/catalog.ts defaultOpponentFor` | [unit/modes/newGameModes.test.ts](unit/modes/newGameModes.test.ts) | yes | yes | yes |  |
 | `modes/catalog.ts friendModeChoice` | [unit/modes/newGameStart.test.ts](unit/modes/newGameStart.test.ts) | yes | n/a: a lookup with a fallthrough | n/a: any id passes through |  |
+| `modes/catalog.ts groupModeKindOf` | [unit/modes/modeKindOf.test.ts](unit/modes/modeKindOf.test.ts) | yes | n/a: a lookup with no refusal (no mode: Playoff Run, tested) | yes |  |
+| `modes/catalog.ts modeKindOf` | [unit/modes/modeKindOf.test.ts](unit/modes/modeKindOf.test.ts) | yes | yes | yes |  |
 | `modes/catalog.ts modeRatingFormat` | [unit/modes/onlineModes.test.ts](unit/modes/onlineModes.test.ts) | yes | n/a: every id maps to a rating; only The Cut and the solo Gauntlet are renamed | n/a: any id passes through |  |
 | `modes/catalog.ts modesFor` | [unit/modes/newGameModes.test.ts](unit/modes/newGameModes.test.ts), [unit/modes/onlineModes.test.ts](unit/modes/onlineModes.test.ts) | yes | yes | n/a: the opponent is a typed union | Puzzles and Soon modes never offered |
 | `modes/catalog.ts newGameHref` | [unit/modes/newGameStart.test.ts](unit/modes/newGameStart.test.ts) | yes | n/a: every opponent and mode makes a link | yes |  |

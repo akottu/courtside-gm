@@ -1,6 +1,8 @@
 "use client";
 
 import Eyebrow from "@/components/kit/Eyebrow";
+import ModeName from "@/components/kit/ModeName";
+import { modeKindOf } from "@/domain/modes/catalog";
 import { modeEngine } from "@/domain/modes/modeEngines";
 import { gameMode } from "@/domain/modes/modes";
 import { replayHref } from "@/domain/modes/replay";
@@ -32,41 +34,57 @@ function formatDate(iso: string): string {
   });
 }
 
-const MODE_LABELS: Record<string, string> = {
+/** A saved Standard game's header: who it was against. */
+const OPPONENT_LABELS: Record<string, string> = {
   cpu: "vs CPU",
   pvp_async: "Head-to-head",
   pvp_live: "Head-to-head · Live",
-  blacktop: "🏀 Blacktop 3v3",
-  "full-gm": "📋 Full GM",
-  gauntlet: "🔥 Gauntlet",
-  "playoff-run": "🏆 Playoff Run",
-  career: "📈 Story Mode",
-  mystery: "🔍 Mystery",
-  deficit: "📉 Deficit",
-  nomination: "🗣️ Nomination",
-  "sunk-cost": "💸 Sunk Cost",
-  xfactor: "✨ X-Factor",
-  "second-price": "🔖 Second Price",
-  "open-book": "👀 Open Book",
-  "give-and-take": "⚖️ Give and Take",
-  "luxury-tax": "💎 Luxury Tax",
-  steal: "🥷 Steal",
-  "bidding-war": "🔨 Bidding War",
-  "sealed-list": "📝 Sealed List",
-  "read-the-room": "🫂 Read the Room",
-  "tag-team": "🤝 Tag Team",
-  "package-deal": "🔗 Package Deal",
-  "falling-price": "⌛ Falling Price",
-  downhill: "⛷️ Downhill",
-  "one-man-show": "🎤 One-Man Show",
-  "snake-draft": "🐍 Snake Draft",
-  mulligan: "🔂 Mulligan",
-  "locker-room": "🚪 Locker Room",
-  "cut-and-choose": "🍰 You Cut, I Choose",
-  "franchise-tag": "🏷️ Franchise Tag",
-  "pick-auction": "👆 Pick Auction",
-  "stock-market": "📈 Stock Market",
 };
+
+/** Every other saved game's mode: its emoji and name, the name in its kind's colour (kit/ModeName). */
+const MODE_LABELS: Record<string, [emoji: string, name: string]> = {
+  blacktop: ["🏀", "Blacktop 3v3"],
+  "full-gm": ["📋", "Full GM"],
+  gauntlet: ["🔥", "Gauntlet"],
+  "playoff-run": ["🏆", "Playoff Run"],
+  career: ["📈", "Story Mode"],
+  mystery: ["🔍", "Mystery"],
+  deficit: ["📉", "Deficit"],
+  nomination: ["🗣️", "Nomination"],
+  "sunk-cost": ["💸", "Sunk Cost"],
+  xfactor: ["✨", "X-Factor"],
+  "second-price": ["🔖", "Second Price"],
+  "open-book": ["👀", "Open Book"],
+  "give-and-take": ["⚖️", "Give and Take"],
+  "luxury-tax": ["💎", "Luxury Tax"],
+  steal: ["🥷", "Steal"],
+  "bidding-war": ["🔨", "Bidding War"],
+  "sealed-list": ["📝", "Sealed List"],
+  "read-the-room": ["🫂", "Read the Room"],
+  "tag-team": ["🤝", "Tag Team"],
+  "package-deal": ["🔗", "Package Deal"],
+  "falling-price": ["⌛", "Falling Price"],
+  downhill: ["⛷️", "Downhill"],
+  "one-man-show": ["🎤", "One-Man Show"],
+  "snake-draft": ["🐍", "Snake Draft"],
+  mulligan: ["🔂", "Mulligan"],
+  "locker-room": ["🚪", "Locker Room"],
+  "cut-and-choose": ["🍰", "You Cut, I Choose"],
+  "franchise-tag": ["🏷️", "Franchise Tag"],
+  "pick-auction": ["👆", "Pick Auction"],
+  "stock-market": ["📈", "Stock Market"],
+};
+
+/** The mode in a saved game's header: "vs CPU" for Standard, or the mode's icon and name. */
+function ModeLabel({ mode }: { mode: string }) {
+  const label = MODE_LABELS[mode];
+  if (!label) return <IconText text={OPPONENT_LABELS[mode] ?? mode} />;
+  return (
+    <>
+      <IconText text={label[0]} /> <ModeName kind={modeKindOf(mode)}>{label[1]}</ModeName>
+    </>
+  );
+}
 
 /**
  * A saved game, shown with the same recap screen players see right after
@@ -170,8 +188,7 @@ export default function GamePage({ params }: { params: { id: string } }) {
       status={
         <div className="text-center">
           <Eyebrow className="text-ink-faint">
-            <PoolLabel id={game.category} name={categoryName(game.category)} /> ·{" "}
-            <IconText text={MODE_LABELS[mode] ?? mode} />
+            <PoolLabel id={game.category} name={categoryName(game.category)} /> · <ModeLabel mode={mode} />
           </Eyebrow>
           <p className="mt-1 text-xs text-ink-dim">
             {mine ? "" : `${ownerName} · `}

@@ -415,13 +415,14 @@ export const LIVE_ONLY_MODES: GameModeId[] = GAME_MODES.filter((m) => modeEngine
 
 export const RATED_MODE_IDS = GAME_MODES.map((m) => m.id);
 
-/** The group modes, rated by finishing place among the humans in the group. */
+/** The group modes, rated by finishing place among the humans in the group (`kind` colours the name: Playoff Run is a
+ *  solo run's, played as a group). */
 export const GROUP_RATED_MODES = [
-  { id: "playoff-run", name: "Playoff Run", short: "Playoff", emoji: "🏆", color: SOLO_MODE_COLOR },
-  { id: "gauntlet", name: "The Cut", short: "The Cut", emoji: "✂️", color: GROUP_MODE_COLOR },
-  { id: "sealed-list", name: "Sealed List", short: "Sealed", emoji: "📝", color: GROUP_MODE_COLOR },
-  { id: "read-the-room", name: "Read the Room", short: "Room", emoji: "🫂", color: GROUP_MODE_COLOR },
-  { id: "tag-team", name: "Tag Team", short: "Tag Team", emoji: "🤝", color: GROUP_MODE_COLOR },
+  { id: "playoff-run", name: "Playoff Run", short: "Playoff", emoji: "🏆", color: SOLO_MODE_COLOR, kind: "Solo" },
+  { id: "gauntlet", name: "The Cut", short: "The Cut", emoji: "✂️", color: GROUP_MODE_COLOR, kind: "Group" },
+  { id: "sealed-list", name: "Sealed List", short: "Sealed", emoji: "📝", color: GROUP_MODE_COLOR, kind: "Group" },
+  { id: "read-the-room", name: "Read the Room", short: "Room", emoji: "🫂", color: GROUP_MODE_COLOR, kind: "Group" },
+  { id: "tag-team", name: "Tag Team", short: "Tag Team", emoji: "🤝", color: GROUP_MODE_COLOR, kind: "Group" },
 ] as const;
 
 /** The group modes with an Online lobby. */
