@@ -7,12 +7,12 @@
       "since": "2027-01-02"
     },
     "coverage.all.files": {
-      "floor": 25.4,
+      "floor": 25.6,
       "baseline": 24.2,
       "since": "2027-01-02"
     },
     "coverage.all.functions": {
-      "floor": 44.8,
+      "floor": 45,
       "baseline": 44.1,
       "since": "2027-01-02"
     },
