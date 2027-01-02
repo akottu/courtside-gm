@@ -8,7 +8,7 @@ import Icon, { IconText } from "@/components/ui/Icon";
 import PrizeLine from "@/components/progression/PrizeLine";
 import { useAuth } from "@/hooks/AuthContext";
 import { useModeStandings, useMyStanding, type MyStanding } from "@/hooks/useModeStandings";
-import { GAUNTLET_STREAK_BOARD, PLAYOFF_RUNS_BOARD } from "@/domain/progression/modeBoards";
+import { modeStanding } from "@/domain/progression/modeBoards";
 import { hourlyPrizes, RATING_BOARD_RULE } from "@/domain/progression/ratingPay";
 
 /**
@@ -33,7 +33,7 @@ const GAUNTLET_COLUMNS = [
 /** Every board has column names: its own, or Rating (Streak then Rating for Gauntlet, titles then Rating for
  *  Playoff Run). */
 const columnsFor = (modeId: string) =>
-  STAT_COLUMNS[modeId] ?? (modeId === "gauntlet" ? GAUNTLET_COLUMNS : RATING_COLUMNS);
+  STAT_COLUMNS[modeId] ?? (modeStanding(modeId).ranksBy === "streak" ? GAUNTLET_COLUMNS : RATING_COLUMNS);
 
 /** What each board ranks by; every other mode ranks by rating. */
 export const STANDINGS_LABEL: Record<string, string> = {
@@ -47,10 +47,9 @@ export const STANDINGS_LABEL: Record<string, string> = {
  * (src/domain/progression/modeBoards). Null for a mode that isn't paid.
  */
 export function ratingFormatOf(modeId: string): string | null {
-  if (modeId === "gauntlet") return GAUNTLET_STREAK_BOARD;
-  if (modeId === "playoff-run") return PLAYOFF_RUNS_BOARD;
-  const format = modeId === "group-gauntlet" ? "gauntlet" : modeId;
-  return hourlyPrizes(format).length > 0 ? format : null;
+  const { ownBoard, ratingFormat } = modeStanding(modeId);
+  if (ownBoard) return ownBoard;
+  return hourlyPrizes(ratingFormat).length > 0 ? ratingFormat : null;
 }
 
 /** One mode's standings: what it ranks by, the hourly prizes, and the top GMs. */
@@ -121,7 +120,7 @@ export default function ModeStandings({ modeId }: { modeId: string }) {
                         <IconText text={cell.text} />
                       </span>
                     ))
-                  ) : mode.id === "gauntlet" && row.best_streak != null ? (
+                  ) : modeStanding(mode.id).ranksBy === "streak" && row.best_streak != null ? (
                     <span className="w-12 shrink-0 text-center font-num text-xs font-bold text-brand-400 sm:w-14">
                       <Icon name="local_fire_department" /> {row.best_streak}
                     </span>

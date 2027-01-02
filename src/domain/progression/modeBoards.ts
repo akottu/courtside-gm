@@ -6,6 +6,7 @@
  * RATING_BOARD_MIN_GAMES games in the mode and one in the last
  * RATING_ACTIVE_DAYS days.
  */
+import { groupModeForUnlock } from "@/domain/pvp/groupModes";
 import { activeSince, RATING_BOARD_MIN_GAMES, RATING_PAY_PLACES } from "./ratingPay";
 
 export interface BoardGame {
@@ -40,6 +41,27 @@ export const PLAYOFF_RUN_FORMAT = "playoff-run";
 /** The pay keys for these boards (ratingPay's RANKED_PAY_BOARDS). */
 export const GAUNTLET_STREAK_BOARD = "gauntlet-streak";
 export const PLAYOFF_RUNS_BOARD = "playoff-runs";
+
+/** How one mode's standings rank: by its own board first (Gauntlet's streak, Playoff Run's titles), or by rating. */
+export interface ModeStanding {
+  ranksBy: "streak" | "titles" | "rating";
+  /** The rating it reads (the ratings table's format): The Cut, New game's "group-gauntlet", is rated as "gauntlet". */
+  ratingFormat: string;
+  /** Its own board's pay key, when it isn't ranked by rating (ratingPay's RANKED_PAY_BOARDS). */
+  ownBoard: string | null;
+}
+
+/** The modes whose boards aren't ranked by rating first. */
+const OWN_BOARDS: Record<string, Pick<ModeStanding, "ranksBy" | "ownBoard">> = {
+  gauntlet: { ranksBy: "streak", ownBoard: GAUNTLET_STREAK_BOARD },
+  "playoff-run": { ranksBy: "titles", ownBoard: PLAYOFF_RUNS_BOARD },
+};
+
+/** How a mode's standings rank, by its New game id (src/domain/modes/catalog). */
+export function modeStanding(modeId: string): ModeStanding {
+  const own = Object.hasOwn(OWN_BOARDS, modeId) ? OWN_BOARDS[modeId] : { ranksBy: "rating" as const, ownBoard: null };
+  return { ...own, ratingFormat: groupModeForUnlock(modeId)?.ratingKey ?? modeId };
+}
 
 /** Playoff Runs saved from here on are 16-team brackets (four rounds); earlier ones were 8-team (three). */
 export const PLAYOFF_SIXTEEN_FROM = "2026-12-06T10:30:00Z";
