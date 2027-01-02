@@ -21,14 +21,16 @@ import { DAILY_PRIZES } from "@/domain/progression/coins";
 import { MODE_WEEK_TRIES_PER_DAY, dayEndsAt, paysDaily } from "@/domain/progression/modeOfTheWeek";
 import { timeLeft } from "@/domain/progression/weeklyChallenge";
 import ModeWeekStandings from "./ModeWeekStandings";
+import { PoolLabel } from "@/components/ui/TeamBadge";
+import { categoryName } from "@/domain/simulation/stats";
 import UnrankedRow from "./UnrankedRow";
 
 /**
  * The Daily Mode on the home page: today's mode (a new one every day), the
  * time left in today's board, your rank and prize, a Play button (every try
  * counts and your best one today is on the board), and the standings of today
- * (live) and yesterday (final). The opponent's level and the day's pool are in
- * the info sheet and the draft.
+ * (live) and yesterday (final). Before your first try it names the day's pool; the
+ * opponent's level is in the info sheet and the draft.
  */
 export default function ModeOfTheWeekCard({ expanded, onToggle }: { expanded: boolean; onToggle: () => void }) {
   const { enabled, loading, user, signInWithGoogle, displayName, avatarUrl } = useAuth();
@@ -91,7 +93,8 @@ export default function ModeOfTheWeekCard({ expanded, onToggle }: { expanded: bo
         />
       ) : (
         <p className="text-[15px] text-neutral-300">
-          Today&rsquo;s Daily Draft pool &middot; play as often as you like, your best game counts
+          <PoolLabel id={today.pool} name={categoryName(today.pool)} className="font-semibold text-neutral-200" />{" "}
+          &middot; play as often as you like, your best game counts
         </p>
       )}
       <div className="mt-1 flex items-start gap-2">
