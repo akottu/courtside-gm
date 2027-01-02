@@ -221,9 +221,9 @@ export default function WeeklyChallenge({
                 emptyNote={
                   tab === "this" ? "No entries yet. Be the first on the board." : "Nobody played last week's challenge."
                 }
-                after={
+                you={
                   rows && user && !mine && !past ? (
-                    <UnrankedRow name={displayName ?? "You"} avatar={avatarUrl} note="No try yet this week" below />
+                    <UnrankedRow name={displayName ?? "You"} avatar={avatarUrl} note="No try yet this week" />
                   ) : undefined
                 }
               />

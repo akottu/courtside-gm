@@ -286,13 +286,12 @@ export default function DailyThemeCard({
                   </StandingsRow>
                 );
               }}
-              after={
+              you={
                 ranked && user && !mine && !past ? (
                   <UnrankedRow
                     name={displayName ?? "You"}
                     avatar={avatarUrl}
                     note={newRules ? "No game yet today" : "No win yet today"}
-                    below
                   />
                 ) : undefined
               }
