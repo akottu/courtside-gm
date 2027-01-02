@@ -29,7 +29,7 @@ const config: Config = {
         /** Column headers in tables and box scores. */
         tablehead: font("oxanium", "ui-monospace", "monospace"),
         /** Small print: meta lines, hints, footnotes, timestamps. */
-        small: font("barlow-condensed", "Arial Narrow", "sans-serif"),
+        small: font("titillium-small", "Arial", "sans-serif"),
         /** A player's name, as written ("LeBron James"). */
         player: font("teko", "Arial Narrow", "sans-serif"),
         /** A GM's name (it wears their name decor). */
@@ -45,7 +45,7 @@ const config: Config = {
         /** Money in a draft: budgets, bids, prices paid, and the bid keypad (coins are font-coins). */
         money: font("oxanium", "ui-monospace", "monospace"),
         /** Badges, chips and tags: YOU, NEW, positions, traits. */
-        badge: font("barlow-condensed", "Arial Narrow", "sans-serif"),
+        badge: font("titillium-small", "Arial", "sans-serif"),
         /** Hero numbers: a big streak, score or GM rating. */
         bignum: font("oxanium", "ui-monospace", "monospace"),
         /** A player's rating (a list's rating, a court card's, the 92 on a trading card). */

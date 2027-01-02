@@ -28,15 +28,17 @@ const metalMania = localFont({
   display: "swap",
   preload: false,
 });
-// Small print and badges.
-const barlowCondensed = localFont({
+// Small print and badges: Titillium Web's italic, drawn 8% smaller than its size (size-adjust) so it reads as
+// fine print beside body text. Its own family, with the italic faces as its normal style, so a small line that
+// takes another font (font-num, font-money) isn't slanted with it.
+const titilliumSmall = localFont({
   src: [
-    { path: "./BarlowCondensed-Regular.woff2", weight: "400", style: "normal" },
-    { path: "./BarlowCondensed-Medium.woff2", weight: "500", style: "normal" },
-    { path: "./BarlowCondensed-SemiBold.woff2", weight: "600", style: "normal" },
-    { path: "./BarlowCondensed-Bold.woff2", weight: "700", style: "normal" },
+    { path: "./TitilliumWeb-400-Italic.woff2", weight: "400", style: "normal" },
+    { path: "./TitilliumWeb-600-Italic.woff2", weight: "600", style: "normal" },
+    { path: "./TitilliumWeb-700-Italic.woff2", weight: "700", style: "normal" },
   ],
-  variable: "--font-barlow-condensed",
+  variable: "--font-titillium-small",
+  declarations: [{ prop: "size-adjust", value: "92%" }],
   display: "swap",
 });
 // Usernames, team names and section labels.
@@ -92,7 +94,7 @@ export const siteFontVariables = [
   bungee,
   bungeeInline,
   metalMania,
-  barlowCondensed,
+  titilliumSmall,
   russoOne,
   titilliumWeb,
   oxanium,
