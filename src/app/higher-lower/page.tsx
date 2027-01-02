@@ -1,5 +1,6 @@
 "use client";
 
+import Title from "@/components/kit/Title";
 import Eyebrow from "@/components/kit/Eyebrow";
 import GameInfoButtons from "@/components/play/GameInfoButtons";
 import { Suspense } from "react";
@@ -34,7 +35,9 @@ function HigherLowerInner() {
         <GameInfoButtons mode="higher-lower" className="-mb-3" />
         <div className="flex flex-col gap-1">
           <Eyebrow className="text-violet-300">Puzzle</Eyebrow>
-          <h1 className="text-2xl font-title font-extrabold text-white">Higher or Lower</h1>
+          <Title size="message" className="text-white">
+            Higher or Lower
+          </Title>
           <p className="text-sm text-neutral-400">
             Is the next player rated higher or lower? One wrong guess ends the run, and the ratings get closer the
             longer you go. Arrow keys work too.

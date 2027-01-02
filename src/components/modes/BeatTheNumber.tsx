@@ -1,5 +1,6 @@
 "use client";
 
+import Title from "@/components/kit/Title";
 import Eyebrow from "@/components/kit/Eyebrow";
 import PuzzleClock from "./PuzzleClock";
 import { usePuzzleTimer } from "@/hooks/usePuzzleTimer";
@@ -43,9 +44,9 @@ export default function BeatTheNumber() {
           <Eyebrow className="text-violet-300">{g.daily ? "Today's puzzle" : "Practice puzzle · rated"}</Eyebrow>
           {!g.reopened && <PuzzleClock seconds={seconds} done={!!result} />}
         </div>
-        <h1 className="text-2xl font-title font-extrabold text-white">
+        <Title size="message" className="text-white">
           Power Golf · <PoolLabel id={puzzle.pool} />
-        </h1>
+        </Title>
         <p className="text-sm text-neutral-400">
           Pick {BTN_ROSTER} who beat the team below in a best-of-7, spending as little as you can. Your score is what
           you spent, against par ({`$${puzzle.par}`}). Outscore their team and you win: the better team always takes the

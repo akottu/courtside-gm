@@ -1,5 +1,6 @@
 "use client";
 
+import Title from "@/components/kit/Title";
 import Eyebrow from "@/components/kit/Eyebrow";
 import { trackDraftFinished, trackShare } from "@/data/track";
 import { PoolLabel } from "@/components/ui/TeamBadge";
@@ -322,9 +323,9 @@ function GroupPageInner({
     return (
       <Shell>
         <div className="flex flex-col items-center gap-5 py-12 text-center">
-          <h1 className="text-2xl font-title font-extrabold text-white">
+          <Title size="message" className="text-white">
             You&rsquo;re invited to {spectatorMatch ? groupModeDef(spectatorMatch.mode).invitedTo : "a group game"}
-          </h1>
+          </Title>
           <p className="text-sm text-neutral-400">Jump in with a name, or sign in to save your stats.</p>
 
           {/* Guest join */}
@@ -388,9 +389,9 @@ function GroupPageInner({
     return (
       <Shell>
         <div className="flex flex-col items-center gap-3 py-16 text-center">
-          <h1 className="text-2xl font-title font-extrabold text-white">
+          <Title size="message" className="text-white">
             {match ? "Match cancelled" : "Match not found"}
-          </h1>
+          </Title>
           {!match && error && error !== "not_found" && <p className="text-sm text-neutral-400">{error}</p>}
           <BackButton to={match ? backTargetOf(match) : "home"} />
         </div>
@@ -432,9 +433,9 @@ function GroupPageInner({
               </>
             )}
           </p>
-          <h1 className="mt-1 text-2xl font-title font-extrabold text-white">
+          <Title size="message" className="mt-1 text-white">
             {members.length} of {match.size} GMs in
-          </h1>
+          </Title>
           {gauntlet ? (
             <p className="mt-1 text-sm text-neutral-400">
               {match.gauntlet?.elimination ? (
@@ -667,9 +668,9 @@ function GroupPageInner({
             Group draft &middot; <PoolLabel id={match.category} name={cat} /> &middot; {match.size} GMs &middot;
             you&rsquo;re hosting
           </Eyebrow>
-          <h1 className="mt-1 text-2xl font-title font-extrabold text-white">
+          <Title size="message" className="mt-1 text-white">
             {sealed ? `${members.length - waiting.length} of ${members.length} lists in` : "Draft in progress"}
-          </h1>
+          </Title>
         </div>
         {sealed && match.list_deadline && (
           <div className="-mt-1 flex justify-center">
@@ -730,7 +731,9 @@ function GroupPageInner({
     return (
       <Shell>
         <div className="flex flex-col items-center gap-3 py-16 text-center">
-          <h1 className="text-2xl font-title font-extrabold text-white">This draft is already underway</h1>
+          <Title size="message" className="text-white">
+            This draft is already underway
+          </Title>
           <BackButton to={backTargetOf(match)} />
         </div>
       </Shell>
@@ -772,7 +775,9 @@ function GroupPageInner({
         <Eyebrow className="text-lime-400">
           Group draft &middot; <PoolLabel id={match.category} name={cat} /> &middot; {match.size} GMs
         </Eyebrow>
-        <h1 className="mt-1 text-2xl font-title font-extrabold text-white">Submit your sealed list</h1>
+        <Title size="message" className="mt-1 text-white">
+          Submit your sealed list
+        </Title>
       </div>
       {!live && match.list_deadline && (
         <div className="-mt-1 flex justify-center">

@@ -1,5 +1,6 @@
 "use client";
 
+import Title from "@/components/kit/Title";
 import Eyebrow from "@/components/kit/Eyebrow";
 import Icon from "@/components/ui/Icon";
 import ModeRatings from "@/components/progression/ModeRatings";
@@ -109,9 +110,9 @@ export default function ProfileView({ userId }: { userId: string }) {
         <div className="flex min-w-0 flex-1 basis-full items-center gap-4 sm:basis-auto sm:gap-5">
           <Avatar name={profile.display_name} url={profile.avatar_url} size={76} className="shrink-0" />
           <div className="min-w-0 flex-1">
-            <h1 className="text-[30px] font-title font-extrabold tracking-tight text-white sm:text-[34px]">
+            <Title className="text-white">
               <GmLabel name={profile.display_name} style={profile.avatar_url} />
-            </h1>
+            </Title>
             {profile.gm_title && (
               <div>
                 <p className="font-nickname text-lg text-brand-200">&ldquo;{profile.gm_title}&rdquo;</p>

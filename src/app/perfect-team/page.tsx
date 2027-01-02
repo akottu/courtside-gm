@@ -1,5 +1,6 @@
 "use client";
 
+import Title from "@/components/kit/Title";
 import Eyebrow from "@/components/kit/Eyebrow";
 import PuzzleClock from "@/components/modes/PuzzleClock";
 import { usePuzzleTimer } from "@/hooks/usePuzzleTimer";
@@ -106,9 +107,9 @@ function PerfectTeamInner() {
             {/* Not over a try reopened on its recap: its time is on the board. */}
             {!restored && <PuzzleClock seconds={seconds} done={lockedIn} />}
           </div>
-          <h1 className="text-2xl font-title font-extrabold text-white">
+          <Title size="message" className="text-white">
             Perfect Team · <PoolLabel id={ref.category} />
-          </h1>
+          </Title>
           <p className="text-sm text-neutral-400">
             No opponent, no bidding. Every player has a price and you have ${PERFECT_BUDGET}. Pick the five who make the
             best team; chemistry counts and everyone plays his best position. Hit the top score to win the puzzle;

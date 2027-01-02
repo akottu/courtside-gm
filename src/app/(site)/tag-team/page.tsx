@@ -1,3 +1,4 @@
+import Title from "@/components/kit/Title";
 import Eyebrow from "@/components/kit/Eyebrow";
 import Link from "next/link";
 import { FRIEND_HREF } from "@/domain/modes/catalog";
@@ -21,9 +22,9 @@ export default function TagTeamPage() {
         <Eyebrow size="xs" style={{ color: GROUP_MODE_COLOR }}>
           Group game · {GROUP_MIN}–{GROUP_MAX} GMs on two teams
         </Eyebrow>
-        <h1 className="flex items-center gap-2 text-3xl font-title font-extrabold text-white">
+        <Title className="flex items-center gap-2 text-white">
           <Icon name="handshake" style={{ color: GROUP_MODE_COLOR }} /> Tag Team
-        </h1>
+        </Title>
         <p className="text-[15px] leading-relaxed text-neutral-300">
           Draft as a team: pool your money, split the stars, and argue about the fifth starter in your own team chat.
         </p>

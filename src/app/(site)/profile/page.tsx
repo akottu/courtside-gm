@@ -1,5 +1,6 @@
 "use client";
 
+import Title from "@/components/kit/Title";
 import Eyebrow from "@/components/kit/Eyebrow";
 import { PoolLabel } from "@/components/ui/TeamBadge";
 import { SITE_HOST } from "@/content/site";
@@ -110,7 +111,9 @@ export default function ProfilePage() {
         <p className="py-20 text-center text-sm text-neutral-500">Loading your profile&hellip;</p>
       ) : !user ? (
         <div className="flex flex-col items-center gap-4 py-20 text-center">
-          <h1 className="text-2xl font-title font-extrabold text-white">Sign in to see your profile</h1>
+          <Title size="message" className="text-white">
+            Sign in to see your profile
+          </Title>
           <p className="max-w-sm text-sm text-neutral-400">
             Your record, best rosters and full game history are saved to your account once you sign in.
           </p>
@@ -131,9 +134,9 @@ export default function ProfilePage() {
           >
             <Avatar name={displayName} url={avatarUrl} size={76} className="shrink-0" />
             <div className="min-w-0 flex-1">
-              <h1 className="text-[30px] font-title font-extrabold tracking-tight text-white sm:text-[34px]">
+              <Title className="text-white">
                 <GmLabel name={displayName ?? "GM"} style={avatarUrl} />
-              </h1>
+              </Title>
               {gmTitle && (
                 <div>
                   <p className="font-nickname text-lg text-brand-200">&ldquo;{gmTitle}&rdquo;</p>

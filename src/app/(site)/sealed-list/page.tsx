@@ -1,3 +1,4 @@
+import Title from "@/components/kit/Title";
 import Eyebrow from "@/components/kit/Eyebrow";
 import Link from "next/link";
 import { FRIEND_HREF } from "@/domain/modes/catalog";
@@ -21,9 +22,9 @@ export default function SealedListPage() {
         <Eyebrow size="xs" style={{ color: GROUP_MODE_COLOR }}>
           Group game · {GROUP_MIN}–{GROUP_MAX} GMs
         </Eyebrow>
-        <h1 className="flex items-center gap-2 text-3xl font-title font-extrabold text-white">
+        <Title className="flex items-center gap-2 text-white">
           <Icon name="edit_note" style={{ color: GROUP_MODE_COLOR }} /> Sealed List
-        </h1>
+        </Title>
         <p className="text-[15px] leading-relaxed text-neutral-300">
           The whole auction in one move. You can&apos;t react to anyone, so it&apos;s all about reading the pool: who
           everyone else wants, who&apos;ll go cheap, and how much to hold back.

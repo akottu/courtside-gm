@@ -1,3 +1,4 @@
+import Title from "@/components/kit/Title";
 import Eyebrow from "@/components/kit/Eyebrow";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -17,7 +18,7 @@ export default function PoolsPage() {
   return (
     <main className="mx-auto flex w-full max-w-4xl flex-col gap-8 px-4 pb-16 pt-6">
       <header className="flex flex-col gap-2">
-        <h1 className="text-3xl font-title font-extrabold text-white">NBA player pools</h1>
+        <Title className="text-white">NBA player pools</Title>
         <p className="max-w-2xl text-[15px] leading-relaxed text-neutral-300">
           Every draft is dealt from one pool. {pools.length} pools, from today&apos;s stars to 1960s legends, every
           franchise&apos;s greats, award winners and rivalries. Some are free from the start; the rest unlock as you

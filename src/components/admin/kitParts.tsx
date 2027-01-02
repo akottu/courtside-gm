@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Eyebrow from "@/components/kit/Eyebrow";
 import IconAction from "@/components/kit/IconAction";
+import Title from "@/components/kit/Title";
 import BrandIcon from "@/components/ui/BrandIcon";
 import Icon from "@/components/ui/Icon";
 
@@ -41,6 +42,38 @@ export const KIT_PARTS: KitPart[] = [
           </Eyebrow>
         ),
       },
+    ],
+  },
+  {
+    name: "Title",
+    role: "A page's or a screen's title, in the title font",
+    examples: [
+      { label: "a page's title (default, h1)", node: <Title className="text-white">NBA player pools</Title> },
+      {
+        label: "a run's header",
+        node: (
+          <Title size="hero" className="text-white">
+            How far can you go?
+          </Title>
+        ),
+      },
+      {
+        label: "a message screen",
+        node: (
+          <Title size="message" className="text-white">
+            Match not found
+          </Title>
+        ),
+      },
+      {
+        label: "as a section heading (h2)",
+        node: (
+          <Title as="h2" size="message" className="text-white">
+            Terms of use
+          </Title>
+        ),
+      },
+      { label: "in a mode's colour", node: <Title className="text-lime-200">The Cut</Title> },
     ],
   },
   {

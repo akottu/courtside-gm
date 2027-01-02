@@ -1,5 +1,6 @@
 "use client";
 
+import Title from "@/components/kit/Title";
 import Eyebrow from "@/components/kit/Eyebrow";
 import { useState } from "react";
 import { withGo } from "@/hooks/takeGoParam";
@@ -46,9 +47,9 @@ export default function TheCutPage() {
         <Eyebrow size="xs" style={{ color: CUT_COLOR }}>
           Last GM standing
         </Eyebrow>
-        <h1 className="flex items-center gap-2 text-3xl font-title font-extrabold text-white">
+        <Title className="flex items-center gap-2 text-white">
           <Icon name="content_cut" style={{ color: CUT_COLOR }} /> The Cut
-        </h1>
+        </Title>
         <p className="text-[15px] leading-relaxed text-neutral-300">
           Eight GMs draft the same pool against the same CPU every round. The lowest power is cut (tied, more money left
           survives), and the round&apos;s CPU gets tougher as the field shrinks. Seven rounds, one GM left. No series:

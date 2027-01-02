@@ -1,5 +1,6 @@
 "use client";
 
+import Title from "@/components/kit/Title";
 import Eyebrow from "@/components/kit/Eyebrow";
 import { soloRunStore } from "@/hooks/soloRuns";
 import { PoolLabel } from "@/components/ui/TeamBadge";
@@ -126,9 +127,9 @@ function Hub({ run, onPlay, onNewRun }: { run: SavedRun | null; onPlay: () => vo
             <Eyebrow size="lg" className="inline-flex items-center gap-2 text-emerald-300">
               <Icon name="candle" className="text-base" /> Survivor{streak > 0 ? " · your run" : ""}
             </Eyebrow>
-            <h1 className="mt-2 text-[34px] font-title font-extrabold tracking-tight text-white sm:text-[40px]">
+            <Title size="hero" className="mt-2 text-white">
               {streak > 0 ? `${wins(streak)} and counting` : "How long can one team last?"}
-            </h1>
+            </Title>
             <p className="mt-1.5 text-[15px] text-neutral-200">
               {streak > 0
                 ? `Next: round ${run!.round} vs ${DIFFICULTY_LABELS[survivorLevel(run!.round)]} CPU`
@@ -185,7 +186,9 @@ function Replace({ run, onSign }: { run: SavedRun; onSign: (player: Player | nul
           <Eyebrow className="text-emerald-300">
             {wins(run.round - 1)} · round {run.round} next
           </Eyebrow>
-          <h1 className="text-2xl font-title font-extrabold text-white">{retiree.name} retires</h1>
+          <Title size="message" className="text-white">
+            {retiree.name} retires
+          </Title>
           <p className="text-sm text-neutral-400">
             Your best player ({retiree.rating}) hangs it up. Pick his replacement at {labels[slot]}; a player out of
             position plays below his rating.

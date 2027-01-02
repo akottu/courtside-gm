@@ -1,3 +1,4 @@
+import Title from "@/components/kit/Title";
 /**
  * A short message in the middle of the page: loading, not found, or an
  * error. `busy` marks a loading message for screen readers; `action` is the
@@ -25,7 +26,11 @@ export default function CenteredMessage({
       className={`mx-auto flex ${fullScreen ? "min-h-screen" : "min-h-[60vh]"} max-w-md flex-col items-center justify-center gap-4 px-4 text-center`}
     >
       {eyebrow && <p className="text-3xs font-bold uppercase tracking-widest text-brand-400">{eyebrow}</p>}
-      {title && <h1 className="text-2xl font-title font-extrabold text-white">{title}</h1>}
+      {title && (
+        <Title size="message" className="text-white">
+          {title}
+        </Title>
+      )}
       {children && <div className={title ? "text-sm text-neutral-400" : "text-sm text-neutral-500"}>{children}</div>}
       {action}
     </main>

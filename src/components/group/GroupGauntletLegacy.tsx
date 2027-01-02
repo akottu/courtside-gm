@@ -1,5 +1,6 @@
 "use client";
 
+import Title from "@/components/kit/Title";
 import Eyebrow from "@/components/kit/Eyebrow";
 import { PoolLabel } from "@/components/ui/TeamBadge";
 import Icon, { EmojiIcon, IconText } from "@/components/ui/Icon";
@@ -326,13 +327,13 @@ function Hub({
               {myRating && <RatingLine label="Gauntlet rating" change={myRating.change} after={myRating.after} />}
             </div>
           ) : (
-            <h1 className="mt-1 text-2xl font-title font-extrabold text-white">
+            <Title size="message" className="mt-1 text-white">
               {next !== null
                 ? `Round ${next}: ${tierOf(next).name} CPU`
                 : me
                   ? "Your run is in"
                   : "Gauntlet in progress"}
-            </h1>
+            </Title>
           )}
         </div>
 

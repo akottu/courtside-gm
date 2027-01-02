@@ -1,3 +1,4 @@
+import Title from "@/components/kit/Title";
 import Eyebrow from "@/components/kit/Eyebrow";
 import type { Metadata } from "next";
 import MarkDevNotesSeen from "@/components/site/MarkDevNotesSeen";
@@ -36,9 +37,9 @@ export default function DevNotesPage() {
           <Eyebrow size="xs" className="text-brand-400">
             Dev Notes
           </Eyebrow>
-          <h1 className="mt-1 text-3xl font-title font-extrabold text-white" style={{ textWrap: "balance" }}>
+          <Title className="mt-1 text-white" style={{ textWrap: "balance" }}>
             What&apos;s new in Courtside GM
-          </h1>
+          </Title>
           <p className="mt-2 text-sm text-neutral-500">Every week&apos;s updates, in one place.</p>
         </header>
 
