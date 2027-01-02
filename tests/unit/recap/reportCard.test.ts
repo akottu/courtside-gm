@@ -212,3 +212,11 @@ test("draftFacts of a draft where the user got nobody has no players, and no car
   assert.deepEqual(f.mine, []);
   assert.equal(reportCard(f), null);
 });
+
+test("draftFacts takes each side's power as the mode played it, when given (a tax off, a bonus on)", () => {
+  const draft = duelDraft("standard", "starter", "superstar", "report-card-facts", "modern-day");
+  const f = draftFacts(draft, STARTING_BUDGET, { user: 70.5, cpu: 99.5 });
+  assert.equal(f.power, 70.5);
+  assert.equal(f.theirPower, 99.5);
+  assert.equal(f.moneyLeft, draft.userBudget, "the rest is read from the draft as before");
+});

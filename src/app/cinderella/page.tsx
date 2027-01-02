@@ -467,6 +467,8 @@ function CinderellaInner() {
 
   return (
     <ModeResults
+      // Not a best-of-7 (NO_SERIES_ODDS_MODES, domain/simulation/goingIn.ts): no odds going in.
+      odds={null}
       key={round}
       draft={draft}
       series={series}

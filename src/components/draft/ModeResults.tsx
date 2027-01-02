@@ -14,6 +14,9 @@ import DraftHighlights from "./DraftHighlights";
 import DraftHistory from "./DraftHistory";
 import { draftBoxScores } from "@/domain/simulation/draftBoxScores";
 import SeriesResult from "@/components/results/SeriesResult";
+import DraftReportCard from "@/components/results/DraftReportCard";
+import WinChanceBar from "@/components/results/WinChanceBar";
+import { oddsFromPowers } from "@/domain/simulation/goingIn";
 import { PoolLabel } from "@/components/ui/TeamBadge";
 import { rulesOf, type DraftState } from "@/domain/draft/draft";
 import { designateStars } from "@/domain/modes/fullGm";
@@ -45,6 +48,12 @@ interface ModeResultsProps {
   /** Final team strengths (after penalties and chemistry) from the mode's sim. */
   userStrength: number;
   cpuStrength: number;
+  /**
+   * The user's chance going in, shown as a bar under the powers: by default a best-of-7 at these powers
+   * (oddsFromPowers); null for a mode whose games aren't one (Blacktop's game to 21, Full GM, X-Factor, Cinderella,
+   * the Gauntlet: each passes null from its own page).
+   */
+  odds?: number | null;
   /**
    * The standard 7-game series result, for 5-man modes. Turns on the written
    * recap (and its AI analysis button), which only knows 5-man lineups.
@@ -108,6 +117,7 @@ export default function ModeResults({
   gameLabel,
   userStrength,
   cpuStrength,
+  odds,
   recapSeries,
   positionLabel,
   rowNote,
@@ -170,6 +180,8 @@ export default function ModeResults({
   });
 
   const userPlayers = draft.userRoster.filter(Boolean) as RosterEntry[];
+  const goingIn =
+    odds === undefined ? oddsFromPowers(userStrength, cpuStrength, draft.userRoster, draft.cpuRoster) : odds;
 
   // Locker Room's bonuses, as lines on the players who earned them.
   const locker = draft.lockerRoom ? lockerRoomSeatAdjustments(draft) : null;
@@ -217,10 +229,21 @@ export default function ModeResults({
               Power <strong className="font-power">{userStrength.toFixed(1)}</strong> vs{" "}
               <span className="font-power">{cpuStrength.toFixed(1)}</span>
             </p>
+            {goingIn !== null && <WinChanceBar odds={goingIn} won={won} />}
           </>
         }
         afterBanner={status}
       />
+
+      {/* The report card reads the bids: a mode without money (Snake Draft, You Cut, I Choose) has none. */}
+      {!noMoney && (
+        <DraftReportCard
+          draft={draft}
+          series={series}
+          opponent={opponent}
+          powers={{ user: userStrength, cpu: cpuStrength }}
+        />
+      )}
 
       <section aria-labelledby="lineups-h" className="flex flex-col gap-3">
         <h2 id="lineups-h" className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">

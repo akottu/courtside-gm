@@ -6,7 +6,7 @@ Every action a player or the server can take, read from the code, and the tests 
 - **Tests** (generated): the test files that import the rule, reach the route and name the op, visit the page, or name the database function or table. Guard tests (`api/guards/`) cover every route's refusal of callers without credentials.
 - **Happy / Sad / Invalid** (written by people): `yes` when a test in the Tests column checks that path, `missing`, or `n/a: <reason>` when the path can't happen. **Notes** (written by people): anything a reader needs, e.g. “only reached through X”.
 
-**1113 actions: 1090 have all three paths, 23 are missing at least one, 0 are unreviewed.**
+**1115 actions: 1092 have all three paths, 23 are missing at least one, 0 are unreviewed.**
 
 ## API /api/account/admin
 
@@ -1215,7 +1215,9 @@ Every action a player or the server can take, read from the code, and the tests 
 | `simulation/boxScore.ts seriesBoxScores` | [unit/simulation/boxScore.test.ts](unit/simulation/boxScore.test.ts) | yes | yes | yes | sad: out of position scores less; invalid: empty slots, empty team, zero score |
 | `simulation/boxScore.ts topScorer` | [unit/simulation/topScorer.test.ts](unit/simulation/topScorer.test.ts) | yes | yes | yes | sad: tie keeps the first; invalid: no lines -> null |
 | `simulation/draftBoxScores.ts draftBoxScores` | [unit/progression/weeklyFeatures/weekGameFromRecord.test.ts](unit/progression/weeklyFeatures/weekGameFromRecord.test.ts), [unit/simulation/draftBoxScores.test.ts](unit/simulation/draftBoxScores.test.ts) | yes | yes | yes | sad: out of position; invalid: empty roster, no games |
+| `simulation/goingIn.ts hasSeriesOdds` | [unit/simulation/goingIn.test.ts](unit/simulation/goingIn.test.ts) | yes | yes | yes | Standard, online and best-of-7 modes have odds; sad: a game to 21, a run, a group mode; invalid: null/undefined mode is Standard |
 | `simulation/goingIn.ts isUpset` | [unit/simulation/goingIn.test.ts](unit/simulation/goingIn.test.ts) | yes | yes | yes | won at 23%, lost at 91%; sad: the favourite winning, the underdog losing, exactly at the line; invalid: NaN and Infinity are never upsets |
+| `simulation/goingIn.ts oddsFromPowers` | [unit/simulation/goingIn.test.ts](unit/simulation/goingIn.test.ts) | yes | yes | n/a: takes powers and rosters | no adjustment matches seriesOddsGoingIn; sad: a tax narrows the favourite; equal powers 50% |
 | `simulation/goingIn.ts oddsPercent` | [unit/simulation/goingIn.test.ts](unit/simulation/goingIn.test.ts) | yes | yes | n/a: takes a probability | whole percents; sad: 0.0001 and 0.9999 stay 1 and 99 |
 | `simulation/goingIn.ts seriesOddsGoingIn` | [unit/simulation/goingIn.test.ts](unit/simulation/goingIn.test.ts) | yes | yes | n/a: takes rosters | the stronger five is favoured by the series' own odds, chemistry counts; sad: the weaker five is the underdog, sides sum to 1, equal fives 50% |
 | `simulation/luck.ts cachedSpread` | [unit/simulation/cachedSpread.test.ts](unit/simulation/cachedSpread.test.ts) | yes | yes | yes | cachedSpread.test.ts: best split by the given strength, remembered (second call with a different formula gets the first answer); sad: different kind / size / ratings worked out anew; invalid: no players = minSpread |

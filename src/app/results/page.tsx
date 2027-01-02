@@ -21,8 +21,7 @@ import { draftBoxScores } from "@/domain/simulation/draftBoxScores";
 import SeriesResult from "@/components/results/SeriesResult";
 import WinChanceBar from "@/components/results/WinChanceBar";
 import { seriesOddsGoingIn } from "@/domain/simulation/goingIn";
-import ReportCard from "@/components/results/ReportCard";
-import { draftFacts, reportCard } from "@/domain/recap/reportCard";
+import DraftReportCard from "@/components/results/DraftReportCard";
 import DraftHighlights from "@/components/draft/DraftHighlights";
 import DraftHistory from "@/components/draft/DraftHistory";
 import GameSaveIndicator from "@/components/results/GameSaveIndicator";
@@ -36,7 +35,7 @@ import { useChallengeLink } from "@/hooks/useChallengeLink";
 import { useSubmitChallengeAttempt } from "@/hooks/useSubmitChallengeAttempt";
 import { challengeDraftFrom } from "@/domain/pvp/lineupChallenge";
 import FirstDraftResult from "@/components/results/FirstDraftResult";
-import { ROSTER_POSITIONS, STARTING_BUDGET, type RosterEntry } from "@/domain/types";
+import { ROSTER_POSITIONS, type RosterEntry } from "@/domain/types";
 import { ResultActions } from "@/components/draft/ModeResults";
 import { useGameOrigin } from "@/hooks/gameOrigin";
 
@@ -155,8 +154,6 @@ export default function ResultsPage() {
     draft.cpuRoster.filter(Boolean).reduce((s, e) => s + e!.player.rating, 0) / draft.cpuRoster.filter(Boolean).length;
   // Final = base - penalties + chemistry
   const userFinal = userAvg + userChem;
-  // The draft's report card: its GM label and three lines, from the bids.
-  const card = reportCard(draftFacts(draft, STARTING_BUDGET));
   const cpuFinal = cpuAvg + cpuChem;
   // The CPU plays on your court, as on the draft board.
   const court = wornCourt(myStyle);
@@ -259,26 +256,7 @@ export default function ResultsPage() {
         )}
       </div>
 
-      {card && (
-        <ReportCard
-          card={card}
-          share={
-            <ShareButton
-              label="Share"
-              className="shrink-0"
-              params={{
-                k: "result",
-                w: series.winner === "user" ? 1 : 0,
-                s: `${series.userWins}-${series.cpuWins}`,
-                o: "CPU",
-                c: category,
-                p: lineupIds(draft.userRoster),
-              }}
-              text={`My draft on Courtside GM: ${card.label.name}. ${card.line} Beat my lineup:`}
-            />
-          }
-        />
-      )}
+      <DraftReportCard draft={draft} series={series} opponent="CPU" />
 
       <section aria-labelledby="lineups-h" className="flex flex-col gap-3">
         <h2 id="lineups-h" className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">

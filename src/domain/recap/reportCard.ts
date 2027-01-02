@@ -37,6 +37,8 @@ export function draftFacts(
     category: string;
   },
   budget: number,
+  /** Each side's power as the mode played it, when it isn't power with chemistry (Luxury Tax takes its tax off). */
+  powers?: { user: number; cpu: number },
 ): DraftFacts {
   const chemistry = chemistryBoost(draft.userRoster, draft.category);
   return {
@@ -45,8 +47,8 @@ export function draftFacts(
     budget,
     moneyLeft: draft.userBudget,
     theirMoneyLeft: draft.cpuBudget,
-    power: teamStrength(draft.userRoster) + chemistry,
-    theirPower: teamStrength(draft.cpuRoster) + chemistryBoost(draft.cpuRoster, draft.category),
+    power: powers?.user ?? teamStrength(draft.userRoster) + chemistry,
+    theirPower: powers?.cpu ?? teamStrength(draft.cpuRoster) + chemistryBoost(draft.cpuRoster, draft.category),
     chemistry,
   };
 }
