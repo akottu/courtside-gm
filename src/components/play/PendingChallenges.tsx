@@ -62,7 +62,7 @@ export default function PendingChallenges() {
               <button
                 onClick={() => void answer(c.id, true)}
                 disabled={busy !== null}
-                className="shrink-0 rounded-lg bg-brand-500 px-3 py-1.5 text-xs font-bold text-black transition hover:bg-brand-400 disabled:opacity-50"
+                className="shrink-0 rounded-lg bg-accent-fill px-3 py-1.5 text-xs font-bold text-black transition hover:bg-accent-fill-bright disabled:opacity-50"
               >
                 {busy === c.id ? "…" : "Accept"}
               </button>

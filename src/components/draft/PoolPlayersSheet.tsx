@@ -95,7 +95,7 @@ export default function PoolPlayersSheet({
               {locked && cond?.description ? (
                 <>
                   {" · "}
-                  <span className="text-brand-400">
+                  <span className="text-accent">
                     <Icon name="lock" /> {cond.description}
                   </span>
                   {cost > 0 && (
@@ -143,7 +143,7 @@ export default function PoolPlayersSheet({
                 {took && (
                   <span
                     className={`shrink-0 rounded-full px-2 py-0.5 text-3xs font-bold ${
-                      took.mine ? "bg-brand-500/15 text-brand-400" : "bg-panel-raised text-ink-muted"
+                      took.mine ? "bg-accent-fill/15 text-accent" : "bg-panel-raised text-ink-muted"
                     }`}
                   >
                     {took.by} · ${took.paid}

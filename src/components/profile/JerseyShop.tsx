@@ -65,7 +65,7 @@ export default function JerseyShop({
               <button
                 key={key}
                 title={label}
-                className={`relative flex flex-col items-center gap-1 rounded-xl border p-1.5 transition ${worn === key ? "border-brand-500 bg-brand-500/10" : "border-line bg-panel/60 hover:border-line-bold"} ${have ? "" : "[&>:not(.tile-lock)]:opacity-40"}`}
+                className={`relative flex flex-col items-center gap-1 rounded-xl border p-1.5 transition ${worn === key ? "border-accent-line bg-accent-fill/10" : "border-line bg-panel/60 hover:border-line-bold"} ${have ? "" : "[&>:not(.tile-lock)]:opacity-40"}`}
                 disabled={busy || (!have && !canBuy)}
                 onClick={() =>
                   have ? onWear({ avatar, avatarTier: tier }) : onBuy(item, { avatar, avatarTier: undefined })

@@ -33,7 +33,7 @@ export const KIT_PARTS: KitPart[] = [
       { label: "small, in a dense card", node: <Eyebrow size="sm">This week</Eyebrow> },
       { label: "extra small, in a table or chip", node: <Eyebrow size="xs">Rank</Eyebrow> },
       { label: "as a heading (h2)", node: <Eyebrow as="h2">Today&apos;s puzzles</Eyebrow> },
-      { label: "in the brand colour", node: <Eyebrow className="text-brand-400">Your move</Eyebrow> },
+      { label: "in the brand colour", node: <Eyebrow className="text-accent">Your move</Eyebrow> },
       {
         label: "sharing its line",
         node: (

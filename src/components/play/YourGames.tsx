@@ -176,10 +176,10 @@ export default function YourGames({
 
   return (
     <section className="w-full text-left">
-      <Eyebrow as="h2" size="lg" className="mb-2 text-brand-400">
+      <Eyebrow as="h2" size="lg" className="mb-2 text-accent">
         {title}
         {due > 0 && (
-          <span className="ml-2 rounded-full bg-brand-500 px-2 py-0.5 text-3xs font-extrabold text-black">
+          <span className="ml-2 rounded-full bg-accent-fill px-2 py-0.5 text-3xs font-extrabold text-black">
             {due} your move
           </span>
         )}
@@ -191,7 +191,7 @@ export default function YourGames({
             setShowAll(false);
           }}
           className={`rounded-lg px-3 py-1 text-xs font-bold transition ${
-            tab === "active" ? "bg-brand-500/20 text-brand-300" : "text-ink-faint hover:text-ink-body"
+            tab === "active" ? "bg-accent-fill/20 text-accent-soft" : "text-ink-faint hover:text-ink-body"
           }`}
         >
           Active{active.length > 0 ? ` (${active.length})` : ""}
@@ -202,7 +202,7 @@ export default function YourGames({
             setShowAll(false);
           }}
           className={`rounded-lg px-3 py-1 text-xs font-bold transition ${
-            tab === "completed" ? "bg-brand-500/20 text-brand-300" : "text-ink-faint hover:text-ink-body"
+            tab === "completed" ? "bg-accent-fill/20 text-accent-soft" : "text-ink-faint hover:text-ink-body"
           }`}
         >
           Completed{completed.length > 0 ? ` (${completed.length})` : ""}
@@ -218,13 +218,13 @@ export default function YourGames({
             <li key={i.key}>
               <Link
                 href={i.href}
-                className={`flex items-center justify-between gap-3 rounded-xl border px-4 py-2.5 transition hover:border-brand-500 ${
-                  i.urgent ? "border-brand-500/50 bg-brand-500/5" : "border-line bg-panel/40"
+                className={`flex items-center justify-between gap-3 rounded-xl border px-4 py-2.5 transition hover:border-accent-line ${
+                  i.urgent ? "border-accent-line/50 bg-accent-fill/5" : "border-line bg-panel/40"
                 } ${i.active ? "" : "opacity-70"}`}
               >
                 <span className="min-w-0">
                   <span
-                    className={`block truncate text-sm font-semibold ${i.urgent ? "text-brand-300" : "text-ink-soft"}`}
+                    className={`block truncate text-sm font-semibold ${i.urgent ? "text-accent-soft" : "text-ink-soft"}`}
                   >
                     {i.live && i.active && (
                       <span className="mr-1.5 inline-block h-2 w-2 rounded-full bg-red-500 align-middle" />
@@ -242,7 +242,7 @@ export default function YourGames({
       {shown.length > SHOWN && (
         <button
           onClick={() => setShowAll((v) => !v)}
-          className="mt-1.5 w-full text-center text-xs font-semibold text-ink-faint hover:text-brand-400 transition"
+          className="mt-1.5 w-full text-center text-xs font-semibold text-ink-faint hover:text-accent transition"
         >
           {showAll ? "Show less" : `Show all ${shown.length}`}
         </button>

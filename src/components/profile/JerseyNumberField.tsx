@@ -37,7 +37,7 @@ export default function JerseyNumberField({
           if (e.key === "Enter") save();
         }}
         aria-invalid={!valid}
-        className="w-14 rounded-lg border border-line-strong bg-panel-deep px-2 py-1 text-center text-[16px] font-bold text-ink focus:border-brand-500 focus:outline-none aria-[invalid=true]:border-red-500"
+        className="w-14 rounded-lg border border-line-strong bg-panel-deep px-2 py-1 text-center text-[16px] font-bold text-ink focus:border-accent-line focus:outline-none aria-[invalid=true]:border-red-500"
       />
       <span className="text-ink-dim">On your Colors, Teams and Premium jerseys. Free to change.</span>
     </label>

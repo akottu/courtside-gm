@@ -17,7 +17,7 @@ export default function UsernamePage({ params }: { params: { username: string } 
       <CenteredMessage
         title="User not found"
         action={
-          <Link href="/" className="text-sm font-semibold text-brand-400 hover:text-brand-300">
+          <Link href="/" className="text-sm font-semibold text-accent hover:text-accent-soft">
             Back to Courtside GM
           </Link>
         }

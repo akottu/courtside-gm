@@ -106,11 +106,11 @@ export default function TheCutPage() {
 
       <p className="text-sm text-ink-muted">
         Rather play people?{" "}
-        <Link href={`${FRIEND_HREF}&mode=group-gauntlet`} className="font-semibold text-brand-400">
+        <Link href={`${FRIEND_HREF}&mode=group-gauntlet`} className="font-semibold text-accent">
           Make a game for friends
         </Link>{" "}
         (any empty seats can be CPUs), or join one on{" "}
-        <Link href={ONLINE_HREF} className="font-semibold text-brand-400">
+        <Link href={ONLINE_HREF} className="font-semibold text-accent">
           Online
         </Link>
         .

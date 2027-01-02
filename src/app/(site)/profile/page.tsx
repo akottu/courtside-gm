@@ -96,7 +96,7 @@ export default function ProfilePage() {
       <CenteredMessage
         title="Profiles are unavailable"
         action={
-          <Link href="/" className="font-semibold text-brand-400 hover:text-brand-300">
+          <Link href="/" className="font-semibold text-accent hover:text-accent-soft">
             Back to the game
           </Link>
         }
@@ -121,7 +121,7 @@ export default function ProfilePage() {
           </p>
           <button
             onClick={() => void signInWithGoogle()}
-            className="rounded-xl bg-brand-500 px-5 py-2.5 font-bold text-black transition hover:bg-brand-400 active:scale-[0.98]"
+            className="rounded-xl bg-accent-fill px-5 py-2.5 font-bold text-black transition hover:bg-accent-fill-bright active:scale-[0.98]"
           >
             Sign in with Google
           </button>
@@ -141,7 +141,7 @@ export default function ProfilePage() {
               </Title>
               {gmTitle && (
                 <div>
-                  <p className="font-nickname text-lg text-brand-200">&ldquo;{gmTitle}&rdquo;</p>
+                  <p className="font-nickname text-lg text-accent-pale">&ldquo;{gmTitle}&rdquo;</p>
                   {gmTitleReason &&
                     gmTitleReason.length < 80 &&
                     !/keeping to|distinctive|1-3 words|actually,/i.test(gmTitleReason) && (
@@ -166,7 +166,7 @@ export default function ProfilePage() {
               {profile?.username && (
                 <Link
                   href={`/u/${profile.username}`}
-                  className="text-xs font-semibold text-brand-400 hover:text-brand-300"
+                  className="text-xs font-semibold text-accent hover:text-accent-soft"
                   title={`${SITE_HOST}/u/${profile.username}`}
                 >
                   View my profile <Icon name="arrow_forward" />
@@ -184,7 +184,7 @@ export default function ProfilePage() {
                 onClick={() => setProfileTab(t)}
                 className={`min-h-10 shrink-0 rounded-full border px-4 text-sm font-semibold transition ${
                   profileTab === t
-                    ? "border-brand-500 bg-brand-selected text-brand-400"
+                    ? "border-accent-line bg-brand-selected text-accent"
                     : "border-line text-ink-body hover:border-line-bold"
                 }`}
               >
@@ -231,7 +231,7 @@ export default function ProfilePage() {
                   </p>
                   <Link
                     href="/"
-                    className="font-button rounded-xl bg-brand-500 px-5 py-2.5 font-bold text-black transition hover:bg-brand-400"
+                    className="font-button rounded-xl bg-accent-fill px-5 py-2.5 font-bold text-black transition hover:bg-accent-fill-bright"
                   >
                     Draft a squad
                   </Link>
@@ -257,7 +257,7 @@ export default function ProfilePage() {
                       role="tab"
                       aria-selected={statsTab === "cpu"}
                       onClick={() => setStatsTab("cpu")}
-                      className={`min-h-9 rounded-lg px-4 text-sm font-semibold transition ${statsTab === "cpu" ? "bg-brand-500 text-neutral-950" : "text-ink-muted hover:text-ink"}`}
+                      className={`min-h-9 rounded-lg px-4 text-sm font-semibold transition ${statsTab === "cpu" ? "bg-accent-fill text-neutral-950" : "text-ink-muted hover:text-ink"}`}
                     >
                       vs CPU
                     </button>
@@ -265,7 +265,7 @@ export default function ProfilePage() {
                       role="tab"
                       aria-selected={statsTab === "pvp"}
                       onClick={() => setStatsTab("pvp")}
-                      className={`min-h-9 rounded-lg px-4 text-sm font-semibold transition ${statsTab === "pvp" ? "bg-brand-500 text-neutral-950" : "text-ink-muted hover:text-ink"}`}
+                      className={`min-h-9 rounded-lg px-4 text-sm font-semibold transition ${statsTab === "pvp" ? "bg-accent-fill text-neutral-950" : "text-ink-muted hover:text-ink"}`}
                     >
                       vs GMs
                     </button>
@@ -280,7 +280,7 @@ export default function ProfilePage() {
                           aria-pressed={cpuLevel === t}
                           className={`min-h-8 rounded-full border px-3 text-xs font-semibold transition ${
                             cpuLevel === t
-                              ? "border-brand-500 bg-brand-500/15 text-brand-300"
+                              ? "border-accent-line bg-accent-fill/15 text-accent-soft"
                               : "border-line text-ink-muted hover:border-line-bold hover:text-ink"
                           }`}
                         >
@@ -330,7 +330,7 @@ export default function ProfilePage() {
                     {stats.byCategory.length > LIST_CAP && (
                       <button
                         onClick={() => setShowAllCategories((v) => !v)}
-                        className="mt-2 text-xs font-semibold text-ink-faint hover:text-brand-400 transition"
+                        className="mt-2 text-xs font-semibold text-ink-faint hover:text-accent transition"
                       >
                         {showAllCategories ? "Show less" : `Show all ${stats.byCategory.length}`}
                       </button>
@@ -358,7 +358,7 @@ export default function ProfilePage() {
                       {headToHead.length > LIST_CAP && (
                         <button
                           onClick={() => setShowAllH2H((v) => !v)}
-                          className="mt-2 text-xs font-semibold text-ink-faint hover:text-brand-400 transition"
+                          className="mt-2 text-xs font-semibold text-ink-faint hover:text-accent transition"
                         >
                           {showAllH2H ? "Show less" : `Show all ${headToHead.length}`}
                         </button>
@@ -393,7 +393,7 @@ export default function ProfilePage() {
                 {(games ?? []).length > 20 && (
                   <button
                     onClick={() => setShowAllGames((v) => !v)}
-                    className="mt-2 text-xs font-semibold text-ink-faint hover:text-brand-400 transition"
+                    className="mt-2 text-xs font-semibold text-ink-faint hover:text-accent transition"
                   >
                     {showAllGames ? "Show less" : `Show all ${(games ?? []).length}`}
                   </button>
@@ -408,7 +408,7 @@ export default function ProfilePage() {
           <ThemeSetting />
           <DeleteAccount />
 
-          <Link href="/" className="mx-auto text-sm font-semibold text-ink-faint transition hover:text-brand-400">
+          <Link href="/" className="mx-auto text-sm font-semibold text-ink-faint transition hover:text-accent">
             <Icon name="arrow_back" /> Back to the game
           </Link>
         </>

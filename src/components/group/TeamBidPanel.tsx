@@ -32,9 +32,9 @@ export default function TeamBidPanel({
   return (
     <section
       aria-label="Your team's bid"
-      className="w-full rounded-xl border border-brand-500/30 bg-brand-500/5 px-3 py-2.5 text-left"
+      className="w-full rounded-xl border border-accent-line/30 bg-accent-fill/5 px-3 py-2.5 text-left"
     >
-      <Eyebrow size="xs" className="text-brand-300">
+      <Eyebrow size="xs" className="text-accent-soft">
         Team {team + 1}&rsquo;s bid
       </Eyebrow>
       <ul className="mt-1 flex flex-col gap-0.5 text-xs">

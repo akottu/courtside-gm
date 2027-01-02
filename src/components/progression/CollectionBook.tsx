@@ -89,7 +89,7 @@ export default function CollectionBook() {
             Collection
           </Eyebrow>
           <p className="mt-1 text-sm font-bold text-ink">
-            <span className="text-brand-400">{stats.totalCollected}</span>
+            <span className="text-accent">{stats.totalCollected}</span>
             <span className="text-ink-faint">/{stats.totalAvailable} players drafted</span>
             <span className="ml-2 text-xs text-ink-dim">{pct}%</span>
           </p>
@@ -101,7 +101,7 @@ export default function CollectionBook() {
 
       {/* Progress bar */}
       <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-panel-raised">
-        <div className="h-full rounded-full bg-brand-500 transition-all" style={{ width: `${pct}%` }} />
+        <div className="h-full rounded-full bg-accent-fill transition-all" style={{ width: `${pct}%` }} />
       </div>
 
       {expanded && (
@@ -118,7 +118,7 @@ export default function CollectionBook() {
                 <div className="flex-1">
                   <div className="h-1 w-full overflow-hidden rounded-full bg-panel-raised">
                     <div
-                      className="h-full rounded-full bg-brand-500/60 transition-all"
+                      className="h-full rounded-full bg-accent-fill/60 transition-all"
                       style={{ width: `${poolPct}%` }}
                     />
                   </div>

@@ -572,7 +572,7 @@ function Hub({
                                   ? "bg-[#1c1530] text-lime-100"
                                   : "bg-panel-raised text-ink-body"
                               : live
-                                ? "bg-[#2a2208] text-brand-400"
+                                ? "bg-[#2a2208] text-accent"
                                 : "bg-[#141414]"
                           } ${visible ? "ring-1 ring-transparent hover:ring-neutral-500" : ""} ${open ? "!ring-neutral-200" : ""}`,
                           content: l ? (

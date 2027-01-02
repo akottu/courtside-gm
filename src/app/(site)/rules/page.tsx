@@ -100,7 +100,7 @@ export default function RulesPage() {
             <strong className="text-ink">${STARTING_BUDGET}</strong>. {DRAFT_POOL_SIZE} players are dealt from a pool,
             and they come up one at a time. Bid in secret; the higher bid gets him. Fill {ROSTER_SIZE} spots, PG to C,
             then your teams play a simulated best-of-{SERIES_GAMES}.{" "}
-            <Link href="/draft" className="font-semibold text-brand-400">
+            <Link href="/draft" className="font-semibold text-accent">
               Start a draft
             </Link>
             , no sign-up needed.

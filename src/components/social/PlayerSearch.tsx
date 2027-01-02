@@ -20,7 +20,7 @@ export default function PlayerSearch({
   action,
   order,
   badge,
-  inputClassName = "w-full rounded-xl border border-line bg-panel/60 px-3 py-2 text-[16px] text-ink placeholder-ink-faint outline-none focus:border-brand-500/50",
+  inputClassName = "w-full rounded-xl border border-line bg-panel/60 px-3 py-2 text-[16px] text-ink placeholder-ink-faint outline-none focus:border-accent-line/50",
 }: {
   label: string;
   placeholder: string;

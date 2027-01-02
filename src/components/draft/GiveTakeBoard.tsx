@@ -73,7 +73,7 @@ function Status({ outcome, current, opponent }: { outcome: PairOutcome | null; c
   const mine = outcome.winner === "user";
   const how = outcome.how === "money" ? " · more $ left" : outcome.how === "flip" ? " · coin flip" : "";
   return (
-    <span className={`block text-3xs font-semibold ${mine ? "text-brand-400" : "text-red-400"}`}>
+    <span className={`block text-3xs font-semibold ${mine ? "text-accent" : "text-red-400"}`}>
       {mine ? "You" : opponent} ${outcome.price}
       {how}
     </span>

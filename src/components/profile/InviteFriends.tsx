@@ -14,7 +14,7 @@ export default function InviteFriends() {
   const link = inviteUrl(window.location.origin, profile?.username ?? user.id);
 
   return (
-    <div className="rounded-xl border border-brand-500/30 bg-brand-500/5 px-4 py-3">
+    <div className="rounded-xl border border-accent-line/30 bg-accent-fill/5 px-4 py-3">
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">
           <p className="text-sm font-semibold text-ink">Invite friends</p>
@@ -27,7 +27,7 @@ export default function InviteFriends() {
           onClick={() => {
             void copy(link).then((ok) => ok && trackShare("invite"));
           }}
-          className="shrink-0 rounded-lg border border-brand-500/50 bg-brand-500/10 px-3 py-2 text-xs font-bold text-brand-300 transition hover:bg-brand-500/20"
+          className="shrink-0 rounded-lg border border-accent-line/50 bg-accent-fill/10 px-3 py-2 text-xs font-bold text-accent-soft transition hover:bg-accent-fill/20"
         >
           {copied ? "Copied!" : "Copy link"}
         </button>

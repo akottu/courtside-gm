@@ -14,7 +14,7 @@ export default function ThemePreview() {
   const { preview, setPreview, theme } = useTheme();
   return (
     <section aria-labelledby="kit-theme" className={`${card} flex flex-col gap-3 p-5`}>
-      <Eyebrow as="h2" id="kit-theme" className="text-brand-400">
+      <Eyebrow as="h2" id="kit-theme" className="text-accent">
         Light and dark
       </Eyebrow>
       <label className="flex min-h-11 items-center gap-3 text-ink-body">

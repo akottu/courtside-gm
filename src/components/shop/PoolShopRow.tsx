@@ -37,7 +37,7 @@ export default function PoolShopRow({
           type="button"
           onClick={() => setPeek(true)}
           aria-label={`Players in ${pool.name}`}
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-ink-faint transition hover:bg-panel-raised hover:text-brand-400"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-ink-faint transition hover:bg-panel-raised hover:text-accent"
         >
           <Icon name="info" />
         </button>
@@ -48,7 +48,7 @@ export default function PoolShopRow({
             type="button"
             onClick={buy}
             disabled={busy || short}
-            className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-brand-500/60 bg-brand-500/10 px-3.5 text-xs font-semibold text-brand-300 hover:bg-brand-500/20 disabled:opacity-50"
+            className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-accent-line/60 bg-accent-fill/10 px-3.5 text-xs font-semibold text-accent-soft hover:bg-accent-fill/20 disabled:opacity-50"
           >
             {busy ? "Unlocking…" : pool.cost === 0 ? "Unlock free" : "Unlock for"}{" "}
             {pool.cost > 0 && <Coins amount={pool.cost} />}
@@ -80,7 +80,7 @@ export default function PoolShopRow({
               aria-label={`Wins toward ${pool.name}: ${pool.progress.have} of ${pool.progress.need}`}
             >
               <div
-                className="h-full rounded-full bg-brand-500"
+                className="h-full rounded-full bg-accent-fill"
                 style={{ width: `${(pool.progress.have / pool.progress.need) * 100}%` }}
               />
             </div>

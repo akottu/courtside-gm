@@ -69,12 +69,12 @@ export default function WeeklyFeatures({ className = "" }: { className?: string 
                 <span className="flex min-w-0 items-center gap-3">
                   <Avatar name={gm.name} url={gm.avatarUrl} size={32} />
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate font-username text-[15px] text-ink group-hover:text-brand-300">
+                    <span className="block truncate font-username text-[15px] text-ink group-hover:text-accent-soft">
                       {gm.name}
                     </span>
                     <span className="block truncate text-2xs text-ink-faint">{p.detail}</span>
                   </span>
-                  <span className="shrink-0 font-money text-lg font-bold text-brand-400">{p.stat}</span>
+                  <span className="shrink-0 font-money text-lg font-bold text-accent">{p.stat}</span>
                   <Icon name="arrow_forward" className="shrink-0 text-ink-faint group-hover:text-ink" />
                 </span>
               </Link>
@@ -99,7 +99,7 @@ export default function WeeklyFeatures({ className = "" }: { className?: string 
                 <span className="flex min-w-0 items-center gap-3">
                   <Avatar name={gm.name} url={gm.avatarUrl} size={32} />
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate font-username text-[15px] text-ink group-hover:text-brand-300">
+                    <span className="block truncate font-username text-[15px] text-ink group-hover:text-accent-soft">
                       {gm.name}
                     </span>
                     <span className="block truncate text-2xs text-ink-faint">
@@ -114,7 +114,7 @@ export default function WeeklyFeatures({ className = "" }: { className?: string 
                       </span>
                     </span>
                   </span>
-                  <span className="shrink-0 font-money text-lg font-bold text-brand-400">{p.stat}</span>
+                  <span className="shrink-0 font-money text-lg font-bold text-accent">{p.stat}</span>
                   <Icon name="arrow_forward" className="shrink-0 text-ink-faint group-hover:text-ink" />
                 </span>
                 <ol className="grid grid-cols-5 gap-1.5 md:hidden">
@@ -150,12 +150,12 @@ export default function WeeklyFeatures({ className = "" }: { className?: string 
               <span className="flex min-w-0 items-center gap-3">
                 <span className="min-w-0 flex-1">
                   {/* The two names in the username font, as the GM and team cards show theirs. */}
-                  <span className="block truncate font-username text-[15px] text-ink group-hover:text-brand-300">
+                  <span className="block truncate font-username text-[15px] text-ink group-hover:text-accent-soft">
                     {p.winner.name} <span className="font-sans text-sm text-ink-faint">beat</span> {p.loser.name}
                   </span>
                   <span className="block truncate text-2xs text-ink-faint">{p.detail}</span>
                 </span>
-                <span className="shrink-0 font-money text-lg font-bold text-brand-400">{p.seriesResult}</span>
+                <span className="shrink-0 font-money text-lg font-bold text-accent">{p.seriesResult}</span>
                 <Icon name="arrow_forward" className="shrink-0 text-ink-faint group-hover:text-ink" />
               </span>
             </Link>

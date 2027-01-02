@@ -37,7 +37,7 @@ function BidBadge({ amount, passed, dropped }: { amount?: number; passed?: boole
   if (amount === 0)
     return <span className="rounded-full bg-panel-strong/60 px-1.5 py-0.5 text-xs text-ink-body">$0</span>;
   return (
-    <span className="font-money rounded-full bg-brand-900/40 px-1.5 py-0.5 text-xs font-semibold text-brand-300">
+    <span className="font-money rounded-full bg-brand-900/40 px-1.5 py-0.5 text-xs font-semibold text-accent-soft">
       ${amount}
     </span>
   );
@@ -125,10 +125,10 @@ export default function DraftHistory({
     <div className="rounded-2xl border border-line bg-panel/60">
       <button
         onClick={() => setOpen((o) => !o)}
-        className="flex w-full items-center justify-between rounded-2xl px-5 py-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50"
+        className="flex w-full items-center justify-between rounded-2xl px-5 py-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-line/50"
         aria-expanded={open}
       >
-        <Eyebrow as="span" size="lg" className="text-brand-400">
+        <Eyebrow as="span" size="lg" className="text-accent">
           Draft History
         </Eyebrow>
         <span className="text-ink-faint">

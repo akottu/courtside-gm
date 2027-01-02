@@ -35,7 +35,7 @@ export default function LockerTierRow({
   const action = "shrink-0 rounded-md px-2.5 py-1 text-2xs font-bold disabled:cursor-default";
   return (
     <li
-      className={`flex items-center gap-2 rounded-lg border px-2 py-1.5 ${previewing ? "border-brand-500/70 bg-brand-500/10" : "border-transparent"}`}
+      className={`flex items-center gap-2 rounded-lg border px-2 py-1.5 ${previewing ? "border-accent-line/70 bg-accent-fill/10" : "border-transparent"}`}
     >
       <button
         type="button"
@@ -45,7 +45,7 @@ export default function LockerTierRow({
         aria-label={`Try on tier ${TIER_NAMES[tier]}`}
       >
         <span
-          className={`flex h-7 w-8 shrink-0 items-center justify-center rounded-md text-2xs font-black ${state === "wearing" ? "bg-brand-500 text-neutral-950" : state === "owned" ? "bg-panel-raised text-ink-bright" : "bg-panel text-ink-faint"}`}
+          className={`flex h-7 w-8 shrink-0 items-center justify-center rounded-md text-2xs font-black ${state === "wearing" ? "bg-accent-fill text-neutral-950" : state === "owned" ? "bg-panel-raised text-ink-bright" : "bg-panel text-ink-faint"}`}
         >
           {TIER_NAMES[tier]}
         </span>
@@ -53,12 +53,12 @@ export default function LockerTierRow({
           <span className={`block truncate text-xs ${state === "later" ? "text-ink-faint" : "text-ink-soft"}`}>
             {blurb}
           </span>
-          {previewing && <span className="block text-3xs font-semibold text-brand-300">Trying it on</span>}
+          {previewing && <span className="block text-3xs font-semibold text-accent-soft">Trying it on</span>}
         </span>
-        <Icon name="visibility" className={`text-sm ${previewing ? "text-brand-300" : "text-ink-dim"}`} />
+        <Icon name="visibility" className={`text-sm ${previewing ? "text-accent-soft" : "text-ink-dim"}`} />
       </button>
       {state === "wearing" && (
-        <span className={`${action} flex items-center gap-1 bg-brand-500/15 text-brand-300`}>
+        <span className={`${action} flex items-center gap-1 bg-accent-fill/15 text-accent-soft`}>
           <Icon name="check" /> Wearing
         </span>
       )}

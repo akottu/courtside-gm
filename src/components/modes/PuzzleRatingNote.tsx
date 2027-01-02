@@ -32,7 +32,7 @@ export default function PuzzleRatingNote({ attempt, signedIn, onSignIn }: Props)
         Only your first try at a puzzle is rated (your rating is {o.rating}). This one is rated {o.puzzleRating}.
       </p>
     );
-  const tone = o.result === 1 ? "text-emerald-400" : o.result === 0.5 ? "text-brand-300" : "text-red-400";
+  const tone = o.result === 1 ? "text-emerald-400" : o.result === 0.5 ? "text-accent-soft" : "text-red-400";
   return (
     <p className="text-sm text-ink-body">
       <span className={`font-extrabold ${tone}`}>{RESULT[o.result]}</span> against a puzzle rated {o.puzzleRating}. Your

@@ -31,10 +31,10 @@ function NotifRow({ n, onRead }: { n: Notification; onRead: () => void }) {
   const inner = (
     <div
       className={`flex items-start gap-2.5 px-3 py-2.5 transition ${
-        n.read ? "opacity-60" : "bg-brand-500/5"
+        n.read ? "opacity-60" : "bg-accent-fill/5"
       } hover:bg-panel-raised/60`}
     >
-      <EmojiIcon emoji={icon} className="mt-0.5 text-base leading-none text-brand-400" />
+      <EmojiIcon emoji={icon} className="mt-0.5 text-base leading-none text-accent" />
       <div className="min-w-0 flex-1">
         <p className={`text-xs leading-snug ${n.read ? "text-ink-muted" : "text-ink font-semibold"}`}>
           {withoutEmoji(n.title)}
@@ -42,7 +42,7 @@ function NotifRow({ n, onRead }: { n: Notification; onRead: () => void }) {
         {n.body && <p className="mt-0.5 text-3xs leading-snug text-ink-faint">{withoutEmoji(n.body)}</p>}
         <p className="mt-0.5 text-3xs text-ink-dim">{timeAgo(n.created_at)}</p>
       </div>
-      {!n.read && <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-brand-400" />}
+      {!n.read && <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-accent-fill-bright" />}
     </div>
   );
 
@@ -118,7 +118,7 @@ export default function NotificationBell() {
             {unread > 0 && (
               <button
                 onClick={() => void markRead()}
-                className="text-3xs font-semibold text-brand-400 hover:text-brand-300 transition"
+                className="text-3xs font-semibold text-accent hover:text-accent-soft transition"
               >
                 Mark all read
               </button>

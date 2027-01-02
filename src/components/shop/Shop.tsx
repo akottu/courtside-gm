@@ -45,7 +45,7 @@ export default function Shop() {
               {profile?.username && (
                 <Link
                   href={`/u/${profile.username}`}
-                  className="text-xs font-semibold text-brand-400 hover:text-brand-300"
+                  className="text-xs font-semibold text-accent hover:text-accent-soft"
                 >
                   View my profile <Icon name="arrow_forward" />
                 </Link>
@@ -59,7 +59,7 @@ export default function Shop() {
           <p className="text-sm text-ink-body">Sign in to earn coins and spend them here.</p>
           <button
             onClick={() => void signInWithGoogle()}
-            className="rounded-xl bg-brand-500 px-5 py-2.5 font-bold text-black transition hover:bg-brand-400"
+            className="rounded-xl bg-accent-fill px-5 py-2.5 font-bold text-black transition hover:bg-accent-fill-bright"
           >
             Sign in with Google
           </button>
@@ -75,7 +75,7 @@ export default function Shop() {
                 onClick={() => router.replace(shopHref(t), { scroll: false })}
                 className={`min-h-10 shrink-0 rounded-full border px-4 text-sm font-semibold transition ${
                   tab === t
-                    ? "border-brand-500 bg-brand-selected text-brand-400"
+                    ? "border-accent-line bg-brand-selected text-accent"
                     : "border-line text-ink-body hover:border-line-bold"
                 }`}
               >

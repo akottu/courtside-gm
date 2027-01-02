@@ -41,7 +41,7 @@ export default function HeaderShop({
             return (
               <button
                 key={id}
-                className={`fx-preview relative rounded-2xl border-2 text-left ${worn ? "border-brand-500" : "border-transparent hover:border-line-bold"} ${have ? "" : "[&>:not(.tile-lock)]:opacity-40"}`}
+                className={`fx-preview relative rounded-2xl border-2 text-left ${worn ? "border-accent-line" : "border-transparent hover:border-line-bold"} ${have ? "" : "[&>:not(.tile-lock)]:opacity-40"}`}
                 disabled={busy || (!have && !canBuy)}
                 onClick={() =>
                   have

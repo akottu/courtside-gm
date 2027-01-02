@@ -90,7 +90,7 @@ export default function SeatCardZoom({
               <span className="font-badge text-sm font-bold text-ink">{label}</span>
               {weight && (
                 <span
-                  className={`font-bignum text-lg font-bold leading-tight ${note?.tone === "star" || note?.tone === "costar" ? "text-brand-400" : "text-ink-body"}`}
+                  className={`font-bignum text-lg font-bold leading-tight ${note?.tone === "star" || note?.tone === "costar" ? "text-accent" : "text-ink-body"}`}
                 >
                   {weight}
                 </span>
@@ -107,7 +107,7 @@ export default function SeatCardZoom({
             )}
           </div>
           {!noPrice && (
-            <span className="absolute right-2.5 top-2.5 rounded-lg bg-black/70 px-2 py-1 font-money text-base text-brand-400">
+            <span className="absolute right-2.5 top-2.5 rounded-lg bg-black/70 px-2 py-1 font-money text-base text-accent">
               ${entry.paid}
             </span>
           )}

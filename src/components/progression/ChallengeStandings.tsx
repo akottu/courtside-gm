@@ -63,7 +63,7 @@ export default function ChallengeStandings({ rows, meId, limit = 10, emptyNote, 
               className="flex w-14 shrink-0 flex-col items-end leading-tight"
               title="Your power vs the CPU team you faced"
             >
-              <span className="font-power text-sm font-bold text-brand-400">{Number(row.team_rating).toFixed(1)}</span>
+              <span className="font-power text-sm font-bold text-accent">{Number(row.team_rating).toFixed(1)}</span>
               {rank <= CHALLENGE_REWARDS.length ? (
                 <Coins amount={CHALLENGE_REWARDS[rank - 1]} className="text-3xs" />
               ) : row.cpu_rating != null ? (

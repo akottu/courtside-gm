@@ -61,7 +61,7 @@ export default function ModeWeekStandings({
               {resultFromSide(row.series_result, row.user_won)}
             </span>
             <span className="flex w-14 shrink-0 flex-col items-end leading-tight" title="Final power">
-              <span className="font-power text-sm font-bold text-brand-400">{row.team_rating.toFixed(1)}</span>
+              <span className="font-power text-sm font-bold text-accent">{row.team_rating.toFixed(1)}</span>
               {prizes[i] !== undefined && <Coins amount={prizes[i]} className="text-3xs" />}
             </span>
           </StandingsRow>

@@ -85,8 +85,8 @@ export default function SealedListForm({
       <div className="rounded-xl border border-line bg-panel/60 px-4 py-3 text-xs leading-relaxed text-ink-muted">
         {locked ? (
           <>
-            <span className="font-semibold text-brand-300">Your list is locked in.</span> The draft plays out the moment{" "}
-            {opponent} {opponent.startsWith("everyone") ? "has submitted" : "submits theirs"}.
+            <span className="font-semibold text-accent-soft">Your list is locked in.</span> The draft plays out the
+            moment {opponent} {opponent.startsWith("everyone") ? "has submitted" : "submits theirs"}.
           </>
         ) : (
           <>
@@ -130,7 +130,7 @@ export default function SealedListForm({
               </span>
               <TierRating rating={p.rating} className="shrink-0 text-xs font-bold" />
               {locked ? (
-                <span className="w-16 shrink-0 text-right font-money text-sm font-bold text-brand-400">
+                <span className="w-16 shrink-0 text-right font-money text-sm font-bold text-accent">
                   {line.passed ? "Pass" : `$${line.amount}`}
                 </span>
               ) : (
@@ -154,7 +154,7 @@ export default function SealedListForm({
                       const n = Number(e.target.value.replace(/[^0-9]/g, "") || "0");
                       set(p.id, { amount: Math.min(budget, n) });
                     }}
-                    className="h-8 w-11 rounded-lg border border-line bg-panel-deep text-center font-money text-[16px] font-bold text-ink focus:border-brand-500 focus:outline-none disabled:text-ink-off"
+                    className="h-8 w-11 rounded-lg border border-line bg-panel-deep text-center font-money text-[16px] font-bold text-ink focus:border-accent-line focus:outline-none disabled:text-ink-off"
                   />
                   <button
                     type="button"
@@ -185,7 +185,7 @@ export default function SealedListForm({
 
       <div className="sticky bottom-0 -mx-1 flex flex-col gap-2 rounded-xl border border-line bg-background/95 px-4 py-3 backdrop-blur">
         <p className="text-center text-xs text-ink-muted">
-          Listed <span className={`font-money font-bold ${over ? "text-brand-400" : "text-ink"}`}>${total}</span> across{" "}
+          Listed <span className={`font-money font-bold ${over ? "text-accent" : "text-ink"}`}>${total}</span> across{" "}
           {bidCount} {bidCount === 1 ? "player" : "players"}
           {over && ` · more than $${budget}, so later bids may be dropped`}
         </p>
@@ -210,7 +210,7 @@ export default function SealedListForm({
                     })),
                   );
                 }}
-                className="flex-[2] rounded-xl bg-brand-500 py-2.5 text-sm font-bold text-black transition hover:bg-brand-400 disabled:opacity-50"
+                className="flex-[2] rounded-xl bg-accent-fill py-2.5 text-sm font-bold text-black transition hover:bg-accent-fill-bright disabled:opacity-50"
               >
                 {busy ? "Locking in…" : "Yes, lock it in"}
               </button>
@@ -218,7 +218,7 @@ export default function SealedListForm({
           ) : (
             <button
               onClick={() => setConfirming(true)}
-              className="rounded-xl bg-brand-500 py-2.5 text-sm font-bold text-black transition hover:bg-brand-400"
+              className="rounded-xl bg-accent-fill py-2.5 text-sm font-bold text-black transition hover:bg-accent-fill-bright"
             >
               Lock in my list
             </button>

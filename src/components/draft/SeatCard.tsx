@@ -72,7 +72,7 @@ export default function SeatCard({
     return placeable ? (
       <button
         onClick={() => onPlace?.(index)}
-        className={`${open} ${size} animate-pulse border-brand-400 bg-brand-500/20 text-brand-200 transition hover:bg-brand-500/30`}
+        className={`${open} ${size} animate-pulse border-accent-line-bright bg-accent-fill/20 text-accent-pale transition hover:bg-accent-fill/30`}
       >
         <span className="font-badge text-sm md:text-base lg:text-lg">{label}</span>
         {slotNote && <span className="font-num text-4xs md:text-3xs lg:text-2xs">{slotNote}</span>}
@@ -100,7 +100,8 @@ export default function SeatCard({
   const multiplier = weight ? Number(note.text.match(/×\s*([\d.]+)/)?.[1]) : NaN;
   const weightShown = Number.isFinite(multiplier) && multiplier !== 1 ? weightLabel(multiplier) : null;
   const role = note?.text.includes("⭐") ? "star" : note?.text.includes("🌟") ? "costar" : null;
-  const ring = role === "star" ? "ring-2 ring-brand-400" : role === "costar" ? "ring-1 ring-brand-400/60" : "";
+  const ring =
+    role === "star" ? "ring-2 ring-accent-line-bright" : role === "costar" ? "ring-1 ring-accent-line-bright/60" : "";
   // A plate end: the whole end in the card's dark, its mark centered.
   const end = "flex items-center justify-center bg-panel font-rating text-[10px] leading-none md:text-xs lg:text-base";
   return (
@@ -108,7 +109,7 @@ export default function SeatCard({
       className={`relative flex flex-col items-center rounded-xl border border-white/15 bg-panel-deep/80 pt-1.5 backdrop-blur-sm ${showRating ? "" : "pb-2.5 lg:pb-3"} ${ring} ${size}`}
     >
       <span className={`${corner} -left-1.5 font-badge text-ink`}>{label}</span>
-      {!noPrice && <span className={`${corner} -right-1.5 font-money text-brand-400`}>${entry.paid}</span>}
+      {!noPrice && <span className={`${corner} -right-1.5 font-money text-accent`}>${entry.paid}</span>}
       <button
         onClick={() => setZoomed(true)}
         aria-label={`${p.name}: see his full card`}
@@ -158,7 +159,7 @@ export default function SeatCard({
               weightShown && (
                 <span
                   aria-label={`Counts ${weightShown} in the power`}
-                  className={`${role ? "text-brand-400" : "text-ink-soft"} ${
+                  className={`${role ? "text-accent" : "text-ink-soft"} ${
                     weightShown.length > 3 ? "text-[8px] md:text-[10px] lg:text-sm" : ""
                   }`}
                 >

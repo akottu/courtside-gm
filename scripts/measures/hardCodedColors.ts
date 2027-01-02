@@ -51,7 +51,7 @@ const UTILITIES =
 /** One colour each: a palette class (with a variant prefix or an opacity), a hex value, or a colour function. */
 export const COLOR_PATTERN = new RegExp(
   [
-    `(?<![\\w-])(?:${UTILITIES})-(?:${PALETTE})(?:-(?:50|[1-9]00|950|tint|selected))?(?:\\/\\d+)?(?![\\w-])`,
+    `(?<![\\w-])(?:${UTILITIES})-(?:${PALETTE})(?:-(?:50|[1-9]00|950))?(?:\\/\\d+)?(?![\\w-])`,
     "#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})(?![0-9a-zA-Z])",
     "\\b(?:rgba?|hsla?)\\(",
   ].join("|"),

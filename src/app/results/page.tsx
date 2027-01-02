@@ -43,13 +43,13 @@ import { useGameOrigin } from "@/hooks/gameOrigin";
 function SignInNudge() {
   const { signInWithGoogle } = useAuth();
   return (
-    <div className="mx-auto w-full max-w-sm rounded-xl border border-brand-500/30 bg-brand-500/5 px-5 py-4 text-center">
-      <p className="text-sm font-semibold text-brand-300">
+    <div className="mx-auto w-full max-w-sm rounded-xl border border-accent-line/30 bg-accent-fill/5 px-5 py-4 text-center">
+      <p className="text-sm font-semibold text-accent-soft">
         Sign in to save your stats and compete in the weekly challenge
       </p>
       <button
         onClick={() => void signInWithGoogle()}
-        className="mt-3 rounded-lg bg-brand-500 px-4 py-2 text-sm font-bold text-black transition hover:bg-brand-400"
+        className="mt-3 rounded-lg bg-accent-fill px-4 py-2 text-sm font-bold text-black transition hover:bg-accent-fill-bright"
       >
         Sign in with Google
       </button>
@@ -248,7 +248,7 @@ export default function ResultsPage() {
             {beatMyLineupId && (
               <Link
                 href={`/challenge/${beatMyLineupId}`}
-                className="font-button rounded-xl border border-brand-500/50 bg-brand-500/10 px-4 py-2.5 text-sm font-bold text-brand-300 transition hover:bg-brand-500/20"
+                className="font-button rounded-xl border border-accent-line/50 bg-accent-fill/10 px-4 py-2.5 text-sm font-bold text-accent-soft transition hover:bg-accent-fill/20"
               >
                 {attempt.state === "failed" ? attempt.error : "See the challenge board"} <Icon name="arrow_forward" />
               </Link>

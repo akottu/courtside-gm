@@ -31,7 +31,7 @@ export default function RoundRobinTable({ results, state, mySeat, selected, onSe
           </thead>
           <tbody>
             {table.map((row) => (
-              <tr key={row.seat} className={`border-t border-line/70 ${row.seat === mySeat ? "bg-brand-500/5" : ""}`}>
+              <tr key={row.seat} className={`border-t border-line/70 ${row.seat === mySeat ? "bg-accent-fill/5" : ""}`}>
                 <td className="px-3 py-2 font-num text-xs text-ink-faint">{results.place[row.seat]}</td>
                 <td className="px-3 py-2 font-semibold text-ink">{name(row.seat)}</td>
                 <td className="px-3 py-2 text-right font-num text-ink-soft">
@@ -64,9 +64,9 @@ export default function RoundRobinTable({ results, state, mySeat, selected, onSe
                 aria-label={`${name(g.a)} ${aWins}, ${name(g.b)} ${bWins}: see the series`}
                 className={`grid w-full grid-cols-[minmax(0,1fr)_5.5rem_minmax(0,1fr)] items-center gap-2 rounded-lg border px-3 py-2.5 text-sm transition hover:border-line-loud ${
                   on
-                    ? "border-brand-400 bg-brand-selected ring-2 ring-brand-400/40"
+                    ? "border-accent-line-bright bg-brand-selected ring-2 ring-accent-line-bright/40"
                     : mine
-                      ? "border-brand-500/40"
+                      ? "border-accent-line/40"
                       : "border-line"
                 }`}
               >

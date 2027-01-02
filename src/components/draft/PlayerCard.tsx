@@ -114,7 +114,7 @@ export default function PlayerCard({
         {showRating && (
           <div className="flex shrink-0 items-center gap-1 sm:gap-2.5">
             {yourBid !== undefined && (
-              <span className="font-money w-7 text-right text-3xs font-bold text-brand-400 sm:w-8 sm:text-2xs">
+              <span className="font-money w-7 text-right text-3xs font-bold text-accent sm:w-8 sm:text-2xs">
                 ${yourBid}
               </span>
             )}
@@ -216,7 +216,9 @@ export default function PlayerCard({
             {showRating && (
               <span
                 className={`${chip} ${
-                  penalty > 0 ? "border-red-400/40 px-2 text-2xs text-red-400" : "border-brand-400/40 text-brand-400"
+                  penalty > 0
+                    ? "border-red-400/40 px-2 text-2xs text-red-400"
+                    : "border-accent-line-bright/40 text-accent"
                 }`}
               >
                 {penalty > 0 ? (

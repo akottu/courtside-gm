@@ -36,7 +36,7 @@ export default function Header({
           <Eyebrow size="sm" className="text-ink-muted">
             You
           </Eyebrow>
-          <p className="font-money text-lg font-bold leading-tight text-brand-400 sm:text-xl">
+          <p className="font-money text-lg font-bold leading-tight text-accent sm:text-xl">
             {userFigure ?? `$${userBudget}`}
           </p>
         </div>
@@ -45,7 +45,7 @@ export default function Header({
           {progress ? (
             <p className="text-[13px] font-extrabold text-ink sm:text-[15px]">{progress}</p>
           ) : (
-            <Link href="/" className="text-sm font-bold text-ink transition hover:text-brand-400">
+            <Link href="/" className="text-sm font-bold text-ink transition hover:text-accent">
               Courtside GM
             </Link>
           )}

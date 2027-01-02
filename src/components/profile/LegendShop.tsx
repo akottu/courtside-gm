@@ -75,7 +75,7 @@ export default function LegendShop({
         onChange={(e) => setQuery(e.target.value)}
         placeholder="Search players or teams"
         aria-label="Search players or teams"
-        className="mt-3 w-full rounded-lg border border-line-strong bg-panel-deep px-3 py-2 text-[16px] text-ink placeholder:text-ink-dim focus:border-brand-500 focus:outline-none"
+        className="mt-3 w-full rounded-lg border border-line-strong bg-panel-deep px-3 py-2 text-[16px] text-ink placeholder:text-ink-dim focus:border-accent-line focus:outline-none"
       />
       <p className="mt-2 text-2xs text-ink-dim">
         Every team and number a player wore in a Platinum season or better, in his era&rsquo;s uniforms. Win a series
@@ -110,7 +110,7 @@ export default function LegendShop({
                         tipFor(`jersey:${p.id}`, have) ||
                         (have ? p.name : !isEarned ? `Win a series with ${p.name}` : `${price} coins to unlock`)
                       }
-                      className={`relative flex flex-col items-center gap-1 rounded-xl border p-1.5 transition ${worn === key ? "border-brand-500 bg-brand-500/10" : "border-line bg-panel/60 hover:border-line-bold"} ${state === "owned" ? "" : "[&>:not(.tile-lock)]:opacity-40"}`}
+                      className={`relative flex flex-col items-center gap-1 rounded-xl border p-1.5 transition ${worn === key ? "border-accent-line bg-accent-fill/10" : "border-line bg-panel/60 hover:border-line-bold"} ${state === "owned" ? "" : "[&>:not(.tile-lock)]:opacity-40"}`}
                       disabled={busy || (state === "earned" && !canBuy)}
                       onClick={() => {
                         const avatar = jerseyAvatarValue(p);

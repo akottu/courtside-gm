@@ -53,7 +53,7 @@ export default function ModeUnlockActions({
           aria-label={`${status.afterName} ${word(2)} played toward ${status.name}`}
         >
           <div
-            className="h-full rounded-full bg-brand-500"
+            className="h-full rounded-full bg-accent-fill"
             style={{ width: `${(status.progress / MODE_UNLOCK_GAMES) * 100}%` }}
           />
         </div>
@@ -78,7 +78,7 @@ export default function ModeUnlockActions({
                 ? `You have ${coins.toLocaleString()} coins`
                 : undefined
           }
-          className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-brand-500/60 bg-brand-500/10 px-3.5 text-xs font-semibold text-brand-300 hover:bg-brand-500/20 disabled:opacity-50"
+          className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-accent-line/60 bg-accent-fill/10 px-3.5 text-xs font-semibold text-accent-soft hover:bg-accent-fill/20 disabled:opacity-50"
         >
           {busy ? "Unlocking…" : "Unlock for"} <Coins amount={status.cost} />
         </button>

@@ -37,7 +37,7 @@ export default function ChallengePage({ params }: { params: { id: string } }) {
       <CenteredMessage
         title="Challenge not found"
         action={
-          <Link href="/" className="font-semibold text-brand-400 hover:text-brand-300">
+          <Link href="/" className="font-semibold text-accent hover:text-accent-soft">
             <Icon name="arrow_back" /> Play on your own
           </Link>
         }
@@ -55,7 +55,7 @@ export default function ChallengePage({ params }: { params: { id: string } }) {
       <header className="flex items-center gap-3">
         <Avatar name={challenge.creator_name} url={challenge.creator_avatar} size={48} />
         <div className="min-w-0">
-          <Eyebrow className="text-brand-400">{mine ? "Your challenge" : "Beat my lineup"}</Eyebrow>
+          <Eyebrow className="text-accent">{mine ? "Your challenge" : "Beat my lineup"}</Eyebrow>
           <h1 className="text-xl text-ink">
             {mine ? (
               "Can they beat your five?"
@@ -86,7 +86,7 @@ export default function ChallengePage({ params }: { params: { id: string } }) {
               >
                 {e.series.winner === "user" ? "W" : "L"} {e.series.userWins}-{e.series.cpuWins}
               </span>
-              <span className="w-14 shrink-0 text-right font-power text-sm font-bold text-brand-400">
+              <span className="w-14 shrink-0 text-right font-power text-sm font-bold text-accent">
                 {e.teamRating.toFixed(1)}
               </span>
             </StandingsRow>
@@ -104,13 +104,13 @@ export default function ChallengePage({ params }: { params: { id: string } }) {
                 onChange={(ev) => setName(ev.target.value)}
                 maxLength={CHALLENGE_NAME_MAX}
                 placeholder="Guest GM"
-                className="rounded-xl border border-line-strong bg-panel px-3 py-2.5 text-base text-ink placeholder:text-ink-dim focus:border-brand-500 focus:outline-none"
+                className="rounded-xl border border-line-strong bg-panel px-3 py-2.5 text-base text-ink placeholder:text-ink-dim focus:border-accent-line focus:outline-none"
               />
             </label>
           )}
           <button
             onClick={() => router.push(`/draft?beatMyLineup=${params.id}`)}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-500 py-3.5 text-lg font-bold text-black transition hover:bg-brand-400 active:scale-[0.98]"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-accent-fill py-3.5 text-lg font-bold text-black transition hover:bg-accent-fill-bright active:scale-[0.98]"
           >
             <Icon name="swords" /> Take the challenge
           </button>
@@ -123,7 +123,7 @@ export default function ChallengePage({ params }: { params: { id: string } }) {
         </p>
       )}
 
-      <Link href="/" className="text-center text-sm font-semibold text-ink-faint transition hover:text-brand-400">
+      <Link href="/" className="text-center text-sm font-semibold text-ink-faint transition hover:text-accent">
         Play Courtside GM <Icon name="arrow_forward" />
       </Link>
     </main>
@@ -139,7 +139,7 @@ function ShareAgain({ id }: { id: string }) {
       onClick={() => {
         void copy(`${window.location.origin}/challenge/${id}`).then((ok) => ok && trackShare("challenge"));
       }}
-      className="flex w-full items-center justify-center gap-2 rounded-xl border border-brand-500/50 bg-brand-500/10 py-3 text-base font-bold text-brand-300 transition hover:bg-brand-500/20"
+      className="flex w-full items-center justify-center gap-2 rounded-xl border border-accent-line/50 bg-accent-fill/10 py-3 text-base font-bold text-accent-soft transition hover:bg-accent-fill/20"
     >
       <Icon name={copied ? "check" : "link"} /> {copied ? "Link copied! Send it to someone else" : "Copy the link"}
     </button>

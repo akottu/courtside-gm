@@ -65,7 +65,7 @@ export default function LockedPool({
                 type="button"
                 onClick={() => void unlock()}
                 disabled={pools.buying !== null || short}
-                className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-brand-500 px-5 font-extrabold text-neutral-950 transition hover:bg-brand-400 disabled:opacity-50"
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-accent-fill px-5 font-extrabold text-neutral-950 transition hover:bg-accent-fill-bright disabled:opacity-50"
               >
                 {pools.buying ? "Unlocking…" : "Unlock"}
               </button>

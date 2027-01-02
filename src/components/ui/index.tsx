@@ -12,11 +12,11 @@ import type { IconName } from "./iconPaths";
 /** A plain card. */
 export const card = "rounded-[18px] border border-line bg-surface";
 /** The amber card for the main thing to play. */
-export const playCard = "rounded-[22px] border border-brand-700 bg-brand-tint";
+export const playCard = "rounded-[22px] border border-accent-line-deep bg-brand-tint";
 
 /** Buttons. Every one is at least 44px tall. */
 export const btnPrimary =
-  "inline-flex font-button min-h-12 items-center justify-center gap-2 rounded-[14px] bg-brand-500 px-5 text-[15px] font-extrabold text-neutral-950 transition hover:bg-brand-400 active:scale-[0.98] disabled:opacity-50";
+  "inline-flex font-button min-h-12 items-center justify-center gap-2 rounded-[14px] bg-accent-fill px-5 text-[15px] font-extrabold text-neutral-950 transition hover:bg-accent-fill-bright active:scale-[0.98] disabled:opacity-50";
 export const btnOutline =
   "inline-flex font-button min-h-11 items-center justify-center gap-2 rounded-xl border border-line-strong px-4 text-sm font-semibold text-ink-soft transition hover:border-line-loud hover:text-ink disabled:opacity-50";
 export const btnTeal =

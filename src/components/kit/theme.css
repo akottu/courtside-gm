@@ -36,6 +36,16 @@
   --color-panel-raised: 38 38 38;
   --color-panel: 23 23 23;
   --color-panel-deep: 10 10 10;
+  /* The accent (brand amber) by use: text (200-500), fills (400-500), borders and rings (400-700). */
+  --color-accent-pale: 253 230 138;
+  --color-accent-soft: 252 211 77;
+  --color-accent: 251 191 36;
+  --color-accent-strong: 245 158 11;
+  --color-accent-fill-bright: 251 191 36;
+  --color-accent-fill: 245 158 11;
+  --color-accent-line-bright: 251 191 36;
+  --color-accent-line: 245 158 11;
+  --color-accent-line-deep: 180 83 9;
   /* A mode's name by its kind (ModeName; domain/modes/modes KIND_COLORS holds the same dark values). */
   --color-kind-1v1: 245 158 11;
   --color-kind-solo: 251 113 133;
@@ -68,6 +78,15 @@
   --color-panel-raised: 235 235 235;
   --color-panel: 242 242 242;
   --color-panel-deep: 250 250 250;
+  --color-accent-pale: 120 53 15;
+  --color-accent-soft: 146 64 14;
+  --color-accent: 180 83 9;
+  --color-accent-strong: 161 98 7;
+  --color-accent-fill-bright: 251 191 36;
+  --color-accent-fill: 245 158 11;
+  --color-accent-line-bright: 245 158 11;
+  --color-accent-line: 217 119 6;
+  --color-accent-line-deep: 146 64 14;
   /* Darker steps of the same hues, to read on white. */
   --color-kind-1v1: 180 83 9;
   --color-kind-solo: 225 29 72;

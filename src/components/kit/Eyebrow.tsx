@@ -25,7 +25,7 @@ export default function Eyebrow({
   as?: "p" | "h2" | "h3" | "span" | "div";
   size?: EyebrowSize;
   id?: string;
-  /** Colour and layout only (`text-brand-400`, `flex justify-between`). */
+  /** Colour and layout only (`text-accent`, `flex justify-between`). */
   className?: string;
   style?: CSSProperties;
   children: ReactNode;

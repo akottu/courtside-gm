@@ -53,11 +53,11 @@ export default function ModeRulesModal({
         {trailer && (
           <div className="flex gap-2">
             <a href={trailerLink(trailer)} target="_blank" rel="noopener noreferrer" className={watch}>
-              <Icon name="smart_display" className="text-brand-400" /> Watch the trailer
+              <Icon name="smart_display" className="text-accent" /> Watch the trailer
             </a>
             {short && (
               <a href={short} target="_blank" rel="noopener noreferrer" className={watch}>
-                <Icon name="smart_display" className="text-brand-400" /> Watch the Short
+                <Icon name="smart_display" className="text-accent" /> Watch the Short
               </a>
             )}
           </div>

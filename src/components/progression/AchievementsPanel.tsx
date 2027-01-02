@@ -21,7 +21,7 @@ export default function AchievementsPanel() {
   return (
     <section id="achievements" className="scroll-mt-24 rounded-2xl border border-line bg-panel/60 p-5">
       <div className="flex items-baseline justify-between gap-3">
-        <Eyebrow as="h2" size="lg" className="text-brand-400">
+        <Eyebrow as="h2" size="lg" className="text-accent">
           Achievements
         </Eyebrow>
         <span className="font-num text-sm font-bold text-ink">
@@ -30,7 +30,7 @@ export default function AchievementsPanel() {
       </div>
       <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-panel-raised">
         <div
-          className="h-full rounded-full bg-brand-500 transition-all"
+          className="h-full rounded-full bg-accent-fill transition-all"
           style={{ width: `${(count / ACHIEVEMENT_COUNT) * 100}%` }}
         />
       </div>
@@ -61,10 +61,10 @@ export default function AchievementsPanel() {
                     return (
                       <li
                         key={a.id}
-                        className={`rounded-lg border px-3 py-2 ${at ? "border-brand-500/40 bg-brand-500/5" : "border-line-faint bg-panel-deep opacity-60"}`}
+                        className={`rounded-lg border px-3 py-2 ${at ? "border-accent-line/40 bg-accent-fill/5" : "border-line-faint bg-panel-deep opacity-60"}`}
                       >
                         <p className={`text-xs font-bold ${at ? "text-ink" : "text-ink-muted"}`}>
-                          <Icon name={at ? "trophy" : "lock"} className={at ? "text-brand-400" : ""} /> {a.name}
+                          <Icon name={at ? "trophy" : "lock"} className={at ? "text-accent" : ""} /> {a.name}
                         </p>
                         <p className="text-2xs text-ink-faint">{a.description}</p>
                         {at && (
@@ -83,7 +83,7 @@ export default function AchievementsPanel() {
                                   await equip(equipPatch(a.reward!));
                                   setBusy(null);
                                 }}
-                                className="font-semibold text-brand-400 hover:text-brand-300"
+                                className="font-semibold text-accent hover:text-accent-soft"
                               >
                                 Equip {rewardLabel(a.reward)}
                               </button>

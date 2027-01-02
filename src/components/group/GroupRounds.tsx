@@ -155,7 +155,7 @@ export default function GroupRounds({
                   id: "mine",
                   label: teams ? "Your Team" : "Your Roster",
                   meta: `${mine?.roster.filter(Boolean).length ?? 0}/${mine?.roster.length ?? 5}`,
-                  activeClass: "bg-brand-500/15 text-brand-400",
+                  activeClass: "bg-accent-fill/15 text-accent",
                 },
                 {
                   id: "others",

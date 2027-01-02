@@ -8,7 +8,9 @@ import { BOARD_ROW } from "./StandingsBoard";
  */
 export default function UnrankedRow({ name, avatar, note }: { name: string; avatar: string | null; note: string }) {
   return (
-    <li className={`flex ${BOARD_ROW} items-center gap-3 rounded-xl border border-brand-500/40 bg-brand-500/5 px-3`}>
+    <li
+      className={`flex ${BOARD_ROW} items-center gap-3 rounded-xl border border-accent-line/40 bg-accent-fill/5 px-3`}
+    >
       <span className="w-5 shrink-0 text-center font-num text-xs font-bold text-ink-faint">–</span>
       <Avatar name={name} url={avatar} size={26} />
       <span className="flex min-w-0 flex-1 flex-col">

@@ -44,7 +44,7 @@ export default function DeviceSetting<T extends string>({
             aria-checked={value === c}
             onClick={() => onChange(c)}
             className={`min-h-9 rounded-md px-2 text-xs font-semibold transition ${
-              value === c ? "bg-brand-500/20 text-brand-300" : "text-ink-muted hover:text-ink-soft"
+              value === c ? "bg-accent-fill/20 text-accent-soft" : "text-ink-muted hover:text-ink-soft"
             }`}
           >
             {labels[c]}

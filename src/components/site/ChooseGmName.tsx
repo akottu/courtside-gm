@@ -40,7 +40,7 @@ export default function ChooseGmName() {
           maxLength={GM_NAME_MAX}
           onChange={(e) => setValue(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && void save()}
-          className="rounded-lg border border-line-strong bg-panel-deep px-3 py-2 text-sm text-ink focus:border-brand-500 focus:outline-none"
+          className="rounded-lg border border-line-strong bg-panel-deep px-3 py-2 text-sm text-ink focus:border-accent-line focus:outline-none"
         />
         {error && <p className="text-xs text-red-400">{error}</p>}
         <div className="flex justify-end gap-3">
@@ -50,7 +50,7 @@ export default function ChooseGmName() {
           <button
             onClick={() => void save()}
             disabled={saving}
-            className="rounded-lg bg-brand-500 px-4 py-2 text-sm font-bold text-neutral-950 hover:bg-brand-400 disabled:opacity-60"
+            className="rounded-lg bg-accent-fill px-4 py-2 text-sm font-bold text-neutral-950 hover:bg-accent-fill-bright disabled:opacity-60"
           >
             Save
           </button>

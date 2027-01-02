@@ -178,7 +178,7 @@ export default function GameSaveIndicator(props: GameSaveIndicatorProps) {
         <span>Sign in to save your games</span>
         <button
           onClick={() => void signInWithGoogle()}
-          className="rounded-full border border-line-strong px-3 py-1 font-semibold text-ink-body transition hover:border-brand-500 hover:text-brand-400"
+          className="rounded-full border border-line-strong px-3 py-1 font-semibold text-ink-body transition hover:border-accent-line hover:text-accent"
         >
           Sign in with Google
         </button>
@@ -206,8 +206,8 @@ export default function GameSaveIndicator(props: GameSaveIndicatorProps) {
 
   if (props.challengeWeek) {
     return (
-      <div className="mx-auto flex w-full max-w-md flex-col items-center gap-1 rounded-2xl border border-brand-500/40 bg-brand-500/5 px-5 py-4 text-center">
-        <Eyebrow className="text-brand-400">Weekly Challenge</Eyebrow>
+      <div className="mx-auto flex w-full max-w-md flex-col items-center gap-1 rounded-2xl border border-accent-line/40 bg-accent-fill/5 px-5 py-4 text-center">
+        <Eyebrow className="text-accent">Weekly Challenge</Eyebrow>
         {standing ? (
           <>
             <p className="font-bignum text-2xl font-extrabold text-ink">{ordinal(standing.rank)}</p>
@@ -246,7 +246,7 @@ export default function GameSaveIndicator(props: GameSaveIndicatorProps) {
         )}
         <Link
           href="/"
-          className="mt-1 text-xs font-semibold text-ink-muted underline-offset-2 hover:text-brand-400 hover:underline"
+          className="mt-1 text-xs font-semibold text-ink-muted underline-offset-2 hover:text-accent hover:underline"
         >
           See standings
         </Link>
@@ -260,13 +260,13 @@ export default function GameSaveIndicator(props: GameSaveIndicatorProps) {
         <span>&#10003; Game saved to your profile</span>
         <Link
           href="/profile"
-          className="font-semibold text-ink-muted underline-offset-2 transition hover:text-brand-400 hover:underline"
+          className="font-semibold text-ink-muted underline-offset-2 transition hover:text-accent hover:underline"
         >
           View profile
         </Link>
       </div>
       {coinsEarned && coinsEarned.total > 0 && (
-        <div className="flex items-center gap-1.5 text-brand-400">
+        <div className="flex items-center gap-1.5 text-accent">
           <Coins amount={coinsEarned.total} plus className="text-sm" />
           {coinsEarned.breakdown.length > 1 && (
             <span className="text-3xs text-ink-faint">

@@ -44,13 +44,13 @@ export default function GroupTopBar({
       <div className="mx-auto flex max-w-5xl items-center gap-3 px-4 py-3">
         <div className="flex min-w-0 flex-1 basis-0 flex-col items-start">
           <span className="max-w-full truncate text-xs text-ink-faint">{left.label}</span>
-          <span className="font-money text-lg font-bold text-brand-400">${left.amount}</span>
+          <span className="font-money text-lg font-bold text-accent">${left.amount}</span>
           <Note note={left.note} />
         </div>
         <div className="min-w-0 max-w-[40%] shrink text-center">
           <Link
             href="/"
-            className="whitespace-nowrap text-sm font-bold tracking-wide text-ink transition hover:text-brand-400"
+            className="whitespace-nowrap text-sm font-bold tracking-wide text-ink transition hover:text-accent"
           >
             Courtside GM
           </Link>

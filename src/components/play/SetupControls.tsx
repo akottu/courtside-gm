@@ -30,11 +30,11 @@ export function Choice<T extends string>({
             aria-pressed={value === v}
             className={`min-h-[52px] rounded-xl border px-3.5 py-2.5 text-left transition ${
               value === v
-                ? "border-brand-500 bg-brand-selected"
+                ? "border-accent-line bg-brand-selected"
                 : "border-line bg-surface-sunken hover:border-line-bold"
             }`}
           >
-            <span className={`block text-[15px] font-bold ${value === v ? "text-brand-400" : "text-ink-bright"}`}>
+            <span className={`block text-[15px] font-bold ${value === v ? "text-accent" : "text-ink-bright"}`}>
               {title}
             </span>
             <span className="block text-xs leading-snug text-ink-muted">{hint}</span>
@@ -70,7 +70,7 @@ export function Chips<T extends string | number>({
             aria-pressed={value === o}
             className={`min-h-11 min-w-0 flex-1 truncate rounded-xl border px-1 text-[13px] font-bold transition ${
               value === o
-                ? "border-brand-500 bg-brand-selected text-brand-400"
+                ? "border-accent-line bg-brand-selected text-accent"
                 : "border-line bg-surface-sunken text-ink-body hover:border-line-bold"
             }`}
           >

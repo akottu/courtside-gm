@@ -35,9 +35,9 @@ export default function GmName({ prompt = "You appear as" }: { prompt?: string }
             maxLength={GM_NAME_MAX}
             onChange={(e) => setValue(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && void save()}
-            className="w-40 rounded-lg border border-line-strong bg-panel-deep px-2 py-1 text-sm text-ink focus:border-brand-500 focus:outline-none"
+            className="w-40 rounded-lg border border-line-strong bg-panel-deep px-2 py-1 text-sm text-ink focus:border-accent-line focus:outline-none"
           />
-          <button onClick={() => void save()} disabled={saving} className="font-semibold text-brand-400">
+          <button onClick={() => void save()} disabled={saving} className="font-semibold text-accent">
             Save
           </button>
           <button onClick={() => setEditing(false)} className="text-ink-faint">
@@ -52,7 +52,7 @@ export default function GmName({ prompt = "You appear as" }: { prompt?: string }
               setValue(displayName ?? "");
               setEditing(true);
             }}
-            className="font-semibold text-brand-400 hover:text-brand-300"
+            className="font-semibold text-accent hover:text-accent-soft"
           >
             change
           </button>

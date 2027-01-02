@@ -31,7 +31,7 @@ function StatTile({ label, value, sub }: { label: string; value: string; sub?: s
       <Eyebrow size="sm" className="text-ink-faint">
         {label}
       </Eyebrow>
-      <p className="mt-1 font-bignum text-2xl font-extrabold text-brand-400">{value}</p>
+      <p className="mt-1 font-bignum text-2xl font-extrabold text-accent">{value}</p>
       {sub && <p className="text-2xs text-ink-faint">{sub}</p>}
     </div>
   );
@@ -90,7 +90,7 @@ export default function ProfileView({ userId }: { userId: string }) {
       <CenteredMessage
         title="Player not found"
         action={
-          <Link href="/" className="font-semibold text-brand-400 hover:text-brand-300">
+          <Link href="/" className="font-semibold text-accent hover:text-accent-soft">
             <Icon name="arrow_back" /> Back to the game
           </Link>
         }
@@ -116,7 +116,7 @@ export default function ProfileView({ userId }: { userId: string }) {
             </Title>
             {profile.gm_title && (
               <div>
-                <p className="font-nickname text-lg text-brand-200">&ldquo;{profile.gm_title}&rdquo;</p>
+                <p className="font-nickname text-lg text-accent-pale">&ldquo;{profile.gm_title}&rdquo;</p>
                 {profile.gm_title_reason &&
                   (profile.gm_title_reason as string).length < 80 &&
                   !/keeping to|distinctive|1-3 words|actually,/i.test(profile.gm_title_reason as string) && (
@@ -135,10 +135,10 @@ export default function ProfileView({ userId }: { userId: string }) {
           {!isOwnProfile && <FriendButton targetId={userId} />}
           {isOwnProfile && (
             <div className="flex flex-col items-end gap-1">
-              <Link href="/profile" className="text-xs font-semibold text-brand-400 hover:text-brand-300">
+              <Link href="/profile" className="text-xs font-semibold text-accent hover:text-accent-soft">
                 Edit profile <Icon name="arrow_forward" />
               </Link>
-              <Link href="/shop" className="text-xs font-semibold text-brand-400 hover:text-brand-300">
+              <Link href="/shop" className="text-xs font-semibold text-accent hover:text-accent-soft">
                 Shop <Icon name="arrow_forward" />
               </Link>
             </div>
@@ -159,7 +159,7 @@ export default function ProfileView({ userId }: { userId: string }) {
             <button
               onClick={() => setStatsTab("cpu")}
               className={`rounded-md px-4 py-1.5 text-xs font-semibold transition ${
-                statsTab === "cpu" ? "bg-brand-500 text-black" : "text-ink-faint hover:text-ink"
+                statsTab === "cpu" ? "bg-accent-fill text-black" : "text-ink-faint hover:text-ink"
               }`}
             >
               vs CPU
@@ -167,7 +167,7 @@ export default function ProfileView({ userId }: { userId: string }) {
             <button
               onClick={() => setStatsTab("pvp")}
               className={`rounded-md px-4 py-1.5 text-xs font-semibold transition ${
-                statsTab === "pvp" ? "bg-brand-500 text-black" : "text-ink-faint hover:text-ink"
+                statsTab === "pvp" ? "bg-accent-fill text-black" : "text-ink-faint hover:text-ink"
               }`}
             >
               vs GMs
@@ -210,7 +210,7 @@ export default function ProfileView({ userId }: { userId: string }) {
             {(games ?? []).length > LIST_CAP && (
               <button
                 onClick={() => setShowAllGames((v) => !v)}
-                className="mt-2 text-xs font-semibold text-ink-faint hover:text-brand-400 transition"
+                className="mt-2 text-xs font-semibold text-ink-faint hover:text-accent transition"
               >
                 {showAllGames ? "Show less" : `Show all ${(games ?? []).length}`}
               </button>
@@ -219,7 +219,7 @@ export default function ProfileView({ userId }: { userId: string }) {
         </>
       )}
 
-      <Link href="/" className="mx-auto text-sm font-semibold text-ink-faint transition hover:text-brand-400">
+      <Link href="/" className="mx-auto text-sm font-semibold text-ink-faint transition hover:text-accent">
         <Icon name="arrow_back" /> Back to the game
       </Link>
     </main>

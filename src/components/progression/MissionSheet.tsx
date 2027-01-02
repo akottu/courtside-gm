@@ -48,7 +48,7 @@ export default function MissionSheet({
     <Modal labelledBy="mission-sheet-h" onClose={onClose}>
       <div className="flex max-h-[85vh] w-full max-w-md flex-col gap-4 overflow-y-auto rounded-2xl border border-line bg-panel-deep p-5">
         <div className="flex items-start gap-3">
-          <EmojiIcon emoji={m.emoji} className="mt-0.5 shrink-0 text-2xl text-brand-400" />
+          <EmojiIcon emoji={m.emoji} className="mt-0.5 shrink-0 text-2xl text-accent" />
           <div className="min-w-0 flex-1">
             <h2 id="mission-sheet-h" className="text-lg font-extrabold text-ink">
               {m.name}
@@ -96,7 +96,7 @@ export default function MissionSheet({
           (route.href !== null ? (
             <Link
               href={route.href}
-              className="flex h-12 items-center justify-center rounded-xl bg-brand-500 font-bold text-black transition hover:bg-brand-400"
+              className="flex h-12 items-center justify-center rounded-xl bg-accent-fill font-bold text-black transition hover:bg-accent-fill-bright"
             >
               Play it
             </Link>
@@ -104,7 +104,7 @@ export default function MissionSheet({
             <div className="rounded-xl border border-line bg-panel p-3 text-sm">
               <p className="font-semibold text-ink-soft">Can&apos;t do this one yet</p>
               <p className="text-ink-muted">{route.blocked}</p>
-              <Link href={route.unlockHref} className="mt-2 inline-block font-semibold text-brand-400 hover:underline">
+              <Link href={route.unlockHref} className="mt-2 inline-block font-semibold text-accent hover:underline">
                 See how to unlock
               </Link>
             </div>

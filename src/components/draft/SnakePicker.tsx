@@ -50,14 +50,14 @@ export default function SnakePicker({
                 current
                   ? "border-amber-400 bg-amber-400/15"
                   : side === "user"
-                    ? "border-brand-500/30 bg-brand-500/5"
+                    ? "border-accent-line/30 bg-accent-fill/5"
                     : "border-line bg-panel/60"
               } ${done ? "opacity-70" : ""}`}
             >
               <Eyebrow as="span" size="xs" className="text-ink-faint">
                 {i + 1}
               </Eyebrow>
-              <span className={`text-2xs font-bold ${side === "user" ? "text-brand-400" : "text-ink-body"}`}>
+              <span className={`text-2xs font-bold ${side === "user" ? "text-accent" : "text-ink-body"}`}>
                 {side === "user" ? "You" : opponent}
               </span>
               <span className="w-full truncate text-3xs text-ink-muted">

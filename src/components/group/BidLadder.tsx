@@ -39,26 +39,28 @@ export default function BidLadder({
               )}
               <div
                 className={`grid grid-cols-[minmax(0,6.5rem)_1fr_2.5rem] items-center gap-2 rounded-lg px-2 py-1 ${
-                  won ? "bg-brand-500/15 ring-1 ring-brand-400" : ""
+                  won ? "bg-accent-fill/15 ring-1 ring-accent-line-bright" : ""
                 }`}
               >
                 <span
-                  className={`truncate text-left text-xs ${won ? "font-bold text-brand-200" : b.seat === me ? "font-semibold text-ink" : "text-ink-muted"}`}
+                  className={`truncate text-left text-xs ${won ? "font-bold text-accent-pale" : b.seat === me ? "font-semibold text-ink" : "text-ink-muted"}`}
                 >
                   {name(b.seat)}
                 </span>
                 <span className="h-2.5 overflow-hidden rounded-full bg-panel-raised" aria-hidden>
                   <span
-                    className={`block h-full rounded-full ${won ? "bg-brand-400" : side === "above" ? "bg-neutral-500" : "bg-neutral-600"}`}
+                    className={`block h-full rounded-full ${won ? "bg-accent-fill-bright" : side === "above" ? "bg-neutral-500" : "bg-neutral-600"}`}
                     style={{ width: `${Math.max(4, (b.amount / top) * 100)}%` }}
                   />
                 </span>
-                <span className={`text-right font-money text-sm ${won ? "font-bold text-brand-200" : "text-ink-body"}`}>
+                <span
+                  className={`text-right font-money text-sm ${won ? "font-bold text-accent-pale" : "text-ink-body"}`}
+                >
                   ${b.amount}
                 </span>
               </div>
               {won && (
-                <Eyebrow size="xs" className="pb-0.5 pt-0.5 text-center text-brand-300">
+                <Eyebrow size="xs" className="pb-0.5 pt-0.5 text-center text-accent-soft">
                   {median
                     ? `Middle of ${live.length}${live.length % 2 === 0 && live.length > 1 ? " (lower of the two)" : ""} · wins`
                     : "Top bid · wins"}

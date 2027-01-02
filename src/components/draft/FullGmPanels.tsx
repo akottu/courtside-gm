@@ -46,14 +46,14 @@ function FrontOffice({
       <p className={`text-3xs font-bold uppercase tracking-widest ${accent}`}>{title}</p>
       <OfficeRow label="Star · ×2">
         <span className="font-semibold text-ink">
-          <Icon name="star" className="text-brand-400" /> {star ?? "—"}
+          <Icon name="star" className="text-accent" /> {star ?? "—"}
         </span>
       </OfficeRow>
       <OfficeRow label="Co-Stars · ×1.5">
         {coStars.length
           ? coStars.map((n) => (
               <p key={n} className="truncate">
-                <Icon name="kid_star" className="text-brand-300" /> {n}
+                <Icon name="kid_star" className="text-accent-soft" /> {n}
               </p>
             ))
           : "—"}
@@ -163,7 +163,7 @@ export function FullGmFrontOffice({ draft, opponent }: { draft: DraftState; oppo
       <div className="grid grid-cols-2 divide-x divide-amber-400/15">
         <FrontOffice
           title="Your front office"
-          accent="text-brand-400"
+          accent="text-accent"
           roster={draft.userRoster}
           stars={stars.user}
           moneyLeft={draft.userBudget}

@@ -25,7 +25,7 @@ export default function CenteredMessage({
       aria-busy={busy || undefined}
       className={`mx-auto flex ${fullScreen ? "min-h-screen" : "min-h-[60vh]"} max-w-md flex-col items-center justify-center gap-4 px-4 text-center`}
     >
-      {eyebrow && <p className="text-3xs font-bold uppercase tracking-widest text-brand-400">{eyebrow}</p>}
+      {eyebrow && <p className="text-3xs font-bold uppercase tracking-widest text-accent">{eyebrow}</p>}
       {title && (
         <Title size="message" className="text-ink">
           {title}

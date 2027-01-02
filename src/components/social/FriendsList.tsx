@@ -37,7 +37,7 @@ function FriendCard({
           <button
             onClick={onAccept}
             disabled={busy}
-            className="rounded-lg bg-brand-500/20 px-2.5 py-1 text-2xs font-bold text-brand-400 transition hover:bg-brand-500/30"
+            className="rounded-lg bg-accent-fill/20 px-2.5 py-1 text-2xs font-bold text-accent transition hover:bg-accent-fill/30"
           >
             Accept
           </button>
@@ -88,7 +88,7 @@ export default function FriendsList({ defaultExpanded = false }: { defaultExpand
   return (
     <section className="w-full">
       <button onClick={() => setExpanded(!expanded)} className="flex w-full items-center justify-between">
-        <Eyebrow as="h2" size="lg" className="text-brand-400">
+        <Eyebrow as="h2" size="lg" className="text-accent">
           Friends{friends.length > 0 ? ` (${friends.length})` : ""}
           {incoming.length > 0 && (
             <span className="ml-2 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 text-3xs font-bold text-ink align-middle">
@@ -123,7 +123,7 @@ export default function FriendsList({ defaultExpanded = false }: { defaultExpand
                   <button
                     onClick={() => void handleSend(r.id).then(clear)}
                     disabled={busy}
-                    className="rounded-lg bg-brand-500/20 px-2 py-0.5 text-3xs font-bold text-brand-400"
+                    className="rounded-lg bg-accent-fill/20 px-2 py-0.5 text-3xs font-bold text-accent"
                   >
                     Add
                   </button>

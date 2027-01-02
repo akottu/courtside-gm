@@ -84,7 +84,7 @@ export default function BeatNumberBoard({
                   </span>
                   <span className="truncate text-xs text-ink-muted">{playerLine(player)}</span>
                 </span>
-                <span className="text-lg font-black font-money text-brand-300">${price}</span>
+                <span className="text-lg font-black font-money text-accent-soft">${price}</span>
               </button>
             </li>
           );

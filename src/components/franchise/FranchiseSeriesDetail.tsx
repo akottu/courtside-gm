@@ -58,7 +58,7 @@ export default function FranchiseSeriesDetail({ result, series }: { result: Mont
                 {typeof t.money === "number" && (
                   <>
                     {" "}
-                    · <span className="font-money font-bold text-brand-400">${t.money}</span> left (
+                    · <span className="font-money font-bold text-accent">${t.money}</span> left (
                     {facilityFor(t.money).name})
                   </>
                 )}

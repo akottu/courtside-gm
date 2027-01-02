@@ -58,7 +58,7 @@ export default function GroupSeriesView({
     return (
       <div className="min-w-0 rounded-[18px] border border-line bg-surface p-3">
         <p
-          className={`mb-2 flex items-baseline justify-between px-1 text-xs font-bold uppercase tracking-[0.16em] ${seat === me ? "text-brand-400" : "text-ink-muted"}`}
+          className={`mb-2 flex items-baseline justify-between px-1 text-xs font-bold uppercase tracking-[0.16em] ${seat === me ? "text-accent" : "text-ink-muted"}`}
         >
           <span className="truncate">{seat === me ? "Your Squad" : `${state.seats[seat].name} Squad`}</span>
           <span className="font-num text-sm normal-case tracking-normal text-ink-body">

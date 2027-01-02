@@ -16,7 +16,7 @@ export default function ChallengeButton({ targetId, size = "sm" }: { targetId: s
   return (
     <Link
       href={`${FRIEND_HREF}&challenge=${encodeURIComponent(targetId)}`}
-      className={`rounded-lg bg-brand-500/10 ${sizeClasses} font-bold text-brand-400 transition hover:bg-brand-500/20`}
+      className={`rounded-lg bg-accent-fill/10 ${sizeClasses} font-bold text-accent transition hover:bg-accent-fill/20`}
     >
       Challenge
     </Link>

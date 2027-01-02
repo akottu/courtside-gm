@@ -34,7 +34,7 @@ export const NEW_GAME_VS = { online: "online", custom: "friend", home: "cpu" } a
 export default function BackButton({ to, className = "" }: { to: BackTarget; className?: string }) {
   const t = TARGETS[to];
   return (
-    <Link href={t.href} className={`text-sm font-semibold text-ink-faint transition hover:text-brand-400 ${className}`}>
+    <Link href={t.href} className={`text-sm font-semibold text-ink-faint transition hover:text-accent ${className}`}>
       <Icon name="arrow_back" /> {t.label}
     </Link>
   );

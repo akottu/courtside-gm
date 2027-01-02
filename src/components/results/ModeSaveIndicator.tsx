@@ -141,7 +141,7 @@ export default function ModeSaveIndicator({
         <span>Sign in to save your games</span>
         <button
           onClick={() => void signInWithGoogle()}
-          className="rounded-full border border-line-strong px-3 py-1 font-semibold text-ink-body transition hover:border-brand-500 hover:text-brand-400"
+          className="rounded-full border border-line-strong px-3 py-1 font-semibold text-ink-body transition hover:border-accent-line hover:text-accent"
         >
           Sign in with Google
         </button>
@@ -173,13 +173,13 @@ export default function ModeSaveIndicator({
         <span>&#10003; Game saved</span>
         <Link
           href="/profile"
-          className="font-semibold text-ink-muted underline-offset-2 transition hover:text-brand-400 hover:underline"
+          className="font-semibold text-ink-muted underline-offset-2 transition hover:text-accent hover:underline"
         >
           View profile
         </Link>
       </div>
       {coinsEarned && coinsEarned.total > 0 && (
-        <div className="flex items-center gap-1.5 text-brand-400">
+        <div className="flex items-center gap-1.5 text-accent">
           <Coins amount={coinsEarned.total} plus className="text-sm" />
           {coinsEarned.breakdown.length > 1 && (
             <span className="text-3xs text-ink-faint">

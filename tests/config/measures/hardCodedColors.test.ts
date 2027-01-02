@@ -12,11 +12,15 @@ test("each palette class, hex value and colour function in a string counts once"
   assert.equal(count(`const a = { color: "#f59e0b", background: "rgba(0,0,0,.5)" };`), 2);
   assert.equal(count('const a = `ring-2 ring-amber-400 ${on ? "bg-black" : "bg-surface"}`;'), 2);
   assert.equal(count(`const a = <p className="text-rose-300">Hi</p>;`), 1);
-  assert.equal(count(`const a = "border-t-neutral-800 from-sky-500 to-brand-tint";`), 3);
+  assert.equal(count(`const a = "border-t-neutral-800 from-sky-500 to-brand-600";`), 3);
 });
 
 test("token classes, comments and look-alike words don't count", () => {
   assert.equal(count(`const a = "bg-surface text-kind-solo bg-background/90 text-xs";`), 0);
+  assert.equal(
+    count(`const a = "bg-brand-tint bg-brand-selected/60 text-ink-muted border-line bg-accent-fill/10";`),
+    0,
+  );
   assert.equal(count(`// text-neutral-400 and #121212 in a comment\nconst a = 1;`), 0);
   assert.equal(count(`const a = "white black purple-and-gold #1 issue text-whitespace";`), 0);
 });

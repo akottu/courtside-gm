@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 const SECTIONS = [
   { key: "added", label: "New", dot: "bg-emerald-400", text: "text-emerald-400" },
-  { key: "changed", label: "Changes", dot: "bg-brand-400", text: "text-brand-400" },
+  { key: "changed", label: "Changes", dot: "bg-accent-fill-bright", text: "text-accent" },
   { key: "fixed", label: "Fixes", dot: "bg-sky-400", text: "text-sky-400" },
 ] as const;
 
@@ -34,7 +34,7 @@ export default function DevNotesPage() {
       <MarkDevNotesSeen />
       <main className="mx-auto flex min-h-screen max-w-2xl flex-col gap-8 px-4 py-10">
         <header className="text-center">
-          <Eyebrow size="xs" className="text-brand-400">
+          <Eyebrow size="xs" className="text-accent">
             Dev Notes
           </Eyebrow>
           <Title className="mt-1 text-ink" style={{ textWrap: "balance" }}>
@@ -51,7 +51,7 @@ export default function DevNotesPage() {
                 <Eyebrow
                   as="span"
                   size="xs"
-                  className="rounded-full border border-brand-500/40 bg-brand-500/10 px-2.5 py-0.5 text-brand-400"
+                  className="rounded-full border border-accent-line/40 bg-accent-fill/10 px-2.5 py-0.5 text-accent"
                 >
                   Latest
                 </Eyebrow>

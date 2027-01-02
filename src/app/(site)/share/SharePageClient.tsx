@@ -63,7 +63,7 @@ export default function SharePageClient({ params }: Props) {
     return (
       <main className="mx-auto flex min-h-screen max-w-2xl flex-col items-center gap-6 px-5 py-10 text-center">
         <div className="w-full rounded-2xl border border-line bg-panel/40 p-6">
-          <Eyebrow className="text-brand-400">
+          <Eyebrow className="text-accent">
             {catLabel} &middot; vs {opponent}
           </Eyebrow>
           <p className={`mt-2 text-4xl font-title font-extrabold ${won ? "text-emerald-400" : "text-red-400"}`}>
@@ -81,7 +81,7 @@ export default function SharePageClient({ params }: Props) {
                     className="h-14 w-14"
                   />
                   <span className="text-3xs text-ink-muted">{p.name.split(" ").slice(-1)[0]}</span>
-                  <span className="text-3xs font-bold text-brand-400">{p.rating}</span>
+                  <span className="text-3xs font-bold text-accent">{p.rating}</span>
                 </div>
               ))}
             </div>
@@ -95,7 +95,7 @@ export default function SharePageClient({ params }: Props) {
         <div className="flex w-full max-w-sm flex-col gap-2">
           <Link
             href="/play/cpu"
-            className="rounded-xl bg-brand-500 py-3 font-bold text-black transition hover:bg-brand-400"
+            className="rounded-xl bg-accent-fill py-3 font-bold text-black transition hover:bg-accent-fill-bright"
           >
             Play now, free
           </Link>
@@ -134,7 +134,7 @@ export default function SharePageClient({ params }: Props) {
       <div className="flex w-full max-w-sm flex-col gap-2">
         <Link
           href={challenge ? "/" : "/play/cpu"}
-          className="rounded-xl bg-brand-500 py-3 font-bold text-black transition hover:bg-brand-400"
+          className="rounded-xl bg-accent-fill py-3 font-bold text-black transition hover:bg-accent-fill-bright"
         >
           {challenge ? "Play this week's challenge" : "Play now, free"}
         </Link>

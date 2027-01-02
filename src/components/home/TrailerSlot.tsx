@@ -26,7 +26,7 @@ export default function TrailerSlot({ className = "" }: { className?: string }) 
     <section aria-labelledby="trailer-h" className={`${card} flex min-w-0 flex-col gap-2.5 px-4 py-3 ${className}`}>
       <Eyebrow as="h2" id="trailer-h" className="flex items-baseline justify-between gap-2 text-ink-faint">
         <span className="truncate">
-          <Icon name="smart_display" className="mr-1 text-xs text-brand-400" />
+          <Icon name="smart_display" className="mr-1 text-xs text-accent" />
           {trailer ? <>New trailer · {trailer.mode}</> : "Mode trailers"}
         </span>
         {trailer && (
@@ -72,10 +72,7 @@ export default function TrailerSlot({ className = "" }: { className?: string }) 
             <span />
           )}
           {trailer.href && (
-            <Link
-              href={trailer.href}
-              className="flex items-center gap-1 text-brand-400 transition hover:text-brand-300"
-            >
+            <Link href={trailer.href} className="flex items-center gap-1 text-accent transition hover:text-accent-soft">
               Play {trailer.mode} <Icon name="arrow_forward" />
             </Link>
           )}

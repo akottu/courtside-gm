@@ -78,7 +78,7 @@ export default function FriendButton({ targetId }: { targetId: string }) {
       <button
         onClick={() => void handleAccept()}
         disabled={busy}
-        className="rounded-lg border border-brand-500/30 bg-brand-500/10 px-3 py-1.5 text-xs font-bold text-brand-400 transition hover:bg-brand-500/20"
+        className="rounded-lg border border-accent-line/30 bg-accent-fill/10 px-3 py-1.5 text-xs font-bold text-accent transition hover:bg-accent-fill/20"
       >
         Accept request
       </button>
@@ -90,7 +90,7 @@ export default function FriendButton({ targetId }: { targetId: string }) {
     <button
       onClick={() => void handleAdd()}
       disabled={busy}
-      className="rounded-lg border border-brand-500/30 bg-brand-500/10 px-3 py-1.5 text-xs font-bold text-brand-400 transition hover:bg-brand-500/20 disabled:opacity-50"
+      className="rounded-lg border border-accent-line/30 bg-accent-fill/10 px-3 py-1.5 text-xs font-bold text-accent transition hover:bg-accent-fill/20 disabled:opacity-50"
     >
       {busy ? "Sending…" : "Add friend"}
     </button>

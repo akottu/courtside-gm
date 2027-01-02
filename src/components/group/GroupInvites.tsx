@@ -43,7 +43,7 @@ export default function GroupInvites({
               type="button"
               disabled={busy}
               onClick={onAccept}
-              className="min-h-11 rounded-xl bg-brand-500 text-sm font-extrabold text-neutral-950 transition hover:bg-brand-400 disabled:opacity-60"
+              className="min-h-11 rounded-xl bg-accent-fill text-sm font-extrabold text-neutral-950 transition hover:bg-accent-fill-bright disabled:opacity-60"
             >
               Accept
             </button>
@@ -60,7 +60,7 @@ export default function GroupInvites({
       )}
       {waiting.length > 0 && (
         <p className="text-sm text-ink-body">
-          <Icon name="schedule" className="text-brand-400" /> Invited:{" "}
+          <Icon name="schedule" className="text-accent" /> Invited:{" "}
           <span className="font-semibold text-ink">{waiting.map((i) => i.name).join(", ")}</span>
           <span className="text-ink-faint"> · waiting for them to accept</span>
         </p>

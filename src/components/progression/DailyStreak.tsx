@@ -18,9 +18,9 @@ export default function DailyStreak({ size = "normal" }: { size?: "normal" | "co
   if (size === "compact") {
     if (streak === 0) return null;
     return (
-      <div className="flex items-center gap-1.5 rounded-full border border-brand-500/20 bg-brand-500/5 px-2.5 py-1">
-        <Icon name="local_fire_department" className="text-sm text-brand-400" />
-        <span className="text-xs font-bold text-brand-400">{streak}</span>
+      <div className="flex items-center gap-1.5 rounded-full border border-accent-line/20 bg-accent-fill/5 px-2.5 py-1">
+        <Icon name="local_fire_department" className="text-sm text-accent" />
+        <span className="text-xs font-bold text-accent">{streak}</span>
       </div>
     );
   }
@@ -29,12 +29,12 @@ export default function DailyStreak({ size = "normal" }: { size?: "normal" | "co
     <div className="w-full rounded-xl border border-line bg-panel/60 px-4 py-3">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <Icon name="local_fire_department" className="text-lg text-brand-400" />
+          <Icon name="local_fire_department" className="text-lg text-accent" />
           <div>
             <p className="text-sm font-bold text-ink">
               {streak > 0 ? (
                 <>
-                  <span className="text-brand-400">{streak}</span> day streak
+                  <span className="text-accent">{streak}</span> day streak
                 </>
               ) : (
                 <span className="text-ink-faint">No active streak</span>
@@ -50,7 +50,7 @@ export default function DailyStreak({ size = "normal" }: { size?: "normal" | "co
         {streak > 0 && (
           <div className="flex gap-0.5">
             {Array.from({ length: Math.min(streak, 7) }).map((_, i) => (
-              <div key={i} className="h-5 w-1.5 rounded-full bg-brand-500" style={{ opacity: 0.4 + (i / 7) * 0.6 }} />
+              <div key={i} className="h-5 w-1.5 rounded-full bg-accent-fill" style={{ opacity: 0.4 + (i / 7) * 0.6 }} />
             ))}
           </div>
         )}

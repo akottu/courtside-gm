@@ -103,9 +103,9 @@ export default function RosterSlot({
     slot = placeable ? (
       <button
         onClick={() => onPlace?.(index)}
-        className="flex w-full items-center gap-2 rounded-xl border-2 border-dashed border-brand-400 bg-brand-500/10 px-3 py-3 text-left text-sm font-semibold text-brand-300 transition hover:bg-brand-500/20 animate-pulse"
+        className="flex w-full items-center gap-2 rounded-xl border-2 border-dashed border-accent-line-bright bg-accent-fill/10 px-3 py-3 text-left text-sm font-semibold text-accent-soft transition hover:bg-accent-fill/20 animate-pulse"
       >
-        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-brand-400/60 bg-black/40 text-3xs font-bold">
+        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-accent-line-bright/60 bg-black/40 text-3xs font-bold">
           {index + 1}
         </span>
         {penalty ? `Place here (-${penalty})` : "Place here"}
@@ -155,7 +155,7 @@ export default function RosterSlot({
           <div className="flex items-center justify-between gap-2">
             <p className="min-w-0 truncate text-xs text-ink-muted">{playerLine(entry.player)}</p>
             <div className="flex shrink-0 items-center gap-1.5">
-              {!noPrice && <span className="w-7 text-right font-money text-xs text-brand-400">${entry.paid}</span>}
+              {!noPrice && <span className="w-7 text-right font-money text-xs text-accent">${entry.paid}</span>}
               {showRating ? (
                 <>
                   <TierRating

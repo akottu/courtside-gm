@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 
 /** The bare icon action's look: the icon alone, no circle, with a tap area of at least 36px. */
 const LOOK =
-  "relative inline-flex h-9 w-9 items-center justify-center rounded-lg text-lg text-ink-muted transition hover:text-brand-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-500";
+  "relative inline-flex h-9 w-9 items-center justify-center rounded-lg text-lg text-ink-muted transition hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-line";
 
 /**
  * An action that is only an icon (the footer's Instagram, YouTube, sound and Dev Notes): the one place that look is
