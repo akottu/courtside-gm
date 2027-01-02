@@ -1,4 +1,5 @@
 import type { Roster } from "@/domain/types";
+import { SITE_HOST } from "@/content/site";
 import type { SeriesResult } from "@/domain/simulation/simulation";
 import { penaltyForSlot } from "@/domain/draft/positionPenalty";
 import { chemistryBonuses } from "@/domain/draft/chemistry";
@@ -167,7 +168,7 @@ export async function generateShareCard(opts: {
   ctx.textAlign = "center";
   ctx.font = "600 24px system-ui, sans-serif";
   ctx.fillStyle = "#6b6b78";
-  ctx.fillText("courtsidegm.com", W / 2, footerY + 30);
+  ctx.fillText(SITE_HOST, W / 2, footerY + 30);
 
   // Convert to blob
   return new Promise((resolve) => {

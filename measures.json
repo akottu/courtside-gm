@@ -7,7 +7,7 @@
       "since": "2027-01-02"
     },
     "coverage.all.files": {
-      "floor": 26.7,
+      "floor": 26.9,
       "baseline": 24.2,
       "since": "2027-01-02"
     },
@@ -97,7 +97,7 @@
       "since": "2027-01-02"
     },
     "coverage.content.lines": {
-      "floor": 69.2,
+      "floor": 73.3,
       "baseline": 69.2,
       "since": "2027-01-02"
     },
@@ -167,12 +167,12 @@
       "since": "2027-01-02"
     },
     "coverage.server.files": {
-      "floor": 13.7,
+      "floor": 15.3,
       "baseline": 13.4,
       "since": "2027-01-02"
     },
     "coverage.server.functions": {
-      "floor": 1,
+      "floor": 1.2,
       "baseline": 2.7,
       "since": "2027-01-02"
     },

@@ -4,6 +4,7 @@ import { unsubscribeHeaders } from "@/server/unsubscribe";
 import { Resend } from "resend";
 import { getAdminClient } from "@/server/supabaseAdmin";
 import { streakReminderEmail } from "@/server/emailTemplates";
+import { siteAddress, emailFrom } from "@/server/config";
 
 // Every database read here is fresh: Next would otherwise keep a fetch whose URL repeats.
 export const fetchCache = "force-no-store";
@@ -28,7 +29,7 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: "Supabase not configured" }, { status: 500 });
   }
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://courtsidegm.com";
+  const siteUrl = siteAddress();
 
   // Find users with an active streak (played yesterday) who haven't played today
   // Today in Eastern time
@@ -56,7 +57,7 @@ export async function GET(request: Request) {
   const emailMap = new Map((notifiable ?? []).map((u) => [u.id as string, u.email as string]));
 
   const resend = new Resend(resendKey);
-  const fromAddress = process.env.RESEND_FROM ?? "Courtside GM <updates@courtsidegm.com>";
+  const fromAddress = emailFrom();
 
   let sent = 0;
   const errors: string[] = [];

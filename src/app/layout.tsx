@@ -6,6 +6,7 @@ import { siteFontVariables } from "@/app/fonts/siteFonts";
 import { Analytics } from "@vercel/analytics/react";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
+import { SITE_URL } from "@/content/site";
 import ChooseGmName from "@/components/site/ChooseGmName";
 import ErrorReporter from "@/components/site/ErrorReporter";
 import GaInternalTag from "@/components/site/GaInternalTag";
@@ -48,7 +49,7 @@ const KEYWORDS = [
 // legends' jerseys (PREVIEW, src/app/_shared/seo). Search results use the title and description above them.
 // Match, group and challenge links have their own cards (their opengraph-image.tsx).
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.courtsidegm.com"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Courtside GM — Free NBA Draft Game | Blind Bid on Legends",
     template: "%s | Courtside GM",
@@ -59,7 +60,7 @@ export const metadata: Metadata = {
   creator: "Courtside GM",
   openGraph: {
     type: "website",
-    url: "https://www.courtsidegm.com",
+    url: SITE_URL,
     siteName: "Courtside GM",
     title: PREVIEW_TITLE,
     description: PREVIEW_DESCRIPTION,
@@ -97,9 +98,9 @@ export default function RootLayout({
     "@graph": [
       {
         "@type": ["VideoGame", "WebApplication"],
-        "@id": "https://www.courtsidegm.com/#game",
+        "@id": `${SITE_URL}/#game`,
         name: "Courtside GM",
-        url: "https://www.courtsidegm.com",
+        url: SITE_URL,
         description: DESCRIPTION,
         applicationCategory: "GameApplication",
         genre: ["Sports", "Strategy"],
@@ -109,10 +110,10 @@ export default function RootLayout({
         isAccessibleForFree: true,
         offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
         keywords: KEYWORDS.join(", "),
-        image: `https://www.courtsidegm.com${PREVIEW[0].url}`,
+        image: `${SITE_URL}${PREVIEW[0].url}`,
         screenshot: SCREENSHOTS.map((s) => ({
           "@type": "ImageObject",
-          url: `https://www.courtsidegm.com${s.url}`,
+          url: `${SITE_URL}${s.url}`,
           width: s.width,
           height: s.height,
           caption: s.alt,
@@ -120,9 +121,9 @@ export default function RootLayout({
       },
       {
         "@type": "WebSite",
-        "@id": "https://www.courtsidegm.com/#site",
+        "@id": `${SITE_URL}/#site`,
         name: "Courtside GM",
-        url: "https://www.courtsidegm.com",
+        url: SITE_URL,
       },
     ],
   };

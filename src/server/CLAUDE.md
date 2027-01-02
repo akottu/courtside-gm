@@ -32,6 +32,7 @@ export async function claimLot(db: SupabaseClient, userId: string, lotId: string
 | File | Holds |
 |---|---|
 | `supabaseAdmin.ts` | `getAdminClient()`: the one admin (service-role) client, cached |
+| `config.ts` | Settings the server reads from the environment, each with its one fallback: `siteAddress()` (links in emails, the unsubscribe header) and `emailFrom()` (the sender) |
 | `apiServer.ts` | What every route uses: `HttpError`, `authedUser` / `optionalUser` (the caller from the Bearer token), `requireAdmin`, `cronAuthError`, reading a bid amount, a display name |
 | `rateLimit.ts` | A per-caller limit kept in one instance's memory |
 | `guestCode.ts` | A guest's rejoin code for a group (HMAC of the guest id) |

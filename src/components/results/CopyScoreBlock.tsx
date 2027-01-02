@@ -1,6 +1,7 @@
 "use client";
 
 import { trackShare } from "@/data/track";
+import { SITE_HOST } from "@/content/site";
 import Icon from "@/components/ui/Icon";
 import CopyFallback from "@/components/ui/CopyFallback";
 import { useCopyToClipboard } from "@/hooks/useCopyToClipboard";
@@ -76,7 +77,7 @@ export function buildScoreBlock({
   lines.push("");
   lines.push(seriesEmoji(series));
   lines.push("");
-  lines.push("courtsidegm.com");
+  lines.push(SITE_HOST);
 
   return lines.join("\n");
 }

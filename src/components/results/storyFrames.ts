@@ -1,4 +1,5 @@
 import type { Roster } from "@/domain/types";
+import { SITE_HOST } from "@/content/site";
 import type { SeriesResult } from "@/domain/simulation/simulation";
 import { eraLabel, jerseyNumber, ROSTER_POSITIONS } from "@/domain/types";
 import { getTier } from "@/domain/players/tiers";
@@ -172,7 +173,7 @@ export function drawStoryFrame(ctx: CanvasRenderingContext2D, data: StoryData, t
     ctx.fillText("Think you can do better?", STORY_W / 2, ry + 150);
     ctx.fillStyle = TEXT;
     ctx.font = `700 40px ${FONT}`;
-    ctx.fillText("courtsidegm.com", STORY_W / 2, ry + 206);
+    ctx.fillText(SITE_HOST, STORY_W / 2, ry + 206);
     ctx.globalAlpha = 1;
   }
 }

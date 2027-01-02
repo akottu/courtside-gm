@@ -14,7 +14,7 @@ Data the game ships with. The rules that read it live in `domain/`; this folder 
 | `coaches.ts` | The Franchise's head coaches: rating, best-known team, one line | `domain/modes/franchiseCoach.ts` |
 | `trailers.ts` | Every mode trailer posted to YouTube, with its Short and post times | `domain/site/trailers.ts` |
 | `devNotes.ts` | The weekly Dev Notes page | the `/dev-notes` page, the footer's Dev Notes link |
-| `site.ts` | Site name, URL, contact, the footer's links, the legal pages' date | the site chrome and legal pages |
+| `site.ts` | Site name, URL (`SITE_URL`, the bare domain, and `SITE_HOST` as share cards print it), the emails' default sender, contact, the footer's links, the legal pages' date | the site chrome and legal pages |
 
 ## Rules
 

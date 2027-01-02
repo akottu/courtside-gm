@@ -1,10 +1,9 @@
 "use client";
 
 import { trackShare } from "@/data/track";
+import { SITE_URL } from "@/content/site";
 import CopyFallback from "@/components/ui/CopyFallback";
 import { useCopyToClipboard } from "@/hooks/useCopyToClipboard";
-
-const SITE = "https://www.courtsidegm.com";
 
 /**
  * Shares a result as a link whose preview is a card of it (see /share).
@@ -26,8 +25,8 @@ export default function ShareButton({
   const { copied, failed, copy } = useCopyToClipboard();
   // If we have a game ID, use the game share page; otherwise fall back to param-based share
   const url = gameId
-    ? `${SITE}/game/${gameId}`
-    : `${SITE}/share?${new URLSearchParams(Object.entries(params).map(([k, v]) => [k, String(v)])).toString()}`;
+    ? `${SITE_URL}/game/${gameId}`
+    : `${SITE_URL}/share?${new URLSearchParams(Object.entries(params).map(([k, v]) => [k, String(v)])).toString()}`;
 
   async function share() {
     trackShare("score");
