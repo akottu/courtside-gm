@@ -12,7 +12,7 @@
       "since": "2027-01-02"
     },
     "coverage.all.functions": {
-      "floor": 45.4,
+      "floor": 45.6,
       "baseline": 44.1,
       "since": "2027-01-02"
     },
@@ -67,7 +67,7 @@
       "since": "2027-01-02"
     },
     "coverage.components.files": {
-      "floor": 7.5,
+      "floor": 7.8,
       "baseline": 3.2,
       "since": "2027-01-02"
     },
@@ -207,12 +207,12 @@
       "since": "2027-01-02"
     },
     "kit.exceptionFiles": {
-      "ceiling": 249,
+      "ceiling": 248,
       "baseline": 251,
       "since": "2027-01-02"
     },
     "kit.handStyledStrings": {
-      "ceiling": 1749,
+      "ceiling": 1589,
       "baseline": 1757,
       "since": "2027-01-02"
     },
