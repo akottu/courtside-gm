@@ -38,10 +38,6 @@ body {
   :where(.text-xs, .text-2xs, .text-3xs, .text-4xs) {
     font-family: theme("fontFamily.small");
   }
-  /* An all-caps line is a section label, unless it has a style of its own. */
-  :where(.uppercase) {
-    font-family: theme("fontFamily.label");
-  }
   /* So is an all-caps heading (the eyebrow over a card). */
   :where(h2, h3).uppercase {
     font-family: theme("fontFamily.label");
@@ -574,4 +570,16 @@ html[data-fx="off"] .fx-hold .banner-v-sweep {
 }
 html[data-fx="off"] .fx-hold .banner-v-stripes {
   transform: translateX(114%);
+}
+
+/* Tailwind puts the variants (sm:, hover:…) here, so that only the rule below comes after them. */
+@tailwind variants;
+
+/* An all-caps line is a section label, unless it has a style of its own: this beats the small-print default
+   (:where(.text-xs, …) in @layer base), so a small all-caps label is font-label at every width. It sits outside
+   the layers, after the variants, on purpose: Tailwind copies a layered rule into every variant of a class it
+   names (sm:text-xs, placeholder:text-xs…), and those copies, later in the file at the same zero specificity,
+   turned small labels into small print from 640px up. Any font-* class, and button/tab/th/h2 defaults, still win. */
+:where(.uppercase) {
+  font-family: theme("fontFamily.label");
 }
