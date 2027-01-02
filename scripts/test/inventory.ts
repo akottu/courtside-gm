@@ -11,6 +11,8 @@
 //     `params.get("view")`), including the ops of the handler it delegates to;
 //   - pages: every src/app/**/page.tsx;
 //   - game rules: every exported function in src/domain;
+//   - state: every exported `use…` hook in src/hooks;
+//   - the UI kit: every part in src/components/kit (each one role on screen, used everywhere);
 //   - the database: every function and table in db/schema.
 // The Tests column is found from the code (the test files that import the rule,
 // reach the route and name the op, visit the page, or name the function or
@@ -34,7 +36,7 @@ function walk(dir: string): string[] {
 }
 
 interface Action {
-  kind: "api" | "page" | "rule" | "db";
+  kind: "api" | "page" | "rule" | "hook" | "kit" | "db";
   /** Section heading the row sits under. */
   area: string;
   /** Unique, stable: the row's first cell. */
@@ -44,8 +46,8 @@ interface Action {
 
 // ── Test files and what they reach ───────────────────────────────────────────
 
-const testFiles = ["unit", "config", "db", "api", "e2e"].flatMap((k) =>
-  walk(`tests/${k}`).filter((f) => /\.test\.ts$/.test(f) || (k === "e2e" && /\.mjs$/.test(f))),
+const testFiles = ["unit", "config", "db", "ui", "api", "e2e"].flatMap((k) =>
+  walk(`tests/${k}`).filter((f) => /\.test\.tsx?$/.test(f) || (k === "e2e" && /\.mjs$/.test(f))),
 );
 const text = new Map(testFiles.map((f) => [f, read(f)]));
 
@@ -62,10 +64,18 @@ function resolve(spec: string, from: string): string | null {
   return null;
 }
 
-/** Names a test file imports directly from each module: module path → names. */
+/** Names a test file imports directly from each module: module path → names (`default` for a default import). */
 function directImports(file: string): Map<string, Set<string>> {
   const out = new Map<string, Set<string>>();
-  for (const m of Array.from(text.get(file)!.matchAll(/import\s+(?:type\s+)?\{([^}]*)\}\s*from\s*["']([^"']+)["']/g))) {
+  for (const m of Array.from(
+    text.get(file)!.matchAll(/import\s+(?!type\b)([A-Za-z_$][\w$]*)\s*(?:,\s*\{[^}]*\})?\s*from\s*["']([^"']+)["']/g),
+  )) {
+    const target = resolve(m[2], file);
+    if (target) out.set(target, (out.get(target) ?? new Set<string>()).add("default"));
+  }
+  for (const m of Array.from(
+    text.get(file)!.matchAll(/import\s+(?:type\s+)?(?:[A-Za-z_$][\w$]*\s*,\s*)?\{([^}]*)\}\s*from\s*["']([^"']+)["']/g),
+  )) {
     const target = resolve(m[2], file);
     if (!target) continue;
     const names = out.get(target) ?? new Set<string>();
@@ -286,6 +296,39 @@ function ruleActions(): Action[] {
   return out.sort((x, y) => x.area.localeCompare(y.area) || x.id.localeCompare(y.id));
 }
 
+/** What a test file imports from `file`, minus configuration tests (they check data, not behavior). */
+const testsImporting = (file: string, name: string) =>
+  testFiles.filter((t) => !t.startsWith("tests/config/") && imports.get(t)!.get(file)?.has(name)).sort();
+
+function hookActions(): Action[] {
+  return walk("src/hooks")
+    .filter((f) => /\.tsx?$/.test(f))
+    .sort()
+    .flatMap((file) =>
+      Array.from(exportedFunctions(parse(file)).keys())
+        .filter((name) => /^use[A-Z]/.test(name))
+        .sort()
+        .map((name) => ({
+          kind: "hook" as const,
+          area: "State: hooks",
+          id: `${relative("src/hooks", file)} ${name}`,
+          tests: testsImporting(file, name),
+        })),
+    );
+}
+
+function kitActions(): Action[] {
+  return walk("src/components/kit")
+    .filter((f) => f.endsWith(".tsx"))
+    .sort()
+    .map((file) => ({
+      kind: "kit" as const,
+      area: "UI kit",
+      id: `kit/${relative("src/components/kit", file).replace(/\.tsx$/, "")}`,
+      tests: testsImporting(file, "default"),
+    }));
+}
+
 function dbActions(): Action[] {
   const out: Action[] = [];
   const dbTests = testFiles.filter((f) => f.startsWith("tests/db/") || f.startsWith("tests/api/"));
@@ -383,7 +426,14 @@ function render(actions: Action[], rows: Map<string, Row>): string {
   return lines.join("\n") + "\n";
 }
 
-const actions = [...apiActions(), ...pageActions(), ...ruleActions(), ...dbActions()];
+const actions = [
+  ...apiActions(),
+  ...pageActions(),
+  ...ruleActions(),
+  ...hookActions(),
+  ...kitActions(),
+  ...dbActions(),
+];
 const dupes = actions.map((a) => a.id).filter((id, i, all) => all.indexOf(id) !== i);
 if (dupes.length) throw new Error(`Two actions share an id: ${dupes.join(", ")}`);
 

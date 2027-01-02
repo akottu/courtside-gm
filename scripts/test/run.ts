@@ -3,13 +3,19 @@
 // takes to start TypeScript is paid once per group, not once per file.
 // Files are balanced by how long they took last time.
 //
-//   tsx scripts/test/run.ts                 # tests/unit, tests/config, tests/db
+//   tsx scripts/test/run.ts                 # tests/unit, tests/config, tests/db, tests/ui
 //   tsx scripts/test/run.ts --timing        # also list the slowest files and tests
+//   tsx scripts/test/run.ts --coverage      # also leave V8's raw coverage in coverage/v8 (read by scripts/measures)
+//   tsx scripts/test/run.ts --isolated      # one process per file instead (slower; as `npm run test:isolated`)
 //   tsx scripts/test/run.ts tests/unit/draft/resolveRound.test.ts …
+//
+// Two kinds of test run in different processes (PROCESSES below): the game rules, server and database tests with
+// the `react-server` condition (so `import "server-only"` loads), and the component and hook tests in tests/ui on
+// a browser page (happy-dom) with React's browser build.
 //
 // Files in one group share a process, so a test that only passes because of
 // what another file left behind could hide here: `npm run test:isolated` (one
-// process per file, as CI runs) catches that.
+// process per file) catches that.
 import { spawn } from "node:child_process";
 import {
   existsSync,
@@ -31,8 +37,26 @@ const TIMES = join(ROOT, "node_modules/.cache/courtside-gm/test-times.json");
 const SLOW_TEST_MS = 1000;
 const SLOW_FILE_MS = 2000;
 
+/** How each kind of test file is run: which folders it's in, and the flags and settings its processes need. */
+const PROCESSES = {
+  server: { dirs: ["unit", "config", "db"], args: ["--conditions=react-server"], env: {} },
+  ui: {
+    dirs: ["ui"],
+    args: ["--import", join(ROOT, "tests/helpers/domGlobals.ts")],
+    // React's automatic JSX runtime for tsx; the root tsconfig keeps Next's "preserve".
+    env: { TSX_TSCONFIG_PATH: join(ROOT, "tests/ui/tsconfig.json") },
+  },
+} as const;
+type Kind = keyof typeof PROCESSES;
+const kindOf = (file: string): Kind => (file.startsWith("tests/ui/") ? "ui" : "server");
+
 const args = process.argv.slice(2);
 const timing = args.includes("--timing");
+const isolated = args.includes("--isolated");
+// V8's own coverage, raw: one file per process, merged by scripts/measures/v8Coverage.ts. (Node's built-in
+// --experimental-test-coverage numbers depend on which files share a process, so they can't hold a floor.)
+const coverage = args.includes("--coverage");
+const COVERAGE_DIR = join(ROOT, "coverage/v8");
 const named = args.filter((a) => !a.startsWith("--"));
 
 function walk(dir: string): string[] {
@@ -45,28 +69,41 @@ function walk(dir: string): string[] {
 const files = (
   named.length > 0
     ? named.map((f) => relative(ROOT, join(ROOT, f)))
-    : ["unit", "config", "db"].flatMap((k) => walk(`tests/${k}`))
+    : Object.values(PROCESSES).flatMap((p) => p.dirs.flatMap((k) => walk(`tests/${k}`)))
 )
-  .filter((f) => f.endsWith(".test.ts"))
+  .filter((f) => /\.test\.tsx?$/.test(f))
   .sort();
 if (files.length === 0) {
   console.log("No test files.");
   process.exit(0);
 }
 
-// ── Split into groups, longest first, each to the least-loaded group ──────────
+// ── Split into groups, longest first, each to the least-loaded group of its kind ──
 const last: Record<string, number> = existsSync(TIMES) ? JSON.parse(readFileSync(TIMES, "utf8")) : {};
 const weight = (f: string) => last[f] ?? 50 + statSync(join(ROOT, f)).size / 20;
 // One group per physical core (logical cores / 2): more groups only fight over the same cores.
-// TEST_GROUPS=n overrides it.
+// TEST_GROUPS=n overrides it. The UI tests are few so far: one group of their own, beside the others.
 const defaultGroups = Math.min(10, Math.max(2, Math.ceil(availableParallelism() / 2)));
-const groupCount = Math.max(1, Math.min(files.length, Number(process.env.TEST_GROUPS) || defaultGroups));
-const groups = Array.from({ length: groupCount }, () => ({ files: [] as string[], load: 0 }));
-for (const f of [...files].sort((a, b) => weight(b) - weight(a))) {
-  const g = groups.reduce((min, x) => (x.load < min.load ? x : min));
-  g.files.push(f);
-  g.load += weight(f);
+const serverFiles = files.filter((f) => kindOf(f) === "server");
+const uiFiles = files.filter((f) => kindOf(f) === "ui");
+const serverGroups = Math.max(1, Math.min(serverFiles.length, Number(process.env.TEST_GROUPS) || defaultGroups));
+
+interface Group {
+  kind: Kind;
+  files: string[];
+  load: number;
 }
+function split(kind: Kind, kindFiles: string[], count: number): Group[] {
+  if (kindFiles.length === 0) return [];
+  const groups: Group[] = Array.from({ length: count }, () => ({ kind, files: [], load: 0 }));
+  for (const f of [...kindFiles].sort((a, b) => weight(b) - weight(a))) {
+    const g = groups.reduce((min, x) => (x.load < min.load ? x : min));
+    g.files.push(f);
+    g.load += weight(f);
+  }
+  return groups;
+}
+const groups = [...split("server", serverFiles, serverGroups), ...split("ui", uiFiles, 1)];
 
 // ── Run every group at once ──────────────────────────────────────────────────
 interface Result {
@@ -81,20 +118,30 @@ interface Result {
 const out = mkdtempSync(join(tmpdir(), "courtside-gm-tests-"));
 const started = Date.now();
 
-function runGroup(groupFiles: string[], i: number): Promise<{ results: Result[]; code: number; output: string }> {
+function runGroup(group: Group, i: number): Promise<{ results: Result[]; code: number; output: string }> {
   const dest = join(out, `group-${i}.jsonl`);
+  const kind = PROCESSES[group.kind];
   return new Promise((resolve) => {
     const child = spawn(
       TSX,
       [
-        "--conditions=react-server",
+        ...kind.args,
         "--test",
-        "--experimental-test-isolation=none",
+        // Isolated: Node's own runner, one process per file. Otherwise the whole group in this one process.
+        ...(isolated ? [] : ["--experimental-test-isolation=none"]),
         `--test-reporter=${REPORTER}`,
         `--test-reporter-destination=${dest}`,
-        ...groupFiles,
+        ...group.files,
       ],
-      { cwd: ROOT, env: { ...process.env, NODE_NO_WARNINGS: "1" } },
+      {
+        cwd: ROOT,
+        env: {
+          ...process.env,
+          ...kind.env,
+          NODE_NO_WARNINGS: "1",
+          ...(coverage ? { NODE_V8_COVERAGE: COVERAGE_DIR } : {}),
+        },
+      },
     );
     let output = "";
     child.stdout.on("data", (d) => (output += d));
@@ -112,7 +159,17 @@ function runGroup(groupFiles: string[], i: number): Promise<{ results: Result[];
 }
 
 void (async () => {
-  const runs = await Promise.all(groups.map((g, i) => runGroup(g.files, i)));
+  if (coverage) {
+    rmSync(COVERAGE_DIR, { recursive: true, force: true });
+    mkdirSync(COVERAGE_DIR, { recursive: true });
+  }
+  // Isolated runs go one kind at a time: Node already runs a process per file on every core.
+  const runs = isolated
+    ? await groups.reduce<Promise<Awaited<ReturnType<typeof runGroup>>[]>>(
+        async (done, g, i) => [...(await done), await runGroup(g, i)],
+        Promise.resolve([]),
+      )
+    : await Promise.all(groups.map((g, i) => runGroup(g, i)));
   rmSync(out, { recursive: true, force: true });
   const results = runs.flatMap((r) => r.results);
   const tests = results.filter((r) => !r.suite);
@@ -149,8 +206,9 @@ void (async () => {
   }
 
   const failed = count("fail");
+  const how = isolated ? "one process per file" : `${groups.length} groups`;
   console.log(
-    `\n${tests.length} tests in ${files.length} files (${groupCount} groups, ${((Date.now() - started) / 1000).toFixed(1)}s): ` +
+    `\n${tests.length} tests in ${files.length} files (${how}, ${((Date.now() - started) / 1000).toFixed(1)}s): ` +
       `${count("pass")} pass, ${failed} fail, ${count("todo")} todo${count("skip") ? `, ${count("skip")} skipped` : ""}`,
   );
   process.exit(failed > 0 || crashed.length > 0 ? 1 : 0);

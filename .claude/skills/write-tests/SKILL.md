@@ -37,7 +37,9 @@ All in `.claude/skills/write-tests/`. Read the one that fits the test before wri
 | Only tests reaching what changed since `main` | `npm run test:changed` (`-- --list` to just list; `-- --api` adds API tests) |
 | Slowest files and tests | `npm run test:timing` (times are under full parallel load, so compare, don't quote) |
 | Everything, one process per file (as CI runs) | `npm run test:isolated` |
-| Coverage for `src/` | `npm run test:coverage`; one file: add `--experimental-test-coverage --test-coverage-include="src/**"` and grep the file name |
+| Coverage per layer, against the floors | `npm run test:coverage` (then `npm run measures -- --coverage --files` lists the least-covered files a test reaches) |
+| Every measure against its limit | `npm run measures` (`-- --write` after a change that improved one; commit `measures.json`) |
+| One UI test file | `npm test -- tests/ui/<path>.test.tsx` (the runner adds the browser page and the JSX settings) |
 | Lint, typecheck, tests | `npm run check` (run before reporting) |
 | Format | `npx prettier --write <files>`; CI runs `npm run format:check` |
 | Browser smoke test | see [browser.md](browser.md) |
@@ -61,6 +63,16 @@ API tests call the real route handler against the local Supabase stack (real sig
 - Errors must be exactly `{ error: string }` with a 4xx/5xx status: `errorOf(res)`.
 - Routes that read `request.nextUrl` (e.g. `/api/unsubscribe`) need a `NextRequest`, not a plain `Request`.
 - A supabase-js read that throws is retried 3 times (1 s, 2 s, 4 s): to make the database fail, answer with an error response, don't throw.
+
+## Component and hook tests
+
+`tests/ui/components/<folder>/<Part>.test.tsx` and `tests/ui/hooks/<hook>.test.tsx`, on a browser page (happy-dom). Models: `tests/ui/components/kit/IconAction.test.tsx`, `tests/ui/hooks/useAsync.test.tsx`.
+
+- Render through `tests/helpers/ui.tsx`: `render(t, <Part />)` or `renderHook(t, () => useThing(), { initialProps })`, with the test's `t` so it's unmounted when the test ends. Both sit inside a fake Next.js router: `router.visits` lists every navigation (`["push", "/dev-notes"]`); pass `path` / `search` for `usePathname` / `useSearchParams`.
+- Find things the way a player does: `screen.getByRole("button", { name: "Sound on" })`, `getByText`. Act with `fireEvent`; wrap state changes that happen outside an event in `act(...)`; wait with `waitFor`.
+- Timers: `mock.timers.enable({ apis: ["setTimeout"] })` with `t.after(() => mock.timers.reset())`, and `act(() => mock.timers.tick(ms))`.
+- Run them through the runner (`npm test -- <file>`): it loads `tests/helpers/domGlobals.ts` first and points tsx at `tests/ui/tsconfig.json` (React's automatic JSX; the root tsconfig keeps Next's `"preserve"`), without the `react-server` condition. By hand: `TSX_TSCONFIG_PATH=tests/ui/tsconfig.json npx tsx --import ./tests/helpers/domGlobals.ts --test <file>`.
+- A component or hook that reaches Supabase or our API: fake the `data/` function it calls, not Supabase itself, and record what it was asked.
 
 ## Database tests
 

@@ -1,0 +1,9 @@
+{
+  "path": ["src"],
+  "format": ["typescript", "tsx"],
+  "ignore": ["**/*.generated.ts", "**/*.d.ts"],
+  "reporters": ["json"],
+  "output": "coverage/jscpd",
+  "silent": true,
+  "gitignore": true
+}
