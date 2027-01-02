@@ -2,12 +2,13 @@
 // needs a test run) and the mutation score (mutation.ts, run by hand). Each is a count or a percentage that
 // may only move the good way.
 import { spawnSync } from "node:child_process";
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { isMeasuredSource } from "./coverage";
 import { handStyledStrings, inKitRuleScope, kitExceptionFiles, kitRuleRegex, layerExceptionFiles } from "./kitClasses";
 import { undocumentedFolders } from "./folderDocs";
 import { modeBranchesIn } from "./modeBranches";
+import { MUTATION_REPORT, mutationSummary } from "./mutationReport";
 import type { Measure } from "./ratchet";
 
 /** coding-standards §4 and react-standards §1: over these, a file holds more than one thing. */
@@ -105,6 +106,16 @@ export function codeMeasures(root: string): { measures: Measure[]; details: Code
     count("docs.foldersWithoutDoc", docsLeft.missing.length),
     count("docs.foldersWithPartialDoc", docsLeft.partial.length),
   ];
+  // The mutation score, from the last full run's report (npm run mutation -- --write); none until there's one.
+  const report = existsSync(join(root, MUTATION_REPORT)) ? mutationSummary(read(MUTATION_REPORT)) : null;
+  if (report)
+    measures.push({
+      name: "mutation.domain.score",
+      current: report.score,
+      direction: "floor",
+      unit: "percent",
+      noise: 0.5,
+    });
   const modeBranches = branches.filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]);
   return { measures, details: { oversized: sizes, modeBranches } };
 }
