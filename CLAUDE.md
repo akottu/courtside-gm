@@ -28,7 +28,7 @@ npm run test:e2e      # browser smoke test against a running app (BASE_URL, defa
 npm run test:journeys # browser journeys: starts the app on the local Supabase stack (supabase start first)
 ```
 
-CI runs on pull requests only (not again on the merge to main), kept short because a private repo gets about 2,000 Actions minutes a month: `.github/workflows/ci.yml` is the quick check on every push (lint, format check, typecheck, inventory, unit/config/database/UI tests with coverage, the measures; Vercel builds every PR itself). `.github/workflows/ci-full.yml` runs the API tests and the browser journeys only on PRs labelled `full-ci`: add the label (`gh api repos/akottu/courtside-gm/issues/<N>/labels -f "labels[]=full-ci"`) to any PR that touches `src/server/`, `src/app/api/`, `src/data/`, `db/` or a player's flow through the site. A PR merges when `check`, `Vercel Preview Comments` and, with the label, `api` and `journeys` have passed.
+CI runs on pull requests only (not again on the merge to main), kept short because a private repo gets about 2,000 Actions minutes a month: `.github/workflows/ci.yml` is the quick check on every push (lint, format check, typecheck, inventory, unit/config/database/UI tests, the measures read from the code; coverage floors are `npm run check`'s; Vercel builds every PR itself). `.github/workflows/ci-full.yml` runs the API tests and the browser journeys only on PRs labelled `full-ci`: add the label (`gh api repos/akottu/courtside-gm/issues/<N>/labels -f "labels[]=full-ci"`) to any PR that touches `src/server/`, `src/app/api/`, `src/data/`, `db/` or a player's flow through the site. A PR merges when `check`, `Vercel Preview Comments` and, with the label, `api` and `journeys` have passed.
 
 ## What to run before pushing
 

@@ -178,7 +178,7 @@ Every fact lives in exactly one place and everything else imports it: a game num
 
 ## 10. The numbers the code is held to
 
-Each one is measured and has a floor or a ceiling in [`measures.json`](../../measures.json) that only moves the good way ("ratchets"). `npm run check` and CI's quick check fail when a measure is worse than its limit, and also when one has clearly improved and its limit wasn't moved with it: run `npm run measures -- --write` and commit `measures.json` in the same PR. Writing never lowers a limit. The scripts are in `scripts/measures/` (its CLAUDE.md names each file).
+Each one is measured and has a floor or a ceiling in [`measures.json`](../../measures.json) that only moves the good way ("ratchets"). `npm run check` (run before every push) fails when a measure is worse than its limit, and also when one has clearly improved and its limit wasn't moved with it: run `npm run measures -- --write` and commit `measures.json` in the same PR. CI's quick check runs the measures read from the code (`npm run measures -- --code`, about 8 s); the coverage floors stay in `npm run check`, since the coverage run would add about 75 s to every CI push. Writing never lowers a limit. The scripts are in `scripts/measures/` (its CLAUDE.md names each file).
 
 | Measure (`measures.json` name) | Limit | How it's measured | Baseline (2027-01-02) |
 |---|---|---|---|

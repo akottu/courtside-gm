@@ -41,7 +41,7 @@ Neither is needed to run the game or `npm test`.
 | `npm run test:e2e` | Browser smoke test against a running app (`BASE_URL`) |
 | `npm run test:journeys` | Browser journeys: starts the app on the local Supabase stack (`supabase start` first) |
 
-CI runs the quick check (lint, the Prettier check, typecheck, the inventory, the unit, config, database and UI tests with coverage, and the measures) on every pull request; the API tests and browser journeys run on pull requests labelled `full-ci`. Vercel builds every pull request.
+CI runs the quick check (lint, the Prettier check, typecheck, the inventory, the unit, config, database and UI tests, and the measures read from the code) on every pull request; the API tests and browser journeys run on pull requests labelled `full-ci`. Vercel builds every pull request.
 
 ## Configuration
 
@@ -97,7 +97,7 @@ Each folder under `src/` has a CLAUDE.md saying what it's responsible for, what 
 - **One home for every look:** each role on screen (a label, a button, a card, a board row) is one part in the UI kit, and screens pass it only placement.
 - **Composition, not inheritance:** variants (modes now, other sports later) implement an interface in `domain/` and register in one place; screens don't branch on which one they have.
 - **Every action is tested** on its happy, sad and invalid-input paths, and every test is shown to fail when its behaviour breaks.
-- **The numbers only get better:** coverage, duplication, lint exceptions and the other measures in [architecture-standards §10](docs/standards/architecture-standards.md) each have a floor or ceiling in [`measures.json`](measures.json) that only moves the good way; `npm run check` and CI fail when one slips, or when one improved and its limit wasn't moved (`npm run measures -- --write`).
+- **The numbers only get better:** coverage, duplication, lint exceptions and the other measures in [architecture-standards §10](docs/standards/architecture-standards.md) each have a floor or ceiling in [`measures.json`](measures.json) that only moves the good way; `npm run check` fails when one slips, or when one improved and its limit wasn't moved (`npm run measures -- --write`); CI checks all of them but coverage.
 
 Before contributing, read:
 
