@@ -1,8 +1,5 @@
-import Title from "@/components/kit/Title";
+import { FriendSetupLink, GroupModeHeader, GroupModeSteps, GroupModeWay } from "@/components/group/GroupModeIntro";
 import Eyebrow from "@/components/kit/Eyebrow";
-import Link from "next/link";
-import { FRIEND_HREF } from "@/domain/modes/catalog";
-import Icon from "@/components/ui/Icon";
 import { groupRules } from "@/domain/modes/groupRules";
 import SealedVsCpusButton from "@/components/group/SealedVsCpusButton";
 import { GROUP_MODE_COLOR } from "@/domain/modes/modes";
@@ -27,35 +24,20 @@ export default function ReadTheRoomPage() {
   const steps = groupRules("read-the-room") ?? [];
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-col gap-6 px-4 pb-16 pt-6">
-      <header className="flex flex-col gap-2">
-        <Eyebrow size="xs" style={{ color: GROUP_MODE_COLOR }}>
-          Group game · {ROOM_MIN}–{GROUP_MAX} GMs
-        </Eyebrow>
-        <Title className="flex items-center gap-2 text-white">
-          <Icon name="my_location" style={{ color: GROUP_MODE_COLOR }} /> Read the Room
-        </Title>
-        <p className="text-[15px] leading-relaxed text-neutral-300">
-          Bid too high and you&apos;re above the middle; too low and you&apos;re under it. To land a player you have to
-          guess what the room will pay, not just outbid it.
-        </p>
-      </header>
+      <GroupModeHeader
+        eyebrow={
+          <>
+            Group game · {ROOM_MIN}–{GROUP_MAX} GMs
+          </>
+        }
+        icon="my_location"
+        name="Read the Room"
+      >
+        Bid too high and you&apos;re above the middle; too low and you&apos;re under it. To land a player you have to
+        guess what the room will pay, not just outbid it.
+      </GroupModeHeader>
 
-      <ol className="flex flex-col gap-2">
-        {steps.map(({ title, text }, i) => (
-          <li key={title} className="flex gap-3 rounded-2xl border border-neutral-800 bg-surface p-4">
-            <span
-              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-sm font-black text-neutral-950"
-              style={{ background: GROUP_MODE_COLOR }}
-            >
-              {i + 1}
-            </span>
-            <div>
-              <p className="font-bold text-white">{title}</p>
-              <p className="text-sm text-neutral-400">{text}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
+      <GroupModeSteps steps={steps} />
 
       <figure className="rounded-2xl border border-neutral-800 bg-surface p-4">
         <figcaption className="mb-3 text-sm font-bold text-white">For example: five bids on one player</figcaption>
@@ -86,24 +68,13 @@ export default function ReadTheRoomPage() {
         </p>
       </figure>
 
-      <div className="flex flex-col gap-3 rounded-[18px] border border-neutral-800 bg-surface p-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm text-neutral-300">
-          Against seven CPU GMs, one at each level from Rookie to Legend, one player at a time.
-        </p>
-        <SealedVsCpusButton mode="read-the-room" />
-      </div>
-      <div className="flex flex-col gap-3 rounded-[18px] border border-neutral-800 bg-surface p-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm text-neutral-300">
-          Or invite friends (fill any empty seats with CPU GMs), or join the Online lobby from New game. Rated by where
-          you finish, against the people and CPU GMs in it.
-        </p>
-        <Link
-          href={`${FRIEND_HREF}&mode=read-the-room`}
-          className="font-button inline-flex min-h-12 shrink-0 items-center justify-center rounded-[14px] border border-neutral-700 px-5 text-[15px] font-extrabold text-neutral-100 transition hover:bg-white/5"
-        >
-          Set up with friends
-        </Link>
-      </div>
+      <GroupModeWay action={<SealedVsCpusButton mode="read-the-room" />}>
+        Against seven CPU GMs, one at each level from Rookie to Legend, one player at a time.
+      </GroupModeWay>
+      <GroupModeWay action={<FriendSetupLink mode="read-the-room" />}>
+        Or invite friends (fill any empty seats with CPU GMs), or join the Online lobby from New game. Rated by where
+        you finish, against the people and CPU GMs in it.
+      </GroupModeWay>
     </main>
   );
 }

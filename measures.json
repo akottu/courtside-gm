@@ -192,12 +192,12 @@
       "since": "2027-01-02"
     },
     "duplication.clones": {
-      "ceiling": 232,
+      "ceiling": 230,
       "baseline": 237,
       "since": "2027-01-02"
     },
     "duplication.percentLines": {
-      "ceiling": 3,
+      "ceiling": 2.9,
       "baseline": 3.1,
       "since": "2027-01-02"
     },
@@ -207,12 +207,12 @@
       "since": "2027-01-02"
     },
     "kit.exceptionFiles": {
-      "ceiling": 248,
+      "ceiling": 247,
       "baseline": 251,
       "since": "2027-01-02"
     },
     "kit.handStyledStrings": {
-      "ceiling": 1553,
+      "ceiling": 1540,
       "baseline": 1757,
       "since": "2027-01-02"
     },
