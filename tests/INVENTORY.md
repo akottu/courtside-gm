@@ -6,7 +6,7 @@ Every action a player or the server can take, read from the code, and the tests 
 - **Tests** (generated): the test files that import the rule, reach the route and name the op, visit the page, or name the database function or table. Guard tests (`api/guards/`) cover every route's refusal of callers without credentials.
 - **Happy / Sad / Invalid** (written by people): `yes` when a test in the Tests column checks that path, `missing`, or `n/a: <reason>` when the path can't happen. **Notes** (written by people): anything a reader needs, e.g. “only reached through X”.
 
-**1229 actions: 1114 have all three paths, 115 are missing at least one, 0 are unreviewed.**
+**1232 actions: 1117 have all three paths, 115 are missing at least one, 0 are unreviewed.**
 
 ## API /api/account/admin
 
@@ -1148,6 +1148,9 @@ Every action a player or the server can take, read from the code, and the tests 
 | `pvp/groupInvites.ts declineInvite` | [unit/pvp/groupInvites.test.ts](unit/pvp/groupInvites.test.ts) | yes | yes | n/a: takes the stored list and an id | groupInvites.test: marks declined; already declined or not invited does nothing. |
 | `pvp/groupInvites.ts invitesOf` | [unit/pvp/groupInvites.test.ts](unit/pvp/groupInvites.test.ts) | yes | n/a: a reader | yes | groupInvites.test: missing/broken column is none; bad entries dropped, names defaulted. |
 | `pvp/groupInvites.ts waitingInvites` | [unit/pvp/groupInvites.test.ts](unit/pvp/groupInvites.test.ts) | yes | yes | n/a: takes the stored list | groupInvites.test: declined left out; full table count. |
+| `pvp/groupModes.ts groupModeDef` | [unit/group/groupModes.test.ts](unit/group/groupModes.test.ts) | yes | yes | yes | unit/group/groupModes: every def's names, lobby words, format, seats, pool, places, rating and unlock checked against the branches they replaced; sad: no mode reads as Playoff Run; invalid: an unknown mode or a prototype name reads as Playoff Run. |
+| `pvp/groupModes.ts groupModeForUnlock` | [unit/group/groupModes.test.ts](unit/group/groupModes.test.ts) | yes | yes | n/a: takes New game's own mode ids | unit/group/groupModes: each New game id starts its mode against CPUs with the request it sent before; sad: Standard and The Cut's row id (gauntlet) start nothing. |
+| `pvp/groupModes.ts groupModeOf` | [unit/group/groupModes.test.ts](unit/group/groupModes.test.ts) | yes | yes | yes | unit/group/groupModes: each group mode is itself; sad: null and undefined are Playoff Runs; invalid: mystery, constructor, __proto__, toString and "" are Playoff Runs. |
 | `pvp/groupRatings.ts isRatedId` | [unit/group/placementRating.test.ts](unit/group/placementRating.test.ts) | yes | yes | yes |  |
 | `pvp/groupRatings.ts placementRatingChanges` | [unit/group/placementRating.test.ts](unit/group/placementRating.test.ts), [unit/pvp/strictByPlace.test.ts](unit/pvp/strictByPlace.test.ts) | yes | yes | yes |  |
 | `pvp/groupRatings.ts strictByPlace` | [unit/pvp/strictByPlace.test.ts](unit/pvp/strictByPlace.test.ts) | yes | yes | yes |  |

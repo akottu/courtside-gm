@@ -1,7 +1,7 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { displayName, HttpError } from "./apiServer";
-import { groupModeOf, loadGroup, writeGroup, type GroupMode, type GroupRow } from "./groupServer";
+import { groupDefOf, loadGroup, writeGroup, type GroupRow } from "./groupServer";
 import { notify } from "./notify";
 import { isUuid } from "@/domain/ids";
 import { poolName } from "@/domain/players/pools";
@@ -10,16 +10,8 @@ import { addInvites, declineInvite, invitesOf, MAX_INVITES } from "@/domain/pvp/
 /** How many times an invite list write is retried when someone else wrote first. */
 const RETRIES = 4;
 
-const MODE_NAMES: Record<GroupMode, string> = {
-  "playoff-run": "Playoff Run",
-  gauntlet: "The Cut",
-  "sealed-list": "Sealed List",
-  "read-the-room": "Read the Room",
-  "tag-team": "Tag Team",
-};
-
 /** The group's name in a notification: "Tag Team". */
-export const groupModeName = (match: Pick<GroupRow, "mode">): string => MODE_NAMES[groupModeOf(match)];
+export const groupModeName = (match: Pick<GroupRow, "mode">): string => groupDefOf(match).name;
 
 /**
  * `byId` (the host, or a GM in the lobby) invites `ids` to a waiting group:

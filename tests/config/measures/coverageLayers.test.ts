@@ -70,3 +70,20 @@ test("a layer's totals add its reached files' counts to its unreached files' ful
   );
   assert.deepEqual(summary.find((r) => r.layer === "all")!.lines, { hit: 1, total: 3 });
 });
+
+test("a file of types alone isn't counted among the files a test should reach: it has nothing to run", () => {
+  const sources: Record<string, string> = {
+    "src/domain/a.ts": "export const a = () => 1;\n",
+    "src/domain/shapes.ts": "export interface Shape {\n  id: string;\n}\nexport type Id = string;\n",
+  };
+  const { summary } = layerCoverage(
+    Object.keys(sources),
+    (p) =>
+      p === "src/domain/a.ts"
+        ? { lines: { hit: 1, total: 1 }, functions: { hit: 1, total: 1 }, branches: { hit: 0, total: 0 } }
+        : null,
+    (p) => sources[p],
+  );
+  const domain = summary.find((r) => r.layer === "domain")!;
+  assert.deepEqual(domain.files, { hit: 1, total: 1 });
+});

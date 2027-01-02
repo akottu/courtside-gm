@@ -77,7 +77,7 @@ export async function claimLot(db: SupabaseClient, userId: string, lotId: string
 |---|---|
 | `matchServer.ts` | `handleMatch`: every head-to-head operation (`/api/match`), version-checked writes, and the bots joining and playing matches |
 | `groupOps.ts` | `handleGroup`: every group operation (`/api/group`), guests, Online lobbies, a bot's sealed list |
-| `groupServer.ts` | Reading and version-checked writing of a group, its format and seed, and settling a finished one (ratings, places, coins, notifications) |
+| `groupServer.ts` | Reading and version-checked writing of a group, its seed and its mode's def (`groupDefOf`, from `domain/pvp/groupModes.ts`), and settling a finished one (ratings, places, coins, notifications) |
 | `groupPlayoffServer.ts` | Playoff Run and Sealed List: playing sealed lists out and settling the bracket or round robin |
 | `groupGauntletServer.ts` | Group Gauntlet: rounds, moves, eliminations and the finish |
 | `groupGameSave.ts` | A finished group game saved as each player's own games |

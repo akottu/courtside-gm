@@ -12,6 +12,7 @@ import GroupInfoButtons, { GroupGameContext } from "@/components/group/GroupInfo
 import GroupSeriesView from "@/components/group/GroupSeriesView";
 import ChatPanel from "@/components/social/ChatPanel";
 import { invitesOf, waitingInvites } from "@/domain/pvp/groupInvites";
+import { groupModeDef } from "@/domain/pvp/groupModes";
 import GroupInvites from "@/components/group/GroupInvites";
 import InviteByName from "@/components/social/InviteByName";
 import LiveClock from "@/components/play/LiveClock";
@@ -50,7 +51,6 @@ import PrizeLine from "@/components/progression/PrizeLine";
 import { chemistryBonuses, chemistryBoost } from "@/domain/draft/chemistry";
 import { teamStrength } from "@/domain/simulation/simulation";
 import TagTeamLobby from "@/components/group/TagTeamLobby";
-import { TAG_TEAM_BUDGET } from "@/domain/pvp/tagTeam";
 
 const primaryBtn =
   "rounded-xl bg-lime-400 px-5 py-2.5 font-bold text-black transition hover:bg-lime-300 active:scale-[0.98] disabled:opacity-50";
@@ -113,7 +113,7 @@ export default function GroupPage({ params }: { params: { id: string } }) {
   const showChat = Boolean(chatMatch && effectiveUserId);
   // Tag Team: once the draft is on, your chat is your team's own.
   const myTeam =
-    chatMatch?.mode === "tag-team" && chatMatch.status !== "waiting"
+    chatMatch && groupModeDef(chatMatch.mode).teams && chatMatch.status !== "waiting"
       ? (chatMembers.find((m) => m.user_id === effectiveUserId)?.team ?? null)
       : null;
 
@@ -152,16 +152,7 @@ function GuestRejoinCode({ code }: { code: string }) {
 }
 
 /** A group game's name: The Cut, Sealed List, Read the Room, or Playoff Run (rows from before modes too). */
-const groupName = (mode: string | null | undefined) =>
-  mode === "gauntlet"
-    ? "The Cut"
-    : mode === "sealed-list"
-      ? "Sealed List"
-      : mode === "read-the-room"
-        ? "Read the Room"
-        : mode === "tag-team"
-          ? "Tag Team"
-          : "Playoff Run";
+const groupName = (mode: string | null | undefined) => groupModeDef(mode).name;
 
 /** "The Cut · lobby 3/8", "Playoff Run · in progress", "The Cut · finished 2nd". */
 function groupTabTitle(match: GroupMatchRow | null, members: GroupMemberRow[], userId: string | null): string | null {
@@ -288,7 +279,7 @@ function GroupPageInner({
     !user &&
     !guestSession &&
     spectatorMatch?.status === "done" &&
-    spectatorMatch.mode === "gauntlet" &&
+    groupModeDef(spectatorMatch.mode).kind === "elimination" &&
     spectatorMatch.gauntlet
   ) {
     return <GroupGauntlet match={spectatorMatch} members={[]} userId="spectator" refresh={() => {}} />;
@@ -329,12 +320,7 @@ function GroupPageInner({
       <Shell>
         <div className="flex flex-col items-center gap-5 py-12 text-center">
           <h1 className="text-2xl font-title font-extrabold text-white">
-            You&rsquo;re invited to{" "}
-            {spectatorMatch?.mode === "gauntlet"
-              ? "The Cut"
-              : spectatorMatch
-                ? `a ${groupName(spectatorMatch.mode)}`
-                : "a group game"}
+            You&rsquo;re invited to {spectatorMatch ? groupModeDef(spectatorMatch.mode).invitedTo : "a group game"}
           </h1>
           <p className="text-sm text-neutral-400">Jump in with a name, or sign in to save your stats.</p>
 
@@ -415,7 +401,8 @@ function GroupPageInner({
   const isHost = user ? match.host_id === user.id : false;
   const errorLine = actionError && <p className="text-center text-sm text-red-400">{actionError}</p>;
 
-  const gauntlet = match.mode === "gauntlet";
+  const def = groupModeDef(match.mode);
+  const gauntlet = def.kind === "elimination";
 
   if (match.status === "waiting") {
     const link = typeof window !== "undefined" ? window.location.href : "";
@@ -428,7 +415,7 @@ function GroupPageInner({
           <p className={`text-xs font-bold uppercase tracking-widest text-lime-400`}>
             {gauntlet ? (
               <>
-                <IconText text="✂️ The Cut · " />
+                <IconText text={def.lobbyTag} />
                 {new Set(match.gauntlet?.rounds.map((r) => r.category)).size > 1 ? (
                   "a new pool each round"
                 ) : (
@@ -437,17 +424,7 @@ function GroupPageInner({
               </>
             ) : (
               <>
-                <IconText
-                  text={
-                    match.mode === "sealed-list"
-                      ? "📝 Sealed List · "
-                      : match.mode === "read-the-room"
-                        ? "🎯 Read the Room · "
-                        : match.mode === "tag-team"
-                          ? "🤝 Tag Team · "
-                          : "🏆 Playoff Run · "
-                  }
-                />
+                <IconText text={def.lobbyTag} />
                 <PoolLabel id={match.category} name={cat} />
               </>
             )}
@@ -475,17 +452,7 @@ function GroupPageInner({
             </p>
           ) : (
             <p className="mt-1 text-sm text-neutral-400">
-              {match.mode === "tag-team" ? (
-                <>
-                  Two teams, one shared 5-man roster each. Every team gets ${TAG_TEAM_BUDGET}, split evenly between its
-                  GMs. Players come up one at a time: each GM bids from their own share, and your team&rsquo;s bid is
-                  your bids added together. The higher team total wins, and each GM pays only what they put in. You see
-                  your teammates&rsquo; bids as they go in; talk it over in your team&rsquo;s chat, then the teams play
-                  a best-of-7.
-                </>
-              ) : (
-                <>One shared pool of {match.size * 5}. </>
-              )}{" "}
+              {def.lobbyPitch(match.size)}{" "}
               {match.format === "sealed"
                 ? match.pace === "live"
                   ? `Everyone submits a sealed list, with ${LIVE_LIST_MINUTES} minutes to lock in once it starts, so stay on this page.`
@@ -493,19 +460,13 @@ function GroupPageInner({
                 : match.format === "live"
                   ? `Players come up one at a time, with a ${LIVE_BID_SECONDS}-second clock on each, so stay on this page.`
                   : `Players come up one at a time, with a day for everyone to bid on each. Come back whenever.`}{" "}
-              {match.mode === "read-the-room"
-                ? "Everyone bids blind, and the middle bid wins, not the highest (the lower middle one on an even count); a tie there goes to whoever has more money left. Every bid is shown before the next player. "
-                : ""}
-              {match.mode === "tag-team"
-                ? ""
-                : match.mode === "sealed-list"
-                  ? "Then every team plays every other in a best-of-7: most series won takes it, point differential breaks ties. Ratings move between the people here by where they finish."
-                  : "Then the teams play a seeded playoff bracket, and ratings move between the people here by how far they get."}
+              {def.biddingNote}
+              {def.finishNote}
             </p>
           )}
         </div>
 
-        {match.mode === "tag-team" ? (
+        {def.teams ? (
           <TagTeamLobby
             matchId={match.id}
             members={members}
@@ -893,12 +854,8 @@ function GroupPageInner({
             setAdjusting(false);
             void act({ op: "list", id: match.id, bids: list });
           }}
-          tieRule={
-            match.mode === "read-the-room"
-              ? "A tie at the median goes to whoever has more money left, then the tie priority list."
-              : "A tie goes to whoever is highest on the tie priority list, who then drops to the bottom of it."
-          }
-          median={match.mode === "read-the-room"}
+          tieRule={groupModeDef(match.mode).tieRule}
+          median={groupModeDef(match.mode).medianBid}
         />
       )}
       {errorLine}
@@ -1051,7 +1008,7 @@ function GroupResultsView({
   const me = state.seats.findIndex((s) => s.userId === userId);
   const champ = state.seats[results.champion];
   // Run it back: you against a field of CPUs starts the same mode against a fresh field.
-  const modeId = match.mode === "gauntlet" ? "group-gauntlet" : (match.mode ?? "playoff-run");
+  const modeId = groupModeDef(match.mode).unlockId;
   const rerun = useGroupRerun(
     me >= 0 && state.seats.every((s, i) => i === me || isCpuSeatId(s.userId)) ? vsCpusAction(modeId) : null,
   );

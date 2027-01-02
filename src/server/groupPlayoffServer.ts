@@ -12,10 +12,9 @@ import {
   type GroupResults,
   type GroupState,
 } from "@/domain/pvp/groupDraft";
-import { GROUP_RATING_KEYS } from "@/domain/pvp/groupRatings";
 import { playGroupFinish } from "@/domain/pvp/groupRoundRobin";
 import {
-  groupModeOf,
+  groupDefOf,
   groupSeedOf as seedOf,
   isCpuSeat,
   settleGroup,
@@ -41,12 +40,11 @@ export async function rateGroup(
   results: GroupResults,
   cpuIds: Set<string> = new Set(),
 ): Promise<void> {
-  const mode = groupModeOf(match);
-  await saveGroupGames(db, groupSeriesRows({ id: match.id, mode }, final, results));
+  const def = groupDefOf(match);
+  await saveGroupGames(db, groupSeriesRows({ id: match.id, mode: def.id }, final, results));
   // A round robin's or Tag Team's places are final as they are (Tag Team: winners 1st, the rest 2nd).
-  const roundRobin = mode === "sealed-list" || mode === "tag-team";
   // A round robin's places already break ties (point differential, and Sealed List's playoffs order its top four); a bracket's are by round.
-  const fine = roundRobin ? { place: results.place } : bracketPlaces(results);
+  const fine = def.placesAsGiven ? { place: results.place } : bracketPlaces(results);
   await settleGroup(
     db,
     match,
@@ -58,24 +56,10 @@ export async function rateGroup(
       cpuControlled: cpuIds.has(s.userId) && !isCpuSeat(s.userId),
     })),
     {
-      ratingKey:
-        mode === "tag-team"
-          ? GROUP_RATING_KEYS.tag
-          : mode === "read-the-room"
-            ? GROUP_RATING_KEYS.room
-            : mode === "sealed-list"
-              ? GROUP_RATING_KEYS.sealed
-              : GROUP_RATING_KEYS.playoff,
-      label:
-        mode === "tag-team"
-          ? "Tag Team"
-          : mode === "read-the-room"
-            ? "Read the Room"
-            : mode === "sealed-list"
-              ? "Sealed List"
-              : "Playoff Run",
+      ratingKey: def.ratingKey,
+      label: def.name,
       winnerName:
-        mode === "tag-team" && final.teams
+        def.teams && final.teams
           ? final.seats
               .filter((_, seat) => final.teams![seat] === final.teams![results.champion])
               .map((s) => s.name)
@@ -103,7 +87,7 @@ export async function resolve(
   const seed = await seedOf(db, match.id);
   const { final, results } = withSeed(seed, () => {
     const final = resolveGroupDraft(state, lists);
-    return { final, results: playGroupFinish(groupModeOf(match), final) };
+    return { final, results: playGroupFinish(groupDefOf(match).id, final) };
   });
   if (!(await write(db, match, { status: "done", state: final, results }))) return; // someone else resolved it
   await rateGroup(db, match, final, results);

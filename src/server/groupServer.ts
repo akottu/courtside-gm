@@ -10,6 +10,7 @@ import { isUuid } from "@/domain/ids";
 import { HttpError } from "./apiServer";
 import { cpuSeatTier, CPU_TIER_IDS, isCpuSeatId, type CpuDifficulty, type CpuTier } from "@/domain/cpu/cpu";
 import type { GroupState } from "@/domain/pvp/groupDraft";
+import { groupModeDef, type GroupMode, type GroupModeDef } from "@/domain/pvp/groupModes";
 import type { GauntletState } from "@/domain/pvp/groupGauntlet";
 import { isRatedId, placementRatingChanges, strictByPlace } from "@/domain/pvp/groupRatings";
 import { notify } from "./notify";
@@ -21,22 +22,9 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 
 export const MAX_RETRIES = 5;
 
-export type GroupMode = "playoff-run" | "gauntlet" | "sealed-list" | "read-the-room" | "tag-team";
-
 /** The group modes played from sealed lists into a round robin: Sealed List, and Read the Room (median bid wins). */
 export const SEALED_GROUP_MODES = ["sealed-list", "read-the-room"] as const;
 
-/**
- * How a group mode is drafted: Sealed List with sealed lists; Read the Room and
- * Tag Team a player at a time (live when asked for, else async); The Cut and
- * Playoff Run as asked. Read the Room used to be sealed lists; games started
- * that way keep their format.
- */
-export function groupFormatFor(mode: GroupMode, asked: MatchFormat): MatchFormat {
-  if (mode === "sealed-list") return "sealed";
-  if (mode === "read-the-room" || mode === "tag-team") return asked === "live" ? "live" : "rounds";
-  return asked;
-}
 export type SealedGroupMode = (typeof SEALED_GROUP_MODES)[number];
 export const isSealedGroupMode = (m: unknown): m is SealedGroupMode =>
   (SEALED_GROUP_MODES as readonly unknown[]).includes(m);
@@ -80,10 +68,8 @@ export interface MemberRow {
   team: number | null;
 }
 
-export const groupModeOf = (m: Pick<GroupRow, "mode">): GroupMode =>
-  m.mode === "gauntlet" || m.mode === "sealed-list" || m.mode === "read-the-room" || m.mode === "tag-team"
-    ? m.mode
-    : "playoff-run";
+/** A group's mode, as its def (src/domain/pvp/groupModes): rows from before modes are Playoff Runs. */
+export const groupDefOf = (m: Pick<GroupRow, "mode">): GroupModeDef => groupModeDef(m.mode);
 
 /** The tiers a group's CPU seat can play at, weakest first (the same seven as the CPU game). */
 export type GroupCpuTier = CpuTier;
