@@ -23,6 +23,7 @@ npm run test:isolated # the same tests, one process per file
 npm run test:inventory # tests/INVENTORY.md lists every action and how it's tested (--write to update)
 npm run test:coverage # tests with V8 coverage, each layer checked against its floor in measures.json
 npm run measures      # every measure against its limit (-- --write locks in what improved; -- --files lists the files)
+npm run mutation      # mutation testing for src/domain, by hand (~1 h; -- --write records tests/MUTATION.md)
 npm run test:api      # API tests against the local Supabase stack (supabase start first)
 npm run test:e2e      # browser smoke test against a running app (BASE_URL, default :3000)
 npm run test:journeys # browser journeys: starts the app on the local Supabase stack (supabase start first)

@@ -36,6 +36,7 @@ Neither is needed to run the game or `npm test`.
 | `npm run test:isolated` | The same tests, one process per file |
 | `npm run test:inventory` | Checks `tests/INVENTORY.md` lists every action and how it's tested |
 | `npm run test:coverage` | The tests with coverage, checked per layer against the floors in `measures.json` |
+| `npm run mutation` | Mutation testing for `src/domain` (by hand, about an hour): `-- --write` records `tests/MUTATION.md` and its floor |
 | `npm run measures` | Every measure (coverage, duplication, file sizes, mode branches, lint exceptions, docs…) against its limit; `-- --write` locks in what improved |
 | `npm run test:api` | API tests against the local Supabase stack (`supabase start` first) |
 | `npm run test:e2e` | Browser smoke test against a running app (`BASE_URL`) |
