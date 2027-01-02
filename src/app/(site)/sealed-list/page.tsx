@@ -1,10 +1,6 @@
-import Eyebrow from "@/components/kit/Eyebrow";
-import Link from "next/link";
-import { FRIEND_HREF } from "@/domain/modes/catalog";
-import Icon from "@/components/ui/Icon";
+import { FriendSetupLink, GroupModeHeader, GroupModeSteps, GroupModeWay } from "@/components/group/GroupModeIntro";
 import { groupRules } from "@/domain/modes/groupRules";
 import SealedVsCpusButton from "@/components/group/SealedVsCpusButton";
-import { GROUP_MODE_COLOR } from "@/domain/modes/modes";
 import { GROUP_MAX, GROUP_MIN } from "@/domain/pvp/groupDraft";
 
 /**
@@ -17,54 +13,28 @@ export default function SealedListPage() {
   const steps = groupRules("sealed-list") ?? [];
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-col gap-6 px-4 pb-16 pt-6">
-      <header className="flex flex-col gap-2">
-        <Eyebrow size="xs" style={{ color: GROUP_MODE_COLOR }}>
-          Group game · {GROUP_MIN}–{GROUP_MAX} GMs
-        </Eyebrow>
-        <h1 className="flex items-center gap-2 text-3xl font-title font-extrabold text-white">
-          <Icon name="edit_note" style={{ color: GROUP_MODE_COLOR }} /> Sealed List
-        </h1>
-        <p className="text-[15px] leading-relaxed text-neutral-300">
-          The whole auction in one move. You can&apos;t react to anyone, so it&apos;s all about reading the pool: who
-          everyone else wants, who&apos;ll go cheap, and how much to hold back.
-        </p>
-      </header>
+      <GroupModeHeader
+        eyebrow={
+          <>
+            Group game · {GROUP_MIN}–{GROUP_MAX} GMs
+          </>
+        }
+        icon="edit_note"
+        name="Sealed List"
+      >
+        The whole auction in one move. You can&apos;t react to anyone, so it&apos;s all about reading the pool: who
+        everyone else wants, who&apos;ll go cheap, and how much to hold back.
+      </GroupModeHeader>
 
-      <ol className="flex flex-col gap-2">
-        {steps.map(({ title, text }, i) => (
-          <li key={title} className="flex gap-3 rounded-2xl border border-neutral-800 bg-surface p-4">
-            <span
-              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-sm font-black text-neutral-950"
-              style={{ background: GROUP_MODE_COLOR }}
-            >
-              {i + 1}
-            </span>
-            <div>
-              <p className="font-bold text-white">{title}</p>
-              <p className="text-sm text-neutral-400">{text}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
+      <GroupModeSteps steps={steps} />
 
-      <div className="flex flex-col gap-3 rounded-[18px] border border-neutral-800 bg-surface p-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm text-neutral-300">
-          Against seven CPU GMs, one at each level from Rookie to Legend: it plays out as soon as your list is in.
-        </p>
-        <SealedVsCpusButton />
-      </div>
-      <div className="flex flex-col gap-3 rounded-[18px] border border-neutral-800 bg-surface p-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm text-neutral-300">
-          Or invite friends (fill any empty seats with CPU GMs), or join the Online lobby from New game. Rated by where
-          you finish, against the people and CPU GMs in it.
-        </p>
-        <Link
-          href={`${FRIEND_HREF}&mode=sealed-list`}
-          className="font-button inline-flex min-h-12 shrink-0 items-center justify-center rounded-[14px] border border-neutral-700 px-5 text-[15px] font-extrabold text-neutral-100 transition hover:bg-white/5"
-        >
-          Set up with friends
-        </Link>
-      </div>
+      <GroupModeWay action={<SealedVsCpusButton />}>
+        Against seven CPU GMs, one at each level from Rookie to Legend: it plays out as soon as your list is in.
+      </GroupModeWay>
+      <GroupModeWay action={<FriendSetupLink mode="sealed-list" />}>
+        Or invite friends (fill any empty seats with CPU GMs), or join the Online lobby from New game. Rated by where
+        you finish, against the people and CPU GMs in it.
+      </GroupModeWay>
     </main>
   );
 }

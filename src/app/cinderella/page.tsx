@@ -1,5 +1,6 @@
 "use client";
 
+import Title from "@/components/kit/Title";
 import Eyebrow from "@/components/kit/Eyebrow";
 import { soloRunStore } from "@/hooks/soloRuns";
 import { PoolLabel } from "@/components/ui/TeamBadge";
@@ -212,9 +213,9 @@ function Hub({ run, onPlay, onNewRun }: { run: SavedRun; onPlay: () => void; onN
               <Icon name="wand_stars" className="text-base" /> Cinderella · {REGIONS[bracket.region]} region
               {won > 0 ? " · your run" : ""}
             </Eyebrow>
-            <h1 className="mt-2 text-[34px] font-title font-extrabold tracking-tight text-white sm:text-[40px]">
+            <Title size="hero" className="mt-2 text-white">
               {won > 0 ? `Into the ${next.name}` : "Can the 16 seed go all the way?"}
-            </h1>
+            </Title>
             {bracket.opponent && (
               <p className="mt-1.5 text-[15px] text-neutral-300">
                 Next: <OpponentLine team={bracket.opponent} /> · your {yourFacility(won).name} · one game, win or go

@@ -35,6 +35,7 @@ The screens of a group game (2 to 8 GMs): the round-by-round draft, Tag Team's t
 | `GroupGauntletLegacy.tsx` | The old Gauntlet ladder once started: standings, your next round, the round |
 | `RoundStrip.tsx` | A GM's power round by round (The Cut) |
 | `SealedVsCpusButton.tsx` | Starts a Sealed List or Read the Room against seven CPU GMs |
+| `GroupModeIntro.tsx` | The group modes' pages (Sealed List, Read the Room, Tag Team): header, numbered steps, a way to play, the friends link |
 | `GroupInvites.tsx` | A waiting group's invites: who it's waiting on, and Accept or Decline |
 | `VisualBracket.tsx` | A group's playoff bracket (Playoff Run) |
 | `RoundRobinTable.tsx` | Sealed List's round robin: the standings and every series |

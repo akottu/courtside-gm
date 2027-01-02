@@ -1,5 +1,6 @@
 "use client";
 
+import Title from "@/components/kit/Title";
 import Eyebrow from "@/components/kit/Eyebrow";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -124,7 +125,9 @@ export default function SharePageClient({ params }: Props) {
         unoptimized
         className="w-full rounded-2xl border border-neutral-800"
       />
-      <h1 className="text-2xl font-title font-extrabold text-white">Think you can beat that?</h1>
+      <Title size="message" className="text-white">
+        Think you can beat that?
+      </Title>
       <p className="text-sm text-neutral-400">
         Courtside GM is a blind-bid NBA draft. $25, five roster slots, then your lineup plays a 7-game series.
       </p>

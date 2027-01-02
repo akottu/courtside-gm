@@ -1,3 +1,4 @@
+import Title from "@/components/kit/Title";
 import Eyebrow from "@/components/kit/Eyebrow";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -52,9 +53,9 @@ export default function PoolDetailPage({ params }: { params: { id: string } }) {
         · {pool.group}
       </nav>
       <header className="flex flex-col gap-2">
-        <h1 className="text-3xl font-title font-extrabold text-white" style={{ textWrap: "balance" }}>
+        <Title className="text-white" style={{ textWrap: "balance" }}>
           {pool.name} NBA Draft
-        </h1>
+        </Title>
         <p className="text-[15px] leading-relaxed text-neutral-300">
           {pool.description} {pool.playerCount} players. Each draft deals ten of them: you and your opponent get $25
           each to blind-bid on a starting five, then your teams play a simulated best-of-7 series.

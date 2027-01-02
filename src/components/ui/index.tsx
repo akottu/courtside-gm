@@ -1,3 +1,4 @@
+import Title from "@/components/kit/Title";
 import Link from "next/link";
 import Icon from "./Icon";
 import type { IconName } from "./iconPaths";
@@ -69,9 +70,7 @@ export function PageHeader({
       {(title || right) && (
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div className="min-w-0">
-            {title && (
-              <h1 className="text-3xl font-title font-extrabold tracking-tight text-white sm:text-[34px]">{title}</h1>
-            )}
+            {title && <Title className="text-white">{title}</Title>}
             {subtitle && <p className="mt-1.5 text-[15px] text-neutral-400">{subtitle}</p>}
           </div>
           {right}

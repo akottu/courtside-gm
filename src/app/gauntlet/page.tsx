@@ -1,5 +1,6 @@
 "use client";
 
+import Title from "@/components/kit/Title";
 import Eyebrow from "@/components/kit/Eyebrow";
 import { soloRunStore } from "@/hooks/soloRuns";
 import { PoolLabel } from "@/components/ui/TeamBadge";
@@ -205,7 +206,7 @@ function GauntletHub({ run, onPlay, onNewRun }: { run: SavedRun; onPlay: () => v
             <Eyebrow size="lg" className="inline-flex items-center gap-2 text-rose-300">
               <Icon name="local_fire_department" className="text-rose-400" /> Gauntlet{streak > 0 ? " · your run" : ""}
             </Eyebrow>
-            <h1 className="mt-2 text-[34px] font-title font-extrabold tracking-tight text-white sm:text-[40px]">
+            <Title size="hero" className="mt-2 text-white">
               {streak > 0 ? (
                 <>
                   <span className="font-num text-rose-300">{streak}</span> {streak === 1 ? "win" : "wins"} in a row
@@ -213,7 +214,7 @@ function GauntletHub({ run, onPlay, onNewRun }: { run: SavedRun; onPlay: () => v
               ) : (
                 "How far can you go?"
               )}
-            </h1>
+            </Title>
             <p className="mt-1.5 text-[15px] text-neutral-200">
               {streak > 0
                 ? `Next: round ${run.round} vs ${aOrAn(DIFFICULTY_LABELS[tier.difficulty] ?? tier.name)} CPU`

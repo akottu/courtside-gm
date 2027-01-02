@@ -1,5 +1,6 @@
 "use client";
 
+import Title from "@/components/kit/Title";
 import Eyebrow from "@/components/kit/Eyebrow";
 import { useProfileSummary } from "@/hooks/usePublicProfile";
 import { wornCourt } from "@/domain/progression/cosmetics";
@@ -215,7 +216,9 @@ function MatchPageInner({ params }: { params: { id: string } }) {
   if (!user) {
     return (
       <Shell>
-        <h1 className="text-2xl font-title font-extrabold text-white">You&rsquo;ve been challenged</h1>
+        <Title size="message" className="text-white">
+          You&rsquo;ve been challenged
+        </Title>
         <p className="text-sm text-neutral-400">Sign in to see the match and join the draft.</p>
         <button onClick={() => void signInWithGoogle()} className={primaryBtn}>
           Sign in with Google
@@ -232,7 +235,9 @@ function MatchPageInner({ params }: { params: { id: string } }) {
   if (!match) {
     return (
       <Shell>
-        <h1 className="text-2xl font-title font-extrabold text-white">Match not found</h1>
+        <Title size="message" className="text-white">
+          Match not found
+        </Title>
         <p className="text-sm text-neutral-400">
           {error && error !== "not_found" ? error : "It may have been cancelled, or it's between two other players."}
         </p>
@@ -248,7 +253,9 @@ function MatchPageInner({ params }: { params: { id: string } }) {
   if (match.status === "cancelled") {
     return (
       <Shell>
-        <h1 className="text-2xl font-title font-extrabold text-white">Match cancelled</h1>
+        <Title size="message" className="text-white">
+          Match cancelled
+        </Title>
         <BackButton to={backTargetOf(match)} />
       </Shell>
     );
@@ -260,7 +267,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
       return (
         <Shell>
           <Eyebrow className="text-neutral-400">Head-to-head &middot; {cat}</Eyebrow>
-          <h1 className="text-[28px] font-title font-extrabold tracking-tight text-white">Waiting for an opponent</h1>
+          <Title className="text-white">Waiting for an opponent</Title>
           <BotWait match={match} />
           {match.invitee_id && <ChallengeSent inviteeId={match.invitee_id} />}
           <p className="text-sm text-neutral-400">
@@ -300,9 +307,9 @@ function MatchPageInner({ params }: { params: { id: string } }) {
     return (
       <Shell>
         <Eyebrow className="text-neutral-400">Head-to-head &middot; {cat}</Eyebrow>
-        <h1 className="text-[28px] font-title font-extrabold tracking-tight text-white">
+        <Title className="text-white">
           {match.visibility === "public" ? `${match.host_name}'s open game` : `${match.host_name} challenged you`}
-        </h1>
+        </Title>
         <p className="text-sm text-neutral-400">
           {match.format === "sealed"
             ? "Sealed list: you each bid on the whole pool in one turn, and the draft plays out once both lists are in."
@@ -328,7 +335,9 @@ function MatchPageInner({ params }: { params: { id: string } }) {
   if (!view.side || !view.state) {
     return (
       <Shell>
-        <h1 className="text-2xl font-title font-extrabold text-white">This match is between other players</h1>
+        <Title size="message" className="text-white">
+          This match is between other players
+        </Title>
         <BackButton to={backTargetOf(match)} />
       </Shell>
     );
@@ -370,7 +379,9 @@ function MatchPageInner({ params }: { params: { id: string } }) {
         <main className="mx-auto flex min-h-screen max-w-xl flex-col gap-4 px-4 py-8">
           <div className="text-center">
             <Eyebrow className="text-brand-400">Sealed list &middot; {cat}</Eyebrow>
-            <h1 className="mt-1 text-2xl font-title font-extrabold text-white">You vs {opp}</h1>
+            <Title size="message" className="mt-1 text-white">
+              You vs {opp}
+            </Title>
             <p className="mt-1 text-xs text-neutral-500">
               <IconText
                 text={view.opponentBidIn ? `✓ ${opp} has locked in their list` : `${opp} hasn't submitted yet`}
@@ -413,9 +424,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
     return (
       <Shell>
         <Eyebrow className="text-neutral-400">Live &middot; {cat}</Eyebrow>
-        <h1 className="text-[28px] font-title font-extrabold tracking-tight text-white">
-          {oppHere ? `${opp} is here` : `You vs ${opp}`}
-        </h1>
+        <Title className="text-white">{oppHere ? `${opp} is here` : `You vs ${opp}`}</Title>
         <p className="text-sm text-neutral-400">
           The {shotClockOf(match)}-second shot clock starts once you&rsquo;re both ready. Stay on this page.
         </p>

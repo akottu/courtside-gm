@@ -1,5 +1,6 @@
 "use client";
 
+import Title from "@/components/kit/Title";
 import Eyebrow from "@/components/kit/Eyebrow";
 import RoundStrip from "./RoundStrip";
 import GroupInfoButtons from "./GroupInfoButtons";
@@ -433,9 +434,9 @@ function Hub({
             {done ? (
               <>
                 <Eyebrow className="text-neutral-400">Last one standing</Eyebrow>
-                <h1 className="text-[34px] font-title font-extrabold tracking-tight text-lime-200 sm:text-[36px]">
+                <Title size="hero" className="text-lime-200">
                   {winner ? (winner.userId === userId ? "You!" : winner.name) : "Nobody"}
-                </h1>
+                </Title>
                 <p className="text-[15px] text-[#cbd5d5]">
                   {el.results.length} round{el.results.length === 1 ? "" : "s"}
                   {mine && winner?.userId !== userId && ` · you finished ${ordinal(mine.place)}`}
@@ -444,9 +445,9 @@ function Hub({
               </>
             ) : (
               <>
-                <h1 className="text-[30px] font-title font-extrabold tracking-tight text-white sm:text-[36px]">
+                <Title size="hero" className="text-white">
                   {heading}
-                </h1>
+                </Title>
                 <p className="text-[15px] text-[#cbd5d5]">{sub}</p>
                 <TierLadder g={g} round={el.round} />
               </>

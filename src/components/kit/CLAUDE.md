@@ -9,6 +9,7 @@ shape. Screens use these and pass only a colour or a layout class, never a font 
 | Component | Role | Used for |
 |---|---|---|
 | `Eyebrow` | The small capitals label over a card or section | "Daily draft", "Play again", "Today's puzzles", "Your move" |
+| `Title` | A page's or a screen's title, in the title font (three sizes: hero, page, message) | Every page's h1, a run's header (Gauntlet, The Cut), "Match not found" |
 | `IconAction` | An action that is only an icon: no circle, a 36px tap area | The footer's Instagram, YouTube, sound and Dev Notes |
 
 Adding a role: add its component and its row here, add it in every variant to `admin/kitParts.tsx` (the kit page,

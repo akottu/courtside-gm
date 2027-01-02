@@ -1,3 +1,4 @@
+import Title from "@/components/kit/Title";
 import Link from "next/link";
 import Eyebrow from "@/components/kit/Eyebrow";
 import { LEGAL_UPDATED, RULES_HREF, TERMS_HREF } from "@/content/site";
@@ -22,9 +23,9 @@ export default function LegalPage({
     <main className="mx-auto flex w-full max-w-2xl flex-col gap-8 px-4 pb-16 pt-8">
       <header>
         {eyebrow && <Eyebrow className="text-brand-400">{eyebrow}</Eyebrow>}
-        <h1 className="mt-1 text-3xl font-title font-extrabold text-white" style={{ textWrap: "balance" }}>
+        <Title className="mt-1 text-white" style={{ textWrap: "balance" }}>
           {title}
-        </h1>
+        </Title>
         {dated && <p className="mt-1 text-xs text-neutral-500">Last updated {LEGAL_UPDATED}</p>}
         <div className="mt-4 text-[15px] leading-relaxed text-neutral-300">{intro}</div>
       </header>
