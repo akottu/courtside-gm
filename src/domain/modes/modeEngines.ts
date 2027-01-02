@@ -64,6 +64,13 @@ export interface ModeEngine {
   series?(state: DraftState): SeriesResult;
   /** What the series is called. Standard: "7-Game Series". */
   seriesTitle?: string;
+  /** The players are hidden until won, so the server keeps them and the bots don't play it (Mystery). */
+  hiddenPlayers?: boolean;
+  /**
+   * How a round of bidding goes head to head, when it isn't both GMs' bids at once: a falling price grabbed on the
+   * server's clock (Falling Price), or raises in turn (Bidding War). Either is played live only.
+   */
+  bidding?: "falling" | "war";
 }
 
 /** Standard's team strength: the players plus their chemistry. */
@@ -109,7 +116,7 @@ export const MODE_ENGINES = {
       return random("deficit-side") < 0.5 ? { user: short, cpu: def.budget } : { user: def.budget, cpu: short };
     },
   },
-  mystery: {},
+  mystery: { hiddenPlayers: true },
   // A coin flip decides who puts the first player up.
   nomination: { start: (d) => startNomination(d, flip("nominate-first")) },
   "sunk-cost": { start: (d) => ({ ...d, allPay: true }) },
@@ -127,7 +134,7 @@ export const MODE_ENGINES = {
     },
   },
   steal: { start: (d) => ({ ...d, steal: freshSteals() }) },
-  "bidding-war": {},
+  "bidding-war": { bidding: "war" },
   // Pairs stand in for players (src/domain/modes/packageDeal); both GMs are people.
   "package-deal": {
     createDraft: (category, def) => ({
@@ -151,7 +158,7 @@ export const MODE_ENGINES = {
       ),
   },
   downhill: { start: (d) => ({ ...d, downhill: { user: null, cpu: null } }) },
-  "falling-price": {},
+  "falling-price": { bidding: "falling" },
   "one-man-show": {
     start: (d) => ({ ...d, oneManShow: true }),
     strength: (roster, ctx) => oneManStrength(roster) + chemistryBoost(roster, ctx.category),

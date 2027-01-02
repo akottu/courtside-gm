@@ -1,5 +1,6 @@
 "use client";
 
+import { groupModeDef } from "@/domain/pvp/groupModes";
 import Link from "next/link";
 import Icon from "@/components/ui/Icon";
 import { modeInfo } from "./modeInfo";
@@ -50,25 +51,14 @@ export function useYourMoves(): { moves: Move[]; online: number } {
   }
   for (const g of groups ?? []) {
     if (g.status !== "active" || !g.myMove) continue;
-    const cut = g.mode === "gauntlet";
+    const def = groupModeDef(g.mode);
+    const cut = def.kind === "elimination";
     moves.push({
       key: g.id,
       href: `/group/${g.id}`,
-      title: cut
-        ? "The Cut · your round is up"
-        : g.mode === "sealed-list"
-          ? "Sealed List · group draft"
-          : g.mode === "read-the-room"
-            ? "Read the Room · group draft"
-            : g.mode === "tag-team"
-              ? "Tag Team · your team's bid"
-              : "Playoff Run · group draft",
+      title: def.yourMove,
       sub: cut ? "Play it before the round closes" : g.format === "sealed" ? "Your list is due" : "Your bid is due",
-      mode: cut
-        ? "cut"
-        : g.mode === "sealed-list" || g.mode === "read-the-room" || g.mode === "tag-team"
-          ? g.mode
-          : "playoff-run",
+      mode: def.lookId,
       live: g.pace === "live",
     });
   }

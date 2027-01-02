@@ -1,4 +1,5 @@
 import "server-only";
+import { modeEngine } from "@/domain/modes/modeEngines";
 import { tagging } from "@/domain/modes/franchiseTag";
 import { gameCoins } from "@/domain/progression/coins";
 import { isUuid } from "@/domain/ids";
@@ -137,9 +138,9 @@ async function loadMatch(db: SupabaseClient, id: string): Promise<MatchRow> {
   return match;
 }
 
-const isMystery = (match: Pick<MatchRow, "mode">) => match.mode === "mystery";
-const isFalling = (match: Pick<MatchRow, "mode">) => match.mode === "falling-price";
-const isWar = (match: Pick<MatchRow, "mode">) => match.mode === "bidding-war";
+const isMystery = (match: Pick<MatchRow, "mode">) => modeEngine(matchMode(match)).hiddenPlayers === true;
+const isFalling = (match: Pick<MatchRow, "mode">) => modeEngine(matchMode(match)).bidding === "falling";
+const isWar = (match: Pick<MatchRow, "mode">) => modeEngine(matchMode(match)).bidding === "war";
 
 /**
  * Whenever a write opens a new move (a bidding round, or the sealed lists),
@@ -1280,7 +1281,7 @@ export const BOT_JOIN_LIVE_MS = 60_000;
 export const BOT_JOIN_ASYNC_MS = 20 * 60_000;
 
 /** Bots stay out of Mystery: they'd see the hidden players. */
-const botCanPlay = (match: MatchRow) => matchMode(match) !== "mystery";
+const botCanPlay = (match: MatchRow) => !isMystery(match);
 
 /**
  * Sits a bot in a waiting game as its guest. The bot plays its own seat
